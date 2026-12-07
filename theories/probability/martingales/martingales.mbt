@@ -1,34 +1,31 @@
 // Translated from upstream Probability/martingales.ml; edit this file directly.
 
 ///|
-/// sub_sigma_algebra
-fn step_1() -> Unit raise {
-  sub_sigma_algebra_c.set(@pair.new_definition(@term_syntax.parse_term("(sub_sigma_algebra : (Prob_space[A], ((A) -> Bool) -> Bool) -> Bool)((p : Prob_space[A]), (G : ((A) -> Bool) -> Bool)) == (sigma_algebra(G) && SUBSET(G, prob_events(p)) && UNIONS(G) == prob_carrier(p))")))
-}
+let thm_store : @theory.Store = @theory.store("Probability/martingales")
 
 ///|
-let sub_sigma_algebra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sub_sigma_algebra")
+/// sub_sigma_algebra
+fn step_1() -> Unit raise {
+  thm_store.set("sub_sigma_algebra", @pair.new_definition(@term_syntax.parse_term("(sub_sigma_algebra : (Prob_space[A], ((A) -> Bool) -> Bool) -> Bool)((p : Prob_space[A]), (G : ((A) -> Bool) -> Bool)) == (sigma_algebra(G) && SUBSET(G, prob_events(p)) && UNIONS(G) == prob_carrier(p))")))
+}
 
 ///|
 /// `sub_sigma_algebra`
 pub fn sub_sigma_algebra() -> @kernel.Thm {
-  sub_sigma_algebra_c.get()
+  thm_store.get("sub_sigma_algebra")
 }
 
 ///|
 /// SUB_SIGMA_ALGEBRA_CARRIER_IN
 fn step_2() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([sub_sigma_algebra(), @probability_measure.sigma_algebra_carrier()]))
-  sub_sigma_algebra_carrier_in_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, sub_sigma_algebra(p, G) → IN(prob_carrier(p), G)"), t1))
+  thm_store.set("SUB_SIGMA_ALGEBRA_CARRIER_IN", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, sub_sigma_algebra(p, G) → IN(prob_carrier(p), G)"), t1))
 }
-
-///|
-let sub_sigma_algebra_carrier_in_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_SIGMA_ALGEBRA_CARRIER_IN")
 
 ///|
 /// `SUB_SIGMA_ALGEBRA_CARRIER_IN`
 pub fn sub_sigma_algebra_carrier_in() -> @kernel.Thm {
-  sub_sigma_algebra_carrier_in_c.get()
+  thm_store.get("SUB_SIGMA_ALGEBRA_CARRIER_IN")
 }
 
 ///|
@@ -36,31 +33,25 @@ pub fn sub_sigma_algebra_carrier_in() -> @kernel.Thm {
 fn step_3() -> Unit raise {
   let t2 = @sets.set_tac(@list.List([]))
   let t3 = @tactics.then_tac(@simp.rewrite_tac(@list.List([sub_sigma_algebra()])), t2)
-  sub_sigma_algebra_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, sub_sigma_algebra(p, G) && IN(a, G) → IN(a, prob_events(p))"), t3))
+  thm_store.set("SUB_SIGMA_ALGEBRA_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, sub_sigma_algebra(p, G) && IN(a, G) → IN(a, prob_events(p))"), t3))
 }
-
-///|
-let sub_sigma_algebra_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_SIGMA_ALGEBRA_IN_EVENTS")
 
 ///|
 /// `SUB_SIGMA_ALGEBRA_IN_EVENTS`
 pub fn sub_sigma_algebra_in_events() -> @kernel.Thm {
-  sub_sigma_algebra_in_events_c.get()
+  thm_store.get("SUB_SIGMA_ALGEBRA_IN_EVENTS")
 }
 
 ///|
 /// measurable_wrt
 fn step_4() -> Unit raise {
-  measurable_wrt_c.set(@pair.new_definition(@term_syntax.parse_term("(measurable_wrt : (Prob_space[A], ((A) -> Bool) -> Bool, (A) -> Real) -> Bool)((p : Prob_space[A]), (G : ((A) -> Bool) -> Bool), (X : (A) -> Real)) == (∀ v : Real, IN({(x : A) | IN(x, prob_carrier(p)) && X(x) <= v}, G))")))
+  thm_store.set("measurable_wrt", @pair.new_definition(@term_syntax.parse_term("(measurable_wrt : (Prob_space[A], ((A) -> Bool) -> Bool, (A) -> Real) -> Bool)((p : Prob_space[A]), (G : ((A) -> Bool) -> Bool), (X : (A) -> Real)) == (∀ v : Real, IN({(x : A) | IN(x, prob_carrier(p)) && X(x) <= v}, G))")))
 }
-
-///|
-let measurable_wrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("measurable_wrt")
 
 ///|
 /// `measurable_wrt`
 pub fn measurable_wrt() -> @kernel.Thm {
-  measurable_wrt_c.get()
+  thm_store.get("measurable_wrt")
 }
 
 ///|
@@ -68,32 +59,26 @@ pub fn measurable_wrt() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t4 = @sets.set_tac(@list.List([]))
   let t5 = @tactics.then_tac(@simp.rewrite_tac(@list.List([measurable_wrt(), @random_variables.random_variable(), sub_sigma_algebra()])), t4)
-  measurable_wrt_imp_rv_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ X : (A) -> Real, sub_sigma_algebra(p, G) && measurable_wrt(p, G, X) → random_variable(p, X)"), t5))
+  thm_store.set("MEASURABLE_WRT_IMP_RV", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ X : (A) -> Real, sub_sigma_algebra(p, G) && measurable_wrt(p, G, X) → random_variable(p, X)"), t5))
 }
-
-///|
-let measurable_wrt_imp_rv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURABLE_WRT_IMP_RV")
 
 ///|
 /// `MEASURABLE_WRT_IMP_RV`
 pub fn measurable_wrt_imp_rv() -> @kernel.Thm {
-  measurable_wrt_imp_rv_c.get()
+  thm_store.get("MEASURABLE_WRT_IMP_RV")
 }
 
 ///|
 /// MEASURABLE_WRT_EVENTS
 fn step_6() -> Unit raise {
   let t6 = @simp.rewrite_tac(@list.List([measurable_wrt(), @random_variables.random_variable()]))
-  measurable_wrt_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ X : (A) -> Real, measurable_wrt(p, prob_events(p), X) == random_variable(p, X)"), t6))
+  thm_store.set("MEASURABLE_WRT_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ X : (A) -> Real, measurable_wrt(p, prob_events(p), X) == random_variable(p, X)"), t6))
 }
-
-///|
-let measurable_wrt_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURABLE_WRT_EVENTS")
 
 ///|
 /// `MEASURABLE_WRT_EVENTS`
 pub fn measurable_wrt_events() -> @kernel.Thm {
-  measurable_wrt_events_c.get()
+  thm_store.get("MEASURABLE_WRT_EVENTS")
 }
 
 ///|
@@ -120,31 +105,25 @@ fn step_7() -> Unit raise {
   let t8 = @tactics.x_gen_tac(@term_syntax.parse_term("(v : Real)"))
   let t7 = @simp.rewrite_tac(@list.List([measurable_wrt()]))
   let t23 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7), t8), t9), t22)
-  measurable_wrt_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ c : Real, sub_sigma_algebra(p, G) → measurable_wrt(p, G, (x : A) => c)"), t23))
+  thm_store.set("MEASURABLE_WRT_CONST", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ c : Real, sub_sigma_algebra(p, G) → measurable_wrt(p, G, (x : A) => c)"), t23))
 }
-
-///|
-let measurable_wrt_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURABLE_WRT_CONST")
 
 ///|
 /// `MEASURABLE_WRT_CONST`
 pub fn measurable_wrt_const() -> @kernel.Thm {
-  measurable_wrt_const_c.get()
+  thm_store.get("MEASURABLE_WRT_CONST")
 }
 
 ///|
 /// simple_rv_wrt
 fn step_8() -> Unit raise {
-  simple_rv_wrt_c.set(@pair.new_definition(@term_syntax.parse_term("(simple_rv_wrt : (Prob_space[A], ((A) -> Bool) -> Bool, (A) -> Real) -> Bool)((p : Prob_space[A]), (G : ((A) -> Bool) -> Bool), (X : (A) -> Real)) == (measurable_wrt(p, G, X) && FINITE({X((x : A)) | IN(x, prob_carrier(p))}))")))
+  thm_store.set("simple_rv_wrt", @pair.new_definition(@term_syntax.parse_term("(simple_rv_wrt : (Prob_space[A], ((A) -> Bool) -> Bool, (A) -> Real) -> Bool)((p : Prob_space[A]), (G : ((A) -> Bool) -> Bool), (X : (A) -> Real)) == (measurable_wrt(p, G, X) && FINITE({X((x : A)) | IN(x, prob_carrier(p))}))")))
 }
-
-///|
-let simple_rv_wrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simple_rv_wrt")
 
 ///|
 /// `simple_rv_wrt`
 pub fn simple_rv_wrt() -> @kernel.Thm {
-  simple_rv_wrt_c.get()
+  thm_store.get("simple_rv_wrt")
 }
 
 ///|
@@ -152,64 +131,52 @@ pub fn simple_rv_wrt() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t24 = @meson.meson_tac(@list.List([measurable_wrt_imp_rv()]))
   let t25 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simple_rv_wrt(), @expectation.simple_rv()])), t24)
-  simple_rv_wrt_imp_simple_rv_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ X : (A) -> Real, sub_sigma_algebra(p, G) && simple_rv_wrt(p, G, X) → simple_rv(p, X)"), t25))
+  thm_store.set("SIMPLE_RV_WRT_IMP_SIMPLE_RV", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ X : (A) -> Real, sub_sigma_algebra(p, G) && simple_rv_wrt(p, G, X) → simple_rv(p, X)"), t25))
 }
-
-///|
-let simple_rv_wrt_imp_simple_rv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_RV_WRT_IMP_SIMPLE_RV")
 
 ///|
 /// `SIMPLE_RV_WRT_IMP_SIMPLE_RV`
 pub fn simple_rv_wrt_imp_simple_rv() -> @kernel.Thm {
-  simple_rv_wrt_imp_simple_rv_c.get()
+  thm_store.get("SIMPLE_RV_WRT_IMP_SIMPLE_RV")
 }
 
 ///|
 /// SUB_SIGMA_ALGEBRA_INTER
 fn step_10() -> Unit raise {
   let t26 = @meson.meson_tac(@list.List([sub_sigma_algebra(), @probability_measure.sigma_algebra_inter()]))
-  sub_sigma_algebra_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sub_sigma_algebra(p, G) && IN(a, G) && IN(b, G) → IN(INTER(a, b), G)"), t26))
+  thm_store.set("SUB_SIGMA_ALGEBRA_INTER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sub_sigma_algebra(p, G) && IN(a, G) && IN(b, G) → IN(INTER(a, b), G)"), t26))
 }
-
-///|
-let sub_sigma_algebra_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_SIGMA_ALGEBRA_INTER")
 
 ///|
 /// `SUB_SIGMA_ALGEBRA_INTER`
 pub fn sub_sigma_algebra_inter() -> @kernel.Thm {
-  sub_sigma_algebra_inter_c.get()
+  thm_store.get("SUB_SIGMA_ALGEBRA_INTER")
 }
 
 ///|
 /// SUB_SIGMA_ALGEBRA_UNION
 fn step_11() -> Unit raise {
   let t27 = @meson.meson_tac(@list.List([sub_sigma_algebra(), @probability_measure.sigma_algebra_union()]))
-  sub_sigma_algebra_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sub_sigma_algebra(p, G) && IN(a, G) && IN(b, G) → IN(UNION(a, b), G)"), t27))
+  thm_store.set("SUB_SIGMA_ALGEBRA_UNION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sub_sigma_algebra(p, G) && IN(a, G) && IN(b, G) → IN(UNION(a, b), G)"), t27))
 }
-
-///|
-let sub_sigma_algebra_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_SIGMA_ALGEBRA_UNION")
 
 ///|
 /// `SUB_SIGMA_ALGEBRA_UNION`
 pub fn sub_sigma_algebra_union() -> @kernel.Thm {
-  sub_sigma_algebra_union_c.get()
+  thm_store.get("SUB_SIGMA_ALGEBRA_UNION")
 }
 
 ///|
 /// SUB_SIGMA_ALGEBRA_DIFF
 fn step_12() -> Unit raise {
   let t28 = @meson.meson_tac(@list.List([sub_sigma_algebra(), @probability_measure.sigma_algebra_diff()]))
-  sub_sigma_algebra_diff_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sub_sigma_algebra(p, G) && IN(a, G) && IN(b, G) → IN(DIFF(a, b), G)"), t28))
+  thm_store.set("SUB_SIGMA_ALGEBRA_DIFF", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sub_sigma_algebra(p, G) && IN(a, G) && IN(b, G) → IN(DIFF(a, b), G)"), t28))
 }
-
-///|
-let sub_sigma_algebra_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_SIGMA_ALGEBRA_DIFF")
 
 ///|
 /// `SUB_SIGMA_ALGEBRA_DIFF`
 pub fn sub_sigma_algebra_diff() -> @kernel.Thm {
-  sub_sigma_algebra_diff_c.get()
+  thm_store.get("SUB_SIGMA_ALGEBRA_DIFF")
 }
 
 ///|
@@ -224,121 +191,97 @@ fn step_13() -> Unit raise {
     }
   })
   let t35 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t32), t33), t34)
-  sub_sigma_algebra_compl_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, sub_sigma_algebra(p, G) && IN(a, G) → IN(DIFF(prob_carrier(p), a), G)"), t35))
+  thm_store.set("SUB_SIGMA_ALGEBRA_COMPL", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, sub_sigma_algebra(p, G) && IN(a, G) → IN(DIFF(prob_carrier(p), a), G)"), t35))
 }
-
-///|
-let sub_sigma_algebra_compl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_SIGMA_ALGEBRA_COMPL")
 
 ///|
 /// `SUB_SIGMA_ALGEBRA_COMPL`
 pub fn sub_sigma_algebra_compl() -> @kernel.Thm {
-  sub_sigma_algebra_compl_c.get()
+  thm_store.get("SUB_SIGMA_ALGEBRA_COMPL")
 }
 
 ///|
 /// filtration
 fn step_14() -> Unit raise {
-  filtration_c.set(@pair.new_definition(@term_syntax.parse_term("(filtration : (Prob_space[A], (Num, (A) -> Bool) -> Bool) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool)) == ((∀ n : Num, sub_sigma_algebra(p, FF(n))) && (∀ m : Num, ∀ n : Num, m <= n → SUBSET(FF(m), FF(n))))")))
+  thm_store.set("filtration", @pair.new_definition(@term_syntax.parse_term("(filtration : (Prob_space[A], (Num, (A) -> Bool) -> Bool) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool)) == ((∀ n : Num, sub_sigma_algebra(p, FF(n))) && (∀ m : Num, ∀ n : Num, m <= n → SUBSET(FF(m), FF(n))))")))
 }
-
-///|
-let filtration_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("filtration")
 
 ///|
 /// `filtration`
 pub fn filtration() -> @kernel.Thm {
-  filtration_c.get()
+  thm_store.get("filtration")
 }
 
 ///|
 /// adapted
 fn step_15() -> Unit raise {
-  adapted_c.set(@pair.new_definition(@term_syntax.parse_term("(adapted : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (∀ n : Num, measurable_wrt(p, FF(n), X(n)))")))
+  thm_store.set("adapted", @pair.new_definition(@term_syntax.parse_term("(adapted : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (∀ n : Num, measurable_wrt(p, FF(n), X(n)))")))
 }
-
-///|
-let adapted_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("adapted")
 
 ///|
 /// `adapted`
 pub fn adapted() -> @kernel.Thm {
-  adapted_c.get()
+  thm_store.get("adapted")
 }
 
 ///|
 /// simple_adapted
 fn step_16() -> Unit raise {
-  simple_adapted_c.set(@pair.new_definition(@term_syntax.parse_term("(simple_adapted : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (adapted(p, FF, X) && (∀ n : Num, FINITE({X(n, (x : A)) | IN(x, prob_carrier(p))})))")))
+  thm_store.set("simple_adapted", @pair.new_definition(@term_syntax.parse_term("(simple_adapted : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (adapted(p, FF, X) && (∀ n : Num, FINITE({X(n, (x : A)) | IN(x, prob_carrier(p))})))")))
 }
-
-///|
-let simple_adapted_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simple_adapted")
 
 ///|
 /// `simple_adapted`
 pub fn simple_adapted() -> @kernel.Thm {
-  simple_adapted_c.get()
+  thm_store.get("simple_adapted")
 }
 
 ///|
 /// natural_filtration
 fn step_17() -> Unit raise {
-  natural_filtration_c.set(@pair.new_definition(@term_syntax.parse_term("(natural_filtration : (Prob_space[A], (Num, A) -> Real, Num, (A) -> Bool) -> Bool)((p : Prob_space[A]), (X : (Num, A) -> Real), (n : Num)) == sigma_generated(prob_carrier(p), UNIONS(IMAGE((k : Num) => {{(x : A) | IN(x, prob_carrier(p)) && X(k, x) <= (v : Real)} | IN(v, UNIV)}, op_dot_dot(0, n))))")))
+  thm_store.set("natural_filtration", @pair.new_definition(@term_syntax.parse_term("(natural_filtration : (Prob_space[A], (Num, A) -> Real, Num, (A) -> Bool) -> Bool)((p : Prob_space[A]), (X : (Num, A) -> Real), (n : Num)) == sigma_generated(prob_carrier(p), UNIONS(IMAGE((k : Num) => {{(x : A) | IN(x, prob_carrier(p)) && X(k, x) <= (v : Real)} | IN(v, UNIV)}, op_dot_dot(0, n))))")))
 }
-
-///|
-let natural_filtration_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("natural_filtration")
 
 ///|
 /// `natural_filtration`
 pub fn natural_filtration() -> @kernel.Thm {
-  natural_filtration_c.get()
+  thm_store.get("natural_filtration")
 }
 
 ///|
 /// simple_martingale
 fn step_18() -> Unit raise {
-  simple_martingale_c.set(@pair.new_definition(@term_syntax.parse_term("(simple_martingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && simple_adapted(p, FF, X) && (∀ n : Num, simple_rv(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) == simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x))))")))
+  thm_store.set("simple_martingale", @pair.new_definition(@term_syntax.parse_term("(simple_martingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && simple_adapted(p, FF, X) && (∀ n : Num, simple_rv(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) == simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x))))")))
 }
-
-///|
-let simple_martingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simple_martingale")
 
 ///|
 /// `simple_martingale`
 pub fn simple_martingale() -> @kernel.Thm {
-  simple_martingale_c.get()
+  thm_store.get("simple_martingale")
 }
 
 ///|
 /// simple_submartingale
 fn step_19() -> Unit raise {
-  simple_submartingale_c.set(@pair.new_definition(@term_syntax.parse_term("(simple_submartingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && simple_adapted(p, FF, X) && (∀ n : Num, simple_rv(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) <= simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x))))")))
+  thm_store.set("simple_submartingale", @pair.new_definition(@term_syntax.parse_term("(simple_submartingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && simple_adapted(p, FF, X) && (∀ n : Num, simple_rv(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) <= simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x))))")))
 }
-
-///|
-let simple_submartingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simple_submartingale")
 
 ///|
 /// `simple_submartingale`
 pub fn simple_submartingale() -> @kernel.Thm {
-  simple_submartingale_c.get()
+  thm_store.get("simple_submartingale")
 }
 
 ///|
 /// simple_supermartingale
 fn step_20() -> Unit raise {
-  simple_supermartingale_c.set(@pair.new_definition(@term_syntax.parse_term("(simple_supermartingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && simple_adapted(p, FF, X) && (∀ n : Num, simple_rv(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) <= simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x))))")))
+  thm_store.set("simple_supermartingale", @pair.new_definition(@term_syntax.parse_term("(simple_supermartingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && simple_adapted(p, FF, X) && (∀ n : Num, simple_rv(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) <= simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x))))")))
 }
-
-///|
-let simple_supermartingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simple_supermartingale")
 
 ///|
 /// `simple_supermartingale`
 pub fn simple_supermartingale() -> @kernel.Thm {
-  simple_supermartingale_c.get()
+  thm_store.get("simple_supermartingale")
 }
 
 ///|
@@ -346,16 +289,13 @@ pub fn simple_supermartingale() -> @kernel.Thm {
 fn step_21() -> Unit raise {
   let t36 = @meson.meson_tac(@list.List([@realax.real_le_refl()]))
   let t37 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simple_martingale(), simple_submartingale()])), t36)
-  simple_martingale_imp_submartingale_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) → simple_submartingale(p, FF, X)"), t37))
+  thm_store.set("SIMPLE_MARTINGALE_IMP_SUBMARTINGALE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) → simple_submartingale(p, FF, X)"), t37))
 }
-
-///|
-let simple_martingale_imp_submartingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_MARTINGALE_IMP_SUBMARTINGALE")
 
 ///|
 /// `SIMPLE_MARTINGALE_IMP_SUBMARTINGALE`
 pub fn simple_martingale_imp_submartingale() -> @kernel.Thm {
-  simple_martingale_imp_submartingale_c.get()
+  thm_store.get("SIMPLE_MARTINGALE_IMP_SUBMARTINGALE")
 }
 
 ///|
@@ -363,16 +303,13 @@ pub fn simple_martingale_imp_submartingale() -> @kernel.Thm {
 fn step_22() -> Unit raise {
   let t38 = @meson.meson_tac(@list.List([@realax.real_le_refl()]))
   let t39 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simple_martingale(), simple_supermartingale()])), t38)
-  simple_martingale_imp_supermartingale_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) → simple_supermartingale(p, FF, X)"), t39))
+  thm_store.set("SIMPLE_MARTINGALE_IMP_SUPERMARTINGALE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) → simple_supermartingale(p, FF, X)"), t39))
 }
-
-///|
-let simple_martingale_imp_supermartingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_MARTINGALE_IMP_SUPERMARTINGALE")
 
 ///|
 /// `SIMPLE_MARTINGALE_IMP_SUPERMARTINGALE`
 pub fn simple_martingale_imp_supermartingale() -> @kernel.Thm {
-  simple_martingale_imp_supermartingale_c.get()
+  thm_store.get("SIMPLE_MARTINGALE_IMP_SUPERMARTINGALE")
 }
 
 ///|
@@ -382,32 +319,26 @@ fn step_23() -> Unit raise {
   let t41 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simple_submartingale(), simple_supermartingale(), simple_martingale()])), t40)
   let t42 = @list.List([@meson.meson_tac(@list.List([simple_martingale_imp_submartingale(), simple_martingale_imp_supermartingale()])), t41])
   let t43 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t42)
-  simple_martingale_sub_super_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) == (simple_submartingale(p, FF, X) && simple_supermartingale(p, FF, X))"), t43))
+  thm_store.set("SIMPLE_MARTINGALE_SUB_SUPER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) == (simple_submartingale(p, FF, X) && simple_supermartingale(p, FF, X))"), t43))
 }
-
-///|
-let simple_martingale_sub_super_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_MARTINGALE_SUB_SUPER")
 
 ///|
 /// `SIMPLE_MARTINGALE_SUB_SUPER`
 pub fn simple_martingale_sub_super() -> @kernel.Thm {
-  simple_martingale_sub_super_c.get()
+  thm_store.get("SIMPLE_MARTINGALE_SUB_SUPER")
 }
 
 ///|
 /// FILTRATION_MONO
 fn step_24() -> Unit raise {
   let t44 = @simp.simp_tac(@list.List([filtration()]))
-  filtration_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ m : Num, ∀ n : Num, filtration(p, FF) && m <= n → SUBSET(FF(m), FF(n))"), t44))
+  thm_store.set("FILTRATION_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ m : Num, ∀ n : Num, filtration(p, FF) && m <= n → SUBSET(FF(m), FF(n))"), t44))
 }
-
-///|
-let filtration_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FILTRATION_MONO")
 
 ///|
 /// `FILTRATION_MONO`
 pub fn filtration_mono() -> @kernel.Thm {
-  filtration_mono_c.get()
+  thm_store.get("FILTRATION_MONO")
 }
 
 ///|
@@ -427,46 +358,37 @@ fn step_25() -> Unit raise {
   let t46 = @tactics.try_tac(@tactics.beta_tac)
   let t45 = @simp.rewrite_tac(@list.List([simple_martingale()]))
   let t57 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t45), t46), t47), @tactics.conj_tac), t56)
-  simple_martingale_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ c : Real, filtration(p, FF) → simple_martingale(p, FF, (n : Num) => (x : A) => c)"), t57))
+  thm_store.set("SIMPLE_MARTINGALE_CONST", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ c : Real, filtration(p, FF) → simple_martingale(p, FF, (n : Num) => (x : A) => c)"), t57))
 }
-
-///|
-let simple_martingale_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_MARTINGALE_CONST")
 
 ///|
 /// `SIMPLE_MARTINGALE_CONST`
 pub fn simple_martingale_const() -> @kernel.Thm {
-  simple_martingale_const_c.get()
+  thm_store.get("SIMPLE_MARTINGALE_CONST")
 }
 
 ///|
 /// stopping_time
 fn step_26() -> Unit raise {
-  stopping_time_c.set(@pair.new_definition(@term_syntax.parse_term("(stopping_time : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (A) -> Num) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (tau : (A) -> Num)) == (∀ n : Num, IN({(x : A) | IN(x, prob_carrier(p)) && tau(x) <= n}, FF(n)))")))
+  thm_store.set("stopping_time", @pair.new_definition(@term_syntax.parse_term("(stopping_time : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (A) -> Num) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (tau : (A) -> Num)) == (∀ n : Num, IN({(x : A) | IN(x, prob_carrier(p)) && tau(x) <= n}, FF(n)))")))
 }
-
-///|
-let stopping_time_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("stopping_time")
 
 ///|
 /// `stopping_time`
 pub fn stopping_time() -> @kernel.Thm {
-  stopping_time_c.get()
+  thm_store.get("stopping_time")
 }
 
 ///|
 /// bounded_stopping_time
 fn step_27() -> Unit raise {
-  bounded_stopping_time_c.set(@pair.new_definition(@term_syntax.parse_term("(bounded_stopping_time : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (A) -> Num, Num) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (tau : (A) -> Num), (N : Num)) == (stopping_time(p, FF, tau) && (∀ x : A, IN(x, prob_carrier(p)) → tau(x) <= N))")))
+  thm_store.set("bounded_stopping_time", @pair.new_definition(@term_syntax.parse_term("(bounded_stopping_time : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (A) -> Num, Num) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (tau : (A) -> Num), (N : Num)) == (stopping_time(p, FF, tau) && (∀ x : A, IN(x, prob_carrier(p)) → tau(x) <= N))")))
 }
-
-///|
-let bounded_stopping_time_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bounded_stopping_time")
 
 ///|
 /// `bounded_stopping_time`
 pub fn bounded_stopping_time() -> @kernel.Thm {
-  bounded_stopping_time_c.get()
+  thm_store.get("bounded_stopping_time")
 }
 
 ///|
@@ -488,16 +410,13 @@ fn step_28() -> Unit raise {
   let t59 = @simp.rewrite_tac(@list.List([]))
   let t58 = @tactics.repeat_tac(@tactics.gen_tac)
   let t70 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([simple_martingale()])), t58), @tactics.strip_tac), @nums.induct_tac), t59), t62), t63), t67), t68), t69)
-  simple_martingale_expectation_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) → (∀ n : Num, simple_expectation(p, X(n)) == simple_expectation(p, X(0)))"), t70))
+  thm_store.set("SIMPLE_MARTINGALE_EXPECTATION_CONST", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) → (∀ n : Num, simple_expectation(p, X(n)) == simple_expectation(p, X(0)))"), t70))
 }
-
-///|
-let simple_martingale_expectation_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_MARTINGALE_EXPECTATION_CONST")
 
 ///|
 /// `SIMPLE_MARTINGALE_EXPECTATION_CONST`
 pub fn simple_martingale_expectation_const() -> @kernel.Thm {
-  simple_martingale_expectation_const_c.get()
+  thm_store.get("SIMPLE_MARTINGALE_EXPECTATION_CONST")
 }
 
 ///|
@@ -514,16 +433,13 @@ fn step_29() -> Unit raise {
   let t72 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@expectation.simple_expectation_mul_indicator_carrier())]))
   let t71 = @tactics.repeat_tac(@tactics.gen_tac)
   let t79 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([simple_submartingale()])), t71), @tactics.strip_tac), @tactics.gen_tac), t72), t76), t77), t78)
-  simple_submartingale_expectation_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_submartingale(p, FF, X) → (∀ n : Num, simple_expectation(p, X(n)) <= simple_expectation(p, X(SUC(n))))"), t79))
+  thm_store.set("SIMPLE_SUBMARTINGALE_EXPECTATION_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_submartingale(p, FF, X) → (∀ n : Num, simple_expectation(p, X(n)) <= simple_expectation(p, X(SUC(n))))"), t79))
 }
-
-///|
-let simple_submartingale_expectation_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUBMARTINGALE_EXPECTATION_MONO")
 
 ///|
 /// `SIMPLE_SUBMARTINGALE_EXPECTATION_MONO`
 pub fn simple_submartingale_expectation_mono() -> @kernel.Thm {
-  simple_submartingale_expectation_mono_c.get()
+  thm_store.get("SIMPLE_SUBMARTINGALE_EXPECTATION_MONO")
 }
 
 ///|
@@ -540,16 +456,13 @@ fn step_30() -> Unit raise {
   let t81 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@expectation.simple_expectation_mul_indicator_carrier())]))
   let t80 = @tactics.repeat_tac(@tactics.gen_tac)
   let t88 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([simple_supermartingale()])), t80), @tactics.strip_tac), @tactics.gen_tac), t81), t85), t86), t87)
-  simple_supermartingale_expectation_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_supermartingale(p, FF, X) → (∀ n : Num, simple_expectation(p, X(SUC(n))) <= simple_expectation(p, X(n)))"), t88))
+  thm_store.set("SIMPLE_SUPERMARTINGALE_EXPECTATION_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_supermartingale(p, FF, X) → (∀ n : Num, simple_expectation(p, X(SUC(n))) <= simple_expectation(p, X(n)))"), t88))
 }
-
-///|
-let simple_supermartingale_expectation_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUPERMARTINGALE_EXPECTATION_MONO")
 
 ///|
 /// `SIMPLE_SUPERMARTINGALE_EXPECTATION_MONO`
 pub fn simple_supermartingale_expectation_mono() -> @kernel.Thm {
-  simple_supermartingale_expectation_mono_c.get()
+  thm_store.get("SIMPLE_SUPERMARTINGALE_EXPECTATION_MONO")
 }
 
 ///|
@@ -570,16 +483,13 @@ fn step_31() -> Unit raise {
   let t90 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(n : Num) - (m : Num)")), @int.asm_arith_tac), @tactics.all_tac])
   let t89 = @tactics.subgoal_then(@term_syntax.parse_term("∃ k : Num, (n : Num) == (m : Num) + k"), @tactics.choose_tac)
   let t103 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t89), t90), t91), t93), @nums.induct_tac), t102)
-  simple_submartingale_expectation_increasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_submartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, m <= n → simple_expectation(p, X(m)) <= simple_expectation(p, X(n)))"), t103))
+  thm_store.set("SIMPLE_SUBMARTINGALE_EXPECTATION_INCREASING", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_submartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, m <= n → simple_expectation(p, X(m)) <= simple_expectation(p, X(n)))"), t103))
 }
-
-///|
-let simple_submartingale_expectation_increasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUBMARTINGALE_EXPECTATION_INCREASING")
 
 ///|
 /// `SIMPLE_SUBMARTINGALE_EXPECTATION_INCREASING`
 pub fn simple_submartingale_expectation_increasing() -> @kernel.Thm {
-  simple_submartingale_expectation_increasing_c.get()
+  thm_store.get("SIMPLE_SUBMARTINGALE_EXPECTATION_INCREASING")
 }
 
 ///|
@@ -600,16 +510,13 @@ fn step_32() -> Unit raise {
   let t105 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(n : Num) - (m : Num)")), @int.asm_arith_tac), @tactics.all_tac])
   let t104 = @tactics.subgoal_then(@term_syntax.parse_term("∃ k : Num, (n : Num) == (m : Num) + k"), @tactics.choose_tac)
   let t118 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t104), t105), t106), t108), @nums.induct_tac), t117)
-  simple_supermartingale_expectation_decreasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_supermartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, m <= n → simple_expectation(p, X(n)) <= simple_expectation(p, X(m)))"), t118))
+  thm_store.set("SIMPLE_SUPERMARTINGALE_EXPECTATION_DECREASING", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_supermartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, m <= n → simple_expectation(p, X(n)) <= simple_expectation(p, X(m)))"), t118))
 }
-
-///|
-let simple_supermartingale_expectation_decreasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUPERMARTINGALE_EXPECTATION_DECREASING")
 
 ///|
 /// `SIMPLE_SUPERMARTINGALE_EXPECTATION_DECREASING`
 pub fn simple_supermartingale_expectation_decreasing() -> @kernel.Thm {
-  simple_supermartingale_expectation_decreasing_c.get()
+  thm_store.get("SIMPLE_SUPERMARTINGALE_EXPECTATION_DECREASING")
 }
 
 ///|
@@ -617,61 +524,49 @@ pub fn simple_supermartingale_expectation_decreasing() -> @kernel.Thm {
 fn step_33() -> Unit raise {
   let t119 = @meson.meson_tac(@list.List([]))
   let t120 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simple_martingale()])), t119)
-  simple_martingale_cond_exp_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) → (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) == simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)))"), t120))
+  thm_store.set("SIMPLE_MARTINGALE_COND_EXP", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) → (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) == simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)))"), t120))
 }
-
-///|
-let simple_martingale_cond_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_MARTINGALE_COND_EXP")
 
 ///|
 /// `SIMPLE_MARTINGALE_COND_EXP`
 pub fn simple_martingale_cond_exp() -> @kernel.Thm {
-  simple_martingale_cond_exp_c.get()
+  thm_store.get("SIMPLE_MARTINGALE_COND_EXP")
 }
 
 ///|
 /// martingale_transform
 fn step_34() -> Unit raise {
-  martingale_transform_c.set(@pair.new_definition(@term_syntax.parse_term("(martingale_transform : ((Num, A) -> Real, (Num, A) -> Real, Num, A) -> Real)((H : (Num, A) -> Real), (X : (Num, A) -> Real), (n : Num), (x : A)) == sum(op_dot_dot(0, n - 1), (i : Num) => H(i, x) * (X(i + 1, x) - X(i, x)))")))
+  thm_store.set("martingale_transform", @pair.new_definition(@term_syntax.parse_term("(martingale_transform : ((Num, A) -> Real, (Num, A) -> Real, Num, A) -> Real)((H : (Num, A) -> Real), (X : (Num, A) -> Real), (n : Num), (x : A)) == sum(op_dot_dot(0, n - 1), (i : Num) => H(i, x) * (X(i + 1, x) - X(i, x)))")))
 }
-
-///|
-let martingale_transform_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("martingale_transform")
 
 ///|
 /// `martingale_transform`
 pub fn martingale_transform() -> @kernel.Thm {
-  martingale_transform_c.get()
+  thm_store.get("martingale_transform")
 }
 
 ///|
 /// predictable
 fn step_35() -> Unit raise {
-  predictable_c.set(@pair.new_definition(@term_syntax.parse_term("(predictable : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (H : (Num, A) -> Real)) == (simple_rv_wrt(p, FF(0), H(0)) && (∀ n : Num, simple_rv_wrt(p, FF(n), H(SUC(n)))))")))
+  thm_store.set("predictable", @pair.new_definition(@term_syntax.parse_term("(predictable : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (H : (Num, A) -> Real)) == (simple_rv_wrt(p, FF(0), H(0)) && (∀ n : Num, simple_rv_wrt(p, FF(n), H(SUC(n)))))")))
 }
-
-///|
-let predictable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("predictable")
 
 ///|
 /// `predictable`
 pub fn predictable() -> @kernel.Thm {
-  predictable_c.get()
+  thm_store.get("predictable")
 }
 
 ///|
 /// stopped_process
 fn step_36() -> Unit raise {
-  stopped_process_c.set(@pair.new_definition(@term_syntax.parse_term("(stopped_process : ((Num, A) -> Real, (A) -> Num, Num, A) -> Real)((X : (Num, A) -> Real), (tau : (A) -> Num), (n : Num), (x : A)) == X(MIN(n, tau(x)), x)")))
+  thm_store.set("stopped_process", @pair.new_definition(@term_syntax.parse_term("(stopped_process : ((Num, A) -> Real, (A) -> Num, Num, A) -> Real)((X : (Num, A) -> Real), (tau : (A) -> Num), (n : Num), (x : A)) == X(MIN(n, tau(x)), x)")))
 }
-
-///|
-let stopped_process_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("stopped_process")
 
 ///|
 /// `stopped_process`
 pub fn stopped_process() -> @kernel.Thm {
-  stopped_process_c.get()
+  thm_store.get("stopped_process")
 }
 
 ///|
@@ -689,32 +584,26 @@ fn step_37() -> Unit raise {
   })
   let t121 = @tactics.repeat_tac(@tactics.gen_tac)
   let t130 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([stopping_time(), filtration()])), t121), @tactics.strip_tac), @tactics.gen_tac), t125), t129)
-  stopping_time_indicator_predictable_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ tau : (A) -> Num, stopping_time(p, FF, tau) && filtration(p, FF) → (∀ n : Num, IN({(x : A) | IN(x, prob_carrier(p)) && tau(x) > n}, FF(n)))"), t130))
+  thm_store.set("STOPPING_TIME_INDICATOR_PREDICTABLE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ tau : (A) -> Num, stopping_time(p, FF, tau) && filtration(p, FF) → (∀ n : Num, IN({(x : A) | IN(x, prob_carrier(p)) && tau(x) > n}, FF(n)))"), t130))
 }
-
-///|
-let stopping_time_indicator_predictable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STOPPING_TIME_INDICATOR_PREDICTABLE")
 
 ///|
 /// `STOPPING_TIME_INDICATOR_PREDICTABLE`
 pub fn stopping_time_indicator_predictable() -> @kernel.Thm {
-  stopping_time_indicator_predictable_c.get()
+  thm_store.get("STOPPING_TIME_INDICATOR_PREDICTABLE")
 }
 
 ///|
 /// STOPPED_PROCESS_ZERO
 fn step_38() -> Unit raise {
   let t131 = @simp.rewrite_tac(@list.List([stopped_process(), @arith.min(), @arith.le_0()]))
-  stopped_process_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ x : A, stopped_process(X, tau, 0, x) == X(0, x)"), t131))
+  thm_store.set("STOPPED_PROCESS_ZERO", @tactics.prove(@term_syntax.parse_term("∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ x : A, stopped_process(X, tau, 0, x) == X(0, x)"), t131))
 }
-
-///|
-let stopped_process_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STOPPED_PROCESS_ZERO")
 
 ///|
 /// `STOPPED_PROCESS_ZERO`
 pub fn stopped_process_zero() -> @kernel.Thm {
-  stopped_process_zero_c.get()
+  thm_store.get("STOPPED_PROCESS_ZERO")
 }
 
 ///|
@@ -753,16 +642,13 @@ fn step_39() -> Unit raise {
   let t133 = @class.asm_cases_tac(@term_syntax.parse_term("(tau : (A) -> Num)((x : A)) > (n : Num)"))
   let t132 = @simp.rewrite_tac(@list.List([stopped_process()]))
   let t156 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t132), t133), t155)
-  stopped_process_increment_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ n : Num, ∀ x : A, stopped_process(X, tau, SUC(n), x) - stopped_process(X, tau, n, x) == (if tau(x) > n { X(SUC(n), x) - X(n, x) } else { real_of_num(0) })"), t156))
+  thm_store.set("STOPPED_PROCESS_INCREMENT", @tactics.prove(@term_syntax.parse_term("∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ n : Num, ∀ x : A, stopped_process(X, tau, SUC(n), x) - stopped_process(X, tau, n, x) == (if tau(x) > n { X(SUC(n), x) - X(n, x) } else { real_of_num(0) })"), t156))
 }
-
-///|
-let stopped_process_increment_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STOPPED_PROCESS_INCREMENT")
 
 ///|
 /// `STOPPED_PROCESS_INCREMENT`
 pub fn stopped_process_increment() -> @kernel.Thm {
-  stopped_process_increment_c.get()
+  thm_store.get("STOPPED_PROCESS_INCREMENT")
 }
 
 ///|
@@ -790,16 +676,13 @@ fn step_40() -> Unit raise {
   })
   let t157 = @tactics.match_mp_tac(@expectation.simple_rv_indicator())
   let t173 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t157), t160), t164), t172)
-  simple_rv_stopping_time_indicator_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ tau : (A) -> Num, stopping_time(p, FF, tau) && filtration(p, FF) → (∀ n : Num, simple_rv(p, indicator_fn({(x : A) | IN(x, prob_carrier(p)) && tau(x) > n})))"), t173))
+  thm_store.set("SIMPLE_RV_STOPPING_TIME_INDICATOR", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ tau : (A) -> Num, stopping_time(p, FF, tau) && filtration(p, FF) → (∀ n : Num, simple_rv(p, indicator_fn({(x : A) | IN(x, prob_carrier(p)) && tau(x) > n})))"), t173))
 }
-
-///|
-let simple_rv_stopping_time_indicator_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_RV_STOPPING_TIME_INDICATOR")
 
 ///|
 /// `SIMPLE_RV_STOPPING_TIME_INDICATOR`
 pub fn simple_rv_stopping_time_indicator() -> @kernel.Thm {
-  simple_rv_stopping_time_indicator_c.get()
+  thm_store.get("SIMPLE_RV_STOPPING_TIME_INDICATOR")
 }
 
 ///|
@@ -826,16 +709,13 @@ fn step_41() -> Unit raise {
   let t189 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(a : Real)")), t178), t181), t188])
   let t174 = @simp.rewrite_tac(@list.List([@expectation.simple_rv(), @random_variables.random_variable()]))
   let t190 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t174), @tactics.strip_tac), @tactics.conj_tac), t189)
-  simple_rv_ext_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, ∀ g : (A) -> Real, (∀ x : A, IN(x, prob_carrier(p)) → f(x) == g(x)) && simple_rv(p, g) → simple_rv(p, f)"), t190))
+  thm_store.set("SIMPLE_RV_EXT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, ∀ g : (A) -> Real, (∀ x : A, IN(x, prob_carrier(p)) → f(x) == g(x)) && simple_rv(p, g) → simple_rv(p, f)"), t190))
 }
-
-///|
-let simple_rv_ext_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_RV_EXT")
 
 ///|
 /// `SIMPLE_RV_EXT`
 pub fn simple_rv_ext() -> @kernel.Thm {
-  simple_rv_ext_c.get()
+  thm_store.get("SIMPLE_RV_EXT")
 }
 
 ///|
@@ -868,16 +748,13 @@ fn step_42() -> Unit raise {
     }
   }), t195), t213])
   let t215 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @nums.induct_tac), t214)
-  simple_rv_stopped_process_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, (∀ n : Num, simple_rv(p, X(n))) && stopping_time(p, FF, tau) && filtration(p, FF) → (∀ n : Num, simple_rv(p, stopped_process(X, tau, n)))"), t215))
+  thm_store.set("SIMPLE_RV_STOPPED_PROCESS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, (∀ n : Num, simple_rv(p, X(n))) && stopping_time(p, FF, tau) && filtration(p, FF) → (∀ n : Num, simple_rv(p, stopped_process(X, tau, n)))"), t215))
 }
-
-///|
-let simple_rv_stopped_process_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_RV_STOPPED_PROCESS")
 
 ///|
 /// `SIMPLE_RV_STOPPED_PROCESS`
 pub fn simple_rv_stopped_process() -> @kernel.Thm {
-  simple_rv_stopped_process_c.get()
+  thm_store.get("SIMPLE_RV_STOPPED_PROCESS")
 }
 
 ///|
@@ -1005,16 +882,13 @@ fn step_43() -> Unit raise {
     }
   })
   let t311 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t219), t220), t224), t225), t229), t230), t234), t235), @nums.induct_tac), t310)
-  simple_doob_optional_stopping_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_martingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, simple_expectation(p, stopped_process(X, tau, n)) == simple_expectation(p, X(0)))"), t311))
+  thm_store.set("SIMPLE_DOOB_OPTIONAL_STOPPING_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_martingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, simple_expectation(p, stopped_process(X, tau, n)) == simple_expectation(p, X(0)))"), t311))
 }
-
-///|
-let simple_doob_optional_stopping_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_DOOB_OPTIONAL_STOPPING_BOUNDED")
 
 ///|
 /// `SIMPLE_DOOB_OPTIONAL_STOPPING_BOUNDED`
 pub fn simple_doob_optional_stopping_bounded() -> @kernel.Thm {
-  simple_doob_optional_stopping_bounded_c.get()
+  thm_store.get("SIMPLE_DOOB_OPTIONAL_STOPPING_BOUNDED")
 }
 
 ///|
@@ -1137,16 +1011,13 @@ fn step_44() -> Unit raise {
     }
   })
   let t405 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t315), t316), t320), t321), t325), t326), @nums.induct_tac), t404)
-  simple_submartingale_optional_stopping_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_submartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, simple_expectation(p, X(0)) <= simple_expectation(p, stopped_process(X, tau, n)))"), t405))
+  thm_store.set("SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_submartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, simple_expectation(p, X(0)) <= simple_expectation(p, stopped_process(X, tau, n)))"), t405))
 }
-
-///|
-let simple_submartingale_optional_stopping_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE")
 
 ///|
 /// `SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE`
 pub fn simple_submartingale_optional_stopping_ge() -> @kernel.Thm {
-  simple_submartingale_optional_stopping_ge_c.get()
+  thm_store.get("SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE")
 }
 
 ///|
@@ -1269,16 +1140,13 @@ fn step_45() -> Unit raise {
     }
   })
   let t499 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t409), t410), t414), t415), t419), t420), @nums.induct_tac), t498)
-  simple_supermartingale_optional_stopping_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_supermartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, simple_expectation(p, stopped_process(X, tau, n)) <= simple_expectation(p, X(0)))"), t499))
+  thm_store.set("SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_supermartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, simple_expectation(p, stopped_process(X, tau, n)) <= simple_expectation(p, X(0)))"), t499))
 }
-
-///|
-let simple_supermartingale_optional_stopping_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE")
 
 ///|
 /// `SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE`
 pub fn simple_supermartingale_optional_stopping_le() -> @kernel.Thm {
-  simple_supermartingale_optional_stopping_le_c.get()
+  thm_store.get("SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE")
 }
 
 ///|
@@ -1286,16 +1154,13 @@ pub fn simple_supermartingale_optional_stopping_le() -> @kernel.Thm {
 fn step_46() -> Unit raise {
   let t500 = @sets.set_tac(@list.List([]))
   let t501 = @tactics.then_tac(@simp.rewrite_tac(@list.List([measurable_wrt()])), t500)
-  measurable_wrt_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G1 : ((A) -> Bool) -> Bool, ∀ G2 : ((A) -> Bool) -> Bool, ∀ X : (A) -> Real, measurable_wrt(p, G1, X) && SUBSET(G1, G2) → measurable_wrt(p, G2, X)"), t501))
+  thm_store.set("MEASURABLE_WRT_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G1 : ((A) -> Bool) -> Bool, ∀ G2 : ((A) -> Bool) -> Bool, ∀ X : (A) -> Real, measurable_wrt(p, G1, X) && SUBSET(G1, G2) → measurable_wrt(p, G2, X)"), t501))
 }
-
-///|
-let measurable_wrt_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURABLE_WRT_MONO")
 
 ///|
 /// `MEASURABLE_WRT_MONO`
 pub fn measurable_wrt_mono() -> @kernel.Thm {
-  measurable_wrt_mono_c.get()
+  thm_store.get("MEASURABLE_WRT_MONO")
 }
 
 ///|
@@ -1330,16 +1195,13 @@ fn step_47() -> Unit raise {
   let t503 = @tactics.x_gen_tac(@term_syntax.parse_term("(v : Real)"))
   let t502 = @simp.rewrite_tac(@list.List([measurable_wrt()]))
   let t528 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t502), t503), t504), t508), t514), t515), t516), t517), @tactics.conj_tac), t527)
-  measurable_wrt_if_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ s : (A) -> Bool, ∀ f : (A) -> Real, ∀ g : (A) -> Real, sub_sigma_algebra(p, G) && IN(s, G) && measurable_wrt(p, G, f) && measurable_wrt(p, G, g) → measurable_wrt(p, G, (x : A) => if IN(x, s) { f(x) } else { g(x) })"), t528))
+  thm_store.set("MEASURABLE_WRT_IF", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ s : (A) -> Bool, ∀ f : (A) -> Real, ∀ g : (A) -> Real, sub_sigma_algebra(p, G) && IN(s, G) && measurable_wrt(p, G, f) && measurable_wrt(p, G, g) → measurable_wrt(p, G, (x : A) => if IN(x, s) { f(x) } else { g(x) })"), t528))
 }
-
-///|
-let measurable_wrt_if_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURABLE_WRT_IF")
 
 ///|
 /// `MEASURABLE_WRT_IF`
 pub fn measurable_wrt_if() -> @kernel.Thm {
-  measurable_wrt_if_c.get()
+  thm_store.get("MEASURABLE_WRT_IF")
 }
 
 ///|
@@ -1350,16 +1212,13 @@ fn step_48() -> Unit raise {
   let t530 = @class.asm_cases_tac(@term_syntax.parse_term("IN((x : A), (a : (A) -> Bool))"))
   let t529 = @simp.rewrite_tac(@list.List([@random_variables.indicator_fn(), @sets.in_inter()]))
   let t533 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t529), t530), t531), t532), @calc_rat.real_arith_tac)
-  indicator_fn_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (A) -> Bool, ∀ b : (A) -> Bool, ∀ x : A, indicator_fn(INTER(a, b), x) == indicator_fn(a, x) * indicator_fn(b, x)"), t533))
+  thm_store.set("INDICATOR_FN_INTER", @tactics.prove(@term_syntax.parse_term("∀ a : (A) -> Bool, ∀ b : (A) -> Bool, ∀ x : A, indicator_fn(INTER(a, b), x) == indicator_fn(a, x) * indicator_fn(b, x)"), t533))
 }
-
-///|
-let indicator_fn_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDICATOR_FN_INTER")
 
 ///|
 /// `INDICATOR_FN_INTER`
 pub fn indicator_fn_inter() -> @kernel.Thm {
-  indicator_fn_inter_c.get()
+  thm_store.get("INDICATOR_FN_INTER")
 }
 
 ///|
@@ -1378,16 +1237,13 @@ fn step_49() -> Unit raise {
   let t535 = @tactics.x_gen_tac(@term_syntax.parse_term("(v : Real)"))
   let t534 = @simp.rewrite_tac(@list.List([measurable_wrt()]))
   let t544 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t534), t535), t539), t542), t543)
-  measurable_wrt_eq_on_carrier_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ f : (A) -> Real, ∀ g : (A) -> Real, measurable_wrt(p, G, g) && (∀ x : A, IN(x, prob_carrier(p)) → f(x) == g(x)) → measurable_wrt(p, G, f)"), t544))
+  thm_store.set("MEASURABLE_WRT_EQ_ON_CARRIER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ f : (A) -> Real, ∀ g : (A) -> Real, measurable_wrt(p, G, g) && (∀ x : A, IN(x, prob_carrier(p)) → f(x) == g(x)) → measurable_wrt(p, G, f)"), t544))
 }
-
-///|
-let measurable_wrt_eq_on_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURABLE_WRT_EQ_ON_CARRIER")
 
 ///|
 /// `MEASURABLE_WRT_EQ_ON_CARRIER`
 pub fn measurable_wrt_eq_on_carrier() -> @kernel.Thm {
-  measurable_wrt_eq_on_carrier_c.get()
+  thm_store.get("MEASURABLE_WRT_EQ_ON_CARRIER")
 }
 
 ///|
@@ -1493,16 +1349,13 @@ fn step_50() -> Unit raise {
     }
   }), t548), t549), t621])
   let t623 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @nums.induct_tac), t622)
-  stopped_process_measurable_wrt_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, adapted(p, FF, X) && stopping_time(p, FF, tau) && filtration(p, FF) → (∀ n : Num, measurable_wrt(p, FF(n), stopped_process(X, tau, n)))"), t623))
+  thm_store.set("STOPPED_PROCESS_MEASURABLE_WRT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, adapted(p, FF, X) && stopping_time(p, FF, tau) && filtration(p, FF) → (∀ n : Num, measurable_wrt(p, FF(n), stopped_process(X, tau, n)))"), t623))
 }
-
-///|
-let stopped_process_measurable_wrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STOPPED_PROCESS_MEASURABLE_WRT")
 
 ///|
 /// `STOPPED_PROCESS_MEASURABLE_WRT`
 pub fn stopped_process_measurable_wrt() -> @kernel.Thm {
-  stopped_process_measurable_wrt_c.get()
+  thm_store.get("STOPPED_PROCESS_MEASURABLE_WRT")
 }
 
 ///|
@@ -1547,16 +1400,13 @@ fn step_51() -> Unit raise {
     }
   })
   let t656 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t627), t633), t637), t640), t641), @tactics.conj_tac), t655)
-  simple_adapted_stopped_process_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, simple_adapted(p, FF, X) && stopping_time(p, FF, tau) && filtration(p, FF) → simple_adapted(p, FF, stopped_process(X, tau))"), t656))
+  thm_store.set("SIMPLE_ADAPTED_STOPPED_PROCESS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, simple_adapted(p, FF, X) && stopping_time(p, FF, tau) && filtration(p, FF) → simple_adapted(p, FF, stopped_process(X, tau))"), t656))
 }
-
-///|
-let simple_adapted_stopped_process_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_ADAPTED_STOPPED_PROCESS")
 
 ///|
 /// `SIMPLE_ADAPTED_STOPPED_PROCESS`
 pub fn simple_adapted_stopped_process() -> @kernel.Thm {
-  simple_adapted_stopped_process_c.get()
+  thm_store.get("SIMPLE_ADAPTED_STOPPED_PROCESS")
 }
 
 ///|
@@ -1732,16 +1582,13 @@ fn step_52() -> Unit raise {
     }
   })
   let t794 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t660), t661), t665), t666), t670), t671), t675), t676), t680), t682), t686), t689), t690), t691), t692), @tactics.disch_tac), t696), t697), t701), t702), t703), t707), t711), t715), t748), t749), t753), t757), t761), t768), t772), t779), t783), t785), t786), t790), t791), t792), t793)
-  simple_submartingale_stopped_process_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_submartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → simple_submartingale(p, FF, stopped_process(X, tau))"), t794))
+  thm_store.set("SIMPLE_SUBMARTINGALE_STOPPED_PROCESS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_submartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → simple_submartingale(p, FF, stopped_process(X, tau))"), t794))
 }
-
-///|
-let simple_submartingale_stopped_process_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUBMARTINGALE_STOPPED_PROCESS")
 
 ///|
 /// `SIMPLE_SUBMARTINGALE_STOPPED_PROCESS`
 pub fn simple_submartingale_stopped_process() -> @kernel.Thm {
-  simple_submartingale_stopped_process_c.get()
+  thm_store.get("SIMPLE_SUBMARTINGALE_STOPPED_PROCESS")
 }
 
 ///|
@@ -1917,16 +1764,13 @@ fn step_53() -> Unit raise {
     }
   })
   let t932 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t798), t799), t803), t804), t808), t809), t813), t814), t818), t820), t824), t827), t828), t829), t830), @tactics.disch_tac), t834), t835), t839), t840), t841), t845), t849), t853), t886), t887), t891), t895), t899), t906), t910), t917), t921), t923), t924), t928), t929), t930), t931)
-  simple_supermartingale_stopped_process_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_supermartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → simple_supermartingale(p, FF, stopped_process(X, tau))"), t932))
+  thm_store.set("SIMPLE_SUPERMARTINGALE_STOPPED_PROCESS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_supermartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → simple_supermartingale(p, FF, stopped_process(X, tau))"), t932))
 }
-
-///|
-let simple_supermartingale_stopped_process_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUPERMARTINGALE_STOPPED_PROCESS")
 
 ///|
 /// `SIMPLE_SUPERMARTINGALE_STOPPED_PROCESS`
 pub fn simple_supermartingale_stopped_process() -> @kernel.Thm {
-  simple_supermartingale_stopped_process_c.get()
+  thm_store.get("SIMPLE_SUPERMARTINGALE_STOPPED_PROCESS")
 }
 
 ///|
@@ -1942,16 +1786,13 @@ fn step_54() -> Unit raise {
   let t941 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(simple_submartingale_stopped_process()), t934), t935), t936), t940])
   let t933 = @simp.rewrite_tac(@list.List([simple_martingale_sub_super()]))
   let t942 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t933), @tactics.conj_tac), t941)
-  simple_martingale_stopped_process_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_martingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → simple_martingale(p, FF, stopped_process(X, tau))"), t942))
+  thm_store.set("SIMPLE_MARTINGALE_STOPPED_PROCESS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_martingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → simple_martingale(p, FF, stopped_process(X, tau))"), t942))
 }
-
-///|
-let simple_martingale_stopped_process_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_MARTINGALE_STOPPED_PROCESS")
 
 ///|
 /// `SIMPLE_MARTINGALE_STOPPED_PROCESS`
 pub fn simple_martingale_stopped_process() -> @kernel.Thm {
-  simple_martingale_stopped_process_c.get()
+  thm_store.get("SIMPLE_MARTINGALE_STOPPED_PROCESS")
 }
 
 ///|
@@ -2033,31 +1874,25 @@ fn step_55() -> Unit raise {
   let t944 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(n : Num) - (m : Num)")), @int.asm_arith_tac), @tactics.all_tac])
   let t943 = @tactics.subgoal_then(@term_syntax.parse_term("∃ k : Num, (n : Num) == (m : Num) + k"), @tactics.choose_tac)
   let t1001 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t943), t944), t945), t947), @nums.induct_tac), t1000)
-  simple_submartingale_localized_increasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, simple_submartingale(p, FF, X) && IN(a, FF(m)) && m <= n → simple_expectation(p, (x : A) => X(m, x) * indicator_fn(a, x)) <= simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x))"), t1001))
+  thm_store.set("SIMPLE_SUBMARTINGALE_LOCALIZED_INCREASING", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, simple_submartingale(p, FF, X) && IN(a, FF(m)) && m <= n → simple_expectation(p, (x : A) => X(m, x) * indicator_fn(a, x)) <= simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x))"), t1001))
 }
-
-///|
-let simple_submartingale_localized_increasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUBMARTINGALE_LOCALIZED_INCREASING")
 
 ///|
 /// `SIMPLE_SUBMARTINGALE_LOCALIZED_INCREASING`
 pub fn simple_submartingale_localized_increasing() -> @kernel.Thm {
-  simple_submartingale_localized_increasing_c.get()
+  thm_store.get("SIMPLE_SUBMARTINGALE_LOCALIZED_INCREASING")
 }
 
 ///|
 /// running_max
 fn step_56() -> Unit raise {
-  running_max_c.set(@define.define_(@term_syntax.parse_term("(running_max : ((Num, A) -> Real, Num, A) -> Real)((X : (Num, A) -> Real), 0, (x : A)) == X(0, x) && running_max(X, SUC((n : Num)), x) == max(running_max(X, n, x), X(SUC(n), x))")))
+  thm_store.set("running_max", @define.define_(@term_syntax.parse_term("(running_max : ((Num, A) -> Real, Num, A) -> Real)((X : (Num, A) -> Real), 0, (x : A)) == X(0, x) && running_max(X, SUC((n : Num)), x) == max(running_max(X, n, x), X(SUC(n), x))")))
 }
-
-///|
-let running_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("running_max")
 
 ///|
 /// `running_max`
 pub fn running_max() -> @kernel.Thm {
-  running_max_c.get()
+  thm_store.get("running_max")
 }
 
 ///|
@@ -2066,16 +1901,13 @@ fn step_57() -> Unit raise {
   let t1003 = @meson.asm_meson_tac(@list.List([@realax.real_le_trans(), @real.real_not_le(), @realarith.real_lt_imp_le()]))
   let t1002 = @simp.rewrite_tac(@list.List([@realax.real_max(), @realax.real_ge()]))
   let t1004 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1002), @class.cond_cases_tac), t1003)
-  real_max_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, (max(a, b) >= c) == (a >= c || b >= c)"), t1004))
+  thm_store.set("REAL_MAX_GE", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, (max(a, b) >= c) == (a >= c || b >= c)"), t1004))
 }
-
-///|
-let real_max_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MAX_GE")
 
 ///|
 /// `REAL_MAX_GE`
 pub fn real_max_ge() -> @kernel.Thm {
-  real_max_ge_c.get()
+  thm_store.get("REAL_MAX_GE")
 }
 
 ///|
@@ -2124,16 +1956,13 @@ fn step_58() -> Unit raise {
     }
   })
   let t1042 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1008), t1014), t1015), @tactics.conj_tac), t1016), t1019), t1020), @tactics.conj_tac), t1021), @tactics.conj_tac), t1041)
-  measurable_wrt_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ X : (A) -> Real, ∀ c : Real, sub_sigma_algebra(p, G) && measurable_wrt(p, G, X) → IN({(x : A) | IN(x, prob_carrier(p)) && X(x) >= c}, G)"), t1042))
+  thm_store.set("MEASURABLE_WRT_GE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ G : ((A) -> Bool) -> Bool, ∀ X : (A) -> Real, ∀ c : Real, sub_sigma_algebra(p, G) && measurable_wrt(p, G, X) → IN({(x : A) | IN(x, prob_carrier(p)) && X(x) >= c}, G)"), t1042))
 }
-
-///|
-let measurable_wrt_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURABLE_WRT_GE")
 
 ///|
 /// `MEASURABLE_WRT_GE`
 pub fn measurable_wrt_ge() -> @kernel.Thm {
-  measurable_wrt_ge_c.get()
+  thm_store.get("MEASURABLE_WRT_GE")
 }
 
 ///|
@@ -2179,16 +2008,13 @@ fn step_59() -> Unit raise {
   let t1043 = @term_syntax.parse_term("(n : Num)")
   let t1044 = @tactics.spec_tac(@term_syntax.parse_term("(n : Num)"), t1043)
   let t1076 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1044), @nums.induct_tac), t1075)
-  running_max_exceeds_in_filtration_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ c : Real, ∀ n : Num, filtration(p, FF) && adapted(p, FF, X) → IN({(x : A) | IN(x, prob_carrier(p)) && running_max(X, n, x) >= c}, FF(n))"), t1076))
+  thm_store.set("RUNNING_MAX_EXCEEDS_IN_FILTRATION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ c : Real, ∀ n : Num, filtration(p, FF) && adapted(p, FF, X) → IN({(x : A) | IN(x, prob_carrier(p)) && running_max(X, n, x) >= c}, FF(n))"), t1076))
 }
-
-///|
-let running_max_exceeds_in_filtration_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RUNNING_MAX_EXCEEDS_IN_FILTRATION")
 
 ///|
 /// `RUNNING_MAX_EXCEEDS_IN_FILTRATION`
 pub fn running_max_exceeds_in_filtration() -> @kernel.Thm {
-  running_max_exceeds_in_filtration_c.get()
+  thm_store.get("RUNNING_MAX_EXCEEDS_IN_FILTRATION")
 }
 
 ///|
@@ -2201,16 +2027,13 @@ fn step_60() -> Unit raise {
   let t1078 = @class.asm_cases_tac(@term_syntax.parse_term("IN((x : A), (a : (A) -> Bool))"))
   let t1077 = @simp.rewrite_tac(@list.List([@sets.disjoint(), @random_variables.indicator_fn(), @sets.in_union(), @sets.in_inter(), @sets.extension(), @sets.not_in_empty()]))
   let t1083 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1077), @tactics.disch_tac), t1078), t1079), t1080), t1081), t1082)
-  indicator_fn_disjoint_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (A) -> Bool, ∀ b : (A) -> Bool, ∀ x : A, DISJOINT(a, b) → indicator_fn(UNION(a, b), x) == indicator_fn(a, x) + indicator_fn(b, x)"), t1083))
+  thm_store.set("INDICATOR_FN_DISJOINT_UNION", @tactics.prove(@term_syntax.parse_term("∀ a : (A) -> Bool, ∀ b : (A) -> Bool, ∀ x : A, DISJOINT(a, b) → indicator_fn(UNION(a, b), x) == indicator_fn(a, x) + indicator_fn(b, x)"), t1083))
 }
-
-///|
-let indicator_fn_disjoint_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDICATOR_FN_DISJOINT_UNION")
 
 ///|
 /// `INDICATOR_FN_DISJOINT_UNION`
 pub fn indicator_fn_disjoint_union() -> @kernel.Thm {
-  indicator_fn_disjoint_union_c.get()
+  thm_store.get("INDICATOR_FN_DISJOINT_UNION")
 }
 
 ///|
@@ -2455,16 +2278,13 @@ fn step_61() -> Unit raise {
   })
   let t1084 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1277 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])), t1084), @tactics.strip_tac), t1088), t1089), t1093), t1094), t1098), t1099), @nums.induct_tac), t1276)
-  simple_doob_maximal_inequality_strong_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ c : Real, ∀ n : Num, simple_submartingale(p, FF, X) && real_of_num(0) < c && (∀ m : Num, ∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= X(m, x)) → c * prob(p, {(x : A) | IN(x, prob_carrier(p)) && running_max(X, n, x) >= c}) <= simple_expectation(p, (x : A) => X(n, x) * indicator_fn({(y : A) | IN(y, prob_carrier(p)) && running_max(X, n, y) >= c}, x))"), t1277))
+  thm_store.set("SIMPLE_DOOB_MAXIMAL_INEQUALITY_STRONG", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ c : Real, ∀ n : Num, simple_submartingale(p, FF, X) && real_of_num(0) < c && (∀ m : Num, ∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= X(m, x)) → c * prob(p, {(x : A) | IN(x, prob_carrier(p)) && running_max(X, n, x) >= c}) <= simple_expectation(p, (x : A) => X(n, x) * indicator_fn({(y : A) | IN(y, prob_carrier(p)) && running_max(X, n, y) >= c}, x))"), t1277))
 }
-
-///|
-let simple_doob_maximal_inequality_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_DOOB_MAXIMAL_INEQUALITY_STRONG")
 
 ///|
 /// `SIMPLE_DOOB_MAXIMAL_INEQUALITY_STRONG`
 pub fn simple_doob_maximal_inequality_strong() -> @kernel.Thm {
-  simple_doob_maximal_inequality_strong_c.get()
+  thm_store.get("SIMPLE_DOOB_MAXIMAL_INEQUALITY_STRONG")
 }
 
 ///|
@@ -2514,16 +2334,13 @@ fn step_62() -> Unit raise {
   let t1279 = @tactics.exists_tac(@term_syntax.parse_term("simple_expectation((p : Prob_space[A]), (x : A) => (X : (Num, A) -> Real)((n : Num), x) * indicator_fn({(y : A) | IN(y, prob_carrier(p)) && running_max(X, n, y) >= (c : Real)}, x))"))
   let t1278 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t1315 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1278), t1279), @tactics.conj_tac), t1314)
-  doob_maximal_inequality_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ c : Real, ∀ n : Num, simple_submartingale(p, FF, X) && real_of_num(0) < c && (∀ m : Num, ∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= X(m, x)) → c * prob(p, {(x : A) | IN(x, prob_carrier(p)) && running_max(X, n, x) >= c}) <= simple_expectation(p, X(n))"), t1315))
+  thm_store.set("DOOB_MAXIMAL_INEQUALITY", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ c : Real, ∀ n : Num, simple_submartingale(p, FF, X) && real_of_num(0) < c && (∀ m : Num, ∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= X(m, x)) → c * prob(p, {(x : A) | IN(x, prob_carrier(p)) && running_max(X, n, x) >= c}) <= simple_expectation(p, X(n))"), t1315))
 }
-
-///|
-let doob_maximal_inequality_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOB_MAXIMAL_INEQUALITY")
 
 ///|
 /// `DOOB_MAXIMAL_INEQUALITY`
 pub fn doob_maximal_inequality() -> @kernel.Thm {
-  doob_maximal_inequality_c.get()
+  thm_store.get("DOOB_MAXIMAL_INEQUALITY")
 }
 
 ///|
@@ -2556,16 +2373,13 @@ fn step_63() -> Unit raise {
   let t1319 = @term_syntax.parse_term("(FF : (Num, (A) -> Bool) -> Bool)")
   let t1320 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t1319, t1318, t1317, t1316]), simple_doob_optional_stopping_bounded()))
   let t1340 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1320), t1321), t1328), t1329), t1338), t1339)
-  simple_doob_optional_stopping_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_martingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, stopped_process(X, tau, n)) == expectation(p, X(0)))"), t1340))
+  thm_store.set("SIMPLE_DOOB_OPTIONAL_STOPPING", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_martingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, stopped_process(X, tau, n)) == expectation(p, X(0)))"), t1340))
 }
-
-///|
-let simple_doob_optional_stopping_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_DOOB_OPTIONAL_STOPPING")
 
 ///|
 /// `SIMPLE_DOOB_OPTIONAL_STOPPING`
 pub fn simple_doob_optional_stopping() -> @kernel.Thm {
-  simple_doob_optional_stopping_c.get()
+  thm_store.get("SIMPLE_DOOB_OPTIONAL_STOPPING")
 }
 
 ///|
@@ -2583,16 +2397,13 @@ fn step_64() -> Unit raise {
     }
   })
   let t1350 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1344), t1349)
-  doob_maximal_inequality_general_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ c : Real, ∀ n : Num, simple_submartingale(p, FF, X) && real_of_num(0) < c && (∀ m : Num, ∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= X(m, x)) → c * prob(p, {(x : A) | IN(x, prob_carrier(p)) && running_max(X, n, x) >= c}) <= expectation(p, X(n))"), t1350))
+  thm_store.set("DOOB_MAXIMAL_INEQUALITY_GENERAL", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ c : Real, ∀ n : Num, simple_submartingale(p, FF, X) && real_of_num(0) < c && (∀ m : Num, ∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= X(m, x)) → c * prob(p, {(x : A) | IN(x, prob_carrier(p)) && running_max(X, n, x) >= c}) <= expectation(p, X(n))"), t1350))
 }
-
-///|
-let doob_maximal_inequality_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOB_MAXIMAL_INEQUALITY_GENERAL")
 
 ///|
 /// `DOOB_MAXIMAL_INEQUALITY_GENERAL`
 pub fn doob_maximal_inequality_general() -> @kernel.Thm {
-  doob_maximal_inequality_general_c.get()
+  thm_store.get("DOOB_MAXIMAL_INEQUALITY_GENERAL")
 }
 
 ///|
@@ -2629,16 +2440,13 @@ fn step_65() -> Unit raise {
     }
   })
   let t1373 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1354), t1355), t1359), t1360), t1364), t1365), t1369), t1370), t1371), @tactics.ap_thm_tac), @tactics.ap_term_tac), t1372)
-  stopping_time_gt_in_ff_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ tau : (A) -> Num, ∀ n : Num, filtration(p, FF) && stopping_time(p, FF, tau) → IN({(x : A) | IN(x, prob_carrier(p)) && tau(x) > n}, FF(n))"), t1373))
+  thm_store.set("STOPPING_TIME_GT_IN_FF", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ tau : (A) -> Num, ∀ n : Num, filtration(p, FF) && stopping_time(p, FF, tau) → IN({(x : A) | IN(x, prob_carrier(p)) && tau(x) > n}, FF(n))"), t1373))
 }
-
-///|
-let stopping_time_gt_in_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STOPPING_TIME_GT_IN_FF")
 
 ///|
 /// `STOPPING_TIME_GT_IN_FF`
 pub fn stopping_time_gt_in_ff() -> @kernel.Thm {
-  stopping_time_gt_in_ff_c.get()
+  thm_store.get("STOPPING_TIME_GT_IN_FF")
 }
 
 ///|
@@ -2668,16 +2476,13 @@ fn step_66() -> Unit raise {
   let t1392 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@random_variables.random_variable()])), t1375), t1379), t1383), t1391])
   let t1374 = @simp.rewrite_tac(@list.List([@expectation.simple_rv()]))
   let t1393 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1374), @tactics.conj_tac), t1392)
-  simple_rv_eq_on_carrier_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, ∀ g : (A) -> Real, simple_rv(p, g) && (∀ x : A, IN(x, prob_carrier(p)) → f(x) == g(x)) → simple_rv(p, f)"), t1393))
+  thm_store.set("SIMPLE_RV_EQ_ON_CARRIER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, ∀ g : (A) -> Real, simple_rv(p, g) && (∀ x : A, IN(x, prob_carrier(p)) → f(x) == g(x)) → simple_rv(p, f)"), t1393))
 }
-
-///|
-let simple_rv_eq_on_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_RV_EQ_ON_CARRIER")
 
 ///|
 /// `SIMPLE_RV_EQ_ON_CARRIER`
 pub fn simple_rv_eq_on_carrier() -> @kernel.Thm {
-  simple_rv_eq_on_carrier_c.get()
+  thm_store.get("SIMPLE_RV_EQ_ON_CARRIER")
 }
 
 ///|
@@ -2727,16 +2532,13 @@ fn step_67() -> Unit raise {
     }
   })
   let t1427 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1397), t1399), t1403), t1405), t1406), t1410), t1416), t1420), t1426)
-  sum_random_index_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ tau : (B) -> Num, ∀ M : Num, ∀ x : B, tau(x) <= M → sum(op_dot_dot(0, tau(x)), (i : Num) => f(i)) == sum(op_dot_dot(0, M), (i : Num) => f(i) * (if i <= tau(x) { real_of_num(1) } else { real_of_num(0) }))"), t1427))
+  thm_store.set("SUM_RANDOM_INDEX", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ tau : (B) -> Num, ∀ M : Num, ∀ x : B, tau(x) <= M → sum(op_dot_dot(0, tau(x)), (i : Num) => f(i)) == sum(op_dot_dot(0, M), (i : Num) => f(i) * (if i <= tau(x) { real_of_num(1) } else { real_of_num(0) }))"), t1427))
 }
-
-///|
-let sum_random_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_RANDOM_INDEX")
 
 ///|
 /// `SUM_RANDOM_INDEX`
 pub fn sum_random_index() -> @kernel.Thm {
-  sum_random_index_c.get()
+  thm_store.get("SUM_RANDOM_INDEX")
 }
 
 ///|
@@ -2768,16 +2570,13 @@ fn step_68() -> Unit raise {
     }
   })), t1431), t1432), t1447])
   let t1449 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @nums.induct_tac), t1448)
-  stopping_time_ge_event_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ tau : (A) -> Num, ∀ i : Num, filtration(p, FF) && stopping_time(p, FF, tau) → IN({(x : A) | IN(x, prob_carrier(p)) && i <= tau(x)}, prob_events(p))"), t1449))
+  thm_store.set("STOPPING_TIME_GE_EVENT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ tau : (A) -> Num, ∀ i : Num, filtration(p, FF) && stopping_time(p, FF, tau) → IN({(x : A) | IN(x, prob_carrier(p)) && i <= tau(x)}, prob_events(p))"), t1449))
 }
-
-///|
-let stopping_time_ge_event_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STOPPING_TIME_GE_EVENT")
 
 ///|
 /// `STOPPING_TIME_GE_EVENT`
 pub fn stopping_time_ge_event() -> @kernel.Thm {
-  stopping_time_ge_event_c.get()
+  thm_store.get("STOPPING_TIME_GE_EVENT")
 }
 
 ///|
@@ -2797,16 +2596,13 @@ fn step_69() -> Unit raise {
     }
   })
   let t1461 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1453), t1460)
-  stopping_time_suc_ge_in_ff_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ tau : (A) -> Num, ∀ n : Num, filtration(p, FF) && stopping_time(p, FF, tau) → IN({(x : A) | IN(x, prob_carrier(p)) && SUC(n) <= tau(x)}, FF(n))"), t1461))
+  thm_store.set("STOPPING_TIME_SUC_GE_IN_FF", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ tau : (A) -> Num, ∀ n : Num, filtration(p, FF) && stopping_time(p, FF, tau) → IN({(x : A) | IN(x, prob_carrier(p)) && SUC(n) <= tau(x)}, FF(n))"), t1461))
 }
-
-///|
-let stopping_time_suc_ge_in_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STOPPING_TIME_SUC_GE_IN_FF")
 
 ///|
 /// `STOPPING_TIME_SUC_GE_IN_FF`
 pub fn stopping_time_suc_ge_in_ff() -> @kernel.Thm {
-  stopping_time_suc_ge_in_ff_c.get()
+  thm_store.get("STOPPING_TIME_SUC_GE_IN_FF")
 }
 
 ///|
@@ -2881,16 +2677,13 @@ fn step_70() -> Unit raise {
     }
   })
   let t1515 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1465), t1466), t1467), t1514)
-  wald_term_expectation_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ M : Num, ∀ mu : Real, ∀ i : Num, filtration(p, FF) && (∀ n : Num, n <= M → simple_rv(p, X(n))) && (∀ n : Num, n <= M → simple_expectation(p, X(n)) == mu) && (∀ n : Num, n <= M → (∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) == mu * prob(p, a))) && bounded_stopping_time(p, FF, tau, M) && i <= M → simple_expectation(p, (x : A) => X(i, x) * indicator_fn({(y : A) | IN(y, prob_carrier(p)) && i <= tau(y)}, x)) == mu * prob(p, {(y : A) | IN(y, prob_carrier(p)) && i <= tau(y)})"), t1515))
+  thm_store.set("WALD_TERM_EXPECTATION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ M : Num, ∀ mu : Real, ∀ i : Num, filtration(p, FF) && (∀ n : Num, n <= M → simple_rv(p, X(n))) && (∀ n : Num, n <= M → simple_expectation(p, X(n)) == mu) && (∀ n : Num, n <= M → (∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) == mu * prob(p, a))) && bounded_stopping_time(p, FF, tau, M) && i <= M → simple_expectation(p, (x : A) => X(i, x) * indicator_fn({(y : A) | IN(y, prob_carrier(p)) && i <= tau(y)}, x)) == mu * prob(p, {(y : A) | IN(y, prob_carrier(p)) && i <= tau(y)})"), t1515))
 }
-
-///|
-let wald_term_expectation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WALD_TERM_EXPECTATION")
 
 ///|
 /// `WALD_TERM_EXPECTATION`
 pub fn wald_term_expectation() -> @kernel.Thm {
-  wald_term_expectation_c.get()
+  thm_store.get("WALD_TERM_EXPECTATION")
 }
 
 ///|
@@ -2950,16 +2743,13 @@ fn step_71() -> Unit raise {
     }
   })
   let t1558 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1519), t1521), t1525), t1527), t1528), t1532), t1540), t1544), t1554), t1555), t1556), t1557), @calc_rat.real_arith_tac)
-  indicator_sum_stopping_time_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tau : (A) -> Num, ∀ M : Num, ∀ x : A, IN(x, prob_carrier(p)) && tau(x) <= M → sum(op_dot_dot(0, M), (i : Num) => indicator_fn({(y : A) | IN(y, prob_carrier(p)) && i <= tau(y)}, x)) == real_of_num(SUC(tau(x)))"), t1558))
+  thm_store.set("INDICATOR_SUM_STOPPING_TIME", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tau : (A) -> Num, ∀ M : Num, ∀ x : A, IN(x, prob_carrier(p)) && tau(x) <= M → sum(op_dot_dot(0, M), (i : Num) => indicator_fn({(y : A) | IN(y, prob_carrier(p)) && i <= tau(y)}, x)) == real_of_num(SUC(tau(x)))"), t1558))
 }
-
-///|
-let indicator_sum_stopping_time_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDICATOR_SUM_STOPPING_TIME")
 
 ///|
 /// `INDICATOR_SUM_STOPPING_TIME`
 pub fn indicator_sum_stopping_time() -> @kernel.Thm {
-  indicator_sum_stopping_time_c.get()
+  thm_store.get("INDICATOR_SUM_STOPPING_TIME")
 }
 
 ///|
@@ -3108,106 +2898,85 @@ fn step_72() -> Unit raise {
   let t1561 = @list.List([@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("bounded_stopping_time((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (tau : (A) -> Num), (M : Num))")), t1560), @tactics.all_tac])
   let t1559 = @tactics.subgoal_then(@term_syntax.parse_term("stopping_time((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (tau : (A) -> Num)) && (∀ x : A, IN(x, prob_carrier(p)) → tau(x) <= (M : Num))"), @tactics.strip_assume_tac)
   let t1680 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1559), t1561), t1565), t1570), t1574), t1583), t1587), t1606), t1610), t1612), t1616), t1622), t1626), t1635), t1639), t1643), t1644), @tactics.ap_term_tac), t1648), t1654), t1655), t1659), t1667), t1670), t1671), @tactics.ants_tac), t1678), t1679)
-  wald_equation_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ M : Num, ∀ mu : Real, filtration(p, FF) && (∀ n : Num, n <= M → simple_rv(p, X(n))) && (∀ n : Num, n <= M → simple_expectation(p, X(n)) == mu) && (∀ n : Num, n <= M → (∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) == mu * prob(p, a))) && bounded_stopping_time(p, FF, tau, M) → simple_expectation(p, (x : A) => sum(op_dot_dot(0, tau(x)), (i : Num) => X(i, x))) == mu * simple_expectation(p, (x : A) => real_of_num(SUC(tau(x))))"), t1680))
+  thm_store.set("WALD_EQUATION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ M : Num, ∀ mu : Real, filtration(p, FF) && (∀ n : Num, n <= M → simple_rv(p, X(n))) && (∀ n : Num, n <= M → simple_expectation(p, X(n)) == mu) && (∀ n : Num, n <= M → (∀ a : (A) -> Bool, IN(a, FF(n)) → simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) == mu * prob(p, a))) && bounded_stopping_time(p, FF, tau, M) → simple_expectation(p, (x : A) => sum(op_dot_dot(0, tau(x)), (i : Num) => X(i, x))) == mu * simple_expectation(p, (x : A) => real_of_num(SUC(tau(x))))"), t1680))
 }
-
-///|
-let wald_equation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WALD_EQUATION")
 
 ///|
 /// `WALD_EQUATION`
 pub fn wald_equation() -> @kernel.Thm {
-  wald_equation_c.get()
+  thm_store.get("WALD_EQUATION")
 }
 
 ///|
 /// decreasing_filtration
 fn step_73() -> Unit raise {
-  decreasing_filtration_c.set(@pair.new_definition(@term_syntax.parse_term("(decreasing_filtration : (Prob_space[A], (Num, (A) -> Bool) -> Bool) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool)) == ((∀ n : Num, sub_sigma_algebra(p, FF(n))) && (∀ m : Num, ∀ n : Num, m <= n → SUBSET(FF(n), FF(m))))")))
+  thm_store.set("decreasing_filtration", @pair.new_definition(@term_syntax.parse_term("(decreasing_filtration : (Prob_space[A], (Num, (A) -> Bool) -> Bool) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool)) == ((∀ n : Num, sub_sigma_algebra(p, FF(n))) && (∀ m : Num, ∀ n : Num, m <= n → SUBSET(FF(n), FF(m))))")))
 }
-
-///|
-let decreasing_filtration_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("decreasing_filtration")
 
 ///|
 /// `decreasing_filtration`
 pub fn decreasing_filtration() -> @kernel.Thm {
-  decreasing_filtration_c.get()
+  thm_store.get("decreasing_filtration")
 }
 
 ///|
 /// simple_backward_martingale
 fn step_74() -> Unit raise {
-  simple_backward_martingale_c.set(@pair.new_definition(@term_syntax.parse_term("(simple_backward_martingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (decreasing_filtration(p, FF) && simple_adapted(p, FF, X) && (∀ n : Num, simple_rv(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(SUC(n))) → simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) == simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x))))")))
+  thm_store.set("simple_backward_martingale", @pair.new_definition(@term_syntax.parse_term("(simple_backward_martingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (decreasing_filtration(p, FF) && simple_adapted(p, FF, X) && (∀ n : Num, simple_rv(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(SUC(n))) → simple_expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) == simple_expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x))))")))
 }
-
-///|
-let simple_backward_martingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simple_backward_martingale")
 
 ///|
 /// `simple_backward_martingale`
 pub fn simple_backward_martingale() -> @kernel.Thm {
-  simple_backward_martingale_c.get()
+  thm_store.get("simple_backward_martingale")
 }
 
 ///|
 /// martingale
 fn step_75() -> Unit raise {
-  martingale_c.set(@pair.new_definition(@term_syntax.parse_term("(martingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && adapted(p, FF, X) && (∀ n : Num, integrable(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) == expectation(p, (x : A) => X(n, x) * indicator_fn(a, x))))")))
+  thm_store.set("martingale", @pair.new_definition(@term_syntax.parse_term("(martingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && adapted(p, FF, X) && (∀ n : Num, integrable(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) == expectation(p, (x : A) => X(n, x) * indicator_fn(a, x))))")))
 }
-
-///|
-let martingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("martingale")
 
 ///|
 /// `martingale`
 pub fn martingale() -> @kernel.Thm {
-  martingale_c.get()
+  thm_store.get("martingale")
 }
 
 ///|
 /// submartingale
 fn step_76() -> Unit raise {
-  submartingale_c.set(@pair.new_definition(@term_syntax.parse_term("(submartingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && adapted(p, FF, X) && (∀ n : Num, integrable(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) <= expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x))))")))
+  thm_store.set("submartingale", @pair.new_definition(@term_syntax.parse_term("(submartingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && adapted(p, FF, X) && (∀ n : Num, integrable(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) <= expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x))))")))
 }
-
-///|
-let submartingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("submartingale")
 
 ///|
 /// `submartingale`
 pub fn submartingale() -> @kernel.Thm {
-  submartingale_c.get()
+  thm_store.get("submartingale")
 }
 
 ///|
 /// supermartingale
 fn step_77() -> Unit raise {
-  supermartingale_c.set(@pair.new_definition(@term_syntax.parse_term("(supermartingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && adapted(p, FF, X) && (∀ n : Num, integrable(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) <= expectation(p, (x : A) => X(n, x) * indicator_fn(a, x))))")))
+  thm_store.set("supermartingale", @pair.new_definition(@term_syntax.parse_term("(supermartingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (filtration(p, FF) && adapted(p, FF, X) && (∀ n : Num, integrable(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(n)) → expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x)) <= expectation(p, (x : A) => X(n, x) * indicator_fn(a, x))))")))
 }
-
-///|
-let supermartingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("supermartingale")
 
 ///|
 /// `supermartingale`
 pub fn supermartingale() -> @kernel.Thm {
-  supermartingale_c.get()
+  thm_store.get("supermartingale")
 }
 
 ///|
 /// backward_martingale
 fn step_78() -> Unit raise {
-  backward_martingale_c.set(@pair.new_definition(@term_syntax.parse_term("(backward_martingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (decreasing_filtration(p, FF) && adapted(p, FF, X) && (∀ n : Num, integrable(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(SUC(n))) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) == expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x))))")))
+  thm_store.set("backward_martingale", @pair.new_definition(@term_syntax.parse_term("(backward_martingale : (Prob_space[A], (Num, (A) -> Bool) -> Bool, (Num, A) -> Real) -> Bool)((p : Prob_space[A]), (FF : (Num, (A) -> Bool) -> Bool), (X : (Num, A) -> Real)) == (decreasing_filtration(p, FF) && adapted(p, FF, X) && (∀ n : Num, integrable(p, X(n))) && (∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(SUC(n))) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) == expectation(p, (x : A) => X(SUC(n), x) * indicator_fn(a, x))))")))
 }
-
-///|
-let backward_martingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("backward_martingale")
 
 ///|
 /// `backward_martingale`
 pub fn backward_martingale() -> @kernel.Thm {
-  backward_martingale_c.get()
+  thm_store.get("backward_martingale")
 }
 
 ///|
@@ -3234,16 +3003,13 @@ fn step_79() -> Unit raise {
   })
   let t1681 = @simp.rewrite_tac(@list.List([@expectation.expectation()]))
   let t1697 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1681), t1685), t1688), t1692), t1696)
-  expectation_carrier_indicator_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, integrable(p, f) → expectation(p, (x : A) => f(x) * indicator_fn(prob_carrier(p), x)) == expectation(p, f)"), t1697))
+  thm_store.set("EXPECTATION_CARRIER_INDICATOR", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, integrable(p, f) → expectation(p, (x : A) => f(x) * indicator_fn(prob_carrier(p), x)) == expectation(p, f)"), t1697))
 }
-
-///|
-let expectation_carrier_indicator_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPECTATION_CARRIER_INDICATOR")
 
 ///|
 /// `EXPECTATION_CARRIER_INDICATOR`
 pub fn expectation_carrier_indicator() -> @kernel.Thm {
-  expectation_carrier_indicator_c.get()
+  thm_store.get("EXPECTATION_CARRIER_INDICATOR")
 }
 
 ///|
@@ -3272,16 +3038,13 @@ fn step_80() -> Unit raise {
   let t1699 = @simp.asm_rewrite_tac(@list.List([]))
   let t1698 = @simp.rewrite_tac(@list.List([simple_martingale(), martingale(), simple_adapted()]))
   let t1718 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1698), @tactics.strip_tac), t1699), @tactics.conj_tac), t1701), t1702), t1706), t1712), t1713), t1717)
-  simple_imp_martingale_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) → martingale(p, FF, X)"), t1718))
+  thm_store.set("SIMPLE_IMP_MARTINGALE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_martingale(p, FF, X) → martingale(p, FF, X)"), t1718))
 }
-
-///|
-let simple_imp_martingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_IMP_MARTINGALE")
 
 ///|
 /// `SIMPLE_IMP_MARTINGALE`
 pub fn simple_imp_martingale() -> @kernel.Thm {
-  simple_imp_martingale_c.get()
+  thm_store.get("SIMPLE_IMP_MARTINGALE")
 }
 
 ///|
@@ -3310,16 +3073,13 @@ fn step_81() -> Unit raise {
   let t1720 = @simp.asm_rewrite_tac(@list.List([]))
   let t1719 = @simp.rewrite_tac(@list.List([simple_submartingale(), submartingale(), simple_adapted()]))
   let t1739 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1719), @tactics.strip_tac), t1720), @tactics.conj_tac), t1722), t1723), t1727), t1733), t1734), t1738)
-  simple_imp_submartingale_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_submartingale(p, FF, X) → submartingale(p, FF, X)"), t1739))
+  thm_store.set("SIMPLE_IMP_SUBMARTINGALE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_submartingale(p, FF, X) → submartingale(p, FF, X)"), t1739))
 }
-
-///|
-let simple_imp_submartingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_IMP_SUBMARTINGALE")
 
 ///|
 /// `SIMPLE_IMP_SUBMARTINGALE`
 pub fn simple_imp_submartingale() -> @kernel.Thm {
-  simple_imp_submartingale_c.get()
+  thm_store.get("SIMPLE_IMP_SUBMARTINGALE")
 }
 
 ///|
@@ -3348,16 +3108,13 @@ fn step_82() -> Unit raise {
   let t1741 = @simp.asm_rewrite_tac(@list.List([]))
   let t1740 = @simp.rewrite_tac(@list.List([simple_supermartingale(), supermartingale(), simple_adapted()]))
   let t1760 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1740), @tactics.strip_tac), t1741), @tactics.conj_tac), t1743), t1744), t1748), t1754), t1755), t1759)
-  simple_imp_supermartingale_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_supermartingale(p, FF, X) → supermartingale(p, FF, X)"), t1760))
+  thm_store.set("SIMPLE_IMP_SUPERMARTINGALE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_supermartingale(p, FF, X) → supermartingale(p, FF, X)"), t1760))
 }
-
-///|
-let simple_imp_supermartingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_IMP_SUPERMARTINGALE")
 
 ///|
 /// `SIMPLE_IMP_SUPERMARTINGALE`
 pub fn simple_imp_supermartingale() -> @kernel.Thm {
-  simple_imp_supermartingale_c.get()
+  thm_store.get("SIMPLE_IMP_SUPERMARTINGALE")
 }
 
 ///|
@@ -3386,16 +3143,13 @@ fn step_83() -> Unit raise {
   let t1762 = @simp.asm_rewrite_tac(@list.List([]))
   let t1761 = @simp.rewrite_tac(@list.List([simple_backward_martingale(), backward_martingale(), simple_adapted()]))
   let t1781 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1761), @tactics.strip_tac), t1762), @tactics.conj_tac), t1764), t1765), t1769), t1775), t1776), t1780)
-  simple_imp_backward_martingale_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_backward_martingale(p, FF, X) → backward_martingale(p, FF, X)"), t1781))
+  thm_store.set("SIMPLE_IMP_BACKWARD_MARTINGALE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, simple_backward_martingale(p, FF, X) → backward_martingale(p, FF, X)"), t1781))
 }
-
-///|
-let simple_imp_backward_martingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_IMP_BACKWARD_MARTINGALE")
 
 ///|
 /// `SIMPLE_IMP_BACKWARD_MARTINGALE`
 pub fn simple_imp_backward_martingale() -> @kernel.Thm {
-  simple_imp_backward_martingale_c.get()
+  thm_store.get("SIMPLE_IMP_BACKWARD_MARTINGALE")
 }
 
 ///|
@@ -3403,16 +3157,13 @@ pub fn simple_imp_backward_martingale() -> @kernel.Thm {
 fn step_84() -> Unit raise {
   let t1782 = @meson.meson_tac(@list.List([@realax.real_le_refl()]))
   let t1783 = @tactics.then_tac(@simp.rewrite_tac(@list.List([martingale(), submartingale()])), t1782)
-  martingale_imp_submartingale_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) → submartingale(p, FF, X)"), t1783))
+  thm_store.set("MARTINGALE_IMP_SUBMARTINGALE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) → submartingale(p, FF, X)"), t1783))
 }
-
-///|
-let martingale_imp_submartingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MARTINGALE_IMP_SUBMARTINGALE")
 
 ///|
 /// `MARTINGALE_IMP_SUBMARTINGALE`
 pub fn martingale_imp_submartingale() -> @kernel.Thm {
-  martingale_imp_submartingale_c.get()
+  thm_store.get("MARTINGALE_IMP_SUBMARTINGALE")
 }
 
 ///|
@@ -3420,16 +3171,13 @@ pub fn martingale_imp_submartingale() -> @kernel.Thm {
 fn step_85() -> Unit raise {
   let t1784 = @meson.meson_tac(@list.List([@realax.real_le_refl()]))
   let t1785 = @tactics.then_tac(@simp.rewrite_tac(@list.List([martingale(), supermartingale()])), t1784)
-  martingale_imp_supermartingale_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) → supermartingale(p, FF, X)"), t1785))
+  thm_store.set("MARTINGALE_IMP_SUPERMARTINGALE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) → supermartingale(p, FF, X)"), t1785))
 }
-
-///|
-let martingale_imp_supermartingale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MARTINGALE_IMP_SUPERMARTINGALE")
 
 ///|
 /// `MARTINGALE_IMP_SUPERMARTINGALE`
 pub fn martingale_imp_supermartingale() -> @kernel.Thm {
-  martingale_imp_supermartingale_c.get()
+  thm_store.get("MARTINGALE_IMP_SUPERMARTINGALE")
 }
 
 ///|
@@ -3437,16 +3185,13 @@ pub fn martingale_imp_supermartingale() -> @kernel.Thm {
 fn step_86() -> Unit raise {
   let t1786 = @meson.meson_tac(@list.List([@realax.real_le_antisym(), @realax.real_le_refl()]))
   let t1787 = @tactics.then_tac(@simp.rewrite_tac(@list.List([martingale(), submartingale(), supermartingale()])), t1786)
-  martingale_sub_super_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) == (submartingale(p, FF, X) && supermartingale(p, FF, X))"), t1787))
+  thm_store.set("MARTINGALE_SUB_SUPER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) == (submartingale(p, FF, X) && supermartingale(p, FF, X))"), t1787))
 }
-
-///|
-let martingale_sub_super_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MARTINGALE_SUB_SUPER")
 
 ///|
 /// `MARTINGALE_SUB_SUPER`
 pub fn martingale_sub_super() -> @kernel.Thm {
-  martingale_sub_super_c.get()
+  thm_store.get("MARTINGALE_SUB_SUPER")
 }
 
 ///|
@@ -3492,16 +3237,13 @@ fn step_87() -> Unit raise {
   })
   let t1788 = @simp.rewrite_tac(@list.List([submartingale()]))
   let t1819 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1788), @tactics.strip_tac), @tactics.gen_tac), t1792), t1795), t1803), t1804), t1808), t1811), t1815), t1818)
-  submartingale_expectation_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, submartingale(p, FF, X) → (∀ n : Num, expectation(p, X(n)) <= expectation(p, X(SUC(n))))"), t1819))
+  thm_store.set("SUBMARTINGALE_EXPECTATION_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, submartingale(p, FF, X) → (∀ n : Num, expectation(p, X(n)) <= expectation(p, X(SUC(n))))"), t1819))
 }
-
-///|
-let submartingale_expectation_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBMARTINGALE_EXPECTATION_MONO")
 
 ///|
 /// `SUBMARTINGALE_EXPECTATION_MONO`
 pub fn submartingale_expectation_mono() -> @kernel.Thm {
-  submartingale_expectation_mono_c.get()
+  thm_store.get("SUBMARTINGALE_EXPECTATION_MONO")
 }
 
 ///|
@@ -3536,16 +3278,13 @@ fn step_88() -> Unit raise {
     })(t1823(x1824))
   })
   let t1842 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1825), @tactics.disch_tac), t1830), t1831), t1832), t1834), t1836), @nums.induct_tac), t1841)
-  submartingale_expectation_increasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, submartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, m <= n → expectation(p, X(m)) <= expectation(p, X(n)))"), t1842))
+  thm_store.set("SUBMARTINGALE_EXPECTATION_INCREASING", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, submartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, m <= n → expectation(p, X(m)) <= expectation(p, X(n)))"), t1842))
 }
-
-///|
-let submartingale_expectation_increasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBMARTINGALE_EXPECTATION_INCREASING")
 
 ///|
 /// `SUBMARTINGALE_EXPECTATION_INCREASING`
 pub fn submartingale_expectation_increasing() -> @kernel.Thm {
-  submartingale_expectation_increasing_c.get()
+  thm_store.get("SUBMARTINGALE_EXPECTATION_INCREASING")
 }
 
 ///|
@@ -3591,16 +3330,13 @@ fn step_89() -> Unit raise {
   })
   let t1843 = @simp.rewrite_tac(@list.List([supermartingale()]))
   let t1874 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1843), @tactics.strip_tac), @tactics.gen_tac), t1847), t1850), t1858), t1859), t1863), t1866), t1870), t1873)
-  supermartingale_expectation_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, supermartingale(p, FF, X) → (∀ n : Num, expectation(p, X(SUC(n))) <= expectation(p, X(n)))"), t1874))
+  thm_store.set("SUPERMARTINGALE_EXPECTATION_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, supermartingale(p, FF, X) → (∀ n : Num, expectation(p, X(SUC(n))) <= expectation(p, X(n)))"), t1874))
 }
-
-///|
-let supermartingale_expectation_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPERMARTINGALE_EXPECTATION_MONO")
 
 ///|
 /// `SUPERMARTINGALE_EXPECTATION_MONO`
 pub fn supermartingale_expectation_mono() -> @kernel.Thm {
-  supermartingale_expectation_mono_c.get()
+  thm_store.get("SUPERMARTINGALE_EXPECTATION_MONO")
 }
 
 ///|
@@ -3635,16 +3371,13 @@ fn step_90() -> Unit raise {
     })(t1878(x1879))
   })
   let t1897 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1880), @tactics.disch_tac), t1885), t1886), t1887), t1889), t1891), @nums.induct_tac), t1896)
-  supermartingale_expectation_decreasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, supermartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, m <= n → expectation(p, X(n)) <= expectation(p, X(m)))"), t1897))
+  thm_store.set("SUPERMARTINGALE_EXPECTATION_DECREASING", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, supermartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, m <= n → expectation(p, X(n)) <= expectation(p, X(m)))"), t1897))
 }
-
-///|
-let supermartingale_expectation_decreasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPERMARTINGALE_EXPECTATION_DECREASING")
 
 ///|
 /// `SUPERMARTINGALE_EXPECTATION_DECREASING`
 pub fn supermartingale_expectation_decreasing() -> @kernel.Thm {
-  supermartingale_expectation_decreasing_c.get()
+  thm_store.get("SUPERMARTINGALE_EXPECTATION_DECREASING")
 }
 
 ///|
@@ -3691,16 +3424,13 @@ fn step_91() -> Unit raise {
     })(t1901(x1902))
   })
   let t1926 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1903), t1909), t1915), t1921), @tactics.disch_tac), @tactics.disch_tac), t1923), t1924), t1925)
-  martingale_expectation_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) → (∀ m : Num, ∀ n : Num, expectation(p, X(m)) == expectation(p, X(n)))"), t1926))
+  thm_store.set("MARTINGALE_EXPECTATION_CONST", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) → (∀ m : Num, ∀ n : Num, expectation(p, X(m)) == expectation(p, X(n)))"), t1926))
 }
-
-///|
-let martingale_expectation_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MARTINGALE_EXPECTATION_CONST")
 
 ///|
 /// `MARTINGALE_EXPECTATION_CONST`
 pub fn martingale_expectation_const() -> @kernel.Thm {
-  martingale_expectation_const_c.get()
+  thm_store.get("MARTINGALE_EXPECTATION_CONST")
 }
 
 ///|
@@ -3709,16 +3439,13 @@ fn step_92() -> Unit raise {
   let t1928 = @simp.asm_simp_tac(@list.List([simple_martingale_const()]))
   let t1927 = @tactics.match_mp_tac(simple_imp_martingale())
   let t1929 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1927), t1928)
-  martingale_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ c : Real, filtration(p, FF) → martingale(p, FF, (n : Num) => (x : A) => c)"), t1929))
+  thm_store.set("MARTINGALE_CONST", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ c : Real, filtration(p, FF) → martingale(p, FF, (n : Num) => (x : A) => c)"), t1929))
 }
-
-///|
-let martingale_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MARTINGALE_CONST")
 
 ///|
 /// `MARTINGALE_CONST`
 pub fn martingale_const() -> @kernel.Thm {
-  martingale_const_c.get()
+  thm_store.get("MARTINGALE_CONST")
 }
 
 ///|
@@ -3845,16 +3572,13 @@ fn step_93() -> Unit raise {
   let t1930 = @term_syntax.parse_term("(n : Num)")
   let t1931 = @tactics.spec_tac(@term_syntax.parse_term("(n : Num)"), t1930)
   let t2030 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1931), @nums.induct_tac), t2029)
-  random_variable_stopped_process_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ n : Num, adapted(p, FF, X) && filtration(p, FF) && stopping_time(p, FF, tau) → random_variable(p, stopped_process(X, tau, n))"), t2030))
+  thm_store.set("RANDOM_VARIABLE_STOPPED_PROCESS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ n : Num, adapted(p, FF, X) && filtration(p, FF) && stopping_time(p, FF, tau) → random_variable(p, stopped_process(X, tau, n))"), t2030))
 }
-
-///|
-let random_variable_stopped_process_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RANDOM_VARIABLE_STOPPED_PROCESS")
 
 ///|
 /// `RANDOM_VARIABLE_STOPPED_PROCESS`
 pub fn random_variable_stopped_process() -> @kernel.Thm {
-  random_variable_stopped_process_c.get()
+  thm_store.get("RANDOM_VARIABLE_STOPPED_PROCESS")
 }
 
 ///|
@@ -3912,16 +3636,13 @@ fn step_94() -> Unit raise {
     }
   })
   let t2072 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t2034), t2035), t2037), @nums.induct_tac), t2071)
-  integrable_stopped_process_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, ∀ n : Num, adapted(p, FF, X) && filtration(p, FF) && bounded_stopping_time(p, FF, tau, N) && (∀ k : Num, integrable(p, X(k))) → integrable(p, stopped_process(X, tau, n))"), t2072))
+  thm_store.set("INTEGRABLE_STOPPED_PROCESS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, ∀ n : Num, adapted(p, FF, X) && filtration(p, FF) && bounded_stopping_time(p, FF, tau, N) && (∀ k : Num, integrable(p, X(k))) → integrable(p, stopped_process(X, tau, n))"), t2072))
 }
-
-///|
-let integrable_stopped_process_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRABLE_STOPPED_PROCESS")
 
 ///|
 /// `INTEGRABLE_STOPPED_PROCESS`
 pub fn integrable_stopped_process() -> @kernel.Thm {
-  integrable_stopped_process_c.get()
+  thm_store.get("INTEGRABLE_STOPPED_PROCESS")
 }
 
 ///|
@@ -4046,16 +3767,13 @@ fn step_95() -> Unit raise {
     }
   })
   let t2164 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t2076), t2077), t2081), t2082), t2086), t2087), t2091), t2092), t2096), t2097), @nums.induct_tac), t2163)
-  doob_optional_stopping_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, martingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, stopped_process(X, tau, n)) == expectation(p, X(0)))"), t2164))
+  thm_store.set("DOOB_OPTIONAL_STOPPING", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, martingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, stopped_process(X, tau, n)) == expectation(p, X(0)))"), t2164))
 }
-
-///|
-let doob_optional_stopping_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOB_OPTIONAL_STOPPING")
 
 ///|
 /// `DOOB_OPTIONAL_STOPPING`
 pub fn doob_optional_stopping() -> @kernel.Thm {
-  doob_optional_stopping_c.get()
+  thm_store.get("DOOB_OPTIONAL_STOPPING")
 }
 
 ///|
@@ -4201,16 +3919,13 @@ fn step_96() -> Unit raise {
     }
   })
   let t2272 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t2168), t2169), t2173), t2174), t2178), t2179), t2183), t2184), t2188), t2189), @nums.induct_tac), t2271)
-  submartingale_optional_stopping_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, submartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, X(0)) <= expectation(p, stopped_process(X, tau, n)))"), t2272))
+  thm_store.set("SUBMARTINGALE_OPTIONAL_STOPPING_GE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, submartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, X(0)) <= expectation(p, stopped_process(X, tau, n)))"), t2272))
 }
-
-///|
-let submartingale_optional_stopping_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBMARTINGALE_OPTIONAL_STOPPING_GE")
 
 ///|
 /// `SUBMARTINGALE_OPTIONAL_STOPPING_GE`
 pub fn submartingale_optional_stopping_ge() -> @kernel.Thm {
-  submartingale_optional_stopping_ge_c.get()
+  thm_store.get("SUBMARTINGALE_OPTIONAL_STOPPING_GE")
 }
 
 ///|
@@ -4356,16 +4071,13 @@ fn step_97() -> Unit raise {
     }
   })
   let t2380 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t2276), t2277), t2281), t2282), t2286), t2287), t2291), t2292), t2296), t2297), @nums.induct_tac), t2379)
-  supermartingale_optional_stopping_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, supermartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, stopped_process(X, tau, n)) <= expectation(p, X(0)))"), t2380))
+  thm_store.set("SUPERMARTINGALE_OPTIONAL_STOPPING_LE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, supermartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, stopped_process(X, tau, n)) <= expectation(p, X(0)))"), t2380))
 }
-
-///|
-let supermartingale_optional_stopping_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPERMARTINGALE_OPTIONAL_STOPPING_LE")
 
 ///|
 /// `SUPERMARTINGALE_OPTIONAL_STOPPING_LE`
 pub fn supermartingale_optional_stopping_le() -> @kernel.Thm {
-  supermartingale_optional_stopping_le_c.get()
+  thm_store.get("SUPERMARTINGALE_OPTIONAL_STOPPING_LE")
 }
 
 ///|
@@ -4383,16 +4095,13 @@ fn step_98() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("(FF : (Num, (A) -> Bool) -> Bool)"), t2385]))
   let t2381 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.right_imp_forall_thm(), @theorems.imp_imp()]))(submartingale_optional_stopping_ge()))
   let t2390 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @tactics.gen_tac), t2381), t2386), t2387), t2388), t2389)
-  simple_submartingale_optional_stopping_ge_general_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_submartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, X(0)) <= expectation(p, stopped_process(X, tau, n)))"), t2390))
+  thm_store.set("SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE_GENERAL", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_submartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, X(0)) <= expectation(p, stopped_process(X, tau, n)))"), t2390))
 }
-
-///|
-let simple_submartingale_optional_stopping_ge_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE_GENERAL")
 
 ///|
 /// `SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE_GENERAL`
 pub fn simple_submartingale_optional_stopping_ge_general() -> @kernel.Thm {
-  simple_submartingale_optional_stopping_ge_general_c.get()
+  thm_store.get("SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE_GENERAL")
 }
 
 ///|
@@ -4410,16 +4119,13 @@ fn step_99() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("(FF : (Num, (A) -> Bool) -> Bool)"), t2395]))
   let t2391 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.right_imp_forall_thm(), @theorems.imp_imp()]))(supermartingale_optional_stopping_le()))
   let t2400 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @tactics.gen_tac), t2391), t2396), t2397), t2398), t2399)
-  simple_supermartingale_optional_stopping_le_general_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_supermartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, stopped_process(X, tau, n)) <= expectation(p, X(0)))"), t2400))
+  thm_store.set("SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE_GENERAL", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, ∀ tau : (A) -> Num, ∀ N : Num, simple_supermartingale(p, FF, X) && bounded_stopping_time(p, FF, tau, N) → (∀ n : Num, expectation(p, stopped_process(X, tau, n)) <= expectation(p, X(0)))"), t2400))
 }
-
-///|
-let simple_supermartingale_optional_stopping_le_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE_GENERAL")
 
 ///|
 /// `SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE_GENERAL`
 pub fn simple_supermartingale_optional_stopping_le_general() -> @kernel.Thm {
-  simple_supermartingale_optional_stopping_le_general_c.get()
+  thm_store.get("SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE_GENERAL")
 }
 
 ///|
@@ -4474,16 +4180,13 @@ fn step_100() -> Unit raise {
   let t2402 = @tactics.repeat_tac(@tactics.gen_tac)
   let t2401 = @simp.rewrite_tac(@list.List([martingale()]))
   let t2439 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2401), @tactics.strip_tac), t2402), @tactics.strip_tac), t2407), t2408), t2409), t2411), t2413), @nums.induct_tac), t2438)
-  martingale_tower_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) → (∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, m <= n && IN(a, FF(m)) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) == expectation(p, (x : A) => X(m, x) * indicator_fn(a, x)))"), t2439))
+  thm_store.set("MARTINGALE_TOWER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) → (∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, m <= n && IN(a, FF(m)) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) == expectation(p, (x : A) => X(m, x) * indicator_fn(a, x)))"), t2439))
 }
-
-///|
-let martingale_tower_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MARTINGALE_TOWER")
 
 ///|
 /// `MARTINGALE_TOWER`
 pub fn martingale_tower() -> @kernel.Thm {
-  martingale_tower_c.get()
+  thm_store.get("MARTINGALE_TOWER")
 }
 
 ///|
@@ -4541,16 +4244,13 @@ fn step_101() -> Unit raise {
   let t2441 = @tactics.repeat_tac(@tactics.gen_tac)
   let t2440 = @simp.rewrite_tac(@list.List([submartingale()]))
   let t2481 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2440), @tactics.strip_tac), t2441), @tactics.strip_tac), t2446), t2447), t2448), t2450), t2452), @nums.induct_tac), t2480)
-  submartingale_tower_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, submartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, m <= n && IN(a, FF(m)) → expectation(p, (x : A) => X(m, x) * indicator_fn(a, x)) <= expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)))"), t2481))
+  thm_store.set("SUBMARTINGALE_TOWER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, submartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, m <= n && IN(a, FF(m)) → expectation(p, (x : A) => X(m, x) * indicator_fn(a, x)) <= expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)))"), t2481))
 }
-
-///|
-let submartingale_tower_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBMARTINGALE_TOWER")
 
 ///|
 /// `SUBMARTINGALE_TOWER`
 pub fn submartingale_tower() -> @kernel.Thm {
-  submartingale_tower_c.get()
+  thm_store.get("SUBMARTINGALE_TOWER")
 }
 
 ///|
@@ -4608,16 +4308,13 @@ fn step_102() -> Unit raise {
   let t2483 = @tactics.repeat_tac(@tactics.gen_tac)
   let t2482 = @simp.rewrite_tac(@list.List([supermartingale()]))
   let t2523 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2482), @tactics.strip_tac), t2483), @tactics.strip_tac), t2488), t2489), t2490), t2492), t2494), @nums.induct_tac), t2522)
-  supermartingale_tower_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, supermartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, m <= n && IN(a, FF(m)) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) <= expectation(p, (x : A) => X(m, x) * indicator_fn(a, x)))"), t2523))
+  thm_store.set("SUPERMARTINGALE_TOWER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, supermartingale(p, FF, X) → (∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, m <= n && IN(a, FF(m)) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) <= expectation(p, (x : A) => X(m, x) * indicator_fn(a, x)))"), t2523))
 }
-
-///|
-let supermartingale_tower_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPERMARTINGALE_TOWER")
 
 ///|
 /// `SUPERMARTINGALE_TOWER`
 pub fn supermartingale_tower() -> @kernel.Thm {
-  supermartingale_tower_c.get()
+  thm_store.get("SUPERMARTINGALE_TOWER")
 }
 
 ///|
@@ -4672,16 +4369,13 @@ fn step_103() -> Unit raise {
     })(t2527(x2528))
   })
   let t2561 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2529), @tactics.disch_tac), t2531), t2560)
-  martingale_tower_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) → (∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(MIN(m, n))) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) == expectation(p, (x : A) => X(m, x) * indicator_fn(a, x)))"), t2561))
+  thm_store.set("MARTINGALE_TOWER_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) → (∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, IN(a, FF(MIN(m, n))) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) == expectation(p, (x : A) => X(m, x) * indicator_fn(a, x)))"), t2561))
 }
-
-///|
-let martingale_tower_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MARTINGALE_TOWER_EQ")
 
 ///|
 /// `MARTINGALE_TOWER_EQ`
 pub fn martingale_tower_eq() -> @kernel.Thm {
-  martingale_tower_eq_c.get()
+  thm_store.get("MARTINGALE_TOWER_EQ")
 }
 
 ///|
@@ -4710,16 +4404,13 @@ fn step_104() -> Unit raise {
     @tactics.strip_assume_tac(t2562(x2563))
   })), t2564), t2565), t2566), t2579])
   let t2581 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t2580)
-  martingale_characterization_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) == (filtration(p, FF) && adapted(p, FF, X) && (∀ n : Num, integrable(p, X(n))) && (∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, m <= n && IN(a, FF(m)) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) == expectation(p, (x : A) => X(m, x) * indicator_fn(a, x))))"), t2581))
+  thm_store.set("MARTINGALE_CHARACTERIZATION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ FF : (Num, (A) -> Bool) -> Bool, ∀ X : (Num, A) -> Real, martingale(p, FF, X) == (filtration(p, FF) && adapted(p, FF, X) && (∀ n : Num, integrable(p, X(n))) && (∀ m : Num, ∀ n : Num, ∀ a : (A) -> Bool, m <= n && IN(a, FF(m)) → expectation(p, (x : A) => X(n, x) * indicator_fn(a, x)) == expectation(p, (x : A) => X(m, x) * indicator_fn(a, x))))"), t2581))
 }
-
-///|
-let martingale_characterization_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MARTINGALE_CHARACTERIZATION")
 
 ///|
 /// `MARTINGALE_CHARACTERIZATION`
 pub fn martingale_characterization() -> @kernel.Thm {
-  martingale_characterization_c.get()
+  thm_store.get("MARTINGALE_CHARACTERIZATION")
 }
 
 ///|

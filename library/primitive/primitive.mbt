@@ -1,6 +1,9 @@
 // Translated from upstream Library/primitive.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/primitive")
+
+///|
 /// INT_PRIME
 fn step_1() -> Unit raise {
   let t13 = @tactics.then_tac(@tactics.ap_thm_tac, @tactics.ap_term_tac)
@@ -115,18 +118,15 @@ fn step_1() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  int_prime_c.set(
+  thm_store.set("INT_PRIME",
     @tactics.prove(@term_syntax.parse_term("∀ p : Num, int_prime(int_of_num(p)) == prime(p)"), t15),
   )
 }
 
 ///|
-let int_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_PRIME")
-
-///|
 /// `INT_PRIME`
 pub fn int_prime() -> @kernel.Thm {
-  int_prime_c.get()
+  thm_store.get("INT_PRIME")
 }
 
 ///|
@@ -247,7 +247,7 @@ fn step_2() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  real_poly_diff_explicit_c.set(
+  thm_store.set("REAL_POLY_DIFF_EXPLICIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : (Num) -> Real, ∀ x : Real, ∀ y : Real, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) - sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(y, i)) == (x - y) * sum(op_dot_dot(0, n - 1), (i : Num) => sum(op_dot_dot(i + 1, n), (j : Num) => a(j) * pow(y, j - 1 - i)) * pow(x, i))"),
       t32,
@@ -256,31 +256,21 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let real_poly_diff_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_POLY_DIFF_EXPLICIT",
-)
-
-///|
 /// `REAL_POLY_DIFF_EXPLICIT`
 pub fn real_poly_diff_explicit() -> @kernel.Thm {
-  real_poly_diff_explicit_c.get()
+  thm_store.get("REAL_POLY_DIFF_EXPLICIT")
 }
 
 ///|
 /// INT_POLY_DIFF_EXPLICIT
 fn step_3() -> Unit raise {
-  int_poly_diff_explicit_c.set(@isum.int_of_real_thm(real_poly_diff_explicit()))
+  thm_store.set("INT_POLY_DIFF_EXPLICIT", @isum.int_of_real_thm(real_poly_diff_explicit()))
 }
-
-///|
-let int_poly_diff_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_POLY_DIFF_EXPLICIT",
-)
 
 ///|
 /// `INT_POLY_DIFF_EXPLICIT`
 pub fn int_poly_diff_explicit() -> @kernel.Thm {
-  int_poly_diff_explicit_c.get()
+  thm_store.get("INT_POLY_DIFF_EXPLICIT")
 }
 
 ///|
@@ -295,7 +285,7 @@ fn step_4() -> Unit raise {
       ),
     ]),
   )
-  finite_intseg_restrict_c.set(
+  thm_store.set("FINITE_INTSEG_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Int) -> Bool, ∀ a : Int, ∀ b : Int, FINITE({(x : Int) | a <= x && x <= b && P(x)})"),
       t33,
@@ -304,14 +294,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let finite_intseg_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_INTSEG_RESTRICT",
-)
-
-///|
 /// `FINITE_INTSEG_RESTRICT`
 pub fn finite_intseg_restrict() -> @kernel.Thm {
-  finite_intseg_restrict_c.get()
+  thm_store.get("FINITE_INTSEG_RESTRICT")
 }
 
 ///|
@@ -984,7 +969,7 @@ fn step_5() -> Unit raise {
     ),
     t109,
   )
-  int_poly_lagrange_c.set(
+  thm_store.set("INT_POLY_LAGRANGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Int, ∀ l : Int, ∀ r : Int, int_prime(p) && r - l < p → (∀ n : Num, ∀ a : (Num) -> Int, !(∀ i : Num, i <= n → op_eq_eq(a(i), int_of_num(0), mod(p))) → CARD({(x : Int) | l <= x && x <= r && op_eq_eq(isum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), int_of_num(0), mod(p))}) <= n)"),
       t110,
@@ -993,14 +978,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let int_poly_lagrange_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_POLY_LAGRANGE",
-)
-
-///|
 /// `INT_POLY_LAGRANGE`
 pub fn int_poly_lagrange() -> @kernel.Thm {
-  int_poly_lagrange_c.get()
+  thm_store.get("INT_POLY_LAGRANGE")
 }
 
 ///|
@@ -1341,7 +1321,7 @@ fn step_6() -> Unit raise {
     ),
     t150,
   )
-  num_lagrange_lemma_c.set(
+  thm_store.set("NUM_LAGRANGE_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ d : Num, prime(p) && 1 <= d → CARD({(x : Num) | IN(x, op_dot_dot(1, p - 1)) && op_eq_eq(EXP(x, d), 1, mod(p))}) <= d"),
       t151,
@@ -1350,14 +1330,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let num_lagrange_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NUM_LAGRANGE_LEMMA",
-)
-
-///|
 /// `NUM_LAGRANGE_LEMMA`
 pub fn num_lagrange_lemma() -> @kernel.Thm {
-  num_lagrange_lemma_c.get()
+  thm_store.get("NUM_LAGRANGE_LEMMA")
 }
 
 ///|
@@ -2778,7 +2753,7 @@ fn step_7() -> Unit raise {
     ),
     t305,
   )
-  count_orders_modulo_prime_c.set(
+  thm_store.set("COUNT_ORDERS_MODULO_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ d : Num, prime(p) && divides(d, p - 1) → CARD({(x : Num) | IN(x, op_dot_dot(1, p - 1)) && order(p, x) == d}) == phi(d)"),
       t306,
@@ -2787,14 +2762,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let count_orders_modulo_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_ORDERS_MODULO_PRIME",
-)
-
-///|
 /// `COUNT_ORDERS_MODULO_PRIME`
 pub fn count_orders_modulo_prime() -> @kernel.Thm {
-  count_orders_modulo_prime_c.get()
+  thm_store.get("COUNT_ORDERS_MODULO_PRIME")
 }
 
 ///|
@@ -2812,7 +2782,7 @@ fn step_8() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t308),
     t309,
   )
-  primitive_roots_modulo_prime_c.set(
+  thm_store.set("PRIMITIVE_ROOTS_MODULO_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) → CARD({(x : Num) | IN(x, op_dot_dot(1, p - 1)) && order(p, x) == p - 1}) == phi(p - 1)"),
       t310,
@@ -2821,14 +2791,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let primitive_roots_modulo_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOTS_MODULO_PRIME",
-)
-
-///|
 /// `PRIMITIVE_ROOTS_MODULO_PRIME`
 pub fn primitive_roots_modulo_prime() -> @kernel.Thm {
-  primitive_roots_modulo_prime_c.get()
+  thm_store.get("PRIMITIVE_ROOTS_MODULO_PRIME")
 }
 
 ///|
@@ -3038,7 +3003,7 @@ fn step_9() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  primitive_root_modulo_prime_c.set(
+  thm_store.set("PRIMITIVE_ROOT_MODULO_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) → (∃ x : Num, IN(x, op_dot_dot(1, p - 1)) && order(p, x) == p - 1)"),
       t331,
@@ -3047,14 +3012,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let primitive_root_modulo_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_MODULO_PRIME",
-)
-
-///|
 /// `PRIMITIVE_ROOT_MODULO_PRIME`
 pub fn primitive_root_modulo_prime() -> @kernel.Thm {
-  primitive_root_modulo_prime_c.get()
+  thm_store.get("PRIMITIVE_ROOT_MODULO_PRIME")
 }
 
 ///|
@@ -3423,7 +3383,7 @@ fn step_10() -> Unit raise {
     ),
     t374,
   )
-  coprime_1_plus_power_step_c.set(
+  thm_store.set("COPRIME_1_PLUS_POWER_STEP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ z : Num, ∀ k : Num, prime(p) && coprime((z, p)) && 3 <= p && 1 <= k → (∃ w : Num, coprime((w, p)) && EXP(1 + z * EXP(p, k), p) == 1 + w * EXP(p, k + 1))"),
       t375,
@@ -3432,14 +3392,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let coprime_1_plus_power_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_1_PLUS_POWER_STEP",
-)
-
-///|
 /// `COPRIME_1_PLUS_POWER_STEP`
 pub fn coprime_1_plus_power_step() -> @kernel.Thm {
-  coprime_1_plus_power_step_c.get()
+  thm_store.get("COPRIME_1_PLUS_POWER_STEP")
 }
 
 ///|
@@ -3582,7 +3537,7 @@ fn step_11() -> Unit raise {
     ),
     t392,
   )
-  coprime_1_plus_power_c.set(
+  thm_store.set("COPRIME_1_PLUS_POWER",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ z : Num, ∀ k : Num, prime(p) && coprime((z, p)) && 3 <= p → (∃ w : Num, coprime((w, p)) && EXP(1 + z * p, EXP(p, k)) == 1 + w * EXP(p, k + 1))"),
       t393,
@@ -3591,14 +3546,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let coprime_1_plus_power_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_1_PLUS_POWER",
-)
-
-///|
 /// `COPRIME_1_PLUS_POWER`
 pub fn coprime_1_plus_power() -> @kernel.Thm {
-  coprime_1_plus_power_c.get()
+  thm_store.get("COPRIME_1_PLUS_POWER")
 }
 
 ///|
@@ -4804,7 +4754,7 @@ fn step_12() -> Unit raise {
     ),
     t539,
   )
-  primitive_root_modulo_primepows_c.set(
+  thm_store.set("PRIMITIVE_ROOT_MODULO_PRIMEPOWS",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) && 3 <= p → (∃ g : Num, ∀ j : Num, 1 <= j → order(EXP(p, j), g) == phi(EXP(p, j)))"),
       t540,
@@ -4813,14 +4763,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let primitive_root_modulo_primepows_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_MODULO_PRIMEPOWS",
-)
-
-///|
 /// `PRIMITIVE_ROOT_MODULO_PRIMEPOWS`
 pub fn primitive_root_modulo_primepows() -> @kernel.Thm {
-  primitive_root_modulo_primepows_c.get()
+  thm_store.get("PRIMITIVE_ROOT_MODULO_PRIMEPOWS")
 }
 
 ///|
@@ -5211,7 +5156,7 @@ fn step_13() -> Unit raise {
     ),
     t586,
   )
-  primitive_root_modulo_primepow_c.set(
+  thm_store.set("PRIMITIVE_ROOT_MODULO_PRIMEPOW",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ k : Num, prime(p) && 3 <= p && 1 <= k → (∃ x : Num, IN(x, op_dot_dot(1, EXP(p, k) - 1)) && order(EXP(p, k), x) == phi(EXP(p, k)))"),
       t587,
@@ -5220,14 +5165,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let primitive_root_modulo_primepow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_MODULO_PRIMEPOW",
-)
-
-///|
 /// `PRIMITIVE_ROOT_MODULO_PRIMEPOW`
 pub fn primitive_root_modulo_primepow() -> @kernel.Thm {
-  primitive_root_modulo_primepow_c.get()
+  thm_store.get("PRIMITIVE_ROOT_MODULO_PRIMEPOW")
 }
 
 ///|
@@ -6007,7 +5947,7 @@ fn step_14() -> Unit raise {
     ),
     t676,
   )
-  prime_divisor_order_exists_c.set(
+  thm_store.set("PRIME_DIVISOR_ORDER_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, !(n == 0) && prime(p) && divides(p, phi(n)) → (∃ x : Num, order(n, x) == p)"),
       t677,
@@ -6016,14 +5956,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let prime_divisor_order_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_DIVISOR_ORDER_EXISTS",
-)
-
-///|
 /// `PRIME_DIVISOR_ORDER_EXISTS`
 pub fn prime_divisor_order_exists() -> @kernel.Thm {
-  prime_divisor_order_exists_c.get()
+  thm_store.get("PRIME_DIVISOR_ORDER_EXISTS")
 }
 
 ///|
@@ -6138,7 +6073,7 @@ fn step_15() -> Unit raise {
     ),
     t699,
   )
-  injective_exp_modulo_eq_c.set(
+  thm_store.set("INJECTIVE_EXP_MODULO_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, !(n == 0) → (∀ a : Num, ∀ b : Num, coprime((n, a)) && coprime((n, b)) && op_eq_eq(EXP(a, k), EXP(b, k), mod(n)) → op_eq_eq(a, b, mod(n))) == coprime((k, phi(n)))"),
       t700,
@@ -6147,14 +6082,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let injective_exp_modulo_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INJECTIVE_EXP_MODULO_EQ",
-)
-
-///|
 /// `INJECTIVE_EXP_MODULO_EQ`
 pub fn injective_exp_modulo_eq() -> @kernel.Thm {
-  injective_exp_modulo_eq_c.get()
+  thm_store.get("INJECTIVE_EXP_MODULO_EQ")
 }
 
 ///|
@@ -6299,7 +6229,7 @@ fn step_16() -> Unit raise {
     ),
     t719,
   )
-  power_residue_modulo_eq_alt_c.set(
+  thm_store.set("POWER_RESIDUE_MODULO_EQ_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, !(n == 0) → (∀ a : Num, coprime((n, a)) → (∃ x : Num, coprime((n, x)) && op_eq_eq(EXP(x, k), a, mod(n)))) == coprime((k, phi(n)))"),
       t720,
@@ -6308,14 +6238,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let power_residue_modulo_eq_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POWER_RESIDUE_MODULO_EQ_ALT",
-)
-
-///|
 /// `POWER_RESIDUE_MODULO_EQ_ALT`
 pub fn power_residue_modulo_eq_alt() -> @kernel.Thm {
-  power_residue_modulo_eq_alt_c.get()
+  thm_store.get("POWER_RESIDUE_MODULO_EQ_ALT")
 }
 
 ///|
@@ -6637,7 +6562,7 @@ fn step_17() -> Unit raise {
     ),
     t752,
   )
-  power_residue_modulo_eq_c.set(
+  thm_store.set("POWER_RESIDUE_MODULO_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, !(n == 0) → (∀ a : Num, coprime((n, a)) → (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(n)))) == coprime((k, phi(n)))"),
       t753,
@@ -6646,14 +6571,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let power_residue_modulo_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POWER_RESIDUE_MODULO_EQ",
-)
-
-///|
 /// `POWER_RESIDUE_MODULO_EQ`
 pub fn power_residue_modulo_eq() -> @kernel.Thm {
-  power_residue_modulo_eq_c.get()
+  thm_store.get("POWER_RESIDUE_MODULO_EQ")
 }
 
 ///|
@@ -6698,7 +6618,7 @@ fn step_18() -> Unit raise {
     ),
     t761,
   )
-  primitive_root_modulo_2_c.set(
+  thm_store.set("PRIMITIVE_ROOT_MODULO_2",
     @tactics.prove(
       @term_syntax.parse_term("∃ x : Num, IN(x, op_dot_dot(1, 1)) && order(2, x) == phi(2)"),
       t762,
@@ -6707,14 +6627,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let primitive_root_modulo_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_MODULO_2",
-)
-
-///|
 /// `PRIMITIVE_ROOT_MODULO_2`
 pub fn primitive_root_modulo_2() -> @kernel.Thm {
-  primitive_root_modulo_2_c.get()
+  thm_store.get("PRIMITIVE_ROOT_MODULO_2")
 }
 
 ///|
@@ -6768,7 +6683,7 @@ fn step_19() -> Unit raise {
     ),
     t771,
   )
-  primitive_root_modulo_4_c.set(
+  thm_store.set("PRIMITIVE_ROOT_MODULO_4",
     @tactics.prove(
       @term_syntax.parse_term("∃ x : Num, IN(x, op_dot_dot(1, 3)) && order(4, x) == phi(4)"),
       t772,
@@ -6777,14 +6692,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let primitive_root_modulo_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_MODULO_4",
-)
-
-///|
 /// `PRIMITIVE_ROOT_MODULO_4`
 pub fn primitive_root_modulo_4() -> @kernel.Thm {
-  primitive_root_modulo_4_c.get()
+  thm_store.get("PRIMITIVE_ROOT_MODULO_4")
 }
 
 ///|
@@ -6832,7 +6742,7 @@ fn step_20() -> Unit raise {
     ),
     t780,
   )
-  primitive_root_double_lemma_c.set(
+  thm_store.set("PRIMITIVE_ROOT_DOUBLE_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ODD(n) && ODD(a) && order(n, a) == phi(n) → order(2 * n, a) == phi(2 * n)"),
       t781,
@@ -6841,14 +6751,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let primitive_root_double_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_DOUBLE_LEMMA",
-)
-
-///|
 /// `PRIMITIVE_ROOT_DOUBLE_LEMMA`
 pub fn primitive_root_double_lemma() -> @kernel.Thm {
-  primitive_root_double_lemma_c.get()
+  thm_store.get("PRIMITIVE_ROOT_DOUBLE_LEMMA")
 }
 
 ///|
@@ -7140,7 +7045,7 @@ fn step_21() -> Unit raise {
     ),
     t809,
   )
-  primitive_root_modulo_double_primepow_c.set(
+  thm_store.set("PRIMITIVE_ROOT_MODULO_DOUBLE_PRIMEPOW",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ k : Num, prime(p) && 3 <= p && 1 <= k → (∃ x : Num, IN(x, op_dot_dot(1, 2 * EXP(p, k) - 1)) && order(2 * EXP(p, k), x) == phi(2 * EXP(p, k)))"),
       t810,
@@ -7149,14 +7054,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let primitive_root_modulo_double_primepow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_MODULO_DOUBLE_PRIMEPOW",
-)
-
-///|
 /// `PRIMITIVE_ROOT_MODULO_DOUBLE_PRIMEPOW`
 pub fn primitive_root_modulo_double_primepow() -> @kernel.Thm {
-  primitive_root_modulo_double_primepow_c.get()
+  thm_store.get("PRIMITIVE_ROOT_MODULO_DOUBLE_PRIMEPOW")
 }
 
 ///|
@@ -7174,20 +7074,15 @@ fn step_22() -> Unit raise {
     @tactics.exists_tac(@term_syntax.parse_term("2")),
     t811,
   )
-  primitive_root_modulo_0_c.set(
+  thm_store.set("PRIMITIVE_ROOT_MODULO_0",
     @tactics.prove(@term_syntax.parse_term("∃ x : Num, order(0, x) == phi(0)"), t812),
   )
 }
 
 ///|
-let primitive_root_modulo_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_MODULO_0",
-)
-
-///|
 /// `PRIMITIVE_ROOT_MODULO_0`
 pub fn primitive_root_modulo_0() -> @kernel.Thm {
-  primitive_root_modulo_0_c.get()
+  thm_store.get("PRIMITIVE_ROOT_MODULO_0")
 }
 
 ///|
@@ -7212,20 +7107,15 @@ fn step_23() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  primitive_root_modulo_1_c.set(
+  thm_store.set("PRIMITIVE_ROOT_MODULO_1",
     @tactics.prove(@term_syntax.parse_term("∃ x : Num, order(1, x) == phi(1)"), t816),
   )
 }
 
 ///|
-let primitive_root_modulo_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_MODULO_1",
-)
-
-///|
 /// `PRIMITIVE_ROOT_MODULO_1`
 pub fn primitive_root_modulo_1() -> @kernel.Thm {
-  primitive_root_modulo_1_c.get()
+  thm_store.get("PRIMITIVE_ROOT_MODULO_1")
 }
 
 ///|
@@ -7474,7 +7364,7 @@ fn step_24() -> Unit raise {
     ),
     t844,
   )
-  cong_to_1_pow2_c.set(
+  thm_store.set("CONG_TO_1_POW2",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Num, ∀ x : Num, ODD(x) && 1 <= k → op_eq_eq(EXP(x, EXP(2, k)), 1, mod(EXP(2, k + 2)))"),
       t845,
@@ -7483,12 +7373,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let cong_to_1_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_TO_1_POW2")
-
-///|
 /// `CONG_TO_1_POW2`
 pub fn cong_to_1_pow2() -> @kernel.Thm {
-  cong_to_1_pow2_c.get()
+  thm_store.get("CONG_TO_1_POW2")
 }
 
 ///|
@@ -7895,7 +7782,7 @@ fn step_25() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t846),
     t884,
   )
-  no_primitive_root_modulo_pow2_c.set(
+  thm_store.set("NO_PRIMITIVE_ROOT_MODULO_POW2",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Num, 3 <= k → !(∃ x : Num, order(EXP(2, k), x) == phi(EXP(2, k)))"),
       t885,
@@ -7904,14 +7791,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let no_primitive_root_modulo_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NO_PRIMITIVE_ROOT_MODULO_POW2",
-)
-
-///|
 /// `NO_PRIMITIVE_ROOT_MODULO_POW2`
 pub fn no_primitive_root_modulo_pow2() -> @kernel.Thm {
-  no_primitive_root_modulo_pow2_c.get()
+  thm_store.get("NO_PRIMITIVE_ROOT_MODULO_POW2")
 }
 
 ///|
@@ -8272,7 +8154,7 @@ fn step_26() -> Unit raise {
     ),
     t928,
   )
-  no_primitive_root_modulo_composite_c.set(
+  thm_store.set("NO_PRIMITIVE_ROOT_MODULO_COMPOSITE",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, 3 <= a && 3 <= b && coprime((a, b)) → !(∃ x : Num, order(a * b, x) == phi(a * b))"),
       t929,
@@ -8281,14 +8163,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let no_primitive_root_modulo_composite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NO_PRIMITIVE_ROOT_MODULO_COMPOSITE",
-)
-
-///|
 /// `NO_PRIMITIVE_ROOT_MODULO_COMPOSITE`
 pub fn no_primitive_root_modulo_composite() -> @kernel.Thm {
-  no_primitive_root_modulo_composite_c.get()
+  thm_store.get("NO_PRIMITIVE_ROOT_MODULO_COMPOSITE")
 }
 
 ///|
@@ -9700,7 +9577,7 @@ fn step_27() -> Unit raise {
     ),
     t1096,
   )
-  primitive_root_exists_c.set(
+  thm_store.set("PRIMITIVE_ROOT_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, (∃ x : Num, order(n, x) == phi(n)) == (n == 0 || n == 2 || n == 4 || (∃ p : Num, ∃ k : Num, prime(p) && 3 <= p && (n == EXP(p, k) || n == 2 * EXP(p, k))))"),
       t1097,
@@ -9709,14 +9586,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let primitive_root_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_EXISTS",
-)
-
-///|
 /// `PRIMITIVE_ROOT_EXISTS`
 pub fn primitive_root_exists() -> @kernel.Thm {
-  primitive_root_exists_c.get()
+  thm_store.get("PRIMITIVE_ROOT_EXISTS")
 }
 
 ///|
@@ -10088,7 +9960,7 @@ fn step_28() -> Unit raise {
     ),
     t1149,
   )
-  primitive_root_exists_nontrivial_c.set(
+  thm_store.set("PRIMITIVE_ROOT_EXISTS_NONTRIVIAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, (∃ x : Num, IN(x, op_dot_dot(1, n - 1)) && order(n, x) == phi(n)) == (n == 2 || n == 4 || (∃ p : Num, ∃ k : Num, prime(p) && 3 <= p && 1 <= k && (n == EXP(p, k) || n == 2 * EXP(p, k))))"),
       t1150,
@@ -10097,14 +9969,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let primitive_root_exists_nontrivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMITIVE_ROOT_EXISTS_NONTRIVIAL",
-)
-
-///|
 /// `PRIMITIVE_ROOT_EXISTS_NONTRIVIAL`
 pub fn primitive_root_exists_nontrivial() -> @kernel.Thm {
-  primitive_root_exists_nontrivial_c.get()
+  thm_store.get("PRIMITIVE_ROOT_EXISTS_NONTRIVIAL")
 }
 
 ///|
@@ -10648,7 +10515,7 @@ fn step_29() -> Unit raise {
     ),
     t1222,
   )
-  count_primitive_roots_alt_c.set(
+  thm_store.set("COUNT_PRIMITIVE_ROOTS_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, HAS_SIZE({(a : Num) | a < n && coprime((n, a)) && order(n, a) == phi(n)}, if n == 0 || n == 2 || n == 4 || (∃ p : Num, ∃ k : Num, prime(p) && 3 <= p && (n == EXP(p, k) || n == 2 * EXP(p, k))) { phi(phi(n)) } else { 0 })"),
       t1223,
@@ -10657,14 +10524,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let count_primitive_roots_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_PRIMITIVE_ROOTS_ALT",
-)
-
-///|
 /// `COUNT_PRIMITIVE_ROOTS_ALT`
 pub fn count_primitive_roots_alt() -> @kernel.Thm {
-  count_primitive_roots_alt_c.get()
+  thm_store.get("COUNT_PRIMITIVE_ROOTS_ALT")
 }
 
 ///|
@@ -10701,7 +10563,7 @@ fn step_30() -> Unit raise {
     ),
     t1226,
   )
-  count_primitive_roots_c.set(
+  thm_store.set("COUNT_PRIMITIVE_ROOTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, HAS_SIZE({(x : Num) | x < n && order(n, x) == phi(n)}, if n == 0 || n == 2 || n == 4 || (∃ p : Num, ∃ k : Num, prime(p) && 3 <= p && (n == EXP(p, k) || n == 2 * EXP(p, k))) { phi(phi(n)) } else { 0 })"),
       t1227,
@@ -10710,14 +10572,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let count_primitive_roots_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_PRIMITIVE_ROOTS",
-)
-
-///|
 /// `COUNT_PRIMITIVE_ROOTS`
 pub fn count_primitive_roots() -> @kernel.Thm {
-  count_primitive_roots_c.get()
+  thm_store.get("COUNT_PRIMITIVE_ROOTS")
 }
 
 ///|
@@ -11632,7 +11489,7 @@ fn step_31() -> Unit raise {
     ),
     t1344,
   )
-  count_roots_modulo_primitive_gen_alt_c.set(
+  thm_store.set("COUNT_ROOTS_MODULO_PRIMITIVE_GEN_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, !(n == 0) && (∃ x : Num, order(n, x) == phi(n)) → HAS_SIZE({(x : Num) | x < n && coprime((n, x)) && op_eq_eq(EXP(x, k), a, mod(n))}, if op_eq_eq(EXP(a, DIV(phi(n), gcd((k, phi(n))))), 1, mod(n)) { gcd((k, phi(n))) } else { 0 })"),
       t1345,
@@ -11641,14 +11498,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let count_roots_modulo_primitive_gen_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_ROOTS_MODULO_PRIMITIVE_GEN_ALT",
-)
-
-///|
 /// `COUNT_ROOTS_MODULO_PRIMITIVE_GEN_ALT`
 pub fn count_roots_modulo_primitive_gen_alt() -> @kernel.Thm {
-  count_roots_modulo_primitive_gen_alt_c.get()
+  thm_store.get("COUNT_ROOTS_MODULO_PRIMITIVE_GEN_ALT")
 }
 
 ///|
@@ -11835,7 +11687,7 @@ fn step_32() -> Unit raise {
     ),
     t1365,
   )
-  count_roots_modulo_primitive_gen_c.set(
+  thm_store.set("COUNT_ROOTS_MODULO_PRIMITIVE_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, !(n == 0) && !(k == 0) && coprime((n, a)) && (∃ x : Num, order(n, x) == phi(n)) → HAS_SIZE({(x : Num) | x < n && op_eq_eq(EXP(x, k), a, mod(n))}, if op_eq_eq(EXP(a, DIV(phi(n), gcd((k, phi(n))))), 1, mod(n)) { gcd((k, phi(n))) } else { 0 })"),
       t1366,
@@ -11844,14 +11696,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let count_roots_modulo_primitive_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_ROOTS_MODULO_PRIMITIVE_GEN",
-)
-
-///|
 /// `COUNT_ROOTS_MODULO_PRIMITIVE_GEN`
 pub fn count_roots_modulo_primitive_gen() -> @kernel.Thm {
-  count_roots_modulo_primitive_gen_c.get()
+  thm_store.get("COUNT_ROOTS_MODULO_PRIMITIVE_GEN")
 }
 
 ///|
@@ -12126,7 +11973,7 @@ fn step_33() -> Unit raise {
     ),
     t1403,
   )
-  power_residue_modulo_primitive_c.set(
+  thm_store.set("POWER_RESIDUE_MODULO_PRIMITIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, coprime((n, a)) && (∃ x : Num, order(n, x) == phi(n)) → (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(n))) == op_eq_eq(EXP(a, DIV(phi(n), gcd((k, phi(n))))), 1, mod(n))"),
       t1404,
@@ -12135,14 +11982,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let power_residue_modulo_primitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POWER_RESIDUE_MODULO_PRIMITIVE",
-)
-
-///|
 /// `POWER_RESIDUE_MODULO_PRIMITIVE`
 pub fn power_residue_modulo_primitive() -> @kernel.Thm {
-  power_residue_modulo_primitive_c.get()
+  thm_store.get("POWER_RESIDUE_MODULO_PRIMITIVE")
 }
 
 ///|
@@ -12167,7 +12009,7 @@ fn step_34() -> Unit raise {
     ),
     t1409,
   )
-  power_residue_modulo_prime_eq_c.set(
+  thm_store.set("POWER_RESIDUE_MODULO_PRIME_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ a : Num, ∀ k : Num, prime(p) && !divides(p, a) → (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(p))) == op_eq_eq(EXP(a, DIV(p - 1, gcd((k, p - 1)))), 1, mod(p))"),
       t1410,
@@ -12176,14 +12018,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let power_residue_modulo_prime_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POWER_RESIDUE_MODULO_PRIME_EQ",
-)
-
-///|
 /// `POWER_RESIDUE_MODULO_PRIME_EQ`
 pub fn power_residue_modulo_prime_eq() -> @kernel.Thm {
-  power_residue_modulo_prime_eq_c.get()
+  thm_store.get("POWER_RESIDUE_MODULO_PRIME_EQ")
 }
 
 ///|
@@ -12192,7 +12029,7 @@ fn step_35() -> Unit raise {
   let t1411 = @simp.simp_tac(
     @list.List([power_residue_modulo_primitive(), @pocklington.order_divides()]),
   )
-  power_residue_modulo_primitive_order_alt_c.set(
+  thm_store.set("POWER_RESIDUE_MODULO_PRIMITIVE_ORDER_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, coprime((n, a)) && (∃ x : Num, order(n, x) == phi(n)) → (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(n))) == divides(order(n, a), DIV(phi(n), gcd((k, phi(n)))))"),
       t1411,
@@ -12201,14 +12038,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let power_residue_modulo_primitive_order_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POWER_RESIDUE_MODULO_PRIMITIVE_ORDER_ALT",
-)
-
-///|
 /// `POWER_RESIDUE_MODULO_PRIMITIVE_ORDER_ALT`
 pub fn power_residue_modulo_primitive_order_alt() -> @kernel.Thm {
-  power_residue_modulo_primitive_order_alt_c.get()
+  thm_store.get("POWER_RESIDUE_MODULO_PRIMITIVE_ORDER_ALT")
 }
 
 ///|
@@ -12231,7 +12063,7 @@ fn step_36() -> Unit raise {
     ),
     t1413,
   )
-  power_residue_modulo_primitive_order_c.set(
+  thm_store.set("POWER_RESIDUE_MODULO_PRIMITIVE_ORDER",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, coprime((n, a)) && (∃ x : Num, order(n, x) == phi(n)) → (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(n))) == divides(gcd((k, phi(n))), DIV(phi(n), order(n, a)))"),
       t1414,
@@ -12240,14 +12072,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let power_residue_modulo_primitive_order_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POWER_RESIDUE_MODULO_PRIMITIVE_ORDER",
-)
-
-///|
 /// `POWER_RESIDUE_MODULO_PRIMITIVE_ORDER`
 pub fn power_residue_modulo_primitive_order() -> @kernel.Thm {
-  power_residue_modulo_primitive_order_c.get()
+  thm_store.get("POWER_RESIDUE_MODULO_PRIMITIVE_ORDER")
 }
 
 ///|
@@ -12269,7 +12096,7 @@ fn step_37() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1415),
     t1418,
   )
-  quadratic_residue_modulo_primitive_order_c.set(
+  thm_store.set("QUADRATIC_RESIDUE_MODULO_PRIMITIVE_ORDER",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, coprime((n, a)) && 3 <= n && (∃ x : Num, order(n, x) == phi(n)) → (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(n))) == EVEN(DIV(phi(n), order(n, a)))"),
       t1419,
@@ -12278,14 +12105,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let quadratic_residue_modulo_primitive_order_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "QUADRATIC_RESIDUE_MODULO_PRIMITIVE_ORDER",
-)
-
-///|
 /// `QUADRATIC_RESIDUE_MODULO_PRIMITIVE_ORDER`
 pub fn quadratic_residue_modulo_primitive_order() -> @kernel.Thm {
-  quadratic_residue_modulo_primitive_order_c.get()
+  thm_store.get("QUADRATIC_RESIDUE_MODULO_PRIMITIVE_ORDER")
 }
 
 ///|
@@ -12557,7 +12379,7 @@ fn step_38() -> Unit raise {
     ),
     t1440,
   )
-  power_residue_modulo_primitive_power_c.set(
+  thm_store.set("POWER_RESIDUE_MODULO_PRIMITIVE_POWER",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ g : Num, ∀ m : Num, ∀ k : Num, coprime((n, g)) && order(n, g) == phi(n) → (∃ x : Num, op_eq_eq(EXP(x, k), EXP(g, m), mod(n))) == divides(gcd((k, phi(n))), m)"),
       t1441,
@@ -12566,14 +12388,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let power_residue_modulo_primitive_power_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POWER_RESIDUE_MODULO_PRIMITIVE_POWER",
-)
-
-///|
 /// `POWER_RESIDUE_MODULO_PRIMITIVE_POWER`
 pub fn power_residue_modulo_primitive_power() -> @kernel.Thm {
-  power_residue_modulo_primitive_power_c.get()
+  thm_store.get("POWER_RESIDUE_MODULO_PRIMITIVE_POWER")
 }
 
 ///|
@@ -12612,7 +12429,7 @@ fn step_39() -> Unit raise {
     ),
     t1447,
   )
-  quadratic_residue_modulo_primitive_power_c.set(
+  thm_store.set("QUADRATIC_RESIDUE_MODULO_PRIMITIVE_POWER",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ g : Num, ∀ m : Num, coprime((n, g)) && order(n, g) == phi(n) → (∃ x : Num, op_eq_eq(EXP(x, 2), EXP(g, m), mod(n))) == (3 <= n → EVEN(m))"),
       t1448,
@@ -12621,14 +12438,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let quadratic_residue_modulo_primitive_power_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "QUADRATIC_RESIDUE_MODULO_PRIMITIVE_POWER",
-)
-
-///|
 /// `QUADRATIC_RESIDUE_MODULO_PRIMITIVE_POWER`
 pub fn quadratic_residue_modulo_primitive_power() -> @kernel.Thm {
-  quadratic_residue_modulo_primitive_power_c.get()
+  thm_store.get("QUADRATIC_RESIDUE_MODULO_PRIMITIVE_POWER")
 }
 
 ///|
@@ -12725,7 +12537,7 @@ fn step_40() -> Unit raise {
     ),
     t1458,
   )
-  count_power_residues_modulo_primitive_c.set(
+  thm_store.set("COUNT_POWER_RESIDUES_MODULO_PRIMITIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, !(n == 0) && (∃ g : Num, order(n, g) == phi(n)) → HAS_SIZE({(a : Num) | a < n && coprime((n, a)) && (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(n)))}, DIV(phi(n), gcd((k, phi(n)))))"),
       t1459,
@@ -12734,14 +12546,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let count_power_residues_modulo_primitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_POWER_RESIDUES_MODULO_PRIMITIVE",
-)
-
-///|
 /// `COUNT_POWER_RESIDUES_MODULO_PRIMITIVE`
 pub fn count_power_residues_modulo_primitive() -> @kernel.Thm {
-  count_power_residues_modulo_primitive_c.get()
+  thm_store.get("COUNT_POWER_RESIDUES_MODULO_PRIMITIVE")
 }
 
 ///|
@@ -12771,7 +12578,7 @@ fn step_41() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  count_quadratic_residues_modulo_primitive_c.set(
+  thm_store.set("COUNT_QUADRATIC_RESIDUES_MODULO_PRIMITIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, 3 <= n && (∃ g : Num, order(n, g) == phi(n)) → HAS_SIZE({(a : Num) | a < n && coprime((n, a)) && (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(n)))}, DIV(phi(n), 2))"),
       t1464,
@@ -12780,14 +12587,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let count_quadratic_residues_modulo_primitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_QUADRATIC_RESIDUES_MODULO_PRIMITIVE",
-)
-
-///|
 /// `COUNT_QUADRATIC_RESIDUES_MODULO_PRIMITIVE`
 pub fn count_quadratic_residues_modulo_primitive() -> @kernel.Thm {
-  count_quadratic_residues_modulo_primitive_c.get()
+  thm_store.get("COUNT_QUADRATIC_RESIDUES_MODULO_PRIMITIVE")
 }
 
 ///|
@@ -12887,7 +12689,7 @@ fn step_42() -> Unit raise {
     ),
     t1483,
   )
-  int_of_num_power_residue_c.set(
+  thm_store.set("INT_OF_NUM_POWER_RESIDUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, ∀ a : Num, (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(n))) == (∃ x : Int, op_eq_eq(pow(x, k), int_of_num(a), mod(int_of_num(n))))"),
       t1484,
@@ -12896,14 +12698,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let int_of_num_power_residue_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_OF_NUM_POWER_RESIDUE",
-)
-
-///|
 /// `INT_OF_NUM_POWER_RESIDUE`
 pub fn int_of_num_power_residue() -> @kernel.Thm {
-  int_of_num_power_residue_c.get()
+  thm_store.get("INT_OF_NUM_POWER_RESIDUE")
 }
 
 ///|
@@ -13231,7 +13028,7 @@ fn step_43() -> Unit raise {
     ),
     t1533,
   )
-  quadratic_residue_modulo_odd_power_c.set(
+  thm_store.set("QUADRATIC_RESIDUE_MODULO_ODD_POWER",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, ODD(n) && coprime((n, a)) → (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(EXP(n, k)))) == (k == 0 || (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(n))))"),
       t1534,
@@ -13240,14 +13037,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let quadratic_residue_modulo_odd_power_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "QUADRATIC_RESIDUE_MODULO_ODD_POWER",
-)
-
-///|
 /// `QUADRATIC_RESIDUE_MODULO_ODD_POWER`
 pub fn quadratic_residue_modulo_odd_power() -> @kernel.Thm {
-  quadratic_residue_modulo_odd_power_c.get()
+  thm_store.get("QUADRATIC_RESIDUE_MODULO_ODD_POWER")
 }
 
 ///|
@@ -13685,7 +13477,7 @@ fn step_44() -> Unit raise {
     ),
     t1593,
   )
-  quadratic_residue_modulo_power_2_stable_c.set(
+  thm_store.set("QUADRATIC_RESIDUE_MODULO_POWER_2_STABLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ k : Num, ODD(a) && 3 <= k → (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(EXP(2, k)))) == (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(8)))"),
       t1594,
@@ -13694,14 +13486,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let quadratic_residue_modulo_power_2_stable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "QUADRATIC_RESIDUE_MODULO_POWER_2_STABLE",
-)
-
-///|
 /// `QUADRATIC_RESIDUE_MODULO_POWER_2_STABLE`
 pub fn quadratic_residue_modulo_power_2_stable() -> @kernel.Thm {
-  quadratic_residue_modulo_power_2_stable_c.get()
+  thm_store.get("QUADRATIC_RESIDUE_MODULO_POWER_2_STABLE")
 }
 
 ///|
@@ -13883,7 +13670,7 @@ fn step_45() -> Unit raise {
     ),
     t1618,
   )
-  quadratic_residue_modulo_power_2_c.set(
+  thm_store.set("QUADRATIC_RESIDUE_MODULO_POWER_2",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ k : Num, ODD(a) && 3 <= k → (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(EXP(2, k)))) == op_eq_eq(a, 1, mod(8))"),
       t1619,
@@ -13892,14 +13679,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let quadratic_residue_modulo_power_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "QUADRATIC_RESIDUE_MODULO_POWER_2",
-)
-
-///|
 /// `QUADRATIC_RESIDUE_MODULO_POWER_2`
 pub fn quadratic_residue_modulo_power_2() -> @kernel.Thm {
-  quadratic_residue_modulo_power_2_c.get()
+  thm_store.get("QUADRATIC_RESIDUE_MODULO_POWER_2")
 }
 
 ///|
@@ -13990,7 +13772,7 @@ fn step_46() -> Unit raise {
     ),
     t1630,
   )
-  generalized_euler_criterion_c.set(
+  thm_store.set("GENERALIZED_EULER_CRITERION",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, (n == 0 || n == 1 || n == 2 || n == 4 || (∃ p : Num, ∃ k : Num, prime(p) && 3 <= p && (n == EXP(p, k) || n == 2 * EXP(p, k)))) && coprime((n, a)) → (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(n))) == op_eq_eq(EXP(a, DIV(phi(n), gcd((k, phi(n))))), 1, mod(n))"),
       t1631,
@@ -13999,14 +13781,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let generalized_euler_criterion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GENERALIZED_EULER_CRITERION",
-)
-
-///|
 /// `GENERALIZED_EULER_CRITERION`
 pub fn generalized_euler_criterion() -> @kernel.Thm {
-  generalized_euler_criterion_c.get()
+  thm_store.get("GENERALIZED_EULER_CRITERION")
 }
 
 ///|
@@ -14288,7 +14065,7 @@ fn step_47() -> Unit raise {
     ),
     t1664,
   )
-  generalized_euler_criterion_prime_c.set(
+  thm_store.set("GENERALIZED_EULER_CRITERION_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ a : Num, ∀ k : Num, prime(p) → (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(p))) == (if divides(p, a) { !(k == 0) } else { op_eq_eq(EXP(a, DIV(p - 1, gcd((k, p - 1)))), 1, mod(p)) })"),
       t1665,
@@ -14297,14 +14074,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let generalized_euler_criterion_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GENERALIZED_EULER_CRITERION_PRIME",
-)
-
-///|
 /// `GENERALIZED_EULER_CRITERION_PRIME`
 pub fn generalized_euler_criterion_prime() -> @kernel.Thm {
-  generalized_euler_criterion_prime_c.get()
+  thm_store.get("GENERALIZED_EULER_CRITERION_PRIME")
 }
 
 ///|
@@ -14460,7 +14232,7 @@ fn step_48() -> Unit raise {
     ),
     t1686,
   )
-  euler_criterion_c.set(
+  thm_store.set("EULER_CRITERION",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) → (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(p))) == (divides(p, a) || op_eq_eq(EXP(a, DIV(p - 1, 2)), 1, mod(p)))"),
       t1687,
@@ -14469,14 +14241,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let euler_criterion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EULER_CRITERION",
-)
-
-///|
 /// `EULER_CRITERION`
 pub fn euler_criterion() -> @kernel.Thm {
-  euler_criterion_c.get()
+  thm_store.get("EULER_CRITERION")
 }
 
 ///|
@@ -15723,7 +15490,7 @@ fn step_49() -> Unit raise {
     ),
     t1793,
   )
-  count_roots_modulo_odd_gen_c.set(
+  thm_store.set("COUNT_ROOTS_MODULO_ODD_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, ODD(n) && coprime((n, a)) && !(k == 0) → HAS_SIZE({(x : Num) | x < n && op_eq_eq(EXP(x, k), a, mod(n))}, if (∀ p : Num, prime(p) && divides(p, n) → op_eq_eq(EXP(a, DIV(EXP(p, index(p, n) - 1) * (p - 1), gcd((k, EXP(p, index(p, n) - 1) * (p - 1))))), 1, mod(EXP(p, index(p, n))))) { nproduct({(p : Num) | prime(p) && divides(p, n)}, (p : Num) => gcd((k, EXP(p, index(p, n) - 1) * (p - 1)))) } else { 0 })"),
       t1794,
@@ -15732,14 +15499,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let count_roots_modulo_odd_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_ROOTS_MODULO_ODD_GEN",
-)
-
-///|
 /// `COUNT_ROOTS_MODULO_ODD_GEN`
 pub fn count_roots_modulo_odd_gen() -> @kernel.Thm {
-  count_roots_modulo_odd_gen_c.get()
+  thm_store.get("COUNT_ROOTS_MODULO_ODD_GEN")
 }
 
 ///|
@@ -16346,7 +16108,7 @@ fn step_50() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1795),
     t1855,
   )
-  count_roots_modulo_odd_alt_gen_c.set(
+  thm_store.set("COUNT_ROOTS_MODULO_ODD_ALT_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, ODD(n) && !(k == 0) → HAS_SIZE({(x : Num) | x < n && coprime((n, x)) && op_eq_eq(EXP(x, k), a, mod(n))}, if (∀ p : Num, prime(p) && divides(p, n) → op_eq_eq(EXP(a, DIV(EXP(p, index(p, n) - 1) * (p - 1), gcd((k, EXP(p, index(p, n) - 1) * (p - 1))))), 1, mod(EXP(p, index(p, n))))) { nproduct({(p : Num) | prime(p) && divides(p, n)}, (p : Num) => gcd((k, EXP(p, index(p, n) - 1) * (p - 1)))) } else { 0 })"),
       t1856,
@@ -16355,14 +16117,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let count_roots_modulo_odd_alt_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_ROOTS_MODULO_ODD_ALT_GEN",
-)
-
-///|
 /// `COUNT_ROOTS_MODULO_ODD_ALT_GEN`
 pub fn count_roots_modulo_odd_alt_gen() -> @kernel.Thm {
-  count_roots_modulo_odd_alt_gen_c.get()
+  thm_store.get("COUNT_ROOTS_MODULO_ODD_ALT_GEN")
 }
 
 ///|
@@ -16563,7 +16320,7 @@ fn step_51() -> Unit raise {
     ),
     t1889,
   )
-  power_residue_modulo_odd_c.set(
+  thm_store.set("POWER_RESIDUE_MODULO_ODD",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, ODD(n) && !(k == 0) && coprime((n, a)) → (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(n))) == (∀ p : Num, prime(p) && divides(p, n) → op_eq_eq(EXP(a, DIV(EXP(p, index(p, n) - 1) * (p - 1), gcd((k, EXP(p, index(p, n) - 1) * (p - 1))))), 1, mod(EXP(p, index(p, n)))))"),
       t1890,
@@ -16572,14 +16329,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let power_residue_modulo_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POWER_RESIDUE_MODULO_ODD",
-)
-
-///|
 /// `POWER_RESIDUE_MODULO_ODD`
 pub fn power_residue_modulo_odd() -> @kernel.Thm {
-  power_residue_modulo_odd_c.get()
+  thm_store.get("POWER_RESIDUE_MODULO_ODD")
 }
 
 ///|
@@ -16659,7 +16411,7 @@ fn step_52() -> Unit raise {
     ),
     t1902,
   )
-  count_roots_modulo_primitive_alt_c.set(
+  thm_store.set("COUNT_ROOTS_MODULO_PRIMITIVE_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, !(n == 0) && (∃ x : Num, order(n, x) == phi(n)) → HAS_SIZE({(x : Num) | x < n && coprime((n, x)) && op_eq_eq(EXP(x, k), 1, mod(n))}, gcd((k, phi(n))))"),
       t1903,
@@ -16668,14 +16420,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let count_roots_modulo_primitive_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_ROOTS_MODULO_PRIMITIVE_ALT",
-)
-
-///|
 /// `COUNT_ROOTS_MODULO_PRIMITIVE_ALT`
 pub fn count_roots_modulo_primitive_alt() -> @kernel.Thm {
-  count_roots_modulo_primitive_alt_c.get()
+  thm_store.get("COUNT_ROOTS_MODULO_PRIMITIVE_ALT")
 }
 
 ///|
@@ -16859,7 +16606,7 @@ fn step_53() -> Unit raise {
     ),
     t1922,
   )
-  count_roots_modulo_primitive_c.set(
+  thm_store.set("COUNT_ROOTS_MODULO_PRIMITIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, !(n == 0) && !(k == 0) && (∃ x : Num, order(n, x) == phi(n)) → HAS_SIZE({(x : Num) | x < n && op_eq_eq(EXP(x, k), 1, mod(n))}, gcd((k, phi(n))))"),
       t1923,
@@ -16868,14 +16615,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let count_roots_modulo_primitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_ROOTS_MODULO_PRIMITIVE",
-)
-
-///|
 /// `COUNT_ROOTS_MODULO_PRIMITIVE`
 pub fn count_roots_modulo_primitive() -> @kernel.Thm {
-  count_roots_modulo_primitive_c.get()
+  thm_store.get("COUNT_ROOTS_MODULO_PRIMITIVE")
 }
 
 ///|
@@ -16896,7 +16638,7 @@ fn step_54() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1926),
     t1927,
   )
-  count_roots_modulo_odd_alt_c.set(
+  thm_store.set("COUNT_ROOTS_MODULO_ODD_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, ODD(n) && !(k == 0) → HAS_SIZE({(x : Num) | x < n && coprime((n, x)) && op_eq_eq(EXP(x, k), 1, mod(n))}, nproduct({(p : Num) | prime(p) && divides(p, n)}, (p : Num) => gcd((k, EXP(p, index(p, n) - 1) * (p - 1)))))"),
       t1928,
@@ -16905,14 +16647,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let count_roots_modulo_odd_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_ROOTS_MODULO_ODD_ALT",
-)
-
-///|
 /// `COUNT_ROOTS_MODULO_ODD_ALT`
 pub fn count_roots_modulo_odd_alt() -> @kernel.Thm {
-  count_roots_modulo_odd_alt_c.get()
+  thm_store.get("COUNT_ROOTS_MODULO_ODD_ALT")
 }
 
 ///|
@@ -16933,7 +16670,7 @@ fn step_55() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1931),
     t1932,
   )
-  count_roots_modulo_odd_c.set(
+  thm_store.set("COUNT_ROOTS_MODULO_ODD",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, ODD(n) && !(k == 0) → HAS_SIZE({(x : Num) | x < n && op_eq_eq(EXP(x, k), 1, mod(n))}, nproduct({(p : Num) | prime(p) && divides(p, n)}, (p : Num) => gcd((k, EXP(p, index(p, n) - 1) * (p - 1)))))"),
       t1933,
@@ -16942,14 +16679,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let count_roots_modulo_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COUNT_ROOTS_MODULO_ODD",
-)
-
-///|
 /// `COUNT_ROOTS_MODULO_ODD`
 pub fn count_roots_modulo_odd() -> @kernel.Thm {
-  count_roots_modulo_odd_c.get()
+  thm_store.get("COUNT_ROOTS_MODULO_ODD")
 }
 
 ///|
@@ -16989,7 +16721,7 @@ fn step_56() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1934),
     t1940,
   )
-  power_residue_exists_c.set(
+  thm_store.set("POWER_RESIDUE_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, !(n == 0) → (∃ a : Num, a < n && coprime((n, a)) && (∃ x : Num, op_eq_eq(EXP(x, k), a, mod(n))))"),
       t1941,
@@ -16998,14 +16730,9 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let power_residue_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POWER_RESIDUE_EXISTS",
-)
-
-///|
 /// `POWER_RESIDUE_EXISTS`
 pub fn power_residue_exists() -> @kernel.Thm {
-  power_residue_exists_c.get()
+  thm_store.get("POWER_RESIDUE_EXISTS")
 }
 
 ///|
@@ -17862,7 +17589,7 @@ fn step_57() -> Unit raise {
     ),
     t2052,
   )
-  quadratic_nonresidue_exists_c.set(
+  thm_store.set("QUADRATIC_NONRESIDUE_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, (∃ a : Num, a < n && coprime((n, a)) && !(∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(n)))) == (3 <= n)"),
       t2053,
@@ -17871,14 +17598,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let quadratic_nonresidue_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "QUADRATIC_NONRESIDUE_EXISTS",
-)
-
-///|
 /// `QUADRATIC_NONRESIDUE_EXISTS`
 pub fn quadratic_nonresidue_exists() -> @kernel.Thm {
-  quadratic_nonresidue_exists_c.get()
+  thm_store.get("QUADRATIC_NONRESIDUE_EXISTS")
 }
 
 ///|

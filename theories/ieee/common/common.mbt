@@ -1,6 +1,9 @@
 // Translated from upstream IEEE/common.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("IEEE/common")
+
+///|
 /// `LABEL_CONJUNCTS_TAC`
 pub fn label_conjuncts_tac(x1 : @list.List[String], x2 : @kernel.Thm) -> @tactics.Tactic raise {
   let labels = x1
@@ -27,16 +30,13 @@ fn step_1() -> Unit {
 ///|
 /// ipow
 fn step_2() -> Unit raise {
-  ipow_c.set(@define.define_(@term_syntax.parse_term("(ipow : (Real, Int) -> Real)((x : Real), (e : Int)) == (if int_of_num(0) <= e { pow(x, num_of_int(e)) } else { inv(pow(x, num_of_int(-e))) })")))
+  thm_store.set("ipow", @define.define_(@term_syntax.parse_term("(ipow : (Real, Int) -> Real)((x : Real), (e : Int)) == (if int_of_num(0) <= e { pow(x, num_of_int(e)) } else { inv(pow(x, num_of_int(-e))) })")))
 }
-
-///|
-let ipow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ipow")
 
 ///|
 /// `ipow`
 pub fn ipow() -> @kernel.Thm {
-  ipow_c.get()
+  thm_store.get("ipow")
 }
 
 ///|
@@ -71,16 +71,13 @@ fn step_4() -> Unit raise {
   })(t12), t13), t14), t15), t25])
   let t8 = @simp.rewrite_tac(@list.List([ipow()]))
   let t27 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t8), @class.cond_cases_tac), t26)
-  ipow_lt_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ i : Int, real_of_num(0) < r → real_of_num(0) < ipow(r, i)"), t27))
+  thm_store.set("IPOW_LT_0", @tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ i : Int, real_of_num(0) < r → real_of_num(0) < ipow(r, i)"), t27))
 }
-
-///|
-let ipow_lt_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_LT_0")
 
 ///|
 /// `IPOW_LT_0`
 pub fn ipow_lt_0() -> @kernel.Thm {
-  ipow_lt_0_c.get()
+  thm_store.get("IPOW_LT_0")
 }
 
 ///|
@@ -112,16 +109,13 @@ fn step_5() -> Unit raise {
     @tactics.label_tac("xn0", thm)
   })
   let t51 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t30), t31), t32), t50)
-  ipow_inv_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ i : Int, !(x == real_of_num(0)) → ipow(x, i) == inv(ipow(x, -i))"), t51))
+  thm_store.set("IPOW_INV_NEG", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ i : Int, !(x == real_of_num(0)) → ipow(x, i) == inv(ipow(x, -i))"), t51))
 }
-
-///|
-let ipow_inv_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_INV_NEG")
 
 ///|
 /// `IPOW_INV_NEG`
 pub fn ipow_inv_neg() -> @kernel.Thm {
-  ipow_inv_neg_c.get()
+  thm_store.get("IPOW_INV_NEG")
 }
 
 ///|
@@ -322,16 +316,13 @@ fn step_6() -> Unit raise {
       s54(x55)
     }
   }), t90), t95), t176), t177), t182), t183), t206)
-  ipow_add_exp_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ u : Int, ∀ v : Int, !(x == real_of_num(0)) → ipow(x, u) * ipow(x, v) == ipow(x, u + v)"), t207))
+  thm_store.set("IPOW_ADD_EXP", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ u : Int, ∀ v : Int, !(x == real_of_num(0)) → ipow(x, u) * ipow(x, v) == ipow(x, u + v)"), t207))
 }
-
-///|
-let ipow_add_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_ADD_EXP")
 
 ///|
 /// `IPOW_ADD_EXP`
 pub fn ipow_add_exp() -> @kernel.Thm {
-  ipow_add_exp_c.get()
+  thm_store.get("IPOW_ADD_EXP")
 }
 
 ///|
@@ -355,16 +346,13 @@ fn step_7() -> Unit raise {
   })
   let t208 = @simp.rewrite_tac(@list.List([ipow()]))
   let t222 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t208), t211), t212), t213), t219), t220), t221)
-  ipow_eq_exp_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ i : Int, int_of_num(0) <= i → (∃ m : Num, m == num_of_int(i) && ipow(real_of_num(r), i) == real_of_num(EXP(r, m)))"), t222))
+  thm_store.set("IPOW_EQ_EXP", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ i : Int, int_of_num(0) <= i → (∃ m : Num, m == num_of_int(i) && ipow(real_of_num(r), i) == real_of_num(EXP(r, m)))"), t222))
 }
-
-///|
-let ipow_eq_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_EQ_EXP")
 
 ///|
 /// `IPOW_EQ_EXP`
 pub fn ipow_eq_exp() -> @kernel.Thm {
-  ipow_eq_exp_c.get()
+  thm_store.get("IPOW_EQ_EXP")
 }
 
 ///|
@@ -427,16 +415,13 @@ fn step_8() -> Unit raise {
     @tactics.label_tac("pg0", thm)
   })
   let t262 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t225), t228), t231), t237), t242), t246), t260), t261)
-  ipow_eq_exp_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, 0 < p → ipow(real_of_num(r), int_of_num(p) - int_of_num(1)) == real_of_num(EXP(r, p - 1))"), t262))
+  thm_store.set("IPOW_EQ_EXP_P", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, 0 < p → ipow(real_of_num(r), int_of_num(p) - int_of_num(1)) == real_of_num(EXP(r, p - 1))"), t262))
 }
-
-///|
-let ipow_eq_exp_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_EQ_EXP_P")
 
 ///|
 /// `IPOW_EQ_EXP_P`
 pub fn ipow_eq_exp_p() -> @kernel.Thm {
-  ipow_eq_exp_p_c.get()
+  thm_store.get("IPOW_EQ_EXP_P")
 }
 
 ///|
@@ -471,16 +456,13 @@ fn step_9() -> Unit raise {
   })
   let t264 = @tactics.disch_then((x263 : @kernel.Thm) => label_conjuncts_tac(@list.List(["xgt0", "ineq1", "ineq2"]), x263))
   let t290 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t264), t269), t276), t281), t289), @int.asm_arith_tac)
-  ipow_between_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Num, ∀ z : Num, ∀ e : Int, real_of_num(0) < x && real_of_num(y) * ipow(x, e) <= real_of_num(z) * ipow(x, e) && real_of_num(z) * ipow(x, e) <= (real_of_num(y) + real_of_num(1)) * ipow(x, e) → z == y || z == y + 1"), t290))
+  thm_store.set("IPOW_BETWEEN", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Num, ∀ z : Num, ∀ e : Int, real_of_num(0) < x && real_of_num(y) * ipow(x, e) <= real_of_num(z) * ipow(x, e) && real_of_num(z) * ipow(x, e) <= (real_of_num(y) + real_of_num(1)) * ipow(x, e) → z == y || z == y + 1"), t290))
 }
-
-///|
-let ipow_between_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_BETWEEN")
 
 ///|
 /// `IPOW_BETWEEN`
 pub fn ipow_between() -> @kernel.Thm {
-  ipow_between_c.get()
+  thm_store.get("IPOW_BETWEEN")
 }
 
 ///|
@@ -489,16 +471,13 @@ fn step_10() -> Unit raise {
   let t292 = @simp.rewrite_tac(@list.List([@int.num_of_int_of_num()]))
   let t291 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(int_of_num(0) <= int_of_num(1)) == true"))]))
   let t293 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([ipow()]))), t291), t292), @int.arith_tac)
-  ipow_to_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ipow(x, int_of_num(1)) == x"), t293))
+  thm_store.set("IPOW_TO_1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ipow(x, int_of_num(1)) == x"), t293))
 }
-
-///|
-let ipow_to_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_TO_1")
 
 ///|
 /// `IPOW_TO_1`
 pub fn ipow_to_1() -> @kernel.Thm {
-  ipow_to_1_c.get()
+  thm_store.get("IPOW_TO_1")
 }
 
 ///|
@@ -507,16 +486,13 @@ fn step_11() -> Unit raise {
   let t295 = @simp.rewrite_tac(@list.List([@int.num_of_int_of_num()]))
   let t294 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(int_of_num(0) <= int_of_num(0)) == true"))]))
   let t296 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([ipow()]))), t294), t295), @int.arith_tac)
-  ipow_to_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ipow(x, int_of_num(0)) == real_of_num(1)"), t296))
+  thm_store.set("IPOW_TO_0", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ipow(x, int_of_num(0)) == real_of_num(1)"), t296))
 }
-
-///|
-let ipow_to_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_TO_0")
 
 ///|
 /// `IPOW_TO_0`
 pub fn ipow_to_0() -> @kernel.Thm {
-  ipow_to_0_c.get()
+  thm_store.get("IPOW_TO_0")
 }
 
 ///|
@@ -537,16 +513,13 @@ fn step_12() -> Unit raise {
   let t299 = @tactics.disch_then((x298 : @kernel.Thm) => label_conjuncts_tac(@list.List(["xgeq1", "egeq0"]), x298))
   let t297 = @simp.rewrite_tac(@list.List([ipow()]))
   let t310 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t297), t299), t300), t306), t307), t308), t309)
-  ipow_le_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ e : Int, real_of_num(1) <= x && int_of_num(0) <= e → real_of_num(1) <= ipow(x, e)"), t310))
+  thm_store.set("IPOW_LE_1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ e : Int, real_of_num(1) <= x && int_of_num(0) <= e → real_of_num(1) <= ipow(x, e)"), t310))
 }
-
-///|
-let ipow_le_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_LE_1")
 
 ///|
 /// `IPOW_LE_1`
 pub fn ipow_le_1() -> @kernel.Thm {
-  ipow_le_1_c.get()
+  thm_store.get("IPOW_LE_1")
 }
 
 ///|
@@ -576,16 +549,13 @@ fn step_13() -> Unit raise {
   let t313 = @tactics.disch_then((x312 : @kernel.Thm) => label_conjuncts_tac(@list.List(["xgt1", "egt0"]), x312))
   let t311 = @simp.rewrite_tac(@list.List([ipow()]))
   let t332 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t311), t313), t315), t324), t325), t326), t327), @tactics.conj_tac), t331)
-  ipow_lt_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ e : Int, real_of_num(1) < x && int_of_num(0) < e → real_of_num(1) < ipow(x, e)"), t332))
+  thm_store.set("IPOW_LT_1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ e : Int, real_of_num(1) < x && int_of_num(0) < e → real_of_num(1) < ipow(x, e)"), t332))
 }
-
-///|
-let ipow_lt_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_LT_1")
 
 ///|
 /// `IPOW_LT_1`
 pub fn ipow_lt_1() -> @kernel.Thm {
-  ipow_lt_1_c.get()
+  thm_store.get("IPOW_LT_1")
 }
 
 ///|
@@ -666,16 +636,13 @@ fn step_14() -> Unit raise {
     @tactics.choose_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), t389))
   })
   let t393 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t390), t391), t392)
-  ipow_le_num_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ n : Num, 2 <= r → (∃ e : Int, real_of_num(n) <= ipow(real_of_num(r), e))"), t393))
+  thm_store.set("IPOW_LE_NUM", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ n : Num, 2 <= r → (∃ e : Int, real_of_num(n) <= ipow(real_of_num(r), e))"), t393))
 }
-
-///|
-let ipow_le_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_LE_NUM")
 
 ///|
 /// `IPOW_LE_NUM`
 pub fn ipow_le_num() -> @kernel.Thm {
-  ipow_le_num_c.get()
+  thm_store.get("IPOW_LE_NUM")
 }
 
 ///|
@@ -701,16 +668,13 @@ fn step_15() -> Unit raise {
     }
   })
   let t410 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t398), t404), t408), t409), @int.asm_arith_tac)
-  ipow_le_real_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ z : Real, 2 <= r → (∃ e : Int, z <= ipow(real_of_num(r), e))"), t410))
+  thm_store.set("IPOW_LE_REAL", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ z : Real, 2 <= r → (∃ e : Int, z <= ipow(real_of_num(r), e))"), t410))
 }
-
-///|
-let ipow_le_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_LE_REAL")
 
 ///|
 /// `IPOW_LE_REAL`
 pub fn ipow_le_real() -> @kernel.Thm {
-  ipow_le_real_c.get()
+  thm_store.get("IPOW_LE_REAL")
 }
 
 ///|
@@ -775,16 +739,13 @@ fn step_16() -> Unit raise {
   })
   let t412 = @tactics.disch_then((x411 : @kernel.Thm) => label_conjuncts_tac(@list.List(["zgt0", "rgeq2"]), x411))
   let t454 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t412), t421), t422), t427), t428), t436), t437), @tactics.conj_tac), t453)
-  ipow_le_real_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ z : Real, real_of_num(0) < z && 2 <= r → (∃ e : Int, ipow(real_of_num(r), e) <= z)"), t454))
+  thm_store.set("IPOW_LE_REAL_2", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ z : Real, real_of_num(0) < z && 2 <= r → (∃ e : Int, ipow(real_of_num(r), e) <= z)"), t454))
 }
-
-///|
-let ipow_le_real_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_LE_REAL_2")
 
 ///|
 /// `IPOW_LE_REAL_2`
 pub fn ipow_le_real_2() -> @kernel.Thm {
-  ipow_le_real_2_c.get()
+  thm_store.get("IPOW_LE_REAL_2")
 }
 
 ///|
@@ -941,16 +902,13 @@ fn step_17() -> Unit raise {
   let t456 = @class.asm_cases_tac(@term_syntax.parse_term("int_of_num(0) <= (e1 : Int)"))
   let t455 = @simp.rewrite_tac(@list.List([ipow()]))
   let t589 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t455), t456), t588)
-  ipow_monotone_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ e1 : Int, ∀ e2 : Int, 2 <= x && ipow(real_of_num(x), e1) <= ipow(real_of_num(x), e2) → e1 <= e2"), t589))
+  thm_store.set("IPOW_MONOTONE", @tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ e1 : Int, ∀ e2 : Int, 2 <= x && ipow(real_of_num(x), e1) <= ipow(real_of_num(x), e2) → e1 <= e2"), t589))
 }
-
-///|
-let ipow_monotone_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_MONOTONE")
 
 ///|
 /// `IPOW_MONOTONE`
 pub fn ipow_monotone() -> @kernel.Thm {
-  ipow_monotone_c.get()
+  thm_store.get("IPOW_MONOTONE")
 }
 
 ///|
@@ -1043,16 +1001,13 @@ fn step_18() -> Unit raise {
   let t592 = @simp.rewrite_tac(@list.List([ipow()]))
   let t591 = @tactics.disch_then((x590 : @kernel.Thm) => label_conjuncts_tac(@list.List(["xgeq1", "e1leqe2"]), x590))
   let t667 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t591), t592), t593), t666)
-  ipow_monotone_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ e1 : Int, ∀ e2 : Int, real_of_num(1) <= x && e1 <= e2 → ipow(x, e1) <= ipow(x, e2)"), t667))
+  thm_store.set("IPOW_MONOTONE_2", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ e1 : Int, ∀ e2 : Int, real_of_num(1) <= x && e1 <= e2 → ipow(x, e1) <= ipow(x, e2)"), t667))
 }
-
-///|
-let ipow_monotone_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_MONOTONE_2")
 
 ///|
 /// `IPOW_MONOTONE_2`
 pub fn ipow_monotone_2() -> @kernel.Thm {
-  ipow_monotone_2_c.get()
+  thm_store.get("IPOW_MONOTONE_2")
 }
 
 ///|
@@ -1106,46 +1061,37 @@ fn step_19() -> Unit raise {
     }
   })
   let t701 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t672), t677), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t695), t696), t697), t698), t699), t700)
-  ipow_mul_inv_eq_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ i : Int, real_of_num(0) < x → ipow(x, i) * ipow(x, -i) == real_of_num(1)"), t701))
+  thm_store.set("IPOW_MUL_INV_EQ_1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ i : Int, real_of_num(0) < x → ipow(x, i) * ipow(x, -i) == real_of_num(1)"), t701))
 }
-
-///|
-let ipow_mul_inv_eq_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPOW_MUL_INV_EQ_1")
 
 ///|
 /// `IPOW_MUL_INV_EQ_1`
 pub fn ipow_mul_inv_eq_1() -> @kernel.Thm {
-  ipow_mul_inv_eq_1_c.get()
+  thm_store.get("IPOW_MUL_INV_EQ_1")
 }
 
 ///|
 /// rerror
 fn step_20() -> Unit raise {
-  rerror_c.set(@define.define_(@term_syntax.parse_term("(rerror : (Real, Real) -> Real)((a : Real), (b : Real)) == abs((b - a) / a)")))
+  thm_store.set("rerror", @define.define_(@term_syntax.parse_term("(rerror : (Real, Real) -> Real)((a : Real), (b : Real)) == abs((b - a) / a)")))
 }
-
-///|
-let rerror_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rerror")
 
 ///|
 /// `rerror`
 pub fn rerror() -> @kernel.Thm {
-  rerror_c.get()
+  thm_store.get("rerror")
 }
 
 ///|
 /// closer
 fn step_21() -> Unit raise {
-  closer_c.set(@define.define_(@term_syntax.parse_term("(closer : (Real, Real, Real) -> Bool)((x : Real), (y : Real), (z : Real)) == (abs(x - z) < abs(y - z))")))
+  thm_store.set("closer", @define.define_(@term_syntax.parse_term("(closer : (Real, Real, Real) -> Bool)((x : Real), (y : Real), (z : Real)) == (abs(x - z) < abs(y - z))")))
 }
-
-///|
-let closer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("closer")
 
 ///|
 /// `closer`
 pub fn closer() -> @kernel.Thm {
-  closer_c.get()
+  thm_store.get("closer")
 }
 
 ///|
@@ -1153,16 +1099,13 @@ pub fn closer() -> @kernel.Thm {
 fn step_22() -> Unit raise {
   let t702 = @simp.rewrite_tac(@list.List([@arith.even_double()]))
   let t703 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_even())])), t702)
-  double_not_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ODD(2 * n) == false"), t703))
+  thm_store.set("DOUBLE_NOT_ODD", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ODD(2 * n) == false"), t703))
 }
-
-///|
-let double_not_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOUBLE_NOT_ODD")
 
 ///|
 /// `DOUBLE_NOT_ODD`
 pub fn double_not_odd() -> @kernel.Thm {
-  double_not_odd_c.get()
+  thm_store.get("DOUBLE_NOT_ODD")
 }
 
 ///|
@@ -1176,31 +1119,25 @@ fn step_23() -> Unit raise {
     let t706 = @simp.rewrite_rule(@list.List([@arith.lt_exists()]))(thm)
     @tactics.choose_tac(@simp.rewrite_rule(@list.List([@arith.add()]))(t706))
   })), t707), t708), t709)
-  double_neg_1_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Num, 0 < f → ODD(2 * f - 1)"), t710))
+  thm_store.set("DOUBLE_NEG_1_ODD", @tactics.prove(@term_syntax.parse_term("∀ f : Num, 0 < f → ODD(2 * f - 1)"), t710))
 }
-
-///|
-let double_neg_1_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOUBLE_NEG_1_ODD")
 
 ///|
 /// `DOUBLE_NEG_1_ODD`
 pub fn double_neg_1_odd() -> @kernel.Thm {
-  double_neg_1_odd_c.get()
+  thm_store.get("DOUBLE_NEG_1_ODD")
 }
 
 ///|
 /// REAL_MULT_NOT_0
 fn step_24() -> Unit raise {
-  real_mult_not_0_c.set(@calc_rat.real_ring(@term_syntax.parse_term("(z : Real) == (x : Real) * (y : Real) && !(z == real_of_num(0)) → !(x == real_of_num(0)) && !(y == real_of_num(0))")))
+  thm_store.set("REAL_MULT_NOT_0", @calc_rat.real_ring(@term_syntax.parse_term("(z : Real) == (x : Real) * (y : Real) && !(z == real_of_num(0)) → !(x == real_of_num(0)) && !(y == real_of_num(0))")))
 }
-
-///|
-let real_mult_not_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MULT_NOT_0")
 
 ///|
 /// `REAL_MULT_NOT_0`
 pub fn real_mult_not_0() -> @kernel.Thm {
-  real_mult_not_0_c.get()
+  thm_store.get("REAL_MULT_NOT_0")
 }
 
 ///|
@@ -1221,16 +1158,13 @@ fn step_25() -> Unit raise {
     })(x717))
   }, @list.List([@int.arith_rule(@term_syntax.parse_term("1 == EXP((x : Num), 0)"))]))
   let t720 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t718), t719), @class.cond_cases_tac), @list.List([@int.asm_arith_tac, @int.arith_tac]))
-  exp_le_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ n : Num, !(x == 0) → 1 <= EXP(x, n)"), t720))
+  thm_store.set("EXP_LE_1", @tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ n : Num, !(x == 0) → 1 <= EXP(x, n)"), t720))
 }
-
-///|
-let exp_le_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXP_LE_1")
 
 ///|
 /// `EXP_LE_1`
 pub fn exp_le_1() -> @kernel.Thm {
-  exp_le_1_c.get()
+  thm_store.get("EXP_LE_1")
 }
 
 ///|
@@ -1243,76 +1177,61 @@ fn step_26() -> Unit raise {
   let t726 = @list.List([@tactics.thenl(@tactics.disj_cases_tac(@int.arith_rule(@term_syntax.parse_term("(b : Num) == 0 || 1 <= b"))), t723), t725])
   let t721 = @tactics.disj_cases_tac(@int.arith_rule(@term_syntax.parse_term("(a : Num) == 0 || 1 <= a")))
   let t727 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t721), t726)
-  num_le_mul_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, 1 <= a * b → 1 <= a"), t727))
+  thm_store.set("NUM_LE_MUL_1", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, 1 <= a * b → 1 <= a"), t727))
 }
-
-///|
-let num_le_mul_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_LE_MUL_1")
 
 ///|
 /// `NUM_LE_MUL_1`
 pub fn num_le_mul_1() -> @kernel.Thm {
-  num_le_mul_1_c.get()
+  thm_store.get("NUM_LE_MUL_1")
 }
 
 ///|
 /// is_sup_num
 fn step_27() -> Unit raise {
-  is_sup_num_c.set(@define.define_(@term_syntax.parse_term("(is_sup_num : ((Num) -> Bool, Num) -> Bool)((s : (Num) -> Bool), (n : Num)) == (IN(n, s) && (∀ n' : Num, IN(n', s) → n' <= n))")))
+  thm_store.set("is_sup_num", @define.define_(@term_syntax.parse_term("(is_sup_num : ((Num) -> Bool, Num) -> Bool)((s : (Num) -> Bool), (n : Num)) == (IN(n, s) && (∀ n' : Num, IN(n', s) → n' <= n))")))
 }
-
-///|
-let is_sup_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_sup_num")
 
 ///|
 /// `is_sup_num`
 pub fn is_sup_num() -> @kernel.Thm {
-  is_sup_num_c.get()
+  thm_store.get("is_sup_num")
 }
 
 ///|
 /// is_sup_int
 fn step_28() -> Unit raise {
-  is_sup_int_c.set(@define.define_(@term_syntax.parse_term("(is_sup_int : ((Int) -> Bool, Int) -> Bool)((s : (Int) -> Bool), (e : Int)) == (IN(e, s) && (∀ e' : Int, IN(e', s) → e' <= e))")))
+  thm_store.set("is_sup_int", @define.define_(@term_syntax.parse_term("(is_sup_int : ((Int) -> Bool, Int) -> Bool)((s : (Int) -> Bool), (e : Int)) == (IN(e, s) && (∀ e' : Int, IN(e', s) → e' <= e))")))
 }
-
-///|
-let is_sup_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_sup_int")
 
 ///|
 /// `is_sup_int`
 pub fn is_sup_int() -> @kernel.Thm {
-  is_sup_int_c.get()
+  thm_store.get("is_sup_int")
 }
 
 ///|
 /// sup_num
 fn step_29() -> Unit raise {
-  sup_num_c.set(@define.define_(@term_syntax.parse_term("(sup_num : ((Num) -> Bool) -> Num)((s : (Num) -> Bool)) == select((n : Num) => is_sup_num(s, n))")))
+  thm_store.set("sup_num", @define.define_(@term_syntax.parse_term("(sup_num : ((Num) -> Bool) -> Num)((s : (Num) -> Bool)) == select((n : Num) => is_sup_num(s, n))")))
 }
-
-///|
-let sup_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sup_num")
 
 ///|
 /// `sup_num`
 pub fn sup_num() -> @kernel.Thm {
-  sup_num_c.get()
+  thm_store.get("sup_num")
 }
 
 ///|
 /// sup_int
 fn step_30() -> Unit raise {
-  sup_int_c.set(@define.define_(@term_syntax.parse_term("(sup_int : ((Int) -> Bool) -> Int)((s : (Int) -> Bool)) == select((e : Int) => is_sup_int(s, e))")))
+  thm_store.set("sup_int", @define.define_(@term_syntax.parse_term("(sup_int : ((Int) -> Bool) -> Int)((s : (Int) -> Bool)) == select((e : Int) => is_sup_int(s, e))")))
 }
-
-///|
-let sup_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sup_int")
 
 ///|
 /// `sup_int`
 pub fn sup_int() -> @kernel.Thm {
-  sup_int_c.get()
+  thm_store.get("sup_int")
 }
 
 ///|
@@ -1462,16 +1381,13 @@ fn step_31() -> Unit raise {
   let t729 = @tactics.exists_tac(@term_syntax.parse_term("0"))
   let t847 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.disch_then((x728 : @kernel.Thm) => label_conjuncts_tac(@list.List(["snote", "bound"]), x728)), t729), t734), t754), t759), t767), t768), t769), @canon.select_elim_tac), @tactics.gen_tac), t777), t846])
   let t848 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t847)
-  sup_num_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ b : Num, !(s == {}) && (∀ n : Num, IN(n, s) → n <= b) → (∃ n' : Num, sup_num(s) == n' && is_sup_num(s, n'))"), t848))
+  thm_store.set("SUP_NUM_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ b : Num, !(s == {}) && (∀ n : Num, IN(n, s) → n <= b) → (∃ n' : Num, sup_num(s) == n' && is_sup_num(s, n'))"), t848))
 }
-
-///|
-let sup_num_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUP_NUM_BOUNDED")
 
 ///|
 /// `SUP_NUM_BOUNDED`
 pub fn sup_num_bounded() -> @kernel.Thm {
-  sup_num_bounded_c.get()
+  thm_store.get("SUP_NUM_BOUNDED")
 }
 
 ///|
@@ -1618,16 +1534,13 @@ fn step_32() -> Unit raise {
   let t966 = @simp.rewrite_tac(@list.List([]))
   let t965 = @tactics.exists_tac(@term_syntax.parse_term("sup_int((s : (Int) -> Bool))"))
   let t971 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t965), t966), t967), @canon.select_elim_tac), t968), t969), t970)
-  sup_int_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Int) -> Bool, ∀ b : Int, !(s == {}) && (∀ e : Int, IN(e, s) → e <= b) → (∃ e' : Int, sup_int(s) == e' && is_sup_int(s, e'))"), t971))
+  thm_store.set("SUP_INT_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ s : (Int) -> Bool, ∀ b : Int, !(s == {}) && (∀ e : Int, IN(e, s) → e <= b) → (∃ e' : Int, sup_int(s) == e' && is_sup_int(s, e'))"), t971))
 }
-
-///|
-let sup_int_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUP_INT_BOUNDED")
 
 ///|
 /// `SUP_INT_BOUNDED`
 pub fn sup_int_bounded() -> @kernel.Thm {
-  sup_int_bounded_c.get()
+  thm_store.get("SUP_INT_BOUNDED")
 }
 
 ///|

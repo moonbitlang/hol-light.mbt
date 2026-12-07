@@ -1,33 +1,30 @@
 // Translated from upstream 100/lagrange.ml; edit this file directly.
 
 ///|
-/// group
-fn step_1() -> Unit raise {
-  group_c.set(@pair.new_definition(@term_syntax.parse_term("(group : (((A) -> Bool, (A, A) -> A, (A) -> A, A)) -> Bool)(((g : (A) -> Bool), (op_star_star : (A, A) -> A), (i : (A) -> A), (e : A))) == (IN(e, g) && (∀ x : A, IN(x, g) → IN(i(x), g)) && (∀ x : A, ∀ y : A, IN(x, g) && IN(y, g) → IN(op_star_star(x, y), g)) && (∀ x : A, ∀ y : A, ∀ z : A, IN(x, g) && IN(y, g) && IN(z, g) → op_star_star(x, op_star_star(y, z)) == op_star_star(op_star_star(x, y), z)) && (∀ x : A, IN(x, g) → op_star_star(x, e) == x && op_star_star(e, x) == x) && (∀ x : A, IN(x, g) → op_star_star(x, i(x)) == e && op_star_star(i(x), x) == e))")))
-}
+let thm_store : @theory.Store = @theory.store("100/lagrange")
 
 ///|
-let group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("group")
+/// group
+fn step_1() -> Unit raise {
+  thm_store.set("group", @pair.new_definition(@term_syntax.parse_term("(group : (((A) -> Bool, (A, A) -> A, (A) -> A, A)) -> Bool)(((g : (A) -> Bool), (op_star_star : (A, A) -> A), (i : (A) -> A), (e : A))) == (IN(e, g) && (∀ x : A, IN(x, g) → IN(i(x), g)) && (∀ x : A, ∀ y : A, IN(x, g) && IN(y, g) → IN(op_star_star(x, y), g)) && (∀ x : A, ∀ y : A, ∀ z : A, IN(x, g) && IN(y, g) && IN(z, g) → op_star_star(x, op_star_star(y, z)) == op_star_star(op_star_star(x, y), z)) && (∀ x : A, IN(x, g) → op_star_star(x, e) == x && op_star_star(e, x) == x) && (∀ x : A, IN(x, g) → op_star_star(x, i(x)) == e && op_star_star(i(x), x) == e))")))
+}
 
 ///|
 /// `group`
 pub fn group() -> @kernel.Thm {
-  group_c.get()
+  thm_store.get("group")
 }
 
 ///|
 /// subgroup
 fn step_2() -> Unit raise {
-  subgroup_c.set(@pair.new_definition(@term_syntax.parse_term("(subgroup : ((A) -> Bool, ((A) -> Bool, (A, A) -> A, (A) -> A, A)) -> Bool)((h : (A) -> Bool), ((g : (A) -> Bool), (op_star_star : (A, A) -> A), (i : (A) -> A), (e : A))) == (SUBSET(h, g) && group((h, op_star_star, i, e)))")))
+  thm_store.set("subgroup", @pair.new_definition(@term_syntax.parse_term("(subgroup : ((A) -> Bool, ((A) -> Bool, (A, A) -> A, (A) -> A, A)) -> Bool)((h : (A) -> Bool), ((g : (A) -> Bool), (op_star_star : (A, A) -> A), (i : (A) -> A), (e : A))) == (SUBSET(h, g) && group((h, op_star_star, i, e)))")))
 }
-
-///|
-let subgroup_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("subgroup")
 
 ///|
 /// `subgroup`
 pub fn subgroup() -> @kernel.Thm {
-  subgroup_c.get()
+  thm_store.get("subgroup")
 }
 
 ///|
@@ -460,16 +457,13 @@ fn step_3() -> Unit raise {
   let t2 = @simp.abbrev_tac(@term_syntax.parse_term("(coset : (A, A) -> Bool) == ((a : A) => {(b : A) | IN(b, (g : (A) -> Bool)) && (∃ x : A, IN(x, (h : (A) -> Bool)) && b == (op_star_star : (A, A) -> A)(a, x))})"))
   let t1 = @simp.rewrite_tac(@list.List([group(), subgroup(), @sets.subset()]))
   let t334 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1), @tactics.strip_tac), t2), t6), t10), t14), t15), t19), t23), t27), t35), t39), t50), t54), t61), t65), t69), t73), t138), t139), t140), @tactics.conj_tac), t177), t178), @tactics.disch_tac), t182), t198), t202), t207), t211), t214), t218), t226), t230), t241), t245), t249), t253), t302), t306), t312), t313), t314), @tactics.conj_tac), t329), t330), @tactics.conj_tac), t331), t332), t333)
-  group_lagrange_cosets_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (A) -> Bool, ∀ h : (A) -> Bool, ∀ `**` : (A, A) -> A, ∀ i : (A) -> A, ∀ e : A, group((g, `**`, i, e)) && subgroup(h, (g, `**`, i, e)) && FINITE(g) → (∃ q : (A) -> Bool, CARD(g) == CARD(q) * CARD(h) && (∀ b : A, IN(b, g) → (∃ a : A, ∃ x : A, IN(a, q) && IN(x, h) && b == `**`(a, x))))"), t334))
+  thm_store.set("GROUP_LAGRANGE_COSETS", @tactics.prove(@term_syntax.parse_term("∀ g : (A) -> Bool, ∀ h : (A) -> Bool, ∀ `**` : (A, A) -> A, ∀ i : (A) -> A, ∀ e : A, group((g, `**`, i, e)) && subgroup(h, (g, `**`, i, e)) && FINITE(g) → (∃ q : (A) -> Bool, CARD(g) == CARD(q) * CARD(h) && (∀ b : A, IN(b, g) → (∃ a : A, ∃ x : A, IN(a, q) && IN(x, h) && b == `**`(a, x))))"), t334))
 }
-
-///|
-let group_lagrange_cosets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_LAGRANGE_COSETS")
 
 ///|
 /// `GROUP_LAGRANGE_COSETS`
 pub fn group_lagrange_cosets() -> @kernel.Thm {
-  group_lagrange_cosets_c.get()
+  thm_store.get("GROUP_LAGRANGE_COSETS")
 }
 
 ///|
@@ -486,16 +480,13 @@ fn step_4() -> Unit raise {
     })(t338(x339))
   })
   let t342 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t340), t341)
-  group_lagrange_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (A) -> Bool, ∀ h : (A) -> Bool, ∀ `**` : (A, A) -> A, ∀ i : (A) -> A, ∀ e : A, group((g, `**`, i, e)) && subgroup(h, (g, `**`, i, e)) && FINITE(g) → divides(CARD(h), CARD(g))"), t342))
+  thm_store.set("GROUP_LAGRANGE", @tactics.prove(@term_syntax.parse_term("∀ g : (A) -> Bool, ∀ h : (A) -> Bool, ∀ `**` : (A, A) -> A, ∀ i : (A) -> A, ∀ e : A, group((g, `**`, i, e)) && subgroup(h, (g, `**`, i, e)) && FINITE(g) → divides(CARD(h), CARD(g))"), t342))
 }
-
-///|
-let group_lagrange_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_LAGRANGE")
 
 ///|
 /// `GROUP_LAGRANGE`
 pub fn group_lagrange() -> @kernel.Thm {
-  group_lagrange_c.get()
+  thm_store.get("GROUP_LAGRANGE")
 }
 
 ///|

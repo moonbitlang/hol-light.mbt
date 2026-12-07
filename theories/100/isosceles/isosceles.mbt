@@ -1,21 +1,21 @@
 // Translated from upstream 100/isosceles.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/isosceles")
+
+///|
 /// ISOSCELES_TRIANGLE_THEOREM
 fn step_1() -> Unit raise {
   let t2 = @meson.meson_tac(@list.List([@vectors.dist_sym(), @geom.angle_sym()]))
   let t1 = @term_syntax.parse_type("M")
   let t3 = @tactics.then_tac(@tactics.mp_tac(@kernel.inst_type(@list.List([(@term_syntax.parse_type("N"), t1)]), @geom.congruent_triangles_sss())), t2)
-  isosceles_triangle_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], distance((A, C)) == distance((B, C)) → angle((C, A, B)) == angle((A, B, C))"), t3))
+  thm_store.set("ISOSCELES_TRIANGLE_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], distance((A, C)) == distance((B, C)) → angle((C, A, B)) == angle((A, B, C))"), t3))
 }
-
-///|
-let isosceles_triangle_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOSCELES_TRIANGLE_THEOREM")
 
 ///|
 /// `ISOSCELES_TRIANGLE_THEOREM`
 pub fn isosceles_triangle_theorem() -> @kernel.Thm {
-  isosceles_triangle_theorem_c.get()
+  thm_store.get("ISOSCELES_TRIANGLE_THEOREM")
 }
 
 ///|
@@ -24,16 +24,13 @@ fn step_2() -> Unit raise {
   let t5 = @meson.meson_tac(@list.List([@vectors.dist_sym(), @geom.angle_sym()]))
   let t4 = @term_syntax.parse_type("M")
   let t6 = @tactics.then_tac(@tactics.mp_tac(@kernel.inst_type(@list.List([(@term_syntax.parse_type("N"), t4)]), @geom.congruent_triangles_asa_full())), t5)
-  isosceles_triangle_converse_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], angle((C, A, B)) == angle((A, B, C)) && !collinear({A, B, C}) → distance((A, C)) == distance((B, C))"), t6))
+  thm_store.set("ISOSCELES_TRIANGLE_CONVERSE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], angle((C, A, B)) == angle((A, B, C)) && !collinear({A, B, C}) → distance((A, C)) == distance((B, C))"), t6))
 }
-
-///|
-let isosceles_triangle_converse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOSCELES_TRIANGLE_CONVERSE")
 
 ///|
 /// `ISOSCELES_TRIANGLE_CONVERSE`
 pub fn isosceles_triangle_converse() -> @kernel.Thm {
-  isosceles_triangle_converse_c.get()
+  thm_store.get("ISOSCELES_TRIANGLE_CONVERSE")
 }
 
 ///|
@@ -63,16 +60,13 @@ fn step_3() -> Unit raise {
   let t13 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @simp.asm_simp_tac(@list.List([@geom.angle_refl()]))), t11), t12), @tactics.all_tac])
   let t7 = @class.asm_cases_tac(@term_syntax.parse_term("(D : Cart[Real, N]) == (A : Cart[Real, N])"))
   let t28 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7), t13), t14), t16), @tactics.disch_tac), t20), t21), t22), t23), t24), t25), t26), t27)
-  lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], between(D, (A, B)) → orthogonal(A - B, C - D) == (angle((A, D, C)) == pi / real_of_num(2) && angle((B, D, C)) == pi / real_of_num(2))"), t28))
+  thm_store.set("lemma", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], between(D, (A, B)) → orthogonal(A - B, C - D) == (angle((A, D, C)) == pi / real_of_num(2) && angle((B, D, C)) == pi / real_of_num(2))"), t28))
 }
-
-///|
-let lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lemma")
 
 ///|
 /// `lemma`
 pub fn lemma() -> @kernel.Thm {
-  lemma_c.get()
+  thm_store.get("lemma")
 }
 
 ///|
@@ -87,16 +81,13 @@ fn step_4() -> Unit raise {
   let t33 = @term_syntax.parse_term("(D : Cart[Real, N])")
   let t34 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(A : Cart[Real, N])"), t33, t32, t31, t30, t29]), @geom.congruent_triangles_sss_full()))
   let t37 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t34), t35), t36)
-  isosceles_triangle_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], distance((A, C)) == distance((B, C)) && D == midpoint((A, B)) → angle((A, C, D)) == angle((B, C, D))"), t37))
+  thm_store.set("ISOSCELES_TRIANGLE_1", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], distance((A, C)) == distance((B, C)) && D == midpoint((A, B)) → angle((A, C, D)) == angle((B, C, D))"), t37))
 }
-
-///|
-let isosceles_triangle_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOSCELES_TRIANGLE_1")
 
 ///|
 /// `ISOSCELES_TRIANGLE_1`
 pub fn isosceles_triangle_1() -> @kernel.Thm {
-  isosceles_triangle_1_c.get()
+  thm_store.get("ISOSCELES_TRIANGLE_1")
 }
 
 ///|
@@ -129,16 +120,13 @@ fn step_5() -> Unit raise {
     })(t41(x42))
   })
   let t61 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t43), t49), @tactics.ants_tac), t50), t51), t52), t53), t54), t55), t59), t60), @calc_rat.real_arith_tac)
-  isosceles_triangle_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], between(D, (A, B)) && distance((A, C)) == distance((B, C)) && angle((A, C, D)) == angle((B, C, D)) → orthogonal(A - B, C - D)"), t61))
+  thm_store.set("ISOSCELES_TRIANGLE_2", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], between(D, (A, B)) && distance((A, C)) == distance((B, C)) && angle((A, C, D)) == angle((B, C, D)) → orthogonal(A - B, C - D)"), t61))
 }
-
-///|
-let isosceles_triangle_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOSCELES_TRIANGLE_2")
 
 ///|
 /// `ISOSCELES_TRIANGLE_2`
 pub fn isosceles_triangle_2() -> @kernel.Thm {
-  isosceles_triangle_2_c.get()
+  thm_store.get("ISOSCELES_TRIANGLE_2")
 }
 
 ///|
@@ -216,16 +204,13 @@ fn step_6() -> Unit raise {
   let t63 = @simp.asm_simp_tac(@list.List([@vectors.between_refl_eq(), @vectors.midpoint_refl()]))
   let t62 = @class.asm_cases_tac(@term_syntax.parse_term("(A : Cart[Real, N]) == (B : Cart[Real, N])"))
   let t124 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t62), t63), t64), t72), t73), t81), t88), t89), @tactics.strip_tac), t95), t101), @tactics.ants_tac), t102), t103), t106), @tactics.ants_tac), t107), t110), @tactics.ants_tac), t111), t112), @tactics.conj_tac), t113), t114), t115), t116), @tactics.binop_tac), t122), t123)
-  isosceles_triangle_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], between(D, (A, B)) && distance((A, C)) == distance((B, C)) && orthogonal(A - B, C - D) → D == midpoint((A, B))"), t124))
+  thm_store.set("ISOSCELES_TRIANGLE_3", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], between(D, (A, B)) && distance((A, C)) == distance((B, C)) && orthogonal(A - B, C - D) → D == midpoint((A, B))"), t124))
 }
-
-///|
-let isosceles_triangle_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOSCELES_TRIANGLE_3")
 
 ///|
 /// `ISOSCELES_TRIANGLE_3`
 pub fn isosceles_triangle_3() -> @kernel.Thm {
-  isosceles_triangle_3_c.get()
+  thm_store.get("ISOSCELES_TRIANGLE_3")
 }
 
 ///|
@@ -254,16 +239,13 @@ fn step_7() -> Unit raise {
   })
   let t125 = @simp.asm_simp_tac(@list.List([@theorems.imp_conj(), @vectors.between_midpoint(), lemma()]))
   let t142 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t125), t130), t131), t132), t133), t138), t139), t140), t141)
-  isosceles_triangle_4_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], D == midpoint((A, B)) && orthogonal(A - B, C - D) → distance((A, C)) == distance((B, C))"), t142))
+  thm_store.set("ISOSCELES_TRIANGLE_4", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], D == midpoint((A, B)) && orthogonal(A - B, C - D) → distance((A, C)) == distance((B, C))"), t142))
 }
-
-///|
-let isosceles_triangle_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOSCELES_TRIANGLE_4")
 
 ///|
 /// `ISOSCELES_TRIANGLE_4`
 pub fn isosceles_triangle_4() -> @kernel.Thm {
-  isosceles_triangle_4_c.get()
+  thm_store.get("ISOSCELES_TRIANGLE_4")
 }
 
 ///|
@@ -377,16 +359,13 @@ fn step_8() -> Unit raise {
   let t144 = @list.List([@simp.asm_rewrite_tac(@list.List([@sets.insert_ac(), @vectors.collinear_2()])), @tactics.all_tac])
   let t143 = @class.asm_cases_tac(@term_syntax.parse_term("(C : Cart[Real, N]) == (D : Cart[Real, N])"))
   let t224 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t143), t144), t151), t152), t154), t155), t156), t157), t184), t185), t212), t213), t214), t220), @tactics.ants_tac), t221), t222), t223)
-  isosceles_triangle_5_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], !collinear({D, C, A}) && between(D, (A, B)) && angle((A, C, D)) == angle((B, C, D)) && orthogonal(A - B, C - D) → distance((A, C)) == distance((B, C))"), t224))
+  thm_store.set("ISOSCELES_TRIANGLE_5", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], !collinear({D, C, A}) && between(D, (A, B)) && angle((A, C, D)) == angle((B, C, D)) && orthogonal(A - B, C - D) → distance((A, C)) == distance((B, C))"), t224))
 }
-
-///|
-let isosceles_triangle_5_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOSCELES_TRIANGLE_5")
 
 ///|
 /// `ISOSCELES_TRIANGLE_5`
 pub fn isosceles_triangle_5() -> @kernel.Thm {
-  isosceles_triangle_5_c.get()
+  thm_store.get("ISOSCELES_TRIANGLE_5")
 }
 
 ///|
@@ -468,16 +447,13 @@ fn step_9() -> Unit raise {
     @tactics.strip_assume_tac(@equal.gsym(x225))
   })
   let t293 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t226), t227), t228), t231), t234), t235), t239), t240), t241), t242), @tactics.strip_tac), t292)
-  isosceles_triangle_6_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], !collinear({D, C, A}) && D == midpoint((A, B)) && angle((A, C, D)) == angle((B, C, D)) → distance((A, C)) == distance((B, C))"), t293))
+  thm_store.set("ISOSCELES_TRIANGLE_6", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], ∀ D : Cart[Real, N], !collinear({D, C, A}) && D == midpoint((A, B)) && angle((A, C, D)) == angle((B, C, D)) → distance((A, C)) == distance((B, C))"), t293))
 }
-
-///|
-let isosceles_triangle_6_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOSCELES_TRIANGLE_6")
 
 ///|
 /// `ISOSCELES_TRIANGLE_6`
 pub fn isosceles_triangle_6() -> @kernel.Thm {
-  isosceles_triangle_6_c.get()
+  thm_store.get("ISOSCELES_TRIANGLE_6")
 }
 
 ///|

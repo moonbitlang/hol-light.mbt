@@ -1,6 +1,9 @@
 // Translated from upstream Library/pratt.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/pratt")
+
+///|
 /// Library/pratt.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -182,7 +185,7 @@ fn step_5() -> Unit raise {
     ),
     t11,
   )
-  nat_mod_lemma_c.set(
+  thm_store.set("nat_mod_lemma",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ n : Num, op_eq_eq(x, y, mod(n)) && y <= x → (∃ q : Num, x == y + n * q)"),
       t12,
@@ -191,12 +194,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let nat_mod_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nat_mod_lemma")
-
-///|
 /// `nat_mod_lemma`
 pub fn nat_mod_lemma() -> @kernel.Thm {
-  nat_mod_lemma_c.get()
+  thm_store.get("nat_mod_lemma")
 }
 
 ///|
@@ -311,7 +311,7 @@ fn step_6() -> Unit raise {
     ),
     t25,
   )
-  nat_mod_c.set(
+  thm_store.set("nat_mod",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ n : Num, mod(n, x, y) == (∃ q1 : Num, ∃ q2 : Num, x + n * q1 == y + n * q2)"),
       t26,
@@ -320,12 +320,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let nat_mod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nat_mod")
-
-///|
 /// `nat_mod`
 pub fn nat_mod() -> @kernel.Thm {
-  nat_mod_c.get()
+  thm_store.get("nat_mod")
 }
 
 ///|
@@ -891,7 +888,7 @@ fn step_7() -> Unit raise {
     ),
     t83,
   )
-  prime_c.set(
+  thm_store.set("PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) == (!(p == 0) && !(p == 1) && (∀ m : Num, 0 < m && m < p → coprime((p, m))))"),
       t84,
@@ -900,12 +897,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME")
-
-///|
 /// `PRIME`
 pub fn prime() -> @kernel.Thm {
-  prime_c.get()
+  thm_store.get("PRIME")
 }
 
 ///|
@@ -1214,7 +1208,7 @@ fn step_8() -> Unit raise {
       t112,
     ]),
   )
-  finite_number_segment_c.set(
+  thm_store.set("FINITE_NUMBER_SEGMENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, HAS_SIZE({(m : Num) | 0 < m && m < n}, n - 1)"),
       t113,
@@ -1223,20 +1217,15 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let finite_number_segment_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_NUMBER_SEGMENT",
-)
-
-///|
 /// `FINITE_NUMBER_SEGMENT`
 pub fn finite_number_segment() -> @kernel.Thm {
-  finite_number_segment_c.get()
+  thm_store.get("FINITE_NUMBER_SEGMENT")
 }
 
 ///|
 /// CONG_MOD_0
 fn step_9() -> Unit raise {
-  cong_mod_0_c.set(
+  thm_store.set("CONG_MOD_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, op_eq_eq(x, y, mod(0)) == (x == y)"),
       @int.number_tac,
@@ -1245,18 +1234,15 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let cong_mod_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_MOD_0")
-
-///|
 /// `CONG_MOD_0`
 pub fn cong_mod_0() -> @kernel.Thm {
-  cong_mod_0_c.get()
+  thm_store.get("CONG_MOD_0")
 }
 
 ///|
 /// CONG_MOD_1
 fn step_10() -> Unit raise {
-  cong_mod_1_c.set(
+  thm_store.set("CONG_MOD_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, op_eq_eq(x, y, mod(1))"),
       @int.number_tac,
@@ -1265,18 +1251,15 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let cong_mod_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_MOD_1")
-
-///|
 /// `CONG_MOD_1`
 pub fn cong_mod_1() -> @kernel.Thm {
-  cong_mod_1_c.get()
+  thm_store.get("CONG_MOD_1")
 }
 
 ///|
 /// CONG_0
 fn step_11() -> Unit raise {
-  cong_0_c.set(
+  thm_store.set("CONG_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ n : Num, op_eq_eq(x, 0, mod(n)) == divides(n, x)"),
       @int.number_tac,
@@ -1285,12 +1268,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let cong_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_0")
-
-///|
 /// `CONG_0`
 pub fn cong_0() -> @kernel.Thm {
-  cong_0_c.get()
+  thm_store.get("CONG_0")
 }
 
 ///|
@@ -1374,7 +1354,7 @@ fn step_12() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  cong_sub_cases_c.set(
+  thm_store.set("CONG_SUB_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ n : Num, op_eq_eq(x, y, mod(n)) == (if x <= y { op_eq_eq(y - x, 0, mod(n)) } else { op_eq_eq(x - y, 0, mod(n)) })"),
       t124,
@@ -1383,12 +1363,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let cong_sub_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_SUB_CASES")
-
-///|
 /// `CONG_SUB_CASES`
 pub fn cong_sub_cases() -> @kernel.Thm {
-  cong_sub_cases_c.get()
+  thm_store.get("CONG_SUB_CASES")
 }
 
 ///|
@@ -1537,7 +1514,7 @@ fn step_13() -> Unit raise {
     ),
     t140,
   )
-  cong_mult_lcancel_c.set(
+  thm_store.set("CONG_MULT_LCANCEL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, ∀ x : Num, ∀ y : Num, coprime((a, n)) && op_eq_eq(a * x, a * y, mod(n)) → op_eq_eq(x, y, mod(n))"),
       t141,
@@ -1546,14 +1523,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let cong_mult_lcancel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CONG_MULT_LCANCEL",
-)
-
-///|
 /// `CONG_MULT_LCANCEL`
 pub fn cong_mult_lcancel() -> @kernel.Thm {
-  cong_mult_lcancel_c.get()
+  thm_store.get("CONG_MULT_LCANCEL")
 }
 
 ///|
@@ -1567,18 +1539,15 @@ fn step_14() -> Unit raise {
       @arith.mult_clauses(),
     ]),
   )
-  cong_refl_c.set(
+  thm_store.set("CONG_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ n : Num, op_eq_eq(x, x, mod(n))"), t142),
   )
 }
 
 ///|
-let cong_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_REFL")
-
-///|
 /// `CONG_REFL`
 pub fn cong_refl() -> @kernel.Thm {
-  cong_refl_c.get()
+  thm_store.get("CONG_REFL")
 }
 
 ///|
@@ -1589,7 +1558,7 @@ fn step_15() -> Unit raise {
     @simp.rewrite_tac(@list.List([@int.cong(), nat_mod()])),
     t143,
   )
-  cong_sym_c.set(
+  thm_store.set("CONG_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ n : Num, op_eq_eq(x, y, mod(n)) == op_eq_eq(y, x, mod(n))"),
       t144,
@@ -1598,12 +1567,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let cong_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_SYM")
-
-///|
 /// `CONG_SYM`
 pub fn cong_sym() -> @kernel.Thm {
-  cong_sym_c.get()
+  thm_store.get("CONG_SYM")
 }
 
 ///|
@@ -1620,7 +1586,7 @@ fn step_16() -> Unit raise {
     @simp.rewrite_tac(@list.List([@int.cong(), nat_mod()])),
     t145,
   )
-  cong_trans_c.set(
+  thm_store.set("CONG_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ z : Num, ∀ n : Num, op_eq_eq(x, y, mod(n)) && op_eq_eq(y, z, mod(n)) → op_eq_eq(x, z, mod(n))"),
       t146,
@@ -1629,18 +1595,15 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let cong_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_TRANS")
-
-///|
 /// `CONG_TRANS`
 pub fn cong_trans() -> @kernel.Thm {
-  cong_trans_c.get()
+  thm_store.get("CONG_TRANS")
 }
 
 ///|
 /// phi
 fn step_17() -> Unit raise {
-  phi_c.set(
+  thm_store.set("phi",
     @pair.new_definition(
       @term_syntax.parse_term("(phi : (Num) -> Num)((n : Num)) == CARD({(m : Num) | 0 < m && m <= n && coprime((m, n))})"),
     ),
@@ -1648,12 +1611,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let phi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("phi")
-
-///|
 /// `phi`
 pub fn phi() -> @kernel.Thm {
-  phi_c.get()
+  thm_store.get("phi")
 }
 
 ///|
@@ -1801,7 +1761,7 @@ fn step_18() -> Unit raise {
     ),
     t165,
   )
-  phi_alt_c.set(
+  thm_store.set("PHI_ALT",
     @tactics.prove(
       @term_syntax.parse_term("phi((n : Num)) == CARD({(m : Num) | coprime((m, n)) && m < n})"),
       t166,
@@ -1810,12 +1770,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let phi_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHI_ALT")
-
-///|
 /// `PHI_ALT`
 pub fn phi_alt() -> @kernel.Thm {
-  phi_alt_c.get()
+  thm_store.get("PHI_ALT")
 }
 
 ///|
@@ -1843,7 +1800,7 @@ fn step_19() -> Unit raise {
     ),
     t169,
   )
-  phi_another_c.set(
+  thm_store.set("PHI_ANOTHER",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 1) → phi(n) == CARD({(m : Num) | 0 < m && m < n && coprime((m, n))})"),
       t170,
@@ -1852,12 +1809,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let phi_another_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHI_ANOTHER")
-
-///|
 /// `PHI_ANOTHER`
 pub fn phi_another() -> @kernel.Thm {
-  phi_another_c.get()
+  thm_store.get("PHI_ANOTHER")
 }
 
 ///|
@@ -1891,16 +1845,13 @@ fn step_20() -> Unit raise {
     ),
     t177,
   )
-  phi_limit_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, phi(n) <= n"), t178))
+  thm_store.set("PHI_LIMIT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, phi(n) <= n"), t178))
 }
-
-///|
-let phi_limit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHI_LIMIT")
 
 ///|
 /// `PHI_LIMIT`
 pub fn phi_limit() -> @kernel.Thm {
-  phi_limit_c.get()
+  thm_store.get("PHI_LIMIT")
 }
 
 ///|
@@ -2047,20 +1998,15 @@ fn step_21() -> Unit raise {
     ),
     t191,
   )
-  phi_limit_strong_c.set(
+  thm_store.set("PHI_LIMIT_STRONG",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 1) → phi(n) <= n - 1"), t192),
   )
 }
 
 ///|
-let phi_limit_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PHI_LIMIT_STRONG",
-)
-
-///|
 /// `PHI_LIMIT_STRONG`
 pub fn phi_limit_strong() -> @kernel.Thm {
-  phi_limit_strong_c.get()
+  thm_store.get("PHI_LIMIT_STRONG")
 }
 
 ///|
@@ -2074,16 +2020,13 @@ fn step_22() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  phi_0_c.set(@tactics.prove(@term_syntax.parse_term("phi(0) == 0"), t194))
+  thm_store.set("PHI_0", @tactics.prove(@term_syntax.parse_term("phi(0) == 0"), t194))
 }
-
-///|
-let phi_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHI_0")
 
 ///|
 /// `PHI_0`
 pub fn phi_0() -> @kernel.Thm {
-  phi_0_c.get()
+  thm_store.get("PHI_0")
 }
 
 ///|
@@ -2092,16 +2035,13 @@ fn step_23() -> Unit raise {
   let t195 = @simp.rewrite_tac(
     @list.List([phi_alt(), @prime.coprime_1(), @sets.card_numseg_lt()]),
   )
-  phi_1_c.set(@tactics.prove(@term_syntax.parse_term("phi(1) == 1"), t195))
+  thm_store.set("PHI_1", @tactics.prove(@term_syntax.parse_term("phi(1) == 1"), t195))
 }
-
-///|
-let phi_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHI_1")
 
 ///|
 /// `PHI_1`
 pub fn phi_1() -> @kernel.Thm {
-  phi_1_c.get()
+  thm_store.get("PHI_1")
 }
 
 ///|
@@ -2270,20 +2210,15 @@ fn step_24() -> Unit raise {
     ),
     t212,
   )
-  phi_lowerbound_1_strong_c.set(
+  thm_store.set("PHI_LOWERBOUND_1_STRONG",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, 1 <= n → 1 <= phi(n)"), t213),
   )
 }
 
 ///|
-let phi_lowerbound_1_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PHI_LOWERBOUND_1_STRONG",
-)
-
-///|
 /// `PHI_LOWERBOUND_1_STRONG`
 pub fn phi_lowerbound_1_strong() -> @kernel.Thm {
-  phi_lowerbound_1_strong_c.get()
+  thm_store.get("PHI_LOWERBOUND_1_STRONG")
 }
 
 ///|
@@ -2296,20 +2231,15 @@ fn step_25() -> Unit raise {
       @int.arith_rule(@term_syntax.parse_term("1 <= 2")),
     ]),
   )
-  phi_lowerbound_1_c.set(
+  thm_store.set("PHI_LOWERBOUND_1",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, 2 <= n → 1 <= phi(n)"), t214),
   )
 }
 
 ///|
-let phi_lowerbound_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PHI_LOWERBOUND_1",
-)
-
-///|
 /// `PHI_LOWERBOUND_1`
 pub fn phi_lowerbound_1() -> @kernel.Thm {
-  phi_lowerbound_1_c.get()
+  thm_store.get("PHI_LOWERBOUND_1")
 }
 
 ///|
@@ -2529,20 +2459,15 @@ fn step_26() -> Unit raise {
     ),
     t242,
   )
-  phi_lowerbound_2_c.set(
+  thm_store.set("PHI_LOWERBOUND_2",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, 3 <= n → 2 <= phi(n)"), t243),
   )
 }
 
 ///|
-let phi_lowerbound_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PHI_LOWERBOUND_2",
-)
-
-///|
 /// `PHI_LOWERBOUND_2`
 pub fn phi_lowerbound_2() -> @kernel.Thm {
-  phi_lowerbound_2_c.get()
+  thm_store.get("PHI_LOWERBOUND_2")
 }
 
 ///|
@@ -2757,7 +2682,7 @@ fn step_27() -> Unit raise {
     ),
     t266,
   )
-  phi_prime_eq_c.set(
+  thm_store.set("PHI_PRIME_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, (phi(n) == n - 1 && !(n == 0) && !(n == 1)) == prime(n)"),
       t267,
@@ -2766,30 +2691,24 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let phi_prime_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHI_PRIME_EQ")
-
-///|
 /// `PHI_PRIME_EQ`
 pub fn phi_prime_eq() -> @kernel.Thm {
-  phi_prime_eq_c.get()
+  thm_store.get("PHI_PRIME_EQ")
 }
 
 ///|
 /// PHI_PRIME
 fn step_28() -> Unit raise {
   let t268 = @meson.meson_tac(@list.List([phi_prime_eq()]))
-  phi_prime_c.set(
+  thm_store.set("PHI_PRIME",
     @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → phi(p) == p - 1"), t268),
   )
 }
 
 ///|
-let phi_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHI_PRIME")
-
-///|
 /// `PHI_PRIME`
 pub fn phi_prime() -> @kernel.Thm {
-  phi_prime_c.get()
+  thm_store.get("PHI_PRIME")
 }
 
 ///|
@@ -2881,7 +2800,7 @@ fn step_29() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  difference_pos_lemma_c.set(
+  thm_store.set("DIFFERENCE_POS_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("(b : Num) <= (a : Num) && (∃ x1 : Num, ∃ x2 : Num, x1 * (n : Num) + a == x2 * n + b) → (∃ x : Num, a == x * n + b)"),
       t276,
@@ -2890,14 +2809,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let difference_pos_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIFFERENCE_POS_LEMMA",
-)
-
-///|
 /// `DIFFERENCE_POS_LEMMA`
 pub fn difference_pos_lemma() -> @kernel.Thm {
-  difference_pos_lemma_c.get()
+  thm_store.get("DIFFERENCE_POS_LEMMA")
 }
 
 ///|
@@ -4308,7 +4222,7 @@ fn step_30() -> Unit raise {
     ),
     t362,
   )
-  itset_modmult_c.set(
+  thm_store.set("ITSET_MODMULT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ s : (Num) -> Bool, FINITE(s) && !(n == 0) && !(n == 1) && coprime(((a : Num), n)) → (∀ b : Num, IN(b, s) → b < n) → ITSET((x : Num) => (y : Num) => MOD(x * y, n), IMAGE((b : Num) => MOD(a * b, n), s), 1) == MOD(EXP(a, CARD(s)) * ITSET((x : Num) => (y : Num) => MOD(x * y, n), s, 1), n)"),
       t363,
@@ -4317,12 +4231,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let itset_modmult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITSET_MODMULT")
-
-///|
 /// `ITSET_MODMULT`
 pub fn itset_modmult() -> @kernel.Thm {
-  itset_modmult_c.get()
+  thm_store.get("ITSET_MODMULT")
 }
 
 ///|
@@ -4949,7 +4860,7 @@ fn step_31() -> Unit raise {
     ),
     t399,
   )
-  itset_modmult_coprime_c.set(
+  thm_store.set("ITSET_MODMULT_COPRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ s : (Num) -> Bool, FINITE(s) && (∀ b : Num, IN(b, s) → coprime((b, n))) && !(n == 0) → coprime((ITSET((x : Num) => (y : Num) => MOD(x * y, n), s, 1), n))"),
       t400,
@@ -4958,14 +4869,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let itset_modmult_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITSET_MODMULT_COPRIME",
-)
-
-///|
 /// `ITSET_MODMULT_COPRIME`
 pub fn itset_modmult_coprime() -> @kernel.Thm {
-  itset_modmult_coprime_c.get()
+  thm_store.get("ITSET_MODMULT_COPRIME")
 }
 
 ///|
@@ -7284,7 +7190,7 @@ fn step_32() -> Unit raise {
     ),
     t688,
   )
-  fermat_little_c.set(
+  thm_store.set("FERMAT_LITTLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, coprime((a, n)) → op_eq_eq(EXP(a, phi(n)), 1, mod(n))"),
       t689,
@@ -7293,12 +7199,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let fermat_little_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FERMAT_LITTLE")
-
-///|
 /// `FERMAT_LITTLE`
 pub fn fermat_little() -> @kernel.Thm {
-  fermat_little_c.get()
+  thm_store.get("FERMAT_LITTLE")
 }
 
 ///|
@@ -7692,7 +7595,7 @@ fn step_33() -> Unit raise {
     ),
     t739,
   )
-  fermat_little_prime_c.set(
+  thm_store.set("FERMAT_LITTLE_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) → op_eq_eq(EXP(a, p), a, mod(p))"),
       t740,
@@ -7701,14 +7604,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let fermat_little_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FERMAT_LITTLE_PRIME",
-)
-
-///|
 /// `FERMAT_LITTLE_PRIME`
 pub fn fermat_little_prime() -> @kernel.Thm {
-  fermat_little_prime_c.get()
+  thm_store.get("FERMAT_LITTLE_PRIME")
 }
 
 ///|
@@ -8030,7 +7928,7 @@ fn step_34() -> Unit raise {
     ),
     t779,
   )
-  lucas_coprime_lemma_c.set(
+  thm_store.set("LUCAS_COPRIME_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ a : Num, !(m == 0) && op_eq_eq(EXP(a, m), 1, mod(n)) → coprime((a, n))"),
       t780,
@@ -8039,14 +7937,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let lucas_coprime_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LUCAS_COPRIME_LEMMA",
-)
-
-///|
 /// `LUCAS_COPRIME_LEMMA`
 pub fn lucas_coprime_lemma() -> @kernel.Thm {
-  lucas_coprime_lemma_c.get()
+  thm_store.get("LUCAS_COPRIME_LEMMA")
 }
 
 ///|
@@ -8192,7 +8085,7 @@ fn step_35() -> Unit raise {
     ),
     t799,
   )
-  lucas_weak_c.set(
+  thm_store.set("LUCAS_WEAK",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, 2 <= n && op_eq_eq(EXP(a, n - 1), 1, mod(n)) && (∀ m : Num, 0 < m && m < n - 1 → !op_eq_eq(EXP(a, m), 1, mod(n))) → prime(n)"),
       t800,
@@ -8201,12 +8094,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let lucas_weak_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LUCAS_WEAK")
-
-///|
 /// `LUCAS_WEAK`
 pub fn lucas_weak() -> @kernel.Thm {
-  lucas_weak_c.get()
+  thm_store.get("LUCAS_WEAK")
 }
 
 ///|
@@ -9346,7 +9236,7 @@ fn step_36() -> Unit raise {
     ),
     t936,
   )
-  lucas_c.set(
+  thm_store.set("LUCAS",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, 2 <= n && op_eq_eq(EXP(a, n - 1), 1, mod(n)) && (∀ p : Num, prime(p) && divides(p, n - 1) → !op_eq_eq(EXP(a, DIV(n - 1, p)), 1, mod(n))) → prime(n)"),
       t937,
@@ -9355,18 +9245,15 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let lucas_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LUCAS")
-
-///|
 /// `LUCAS`
 pub fn lucas() -> @kernel.Thm {
-  lucas_c.get()
+  thm_store.get("LUCAS")
 }
 
 ///|
 /// primefact
 fn step_37() -> Unit raise {
-  primefact_c.set(
+  thm_store.set("primefact",
     @pair.new_definition(
       @term_syntax.parse_term("(primefact : (List[Num], Num) -> Bool)((ps : List[Num]), (n : Num)) == (ITLIST(op_star, ps, 1) == n && (∀ p : Num, MEM(p, ps) → prime(p)))"),
     ),
@@ -9374,12 +9261,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let primefact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("primefact")
-
-///|
 /// `primefact`
 pub fn primefact() -> @kernel.Thm {
-  primefact_c.get()
+  thm_store.get("primefact")
 }
 
 ///|
@@ -9737,7 +9621,7 @@ fn step_38() -> Unit raise {
     ),
     t984,
   )
-  primefact_v1_c.set(
+  thm_store.set("PRIMEFACT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → (∃ ps : List[Num], primefact(ps, n))"),
       t985,
@@ -9746,12 +9630,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let primefact_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIMEFACT")
-
-///|
 /// `PRIMEFACT`
 pub fn primefact_v1() -> @kernel.Thm {
-  primefact_v1_c.get()
+  thm_store.get("PRIMEFACT")
 }
 
 ///|
@@ -10016,7 +9897,7 @@ fn step_39() -> Unit raise {
     ),
     t1010,
   )
-  primafact_contains_c.set(
+  thm_store.set("PRIMAFACT_CONTAINS",
     @tactics.prove(
       @term_syntax.parse_term("∀ ps : List[Num], ∀ n : Num, primefact(ps, n) → (∀ p : Num, prime(p) && divides(p, n) → MEM(p, ps))"),
       t1011,
@@ -10025,14 +9906,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let primafact_contains_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMAFACT_CONTAINS",
-)
-
-///|
 /// `PRIMAFACT_CONTAINS`
 pub fn primafact_contains() -> @kernel.Thm {
-  primafact_contains_c.get()
+  thm_store.get("PRIMAFACT_CONTAINS")
 }
 
 ///|
@@ -10059,7 +9935,7 @@ fn step_40() -> Unit raise {
     ),
     t1016,
   )
-  primefact_variant_c.set(
+  thm_store.set("PRIMEFACT_VARIANT",
     @tactics.prove(
       @term_syntax.parse_term("∀ ps : List[Num], ∀ n : Num, primefact(ps, n) == (ITLIST(op_star, ps, 1) == n && ALL(prime, ps))"),
       t1017,
@@ -10068,14 +9944,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let primefact_variant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMEFACT_VARIANT",
-)
-
-///|
 /// `PRIMEFACT_VARIANT`
 pub fn primefact_variant() -> @kernel.Thm {
-  primefact_variant_c.get()
+  thm_store.get("PRIMEFACT_VARIANT")
 }
 
 ///|
@@ -10316,7 +10187,7 @@ fn step_41() -> Unit raise {
     ),
     t1044,
   )
-  lucas_primefact_c.set(
+  thm_store.set("LUCAS_PRIMEFACT",
     @tactics.prove(
       @term_syntax.parse_term("2 <= (n : Num) && op_eq_eq(EXP((a : Num), n - 1), 1, mod(n)) && ITLIST(op_star, (ps : List[Num]), 1) == n - 1 && ALL((p : Num) => prime(p) && !op_eq_eq(EXP(a, DIV(n - 1, p)), 1, mod(n)), ps) → prime(n)"),
       t1045,
@@ -10325,14 +10196,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let lucas_primefact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LUCAS_PRIMEFACT",
-)
-
-///|
 /// `LUCAS_PRIMEFACT`
 pub fn lucas_primefact() -> @kernel.Thm {
-  lucas_primefact_c.get()
+  thm_store.get("LUCAS_PRIMEFACT")
 }
 
 ///|

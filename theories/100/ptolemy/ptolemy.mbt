@@ -1,19 +1,19 @@
 // Translated from upstream 100/ptolemy.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/ptolemy")
+
+///|
 /// DOT_VECTOR
 fn step_1() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([@vectors.dot(), @cart.dimindex_2(), @vectors.sum_2(), @vectors.vector_2()]))
-  dot_vector_c.set(@tactics.prove(@term_syntax.parse_term("(dot : (Cart[Real, 2], Cart[Real, 2]) -> Real)((vector : (List[Real]) -> Cart[Real, 2])([(x1 : Real), (y1 : Real)]), (vector : (List[Real]) -> Cart[Real, 2])([(x2 : Real), (y2 : Real)])) == x1 * x2 + y1 * y2"), t1))
+  thm_store.set("DOT_VECTOR", @tactics.prove(@term_syntax.parse_term("(dot : (Cart[Real, 2], Cart[Real, 2]) -> Real)((vector : (List[Real]) -> Cart[Real, 2])([(x1 : Real), (y1 : Real)]), (vector : (List[Real]) -> Cart[Real, 2])([(x2 : Real), (y2 : Real)])) == x1 * x2 + y1 * y2"), t1))
 }
-
-///|
-let dot_vector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOT_VECTOR")
 
 ///|
 /// `DOT_VECTOR`
 pub fn dot_vector() -> @kernel.Thm {
-  dot_vector_c.get()
+  thm_store.get("DOT_VECTOR")
 }
 
 ///|
@@ -37,16 +37,13 @@ fn step_2() -> Unit raise {
   let t3 = @tactics.match_mp_tac(@real.sqrt_unique())
   let t2 = @simp.rewrite_tac(@list.List([@vectors.dist(), @vectors.vector_norm()]))
   let t19 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2), t3), @tactics.conj_tac), t8), t9), t10), t11), t12), t13), t14), t15), t16), t17), t18)
-  dist_segment_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ a1 : Real, ∀ a2 : Real, real_of_num(0) <= a1 && a1 <= a2 && a2 <= real_of_num(2) * pi && real_of_num(0) <= (radius : Real) → distance(((centre : Cart[Real, 2]) + op_pct(radius, vector([cos(a1), sin(a1)])), centre + op_pct(radius, vector([cos(a2), sin(a2)])))) == real_of_num(2) * (radius * sin((a2 - a1) / real_of_num(2)))"), t19))
+  thm_store.set("DIST_SEGMENT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ a1 : Real, ∀ a2 : Real, real_of_num(0) <= a1 && a1 <= a2 && a2 <= real_of_num(2) * pi && real_of_num(0) <= (radius : Real) → distance(((centre : Cart[Real, 2]) + op_pct(radius, vector([cos(a1), sin(a1)])), centre + op_pct(radius, vector([cos(a2), sin(a2)])))) == real_of_num(2) * (radius * sin((a2 - a1) / real_of_num(2)))"), t19))
 }
-
-///|
-let dist_segment_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIST_SEGMENT_LEMMA")
 
 ///|
 /// `DIST_SEGMENT_LEMMA`
 pub fn dist_segment_lemma() -> @kernel.Thm {
-  dist_segment_lemma_c.get()
+  thm_store.get("DIST_SEGMENT_LEMMA")
 }
 
 ///|
@@ -99,16 +96,13 @@ fn step_3() -> Unit raise {
     }, x27))(x28))
   }))
   let t50 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t29), t40), t41), t47), t48), t49)
-  ptolemy_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ D : Cart[Real, 2], ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ centre : Cart[Real, 2], ∀ radius : Real, A == centre + op_pct(radius, vector([cos(a), sin(a)])) && B == centre + op_pct(radius, vector([cos(b), sin(b)])) && C == centre + op_pct(radius, vector([cos(c), sin(c)])) && D == centre + op_pct(radius, vector([cos(d), sin(d)])) && real_of_num(0) <= radius && real_of_num(0) <= a && a <= b && b <= c && c <= d && d <= real_of_num(2) * pi → distance((A, C)) * distance((B, D)) == distance((A, B)) * distance((C, D)) + distance((A, D)) * distance((B, C))"), t50))
+  thm_store.set("PTOLEMY", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ D : Cart[Real, 2], ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ centre : Cart[Real, 2], ∀ radius : Real, A == centre + op_pct(radius, vector([cos(a), sin(a)])) && B == centre + op_pct(radius, vector([cos(b), sin(b)])) && C == centre + op_pct(radius, vector([cos(c), sin(c)])) && D == centre + op_pct(radius, vector([cos(d), sin(d)])) && real_of_num(0) <= radius && real_of_num(0) <= a && a <= b && b <= c && c <= d && d <= real_of_num(2) * pi → distance((A, C)) * distance((B, D)) == distance((A, B)) * distance((C, D)) + distance((A, D)) * distance((B, C))"), t50))
 }
-
-///|
-let ptolemy_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PTOLEMY")
 
 ///|
 /// `PTOLEMY`
 pub fn ptolemy() -> @kernel.Thm {
-  ptolemy_c.get()
+  thm_store.get("PTOLEMY")
 }
 
 ///|

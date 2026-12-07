@@ -1,19 +1,19 @@
 // Translated from upstream Multivariate/wlog_examples.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Multivariate/wlog_examples")
+
+///|
 /// lemma
 fn step_1() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([@real.sqrt_pow_2(), @realarith.real_le_square(), @realarith.real_pow_2()]))
-  lemma_v1_c.set(@tactics.prove(@term_syntax.parse_term("(∃ y : Real, pow(y, 2) == (a : Real)) == (real_of_num(0) <= a)"), t1))
+  thm_store.set("lemma#v1", @tactics.prove(@term_syntax.parse_term("(∃ y : Real, pow(y, 2) == (a : Real)) == (real_of_num(0) <= a)"), t1))
 }
-
-///|
-let lemma_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lemma")
 
 ///|
 /// `lemma`
 pub fn lemma_v1() -> @kernel.Thm {
-  lemma_v1_c.get()
+  thm_store.get("lemma#v1")
 }
 
 ///|
@@ -85,47 +85,38 @@ fn step_2() -> Unit raise {
   let t3 = @simp.rewrite_tac(@list.List([@sets.insert_subset(), @sets.empty_subset()]))
   let t2 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) && (c : Bool) && (d : Bool) → (e : Bool)) == (c && a && b && d → e)"))]))
   let t57 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@wlog.geom_horizontal_plane_tac(@term_syntax.parse_term("(p : (Cart[Real, 3]) -> Bool)")), t2), t3), t4), t5), t6), @wlog.pad2d3d_tac), t7), t8), (x10 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @wlog.geom_horizontal_line_tac(t9, x10)), t11), @tactics.disch_tac), t13), t14), t15), t16), t17), t22), t23), t24), t25), t26), t27), t28), t29), t30), t31), t32), t33), t34), t35), t36), t37), t42), t48), t49), t50), t56), @calc_rat.real_arith_tac)
-  truong_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ u1 : Cart[Real, 3], ∀ u2 : Cart[Real, 3], ∀ p : (Cart[Real, 3]) -> Bool, ∀ a : Real, ∀ b : Real, !(u1 == u2) && plane(p) && SUBSET({u1, u2}, p) && distance((u1, u2)) <= a + b && abs(a - b) < distance((u1, u2)) && real_of_num(0) <= a && real_of_num(0) <= b → (∃ d1 : Cart[Real, 3], ∃ d2 : Cart[Real, 3], SUBSET({d1, d2}, p) && IN(op_pct(real_of_num(1) / real_of_num(2), d1 + d2), hull(affine, {u1, u2})) && distance((d1, u1)) == a && distance((d1, u2)) == b && distance((d2, u1)) == a && distance((d2, u2)) == b)"), t57))
+  thm_store.set("TRUONG_1", @tactics.prove(@term_syntax.parse_term("∀ u1 : Cart[Real, 3], ∀ u2 : Cart[Real, 3], ∀ p : (Cart[Real, 3]) -> Bool, ∀ a : Real, ∀ b : Real, !(u1 == u2) && plane(p) && SUBSET({u1, u2}, p) && distance((u1, u2)) <= a + b && abs(a - b) < distance((u1, u2)) && real_of_num(0) <= a && real_of_num(0) <= b → (∃ d1 : Cart[Real, 3], ∃ d2 : Cart[Real, 3], SUBSET({d1, d2}, p) && IN(op_pct(real_of_num(1) / real_of_num(2), d1 + d2), hull(affine, {u1, u2})) && distance((d1, u1)) == a && distance((d1, u2)) == b && distance((d2, u1)) == a && distance((d2, u2)) == b)"), t57))
 }
-
-///|
-let truong_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRUONG_1")
 
 ///|
 /// `TRUONG_1`
 pub fn truong_1() -> @kernel.Thm {
-  truong_1_c.get()
+  thm_store.get("TRUONG_1")
 }
 
 ///|
 /// opposite
 fn step_3() -> Unit raise {
-  opposite_c.set(@pair.new_definition(@term_syntax.parse_term("(opposite : (Cart[Real, N], Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)((a : Cart[Real, N]), (b : Cart[Real, N]), (p : (Cart[Real, N]) -> Bool)) == (IN(op_pct(real_of_num(1) / real_of_num(2), a + b), p) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], SUBSET({x, y}, p) → dot(x - y, a - b) == real_of_num(0)))")))
+  thm_store.set("opposite", @pair.new_definition(@term_syntax.parse_term("(opposite : (Cart[Real, N], Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)((a : Cart[Real, N]), (b : Cart[Real, N]), (p : (Cart[Real, N]) -> Bool)) == (IN(op_pct(real_of_num(1) / real_of_num(2), a + b), p) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], SUBSET({x, y}, p) → dot(x - y, a - b) == real_of_num(0)))")))
 }
-
-///|
-let opposite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("opposite")
 
 ///|
 /// `opposite`
 pub fn opposite() -> @kernel.Thm {
-  opposite_c.get()
+  thm_store.get("opposite")
 }
 
 ///|
 /// OPPOSITE_TRANSLATION_EQ
 fn step_4() -> Unit raise {
   let t59 = @tactics.then_tac(@simp.rewrite_tac(@list.List([opposite()])), (x58 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x58))
-  opposite_translation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, _], ∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ p : (Cart[Real, _]) -> Bool, opposite(c + a, c + b, IMAGE((x : Cart[Real, _]) => c + x, p)) == opposite(a, b, p)"), t59))
+  thm_store.set("OPPOSITE_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, _], ∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ p : (Cart[Real, _]) -> Bool, opposite(c + a, c + b, IMAGE((x : Cart[Real, _]) => c + x, p)) == opposite(a, b, p)"), t59))
 }
-
-///|
-let opposite_translation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPPOSITE_TRANSLATION_EQ")
 
 ///|
 /// `OPPOSITE_TRANSLATION_EQ`
 pub fn opposite_translation_eq() -> @kernel.Thm {
-  opposite_translation_eq_c.get()
+  thm_store.get("OPPOSITE_TRANSLATION_EQ")
 }
 
 ///|
@@ -143,16 +134,13 @@ fn step_6() -> Unit raise {
   let t62 = @simp.simp_tac(@list.List([@equal.gsym(@vectors.linear_add()), t61, @vectors.orthogonal_linear_image_eq()]))
   let t60 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @sets.forall_in_image(), @theorems.right_forall_imp_thm()]))
   let t65 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([opposite(), @sets.insert_subset(), @sets.empty_subset(), @equal.gsym(@vectors.orthogonal())])), t60), t62), t63), t64)
-  opposite_linear_image_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ p : (Cart[Real, _]) -> Bool, linear(f) && (∀ x : Cart[Real, _], norm(f(x)) == norm(x)) → opposite(f(a), f(b), IMAGE(f, p)) == opposite(a, b, p)"), t65))
+  thm_store.set("OPPOSITE_LINEAR_IMAGE_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ p : (Cart[Real, _]) -> Bool, linear(f) && (∀ x : Cart[Real, _], norm(f(x)) == norm(x)) → opposite(f(a), f(b), IMAGE(f, p)) == opposite(a, b, p)"), t65))
 }
-
-///|
-let opposite_linear_image_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPPOSITE_LINEAR_IMAGE_EQ")
 
 ///|
 /// `OPPOSITE_LINEAR_IMAGE_EQ`
 pub fn opposite_linear_image_eq() -> @kernel.Thm {
-  opposite_linear_image_eq_c.get()
+  thm_store.get("OPPOSITE_LINEAR_IMAGE_EQ")
 }
 
 ///|
@@ -165,16 +153,13 @@ fn step_7() -> Unit raise {
 /// AFFINE_PLANE
 fn step_8() -> Unit raise {
   let t66 = @simp.simp_tac(@list.List([@wlog.plane(), @theorems.left_imp_exists_thm(), @convex.affine_affine_hull()]))
-  affine_plane_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, _]) -> Bool, plane(p) → affine(p)"), t66))
+  thm_store.set("AFFINE_PLANE", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, _]) -> Bool, plane(p) → affine(p)"), t66))
 }
-
-///|
-let affine_plane_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFINE_PLANE")
 
 ///|
 /// `AFFINE_PLANE`
 pub fn affine_plane() -> @kernel.Thm {
-  affine_plane_c.get()
+  thm_store.get("AFFINE_PLANE")
 }
 
 ///|
@@ -191,16 +176,13 @@ fn step_9() -> Unit raise {
     @tactics.disj_cases_tac(t67(x68))
   })
   let t76 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t69), t75)
-  lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], op_dollar(a, 2) <= real_of_num(0) && real_of_num(0) <= op_dollar(b, 2) → (∃ x : Cart[Real, 2], IN(x, hull(convex, {a, b})) && op_dollar(x, 2) == real_of_num(0))"), t76))
+  thm_store.set("lemma", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], op_dollar(a, 2) <= real_of_num(0) && real_of_num(0) <= op_dollar(b, 2) → (∃ x : Cart[Real, 2], IN(x, hull(convex, {a, b})) && op_dollar(x, 2) == real_of_num(0))"), t76))
 }
-
-///|
-let lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lemma")
 
 ///|
 /// `lemma`
 pub fn lemma() -> @kernel.Thm {
-  lemma_c.get()
+  thm_store.get("lemma")
 }
 
 ///|
@@ -264,16 +246,13 @@ fn step_10() -> Unit raise {
   let t78 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
   let t77 = @simp.rewrite_tac(@list.List([@sets.insert_subset(), @sets.empty_subset(), @theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
   let t124 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@wlog.geom_horizontal_plane_tac(@term_syntax.parse_term("(p : (Cart[Real, 3]) -> Bool)")), t77), t78), t80), @wlog.pad2d3d_tac), t81), (x83 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @wlog.geom_horizontal_line_tac(t82, x83)), @tactics.gen_tac), @tactics.disch_tac), t84), t85), t90), t91), t95), t109), t110), t111), t112), t113), t122), t123)
-  truong_opposite_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, 3]) -> Bool, ∀ a : Cart[Real, 3], ∀ b : Cart[Real, 3], ∀ bb : Cart[Real, 3], ∀ m : Cart[Real, 3], ∀ x : Cart[Real, 3], ∀ y : Cart[Real, 3], plane(p) && SUBSET({a, b, bb, m, x, y}, p) && !(x == y) && IN(m, hull(affine, {x, y})) && midpoint((b, bb)) == m → !(INTER(hull(convex, {a, b}), hull(affine, {x, y})) == {}) || !(INTER(hull(convex, {a, bb}), hull(affine, {x, y})) == {})"), t124))
+  thm_store.set("TRUONG_OPPOSITE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, 3]) -> Bool, ∀ a : Cart[Real, 3], ∀ b : Cart[Real, 3], ∀ bb : Cart[Real, 3], ∀ m : Cart[Real, 3], ∀ x : Cart[Real, 3], ∀ y : Cart[Real, 3], plane(p) && SUBSET({a, b, bb, m, x, y}, p) && !(x == y) && IN(m, hull(affine, {x, y})) && midpoint((b, bb)) == m → !(INTER(hull(convex, {a, b}), hull(affine, {x, y})) == {}) || !(INTER(hull(convex, {a, bb}), hull(affine, {x, y})) == {})"), t124))
 }
-
-///|
-let truong_opposite_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRUONG_OPPOSITE_LEMMA")
 
 ///|
 /// `TRUONG_OPPOSITE_LEMMA`
 pub fn truong_opposite_lemma() -> @kernel.Thm {
-  truong_opposite_lemma_c.get()
+  thm_store.get("TRUONG_OPPOSITE_LEMMA")
 }
 
 ///|
@@ -311,166 +290,133 @@ fn step_11() -> Unit raise {
   let t126 = @tactics.match_mp_tac(truong_opposite_lemma())
   let t125 = @tactics.repeat_tac(@tactics.strip_tac)
   let t150 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([opposite(), @sets.insert_subset(), @sets.empty_subset()])), t125), t126), t131), t132), @tactics.conj_tac), @list.List([@tactics.all_tac, @vectors.vector_arith_tac])), t138), t139), @tactics.conj_tac), t149)
-  truong_opposite_thm_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 3], ∀ b : Cart[Real, 3], ∀ bb : Cart[Real, 3], ∀ x : Cart[Real, 3], ∀ y : Cart[Real, 3], ∀ p : (Cart[Real, 3]) -> Bool, !(x == y) && plane(p) && SUBSET({a, b, x, y}, p) && opposite(b, bb, hull(affine, {x, y})) → !(INTER(hull(convex, {a, b}), hull(affine, {x, y})) == {}) || !(INTER(hull(convex, {a, bb}), hull(affine, {x, y})) == {})"), t150))
+  thm_store.set("TRUONG_OPPOSITE_THM", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 3], ∀ b : Cart[Real, 3], ∀ bb : Cart[Real, 3], ∀ x : Cart[Real, 3], ∀ y : Cart[Real, 3], ∀ p : (Cart[Real, 3]) -> Bool, !(x == y) && plane(p) && SUBSET({a, b, x, y}, p) && opposite(b, bb, hull(affine, {x, y})) → !(INTER(hull(convex, {a, b}), hull(affine, {x, y})) == {}) || !(INTER(hull(convex, {a, bb}), hull(affine, {x, y})) == {})"), t150))
 }
-
-///|
-let truong_opposite_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRUONG_OPPOSITE_THM")
 
 ///|
 /// `TRUONG_OPPOSITE_THM`
 pub fn truong_opposite_thm() -> @kernel.Thm {
-  truong_opposite_thm_c.get()
+  thm_store.get("TRUONG_OPPOSITE_THM")
 }
 
 ///|
 /// lin_combo
 fn step_12() -> Unit raise {
-  lin_combo_c.set(@pair.new_definition(@term_syntax.parse_term("(lin_combo : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Real) -> Cart[Real, N])((V : (Cart[Real, N]) -> Bool), (f : (Cart[Real, N]) -> Real)) == vsum(V, (v : Cart[Real, N]) => op_pct(f(v), v))")))
+  thm_store.set("lin_combo", @pair.new_definition(@term_syntax.parse_term("(lin_combo : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Real) -> Cart[Real, N])((V : (Cart[Real, N]) -> Bool), (f : (Cart[Real, N]) -> Real)) == vsum(V, (v : Cart[Real, N]) => op_pct(f(v), v))")))
 }
-
-///|
-let lin_combo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_combo")
 
 ///|
 /// `lin_combo`
 pub fn lin_combo() -> @kernel.Thm {
-  lin_combo_c.get()
+  thm_store.get("lin_combo")
 }
 
 ///|
 /// affsign
 fn step_13() -> Unit raise {
-  affsign_c.set(@pair.new_definition(@term_syntax.parse_term("(affsign : ((Real) -> Bool, (Cart[Real, A]) -> Bool, (Cart[Real, A]) -> Bool, Cart[Real, A]) -> Bool)((sgn : (Real) -> Bool), (s : (Cart[Real, A]) -> Bool), (t : (Cart[Real, A]) -> Bool), (v : Cart[Real, A])) == (∃ f : (Cart[Real, A]) -> Real, v == lin_combo(UNION(s, t), f) && (∀ w : Cart[Real, A], t(w) → sgn(f(w))) && sum(UNION(s, t), f) == real_of_num(1))")))
+  thm_store.set("affsign", @pair.new_definition(@term_syntax.parse_term("(affsign : ((Real) -> Bool, (Cart[Real, A]) -> Bool, (Cart[Real, A]) -> Bool, Cart[Real, A]) -> Bool)((sgn : (Real) -> Bool), (s : (Cart[Real, A]) -> Bool), (t : (Cart[Real, A]) -> Bool), (v : Cart[Real, A])) == (∃ f : (Cart[Real, A]) -> Real, v == lin_combo(UNION(s, t), f) && (∀ w : Cart[Real, A], t(w) → sgn(f(w))) && sum(UNION(s, t), f) == real_of_num(1))")))
 }
-
-///|
-let affsign_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("affsign")
 
 ///|
 /// `affsign`
 pub fn affsign() -> @kernel.Thm {
-  affsign_c.get()
+  thm_store.get("affsign")
 }
 
 ///|
 /// sgn_gt
 fn step_14() -> Unit raise {
-  sgn_gt_c.set(@pair.new_definition(@term_syntax.parse_term("(sgn_gt : (Real) -> Bool) == ((t : Real) => real_of_num(0) < t)")))
+  thm_store.set("sgn_gt", @pair.new_definition(@term_syntax.parse_term("(sgn_gt : (Real) -> Bool) == ((t : Real) => real_of_num(0) < t)")))
 }
-
-///|
-let sgn_gt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sgn_gt")
 
 ///|
 /// `sgn_gt`
 pub fn sgn_gt() -> @kernel.Thm {
-  sgn_gt_c.get()
+  thm_store.get("sgn_gt")
 }
 
 ///|
 /// sgn_ge
 fn step_15() -> Unit raise {
-  sgn_ge_c.set(@pair.new_definition(@term_syntax.parse_term("(sgn_ge : (Real) -> Bool) == ((t : Real) => real_of_num(0) <= t)")))
+  thm_store.set("sgn_ge", @pair.new_definition(@term_syntax.parse_term("(sgn_ge : (Real) -> Bool) == ((t : Real) => real_of_num(0) <= t)")))
 }
-
-///|
-let sgn_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sgn_ge")
 
 ///|
 /// `sgn_ge`
 pub fn sgn_ge() -> @kernel.Thm {
-  sgn_ge_c.get()
+  thm_store.get("sgn_ge")
 }
 
 ///|
 /// sgn_lt
 fn step_16() -> Unit raise {
-  sgn_lt_c.set(@pair.new_definition(@term_syntax.parse_term("(sgn_lt : (Real) -> Bool) == ((t : Real) => t < real_of_num(0))")))
+  thm_store.set("sgn_lt", @pair.new_definition(@term_syntax.parse_term("(sgn_lt : (Real) -> Bool) == ((t : Real) => t < real_of_num(0))")))
 }
-
-///|
-let sgn_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sgn_lt")
 
 ///|
 /// `sgn_lt`
 pub fn sgn_lt() -> @kernel.Thm {
-  sgn_lt_c.get()
+  thm_store.get("sgn_lt")
 }
 
 ///|
 /// sgn_le
 fn step_17() -> Unit raise {
-  sgn_le_c.set(@pair.new_definition(@term_syntax.parse_term("(sgn_le : (Real) -> Bool) == ((t : Real) => t <= real_of_num(0))")))
+  thm_store.set("sgn_le", @pair.new_definition(@term_syntax.parse_term("(sgn_le : (Real) -> Bool) == ((t : Real) => t <= real_of_num(0))")))
 }
-
-///|
-let sgn_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sgn_le")
 
 ///|
 /// `sgn_le`
 pub fn sgn_le() -> @kernel.Thm {
-  sgn_le_c.get()
+  thm_store.get("sgn_le")
 }
 
 ///|
 /// aff_gt_def
 fn step_18() -> Unit raise {
-  aff_gt_def_c.set(@pair.new_definition(@term_syntax.parse_term("(aff_gt : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == affsign(sgn_gt)")))
+  thm_store.set("aff_gt_def", @pair.new_definition(@term_syntax.parse_term("(aff_gt : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == affsign(sgn_gt)")))
 }
-
-///|
-let aff_gt_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("aff_gt_def")
 
 ///|
 /// `aff_gt_def`
 pub fn aff_gt_def() -> @kernel.Thm {
-  aff_gt_def_c.get()
+  thm_store.get("aff_gt_def")
 }
 
 ///|
 /// aff_ge_def
 fn step_19() -> Unit raise {
-  aff_ge_def_c.set(@pair.new_definition(@term_syntax.parse_term("(aff_ge : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == affsign(sgn_ge)")))
+  thm_store.set("aff_ge_def", @pair.new_definition(@term_syntax.parse_term("(aff_ge : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == affsign(sgn_ge)")))
 }
-
-///|
-let aff_ge_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("aff_ge_def")
 
 ///|
 /// `aff_ge_def`
 pub fn aff_ge_def() -> @kernel.Thm {
-  aff_ge_def_c.get()
+  thm_store.get("aff_ge_def")
 }
 
 ///|
 /// aff_lt_def
 fn step_20() -> Unit raise {
-  aff_lt_def_c.set(@pair.new_definition(@term_syntax.parse_term("(aff_lt : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == affsign(sgn_lt)")))
+  thm_store.set("aff_lt_def", @pair.new_definition(@term_syntax.parse_term("(aff_lt : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == affsign(sgn_lt)")))
 }
-
-///|
-let aff_lt_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("aff_lt_def")
 
 ///|
 /// `aff_lt_def`
 pub fn aff_lt_def() -> @kernel.Thm {
-  aff_lt_def_c.get()
+  thm_store.get("aff_lt_def")
 }
 
 ///|
 /// aff_le_def
 fn step_21() -> Unit raise {
-  aff_le_def_c.set(@pair.new_definition(@term_syntax.parse_term("(aff_le : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == affsign(sgn_le)")))
+  thm_store.set("aff_le_def", @pair.new_definition(@term_syntax.parse_term("(aff_le : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == affsign(sgn_le)")))
 }
-
-///|
-let aff_le_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("aff_le_def")
 
 ///|
 /// `aff_le_def`
 pub fn aff_le_def() -> @kernel.Thm {
-  aff_le_def_c.get()
+  thm_store.get("aff_le_def")
 }
 
 ///|
@@ -478,16 +424,13 @@ pub fn aff_le_def() -> @kernel.Thm {
 fn step_22() -> Unit raise {
   let t151 = @simp.rewrite_tac(@list.List([@sets.in_()]))
   let t152 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), affsign(), lin_combo(), @sets.in_elim_thm()])), t151)
-  affsign_v1_c.set(@tactics.prove(@term_syntax.parse_term("affsign((sgn : (Real) -> Bool), (s : (Cart[Real, _]) -> Bool), (t : (Cart[Real, _]) -> Bool)) == {(y : Cart[Real, _]) | ∃ f : (Cart[Real, _]) -> Real, y == vsum(UNION(s, t), (v : Cart[Real, _]) => op_pct(f(v), v)) && (∀ w : Cart[Real, _], IN(w, t) → sgn(f(w))) && sum(UNION(s, t), f) == real_of_num(1)}"), t152))
+  thm_store.set("AFFSIGN#v1", @tactics.prove(@term_syntax.parse_term("affsign((sgn : (Real) -> Bool), (s : (Cart[Real, _]) -> Bool), (t : (Cart[Real, _]) -> Bool)) == {(y : Cart[Real, _]) | ∃ f : (Cart[Real, _]) -> Real, y == vsum(UNION(s, t), (v : Cart[Real, _]) => op_pct(f(v), v)) && (∀ w : Cart[Real, _], IN(w, t) → sgn(f(w))) && sum(UNION(s, t), f) == real_of_num(1)}"), t152))
 }
-
-///|
-let affsign_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFSIGN")
 
 ///|
 /// `AFFSIGN`
 pub fn affsign_v1() -> @kernel.Thm {
-  affsign_v1_c.get()
+  thm_store.get("AFFSIGN#v1")
 }
 
 ///|
@@ -496,16 +439,13 @@ fn step_23() -> Unit raise {
   let t154 = @meson.meson_tac(@list.List([]))
   let t153 = @simp.rewrite_tac(@list.List([affsign_v1(), @sets.extension(), @sets.in_elim_thm()]))
   let t155 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("(IN((w : _), UNION((s : (_) -> Bool), (t : (_) -> Bool))) → IN(w, t) → (P : (_) -> Bool)(w)) == (IN(w, t) → P(w))"))])), t153), t154)
-  affsign_alt_c.set(@tactics.prove(@term_syntax.parse_term("affsign((sgn : (Real) -> Bool), (s : (Cart[Real, _]) -> Bool), (t : (Cart[Real, _]) -> Bool)) == {(y : Cart[Real, _]) | ∃ f : (Cart[Real, _]) -> Real, (∀ w : Cart[Real, _], IN(w, UNION(s, t)) → IN(w, t) → sgn(f(w))) && sum(UNION(s, t), f) == real_of_num(1) && vsum(UNION(s, t), (v : Cart[Real, _]) => op_pct(f(v), v)) == y}"), t155))
+  thm_store.set("AFFSIGN_ALT", @tactics.prove(@term_syntax.parse_term("affsign((sgn : (Real) -> Bool), (s : (Cart[Real, _]) -> Bool), (t : (Cart[Real, _]) -> Bool)) == {(y : Cart[Real, _]) | ∃ f : (Cart[Real, _]) -> Real, (∀ w : Cart[Real, _], IN(w, UNION(s, t)) → IN(w, t) → sgn(f(w))) && sum(UNION(s, t), f) == real_of_num(1) && vsum(UNION(s, t), (v : Cart[Real, _]) => op_pct(f(v), v)) == y}"), t155))
 }
-
-///|
-let affsign_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFSIGN_ALT")
 
 ///|
 /// `AFFSIGN_ALT`
 pub fn affsign_alt() -> @kernel.Thm {
-  affsign_alt_c.get()
+  thm_store.get("AFFSIGN_ALT")
 }
 
 ///|
@@ -513,16 +453,13 @@ pub fn affsign_alt() -> @kernel.Thm {
 fn step_24() -> Unit raise {
   let t156 = @sets.set_tac(@list.List([]))
   let t157 = @tactics.then_tac(@simp.rewrite_tac(@list.List([affsign_v1(), @sets.in_elim_thm()])), t156)
-  in_affsign_v1_c.set(@tactics.prove(@term_syntax.parse_term("IN((y : Cart[Real, _]), affsign((sgn : (Real) -> Bool), (s : (Cart[Real, _]) -> Bool), (t : (Cart[Real, _]) -> Bool))) == (∃ u : (Cart[Real, _]) -> Real, (∀ x : Cart[Real, _], IN(x, t) → sgn(u(x))) && sum(UNION(s, t), u) == real_of_num(1) && vsum(UNION(s, t), (x : Cart[Real, _]) => op_pct(u(x), x)) == y)"), t157))
+  thm_store.set("IN_AFFSIGN#v1", @tactics.prove(@term_syntax.parse_term("IN((y : Cart[Real, _]), affsign((sgn : (Real) -> Bool), (s : (Cart[Real, _]) -> Bool), (t : (Cart[Real, _]) -> Bool))) == (∃ u : (Cart[Real, _]) -> Real, (∀ x : Cart[Real, _], IN(x, t) → sgn(u(x))) && sum(UNION(s, t), u) == real_of_num(1) && vsum(UNION(s, t), (x : Cart[Real, _]) => op_pct(u(x), x)) == y)"), t157))
 }
-
-///|
-let in_affsign_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_AFFSIGN")
 
 ///|
 /// `IN_AFFSIGN`
 pub fn in_affsign_v1() -> @kernel.Thm {
-  in_affsign_v1_c.get()
+  thm_store.get("IN_AFFSIGN#v1")
 }
 
 ///|
@@ -670,80 +607,65 @@ fn step_25() -> Unit raise {
   let t231 = @simp.rewrite_tac(@list.List([@sets.forall_in_image()]))
   let t230 = @simp.rewrite_tac(@list.List([@sets.extension(), in_affsign_v1()]))
   let t258 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t230), t231), t232), t233), t236), t237), @tactics.eq_tac), t257)
-  affsign_injective_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ sgn : (Real) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, ∀ v : _, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → affsign(sgn, IMAGE(f, s), IMAGE(f, t)) == IMAGE(f, affsign(sgn, s, t))"), t258))
+  thm_store.set("AFFSIGN_INJECTIVE_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ sgn : (Real) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, ∀ v : _, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → affsign(sgn, IMAGE(f, s), IMAGE(f, t)) == IMAGE(f, affsign(sgn, s, t))"), t258))
 }
-
-///|
-let affsign_injective_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFSIGN_INJECTIVE_LINEAR_IMAGE")
 
 ///|
 /// `AFFSIGN_INJECTIVE_LINEAR_IMAGE`
 pub fn affsign_injective_linear_image() -> @kernel.Thm {
-  affsign_injective_linear_image_c.get()
+  thm_store.get("AFFSIGN_INJECTIVE_LINEAR_IMAGE")
 }
 
 ///|
 /// AFF_GE_INJECTIVE_LINEAR_IMAGE
 fn step_26() -> Unit raise {
   let t259 = @simp.rewrite_tac(@list.List([aff_ge_def(), affsign_injective_linear_image()]))
-  aff_ge_injective_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → aff_ge(IMAGE(f, s), IMAGE(f, t)) == IMAGE(f, aff_ge(s, t))"), t259))
+  thm_store.set("AFF_GE_INJECTIVE_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → aff_ge(IMAGE(f, s), IMAGE(f, t)) == IMAGE(f, aff_ge(s, t))"), t259))
 }
-
-///|
-let aff_ge_injective_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFF_GE_INJECTIVE_LINEAR_IMAGE")
 
 ///|
 /// `AFF_GE_INJECTIVE_LINEAR_IMAGE`
 pub fn aff_ge_injective_linear_image() -> @kernel.Thm {
-  aff_ge_injective_linear_image_c.get()
+  thm_store.get("AFF_GE_INJECTIVE_LINEAR_IMAGE")
 }
 
 ///|
 /// AFF_GT_INJECTIVE_LINEAR_IMAGE
 fn step_27() -> Unit raise {
   let t260 = @simp.rewrite_tac(@list.List([aff_gt_def(), affsign_injective_linear_image()]))
-  aff_gt_injective_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → aff_gt(IMAGE(f, s), IMAGE(f, t)) == IMAGE(f, aff_gt(s, t))"), t260))
+  thm_store.set("AFF_GT_INJECTIVE_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → aff_gt(IMAGE(f, s), IMAGE(f, t)) == IMAGE(f, aff_gt(s, t))"), t260))
 }
-
-///|
-let aff_gt_injective_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFF_GT_INJECTIVE_LINEAR_IMAGE")
 
 ///|
 /// `AFF_GT_INJECTIVE_LINEAR_IMAGE`
 pub fn aff_gt_injective_linear_image() -> @kernel.Thm {
-  aff_gt_injective_linear_image_c.get()
+  thm_store.get("AFF_GT_INJECTIVE_LINEAR_IMAGE")
 }
 
 ///|
 /// AFF_LE_INJECTIVE_LINEAR_IMAGE
 fn step_28() -> Unit raise {
   let t261 = @simp.rewrite_tac(@list.List([aff_le_def(), affsign_injective_linear_image()]))
-  aff_le_injective_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → aff_le(IMAGE(f, s), IMAGE(f, t)) == IMAGE(f, aff_le(s, t))"), t261))
+  thm_store.set("AFF_LE_INJECTIVE_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → aff_le(IMAGE(f, s), IMAGE(f, t)) == IMAGE(f, aff_le(s, t))"), t261))
 }
-
-///|
-let aff_le_injective_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFF_LE_INJECTIVE_LINEAR_IMAGE")
 
 ///|
 /// `AFF_LE_INJECTIVE_LINEAR_IMAGE`
 pub fn aff_le_injective_linear_image() -> @kernel.Thm {
-  aff_le_injective_linear_image_c.get()
+  thm_store.get("AFF_LE_INJECTIVE_LINEAR_IMAGE")
 }
 
 ///|
 /// AFF_LT_INJECTIVE_LINEAR_IMAGE
 fn step_29() -> Unit raise {
   let t262 = @simp.rewrite_tac(@list.List([aff_lt_def(), affsign_injective_linear_image()]))
-  aff_lt_injective_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → aff_lt(IMAGE(f, s), IMAGE(f, t)) == IMAGE(f, aff_lt(s, t))"), t262))
+  thm_store.set("AFF_LT_INJECTIVE_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → aff_lt(IMAGE(f, s), IMAGE(f, t)) == IMAGE(f, aff_lt(s, t))"), t262))
 }
-
-///|
-let aff_lt_injective_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFF_LT_INJECTIVE_LINEAR_IMAGE")
 
 ///|
 /// `AFF_LT_INJECTIVE_LINEAR_IMAGE`
 pub fn aff_lt_injective_linear_image() -> @kernel.Thm {
-  aff_lt_injective_linear_image_c.get()
+  thm_store.get("AFF_LT_INJECTIVE_LINEAR_IMAGE")
 }
 
 ///|
@@ -881,16 +803,13 @@ fn step_31() -> Unit raise {
       })(x332))
     })(x333)(x333)
   }), t334), t336), t337), t338), @tactics.ap_thm_tac), @tactics.ap_term_tac), t339), t343), @tactics.ap_thm_tac), @tactics.ap_term_tac), t348), t349), t350)
-  in_affsign_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ sgn : (Real) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ v : Cart[Real, N], affsign(sgn, s, t, v) → affsign(sgn, IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t), a + v)"), t351))
+  thm_store.set("IN_AFFSIGN_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ sgn : (Real) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ v : Cart[Real, N], affsign(sgn, s, t, v) → affsign(sgn, IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t), a + v)"), t351))
 }
-
-///|
-let in_affsign_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_AFFSIGN_TRANSLATION")
 
 ///|
 /// `IN_AFFSIGN_TRANSLATION`
 pub fn in_affsign_translation() -> @kernel.Thm {
-  in_affsign_translation_c.get()
+  thm_store.get("IN_AFFSIGN_TRANSLATION")
 }
 
 ///|
@@ -931,80 +850,65 @@ fn step_32() -> Unit raise {
   let t379 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_()])), @tactics.gen_tac), t361), t363), @tactics.disch_tac), t364), t365), t366), @vectors.vector_arith_tac), t378])
   let t352 = @tactics.match_mp_tac(@sets.subset_antisym())
   let t380 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t352), @tactics.conj_tac), t379)
-  affsign_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ sgn : (Real) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, affsign(sgn, IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t)) == IMAGE((x : Cart[Real, N]) => a + x, affsign(sgn, s, t))"), t380))
+  thm_store.set("AFFSIGN_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ sgn : (Real) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, affsign(sgn, IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t)) == IMAGE((x : Cart[Real, N]) => a + x, affsign(sgn, s, t))"), t380))
 }
-
-///|
-let affsign_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFSIGN_TRANSLATION")
 
 ///|
 /// `AFFSIGN_TRANSLATION`
 pub fn affsign_translation() -> @kernel.Thm {
-  affsign_translation_c.get()
+  thm_store.get("AFFSIGN_TRANSLATION")
 }
 
 ///|
 /// AFF_GE_TRANSLATION
 fn step_33() -> Unit raise {
   let t381 = @simp.rewrite_tac(@list.List([aff_ge_def(), affsign_translation()]))
-  aff_ge_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, aff_ge(IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t)) == IMAGE((x : Cart[Real, N]) => a + x, aff_ge(s, t))"), t381))
+  thm_store.set("AFF_GE_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, aff_ge(IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t)) == IMAGE((x : Cart[Real, N]) => a + x, aff_ge(s, t))"), t381))
 }
-
-///|
-let aff_ge_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFF_GE_TRANSLATION")
 
 ///|
 /// `AFF_GE_TRANSLATION`
 pub fn aff_ge_translation() -> @kernel.Thm {
-  aff_ge_translation_c.get()
+  thm_store.get("AFF_GE_TRANSLATION")
 }
 
 ///|
 /// AFF_GT_TRANSLATION
 fn step_34() -> Unit raise {
   let t382 = @simp.rewrite_tac(@list.List([aff_gt_def(), affsign_translation()]))
-  aff_gt_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, aff_gt(IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t)) == IMAGE((x : Cart[Real, N]) => a + x, aff_gt(s, t))"), t382))
+  thm_store.set("AFF_GT_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, aff_gt(IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t)) == IMAGE((x : Cart[Real, N]) => a + x, aff_gt(s, t))"), t382))
 }
-
-///|
-let aff_gt_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFF_GT_TRANSLATION")
 
 ///|
 /// `AFF_GT_TRANSLATION`
 pub fn aff_gt_translation() -> @kernel.Thm {
-  aff_gt_translation_c.get()
+  thm_store.get("AFF_GT_TRANSLATION")
 }
 
 ///|
 /// AFF_LE_TRANSLATION
 fn step_35() -> Unit raise {
   let t383 = @simp.rewrite_tac(@list.List([aff_le_def(), affsign_translation()]))
-  aff_le_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, aff_le(IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t)) == IMAGE((x : Cart[Real, N]) => a + x, aff_le(s, t))"), t383))
+  thm_store.set("AFF_LE_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, aff_le(IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t)) == IMAGE((x : Cart[Real, N]) => a + x, aff_le(s, t))"), t383))
 }
-
-///|
-let aff_le_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFF_LE_TRANSLATION")
 
 ///|
 /// `AFF_LE_TRANSLATION`
 pub fn aff_le_translation() -> @kernel.Thm {
-  aff_le_translation_c.get()
+  thm_store.get("AFF_LE_TRANSLATION")
 }
 
 ///|
 /// AFF_LT_TRANSLATION
 fn step_36() -> Unit raise {
   let t384 = @simp.rewrite_tac(@list.List([aff_lt_def(), affsign_translation()]))
-  aff_lt_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, aff_lt(IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t)) == IMAGE((x : Cart[Real, N]) => a + x, aff_lt(s, t))"), t384))
+  thm_store.set("AFF_LT_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, aff_lt(IMAGE((x : Cart[Real, N]) => a + x, s), IMAGE((x : Cart[Real, N]) => a + x, t)) == IMAGE((x : Cart[Real, N]) => a + x, aff_lt(s, t))"), t384))
 }
-
-///|
-let aff_lt_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFF_LT_TRANSLATION")
 
 ///|
 /// `AFF_LT_TRANSLATION`
 pub fn aff_lt_translation() -> @kernel.Thm {
-  aff_lt_translation_c.get()
+  thm_store.get("AFF_LT_TRANSLATION")
 }
 
 ///|
@@ -1031,16 +935,13 @@ fn step_38() -> Unit raise {
   let t386 = @tactics.match_mp_tac(@theorems.mono_exists())
   let t385 = @simp.rewrite_tac(@list.List([@convex.collinear_affine_hull(), @convex.coplanar(), @class.contrapos_thm()]))
   let t399 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t385), t386), t387), t388), t389), t390), @tactics.strip_tac), t391), t392), t393), t394), t395), t396), t397), t398)
-  not_coplanar_not_collinear_c.set(@tactics.prove(@term_syntax.parse_term("∀ v1 : Cart[Real, N], ∀ v2 : Cart[Real, N], ∀ v3 : Cart[Real, N], ∀ w : Cart[Real, N], !coplanar({v1, v2, v3, w}) → !collinear({v1, v2, v3})"), t399))
+  thm_store.set("NOT_COPLANAR_NOT_COLLINEAR", @tactics.prove(@term_syntax.parse_term("∀ v1 : Cart[Real, N], ∀ v2 : Cart[Real, N], ∀ v3 : Cart[Real, N], ∀ w : Cart[Real, N], !coplanar({v1, v2, v3, w}) → !collinear({v1, v2, v3})"), t399))
 }
-
-///|
-let not_coplanar_not_collinear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_COPLANAR_NOT_COLLINEAR")
 
 ///|
 /// `NOT_COPLANAR_NOT_COLLINEAR`
 pub fn not_coplanar_not_collinear() -> @kernel.Thm {
-  not_coplanar_not_collinear_c.get()
+  thm_store.get("NOT_COPLANAR_NOT_COLLINEAR")
 }
 
 ///|
@@ -1048,16 +949,13 @@ pub fn not_coplanar_not_collinear() -> @kernel.Thm {
 fn step_39() -> Unit raise {
   let t400 = @simp.rewrite_tac(@list.List([@sets.in_()]))
   let t401 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), affsign(), lin_combo(), @sets.in_elim_thm()])), t400)
-  affsign_v2_c.set(@tactics.prove(@term_syntax.parse_term("affsign((sgn : (Real) -> Bool), (s : (Cart[Real, _]) -> Bool), (t : (Cart[Real, _]) -> Bool)) == {(y : Cart[Real, _]) | ∃ f : (Cart[Real, _]) -> Real, y == vsum(UNION(s, t), (v : Cart[Real, _]) => op_pct(f(v), v)) && (∀ w : Cart[Real, _], IN(w, t) → sgn(f(w))) && sum(UNION(s, t), f) == real_of_num(1)}"), t401))
+  thm_store.set("AFFSIGN#v2", @tactics.prove(@term_syntax.parse_term("affsign((sgn : (Real) -> Bool), (s : (Cart[Real, _]) -> Bool), (t : (Cart[Real, _]) -> Bool)) == {(y : Cart[Real, _]) | ∃ f : (Cart[Real, _]) -> Real, y == vsum(UNION(s, t), (v : Cart[Real, _]) => op_pct(f(v), v)) && (∀ w : Cart[Real, _], IN(w, t) → sgn(f(w))) && sum(UNION(s, t), f) == real_of_num(1)}"), t401))
 }
-
-///|
-let affsign_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFSIGN")
 
 ///|
 /// `AFFSIGN`
 pub fn affsign_v2() -> @kernel.Thm {
-  affsign_v2_c.get()
+  thm_store.get("AFFSIGN#v2")
 }
 
 ///|
@@ -1065,16 +963,13 @@ pub fn affsign_v2() -> @kernel.Thm {
 fn step_40() -> Unit raise {
   let t402 = @sets.set_tac(@list.List([]))
   let t403 = @tactics.then_tac(@simp.rewrite_tac(@list.List([affsign_v2(), @sets.in_elim_thm()])), t402)
-  in_affsign_c.set(@tactics.prove(@term_syntax.parse_term("IN((y : Cart[Real, _]), affsign((sgn : (Real) -> Bool), (s : (Cart[Real, _]) -> Bool), (t : (Cart[Real, _]) -> Bool))) == (∃ u : (Cart[Real, _]) -> Real, (∀ x : Cart[Real, _], IN(x, UNION(s, t)) → IN(x, t) → sgn(u(x))) && sum(UNION(s, t), u) == real_of_num(1) && vsum(UNION(s, t), (x : Cart[Real, _]) => op_pct(u(x), x)) == y)"), t403))
+  thm_store.set("IN_AFFSIGN", @tactics.prove(@term_syntax.parse_term("IN((y : Cart[Real, _]), affsign((sgn : (Real) -> Bool), (s : (Cart[Real, _]) -> Bool), (t : (Cart[Real, _]) -> Bool))) == (∃ u : (Cart[Real, _]) -> Real, (∀ x : Cart[Real, _], IN(x, UNION(s, t)) → IN(x, t) → sgn(u(x))) && sum(UNION(s, t), u) == real_of_num(1) && vsum(UNION(s, t), (x : Cart[Real, _]) => op_pct(u(x), x)) == y)"), t403))
 }
-
-///|
-let in_affsign_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_AFFSIGN")
 
 ///|
 /// `IN_AFFSIGN`
 pub fn in_affsign() -> @kernel.Thm {
-  in_affsign_c.get()
+  thm_store.get("IN_AFFSIGN")
 }
 
 ///|
@@ -1412,16 +1307,13 @@ fn step_41() -> Unit raise {
   }))
   let t404 = @tactics.repeat_tac(@tactics.gen_tac)
   let t674 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@wlog.geom_horizontal_plane_tac(@term_syntax.parse_term("(p : (Cart[Real, 3]) -> Bool)")), t404), t411), t412), t421), @tactics.strip_tac), t422), t423), t424), t428), t445), t449), t470), t474), t506), t509), t511), t512), t513), t514), t515), t516), t518), t519), t520), t521), t522), t523), @tactics.eq_tac), t524), t673)
-  lemma_v2_c.set(@tactics.prove(@term_syntax.parse_term("∀ v1 : Cart[Real, 3], ∀ v2 : Cart[Real, 3], ∀ v3 : Cart[Real, 3], ∀ w : Cart[Real, 3], ∀ p : (Cart[Real, 3]) -> Bool, plane(p) && SUBSET({v1, v2, v3}, p) && !coplanar({v1, v2, v3, w}) → (∃ n : Cart[Real, 3], ∃ n' : Cart[Real, 3], norm(n - n') == real_of_num(1) && (∀ x : Cart[Real, 3], IN(x, aff_ge({v1, v2, v3}, {w})) == (∃ xx : Cart[Real, 3], ∃ h : Real, IN(xx, hull(affine, {v1, v2, v3})) && real_of_num(0) <= h && x - xx == op_pct(h, n - n'))) && (∀ x : Cart[Real, 3], ∀ y : Cart[Real, 3], SUBSET({x, y}, hull(affine, {v1, v2, v3})) → dot(n - n', x - y) == real_of_num(0)))"), t674))
+  thm_store.set("LEMMA", @tactics.prove(@term_syntax.parse_term("∀ v1 : Cart[Real, 3], ∀ v2 : Cart[Real, 3], ∀ v3 : Cart[Real, 3], ∀ w : Cart[Real, 3], ∀ p : (Cart[Real, 3]) -> Bool, plane(p) && SUBSET({v1, v2, v3}, p) && !coplanar({v1, v2, v3, w}) → (∃ n : Cart[Real, 3], ∃ n' : Cart[Real, 3], norm(n - n') == real_of_num(1) && (∀ x : Cart[Real, 3], IN(x, aff_ge({v1, v2, v3}, {w})) == (∃ xx : Cart[Real, 3], ∃ h : Real, IN(xx, hull(affine, {v1, v2, v3})) && real_of_num(0) <= h && x - xx == op_pct(h, n - n'))) && (∀ x : Cart[Real, 3], ∀ y : Cart[Real, 3], SUBSET({x, y}, hull(affine, {v1, v2, v3})) → dot(n - n', x - y) == real_of_num(0)))"), t674))
 }
-
-///|
-let lemma_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEMMA")
 
 ///|
 /// `LEMMA`
 pub fn lemma_v2() -> @kernel.Thm {
-  lemma_v2_c.get()
+  thm_store.get("LEMMA")
 }
 
 ///|
@@ -1435,16 +1327,13 @@ fn step_42() -> Unit raise {
   let t676 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∃ a : Cart[Real, 3], ∃ b : Cart[Real, 3], (P : (Cart[Real, 3]) -> Bool)(a - b)) → (∃ a : Cart[Real, 3], P(a))")))
   let t675 = @simp.once_rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("((x : Cart[Real, 3]) == (y : Cart[Real, 3]) + op_pct((h : Real), (z : Cart[Real, 3]))) == (x - y == op_pct(h, z))"))]))
   let t682 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t675), t676), t677), t678), t679), t680), t681)
-  theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ v1 : Cart[Real, 3], ∀ v2 : Cart[Real, 3], ∀ v3 : Cart[Real, 3], ∀ w : Cart[Real, 3], !coplanar({v1, v2, v3, w}) → (∃ nor : Cart[Real, 3], norm(nor) == real_of_num(1) && (∀ x : Cart[Real, 3], IN(x, aff_ge({v1, v2, v3}, {w})) == (∃ xx : Cart[Real, 3], ∃ h : Real, IN(xx, hull(affine, {v1, v2, v3})) && real_of_num(0) <= h && x == xx + op_pct(h, nor))) && (∀ x : Cart[Real, 3], ∀ y : Cart[Real, 3], SUBSET({x, y}, hull(affine, {v1, v2, v3})) → dot(nor, x - y) == real_of_num(0)))"), t682))
+  thm_store.set("THEOREM", @tactics.prove(@term_syntax.parse_term("∀ v1 : Cart[Real, 3], ∀ v2 : Cart[Real, 3], ∀ v3 : Cart[Real, 3], ∀ w : Cart[Real, 3], !coplanar({v1, v2, v3, w}) → (∃ nor : Cart[Real, 3], norm(nor) == real_of_num(1) && (∀ x : Cart[Real, 3], IN(x, aff_ge({v1, v2, v3}, {w})) == (∃ xx : Cart[Real, 3], ∃ h : Real, IN(xx, hull(affine, {v1, v2, v3})) && real_of_num(0) <= h && x == xx + op_pct(h, nor))) && (∀ x : Cart[Real, 3], ∀ y : Cart[Real, 3], SUBSET({x, y}, hull(affine, {v1, v2, v3})) → dot(nor, x - y) == real_of_num(0)))"), t682))
 }
-
-///|
-let theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("THEOREM")
 
 ///|
 /// `THEOREM`
 pub fn theorem() -> @kernel.Thm {
-  theorem_c.get()
+  thm_store.get("THEOREM")
 }
 
 ///|

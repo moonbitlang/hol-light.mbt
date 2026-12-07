@@ -1,6 +1,9 @@
 // Translated from upstream iterate.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("iterate")
+
+///|
 /// iterate.ml:10
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -15,7 +18,7 @@ fn step_2() -> Unit {
 ///|
 /// numseg
 fn step_3() -> Unit raise {
-  numseg_c.set(
+  thm_store.set("numseg",
     @pair.new_definition(
       @term_syntax.parse_term("(op_dot_dot : (Num, Num, Num) -> Bool)((m : Num), (n : Num)) == {(x : Num) | m <= x && x <= n}"),
     ),
@@ -23,12 +26,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("numseg")
-
-///|
 /// `numseg`
 pub fn numseg() -> @kernel.Thm {
-  numseg_c.get()
+  thm_store.get("numseg")
 }
 
 ///|
@@ -50,18 +50,15 @@ fn step_4() -> Unit raise {
     ),
     t4,
   )
-  finite_numseg_c.set(
+  thm_store.set("FINITE_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, FINITE(op_dot_dot(m, n))"), t5),
   )
 }
 
 ///|
-let finite_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_NUMSEG")
-
-///|
 /// `FINITE_NUMSEG`
 pub fn finite_numseg() -> @kernel.Thm {
-  finite_numseg_c.get()
+  thm_store.get("FINITE_NUMSEG")
 }
 
 ///|
@@ -78,7 +75,7 @@ fn step_5() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  numseg_combine_r_c.set(
+  thm_store.set("NUMSEG_COMBINE_R",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ p : Num, ∀ n : Num, m <= p + 1 && p <= n → UNION(op_dot_dot(m, p), op_dot_dot(p + 1, n)) == op_dot_dot(m, n)"),
       t6,
@@ -87,14 +84,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let numseg_combine_r_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NUMSEG_COMBINE_R",
-)
-
-///|
 /// `NUMSEG_COMBINE_R`
 pub fn numseg_combine_r() -> @kernel.Thm {
-  numseg_combine_r_c.get()
+  thm_store.get("NUMSEG_COMBINE_R")
 }
 
 ///|
@@ -111,7 +103,7 @@ fn step_6() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  numseg_combine_l_c.set(
+  thm_store.set("NUMSEG_COMBINE_L",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ p : Num, ∀ n : Num, m <= p && p <= n + 1 → UNION(op_dot_dot(m, p - 1), op_dot_dot(p, n)) == op_dot_dot(m, n)"),
       t7,
@@ -120,14 +112,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let numseg_combine_l_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NUMSEG_COMBINE_L",
-)
-
-///|
 /// `NUMSEG_COMBINE_L`
 pub fn numseg_combine_l() -> @kernel.Thm {
-  numseg_combine_l_c.get()
+  thm_store.get("NUMSEG_COMBINE_L")
 }
 
 ///|
@@ -144,7 +131,7 @@ fn step_7() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  numseg_lrec_c.set(
+  thm_store.set("NUMSEG_LREC",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → INSERT(m, op_dot_dot(m + 1, n)) == op_dot_dot(m, n)"),
       t8,
@@ -153,12 +140,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let numseg_lrec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_LREC")
-
-///|
 /// `NUMSEG_LREC`
 pub fn numseg_lrec() -> @kernel.Thm {
-  numseg_lrec_c.get()
+  thm_store.get("NUMSEG_LREC")
 }
 
 ///|
@@ -175,7 +159,7 @@ fn step_8() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  numseg_rrec_c.set(
+  thm_store.set("NUMSEG_RREC",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → INSERT(n, op_dot_dot(m, n - 1)) == op_dot_dot(m, n)"),
       t9,
@@ -184,12 +168,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let numseg_rrec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_RREC")
-
-///|
 /// `NUMSEG_RREC`
 pub fn numseg_rrec() -> @kernel.Thm {
-  numseg_rrec_c.get()
+  thm_store.get("NUMSEG_RREC")
 }
 
 ///|
@@ -198,7 +179,7 @@ fn step_9() -> Unit raise {
   let t10 = @simp.simp_tac(
     @list.List([@equal.gsym(numseg_rrec()), @arith.suc_sub1()]),
   )
-  numseg_rec_c.set(
+  thm_store.set("NUMSEG_REC",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= SUC(n) → op_dot_dot(m, SUC(n)) == INSERT(SUC(n), op_dot_dot(m, n))"),
       t10,
@@ -207,19 +188,16 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let numseg_rec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_REC")
-
-///|
 /// `NUMSEG_REC`
 pub fn numseg_rec() -> @kernel.Thm {
-  numseg_rec_c.get()
+  thm_store.get("NUMSEG_REC")
 }
 
 ///|
 /// IN_NUMSEG
 fn step_10() -> Unit raise {
   let t11 = @simp.rewrite_tac(@list.List([numseg(), @sets.in_elim_thm()]))
-  in_numseg_c.set(
+  thm_store.set("IN_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, IN(p, op_dot_dot(m, n)) == (m <= p && p <= n)"),
       t11,
@@ -228,30 +206,24 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let in_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_NUMSEG")
-
-///|
 /// `IN_NUMSEG`
 pub fn in_numseg() -> @kernel.Thm {
-  in_numseg_c.get()
+  thm_store.get("IN_NUMSEG")
 }
 
 ///|
 /// IN_NUMSEG_0
 fn step_11() -> Unit raise {
   let t12 = @simp.rewrite_tac(@list.List([in_numseg(), @arith.le_0()]))
-  in_numseg_0_c.set(
+  thm_store.set("IN_NUMSEG_0",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, IN(m, op_dot_dot(0, n)) == (m <= n)"), t12),
   )
 }
 
 ///|
-let in_numseg_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_NUMSEG_0")
-
-///|
 /// `IN_NUMSEG_0`
 pub fn in_numseg_0() -> @kernel.Thm {
-  in_numseg_0_c.get()
+  thm_store.get("IN_NUMSEG_0")
 }
 
 ///|
@@ -263,16 +235,13 @@ fn step_12() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  numseg_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, op_dot_dot(n, n) == {n}"), t13))
+  thm_store.set("NUMSEG_SING", @tactics.prove(@term_syntax.parse_term("∀ n : Num, op_dot_dot(n, n) == {n}"), t13))
 }
-
-///|
-let numseg_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_SING")
 
 ///|
 /// `NUMSEG_SING`
 pub fn numseg_sing() -> @kernel.Thm {
-  numseg_sing_c.get()
+  thm_store.get("NUMSEG_SING")
 }
 
 ///|
@@ -287,36 +256,30 @@ fn step_13() -> Unit raise {
     ),
     t14,
   )
-  numseg_empty_c.set(
+  thm_store.set("NUMSEG_EMPTY",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, (op_dot_dot(m, n) == {}) == (n < m)"), t15),
   )
 }
 
 ///|
-let numseg_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_EMPTY")
-
-///|
 /// `NUMSEG_EMPTY`
 pub fn numseg_empty() -> @kernel.Thm {
-  numseg_empty_c.get()
+  thm_store.get("NUMSEG_EMPTY")
 }
 
 ///|
 /// EMPTY_NUMSEG
 fn step_14() -> Unit raise {
   let t16 = @simp.rewrite_tac(@list.List([numseg_empty()]))
-  empty_numseg_c.set(
+  thm_store.set("EMPTY_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, n < m → op_dot_dot(m, n) == {}"), t16),
   )
 }
 
 ///|
-let empty_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EMPTY_NUMSEG")
-
-///|
 /// `EMPTY_NUMSEG`
 pub fn empty_numseg() -> @kernel.Thm {
-  empty_numseg_c.get()
+  thm_store.get("EMPTY_NUMSEG")
 }
 
 ///|
@@ -356,7 +319,7 @@ fn step_15() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac),
     t23,
   )
-  finite_subset_numseg_c.set(
+  thm_store.set("FINITE_SUBSET_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Num) -> Bool, FINITE(s) == (∃ n : Num, SUBSET(s, op_dot_dot(0, n)))"),
       t24,
@@ -365,14 +328,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let finite_subset_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_SUBSET_NUMSEG",
-)
-
-///|
 /// `FINITE_SUBSET_NUMSEG`
 pub fn finite_subset_numseg() -> @kernel.Thm {
-  finite_subset_numseg_c.get()
+  thm_store.get("FINITE_SUBSET_NUMSEG")
 }
 
 ///|
@@ -398,20 +356,15 @@ fn step_16() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
     t26,
   )
-  card_numseg_lemma_c.set(
+  thm_store.set("CARD_NUMSEG_LEMMA",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ d : Num, CARD(op_dot_dot(m, m + d)) == d + 1"), t27),
   )
 }
 
 ///|
-let card_numseg_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARD_NUMSEG_LEMMA",
-)
-
-///|
 /// `CARD_NUMSEG_LEMMA`
 pub fn card_numseg_lemma() -> @kernel.Thm {
-  card_numseg_lemma_c.get()
+  thm_store.get("CARD_NUMSEG_LEMMA")
 }
 
 ///|
@@ -492,18 +445,15 @@ fn step_17() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t32),
     t35,
   )
-  card_numseg_c.set(
+  thm_store.set("CARD_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, CARD(op_dot_dot(m, n)) == n + 1 - m"), t36),
   )
 }
 
 ///|
-let card_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_NUMSEG")
-
-///|
 /// `CARD_NUMSEG`
 pub fn card_numseg() -> @kernel.Thm {
-  card_numseg_c.get()
+  thm_store.get("CARD_NUMSEG")
 }
 
 ///|
@@ -512,7 +462,7 @@ fn step_18() -> Unit raise {
   let t37 = @simp.rewrite_tac(
     @list.List([@sets.has_size(), finite_numseg(), card_numseg()]),
   )
-  has_size_numseg_c.set(
+  thm_store.set("HAS_SIZE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, HAS_SIZE(op_dot_dot(m, n), n + 1 - m)"),
       t37,
@@ -521,14 +471,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let has_size_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_NUMSEG",
-)
-
-///|
 /// `HAS_SIZE_NUMSEG`
 pub fn has_size_numseg() -> @kernel.Thm {
-  has_size_numseg_c.get()
+  thm_store.get("HAS_SIZE_NUMSEG")
 }
 
 ///|
@@ -538,18 +483,15 @@ fn step_19() -> Unit raise {
     @simp.rewrite_tac(@list.List([card_numseg()])),
     @int.arith_tac,
   )
-  card_numseg_1_c.set(
+  thm_store.set("CARD_NUMSEG_1",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, CARD(op_dot_dot(1, n)) == n"), t38),
   )
 }
 
 ///|
-let card_numseg_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_NUMSEG_1")
-
-///|
 /// `CARD_NUMSEG_1`
 pub fn card_numseg_1() -> @kernel.Thm {
-  card_numseg_1_c.get()
+  thm_store.get("CARD_NUMSEG_1")
 }
 
 ///|
@@ -561,20 +503,15 @@ fn step_20() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  has_size_numseg_1_c.set(
+  thm_store.set("HAS_SIZE_NUMSEG_1",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, HAS_SIZE(op_dot_dot(1, n), n)"), t39),
   )
 }
 
 ///|
-let has_size_numseg_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_NUMSEG_1",
-)
-
-///|
 /// `HAS_SIZE_NUMSEG_1`
 pub fn has_size_numseg_1() -> @kernel.Thm {
-  has_size_numseg_1_c.get()
+  thm_store.get("HAS_SIZE_NUMSEG_1")
 }
 
 ///|
@@ -653,7 +590,7 @@ fn step_21() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  numseg_clauses_c.set(
+  thm_store.set("NUMSEG_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, op_dot_dot(m, 0) == (if m == 0 { {0} } else { {} })) && (∀ m : Num, ∀ n : Num, op_dot_dot(m, SUC(n)) == (if m <= SUC(n) { INSERT(SUC(n), op_dot_dot(m, n)) } else { op_dot_dot(m, n) }))"),
       t47,
@@ -662,12 +599,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let numseg_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_CLAUSES")
-
-///|
 /// `NUMSEG_CLAUSES`
 pub fn numseg_clauses() -> @kernel.Thm {
-  numseg_clauses_c.get()
+  thm_store.get("NUMSEG_CLAUSES")
 }
 
 ///|
@@ -705,7 +639,7 @@ fn step_22() -> Unit raise {
     ),
     t53,
   )
-  finite_index_numseg_c.set(
+  thm_store.set("FINITE_INDEX_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) == (∃ f : (Num) -> A, (∀ i : Num, ∀ j : Num, IN(i, op_dot_dot(1, CARD(s))) && IN(j, op_dot_dot(1, CARD(s))) && f(i) == f(j) → i == j) && s == IMAGE(f, op_dot_dot(1, CARD(s))))"),
       t54,
@@ -714,14 +648,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let finite_index_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_INDEX_NUMSEG",
-)
-
-///|
 /// `FINITE_INDEX_NUMSEG`
 pub fn finite_index_numseg() -> @kernel.Thm {
-  finite_index_numseg_c.get()
+  thm_store.get("FINITE_INDEX_NUMSEG")
 }
 
 ///|
@@ -730,7 +659,7 @@ fn step_23() -> Unit raise {
   let t55 = @meson.meson_tac(
     @list.List([finite_index_numseg(), finite_numseg(), @sets.finite_image()]),
   )
-  finite_index_numbers_c.set(
+  thm_store.set("FINITE_INDEX_NUMBERS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) == (∃ k : (Num) -> Bool, ∃ f : (Num) -> A, (∀ i : Num, ∀ j : Num, IN(i, k) && IN(j, k) && f(i) == f(j) → i == j) && FINITE(k) && s == IMAGE(f, k))"),
       t55,
@@ -739,14 +668,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let finite_index_numbers_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_INDEX_NUMBERS",
-)
-
-///|
 /// `FINITE_INDEX_NUMBERS`
 pub fn finite_index_numbers() -> @kernel.Thm {
-  finite_index_numbers_c.get()
+  thm_store.get("FINITE_INDEX_NUMBERS")
 }
 
 ///|
@@ -758,7 +682,7 @@ fn step_24() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  inter_numseg_c.set(
+  thm_store.set("INTER_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, ∀ q : Num, INTER(op_dot_dot(m, n), op_dot_dot(p, q)) == op_dot_dot(MAX(m, p), MIN(n, q))"),
       t56,
@@ -767,12 +691,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let inter_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTER_NUMSEG")
-
-///|
 /// `INTER_NUMSEG`
 pub fn inter_numseg() -> @kernel.Thm {
-  inter_numseg_c.get()
+  thm_store.get("INTER_NUMSEG")
 }
 
 ///|
@@ -784,7 +705,7 @@ fn step_25() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  disjoint_numseg_c.set(
+  thm_store.set("DISJOINT_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, ∀ q : Num, DISJOINT(op_dot_dot(m, n), op_dot_dot(p, q)) == (n < p || q < m || n < m || q < p)"),
       t57,
@@ -793,14 +714,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let disjoint_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DISJOINT_NUMSEG",
-)
-
-///|
 /// `DISJOINT_NUMSEG`
 pub fn disjoint_numseg() -> @kernel.Thm {
-  disjoint_numseg_c.get()
+  thm_store.get("DISJOINT_NUMSEG")
 }
 
 ///|
@@ -812,7 +728,7 @@ fn step_26() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  numseg_add_split_c.set(
+  thm_store.set("NUMSEG_ADD_SPLIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, m <= n + 1 → op_dot_dot(m, n + p) == UNION(op_dot_dot(m, n), op_dot_dot(n + 1, n + p))"),
       t58,
@@ -821,14 +737,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let numseg_add_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NUMSEG_ADD_SPLIT",
-)
-
-///|
 /// `NUMSEG_ADD_SPLIT`
 pub fn numseg_add_split() -> @kernel.Thm {
-  numseg_add_split_c.get()
+  thm_store.get("NUMSEG_ADD_SPLIT")
 }
 
 ///|
@@ -881,7 +792,7 @@ fn step_27() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  numseg_offset_image_c.set(
+  thm_store.set("NUMSEG_OFFSET_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, op_dot_dot(m + p, n + p) == IMAGE((i : Num) => i + p, op_dot_dot(m, n))"),
       t64,
@@ -890,14 +801,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let numseg_offset_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NUMSEG_OFFSET_IMAGE",
-)
-
-///|
 /// `NUMSEG_OFFSET_IMAGE`
 pub fn numseg_offset_image() -> @kernel.Thm {
-  numseg_offset_image_c.get()
+  thm_store.get("NUMSEG_OFFSET_IMAGE")
 }
 
 ///|
@@ -917,7 +823,7 @@ fn step_28() -> Unit raise {
     ),
     t66,
   )
-  subset_numseg_c.set(
+  thm_store.set("SUBSET_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, ∀ q : Num, SUBSET(op_dot_dot(m, n), op_dot_dot(p, q)) == (n < m || p <= m && n <= q)"),
       t67,
@@ -926,12 +832,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let subset_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_NUMSEG")
-
-///|
 /// `SUBSET_NUMSEG`
 pub fn subset_numseg() -> @kernel.Thm {
-  subset_numseg_c.get()
+  thm_store.get("SUBSET_NUMSEG")
 }
 
 ///|
@@ -943,18 +846,15 @@ fn step_29() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  numseg_le_c.set(
+  thm_store.set("NUMSEG_LE",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, {(x : Num) | x <= n} == op_dot_dot(0, n)"), t68),
   )
 }
 
 ///|
-let numseg_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_LE")
-
-///|
 /// `NUMSEG_LE`
 pub fn numseg_le() -> @kernel.Thm {
-  numseg_le_c.get()
+  thm_store.get("NUMSEG_LE")
 }
 
 ///|
@@ -975,7 +875,7 @@ fn step_30() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  numseg_lt_c.set(
+  thm_store.set("NUMSEG_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, {(x : Num) | x < n} == (if n == 0 { {} } else { op_dot_dot(0, n - 1) })"),
       t70,
@@ -984,12 +884,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let numseg_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_LT")
-
-///|
 /// `NUMSEG_LT`
 pub fn numseg_lt() -> @kernel.Thm {
-  numseg_lt_c.get()
+  thm_store.get("NUMSEG_LT")
 }
 
 ///|
@@ -1859,7 +1756,7 @@ fn step_32() -> Unit raise {
     ),
     t169,
   )
-  topological_sort_c.set(
+  thm_store.set("TOPOLOGICAL_SORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, (∀ x : A, ∀ y : A, `<<`(x, y) && `<<`(y, x) → x == y) && (∀ x : A, ∀ y : A, ∀ z : A, `<<`(x, y) && `<<`(y, z) → `<<`(x, z)) → (∀ n : Num, ∀ s : (A) -> Bool, HAS_SIZE(s, n) → (∃ f : (Num) -> A, s == IMAGE(f, op_dot_dot(1, n)) && (∀ j : Num, ∀ k : Num, IN(j, op_dot_dot(1, n)) && IN(k, op_dot_dot(1, n)) && j < k → !`<<`(f(k), f(j)))))"),
       t170,
@@ -1868,14 +1765,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let topological_sort_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TOPOLOGICAL_SORT",
-)
-
-///|
 /// `TOPOLOGICAL_SORT`
 pub fn topological_sort() -> @kernel.Thm {
-  topological_sort_c.get()
+  thm_store.get("TOPOLOGICAL_SORT")
 }
 
 ///|
@@ -2041,7 +1933,7 @@ fn step_33() -> Unit raise {
     ),
     t190,
   )
-  finite_int_seg_c.set(
+  thm_store.set("FINITE_INT_SEG",
     @tactics.prove(
       @term_syntax.parse_term("(∀ l : Int, ∀ r : Int, FINITE({(x : Int) | l <= x && x <= r})) && (∀ l : Int, ∀ r : Int, FINITE({(x : Int) | l <= x && x < r})) && (∀ l : Int, ∀ r : Int, FINITE({(x : Int) | l < x && x <= r})) && (∀ l : Int, ∀ r : Int, FINITE({(x : Int) | l < x && x < r}))"),
       t191,
@@ -2050,18 +1942,15 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let finite_int_seg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_INT_SEG")
-
-///|
 /// `FINITE_INT_SEG`
 pub fn finite_int_seg() -> @kernel.Thm {
-  finite_int_seg_c.get()
+  thm_store.get("FINITE_INT_SEG")
 }
 
 ///|
 /// neutral
 fn step_34() -> Unit raise {
-  neutral_c.set(
+  thm_store.set("neutral",
     @pair.new_definition(
       @term_syntax.parse_term("(neutral : ((A, A) -> A) -> A)((op : (A, A) -> A)) == select((x : A) => ∀ y : A, op(x, y) == y && op(y, x) == y)"),
     ),
@@ -2069,18 +1958,15 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let neutral_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("neutral")
-
-///|
 /// `neutral`
 pub fn neutral() -> @kernel.Thm {
-  neutral_c.get()
+  thm_store.get("neutral")
 }
 
 ///|
 /// monoidal
 fn step_35() -> Unit raise {
-  monoidal_c.set(
+  thm_store.set("monoidal",
     @pair.new_definition(
       @term_syntax.parse_term("(monoidal : ((A, A) -> A) -> Bool)((op : (A, A) -> A)) == ((∀ x : A, ∀ y : A, op(x, y) == op(y, x)) && (∀ x : A, ∀ y : A, ∀ z : A, op(x, op(y, z)) == op(op(x, y), z)) && (∀ x : A, op(neutral(op), x) == x))"),
     ),
@@ -2088,12 +1974,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let monoidal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("monoidal")
-
-///|
 /// `monoidal`
 pub fn monoidal() -> @kernel.Thm {
-  monoidal_c.get()
+  thm_store.get("monoidal")
 }
 
 ///|
@@ -2104,7 +1987,7 @@ fn step_36() -> Unit raise {
     @simp.rewrite_tac(@list.List([monoidal()])),
     t192,
   )
-  monoidal_ac_c.set(
+  thm_store.set("MONOIDAL_AC",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (A, A) -> A, monoidal(op) → (∀ a : A, op(neutral(op), a) == a) && (∀ a : A, op(a, neutral(op)) == a) && (∀ a : A, ∀ b : A, op(a, b) == op(b, a)) && (∀ a : A, ∀ b : A, ∀ c : A, op(op(a, b), c) == op(a, op(b, c))) && (∀ a : A, ∀ b : A, ∀ c : A, op(a, op(b, c)) == op(b, op(a, c)))"),
       t193,
@@ -2113,18 +1996,15 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let monoidal_ac_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONOIDAL_AC")
-
-///|
 /// `MONOIDAL_AC`
 pub fn monoidal_ac() -> @kernel.Thm {
-  monoidal_ac_c.get()
+  thm_store.get("MONOIDAL_AC")
 }
 
 ///|
 /// support
 fn step_37() -> Unit raise {
-  support_c.set(
+  thm_store.set("support",
     @pair.new_definition(
       @term_syntax.parse_term("(support : ((B, B) -> B, (A) -> B, (A) -> Bool, A) -> Bool)((op : (B, B) -> B), (f : (A) -> B), (s : (A) -> Bool)) == {(x : A) | IN(x, s) && !(f(x) == neutral(op))}"),
     ),
@@ -2132,18 +2012,15 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("support")
-
-///|
 /// `support`
 pub fn support() -> @kernel.Thm {
-  support_c.get()
+  thm_store.get("support")
 }
 
 ///|
 /// iterate
 fn step_38() -> Unit raise {
-  iterate_c.set(
+  thm_store.set("iterate",
     @pair.new_definition(
       @term_syntax.parse_term("(iterate : ((B, B) -> B, (A) -> Bool, (A) -> B) -> B)((op : (B, B) -> B), (s : (A) -> Bool), (f : (A) -> B)) == (if FINITE(support(op, f, s)) { ITSET((x : A) => (a : B) => op(f(x), a), support(op, f, s), neutral(op)) } else { neutral(op) })"),
     ),
@@ -2151,19 +2028,16 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let iterate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iterate")
-
-///|
 /// `iterate`
 pub fn iterate() -> @kernel.Thm {
-  iterate_c.get()
+  thm_store.get("iterate")
 }
 
 ///|
 /// IN_SUPPORT
 fn step_39() -> Unit raise {
   let t194 = @simp.rewrite_tac(@list.List([support(), @sets.in_elim_thm()]))
-  in_support_c.set(
+  thm_store.set("IN_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, ∀ f : (A) -> B, ∀ x : A, ∀ s : (A) -> Bool, IN(x, support(op, f, s)) == (IN(x, s) && !(f(x) == neutral(op)))"),
       t194,
@@ -2172,12 +2046,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let in_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_SUPPORT")
-
-///|
 /// `IN_SUPPORT`
 pub fn in_support() -> @kernel.Thm {
-  in_support_c.get()
+  thm_store.get("IN_SUPPORT")
 }
 
 ///|
@@ -2190,7 +2061,7 @@ fn step_40() -> Unit raise {
     ),
     t195,
   )
-  support_support_c.set(
+  thm_store.set("SUPPORT_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, ∀ f : (A) -> B, ∀ s : (A) -> Bool, support(op, f, support(op, f, s)) == support(op, f, s)"),
       t196,
@@ -2199,14 +2070,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let support_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUPPORT_SUPPORT",
-)
-
-///|
 /// `SUPPORT_SUPPORT`
 pub fn support_support() -> @kernel.Thm {
-  support_support_c.get()
+  thm_store.get("SUPPORT_SUPPORT")
 }
 
 ///|
@@ -2224,7 +2090,7 @@ fn step_41() -> Unit raise {
     ),
     t197,
   )
-  support_empty_c.set(
+  thm_store.set("SUPPORT_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, ∀ f : (A) -> B, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == neutral(op)) == (support(op, f, s) == {})"),
       t198,
@@ -2233,19 +2099,16 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let support_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT_EMPTY")
-
-///|
 /// `SUPPORT_EMPTY`
 pub fn support_empty() -> @kernel.Thm {
-  support_empty_c.get()
+  thm_store.get("SUPPORT_EMPTY")
 }
 
 ///|
 /// SUPPORT_SUBSET
 fn step_42() -> Unit raise {
   let t199 = @simp.simp_tac(@list.List([@sets.subset(), in_support()]))
-  support_subset_c.set(
+  thm_store.set("SUPPORT_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, ∀ f : (A) -> B, ∀ s : (A) -> Bool, SUBSET(support(op, f, s), s)"),
       t199,
@@ -2254,12 +2117,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let support_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT_SUBSET")
-
-///|
 /// `SUPPORT_SUBSET`
 pub fn support_subset() -> @kernel.Thm {
-  support_subset_c.get()
+  thm_store.get("SUPPORT_SUBSET")
 }
 
 ///|
@@ -2268,7 +2128,7 @@ fn step_43() -> Unit raise {
   let t200 = @meson.meson_tac(
     @list.List([support_subset(), @sets.finite_subset()]),
   )
-  finite_support_c.set(
+  thm_store.set("FINITE_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, ∀ f : (A) -> B, ∀ s : (A) -> Bool, FINITE(s) → FINITE(support(op, f, s))"),
       t200,
@@ -2277,12 +2137,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let finite_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SUPPORT")
-
-///|
 /// `FINITE_SUPPORT`
 pub fn finite_support() -> @kernel.Thm {
-  finite_support_c.get()
+  thm_store.get("FINITE_SUPPORT")
 }
 
 ///|
@@ -2316,7 +2173,7 @@ fn step_44() -> Unit raise {
     ),
     t203,
   )
-  support_clauses_c.set(
+  thm_store.set("SUPPORT_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (A) -> C, support((op : (C, C) -> C), f, {}) == {}) && (∀ f : (A) -> C, ∀ x : A, ∀ s : (A) -> Bool, support(op, f, INSERT(x, s)) == (if f(x) == neutral(op) { support(op, f, s) } else { INSERT(x, support(op, f, s)) })) && (∀ f : (A) -> C, ∀ x : A, ∀ s : (A) -> Bool, support(op, f, DELETE(s, x)) == DELETE(support(op, f, s), x)) && (∀ f : (A) -> C, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, support(op, f, UNION(s, t)) == UNION(support(op, f, s), support(op, f, t))) && (∀ f : (A) -> C, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, support(op, f, INTER(s, t)) == INTER(support(op, f, s), support(op, f, t))) && (∀ f : (A) -> C, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, support(op, f, DIFF(s, t)) == DIFF(support(op, f, s), support(op, f, t))) && (∀ f : (A) -> B, ∀ g : (B) -> C, ∀ s : (A) -> Bool, support(op, g, IMAGE(f, s)) == IMAGE(f, support(op, o(g, f), s)))"),
       t204,
@@ -2325,14 +2182,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let support_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUPPORT_CLAUSES",
-)
-
-///|
 /// `SUPPORT_CLAUSES`
 pub fn support_clauses() -> @kernel.Thm {
-  support_clauses_c.get()
+  thm_store.get("SUPPORT_CLAUSES")
 }
 
 ///|
@@ -2360,7 +2212,7 @@ fn step_45() -> Unit raise {
     ),
     t207,
   )
-  support_delta_c.set(
+  thm_store.set("SUPPORT_DELTA",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, ∀ s : (A) -> Bool, ∀ f : (A) -> B, ∀ a : A, support(op, (x : A) => if x == a { f(x) } else { neutral(op) }, s) == (if IN(a, s) { support(op, f, {a}) } else { {} })"),
       t208,
@@ -2369,12 +2221,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let support_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT_DELTA")
-
-///|
 /// `SUPPORT_DELTA`
 pub fn support_delta() -> @kernel.Thm {
-  support_delta_c.get()
+  thm_store.get("SUPPORT_DELTA")
 }
 
 ///|
@@ -2391,7 +2240,7 @@ fn step_46() -> Unit raise {
     ),
     t210,
   )
-  finite_support_delta_c.set(
+  thm_store.set("FINITE_SUPPORT_DELTA",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, ∀ f : (A) -> B, ∀ a : A, FINITE(support(op, (x : A) => if x == a { f(x) } else { neutral(op) }, (s : (A) -> Bool)))"),
       t211,
@@ -2400,21 +2249,16 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let finite_support_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_SUPPORT_DELTA",
-)
-
-///|
 /// `FINITE_SUPPORT_DELTA`
 pub fn finite_support_delta() -> @kernel.Thm {
-  finite_support_delta_c.get()
+  thm_store.get("FINITE_SUPPORT_DELTA")
 }
 
 ///|
 /// ITERATE_SUPPORT
 fn step_47() -> Unit raise {
   let t212 = @simp.simp_tac(@list.List([iterate(), support_support()]))
-  iterate_support_c.set(
+  thm_store.set("ITERATE_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, ∀ f : (A) -> B, ∀ s : (A) -> Bool, iterate(op, support(op, f, s), f) == iterate(op, s, f)"),
       t212,
@@ -2423,21 +2267,16 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let iterate_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_SUPPORT",
-)
-
-///|
 /// `ITERATE_SUPPORT`
 pub fn iterate_support() -> @kernel.Thm {
-  iterate_support_c.get()
+  thm_store.get("ITERATE_SUPPORT")
 }
 
 ///|
 /// ITERATE_EXPAND_CASES
 fn step_48() -> Unit raise {
   let t213 = @simp.simp_tac(@list.List([iterate(), support_support()]))
-  iterate_expand_cases_c.set(
+  thm_store.set("ITERATE_EXPAND_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, ∀ f : (A) -> B, ∀ s : (A) -> Bool, iterate(op, s, f) == (if FINITE(support(op, f, s)) { iterate(op, support(op, f, s), f) } else { neutral(op) })"),
       t213,
@@ -2446,14 +2285,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let iterate_expand_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_EXPAND_CASES",
-)
-
-///|
 /// `ITERATE_EXPAND_CASES`
 pub fn iterate_expand_cases() -> @kernel.Thm {
-  iterate_expand_cases_c.get()
+  thm_store.get("ITERATE_EXPAND_CASES")
 }
 
 ///|
@@ -2557,7 +2391,7 @@ fn step_49() -> Unit raise {
     ),
     t235,
   )
-  iterate_clauses_gen_c.set(
+  thm_store.set("ITERATE_CLAUSES_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, iterate(op, {}, f) == neutral(op)) && (∀ f : (A) -> B, ∀ x : A, ∀ s : (A) -> Bool, FINITE(support(op, f, s)) → iterate(op, INSERT(x, s), f) == (if IN(x, s) { iterate(op, s, f) } else { op(f(x), iterate(op, s, f)) }))"),
       t236,
@@ -2566,14 +2400,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let iterate_clauses_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_CLAUSES_GEN",
-)
-
-///|
 /// `ITERATE_CLAUSES_GEN`
 pub fn iterate_clauses_gen() -> @kernel.Thm {
-  iterate_clauses_gen_c.get()
+  thm_store.get("ITERATE_CLAUSES_GEN")
 }
 
 ///|
@@ -2582,7 +2411,7 @@ fn step_50() -> Unit raise {
   let t237 = @simp.simp_tac(
     @list.List([iterate_clauses_gen(), finite_support()]),
   )
-  iterate_clauses_c.set(
+  thm_store.set("ITERATE_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (C, C) -> C, monoidal(op) → (∀ f : (A) -> C, iterate(op, {}, f) == neutral(op)) && (∀ f : (B) -> C, ∀ x : B, ∀ s : (B) -> Bool, FINITE(s) → iterate(op, INSERT(x, s), f) == (if IN(x, s) { iterate(op, s, f) } else { op(f(x), iterate(op, s, f)) }))"),
       t237,
@@ -2591,14 +2420,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let iterate_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_CLAUSES",
-)
-
-///|
 /// `ITERATE_CLAUSES`
 pub fn iterate_clauses() -> @kernel.Thm {
-  iterate_clauses_c.get()
+  thm_store.get("ITERATE_CLAUSES")
 }
 
 ///|
@@ -2647,7 +2471,7 @@ fn step_51() -> Unit raise {
     ),
     t243,
   )
-  iterate_union_c.set(
+  thm_store.set("ITERATE_UNION",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && FINITE(t) && DISJOINT(s, t) → iterate(op, UNION(s, t), f) == op(iterate(op, s, f), iterate(op, t, f)))"),
       t244,
@@ -2656,12 +2480,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let iterate_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_UNION")
-
-///|
 /// `ITERATE_UNION`
 pub fn iterate_union() -> @kernel.Thm {
-  iterate_union_c.get()
+  thm_store.get("ITERATE_UNION")
 }
 
 ///|
@@ -2672,7 +2493,7 @@ fn step_52() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@equal.gsym(iterate_support())])),
     t245,
   )
-  iterate_union_gen_c.set(
+  thm_store.set("ITERATE_UNION_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(support(op, f, s)) && FINITE(support(op, f, t)) && DISJOINT(support(op, f, s), support(op, f, t)) → iterate(op, UNION(s, t), f) == op(iterate(op, s, f), iterate(op, t, f)))"),
       t246,
@@ -2681,14 +2502,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let iterate_union_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_UNION_GEN",
-)
-
-///|
 /// `ITERATE_UNION_GEN`
 pub fn iterate_union_gen() -> @kernel.Thm {
-  iterate_union_gen_c.get()
+  thm_store.get("ITERATE_UNION_GEN")
 }
 
 ///|
@@ -2708,7 +2524,7 @@ fn step_53() -> Unit raise {
       @sets.subset_diff(),
     ]),
   )
-  iterate_diff_c.set(
+  thm_store.set("ITERATE_DIFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && SUBSET(t, s) → op(iterate(op, DIFF(s, t), f), iterate(op, t, f)) == iterate(op, s, f))"),
       t248,
@@ -2717,12 +2533,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let iterate_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_DIFF")
-
-///|
 /// `ITERATE_DIFF`
 pub fn iterate_diff() -> @kernel.Thm {
-  iterate_diff_c.get()
+  thm_store.get("ITERATE_DIFF")
 }
 
 ///|
@@ -2733,7 +2546,7 @@ fn step_54() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@equal.gsym(iterate_support())])),
     t249,
   )
-  iterate_diff_gen_c.set(
+  thm_store.set("ITERATE_DIFF_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(support(op, f, s)) && SUBSET(support(op, f, t), support(op, f, s)) → op(iterate(op, DIFF(s, t), f), iterate(op, t, f)) == iterate(op, s, f))"),
       t250,
@@ -2742,14 +2555,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let iterate_diff_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_DIFF_GEN",
-)
-
-///|
 /// `ITERATE_DIFF_GEN`
 pub fn iterate_diff_gen() -> @kernel.Thm {
-  iterate_diff_gen_c.get()
+  thm_store.get("ITERATE_DIFF_GEN")
 }
 
 ///|
@@ -2888,7 +2696,7 @@ fn step_55() -> Unit raise {
     ),
     t282,
   )
-  iterate_incl_excl_c.set(
+  thm_store.set("ITERATE_INCL_EXCL",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ f : (A) -> B, FINITE(s) && FINITE(t) → op(iterate(op, s, f), iterate(op, t, f)) == op(iterate(op, UNION(s, t), f), iterate(op, INTER(s, t), f)))"),
       t283,
@@ -2897,14 +2705,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let iterate_incl_excl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_INCL_EXCL",
-)
-
-///|
 /// `ITERATE_INCL_EXCL`
 pub fn iterate_incl_excl() -> @kernel.Thm {
-  iterate_incl_excl_c.get()
+  thm_store.get("ITERATE_INCL_EXCL")
 }
 
 ///|
@@ -3044,7 +2847,7 @@ fn step_56() -> Unit raise {
     ),
     t298,
   )
-  iterate_closed_c.set(
+  thm_store.set("ITERATE_CLOSED",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ P : (B) -> Bool, P(neutral(op)) && (∀ x : B, ∀ y : B, P(x) && P(y) → P(op(x, y))) → (∀ f : (A) -> B, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) && !(f(x) == neutral(op)) → P(f(x))) → P(iterate(op, s, f))))"),
       t299,
@@ -3053,12 +2856,9 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let iterate_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_CLOSED")
-
-///|
 /// `ITERATE_CLOSED`
 pub fn iterate_closed() -> @kernel.Thm {
-  iterate_closed_c.get()
+  thm_store.get("ITERATE_CLOSED")
 }
 
 ///|
@@ -3091,7 +2891,7 @@ fn step_57() -> Unit raise {
     ),
     t302,
   )
-  iterate_related_c.set(
+  thm_store.set("ITERATE_RELATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ R : (B, B) -> Bool, R(neutral(op), neutral(op)) && (∀ x1 : B, ∀ y1 : B, ∀ x2 : B, ∀ y2 : B, R(x1, x2) && R(y1, y2) → R(op(x1, y1), op(x2, y2))) → (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → R(f(x), g(x))) → R(iterate(op, s, f), iterate(op, s, g))))"),
       t303,
@@ -3100,14 +2900,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let iterate_related_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_RELATED",
-)
-
-///|
 /// `ITERATE_RELATED`
 pub fn iterate_related() -> @kernel.Thm {
-  iterate_related_c.get()
+  thm_store.get("ITERATE_RELATED")
 }
 
 ///|
@@ -3175,7 +2970,7 @@ fn step_58() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t307),
     t309,
   )
-  iterate_eq_neutral_c.set(
+  thm_store.set("ITERATE_EQ_NEUTRAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == neutral(op)) → iterate(op, s, f) == neutral(op))"),
       t310,
@@ -3184,14 +2979,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let iterate_eq_neutral_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_EQ_NEUTRAL",
-)
-
-///|
 /// `ITERATE_EQ_NEUTRAL`
 pub fn iterate_eq_neutral() -> @kernel.Thm {
-  iterate_eq_neutral_c.get()
+  thm_store.get("ITERATE_EQ_NEUTRAL")
 }
 
 ///|
@@ -3204,7 +2994,7 @@ fn step_59() -> Unit raise {
     ),
     t311,
   )
-  iterate_sing_c.set(
+  thm_store.set("ITERATE_SING",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ x : A, iterate(op, {x}, f) == f(x))"),
       t312,
@@ -3213,12 +3003,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let iterate_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_SING")
-
-///|
 /// `ITERATE_SING`
 pub fn iterate_sing() -> @kernel.Thm {
-  iterate_sing_c.get()
+  thm_store.get("ITERATE_SING")
 }
 
 ///|
@@ -3272,7 +3059,7 @@ fn step_60() -> Unit raise {
     ),
     t320,
   )
-  iterate_closed_nonempty_c.set(
+  thm_store.set("ITERATE_CLOSED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ P : (B) -> Bool, (∀ x : B, ∀ y : B, P(x) && P(y) → P(op(x, y))) → (∀ f : (A) -> B, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → P(f(x))) → P(iterate(op, s, f))))"),
       t321,
@@ -3281,14 +3068,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let iterate_closed_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_CLOSED_NONEMPTY",
-)
-
-///|
 /// `ITERATE_CLOSED_NONEMPTY`
 pub fn iterate_closed_nonempty() -> @kernel.Thm {
-  iterate_closed_nonempty_c.get()
+  thm_store.get("ITERATE_CLOSED_NONEMPTY")
 }
 
 ///|
@@ -3345,7 +3127,7 @@ fn step_61() -> Unit raise {
     ),
     t329,
   )
-  iterate_related_nonempty_c.set(
+  thm_store.set("ITERATE_RELATED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ R : (B, B) -> Bool, (∀ x1 : B, ∀ y1 : B, ∀ x2 : B, ∀ y2 : B, R(x1, x2) && R(y1, y2) → R(op(x1, y1), op(x2, y2))) → (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → R(f(x), g(x))) → R(iterate(op, s, f), iterate(op, s, g))))"),
       t330,
@@ -3354,14 +3136,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let iterate_related_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_RELATED_NONEMPTY",
-)
-
-///|
 /// `ITERATE_RELATED_NONEMPTY`
 pub fn iterate_related_nonempty() -> @kernel.Thm {
-  iterate_related_nonempty_c.get()
+  thm_store.get("ITERATE_RELATED_NONEMPTY")
 }
 
 ///|
@@ -3375,7 +3152,7 @@ fn step_62() -> Unit raise {
       @sets.insert_delete(),
     ]),
   )
-  iterate_delete_c.set(
+  thm_store.set("ITERATE_DELETE",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ a : A, FINITE(s) && IN(a, s) → op(f(a), iterate(op, DELETE(s, a), f)) == iterate(op, s, f))"),
       t331,
@@ -3384,12 +3161,9 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let iterate_delete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_DELETE")
-
-///|
 /// `ITERATE_DELETE`
 pub fn iterate_delete() -> @kernel.Thm {
-  iterate_delete_c.get()
+  thm_store.get("ITERATE_DELETE")
 }
 
 ///|
@@ -3428,7 +3202,7 @@ fn step_63() -> Unit raise {
     ),
     t337,
   )
-  iterate_delta_c.set(
+  thm_store.set("ITERATE_DELTA",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ a : A, ∀ s : (A) -> Bool, iterate(op, s, (x : A) => if x == a { f(x) } else { neutral(op) }) == (if IN(a, s) { f(a) } else { neutral(op) }))"),
       t338,
@@ -3437,12 +3211,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-let iterate_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_DELTA")
-
-///|
 /// `ITERATE_DELTA`
 pub fn iterate_delta() -> @kernel.Thm {
-  iterate_delta_c.get()
+  thm_store.get("ITERATE_DELTA")
 }
 
 ///|
@@ -3570,7 +3341,7 @@ fn step_64() -> Unit raise {
     ),
     t357,
   )
-  iterate_image_c.set(
+  thm_store.set("ITERATE_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (C, C) -> C, monoidal(op) → (∀ f : (A) -> B, ∀ g : (B) -> C, ∀ s : (A) -> Bool, (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) → iterate(op, IMAGE(f, s), g) == iterate(op, s, o(g, f)))"),
       t358,
@@ -3579,12 +3350,9 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let iterate_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_IMAGE")
-
-///|
 /// `ITERATE_IMAGE`
 pub fn iterate_image() -> @kernel.Thm {
-  iterate_image_c.get()
+  thm_store.get("ITERATE_IMAGE")
 }
 
 ///|
@@ -3644,7 +3412,7 @@ fn step_65() -> Unit raise {
     ),
     t366,
   )
-  iterate_bijection_c.set(
+  thm_store.set("ITERATE_BIJECTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ p : (A) -> A, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ y : A, IN(y, s) → existsunique((x : A) => IN(x, s) && p(x) == y)) → iterate(op, s, f) == iterate(op, s, o(f, p)))"),
       t367,
@@ -3653,14 +3421,9 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-let iterate_bijection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_BIJECTION",
-)
-
-///|
 /// `ITERATE_BIJECTION`
 pub fn iterate_bijection() -> @kernel.Thm {
-  iterate_bijection_c.get()
+  thm_store.get("ITERATE_BIJECTION")
 }
 
 ///|
@@ -4220,7 +3983,7 @@ fn step_66() -> Unit raise {
     ),
     t416,
   )
-  iterate_iterate_product_c.set(
+  thm_store.set("ITERATE_ITERATE_PRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (C, C) -> C, monoidal(op) → (∀ s : (A) -> Bool, ∀ t : (A, B) -> Bool, ∀ x : (A, B) -> C, FINITE(s) && (∀ i : A, IN(i, s) → FINITE(t(i))) → iterate(op, s, (i : A) => iterate(op, t(i), x(i))) == iterate(op, {((i : A), (j : B)) | IN(i, s) && IN(j, t(i))}, fn { (i, j) => x(i, j) }))"),
       t417,
@@ -4229,14 +3992,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let iterate_iterate_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_ITERATE_PRODUCT",
-)
-
-///|
 /// `ITERATE_ITERATE_PRODUCT`
 pub fn iterate_iterate_product() -> @kernel.Thm {
-  iterate_iterate_product_c.get()
+  thm_store.get("ITERATE_ITERATE_PRODUCT")
 }
 
 ///|
@@ -4394,7 +4152,7 @@ fn step_67() -> Unit raise {
     ),
     t436,
   )
-  iterate_eq_c.set(
+  thm_store.set("ITERATE_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == g(x)) → iterate(op, s, f) == iterate(op, s, g))"),
       t437,
@@ -4403,12 +4161,9 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let iterate_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_EQ")
-
-///|
 /// `ITERATE_EQ`
 pub fn iterate_eq() -> @kernel.Thm {
-  iterate_eq_c.get()
+  thm_store.get("ITERATE_EQ")
 }
 
 ///|
@@ -4466,7 +4221,7 @@ fn step_68() -> Unit raise {
     ),
     t445,
   )
-  iterate_restrict_set_c.set(
+  thm_store.set("ITERATE_RESTRICT_SET",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ P : (A) -> Bool, ∀ s : (A) -> Bool, ∀ f : (A) -> B, iterate(op, {(x : A) | IN(x, s) && P(x)}, f) == iterate(op, s, (x : A) => if P(x) { f(x) } else { neutral(op) }))"),
       t446,
@@ -4475,14 +4230,9 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-let iterate_restrict_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_RESTRICT_SET",
-)
-
-///|
 /// `ITERATE_RESTRICT_SET`
 pub fn iterate_restrict_set() -> @kernel.Thm {
-  iterate_restrict_set_c.get()
+  thm_store.get("ITERATE_RESTRICT_SET")
 }
 
 ///|
@@ -4595,7 +4345,7 @@ fn step_69() -> Unit raise {
     ),
     t460,
   )
-  iterate_eq_general_c.set(
+  thm_store.set("ITERATE_EQ_GENERAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (C, C) -> C, monoidal(op) → (∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> C, ∀ g : (B) -> C, ∀ h : (A) -> B, (∀ y : B, IN(y, t) → existsunique((x : A) => IN(x, s) && h(x) == y)) && (∀ x : A, IN(x, s) → IN(h(x), t) && g(h(x)) == f(x)) → iterate(op, s, f) == iterate(op, t, g))"),
       t461,
@@ -4604,14 +4354,9 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-let iterate_eq_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_EQ_GENERAL",
-)
-
-///|
 /// `ITERATE_EQ_GENERAL`
 pub fn iterate_eq_general() -> @kernel.Thm {
-  iterate_eq_general_c.get()
+  thm_store.get("ITERATE_EQ_GENERAL")
 }
 
 ///|
@@ -4650,7 +4395,7 @@ fn step_70() -> Unit raise {
     ),
     t466,
   )
-  iterate_eq_general_inverses_c.set(
+  thm_store.set("ITERATE_EQ_GENERAL_INVERSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (C, C) -> C, monoidal(op) → (∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> C, ∀ g : (B) -> C, ∀ h : (A) -> B, ∀ k : (B) -> A, (∀ y : B, IN(y, t) → IN(k(y), s) && h(k(y)) == y) && (∀ x : A, IN(x, s) → IN(h(x), t) && k(h(x)) == x && g(h(x)) == f(x)) → iterate(op, s, f) == iterate(op, t, g))"),
       t467,
@@ -4659,14 +4404,9 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-let iterate_eq_general_inverses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_EQ_GENERAL_INVERSES",
-)
-
-///|
 /// `ITERATE_EQ_GENERAL_INVERSES`
 pub fn iterate_eq_general_inverses() -> @kernel.Thm {
-  iterate_eq_general_inverses_c.get()
+  thm_store.get("ITERATE_EQ_GENERAL_INVERSES")
 }
 
 ///|
@@ -4721,7 +4461,7 @@ fn step_71() -> Unit raise {
     ),
     t475,
   )
-  iterate_injection_c.set(
+  thm_store.set("ITERATE_INJECTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ p : (A) -> A, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && p(x) == p(y) → x == y) → iterate(op, s, o(f, p)) == iterate(op, s, f))"),
       t476,
@@ -4730,14 +4470,9 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-let iterate_injection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_INJECTION",
-)
-
-///|
 /// `ITERATE_INJECTION`
 pub fn iterate_injection() -> @kernel.Thm {
-  iterate_injection_c.get()
+  thm_store.get("ITERATE_INJECTION")
 }
 
 ///|
@@ -4796,7 +4531,7 @@ fn step_72() -> Unit raise {
     ),
     t483,
   )
-  iterate_union_nonzero_c.set(
+  thm_store.set("ITERATE_UNION_NONZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && FINITE(t) && (∀ x : A, IN(x, INTER(s, t)) → f(x) == neutral(op)) → iterate(op, UNION(s, t), f) == op(iterate(op, s, f), iterate(op, t, f)))"),
       t484,
@@ -4805,14 +4540,9 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-let iterate_union_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_UNION_NONZERO",
-)
-
-///|
 /// `ITERATE_UNION_NONZERO`
 pub fn iterate_union_nonzero() -> @kernel.Thm {
-  iterate_union_nonzero_c.get()
+  thm_store.get("ITERATE_UNION_NONZERO")
 }
 
 ///|
@@ -4833,7 +4563,7 @@ fn step_73() -> Unit raise {
     ),
     t486,
   )
-  iterate_op_c.set(
+  thm_store.set("ITERATE_OP",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ s : (A) -> Bool, FINITE(s) → iterate(op, s, (x : A) => op(f(x), g(x))) == op(iterate(op, s, f), iterate(op, s, g)))"),
       t487,
@@ -4842,12 +4572,9 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-let iterate_op_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_OP")
-
-///|
 /// `ITERATE_OP`
 pub fn iterate_op() -> @kernel.Thm {
-  iterate_op_c.get()
+  thm_store.get("ITERATE_OP")
 }
 
 ///|
@@ -4873,7 +4600,7 @@ fn step_74() -> Unit raise {
     ),
     t490,
   )
-  iterate_superset_c.set(
+  thm_store.set("ITERATE_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, SUBSET(u, v) && (∀ x : A, IN(x, v) && !IN(x, u) → f(x) == neutral(op)) → iterate(op, v, f) == iterate(op, u, f))"),
       t491,
@@ -4882,14 +4609,9 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-let iterate_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_SUPERSET",
-)
-
-///|
 /// `ITERATE_SUPERSET`
 pub fn iterate_superset() -> @kernel.Thm {
-  iterate_superset_c.get()
+  thm_store.get("ITERATE_SUPERSET")
 }
 
 ///|
@@ -4937,7 +4659,7 @@ fn step_75() -> Unit raise {
     ),
     t497,
   )
-  iterate_univ_c.set(
+  thm_store.set("ITERATE_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ s : (A) -> Bool, SUBSET(support(op, f, UNIV), s) → iterate(op, s, f) == iterate(op, UNIV, f))"),
       t498,
@@ -4946,12 +4668,9 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-let iterate_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_UNIV")
-
-///|
 /// `ITERATE_UNIV`
 pub fn iterate_univ() -> @kernel.Thm {
-  iterate_univ_c.get()
+  thm_store.get("ITERATE_UNIV")
 }
 
 ///|
@@ -4981,7 +4700,7 @@ fn step_76() -> Unit raise {
     ),
     t502,
   )
-  iterate_swap_c.set(
+  thm_store.set("ITERATE_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (C, C) -> C, monoidal(op) → (∀ f : (A, B) -> C, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) → iterate(op, s, (i : A) => iterate(op, t, f(i))) == iterate(op, t, (j : B) => iterate(op, s, (i : A) => f(i, j))))"),
       t503,
@@ -4990,12 +4709,9 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let iterate_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_SWAP")
-
-///|
 /// `ITERATE_SWAP`
 pub fn iterate_swap() -> @kernel.Thm {
-  iterate_swap_c.get()
+  thm_store.get("ITERATE_SWAP")
 }
 
 ///|
@@ -5163,7 +4879,7 @@ fn step_77() -> Unit raise {
     ),
     t522,
   )
-  iterate_image_nonzero_c.set(
+  thm_store.set("ITERATE_IMAGE_NONZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (C, C) -> C, monoidal(op) → (∀ g : (B) -> C, ∀ f : (A) -> B, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && !(x == y) && f(x) == f(y) → g(f(x)) == neutral(op)) → iterate(op, IMAGE(f, s), g) == iterate(op, s, o(g, f)))"),
       t523,
@@ -5172,14 +4888,9 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-let iterate_image_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_IMAGE_NONZERO",
-)
-
-///|
 /// `ITERATE_IMAGE_NONZERO`
 pub fn iterate_image_nonzero() -> @kernel.Thm {
-  iterate_image_nonzero_c.get()
+  thm_store.get("ITERATE_IMAGE_NONZERO")
 }
 
 ///|
@@ -5471,7 +5182,7 @@ fn step_78() -> Unit raise {
     ),
     t551,
   )
-  iterate_image_gen_c.set(
+  thm_store.set("ITERATE_IMAGE_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (C, C) -> C, monoidal(op) → (∀ f : (A) -> B, ∀ g : (A) -> C, ∀ s : (A) -> Bool, FINITE(s) → iterate(op, s, g) == iterate(op, IMAGE(f, s), (y : B) => iterate(op, {(x : A) | IN(x, s) && f(x) == y}, g)))"),
       t552,
@@ -5480,14 +5191,9 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-let iterate_image_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_IMAGE_GEN",
-)
-
-///|
 /// `ITERATE_IMAGE_GEN`
 pub fn iterate_image_gen() -> @kernel.Thm {
-  iterate_image_gen_c.get()
+  thm_store.get("ITERATE_IMAGE_GEN")
 }
 
 ///|
@@ -5584,7 +5290,7 @@ fn step_79() -> Unit raise {
     ),
     t563,
   )
-  iterate_cases_c.set(
+  thm_store.set("ITERATE_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ s : (A) -> Bool, ∀ P : (A) -> Bool, ∀ f : (A) -> B, ∀ g : (A) -> B, FINITE(s) → iterate(op, s, (x : A) => if P(x) { f(x) } else { g(x) }) == op(iterate(op, {(x : A) | IN(x, s) && P(x)}, f), iterate(op, {(x : A) | IN(x, s) && !P(x)}, g)))"),
       t564,
@@ -5593,12 +5299,9 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-let iterate_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_CASES")
-
-///|
 /// `ITERATE_CASES`
 pub fn iterate_cases() -> @kernel.Thm {
-  iterate_cases_c.get()
+  thm_store.get("ITERATE_CASES")
 }
 
 ///|
@@ -5671,7 +5374,7 @@ fn step_80() -> Unit raise {
     ),
     t574,
   )
-  iterate_op_gen_c.set(
+  thm_store.set("ITERATE_OP_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (B, B) -> B, monoidal(op) → (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ s : (A) -> Bool, FINITE(support(op, f, s)) && FINITE(support(op, g, s)) → iterate(op, s, (x : A) => op(f(x), g(x))) == op(iterate(op, s, f), iterate(op, s, g)))"),
       t575,
@@ -5680,12 +5383,9 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-let iterate_op_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_OP_GEN")
-
-///|
 /// `ITERATE_OP_GEN`
 pub fn iterate_op_gen() -> @kernel.Thm {
-  iterate_op_gen_c.get()
+  thm_store.get("ITERATE_OP_GEN")
 }
 
 ///|
@@ -5723,7 +5423,7 @@ fn step_81() -> Unit raise {
     ),
     t579,
   )
-  iterate_clauses_numseg_c.set(
+  thm_store.set("ITERATE_CLAUSES_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (A, A) -> A, monoidal(op) → (∀ m : Num, iterate(op, op_dot_dot(m, 0), (f : (Num) -> A)) == (if m == 0 { f(0) } else { neutral(op) })) && (∀ m : Num, ∀ n : Num, iterate(op, op_dot_dot(m, SUC(n)), f) == (if m <= SUC(n) { op(iterate(op, op_dot_dot(m, n), f), f(SUC(n))) } else { iterate(op, op_dot_dot(m, n), f) }))"),
       t580,
@@ -5732,14 +5432,9 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-let iterate_clauses_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_CLAUSES_NUMSEG",
-)
-
-///|
 /// `ITERATE_CLAUSES_NUMSEG`
 pub fn iterate_clauses_numseg() -> @kernel.Thm {
-  iterate_clauses_numseg_c.get()
+  thm_store.get("ITERATE_CLAUSES_NUMSEG")
 }
 
 ///|
@@ -5762,7 +5457,7 @@ fn step_82() -> Unit raise {
     ),
     t582,
   )
-  iterate_clauses_numseg_lt_c.set(
+  thm_store.set("ITERATE_CLAUSES_NUMSEG_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (A, A) -> A, monoidal(op) → iterate(op, {(i : Num) | i < 0}, (f : (Num) -> A)) == neutral(op) && (∀ k : Num, iterate(op, {(i : Num) | i < SUC(k)}, f) == op(iterate(op, {(i : Num) | i < k}, f), f(k)))"),
       t583,
@@ -5771,14 +5466,9 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-let iterate_clauses_numseg_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_CLAUSES_NUMSEG_LT",
-)
-
-///|
 /// `ITERATE_CLAUSES_NUMSEG_LT`
 pub fn iterate_clauses_numseg_lt() -> @kernel.Thm {
-  iterate_clauses_numseg_lt_c.get()
+  thm_store.get("ITERATE_CLAUSES_NUMSEG_LT")
 }
 
 ///|
@@ -5806,7 +5496,7 @@ fn step_83() -> Unit raise {
     ),
     t585,
   )
-  iterate_clauses_numseg_le_c.set(
+  thm_store.set("ITERATE_CLAUSES_NUMSEG_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (A, A) -> A, monoidal(op) → iterate(op, {(i : Num) | i <= 0}, (f : (Num) -> A)) == f(0) && (∀ k : Num, iterate(op, {(i : Num) | i <= SUC(k)}, f) == op(iterate(op, {(i : Num) | i <= k}, f), f(SUC(k))))"),
       t586,
@@ -5815,14 +5505,9 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-let iterate_clauses_numseg_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_CLAUSES_NUMSEG_LE",
-)
-
-///|
 /// `ITERATE_CLAUSES_NUMSEG_LE`
 pub fn iterate_clauses_numseg_le() -> @kernel.Thm {
-  iterate_clauses_numseg_le_c.get()
+  thm_store.get("ITERATE_CLAUSES_NUMSEG_LE")
 }
 
 ///|
@@ -5917,7 +5602,7 @@ fn step_84() -> Unit raise {
     ),
     t598,
   )
-  iterate_pair_c.set(
+  thm_store.set("ITERATE_PAIR",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (A, A) -> A, monoidal(op) → (∀ f : (Num) -> A, ∀ m : Num, ∀ n : Num, iterate(op, op_dot_dot(2 * m, 2 * n + 1), f) == iterate(op, op_dot_dot(m, n), (i : Num) => op(f(2 * i), f(2 * i + 1))))"),
       t599,
@@ -5926,12 +5611,9 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-let iterate_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATE_PAIR")
-
-///|
 /// `ITERATE_PAIR`
 pub fn iterate_pair() -> @kernel.Thm {
-  iterate_pair_c.get()
+  thm_store.get("ITERATE_PAIR")
 }
 
 ///|
@@ -6167,7 +5849,7 @@ fn step_85() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  iterate_reflect_c.set(
+  thm_store.set("ITERATE_REFLECT",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (A, A) -> A, monoidal(op) → (∀ x : (Num) -> A, ∀ m : Num, ∀ n : Num, iterate(op, op_dot_dot(m, n), x) == (if n < m { neutral(op) } else { iterate(op, op_dot_dot(0, n - m), (i : Num) => x(n - i)) }))"),
       t623,
@@ -6176,14 +5858,9 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let iterate_reflect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_REFLECT",
-)
-
-///|
 /// `ITERATE_REFLECT`
 pub fn iterate_reflect() -> @kernel.Thm {
-  iterate_reflect_c.get()
+  thm_store.get("ITERATE_REFLECT")
 }
 
 ///|
@@ -6440,7 +6117,7 @@ fn step_86() -> Unit raise {
     t658,
   )
   let t660 = @nums.new_specification(@list.List(["iterato"]))
-  iterato_c.set(
+  thm_store.set("iterato",
     t660(
       (fn(
         x624 : (
@@ -6473,12 +6150,9 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-let iterato_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iterato")
-
-///|
 /// `iterato`
 pub fn iterato() -> @kernel.Thm {
-  iterato_c.get()
+  thm_store.get("iterato")
 }
 
 ///|
@@ -6533,7 +6207,7 @@ fn step_87() -> Unit raise {
     ),
     t666,
   )
-  iterato_support_c.set(
+  thm_store.set("ITERATO_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ dom : (A) -> Bool, ∀ neut : A, ∀ op : (A, A) -> A, ∀ `<<=` : (K, K) -> Bool, ∀ k : (K) -> Bool, ∀ f : (K) -> A, iterato(dom, neut, op, `<<=`, {(i : K) | IN(i, k) && IN(f(i), DIFF(dom, {neut}))}, f) == iterato(dom, neut, op, `<<=`, k, f)"),
       t667,
@@ -6542,14 +6216,9 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-let iterato_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATO_SUPPORT",
-)
-
-///|
 /// `ITERATO_SUPPORT`
 pub fn iterato_support() -> @kernel.Thm {
-  iterato_support_c.get()
+  thm_store.get("ITERATO_SUPPORT")
 }
 
 ///|
@@ -6579,7 +6248,7 @@ fn step_88() -> Unit raise {
     ),
     t673,
   )
-  iterato_expand_cases_c.set(
+  thm_store.set("ITERATO_EXPAND_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ dom : (A) -> Bool, ∀ neut : A, ∀ op : (A, A) -> A, ∀ `<<=` : (K, K) -> Bool, ∀ k : (K) -> Bool, ∀ f : (K) -> A, iterato(dom, neut, op, `<<=`, k, f) == (if FINITE({(i : K) | IN(i, k) && IN(f(i), DIFF(dom, {neut}))}) { iterato(dom, neut, op, `<<=`, {(i : K) | IN(i, k) && IN(f(i), DIFF(dom, {neut}))}, f) } else { neut })"),
       t674,
@@ -6588,14 +6257,9 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-let iterato_expand_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATO_EXPAND_CASES",
-)
-
-///|
 /// `ITERATO_EXPAND_CASES`
 pub fn iterato_expand_cases() -> @kernel.Thm {
-  iterato_expand_cases_c.get()
+  thm_store.get("ITERATO_EXPAND_CASES")
 }
 
 ///|
@@ -7081,7 +6745,7 @@ fn step_89() -> Unit raise {
     ),
     t737,
   )
-  iterato_clauses_gen_c.set(
+  thm_store.set("ITERATO_CLAUSES_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ dom : (A) -> Bool, ∀ neut : A, ∀ op : (A, A) -> A, ∀ `<<=` : (K, K) -> Bool, ∀ f : (K) -> A, iterato(dom, neut, op, `<<=`, {}, f) == neut && (∀ i : K, ∀ k : (K) -> Bool, FINITE({(j : K) | IN(j, k) && IN(f(j), DIFF(dom, {neut}))}) && (∀ j : K, IN(j, k) → i == j || `<<=`(i, j) || `<<=`(j, i)) && (∀ j : K, `<<=`(j, i) && IN(j, k) && IN(f(j), DIFF(dom, {neut})) → j == i) → iterato(dom, neut, op, `<<=`, INSERT(i, k), f) == (if IN(f(i), dom) → f(i) == neut || IN(i, k) { iterato(dom, neut, op, `<<=`, k, f) } else { op(f(i), iterato(dom, neut, op, `<<=`, k, f)) }))"),
       t738,
@@ -7090,14 +6754,9 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let iterato_clauses_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATO_CLAUSES_GEN",
-)
-
-///|
 /// `ITERATO_CLAUSES_GEN`
 pub fn iterato_clauses_gen() -> @kernel.Thm {
-  iterato_clauses_gen_c.get()
+  thm_store.get("ITERATO_CLAUSES_GEN")
 }
 
 ///|
@@ -7115,7 +6774,7 @@ fn step_90() -> Unit raise {
     ),
     t741,
   )
-  iterato_clauses_c.set(
+  thm_store.set("ITERATO_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ dom : (A) -> Bool, ∀ neut : A, ∀ op : (A, A) -> A, ∀ `<<=` : (K, K) -> Bool, ∀ f : (K) -> A, iterato(dom, neut, op, `<<=`, {}, f) == neut && (∀ i : K, ∀ k : (K) -> Bool, FINITE({(i : K) | IN(i, k) && IN(f(i), DIFF(dom, {neut}))}) && (∀ j : K, IN(j, k) → `<<=`(i, j) && !`<<=`(j, i)) → iterato(dom, neut, op, `<<=`, INSERT(i, k), f) == (if IN(f(i), dom) → f(i) == neut || IN(i, k) { iterato(dom, neut, op, `<<=`, k, f) } else { op(f(i), iterato(dom, neut, op, `<<=`, k, f)) }))"),
       t742,
@@ -7124,14 +6783,9 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-let iterato_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATO_CLAUSES",
-)
-
-///|
 /// `ITERATO_CLAUSES`
 pub fn iterato_clauses() -> @kernel.Thm {
-  iterato_clauses_c.get()
+  thm_store.get("ITERATO_CLAUSES")
 }
 
 ///|
@@ -7372,7 +7026,7 @@ fn step_91() -> Unit raise {
     ),
     t786,
   )
-  iterato_clauses_exists_c.set(
+  thm_store.set("ITERATO_CLAUSES_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ dom : (A) -> Bool, ∀ neut : A, ∀ op : (A, A) -> A, ∀ `<<=` : (K, K) -> Bool, ∀ f : (K) -> A, iterato(dom, neut, op, `<<=`, {}, f) == neut && (∀ k : (K) -> Bool, FINITE({(i : K) | IN(i, k) && IN(f(i), DIFF(dom, {neut}))}) && !({(i : K) | IN(i, k) && IN(f(i), DIFF(dom, {neut}))} == {}) → (∃ i : K, IN(i, k) && IN(f(i), DIFF(dom, {neut})) && iterato(dom, neut, op, `<<=`, k, f) == op(f(i), iterato(dom, neut, op, `<<=`, DELETE(k, i), f))))"),
       t787,
@@ -7381,14 +7035,9 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-let iterato_clauses_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATO_CLAUSES_EXISTS",
-)
-
-///|
 /// `ITERATO_CLAUSES_EXISTS`
 pub fn iterato_clauses_exists() -> @kernel.Thm {
-  iterato_clauses_exists_c.get()
+  thm_store.get("ITERATO_CLAUSES_EXISTS")
 }
 
 ///|
@@ -7867,7 +7516,7 @@ fn step_92() -> Unit raise {
     ),
     t844,
   )
-  iterato_eq_c.set(
+  thm_store.set("ITERATO_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ dom : (A) -> Bool, ∀ neut : A, ∀ op : (A, A) -> A, ∀ `<<=` : (K, K) -> Bool, ∀ k : (K) -> Bool, ∀ f : (K) -> A, ∀ g : (K) -> A, (∀ i : K, IN(i, k) → f(i) == g(i)) → iterato(dom, neut, op, `<<=`, k, f) == iterato(dom, neut, op, `<<=`, k, g)"),
       t845,
@@ -7876,12 +7525,9 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-let iterato_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATO_EQ")
-
-///|
 /// `ITERATO_EQ`
 pub fn iterato_eq() -> @kernel.Thm {
-  iterato_eq_c.get()
+  thm_store.get("ITERATO_EQ")
 }
 
 ///|
@@ -8257,7 +7903,7 @@ fn step_93() -> Unit raise {
     ),
     t894,
   )
-  iterato_induct_c.set(
+  thm_store.set("ITERATO_INDUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ dom : (A) -> Bool, ∀ neut : A, ∀ op : (A, A) -> A, ∀ `<<=` : (K, K) -> Bool, ∀ k : (K) -> Bool, ∀ f : (K) -> A, ∀ P : (A) -> Bool, P(neut) && (∀ i : K, ∀ x : A, IN(i, k) && IN(f(i), dom) && !(f(i) == neut) && P(x) → P(op(f(i), x))) → P(iterato(dom, neut, op, `<<=`, k, f))"),
       t895,
@@ -8266,12 +7912,9 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let iterato_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATO_INDUCT")
-
-///|
 /// `ITERATO_INDUCT`
 pub fn iterato_induct() -> @kernel.Thm {
-  iterato_induct_c.get()
+  thm_store.get("ITERATO_INDUCT")
 }
 
 ///|
@@ -8283,7 +7926,7 @@ fn step_94() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t896),
     t897,
   )
-  iterato_closed_c.set(
+  thm_store.set("ITERATO_CLOSED",
     @tactics.prove(
       @term_syntax.parse_term("∀ dom : (A) -> Bool, ∀ neut : A, ∀ op : (A, A) -> A, ∀ `<<=` : (K, K) -> Bool, ∀ k : (K) -> Bool, ∀ f : (K) -> A, ∀ P : (A) -> Bool, P(neut) && (∀ x : A, ∀ y : A, P(x) && P(y) → P(op(x, y))) && (∀ i : K, IN(i, k) && IN(f(i), dom) && !(f(i) == neut) → P(f(i))) → P(iterato(dom, neut, op, `<<=`, k, f))"),
       t898,
@@ -8292,12 +7935,9 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-let iterato_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATO_CLOSED")
-
-///|
 /// `ITERATO_CLOSED`
 pub fn iterato_closed() -> @kernel.Thm {
-  iterato_closed_c.get()
+  thm_store.get("ITERATO_CLOSED")
 }
 
 ///|
@@ -8922,7 +8562,7 @@ fn step_95() -> Unit raise {
     ),
     t971,
   )
-  iterato_iterate_c.set(
+  thm_store.set("ITERATO_ITERATE",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (A, A) -> A, ∀ `<<=` : (K, K) -> Bool, monoidal(op) → iterato(UNIV, neutral(op), op, `<<=`) == iterate(op)"),
       t972,
@@ -8931,14 +8571,9 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-let iterato_iterate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATO_ITERATE",
-)
-
-///|
 /// `ITERATO_ITERATE`
 pub fn iterato_iterate() -> @kernel.Thm {
-  iterato_iterate_c.get()
+  thm_store.get("ITERATO_ITERATE")
 }
 
 ///|
@@ -9180,7 +8815,7 @@ fn step_96() -> Unit raise {
     ),
     t998,
   )
-  iterato_clauses_numseg_left_c.set(
+  thm_store.set("ITERATO_CLAUSES_NUMSEG_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ dom : (A) -> Bool, ∀ neut : A, ∀ op : (A, A) -> A, ∀ f : (Num) -> A, ∀ m : Num, ∀ n : Num, iterato(dom, neut, op, op_lt_eq, op_dot_dot(m, n), f) == (if m <= n { if IN(f(m), dom) → f(m) == neut { iterato(dom, neut, op, op_lt_eq, op_dot_dot(m + 1, n), f) } else { op(f(m), iterato(dom, neut, op, op_lt_eq, op_dot_dot(m + 1, n), f)) } } else { neut })"),
       t999,
@@ -9189,20 +8824,15 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-let iterato_clauses_numseg_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATO_CLAUSES_NUMSEG_LEFT",
-)
-
-///|
 /// `ITERATO_CLAUSES_NUMSEG_LEFT`
 pub fn iterato_clauses_numseg_left() -> @kernel.Thm {
-  iterato_clauses_numseg_left_c.get()
+  thm_store.get("ITERATO_CLAUSES_NUMSEG_LEFT")
 }
 
 ///|
 /// nproduct
 fn step_97() -> Unit raise {
-  nproduct_c.set(
+  thm_store.set("nproduct",
     @pair.new_definition(
       @term_syntax.parse_term("(nproduct : ((A) -> Bool, (A) -> Num) -> Num) == iterate(op_star)"),
     ),
@@ -9210,12 +8840,9 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-let nproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nproduct")
-
-///|
 /// `nproduct`
 pub fn nproduct() -> @kernel.Thm {
-  nproduct_c.get()
+  thm_store.get("nproduct")
 }
 
 ///|
@@ -9229,7 +8856,7 @@ fn step_98() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([neutral()])), t1000),
     t1001,
   )
-  neutral_mul_c.set(
+  thm_store.set("NEUTRAL_MUL",
     @tactics.prove(
       @term_syntax.parse_term("neutral(op_star) == 1"),
       t1002,
@@ -9238,12 +8865,9 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-let neutral_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEUTRAL_MUL")
-
-///|
 /// `NEUTRAL_MUL`
 pub fn neutral_mul() -> @kernel.Thm {
-  neutral_mul_c.get()
+  thm_store.get("NEUTRAL_MUL")
 }
 
 ///|
@@ -9253,18 +8877,15 @@ fn step_99() -> Unit raise {
     @simp.rewrite_tac(@list.List([monoidal(), neutral_mul()])),
     @int.arith_tac,
   )
-  monoidal_mul_c.set(
+  thm_store.set("MONOIDAL_MUL",
     @tactics.prove(@term_syntax.parse_term("monoidal(op_star)"), t1003),
   )
 }
 
 ///|
-let monoidal_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONOIDAL_MUL")
-
-///|
 /// `MONOIDAL_MUL`
 pub fn monoidal_mul() -> @kernel.Thm {
-  monoidal_mul_c.get()
+  thm_store.get("MONOIDAL_MUL")
 }
 
 ///|
@@ -9283,7 +8904,7 @@ fn step_100() -> Unit raise {
     ),
     t1006,
   )
-  nproduct_clauses_c.set(
+  thm_store.set("NPRODUCT_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (A) -> Num, nproduct({}, f) == 1) && (∀ x : B, ∀ f : (B) -> Num, ∀ s : (B) -> Bool, FINITE(s) → nproduct(INSERT(x, s), f) == (if IN(x, s) { nproduct(s, f) } else { f(x) * nproduct(s, f) }))"),
       t1007,
@@ -9292,20 +8913,15 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-let nproduct_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_CLAUSES",
-)
-
-///|
 /// `NPRODUCT_CLAUSES`
 pub fn nproduct_clauses() -> @kernel.Thm {
-  nproduct_clauses_c.get()
+  thm_store.get("NPRODUCT_CLAUSES")
 }
 
 ///|
 /// iproduct
 fn step_101() -> Unit raise {
-  iproduct_c.set(
+  thm_store.set("iproduct",
     @pair.new_definition(
       @term_syntax.parse_term("(iproduct : ((A) -> Bool, (A) -> Int) -> Int) == iterate(op_star)"),
     ),
@@ -9313,12 +8929,9 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-let iproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iproduct")
-
-///|
 /// `iproduct`
 pub fn iproduct() -> @kernel.Thm {
-  iproduct_c.get()
+  thm_store.get("iproduct")
 }
 
 ///|
@@ -9332,7 +8945,7 @@ fn step_102() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([neutral()])), t1008),
     t1009,
   )
-  neutral_int_mul_c.set(
+  thm_store.set("NEUTRAL_INT_MUL",
     @tactics.prove(
       @term_syntax.parse_term("neutral(op_star) == int_of_num(1)"),
       t1010,
@@ -9341,14 +8954,9 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-let neutral_int_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NEUTRAL_INT_MUL",
-)
-
-///|
 /// `NEUTRAL_INT_MUL`
 pub fn neutral_int_mul() -> @kernel.Thm {
-  neutral_int_mul_c.get()
+  thm_store.get("NEUTRAL_INT_MUL")
 }
 
 ///|
@@ -9358,20 +8966,15 @@ fn step_103() -> Unit raise {
     @simp.rewrite_tac(@list.List([monoidal(), neutral_int_mul()])),
     @int.int_arith_tac,
   )
-  monoidal_int_mul_c.set(
+  thm_store.set("MONOIDAL_INT_MUL",
     @tactics.prove(@term_syntax.parse_term("(monoidal : ((Int, Int) -> Int) -> Bool)(op_star)"), t1011),
   )
 }
 
 ///|
-let monoidal_int_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MONOIDAL_INT_MUL",
-)
-
-///|
 /// `MONOIDAL_INT_MUL`
 pub fn monoidal_int_mul() -> @kernel.Thm {
-  monoidal_int_mul_c.get()
+  thm_store.get("MONOIDAL_INT_MUL")
 }
 
 ///|
@@ -9392,7 +8995,7 @@ fn step_104() -> Unit raise {
     ),
     t1014,
   )
-  iproduct_clauses_c.set(
+  thm_store.set("IPRODUCT_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (A) -> Int, iproduct({}, f) == int_of_num(1)) && (∀ x : B, ∀ f : (B) -> Int, ∀ s : (B) -> Bool, FINITE(s) → iproduct(INSERT(x, s), f) == (if IN(x, s) { iproduct(s, f) } else { f(x) * iproduct(s, f) }))"),
       t1015,
@@ -9401,20 +9004,15 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-let iproduct_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_CLAUSES",
-)
-
-///|
 /// `IPRODUCT_CLAUSES`
 pub fn iproduct_clauses() -> @kernel.Thm {
-  iproduct_clauses_c.get()
+  thm_store.get("IPRODUCT_CLAUSES")
 }
 
 ///|
 /// product
 fn step_105() -> Unit raise {
-  product_c.set(
+  thm_store.set("product",
     @pair.new_definition(
       @term_syntax.parse_term("(product : ((A) -> Bool, (A) -> Real) -> Real) == iterate(op_star)"),
     ),
@@ -9422,12 +9020,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-let product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("product")
-
-///|
 /// `product`
 pub fn product() -> @kernel.Thm {
-  product_c.get()
+  thm_store.get("product")
 }
 
 ///|
@@ -9441,7 +9036,7 @@ fn step_106() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([neutral()])), t1016),
     t1017,
   )
-  neutral_real_mul_c.set(
+  thm_store.set("NEUTRAL_REAL_MUL",
     @tactics.prove(
       @term_syntax.parse_term("neutral(op_star) == real_of_num(1)"),
       t1018,
@@ -9450,14 +9045,9 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-let neutral_real_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NEUTRAL_REAL_MUL",
-)
-
-///|
 /// `NEUTRAL_REAL_MUL`
 pub fn neutral_real_mul() -> @kernel.Thm {
-  neutral_real_mul_c.get()
+  thm_store.get("NEUTRAL_REAL_MUL")
 }
 
 ///|
@@ -9467,7 +9057,7 @@ fn step_107() -> Unit raise {
     @simp.rewrite_tac(@list.List([monoidal(), neutral_real_mul()])),
     @calc_rat.real_arith_tac,
   )
-  monoidal_real_mul_c.set(
+  thm_store.set("MONOIDAL_REAL_MUL",
     @tactics.prove(
       @term_syntax.parse_term("(monoidal : ((Real, Real) -> Real) -> Bool)(op_star)"),
       t1019,
@@ -9476,14 +9066,9 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-let monoidal_real_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MONOIDAL_REAL_MUL",
-)
-
-///|
 /// `MONOIDAL_REAL_MUL`
 pub fn monoidal_real_mul() -> @kernel.Thm {
-  monoidal_real_mul_c.get()
+  thm_store.get("MONOIDAL_REAL_MUL")
 }
 
 ///|
@@ -9504,7 +9089,7 @@ fn step_108() -> Unit raise {
     ),
     t1022,
   )
-  product_clauses_c.set(
+  thm_store.set("PRODUCT_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (A) -> Real, product({}, f) == real_of_num(1)) && (∀ x : B, ∀ f : (B) -> Real, ∀ s : (B) -> Bool, FINITE(s) → product(INSERT(x, s), f) == (if IN(x, s) { product(s, f) } else { f(x) * product(s, f) }))"),
       t1023,
@@ -9513,20 +9098,15 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-let product_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_CLAUSES",
-)
-
-///|
 /// `PRODUCT_CLAUSES`
 pub fn product_clauses() -> @kernel.Thm {
-  product_clauses_c.get()
+  thm_store.get("PRODUCT_CLAUSES")
 }
 
 ///|
 /// isum
 fn step_109() -> Unit raise {
-  isum_c.set(
+  thm_store.set("isum",
     @pair.new_definition(
       @term_syntax.parse_term("(isum : ((A) -> Bool, (A) -> Int) -> Int) == iterate(op_plus)"),
     ),
@@ -9534,12 +9114,9 @@ fn step_109() -> Unit raise {
 }
 
 ///|
-let isum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("isum")
-
-///|
 /// `isum`
 pub fn isum() -> @kernel.Thm {
-  isum_c.get()
+  thm_store.get("isum")
 }
 
 ///|
@@ -9553,20 +9130,15 @@ fn step_110() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([neutral()])), t1024),
     t1025,
   )
-  neutral_int_add_c.set(
+  thm_store.set("NEUTRAL_INT_ADD",
     @tactics.prove(@term_syntax.parse_term("neutral(op_plus) == int_of_num(0)"), t1026),
   )
 }
 
 ///|
-let neutral_int_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NEUTRAL_INT_ADD",
-)
-
-///|
 /// `NEUTRAL_INT_ADD`
 pub fn neutral_int_add() -> @kernel.Thm {
-  neutral_int_add_c.get()
+  thm_store.get("NEUTRAL_INT_ADD")
 }
 
 ///|
@@ -9576,20 +9148,15 @@ fn step_111() -> Unit raise {
     @simp.rewrite_tac(@list.List([monoidal(), neutral_int_add()])),
     @int.int_arith_tac,
   )
-  monoidal_int_add_c.set(
+  thm_store.set("MONOIDAL_INT_ADD",
     @tactics.prove(@term_syntax.parse_term("(monoidal : ((Int, Int) -> Int) -> Bool)(op_plus)"), t1027),
   )
 }
 
 ///|
-let monoidal_int_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MONOIDAL_INT_ADD",
-)
-
-///|
 /// `MONOIDAL_INT_ADD`
 pub fn monoidal_int_add() -> @kernel.Thm {
-  monoidal_int_add_c.get()
+  thm_store.get("MONOIDAL_INT_ADD")
 }
 
 ///|
@@ -9608,7 +9175,7 @@ fn step_112() -> Unit raise {
     ),
     t1030,
   )
-  isum_clauses_c.set(
+  thm_store.set("ISUM_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (A) -> Int, isum({}, f) == int_of_num(0)) && (∀ x : B, ∀ f : (B) -> Int, ∀ s : (B) -> Bool, FINITE(s) → isum(INSERT(x, s), f) == (if IN(x, s) { isum(s, f) } else { f(x) + isum(s, f) }))"),
       t1031,
@@ -9617,12 +9184,9 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-let isum_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISUM_CLAUSES")
-
-///|
 /// `ISUM_CLAUSES`
 pub fn isum_clauses() -> @kernel.Thm {
-  isum_clauses_c.get()
+  thm_store.get("ISUM_CLAUSES")
 }
 
 ///|
@@ -9634,7 +9198,7 @@ fn step_113() -> Unit raise {
 ///|
 /// nsum
 fn step_114() -> Unit raise {
-  nsum_c.set(
+  thm_store.set("nsum",
     @pair.new_definition(
       @term_syntax.parse_term("(nsum : ((A) -> Bool, (A) -> Num) -> Num) == iterate(op_plus)"),
     ),
@@ -9642,12 +9206,9 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-let nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nsum")
-
-///|
 /// `nsum`
 pub fn nsum() -> @kernel.Thm {
-  nsum_c.get()
+  thm_store.get("nsum")
 }
 
 ///|
@@ -9659,18 +9220,15 @@ fn step_115() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([neutral()])), t1032),
     t1033,
   )
-  neutral_add_c.set(
+  thm_store.set("NEUTRAL_ADD",
     @tactics.prove(@term_syntax.parse_term("neutral(op_plus) == 0"), t1034),
   )
 }
 
 ///|
-let neutral_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEUTRAL_ADD")
-
-///|
 /// `NEUTRAL_ADD`
 pub fn neutral_add() -> @kernel.Thm {
-  neutral_add_c.get()
+  thm_store.get("NEUTRAL_ADD")
 }
 
 ///|
@@ -9680,18 +9238,15 @@ fn step_116() -> Unit raise {
     @simp.rewrite_tac(@list.List([monoidal(), neutral_add()])),
     @int.arith_tac,
   )
-  monoidal_add_c.set(
+  thm_store.set("MONOIDAL_ADD",
     @tactics.prove(@term_syntax.parse_term("monoidal(op_plus)"), t1035),
   )
 }
 
 ///|
-let monoidal_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONOIDAL_ADD")
-
-///|
 /// `MONOIDAL_ADD`
 pub fn monoidal_add() -> @kernel.Thm {
-  monoidal_add_c.get()
+  thm_store.get("MONOIDAL_ADD")
 }
 
 ///|
@@ -9703,7 +9258,7 @@ fn step_117() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1036),
     t1037,
   )
-  nsum_degenerate_c.set(
+  thm_store.set("NSUM_DEGENERATE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, !FINITE({(x : A) | IN(x, s) && !(f(x) == 0)}) → nsum(s, f) == 0"),
       t1038,
@@ -9712,14 +9267,9 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-let nsum_degenerate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_DEGENERATE",
-)
-
-///|
 /// `NSUM_DEGENERATE`
 pub fn nsum_degenerate() -> @kernel.Thm {
-  nsum_degenerate_c.get()
+  thm_store.get("NSUM_DEGENERATE")
 }
 
 ///|
@@ -9738,7 +9288,7 @@ fn step_118() -> Unit raise {
     ),
     t1041,
   )
-  nsum_clauses_c.set(
+  thm_store.set("NSUM_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (A) -> Num, nsum({}, f) == 0) && (∀ x : B, ∀ f : (B) -> Num, ∀ s : (B) -> Bool, FINITE(s) → nsum(INSERT(x, s), f) == (if IN(x, s) { nsum(s, f) } else { f(x) + nsum(s, f) }))"),
       t1042,
@@ -9747,12 +9297,9 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-let nsum_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_CLAUSES")
-
-///|
 /// `NSUM_CLAUSES`
 pub fn nsum_clauses() -> @kernel.Thm {
-  nsum_clauses_c.get()
+  thm_store.get("NSUM_CLAUSES")
 }
 
 ///|
@@ -9761,7 +9308,7 @@ fn step_119() -> Unit raise {
   let t1043 = @simp.simp_tac(
     @list.List([nsum(), iterate_union(), monoidal_add()]),
   )
-  nsum_union_c.set(
+  thm_store.set("NSUM_UNION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && FINITE(t) && DISJOINT(s, t) → nsum(UNION(s, t), f) == nsum(s, f) + nsum(t, f)"),
       t1043,
@@ -9770,12 +9317,9 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-let nsum_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_UNION")
-
-///|
 /// `NSUM_UNION`
 pub fn nsum_union() -> @kernel.Thm {
-  nsum_union_c.get()
+  thm_store.get("NSUM_UNION")
 }
 
 ///|
@@ -9791,7 +9335,7 @@ fn step_120() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1044),
     t1045,
   )
-  nsum_diff_c.set(
+  thm_store.set("NSUM_DIFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && SUBSET(t, s) → nsum(DIFF(s, t), f) == nsum(s, f) - nsum(t, f)"),
       t1046,
@@ -9800,12 +9344,9 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-let nsum_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_DIFF")
-
-///|
 /// `NSUM_DIFF`
 pub fn nsum_diff() -> @kernel.Thm {
-  nsum_diff_c.get()
+  thm_store.get("NSUM_DIFF")
 }
 
 ///|
@@ -9820,7 +9361,7 @@ fn step_121() -> Unit raise {
     ),
     t1048,
   )
-  nsum_incl_excl_c.set(
+  thm_store.set("NSUM_INCL_EXCL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ f : (A) -> Num, FINITE(s) && FINITE(t) → nsum(s, f) + nsum(t, f) == nsum(UNION(s, t), f) + nsum(INTER(s, t), f)"),
       t1049,
@@ -9829,19 +9370,16 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-let nsum_incl_excl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_INCL_EXCL")
-
-///|
 /// `NSUM_INCL_EXCL`
 pub fn nsum_incl_excl() -> @kernel.Thm {
-  nsum_incl_excl_c.get()
+  thm_store.get("NSUM_INCL_EXCL")
 }
 
 ///|
 /// NSUM_SUPPORT
 fn step_122() -> Unit raise {
   let t1050 = @simp.simp_tac(@list.List([nsum(), iterate(), support_support()]))
-  nsum_support_c.set(
+  thm_store.set("NSUM_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, nsum(support(op_plus, f, s), f) == nsum(s, f)"),
       t1050,
@@ -9850,19 +9388,16 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-let nsum_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_SUPPORT")
-
-///|
 /// `NSUM_SUPPORT`
 pub fn nsum_support() -> @kernel.Thm {
-  nsum_support_c.get()
+  thm_store.get("NSUM_SUPPORT")
 }
 
 ///|
 /// NSUM_ADD
 fn step_123() -> Unit raise {
   let t1051 = @simp.simp_tac(@list.List([nsum(), iterate_op(), monoidal_add()]))
-  nsum_add_c.set(
+  thm_store.set("NSUM_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) → nsum(s, (x : A) => f(x) + g(x)) == nsum(s, f) + nsum(s, g)"),
       t1051,
@@ -9871,12 +9406,9 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-let nsum_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_ADD")
-
-///|
 /// `NSUM_ADD`
 pub fn nsum_add() -> @kernel.Thm {
-  nsum_add_c.get()
+  thm_store.get("NSUM_ADD")
 }
 
 ///|
@@ -9892,7 +9424,7 @@ fn step_124() -> Unit raise {
     ),
     t1054,
   )
-  nsum_add_gen_c.set(
+  thm_store.set("NSUM_ADD_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, FINITE({(x : A) | IN(x, s) && !(f(x) == 0)}) && FINITE({(x : A) | IN(x, s) && !(g(x) == 0)}) → nsum(s, (x : A) => f(x) + g(x)) == nsum(s, f) + nsum(s, g)"),
       t1055,
@@ -9901,12 +9433,9 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-let nsum_add_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_ADD_GEN")
-
-///|
 /// `NSUM_ADD_GEN`
 pub fn nsum_add_gen() -> @kernel.Thm {
-  nsum_add_gen_c.get()
+  thm_store.get("NSUM_ADD_GEN")
 }
 
 ///|
@@ -9917,7 +9446,7 @@ fn step_125() -> Unit raise {
     @simp.rewrite_tac(@list.List([nsum(), @equal.gsym(neutral_add())])),
     t1056,
   )
-  nsum_eq_0_c.set(
+  thm_store.set("NSUM_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == 0) → nsum(s, f) == 0"),
       t1057,
@@ -9926,30 +9455,24 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-let nsum_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_EQ_0")
-
-///|
 /// `NSUM_EQ_0`
 pub fn nsum_eq_0() -> @kernel.Thm {
-  nsum_eq_0_c.get()
+  thm_store.get("NSUM_EQ_0")
 }
 
 ///|
 /// NSUM_0
 fn step_126() -> Unit raise {
   let t1058 = @simp.simp_tac(@list.List([nsum_eq_0()]))
-  nsum_0_c.set(
+  thm_store.set("NSUM_0",
     @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, nsum(s, (n : A) => 0) == 0"), t1058),
   )
 }
 
 ///|
-let nsum_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_0")
-
-///|
 /// `NSUM_0`
 pub fn nsum_0() -> @kernel.Thm {
-  nsum_0_c.get()
+  thm_store.get("NSUM_0")
 }
 
 ///|
@@ -10076,7 +9599,7 @@ fn step_127() -> Unit raise {
     ),
     t1074,
   )
-  nsum_lmul_c.set(
+  thm_store.set("NSUM_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ c : Num, ∀ s : (A) -> Bool, nsum(s, (x : A) => c * f(x)) == c * nsum(s, f)"),
       t1075,
@@ -10085,12 +9608,9 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-let nsum_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_LMUL")
-
-///|
 /// `NSUM_LMUL`
 pub fn nsum_lmul() -> @kernel.Thm {
-  nsum_lmul_c.get()
+  thm_store.get("NSUM_LMUL")
 }
 
 ///|
@@ -10101,7 +9621,7 @@ fn step_128() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@arith.mult_sym()])),
     t1076,
   )
-  nsum_rmul_c.set(
+  thm_store.set("NSUM_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ c : Num, ∀ s : (A) -> Bool, nsum(s, (x : A) => f(x) * c) == nsum(s, f) * c"),
       t1077,
@@ -10110,12 +9630,9 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-let nsum_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_RMUL")
-
-///|
 /// `NSUM_RMUL`
 pub fn nsum_rmul() -> @kernel.Thm {
-  nsum_rmul_c.get()
+  thm_store.get("NSUM_RMUL")
 }
 
 ///|
@@ -10143,7 +9660,7 @@ fn step_129() -> Unit raise {
     ),
     t1079,
   )
-  nsum_le_c.set(
+  thm_store.set("NSUM_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → f(x) <= g(x)) → nsum(s, f) <= nsum(s, g)"),
       t1080,
@@ -10152,12 +9669,9 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-let nsum_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_LE")
-
-///|
 /// `NSUM_LE`
 pub fn nsum_le() -> @kernel.Thm {
-  nsum_le_c.get()
+  thm_store.get("NSUM_LE")
 }
 
 ///|
@@ -10348,7 +9862,7 @@ fn step_130() -> Unit raise {
     ),
     t1096,
   )
-  nsum_lt_c.set(
+  thm_store.set("NSUM_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → f(x) <= g(x)) && (∃ x : A, IN(x, s) && f(x) < g(x)) → nsum(s, f) < nsum(s, g)"),
       t1097,
@@ -10357,12 +9871,9 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-let nsum_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_LT")
-
-///|
 /// `NSUM_LT`
 pub fn nsum_lt() -> @kernel.Thm {
-  nsum_lt_c.get()
+  thm_store.get("NSUM_LT")
 }
 
 ///|
@@ -10371,7 +9882,7 @@ fn step_131() -> Unit raise {
   let t1098 = @meson.meson_tac(
     @list.List([@sets.member_not_empty(), @arith.lt_imp_le(), nsum_lt()]),
   )
-  nsum_lt_all_c.set(
+  thm_store.set("NSUM_LT_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → f(x) < g(x)) → nsum(s, f) < nsum(s, g)"),
       t1098,
@@ -10380,12 +9891,9 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-let nsum_lt_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_LT_ALL")
-
-///|
 /// `NSUM_LT_ALL`
 pub fn nsum_lt_all() -> @kernel.Thm {
-  nsum_lt_all_c.get()
+  thm_store.get("NSUM_LT_ALL")
 }
 
 ///|
@@ -10397,7 +9905,7 @@ fn step_132() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([nsum()])), t1099),
     t1100,
   )
-  nsum_eq_c.set(
+  thm_store.set("NSUM_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == g(x)) → nsum(s, f) == nsum(s, g)"),
       t1101,
@@ -10406,12 +9914,9 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-let nsum_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_EQ")
-
-///|
 /// `NSUM_EQ`
 pub fn nsum_eq() -> @kernel.Thm {
-  nsum_eq_c.get()
+  thm_store.get("NSUM_EQ")
 }
 
 ///|
@@ -10432,7 +9937,7 @@ fn step_133() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  nsum_const_c.set(
+  thm_store.set("NSUM_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Num, ∀ s : (A) -> Bool, FINITE(s) → nsum(s, (n : A) => c) == CARD(s) * c"),
       t1104,
@@ -10441,12 +9946,9 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-let nsum_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_CONST")
-
-///|
 /// `NSUM_CONST`
 pub fn nsum_const() -> @kernel.Thm {
-  nsum_const_c.get()
+  thm_store.get("NSUM_CONST")
 }
 
 ///|
@@ -10478,7 +9980,7 @@ fn step_134() -> Unit raise {
     ),
     t1108,
   )
-  nsum_pos_bound_c.set(
+  thm_store.set("NSUM_POS_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ b : Num, ∀ s : (A) -> Bool, FINITE(s) && nsum(s, f) <= b → (∀ x : A, IN(x, s) → f(x) <= b)"),
       t1109,
@@ -10487,12 +9989,9 @@ fn step_134() -> Unit raise {
 }
 
 ///|
-let nsum_pos_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_POS_BOUND")
-
-///|
 /// `NSUM_POS_BOUND`
 pub fn nsum_pos_bound() -> @kernel.Thm {
-  nsum_pos_bound_c.get()
+  thm_store.get("NSUM_POS_BOUND")
 }
 
 ///|
@@ -10515,7 +10014,7 @@ fn step_135() -> Unit raise {
     ),
     t1111,
   )
-  nsum_eq_0_iff_c.set(
+  thm_store.set("NSUM_EQ_0_IFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) → (nsum(s, (f : (A) -> Num)) == 0) == (∀ x : A, IN(x, s) → f(x) == 0)"),
       t1112,
@@ -10524,12 +10023,9 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-let nsum_eq_0_iff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_EQ_0_IFF")
-
-///|
 /// `NSUM_EQ_0_IFF`
 pub fn nsum_eq_0_iff() -> @kernel.Thm {
-  nsum_eq_0_iff_c.get()
+  thm_store.get("NSUM_EQ_0_IFF")
 }
 
 ///|
@@ -10545,7 +10041,7 @@ fn step_136() -> Unit raise {
     ),
     t1113,
   )
-  nsum_pos_lt_c.set(
+  thm_store.set("NSUM_POS_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) && (∃ x : A, IN(x, s) && 0 < f(x)) → 0 < nsum(s, f)"),
       t1114,
@@ -10554,12 +10050,9 @@ fn step_136() -> Unit raise {
 }
 
 ///|
-let nsum_pos_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_POS_LT")
-
-///|
 /// `NSUM_POS_LT`
 pub fn nsum_pos_lt() -> @kernel.Thm {
-  nsum_pos_lt_c.get()
+  thm_store.get("NSUM_POS_LT")
 }
 
 ///|
@@ -10573,7 +10066,7 @@ fn step_137() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1115),
     t1116,
   )
-  nsum_pos_lt_all_c.set(
+  thm_store.set("NSUM_POS_LT_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Num, FINITE(s) && !(s == {}) && (∀ i : A, IN(i, s) → 0 < f(i)) → 0 < nsum(s, f)"),
       t1117,
@@ -10582,14 +10075,9 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-let nsum_pos_lt_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_POS_LT_ALL",
-)
-
-///|
 /// `NSUM_POS_LT_ALL`
 pub fn nsum_pos_lt_all() -> @kernel.Thm {
-  nsum_pos_lt_all_c.get()
+  thm_store.get("NSUM_POS_LT_ALL")
 }
 
 ///|
@@ -10598,7 +10086,7 @@ fn step_138() -> Unit raise {
   let t1118 = @simp.simp_tac(
     @list.List([nsum(), iterate_delete(), monoidal_add()]),
   )
-  nsum_delete_c.set(
+  thm_store.set("NSUM_DELETE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, ∀ a : A, FINITE(s) && IN(a, s) → f(a) + nsum(DELETE(s, a), f) == nsum(s, f)"),
       t1118,
@@ -10607,12 +10095,9 @@ fn step_138() -> Unit raise {
 }
 
 ///|
-let nsum_delete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_DELETE")
-
-///|
 /// `NSUM_DELETE`
 pub fn nsum_delete() -> @kernel.Thm {
-  nsum_delete_c.get()
+  thm_store.get("NSUM_DELETE")
 }
 
 ///|
@@ -10626,18 +10111,15 @@ fn step_139() -> Unit raise {
       @arith.add_clauses(),
     ]),
   )
-  nsum_sing_c.set(
+  thm_store.set("NSUM_SING",
     @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Num, ∀ x : A, nsum({x}, f) == f(x)"), t1119),
   )
 }
 
 ///|
-let nsum_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_SING")
-
-///|
 /// `NSUM_SING`
 pub fn nsum_sing() -> @kernel.Thm {
-  nsum_sing_c.get()
+  thm_store.get("NSUM_SING")
 }
 
 ///|
@@ -10648,7 +10130,7 @@ fn step_140() -> Unit raise {
     @simp.rewrite_tac(@list.List([nsum(), @equal.gsym(neutral_add())])),
     t1120,
   )
-  nsum_delta_c.set(
+  thm_store.set("NSUM_DELTA",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : A, nsum(s, (x : A) => if x == a { (b : Num) } else { 0 }) == (if IN(a, s) { b } else { 0 })"),
       t1121,
@@ -10657,12 +10139,9 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-let nsum_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_DELTA")
-
-///|
 /// `NSUM_DELTA`
 pub fn nsum_delta() -> @kernel.Thm {
-  nsum_delta_c.get()
+  thm_store.get("NSUM_DELTA")
 }
 
 ///|
@@ -10684,7 +10163,7 @@ fn step_141() -> Unit raise {
     ),
     t1123,
   )
-  nsum_swap_c.set(
+  thm_store.set("NSUM_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A, B) -> Num, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) → nsum(s, (i : A) => nsum(t, f(i))) == nsum(t, (j : B) => nsum(s, (i : A) => f(i, j)))"),
       t1124,
@@ -10693,12 +10172,9 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-let nsum_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_SWAP")
-
-///|
 /// `NSUM_SWAP`
 pub fn nsum_swap() -> @kernel.Thm {
-  nsum_swap_c.get()
+  thm_store.get("NSUM_SWAP")
 }
 
 ///|
@@ -10713,7 +10189,7 @@ fn step_142() -> Unit raise {
     ),
     t1126,
   )
-  nsum_image_c.set(
+  thm_store.set("NSUM_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> Num, ∀ s : (A) -> Bool, (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) → nsum(IMAGE(f, s), g) == nsum(s, o(g, f))"),
       t1127,
@@ -10722,12 +10198,9 @@ fn step_142() -> Unit raise {
 }
 
 ///|
-let nsum_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_IMAGE")
-
-///|
 /// `NSUM_IMAGE`
 pub fn nsum_image() -> @kernel.Thm {
-  nsum_image_c.get()
+  thm_store.get("NSUM_IMAGE")
 }
 
 ///|
@@ -10741,7 +10214,7 @@ fn step_143() -> Unit raise {
       monoidal_add(),
     ]),
   )
-  nsum_superset_c.set(
+  thm_store.set("NSUM_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, SUBSET(u, v) && (∀ x : A, IN(x, v) && !IN(x, u) → f(x) == 0) → nsum(v, f) == nsum(u, f)"),
       t1128,
@@ -10750,12 +10223,9 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-let nsum_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_SUPERSET")
-
-///|
 /// `NSUM_SUPERSET`
 pub fn nsum_superset() -> @kernel.Thm {
-  nsum_superset_c.get()
+  thm_store.get("NSUM_SUPERSET")
 }
 
 ///|
@@ -10767,7 +10237,7 @@ fn step_144() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([nsum()])), t1129),
     t1130,
   )
-  nsum_univ_c.set(
+  thm_store.set("NSUM_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, SUBSET(support(op_plus, f, UNIV), s) → nsum(s, f) == nsum(UNIV, f)"),
       t1131,
@@ -10776,12 +10246,9 @@ fn step_144() -> Unit raise {
 }
 
 ///|
-let nsum_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_UNIV")
-
-///|
 /// `NSUM_UNIV`
 pub fn nsum_univ() -> @kernel.Thm {
-  nsum_univ_c.get()
+  thm_store.get("NSUM_UNIV")
 }
 
 ///|
@@ -10804,7 +10271,7 @@ fn step_145() -> Unit raise {
     ),
     t1135,
   )
-  nsum_union_rzero_c.set(
+  thm_store.set("NSUM_UNION_RZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, FINITE(u) && (∀ x : A, IN(x, v) && !IN(x, u) → f(x) == 0) → nsum(UNION(u, v), f) == nsum(u, f)"),
       t1136,
@@ -10813,14 +10280,9 @@ fn step_145() -> Unit raise {
 }
 
 ///|
-let nsum_union_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_UNION_RZERO",
-)
-
-///|
 /// `NSUM_UNION_RZERO`
 pub fn nsum_union_rzero() -> @kernel.Thm {
-  nsum_union_rzero_c.get()
+  thm_store.get("NSUM_UNION_RZERO")
 }
 
 ///|
@@ -10829,7 +10291,7 @@ fn step_146() -> Unit raise {
   let t1137 = @meson.meson_tac(
     @list.List([nsum_union_rzero(), @sets.union_comm()]),
   )
-  nsum_union_lzero_c.set(
+  thm_store.set("NSUM_UNION_LZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, FINITE(v) && (∀ x : A, IN(x, u) && !IN(x, v) → f(x) == 0) → nsum(UNION(u, v), f) == nsum(v, f)"),
       t1137,
@@ -10838,14 +10300,9 @@ fn step_146() -> Unit raise {
 }
 
 ///|
-let nsum_union_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_UNION_LZERO",
-)
-
-///|
 /// `NSUM_UNION_LZERO`
 pub fn nsum_union_lzero() -> @kernel.Thm {
-  nsum_union_lzero_c.get()
+  thm_store.get("NSUM_UNION_LZERO")
 }
 
 ///|
@@ -10857,7 +10314,7 @@ fn step_147() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1138),
     t1139,
   )
-  nsum_restrict_c.set(
+  thm_store.set("NSUM_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) → nsum(s, (x : A) => if IN(x, s) { f(x) } else { 0 }) == nsum(s, f)"),
       t1140,
@@ -10866,19 +10323,16 @@ fn step_147() -> Unit raise {
 }
 
 ///|
-let nsum_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_RESTRICT")
-
-///|
 /// `NSUM_RESTRICT`
 pub fn nsum_restrict() -> @kernel.Thm {
-  nsum_restrict_c.get()
+  thm_store.get("NSUM_RESTRICT")
 }
 
 ///|
 /// NSUM_BOUND
 fn step_148() -> Unit raise {
   let t1141 = @simp.simp_tac(@list.List([@equal.gsym(nsum_const()), nsum_le()]))
-  nsum_bound_c.set(
+  thm_store.set("NSUM_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Num, ∀ b : Num, FINITE(s) && (∀ x : A, IN(x, s) → f(x) <= b) → nsum(s, f) <= CARD(s) * b"),
       t1141,
@@ -10887,12 +10341,9 @@ fn step_148() -> Unit raise {
 }
 
 ///|
-let nsum_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_BOUND")
-
-///|
 /// `NSUM_BOUND`
 pub fn nsum_bound() -> @kernel.Thm {
-  nsum_bound_c.get()
+  thm_store.get("NSUM_BOUND")
 }
 
 ///|
@@ -10968,7 +10419,7 @@ fn step_149() -> Unit raise {
     ),
     t1148,
   )
-  nsum_bound_gen_c.set(
+  thm_store.set("NSUM_BOUND_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Num, ∀ b : Num, FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → f(x) <= DIV(b, CARD(s))) → nsum(s, f) <= b"),
       t1149,
@@ -10977,12 +10428,9 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-let nsum_bound_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_BOUND_GEN")
-
-///|
 /// `NSUM_BOUND_GEN`
 pub fn nsum_bound_gen() -> @kernel.Thm {
-  nsum_bound_gen_c.get()
+  thm_store.get("NSUM_BOUND_GEN")
 }
 
 ///|
@@ -11010,7 +10458,7 @@ fn step_150() -> Unit raise {
     ),
     t1155,
   )
-  nsum_bound_lt_c.set(
+  thm_store.set("NSUM_BOUND_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Num, ∀ b : Num, FINITE(s) && (∀ x : A, IN(x, s) → f(x) <= b) && (∃ x : A, IN(x, s) && f(x) < b) → nsum(s, f) < CARD(s) * b"),
       t1156,
@@ -11019,12 +10467,9 @@ fn step_150() -> Unit raise {
 }
 
 ///|
-let nsum_bound_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_BOUND_LT")
-
-///|
 /// `NSUM_BOUND_LT`
 pub fn nsum_bound_lt() -> @kernel.Thm {
-  nsum_bound_lt_c.get()
+  thm_store.get("NSUM_BOUND_LT")
 }
 
 ///|
@@ -11033,7 +10478,7 @@ fn step_151() -> Unit raise {
   let t1157 = @meson.meson_tac(
     @list.List([@sets.member_not_empty(), @arith.lt_imp_le(), nsum_bound_lt()]),
   )
-  nsum_bound_lt_all_c.set(
+  thm_store.set("NSUM_BOUND_LT_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Num, ∀ b : Num, FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → f(x) < b) → nsum(s, f) < CARD(s) * b"),
       t1157,
@@ -11042,14 +10487,9 @@ fn step_151() -> Unit raise {
 }
 
 ///|
-let nsum_bound_lt_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_BOUND_LT_ALL",
-)
-
-///|
 /// `NSUM_BOUND_LT_ALL`
 pub fn nsum_bound_lt_all() -> @kernel.Thm {
-  nsum_bound_lt_all_c.get()
+  thm_store.get("NSUM_BOUND_LT_ALL")
 }
 
 ///|
@@ -11081,7 +10521,7 @@ fn step_152() -> Unit raise {
     ),
     t1163,
   )
-  nsum_bound_lt_gen_c.set(
+  thm_store.set("NSUM_BOUND_LT_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Num, ∀ b : Num, FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → f(x) < DIV(b, CARD(s))) → nsum(s, f) < b"),
       t1164,
@@ -11090,14 +10530,9 @@ fn step_152() -> Unit raise {
 }
 
 ///|
-let nsum_bound_lt_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_BOUND_LT_GEN",
-)
-
-///|
 /// `NSUM_BOUND_LT_GEN`
 pub fn nsum_bound_lt_gen() -> @kernel.Thm {
-  nsum_bound_lt_gen_c.get()
+  thm_store.get("NSUM_BOUND_LT_GEN")
 }
 
 ///|
@@ -11111,7 +10546,7 @@ fn step_153() -> Unit raise {
       @sets.subset_union(),
     ]),
   )
-  nsum_union_eq_c.set(
+  thm_store.set("NSUM_UNION_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ u : (A) -> Bool, FINITE(u) && INTER(s, t) == {} && UNION(s, t) == u → nsum(s, (f : (A) -> Num)) + nsum(t, f) == nsum(u, f)"),
       t1165,
@@ -11120,19 +10555,16 @@ fn step_153() -> Unit raise {
 }
 
 ///|
-let nsum_union_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_UNION_EQ")
-
-///|
 /// `NSUM_UNION_EQ`
 pub fn nsum_union_eq() -> @kernel.Thm {
-  nsum_union_eq_c.get()
+  thm_store.get("NSUM_UNION_EQ")
 }
 
 ///|
 /// NSUM_EQ_SUPERSET
 fn step_154() -> Unit raise {
   let t1166 = @meson.meson_tac(@list.List([nsum_superset(), nsum_eq()]))
-  nsum_eq_superset_c.set(
+  thm_store.set("NSUM_EQ_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(t) && SUBSET(t, s) && (∀ x : A, IN(x, t) → f(x) == (g : (A) -> Num)(x)) && (∀ x : A, IN(x, s) && !IN(x, t) → f(x) == 0) → nsum(s, f) == nsum(t, g)"),
       t1166,
@@ -11141,14 +10573,9 @@ fn step_154() -> Unit raise {
 }
 
 ///|
-let nsum_eq_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_EQ_SUPERSET",
-)
-
-///|
 /// `NSUM_EQ_SUPERSET`
 pub fn nsum_eq_superset() -> @kernel.Thm {
-  nsum_eq_superset_c.get()
+  thm_store.get("NSUM_EQ_SUPERSET")
 }
 
 ///|
@@ -11163,7 +10590,7 @@ fn step_155() -> Unit raise {
     ),
     t1168,
   )
-  nsum_restrict_set_c.set(
+  thm_store.set("NSUM_RESTRICT_SET",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ s : (A) -> Bool, ∀ f : (A) -> Num, nsum({(x : A) | IN(x, s) && P(x)}, f) == nsum(s, (x : A) => if P(x) { f(x) } else { 0 })"),
       t1169,
@@ -11172,14 +10599,9 @@ fn step_155() -> Unit raise {
 }
 
 ///|
-let nsum_restrict_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_RESTRICT_SET",
-)
-
-///|
 /// `NSUM_RESTRICT_SET`
 pub fn nsum_restrict_set() -> @kernel.Thm {
-  nsum_restrict_set_c.get()
+  thm_store.get("NSUM_RESTRICT_SET")
 }
 
 ///|
@@ -11214,7 +10636,7 @@ fn step_156() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1170),
     t1173,
   )
-  nsum_nsum_restrict_c.set(
+  thm_store.set("NSUM_NSUM_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, B) -> Bool, ∀ f : (A, B) -> Num, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) → nsum(s, (x : A) => nsum({(y : B) | IN(y, t) && R(x, y)}, (y : B) => f(x, y))) == nsum(t, (y : B) => nsum({(x : A) | IN(x, s) && R(x, y)}, (x : A) => f(x, y)))"),
       t1174,
@@ -11223,21 +10645,16 @@ fn step_156() -> Unit raise {
 }
 
 ///|
-let nsum_nsum_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_NSUM_RESTRICT",
-)
-
-///|
 /// `NSUM_NSUM_RESTRICT`
 pub fn nsum_nsum_restrict() -> @kernel.Thm {
-  nsum_nsum_restrict_c.get()
+  thm_store.get("NSUM_NSUM_RESTRICT")
 }
 
 ///|
 /// CARD_EQ_NSUM
 fn step_157() -> Unit raise {
   let t1175 = @simp.simp_tac(@list.List([nsum_const(), @arith.mult_clauses()]))
-  card_eq_nsum_c.set(
+  thm_store.set("CARD_EQ_NSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) → CARD(s) == nsum(s, (x : A) => 1)"),
       t1175,
@@ -11246,12 +10663,9 @@ fn step_157() -> Unit raise {
 }
 
 ///|
-let card_eq_nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_EQ_NSUM")
-
-///|
 /// `CARD_EQ_NSUM`
 pub fn card_eq_nsum() -> @kernel.Thm {
-  card_eq_nsum_c.get()
+  thm_store.get("CARD_EQ_NSUM")
 }
 
 ///|
@@ -11381,7 +10795,7 @@ fn step_158() -> Unit raise {
     ),
     t1192,
   )
-  nsum_multicount_gen_c.set(
+  thm_store.set("NSUM_MULTICOUNT_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, B) -> Bool, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ k : (B) -> Num, FINITE(s) && FINITE(t) && (∀ j : B, IN(j, t) → CARD({(i : A) | IN(i, s) && R(i, j)}) == k(j)) → nsum(s, (i : A) => CARD({(j : B) | IN(j, t) && R(i, j)})) == nsum(t, (i : B) => k(i))"),
       t1193,
@@ -11390,14 +10804,9 @@ fn step_158() -> Unit raise {
 }
 
 ///|
-let nsum_multicount_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_MULTICOUNT_GEN",
-)
-
-///|
 /// `NSUM_MULTICOUNT_GEN`
 pub fn nsum_multicount_gen() -> @kernel.Thm {
-  nsum_multicount_gen_c.get()
+  thm_store.get("NSUM_MULTICOUNT_GEN")
 }
 
 ///|
@@ -11425,7 +10834,7 @@ fn step_159() -> Unit raise {
     ),
     t1199,
   )
-  nsum_multicount_c.set(
+  thm_store.set("NSUM_MULTICOUNT",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, B) -> Bool, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ k : Num, FINITE(s) && FINITE(t) && (∀ j : B, IN(j, t) → CARD({(i : A) | IN(i, s) && R(i, j)}) == k) → nsum(s, (i : A) => CARD({(j : B) | IN(j, t) && R(i, j)})) == k * CARD(t)"),
       t1200,
@@ -11434,14 +10843,9 @@ fn step_159() -> Unit raise {
 }
 
 ///|
-let nsum_multicount_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_MULTICOUNT",
-)
-
-///|
 /// `NSUM_MULTICOUNT`
 pub fn nsum_multicount() -> @kernel.Thm {
-  nsum_multicount_c.get()
+  thm_store.get("NSUM_MULTICOUNT")
 }
 
 ///|
@@ -11453,7 +10857,7 @@ fn step_160() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([nsum()])), t1201),
     t1202,
   )
-  nsum_image_gen_c.set(
+  thm_store.set("NSUM_IMAGE_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) → nsum(s, g) == nsum(IMAGE(f, s), (y : B) => nsum({(x : A) | IN(x, s) && f(x) == y}, g))"),
       t1203,
@@ -11462,12 +10866,9 @@ fn step_160() -> Unit raise {
 }
 
 ///|
-let nsum_image_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_IMAGE_GEN")
-
-///|
 /// `NSUM_IMAGE_GEN`
 pub fn nsum_image_gen() -> @kernel.Thm {
-  nsum_image_gen_c.get()
+  thm_store.get("NSUM_IMAGE_GEN")
 }
 
 ///|
@@ -11558,7 +10959,7 @@ fn step_161() -> Unit raise {
     ),
     t1216,
   )
-  nsum_group_c.set(
+  thm_store.set("NSUM_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && SUBSET(IMAGE(f, s), t) → nsum(t, (y : B) => nsum({(x : A) | IN(x, s) && f(x) == y}, g)) == nsum(s, g)"),
       t1217,
@@ -11567,12 +10968,9 @@ fn step_161() -> Unit raise {
 }
 
 ///|
-let nsum_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_GROUP")
-
-///|
 /// `NSUM_GROUP`
 pub fn nsum_group() -> @kernel.Thm {
-  nsum_group_c.get()
+  thm_store.get("NSUM_GROUP")
 }
 
 ///|
@@ -11699,7 +11097,7 @@ fn step_162() -> Unit raise {
     ),
     t1232,
   )
-  nsum_group_relation_c.set(
+  thm_store.set("NSUM_GROUP_RELATION",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, B) -> Bool, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → existsunique((y : B) => IN(y, t) && R(x, y))) → nsum(t, (y : B) => nsum({(x : A) | IN(x, s) && R(x, y)}, g)) == nsum(s, g)"),
       t1233,
@@ -11708,14 +11106,9 @@ fn step_162() -> Unit raise {
 }
 
 ///|
-let nsum_group_relation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_GROUP_RELATION",
-)
-
-///|
 /// `NSUM_GROUP_RELATION`
 pub fn nsum_group_relation() -> @kernel.Thm {
-  nsum_group_relation_c.get()
+  thm_store.get("NSUM_GROUP_RELATION")
 }
 
 ///|
@@ -11842,7 +11235,7 @@ fn step_163() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  nsum_subset_c.set(
+  thm_store.set("NSUM_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ f : (A) -> Num, FINITE(u) && FINITE(v) && (∀ x : A, IN(x, DIFF(u, v)) → f(x) == 0) → nsum(u, f) <= nsum(v, f)"),
       t1249,
@@ -11851,12 +11244,9 @@ fn step_163() -> Unit raise {
 }
 
 ///|
-let nsum_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_SUBSET")
-
-///|
 /// `NSUM_SUBSET`
 pub fn nsum_subset() -> @kernel.Thm {
-  nsum_subset_c.get()
+  thm_store.get("NSUM_SUBSET")
 }
 
 ///|
@@ -11870,7 +11260,7 @@ fn step_164() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1250),
     t1251,
   )
-  nsum_subset_simple_c.set(
+  thm_store.set("NSUM_SUBSET_SIMPLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ f : (A) -> Num, FINITE(v) && SUBSET(u, v) → nsum(u, f) <= nsum(v, f)"),
       t1252,
@@ -11879,14 +11269,9 @@ fn step_164() -> Unit raise {
 }
 
 ///|
-let nsum_subset_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_SUBSET_SIMPLE",
-)
-
-///|
 /// `NSUM_SUBSET_SIMPLE`
 pub fn nsum_subset_simple() -> @kernel.Thm {
-  nsum_subset_simple_c.get()
+  thm_store.get("NSUM_SUBSET_SIMPLE")
 }
 
 ///|
@@ -11969,7 +11354,7 @@ fn step_165() -> Unit raise {
     ),
     t1266,
   )
-  nsum_le_gen_c.set(
+  thm_store.set("NSUM_LE_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) <= g(x)) && FINITE({(x : A) | IN(x, s) && !(g(x) == 0)}) → nsum(s, f) <= nsum(s, g)"),
       t1267,
@@ -11978,12 +11363,9 @@ fn step_165() -> Unit raise {
 }
 
 ///|
-let nsum_le_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_LE_GEN")
-
-///|
 /// `NSUM_LE_GEN`
 pub fn nsum_le_gen() -> @kernel.Thm {
-  nsum_le_gen_c.get()
+  thm_store.get("NSUM_LE_GEN")
 }
 
 ///|
@@ -12038,7 +11420,7 @@ fn step_166() -> Unit raise {
     ),
     t1278,
   )
-  nsum_mul_bound_c.set(
+  thm_store.set("NSUM_MUL_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : (A) -> Num, ∀ b : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) → nsum(s, (i : A) => a(i) * b(i)) <= nsum(s, a) * nsum(s, b)"),
       t1279,
@@ -12047,12 +11429,9 @@ fn step_166() -> Unit raise {
 }
 
 ///|
-let nsum_mul_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_MUL_BOUND")
-
-///|
 /// `NSUM_MUL_BOUND`
 pub fn nsum_mul_bound() -> @kernel.Thm {
-  nsum_mul_bound_c.get()
+  thm_store.get("NSUM_MUL_BOUND")
 }
 
 ///|
@@ -12067,7 +11446,7 @@ fn step_167() -> Unit raise {
     ),
     t1281,
   )
-  nsum_image_nonzero_c.set(
+  thm_store.set("NSUM_IMAGE_NONZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : (B) -> Num, ∀ i : (A) -> B, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && !(x == y) && i(x) == i(y) → d(i(x)) == 0) → nsum(IMAGE(i, s), d) == nsum(s, o(d, i))"),
       t1282,
@@ -12076,14 +11455,9 @@ fn step_167() -> Unit raise {
 }
 
 ///|
-let nsum_image_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_IMAGE_NONZERO",
-)
-
-///|
 /// `NSUM_IMAGE_NONZERO`
 pub fn nsum_image_nonzero() -> @kernel.Thm {
-  nsum_image_nonzero_c.get()
+  thm_store.get("NSUM_IMAGE_NONZERO")
 }
 
 ///|
@@ -12095,7 +11469,7 @@ fn step_168() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([nsum()])), t1283),
     t1284,
   )
-  nsum_bijection_c.set(
+  thm_store.set("NSUM_BIJECTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ p : (A) -> A, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ y : A, IN(y, s) → existsunique((x : A) => IN(x, s) && p(x) == y)) → nsum(s, f) == nsum(s, o(f, p))"),
       t1285,
@@ -12104,12 +11478,9 @@ fn step_168() -> Unit raise {
 }
 
 ///|
-let nsum_bijection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_BIJECTION")
-
-///|
 /// `NSUM_BIJECTION`
 pub fn nsum_bijection() -> @kernel.Thm {
-  nsum_bijection_c.get()
+  thm_store.get("NSUM_BIJECTION")
 }
 
 ///|
@@ -12121,7 +11492,7 @@ fn step_169() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([nsum()])), t1286),
     t1287,
   )
-  nsum_nsum_product_c.set(
+  thm_store.set("NSUM_NSUM_PRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A, B) -> Bool, ∀ x : (A, B) -> Num, FINITE(s) && (∀ i : A, IN(i, s) → FINITE(t(i))) → nsum(s, (i : A) => nsum(t(i), x(i))) == nsum({((i : A), (j : B)) | IN(i, s) && IN(j, t(i))}, fn { (i, j) => x(i, j) })"),
       t1288,
@@ -12130,14 +11501,9 @@ fn step_169() -> Unit raise {
 }
 
 ///|
-let nsum_nsum_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_NSUM_PRODUCT",
-)
-
-///|
 /// `NSUM_NSUM_PRODUCT`
 pub fn nsum_nsum_product() -> @kernel.Thm {
-  nsum_nsum_product_c.get()
+  thm_store.get("NSUM_NSUM_PRODUCT")
 }
 
 ///|
@@ -12149,7 +11515,7 @@ fn step_170() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([nsum()])), t1289),
     t1290,
   )
-  nsum_eq_general_c.set(
+  thm_store.set("NSUM_EQ_GENERAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> Num, ∀ g : (B) -> Num, ∀ h : (A) -> B, (∀ y : B, IN(y, t) → existsunique((x : A) => IN(x, s) && h(x) == y)) && (∀ x : A, IN(x, s) → IN(h(x), t) && g(h(x)) == f(x)) → nsum(s, f) == nsum(t, g)"),
       t1291,
@@ -12158,14 +11524,9 @@ fn step_170() -> Unit raise {
 }
 
 ///|
-let nsum_eq_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_EQ_GENERAL",
-)
-
-///|
 /// `NSUM_EQ_GENERAL`
 pub fn nsum_eq_general() -> @kernel.Thm {
-  nsum_eq_general_c.get()
+  thm_store.get("NSUM_EQ_GENERAL")
 }
 
 ///|
@@ -12177,7 +11538,7 @@ fn step_171() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([nsum()])), t1292),
     t1293,
   )
-  nsum_eq_general_inverses_c.set(
+  thm_store.set("NSUM_EQ_GENERAL_INVERSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> Num, ∀ g : (B) -> Num, ∀ h : (A) -> B, ∀ k : (B) -> A, (∀ y : B, IN(y, t) → IN(k(y), s) && h(k(y)) == y) && (∀ x : A, IN(x, s) → IN(h(x), t) && k(h(x)) == x && g(h(x)) == f(x)) → nsum(s, f) == nsum(t, g)"),
       t1294,
@@ -12186,14 +11547,9 @@ fn step_171() -> Unit raise {
 }
 
 ///|
-let nsum_eq_general_inverses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_EQ_GENERAL_INVERSES",
-)
-
-///|
 /// `NSUM_EQ_GENERAL_INVERSES`
 pub fn nsum_eq_general_inverses() -> @kernel.Thm {
-  nsum_eq_general_inverses_c.get()
+  thm_store.get("NSUM_EQ_GENERAL_INVERSES")
 }
 
 ///|
@@ -12205,7 +11561,7 @@ fn step_172() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([nsum()])), t1295),
     t1296,
   )
-  nsum_injection_c.set(
+  thm_store.set("NSUM_INJECTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ p : (A) -> A, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && p(x) == p(y) → x == y) → nsum(s, o(f, p)) == nsum(s, f)"),
       t1297,
@@ -12214,12 +11570,9 @@ fn step_172() -> Unit raise {
 }
 
 ///|
-let nsum_injection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_INJECTION")
-
-///|
 /// `NSUM_INJECTION`
 pub fn nsum_injection() -> @kernel.Thm {
-  nsum_injection_c.get()
+  thm_store.get("NSUM_INJECTION")
 }
 
 ///|
@@ -12234,7 +11587,7 @@ fn step_173() -> Unit raise {
     ),
     t1299,
   )
-  nsum_union_nonzero_c.set(
+  thm_store.set("NSUM_UNION_NONZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && FINITE(t) && (∀ x : A, IN(x, INTER(s, t)) → f(x) == 0) → nsum(UNION(s, t), f) == nsum(s, f) + nsum(t, f)"),
       t1300,
@@ -12243,14 +11596,9 @@ fn step_173() -> Unit raise {
 }
 
 ///|
-let nsum_union_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_UNION_NONZERO",
-)
-
-///|
 /// `NSUM_UNION_NONZERO`
 pub fn nsum_union_nonzero() -> @kernel.Thm {
-  nsum_union_nonzero_c.get()
+  thm_store.get("NSUM_UNION_NONZERO")
 }
 
 ///|
@@ -12412,7 +11760,7 @@ fn step_174() -> Unit raise {
     ),
     t1318,
   )
-  nsum_unions_nonzero_c.set(
+  thm_store.set("NSUM_UNIONS_NONZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : ((A) -> Bool) -> Bool, FINITE(s) && (∀ t : (A) -> Bool, IN(t, s) → FINITE(t)) && (∀ t1 : (A) -> Bool, ∀ t2 : (A) -> Bool, ∀ x : A, IN(t1, s) && IN(t2, s) && !(t1 == t2) && IN(x, t1) && IN(x, t2) → f(x) == 0) → nsum(UNIONS(s), f) == nsum(s, (t : (A) -> Bool) => nsum(t, f))"),
       t1319,
@@ -12421,14 +11769,9 @@ fn step_174() -> Unit raise {
 }
 
 ///|
-let nsum_unions_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_UNIONS_NONZERO",
-)
-
-///|
 /// `NSUM_UNIONS_NONZERO`
 pub fn nsum_unions_nonzero() -> @kernel.Thm {
-  nsum_unions_nonzero_c.get()
+  thm_store.get("NSUM_UNIONS_NONZERO")
 }
 
 ///|
@@ -12443,7 +11786,7 @@ fn step_175() -> Unit raise {
     ),
     t1321,
   )
-  nsum_cases_c.set(
+  thm_store.set("NSUM_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ P : (A) -> Bool, ∀ f : (A) -> Num, ∀ g : (A) -> Num, FINITE(s) → nsum(s, (x : A) => if P(x) { f(x) } else { g(x) }) == nsum({(x : A) | IN(x, s) && P(x)}, f) + nsum({(x : A) | IN(x, s) && !P(x)}, g)"),
       t1322,
@@ -12452,12 +11795,9 @@ fn step_175() -> Unit raise {
 }
 
 ///|
-let nsum_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_CASES")
-
-///|
 /// `NSUM_CASES`
 pub fn nsum_cases() -> @kernel.Thm {
-  nsum_cases_c.get()
+  thm_store.get("NSUM_CASES")
 }
 
 ///|
@@ -12543,7 +11883,7 @@ fn step_176() -> Unit raise {
     ),
     t1331,
   )
-  nsum_closed_c.set(
+  thm_store.set("NSUM_CLOSED",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, ∀ f : (A) -> Num, ∀ s : (A) -> Bool, P(0) && (∀ x : Num, ∀ y : Num, P(x) && P(y) → P(x + y)) && (∀ a : A, IN(a, s) → P(f(a))) → P(nsum(s, f))"),
       t1332,
@@ -12552,12 +11892,9 @@ fn step_176() -> Unit raise {
 }
 
 ///|
-let nsum_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_CLOSED")
-
-///|
 /// `NSUM_CLOSED`
 pub fn nsum_closed() -> @kernel.Thm {
-  nsum_closed_c.get()
+  thm_store.get("NSUM_CLOSED")
 }
 
 ///|
@@ -12593,7 +11930,7 @@ fn step_177() -> Unit raise {
     ),
     t1337,
   )
-  nsum_related_c.set(
+  thm_store.set("NSUM_RELATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (Num, Num) -> Bool, ∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, R(0, 0) && (∀ m : Num, ∀ n : Num, ∀ m' : Num, ∀ n' : Num, R(m, n) && R(m', n') → R(m + m', n + n')) && FINITE(s) && (∀ x : A, IN(x, s) → R(f(x), g(x))) → R(nsum(s, f), nsum(s, g))"),
       t1338,
@@ -12602,12 +11939,9 @@ fn step_177() -> Unit raise {
 }
 
 ///|
-let nsum_related_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_RELATED")
-
-///|
 /// `NSUM_RELATED`
 pub fn nsum_related() -> @kernel.Thm {
-  nsum_related_c.get()
+  thm_store.get("NSUM_RELATED")
 }
 
 ///|
@@ -12695,7 +12029,7 @@ fn step_178() -> Unit raise {
     ),
     t1347,
   )
-  nsum_closed_nonempty_c.set(
+  thm_store.set("NSUM_CLOSED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, ∀ f : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && (∀ x : Num, ∀ y : Num, P(x) && P(y) → P(x + y)) && (∀ a : A, IN(a, s) → P(f(a))) → P(nsum(s, f))"),
       t1348,
@@ -12704,14 +12038,9 @@ fn step_178() -> Unit raise {
 }
 
 ///|
-let nsum_closed_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_CLOSED_NONEMPTY",
-)
-
-///|
 /// `NSUM_CLOSED_NONEMPTY`
 pub fn nsum_closed_nonempty() -> @kernel.Thm {
-  nsum_closed_nonempty_c.get()
+  thm_store.get("NSUM_CLOSED_NONEMPTY")
 }
 
 ///|
@@ -12747,7 +12076,7 @@ fn step_179() -> Unit raise {
     ),
     t1353,
   )
-  nsum_related_nonempty_c.set(
+  thm_store.set("NSUM_RELATED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (Num, Num) -> Bool, ∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, (∀ m : Num, ∀ n : Num, ∀ m' : Num, ∀ n' : Num, R(m, n) && R(m', n') → R(m + m', n + n')) && FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → R(f(x), g(x))) → R(nsum(s, f), nsum(s, g))"),
       t1354,
@@ -12756,21 +12085,16 @@ fn step_179() -> Unit raise {
 }
 
 ///|
-let nsum_related_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_RELATED_NONEMPTY",
-)
-
-///|
 /// `NSUM_RELATED_NONEMPTY`
 pub fn nsum_related_nonempty() -> @kernel.Thm {
-  nsum_related_nonempty_c.get()
+  thm_store.get("NSUM_RELATED_NONEMPTY")
 }
 
 ///|
 /// NSUM_ADD_NUMSEG
 fn step_180() -> Unit raise {
   let t1355 = @simp.simp_tac(@list.List([nsum_add(), finite_numseg()]))
-  nsum_add_numseg_c.set(
+  thm_store.set("NSUM_ADD_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ g : (Num) -> Num, ∀ m : Num, ∀ n : Num, nsum(op_dot_dot(m, n), (i : Num) => f(i) + g(i)) == nsum(op_dot_dot(m, n), f) + nsum(op_dot_dot(m, n), g)"),
       t1355,
@@ -12779,14 +12103,9 @@ fn step_180() -> Unit raise {
 }
 
 ///|
-let nsum_add_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_ADD_NUMSEG",
-)
-
-///|
 /// `NSUM_ADD_NUMSEG`
 pub fn nsum_add_numseg() -> @kernel.Thm {
-  nsum_add_numseg_c.get()
+  thm_store.get("NSUM_ADD_NUMSEG")
 }
 
 ///|
@@ -12795,7 +12114,7 @@ fn step_181() -> Unit raise {
   let t1356 = @simp.simp_tac(
     @list.List([nsum_le(), finite_numseg(), in_numseg()]),
   )
-  nsum_le_numseg_c.set(
+  thm_store.set("NSUM_LE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ g : (Num) -> Num, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) <= g(i)) → nsum(op_dot_dot(m, n), f) <= nsum(op_dot_dot(m, n), g)"),
       t1356,
@@ -12804,12 +12123,9 @@ fn step_181() -> Unit raise {
 }
 
 ///|
-let nsum_le_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_LE_NUMSEG")
-
-///|
 /// `NSUM_LE_NUMSEG`
 pub fn nsum_le_numseg() -> @kernel.Thm {
-  nsum_le_numseg_c.get()
+  thm_store.get("NSUM_LE_NUMSEG")
 }
 
 ///|
@@ -12818,7 +12134,7 @@ fn step_182() -> Unit raise {
   let t1357 = @meson.meson_tac(
     @list.List([nsum_eq(), finite_numseg(), in_numseg()]),
   )
-  nsum_eq_numseg_c.set(
+  thm_store.set("NSUM_EQ_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ g : (Num) -> Num, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == g(i)) → nsum(op_dot_dot(m, n), f) == nsum(op_dot_dot(m, n), g)"),
       t1357,
@@ -12827,12 +12143,9 @@ fn step_182() -> Unit raise {
 }
 
 ///|
-let nsum_eq_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_EQ_NUMSEG")
-
-///|
 /// `NSUM_EQ_NUMSEG`
 pub fn nsum_eq_numseg() -> @kernel.Thm {
-  nsum_eq_numseg_c.get()
+  thm_store.get("NSUM_EQ_NUMSEG")
 }
 
 ///|
@@ -12841,7 +12154,7 @@ fn step_183() -> Unit raise {
   let t1358 = @simp.simp_tac(
     @list.List([nsum_const(), finite_numseg(), card_numseg()]),
   )
-  nsum_const_numseg_c.set(
+  thm_store.set("NSUM_CONST_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Num, ∀ m : Num, ∀ n : Num, nsum(op_dot_dot(m, n), (n : Num) => c) == (n + 1 - m) * c"),
       t1358,
@@ -12850,21 +12163,16 @@ fn step_183() -> Unit raise {
 }
 
 ///|
-let nsum_const_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_CONST_NUMSEG",
-)
-
-///|
 /// `NSUM_CONST_NUMSEG`
 pub fn nsum_const_numseg() -> @kernel.Thm {
-  nsum_const_numseg_c.get()
+  thm_store.get("NSUM_CONST_NUMSEG")
 }
 
 ///|
 /// NSUM_EQ_0_NUMSEG
 fn step_184() -> Unit raise {
   let t1359 = @simp.simp_tac(@list.List([nsum_eq_0(), in_numseg()]))
-  nsum_eq_0_numseg_c.set(
+  thm_store.set("NSUM_EQ_0_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == 0) → nsum(op_dot_dot(m, n), f) == 0"),
       t1359,
@@ -12873,14 +12181,9 @@ fn step_184() -> Unit raise {
 }
 
 ///|
-let nsum_eq_0_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_EQ_0_NUMSEG",
-)
-
-///|
 /// `NSUM_EQ_0_NUMSEG`
 pub fn nsum_eq_0_numseg() -> @kernel.Thm {
-  nsum_eq_0_numseg_c.get()
+  thm_store.get("NSUM_EQ_0_NUMSEG")
 }
 
 ///|
@@ -12889,7 +12192,7 @@ fn step_185() -> Unit raise {
   let t1360 = @simp.simp_tac(
     @list.List([nsum_eq_0_iff(), finite_numseg(), in_numseg()]),
   )
-  nsum_eq_0_iff_numseg_c.set(
+  thm_store.set("NSUM_EQ_0_IFF_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, (nsum(op_dot_dot(m, n), f) == 0) == (∀ i : Num, m <= i && i <= n → f(i) == 0)"),
       t1360,
@@ -12898,14 +12201,9 @@ fn step_185() -> Unit raise {
 }
 
 ///|
-let nsum_eq_0_iff_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_EQ_0_IFF_NUMSEG",
-)
-
-///|
 /// `NSUM_EQ_0_IFF_NUMSEG`
 pub fn nsum_eq_0_iff_numseg() -> @kernel.Thm {
-  nsum_eq_0_iff_numseg_c.get()
+  thm_store.get("NSUM_EQ_0_IFF_NUMSEG")
 }
 
 ///|
@@ -12914,7 +12212,7 @@ fn step_186() -> Unit raise {
   let t1361 = @meson.meson_tac(
     @list.List([nsum_eq_0_numseg(), @arith.le_trans(), @arith.not_lt()]),
   )
-  nsum_triv_numseg_c.set(
+  thm_store.set("NSUM_TRIV_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, n < m → nsum(op_dot_dot(m, n), f) == 0"),
       t1361,
@@ -12923,34 +12221,24 @@ fn step_186() -> Unit raise {
 }
 
 ///|
-let nsum_triv_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_TRIV_NUMSEG",
-)
-
-///|
 /// `NSUM_TRIV_NUMSEG`
 pub fn nsum_triv_numseg() -> @kernel.Thm {
-  nsum_triv_numseg_c.get()
+  thm_store.get("NSUM_TRIV_NUMSEG")
 }
 
 ///|
 /// NSUM_SING_NUMSEG
 fn step_187() -> Unit raise {
   let t1362 = @simp.simp_tac(@list.List([nsum_sing(), numseg_sing()]))
-  nsum_sing_numseg_c.set(
+  thm_store.set("NSUM_SING_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Num, ∀ n : Num, nsum(op_dot_dot(n, n), f) == f(n)"), t1362),
   )
 }
 
 ///|
-let nsum_sing_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_SING_NUMSEG",
-)
-
-///|
 /// `NSUM_SING_NUMSEG`
 pub fn nsum_sing_numseg() -> @kernel.Thm {
-  nsum_sing_numseg_c.get()
+  thm_store.get("NSUM_SING_NUMSEG")
 }
 
 ///|
@@ -12961,7 +12249,7 @@ fn step_188() -> Unit raise {
     @tactics.mp_tac(@drule.match_mp(iterate_clauses_numseg())(monoidal_add())),
     t1363,
   )
-  nsum_clauses_numseg_c.set(
+  thm_store.set("NSUM_CLAUSES_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, nsum(op_dot_dot(m, 0), (f : (Num) -> Num)) == (if m == 0 { f(0) } else { 0 })) && (∀ m : Num, ∀ n : Num, nsum(op_dot_dot(m, SUC(n)), f) == (if m <= SUC(n) { nsum(op_dot_dot(m, n), f) + f(SUC(n)) } else { nsum(op_dot_dot(m, n), f) }))"),
       t1364,
@@ -12970,14 +12258,9 @@ fn step_188() -> Unit raise {
 }
 
 ///|
-let nsum_clauses_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_CLAUSES_NUMSEG",
-)
-
-///|
 /// `NSUM_CLAUSES_NUMSEG`
 pub fn nsum_clauses_numseg() -> @kernel.Thm {
-  nsum_clauses_numseg_c.get()
+  thm_store.get("NSUM_CLAUSES_NUMSEG")
 }
 
 ///|
@@ -12990,7 +12273,7 @@ fn step_189() -> Unit raise {
     ),
     t1365,
   )
-  nsum_clauses_numseg_lt_c.set(
+  thm_store.set("NSUM_CLAUSES_NUMSEG_LT",
     @tactics.prove(
       @term_syntax.parse_term("nsum({(i : Num) | i < 0}, (f : (Num) -> Num)) == 0 && (∀ k : Num, nsum({(i : Num) | i < SUC(k)}, f) == nsum({(i : Num) | i < k}, f) + f(k))"),
       t1366,
@@ -12999,14 +12282,9 @@ fn step_189() -> Unit raise {
 }
 
 ///|
-let nsum_clauses_numseg_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_CLAUSES_NUMSEG_LT",
-)
-
-///|
 /// `NSUM_CLAUSES_NUMSEG_LT`
 pub fn nsum_clauses_numseg_lt() -> @kernel.Thm {
-  nsum_clauses_numseg_lt_c.get()
+  thm_store.get("NSUM_CLAUSES_NUMSEG_LT")
 }
 
 ///|
@@ -13019,7 +12297,7 @@ fn step_190() -> Unit raise {
     ),
     t1367,
   )
-  nsum_clauses_numseg_le_c.set(
+  thm_store.set("NSUM_CLAUSES_NUMSEG_LE",
     @tactics.prove(
       @term_syntax.parse_term("nsum({(i : Num) | i <= 0}, (f : (Num) -> Num)) == f(0) && (∀ k : Num, nsum({(i : Num) | i <= SUC(k)}, f) == nsum({(i : Num) | i <= k}, f) + f(SUC(k)))"),
       t1368,
@@ -13028,14 +12306,9 @@ fn step_190() -> Unit raise {
 }
 
 ///|
-let nsum_clauses_numseg_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_CLAUSES_NUMSEG_LE",
-)
-
-///|
 /// `NSUM_CLAUSES_NUMSEG_LE`
 pub fn nsum_clauses_numseg_le() -> @kernel.Thm {
-  nsum_clauses_numseg_le_c.get()
+  thm_store.get("NSUM_CLAUSES_NUMSEG_LE")
 }
 
 ///|
@@ -13047,7 +12320,7 @@ fn step_191() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1369),
     t1370,
   )
-  nsum_swap_numseg_c.set(
+  thm_store.set("NSUM_SWAP_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, ∀ d : Num, ∀ f : (Num, Num) -> Num, nsum(op_dot_dot(a, b), (i : Num) => nsum(op_dot_dot(c, d), f(i))) == nsum(op_dot_dot(c, d), (j : Num) => nsum(op_dot_dot(a, b), (i : Num) => f(i, j)))"),
       t1371,
@@ -13056,14 +12329,9 @@ fn step_191() -> Unit raise {
 }
 
 ///|
-let nsum_swap_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_SWAP_NUMSEG",
-)
-
-///|
 /// `NSUM_SWAP_NUMSEG`
 pub fn nsum_swap_numseg() -> @kernel.Thm {
-  nsum_swap_numseg_c.get()
+  thm_store.get("NSUM_SWAP_NUMSEG")
 }
 
 ///|
@@ -13078,7 +12346,7 @@ fn step_192() -> Unit raise {
       @int.arith_rule(@term_syntax.parse_term("(x : Num) < x + 1")),
     ]),
   )
-  nsum_add_split_c.set(
+  thm_store.set("NSUM_ADD_SPLIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, ∀ p : Num, m <= n + 1 → nsum(op_dot_dot(m, n + p), f) == nsum(op_dot_dot(m, n), f) + nsum(op_dot_dot(n + 1, n + p), f)"),
       t1372,
@@ -13087,12 +12355,9 @@ fn step_192() -> Unit raise {
 }
 
 ///|
-let nsum_add_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_ADD_SPLIT")
-
-///|
 /// `NSUM_ADD_SPLIT`
 pub fn nsum_add_split() -> @kernel.Thm {
-  nsum_add_split_c.get()
+  thm_store.get("NSUM_ADD_SPLIT")
 }
 
 ///|
@@ -13110,7 +12375,7 @@ fn step_193() -> Unit raise {
     ),
     t1373,
   )
-  nsum_offset_c.set(
+  thm_store.set("NSUM_OFFSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, nsum(op_dot_dot(m + p, n + p), f) == nsum(op_dot_dot(m, n), (i : Num) => f(i + p))"),
       t1374,
@@ -13119,12 +12384,9 @@ fn step_193() -> Unit raise {
 }
 
 ///|
-let nsum_offset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_OFFSET")
-
-///|
 /// `NSUM_OFFSET`
 pub fn nsum_offset() -> @kernel.Thm {
-  nsum_offset_c.get()
+  thm_store.get("NSUM_OFFSET")
 }
 
 ///|
@@ -13137,7 +12399,7 @@ fn step_194() -> Unit raise {
       @arith.sub_add(),
     ]),
   )
-  nsum_offset_0_c.set(
+  thm_store.set("NSUM_OFFSET_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, m <= n → nsum(op_dot_dot(m, n), f) == nsum(op_dot_dot(0, n - m), (i : Num) => f(i + m))"),
       t1375,
@@ -13146,12 +12408,9 @@ fn step_194() -> Unit raise {
 }
 
 ///|
-let nsum_offset_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_OFFSET_0")
-
-///|
 /// `NSUM_OFFSET_0`
 pub fn nsum_offset_0() -> @kernel.Thm {
-  nsum_offset_0_c.get()
+  thm_store.get("NSUM_OFFSET_0")
 }
 
 ///|
@@ -13168,7 +12427,7 @@ fn step_195() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  nsum_clauses_left_c.set(
+  thm_store.set("NSUM_CLAUSES_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, m <= n → nsum(op_dot_dot(m, n), f) == f(m) + nsum(op_dot_dot(m + 1, n), f)"),
       t1376,
@@ -13177,14 +12436,9 @@ fn step_195() -> Unit raise {
 }
 
 ///|
-let nsum_clauses_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_CLAUSES_LEFT",
-)
-
-///|
 /// `NSUM_CLAUSES_LEFT`
 pub fn nsum_clauses_left() -> @kernel.Thm {
-  nsum_clauses_left_c.get()
+  thm_store.get("NSUM_CLAUSES_LEFT")
 }
 
 ///|
@@ -13200,7 +12454,7 @@ fn step_196() -> Unit raise {
     ),
     t1377,
   )
-  nsum_clauses_right_c.set(
+  thm_store.set("NSUM_CLAUSES_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, 0 < n && m <= n → nsum(op_dot_dot(m, n), f) == nsum(op_dot_dot(m, n - 1), f) + f(n)"),
       t1378,
@@ -13209,14 +12463,9 @@ fn step_196() -> Unit raise {
 }
 
 ///|
-let nsum_clauses_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_CLAUSES_RIGHT",
-)
-
-///|
 /// `NSUM_CLAUSES_RIGHT`
 pub fn nsum_clauses_right() -> @kernel.Thm {
-  nsum_clauses_right_c.get()
+  thm_store.get("NSUM_CLAUSES_RIGHT")
 }
 
 ///|
@@ -13227,7 +12476,7 @@ fn step_197() -> Unit raise {
     @tactics.mp_tac(@drule.match_mp(iterate_pair())(monoidal_add())),
     t1379,
   )
-  nsum_pair_c.set(
+  thm_store.set("NSUM_PAIR",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, nsum(op_dot_dot(2 * m, 2 * n + 1), f) == nsum(op_dot_dot(m, n), (i : Num) => f(2 * i) + f(2 * i + 1))"),
       t1380,
@@ -13236,12 +12485,9 @@ fn step_197() -> Unit raise {
 }
 
 ///|
-let nsum_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_PAIR")
-
-///|
 /// `NSUM_PAIR`
 pub fn nsum_pair() -> @kernel.Thm {
-  nsum_pair_c.get()
+  thm_store.get("NSUM_PAIR")
 }
 
 ///|
@@ -13265,7 +12511,7 @@ fn step_198() -> Unit raise {
     ),
     t1386,
   )
-  nsum_reflect_c.set(
+  thm_store.set("NSUM_REFLECT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : (Num) -> Num, ∀ m : Num, ∀ n : Num, nsum(op_dot_dot(m, n), x) == (if n < m { 0 } else { nsum(op_dot_dot(0, n - m), (i : Num) => x(n - i)) })"),
       t1387,
@@ -13274,12 +12520,9 @@ fn step_198() -> Unit raise {
 }
 
 ///|
-let nsum_reflect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_REFLECT")
-
-///|
 /// `NSUM_REFLECT`
 pub fn nsum_reflect() -> @kernel.Thm {
-  nsum_reflect_c.get()
+  thm_store.get("NSUM_REFLECT")
 }
 
 ///|
@@ -13334,7 +12577,7 @@ fn step_199() -> Unit raise {
     ),
     t1399,
   )
-  mod_nsum_mod_c.set(
+  thm_store.set("MOD_NSUM_MOD",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ n : Num, ∀ s : (A) -> Bool, FINITE(s) → MOD(nsum(s, f), n) == MOD(nsum(s, (i : A) => MOD(f(i), n)), n)"),
       t1400,
@@ -13343,19 +12586,16 @@ fn step_199() -> Unit raise {
 }
 
 ///|
-let mod_nsum_mod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOD_NSUM_MOD")
-
-///|
 /// `MOD_NSUM_MOD`
 pub fn mod_nsum_mod() -> @kernel.Thm {
-  mod_nsum_mod_c.get()
+  thm_store.get("MOD_NSUM_MOD")
 }
 
 ///|
 /// MOD_NSUM_MOD_NUMSEG
 fn step_200() -> Unit raise {
   let t1401 = @meson.meson_tac(@list.List([mod_nsum_mod(), finite_numseg()]))
-  mod_nsum_mod_numseg_c.set(
+  thm_store.set("MOD_NSUM_MOD_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ a : Num, ∀ b : Num, ∀ n : Num, MOD(nsum(op_dot_dot(a, b), f), n) == MOD(nsum(op_dot_dot(a, b), (i : Num) => MOD(f(i), n)), n)"),
       t1401,
@@ -13364,14 +12604,9 @@ fn step_200() -> Unit raise {
 }
 
 ///|
-let mod_nsum_mod_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MOD_NSUM_MOD_NUMSEG",
-)
-
-///|
 /// `MOD_NSUM_MOD_NUMSEG`
 pub fn mod_nsum_mod_numseg() -> @kernel.Thm {
-  mod_nsum_mod_numseg_c.get()
+  thm_store.get("MOD_NSUM_MOD_NUMSEG")
 }
 
 ///|
@@ -13404,7 +12639,7 @@ fn step_201() -> Unit raise {
     ),
     t1408,
   )
-  cong_nsum_c.set(
+  thm_store.set("CONG_NSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → op_eq_eq(f(x), g(x), mod(n))) → op_eq_eq(nsum(s, f), nsum(s, g), mod(n))"),
       t1409,
@@ -13413,12 +12648,9 @@ fn step_201() -> Unit raise {
 }
 
 ///|
-let cong_nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_NSUM")
-
-///|
 /// `CONG_NSUM`
 pub fn cong_nsum() -> @kernel.Thm {
-  cong_nsum_c.get()
+  thm_store.get("CONG_NSUM")
 }
 
 ///|
@@ -13605,7 +12837,7 @@ fn step_203() -> Unit raise {
     ),
     t1430,
   )
-  card_unions_image_c.set(
+  thm_store.set("CARD_UNIONS_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K, A) -> Bool, ∀ s : (K) -> Bool, FINITE(s) && (∀ t : K, IN(t, s) → FINITE(f(t))) && (∀ t : K, ∀ u : K, IN(t, s) && IN(u, s) && !(t == u) → INTER(f(t), f(u)) == {}) → CARD(UNIONS(IMAGE(f, s))) == nsum(s, (i : K) => CARD(f(i)))"),
       t1431,
@@ -13614,14 +12846,9 @@ fn step_203() -> Unit raise {
 }
 
 ///|
-let card_unions_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARD_UNIONS_IMAGE",
-)
-
-///|
 /// `CARD_UNIONS_IMAGE`
 pub fn card_unions_image() -> @kernel.Thm {
-  card_unions_image_c.get()
+  thm_store.get("CARD_UNIONS_IMAGE")
 }
 
 ///|
@@ -13634,7 +12861,7 @@ fn step_204() -> Unit raise {
     ),
     t1432,
   )
-  card_unions_c.set(
+  thm_store.set("CARD_UNIONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : ((A) -> Bool) -> Bool, FINITE(s) && (∀ t : (A) -> Bool, IN(t, s) → FINITE(t)) && (∀ t : (A) -> Bool, ∀ u : (A) -> Bool, IN(t, s) && IN(u, s) && !(t == u) → INTER(t, u) == {}) → CARD(UNIONS(s)) == nsum(s, CARD)"),
       t1433,
@@ -13643,12 +12870,9 @@ fn step_204() -> Unit raise {
 }
 
 ///|
-let card_unions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_UNIONS")
-
-///|
 /// `CARD_UNIONS`
 pub fn card_unions() -> @kernel.Thm {
-  card_unions_c.get()
+  thm_store.get("CARD_UNIONS")
 }
 
 ///|
@@ -13780,7 +13004,7 @@ fn step_206() -> Unit raise {
 ///|
 /// sum
 fn step_207() -> Unit raise {
-  sum_c.set(
+  thm_store.set("sum",
     @pair.new_definition(
       @term_syntax.parse_term("(sum : ((A) -> Bool, (A) -> Real) -> Real) == iterate(op_plus)"),
     ),
@@ -13788,12 +13012,9 @@ fn step_207() -> Unit raise {
 }
 
 ///|
-let sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sum")
-
-///|
 /// `sum`
 pub fn sum() -> @kernel.Thm {
-  sum_c.get()
+  thm_store.get("sum")
 }
 
 ///|
@@ -13807,7 +13028,7 @@ fn step_208() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([neutral()])), t1440),
     t1441,
   )
-  neutral_real_add_c.set(
+  thm_store.set("NEUTRAL_REAL_ADD",
     @tactics.prove(
       @term_syntax.parse_term("neutral(op_plus) == real_of_num(0)"),
       t1442,
@@ -13816,14 +13037,9 @@ fn step_208() -> Unit raise {
 }
 
 ///|
-let neutral_real_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NEUTRAL_REAL_ADD",
-)
-
-///|
 /// `NEUTRAL_REAL_ADD`
 pub fn neutral_real_add() -> @kernel.Thm {
-  neutral_real_add_c.get()
+  thm_store.get("NEUTRAL_REAL_ADD")
 }
 
 ///|
@@ -13833,20 +13049,15 @@ fn step_209() -> Unit raise {
     @simp.rewrite_tac(@list.List([monoidal(), neutral_real_add()])),
     @calc_rat.real_arith_tac,
   )
-  monoidal_real_add_c.set(
+  thm_store.set("MONOIDAL_REAL_ADD",
     @tactics.prove(@term_syntax.parse_term("(monoidal : ((Real, Real) -> Real) -> Bool)(op_plus)"), t1443),
   )
 }
 
 ///|
-let monoidal_real_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MONOIDAL_REAL_ADD",
-)
-
-///|
 /// `MONOIDAL_REAL_ADD`
 pub fn monoidal_real_add() -> @kernel.Thm {
-  monoidal_real_add_c.get()
+  thm_store.get("MONOIDAL_REAL_ADD")
 }
 
 ///|
@@ -13860,7 +13071,7 @@ fn step_210() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1444),
     t1445,
   )
-  sum_degenerate_c.set(
+  thm_store.set("SUM_DEGENERATE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, !FINITE({(x : A) | IN(x, s) && !(f(x) == real_of_num(0))}) → sum(s, f) == real_of_num(0)"),
       t1446,
@@ -13869,12 +13080,9 @@ fn step_210() -> Unit raise {
 }
 
 ///|
-let sum_degenerate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_DEGENERATE")
-
-///|
 /// `SUM_DEGENERATE`
 pub fn sum_degenerate() -> @kernel.Thm {
-  sum_degenerate_c.get()
+  thm_store.get("SUM_DEGENERATE")
 }
 
 ///|
@@ -13893,7 +13101,7 @@ fn step_211() -> Unit raise {
     ),
     t1449,
   )
-  sum_clauses_c.set(
+  thm_store.set("SUM_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (A) -> Real, sum({}, f) == real_of_num(0)) && (∀ x : B, ∀ f : (B) -> Real, ∀ s : (B) -> Bool, FINITE(s) → sum(INSERT(x, s), f) == (if IN(x, s) { sum(s, f) } else { f(x) + sum(s, f) }))"),
       t1450,
@@ -13902,12 +13110,9 @@ fn step_211() -> Unit raise {
 }
 
 ///|
-let sum_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_CLAUSES")
-
-///|
 /// `SUM_CLAUSES`
 pub fn sum_clauses() -> @kernel.Thm {
-  sum_clauses_c.get()
+  thm_store.get("SUM_CLAUSES")
 }
 
 ///|
@@ -13916,7 +13121,7 @@ fn step_212() -> Unit raise {
   let t1451 = @simp.simp_tac(
     @list.List([sum(), iterate_union(), monoidal_real_add()]),
   )
-  sum_union_c.set(
+  thm_store.set("SUM_UNION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && FINITE(t) && DISJOINT(s, t) → sum(UNION(s, t), f) == sum(s, f) + sum(t, f)"),
       t1451,
@@ -13925,12 +13130,9 @@ fn step_212() -> Unit raise {
 }
 
 ///|
-let sum_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_UNION")
-
-///|
 /// `SUM_UNION`
 pub fn sum_union() -> @kernel.Thm {
-  sum_union_c.get()
+  thm_store.get("SUM_UNION")
 }
 
 ///|
@@ -13944,7 +13146,7 @@ fn step_213() -> Unit raise {
       monoidal_real_add(),
     ]),
   )
-  sum_diff_c.set(
+  thm_store.set("SUM_DIFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && SUBSET(t, s) → sum(DIFF(s, t), f) == sum(s, f) - sum(t, f)"),
       t1452,
@@ -13953,12 +13155,9 @@ fn step_213() -> Unit raise {
 }
 
 ///|
-let sum_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_DIFF")
-
-///|
 /// `SUM_DIFF`
 pub fn sum_diff() -> @kernel.Thm {
-  sum_diff_c.get()
+  thm_store.get("SUM_DIFF")
 }
 
 ///|
@@ -13973,7 +13172,7 @@ fn step_214() -> Unit raise {
     ),
     t1454,
   )
-  sum_incl_excl_c.set(
+  thm_store.set("SUM_INCL_EXCL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ f : (A) -> Real, FINITE(s) && FINITE(t) → sum(s, f) + sum(t, f) == sum(UNION(s, t), f) + sum(INTER(s, t), f)"),
       t1455,
@@ -13982,19 +13181,16 @@ fn step_214() -> Unit raise {
 }
 
 ///|
-let sum_incl_excl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_INCL_EXCL")
-
-///|
 /// `SUM_INCL_EXCL`
 pub fn sum_incl_excl() -> @kernel.Thm {
-  sum_incl_excl_c.get()
+  thm_store.get("SUM_INCL_EXCL")
 }
 
 ///|
 /// SUM_SUPPORT
 fn step_215() -> Unit raise {
   let t1456 = @simp.simp_tac(@list.List([sum(), iterate(), support_support()]))
-  sum_support_c.set(
+  thm_store.set("SUM_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, sum(support(op_plus, f, s), f) == sum(s, f)"),
       t1456,
@@ -14003,12 +13199,9 @@ fn step_215() -> Unit raise {
 }
 
 ///|
-let sum_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_SUPPORT")
-
-///|
 /// `SUM_SUPPORT`
 pub fn sum_support() -> @kernel.Thm {
-  sum_support_c.get()
+  thm_store.get("SUM_SUPPORT")
 }
 
 ///|
@@ -14017,7 +13210,7 @@ fn step_216() -> Unit raise {
   let t1457 = @simp.simp_tac(
     @list.List([sum(), iterate_op(), monoidal_real_add()]),
   )
-  sum_add_c.set(
+  thm_store.set("SUM_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) → sum(s, (x : A) => f(x) + g(x)) == sum(s, f) + sum(s, g)"),
       t1457,
@@ -14026,12 +13219,9 @@ fn step_216() -> Unit raise {
 }
 
 ///|
-let sum_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_ADD")
-
-///|
 /// `SUM_ADD`
 pub fn sum_add() -> @kernel.Thm {
-  sum_add_c.get()
+  thm_store.get("SUM_ADD")
 }
 
 ///|
@@ -14049,7 +13239,7 @@ fn step_217() -> Unit raise {
     ),
     t1460,
   )
-  sum_add_gen_c.set(
+  thm_store.set("SUM_ADD_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, FINITE({(x : A) | IN(x, s) && !(f(x) == real_of_num(0))}) && FINITE({(x : A) | IN(x, s) && !(g(x) == real_of_num(0))}) → sum(s, (x : A) => f(x) + g(x)) == sum(s, f) + sum(s, g)"),
       t1461,
@@ -14058,12 +13248,9 @@ fn step_217() -> Unit raise {
 }
 
 ///|
-let sum_add_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_ADD_GEN")
-
-///|
 /// `SUM_ADD_GEN`
 pub fn sum_add_gen() -> @kernel.Thm {
-  sum_add_gen_c.get()
+  thm_store.get("SUM_ADD_GEN")
 }
 
 ///|
@@ -14076,7 +13263,7 @@ fn step_218() -> Unit raise {
     @simp.rewrite_tac(@list.List([sum(), @equal.gsym(neutral_real_add())])),
     t1462,
   )
-  sum_eq_0_c.set(
+  thm_store.set("SUM_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == real_of_num(0)) → sum(s, f) == real_of_num(0)"),
       t1463,
@@ -14085,19 +13272,16 @@ fn step_218() -> Unit raise {
 }
 
 ///|
-let sum_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_EQ_0")
-
-///|
 /// `SUM_EQ_0`
 pub fn sum_eq_0() -> @kernel.Thm {
-  sum_eq_0_c.get()
+  thm_store.get("SUM_EQ_0")
 }
 
 ///|
 /// SUM_0
 fn step_219() -> Unit raise {
   let t1464 = @simp.simp_tac(@list.List([sum_eq_0()]))
-  sum_0_c.set(
+  thm_store.set("SUM_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, sum(s, (n : A) => real_of_num(0)) == real_of_num(0)"),
       t1464,
@@ -14106,12 +13290,9 @@ fn step_219() -> Unit raise {
 }
 
 ///|
-let sum_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_0")
-
-///|
 /// `SUM_0`
 pub fn sum_0() -> @kernel.Thm {
-  sum_0_c.get()
+  thm_store.get("SUM_0")
 }
 
 ///|
@@ -14239,7 +13420,7 @@ fn step_220() -> Unit raise {
     ),
     t1480,
   )
-  sum_lmul_c.set(
+  thm_store.set("SUM_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ c : Real, ∀ s : (A) -> Bool, sum(s, (x : A) => c * f(x)) == c * sum(s, f)"),
       t1481,
@@ -14248,12 +13429,9 @@ fn step_220() -> Unit raise {
 }
 
 ///|
-let sum_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_LMUL")
-
-///|
 /// `SUM_LMUL`
 pub fn sum_lmul() -> @kernel.Thm {
-  sum_lmul_c.get()
+  thm_store.get("SUM_LMUL")
 }
 
 ///|
@@ -14264,7 +13442,7 @@ fn step_221() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@realax.real_mul_sym()])),
     t1482,
   )
-  sum_rmul_c.set(
+  thm_store.set("SUM_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ c : Real, ∀ s : (A) -> Bool, sum(s, (x : A) => f(x) * c) == sum(s, f) * c"),
       t1483,
@@ -14273,12 +13451,9 @@ fn step_221() -> Unit raise {
 }
 
 ///|
-let sum_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_RMUL")
-
-///|
 /// `SUM_RMUL`
 pub fn sum_rmul() -> @kernel.Thm {
-  sum_rmul_c.get()
+  thm_store.get("SUM_RMUL")
 }
 
 ///|
@@ -14291,7 +13466,7 @@ fn step_222() -> Unit raise {
     ),
     t1484,
   )
-  sum_neg_c.set(
+  thm_store.set("SUM_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, sum(s, (x : A) => -f(x)) == -sum(s, f)"),
       t1485,
@@ -14300,12 +13475,9 @@ fn step_222() -> Unit raise {
 }
 
 ///|
-let sum_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_NEG")
-
-///|
 /// `SUM_NEG`
 pub fn sum_neg() -> @kernel.Thm {
-  sum_neg_c.get()
+  thm_store.get("SUM_NEG")
 }
 
 ///|
@@ -14316,7 +13488,7 @@ fn step_223() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@realax.real_sub()])),
     t1486,
   )
-  sum_sub_c.set(
+  thm_store.set("SUM_SUB",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) → sum(s, (x : A) => f(x) - g(x)) == sum(s, f) - sum(s, g)"),
       t1487,
@@ -14325,12 +13497,9 @@ fn step_223() -> Unit raise {
 }
 
 ///|
-let sum_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_SUB")
-
-///|
 /// `SUM_SUB`
 pub fn sum_sub() -> @kernel.Thm {
-  sum_sub_c.get()
+  thm_store.get("SUM_SUB")
 }
 
 ///|
@@ -14358,7 +13527,7 @@ fn step_224() -> Unit raise {
     ),
     t1489,
   )
-  sum_le_c.set(
+  thm_store.set("SUM_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → f(x) <= g(x)) → sum(s, f) <= sum(s, g)"),
       t1490,
@@ -14367,12 +13536,9 @@ fn step_224() -> Unit raise {
 }
 
 ///|
-let sum_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_LE")
-
-///|
 /// `SUM_LE`
 pub fn sum_le() -> @kernel.Thm {
-  sum_le_c.get()
+  thm_store.get("SUM_LE")
 }
 
 ///|
@@ -14563,7 +13729,7 @@ fn step_225() -> Unit raise {
     ),
     t1506,
   )
-  sum_lt_c.set(
+  thm_store.set("SUM_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → f(x) <= g(x)) && (∃ x : A, IN(x, s) && f(x) < g(x)) → sum(s, f) < sum(s, g)"),
       t1507,
@@ -14572,12 +13738,9 @@ fn step_225() -> Unit raise {
 }
 
 ///|
-let sum_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_LT")
-
-///|
 /// `SUM_LT`
 pub fn sum_lt() -> @kernel.Thm {
-  sum_lt_c.get()
+  thm_store.get("SUM_LT")
 }
 
 ///|
@@ -14586,7 +13749,7 @@ fn step_226() -> Unit raise {
   let t1508 = @meson.meson_tac(
     @list.List([@sets.member_not_empty(), @realarith.real_lt_imp_le(), sum_lt()]),
   )
-  sum_lt_all_c.set(
+  thm_store.set("SUM_LT_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → f(x) < g(x)) → sum(s, f) < sum(s, g)"),
       t1508,
@@ -14595,12 +13758,9 @@ fn step_226() -> Unit raise {
 }
 
 ///|
-let sum_lt_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_LT_ALL")
-
-///|
 /// `SUM_LT_ALL`
 pub fn sum_lt_all() -> @kernel.Thm {
-  sum_lt_all_c.get()
+  thm_store.get("SUM_LT_ALL")
 }
 
 ///|
@@ -14629,7 +13789,7 @@ fn step_227() -> Unit raise {
     ),
     t1513,
   )
-  sum_pos_lt_c.set(
+  thm_store.set("SUM_POS_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → real_of_num(0) <= f(x)) && (∃ x : A, IN(x, s) && real_of_num(0) < f(x)) → real_of_num(0) < sum(s, f)"),
       t1514,
@@ -14638,12 +13798,9 @@ fn step_227() -> Unit raise {
 }
 
 ///|
-let sum_pos_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_POS_LT")
-
-///|
 /// `SUM_POS_LT`
 pub fn sum_pos_lt() -> @kernel.Thm {
-  sum_pos_lt_c.get()
+  thm_store.get("SUM_POS_LT")
 }
 
 ///|
@@ -14657,7 +13814,7 @@ fn step_228() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1515),
     t1516,
   )
-  sum_pos_lt_all_c.set(
+  thm_store.set("SUM_POS_LT_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Real, FINITE(s) && !(s == {}) && (∀ i : A, IN(i, s) → real_of_num(0) < f(i)) → real_of_num(0) < sum(s, f)"),
       t1517,
@@ -14666,12 +13823,9 @@ fn step_228() -> Unit raise {
 }
 
 ///|
-let sum_pos_lt_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_POS_LT_ALL")
-
-///|
 /// `SUM_POS_LT_ALL`
 pub fn sum_pos_lt_all() -> @kernel.Thm {
-  sum_pos_lt_all_c.get()
+  thm_store.get("SUM_POS_LT_ALL")
 }
 
 ///|
@@ -14683,7 +13837,7 @@ fn step_229() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([sum()])), t1518),
     t1519,
   )
-  sum_eq_c.set(
+  thm_store.set("SUM_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == g(x)) → sum(s, f) == sum(s, g)"),
       t1520,
@@ -14692,12 +13846,9 @@ fn step_229() -> Unit raise {
 }
 
 ///|
-let sum_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_EQ")
-
-///|
 /// `SUM_EQ`
 pub fn sum_eq() -> @kernel.Thm {
-  sum_eq_c.get()
+  thm_store.get("SUM_EQ")
 }
 
 ///|
@@ -14720,7 +13871,7 @@ fn step_230() -> Unit raise {
     ),
     t1521,
   )
-  sum_abs_c.set(
+  thm_store.set("SUM_ABS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) → abs(sum(s, f)) <= sum(s, (x : A) => abs(f(x)))"),
       t1522,
@@ -14729,12 +13880,9 @@ fn step_230() -> Unit raise {
 }
 
 ///|
-let sum_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_ABS")
-
-///|
 /// `SUM_ABS`
 pub fn sum_abs() -> @kernel.Thm {
-  sum_abs_c.get()
+  thm_store.get("SUM_ABS")
 }
 
 ///|
@@ -14758,7 +13906,7 @@ fn step_231() -> Unit raise {
     ),
     t1527,
   )
-  sum_abs_le_c.set(
+  thm_store.set("SUM_ABS_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → abs(f(x)) <= g(x)) → abs(sum(s, f)) <= sum(s, g)"),
       t1528,
@@ -14767,12 +13915,9 @@ fn step_231() -> Unit raise {
 }
 
 ///|
-let sum_abs_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_ABS_LE")
-
-///|
 /// `SUM_ABS_LE`
 pub fn sum_abs_le() -> @kernel.Thm {
-  sum_abs_le_c.get()
+  thm_store.get("SUM_ABS_LE")
 }
 
 ///|
@@ -14799,7 +13944,7 @@ fn step_232() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  sum_const_c.set(
+  thm_store.set("SUM_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Real, ∀ s : (A) -> Bool, FINITE(s) → sum(s, (n : A) => c) == real_of_num(CARD(s)) * c"),
       t1531,
@@ -14808,12 +13953,9 @@ fn step_232() -> Unit raise {
 }
 
 ///|
-let sum_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_CONST")
-
-///|
 /// `SUM_CONST`
 pub fn sum_const() -> @kernel.Thm {
-  sum_const_c.get()
+  thm_store.get("SUM_CONST")
 }
 
 ///|
@@ -14852,7 +13994,7 @@ fn step_233() -> Unit raise {
     ),
     t1539,
   )
-  sum_pos_le_c.set(
+  thm_store.set("SUM_POS_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → real_of_num(0) <= (f : (A) -> Real)(x)) → real_of_num(0) <= sum(s, f)"),
       t1540,
@@ -14861,12 +14003,9 @@ fn step_233() -> Unit raise {
 }
 
 ///|
-let sum_pos_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_POS_LE")
-
-///|
 /// `SUM_POS_LE`
 pub fn sum_pos_le() -> @kernel.Thm {
-  sum_pos_le_c.get()
+  thm_store.get("SUM_POS_LE")
 }
 
 ///|
@@ -14898,7 +14037,7 @@ fn step_234() -> Unit raise {
     ),
     t1544,
   )
-  sum_pos_bound_c.set(
+  thm_store.set("SUM_POS_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ b : Real, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → real_of_num(0) <= f(x)) && sum(s, f) <= b → (∀ x : A, IN(x, s) → f(x) <= b)"),
       t1545,
@@ -14907,12 +14046,9 @@ fn step_234() -> Unit raise {
 }
 
 ///|
-let sum_pos_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_POS_BOUND")
-
-///|
 /// `SUM_POS_BOUND`
 pub fn sum_pos_bound() -> @kernel.Thm {
-  sum_pos_bound_c.get()
+  thm_store.get("SUM_POS_BOUND")
 }
 
 ///|
@@ -14923,7 +14059,7 @@ fn step_235() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_le_antisym())])),
     t1546,
   )
-  sum_pos_eq_0_c.set(
+  thm_store.set("SUM_POS_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → real_of_num(0) <= f(x)) && sum(s, f) == real_of_num(0) → (∀ x : A, IN(x, s) → f(x) == real_of_num(0))"),
       t1547,
@@ -14932,12 +14068,9 @@ fn step_235() -> Unit raise {
 }
 
 ///|
-let sum_pos_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_POS_EQ_0")
-
-///|
 /// `SUM_POS_EQ_0`
 pub fn sum_pos_eq_0() -> @kernel.Thm {
-  sum_pos_eq_0_c.get()
+  thm_store.get("SUM_POS_EQ_0")
 }
 
 ///|
@@ -15027,7 +14160,7 @@ fn step_236() -> Unit raise {
     ),
     t1557,
   )
-  sum_zero_exists_c.set(
+  thm_store.set("SUM_ZERO_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ u : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && sum(s, u) == real_of_num(0) → (∀ i : A, IN(i, s) → u(i) == real_of_num(0)) || (∃ j : A, ∃ k : A, IN(j, s) && u(j) < real_of_num(0) && IN(k, s) && u(k) > real_of_num(0))"),
       t1558,
@@ -15036,14 +14169,9 @@ fn step_236() -> Unit raise {
 }
 
 ///|
-let sum_zero_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_ZERO_EXISTS",
-)
-
-///|
 /// `SUM_ZERO_EXISTS`
 pub fn sum_zero_exists() -> @kernel.Thm {
-  sum_zero_exists_c.get()
+  thm_store.get("SUM_ZERO_EXISTS")
 }
 
 ///|
@@ -15057,7 +14185,7 @@ fn step_237() -> Unit raise {
       monoidal_real_add(),
     ]),
   )
-  sum_delete_c.set(
+  thm_store.set("SUM_DELETE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, ∀ a : A, FINITE(s) && IN(a, s) → sum(DELETE(s, a), f) == sum(s, f) - f(a)"),
       t1559,
@@ -15066,12 +14194,9 @@ fn step_237() -> Unit raise {
 }
 
 ///|
-let sum_delete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_DELETE")
-
-///|
 /// `SUM_DELETE`
 pub fn sum_delete() -> @kernel.Thm {
-  sum_delete_c.get()
+  thm_store.get("SUM_DELETE")
 }
 
 ///|
@@ -15090,7 +14215,7 @@ fn step_238() -> Unit raise {
     ),
     t1560,
   )
-  sum_delete_cases_c.set(
+  thm_store.set("SUM_DELETE_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, ∀ a : A, FINITE(s) → sum(DELETE(s, a), f) == (if IN(a, s) { sum(s, f) - f(a) } else { sum(s, f) })"),
       t1561,
@@ -15099,14 +14224,9 @@ fn step_238() -> Unit raise {
 }
 
 ///|
-let sum_delete_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_DELETE_CASES",
-)
-
-///|
 /// `SUM_DELETE_CASES`
 pub fn sum_delete_cases() -> @kernel.Thm {
-  sum_delete_cases_c.get()
+  thm_store.get("SUM_DELETE_CASES")
 }
 
 ///|
@@ -15120,18 +14240,15 @@ fn step_239() -> Unit raise {
       @calc_int.real_add_rid(),
     ]),
   )
-  sum_sing_c.set(
+  thm_store.set("SUM_SING",
     @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ x : A, sum({x}, f) == f(x)"), t1562),
   )
 }
 
 ///|
-let sum_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_SING")
-
-///|
 /// `SUM_SING`
 pub fn sum_sing() -> @kernel.Thm {
-  sum_sing_c.get()
+  thm_store.get("SUM_SING")
 }
 
 ///|
@@ -15142,7 +14259,7 @@ fn step_240() -> Unit raise {
     @simp.rewrite_tac(@list.List([sum(), @equal.gsym(neutral_real_add())])),
     t1563,
   )
-  sum_delta_c.set(
+  thm_store.set("SUM_DELTA",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : A, sum(s, (x : A) => if x == a { (b : Real) } else { real_of_num(0) }) == (if IN(a, s) { b } else { real_of_num(0) })"),
       t1564,
@@ -15151,12 +14268,9 @@ fn step_240() -> Unit raise {
 }
 
 ///|
-let sum_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_DELTA")
-
-///|
 /// `SUM_DELTA`
 pub fn sum_delta() -> @kernel.Thm {
-  sum_delta_c.get()
+  thm_store.get("SUM_DELTA")
 }
 
 ///|
@@ -15178,7 +14292,7 @@ fn step_241() -> Unit raise {
     ),
     t1566,
   )
-  sum_swap_c.set(
+  thm_store.set("SUM_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A, B) -> Real, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) → sum(s, (i : A) => sum(t, f(i))) == sum(t, (j : B) => sum(s, (i : A) => f(i, j)))"),
       t1567,
@@ -15187,12 +14301,9 @@ fn step_241() -> Unit raise {
 }
 
 ///|
-let sum_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_SWAP")
-
-///|
 /// `SUM_SWAP`
 pub fn sum_swap() -> @kernel.Thm {
-  sum_swap_c.get()
+  thm_store.get("SUM_SWAP")
 }
 
 ///|
@@ -15207,7 +14318,7 @@ fn step_242() -> Unit raise {
     ),
     t1569,
   )
-  sum_image_c.set(
+  thm_store.set("SUM_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> Real, ∀ s : (A) -> Bool, (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) → sum(IMAGE(f, s), g) == sum(s, o(g, f))"),
       t1570,
@@ -15216,12 +14327,9 @@ fn step_242() -> Unit raise {
 }
 
 ///|
-let sum_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_IMAGE")
-
-///|
 /// `SUM_IMAGE`
 pub fn sum_image() -> @kernel.Thm {
-  sum_image_c.get()
+  thm_store.get("SUM_IMAGE")
 }
 
 ///|
@@ -15235,7 +14343,7 @@ fn step_243() -> Unit raise {
       monoidal_real_add(),
     ]),
   )
-  sum_superset_c.set(
+  thm_store.set("SUM_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, SUBSET(u, v) && (∀ x : A, IN(x, v) && !IN(x, u) → f(x) == real_of_num(0)) → sum(v, f) == sum(u, f)"),
       t1571,
@@ -15244,12 +14352,9 @@ fn step_243() -> Unit raise {
 }
 
 ///|
-let sum_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_SUPERSET")
-
-///|
 /// `SUM_SUPERSET`
 pub fn sum_superset() -> @kernel.Thm {
-  sum_superset_c.get()
+  thm_store.get("SUM_SUPERSET")
 }
 
 ///|
@@ -15261,7 +14366,7 @@ fn step_244() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([sum()])), t1572),
     t1573,
   )
-  sum_univ_c.set(
+  thm_store.set("SUM_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, SUBSET(support(op_plus, f, UNIV), s) → sum(s, f) == sum(UNIV, f)"),
       t1574,
@@ -15270,12 +14375,9 @@ fn step_244() -> Unit raise {
 }
 
 ///|
-let sum_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_UNIV")
-
-///|
 /// `SUM_UNIV`
 pub fn sum_univ() -> @kernel.Thm {
-  sum_univ_c.get()
+  thm_store.get("SUM_UNIV")
 }
 
 ///|
@@ -15298,7 +14400,7 @@ fn step_245() -> Unit raise {
     ),
     t1578,
   )
-  sum_union_rzero_c.set(
+  thm_store.set("SUM_UNION_RZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, FINITE(u) && (∀ x : A, IN(x, v) && !IN(x, u) → f(x) == real_of_num(0)) → sum(UNION(u, v), f) == sum(u, f)"),
       t1579,
@@ -15307,14 +14409,9 @@ fn step_245() -> Unit raise {
 }
 
 ///|
-let sum_union_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_UNION_RZERO",
-)
-
-///|
 /// `SUM_UNION_RZERO`
 pub fn sum_union_rzero() -> @kernel.Thm {
-  sum_union_rzero_c.get()
+  thm_store.get("SUM_UNION_RZERO")
 }
 
 ///|
@@ -15323,7 +14420,7 @@ fn step_246() -> Unit raise {
   let t1580 = @meson.meson_tac(
     @list.List([sum_union_rzero(), @sets.union_comm()]),
   )
-  sum_union_lzero_c.set(
+  thm_store.set("SUM_UNION_LZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, FINITE(v) && (∀ x : A, IN(x, u) && !IN(x, v) → f(x) == real_of_num(0)) → sum(UNION(u, v), f) == sum(v, f)"),
       t1580,
@@ -15332,14 +14429,9 @@ fn step_246() -> Unit raise {
 }
 
 ///|
-let sum_union_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_UNION_LZERO",
-)
-
-///|
 /// `SUM_UNION_LZERO`
 pub fn sum_union_lzero() -> @kernel.Thm {
-  sum_union_lzero_c.get()
+  thm_store.get("SUM_UNION_LZERO")
 }
 
 ///|
@@ -15351,7 +14443,7 @@ fn step_247() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1581),
     t1582,
   )
-  sum_restrict_c.set(
+  thm_store.set("SUM_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) → sum(s, (x : A) => if IN(x, s) { f(x) } else { real_of_num(0) }) == sum(s, f)"),
       t1583,
@@ -15360,19 +14452,16 @@ fn step_247() -> Unit raise {
 }
 
 ///|
-let sum_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_RESTRICT")
-
-///|
 /// `SUM_RESTRICT`
 pub fn sum_restrict() -> @kernel.Thm {
-  sum_restrict_c.get()
+  thm_store.get("SUM_RESTRICT")
 }
 
 ///|
 /// SUM_BOUND
 fn step_248() -> Unit raise {
   let t1584 = @simp.simp_tac(@list.List([@equal.gsym(sum_const()), sum_le()]))
-  sum_bound_c.set(
+  thm_store.set("SUM_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Real, ∀ b : Real, FINITE(s) && (∀ x : A, IN(x, s) → f(x) <= b) → sum(s, f) <= real_of_num(CARD(s)) * b"),
       t1584,
@@ -15381,12 +14470,9 @@ fn step_248() -> Unit raise {
 }
 
 ///|
-let sum_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_BOUND")
-
-///|
 /// `SUM_BOUND`
 pub fn sum_bound() -> @kernel.Thm {
-  sum_bound_c.get()
+  thm_store.get("SUM_BOUND")
 }
 
 ///|
@@ -15401,7 +14487,7 @@ fn step_249() -> Unit raise {
       @sets.has_size(),
     ]),
   )
-  sum_bound_gen_c.set(
+  thm_store.set("SUM_BOUND_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Real, ∀ b : Real, FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → f(x) <= b / real_of_num(CARD(s))) → sum(s, f) <= b"),
       t1585,
@@ -15410,12 +14496,9 @@ fn step_249() -> Unit raise {
 }
 
 ///|
-let sum_bound_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_BOUND_GEN")
-
-///|
 /// `SUM_BOUND_GEN`
 pub fn sum_bound_gen() -> @kernel.Thm {
-  sum_bound_gen_c.get()
+  thm_store.get("SUM_BOUND_GEN")
 }
 
 ///|
@@ -15431,7 +14514,7 @@ fn step_250() -> Unit raise {
     ),
     t1588,
   )
-  sum_abs_bound_c.set(
+  thm_store.set("SUM_ABS_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Real, ∀ b : Real, FINITE(s) && (∀ x : A, IN(x, s) → abs(f(x)) <= b) → abs(sum(s, f)) <= real_of_num(CARD(s)) * b"),
       t1589,
@@ -15440,12 +14523,9 @@ fn step_250() -> Unit raise {
 }
 
 ///|
-let sum_abs_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_ABS_BOUND")
-
-///|
 /// `SUM_ABS_BOUND`
 pub fn sum_abs_bound() -> @kernel.Thm {
-  sum_abs_bound_c.get()
+  thm_store.get("SUM_ABS_BOUND")
 }
 
 ///|
@@ -15475,7 +14555,7 @@ fn step_251() -> Unit raise {
     ),
     t1595,
   )
-  sum_bound_lt_c.set(
+  thm_store.set("SUM_BOUND_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Real, ∀ b : Real, FINITE(s) && (∀ x : A, IN(x, s) → f(x) <= b) && (∃ x : A, IN(x, s) && f(x) < b) → sum(s, f) < real_of_num(CARD(s)) * b"),
       t1596,
@@ -15484,12 +14564,9 @@ fn step_251() -> Unit raise {
 }
 
 ///|
-let sum_bound_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_BOUND_LT")
-
-///|
 /// `SUM_BOUND_LT`
 pub fn sum_bound_lt() -> @kernel.Thm {
-  sum_bound_lt_c.get()
+  thm_store.get("SUM_BOUND_LT")
 }
 
 ///|
@@ -15502,7 +14579,7 @@ fn step_252() -> Unit raise {
       sum_bound_lt(),
     ]),
   )
-  sum_bound_lt_all_c.set(
+  thm_store.set("SUM_BOUND_LT_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Real, ∀ b : Real, FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → f(x) < b) → sum(s, f) < real_of_num(CARD(s)) * b"),
       t1597,
@@ -15511,14 +14588,9 @@ fn step_252() -> Unit raise {
 }
 
 ///|
-let sum_bound_lt_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_BOUND_LT_ALL",
-)
-
-///|
 /// `SUM_BOUND_LT_ALL`
 pub fn sum_bound_lt_all() -> @kernel.Thm {
-  sum_bound_lt_all_c.get()
+  thm_store.get("SUM_BOUND_LT_ALL")
 }
 
 ///|
@@ -15533,7 +14605,7 @@ fn step_253() -> Unit raise {
       @sets.has_size(),
     ]),
   )
-  sum_bound_lt_gen_c.set(
+  thm_store.set("SUM_BOUND_LT_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Real, ∀ b : Real, FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → f(x) < b / real_of_num(CARD(s))) → sum(s, f) < b"),
       t1598,
@@ -15542,14 +14614,9 @@ fn step_253() -> Unit raise {
 }
 
 ///|
-let sum_bound_lt_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_BOUND_LT_GEN",
-)
-
-///|
 /// `SUM_BOUND_LT_GEN`
 pub fn sum_bound_lt_gen() -> @kernel.Thm {
-  sum_bound_lt_gen_c.get()
+  thm_store.get("SUM_BOUND_LT_GEN")
 }
 
 ///|
@@ -15563,7 +14630,7 @@ fn step_254() -> Unit raise {
       @sets.subset_union(),
     ]),
   )
-  sum_union_eq_c.set(
+  thm_store.set("SUM_UNION_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ u : (A) -> Bool, FINITE(u) && INTER(s, t) == {} && UNION(s, t) == u → sum(s, (f : (A) -> Real)) + sum(t, f) == sum(u, f)"),
       t1599,
@@ -15572,19 +14639,16 @@ fn step_254() -> Unit raise {
 }
 
 ///|
-let sum_union_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_UNION_EQ")
-
-///|
 /// `SUM_UNION_EQ`
 pub fn sum_union_eq() -> @kernel.Thm {
-  sum_union_eq_c.get()
+  thm_store.get("SUM_UNION_EQ")
 }
 
 ///|
 /// SUM_EQ_SUPERSET
 fn step_255() -> Unit raise {
   let t1600 = @meson.meson_tac(@list.List([sum_superset(), sum_eq()]))
-  sum_eq_superset_c.set(
+  thm_store.set("SUM_EQ_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(t) && SUBSET(t, s) && (∀ x : A, IN(x, t) → f(x) == (g : (A) -> Real)(x)) && (∀ x : A, IN(x, s) && !IN(x, t) → f(x) == real_of_num(0)) → sum(s, f) == sum(t, g)"),
       t1600,
@@ -15593,14 +14657,9 @@ fn step_255() -> Unit raise {
 }
 
 ///|
-let sum_eq_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_EQ_SUPERSET",
-)
-
-///|
 /// `SUM_EQ_SUPERSET`
 pub fn sum_eq_superset() -> @kernel.Thm {
-  sum_eq_superset_c.get()
+  thm_store.get("SUM_EQ_SUPERSET")
 }
 
 ///|
@@ -15615,7 +14674,7 @@ fn step_256() -> Unit raise {
     ),
     t1602,
   )
-  sum_restrict_set_c.set(
+  thm_store.set("SUM_RESTRICT_SET",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ s : (A) -> Bool, ∀ f : (A) -> Real, sum({(x : A) | IN(x, s) && P(x)}, f) == sum(s, (x : A) => if P(x) { f(x) } else { real_of_num(0) })"),
       t1603,
@@ -15624,14 +14683,9 @@ fn step_256() -> Unit raise {
 }
 
 ///|
-let sum_restrict_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_RESTRICT_SET",
-)
-
-///|
 /// `SUM_RESTRICT_SET`
 pub fn sum_restrict_set() -> @kernel.Thm {
-  sum_restrict_set_c.get()
+  thm_store.get("SUM_RESTRICT_SET")
 }
 
 ///|
@@ -15666,7 +14720,7 @@ fn step_257() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1604),
     t1607,
   )
-  sum_sum_restrict_c.set(
+  thm_store.set("SUM_SUM_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, B) -> Bool, ∀ f : (A, B) -> Real, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) → sum(s, (x : A) => sum({(y : B) | IN(y, t) && R(x, y)}, (y : B) => f(x, y))) == sum(t, (y : B) => sum({(x : A) | IN(x, s) && R(x, y)}, (x : A) => f(x, y)))"),
       t1608,
@@ -15675,14 +14729,9 @@ fn step_257() -> Unit raise {
 }
 
 ///|
-let sum_sum_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_SUM_RESTRICT",
-)
-
-///|
 /// `SUM_SUM_RESTRICT`
 pub fn sum_sum_restrict() -> @kernel.Thm {
-  sum_sum_restrict_c.get()
+  thm_store.get("SUM_SUM_RESTRICT")
 }
 
 ///|
@@ -15691,7 +14740,7 @@ fn step_258() -> Unit raise {
   let t1609 = @simp.simp_tac(
     @list.List([sum_const(), @realarith.real_mul_rid()]),
   )
-  card_eq_sum_c.set(
+  thm_store.set("CARD_EQ_SUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) → real_of_num(CARD(s)) == sum(s, (x : A) => real_of_num(1))"),
       t1609,
@@ -15700,12 +14749,9 @@ fn step_258() -> Unit raise {
 }
 
 ///|
-let card_eq_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_EQ_SUM")
-
-///|
 /// `CARD_EQ_SUM`
 pub fn card_eq_sum() -> @kernel.Thm {
-  card_eq_sum_c.get()
+  thm_store.get("CARD_EQ_SUM")
 }
 
 ///|
@@ -15835,7 +14881,7 @@ fn step_259() -> Unit raise {
     ),
     t1626,
   )
-  sum_multicount_gen_c.set(
+  thm_store.set("SUM_MULTICOUNT_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, B) -> Bool, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ k : (B) -> Num, FINITE(s) && FINITE(t) && (∀ j : B, IN(j, t) → CARD({(i : A) | IN(i, s) && R(i, j)}) == k(j)) → sum(s, (i : A) => real_of_num(CARD({(j : B) | IN(j, t) && R(i, j)}))) == sum(t, (i : B) => real_of_num(k(i)))"),
       t1627,
@@ -15844,14 +14890,9 @@ fn step_259() -> Unit raise {
 }
 
 ///|
-let sum_multicount_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_MULTICOUNT_GEN",
-)
-
-///|
 /// `SUM_MULTICOUNT_GEN`
 pub fn sum_multicount_gen() -> @kernel.Thm {
-  sum_multicount_gen_c.get()
+  thm_store.get("SUM_MULTICOUNT_GEN")
 }
 
 ///|
@@ -15879,7 +14920,7 @@ fn step_260() -> Unit raise {
     ),
     t1633,
   )
-  sum_multicount_c.set(
+  thm_store.set("SUM_MULTICOUNT",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, B) -> Bool, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ k : Num, FINITE(s) && FINITE(t) && (∀ j : B, IN(j, t) → CARD({(i : A) | IN(i, s) && R(i, j)}) == k) → sum(s, (i : A) => real_of_num(CARD({(j : B) | IN(j, t) && R(i, j)}))) == real_of_num(k * CARD(t))"),
       t1634,
@@ -15888,12 +14929,9 @@ fn step_260() -> Unit raise {
 }
 
 ///|
-let sum_multicount_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_MULTICOUNT")
-
-///|
 /// `SUM_MULTICOUNT`
 pub fn sum_multicount() -> @kernel.Thm {
-  sum_multicount_c.get()
+  thm_store.get("SUM_MULTICOUNT")
 }
 
 ///|
@@ -15905,7 +14943,7 @@ fn step_261() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([sum()])), t1635),
     t1636,
   )
-  sum_image_gen_c.set(
+  thm_store.set("SUM_IMAGE_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) → sum(s, g) == sum(IMAGE(f, s), (y : B) => sum({(x : A) | IN(x, s) && f(x) == y}, g))"),
       t1637,
@@ -15914,12 +14952,9 @@ fn step_261() -> Unit raise {
 }
 
 ///|
-let sum_image_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_IMAGE_GEN")
-
-///|
 /// `SUM_IMAGE_GEN`
 pub fn sum_image_gen() -> @kernel.Thm {
-  sum_image_gen_c.get()
+  thm_store.get("SUM_IMAGE_GEN")
 }
 
 ///|
@@ -16010,7 +15045,7 @@ fn step_262() -> Unit raise {
     ),
     t1650,
   )
-  sum_group_c.set(
+  thm_store.set("SUM_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && SUBSET(IMAGE(f, s), t) → sum(t, (y : B) => sum({(x : A) | IN(x, s) && f(x) == y}, g)) == sum(s, g)"),
       t1651,
@@ -16019,12 +15054,9 @@ fn step_262() -> Unit raise {
 }
 
 ///|
-let sum_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_GROUP")
-
-///|
 /// `SUM_GROUP`
 pub fn sum_group() -> @kernel.Thm {
-  sum_group_c.get()
+  thm_store.get("SUM_GROUP")
 }
 
 ///|
@@ -16151,7 +15183,7 @@ fn step_263() -> Unit raise {
     ),
     t1666,
   )
-  sum_group_relation_c.set(
+  thm_store.set("SUM_GROUP_RELATION",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, B) -> Bool, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → existsunique((y : B) => IN(y, t) && R(x, y))) → sum(t, (y : B) => sum({(x : A) | IN(x, s) && R(x, y)}, g)) == sum(s, g)"),
       t1667,
@@ -16160,14 +15192,9 @@ fn step_263() -> Unit raise {
 }
 
 ///|
-let sum_group_relation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_GROUP_RELATION",
-)
-
-///|
 /// `SUM_GROUP_RELATION`
 pub fn sum_group_relation() -> @kernel.Thm {
-  sum_group_relation_c.get()
+  thm_store.get("SUM_GROUP_RELATION")
 }
 
 ///|
@@ -16187,7 +15214,7 @@ fn step_264() -> Unit raise {
     ),
     t1668,
   )
-  real_of_num_sum_c.set(
+  thm_store.set("REAL_OF_NUM_SUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) → real_of_num(nsum(s, f)) == sum(s, (x : A) => real_of_num(f(x)))"),
       t1669,
@@ -16196,14 +15223,9 @@ fn step_264() -> Unit raise {
 }
 
 ///|
-let real_of_num_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_OF_NUM_SUM",
-)
-
-///|
 /// `REAL_OF_NUM_SUM`
 pub fn real_of_num_sum() -> @kernel.Thm {
-  real_of_num_sum_c.get()
+  thm_store.get("REAL_OF_NUM_SUM")
 }
 
 ///|
@@ -16357,7 +15379,7 @@ fn step_265() -> Unit raise {
     ),
     t1687,
   )
-  sum_subset_c.set(
+  thm_store.set("SUM_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ f : (A) -> Real, FINITE(u) && FINITE(v) && (∀ x : A, IN(x, DIFF(u, v)) → f(x) <= real_of_num(0)) && (∀ x : A, IN(x, DIFF(v, u)) → real_of_num(0) <= f(x)) → sum(u, f) <= sum(v, f)"),
       t1688,
@@ -16366,12 +15388,9 @@ fn step_265() -> Unit raise {
 }
 
 ///|
-let sum_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_SUBSET")
-
-///|
 /// `SUM_SUBSET`
 pub fn sum_subset() -> @kernel.Thm {
-  sum_subset_c.get()
+  thm_store.get("SUM_SUBSET")
 }
 
 ///|
@@ -16385,7 +15404,7 @@ fn step_266() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1689),
     t1690,
   )
-  sum_subset_simple_c.set(
+  thm_store.set("SUM_SUBSET_SIMPLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ f : (A) -> Real, FINITE(v) && SUBSET(u, v) && (∀ x : A, IN(x, DIFF(v, u)) → real_of_num(0) <= f(x)) → sum(u, f) <= sum(v, f)"),
       t1691,
@@ -16394,14 +15413,9 @@ fn step_266() -> Unit raise {
 }
 
 ///|
-let sum_subset_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_SUBSET_SIMPLE",
-)
-
-///|
 /// `SUM_SUBSET_SIMPLE`
 pub fn sum_subset_simple() -> @kernel.Thm {
-  sum_subset_simple_c.get()
+  thm_store.get("SUM_SUBSET_SIMPLE")
 }
 
 ///|
@@ -16457,7 +15471,7 @@ fn step_267() -> Unit raise {
     ),
     t1703,
   )
-  sum_mul_bound_c.set(
+  thm_store.set("SUM_MUL_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : (A) -> Real, ∀ b : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && (∀ i : A, IN(i, s) → real_of_num(0) <= a(i) && real_of_num(0) <= b(i)) → sum(s, (i : A) => a(i) * b(i)) <= sum(s, a) * sum(s, b)"),
       t1704,
@@ -16466,12 +15480,9 @@ fn step_267() -> Unit raise {
 }
 
 ///|
-let sum_mul_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_MUL_BOUND")
-
-///|
 /// `SUM_MUL_BOUND`
 pub fn sum_mul_bound() -> @kernel.Thm {
-  sum_mul_bound_c.get()
+  thm_store.get("SUM_MUL_BOUND")
 }
 
 ///|
@@ -16486,7 +15497,7 @@ fn step_268() -> Unit raise {
     ),
     t1706,
   )
-  sum_image_nonzero_c.set(
+  thm_store.set("SUM_IMAGE_NONZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : (B) -> Real, ∀ i : (A) -> B, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && !(x == y) && i(x) == i(y) → d(i(x)) == real_of_num(0)) → sum(IMAGE(i, s), d) == sum(s, o(d, i))"),
       t1707,
@@ -16495,14 +15506,9 @@ fn step_268() -> Unit raise {
 }
 
 ///|
-let sum_image_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_IMAGE_NONZERO",
-)
-
-///|
 /// `SUM_IMAGE_NONZERO`
 pub fn sum_image_nonzero() -> @kernel.Thm {
-  sum_image_nonzero_c.get()
+  thm_store.get("SUM_IMAGE_NONZERO")
 }
 
 ///|
@@ -16514,7 +15520,7 @@ fn step_269() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([sum()])), t1708),
     t1709,
   )
-  sum_bijection_c.set(
+  thm_store.set("SUM_BIJECTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ p : (A) -> A, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ y : A, IN(y, s) → existsunique((x : A) => IN(x, s) && p(x) == y)) → sum(s, f) == sum(s, o(f, p))"),
       t1710,
@@ -16523,12 +15529,9 @@ fn step_269() -> Unit raise {
 }
 
 ///|
-let sum_bijection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_BIJECTION")
-
-///|
 /// `SUM_BIJECTION`
 pub fn sum_bijection() -> @kernel.Thm {
-  sum_bijection_c.get()
+  thm_store.get("SUM_BIJECTION")
 }
 
 ///|
@@ -16540,7 +15543,7 @@ fn step_270() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([sum()])), t1711),
     t1712,
   )
-  sum_sum_product_c.set(
+  thm_store.set("SUM_SUM_PRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A, B) -> Bool, ∀ x : (A, B) -> Real, FINITE(s) && (∀ i : A, IN(i, s) → FINITE(t(i))) → sum(s, (i : A) => sum(t(i), x(i))) == sum({((i : A), (j : B)) | IN(i, s) && IN(j, t(i))}, fn { (i, j) => x(i, j) })"),
       t1713,
@@ -16549,14 +15552,9 @@ fn step_270() -> Unit raise {
 }
 
 ///|
-let sum_sum_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_SUM_PRODUCT",
-)
-
-///|
 /// `SUM_SUM_PRODUCT`
 pub fn sum_sum_product() -> @kernel.Thm {
-  sum_sum_product_c.get()
+  thm_store.get("SUM_SUM_PRODUCT")
 }
 
 ///|
@@ -16568,7 +15566,7 @@ fn step_271() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([sum()])), t1714),
     t1715,
   )
-  sum_eq_general_c.set(
+  thm_store.set("SUM_EQ_GENERAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> Real, ∀ g : (B) -> Real, ∀ h : (A) -> B, (∀ y : B, IN(y, t) → existsunique((x : A) => IN(x, s) && h(x) == y)) && (∀ x : A, IN(x, s) → IN(h(x), t) && g(h(x)) == f(x)) → sum(s, f) == sum(t, g)"),
       t1716,
@@ -16577,12 +15575,9 @@ fn step_271() -> Unit raise {
 }
 
 ///|
-let sum_eq_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_EQ_GENERAL")
-
-///|
 /// `SUM_EQ_GENERAL`
 pub fn sum_eq_general() -> @kernel.Thm {
-  sum_eq_general_c.get()
+  thm_store.get("SUM_EQ_GENERAL")
 }
 
 ///|
@@ -16594,7 +15589,7 @@ fn step_272() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([sum()])), t1717),
     t1718,
   )
-  sum_eq_general_inverses_c.set(
+  thm_store.set("SUM_EQ_GENERAL_INVERSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> Real, ∀ g : (B) -> Real, ∀ h : (A) -> B, ∀ k : (B) -> A, (∀ y : B, IN(y, t) → IN(k(y), s) && h(k(y)) == y) && (∀ x : A, IN(x, s) → IN(h(x), t) && k(h(x)) == x && g(h(x)) == f(x)) → sum(s, f) == sum(t, g)"),
       t1719,
@@ -16603,14 +15598,9 @@ fn step_272() -> Unit raise {
 }
 
 ///|
-let sum_eq_general_inverses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_EQ_GENERAL_INVERSES",
-)
-
-///|
 /// `SUM_EQ_GENERAL_INVERSES`
 pub fn sum_eq_general_inverses() -> @kernel.Thm {
-  sum_eq_general_inverses_c.get()
+  thm_store.get("SUM_EQ_GENERAL_INVERSES")
 }
 
 ///|
@@ -16622,7 +15612,7 @@ fn step_273() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([sum()])), t1720),
     t1721,
   )
-  sum_injection_c.set(
+  thm_store.set("SUM_INJECTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ p : (A) -> A, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && p(x) == p(y) → x == y) → sum(s, o(f, p)) == sum(s, f)"),
       t1722,
@@ -16631,12 +15621,9 @@ fn step_273() -> Unit raise {
 }
 
 ///|
-let sum_injection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_INJECTION")
-
-///|
 /// `SUM_INJECTION`
 pub fn sum_injection() -> @kernel.Thm {
-  sum_injection_c.get()
+  thm_store.get("SUM_INJECTION")
 }
 
 ///|
@@ -16651,7 +15638,7 @@ fn step_274() -> Unit raise {
     ),
     t1724,
   )
-  sum_union_nonzero_c.set(
+  thm_store.set("SUM_UNION_NONZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && FINITE(t) && (∀ x : A, IN(x, INTER(s, t)) → f(x) == real_of_num(0)) → sum(UNION(s, t), f) == sum(s, f) + sum(t, f)"),
       t1725,
@@ -16660,14 +15647,9 @@ fn step_274() -> Unit raise {
 }
 
 ///|
-let sum_union_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_UNION_NONZERO",
-)
-
-///|
 /// `SUM_UNION_NONZERO`
 pub fn sum_union_nonzero() -> @kernel.Thm {
-  sum_union_nonzero_c.get()
+  thm_store.get("SUM_UNION_NONZERO")
 }
 
 ///|
@@ -16829,7 +15811,7 @@ fn step_275() -> Unit raise {
     ),
     t1743,
   )
-  sum_unions_nonzero_c.set(
+  thm_store.set("SUM_UNIONS_NONZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : ((A) -> Bool) -> Bool, FINITE(s) && (∀ t : (A) -> Bool, IN(t, s) → FINITE(t)) && (∀ t1 : (A) -> Bool, ∀ t2 : (A) -> Bool, ∀ x : A, IN(t1, s) && IN(t2, s) && !(t1 == t2) && IN(x, t1) && IN(x, t2) → f(x) == real_of_num(0)) → sum(UNIONS(s), f) == sum(s, (t : (A) -> Bool) => sum(t, f))"),
       t1744,
@@ -16838,14 +15820,9 @@ fn step_275() -> Unit raise {
 }
 
 ///|
-let sum_unions_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_UNIONS_NONZERO",
-)
-
-///|
 /// `SUM_UNIONS_NONZERO`
 pub fn sum_unions_nonzero() -> @kernel.Thm {
-  sum_unions_nonzero_c.get()
+  thm_store.get("SUM_UNIONS_NONZERO")
 }
 
 ///|
@@ -16860,7 +15837,7 @@ fn step_276() -> Unit raise {
     ),
     t1746,
   )
-  sum_cases_c.set(
+  thm_store.set("SUM_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ P : (A) -> Bool, ∀ f : (A) -> Real, ∀ g : (A) -> Real, FINITE(s) → sum(s, (x : A) => if P(x) { f(x) } else { g(x) }) == sum({(x : A) | IN(x, s) && P(x)}, f) + sum({(x : A) | IN(x, s) && !P(x)}, g)"),
       t1747,
@@ -16869,12 +15846,9 @@ fn step_276() -> Unit raise {
 }
 
 ///|
-let sum_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_CASES")
-
-///|
 /// `SUM_CASES`
 pub fn sum_cases() -> @kernel.Thm {
-  sum_cases_c.get()
+  thm_store.get("SUM_CASES")
 }
 
 ///|
@@ -16905,7 +15879,7 @@ fn step_277() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  sum_cases_1_c.set(
+  thm_store.set("SUM_CASES_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : A, FINITE(s) && IN(a, s) → sum(s, (x : A) => if x == a { (y : Real) } else { (f : (A) -> Real)(x) }) == sum(s, f) + (y - f(a))"),
       t1752,
@@ -16914,12 +15888,9 @@ fn step_277() -> Unit raise {
 }
 
 ///|
-let sum_cases_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_CASES_1")
-
-///|
 /// `SUM_CASES_1`
 pub fn sum_cases_1() -> @kernel.Thm {
-  sum_cases_1_c.get()
+  thm_store.get("SUM_CASES_1")
 }
 
 ///|
@@ -17103,7 +16074,7 @@ fn step_278() -> Unit raise {
     ),
     t1778,
   )
-  sum_le_included_c.set(
+  thm_store.set("SUM_LE_INCLUDED",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ g : (B) -> Real, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ i : (B) -> A, FINITE(s) && FINITE(t) && (∀ y : B, IN(y, t) → real_of_num(0) <= g(y)) && (∀ x : A, IN(x, s) → (∃ y : B, IN(y, t) && i(y) == x && f(x) <= g(y))) → sum(s, f) <= sum(t, g)"),
       t1779,
@@ -17112,14 +16083,9 @@ fn step_278() -> Unit raise {
 }
 
 ///|
-let sum_le_included_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_LE_INCLUDED",
-)
-
-///|
 /// `SUM_LE_INCLUDED`
 pub fn sum_le_included() -> @kernel.Thm {
-  sum_le_included_c.get()
+  thm_store.get("SUM_LE_INCLUDED")
 }
 
 ///|
@@ -17145,7 +16111,7 @@ fn step_279() -> Unit raise {
     ),
     t1784,
   )
-  sum_image_le_c.set(
+  thm_store.set("SUM_IMAGE_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> Real, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → real_of_num(0) <= g(f(x))) → sum(IMAGE(f, s), g) <= sum(s, o(g, f))"),
       t1785,
@@ -17154,12 +16120,9 @@ fn step_279() -> Unit raise {
 }
 
 ///|
-let sum_image_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_IMAGE_LE")
-
-///|
 /// `SUM_IMAGE_LE`
 pub fn sum_image_le() -> @kernel.Thm {
-  sum_image_le_c.get()
+  thm_store.get("SUM_IMAGE_LE")
 }
 
 ///|
@@ -17247,7 +16210,7 @@ fn step_280() -> Unit raise {
     ),
     t1794,
   )
-  sum_closed_c.set(
+  thm_store.set("SUM_CLOSED",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Real) -> Bool, ∀ f : (A) -> Real, ∀ s : (A) -> Bool, P(real_of_num(0)) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x + y)) && (∀ a : A, IN(a, s) → P(f(a))) → P(sum(s, f))"),
       t1795,
@@ -17256,12 +16219,9 @@ fn step_280() -> Unit raise {
 }
 
 ///|
-let sum_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_CLOSED")
-
-///|
 /// `SUM_CLOSED`
 pub fn sum_closed() -> @kernel.Thm {
-  sum_closed_c.get()
+  thm_store.get("SUM_CLOSED")
 }
 
 ///|
@@ -17297,7 +16257,7 @@ fn step_281() -> Unit raise {
     ),
     t1800,
   )
-  sum_related_c.set(
+  thm_store.set("SUM_RELATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (Real, Real) -> Bool, ∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, R(real_of_num(0), real_of_num(0)) && (∀ m : Real, ∀ n : Real, ∀ m' : Real, ∀ n' : Real, R(m, n) && R(m', n') → R(m + m', n + n')) && FINITE(s) && (∀ x : A, IN(x, s) → R(f(x), g(x))) → R(sum(s, f), sum(s, g))"),
       t1801,
@@ -17306,12 +16266,9 @@ fn step_281() -> Unit raise {
 }
 
 ///|
-let sum_related_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_RELATED")
-
-///|
 /// `SUM_RELATED`
 pub fn sum_related() -> @kernel.Thm {
-  sum_related_c.get()
+  thm_store.get("SUM_RELATED")
 }
 
 ///|
@@ -17399,7 +16356,7 @@ fn step_282() -> Unit raise {
     ),
     t1810,
   )
-  sum_closed_nonempty_c.set(
+  thm_store.set("SUM_CLOSED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Real) -> Bool, ∀ f : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x + y)) && (∀ a : A, IN(a, s) → P(f(a))) → P(sum(s, f))"),
       t1811,
@@ -17408,14 +16365,9 @@ fn step_282() -> Unit raise {
 }
 
 ///|
-let sum_closed_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_CLOSED_NONEMPTY",
-)
-
-///|
 /// `SUM_CLOSED_NONEMPTY`
 pub fn sum_closed_nonempty() -> @kernel.Thm {
-  sum_closed_nonempty_c.get()
+  thm_store.get("SUM_CLOSED_NONEMPTY")
 }
 
 ///|
@@ -17451,7 +16403,7 @@ fn step_283() -> Unit raise {
     ),
     t1816,
   )
-  sum_related_nonempty_c.set(
+  thm_store.set("SUM_RELATED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (Real, Real) -> Bool, ∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, (∀ m : Real, ∀ n : Real, ∀ m' : Real, ∀ n' : Real, R(m, n) && R(m', n') → R(m + m', n + n')) && FINITE(s) && !(s == {}) && (∀ x : A, IN(x, s) → R(f(x), g(x))) → R(sum(s, f), sum(s, g))"),
       t1817,
@@ -17460,14 +16412,9 @@ fn step_283() -> Unit raise {
 }
 
 ///|
-let sum_related_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_RELATED_NONEMPTY",
-)
-
-///|
 /// `SUM_RELATED_NONEMPTY`
 pub fn sum_related_nonempty() -> @kernel.Thm {
-  sum_related_nonempty_c.get()
+  thm_store.get("SUM_RELATED_NONEMPTY")
 }
 
 ///|
@@ -17493,7 +16440,7 @@ fn step_284() -> Unit raise {
     ),
     t1821,
   )
-  real_of_num_sum_gen_c.set(
+  thm_store.set("REAL_OF_NUM_SUM_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, FINITE({(i : A) | IN(i, s) && !(f(i) == 0)}) → real_of_num(nsum(s, f)) == sum(s, (x : A) => real_of_num(f(x)))"),
       t1822,
@@ -17502,21 +16449,16 @@ fn step_284() -> Unit raise {
 }
 
 ///|
-let real_of_num_sum_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_OF_NUM_SUM_GEN",
-)
-
-///|
 /// `REAL_OF_NUM_SUM_GEN`
 pub fn real_of_num_sum_gen() -> @kernel.Thm {
-  real_of_num_sum_gen_c.get()
+  thm_store.get("REAL_OF_NUM_SUM_GEN")
 }
 
 ///|
 /// SUM_ADD_NUMSEG
 fn step_285() -> Unit raise {
   let t1823 = @simp.simp_tac(@list.List([sum_add(), finite_numseg()]))
-  sum_add_numseg_c.set(
+  thm_store.set("SUM_ADD_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ m : Num, ∀ n : Num, sum(op_dot_dot(m, n), (i : Num) => f(i) + g(i)) == sum(op_dot_dot(m, n), f) + sum(op_dot_dot(m, n), g)"),
       t1823,
@@ -17525,19 +16467,16 @@ fn step_285() -> Unit raise {
 }
 
 ///|
-let sum_add_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_ADD_NUMSEG")
-
-///|
 /// `SUM_ADD_NUMSEG`
 pub fn sum_add_numseg() -> @kernel.Thm {
-  sum_add_numseg_c.get()
+  thm_store.get("SUM_ADD_NUMSEG")
 }
 
 ///|
 /// SUM_SUB_NUMSEG
 fn step_286() -> Unit raise {
   let t1824 = @simp.simp_tac(@list.List([sum_sub(), finite_numseg()]))
-  sum_sub_numseg_c.set(
+  thm_store.set("SUM_SUB_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ m : Num, ∀ n : Num, sum(op_dot_dot(m, n), (i : Num) => f(i) - g(i)) == sum(op_dot_dot(m, n), f) - sum(op_dot_dot(m, n), g)"),
       t1824,
@@ -17546,12 +16485,9 @@ fn step_286() -> Unit raise {
 }
 
 ///|
-let sum_sub_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_SUB_NUMSEG")
-
-///|
 /// `SUM_SUB_NUMSEG`
 pub fn sum_sub_numseg() -> @kernel.Thm {
-  sum_sub_numseg_c.get()
+  thm_store.get("SUM_SUB_NUMSEG")
 }
 
 ///|
@@ -17560,7 +16496,7 @@ fn step_287() -> Unit raise {
   let t1825 = @simp.simp_tac(
     @list.List([sum_le(), finite_numseg(), in_numseg()]),
   )
-  sum_le_numseg_c.set(
+  thm_store.set("SUM_LE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) <= g(i)) → sum(op_dot_dot(m, n), f) <= sum(op_dot_dot(m, n), g)"),
       t1825,
@@ -17569,12 +16505,9 @@ fn step_287() -> Unit raise {
 }
 
 ///|
-let sum_le_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_LE_NUMSEG")
-
-///|
 /// `SUM_LE_NUMSEG`
 pub fn sum_le_numseg() -> @kernel.Thm {
-  sum_le_numseg_c.get()
+  thm_store.get("SUM_LE_NUMSEG")
 }
 
 ///|
@@ -17583,7 +16516,7 @@ fn step_288() -> Unit raise {
   let t1826 = @meson.meson_tac(
     @list.List([sum_eq(), finite_numseg(), in_numseg()]),
   )
-  sum_eq_numseg_c.set(
+  thm_store.set("SUM_EQ_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == g(i)) → sum(op_dot_dot(m, n), f) == sum(op_dot_dot(m, n), g)"),
       t1826,
@@ -17592,19 +16525,16 @@ fn step_288() -> Unit raise {
 }
 
 ///|
-let sum_eq_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_EQ_NUMSEG")
-
-///|
 /// `SUM_EQ_NUMSEG`
 pub fn sum_eq_numseg() -> @kernel.Thm {
-  sum_eq_numseg_c.get()
+  thm_store.get("SUM_EQ_NUMSEG")
 }
 
 ///|
 /// SUM_ABS_NUMSEG
 fn step_289() -> Unit raise {
   let t1827 = @simp.simp_tac(@list.List([sum_abs(), finite_numseg()]))
-  sum_abs_numseg_c.set(
+  thm_store.set("SUM_ABS_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, abs(sum(op_dot_dot(m, n), f)) <= sum(op_dot_dot(m, n), (i : Num) => abs(f(i)))"),
       t1827,
@@ -17613,12 +16543,9 @@ fn step_289() -> Unit raise {
 }
 
 ///|
-let sum_abs_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_ABS_NUMSEG")
-
-///|
 /// `SUM_ABS_NUMSEG`
 pub fn sum_abs_numseg() -> @kernel.Thm {
-  sum_abs_numseg_c.get()
+  thm_store.get("SUM_ABS_NUMSEG")
 }
 
 ///|
@@ -17627,7 +16554,7 @@ fn step_290() -> Unit raise {
   let t1828 = @simp.simp_tac(
     @list.List([sum_const(), finite_numseg(), card_numseg()]),
   )
-  sum_const_numseg_c.set(
+  thm_store.set("SUM_CONST_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Real, ∀ m : Num, ∀ n : Num, sum(op_dot_dot(m, n), (n : Num) => c) == real_of_num(n + 1 - m) * c"),
       t1828,
@@ -17636,21 +16563,16 @@ fn step_290() -> Unit raise {
 }
 
 ///|
-let sum_const_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_CONST_NUMSEG",
-)
-
-///|
 /// `SUM_CONST_NUMSEG`
 pub fn sum_const_numseg() -> @kernel.Thm {
-  sum_const_numseg_c.get()
+  thm_store.get("SUM_CONST_NUMSEG")
 }
 
 ///|
 /// SUM_EQ_0_NUMSEG
 fn step_291() -> Unit raise {
   let t1829 = @simp.simp_tac(@list.List([sum_eq_0(), in_numseg()]))
-  sum_eq_0_numseg_c.set(
+  thm_store.set("SUM_EQ_0_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == real_of_num(0)) → sum(op_dot_dot(m, n), f) == real_of_num(0)"),
       t1829,
@@ -17659,14 +16581,9 @@ fn step_291() -> Unit raise {
 }
 
 ///|
-let sum_eq_0_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_EQ_0_NUMSEG",
-)
-
-///|
 /// `SUM_EQ_0_NUMSEG`
 pub fn sum_eq_0_numseg() -> @kernel.Thm {
-  sum_eq_0_numseg_c.get()
+  thm_store.get("SUM_EQ_0_NUMSEG")
 }
 
 ///|
@@ -17675,7 +16592,7 @@ fn step_292() -> Unit raise {
   let t1830 = @meson.meson_tac(
     @list.List([sum_eq_0_numseg(), @arith.le_trans(), @arith.not_lt()]),
   )
-  sum_triv_numseg_c.set(
+  thm_store.set("SUM_TRIV_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, n < m → sum(op_dot_dot(m, n), f) == real_of_num(0)"),
       t1830,
@@ -17684,14 +16601,9 @@ fn step_292() -> Unit raise {
 }
 
 ///|
-let sum_triv_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_TRIV_NUMSEG",
-)
-
-///|
 /// `SUM_TRIV_NUMSEG`
 pub fn sum_triv_numseg() -> @kernel.Thm {
-  sum_triv_numseg_c.get()
+  thm_store.get("SUM_TRIV_NUMSEG")
 }
 
 ///|
@@ -17700,7 +16612,7 @@ fn step_293() -> Unit raise {
   let t1831 = @simp.simp_tac(
     @list.List([sum_pos_le(), finite_numseg(), in_numseg()]),
   )
-  sum_pos_le_numseg_c.set(
+  thm_store.set("SUM_POS_LE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ f : (Num) -> Real, (∀ p : Num, m <= p && p <= n → real_of_num(0) <= f(p)) → real_of_num(0) <= sum(op_dot_dot(m, n), f)"),
       t1831,
@@ -17709,14 +16621,9 @@ fn step_293() -> Unit raise {
 }
 
 ///|
-let sum_pos_le_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_POS_LE_NUMSEG",
-)
-
-///|
 /// `SUM_POS_LE_NUMSEG`
 pub fn sum_pos_le_numseg() -> @kernel.Thm {
-  sum_pos_le_numseg_c.get()
+  thm_store.get("SUM_POS_LE_NUMSEG")
 }
 
 ///|
@@ -17725,7 +16632,7 @@ fn step_294() -> Unit raise {
   let t1832 = @meson.meson_tac(
     @list.List([sum_pos_eq_0(), finite_numseg(), in_numseg()]),
   )
-  sum_pos_eq_0_numseg_c.set(
+  thm_store.set("SUM_POS_EQ_0_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∀ p : Num, m <= p && p <= n → real_of_num(0) <= f(p)) && sum(op_dot_dot(m, n), f) == real_of_num(0) → (∀ p : Num, m <= p && p <= n → f(p) == real_of_num(0))"),
       t1832,
@@ -17734,34 +16641,24 @@ fn step_294() -> Unit raise {
 }
 
 ///|
-let sum_pos_eq_0_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_POS_EQ_0_NUMSEG",
-)
-
-///|
 /// `SUM_POS_EQ_0_NUMSEG`
 pub fn sum_pos_eq_0_numseg() -> @kernel.Thm {
-  sum_pos_eq_0_numseg_c.get()
+  thm_store.get("SUM_POS_EQ_0_NUMSEG")
 }
 
 ///|
 /// SUM_SING_NUMSEG
 fn step_295() -> Unit raise {
   let t1833 = @simp.simp_tac(@list.List([sum_sing(), numseg_sing()]))
-  sum_sing_numseg_c.set(
+  thm_store.set("SUM_SING_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ n : Num, sum(op_dot_dot(n, n), f) == f(n)"), t1833),
   )
 }
 
 ///|
-let sum_sing_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_SING_NUMSEG",
-)
-
-///|
 /// `SUM_SING_NUMSEG`
 pub fn sum_sing_numseg() -> @kernel.Thm {
-  sum_sing_numseg_c.get()
+  thm_store.get("SUM_SING_NUMSEG")
 }
 
 ///|
@@ -17774,7 +16671,7 @@ fn step_296() -> Unit raise {
     ),
     t1834,
   )
-  sum_clauses_numseg_c.set(
+  thm_store.set("SUM_CLAUSES_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, sum(op_dot_dot(m, 0), (f : (Num) -> Real)) == (if m == 0 { f(0) } else { real_of_num(0) })) && (∀ m : Num, ∀ n : Num, sum(op_dot_dot(m, SUC(n)), f) == (if m <= SUC(n) { sum(op_dot_dot(m, n), f) + f(SUC(n)) } else { sum(op_dot_dot(m, n), f) }))"),
       t1835,
@@ -17783,14 +16680,9 @@ fn step_296() -> Unit raise {
 }
 
 ///|
-let sum_clauses_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_CLAUSES_NUMSEG",
-)
-
-///|
 /// `SUM_CLAUSES_NUMSEG`
 pub fn sum_clauses_numseg() -> @kernel.Thm {
-  sum_clauses_numseg_c.get()
+  thm_store.get("SUM_CLAUSES_NUMSEG")
 }
 
 ///|
@@ -17803,7 +16695,7 @@ fn step_297() -> Unit raise {
     ),
     t1836,
   )
-  sum_clauses_numseg_lt_c.set(
+  thm_store.set("SUM_CLAUSES_NUMSEG_LT",
     @tactics.prove(
       @term_syntax.parse_term("sum({(i : Num) | i < 0}, (f : (Num) -> Real)) == real_of_num(0) && (∀ k : Num, sum({(i : Num) | i < SUC(k)}, f) == sum({(i : Num) | i < k}, f) + f(k))"),
       t1837,
@@ -17812,14 +16704,9 @@ fn step_297() -> Unit raise {
 }
 
 ///|
-let sum_clauses_numseg_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_CLAUSES_NUMSEG_LT",
-)
-
-///|
 /// `SUM_CLAUSES_NUMSEG_LT`
 pub fn sum_clauses_numseg_lt() -> @kernel.Thm {
-  sum_clauses_numseg_lt_c.get()
+  thm_store.get("SUM_CLAUSES_NUMSEG_LT")
 }
 
 ///|
@@ -17832,7 +16719,7 @@ fn step_298() -> Unit raise {
     ),
     t1838,
   )
-  sum_clauses_numseg_le_c.set(
+  thm_store.set("SUM_CLAUSES_NUMSEG_LE",
     @tactics.prove(
       @term_syntax.parse_term("sum({(i : Num) | i <= 0}, (f : (Num) -> Real)) == f(0) && (∀ k : Num, sum({(i : Num) | i <= SUC(k)}, f) == sum({(i : Num) | i <= k}, f) + f(SUC(k)))"),
       t1839,
@@ -17841,14 +16728,9 @@ fn step_298() -> Unit raise {
 }
 
 ///|
-let sum_clauses_numseg_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_CLAUSES_NUMSEG_LE",
-)
-
-///|
 /// `SUM_CLAUSES_NUMSEG_LE`
 pub fn sum_clauses_numseg_le() -> @kernel.Thm {
-  sum_clauses_numseg_le_c.get()
+  thm_store.get("SUM_CLAUSES_NUMSEG_LE")
 }
 
 ///|
@@ -17860,7 +16742,7 @@ fn step_299() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1840),
     t1841,
   )
-  sum_swap_numseg_c.set(
+  thm_store.set("SUM_SWAP_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, ∀ d : Num, ∀ f : (Num, Num) -> Real, sum(op_dot_dot(a, b), (i : Num) => sum(op_dot_dot(c, d), f(i))) == sum(op_dot_dot(c, d), (j : Num) => sum(op_dot_dot(a, b), (i : Num) => f(i, j)))"),
       t1842,
@@ -17869,14 +16751,9 @@ fn step_299() -> Unit raise {
 }
 
 ///|
-let sum_swap_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_SWAP_NUMSEG",
-)
-
-///|
 /// `SUM_SWAP_NUMSEG`
 pub fn sum_swap_numseg() -> @kernel.Thm {
-  sum_swap_numseg_c.get()
+  thm_store.get("SUM_SWAP_NUMSEG")
 }
 
 ///|
@@ -17891,7 +16768,7 @@ fn step_300() -> Unit raise {
       @int.arith_rule(@term_syntax.parse_term("(x : Num) < x + 1")),
     ]),
   )
-  sum_add_split_c.set(
+  thm_store.set("SUM_ADD_SPLIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, ∀ p : Num, m <= n + 1 → sum(op_dot_dot(m, n + p), f) == sum(op_dot_dot(m, n), f) + sum(op_dot_dot(n + 1, n + p), f)"),
       t1843,
@@ -17900,12 +16777,9 @@ fn step_300() -> Unit raise {
 }
 
 ///|
-let sum_add_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_ADD_SPLIT")
-
-///|
 /// `SUM_ADD_SPLIT`
 pub fn sum_add_split() -> @kernel.Thm {
-  sum_add_split_c.get()
+  thm_store.get("SUM_ADD_SPLIT")
 }
 
 ///|
@@ -17923,7 +16797,7 @@ fn step_301() -> Unit raise {
     ),
     t1844,
   )
-  sum_offset_c.set(
+  thm_store.set("SUM_OFFSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, sum(op_dot_dot(m + p, n + p), f) == sum(op_dot_dot(m, n), (i : Num) => f(i + p))"),
       t1845,
@@ -17932,12 +16806,9 @@ fn step_301() -> Unit raise {
 }
 
 ///|
-let sum_offset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_OFFSET")
-
-///|
 /// `SUM_OFFSET`
 pub fn sum_offset() -> @kernel.Thm {
-  sum_offset_c.get()
+  thm_store.get("SUM_OFFSET")
 }
 
 ///|
@@ -17950,7 +16821,7 @@ fn step_302() -> Unit raise {
       @arith.sub_add(),
     ]),
   )
-  sum_offset_0_c.set(
+  thm_store.set("SUM_OFFSET_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, m <= n → sum(op_dot_dot(m, n), f) == sum(op_dot_dot(0, n - m), (i : Num) => f(i + m))"),
       t1846,
@@ -17959,12 +16830,9 @@ fn step_302() -> Unit raise {
 }
 
 ///|
-let sum_offset_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_OFFSET_0")
-
-///|
 /// `SUM_OFFSET_0`
 pub fn sum_offset_0() -> @kernel.Thm {
-  sum_offset_0_c.get()
+  thm_store.get("SUM_OFFSET_0")
 }
 
 ///|
@@ -17981,7 +16849,7 @@ fn step_303() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  sum_clauses_left_c.set(
+  thm_store.set("SUM_CLAUSES_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, m <= n → sum(op_dot_dot(m, n), f) == f(m) + sum(op_dot_dot(m + 1, n), f)"),
       t1847,
@@ -17990,14 +16858,9 @@ fn step_303() -> Unit raise {
 }
 
 ///|
-let sum_clauses_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_CLAUSES_LEFT",
-)
-
-///|
 /// `SUM_CLAUSES_LEFT`
 pub fn sum_clauses_left() -> @kernel.Thm {
-  sum_clauses_left_c.get()
+  thm_store.get("SUM_CLAUSES_LEFT")
 }
 
 ///|
@@ -18013,7 +16876,7 @@ fn step_304() -> Unit raise {
     ),
     t1848,
   )
-  sum_clauses_right_c.set(
+  thm_store.set("SUM_CLAUSES_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, 0 < n && m <= n → sum(op_dot_dot(m, n), f) == sum(op_dot_dot(m, n - 1), f) + f(n)"),
       t1849,
@@ -18022,14 +16885,9 @@ fn step_304() -> Unit raise {
 }
 
 ///|
-let sum_clauses_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_CLAUSES_RIGHT",
-)
-
-///|
 /// `SUM_CLAUSES_RIGHT`
 pub fn sum_clauses_right() -> @kernel.Thm {
-  sum_clauses_right_c.get()
+  thm_store.get("SUM_CLAUSES_RIGHT")
 }
 
 ///|
@@ -18040,7 +16898,7 @@ fn step_305() -> Unit raise {
     @tactics.mp_tac(@drule.match_mp(iterate_pair())(monoidal_real_add())),
     t1850,
   )
-  sum_pair_c.set(
+  thm_store.set("SUM_PAIR",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, sum(op_dot_dot(2 * m, 2 * n + 1), f) == sum(op_dot_dot(m, n), (i : Num) => f(2 * i) + f(2 * i + 1))"),
       t1851,
@@ -18049,12 +16907,9 @@ fn step_305() -> Unit raise {
 }
 
 ///|
-let sum_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_PAIR")
-
-///|
 /// `SUM_PAIR`
 pub fn sum_pair() -> @kernel.Thm {
-  sum_pair_c.get()
+  thm_store.get("SUM_PAIR")
 }
 
 ///|
@@ -18078,7 +16933,7 @@ fn step_306() -> Unit raise {
     ),
     t1857,
   )
-  sum_reflect_c.set(
+  thm_store.set("SUM_REFLECT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : (Num) -> Real, ∀ m : Num, ∀ n : Num, sum(op_dot_dot(m, n), x) == (if n < m { real_of_num(0) } else { sum(op_dot_dot(0, n - m), (i : Num) => x(n - i)) })"),
       t1858,
@@ -18087,19 +16942,16 @@ fn step_306() -> Unit raise {
 }
 
 ///|
-let sum_reflect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_REFLECT")
-
-///|
 /// `SUM_REFLECT`
 pub fn sum_reflect() -> @kernel.Thm {
-  sum_reflect_c.get()
+  thm_store.get("SUM_REFLECT")
 }
 
 ///|
 /// REAL_OF_NUM_SUM_NUMSEG
 fn step_307() -> Unit raise {
   let t1859 = @simp.simp_tac(@list.List([real_of_num_sum(), finite_numseg()]))
-  real_of_num_sum_numseg_c.set(
+  thm_store.set("REAL_OF_NUM_SUM_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, real_of_num(nsum(op_dot_dot(m, n), f)) == sum(op_dot_dot(m, n), (i : Num) => real_of_num(f(i)))"),
       t1859,
@@ -18108,14 +16960,9 @@ fn step_307() -> Unit raise {
 }
 
 ///|
-let real_of_num_sum_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_OF_NUM_SUM_NUMSEG",
-)
-
-///|
 /// `REAL_OF_NUM_SUM_NUMSEG`
 pub fn real_of_num_sum_numseg() -> @kernel.Thm {
-  real_of_num_sum_numseg_c.get()
+  thm_store.get("REAL_OF_NUM_SUM_NUMSEG")
 }
 
 ///|
@@ -18348,7 +17195,7 @@ fn step_308() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  sum_partial_suc_c.set(
+  thm_store.set("SUM_PARTIAL_SUC",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ m : Num, ∀ n : Num, sum(op_dot_dot(m, n), (k : Num) => f(k) * (g(k + 1) - g(k))) == (if m <= n { f(n + 1) * g(n + 1) - f(m) * g(m) - sum(op_dot_dot(m, n), (k : Num) => g(k + 1) * (f(k + 1) - f(k))) } else { real_of_num(0) })"),
       t1880,
@@ -18357,14 +17204,9 @@ fn step_308() -> Unit raise {
 }
 
 ///|
-let sum_partial_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_PARTIAL_SUC",
-)
-
-///|
 /// `SUM_PARTIAL_SUC`
 pub fn sum_partial_suc() -> @kernel.Thm {
-  sum_partial_suc_c.get()
+  thm_store.get("SUM_PARTIAL_SUC")
 }
 
 ///|
@@ -18440,7 +17282,7 @@ fn step_309() -> Unit raise {
     ),
     t1890,
   )
-  sum_partial_pre_c.set(
+  thm_store.set("SUM_PARTIAL_PRE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ m : Num, ∀ n : Num, sum(op_dot_dot(m, n), (k : Num) => f(k) * (g(k) - g(k - 1))) == (if m <= n { f(n + 1) * g(n) - f(m) * g(m - 1) - sum(op_dot_dot(m, n), (k : Num) => g(k) * (f(k + 1) - f(k))) } else { real_of_num(0) })"),
       t1891,
@@ -18449,14 +17291,9 @@ fn step_309() -> Unit raise {
 }
 
 ///|
-let sum_partial_pre_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_PARTIAL_PRE",
-)
-
-///|
 /// `SUM_PARTIAL_PRE`
 pub fn sum_partial_pre() -> @kernel.Thm {
-  sum_partial_pre_c.get()
+  thm_store.get("SUM_PARTIAL_PRE")
 }
 
 ///|
@@ -18480,7 +17317,7 @@ fn step_310() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  sum_diffs_c.set(
+  thm_store.set("SUM_DIFFS",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, sum(op_dot_dot(m, n), (k : Num) => (f : (Num) -> Real)(k) - f(k + 1)) == (if m <= n { f(m) - f(n + 1) } else { real_of_num(0) })"),
       t1894,
@@ -18489,12 +17326,9 @@ fn step_310() -> Unit raise {
 }
 
 ///|
-let sum_diffs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_DIFFS")
-
-///|
 /// `SUM_DIFFS`
 pub fn sum_diffs() -> @kernel.Thm {
-  sum_diffs_c.get()
+  thm_store.get("SUM_DIFFS")
 }
 
 ///|
@@ -18517,7 +17351,7 @@ fn step_311() -> Unit raise {
     ),
     t1897,
   )
-  sum_diffs_alt_c.set(
+  thm_store.set("SUM_DIFFS_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, sum(op_dot_dot(m, n), (k : Num) => (f : (Num) -> Real)(k + 1) - f(k)) == (if m <= n { f(n + 1) - f(m) } else { real_of_num(0) })"),
       t1898,
@@ -18526,12 +17360,9 @@ fn step_311() -> Unit raise {
 }
 
 ///|
-let sum_diffs_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_DIFFS_ALT")
-
-///|
 /// `SUM_DIFFS_ALT`
 pub fn sum_diffs_alt() -> @kernel.Thm {
-  sum_diffs_alt_c.get()
+  thm_store.get("SUM_DIFFS_ALT")
 }
 
 ///|
@@ -18555,7 +17386,7 @@ fn step_312() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  sum_combine_r_c.set(
+  thm_store.set("SUM_COMBINE_R",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, ∀ p : Num, m <= n + 1 && n <= p → sum(op_dot_dot(m, n), f) + sum(op_dot_dot(n + 1, p), f) == sum(op_dot_dot(m, p), f)"),
       t1901,
@@ -18564,12 +17395,9 @@ fn step_312() -> Unit raise {
 }
 
 ///|
-let sum_combine_r_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_COMBINE_R")
-
-///|
 /// `SUM_COMBINE_R`
 pub fn sum_combine_r() -> @kernel.Thm {
-  sum_combine_r_c.get()
+  thm_store.get("SUM_COMBINE_R")
 }
 
 ///|
@@ -18593,7 +17421,7 @@ fn step_313() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  sum_combine_l_c.set(
+  thm_store.set("SUM_COMBINE_L",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, ∀ p : Num, 0 < n && m <= n && n <= p + 1 → sum(op_dot_dot(m, n - 1), f) + sum(op_dot_dot(n, p), f) == sum(op_dot_dot(m, p), f)"),
       t1904,
@@ -18602,12 +17430,9 @@ fn step_313() -> Unit raise {
 }
 
 ///|
-let sum_combine_l_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_COMBINE_L")
-
-///|
 /// `SUM_COMBINE_L`
 pub fn sum_combine_l() -> @kernel.Thm {
-  sum_combine_l_c.get()
+  thm_store.get("SUM_COMBINE_L")
 }
 
 ///|
@@ -18786,7 +17611,7 @@ fn step_316() -> Unit raise {
     ),
     t1918,
   )
-  real_sub_pow_c.set(
+  thm_store.set("REAL_SUB_POW",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ n : Num, 1 <= n → pow(x, n) - pow(y, n) == (x - y) * sum(op_dot_dot(0, n - 1), (i : Num) => pow(x, i) * pow(y, n - 1 - i))"),
       t1919,
@@ -18795,12 +17620,9 @@ fn step_316() -> Unit raise {
 }
 
 ///|
-let real_sub_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_SUB_POW")
-
-///|
 /// `REAL_SUB_POW`
 pub fn real_sub_pow() -> @kernel.Thm {
-  real_sub_pow_c.get()
+  thm_store.get("REAL_SUB_POW")
 }
 
 ///|
@@ -18906,7 +17728,7 @@ fn step_317() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1929),
     t1930,
   )
-  real_sub_pow_r1_c.set(
+  thm_store.set("REAL_SUB_POW_R1",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ n : Num, 1 <= n → pow(x, n) - real_of_num(1) == (x - real_of_num(1)) * sum(op_dot_dot(0, n - 1), (i : Num) => pow(x, i))"),
       t1931,
@@ -18915,14 +17737,9 @@ fn step_317() -> Unit raise {
 }
 
 ///|
-let real_sub_pow_r1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_SUB_POW_R1",
-)
-
-///|
 /// `REAL_SUB_POW_R1`
 pub fn real_sub_pow_r1() -> @kernel.Thm {
-  real_sub_pow_r1_c.get()
+  thm_store.get("REAL_SUB_POW_R1")
 }
 
 ///|
@@ -18939,7 +17756,7 @@ fn step_318() -> Unit raise {
     ),
     t1933,
   )
-  real_sub_pow_l1_c.set(
+  thm_store.set("REAL_SUB_POW_L1",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ n : Num, 1 <= n → real_of_num(1) - pow(x, n) == (real_of_num(1) - x) * sum(op_dot_dot(0, n - 1), (i : Num) => pow(x, i))"),
       t1934,
@@ -18948,14 +17765,9 @@ fn step_318() -> Unit raise {
 }
 
 ///|
-let real_sub_pow_l1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_SUB_POW_L1",
-)
-
-///|
 /// `REAL_SUB_POW_L1`
 pub fn real_sub_pow_l1() -> @kernel.Thm {
-  real_sub_pow_l1_c.get()
+  thm_store.get("REAL_SUB_POW_L1")
 }
 
 ///|
@@ -19056,7 +17868,7 @@ fn step_319() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  real_sub_polyfun_c.set(
+  thm_store.set("REAL_SUB_POLYFUN",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ y : Real, ∀ n : Num, 1 <= n → sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) - sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(y, i)) == (x - y) * sum(op_dot_dot(0, n - 1), (j : Num) => sum(op_dot_dot(j + 1, n), (i : Num) => a(i) * pow(y, i - j - 1)) * pow(x, j))"),
       t1953,
@@ -19065,14 +17877,9 @@ fn step_319() -> Unit raise {
 }
 
 ///|
-let real_sub_polyfun_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_SUB_POLYFUN",
-)
-
-///|
 /// `REAL_SUB_POLYFUN`
 pub fn real_sub_polyfun() -> @kernel.Thm {
-  real_sub_polyfun_c.get()
+  thm_store.get("REAL_SUB_POLYFUN")
 }
 
 ///|
@@ -19182,7 +17989,7 @@ fn step_320() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  real_sub_polyfun_alt_c.set(
+  thm_store.set("REAL_SUB_POLYFUN_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ y : Real, ∀ n : Num, 1 <= n → sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) - sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(y, i)) == (x - y) * sum(op_dot_dot(0, n - 1), (j : Num) => sum(op_dot_dot(0, n - j - 1), (k : Num) => a(j + (k + 1)) * pow(y, k)) * pow(x, j))"),
       t1968,
@@ -19191,14 +17998,9 @@ fn step_320() -> Unit raise {
 }
 
 ///|
-let real_sub_polyfun_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_SUB_POLYFUN_ALT",
-)
-
-///|
 /// `REAL_SUB_POLYFUN_ALT`
 pub fn real_sub_polyfun_alt() -> @kernel.Thm {
-  real_sub_polyfun_alt_c.get()
+  thm_store.get("REAL_SUB_POLYFUN_ALT")
 }
 
 ///|
@@ -19493,7 +18295,7 @@ fn step_321() -> Unit raise {
     ),
     t2006,
   )
-  real_polyfun_rootbound_c.set(
+  thm_store.set("REAL_POLYFUN_ROOTBOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ c : (Num) -> Real, !(∀ i : Num, IN(i, op_dot_dot(0, n)) → c(i) == real_of_num(0)) → FINITE({(x : Real) | sum(op_dot_dot(0, n), (i : Num) => c(i) * pow(x, i)) == real_of_num(0)}) && CARD({(x : Real) | sum(op_dot_dot(0, n), (i : Num) => c(i) * pow(x, i)) == real_of_num(0)}) <= n"),
       t2007,
@@ -19502,14 +18304,9 @@ fn step_321() -> Unit raise {
 }
 
 ///|
-let real_polyfun_rootbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_POLYFUN_ROOTBOUND",
-)
-
-///|
 /// `REAL_POLYFUN_ROOTBOUND`
 pub fn real_polyfun_rootbound() -> @kernel.Thm {
-  real_polyfun_rootbound_c.get()
+  thm_store.get("REAL_POLYFUN_ROOTBOUND")
 }
 
 ///|
@@ -19553,7 +18350,7 @@ fn step_322() -> Unit raise {
     ),
     t2014,
   )
-  real_polyfun_finite_roots_c.set(
+  thm_store.set("REAL_POLYFUN_FINITE_ROOTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ c : (Num) -> Real, FINITE({(x : Real) | sum(op_dot_dot(0, n), (i : Num) => c(i) * pow(x, i)) == real_of_num(0)}) == (∃ i : Num, IN(i, op_dot_dot(0, n)) && !(c(i) == real_of_num(0)))"),
       t2015,
@@ -19562,14 +18359,9 @@ fn step_322() -> Unit raise {
 }
 
 ///|
-let real_polyfun_finite_roots_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_POLYFUN_FINITE_ROOTS",
-)
-
-///|
 /// `REAL_POLYFUN_FINITE_ROOTS`
 pub fn real_polyfun_finite_roots() -> @kernel.Thm {
-  real_polyfun_finite_roots_c.get()
+  thm_store.get("REAL_POLYFUN_FINITE_ROOTS")
 }
 
 ///|
@@ -19680,7 +18472,7 @@ fn step_323() -> Unit raise {
     ),
     t2026,
   )
-  real_polyfun_eq_0_c.set(
+  thm_store.set("REAL_POLYFUN_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ c : (Num) -> Real, (∀ x : Real, sum(op_dot_dot(0, n), (i : Num) => c(i) * pow(x, i)) == real_of_num(0)) == (∀ i : Num, IN(i, op_dot_dot(0, n)) → c(i) == real_of_num(0))"),
       t2027,
@@ -19689,14 +18481,9 @@ fn step_323() -> Unit raise {
 }
 
 ///|
-let real_polyfun_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_POLYFUN_EQ_0",
-)
-
-///|
 /// `REAL_POLYFUN_EQ_0`
 pub fn real_polyfun_eq_0() -> @kernel.Thm {
-  real_polyfun_eq_0_c.get()
+  thm_store.get("REAL_POLYFUN_EQ_0")
 }
 
 ///|
@@ -19798,7 +18585,7 @@ fn step_324() -> Unit raise {
     ),
     t2041,
   )
-  real_polyfun_eq_const_c.set(
+  thm_store.set("REAL_POLYFUN_EQ_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ c : (Num) -> Real, ∀ k : Real, (∀ x : Real, sum(op_dot_dot(0, n), (i : Num) => c(i) * pow(x, i)) == k) == (c(0) == k && (∀ i : Num, IN(i, op_dot_dot(1, n)) → c(i) == real_of_num(0)))"),
       t2042,
@@ -19807,20 +18594,15 @@ fn step_324() -> Unit raise {
 }
 
 ///|
-let real_polyfun_eq_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_POLYFUN_EQ_CONST",
-)
-
-///|
 /// `REAL_POLYFUN_EQ_CONST`
 pub fn real_polyfun_eq_const() -> @kernel.Thm {
-  real_polyfun_eq_const_c.get()
+  thm_store.get("REAL_POLYFUN_EQ_CONST")
 }
 
 ///|
 /// polynomial_function
 fn step_325() -> Unit raise {
-  polynomial_function_c.set(
+  thm_store.set("polynomial_function",
     @pair.new_definition(
       @term_syntax.parse_term("(polynomial_function : ((Real) -> Real) -> Bool)((p : (Real) -> Real)) == (∃ m : Num, ∃ c : (Num) -> Real, ∀ x : Real, p(x) == sum(op_dot_dot(0, m), (i : Num) => c(i) * pow(x, i)))"),
     ),
@@ -19828,14 +18610,9 @@ fn step_325() -> Unit raise {
 }
 
 ///|
-let polynomial_function_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "polynomial_function",
-)
-
-///|
 /// `polynomial_function`
 pub fn polynomial_function() -> @kernel.Thm {
-  polynomial_function_c.get()
+  thm_store.get("polynomial_function")
 }
 
 ///|
@@ -19908,7 +18685,7 @@ fn step_326() -> Unit raise {
     ),
     t2048,
   )
-  polynomial_function_const_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Real, polynomial_function((x : Real) => c)"),
       t2049,
@@ -19917,14 +18694,9 @@ fn step_326() -> Unit raise {
 }
 
 ///|
-let polynomial_function_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_CONST",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_CONST`
 pub fn polynomial_function_const() -> @kernel.Thm {
-  polynomial_function_const_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_CONST")
 }
 
 ///|
@@ -19993,20 +18765,15 @@ fn step_327() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  polynomial_function_id_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_ID",
     @tactics.prove(@term_syntax.parse_term("polynomial_function((x : Real) => x)"), t2056),
   )
 }
 
 ///|
-let polynomial_function_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_ID",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_ID`
 pub fn polynomial_function_id() -> @kernel.Thm {
-  polynomial_function_id_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_ID")
 }
 
 ///|
@@ -20015,20 +18782,15 @@ fn step_328() -> Unit raise {
   let t2057 = @simp.rewrite_tac(
     @list.List([@trivia.i_def(), polynomial_function_id()]),
   )
-  polynomial_function_i_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_I",
     @tactics.prove(@term_syntax.parse_term("polynomial_function(I)"), t2057),
   )
 }
 
 ///|
-let polynomial_function_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_I",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_I`
 pub fn polynomial_function_i() -> @kernel.Thm {
-  polynomial_function_i_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_I")
 }
 
 ///|
@@ -20123,7 +18885,7 @@ fn step_329() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  polynomial_function_add_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Real) -> Real, ∀ q : (Real) -> Real, polynomial_function(p) && polynomial_function(q) → polynomial_function((x : Real) => p(x) + q(x))"),
       t2071,
@@ -20132,14 +18894,9 @@ fn step_329() -> Unit raise {
 }
 
 ///|
-let polynomial_function_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_ADD",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_ADD`
 pub fn polynomial_function_add() -> @kernel.Thm {
-  polynomial_function_add_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_ADD")
 }
 
 ///|
@@ -20223,7 +18980,7 @@ fn step_330() -> Unit raise {
     ),
     t2080,
   )
-  polynomial_function_lmul_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Real) -> Real, ∀ c : Real, polynomial_function(p) → polynomial_function((x : Real) => c * p(x))"),
       t2081,
@@ -20232,14 +18989,9 @@ fn step_330() -> Unit raise {
 }
 
 ///|
-let polynomial_function_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_LMUL",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_LMUL`
 pub fn polynomial_function_lmul() -> @kernel.Thm {
-  polynomial_function_lmul_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_LMUL")
 }
 
 ///|
@@ -20250,7 +19002,7 @@ fn step_331() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@realax.real_mul_sym()])),
     t2082,
   )
-  polynomial_function_rmul_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Real) -> Real, ∀ c : Real, polynomial_function(p) → polynomial_function((x : Real) => p(x) * c)"),
       t2083,
@@ -20259,14 +19011,9 @@ fn step_331() -> Unit raise {
 }
 
 ///|
-let polynomial_function_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_RMUL",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_RMUL`
 pub fn polynomial_function_rmul() -> @kernel.Thm {
-  polynomial_function_rmul_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_RMUL")
 }
 
 ///|
@@ -20379,7 +19126,7 @@ fn step_332() -> Unit raise {
     ),
     t2093,
   )
-  polynomial_function_neg_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Real) -> Real, polynomial_function((x : Real) => -p(x)) == polynomial_function(p)"),
       t2094,
@@ -20388,14 +19135,9 @@ fn step_332() -> Unit raise {
 }
 
 ///|
-let polynomial_function_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_NEG",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_NEG`
 pub fn polynomial_function_neg() -> @kernel.Thm {
-  polynomial_function_neg_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_NEG")
 }
 
 ///|
@@ -20408,7 +19150,7 @@ fn step_333() -> Unit raise {
       polynomial_function_add(),
     ]),
   )
-  polynomial_function_sub_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_SUB",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Real) -> Real, ∀ q : (Real) -> Real, polynomial_function(p) && polynomial_function(q) → polynomial_function((x : Real) => p(x) - q(x))"),
       t2095,
@@ -20417,14 +19159,9 @@ fn step_333() -> Unit raise {
 }
 
 ///|
-let polynomial_function_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_SUB",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_SUB`
 pub fn polynomial_function_sub() -> @kernel.Thm {
-  polynomial_function_sub_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_SUB")
 }
 
 ///|
@@ -20685,7 +19422,7 @@ fn step_334() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  polynomial_function_mul_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Real) -> Real, ∀ q : (Real) -> Real, polynomial_function(p) && polynomial_function(q) → polynomial_function((x : Real) => p(x) * q(x))"),
       t2134,
@@ -20694,14 +19431,9 @@ fn step_334() -> Unit raise {
 }
 
 ///|
-let polynomial_function_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_MUL",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_MUL`
 pub fn polynomial_function_mul() -> @kernel.Thm {
-  polynomial_function_mul_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_MUL")
 }
 
 ///|
@@ -20726,7 +19458,7 @@ fn step_335() -> Unit raise {
     ),
     t2137,
   )
-  polynomial_function_sum_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_SUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (Real, A) -> Real, FINITE(s) && (∀ i : A, IN(i, s) → polynomial_function((x : Real) => p(x, i))) → polynomial_function((x : Real) => sum(s, p(x)))"),
       t2138,
@@ -20735,14 +19467,9 @@ fn step_335() -> Unit raise {
 }
 
 ///|
-let polynomial_function_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_SUM",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_SUM`
 pub fn polynomial_function_sum() -> @kernel.Thm {
-  polynomial_function_sum_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_SUM")
 }
 
 ///|
@@ -20768,7 +19495,7 @@ fn step_336() -> Unit raise {
     ),
     t2139,
   )
-  polynomial_function_pow_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_POW",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Real) -> Real, ∀ n : Num, polynomial_function(p) → polynomial_function((x : Real) => pow(p(x), n))"),
       t2140,
@@ -20777,14 +19504,9 @@ fn step_336() -> Unit raise {
 }
 
 ///|
-let polynomial_function_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_POW",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_POW`
 pub fn polynomial_function_pow() -> @kernel.Thm {
-  polynomial_function_pow_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_POW")
 }
 
 ///|
@@ -20869,7 +19591,7 @@ fn step_337() -> Unit raise {
     ),
     t2151,
   )
-  polynomial_function_induct_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_INDUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((Real) -> Real) -> Bool, P((x : Real) => x) && (∀ c : Real, P((x : Real) => c)) && (∀ p : (Real) -> Real, ∀ q : (Real) -> Real, P(p) && P(q) → P((x : Real) => p(x) + q(x))) && (∀ p : (Real) -> Real, ∀ q : (Real) -> Real, P(p) && P(q) → P((x : Real) => p(x) * q(x))) → (∀ p : (Real) -> Real, polynomial_function(p) → P(p))"),
       t2152,
@@ -20878,14 +19600,9 @@ fn step_337() -> Unit raise {
 }
 
 ///|
-let polynomial_function_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_INDUCT",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_INDUCT`
 pub fn polynomial_function_induct() -> @kernel.Thm {
-  polynomial_function_induct_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_INDUCT")
 }
 
 ///|
@@ -20924,7 +19641,7 @@ fn step_338() -> Unit raise {
     ),
     t2156,
   )
-  polynomial_function_o_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_o",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Real) -> Real, ∀ q : (Real) -> Real, polynomial_function(p) && polynomial_function(q) → polynomial_function(o(p, q))"),
       t2157,
@@ -20933,14 +19650,9 @@ fn step_338() -> Unit raise {
 }
 
 ///|
-let polynomial_function_o_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_o",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_o`
 pub fn polynomial_function_o() -> @kernel.Thm {
-  polynomial_function_o_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_o")
 }
 
 ///|
@@ -21029,7 +19741,7 @@ fn step_339() -> Unit raise {
     ),
     t2166,
   )
-  polynomial_function_finite_roots_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_FINITE_ROOTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Real) -> Real, ∀ a : Real, polynomial_function(p) → FINITE({(x : Real) | p(x) == a}) == !(∀ x : Real, p(x) == a)"),
       t2167,
@@ -21038,14 +19750,9 @@ fn step_339() -> Unit raise {
 }
 
 ///|
-let polynomial_function_finite_roots_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_FINITE_ROOTS",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_FINITE_ROOTS`
 pub fn polynomial_function_finite_roots() -> @kernel.Thm {
-  polynomial_function_finite_roots_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_FINITE_ROOTS")
 }
 
 ///|

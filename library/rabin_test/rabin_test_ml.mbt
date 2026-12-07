@@ -1,6 +1,9 @@
 // Translated from upstream Library/rabin_test.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/rabin_test")
+
+///|
 /// RING_DIVIDES_POW_ITERATE
 fn step_1() -> Unit raise {
   let t35 = @simp.asm_rewrite_tac(@list.List([]))
@@ -322,7 +325,7 @@ fn step_1() -> Unit raise {
     ),
     t36,
   )
-  ring_divides_pow_iterate_c.set(
+  thm_store.set("RING_DIVIDES_POW_ITERATE",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ p : A, ∀ x : A, ∀ m : Num, ∀ k : Num, integral_domain(r) && IN(p, ring_carrier(r)) && IN(x, ring_carrier(r)) && ring_divides(r, p, ring_sub(r, ring_pow(r, x, m), x)) && !(k == 0) && 1 <= m → ring_divides(r, p, ring_sub(r, ring_pow(r, x, EXP(m, k)), x))"),
       t37,
@@ -331,14 +334,9 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let ring_divides_pow_iterate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_DIVIDES_POW_ITERATE",
-)
-
-///|
 /// `RING_DIVIDES_POW_ITERATE`
 pub fn ring_divides_pow_iterate() -> @kernel.Thm {
-  ring_divides_pow_iterate_c.get()
+  thm_store.get("RING_DIVIDES_POW_ITERATE")
 }
 
 ///|
@@ -365,7 +363,7 @@ fn step_2() -> Unit raise {
     ),
     t39,
   )
-  poly_nonunit_degree_ge_1_c.set(
+  thm_store.set("POLY_NONUNIT_DEGREE_GE_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ p : ((V) -> Num) -> A, ∀ s : (V) -> Bool, field(f) && IN(p, ring_carrier(poly_ring(f, s))) && !(p == ring_0(poly_ring(f, s))) && !ring_unit(poly_ring(f, s), p) → 1 <= poly_deg(f, p)"),
       t40,
@@ -374,14 +372,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let poly_nonunit_degree_ge_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_NONUNIT_DEGREE_GE_1",
-)
-
-///|
 /// `POLY_NONUNIT_DEGREE_GE_1`
 pub fn poly_nonunit_degree_ge_1() -> @kernel.Thm {
-  poly_nonunit_degree_ge_1_c.get()
+  thm_store.get("POLY_NONUNIT_DEGREE_GE_1")
 }
 
 ///|
@@ -631,7 +624,7 @@ fn step_3() -> Unit raise {
     ),
     t64,
   )
-  ring_divides_reduce_c.set(
+  thm_store.set("RING_DIVIDES_REDUCE",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ p : A, ∀ u : A, ∀ x : A, ∀ m : Num, IN(u, ring_carrier(r)) && IN(x, ring_carrier(r)) && ring_divides(r, p, ring_sub(r, u, x)) && ring_divides(r, p, ring_sub(r, ring_pow(r, u, m), x)) && !(m == 0) → ring_divides(r, p, ring_sub(r, ring_pow(r, x, m), x))"),
       t65,
@@ -640,14 +633,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let ring_divides_reduce_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_DIVIDES_REDUCE",
-)
-
-///|
 /// `RING_DIVIDES_REDUCE`
 pub fn ring_divides_reduce() -> @kernel.Thm {
-  ring_divides_reduce_c.get()
+  thm_store.get("RING_DIVIDES_REDUCE")
 }
 
 ///|
@@ -740,7 +728,7 @@ fn step_4() -> Unit raise {
     ),
     t80,
   )
-  field_nonzero_product_permute_c.set(
+  thm_store.set("FIELD_NONZERO_PRODUCT_PERMUTE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, field(f) && FINITE(ring_carrier(f)) && IN(x, ring_carrier(f)) && !(x == ring_0(f)) → ring_product(f, DELETE(ring_carrier(f), ring_0(f)), (y : A) => ring_mul(f, x, y)) == ring_product(f, DELETE(ring_carrier(f), ring_0(f)), (y : A) => y)"),
       t81,
@@ -749,14 +737,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let field_nonzero_product_permute_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_NONZERO_PRODUCT_PERMUTE",
-)
-
-///|
 /// `FIELD_NONZERO_PRODUCT_PERMUTE`
 pub fn field_nonzero_product_permute() -> @kernel.Thm {
-  field_nonzero_product_permute_c.get()
+  thm_store.get("FIELD_NONZERO_PRODUCT_PERMUTE")
 }
 
 ///|
@@ -1303,7 +1286,7 @@ fn step_5() -> Unit raise {
     ),
     t140,
   )
-  finite_field_element_pow_c.set(
+  thm_store.set("FINITE_FIELD_ELEMENT_POW",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], field(f) && FINITE(ring_carrier(f)) → (∀ x : A, IN(x, ring_carrier(f)) → ring_pow(f, x, CARD(ring_carrier(f))) == x)"),
       t141,
@@ -1312,14 +1295,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let finite_field_element_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_FIELD_ELEMENT_POW",
-)
-
-///|
 /// `FINITE_FIELD_ELEMENT_POW`
 pub fn finite_field_element_pow() -> @kernel.Thm {
-  finite_field_element_pow_c.get()
+  thm_store.get("FINITE_FIELD_ELEMENT_POW")
 }
 
 ///|
@@ -4661,7 +4639,7 @@ fn step_6() -> Unit raise {
     ),
     t493,
   )
-  quotient_poly_ring_finite_card_c.set(
+  thm_store.set("QUOTIENT_POLY_RING_FINITE_CARD",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ p : ((Unit) -> Num) -> A, field(f) && FINITE(ring_carrier(f)) && ring_irreducible(poly_ring(f, UNIV), p) → field(quotient_ring(poly_ring(f, UNIV), ideal_generated(poly_ring(f, UNIV), {p}))) && FINITE(ring_carrier(quotient_ring(poly_ring(f, UNIV), ideal_generated(poly_ring(f, UNIV), {p})))) && CARD(ring_carrier(quotient_ring(poly_ring(f, UNIV), ideal_generated(poly_ring(f, UNIV), {p})))) == EXP(CARD(ring_carrier(f)), poly_deg(f, p))"),
       t494,
@@ -4670,14 +4648,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let quotient_poly_ring_finite_card_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "QUOTIENT_POLY_RING_FINITE_CARD",
-)
-
-///|
 /// `QUOTIENT_POLY_RING_FINITE_CARD`
 pub fn quotient_poly_ring_finite_card() -> @kernel.Thm {
-  quotient_poly_ring_finite_card_c.get()
+  thm_store.get("QUOTIENT_POLY_RING_FINITE_CARD")
 }
 
 ///|
@@ -6348,7 +6321,7 @@ fn step_7() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  irreducible_divides_xq_minus_x_gen_c.set(
+  thm_store.set("IRREDUCIBLE_DIVIDES_XQ_MINUS_X_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ p : ((Unit) -> Num) -> A, ∀ n : Num, field(f) && FINITE(ring_carrier(f)) && ring_irreducible(poly_ring(f, UNIV), p) && divides(poly_deg(f, p), n) → ring_divides(poly_ring(f, UNIV), p, ring_sub(poly_ring(f, UNIV), ring_pow(poly_ring(f, UNIV), poly_var(f, one), EXP(CARD(ring_carrier(f)), n)), poly_var(f, one)))"),
       t665,
@@ -6357,14 +6330,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let irreducible_divides_xq_minus_x_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IRREDUCIBLE_DIVIDES_XQ_MINUS_X_GEN",
-)
-
-///|
 /// `IRREDUCIBLE_DIVIDES_XQ_MINUS_X_GEN`
 pub fn irreducible_divides_xq_minus_x_gen() -> @kernel.Thm {
-  irreducible_divides_xq_minus_x_gen_c.get()
+  thm_store.get("IRREDUCIBLE_DIVIDES_XQ_MINUS_X_GEN")
 }
 
 ///|
@@ -6399,7 +6367,7 @@ fn step_8() -> Unit raise {
     ),
     t671,
   )
-  irreducible_divides_xq_minus_x_c.set(
+  thm_store.set("IRREDUCIBLE_DIVIDES_XQ_MINUS_X",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ p : ((Unit) -> Num) -> A, field(f) && FINITE(ring_carrier(f)) && ring_irreducible(poly_ring(f, UNIV), p) → ring_divides(poly_ring(f, UNIV), p, ring_sub(poly_ring(f, UNIV), ring_pow(poly_ring(f, UNIV), poly_var(f, one), EXP(CARD(ring_carrier(f)), poly_deg(f, p))), poly_var(f, one)))"),
       t672,
@@ -6408,14 +6376,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let irreducible_divides_xq_minus_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IRREDUCIBLE_DIVIDES_XQ_MINUS_X",
-)
-
-///|
 /// `IRREDUCIBLE_DIVIDES_XQ_MINUS_X`
 pub fn irreducible_divides_xq_minus_x() -> @kernel.Thm {
-  irreducible_divides_xq_minus_x_c.get()
+  thm_store.get("IRREDUCIBLE_DIVIDES_XQ_MINUS_X")
 }
 
 ///|
@@ -6450,7 +6413,7 @@ fn step_9() -> Unit raise {
     ),
     t677,
   )
-  finite_field_pow_iterate_c.set(
+  thm_store.set("FINITE_FIELD_POW_ITERATE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ r : Num, field(f) && FINITE(ring_carrier(f)) && IN(x, ring_carrier(f)) → ring_pow(f, x, EXP(CARD(ring_carrier(f)), r)) == x"),
       t678,
@@ -6459,14 +6422,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let finite_field_pow_iterate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_FIELD_POW_ITERATE",
-)
-
-///|
 /// `FINITE_FIELD_POW_ITERATE`
 pub fn finite_field_pow_iterate() -> @kernel.Thm {
-  finite_field_pow_iterate_c.get()
+  thm_store.get("FINITE_FIELD_POW_ITERATE")
 }
 
 ///|
@@ -6638,7 +6596,7 @@ fn step_10() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
     t703,
   )
-  ring_endomorphism_frobenius_iterate_c.set(
+  thm_store.set("RING_ENDOMORPHISM_FROBENIUS_ITERATE",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ k : Num, prime(ring_char(r)) → ring_endomorphism(r, (x : A) => ring_pow(r, x, EXP(ring_char(r), k)))"),
       t704,
@@ -6647,14 +6605,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let ring_endomorphism_frobenius_iterate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_ENDOMORPHISM_FROBENIUS_ITERATE",
-)
-
-///|
 /// `RING_ENDOMORPHISM_FROBENIUS_ITERATE`
 pub fn ring_endomorphism_frobenius_iterate() -> @kernel.Thm {
-  ring_endomorphism_frobenius_iterate_c.get()
+  thm_store.get("RING_ENDOMORPHISM_FROBENIUS_ITERATE")
 }
 
 ///|
@@ -7344,7 +7297,7 @@ fn step_11() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  field_roots_bound_c.set(
+  thm_store.set("FIELD_ROOTS_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ n : Num, field(r) && FINITE(ring_carrier(r)) && 2 <= n && (∀ a : A, IN(a, ring_carrier(r)) → ring_pow(r, a, n) == a) → CARD(ring_carrier(r)) <= n"),
       t778,
@@ -7353,14 +7306,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let field_roots_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_ROOTS_BOUND",
-)
-
-///|
 /// `FIELD_ROOTS_BOUND`
 pub fn field_roots_bound() -> @kernel.Thm {
-  field_roots_bound_c.get()
+  thm_store.get("FIELD_ROOTS_BOUND")
 }
 
 ///|
@@ -7542,7 +7490,7 @@ fn step_12() -> Unit raise {
     ),
     t800,
   )
-  finite_field_card_char_power_c.set(
+  thm_store.set("FINITE_FIELD_CARD_CHAR_POWER",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], field(f) && FINITE(ring_carrier(f)) → (∃ e : Num, !(e == 0) && CARD(ring_carrier(f)) == EXP(ring_char(f), e))"),
       t801,
@@ -7551,14 +7499,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let finite_field_card_char_power_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_FIELD_CARD_CHAR_POWER",
-)
-
-///|
 /// `FINITE_FIELD_CARD_CHAR_POWER`
 pub fn finite_field_card_char_power() -> @kernel.Thm {
-  finite_field_card_char_power_c.get()
+  thm_store.get("FINITE_FIELD_CARD_CHAR_POWER")
 }
 
 ///|
@@ -10134,7 +10077,7 @@ fn step_13() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  irreducible_divides_degree_bound_c.set(
+  thm_store.set("IRREDUCIBLE_DIVIDES_DEGREE_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ p : ((Unit) -> Num) -> A, ∀ n : Num, field(f) && FINITE(ring_carrier(f)) && ring_irreducible(poly_ring(f, UNIV), p) && ring_divides(poly_ring(f, UNIV), p, ring_sub(poly_ring(f, UNIV), ring_pow(poly_ring(f, UNIV), poly_var(f, one), EXP(CARD(ring_carrier(f)), n)), poly_var(f, one))) && 1 <= n → poly_deg(f, p) <= n"),
       t1068,
@@ -10143,14 +10086,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let irreducible_divides_degree_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IRREDUCIBLE_DIVIDES_DEGREE_BOUND",
-)
-
-///|
 /// `IRREDUCIBLE_DIVIDES_DEGREE_BOUND`
 pub fn irreducible_divides_degree_bound() -> @kernel.Thm {
-  irreducible_divides_degree_bound_c.get()
+  thm_store.get("IRREDUCIBLE_DIVIDES_DEGREE_BOUND")
 }
 
 ///|
@@ -11335,7 +11273,7 @@ fn step_14() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  irreducible_divides_degree_c.set(
+  thm_store.set("IRREDUCIBLE_DIVIDES_DEGREE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ p : ((Unit) -> Num) -> A, ∀ n : Num, field(f) && FINITE(ring_carrier(f)) && ring_irreducible(poly_ring(f, UNIV), p) && ring_divides(poly_ring(f, UNIV), p, ring_sub(poly_ring(f, UNIV), ring_pow(poly_ring(f, UNIV), poly_var(f, one), EXP(CARD(ring_carrier(f)), n)), poly_var(f, one))) → divides(poly_deg(f, p), n)"),
       t1198,
@@ -11344,14 +11282,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let irreducible_divides_degree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IRREDUCIBLE_DIVIDES_DEGREE",
-)
-
-///|
 /// `IRREDUCIBLE_DIVIDES_DEGREE`
 pub fn irreducible_divides_degree() -> @kernel.Thm {
-  irreducible_divides_degree_c.get()
+  thm_store.get("IRREDUCIBLE_DIVIDES_DEGREE")
 }
 
 ///|
@@ -11728,7 +11661,7 @@ fn step_15() -> Unit raise {
     ),
     t1248,
   )
-  rabin_irreducibility_necessary_c.set(
+  thm_store.set("RABIN_IRREDUCIBILITY_NECESSARY",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ p : ((Unit) -> Num) -> A, ∀ n : Num, field(f) && FINITE(ring_carrier(f)) && IN(p, ring_carrier(poly_ring(f, UNIV))) && poly_deg(f, p) == n && !(n == 0) && ring_irreducible(poly_ring(f, UNIV), p) → ring_divides(poly_ring(f, UNIV), p, ring_sub(poly_ring(f, UNIV), ring_pow(poly_ring(f, UNIV), poly_var(f, one), EXP(CARD(ring_carrier(f)), n)), poly_var(f, one))) && (∀ q : Num, prime(q) && divides(q, n) → ring_coprime(poly_ring(f, UNIV), (p, ring_sub(poly_ring(f, UNIV), ring_pow(poly_ring(f, UNIV), poly_var(f, one), EXP(CARD(ring_carrier(f)), DIV(n, q))), poly_var(f, one)))))"),
       t1249,
@@ -11737,14 +11670,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let rabin_irreducibility_necessary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RABIN_IRREDUCIBILITY_NECESSARY",
-)
-
-///|
 /// `RABIN_IRREDUCIBILITY_NECESSARY`
 pub fn rabin_irreducibility_necessary() -> @kernel.Thm {
-  rabin_irreducibility_necessary_c.get()
+  thm_store.get("RABIN_IRREDUCIBILITY_NECESSARY")
 }
 
 ///|
@@ -14227,7 +14155,7 @@ fn step_16() -> Unit raise {
     ),
     t1507,
   )
-  rabin_irreducibility_sufficient_c.set(
+  thm_store.set("RABIN_IRREDUCIBILITY_SUFFICIENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ p : ((Unit) -> Num) -> A, ∀ n : Num, field(f) && FINITE(ring_carrier(f)) && IN(p, ring_carrier(poly_ring(f, UNIV))) && !(p == ring_0(poly_ring(f, UNIV))) && poly_deg(f, p) == n && !(n == 0) && ring_divides(poly_ring(f, UNIV), p, ring_sub(poly_ring(f, UNIV), ring_pow(poly_ring(f, UNIV), poly_var(f, one), EXP(CARD(ring_carrier(f)), n)), poly_var(f, one))) && (∀ q : Num, prime(q) && divides(q, n) → ring_coprime(poly_ring(f, UNIV), (p, ring_sub(poly_ring(f, UNIV), ring_pow(poly_ring(f, UNIV), poly_var(f, one), EXP(CARD(ring_carrier(f)), DIV(n, q))), poly_var(f, one))))) → ring_irreducible(poly_ring(f, UNIV), p)"),
       t1508,
@@ -14236,14 +14164,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let rabin_irreducibility_sufficient_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RABIN_IRREDUCIBILITY_SUFFICIENT",
-)
-
-///|
 /// `RABIN_IRREDUCIBILITY_SUFFICIENT`
 pub fn rabin_irreducibility_sufficient() -> @kernel.Thm {
-  rabin_irreducibility_sufficient_c.get()
+  thm_store.get("RABIN_IRREDUCIBILITY_SUFFICIENT")
 }
 
 ///|
@@ -14292,7 +14215,7 @@ fn step_17() -> Unit raise {
     ),
     t1516,
   )
-  rabin_irreducibility_test_c.set(
+  thm_store.set("RABIN_IRREDUCIBILITY_TEST",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Ring[A], ∀ p : ((Unit) -> Num) -> A, ∀ n : Num, field(f) && FINITE(ring_carrier(f)) && IN(p, ring_carrier(poly_ring(f, UNIV))) && !(p == ring_0(poly_ring(f, UNIV))) && !ring_unit(poly_ring(f, UNIV), p) && poly_deg(f, p) == n && !(n == 0) → ring_irreducible(poly_ring(f, UNIV), p) == (ring_divides(poly_ring(f, UNIV), p, ring_sub(poly_ring(f, UNIV), ring_pow(poly_ring(f, UNIV), poly_var(f, one), EXP(CARD(ring_carrier(f)), n)), poly_var(f, one))) && (∀ q : Num, prime(q) && divides(q, n) → ring_coprime(poly_ring(f, UNIV), (p, ring_sub(poly_ring(f, UNIV), ring_pow(poly_ring(f, UNIV), poly_var(f, one), EXP(CARD(ring_carrier(f)), DIV(n, q))), poly_var(f, one))))))"),
       t1517,
@@ -14301,14 +14224,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let rabin_irreducibility_test_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RABIN_IRREDUCIBILITY_TEST",
-)
-
-///|
 /// `RABIN_IRREDUCIBILITY_TEST`
 pub fn rabin_irreducibility_test() -> @kernel.Thm {
-  rabin_irreducibility_test_c.get()
+  thm_store.get("RABIN_IRREDUCIBILITY_TEST")
 }
 
 ///|

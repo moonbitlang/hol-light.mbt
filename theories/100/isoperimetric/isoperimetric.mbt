@@ -1,6 +1,9 @@
 // Translated from upstream 100/isoperimetric.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/isoperimetric")
+
+///|
 /// lemma1
 fn step_1() -> Unit raise {
   let t8 = @simp.asm_simp_tac(@list.List([@convex.compact_convex_hull(), @paths.compact_path_image(), @paths.simple_path_imp_path()]))
@@ -14,16 +17,13 @@ fn step_1() -> Unit raise {
   let t10 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@misc.hull_minimal()), t2), t3), t4), t5), t9])
   let t1 = @tactics.match_mp_tac(@sets.subset_antisym())
   let t11 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1), @tactics.conj_tac), t10)
-  lemma1_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], simple_path(g) && pathfinish(g) == pathstart(g) && convex(inside(path_image(g))) → hull(convex, path_image(g)) == closure(inside(path_image(g)))"), t11))
+  thm_store.set("lemma1", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], simple_path(g) && pathfinish(g) == pathstart(g) && convex(inside(path_image(g))) → hull(convex, path_image(g)) == closure(inside(path_image(g)))"), t11))
 }
-
-///|
-let lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lemma1")
 
 ///|
 /// `lemma1`
 pub fn lemma1() -> @kernel.Thm {
-  lemma1_c.get()
+  thm_store.get("lemma1")
 }
 
 ///|
@@ -32,16 +32,13 @@ fn step_2() -> Unit raise {
   let t13 = @simp.asm_simp_tac(@list.List([@paths.jordan_inside_outside()]))
   let t12 = @simp.asm_simp_tac(@list.List([lemma1(), @convex.frontier_closure_convex()]))
   let t14 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t12), t13)
-  lemma2_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], simple_path(g) && pathfinish(g) == pathstart(g) && convex(inside(path_image(g))) → frontier(hull(convex, path_image(g))) == path_image(g)"), t14))
+  thm_store.set("lemma2", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], simple_path(g) && pathfinish(g) == pathstart(g) && convex(inside(path_image(g))) → frontier(hull(convex, path_image(g))) == path_image(g)"), t14))
 }
-
-///|
-let lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lemma2")
 
 ///|
 /// `lemma2`
 pub fn lemma2() -> @kernel.Thm {
-  lemma2_c.get()
+  thm_store.get("lemma2")
 }
 
 ///|
@@ -59,16 +56,13 @@ fn step_3() -> Unit raise {
   })
   let t15 = @simp.asm_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("((t : (_) -> Bool) == (s : (_) -> Bool)) == (SUBSET(s, t) && !PSUBSET(s, t))"))]))
   let t24 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t15), @tactics.disch_tac), t19), t21), t22), t23)
-  lemma3_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], simple_path(g) && pathfinish(g) == pathstart(g) && SUBSET(path_image(g), frontier(hull(convex, path_image(g)))) → frontier(hull(convex, path_image(g))) == path_image(g)"), t24))
+  thm_store.set("lemma3", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], simple_path(g) && pathfinish(g) == pathstart(g) && SUBSET(path_image(g), frontier(hull(convex, path_image(g)))) → frontier(hull(convex, path_image(g))) == path_image(g)"), t24))
 }
-
-///|
-let lemma3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lemma3")
 
 ///|
 /// `lemma3`
 pub fn lemma3() -> @kernel.Thm {
-  lemma3_c.get()
+  thm_store.get("lemma3")
 }
 
 ///|
@@ -115,16 +109,13 @@ fn step_4() -> Unit raise {
   let t26 = @term_syntax.parse_term("IMAGE(lift, (s : (Real) -> Bool))")
   let t27 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("o(lift, o((f : (Real) -> Real), drop))"), t26, t25]), @lpspaces.hoelder_bound()))
   let t57 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t27), t28), t29), t32), t39), t40), @tactics.disch_tac), t47), t48), t49), t50), t51), t52), t53), t54), t55), t56)
-  real_hoelder_bound_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, real_measurable(s) && real_measurable_on(f, s) && real_integrable_on((x : Real) => pow(f(x), 2), s) → pow(real_integral(s, f), 2) <= real_measure(s) * real_integral(s, (x : Real) => pow(f(x), 2))"), t57))
+  thm_store.set("REAL_HOELDER_BOUND_2", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, real_measurable(s) && real_measurable_on(f, s) && real_integrable_on((x : Real) => pow(f(x), 2), s) → pow(real_integral(s, f), 2) <= real_measure(s) * real_integral(s, (x : Real) => pow(f(x), 2))"), t57))
 }
-
-///|
-let real_hoelder_bound_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_HOELDER_BOUND_2")
 
 ///|
 /// `REAL_HOELDER_BOUND_2`
 pub fn real_hoelder_bound_2() -> @kernel.Thm {
-  real_hoelder_bound_2_c.get()
+  thm_store.get("REAL_HOELDER_BOUND_2")
 }
 
 ///|
@@ -1509,16 +1500,13 @@ fn step_5() -> Unit raise {
       })(x788))
     })(x789)(x789)
   }), t790), t794), t795), t796), t797), t805), @tactics.strip_tac), t809), t901), t905), t920), t921), t1028), t1036), t1037), t1038), @tactics.conj_tac), t1043), @tactics.conj_tac), t1046), @tactics.conj_tac), t1051), t1057), t1063), t1066), t1067), @tactics.ants_tac), t1084), t1088), t1165), t1170), t1171), t1178), @calc_rat.real_arith_tac)
-  wirtinger_inequality_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ f' : (Real) -> Real, (∀ x : Real, IN(x, real_interval([(real_of_num(0), real_of_num(2) * pi)])) → has_real_integral(f', f(x) - f(real_of_num(0)), real_interval([(real_of_num(0), x)]))) && f(real_of_num(2) * pi) == f(real_of_num(0)) && has_real_integral(f, real_of_num(0), real_interval([(real_of_num(0), real_of_num(2) * pi)])) && real_integrable_on((x : Real) => pow(f'(x), 2), real_interval([(real_of_num(0), real_of_num(2) * pi)])) → real_integrable_on((x : Real) => pow(f(x), 2), real_interval([(real_of_num(0), real_of_num(2) * pi)])) && real_integral(real_interval([(real_of_num(0), real_of_num(2) * pi)]), (x : Real) => pow(f(x), 2)) <= real_integral(real_interval([(real_of_num(0), real_of_num(2) * pi)]), (x : Real) => pow(f'(x), 2)) && (real_integral(real_interval([(real_of_num(0), real_of_num(2) * pi)]), (x : Real) => pow(f(x), 2)) == real_integral(real_interval([(real_of_num(0), real_of_num(2) * pi)]), (x : Real) => pow(f'(x), 2)) → (∃ c : Real, ∃ a : Real, ∀ x : Real, IN(x, real_interval([(real_of_num(0), real_of_num(2) * pi)])) → f(x) == c * sin(x - a)))"), t1179))
+  thm_store.set("WIRTINGER_INEQUALITY", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ f' : (Real) -> Real, (∀ x : Real, IN(x, real_interval([(real_of_num(0), real_of_num(2) * pi)])) → has_real_integral(f', f(x) - f(real_of_num(0)), real_interval([(real_of_num(0), x)]))) && f(real_of_num(2) * pi) == f(real_of_num(0)) && has_real_integral(f, real_of_num(0), real_interval([(real_of_num(0), real_of_num(2) * pi)])) && real_integrable_on((x : Real) => pow(f'(x), 2), real_interval([(real_of_num(0), real_of_num(2) * pi)])) → real_integrable_on((x : Real) => pow(f(x), 2), real_interval([(real_of_num(0), real_of_num(2) * pi)])) && real_integral(real_interval([(real_of_num(0), real_of_num(2) * pi)]), (x : Real) => pow(f(x), 2)) <= real_integral(real_interval([(real_of_num(0), real_of_num(2) * pi)]), (x : Real) => pow(f'(x), 2)) && (real_integral(real_interval([(real_of_num(0), real_of_num(2) * pi)]), (x : Real) => pow(f(x), 2)) == real_integral(real_interval([(real_of_num(0), real_of_num(2) * pi)]), (x : Real) => pow(f'(x), 2)) → (∃ c : Real, ∃ a : Real, ∀ x : Real, IN(x, real_interval([(real_of_num(0), real_of_num(2) * pi)])) → f(x) == c * sin(x - a)))"), t1179))
 }
-
-///|
-let wirtinger_inequality_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WIRTINGER_INEQUALITY")
 
 ///|
 /// `WIRTINGER_INEQUALITY`
 pub fn wirtinger_inequality() -> @kernel.Thm {
-  wirtinger_inequality_c.get()
+  thm_store.get("WIRTINGER_INEQUALITY")
 }
 
 ///|
@@ -1690,16 +1678,13 @@ fn step_6() -> Unit raise {
   let t1180 = @term_syntax.parse_term("(x : Real) => inv(real_of_num(2) * pi) * (f' : (Real) -> Real)(inv(real_of_num(2) * pi) * x)")
   let t1181 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(x : Real) => (f : (Real) -> Real)(inv(real_of_num(2) * pi) * x)"), t1180]), wirtinger_inequality()))
   let t1320 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1181), t1182), @tactics.ants_tac), t1253), t1254), @tactics.conj_tac), t1271), t1276), t1300), t1301), t1303), t1304), t1305), t1306), t1307), t1308), t1309), t1310), t1314), t1315), t1316), t1317), t1318), t1319), @calc_rat.asm_real_arith_tac)
-  scaled_wirtinger_inequality_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ f' : (Real) -> Real, (∀ x : Real, IN(x, real_interval([(real_of_num(0), real_of_num(1))])) → has_real_integral(f', f(x) - f(real_of_num(0)), real_interval([(real_of_num(0), x)]))) && f(real_of_num(1)) == f(real_of_num(0)) && has_real_integral(f, real_of_num(0), real_interval([(real_of_num(0), real_of_num(1))])) && real_integrable_on((x : Real) => pow(f'(x), 2), real_interval([(real_of_num(0), real_of_num(1))])) → real_integrable_on((x : Real) => pow(f(x), 2), real_interval([(real_of_num(0), real_of_num(1))])) && real_integral(real_interval([(real_of_num(0), real_of_num(1))]), (x : Real) => pow(real_of_num(2) * (pi * f(x)), 2)) <= real_integral(real_interval([(real_of_num(0), real_of_num(1))]), (x : Real) => pow(f'(x), 2)) && (real_integral(real_interval([(real_of_num(0), real_of_num(1))]), (x : Real) => pow(real_of_num(2) * (pi * f(x)), 2)) == real_integral(real_interval([(real_of_num(0), real_of_num(1))]), (x : Real) => pow(f'(x), 2)) → (∃ c : Real, ∃ a : Real, ∀ x : Real, IN(x, real_interval([(real_of_num(0), real_of_num(1))])) → f(x) == c * sin(real_of_num(2) * (pi * x) - a)))"), t1320))
+  thm_store.set("SCALED_WIRTINGER_INEQUALITY", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ f' : (Real) -> Real, (∀ x : Real, IN(x, real_interval([(real_of_num(0), real_of_num(1))])) → has_real_integral(f', f(x) - f(real_of_num(0)), real_interval([(real_of_num(0), x)]))) && f(real_of_num(1)) == f(real_of_num(0)) && has_real_integral(f, real_of_num(0), real_interval([(real_of_num(0), real_of_num(1))])) && real_integrable_on((x : Real) => pow(f'(x), 2), real_interval([(real_of_num(0), real_of_num(1))])) → real_integrable_on((x : Real) => pow(f(x), 2), real_interval([(real_of_num(0), real_of_num(1))])) && real_integral(real_interval([(real_of_num(0), real_of_num(1))]), (x : Real) => pow(real_of_num(2) * (pi * f(x)), 2)) <= real_integral(real_interval([(real_of_num(0), real_of_num(1))]), (x : Real) => pow(f'(x), 2)) && (real_integral(real_interval([(real_of_num(0), real_of_num(1))]), (x : Real) => pow(real_of_num(2) * (pi * f(x)), 2)) == real_integral(real_interval([(real_of_num(0), real_of_num(1))]), (x : Real) => pow(f'(x), 2)) → (∃ c : Real, ∃ a : Real, ∀ x : Real, IN(x, real_interval([(real_of_num(0), real_of_num(1))])) → f(x) == c * sin(real_of_num(2) * (pi * x) - a)))"), t1320))
 }
-
-///|
-let scaled_wirtinger_inequality_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCALED_WIRTINGER_INEQUALITY")
 
 ///|
 /// `SCALED_WIRTINGER_INEQUALITY`
 pub fn scaled_wirtinger_inequality() -> @kernel.Thm {
-  scaled_wirtinger_inequality_c.get()
+  thm_store.get("SCALED_WIRTINGER_INEQUALITY")
 }
 
 ///|
@@ -1734,16 +1719,13 @@ fn step_7() -> Unit raise {
   let t1322 = @simp.asm_rewrite_tac(@list.List([]))
   let t1321 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(g : (Cart[Real, Unit]) -> Cart[Real, 2])"), @green.green_area_abs_alt()))
   let t1344 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1321), t1322), t1323), @tactics.conj_tac), t1330), t1331), t1332), t1333), @tactics.disch_tac), @tactics.ap_term_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), t1334), t1335), t1340), t1341), t1342), t1343)
-  green_area_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ g' : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ u : (Cart[Real, Unit]) -> Bool, ∀ a : Cart[Real, 2], simple_path(g) && pathstart(g) == a && pathfinish(g) == a && absolutely_continuous_on(g, interval([(vec(0), vec(1))])) && negligible(u) && (∀ t : Cart[Real, Unit], IN(t, DIFF(interval([(vec(0), vec(1))]), u)) → has_vector_derivative(g, g'(t), at(t))) → integrable_on((t : Cart[Real, Unit]) => lift(op_dollar(g'(t), 1) * op_dollar(g(t), 2)), interval([(vec(0), vec(1))])) && norm(integral(interval([(vec(0), vec(1))]), (t : Cart[Real, Unit]) => lift(op_dollar(g'(t), 1) * op_dollar(g(t), 2)))) == measure(inside(path_image(g)))"), t1344))
+  thm_store.set("GREEN_AREA_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ g' : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ u : (Cart[Real, Unit]) -> Bool, ∀ a : Cart[Real, 2], simple_path(g) && pathstart(g) == a && pathfinish(g) == a && absolutely_continuous_on(g, interval([(vec(0), vec(1))])) && negligible(u) && (∀ t : Cart[Real, Unit], IN(t, DIFF(interval([(vec(0), vec(1))]), u)) → has_vector_derivative(g, g'(t), at(t))) → integrable_on((t : Cart[Real, Unit]) => lift(op_dollar(g'(t), 1) * op_dollar(g(t), 2)), interval([(vec(0), vec(1))])) && norm(integral(interval([(vec(0), vec(1))]), (t : Cart[Real, Unit]) => lift(op_dollar(g'(t), 1) * op_dollar(g(t), 2)))) == measure(inside(path_image(g)))"), t1344))
 }
-
-///|
-let green_area_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GREEN_AREA_THEOREM")
 
 ///|
 /// `GREEN_AREA_THEOREM`
 pub fn green_area_theorem() -> @kernel.Thm {
-  green_area_theorem_c.get()
+  thm_store.get("GREEN_AREA_THEOREM")
 }
 
 ///|
@@ -2798,16 +2780,13 @@ fn step_8() -> Unit raise {
       })(x2027))
     })(x2028)(x2028)
   }), t2029), t2030), t2031), t2033), t2037), t2038), t2039), t2040), t2045), t2049), t2050), t2052), t2053), @tactics.disch_tac), @tactics.disch_tac), t2057), t2122), t2127), t2128), @tactics.conj_tac), t2136), t2137), @tactics.disch_tac), t2138), t2139), t2140), t2141), t2142), t2148), t2149)
-  isoperimetric_theorem_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ L : Real, ∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(g) && simple_path(g) && pathfinish(g) == pathstart(g) && convex(inside(path_image(g))) && path_length(g) == L → measure(inside(path_image(g))) <= pow(L, 2) / (real_of_num(4) * pi) && (measure(inside(path_image(g))) == pow(L, 2) / (real_of_num(4) * pi) → (∃ a : Cart[Real, 2], ∃ r : Real, path_image(g) == sphere((a, r))))"), t2150))
+  thm_store.set("ISOPERIMETRIC_THEOREM_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ L : Real, ∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(g) && simple_path(g) && pathfinish(g) == pathstart(g) && convex(inside(path_image(g))) && path_length(g) == L → measure(inside(path_image(g))) <= pow(L, 2) / (real_of_num(4) * pi) && (measure(inside(path_image(g))) == pow(L, 2) / (real_of_num(4) * pi) → (∃ a : Cart[Real, 2], ∃ r : Real, path_image(g) == sphere((a, r))))"), t2150))
 }
-
-///|
-let isoperimetric_theorem_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOPERIMETRIC_THEOREM_CONVEX")
 
 ///|
 /// `ISOPERIMETRIC_THEOREM_CONVEX`
 pub fn isoperimetric_theorem_convex() -> @kernel.Thm {
-  isoperimetric_theorem_convex_c.get()
+  thm_store.get("ISOPERIMETRIC_THEOREM_CONVEX")
 }
 
 ///|
@@ -3795,16 +3774,13 @@ fn step_9() -> Unit raise {
   let t2152 = @list.List([@meson.asm_meson_tac(@list.List([@topology.interval_ne_empty_1()])), @tactics.all_tac])
   let t2151 = @class.asm_cases_tac(@term_syntax.parse_term("interval(((a : Cart[Real, Unit]), (b : Cart[Real, Unit]))) == {}"))
   let t2984 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2151), t2152), t2156), t2167), t2171), t2173), t2174), t2202), t2203), t2221), t2224), t2225), t2227), t2234), t2242), t2247), t2251), t2252), t2253), @tactics.ants_tac), t2256), t2257), t2481), t2485), t2520), t2524), t2628), t2632), t2636), @tactics.strip_tac), t2644), t2648), t2651), t2652), t2653), t2657), t2663), t2667), t2687), t2688), t2690), t2694), t2698), t2699), t2700), t2701), @tactics.conj_tac), t2703), t2704), t2705), t2706), @tactics.conj_tac), t2708), @tactics.conj_tac), t2763), t2767), t2768), t2769), @tactics.conj_tac), t2815), @tactics.conj_tac), t2954), t2955), @tactics.conj_tac), t2983)
-  step_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ a : Cart[Real, Unit], ∀ b : Cart[Real, Unit], ∀ L : Real, simple_path(g) && pathfinish(g) == pathstart(g) && (∀ x : Cart[Real, Unit], ∀ y : Cart[Real, Unit], IN(x, interval([(vec(0), vec(1))])) && IN(y, interval([(vec(0), vec(1))])) → distance((g(x), g(y))) <= L * distance((x, y))) && drop(a) < drop(b) && IN(a, interval([(vec(0), vec(1))])) && IN(b, interval([(vec(0), vec(1))])) && IN(g(a), frontier(hull(convex, path_image(g)))) && IN(g(b), frontier(hull(convex, path_image(g)))) && INTER(IMAGE(g, interval((a, b))), frontier(hull(convex, path_image(g)))) == {} → (∃ h : (Cart[Real, Unit]) -> Cart[Real, 2], simple_path(h) && pathstart(h) == pathstart(g) && pathfinish(h) == pathstart(g) && (∀ x : Cart[Real, Unit], ∀ y : Cart[Real, Unit], IN(x, interval([(vec(0), vec(1))])) && IN(y, interval([(vec(0), vec(1))])) → distance((h(x), h(y))) <= L * distance((x, y))) && path_length(h) < path_length(g) && hull(convex, path_image(h)) == hull(convex, path_image(g)) && (∀ x : Cart[Real, Unit], !IN(x, interval((a, b))) → h(x) == g(x)) && SUBSET(IMAGE(h, interval([(a, b)])), frontier(hull(convex, path_image(g)))))"), t2984))
+  thm_store.set("STEP_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ a : Cart[Real, Unit], ∀ b : Cart[Real, Unit], ∀ L : Real, simple_path(g) && pathfinish(g) == pathstart(g) && (∀ x : Cart[Real, Unit], ∀ y : Cart[Real, Unit], IN(x, interval([(vec(0), vec(1))])) && IN(y, interval([(vec(0), vec(1))])) → distance((g(x), g(y))) <= L * distance((x, y))) && drop(a) < drop(b) && IN(a, interval([(vec(0), vec(1))])) && IN(b, interval([(vec(0), vec(1))])) && IN(g(a), frontier(hull(convex, path_image(g)))) && IN(g(b), frontier(hull(convex, path_image(g)))) && INTER(IMAGE(g, interval((a, b))), frontier(hull(convex, path_image(g)))) == {} → (∃ h : (Cart[Real, Unit]) -> Cart[Real, 2], simple_path(h) && pathstart(h) == pathstart(g) && pathfinish(h) == pathstart(g) && (∀ x : Cart[Real, Unit], ∀ y : Cart[Real, Unit], IN(x, interval([(vec(0), vec(1))])) && IN(y, interval([(vec(0), vec(1))])) → distance((h(x), h(y))) <= L * distance((x, y))) && path_length(h) < path_length(g) && hull(convex, path_image(h)) == hull(convex, path_image(g)) && (∀ x : Cart[Real, Unit], !IN(x, interval((a, b))) → h(x) == g(x)) && SUBSET(IMAGE(h, interval([(a, b)])), frontier(hull(convex, path_image(g)))))"), t2984))
 }
-
-///|
-let step_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_LEMMA")
 
 ///|
 /// `STEP_LEMMA`
 pub fn step_lemma() -> @kernel.Thm {
-  step_lemma_c.get()
+  thm_store.get("STEP_LEMMA")
 }
 
 ///|
@@ -4697,16 +4673,13 @@ fn step_10() -> Unit raise {
       s2986(x2987)
     }
   }), t3029), t3030), t3031), t3032), t3033), t3035), t3036), t3040), t3046), t3047), t3048), t3053), t3054), t3276), t3280), t3394), t3395), t3399), t3440), t3441), t3442), t3443), t3448), t3452), t3468), t3469), @tactics.conj_tac), t3472), t3473), @tactics.conj_tac), t3492), t3493), @tactics.conj_tac), t3508), t3509), @tactics.conj_tac), t3512), t3513), @tactics.conj_tac), t3588), t3589), @tactics.conj_tac), t3626), t3628), @tactics.conj_tac), t3691)
-  isoperimetric_convexification_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(g) && simple_path(g) && pathfinish(g) == pathstart(g) → (∃ h : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(h) && simple_path(h) && pathfinish(h) == pathstart(h) && path_length(h) <= path_length(g) && hull(convex, path_image(h)) == hull(convex, path_image(g)) && path_image(h) == frontier(hull(convex, path_image(g))))"), t3692))
+  thm_store.set("ISOPERIMETRIC_CONVEXIFICATION", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(g) && simple_path(g) && pathfinish(g) == pathstart(g) → (∃ h : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(h) && simple_path(h) && pathfinish(h) == pathstart(h) && path_length(h) <= path_length(g) && hull(convex, path_image(h)) == hull(convex, path_image(g)) && path_image(h) == frontier(hull(convex, path_image(g))))"), t3692))
 }
-
-///|
-let isoperimetric_convexification_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOPERIMETRIC_CONVEXIFICATION")
 
 ///|
 /// `ISOPERIMETRIC_CONVEXIFICATION`
 pub fn isoperimetric_convexification() -> @kernel.Thm {
-  isoperimetric_convexification_c.get()
+  thm_store.get("ISOPERIMETRIC_CONVEXIFICATION")
 }
 
 ///|
@@ -4888,16 +4861,13 @@ fn step_11() -> Unit raise {
       })(x3707))
     })(x3708)(x3708)
   }), @tactics.ants_tac), t3713), t3720), t3721), t3727), t3731), t3751), t3752), t3760), t3761), t3762), t3763), t3769), t3773), t3780), t3781), t3788), t3789), t3794), t3795), t3796), @tactics.strip_tac), t3797), t3798), t3799), t3806), t3807), t3808), t3809), t3810), t3811), @tactics.conj_tac), t3823)
-  isoperimetric_convexification_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(g) && simple_path(g) && pathfinish(g) == pathstart(g) && !convex(inside(path_image(g))) → (∃ h : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(h) && simple_path(h) && pathfinish(h) == pathstart(h) && path_length(h) <= path_length(g) && hull(convex, path_image(h)) == hull(convex, path_image(g)) && path_image(h) == frontier(hull(convex, path_image(g))) && measure(inside(path_image(g))) < measure(inside(path_image(h))))"), t3824))
+  thm_store.set("ISOPERIMETRIC_CONVEXIFICATION_1", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(g) && simple_path(g) && pathfinish(g) == pathstart(g) && !convex(inside(path_image(g))) → (∃ h : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(h) && simple_path(h) && pathfinish(h) == pathstart(h) && path_length(h) <= path_length(g) && hull(convex, path_image(h)) == hull(convex, path_image(g)) && path_image(h) == frontier(hull(convex, path_image(g))) && measure(inside(path_image(g))) < measure(inside(path_image(h))))"), t3824))
 }
-
-///|
-let isoperimetric_convexification_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOPERIMETRIC_CONVEXIFICATION_1")
 
 ///|
 /// `ISOPERIMETRIC_CONVEXIFICATION_1`
 pub fn isoperimetric_convexification_1() -> @kernel.Thm {
-  isoperimetric_convexification_1_c.get()
+  thm_store.get("ISOPERIMETRIC_CONVEXIFICATION_1")
 }
 
 ///|
@@ -4928,16 +4898,13 @@ fn step_12() -> Unit raise {
     })(t3828(x3829))
   })
   let t3846 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t3830), t3831), t3832), t3833), t3834), t3835), t3837), @tactics.ants_tac), t3845)
-  isoperimetric_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ L : Real, ∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(g) && simple_path(g) && pathfinish(g) == pathstart(g) && path_length(g) == L → measure(inside(path_image(g))) <= pow(L, 2) / (real_of_num(4) * pi) && (measure(inside(path_image(g))) == pow(L, 2) / (real_of_num(4) * pi) → (∃ a : Cart[Real, 2], ∃ r : Real, path_image(g) == sphere((a, r))))"), t3846))
+  thm_store.set("ISOPERIMETRIC_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ L : Real, ∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], rectifiable_path(g) && simple_path(g) && pathfinish(g) == pathstart(g) && path_length(g) == L → measure(inside(path_image(g))) <= pow(L, 2) / (real_of_num(4) * pi) && (measure(inside(path_image(g))) == pow(L, 2) / (real_of_num(4) * pi) → (∃ a : Cart[Real, 2], ∃ r : Real, path_image(g) == sphere((a, r))))"), t3846))
 }
-
-///|
-let isoperimetric_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOPERIMETRIC_THEOREM")
 
 ///|
 /// `ISOPERIMETRIC_THEOREM`
 pub fn isoperimetric_theorem() -> @kernel.Thm {
-  isoperimetric_theorem_c.get()
+  thm_store.get("ISOPERIMETRIC_THEOREM")
 }
 
 ///|

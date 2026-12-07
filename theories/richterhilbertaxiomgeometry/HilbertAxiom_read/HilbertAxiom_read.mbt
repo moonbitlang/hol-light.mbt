@@ -1,6 +1,9 @@
 // Translated from upstream RichterHilbertAxiomGeometry/HilbertAxiom_read.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("RichterHilbertAxiomGeometry/HilbertAxiom_read")
+
+///|
 /// RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:27
 fn step_1() -> Unit raise {
   @kernel.new_type("point", 0L)
@@ -75,670 +78,538 @@ fn step_12() -> Unit raise {
 ///|
 /// NOTIN
 fn step_13() -> Unit raise {
-  notin_c.set(@readable.newdefinition("∀ a : _, ∀ l : (_) -> Bool, (NOTIN : (_, (_) -> Bool) -> Bool)(a, l) == !IN(a, l)"))
+  thm_store.set("NOTIN", @readable.newdefinition("∀ a : _, ∀ l : (_) -> Bool, (NOTIN : (_, (_) -> Bool) -> Bool)(a, l) == !IN(a, l)"))
 }
-
-///|
-let notin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOTIN")
 
 ///|
 /// `NOTIN`
 pub fn notin() -> @kernel.Thm {
-  notin_c.get()
+  thm_store.get("NOTIN")
 }
 
 ///|
 /// INTER_TENSOR
 fn step_14() -> Unit raise {
-  inter_tensor_c.set(@readable.prove(
+  thm_store.set("INTER_TENSOR", @readable.prove(
     "∀ s : (_) -> Bool, ∀ s' : (_) -> Bool, ∀ t : (_) -> Bool, ∀ t' : (_) -> Bool, SUBSET(s, s') && SUBSET(t, t') → SUBSET(INTER(s, t), INTER(s', t'))",
     @readable.by(@readable.set, []),
   ))
 }
 
 ///|
-let inter_tensor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTER_TENSOR")
-
-///|
 /// `INTER_TENSOR`
 pub fn inter_tensor() -> @kernel.Thm {
-  inter_tensor_c.get()
+  thm_store.get("INTER_TENSOR")
 }
 
 ///|
 /// Interval_DEF
 fn step_16() -> Unit raise {
-  interval_def_c.set(@readable.newdefinition("∀ A : Point, ∀ B : Point, (Open : ((Point, Point), Point) -> Bool)((A, B)) == {(X : Point) | Between(A, X, B)}"))
+  thm_store.set("Interval_DEF", @readable.newdefinition("∀ A : Point, ∀ B : Point, (Open : ((Point, Point), Point) -> Bool)((A, B)) == {(X : Point) | Between(A, X, B)}"))
 }
-
-///|
-let interval_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Interval_DEF")
 
 ///|
 /// `Interval_DEF`
 pub fn interval_def() -> @kernel.Thm {
-  interval_def_c.get()
+  thm_store.get("Interval_DEF")
 }
 
 ///|
 /// Collinear_DEF
 fn step_17() -> Unit raise {
-  collinear_def_c.set(@readable.newdefinition("(Collinear : (Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point)) == (∃ l : (Point) -> Bool, Line(l) && IN(A, l) && IN(B, l) && IN(C, l))"))
+  thm_store.set("Collinear_DEF", @readable.newdefinition("(Collinear : (Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point)) == (∃ l : (Point) -> Bool, Line(l) && IN(A, l) && IN(B, l) && IN(C, l))"))
 }
-
-///|
-let collinear_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Collinear_DEF")
 
 ///|
 /// `Collinear_DEF`
 pub fn collinear_def() -> @kernel.Thm {
-  collinear_def_c.get()
+  thm_store.get("Collinear_DEF")
 }
 
 ///|
 /// SameSide_DEF
 fn step_18() -> Unit raise {
-  sameside_def_c.set(@readable.newdefinition("(same_side : ((Point, Point), (Point) -> Bool) -> Bool)(((A : Point), (B : Point)), (l : (Point) -> Bool)) == (Line(l) && !(∃ X : Point, IN(X, l) && IN(X, Open((A, B)))))"))
+  thm_store.set("SameSide_DEF", @readable.newdefinition("(same_side : ((Point, Point), (Point) -> Bool) -> Bool)(((A : Point), (B : Point)), (l : (Point) -> Bool)) == (Line(l) && !(∃ X : Point, IN(X, l) && IN(X, Open((A, B)))))"))
 }
-
-///|
-let sameside_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SameSide_DEF")
 
 ///|
 /// `SameSide_DEF`
 pub fn sameside_def() -> @kernel.Thm {
-  sameside_def_c.get()
+  thm_store.get("SameSide_DEF")
 }
 
 ///|
 /// Ray_DEF
 fn step_19() -> Unit raise {
-  ray_def_c.set(@readable.newdefinition("∀ A : Point, ∀ B : Point, (ray : (Point, Point, Point) -> Bool)(A, B) == {(X : Point) | !(A == B) && Collinear(A, B, X) && NOTIN(A, Open((X, B)))}"))
+  thm_store.set("Ray_DEF", @readable.newdefinition("∀ A : Point, ∀ B : Point, (ray : (Point, Point, Point) -> Bool)(A, B) == {(X : Point) | !(A == B) && Collinear(A, B, X) && NOTIN(A, Open((X, B)))}"))
 }
-
-///|
-let ray_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Ray_DEF")
 
 ///|
 /// `Ray_DEF`
 pub fn ray_def() -> @kernel.Thm {
-  ray_def_c.get()
+  thm_store.get("Ray_DEF")
 }
 
 ///|
 /// Ordered_DEF
 fn step_20() -> Unit raise {
-  ordered_def_c.set(@readable.newdefinition("(ordered : (Point, Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point), (D : Point)) == (IN(B, Open((A, C))) && IN(B, Open((A, D))) && IN(C, Open((A, D))) && IN(C, Open((B, D))))"))
+  thm_store.set("Ordered_DEF", @readable.newdefinition("(ordered : (Point, Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point), (D : Point)) == (IN(B, Open((A, C))) && IN(B, Open((A, D))) && IN(C, Open((A, D))) && IN(C, Open((B, D))))"))
 }
-
-///|
-let ordered_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Ordered_DEF")
 
 ///|
 /// `Ordered_DEF`
 pub fn ordered_def() -> @kernel.Thm {
-  ordered_def_c.get()
+  thm_store.get("Ordered_DEF")
 }
 
 ///|
 /// InteriorAngle_DEF
 fn step_21() -> Unit raise {
-  interiorangle_def_c.set(@readable.newdefinition("∀ A : Point, ∀ O : Point, ∀ B : Point, (int_angle : (Point, Point, Point, Point) -> Bool)(A, O, B) == {(P : Point) | !Collinear(A, O, B) && (∃ a : (Point) -> Bool, ∃ b : (Point) -> Bool, Line(a) && IN(O, a) && IN(A, a) && Line(b) && IN(O, b) && IN(B, b) && NOTIN(P, a) && NOTIN(P, b) && same_side((P, B), a) && same_side((P, A), b))}"))
+  thm_store.set("InteriorAngle_DEF", @readable.newdefinition("∀ A : Point, ∀ O : Point, ∀ B : Point, (int_angle : (Point, Point, Point, Point) -> Bool)(A, O, B) == {(P : Point) | !Collinear(A, O, B) && (∃ a : (Point) -> Bool, ∃ b : (Point) -> Bool, Line(a) && IN(O, a) && IN(A, a) && Line(b) && IN(O, b) && IN(B, b) && NOTIN(P, a) && NOTIN(P, b) && same_side((P, B), a) && same_side((P, A), b))}"))
 }
-
-///|
-let interiorangle_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorAngle_DEF")
 
 ///|
 /// `InteriorAngle_DEF`
 pub fn interiorangle_def() -> @kernel.Thm {
-  interiorangle_def_c.get()
+  thm_store.get("InteriorAngle_DEF")
 }
 
 ///|
 /// InteriorTriangle_DEF
 fn step_22() -> Unit raise {
-  interiortriangle_def_c.set(@readable.newdefinition("∀ A : Point, ∀ B : Point, ∀ C : Point, (int_triangle : (Point, Point, Point, Point) -> Bool)(A, B, C) == {(P : Point) | IN(P, int_angle(A, B, C)) && IN(P, int_angle(B, C, A)) && IN(P, int_angle(C, A, B))}"))
+  thm_store.set("InteriorTriangle_DEF", @readable.newdefinition("∀ A : Point, ∀ B : Point, ∀ C : Point, (int_triangle : (Point, Point, Point, Point) -> Bool)(A, B, C) == {(P : Point) | IN(P, int_angle(A, B, C)) && IN(P, int_angle(B, C, A)) && IN(P, int_angle(C, A, B))}"))
 }
-
-///|
-let interiortriangle_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorTriangle_DEF")
 
 ///|
 /// `InteriorTriangle_DEF`
 pub fn interiortriangle_def() -> @kernel.Thm {
-  interiortriangle_def_c.get()
+  thm_store.get("InteriorTriangle_DEF")
 }
 
 ///|
 /// Tetralateral_DEF
 fn step_23() -> Unit raise {
-  tetralateral_def_c.set(@readable.newdefinition("(Tetralateral : (Point, Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point), (D : Point)) == (!(A == B) && !(A == C) && !(A == D) && !(B == C) && !(B == D) && !(C == D) && !Collinear(A, B, C) && !Collinear(B, C, D) && !Collinear(C, D, A) && !Collinear(D, A, B))"))
+  thm_store.set("Tetralateral_DEF", @readable.newdefinition("(Tetralateral : (Point, Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point), (D : Point)) == (!(A == B) && !(A == C) && !(A == D) && !(B == C) && !(B == D) && !(C == D) && !Collinear(A, B, C) && !Collinear(B, C, D) && !Collinear(C, D, A) && !Collinear(D, A, B))"))
 }
-
-///|
-let tetralateral_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Tetralateral_DEF")
 
 ///|
 /// `Tetralateral_DEF`
 pub fn tetralateral_def() -> @kernel.Thm {
-  tetralateral_def_c.get()
+  thm_store.get("Tetralateral_DEF")
 }
 
 ///|
 /// Quadrilateral_DEF
 fn step_24() -> Unit raise {
-  quadrilateral_def_c.set(@readable.newdefinition("(Quadrilateral : (Point, Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point), (D : Point)) == (Tetralateral(A, B, C, D) && INTER(Open((A, B)), Open((C, D))) == {} && INTER(Open((B, C)), Open((D, A))) == {})"))
+  thm_store.set("Quadrilateral_DEF", @readable.newdefinition("(Quadrilateral : (Point, Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point), (D : Point)) == (Tetralateral(A, B, C, D) && INTER(Open((A, B)), Open((C, D))) == {} && INTER(Open((B, C)), Open((D, A))) == {})"))
 }
-
-///|
-let quadrilateral_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Quadrilateral_DEF")
 
 ///|
 /// `Quadrilateral_DEF`
 pub fn quadrilateral_def() -> @kernel.Thm {
-  quadrilateral_def_c.get()
+  thm_store.get("Quadrilateral_DEF")
 }
 
 ///|
 /// ConvexQuad_DEF
 fn step_25() -> Unit raise {
-  convexquad_def_c.set(@readable.newdefinition("(ConvexQuadrilateral : (Point, Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point), (D : Point)) == (Quadrilateral(A, B, C, D) && IN(A, int_angle(B, C, D)) && IN(B, int_angle(C, D, A)) && IN(C, int_angle(D, A, B)) && IN(D, int_angle(A, B, C)))"))
+  thm_store.set("ConvexQuad_DEF", @readable.newdefinition("(ConvexQuadrilateral : (Point, Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point), (D : Point)) == (Quadrilateral(A, B, C, D) && IN(A, int_angle(B, C, D)) && IN(B, int_angle(C, D, A)) && IN(C, int_angle(D, A, B)) && IN(D, int_angle(A, B, C)))"))
 }
-
-///|
-let convexquad_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ConvexQuad_DEF")
 
 ///|
 /// `ConvexQuad_DEF`
 pub fn convexquad_def() -> @kernel.Thm {
-  convexquad_def_c.get()
+  thm_store.get("ConvexQuad_DEF")
 }
 
 ///|
 /// Segment_DEF
 fn step_26() -> Unit raise {
-  segment_def_c.set(@readable.newdefinition("(seg : (Point, Point, Point) -> Bool)((A : Point), (B : Point)) == UNION({A, B}, Open((A, B)))"))
+  thm_store.set("Segment_DEF", @readable.newdefinition("(seg : (Point, Point, Point) -> Bool)((A : Point), (B : Point)) == UNION({A, B}, Open((A, B)))"))
 }
-
-///|
-let segment_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Segment_DEF")
 
 ///|
 /// `Segment_DEF`
 pub fn segment_def() -> @kernel.Thm {
-  segment_def_c.get()
+  thm_store.get("Segment_DEF")
 }
 
 ///|
 /// SEGMENT
 fn step_27() -> Unit raise {
-  segment_c.set(@readable.newdefinition("(Segment : ((Point) -> Bool) -> Bool)((s : (Point) -> Bool)) == (∃ A : Point, ∃ B : Point, s == seg(A, B) && !(A == B))"))
+  thm_store.set("SEGMENT", @readable.newdefinition("(Segment : ((Point) -> Bool) -> Bool)((s : (Point) -> Bool)) == (∃ A : Point, ∃ B : Point, s == seg(A, B) && !(A == B))"))
 }
-
-///|
-let segment_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEGMENT")
 
 ///|
 /// `SEGMENT`
 pub fn segment() -> @kernel.Thm {
-  segment_c.get()
+  thm_store.get("SEGMENT")
 }
 
 ///|
 /// SegmentOrdering_DEF
 fn step_28() -> Unit raise {
-  segmentordering_def_c.set(@readable.newdefinition("(op_lt_us_us : ((Point) -> Bool, (Point) -> Bool) -> Bool)((s : (Point) -> Bool), (t : (Point) -> Bool)) == (Segment(s) && (∃ C : Point, ∃ D : Point, ∃ X : Point, t == seg(C, D) && IN(X, Open((C, D))) && op_eq_eq_eq(s, seg(C, X))))"))
+  thm_store.set("SegmentOrdering_DEF", @readable.newdefinition("(op_lt_us_us : ((Point) -> Bool, (Point) -> Bool) -> Bool)((s : (Point) -> Bool), (t : (Point) -> Bool)) == (Segment(s) && (∃ C : Point, ∃ D : Point, ∃ X : Point, t == seg(C, D) && IN(X, Open((C, D))) && op_eq_eq_eq(s, seg(C, X))))"))
 }
-
-///|
-let segmentordering_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentOrdering_DEF")
 
 ///|
 /// `SegmentOrdering_DEF`
 pub fn segmentordering_def() -> @kernel.Thm {
-  segmentordering_def_c.get()
+  thm_store.get("SegmentOrdering_DEF")
 }
 
 ///|
 /// Angle_DEF
 fn step_29() -> Unit raise {
-  angle_def_c.set(@readable.newdefinition("(angle : (Point, Point, Point, Point) -> Bool)((A : Point), (O : Point), (B : Point)) == UNION(ray(O, A), ray(O, B))"))
+  thm_store.set("Angle_DEF", @readable.newdefinition("(angle : (Point, Point, Point, Point) -> Bool)((A : Point), (O : Point), (B : Point)) == UNION(ray(O, A), ray(O, B))"))
 }
-
-///|
-let angle_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Angle_DEF")
 
 ///|
 /// `Angle_DEF`
 pub fn angle_def() -> @kernel.Thm {
-  angle_def_c.get()
+  thm_store.get("Angle_DEF")
 }
 
 ///|
 /// ANGLE
 fn step_30() -> Unit raise {
-  angle_c.set(@readable.newdefinition("(Angle : ((Point) -> Bool) -> Bool)((alpha : (Point) -> Bool)) == (∃ A : Point, ∃ O : Point, ∃ B : Point, alpha == angle(A, O, B) && !Collinear(A, O, B))"))
+  thm_store.set("ANGLE", @readable.newdefinition("(Angle : ((Point) -> Bool) -> Bool)((alpha : (Point) -> Bool)) == (∃ A : Point, ∃ O : Point, ∃ B : Point, alpha == angle(A, O, B) && !Collinear(A, O, B))"))
 }
-
-///|
-let angle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANGLE")
 
 ///|
 /// `ANGLE`
 pub fn angle() -> @kernel.Thm {
-  angle_c.get()
+  thm_store.get("ANGLE")
 }
 
 ///|
 /// AngleOrdering_DEF
 fn step_31() -> Unit raise {
-  angleordering_def_c.set(@readable.newdefinition("(op_lt_us_ang : ((Point) -> Bool, (Point) -> Bool) -> Bool)((alpha : (Point) -> Bool), (beta : (Point) -> Bool)) == (Angle(alpha) && (∃ A : Point, ∃ O : Point, ∃ B : Point, ∃ G : Point, !Collinear(A, O, B) && beta == angle(A, O, B) && IN(G, int_angle(A, O, B)) && op_eq_eq_eq(alpha, angle(A, O, G))))"))
+  thm_store.set("AngleOrdering_DEF", @readable.newdefinition("(op_lt_us_ang : ((Point) -> Bool, (Point) -> Bool) -> Bool)((alpha : (Point) -> Bool), (beta : (Point) -> Bool)) == (Angle(alpha) && (∃ A : Point, ∃ O : Point, ∃ B : Point, ∃ G : Point, !Collinear(A, O, B) && beta == angle(A, O, B) && IN(G, int_angle(A, O, B)) && op_eq_eq_eq(alpha, angle(A, O, G))))"))
 }
-
-///|
-let angleordering_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleOrdering_DEF")
 
 ///|
 /// `AngleOrdering_DEF`
 pub fn angleordering_def() -> @kernel.Thm {
-  angleordering_def_c.get()
+  thm_store.get("AngleOrdering_DEF")
 }
 
 ///|
 /// RAY
 fn step_32() -> Unit raise {
-  ray_c.set(@readable.newdefinition("(Ray : ((Point) -> Bool) -> Bool)((r : (Point) -> Bool)) == (∃ O : Point, ∃ A : Point, !(O == A) && r == ray(O, A))"))
+  thm_store.set("RAY", @readable.newdefinition("(Ray : ((Point) -> Bool) -> Bool)((r : (Point) -> Bool)) == (∃ O : Point, ∃ A : Point, !(O == A) && r == ray(O, A))"))
 }
-
-///|
-let ray_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RAY")
 
 ///|
 /// `RAY`
 pub fn ray() -> @kernel.Thm {
-  ray_c.get()
+  thm_store.get("RAY")
 }
 
 ///|
 /// TriangleCong_DEF
 fn step_33() -> Unit raise {
-  trianglecong_def_c.set(@readable.newdefinition("∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, (cong : ((Point, Point, Point), (Point, Point, Point)) -> Bool)((A, B, C), (A', B', C')) == (!Collinear(A, B, C) && !Collinear(A', B', C') && op_eq_eq_eq(seg(A, B), seg(A', B')) && op_eq_eq_eq(seg(A, C), seg(A', C')) && op_eq_eq_eq(seg(B, C), seg(B', C')) && op_eq_eq_eq(angle(A, B, C), angle(A', B', C')) && op_eq_eq_eq(angle(B, C, A), angle(B', C', A')) && op_eq_eq_eq(angle(C, A, B), angle(C', A', B')))"))
+  thm_store.set("TriangleCong_DEF", @readable.newdefinition("∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, (cong : ((Point, Point, Point), (Point, Point, Point)) -> Bool)((A, B, C), (A', B', C')) == (!Collinear(A, B, C) && !Collinear(A', B', C') && op_eq_eq_eq(seg(A, B), seg(A', B')) && op_eq_eq_eq(seg(A, C), seg(A', C')) && op_eq_eq_eq(seg(B, C), seg(B', C')) && op_eq_eq_eq(angle(A, B, C), angle(A', B', C')) && op_eq_eq_eq(angle(B, C, A), angle(B', C', A')) && op_eq_eq_eq(angle(C, A, B), angle(C', A', B')))"))
 }
-
-///|
-let trianglecong_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TriangleCong_DEF")
 
 ///|
 /// `TriangleCong_DEF`
 pub fn trianglecong_def() -> @kernel.Thm {
-  trianglecong_def_c.get()
+  thm_store.get("TriangleCong_DEF")
 }
 
 ///|
 /// SupplementaryAngles_DEF
 fn step_34() -> Unit raise {
-  supplementaryangles_def_c.set(@readable.newdefinition("∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, (suppl : ((Point) -> Bool, (Point) -> Bool) -> Bool)(alpha, beta) == (∃ A : Point, ∃ O : Point, ∃ B : Point, ∃ A' : Point, !Collinear(A, O, B) && IN(O, Open((A, A'))) && alpha == angle(A, O, B) && beta == angle(B, O, A'))"))
+  thm_store.set("SupplementaryAngles_DEF", @readable.newdefinition("∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, (suppl : ((Point) -> Bool, (Point) -> Bool) -> Bool)(alpha, beta) == (∃ A : Point, ∃ O : Point, ∃ B : Point, ∃ A' : Point, !Collinear(A, O, B) && IN(O, Open((A, A'))) && alpha == angle(A, O, B) && beta == angle(B, O, A'))"))
 }
-
-///|
-let supplementaryangles_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SupplementaryAngles_DEF")
 
 ///|
 /// `SupplementaryAngles_DEF`
 pub fn supplementaryangles_def() -> @kernel.Thm {
-  supplementaryangles_def_c.get()
+  thm_store.get("SupplementaryAngles_DEF")
 }
 
 ///|
 /// RightAngle_DEF
 fn step_35() -> Unit raise {
-  rightangle_def_c.set(@readable.newdefinition("∀ alpha : (Point) -> Bool, (Right : ((Point) -> Bool) -> Bool)(alpha) == (∃ beta : (Point) -> Bool, suppl(alpha, beta) && op_eq_eq_eq(alpha, beta))"))
+  thm_store.set("RightAngle_DEF", @readable.newdefinition("∀ alpha : (Point) -> Bool, (Right : ((Point) -> Bool) -> Bool)(alpha) == (∃ beta : (Point) -> Bool, suppl(alpha, beta) && op_eq_eq_eq(alpha, beta))"))
 }
-
-///|
-let rightangle_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RightAngle_DEF")
 
 ///|
 /// `RightAngle_DEF`
 pub fn rightangle_def() -> @kernel.Thm {
-  rightangle_def_c.get()
+  thm_store.get("RightAngle_DEF")
 }
 
 ///|
 /// PlaneComplement_DEF
 fn step_36() -> Unit raise {
-  planecomplement_def_c.set(@readable.newdefinition("∀ alpha : (_) -> Bool, (complement : ((_) -> Bool, _) -> Bool)(alpha) == {(P : _) | NOTIN(P, alpha)}"))
+  thm_store.set("PlaneComplement_DEF", @readable.newdefinition("∀ alpha : (_) -> Bool, (complement : ((_) -> Bool, _) -> Bool)(alpha) == {(P : _) | NOTIN(P, alpha)}"))
 }
-
-///|
-let planecomplement_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PlaneComplement_DEF")
 
 ///|
 /// `PlaneComplement_DEF`
 pub fn planecomplement_def() -> @kernel.Thm {
-  planecomplement_def_c.get()
+  thm_store.get("PlaneComplement_DEF")
 }
 
 ///|
 /// CONVEX
 fn step_37() -> Unit raise {
-  convex_c.set(@readable.newdefinition("(Convex : ((Point) -> Bool) -> Bool)((alpha : (Point) -> Bool)) == (∀ A : Point, ∀ B : Point, IN(A, alpha) && IN(B, alpha) → SUBSET(Open((A, B)), alpha))"))
+  thm_store.set("CONVEX", @readable.newdefinition("(Convex : ((Point) -> Bool) -> Bool)((alpha : (Point) -> Bool)) == (∀ A : Point, ∀ B : Point, IN(A, alpha) && IN(B, alpha) → SUBSET(Open((A, B)), alpha))"))
 }
-
-///|
-let convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX")
 
 ///|
 /// `CONVEX`
 pub fn convex() -> @kernel.Thm {
-  convex_c.get()
+  thm_store.get("CONVEX")
 }
 
 ///|
 /// PARALLEL
 fn step_38() -> Unit raise {
-  parallel_c.set(@readable.newdefinition("∀ l : (Point) -> Bool, ∀ k : (Point) -> Bool, (parallel : ((Point) -> Bool, (Point) -> Bool) -> Bool)(l, k) == (Line(l) && Line(k) && INTER(l, k) == {})"))
+  thm_store.set("PARALLEL", @readable.newdefinition("∀ l : (Point) -> Bool, ∀ k : (Point) -> Bool, (parallel : ((Point) -> Bool, (Point) -> Bool) -> Bool)(l, k) == (Line(l) && Line(k) && INTER(l, k) == {})"))
 }
-
-///|
-let parallel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PARALLEL")
 
 ///|
 /// `PARALLEL`
 pub fn parallel() -> @kernel.Thm {
-  parallel_c.get()
+  thm_store.get("PARALLEL")
 }
 
 ///|
 /// Parallelogram_DEF
 fn step_39() -> Unit raise {
-  parallelogram_def_c.set(@readable.newdefinition("∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, (Parallelogram : (Point, Point, Point, Point) -> Bool)(A, B, C, D) == (Quadrilateral(A, B, C, D) && (∃ a : (Point) -> Bool, ∃ b : (Point) -> Bool, ∃ c : (Point) -> Bool, ∃ d : (Point) -> Bool, Line(a) && IN(A, a) && IN(B, a) && Line(b) && IN(B, b) && IN(C, b) && Line(c) && IN(C, c) && IN(D, d) && Line(d) && IN(D, d) && IN(A, d) && parallel(a, c) && parallel(b, d)))"))
+  thm_store.set("Parallelogram_DEF", @readable.newdefinition("∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, (Parallelogram : (Point, Point, Point, Point) -> Bool)(A, B, C, D) == (Quadrilateral(A, B, C, D) && (∃ a : (Point) -> Bool, ∃ b : (Point) -> Bool, ∃ c : (Point) -> Bool, ∃ d : (Point) -> Bool, Line(a) && IN(A, a) && IN(B, a) && Line(b) && IN(B, b) && IN(C, b) && Line(c) && IN(C, c) && IN(D, d) && Line(d) && IN(D, d) && IN(A, d) && parallel(a, c) && parallel(b, d)))"))
 }
-
-///|
-let parallelogram_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Parallelogram_DEF")
 
 ///|
 /// `Parallelogram_DEF`
 pub fn parallelogram_def() -> @kernel.Thm {
-  parallelogram_def_c.get()
+  thm_store.get("Parallelogram_DEF")
 }
 
 ///|
 /// InteriorCircle_DEF
 fn step_40() -> Unit raise {
-  interiorcircle_def_c.set(@readable.newdefinition("∀ O : Point, ∀ R : Point, (int_circle : (Point, Point, Point) -> Bool)(O, R) == {(P : Point) | !(O == R) && (P == O || op_lt_us_us(seg(O, P), seg(O, R)))}"))
+  thm_store.set("InteriorCircle_DEF", @readable.newdefinition("∀ O : Point, ∀ R : Point, (int_circle : (Point, Point, Point) -> Bool)(O, R) == {(P : Point) | !(O == R) && (P == O || op_lt_us_us(seg(O, P), seg(O, R)))}"))
 }
-
-///|
-let interiorcircle_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorCircle_DEF")
 
 ///|
 /// `InteriorCircle_DEF`
 pub fn interiorcircle_def() -> @kernel.Thm {
-  interiorcircle_def_c.get()
+  thm_store.get("InteriorCircle_DEF")
 }
 
 ///|
 /// I1
 fn step_41() -> Unit raise {
-  i1_c.set(@readable.newaxiom("∀ A : Point, ∀ B : Point, !(A == B) → existsunique((l : (Point) -> Bool) => Line(l) && IN(A, l) && IN(B, l))"))
+  thm_store.set("I1", @readable.newaxiom("∀ A : Point, ∀ B : Point, !(A == B) → existsunique((l : (Point) -> Bool) => Line(l) && IN(A, l) && IN(B, l))"))
 }
-
-///|
-let i1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I1")
 
 ///|
 /// `I1`
 pub fn i1() -> @kernel.Thm {
-  i1_c.get()
+  thm_store.get("I1")
 }
 
 ///|
 /// I2
 fn step_42() -> Unit raise {
-  i2_c.set(@readable.newaxiom("∀ l : (Point) -> Bool, Line(l) → (∃ A : Point, ∃ B : Point, IN(A, l) && IN(B, l) && !(A == B))"))
+  thm_store.set("I2", @readable.newaxiom("∀ l : (Point) -> Bool, Line(l) → (∃ A : Point, ∃ B : Point, IN(A, l) && IN(B, l) && !(A == B))"))
 }
-
-///|
-let i2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I2")
 
 ///|
 /// `I2`
 pub fn i2() -> @kernel.Thm {
-  i2_c.get()
+  thm_store.get("I2")
 }
 
 ///|
 /// I3
 fn step_43() -> Unit raise {
-  i3_c.set(@readable.newaxiom("∃ A : Point, ∃ B : Point, ∃ C : Point, !(A == B) && !(A == C) && !(B == C) && !Collinear(A, B, C)"))
+  thm_store.set("I3", @readable.newaxiom("∃ A : Point, ∃ B : Point, ∃ C : Point, !(A == B) && !(A == C) && !(B == C) && !Collinear(A, B, C)"))
 }
-
-///|
-let i3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I3")
 
 ///|
 /// `I3`
 pub fn i3() -> @kernel.Thm {
-  i3_c.get()
+  thm_store.get("I3")
 }
 
 ///|
 /// B1
 fn step_44() -> Unit raise {
-  b1_c.set(@readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, Between(A, B, C) → !(A == B) && !(A == C) && !(B == C) && Between(C, B, A) && Collinear(A, B, C)"))
+  thm_store.set("B1", @readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, Between(A, B, C) → !(A == B) && !(A == C) && !(B == C) && Between(C, B, A) && Collinear(A, B, C)"))
 }
-
-///|
-let b1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B1")
 
 ///|
 /// `B1`
 pub fn b1() -> @kernel.Thm {
-  b1_c.get()
+  thm_store.get("B1")
 }
 
 ///|
 /// B2
 fn step_45() -> Unit raise {
-  b2_c.set(@readable.newaxiom("∀ A : Point, ∀ B : Point, !(A == B) → (∃ C : Point, Between(A, B, C))"))
+  thm_store.set("B2", @readable.newaxiom("∀ A : Point, ∀ B : Point, !(A == B) → (∃ C : Point, Between(A, B, C))"))
 }
-
-///|
-let b2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B2")
 
 ///|
 /// `B2`
 pub fn b2() -> @kernel.Thm {
-  b2_c.get()
+  thm_store.get("B2")
 }
 
 ///|
 /// B3
 fn step_46() -> Unit raise {
-  b3_c.set(@readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, !(A == B) && !(A == C) && !(B == C) && Collinear(A, B, C) → (Between(A, B, C) || Between(B, C, A) || Between(C, A, B)) && !(Between(A, B, C) && Between(B, C, A)) && !(Between(A, B, C) && Between(C, A, B)) && !(Between(B, C, A) && Between(C, A, B))"))
+  thm_store.set("B3", @readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, !(A == B) && !(A == C) && !(B == C) && Collinear(A, B, C) → (Between(A, B, C) || Between(B, C, A) || Between(C, A, B)) && !(Between(A, B, C) && Between(B, C, A)) && !(Between(A, B, C) && Between(C, A, B)) && !(Between(B, C, A) && Between(C, A, B))"))
 }
-
-///|
-let b3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B3")
 
 ///|
 /// `B3`
 pub fn b3() -> @kernel.Thm {
-  b3_c.get()
+  thm_store.get("B3")
 }
 
 ///|
 /// B4
 fn step_47() -> Unit raise {
-  b4_c.set(@readable.newaxiom("∀ l : (Point) -> Bool, ∀ A : Point, ∀ B : Point, ∀ C : Point, Line(l) && !Collinear(A, B, C) && NOTIN(A, l) && NOTIN(B, l) && NOTIN(C, l) && (∃ X : Point, IN(X, l) && Between(A, X, C)) → (∃ Y : Point, IN(Y, l) && Between(A, Y, B)) || (∃ Y : Point, IN(Y, l) && Between(B, Y, C))"))
+  thm_store.set("B4", @readable.newaxiom("∀ l : (Point) -> Bool, ∀ A : Point, ∀ B : Point, ∀ C : Point, Line(l) && !Collinear(A, B, C) && NOTIN(A, l) && NOTIN(B, l) && NOTIN(C, l) && (∃ X : Point, IN(X, l) && Between(A, X, C)) → (∃ Y : Point, IN(Y, l) && Between(A, Y, B)) || (∃ Y : Point, IN(Y, l) && Between(B, Y, C))"))
 }
-
-///|
-let b4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B4")
 
 ///|
 /// `B4`
 pub fn b4() -> @kernel.Thm {
-  b4_c.get()
+  thm_store.get("B4")
 }
 
 ///|
 /// C1
 fn step_48() -> Unit raise {
-  c1_c.set(@readable.newaxiom("∀ s : (Point) -> Bool, ∀ O : Point, ∀ Z : Point, Segment(s) && !(O == Z) → existsunique((P : Point) => IN(P, DIFF(ray(O, Z), {O})) && op_eq_eq_eq(seg(O, P), s))"))
+  thm_store.set("C1", @readable.newaxiom("∀ s : (Point) -> Bool, ∀ O : Point, ∀ Z : Point, Segment(s) && !(O == Z) → existsunique((P : Point) => IN(P, DIFF(ray(O, Z), {O})) && op_eq_eq_eq(seg(O, P), s))"))
 }
-
-///|
-let c1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C1")
 
 ///|
 /// `C1`
 pub fn c1() -> @kernel.Thm {
-  c1_c.get()
+  thm_store.get("C1")
 }
 
 ///|
 /// C2Reflexive
 fn step_49() -> Unit raise {
-  c2reflexive_c.set(@readable.newaxiom("Segment((s : (Point) -> Bool)) → op_eq_eq_eq(s, s)"))
+  thm_store.set("C2Reflexive", @readable.newaxiom("Segment((s : (Point) -> Bool)) → op_eq_eq_eq(s, s)"))
 }
-
-///|
-let c2reflexive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C2Reflexive")
 
 ///|
 /// `C2Reflexive`
 pub fn c2reflexive() -> @kernel.Thm {
-  c2reflexive_c.get()
+  thm_store.get("C2Reflexive")
 }
 
 ///|
 /// C2Symmetric
 fn step_50() -> Unit raise {
-  c2symmetric_c.set(@readable.newaxiom("Segment((s : (Point) -> Bool)) && Segment((t : (Point) -> Bool)) && op_eq_eq_eq(s, t) → op_eq_eq_eq(t, s)"))
+  thm_store.set("C2Symmetric", @readable.newaxiom("Segment((s : (Point) -> Bool)) && Segment((t : (Point) -> Bool)) && op_eq_eq_eq(s, t) → op_eq_eq_eq(t, s)"))
 }
-
-///|
-let c2symmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C2Symmetric")
 
 ///|
 /// `C2Symmetric`
 pub fn c2symmetric() -> @kernel.Thm {
-  c2symmetric_c.get()
+  thm_store.get("C2Symmetric")
 }
 
 ///|
 /// C2Transitive
 fn step_51() -> Unit raise {
-  c2transitive_c.set(@readable.newaxiom("Segment((s : (Point) -> Bool)) && Segment((t : (Point) -> Bool)) && Segment((u : (Point) -> Bool)) && op_eq_eq_eq(s, t) && op_eq_eq_eq(t, u) → op_eq_eq_eq(s, u)"))
+  thm_store.set("C2Transitive", @readable.newaxiom("Segment((s : (Point) -> Bool)) && Segment((t : (Point) -> Bool)) && Segment((u : (Point) -> Bool)) && op_eq_eq_eq(s, t) && op_eq_eq_eq(t, u) → op_eq_eq_eq(s, u)"))
 }
-
-///|
-let c2transitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C2Transitive")
 
 ///|
 /// `C2Transitive`
 pub fn c2transitive() -> @kernel.Thm {
-  c2transitive_c.get()
+  thm_store.get("C2Transitive")
 }
 
 ///|
 /// C3
 fn step_52() -> Unit raise {
-  c3_c.set(@readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, IN(B, Open((A, C))) && IN(B', Open((A', C'))) && op_eq_eq_eq(seg(A, B), seg(A', B')) && op_eq_eq_eq(seg(B, C), seg(B', C')) → op_eq_eq_eq(seg(A, C), seg(A', C'))"))
+  thm_store.set("C3", @readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, IN(B, Open((A, C))) && IN(B', Open((A', C'))) && op_eq_eq_eq(seg(A, B), seg(A', B')) && op_eq_eq_eq(seg(B, C), seg(B', C')) → op_eq_eq_eq(seg(A, C), seg(A', C'))"))
 }
-
-///|
-let c3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C3")
 
 ///|
 /// `C3`
 pub fn c3() -> @kernel.Thm {
-  c3_c.get()
+  thm_store.get("C3")
 }
 
 ///|
 /// C4
 fn step_53() -> Unit raise {
-  c4_c.set(@readable.newaxiom("∀ alpha : (Point) -> Bool, ∀ O : Point, ∀ A : Point, ∀ l : (Point) -> Bool, ∀ Y : Point, Angle(alpha) && !(O == A) && Line(l) && IN(O, l) && IN(A, l) && NOTIN(Y, l) → existsunique((r : (Point) -> Bool) => Ray(r) && (∃ B : Point, !(O == B) && r == ray(O, B) && NOTIN(B, l) && same_side((B, Y), l) && op_eq_eq_eq(angle(A, O, B), alpha)))"))
+  thm_store.set("C4", @readable.newaxiom("∀ alpha : (Point) -> Bool, ∀ O : Point, ∀ A : Point, ∀ l : (Point) -> Bool, ∀ Y : Point, Angle(alpha) && !(O == A) && Line(l) && IN(O, l) && IN(A, l) && NOTIN(Y, l) → existsunique((r : (Point) -> Bool) => Ray(r) && (∃ B : Point, !(O == B) && r == ray(O, B) && NOTIN(B, l) && same_side((B, Y), l) && op_eq_eq_eq(angle(A, O, B), alpha)))"))
 }
-
-///|
-let c4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C4")
 
 ///|
 /// `C4`
 pub fn c4() -> @kernel.Thm {
-  c4_c.get()
+  thm_store.get("C4")
 }
 
 ///|
 /// C5Reflexive
 fn step_54() -> Unit raise {
-  c5reflexive_c.set(@readable.newaxiom("Angle((alpha : (Point) -> Bool)) → op_eq_eq_eq(alpha, alpha)"))
+  thm_store.set("C5Reflexive", @readable.newaxiom("Angle((alpha : (Point) -> Bool)) → op_eq_eq_eq(alpha, alpha)"))
 }
-
-///|
-let c5reflexive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C5Reflexive")
 
 ///|
 /// `C5Reflexive`
 pub fn c5reflexive() -> @kernel.Thm {
-  c5reflexive_c.get()
+  thm_store.get("C5Reflexive")
 }
 
 ///|
 /// C5Symmetric
 fn step_55() -> Unit raise {
-  c5symmetric_c.set(@readable.newaxiom("Angle((alpha : (Point) -> Bool)) && Angle((beta : (Point) -> Bool)) && op_eq_eq_eq(alpha, beta) → op_eq_eq_eq(beta, alpha)"))
+  thm_store.set("C5Symmetric", @readable.newaxiom("Angle((alpha : (Point) -> Bool)) && Angle((beta : (Point) -> Bool)) && op_eq_eq_eq(alpha, beta) → op_eq_eq_eq(beta, alpha)"))
 }
-
-///|
-let c5symmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C5Symmetric")
 
 ///|
 /// `C5Symmetric`
 pub fn c5symmetric() -> @kernel.Thm {
-  c5symmetric_c.get()
+  thm_store.get("C5Symmetric")
 }
 
 ///|
 /// C5Transitive
 fn step_56() -> Unit raise {
-  c5transitive_c.set(@readable.newaxiom("Angle((alpha : (Point) -> Bool)) && Angle((beta : (Point) -> Bool)) && Angle((gamma : (Point) -> Bool)) && op_eq_eq_eq(alpha, beta) && op_eq_eq_eq(beta, gamma) → op_eq_eq_eq(alpha, gamma)"))
+  thm_store.set("C5Transitive", @readable.newaxiom("Angle((alpha : (Point) -> Bool)) && Angle((beta : (Point) -> Bool)) && Angle((gamma : (Point) -> Bool)) && op_eq_eq_eq(alpha, beta) && op_eq_eq_eq(beta, gamma) → op_eq_eq_eq(alpha, gamma)"))
 }
-
-///|
-let c5transitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C5Transitive")
 
 ///|
 /// `C5Transitive`
 pub fn c5transitive() -> @kernel.Thm {
-  c5transitive_c.get()
+  thm_store.get("C5Transitive")
 }
 
 ///|
 /// C6
 fn step_57() -> Unit raise {
-  c6_c.set(@readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, !Collinear(A, B, C) && !Collinear(A', B', C') && op_eq_eq_eq(seg(B, A), seg(B', A')) && op_eq_eq_eq(seg(B, C), seg(B', C')) && op_eq_eq_eq(angle(A, B, C), angle(A', B', C')) → op_eq_eq_eq(angle(B, C, A), angle(B', C', A'))"))
+  thm_store.set("C6", @readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, !Collinear(A, B, C) && !Collinear(A', B', C') && op_eq_eq_eq(seg(B, A), seg(B', A')) && op_eq_eq_eq(seg(B, C), seg(B', C')) && op_eq_eq_eq(angle(A, B, C), angle(A', B', C')) → op_eq_eq_eq(angle(B, C, A), angle(B', C', A'))"))
 }
-
-///|
-let c6_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C6")
 
 ///|
 /// `C6`
 pub fn c6() -> @kernel.Thm {
-  c6_c.get()
+  thm_store.get("C6")
 }
 
 ///|
 /// IN_Interval
 fn step_58() -> Unit raise {
-  in_interval_c.set(@readable.prove(
+  thm_store.set("IN_Interval", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ X : Point, IN(X, Open((A, B))) == Between(A, X, B)",
     @readable.by(
       @readable.rewrite,
@@ -751,18 +622,15 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let in_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_Interval")
-
-///|
 /// `IN_Interval`
 pub fn in_interval() -> @kernel.Thm {
-  in_interval_c.get()
+  thm_store.get("IN_Interval")
 }
 
 ///|
 /// IN_Ray
 fn step_62() -> Unit raise {
-  in_ray_c.set(@readable.prove(
+  thm_store.set("IN_Ray", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ X : Point, IN(X, ray(A, B)) == (!(A == B) && Collinear(A, B, X) && NOTIN(A, Open((X, B))))",
     @readable.by(
       @readable.rewrite,
@@ -775,18 +643,15 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let in_ray_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_Ray")
-
-///|
 /// `IN_Ray`
 pub fn in_ray() -> @kernel.Thm {
-  in_ray_c.get()
+  thm_store.get("IN_Ray")
 }
 
 ///|
 /// IN_InteriorAngle
 fn step_64() -> Unit raise {
-  in_interiorangle_c.set(@readable.prove(
+  thm_store.set("IN_InteriorAngle", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ P : Point, IN(P, int_angle(A, O, B)) == (!Collinear(A, O, B) && (∃ a : (Point) -> Bool, ∃ b : (Point) -> Bool, Line(a) && IN(O, a) && IN(A, a) && Line(b) && IN(O, b) && IN(B, b) && NOTIN(P, a) && NOTIN(P, b) && same_side((P, B), a) && same_side((P, A), b)))",
     @readable.by(
       @readable.rewrite,
@@ -799,18 +664,15 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let in_interiorangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_InteriorAngle")
-
-///|
 /// `IN_InteriorAngle`
 pub fn in_interiorangle() -> @kernel.Thm {
-  in_interiorangle_c.get()
+  thm_store.get("IN_InteriorAngle")
 }
 
 ///|
 /// IN_InteriorTriangle
 fn step_66() -> Unit raise {
-  in_interiortriangle_c.set(@readable.prove(
+  thm_store.set("IN_InteriorTriangle", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ P : Point, IN(P, int_triangle(A, B, C)) == (IN(P, int_angle(A, B, C)) && IN(P, int_angle(B, C, A)) && IN(P, int_angle(C, A, B)))",
     @readable.by(
       @readable.rewrite,
@@ -823,18 +685,15 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let in_interiortriangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_InteriorTriangle")
-
-///|
 /// `IN_InteriorTriangle`
 pub fn in_interiortriangle() -> @kernel.Thm {
-  in_interiortriangle_c.get()
+  thm_store.get("IN_InteriorTriangle")
 }
 
 ///|
 /// IN_PlaneComplement
 fn step_68() -> Unit raise {
-  in_planecomplement_c.set(@readable.prove(
+  thm_store.set("IN_PlaneComplement", @readable.prove(
     "∀ alpha : (_) -> Bool, ∀ P : _, IN(P, complement(alpha)) == NOTIN(P, alpha)",
     @readable.by(
       @readable.rewrite,
@@ -847,18 +706,15 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-let in_planecomplement_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_PlaneComplement")
-
-///|
 /// `IN_PlaneComplement`
 pub fn in_planecomplement() -> @kernel.Thm {
-  in_planecomplement_c.get()
+  thm_store.get("IN_PlaneComplement")
 }
 
 ///|
 /// IN_InteriorCircle
 fn step_70() -> Unit raise {
-  in_interiorcircle_c.set(@readable.prove(
+  thm_store.set("IN_InteriorCircle", @readable.prove(
     "∀ O : Point, ∀ R : Point, ∀ P : Point, IN(P, int_circle(O, R)) == (!(O == R) && (P == O || op_lt_us_us(seg(O, P), seg(O, R))))",
     @readable.by(
       @readable.rewrite,
@@ -871,18 +727,15 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-let in_interiorcircle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_InteriorCircle")
-
-///|
 /// `IN_InteriorCircle`
 pub fn in_interiorcircle() -> @kernel.Thm {
-  in_interiorcircle_c.get()
+  thm_store.get("IN_InteriorCircle")
 }
 
 ///|
 /// B1'
 fn step_72() -> Unit raise {
-  b1_p_c.set(@readable.prove(
+  thm_store.set("B1'", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, IN(B, Open((A, C))) → !(A == B) && !(A == C) && !(B == C) && IN(B, Open((C, A))) && Collinear(A, B, C)",
     @readable.by(
       @readable.fol,
@@ -895,18 +748,15 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-let b1_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B1'")
-
-///|
 /// `B1'`
 pub fn b1_p() -> @kernel.Thm {
-  b1_p_c.get()
+  thm_store.get("B1'")
 }
 
 ///|
 /// B2'
 fn step_76() -> Unit raise {
-  b2_p_c.set(@readable.prove(
+  thm_store.set("B2'", @readable.prove(
     "∀ A : Point, ∀ B : Point, !(A == B) → (∃ C : Point, IN(B, Open((A, C))))",
     @readable.by(
       @readable.fol,
@@ -919,18 +769,15 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let b2_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B2'")
-
-///|
 /// `B2'`
 pub fn b2_p() -> @kernel.Thm {
-  b2_p_c.get()
+  thm_store.get("B2'")
 }
 
 ///|
 /// B3'
 fn step_78() -> Unit raise {
-  b3_p_c.set(@readable.prove(
+  thm_store.set("B3'", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, !(A == B) && !(A == C) && !(B == C) && Collinear(A, B, C) → (IN(B, Open((A, C))) || IN(C, Open((B, A))) || IN(A, Open((C, B)))) && !(IN(B, Open((A, C))) && IN(C, Open((B, A)))) && !(IN(B, Open((A, C))) && IN(A, Open((C, B)))) && !(IN(C, Open((B, A))) && IN(A, Open((C, B))))",
     @readable.by(
       @readable.fol,
@@ -943,18 +790,15 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-let b3_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B3'")
-
-///|
 /// `B3'`
 pub fn b3_p() -> @kernel.Thm {
-  b3_p_c.get()
+  thm_store.get("B3'")
 }
 
 ///|
 /// B4'
 fn step_80() -> Unit raise {
-  b4_p_c.set(@readable.prove(
+  thm_store.set("B4'", @readable.prove(
     "∀ l : (Point) -> Bool, ∀ A : Point, ∀ B : Point, ∀ C : Point, Line(l) && !Collinear(A, B, C) && NOTIN(A, l) && NOTIN(B, l) && NOTIN(C, l) && (∃ X : Point, IN(X, l) && IN(X, Open((A, C)))) → (∃ Y : Point, IN(Y, l) && IN(Y, Open((A, B)))) || (∃ Y : Point, IN(Y, l) && IN(Y, Open((B, C))))",
     @readable.by(
       @readable.rewrite,
@@ -967,18 +811,15 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-let b4_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B4'")
-
-///|
 /// `B4'`
 pub fn b4_p() -> @kernel.Thm {
-  b4_p_c.get()
+  thm_store.get("B4'")
 }
 
 ///|
 /// B4''
 fn step_82() -> Unit raise {
-  b4_p_p_c.set(@readable.prove(
+  thm_store.set("B4''", @readable.prove(
     "∀ l : (Point) -> Bool, ∀ A : Point, ∀ B : Point, ∀ C : Point, Line(l) && !Collinear(A, B, C) && NOTIN(A, l) && NOTIN(B, l) && NOTIN(C, l) && same_side((A, B), l) && same_side((B, C), l) → same_side((A, C), l)",
     @readable.steps(
       [
@@ -993,18 +834,15 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-let b4_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B4''")
-
-///|
 /// `B4''`
 pub fn b4_p_p() -> @kernel.Thm {
-  b4_p_p_c.get()
+  thm_store.get("B4''")
 }
 
 ///|
 /// DisjointOneNotOther
 fn step_85() -> Unit raise {
-  disjointonenotother_c.set(@readable.prove(
+  thm_store.set("DisjointOneNotOther", @readable.prove(
     "∀ l : (A) -> Bool, ∀ m : (A) -> Bool, (∀ x : A, IN(x, m) → NOTIN(x, l)) == (INTER(l, m) == {})",
     @readable.by(
       @readable.fol,
@@ -1018,18 +856,15 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let disjointonenotother_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DisjointOneNotOther")
-
-///|
 /// `DisjointOneNotOther`
 pub fn disjointonenotother() -> @kernel.Thm {
-  disjointonenotother_c.get()
+  thm_store.get("DisjointOneNotOther")
 }
 
 ///|
 /// EquivIntersectionHelp
 fn step_89() -> Unit raise {
-  equivintersectionhelp_c.set(@readable.prove(
+  thm_store.set("EquivIntersectionHelp", @readable.prove(
     "∀ e : A, ∀ x : A, ∀ l : (A) -> Bool, ∀ m : (A) -> Bool, (INTER(l, m) == {x} || INTER(m, l) == {x}) && IN(e, DIFF(m, {x})) → NOTIN(e, l)",
     @readable.by(
       @readable.fol,
@@ -1044,18 +879,15 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let equivintersectionhelp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EquivIntersectionHelp")
-
-///|
 /// `EquivIntersectionHelp`
 pub fn equivintersectionhelp() -> @kernel.Thm {
-  equivintersectionhelp_c.get()
+  thm_store.get("EquivIntersectionHelp")
 }
 
 ///|
 /// CollinearSymmetry
 fn step_92() -> Unit raise {
-  collinearsymmetry_c.set(@readable.prove(
+  thm_store.set("CollinearSymmetry", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, Collinear(A, B, C) → Collinear(A, C, B) && Collinear(B, A, C) && Collinear(B, C, A) && Collinear(C, A, B) && Collinear(C, B, A)",
     @readable.steps(
       [
@@ -1082,18 +914,15 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-let collinearsymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CollinearSymmetry")
-
-///|
 /// `CollinearSymmetry`
 pub fn collinearsymmetry() -> @kernel.Thm {
-  collinearsymmetry_c.get()
+  thm_store.get("CollinearSymmetry")
 }
 
 ///|
 /// ExistsNewPointOnLine
 fn step_94() -> Unit raise {
-  existsnewpointonline_c.set(@readable.prove(
+  thm_store.set("ExistsNewPointOnLine", @readable.prove(
     "∀ P : Point, Line((l : (Point) -> Bool)) && IN(P, l) → (∃ Q : Point, IN(Q, l) && !(P == Q))",
     @readable.steps(
       [
@@ -1114,18 +943,15 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-let existsnewpointonline_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ExistsNewPointOnLine")
-
-///|
 /// `ExistsNewPointOnLine`
 pub fn existsnewpointonline() -> @kernel.Thm {
-  existsnewpointonline_c.get()
+  thm_store.get("ExistsNewPointOnLine")
 }
 
 ///|
 /// ExistsPointOffLine
 fn step_96() -> Unit raise {
-  existspointoffline_c.set(@readable.prove(
+  thm_store.set("ExistsPointOffLine", @readable.prove(
     "∀ l : (Point) -> Bool, Line(l) → (∃ Q : Point, NOTIN(Q, l))",
     @readable.steps(
       [
@@ -1160,18 +986,15 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-let existspointoffline_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ExistsPointOffLine")
-
-///|
 /// `ExistsPointOffLine`
 pub fn existspointoffline() -> @kernel.Thm {
-  existspointoffline_c.get()
+  thm_store.get("ExistsPointOffLine")
 }
 
 ///|
 /// BetweenLinear
 fn step_98() -> Unit raise {
-  betweenlinear_c.set(@readable.prove(
+  thm_store.set("BetweenLinear", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ m : (Point) -> Bool, Line(m) && IN(A, m) && IN(C, m) && (IN(B, Open((A, C))) || IN(C, Open((B, A))) || IN(A, Open((C, B)))) → IN(B, m)",
     @readable.steps(
       [
@@ -1216,18 +1039,15 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-let betweenlinear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BetweenLinear")
-
-///|
 /// `BetweenLinear`
 pub fn betweenlinear() -> @kernel.Thm {
-  betweenlinear_c.get()
+  thm_store.get("BetweenLinear")
 }
 
 ///|
 /// CollinearLinear
 fn step_101() -> Unit raise {
-  collinearlinear_c.set(@readable.prove(
+  thm_store.set("CollinearLinear", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ m : (Point) -> Bool, Line(m) && IN(A, m) && IN(C, m) && (Collinear(A, B, C) || Collinear(B, C, A) || Collinear(C, A, B)) && !(A == C) → IN(B, m)",
     @readable.steps(
       [
@@ -1266,18 +1086,15 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-let collinearlinear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CollinearLinear")
-
-///|
 /// `CollinearLinear`
 pub fn collinearlinear() -> @kernel.Thm {
-  collinearlinear_c.get()
+  thm_store.get("CollinearLinear")
 }
 
 ///|
 /// NonCollinearImpliesDistinct
 fn step_102() -> Unit raise {
-  noncollinearimpliesdistinct_c.set(@readable.prove(
+  thm_store.set("NonCollinearImpliesDistinct", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, !Collinear(A, B, C) → !(A == B) && !(A == C) && !(B == C)",
     @readable.steps(
       [
@@ -1316,18 +1133,15 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-let noncollinearimpliesdistinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NonCollinearImpliesDistinct")
-
-///|
 /// `NonCollinearImpliesDistinct`
 pub fn noncollinearimpliesdistinct() -> @kernel.Thm {
-  noncollinearimpliesdistinct_c.get()
+  thm_store.get("NonCollinearImpliesDistinct")
 }
 
 ///|
 /// NonCollinearRaa
 fn step_103() -> Unit raise {
-  noncollinearraa_c.set(@readable.prove(
+  thm_store.set("NonCollinearRaa", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ l : (Point) -> Bool, !(A == C) → Line(l) && IN(A, l) && IN(C, l) → NOTIN(B, l) → !Collinear(A, B, C)",
     @readable.steps(
       [
@@ -1374,18 +1188,15 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-let noncollinearraa_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NonCollinearRaa")
-
-///|
 /// `NonCollinearRaa`
 pub fn noncollinearraa() -> @kernel.Thm {
-  noncollinearraa_c.get()
+  thm_store.get("NonCollinearRaa")
 }
 
 ///|
 /// TwoSidesTriangle1Intersection
 fn step_104() -> Unit raise {
-  twosidestriangle1intersection_c.set(@readable.prove(
+  thm_store.set("TwoSidesTriangle1Intersection", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ Y : Point, !Collinear(A, B, C) && Collinear(B, C, Y) && Collinear(A, C, Y) → Y == C",
     @readable.steps(
       [
@@ -1427,18 +1238,15 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-let twosidestriangle1intersection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TwoSidesTriangle1Intersection")
-
-///|
 /// `TwoSidesTriangle1Intersection`
 pub fn twosidestriangle1intersection() -> @kernel.Thm {
-  twosidestriangle1intersection_c.get()
+  thm_store.get("TwoSidesTriangle1Intersection")
 }
 
 ///|
 /// OriginInRay
 fn step_105() -> Unit raise {
-  origininray_c.set(@readable.prove(
+  thm_store.set("OriginInRay", @readable.prove(
     "∀ O : Point, ∀ Q : Point, !(Q == O) → IN(O, ray(O, Q))",
     @readable.steps(
       [
@@ -1478,18 +1286,15 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-let origininray_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OriginInRay")
-
-///|
 /// `OriginInRay`
 pub fn origininray() -> @kernel.Thm {
-  origininray_c.get()
+  thm_store.get("OriginInRay")
 }
 
 ///|
 /// EndpointInRay
 fn step_107() -> Unit raise {
-  endpointinray_c.set(@readable.prove(
+  thm_store.set("EndpointInRay", @readable.prove(
     "∀ O : Point, ∀ Q : Point, !(Q == O) → IN(Q, ray(O, Q))",
     @readable.steps(
       [
@@ -1529,18 +1334,15 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-let endpointinray_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EndpointInRay")
-
-///|
 /// `EndpointInRay`
 pub fn endpointinray() -> @kernel.Thm {
-  endpointinray_c.get()
+  thm_store.get("EndpointInRay")
 }
 
 ///|
 /// I1Uniqueness
 fn step_108() -> Unit raise {
-  i1uniqueness_c.set(@readable.prove(
+  thm_store.set("I1Uniqueness", @readable.prove(
     "∀ X : Point, ∀ l : (Point) -> Bool, ∀ m : (Point) -> Bool, Line(l) && Line(m) && !(l == m) && IN(X, l) && IN(X, m) → INTER(l, m) == {X}",
     @readable.steps(
       [
@@ -1581,18 +1383,15 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-let i1uniqueness_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I1Uniqueness")
-
-///|
 /// `I1Uniqueness`
 pub fn i1uniqueness() -> @kernel.Thm {
-  i1uniqueness_c.get()
+  thm_store.get("I1Uniqueness")
 }
 
 ///|
 /// DisjointLinesImplySameSide
 fn step_110() -> Unit raise {
-  disjointlinesimplysameside_c.set(@readable.prove(
+  thm_store.set("DisjointLinesImplySameSide", @readable.prove(
     "∀ l : (Point) -> Bool, ∀ m : (Point) -> Bool, ∀ A : Point, ∀ B : Point, Line(l) && Line(m) && IN(A, m) && IN(B, m) && INTER(l, m) == {} → same_side((A, B), l)",
     @readable.steps(
       [
@@ -1632,18 +1431,15 @@ fn step_110() -> Unit raise {
 }
 
 ///|
-let disjointlinesimplysameside_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DisjointLinesImplySameSide")
-
-///|
 /// `DisjointLinesImplySameSide`
 pub fn disjointlinesimplysameside() -> @kernel.Thm {
-  disjointlinesimplysameside_c.get()
+  thm_store.get("DisjointLinesImplySameSide")
 }
 
 ///|
 /// EquivIntersection
 fn step_116() -> Unit raise {
-  equivintersection_c.set(@readable.prove(
+  thm_store.set("EquivIntersection", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ X : Point, ∀ l : (Point) -> Bool, ∀ m : (Point) -> Bool, Line(l) && Line(m) && INTER(l, m) == {X} && IN(A, DIFF(m, {X})) && IN(B, DIFF(m, {X})) && NOTIN(X, Open((A, B))) → same_side((A, B), l)",
     @readable.steps(
       [
@@ -1711,18 +1507,15 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-let equivintersection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EquivIntersection")
-
-///|
 /// `EquivIntersection`
 pub fn equivintersection() -> @kernel.Thm {
-  equivintersection_c.get()
+  thm_store.get("EquivIntersection")
 }
 
 ///|
 /// RayLine
 fn step_119() -> Unit raise {
-  rayline_c.set(@readable.prove(
+  thm_store.set("RayLine", @readable.prove(
     "∀ O : Point, ∀ P : Point, ∀ l : (Point) -> Bool, Line(l) && IN(O, l) && IN(P, l) → SUBSET(ray(O, P), l)",
     @readable.by(
       @readable.fol,
@@ -1736,18 +1529,15 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-let rayline_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RayLine")
-
-///|
 /// `RayLine`
 pub fn rayline() -> @kernel.Thm {
-  rayline_c.get()
+  thm_store.get("RayLine")
 }
 
 ///|
 /// RaySameSide
 fn step_121() -> Unit raise {
-  raysameside_c.set(@readable.prove(
+  thm_store.set("RaySameSide", @readable.prove(
     "∀ l : (Point) -> Bool, ∀ O : Point, ∀ A : Point, ∀ P : Point, Line(l) && IN(O, l) && NOTIN(A, l) && IN(P, DIFF(ray(O, A), {O})) → NOTIN(P, l) && same_side((P, A), l)",
     @readable.steps(
       [
@@ -1884,18 +1674,15 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-let raysameside_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RaySameSide")
-
-///|
 /// `RaySameSide`
 pub fn raysameside() -> @kernel.Thm {
-  raysameside_c.get()
+  thm_store.get("RaySameSide")
 }
 
 ///|
 /// IntervalRayEZ
 fn step_126() -> Unit raise {
-  intervalrayez_c.set(@readable.prove(
+  thm_store.set("IntervalRayEZ", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, IN(B, Open((A, C))) → IN(B, DIFF(ray(A, C), {A})) && IN(C, DIFF(ray(A, B), {A}))",
     @readable.steps(
       [
@@ -1940,18 +1727,15 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-let intervalrayez_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IntervalRayEZ")
-
-///|
 /// `IntervalRayEZ`
 pub fn intervalrayez() -> @kernel.Thm {
-  intervalrayez_c.get()
+  thm_store.get("IntervalRayEZ")
 }
 
 ///|
 /// NoncollinearityExtendsToLine
 fn step_129() -> Unit raise {
-  noncollinearityextendstoline_c.set(@readable.prove(
+  thm_store.set("NoncollinearityExtendsToLine", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ X : Point, !Collinear(A, O, B) → Collinear(O, B, X) && !(X == O) → !Collinear(A, O, X)",
     @readable.steps(
       [
@@ -2024,18 +1808,15 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-let noncollinearityextendstoline_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NoncollinearityExtendsToLine")
-
-///|
 /// `NoncollinearityExtendsToLine`
 pub fn noncollinearityextendstoline() -> @kernel.Thm {
-  noncollinearityextendstoline_c.get()
+  thm_store.get("NoncollinearityExtendsToLine")
 }
 
 ///|
 /// SameSideReflexive
 fn step_131() -> Unit raise {
-  samesidereflexive_c.set(@readable.prove(
+  thm_store.set("SameSideReflexive", @readable.prove(
     "∀ l : (Point) -> Bool, ∀ A : Point, Line(l) && NOTIN(A, l) → same_side((A, A), l)",
     @readable.by(
       @readable.fol,
@@ -2048,18 +1829,15 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-let samesidereflexive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SameSideReflexive")
-
-///|
 /// `SameSideReflexive`
 pub fn samesidereflexive() -> @kernel.Thm {
-  samesidereflexive_c.get()
+  thm_store.get("SameSideReflexive")
 }
 
 ///|
 /// SameSideSymmetric
 fn step_132() -> Unit raise {
-  samesidesymmetric_c.set(@readable.prove(
+  thm_store.set("SameSideSymmetric", @readable.prove(
     "∀ l : (Point) -> Bool, ∀ A : Point, ∀ B : Point, Line(l) && NOTIN(A, l) && NOTIN(B, l) → same_side((A, B), l) → same_side((B, A), l)",
     @readable.by(
       @readable.fol,
@@ -2072,18 +1850,15 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-let samesidesymmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SameSideSymmetric")
-
-///|
 /// `SameSideSymmetric`
 pub fn samesidesymmetric() -> @kernel.Thm {
-  samesidesymmetric_c.get()
+  thm_store.get("SameSideSymmetric")
 }
 
 ///|
 /// SameSideTransitive
 fn step_133() -> Unit raise {
-  samesidetransitive_c.set(@readable.prove(
+  thm_store.set("SameSideTransitive", @readable.prove(
     "∀ l : (Point) -> Bool, ∀ A : Point, ∀ B : Point, ∀ C : Point, Line(l) → NOTIN(A, l) && NOTIN(B, l) && NOTIN(C, l) → same_side((A, B), l) → same_side((B, C), l) → same_side((A, C), l)",
     @readable.steps(
       [
@@ -2315,18 +2090,15 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-let samesidetransitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SameSideTransitive")
-
-///|
 /// `SameSideTransitive`
 pub fn samesidetransitive() -> @kernel.Thm {
-  samesidetransitive_c.get()
+  thm_store.get("SameSideTransitive")
 }
 
 ///|
 /// ConverseCrossbar
 fn step_141() -> Unit raise {
-  conversecrossbar_c.set(@readable.prove(
+  thm_store.set("ConverseCrossbar", @readable.prove(
     "∀ O : Point, ∀ A : Point, ∀ B : Point, ∀ G : Point, !Collinear(A, O, B) && IN(G, Open((A, B))) → IN(G, int_angle(A, O, B))",
     @readable.steps(
       [
@@ -2504,18 +2276,15 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-let conversecrossbar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ConverseCrossbar")
-
-///|
 /// `ConverseCrossbar`
 pub fn conversecrossbar() -> @kernel.Thm {
-  conversecrossbar_c.get()
+  thm_store.get("ConverseCrossbar")
 }
 
 ///|
 /// InteriorUse
 fn step_143() -> Unit raise {
-  interioruse_c.set(@readable.prove(
+  thm_store.set("InteriorUse", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ P : Point, ∀ a : (Point) -> Bool, ∀ b : (Point) -> Bool, Line(a) && IN(O, a) && IN(A, a) && Line(b) && IN(O, b) && IN(B, b) → IN(P, int_angle(A, O, B)) → NOTIN(P, a) && NOTIN(P, b) && same_side((P, B), a) && same_side((P, A), b)",
     @readable.steps(
       [
@@ -2566,18 +2335,15 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-let interioruse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorUse")
-
-///|
 /// `InteriorUse`
 pub fn interioruse() -> @kernel.Thm {
-  interioruse_c.get()
+  thm_store.get("InteriorUse")
 }
 
 ///|
 /// InteriorEZHelp
 fn step_144() -> Unit raise {
-  interiorezhelp_c.set(@readable.prove(
+  thm_store.set("InteriorEZHelp", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ P : Point, IN(P, int_angle(A, O, B)) → !(P == A) && !(P == O) && !(P == B) && !Collinear(A, O, P)",
     @readable.steps(
       [
@@ -2636,18 +2402,15 @@ fn step_144() -> Unit raise {
 }
 
 ///|
-let interiorezhelp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorEZHelp")
-
-///|
 /// `InteriorEZHelp`
 pub fn interiorezhelp() -> @kernel.Thm {
-  interiorezhelp_c.get()
+  thm_store.get("InteriorEZHelp")
 }
 
 ///|
 /// InteriorAngleSymmetry
 fn step_146() -> Unit raise {
-  interioranglesymmetry_c.set(@readable.prove(
+  thm_store.set("InteriorAngleSymmetry", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ P : Point, IN(P, int_angle(A, O, B)) → IN(P, int_angle(B, O, A))",
     @readable.steps(
       [
@@ -2665,18 +2428,15 @@ fn step_146() -> Unit raise {
 }
 
 ///|
-let interioranglesymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorAngleSymmetry")
-
-///|
 /// `InteriorAngleSymmetry`
 pub fn interioranglesymmetry() -> @kernel.Thm {
-  interioranglesymmetry_c.get()
+  thm_store.get("InteriorAngleSymmetry")
 }
 
 ///|
 /// InteriorWellDefined
 fn step_147() -> Unit raise {
-  interiorwelldefined_c.set(@readable.prove(
+  thm_store.set("InteriorWellDefined", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ X : Point, ∀ P : Point, IN(P, int_angle(A, O, B)) && IN(X, DIFF(ray(O, B), {O})) → IN(P, int_angle(A, O, X))",
     @readable.steps(
       [
@@ -2788,18 +2548,15 @@ fn step_147() -> Unit raise {
 }
 
 ///|
-let interiorwelldefined_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorWellDefined")
-
-///|
 /// `InteriorWellDefined`
 pub fn interiorwelldefined() -> @kernel.Thm {
-  interiorwelldefined_c.get()
+  thm_store.get("InteriorWellDefined")
 }
 
 ///|
 /// WholeRayInterior
 fn step_150() -> Unit raise {
-  wholerayinterior_c.set(@readable.prove(
+  thm_store.set("WholeRayInterior", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ X : Point, ∀ P : Point, IN(X, int_angle(A, O, B)) && IN(P, DIFF(ray(O, X), {O})) → IN(P, int_angle(A, O, B))",
     @readable.steps(
       [
@@ -2857,18 +2614,15 @@ fn step_150() -> Unit raise {
 }
 
 ///|
-let wholerayinterior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WholeRayInterior")
-
-///|
 /// `WholeRayInterior`
 pub fn wholerayinterior() -> @kernel.Thm {
-  wholerayinterior_c.get()
+  thm_store.get("WholeRayInterior")
 }
 
 ///|
 /// AngleOrdering
 fn step_151() -> Unit raise {
-  angleordering_c.set(@readable.prove(
+  thm_store.set("AngleOrdering", @readable.prove(
     "∀ O : Point, ∀ A : Point, ∀ P : Point, ∀ Q : Point, ∀ a : (Point) -> Bool, !(O == A) → Line(a) && IN(O, a) && IN(A, a) → NOTIN(P, a) && NOTIN(Q, a) → same_side((P, Q), a) → !Collinear(P, O, Q) → IN(P, int_angle(Q, O, A)) || IN(Q, int_angle(P, O, A))",
     @readable.steps(
       [
@@ -3056,18 +2810,15 @@ fn step_151() -> Unit raise {
 }
 
 ///|
-let angleordering_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleOrdering")
-
-///|
 /// `AngleOrdering`
 pub fn angleordering() -> @kernel.Thm {
-  angleordering_c.get()
+  thm_store.get("AngleOrdering")
 }
 
 ///|
 /// InteriorsDisjointSupplement
 fn step_154() -> Unit raise {
-  interiorsdisjointsupplement_c.set(@readable.prove(
+  thm_store.set("InteriorsDisjointSupplement", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ A' : Point, !Collinear(A, O, B) && IN(O, Open((A, A'))) → INTER(int_angle(B, O, A'), int_angle(A, O, B)) == {}",
     @readable.steps(
       [
@@ -3202,18 +2953,15 @@ fn step_154() -> Unit raise {
 }
 
 ///|
-let interiorsdisjointsupplement_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorsDisjointSupplement")
-
-///|
 /// `InteriorsDisjointSupplement`
 pub fn interiorsdisjointsupplement() -> @kernel.Thm {
-  interiorsdisjointsupplement_c.get()
+  thm_store.get("InteriorsDisjointSupplement")
 }
 
 ///|
 /// InteriorReflectionInterior
 fn step_157() -> Unit raise {
-  interiorreflectioninterior_c.set(@readable.prove(
+  thm_store.set("InteriorReflectionInterior", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ D : Point, ∀ A' : Point, IN(O, Open((A, A'))) && IN(D, int_angle(A, O, B)) → IN(B, int_angle(D, O, A'))",
     @readable.steps(
       [
@@ -3308,18 +3056,15 @@ fn step_157() -> Unit raise {
 }
 
 ///|
-let interiorreflectioninterior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorReflectionInterior")
-
-///|
 /// `InteriorReflectionInterior`
 pub fn interiorreflectioninterior() -> @kernel.Thm {
-  interiorreflectioninterior_c.get()
+  thm_store.get("InteriorReflectionInterior")
 }
 
 ///|
 /// Crossbar_THM
 fn step_160() -> Unit raise {
-  crossbar_thm_c.set(@readable.prove(
+  thm_store.set("Crossbar_THM", @readable.prove(
     "∀ O : Point, ∀ A : Point, ∀ B : Point, ∀ D : Point, IN(D, int_angle(A, O, B)) → (∃ G : Point, IN(G, Open((A, B))) && IN(G, DIFF(ray(O, D), {O})))",
     @readable.steps(
       [
@@ -3600,18 +3345,15 @@ fn step_160() -> Unit raise {
 }
 
 ///|
-let crossbar_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Crossbar_THM")
-
-///|
 /// `Crossbar_THM`
 pub fn crossbar_thm() -> @kernel.Thm {
-  crossbar_thm_c.get()
+  thm_store.get("Crossbar_THM")
 }
 
 ///|
 /// AlternateConverseCrossbar
 fn step_164() -> Unit raise {
-  alternateconversecrossbar_c.set(@readable.prove(
+  thm_store.set("AlternateConverseCrossbar", @readable.prove(
     "∀ O : Point, ∀ A : Point, ∀ B : Point, ∀ G : Point, Collinear(A, G, B) && IN(G, int_angle(A, O, B)) → IN(G, Open((A, B)))",
     @readable.steps(
       [
@@ -3662,18 +3404,15 @@ fn step_164() -> Unit raise {
 }
 
 ///|
-let alternateconversecrossbar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AlternateConverseCrossbar")
-
-///|
 /// `AlternateConverseCrossbar`
 pub fn alternateconversecrossbar() -> @kernel.Thm {
-  alternateconversecrossbar_c.get()
+  thm_store.get("AlternateConverseCrossbar")
 }
 
 ///|
 /// InteriorOpposite
 fn step_165() -> Unit raise {
-  interioropposite_c.set(@readable.prove(
+  thm_store.set("InteriorOpposite", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ P : Point, ∀ p : (Point) -> Bool, IN(P, int_angle(A, O, B)) → Line(p) && IN(O, p) && IN(P, p) → !same_side((A, B), p)",
     @readable.steps(
       [
@@ -3709,18 +3448,15 @@ fn step_165() -> Unit raise {
 }
 
 ///|
-let interioropposite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorOpposite")
-
-///|
 /// `InteriorOpposite`
 pub fn interioropposite() -> @kernel.Thm {
-  interioropposite_c.get()
+  thm_store.get("InteriorOpposite")
 }
 
 ///|
 /// IntervalTransitivity
 fn step_167() -> Unit raise {
-  intervaltransitivity_c.set(@readable.prove(
+  thm_store.set("IntervalTransitivity", @readable.prove(
     "∀ O : Point, ∀ P : Point, ∀ Q : Point, ∀ R : Point, ∀ m : (Point) -> Bool, Line(m) && IN(O, m) → IN(P, DIFF(m, {O})) && IN(Q, DIFF(m, {O})) && IN(R, DIFF(m, {O})) → NOTIN(O, Open((P, Q))) && NOTIN(O, Open((Q, R))) → NOTIN(O, Open((P, R)))",
     @readable.steps(
       [
@@ -3825,18 +3561,15 @@ fn step_167() -> Unit raise {
 }
 
 ///|
-let intervaltransitivity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IntervalTransitivity")
-
-///|
 /// `IntervalTransitivity`
 pub fn intervaltransitivity() -> @kernel.Thm {
-  intervaltransitivity_c.get()
+  thm_store.get("IntervalTransitivity")
 }
 
 ///|
 /// RayWellDefinedHalfway
 fn step_169() -> Unit raise {
-  raywelldefinedhalfway_c.set(@readable.prove(
+  thm_store.set("RayWellDefinedHalfway", @readable.prove(
     "∀ O : Point, ∀ P : Point, ∀ Q : Point, !(Q == O) && IN(P, DIFF(ray(O, Q), {O})) → SUBSET(ray(O, P), ray(O, Q))",
     @readable.steps(
       [
@@ -3970,18 +3703,15 @@ fn step_169() -> Unit raise {
 }
 
 ///|
-let raywelldefinedhalfway_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RayWellDefinedHalfway")
-
-///|
 /// `RayWellDefinedHalfway`
 pub fn raywelldefinedhalfway() -> @kernel.Thm {
-  raywelldefinedhalfway_c.get()
+  thm_store.get("RayWellDefinedHalfway")
 }
 
 ///|
 /// RayWellDefined
 fn step_172() -> Unit raise {
-  raywelldefined_c.set(@readable.prove(
+  thm_store.set("RayWellDefined", @readable.prove(
     "∀ O : Point, ∀ P : Point, ∀ Q : Point, !(Q == O) && IN(P, DIFF(ray(O, Q), {O})) → ray(O, P) == ray(O, Q)",
     @readable.steps(
       [
@@ -4054,18 +3784,15 @@ fn step_172() -> Unit raise {
 }
 
 ///|
-let raywelldefined_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RayWellDefined")
-
-///|
 /// `RayWellDefined`
 pub fn raywelldefined() -> @kernel.Thm {
-  raywelldefined_c.get()
+  thm_store.get("RayWellDefined")
 }
 
 ///|
 /// OppositeRaysIntersect1pointHelp
 fn step_175() -> Unit raise {
-  oppositeraysintersect1pointhelp_c.set(@readable.prove(
+  thm_store.set("OppositeRaysIntersect1pointHelp", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ X : Point, IN(O, Open((A, B))) && IN(X, DIFF(ray(O, B), {O})) → NOTIN(X, ray(O, A)) && IN(O, Open((X, A)))",
     @readable.steps(
       [
@@ -4148,18 +3875,15 @@ fn step_175() -> Unit raise {
 }
 
 ///|
-let oppositeraysintersect1pointhelp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OppositeRaysIntersect1pointHelp")
-
-///|
 /// `OppositeRaysIntersect1pointHelp`
 pub fn oppositeraysintersect1pointhelp() -> @kernel.Thm {
-  oppositeraysintersect1pointhelp_c.get()
+  thm_store.get("OppositeRaysIntersect1pointHelp")
 }
 
 ///|
 /// OppositeRaysIntersect1point
 fn step_176() -> Unit raise {
-  oppositeraysintersect1point_c.set(@readable.prove(
+  thm_store.set("OppositeRaysIntersect1point", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, IN(O, Open((A, B))) → INTER(ray(O, A), ray(O, B)) == {O}",
     @readable.steps(
       [
@@ -4213,18 +3937,15 @@ fn step_176() -> Unit raise {
 }
 
 ///|
-let oppositeraysintersect1point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OppositeRaysIntersect1point")
-
-///|
 /// `OppositeRaysIntersect1point`
 pub fn oppositeraysintersect1point() -> @kernel.Thm {
-  oppositeraysintersect1point_c.get()
+  thm_store.get("OppositeRaysIntersect1point")
 }
 
 ///|
 /// IntervalRay
 fn step_180() -> Unit raise {
-  intervalray_c.set(@readable.prove(
+  thm_store.set("IntervalRay", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, IN(B, Open((A, C))) → ray(A, B) == ray(A, C)",
     @readable.by(
       @readable.fol,
@@ -4238,18 +3959,15 @@ fn step_180() -> Unit raise {
 }
 
 ///|
-let intervalray_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IntervalRay")
-
-///|
 /// `IntervalRay`
 pub fn intervalray() -> @kernel.Thm {
-  intervalray_c.get()
+  thm_store.get("IntervalRay")
 }
 
 ///|
 /// Reverse4Order
 fn step_182() -> Unit raise {
-  reverse4order_c.set(@readable.prove(
+  thm_store.set("Reverse4Order", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ordered(A, B, C, D) → ordered(D, C, B, A)",
     @readable.steps(
       [
@@ -4264,18 +3982,15 @@ fn step_182() -> Unit raise {
 }
 
 ///|
-let reverse4order_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Reverse4Order")
-
-///|
 /// `Reverse4Order`
 pub fn reverse4order() -> @kernel.Thm {
-  reverse4order_c.get()
+  thm_store.get("Reverse4Order")
 }
 
 ///|
 /// TransitivityBetweennessHelp
 fn step_184() -> Unit raise {
-  transitivitybetweennesshelp_c.set(@readable.prove(
+  thm_store.set("TransitivityBetweennessHelp", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, IN(B, Open((A, C))) && IN(C, Open((B, D))) → IN(B, Open((A, D)))",
     @readable.steps(
       [
@@ -4309,18 +4024,15 @@ fn step_184() -> Unit raise {
 }
 
 ///|
-let transitivitybetweennesshelp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TransitivityBetweennessHelp")
-
-///|
 /// `TransitivityBetweennessHelp`
 pub fn transitivitybetweennesshelp() -> @kernel.Thm {
-  transitivitybetweennesshelp_c.get()
+  thm_store.get("TransitivityBetweennessHelp")
 }
 
 ///|
 /// TransitivityBetweenness
 fn step_185() -> Unit raise {
-  transitivitybetweenness_c.set(@readable.prove(
+  thm_store.set("TransitivityBetweenness", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, IN(B, Open((A, C))) && IN(C, Open((B, D))) → ordered(A, B, C, D)",
     @readable.steps(
       [
@@ -4377,18 +4089,15 @@ fn step_185() -> Unit raise {
 }
 
 ///|
-let transitivitybetweenness_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TransitivityBetweenness")
-
-///|
 /// `TransitivityBetweenness`
 pub fn transitivitybetweenness() -> @kernel.Thm {
-  transitivitybetweenness_c.get()
+  thm_store.get("TransitivityBetweenness")
 }
 
 ///|
 /// IntervalsAreConvex
 fn step_187() -> Unit raise {
-  intervalsareconvex_c.set(@readable.prove(
+  thm_store.set("IntervalsAreConvex", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, IN(B, Open((A, C))) → SUBSET(Open((A, B)), Open((A, C)))",
     @readable.steps(
       [
@@ -4451,18 +4160,15 @@ fn step_187() -> Unit raise {
 }
 
 ///|
-let intervalsareconvex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IntervalsAreConvex")
-
-///|
 /// `IntervalsAreConvex`
 pub fn intervalsareconvex() -> @kernel.Thm {
-  intervalsareconvex_c.get()
+  thm_store.get("IntervalsAreConvex")
 }
 
 ///|
 /// TransitivityBetweennessVariant
 fn step_188() -> Unit raise {
-  transitivitybetweennessvariant_c.set(@readable.prove(
+  thm_store.set("TransitivityBetweennessVariant", @readable.prove(
     "∀ A : Point, ∀ X : Point, ∀ B : Point, ∀ C : Point, IN(X, Open((A, B))) && IN(B, Open((A, C))) → ordered(A, X, B, C)",
     @readable.steps(
       [
@@ -4509,18 +4215,15 @@ fn step_188() -> Unit raise {
 }
 
 ///|
-let transitivitybetweennessvariant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TransitivityBetweennessVariant")
-
-///|
 /// `TransitivityBetweennessVariant`
 pub fn transitivitybetweennessvariant() -> @kernel.Thm {
-  transitivitybetweennessvariant_c.get()
+  thm_store.get("TransitivityBetweennessVariant")
 }
 
 ///|
 /// Interval2sides2aLineHelp
 fn step_190() -> Unit raise {
-  interval2sides2alinehelp_c.set(@readable.prove(
+  thm_store.set("Interval2sides2aLineHelp", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ X : Point, IN(B, Open((A, C))) → NOTIN(X, Open((A, B))) || NOTIN(X, Open((B, C)))",
     @readable.steps(
       [
@@ -4565,18 +4268,15 @@ fn step_190() -> Unit raise {
 }
 
 ///|
-let interval2sides2alinehelp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Interval2sides2aLineHelp")
-
-///|
 /// `Interval2sides2aLineHelp`
 pub fn interval2sides2alinehelp() -> @kernel.Thm {
-  interval2sides2alinehelp_c.get()
+  thm_store.get("Interval2sides2aLineHelp")
 }
 
 ///|
 /// Interval2sides2aLine
 fn step_193() -> Unit raise {
-  interval2sides2aline_c.set(@readable.prove(
+  thm_store.set("Interval2sides2aLine", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ X : Point, Collinear(A, B, C) → NOTIN(X, Open((A, B))) || NOTIN(X, Open((A, C))) || NOTIN(X, Open((B, C)))",
     @readable.steps(
       [
@@ -4612,18 +4312,15 @@ fn step_193() -> Unit raise {
 }
 
 ///|
-let interval2sides2aline_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Interval2sides2aLine")
-
-///|
 /// `Interval2sides2aLine`
 pub fn interval2sides2aline() -> @kernel.Thm {
-  interval2sides2aline_c.get()
+  thm_store.get("Interval2sides2aLine")
 }
 
 ///|
 /// TwosidesTriangle2aLine
 fn step_195() -> Unit raise {
-  twosidestriangle2aline_c.set(@readable.prove(
+  thm_store.set("TwosidesTriangle2aLine", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ l : (Point) -> Bool, Line(l) && !Collinear(A, B, C) → NOTIN(A, l) && NOTIN(B, l) && NOTIN(C, l) → !same_side((A, B), l) && !same_side((B, C), l) → same_side((A, C), l)",
     @readable.steps_then(
       [
@@ -5022,18 +4719,15 @@ fn step_195() -> Unit raise {
 }
 
 ///|
-let twosidestriangle2aline_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TwosidesTriangle2aLine")
-
-///|
 /// `TwosidesTriangle2aLine`
 pub fn twosidestriangle2aline() -> @kernel.Thm {
-  twosidestriangle2aline_c.get()
+  thm_store.get("TwosidesTriangle2aLine")
 }
 
 ///|
 /// LineUnionOf2Rays
 fn step_197() -> Unit raise {
-  lineunionof2rays_c.set(@readable.prove(
+  thm_store.set("LineUnionOf2Rays", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ l : (Point) -> Bool, Line(l) && IN(A, l) && IN(B, l) → IN(O, Open((A, B))) → l == UNION(ray(O, A), ray(O, B))",
     @readable.steps(
       [
@@ -5155,18 +4849,15 @@ fn step_197() -> Unit raise {
 }
 
 ///|
-let lineunionof2rays_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LineUnionOf2Rays")
-
-///|
 /// `LineUnionOf2Rays`
 pub fn lineunionof2rays() -> @kernel.Thm {
-  lineunionof2rays_c.get()
+  thm_store.get("LineUnionOf2Rays")
 }
 
 ///|
 /// AtMost2Sides
 fn step_201() -> Unit raise {
-  atmost2sides_c.set(@readable.prove(
+  thm_store.set("AtMost2Sides", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ l : (Point) -> Bool, Line(l) → NOTIN(A, l) && NOTIN(B, l) && NOTIN(C, l) → same_side((A, B), l) || same_side((A, C), l) || same_side((B, C), l)",
     @readable.steps(
       [
@@ -5284,18 +4975,15 @@ fn step_201() -> Unit raise {
 }
 
 ///|
-let atmost2sides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AtMost2Sides")
-
-///|
 /// `AtMost2Sides`
 pub fn atmost2sides() -> @kernel.Thm {
-  atmost2sides_c.get()
+  thm_store.get("AtMost2Sides")
 }
 
 ///|
 /// FourPointsOrder
 fn step_203() -> Unit raise {
-  fourpointsorder_c.set(@readable.prove(
+  thm_store.set("FourPointsOrder", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ X : Point, ∀ l : (Point) -> Bool, Line(l) && IN(A, l) && IN(B, l) && IN(C, l) && IN(X, l) → !(X == A) && !(X == B) && !(X == C) → IN(B, Open((A, C))) → ordered(X, A, B, C) || ordered(A, X, B, C) || ordered(A, B, X, C) || ordered(A, B, C, X)",
     @readable.steps(
       [
@@ -5392,18 +5080,15 @@ fn step_203() -> Unit raise {
 }
 
 ///|
-let fourpointsorder_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FourPointsOrder")
-
-///|
 /// `FourPointsOrder`
 pub fn fourpointsorder() -> @kernel.Thm {
-  fourpointsorder_c.get()
+  thm_store.get("FourPointsOrder")
 }
 
 ///|
 /// HilbertAxiomRedundantByMoore
 fn step_205() -> Unit raise {
-  hilbertaxiomredundantbymoore_c.set(@readable.prove(
+  thm_store.set("HilbertAxiomRedundantByMoore", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ l : (Point) -> Bool, Line(l) && IN(A, l) && IN(B, l) && IN(C, l) && IN(D, l) → !(A == B) && !(A == C) && !(A == D) && !(B == C) && !(B == D) && !(C == D) → ordered(D, A, B, C) || ordered(A, D, B, C) || ordered(A, B, D, C) || ordered(A, B, C, D) || ordered(D, A, C, B) || ordered(A, D, C, B) || ordered(A, C, D, B) || ordered(A, C, B, D) || ordered(D, C, A, B) || ordered(C, D, A, B) || ordered(C, A, D, B) || ordered(C, A, B, D)",
     @readable.steps(
       [
@@ -5447,18 +5132,15 @@ fn step_205() -> Unit raise {
 }
 
 ///|
-let hilbertaxiomredundantbymoore_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HilbertAxiomRedundantByMoore")
-
-///|
 /// `HilbertAxiomRedundantByMoore`
 pub fn hilbertaxiomredundantbymoore() -> @kernel.Thm {
-  hilbertaxiomredundantbymoore_c.get()
+  thm_store.get("HilbertAxiomRedundantByMoore")
 }
 
 ///|
 /// InteriorTransitivity
 fn step_207() -> Unit raise {
-  interiortransitivity_c.set(@readable.prove(
+  thm_store.set("InteriorTransitivity", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ M : Point, ∀ G : Point, IN(G, int_angle(A, O, B)) && IN(M, int_angle(A, O, G)) → IN(M, int_angle(A, O, B))",
     @readable.steps(
       [
@@ -5575,18 +5257,15 @@ fn step_207() -> Unit raise {
 }
 
 ///|
-let interiortransitivity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorTransitivity")
-
-///|
 /// `InteriorTransitivity`
 pub fn interiortransitivity() -> @kernel.Thm {
-  interiortransitivity_c.get()
+  thm_store.get("InteriorTransitivity")
 }
 
 ///|
 /// HalfPlaneConvexNonempty
 fn step_210() -> Unit raise {
-  halfplaneconvexnonempty_c.set(@readable.prove(
+  thm_store.set("HalfPlaneConvexNonempty", @readable.prove(
     "∀ l : (Point) -> Bool, ∀ H : (Point) -> Bool, ∀ A : Point, Line(l) && NOTIN(A, l) → H == {(X : Point) | NOTIN(X, l) && same_side((X, A), l)} → !(H == {}) && SUBSET(H, complement(l)) && Convex(H)",
     @readable.steps(
       [
@@ -5740,18 +5419,15 @@ fn step_210() -> Unit raise {
 }
 
 ///|
-let halfplaneconvexnonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HalfPlaneConvexNonempty")
-
-///|
 /// `HalfPlaneConvexNonempty`
 pub fn halfplaneconvexnonempty() -> @kernel.Thm {
-  halfplaneconvexnonempty_c.get()
+  thm_store.get("HalfPlaneConvexNonempty")
 }
 
 ///|
 /// PlaneSeparation
 fn step_214() -> Unit raise {
-  planeseparation_c.set(@readable.prove(
+  thm_store.set("PlaneSeparation", @readable.prove(
     "∀ l : (Point) -> Bool, Line(l) → (∃ H1 : (Point) -> Bool, ∃ H2 : (Point) -> Bool, INTER(H1, H2) == {} && !(H1 == {}) && !(H2 == {}) && Convex(H1) && Convex(H2) && complement(l) == UNION(H1, H2) && (∀ P : Point, ∀ Q : Point, IN(P, H1) && IN(Q, H2) → !same_side((P, Q), l)))",
     @readable.steps(
       [
@@ -6022,18 +5698,15 @@ fn step_214() -> Unit raise {
 }
 
 ///|
-let planeseparation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PlaneSeparation")
-
-///|
 /// `PlaneSeparation`
 pub fn planeseparation() -> @kernel.Thm {
-  planeseparation_c.get()
+  thm_store.get("PlaneSeparation")
 }
 
 ///|
 /// TetralateralSymmetry
 fn step_218() -> Unit raise {
-  tetralateralsymmetry_c.set(@readable.prove(
+  thm_store.set("TetralateralSymmetry", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, Tetralateral(A, B, C, D) → Tetralateral(B, C, D, A) && Tetralateral(A, B, D, C)",
     @readable.steps(
       [
@@ -6071,18 +5744,15 @@ fn step_218() -> Unit raise {
 }
 
 ///|
-let tetralateralsymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TetralateralSymmetry")
-
-///|
 /// `TetralateralSymmetry`
 pub fn tetralateralsymmetry() -> @kernel.Thm {
-  tetralateralsymmetry_c.get()
+  thm_store.get("TetralateralSymmetry")
 }
 
 ///|
 /// EasyEmptyIntersectionsTetralateralHelp
 fn step_220() -> Unit raise {
-  easyemptyintersectionstetralateralhelp_c.set(@readable.prove(
+  thm_store.set("EasyEmptyIntersectionsTetralateralHelp", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, Tetralateral(A, B, C, D) → INTER(Open((A, B)), Open((B, C))) == {}",
     @readable.steps(
       [
@@ -6146,18 +5816,15 @@ fn step_220() -> Unit raise {
 }
 
 ///|
-let easyemptyintersectionstetralateralhelp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EasyEmptyIntersectionsTetralateralHelp")
-
-///|
 /// `EasyEmptyIntersectionsTetralateralHelp`
 pub fn easyemptyintersectionstetralateralhelp() -> @kernel.Thm {
-  easyemptyintersectionstetralateralhelp_c.get()
+  thm_store.get("EasyEmptyIntersectionsTetralateralHelp")
 }
 
 ///|
 /// EasyEmptyIntersectionsTetralateral
 fn step_221() -> Unit raise {
-  easyemptyintersectionstetralateral_c.set(@readable.prove(
+  thm_store.set("EasyEmptyIntersectionsTetralateral", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, Tetralateral(A, B, C, D) → INTER(Open((A, B)), Open((B, C))) == {} && INTER(Open((B, C)), Open((C, D))) == {} && INTER(Open((C, D)), Open((D, A))) == {} && INTER(Open((D, A)), Open((A, B))) == {}",
     @readable.steps(
       [
@@ -6190,18 +5857,15 @@ fn step_221() -> Unit raise {
 }
 
 ///|
-let easyemptyintersectionstetralateral_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EasyEmptyIntersectionsTetralateral")
-
-///|
 /// `EasyEmptyIntersectionsTetralateral`
 pub fn easyemptyintersectionstetralateral() -> @kernel.Thm {
-  easyemptyintersectionstetralateral_c.get()
+  thm_store.get("EasyEmptyIntersectionsTetralateral")
 }
 
 ///|
 /// SegmentSameSideOppositeLine
 fn step_224() -> Unit raise {
-  segmentsamesideoppositeline_c.set(@readable.prove(
+  thm_store.set("SegmentSameSideOppositeLine", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ a : (Point) -> Bool, ∀ c : (Point) -> Bool, Quadrilateral(A, B, C, D) → Line(a) && IN(A, a) && IN(B, a) → Line(c) && IN(C, c) && IN(D, c) → same_side((A, B), c) || same_side((C, D), a)",
     @readable.steps(
       [
@@ -6307,18 +5971,15 @@ fn step_224() -> Unit raise {
 }
 
 ///|
-let segmentsamesideoppositeline_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentSameSideOppositeLine")
-
-///|
 /// `SegmentSameSideOppositeLine`
 pub fn segmentsamesideoppositeline() -> @kernel.Thm {
-  segmentsamesideoppositeline_c.get()
+  thm_store.get("SegmentSameSideOppositeLine")
 }
 
 ///|
 /// ConvexImpliesQuad
 fn step_226() -> Unit raise {
-  conveximpliesquad_c.set(@readable.prove(
+  thm_store.set("ConvexImpliesQuad", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, Tetralateral(A, B, C, D) → IN(C, int_angle(D, A, B)) && IN(D, int_angle(A, B, C)) → Quadrilateral(A, B, C, D)",
     @readable.steps(
       [
@@ -6420,18 +6081,15 @@ fn step_226() -> Unit raise {
 }
 
 ///|
-let conveximpliesquad_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ConvexImpliesQuad")
-
-///|
 /// `ConvexImpliesQuad`
 pub fn conveximpliesquad() -> @kernel.Thm {
-  conveximpliesquad_c.get()
+  thm_store.get("ConvexImpliesQuad")
 }
 
 ///|
 /// DiagonalsIntersectImpliesConvexQuad
 fn step_227() -> Unit raise {
-  diagonalsintersectimpliesconvexquad_c.set(@readable.prove(
+  thm_store.set("DiagonalsIntersectImpliesConvexQuad", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ G : Point, !Collinear(B, C, D) → IN(G, Open((A, C))) && IN(G, Open((B, D))) → ConvexQuadrilateral(A, B, C, D)",
     @readable.steps(
       [
@@ -6614,18 +6272,15 @@ fn step_227() -> Unit raise {
 }
 
 ///|
-let diagonalsintersectimpliesconvexquad_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DiagonalsIntersectImpliesConvexQuad")
-
-///|
 /// `DiagonalsIntersectImpliesConvexQuad`
 pub fn diagonalsintersectimpliesconvexquad() -> @kernel.Thm {
-  diagonalsintersectimpliesconvexquad_c.get()
+  thm_store.get("DiagonalsIntersectImpliesConvexQuad")
 }
 
 ///|
 /// DoubleNotSimImpliesDiagonalsIntersect
 fn step_230() -> Unit raise {
-  doublenotsimimpliesdiagonalsintersect_c.set(@readable.prove(
+  thm_store.set("DoubleNotSimImpliesDiagonalsIntersect", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ l : (Point) -> Bool, ∀ m : (Point) -> Bool, Line(l) && IN(A, l) && IN(C, l) → Line(m) && IN(B, m) && IN(D, m) → Tetralateral(A, B, C, D) → !same_side((B, D), l) → !same_side((A, C), m) → (∃ G : Point, IN(G, INTER(Open((A, C)), Open((B, D))))) && ConvexQuadrilateral(A, B, C, D)",
     @readable.steps(
       [
@@ -6746,18 +6401,15 @@ fn step_230() -> Unit raise {
 }
 
 ///|
-let doublenotsimimpliesdiagonalsintersect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DoubleNotSimImpliesDiagonalsIntersect")
-
-///|
 /// `DoubleNotSimImpliesDiagonalsIntersect`
 pub fn doublenotsimimpliesdiagonalsintersect() -> @kernel.Thm {
-  doublenotsimimpliesdiagonalsintersect_c.get()
+  thm_store.get("DoubleNotSimImpliesDiagonalsIntersect")
 }
 
 ///|
 /// ConvexQuadImpliesDiagonalsIntersect
 fn step_232() -> Unit raise {
-  convexquadimpliesdiagonalsintersect_c.set(@readable.prove(
+  thm_store.set("ConvexQuadImpliesDiagonalsIntersect", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ l : (Point) -> Bool, ∀ m : (Point) -> Bool, Line(l) && IN(A, l) && IN(C, l) → Line(m) && IN(B, m) && IN(D, m) → ConvexQuadrilateral(A, B, C, D) → !same_side((B, D), l) && !same_side((A, C), m) && (∃ G : Point, IN(G, INTER(Open((A, C)), Open((B, D))))) && !Quadrilateral(A, B, D, C)",
     @readable.steps(
       [
@@ -6839,18 +6491,15 @@ fn step_232() -> Unit raise {
 }
 
 ///|
-let convexquadimpliesdiagonalsintersect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ConvexQuadImpliesDiagonalsIntersect")
-
-///|
 /// `ConvexQuadImpliesDiagonalsIntersect`
 pub fn convexquadimpliesdiagonalsintersect() -> @kernel.Thm {
-  convexquadimpliesdiagonalsintersect_c.get()
+  thm_store.get("ConvexQuadImpliesDiagonalsIntersect")
 }
 
 ///|
 /// FourChoicesTetralateralHelp
 fn step_235() -> Unit raise {
-  fourchoicestetralateralhelp_v1_c.set(@readable.prove(
+  thm_store.set("FourChoicesTetralateralHelp#v1", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, Tetralateral(A, B, C, D) && IN(C, int_angle(D, A, B)) → ConvexQuadrilateral(A, B, C, D) || IN(C, int_triangle(D, A, B))",
     @readable.steps(
       [
@@ -6983,18 +6632,15 @@ fn step_235() -> Unit raise {
 }
 
 ///|
-let fourchoicestetralateralhelp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FourChoicesTetralateralHelp")
-
-///|
 /// `FourChoicesTetralateralHelp`
 pub fn fourchoicestetralateralhelp_v1() -> @kernel.Thm {
-  fourchoicestetralateralhelp_v1_c.get()
+  thm_store.get("FourChoicesTetralateralHelp#v1")
 }
 
 ///|
 /// FourChoicesTetralateralHelp
 fn step_237() -> Unit raise {
-  fourchoicestetralateralhelp_c.set(@readable.prove(
+  thm_store.set("FourChoicesTetralateralHelp", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, Tetralateral(A, B, C, D) && IN(C, int_angle(D, A, B)) → ConvexQuadrilateral(A, B, C, D) || IN(C, int_triangle(D, A, B))",
     @readable.steps(
       [
@@ -7127,18 +6773,15 @@ fn step_237() -> Unit raise {
 }
 
 ///|
-let fourchoicestetralateralhelp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FourChoicesTetralateralHelp")
-
-///|
 /// `FourChoicesTetralateralHelp`
 pub fn fourchoicestetralateralhelp() -> @kernel.Thm {
-  fourchoicestetralateralhelp_c.get()
+  thm_store.get("FourChoicesTetralateralHelp")
 }
 
 ///|
 /// InteriorTriangleSymmetry
 fn step_238() -> Unit raise {
-  interiortrianglesymmetry_c.set(@readable.prove(
+  thm_store.set("InteriorTriangleSymmetry", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ P : Point, IN(P, int_triangle(A, B, C)) → IN(P, int_triangle(B, C, A))",
     @readable.by(
       @readable.fol,
@@ -7148,18 +6791,15 @@ fn step_238() -> Unit raise {
 }
 
 ///|
-let interiortrianglesymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorTriangleSymmetry")
-
-///|
 /// `InteriorTriangleSymmetry`
 pub fn interiortrianglesymmetry() -> @kernel.Thm {
-  interiortrianglesymmetry_c.get()
+  thm_store.get("InteriorTriangleSymmetry")
 }
 
 ///|
 /// FourChoicesTetralateral
 fn step_239() -> Unit raise {
-  fourchoicestetralateral_c.set(@readable.prove(
+  thm_store.set("FourChoicesTetralateral", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ a : (Point) -> Bool, Tetralateral(A, B, C, D) → Line(a) && IN(A, a) && IN(B, a) → same_side((C, D), a) → ConvexQuadrilateral(A, B, C, D) || ConvexQuadrilateral(A, B, D, C) || IN(D, int_triangle(A, B, C)) || IN(C, int_triangle(D, A, B))",
     @readable.steps_then(
       [
@@ -7268,18 +6908,15 @@ fn step_239() -> Unit raise {
 }
 
 ///|
-let fourchoicestetralateral_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FourChoicesTetralateral")
-
-///|
 /// `FourChoicesTetralateral`
 pub fn fourchoicestetralateral() -> @kernel.Thm {
-  fourchoicestetralateral_c.get()
+  thm_store.get("FourChoicesTetralateral")
 }
 
 ///|
 /// QuadrilateralSymmetry
 fn step_242() -> Unit raise {
-  quadrilateralsymmetry_c.set(@readable.prove(
+  thm_store.set("QuadrilateralSymmetry", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, Quadrilateral(A, B, C, D) → Quadrilateral(B, C, D, A) && Quadrilateral(C, D, A, B) && Quadrilateral(D, A, B, C)",
     @readable.by(
       @readable.fol,
@@ -7294,18 +6931,15 @@ fn step_242() -> Unit raise {
 }
 
 ///|
-let quadrilateralsymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QuadrilateralSymmetry")
-
-///|
 /// `QuadrilateralSymmetry`
 pub fn quadrilateralsymmetry() -> @kernel.Thm {
-  quadrilateralsymmetry_c.get()
+  thm_store.get("QuadrilateralSymmetry")
 }
 
 ///|
 /// FiveChoicesQuadrilateral
 fn step_244() -> Unit raise {
-  fivechoicesquadrilateral_c.set(@readable.prove(
+  thm_store.set("FiveChoicesQuadrilateral", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ l : (Point) -> Bool, ∀ m : (Point) -> Bool, Quadrilateral(A, B, C, D) → Line(l) && IN(A, l) && IN(C, l) && Line(m) && IN(B, m) && IN(D, m) → (ConvexQuadrilateral(A, B, C, D) || IN(A, int_triangle(B, C, D)) || IN(B, int_triangle(C, D, A)) || IN(C, int_triangle(D, A, B)) || IN(D, int_triangle(A, B, C))) && (!same_side((B, D), l) || !same_side((A, C), m))",
     @readable.steps(
       [
@@ -7460,18 +7094,15 @@ fn step_244() -> Unit raise {
 }
 
 ///|
-let fivechoicesquadrilateral_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FiveChoicesQuadrilateral")
-
-///|
 /// `FiveChoicesQuadrilateral`
 pub fn fivechoicesquadrilateral() -> @kernel.Thm {
-  fivechoicesquadrilateral_c.get()
+  thm_store.get("FiveChoicesQuadrilateral")
 }
 
 ///|
 /// IntervalSymmetry
 fn step_249() -> Unit raise {
-  intervalsymmetry_c.set(@readable.prove(
+  thm_store.set("IntervalSymmetry", @readable.prove(
     "∀ A : Point, ∀ B : Point, Open((A, B)) == Open((B, A))",
     @readable.by(
       @readable.fol,
@@ -7484,18 +7115,15 @@ fn step_249() -> Unit raise {
 }
 
 ///|
-let intervalsymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IntervalSymmetry")
-
-///|
 /// `IntervalSymmetry`
 pub fn intervalsymmetry() -> @kernel.Thm {
-  intervalsymmetry_c.get()
+  thm_store.get("IntervalSymmetry")
 }
 
 ///|
 /// SegmentSymmetry
 fn step_250() -> Unit raise {
-  segmentsymmetry_c.set(@readable.prove(
+  thm_store.set("SegmentSymmetry", @readable.prove(
     "∀ A : Point, ∀ B : Point, seg(A, B) == seg(B, A)",
     @readable.by(
       @readable.fol,
@@ -7509,18 +7137,15 @@ fn step_250() -> Unit raise {
 }
 
 ///|
-let segmentsymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentSymmetry")
-
-///|
 /// `SegmentSymmetry`
 pub fn segmentsymmetry() -> @kernel.Thm {
-  segmentsymmetry_c.get()
+  thm_store.get("SegmentSymmetry")
 }
 
 ///|
 /// C1OppositeRay
 fn step_254() -> Unit raise {
-  c1oppositeray_c.set(@readable.prove(
+  thm_store.set("C1OppositeRay", @readable.prove(
     "∀ O : Point, ∀ P : Point, ∀ s : (Point) -> Bool, Segment(s) && !(O == P) → (∃ Q : Point, IN(P, Open((O, Q))) && op_eq_eq_eq(seg(P, Q), s))",
     @readable.steps(
       [
@@ -7572,18 +7197,15 @@ fn step_254() -> Unit raise {
 }
 
 ///|
-let c1oppositeray_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C1OppositeRay")
-
-///|
 /// `C1OppositeRay`
 pub fn c1oppositeray() -> @kernel.Thm {
-  c1oppositeray_c.get()
+  thm_store.get("C1OppositeRay")
 }
 
 ///|
 /// OrderedCongruentSegments
 fn step_256() -> Unit raise {
-  orderedcongruentsegments_c.set(@readable.prove(
+  thm_store.set("OrderedCongruentSegments", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ G : Point, !(A == C) && !(D == G) → op_eq_eq_eq(seg(A, C), seg(D, G)) → IN(B, Open((A, C))) → (∃ E : Point, IN(E, Open((D, G))) && op_eq_eq_eq(seg(A, B), seg(D, E)))",
     @readable.steps(
       [
@@ -7735,18 +7357,15 @@ fn step_256() -> Unit raise {
 }
 
 ///|
-let orderedcongruentsegments_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OrderedCongruentSegments")
-
-///|
 /// `OrderedCongruentSegments`
 pub fn orderedcongruentsegments() -> @kernel.Thm {
-  orderedcongruentsegments_c.get()
+  thm_store.get("OrderedCongruentSegments")
 }
 
 ///|
 /// SegmentSubtraction
 fn step_261() -> Unit raise {
-  segmentsubtraction_c.set(@readable.prove(
+  thm_store.set("SegmentSubtraction", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, IN(B, Open((A, C))) && IN(B', Open((A', C'))) → op_eq_eq_eq(seg(A, B), seg(A', B')) → op_eq_eq_eq(seg(A, C), seg(A', C')) → op_eq_eq_eq(seg(B, C), seg(B', C'))",
     @readable.steps(
       [
@@ -7841,18 +7460,15 @@ fn step_261() -> Unit raise {
 }
 
 ///|
-let segmentsubtraction_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentSubtraction")
-
-///|
 /// `SegmentSubtraction`
 pub fn segmentsubtraction() -> @kernel.Thm {
-  segmentsubtraction_c.get()
+  thm_store.get("SegmentSubtraction")
 }
 
 ///|
 /// SegmentOrderingUse
 fn step_262() -> Unit raise {
-  segmentorderinguse_c.set(@readable.prove(
+  thm_store.set("SegmentOrderingUse", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ s : (Point) -> Bool, Segment(s) && !(A == B) → op_lt_us_us(s, seg(A, B)) → (∃ G : Point, IN(G, Open((A, B))) && op_eq_eq_eq(s, seg(A, G)))",
     @readable.steps(
       [
@@ -7924,18 +7540,15 @@ fn step_262() -> Unit raise {
 }
 
 ///|
-let segmentorderinguse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentOrderingUse")
-
-///|
 /// `SegmentOrderingUse`
 pub fn segmentorderinguse() -> @kernel.Thm {
-  segmentorderinguse_c.get()
+  thm_store.get("SegmentOrderingUse")
 }
 
 ///|
 /// SegmentTrichotomy1
 fn step_267() -> Unit raise {
-  segmenttrichotomy1_c.set(@readable.prove(
+  thm_store.set("SegmentTrichotomy1", @readable.prove(
     "∀ s : (Point) -> Bool, ∀ t : (Point) -> Bool, op_lt_us_us(s, t) → !op_eq_eq_eq(s, t)",
     @readable.steps(
       [
@@ -8019,18 +7632,15 @@ fn step_267() -> Unit raise {
 }
 
 ///|
-let segmenttrichotomy1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentTrichotomy1")
-
-///|
 /// `SegmentTrichotomy1`
 pub fn segmenttrichotomy1() -> @kernel.Thm {
-  segmenttrichotomy1_c.get()
+  thm_store.get("SegmentTrichotomy1")
 }
 
 ///|
 /// SegmentTrichotomy2
 fn step_270() -> Unit raise {
-  segmenttrichotomy2_c.set(@readable.prove(
+  thm_store.set("SegmentTrichotomy2", @readable.prove(
     "∀ s : (Point) -> Bool, ∀ t : (Point) -> Bool, ∀ u : (Point) -> Bool, op_lt_us_us(s, t) && Segment(u) && op_eq_eq_eq(t, u) → op_lt_us_us(s, u)",
     @readable.steps(
       [
@@ -8114,18 +7724,15 @@ fn step_270() -> Unit raise {
 }
 
 ///|
-let segmenttrichotomy2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentTrichotomy2")
-
-///|
 /// `SegmentTrichotomy2`
 pub fn segmenttrichotomy2() -> @kernel.Thm {
-  segmenttrichotomy2_c.get()
+  thm_store.get("SegmentTrichotomy2")
 }
 
 ///|
 /// SegmentOrderTransitivity
 fn step_271() -> Unit raise {
-  segmentordertransitivity_c.set(@readable.prove(
+  thm_store.set("SegmentOrderTransitivity", @readable.prove(
     "∀ s : (Point) -> Bool, ∀ t : (Point) -> Bool, ∀ u : (Point) -> Bool, op_lt_us_us(s, t) && op_lt_us_us(t, u) → op_lt_us_us(s, u)",
     @readable.steps(
       [
@@ -8211,18 +7818,15 @@ fn step_271() -> Unit raise {
 }
 
 ///|
-let segmentordertransitivity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentOrderTransitivity")
-
-///|
 /// `SegmentOrderTransitivity`
 pub fn segmentordertransitivity() -> @kernel.Thm {
-  segmentordertransitivity_c.get()
+  thm_store.get("SegmentOrderTransitivity")
 }
 
 ///|
 /// SegmentTrichotomy
 fn step_274() -> Unit raise {
-  segmenttrichotomy_c.set(@readable.prove(
+  thm_store.set("SegmentTrichotomy", @readable.prove(
     "∀ s : (Point) -> Bool, ∀ t : (Point) -> Bool, Segment(s) && Segment(t) → (op_eq_eq_eq(s, t) || op_lt_us_us(s, t) || op_lt_us_us(t, s)) && !(op_eq_eq_eq(s, t) && op_lt_us_us(s, t)) && !(op_eq_eq_eq(s, t) && op_lt_us_us(t, s)) && !(op_lt_us_us(s, t) && op_lt_us_us(t, s))",
     @readable.steps(
       [
@@ -8387,18 +7991,15 @@ fn step_274() -> Unit raise {
 }
 
 ///|
-let segmenttrichotomy_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentTrichotomy")
-
-///|
 /// `SegmentTrichotomy`
 pub fn segmenttrichotomy() -> @kernel.Thm {
-  segmenttrichotomy_c.get()
+  thm_store.get("SegmentTrichotomy")
 }
 
 ///|
 /// C4Uniqueness
 fn step_277() -> Unit raise {
-  c4uniqueness_c.set(@readable.prove(
+  thm_store.set("C4Uniqueness", @readable.prove(
     "∀ O : Point, ∀ A : Point, ∀ B : Point, ∀ P : Point, ∀ l : (Point) -> Bool, Line(l) && IN(O, l) && IN(A, l) && !(O == A) → NOTIN(B, l) && NOTIN(P, l) && same_side((P, B), l) → op_eq_eq_eq(angle(A, O, P), angle(A, O, B)) → ray(O, B) == ray(O, P)",
     @readable.steps(
       [
@@ -8461,18 +8062,15 @@ fn step_277() -> Unit raise {
 }
 
 ///|
-let c4uniqueness_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C4Uniqueness")
-
-///|
 /// `C4Uniqueness`
 pub fn c4uniqueness() -> @kernel.Thm {
-  c4uniqueness_c.get()
+  thm_store.get("C4Uniqueness")
 }
 
 ///|
 /// AngleSymmetry
 fn step_282() -> Unit raise {
-  anglesymmetry_c.set(@readable.prove(
+  thm_store.set("AngleSymmetry", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, angle(A, O, B) == angle(B, O, A)",
     @readable.by(
       @readable.fol,
@@ -8485,18 +8083,15 @@ fn step_282() -> Unit raise {
 }
 
 ///|
-let anglesymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleSymmetry")
-
-///|
 /// `AngleSymmetry`
 pub fn anglesymmetry() -> @kernel.Thm {
-  anglesymmetry_c.get()
+  thm_store.get("AngleSymmetry")
 }
 
 ///|
 /// TriangleCongSymmetry
 fn step_285() -> Unit raise {
-  trianglecongsymmetry_c.set(@readable.prove(
+  thm_store.set("TriangleCongSymmetry", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, cong((A, B, C), (A', B', C')) → cong((A, C, B), (A', C', B')) && cong((B, A, C), (B', A', C')) && cong((B, C, A), (B', C', A')) && cong((C, A, B), (C', A', B')) && cong((C, B, A), (C', B', A'))",
     @readable.steps(
       [
@@ -8550,18 +8145,15 @@ fn step_285() -> Unit raise {
 }
 
 ///|
-let trianglecongsymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TriangleCongSymmetry")
-
-///|
 /// `TriangleCongSymmetry`
 pub fn trianglecongsymmetry() -> @kernel.Thm {
-  trianglecongsymmetry_c.get()
+  thm_store.get("TriangleCongSymmetry")
 }
 
 ///|
 /// SAS
 fn step_289() -> Unit raise {
-  sas_c.set(@readable.prove(
+  thm_store.set("SAS", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, !Collinear(A, B, C) && !Collinear(A', B', C') → op_eq_eq_eq(seg(B, A), seg(B', A')) && op_eq_eq_eq(seg(B, C), seg(B', C')) → op_eq_eq_eq(angle(A, B, C), angle(A', B', C')) → cong((A, B, C), (A', B', C'))",
     @readable.steps(
       [
@@ -8812,18 +8404,15 @@ fn step_289() -> Unit raise {
 }
 
 ///|
-let sas_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SAS")
-
-///|
 /// `SAS`
 pub fn sas() -> @kernel.Thm {
-  sas_c.get()
+  thm_store.get("SAS")
 }
 
 ///|
 /// ASA
 fn step_295() -> Unit raise {
-  asa_c.set(@readable.prove(
+  thm_store.set("ASA", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, !Collinear(A, B, C) && !Collinear(A', B', C') → op_eq_eq_eq(seg(A, C), seg(A', C')) → op_eq_eq_eq(angle(C, A, B), angle(C', A', B')) && op_eq_eq_eq(angle(B, C, A), angle(B', C', A')) → cong((A, B, C), (A', B', C'))",
     @readable.steps(
       [
@@ -9071,18 +8660,15 @@ fn step_295() -> Unit raise {
 }
 
 ///|
-let asa_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ASA")
-
-///|
 /// `ASA`
 pub fn asa() -> @kernel.Thm {
-  asa_c.get()
+  thm_store.get("ASA")
 }
 
 ///|
 /// AngleSubtraction
 fn step_298() -> Unit raise {
-  anglesubtraction_c.set(@readable.prove(
+  thm_store.set("AngleSubtraction", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ A' : Point, ∀ O' : Point, ∀ B' : Point, ∀ G : Point, ∀ G' : Point, IN(G, int_angle(A, O, B)) && IN(G', int_angle(A', O', B')) → op_eq_eq_eq(angle(A, O, B), angle(A', O', B')) && op_eq_eq_eq(angle(A, O, G), angle(A', O', G')) → op_eq_eq_eq(angle(G, O, B), angle(G', O', B'))",
     @readable.steps(
       [
@@ -9359,18 +8945,15 @@ fn step_298() -> Unit raise {
 }
 
 ///|
-let anglesubtraction_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleSubtraction")
-
-///|
 /// `AngleSubtraction`
 pub fn anglesubtraction() -> @kernel.Thm {
-  anglesubtraction_c.get()
+  thm_store.get("AngleSubtraction")
 }
 
 ///|
 /// OrderedCongruentAngles
 fn step_301() -> Unit raise {
-  orderedcongruentangles_c.set(@readable.prove(
+  thm_store.set("OrderedCongruentAngles", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ A' : Point, ∀ O' : Point, ∀ B' : Point, ∀ G : Point, !Collinear(A', O', B') && op_eq_eq_eq(angle(A, O, B), angle(A', O', B')) && IN(G, int_angle(A, O, B)) → (∃ G' : Point, IN(G', int_angle(A', O', B')) && op_eq_eq_eq(angle(A, O, G), angle(A', O', G')))",
     @readable.steps(
       [
@@ -9622,18 +9205,15 @@ fn step_301() -> Unit raise {
 }
 
 ///|
-let orderedcongruentangles_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OrderedCongruentAngles")
-
-///|
 /// `OrderedCongruentAngles`
 pub fn orderedcongruentangles() -> @kernel.Thm {
-  orderedcongruentangles_c.get()
+  thm_store.get("OrderedCongruentAngles")
 }
 
 ///|
 /// AngleAddition
 fn step_302() -> Unit raise {
-  angleaddition_c.set(@readable.prove(
+  thm_store.set("AngleAddition", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ A' : Point, ∀ O' : Point, ∀ B' : Point, ∀ G : Point, ∀ G' : Point, IN(G, int_angle(A, O, B)) && IN(G', int_angle(A', O', B')) → op_eq_eq_eq(angle(A, O, G), angle(A', O', G')) && op_eq_eq_eq(angle(G, O, B), angle(G', O', B')) → op_eq_eq_eq(angle(A, O, B), angle(A', O', B'))",
     @readable.steps(
       [
@@ -10006,18 +9586,15 @@ fn step_302() -> Unit raise {
 }
 
 ///|
-let angleaddition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleAddition")
-
-///|
 /// `AngleAddition`
 pub fn angleaddition() -> @kernel.Thm {
-  angleaddition_c.get()
+  thm_store.get("AngleAddition")
 }
 
 ///|
 /// AngleOrderingUse
 fn step_305() -> Unit raise {
-  angleorderinguse_c.set(@readable.prove(
+  thm_store.set("AngleOrderingUse", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ alpha : (Point) -> Bool, Angle(alpha) && !Collinear(A, O, B) → op_lt_us_ang(alpha, angle(A, O, B)) → (∃ G : Point, IN(G, int_angle(A, O, B)) && op_eq_eq_eq(alpha, angle(A, O, G)))",
     @readable.steps(
       [
@@ -10097,18 +9674,15 @@ fn step_305() -> Unit raise {
 }
 
 ///|
-let angleorderinguse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleOrderingUse")
-
-///|
 /// `AngleOrderingUse`
 pub fn angleorderinguse() -> @kernel.Thm {
-  angleorderinguse_c.get()
+  thm_store.get("AngleOrderingUse")
 }
 
 ///|
 /// AngleTrichotomy1
 fn step_307() -> Unit raise {
-  angletrichotomy1_c.set(@readable.prove(
+  thm_store.set("AngleTrichotomy1", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, op_lt_us_ang(alpha, beta) → !op_eq_eq_eq(alpha, beta)",
     @readable.steps(
       [
@@ -10257,18 +9831,15 @@ fn step_307() -> Unit raise {
 }
 
 ///|
-let angletrichotomy1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleTrichotomy1")
-
-///|
 /// `AngleTrichotomy1`
 pub fn angletrichotomy1() -> @kernel.Thm {
-  angletrichotomy1_c.get()
+  thm_store.get("AngleTrichotomy1")
 }
 
 ///|
 /// AngleTrichotomy2
 fn step_308() -> Unit raise {
-  angletrichotomy2_c.set(@readable.prove(
+  thm_store.set("AngleTrichotomy2", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, ∀ gamma : (Point) -> Bool, op_lt_us_ang(alpha, beta) && Angle(gamma) && op_eq_eq_eq(beta, gamma) → op_lt_us_ang(alpha, gamma)",
     @readable.steps(
       [
@@ -10352,18 +9923,15 @@ fn step_308() -> Unit raise {
 }
 
 ///|
-let angletrichotomy2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleTrichotomy2")
-
-///|
 /// `AngleTrichotomy2`
 pub fn angletrichotomy2() -> @kernel.Thm {
-  angletrichotomy2_c.get()
+  thm_store.get("AngleTrichotomy2")
 }
 
 ///|
 /// AngleOrderTransitivity
 fn step_309() -> Unit raise {
-  angleordertransitivity_c.set(@readable.prove(
+  thm_store.set("AngleOrderTransitivity", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, ∀ gamma : (Point) -> Bool, op_lt_us_ang(alpha, beta) && op_lt_us_ang(beta, gamma) → op_lt_us_ang(alpha, gamma)",
     @readable.steps(
       [
@@ -10460,18 +10028,15 @@ fn step_309() -> Unit raise {
 }
 
 ///|
-let angleordertransitivity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleOrderTransitivity")
-
-///|
 /// `AngleOrderTransitivity`
 pub fn angleordertransitivity() -> @kernel.Thm {
-  angleordertransitivity_c.get()
+  thm_store.get("AngleOrderTransitivity")
 }
 
 ///|
 /// AngleTrichotomy
 fn step_313() -> Unit raise {
-  angletrichotomy_c.set(@readable.prove(
+  thm_store.set("AngleTrichotomy", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, Angle(alpha) && Angle(beta) → (op_eq_eq_eq(alpha, beta) || op_lt_us_ang(alpha, beta) || op_lt_us_ang(beta, alpha)) && !(op_eq_eq_eq(alpha, beta) && op_lt_us_ang(alpha, beta)) && !(op_eq_eq_eq(alpha, beta) && op_lt_us_ang(beta, alpha)) && !(op_lt_us_ang(alpha, beta) && op_lt_us_ang(beta, alpha))",
     @readable.steps_then(
       [
@@ -10792,18 +10357,15 @@ fn step_313() -> Unit raise {
 }
 
 ///|
-let angletrichotomy_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleTrichotomy")
-
-///|
 /// `AngleTrichotomy`
 pub fn angletrichotomy() -> @kernel.Thm {
-  angletrichotomy_c.get()
+  thm_store.get("AngleTrichotomy")
 }
 
 ///|
 /// SupplementExists
 fn step_316() -> Unit raise {
-  supplementexists_c.set(@readable.prove(
+  thm_store.set("SupplementExists", @readable.prove(
     "∀ alpha : (Point) -> Bool, Angle(alpha) → (∃ alpha' : (Point) -> Bool, suppl(alpha, alpha'))",
     @readable.steps(
       [
@@ -10853,18 +10415,15 @@ fn step_316() -> Unit raise {
 }
 
 ///|
-let supplementexists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SupplementExists")
-
-///|
 /// `SupplementExists`
 pub fn supplementexists() -> @kernel.Thm {
-  supplementexists_c.get()
+  thm_store.get("SupplementExists")
 }
 
 ///|
 /// SupplementImpliesAngle
 fn step_318() -> Unit raise {
-  supplementimpliesangle_c.set(@readable.prove(
+  thm_store.set("SupplementImpliesAngle", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, suppl(alpha, beta) → Angle(alpha) && Angle(beta)",
     @readable.steps(
       [
@@ -10926,18 +10485,15 @@ fn step_318() -> Unit raise {
 }
 
 ///|
-let supplementimpliesangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SupplementImpliesAngle")
-
-///|
 /// `SupplementImpliesAngle`
 pub fn supplementimpliesangle() -> @kernel.Thm {
-  supplementimpliesangle_c.get()
+  thm_store.get("SupplementImpliesAngle")
 }
 
 ///|
 /// RightImpliesAngle
 fn step_319() -> Unit raise {
-  rightimpliesangle_c.set(@readable.prove(
+  thm_store.set("RightImpliesAngle", @readable.prove(
     "∀ alpha : (Point) -> Bool, Right(alpha) → Angle(alpha)",
     @readable.by(
       @readable.fol,
@@ -10950,18 +10506,15 @@ fn step_319() -> Unit raise {
 }
 
 ///|
-let rightimpliesangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RightImpliesAngle")
-
-///|
 /// `RightImpliesAngle`
 pub fn rightimpliesangle() -> @kernel.Thm {
-  rightimpliesangle_c.get()
+  thm_store.get("RightImpliesAngle")
 }
 
 ///|
 /// SupplementSymmetry
 fn step_322() -> Unit raise {
-  supplementsymmetry_c.set(@readable.prove(
+  thm_store.set("SupplementSymmetry", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, suppl(alpha, beta) → suppl(beta, alpha)",
     @readable.steps(
       [
@@ -11035,18 +10588,15 @@ fn step_322() -> Unit raise {
 }
 
 ///|
-let supplementsymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SupplementSymmetry")
-
-///|
 /// `SupplementSymmetry`
 pub fn supplementsymmetry() -> @kernel.Thm {
-  supplementsymmetry_c.get()
+  thm_store.get("SupplementSymmetry")
 }
 
 ///|
 /// SupplementsCongAnglesCong
 fn step_323() -> Unit raise {
-  supplementsconganglescong_c.set(@readable.prove(
+  thm_store.set("SupplementsCongAnglesCong", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, ∀ alpha' : (Point) -> Bool, ∀ beta' : (Point) -> Bool, suppl(alpha, alpha') && suppl(beta, beta') → op_eq_eq_eq(alpha, beta) → op_eq_eq_eq(alpha', beta')",
     @readable.steps(
       [
@@ -11426,18 +10976,15 @@ fn step_323() -> Unit raise {
 }
 
 ///|
-let supplementsconganglescong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SupplementsCongAnglesCong")
-
-///|
 /// `SupplementsCongAnglesCong`
 pub fn supplementsconganglescong() -> @kernel.Thm {
-  supplementsconganglescong_c.get()
+  thm_store.get("SupplementsCongAnglesCong")
 }
 
 ///|
 /// SupplementUnique
 fn step_324() -> Unit raise {
-  supplementunique_c.set(@readable.prove(
+  thm_store.set("SupplementUnique", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, ∀ beta' : (Point) -> Bool, suppl(alpha, beta) && suppl(alpha, beta') → op_eq_eq_eq(beta, beta')",
     @readable.by(
       @readable.fol,
@@ -11452,18 +10999,15 @@ fn step_324() -> Unit raise {
 }
 
 ///|
-let supplementunique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SupplementUnique")
-
-///|
 /// `SupplementUnique`
 pub fn supplementunique() -> @kernel.Thm {
-  supplementunique_c.get()
+  thm_store.get("SupplementUnique")
 }
 
 ///|
 /// CongRightImpliesRight
 fn step_326() -> Unit raise {
-  congrightimpliesright_c.set(@readable.prove(
+  thm_store.set("CongRightImpliesRight", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, Angle(alpha) && Right(beta) → op_eq_eq_eq(alpha, beta) → Right(alpha)",
     @readable.steps(
       [
@@ -11538,18 +11082,15 @@ fn step_326() -> Unit raise {
 }
 
 ///|
-let congrightimpliesright_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CongRightImpliesRight")
-
-///|
 /// `CongRightImpliesRight`
 pub fn congrightimpliesright() -> @kernel.Thm {
-  congrightimpliesright_c.get()
+  thm_store.get("CongRightImpliesRight")
 }
 
 ///|
 /// RightAnglesCongruentHelp
 fn step_328() -> Unit raise {
-  rightanglescongruenthelp_c.set(@readable.prove(
+  thm_store.set("RightAnglesCongruentHelp", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ A' : Point, ∀ P : Point, ∀ a : _, !Collinear(A, O, B) && IN(O, Open((A, A'))) → Right(angle(A, O, B)) && Right(angle(A, O, P)) → NOTIN(P, int_angle(A, O, B))",
     @readable.steps(
       [
@@ -11726,18 +11267,15 @@ fn step_328() -> Unit raise {
 }
 
 ///|
-let rightanglescongruenthelp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RightAnglesCongruentHelp")
-
-///|
 /// `RightAnglesCongruentHelp`
 pub fn rightanglescongruenthelp() -> @kernel.Thm {
-  rightanglescongruenthelp_c.get()
+  thm_store.get("RightAnglesCongruentHelp")
 }
 
 ///|
 /// RightAnglesCongruent
 fn step_330() -> Unit raise {
-  rightanglescongruent_c.set(@readable.prove(
+  thm_store.set("RightAnglesCongruent", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, Right(alpha) && Right(beta) → op_eq_eq_eq(alpha, beta)",
     @readable.steps(
       [
@@ -11950,18 +11488,15 @@ fn step_330() -> Unit raise {
 }
 
 ///|
-let rightanglescongruent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RightAnglesCongruent")
-
-///|
 /// `RightAnglesCongruent`
 pub fn rightanglescongruent() -> @kernel.Thm {
-  rightanglescongruent_c.get()
+  thm_store.get("RightAnglesCongruent")
 }
 
 ///|
 /// OppositeRightAnglesLinear
 fn step_334() -> Unit raise {
-  oppositerightangleslinear_c.set(@readable.prove(
+  thm_store.set("OppositeRightAnglesLinear", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ O : Point, ∀ H : Point, ∀ h : (Point) -> Bool, !Collinear(A, O, H) && !Collinear(H, O, B) → Right(angle(A, O, H)) && Right(angle(H, O, B)) → Line(h) && IN(O, h) && IN(H, h) && !same_side((A, B), h) → IN(O, Open((A, B)))",
     @readable.steps(
       [
@@ -12160,18 +11695,15 @@ fn step_334() -> Unit raise {
 }
 
 ///|
-let oppositerightangleslinear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OppositeRightAnglesLinear")
-
-///|
 /// `OppositeRightAnglesLinear`
 pub fn oppositerightangleslinear() -> @kernel.Thm {
-  oppositerightangleslinear_c.get()
+  thm_store.get("OppositeRightAnglesLinear")
 }
 
 ///|
 /// RightImpliesSupplRight
 fn step_336() -> Unit raise {
-  rightimpliessupplright_c.set(@readable.prove(
+  thm_store.set("RightImpliesSupplRight", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ A' : Point, !Collinear(A, O, B) && IN(O, Open((A, A'))) && Right(angle(A, O, B)) → Right(angle(B, O, A'))",
     @readable.steps(
       [
@@ -12254,18 +11786,15 @@ fn step_336() -> Unit raise {
 }
 
 ///|
-let rightimpliessupplright_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RightImpliesSupplRight")
-
-///|
 /// `RightImpliesSupplRight`
 pub fn rightimpliessupplright() -> @kernel.Thm {
-  rightimpliessupplright_c.get()
+  thm_store.get("RightImpliesSupplRight")
 }
 
 ///|
 /// IsoscelesCongBaseAngles
 fn step_337() -> Unit raise {
-  isoscelescongbaseangles_c.set(@readable.prove(
+  thm_store.set("IsoscelesCongBaseAngles", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, !Collinear(A, B, C) && op_eq_eq_eq(seg(B, A), seg(B, C)) → op_eq_eq_eq(angle(C, A, B), angle(A, C, B))",
     @readable.steps(
       [
@@ -12319,18 +11848,15 @@ fn step_337() -> Unit raise {
 }
 
 ///|
-let isoscelescongbaseangles_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IsoscelesCongBaseAngles")
-
-///|
 /// `IsoscelesCongBaseAngles`
 pub fn isoscelescongbaseangles() -> @kernel.Thm {
-  isoscelescongbaseangles_c.get()
+  thm_store.get("IsoscelesCongBaseAngles")
 }
 
 ///|
 /// C4withC1
 fn step_338() -> Unit raise {
-  c4withc1_c.set(@readable.prove(
+  thm_store.set("C4withC1", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ l : (Point) -> Bool, ∀ O : Point, ∀ A : Point, ∀ Y : Point, ∀ P : Point, ∀ Q : Point, Angle(alpha) && !(O == A) && !(P == Q) → Line(l) && IN(O, l) && IN(A, l) && NOTIN(Y, l) → (∃ N : Point, !(O == N) && NOTIN(N, l) && same_side((N, Y), l) && op_eq_eq_eq(seg(O, N), seg(P, Q)) && op_eq_eq_eq(angle(A, O, N), alpha))",
     @readable.steps(
       [
@@ -12435,18 +11961,15 @@ fn step_338() -> Unit raise {
 }
 
 ///|
-let c4withc1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C4withC1")
-
-///|
 /// `C4withC1`
 pub fn c4withc1() -> @kernel.Thm {
-  c4withc1_c.get()
+  thm_store.get("C4withC1")
 }
 
 ///|
 /// C4OppositeSide
 fn step_339() -> Unit raise {
-  c4oppositeside_c.set(@readable.prove(
+  thm_store.set("C4OppositeSide", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ l : (Point) -> Bool, ∀ O : Point, ∀ A : Point, ∀ Z : Point, ∀ P : Point, ∀ Q : Point, Angle(alpha) && !(O == A) && !(P == Q) → Line(l) && IN(O, l) && IN(A, l) && NOTIN(Z, l) → (∃ N : Point, !(O == N) && NOTIN(N, l) && !same_side((Z, N), l) && op_eq_eq_eq(seg(O, N), seg(P, Q)) && op_eq_eq_eq(angle(A, O, N), alpha))",
     @readable.steps(
       [
@@ -12540,18 +12063,15 @@ fn step_339() -> Unit raise {
 }
 
 ///|
-let c4oppositeside_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C4OppositeSide")
-
-///|
 /// `C4OppositeSide`
 pub fn c4oppositeside() -> @kernel.Thm {
-  c4oppositeside_c.get()
+  thm_store.get("C4OppositeSide")
 }
 
 ///|
 /// SSS
 fn step_341() -> Unit raise {
-  sss_c.set(@readable.prove(
+  thm_store.set("SSS", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, !Collinear(A, B, C) && !Collinear(A', B', C') → op_eq_eq_eq(seg(A, B), seg(A', B')) && op_eq_eq_eq(seg(A, C), seg(A', C')) && op_eq_eq_eq(seg(B, C), seg(B', C')) → cong((A, B, C), (A', B', C'))",
     @readable.steps(
       [
@@ -13134,18 +12654,15 @@ fn step_341() -> Unit raise {
 }
 
 ///|
-let sss_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SSS")
-
-///|
 /// `SSS`
 pub fn sss() -> @kernel.Thm {
-  sss_c.get()
+  thm_store.get("SSS")
 }
 
 ///|
 /// AngleBisector
 fn step_345() -> Unit raise {
-  anglebisector_c.set(@readable.prove(
+  thm_store.set("AngleBisector", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, !Collinear(B, A, C) → (∃ M : Point, IN(M, int_angle(B, A, C)) && op_eq_eq_eq(angle(B, A, M), angle(M, A, C)))",
     @readable.steps(
       [
@@ -13959,18 +13476,15 @@ fn step_345() -> Unit raise {
 }
 
 ///|
-let anglebisector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleBisector")
-
-///|
 /// `AngleBisector`
 pub fn anglebisector() -> @kernel.Thm {
-  anglebisector_c.get()
+  thm_store.get("AngleBisector")
 }
 
 ///|
 /// EuclidPropositionI_6
 fn step_348() -> Unit raise {
-  euclidpropositioni_6_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_6", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, !Collinear(A, B, C) && op_eq_eq_eq(angle(B, A, C), angle(B, C, A)) → op_eq_eq_eq(seg(B, A), seg(B, C))",
     @readable.steps(
       [
@@ -14052,18 +13566,15 @@ fn step_348() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_6_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_6")
-
-///|
 /// `EuclidPropositionI_6`
 pub fn euclidpropositioni_6() -> @kernel.Thm {
-  euclidpropositioni_6_c.get()
+  thm_store.get("EuclidPropositionI_6")
 }
 
 ///|
 /// IsoscelesExists
 fn step_349() -> Unit raise {
-  isoscelesexists_c.set(@readable.prove(
+  thm_store.set("IsoscelesExists", @readable.prove(
     "∀ A : Point, ∀ B : Point, !(A == B) → (∃ D : Point, !Collinear(A, D, B) && op_eq_eq_eq(seg(D, A), seg(D, B)))",
     @readable.steps_then(
       [
@@ -14376,18 +13887,15 @@ fn step_349() -> Unit raise {
 }
 
 ///|
-let isoscelesexists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IsoscelesExists")
-
-///|
 /// `IsoscelesExists`
 pub fn isoscelesexists() -> @kernel.Thm {
-  isoscelesexists_c.get()
+  thm_store.get("IsoscelesExists")
 }
 
 ///|
 /// MidpointExists
 fn step_352() -> Unit raise {
-  midpointexists_c.set(@readable.prove(
+  thm_store.set("MidpointExists", @readable.prove(
     "∀ A : Point, ∀ B : Point, !(A == B) → (∃ M : Point, IN(M, Open((A, B))) && op_eq_eq_eq(seg(A, M), seg(M, B)))",
     @readable.steps(
       [
@@ -14523,18 +14031,15 @@ fn step_352() -> Unit raise {
 }
 
 ///|
-let midpointexists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MidpointExists")
-
-///|
 /// `MidpointExists`
 pub fn midpointexists() -> @kernel.Thm {
-  midpointexists_c.get()
+  thm_store.get("MidpointExists")
 }
 
 ///|
 /// EuclidPropositionI_7short
 fn step_355() -> Unit raise {
-  euclidpropositioni_7short_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_7short", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ a : (Point) -> Bool, !(A == B) && Line(a) && IN(A, a) && IN(B, a) → !(C == D) && NOTIN(C, a) && NOTIN(D, a) && same_side((C, D), a) → op_eq_eq_eq(seg(A, C), seg(A, D)) → !op_eq_eq_eq(seg(B, C), seg(B, D))",
     @readable.steps(
       [
@@ -14658,18 +14163,15 @@ fn step_355() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_7short_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_7short")
-
-///|
 /// `EuclidPropositionI_7short`
 pub fn euclidpropositioni_7short() -> @kernel.Thm {
-  euclidpropositioni_7short_c.get()
+  thm_store.get("EuclidPropositionI_7short")
 }
 
 ///|
 /// EuclidPropositionI_7Help
 fn step_356() -> Unit raise {
-  euclidpropositioni_7help_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_7Help", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ a : (Point) -> Bool, !(A == B) → Line(a) && IN(A, a) && IN(B, a) → !(C == D) && NOTIN(C, a) && NOTIN(D, a) && same_side((C, D), a) → op_eq_eq_eq(seg(A, C), seg(A, D)) → IN(C, int_triangle(D, A, B)) || ConvexQuadrilateral(A, B, C, D) → !op_eq_eq_eq(seg(B, C), seg(B, D))",
     @readable.steps_then(
       [
@@ -15142,18 +14644,15 @@ fn step_356() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_7help_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_7Help")
-
-///|
 /// `EuclidPropositionI_7Help`
 pub fn euclidpropositioni_7help() -> @kernel.Thm {
-  euclidpropositioni_7help_c.get()
+  thm_store.get("EuclidPropositionI_7Help")
 }
 
 ///|
 /// EuclidPropositionI_7
 fn step_358() -> Unit raise {
-  euclidpropositioni_7_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_7", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ a : (Point) -> Bool, !(A == B) → Line(a) && IN(A, a) && IN(B, a) → !(C == D) && NOTIN(C, a) && NOTIN(D, a) && same_side((C, D), a) → op_eq_eq_eq(seg(A, C), seg(A, D)) → !op_eq_eq_eq(seg(B, C), seg(B, D))",
     @readable.steps_then(
       [
@@ -15384,18 +14883,15 @@ fn step_358() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_7_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_7")
-
-///|
 /// `EuclidPropositionI_7`
 pub fn euclidpropositioni_7() -> @kernel.Thm {
-  euclidpropositioni_7_c.get()
+  thm_store.get("EuclidPropositionI_7")
 }
 
 ///|
 /// EuclidPropositionI_11
 fn step_360() -> Unit raise {
-  euclidpropositioni_11_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_11", @readable.prove(
     "∀ A : Point, ∀ B : Point, !(A == B) → (∃ F : Point, Right(angle(A, B, F)))",
     @readable.steps(
       [
@@ -15543,18 +15039,15 @@ fn step_360() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_11_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_11")
-
-///|
 /// `EuclidPropositionI_11`
 pub fn euclidpropositioni_11() -> @kernel.Thm {
-  euclidpropositioni_11_c.get()
+  thm_store.get("EuclidPropositionI_11")
 }
 
 ///|
 /// DropPerpendicularToLine
 fn step_361() -> Unit raise {
-  dropperpendiculartoline_c.set(@readable.prove(
+  thm_store.set("DropPerpendicularToLine", @readable.prove(
     "∀ P : Point, ∀ l : (Point) -> Bool, Line(l) && NOTIN(P, l) → (∃ E : Point, ∃ Q : Point, IN(E, l) && IN(Q, l) && Right(angle(P, Q, E)))",
     @readable.steps(
       [
@@ -15849,18 +15342,15 @@ fn step_361() -> Unit raise {
 }
 
 ///|
-let dropperpendiculartoline_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DropPerpendicularToLine")
-
-///|
 /// `DropPerpendicularToLine`
 pub fn dropperpendiculartoline() -> @kernel.Thm {
-  dropperpendiculartoline_c.get()
+  thm_store.get("DropPerpendicularToLine")
 }
 
 ///|
 /// EuclidPropositionI_14
 fn step_362() -> Unit raise {
-  euclidpropositioni_14_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_14", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ l : (Point) -> Bool, Line(l) && IN(A, l) && IN(B, l) && !(A == B) → NOTIN(C, l) && NOTIN(D, l) && !same_side((C, D), l) → suppl(angle(C, B, A), angle(A, B, D)) → IN(B, Open((C, D)))",
     @readable.steps(
       [
@@ -15987,18 +15477,15 @@ fn step_362() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_14_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_14")
-
-///|
 /// `EuclidPropositionI_14`
 pub fn euclidpropositioni_14() -> @kernel.Thm {
-  euclidpropositioni_14_c.get()
+  thm_store.get("EuclidPropositionI_14")
 }
 
 ///|
 /// VerticalAnglesCong
 fn step_363() -> Unit raise {
-  verticalanglescong_c.set(@readable.prove(
+  thm_store.set("VerticalAnglesCong", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ O : Point, ∀ A' : Point, ∀ B' : Point, !Collinear(A, O, B) → IN(O, Open((A, A'))) && IN(O, Open((B, B'))) → op_eq_eq_eq(angle(B, O, A'), angle(B', O, A))",
     @readable.steps(
       [
@@ -16043,18 +15530,15 @@ fn step_363() -> Unit raise {
 }
 
 ///|
-let verticalanglescong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VerticalAnglesCong")
-
-///|
 /// `VerticalAnglesCong`
 pub fn verticalanglescong() -> @kernel.Thm {
-  verticalanglescong_c.get()
+  thm_store.get("VerticalAnglesCong")
 }
 
 ///|
 /// EuclidPropositionI_16
 fn step_364() -> Unit raise {
-  euclidpropositioni_16_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_16", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, !Collinear(A, B, C) && IN(C, Open((B, D))) → op_lt_us_ang(angle(B, A, C), angle(D, C, A))",
     @readable.steps(
       [
@@ -16424,18 +15908,15 @@ fn step_364() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_16_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_16")
-
-///|
 /// `EuclidPropositionI_16`
 pub fn euclidpropositioni_16() -> @kernel.Thm {
-  euclidpropositioni_16_c.get()
+  thm_store.get("EuclidPropositionI_16")
 }
 
 ///|
 /// ExteriorAngle
 fn step_367() -> Unit raise {
-  exteriorangle_c.set(@readable.prove(
+  thm_store.set("ExteriorAngle", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, !Collinear(A, B, C) && IN(C, Open((B, D))) → op_lt_us_ang(angle(A, B, C), angle(A, C, D))",
     @readable.steps(
       [
@@ -16542,18 +16023,15 @@ fn step_367() -> Unit raise {
 }
 
 ///|
-let exteriorangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ExteriorAngle")
-
-///|
 /// `ExteriorAngle`
 pub fn exteriorangle() -> @kernel.Thm {
-  exteriorangle_c.get()
+  thm_store.get("ExteriorAngle")
 }
 
 ///|
 /// EuclidPropositionI_17
 fn step_369() -> Unit raise {
-  euclidpropositioni_17_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_17", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, ∀ gamma : (Point) -> Bool, !Collinear(A, B, C) && alpha == angle(A, B, C) && beta == angle(B, C, A) → suppl(beta, gamma) → op_lt_us_ang(alpha, gamma)",
     @readable.steps(
       [
@@ -16659,18 +16137,15 @@ fn step_369() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_17_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_17")
-
-///|
 /// `EuclidPropositionI_17`
 pub fn euclidpropositioni_17() -> @kernel.Thm {
-  euclidpropositioni_17_c.get()
+  thm_store.get("EuclidPropositionI_17")
 }
 
 ///|
 /// EuclidPropositionI_18
 fn step_370() -> Unit raise {
-  euclidpropositioni_18_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_18", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, !Collinear(A, B, C) && op_lt_us_us(seg(A, C), seg(A, B)) → op_lt_us_ang(angle(A, B, C), angle(B, C, A))",
     @readable.steps(
       [
@@ -16838,18 +16313,15 @@ fn step_370() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_18_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_18")
-
-///|
 /// `EuclidPropositionI_18`
 pub fn euclidpropositioni_18() -> @kernel.Thm {
-  euclidpropositioni_18_c.get()
+  thm_store.get("EuclidPropositionI_18")
 }
 
 ///|
 /// EuclidPropositionI_19
 fn step_372() -> Unit raise {
-  euclidpropositioni_19_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_19", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, !Collinear(A, B, C) && op_lt_us_ang(angle(A, B, C), angle(B, C, A)) → op_lt_us_us(seg(A, C), seg(A, B))",
     @readable.steps_then(
       [
@@ -16971,18 +16443,15 @@ fn step_372() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_19_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_19")
-
-///|
 /// `EuclidPropositionI_19`
 pub fn euclidpropositioni_19() -> @kernel.Thm {
-  euclidpropositioni_19_c.get()
+  thm_store.get("EuclidPropositionI_19")
 }
 
 ///|
 /// EuclidPropositionI_20
 fn step_375() -> Unit raise {
-  euclidpropositioni_20_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_20", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, !Collinear(A, B, C) → IN(A, Open((B, D))) && op_eq_eq_eq(seg(A, D), seg(A, C)) → op_lt_us_us(seg(B, C), seg(B, D))",
     @readable.steps(
       [
@@ -17109,18 +16578,15 @@ fn step_375() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_20_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_20")
-
-///|
 /// `EuclidPropositionI_20`
 pub fn euclidpropositioni_20() -> @kernel.Thm {
-  euclidpropositioni_20_c.get()
+  thm_store.get("EuclidPropositionI_20")
 }
 
 ///|
 /// EuclidPropositionI_21
 fn step_377() -> Unit raise {
-  euclidpropositioni_21_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_21", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, !Collinear(A, B, C) && IN(D, int_triangle(A, B, C)) → op_lt_us_ang(angle(A, B, C), angle(C, D, A))",
     @readable.steps(
       [
@@ -17309,18 +16775,15 @@ fn step_377() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_21_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_21")
-
-///|
 /// `EuclidPropositionI_21`
 pub fn euclidpropositioni_21() -> @kernel.Thm {
-  euclidpropositioni_21_c.get()
+  thm_store.get("EuclidPropositionI_21")
 }
 
 ///|
 /// AngleTrichotomy3
 fn step_379() -> Unit raise {
-  angletrichotomy3_c.set(@readable.prove(
+  thm_store.set("AngleTrichotomy3", @readable.prove(
     "∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, ∀ gamma : (Point) -> Bool, op_lt_us_ang(alpha, beta) && Angle(gamma) && op_eq_eq_eq(gamma, alpha) → op_lt_us_ang(gamma, beta)",
     @readable.steps(
       [
@@ -17374,18 +16837,15 @@ fn step_379() -> Unit raise {
 }
 
 ///|
-let angletrichotomy3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AngleTrichotomy3")
-
-///|
 /// `AngleTrichotomy3`
 pub fn angletrichotomy3() -> @kernel.Thm {
-  angletrichotomy3_c.get()
+  thm_store.get("AngleTrichotomy3")
 }
 
 ///|
 /// InteriorCircleConvexHelp
 fn step_380() -> Unit raise {
-  interiorcircleconvexhelp_c.set(@readable.prove(
+  thm_store.set("InteriorCircleConvexHelp", @readable.prove(
     "∀ O : Point, ∀ A : Point, ∀ B : Point, ∀ C : Point, !Collinear(A, O, C) → IN(B, Open((A, C))) → op_lt_us_us(seg(O, A), seg(O, C)) || op_eq_eq_eq(seg(O, A), seg(O, C)) → op_lt_us_us(seg(O, B), seg(O, C))",
     @readable.steps(
       [
@@ -17545,18 +17005,15 @@ fn step_380() -> Unit raise {
 }
 
 ///|
-let interiorcircleconvexhelp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorCircleConvexHelp")
-
-///|
 /// `InteriorCircleConvexHelp`
 pub fn interiorcircleconvexhelp() -> @kernel.Thm {
-  interiorcircleconvexhelp_c.get()
+  thm_store.get("InteriorCircleConvexHelp")
 }
 
 ///|
 /// InteriorCircleConvex
 fn step_382() -> Unit raise {
-  interiorcircleconvex_c.set(@readable.prove(
+  thm_store.set("InteriorCircleConvex", @readable.prove(
     "∀ O : Point, ∀ R : Point, ∀ A : Point, ∀ B : Point, ∀ C : Point, !(O == R) → IN(B, Open((A, C))) → IN(A, int_circle(O, R)) && IN(C, int_circle(O, R)) → IN(B, int_circle(O, R))",
     @readable.steps_then(
       [
@@ -17825,18 +17282,15 @@ fn step_382() -> Unit raise {
 }
 
 ///|
-let interiorcircleconvex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("InteriorCircleConvex")
-
-///|
 /// `InteriorCircleConvex`
 pub fn interiorcircleconvex() -> @kernel.Thm {
-  interiorcircleconvex_c.get()
+  thm_store.get("InteriorCircleConvex")
 }
 
 ///|
 /// SegmentTrichotomy3
 fn step_386() -> Unit raise {
-  segmenttrichotomy3_c.set(@readable.prove(
+  thm_store.set("SegmentTrichotomy3", @readable.prove(
     "∀ s : (Point) -> Bool, ∀ t : (Point) -> Bool, ∀ u : (Point) -> Bool, op_lt_us_us(s, t) && Segment(u) && op_eq_eq_eq(u, s) → op_lt_us_us(u, t)",
     @readable.steps(
       [
@@ -17882,18 +17336,15 @@ fn step_386() -> Unit raise {
 }
 
 ///|
-let segmenttrichotomy3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentTrichotomy3")
-
-///|
 /// `SegmentTrichotomy3`
 pub fn segmenttrichotomy3() -> @kernel.Thm {
-  segmenttrichotomy3_c.get()
+  thm_store.get("SegmentTrichotomy3")
 }
 
 ///|
 /// EuclidPropositionI_24Help
 fn step_387() -> Unit raise {
-  euclidpropositioni_24help_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_24Help", @readable.prove(
     "∀ O : Point, ∀ A : Point, ∀ C : Point, ∀ O' : Point, ∀ D : Point, ∀ M : Point, !Collinear(A, O, C) && !Collinear(D, O', M) → op_eq_eq_eq(seg(O', D), seg(O, A)) && op_eq_eq_eq(seg(O', M), seg(O, C)) → op_lt_us_ang(angle(D, O', M), angle(A, O, C)) → op_lt_us_us(seg(O, A), seg(O, C)) || op_eq_eq_eq(seg(O, A), seg(O, C)) → op_lt_us_us(seg(D, M), seg(A, C))",
     @readable.steps(
       [
@@ -18334,18 +17785,15 @@ fn step_387() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_24help_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_24Help")
-
-///|
 /// `EuclidPropositionI_24Help`
 pub fn euclidpropositioni_24help() -> @kernel.Thm {
-  euclidpropositioni_24help_c.get()
+  thm_store.get("EuclidPropositionI_24Help")
 }
 
 ///|
 /// EuclidPropositionI_24
 fn step_389() -> Unit raise {
-  euclidpropositioni_24_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_24", @readable.prove(
     "∀ O : Point, ∀ A : Point, ∀ C : Point, ∀ O' : Point, ∀ D : Point, ∀ M : Point, !Collinear(A, O, C) && !Collinear(D, O', M) → op_eq_eq_eq(seg(O', D), seg(O, A)) && op_eq_eq_eq(seg(O', M), seg(O, C)) → op_lt_us_ang(angle(D, O', M), angle(A, O, C)) → op_lt_us_us(seg(D, M), seg(A, C))",
     @readable.steps(
       [
@@ -18426,18 +17874,15 @@ fn step_389() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_24_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_24")
-
-///|
 /// `EuclidPropositionI_24`
 pub fn euclidpropositioni_24() -> @kernel.Thm {
-  euclidpropositioni_24_c.get()
+  thm_store.get("EuclidPropositionI_24")
 }
 
 ///|
 /// EuclidPropositionI_25
 fn step_391() -> Unit raise {
-  euclidpropositioni_25_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_25", @readable.prove(
     "∀ O : Point, ∀ A : Point, ∀ C : Point, ∀ O' : Point, ∀ D : Point, ∀ M : Point, !Collinear(A, O, C) && !Collinear(D, O', M) → op_eq_eq_eq(seg(O', D), seg(O, A)) && op_eq_eq_eq(seg(O', M), seg(O, C)) → op_lt_us_us(seg(D, M), seg(A, C)) → op_lt_us_ang(angle(D, O', M), angle(A, O, C))",
     @readable.steps_then(
       [
@@ -18570,18 +18015,15 @@ fn step_391() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_25_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_25")
-
-///|
 /// `EuclidPropositionI_25`
 pub fn euclidpropositioni_25() -> @kernel.Thm {
-  euclidpropositioni_25_c.get()
+  thm_store.get("EuclidPropositionI_25")
 }
 
 ///|
 /// AAS
 fn step_393() -> Unit raise {
-  aas_c.set(@readable.prove(
+  thm_store.set("AAS", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, !Collinear(A, B, C) && !Collinear(A', B', C') → op_eq_eq_eq(angle(A, B, C), angle(A', B', C')) && op_eq_eq_eq(angle(B, C, A), angle(B', C', A')) → op_eq_eq_eq(seg(A, B), seg(A', B')) → cong((A, B, C), (A', B', C'))",
     @readable.steps_then(
       [
@@ -18895,18 +18337,15 @@ fn step_393() -> Unit raise {
 }
 
 ///|
-let aas_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AAS")
-
-///|
 /// `AAS`
 pub fn aas() -> @kernel.Thm {
-  aas_c.get()
+  thm_store.get("AAS")
 }
 
 ///|
 /// ParallelSymmetry
 fn step_394() -> Unit raise {
-  parallelsymmetry_c.set(@readable.prove(
+  thm_store.set("ParallelSymmetry", @readable.prove(
     "∀ l : (Point) -> Bool, ∀ k : (Point) -> Bool, parallel(l, k) → parallel(k, l)",
     @readable.by(
       @readable.fol,
@@ -18919,18 +18358,15 @@ fn step_394() -> Unit raise {
 }
 
 ///|
-let parallelsymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ParallelSymmetry")
-
-///|
 /// `ParallelSymmetry`
 pub fn parallelsymmetry() -> @kernel.Thm {
-  parallelsymmetry_c.get()
+  thm_store.get("ParallelSymmetry")
 }
 
 ///|
 /// AlternateInteriorAngles
 fn step_396() -> Unit raise {
-  alternateinteriorangles_c.set(@readable.prove(
+  thm_store.set("AlternateInteriorAngles", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ E : Point, ∀ l : (Point) -> Bool, ∀ m : (Point) -> Bool, ∀ t : (Point) -> Bool, Line(l) && IN(A, l) && IN(E, l) → Line(m) && IN(B, m) && IN(C, m) → Line(t) && IN(A, t) && IN(B, t) → !(A == E) && !(B == C) && !(A == B) && NOTIN(E, t) && NOTIN(C, t) → !same_side((C, E), t) → op_eq_eq_eq(angle(E, A, B), angle(C, B, A)) → parallel(l, m)",
     @readable.steps(
       [
@@ -19352,18 +18788,15 @@ fn step_396() -> Unit raise {
 }
 
 ///|
-let alternateinteriorangles_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AlternateInteriorAngles")
-
-///|
 /// `AlternateInteriorAngles`
 pub fn alternateinteriorangles() -> @kernel.Thm {
-  alternateinteriorangles_c.get()
+  thm_store.get("AlternateInteriorAngles")
 }
 
 ///|
 /// EuclidPropositionI_28
 fn step_397() -> Unit raise {
-  euclidpropositioni_28_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_28", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ E : Point, ∀ F : Point, ∀ G : Point, ∀ H : Point, ∀ l : (Point) -> Bool, ∀ m : (Point) -> Bool, ∀ t : (Point) -> Bool, Line(l) && IN(A, l) && IN(B, l) && IN(G, l) → Line(m) && IN(C, m) && IN(D, m) && IN(H, m) → Line(t) && IN(G, t) && IN(H, t) → NOTIN(G, m) && NOTIN(H, l) → IN(G, Open((A, B))) && IN(H, Open((C, D))) → IN(G, Open((E, H))) && IN(H, Open((F, G))) → !same_side((D, A), t) → op_eq_eq_eq(angle(E, G, B), angle(G, H, D)) || suppl(angle(B, G, H), angle(G, H, D)) → parallel(l, m)",
     @readable.steps(
       [
@@ -19531,18 +18964,15 @@ fn step_397() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_28_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_28")
-
-///|
 /// `EuclidPropositionI_28`
 pub fn euclidpropositioni_28() -> @kernel.Thm {
-  euclidpropositioni_28_c.get()
+  thm_store.get("EuclidPropositionI_28")
 }
 
 ///|
 /// OppositeSidesCongImpliesParallelogram
 fn step_399() -> Unit raise {
-  oppositesidescongimpliesparallelogram_c.set(@readable.prove(
+  thm_store.set("OppositeSidesCongImpliesParallelogram", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, Quadrilateral(A, B, C, D) → op_eq_eq_eq(seg(A, B), seg(C, D)) && op_eq_eq_eq(seg(B, C), seg(D, A)) → Parallelogram(A, B, C, D)",
     @readable.steps_then(
       [
@@ -19819,18 +19249,15 @@ fn step_399() -> Unit raise {
 }
 
 ///|
-let oppositesidescongimpliesparallelogram_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OppositeSidesCongImpliesParallelogram")
-
-///|
 /// `OppositeSidesCongImpliesParallelogram`
 pub fn oppositesidescongimpliesparallelogram() -> @kernel.Thm {
-  oppositesidescongimpliesparallelogram_c.get()
+  thm_store.get("OppositeSidesCongImpliesParallelogram")
 }
 
 ///|
 /// OppositeAnglesCongImpliesParallelogramHelp
 fn step_403() -> Unit raise {
-  oppositeanglescongimpliesparallelogramhelp_c.set(@readable.prove(
+  thm_store.set("OppositeAnglesCongImpliesParallelogramHelp", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, ∀ a : (Point) -> Bool, ∀ c : (Point) -> Bool, Quadrilateral(A, B, C, D) → op_eq_eq_eq(angle(A, B, C), angle(C, D, A)) && op_eq_eq_eq(angle(D, A, B), angle(B, C, D)) → Line(a) && IN(A, a) && IN(B, a) → Line(c) && IN(C, c) && IN(D, c) → parallel(a, c)",
     @readable.steps(
       [
@@ -20500,18 +19927,15 @@ fn step_403() -> Unit raise {
 }
 
 ///|
-let oppositeanglescongimpliesparallelogramhelp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OppositeAnglesCongImpliesParallelogramHelp")
-
-///|
 /// `OppositeAnglesCongImpliesParallelogramHelp`
 pub fn oppositeanglescongimpliesparallelogramhelp() -> @kernel.Thm {
-  oppositeanglescongimpliesparallelogramhelp_c.get()
+  thm_store.get("OppositeAnglesCongImpliesParallelogramHelp")
 }
 
 ///|
 /// OppositeAnglesCongImpliesParallelogram
 fn step_405() -> Unit raise {
-  oppositeanglescongimpliesparallelogram_c.set(@readable.prove(
+  thm_store.set("OppositeAnglesCongImpliesParallelogram", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ D : Point, Quadrilateral(A, B, C, D) → op_eq_eq_eq(angle(A, B, C), angle(C, D, A)) && op_eq_eq_eq(angle(D, A, B), angle(B, C, D)) → Parallelogram(A, B, C, D)",
     @readable.steps(
       [
@@ -20612,27 +20036,21 @@ fn step_405() -> Unit raise {
 }
 
 ///|
-let oppositeanglescongimpliesparallelogram_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OppositeAnglesCongImpliesParallelogram")
-
-///|
 /// `OppositeAnglesCongImpliesParallelogram`
 pub fn oppositeanglescongimpliesparallelogram() -> @kernel.Thm {
-  oppositeanglescongimpliesparallelogram_c.get()
+  thm_store.get("OppositeAnglesCongImpliesParallelogram")
 }
 
 ///|
 /// P
 fn step_407() -> Unit raise {
-  p_c.set(@readable.newaxiom("∀ P : Point, ∀ l : (Point) -> Bool, Line(l) && NOTIN(P, l) → existsunique((m : (Point) -> Bool) => Line(m) && IN(P, m) && parallel(m, l))"))
+  thm_store.set("P", @readable.newaxiom("∀ P : Point, ∀ l : (Point) -> Bool, Line(l) && NOTIN(P, l) → existsunique((m : (Point) -> Bool) => Line(m) && IN(P, m) && parallel(m, l))"))
 }
-
-///|
-let p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("P")
 
 ///|
 /// `P`
 pub fn p() -> @kernel.Thm {
-  p_c.get()
+  thm_store.get("P")
 }
 
 ///|
@@ -20644,67 +20062,55 @@ fn step_408() -> Unit raise {
 ///|
 /// AMa
 fn step_409() -> Unit raise {
-  ama_c.set(@readable.newaxiom("∀ alpha : (Point) -> Bool, Angle(alpha) → real_of_num(0) < mu(alpha) && mu(alpha) < real_of_num(180)"))
+  thm_store.set("AMa", @readable.newaxiom("∀ alpha : (Point) -> Bool, Angle(alpha) → real_of_num(0) < mu(alpha) && mu(alpha) < real_of_num(180)"))
 }
-
-///|
-let ama_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AMa")
 
 ///|
 /// `AMa`
 pub fn ama() -> @kernel.Thm {
-  ama_c.get()
+  thm_store.get("AMa")
 }
 
 ///|
 /// AMb
 fn step_410() -> Unit raise {
-  amb_c.set(@readable.newaxiom("∀ alpha : (Point) -> Bool, Right(alpha) → mu(alpha) == real_of_num(90)"))
+  thm_store.set("AMb", @readable.newaxiom("∀ alpha : (Point) -> Bool, Right(alpha) → mu(alpha) == real_of_num(90)"))
 }
-
-///|
-let amb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AMb")
 
 ///|
 /// `AMb`
 pub fn amb() -> @kernel.Thm {
-  amb_c.get()
+  thm_store.get("AMb")
 }
 
 ///|
 /// AMc
 fn step_411() -> Unit raise {
-  amc_c.set(@readable.newaxiom("∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, Angle(alpha) && Angle(beta) && op_eq_eq_eq(alpha, beta) → mu(alpha) == mu(beta)"))
+  thm_store.set("AMc", @readable.newaxiom("∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, Angle(alpha) && Angle(beta) && op_eq_eq_eq(alpha, beta) → mu(alpha) == mu(beta)"))
 }
-
-///|
-let amc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AMc")
 
 ///|
 /// `AMc`
 pub fn amc() -> @kernel.Thm {
-  amc_c.get()
+  thm_store.get("AMc")
 }
 
 ///|
 /// AMd
 fn step_412() -> Unit raise {
-  amd_c.set(@readable.newaxiom("∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ P : Point, IN(P, int_angle(A, O, B)) → mu(angle(A, O, B)) == mu(angle(A, O, P)) + mu(angle(P, O, B))"))
+  thm_store.set("AMd", @readable.newaxiom("∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ P : Point, IN(P, int_angle(A, O, B)) → mu(angle(A, O, B)) == mu(angle(A, O, P)) + mu(angle(P, O, B))"))
 }
-
-///|
-let amd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AMd")
 
 ///|
 /// `AMd`
 pub fn amd() -> @kernel.Thm {
-  amd_c.get()
+  thm_store.get("AMd")
 }
 
 ///|
 /// ConverseAlternateInteriorAngles
 fn step_413() -> Unit raise {
-  conversealternateinteriorangles_c.set(@readable.prove(
+  thm_store.set("ConverseAlternateInteriorAngles", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ E : Point, ∀ l : (Point) -> Bool, ∀ m : (Point) -> Bool, Line(l) && IN(A, l) && IN(E, l) → Line(m) && IN(B, m) && IN(C, m) → Line((t : (Point) -> Bool)) && IN(A, t) && IN(B, t) → !(A == E) && !(B == C) && !(A == B) && NOTIN(E, t) && NOTIN(C, t) → !same_side((C, E), t) → parallel(l, m) → op_eq_eq_eq(angle(E, A, B), angle(C, B, A))",
     @readable.steps(
       [
@@ -20844,18 +20250,15 @@ fn step_413() -> Unit raise {
 }
 
 ///|
-let conversealternateinteriorangles_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ConverseAlternateInteriorAngles")
-
-///|
 /// `ConverseAlternateInteriorAngles`
 pub fn conversealternateinteriorangles() -> @kernel.Thm {
-  conversealternateinteriorangles_c.get()
+  thm_store.get("ConverseAlternateInteriorAngles")
 }
 
 ///|
 /// HilbertTriangleSum
 fn step_415() -> Unit raise {
-  hilberttrianglesum_c.set(@readable.prove(
+  thm_store.set("HilbertTriangleSum", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, !Collinear(A, B, C) → (∃ E : Point, ∃ F : Point, IN(B, Open((E, F))) && IN(C, int_angle(A, B, F)) && op_eq_eq_eq(angle(E, B, A), angle(C, A, B)) && op_eq_eq_eq(angle(C, B, F), angle(B, C, A)))",
     @readable.steps(
       [
@@ -21214,18 +20617,15 @@ fn step_415() -> Unit raise {
 }
 
 ///|
-let hilberttrianglesum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HilbertTriangleSum")
-
-///|
 /// `HilbertTriangleSum`
 pub fn hilberttrianglesum() -> @kernel.Thm {
-  hilberttrianglesum_c.get()
+  thm_store.get("HilbertTriangleSum")
 }
 
 ///|
 /// EuclidPropositionI_13
 fn step_417() -> Unit raise {
-  euclidpropositioni_13_c.set(@readable.prove(
+  thm_store.set("EuclidPropositionI_13", @readable.prove(
     "∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ A' : Point, !Collinear(A, O, B) && IN(O, Open((A, A'))) → mu(angle(A, O, B)) + mu(angle(B, O, A')) == real_of_num(180)",
     @readable.steps_then(
       [@readable.intro_tac("forall A O B A', H1 H2")],
@@ -21566,18 +20966,15 @@ fn step_417() -> Unit raise {
 }
 
 ///|
-let euclidpropositioni_13_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EuclidPropositionI_13")
-
-///|
 /// `EuclidPropositionI_13`
 pub fn euclidpropositioni_13() -> @kernel.Thm {
-  euclidpropositioni_13_c.get()
+  thm_store.get("EuclidPropositionI_13")
 }
 
 ///|
 /// TriangleSum
 fn step_423() -> Unit raise {
-  trianglesum_c.set(@readable.prove(
+  thm_store.set("TriangleSum", @readable.prove(
     "∀ A : Point, ∀ B : Point, ∀ C : Point, !Collinear(A, B, C) → mu(angle(A, B, C)) + (mu(angle(B, C, A)) + mu(angle(C, A, B))) == real_of_num(180)",
     @readable.steps(
       [
@@ -21680,18 +21077,15 @@ fn step_423() -> Unit raise {
 }
 
 ///|
-let trianglesum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TriangleSum")
-
-///|
 /// `TriangleSum`
 pub fn trianglesum() -> @kernel.Thm {
-  trianglesum_c.get()
+  thm_store.get("TriangleSum")
 }
 
 ///|
 /// CircleConvex2_THM
 fn step_427() -> Unit raise {
-  circleconvex2_thm_c.set(@readable.prove(
+  thm_store.set("CircleConvex2_THM", @readable.prove(
     "∀ O : Point, ∀ A : Point, ∀ B : Point, ∀ C : Point, !Collinear(A, O, B) → IN(B, Open((A, C))) → op_lt_us_us(seg(O, A), seg(O, B)) || op_eq_eq_eq(seg(O, A), seg(O, B)) → op_lt_us_us(seg(O, B), seg(O, C))",
     @readable.steps(
       [
@@ -21869,12 +21263,9 @@ fn step_427() -> Unit raise {
 }
 
 ///|
-let circleconvex2_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CircleConvex2_THM")
-
-///|
 /// `CircleConvex2_THM`
 pub fn circleconvex2_thm() -> @kernel.Thm {
-  circleconvex2_thm_c.get()
+  thm_store.get("CircleConvex2_THM")
 }
 
 ///|

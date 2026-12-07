@@ -1,18 +1,18 @@
 // Translated from upstream IEEE/float_thms.hl; edit this file directly.
 
 ///|
-/// FLFORMAT_SPLIT
-fn step_1() -> Unit raise {
-  flformat_split_c.set(@class.taut(@term_syntax.parse_term("∀ fmt : Flformat, dest_flformat(fmt) == (FST(dest_flformat(fmt)), SND(dest_flformat(fmt)))")))
-}
+let thm_store : @theory.Store = @theory.store("IEEE/float_thms")
 
 ///|
-let flformat_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_SPLIT")
+/// FLFORMAT_SPLIT
+fn step_1() -> Unit raise {
+  thm_store.set("FLFORMAT_SPLIT", @class.taut(@term_syntax.parse_term("∀ fmt : Flformat, dest_flformat(fmt) == (FST(dest_flformat(fmt)), SND(dest_flformat(fmt)))")))
+}
 
 ///|
 /// `FLFORMAT_SPLIT`
 pub fn flformat_split() -> @kernel.Thm {
-  flformat_split_c.get()
+  thm_store.get("FLFORMAT_SPLIT")
 }
 
 ///|
@@ -20,16 +20,13 @@ pub fn flformat_split() -> @kernel.Thm {
 fn step_2() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([@float.is_valid_flformat()]))
   let t2 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1), @int.arith_tac)
-  flformat_valid_imp_radix_lt_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, is_valid_flformat((r, p)) → 1 < FST((r, p))"), t2))
+  thm_store.set("FLFORMAT_VALID_IMP_RADIX_LT_1", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, is_valid_flformat((r, p)) → 1 < FST((r, p))"), t2))
 }
-
-///|
-let flformat_valid_imp_radix_lt_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_VALID_IMP_RADIX_LT_1")
 
 ///|
 /// `FLFORMAT_VALID_IMP_RADIX_LT_1`
 pub fn flformat_valid_imp_radix_lt_1() -> @kernel.Thm {
-  flformat_valid_imp_radix_lt_1_c.get()
+  thm_store.get("FLFORMAT_VALID_IMP_RADIX_LT_1")
 }
 
 ///|
@@ -38,16 +35,13 @@ fn step_3() -> Unit raise {
   let t4 = @meson.meson_tac(@list.List([]))
   let t3 = @simp.rewrite_tac(@list.List([@float.is_valid_flformat()]))
   let t5 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3), t4)
-  flformat_valid_imp_radix_even_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, is_valid_flformat((r, p)) → EVEN(FST((r, p)))"), t5))
+  thm_store.set("FLFORMAT_VALID_IMP_RADIX_EVEN", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, is_valid_flformat((r, p)) → EVEN(FST((r, p)))"), t5))
 }
-
-///|
-let flformat_valid_imp_radix_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_VALID_IMP_RADIX_EVEN")
 
 ///|
 /// `FLFORMAT_VALID_IMP_RADIX_EVEN`
 pub fn flformat_valid_imp_radix_even() -> @kernel.Thm {
-  flformat_valid_imp_radix_even_c.get()
+  thm_store.get("FLFORMAT_VALID_IMP_RADIX_EVEN")
 }
 
 ///|
@@ -56,32 +50,26 @@ fn step_4() -> Unit raise {
   let t7 = @meson.meson_tac(@list.List([]))
   let t6 = @simp.rewrite_tac(@list.List([@float.is_valid_flformat()]))
   let t8 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6), t7)
-  flformat_valid_imp_prec_lt_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, is_valid_flformat((r, p)) → 1 < SND((r, p))"), t8))
+  thm_store.set("FLFORMAT_VALID_IMP_PREC_LT_1", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, is_valid_flformat((r, p)) → 1 < SND((r, p))"), t8))
 }
-
-///|
-let flformat_valid_imp_prec_lt_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_VALID_IMP_PREC_LT_1")
 
 ///|
 /// `FLFORMAT_VALID_IMP_PREC_LT_1`
 pub fn flformat_valid_imp_prec_lt_1() -> @kernel.Thm {
-  flformat_valid_imp_prec_lt_1_c.get()
+  thm_store.get("FLFORMAT_VALID_IMP_PREC_LT_1")
 }
 
 ///|
 /// FLFORMAT_VALID
 fn step_5() -> Unit raise {
   let t9 = @simp.rewrite_tac(@list.List([@float.flformat_typbij()]))
-  flformat_valid_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, is_valid_flformat(dest_flformat(fmt))"), t9))
+  thm_store.set("FLFORMAT_VALID", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, is_valid_flformat(dest_flformat(fmt))"), t9))
 }
-
-///|
-let flformat_valid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_VALID")
 
 ///|
 /// `FLFORMAT_VALID`
 pub fn flformat_valid() -> @kernel.Thm {
-  flformat_valid_c.get()
+  thm_store.get("FLFORMAT_VALID")
 }
 
 ///|
@@ -91,16 +79,13 @@ fn step_6() -> Unit raise {
   let t11 = @tactics.match_mp_tac(flformat_valid_imp_radix_lt_1())
   let t10 = @simp.once_rewrite_tac(@list.List([flformat_split()]))
   let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@float.flr()]))), t10), t11), t12)
-  flformat_radix_lt_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, 1 < flr(fmt)"), t13))
+  thm_store.set("FLFORMAT_RADIX_LT_1", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, 1 < flr(fmt)"), t13))
 }
-
-///|
-let flformat_radix_lt_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_RADIX_LT_1")
 
 ///|
 /// `FLFORMAT_RADIX_LT_1`
 pub fn flformat_radix_lt_1() -> @kernel.Thm {
-  flformat_radix_lt_1_c.get()
+  thm_store.get("FLFORMAT_RADIX_LT_1")
 }
 
 ///|
@@ -108,16 +93,13 @@ pub fn flformat_radix_lt_1() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t14 = @simp.rewrite_tac(@list.List([flformat_radix_lt_1()]))
   let t15 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (x : Num) → 0 < x")))), t14)
-  flformat_radix_lt_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, 0 < flr(fmt)"), t15))
+  thm_store.set("FLFORMAT_RADIX_LT_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, 0 < flr(fmt)"), t15))
 }
-
-///|
-let flformat_radix_lt_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_RADIX_LT_0")
 
 ///|
 /// `FLFORMAT_RADIX_LT_0`
 pub fn flformat_radix_lt_0() -> @kernel.Thm {
-  flformat_radix_lt_0_c.get()
+  thm_store.get("FLFORMAT_RADIX_LT_0")
 }
 
 ///|
@@ -126,16 +108,13 @@ fn step_8() -> Unit raise {
   let t17 = @simp.rewrite_tac(@list.List([flformat_radix_lt_0()]))
   let t16 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("0 < (x : Num) → !(x == 0)")))
   let t18 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@realax.real_of_num_eq()]))), t16), t17)
-  flformat_radix_ne_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, !(real_of_num(flr(fmt)) == real_of_num(0))"), t18))
+  thm_store.set("FLFORMAT_RADIX_NE_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, !(real_of_num(flr(fmt)) == real_of_num(0))"), t18))
 }
-
-///|
-let flformat_radix_ne_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_RADIX_NE_0")
 
 ///|
 /// `FLFORMAT_RADIX_NE_0`
 pub fn flformat_radix_ne_0() -> @kernel.Thm {
-  flformat_radix_ne_0_c.get()
+  thm_store.get("FLFORMAT_RADIX_NE_0")
 }
 
 ///|
@@ -145,16 +124,13 @@ fn step_9() -> Unit raise {
   let t20 = @tactics.match_mp_tac(flformat_valid_imp_radix_even())
   let t19 = @simp.once_rewrite_tac(@list.List([flformat_split()]))
   let t22 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@float.flr()]))), t19), t20), t21)
-  flformat_radix_even_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, EVEN(flr(fmt))"), t22))
+  thm_store.set("FLFORMAT_RADIX_EVEN", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, EVEN(flr(fmt))"), t22))
 }
-
-///|
-let flformat_radix_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_RADIX_EVEN")
 
 ///|
 /// `FLFORMAT_RADIX_EVEN`
 pub fn flformat_radix_even() -> @kernel.Thm {
-  flformat_radix_even_c.get()
+  thm_store.get("FLFORMAT_RADIX_EVEN")
 }
 
 ///|
@@ -172,16 +148,13 @@ fn step_10() -> Unit raise {
   let t24 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Num) == 0"))
   let t31 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_then((x23 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "evenx"]), x23))), t24), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t25), t30), @tactics.all_tac])
   let t34 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.subgoal_then(@term_syntax.parse_term("∀ x : Num, !(x == 0) && EVEN(x) → 2 <= x"), @tactics.match_mp_tac)), t31), t32), t33)
-  flformat_radix_le_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, 2 <= flr(fmt)"), t34))
+  thm_store.set("FLFORMAT_RADIX_LE_2", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, 2 <= flr(fmt)"), t34))
 }
-
-///|
-let flformat_radix_le_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_RADIX_LE_2")
 
 ///|
 /// `FLFORMAT_RADIX_LE_2`
 pub fn flformat_radix_le_2() -> @kernel.Thm {
-  flformat_radix_le_2_c.get()
+  thm_store.get("FLFORMAT_RADIX_LE_2")
 }
 
 ///|
@@ -191,16 +164,13 @@ fn step_11() -> Unit raise {
   let t36 = @tactics.match_mp_tac(flformat_valid_imp_prec_lt_1())
   let t35 = @simp.once_rewrite_tac(@list.List([flformat_split()]))
   let t38 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@float.flp()]))), t35), t36), t37)
-  flformat_prec_lt_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, 1 < flp(fmt)"), t38))
+  thm_store.set("FLFORMAT_PREC_LT_1", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, 1 < flp(fmt)"), t38))
 }
-
-///|
-let flformat_prec_lt_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_PREC_LT_1")
 
 ///|
 /// `FLFORMAT_PREC_LT_1`
 pub fn flformat_prec_lt_1() -> @kernel.Thm {
-  flformat_prec_lt_1_c.get()
+  thm_store.get("FLFORMAT_PREC_LT_1")
 }
 
 ///|
@@ -208,16 +178,13 @@ pub fn flformat_prec_lt_1() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t39 = @simp.rewrite_tac(@list.List([flformat_prec_lt_1()]))
   let t40 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (x : Num) → 0 < x")))), t39)
-  flformat_prec_lt_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, 0 < flp(fmt)"), t40))
+  thm_store.set("FLFORMAT_PREC_LT_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, 0 < flp(fmt)"), t40))
 }
-
-///|
-let flformat_prec_lt_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_PREC_LT_0")
 
 ///|
 /// `FLFORMAT_PREC_LT_0`
 pub fn flformat_prec_lt_0() -> @kernel.Thm {
-  flformat_prec_lt_0_c.get()
+  thm_store.get("FLFORMAT_PREC_LT_0")
 }
 
 ///|
@@ -227,16 +194,13 @@ fn step_13() -> Unit raise {
   let t42 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(1 <= (n : Num)) == (0 < n)"))]))
   let t41 = @simp.rewrite_tac(@list.List([@int.int_of_num_le()]))
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(int_of_num(0) <= (x : Int) - int_of_num(1)) == (int_of_num(1) <= x)"))])), t41), t42), t43)
-  flformat_prec_minus_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, int_of_num(0) <= int_of_num(flp(fmt)) - int_of_num(1)"), t44))
+  thm_store.set("FLFORMAT_PREC_MINUS_1", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, int_of_num(0) <= int_of_num(flp(fmt)) - int_of_num(1)"), t44))
 }
-
-///|
-let flformat_prec_minus_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_PREC_MINUS_1")
 
 ///|
 /// `FLFORMAT_PREC_MINUS_1`
 pub fn flformat_prec_minus_1() -> @kernel.Thm {
-  flformat_prec_minus_1_c.get()
+  thm_store.get("FLFORMAT_PREC_MINUS_1")
 }
 
 ///|
@@ -245,16 +209,13 @@ fn step_14() -> Unit raise {
   let t46 = @simp.rewrite_tac(@list.List([flformat_prec_lt_0()]))
   let t45 = @tactics.match_mp_tac(@common.ipow_eq_exp_p())
   let t47 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t45), t46)
-  flformat_prec_ipow_eq_exp_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ipow(real_of_num(flr(fmt)), int_of_num(flp(fmt)) - int_of_num(1)) == real_of_num(EXP(flr(fmt), flp(fmt) - 1))"), t47))
+  thm_store.set("FLFORMAT_PREC_IPOW_EQ_EXP", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ipow(real_of_num(flr(fmt)), int_of_num(flp(fmt)) - int_of_num(1)) == real_of_num(EXP(flr(fmt), flp(fmt) - 1))"), t47))
 }
-
-///|
-let flformat_prec_ipow_eq_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_PREC_IPOW_EQ_EXP")
 
 ///|
 /// `FLFORMAT_PREC_IPOW_EQ_EXP`
 pub fn flformat_prec_ipow_eq_exp() -> @kernel.Thm {
-  flformat_prec_ipow_eq_exp_c.get()
+  thm_store.get("FLFORMAT_PREC_IPOW_EQ_EXP")
 }
 
 ///|
@@ -269,16 +230,13 @@ fn step_15() -> Unit raise {
   let t49 = @simp.rewrite_tac(@list.List([@common.ipow()]))
   let t48 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_int.real_of_num_pow())]))
   let t55 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t48), t49), t52), t53), t54)
-  flformat_prec_exp_eq_ipow_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ n : Num, real_of_num(EXP(flr(fmt), n)) == ipow(real_of_num(flr(fmt)), int_of_num(n))"), t55))
+  thm_store.set("FLFORMAT_PREC_EXP_EQ_IPOW", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ n : Num, real_of_num(EXP(flr(fmt), n)) == ipow(real_of_num(flr(fmt)), int_of_num(n))"), t55))
 }
-
-///|
-let flformat_prec_exp_eq_ipow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_PREC_EXP_EQ_IPOW")
 
 ///|
 /// `FLFORMAT_PREC_EXP_EQ_IPOW`
 pub fn flformat_prec_exp_eq_ipow() -> @kernel.Thm {
-  flformat_prec_exp_eq_ipow_c.get()
+  thm_store.get("FLFORMAT_PREC_EXP_EQ_IPOW")
 }
 
 ///|
@@ -289,16 +247,13 @@ fn step_16() -> Unit raise {
   let t57 = @tactics.match_mp_tac(@common.ipow_lt_0())
   let t56 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("real_of_num(0) < (x : Real) → real_of_num(0) <= x")))
   let t60 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t56), t57), t58), t59)
-  flformat_radix_ipow_le_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, real_of_num(0) <= ipow(real_of_num(flr(fmt)), e)"), t60))
+  thm_store.set("FLFORMAT_RADIX_IPOW_LE_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, real_of_num(0) <= ipow(real_of_num(flr(fmt)), e)"), t60))
 }
-
-///|
-let flformat_radix_ipow_le_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_RADIX_IPOW_LE_0")
 
 ///|
 /// `FLFORMAT_RADIX_IPOW_LE_0`
 pub fn flformat_radix_ipow_le_0() -> @kernel.Thm {
-  flformat_radix_ipow_le_0_c.get()
+  thm_store.get("FLFORMAT_RADIX_IPOW_LE_0")
 }
 
 ///|
@@ -308,16 +263,13 @@ fn step_17() -> Unit raise {
   let t62 = @simp.rewrite_tac(@list.List([@real.real_of_num_lt()]))
   let t61 = @tactics.match_mp_tac(@common.ipow_lt_0())
   let t64 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t61), t62), t63)
-  flformat_radix_ipow_lt_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, real_of_num(0) < ipow(real_of_num(flr(fmt)), e)"), t64))
+  thm_store.set("FLFORMAT_RADIX_IPOW_LT_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, real_of_num(0) < ipow(real_of_num(flr(fmt)), e)"), t64))
 }
-
-///|
-let flformat_radix_ipow_lt_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_RADIX_IPOW_LT_0")
 
 ///|
 /// `FLFORMAT_RADIX_IPOW_LT_0`
 pub fn flformat_radix_ipow_lt_0() -> @kernel.Thm {
-  flformat_radix_ipow_lt_0_c.get()
+  thm_store.get("FLFORMAT_RADIX_IPOW_LT_0")
 }
 
 ///|
@@ -328,16 +280,13 @@ fn step_18() -> Unit raise {
   let t66 = @tactics.match_mp_tac(@common.ipow_lt_0())
   let t65 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("real_of_num(0) < (x : Real) → !(x == real_of_num(0))")))
   let t69 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t65), t66), t67), t68)
-  flformat_radix_ipow_neq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, !(ipow(real_of_num(flr(fmt)), e) == real_of_num(0))"), t69))
+  thm_store.set("FLFORMAT_RADIX_IPOW_NEQ_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, !(ipow(real_of_num(flr(fmt)), e) == real_of_num(0))"), t69))
 }
-
-///|
-let flformat_radix_ipow_neq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_RADIX_IPOW_NEQ_0")
 
 ///|
 /// `FLFORMAT_RADIX_IPOW_NEQ_0`
 pub fn flformat_radix_ipow_neq_0() -> @kernel.Thm {
-  flformat_radix_ipow_neq_0_c.get()
+  thm_store.get("FLFORMAT_RADIX_IPOW_NEQ_0")
 }
 
 ///|
@@ -346,16 +295,13 @@ fn step_19() -> Unit raise {
   let t71 = @simp.rewrite_tac(@list.List([flformat_radix_ne_0()]))
   let t70 = @tactics.match_mp_tac(@common.ipow_add_exp())
   let t72 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t70), t71)
-  flformat_radix_ipow_add_exp_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ u : Int, ∀ v : Int, ipow(real_of_num(flr(fmt)), u) * ipow(real_of_num(flr(fmt)), v) == ipow(real_of_num(flr(fmt)), u + v)"), t72))
+  thm_store.set("FLFORMAT_RADIX_IPOW_ADD_EXP", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ u : Int, ∀ v : Int, ipow(real_of_num(flr(fmt)), u) * ipow(real_of_num(flr(fmt)), v) == ipow(real_of_num(flr(fmt)), u + v)"), t72))
 }
-
-///|
-let flformat_radix_ipow_add_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_RADIX_IPOW_ADD_EXP")
 
 ///|
 /// `FLFORMAT_RADIX_IPOW_ADD_EXP`
 pub fn flformat_radix_ipow_add_exp() -> @kernel.Thm {
-  flformat_radix_ipow_add_exp_c.get()
+  thm_store.get("FLFORMAT_RADIX_IPOW_ADD_EXP")
 }
 
 ///|
@@ -379,16 +325,13 @@ fn step_20() -> Unit raise {
   let t74 = @simp.rewrite_tac(@list.List([@float.to_fformat()]))
   let t73 = @tactics.exists_tac(@term_syntax.parse_term("mk_fformat((flr((fmt : Flformat)), flp(fmt), (e : Int)))"))
   let t88 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t73), t74), t75), t80), t84), t87)
-  flformat_to_fformat_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, ∃ fmt' : Fformat, to_fformat(fmt, e) == fmt' && fr(fmt') == flr(fmt) && fp(fmt') == flp(fmt) && fe(fmt') == e"), t88))
+  thm_store.set("FLFORMAT_TO_FFORMAT", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, ∃ fmt' : Fformat, to_fformat(fmt, e) == fmt' && fr(fmt') == flr(fmt) && fp(fmt') == flp(fmt) && fe(fmt') == e"), t88))
 }
-
-///|
-let flformat_to_fformat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_TO_FFORMAT")
 
 ///|
 /// `FLFORMAT_TO_FFORMAT`
 pub fn flformat_to_fformat() -> @kernel.Thm {
-  flformat_to_fformat_c.get()
+  thm_store.get("FLFORMAT_TO_FFORMAT")
 }
 
 ///|
@@ -406,16 +349,13 @@ fn step_21() -> Unit raise {
   })
   let t89 = @simp.rewrite_tac(@list.List([@float.to_fformat()]))
   let t99 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t89), t92), t96), t97), t98)
-  flformat_to_fformat_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, fr(to_fformat(fmt, e)) == flr(fmt) && fp(to_fformat(fmt, e)) == flp(fmt) && fe(to_fformat(fmt, e)) == e"), t99))
+  thm_store.set("FLFORMAT_TO_FFORMAT_2", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, fr(to_fformat(fmt, e)) == flr(fmt) && fp(to_fformat(fmt, e)) == flp(fmt) && fe(to_fformat(fmt, e)) == e"), t99))
 }
-
-///|
-let flformat_to_fformat_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLFORMAT_TO_FFORMAT_2")
 
 ///|
 /// `FLFORMAT_TO_FFORMAT_2`
 pub fn flformat_to_fformat_2() -> @kernel.Thm {
-  flformat_to_fformat_2_c.get()
+  thm_store.get("FLFORMAT_TO_FFORMAT_2")
 }
 
 ///|
@@ -423,16 +363,13 @@ pub fn flformat_to_fformat_2() -> @kernel.Thm {
 fn step_22() -> Unit raise {
   let t100 = @bool.spec(@term_syntax.parse_term("(fmt : Flformat)"), flformat_radix_le_2())
   let t101 = @tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@drule.match_mp(@common.ipow_le_real())(t100)])))
-  float_ipow_le_real_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ z : Real, ∃ e : Int, z <= ipow(real_of_num(flr(fmt)), e)"), t101))
+  thm_store.set("FLOAT_IPOW_LE_REAL", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ z : Real, ∃ e : Int, z <= ipow(real_of_num(flr(fmt)), e)"), t101))
 }
-
-///|
-let float_ipow_le_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_IPOW_LE_REAL")
 
 ///|
 /// `FLOAT_IPOW_LE_REAL`
 pub fn float_ipow_le_real() -> @kernel.Thm {
-  float_ipow_le_real_c.get()
+  thm_store.get("FLOAT_IPOW_LE_REAL")
 }
 
 ///|
@@ -444,16 +381,13 @@ fn step_23() -> Unit raise {
     @simp.rewrite_tac(@list.List([@drule.match_mp(@common.ipow_le_real_2())(t104)]))
   })
   let t106 = @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t105)
-  float_ipow_le_real_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ z : Real, real_of_num(0) < z → (∃ e : Int, ipow(real_of_num(flr(fmt)), e) <= z)"), t106))
+  thm_store.set("FLOAT_IPOW_LE_REAL_2", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ z : Real, real_of_num(0) < z → (∃ e : Int, ipow(real_of_num(flr(fmt)), e) <= z)"), t106))
 }
-
-///|
-let float_ipow_le_real_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_IPOW_LE_REAL_2")
 
 ///|
 /// `FLOAT_IPOW_LE_REAL_2`
 pub fn float_ipow_le_real_2() -> @kernel.Thm {
-  float_ipow_le_real_2_c.get()
+  thm_store.get("FLOAT_IPOW_LE_REAL_2")
 }
 
 ///|
@@ -481,16 +415,13 @@ fn step_24() -> Unit raise {
   let t119 = @simp.rewrite_tac(@list.List([@float.is_frac_and_exp()]))
   let t118 = @simp.rewrite_tac(@list.List([@float.is_float()]))
   let t121 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t118), t119), t120)
-  float_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) == is_float(fmt, -x)"), t121))
+  thm_store.set("FLOAT_NEG", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) == is_float(fmt, -x)"), t121))
 }
-
-///|
-let float_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_NEG")
 
 ///|
 /// `FLOAT_NEG`
 pub fn float_neg() -> @kernel.Thm {
-  float_neg_c.get()
+  thm_store.get("FLOAT_NEG")
 }
 
 ///|
@@ -507,31 +438,25 @@ fn step_25() -> Unit raise {
   let t123 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@real.real_abs_zero())]))
   let t122 = @tactics.disch_then(dump_float_defn)
   let t132 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t122), t123), t124), t125), t126), t127), t128), @tactics.conj_tac), t131)
-  float_not_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) → !(x == real_of_num(0))"), t132))
+  thm_store.set("FLOAT_NOT_ZERO", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) → !(x == real_of_num(0))"), t132))
 }
-
-///|
-let float_not_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_NOT_ZERO")
 
 ///|
 /// `FLOAT_NOT_ZERO`
 pub fn float_not_zero() -> @kernel.Thm {
-  float_not_zero_c.get()
+  thm_store.get("FLOAT_NOT_ZERO")
 }
 
 ///|
 /// is_greatest_e
 fn step_26() -> Unit raise {
-  is_greatest_e_c.set(@define.define_(@term_syntax.parse_term("(is_greatest_e : (Flformat, Real, Int) -> Bool)((fmt : Flformat), (x : Real), (e : Int)) == (ipow(real_of_num(flr(fmt)), e) <= abs(x) && (∀ e' : Int, ipow(real_of_num(flr(fmt)), e') <= abs(x) → e' <= e))")))
+  thm_store.set("is_greatest_e", @define.define_(@term_syntax.parse_term("(is_greatest_e : (Flformat, Real, Int) -> Bool)((fmt : Flformat), (x : Real), (e : Int)) == (ipow(real_of_num(flr(fmt)), e) <= abs(x) && (∀ e' : Int, ipow(real_of_num(flr(fmt)), e') <= abs(x) → e' <= e))")))
 }
-
-///|
-let is_greatest_e_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_greatest_e")
 
 ///|
 /// `is_greatest_e`
 pub fn is_greatest_e() -> @kernel.Thm {
-  is_greatest_e_c.get()
+  thm_store.get("is_greatest_e")
 }
 
 ///|
@@ -595,16 +520,13 @@ fn step_27() -> Unit raise {
     }
   })
   let t182 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t137), t142), t148), t154), t161), t169), t170), t171), t172), t175), @tactics.conj_tac), t181)
-  float_greatest_e_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ e : Int, greatest_e(fmt, x) == e && is_greatest_e(fmt, x, e))"), t182))
+  thm_store.set("FLOAT_GREATEST_E_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ e : Int, greatest_e(fmt, x) == e && is_greatest_e(fmt, x, e))"), t182))
 }
-
-///|
-let float_greatest_e_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_E_EXISTS")
 
 ///|
 /// `FLOAT_GREATEST_E_EXISTS`
 pub fn float_greatest_e_exists() -> @kernel.Thm {
-  float_greatest_e_exists_c.get()
+  thm_store.get("FLOAT_GREATEST_E_EXISTS")
 }
 
 ///|
@@ -671,16 +593,13 @@ fn step_28() -> Unit raise {
   })
   let t200 = @tactics.disch_then((x199 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["e1ge", "e2ge"]), x199))
   let t223 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t200), t203), t206), t210), t214), t218), t222), @int.asm_arith_tac)
-  float_greatest_e_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ e1 : Int, ∀ e2 : Int, is_greatest_e(fmt, x, e1) && is_greatest_e(fmt, x, e2) → e1 == e2"), t223))
+  thm_store.set("FLOAT_GREATEST_E_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ e1 : Int, ∀ e2 : Int, is_greatest_e(fmt, x, e1) && is_greatest_e(fmt, x, e2) → e1 == e2"), t223))
 }
-
-///|
-let float_greatest_e_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_E_UNIQUE")
 
 ///|
 /// `FLOAT_GREATEST_E_UNIQUE`
 pub fn float_greatest_e_unique() -> @kernel.Thm {
-  float_greatest_e_unique_c.get()
+  thm_store.get("FLOAT_GREATEST_E_UNIQUE")
 }
 
 ///|
@@ -715,31 +634,25 @@ fn step_29() -> Unit raise {
     }
   })
   let t248 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t228), t229), t230), t231), t236), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t239), t240), t241), t244), t245), t246), t247)
-  float_greatest_e_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → greatest_e(fmt, -x) == greatest_e(fmt, x)"), t248))
+  thm_store.set("FLOAT_GREATEST_E_NEG", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → greatest_e(fmt, -x) == greatest_e(fmt, x)"), t248))
 }
-
-///|
-let float_greatest_e_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_E_NEG")
 
 ///|
 /// `FLOAT_GREATEST_E_NEG`
 pub fn float_greatest_e_neg() -> @kernel.Thm {
-  float_greatest_e_neg_c.get()
+  thm_store.get("FLOAT_GREATEST_E_NEG")
 }
 
 ///|
 /// is_greatest_m
 fn step_30() -> Unit raise {
-  is_greatest_m_c.set(@define.define_(@term_syntax.parse_term("(is_greatest_m : (Flformat, Real, Num) -> Bool)((fmt : Flformat), (x : Real), (m : Num)) == (real_of_num(m) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) <= abs(x) && (∀ m' : Num, real_of_num(m') * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) <= abs(x) → m' <= m))")))
+  thm_store.set("is_greatest_m", @define.define_(@term_syntax.parse_term("(is_greatest_m : (Flformat, Real, Num) -> Bool)((fmt : Flformat), (x : Real), (m : Num)) == (real_of_num(m) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) <= abs(x) && (∀ m' : Num, real_of_num(m') * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) <= abs(x) → m' <= m))")))
 }
-
-///|
-let is_greatest_m_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_greatest_m")
 
 ///|
 /// `is_greatest_m`
 pub fn is_greatest_m() -> @kernel.Thm {
-  is_greatest_m_c.get()
+  thm_store.get("is_greatest_m")
 }
 
 ///|
@@ -875,16 +788,13 @@ fn step_31() -> Unit raise {
     }
   })
   let t359 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t253), t258), t271), t276), t279), t284), t318), t323), t328), t336), t337), t338), t339), t342), @tactics.conj_tac), t358)
-  float_greatest_m_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ m : Num, greatest_m(fmt, x) == m && is_greatest_m(fmt, x, m) && 1 <= m && m < flr(fmt))"), t359))
+  thm_store.set("FLOAT_GREATEST_M_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ m : Num, greatest_m(fmt, x) == m && is_greatest_m(fmt, x, m) && 1 <= m && m < flr(fmt))"), t359))
 }
-
-///|
-let float_greatest_m_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_M_EXISTS")
 
 ///|
 /// `FLOAT_GREATEST_M_EXISTS`
 pub fn float_greatest_m_exists() -> @kernel.Thm {
-  float_greatest_m_exists_c.get()
+  thm_store.get("FLOAT_GREATEST_M_EXISTS")
 }
 
 ///|
@@ -953,16 +863,13 @@ fn step_32() -> Unit raise {
   })
   let t379 = @tactics.disch_then((x378 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["m1ge", "m2ge"]), x378))
   let t402 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t379), t382), t385), t389), t393), t397), t401), @int.asm_arith_tac)
-  float_greatest_m_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ m1 : Num, ∀ m2 : Num, is_greatest_m(fmt, x, m1) && is_greatest_m(fmt, x, m2) → m1 == m2"), t402))
+  thm_store.set("FLOAT_GREATEST_M_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ m1 : Num, ∀ m2 : Num, is_greatest_m(fmt, x, m1) && is_greatest_m(fmt, x, m2) → m1 == m2"), t402))
 }
-
-///|
-let float_greatest_m_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_M_UNIQUE")
 
 ///|
 /// `FLOAT_GREATEST_M_UNIQUE`
 pub fn float_greatest_m_unique() -> @kernel.Thm {
-  float_greatest_m_unique_c.get()
+  thm_store.get("FLOAT_GREATEST_M_UNIQUE")
 }
 
 ///|
@@ -1001,16 +908,13 @@ fn step_33() -> Unit raise {
     }
   })
   let t430 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t407), t408), t409), t410), t415), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t418), t419), t420), t423), t426), t427), t428), t429)
-  float_greatest_m_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → greatest_m(fmt, -x) == greatest_m(fmt, x)"), t430))
+  thm_store.set("FLOAT_GREATEST_M_NEG", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → greatest_m(fmt, -x) == greatest_m(fmt, x)"), t430))
 }
-
-///|
-let float_greatest_m_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_M_NEG")
 
 ///|
 /// `FLOAT_GREATEST_M_NEG`
 pub fn float_greatest_m_neg() -> @kernel.Thm {
-  float_greatest_m_neg_c.get()
+  thm_store.get("FLOAT_GREATEST_M_NEG")
 }
 
 ///|
@@ -1108,16 +1012,13 @@ fn step_34() -> Unit raise {
     }
   })
   let t503 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t464), t467), t468), t469), t470), t471), t472), t502)
-  float_greatest_r_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ y : Real, greatest_r(fmt, x) == y && abs(y) < finf(to_fformat(fmt, greatest_e(fmt, x))))"), t503))
+  thm_store.set("FLOAT_GREATEST_R_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ y : Real, greatest_r(fmt, x) == y && abs(y) < finf(to_fformat(fmt, greatest_e(fmt, x))))"), t503))
 }
-
-///|
-let float_greatest_r_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_R_EXISTS")
 
 ///|
 /// `FLOAT_GREATEST_R_EXISTS`
 pub fn float_greatest_r_exists() -> @kernel.Thm {
-  float_greatest_r_exists_c.get()
+  thm_store.get("FLOAT_GREATEST_R_EXISTS")
 }
 
 ///|
@@ -1136,16 +1037,13 @@ fn step_35() -> Unit raise {
     }
   })
   let t514 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t508), t509), t513), @class.cond_cases_tac), @list.List([@int.asm_arith_tac, @int.asm_arith_tac]))
-  float_greatest_r_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → greatest_r(fmt, -x) == -greatest_r(fmt, x)"), t514))
+  thm_store.set("FLOAT_GREATEST_R_NEG", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → greatest_r(fmt, -x) == -greatest_r(fmt, x)"), t514))
 }
-
-///|
-let float_greatest_r_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_R_NEG")
 
 ///|
 /// `FLOAT_GREATEST_R_NEG`
 pub fn float_greatest_r_neg() -> @kernel.Thm {
-  float_greatest_r_neg_c.get()
+  thm_store.get("FLOAT_GREATEST_R_NEG")
 }
 
 ///|
@@ -1201,16 +1099,13 @@ fn step_36() -> Unit raise {
   let t529 = @simp.rewrite_tac(@list.List([@float.greatest_r()]))
   let t528 = @tactics.disch_then((x527 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "xgeq0"]), x527))
   let t546 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t528), t529), t530), t531), t541), t544), t545)
-  float_greatest_r_le_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) && real_of_num(0) <= x → real_of_num(0) <= greatest_r(fmt, x)"), t546))
+  thm_store.set("FLOAT_GREATEST_R_LE_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) && real_of_num(0) <= x → real_of_num(0) <= greatest_r(fmt, x)"), t546))
 }
-
-///|
-let float_greatest_r_le_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_R_LE_0")
 
 ///|
 /// `FLOAT_GREATEST_R_LE_0`
 pub fn float_greatest_r_le_0() -> @kernel.Thm {
-  float_greatest_r_le_0_c.get()
+  thm_store.get("FLOAT_GREATEST_R_LE_0")
 }
 
 ///|
@@ -1242,16 +1137,13 @@ fn step_37() -> Unit raise {
   let t549 = @simp.rewrite_tac(@list.List([@float.greatest_r()]))
   let t548 = @tactics.disch_then((x547 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "xgeq0"]), x547))
   let t566 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t548), t549), t550), t551), t561), t564), t565)
-  float_greatest_r_le_0_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) && !(real_of_num(0) <= x) → greatest_r(fmt, x) <= real_of_num(0)"), t566))
+  thm_store.set("FLOAT_GREATEST_R_LE_0_2", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) && !(real_of_num(0) <= x) → greatest_r(fmt, x) <= real_of_num(0)"), t566))
 }
-
-///|
-let float_greatest_r_le_0_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_R_LE_0_2")
 
 ///|
 /// `FLOAT_GREATEST_R_LE_0_2`
 pub fn float_greatest_r_le_0_2() -> @kernel.Thm {
-  float_greatest_r_le_0_2_c.get()
+  thm_store.get("FLOAT_GREATEST_R_LE_0_2")
 }
 
 ///|
@@ -1295,16 +1187,13 @@ fn step_38() -> Unit raise {
     }
   })
   let t594 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t588), t591), t592), t593), @int.arith_tac)
-  float_normalize_real_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (if real_of_num(0) <= x { x == real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + greatest_r(fmt, x) } else { x == -(real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))) + greatest_r(fmt, x) })"), t594))
+  thm_store.set("FLOAT_NORMALIZE_REAL", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (if real_of_num(0) <= x { x == real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + greatest_r(fmt, x) } else { x == -(real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))) + greatest_r(fmt, x) })"), t594))
 }
-
-///|
-let float_normalize_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_NORMALIZE_REAL")
 
 ///|
 /// `FLOAT_NORMALIZE_REAL`
 pub fn float_normalize_real() -> @kernel.Thm {
-  float_normalize_real_c.get()
+  thm_store.get("FLOAT_NORMALIZE_REAL")
 }
 
 ///|
@@ -1481,16 +1370,13 @@ fn step_39() -> Unit raise {
   })
   let t595 = @tactics.disch_then(dump_float_defn)
   let t725 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t595), t600), t623), t628), t629), t630), t631), t632), @tactics.conj_tac), t724)
-  float_norm_frac_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) → (∃ f : Num, ∃ e : Int, EXP(flr(fmt), flp(fmt) - 1) <= f && is_frac_and_exp(fmt, x, f, e))"), t725))
+  thm_store.set("FLOAT_NORM_FRAC", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) → (∃ f : Num, ∃ e : Int, EXP(flr(fmt), flp(fmt) - 1) <= f && is_frac_and_exp(fmt, x, f, e))"), t725))
 }
-
-///|
-let float_norm_frac_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_NORM_FRAC")
 
 ///|
 /// `FLOAT_NORM_FRAC`
 pub fn float_norm_frac() -> @kernel.Thm {
-  float_norm_frac_c.get()
+  thm_store.get("FLOAT_NORM_FRAC")
 }
 
 ///|
@@ -1540,16 +1426,13 @@ fn step_40() -> Unit raise {
     @tactics.choose_then(@tactics.choose_then((x728 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["flow", "isfracexp"]), x728)))(t729)
   })
   let t764 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t730), t733), t736), t741), t742), t743), t744), t745), @tactics.conj_tac), t763)
-  float_norm_m_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) → (∃ m : Num, ∃ e : Int, ∃ f' : Num, f' < EXP(flr(fmt), flp(fmt) - 1) && 1 <= m && m < flr(fmt) && abs(x) == real_of_num(m * EXP(flr(fmt), flp(fmt) - 1) + f') * ipow(real_of_num(flr(fmt)), e - int_of_num(flp(fmt)) + int_of_num(1)))"), t764))
+  thm_store.set("FLOAT_NORM_M", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) → (∃ m : Num, ∃ e : Int, ∃ f' : Num, f' < EXP(flr(fmt), flp(fmt) - 1) && 1 <= m && m < flr(fmt) && abs(x) == real_of_num(m * EXP(flr(fmt), flp(fmt) - 1) + f') * ipow(real_of_num(flr(fmt)), e - int_of_num(flp(fmt)) + int_of_num(1)))"), t764))
 }
-
-///|
-let float_norm_m_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_NORM_M")
 
 ///|
 /// `FLOAT_NORM_M`
 pub fn float_norm_m() -> @kernel.Thm {
-  float_norm_m_c.get()
+  thm_store.get("FLOAT_NORM_M")
 }
 
 ///|
@@ -1765,16 +1648,13 @@ fn step_41() -> Unit raise {
     }
   })
   let t944 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t769), t774), t775), t776), t779), t782), t787), t820), t826), t943)
-  float_norm_greatest_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) → (∃ f' : Num, f' < EXP(flr(fmt), flp(fmt) - 1) && abs(x) == real_of_num(greatest_m(fmt, x) * EXP(flr(fmt), flp(fmt) - 1) + f') * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x) - int_of_num(flp(fmt)) + int_of_num(1)))"), t944))
+  thm_store.set("FLOAT_NORM_GREATEST", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) → (∃ f' : Num, f' < EXP(flr(fmt), flp(fmt) - 1) && abs(x) == real_of_num(greatest_m(fmt, x) * EXP(flr(fmt), flp(fmt) - 1) + f') * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x) - int_of_num(flp(fmt)) + int_of_num(1)))"), t944))
 }
-
-///|
-let float_norm_greatest_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_NORM_GREATEST")
 
 ///|
 /// `FLOAT_NORM_GREATEST`
 pub fn float_norm_greatest() -> @kernel.Thm {
-  float_norm_greatest_c.get()
+  thm_store.get("FLOAT_NORM_GREATEST")
 }
 
 ///|
@@ -1926,16 +1806,13 @@ fn step_42() -> Unit raise {
     }
   })
   let t1056 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t949), @tactics.conj_tac), t1055)
-  float_normalize_float_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) → is_fixed(to_fformat(fmt, greatest_e(fmt, x)), greatest_r(fmt, x)) && (if real_of_num(0) <= x { x == real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + greatest_r(fmt, x) } else { x == -(real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))) + greatest_r(fmt, x) })"), t1056))
+  thm_store.set("FLOAT_NORMALIZE_FLOAT", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) → is_fixed(to_fformat(fmt, greatest_e(fmt, x)), greatest_r(fmt, x)) && (if real_of_num(0) <= x { x == real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + greatest_r(fmt, x) } else { x == -(real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))) + greatest_r(fmt, x) })"), t1056))
 }
-
-///|
-let float_normalize_float_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_NORMALIZE_FLOAT")
 
 ///|
 /// `FLOAT_NORMALIZE_FLOAT`
 pub fn float_normalize_float() -> @kernel.Thm {
-  float_normalize_float_c.get()
+  thm_store.get("FLOAT_NORMALIZE_FLOAT")
 }
 
 ///|
@@ -2098,16 +1975,13 @@ fn step_43() -> Unit raise {
   })
   let t1079 = @tactics.disch_then((x1078 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "mgeq1", "mltr", "mrleq", "absxeq"]), x1078))
   let t1178 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1079), t1084), t1146), t1147), t1148), t1149), t1150), t1153), t1154), t1155), @tactics.conj_tac), t1177)
-  float_eq_ipow_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ e : Int, ∀ m : Num, !(x == real_of_num(0)) && 1 <= m && m < flr(fmt) && abs(x) == real_of_num(m) * ipow(real_of_num(flr(fmt)), e) → greatest_e(fmt, x) == e && greatest_m(fmt, x) == m"), t1178))
+  thm_store.set("FLOAT_EQ_IPOW", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ e : Int, ∀ m : Num, !(x == real_of_num(0)) && 1 <= m && m < flr(fmt) && abs(x) == real_of_num(m) * ipow(real_of_num(flr(fmt)), e) → greatest_e(fmt, x) == e && greatest_m(fmt, x) == m"), t1178))
 }
-
-///|
-let float_eq_ipow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_EQ_IPOW")
 
 ///|
 /// `FLOAT_EQ_IPOW`
 pub fn float_eq_ipow() -> @kernel.Thm {
-  float_eq_ipow_c.get()
+  thm_store.get("FLOAT_EQ_IPOW")
 }
 
 ///|
@@ -2125,16 +1999,13 @@ fn step_44() -> Unit raise {
   })
   let t1180 = @tactics.disch_then((x1179 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "mgeq1", "mltr", "mrleq", "absxeq"]), x1179))
   let t1189 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1180), t1184), t1186), t1187), t1188), @int.asm_arith_tac)
-  float_eq_ipow_r_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ e : Int, ∀ m : Num, !(x == real_of_num(0)) && 1 <= m && m < flr(fmt) && abs(x) == real_of_num(m) * ipow(real_of_num(flr(fmt)), e) → greatest_r(fmt, x) == real_of_num(0)"), t1189))
+  thm_store.set("FLOAT_EQ_IPOW_R_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ e : Int, ∀ m : Num, !(x == real_of_num(0)) && 1 <= m && m < flr(fmt) && abs(x) == real_of_num(m) * ipow(real_of_num(flr(fmt)), e) → greatest_r(fmt, x) == real_of_num(0)"), t1189))
 }
-
-///|
-let float_eq_ipow_r_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_EQ_IPOW_R_0")
 
 ///|
 /// `FLOAT_EQ_IPOW_R_0`
 pub fn float_eq_ipow_r_0() -> @kernel.Thm {
-  float_eq_ipow_r_0_c.get()
+  thm_store.get("FLOAT_EQ_IPOW_R_0")
 }
 
 ///|
@@ -2245,16 +2116,13 @@ fn step_45() -> Unit raise {
   })
   let t1191 = @tactics.disch_then((x1190 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "mgeq1", "mltr", "mrleq", "absxleq"]), x1190))
   let t1279 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1191), t1196), t1253), t1254), t1255), t1256), t1257), t1260), t1261), t1262), @tactics.conj_tac), t1278)
-  float_between_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ e : Int, ∀ m : Num, !(x == real_of_num(0)) && 1 <= m && m < flr(fmt) && real_of_num(m) * ipow(real_of_num(flr(fmt)), e) <= abs(x) && abs(x) < real_of_num(m) * ipow(real_of_num(flr(fmt)), e) + finf(to_fformat(fmt, e)) → greatest_e(fmt, x) == e && greatest_m(fmt, x) == m"), t1279))
+  thm_store.set("FLOAT_BETWEEN", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ e : Int, ∀ m : Num, !(x == real_of_num(0)) && 1 <= m && m < flr(fmt) && real_of_num(m) * ipow(real_of_num(flr(fmt)), e) <= abs(x) && abs(x) < real_of_num(m) * ipow(real_of_num(flr(fmt)), e) + finf(to_fformat(fmt, e)) → greatest_e(fmt, x) == e && greatest_m(fmt, x) == m"), t1279))
 }
-
-///|
-let float_between_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_BETWEEN")
 
 ///|
 /// `FLOAT_BETWEEN`
 pub fn float_between() -> @kernel.Thm {
-  float_between_c.get()
+  thm_store.get("FLOAT_BETWEEN")
 }
 
 ///|
@@ -2992,16 +2860,13 @@ fn step_46() -> Unit raise {
     }
   })
   let t1906 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1284), t1285), t1595), t1596), t1601), t1606), t1610), t1905)
-  float_rd_is_float_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ mode : Roundmode, !(x == real_of_num(0)) → is_float(fmt, flround(fmt, mode, x))"), t1906))
+  thm_store.set("FLOAT_RD_IS_FLOAT", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ mode : Roundmode, !(x == real_of_num(0)) → is_float(fmt, flround(fmt, mode, x))"), t1906))
 }
-
-///|
-let float_rd_is_float_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_IS_FLOAT")
 
 ///|
 /// `FLOAT_RD_IS_FLOAT`
 pub fn float_rd_is_float() -> @kernel.Thm {
-  float_rd_is_float_c.get()
+  thm_store.get("FLOAT_RD_IS_FLOAT")
 }
 
 ///|
@@ -3009,16 +2874,13 @@ pub fn float_rd_is_float() -> @kernel.Thm {
 fn step_47() -> Unit raise {
   let t1907 = @simp.rewrite_tac(@list.List([@common.closer()]))
   let t1908 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1907), @int.arith_tac)
-  closer_between_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ x : Real, ∀ y : Real, x < y && y <= a → closer(y, x, a)"), t1908))
+  thm_store.set("CLOSER_BETWEEN_3", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ x : Real, ∀ y : Real, x < y && y <= a → closer(y, x, a)"), t1908))
 }
-
-///|
-let closer_between_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSER_BETWEEN_3")
 
 ///|
 /// `CLOSER_BETWEEN_3`
 pub fn closer_between_3() -> @kernel.Thm {
-  closer_between_3_c.get()
+  thm_store.get("CLOSER_BETWEEN_3")
 }
 
 ///|
@@ -3026,16 +2888,13 @@ pub fn closer_between_3() -> @kernel.Thm {
 fn step_48() -> Unit raise {
   let t1909 = @simp.rewrite_tac(@list.List([@common.closer()]))
   let t1910 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1909), @int.arith_tac)
-  closer_between_4_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ x : Real, ∀ y : Real, ∀ z : Real, closer(x, y, a) && (closer(z, x, a) || !closer(x, z, a)) → closer(z, y, a)"), t1910))
+  thm_store.set("CLOSER_BETWEEN_4", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ x : Real, ∀ y : Real, ∀ z : Real, closer(x, y, a) && (closer(z, x, a) || !closer(x, z, a)) → closer(z, y, a)"), t1910))
 }
-
-///|
-let closer_between_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSER_BETWEEN_4")
 
 ///|
 /// `CLOSER_BETWEEN_4`
 pub fn closer_between_4() -> @kernel.Thm {
-  closer_between_4_c.get()
+  thm_store.get("CLOSER_BETWEEN_4")
 }
 
 ///|
@@ -3043,31 +2902,25 @@ pub fn closer_between_4() -> @kernel.Thm {
 fn step_49() -> Unit raise {
   let t1911 = @simp.rewrite_tac(@list.List([@common.closer()]))
   let t1912 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1911), @int.arith_tac)
-  closer_between_5_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ x : Real, ∀ y : Real, a <= y && y < x → closer(y, x, a)"), t1912))
+  thm_store.set("CLOSER_BETWEEN_5", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ x : Real, ∀ y : Real, a <= y && y < x → closer(y, x, a)"), t1912))
 }
-
-///|
-let closer_between_5_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSER_BETWEEN_5")
 
 ///|
 /// `CLOSER_BETWEEN_5`
 pub fn closer_between_5() -> @kernel.Thm {
-  closer_between_5_c.get()
+  thm_store.get("CLOSER_BETWEEN_5")
 }
 
 ///|
 /// fl_is_closest
 fn step_50() -> Unit raise {
-  fl_is_closest_c.set(@define.define_(@term_syntax.parse_term("(fl_is_closest : (Flformat, Real, Real) -> Bool)((fmt : Flformat), (x : Real), (y : Real)) == (∀ s : Real, is_float(fmt, s) && !(s == y) → closer(y, s, x) || !closer(s, y, x))")))
+  thm_store.set("fl_is_closest", @define.define_(@term_syntax.parse_term("(fl_is_closest : (Flformat, Real, Real) -> Bool)((fmt : Flformat), (x : Real), (y : Real)) == (∀ s : Real, is_float(fmt, s) && !(s == y) → closer(y, s, x) || !closer(s, y, x))")))
 }
-
-///|
-let fl_is_closest_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fl_is_closest")
 
 ///|
 /// `fl_is_closest`
 pub fn fl_is_closest() -> @kernel.Thm {
-  fl_is_closest_c.get()
+  thm_store.get("fl_is_closest")
 }
 
 ///|
@@ -3878,16 +3731,13 @@ fn step_51() -> Unit raise {
     }
   })
   let t2585 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1917), t1918), @pair.let_tac), @class.cond_cases_tac), t2584)
-  float_rd_nearest_closest_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ z : Real, flround(fmt, To_near, x) == z && fl_is_closest(fmt, x, z))"), t2585))
+  thm_store.set("FLOAT_RD_NEAREST_CLOSEST", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ z : Real, flround(fmt, To_near, x) == z && fl_is_closest(fmt, x, z))"), t2585))
 }
-
-///|
-let float_rd_nearest_closest_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_NEAREST_CLOSEST")
 
 ///|
 /// `FLOAT_RD_NEAREST_CLOSEST`
 pub fn float_rd_nearest_closest() -> @kernel.Thm {
-  float_rd_nearest_closest_c.get()
+  thm_store.get("FLOAT_RD_NEAREST_CLOSEST")
 }
 
 ///|
@@ -3951,16 +3801,13 @@ fn step_52() -> Unit raise {
     }
   })
   let t2637 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2590), t2591), t2592), t2593), t2594), @tactics.conj_tac), t2601), @tactics.conj_tac), t2615), t2620), t2626), t2629), t2630), t2632), t2633), t2635), t2636)
-  float_m_pow_e_is_float_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → is_float(fmt, real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)))"), t2637))
+  thm_store.set("FLOAT_M_POW_E_IS_FLOAT", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → is_float(fmt, real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)))"), t2637))
 }
-
-///|
-let float_m_pow_e_is_float_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_M_POW_E_IS_FLOAT")
 
 ///|
 /// `FLOAT_M_POW_E_IS_FLOAT`
 pub fn float_m_pow_e_is_float() -> @kernel.Thm {
-  float_m_pow_e_is_float_c.get()
+  thm_store.get("FLOAT_M_POW_E_IS_FLOAT")
 }
 
 ///|
@@ -3970,16 +3817,13 @@ fn step_53() -> Unit raise {
   let t2639 = @simp.rewrite_tac(@list.List([@float.is_frac_and_exp()]))
   let t2638 = @simp.rewrite_tac(@list.List([@float.is_float()]))
   let t2641 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2638), t2639), t2640)
-  float_neg_is_float_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) == is_float(fmt, -x)"), t2641))
+  thm_store.set("FLOAT_NEG_IS_FLOAT", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, is_float(fmt, x) == is_float(fmt, -x)"), t2641))
 }
-
-///|
-let float_neg_is_float_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_NEG_IS_FLOAT")
 
 ///|
 /// `FLOAT_NEG_IS_FLOAT`
 pub fn float_neg_is_float() -> @kernel.Thm {
-  float_neg_is_float_c.get()
+  thm_store.get("FLOAT_NEG_IS_FLOAT")
 }
 
 ///|
@@ -4325,16 +4169,13 @@ fn step_54() -> Unit raise {
   let t2644 = @simp.rewrite_tac(@list.List([@float.is_float()]))
   let t2643 = @tactics.disch_then((x2642 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "zgeq0", "zisfixed"]), x2642))
   let t2899 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2643), t2644), t2645), t2650), t2655), t2656), t2782), t2783), t2784), @tactics.conj_tac), t2792), @tactics.conj_tac), t2843), t2844), t2845), t2846), t2847), t2849), t2850), t2852), t2853), t2854), t2855), t2856), t2870), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t2871), t2872), t2875), t2878), t2892), t2895), t2898)
-  float_plus_fixed_is_float_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ z : Real, !(x == real_of_num(0)) && real_of_num(0) <= z && is_fixed(to_fformat(fmt, greatest_e(fmt, x)), z) → is_float(fmt, real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + z)"), t2899))
+  thm_store.set("FLOAT_PLUS_FIXED_IS_FLOAT", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ z : Real, !(x == real_of_num(0)) && real_of_num(0) <= z && is_fixed(to_fformat(fmt, greatest_e(fmt, x)), z) → is_float(fmt, real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + z)"), t2899))
 }
-
-///|
-let float_plus_fixed_is_float_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_PLUS_FIXED_IS_FLOAT")
 
 ///|
 /// `FLOAT_PLUS_FIXED_IS_FLOAT`
 pub fn float_plus_fixed_is_float() -> @kernel.Thm {
-  float_plus_fixed_is_float_c.get()
+  thm_store.get("FLOAT_PLUS_FIXED_IS_FLOAT")
 }
 
 ///|
@@ -4363,16 +4204,13 @@ fn step_55() -> Unit raise {
   })
   let t2901 = @tactics.disch_then((x2900 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "zlt0", "zisfixed"]), x2900))
   let t2920 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2901), t2906), t2910), t2915), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t2916), t2917), t2918), t2919)
-  float_plus_fixed_is_float_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ z : Real, !(x == real_of_num(0)) && !(real_of_num(0) <= z) && is_fixed(to_fformat(fmt, greatest_e(fmt, x)), z) → is_float(fmt, -(real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))) + z)"), t2920))
+  thm_store.set("FLOAT_PLUS_FIXED_IS_FLOAT_2", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ z : Real, !(x == real_of_num(0)) && !(real_of_num(0) <= z) && is_fixed(to_fformat(fmt, greatest_e(fmt, x)), z) → is_float(fmt, -(real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))) + z)"), t2920))
 }
-
-///|
-let float_plus_fixed_is_float_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_PLUS_FIXED_IS_FLOAT_2")
 
 ///|
 /// `FLOAT_PLUS_FIXED_IS_FLOAT_2`
 pub fn float_plus_fixed_is_float_2() -> @kernel.Thm {
-  float_plus_fixed_is_float_2_c.get()
+  thm_store.get("FLOAT_PLUS_FIXED_IS_FLOAT_2")
 }
 
 ///|
@@ -4831,16 +4669,13 @@ fn step_56() -> Unit raise {
   let t2923 = @class.asm_cases_tac(@term_syntax.parse_term("abs((y : Real)) == real_of_num(greatest_m((fmt : Flformat), (x : Real))) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))"))
   let t2922 = @tactics.disch_then((x2921 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "yisfloat", "yisclosest"]), x2921))
   let t3261 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2922), t2923), t2935), t2936), t2947), t2952), t3031), t3036), t3236), t3241), t3253), t3254), t3255), t3258), t3259), t3260)
-  float_reverse_normalize_float_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ y : Real, !(x == real_of_num(0)) && is_float(fmt, y) && fl_is_closest(fmt, x, y) → (!(abs(y) == real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + finf(to_fformat(fmt, greatest_e(fmt, x)))) → greatest_m(fmt, y) == greatest_m(fmt, x) && greatest_e(fmt, y) == greatest_e(fmt, x)) && (∃ z : Real, is_fixed(to_fformat(fmt, greatest_e(fmt, x)), z) && (if real_of_num(0) <= y { y == real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + z } else { y == -(real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))) + z }))"), t3261))
+  thm_store.set("FLOAT_REVERSE_NORMALIZE_FLOAT", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ y : Real, !(x == real_of_num(0)) && is_float(fmt, y) && fl_is_closest(fmt, x, y) → (!(abs(y) == real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + finf(to_fformat(fmt, greatest_e(fmt, x)))) → greatest_m(fmt, y) == greatest_m(fmt, x) && greatest_e(fmt, y) == greatest_e(fmt, x)) && (∃ z : Real, is_fixed(to_fformat(fmt, greatest_e(fmt, x)), z) && (if real_of_num(0) <= y { y == real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + z } else { y == -(real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))) + z }))"), t3261))
 }
-
-///|
-let float_reverse_normalize_float_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_REVERSE_NORMALIZE_FLOAT")
 
 ///|
 /// `FLOAT_REVERSE_NORMALIZE_FLOAT`
 pub fn float_reverse_normalize_float() -> @kernel.Thm {
-  float_reverse_normalize_float_c.get()
+  thm_store.get("FLOAT_REVERSE_NORMALIZE_FLOAT")
 }
 
 ///|
@@ -4893,16 +4728,13 @@ fn step_57() -> Unit raise {
   })
   let t3263 = @tactics.disch_then((x3262 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "xgeq0", "yisclosest"]), x3262))
   let t3299 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3263), t3267), t3273), t3276), t3277), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t3278), t3282), t3286), t3294), t3298)
-  float_reverse_normalize_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ y : Real, !(x == real_of_num(0)) && real_of_num(0) <= x && fl_is_closest(fmt, x, y) → real_of_num(0) <= y"), t3299))
+  thm_store.set("FLOAT_REVERSE_NORMALIZE_LE", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ y : Real, !(x == real_of_num(0)) && real_of_num(0) <= x && fl_is_closest(fmt, x, y) → real_of_num(0) <= y"), t3299))
 }
-
-///|
-let float_reverse_normalize_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_REVERSE_NORMALIZE_LE")
 
 ///|
 /// `FLOAT_REVERSE_NORMALIZE_LE`
 pub fn float_reverse_normalize_le() -> @kernel.Thm {
-  float_reverse_normalize_le_c.get()
+  thm_store.get("FLOAT_REVERSE_NORMALIZE_LE")
 }
 
 ///|
@@ -4957,16 +4789,13 @@ fn step_58() -> Unit raise {
   })
   let t3301 = @tactics.disch_then((x3300 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "xlt0", "yisclosest"]), x3300))
   let t3339 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3301), t3305), t3312), t3316), t3320), t3324), t3325), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t3326), t3334), t3338)
-  float_reverse_normalize_le_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ y : Real, !(x == real_of_num(0)) && !(real_of_num(0) <= x) && fl_is_closest(fmt, x, y) → !(real_of_num(0) <= y)"), t3339))
+  thm_store.set("FLOAT_REVERSE_NORMALIZE_LE_2", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ y : Real, !(x == real_of_num(0)) && !(real_of_num(0) <= x) && fl_is_closest(fmt, x, y) → !(real_of_num(0) <= y)"), t3339))
 }
-
-///|
-let float_reverse_normalize_le_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_REVERSE_NORMALIZE_LE_2")
 
 ///|
 /// `FLOAT_REVERSE_NORMALIZE_LE_2`
 pub fn float_reverse_normalize_le_2() -> @kernel.Thm {
-  float_reverse_normalize_le_2_c.get()
+  thm_store.get("FLOAT_REVERSE_NORMALIZE_LE_2")
 }
 
 ///|
@@ -4974,16 +4803,13 @@ pub fn float_reverse_normalize_le_2() -> @kernel.Thm {
 fn step_59() -> Unit raise {
   let t3340 = @simp.rewrite_tac(@list.List([@common.closer()]))
   let t3341 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3340), @int.arith_tac)
-  closest_lemma_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ x : Real, ∀ y : Real, ∀ z : Real, (closer(x, y, a) || !closer(y, x, a)) && y <= a && z < y → closer(x, z, a)"), t3341))
+  thm_store.set("CLOSEST_LEMMA_1", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ x : Real, ∀ y : Real, ∀ z : Real, (closer(x, y, a) || !closer(y, x, a)) && y <= a && z < y → closer(x, z, a)"), t3341))
 }
-
-///|
-let closest_lemma_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSEST_LEMMA_1")
 
 ///|
 /// `CLOSEST_LEMMA_1`
 pub fn closest_lemma_1() -> @kernel.Thm {
-  closest_lemma_1_c.get()
+  thm_store.get("CLOSEST_LEMMA_1")
 }
 
 ///|
@@ -4991,16 +4817,13 @@ pub fn closest_lemma_1() -> @kernel.Thm {
 fn step_60() -> Unit raise {
   let t3342 = @simp.rewrite_tac(@list.List([@common.closer()]))
   let t3343 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3342), @int.arith_tac)
-  closest_lemma_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ x : Real, ∀ y : Real, ∀ z : Real, (closer(x, y, a) || !closer(y, x, a)) && a <= y && y < z → closer(x, z, a)"), t3343))
+  thm_store.set("CLOSEST_LEMMA_2", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ x : Real, ∀ y : Real, ∀ z : Real, (closer(x, y, a) || !closer(y, x, a)) && a <= y && y < z → closer(x, z, a)"), t3343))
 }
-
-///|
-let closest_lemma_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSEST_LEMMA_2")
 
 ///|
 /// `CLOSEST_LEMMA_2`
 pub fn closest_lemma_2() -> @kernel.Thm {
-  closest_lemma_2_c.get()
+  thm_store.get("CLOSEST_LEMMA_2")
 }
 
 ///|
@@ -5889,46 +5712,37 @@ fn step_61() -> Unit raise {
   })
   let t3345 = @tactics.disch_then((x3344 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "yisfloat", "yisclosest", "yfracexp"]), x3344))
   let t4010 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3345), t3353), t3357), t3358), t3359), t3360), t3574), t3579), t3738), @tactics.conj_tac), t3918), t3919), t3995), t3999), t4000), t4003), t4009)
-  float_is_closest_fixed_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ y : Real, !(x == real_of_num(0)) && is_float(fmt, y) && fl_is_closest(fmt, x, y) → (∃ z : Real, is_fixed(to_fformat(fmt, greatest_e(fmt, x)), z) && is_closest(to_fformat(fmt, greatest_e(fmt, x)), greatest_r(fmt, x), z) && (if real_of_num(0) <= y { y == real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + z } else { y == -(real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))) + z }) && EVEN(ff(to_fformat(fmt, greatest_e(fmt, y)), greatest_r(fmt, y))) == EVEN(ff(to_fformat(fmt, greatest_e(fmt, x)), z)))"), t4010))
+  thm_store.set("FLOAT_IS_CLOSEST_FIXED", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ y : Real, !(x == real_of_num(0)) && is_float(fmt, y) && fl_is_closest(fmt, x, y) → (∃ z : Real, is_fixed(to_fformat(fmt, greatest_e(fmt, x)), z) && is_closest(to_fformat(fmt, greatest_e(fmt, x)), greatest_r(fmt, x), z) && (if real_of_num(0) <= y { y == real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) + z } else { y == -(real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x))) + z }) && EVEN(ff(to_fformat(fmt, greatest_e(fmt, y)), greatest_r(fmt, y))) == EVEN(ff(to_fformat(fmt, greatest_e(fmt, x)), z)))"), t4010))
 }
-
-///|
-let float_is_closest_fixed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_IS_CLOSEST_FIXED")
 
 ///|
 /// `FLOAT_IS_CLOSEST_FIXED`
 pub fn float_is_closest_fixed() -> @kernel.Thm {
-  float_is_closest_fixed_c.get()
+  thm_store.get("FLOAT_IS_CLOSEST_FIXED")
 }
 
 ///|
 /// fl_norm_frac
 fn step_62() -> Unit raise {
-  fl_norm_frac_c.set(@define.define_(@term_syntax.parse_term("(fl_norm_frac : (Flformat, Real) -> Num)((fmt : Flformat), (y : Real)) == greatest_m(fmt, y) * EXP(flr(fmt), flp(fmt) - 1) + ff(to_fformat(fmt, greatest_e(fmt, y)), greatest_r(fmt, y))")))
+  thm_store.set("fl_norm_frac", @define.define_(@term_syntax.parse_term("(fl_norm_frac : (Flformat, Real) -> Num)((fmt : Flformat), (y : Real)) == greatest_m(fmt, y) * EXP(flr(fmt), flp(fmt) - 1) + ff(to_fformat(fmt, greatest_e(fmt, y)), greatest_r(fmt, y))")))
 }
-
-///|
-let fl_norm_frac_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fl_norm_frac")
 
 ///|
 /// `fl_norm_frac`
 pub fn fl_norm_frac() -> @kernel.Thm {
-  fl_norm_frac_c.get()
+  thm_store.get("fl_norm_frac")
 }
 
 ///|
 /// fl_to_even
 fn step_63() -> Unit raise {
-  fl_to_even_c.set(@define.define_(@term_syntax.parse_term("(fl_to_even : (Flformat, Real, Real) -> Bool)((fmt : Flformat), (x : Real), (y : Real)) == (∀ y2 : Real, is_float(fmt, y2) && fl_is_closest(fmt, x, y) && fl_is_closest(fmt, x, y2) && !(y2 == y) → EVEN(fl_norm_frac(fmt, y)))")))
+  thm_store.set("fl_to_even", @define.define_(@term_syntax.parse_term("(fl_to_even : (Flformat, Real, Real) -> Bool)((fmt : Flformat), (x : Real), (y : Real)) == (∀ y2 : Real, is_float(fmt, y2) && fl_is_closest(fmt, x, y) && fl_is_closest(fmt, x, y2) && !(y2 == y) → EVEN(fl_norm_frac(fmt, y)))")))
 }
-
-///|
-let fl_to_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fl_to_even")
 
 ///|
 /// `fl_to_even`
 pub fn fl_to_even() -> @kernel.Thm {
-  fl_to_even_c.get()
+  thm_store.get("fl_to_even")
 }
 
 ///|
@@ -6136,31 +5950,25 @@ fn step_64() -> Unit raise {
     }
   })
   let t4180 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4015), t4016), @tactics.gen_tac), t4018), t4023), t4025), t4035), t4045), t4050), t4083), t4084), t4085), t4086), t4087), t4088), t4089), t4090), t4091), t4096), t4103), t4108), t4113), t4116), t4121), t4154), t4159), t4162), t4167), t4174), t4177), t4178), t4179)
-  float_rd_nearest_even_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → fl_to_even(fmt, x, flround(fmt, To_near, x))"), t4180))
+  thm_store.set("FLOAT_RD_NEAREST_EVEN", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → fl_to_even(fmt, x, flround(fmt, To_near, x))"), t4180))
 }
-
-///|
-let float_rd_nearest_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_NEAREST_EVEN")
 
 ///|
 /// `FLOAT_RD_NEAREST_EVEN`
 pub fn float_rd_nearest_even() -> @kernel.Thm {
-  float_rd_nearest_even_c.get()
+  thm_store.get("FLOAT_RD_NEAREST_EVEN")
 }
 
 ///|
 /// fl_to_zero
 fn step_65() -> Unit raise {
-  fl_to_zero_c.set(@define.define_(@term_syntax.parse_term("(fl_to_zero : (Flformat, Real, Real) -> Bool)((fmt : Flformat), (x : Real), (y : Real)) == (if real_of_num(0) <= x { real_of_num(0) <= y && y <= x && (∀ y' : Real, is_float(fmt, y') && y' <= x → y' <= y) } else { y <= real_of_num(0) && x <= y && (∀ y' : Real, is_float(fmt, y') && x <= y' → y <= y') })")))
+  thm_store.set("fl_to_zero", @define.define_(@term_syntax.parse_term("(fl_to_zero : (Flformat, Real, Real) -> Bool)((fmt : Flformat), (x : Real), (y : Real)) == (if real_of_num(0) <= x { real_of_num(0) <= y && y <= x && (∀ y' : Real, is_float(fmt, y') && y' <= x → y' <= y) } else { y <= real_of_num(0) && x <= y && (∀ y' : Real, is_float(fmt, y') && x <= y' → y <= y') })")))
 }
-
-///|
-let fl_to_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fl_to_zero")
 
 ///|
 /// `fl_to_zero`
 pub fn fl_to_zero() -> @kernel.Thm {
-  fl_to_zero_c.get()
+  thm_store.get("fl_to_zero")
 }
 
 ///|
@@ -6856,31 +6664,25 @@ fn step_66() -> Unit raise {
     }
   })
   let t4753 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4185), t4186), @class.cond_cases_tac), t4434), @tactics.conj_tac), t4454), @tactics.conj_tac), t4523), @tactics.gen_tac), t4525), t4526), t4752)
-  float_rd_zero_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → fl_to_zero(fmt, x, flround(fmt, To_zero, x))"), t4753))
+  thm_store.set("FLOAT_RD_ZERO_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → fl_to_zero(fmt, x, flround(fmt, To_zero, x))"), t4753))
 }
-
-///|
-let float_rd_zero_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_ZERO_EXISTS")
 
 ///|
 /// `FLOAT_RD_ZERO_EXISTS`
 pub fn float_rd_zero_exists() -> @kernel.Thm {
-  float_rd_zero_exists_c.get()
+  thm_store.get("FLOAT_RD_ZERO_EXISTS")
 }
 
 ///|
 /// fl_to_pinf
 fn step_67() -> Unit raise {
-  fl_to_pinf_c.set(@define.define_(@term_syntax.parse_term("(fl_to_pinf : (Flformat, Real, Real) -> Bool)((fmt : Flformat), (x : Real), (y : Real)) == (x <= y && (∀ y' : Real, is_float(fmt, y') && x <= y' → y <= y'))")))
+  thm_store.set("fl_to_pinf", @define.define_(@term_syntax.parse_term("(fl_to_pinf : (Flformat, Real, Real) -> Bool)((fmt : Flformat), (x : Real), (y : Real)) == (x <= y && (∀ y' : Real, is_float(fmt, y') && x <= y' → y <= y'))")))
 }
-
-///|
-let fl_to_pinf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fl_to_pinf")
 
 ///|
 /// `fl_to_pinf`
 pub fn fl_to_pinf() -> @kernel.Thm {
-  fl_to_pinf_c.get()
+  thm_store.get("fl_to_pinf")
 }
 
 ///|
@@ -7362,31 +7164,25 @@ fn step_68() -> Unit raise {
     }
   })
   let t5146 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4758), t4759), @tactics.conj_tac), t4825), @tactics.gen_tac), t4827), t4828), @pair.let_tac), t4829), t5145)
-  float_rd_pinf_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → fl_to_pinf(fmt, x, flround(fmt, To_pinf, x))"), t5146))
+  thm_store.set("FLOAT_RD_PINF_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → fl_to_pinf(fmt, x, flround(fmt, To_pinf, x))"), t5146))
 }
-
-///|
-let float_rd_pinf_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_PINF_EXISTS")
 
 ///|
 /// `FLOAT_RD_PINF_EXISTS`
 pub fn float_rd_pinf_exists() -> @kernel.Thm {
-  float_rd_pinf_exists_c.get()
+  thm_store.get("FLOAT_RD_PINF_EXISTS")
 }
 
 ///|
 /// fl_to_ninf
 fn step_69() -> Unit raise {
-  fl_to_ninf_c.set(@define.define_(@term_syntax.parse_term("(fl_to_ninf : (Flformat, Real, Real) -> Bool)((fmt : Flformat), (x : Real), (y : Real)) == (y <= x && (∀ y' : Real, is_float(fmt, y') && y' <= x → y' <= y))")))
+  thm_store.set("fl_to_ninf", @define.define_(@term_syntax.parse_term("(fl_to_ninf : (Flformat, Real, Real) -> Bool)((fmt : Flformat), (x : Real), (y : Real)) == (y <= x && (∀ y' : Real, is_float(fmt, y') && y' <= x → y' <= y))")))
 }
-
-///|
-let fl_to_ninf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fl_to_ninf")
 
 ///|
 /// `fl_to_ninf`
 pub fn fl_to_ninf() -> @kernel.Thm {
-  fl_to_ninf_c.get()
+  thm_store.get("fl_to_ninf")
 }
 
 ///|
@@ -7844,16 +7640,13 @@ fn step_70() -> Unit raise {
     }
   })
   let t5524 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5151), t5152), @tactics.conj_tac), t5218), @tactics.gen_tac), t5220), t5221), @pair.let_tac), t5222), t5523)
-  float_rd_ninf_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → fl_to_ninf(fmt, x, flround(fmt, To_ninf, x))"), t5524))
+  thm_store.set("FLOAT_RD_NINF_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → fl_to_ninf(fmt, x, flround(fmt, To_ninf, x))"), t5524))
 }
-
-///|
-let float_rd_ninf_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_NINF_EXISTS")
 
 ///|
 /// `FLOAT_RD_NINF_EXISTS`
 pub fn float_rd_ninf_exists() -> @kernel.Thm {
-  float_rd_ninf_exists_c.get()
+  thm_store.get("FLOAT_RD_NINF_EXISTS")
 }
 
 ///|
@@ -7906,16 +7699,13 @@ fn step_71() -> Unit raise {
     }
   })
   let t5564 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5529), t5530), t5531), t5563)
-  float_rd_near_abs_err_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → abs(flround(fmt, To_near, x) - x) <= fulp(to_fformat(fmt, greatest_e(fmt, x))) / real_of_num(2)"), t5564))
+  thm_store.set("FLOAT_RD_NEAR_ABS_ERR", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → abs(flround(fmt, To_near, x) - x) <= fulp(to_fformat(fmt, greatest_e(fmt, x))) / real_of_num(2)"), t5564))
 }
-
-///|
-let float_rd_near_abs_err_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_NEAR_ABS_ERR")
 
 ///|
 /// `FLOAT_RD_NEAR_ABS_ERR`
 pub fn float_rd_near_abs_err() -> @kernel.Thm {
-  float_rd_near_abs_err_c.get()
+  thm_store.get("FLOAT_RD_NEAR_ABS_ERR")
 }
 
 ///|
@@ -7968,16 +7758,13 @@ fn step_72() -> Unit raise {
     }
   })
   let t5604 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5569), t5570), t5571), t5603)
-  float_rd_zero_abs_err_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → abs(flround(fmt, To_zero, x) - x) <= fulp(to_fformat(fmt, greatest_e(fmt, x)))"), t5604))
+  thm_store.set("FLOAT_RD_ZERO_ABS_ERR", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → abs(flround(fmt, To_zero, x) - x) <= fulp(to_fformat(fmt, greatest_e(fmt, x)))"), t5604))
 }
-
-///|
-let float_rd_zero_abs_err_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_ZERO_ABS_ERR")
 
 ///|
 /// `FLOAT_RD_ZERO_ABS_ERR`
 pub fn float_rd_zero_abs_err() -> @kernel.Thm {
-  float_rd_zero_abs_err_c.get()
+  thm_store.get("FLOAT_RD_ZERO_ABS_ERR")
 }
 
 ///|
@@ -8030,16 +7817,13 @@ fn step_73() -> Unit raise {
     }
   })
   let t5644 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5609), t5610), t5611), t5643)
-  float_rd_pinf_abs_err_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → abs(flround(fmt, To_pinf, x) - x) <= fulp(to_fformat(fmt, greatest_e(fmt, x)))"), t5644))
+  thm_store.set("FLOAT_RD_PINF_ABS_ERR", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → abs(flround(fmt, To_pinf, x) - x) <= fulp(to_fformat(fmt, greatest_e(fmt, x)))"), t5644))
 }
-
-///|
-let float_rd_pinf_abs_err_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_PINF_ABS_ERR")
 
 ///|
 /// `FLOAT_RD_PINF_ABS_ERR`
 pub fn float_rd_pinf_abs_err() -> @kernel.Thm {
-  float_rd_pinf_abs_err_c.get()
+  thm_store.get("FLOAT_RD_PINF_ABS_ERR")
 }
 
 ///|
@@ -8092,16 +7876,13 @@ fn step_74() -> Unit raise {
     }
   })
   let t5684 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5649), t5650), t5651), t5683)
-  float_rd_ninf_abs_err_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → abs(flround(fmt, To_ninf, x) - x) <= fulp(to_fformat(fmt, greatest_e(fmt, x)))"), t5684))
+  thm_store.set("FLOAT_RD_NINF_ABS_ERR", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → abs(flround(fmt, To_ninf, x) - x) <= fulp(to_fformat(fmt, greatest_e(fmt, x)))"), t5684))
 }
-
-///|
-let float_rd_ninf_abs_err_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_NINF_ABS_ERR")
 
 ///|
 /// `FLOAT_RD_NINF_ABS_ERR`
 pub fn float_rd_ninf_abs_err() -> @kernel.Thm {
-  float_rd_ninf_abs_err_c.get()
+  thm_store.get("FLOAT_RD_NINF_ABS_ERR")
 }
 
 ///|
@@ -8163,16 +7944,13 @@ fn step_75() -> Unit raise {
     }
   })
   let t5735 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5689), t5690), t5691), t5692), @tactics.conj_tac), t5698), t5699), t5700), @tactics.conj_tac), t5719), t5720), t5721), t5722), t5725), t5727), t5728), t5729), t5730), t5732), t5733), t5734), @int.arith_tac)
-  float_rd_near_rel_error_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → rerror(x, flround(fmt, To_near, x)) <= fl_eps(fmt)"), t5735))
+  thm_store.set("FLOAT_RD_NEAR_REL_ERROR", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → rerror(x, flround(fmt, To_near, x)) <= fl_eps(fmt)"), t5735))
 }
-
-///|
-let float_rd_near_rel_error_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_NEAR_REL_ERROR")
 
 ///|
 /// `FLOAT_RD_NEAR_REL_ERROR`
 pub fn float_rd_near_rel_error() -> @kernel.Thm {
-  float_rd_near_rel_error_c.get()
+  thm_store.get("FLOAT_RD_NEAR_REL_ERROR")
 }
 
 ///|
@@ -8232,16 +8010,13 @@ fn step_76() -> Unit raise {
     }
   })
   let t5784 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5740), t5741), t5742), t5743), @tactics.conj_tac), t5749), t5750), t5751), @tactics.conj_tac), t5768), t5769), t5770), t5771), t5774), t5776), t5777), t5778), t5779), t5781), t5782), t5783), @int.arith_tac)
-  float_rd_zero_rel_error_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → rerror(x, flround(fmt, To_zero, x)) <= real_of_num(2) * fl_eps(fmt)"), t5784))
+  thm_store.set("FLOAT_RD_ZERO_REL_ERROR", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → rerror(x, flround(fmt, To_zero, x)) <= real_of_num(2) * fl_eps(fmt)"), t5784))
 }
-
-///|
-let float_rd_zero_rel_error_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_ZERO_REL_ERROR")
 
 ///|
 /// `FLOAT_RD_ZERO_REL_ERROR`
 pub fn float_rd_zero_rel_error() -> @kernel.Thm {
-  float_rd_zero_rel_error_c.get()
+  thm_store.get("FLOAT_RD_ZERO_REL_ERROR")
 }
 
 ///|
@@ -8301,16 +8076,13 @@ fn step_77() -> Unit raise {
     }
   })
   let t5833 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5789), t5790), t5791), t5792), @tactics.conj_tac), t5798), t5799), t5800), @tactics.conj_tac), t5817), t5818), t5819), t5820), t5823), t5825), t5826), t5827), t5828), t5830), t5831), t5832), @int.arith_tac)
-  float_rd_pinf_rel_error_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → rerror(x, flround(fmt, To_pinf, x)) <= real_of_num(2) * fl_eps(fmt)"), t5833))
+  thm_store.set("FLOAT_RD_PINF_REL_ERROR", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → rerror(x, flround(fmt, To_pinf, x)) <= real_of_num(2) * fl_eps(fmt)"), t5833))
 }
-
-///|
-let float_rd_pinf_rel_error_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_PINF_REL_ERROR")
 
 ///|
 /// `FLOAT_RD_PINF_REL_ERROR`
 pub fn float_rd_pinf_rel_error() -> @kernel.Thm {
-  float_rd_pinf_rel_error_c.get()
+  thm_store.get("FLOAT_RD_PINF_REL_ERROR")
 }
 
 ///|
@@ -8370,16 +8142,13 @@ fn step_78() -> Unit raise {
     }
   })
   let t5882 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5838), t5839), t5840), t5841), @tactics.conj_tac), t5847), t5848), t5849), @tactics.conj_tac), t5866), t5867), t5868), t5869), t5872), t5874), t5875), t5876), t5877), t5879), t5880), t5881), @int.arith_tac)
-  float_rd_ninf_rel_error_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → rerror(x, flround(fmt, To_ninf, x)) <= real_of_num(2) * fl_eps(fmt)"), t5882))
+  thm_store.set("FLOAT_RD_NINF_REL_ERROR", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → rerror(x, flround(fmt, To_ninf, x)) <= real_of_num(2) * fl_eps(fmt)"), t5882))
 }
-
-///|
-let float_rd_ninf_rel_error_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_NINF_REL_ERROR")
 
 ///|
 /// `FLOAT_RD_NINF_REL_ERROR`
 pub fn float_rd_ninf_rel_error() -> @kernel.Thm {
-  float_rd_ninf_rel_error_c.get()
+  thm_store.get("FLOAT_RD_NINF_REL_ERROR")
 }
 
 ///|
@@ -8403,16 +8172,13 @@ fn step_79() -> Unit raise {
     }
   })
   let t5898 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5887), t5888), t5889), t5892), t5894), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t5895), t5896), t5897)
-  float_rd_near_rel_delta_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ d : Real, flround(fmt, To_near, x) == (real_of_num(1) + d) * x && abs(d) <= fl_eps(fmt))"), t5898))
+  thm_store.set("FLOAT_RD_NEAR_REL_DELTA", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ d : Real, flround(fmt, To_near, x) == (real_of_num(1) + d) * x && abs(d) <= fl_eps(fmt))"), t5898))
 }
-
-///|
-let float_rd_near_rel_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_NEAR_REL_DELTA")
 
 ///|
 /// `FLOAT_RD_NEAR_REL_DELTA`
 pub fn float_rd_near_rel_delta() -> @kernel.Thm {
-  float_rd_near_rel_delta_c.get()
+  thm_store.get("FLOAT_RD_NEAR_REL_DELTA")
 }
 
 ///|
@@ -8436,16 +8202,13 @@ fn step_80() -> Unit raise {
     }
   })
   let t5914 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5903), t5904), t5905), t5908), t5910), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t5911), t5912), t5913)
-  float_rd_zero_rel_delta_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ d : Real, flround(fmt, To_zero, x) == (real_of_num(1) + d) * x && abs(d) <= real_of_num(2) * fl_eps(fmt))"), t5914))
+  thm_store.set("FLOAT_RD_ZERO_REL_DELTA", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ d : Real, flround(fmt, To_zero, x) == (real_of_num(1) + d) * x && abs(d) <= real_of_num(2) * fl_eps(fmt))"), t5914))
 }
-
-///|
-let float_rd_zero_rel_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_ZERO_REL_DELTA")
 
 ///|
 /// `FLOAT_RD_ZERO_REL_DELTA`
 pub fn float_rd_zero_rel_delta() -> @kernel.Thm {
-  float_rd_zero_rel_delta_c.get()
+  thm_store.get("FLOAT_RD_ZERO_REL_DELTA")
 }
 
 ///|
@@ -8469,16 +8232,13 @@ fn step_81() -> Unit raise {
     }
   })
   let t5930 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5919), t5920), t5921), t5924), t5926), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t5927), t5928), t5929)
-  float_rd_pinf_rel_delta_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ d : Real, flround(fmt, To_pinf, x) == (real_of_num(1) + d) * x && abs(d) <= real_of_num(2) * fl_eps(fmt))"), t5930))
+  thm_store.set("FLOAT_RD_PINF_REL_DELTA", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ d : Real, flround(fmt, To_pinf, x) == (real_of_num(1) + d) * x && abs(d) <= real_of_num(2) * fl_eps(fmt))"), t5930))
 }
-
-///|
-let float_rd_pinf_rel_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_PINF_REL_DELTA")
 
 ///|
 /// `FLOAT_RD_PINF_REL_DELTA`
 pub fn float_rd_pinf_rel_delta() -> @kernel.Thm {
-  float_rd_pinf_rel_delta_c.get()
+  thm_store.get("FLOAT_RD_PINF_REL_DELTA")
 }
 
 ///|
@@ -8502,16 +8262,13 @@ fn step_82() -> Unit raise {
     }
   })
   let t5946 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5935), t5936), t5937), t5940), t5942), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t5943), t5944), t5945)
-  float_rd_ninf_rel_delta_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ d : Real, flround(fmt, To_ninf, x) == (real_of_num(1) + d) * x && abs(d) <= real_of_num(2) * fl_eps(fmt))"), t5946))
+  thm_store.set("FLOAT_RD_NINF_REL_DELTA", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, !(x == real_of_num(0)) → (∃ d : Real, flround(fmt, To_ninf, x) == (real_of_num(1) + d) * x && abs(d) <= real_of_num(2) * fl_eps(fmt))"), t5946))
 }
-
-///|
-let float_rd_ninf_rel_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_NINF_REL_DELTA")
 
 ///|
 /// `FLOAT_RD_NINF_REL_DELTA`
 pub fn float_rd_ninf_rel_delta() -> @kernel.Thm {
-  float_rd_ninf_rel_delta_c.get()
+  thm_store.get("FLOAT_RD_NINF_REL_DELTA")
 }
 
 ///|
@@ -8603,16 +8360,13 @@ fn step_83() -> Unit raise {
   })
   let t5948 = @tactics.disch_then((x5947 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["fraclo", "frachi"]), x5947))
   let t6026 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5948), t5953), t5964), t5966), @tactics.conj_tac), t5970), t5971), @tactics.conj_tac), t5992), @tactics.gen_tac), t5993), t5998), t5999), t6004), t6007), t6010), t6011), t6012), @tactics.conj_tac), t6025)
-  float_greatest_e_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, ∀ f : Num, EXP(flr(fmt), flp(fmt) - 1) <= f && f < EXP(flr(fmt), flp(fmt)) → greatest_e(fmt, real_of_num(f) * ipow(real_of_num(flr(fmt)), e - int_of_num(flp(fmt)) + int_of_num(1))) == e"), t6026))
+  thm_store.set("FLOAT_GREATEST_E_OF", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ e : Int, ∀ f : Num, EXP(flr(fmt), flp(fmt) - 1) <= f && f < EXP(flr(fmt), flp(fmt)) → greatest_e(fmt, real_of_num(f) * ipow(real_of_num(flr(fmt)), e - int_of_num(flp(fmt)) + int_of_num(1))) == e"), t6026))
 }
-
-///|
-let float_greatest_e_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_GREATEST_E_OF")
 
 ///|
 /// `FLOAT_GREATEST_E_OF`
 pub fn float_greatest_e_of() -> @kernel.Thm {
-  float_greatest_e_of_c.get()
+  thm_store.get("FLOAT_GREATEST_E_OF")
 }
 
 ///|
@@ -8647,16 +8401,13 @@ fn step_84() -> Unit raise {
   let t6029 = @simp.rewrite_tac(@list.List([@float.flround()]))
   let t6028 = @tactics.disch_then((x6027 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "xgeq0"]), x6027))
   let t6053 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6028), t6029), t6030), @pair.let_tac), t6035), t6047), t6048), t6049), t6050), t6051), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t6052)
-  float_rd_le_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ m : Roundmode, !(x == real_of_num(0)) && real_of_num(0) <= x → real_of_num(0) <= flround(fmt, m, x)"), t6053))
+  thm_store.set("FLOAT_RD_LE_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ m : Roundmode, !(x == real_of_num(0)) && real_of_num(0) <= x → real_of_num(0) <= flround(fmt, m, x)"), t6053))
 }
-
-///|
-let float_rd_le_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_LE_0")
 
 ///|
 /// `FLOAT_RD_LE_0`
 pub fn float_rd_le_0() -> @kernel.Thm {
-  float_rd_le_0_c.get()
+  thm_store.get("FLOAT_RD_LE_0")
 }
 
 ///|
@@ -8691,16 +8442,13 @@ fn step_85() -> Unit raise {
   let t6056 = @simp.rewrite_tac(@list.List([@float.flround()]))
   let t6055 = @tactics.disch_then((x6054 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "xlt0"]), x6054))
   let t6079 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6055), t6056), t6057), @pair.let_tac), t6061), t6073), t6074), t6075), @tactics.conj_tac), t6078)
-  float_rd_le_0_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ m : Roundmode, !(x == real_of_num(0)) && !(real_of_num(0) <= x) → flround(fmt, m, x) <= real_of_num(0)"), t6079))
+  thm_store.set("FLOAT_RD_LE_0_2", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ m : Roundmode, !(x == real_of_num(0)) && !(real_of_num(0) <= x) → flround(fmt, m, x) <= real_of_num(0)"), t6079))
 }
-
-///|
-let float_rd_le_0_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_LE_0_2")
 
 ///|
 /// `FLOAT_RD_LE_0_2`
 pub fn float_rd_le_0_2() -> @kernel.Thm {
-  float_rd_le_0_2_c.get()
+  thm_store.get("FLOAT_RD_LE_0_2")
 }
 
 ///|
@@ -8858,16 +8606,13 @@ fn step_86() -> Unit raise {
   })
   let t6081 = @tactics.disch_then((x6080 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["xneq0", "absxgeq"]), x6080))
   let t6203 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6081), t6086), t6116), t6117), @pair.let_tac), @class.cond_cases_tac), t6202)
-  float_rd_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ e : Int, ∀ m : Roundmode, !(x == real_of_num(0)) && ipow(real_of_num(flr(fmt)), e) <= abs(x) → ipow(real_of_num(flr(fmt)), e) <= abs(flround(fmt, m, x))"), t6203))
+  thm_store.set("FLOAT_RD_MONO", @tactics.prove(@term_syntax.parse_term("∀ fmt : Flformat, ∀ x : Real, ∀ e : Int, ∀ m : Roundmode, !(x == real_of_num(0)) && ipow(real_of_num(flr(fmt)), e) <= abs(x) → ipow(real_of_num(flr(fmt)), e) <= abs(flround(fmt, m, x))"), t6203))
 }
-
-///|
-let float_rd_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_RD_MONO")
 
 ///|
 /// `FLOAT_RD_MONO`
 pub fn float_rd_mono() -> @kernel.Thm {
-  float_rd_mono_c.get()
+  thm_store.get("FLOAT_RD_MONO")
 }
 
 ///|

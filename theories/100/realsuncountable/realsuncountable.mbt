@@ -1,6 +1,9 @@
 // Translated from upstream 100/realsuncountable.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/realsuncountable")
+
+///|
 /// 100/realsuncountable.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,31 +12,25 @@ fn step_1() -> Unit raise {
 ///|
 /// countable
 fn step_2() -> Unit raise {
-  countable_c.set(@pair.new_definition(@term_syntax.parse_term("(countable : ((_) -> Bool) -> Bool)((s : (_) -> Bool)) == (op_lt_eq_us_c : ((_) -> Bool, (Num) -> Bool) -> Bool)(s, UNIV)")))
+  thm_store.set("countable", @pair.new_definition(@term_syntax.parse_term("(countable : ((_) -> Bool) -> Bool)((s : (_) -> Bool)) == (op_lt_eq_us_c : ((_) -> Bool, (Num) -> Bool) -> Bool)(s, UNIV)")))
 }
-
-///|
-let countable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("countable")
 
 ///|
 /// `countable`
 pub fn countable() -> @kernel.Thm {
-  countable_c.get()
+  thm_store.get("countable")
 }
 
 ///|
 /// repeating
 fn step_3() -> Unit raise {
-  repeating_c.set(@pair.new_definition(@term_syntax.parse_term("(repeating : ((Num) -> Bool) -> Bool) == {(s : (Num) -> Bool) | ∃ n : Num, ∀ m : Num, m >= n → s(m)}")))
+  thm_store.set("repeating", @pair.new_definition(@term_syntax.parse_term("(repeating : ((Num) -> Bool) -> Bool) == {(s : (Num) -> Bool) | ∃ n : Num, ∀ m : Num, m >= n → s(m)}")))
 }
-
-///|
-let repeating_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("repeating")
 
 ///|
 /// `repeating`
 pub fn repeating() -> @kernel.Thm {
-  repeating_c.get()
+  thm_store.get("repeating")
 }
 
 ///|
@@ -48,32 +45,26 @@ fn step_4() -> Unit raise {
   })
   let t1 = @list.List([@tactics.then_tac(@class.cond_cases_tac, @simp.rewrite_tac(@list.List([@calc_num.arith()]))), @tactics.all_tac])
   let t7 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@iterate.nsum_clauses_numseg()]))), t1), t5), t6), @int.arith_tac)
-  binary_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, nsum(op_dot_dot(0, n), (i : Num) => if (b : (Num) -> Bool)(i) { EXP(2, i) } else { 0 }) < EXP(2, n + 1)"), t7))
+  thm_store.set("BINARY_BOUND", @tactics.prove(@term_syntax.parse_term("∀ n : Num, nsum(op_dot_dot(0, n), (i : Num) => if (b : (Num) -> Bool)(i) { EXP(2, i) } else { 0 }) < EXP(2, n + 1)"), t7))
 }
-
-///|
-let binary_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINARY_BOUND")
 
 ///|
 /// `BINARY_BOUND`
 pub fn binary_bound() -> @kernel.Thm {
-  binary_bound_c.get()
+  thm_store.get("BINARY_BOUND")
 }
 
 ///|
 /// BINARY_DIV_POW2
 fn step_5() -> Unit raise {
   let t8 = @simp.simp_tac(@list.List([@arith.add1(), @arith.div_lt(), binary_bound()]))
-  binary_div_pow2_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, DIV(nsum(op_dot_dot(0, n), (i : Num) => if (b : (Num) -> Bool)(i) { EXP(2, i) } else { 0 }), EXP(2, SUC(n))) == 0"), t8))
+  thm_store.set("BINARY_DIV_POW2", @tactics.prove(@term_syntax.parse_term("∀ n : Num, DIV(nsum(op_dot_dot(0, n), (i : Num) => if (b : (Num) -> Bool)(i) { EXP(2, i) } else { 0 }), EXP(2, SUC(n))) == 0"), t8))
 }
-
-///|
-let binary_div_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINARY_DIV_POW2")
 
 ///|
 /// `BINARY_DIV_POW2`
 pub fn binary_div_pow2() -> @kernel.Thm {
-  binary_div_pow2_c.get()
+  thm_store.get("BINARY_DIV_POW2")
 }
 
 ///|
@@ -82,16 +73,13 @@ fn step_6() -> Unit raise {
   let t10 = @meson.meson_tac(@list.List([@arith.mult_clauses()]))
   let t9 = @tactics.match_mp_tac(@arith.mod_eq())
   let t11 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9), t10)
-  plus_mod_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, !(b == 0) → MOD(a + b, b) == MOD(a, b)"), t11))
+  thm_store.set("PLUS_MOD_REFL", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, !(b == 0) → MOD(a + b, b) == MOD(a, b)"), t11))
 }
-
-///|
-let plus_mod_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PLUS_MOD_REFL")
 
 ///|
 /// `PLUS_MOD_REFL`
 pub fn plus_mod_refl() -> @kernel.Thm {
-  plus_mod_refl_c.get()
+  thm_store.get("PLUS_MOD_REFL")
 }
 
 ///|
@@ -101,16 +89,13 @@ fn step_7() -> Unit raise {
   let t13 = @simp.asm_rewrite_tac(@list.List([binary_bound(), @arith.add1()]))
   let t12 = @tactics.exists_tac(@term_syntax.parse_term("nsum(op_dot_dot(0, (n : Num)), (i : Num) => if (b : (Num) -> Bool)(i) { EXP(2, i) } else { 0 })"))
   let t15 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@arith.div_uniq())), t12), t13), t14)
-  binary_plus_div_pow2_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, DIV(nsum(op_dot_dot(0, n), (i : Num) => if (b : (Num) -> Bool)(i) { EXP(2, i) } else { 0 }) + EXP(2, SUC(n)), EXP(2, SUC(n))) == 1"), t15))
+  thm_store.set("BINARY_PLUS_DIV_POW2", @tactics.prove(@term_syntax.parse_term("∀ n : Num, DIV(nsum(op_dot_dot(0, n), (i : Num) => if (b : (Num) -> Bool)(i) { EXP(2, i) } else { 0 }) + EXP(2, SUC(n)), EXP(2, SUC(n))) == 1"), t15))
 }
-
-///|
-let binary_plus_div_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINARY_PLUS_DIV_POW2")
 
 ///|
 /// `BINARY_PLUS_DIV_POW2`
 pub fn binary_plus_div_pow2() -> @kernel.Thm {
-  binary_plus_div_pow2_c.get()
+  thm_store.get("BINARY_PLUS_DIV_POW2")
 }
 
 ///|
@@ -152,16 +137,13 @@ fn step_8() -> Unit raise {
   let t16 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([@calc_num.arith()]))))
   let t18 = @list.List([@tactics.then_tac(@simp.simp_tac(@list.List([@arith.le()])), t16), t17])
   let t45 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@iterate.nsum_clauses_numseg()]))), t18), t19), t20), t44)
-  binary_unique_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, nsum(op_dot_dot(0, n), (i : Num) => if (b : (Num) -> Bool)(i) { EXP(2, i) } else { 0 }) == nsum(op_dot_dot(0, n), (i : Num) => if (c : (Num) -> Bool)(i) { EXP(2, i) } else { 0 }) → (∀ i : Num, i <= n → b(i) == c(i))"), t45))
+  thm_store.set("BINARY_UNIQUE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, nsum(op_dot_dot(0, n), (i : Num) => if (b : (Num) -> Bool)(i) { EXP(2, i) } else { 0 }) == nsum(op_dot_dot(0, n), (i : Num) => if (c : (Num) -> Bool)(i) { EXP(2, i) } else { 0 }) → (∀ i : Num, i <= n → b(i) == c(i))"), t45))
 }
-
-///|
-let binary_unique_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINARY_UNIQUE_LEMMA")
 
 ///|
 /// `BINARY_UNIQUE_LEMMA`
 pub fn binary_unique_lemma() -> @kernel.Thm {
-  binary_unique_lemma_c.get()
+  thm_store.get("BINARY_UNIQUE_LEMMA")
 }
 
 ///|
@@ -206,31 +188,25 @@ fn step_9() -> Unit raise {
   let t46 = @term_syntax.parse_term("(op_star_us_c : ((Num) -> Bool, (Num) -> Bool, (Num, Num)) -> Bool)((UNIV : (Num) -> Bool), (UNIV : (Num) -> Bool))")
   let t47 = @tactics.trans_tac(@card.card_le_trans())(t46)
   let t78 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([countable()])), t47), @tactics.conj_tac), t49), t50), t51), t52), @tactics.conj_tac), t55), t57), t58), t59), t60), t61), t63), t64), t65), t69), t70), @tactics.strip_tac), t76), t77)
-  countable_repeating_c.set(@tactics.prove(@term_syntax.parse_term("countable(repeating)"), t78))
+  thm_store.set("COUNTABLE_REPEATING", @tactics.prove(@term_syntax.parse_term("countable(repeating)"), t78))
 }
-
-///|
-let countable_repeating_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNTABLE_REPEATING")
 
 ///|
 /// `COUNTABLE_REPEATING`
 pub fn countable_repeating() -> @kernel.Thm {
-  countable_repeating_c.get()
+  thm_store.get("COUNTABLE_REPEATING")
 }
 
 ///|
 /// canonical
 fn step_10() -> Unit raise {
-  canonical_c.set(@pair.new_definition(@term_syntax.parse_term("(canonical : ((Num) -> Bool) -> Bool) == {(s : (Num) -> Bool) | ∀ n : Num, ∃ m : Num, m >= n && !s(m)}")))
+  thm_store.set("canonical", @pair.new_definition(@term_syntax.parse_term("(canonical : ((Num) -> Bool) -> Bool) == {(s : (Num) -> Bool) | ∀ n : Num, ∃ m : Num, m >= n && !s(m)}")))
 }
-
-///|
-let canonical_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("canonical")
 
 ///|
 /// `canonical`
 pub fn canonical() -> @kernel.Thm {
-  canonical_c.get()
+  thm_store.get("canonical")
 }
 
 ///|
@@ -260,16 +236,13 @@ fn step_11() -> Unit raise {
   let t79 = @term_syntax.parse_type("A")
   let t80 = @tactics.mp_tac(@kernel.inst_type(@list.List([(@term_syntax.parse_type("Num"), t79)]), @card.cantor_thm_univ()))
   let t100 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([countable()])), @tactics.strip_tac), t80), t81), t83), @tactics.ants_tac), t85), t89), t91), @tactics.disch_tac), t93), t94), t96), @tactics.conj_tac), t99)
-  uncountable_canonical_c.set(@tactics.prove(@term_syntax.parse_term("!countable(canonical)"), t100))
+  thm_store.set("UNCOUNTABLE_CANONICAL", @tactics.prove(@term_syntax.parse_term("!countable(canonical)"), t100))
 }
-
-///|
-let uncountable_canonical_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNCOUNTABLE_CANONICAL")
 
 ///|
 /// `UNCOUNTABLE_CANONICAL`
 pub fn uncountable_canonical() -> @kernel.Thm {
-  uncountable_canonical_c.get()
+  thm_store.get("UNCOUNTABLE_CANONICAL")
 }
 
 ///|
@@ -285,16 +258,13 @@ fn step_13() -> Unit raise {
   let t102 = @simp.rewrite_tac(@list.List([@analysis.real_le_refl(), @real.real_le_inv_eq()]))
   let t101 = @simp.rewrite_tac(@list.List([]))
   let t104 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@analysis.sum_pos()), @tactics.gen_tac), t101), @class.cond_cases_tac), t102), t103)
-  sum_binsequence_lbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, real_of_num(0) <= sum((m, n), (i : Num) => if (s : (Num) -> Bool)(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) })"), t104))
+  thm_store.set("SUM_BINSEQUENCE_LBOUND", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, real_of_num(0) <= sum((m, n), (i : Num) => if (s : (Num) -> Bool)(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) })"), t104))
 }
-
-///|
-let sum_binsequence_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_BINSEQUENCE_LBOUND")
 
 ///|
 /// `SUM_BINSEQUENCE_LBOUND`
 pub fn sum_binsequence_lbound() -> @kernel.Thm {
-  sum_binsequence_lbound_c.get()
+  thm_store.get("SUM_BINSEQUENCE_LBOUND")
 }
 
 ///|
@@ -310,16 +280,13 @@ fn step_14() -> Unit raise {
   let t106 = @simp.rewrite_tac(@list.List([@arith.add_clauses(), @analysis.real_sub_refl(), @analysis.real_le_refl()]))
   let t105 = @simp.rewrite_tac(@list.List([@analysis.sum()]))
   let t113 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t105), t106), t107), t108), t111), t112), @calc_rat.real_arith_tac)
-  sum_binsequence_ubound_sharp_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ m : Num, ∀ n : Num, sum((m, n), (i : Num) => if s(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) }) <= real_of_num(2) / pow(real_of_num(2), m) - real_of_num(2) / pow(real_of_num(2), m + n)"), t113))
+  thm_store.set("SUM_BINSEQUENCE_UBOUND_SHARP", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ m : Num, ∀ n : Num, sum((m, n), (i : Num) => if s(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) }) <= real_of_num(2) / pow(real_of_num(2), m) - real_of_num(2) / pow(real_of_num(2), m + n)"), t113))
 }
-
-///|
-let sum_binsequence_ubound_sharp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_BINSEQUENCE_UBOUND_SHARP")
 
 ///|
 /// `SUM_BINSEQUENCE_UBOUND_SHARP`
 pub fn sum_binsequence_ubound_sharp() -> @kernel.Thm {
-  sum_binsequence_ubound_sharp_c.get()
+  thm_store.get("SUM_BINSEQUENCE_UBOUND_SHARP")
 }
 
 ///|
@@ -355,32 +322,26 @@ fn step_15() -> Unit raise {
   let t115 = @simp.rewrite_tac(@list.List([@analysis.mr1_bounded()]))
   let t114 = @tactics.match_mp_tac(@analysis.seq_iconv())
   let t139 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@analysis.summable(), @analysis.sums(), @equal.gsym(@analysis.convergent())]))), t114), t115), @tactics.conj_tac), t138)
-  summable_binsequence_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, summable((i : Num) => if s(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) })"), t139))
+  thm_store.set("SUMMABLE_BINSEQUENCE", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, summable((i : Num) => if s(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) })"), t139))
 }
-
-///|
-let summable_binsequence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_BINSEQUENCE")
 
 ///|
 /// `SUMMABLE_BINSEQUENCE`
 pub fn summable_binsequence() -> @kernel.Thm {
-  summable_binsequence_c.get()
+  thm_store.get("SUMMABLE_BINSEQUENCE")
 }
 
 ///|
 /// SUMS_BINSEQUENCE
 fn step_16() -> Unit raise {
   let t140 = @simp.simp_tac(@list.List([@analysis.summable_sum(), summable_binsequence()]))
-  sums_binsequence_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, sums((i : Num) => if s(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) }, suminf((i : Num) => if s(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) }))"), t140))
+  thm_store.set("SUMS_BINSEQUENCE", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, sums((i : Num) => if s(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) }, suminf((i : Num) => if s(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) }))"), t140))
 }
-
-///|
-let sums_binsequence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMS_BINSEQUENCE")
 
 ///|
 /// `SUMS_BINSEQUENCE`
 pub fn sums_binsequence() -> @kernel.Thm {
-  sums_binsequence_c.get()
+  thm_store.get("SUMS_BINSEQUENCE")
 }
 
 ///|
@@ -390,16 +351,13 @@ fn step_17() -> Unit raise {
   let t142 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) <= (b : Real) → (x : Real) <= (a : Real) - b → x <= a")))
   let t141 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_forall()), @tactics.gen_tac))
   let t144 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(sum_binsequence_ubound_sharp()), t141), t142), t143)
-  sum_binsequence_ubound_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ m : Num, ∀ n : Num, sum((m, n), (i : Num) => if s(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) }) <= real_of_num(2) / pow(real_of_num(2), m)"), t144))
+  thm_store.set("SUM_BINSEQUENCE_UBOUND_LE", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ m : Num, ∀ n : Num, sum((m, n), (i : Num) => if s(i) { inv(pow(real_of_num(2), i)) } else { real_of_num(0) }) <= real_of_num(2) / pow(real_of_num(2), m)"), t144))
 }
-
-///|
-let sum_binsequence_ubound_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_BINSEQUENCE_UBOUND_LE")
 
 ///|
 /// `SUM_BINSEQUENCE_UBOUND_LE`
 pub fn sum_binsequence_ubound_le() -> @kernel.Thm {
-  sum_binsequence_ubound_le_c.get()
+  thm_store.get("SUM_BINSEQUENCE_UBOUND_LE")
 }
 
 ///|
@@ -507,16 +465,13 @@ fn step_18() -> Unit raise {
   let t146 = @tactics.exists_tac(@term_syntax.parse_term("sum((0, (n : Num) + 1), (n : Num) => if (t : (Num) -> Bool)(n) { inv(pow(real_of_num(2), n)) } else { real_of_num(0) })"))
   let t145 = @tactics.match_mp_tac(@analysis.real_lte_trans())
   let t228 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t145), t146), @tactics.conj_tac), t162), t163), t170), t171), t172), t173), t174), @tactics.conj_tac), t203), t210), t214), t215), t216), t217), @tactics.conj_tac), t219), t220), t221), t222), t223), @tactics.conj_tac), t227)
-  suminf_inj_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, !s(n) && t(n) && (∀ m : Num, m < n → s(m) == t(m)) && (∀ n : Num, ∃ m : Num, m >= n && !s(m)) → suminf((n : Num) => if s(n) { inv(pow(real_of_num(2), n)) } else { real_of_num(0) }) < suminf((n : Num) => if t(n) { inv(pow(real_of_num(2), n)) } else { real_of_num(0) })"), t228))
+  thm_store.set("SUMINF_INJ_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, !s(n) && t(n) && (∀ m : Num, m < n → s(m) == t(m)) && (∀ n : Num, ∃ m : Num, m >= n && !s(m)) → suminf((n : Num) => if s(n) { inv(pow(real_of_num(2), n)) } else { real_of_num(0) }) < suminf((n : Num) => if t(n) { inv(pow(real_of_num(2), n)) } else { real_of_num(0) })"), t228))
 }
-
-///|
-let suminf_inj_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMINF_INJ_LEMMA")
 
 ///|
 /// `SUMINF_INJ_LEMMA`
 pub fn suminf_inj_lemma() -> @kernel.Thm {
-  suminf_inj_lemma_c.get()
+  thm_store.get("SUMINF_INJ_LEMMA")
 }
 
 ///|
@@ -570,16 +525,13 @@ fn step_19() -> Unit raise {
   let t230 = @simp.rewrite_tac(@list.List([countable()]))
   let t229 = @simp.rewrite_tac(@list.List([@class.contrapos_thm()]))
   let t266 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(uncountable_canonical()), t229), t230), @tactics.disch_tac), t232), t233), t235), t236), t237), t238), t240), t241), @tactics.strip_tac), t242), t244), t245), t246), t254), t255), t256), @tactics.strip_tac), t261), t263), t264), t265)
-  uncountable_reals_c.set(@tactics.prove(@term_syntax.parse_term("!(countable : ((Real) -> Bool) -> Bool)((UNIV : (Real) -> Bool))"), t266))
+  thm_store.set("UNCOUNTABLE_REALS", @tactics.prove(@term_syntax.parse_term("!(countable : ((Real) -> Bool) -> Bool)((UNIV : (Real) -> Bool))"), t266))
 }
-
-///|
-let uncountable_reals_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNCOUNTABLE_REALS")
 
 ///|
 /// `UNCOUNTABLE_REALS`
 pub fn uncountable_reals() -> @kernel.Thm {
-  uncountable_reals_c.get()
+  thm_store.get("UNCOUNTABLE_REALS")
 }
 
 ///|

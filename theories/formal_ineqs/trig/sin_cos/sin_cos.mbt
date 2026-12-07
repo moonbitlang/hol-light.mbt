@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/trig/sin_cos.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/trig/sin_cos")
+
+///|
 /// Formal_ineqs/trig/sin_cos.hl:15
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -10,16 +13,13 @@ fn step_1() -> Unit raise {
 /// cos_pi_2
 fn step_2() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([@transcendentals.cos_sin(), @calc_rat.real_arith(@term_syntax.parse_term("(a : Real) - ((b : Real) + a) == -b")), @transcendentals.sin_neg()]))
-  cos_pi_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, cos(x + pi / real_of_num(2)) == -sin(x)"), t1))
+  thm_store.set("cos_pi_2", @tactics.prove(@term_syntax.parse_term("∀ x : Real, cos(x + pi / real_of_num(2)) == -sin(x)"), t1))
 }
-
-///|
-let cos_pi_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cos_pi_2")
 
 ///|
 /// `Sin_cos.cos_pi_2`
 pub fn cos_pi_2() -> @kernel.Thm {
-  cos_pi_2_c.get()
+  thm_store.get("cos_pi_2")
 }
 
 ///|
@@ -30,16 +30,13 @@ fn step_3() -> Unit raise {
   let t3 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_add())]))
   let t2 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(1) + real_of_num(0)) * -(a : Real) == -a"))]))
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @realanalysis.real_diff_tac), t2), t3), t4), t5)
-  cos_derivatives_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, has_real_derivative((x : Real) => cos(x + real_of_num(n) * (pi / real_of_num(2))), cos(x + real_of_num(n + 1) * (pi / real_of_num(2))), atreal(x))"), t6))
+  thm_store.set("cos_derivatives", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, has_real_derivative((x : Real) => cos(x + real_of_num(n) * (pi / real_of_num(2))), cos(x + real_of_num(n + 1) * (pi / real_of_num(2))), atreal(x))"), t6))
 }
-
-///|
-let cos_derivatives_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cos_derivatives")
 
 ///|
 /// `Sin_cos.cos_derivatives`
 pub fn cos_derivatives() -> @kernel.Thm {
-  cos_derivatives_c.get()
+  thm_store.get("cos_derivatives")
 }
 
 ///|
@@ -93,16 +90,13 @@ fn step_4() -> Unit raise {
   let t9 = @term_syntax.parse_term("(n : Num)")
   let t10 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(i : Num) => (x : Real) => cos(x + real_of_num(i) * (pi / real_of_num(2)))"), t9, t8, t7]), @realanalysis.real_taylor()))
   let t47 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t10), @tactics.ants_tac), t11), t12), t20), t21), t24), @tactics.gen_tac), t25), t26), t39), t42), t45), t46)
-  taylor_cos_raw_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, abs(cos(x) - sum(op_dot_dot(0, n), (k : Num) => if EVEN(k) { pow(-real_of_num(1), DIV(k, 2)) * pow(x, k) / real_of_num(FACT(k)) } else { real_of_num(0) })) <= pow(abs(x), n + 1) / real_of_num(FACT(n + 1))"), t47))
+  thm_store.set("taylor_cos_raw", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, abs(cos(x) - sum(op_dot_dot(0, n), (k : Num) => if EVEN(k) { pow(-real_of_num(1), DIV(k, 2)) * pow(x, k) / real_of_num(FACT(k)) } else { real_of_num(0) })) <= pow(abs(x), n + 1) / real_of_num(FACT(n + 1))"), t47))
 }
-
-///|
-let taylor_cos_raw_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_cos_raw")
 
 ///|
 /// `Sin_cos.taylor_cos_raw`
 pub fn taylor_cos_raw() -> @kernel.Thm {
-  taylor_cos_raw_c.get()
+  thm_store.get("taylor_cos_raw")
 }
 
 ///|
@@ -113,16 +107,13 @@ fn step_5() -> Unit raise {
   let t49 = @term_syntax.parse_term("0")
   let t50 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(f : (Num) -> Real)"), t49, t48]), @iterate.sum_pair()))
   let t52 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t50), t51)
-  sum_pair_from_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ n : Num, sum(op_dot_dot(0, 2 * n + 1), f) == sum(op_dot_dot(0, n), (i : Num) => f(2 * i) + f(2 * i + 1))"), t52))
+  thm_store.set("sum_pair_from_0", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ n : Num, sum(op_dot_dot(0, 2 * n + 1), f) == sum(op_dot_dot(0, n), (i : Num) => f(2 * i) + f(2 * i + 1))"), t52))
 }
-
-///|
-let sum_pair_from_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sum_pair_from_0")
 
 ///|
 /// `Sin_cos.sum_pair_from_0`
 pub fn sum_pair_from_0() -> @kernel.Thm {
-  sum_pair_from_0_c.get()
+  thm_store.get("sum_pair_from_0")
 }
 
 ///|
@@ -157,16 +148,13 @@ fn step_6() -> Unit raise {
   let t53 = @term_syntax.parse_term("2 * (n : Num) + 1")
   let t54 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(x : Real)"), t53]), taylor_cos_raw()))
   let t75 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t54), t55), t59), t61), t64), t68), t70), t73), t74)
-  taylor_cos_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, abs(cos(x) - sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i)) * pow(x, 2 * i))) <= pow(abs(x), 2 * n + 2) / real_of_num(FACT(2 * n + 2))"), t75))
+  thm_store.set("taylor_cos", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, abs(cos(x) - sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i)) * pow(x, 2 * i))) <= pow(abs(x), 2 * n + 2) / real_of_num(FACT(2 * n + 2))"), t75))
 }
-
-///|
-let taylor_cos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_cos")
 
 ///|
 /// `Sin_cos.taylor_cos`
 pub fn taylor_cos() -> @kernel.Thm {
-  taylor_cos_c.get()
+  thm_store.get("taylor_cos")
 }
 
 ///|
@@ -195,16 +183,13 @@ fn step_7() -> Unit raise {
   let t81 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@iterate.sum_sing_numseg()])), t77), t78), t79), t80), @tactics.all_tac])
   let t76 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t96 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t76), t81), t83), t85), t88), t89), t90), t91), t94), t95), @calc_rat.real_arith_tac)
-  cos_poly_upper_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, EVEN(n) → cos(x) <= sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i)) * pow(x, 2 * i))"), t96))
+  thm_store.set("cos_poly_upper_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, EVEN(n) → cos(x) <= sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i)) * pow(x, 2 * i))"), t96))
 }
-
-///|
-let cos_poly_upper_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cos_poly_upper_bound")
 
 ///|
 /// `Sin_cos.cos_poly_upper_bound`
 pub fn cos_poly_upper_bound() -> @kernel.Thm {
-  cos_poly_upper_bound_c.get()
+  thm_store.get("cos_poly_upper_bound")
 }
 
 ///|
@@ -231,32 +216,26 @@ fn step_8() -> Unit raise {
   let t98 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t97 = @tactics.repeat_tac(@tactics.strip_tac)
   let t115 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_even())])), t97), t98), t100), t102), t104), t107), t108), t109), t110), t113), t114), @calc_rat.real_arith_tac)
-  cos_poly_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, ODD(n) → sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i)) * pow(x, 2 * i)) <= cos(x)"), t115))
+  thm_store.set("cos_poly_lower_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, ODD(n) → sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i)) * pow(x, 2 * i)) <= cos(x)"), t115))
 }
-
-///|
-let cos_poly_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cos_poly_lower_bound")
 
 ///|
 /// `Sin_cos.cos_poly_lower_bound`
 pub fn cos_poly_lower_bound() -> @kernel.Thm {
-  cos_poly_lower_bound_c.get()
+  thm_store.get("cos_poly_lower_bound")
 }
 
 ///|
 /// sin_pi_2
 fn step_9() -> Unit raise {
   let t116 = @simp.rewrite_tac(@list.List([@transcendentals.sin_cos(), @calc_rat.real_arith(@term_syntax.parse_term("(a : Real) - ((b : Real) + a) == -b")), @transcendentals.cos_neg()]))
-  sin_pi_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, sin(x + pi / real_of_num(2)) == cos(x)"), t116))
+  thm_store.set("sin_pi_2", @tactics.prove(@term_syntax.parse_term("∀ x : Real, sin(x + pi / real_of_num(2)) == cos(x)"), t116))
 }
-
-///|
-let sin_pi_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sin_pi_2")
 
 ///|
 /// `Sin_cos.sin_pi_2`
 pub fn sin_pi_2() -> @kernel.Thm {
-  sin_pi_2_c.get()
+  thm_store.get("sin_pi_2")
 }
 
 ///|
@@ -267,16 +246,13 @@ fn step_10() -> Unit raise {
   let t118 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_add())]))
   let t117 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(1) + real_of_num(0)) * (a : Real) == a"))]))
   let t121 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @realanalysis.real_diff_tac), t117), t118), t119), t120)
-  sin_derivatives_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, has_real_derivative((x : Real) => sin(x + real_of_num(n) * (pi / real_of_num(2))), sin(x + real_of_num(n + 1) * (pi / real_of_num(2))), atreal(x))"), t121))
+  thm_store.set("sin_derivatives", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, has_real_derivative((x : Real) => sin(x + real_of_num(n) * (pi / real_of_num(2))), sin(x + real_of_num(n + 1) * (pi / real_of_num(2))), atreal(x))"), t121))
 }
-
-///|
-let sin_derivatives_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sin_derivatives")
 
 ///|
 /// `Sin_cos.sin_derivatives`
 pub fn sin_derivatives() -> @kernel.Thm {
-  sin_derivatives_c.get()
+  thm_store.get("sin_derivatives")
 }
 
 ///|
@@ -333,16 +309,13 @@ fn step_11() -> Unit raise {
   let t124 = @term_syntax.parse_term("(n : Num)")
   let t125 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(i : Num) => (x : Real) => sin(x + real_of_num(i) * (pi / real_of_num(2)))"), t124, t123, t122]), @realanalysis.real_taylor()))
   let t165 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t125), @tactics.ants_tac), t126), t127), t135), t136), t139), @tactics.gen_tac), t140), t141), t157), t160), t163), t164)
-  taylor_sin_raw_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, abs(sin(x) - sum(op_dot_dot(0, n), (k : Num) => if ODD(k) { pow(-real_of_num(1), DIV(k, 2)) * pow(x, k) / real_of_num(FACT(k)) } else { real_of_num(0) })) <= pow(abs(x), n + 1) / real_of_num(FACT(n + 1))"), t165))
+  thm_store.set("taylor_sin_raw", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, abs(sin(x) - sum(op_dot_dot(0, n), (k : Num) => if ODD(k) { pow(-real_of_num(1), DIV(k, 2)) * pow(x, k) / real_of_num(FACT(k)) } else { real_of_num(0) })) <= pow(abs(x), n + 1) / real_of_num(FACT(n + 1))"), t165))
 }
-
-///|
-let taylor_sin_raw_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_sin_raw")
 
 ///|
 /// `Sin_cos.taylor_sin_raw`
 pub fn taylor_sin_raw() -> @kernel.Thm {
-  taylor_sin_raw_c.get()
+  thm_store.get("taylor_sin_raw")
 }
 
 ///|
@@ -384,16 +357,13 @@ fn step_12() -> Unit raise {
   let t166 = @term_syntax.parse_term("2 * (n : Num) + 2")
   let t167 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(x : Real)"), t166]), taylor_sin_raw()))
   let t195 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t167), t170), t177), t178), t181), t182), t186), t189), t192), t193), t194)
-  taylor_sin_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, abs(sin(x) - sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i + 1)) * pow(x, 2 * i + 1))) <= pow(abs(x), 2 * n + 3) / real_of_num(FACT(2 * n + 3))"), t195))
+  thm_store.set("taylor_sin", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, abs(sin(x) - sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i + 1)) * pow(x, 2 * i + 1))) <= pow(abs(x), 2 * n + 3) / real_of_num(FACT(2 * n + 3))"), t195))
 }
-
-///|
-let taylor_sin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_sin")
 
 ///|
 /// `Sin_cos.taylor_sin`
 pub fn taylor_sin() -> @kernel.Thm {
-  taylor_sin_c.get()
+  thm_store.get("taylor_sin")
 }
 
 ///|
@@ -425,16 +395,13 @@ fn step_13() -> Unit raise {
   let t204 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(x : Real)"), t197]), taylor_sin_raw())), t198), t199), t200), t201), t202), t203), @calc_rat.real_arith_tac), @tactics.all_tac])
   let t196 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t219 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t196), t204), t206), t208), t211), t212), t213), t214), t217), t218), @calc_rat.real_arith_tac)
-  sin_pos_poly_upper_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && EVEN(n) → sin(x) <= sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i + 1)) * pow(x, 2 * i + 1))"), t219))
+  thm_store.set("sin_pos_poly_upper_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && EVEN(n) → sin(x) <= sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i + 1)) * pow(x, 2 * i + 1))"), t219))
 }
-
-///|
-let sin_pos_poly_upper_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sin_pos_poly_upper_bound")
 
 ///|
 /// `Sin_cos.sin_pos_poly_upper_bound`
 pub fn sin_pos_poly_upper_bound() -> @kernel.Thm {
-  sin_pos_poly_upper_bound_c.get()
+  thm_store.get("sin_pos_poly_upper_bound")
 }
 
 ///|
@@ -461,16 +428,13 @@ fn step_14() -> Unit raise {
   let t221 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t220 = @tactics.repeat_tac(@tactics.strip_tac)
   let t238 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_even())])), t220), t221), t223), t225), t227), t230), t231), t232), t233), t236), t237), @calc_rat.real_arith_tac)
-  sin_pos_poly_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && ODD(n) → sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i + 1)) * pow(x, 2 * i + 1)) <= sin(x)"), t238))
+  thm_store.set("sin_pos_poly_lower_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && ODD(n) → sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i + 1)) * pow(x, 2 * i + 1)) <= sin(x)"), t238))
 }
-
-///|
-let sin_pos_poly_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sin_pos_poly_lower_bound")
 
 ///|
 /// `Sin_cos.sin_pos_poly_lower_bound`
 pub fn sin_pos_poly_lower_bound() -> @kernel.Thm {
-  sin_pos_poly_lower_bound_c.get()
+  thm_store.get("sin_pos_poly_lower_bound")
 }
 
 ///|
@@ -505,16 +469,13 @@ fn step_15() -> Unit raise {
     }
   })
   let t260 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t242), t250), t252), t253), t256), t257), t258), t259)
-  sin_neg_poly_upper_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, x <= real_of_num(0) && ODD(n) → sin(x) <= sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i + 1)) * pow(x, 2 * i + 1))"), t260))
+  thm_store.set("sin_neg_poly_upper_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, x <= real_of_num(0) && ODD(n) → sin(x) <= sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i + 1)) * pow(x, 2 * i + 1))"), t260))
 }
-
-///|
-let sin_neg_poly_upper_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sin_neg_poly_upper_bound")
 
 ///|
 /// `Sin_cos.sin_neg_poly_upper_bound`
 pub fn sin_neg_poly_upper_bound() -> @kernel.Thm {
-  sin_neg_poly_upper_bound_c.get()
+  thm_store.get("sin_neg_poly_upper_bound")
 }
 
 ///|
@@ -549,16 +510,13 @@ fn step_16() -> Unit raise {
     }
   })
   let t282 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t264), t272), t274), t275), t278), t279), t280), t281)
-  sin_neg_poly_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, x <= real_of_num(0) && EVEN(n) → sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i + 1)) * pow(x, 2 * i + 1)) <= sin(x)"), t282))
+  thm_store.set("sin_neg_poly_lower_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, x <= real_of_num(0) && EVEN(n) → sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(FACT(2 * i + 1)) * pow(x, 2 * i + 1)) <= sin(x)"), t282))
 }
-
-///|
-let sin_neg_poly_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sin_neg_poly_lower_bound")
 
 ///|
 /// `Sin_cos.sin_neg_poly_lower_bound`
 pub fn sin_neg_poly_lower_bound() -> @kernel.Thm {
-  sin_neg_poly_lower_bound_c.get()
+  thm_store.get("sin_neg_poly_lower_bound")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream wf.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("wf")
+
+///|
 /// wf.ml:16
 fn step_1() -> Unit {
   @printer.parse_as_infix("<<", (12L, "right"))
@@ -9,7 +12,7 @@ fn step_1() -> Unit {
 ///|
 /// WF
 fn step_2() -> Unit raise {
-  wf_c.set(
+  thm_store.set("WF",
     @pair.new_definition(
       @term_syntax.parse_term("(WF : ((A, A) -> Bool) -> Bool)((op_lt_lt : (A, A) -> Bool)) == (∀ P : (A) -> Bool, (∃ x : A, P(x)) → (∃ x : A, P(x) && (∀ y : A, op_lt_lt(y, x) → !P(y))))"),
     ),
@@ -17,12 +20,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let wf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF")
-
-///|
 /// `WF`
 pub fn wf() -> @kernel.Thm {
-  wf_c.get()
+  thm_store.get("WF")
 }
 
 ///|
@@ -30,7 +30,7 @@ pub fn wf() -> @kernel.Thm {
 fn step_3() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([]))
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([wf()])), t1)
-  wf_eq_c.set(
+  thm_store.set("WF_EQ",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) == (∀ P : (A) -> Bool, (∃ x : A, P(x)) == (∃ x : A, P(x) && (∀ y : A, op_lt_lt(y, x) → !P(y))))"),
       t2,
@@ -39,12 +39,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let wf_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_EQ")
-
-///|
 /// `WF_EQ`
 pub fn wf_eq() -> @kernel.Thm {
-  wf_eq_c.get()
+  thm_store.get("WF_EQ")
 }
 
 ///|
@@ -140,7 +137,7 @@ fn step_4() -> Unit raise {
     ),
     t11,
   )
-  wf_ind_c.set(
+  thm_store.set("WF_IND",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) == (∀ P : (A) -> Bool, (∀ x : A, (∀ y : A, op_lt_lt(y, x) → P(y)) → P(x)) → (∀ x : A, P(x)))"),
       t12,
@@ -149,12 +146,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let wf_ind_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_IND")
-
-///|
 /// `WF_IND`
 pub fn wf_ind() -> @kernel.Thm {
-  wf_ind_c.get()
+  thm_store.get("WF_IND")
 }
 
 ///|
@@ -457,7 +451,7 @@ fn step_5() -> Unit raise {
     ),
     t44,
   )
-  wf_dchain_c.set(
+  thm_store.set("WF_DCHAIN",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) == !(∃ s : (Num) -> A, ∀ n : Num, op_lt_lt(s(SUC(n)), s(n)))"),
       t45,
@@ -466,12 +460,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let wf_dchain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_DCHAIN")
-
-///|
 /// `WF_DCHAIN`
 pub fn wf_dchain() -> @kernel.Thm {
-  wf_dchain_c.get()
+  thm_store.get("WF_DCHAIN")
 }
 
 ///|
@@ -511,7 +502,7 @@ fn step_6() -> Unit raise {
     ),
     t51,
   )
-  wf_dhain_transitive_c.set(
+  thm_store.set("WF_DHAIN_TRANSITIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, (∀ x : A, ∀ y : A, ∀ z : A, `<<`(x, y) && `<<`(y, z) → `<<`(x, z)) → WF(`<<`) == !(∃ s : (Num) -> A, ∀ i : Num, ∀ j : Num, i < j → `<<`(s(j), s(i)))"),
       t52,
@@ -520,14 +511,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let wf_dhain_transitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WF_DHAIN_TRANSITIVE",
-)
-
-///|
 /// `WF_DHAIN_TRANSITIVE`
 pub fn wf_dhain_transitive() -> @kernel.Thm {
-  wf_dhain_transitive_c.get()
+  thm_store.get("WF_DHAIN_TRANSITIVE")
 }
 
 ///|
@@ -601,7 +587,7 @@ fn step_7() -> Unit raise {
     ),
     t60,
   )
-  wf_urec_c.set(
+  thm_store.set("WF_UREC",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) → (∀ H : ((A) -> B, A) -> B, (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ x : A, (∀ z : A, op_lt_lt(z, x) → f(z) == g(z)) → H(f, x) == H(g, x)) → (∀ f : (A) -> B, ∀ g : (A) -> B, (∀ x : A, f(x) == H(f, x)) && (∀ x : A, g(x) == H(g, x)) → f == g))"),
       t61,
@@ -610,12 +596,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let wf_urec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_UREC")
-
-///|
 /// `WF_UREC`
 pub fn wf_urec() -> @kernel.Thm {
-  wf_urec_c.get()
+  thm_store.get("WF_UREC")
 }
 
 ///|
@@ -1022,7 +1005,7 @@ fn step_8() -> Unit raise {
     ),
     t92,
   )
-  wf_urec_wf_c.set(
+  thm_store.set("WF_UREC_WF",
     @tactics.prove(
       @term_syntax.parse_term("(∀ H : ((A) -> Bool, A) -> Bool, (∀ f : (A) -> Bool, ∀ g : (A) -> Bool, ∀ x : A, (∀ z : A, (op_lt_lt : (A, A) -> Bool)(z, x) → f(z) == g(z)) → H(f, x) == H(g, x)) → (∀ f : (A) -> Bool, ∀ g : (A) -> Bool, (∀ x : A, f(x) == H(f, x)) && (∀ x : A, g(x) == H(g, x)) → f == g)) → WF(op_lt_lt)"),
       t93,
@@ -1031,12 +1014,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let wf_urec_wf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_UREC_WF")
-
-///|
 /// `WF_UREC_WF`
 pub fn wf_urec_wf() -> @kernel.Thm {
-  wf_urec_wf_c.get()
+  thm_store.get("WF_UREC_WF")
 }
 
 ///|
@@ -1182,7 +1162,7 @@ fn step_9() -> Unit raise {
     ),
     t111,
   )
-  wf_rec_invariant_c.set(
+  thm_store.set("WF_REC_INVARIANT",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) → (∀ H : ((A) -> B, A) -> B, ∀ S : (A, B) -> Bool, (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ x : A, (∀ z : A, op_lt_lt(z, x) → f(z) == g(z) && S(z, f(z))) → H(f, x) == H(g, x) && S(x, H(f, x))) → (∃ f : (A) -> B, ∀ x : A, f(x) == H(f, x)))"),
       t112,
@@ -1191,14 +1171,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let wf_rec_invariant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WF_REC_INVARIANT",
-)
-
-///|
 /// `WF_REC_INVARIANT`
 pub fn wf_rec_invariant() -> @kernel.Thm {
-  wf_rec_invariant_c.get()
+  thm_store.get("WF_REC_INVARIANT")
 }
 
 ///|
@@ -1237,7 +1212,7 @@ fn step_10() -> Unit raise {
     ),
     t117,
   )
-  wf_rec_c.set(
+  thm_store.set("WF_REC",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) → (∀ H : ((A) -> B, A) -> B, (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ x : A, (∀ z : A, op_lt_lt(z, x) → f(z) == g(z)) → H(f, x) == H(g, x)) → (∃ f : (A) -> B, ∀ x : A, f(x) == H(f, x)))"),
       t118,
@@ -1246,12 +1221,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let wf_rec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_REC")
-
-///|
 /// `WF_REC`
 pub fn wf_rec() -> @kernel.Thm {
-  wf_rec_c.get()
+  thm_store.get("WF_REC")
 }
 
 ///|
@@ -1826,7 +1798,7 @@ fn step_11() -> Unit raise {
     ),
     t179,
   )
-  wf_rec_wf_c.set(
+  thm_store.set("WF_REC_WF",
     @tactics.prove(
       @term_syntax.parse_term("(∀ H : ((A) -> Num, A) -> Num, (∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ x : A, (∀ z : A, (op_lt_lt : (A, A) -> Bool)(z, x) → f(z) == g(z)) → H(f, x) == H(g, x)) → (∃ f : (A) -> Num, ∀ x : A, f(x) == H(f, x))) → WF(op_lt_lt)"),
       t180,
@@ -1835,19 +1807,16 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let wf_rec_wf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_REC_WF")
-
-///|
 /// `WF_REC_WF`
 pub fn wf_rec_wf() -> @kernel.Thm {
-  wf_rec_wf_c.get()
+  thm_store.get("WF_REC_WF")
 }
 
 ///|
 /// WF_EREC
 fn step_12() -> Unit raise {
   let t181 = @meson.meson_tac(@list.List([wf_rec(), wf_urec()]))
-  wf_erec_c.set(
+  thm_store.set("WF_EREC",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) → (∀ H : ((A) -> B, A) -> B, (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ x : A, (∀ z : A, op_lt_lt(z, x) → f(z) == g(z)) → H(f, x) == H(g, x)) → existsunique((f : (A) -> B) => ∀ x : A, f(x) == H(f, x)))"),
       t181,
@@ -1856,12 +1825,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let wf_erec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_EREC")
-
-///|
 /// `WF_EREC`
 pub fn wf_erec() -> @kernel.Thm {
-  wf_erec_c.get()
+  thm_store.get("WF_EREC")
 }
 
 ///|
@@ -2040,7 +2006,7 @@ fn step_13() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t185),
     t203,
   )
-  wf_rec_exists_c.set(
+  thm_store.set("WF_REC_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) → (∀ P : ((A) -> B, A, B) -> Bool, (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ x : A, ∀ y : B, (∀ z : A, op_lt_lt(z, x) → f(z) == g(z)) → P(f, x, y) == P(g, x, y)) && (∀ f : (A) -> B, ∀ x : A, (∀ z : A, op_lt_lt(z, x) → P(f, z, f(z))) → (∃ y : B, P(f, x, y))) → (∃ f : (A) -> B, ∀ x : A, P(f, x, f(x))))"),
       t204,
@@ -2049,12 +2015,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let wf_rec_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_REC_EXISTS")
-
-///|
 /// `WF_REC_EXISTS`
 pub fn wf_rec_exists() -> @kernel.Thm {
-  wf_rec_exists_c.get()
+  thm_store.get("WF_REC_EXISTS")
 }
 
 ///|
@@ -2234,7 +2197,7 @@ fn step_15() -> Unit raise {
     ),
     t218,
   )
-  wf_subset_c.set(
+  thm_store.set("WF_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ `<<<` : (A, A) -> Bool, (∀ x : A, ∀ y : A, `<<`(x, y) → `<<<`(x, y)) && WF(`<<<`) → WF(`<<`)"),
       t219,
@@ -2243,12 +2206,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let wf_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_SUBSET")
-
-///|
 /// `WF_SUBSET`
 pub fn wf_subset() -> @kernel.Thm {
-  wf_subset_c.get()
+  thm_store.get("WF_SUBSET")
 }
 
 ///|
@@ -2262,7 +2222,7 @@ fn step_16() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t220),
     t221,
   )
-  wf_restrict_c.set(
+  thm_store.set("WF_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ P : (A) -> Bool, WF(`<<`) → WF((x : A) => (y : A) => P(x) && P(y) && `<<`(x, y))"),
       t222,
@@ -2271,12 +2231,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let wf_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_RESTRICT")
-
-///|
 /// `WF_RESTRICT`
 pub fn wf_restrict() -> @kernel.Thm {
-  wf_restrict_c.get()
+  thm_store.get("WF_RESTRICT")
 }
 
 ///|
@@ -2374,7 +2331,7 @@ fn step_17() -> Unit raise {
     ),
     t234,
   )
-  wf_measure_gen_c.set(
+  thm_store.set("WF_MEASURE_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (B, B) -> Bool, ∀ m : (A) -> B, WF(`<<`) → WF((x : A) => (x' : A) => `<<`(m(x), m(x')))"),
       t235,
@@ -2383,12 +2340,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let wf_measure_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_MEASURE_GEN")
-
-///|
 /// `WF_MEASURE_GEN`
 pub fn wf_measure_gen() -> @kernel.Thm {
-  wf_measure_gen_c.get()
+  thm_store.get("WF_MEASURE_GEN")
 }
 
 ///|
@@ -2966,7 +2920,7 @@ fn step_18() -> Unit raise {
     ),
     t299,
   )
-  wf_lex_dependent_c.set(
+  thm_store.set("WF_LEX_DEPENDENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, B, B) -> Bool, WF(R) && (∀ a : A, WF(S(a))) → WF(fn { (r1, s1) => fn { (r2, s2) => R(r1, r2) || r1 == r2 && S(r1, s1, s2) } })"),
       t300,
@@ -2975,21 +2929,16 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let wf_lex_dependent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WF_LEX_DEPENDENT",
-)
-
-///|
 /// `WF_LEX_DEPENDENT`
 pub fn wf_lex_dependent() -> @kernel.Thm {
-  wf_lex_dependent_c.get()
+  thm_store.get("WF_LEX_DEPENDENT")
 }
 
 ///|
 /// WF_LEX
 fn step_19() -> Unit raise {
   let t301 = @simp.simp_tac(@list.List([wf_lex_dependent(), @class.eta_ax()]))
-  wf_lex_c.set(
+  thm_store.set("WF_LEX",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (B, B) -> Bool, WF(R) && WF(S) → WF(fn { (r1, s1) => fn { (r2, s2) => R(r1, r2) || r1 == r2 && S(s1, s2) } })"),
       t301,
@@ -2998,12 +2947,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let wf_lex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_LEX")
-
-///|
 /// `WF_LEX`
 pub fn wf_lex() -> @kernel.Thm {
-  wf_lex_c.get()
+  thm_store.get("WF_LEX")
 }
 
 ///|
@@ -3035,7 +2981,7 @@ fn step_20() -> Unit raise {
     ),
     t306,
   )
-  wf_pointwise_c.set(
+  thm_store.set("WF_POINTWISE",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) && WF((op_lt_lt_lt : (B, B) -> Bool)) → WF(fn { (x1, y1) => fn { (x2, y2) => op_lt_lt(x1, x2) && op_lt_lt_lt(y1, y2) } })"),
       t307,
@@ -3044,35 +2990,29 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let wf_pointwise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_POINTWISE")
-
-///|
 /// `WF_POINTWISE`
 pub fn wf_pointwise() -> @kernel.Thm {
-  wf_pointwise_c.get()
+  thm_store.get("WF_POINTWISE")
 }
 
 ///|
 /// WF_num
 fn step_21() -> Unit raise {
   let t308 = @simp.rewrite_tac(@list.List([wf_ind(), @arith.num_wf()]))
-  wf_num_c.set(@tactics.prove(@term_syntax.parse_term("WF(op_lt)"), t308))
+  thm_store.set("WF_num", @tactics.prove(@term_syntax.parse_term("WF(op_lt)"), t308))
 }
-
-///|
-let wf_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_num")
 
 ///|
 /// `WF_num`
 pub fn wf_num() -> @kernel.Thm {
-  wf_num_c.get()
+  thm_store.get("WF_num")
 }
 
 ///|
 /// WF_REC_num
 fn step_22() -> Unit raise {
   let t309 = @tactics.match_accept_tac(@drule.match_mp(wf_rec())(wf_num()))
-  wf_rec_num_c.set(
+  thm_store.set("WF_REC_num",
     @tactics.prove(
       @term_syntax.parse_term("∀ H : ((Num) -> A, Num) -> A, (∀ f : (Num) -> A, ∀ g : (Num) -> A, ∀ n : Num, (∀ m : Num, m < n → f(m) == g(m)) → H(f, n) == H(g, n)) → (∃ f : (Num) -> A, ∀ n : Num, f(n) == H(f, n))"),
       t309,
@@ -3081,18 +3021,15 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let wf_rec_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_REC_num")
-
-///|
 /// `WF_REC_num`
 pub fn wf_rec_num() -> @kernel.Thm {
-  wf_rec_num_c.get()
+  thm_store.get("WF_REC_num")
 }
 
 ///|
 /// MEASURE
 fn step_23() -> Unit raise {
-  measure_c.set(
+  thm_store.set("MEASURE",
     @pair.new_definition(
       @term_syntax.parse_term("(MEASURE : ((A) -> Num, A, A) -> Bool)((m : (A) -> Num)) == ((x : A) => (y : A) => m(x) < m(y))"),
     ),
@@ -3100,12 +3037,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let measure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURE")
-
-///|
 /// `MEASURE`
 pub fn measure() -> @kernel.Thm {
-  measure_c.get()
+  thm_store.get("MEASURE")
 }
 
 ///|
@@ -3121,18 +3055,15 @@ fn step_24() -> Unit raise {
     ),
     t312,
   )
-  wf_measure_c.set(
+  thm_store.set("WF_MEASURE",
     @tactics.prove(@term_syntax.parse_term("∀ m : (A) -> Num, WF(MEASURE(m))"), t313),
   )
 }
 
 ///|
-let wf_measure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_MEASURE")
-
-///|
 /// `WF_MEASURE`
 pub fn wf_measure() -> @kernel.Thm {
-  wf_measure_c.get()
+  thm_store.get("WF_MEASURE")
 }
 
 ///|
@@ -3142,7 +3073,7 @@ fn step_25() -> Unit raise {
     @list.List([@arith.not_le(), @arith.lte_trans(), @arith.lt_refl()]),
   )
   let t315 = @tactics.then_tac(@simp.rewrite_tac(@list.List([measure()])), t314)
-  measure_le_c.set(
+  thm_store.set("MEASURE_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : (A) -> Num, (∀ y : A, MEASURE(m, y, (a : A)) → MEASURE(m, y, (b : A))) == (m(a) <= m(b))"),
       t315,
@@ -3151,12 +3082,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let measure_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURE_LE")
-
-///|
 /// `MEASURE_LE`
 pub fn measure_le() -> @kernel.Thm {
-  measure_le_c.get()
+  thm_store.get("MEASURE_LE")
 }
 
 ///|
@@ -3315,7 +3243,7 @@ fn step_26() -> Unit raise {
     ),
     t330,
   )
-  wf_antisym_c.set(
+  thm_store.set("WF_ANTISYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ x : A, ∀ y : A, WF(`<<`) → !(`<<`(x, y) && `<<`(y, x))"),
       t331,
@@ -3324,46 +3252,37 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let wf_antisym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_ANTISYM")
-
-///|
 /// `WF_ANTISYM`
 pub fn wf_antisym() -> @kernel.Thm {
-  wf_antisym_c.get()
+  thm_store.get("WF_ANTISYM")
 }
 
 ///|
 /// WF_REFL
 fn step_27() -> Unit raise {
   let t332 = @meson.meson_tac(@list.List([wf_antisym()]))
-  wf_refl_c.set(
+  thm_store.set("WF_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ x : A, WF((op_lt_lt : (A, A) -> Bool)) → !op_lt_lt(x, x)"), t332),
   )
 }
 
 ///|
-let wf_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_REFL")
-
-///|
 /// `WF_REFL`
 pub fn wf_refl() -> @kernel.Thm {
-  wf_refl_c.get()
+  thm_store.get("WF_REFL")
 }
 
 ///|
 /// WF_FALSE
 fn step_28() -> Unit raise {
   let t333 = @simp.rewrite_tac(@list.List([wf()]))
-  wf_false_c.set(@tactics.prove(@term_syntax.parse_term("WF((x : A) => (y : A) => false)"), t333))
+  thm_store.set("WF_FALSE", @tactics.prove(@term_syntax.parse_term("WF((x : A) => (y : A) => false)"), t333))
 }
-
-///|
-let wf_false_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_FALSE")
 
 ///|
 /// `WF_FALSE`
 pub fn wf_false() -> @kernel.Thm {
-  wf_false_c.get()
+  thm_store.get("WF_FALSE")
 }
 
 ///|
@@ -3576,7 +3495,7 @@ fn step_29() -> Unit raise {
     ),
     t359,
   )
-  minimal_bad_sequence_c.set(
+  thm_store.set("MINIMAL_BAD_SEQUENCE",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ bad : ((Num) -> A) -> Bool, WF(`<<`) && (∀ x : (Num) -> A, !bad(x) → (∃ n : Num, ∀ y : (Num) -> A, (∀ k : Num, k < n → y(k) == x(k)) → !bad(y))) && (∃ x : (Num) -> A, bad(x)) → (∃ y : (Num) -> A, bad(y) && (∀ z : (Num) -> A, ∀ n : Num, bad(z) && (∀ k : Num, k < n → z(k) == y(k)) → !`<<`(z(n), y(n))))"),
       t360,
@@ -3585,14 +3504,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let minimal_bad_sequence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MINIMAL_BAD_SEQUENCE",
-)
-
-///|
 /// `MINIMAL_BAD_SEQUENCE`
 pub fn minimal_bad_sequence() -> @kernel.Thm {
-  minimal_bad_sequence_c.get()
+  thm_store.get("MINIMAL_BAD_SEQUENCE")
 }
 
 ///|
@@ -3810,7 +3724,7 @@ fn step_30() -> Unit raise {
     ),
     t391,
   )
-  wf_rec_tail_c.set(
+  thm_store.set("WF_REC_TAIL",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ g : (A) -> A, ∀ h : (A) -> B, ∃ f : (A) -> B, ∀ x : A, f(x) == (if P(x) { f(g(x)) } else { h(x) })"),
       t392,
@@ -3819,12 +3733,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let wf_rec_tail_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_REC_TAIL")
-
-///|
 /// `WF_REC_TAIL`
 pub fn wf_rec_tail() -> @kernel.Thm {
-  wf_rec_tail_c.get()
+  thm_store.get("WF_REC_TAIL")
 }
 
 ///|
@@ -4251,7 +4162,7 @@ fn step_31() -> Unit raise {
     ),
     t443,
   )
-  wf_rec_tail_general_c.set(
+  thm_store.set("WF_REC_TAIL_GENERAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A) -> B, A) -> Bool, ∀ G : ((A) -> B, A) -> A, ∀ H : ((A) -> B, A) -> B, WF((op_lt_lt : (A, A) -> Bool)) && (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ x : A, (∀ z : A, op_lt_lt(z, x) → f(z) == g(z)) → P(f, x) == P(g, x) && G(f, x) == G(g, x) && H(f, x) == H(g, x)) && (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ x : A, (∀ z : A, op_lt_lt(z, x) → f(z) == g(z)) → H(f, x) == H(g, x)) && (∀ f : (A) -> B, ∀ x : A, ∀ y : A, P(f, x) && op_lt_lt(y, G(f, x)) → op_lt_lt(y, x)) → (∃ f : (A) -> B, ∀ x : A, f(x) == (if P(f, x) { f(G(f, x)) } else { H(f, x) }))"),
       t444,
@@ -4260,14 +4171,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let wf_rec_tail_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WF_REC_TAIL_GENERAL",
-)
-
-///|
 /// `WF_REC_TAIL_GENERAL`
 pub fn wf_rec_tail_general() -> @kernel.Thm {
-  wf_rec_tail_general_c.get()
+  thm_store.get("WF_REC_TAIL_GENERAL")
 }
 
 ///|

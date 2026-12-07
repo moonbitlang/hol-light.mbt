@@ -1,18 +1,18 @@
 // Translated from upstream Examples/complexpolygon.ml; edit this file directly.
 
 ///|
-/// circle_group
-fn step_1() -> Unit raise {
-  circle_group_c.set(@pair.new_definition(@term_syntax.parse_term("(circle_group : Group[Cart[Real, 2]]) == group(({(z : Cart[Real, 2]) | norm(z) == real_of_num(1)}, Cx(real_of_num(1)), inv, op_star))")))
-}
+let thm_store : @theory.Store = @theory.store("Examples/complexpolygon")
 
 ///|
-let circle_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("circle_group")
+/// circle_group
+fn step_1() -> Unit raise {
+  thm_store.set("circle_group", @pair.new_definition(@term_syntax.parse_term("(circle_group : Group[Cart[Real, 2]]) == group(({(z : Cart[Real, 2]) | norm(z) == real_of_num(1)}, Cx(real_of_num(1)), inv, op_star))")))
+}
 
 ///|
 /// `circle_group`
 pub fn circle_group() -> @kernel.Thm {
-  circle_group_c.get()
+  thm_store.get("circle_group")
 }
 
 ///|
@@ -37,32 +37,26 @@ fn step_2() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm(), @complexes.complex_mul_lid(), @complexes.complex_mul_rid()]))
   let t1 = @simp.rewrite_tac(@list.List([circle_group(), @equal.gsym(@bool.conjunct2(@grouptheory.group_tybij()))]))
   let t16 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@grouptheory.group_carrier(), @grouptheory.group_id(), @grouptheory.group_inv(), @grouptheory.group_mul(), @equal.gsym(@pair.pair_eq())])), t1), t2), t3), t4), t5), t6), t7), t8), t10), t14), t15)
-  circle_group_v1_c.set(@tactics.prove(@term_syntax.parse_term("group_carrier(circle_group) == {(z : Cart[Real, 2]) | norm(z) == real_of_num(1)} && group_id(circle_group) == Cx(real_of_num(1)) && group_inv(circle_group) == inv && group_mul(circle_group) == op_star"), t16))
+  thm_store.set("CIRCLE_GROUP", @tactics.prove(@term_syntax.parse_term("group_carrier(circle_group) == {(z : Cart[Real, 2]) | norm(z) == real_of_num(1)} && group_id(circle_group) == Cx(real_of_num(1)) && group_inv(circle_group) == inv && group_mul(circle_group) == op_star"), t16))
 }
-
-///|
-let circle_group_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CIRCLE_GROUP")
 
 ///|
 /// `CIRCLE_GROUP`
 pub fn circle_group_v1() -> @kernel.Thm {
-  circle_group_v1_c.get()
+  thm_store.get("CIRCLE_GROUP")
 }
 
 ///|
 /// ABELIAN_CIRCLE_GROUP
 fn step_3() -> Unit raise {
   let t17 = @simp.rewrite_tac(@list.List([@grouptheory.abelian_group(), circle_group_v1(), @complexes.complex_mul_sym()]))
-  abelian_circle_group_c.set(@tactics.prove(@term_syntax.parse_term("abelian_group(circle_group)"), t17))
+  thm_store.set("ABELIAN_CIRCLE_GROUP", @tactics.prove(@term_syntax.parse_term("abelian_group(circle_group)"), t17))
 }
-
-///|
-let abelian_circle_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABELIAN_CIRCLE_GROUP")
 
 ///|
 /// `ABELIAN_CIRCLE_GROUP`
 pub fn abelian_circle_group() -> @kernel.Thm {
-  abelian_circle_group_c.get()
+  thm_store.get("ABELIAN_CIRCLE_GROUP")
 }
 
 ///|
@@ -70,16 +64,13 @@ pub fn abelian_circle_group() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   let t18 = @simp.asm_rewrite_tac(@list.List([@grouptheory.group_pow(), circle_group_v1(), @complexes.complex_pow()]))
   let t19 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t18)
-  group_pow_circle_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ n : Num, group_pow(circle_group, z, n) == pow(z, n)"), t19))
+  thm_store.set("GROUP_POW_CIRCLE_GROUP", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ n : Num, group_pow(circle_group, z, n) == pow(z, n)"), t19))
 }
-
-///|
-let group_pow_circle_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_POW_CIRCLE_GROUP")
 
 ///|
 /// `GROUP_POW_CIRCLE_GROUP`
 pub fn group_pow_circle_group() -> @kernel.Thm {
-  group_pow_circle_group_c.get()
+  thm_store.get("GROUP_POW_CIRCLE_GROUP")
 }
 
 ///|
@@ -111,16 +102,13 @@ fn step_5() -> Unit raise {
   let t21 = @simp.asm_simp_tac(@list.List([@grouptheory.cyclic_group_element_order(), @grouptheory.carrier_subgroup_generated_subgroup(), @grouptheory.abelian_subgroup_generated(), abelian_circle_group()]))
   let t20 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("subgroup_generated(circle_group, (s : (Cart[Real, 2]) -> Bool))"), @grouptheory.abelian_group_order_divides_maximal()))
   let t45 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t20), t21), t22), t23), t24), t26), t27), @tactics.disch_tac), t28), t29), t30), t31), @tactics.strip_tac), @tactics.conj_tac), t44)
-  finite_subgroup_of_circle_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, FINITE(s) && subgroup_of(s, circle_group) → (∃ n : Num, 1 <= n && s == {(z : Cart[Real, 2]) | pow(z, n) == Cx(real_of_num(1))})"), t45))
+  thm_store.set("FINITE_SUBGROUP_OF_CIRCLE_GROUP", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, FINITE(s) && subgroup_of(s, circle_group) → (∃ n : Num, 1 <= n && s == {(z : Cart[Real, 2]) | pow(z, n) == Cx(real_of_num(1))})"), t45))
 }
-
-///|
-let finite_subgroup_of_circle_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SUBGROUP_OF_CIRCLE_GROUP")
 
 ///|
 /// `FINITE_SUBGROUP_OF_CIRCLE_GROUP`
 pub fn finite_subgroup_of_circle_group() -> @kernel.Thm {
-  finite_subgroup_of_circle_group_c.get()
+  thm_store.get("FINITE_SUBGROUP_OF_CIRCLE_GROUP")
 }
 
 ///|
@@ -143,16 +131,13 @@ fn step_6() -> Unit raise {
   let t61 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("Cx(real_of_num(0))"), t48, t47]), @convex.simplex_furthest_lt_exists())), t49), t50), t51), t52), t60])
   let t46 = @tactics.repeat_tac(@tactics.strip_tac)
   let t62 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t46), t61)
-  dario_lemma1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, (∀ z : Cart[Real, 2], IN(z, s) → norm(z) == real_of_num(1)) → (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, hull(convex, s)) && IN(z, hull(convex, s)) → IN(w * z, hull(convex, s))) == (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, s) && IN(z, s) → IN(w * z, s))"), t62))
+  thm_store.set("DARIO_LEMMA1", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, (∀ z : Cart[Real, 2], IN(z, s) → norm(z) == real_of_num(1)) → (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, hull(convex, s)) && IN(z, hull(convex, s)) → IN(w * z, hull(convex, s))) == (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, s) && IN(z, s) → IN(w * z, s))"), t62))
 }
-
-///|
-let dario_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DARIO_LEMMA1")
 
 ///|
 /// `DARIO_LEMMA1`
 pub fn dario_lemma1() -> @kernel.Thm {
-  dario_lemma1_c.get()
+  thm_store.get("DARIO_LEMMA1")
 }
 
 ///|
@@ -170,16 +155,13 @@ fn step_7() -> Unit raise {
   let t63 = @term_syntax.parse_term("(s : (Cart[Real, 2]) -> Bool)")
   let t64 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("circle_group"), t63]), @grouptheory.finite_subgroup_of_setwise()))
   let t72 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t64), t65), t69), t70), t71)
-  dario_lemma2_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, FINITE(s) && !(s == {}) && (∀ z : Cart[Real, 2], IN(z, s) → norm(z) == real_of_num(1)) → (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, s) && IN(z, s) → IN(w * z, s)) == subgroup_of(s, circle_group)"), t72))
+  thm_store.set("DARIO_LEMMA2", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, FINITE(s) && !(s == {}) && (∀ z : Cart[Real, 2], IN(z, s) → norm(z) == real_of_num(1)) → (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, s) && IN(z, s) → IN(w * z, s)) == subgroup_of(s, circle_group)"), t72))
 }
-
-///|
-let dario_lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DARIO_LEMMA2")
 
 ///|
 /// `DARIO_LEMMA2`
 pub fn dario_lemma2() -> @kernel.Thm {
-  dario_lemma2_c.get()
+  thm_store.get("DARIO_LEMMA2")
 }
 
 ///|
@@ -189,16 +171,13 @@ fn step_8() -> Unit raise {
   let t75 = @list.List([@simp.asm_simp_tac(@list.List([dario_lemma2(), finite_subgroup_of_circle_group()])), t74])
   let t73 = @simp.asm_simp_tac(@list.List([dario_lemma1()]))
   let t76 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t73), @tactics.eq_tac), t75)
-  dario_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, FINITE(s) && !(s == {}) && (∀ z : Cart[Real, 2], IN(z, s) → norm(z) == real_of_num(1)) → (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, hull(convex, s)) && IN(z, hull(convex, s)) → IN(w * z, hull(convex, s))) == (∃ n : Num, 1 <= n && s == {(z : Cart[Real, 2]) | pow(z, n) == Cx(real_of_num(1))})"), t76))
+  thm_store.set("DARIO", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, FINITE(s) && !(s == {}) && (∀ z : Cart[Real, 2], IN(z, s) → norm(z) == real_of_num(1)) → (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, hull(convex, s)) && IN(z, hull(convex, s)) → IN(w * z, hull(convex, s))) == (∃ n : Num, 1 <= n && s == {(z : Cart[Real, 2]) | pow(z, n) == Cx(real_of_num(1))})"), t76))
 }
-
-///|
-let dario_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DARIO")
 
 ///|
 /// `DARIO`
 pub fn dario() -> @kernel.Thm {
-  dario_c.get()
+  thm_store.get("DARIO")
 }
 
 ///|

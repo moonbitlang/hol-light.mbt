@@ -1,6 +1,9 @@
 // Translated from upstream Examples/kb.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/kb")
+
+///|
 /// `is_realvar`
 pub fn is_realvar(x1 : @list.List[@kernel.Term], x2 : @kernel.Term) -> Bool {
   let w = x1
@@ -471,16 +474,13 @@ fn step_4() -> Unit raise {
 ///|
 /// eqs
 fn step_5() -> Unit raise {
-  eqs_v1_c.set(@lib.map(@bool.spec_all, @bool.conjuncts_rule(@kernel.assume_rule(@term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, (i : (Num) -> Num)(x) * x == 1) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * (y * z))")))))
+  thm_store.set_list("eqs#v1", @lib.map(@bool.spec_all, @bool.conjuncts_rule(@kernel.assume_rule(@term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, (i : (Num) -> Num)(x) * x == 1) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * (y * z))")))))
 }
-
-///|
-let eqs_v1_c : @lib.Cell[@list.List[@kernel.Thm]] = @lib.Cell::new("eqs")
 
 ///|
 /// `eqs`
 pub fn eqs_v1() -> @list.List[@kernel.Thm] {
-  eqs_v1_c.get()
+  thm_store.get_list("eqs#v1")
 }
 
 ///|
@@ -494,16 +494,13 @@ fn step_6() -> Unit raise {
 ///|
 /// eqs
 fn step_7() -> Unit raise {
-  eqs_c.set(@lib.map(@bool.spec_all, @bool.conjuncts_rule(@kernel.assume_rule(@term_syntax.parse_term("(∀ x : Num, 0 + x == x) && (∀ x : Num, (neg : (Num) -> Num)(x) + x == 0) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x + y + z == x + (y + z)) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * (y * z)) && (∀ x : Num, ∀ y : Num, ∀ z : Num, (x + y) * z == x * z + y * z)")))))
+  thm_store.set_list("eqs", @lib.map(@bool.spec_all, @bool.conjuncts_rule(@kernel.assume_rule(@term_syntax.parse_term("(∀ x : Num, 0 + x == x) && (∀ x : Num, (neg : (Num) -> Num)(x) + x == 0) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x + y + z == x + (y + z)) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * (y * z)) && (∀ x : Num, ∀ y : Num, ∀ z : Num, (x + y) * z == x * z + y * z)")))))
 }
-
-///|
-let eqs_c : @lib.Cell[@list.List[@kernel.Thm]] = @lib.Cell::new("eqs")
 
 ///|
 /// `eqs`
 pub fn eqs() -> @list.List[@kernel.Thm] {
-  eqs_c.get()
+  thm_store.get_list("eqs")
 }
 
 ///|
@@ -512,16 +509,13 @@ fn step_8() -> Unit raise {
   let t135 = @term_syntax.parse_term("op_star")
   let t136 = @term_syntax.parse_term("(neg : (Num) -> Num)")
   let t137 = @term_syntax.parse_term("op_plus")
-  nreqs_c.set(complete_equations(@list.List([@term_syntax.parse_term("0"), t137, t136, t135]), eqs()))
+  thm_store.set_list("nreqs", complete_equations(@list.List([@term_syntax.parse_term("0"), t137, t136, t135]), eqs()))
 }
-
-///|
-let nreqs_c : @lib.Cell[@list.List[@kernel.Thm]] = @lib.Cell::new("nreqs")
 
 ///|
 /// `nreqs`
 pub fn nreqs() -> @list.List[@kernel.Thm] {
-  nreqs_c.get()
+  thm_store.get_list("nreqs")
 }
 
 ///|

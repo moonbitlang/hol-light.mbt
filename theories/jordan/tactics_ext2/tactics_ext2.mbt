@@ -1,18 +1,18 @@
 // Translated from upstream Jordan/tactics_ext2.ml; edit this file directly.
 
 ///|
-/// pthm
-fn step_1() -> Unit raise {
-  pthm_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("((x : A) => true)(select((x : A) => true))"), @list.List([@tactics.beta_tac])))
-}
+let thm_store : @theory.Store = @theory.store("Jordan/tactics_ext2")
 
 ///|
-let pthm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pthm")
+/// pthm
+fn step_1() -> Unit raise {
+  thm_store.set("pthm", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("((x : A) => true)(select((x : A) => true))"), @list.List([@tactics.beta_tac])))
+}
 
 ///|
 /// `pthm`
 pub fn pthm() -> @kernel.Thm {
-  pthm_c.get()
+  thm_store.get("pthm")
 }
 
 ///|
@@ -283,32 +283,26 @@ fn step_10() -> Unit raise {
   let t54 = @tactics.disch_then(@tactics.choose_tac)
   let t49 = @term_syntax.parse_term("(op_q : ((_) -> Bool) -> Bool)")
   let t55 = @list.List([@tactics.repeat_tac(@tactics.gen_tac), @tactics_ext.disch_all_tac, (x50 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => undisch_find_tac(t49, x50), t54, t53, t52])
-  select_exist_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, (∃ y : A, P(y)) && (∀ t : A, P(t) → Q(t)) → Q(select(P))"), t55))
+  thm_store.set("SELECT_EXIST", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, (∃ y : A, P(y)) && (∀ t : A, P(t) → Q(t)) → Q(select(P))"), t55))
 }
-
-///|
-let select_exist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SELECT_EXIST")
 
 ///|
 /// `SELECT_EXIST`
 pub fn select_exist() -> @kernel.Thm {
-  select_exist_c.get()
+  thm_store.get("SELECT_EXIST")
 }
 
 ///|
 /// SELECT_THM
 fn step_11() -> Unit raise {
   let t56 = @list.List([@meson.meson_tac(@list.List([select_exist()]))])
-  select_thm_v1_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, ((∃ y : A, P(y)) → (∀ t : A, P(t) → Q(t))) && (!(∃ y : A, P(y)) → (∀ t : A, Q(t))) → Q(select(P))"), t56))
+  thm_store.set("SELECT_THM", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, ((∃ y : A, P(y)) → (∀ t : A, P(t) → Q(t))) && (!(∃ y : A, P(y)) → (∀ t : A, Q(t))) → Q(select(P))"), t56))
 }
-
-///|
-let select_thm_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SELECT_THM")
 
 ///|
 /// `SELECT_THM`
 pub fn select_thm_v1() -> @kernel.Thm {
-  select_thm_v1_c.get()
+  thm_store.get("SELECT_THM")
 }
 
 ///|
@@ -864,78 +858,63 @@ pub fn real_poly_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// test_real_poly_tac
 fn step_17() -> Unit raise {
-  test_real_poly_tac_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x + real_of_num(2) * y) * (x - real_of_num(2) * y) == x * x - real_of_num(4) * (y * y)"), @list.List([@tactics_ext.disch_all_tac, real_poly_tac])))
+  thm_store.set("test_real_poly_tac", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x + real_of_num(2) * y) * (x - real_of_num(2) * y) == x * x - real_of_num(4) * (y * y)"), @list.List([@tactics_ext.disch_all_tac, real_poly_tac])))
 }
-
-///|
-let test_real_poly_tac_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("test_real_poly_tac")
 
 ///|
 /// `test_real_poly_tac`
 pub fn test_real_poly_tac() -> @kernel.Thm {
-  test_real_poly_tac_c.get()
+  thm_store.get("test_real_poly_tac")
 }
 
 ///|
 /// strict_lemma
 fn step_18() -> Unit raise {
-  strict_lemma_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Real, ∀ B : Real, ∀ C : Real, A + B == C → real_of_num(0) < B → A < C"), @list.List([@calc_rat.real_arith_tac])))
+  thm_store.set("strict_lemma", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Real, ∀ B : Real, ∀ C : Real, A + B == C → real_of_num(0) < B → A < C"), @list.List([@calc_rat.real_arith_tac])))
 }
-
-///|
-let strict_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("strict_lemma")
 
 ///|
 /// `strict_lemma`
 pub fn strict_lemma() -> @kernel.Thm {
-  strict_lemma_c.get()
+  thm_store.get("strict_lemma")
 }
 
 ///|
 /// weak_lemma
 fn step_19() -> Unit raise {
-  weak_lemma_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Real, ∀ B : Real, ∀ C : Real, A + B == C → real_of_num(0) <= B → A <= C"), @list.List([@calc_rat.real_arith_tac])))
+  thm_store.set("weak_lemma", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Real, ∀ B : Real, ∀ C : Real, A + B == C → real_of_num(0) <= B → A <= C"), @list.List([@calc_rat.real_arith_tac])))
 }
-
-///|
-let weak_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weak_lemma")
 
 ///|
 /// `weak_lemma`
 pub fn weak_lemma() -> @kernel.Thm {
-  weak_lemma_c.get()
+  thm_store.get("weak_lemma")
 }
 
 ///|
 /// strip_lt_lemma
 fn step_20() -> Unit raise {
   let t233 = @list.List([@meson.asm_meson_tac(@list.List([@realarith.real_let_add()]))])
-  strip_lt_lemma_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ B1 : Real, ∀ B2 : Real, ∀ C : Bool, (real_of_num(0) < B1 + B2 → C) → real_of_num(0) < B2 → real_of_num(0) <= B1 → C"), t233))
+  thm_store.set("strip_lt_lemma", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ B1 : Real, ∀ B2 : Real, ∀ C : Bool, (real_of_num(0) < B1 + B2 → C) → real_of_num(0) < B2 → real_of_num(0) <= B1 → C"), t233))
 }
-
-///|
-let strip_lt_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("strip_lt_lemma")
 
 ///|
 /// `strip_lt_lemma`
 pub fn strip_lt_lemma() -> @kernel.Thm {
-  strip_lt_lemma_c.get()
+  thm_store.get("strip_lt_lemma")
 }
 
 ///|
 /// strip_le_lemma
 fn step_21() -> Unit raise {
   let t234 = @list.List([@meson.asm_meson_tac(@list.List([@realarith.real_le_add()]))])
-  strip_le_lemma_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ B1 : Real, ∀ B2 : Real, ∀ C : Bool, (real_of_num(0) <= B1 + B2 → C) → real_of_num(0) <= B2 → real_of_num(0) <= B1 → C"), t234))
+  thm_store.set("strip_le_lemma", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ B1 : Real, ∀ B2 : Real, ∀ C : Bool, (real_of_num(0) <= B1 + B2 → C) → real_of_num(0) <= B2 → real_of_num(0) <= B1 → C"), t234))
 }
-
-///|
-let strip_le_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("strip_le_lemma")
 
 ///|
 /// `strip_le_lemma`
 pub fn strip_le_lemma() -> @kernel.Thm {
-  strip_le_lemma_c.get()
+  thm_store.get("strip_le_lemma")
 }
 
 ///|
@@ -1004,80 +983,65 @@ pub fn switch_lemma_lt_order(x239 : @kernel.Term, x240 : @kernel.Term) -> Bool r
 /// switch_lemma_le
 fn step_22() -> Unit raise {
   let t241 = @list.List([@meson.asm_meson_tac(@list.List([]))])
-  switch_lemma_le_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Real, ∀ B : Real, ∀ C : Bool, (real_of_num(0) <= A → real_of_num(0) <= B → C) == (real_of_num(0) <= B → real_of_num(0) <= A → C)"), t241))
+  thm_store.set("switch_lemma_le", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Real, ∀ B : Real, ∀ C : Bool, (real_of_num(0) <= A → real_of_num(0) <= B → C) == (real_of_num(0) <= B → real_of_num(0) <= A → C)"), t241))
 }
-
-///|
-let switch_lemma_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("switch_lemma_le")
 
 ///|
 /// `switch_lemma_le`
 pub fn switch_lemma_le() -> @kernel.Thm {
-  switch_lemma_le_c.get()
+  thm_store.get("switch_lemma_le")
 }
 
 ///|
 /// switch_lemma_let
 fn step_23() -> Unit raise {
   let t242 = @list.List([@meson.asm_meson_tac(@list.List([]))])
-  switch_lemma_let_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Real, ∀ B : Real, ∀ C : Bool, (real_of_num(0) < A → real_of_num(0) <= B → C) == (real_of_num(0) <= B → real_of_num(0) < A → C)"), t242))
+  thm_store.set("switch_lemma_let", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Real, ∀ B : Real, ∀ C : Bool, (real_of_num(0) < A → real_of_num(0) <= B → C) == (real_of_num(0) <= B → real_of_num(0) < A → C)"), t242))
 }
-
-///|
-let switch_lemma_let_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("switch_lemma_let")
 
 ///|
 /// `switch_lemma_let`
 pub fn switch_lemma_let() -> @kernel.Thm {
-  switch_lemma_let_c.get()
+  thm_store.get("switch_lemma_let")
 }
 
 ///|
 /// switch_lemma_lt
 fn step_24() -> Unit raise {
   let t243 = @list.List([@meson.asm_meson_tac(@list.List([]))])
-  switch_lemma_lt_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Real, ∀ B : Real, ∀ C : Bool, (real_of_num(0) < A → real_of_num(0) < B → C) == (real_of_num(0) < B → real_of_num(0) < A → C)"), t243))
+  thm_store.set("switch_lemma_lt", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Real, ∀ B : Real, ∀ C : Bool, (real_of_num(0) < A → real_of_num(0) < B → C) == (real_of_num(0) < B → real_of_num(0) < A → C)"), t243))
 }
-
-///|
-let switch_lemma_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("switch_lemma_lt")
 
 ///|
 /// `switch_lemma_lt`
 pub fn switch_lemma_lt() -> @kernel.Thm {
-  switch_lemma_lt_c.get()
+  thm_store.get("switch_lemma_lt")
 }
 
 ///|
 /// expand_prod_lt
 fn step_25() -> Unit raise {
   let t244 = @list.List([@meson.asm_meson_tac(@list.List([@real.real_lt_mul()]))])
-  expand_prod_lt_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ B1 : Real, ∀ B2 : Real, ∀ C : Bool, (real_of_num(0) < B1 * B2 → C) → real_of_num(0) < B1 → real_of_num(0) < B2 → C"), t244))
+  thm_store.set("expand_prod_lt", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ B1 : Real, ∀ B2 : Real, ∀ C : Bool, (real_of_num(0) < B1 * B2 → C) → real_of_num(0) < B1 → real_of_num(0) < B2 → C"), t244))
 }
-
-///|
-let expand_prod_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("expand_prod_lt")
 
 ///|
 /// `expand_prod_lt`
 pub fn expand_prod_lt() -> @kernel.Thm {
-  expand_prod_lt_c.get()
+  thm_store.get("expand_prod_lt")
 }
 
 ///|
 /// expand_prod_le
 fn step_26() -> Unit raise {
   let t245 = @list.List([@meson.asm_meson_tac(@list.List([@analysis.real_le_mul()]))])
-  expand_prod_le_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ B1 : Real, ∀ B2 : Real, ∀ C : Bool, (real_of_num(0) <= B1 * B2 → C) → real_of_num(0) <= B1 → real_of_num(0) <= B2 → C"), t245))
+  thm_store.set("expand_prod_le", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ B1 : Real, ∀ B2 : Real, ∀ C : Bool, (real_of_num(0) <= B1 * B2 → C) → real_of_num(0) <= B1 → real_of_num(0) <= B2 → C"), t245))
 }
-
-///|
-let expand_prod_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("expand_prod_le")
 
 ///|
 /// `expand_prod_le`
 pub fn expand_prod_le() -> @kernel.Thm {
-  expand_prod_le_c.get()
+  thm_store.get("expand_prod_le")
 }
 
 ///|
@@ -1170,31 +1134,25 @@ pub fn ineq_le_tac(x : @kernel.Term) -> @tactics.Tactic raise {
 /// test_ineq_tac
 fn step_29() -> Unit raise {
   let t294 = @list.List([@tactics_ext.disch_all_tac, ineq_lt_tac(@term_syntax.parse_term("(x : Real) * (y : Real) + (pow(x, 2) + (real_of_num(2) * (real_of_num(0) + x * y) + real_of_num(2) * real_of_num(2))) == x * x + (real_of_num(3) * (x * y) + real_of_num(4))"))])
-  test_ineq_tac_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, real_of_num(0) <= x * y && real_of_num(0) < z → x * y < x * x + (real_of_num(3) * (x * y) + real_of_num(4))"), t294))
+  thm_store.set("test_ineq_tac", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, real_of_num(0) <= x * y && real_of_num(0) < z → x * y < x * x + (real_of_num(3) * (x * y) + real_of_num(4))"), t294))
 }
-
-///|
-let test_ineq_tac_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("test_ineq_tac")
 
 ///|
 /// `test_ineq_tac`
 pub fn test_ineq_tac() -> @kernel.Thm {
-  test_ineq_tac_c.get()
+  thm_store.get("test_ineq_tac")
 }
 
 ///|
 /// tagb
 fn step_30() -> Unit raise {
-  tagb_c.set(@pair.new_definition(@term_syntax.parse_term("(TAGB : (Bool) -> Bool)((x : Bool)) == x")))
+  thm_store.set("tagb", @pair.new_definition(@term_syntax.parse_term("(TAGB : (Bool) -> Bool)((x : Bool)) == x")))
 }
-
-///|
-let tagb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("tagb")
 
 ///|
 /// `tagb`
 pub fn tagb() -> @kernel.Thm {
-  tagb_c.get()
+  thm_store.get("tagb")
 }
 
 ///|
@@ -1430,16 +1388,13 @@ pub fn quant_right_conv(x : String) -> ((@kernel.Term) -> @kernel.Thm raise) rai
 ///|
 /// mark_term
 fn step_34() -> Unit raise {
-  mark_term_c.set(@pair.new_definition(@term_syntax.parse_term("(mark_term : (A) -> A)((u : A)) == u")))
+  thm_store.set("mark_term", @pair.new_definition(@term_syntax.parse_term("(mark_term : (A) -> A)((u : A)) == u")))
 }
-
-///|
-let mark_term_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mark_term")
 
 ///|
 /// `mark_term`
 pub fn mark_term() -> @kernel.Thm {
-  mark_term_c.get()
+  thm_store.get("mark_term")
 }
 
 ///|
@@ -1508,16 +1463,13 @@ fn step_35() -> Unit raise {
   let t366 = @list.List([@meson.meson_tac(@list.List([]))])
   let t381 = @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ u : A, (mark_term(u) == mark_term(u)) == true"), t366)
   let t365 = @list.List([@simp.rewrite_tac(@list.List([@theorems.conj_aci()]))])
-  rewrite_conjs_c.set(@list.List([@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Bool, ∀ B : Bool, ∀ C : Bool, ((A && B) && C) == (A && B && C)"), t365), t381, t380, t379, t378, t377, t376, t375, t374]))
+  thm_store.set_list("rewrite_conjs", @list.List([@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Bool, ∀ B : Bool, ∀ C : Bool, ((A && B) && C) == (A && B && C)"), t365), t381, t380, t379, t378, t377, t376, t375, t374]))
 }
-
-///|
-let rewrite_conjs_c : @lib.Cell[@list.List[@kernel.Thm]] = @lib.Cell::new("rewrite_conjs")
 
 ///|
 /// `rewrite_conjs`
 pub fn rewrite_conjs() -> @list.List[@kernel.Thm] {
-  rewrite_conjs_c.get()
+  thm_store.get_list("rewrite_conjs")
 }
 
 ///|
@@ -1526,16 +1478,13 @@ fn step_36() -> Unit raise {
   let t383 = @list.List([@meson.meson_tac(@list.List([mark_term()]))])
   let t384 = @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ C : (A) -> Bool, ∀ u : A, ∀ t : A, (mark_term(u) == t && C(mark_term(u))) == (mark_term(u) == t && C(t))"), t383)
   let t382 = @list.List([@meson.meson_tac(@list.List([mark_term()]))])
-  higher_conjs_c.set(@list.List([@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ C : (A) -> Bool, ∀ u : A, ∀ t : A, (mark_term(u) == t → C(mark_term(u))) == (mark_term(u) == t → C(t))"), t382), t384]))
+  thm_store.set_list("higher_conjs", @list.List([@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ C : (A) -> Bool, ∀ u : A, ∀ t : A, (mark_term(u) == t → C(mark_term(u))) == (mark_term(u) == t → C(t))"), t382), t384]))
 }
-
-///|
-let higher_conjs_c : @lib.Cell[@list.List[@kernel.Thm]] = @lib.Cell::new("higher_conjs")
 
 ///|
 /// `higher_conjs`
 pub fn higher_conjs() -> @list.List[@kernel.Thm] {
-  higher_conjs_c.get()
+  thm_store.get_list("higher_conjs")
 }
 
 ///|
@@ -1859,16 +1808,13 @@ fn step_44() -> Unit raise {
   let t498 = @simp.asm_rewrite_tac(@list.List([]))
   let t495 = @term_syntax.parse_term("pow((y : Real), 2)")
   let t499 = @list.List([@tactics_ext.disch_all_tac, @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("pow((x : Real), 2)"), t495]), @real.sqrt_mono_le())), t498, t497, t496])
-  real_pow_2_le_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, real_of_num(0) <= x && real_of_num(0) <= y && pow(x, 2) <= pow(y, 2) → x <= y"), t499))
+  thm_store.set("REAL_POW_2_LE", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, real_of_num(0) <= x && real_of_num(0) <= y && pow(x, 2) <= pow(y, 2) → x <= y"), t499))
 }
-
-///|
-let real_pow_2_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_POW_2_LE")
 
 ///|
 /// `REAL_POW_2_LE`
 pub fn real_pow_2_le() -> @kernel.Thm {
-  real_pow_2_le_c.get()
+  thm_store.get("REAL_POW_2_LE")
 }
 
 ///|
@@ -1879,16 +1825,13 @@ fn step_45() -> Unit raise {
   let t503 = @simp.asm_rewrite_tac(@list.List([]))
   let t500 = @term_syntax.parse_term("pow((y : Real), 2)")
   let t504 = @list.List([@tactics_ext.disch_all_tac, @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("pow((x : Real), 2)"), t500]), @real.sqrt_mono_lt())), t503, t502, t501])
-  real_pow_2_lt_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, real_of_num(0) <= x && real_of_num(0) <= y && pow(x, 2) < pow(y, 2) → x < y"), t504))
+  thm_store.set("REAL_POW_2_LT", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, real_of_num(0) <= x && real_of_num(0) <= y && pow(x, 2) < pow(y, 2) → x < y"), t504))
 }
-
-///|
-let real_pow_2_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_POW_2_LT")
 
 ///|
 /// `REAL_POW_2_LT`
 pub fn real_pow_2_lt() -> @kernel.Thm {
-  real_pow_2_lt_c.get()
+  thm_store.get("REAL_POW_2_LT")
 }
 
 ///|
@@ -2372,7 +2315,7 @@ pub fn unify_exists_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// unify_exists_tac_example
 fn step_54() -> Unit raise {
-  unify_exists_tac_example_c.set(try {
+  thm_store.set("unify_exists_tac_example", try {
     @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ C : (Num, Num) -> Bool, ∀ a : Num, ∀ b : Num, ∀ v : Num, ∀ A : (Num) -> Bool, ∀ R : (Num) -> Bool, ∀ TX : (Num) -> Bool, ∀ U : (Num, Num) -> Bool, ∀ SS : (Num) -> Bool, A(v) && a == v && C(a, b) && R(a) → (∃ v : Num, ∃ v' : Num, TX(v') && U(v, v') && C(v', v) && SS(v))"), @list.List([rep_basic_tac, unify_exists_tac, @tactics_ext.rep_gen_tac, @tactics.disch_tac, unify_exists_tac]))
   } catch {
     _ => @kernel.refl(@term_syntax.parse_term("true"))
@@ -2380,12 +2323,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let unify_exists_tac_example_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("unify_exists_tac_example")
-
-///|
 /// `unify_exists_tac_example`
 pub fn unify_exists_tac_example() -> @kernel.Thm {
-  unify_exists_tac_example_c.get()
+  thm_store.get("unify_exists_tac_example")
 }
 
 ///|
@@ -2524,16 +2464,13 @@ pub fn unify_exists(x : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) ra
 /// unify_exists_example
 fn step_56() -> Unit raise {
   let t691 = @term_syntax.parse_term("∃ x : Num, ∃ y : Num, x == y")
-  unify_exists_example_c.set(unify_exists(@int.arith_rule(@term_syntax.parse_term("2 == 0 + 2")))(t691))
+  thm_store.set("unify_exists_example", unify_exists(@int.arith_rule(@term_syntax.parse_term("2 == 0 + 2")))(t691))
 }
-
-///|
-let unify_exists_example_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("unify_exists_example")
 
 ///|
 /// `unify_exists_example`
 pub fn unify_exists_example() -> @kernel.Thm {
-  unify_exists_example_c.get()
+  thm_store.get("unify_exists_example")
 }
 
 ///|
@@ -2581,16 +2518,13 @@ fn step_57() -> Unit raise {
   let t712 = @list.List([rep_basic_tac, fn(x711 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     drop_all_ant_tac(x711.0, x711.1)
   }, @simp.asm_rewrite_tac(@list.List([]))])
-  drop_ant_tac_example_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Bool, ∀ B : Bool, ∀ C : Bool, ∀ D : Bool, ∀ E : Bool, A && (A → B) && (C → D) && C → E || C || B"), t712))
+  thm_store.set("drop_ant_tac_example", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ A : Bool, ∀ B : Bool, ∀ C : Bool, ∀ D : Bool, ∀ E : Bool, A && (A → B) && (C → D) && C → E || C || B"), t712))
 }
-
-///|
-let drop_ant_tac_example_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("drop_ant_tac_example")
 
 ///|
 /// `drop_ant_tac_example`
 pub fn drop_ant_tac_example() -> @kernel.Thm {
-  drop_ant_tac_example_c.get()
+  thm_store.get("drop_ant_tac_example")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Geometric_Algebra/geometricalgebra.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Geometric_Algebra/geometricalgebra")
+
+///|
 /// Geometric_Algebra/geometricalgebra.ml:12
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -14,16 +17,13 @@ fn step_2() -> Unit raise {
   let t2 = @simp.simp_tac(@list.List([@clifford.geom_mbasis(), @sets.diff_empty(), @sets.empty_diff(), @sets.union_empty(), @sets.empty_subset()]))
   let t1 = @simp.simp_tac(@list.List([@clifford.geom_rmul(), @clifford.geom_radd()]))
   let t5 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@clifford.mbasis_extension()), t1), t2), t3), t4)
-  geom_mbasis_lid_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[_]], mbasis({}) * x == x"), t5))
+  thm_store.set("GEOM_MBASIS_LID", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[_]], mbasis({}) * x == x"), t5))
 }
-
-///|
-let geom_mbasis_lid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MBASIS_LID")
 
 ///|
 /// `GEOM_MBASIS_LID`
 pub fn geom_mbasis_lid() -> @kernel.Thm {
-  geom_mbasis_lid_c.get()
+  thm_store.get("GEOM_MBASIS_LID")
 }
 
 ///|
@@ -34,16 +34,13 @@ fn step_3() -> Unit raise {
   let t7 = @simp.simp_tac(@list.List([@clifford.geom_mbasis(), @sets.diff_empty(), @sets.empty_diff(), @sets.union_empty(), @sets.empty_subset()]))
   let t6 = @simp.simp_tac(@list.List([@clifford.geom_lmul(), @clifford.geom_ladd()]))
   let t10 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@clifford.mbasis_extension()), t6), t7), t8), t9)
-  geom_mbasis_rid_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[_]], x * mbasis({}) == x"), t10))
+  thm_store.set("GEOM_MBASIS_RID", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[_]], x * mbasis({}) == x"), t10))
 }
-
-///|
-let geom_mbasis_rid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MBASIS_RID")
 
 ///|
 /// `GEOM_MBASIS_RID`
 pub fn geom_mbasis_rid() -> @kernel.Thm {
-  geom_mbasis_rid_c.get()
+  thm_store.get("GEOM_MBASIS_RID")
 }
 
 ///|
@@ -59,32 +56,26 @@ fn step_4() -> Unit raise {
   })
   let t11 = @simp.asm_rewrite_tac(@list.List([@clifford.geom_mbasis_sing()]))
   let t19 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @class.cond_cases_tac), t11), t14), t15), @class.cond_cases_tac), t16), t17), t18)
-  geom_mbasis_skewsym_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j}) == (if i == j { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}) } else { -((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i})) })"), t19))
+  thm_store.set("GEOM_MBASIS_SKEWSYM", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j}) == (if i == j { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}) } else { -((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i})) })"), t19))
 }
-
-///|
-let geom_mbasis_skewsym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MBASIS_SKEWSYM")
 
 ///|
 /// `GEOM_MBASIS_SKEWSYM`
 pub fn geom_mbasis_skewsym() -> @kernel.Thm {
-  geom_mbasis_skewsym_c.get()
+  thm_store.get("GEOM_MBASIS_SKEWSYM")
 }
 
 ///|
 /// GEOM_MBASIS_REFL
 fn step_5() -> Unit raise {
   let t20 = @tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@clifford.geom_mbasis_sing()])))
-  geom_mbasis_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}) == (if IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({}) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t20))
+  thm_store.set("GEOM_MBASIS_REFL", @tactics.prove(@term_syntax.parse_term("∀ i : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}) == (if IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({}) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t20))
 }
-
-///|
-let geom_mbasis_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MBASIS_REFL")
 
 ///|
 /// `GEOM_MBASIS_REFL`
 pub fn geom_mbasis_refl() -> @kernel.Thm {
-  geom_mbasis_refl_c.get()
+  thm_store.get("GEOM_MBASIS_REFL")
 }
 
 ///|
@@ -300,16 +291,13 @@ fn step_6() -> Unit raise {
   }), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t107), @tactics.all_tac])
   let t103 = @list.List([@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([geom_mbasis_refl(), @iterate.in_numseg()])), @int.asm_arith_tac), @tactics.all_tac])
   let t159 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @class.cond_cases_tac), t103), @class.cond_cases_tac), t108), t109), @class.cond_cases_tac), t110), t111), t119), @tactics.binop_tac), t120), t126), t127), t135), t136), t137), @tactics.ap_term_tac), t138), @tactics.ap_thm_tac), @tactics.ap_term_tac), t146), t147), t148), t149), @tactics.ap_term_tac), t157), t158)
-  g_p_q_r_with_g_n_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ i : Num, ∀ e : (Num) -> Cart[Real, Multivector[N]], 1 <= p + (q + r) && p + (3 * q + 4 * r) <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && e(i) == (if 1 <= i && i <= p { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}) } else { if p + 1 <= i && i <= p + q { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({3 * i - 2 * p + r - 2}) * ((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({3 * i - 2 * p + r - 1}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({3 * i - 2 * p + r})) } else { if p + (q + 1) <= i && i <= p + (q + r) { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i - q}) + (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({4 * i - 3 * p - q - 2}) * ((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({4 * i - 3 * p - q - 1}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({4 * i - 3 * p - q})) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) } } }) → e(i) * e(i) == (if 1 <= i && i <= p { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(({} : (Num) -> Bool)) } else { if p + 1 <= i && i <= p + q { -(mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(({} : (Num) -> Bool)) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) } })"), t159))
+  thm_store.set("G_P_Q_R_WITH_G_N", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ i : Num, ∀ e : (Num) -> Cart[Real, Multivector[N]], 1 <= p + (q + r) && p + (3 * q + 4 * r) <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && e(i) == (if 1 <= i && i <= p { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}) } else { if p + 1 <= i && i <= p + q { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({3 * i - 2 * p + r - 2}) * ((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({3 * i - 2 * p + r - 1}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({3 * i - 2 * p + r})) } else { if p + (q + 1) <= i && i <= p + (q + r) { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i - q}) + (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({4 * i - 3 * p - q - 2}) * ((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({4 * i - 3 * p - q - 1}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({4 * i - 3 * p - q})) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) } } }) → e(i) * e(i) == (if 1 <= i && i <= p { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(({} : (Num) -> Bool)) } else { if p + 1 <= i && i <= p + q { -(mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(({} : (Num) -> Bool)) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) } })"), t159))
 }
-
-///|
-let g_p_q_r_with_g_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("G_P_Q_R_WITH_G_N")
 
 ///|
 /// `G_P_Q_R_WITH_G_N`
 pub fn g_p_q_r_with_g_n() -> @kernel.Thm {
-  g_p_q_r_with_g_n_c.get()
+  thm_store.get("G_P_Q_R_WITH_G_N")
 }
 
 ///|
@@ -320,16 +308,13 @@ fn step_7() -> Unit raise {
   let t161 = @tactics.exists_tac(@term_syntax.parse_term("{((i : (Num) -> Bool), (j : (Num) -> Bool)) | IN(i, {(s : (Num) -> Bool) | SUBSET(s, op_dot_dot(1, (m : Num)))}) && IN(j, {(s : (Num) -> Bool) | SUBSET(s, op_dot_dot(1, (n : Num)))})}"))
   let t160 = @tactics.match_mp_tac(@sets.finite_subset())
   let t164 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t160), t161), t162), t163)
-  finite_powerset_cart_subset_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : ((Num) -> Bool, (Num) -> Bool) -> Bool, ∀ m : Num, ∀ n : Num, FINITE({((i : (Num) -> Bool), (j : (Num) -> Bool)) | IN(i, {(s : (Num) -> Bool) | SUBSET(s, op_dot_dot(1, m))}) && IN(j, {(s : (Num) -> Bool) | SUBSET(s, op_dot_dot(1, n))}) && P(i, j)})"), t164))
+  thm_store.set("FINITE_POWERSET_CART_SUBSET_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ P : ((Num) -> Bool, (Num) -> Bool) -> Bool, ∀ m : Num, ∀ n : Num, FINITE({((i : (Num) -> Bool), (j : (Num) -> Bool)) | IN(i, {(s : (Num) -> Bool) | SUBSET(s, op_dot_dot(1, m))}) && IN(j, {(s : (Num) -> Bool) | SUBSET(s, op_dot_dot(1, n))}) && P(i, j)})"), t164))
 }
-
-///|
-let finite_powerset_cart_subset_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_POWERSET_CART_SUBSET_LEMMA")
 
 ///|
 /// `FINITE_POWERSET_CART_SUBSET_LEMMA`
 pub fn finite_powerset_cart_subset_lemma() -> @kernel.Thm {
-  finite_powerset_cart_subset_lemma_c.get()
+  thm_store.get("FINITE_POWERSET_CART_SUBSET_LEMMA")
 }
 
 ///|
@@ -340,95 +325,77 @@ fn step_8() -> Unit raise {
   let t166 = @tactics.exists_tac(@term_syntax.parse_term("{((i : Num), (j : Num)) | IN(i, op_dot_dot((m : Num), (n : Num))) && IN(j, op_dot_dot((m' : Num), (n' : Num)))}"))
   let t165 = @tactics.match_mp_tac(@sets.finite_subset())
   let t169 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t165), t166), t167), t168)
-  finite_cart_subset_lemma1_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Num, Num) -> Bool, ∀ m : Num, ∀ n : Num, ∀ m' : Num, ∀ n' : Num, FINITE({((i : Num), (j : Num)) | IN(i, op_dot_dot(m, n)) && IN(j, op_dot_dot(m', n')) && P(i, j)})"), t169))
+  thm_store.set("FINITE_CART_SUBSET_LEMMA1", @tactics.prove(@term_syntax.parse_term("∀ P : (Num, Num) -> Bool, ∀ m : Num, ∀ n : Num, ∀ m' : Num, ∀ n' : Num, FINITE({((i : Num), (j : Num)) | IN(i, op_dot_dot(m, n)) && IN(j, op_dot_dot(m', n')) && P(i, j)})"), t169))
 }
-
-///|
-let finite_cart_subset_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_CART_SUBSET_LEMMA1")
 
 ///|
 /// `FINITE_CART_SUBSET_LEMMA1`
 pub fn finite_cart_subset_lemma1() -> @kernel.Thm {
-  finite_cart_subset_lemma1_c.get()
+  thm_store.get("FINITE_CART_SUBSET_LEMMA1")
 }
 
 ///|
 /// pdimindex
 fn step_9() -> Unit raise {
-  pdimindex_c.set(@pair.new_definition(@term_syntax.parse_term("(pdimindex : ((A) -> Bool) -> Num)((s : (A) -> Bool)) == dimindex(s) - 1")))
+  thm_store.set("pdimindex", @pair.new_definition(@term_syntax.parse_term("(pdimindex : ((A) -> Bool) -> Num)((s : (A) -> Bool)) == dimindex(s) - 1")))
 }
-
-///|
-let pdimindex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pdimindex")
 
 ///|
 /// `pdimindex`
 pub fn pdimindex() -> @kernel.Thm {
-  pdimindex_c.get()
+  thm_store.get("pdimindex")
 }
 
 ///|
 /// PDIMINDEX_SUC_DIMINDEX
 fn step_10() -> Unit raise {
   let t170 = @simp.simp_tac(@list.List([pdimindex(), @cart.dimindex_ge_1(), @arith.sub_add()]))
-  pdimindex_suc_dimindex_c.set(@tactics.prove(@term_syntax.parse_term("dimindex((s : (A) -> Bool)) == pdimindex(s) + 1"), t170))
+  thm_store.set("PDIMINDEX_SUC_DIMINDEX", @tactics.prove(@term_syntax.parse_term("dimindex((s : (A) -> Bool)) == pdimindex(s) + 1"), t170))
 }
-
-///|
-let pdimindex_suc_dimindex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIMINDEX_SUC_DIMINDEX")
 
 ///|
 /// `PDIMINDEX_SUC_DIMINDEX`
 pub fn pdimindex_suc_dimindex() -> @kernel.Thm {
-  pdimindex_suc_dimindex_c.get()
+  thm_store.get("PDIMINDEX_SUC_DIMINDEX")
 }
 
 ///|
 /// PDIMINDEX_LT_DIMINDEX
 fn step_11() -> Unit raise {
   let t171 = @tactics.then_tac(@simp.rewrite_tac(@list.List([pdimindex_suc_dimindex(), @arith.lt_add()])), @int.arith_tac)
-  pdimindex_lt_dimindex_c.set(@tactics.prove(@term_syntax.parse_term("pdimindex((s : (A) -> Bool)) < dimindex(s)"), t171))
+  thm_store.set("PDIMINDEX_LT_DIMINDEX", @tactics.prove(@term_syntax.parse_term("pdimindex((s : (A) -> Bool)) < dimindex(s)"), t171))
 }
-
-///|
-let pdimindex_lt_dimindex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIMINDEX_LT_DIMINDEX")
 
 ///|
 /// `PDIMINDEX_LT_DIMINDEX`
 pub fn pdimindex_lt_dimindex() -> @kernel.Thm {
-  pdimindex_lt_dimindex_c.get()
+  thm_store.get("PDIMINDEX_LT_DIMINDEX")
 }
 
 ///|
 /// PDIMINDEX_LE_IMP_DIMINDEX_LE
 fn step_12() -> Unit raise {
   let t172 = @meson.meson_tac(@list.List([pdimindex_lt_dimindex(), @arith.let_trans(), @arith.lt_imp_le()]))
-  pdimindex_le_imp_dimindex_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Num, x <= pdimindex((s : (_) -> Bool)) → x <= dimindex(s)"), t172))
+  thm_store.set("PDIMINDEX_LE_IMP_DIMINDEX_LE", @tactics.prove(@term_syntax.parse_term("∀ x : Num, x <= pdimindex((s : (_) -> Bool)) → x <= dimindex(s)"), t172))
 }
-
-///|
-let pdimindex_le_imp_dimindex_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIMINDEX_LE_IMP_DIMINDEX_LE")
 
 ///|
 /// `PDIMINDEX_LE_IMP_DIMINDEX_LE`
 pub fn pdimindex_le_imp_dimindex_le() -> @kernel.Thm {
-  pdimindex_le_imp_dimindex_le_c.get()
+  thm_store.get("PDIMINDEX_LE_IMP_DIMINDEX_LE")
 }
 
 ///|
 /// PDIMINDEX_UNIQUE
 fn step_13() -> Unit raise {
   let t173 = @meson.meson_tac(@list.List([@cart.dimindex(), @sets.has_size(), pdimindex(), @arith.add_sub()]))
-  pdimindex_unique_c.set(@tactics.prove(@term_syntax.parse_term("(HAS_SIZE : ((A) -> Bool, Num) -> Bool)((UNIV : (A) -> Bool), (n : Num) + 1) → (pdimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) == n"), t173))
+  thm_store.set("PDIMINDEX_UNIQUE", @tactics.prove(@term_syntax.parse_term("(HAS_SIZE : ((A) -> Bool, Num) -> Bool)((UNIV : (A) -> Bool), (n : Num) + 1) → (pdimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) == n"), t173))
 }
-
-///|
-let pdimindex_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIMINDEX_UNIQUE")
 
 ///|
 /// `PDIMINDEX_UNIQUE`
 pub fn pdimindex_unique() -> @kernel.Thm {
-  pdimindex_unique_c.get()
+  thm_store.get("PDIMINDEX_UNIQUE")
 }
 
 ///|
@@ -477,151 +444,121 @@ pub fn define_pseudo_finite_type(x : Int64) -> @kernel.Thm raise {
 ///|
 /// HAS_PSEUDO_SIZE_0
 fn step_15() -> Unit raise {
-  has_pseudo_size_0_c.set(define_pseudo_finite_type(0L))
+  thm_store.set("HAS_PSEUDO_SIZE_0", define_pseudo_finite_type(0L))
 }
-
-///|
-let has_pseudo_size_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PSEUDO_SIZE_0")
 
 ///|
 /// `HAS_PSEUDO_SIZE_0`
 pub fn has_pseudo_size_0() -> @kernel.Thm {
-  has_pseudo_size_0_c.get()
+  thm_store.get("HAS_PSEUDO_SIZE_0")
 }
 
 ///|
 /// HAS_PSEUDO_SIZE_1
 fn step_16() -> Unit raise {
-  has_pseudo_size_1_c.set(define_pseudo_finite_type(1L))
+  thm_store.set("HAS_PSEUDO_SIZE_1", define_pseudo_finite_type(1L))
 }
-
-///|
-let has_pseudo_size_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PSEUDO_SIZE_1")
 
 ///|
 /// `HAS_PSEUDO_SIZE_1`
 pub fn has_pseudo_size_1() -> @kernel.Thm {
-  has_pseudo_size_1_c.get()
+  thm_store.get("HAS_PSEUDO_SIZE_1")
 }
 
 ///|
 /// HAS_PSEUDO_SIZE_2
 fn step_17() -> Unit raise {
-  has_pseudo_size_2_c.set(define_pseudo_finite_type(2L))
+  thm_store.set("HAS_PSEUDO_SIZE_2", define_pseudo_finite_type(2L))
 }
-
-///|
-let has_pseudo_size_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PSEUDO_SIZE_2")
 
 ///|
 /// `HAS_PSEUDO_SIZE_2`
 pub fn has_pseudo_size_2() -> @kernel.Thm {
-  has_pseudo_size_2_c.get()
+  thm_store.get("HAS_PSEUDO_SIZE_2")
 }
 
 ///|
 /// HAS_PSEUDO_SIZE_3
 fn step_18() -> Unit raise {
-  has_pseudo_size_3_c.set(define_pseudo_finite_type(3L))
+  thm_store.set("HAS_PSEUDO_SIZE_3", define_pseudo_finite_type(3L))
 }
-
-///|
-let has_pseudo_size_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PSEUDO_SIZE_3")
 
 ///|
 /// `HAS_PSEUDO_SIZE_3`
 pub fn has_pseudo_size_3() -> @kernel.Thm {
-  has_pseudo_size_3_c.get()
+  thm_store.get("HAS_PSEUDO_SIZE_3")
 }
 
 ///|
 /// HAS_PSEUDO_SIZE_4
 fn step_19() -> Unit raise {
-  has_pseudo_size_4_c.set(define_pseudo_finite_type(4L))
+  thm_store.set("HAS_PSEUDO_SIZE_4", define_pseudo_finite_type(4L))
 }
-
-///|
-let has_pseudo_size_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PSEUDO_SIZE_4")
 
 ///|
 /// `HAS_PSEUDO_SIZE_4`
 pub fn has_pseudo_size_4() -> @kernel.Thm {
-  has_pseudo_size_4_c.get()
+  thm_store.get("HAS_PSEUDO_SIZE_4")
 }
 
 ///|
 /// PDIMINDEX_0
 fn step_20() -> Unit raise {
-  pdimindex_0_c.set(@drule.match_mp(pdimindex_unique())(has_pseudo_size_0()))
+  thm_store.set("PDIMINDEX_0", @drule.match_mp(pdimindex_unique())(has_pseudo_size_0()))
 }
-
-///|
-let pdimindex_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIMINDEX_0")
 
 ///|
 /// `PDIMINDEX_0`
 pub fn pdimindex_0() -> @kernel.Thm {
-  pdimindex_0_c.get()
+  thm_store.get("PDIMINDEX_0")
 }
 
 ///|
 /// PDIMINDEX_1
 fn step_21() -> Unit raise {
-  pdimindex_1_c.set(@drule.match_mp(pdimindex_unique())(has_pseudo_size_1()))
+  thm_store.set("PDIMINDEX_1", @drule.match_mp(pdimindex_unique())(has_pseudo_size_1()))
 }
-
-///|
-let pdimindex_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIMINDEX_1")
 
 ///|
 /// `PDIMINDEX_1`
 pub fn pdimindex_1() -> @kernel.Thm {
-  pdimindex_1_c.get()
+  thm_store.get("PDIMINDEX_1")
 }
 
 ///|
 /// PDIMINDEX_2
 fn step_22() -> Unit raise {
-  pdimindex_2_c.set(@drule.match_mp(pdimindex_unique())(has_pseudo_size_2()))
+  thm_store.set("PDIMINDEX_2", @drule.match_mp(pdimindex_unique())(has_pseudo_size_2()))
 }
-
-///|
-let pdimindex_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIMINDEX_2")
 
 ///|
 /// `PDIMINDEX_2`
 pub fn pdimindex_2() -> @kernel.Thm {
-  pdimindex_2_c.get()
+  thm_store.get("PDIMINDEX_2")
 }
 
 ///|
 /// PDIMINDEX_3
 fn step_23() -> Unit raise {
-  pdimindex_3_c.set(@drule.match_mp(pdimindex_unique())(has_pseudo_size_3()))
+  thm_store.set("PDIMINDEX_3", @drule.match_mp(pdimindex_unique())(has_pseudo_size_3()))
 }
-
-///|
-let pdimindex_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIMINDEX_3")
 
 ///|
 /// `PDIMINDEX_3`
 pub fn pdimindex_3() -> @kernel.Thm {
-  pdimindex_3_c.get()
+  thm_store.get("PDIMINDEX_3")
 }
 
 ///|
 /// PDIMINDEX_4
 fn step_24() -> Unit raise {
-  pdimindex_4_c.set(@drule.match_mp(pdimindex_unique())(has_pseudo_size_4()))
+  thm_store.set("PDIMINDEX_4", @drule.match_mp(pdimindex_unique())(has_pseudo_size_4()))
 }
-
-///|
-let pdimindex_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIMINDEX_4")
 
 ///|
 /// `PDIMINDEX_4`
 pub fn pdimindex_4() -> @kernel.Thm {
-  pdimindex_4_c.get()
+  thm_store.get("PDIMINDEX_4")
 }
 
 ///|
@@ -630,16 +567,13 @@ fn step_25() -> Unit raise {
   let t186 = @simp.rewrite_tac(@list.List([@iterate.in_numseg()]))
   let t187 = @tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("1")), t186), @int.arith_tac)
   let th = @tactics.prove(@term_syntax.parse_term("∃ x : Num, IN(x, op_dot_dot(1, if 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) { (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) } else { 1 }))"), t187)
-  trip_fin_sum_tybij_c.set(@class.new_type_definition("trip_fin_sum", ("mk_trip_fin_sum", "dest_trip_fin_sum"), th))
+  thm_store.set("trip_fin_sum_tybij", @class.new_type_definition("trip_fin_sum", ("mk_trip_fin_sum", "dest_trip_fin_sum"), th))
 }
-
-///|
-let trip_fin_sum_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("trip_fin_sum_tybij")
 
 ///|
 /// `trip_fin_sum_tybij`
 pub fn trip_fin_sum_tybij() -> @kernel.Thm {
-  trip_fin_sum_tybij_c.get()
+  thm_store.get("trip_fin_sum_tybij")
 }
 
 ///|
@@ -647,16 +581,13 @@ pub fn trip_fin_sum_tybij() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t188 = @meson.meson_tac(@list.List([trip_fin_sum_tybij()]))
   let t189 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_univ(), @sets.in_image()])), t188)
-  triple_finite_sum_image_c.set(@tactics.prove(@term_syntax.parse_term("(UNIV : (Trip_fin_sum[P, Q, R]) -> Bool) == (IMAGE : ((Num) -> Trip_fin_sum[P, Q, R], (Num) -> Bool, Trip_fin_sum[P, Q, R]) -> Bool)((mk_trip_fin_sum : (Num) -> Trip_fin_sum[P, Q, R]), op_dot_dot(1, if 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) { (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) } else { 1 }))"), t189))
+  thm_store.set("TRIPLE_FINITE_SUM_IMAGE", @tactics.prove(@term_syntax.parse_term("(UNIV : (Trip_fin_sum[P, Q, R]) -> Bool) == (IMAGE : ((Num) -> Trip_fin_sum[P, Q, R], (Num) -> Bool, Trip_fin_sum[P, Q, R]) -> Bool)((mk_trip_fin_sum : (Num) -> Trip_fin_sum[P, Q, R]), op_dot_dot(1, if 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) { (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) } else { 1 }))"), t189))
 }
-
-///|
-let triple_finite_sum_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIPLE_FINITE_SUM_IMAGE")
 
 ///|
 /// `TRIPLE_FINITE_SUM_IMAGE`
 pub fn triple_finite_sum_image() -> @kernel.Thm {
-  triple_finite_sum_image_c.get()
+  thm_store.get("TRIPLE_FINITE_SUM_IMAGE")
 }
 
 ///|
@@ -666,16 +597,13 @@ fn step_27() -> Unit raise {
   let t191 = @simp.rewrite_tac(@list.List([@iterate.has_size_numseg_1()]))
   let t190 = @tactics.match_mp_tac(@sets.has_size_image_inj())
   let t193 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([triple_finite_sum_image()])), t190), t191), t192)
-  dimindex_has_size_triple_finite_sum_c.set(@tactics.prove(@term_syntax.parse_term("(HAS_SIZE : ((Trip_fin_sum[P, Q, R]) -> Bool, Num) -> Bool)((UNIV : (Trip_fin_sum[P, Q, R]) -> Bool), if 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) { (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) } else { 1 })"), t193))
+  thm_store.set("DIMINDEX_HAS_SIZE_TRIPLE_FINITE_SUM", @tactics.prove(@term_syntax.parse_term("(HAS_SIZE : ((Trip_fin_sum[P, Q, R]) -> Bool, Num) -> Bool)((UNIV : (Trip_fin_sum[P, Q, R]) -> Bool), if 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) { (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) } else { 1 })"), t193))
 }
-
-///|
-let dimindex_has_size_triple_finite_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_HAS_SIZE_TRIPLE_FINITE_SUM")
 
 ///|
 /// `DIMINDEX_HAS_SIZE_TRIPLE_FINITE_SUM`
 pub fn dimindex_has_size_triple_finite_sum() -> @kernel.Thm {
-  dimindex_has_size_triple_finite_sum_c.get()
+  thm_store.get("DIMINDEX_HAS_SIZE_TRIPLE_FINITE_SUM")
 }
 
 ///|
@@ -688,47 +616,38 @@ fn step_28() -> Unit raise {
       s195(x196)
     }
   }, @list.List([@cart.dimindex()])), t197), @int.arith_tac)
-  dimindex_triple_finite_sum_c.set(@tactics.prove(@term_syntax.parse_term("(dimindex : ((Trip_fin_sum[P, Q, R]) -> Bool) -> Num)((UNIV : (Trip_fin_sum[P, Q, R]) -> Bool)) == (if 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) { (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) } else { 1 })"), t198))
+  thm_store.set("DIMINDEX_TRIPLE_FINITE_SUM", @tactics.prove(@term_syntax.parse_term("(dimindex : ((Trip_fin_sum[P, Q, R]) -> Bool) -> Num)((UNIV : (Trip_fin_sum[P, Q, R]) -> Bool)) == (if 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) { (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) } else { 1 })"), t198))
 }
-
-///|
-let dimindex_triple_finite_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_TRIPLE_FINITE_SUM")
 
 ///|
 /// `DIMINDEX_TRIPLE_FINITE_SUM`
 pub fn dimindex_triple_finite_sum() -> @kernel.Thm {
-  dimindex_triple_finite_sum_c.get()
+  thm_store.get("DIMINDEX_TRIPLE_FINITE_SUM")
 }
 
 ///|
 /// geomalg_tybij_th
 fn step_29() -> Unit raise {
   let t199 = @meson.meson_tac(@list.List([@sets.empty_subset()]))
-  geomalg_tybij_th_c.set(@tactics.prove(@term_syntax.parse_term("∃ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))"), t199))
+  thm_store.set("geomalg_tybij_th", @tactics.prove(@term_syntax.parse_term("∃ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))"), t199))
 }
-
-///|
-let geomalg_tybij_th_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("geomalg_tybij_th")
 
 ///|
 /// `geomalg_tybij_th`
 pub fn geomalg_tybij_th() -> @kernel.Thm {
-  geomalg_tybij_th_c.get()
+  thm_store.get("geomalg_tybij_th")
 }
 
 ///|
 /// geomalg_tybij
 fn step_30() -> Unit raise {
-  geomalg_tybij_c.set(@class.new_type_definition("geomalg", ("mk_geomalg", "dest_geomalg"), geomalg_tybij_th()))
+  thm_store.set("geomalg_tybij", @class.new_type_definition("geomalg", ("mk_geomalg", "dest_geomalg"), geomalg_tybij_th()))
 }
-
-///|
-let geomalg_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("geomalg_tybij")
 
 ///|
 /// `geomalg_tybij`
 pub fn geomalg_tybij() -> @kernel.Thm {
-  geomalg_tybij_c.get()
+  thm_store.get("geomalg_tybij")
 }
 
 ///|
@@ -736,16 +655,13 @@ pub fn geomalg_tybij() -> @kernel.Thm {
 fn step_31() -> Unit raise {
   let t200 = @meson.meson_tac(@list.List([geomalg_tybij()]))
   let t201 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_univ(), @sets.in_image(), @sets.in_elim_thm()])), t200)
-  geomalg_image_c.set(@tactics.prove(@term_syntax.parse_term("(UNIV : (Geomalg[P, Q, R]) -> Bool) == (IMAGE : (((Num) -> Bool) -> Geomalg[P, Q, R], ((Num) -> Bool) -> Bool, Geomalg[P, Q, R]) -> Bool)((mk_geomalg : ((Num) -> Bool) -> Geomalg[P, Q, R]), {(s : (Num) -> Bool) | SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))})"), t201))
+  thm_store.set("GEOMALG_IMAGE", @tactics.prove(@term_syntax.parse_term("(UNIV : (Geomalg[P, Q, R]) -> Bool) == (IMAGE : (((Num) -> Bool) -> Geomalg[P, Q, R], ((Num) -> Bool) -> Bool, Geomalg[P, Q, R]) -> Bool)((mk_geomalg : ((Num) -> Bool) -> Geomalg[P, Q, R]), {(s : (Num) -> Bool) | SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))})"), t201))
 }
-
-///|
-let geomalg_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_IMAGE")
 
 ///|
 /// `GEOMALG_IMAGE`
 pub fn geomalg_image() -> @kernel.Thm {
-  geomalg_image_c.get()
+  thm_store.get("GEOMALG_IMAGE")
 }
 
 ///|
@@ -755,48 +671,39 @@ fn step_32() -> Unit raise {
   let t203 = @simp.simp_tac(@list.List([@sets.has_size_powerset(), @iterate.has_size_numseg_1(), @sets.in_elim_thm()]))
   let t202 = @tactics.match_mp_tac(@sets.has_size_image_inj())
   let t205 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([geomalg_image()])), t202), t203), t204)
-  has_size_geomalg_c.set(@tactics.prove(@term_syntax.parse_term("(HAS_SIZE : ((Geomalg[P, Q, R]) -> Bool, Num) -> Bool)((UNIV : (Geomalg[P, Q, R]) -> Bool), EXP(2, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))"), t205))
+  thm_store.set("HAS_SIZE_GEOMALG", @tactics.prove(@term_syntax.parse_term("(HAS_SIZE : ((Geomalg[P, Q, R]) -> Bool, Num) -> Bool)((UNIV : (Geomalg[P, Q, R]) -> Bool), EXP(2, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))"), t205))
 }
-
-///|
-let has_size_geomalg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_GEOMALG")
 
 ///|
 /// `HAS_SIZE_GEOMALG`
 pub fn has_size_geomalg() -> @kernel.Thm {
-  has_size_geomalg_c.get()
+  thm_store.get("HAS_SIZE_GEOMALG")
 }
 
 ///|
 /// FINITE_GEOMALG
 fn step_33() -> Unit raise {
   let t206 = @meson.meson_tac(@list.List([@sets.has_size(), has_size_geomalg()]))
-  finite_geomalg_c.set(@tactics.prove(@term_syntax.parse_term("(FINITE : ((Geomalg[P, Q, R]) -> Bool) -> Bool)((UNIV : (Geomalg[P, Q, R]) -> Bool))"), t206))
+  thm_store.set("FINITE_GEOMALG", @tactics.prove(@term_syntax.parse_term("(FINITE : ((Geomalg[P, Q, R]) -> Bool) -> Bool)((UNIV : (Geomalg[P, Q, R]) -> Bool))"), t206))
 }
-
-///|
-let finite_geomalg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_GEOMALG")
 
 ///|
 /// `FINITE_GEOMALG`
 pub fn finite_geomalg() -> @kernel.Thm {
-  finite_geomalg_c.get()
+  thm_store.get("FINITE_GEOMALG")
 }
 
 ///|
 /// DIMINDEX_GEOMALG
 fn step_34() -> Unit raise {
   let t207 = @meson.meson_tac(@list.List([@cart.dimindex_unique(), has_size_geomalg()]))
-  dimindex_geomalg_c.set(@tactics.prove(@term_syntax.parse_term("(dimindex : ((Geomalg[P, Q, R]) -> Bool) -> Num)((UNIV : (Geomalg[P, Q, R]) -> Bool)) == EXP(2, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))"), t207))
+  thm_store.set("DIMINDEX_GEOMALG", @tactics.prove(@term_syntax.parse_term("(dimindex : ((Geomalg[P, Q, R]) -> Bool) -> Num)((UNIV : (Geomalg[P, Q, R]) -> Bool)) == EXP(2, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))"), t207))
 }
-
-///|
-let dimindex_geomalg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_GEOMALG")
 
 ///|
 /// `DIMINDEX_GEOMALG`
 pub fn dimindex_geomalg() -> @kernel.Thm {
-  dimindex_geomalg_c.get()
+  thm_store.get("DIMINDEX_GEOMALG")
 }
 
 ///|
@@ -807,16 +714,13 @@ fn step_35() -> Unit raise {
     x208
   }, @list.List([@equal.gsym(geomalg_tybij())]))
   let t211 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t209), t210)
-  dest_mk_geomalg_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (dest_geomalg : (Geomalg[P, Q, R], Num) -> Bool)((mk_geomalg : ((Num) -> Bool) -> Geomalg[P, Q, R])(s)) == s"), t211))
+  thm_store.set("DEST_MK_GEOMALG", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (dest_geomalg : (Geomalg[P, Q, R], Num) -> Bool)((mk_geomalg : ((Num) -> Bool) -> Geomalg[P, Q, R])(s)) == s"), t211))
 }
-
-///|
-let dest_mk_geomalg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_MK_GEOMALG")
 
 ///|
 /// `DEST_MK_GEOMALG`
 pub fn dest_mk_geomalg() -> @kernel.Thm {
-  dest_mk_geomalg_c.get()
+  thm_store.get("DEST_MK_GEOMALG")
 }
 
 ///|
@@ -827,16 +731,13 @@ fn step_36() -> Unit raise {
   let t212 = @simp.rewrite_rule(@list.List([@sets.extension()]))(geomalg_image())
   let t213 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(m : Geomalg[P, Q, R])"), t212))
   let t216 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.eq_tac, @list.List([@tactics.all_tac, @simp.simp_tac(@list.List([]))])), @tactics.disch_tac), @tactics.gen_tac), t213), t214), t215)
-  forall_geomalg_c.set(@tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (P : (Geomalg[P, Q, R]) -> Bool)((mk_geomalg : ((Num) -> Bool) -> Geomalg[P, Q, R])(s))) == (∀ m : Geomalg[P, Q, R], P(m))"), t216))
+  thm_store.set("FORALL_GEOMALG", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (P : (Geomalg[P, Q, R]) -> Bool)((mk_geomalg : ((Num) -> Bool) -> Geomalg[P, Q, R])(s))) == (∀ m : Geomalg[P, Q, R], P(m))"), t216))
 }
-
-///|
-let forall_geomalg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_GEOMALG")
 
 ///|
 /// `FORALL_GEOMALG`
 pub fn forall_geomalg() -> @kernel.Thm {
-  forall_geomalg_c.get()
+  thm_store.get("FORALL_GEOMALG")
 }
 
 ///|
@@ -854,16 +755,13 @@ fn step_38() -> Unit raise {
 ///|
 /// setindex
 fn step_39() -> Unit raise {
-  setindex_c.set(@pair.new_definition(@term_syntax.parse_term("(setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((x : Cart[Real, Geomalg[P, Q, R]]), (s : (Num) -> Bool)) == op_dollar(x, setcode(s))")))
+  thm_store.set("setindex", @pair.new_definition(@term_syntax.parse_term("(setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((x : Cart[Real, Geomalg[P, Q, R]]), (s : (Num) -> Bool)) == op_dollar(x, setcode(s))")))
 }
-
-///|
-let setindex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("setindex")
 
 ///|
 /// `setindex`
 pub fn setindex() -> @kernel.Thm {
-  setindex_c.get()
+  thm_store.get("setindex")
 }
 
 ///|
@@ -881,32 +779,26 @@ fn step_41() -> Unit raise {
 ///|
 /// lambdaset
 fn step_42() -> Unit raise {
-  lambdaset_c.set(@pair.new_definition(@term_syntax.parse_term("(lambdaset : (((Num) -> Bool) -> Real) -> Cart[Real, Geomalg[P, Q, R]])((g : ((Num) -> Bool) -> Real)) == lambda((i : Num) => g(codeset(i)))")))
+  thm_store.set("lambdaset", @pair.new_definition(@term_syntax.parse_term("(lambdaset : (((Num) -> Bool) -> Real) -> Cart[Real, Geomalg[P, Q, R]])((g : ((Num) -> Bool) -> Real)) == lambda((i : Num) => g(codeset(i)))")))
 }
-
-///|
-let lambdaset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lambdaset")
 
 ///|
 /// `lambdaset`
 pub fn lambdaset() -> @kernel.Thm {
-  lambdaset_c.get()
+  thm_store.get("lambdaset")
 }
 
 ///|
 /// GEOMALG_EQ
 fn step_43() -> Unit raise {
   let t217 = @simp.simp_tac(@list.List([@cart.cart_eq(), setindex(), @clifford.forall_setcode(), @equal.gsym(@iterate.in_numseg()), dimindex_geomalg()]))
-  geomalg_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], (x == y) == (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s) == (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(y, s))"), t217))
+  thm_store.set("GEOMALG_EQ", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], (x == y) == (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s) == (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(y, s))"), t217))
 }
-
-///|
-let geomalg_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_EQ")
 
 ///|
 /// `GEOMALG_EQ`
 pub fn geomalg_eq() -> @kernel.Thm {
-  geomalg_eq_c.get()
+  thm_store.get("GEOMALG_EQ")
 }
 
 ///|
@@ -914,16 +806,13 @@ pub fn geomalg_eq() -> @kernel.Thm {
 fn step_44() -> Unit raise {
   let t218 = @meson.meson_tac(@list.List([@clifford.codeset_setcode_bijections()]))
   let t219 = @tactics.then_tac(@simp.simp_tac(@list.List([setindex(), lambdaset(), @cart.lambda_beta(), @clifford.setcode_bounds(), dimindex_geomalg(), @equal.gsym(@iterate.in_numseg())])), t218)
-  geomalg_beta_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((lambdaset : (((Num) -> Bool) -> Real) -> Cart[Real, Geomalg[P, Q, R]])((g : ((Num) -> Bool) -> Real)), s) == g(s)"), t219))
+  thm_store.set("GEOMALG_BETA", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((lambdaset : (((Num) -> Bool) -> Real) -> Cart[Real, Geomalg[P, Q, R]])((g : ((Num) -> Bool) -> Real)), s) == g(s)"), t219))
 }
-
-///|
-let geomalg_beta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_BETA")
 
 ///|
 /// `GEOMALG_BETA`
 pub fn geomalg_beta() -> @kernel.Thm {
-  geomalg_beta_c.get()
+  thm_store.get("GEOMALG_BETA")
 }
 
 ///|
@@ -931,112 +820,91 @@ pub fn geomalg_beta() -> @kernel.Thm {
 fn step_45() -> Unit raise {
   let t220 = @meson.meson_tac(@list.List([]))
   let t221 = @tactics.then_tac(@simp.simp_tac(@list.List([geomalg_eq(), geomalg_beta()])), t220)
-  geomalg_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Cart[Real, Geomalg[P, Q, R]], ∀ g : ((Num) -> Bool) -> Real, (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(m, s) == g(s)) → (lambdaset : (((Num) -> Bool) -> Real) -> Cart[Real, Geomalg[P, Q, R]])(g) == m"), t221))
+  thm_store.set("GEOMALG_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ m : Cart[Real, Geomalg[P, Q, R]], ∀ g : ((Num) -> Bool) -> Real, (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(m, s) == g(s)) → (lambdaset : (((Num) -> Bool) -> Real) -> Cart[Real, Geomalg[P, Q, R]])(g) == m"), t221))
 }
-
-///|
-let geomalg_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_UNIQUE")
 
 ///|
 /// `GEOMALG_UNIQUE`
 pub fn geomalg_unique() -> @kernel.Thm {
-  geomalg_unique_c.get()
+  thm_store.get("GEOMALG_UNIQUE")
 }
 
 ///|
 /// GEOMALG_ETA
 fn step_46() -> Unit raise {
   let t222 = @simp.simp_tac(@list.List([geomalg_eq(), geomalg_beta()]))
-  geomalg_eta_c.set(@tactics.prove(@term_syntax.parse_term("lambdaset((s : (Num) -> Bool) => setindex((m : Cart[Real, Geomalg[_, _, _]]), s)) == m"), t222))
+  thm_store.set("GEOMALG_ETA", @tactics.prove(@term_syntax.parse_term("lambdaset((s : (Num) -> Bool) => setindex((m : Cart[Real, Geomalg[_, _, _]]), s)) == m"), t222))
 }
-
-///|
-let geomalg_eta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_ETA")
 
 ///|
 /// `GEOMALG_ETA`
 pub fn geomalg_eta() -> @kernel.Thm {
-  geomalg_eta_c.get()
+  thm_store.get("GEOMALG_ETA")
 }
 
 ///|
 /// GEOMALG_ADD_COMPONENT
 fn step_47() -> Unit raise {
   let t223 = @simp.simp_tac(@list.List([setindex(), @clifford.setcode_bounds(), dimindex_geomalg(), @equal.gsym(@iterate.in_numseg()), @vectors.vector_add_component()]))
-  geomalg_add_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x + y, s) == (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s) + (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(y, s)"), t223))
+  thm_store.set("GEOMALG_ADD_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x + y, s) == (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s) + (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(y, s)"), t223))
 }
-
-///|
-let geomalg_add_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_ADD_COMPONENT")
 
 ///|
 /// `GEOMALG_ADD_COMPONENT`
 pub fn geomalg_add_component() -> @kernel.Thm {
-  geomalg_add_component_c.get()
+  thm_store.get("GEOMALG_ADD_COMPONENT")
 }
 
 ///|
 /// GEOMALG_MUL_COMPONENT
 fn step_48() -> Unit raise {
   let t224 = @simp.simp_tac(@list.List([setindex(), @clifford.setcode_bounds(), dimindex_geomalg(), @equal.gsym(@iterate.in_numseg()), @vectors.vector_mul_component()]))
-  geomalg_mul_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(c, x), s) == c * (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s)"), t224))
+  thm_store.set("GEOMALG_MUL_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(c, x), s) == c * (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s)"), t224))
 }
-
-///|
-let geomalg_mul_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_MUL_COMPONENT")
 
 ///|
 /// `GEOMALG_MUL_COMPONENT`
 pub fn geomalg_mul_component() -> @kernel.Thm {
-  geomalg_mul_component_c.get()
+  thm_store.get("GEOMALG_MUL_COMPONENT")
 }
 
 ///|
 /// GEOMALG_VEC_COMPONENT
 fn step_49() -> Unit raise {
   let t225 = @simp.simp_tac(@list.List([setindex(), @clifford.setcode_bounds(), dimindex_geomalg(), @equal.gsym(@iterate.in_numseg()), @vectors.vec_component()]))
-  geomalg_vec_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(k), s) == real_of_num(k)"), t225))
+  thm_store.set("GEOMALG_VEC_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(k), s) == real_of_num(k)"), t225))
 }
-
-///|
-let geomalg_vec_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_VEC_COMPONENT")
 
 ///|
 /// `GEOMALG_VEC_COMPONENT`
 pub fn geomalg_vec_component() -> @kernel.Thm {
-  geomalg_vec_component_c.get()
+  thm_store.get("GEOMALG_VEC_COMPONENT")
 }
 
 ///|
 /// GEOMALG_VSUM_COMPONENT
 fn step_50() -> Unit raise {
   let t226 = @simp.simp_tac(@list.List([@vectors.vsum(), setindex(), @cart.lambda_beta(), @clifford.setcode_bounds(), @equal.gsym(@iterate.in_numseg()), dimindex_geomalg()]))
-  geomalg_vsum_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, Geomalg[P, Q, R]], ∀ t : (A) -> Bool, ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((vsum : ((A) -> Bool, (A) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(t, f), s) == (sum : ((A) -> Bool, (A) -> Real) -> Real)(t, (x : A) => (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(f(x), s))"), t226))
+  thm_store.set("GEOMALG_VSUM_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, Geomalg[P, Q, R]], ∀ t : (A) -> Bool, ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((vsum : ((A) -> Bool, (A) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(t, f), s) == (sum : ((A) -> Bool, (A) -> Real) -> Real)(t, (x : A) => (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(f(x), s))"), t226))
 }
-
-///|
-let geomalg_vsum_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_VSUM_COMPONENT")
 
 ///|
 /// `GEOMALG_VSUM_COMPONENT`
 pub fn geomalg_vsum_component() -> @kernel.Thm {
-  geomalg_vsum_component_c.get()
+  thm_store.get("GEOMALG_VSUM_COMPONENT")
 }
 
 ///|
 /// GEOMALG_VSUM
 fn step_51() -> Unit raise {
   let t227 = @simp.simp_tac(@list.List([geomalg_eq(), geomalg_beta(), geomalg_vsum_component()]))
-  geomalg_vsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : (_) -> Bool, ∀ f : (_) -> Cart[Real, Geomalg[_, _, _]], vsum(t, f) == lambdaset((s : (Num) -> Bool) => sum(t, (x : _) => setindex(f(x), s)))"), t227))
+  thm_store.set("GEOMALG_VSUM", @tactics.prove(@term_syntax.parse_term("∀ t : (_) -> Bool, ∀ f : (_) -> Cart[Real, Geomalg[_, _, _]], vsum(t, f) == lambdaset((s : (Num) -> Bool) => sum(t, (x : _) => setindex(f(x), s)))"), t227))
 }
-
-///|
-let geomalg_vsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_VSUM")
 
 ///|
 /// `GEOMALG_VSUM`
 pub fn geomalg_vsum() -> @kernel.Thm {
-  geomalg_vsum_c.get()
+  thm_store.get("GEOMALG_VSUM")
 }
 
 ///|
@@ -1054,16 +922,13 @@ fn step_53() -> Unit raise {
 ///|
 /// mvbasis
 fn step_54() -> Unit raise {
-  mvbasis_c.set(@pair.new_definition(@term_syntax.parse_term("(mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])((i : (Num) -> Bool)) == lambdas((s : (Num) -> Bool) => if i == s { real_of_num(1) } else { real_of_num(0) })")))
+  thm_store.set("mvbasis", @pair.new_definition(@term_syntax.parse_term("(mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])((i : (Num) -> Bool)) == lambdas((s : (Num) -> Bool) => if i == s { real_of_num(1) } else { real_of_num(0) })")))
 }
-
-///|
-let mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mvbasis")
 
 ///|
 /// `mvbasis`
 pub fn mvbasis() -> @kernel.Thm {
-  mvbasis_c.get()
+  thm_store.get("mvbasis")
 }
 
 ///|
@@ -1071,16 +936,13 @@ pub fn mvbasis() -> @kernel.Thm {
 fn step_55() -> Unit raise {
   let t228 = @meson.meson_tac(@list.List([]))
   let t229 = @tactics.then_tac(@simp.simp_tac(@list.List([mvbasis(), @sets.in_elim_thm(), geomalg_beta()])), t228)
-  mvbasis_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t), s) == (if s == t { real_of_num(1) } else { real_of_num(0) })"), t229))
+  thm_store.set("MVBASIS_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t), s) == (if s == t { real_of_num(1) } else { real_of_num(0) })"), t229))
 }
-
-///|
-let mvbasis_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_COMPONENT")
 
 ///|
 /// `MVBASIS_COMPONENT`
 pub fn mvbasis_component() -> @kernel.Thm {
-  mvbasis_component_c.get()
+  thm_store.get("MVBASIS_COMPONENT")
 }
 
 ///|
@@ -1088,32 +950,26 @@ pub fn mvbasis_component() -> @kernel.Thm {
 fn step_56() -> Unit raise {
   let t230 = @meson.meson_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("!(real_of_num(1) == real_of_num(0))"))]))
   let t231 = @tactics.then_tac(@simp.simp_tac(@list.List([geomalg_eq(), mvbasis_component(), geomalg_vec_component()])), t230)
-  mvbasis_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) == (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0)) == !SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))"), t231))
+  thm_store.set("MVBASIS_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) == (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0)) == !SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))"), t231))
 }
-
-///|
-let mvbasis_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_EQ_0")
 
 ///|
 /// `MVBASIS_EQ_0`
 pub fn mvbasis_eq_0() -> @kernel.Thm {
-  mvbasis_eq_0_c.get()
+  thm_store.get("MVBASIS_EQ_0")
 }
 
 ///|
 /// MVBASIS_NONZERO
 fn step_57() -> Unit raise {
   let t232 = @simp.rewrite_tac(@list.List([mvbasis_eq_0()]))
-  mvbasis_nonzero_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → !((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) == (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0))"), t232))
+  thm_store.set("MVBASIS_NONZERO", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → !((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) == (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0))"), t232))
 }
-
-///|
-let mvbasis_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_NONZERO")
 
 ///|
 /// `MVBASIS_NONZERO`
 pub fn mvbasis_nonzero() -> @kernel.Thm {
-  mvbasis_nonzero_c.get()
+  thm_store.get("MVBASIS_NONZERO")
 }
 
 ///|
@@ -1135,16 +991,13 @@ fn step_58() -> Unit raise {
   }, @list.List([@theorems.eq_sym_eq()]))
   let t233 = @tactics.repeat_tac(@tactics.strip_tac)
   let t243 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([geomalg_eq(), geomalg_vsum_component(), geomalg_mul_component(), mvbasis_component()])), t233), t241), t242)
-  mvbasis_expansion_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}, (s : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s), (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s))) == x"), t243))
+  thm_store.set("MVBASIS_EXPANSION", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}, (s : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s), (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s))) == x"), t243))
 }
-
-///|
-let mvbasis_expansion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_EXPANSION")
 
 ///|
 /// `MVBASIS_EXPANSION`
 pub fn mvbasis_expansion() -> @kernel.Thm {
-  mvbasis_expansion_c.get()
+  thm_store.get("MVBASIS_EXPANSION")
 }
 
 ///|
@@ -1165,16 +1018,13 @@ fn step_59() -> Unit raise {
   }, @list.List([@equal.gsym(mvbasis_expansion())]))
   let t244 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : Cart[Real, Geomalg[P, Q, R]])"))
   let t256 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_univ()])), t244), t248), t249), t250), t251), t252), t253), t254), t255)
-  span_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("(span : ((Cart[Real, Geomalg[P, Q, R]]) -> Bool, Cart[Real, Geomalg[P, Q, R]]) -> Bool)({(mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool)) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}) == (UNIV : (Cart[Real, Geomalg[P, Q, R]]) -> Bool)"), t256))
+  thm_store.set("SPAN_MVBASIS", @tactics.prove(@term_syntax.parse_term("(span : ((Cart[Real, Geomalg[P, Q, R]]) -> Bool, Cart[Real, Geomalg[P, Q, R]]) -> Bool)({(mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool)) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}) == (UNIV : (Cart[Real, Geomalg[P, Q, R]]) -> Bool)"), t256))
 }
-
-///|
-let span_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SPAN_MVBASIS")
 
 ///|
 /// `SPAN_MVBASIS`
 pub fn span_mvbasis() -> @kernel.Thm {
-  span_mvbasis_c.get()
+  thm_store.get("SPAN_MVBASIS")
 }
 
 ///|
@@ -1184,16 +1034,13 @@ fn step_60() -> Unit raise {
   let t257 = @equal.gsym(@clifford.forall_setcode())
   let t258 = @simp.rewrite_tac(@list.List([@equal.gsym(@iterate.in_numseg()), dimindex_geomalg(), t257]))
   let t260 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([mvbasis(), @vectors.basis(), lambdaset(), @cart.cart_eq(), @cart.lambda_beta()])), t258), t259)
-  mvbasis_basis_c.set(@tactics.prove(@term_syntax.parse_term("SUBSET((s : (Num) -> Bool), op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) == (basis : (Num) -> Cart[Real, Geomalg[P, Q, R]])(setcode(s))"), t260))
+  thm_store.set("MVBASIS_BASIS", @tactics.prove(@term_syntax.parse_term("SUBSET((s : (Num) -> Bool), op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) == (basis : (Num) -> Cart[Real, Geomalg[P, Q, R]])(setcode(s))"), t260))
 }
-
-///|
-let mvbasis_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_BASIS")
 
 ///|
 /// `MVBASIS_BASIS`
 pub fn mvbasis_basis() -> @kernel.Thm {
-  mvbasis_basis_c.get()
+  thm_store.get("MVBASIS_BASIS")
 }
 
 ///|
@@ -1212,16 +1059,13 @@ fn step_61() -> Unit raise {
   })
   let t261 = @tactics.repeat_tac(@tactics.strip_tac)
   let t271 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([mvbasis(), geomalg_eq(), geomalg_beta()])), t261), t268), t269), t270)
-  mvbasis_inj_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) == (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) → s == t"), t271))
+  thm_store.set("MVBASIS_INJ", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) == (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) → s == t"), t271))
 }
-
-///|
-let mvbasis_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_INJ")
 
 ///|
 /// `MVBASIS_INJ`
 pub fn mvbasis_inj() -> @kernel.Thm {
-  mvbasis_inj_c.get()
+  thm_store.get("MVBASIS_INJ")
 }
 
 ///|
@@ -1241,16 +1085,13 @@ fn step_62() -> Unit raise {
   })
   let t272 = @tactics.repeat_tac(@tactics.strip_tac)
   let t283 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([mvbasis(), geomalg_eq(), geomalg_beta()])), t272), t279), t280), t281), t282)
-  mvbasis_inj_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) == (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) → i == j"), t283))
+  thm_store.set("MVBASIS_INJ_SING", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) == (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) → i == j"), t283))
 }
-
-///|
-let mvbasis_inj_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_INJ_SING")
 
 ///|
 /// `MVBASIS_INJ_SING`
 pub fn mvbasis_inj_sing() -> @kernel.Thm {
-  mvbasis_inj_sing_c.get()
+  thm_store.get("MVBASIS_INJ_SING")
 }
 
 ///|
@@ -1260,32 +1101,26 @@ fn step_63() -> Unit raise {
   let t285 = @simp.rewrite_tac(@list.List([setindex()]))
   let t284 = @simp.simp_tac(@list.List([mvbasis_basis()]))
   let t287 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t284), t285), t286)
-  dot_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (dot : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Real)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), x) == (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s) && (dot : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Real)(x, (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s)"), t287))
+  thm_store.set("DOT_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (dot : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Real)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), x) == (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s) && (dot : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Real)(x, (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s)"), t287))
 }
-
-///|
-let dot_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOT_MVBASIS")
 
 ///|
 /// `DOT_MVBASIS`
 pub fn dot_mvbasis() -> @kernel.Thm {
-  dot_mvbasis_c.get()
+  thm_store.get("DOT_MVBASIS")
 }
 
 ///|
 /// DOT_MVBASIS_MVBASIS
 fn step_64() -> Unit raise {
   let t288 = @simp.simp_tac(@list.List([dot_mvbasis(), mvbasis_component()]))
-  dot_mvbasis_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (dot : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Real)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if s == t { real_of_num(1) } else { real_of_num(0) })"), t288))
+  thm_store.set("DOT_MVBASIS_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (dot : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Real)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if s == t { real_of_num(1) } else { real_of_num(0) })"), t288))
 }
-
-///|
-let dot_mvbasis_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOT_MVBASIS_MVBASIS")
 
 ///|
 /// `DOT_MVBASIS_MVBASIS`
 pub fn dot_mvbasis_mvbasis() -> @kernel.Thm {
-  dot_mvbasis_mvbasis_c.get()
+  thm_store.get("DOT_MVBASIS_MVBASIS")
 }
 
 ///|
@@ -1298,16 +1133,13 @@ fn step_65() -> Unit raise {
   let t290 = @tactics.repeat_tac(@tactics.strip_tac)
   let t289 = @simp.once_rewrite_tac(@list.List([@class.cond_rand()]))
   let t295 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([mvbasis(), @vectors.dot(), lambdaset(), @cart.lambda_beta()])), t289), t290), t291), t292), t293), t294)
-  dot_mvbasis_mvbasis_unequal_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, !(s == t) → (dot : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Real)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(s), (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(t)) == real_of_num(0)"), t295))
+  thm_store.set("DOT_MVBASIS_MVBASIS_UNEQUAL", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, !(s == t) → (dot : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Real)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(s), (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(t)) == real_of_num(0)"), t295))
 }
-
-///|
-let dot_mvbasis_mvbasis_unequal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOT_MVBASIS_MVBASIS_UNEQUAL")
 
 ///|
 /// `DOT_MVBASIS_MVBASIS_UNEQUAL`
 pub fn dot_mvbasis_mvbasis_unequal() -> @kernel.Thm {
-  dot_mvbasis_mvbasis_unequal_c.get()
+  thm_store.get("DOT_MVBASIS_MVBASIS_UNEQUAL")
 }
 
 ///|
@@ -1359,16 +1191,13 @@ fn step_66() -> Unit raise {
       })(x316))
     })(x317)(x317)
   }), @tactics.ants_tac), t320), t324), t325), t326), t327), t328), t329), t330)
-  in_span_image_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ s : ((Num) -> Bool) -> Bool, (IN : (Cart[Real, Geomalg[P, Q, R]], (Cart[Real, Geomalg[P, Q, R]]) -> Bool) -> Bool)(x, (span : ((Cart[Real, Geomalg[P, Q, R]]) -> Bool, Cart[Real, Geomalg[P, Q, R]]) -> Bool)((IMAGE : (((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]], ((Num) -> Bool) -> Bool, Cart[Real, Geomalg[P, Q, R]]) -> Bool)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]]), s))) == (∀ t : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && !(IN : ((Num) -> Bool, ((Num) -> Bool) -> Bool) -> Bool)(t, s) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, t) == real_of_num(0))"), t331))
+  thm_store.set("IN_SPAN_IMAGE_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ s : ((Num) -> Bool) -> Bool, (IN : (Cart[Real, Geomalg[P, Q, R]], (Cart[Real, Geomalg[P, Q, R]]) -> Bool) -> Bool)(x, (span : ((Cart[Real, Geomalg[P, Q, R]]) -> Bool, Cart[Real, Geomalg[P, Q, R]]) -> Bool)((IMAGE : (((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]], ((Num) -> Bool) -> Bool, Cart[Real, Geomalg[P, Q, R]]) -> Bool)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]]), s))) == (∀ t : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && !(IN : ((Num) -> Bool, ((Num) -> Bool) -> Bool) -> Bool)(t, s) → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, t) == real_of_num(0))"), t331))
 }
-
-///|
-let in_span_image_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_SPAN_IMAGE_MVBASIS")
 
 ///|
 /// `IN_SPAN_IMAGE_MVBASIS`
 pub fn in_span_image_mvbasis() -> @kernel.Thm {
-  in_span_image_mvbasis_c.get()
+  thm_store.get("IN_SPAN_IMAGE_MVBASIS")
 }
 
 ///|
@@ -1383,16 +1212,13 @@ fn step_67() -> Unit raise {
       s333(x334)
     }
   }), t336), t337)
-  independent_stdmvbasis_c.set(@tactics.prove(@term_syntax.parse_term("(independent : ((Cart[Real, Geomalg[P, Q, R]]) -> Bool) -> Bool)({(mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool)) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))})"), t338))
+  thm_store.set("INDEPENDENT_STDMVBASIS", @tactics.prove(@term_syntax.parse_term("(independent : ((Cart[Real, Geomalg[P, Q, R]]) -> Bool) -> Bool)({(mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool)) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))})"), t338))
 }
-
-///|
-let independent_stdmvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEPENDENT_STDMVBASIS")
 
 ///|
 /// `INDEPENDENT_STDMVBASIS`
 pub fn independent_stdmvbasis() -> @kernel.Thm {
-  independent_stdmvbasis_c.get()
+  thm_store.get("INDEPENDENT_STDMVBASIS")
 }
 
 ///|
@@ -1412,16 +1238,13 @@ fn step_68() -> Unit raise {
   let t340 = @simp.rewrite_tac(@list.List([independent_stdmvbasis()]))
   let t339 = @tactics.exists_tac(@term_syntax.parse_term("{(mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool)) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}"))
   let t350 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@vectors.independent_mono()), t339), t340), t341), t342), t343), t347), t348), t349)
-  independent_stdmvbasis_sing_c.set(@tactics.prove(@term_syntax.parse_term("(independent : ((Cart[Real, Geomalg[P, Q, R]]) -> Bool) -> Bool)({(mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({(i : Num)}) | 1 <= i && i <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))})"), t350))
+  thm_store.set("INDEPENDENT_STDMVBASIS_SING", @tactics.prove(@term_syntax.parse_term("(independent : ((Cart[Real, Geomalg[P, Q, R]]) -> Bool) -> Bool)({(mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({(i : Num)}) | 1 <= i && i <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))})"), t350))
 }
-
-///|
-let independent_stdmvbasis_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEPENDENT_STDMVBASIS_SING")
 
 ///|
 /// `INDEPENDENT_STDMVBASIS_SING`
 pub fn independent_stdmvbasis_sing() -> @kernel.Thm {
-  independent_stdmvbasis_sing_c.get()
+  thm_store.get("INDEPENDENT_STDMVBASIS_SING")
 }
 
 ///|
@@ -1440,16 +1263,13 @@ fn step_69() -> Unit raise {
     }
   })
   let t361 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t354), t359), t360)
-  norm_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (norm : (Cart[Real, Geomalg[P, Q, R]]) -> Real)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == real_of_num(1)"), t361))
+  thm_store.set("NORM_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (norm : (Cart[Real, Geomalg[P, Q, R]]) -> Real)((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == real_of_num(1)"), t361))
 }
-
-///|
-let norm_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_MVBASIS")
 
 ///|
 /// `NORM_MVBASIS`
 pub fn norm_mvbasis() -> @kernel.Thm {
-  norm_mvbasis_c.get()
+  thm_store.get("NORM_MVBASIS")
 }
 
 ///|
@@ -1465,16 +1285,13 @@ fn step_70() -> Unit raise {
     @tactics.then_tac(@tactics.mp_tac(th), t364)
   })
   let t370 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t365), t366), t367), t368), t369)
-  linear_eq_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, N], ∀ g : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, N], ∀ b : _, ∀ s : _, (linear : ((Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, N]) -> Bool)(f) && (linear : ((Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, N]) -> Bool)(g) && (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → f((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == g((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s))) → f == g"), t370))
+  thm_store.set("LINEAR_EQ_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, N], ∀ g : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, N], ∀ b : _, ∀ s : _, (linear : ((Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, N]) -> Bool)(f) && (linear : ((Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, N]) -> Bool)(g) && (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → f((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == g((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s))) → f == g"), t370))
 }
-
-///|
-let linear_eq_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINEAR_EQ_MVBASIS")
 
 ///|
 /// `LINEAR_EQ_MVBASIS`
 pub fn linear_eq_mvbasis() -> @kernel.Thm {
-  linear_eq_mvbasis_c.get()
+  thm_store.get("LINEAR_EQ_MVBASIS")
 }
 
 ///|
@@ -1491,16 +1308,13 @@ fn step_71() -> Unit raise {
     @tactics.then_tac(@tactics.mp_tac(th), t373)
   })
   let t380 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t374), t375), t376), t377), t378), t379)
-  bilinear_eq_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P', Q', R']]) -> Cart[Real, N], ∀ g : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P', Q', R']]) -> Cart[Real, N], ∀ b : _, ∀ s : _, (bilinear : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P', Q', R']]) -> Cart[Real, N]) -> Bool)(f) && (bilinear : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P', Q', R']]) -> Cart[Real, N]) -> Bool)(g) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, op_dot_dot(1, (pdimindex : ((P') -> Bool) -> Num)((UNIV : (P') -> Bool)) + ((pdimindex : ((Q') -> Bool) -> Num)((UNIV : (Q') -> Bool)) + (pdimindex : ((R') -> Bool) -> Num)((UNIV : (R') -> Bool))))) → f((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P', Q', R']])(t)) == g((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P', Q', R']])(t))) → f == g"), t380))
+  thm_store.set("BILINEAR_EQ_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P', Q', R']]) -> Cart[Real, N], ∀ g : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P', Q', R']]) -> Cart[Real, N], ∀ b : _, ∀ s : _, (bilinear : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P', Q', R']]) -> Cart[Real, N]) -> Bool)(f) && (bilinear : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P', Q', R']]) -> Cart[Real, N]) -> Bool)(g) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, op_dot_dot(1, (pdimindex : ((P') -> Bool) -> Num)((UNIV : (P') -> Bool)) + ((pdimindex : ((Q') -> Bool) -> Num)((UNIV : (Q') -> Bool)) + (pdimindex : ((R') -> Bool) -> Num)((UNIV : (R') -> Bool))))) → f((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P', Q', R']])(t)) == g((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P', Q', R']])(t))) → f == g"), t380))
 }
-
-///|
-let bilinear_eq_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_EQ_MVBASIS")
 
 ///|
 /// `BILINEAR_EQ_MVBASIS`
 pub fn bilinear_eq_mvbasis() -> @kernel.Thm {
-  bilinear_eq_mvbasis_c.get()
+  thm_store.get("BILINEAR_EQ_MVBASIS")
 }
 
 ///|
@@ -1516,16 +1330,13 @@ fn step_72() -> Unit raise {
     }
   }, @list.List([@equal.gsym(mvbasis_expansion())]))
   let t388 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t384), t385), t386), t387)
-  mvbasis_extension_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Cart[Real, Geomalg[P, Q, R]]) -> Bool, (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → P((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s))) && (∀ c : Real, ∀ x : Cart[Real, Geomalg[P, Q, R]], P(x) → P((op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(c, x))) && (∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], P(x) && P(y) → P(x + y)) → (∀ x : Cart[Real, Geomalg[P, Q, R]], P(x))"), t388))
+  thm_store.set("MVBASIS_EXTENSION", @tactics.prove(@term_syntax.parse_term("∀ P : (Cart[Real, Geomalg[P, Q, R]]) -> Bool, (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → P((mvbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s))) && (∀ c : Real, ∀ x : Cart[Real, Geomalg[P, Q, R]], P(x) → P((op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(c, x))) && (∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], P(x) && P(y) → P(x + y)) → (∀ x : Cart[Real, Geomalg[P, Q, R]], P(x))"), t388))
 }
-
-///|
-let mvbasis_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_EXTENSION")
 
 ///|
 /// `MVBASIS_EXTENSION`
 pub fn mvbasis_extension() -> @kernel.Thm {
-  mvbasis_extension_c.get()
+  thm_store.get("MVBASIS_EXTENSION")
 }
 
 ///|
@@ -1543,16 +1354,13 @@ fn step_74() -> Unit raise {
 ///|
 /// multivect
 fn step_75() -> Unit raise {
-  multivect_c.set(@pair.new_definition(@term_syntax.parse_term("(multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Trip_fin_sum[P, Q, R]])) == (vsum : ((Num) -> Bool, (Num) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (i : Num) => (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i})))")))
+  thm_store.set("multivect", @pair.new_definition(@term_syntax.parse_term("(multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Trip_fin_sum[P, Q, R]])) == (vsum : ((Num) -> Bool, (Num) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (i : Num) => (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i})))")))
 }
-
-///|
-let multivect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("multivect")
 
 ///|
 /// `multivect`
 pub fn multivect() -> @kernel.Thm {
-  multivect_c.get()
+  thm_store.get("multivect")
 }
 
 ///|
@@ -1560,64 +1368,52 @@ pub fn multivect() -> @kernel.Thm {
 fn step_76() -> Unit raise {
   let t389 = @simp.simp_tac(@list.List([@iterate.finite_numseg(), @vectors.vsum_add(), @vectors.vsum_lmul()]))
   let t390 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.linear(), multivect(), @vectors.vector_add_component(), @vectors.vector_mul_component(), @vectors.vector_add_rdistrib(), @equal.gsym(@vectors.vector_mul_assoc())])), t389)
-  linear_multivect_c.set(@tactics.prove(@term_syntax.parse_term("(linear : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]) -> Bool)((multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]))"), t390))
+  thm_store.set("LINEAR_MULTIVECT", @tactics.prove(@term_syntax.parse_term("(linear : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]) -> Bool)((multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]))"), t390))
 }
-
-///|
-let linear_multivect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINEAR_MULTIVECT")
 
 ///|
 /// `LINEAR_MULTIVECT`
 pub fn linear_multivect() -> @kernel.Thm {
-  linear_multivect_c.get()
+  thm_store.get("LINEAR_MULTIVECT")
 }
 
 ///|
 /// MULTIVECT_ADD
 fn step_77() -> Unit raise {
   let t391 = @bool.ispec(@term_syntax.parse_term("(multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])"), @vectors.linear())
-  multivect_add_c.set(@bool.conjunct1(@simp.rewrite_rule(@list.List([linear_multivect()]))(t391)))
+  thm_store.set("MULTIVECT_ADD", @bool.conjunct1(@simp.rewrite_rule(@list.List([linear_multivect()]))(t391)))
 }
-
-///|
-let multivect_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECT_ADD")
 
 ///|
 /// `MULTIVECT_ADD`
 pub fn multivect_add() -> @kernel.Thm {
-  multivect_add_c.get()
+  thm_store.get("MULTIVECT_ADD")
 }
 
 ///|
 /// MULTIVECT_MUL
 fn step_78() -> Unit raise {
   let t392 = @bool.ispec(@term_syntax.parse_term("(multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])"), @vectors.linear())
-  multivect_mul_c.set(@bool.conjunct2(@simp.rewrite_rule(@list.List([linear_multivect()]))(t392)))
+  thm_store.set("MULTIVECT_MUL", @bool.conjunct2(@simp.rewrite_rule(@list.List([linear_multivect()]))(t392)))
 }
-
-///|
-let multivect_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECT_MUL")
 
 ///|
 /// `MULTIVECT_MUL`
 pub fn multivect_mul() -> @kernel.Thm {
-  multivect_mul_c.get()
+  thm_store.get("MULTIVECT_MUL")
 }
 
 ///|
 /// MULTIVECT_0
 fn step_79() -> Unit raise {
   let t393 = @bool.spec(@term_syntax.parse_term("real_of_num(0)"), multivect_mul())
-  multivect_0_c.set(@simp.rewrite_rule(@list.List([@vectors.vector_mul_lzero()]))(t393))
+  thm_store.set("MULTIVECT_0", @simp.rewrite_rule(@list.List([@vectors.vector_mul_lzero()]))(t393))
 }
-
-///|
-let multivect_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECT_0")
 
 ///|
 /// `MULTIVECT_0`
 pub fn multivect_0() -> @kernel.Thm {
-  multivect_0_c.get()
+  thm_store.get("MULTIVECT_0")
 }
 
 ///|
@@ -1639,16 +1435,13 @@ fn step_80() -> Unit raise {
     }
   })
   let t407 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([multivect()]))), t397), t400), t401), t402), t403), t404), @list.List([@tactics.all_tac, @int.asm_arith_tac])), t405), @class.cond_cases_tac), t406)
-  multivect_basis_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, (multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((basis : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]])(i)) == (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i})"), t407))
+  thm_store.set("MULTIVECT_BASIS", @tactics.prove(@term_syntax.parse_term("∀ i : Num, (multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((basis : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]])(i)) == (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i})"), t407))
 }
-
-///|
-let multivect_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECT_BASIS")
 
 ///|
 /// `MULTIVECT_BASIS`
 pub fn multivect_basis() -> @kernel.Thm {
-  multivect_basis_c.get()
+  thm_store.get("MULTIVECT_BASIS")
 }
 
 ///|
@@ -1723,16 +1516,13 @@ fn step_81() -> Unit raise {
   let t409 = @simp.rewrite_tac(@list.List([multivect()]))
   let t408 = @list.List([@tactics.then_tac(@tactics.disch_tac, @simp.asm_rewrite_tac(@list.List([multivect_0()]))), @tactics.all_tac])
   let t458 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t408), t409), t410), t411), t412), t413), t420), t423), t424), t425), t426), @tactics.strip_tac), t427), @tactics.conj_tac), t450), t454), t455), t456), t457)
-  multivect_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) → (x == (vec : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]])(0)) == ((multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x) == (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0))"), t458))
+  thm_store.set("MULTIVECT_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) → (x == (vec : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]])(0)) == ((multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x) == (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0))"), t458))
 }
-
-///|
-let multivect_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECT_EQ_0")
 
 ///|
 /// `MULTIVECT_EQ_0`
 pub fn multivect_eq_0() -> @kernel.Thm {
-  multivect_eq_0_c.get()
+  thm_store.get("MULTIVECT_EQ_0")
 }
 
 ///|
@@ -1744,16 +1534,13 @@ fn step_82() -> Unit raise {
   let t459 = @equal.gsym(@realarith.real_sub_0())
   let t460 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@vectors.vector_sub_eq()), t459]))
   let t464 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t460), t462), t463)
-  multivect_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], ∀ y : Cart[Real, Trip_fin_sum[P, Q, R]], 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) → (x == y) == ((multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x) == (multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(y))"), t464))
+  thm_store.set("MULTIVECT_EQ", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], ∀ y : Cart[Real, Trip_fin_sum[P, Q, R]], 1 <= (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))) → (x == y) == ((multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x) == (multivect : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(y))"), t464))
 }
-
-///|
-let multivect_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECT_EQ")
 
 ///|
 /// `MULTIVECT_EQ`
 pub fn multivect_eq() -> @kernel.Thm {
-  multivect_eq_c.get()
+  thm_store.get("MULTIVECT_EQ")
 }
 
 ///|
@@ -1771,32 +1558,26 @@ fn step_84() -> Unit raise {
 ///|
 /// multivectorga
 fn step_85() -> Unit raise {
-  multivectorga_c.set(@pair.new_definition(@term_syntax.parse_term("(multivectorga : (Num, Cart[Real, Geomalg[P, Q, R]]) -> Bool)((k : Num), (p : Cart[Real, Geomalg[P, Q, R]])) == (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && !((setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(p, s) == real_of_num(0)) → (HAS_SIZE : ((Num) -> Bool, Num) -> Bool)(s, k))")))
+  thm_store.set("multivectorga", @pair.new_definition(@term_syntax.parse_term("(multivectorga : (Num, Cart[Real, Geomalg[P, Q, R]]) -> Bool)((k : Num), (p : Cart[Real, Geomalg[P, Q, R]])) == (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && !((setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(p, s) == real_of_num(0)) → (HAS_SIZE : ((Num) -> Bool, Num) -> Bool)(s, k))")))
 }
-
-///|
-let multivectorga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("multivectorga")
 
 ///|
 /// `multivectorga`
 pub fn multivectorga() -> @kernel.Thm {
-  multivectorga_c.get()
+  thm_store.get("multivectorga")
 }
 
 ///|
 /// FORALL_MULTIVECTORGA_VEC0
 fn step_86() -> Unit raise {
   let t465 = @meson.meson_tac(@list.List([multivectorga(), geomalg_vec_component()]))
-  forall_multivectorga_vec0_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, (multivectorga : (Num, Cart[Real, Geomalg[P, Q, R]]) -> Bool)(k, (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0))"), t465))
+  thm_store.set("FORALL_MULTIVECTORGA_VEC0", @tactics.prove(@term_syntax.parse_term("∀ k : Num, (multivectorga : (Num, Cart[Real, Geomalg[P, Q, R]]) -> Bool)(k, (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0))"), t465))
 }
-
-///|
-let forall_multivectorga_vec0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_MULTIVECTORGA_VEC0")
 
 ///|
 /// `FORALL_MULTIVECTORGA_VEC0`
 pub fn forall_multivectorga_vec0() -> @kernel.Thm {
-  forall_multivectorga_vec0_c.get()
+  thm_store.get("FORALL_MULTIVECTORGA_VEC0")
 }
 
 ///|
@@ -1814,16 +1595,13 @@ fn step_88() -> Unit raise {
 ///|
 /// grade_geomalg
 fn step_89() -> Unit raise {
-  grade_geomalg_c.set(@pair.new_definition(@term_syntax.parse_term("(grade_geomalg : (Num, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((k : Num), (p : Cart[Real, Geomalg[P, Q, R]])) == lambdas((s : (Num) -> Bool) => if HAS_SIZE(s, k) { setindex(p, s) } else { real_of_num(0) })")))
+  thm_store.set("grade_geomalg", @pair.new_definition(@term_syntax.parse_term("(grade_geomalg : (Num, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((k : Num), (p : Cart[Real, Geomalg[P, Q, R]])) == lambdas((s : (Num) -> Bool) => if HAS_SIZE(s, k) { setindex(p, s) } else { real_of_num(0) })")))
 }
-
-///|
-let grade_geomalg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("grade_geomalg")
 
 ///|
 /// `grade_geomalg`
 pub fn grade_geomalg() -> @kernel.Thm {
-  grade_geomalg_c.get()
+  thm_store.get("grade_geomalg")
 }
 
 ///|
@@ -1831,48 +1609,39 @@ pub fn grade_geomalg() -> @kernel.Thm {
 fn step_90() -> Unit raise {
   let t466 = @meson.meson_tac(@list.List([]))
   let t467 = @tactics.then_tac(@simp.simp_tac(@list.List([multivectorga(), grade_geomalg(), geomalg_beta(), @theorems.imp_conj()])), t466)
-  geomalg_grade_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ x : Cart[Real, Geomalg[_, _, _]], multivector(k, grade_geomalg(k, x))"), t467))
+  thm_store.set("GEOMALG_GRADE", @tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ x : Cart[Real, Geomalg[_, _, _]], multivector(k, grade_geomalg(k, x))"), t467))
 }
-
-///|
-let geomalg_grade_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMALG_GRADE")
 
 ///|
 /// `GEOMALG_GRADE`
 pub fn geomalg_grade() -> @kernel.Thm {
-  geomalg_grade_c.get()
+  thm_store.get("GEOMALG_GRADE")
 }
 
 ///|
 /// GRADE_ADD_GEOMALG
 fn step_91() -> Unit raise {
   let t468 = @tactics.then_tac(@simp.simp_tac(@list.List([grade_geomalg(), geomalg_eq(), geomalg_add_component(), geomalg_beta(), @vectors.cond_component()])), @calc_rat.real_arith_tac)
-  grade_add_geomalg_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], ∀ y : Cart[Real, Geomalg[_, _, _]], ∀ k : Num, grade_geomalg(k, x + y) == grade_geomalg(k, x) + grade_geomalg(k, y)"), t468))
+  thm_store.set("GRADE_ADD_GEOMALG", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], ∀ y : Cart[Real, Geomalg[_, _, _]], ∀ k : Num, grade_geomalg(k, x + y) == grade_geomalg(k, x) + grade_geomalg(k, y)"), t468))
 }
-
-///|
-let grade_add_geomalg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GRADE_ADD_GEOMALG")
 
 ///|
 /// `GRADE_ADD_GEOMALG`
 pub fn grade_add_geomalg() -> @kernel.Thm {
-  grade_add_geomalg_c.get()
+  thm_store.get("GRADE_ADD_GEOMALG")
 }
 
 ///|
 /// GRADE_CMUL_GEOMALG
 fn step_92() -> Unit raise {
   let t469 = @tactics.then_tac(@simp.simp_tac(@list.List([grade_geomalg(), geomalg_eq(), geomalg_mul_component(), geomalg_beta(), @vectors.cond_component()])), @calc_rat.real_arith_tac)
-  grade_cmul_geomalg_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Cart[Real, Geomalg[_, _, _]], ∀ k : Num, grade_geomalg(k, op_pct(c, x)) == op_pct(c, grade_geomalg(k, x))"), t469))
+  thm_store.set("GRADE_CMUL_GEOMALG", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Cart[Real, Geomalg[_, _, _]], ∀ k : Num, grade_geomalg(k, op_pct(c, x)) == op_pct(c, grade_geomalg(k, x))"), t469))
 }
-
-///|
-let grade_cmul_geomalg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GRADE_CMUL_GEOMALG")
 
 ///|
 /// `GRADE_CMUL_GEOMALG`
 pub fn grade_cmul_geomalg() -> @kernel.Thm {
-  grade_cmul_geomalg_c.get()
+  thm_store.get("GRADE_CMUL_GEOMALG")
 }
 
 ///|
@@ -1884,48 +1653,39 @@ fn step_93() -> Unit {
 ///|
 /// SYMDIFF
 fn step_94() -> Unit raise {
-  symdiff_c.set(@pair.new_definition(@term_syntax.parse_term("(SYMDIFF : ((_) -> Bool, (_) -> Bool, _) -> Bool)((s : (_) -> Bool), (t : (_) -> Bool)) == UNION(DIFF(s, t), DIFF(t, s))")))
+  thm_store.set("SYMDIFF", @pair.new_definition(@term_syntax.parse_term("(SYMDIFF : ((_) -> Bool, (_) -> Bool, _) -> Bool)((s : (_) -> Bool), (t : (_) -> Bool)) == UNION(DIFF(s, t), DIFF(t, s))")))
 }
-
-///|
-let symdiff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYMDIFF")
 
 ///|
 /// `SYMDIFF`
 pub fn symdiff() -> @kernel.Thm {
-  symdiff_c.get()
+  thm_store.get("SYMDIFF")
 }
 
 ///|
 /// SYMDIFF_EMPTY
 fn step_95() -> Unit raise {
   let t470 = @simp.rewrite_tac(@list.List([symdiff(), @sets.diff_empty(), @sets.empty_diff(), @sets.union_empty()]))
-  symdiff_empty_c.set(@tactics.prove(@term_syntax.parse_term("(∀ s : (_) -> Bool, SYMDIFF(s, {}) == s) && (∀ s : (_) -> Bool, SYMDIFF({}, s) == s)"), t470))
+  thm_store.set("SYMDIFF_EMPTY", @tactics.prove(@term_syntax.parse_term("(∀ s : (_) -> Bool, SYMDIFF(s, {}) == s) && (∀ s : (_) -> Bool, SYMDIFF({}, s) == s)"), t470))
 }
-
-///|
-let symdiff_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYMDIFF_EMPTY")
 
 ///|
 /// `SYMDIFF_EMPTY`
 pub fn symdiff_empty() -> @kernel.Thm {
-  symdiff_empty_c.get()
+  thm_store.get("SYMDIFF_EMPTY")
 }
 
 ///|
 /// SYMDIFF_COMM
 fn step_96() -> Unit raise {
   let t471 = @simp.rewrite_tac(@list.List([symdiff(), @sets.union_comm()]))
-  symdiff_comm_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, SYMDIFF(s, t) == SYMDIFF(t, s)"), t471))
+  thm_store.set("SYMDIFF_COMM", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, SYMDIFF(s, t) == SYMDIFF(t, s)"), t471))
 }
-
-///|
-let symdiff_comm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYMDIFF_COMM")
 
 ///|
 /// `SYMDIFF_COMM`
 pub fn symdiff_comm() -> @kernel.Thm {
-  symdiff_comm_c.get()
+  thm_store.get("SYMDIFF_COMM")
 }
 
 ///|
@@ -1933,16 +1693,13 @@ pub fn symdiff_comm() -> @kernel.Thm {
 fn step_97() -> Unit raise {
   let t472 = @sets.set_tac(@list.List([]))
   let t473 = @tactics.then_tac(@simp.rewrite_tac(@list.List([symdiff()])), t472)
-  symdiff_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ u : (_) -> Bool, SUBSET(s, u) && SUBSET(t, u) → SUBSET(SYMDIFF(s, t), u)"), t473))
+  thm_store.set("SYMDIFF_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ u : (_) -> Bool, SUBSET(s, u) && SUBSET(t, u) → SUBSET(SYMDIFF(s, t), u)"), t473))
 }
-
-///|
-let symdiff_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYMDIFF_SUBSET")
 
 ///|
 /// `SYMDIFF_SUBSET`
 pub fn symdiff_subset() -> @kernel.Thm {
-  symdiff_subset_c.get()
+  thm_store.get("SYMDIFF_SUBSET")
 }
 
 ///|
@@ -1950,31 +1707,25 @@ pub fn symdiff_subset() -> @kernel.Thm {
 fn step_98() -> Unit raise {
   let t474 = @sets.set_tac(@list.List([]))
   let t475 = @tactics.then_tac(@simp.rewrite_tac(@list.List([symdiff()])), t474)
-  symdiff_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ u : (_) -> Bool, SYMDIFF(s, SYMDIFF(t, u)) == SYMDIFF(SYMDIFF(s, t), u)"), t475))
+  thm_store.set("SYMDIFF_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ u : (_) -> Bool, SYMDIFF(s, SYMDIFF(t, u)) == SYMDIFF(SYMDIFF(s, t), u)"), t475))
 }
-
-///|
-let symdiff_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYMDIFF_ASSOC")
 
 ///|
 /// `SYMDIFF_ASSOC`
 pub fn symdiff_assoc() -> @kernel.Thm {
-  symdiff_assoc_c.get()
+  thm_store.get("SYMDIFF_ASSOC")
 }
 
 ///|
 /// Productga_DEF
 fn step_99() -> Unit raise {
-  productga_def_c.set(@pair.new_definition(@term_syntax.parse_term("(Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((sgn : ((Num) -> Bool, (Num) -> Bool) -> Real), (x : Cart[Real, Geomalg[P, Q, R]]), (y : Cart[Real, Geomalg[P, Q, R]])) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}, (s : (Num) -> Bool) => (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}, (t : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(sgn(s, t) * ((setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s) * (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(y, t)), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])((SYMDIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))))")))
+  thm_store.set("Productga_DEF", @pair.new_definition(@term_syntax.parse_term("(Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((sgn : ((Num) -> Bool, (Num) -> Bool) -> Real), (x : Cart[Real, Geomalg[P, Q, R]]), (y : Cart[Real, Geomalg[P, Q, R]])) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}, (s : (Num) -> Bool) => (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}, (t : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(sgn(s, t) * ((setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s) * (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(y, t)), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])((SYMDIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))))")))
 }
-
-///|
-let productga_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Productga_DEF")
 
 ///|
 /// `Productga_DEF`
 pub fn productga_def() -> @kernel.Thm {
-  productga_def_c.get()
+  thm_store.get("Productga_DEF")
 }
 
 ///|
@@ -1989,144 +1740,117 @@ fn step_100() -> Unit raise {
   let t477 = @simp.rewrite_tac(@list.List([@vectors.vector_mul_assoc(), @real.real_mul_ac()]))
   let t476 = @simp.simp_tac(@list.List([@equal.gsym(@vectors.vsum_lmul()), geomalg_mul_component()]))
   let t484 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.bilinear(), @vectors.linear(), productga_def()])), t476), t477), t478), t479), t482), t483), @vectors.vector_arith_tac)
-  bilinear_productga_c.set(@tactics.prove(@term_syntax.parse_term("∀ sgn : ((Num) -> Bool, (Num) -> Bool) -> Real, (bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])(sgn))"), t484))
+  thm_store.set("BILINEAR_PRODUCTGA", @tactics.prove(@term_syntax.parse_term("∀ sgn : ((Num) -> Bool, (Num) -> Bool) -> Real, (bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])(sgn))"), t484))
 }
-
-///|
-let bilinear_productga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_PRODUCTGA")
 
 ///|
 /// `BILINEAR_PRODUCTGA`
 pub fn bilinear_productga() -> @kernel.Thm {
-  bilinear_productga_c.get()
+  thm_store.get("BILINEAR_PRODUCTGA")
 }
 
 ///|
 /// PRODUCTGA_LADD
 fn step_101() -> Unit raise {
   let t485 = @drule.match_mp(@vectors.bilinear_ladd())
-  productga_ladd_c.set(t485(@bool.spec_all(bilinear_productga())))
+  thm_store.set("PRODUCTGA_LADD", t485(@bool.spec_all(bilinear_productga())))
 }
-
-///|
-let productga_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_LADD")
 
 ///|
 /// `PRODUCTGA_LADD`
 pub fn productga_ladd() -> @kernel.Thm {
-  productga_ladd_c.get()
+  thm_store.get("PRODUCTGA_LADD")
 }
 
 ///|
 /// PRODUCTGA_RADD
 fn step_102() -> Unit raise {
   let t486 = @drule.match_mp(@vectors.bilinear_radd())
-  productga_radd_c.set(t486(@bool.spec_all(bilinear_productga())))
+  thm_store.set("PRODUCTGA_RADD", t486(@bool.spec_all(bilinear_productga())))
 }
-
-///|
-let productga_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_RADD")
 
 ///|
 /// `PRODUCTGA_RADD`
 pub fn productga_radd() -> @kernel.Thm {
-  productga_radd_c.get()
+  thm_store.get("PRODUCTGA_RADD")
 }
 
 ///|
 /// PRODUCTGA_LMUL
 fn step_103() -> Unit raise {
   let t487 = @drule.match_mp(@vectors.bilinear_lmul())
-  productga_lmul_c.set(t487(@bool.spec_all(bilinear_productga())))
+  thm_store.set("PRODUCTGA_LMUL", t487(@bool.spec_all(bilinear_productga())))
 }
-
-///|
-let productga_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_LMUL")
 
 ///|
 /// `PRODUCTGA_LMUL`
 pub fn productga_lmul() -> @kernel.Thm {
-  productga_lmul_c.get()
+  thm_store.get("PRODUCTGA_LMUL")
 }
 
 ///|
 /// PRODUCTGA_RMUL
 fn step_104() -> Unit raise {
   let t488 = @drule.match_mp(@vectors.bilinear_rmul())
-  productga_rmul_c.set(t488(@bool.spec_all(bilinear_productga())))
+  thm_store.set("PRODUCTGA_RMUL", t488(@bool.spec_all(bilinear_productga())))
 }
-
-///|
-let productga_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_RMUL")
 
 ///|
 /// `PRODUCTGA_RMUL`
 pub fn productga_rmul() -> @kernel.Thm {
-  productga_rmul_c.get()
+  thm_store.get("PRODUCTGA_RMUL")
 }
 
 ///|
 /// PRODUCTGA_LNEG
 fn step_105() -> Unit raise {
   let t489 = @drule.match_mp(@vectors.bilinear_lneg())
-  productga_lneg_c.set(t489(@bool.spec_all(bilinear_productga())))
+  thm_store.set("PRODUCTGA_LNEG", t489(@bool.spec_all(bilinear_productga())))
 }
-
-///|
-let productga_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_LNEG")
 
 ///|
 /// `PRODUCTGA_LNEG`
 pub fn productga_lneg() -> @kernel.Thm {
-  productga_lneg_c.get()
+  thm_store.get("PRODUCTGA_LNEG")
 }
 
 ///|
 /// PRODUCTGA_RNEG
 fn step_106() -> Unit raise {
   let t490 = @drule.match_mp(@vectors.bilinear_rneg())
-  productga_rneg_c.set(t490(@bool.spec_all(bilinear_productga())))
+  thm_store.set("PRODUCTGA_RNEG", t490(@bool.spec_all(bilinear_productga())))
 }
-
-///|
-let productga_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_RNEG")
 
 ///|
 /// `PRODUCTGA_RNEG`
 pub fn productga_rneg() -> @kernel.Thm {
-  productga_rneg_c.get()
+  thm_store.get("PRODUCTGA_RNEG")
 }
 
 ///|
 /// PRODUCTGA_LZERO
 fn step_107() -> Unit raise {
   let t491 = @drule.match_mp(@vectors.bilinear_lzero())
-  productga_lzero_c.set(t491(@bool.spec_all(bilinear_productga())))
+  thm_store.set("PRODUCTGA_LZERO", t491(@bool.spec_all(bilinear_productga())))
 }
-
-///|
-let productga_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_LZERO")
 
 ///|
 /// `PRODUCTGA_LZERO`
 pub fn productga_lzero() -> @kernel.Thm {
-  productga_lzero_c.get()
+  thm_store.get("PRODUCTGA_LZERO")
 }
 
 ///|
 /// PRODUCTGA_RZERO
 fn step_108() -> Unit raise {
   let t492 = @drule.match_mp(@vectors.bilinear_rzero())
-  productga_rzero_c.set(t492(@bool.spec_all(bilinear_productga())))
+  thm_store.set("PRODUCTGA_RZERO", t492(@bool.spec_all(bilinear_productga())))
 }
-
-///|
-let productga_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_RZERO")
 
 ///|
 /// `PRODUCTGA_RZERO`
 pub fn productga_rzero() -> @kernel.Thm {
-  productga_rzero_c.get()
+  thm_store.get("PRODUCTGA_RZERO")
 }
 
 ///|
@@ -2213,16 +1937,13 @@ fn step_109() -> Unit raise {
   let t515 = @simp.simp_tac(@list.List([geomalg_eq(), geomalg_vsum_component(), mvbasis_component(), geomalg_mul_component()]))
   let t514 = @tactics.repeat_tac(@tactics.strip_tac)
   let t551 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([productga_def()])), t514), t515), t517), t518), @tactics.strip_tac), t523), t527), t532), t536), t541), t544), t545), t546), @class.cond_cases_tac), t547), t548), t549), t550)
-  productga_associative_c.set(@tactics.prove(@term_syntax.parse_term("∀ sgn1 : ((Num) -> Bool, (Num) -> Bool) -> Real, ∀ sgn2 : ((Num) -> Bool, (Num) -> Bool) -> Real, (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, sgn1(t, u) * sgn2(s, SYMDIFF(t, u)) == sgn2(s, t) * sgn1(SYMDIFF(s, t), u)) → (∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], Productga(sgn2, x, Productga(sgn1, y, z)) == Productga(sgn1, Productga(sgn2, x, y), z))"), t551))
+  thm_store.set("PRODUCTGA_ASSOCIATIVE", @tactics.prove(@term_syntax.parse_term("∀ sgn1 : ((Num) -> Bool, (Num) -> Bool) -> Real, ∀ sgn2 : ((Num) -> Bool, (Num) -> Bool) -> Real, (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, sgn1(t, u) * sgn2(s, SYMDIFF(t, u)) == sgn2(s, t) * sgn1(SYMDIFF(s, t), u)) → (∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], Productga(sgn2, x, Productga(sgn1, y, z)) == Productga(sgn1, Productga(sgn2, x, y), z))"), t551))
 }
-
-///|
-let productga_associative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_ASSOCIATIVE")
 
 ///|
 /// `PRODUCTGA_ASSOCIATIVE`
 pub fn productga_associative() -> @kernel.Thm {
-  productga_associative_c.get()
+  thm_store.get("PRODUCTGA_ASSOCIATIVE")
 }
 
 ///|
@@ -2234,16 +1955,13 @@ fn step_110() -> Unit raise {
 ///|
 /// geomga_mul
 fn step_111() -> Unit raise {
-  geomga_mul_c.set(@pair.new_definition(@term_syntax.parse_term("(geomga_mul : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]]), (y : Cart[Real, Geomalg[P, Q, R]])) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) * (pow(-real_of_num(1), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) * pow(real_of_num(0), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t))))), x, y)")))
+  thm_store.set("geomga_mul", @pair.new_definition(@term_syntax.parse_term("(geomga_mul : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]]), (y : Cart[Real, Geomalg[P, Q, R]])) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) * (pow(-real_of_num(1), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) * pow(real_of_num(0), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t))))), x, y)")))
 }
-
-///|
-let geomga_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("geomga_mul")
 
 ///|
 /// `geomga_mul`
 pub fn geomga_mul() -> @kernel.Thm {
-  geomga_mul_c.get()
+  thm_store.get("geomga_mul")
 }
 
 ///|
@@ -2251,144 +1969,117 @@ pub fn geomga_mul() -> @kernel.Thm {
 fn step_112() -> Unit raise {
   let t552 = @tactics.match_accept_tac(bilinear_productga())
   let t553 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@equal.gsym(@class.fun_eq_thm()), @class.eta_ax()]))(geomga_mul())])), t552)
-  bilinear_geomga_c.set(@tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((geomga_mul : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t553))
+  thm_store.set("BILINEAR_GEOMGA", @tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((geomga_mul : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t553))
 }
-
-///|
-let bilinear_geomga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_GEOMGA")
 
 ///|
 /// `BILINEAR_GEOMGA`
 pub fn bilinear_geomga() -> @kernel.Thm {
-  bilinear_geomga_c.get()
+  thm_store.get("BILINEAR_GEOMGA")
 }
 
 ///|
 /// GEOMGA_LADD
 fn step_113() -> Unit raise {
   let t554 = @drule.match_mp(@vectors.bilinear_ladd())
-  geomga_ladd_c.set(t554(@bool.spec_all(bilinear_geomga())))
+  thm_store.set("GEOMGA_LADD", t554(@bool.spec_all(bilinear_geomga())))
 }
-
-///|
-let geomga_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMGA_LADD")
 
 ///|
 /// `GEOMGA_LADD`
 pub fn geomga_ladd() -> @kernel.Thm {
-  geomga_ladd_c.get()
+  thm_store.get("GEOMGA_LADD")
 }
 
 ///|
 /// GEOMGA_RADD
 fn step_114() -> Unit raise {
   let t555 = @drule.match_mp(@vectors.bilinear_radd())
-  geomga_radd_c.set(t555(@bool.spec_all(bilinear_geomga())))
+  thm_store.set("GEOMGA_RADD", t555(@bool.spec_all(bilinear_geomga())))
 }
-
-///|
-let geomga_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMGA_RADD")
 
 ///|
 /// `GEOMGA_RADD`
 pub fn geomga_radd() -> @kernel.Thm {
-  geomga_radd_c.get()
+  thm_store.get("GEOMGA_RADD")
 }
 
 ///|
 /// GEOMGA_LMUL
 fn step_115() -> Unit raise {
   let t556 = @drule.match_mp(@vectors.bilinear_lmul())
-  geomga_lmul_c.set(t556(@bool.spec_all(bilinear_geomga())))
+  thm_store.set("GEOMGA_LMUL", t556(@bool.spec_all(bilinear_geomga())))
 }
-
-///|
-let geomga_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMGA_LMUL")
 
 ///|
 /// `GEOMGA_LMUL`
 pub fn geomga_lmul() -> @kernel.Thm {
-  geomga_lmul_c.get()
+  thm_store.get("GEOMGA_LMUL")
 }
 
 ///|
 /// GEOMGA_RMUL
 fn step_116() -> Unit raise {
   let t557 = @drule.match_mp(@vectors.bilinear_rmul())
-  geomga_rmul_c.set(t557(@bool.spec_all(bilinear_geomga())))
+  thm_store.set("GEOMGA_RMUL", t557(@bool.spec_all(bilinear_geomga())))
 }
-
-///|
-let geomga_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMGA_RMUL")
 
 ///|
 /// `GEOMGA_RMUL`
 pub fn geomga_rmul() -> @kernel.Thm {
-  geomga_rmul_c.get()
+  thm_store.get("GEOMGA_RMUL")
 }
 
 ///|
 /// GEOMGA_LNEG
 fn step_117() -> Unit raise {
   let t558 = @drule.match_mp(@vectors.bilinear_lneg())
-  geomga_lneg_c.set(t558(@bool.spec_all(bilinear_geomga())))
+  thm_store.set("GEOMGA_LNEG", t558(@bool.spec_all(bilinear_geomga())))
 }
-
-///|
-let geomga_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMGA_LNEG")
 
 ///|
 /// `GEOMGA_LNEG`
 pub fn geomga_lneg() -> @kernel.Thm {
-  geomga_lneg_c.get()
+  thm_store.get("GEOMGA_LNEG")
 }
 
 ///|
 /// GEOMGA_RNEG
 fn step_118() -> Unit raise {
   let t559 = @drule.match_mp(@vectors.bilinear_rneg())
-  geomga_rneg_c.set(t559(@bool.spec_all(bilinear_geomga())))
+  thm_store.set("GEOMGA_RNEG", t559(@bool.spec_all(bilinear_geomga())))
 }
-
-///|
-let geomga_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMGA_RNEG")
 
 ///|
 /// `GEOMGA_RNEG`
 pub fn geomga_rneg() -> @kernel.Thm {
-  geomga_rneg_c.get()
+  thm_store.get("GEOMGA_RNEG")
 }
 
 ///|
 /// GEOMGA_LZERO
 fn step_119() -> Unit raise {
   let t560 = @drule.match_mp(@vectors.bilinear_lzero())
-  geomga_lzero_c.set(t560(@bool.spec_all(bilinear_geomga())))
+  thm_store.set("GEOMGA_LZERO", t560(@bool.spec_all(bilinear_geomga())))
 }
-
-///|
-let geomga_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMGA_LZERO")
 
 ///|
 /// `GEOMGA_LZERO`
 pub fn geomga_lzero() -> @kernel.Thm {
-  geomga_lzero_c.get()
+  thm_store.get("GEOMGA_LZERO")
 }
 
 ///|
 /// GEOMGA_RZERO
 fn step_120() -> Unit raise {
   let t561 = @drule.match_mp(@vectors.bilinear_rzero())
-  geomga_rzero_c.set(t561(@bool.spec_all(bilinear_geomga())))
+  thm_store.set("GEOMGA_RZERO", t561(@bool.spec_all(bilinear_geomga())))
 }
-
-///|
-let geomga_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMGA_RZERO")
 
 ///|
 /// `GEOMGA_RZERO`
 pub fn geomga_rzero() -> @kernel.Thm {
-  geomga_rzero_c.get()
+  thm_store.get("GEOMGA_RZERO")
 }
 
 ///|
@@ -2426,16 +2117,13 @@ fn step_121() -> Unit raise {
       @tactics.then_tac(@tactics.match_mp_tac(@theorems.eq_trans()), t579)
     })(x580)(x580)
   }), @tactics.conj_tac), t584), t585), t586), t587), t588)
-  geomga_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], geomga_mul(x, geomga_mul(y, z)) == geomga_mul(geomga_mul(x, y), z)"), t589))
+  thm_store.set("GEOMGA_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], geomga_mul(x, geomga_mul(y, z)) == geomga_mul(geomga_mul(x, y), z)"), t589))
 }
-
-///|
-let geomga_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMGA_ASSOC")
 
 ///|
 /// `GEOMGA_ASSOC`
 pub fn geomga_assoc() -> @kernel.Thm {
-  geomga_assoc_c.get()
+  thm_store.get("GEOMGA_ASSOC")
 }
 
 ///|
@@ -2453,16 +2141,13 @@ fn step_123() -> Unit raise {
 ///|
 /// outerga
 fn step_124() -> Unit raise {
-  outerga_c.set(@pair.new_definition(@term_syntax.parse_term("(outerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]]), (y : Cart[Real, Geomalg[P, Q, R]])) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if !((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t) == ({} : (Num) -> Bool)) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) }, x, y)")))
+  thm_store.set("outerga", @pair.new_definition(@term_syntax.parse_term("(outerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]]), (y : Cart[Real, Geomalg[P, Q, R]])) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if !((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t) == ({} : (Num) -> Bool)) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) }, x, y)")))
 }
-
-///|
-let outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("outerga")
 
 ///|
 /// `outerga`
 pub fn outerga() -> @kernel.Thm {
-  outerga_c.get()
+  thm_store.get("outerga")
 }
 
 ///|
@@ -2470,144 +2155,117 @@ pub fn outerga() -> @kernel.Thm {
 fn step_125() -> Unit raise {
   let t590 = @tactics.match_accept_tac(bilinear_productga())
   let t591 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@equal.gsym(@class.fun_eq_thm()), @class.eta_ax()]))(outerga())])), t590)
-  bilinear_outerga_c.set(@tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((outerga : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t591))
+  thm_store.set("BILINEAR_OUTERGA", @tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((outerga : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t591))
 }
-
-///|
-let bilinear_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_OUTERGA")
 
 ///|
 /// `BILINEAR_OUTERGA`
 pub fn bilinear_outerga() -> @kernel.Thm {
-  bilinear_outerga_c.get()
+  thm_store.get("BILINEAR_OUTERGA")
 }
 
 ///|
 /// OUTERGA_LADD
 fn step_126() -> Unit raise {
   let t592 = @drule.match_mp(@vectors.bilinear_ladd())
-  outerga_ladd_c.set(t592(@bool.spec_all(bilinear_outerga())))
+  thm_store.set("OUTERGA_LADD", t592(@bool.spec_all(bilinear_outerga())))
 }
-
-///|
-let outerga_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERGA_LADD")
 
 ///|
 /// `OUTERGA_LADD`
 pub fn outerga_ladd() -> @kernel.Thm {
-  outerga_ladd_c.get()
+  thm_store.get("OUTERGA_LADD")
 }
 
 ///|
 /// OUTERGA_RADD
 fn step_127() -> Unit raise {
   let t593 = @drule.match_mp(@vectors.bilinear_radd())
-  outerga_radd_c.set(t593(@bool.spec_all(bilinear_outerga())))
+  thm_store.set("OUTERGA_RADD", t593(@bool.spec_all(bilinear_outerga())))
 }
-
-///|
-let outerga_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERGA_RADD")
 
 ///|
 /// `OUTERGA_RADD`
 pub fn outerga_radd() -> @kernel.Thm {
-  outerga_radd_c.get()
+  thm_store.get("OUTERGA_RADD")
 }
 
 ///|
 /// OUTERGA_LMUL
 fn step_128() -> Unit raise {
   let t594 = @drule.match_mp(@vectors.bilinear_lmul())
-  outerga_lmul_c.set(t594(@bool.spec_all(bilinear_outerga())))
+  thm_store.set("OUTERGA_LMUL", t594(@bool.spec_all(bilinear_outerga())))
 }
-
-///|
-let outerga_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERGA_LMUL")
 
 ///|
 /// `OUTERGA_LMUL`
 pub fn outerga_lmul() -> @kernel.Thm {
-  outerga_lmul_c.get()
+  thm_store.get("OUTERGA_LMUL")
 }
 
 ///|
 /// OUTERGA_RMUL
 fn step_129() -> Unit raise {
   let t595 = @drule.match_mp(@vectors.bilinear_rmul())
-  outerga_rmul_c.set(t595(@bool.spec_all(bilinear_outerga())))
+  thm_store.set("OUTERGA_RMUL", t595(@bool.spec_all(bilinear_outerga())))
 }
-
-///|
-let outerga_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERGA_RMUL")
 
 ///|
 /// `OUTERGA_RMUL`
 pub fn outerga_rmul() -> @kernel.Thm {
-  outerga_rmul_c.get()
+  thm_store.get("OUTERGA_RMUL")
 }
 
 ///|
 /// OUTERGA_LNEG
 fn step_130() -> Unit raise {
   let t596 = @drule.match_mp(@vectors.bilinear_lneg())
-  outerga_lneg_c.set(t596(@bool.spec_all(bilinear_outerga())))
+  thm_store.set("OUTERGA_LNEG", t596(@bool.spec_all(bilinear_outerga())))
 }
-
-///|
-let outerga_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERGA_LNEG")
 
 ///|
 /// `OUTERGA_LNEG`
 pub fn outerga_lneg() -> @kernel.Thm {
-  outerga_lneg_c.get()
+  thm_store.get("OUTERGA_LNEG")
 }
 
 ///|
 /// OUTERGA_RNEG
 fn step_131() -> Unit raise {
   let t597 = @drule.match_mp(@vectors.bilinear_rneg())
-  outerga_rneg_c.set(t597(@bool.spec_all(bilinear_outerga())))
+  thm_store.set("OUTERGA_RNEG", t597(@bool.spec_all(bilinear_outerga())))
 }
-
-///|
-let outerga_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERGA_RNEG")
 
 ///|
 /// `OUTERGA_RNEG`
 pub fn outerga_rneg() -> @kernel.Thm {
-  outerga_rneg_c.get()
+  thm_store.get("OUTERGA_RNEG")
 }
 
 ///|
 /// OUTERGA_LZERO
 fn step_132() -> Unit raise {
   let t598 = @drule.match_mp(@vectors.bilinear_lzero())
-  outerga_lzero_c.set(t598(@bool.spec_all(bilinear_outerga())))
+  thm_store.set("OUTERGA_LZERO", t598(@bool.spec_all(bilinear_outerga())))
 }
-
-///|
-let outerga_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERGA_LZERO")
 
 ///|
 /// `OUTERGA_LZERO`
 pub fn outerga_lzero() -> @kernel.Thm {
-  outerga_lzero_c.get()
+  thm_store.get("OUTERGA_LZERO")
 }
 
 ///|
 /// OUTERGA_RZERO
 fn step_133() -> Unit raise {
   let t599 = @drule.match_mp(@vectors.bilinear_rzero())
-  outerga_rzero_c.set(t599(@bool.spec_all(bilinear_outerga())))
+  thm_store.set("OUTERGA_RZERO", t599(@bool.spec_all(bilinear_outerga())))
 }
-
-///|
-let outerga_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERGA_RZERO")
 
 ///|
 /// `OUTERGA_RZERO`
 pub fn outerga_rzero() -> @kernel.Thm {
-  outerga_rzero_c.get()
+  thm_store.get("OUTERGA_RZERO")
 }
 
 ///|
@@ -2630,16 +2288,13 @@ fn step_134() -> Unit raise {
   let t601 = @tactics.repeat_tac(@tactics.gen_tac)
   let t600 = @tactics.match_mp_tac(productga_associative())
   let t616 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([outerga()])), t600), t601), t604), t607), t608), t609), t610), @tactics.ap_term_tac), t611), t612), t613), t614), t615)
-  outerga_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], outerga(x, outerga(y, z)) == outerga(outerga(x, y), z)"), t616))
+  thm_store.set("OUTERGA_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], outerga(x, outerga(y, z)) == outerga(outerga(x, y), z)"), t616))
 }
-
-///|
-let outerga_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERGA_ASSOC")
 
 ///|
 /// `OUTERGA_ASSOC`
 pub fn outerga_assoc() -> @kernel.Thm {
-  outerga_assoc_c.get()
+  thm_store.get("OUTERGA_ASSOC")
 }
 
 ///|
@@ -2657,16 +2312,13 @@ fn step_136() -> Unit raise {
 ///|
 /// innerga
 fn step_137() -> Unit raise {
-  innerga_c.set(@pair.new_definition(@term_syntax.parse_term("(innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]]), (y : Cart[Real, Geomalg[P, Q, R]])) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if s == ({} : (Num) -> Bool) || t == ({} : (Num) -> Bool) || !(SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, t) && !(SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, s) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) * (pow(-real_of_num(1), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) * pow(real_of_num(0), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t))))) }, x, y)")))
+  thm_store.set("innerga", @pair.new_definition(@term_syntax.parse_term("(innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]]), (y : Cart[Real, Geomalg[P, Q, R]])) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if s == ({} : (Num) -> Bool) || t == ({} : (Num) -> Bool) || !(SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, t) && !(SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, s) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) * (pow(-real_of_num(1), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) * pow(real_of_num(0), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t))))) }, x, y)")))
 }
-
-///|
-let innerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("innerga")
 
 ///|
 /// `innerga`
 pub fn innerga() -> @kernel.Thm {
-  innerga_c.get()
+  thm_store.get("innerga")
 }
 
 ///|
@@ -2678,16 +2330,13 @@ fn step_138() -> Unit {
 ///|
 /// lcinner
 fn step_139() -> Unit raise {
-  lcinner_c.set(@pair.new_definition(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], (lcinner : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x, y) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if s == ({} : (Num) -> Bool) || t == ({} : (Num) -> Bool) || !(SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, t) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) * (pow(-real_of_num(1), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) * pow(real_of_num(0), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t))))) }, x, y)")))
+  thm_store.set("lcinner", @pair.new_definition(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], (lcinner : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x, y) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if s == ({} : (Num) -> Bool) || t == ({} : (Num) -> Bool) || !(SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, t) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) * (pow(-real_of_num(1), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) * pow(real_of_num(0), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t))))) }, x, y)")))
 }
-
-///|
-let lcinner_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lcinner")
 
 ///|
 /// `lcinner`
 pub fn lcinner() -> @kernel.Thm {
-  lcinner_c.get()
+  thm_store.get("lcinner")
 }
 
 ///|
@@ -2699,16 +2348,13 @@ fn step_140() -> Unit {
 ///|
 /// rcinner
 fn step_141() -> Unit raise {
-  rcinner_c.set(@pair.new_definition(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], (rcinner : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x, y) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if s == ({} : (Num) -> Bool) || t == ({} : (Num) -> Bool) || !(SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, s) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) * (pow(-real_of_num(1), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) * pow(real_of_num(0), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t))))) }, x, y)")))
+  thm_store.set("rcinner", @pair.new_definition(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], (rcinner : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x, y) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if s == ({} : (Num) -> Bool) || t == ({} : (Num) -> Bool) || !(SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, s) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) * (pow(-real_of_num(1), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) * pow(real_of_num(0), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t))))) }, x, y)")))
 }
-
-///|
-let rcinner_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rcinner")
 
 ///|
 /// `rcinner`
 pub fn rcinner() -> @kernel.Thm {
-  rcinner_c.get()
+  thm_store.get("rcinner")
 }
 
 ///|
@@ -2720,16 +2366,13 @@ fn step_142() -> Unit {
 ///|
 /// scalarinner
 fn step_143() -> Unit raise {
-  scalarinner_c.set(@pair.new_definition(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], (scalarinner : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x, y) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if s == ({} : (Num) -> Bool) || t == ({} : (Num) -> Bool) || !(s == t) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) * pow(real_of_num(0), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) }, x, y)")))
+  thm_store.set("scalarinner", @pair.new_definition(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], (scalarinner : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x, y) == (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if s == ({} : (Num) -> Bool) || t == ({} : (Num) -> Bool) || !(s == t) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) * pow(real_of_num(0), (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), (INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t)))) }, x, y)")))
 }
-
-///|
-let scalarinner_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("scalarinner")
 
 ///|
 /// `scalarinner`
 pub fn scalarinner() -> @kernel.Thm {
-  scalarinner_c.get()
+  thm_store.get("scalarinner")
 }
 
 ///|
@@ -2737,144 +2380,117 @@ pub fn scalarinner() -> @kernel.Thm {
 fn step_144() -> Unit raise {
   let t617 = @tactics.match_accept_tac(bilinear_productga())
   let t618 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@equal.gsym(@class.fun_eq_thm()), @class.eta_ax()]))(innerga())])), t617)
-  bilinear_innerga_c.set(@tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((innerga : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t618))
+  thm_store.set("BILINEAR_INNERGA", @tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((innerga : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t618))
 }
-
-///|
-let bilinear_innerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_INNERGA")
 
 ///|
 /// `BILINEAR_INNERGA`
 pub fn bilinear_innerga() -> @kernel.Thm {
-  bilinear_innerga_c.get()
+  thm_store.get("BILINEAR_INNERGA")
 }
 
 ///|
 /// INNERGA_LADD
 fn step_145() -> Unit raise {
   let t619 = @drule.match_mp(@vectors.bilinear_ladd())
-  innerga_ladd_c.set(t619(@bool.spec_all(bilinear_innerga())))
+  thm_store.set("INNERGA_LADD", t619(@bool.spec_all(bilinear_innerga())))
 }
-
-///|
-let innerga_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNERGA_LADD")
 
 ///|
 /// `INNERGA_LADD`
 pub fn innerga_ladd() -> @kernel.Thm {
-  innerga_ladd_c.get()
+  thm_store.get("INNERGA_LADD")
 }
 
 ///|
 /// INNERGA_RADD
 fn step_146() -> Unit raise {
   let t620 = @drule.match_mp(@vectors.bilinear_radd())
-  innerga_radd_c.set(t620(@bool.spec_all(bilinear_innerga())))
+  thm_store.set("INNERGA_RADD", t620(@bool.spec_all(bilinear_innerga())))
 }
-
-///|
-let innerga_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNERGA_RADD")
 
 ///|
 /// `INNERGA_RADD`
 pub fn innerga_radd() -> @kernel.Thm {
-  innerga_radd_c.get()
+  thm_store.get("INNERGA_RADD")
 }
 
 ///|
 /// INNERGA_LMUL
 fn step_147() -> Unit raise {
   let t621 = @drule.match_mp(@vectors.bilinear_lmul())
-  innerga_lmul_c.set(t621(@bool.spec_all(bilinear_innerga())))
+  thm_store.set("INNERGA_LMUL", t621(@bool.spec_all(bilinear_innerga())))
 }
-
-///|
-let innerga_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNERGA_LMUL")
 
 ///|
 /// `INNERGA_LMUL`
 pub fn innerga_lmul() -> @kernel.Thm {
-  innerga_lmul_c.get()
+  thm_store.get("INNERGA_LMUL")
 }
 
 ///|
 /// INNERGA_RMUL
 fn step_148() -> Unit raise {
   let t622 = @drule.match_mp(@vectors.bilinear_rmul())
-  innerga_rmul_c.set(t622(@bool.spec_all(bilinear_innerga())))
+  thm_store.set("INNERGA_RMUL", t622(@bool.spec_all(bilinear_innerga())))
 }
-
-///|
-let innerga_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNERGA_RMUL")
 
 ///|
 /// `INNERGA_RMUL`
 pub fn innerga_rmul() -> @kernel.Thm {
-  innerga_rmul_c.get()
+  thm_store.get("INNERGA_RMUL")
 }
 
 ///|
 /// INNERGA_LNEG
 fn step_149() -> Unit raise {
   let t623 = @drule.match_mp(@vectors.bilinear_lneg())
-  innerga_lneg_c.set(t623(@bool.spec_all(bilinear_innerga())))
+  thm_store.set("INNERGA_LNEG", t623(@bool.spec_all(bilinear_innerga())))
 }
-
-///|
-let innerga_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNERGA_LNEG")
 
 ///|
 /// `INNERGA_LNEG`
 pub fn innerga_lneg() -> @kernel.Thm {
-  innerga_lneg_c.get()
+  thm_store.get("INNERGA_LNEG")
 }
 
 ///|
 /// INNERGA_RNEG
 fn step_150() -> Unit raise {
   let t624 = @drule.match_mp(@vectors.bilinear_rneg())
-  innerga_rneg_c.set(t624(@bool.spec_all(bilinear_innerga())))
+  thm_store.set("INNERGA_RNEG", t624(@bool.spec_all(bilinear_innerga())))
 }
-
-///|
-let innerga_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNERGA_RNEG")
 
 ///|
 /// `INNERGA_RNEG`
 pub fn innerga_rneg() -> @kernel.Thm {
-  innerga_rneg_c.get()
+  thm_store.get("INNERGA_RNEG")
 }
 
 ///|
 /// INNERGA_LZERO
 fn step_151() -> Unit raise {
   let t625 = @drule.match_mp(@vectors.bilinear_lzero())
-  innerga_lzero_c.set(t625(@bool.spec_all(bilinear_innerga())))
+  thm_store.set("INNERGA_LZERO", t625(@bool.spec_all(bilinear_innerga())))
 }
-
-///|
-let innerga_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNERGA_LZERO")
 
 ///|
 /// `INNERGA_LZERO`
 pub fn innerga_lzero() -> @kernel.Thm {
-  innerga_lzero_c.get()
+  thm_store.get("INNERGA_LZERO")
 }
 
 ///|
 /// INNERGA_RZERO
 fn step_152() -> Unit raise {
   let t626 = @drule.match_mp(@vectors.bilinear_rzero())
-  innerga_rzero_c.set(t626(@bool.spec_all(bilinear_innerga())))
+  thm_store.set("INNERGA_RZERO", t626(@bool.spec_all(bilinear_innerga())))
 }
-
-///|
-let innerga_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNERGA_RZERO")
 
 ///|
 /// `INNERGA_RZERO`
 pub fn innerga_rzero() -> @kernel.Thm {
-  innerga_rzero_c.get()
+  thm_store.get("INNERGA_RZERO")
 }
 
 ///|
@@ -2882,144 +2498,117 @@ pub fn innerga_rzero() -> @kernel.Thm {
 fn step_153() -> Unit raise {
   let t627 = @tactics.match_accept_tac(bilinear_productga())
   let t628 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@equal.gsym(@class.fun_eq_thm()), @class.eta_ax()]))(lcinner())])), t627)
-  bilinear_lcinner_c.set(@tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((lcinner : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t628))
+  thm_store.set("BILINEAR_LCINNER", @tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((lcinner : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t628))
 }
-
-///|
-let bilinear_lcinner_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_LCINNER")
 
 ///|
 /// `BILINEAR_LCINNER`
 pub fn bilinear_lcinner() -> @kernel.Thm {
-  bilinear_lcinner_c.get()
+  thm_store.get("BILINEAR_LCINNER")
 }
 
 ///|
 /// LCINNER_LADD
 fn step_154() -> Unit raise {
   let t629 = @drule.match_mp(@vectors.bilinear_ladd())
-  lcinner_ladd_c.set(t629(@bool.spec_all(bilinear_lcinner())))
+  thm_store.set("LCINNER_LADD", t629(@bool.spec_all(bilinear_lcinner())))
 }
-
-///|
-let lcinner_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCINNER_LADD")
 
 ///|
 /// `LCINNER_LADD`
 pub fn lcinner_ladd() -> @kernel.Thm {
-  lcinner_ladd_c.get()
+  thm_store.get("LCINNER_LADD")
 }
 
 ///|
 /// LCINNER_RADD
 fn step_155() -> Unit raise {
   let t630 = @drule.match_mp(@vectors.bilinear_radd())
-  lcinner_radd_c.set(t630(@bool.spec_all(bilinear_lcinner())))
+  thm_store.set("LCINNER_RADD", t630(@bool.spec_all(bilinear_lcinner())))
 }
-
-///|
-let lcinner_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCINNER_RADD")
 
 ///|
 /// `LCINNER_RADD`
 pub fn lcinner_radd() -> @kernel.Thm {
-  lcinner_radd_c.get()
+  thm_store.get("LCINNER_RADD")
 }
 
 ///|
 /// LCINNER_LMUL
 fn step_156() -> Unit raise {
   let t631 = @drule.match_mp(@vectors.bilinear_lmul())
-  lcinner_lmul_c.set(t631(@bool.spec_all(bilinear_lcinner())))
+  thm_store.set("LCINNER_LMUL", t631(@bool.spec_all(bilinear_lcinner())))
 }
-
-///|
-let lcinner_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCINNER_LMUL")
 
 ///|
 /// `LCINNER_LMUL`
 pub fn lcinner_lmul() -> @kernel.Thm {
-  lcinner_lmul_c.get()
+  thm_store.get("LCINNER_LMUL")
 }
 
 ///|
 /// LCINNER_RMUL
 fn step_157() -> Unit raise {
   let t632 = @drule.match_mp(@vectors.bilinear_rmul())
-  lcinner_rmul_c.set(t632(@bool.spec_all(bilinear_lcinner())))
+  thm_store.set("LCINNER_RMUL", t632(@bool.spec_all(bilinear_lcinner())))
 }
-
-///|
-let lcinner_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCINNER_RMUL")
 
 ///|
 /// `LCINNER_RMUL`
 pub fn lcinner_rmul() -> @kernel.Thm {
-  lcinner_rmul_c.get()
+  thm_store.get("LCINNER_RMUL")
 }
 
 ///|
 /// LCINNER_LNEG
 fn step_158() -> Unit raise {
   let t633 = @drule.match_mp(@vectors.bilinear_lneg())
-  lcinner_lneg_c.set(t633(@bool.spec_all(bilinear_lcinner())))
+  thm_store.set("LCINNER_LNEG", t633(@bool.spec_all(bilinear_lcinner())))
 }
-
-///|
-let lcinner_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCINNER_LNEG")
 
 ///|
 /// `LCINNER_LNEG`
 pub fn lcinner_lneg() -> @kernel.Thm {
-  lcinner_lneg_c.get()
+  thm_store.get("LCINNER_LNEG")
 }
 
 ///|
 /// LCINNER_RNEG
 fn step_159() -> Unit raise {
   let t634 = @drule.match_mp(@vectors.bilinear_rneg())
-  lcinner_rneg_c.set(t634(@bool.spec_all(bilinear_lcinner())))
+  thm_store.set("LCINNER_RNEG", t634(@bool.spec_all(bilinear_lcinner())))
 }
-
-///|
-let lcinner_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCINNER_RNEG")
 
 ///|
 /// `LCINNER_RNEG`
 pub fn lcinner_rneg() -> @kernel.Thm {
-  lcinner_rneg_c.get()
+  thm_store.get("LCINNER_RNEG")
 }
 
 ///|
 /// LCINNER_LZERO
 fn step_160() -> Unit raise {
   let t635 = @drule.match_mp(@vectors.bilinear_lzero())
-  lcinner_lzero_c.set(t635(@bool.spec_all(bilinear_lcinner())))
+  thm_store.set("LCINNER_LZERO", t635(@bool.spec_all(bilinear_lcinner())))
 }
-
-///|
-let lcinner_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCINNER_LZERO")
 
 ///|
 /// `LCINNER_LZERO`
 pub fn lcinner_lzero() -> @kernel.Thm {
-  lcinner_lzero_c.get()
+  thm_store.get("LCINNER_LZERO")
 }
 
 ///|
 /// LCINNER_RZERO
 fn step_161() -> Unit raise {
   let t636 = @drule.match_mp(@vectors.bilinear_rzero())
-  lcinner_rzero_c.set(t636(@bool.spec_all(bilinear_lcinner())))
+  thm_store.set("LCINNER_RZERO", t636(@bool.spec_all(bilinear_lcinner())))
 }
-
-///|
-let lcinner_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCINNER_RZERO")
 
 ///|
 /// `LCINNER_RZERO`
 pub fn lcinner_rzero() -> @kernel.Thm {
-  lcinner_rzero_c.get()
+  thm_store.get("LCINNER_RZERO")
 }
 
 ///|
@@ -3027,144 +2616,117 @@ pub fn lcinner_rzero() -> @kernel.Thm {
 fn step_162() -> Unit raise {
   let t637 = @tactics.match_accept_tac(bilinear_productga())
   let t638 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@equal.gsym(@class.fun_eq_thm()), @class.eta_ax()]))(rcinner())])), t637)
-  bilinear_rcinner_c.set(@tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((rcinner : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t638))
+  thm_store.set("BILINEAR_RCINNER", @tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((rcinner : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t638))
 }
-
-///|
-let bilinear_rcinner_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_RCINNER")
 
 ///|
 /// `BILINEAR_RCINNER`
 pub fn bilinear_rcinner() -> @kernel.Thm {
-  bilinear_rcinner_c.get()
+  thm_store.get("BILINEAR_RCINNER")
 }
 
 ///|
 /// RCINNER_LADD
 fn step_163() -> Unit raise {
   let t639 = @drule.match_mp(@vectors.bilinear_ladd())
-  rcinner_ladd_c.set(t639(@bool.spec_all(bilinear_rcinner())))
+  thm_store.set("RCINNER_LADD", t639(@bool.spec_all(bilinear_rcinner())))
 }
-
-///|
-let rcinner_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RCINNER_LADD")
 
 ///|
 /// `RCINNER_LADD`
 pub fn rcinner_ladd() -> @kernel.Thm {
-  rcinner_ladd_c.get()
+  thm_store.get("RCINNER_LADD")
 }
 
 ///|
 /// RCINNER_RADD
 fn step_164() -> Unit raise {
   let t640 = @drule.match_mp(@vectors.bilinear_radd())
-  rcinner_radd_c.set(t640(@bool.spec_all(bilinear_rcinner())))
+  thm_store.set("RCINNER_RADD", t640(@bool.spec_all(bilinear_rcinner())))
 }
-
-///|
-let rcinner_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RCINNER_RADD")
 
 ///|
 /// `RCINNER_RADD`
 pub fn rcinner_radd() -> @kernel.Thm {
-  rcinner_radd_c.get()
+  thm_store.get("RCINNER_RADD")
 }
 
 ///|
 /// RCINNER_LMUL
 fn step_165() -> Unit raise {
   let t641 = @drule.match_mp(@vectors.bilinear_lmul())
-  rcinner_lmul_c.set(t641(@bool.spec_all(bilinear_rcinner())))
+  thm_store.set("RCINNER_LMUL", t641(@bool.spec_all(bilinear_rcinner())))
 }
-
-///|
-let rcinner_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RCINNER_LMUL")
 
 ///|
 /// `RCINNER_LMUL`
 pub fn rcinner_lmul() -> @kernel.Thm {
-  rcinner_lmul_c.get()
+  thm_store.get("RCINNER_LMUL")
 }
 
 ///|
 /// RCINNER_RMUL
 fn step_166() -> Unit raise {
   let t642 = @drule.match_mp(@vectors.bilinear_rmul())
-  rcinner_rmul_c.set(t642(@bool.spec_all(bilinear_rcinner())))
+  thm_store.set("RCINNER_RMUL", t642(@bool.spec_all(bilinear_rcinner())))
 }
-
-///|
-let rcinner_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RCINNER_RMUL")
 
 ///|
 /// `RCINNER_RMUL`
 pub fn rcinner_rmul() -> @kernel.Thm {
-  rcinner_rmul_c.get()
+  thm_store.get("RCINNER_RMUL")
 }
 
 ///|
 /// RCINNER_LNEG
 fn step_167() -> Unit raise {
   let t643 = @drule.match_mp(@vectors.bilinear_lneg())
-  rcinner_lneg_c.set(t643(@bool.spec_all(bilinear_rcinner())))
+  thm_store.set("RCINNER_LNEG", t643(@bool.spec_all(bilinear_rcinner())))
 }
-
-///|
-let rcinner_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RCINNER_LNEG")
 
 ///|
 /// `RCINNER_LNEG`
 pub fn rcinner_lneg() -> @kernel.Thm {
-  rcinner_lneg_c.get()
+  thm_store.get("RCINNER_LNEG")
 }
 
 ///|
 /// RCINNER_RNEG
 fn step_168() -> Unit raise {
   let t644 = @drule.match_mp(@vectors.bilinear_rneg())
-  rcinner_rneg_c.set(t644(@bool.spec_all(bilinear_rcinner())))
+  thm_store.set("RCINNER_RNEG", t644(@bool.spec_all(bilinear_rcinner())))
 }
-
-///|
-let rcinner_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RCINNER_RNEG")
 
 ///|
 /// `RCINNER_RNEG`
 pub fn rcinner_rneg() -> @kernel.Thm {
-  rcinner_rneg_c.get()
+  thm_store.get("RCINNER_RNEG")
 }
 
 ///|
 /// RCINNER_LZERO
 fn step_169() -> Unit raise {
   let t645 = @drule.match_mp(@vectors.bilinear_lzero())
-  rcinner_lzero_c.set(t645(@bool.spec_all(bilinear_rcinner())))
+  thm_store.set("RCINNER_LZERO", t645(@bool.spec_all(bilinear_rcinner())))
 }
-
-///|
-let rcinner_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RCINNER_LZERO")
 
 ///|
 /// `RCINNER_LZERO`
 pub fn rcinner_lzero() -> @kernel.Thm {
-  rcinner_lzero_c.get()
+  thm_store.get("RCINNER_LZERO")
 }
 
 ///|
 /// RCINNER_RZERO
 fn step_170() -> Unit raise {
   let t646 = @drule.match_mp(@vectors.bilinear_rzero())
-  rcinner_rzero_c.set(t646(@bool.spec_all(bilinear_rcinner())))
+  thm_store.set("RCINNER_RZERO", t646(@bool.spec_all(bilinear_rcinner())))
 }
-
-///|
-let rcinner_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RCINNER_RZERO")
 
 ///|
 /// `RCINNER_RZERO`
 pub fn rcinner_rzero() -> @kernel.Thm {
-  rcinner_rzero_c.get()
+  thm_store.get("RCINNER_RZERO")
 }
 
 ///|
@@ -3172,144 +2734,117 @@ pub fn rcinner_rzero() -> @kernel.Thm {
 fn step_171() -> Unit raise {
   let t647 = @tactics.match_accept_tac(bilinear_productga())
   let t648 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@equal.gsym(@class.fun_eq_thm()), @class.eta_ax()]))(scalarinner())])), t647)
-  bilinear_scalarinner_c.set(@tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((scalarinner : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t648))
+  thm_store.set("BILINEAR_SCALARINNER", @tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Bool)((scalarinner : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]))"), t648))
 }
-
-///|
-let bilinear_scalarinner_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_SCALARINNER")
 
 ///|
 /// `BILINEAR_SCALARINNER`
 pub fn bilinear_scalarinner() -> @kernel.Thm {
-  bilinear_scalarinner_c.get()
+  thm_store.get("BILINEAR_SCALARINNER")
 }
 
 ///|
 /// SCALARINNER_LADD
 fn step_172() -> Unit raise {
   let t649 = @drule.match_mp(@vectors.bilinear_ladd())
-  scalarinner_ladd_c.set(t649(@bool.spec_all(bilinear_scalarinner())))
+  thm_store.set("SCALARINNER_LADD", t649(@bool.spec_all(bilinear_scalarinner())))
 }
-
-///|
-let scalarinner_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCALARINNER_LADD")
 
 ///|
 /// `SCALARINNER_LADD`
 pub fn scalarinner_ladd() -> @kernel.Thm {
-  scalarinner_ladd_c.get()
+  thm_store.get("SCALARINNER_LADD")
 }
 
 ///|
 /// SCALARINNER_RADD
 fn step_173() -> Unit raise {
   let t650 = @drule.match_mp(@vectors.bilinear_radd())
-  scalarinner_radd_c.set(t650(@bool.spec_all(bilinear_scalarinner())))
+  thm_store.set("SCALARINNER_RADD", t650(@bool.spec_all(bilinear_scalarinner())))
 }
-
-///|
-let scalarinner_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCALARINNER_RADD")
 
 ///|
 /// `SCALARINNER_RADD`
 pub fn scalarinner_radd() -> @kernel.Thm {
-  scalarinner_radd_c.get()
+  thm_store.get("SCALARINNER_RADD")
 }
 
 ///|
 /// SCALARINNER_LMUL
 fn step_174() -> Unit raise {
   let t651 = @drule.match_mp(@vectors.bilinear_lmul())
-  scalarinner_lmul_c.set(t651(@bool.spec_all(bilinear_scalarinner())))
+  thm_store.set("SCALARINNER_LMUL", t651(@bool.spec_all(bilinear_scalarinner())))
 }
-
-///|
-let scalarinner_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCALARINNER_LMUL")
 
 ///|
 /// `SCALARINNER_LMUL`
 pub fn scalarinner_lmul() -> @kernel.Thm {
-  scalarinner_lmul_c.get()
+  thm_store.get("SCALARINNER_LMUL")
 }
 
 ///|
 /// SCALARINNER_RMUL
 fn step_175() -> Unit raise {
   let t652 = @drule.match_mp(@vectors.bilinear_rmul())
-  scalarinner_rmul_c.set(t652(@bool.spec_all(bilinear_scalarinner())))
+  thm_store.set("SCALARINNER_RMUL", t652(@bool.spec_all(bilinear_scalarinner())))
 }
-
-///|
-let scalarinner_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCALARINNER_RMUL")
 
 ///|
 /// `SCALARINNER_RMUL`
 pub fn scalarinner_rmul() -> @kernel.Thm {
-  scalarinner_rmul_c.get()
+  thm_store.get("SCALARINNER_RMUL")
 }
 
 ///|
 /// SCALARINNER_LNEG
 fn step_176() -> Unit raise {
   let t653 = @drule.match_mp(@vectors.bilinear_lneg())
-  scalarinner_lneg_c.set(t653(@bool.spec_all(bilinear_scalarinner())))
+  thm_store.set("SCALARINNER_LNEG", t653(@bool.spec_all(bilinear_scalarinner())))
 }
-
-///|
-let scalarinner_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCALARINNER_LNEG")
 
 ///|
 /// `SCALARINNER_LNEG`
 pub fn scalarinner_lneg() -> @kernel.Thm {
-  scalarinner_lneg_c.get()
+  thm_store.get("SCALARINNER_LNEG")
 }
 
 ///|
 /// SCALARINNER_RNEG
 fn step_177() -> Unit raise {
   let t654 = @drule.match_mp(@vectors.bilinear_rneg())
-  scalarinner_rneg_c.set(t654(@bool.spec_all(bilinear_scalarinner())))
+  thm_store.set("SCALARINNER_RNEG", t654(@bool.spec_all(bilinear_scalarinner())))
 }
-
-///|
-let scalarinner_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCALARINNER_RNEG")
 
 ///|
 /// `SCALARINNER_RNEG`
 pub fn scalarinner_rneg() -> @kernel.Thm {
-  scalarinner_rneg_c.get()
+  thm_store.get("SCALARINNER_RNEG")
 }
 
 ///|
 /// SCALARINNER_LZERO
 fn step_178() -> Unit raise {
   let t655 = @drule.match_mp(@vectors.bilinear_lzero())
-  scalarinner_lzero_c.set(t655(@bool.spec_all(bilinear_scalarinner())))
+  thm_store.set("SCALARINNER_LZERO", t655(@bool.spec_all(bilinear_scalarinner())))
 }
-
-///|
-let scalarinner_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCALARINNER_LZERO")
 
 ///|
 /// `SCALARINNER_LZERO`
 pub fn scalarinner_lzero() -> @kernel.Thm {
-  scalarinner_lzero_c.get()
+  thm_store.get("SCALARINNER_LZERO")
 }
 
 ///|
 /// SCALARINNER_RZERO
 fn step_179() -> Unit raise {
   let t656 = @drule.match_mp(@vectors.bilinear_rzero())
-  scalarinner_rzero_c.set(t656(@bool.spec_all(bilinear_scalarinner())))
+  thm_store.set("SCALARINNER_RZERO", t656(@bool.spec_all(bilinear_scalarinner())))
 }
-
-///|
-let scalarinner_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCALARINNER_RZERO")
 
 ///|
 /// `SCALARINNER_RZERO`
 pub fn scalarinner_rzero() -> @kernel.Thm {
-  scalarinner_rzero_c.get()
+  thm_store.get("SCALARINNER_RZERO")
 }
 
 ///|
@@ -3348,32 +2883,26 @@ fn step_180() -> Unit raise {
   let t658 = @simp.simp_tac(@list.List([geomalg_mul_component(), mvbasis_component()]))
   let t657 = @simp.rewrite_tac(@list.List([productga_def()]))
   let t679 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t657), t658), t659), t678)
-  productga_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((sgn : ((Num) -> Bool, (Num) -> Bool) -> Real), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(sgn(s, t), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(SYMDIFF(s, t))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t679))
+  thm_store.set("PRODUCTGA_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((sgn : ((Num) -> Bool, (Num) -> Bool) -> Real), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(sgn(s, t), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(SYMDIFF(s, t))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t679))
 }
-
-///|
-let productga_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_MVBASIS")
 
 ///|
 /// `PRODUCTGA_MVBASIS`
 pub fn productga_mvbasis() -> @kernel.Thm {
-  productga_mvbasis_c.get()
+  thm_store.get("PRODUCTGA_MVBASIS")
 }
 
 ///|
 /// PRODUCTGA_MVBASIS_SING
 fn step_181() -> Unit raise {
   let t680 = @simp.rewrite_tac(@list.List([productga_mvbasis(), @sets.set_rule(@term_syntax.parse_term("SUBSET({(x : _)}, (s : (_) -> Bool)) == IN(x, s)"))]))
-  productga_mvbasis_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((sgn : ((Num) -> Bool, (Num) -> Bool) -> Real), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j})) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(sgn({i}, {j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(SYMDIFF({i}, {j}))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t680))
+  thm_store.set("PRODUCTGA_MVBASIS_SING", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (Productga : (((Num) -> Bool, (Num) -> Bool) -> Real, Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((sgn : ((Num) -> Bool, (Num) -> Bool) -> Real), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j})) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(sgn({i}, {j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(SYMDIFF({i}, {j}))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t680))
 }
-
-///|
-let productga_mvbasis_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCTGA_MVBASIS_SING")
 
 ///|
 /// `PRODUCTGA_MVBASIS_SING`
 pub fn productga_mvbasis_sing() -> @kernel.Thm {
-  productga_mvbasis_sing_c.get()
+  thm_store.get("PRODUCTGA_MVBASIS_SING")
 }
 
 ///|
@@ -3385,16 +2914,13 @@ fn step_182() -> Unit raise {
   let t682 = @simp.asm_rewrite_tac(@list.List([]))
   let t681 = @simp.rewrite_tac(@list.List([geomga_mul(), productga_mvbasis()]))
   let t686 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t681), @class.cond_cases_tac), t682), t683), @tactics.ap_term_tac), @tactics.ap_term_tac), t684), t685)
-  geom_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) == (if SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(pow(-real_of_num(1), CARD({((i : Num), (j : Num)) | IN(i, s) && IN(j, t) && i > j})) * (pow(-real_of_num(1), CARD(INTER(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), INTER(s, t)))) * pow(real_of_num(0), CARD(INTER(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), INTER(s, t))))), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(SYMDIFF(s, t))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t686))
+  thm_store.set("GEOM_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) == (if SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(pow(-real_of_num(1), CARD({((i : Num), (j : Num)) | IN(i, s) && IN(j, t) && i > j})) * (pow(-real_of_num(1), CARD(INTER(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), INTER(s, t)))) * pow(real_of_num(0), CARD(INTER(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), INTER(s, t))))), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(SYMDIFF(s, t))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t686))
 }
-
-///|
-let geom_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MVBASIS")
 
 ///|
 /// `GEOM_MVBASIS`
 pub fn geom_mvbasis() -> @kernel.Thm {
-  geom_mvbasis_c.get()
+  thm_store.get("GEOM_MVBASIS")
 }
 
 ///|
@@ -3407,16 +2933,13 @@ fn step_183() -> Unit raise {
   let t688 = @list.List([@tactics.all_tac, @meson.asm_meson_tac(@list.List([]))])
   let t687 = @simp.rewrite_tac(@list.List([innerga(), productga_mvbasis()]))
   let t693 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t687), @class.cond_cases_tac), t688), @class.cond_cases_tac), t689), t690), @tactics.ap_term_tac), @tactics.ap_term_tac), t691), t692)
-  inner_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && !(s == {}) && !(t == {}) && (SUBSET(s, t) || SUBSET(t, s)) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(pow(-real_of_num(1), CARD({((i : Num), (j : Num)) | IN(i, s) && IN(j, t) && i > j})) * (pow(-real_of_num(1), CARD(INTER(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), INTER(s, t)))) * pow(real_of_num(0), CARD(INTER(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), INTER(s, t))))), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(SYMDIFF(s, t))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t693))
+  thm_store.set("INNER_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && !(s == {}) && !(t == {}) && (SUBSET(s, t) || SUBSET(t, s)) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(pow(-real_of_num(1), CARD({((i : Num), (j : Num)) | IN(i, s) && IN(j, t) && i > j})) * (pow(-real_of_num(1), CARD(INTER(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), INTER(s, t)))) * pow(real_of_num(0), CARD(INTER(op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + 1), (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))), INTER(s, t))))), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(SYMDIFF(s, t))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t693))
 }
-
-///|
-let inner_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_MVBASIS")
 
 ///|
 /// `INNER_MVBASIS`
 pub fn inner_mvbasis() -> @kernel.Thm {
-  inner_mvbasis_c.get()
+  thm_store.get("INNER_MVBASIS")
 }
 
 ///|
@@ -3715,16 +3238,13 @@ fn step_184() -> Unit raise {
   let t695 = @simp.asm_rewrite_tac(@list.List([@sets.in_sing()]))
   let t694 = @simp.rewrite_tac(@list.List([geomga_mul(), productga_mvbasis_sing(), @iterate.in_numseg()]))
   let t886 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t694), @class.cond_cases_tac), t695), t699), t702), t703), t704), t711), t713), t714), t715), t757), @tactics.ap_thm_tac), @tactics.ap_term_tac), t805), @tactics.binop_tac), t857), @tactics.ap_term_tac), t883), t884), t885)
-  geom_mvbasis_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) { if i == j { if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { if IN(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } } } else { if i < j { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i, j}) } else { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i, j}) } } } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t886))
+  thm_store.set("GEOM_MVBASIS_SING", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) { if i == j { if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { if IN(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } } } else { if i < j { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i, j}) } else { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i, j}) } } } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t886))
 }
-
-///|
-let geom_mvbasis_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MVBASIS_SING")
 
 ///|
 /// `GEOM_MVBASIS_SING`
 pub fn geom_mvbasis_sing() -> @kernel.Thm {
-  geom_mvbasis_sing_c.get()
+  thm_store.get("GEOM_MVBASIS_SING")
 }
 
 ///|
@@ -3913,16 +3433,13 @@ fn step_185() -> Unit raise {
   let t888 = @simp.asm_rewrite_tac(@list.List([@theorems.conj_assoc(), @theorems.and_clauses(), @sets.in_sing(), @sets.set_rule(@term_syntax.parse_term("!({(i : _)} == {})"))]))
   let t887 = @simp.rewrite_tac(@list.List([innerga(), productga_mvbasis_sing(), @iterate.in_numseg()]))
   let t1007 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t887), @class.cond_cases_tac), t888), t889), t890), t894), t897), t898), @class.cond_cases_tac), @list.List([@tactics.all_tac, @class.cond_cases_tac])), t899), t924), @tactics.ap_thm_tac), @tactics.ap_term_tac), t948), @tactics.binop_tac), t982), @tactics.ap_term_tac), t1004), t1005), t1006)
-  inner_mvbasis_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j})) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && i == j { if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { if IN(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } } } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t1007))
+  thm_store.set("INNER_MVBASIS_SING", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j})) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && i == j { if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { if IN(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } } } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t1007))
 }
-
-///|
-let inner_mvbasis_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_MVBASIS_SING")
 
 ///|
 /// `INNER_MVBASIS_SING`
 pub fn inner_mvbasis_sing() -> @kernel.Thm {
-  inner_mvbasis_sing_c.get()
+  thm_store.get("INNER_MVBASIS_SING")
 }
 
 ///|
@@ -3935,16 +3452,13 @@ fn step_186() -> Unit raise {
   let t1009 = @class.asm_cases_tac(@term_syntax.parse_term("INTER((s : (Num) -> Bool), (t : (Num) -> Bool)) == {}"))
   let t1008 = @simp.rewrite_tac(@list.List([outerga(), productga_mvbasis()]))
   let t1014 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1008), t1009), t1010), @class.cond_cases_tac), t1011), @tactics.ap_thm_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t1012), t1013)
-  outer_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && INTER(s, t) == {} { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(pow(-real_of_num(1), CARD({((i : Num), (j : Num)) | IN(i, s) && IN(j, t) && i > j})), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(UNION(s, t))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t1014))
+  thm_store.set("OUTER_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if SUBSET(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && SUBSET(t, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && INTER(s, t) == {} { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(pow(-real_of_num(1), CARD({((i : Num), (j : Num)) | IN(i, s) && IN(j, t) && i > j})), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(UNION(s, t))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t1014))
 }
-
-///|
-let outer_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MVBASIS")
 
 ///|
 /// `OUTER_MVBASIS`
 pub fn outer_mvbasis() -> @kernel.Thm {
-  outer_mvbasis_c.get()
+  thm_store.get("OUTER_MVBASIS")
 }
 
 ///|
@@ -3978,16 +3492,13 @@ fn step_187() -> Unit raise {
   let t1016 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("(INTER({(i : _)}, {(j : _)}) == {}) == !(i == j)"))]))
   let t1015 = @simp.rewrite_tac(@list.List([outerga(), productga_mvbasis_sing()]))
   let t1037 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1015), t1016), t1017), t1018), @class.cond_cases_tac), t1019), t1023), t1026), t1027), t1033), t1034), t1035), t1036), @vectors.vector_arith_tac)
-  outer_mvbasis_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j})) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && !(i == j) { if i < j { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i, j}) } else { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i, j}) } } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t1037))
+  thm_store.set("OUTER_MVBASIS_SING", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j})) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && !(i == j) { if i < j { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i, j}) } else { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i, j}) } } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t1037))
 }
-
-///|
-let outer_mvbasis_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MVBASIS_SING")
 
 ///|
 /// `OUTER_MVBASIS_SING`
 pub fn outer_mvbasis_sing() -> @kernel.Thm {
-  outer_mvbasis_sing_c.get()
+  thm_store.get("OUTER_MVBASIS_SING")
 }
 
 ///|
@@ -3996,16 +3507,13 @@ fn step_188() -> Unit raise {
   let t1039 = @simp.asm_simp_tac(@list.List([symdiff(), @sets.set_rule(@term_syntax.parse_term("INTER((s : (_) -> Bool), (t : (_) -> Bool)) == {} → UNION(DIFF(s, t), DIFF(t, s)) == UNION(s, t)"))]))
   let t1038 = @simp.asm_rewrite_tac(@list.List([geom_mvbasis(), outer_mvbasis(), @sets.inter_empty(), @sets.card_clauses(), @realax.real_pow(), @realarith.real_mul_rid()]))
   let t1040 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1038), t1039)
-  geom_outer_mvbasis_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, INTER(s, t) == {} → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) == (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t))"), t1040))
+  thm_store.set("GEOM_OUTER_MVBASIS_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, INTER(s, t) == {} → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) == (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t))"), t1040))
 }
-
-///|
-let geom_outer_mvbasis_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_OUTER_MVBASIS_EQ")
 
 ///|
 /// `GEOM_OUTER_MVBASIS_EQ`
 pub fn geom_outer_mvbasis_eq() -> @kernel.Thm {
-  geom_outer_mvbasis_eq_c.get()
+  thm_store.get("GEOM_OUTER_MVBASIS_EQ")
 }
 
 ///|
@@ -4014,16 +3522,13 @@ fn step_189() -> Unit raise {
   let t1042 = @simp.asm_simp_tac(@list.List([symdiff(), @sets.set_rule(@term_syntax.parse_term("INTER((s : (_) -> Bool), (t : (_) -> Bool)) == {} → UNION(DIFF(s, t), DIFF(t, s)) == UNION(s, t)"))]))
   let t1041 = @simp.asm_rewrite_tac(@list.List([geom_mvbasis(), outer_mvbasis(), @sets.inter_empty(), @sets.card_clauses(), @realax.real_pow(), @realarith.real_mul_rid()]))
   let t1043 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @class.cond_cases_tac), t1041), t1042)
-  mvbasis_outer_geom_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if INTER(s, t) == {} { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t1043))
+  thm_store.set("MVBASIS_OUTER_GEOM", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if INTER(s, t) == {} { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t1043))
 }
-
-///|
-let mvbasis_outer_geom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_OUTER_GEOM")
 
 ///|
 /// `MVBASIS_OUTER_GEOM`
 pub fn mvbasis_outer_geom() -> @kernel.Thm {
-  mvbasis_outer_geom_c.get()
+  thm_store.get("MVBASIS_OUTER_GEOM")
 }
 
 ///|
@@ -4032,16 +3537,13 @@ fn step_190() -> Unit raise {
   let t1045 = @meson.asm_meson_tac(@list.List([]))
   let t1044 = @simp.asm_rewrite_tac(@list.List([geom_mvbasis(), inner_mvbasis()]))
   let t1046 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @class.cond_cases_tac), t1044), t1045)
-  mvbasis_inner_geom_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if !(s == {}) && !(t == {}) && (SUBSET(s, t) || SUBSET(t, s)) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t1046))
+  thm_store.set("MVBASIS_INNER_GEOM", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) == (if !(s == {}) && !(t == {}) && (SUBSET(s, t) || SUBSET(t, s)) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t1046))
 }
-
-///|
-let mvbasis_inner_geom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_INNER_GEOM")
 
 ///|
 /// `MVBASIS_INNER_GEOM`
 pub fn mvbasis_inner_geom() -> @kernel.Thm {
-  mvbasis_inner_geom_c.get()
+  thm_store.get("MVBASIS_INNER_GEOM")
 }
 
 ///|
@@ -4088,16 +3590,13 @@ fn step_191() -> Unit raise {
       @tactics.then_tac(@tactics.match_mp_tac(@theorems.eq_trans()), t1071)
     })(x1072)(x1072)
   }), @tactics.conj_tac), t1074), t1075), @tactics.conj_tac), t1079), t1080), t1081), t1082)
-  outer_geom_mvbasis_lassoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, INTER(s, u) == {} → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(u)) == (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(u))"), t1083))
+  thm_store.set("OUTER_GEOM_MVBASIS_LASSOC", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, INTER(s, u) == {} → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(u)) == (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(u))"), t1083))
 }
-
-///|
-let outer_geom_mvbasis_lassoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_GEOM_MVBASIS_LASSOC")
 
 ///|
 /// `OUTER_GEOM_MVBASIS_LASSOC`
 pub fn outer_geom_mvbasis_lassoc() -> @kernel.Thm {
-  outer_geom_mvbasis_lassoc_c.get()
+  thm_store.get("OUTER_GEOM_MVBASIS_LASSOC")
 }
 
 ///|
@@ -4144,16 +3643,13 @@ fn step_192() -> Unit raise {
       @tactics.then_tac(@tactics.match_mp_tac(@theorems.eq_trans()), t1108)
     })(x1109)(x1109)
   }), @tactics.conj_tac), t1111), t1112), @tactics.conj_tac), t1116), t1117), t1118), t1119)
-  outer_geom_mvbasis_rassoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, INTER(s, u) == {} → (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(u) == (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(u))"), t1120))
+  thm_store.set("OUTER_GEOM_MVBASIS_RASSOC", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, INTER(s, u) == {} → (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t)) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(u) == (outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(t) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(u))"), t1120))
 }
-
-///|
-let outer_geom_mvbasis_rassoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_GEOM_MVBASIS_RASSOC")
 
 ///|
 /// `OUTER_GEOM_MVBASIS_RASSOC`
 pub fn outer_geom_mvbasis_rassoc() -> @kernel.Thm {
-  outer_geom_mvbasis_rassoc_c.get()
+  thm_store.get("OUTER_GEOM_MVBASIS_RASSOC")
 }
 
 ///|
@@ -4171,16 +3667,13 @@ fn step_193() -> Unit raise {
   let t1122 = @class.asm_cases_tac(@term_syntax.parse_term("(i : Num) == (j : Num)"))
   let t1121 = @simp.rewrite_tac(@list.List([outer_mvbasis_sing()]))
   let t1131 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1121), t1122), t1123), t1126), t1127), @class.cond_cases_tac), t1128), t1129), t1130)
-  outer_mvbasis_skewsym_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j})) == -(outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}))"), t1131))
+  thm_store.set("OUTER_MVBASIS_SKEWSYM", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j})) == -(outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}))"), t1131))
 }
-
-///|
-let outer_mvbasis_skewsym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MVBASIS_SKEWSYM")
 
 ///|
 /// `OUTER_MVBASIS_SKEWSYM`
 pub fn outer_mvbasis_skewsym() -> @kernel.Thm {
-  outer_mvbasis_skewsym_c.get()
+  thm_store.get("OUTER_MVBASIS_SKEWSYM")
 }
 
 ///|
@@ -4188,16 +3681,13 @@ pub fn outer_mvbasis_skewsym() -> @kernel.Thm {
 fn step_194() -> Unit raise {
   let t1132 = @tactics.match_accept_tac(outer_mvbasis_skewsym())
   let t1133 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@vectors.vector_arith(@term_syntax.parse_term("∀ x : Cart[Real, N], x == -x → x == vec(0)")))), t1132)
-  outer_mvbasis_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i})) == (vec : (Num) -> Cart[Real, Geomalg[_, _, _]])(0)"), t1133))
+  thm_store.set("OUTER_MVBASIS_REFL", @tactics.prove(@term_syntax.parse_term("∀ i : Num, (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i})) == (vec : (Num) -> Cart[Real, Geomalg[_, _, _]])(0)"), t1133))
 }
-
-///|
-let outer_mvbasis_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MVBASIS_REFL")
 
 ///|
 /// `OUTER_MVBASIS_REFL`
 pub fn outer_mvbasis_refl() -> @kernel.Thm {
-  outer_mvbasis_refl_c.get()
+  thm_store.get("OUTER_MVBASIS_REFL")
 }
 
 ///|
@@ -4208,16 +3698,13 @@ fn step_195() -> Unit raise {
   let t1135 = @simp.simp_tac(@list.List([outer_mvbasis(), @sets.empty_subset(), @sets.inter_empty(), @sets.union_empty()]))
   let t1134 = @simp.simp_tac(@list.List([outerga_rmul(), outerga_radd()]))
   let t1138 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(mvbasis_extension()), t1134), t1135), t1136), t1137)
-  outer_mvbasis_lscalar_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], outer(mbasis({}), x) == x"), t1138))
+  thm_store.set("OUTER_MVBASIS_LSCALAR", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], outer(mbasis({}), x) == x"), t1138))
 }
-
-///|
-let outer_mvbasis_lscalar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MVBASIS_LSCALAR")
 
 ///|
 /// `OUTER_MVBASIS_LSCALAR`
 pub fn outer_mvbasis_lscalar() -> @kernel.Thm {
-  outer_mvbasis_lscalar_c.get()
+  thm_store.get("OUTER_MVBASIS_LSCALAR")
 }
 
 ///|
@@ -4228,16 +3715,13 @@ fn step_196() -> Unit raise {
   let t1140 = @simp.simp_tac(@list.List([outer_mvbasis(), @sets.empty_subset(), @sets.inter_empty(), @sets.union_empty()]))
   let t1139 = @simp.simp_tac(@list.List([outerga_lmul(), outerga_ladd()]))
   let t1143 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(mvbasis_extension()), t1139), t1140), t1141), t1142)
-  outer_mvbasis_rscalar_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], outer(x, mbasis({})) == x"), t1143))
+  thm_store.set("OUTER_MVBASIS_RSCALAR", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], outer(x, mbasis({})) == x"), t1143))
 }
-
-///|
-let outer_mvbasis_rscalar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MVBASIS_RSCALAR")
 
 ///|
 /// `OUTER_MVBASIS_RSCALAR`
 pub fn outer_mvbasis_rscalar() -> @kernel.Thm {
-  outer_mvbasis_rscalar_c.get()
+  thm_store.get("OUTER_MVBASIS_RSCALAR")
 }
 
 ///|
@@ -4249,16 +3733,13 @@ fn step_197() -> Unit raise {
   let t1145 = @tactics.repeat_tac(@class.cond_cases_tac)
   let t1144 = @simp.rewrite_tac(@list.List([outer_mvbasis_sing()]))
   let t1149 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1144), t1145), t1146), t1147), t1148)
-  outer_mvbasis_sing_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, ((outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j})) == (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0)) == !(IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && !(i == j))"), t1149))
+  thm_store.set("OUTER_MVBASIS_SING_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, ((outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j})) == (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0)) == !(IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && IN(j, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && !(i == j))"), t1149))
 }
-
-///|
-let outer_mvbasis_sing_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MVBASIS_SING_EQ_0")
 
 ///|
 /// `OUTER_MVBASIS_SING_EQ_0`
 pub fn outer_mvbasis_sing_eq_0() -> @kernel.Thm {
-  outer_mvbasis_sing_eq_0_c.get()
+  thm_store.get("OUTER_MVBASIS_SING_EQ_0")
 }
 
 ///|
@@ -4282,16 +3763,13 @@ fn step_198() -> Unit raise {
   })
   let t1150 = @simp.rewrite_tac(@list.List([outer_mvbasis()]))
   let t1164 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1150), t1154), t1155), t1156), @class.cond_cases_tac), t1157), t1158), t1161), t1162), t1163)
-  mvbasis_split_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ s : (Num) -> Bool, (∀ x : Num, IN(x, s) → a < x) → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(INSERT(a, s)) == (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({a}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(s))"), t1164))
+  thm_store.set("MVBASIS_SPLIT", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ s : (Num) -> Bool, (∀ x : Num, IN(x, s) → a < x) → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(INSERT(a, s)) == (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({a}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(s))"), t1164))
 }
-
-///|
-let mvbasis_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_SPLIT")
 
 ///|
 /// `MVBASIS_SPLIT`
 pub fn mvbasis_split() -> @kernel.Thm {
-  mvbasis_split_c.get()
+  thm_store.get("MVBASIS_SPLIT")
 }
 
 ///|
@@ -4307,16 +3785,13 @@ fn step_199() -> Unit raise {
   })
   let t1165 = @simp.asm_rewrite_tac(@list.List([geom_mvbasis_sing()]))
   let t1173 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @class.cond_cases_tac), t1165), t1168), t1169), @class.cond_cases_tac), t1170), t1171), t1172)
-  geom_mvbasis_skewsym_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}) == (if i == j { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}) } else { -((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i})) })"), t1173))
+  thm_store.set("GEOM_MVBASIS_SKEWSYM", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}) == (if i == j { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}) } else { -((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i})) })"), t1173))
 }
-
-///|
-let geom_mvbasis_skewsym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MVBASIS_SKEWSYM")
 
 ///|
 /// `GEOM_MVBASIS_SKEWSYM`
 pub fn geom_mvbasis_skewsym() -> @kernel.Thm {
-  geom_mvbasis_skewsym_c.get()
+  thm_store.get("GEOM_MVBASIS_SKEWSYM")
 }
 
 ///|
@@ -4330,16 +3805,13 @@ fn step_200() -> Unit raise {
     }
   })
   let t1179 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([geom_mvbasis_sing()]))), @class.cond_cases_tac), t1177), t1178), @int.arith_tac)
-  geom_mvbasis_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { if IN(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } })"), t1179))
+  thm_store.set("GEOM_MVBASIS_REFL", @tactics.prove(@term_syntax.parse_term("∀ i : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { if IN(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } })"), t1179))
 }
-
-///|
-let geom_mvbasis_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MVBASIS_REFL")
 
 ///|
 /// `GEOM_MVBASIS_REFL`
 pub fn geom_mvbasis_refl() -> @kernel.Thm {
-  geom_mvbasis_refl_c.get()
+  thm_store.get("GEOM_MVBASIS_REFL")
 }
 
 ///|
@@ -4350,16 +3822,13 @@ fn step_201() -> Unit raise {
   let t1181 = @simp.simp_tac(@list.List([geom_mvbasis(), symdiff_empty(), @sets.empty_subset(), @sets.inter_empty()]))
   let t1180 = @simp.simp_tac(@list.List([geomga_rmul(), geomga_radd()]))
   let t1184 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(mvbasis_extension()), t1180), t1181), t1182), t1183)
-  geom_mvbasis_lid_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], mbasis({}) * x == x"), t1184))
+  thm_store.set("GEOM_MVBASIS_LID", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], mbasis({}) * x == x"), t1184))
 }
-
-///|
-let geom_mvbasis_lid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MVBASIS_LID")
 
 ///|
 /// `GEOM_MVBASIS_LID`
 pub fn geom_mvbasis_lid() -> @kernel.Thm {
-  geom_mvbasis_lid_c.get()
+  thm_store.get("GEOM_MVBASIS_LID")
 }
 
 ///|
@@ -4370,16 +3839,13 @@ fn step_202() -> Unit raise {
   let t1186 = @simp.simp_tac(@list.List([geom_mvbasis(), symdiff_empty(), @sets.empty_subset(), @sets.inter_empty()]))
   let t1185 = @simp.simp_tac(@list.List([geomga_lmul(), geomga_ladd()]))
   let t1189 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(mvbasis_extension()), t1185), t1186), t1187), t1188)
-  geom_mvbasis_rid_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], x * mbasis({}) == x"), t1189))
+  thm_store.set("GEOM_MVBASIS_RID", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], x * mbasis({}) == x"), t1189))
 }
-
-///|
-let geom_mvbasis_rid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MVBASIS_RID")
 
 ///|
 /// `GEOM_MVBASIS_RID`
 pub fn geom_mvbasis_rid() -> @kernel.Thm {
-  geom_mvbasis_rid_c.get()
+  thm_store.get("GEOM_MVBASIS_RID")
 }
 
 ///|
@@ -4394,16 +3860,13 @@ fn step_203() -> Unit raise {
     }
   })
   let t1196 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1193), t1194), t1195)
-  mvbasis_split_geom_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ s : (Num) -> Bool, (∀ x : Num, IN(x, s) → a < x) → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(INSERT(a, s)) == (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({a}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(s)"), t1196))
+  thm_store.set("MVBASIS_SPLIT_GEOM", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ s : (Num) -> Bool, (∀ x : Num, IN(x, s) → a < x) → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(INSERT(a, s)) == (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({a}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(s)"), t1196))
 }
-
-///|
-let mvbasis_split_geom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVBASIS_SPLIT_GEOM")
 
 ///|
 /// `MVBASIS_SPLIT_GEOM`
 pub fn mvbasis_split_geom() -> @kernel.Thm {
-  mvbasis_split_geom_c.get()
+  thm_store.get("MVBASIS_SPLIT_GEOM")
 }
 
 ///|
@@ -4413,16 +3876,13 @@ fn step_204() -> Unit raise {
   let t1198 = @class.asm_cases_tac(@term_syntax.parse_term("(i : Num) == (j : Num)"))
   let t1197 = @simp.asm_rewrite_tac(@list.List([inner_mvbasis_sing()]))
   let t1200 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1197), t1198), t1199)
-  inner_mvbasis_skewsym_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (innerga : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j})) == (innerga : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}))"), t1200))
+  thm_store.set("INNER_MVBASIS_SKEWSYM", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (innerga : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j})) == (innerga : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}))"), t1200))
 }
-
-///|
-let inner_mvbasis_skewsym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_MVBASIS_SKEWSYM")
 
 ///|
 /// `INNER_MVBASIS_SKEWSYM`
 pub fn inner_mvbasis_skewsym() -> @kernel.Thm {
-  inner_mvbasis_skewsym_c.get()
+  thm_store.get("INNER_MVBASIS_SKEWSYM")
 }
 
 ///|
@@ -4436,31 +3896,25 @@ fn step_205() -> Unit raise {
     }
   })
   let t1206 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([inner_mvbasis_sing()]))), @class.cond_cases_tac), t1204), t1205), @int.arith_tac)
-  inner_mvbasis_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, (innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i})) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { if IN(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } })"), t1206))
+  thm_store.set("INNER_MVBASIS_REFL", @tactics.prove(@term_syntax.parse_term("∀ i : Num, (innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i})) == (if IN(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { if IN(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { -(mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({}) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } })"), t1206))
 }
-
-///|
-let inner_mvbasis_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_MVBASIS_REFL")
 
 ///|
 /// `INNER_MVBASIS_REFL`
 pub fn inner_mvbasis_refl() -> @kernel.Thm {
-  inner_mvbasis_refl_c.get()
+  thm_store.get("INNER_MVBASIS_REFL")
 }
 
 ///|
 /// swappair
 fn step_206() -> Unit raise {
-  swappair_c.set(@pair.new_definition(@term_syntax.parse_term("(swappair : ((_, _)) -> (_, _))((p : (_, _))) == (SND(p), FST(p))")))
+  thm_store.set("swappair", @pair.new_definition(@term_syntax.parse_term("(swappair : ((_, _)) -> (_, _))((p : (_, _))) == (SND(p), FST(p))")))
 }
-
-///|
-let swappair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("swappair")
 
 ///|
 /// `swappair`
 pub fn swappair() -> @kernel.Thm {
-  swappair_c.get()
+  thm_store.get("swappair")
 }
 
 ///|
@@ -4477,16 +3931,13 @@ fn step_207() -> Unit raise {
   let t1208 = @simp.simp_tac(@list.List([@iterate.finite_numseg(), @sets.finite_cross(), @equal.gsym(@vectors.vsum_add())]))
   let t1207 = @simp.simp_tac(@list.List([@iterate.finite_numseg(), bilinear_innerga(), bilinear_outerga(), bilinear_geomga(), @vectors.bilinear_vsum()]))
   let t1217 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([multivect()])), t1207), t1208), t1209), t1210), t1211), t1212), t1213), t1214), @tactics.ap_term_tac), t1215), @class.cond_cases_tac), t1216)
-  vector_geom_eq_outer_add_inner_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], ∀ y : Cart[Real, Trip_fin_sum[P, Q, R]], multivec(x) * multivec(y) == outer(multivec(x), multivec(y)) + innerga(multivec(x), multivec(y))"), t1217))
+  thm_store.set("VECTOR_GEOM_EQ_OUTER_ADD_INNER", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], ∀ y : Cart[Real, Trip_fin_sum[P, Q, R]], multivec(x) * multivec(y) == outer(multivec(x), multivec(y)) + innerga(multivec(x), multivec(y))"), t1217))
 }
-
-///|
-let vector_geom_eq_outer_add_inner_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VECTOR_GEOM_EQ_OUTER_ADD_INNER")
 
 ///|
 /// `VECTOR_GEOM_EQ_OUTER_ADD_INNER`
 pub fn vector_geom_eq_outer_add_inner() -> @kernel.Thm {
-  vector_geom_eq_outer_add_inner_c.get()
+  thm_store.get("VECTOR_GEOM_EQ_OUTER_ADD_INNER")
 }
 
 ///|
@@ -4560,16 +4011,13 @@ fn step_208() -> Unit raise {
   let t1219 = @simp.simp_tac(@list.List([@iterate.finite_numseg(), bilinear_outerga(), @vectors.bilinear_vsum()]))
   let t1218 = @simp.rewrite_tac(@list.List([multivect()]))
   let t1265 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1218), t1219), t1220), t1228), t1229), t1230), t1239), t1240), t1250), t1258), t1259), t1261), t1262), t1263), t1264)
-  vector_outerga_skewsym_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], ∀ y : Cart[Real, Trip_fin_sum[P, Q, R]], outer(multivec(x), multivec(y)) == -outer(multivec(y), multivec(x))"), t1265))
+  thm_store.set("VECTOR_OUTERGA_SKEWSYM", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], ∀ y : Cart[Real, Trip_fin_sum[P, Q, R]], outer(multivec(x), multivec(y)) == -outer(multivec(y), multivec(x))"), t1265))
 }
-
-///|
-let vector_outerga_skewsym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VECTOR_OUTERGA_SKEWSYM")
 
 ///|
 /// `VECTOR_OUTERGA_SKEWSYM`
 pub fn vector_outerga_skewsym() -> @kernel.Thm {
-  vector_outerga_skewsym_c.get()
+  thm_store.get("VECTOR_OUTERGA_SKEWSYM")
 }
 
 ///|
@@ -4577,16 +4025,13 @@ pub fn vector_outerga_skewsym() -> @kernel.Thm {
 fn step_209() -> Unit raise {
   let t1266 = @tactics.match_accept_tac(vector_outerga_skewsym())
   let t1267 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@vectors.vector_arith(@term_syntax.parse_term("(x : Cart[Real, N]) == -x → x == vec(0)")))), t1266)
-  vector_outerga_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], outer(multivec(x), multivec(x)) == vec(0)"), t1267))
+  thm_store.set("VECTOR_OUTERGA_REFL", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], outer(multivec(x), multivec(x)) == vec(0)"), t1267))
 }
-
-///|
-let vector_outerga_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VECTOR_OUTERGA_REFL")
 
 ///|
 /// `VECTOR_OUTERGA_REFL`
 pub fn vector_outerga_refl() -> @kernel.Thm {
-  vector_outerga_refl_c.get()
+  thm_store.get("VECTOR_OUTERGA_REFL")
 }
 
 ///|
@@ -4645,48 +4090,39 @@ fn step_210() -> Unit raise {
   let t1269 = @simp.rewrite_tac(@list.List([@sets.cross()]))
   let t1268 = @simp.simp_tac(@list.List([@iterate.finite_numseg(), bilinear_innerga(), @vectors.bilinear_vsum()]))
   let t1310 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([multivect()]))), t1268), t1269), t1270), t1271), t1272), @tactics.conj_tac), t1286), t1287), t1288), @tactics.binop_tac), t1291), t1299), t1300), t1302), t1303), t1304), @tactics.conj_tac), t1305), t1306), @tactics.conj_tac), t1307), t1308), t1309)
-  vector_innerga_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], (innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x), (multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x)) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i) * (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i)) - (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i + (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))) * (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i + (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool)))"), t1310))
+  thm_store.set("VECTOR_INNERGA_REFL", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], (innerga : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x), (multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x)) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i) * (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i)) - (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i + (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))) * (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i + (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool)))"), t1310))
 }
-
-///|
-let vector_innerga_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VECTOR_INNERGA_REFL")
 
 ///|
 /// `VECTOR_INNERGA_REFL`
 pub fn vector_innerga_refl() -> @kernel.Thm {
-  vector_innerga_refl_c.get()
+  thm_store.get("VECTOR_INNERGA_REFL")
 }
 
 ///|
 /// VECTOR_GEOMGA_INNER_REFL_EQ
 fn step_211() -> Unit raise {
   let t1311 = @simp.rewrite_tac(@list.List([vector_geom_eq_outer_add_inner(), vector_outerga_refl(), @vectors.vector_add_lid()]))
-  vector_geomga_inner_refl_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], multivec(x) * multivec(x) == innerga(multivec(x), multivec(x))"), t1311))
+  thm_store.set("VECTOR_GEOMGA_INNER_REFL_EQ", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], multivec(x) * multivec(x) == innerga(multivec(x), multivec(x))"), t1311))
 }
-
-///|
-let vector_geomga_inner_refl_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VECTOR_GEOMGA_INNER_REFL_EQ")
 
 ///|
 /// `VECTOR_GEOMGA_INNER_REFL_EQ`
 pub fn vector_geomga_inner_refl_eq() -> @kernel.Thm {
-  vector_geomga_inner_refl_eq_c.get()
+  thm_store.get("VECTOR_GEOMGA_INNER_REFL_EQ")
 }
 
 ///|
 /// VECTOR_GEOMGA_REFL
 fn step_212() -> Unit raise {
   let t1312 = @simp.rewrite_tac(@list.List([vector_geom_eq_outer_add_inner(), vector_outerga_refl(), vector_innerga_refl(), @vectors.vector_add_lid()]))
-  vector_geomga_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], (multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x) * (multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i) * (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i)) - (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i + (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))) * (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i + (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool)))"), t1312))
+  thm_store.set("VECTOR_GEOMGA_REFL", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], (multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x) * (multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i) * (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i)) - (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i + (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))) * (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i + (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool)))"), t1312))
 }
-
-///|
-let vector_geomga_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VECTOR_GEOMGA_REFL")
 
 ///|
 /// `VECTOR_GEOMGA_REFL`
 pub fn vector_geomga_refl() -> @kernel.Thm {
-  vector_geomga_refl_c.get()
+  thm_store.get("VECTOR_GEOMGA_REFL")
 }
 
 ///|
@@ -4852,16 +4288,13 @@ fn step_217() -> Unit raise {
   let t1332 = @simp.rewrite_tac(@list.List([outer_mvbasis_lscalar(), outer_mvbasis_rscalar()]))
   let t1331 = @simp.rewrite_tac(@list.List([outer_mvbasis_refl(), outerga_lzero()]))
   let t1336 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([outerga_assoc(), outerga_lzero(), outerga_rzero(), outerga_ladd(), outerga_radd(), outerga_lmul(), outerga_rmul(), outerga_lzero(), outerga_rzero()])), t1331), t1332), t1334), t1335)
-  outerga_aci_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, Geomalg[_, _, _]], ∀ y : Cart[Real, Geomalg[_, _, _]], ∀ z : Cart[Real, Geomalg[_, _, _]], outer(outer(x, y), z) == outer(x, outer(y, z))) && (∀ i : Num, ∀ j : Num, i > j → (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j})) == (op_pct : (Real, Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])(-real_of_num(1), (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i})))) && (∀ i : Num, ∀ j : Num, ∀ x : Cart[Real, Geomalg[_, _, _]], i > j → outer(mbasis({i}), outer(mbasis({j}), x)) == op_pct(-real_of_num(1), outer(mbasis({j}), outer(mbasis({i}), x)))) && (∀ i : Num, (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i})) == (vec : (Num) -> Cart[Real, Geomalg[_, _, _]])(0)) && (∀ i : Num, ∀ x : Cart[Real, Geomalg[_, _, _]], outer(mbasis({i}), outer(mbasis({i}), x)) == vec(0)) && (∀ x : Cart[Real, Geomalg[_, _, _]], outer(mbasis({}), x) == x) && (∀ x : Cart[Real, Geomalg[_, _, _]], outer(x, mbasis({})) == x)"), t1336))
+  thm_store.set("OUTERGA_ACI", @tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, Geomalg[_, _, _]], ∀ y : Cart[Real, Geomalg[_, _, _]], ∀ z : Cart[Real, Geomalg[_, _, _]], outer(outer(x, y), z) == outer(x, outer(y, z))) && (∀ i : Num, ∀ j : Num, i > j → (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j})) == (op_pct : (Real, Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])(-real_of_num(1), (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i})))) && (∀ i : Num, ∀ j : Num, ∀ x : Cart[Real, Geomalg[_, _, _]], i > j → outer(mbasis({i}), outer(mbasis({j}), x)) == op_pct(-real_of_num(1), outer(mbasis({j}), outer(mbasis({i}), x)))) && (∀ i : Num, (outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({i})) == (vec : (Num) -> Cart[Real, Geomalg[_, _, _]])(0)) && (∀ i : Num, ∀ x : Cart[Real, Geomalg[_, _, _]], outer(mbasis({i}), outer(mbasis({i}), x)) == vec(0)) && (∀ x : Cart[Real, Geomalg[_, _, _]], outer(mbasis({}), x) == x) && (∀ x : Cart[Real, Geomalg[_, _, _]], outer(x, mbasis({})) == x)"), t1336))
 }
-
-///|
-let outerga_aci_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERGA_ACI")
 
 ///|
 /// `OUTERGA_ACI`
 pub fn outerga_aci() -> @kernel.Thm {
-  outerga_aci_c.get()
+  thm_store.get("OUTERGA_ACI")
 }
 
 ///|
@@ -4870,16 +4303,13 @@ fn step_218() -> Unit raise {
   let t1338 = @meson.meson_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(i : Num) > (j : Num) → !(i == j)")), geom_mvbasis_skewsym(), geomga_lneg(), geom_mvbasis_lid(), geomga_lzero(), @class.cond_rand()]))
   let t1337 = @simp.simp_tac(@list.List([@equal.gsym(@vectors.vector_neg_minus1())]))
   let t1339 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([geomga_assoc(), geom_mvbasis_refl(), geom_mvbasis_lid(), geom_mvbasis_rid()])), t1337), t1338)
-  geom_aci_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], x * y * z == x * (y * z)) && (∀ i : Num, ∀ j : Num, i > j → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(-real_of_num(1), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}))) && (∀ i : Num, ∀ j : Num, ∀ x : Cart[Real, Geomalg[P, Q, R]], i > j → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * ((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) * x) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(-real_of_num(1), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) * ((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * x))) && (∀ i : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) == (if (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool)) } else { if (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(-real_of_num(1), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } })) && (∀ i : Num, ∀ x : Cart[Real, Geomalg[P, Q, R]], (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * ((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * x) == (if (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { x } else { if (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(-real_of_num(1), x) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } })) && (∀ x : Cart[Real, Geomalg[P, Q, R]], (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool)) * x == x) && (∀ x : Cart[Real, Geomalg[P, Q, R]], x * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool)) == x) && (∀ p : Bool, ∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], x * (if p { y } else { z }) == (if p { x * y } else { x * z }))"), t1339))
+  thm_store.set("GEOM_ACI", @tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], x * y * z == x * (y * z)) && (∀ i : Num, ∀ j : Num, i > j → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(-real_of_num(1), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}))) && (∀ i : Num, ∀ j : Num, ∀ x : Cart[Real, Geomalg[P, Q, R]], i > j → (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * ((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) * x) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(-real_of_num(1), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({j}) * ((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * x))) && (∀ i : Num, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) == (if (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool)) } else { if (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(-real_of_num(1), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool))) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } })) && (∀ i : Num, ∀ x : Cart[Real, Geomalg[P, Q, R]], (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * ((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])({i}) * x) == (if (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)))) { x } else { if (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))) { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(-real_of_num(1), x) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) } })) && (∀ x : Cart[Real, Geomalg[P, Q, R]], (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool)) * x == x) && (∀ x : Cart[Real, Geomalg[P, Q, R]], x * (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(({} : (Num) -> Bool)) == x) && (∀ p : Bool, ∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], x * (if p { y } else { z }) == (if p { x * y } else { x * z }))"), t1339))
 }
-
-///|
-let geom_aci_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_ACI")
 
 ///|
 /// `GEOM_ACI`
 pub fn geom_aci() -> @kernel.Thm {
-  geom_aci_c.get()
+  thm_store.get("GEOM_ACI")
 }
 
 ///|
@@ -5037,47 +4467,38 @@ fn step_228() -> Unit raise {
 ///|
 /// mvinvertible
 fn step_229() -> Unit raise {
-  mvinvertible_c.set(@pair.new_definition(@term_syntax.parse_term("(mvinvertible : (Cart[Real, Geomalg[P, Q, R]]) -> Bool)((x : Cart[Real, Geomalg[P, Q, R]])) == (∃ x' : Cart[Real, Geomalg[P, Q, R]], x' * x == mbasis({}) && x * x' == mbasis({}))")))
+  thm_store.set("mvinvertible", @pair.new_definition(@term_syntax.parse_term("(mvinvertible : (Cart[Real, Geomalg[P, Q, R]]) -> Bool)((x : Cart[Real, Geomalg[P, Q, R]])) == (∃ x' : Cart[Real, Geomalg[P, Q, R]], x' * x == mbasis({}) && x * x' == mbasis({}))")))
 }
-
-///|
-let mvinvertible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mvinvertible")
 
 ///|
 /// `mvinvertible`
 pub fn mvinvertible() -> @kernel.Thm {
-  mvinvertible_c.get()
+  thm_store.get("mvinvertible")
 }
 
 ///|
 /// mvinverse
 fn step_230() -> Unit raise {
-  mvinverse_c.set(@pair.new_definition(@term_syntax.parse_term("(mvinverse : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]])) == select((x' : Cart[Real, Geomalg[P, Q, R]]) => x' * x == mbasis({}) && x * x' == mbasis({}))")))
+  thm_store.set("mvinverse", @pair.new_definition(@term_syntax.parse_term("(mvinverse : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]])) == select((x' : Cart[Real, Geomalg[P, Q, R]]) => x' * x == mbasis({}) && x * x' == mbasis({}))")))
 }
-
-///|
-let mvinverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mvinverse")
 
 ///|
 /// `mvinverse`
 pub fn mvinverse() -> @kernel.Thm {
-  mvinverse_c.get()
+  thm_store.get("mvinverse")
 }
 
 ///|
 /// MVINVERTIBLE_MVINVERSE
 fn step_231() -> Unit raise {
   let t1378 = @meson.meson_tac(@list.List([mvinvertible(), mvinverse()]))
-  mvinvertible_mvinverse_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], mvinvertible(x) == (mvinverse(x) * x == mbasis({}) && x * mvinverse(x) == mbasis({}))"), t1378))
+  thm_store.set("MVINVERTIBLE_MVINVERSE", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], mvinvertible(x) == (mvinverse(x) * x == mbasis({}) && x * mvinverse(x) == mbasis({}))"), t1378))
 }
-
-///|
-let mvinvertible_mvinverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVINVERTIBLE_MVINVERSE")
 
 ///|
 /// `MVINVERTIBLE_MVINVERSE`
 pub fn mvinvertible_mvinverse() -> @kernel.Thm {
-  mvinvertible_mvinverse_c.get()
+  thm_store.get("MVINVERTIBLE_MVINVERSE")
 }
 
 ///|
@@ -5153,63 +4574,51 @@ fn step_232() -> Unit raise {
     let th = x1379
     @meson.meson_tac(@list.List([th]))
   }), t1381), t1382), t1383), @tactics.ants_tac), t1386), t1387), t1391), t1404), t1420), t1423), t1424)
-  mv_left_right_inverse_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], (x * y == mbasis({})) == (y * x == mbasis({}))"), t1425))
+  thm_store.set("MV_LEFT_RIGHT_INVERSE", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], (x * y == mbasis({})) == (y * x == mbasis({}))"), t1425))
 }
-
-///|
-let mv_left_right_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MV_LEFT_RIGHT_INVERSE")
 
 ///|
 /// `MV_LEFT_RIGHT_INVERSE`
 pub fn mv_left_right_inverse() -> @kernel.Thm {
-  mv_left_right_inverse_c.get()
+  thm_store.get("MV_LEFT_RIGHT_INVERSE")
 }
 
 ///|
 /// MVINVERTIBLE_LEFT_INVERSE
 fn step_233() -> Unit raise {
   let t1426 = @meson.meson_tac(@list.List([mvinvertible(), mv_left_right_inverse()]))
-  mvinvertible_left_inverse_c.set(@tactics.prove(@term_syntax.parse_term("mvinvertible((x : Cart[Real, Geomalg[P, Q, R]])) == (∃ x' : Cart[Real, Geomalg[P, Q, R]], x' * x == mbasis({}))"), t1426))
+  thm_store.set("MVINVERTIBLE_LEFT_INVERSE", @tactics.prove(@term_syntax.parse_term("mvinvertible((x : Cart[Real, Geomalg[P, Q, R]])) == (∃ x' : Cart[Real, Geomalg[P, Q, R]], x' * x == mbasis({}))"), t1426))
 }
-
-///|
-let mvinvertible_left_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVINVERTIBLE_LEFT_INVERSE")
 
 ///|
 /// `MVINVERTIBLE_LEFT_INVERSE`
 pub fn mvinvertible_left_inverse() -> @kernel.Thm {
-  mvinvertible_left_inverse_c.get()
+  thm_store.get("MVINVERTIBLE_LEFT_INVERSE")
 }
 
 ///|
 /// MVINVERTIBLE_RIGHT_INVERSE
 fn step_234() -> Unit raise {
   let t1427 = @meson.meson_tac(@list.List([mvinvertible(), mv_left_right_inverse()]))
-  mvinvertible_right_inverse_c.set(@tactics.prove(@term_syntax.parse_term("mvinvertible((x : Cart[Real, Geomalg[P, Q, R]])) == (∃ x' : Cart[Real, Geomalg[P, Q, R]], x * x' == mbasis({}))"), t1427))
+  thm_store.set("MVINVERTIBLE_RIGHT_INVERSE", @tactics.prove(@term_syntax.parse_term("mvinvertible((x : Cart[Real, Geomalg[P, Q, R]])) == (∃ x' : Cart[Real, Geomalg[P, Q, R]], x * x' == mbasis({}))"), t1427))
 }
-
-///|
-let mvinvertible_right_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVINVERTIBLE_RIGHT_INVERSE")
 
 ///|
 /// `MVINVERTIBLE_RIGHT_INVERSE`
 pub fn mvinvertible_right_inverse() -> @kernel.Thm {
-  mvinvertible_right_inverse_c.get()
+  thm_store.get("MVINVERTIBLE_RIGHT_INVERSE")
 }
 
 ///|
 /// is_null
 fn step_235() -> Unit raise {
-  is_null_c.set(@pair.new_definition(@term_syntax.parse_term("(is_null : (Cart[Real, Geomalg[P, Q, R]]) -> Bool)((x : Cart[Real, Geomalg[P, Q, R]])) == (innerga(x, x) == vec(0))")))
+  thm_store.set("is_null", @pair.new_definition(@term_syntax.parse_term("(is_null : (Cart[Real, Geomalg[P, Q, R]]) -> Bool)((x : Cart[Real, Geomalg[P, Q, R]])) == (innerga(x, x) == vec(0))")))
 }
-
-///|
-let is_null_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_null")
 
 ///|
 /// `is_null`
 pub fn is_null() -> @kernel.Thm {
-  is_null_c.get()
+  thm_store.get("is_null")
 }
 
 ///|
@@ -5240,16 +4649,13 @@ fn step_236() -> Unit raise {
   })
   let t1436 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.exists_tac(@term_syntax.parse_term("(op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(inv((sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)((x : Cart[Real, Trip_fin_sum[P, Q, R]]), i) * (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i)) - (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i + (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))) * (op_dollar : (Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Real)(x, i + (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool))))), (multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(x))"))), t1431), t1432), t1433), t1434), t1435), @tactics.all_tac])
   let t1449 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([is_null(), mvinvertible_left_inverse(), @equal.gsym(vector_geomga_inner_refl_eq())]))), @tactics.eq_tac), t1436), t1439), t1446), t1447), t1448)
-  mvinvertible_vector_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], !is_null(multivec(x)) == mvinvertible(multivec(x))"), t1449))
+  thm_store.set("MVINVERTIBLE_VECTOR_EQ", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], !is_null(multivec(x)) == mvinvertible(multivec(x))"), t1449))
 }
-
-///|
-let mvinvertible_vector_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVINVERTIBLE_VECTOR_EQ")
 
 ///|
 /// `MVINVERTIBLE_VECTOR_EQ`
 pub fn mvinvertible_vector_eq() -> @kernel.Thm {
-  mvinvertible_vector_eq_c.get()
+  thm_store.get("MVINVERTIBLE_VECTOR_EQ")
 }
 
 ///|
@@ -5294,16 +4700,13 @@ fn step_237() -> Unit raise {
   let t1452 = @simp.rewrite_tac(@list.List([@equal.gsym(@theorems.right_exists_and_thm()), t1451]))
   let t1450 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1476 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([mvinvertible_left_inverse()])), t1450), t1452), t1456), t1460), @tactics.strip_tac), t1461), t1462), t1474), t1475)
-  mvinvertible_geom_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : Cart[Real, Geomalg[P, Q, R]], mvinvertible(a) && mvinvertible(b) → mvinvertible(a * b)"), t1476))
+  thm_store.set("MVINVERTIBLE_GEOM", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : Cart[Real, Geomalg[P, Q, R]], mvinvertible(a) && mvinvertible(b) → mvinvertible(a * b)"), t1476))
 }
-
-///|
-let mvinvertible_geom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVINVERTIBLE_GEOM")
 
 ///|
 /// `MVINVERTIBLE_GEOM`
 pub fn mvinvertible_geom() -> @kernel.Thm {
-  mvinvertible_geom_c.get()
+  thm_store.get("MVINVERTIBLE_GEOM")
 }
 
 ///|
@@ -5312,32 +4715,26 @@ fn step_238() -> Unit raise {
   let t1478 = @meson.asm_meson_tac(@list.List([geomga_assoc(), geom_mvbasis_lid()]))
   let t1477 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1479 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([mvinvertible_mvinverse()])), t1477), t1478)
-  mvinvertible_lmul_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : Cart[Real, Geomalg[P, Q, R]], ∀ x : Cart[Real, Geomalg[P, Q, R]], mvinvertible(x) → (a == b) == (x * a == x * b)"), t1479))
+  thm_store.set("MVINVERTIBLE_LMUL_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : Cart[Real, Geomalg[P, Q, R]], ∀ x : Cart[Real, Geomalg[P, Q, R]], mvinvertible(x) → (a == b) == (x * a == x * b)"), t1479))
 }
-
-///|
-let mvinvertible_lmul_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVINVERTIBLE_LMUL_EQ")
 
 ///|
 /// `MVINVERTIBLE_LMUL_EQ`
 pub fn mvinvertible_lmul_eq() -> @kernel.Thm {
-  mvinvertible_lmul_eq_c.get()
+  thm_store.get("MVINVERTIBLE_LMUL_EQ")
 }
 
 ///|
 /// MVINVERTIBLE_EQ_LMUL
 fn step_239() -> Unit raise {
   let t1480 = @meson.meson_tac(@list.List([mvinvertible_lmul_eq()]))
-  mvinvertible_eq_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : Cart[Real, Geomalg[P, Q, R]], ∀ x : Cart[Real, Geomalg[P, Q, R]], mvinvertible(x) && x * a == x * b → a == b"), t1480))
+  thm_store.set("MVINVERTIBLE_EQ_LMUL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : Cart[Real, Geomalg[P, Q, R]], ∀ x : Cart[Real, Geomalg[P, Q, R]], mvinvertible(x) && x * a == x * b → a == b"), t1480))
 }
-
-///|
-let mvinvertible_eq_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVINVERTIBLE_EQ_LMUL")
 
 ///|
 /// `MVINVERTIBLE_EQ_LMUL`
 pub fn mvinvertible_eq_lmul() -> @kernel.Thm {
-  mvinvertible_eq_lmul_c.get()
+  thm_store.get("MVINVERTIBLE_EQ_LMUL")
 }
 
 ///|
@@ -5414,16 +4811,13 @@ fn step_240() -> Unit raise {
   let t1481 = @term_syntax.parse_term("(b : Cart[Real, Geomalg[P, Q, R]])")
   let t1482 = @tactics.assume_tac(@bool.specl(@list.List([@term_syntax.parse_term("(a : Cart[Real, Geomalg[P, Q, R]])"), t1481]), mvinvertible_geom()))
   let t1530 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1482), t1486), t1487), @tactics.strip_tac), t1488), t1489), t1490), t1498), t1510), t1514), t1515), @tactics.strip_tac), t1516), t1520), t1521), t1522), t1526), t1527), t1528), t1529)
-  mvinverse_geom_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : Cart[Real, Geomalg[P, Q, R]], mvinvertible(a) && mvinvertible(b) → mvinverse(b) * mvinverse(a) == mvinverse(a * b)"), t1530))
+  thm_store.set("MVINVERSE_GEOM", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : Cart[Real, Geomalg[P, Q, R]], mvinvertible(a) && mvinvertible(b) → mvinverse(b) * mvinverse(a) == mvinverse(a * b)"), t1530))
 }
-
-///|
-let mvinverse_geom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVINVERSE_GEOM")
 
 ///|
 /// `MVINVERSE_GEOM`
 pub fn mvinverse_geom() -> @kernel.Thm {
-  mvinverse_geom_c.get()
+  thm_store.get("MVINVERSE_GEOM")
 }
 
 ///|
@@ -5441,16 +4835,13 @@ fn step_242() -> Unit raise {
 ///|
 /// outergamorphism
 fn step_243() -> Unit raise {
-  outergamorphism_c.set(@pair.new_definition(@term_syntax.parse_term("(outergamorphism : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[S, T, U]])((f : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]]), (x : Cart[Real, Geomalg[P, Q, R]])) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}, (s : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]])((setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s), (seqiterate : ((Cart[Real, Geomalg[S, T, U]], Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]])((outer : (Cart[Real, Geomalg[S, T, U]], Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]]), s, (o : ((Cart[Real, Trip_fin_sum[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]], (Num) -> Cart[Real, Trip_fin_sum[S, T, U]], Num) -> Cart[Real, Geomalg[S, T, U]])((multivec : (Cart[Real, Trip_fin_sum[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]]), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Trip_fin_sum[S, T, U]])(f, (basis : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]]))))))")))
+  thm_store.set("outergamorphism", @pair.new_definition(@term_syntax.parse_term("(outergamorphism : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[S, T, U]])((f : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]]), (x : Cart[Real, Geomalg[P, Q, R]])) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}, (s : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]])((setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s), (seqiterate : ((Cart[Real, Geomalg[S, T, U]], Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]])((outer : (Cart[Real, Geomalg[S, T, U]], Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]]), s, (o : ((Cart[Real, Trip_fin_sum[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]], (Num) -> Cart[Real, Trip_fin_sum[S, T, U]], Num) -> Cart[Real, Geomalg[S, T, U]])((multivec : (Cart[Real, Trip_fin_sum[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]]), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Trip_fin_sum[S, T, U]])(f, (basis : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]]))))))")))
 }
-
-///|
-let outergamorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("outergamorphism")
 
 ///|
 /// `outergamorphism`
 pub fn outergamorphism() -> @kernel.Thm {
-  outergamorphism_c.get()
+  thm_store.get("outergamorphism")
 }
 
 ///|
@@ -5459,16 +4850,13 @@ fn step_244() -> Unit raise {
   let t1532 = @meson.meson_tac(@list.List([outer_mvbasis_lscalar(), outer_mvbasis_rscalar()]))
   let t1531 = @tactics.match_mp_tac(@class.select_unique())
   let t1533 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.neutral()])), t1531), t1532)
-  neutral_outerga_c.set(@tactics.prove(@term_syntax.parse_term("(neutral : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])) == (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({})"), t1533))
+  thm_store.set("NEUTRAL_OUTERGA", @tactics.prove(@term_syntax.parse_term("(neutral : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((outer : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])) == (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({})"), t1533))
 }
-
-///|
-let neutral_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEUTRAL_OUTERGA")
 
 ///|
 /// `NEUTRAL_OUTERGA`
 pub fn neutral_outerga() -> @kernel.Thm {
-  neutral_outerga_c.get()
+  thm_store.get("NEUTRAL_OUTERGA")
 }
 
 ///|
@@ -5477,16 +4865,13 @@ fn step_245() -> Unit raise {
   let t1535 = @meson.meson_tac(@list.List([geom_mvbasis_lid(), geom_mvbasis_rid()]))
   let t1534 = @tactics.match_mp_tac(@class.select_unique())
   let t1536 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.neutral()])), t1534), t1535)
-  neutral_geomga_c.set(@tactics.prove(@term_syntax.parse_term("(neutral : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((op_star : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])) == (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({})"), t1536))
+  thm_store.set("NEUTRAL_GEOMGA", @tactics.prove(@term_syntax.parse_term("(neutral : ((Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((op_star : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])) == (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])({})"), t1536))
 }
-
-///|
-let neutral_geomga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEUTRAL_GEOMGA")
 
 ///|
 /// `NEUTRAL_GEOMGA`
 pub fn neutral_geomga() -> @kernel.Thm {
-  neutral_geomga_c.get()
+  thm_store.get("NEUTRAL_GEOMGA")
 }
 
 ///|
@@ -5497,16 +4882,13 @@ fn step_246() -> Unit raise {
   let t1538 = @simp.once_rewrite_tac(@list.List([@class.cond_rand()]))
   let t1537 = @simp.simp_tac(@list.List([mvbasis_component()]))
   let t1541 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([outergamorphism()])), t1537), t1538), t1539), t1540)
-  outermorphism_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]], ∀ s : (Num) -> Bool, ∀ t : _, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (outergamorphism : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[S, T, U]])(f, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == (seqiterate : ((Cart[Real, Geomalg[S, T, U]], Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]])((outer : (Cart[Real, Geomalg[S, T, U]], Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]]), s, (o : ((Cart[Real, Trip_fin_sum[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]], (Num) -> Cart[Real, Trip_fin_sum[S, T, U]], Num) -> Cart[Real, Geomalg[S, T, U]])((multivec : (Cart[Real, Trip_fin_sum[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]]), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Trip_fin_sum[S, T, U]])(f, (basis : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]]))))"), t1541))
+  thm_store.set("OUTERMORPHISM_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]], ∀ s : (Num) -> Bool, ∀ t : _, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) → (outergamorphism : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[S, T, U]])(f, (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == (seqiterate : ((Cart[Real, Geomalg[S, T, U]], Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]])((outer : (Cart[Real, Geomalg[S, T, U]], Cart[Real, Geomalg[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]]), s, (o : ((Cart[Real, Trip_fin_sum[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]], (Num) -> Cart[Real, Trip_fin_sum[S, T, U]], Num) -> Cart[Real, Geomalg[S, T, U]])((multivec : (Cart[Real, Trip_fin_sum[S, T, U]]) -> Cart[Real, Geomalg[S, T, U]]), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Trip_fin_sum[S, T, U]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Trip_fin_sum[S, T, U]])(f, (basis : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]]))))"), t1541))
 }
-
-///|
-let outermorphism_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERMORPHISM_MVBASIS")
 
 ///|
 /// `OUTERMORPHISM_MVBASIS`
 pub fn outermorphism_mvbasis() -> @kernel.Thm {
-  outermorphism_mvbasis_c.get()
+  thm_store.get("OUTERMORPHISM_MVBASIS")
 }
 
 ///|
@@ -5514,16 +4896,13 @@ pub fn outermorphism_mvbasis() -> @kernel.Thm {
 fn step_247() -> Unit raise {
   let t1542 = @simp.rewrite_tac(@list.List([neutral_outerga()]))
   let t1543 = @tactics.then_tac(@simp.simp_tac(@list.List([outermorphism_mvbasis(), @sets.empty_subset(), @clifford.seqiterate_clauses()])), t1542)
-  outermorphism_mvbasis_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Trip_fin_sum[_, _, _]]) -> Cart[Real, Trip_fin_sum[_, _, _]], outergamorphism(f, mbasis({})) == mbasis({})"), t1543))
+  thm_store.set("OUTERMORPHISM_MVBASIS_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Trip_fin_sum[_, _, _]]) -> Cart[Real, Trip_fin_sum[_, _, _]], outergamorphism(f, mbasis({})) == mbasis({})"), t1543))
 }
-
-///|
-let outermorphism_mvbasis_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERMORPHISM_MVBASIS_EMPTY")
 
 ///|
 /// `OUTERMORPHISM_MVBASIS_EMPTY`
 pub fn outermorphism_mvbasis_empty() -> @kernel.Thm {
-  outermorphism_mvbasis_empty_c.get()
+  thm_store.get("OUTERMORPHISM_MVBASIS_EMPTY")
 }
 
 ///|
@@ -5599,16 +4978,13 @@ fn step_248() -> Unit raise {
   }), t1550), t1554)])
   let t1544 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Num) == 0"))
   let t1601 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@nums.induct_tac, @list.List([@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1544), t1555), t1556), @tactics.all_tac])), t1557), t1558), t1588), t1592), t1595), t1599), t1600)
-  seqiterate_numseg_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ op : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], ∀ m : Num, ∀ p : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], seqiterate(op, IMAGE((i : Num) => i + p, op_dot_dot(m, n)), f) == seqiterate(op, op_dot_dot(m, n), o(f, (i : Num) => i + p))"), t1601))
+  thm_store.set("SEQITERATE_NUMSEG_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ op : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], ∀ m : Num, ∀ p : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], seqiterate(op, IMAGE((i : Num) => i + p, op_dot_dot(m, n)), f) == seqiterate(op, op_dot_dot(m, n), o(f, (i : Num) => i + p))"), t1601))
 }
-
-///|
-let seqiterate_numseg_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_NUMSEG_IMAGE")
 
 ///|
 /// `SEQITERATE_NUMSEG_IMAGE`
 pub fn seqiterate_numseg_image() -> @kernel.Thm {
-  seqiterate_numseg_image_c.get()
+  thm_store.get("SEQITERATE_NUMSEG_IMAGE")
 }
 
 ///|
@@ -5726,16 +5102,13 @@ fn step_249() -> Unit raise {
   let t1603 = @simp.rewrite_tac(@list.List([@arith.le_lt()]))
   let t1602 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1688 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.simp_tac(@list.List([@equal.gsym(@iterate.numseg_lrec())]))), t1602), @tactics.disch_tac), t1603), t1604), @tactics.strip_tac), t1687)
-  seqiterate_numseg_suc_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ op : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], (∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], op(op(x, y), z) == op(x, op(y, z)) && op(neutral(op), x) == x) → m <= SUC(n) → seqiterate(op, op_dot_dot(m, SUC(n)), f) == op(seqiterate(op, op_dot_dot(m, n), f), f(SUC(n)))"), t1688))
+  thm_store.set("SEQITERATE_NUMSEG_SUC", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ op : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], (∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], ∀ z : Cart[Real, Geomalg[P, Q, R]], op(op(x, y), z) == op(x, op(y, z)) && op(neutral(op), x) == x) → m <= SUC(n) → seqiterate(op, op_dot_dot(m, SUC(n)), f) == op(seqiterate(op, op_dot_dot(m, n), f), f(SUC(n)))"), t1688))
 }
-
-///|
-let seqiterate_numseg_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_NUMSEG_SUC")
 
 ///|
 /// `SEQITERATE_NUMSEG_SUC`
 pub fn seqiterate_numseg_suc() -> @kernel.Thm {
-  seqiterate_numseg_suc_c.get()
+  thm_store.get("SEQITERATE_NUMSEG_SUC")
 }
 
 ///|
@@ -5766,16 +5139,13 @@ fn step_250() -> Unit raise {
   })
   let t1689 = @simp.asm_simp_tac(@list.List([@equal.gsym(@iterate.numseg_lrec())]))
   let t1710 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1689), t1693), t1694), @tactics.strip_tac), t1705), t1708), t1709)
-  seqiterate_outerga_lrec_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], m <= n → seqiterate(outer, op_dot_dot(m, n), f) == outer(f(m), seqiterate(outer, op_dot_dot(m + 1, n), f))"), t1710))
+  thm_store.set("SEQITERATE_OUTERGA_LREC", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], m <= n → seqiterate(outer, op_dot_dot(m, n), f) == outer(f(m), seqiterate(outer, op_dot_dot(m + 1, n), f))"), t1710))
 }
-
-///|
-let seqiterate_outerga_lrec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_OUTERGA_LREC")
 
 ///|
 /// `SEQITERATE_OUTERGA_LREC`
 pub fn seqiterate_outerga_lrec() -> @kernel.Thm {
-  seqiterate_outerga_lrec_c.get()
+  thm_store.get("SEQITERATE_OUTERGA_LREC")
 }
 
 ///|
@@ -5786,16 +5156,13 @@ fn step_251() -> Unit raise {
   let t1714 = @bool.ispecl(@list.List([@term_syntax.parse_term("(n : Num)"), t1713, t1712]), seqiterate_numseg_suc())
   let t1715 = @simp.rewrite_rule(@list.List([outerga_assoc(), neutral_outerga(), outer_mvbasis_lscalar()]))(t1714)
   let t1711 = @term_syntax.parse_term("(m : Num)")
-  seqiterate_outerga_rrec_c.set(@bool.genl(@list.List([@term_syntax.parse_term("(n : Num)"), t1711]), t1715))
+  thm_store.set("SEQITERATE_OUTERGA_RREC", @bool.genl(@list.List([@term_syntax.parse_term("(n : Num)"), t1711]), t1715))
 }
-
-///|
-let seqiterate_outerga_rrec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_OUTERGA_RREC")
 
 ///|
 /// `SEQITERATE_OUTERGA_RREC`
 pub fn seqiterate_outerga_rrec() -> @kernel.Thm {
-  seqiterate_outerga_rrec_c.get()
+  thm_store.get("SEQITERATE_OUTERGA_RREC")
 }
 
 ///|
@@ -5826,16 +5193,13 @@ fn step_252() -> Unit raise {
   })
   let t1716 = @simp.asm_simp_tac(@list.List([@equal.gsym(@iterate.numseg_lrec())]))
   let t1737 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1716), t1720), t1721), @tactics.strip_tac), t1732), t1735), t1736)
-  seqiterate_geomga_lrec_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], m <= n → seqiterate(op_star, op_dot_dot(m, n), f) == f(m) * seqiterate(op_star, op_dot_dot(m + 1, n), f)"), t1737))
+  thm_store.set("SEQITERATE_GEOMGA_LREC", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], m <= n → seqiterate(op_star, op_dot_dot(m, n), f) == f(m) * seqiterate(op_star, op_dot_dot(m + 1, n), f)"), t1737))
 }
-
-///|
-let seqiterate_geomga_lrec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_GEOMGA_LREC")
 
 ///|
 /// `SEQITERATE_GEOMGA_LREC`
 pub fn seqiterate_geomga_lrec() -> @kernel.Thm {
-  seqiterate_geomga_lrec_c.get()
+  thm_store.get("SEQITERATE_GEOMGA_LREC")
 }
 
 ///|
@@ -5846,16 +5210,13 @@ fn step_253() -> Unit raise {
   let t1741 = @bool.ispecl(@list.List([@term_syntax.parse_term("(n : Num)"), t1740, t1739]), seqiterate_numseg_suc())
   let t1742 = @simp.rewrite_rule(@list.List([geomga_assoc(), neutral_geomga(), geom_mvbasis_lid()]))(t1741)
   let t1738 = @term_syntax.parse_term("(m : Num)")
-  seqiterate_geomga_rrec_c.set(@bool.genl(@list.List([@term_syntax.parse_term("(n : Num)"), t1738]), t1742))
+  thm_store.set("SEQITERATE_GEOMGA_RREC", @bool.genl(@list.List([@term_syntax.parse_term("(n : Num)"), t1738]), t1742))
 }
-
-///|
-let seqiterate_geomga_rrec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_GEOMGA_RREC")
 
 ///|
 /// `SEQITERATE_GEOMGA_RREC`
 pub fn seqiterate_geomga_rrec() -> @kernel.Thm {
-  seqiterate_geomga_rrec_c.get()
+  thm_store.get("SEQITERATE_GEOMGA_RREC")
 }
 
 ///|
@@ -5882,16 +5243,13 @@ fn step_254() -> Unit raise {
   let t1744 = @simp.asm_simp_tac(@list.List([@iterate.numseg_sing(), @clifford.seqiterate_clauses(), @calc_num.arith(), @trivia.o_thm(), @int.arith_rule(@term_syntax.parse_term("(m : Num) <= (n : Num) → m <= SUC(n)")), seqiterate_outerga_rrec()]))
   let t1743 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1758 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.le()]))), t1743), t1744), t1745), t1746), t1754), t1755), @tactics.ap_thm_tac), @tactics.ap_term_tac), t1756), t1757), @calc_rat.real_arith_tac)
-  outer_seqiterate_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], ∀ f : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], m <= n → outer(multivec(x), seqiterate(outer, op_dot_dot(m, n), o(multivec, f))) == op_pct(pow(-real_of_num(1), n - m + 1), outer(seqiterate(outer, op_dot_dot(m, n), o(multivec, f)), multivec(x)))"), t1758))
+  thm_store.set("OUTER_SEQITERATE_SYM", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], ∀ f : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], m <= n → outer(multivec(x), seqiterate(outer, op_dot_dot(m, n), o(multivec, f))) == op_pct(pow(-real_of_num(1), n - m + 1), outer(seqiterate(outer, op_dot_dot(m, n), o(multivec, f)), multivec(x)))"), t1758))
 }
-
-///|
-let outer_seqiterate_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_SEQITERATE_SYM")
 
 ///|
 /// `OUTER_SEQITERATE_SYM`
 pub fn outer_seqiterate_sym() -> @kernel.Thm {
-  outer_seqiterate_sym_c.get()
+  thm_store.get("OUTER_SEQITERATE_SYM")
 }
 
 ///|
@@ -5924,16 +5282,13 @@ fn step_255() -> Unit raise {
   let t1775 = @list.List([@simp.asm_rewrite_tac(@list.List([@iterate.numseg_sing(), @clifford.seqiterate_clauses()])), t1774, t1773])
   let t1759 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1778 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.le()]))), t1759), t1775), t1776), t1777)
-  seqiterate_split_numseg_outerga_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ m : Num, ∀ n : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], m <= i && i <= n → seqiterate(outer, op_dot_dot(m, n), f) == outer(seqiterate(outer, op_dot_dot(m, i), f), seqiterate(outer, op_dot_dot(i + 1, n), f))"), t1778))
+  thm_store.set("SEQITERATE_SPLIT_NUMSEG_OUTERGA", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ m : Num, ∀ n : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], m <= i && i <= n → seqiterate(outer, op_dot_dot(m, n), f) == outer(seqiterate(outer, op_dot_dot(m, i), f), seqiterate(outer, op_dot_dot(i + 1, n), f))"), t1778))
 }
-
-///|
-let seqiterate_split_numseg_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_SPLIT_NUMSEG_OUTERGA")
 
 ///|
 /// `SEQITERATE_SPLIT_NUMSEG_OUTERGA`
 pub fn seqiterate_split_numseg_outerga() -> @kernel.Thm {
-  seqiterate_split_numseg_outerga_c.get()
+  thm_store.get("SEQITERATE_SPLIT_NUMSEG_OUTERGA")
 }
 
 ///|
@@ -5966,16 +5321,13 @@ fn step_256() -> Unit raise {
   let t1795 = @list.List([@simp.asm_rewrite_tac(@list.List([@iterate.numseg_sing(), @clifford.seqiterate_clauses()])), t1794, t1793])
   let t1779 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1798 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.le()]))), t1779), t1795), t1796), t1797)
-  seqiterate_split_numseg_geomga_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ m : Num, ∀ n : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], m <= i && i <= n → seqiterate(op_star, op_dot_dot(m, n), f) == seqiterate(op_star, op_dot_dot(m, i), f) * seqiterate(op_star, op_dot_dot(i + 1, n), f)"), t1798))
+  thm_store.set("SEQITERATE_SPLIT_NUMSEG_GEOMGA", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ m : Num, ∀ n : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], m <= i && i <= n → seqiterate(op_star, op_dot_dot(m, n), f) == seqiterate(op_star, op_dot_dot(m, i), f) * seqiterate(op_star, op_dot_dot(i + 1, n), f)"), t1798))
 }
-
-///|
-let seqiterate_split_numseg_geomga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_SPLIT_NUMSEG_GEOMGA")
 
 ///|
 /// `SEQITERATE_SPLIT_NUMSEG_GEOMGA`
 pub fn seqiterate_split_numseg_geomga() -> @kernel.Thm {
-  seqiterate_split_numseg_geomga_c.get()
+  thm_store.get("SEQITERATE_SPLIT_NUMSEG_GEOMGA")
 }
 
 ///|
@@ -6081,16 +5433,13 @@ fn step_257() -> Unit raise {
   })
   let t1799 = @simp.asm_simp_tac(@list.List([seqiterate_split_numseg_outerga()]))
   let t1863 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1799), t1803), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t1817), t1821), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t1822), t1823), @tactics.ap_term_tac), t1828), @tactics.ap_term_tac), t1832), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t1850), t1851), t1855), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t1856), t1861), t1862), @int.asm_arith_tac)
-  seqiterate_outerga_split3_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, ∀ m : Num, ∀ n : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], 0 < i && m <= i && i <= n && m <= j && j <= n && i < j → seqiterate(outer, op_dot_dot(m, n), f) == outer(seqiterate(outer, op_dot_dot(m, i - 1), f), outer(f(i), outer(seqiterate(outer, op_dot_dot(i + 1, j - 1), f), outer(f(j), seqiterate(outer, op_dot_dot(j + 1, n), f)))))"), t1863))
+  thm_store.set("SEQITERATE_OUTERGA_SPLIT3", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, ∀ m : Num, ∀ n : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], 0 < i && m <= i && i <= n && m <= j && j <= n && i < j → seqiterate(outer, op_dot_dot(m, n), f) == outer(seqiterate(outer, op_dot_dot(m, i - 1), f), outer(f(i), outer(seqiterate(outer, op_dot_dot(i + 1, j - 1), f), outer(f(j), seqiterate(outer, op_dot_dot(j + 1, n), f)))))"), t1863))
 }
-
-///|
-let seqiterate_outerga_split3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_OUTERGA_SPLIT3")
 
 ///|
 /// `SEQITERATE_OUTERGA_SPLIT3`
 pub fn seqiterate_outerga_split3() -> @kernel.Thm {
-  seqiterate_outerga_split3_c.get()
+  thm_store.get("SEQITERATE_OUTERGA_SPLIT3")
 }
 
 ///|
@@ -6121,16 +5470,13 @@ fn step_258() -> Unit raise {
   let t1868 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@arith.le()])), t1865), t1866), t1867), @tactics.all_tac])
   let t1864 = @class.asm_cases_tac(@term_syntax.parse_term("(i : Num) == 0"))
   let t1883 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1864), t1868), t1874), t1875), t1876), t1880), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t1881), t1882)
-  seqiterate_zero_outerga_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Geomalg[P, Q, R]], ∀ i : Num, ∀ m : Num, ∀ n : Num, m <= i && i <= n && a(i) == vec(0) → seqiterate(outer, op_dot_dot(m, n), a) == vec(0)"), t1883))
+  thm_store.set("SEQITERATE_ZERO_OUTERGA", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Geomalg[P, Q, R]], ∀ i : Num, ∀ m : Num, ∀ n : Num, m <= i && i <= n && a(i) == vec(0) → seqiterate(outer, op_dot_dot(m, n), a) == vec(0)"), t1883))
 }
-
-///|
-let seqiterate_zero_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_ZERO_OUTERGA")
 
 ///|
 /// `SEQITERATE_ZERO_OUTERGA`
 pub fn seqiterate_zero_outerga() -> @kernel.Thm {
-  seqiterate_zero_outerga_c.get()
+  thm_store.get("SEQITERATE_ZERO_OUTERGA")
 }
 
 ///|
@@ -6151,16 +5497,13 @@ fn step_259() -> Unit raise {
   let t1884 = @term_syntax.parse_term("(n : Num)")
   let t1885 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(m : Num)"), t1884]), @arith.let_cases()))
   let t1896 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1885), @tactics.strip_tac), t1889), t1894), t1895)
-  seqiterate_outerga_numseg_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], ∀ g : (Num) -> Cart[Real, Geomalg[P, Q, R]], (∀ x : Num, m <= x && x <= n → f(x) == g(x)) → seqiterate(outer, op_dot_dot(m, n), f) == seqiterate(outer, op_dot_dot(m, n), g)"), t1896))
+  thm_store.set("SEQITERATE_OUTERGA_NUMSEG_EQ", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ f : (Num) -> Cart[Real, Geomalg[P, Q, R]], ∀ g : (Num) -> Cart[Real, Geomalg[P, Q, R]], (∀ x : Num, m <= x && x <= n → f(x) == g(x)) → seqiterate(outer, op_dot_dot(m, n), f) == seqiterate(outer, op_dot_dot(m, n), g)"), t1896))
 }
-
-///|
-let seqiterate_outerga_numseg_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_OUTERGA_NUMSEG_EQ")
 
 ///|
 /// `SEQITERATE_OUTERGA_NUMSEG_EQ`
 pub fn seqiterate_outerga_numseg_eq() -> @kernel.Thm {
-  seqiterate_outerga_numseg_eq_c.get()
+  thm_store.get("SEQITERATE_OUTERGA_NUMSEG_EQ")
 }
 
 ///|
@@ -6329,16 +5672,13 @@ fn step_260() -> Unit raise {
     @meson.meson_tac(@list.List([th]))
   })
   let t2010 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("!((i : Num) == (j : Num)) == (i < j || j < i)"))])), t1899), t1900), t1901), t1939), t1945), t1946), t1947), t1959), t1960), t1982), t1986), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t1987), t1988), t2008), t2009)
-  seqiterate_identical_outerga_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ∀ i : Num, ∀ j : Num, ∀ m : Num, ∀ n : Num, m <= i && i <= n && m <= j && j <= n && !(i == j) && a(i) == a(j) → seqiterate(outer, op_dot_dot(m, n), o(multivec, a)) == vec(0)"), t2010))
+  thm_store.set("SEQITERATE_IDENTICAL_OUTERGA", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ∀ i : Num, ∀ j : Num, ∀ m : Num, ∀ n : Num, m <= i && i <= n && m <= j && j <= n && !(i == j) && a(i) == a(j) → seqiterate(outer, op_dot_dot(m, n), o(multivec, a)) == vec(0)"), t2010))
 }
-
-///|
-let seqiterate_identical_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_IDENTICAL_OUTERGA")
 
 ///|
 /// `SEQITERATE_IDENTICAL_OUTERGA`
 pub fn seqiterate_identical_outerga() -> @kernel.Thm {
-  seqiterate_identical_outerga_c.get()
+  thm_store.get("SEQITERATE_IDENTICAL_OUTERGA")
 }
 
 ///|
@@ -6387,16 +5727,13 @@ fn step_261() -> Unit raise {
   let t2013 = @term_syntax.parse_term("(m : Num)")
   let t2014 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(k : Num)"), t2013, t2012, t2011]), seqiterate_split_numseg_outerga()))
   let t2047 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2014), t2018), t2022), t2023), t2027), t2028), t2037), t2041), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t2042), t2043), @tactics.binop_tac), @tactics.binop_tac), t2045), t2046), @int.asm_arith_tac)
-  seqiterate_add_outerga_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : Cart[Real, Geomalg[P, Q, R]], ∀ c : (Num) -> Cart[Real, Geomalg[P, Q, R]], ∀ k : Num, ∀ m : Num, ∀ n : Num, m <= k && k <= n → seqiterate(outer, op_dot_dot(m, n), (i : Num) => if i == k { a + b } else { c(i) }) == seqiterate(outer, op_dot_dot(m, n), (i : Num) => if i == k { a } else { c(i) }) + seqiterate(outer, op_dot_dot(m, n), (i : Num) => if i == k { b } else { c(i) })"), t2047))
+  thm_store.set("SEQITERATE_ADD_OUTERGA", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : Cart[Real, Geomalg[P, Q, R]], ∀ c : (Num) -> Cart[Real, Geomalg[P, Q, R]], ∀ k : Num, ∀ m : Num, ∀ n : Num, m <= k && k <= n → seqiterate(outer, op_dot_dot(m, n), (i : Num) => if i == k { a + b } else { c(i) }) == seqiterate(outer, op_dot_dot(m, n), (i : Num) => if i == k { a } else { c(i) }) + seqiterate(outer, op_dot_dot(m, n), (i : Num) => if i == k { b } else { c(i) })"), t2047))
 }
-
-///|
-let seqiterate_add_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_ADD_OUTERGA")
 
 ///|
 /// `SEQITERATE_ADD_OUTERGA`
 pub fn seqiterate_add_outerga() -> @kernel.Thm {
-  seqiterate_add_outerga_c.get()
+  thm_store.get("SEQITERATE_ADD_OUTERGA")
 }
 
 ///|
@@ -6440,16 +5777,13 @@ fn step_262() -> Unit raise {
   let t2050 = @term_syntax.parse_term("(m : Num)")
   let t2051 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(k : Num)"), t2050, t2049, t2048]), seqiterate_split_numseg_outerga()))
   let t2079 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2051), t2055), t2056), t2060), t2061), t2070), t2074), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t2075), t2076), @tactics.ap_term_tac), @tactics.binop_tac), t2077), t2078), @int.asm_arith_tac)
-  seqiterate_mul_outerga_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : (Num) -> Cart[Real, Geomalg[P, Q, R]], ∀ c : Real, ∀ k : Num, ∀ m : Num, ∀ n : Num, m <= k && k <= n → seqiterate(outer, op_dot_dot(m, n), (i : Num) => if i == k { op_pct(c, a) } else { b(i) }) == op_pct(c, seqiterate(outer, op_dot_dot(m, n), (i : Num) => if i == k { a } else { b(i) }))"), t2079))
+  thm_store.set("SEQITERATE_MUL_OUTERGA", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, Geomalg[P, Q, R]], ∀ b : (Num) -> Cart[Real, Geomalg[P, Q, R]], ∀ c : Real, ∀ k : Num, ∀ m : Num, ∀ n : Num, m <= k && k <= n → seqiterate(outer, op_dot_dot(m, n), (i : Num) => if i == k { op_pct(c, a) } else { b(i) }) == op_pct(c, seqiterate(outer, op_dot_dot(m, n), (i : Num) => if i == k { a } else { b(i) }))"), t2079))
 }
-
-///|
-let seqiterate_mul_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_MUL_OUTERGA")
 
 ///|
 /// `SEQITERATE_MUL_OUTERGA`
 pub fn seqiterate_mul_outerga() -> @kernel.Thm {
-  seqiterate_mul_outerga_c.get()
+  thm_store.get("SEQITERATE_MUL_OUTERGA")
 }
 
 ///|
@@ -6486,16 +5820,13 @@ fn step_263() -> Unit raise {
   }, @list.List([@equal.gsym(@vectors.vector_add_rid())]))
   let t2080 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2103 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([seqiterate_add_outerga(), seqiterate_mul_outerga()])), t2080), t2088), @tactics.binop_tac), t2090), t2092), t2095), t2096), t2101), t2102)
-  seqiterate_operation_outerga_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ∀ c : Real, ∀ i : Num, ∀ j : Num, ∀ m : Num, ∀ n : Num, m <= i && i <= n && m <= j && j <= n && !(i == j) → seqiterate(outer, op_dot_dot(m, n), (k : Num) => if k == i { o(multivec, a, i) + op_pct(c, o(multivec, a, j)) } else { o(multivec, a, k) }) == seqiterate(outer, op_dot_dot(m, n), o(multivec, a))"), t2103))
+  thm_store.set("SEQITERATE_OPERATION_OUTERGA", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ∀ c : Real, ∀ i : Num, ∀ j : Num, ∀ m : Num, ∀ n : Num, m <= i && i <= n && m <= j && j <= n && !(i == j) → seqiterate(outer, op_dot_dot(m, n), (k : Num) => if k == i { o(multivec, a, i) + op_pct(c, o(multivec, a, j)) } else { o(multivec, a, k) }) == seqiterate(outer, op_dot_dot(m, n), o(multivec, a))"), t2103))
 }
-
-///|
-let seqiterate_operation_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_OPERATION_OUTERGA")
 
 ///|
 /// `SEQITERATE_OPERATION_OUTERGA`
 pub fn seqiterate_operation_outerga() -> @kernel.Thm {
-  seqiterate_operation_outerga_c.get()
+  thm_store.get("SEQITERATE_OPERATION_OUTERGA")
 }
 
 ///|
@@ -6535,16 +5866,13 @@ fn step_264() -> Unit raise {
   let t2105 = @tactics.repeat_tac(@tactics.disch_tac)
   let t2104 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
   let t2133 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @tactics.gen_tac), t2104), t2105), t2106), @tactics.conj_tac), t2108), t2109), t2110), t2117), t2118), t2119), t2120), t2122), t2125), t2126), t2131), t2132)
-  seqiterate_span_outerga_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ∀ i : Num, ∀ m : Num, ∀ n : Num, ∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], m <= i && i <= n && IN(x, span({a((j : Num)) | m <= j && j <= n && !(j == i)})) → seqiterate(outer, op_dot_dot(m, n), (k : Num) => if k == i { o(multivec, a, i) + multivec(x) } else { o(multivec, a, k) }) == seqiterate(outer, op_dot_dot(m, n), o(multivec, a))"), t2133))
+  thm_store.set("SEQITERATE_SPAN_OUTERGA", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ∀ i : Num, ∀ m : Num, ∀ n : Num, ∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], m <= i && i <= n && IN(x, span({a((j : Num)) | m <= j && j <= n && !(j == i)})) → seqiterate(outer, op_dot_dot(m, n), (k : Num) => if k == i { o(multivec, a, i) + multivec(x) } else { o(multivec, a, k) }) == seqiterate(outer, op_dot_dot(m, n), o(multivec, a))"), t2133))
 }
-
-///|
-let seqiterate_span_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_SPAN_OUTERGA")
 
 ///|
 /// `SEQITERATE_SPAN_OUTERGA`
 pub fn seqiterate_span_outerga() -> @kernel.Thm {
-  seqiterate_span_outerga_c.get()
+  thm_store.get("SEQITERATE_SPAN_OUTERGA")
 }
 
 ///|
@@ -6595,16 +5923,13 @@ fn step_265() -> Unit raise {
   let t2135 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
   let t2134 = @simp.rewrite_tac(@list.List([@vectors.dependent(), @sets.in_elim_thm(), @theorems.left_and_exists_thm(), @iterate.in_numseg()]))
   let t2169 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2134), t2135), @tactics.gen_tac), t2136), @tactics.strip_tac), t2140), t2141), t2142), t2147), @tactics.ants_tac), t2168)
-  seqiterate_dependent_outerga_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ∀ m : Num, ∀ n : Num, dependent({a((i : Num)) | IN(i, op_dot_dot(m, n))}) → seqiterate(outer, op_dot_dot(m, n), o(multivec, a)) == vec(0)"), t2169))
+  thm_store.set("SEQITERATE_DEPENDENT_OUTERGA", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ∀ m : Num, ∀ n : Num, dependent({a((i : Num)) | IN(i, op_dot_dot(m, n))}) → seqiterate(outer, op_dot_dot(m, n), o(multivec, a)) == vec(0)"), t2169))
 }
-
-///|
-let seqiterate_dependent_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_DEPENDENT_OUTERGA")
 
 ///|
 /// `SEQITERATE_DEPENDENT_OUTERGA`
 pub fn seqiterate_dependent_outerga() -> @kernel.Thm {
-  seqiterate_dependent_outerga_c.get()
+  thm_store.get("SEQITERATE_DEPENDENT_OUTERGA")
 }
 
 ///|
@@ -6718,16 +6043,13 @@ fn step_266() -> Unit raise {
   })
   let t2170 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) < (m : Num)"))
   let t2254 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2170), t2174), t2192), t2193), t2200), t2201), @tactics.conj_tac), t2222), t2223), t2231), t2232), t2233), t2234), @class.cond_cases_tac), t2235), @tactics.disch_tac), t2237), t2241), t2242), t2243), t2244), t2245), t2246), t2247), t2248), t2249), t2250), @class.cond_cases_tac), t2251), @class.cond_cases_tac), t2252), t2253)
-  seqiterate_outerga_vsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], (seqiterate : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), op_dot_dot(m, n), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Geomalg[P, Q, R]])((multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), a)) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}, (s : (Num) -> Bool) => if (CARD : ((Num) -> Bool) -> Num)(s) == n + 1 - m { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((seqiterate : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), op_dot_dot(m, n), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Geomalg[P, Q, R]])((multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), a)), s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t2254))
+  thm_store.set("SEQITERATE_OUTERGA_VSUM", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], (seqiterate : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), op_dot_dot(m, n), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Geomalg[P, Q, R]])((multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), a)) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))}, (s : (Num) -> Bool) => if (CARD : ((Num) -> Bool) -> Num)(s) == n + 1 - m { (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((seqiterate : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), op_dot_dot(m, n), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Geomalg[P, Q, R]])((multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), a)), s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) } else { (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0) })"), t2254))
 }
-
-///|
-let seqiterate_outerga_vsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_OUTERGA_VSUM")
 
 ///|
 /// `SEQITERATE_OUTERGA_VSUM`
 pub fn seqiterate_outerga_vsum() -> @kernel.Thm {
-  seqiterate_outerga_vsum_c.get()
+  thm_store.get("SEQITERATE_OUTERGA_VSUM")
 }
 
 ///|
@@ -6740,16 +6062,13 @@ fn step_267() -> Unit raise {
   let t2256 = @simp.once_rewrite_tac(@list.List([seqiterate_outerga_vsum()]))
   let t2255 = @list.List([@simp.simp_tac(@list.List([geomalg_eq(), geomalg_vec_component()])), @tactics.all_tac])
   let t2261 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t2255), @tactics.disch_tac), t2256), t2257), t2258), t2259), t2260)
-  seqiterate_outerga_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ((seqiterate : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), op_dot_dot(m, n), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Geomalg[P, Q, R]])((multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), a)) == (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0)) == (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (CARD : ((Num) -> Bool) -> Num)(s) == n + 1 - m → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((seqiterate : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), op_dot_dot(m, n), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Geomalg[P, Q, R]])((multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), a)), s) == real_of_num(0))"), t2261))
+  thm_store.set("SEQITERATE_OUTERGA_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ((seqiterate : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), op_dot_dot(m, n), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Geomalg[P, Q, R]])((multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), a)) == (vec : (Num) -> Cart[Real, Geomalg[P, Q, R]])(0)) == (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool))))) && (CARD : ((Num) -> Bool) -> Num)(s) == n + 1 - m → (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)((seqiterate : ((Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool, (Num) -> Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((outer : (Cart[Real, Geomalg[P, Q, R]], Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), op_dot_dot(m, n), (o : ((Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]], (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], Num) -> Cart[Real, Geomalg[P, Q, R]])((multivec : (Cart[Real, Trip_fin_sum[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]]), a)), s) == real_of_num(0))"), t2261))
 }
-
-///|
-let seqiterate_outerga_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_OUTERGA_EQ_0")
 
 ///|
 /// `SEQITERATE_OUTERGA_EQ_0`
 pub fn seqiterate_outerga_eq_0() -> @kernel.Thm {
-  seqiterate_outerga_eq_0_c.get()
+  thm_store.get("SEQITERATE_OUTERGA_EQ_0")
 }
 
 ///|
@@ -6767,16 +6086,13 @@ fn step_269() -> Unit raise {
 ///|
 /// reversionga
 fn step_270() -> Unit raise {
-  reversionga_c.set(@pair.new_definition(@term_syntax.parse_term("(reversionga : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]])) == lambdas((s : (Num) -> Bool) => pow(-real_of_num(1), DIV(CARD(s) * (CARD(s) - 1), 2)) * setindex(x, s))")))
+  thm_store.set("reversionga", @pair.new_definition(@term_syntax.parse_term("(reversionga : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]])) == lambdas((s : (Num) -> Bool) => pow(-real_of_num(1), DIV(CARD(s) * (CARD(s) - 1), 2)) * setindex(x, s))")))
 }
-
-///|
-let reversionga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reversionga")
 
 ///|
 /// `reversionga`
 pub fn reversionga() -> @kernel.Thm {
-  reversionga_c.get()
+  thm_store.get("reversionga")
 }
 
 ///|
@@ -6787,16 +6103,13 @@ fn step_271() -> Unit raise {
   let t2263 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2262 = @simp.simp_tac(@list.List([geomalg_beta(), geomalg_eq()]))
   let t2266 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([reversionga()])), t2262), t2263), t2264), @class.cond_cases_tac), t2265)
-  reversion_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, (reversionga : (Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(s)) == (op_pct : (Real, Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])(pow(-real_of_num(1), DIV(CARD(s) * (CARD(s) - 1), 2)), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(s))"), t2266))
+  thm_store.set("REVERSION_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, (reversionga : (Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(s)) == (op_pct : (Real, Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])(pow(-real_of_num(1), DIV(CARD(s) * (CARD(s) - 1), 2)), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[_, _, _]])(s))"), t2266))
 }
-
-///|
-let reversion_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REVERSION_MVBASIS")
 
 ///|
 /// `REVERSION_MVBASIS`
 pub fn reversion_mvbasis() -> @kernel.Thm {
-  reversion_mvbasis_c.get()
+  thm_store.get("REVERSION_MVBASIS")
 }
 
 ///|
@@ -6805,16 +6118,13 @@ fn step_272() -> Unit raise {
   let t2268 = @simp.simp_tac(@list.List([geomalg_add_component(), geomalg_mul_component(), geomalg_beta()]))
   let t2267 = @simp.simp_tac(@list.List([geomalg_beta(), geomalg_eq()]))
   let t2269 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([reversionga()])), t2267), t2268), @calc_rat.real_arith_tac)
-  reversionga_linear_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, Geomalg[_, _, _]], ∀ y : Cart[Real, Geomalg[_, _, _]], reversionga(x + y) == reversionga(x) + reversionga(y)) && (∀ c : Real, ∀ x : Cart[Real, Geomalg[_, _, _]], reversionga(op_pct(c, x)) == op_pct(c, reversionga(x)))"), t2269))
+  thm_store.set("REVERSIONGA_LINEAR", @tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, Geomalg[_, _, _]], ∀ y : Cart[Real, Geomalg[_, _, _]], reversionga(x + y) == reversionga(x) + reversionga(y)) && (∀ c : Real, ∀ x : Cart[Real, Geomalg[_, _, _]], reversionga(op_pct(c, x)) == op_pct(c, reversionga(x)))"), t2269))
 }
-
-///|
-let reversionga_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REVERSIONGA_LINEAR")
 
 ///|
 /// `REVERSIONGA_LINEAR`
 pub fn reversionga_linear() -> @kernel.Thm {
-  reversionga_linear_c.get()
+  thm_store.get("REVERSIONGA_LINEAR")
 }
 
 ///|
@@ -6858,16 +6168,13 @@ fn step_275() -> Unit raise {
   let t2271 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.vsum_lmul())]))
   let t2270 = @simp.simp_tac(@list.List([geomalg_eq(), geomalg_beta(), @equal.gsym(geomalg_mul_component())]))
   let t2284 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([reversionga(), multivect()])), t2270), t2271), t2272), t2273), t2274), t2275), t2276), t2277), @class.cond_cases_tac), t2283), @calc_rat.real_arith_tac)
-  reversion_vector_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], multivec(x) == reversionga(multivec(x))"), t2284))
+  thm_store.set("REVERSION_VECTOR", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], multivec(x) == reversionga(multivec(x))"), t2284))
 }
-
-///|
-let reversion_vector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REVERSION_VECTOR")
 
 ///|
 /// `REVERSION_VECTOR`
 pub fn reversion_vector() -> @kernel.Thm {
-  reversion_vector_c.get()
+  thm_store.get("REVERSION_VECTOR")
 }
 
 ///|
@@ -6907,16 +6214,13 @@ fn step_276() -> Unit raise {
     })(x2291))
   }, @list.List([vector_outerga_skewsym()]))
   let t2313 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2292), t2293), t2294), t2295), t2296), t2297), t2298), t2299), t2300), t2301), t2302), t2303), t2304), @class.cond_cases_tac), t2312)
-  reversion_vector_outer_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], ∀ y : Cart[Real, Trip_fin_sum[P, Q, R]], reversionga(outer(multivec(x), multivec(y))) == outer(multivec(y), multivec(x))"), t2313))
+  thm_store.set("REVERSION_VECTOR_OUTER", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Trip_fin_sum[P, Q, R]], ∀ y : Cart[Real, Trip_fin_sum[P, Q, R]], reversionga(outer(multivec(x), multivec(y))) == outer(multivec(y), multivec(x))"), t2313))
 }
-
-///|
-let reversion_vector_outer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REVERSION_VECTOR_OUTER")
 
 ///|
 /// `REVERSION_VECTOR_OUTER`
 pub fn reversion_vector_outer() -> @kernel.Thm {
-  reversion_vector_outer_c.get()
+  thm_store.get("REVERSION_VECTOR_OUTER")
 }
 
 ///|
@@ -6927,16 +6231,13 @@ fn step_277() -> Unit raise {
   let t2315 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2314 = @simp.simp_tac(@list.List([geomalg_eq(), geomalg_beta()]))
   let t2318 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([reversionga()]))), t2314), t2315), t2316), @class.cond_cases_tac), t2317)
-  reversion_mbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, (reversionga : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(pow(-real_of_num(1), DIV(CARD(s) * (CARD(s) - 1), 2)), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s))"), t2318))
+  thm_store.set("REVERSION_MBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, (reversionga : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(pow(-real_of_num(1), DIV(CARD(s) * (CARD(s) - 1), 2)), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s))"), t2318))
 }
-
-///|
-let reversion_mbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REVERSION_MBASIS")
 
 ///|
 /// `REVERSION_MBASIS`
 pub fn reversion_mbasis() -> @kernel.Thm {
-  reversion_mbasis_c.get()
+  thm_store.get("REVERSION_MBASIS")
 }
 
 ///|
@@ -6951,16 +6252,13 @@ fn step_278() -> Unit raise {
   let t2320 = @bool.spec(@term_syntax.parse_term("pow(-real_of_num(1), (m : Num))"), t2319)
   let t2321 = @simp.once_rewrite_tac(@list.List([@simp.simp_rule(@list.List([@real.real_pow_nz(), @calc_rat.real_arith(@term_syntax.parse_term("!(-real_of_num(1) == real_of_num(0))"))]))(t2320)]))
   let t2327 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@arith.even_add()), @arith.even_exists()])), t2321), t2322), t2323), t2324), t2325), t2326)
-  even_pow_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, EVEN(n) == EVEN(m) → pow(-real_of_num(1), n) == pow(-real_of_num(1), m)"), t2327))
+  thm_store.set("EVEN_POW_EQ", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, EVEN(n) == EVEN(m) → pow(-real_of_num(1), n) == pow(-real_of_num(1), m)"), t2327))
 }
-
-///|
-let even_pow_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVEN_POW_EQ")
 
 ///|
 /// `EVEN_POW_EQ`
 pub fn even_pow_eq() -> @kernel.Thm {
-  even_pow_eq_c.get()
+  thm_store.get("EVEN_POW_EQ")
 }
 
 ///|
@@ -7071,16 +6369,13 @@ fn step_279() -> Unit raise {
   let t2329 = @simp.rewrite_tac(@list.List([@vectors.bilinear(), @vectors.linear(), outerga_radd(), outerga_ladd(), outerga_lmul(), outerga_rmul(), reversionga_linear(), reversion_mbasis()]))
   let t2328 = @tactics.match_mp_tac(bilinear_eq_mvbasis())
   let t2413 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@class.fun_eq_thm())])), t2328), t2329), t2330), t2331), t2332), @class.cond_cases_tac), t2333), t2334), @class.cond_cases_tac), t2335), t2336), t2338), t2339), @tactics.ap_term_tac), t2343), t2344), t2348), t2364), t2368), t2369), t2370), t2372), @tactics.ants_tac), t2373), t2377), t2378), t2379), t2380), t2382), t2383), @tactics.ap_thm_tac), @tactics.ap_term_tac), t2385), @tactics.ants_tac), t2386), t2391), t2392), t2396), t2407), t2408), @tactics.conj_tac), t2410), t2411), t2412)
-  reversion_outerga_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], reversionga(outer(x, y)) == outer(reversionga(y), reversionga(x))"), t2413))
+  thm_store.set("REVERSION_OUTERGA", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], ∀ y : Cart[Real, Geomalg[P, Q, R]], reversionga(outer(x, y)) == outer(reversionga(y), reversionga(x))"), t2413))
 }
-
-///|
-let reversion_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REVERSION_OUTERGA")
 
 ///|
 /// `REVERSION_OUTERGA`
 pub fn reversion_outerga() -> @kernel.Thm {
-  reversion_outerga_c.get()
+  thm_store.get("REVERSION_OUTERGA")
 }
 
 ///|
@@ -7119,31 +6414,25 @@ fn step_280() -> Unit raise {
   let t2415 = @equal.gsym(@bool.specl(@list.List([@term_syntax.parse_term("1"), t2414]), @iterate.numseg_empty()))
   let t2419 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@int.arith_rule(@term_syntax.parse_term("0 < 1"))]))(t2415)])), t2416), t2417), t2418), @tactics.all_tac])
   let t2439 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t2419), t2427), t2428), t2429), t2430), t2434), t2435), @tactics.ap_term_tac), t2436), t2437), @tactics.ap_term_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t2438), @int.arith_tac)
-  reversion_seqiterate_outerga_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ∀ k : Num, reversionga(seqiterate(outer, op_dot_dot(1, k), o(multivec, a))) == seqiterate(outer, op_dot_dot(1, k), o(multivec, o(a, (i : Num) => SUC(k) - i)))"), t2439))
+  thm_store.set("REVERSION_SEQITERATE_OUTERGA", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], ∀ k : Num, reversionga(seqiterate(outer, op_dot_dot(1, k), o(multivec, a))) == seqiterate(outer, op_dot_dot(1, k), o(multivec, o(a, (i : Num) => SUC(k) - i)))"), t2439))
 }
-
-///|
-let reversion_seqiterate_outerga_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REVERSION_SEQITERATE_OUTERGA")
 
 ///|
 /// `REVERSION_SEQITERATE_OUTERGA`
 pub fn reversion_seqiterate_outerga() -> @kernel.Thm {
-  reversion_seqiterate_outerga_c.get()
+  thm_store.get("REVERSION_SEQITERATE_OUTERGA")
 }
 
 ///|
 /// conjugation
 fn step_281() -> Unit raise {
-  conjugation_c.set(@pair.new_definition(@term_syntax.parse_term("(conjugation : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]])) == (lambdas : (((Num) -> Bool) -> Real) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => pow(-real_of_num(1), DIV((CARD : ((Num) -> Bool) -> Num)(s) * ((CARD : ((Num) -> Bool) -> Num)(s) - 1), 2) + (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))))) * (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s))")))
+  thm_store.set("conjugation", @pair.new_definition(@term_syntax.parse_term("(conjugation : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((x : Cart[Real, Geomalg[P, Q, R]])) == (lambdas : (((Num) -> Bool) -> Real) -> Cart[Real, Geomalg[P, Q, R]])((s : (Num) -> Bool) => pow(-real_of_num(1), DIV((CARD : ((Num) -> Bool) -> Num)(s) * ((CARD : ((Num) -> Bool) -> Num)(s) - 1), 2) + (CARD : ((Num) -> Bool) -> Num)((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))))) * (setindex : (Cart[Real, Geomalg[P, Q, R]], (Num) -> Bool) -> Real)(x, s))")))
 }
-
-///|
-let conjugation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("conjugation")
 
 ///|
 /// `conjugation`
 pub fn conjugation() -> @kernel.Thm {
-  conjugation_c.get()
+  thm_store.get("conjugation")
 }
 
 ///|
@@ -7154,16 +6443,13 @@ fn step_282() -> Unit raise {
   let t2441 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2440 = @simp.simp_tac(@list.List([geomalg_beta(), geomalg_eq()]))
   let t2444 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([conjugation()])), t2440), t2441), t2442), @class.cond_cases_tac), t2443)
-  conjugation_mvbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, (conjugation : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(pow(-real_of_num(1), DIV(CARD(s) * (CARD(s) - 1), 2) + CARD(INTER(s, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))))), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s))"), t2444))
+  thm_store.set("CONJUGATION_MVBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, (conjugation : (Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])((mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s)) == (op_pct : (Real, Cart[Real, Geomalg[P, Q, R]]) -> Cart[Real, Geomalg[P, Q, R]])(pow(-real_of_num(1), DIV(CARD(s) * (CARD(s) - 1), 2) + CARD(INTER(s, op_dot_dot((pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + 1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)))))), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(s))"), t2444))
 }
-
-///|
-let conjugation_mvbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJUGATION_MVBASIS")
 
 ///|
 /// `CONJUGATION_MVBASIS`
 pub fn conjugation_mvbasis() -> @kernel.Thm {
-  conjugation_mvbasis_c.get()
+  thm_store.get("CONJUGATION_MVBASIS")
 }
 
 ///|
@@ -7172,16 +6458,13 @@ fn step_283() -> Unit raise {
   let t2446 = @simp.simp_tac(@list.List([geomalg_add_component(), geomalg_mul_component(), geomalg_beta()]))
   let t2445 = @simp.simp_tac(@list.List([geomalg_beta(), geomalg_eq()]))
   let t2447 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([conjugation()])), t2445), t2446), @calc_rat.real_arith_tac)
-  conjugation_linear_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, Geomalg[_, _, _]], ∀ y : Cart[Real, Geomalg[_, _, _]], conjugation(x + y) == conjugation(x) + conjugation(y)) && (∀ c : Real, ∀ x : Cart[Real, Geomalg[_, _, _]], conjugation(op_pct(c, x)) == op_pct(c, conjugation(x)))"), t2447))
+  thm_store.set("CONJUGATION_LINEAR", @tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, Geomalg[_, _, _]], ∀ y : Cart[Real, Geomalg[_, _, _]], conjugation(x + y) == conjugation(x) + conjugation(y)) && (∀ c : Real, ∀ x : Cart[Real, Geomalg[_, _, _]], conjugation(op_pct(c, x)) == op_pct(c, conjugation(x)))"), t2447))
 }
-
-///|
-let conjugation_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJUGATION_LINEAR")
 
 ///|
 /// `CONJUGATION_LINEAR`
 pub fn conjugation_linear() -> @kernel.Thm {
-  conjugation_linear_c.get()
+  thm_store.get("CONJUGATION_LINEAR")
 }
 
 ///|
@@ -7193,61 +6476,49 @@ fn step_284() -> Unit {
 ///|
 /// blade
 fn step_285() -> Unit raise {
-  blade_c.set(@pair.new_definition(@term_syntax.parse_term("(blade : (Num, Cart[Real, Geomalg[P, Q, R]]) -> Bool)((k : Num), (A : Cart[Real, Geomalg[P, Q, R]])) == (∃ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], independent({a((i : Num)) | IN(i, op_dot_dot(1, k))}) && HAS_SIZE({a((i : Num)) | IN(i, op_dot_dot(1, k))}, k) && A == seqiterate(outer, op_dot_dot(1, k), o(multivec, a)))")))
+  thm_store.set("blade", @pair.new_definition(@term_syntax.parse_term("(blade : (Num, Cart[Real, Geomalg[P, Q, R]]) -> Bool)((k : Num), (A : Cart[Real, Geomalg[P, Q, R]])) == (∃ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], independent({a((i : Num)) | IN(i, op_dot_dot(1, k))}) && HAS_SIZE({a((i : Num)) | IN(i, op_dot_dot(1, k))}, k) && A == seqiterate(outer, op_dot_dot(1, k), o(multivec, a)))")))
 }
-
-///|
-let blade_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("blade")
 
 ///|
 /// `blade`
 pub fn blade() -> @kernel.Thm {
-  blade_c.get()
+  thm_store.get("blade")
 }
 
 ///|
 /// is_blade
 fn step_286() -> Unit raise {
-  is_blade_c.set(@pair.new_definition(@term_syntax.parse_term("(is_blade : (Cart[Real, Geomalg[P, Q, R]]) -> Bool)((A : Cart[Real, Geomalg[P, Q, R]])) == (∃ k : Num, blade(k, A))")))
+  thm_store.set("is_blade", @pair.new_definition(@term_syntax.parse_term("(is_blade : (Cart[Real, Geomalg[P, Q, R]]) -> Bool)((A : Cart[Real, Geomalg[P, Q, R]])) == (∃ k : Num, blade(k, A))")))
 }
-
-///|
-let is_blade_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_blade")
 
 ///|
 /// `is_blade`
 pub fn is_blade() -> @kernel.Thm {
-  is_blade_c.get()
+  thm_store.get("is_blade")
 }
 
 ///|
 /// pseudoscalar
 fn step_287() -> Unit raise {
-  pseudoscalar_c.set(@pair.new_definition(@term_syntax.parse_term("(pseudoscalar : Cart[Real, Geomalg[P, Q, R]]) == (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))")))
+  thm_store.set("pseudoscalar", @pair.new_definition(@term_syntax.parse_term("(pseudoscalar : Cart[Real, Geomalg[P, Q, R]]) == (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, R]])(op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + ((pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool)) + (pdimindex : ((R) -> Bool) -> Num)((UNIV : (R) -> Bool)))))")))
 }
-
-///|
-let pseudoscalar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pseudoscalar")
 
 ///|
 /// `pseudoscalar`
 pub fn pseudoscalar() -> @kernel.Thm {
-  pseudoscalar_c.get()
+  thm_store.get("pseudoscalar")
 }
 
 ///|
 /// is_versor
 fn step_288() -> Unit raise {
-  is_versor_c.set(@pair.new_definition(@term_syntax.parse_term("(is_versor : (Cart[Real, Geomalg[P, Q, R]]) -> Bool)((A : Cart[Real, Geomalg[P, Q, R]])) == (∃ k : Num, ∃ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], (∀ i : Num, IN(i, op_dot_dot(1, k)) → !is_null(multivec(a(i)))) && A == seqiterate(op_star, op_dot_dot(1, k), o(multivec, a)))")))
+  thm_store.set("is_versor", @pair.new_definition(@term_syntax.parse_term("(is_versor : (Cart[Real, Geomalg[P, Q, R]]) -> Bool)((A : Cart[Real, Geomalg[P, Q, R]])) == (∃ k : Num, ∃ a : (Num) -> Cart[Real, Trip_fin_sum[P, Q, R]], (∀ i : Num, IN(i, op_dot_dot(1, k)) → !is_null(multivec(a(i)))) && A == seqiterate(op_star, op_dot_dot(1, k), o(multivec, a)))")))
 }
-
-///|
-let is_versor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_versor")
 
 ///|
 /// `is_versor`
 pub fn is_versor() -> @kernel.Thm {
-  is_versor_c.get()
+  thm_store.get("is_versor")
 }
 
 ///|
@@ -7289,91 +6560,73 @@ fn step_289() -> Unit raise {
   })
   let t2448 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2477 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([is_versor()])), t2448), t2452), t2456), t2458), @nums.induct_tac), t2463), @tactics.disch_tac), t2464), t2465), t2466), @tactics.conj_tac), t2473), t2474), t2475), t2476), @int.arith_tac)
-  mvinvertible_versor_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], is_versor(x) → mvinvertible(x)"), t2477))
+  thm_store.set("MVINVERTIBLE_VERSOR", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[P, Q, R]], is_versor(x) → mvinvertible(x)"), t2477))
 }
-
-///|
-let mvinvertible_versor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVINVERTIBLE_VERSOR")
 
 ///|
 /// `MVINVERTIBLE_VERSOR`
 pub fn mvinvertible_versor() -> @kernel.Thm {
-  mvinvertible_versor_c.get()
+  thm_store.get("MVINVERTIBLE_VERSOR")
 }
 
 ///|
 /// dual
 fn step_290() -> Unit raise {
-  dual_c.set(@pair.new_definition(@term_syntax.parse_term("(dual : (Cart[Real, Geomalg[P, Q, Zero]]) -> Cart[Real, Geomalg[P, Q, Zero]])((x : Cart[Real, Geomalg[P, Q, Zero]])) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, Zero]]) -> Cart[Real, Geomalg[P, Q, Zero]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))))}, (s : (Num) -> Bool) => (inner : (Cart[Real, Geomalg[P, Q, Zero]], Cart[Real, Geomalg[P, Q, Zero]]) -> Cart[Real, Geomalg[P, Q, Zero]])((op_pct : (Real, Cart[Real, Geomalg[P, Q, Zero]]) -> Cart[Real, Geomalg[P, Q, Zero]])((setindex : (Cart[Real, Geomalg[P, Q, Zero]], (Num) -> Bool) -> Real)(x, s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, Zero]])(s)), (mvinverse : (Cart[Real, Geomalg[P, Q, Zero]]) -> Cart[Real, Geomalg[P, Q, Zero]])((pseudoscalar : Cart[Real, Geomalg[P, Q, Zero]]))))")))
+  thm_store.set("dual", @pair.new_definition(@term_syntax.parse_term("(dual : (Cart[Real, Geomalg[P, Q, Zero]]) -> Cart[Real, Geomalg[P, Q, Zero]])((x : Cart[Real, Geomalg[P, Q, Zero]])) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, Zero]]) -> Cart[Real, Geomalg[P, Q, Zero]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (pdimindex : ((P) -> Bool) -> Num)((UNIV : (P) -> Bool)) + (pdimindex : ((Q) -> Bool) -> Num)((UNIV : (Q) -> Bool))))}, (s : (Num) -> Bool) => (inner : (Cart[Real, Geomalg[P, Q, Zero]], Cart[Real, Geomalg[P, Q, Zero]]) -> Cart[Real, Geomalg[P, Q, Zero]])((op_pct : (Real, Cart[Real, Geomalg[P, Q, Zero]]) -> Cart[Real, Geomalg[P, Q, Zero]])((setindex : (Cart[Real, Geomalg[P, Q, Zero]], (Num) -> Bool) -> Real)(x, s), (mbasis : ((Num) -> Bool) -> Cart[Real, Geomalg[P, Q, Zero]])(s)), (mvinverse : (Cart[Real, Geomalg[P, Q, Zero]]) -> Cart[Real, Geomalg[P, Q, Zero]])((pseudoscalar : Cart[Real, Geomalg[P, Q, Zero]]))))")))
 }
-
-///|
-let dual_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("dual")
 
 ///|
 /// `dual`
 pub fn dual() -> @kernel.Thm {
-  dual_c.get()
+  thm_store.get("dual")
 }
 
 ///|
 /// meet
 fn step_291() -> Unit raise {
-  meet_c.set(@pair.new_definition(@term_syntax.parse_term("(meet : (Cart[Real, Geomalg[_, _, Zero]], Cart[Real, Geomalg[_, _, Zero]]) -> Cart[Real, Geomalg[_, _, Zero]])((A : Cart[Real, Geomalg[_, _, Zero]]), (B : Cart[Real, Geomalg[_, _, Zero]])) == inner(dual(A), B)")))
+  thm_store.set("meet", @pair.new_definition(@term_syntax.parse_term("(meet : (Cart[Real, Geomalg[_, _, Zero]], Cart[Real, Geomalg[_, _, Zero]]) -> Cart[Real, Geomalg[_, _, Zero]])((A : Cart[Real, Geomalg[_, _, Zero]]), (B : Cart[Real, Geomalg[_, _, Zero]])) == inner(dual(A), B)")))
 }
-
-///|
-let meet_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("meet")
 
 ///|
 /// `meet`
 pub fn meet() -> @kernel.Thm {
-  meet_c.get()
+  thm_store.get("meet")
 }
 
 ///|
 /// project
 fn step_292() -> Unit raise {
-  project_c.set(@pair.new_definition(@term_syntax.parse_term("(project : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((B : Cart[Real, Geomalg[_, _, _]]), (A : Cart[Real, Geomalg[_, _, _]])) == inner(A, B) * mvinverse(B)")))
+  thm_store.set("project", @pair.new_definition(@term_syntax.parse_term("(project : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((B : Cart[Real, Geomalg[_, _, _]]), (A : Cart[Real, Geomalg[_, _, _]])) == inner(A, B) * mvinverse(B)")))
 }
-
-///|
-let project_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("project")
 
 ///|
 /// `project`
 pub fn project() -> @kernel.Thm {
-  project_c.get()
+  thm_store.get("project")
 }
 
 ///|
 /// reject
 fn step_293() -> Unit raise {
-  reject_c.set(@pair.new_definition(@term_syntax.parse_term("(reject : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((B : Cart[Real, Geomalg[_, _, _]]), (A : Cart[Real, Geomalg[_, _, _]])) == outer(A, B) * mvinverse(B)")))
+  thm_store.set("reject", @pair.new_definition(@term_syntax.parse_term("(reject : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((B : Cart[Real, Geomalg[_, _, _]]), (A : Cart[Real, Geomalg[_, _, _]])) == outer(A, B) * mvinverse(B)")))
 }
-
-///|
-let reject_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reject")
 
 ///|
 /// `reject`
 pub fn reject() -> @kernel.Thm {
-  reject_c.get()
+  thm_store.get("reject")
 }
 
 ///|
 /// transform
 fn step_294() -> Unit raise {
-  transform_c.set(@pair.new_definition(@term_syntax.parse_term("(transform : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((v : Cart[Real, Geomalg[_, _, _]]), (x : Cart[Real, Geomalg[_, _, _]])) == v * (x * mvinverse(v))")))
+  thm_store.set("transform", @pair.new_definition(@term_syntax.parse_term("(transform : (Cart[Real, Geomalg[_, _, _]], Cart[Real, Geomalg[_, _, _]]) -> Cart[Real, Geomalg[_, _, _]])((v : Cart[Real, Geomalg[_, _, _]]), (x : Cart[Real, Geomalg[_, _, _]])) == v * (x * mvinverse(v))")))
 }
-
-///|
-let transform_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("transform")
 
 ///|
 /// `transform`
 pub fn transform() -> @kernel.Thm {
-  transform_c.get()
+  thm_store.get("transform")
 }
 
 ///|
@@ -7385,16 +6638,13 @@ fn step_295() -> Unit raise {
   let t2479 = @simp.once_rewrite_tac(@list.List([geomga_assoc()]))
   let t2478 = @simp.rewrite_tac(@list.List([@equal.gsym(geomga_assoc())]))
   let t2483 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2478), t2479), t2480), @tactics.ap_term_tac), t2481), t2482)
-  superpose_transform_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], ∀ a : Cart[Real, Geomalg[_, _, _]], ∀ b : Cart[Real, Geomalg[_, _, _]], is_versor(a) && is_versor(b) → a * (b * (x * mvinverse(b)) * mvinverse(a)) == a * b * (x * mvinverse(a * b))"), t2483))
+  thm_store.set("SUPERPOSE_TRANSFORM", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[_, _, _]], ∀ a : Cart[Real, Geomalg[_, _, _]], ∀ b : Cart[Real, Geomalg[_, _, _]], is_versor(a) && is_versor(b) → a * (b * (x * mvinverse(b)) * mvinverse(a)) == a * b * (x * mvinverse(a * b))"), t2483))
 }
-
-///|
-let superpose_transform_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPERPOSE_TRANSFORM")
 
 ///|
 /// `SUPERPOSE_TRANSFORM`
 pub fn superpose_transform() -> @kernel.Thm {
-  superpose_transform_c.get()
+  thm_store.get("SUPERPOSE_TRANSFORM")
 }
 
 ///|
@@ -7406,16 +6656,13 @@ fn step_296() -> Unit {
 ///|
 /// cross_product
 fn step_297() -> Unit raise {
-  cross_product_c.set(@pair.new_definition(@term_syntax.parse_term("(cross_product : (Cart[Real, Trip_fin_sum[Three, Zero, Zero]], Cart[Real, Trip_fin_sum[Three, Zero, Zero]]) -> Cart[Real, Geomalg[Three, Zero, Zero]])((u : Cart[Real, Trip_fin_sum[Three, Zero, Zero]]), (v : Cart[Real, Trip_fin_sum[Three, Zero, Zero]])) == dual(outer(multivec(u), multivec(v)))")))
+  thm_store.set("cross_product", @pair.new_definition(@term_syntax.parse_term("(cross_product : (Cart[Real, Trip_fin_sum[Three, Zero, Zero]], Cart[Real, Trip_fin_sum[Three, Zero, Zero]]) -> Cart[Real, Geomalg[Three, Zero, Zero]])((u : Cart[Real, Trip_fin_sum[Three, Zero, Zero]]), (v : Cart[Real, Trip_fin_sum[Three, Zero, Zero]])) == dual(outer(multivec(u), multivec(v)))")))
 }
-
-///|
-let cross_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cross_product")
 
 ///|
 /// `cross_product`
 pub fn cross_product() -> @kernel.Thm {
-  cross_product_c.get()
+  thm_store.get("cross_product")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream 100/ceva.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/ceva")
+
+///|
 /// 100/ceva.ml:8
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -13,16 +16,13 @@ fn step_2() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@convex.convex_hull_2_alt(), @sets.in_elim_thm()]))
   let t1 = @simp.once_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("INSERT((a : _), INSERT((b : _), EMPTY)) == INSERT(b, INSERT(a, EMPTY))"))]))
   let t4 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@convex.between_in_convex_hull()])), t1), t2), @tactics.ap_term_tac), @tactics.abs_tac), t3), @tactics.ap_term_tac), @vectors.vector_arith_tac)
-  between_thm_c.set(@tactics.prove(@term_syntax.parse_term("between((x : Cart[Real, _]), ((a : Cart[Real, _]), (b : Cart[Real, _]))) == (∃ u : Real, real_of_num(0) <= u && u <= real_of_num(1) && x == op_pct(u, a) + op_pct(real_of_num(1) - u, b))"), t4))
+  thm_store.set("BETWEEN_THM", @tactics.prove(@term_syntax.parse_term("between((x : Cart[Real, _]), ((a : Cart[Real, _]), (b : Cart[Real, _]))) == (∃ u : Real, real_of_num(0) <= u && u <= real_of_num(1) && x == op_pct(u, a) + op_pct(real_of_num(1) - u, b))"), t4))
 }
-
-///|
-let between_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BETWEEN_THM")
 
 ///|
 /// `BETWEEN_THM`
 pub fn between_thm() -> @kernel.Thm {
-  between_thm_c.get()
+  thm_store.get("BETWEEN_THM")
 }
 
 ///|
@@ -44,16 +44,13 @@ fn step_3() -> Unit raise {
   let t15 = @tactics.match_mp_tac(@equal.gsym(lemma))
   let t14 = @equal.gsym(@real.real_pow_mul())
   let t17 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@vectors.norm_pow_2()), t14])), t15), t16)
-  norm_cross_c.set(@tactics.prove(@term_syntax.parse_term("(norm((a : Cart[Real, _])) * (norm((b : Cart[Real, _])) * norm((c : Cart[Real, _]))) == norm((d : Cart[Real, _])) * (norm((e : Cart[Real, _])) * norm((f : Cart[Real, _])))) == (dot(a, a) * (dot(b, b) * dot(c, c)) == dot(d, d) * (dot(e, e) * dot(f, f)))"), t17))
+  thm_store.set("NORM_CROSS", @tactics.prove(@term_syntax.parse_term("(norm((a : Cart[Real, _])) * (norm((b : Cart[Real, _])) * norm((c : Cart[Real, _]))) == norm((d : Cart[Real, _])) * (norm((e : Cart[Real, _])) * norm((f : Cart[Real, _])))) == (dot(a, a) * (dot(b, b) * dot(c, c)) == dot(d, d) * (dot(e, e) * dot(f, f)))"), t17))
 }
-
-///|
-let norm_cross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_CROSS")
 
 ///|
 /// `NORM_CROSS`
 pub fn norm_cross() -> @kernel.Thm {
-  norm_cross_c.get()
+  thm_store.get("NORM_CROSS")
 }
 
 ///|
@@ -118,16 +115,13 @@ fn step_4() -> Unit raise {
   let t26 = @list.List([@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@real.real_sub_refl(), @calc_int.real_mul_rzero(), @calc_int.real_mul_lzero()])), t25), @tactics.all_tac])
   let t24 = @class.asm_cases_tac(@term_syntax.parse_term("(a : Cart[Real, 2]) == (b : Cart[Real, 2])"))
   let t63 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t24), t26), t27), @tactics.eq_tac), t37), @tactics.disch_tac), t38), t39), t40), @tactics.disch_tac), t49), t50), @tactics.strip_tac), t51), t52), t56), t57), t61), t62)
-  collinear_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], collinear(INSERT(a, INSERT(b, INSERT(c, EMPTY)))) == ((op_dollar(a, 1) - op_dollar(b, 1)) * (op_dollar(b, 2) - op_dollar(c, 2)) == (op_dollar(a, 2) - op_dollar(b, 2)) * (op_dollar(b, 1) - op_dollar(c, 1)))"), t63))
+  thm_store.set("COLLINEAR", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], collinear(INSERT(a, INSERT(b, INSERT(c, EMPTY)))) == ((op_dollar(a, 1) - op_dollar(b, 1)) * (op_dollar(b, 2) - op_dollar(c, 2)) == (op_dollar(a, 2) - op_dollar(b, 2)) * (op_dollar(b, 1) - op_dollar(c, 1)))"), t63))
 }
-
-///|
-let collinear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COLLINEAR")
 
 ///|
 /// `COLLINEAR`
 pub fn collinear() -> @kernel.Thm {
-  collinear_c.get()
+  thm_store.get("COLLINEAR")
 }
 
 ///|
@@ -175,16 +169,13 @@ fn step_5() -> Unit raise {
   }))
   let t64 = @simp.rewrite_tac(@list.List([@vectors.dist(), norm_cross(), collinear(), between_thm()]))
   let t91 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t64), @tactics.strip_tac), t74), t79), t80), t89), t90)
-  ceva_weak_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ X : Cart[Real, 2], ∀ Y : Cart[Real, 2], ∀ Z : Cart[Real, 2], ∀ P : Cart[Real, 2], !collinear({A, B, C}) && between(X, (B, C)) && between(Y, (A, C)) && between(Z, (A, B)) && between(P, (A, X)) && between(P, (B, Y)) && between(P, (C, Z)) → distance((B, X)) * (distance((C, Y)) * distance((A, Z))) == distance((X, C)) * (distance((Y, A)) * distance((Z, B)))"), t91))
+  thm_store.set("CEVA_WEAK", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ X : Cart[Real, 2], ∀ Y : Cart[Real, 2], ∀ Z : Cart[Real, 2], ∀ P : Cart[Real, 2], !collinear({A, B, C}) && between(X, (B, C)) && between(Y, (A, C)) && between(Z, (A, B)) && between(P, (A, X)) && between(P, (B, Y)) && between(P, (C, Z)) → distance((B, X)) * (distance((C, Y)) * distance((A, Z))) == distance((X, C)) * (distance((Y, A)) * distance((Z, B)))"), t91))
 }
-
-///|
-let ceva_weak_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CEVA_WEAK")
 
 ///|
 /// `CEVA_WEAK`
 pub fn ceva_weak() -> @kernel.Thm {
-  ceva_weak_c.get()
+  thm_store.get("CEVA_WEAK")
 }
 
 ///|
@@ -337,16 +328,13 @@ fn step_6() -> Unit raise {
   let t93 = @term_syntax.parse_term("(A : Cart[Real, 2]) == (C : Cart[Real, 2])")
   let t94 = @tactics.map_every(@class.asm_cases_tac, @list.List([@term_syntax.parse_term("(A : Cart[Real, 2]) == (B : Cart[Real, 2])"), t93, t92]))
   let t204 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t94), t95), t102), t103), t109), t114), t115), t119), t120), t122), t123), t124), t125), t126), t127), @tactics.eq_tac), t138), @tactics.disch_tac), t139), t141), t147), t148), t149), @tactics.conj_tac), t165), t166), t167), t180), t181), t185), t197), t198), t199), t200), t201), t202), t203), @calc_rat.asm_real_arith_tac)
-  ceva_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ X : Cart[Real, 2], ∀ Y : Cart[Real, 2], ∀ Z : Cart[Real, 2], !collinear({A, B, C}) && between(X, (B, C)) && between(Y, (C, A)) && between(Z, (A, B)) → (distance((B, X)) * (distance((C, Y)) * distance((A, Z))) == distance((X, C)) * (distance((Y, A)) * distance((Z, B)))) == (∃ P : Cart[Real, 2], between(P, (A, X)) && between(P, (B, Y)) && between(P, (C, Z)))"), t204))
+  thm_store.set("CEVA", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ X : Cart[Real, 2], ∀ Y : Cart[Real, 2], ∀ Z : Cart[Real, 2], !collinear({A, B, C}) && between(X, (B, C)) && between(Y, (C, A)) && between(Z, (A, B)) → (distance((B, X)) * (distance((C, Y)) * distance((A, Z))) == distance((X, C)) * (distance((Y, A)) * distance((Z, B)))) == (∃ P : Cart[Real, 2], between(P, (A, X)) && between(P, (B, Y)) && between(P, (C, Z)))"), t204))
 }
-
-///|
-let ceva_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CEVA")
 
 ///|
 /// `CEVA`
 pub fn ceva() -> @kernel.Thm {
-  ceva_c.get()
+  thm_store.get("CEVA")
 }
 
 ///|
@@ -366,16 +354,13 @@ fn step_7() -> Unit raise {
   let t208 = @tactics.disch_then((x207 : @kernel.Thm) => @tactics.x_choose_tac(t206, x207))
   let t205 = @simp.rewrite_tac(@list.List([between_thm()]))
   let t217 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t205), @tactics.eq_tac), t208), t209), t210), t211), t212), t216), @calc_rat.real_arith_tac)
-  between_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ u : Cart[Real, _], ∀ v : Cart[Real, _], ∀ w : Cart[Real, _], between(v, (u, w)) == between(v, (w, u))"), t217))
+  thm_store.set("BETWEEN_SYM", @tactics.prove(@term_syntax.parse_term("∀ u : Cart[Real, _], ∀ v : Cart[Real, _], ∀ w : Cart[Real, _], between(v, (u, w)) == between(v, (w, u))"), t217))
 }
-
-///|
-let between_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BETWEEN_SYM")
 
 ///|
 /// `BETWEEN_SYM`
 pub fn between_sym() -> @kernel.Thm {
-  between_sym_c.get()
+  thm_store.get("BETWEEN_SYM")
 }
 
 ///|
@@ -425,16 +410,13 @@ fn step_8() -> Unit raise {
   let t219 = @simp.once_rewrite_tac(@list.List([between_sym()]))
   let t218 = @tactics.conv_tac(@equal.sym_conv)
   let t255 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t218), t219), t220), t221), t222), t223), t224), @tactics.eq_tac), t232), @tactics.disch_tac), t233), t242), t243), t244), t245), t246), t247), t248), t249), t254), @vectors.vector_arith_tac)
-  between_metrical_c.set(@tactics.prove(@term_syntax.parse_term("∀ u : Cart[Real, N], ∀ v : Cart[Real, N], ∀ w : Cart[Real, N], between(v, (u, w)) == (distance((u, v)) + distance((v, w)) == distance((u, w)))"), t255))
+  thm_store.set("BETWEEN_METRICAL", @tactics.prove(@term_syntax.parse_term("∀ u : Cart[Real, N], ∀ v : Cart[Real, N], ∀ w : Cart[Real, N], between(v, (u, w)) == (distance((u, v)) + distance((v, w)) == distance((u, w)))"), t255))
 }
-
-///|
-let between_metrical_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BETWEEN_METRICAL")
 
 ///|
 /// `BETWEEN_METRICAL`
 pub fn between_metrical() -> @kernel.Thm {
-  between_metrical_c.get()
+  thm_store.get("BETWEEN_METRICAL")
 }
 
 ///|

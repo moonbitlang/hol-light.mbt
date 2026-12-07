@@ -1,6 +1,9 @@
 // Translated from upstream 100/minkowski.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/minkowski")
+
+///|
 /// LEMMA
 fn step_1() -> Unit raise {
   let t51 = @simp.asm_simp_tac(@list.List([@measure.measure_translation(), @realax.real_le_refl()]))
@@ -66,16 +69,13 @@ fn step_1() -> Unit raise {
     x1
   }, @list.List([@class.taut(@term_syntax.parse_term("(p : Bool) == !!p"))]))
   let t52 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2), t3), t4), @tactics.disch_tac), t6), t7), @tactics.conj_tac), t9), t12), t13), t14), t20), t21), t24), t25), t26), @tactics.conj_tac), t40), t42), t43), t49), t50), t51)
-  lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N], Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, FINITE({(u : Cart[Real, N]) | IN(u, f) && !(t(u) == {})}) && measurable(s) && real_of_num(1) < measure(s) && (∀ u : Cart[Real, N], IN(u, f) → measurable(t(u))) && SUBSET(s, UNIONS(IMAGE(t, f))) && (∀ u : Cart[Real, N], ∀ v : Cart[Real, N], IN(u, f) && IN(v, f) && !(u == v) → DISJOINT(t(u), t(v))) && (∀ u : Cart[Real, N], IN(u, f) → SUBSET(IMAGE((x : Cart[Real, N]) => x - u, t(u)), interval([(vec(0), vec(1))]))) → (∃ u : Cart[Real, N], ∃ v : Cart[Real, N], IN(u, f) && IN(v, f) && !(u == v) && !DISJOINT(IMAGE((x : Cart[Real, N]) => x - u, t(u)), IMAGE((x : Cart[Real, N]) => x - v, t(v))))"), t52))
+  thm_store.set("LEMMA", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N], Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, FINITE({(u : Cart[Real, N]) | IN(u, f) && !(t(u) == {})}) && measurable(s) && real_of_num(1) < measure(s) && (∀ u : Cart[Real, N], IN(u, f) → measurable(t(u))) && SUBSET(s, UNIONS(IMAGE(t, f))) && (∀ u : Cart[Real, N], ∀ v : Cart[Real, N], IN(u, f) && IN(v, f) && !(u == v) → DISJOINT(t(u), t(v))) && (∀ u : Cart[Real, N], IN(u, f) → SUBSET(IMAGE((x : Cart[Real, N]) => x - u, t(u)), interval([(vec(0), vec(1))]))) → (∃ u : Cart[Real, N], ∃ v : Cart[Real, N], IN(u, f) && IN(v, f) && !(u == v) && !DISJOINT(IMAGE((x : Cart[Real, N]) => x - u, t(u)), IMAGE((x : Cart[Real, N]) => x - v, t(v))))"), t52))
 }
-
-///|
-let lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEMMA")
 
 ///|
 /// `LEMMA`
 pub fn lemma() -> @kernel.Thm {
-  lemma_c.get()
+  thm_store.get("LEMMA")
 }
 
 ///|
@@ -286,16 +286,13 @@ fn step_2() -> Unit raise {
       s54(x55)
     }
   }), t76), t77), t80), t81), @tactics.ants_tac), t101), t102), t220)
-  blichfeldt_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (measurable : ((Cart[Real, N]) -> Bool) -> Bool)(s) && real_of_num(1) < (measure : ((Cart[Real, N]) -> Bool) -> Real)(s) → (∃ x : Cart[Real, N], ∃ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, s) && !(x == y) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → integer((op_dollar : (Cart[Real, N], Num) -> Real)(x, i) - (op_dollar : (Cart[Real, N], Num) -> Real)(y, i))))"), t221))
+  thm_store.set("BLICHFELDT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (measurable : ((Cart[Real, N]) -> Bool) -> Bool)(s) && real_of_num(1) < (measure : ((Cart[Real, N]) -> Bool) -> Real)(s) → (∃ x : Cart[Real, N], ∃ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, s) && !(x == y) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → integer((op_dollar : (Cart[Real, N], Num) -> Real)(x, i) - (op_dollar : (Cart[Real, N], Num) -> Real)(y, i))))"), t221))
 }
-
-///|
-let blichfeldt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BLICHFELDT")
 
 ///|
 /// `BLICHFELDT`
 pub fn blichfeldt() -> @kernel.Thm {
-  blichfeldt_c.get()
+  thm_store.get("BLICHFELDT")
 }
 
 ///|
@@ -375,16 +372,13 @@ fn step_3() -> Unit raise {
       s223(x224)
     }
   }), t261), t262), t263), t264), t265), t266), t267), t268), t269), t270), t271), t272), t274), @tactics.strip_tac), t275), t276), t277), t278), t282), t283), t284)
-  minkowski_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (convex : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) → (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(-x, s)) && pow(real_of_num(2), (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) < (measure : ((Cart[Real, N]) -> Bool) -> Real)(s) → (∃ u : Cart[Real, N], !(u == (vec : (Num) -> Cart[Real, N])(0)) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → integer((op_dollar : (Cart[Real, N], Num) -> Real)(u, i))) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(u, s))"), t285))
+  thm_store.set("MINKOWSKI", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (convex : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) → (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(-x, s)) && pow(real_of_num(2), (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) < (measure : ((Cart[Real, N]) -> Bool) -> Real)(s) → (∃ u : Cart[Real, N], !(u == (vec : (Num) -> Cart[Real, N])(0)) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → integer((op_dollar : (Cart[Real, N], Num) -> Real)(u, i))) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(u, s))"), t285))
 }
-
-///|
-let minkowski_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINKOWSKI")
 
 ///|
 /// `MINKOWSKI`
 pub fn minkowski() -> @kernel.Thm {
-  minkowski_c.get()
+  thm_store.get("MINKOWSKI")
 }
 
 ///|
@@ -513,16 +507,13 @@ fn step_4() -> Unit raise {
   })
   let t286 = @list.List([@simp.asm_rewrite_tac(@list.List([@equal.gsym(@realarith.real_not_lt()), @measure.measure_empty(), @real.real_lt_pow2()])), @tactics.all_tac])
   let t390 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))), t286), @tactics.strip_tac), t290), t307), t308), t310), t311), t312), @tactics.conj_tac), t314), @tactics.conj_tac), t329), t330), t331), t337), t338), t339), @tactics.strip_tac), t340), @tactics.ants_tac), t364), t365), t366), t367), t368), @tactics.strip_tac), t369), t377), t378), t379), t380), t381), t382), t383), t384), t385), t386), t387), t388), t389), @calc_rat.real_arith_tac)
-  minkowski_compact_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (convex : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (compact : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) → (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(-x, s)) && pow(real_of_num(2), (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) <= (measure : ((Cart[Real, N]) -> Bool) -> Real)(s) → (∃ u : Cart[Real, N], !(u == (vec : (Num) -> Cart[Real, N])(0)) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → integer((op_dollar : (Cart[Real, N], Num) -> Real)(u, i))) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(u, s))"), t390))
+  thm_store.set("MINKOWSKI_COMPACT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (convex : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (compact : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) → (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(-x, s)) && pow(real_of_num(2), (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) <= (measure : ((Cart[Real, N]) -> Bool) -> Real)(s) → (∃ u : Cart[Real, N], !(u == (vec : (Num) -> Cart[Real, N])(0)) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → integer((op_dollar : (Cart[Real, N], Num) -> Real)(u, i))) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(u, s))"), t390))
 }
-
-///|
-let minkowski_compact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINKOWSKI_COMPACT")
 
 ///|
 /// `MINKOWSKI_COMPACT`
 pub fn minkowski_compact() -> @kernel.Thm {
-  minkowski_compact_c.get()
+  thm_store.get("MINKOWSKI_COMPACT")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream lists.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("lists")
+
+///|
 /// LIST_INDUCT_TAC
 fn step_1() -> Unit raise {
   let t1 = @tactics.match_accept_tac(@ind_types.list_induct())
@@ -38,266 +41,221 @@ pub fn list_induct_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// HD
 fn step_2() -> Unit raise {
   let t3 = @term_syntax.parse_term("(HD : (List[A]) -> A)(CONS((h : A), (t : List[A]))) == h")
-  hd_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t3))
+  thm_store.set("HD", @recursion.new_recursive_definition(@ind_types.list_recursion())(t3))
 }
-
-///|
-let hd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HD")
 
 ///|
 /// `HD`
 pub fn hd() -> @kernel.Thm {
-  hd_c.get()
+  thm_store.get("HD")
 }
 
 ///|
 /// TL
 fn step_3() -> Unit raise {
   let t4 = @term_syntax.parse_term("(TL : (List[A]) -> List[A])(CONS((h : A), (t : List[A]))) == t")
-  tl_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t4))
+  thm_store.set("TL", @recursion.new_recursive_definition(@ind_types.list_recursion())(t4))
 }
-
-///|
-let tl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TL")
 
 ///|
 /// `TL`
 pub fn tl() -> @kernel.Thm {
-  tl_c.get()
+  thm_store.get("TL")
 }
 
 ///|
 /// APPEND
 fn step_4() -> Unit raise {
   let t5 = @term_syntax.parse_term("(∀ l : List[A], (APPEND : (List[A], List[A]) -> List[A])(NIL, l) == l) && (∀ h : A, ∀ t : List[A], ∀ l : List[A], APPEND(CONS(h, t), l) == CONS(h, APPEND(t, l)))")
-  append_c.set(
+  thm_store.set("APPEND",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t5),
   )
 }
 
 ///|
-let append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPEND")
-
-///|
 /// `APPEND`
 pub fn append() -> @kernel.Thm {
-  append_c.get()
+  thm_store.get("APPEND")
 }
 
 ///|
 /// REVERSE
 fn step_5() -> Unit raise {
   let t6 = @term_syntax.parse_term("(REVERSE : (List[A]) -> List[A])(NIL) == NIL && REVERSE(CONS((x : A), (l : List[A]))) == APPEND(REVERSE(l), [x])")
-  reverse_c.set(
+  thm_store.set("REVERSE",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t6),
   )
 }
 
 ///|
-let reverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REVERSE")
-
-///|
 /// `REVERSE`
 pub fn reverse() -> @kernel.Thm {
-  reverse_c.get()
+  thm_store.get("REVERSE")
 }
 
 ///|
 /// LENGTH
 fn step_6() -> Unit raise {
   let t7 = @term_syntax.parse_term("(LENGTH : (List[A]) -> Num)(NIL) == 0 && (∀ h : A, ∀ t : List[A], LENGTH(CONS(h, t)) == SUC(LENGTH(t)))")
-  length_c.set(
+  thm_store.set("LENGTH",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t7),
   )
 }
 
 ///|
-let length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH")
-
-///|
 /// `LENGTH`
 pub fn length() -> @kernel.Thm {
-  length_c.get()
+  thm_store.get("LENGTH")
 }
 
 ///|
 /// MAP
 fn step_7() -> Unit raise {
   let t8 = @term_syntax.parse_term("(∀ f : (A) -> B, (MAP : ((A) -> B, List[A]) -> List[B])(f, NIL) == NIL) && (∀ f : (A) -> B, ∀ h : A, ∀ t : List[A], MAP(f, CONS(h, t)) == CONS(f(h), MAP(f, t)))")
-  map_c.set(
+  thm_store.set("MAP",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t8),
   )
 }
 
 ///|
-let map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP")
-
-///|
 /// `MAP`
 pub fn map() -> @kernel.Thm {
-  map_c.get()
+  thm_store.get("MAP")
 }
 
 ///|
 /// LAST
 fn step_8() -> Unit raise {
   let t9 = @term_syntax.parse_term("(LAST : (List[A]) -> A)(CONS((h : A), (t : List[A]))) == (if t == NIL { h } else { LAST(t) })")
-  last_c.set(
+  thm_store.set("LAST",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t9),
   )
 }
 
 ///|
-let last_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAST")
-
-///|
 /// `LAST`
 pub fn last() -> @kernel.Thm {
-  last_c.get()
+  thm_store.get("LAST")
 }
 
 ///|
 /// BUTLAST
 fn step_9() -> Unit raise {
   let t10 = @term_syntax.parse_term("(BUTLAST : (List[A]) -> List[A])(NIL) == NIL && BUTLAST(CONS((h : A), (t : List[A]))) == (if t == NIL { NIL } else { CONS(h, BUTLAST(t)) })")
-  butlast_c.set(
+  thm_store.set("BUTLAST",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t10),
   )
 }
 
 ///|
-let butlast_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BUTLAST")
-
-///|
 /// `BUTLAST`
 pub fn butlast() -> @kernel.Thm {
-  butlast_c.get()
+  thm_store.get("BUTLAST")
 }
 
 ///|
 /// REPLICATE
 fn step_10() -> Unit raise {
   let t11 = @term_syntax.parse_term("(REPLICATE : (Num, A) -> List[A])(0, (x : A)) == NIL && REPLICATE(SUC((n : Num)), x) == CONS(x, REPLICATE(n, x))")
-  replicate_c.set(
+  thm_store.set("REPLICATE",
     @recursion.new_recursive_definition(@nums.num_recursion())(t11),
   )
 }
 
 ///|
-let replicate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REPLICATE")
-
-///|
 /// `REPLICATE`
 pub fn replicate() -> @kernel.Thm {
-  replicate_c.get()
+  thm_store.get("REPLICATE")
 }
 
 ///|
 /// NULL
 fn step_11() -> Unit raise {
   let t12 = @term_syntax.parse_term("(NULL : (List[A]) -> Bool)(NIL) == true && NULL(CONS((h : A), (t : List[A]))) == false")
-  null_c.set(
+  thm_store.set("NULL",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t12),
   )
 }
 
 ///|
-let null_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NULL")
-
-///|
 /// `NULL`
 pub fn null() -> @kernel.Thm {
-  null_c.get()
+  thm_store.get("NULL")
 }
 
 ///|
 /// ALL
 fn step_12() -> Unit raise {
   let t13 = @term_syntax.parse_term("(ALL : ((A) -> Bool, List[A]) -> Bool)((P : (A) -> Bool), NIL) == true && ALL(P, CONS((h : A), (t : List[A]))) == (P(h) && ALL(P, t))")
-  all_c.set(
+  thm_store.set("ALL",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t13),
   )
 }
 
 ///|
-let all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL")
-
-///|
 /// `ALL`
 pub fn all() -> @kernel.Thm {
-  all_c.get()
+  thm_store.get("ALL")
 }
 
 ///|
 /// EX
 fn step_13() -> Unit raise {
   let t14 = @term_syntax.parse_term("(EX : ((A) -> Bool, List[A]) -> Bool)((P : (A) -> Bool), NIL) == false && EX(P, CONS((h : A), (t : List[A]))) == (P(h) || EX(P, t))")
-  ex_c.set(
+  thm_store.set("EX",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t14),
   )
 }
 
 ///|
-let ex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EX")
-
-///|
 /// `EX`
 pub fn ex() -> @kernel.Thm {
-  ex_c.get()
+  thm_store.get("EX")
 }
 
 ///|
 /// ITLIST
 fn step_14() -> Unit raise {
   let t15 = @term_syntax.parse_term("(ITLIST : ((A, B) -> B, List[A], B) -> B)((f : (A, B) -> B), NIL, (b : B)) == b && ITLIST(f, CONS((h : A), (t : List[A])), b) == f(h, ITLIST(f, t, b))")
-  itlist_c.set(
+  thm_store.set("ITLIST",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t15),
   )
 }
 
 ///|
-let itlist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITLIST")
-
-///|
 /// `ITLIST`
 pub fn itlist() -> @kernel.Thm {
-  itlist_c.get()
+  thm_store.get("ITLIST")
 }
 
 ///|
 /// MEM
 fn step_15() -> Unit raise {
   let t16 = @term_syntax.parse_term("(MEM : (A, List[A]) -> Bool)((x : A), NIL) == false && MEM(x, CONS((h : A), (t : List[A]))) == (x == h || MEM(x, t))")
-  mem_c.set(
+  thm_store.set("MEM",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t16),
   )
 }
 
 ///|
-let mem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM")
-
-///|
 /// `MEM`
 pub fn mem() -> @kernel.Thm {
-  mem_c.get()
+  thm_store.get("MEM")
 }
 
 ///|
 /// ALL2_DEF
 fn step_16() -> Unit raise {
   let t17 = @term_syntax.parse_term("(ALL2 : ((A, B) -> Bool, List[A], List[B]) -> Bool)((P : (A, B) -> Bool), NIL, (l2 : List[B])) == (l2 == NIL) && ALL2(P, CONS((h1 : A), (t1 : List[A])), l2) == (if l2 == NIL { false } else { P(h1, HD(l2)) && ALL2(P, t1, TL(l2)) })")
-  all2_def_c.set(
+  thm_store.set("ALL2_DEF",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t17),
   )
 }
 
 ///|
-let all2_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL2_DEF")
-
-///|
 /// `ALL2_DEF`
 pub fn all2_def() -> @kernel.Thm {
-  all2_def_c.get()
+  thm_store.get("ALL2_DEF")
 }
 
 ///|
@@ -306,7 +264,7 @@ fn step_17() -> Unit raise {
   let t18 = @simp.rewrite_tac(
     @list.List([@ind_types.distinctness("list"), all2_def(), hd(), tl()]),
   )
-  all2_c.set(
+  thm_store.set("ALL2",
     @tactics.prove(
       @term_syntax.parse_term("ALL2((P : (A, B) -> Bool), NIL, NIL) == true && ALL2(P, CONS((h1 : A), (t1 : List[A])), NIL) == false && ALL2(P, NIL, CONS((h2 : B), (t2 : List[B]))) == false && ALL2(P, CONS(h1, t1), CONS(h2, t2)) == (P(h1, h2) && ALL2(P, t1, t2))"),
       t18,
@@ -315,37 +273,31 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let all2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL2")
-
-///|
 /// `ALL2`
 pub fn all2() -> @kernel.Thm {
-  all2_c.get()
+  thm_store.get("ALL2")
 }
 
 ///|
 /// MAP2_DEF
 fn step_18() -> Unit raise {
   let t19 = @term_syntax.parse_term("(MAP2 : ((A, B) -> C, List[A], List[B]) -> List[C])((f : (A, B) -> C), NIL, (l : List[B])) == NIL && MAP2(f, CONS((h1 : A), (t1 : List[A])), l) == CONS(f(h1, HD(l)), MAP2(f, t1, TL(l)))")
-  map2_def_c.set(
+  thm_store.set("MAP2_DEF",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t19),
   )
 }
 
 ///|
-let map2_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP2_DEF")
-
-///|
 /// `MAP2_DEF`
 pub fn map2_def() -> @kernel.Thm {
-  map2_def_c.get()
+  thm_store.get("MAP2_DEF")
 }
 
 ///|
 /// MAP2
 fn step_19() -> Unit raise {
   let t20 = @simp.rewrite_tac(@list.List([map2_def(), hd(), tl()]))
-  map2_c.set(
+  thm_store.set("MAP2",
     @tactics.prove(
       @term_syntax.parse_term("MAP2((f : (A, B) -> C), NIL, NIL) == NIL && MAP2(f, CONS((h1 : A), (t1 : List[A])), CONS((h2 : B), (t2 : List[B]))) == CONS(f(h1, h2), MAP2(f, t1, t2))"),
       t20,
@@ -354,89 +306,74 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let map2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP2")
-
-///|
 /// `MAP2`
 pub fn map2() -> @kernel.Thm {
-  map2_c.get()
+  thm_store.get("MAP2")
 }
 
 ///|
 /// EL
 fn step_20() -> Unit raise {
   let t21 = @term_syntax.parse_term("(EL : (Num, List[A]) -> A)(0, (l : List[A])) == HD(l) && EL(SUC((n : Num)), l) == EL(n, TL(l))")
-  el_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(t21))
+  thm_store.set("EL", @recursion.new_recursive_definition(@nums.num_recursion())(t21))
 }
-
-///|
-let el_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EL")
 
 ///|
 /// `EL`
 pub fn el() -> @kernel.Thm {
-  el_c.get()
+  thm_store.get("EL")
 }
 
 ///|
 /// FILTER
 fn step_21() -> Unit raise {
   let t22 = @term_syntax.parse_term("(FILTER : ((A) -> Bool, List[A]) -> List[A])((P : (A) -> Bool), NIL) == NIL && FILTER(P, CONS((h : A), (t : List[A]))) == (if P(h) { CONS(h, FILTER(P, t)) } else { FILTER(P, t) })")
-  filter_c.set(
+  thm_store.set("FILTER",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t22),
   )
 }
 
 ///|
-let filter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FILTER")
-
-///|
 /// `FILTER`
 pub fn filter() -> @kernel.Thm {
-  filter_c.get()
+  thm_store.get("FILTER")
 }
 
 ///|
 /// ASSOC
 fn step_22() -> Unit raise {
   let t23 = @term_syntax.parse_term("(ASSOC : (A, List[(A, B)]) -> B)((a : A), CONS((h : (A, B)), (t : List[(A, B)]))) == (if FST(h) == a { SND(h) } else { ASSOC(a, t) })")
-  assoc_c.set(
+  thm_store.set("ASSOC",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t23),
   )
 }
 
 ///|
-let assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ASSOC")
-
-///|
 /// `ASSOC`
 pub fn assoc() -> @kernel.Thm {
-  assoc_c.get()
+  thm_store.get("ASSOC")
 }
 
 ///|
 /// ITLIST2_DEF
 fn step_23() -> Unit raise {
   let t24 = @term_syntax.parse_term("(ITLIST2 : ((A, B, C) -> C, List[A], List[B], C) -> C)((f : (A, B, C) -> C), NIL, (l2 : List[B]), (b : C)) == b && ITLIST2(f, CONS((h1 : A), (t1 : List[A])), l2, b) == f(h1, HD(l2), ITLIST2(f, t1, TL(l2), b))")
-  itlist2_def_c.set(
+  thm_store.set("ITLIST2_DEF",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t24),
   )
 }
 
 ///|
-let itlist2_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITLIST2_DEF")
-
-///|
 /// `ITLIST2_DEF`
 pub fn itlist2_def() -> @kernel.Thm {
-  itlist2_def_c.get()
+  thm_store.get("ITLIST2_DEF")
 }
 
 ///|
 /// ITLIST2
 fn step_24() -> Unit raise {
   let t25 = @simp.rewrite_tac(@list.List([itlist2_def(), hd(), tl()]))
-  itlist2_c.set(
+  thm_store.set("ITLIST2",
     @tactics.prove(
       @term_syntax.parse_term("ITLIST2((f : (A, B, C) -> C), NIL, NIL, (b : C)) == b && ITLIST2(f, CONS((h1 : A), (t1 : List[A])), CONS((h2 : B), (t2 : List[B])), b) == f(h1, h2, ITLIST2(f, t1, t2, b))"),
       t25,
@@ -445,37 +382,31 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let itlist2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITLIST2")
-
-///|
 /// `ITLIST2`
 pub fn itlist2() -> @kernel.Thm {
-  itlist2_c.get()
+  thm_store.get("ITLIST2")
 }
 
 ///|
 /// ZIP_DEF
 fn step_25() -> Unit raise {
   let t26 = @term_syntax.parse_term("(ZIP : (List[A], List[B]) -> List[(A, B)])(NIL, (l2 : List[B])) == NIL && ZIP(CONS((h1 : A), (t1 : List[A])), l2) == CONS((h1, HD(l2)), ZIP(t1, TL(l2)))")
-  zip_def_c.set(
+  thm_store.set("ZIP_DEF",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t26),
   )
 }
 
 ///|
-let zip_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZIP_DEF")
-
-///|
 /// `ZIP_DEF`
 pub fn zip_def() -> @kernel.Thm {
-  zip_def_c.get()
+  thm_store.get("ZIP_DEF")
 }
 
 ///|
 /// ZIP
 fn step_26() -> Unit raise {
   let t27 = @simp.rewrite_tac(@list.List([zip_def(), hd(), tl()]))
-  zip_c.set(
+  thm_store.set("ZIP",
     @tactics.prove(
       @term_syntax.parse_term("(ZIP : (List[A], List[B]) -> List[(A, B)])((NIL : List[A]), (NIL : List[B])) == (NIL : List[(A, B)]) && (ZIP : (List[A], List[B]) -> List[(A, B)])((CONS : (A, List[A]) -> List[A])((h1 : A), (t1 : List[A])), (CONS : (B, List[B]) -> List[B])((h2 : B), (t2 : List[B]))) == (CONS : ((A, B), List[(A, B)]) -> List[(A, B)])((h1, h2), (ZIP : (List[A], List[B]) -> List[(A, B)])(t1, t2))"),
       t27,
@@ -484,91 +415,76 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let zip_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZIP")
-
-///|
 /// `ZIP`
 pub fn zip() -> @kernel.Thm {
-  zip_c.get()
+  thm_store.get("ZIP")
 }
 
 ///|
 /// ALLPAIRS
 fn step_27() -> Unit raise {
   let t28 = @term_syntax.parse_term("(ALLPAIRS : ((A, B) -> Bool, List[A], List[B]) -> Bool)((f : (A, B) -> Bool), NIL, (l : List[B])) == true && ALLPAIRS(f, CONS((h : A), (t : List[A])), l) == (ALL(f(h), l) && ALLPAIRS(f, t, l))")
-  allpairs_c.set(
+  thm_store.set("ALLPAIRS",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t28),
   )
 }
 
 ///|
-let allpairs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALLPAIRS")
-
-///|
 /// `ALLPAIRS`
 pub fn allpairs() -> @kernel.Thm {
-  allpairs_c.get()
+  thm_store.get("ALLPAIRS")
 }
 
 ///|
 /// PAIRWISE
 fn step_28() -> Unit raise {
   let t29 = @term_syntax.parse_term("(PAIRWISE : ((A, A) -> Bool, List[A]) -> Bool)((r : (A, A) -> Bool), NIL) == true && PAIRWISE(r, CONS((h : A), (t : List[A]))) == (ALL(r(h), t) && PAIRWISE(r, t))")
-  pairwise_c.set(
+  thm_store.set("PAIRWISE",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t29),
   )
 }
 
 ///|
-let pairwise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PAIRWISE")
-
-///|
 /// `PAIRWISE`
 pub fn pairwise() -> @kernel.Thm {
-  pairwise_c.get()
+  thm_store.get("PAIRWISE")
 }
 
 ///|
 /// list_of_seq
 fn step_29() -> Unit raise {
   let t30 = @term_syntax.parse_term("(list_of_seq : ((Num) -> A, Num) -> List[A])((s : (Num) -> A), 0) == NIL && list_of_seq(s, SUC((n : Num))) == APPEND(list_of_seq(s, n), [s(n)])")
-  list_of_seq_c.set(
+  thm_store.set("list_of_seq",
     @recursion.new_recursive_definition(@nums.num_recursion())(t30),
   )
 }
 
 ///|
-let list_of_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("list_of_seq")
-
-///|
 /// `list_of_seq`
 pub fn list_of_seq() -> @kernel.Thm {
-  list_of_seq_c.get()
+  thm_store.get("list_of_seq")
 }
 
 ///|
 /// NOT_CONS_NIL
 fn step_30() -> Unit raise {
   let t31 = @simp.rewrite_tac(@list.List([@ind_types.distinctness("list")]))
-  not_cons_nil_c.set(
+  thm_store.set("NOT_CONS_NIL",
     @tactics.prove(@term_syntax.parse_term("∀ h : A, ∀ t : List[A], !(CONS(h, t) == NIL)"), t31),
   )
 }
 
 ///|
-let not_cons_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_CONS_NIL")
-
-///|
 /// `NOT_CONS_NIL`
 pub fn not_cons_nil() -> @kernel.Thm {
-  not_cons_nil_c.get()
+  thm_store.get("NOT_CONS_NIL")
 }
 
 ///|
 /// LAST_CLAUSES
 fn step_31() -> Unit raise {
   let t32 = @simp.rewrite_tac(@list.List([last(), not_cons_nil()]))
-  last_clauses_c.set(
+  thm_store.set("LAST_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("LAST([(h : A)]) == h && LAST(CONS(h, CONS((k : A), (t : List[A])))) == LAST(CONS(k, t))"),
       t32,
@@ -577,12 +493,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let last_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAST_CLAUSES")
-
-///|
 /// `LAST_CLAUSES`
 pub fn last_clauses() -> @kernel.Thm {
-  last_clauses_c.get()
+  thm_store.get("LAST_CLAUSES")
 }
 
 ///|
@@ -592,18 +505,15 @@ fn step_32() -> Unit raise {
     list_induct_tac,
     @simp.asm_rewrite_tac(@list.List([append()])),
   )
-  append_nil_c.set(
+  thm_store.set("APPEND_NIL",
     @tactics.prove(@term_syntax.parse_term("∀ l : List[A], APPEND(l, NIL) == l"), t33),
   )
 }
 
 ///|
-let append_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPEND_NIL")
-
-///|
 /// `APPEND_NIL`
 pub fn append_nil() -> @kernel.Thm {
-  append_nil_c.get()
+  thm_store.get("APPEND_NIL")
 }
 
 ///|
@@ -613,7 +523,7 @@ fn step_33() -> Unit raise {
     list_induct_tac,
     @simp.asm_rewrite_tac(@list.List([append()])),
   )
-  append_assoc_c.set(
+  thm_store.set("APPEND_ASSOC",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ m : List[A], ∀ n : List[A], APPEND(l, APPEND(m, n)) == APPEND(APPEND(l, m), n)"),
       t34,
@@ -622,12 +532,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let append_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPEND_ASSOC")
-
-///|
 /// `APPEND_ASSOC`
 pub fn append_assoc() -> @kernel.Thm {
-  append_assoc_c.get()
+  thm_store.get("APPEND_ASSOC")
 }
 
 ///|
@@ -639,7 +546,7 @@ fn step_34() -> Unit raise {
       @list.List([append(), reverse(), append_nil(), append_assoc()]),
     ),
   )
-  reverse_append_c.set(
+  thm_store.set("REVERSE_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ m : List[A], REVERSE(APPEND(l, m)) == APPEND(REVERSE(m), REVERSE(l))"),
       t35,
@@ -648,12 +555,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let reverse_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REVERSE_APPEND")
-
-///|
 /// `REVERSE_APPEND`
 pub fn reverse_append() -> @kernel.Thm {
-  reverse_append_c.get()
+  thm_store.get("REVERSE_APPEND")
 }
 
 ///|
@@ -663,27 +567,22 @@ fn step_35() -> Unit raise {
     list_induct_tac,
     @simp.asm_rewrite_tac(@list.List([reverse(), reverse_append(), append()])),
   )
-  reverse_reverse_c.set(
+  thm_store.set("REVERSE_REVERSE",
     @tactics.prove(@term_syntax.parse_term("∀ l : List[A], REVERSE(REVERSE(l)) == l"), t36),
   )
 }
 
 ///|
-let reverse_reverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REVERSE_REVERSE",
-)
-
-///|
 /// `REVERSE_REVERSE`
 pub fn reverse_reverse() -> @kernel.Thm {
-  reverse_reverse_c.get()
+  thm_store.get("REVERSE_REVERSE")
 }
 
 ///|
 /// REVERSE_EQ_EMPTY
 fn step_36() -> Unit raise {
   let t37 = @meson.meson_tac(@list.List([reverse_reverse(), reverse()]))
-  reverse_eq_empty_c.set(
+  thm_store.set("REVERSE_EQ_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], (REVERSE(l) == NIL) == (l == NIL)"),
       t37,
@@ -692,21 +591,16 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let reverse_eq_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REVERSE_EQ_EMPTY",
-)
-
-///|
 /// `REVERSE_EQ_EMPTY`
 pub fn reverse_eq_empty() -> @kernel.Thm {
-  reverse_eq_empty_c.get()
+  thm_store.get("REVERSE_EQ_EMPTY")
 }
 
 ///|
 /// CONS_11
 fn step_37() -> Unit raise {
   let t38 = @simp.rewrite_tac(@list.List([@ind_types.injectivity("list")]))
-  cons_11_c.set(
+  thm_store.set("CONS_11",
     @tactics.prove(
       @term_syntax.parse_term("∀ h1 : A, ∀ h2 : A, ∀ t1 : List[A], ∀ t2 : List[A], (CONS(h1, t1) == CONS(h2, t2)) == (h1 == h2 && t1 == t2)"),
       t38,
@@ -715,12 +609,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let cons_11_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONS_11")
-
-///|
 /// `CONS_11`
 pub fn cons_11() -> @kernel.Thm {
-  cons_11_c.get()
+  thm_store.get("CONS_11")
 }
 
 ///|
@@ -734,7 +625,7 @@ fn step_38() -> Unit raise {
     ),
     t39,
   )
-  list_cases_c.set(
+  thm_store.set("list_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], l == NIL || (∃ h : A, ∃ t : List[A], l == CONS(h, t))"),
       t40,
@@ -743,12 +634,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let list_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("list_CASES")
-
-///|
 /// `list_CASES`
 pub fn list_cases() -> @kernel.Thm {
-  list_cases_c.get()
+  thm_store.get("list_CASES")
 }
 
 ///|
@@ -809,7 +697,7 @@ fn step_39() -> Unit raise {
     ),
     t51,
   )
-  list_eq_c.set(
+  thm_store.set("LIST_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ l1 : List[A], ∀ l2 : List[A], (l1 == l2) == (LENGTH(l1) == LENGTH(l2) && (∀ n : Num, n < LENGTH(l2) → EL(n, l1) == EL(n, l2)))"),
       t52,
@@ -818,12 +706,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let list_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_EQ")
-
-///|
 /// `LIST_EQ`
 pub fn list_eq() -> @kernel.Thm {
-  list_eq_c.get()
+  thm_store.get("LIST_EQ")
 }
 
 ///|
@@ -835,7 +720,7 @@ fn step_40() -> Unit raise {
       @list.List([append(), length(), @arith.add_clauses()]),
     ),
   )
-  length_append_c.set(
+  thm_store.set("LENGTH_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ m : List[A], LENGTH(APPEND(l, m)) == LENGTH(l) + LENGTH(m)"),
       t53,
@@ -844,12 +729,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let length_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_APPEND")
-
-///|
 /// `LENGTH_APPEND`
 pub fn length_append() -> @kernel.Thm {
-  length_append_c.get()
+  thm_store.get("LENGTH_APPEND")
 }
 
 ///|
@@ -860,7 +742,7 @@ fn step_41() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t54,
   )
-  map_append_c.set(
+  thm_store.set("MAP_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ l1 : List[A], ∀ l2 : List[A], MAP(f, APPEND(l1, l2)) == APPEND(MAP(f, l1), MAP(f, l2))"),
       t55,
@@ -869,12 +751,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let map_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_APPEND")
-
-///|
 /// `MAP_APPEND`
 pub fn map_append() -> @kernel.Thm {
-  map_append_c.get()
+  thm_store.get("MAP_APPEND")
 }
 
 ///|
@@ -884,7 +763,7 @@ fn step_42() -> Unit raise {
     list_induct_tac,
     @simp.asm_rewrite_tac(@list.List([map(), length()])),
   )
-  length_map_c.set(
+  thm_store.set("LENGTH_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ f : (A) -> B, LENGTH(MAP(f, l)) == LENGTH(l)"),
       t56,
@@ -893,12 +772,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let length_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_MAP")
-
-///|
 /// `LENGTH_MAP`
 pub fn length_map() -> @kernel.Thm {
-  length_map_c.get()
+  thm_store.get("LENGTH_MAP")
 }
 
 ///|
@@ -908,7 +784,7 @@ fn step_43() -> Unit raise {
     list_induct_tac,
     @simp.rewrite_tac(@list.List([length(), not_cons_nil(), @nums.not_suc()])),
   )
-  length_eq_nil_c.set(
+  thm_store.set("LENGTH_EQ_NIL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], (LENGTH(l) == 0) == (l == NIL)"),
       t57,
@@ -917,12 +793,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let length_eq_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_EQ_NIL")
-
-///|
 /// `LENGTH_EQ_NIL`
 pub fn length_eq_nil() -> @kernel.Thm {
-  length_eq_nil_c.get()
+  thm_store.get("LENGTH_EQ_NIL")
 }
 
 ///|
@@ -942,7 +815,7 @@ fn step_44() -> Unit raise {
     ),
     t59,
   )
-  length_eq_cons_c.set(
+  thm_store.set("LENGTH_EQ_CONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ n : Num, (LENGTH(l) == SUC(n)) == (∃ h : A, ∃ t : List[A], l == CONS(h, t) && LENGTH(t) == n)"),
       t60,
@@ -951,12 +824,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let length_eq_cons_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_EQ_CONS")
-
-///|
 /// `LENGTH_EQ_CONS`
 pub fn length_eq_cons() -> @kernel.Thm {
-  length_eq_cons_c.get()
+  thm_store.get("LENGTH_EQ_CONS")
 }
 
 ///|
@@ -972,7 +842,7 @@ fn step_45() -> Unit raise {
     ),
     t61,
   )
-  length_reverse_c.set(
+  thm_store.set("LENGTH_REVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], LENGTH(REVERSE(l)) == LENGTH(l)"),
       t62,
@@ -981,12 +851,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let length_reverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_REVERSE")
-
-///|
 /// `LENGTH_REVERSE`
 pub fn length_reverse() -> @kernel.Thm {
-  length_reverse_c.get()
+  thm_store.get("LENGTH_REVERSE")
 }
 
 ///|
@@ -1000,7 +867,7 @@ fn step_46() -> Unit raise {
     ),
     t63,
   )
-  map_o_c.set(
+  thm_store.set("MAP_o",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ l : List[A], MAP(o(g, f), l) == MAP(g, MAP(f, l))"),
       t64,
@@ -1009,12 +876,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let map_o_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_o")
-
-///|
 /// `MAP_o`
 pub fn map_o() -> @kernel.Thm {
-  map_o_c.get()
+  thm_store.get("MAP_o")
 }
 
 ///|
@@ -1032,7 +896,7 @@ fn step_47() -> Unit raise {
     ),
     t66,
   )
-  map_eq_c.set(
+  thm_store.set("MAP_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (A) -> B, ∀ l : List[A], ALL((x : A) => f(x) == g(x), l) → MAP(f, l) == MAP(g, l)"),
       t67,
@@ -1041,12 +905,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let map_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_EQ")
-
-///|
 /// `MAP_EQ`
 pub fn map_eq() -> @kernel.Thm {
-  map_eq_c.get()
+  thm_store.get("MAP_EQ")
 }
 
 ///|
@@ -1064,7 +925,7 @@ fn step_48() -> Unit raise {
     ),
     t69,
   )
-  all_imp_c.set(
+  thm_store.set("ALL_IMP",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, ∀ l : List[A], (∀ x : A, MEM(x, l) && P(x) → Q(x)) && ALL(P, l) → ALL(Q, l)"),
       t70,
@@ -1073,12 +934,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let all_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_IMP")
-
-///|
 /// `ALL_IMP`
 pub fn all_imp() -> @kernel.Thm {
-  all_imp_c.get()
+  thm_store.get("ALL_IMP")
 }
 
 ///|
@@ -1091,7 +949,7 @@ fn step_49() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t71,
   )
-  not_ex_c.set(
+  thm_store.set("NOT_EX",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l : List[A], !EX(P, l) == ALL((x : A) => !P(x), l)"),
       t72,
@@ -1100,12 +958,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let not_ex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_EX")
-
-///|
 /// `NOT_EX`
 pub fn not_ex() -> @kernel.Thm {
-  not_ex_c.get()
+  thm_store.get("NOT_EX")
 }
 
 ///|
@@ -1118,7 +973,7 @@ fn step_50() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t73,
   )
-  not_all_c.set(
+  thm_store.set("NOT_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l : List[A], !ALL(P, l) == EX((x : A) => !P(x), l)"),
       t74,
@@ -1127,12 +982,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let not_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_ALL")
-
-///|
 /// `NOT_ALL`
 pub fn not_all() -> @kernel.Thm {
-  not_all_c.get()
+  thm_store.get("NOT_ALL")
 }
 
 ///|
@@ -1146,7 +998,7 @@ fn step_51() -> Unit raise {
     ),
     t75,
   )
-  all_map_c.set(
+  thm_store.set("ALL_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (B) -> Bool, ∀ f : (A) -> B, ∀ l : List[A], ALL(P, MAP(f, l)) == ALL(o(P, f), l)"),
       t76,
@@ -1155,12 +1007,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let all_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_MAP")
-
-///|
 /// `ALL_MAP`
 pub fn all_map() -> @kernel.Thm {
-  all_map_c.get()
+  thm_store.get("ALL_MAP")
 }
 
 ///|
@@ -1184,7 +1033,7 @@ fn step_52() -> Unit raise {
     ),
     t78,
   )
-  all_eq_c.set(
+  thm_store.set("ALL_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ALL((R : (A) -> Bool), l) && (∀ x : A, R(x) → (P : (A) -> Bool)(x) == (Q : (A) -> Bool)(x)) → ALL(P, l) == ALL(Q, l)"),
       t79,
@@ -1193,12 +1042,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let all_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_EQ")
-
-///|
 /// `ALL_EQ`
 pub fn all_eq() -> @kernel.Thm {
-  all_eq_c.get()
+  thm_store.get("ALL_EQ")
 }
 
 ///|
@@ -1208,18 +1054,15 @@ fn step_53() -> Unit raise {
     list_induct_tac,
     @simp.asm_rewrite_tac(@list.List([all()])),
   )
-  all_t_c.set(
+  thm_store.set("ALL_T",
     @tactics.prove(@term_syntax.parse_term("∀ l : List[A], ALL((x : A) => true, l)"), t80),
   )
 }
 
 ///|
-let all_t_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_T")
-
-///|
 /// `ALL_T`
 pub fn all_t() -> @kernel.Thm {
-  all_t_c.get()
+  thm_store.get("ALL_T")
 }
 
 ///|
@@ -1234,7 +1077,7 @@ fn step_54() -> Unit raise {
     ),
     t82,
   )
-  map_eq_all2_c.set(
+  thm_store.set("MAP_EQ_ALL2",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ l : List[A], ∀ m : List[A], ALL2((x : A) => (y : A) => f(x) == f(y), l, m) → MAP(f, l) == MAP(f, m)"),
       t83,
@@ -1243,12 +1086,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let map_eq_all2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_EQ_ALL2")
-
-///|
 /// `MAP_EQ_ALL2`
 pub fn map_eq_all2() -> @kernel.Thm {
-  map_eq_all2_c.get()
+  thm_store.get("MAP_EQ_ALL2")
 }
 
 ///|
@@ -1262,7 +1102,7 @@ fn step_55() -> Unit raise {
     ),
     t84,
   )
-  all2_map_c.set(
+  thm_store.set("ALL2_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (B, A) -> Bool, ∀ f : (A) -> B, ∀ l : List[A], ALL2(P, MAP(f, l), l) == ALL((a : A) => P(f(a), a), l)"),
       t85,
@@ -1271,12 +1111,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let all2_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL2_MAP")
-
-///|
 /// `ALL2_MAP`
 pub fn all2_map() -> @kernel.Thm {
-  all2_map_c.get()
+  thm_store.get("ALL2_MAP")
 }
 
 ///|
@@ -1302,7 +1139,7 @@ fn step_56() -> Unit raise {
     ),
     t89,
   )
-  map_eq_degen_c.set(
+  thm_store.set("MAP_EQ_DEGEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ f : (A) -> A, ALL((x : A) => f(x) == x, l) → MAP(f, l) == l"),
       t90,
@@ -1311,12 +1148,9 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let map_eq_degen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_EQ_DEGEN")
-
-///|
 /// `MAP_EQ_DEGEN`
 pub fn map_eq_degen() -> @kernel.Thm {
-  map_eq_degen_c.get()
+  thm_store.get("MAP_EQ_DEGEN")
 }
 
 ///|
@@ -1337,7 +1171,7 @@ fn step_57() -> Unit raise {
     ),
     t92,
   )
-  all2_and_right_c.set(
+  thm_store.set("ALL2_AND_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ m : List[B], ∀ P : (A) -> Bool, ∀ Q : (A, B) -> Bool, ALL2((x : A) => (y : B) => P(x) && Q(x, y), l, m) == (ALL(P, l) && ALL2(Q, l, m))"),
       t93,
@@ -1346,12 +1180,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let all2_and_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL2_AND_RIGHT")
-
-///|
 /// `ALL2_AND_RIGHT`
 pub fn all2_and_right() -> @kernel.Thm {
-  all2_and_right_c.get()
+  thm_store.get("ALL2_AND_RIGHT")
 }
 
 ///|
@@ -1365,7 +1196,7 @@ fn step_58() -> Unit raise {
     ),
     t94,
   )
-  itlist_append_c.set(
+  thm_store.set("ITLIST_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A, B) -> B, ∀ a : B, ∀ l1 : List[A], ∀ l2 : List[A], ITLIST(f, APPEND(l1, l2), a) == ITLIST(f, l1, ITLIST(f, l2, a))"),
       t95,
@@ -1374,19 +1205,16 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let itlist_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITLIST_APPEND")
-
-///|
 /// `ITLIST_APPEND`
 pub fn itlist_append() -> @kernel.Thm {
-  itlist_append_c.get()
+  thm_store.get("ITLIST_APPEND")
 }
 
 ///|
 /// ITLIST_EXTRA
 fn step_59() -> Unit raise {
   let t96 = @simp.rewrite_tac(@list.List([itlist_append(), itlist()]))
-  itlist_extra_c.set(
+  thm_store.set("ITLIST_EXTRA",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A, B) -> B, ∀ l : List[A], ITLIST(f, APPEND(l, [(a : A)]), (b : B)) == ITLIST(f, l, f(a, b))"),
       t96,
@@ -1395,12 +1223,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let itlist_extra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITLIST_EXTRA")
-
-///|
 /// `ITLIST_EXTRA`
 pub fn itlist_extra() -> @kernel.Thm {
-  itlist_extra_c.get()
+  thm_store.get("ITLIST_EXTRA")
 }
 
 ///|
@@ -1418,7 +1243,7 @@ fn step_60() -> Unit raise {
     ),
     t98,
   )
-  all_mp_c.set(
+  thm_store.set("ALL_MP",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, ∀ l : List[A], ALL((x : A) => P(x) → Q(x), l) && ALL(P, l) → ALL(Q, l)"),
       t99,
@@ -1427,12 +1252,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let all_mp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_MP")
-
-///|
 /// `ALL_MP`
 pub fn all_mp() -> @kernel.Thm {
-  all_mp_c.get()
+  thm_store.get("ALL_MP")
 }
 
 ///|
@@ -1446,7 +1268,7 @@ fn step_61() -> Unit raise {
     ),
     t100,
   )
-  and_all_c.set(
+  thm_store.set("AND_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], (ALL((P : (A) -> Bool), l) && ALL((Q : (A) -> Bool), l)) == ALL((x : A) => P(x) && Q(x), l)"),
       t101,
@@ -1455,12 +1277,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let and_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AND_ALL")
-
-///|
 /// `AND_ALL`
 pub fn and_all() -> @kernel.Thm {
-  and_all_c.get()
+  thm_store.get("AND_ALL")
 }
 
 ///|
@@ -1478,7 +1297,7 @@ fn step_62() -> Unit raise {
     ),
     t103,
   )
-  ex_imp_c.set(
+  thm_store.set("EX_IMP",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, ∀ l : List[A], (∀ x : A, MEM(x, l) && P(x) → Q(x)) && EX(P, l) → EX(Q, l)"),
       t104,
@@ -1487,12 +1306,9 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let ex_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EX_IMP")
-
-///|
 /// `EX_IMP`
 pub fn ex_imp() -> @kernel.Thm {
-  ex_imp_c.get()
+  thm_store.get("EX_IMP")
 }
 
 ///|
@@ -1507,7 +1323,7 @@ fn step_63() -> Unit raise {
     ),
     t106,
   )
-  all_mem_c.set(
+  thm_store.set("ALL_MEM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l : List[A], (∀ x : A, MEM(x, l) → P(x)) == ALL(P, l)"),
       t107,
@@ -1516,12 +1332,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-let all_mem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_MEM")
-
-///|
 /// `ALL_MEM`
 pub fn all_mem() -> @kernel.Thm {
-  all_mem_c.get()
+  thm_store.get("ALL_MEM")
 }
 
 ///|
@@ -1531,7 +1344,7 @@ fn step_64() -> Unit raise {
     @nums.induct_tac,
     @simp.asm_rewrite_tac(@list.List([length(), replicate()])),
   )
-  length_replicate_c.set(
+  thm_store.set("LENGTH_REPLICATE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ x : A, LENGTH(REPLICATE(n, x)) == n"),
       t108,
@@ -1540,14 +1353,9 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let length_replicate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LENGTH_REPLICATE",
-)
-
-///|
 /// `LENGTH_REPLICATE`
 pub fn length_replicate() -> @kernel.Thm {
-  length_replicate_c.get()
+  thm_store.get("LENGTH_REPLICATE")
 }
 
 ///|
@@ -1561,7 +1369,7 @@ fn step_65() -> Unit raise {
     ),
     t109,
   )
-  mem_replicate_c.set(
+  thm_store.set("MEM_REPLICATE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ x : A, ∀ y : A, MEM(x, REPLICATE(n, y)) == (x == y && !(n == 0))"),
       t110,
@@ -1570,12 +1378,9 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-let mem_replicate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_REPLICATE")
-
-///|
 /// `MEM_REPLICATE`
 pub fn mem_replicate() -> @kernel.Thm {
-  mem_replicate_c.get()
+  thm_store.get("MEM_REPLICATE")
 }
 
 ///|
@@ -1589,7 +1394,7 @@ fn step_66() -> Unit raise {
     ),
     t111,
   )
-  ex_map_c.set(
+  thm_store.set("EX_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (B) -> Bool, ∀ f : (A) -> B, ∀ l : List[A], EX(P, MAP(f, l)) == EX(o(P, f), l)"),
       t112,
@@ -1598,12 +1403,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let ex_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EX_MAP")
-
-///|
 /// `EX_MAP`
 pub fn ex_map() -> @kernel.Thm {
-  ex_map_c.get()
+  thm_store.get("EX_MAP")
 }
 
 ///|
@@ -1618,7 +1420,7 @@ fn step_67() -> Unit raise {
     ),
     t114,
   )
-  exists_ex_c.set(
+  thm_store.set("EXISTS_EX",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A, B) -> Bool, ∀ l : List[B], (∃ x : A, EX(P(x), l)) == EX((s : B) => ∃ x : A, P(x, s), l)"),
       t115,
@@ -1627,12 +1429,9 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let exists_ex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_EX")
-
-///|
 /// `EXISTS_EX`
 pub fn exists_ex() -> @kernel.Thm {
-  exists_ex_c.get()
+  thm_store.get("EXISTS_EX")
 }
 
 ///|
@@ -1647,7 +1446,7 @@ fn step_68() -> Unit raise {
     ),
     t117,
   )
-  forall_all_c.set(
+  thm_store.set("FORALL_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A, B) -> Bool, ∀ l : List[B], (∀ x : A, ALL(P(x), l)) == ALL((s : B) => ∀ x : A, P(x, s), l)"),
       t118,
@@ -1656,12 +1455,9 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-let forall_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_ALL")
-
-///|
 /// `FORALL_ALL`
 pub fn forall_all() -> @kernel.Thm {
-  forall_all_c.get()
+  thm_store.get("FORALL_ALL")
 }
 
 ///|
@@ -1674,7 +1470,7 @@ fn step_69() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t119,
   )
-  mem_append_c.set(
+  thm_store.set("MEM_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : A, ∀ l1 : List[A], ∀ l2 : List[A], MEM(x, APPEND(l1, l2)) == (MEM(x, l1) || MEM(x, l2))"),
       t120,
@@ -1683,12 +1479,9 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-let mem_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_APPEND")
-
-///|
 /// `MEM_APPEND`
 pub fn mem_append() -> @kernel.Thm {
-  mem_append_c.get()
+  thm_store.get("MEM_APPEND")
 }
 
 ///|
@@ -1706,7 +1499,7 @@ fn step_70() -> Unit raise {
     ),
     t122,
   )
-  mem_map_c.set(
+  thm_store.set("MEM_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ y : B, ∀ l : List[A], MEM(y, MAP(f, l)) == (∃ x : A, MEM(x, l) && y == f(x))"),
       t123,
@@ -1715,12 +1508,9 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-let mem_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_MAP")
-
-///|
 /// `MEM_MAP`
 pub fn mem_map() -> @kernel.Thm {
-  mem_map_c.get()
+  thm_store.get("MEM_MAP")
 }
 
 ///|
@@ -1741,7 +1531,7 @@ fn step_71() -> Unit raise {
     ),
     t125,
   )
-  filter_append_c.set(
+  thm_store.set("FILTER_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l1 : List[A], ∀ l2 : List[A], FILTER(P, APPEND(l1, l2)) == APPEND(FILTER(P, l1), FILTER(P, l2))"),
       t126,
@@ -1750,12 +1540,9 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-let filter_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FILTER_APPEND")
-
-///|
 /// `FILTER_APPEND`
 pub fn filter_append() -> @kernel.Thm {
-  filter_append_c.get()
+  thm_store.get("FILTER_APPEND")
 }
 
 ///|
@@ -1778,7 +1565,7 @@ fn step_72() -> Unit raise {
     ),
     t128,
   )
-  filter_map_c.set(
+  thm_store.set("FILTER_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (B) -> Bool, ∀ f : (A) -> B, ∀ l : List[A], FILTER(P, MAP(f, l)) == MAP(f, FILTER(o(P, f), l))"),
       t129,
@@ -1787,12 +1574,9 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-let filter_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FILTER_MAP")
-
-///|
 /// `FILTER_MAP`
 pub fn filter_map() -> @kernel.Thm {
-  filter_map_c.get()
+  thm_store.get("FILTER_MAP")
 }
 
 ///|
@@ -1817,7 +1601,7 @@ fn step_73() -> Unit raise {
     ),
     t132,
   )
-  mem_filter_c.set(
+  thm_store.set("MEM_FILTER",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l : List[A], ∀ x : A, MEM(x, FILTER(P, l)) == (P(x) && MEM(x, l))"),
       t133,
@@ -1826,12 +1610,9 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-let mem_filter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_FILTER")
-
-///|
 /// `MEM_FILTER`
 pub fn mem_filter() -> @kernel.Thm {
-  mem_filter_c.get()
+  thm_store.get("MEM_FILTER")
 }
 
 ///|
@@ -1853,7 +1634,7 @@ fn step_74() -> Unit raise {
     ),
     t136,
   )
-  length_filter_c.set(
+  thm_store.set("LENGTH_FILTER",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l : List[A], LENGTH(FILTER(P, l)) <= LENGTH(l)"),
       t137,
@@ -1862,12 +1643,9 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-let length_filter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_FILTER")
-
-///|
 /// `LENGTH_FILTER`
 pub fn length_filter() -> @kernel.Thm {
-  length_filter_c.get()
+  thm_store.get("LENGTH_FILTER")
 }
 
 ///|
@@ -1882,7 +1660,7 @@ fn step_75() -> Unit raise {
     ),
     t139,
   )
-  ex_mem_c.set(
+  thm_store.set("EX_MEM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l : List[A], (∃ x : A, P(x) && MEM(x, l)) == EX(P, l)"),
       t140,
@@ -1891,12 +1669,9 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-let ex_mem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EX_MEM")
-
-///|
 /// `EX_MEM`
 pub fn ex_mem() -> @kernel.Thm {
-  ex_mem_c.get()
+  thm_store.get("EX_MEM")
 }
 
 ///|
@@ -1916,7 +1691,7 @@ fn step_76() -> Unit raise {
     @tactics.then_tac(list_induct_tac, list_induct_tac),
     t141,
   )
-  map_fst_zip_c.set(
+  thm_store.set("MAP_FST_ZIP",
     @tactics.prove(
       @term_syntax.parse_term("∀ l1 : List[A], ∀ l2 : List[B], LENGTH(l1) == LENGTH(l2) → MAP(FST, ZIP(l1, l2)) == l1"),
       t142,
@@ -1925,12 +1700,9 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let map_fst_zip_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_FST_ZIP")
-
-///|
 /// `MAP_FST_ZIP`
 pub fn map_fst_zip() -> @kernel.Thm {
-  map_fst_zip_c.get()
+  thm_store.get("MAP_FST_ZIP")
 }
 
 ///|
@@ -1950,7 +1722,7 @@ fn step_77() -> Unit raise {
     @tactics.then_tac(list_induct_tac, list_induct_tac),
     t143,
   )
-  map_snd_zip_c.set(
+  thm_store.set("MAP_SND_ZIP",
     @tactics.prove(
       @term_syntax.parse_term("∀ l1 : List[A], ∀ l2 : List[B], LENGTH(l1) == LENGTH(l2) → MAP(SND, ZIP(l1, l2)) == l2"),
       t144,
@@ -1959,12 +1731,9 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-let map_snd_zip_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_SND_ZIP")
-
-///|
 /// `MAP_SND_ZIP`
 pub fn map_snd_zip() -> @kernel.Thm {
-  map_snd_zip_c.get()
+  thm_store.get("MAP_SND_ZIP")
 }
 
 ///|
@@ -1977,7 +1746,7 @@ fn step_78() -> Unit raise {
     @tactics.repeat_tac(@tactics.orelse_tac(list_induct_tac, @tactics.gen_tac)),
     t145,
   )
-  length_zip_c.set(
+  thm_store.set("LENGTH_ZIP",
     @tactics.prove(
       @term_syntax.parse_term("∀ l1 : List[A], ∀ l2 : List[B], LENGTH(l1) == LENGTH(l2) → LENGTH(ZIP(l1, l2)) == LENGTH(l2)"),
       t146,
@@ -1986,12 +1755,9 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-let length_zip_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_ZIP")
-
-///|
 /// `LENGTH_ZIP`
 pub fn length_zip() -> @kernel.Thm {
-  length_zip_c.get()
+  thm_store.get("LENGTH_ZIP")
 }
 
 ///|
@@ -2015,7 +1781,7 @@ fn step_79() -> Unit raise {
     ),
     t148,
   )
-  mem_assoc_c.set(
+  thm_store.set("MEM_ASSOC",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[(A, B)], ∀ x : A, MEM((x, ASSOC(x, l)), l) == MEM(x, MAP(FST, l))"),
       t149,
@@ -2024,12 +1790,9 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-let mem_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_ASSOC")
-
-///|
 /// `MEM_ASSOC`
 pub fn mem_assoc() -> @kernel.Thm {
-  mem_assoc_c.get()
+  thm_store.get("MEM_ASSOC")
 }
 
 ///|
@@ -2042,7 +1805,7 @@ fn step_80() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t150,
   )
-  all_append_c.set(
+  thm_store.set("ALL_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l1 : List[A], ∀ l2 : List[A], ALL(P, APPEND(l1, l2)) == (ALL(P, l1) && ALL(P, l2))"),
       t151,
@@ -2051,12 +1814,9 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-let all_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_APPEND")
-
-///|
 /// `ALL_APPEND`
 pub fn all_append() -> @kernel.Thm {
-  all_append_c.get()
+  thm_store.get("ALL_APPEND")
 }
 
 ///|
@@ -2075,7 +1835,7 @@ fn step_81() -> Unit raise {
     ),
     t152,
   )
-  mem_el_c.set(
+  thm_store.set("MEM_EL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ n : Num, n < LENGTH(l) → MEM(EL(n, l), l)"),
       t153,
@@ -2084,12 +1844,9 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-let mem_el_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_EL")
-
-///|
 /// `MEM_EL`
 pub fn mem_el() -> @kernel.Thm {
-  mem_el_c.get()
+  thm_store.get("MEM_EL")
 }
 
 ///|
@@ -2127,7 +1884,7 @@ fn step_82() -> Unit raise {
     ),
     t158,
   )
-  mem_exists_el_c.set(
+  thm_store.set("MEM_EXISTS_EL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ x : A, MEM(x, l) == (∃ i : Num, i < LENGTH(l) && x == EL(i, l))"),
       t159,
@@ -2136,12 +1893,9 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-let mem_exists_el_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_EXISTS_EL")
-
-///|
 /// `MEM_EXISTS_EL`
 pub fn mem_exists_el() -> @kernel.Thm {
-  mem_exists_el_c.get()
+  thm_store.get("MEM_EXISTS_EL")
 }
 
 ///|
@@ -2152,7 +1906,7 @@ fn step_83() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(all_mem()), mem_exists_el()])),
     t160,
   )
-  all_el_c.set(
+  thm_store.set("ALL_EL",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l : List[A], (∀ i : Num, i < LENGTH(l) → P(EL(i, l))) == ALL(P, l)"),
       t161,
@@ -2161,12 +1915,9 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-let all_el_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_EL")
-
-///|
 /// `ALL_EL`
 pub fn all_el() -> @kernel.Thm {
-  all_el_c.get()
+  thm_store.get("ALL_EL")
 }
 
 ///|
@@ -2183,7 +1934,7 @@ fn step_84() -> Unit raise {
     ),
     t162,
   )
-  all2_map2_c.set(
+  thm_store.set("ALL2_MAP2",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (C) -> D, ∀ l : List[A], ∀ m : List[C], ALL2((P : (B, D) -> Bool), MAP(f, l), MAP(g, m)) == ALL2((x : A) => (y : C) => P(f(x), g(y)), l, m)"),
       t163,
@@ -2192,12 +1943,9 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-let all2_map2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL2_MAP2")
-
-///|
 /// `ALL2_MAP2`
 pub fn all2_map2() -> @kernel.Thm {
-  all2_map2_c.get()
+  thm_store.get("ALL2_MAP2")
 }
 
 ///|
@@ -2222,7 +1970,7 @@ fn step_85() -> Unit raise {
     ),
     t166,
   )
-  and_all2_c.set(
+  thm_store.set("AND_ALL2",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A, B) -> Bool, ∀ Q : (A, B) -> Bool, ∀ l : List[A], ∀ m : List[B], (ALL2(P, l, m) && ALL2(Q, l, m)) == ALL2((x : A) => (y : B) => P(x, y) && Q(x, y), l, m)"),
       t167,
@@ -2231,12 +1979,9 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let and_all2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AND_ALL2")
-
-///|
 /// `AND_ALL2`
 pub fn and_all2() -> @kernel.Thm {
-  and_all2_c.get()
+  thm_store.get("AND_ALL2")
 }
 
 ///|
@@ -2258,7 +2003,7 @@ fn step_86() -> Unit raise {
     ),
     t170,
   )
-  allpairs_sym_c.set(
+  thm_store.set("ALLPAIRS_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A, B) -> Bool, ∀ l : List[A], ∀ m : List[B], ALLPAIRS(P, l, m) == ALLPAIRS((x : B) => (y : A) => P(y, x), m, l)"),
       t171,
@@ -2267,12 +2012,9 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-let allpairs_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALLPAIRS_SYM")
-
-///|
 /// `ALLPAIRS_SYM`
 pub fn allpairs_sym() -> @kernel.Thm {
-  allpairs_sym_c.get()
+  thm_store.get("ALLPAIRS_SYM")
 }
 
 ///|
@@ -2289,7 +2031,7 @@ fn step_87() -> Unit raise {
     ),
     t173,
   )
-  allpairs_mem_c.set(
+  thm_store.set("ALLPAIRS_MEM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A, B) -> Bool, ∀ l : List[A], ∀ m : List[B], (∀ x : A, ∀ y : B, MEM(x, l) && MEM(y, m) → P(x, y)) == ALLPAIRS(P, l, m)"),
       t174,
@@ -2298,12 +2040,9 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-let allpairs_mem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALLPAIRS_MEM")
-
-///|
 /// `ALLPAIRS_MEM`
 pub fn allpairs_mem() -> @kernel.Thm {
-  allpairs_mem_c.get()
+  thm_store.get("ALLPAIRS_MEM")
 }
 
 ///|
@@ -2314,7 +2053,7 @@ fn step_88() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(allpairs_mem()), mem_map()])),
     t175,
   )
-  allpairs_map_c.set(
+  thm_store.set("ALLPAIRS_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (B, D) -> Bool, ∀ f : (A) -> B, ∀ g : (C) -> D, ∀ l : List[A], ∀ m : List[C], ALLPAIRS(P, MAP(f, l), MAP(g, m)) == ALLPAIRS((x : A) => (y : C) => P(f(x), g(y)), l, m)"),
       t176,
@@ -2323,12 +2062,9 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-let allpairs_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALLPAIRS_MAP")
-
-///|
 /// `ALLPAIRS_MAP`
 pub fn allpairs_map() -> @kernel.Thm {
-  allpairs_map_c.get()
+  thm_store.get("ALLPAIRS_MAP")
 }
 
 ///|
@@ -2340,7 +2076,7 @@ fn step_89() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(allpairs_mem()), t177])),
     t178,
   )
-  allpairs_eq_c.set(
+  thm_store.set("ALLPAIRS_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ m : List[B], ∀ P : (A) -> Bool, ∀ Q : (B) -> Bool, ALL(P, l) && ALL(Q, m) && (∀ p : A, ∀ q : B, P(p) && Q(q) → (R : (A, B) -> Bool)(p, q) == (R' : (A, B) -> Bool)(p, q)) → ALLPAIRS(R, l, m) == ALLPAIRS(R', l, m)"),
       t179,
@@ -2349,12 +2085,9 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let allpairs_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALLPAIRS_EQ")
-
-///|
 /// `ALLPAIRS_EQ`
 pub fn allpairs_eq() -> @kernel.Thm {
-  allpairs_eq_c.get()
+  thm_store.get("ALLPAIRS_EQ")
 }
 
 ///|
@@ -2365,7 +2098,7 @@ fn step_90() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t180,
   )
-  all2_all_c.set(
+  thm_store.set("ALL2_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A, A) -> Bool, ∀ l : List[A], ALL2(P, l, l) == ALL((x : A) => P(x, x), l)"),
       t181,
@@ -2374,12 +2107,9 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-let all2_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL2_ALL")
-
-///|
 /// `ALL2_ALL`
 pub fn all2_all() -> @kernel.Thm {
-  all2_all_c.get()
+  thm_store.get("ALL2_ALL")
 }
 
 ///|
@@ -2392,7 +2122,7 @@ fn step_91() -> Unit raise {
       @arith.add_eq_0(),
     ]),
   )
-  append_eq_nil_c.set(
+  thm_store.set("APPEND_EQ_NIL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ m : List[A], (APPEND(l, m) == NIL) == (l == NIL && m == NIL)"),
       t182,
@@ -2401,12 +2131,9 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-let append_eq_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPEND_EQ_NIL")
-
-///|
 /// `APPEND_EQ_NIL`
 pub fn append_eq_nil() -> @kernel.Thm {
-  append_eq_nil_c.get()
+  thm_store.get("APPEND_EQ_NIL")
 }
 
 ///|
@@ -2416,7 +2143,7 @@ fn step_92() -> Unit raise {
     list_induct_tac,
     @simp.asm_rewrite_tac(@list.List([append(), cons_11()])),
   )
-  append_lcancel_c.set(
+  thm_store.set("APPEND_LCANCEL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l1 : List[A], ∀ l2 : List[A], ∀ l3 : List[A], (APPEND(l1, l2) == APPEND(l1, l3)) == (l2 == l3)"),
       t183,
@@ -2425,12 +2152,9 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-let append_lcancel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPEND_LCANCEL")
-
-///|
 /// `APPEND_LCANCEL`
 pub fn append_lcancel() -> @kernel.Thm {
-  append_lcancel_c.get()
+  thm_store.get("APPEND_LCANCEL")
 }
 
 ///|
@@ -2448,7 +2172,7 @@ fn step_93() -> Unit raise {
     ),
     t184,
   )
-  append_rcancel_c.set(
+  thm_store.set("APPEND_RCANCEL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l1 : List[A], ∀ l2 : List[A], ∀ l3 : List[A], (APPEND(l1, l3) == APPEND(l2, l3)) == (l1 == l2)"),
       t185,
@@ -2457,12 +2181,9 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let append_rcancel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPEND_RCANCEL")
-
-///|
 /// `APPEND_RCANCEL`
 pub fn append_rcancel() -> @kernel.Thm {
-  append_rcancel_c.get()
+  thm_store.get("APPEND_RCANCEL")
 }
 
 ///|
@@ -2484,7 +2205,7 @@ fn step_94() -> Unit raise {
     ),
     t186,
   )
-  length_map2_c.set(
+  thm_store.set("LENGTH_MAP2",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A, B) -> C, ∀ l : List[A], ∀ m : List[B], LENGTH(l) == LENGTH(m) → LENGTH(MAP2(f, l, m)) == LENGTH(m)"),
       t187,
@@ -2493,12 +2214,9 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-let length_map2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_MAP2")
-
-///|
 /// `LENGTH_MAP2`
 pub fn length_map2() -> @kernel.Thm {
-  length_map2_c.get()
+  thm_store.get("LENGTH_MAP2")
 }
 
 ///|
@@ -2523,7 +2241,7 @@ fn step_95() -> Unit raise {
     ),
     t189,
   )
-  el_map2_c.set(
+  thm_store.set("EL_MAP2",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A, B) -> C, ∀ l : List[A], ∀ m : List[B], ∀ k : Num, k < LENGTH(l) && k < LENGTH(m) → EL(k, MAP2(f, l, m)) == f(EL(k, l), EL(k, m))"),
       t190,
@@ -2532,12 +2250,9 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-let el_map2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EL_MAP2")
-
-///|
 /// `EL_MAP2`
 pub fn el_map2() -> @kernel.Thm {
-  el_map2_c.get()
+  thm_store.get("EL_MAP2")
 }
 
 ///|
@@ -2548,7 +2263,7 @@ fn step_96() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t191,
   )
-  map_eq_nil_c.set(
+  thm_store.set("MAP_EQ_NIL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ l : List[A], (MAP(f, l) == NIL) == (l == NIL)"),
       t192,
@@ -2557,12 +2272,9 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-let map_eq_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_EQ_NIL")
-
-///|
 /// `MAP_EQ_NIL`
 pub fn map_eq_nil() -> @kernel.Thm {
-  map_eq_nil_c.get()
+  thm_store.get("MAP_EQ_NIL")
 }
 
 ///|
@@ -2669,7 +2381,7 @@ fn step_97() -> Unit raise {
     ),
     t206,
   )
-  injective_map_c.set(
+  thm_store.set("INJECTIVE_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, (∀ l : List[A], ∀ m : List[A], MAP(f, l) == MAP(f, m) → l == m) == (∀ x : A, ∀ y : A, f(x) == f(y) → x == y)"),
       t207,
@@ -2678,12 +2390,9 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-let injective_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INJECTIVE_MAP")
-
-///|
 /// `INJECTIVE_MAP`
 pub fn injective_map() -> @kernel.Thm {
-  injective_map_c.get()
+  thm_store.get("INJECTIVE_MAP")
 }
 
 ///|
@@ -2787,7 +2496,7 @@ fn step_98() -> Unit raise {
     ),
     t219,
   )
-  surjective_map_c.set(
+  thm_store.set("SURJECTIVE_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, (∀ m : List[B], ∃ l : List[A], MAP(f, l) == m) == (∀ y : B, ∃ x : A, f(x) == y)"),
       t220,
@@ -2796,12 +2505,9 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-let surjective_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SURJECTIVE_MAP")
-
-///|
 /// `SURJECTIVE_MAP`
 pub fn surjective_map() -> @kernel.Thm {
-  surjective_map_c.get()
+  thm_store.get("SURJECTIVE_MAP")
 }
 
 ///|
@@ -2811,18 +2517,15 @@ fn step_99() -> Unit raise {
     list_induct_tac,
     @simp.asm_rewrite_tac(@list.List([map()])),
   )
-  map_id_c.set(
+  thm_store.set("MAP_ID",
     @tactics.prove(@term_syntax.parse_term("∀ l : List[A], MAP((x : A) => x, l) == l"), t221),
   )
 }
 
 ///|
-let map_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_ID")
-
-///|
 /// `MAP_ID`
 pub fn map_id() -> @kernel.Thm {
-  map_id_c.get()
+  thm_store.get("MAP_ID")
 }
 
 ///|
@@ -2831,23 +2534,20 @@ fn step_100() -> Unit raise {
   let t222 = @simp.rewrite_tac(
     @list.List([@class.fun_eq_thm(), @trivia.i_def(), map_id()]),
   )
-  map_i_c.set(@tactics.prove(@term_syntax.parse_term("(MAP : ((A) -> A, List[A]) -> List[A])((I : (A) -> A)) == (I : (List[A]) -> List[A])"), t222))
+  thm_store.set("MAP_I", @tactics.prove(@term_syntax.parse_term("(MAP : ((A) -> A, List[A]) -> List[A])((I : (A) -> A)) == (I : (List[A]) -> List[A])"), t222))
 }
-
-///|
-let map_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_I")
 
 ///|
 /// `MAP_I`
 pub fn map_i() -> @kernel.Thm {
-  map_i_c.get()
+  thm_store.get("MAP_I")
 }
 
 ///|
 /// BUTLAST_CLAUSES
 fn step_101() -> Unit raise {
   let t223 = @simp.rewrite_tac(@list.List([butlast(), not_cons_nil()]))
-  butlast_clauses_c.set(
+  thm_store.set("BUTLAST_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(BUTLAST : (List[A]) -> List[A])((NIL : List[A])) == (NIL : List[A]) && (∀ a : A, (BUTLAST : (List[A]) -> List[A])([a]) == (NIL : List[A])) && (∀ a : A, ∀ h : A, ∀ t : List[A], (BUTLAST : (List[A]) -> List[A])((CONS : (A, List[A]) -> List[A])(a, (CONS : (A, List[A]) -> List[A])(h, t))) == (CONS : (A, List[A]) -> List[A])(a, (BUTLAST : (List[A]) -> List[A])((CONS : (A, List[A]) -> List[A])(h, t))))"),
       t223,
@@ -2856,14 +2556,9 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-let butlast_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BUTLAST_CLAUSES",
-)
-
-///|
 /// `BUTLAST_CLAUSES`
 pub fn butlast_clauses() -> @kernel.Thm {
-  butlast_clauses_c.get()
+  thm_store.get("BUTLAST_CLAUSES")
 }
 
 ///|
@@ -2888,7 +2583,7 @@ fn step_102() -> Unit raise {
     ),
     t224,
   )
-  butlast_append_c.set(
+  thm_store.set("BUTLAST_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ m : List[A], BUTLAST(APPEND(l, m)) == (if m == NIL { BUTLAST(l) } else { APPEND(l, BUTLAST(m)) })"),
       t225,
@@ -2897,12 +2592,9 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-let butlast_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BUTLAST_APPEND")
-
-///|
 /// `BUTLAST_APPEND`
 pub fn butlast_append() -> @kernel.Thm {
-  butlast_append_c.get()
+  thm_store.get("BUTLAST_APPEND")
 }
 
 ///|
@@ -2919,7 +2611,7 @@ fn step_103() -> Unit raise {
     ),
     t226,
   )
-  append_butlast_last_c.set(
+  thm_store.set("APPEND_BUTLAST_LAST",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], !(l == NIL) → APPEND(BUTLAST(l), [LAST(l)]) == l"),
       t227,
@@ -2928,14 +2620,9 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-let append_butlast_last_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "APPEND_BUTLAST_LAST",
-)
-
-///|
 /// `APPEND_BUTLAST_LAST`
 pub fn append_butlast_last() -> @kernel.Thm {
-  append_butlast_last_c.get()
+  thm_store.get("APPEND_BUTLAST_LAST")
 }
 
 ///|
@@ -2949,7 +2636,7 @@ fn step_104() -> Unit raise {
     ),
     t228,
   )
-  last_append_c.set(
+  thm_store.set("LAST_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[A], ∀ q : List[A], LAST(APPEND(p, q)) == (if q == NIL { LAST(p) } else { LAST(q) })"),
       t229,
@@ -2958,12 +2645,9 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-let last_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAST_APPEND")
-
-///|
 /// `LAST_APPEND`
 pub fn last_append() -> @kernel.Thm {
-  last_append_c.get()
+  thm_store.get("LAST_APPEND")
 }
 
 ///|
@@ -2975,7 +2659,7 @@ fn step_105() -> Unit raise {
       @list.List([length(), tl(), @calc_num.arith(), @arith.suc_sub1()]),
     ),
   )
-  length_tl_c.set(
+  thm_store.set("LENGTH_TL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], !(l == NIL) → LENGTH(TL(l)) == LENGTH(l) - 1"),
       t230,
@@ -2984,12 +2668,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-let length_tl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_TL")
-
-///|
 /// `LENGTH_TL`
 pub fn length_tl() -> @kernel.Thm {
-  length_tl_c.get()
+  thm_store.get("LENGTH_TL")
 }
 
 ///|
@@ -3001,7 +2682,7 @@ fn step_106() -> Unit raise {
       @list.List([hd(), reverse(), last(), last_append(), not_cons_nil()]),
     ),
   )
-  last_reverse_c.set(
+  thm_store.set("LAST_REVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], !(l == NIL) → LAST(REVERSE(l)) == HD(l)"),
       t231,
@@ -3010,12 +2691,9 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-let last_reverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAST_REVERSE")
-
-///|
 /// `LAST_REVERSE`
 pub fn last_reverse() -> @kernel.Thm {
-  last_reverse_c.get()
+  thm_store.get("LAST_REVERSE")
 }
 
 ///|
@@ -3024,7 +2702,7 @@ fn step_107() -> Unit raise {
   let t232 = @meson.meson_tac(
     @list.List([last_reverse(), reverse_reverse(), reverse_eq_empty()]),
   )
-  hd_reverse_c.set(
+  thm_store.set("HD_REVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], !(l == NIL) → HD(REVERSE(l)) == LAST(l)"),
       t232,
@@ -3033,12 +2711,9 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-let hd_reverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HD_REVERSE")
-
-///|
 /// `HD_REVERSE`
 pub fn hd_reverse() -> @kernel.Thm {
-  hd_reverse_c.get()
+  thm_store.get("HD_REVERSE")
 }
 
 ///|
@@ -3071,7 +2746,7 @@ fn step_108() -> Unit raise {
     ),
     t234,
   )
-  el_append_c.set(
+  thm_store.set("EL_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Num, ∀ l : List[A], ∀ m : List[A], EL(k, APPEND(l, m)) == (if k < LENGTH(l) { EL(k, l) } else { EL(k - LENGTH(l), m) })"),
       t235,
@@ -3080,30 +2755,24 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-let el_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EL_APPEND")
-
-///|
 /// `EL_APPEND`
 pub fn el_append() -> @kernel.Thm {
-  el_append_c.get()
+  thm_store.get("EL_APPEND")
 }
 
 ///|
 /// EL_TL
 fn step_109() -> Unit raise {
   let t236 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.add1()), el()]))
-  el_tl_c.set(
+  thm_store.set("EL_TL",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, EL(n, TL((l : List[A]))) == EL(n + 1, l)"), t236),
   )
 }
 
 ///|
-let el_tl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EL_TL")
-
-///|
 /// `EL_TL`
 pub fn el_tl() -> @kernel.Thm {
-  el_tl_c.get()
+  thm_store.get("EL_TL")
 }
 
 ///|
@@ -3115,7 +2784,7 @@ fn step_110() -> Unit raise {
       @list.List([el(), hd(), tl(), @nums.not_suc(), @arith.suc_sub1()]),
     ),
   )
-  el_cons_c.set(
+  thm_store.set("EL_CONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ h : A, ∀ t : List[A], EL(n, CONS(h, t)) == (if n == 0 { h } else { EL(n - 1, t) })"),
       t237,
@@ -3124,12 +2793,9 @@ fn step_110() -> Unit raise {
 }
 
 ///|
-let el_cons_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EL_CONS")
-
-///|
 /// `EL_CONS`
 pub fn el_cons() -> @kernel.Thm {
-  el_cons_c.get()
+  thm_store.get("EL_CONS")
 }
 
 ///|
@@ -3151,7 +2817,7 @@ fn step_111() -> Unit raise {
     ),
     t238,
   )
-  last_el_c.set(
+  thm_store.set("LAST_EL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], !(l == NIL) → LAST(l) == EL(LENGTH(l) - 1, l)"),
       t239,
@@ -3160,12 +2826,9 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-let last_el_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAST_EL")
-
-///|
 /// `LAST_EL`
 pub fn last_el() -> @kernel.Thm {
-  last_el_c.get()
+  thm_store.get("LAST_EL")
 }
 
 ///|
@@ -3175,7 +2838,7 @@ fn step_112() -> Unit raise {
     list_induct_tac,
     @simp.rewrite_tac(@list.List([hd(), append(), not_cons_nil()])),
   )
-  hd_append_c.set(
+  thm_store.set("HD_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ m : List[A], HD(APPEND(l, m)) == (if l == NIL { HD(m) } else { HD(l) })"),
       t240,
@@ -3184,12 +2847,9 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-let hd_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HD_APPEND")
-
-///|
 /// `HD_APPEND`
 pub fn hd_append() -> @kernel.Thm {
-  hd_append_c.get()
+  thm_store.get("HD_APPEND")
 }
 
 ///|
@@ -3199,7 +2859,7 @@ fn step_113() -> Unit raise {
     list_induct_tac,
     @simp.rewrite_tac(@list.List([not_cons_nil(), hd(), tl()])),
   )
-  cons_hd_tl_c.set(
+  thm_store.set("CONS_HD_TL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], !(l == NIL) → l == CONS(HD(l), TL(l))"),
       t241,
@@ -3208,12 +2868,9 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-let cons_hd_tl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONS_HD_TL")
-
-///|
 /// `CONS_HD_TL`
 pub fn cons_hd_tl() -> @kernel.Thm {
-  cons_hd_tl_c.get()
+  thm_store.get("CONS_HD_TL")
 }
 
 ///|
@@ -3238,7 +2895,7 @@ fn step_114() -> Unit raise {
     ),
     t242,
   )
-  el_map_c.set(
+  thm_store.set("EL_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ n : Num, ∀ l : List[A], n < LENGTH(l) → EL(n, MAP(f, l)) == f(EL(n, l))"),
       t243,
@@ -3247,12 +2904,9 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-let el_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EL_MAP")
-
-///|
 /// `EL_MAP`
 pub fn el_map() -> @kernel.Thm {
-  el_map_c.get()
+  thm_store.get("EL_MAP")
 }
 
 ///|
@@ -3263,7 +2917,7 @@ fn step_115() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t244,
   )
-  map_reverse_c.set(
+  thm_store.set("MAP_REVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ l : List[A], REVERSE(MAP(f, l)) == MAP(f, REVERSE(l))"),
       t245,
@@ -3272,12 +2926,9 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-let map_reverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAP_REVERSE")
-
-///|
 /// `MAP_REVERSE`
 pub fn map_reverse() -> @kernel.Thm {
-  map_reverse_c.get()
+  thm_store.get("MAP_REVERSE")
 }
 
 ///|
@@ -3298,7 +2949,7 @@ fn step_116() -> Unit raise {
     ),
     t247,
   )
-  all_filter_c.set(
+  thm_store.set("ALL_FILTER",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, ∀ l : List[A], ALL(P, FILTER(Q, l)) == ALL((x : A) => Q(x) → P(x), l)"),
       t248,
@@ -3307,19 +2958,16 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-let all_filter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_FILTER")
-
-///|
 /// `ALL_FILTER`
 pub fn all_filter() -> @kernel.Thm {
-  all_filter_c.get()
+  thm_store.get("ALL_FILTER")
 }
 
 ///|
 /// APPEND_SING
 fn step_117() -> Unit raise {
   let t249 = @simp.rewrite_tac(@list.List([append()]))
-  append_sing_c.set(
+  thm_store.set("APPEND_SING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : A, ∀ t : List[A], APPEND([h], t) == CONS(h, t)"),
       t249,
@@ -3328,12 +2976,9 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-let append_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPEND_SING")
-
-///|
 /// `APPEND_SING`
 pub fn append_sing() -> @kernel.Thm {
-  append_sing_c.get()
+  thm_store.get("APPEND_SING")
 }
 
 ///|
@@ -3380,7 +3025,7 @@ fn step_118() -> Unit raise {
     ),
     t257,
   )
-  mem_append_decompose_left_c.set(
+  thm_store.set("MEM_APPEND_DECOMPOSE_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : A, ∀ l : List[A], MEM(x, l) == (∃ l1 : List[A], ∃ l2 : List[A], !MEM(x, l1) && l == APPEND(l1, CONS(x, l2)))"),
       t258,
@@ -3389,14 +3034,9 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-let mem_append_decompose_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MEM_APPEND_DECOMPOSE_LEFT",
-)
-
-///|
 /// `MEM_APPEND_DECOMPOSE_LEFT`
 pub fn mem_append_decompose_left() -> @kernel.Thm {
-  mem_append_decompose_left_c.get()
+  thm_store.get("MEM_APPEND_DECOMPOSE_LEFT")
 }
 
 ///|
@@ -3423,7 +3063,7 @@ fn step_119() -> Unit raise {
     ),
     t261,
   )
-  mem_append_decompose_c.set(
+  thm_store.set("MEM_APPEND_DECOMPOSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : A, ∀ l : List[A], MEM(x, l) == (∃ l1 : List[A], ∃ l2 : List[A], l == APPEND(l1, CONS(x, l2)))"),
       t262,
@@ -3432,14 +3072,9 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-let mem_append_decompose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MEM_APPEND_DECOMPOSE",
-)
-
-///|
 /// `MEM_APPEND_DECOMPOSE`
 pub fn mem_append_decompose() -> @kernel.Thm {
-  mem_append_decompose_c.get()
+  thm_store.get("MEM_APPEND_DECOMPOSE")
 }
 
 ///|
@@ -3465,7 +3100,7 @@ fn step_120() -> Unit raise {
     ),
     t264,
   )
-  pairwise_append_c.set(
+  thm_store.set("PAIRWISE_APPEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ l : List[A], ∀ m : List[A], PAIRWISE(R, APPEND(l, m)) == (PAIRWISE(R, l) && PAIRWISE(R, m) && (∀ x : A, ∀ y : A, MEM(x, l) && MEM(y, m) → R(x, y)))"),
       t265,
@@ -3474,14 +3109,9 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-let pairwise_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PAIRWISE_APPEND",
-)
-
-///|
 /// `PAIRWISE_APPEND`
 pub fn pairwise_append() -> @kernel.Thm {
-  pairwise_append_c.get()
+  thm_store.get("PAIRWISE_APPEND")
 }
 
 ///|
@@ -3497,7 +3127,7 @@ fn step_121() -> Unit raise {
     ),
     t266,
   )
-  pairwise_map_c.set(
+  thm_store.set("PAIRWISE_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (B, B) -> Bool, ∀ f : (A) -> B, ∀ l : List[A], PAIRWISE(R, MAP(f, l)) == PAIRWISE((x : A) => (y : A) => R(f(x), f(y)), l)"),
       t267,
@@ -3506,12 +3136,9 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-let pairwise_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PAIRWISE_MAP")
-
-///|
 /// `PAIRWISE_MAP`
 pub fn pairwise_map() -> @kernel.Thm {
-  pairwise_map_c.get()
+  thm_store.get("PAIRWISE_MAP")
 }
 
 ///|
@@ -3532,7 +3159,7 @@ fn step_122() -> Unit raise {
     ),
     t270,
   )
-  pairwise_implies_c.set(
+  thm_store.set("PAIRWISE_IMPLIES",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ R' : (A, A) -> Bool, ∀ l : List[A], PAIRWISE(R, l) && (∀ x : A, ∀ y : A, MEM(x, l) && MEM(y, l) && R(x, y) → R'(x, y)) → PAIRWISE(R', l)"),
       t271,
@@ -3541,14 +3168,9 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-let pairwise_implies_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PAIRWISE_IMPLIES",
-)
-
-///|
 /// `PAIRWISE_IMPLIES`
 pub fn pairwise_implies() -> @kernel.Thm {
-  pairwise_implies_c.get()
+  thm_store.get("PAIRWISE_IMPLIES")
 }
 
 ///|
@@ -3574,7 +3196,7 @@ fn step_123() -> Unit raise {
     ),
     t275,
   )
-  pairwise_transitive_c.set(
+  thm_store.set("PAIRWISE_TRANSITIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, ∀ l : List[A], (∀ x : A, ∀ y : A, ∀ z : A, R(x, y) && R(y, z) → R(x, z)) → PAIRWISE(R, CONS(x, CONS(y, l))) == (R(x, y) && PAIRWISE(R, CONS(y, l)))"),
       t276,
@@ -3583,14 +3205,9 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-let pairwise_transitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PAIRWISE_TRANSITIVE",
-)
-
-///|
 /// `PAIRWISE_TRANSITIVE`
 pub fn pairwise_transitive() -> @kernel.Thm {
-  pairwise_transitive_c.get()
+  thm_store.get("PAIRWISE_TRANSITIVE")
 }
 
 ///|
@@ -3603,7 +3220,7 @@ fn step_124() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
     t277,
   )
-  length_list_of_seq_c.set(
+  thm_store.set("LENGTH_LIST_OF_SEQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Num) -> A, ∀ n : Num, LENGTH(list_of_seq(s, n)) == n"),
       t278,
@@ -3612,14 +3229,9 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-let length_list_of_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LENGTH_LIST_OF_SEQ",
-)
-
-///|
 /// `LENGTH_LIST_OF_SEQ`
 pub fn length_list_of_seq() -> @kernel.Thm {
-  length_list_of_seq_c.get()
+  thm_store.get("LENGTH_LIST_OF_SEQ")
 }
 
 ///|
@@ -3648,7 +3260,7 @@ fn step_125() -> Unit raise {
     ),
     t281,
   )
-  el_list_of_seq_c.set(
+  thm_store.set("EL_LIST_OF_SEQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Num) -> A, ∀ m : Num, ∀ n : Num, m < n → EL(m, list_of_seq(s, n)) == s(m)"),
       t282,
@@ -3657,12 +3269,9 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-let el_list_of_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EL_LIST_OF_SEQ")
-
-///|
 /// `EL_LIST_OF_SEQ`
 pub fn el_list_of_seq() -> @kernel.Thm {
-  el_list_of_seq_c.get()
+  thm_store.get("EL_LIST_OF_SEQ")
 }
 
 ///|
@@ -3671,7 +3280,7 @@ fn step_126() -> Unit raise {
   let t283 = @simp.rewrite_tac(
     @list.List([@equal.gsym(length_eq_nil()), length_list_of_seq(), length()]),
   )
-  list_of_seq_eq_nil_c.set(
+  thm_store.set("LIST_OF_SEQ_EQ_NIL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Num) -> A, ∀ n : Num, (list_of_seq(s, n) == NIL) == (n == 0)"),
       t283,
@@ -3680,14 +3289,9 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-let list_of_seq_eq_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LIST_OF_SEQ_EQ_NIL",
-)
-
-///|
 /// `LIST_OF_SEQ_EQ_NIL`
 pub fn list_of_seq_eq_nil() -> @kernel.Thm {
-  list_of_seq_eq_nil_c.get()
+  thm_store.get("LIST_OF_SEQ_EQ_NIL")
 }
 
 ///|
@@ -3696,7 +3300,7 @@ fn step_127() -> Unit raise {
   let t284 = @simp.simp_tac(
     @list.List([list_eq(), length_list_of_seq(), el_list_of_seq()]),
   )
-  list_of_seq_eq_self_c.set(
+  thm_store.set("LIST_OF_SEQ_EQ_SELF",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], list_of_seq((i : Num) => EL(i, l), LENGTH(l)) == l"),
       t284,
@@ -3705,14 +3309,9 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-let list_of_seq_eq_self_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LIST_OF_SEQ_EQ_SELF",
-)
-
-///|
 /// `LIST_OF_SEQ_EQ_SELF`
 pub fn list_of_seq_eq_self() -> @kernel.Thm {
-  list_of_seq_eq_self_c.get()
+  thm_store.get("LIST_OF_SEQ_EQ_SELF")
 }
 
 ///|
@@ -3721,7 +3320,7 @@ fn step_128() -> Unit raise {
   let t285 = @meson.meson_tac(
     @list.List([list_of_seq_eq_self(), length_list_of_seq()]),
   )
-  length_eq_list_of_seq_c.set(
+  thm_store.set("LENGTH_EQ_LIST_OF_SEQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], ∀ n : Num, (LENGTH(l) == n) == (l == list_of_seq((i : Num) => EL(i, l), n))"),
       t285,
@@ -3730,14 +3329,9 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-let length_eq_list_of_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LENGTH_EQ_LIST_OF_SEQ",
-)
-
-///|
 /// `LENGTH_EQ_LIST_OF_SEQ`
 pub fn length_eq_list_of_seq() -> @kernel.Thm {
-  length_eq_list_of_seq_c.get()
+  thm_store.get("LENGTH_EQ_LIST_OF_SEQ")
 }
 
 ///|
@@ -3753,7 +3347,7 @@ fn step_129() -> Unit raise {
     ),
     t286,
   )
-  map_list_of_seq_c.set(
+  thm_store.set("MAP_LIST_OF_SEQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> A, ∀ g : (A) -> B, ∀ n : Num, MAP(g, list_of_seq(f, n)) == list_of_seq(o(g, f), n)"),
       t287,
@@ -3762,14 +3356,9 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-let map_list_of_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MAP_LIST_OF_SEQ",
-)
-
-///|
 /// `MAP_LIST_OF_SEQ`
 pub fn map_list_of_seq() -> @kernel.Thm {
-  map_list_of_seq_c.get()
+  thm_store.get("MAP_LIST_OF_SEQ")
 }
 
 ///|
@@ -3804,7 +3393,7 @@ fn step_130() -> Unit raise {
     ),
     t291,
   )
-  list_of_seq_v1_c.set(
+  thm_store.set("LIST_OF_SEQ",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (Num) -> A, list_of_seq(f, 0) == NIL) && (∀ f : (Num) -> A, ∀ n : Num, list_of_seq(f, SUC(n)) == CONS(f(0), list_of_seq(o(f, SUC), n)))"),
       t292,
@@ -3813,12 +3402,9 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-let list_of_seq_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_OF_SEQ")
-
-///|
 /// `LIST_OF_SEQ`
 pub fn list_of_seq_v1() -> @kernel.Thm {
-  list_of_seq_v1_c.get()
+  thm_store.get("LIST_OF_SEQ")
 }
 
 ///|
@@ -3894,7 +3480,7 @@ fn step_131() -> Unit raise {
     ),
     t302,
   )
-  mono_all_c.set(
+  thm_store.set("MONO_ALL",
     @tactics.prove(
       @term_syntax.parse_term("(∀ x : A, (P : (A) -> Bool)(x) → (Q : (A) -> Bool)(x)) → ALL(P, (l : List[A])) → ALL(Q, l)"),
       t303,
@@ -3903,12 +3489,9 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-let mono_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONO_ALL")
-
-///|
 /// `MONO_ALL`
 pub fn mono_all() -> @kernel.Thm {
-  mono_all_c.get()
+  thm_store.get("MONO_ALL")
 }
 
 ///|
@@ -3945,7 +3528,7 @@ fn step_132() -> Unit raise {
     ),
     t309,
   )
-  mono_all2_c.set(
+  thm_store.set("MONO_ALL2",
     @tactics.prove(
       @term_syntax.parse_term("(∀ x : A, ∀ y : B, (P : (A, B) -> Bool)(x, y) → (Q : (A, B) -> Bool)(x, y)) → ALL2(P, (l : List[A]), (l' : List[B])) → ALL2(Q, l, l')"),
       t310,
@@ -3954,12 +3537,9 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-let mono_all2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONO_ALL2")
-
-///|
 /// `MONO_ALL2`
 pub fn mono_all2() -> @kernel.Thm {
-  mono_all2_c.get()
+  thm_store.get("MONO_ALL2")
 }
 
 ///|
@@ -4427,21 +4007,15 @@ pub fn list_of_seq_conv(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-let char_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("char_INDUCT")
-
-///|
 /// `char_INDUCT`
 pub fn char_induct() -> @kernel.Thm {
-  char_induct_c.get()
+  thm_store.get("char_INDUCT")
 }
-
-///|
-let char_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("char_RECURSION")
 
 ///|
 /// `char_RECURSION`
 pub fn char_recursion() -> @kernel.Thm {
-  char_recursion_c.get()
+  thm_store.get("char_RECURSION")
 }
 
 ///|
@@ -4450,8 +4024,8 @@ fn step_138() -> Unit raise {
   let (char_induct, char_recursion) = @ind_types.define_type(
     "enum Char { ASCII(Bool, Bool, Bool, Bool, Bool, Bool, Bool, Bool) }",
   )
-  char_induct_c.set(char_induct)
-  char_recursion_c.set(char_recursion)
+  thm_store.set("char_INDUCT", char_induct)
+  thm_store.set("char_RECURSION", char_recursion)
 }
 
 ///|

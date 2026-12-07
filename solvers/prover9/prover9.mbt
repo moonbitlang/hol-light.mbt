@@ -1,6 +1,9 @@
 // Translated from upstream Examples/prover9.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/prover9")
+
+///|
 /// prover9
 fn step_1() -> Unit {
   prover9_c.set("prover9")
@@ -991,166 +994,133 @@ pub fn prover9_v1(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// FRIEND_0
 fn step_8() -> Unit raise {
-  friend_0_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : P, !(friend : ((P, P)) -> Bool)((x, x))) && !((a : P) == (b : P)) && (∀ x : P, ∀ y : P, friend((x, y)) → friend((y, x))) → (∀ x : P, ∃ y : P, ∃ z : P, friend((x, y)) && !friend((x, z))) || (∀ x : P, ∃ y : P, ∃ z : P, !(y == z) && !friend((x, y)) && !friend((x, z)))")))
+  thm_store.set("FRIEND_0", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : P, !(friend : ((P, P)) -> Bool)((x, x))) && !((a : P) == (b : P)) && (∀ x : P, ∀ y : P, friend((x, y)) → friend((y, x))) → (∀ x : P, ∃ y : P, ∃ z : P, friend((x, y)) && !friend((x, z))) || (∀ x : P, ∃ y : P, ∃ z : P, !(y == z) && !friend((x, y)) && !friend((x, z)))")))
 }
-
-///|
-let friend_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRIEND_0")
 
 ///|
 /// `FRIEND_0`
 pub fn friend_0() -> @kernel.Thm {
-  friend_0_c.get()
+  thm_store.get("FRIEND_0")
 }
 
 ///|
 /// FRIEND_1
 fn step_9() -> Unit raise {
-  friend_1_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : P, !(friend : ((P, P)) -> Bool)((x, x))) && IN((a : P), (s : (P) -> Bool)) && IN((b : P), s) && !(a == b) && (∀ x : P, ∀ y : P, friend((x, y)) → friend((y, x))) → (∀ x : P, IN(x, s) → (∃ y : P, ∃ z : P, IN(y, s) && IN(z, s) && friend((x, y)) && !friend((x, z)))) || (∀ x : P, IN(x, s) → (∃ y : P, ∃ z : P, IN(y, s) && IN(z, s) && !(y == z) && !friend((x, y)) && !friend((x, z))))")))
+  thm_store.set("FRIEND_1", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : P, !(friend : ((P, P)) -> Bool)((x, x))) && IN((a : P), (s : (P) -> Bool)) && IN((b : P), s) && !(a == b) && (∀ x : P, ∀ y : P, friend((x, y)) → friend((y, x))) → (∀ x : P, IN(x, s) → (∃ y : P, ∃ z : P, IN(y, s) && IN(z, s) && friend((x, y)) && !friend((x, z)))) || (∀ x : P, IN(x, s) → (∃ y : P, ∃ z : P, IN(y, s) && IN(z, s) && !(y == z) && !friend((x, y)) && !friend((x, z))))")))
 }
-
-///|
-let friend_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRIEND_1")
 
 ///|
 /// `FRIEND_1`
 pub fn friend_1() -> @kernel.Thm {
-  friend_1_c.get()
+  thm_store.get("FRIEND_1")
 }
 
 ///|
 /// LOS
 fn step_10() -> Unit raise {
-  los_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : _, ∀ y : _, ∀ z : _, (P : ((_, _)) -> Bool)((x, y)) && P((y, z)) → P((x, z))) && (∀ x : _, ∀ y : _, ∀ z : _, (Q : ((_, _)) -> Bool)((x, y)) && Q((y, z)) → Q((x, z))) && (∀ x : _, ∀ y : _, Q((x, y)) → Q((y, x))) && (∀ x : _, ∀ y : _, P((x, y)) || Q((x, y))) && !P(((a : _), (b : _))) && !Q(((c : _), (d : _))) → false")))
+  thm_store.set("LOS", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : _, ∀ y : _, ∀ z : _, (P : ((_, _)) -> Bool)((x, y)) && P((y, z)) → P((x, z))) && (∀ x : _, ∀ y : _, ∀ z : _, (Q : ((_, _)) -> Bool)((x, y)) && Q((y, z)) → Q((x, z))) && (∀ x : _, ∀ y : _, Q((x, y)) → Q((y, x))) && (∀ x : _, ∀ y : _, P((x, y)) || Q((x, y))) && !P(((a : _), (b : _))) && !Q(((c : _), (d : _))) → false")))
 }
-
-///|
-let los_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOS")
 
 ///|
 /// `LOS`
 pub fn los() -> @kernel.Thm {
-  los_c.get()
+  thm_store.get("LOS")
 }
 
 ///|
 /// CONWAY_1
 fn step_11() -> Unit raise {
-  conway_1_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 0 + x == x) && (∀ x : Num, ∀ y : Num, x + y == y + x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x + (y + z) == x + y + z) && (∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y * z) == x * y * z) && (∀ x : Num, 0 * x == 0) && (∀ x : Num, x * 0 == 0) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y + z) == x * y + x * z) && (∀ x : Num, ∀ y : Num, ∀ z : Num, (x + y) * z == x * z + y * z) && (∀ x : Num, ∀ y : Num, (star : (Num) -> Num)(x * y) == 1 + x * (star(y * x) * y)) && (∀ x : Num, ∀ y : Num, star(x + y) == star(star(x) * y) * star(x)) → star(star(star(1))) == star(star(1))")))
+  thm_store.set("CONWAY_1", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 0 + x == x) && (∀ x : Num, ∀ y : Num, x + y == y + x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x + (y + z) == x + y + z) && (∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y * z) == x * y * z) && (∀ x : Num, 0 * x == 0) && (∀ x : Num, x * 0 == 0) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y + z) == x * y + x * z) && (∀ x : Num, ∀ y : Num, ∀ z : Num, (x + y) * z == x * z + y * z) && (∀ x : Num, ∀ y : Num, (star : (Num) -> Num)(x * y) == 1 + x * (star(y * x) * y)) && (∀ x : Num, ∀ y : Num, star(x + y) == star(star(x) * y) * star(x)) → star(star(star(1))) == star(star(1))")))
 }
-
-///|
-let conway_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONWAY_1")
 
 ///|
 /// `CONWAY_1`
 pub fn conway_1() -> @kernel.Thm {
-  conway_1_c.get()
+  thm_store.get("CONWAY_1")
 }
 
 ///|
 /// CONWAY_2
 fn step_12() -> Unit raise {
-  conway_2_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 0 + x == x) && (∀ x : Num, ∀ y : Num, x + y == y + x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x + (y + z) == x + y + z) && (∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y * z) == x * y * z) && (∀ x : Num, 0 * x == 0) && (∀ x : Num, x * 0 == 0) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y + z) == x * y + x * z) && (∀ x : Num, ∀ y : Num, ∀ z : Num, (x + y) * z == x * z + y * z) && (∀ x : Num, ∀ y : Num, (star : (Num) -> Num)(x * y) == 1 + x * (star(y * x) * y)) && (∀ x : Num, ∀ y : Num, star(x + y) == star(star(x) * y) * star(x)) → (∀ a : Num, star(star(star(star(a)))) == star(star(star(a))))")))
+  thm_store.set("CONWAY_2", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 0 + x == x) && (∀ x : Num, ∀ y : Num, x + y == y + x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x + (y + z) == x + y + z) && (∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y * z) == x * y * z) && (∀ x : Num, 0 * x == 0) && (∀ x : Num, x * 0 == 0) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y + z) == x * y + x * z) && (∀ x : Num, ∀ y : Num, ∀ z : Num, (x + y) * z == x * z + y * z) && (∀ x : Num, ∀ y : Num, (star : (Num) -> Num)(x * y) == 1 + x * (star(y * x) * y)) && (∀ x : Num, ∀ y : Num, star(x + y) == star(star(x) * y) * star(x)) → (∀ a : Num, star(star(star(star(a)))) == star(star(star(a))))")))
 }
-
-///|
-let conway_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONWAY_2")
 
 ///|
 /// `CONWAY_2`
 pub fn conway_2() -> @kernel.Thm {
-  conway_2_c.get()
+  thm_store.get("CONWAY_2")
 }
 
 ///|
 /// ECKMAN_HILTON_1
 fn step_13() -> Unit raise {
-  eckman_hilton_1_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, 1 + x == x) && (∀ x : Num, x + 1 == x) && (∀ w : Num, ∀ x : Num, ∀ y : Num, ∀ z : Num, w * x + y * z == (w + y) * (x + z)) → (∀ a : Num, ∀ b : Num, a * b == a + b)")))
+  thm_store.set("ECKMAN_HILTON_1", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, 1 + x == x) && (∀ x : Num, x + 1 == x) && (∀ w : Num, ∀ x : Num, ∀ y : Num, ∀ z : Num, w * x + y * z == (w + y) * (x + z)) → (∀ a : Num, ∀ b : Num, a * b == a + b)")))
 }
-
-///|
-let eckman_hilton_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ECKMAN_HILTON_1")
 
 ///|
 /// `ECKMAN_HILTON_1`
 pub fn eckman_hilton_1() -> @kernel.Thm {
-  eckman_hilton_1_c.get()
+  thm_store.get("ECKMAN_HILTON_1")
 }
 
 ///|
 /// ECKMAN_HILTON_2
 fn step_14() -> Unit raise {
-  eckman_hilton_2_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, 1 + x == x) && (∀ x : Num, x + 1 == x) && (∀ w : Num, ∀ x : Num, ∀ y : Num, ∀ z : Num, w * x + y * z == (w + y) * (x + z)) → (∀ a : Num, ∀ b : Num, a * b == b * a)")))
+  thm_store.set("ECKMAN_HILTON_2", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, 1 + x == x) && (∀ x : Num, x + 1 == x) && (∀ w : Num, ∀ x : Num, ∀ y : Num, ∀ z : Num, w * x + y * z == (w + y) * (x + z)) → (∀ a : Num, ∀ b : Num, a * b == b * a)")))
 }
-
-///|
-let eckman_hilton_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ECKMAN_HILTON_2")
 
 ///|
 /// `ECKMAN_HILTON_2`
 pub fn eckman_hilton_2() -> @kernel.Thm {
-  eckman_hilton_2_c.get()
+  thm_store.get("ECKMAN_HILTON_2")
 }
 
 ///|
 /// ECKMAN_HILTON_3
 fn step_15() -> Unit raise {
-  eckman_hilton_3_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, 0 + x == x) && (∀ x : Num, x + 0 == x) && (∀ w : Num, ∀ x : Num, ∀ y : Num, ∀ z : Num, w * x + y * z == (w + y) * (x + z)) → (∀ a : Num, ∀ b : Num, a * b == b * a)")))
+  thm_store.set("ECKMAN_HILTON_3", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, 0 + x == x) && (∀ x : Num, x + 0 == x) && (∀ w : Num, ∀ x : Num, ∀ y : Num, ∀ z : Num, w * x + y * z == (w + y) * (x + z)) → (∀ a : Num, ∀ b : Num, a * b == b * a)")))
 }
-
-///|
-let eckman_hilton_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ECKMAN_HILTON_3")
 
 ///|
 /// `ECKMAN_HILTON_3`
 pub fn eckman_hilton_3() -> @kernel.Thm {
-  eckman_hilton_3_c.get()
+  thm_store.get("ECKMAN_HILTON_3")
 }
 
 ///|
 /// ECKMAN_HILTON_4
 fn step_16() -> Unit raise {
-  eckman_hilton_4_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, 0 + x == x) && (∀ x : Num, x + 0 == x) && (∀ w : Num, ∀ x : Num, ∀ y : Num, ∀ z : Num, w * x + y * z == (w + y) * (x + z)) → (∀ a : Num, ∀ b : Num, a + b == a * b)")))
+  thm_store.set("ECKMAN_HILTON_4", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, 0 + x == x) && (∀ x : Num, x + 0 == x) && (∀ w : Num, ∀ x : Num, ∀ y : Num, ∀ z : Num, w * x + y * z == (w + y) * (x + z)) → (∀ a : Num, ∀ b : Num, a + b == a * b)")))
 }
-
-///|
-let eckman_hilton_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ECKMAN_HILTON_4")
 
 ///|
 /// `ECKMAN_HILTON_4`
 pub fn eckman_hilton_4() -> @kernel.Thm {
-  eckman_hilton_4_c.get()
+  thm_store.get("ECKMAN_HILTON_4")
 }
 
 ///|
 /// DOUBLE_DISTRIB
 fn step_17() -> Unit raise {
-  double_distrib_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * z * (y * z)) && (∀ x : Num, ∀ y : Num, ∀ z : Num, z * (x * y) == z * x * (z * y)) → (∀ a : Num, ∀ b : Num, ∀ c : Num, a * b * (c * a) == a * c * (b * a))")))
+  thm_store.set("DOUBLE_DISTRIB", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * z * (y * z)) && (∀ x : Num, ∀ y : Num, ∀ z : Num, z * (x * y) == z * x * (z * y)) → (∀ a : Num, ∀ b : Num, ∀ c : Num, a * b * (c * a) == a * c * (b * a))")))
 }
-
-///|
-let double_distrib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOUBLE_DISTRIB")
 
 ///|
 /// `DOUBLE_DISTRIB`
 pub fn double_distrib() -> @kernel.Thm {
-  double_distrib_c.get()
+  thm_store.get("DOUBLE_DISTRIB")
 }
 
 ///|
 /// MOORE_PENROSE_PSEUDOINVERSE_UNIQUE
 fn step_18() -> Unit raise {
-  moore_penrose_pseudoinverse_unique_c.set(@lib.time(prover9_v1, @term_syntax.parse_term("(X : Num) * ((A : Num) * X) == X && (transpose : (Num) -> Num)(A * X) == A * X && A * (X * A) == A && transpose(X * A) == X * A && (Y : Num) * (A * Y) == Y && transpose(A * Y) == A * Y && A * (Y * A) == A && transpose(Y * A) == Y * A && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * (y * z)) && (∀ x : Num, ∀ y : Num, transpose(x * y) == transpose(y) * transpose(x)) → X == Y")))
+  thm_store.set("MOORE_PENROSE_PSEUDOINVERSE_UNIQUE", @lib.time(prover9_v1, @term_syntax.parse_term("(X : Num) * ((A : Num) * X) == X && (transpose : (Num) -> Num)(A * X) == A * X && A * (X * A) == A && transpose(X * A) == X * A && (Y : Num) * (A * Y) == Y && transpose(A * Y) == A * Y && A * (Y * A) == A && transpose(Y * A) == Y * A && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * (y * z)) && (∀ x : Num, ∀ y : Num, transpose(x * y) == transpose(y) * transpose(x)) → X == Y")))
 }
-
-///|
-let moore_penrose_pseudoinverse_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOORE_PENROSE_PSEUDOINVERSE_UNIQUE")
 
 ///|
 /// `MOORE_PENROSE_PSEUDOINVERSE_UNIQUE`
 pub fn moore_penrose_pseudoinverse_unique() -> @kernel.Thm {
-  moore_penrose_pseudoinverse_unique_c.get()
+  thm_store.get("MOORE_PENROSE_PSEUDOINVERSE_UNIQUE")
 }
 
 ///|

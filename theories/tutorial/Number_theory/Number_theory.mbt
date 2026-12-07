@@ -1,6 +1,9 @@
 // Translated from upstream Tutorial/Number_theory.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Tutorial/Number_theory")
+
+///|
 /// Tutorial/Number_theory.ml:5
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -74,16 +77,13 @@ fn step_10() -> Unit raise {
 /// CONG_TRIVIAL
 fn step_11() -> Unit raise {
   let t4 = @meson.meson_tac(@list.List([@pocklington.cong_0(), @pocklington.cong_sym(), @pocklington.cong_trans()]))
-  cong_trivial_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ y : Num, divides((n : Num), x) && divides(n, y) → op_eq_eq(x, y, mod(n))"), t4))
+  thm_store.set("CONG_TRIVIAL", @tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ y : Num, divides((n : Num), x) && divides(n, y) → op_eq_eq(x, y, mod(n))"), t4))
 }
-
-///|
-let cong_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_TRIVIAL")
 
 ///|
 /// `CONG_TRIVIAL`
 pub fn cong_trivial() -> @kernel.Thm {
-  cong_trivial_c.get()
+  thm_store.get("CONG_TRIVIAL")
 }
 
 ///|
@@ -130,16 +130,13 @@ fn step_17() -> Unit raise {
   let t8 = @list.List([@meson.asm_meson_tac(@list.List([@int.divides_one(), @prime.prime_0(), @prime.prime_1()])), t7])
   let t6 = @simp.rewrite_tac(@list.List([@arith.fact(), @arith.le()]))
   let t9 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), @nums.induct_tac), t6), t8)
-  divides_fact_prime_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → (∀ n : Num, divides(p, FACT(n)) == (p <= n))"), t9))
+  thm_store.set("DIVIDES_FACT_PRIME", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → (∀ n : Num, divides(p, FACT(n)) == (p <= n))"), t9))
 }
-
-///|
-let divides_fact_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_FACT_PRIME")
 
 ///|
 /// `DIVIDES_FACT_PRIME`
 pub fn divides_fact_prime() -> @kernel.Thm {
-  divides_fact_prime_c.get()
+  thm_store.get("DIVIDES_FACT_PRIME")
 }
 
 ///|
@@ -152,16 +149,13 @@ fn step_18() -> Unit raise {
   let t11 = @bool.specl(@list.List([@term_syntax.parse_term("(p : Num) - (n : Num)"), t10]), @binomial.binom_fact())
   let t12 = @tactics.mp_tac(@equal.ap_term(@term_syntax.parse_term("divides((p : Num))"), t11))
   let t16 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t12), t13), t14), t15)
-  divides_binom_prime_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : Num, prime(p) && 0 < n && n < p → divides(p, binom((p, n)))"), t16))
+  thm_store.set("DIVIDES_BINOM_PRIME", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : Num, prime(p) && 0 < n && n < p → divides(p, binom((p, n)))"), t16))
 }
-
-///|
-let divides_binom_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_BINOM_PRIME")
 
 ///|
 /// `DIVIDES_BINOM_PRIME`
 pub fn divides_binom_prime() -> @kernel.Thm {
-  divides_binom_prime_c.get()
+  thm_store.get("DIVIDES_BINOM_PRIME")
 }
 
 ///|
@@ -170,16 +164,13 @@ fn step_19() -> Unit raise {
   let t18 = @meson.asm_meson_tac(@list.List([@arith.le(), @arith.le_trans(), @prime.divides_0(), @prime.divides_add(), @arith.le_refl()]))
   let t17 = @simp.asm_rewrite_tac(@list.List([@iterate.nsum_clauses_numseg()]))
   let t19 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t17), t18)
-  divides_nsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → divides((p : Num), (f : (Num) -> Num)(i))) → divides(p, nsum(op_dot_dot(m, n), f))"), t19))
+  thm_store.set("DIVIDES_NSUM", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → divides((p : Num), (f : (Num) -> Num)(i))) → divides(p, nsum(op_dot_dot(m, n), f))"), t19))
 }
-
-///|
-let divides_nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_NSUM")
 
 ///|
 /// `DIVIDES_NSUM`
 pub fn divides_nsum() -> @kernel.Thm {
-  divides_nsum_c.get()
+  thm_store.get("DIVIDES_NSUM")
 }
 
 ///|
@@ -210,16 +201,13 @@ fn step_20() -> Unit raise {
   let t21 = @tactics.subgoal_then(@term_syntax.parse_term("1 <= (p : Num) && 0 < p"), @tactics.strip_assume_tac)
   let t20 = @simp.rewrite_tac(@list.List([@binomial.binomial_theorem()]))
   let t39 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t20), t21), t27), t28), t29), t33), t35), t36), t37), t38)
-  flt_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, ∀ b : Num, prime(p) → op_eq_eq(EXP(a + b, p), EXP(a, p) + EXP(b, p), mod(p))"), t39))
+  thm_store.set("FLT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, ∀ b : Num, prime(p) → op_eq_eq(EXP(a + b, p), EXP(a, p) + EXP(b, p), mod(p))"), t39))
 }
-
-///|
-let flt_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLT_LEMMA")
 
 ///|
 /// `FLT_LEMMA`
 pub fn flt_lemma() -> @kernel.Thm {
-  flt_lemma_c.get()
+  thm_store.get("FLT_LEMMA")
 }
 
 ///|
@@ -228,16 +216,13 @@ fn step_21() -> Unit raise {
   let t40 = @meson.asm_meson_tac(@list.List([@arith.add1(), flt_lemma(), @arith.exp_one(), @pocklington.cong_add(), @pocklington.cong_trans(), @pocklington.cong_refl()]))
   let t41 = @list.List([@meson.asm_meson_tac(@list.List([@arith.exp_eq_0(), @pocklington.cong_refl(), @prime.prime_0()])), t40])
   let t42 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))), @tactics.disch_tac), @nums.induct_tac), t41)
-  fermat_little_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) → op_eq_eq(EXP(a, p), a, mod(p))"), t42))
+  thm_store.set("FERMAT_LITTLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) → op_eq_eq(EXP(a, p), a, mod(p))"), t42))
 }
-
-///|
-let fermat_little_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FERMAT_LITTLE")
 
 ///|
 /// `FERMAT_LITTLE`
 pub fn fermat_little() -> @kernel.Thm {
-  fermat_little_c.get()
+  thm_store.get("FERMAT_LITTLE")
 }
 
 ///|
@@ -249,16 +234,13 @@ fn step_22() -> Unit raise {
   let t44 = @tactics.exists_tac(@term_syntax.parse_term("(a : Num)"))
   let t43 = @tactics.match_mp_tac(@pocklington.cong_mult_lcancel())
   let t48 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t43), t44), t45), t46), t47)
-  fermat_little_coprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) && coprime((a, p)) → op_eq_eq(EXP(a, p - 1), 1, mod(p))"), t48))
+  thm_store.set("FERMAT_LITTLE_COPRIME", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) && coprime((a, p)) → op_eq_eq(EXP(a, p - 1), 1, mod(p))"), t48))
 }
-
-///|
-let fermat_little_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FERMAT_LITTLE_COPRIME")
 
 ///|
 /// `FERMAT_LITTLE_COPRIME`
 pub fn fermat_little_coprime() -> @kernel.Thm {
-  fermat_little_coprime_c.get()
+  thm_store.get("FERMAT_LITTLE_COPRIME")
 }
 
 ///|
@@ -283,16 +265,13 @@ fn step_23() -> Unit raise {
     })(t52(x53))
   })
   let t64 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t54), t55), t59), t60), t61), t62), t63)
-  fermat_little_variant_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) → op_eq_eq(EXP(a, 1 + (m : Num) * (p - 1)), a, mod(p))"), t64))
+  thm_store.set("FERMAT_LITTLE_VARIANT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) → op_eq_eq(EXP(a, 1 + (m : Num) * (p - 1)), a, mod(p))"), t64))
 }
-
-///|
-let fermat_little_variant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FERMAT_LITTLE_VARIANT")
 
 ///|
 /// `FERMAT_LITTLE_VARIANT`
 pub fn fermat_little_variant() -> @kernel.Thm {
-  fermat_little_variant_c.get()
+  thm_store.get("FERMAT_LITTLE_VARIANT")
 }
 
 ///|
@@ -331,16 +310,13 @@ fn step_24() -> Unit raise {
   let t66 = @simp.asm_simp_tac(@list.List([@arith.mod_exp_mod(), @arith.mult_eq_0(), @prime.prime_imp_nz(), @arith.exp_exp()]))
   let t65 = @simp.asm_rewrite_tac(@list.List([]))
   let t88 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t65), t66), t70), t71), t79), t83), t84), t85), t86), t87)
-  rsa_c.set(@tactics.prove(@term_syntax.parse_term("prime((p : Num)) && prime((q : Num)) && !(p == q) && op_eq_eq((d : Num) * (e : Num), 1, mod((p - 1) * (q - 1))) && (plaintext : Num) < p * q && (ciphertext : Num) == MOD(EXP(plaintext, e), p * q) → plaintext == MOD(EXP(ciphertext, d), p * q)"), t88))
+  thm_store.set("RSA", @tactics.prove(@term_syntax.parse_term("prime((p : Num)) && prime((q : Num)) && !(p == q) && op_eq_eq((d : Num) * (e : Num), 1, mod((p - 1) * (q - 1))) && (plaintext : Num) < p * q && (ciphertext : Num) == MOD(EXP(plaintext, e), p * q) → plaintext == MOD(EXP(ciphertext, d), p * q)"), t88))
 }
-
-///|
-let rsa_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RSA")
 
 ///|
 /// `RSA`
 pub fn rsa() -> @kernel.Thm {
-  rsa_c.get()
+  thm_store.get("RSA")
 }
 
 ///|

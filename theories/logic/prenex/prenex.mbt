@@ -1,35 +1,32 @@
 // Translated from upstream Logic/prenex.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Logic/prenex")
+
+///|
 /// qfree
 fn step_1() -> Unit raise {
   let t1 = @term_syntax.parse_term("(qfree : (Form) -> Bool)(False) == true && qfree(Atom((n : Num), (l : List[Term]))) == true && qfree(op_minus_minus_gt((p : Form), (q : Form))) == (qfree(p) && qfree(q)) && qfree(op_bang_bang((x : Num), p)) == false")
-  qfree_c.set(@recursion.new_recursive_definition(@fol.form_recursion())(t1))
+  thm_store.set("qfree", @recursion.new_recursive_definition(@fol.form_recursion())(t1))
 }
-
-///|
-let qfree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("qfree")
 
 ///|
 /// `qfree`
 pub fn qfree() -> @kernel.Thm {
-  qfree_c.get()
+  thm_store.get("qfree")
 }
 
 ///|
 /// QFREE
 fn step_2() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@fol.not_def(), @fol.true_def(), @fol.or_def(), @fol.and_def(), @fol.iff_def(), @fol.exists_def(), qfree(), @theorems.conj_aci()]))
-  qfree_v1_c.set(@tactics.prove(@term_syntax.parse_term("qfree(False) == true && qfree(True) == true && (∀ a : Num, ∀ l : List[Term], qfree(Atom(a, l)) == true) && (∀ p : Form, qfree(Not(p)) == qfree(p)) && (∀ p : Form, ∀ q : Form, qfree(op_bar_bar(p, q)) == (qfree(p) && qfree(q))) && (∀ p : Form, ∀ q : Form, qfree(op_amp_amp(p, q)) == (qfree(p) && qfree(q))) && (∀ p : Form, ∀ q : Form, qfree(op_minus_minus_gt(p, q)) == (qfree(p) && qfree(q))) && (∀ p : Form, ∀ q : Form, qfree(op_lt_minus_gt(p, q)) == (qfree(p) && qfree(q))) && (∀ x : Num, ∀ p : Form, qfree(op_bang_bang(x, p)) == false) && (∀ x : Num, ∀ p : Form, qfree(op_q_q(x, p)) == false)"), t2))
+  thm_store.set("QFREE", @tactics.prove(@term_syntax.parse_term("qfree(False) == true && qfree(True) == true && (∀ a : Num, ∀ l : List[Term], qfree(Atom(a, l)) == true) && (∀ p : Form, qfree(Not(p)) == qfree(p)) && (∀ p : Form, ∀ q : Form, qfree(op_bar_bar(p, q)) == (qfree(p) && qfree(q))) && (∀ p : Form, ∀ q : Form, qfree(op_amp_amp(p, q)) == (qfree(p) && qfree(q))) && (∀ p : Form, ∀ q : Form, qfree(op_minus_minus_gt(p, q)) == (qfree(p) && qfree(q))) && (∀ p : Form, ∀ q : Form, qfree(op_lt_minus_gt(p, q)) == (qfree(p) && qfree(q))) && (∀ x : Num, ∀ p : Form, qfree(op_bang_bang(x, p)) == false) && (∀ x : Num, ∀ p : Form, qfree(op_q_q(x, p)) == false)"), t2))
 }
-
-///|
-let qfree_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QFREE")
 
 ///|
 /// `QFREE`
 pub fn qfree_v1() -> @kernel.Thm {
-  qfree_v1_c.get()
+  thm_store.get("QFREE")
 }
 
 ///|
@@ -39,16 +36,13 @@ fn step_3() -> Unit raise {
   let t4 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3 = @simp.asm_rewrite_tac(@list.List([@fol.formsubst(), qfree(), @pair.let_def(), @pair.let_end_def()]))
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@fol.form_induction()), t3), t4), t5)
-  qfree_formsubst_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ v : (Num) -> Term, qfree(formsubst(v, p)) == qfree(p)"), t6))
+  thm_store.set("QFREE_FORMSUBST", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ v : (Num) -> Term, qfree(formsubst(v, p)) == qfree(p)"), t6))
 }
-
-///|
-let qfree_formsubst_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QFREE_FORMSUBST")
 
 ///|
 /// `QFREE_FORMSUBST`
 pub fn qfree_formsubst() -> @kernel.Thm {
-  qfree_formsubst_c.get()
+  thm_store.get("QFREE_FORMSUBST")
 }
 
 ///|
@@ -60,88 +54,67 @@ fn step_4() -> Unit raise {
   let t8 = @tactics.repeat_tac(@tactics.strip_tac)
   let t7 = @simp.rewrite_tac(@list.List([qfree(), @fol.bv()]))
   let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@fol.form_induction()), t7), t8), t9), t10), t11)
-  qfree_bv_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, qfree(p) == (BV(p) == {})"), t12))
+  thm_store.set("QFREE_BV_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Form, qfree(p) == (BV(p) == {})"), t12))
 }
-
-///|
-let qfree_bv_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QFREE_BV_EMPTY")
 
 ///|
 /// `QFREE_BV_EMPTY`
 pub fn qfree_bv_empty() -> @kernel.Thm {
-  qfree_bv_empty_c.get()
+  thm_store.get("QFREE_BV_EMPTY")
 }
-
-///|
-let prenex_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prenex_RULES")
 
 ///|
 /// `prenex_RULES`
 pub fn prenex_rules() -> @kernel.Thm {
-  prenex_rules_c.get()
+  thm_store.get("prenex_RULES")
 }
-
-///|
-let prenex_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prenex_INDUCT")
 
 ///|
 /// `prenex_INDUCT`
 pub fn prenex_induct() -> @kernel.Thm {
-  prenex_induct_c.get()
+  thm_store.get("prenex_INDUCT")
 }
-
-///|
-let prenex_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prenex_CASES")
 
 ///|
 /// `prenex_CASES`
 pub fn prenex_cases() -> @kernel.Thm {
-  prenex_cases_c.get()
+  thm_store.get("prenex_CASES")
 }
 
 ///|
 /// prenex_RULES, prenex_INDUCT, prenex_CASES
 fn step_5() -> Unit raise {
   let (prenex_rules, prenex_induct, prenex_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ p : Form, qfree(p) → (prenex : (Form) -> Bool)(p)) && (∀ x : Num, ∀ p : Form, prenex(p) → prenex(op_bang_bang(x, p))) && (∀ x : Num, ∀ p : Form, prenex(p) → prenex(op_q_q(x, p)))"))
-  prenex_rules_c.set(prenex_rules)
-  prenex_induct_c.set(prenex_induct)
-  prenex_cases_c.set(prenex_cases)
+  thm_store.set("prenex_RULES", prenex_rules)
+  thm_store.set("prenex_INDUCT", prenex_induct)
+  thm_store.set("prenex_CASES", prenex_cases)
 }
-
-///|
-let universal_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("universal_RULES")
 
 ///|
 /// `universal_RULES`
 pub fn universal_rules() -> @kernel.Thm {
-  universal_rules_c.get()
+  thm_store.get("universal_RULES")
 }
-
-///|
-let universal_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("universal_INDUCT")
 
 ///|
 /// `universal_INDUCT`
 pub fn universal_induct() -> @kernel.Thm {
-  universal_induct_c.get()
+  thm_store.get("universal_INDUCT")
 }
-
-///|
-let universal_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("universal_CASES")
 
 ///|
 /// `universal_CASES`
 pub fn universal_cases() -> @kernel.Thm {
-  universal_cases_c.get()
+  thm_store.get("universal_CASES")
 }
 
 ///|
 /// universal_RULES, universal_INDUCT, universal_CASES
 fn step_6() -> Unit raise {
   let (universal_rules, universal_induct, universal_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ p : Form, qfree(p) → (universal : (Form) -> Bool)(p)) && (∀ x : Num, ∀ p : Form, universal(p) → universal(op_bang_bang(x, p)))"))
-  universal_rules_c.set(universal_rules)
-  universal_induct_c.set(universal_induct)
-  universal_cases_c.set(universal_cases)
+  thm_store.set("universal_RULES", universal_rules)
+  thm_store.set("universal_INDUCT", universal_induct)
+  thm_store.set("universal_CASES", universal_cases)
 }
 
 ///|
@@ -151,16 +124,13 @@ fn step_7() -> Unit raise {
   let t14 = @simp.rewrite_tac(@list.List([@fol.exists_def()]))
   let t13 = @tactics.match_mp_tac(prenex_induct())
   let t16 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t13), t14), t15)
-  prenex_induct_not_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Form) -> Bool, (∀ p : Form, qfree(p) → P(p)) && (∀ x : Num, ∀ p : Form, P(p) → P(op_bang_bang(x, p))) && (∀ x : _, ∀ p : Form, P(p) → P(Not(p))) → (∀ a : Form, prenex(a) → P(a))"), t16))
+  thm_store.set("prenex_INDUCT_NOT", @tactics.prove(@term_syntax.parse_term("∀ P : (Form) -> Bool, (∀ p : Form, qfree(p) → P(p)) && (∀ x : Num, ∀ p : Form, P(p) → P(op_bang_bang(x, p))) && (∀ x : _, ∀ p : Form, P(p) → P(Not(p))) → (∀ a : Form, prenex(a) → P(a))"), t16))
 }
-
-///|
-let prenex_induct_not_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prenex_INDUCT_NOT")
 
 ///|
 /// `prenex_INDUCT_NOT`
 pub fn prenex_induct_not() -> @kernel.Thm {
-  prenex_induct_not_c.get()
+  thm_store.get("prenex_INDUCT_NOT")
 }
 
 ///|
@@ -176,16 +146,13 @@ fn step_8() -> Unit raise {
     }
   }, @list.List([prenex_cases()]))
   let t24 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t20), t21), t22), t23)
-  prenex_c.set(@tactics.prove(@term_syntax.parse_term("prenex(False) == true && prenex(True) == true && (∀ a : Num, ∀ l : List[Term], prenex(Atom(a, l)) == true) && (∀ p : Form, prenex(Not(p)) == (qfree(p) || (∃ q : Form, ∃ x : Num, Not(p) == op_q_q(x, q) && prenex(q)))) && (∀ p : Form, ∀ q : Form, prenex(op_bar_bar(p, q)) == (qfree(p) && qfree(q))) && (∀ p : Form, ∀ q : Form, prenex(op_amp_amp(p, q)) == (qfree(p) && qfree(q))) && (∀ p : Form, ∀ q : Form, prenex(op_minus_minus_gt(p, q)) == (qfree(p) && qfree(q) || (∃ r : Form, ∃ x : Num, op_minus_minus_gt(p, q) == op_q_q(x, r) && prenex(r)))) && (∀ p : Form, ∀ q : Form, prenex(op_lt_minus_gt(p, q)) == (qfree(p) && qfree(q))) && (∀ x : Num, ∀ p : Form, prenex(op_bang_bang(x, p)) == prenex(p)) && (∀ x : Num, ∀ p : Form, prenex(op_q_q(x, p)) == prenex(p))"), t24))
+  thm_store.set("PRENEX", @tactics.prove(@term_syntax.parse_term("prenex(False) == true && prenex(True) == true && (∀ a : Num, ∀ l : List[Term], prenex(Atom(a, l)) == true) && (∀ p : Form, prenex(Not(p)) == (qfree(p) || (∃ q : Form, ∃ x : Num, Not(p) == op_q_q(x, q) && prenex(q)))) && (∀ p : Form, ∀ q : Form, prenex(op_bar_bar(p, q)) == (qfree(p) && qfree(q))) && (∀ p : Form, ∀ q : Form, prenex(op_amp_amp(p, q)) == (qfree(p) && qfree(q))) && (∀ p : Form, ∀ q : Form, prenex(op_minus_minus_gt(p, q)) == (qfree(p) && qfree(q) || (∃ r : Form, ∃ x : Num, op_minus_minus_gt(p, q) == op_q_q(x, r) && prenex(r)))) && (∀ p : Form, ∀ q : Form, prenex(op_lt_minus_gt(p, q)) == (qfree(p) && qfree(q))) && (∀ x : Num, ∀ p : Form, prenex(op_bang_bang(x, p)) == prenex(p)) && (∀ x : Num, ∀ p : Form, prenex(op_q_q(x, p)) == prenex(p))"), t24))
 }
-
-///|
-let prenex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX")
 
 ///|
 /// `PRENEX`
 pub fn prenex() -> @kernel.Thm {
-  prenex_c.get()
+  thm_store.get("PRENEX")
 }
 
 ///|
@@ -196,16 +163,13 @@ fn step_9() -> Unit raise {
   let t26 = @simp.rewrite_tac(@list.List([@fol.form_distinct(), @fol.form_inj()]))
   let t25 = @simp.rewrite_tac(@list.List([@fol.formsubst(), @pair.let_def(), @pair.let_end_def()]))
   let t29 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@fol.form_induction()), t25), t26), t27), t28)
-  formsubst_structure_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ i : (Num) -> Term, (formsubst(i, p) == False) == (p == False) && (∃ a : Num, ∃ l : List[Term], formsubst(i, p) == Atom(a, l)) == (∃ a : Num, ∃ l : List[Term], p == Atom(a, l)) && (∃ q : Form, ∃ r : Form, formsubst(i, p) == op_minus_minus_gt(q, r)) == (∃ q : Form, ∃ r : Form, p == op_minus_minus_gt(q, r)) && (∃ x : Num, ∃ q : Form, formsubst(i, p) == op_bang_bang(x, q)) == (∃ x : Num, ∃ q : Form, p == op_bang_bang(x, q))"), t29))
+  thm_store.set("FORMSUBST_STRUCTURE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ i : (Num) -> Term, (formsubst(i, p) == False) == (p == False) && (∃ a : Num, ∃ l : List[Term], formsubst(i, p) == Atom(a, l)) == (∃ a : Num, ∃ l : List[Term], p == Atom(a, l)) && (∃ q : Form, ∃ r : Form, formsubst(i, p) == op_minus_minus_gt(q, r)) == (∃ q : Form, ∃ r : Form, p == op_minus_minus_gt(q, r)) && (∃ x : Num, ∃ q : Form, formsubst(i, p) == op_bang_bang(x, q)) == (∃ x : Num, ∃ q : Form, p == op_bang_bang(x, q))"), t29))
 }
-
-///|
-let formsubst_structure_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORMSUBST_STRUCTURE_LEMMA")
 
 ///|
 /// `FORMSUBST_STRUCTURE_LEMMA`
 pub fn formsubst_structure_lemma() -> @kernel.Thm {
-  formsubst_structure_lemma_c.get()
+  thm_store.get("FORMSUBST_STRUCTURE_LEMMA")
 }
 
 ///|
@@ -256,16 +220,13 @@ fn step_10() -> Unit raise {
   let t33 = @tactics.disch_then((x32 : @kernel.Thm) => @tactics.x_choose_tac(t31, x32))
   let t30 = @tactics.repeat_tac(@tactics.gen_tac)
   let t64 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.not_def(), formsubst_structure_lemma()])), t30), @tactics.eq_tac), t33), t63)
-  formsubst_structure_not_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ i : (Num) -> Term, (∃ q : Form, formsubst(i, p) == Not(q)) == (∃ q : Form, p == Not(q))"), t64))
+  thm_store.set("FORMSUBST_STRUCTURE_NOT", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ i : (Num) -> Term, (∃ q : Form, formsubst(i, p) == Not(q)) == (∃ q : Form, p == Not(q))"), t64))
 }
-
-///|
-let formsubst_structure_not_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORMSUBST_STRUCTURE_NOT")
 
 ///|
 /// `FORMSUBST_STRUCTURE_NOT`
 pub fn formsubst_structure_not() -> @kernel.Thm {
-  formsubst_structure_not_c.get()
+  thm_store.get("FORMSUBST_STRUCTURE_NOT")
 }
 
 ///|
@@ -331,16 +292,13 @@ fn step_11() -> Unit raise {
   let t67 = @list.List([@tactics.all_tac, @tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@fol.not_def(), @fol.formsubst(), @pair.let_def(), @pair.let_end_def()])), t66)])
   let t65 = @simp.rewrite_tac(@list.List([@fol.exists_def()]))
   let t112 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t65), @tactics.eq_tac), @tactics.strip_tac), t67), t68), t69), t76), t77), t81), t85), t86), t87), @tactics.disch_tac), t88), t89), t97), t98), t103), t107), t108), @class.cond_cases_tac), t109), t110), t111)
-  formsubst_structure_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ i : (Num) -> Term, (∃ x : Num, ∃ q : Form, formsubst(i, p) == op_q_q(x, q)) == (∃ x : Num, ∃ q : Form, p == op_q_q(x, q))"), t112))
+  thm_store.set("FORMSUBST_STRUCTURE_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ i : (Num) -> Term, (∃ x : Num, ∃ q : Form, formsubst(i, p) == op_q_q(x, q)) == (∃ x : Num, ∃ q : Form, p == op_q_q(x, q))"), t112))
 }
-
-///|
-let formsubst_structure_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORMSUBST_STRUCTURE_EXISTS")
 
 ///|
 /// `FORMSUBST_STRUCTURE_EXISTS`
 pub fn formsubst_structure_exists() -> @kernel.Thm {
-  formsubst_structure_exists_c.get()
+  thm_store.get("FORMSUBST_STRUCTURE_EXISTS")
 }
 
 ///|
@@ -432,16 +390,13 @@ fn step_12() -> Unit raise {
   let t175 = @list.List([@meson.meson_tac(@list.List([qfree_formsubst(), prenex_rules()])), t174, t173])
   let t113 = @tactics.repeat_tac(@tactics.conj_tac)
   let t176 = @tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(prenex_induct()), t113), t175)
-  prenex_formsubst_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, prenex(p) → (∀ i : (Num) -> Term, ∀ q : Form, p == formsubst(i, q) → prenex(q))"), t176))
+  thm_store.set("PRENEX_FORMSUBST_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Form, prenex(p) → (∀ i : (Num) -> Term, ∀ q : Form, p == formsubst(i, q) → prenex(q))"), t176))
 }
-
-///|
-let prenex_formsubst_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_FORMSUBST_LEMMA")
 
 ///|
 /// `PRENEX_FORMSUBST_LEMMA`
 pub fn prenex_formsubst_lemma() -> @kernel.Thm {
-  prenex_formsubst_lemma_c.get()
+  thm_store.get("PRENEX_FORMSUBST_LEMMA")
 }
 
 ///|
@@ -463,32 +418,26 @@ fn step_13() -> Unit raise {
   let t190 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.spec_tac(@term_syntax.parse_term("(i : (Num) -> Term)"), t177), t178), t180), t181), t182), t183), t189)
   let t191 = @list.List([@meson.meson_tac(@list.List([prenex_formsubst_lemma()])), t190])
   let t192 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t191)
-  prenex_formsubst_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ i : (Num) -> Term, prenex(formsubst(i, p)) == prenex(p)"), t192))
+  thm_store.set("PRENEX_FORMSUBST", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ i : (Num) -> Term, prenex(formsubst(i, p)) == prenex(p)"), t192))
 }
-
-///|
-let prenex_formsubst_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_FORMSUBST")
 
 ///|
 /// `PRENEX_FORMSUBST`
 pub fn prenex_formsubst() -> @kernel.Thm {
-  prenex_formsubst_c.get()
+  thm_store.get("PRENEX_FORMSUBST")
 }
 
 ///|
 /// size
 fn step_14() -> Unit raise {
   let t193 = @term_syntax.parse_term("(size : (Form) -> Num)(False) == 1 && size(Atom((p : Num), (l : List[Term]))) == 1 && size(op_minus_minus_gt((q : Form), (r : Form))) == size(q) + size(r) && size(op_bang_bang((x : Num), q)) == 1 + size(q)")
-  size_c.set(@recursion.new_recursive_definition(@fol.form_recursion())(t193))
+  thm_store.set("size", @recursion.new_recursive_definition(@fol.form_recursion())(t193))
 }
-
-///|
-let size_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("size")
 
 ///|
 /// `size`
 pub fn size() -> @kernel.Thm {
-  size_c.get()
+  thm_store.get("size")
 }
 
 ///|
@@ -496,16 +445,13 @@ pub fn size() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t194 = @tactics.repeat_tac(@tactics.strip_tac)
   let t195 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.true_def(), @fol.not_def(), @fol.or_def(), @fol.and_def(), @fol.iff_def(), @fol.exists_def(), size()])), t194), @int.arith_tac)
-  size_v1_c.set(@tactics.prove(@term_syntax.parse_term("size(False) == 1 && size(True) == 2 && (∀ a : Num, ∀ l : List[Term], size(Atom(a, l)) == 1) && (∀ p : Form, size(Not(p)) == 1 + size(p)) && (∀ p : Form, ∀ q : Form, size(op_bar_bar(p, q)) == size(p) + 2 * size(q)) && (∀ p : Form, ∀ q : Form, size(op_amp_amp(p, q)) == size(p) + (2 * size(q) + 4)) && (∀ p : Form, ∀ q : Form, size(op_minus_minus_gt(p, q)) == size(p) + size(q)) && (∀ p : Form, ∀ q : Form, size(op_lt_minus_gt(p, q)) == 3 * size(p) + (3 * size(q) + 4)) && (∀ x : Num, ∀ p : Form, size(op_bang_bang(x, p)) == 1 + size(p)) && (∀ x : Num, ∀ p : Form, size(op_q_q(x, p)) == 3 + size(p))"), t195))
+  thm_store.set("SIZE", @tactics.prove(@term_syntax.parse_term("size(False) == 1 && size(True) == 2 && (∀ a : Num, ∀ l : List[Term], size(Atom(a, l)) == 1) && (∀ p : Form, size(Not(p)) == 1 + size(p)) && (∀ p : Form, ∀ q : Form, size(op_bar_bar(p, q)) == size(p) + 2 * size(q)) && (∀ p : Form, ∀ q : Form, size(op_amp_amp(p, q)) == size(p) + (2 * size(q) + 4)) && (∀ p : Form, ∀ q : Form, size(op_minus_minus_gt(p, q)) == size(p) + size(q)) && (∀ p : Form, ∀ q : Form, size(op_lt_minus_gt(p, q)) == 3 * size(p) + (3 * size(q) + 4)) && (∀ x : Num, ∀ p : Form, size(op_bang_bang(x, p)) == 1 + size(p)) && (∀ x : Num, ∀ p : Form, size(op_q_q(x, p)) == 3 + size(p))"), t195))
 }
-
-///|
-let size_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIZE")
 
 ///|
 /// `SIZE`
 pub fn size_v1() -> @kernel.Thm {
-  size_v1_c.get()
+  thm_store.get("SIZE")
 }
 
 ///|
@@ -515,47 +461,38 @@ fn step_16() -> Unit raise {
   let t197 = @tactics.repeat_tac(@tactics.strip_tac)
   let t196 = @simp.asm_rewrite_tac(@list.List([@fol.formsubst(), size(), @pair.let_end_def(), @pair.let_def()]))
   let t199 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@fol.form_induction()), t196), t197), t198)
-  size_formsubst_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ i : (Num) -> Term, size(formsubst(i, p)) == size(p)"), t199))
+  thm_store.set("SIZE_FORMSUBST", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ i : (Num) -> Term, size(formsubst(i, p)) == size(p)"), t199))
 }
-
-///|
-let size_formsubst_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIZE_FORMSUBST")
 
 ///|
 /// `SIZE_FORMSUBST`
 pub fn size_formsubst() -> @kernel.Thm {
-  size_formsubst_c.get()
+  thm_store.get("SIZE_FORMSUBST")
 }
 
 ///|
 /// PPAT_DEF
 fn step_17() -> Unit raise {
-  ppat_def_c.set(@pair.new_definition(@term_syntax.parse_term("(PPAT : ((Num, Form) -> _, (Num, Form) -> _, (Form) -> _, Form) -> _)((A : (Num, Form) -> _), (B : (Num, Form) -> _), (C : (Form) -> _), (r : Form)) == (if (∃ x : Num, ∃ p : Form, r == op_bang_bang(x, p)) { A(select((x : Num) => ∃ p : Form, r == op_bang_bang(x, p)), select((p : Form) => r == op_bang_bang(select((x : Num) => ∃ p : Form, r == op_bang_bang(x, p)), p))) } else { if (∃ x : Num, ∃ p : Form, r == op_q_q(x, p)) { B(select((x : Num) => ∃ p : Form, r == op_q_q(x, p)), select((p : Form) => r == op_q_q(select((x : Num) => ∃ p : Form, r == op_q_q(x, p)), p))) } else { C(r) } })")))
+  thm_store.set("PPAT_DEF", @pair.new_definition(@term_syntax.parse_term("(PPAT : ((Num, Form) -> _, (Num, Form) -> _, (Form) -> _, Form) -> _)((A : (Num, Form) -> _), (B : (Num, Form) -> _), (C : (Form) -> _), (r : Form)) == (if (∃ x : Num, ∃ p : Form, r == op_bang_bang(x, p)) { A(select((x : Num) => ∃ p : Form, r == op_bang_bang(x, p)), select((p : Form) => r == op_bang_bang(select((x : Num) => ∃ p : Form, r == op_bang_bang(x, p)), p))) } else { if (∃ x : Num, ∃ p : Form, r == op_q_q(x, p)) { B(select((x : Num) => ∃ p : Form, r == op_q_q(x, p)), select((p : Form) => r == op_q_q(select((x : Num) => ∃ p : Form, r == op_q_q(x, p)), p))) } else { C(r) } })")))
 }
-
-///|
-let ppat_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PPAT_DEF")
 
 ///|
 /// `PPAT_DEF`
 pub fn ppat_def() -> @kernel.Thm {
-  ppat_def_c.get()
+  thm_store.get("PPAT_DEF")
 }
 
 ///|
 /// PRENEX_DISTINCT
 fn step_18() -> Unit raise {
   let t200 = @simp.rewrite_tac(@list.List([@fol.exists_def(), @fol.not_def(), @fol.form_distinct(), @fol.form_inj()]))
-  prenex_distinct_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ p : Form, ∀ q : Form, (op_bang_bang(x, p) == op_bang_bang(y, q)) == (x == y && p == q) && (op_q_q(x, p) == op_q_q(y, q)) == (x == y && p == q) && !(op_bang_bang(x, p) == op_q_q(y, q))"), t200))
+  thm_store.set("PRENEX_DISTINCT", @tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ p : Form, ∀ q : Form, (op_bang_bang(x, p) == op_bang_bang(y, q)) == (x == y && p == q) && (op_q_q(x, p) == op_q_q(y, q)) == (x == y && p == q) && !(op_bang_bang(x, p) == op_q_q(y, q))"), t200))
 }
-
-///|
-let prenex_distinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_DISTINCT")
 
 ///|
 /// `PRENEX_DISTINCT`
 pub fn prenex_distinct() -> @kernel.Thm {
-  prenex_distinct_c.get()
+  thm_store.get("PRENEX_DISTINCT")
 }
 
 ///|
@@ -569,16 +506,13 @@ fn step_19() -> Unit raise {
   let t202 = @tactics.repeat_tac(@tactics.strip_tac)
   let t201 = @simp.rewrite_tac(@list.List([ppat_def()]))
   let t208 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t201), t202), t203), t204), t207)
-  ppat_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Num, Form) -> A, ∀ B : (Num, Form) -> A, ∀ C : (Form) -> A, (∀ x : Num, ∀ p : Form, PPAT(A, B, C, op_bang_bang(x, p)) == A(x, p)) && (∀ x : Num, ∀ p : Form, PPAT(A, B, C, op_q_q(x, p)) == B(x, p)) && (∀ r : Form, !(∃ x : Num, ∃ p : Form, r == op_bang_bang(x, p)) && !(∃ x : Num, ∃ p : Form, r == op_q_q(x, p)) → PPAT(A, B, C, r) == C(r))"), t208))
+  thm_store.set("PPAT", @tactics.prove(@term_syntax.parse_term("∀ A : (Num, Form) -> A, ∀ B : (Num, Form) -> A, ∀ C : (Form) -> A, (∀ x : Num, ∀ p : Form, PPAT(A, B, C, op_bang_bang(x, p)) == A(x, p)) && (∀ x : Num, ∀ p : Form, PPAT(A, B, C, op_q_q(x, p)) == B(x, p)) && (∀ r : Form, !(∃ x : Num, ∃ p : Form, r == op_bang_bang(x, p)) && !(∃ x : Num, ∃ p : Form, r == op_q_q(x, p)) → PPAT(A, B, C, r) == C(r))"), t208))
 }
-
-///|
-let ppat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PPAT")
 
 ///|
 /// `PPAT`
 pub fn ppat() -> @kernel.Thm {
-  ppat_c.get()
+  thm_store.get("PPAT")
 }
 
 ///|
@@ -586,16 +520,13 @@ pub fn ppat() -> @kernel.Thm {
 fn step_20() -> Unit raise {
   let t209 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@wf.measure()]))(@wf.wf_measure())]))
   let t210 = @tactics.then_tac(@tactics.match_mp_tac(@wf.wf_rec()), t209)
-  size_rec_c.set(@tactics.prove(@term_syntax.parse_term("∀ H : ((Form) -> _, Form) -> _, (∀ f : (Form) -> _, ∀ g : (Form) -> _, ∀ x : Form, (∀ z : Form, size(z) < size(x) → f(z) == g(z)) → H(f, x) == H(g, x)) → (∃ f : (Form) -> _, ∀ x : Form, f(x) == H(f, x))"), t210))
+  thm_store.set("SIZE_REC", @tactics.prove(@term_syntax.parse_term("∀ H : ((Form) -> _, Form) -> _, (∀ f : (Form) -> _, ∀ g : (Form) -> _, ∀ x : Form, (∀ z : Form, size(z) < size(x) → f(z) == g(z)) → H(f, x) == H(g, x)) → (∃ f : (Form) -> _, ∀ x : Form, f(x) == H(f, x))"), t210))
 }
-
-///|
-let size_rec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIZE_REC")
 
 ///|
 /// `SIZE_REC`
 pub fn size_rec() -> @kernel.Thm {
-  size_rec_c.get()
+  thm_store.get("SIZE_REC")
 }
 
 ///|
@@ -676,31 +607,25 @@ fn step_21() -> Unit raise {
       s212(x213)
     }
   }), t241), t248), t251), t252), t253), t254), t255), t261), t262), t263), t264), t266), @class.cond_cases_tac), t268), @class.cond_cases_tac), t270), t271)
-  prenex_right_existence_c.set(@tactics.prove(@term_syntax.parse_term("∃ Prenex_right : (Form, Form) -> Form, (∀ p : Form, ∀ x : Num, ∀ q : Form, Prenex_right(p, op_bang_bang(x, q)) == LET((y : Num) => LET_END(op_bang_bang(y, Prenex_right(p, formsubst(valmod((x, V(y)), V), q)))), VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))))) && (∀ p : Form, ∀ x : Num, ∀ q : Form, Prenex_right(p, op_q_q(x, q)) == LET((y : Num) => LET_END(op_q_q(y, Prenex_right(p, formsubst(valmod((x, V(y)), V), q)))), VARIANT(UNION(FV(p), FV(op_q_q(x, q)))))) && (∀ p : Form, ∀ q : Form, qfree(q) → Prenex_right(p, q) == op_minus_minus_gt(p, q))"), t272))
+  thm_store.set("PRENEX_RIGHT_EXISTENCE", @tactics.prove(@term_syntax.parse_term("∃ Prenex_right : (Form, Form) -> Form, (∀ p : Form, ∀ x : Num, ∀ q : Form, Prenex_right(p, op_bang_bang(x, q)) == LET((y : Num) => LET_END(op_bang_bang(y, Prenex_right(p, formsubst(valmod((x, V(y)), V), q)))), VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))))) && (∀ p : Form, ∀ x : Num, ∀ q : Form, Prenex_right(p, op_q_q(x, q)) == LET((y : Num) => LET_END(op_q_q(y, Prenex_right(p, formsubst(valmod((x, V(y)), V), q)))), VARIANT(UNION(FV(p), FV(op_q_q(x, q)))))) && (∀ p : Form, ∀ q : Form, qfree(q) → Prenex_right(p, q) == op_minus_minus_gt(p, q))"), t272))
 }
-
-///|
-let prenex_right_existence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_RIGHT_EXISTENCE")
 
 ///|
 /// `PRENEX_RIGHT_EXISTENCE`
 pub fn prenex_right_existence() -> @kernel.Thm {
-  prenex_right_existence_c.get()
+  thm_store.get("PRENEX_RIGHT_EXISTENCE")
 }
 
 ///|
 /// PRENEX_RIGHT
 fn step_22() -> Unit raise {
-  prenex_right_c.set(@nums.new_specification(@list.List(["Prenex_right"]))(prenex_right_existence()))
+  thm_store.set("PRENEX_RIGHT", @nums.new_specification(@list.List(["Prenex_right"]))(prenex_right_existence()))
 }
-
-///|
-let prenex_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_RIGHT")
 
 ///|
 /// `PRENEX_RIGHT`
 pub fn prenex_right() -> @kernel.Thm {
-  prenex_right_c.get()
+  thm_store.get("PRENEX_RIGHT")
 }
 
 ///|
@@ -782,47 +707,38 @@ fn step_23() -> Unit raise {
       s274(x275)
     }
   }), t303), t310), t313), t314), t315), t316), t317), t318), t324), t325), t326), t327), t329), @class.cond_cases_tac), t331), @class.cond_cases_tac), t333), t334)
-  prenex_left_existence_c.set(@tactics.prove(@term_syntax.parse_term("∃ Prenex_left : (Form, Form) -> Form, (∀ p : Form, ∀ x : Num, ∀ q : Form, Prenex_left(op_bang_bang(x, q), p) == LET((y : Num) => LET_END(op_q_q(y, Prenex_left(formsubst(valmod((x, V(y)), V), q), p))), VARIANT(UNION(FV(op_bang_bang(x, q)), FV(p))))) && (∀ p : Form, ∀ x : Num, ∀ q : Form, Prenex_left(op_q_q(x, q), p) == LET((y : Num) => LET_END(op_bang_bang(y, Prenex_left(formsubst(valmod((x, V(y)), V), q), p))), VARIANT(UNION(FV(op_q_q(x, q)), FV(p))))) && (∀ p : Form, ∀ q : Form, qfree(q) → Prenex_left(q, p) == Prenex_right(q, p))"), t335))
+  thm_store.set("PRENEX_LEFT_EXISTENCE", @tactics.prove(@term_syntax.parse_term("∃ Prenex_left : (Form, Form) -> Form, (∀ p : Form, ∀ x : Num, ∀ q : Form, Prenex_left(op_bang_bang(x, q), p) == LET((y : Num) => LET_END(op_q_q(y, Prenex_left(formsubst(valmod((x, V(y)), V), q), p))), VARIANT(UNION(FV(op_bang_bang(x, q)), FV(p))))) && (∀ p : Form, ∀ x : Num, ∀ q : Form, Prenex_left(op_q_q(x, q), p) == LET((y : Num) => LET_END(op_bang_bang(y, Prenex_left(formsubst(valmod((x, V(y)), V), q), p))), VARIANT(UNION(FV(op_q_q(x, q)), FV(p))))) && (∀ p : Form, ∀ q : Form, qfree(q) → Prenex_left(q, p) == Prenex_right(q, p))"), t335))
 }
-
-///|
-let prenex_left_existence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEFT_EXISTENCE")
 
 ///|
 /// `PRENEX_LEFT_EXISTENCE`
 pub fn prenex_left_existence() -> @kernel.Thm {
-  prenex_left_existence_c.get()
+  thm_store.get("PRENEX_LEFT_EXISTENCE")
 }
 
 ///|
 /// PRENEX_LEFT
 fn step_24() -> Unit raise {
-  prenex_left_c.set(@nums.new_specification(@list.List(["Prenex_left"]))(prenex_left_existence()))
+  thm_store.set("PRENEX_LEFT", @nums.new_specification(@list.List(["Prenex_left"]))(prenex_left_existence()))
 }
-
-///|
-let prenex_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEFT")
 
 ///|
 /// `PRENEX_LEFT`
 pub fn prenex_left() -> @kernel.Thm {
-  prenex_left_c.get()
+  thm_store.get("PRENEX_LEFT")
 }
 
 ///|
 /// Prenex_DEF
 fn step_25() -> Unit raise {
   let t336 = @term_syntax.parse_term("(Prenex : (Form) -> Form)(False) == False && Prenex(Atom((a : Num), (l : List[Term]))) == Atom(a, l) && Prenex(op_minus_minus_gt((p : Form), (q : Form))) == Prenex_left(Prenex(p), Prenex(q)) && Prenex(op_bang_bang((x : Num), p)) == op_bang_bang(x, Prenex(p))")
-  prenex_def_c.set(@recursion.new_recursive_definition(@fol.form_recursion())(t336))
+  thm_store.set("Prenex_DEF", @recursion.new_recursive_definition(@fol.form_recursion())(t336))
 }
-
-///|
-let prenex_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Prenex_DEF")
 
 ///|
 /// `Prenex_DEF`
 pub fn prenex_def() -> @kernel.Thm {
-  prenex_def_c.get()
+  thm_store.get("Prenex_DEF")
 }
 
 ///|
@@ -859,16 +775,13 @@ fn step_26() -> Unit raise {
   let t338 = @tactics.exists_tac(@term_syntax.parse_term("holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (v : (Num) -> A), op_minus_minus_gt((p : Form), op_bang_bang((y : Num), formsubst(valmod(((x : Num), V(y)), V), (q : Form)))))"))
   let t337 = @tactics.match_mp_tac(@theorems.eq_trans())
   let t366 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @simp.abbrev_tac(@term_syntax.parse_term("(y : Num) == VARIANT(UNION(FV((p : Form)), FV(op_bang_bang((x : Num), (q : Form)))))"))), t337), t338), t339), t343), @tactics.conj_tac), t365)
-  prenex_right_forall_c.set(@tactics.prove(@term_syntax.parse_term("!(Dom((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool))) == {}) → holds(M, (v : (Num) -> A), op_minus_minus_gt((p : Form), op_bang_bang((x : Num), (q : Form)))) == holds(M, v, op_bang_bang(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))))), V), q))))"), t366))
+  thm_store.set("PRENEX_RIGHT_FORALL", @tactics.prove(@term_syntax.parse_term("!(Dom((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool))) == {}) → holds(M, (v : (Num) -> A), op_minus_minus_gt((p : Form), op_bang_bang((x : Num), (q : Form)))) == holds(M, v, op_bang_bang(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))))), V), q))))"), t366))
 }
-
-///|
-let prenex_right_forall_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_RIGHT_FORALL")
 
 ///|
 /// `PRENEX_RIGHT_FORALL`
 pub fn prenex_right_forall() -> @kernel.Thm {
-  prenex_right_forall_c.get()
+  thm_store.get("PRENEX_RIGHT_FORALL")
 }
 
 ///|
@@ -906,16 +819,13 @@ fn step_27() -> Unit raise {
   let t368 = @tactics.exists_tac(@term_syntax.parse_term("holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (v : (Num) -> A), op_minus_minus_gt((p : Form), op_q_q((y : Num), formsubst(valmod(((x : Num), V(y)), V), (q : Form)))))"))
   let t367 = @tactics.match_mp_tac(@theorems.eq_trans())
   let t397 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @simp.abbrev_tac(@term_syntax.parse_term("(y : Num) == VARIANT(UNION(FV((p : Form)), FV(op_q_q((x : Num), (q : Form)))))"))), t367), t368), t369), t373), @tactics.conj_tac), t396)
-  prenex_right_exists_c.set(@tactics.prove(@term_syntax.parse_term("!(Dom((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool))) == {}) → holds(M, (v : (Num) -> A), op_minus_minus_gt((p : Form), op_q_q((x : Num), (q : Form)))) == holds(M, v, op_q_q(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))))), V), q))))"), t397))
+  thm_store.set("PRENEX_RIGHT_EXISTS", @tactics.prove(@term_syntax.parse_term("!(Dom((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool))) == {}) → holds(M, (v : (Num) -> A), op_minus_minus_gt((p : Form), op_q_q((x : Num), (q : Form)))) == holds(M, v, op_q_q(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))))), V), q))))"), t397))
 }
-
-///|
-let prenex_right_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_RIGHT_EXISTS")
 
 ///|
 /// `PRENEX_RIGHT_EXISTS`
 pub fn prenex_right_exists() -> @kernel.Thm {
-  prenex_right_exists_c.get()
+  thm_store.get("PRENEX_RIGHT_EXISTS")
 }
 
 ///|
@@ -923,16 +833,13 @@ pub fn prenex_right_exists() -> @kernel.Thm {
 fn step_28() -> Unit raise {
   let t398 = @meson.meson_tac(@list.List([]))
   let t399 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.holds_v1()])), t398)
-  prenex_duality_lemmas_c.set(@tactics.prove(@term_syntax.parse_term("holds((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), (v : (Num) -> _), op_minus_minus_gt(op_q_q((x : Num), (p : Form)), (q : Form))) == holds(M, v, op_minus_minus_gt(Not(q), op_bang_bang(x, Not(p)))) && holds(M, v, op_minus_minus_gt(op_bang_bang(x, p), q)) == holds(M, v, op_minus_minus_gt(Not(q), op_q_q(x, Not(p))))"), t399))
+  thm_store.set("PRENEX_DUALITY_LEMMAS", @tactics.prove(@term_syntax.parse_term("holds((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), (v : (Num) -> _), op_minus_minus_gt(op_q_q((x : Num), (p : Form)), (q : Form))) == holds(M, v, op_minus_minus_gt(Not(q), op_bang_bang(x, Not(p)))) && holds(M, v, op_minus_minus_gt(op_bang_bang(x, p), q)) == holds(M, v, op_minus_minus_gt(Not(q), op_q_q(x, Not(p))))"), t399))
 }
-
-///|
-let prenex_duality_lemmas_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_DUALITY_LEMMAS")
 
 ///|
 /// `PRENEX_DUALITY_LEMMAS`
 pub fn prenex_duality_lemmas() -> @kernel.Thm {
-  prenex_duality_lemmas_c.get()
+  thm_store.get("PRENEX_DUALITY_LEMMAS")
 }
 
 ///|
@@ -945,16 +852,13 @@ fn step_29() -> Unit raise {
     @simp.rewrite_tac(@list.List([@drule.match_mp(prenex_right_exists())(th)]))
   })
   let t405 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @simp.rewrite_tac(@list.List([prenex_duality_lemmas()]))), t402), t403), t404)
-  prenex_left_forall_c.set(@tactics.prove(@term_syntax.parse_term("!(Dom((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool))) == {}) → holds(M, (v : (Num) -> A), op_minus_minus_gt(op_bang_bang((x : Num), (p : Form)), (q : Form))) == holds(M, v, op_q_q(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))))), V), p), q)))"), t405))
+  thm_store.set("PRENEX_LEFT_FORALL", @tactics.prove(@term_syntax.parse_term("!(Dom((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool))) == {}) → holds(M, (v : (Num) -> A), op_minus_minus_gt(op_bang_bang((x : Num), (p : Form)), (q : Form))) == holds(M, v, op_q_q(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))))), V), p), q)))"), t405))
 }
-
-///|
-let prenex_left_forall_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEFT_FORALL")
 
 ///|
 /// `PRENEX_LEFT_FORALL`
 pub fn prenex_left_forall() -> @kernel.Thm {
-  prenex_left_forall_c.get()
+  thm_store.get("PRENEX_LEFT_FORALL")
 }
 
 ///|
@@ -967,16 +871,13 @@ fn step_30() -> Unit raise {
     @simp.rewrite_tac(@list.List([@drule.match_mp(prenex_right_forall())(th)]))
   })
   let t411 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @simp.rewrite_tac(@list.List([prenex_duality_lemmas()]))), t408), t409), t410)
-  prenex_left_exists_c.set(@tactics.prove(@term_syntax.parse_term("!(Dom((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool))) == {}) → holds(M, (v : (Num) -> A), op_minus_minus_gt(op_q_q((x : Num), (p : Form)), (q : Form))) == holds(M, v, op_bang_bang(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))))), V), p), q)))"), t411))
+  thm_store.set("PRENEX_LEFT_EXISTS", @tactics.prove(@term_syntax.parse_term("!(Dom((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool))) == {}) → holds(M, (v : (Num) -> A), op_minus_minus_gt(op_q_q((x : Num), (p : Form)), (q : Form))) == holds(M, v, op_bang_bang(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))))), V), p), q)))"), t411))
 }
-
-///|
-let prenex_left_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEFT_EXISTS")
 
 ///|
 /// `PRENEX_LEFT_EXISTS`
 pub fn prenex_left_exists() -> @kernel.Thm {
-  prenex_left_exists_c.get()
+  thm_store.get("PRENEX_LEFT_EXISTS")
 }
 
 ///|
@@ -988,16 +889,13 @@ fn step_31() -> Unit raise {
   let t414 = @simp.rewrite_tac(@list.List([@sets.extension(), @fol.fv(), @sets.in_union(), @sets.in_delete()]))
   let t413 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("op_minus_minus_gt((p : Form), op_bang_bang((x : Num), (q : Form)))"), @fol.variant_thm()))
   let t416 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.fv(), @fol.formsubst_rename(), lemma])), t413), t414), t415)
-  prenex_right_forall_fv_c.set(@tactics.prove(@term_syntax.parse_term("FV(op_minus_minus_gt((p : Form), op_bang_bang((x : Num), (q : Form)))) == FV(op_bang_bang(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))))), V), q))))"), t416))
+  thm_store.set("PRENEX_RIGHT_FORALL_FV", @tactics.prove(@term_syntax.parse_term("FV(op_minus_minus_gt((p : Form), op_bang_bang((x : Num), (q : Form)))) == FV(op_bang_bang(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))))), V), q))))"), t416))
 }
-
-///|
-let prenex_right_forall_fv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_RIGHT_FORALL_FV")
 
 ///|
 /// `PRENEX_RIGHT_FORALL_FV`
 pub fn prenex_right_forall_fv() -> @kernel.Thm {
-  prenex_right_forall_fv_c.get()
+  thm_store.get("PRENEX_RIGHT_FORALL_FV")
 }
 
 ///|
@@ -1009,16 +907,13 @@ fn step_32() -> Unit raise {
   let t419 = @simp.rewrite_tac(@list.List([@sets.extension(), @fol.fv(), @fol.fv_exists(), @sets.in_union(), @sets.in_delete()]))
   let t418 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("op_minus_minus_gt((p : Form), op_q_q((x : Num), (q : Form)))"), @fol.variant_thm()))
   let t421 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.fv(), @fol.fv_exists(), @fol.formsubst_rename(), lemma])), t418), t419), t420)
-  prenex_right_exists_fv_c.set(@tactics.prove(@term_syntax.parse_term("FV(op_minus_minus_gt((p : Form), op_q_q((x : Num), (q : Form)))) == FV(op_q_q(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))))), V), q))))"), t421))
+  thm_store.set("PRENEX_RIGHT_EXISTS_FV", @tactics.prove(@term_syntax.parse_term("FV(op_minus_minus_gt((p : Form), op_q_q((x : Num), (q : Form)))) == FV(op_q_q(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))))), V), q))))"), t421))
 }
-
-///|
-let prenex_right_exists_fv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_RIGHT_EXISTS_FV")
 
 ///|
 /// `PRENEX_RIGHT_EXISTS_FV`
 pub fn prenex_right_exists_fv() -> @kernel.Thm {
-  prenex_right_exists_fv_c.get()
+  thm_store.get("PRENEX_RIGHT_EXISTS_FV")
 }
 
 ///|
@@ -1030,16 +925,13 @@ fn step_33() -> Unit raise {
   let t424 = @simp.rewrite_tac(@list.List([@sets.extension(), @fol.fv(), @fol.fv_exists(), @sets.in_union(), @sets.in_delete()]))
   let t423 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("op_minus_minus_gt(op_bang_bang((x : Num), (p : Form)), (q : Form))"), @fol.variant_thm()))
   let t426 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.fv(), @fol.fv_exists(), @fol.formsubst_rename(), lemma])), t423), t424), t425)
-  prenex_left_forall_fv_c.set(@tactics.prove(@term_syntax.parse_term("FV(op_minus_minus_gt(op_bang_bang((x : Num), (p : Form)), (q : Form))) == FV(op_q_q(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))))), V), p), q)))"), t426))
+  thm_store.set("PRENEX_LEFT_FORALL_FV", @tactics.prove(@term_syntax.parse_term("FV(op_minus_minus_gt(op_bang_bang((x : Num), (p : Form)), (q : Form))) == FV(op_q_q(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))))), V), p), q)))"), t426))
 }
-
-///|
-let prenex_left_forall_fv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEFT_FORALL_FV")
 
 ///|
 /// `PRENEX_LEFT_FORALL_FV`
 pub fn prenex_left_forall_fv() -> @kernel.Thm {
-  prenex_left_forall_fv_c.get()
+  thm_store.get("PRENEX_LEFT_FORALL_FV")
 }
 
 ///|
@@ -1051,16 +943,13 @@ fn step_34() -> Unit raise {
   let t429 = @simp.rewrite_tac(@list.List([@sets.extension(), @fol.fv(), @fol.fv_exists(), @sets.in_union(), @sets.in_delete()]))
   let t428 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("op_minus_minus_gt(op_q_q((x : Num), (p : Form)), (q : Form))"), @fol.variant_thm()))
   let t431 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.fv(), @fol.fv_exists(), @fol.formsubst_rename(), lemma])), t428), t429), t430)
-  prenex_left_exists_fv_c.set(@tactics.prove(@term_syntax.parse_term("FV(op_minus_minus_gt(op_q_q((x : Num), (p : Form)), (q : Form))) == FV(op_bang_bang(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))))), V), p), q)))"), t431))
+  thm_store.set("PRENEX_LEFT_EXISTS_FV", @tactics.prove(@term_syntax.parse_term("FV(op_minus_minus_gt(op_q_q((x : Num), (p : Form)), (q : Form))) == FV(op_bang_bang(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))))), V), p), q)))"), t431))
 }
-
-///|
-let prenex_left_exists_fv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEFT_EXISTS_FV")
 
 ///|
 /// `PRENEX_LEFT_EXISTS_FV`
 pub fn prenex_left_exists_fv() -> @kernel.Thm {
-  prenex_left_exists_fv_c.get()
+  thm_store.get("PRENEX_LEFT_EXISTS_FV")
 }
 
 ///|
@@ -1068,16 +957,13 @@ pub fn prenex_left_exists_fv() -> @kernel.Thm {
 fn step_35() -> Unit raise {
   let t432 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@pair.pair_eq(), @fol.language_1()]))(@fol.formsubst_language_rename())]))
   let t433 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.language_1(), @fol.functions_form(), @fol.predicates_form()])), t432)
-  prenex_right_forall_language_c.set(@tactics.prove(@term_syntax.parse_term("language({op_minus_minus_gt((p : Form), op_bang_bang((x : Num), (q : Form)))}) == language({op_bang_bang(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))))), V), q)))})"), t433))
+  thm_store.set("PRENEX_RIGHT_FORALL_LANGUAGE", @tactics.prove(@term_syntax.parse_term("language({op_minus_minus_gt((p : Form), op_bang_bang((x : Num), (q : Form)))}) == language({op_bang_bang(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_bang_bang(x, q)))))), V), q)))})"), t433))
 }
-
-///|
-let prenex_right_forall_language_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_RIGHT_FORALL_LANGUAGE")
 
 ///|
 /// `PRENEX_RIGHT_FORALL_LANGUAGE`
 pub fn prenex_right_forall_language() -> @kernel.Thm {
-  prenex_right_forall_language_c.get()
+  thm_store.get("PRENEX_RIGHT_FORALL_LANGUAGE")
 }
 
 ///|
@@ -1085,16 +971,13 @@ pub fn prenex_right_forall_language() -> @kernel.Thm {
 fn step_36() -> Unit raise {
   let t434 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@pair.pair_eq(), @fol.language_1()]))(@fol.formsubst_language_rename())]))
   let t435 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.language_1(), @fol.functions_form(), @fol.predicates_form(), @fol.exists_def(), @fol.not_def(), @sets.union_empty()])), t434)
-  prenex_right_exists_language_c.set(@tactics.prove(@term_syntax.parse_term("language({op_minus_minus_gt((p : Form), op_q_q((x : Num), (q : Form)))}) == language({op_q_q(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))))), V), q)))})"), t435))
+  thm_store.set("PRENEX_RIGHT_EXISTS_LANGUAGE", @tactics.prove(@term_syntax.parse_term("language({op_minus_minus_gt((p : Form), op_q_q((x : Num), (q : Form)))}) == language({op_q_q(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))), op_minus_minus_gt(p, formsubst(valmod((x, V(VARIANT(UNION(FV(p), FV(op_q_q(x, q)))))), V), q)))})"), t435))
 }
-
-///|
-let prenex_right_exists_language_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_RIGHT_EXISTS_LANGUAGE")
 
 ///|
 /// `PRENEX_RIGHT_EXISTS_LANGUAGE`
 pub fn prenex_right_exists_language() -> @kernel.Thm {
-  prenex_right_exists_language_c.get()
+  thm_store.get("PRENEX_RIGHT_EXISTS_LANGUAGE")
 }
 
 ///|
@@ -1102,16 +985,13 @@ pub fn prenex_right_exists_language() -> @kernel.Thm {
 fn step_37() -> Unit raise {
   let t436 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@pair.pair_eq(), @fol.language_1()]))(@fol.formsubst_language_rename())]))
   let t437 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.language_1(), @fol.functions_form(), @fol.predicates_form(), @fol.exists_def(), @fol.not_def(), @sets.union_empty()])), t436)
-  prenex_left_forall_language_c.set(@tactics.prove(@term_syntax.parse_term("language({op_minus_minus_gt(op_bang_bang((x : Num), (p : Form)), (q : Form))}) == language({op_q_q(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))))), V), p), q))})"), t437))
+  thm_store.set("PRENEX_LEFT_FORALL_LANGUAGE", @tactics.prove(@term_syntax.parse_term("language({op_minus_minus_gt(op_bang_bang((x : Num), (p : Form)), (q : Form))}) == language({op_q_q(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_bang_bang(x, p)), FV(q))))), V), p), q))})"), t437))
 }
-
-///|
-let prenex_left_forall_language_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEFT_FORALL_LANGUAGE")
 
 ///|
 /// `PRENEX_LEFT_FORALL_LANGUAGE`
 pub fn prenex_left_forall_language() -> @kernel.Thm {
-  prenex_left_forall_language_c.get()
+  thm_store.get("PRENEX_LEFT_FORALL_LANGUAGE")
 }
 
 ///|
@@ -1119,16 +999,13 @@ pub fn prenex_left_forall_language() -> @kernel.Thm {
 fn step_38() -> Unit raise {
   let t438 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@pair.pair_eq(), @fol.language_1()]))(@fol.formsubst_language_rename())]))
   let t439 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.language_1(), @fol.functions_form(), @fol.predicates_form(), @fol.exists_def(), @fol.not_def(), @sets.union_empty()])), t438)
-  prenex_left_exists_language_c.set(@tactics.prove(@term_syntax.parse_term("language({op_minus_minus_gt(op_q_q((x : Num), (p : Form)), (q : Form))}) == language({op_bang_bang(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))))), V), p), q))})"), t439))
+  thm_store.set("PRENEX_LEFT_EXISTS_LANGUAGE", @tactics.prove(@term_syntax.parse_term("language({op_minus_minus_gt(op_q_q((x : Num), (p : Form)), (q : Form))}) == language({op_bang_bang(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))), op_minus_minus_gt(formsubst(valmod((x, V(VARIANT(UNION(FV(op_q_q(x, p)), FV(q))))), V), p), q))})"), t439))
 }
-
-///|
-let prenex_left_exists_language_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEFT_EXISTS_LANGUAGE")
 
 ///|
 /// `PRENEX_LEFT_EXISTS_LANGUAGE`
 pub fn prenex_left_exists_language() -> @kernel.Thm {
-  prenex_left_exists_language_c.get()
+  thm_store.get("PRENEX_LEFT_EXISTS_LANGUAGE")
 }
 
 ///|
@@ -1137,16 +1014,13 @@ fn step_39() -> Unit raise {
   let t441 = @simp.asm_simp_tac(@list.List([@fol.holds_v1()]))
   let t440 = @simp.asm_rewrite_tac(@list.List([@fol.fv(), @fol.functions_form(), @fol.predicates_form()]))
   let t442 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.language_1(), @pair.pair_eq()])), @tactics.strip_tac), t440), t441)
-  prenex_lemma_forall_c.set(@tactics.prove(@term_syntax.parse_term("(P : Bool) && FV((r1 : Form)) == FV((r2 : Form)) && language({r1}) == language({r2}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, (p : Form)) == holds(M, v, (q : Form))) → P && FV(op_bang_bang((z : Num), r1)) == FV(op_bang_bang(z, r2)) && language({op_bang_bang(z, r1)}) == language({op_bang_bang(z, r2)}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, op_bang_bang((x : Num), p)) == holds(M, v, op_bang_bang(x, q)))"), t442))
+  thm_store.set("PRENEX_LEMMA_FORALL", @tactics.prove(@term_syntax.parse_term("(P : Bool) && FV((r1 : Form)) == FV((r2 : Form)) && language({r1}) == language({r2}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, (p : Form)) == holds(M, v, (q : Form))) → P && FV(op_bang_bang((z : Num), r1)) == FV(op_bang_bang(z, r2)) && language({op_bang_bang(z, r1)}) == language({op_bang_bang(z, r2)}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, op_bang_bang((x : Num), p)) == holds(M, v, op_bang_bang(x, q)))"), t442))
 }
-
-///|
-let prenex_lemma_forall_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEMMA_FORALL")
 
 ///|
 /// `PRENEX_LEMMA_FORALL`
 pub fn prenex_lemma_forall() -> @kernel.Thm {
-  prenex_lemma_forall_c.get()
+  thm_store.get("PRENEX_LEMMA_FORALL")
 }
 
 ///|
@@ -1156,16 +1030,13 @@ fn step_40() -> Unit raise {
   let t444 = @simp.asm_simp_tac(@list.List([@fol.holds_v1()]))
   let t443 = @simp.asm_rewrite_tac(@list.List([@fol.fv(), @fol.fv_exists()]))
   let t446 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.language_1(), @pair.pair_eq()])), @tactics.strip_tac), t443), t444), t445)
-  prenex_lemma_exists_c.set(@tactics.prove(@term_syntax.parse_term("(P : Bool) && FV((r1 : Form)) == FV((r2 : Form)) && language({r1}) == language({r2}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, (p : Form)) == holds(M, v, (q : Form))) → P && FV(op_q_q((z : Num), r1)) == FV(op_q_q(z, r2)) && language({op_q_q(z, r1)}) == language({op_q_q(z, r2)}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, op_q_q((x : Num), p)) == holds(M, v, op_q_q(x, q)))"), t446))
+  thm_store.set("PRENEX_LEMMA_EXISTS", @tactics.prove(@term_syntax.parse_term("(P : Bool) && FV((r1 : Form)) == FV((r2 : Form)) && language({r1}) == language({r2}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, (p : Form)) == holds(M, v, (q : Form))) → P && FV(op_q_q((z : Num), r1)) == FV(op_q_q(z, r2)) && language({op_q_q(z, r1)}) == language({op_q_q(z, r2)}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, op_q_q((x : Num), p)) == holds(M, v, op_q_q(x, q)))"), t446))
 }
-
-///|
-let prenex_lemma_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEMMA_EXISTS")
 
 ///|
 /// `PRENEX_LEMMA_EXISTS`
 pub fn prenex_lemma_exists() -> @kernel.Thm {
-  prenex_lemma_exists_c.get()
+  thm_store.get("PRENEX_LEMMA_EXISTS")
 }
 
 ///|
@@ -1204,16 +1075,13 @@ fn step_41() -> Unit raise {
     let th = x447
     @meson.meson_tac(@list.List([th]))
   }), @tactics.gen_tac), @tactics.disch_tac), t449), @tactics.gen_tac), @tactics.disch_tac), @tactics.gen_tac), @tactics.strip_tac), t453), t454), t455), t456), t457), t458), t459), t461), t462), t463), t464), t465), t466), t471), t472), @int.arith_tac)
-  prenex_right_thm_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ q : Form, qfree(p) && prenex(q) → prenex(Prenex_right(p, q)) && FV(Prenex_right(p, q)) == FV(op_minus_minus_gt(p, q)) && language({Prenex_right(p, q)}) == language({op_minus_minus_gt(p, q)}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, Prenex_right(p, q)) == holds(M, v, op_minus_minus_gt(p, q)))"), t473))
+  thm_store.set("PRENEX_RIGHT_THM", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ q : Form, qfree(p) && prenex(q) → prenex(Prenex_right(p, q)) && FV(Prenex_right(p, q)) == FV(op_minus_minus_gt(p, q)) && language({Prenex_right(p, q)}) == language({op_minus_minus_gt(p, q)}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, Prenex_right(p, q)) == holds(M, v, op_minus_minus_gt(p, q)))"), t473))
 }
-
-///|
-let prenex_right_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_RIGHT_THM")
 
 ///|
 /// `PRENEX_RIGHT_THM`
 pub fn prenex_right_thm() -> @kernel.Thm {
-  prenex_right_thm_c.get()
+  thm_store.get("PRENEX_RIGHT_THM")
 }
 
 ///|
@@ -1254,16 +1122,13 @@ fn step_42() -> Unit raise {
     let th = x474
     @meson.meson_tac(@list.List([th]))
   }), @tactics.gen_tac), @tactics.disch_tac), t476), @tactics.gen_tac), @tactics.disch_tac), @tactics.gen_tac), @tactics.strip_tac), t480), t483), t484), t485), t486), t487), t488), t490), t491), t492), t493), t494), t495), t500), t501), @int.arith_tac)
-  prenex_left_thm_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ q : Form, prenex(p) && prenex(q) → prenex(Prenex_left(p, q)) && FV(Prenex_left(p, q)) == FV(op_minus_minus_gt(p, q)) && language({Prenex_left(p, q)}) == language({op_minus_minus_gt(p, q)}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, Prenex_left(p, q)) == holds(M, v, op_minus_minus_gt(p, q)))"), t502))
+  thm_store.set("PRENEX_LEFT_THM", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ q : Form, prenex(p) && prenex(q) → prenex(Prenex_left(p, q)) && FV(Prenex_left(p, q)) == FV(op_minus_minus_gt(p, q)) && language({Prenex_left(p, q)}) == language({op_minus_minus_gt(p, q)}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, Prenex_left(p, q)) == holds(M, v, op_minus_minus_gt(p, q)))"), t502))
 }
-
-///|
-let prenex_left_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_LEFT_THM")
 
 ///|
 /// `PRENEX_LEFT_THM`
 pub fn prenex_left_thm() -> @kernel.Thm {
-  prenex_left_thm_c.get()
+  thm_store.get("PRENEX_LEFT_THM")
 }
 
 ///|
@@ -1276,16 +1141,13 @@ fn step_43() -> Unit raise {
   let t504 = @simp.rewrite_tac(@list.List([@fol.holds_v1()]))
   let t503 = @simp.rewrite_tac(@list.List([prenex(), prenex_def()]))
   let t509 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@fol.form_induction()), t503), t504), t505), t506), t507), t508)
-  prenex_thm_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, prenex(Prenex(p)) && FV(Prenex(p)) == FV(p) && language({Prenex(p)}) == language({p}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, Prenex(p)) == holds(M, v, p))"), t509))
+  thm_store.set("PRENEX_THM", @tactics.prove(@term_syntax.parse_term("∀ p : Form, prenex(Prenex(p)) && FV(Prenex(p)) == FV(p) && language({Prenex(p)}) == language({p}) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, !(Dom(M) == {}) → holds(M, v, Prenex(p)) == holds(M, v, p))"), t509))
 }
-
-///|
-let prenex_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRENEX_THM")
 
 ///|
 /// `PRENEX_THM`
 pub fn prenex_thm() -> @kernel.Thm {
-  prenex_thm_c.get()
+  thm_store.get("PRENEX_THM")
 }
 
 ///|

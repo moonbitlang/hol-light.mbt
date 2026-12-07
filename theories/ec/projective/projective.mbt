@@ -1,123 +1,102 @@
 // Translated from upstream EC/projective.ml; edit this file directly.
 
 ///|
-/// projective_point
-fn step_1() -> Unit raise {
-  projective_point_c.set(@define.define_(@term_syntax.parse_term("(projective_point : (Ring[_], (_, _, _)) -> Bool)((f : Ring[_]), ((x : _), (y : _), (z : _))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(z, ring_carrier(f)))")))
-}
+let thm_store : @theory.Store = @theory.store("EC/projective")
 
 ///|
-let projective_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projective_point")
+/// projective_point
+fn step_1() -> Unit raise {
+  thm_store.set("projective_point", @define.define_(@term_syntax.parse_term("(projective_point : (Ring[_], (_, _, _)) -> Bool)((f : Ring[_]), ((x : _), (y : _), (z : _))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(z, ring_carrier(f)))")))
+}
 
 ///|
 /// `projective_point`
 pub fn projective_point() -> @kernel.Thm {
-  projective_point_c.get()
+  thm_store.get("projective_point")
 }
 
 ///|
 /// projective_curve
 fn step_2() -> Unit raise {
-  projective_curve_c.set(@define.define_(@term_syntax.parse_term("(projective_curve : ((Ring[A], A, A), (A, A, A)) -> Bool)(((f : Ring[A]), (a : A), (b : A)), ((x : A), (y : A), (z : A))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(z, ring_carrier(f)) && ring_mul(f, ring_pow(f, y, 2), z) == ring_add(f, ring_pow(f, x, 3), ring_add(f, ring_mul(f, a, ring_mul(f, x, ring_pow(f, z, 2))), ring_mul(f, b, ring_pow(f, z, 3)))))")))
+  thm_store.set("projective_curve", @define.define_(@term_syntax.parse_term("(projective_curve : ((Ring[A], A, A), (A, A, A)) -> Bool)(((f : Ring[A]), (a : A), (b : A)), ((x : A), (y : A), (z : A))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(z, ring_carrier(f)) && ring_mul(f, ring_pow(f, y, 2), z) == ring_add(f, ring_pow(f, x, 3), ring_add(f, ring_mul(f, a, ring_mul(f, x, ring_pow(f, z, 2))), ring_mul(f, b, ring_pow(f, z, 3)))))")))
 }
-
-///|
-let projective_curve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projective_curve")
 
 ///|
 /// `projective_curve`
 pub fn projective_curve() -> @kernel.Thm {
-  projective_curve_c.get()
+  thm_store.get("projective_curve")
 }
 
 ///|
 /// weierstrass_of_projective
 fn step_3() -> Unit raise {
-  weierstrass_of_projective_c.set(@define.define_(@term_syntax.parse_term("(weierstrass_of_projective : (Ring[A], (A, A, A)) -> Option[(A, A)])((f : Ring[A]), ((x : A), (y : A), (z : A))) == (if z == ring_0(f) { NONE } else { SOME((ring_div(f, x, z), ring_div(f, y, z))) })")))
+  thm_store.set("weierstrass_of_projective", @define.define_(@term_syntax.parse_term("(weierstrass_of_projective : (Ring[A], (A, A, A)) -> Option[(A, A)])((f : Ring[A]), ((x : A), (y : A), (z : A))) == (if z == ring_0(f) { NONE } else { SOME((ring_div(f, x, z), ring_div(f, y, z))) })")))
 }
-
-///|
-let weierstrass_of_projective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weierstrass_of_projective")
 
 ///|
 /// `weierstrass_of_projective`
 pub fn weierstrass_of_projective() -> @kernel.Thm {
-  weierstrass_of_projective_c.get()
+  thm_store.get("weierstrass_of_projective")
 }
 
 ///|
 /// projective_of_weierstrass
 fn step_4() -> Unit raise {
-  projective_of_weierstrass_c.set(@define.define_(@term_syntax.parse_term("(projective_of_weierstrass : (Ring[A], Option[(A, A)]) -> (A, A, A))((f : Ring[A]), NONE) == (ring_0(f), ring_1(f), ring_0(f)) && projective_of_weierstrass(f, SOME(((x : A), (y : A)))) == (x, y, ring_1(f))")))
+  thm_store.set("projective_of_weierstrass", @define.define_(@term_syntax.parse_term("(projective_of_weierstrass : (Ring[A], Option[(A, A)]) -> (A, A, A))((f : Ring[A]), NONE) == (ring_0(f), ring_1(f), ring_0(f)) && projective_of_weierstrass(f, SOME(((x : A), (y : A)))) == (x, y, ring_1(f))")))
 }
-
-///|
-let projective_of_weierstrass_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projective_of_weierstrass")
 
 ///|
 /// `projective_of_weierstrass`
 pub fn projective_of_weierstrass() -> @kernel.Thm {
-  projective_of_weierstrass_c.get()
+  thm_store.get("projective_of_weierstrass")
 }
 
 ///|
 /// projective_eq
 fn step_5() -> Unit raise {
-  projective_eq_c.set(@define.define_(@term_syntax.parse_term("(projective_eq : (Ring[A], (A, A, A), (A, A, A)) -> Bool)((f : Ring[A]), ((x : A), (y : A), (z : A)), ((x' : A), (y' : A), (z' : A))) == ((z == ring_0(f)) == (z' == ring_0(f)) && ring_mul(f, x, z') == ring_mul(f, x', z) && ring_mul(f, y, z') == ring_mul(f, y', z))")))
+  thm_store.set("projective_eq", @define.define_(@term_syntax.parse_term("(projective_eq : (Ring[A], (A, A, A), (A, A, A)) -> Bool)((f : Ring[A]), ((x : A), (y : A), (z : A)), ((x' : A), (y' : A), (z' : A))) == ((z == ring_0(f)) == (z' == ring_0(f)) && ring_mul(f, x, z') == ring_mul(f, x', z) && ring_mul(f, y, z') == ring_mul(f, y', z))")))
 }
-
-///|
-let projective_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projective_eq")
 
 ///|
 /// `projective_eq`
 pub fn projective_eq() -> @kernel.Thm {
-  projective_eq_c.get()
+  thm_store.get("projective_eq")
 }
 
 ///|
 /// projective_0
 fn step_6() -> Unit raise {
-  projective_0_c.set(@pair.new_definition(@term_syntax.parse_term("(projective_0 : ((Ring[A], A, A)) -> (A, A, A))(((f : Ring[A]), (a : A), (b : A))) == (ring_0(f), ring_1(f), ring_0(f))")))
+  thm_store.set("projective_0", @pair.new_definition(@term_syntax.parse_term("(projective_0 : ((Ring[A], A, A)) -> (A, A, A))(((f : Ring[A]), (a : A), (b : A))) == (ring_0(f), ring_1(f), ring_0(f))")))
 }
-
-///|
-let projective_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projective_0")
 
 ///|
 /// `projective_0`
 pub fn projective_0() -> @kernel.Thm {
-  projective_0_c.get()
+  thm_store.get("projective_0")
 }
 
 ///|
 /// projective_neg
 fn step_7() -> Unit raise {
-  projective_neg_c.set(@pair.new_definition(@term_syntax.parse_term("(projective_neg : ((Ring[A], A, A), (A, A, A)) -> (A, A, A))(((f : Ring[A]), (a : A), (b : A)), ((x : A), (y : A), (z : A))) == (x, ring_neg(f, y), z)")))
+  thm_store.set("projective_neg", @pair.new_definition(@term_syntax.parse_term("(projective_neg : ((Ring[A], A, A), (A, A, A)) -> (A, A, A))(((f : Ring[A]), (a : A), (b : A)), ((x : A), (y : A), (z : A))) == (x, ring_neg(f, y), z)")))
 }
-
-///|
-let projective_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projective_neg")
 
 ///|
 /// `projective_neg`
 pub fn projective_neg() -> @kernel.Thm {
-  projective_neg_c.get()
+  thm_store.get("projective_neg")
 }
 
 ///|
 /// projective_add
 fn step_8() -> Unit raise {
-  projective_add_c.set(@pair.new_definition(@term_syntax.parse_term("(projective_add : ((Ring[_], _, _), (_, _, _), (_, _, _)) -> (_, _, _))(((f : Ring[_]), (a : _), (b : _)), ((x1 : _), (y1 : _), (z1 : _)), ((x2 : _), (y2 : _), (z2 : _))) == (if z1 == ring_0(f) { (x2, y2, z2) } else { if z2 == ring_0(f) { (x1, y1, z1) } else { if projective_eq(f, (x1, y1, z1), (x2, y2, z2)) { LET((t : _) => (u : _) => LET_END(LET((v : _) => LET_END(LET((w : _) => LET_END((ring_mul(f, ring_of_num(f, 2), ring_mul(f, u, w)), ring_sub(f, ring_mul(f, t, ring_sub(f, ring_mul(f, ring_of_num(f, 4), v), w)), ring_mul(f, ring_of_num(f, 8), ring_mul(f, ring_pow(f, y1, 2), ring_pow(f, u, 2)))), ring_mul(f, ring_of_num(f, 8), ring_pow(f, u, 3)))), ring_sub(f, ring_pow(f, t, 2), ring_mul(f, ring_of_num(f, 8), v)))), ring_mul(f, u, ring_mul(f, x1, y1)))), ring_add(f, ring_mul(f, a, ring_pow(f, z1, 2)), ring_mul(f, ring_of_num(f, 3), ring_pow(f, x1, 2))), ring_mul(f, y1, z1)) } else { if projective_eq(f, projective_neg((f, a, b), (x1, y1, z1)), (x2, y2, z2)) { projective_0((f, a, b)) } else { LET((u : _) => (v : _) => LET_END(LET((w : _) => LET_END((ring_mul(f, v, w), ring_sub(f, ring_mul(f, u, ring_sub(f, ring_mul(f, ring_pow(f, v, 2), ring_mul(f, x1, z2)), w)), ring_mul(f, ring_pow(f, v, 3), ring_mul(f, y1, z2))), ring_mul(f, ring_pow(f, v, 3), ring_mul(f, z1, z2)))), ring_sub(f, ring_sub(f, ring_mul(f, ring_pow(f, u, 2), ring_mul(f, z1, z2)), ring_pow(f, v, 3)), ring_mul(f, ring_of_num(f, 2), ring_mul(f, ring_pow(f, v, 2), ring_mul(f, x1, z2)))))), ring_sub(f, ring_mul(f, y2, z1), ring_mul(f, y1, z2)), ring_sub(f, ring_mul(f, x2, z1), ring_mul(f, x1, z2))) } } } })")))
+  thm_store.set("projective_add", @pair.new_definition(@term_syntax.parse_term("(projective_add : ((Ring[_], _, _), (_, _, _), (_, _, _)) -> (_, _, _))(((f : Ring[_]), (a : _), (b : _)), ((x1 : _), (y1 : _), (z1 : _)), ((x2 : _), (y2 : _), (z2 : _))) == (if z1 == ring_0(f) { (x2, y2, z2) } else { if z2 == ring_0(f) { (x1, y1, z1) } else { if projective_eq(f, (x1, y1, z1), (x2, y2, z2)) { LET((t : _) => (u : _) => LET_END(LET((v : _) => LET_END(LET((w : _) => LET_END((ring_mul(f, ring_of_num(f, 2), ring_mul(f, u, w)), ring_sub(f, ring_mul(f, t, ring_sub(f, ring_mul(f, ring_of_num(f, 4), v), w)), ring_mul(f, ring_of_num(f, 8), ring_mul(f, ring_pow(f, y1, 2), ring_pow(f, u, 2)))), ring_mul(f, ring_of_num(f, 8), ring_pow(f, u, 3)))), ring_sub(f, ring_pow(f, t, 2), ring_mul(f, ring_of_num(f, 8), v)))), ring_mul(f, u, ring_mul(f, x1, y1)))), ring_add(f, ring_mul(f, a, ring_pow(f, z1, 2)), ring_mul(f, ring_of_num(f, 3), ring_pow(f, x1, 2))), ring_mul(f, y1, z1)) } else { if projective_eq(f, projective_neg((f, a, b), (x1, y1, z1)), (x2, y2, z2)) { projective_0((f, a, b)) } else { LET((u : _) => (v : _) => LET_END(LET((w : _) => LET_END((ring_mul(f, v, w), ring_sub(f, ring_mul(f, u, ring_sub(f, ring_mul(f, ring_pow(f, v, 2), ring_mul(f, x1, z2)), w)), ring_mul(f, ring_pow(f, v, 3), ring_mul(f, y1, z2))), ring_mul(f, ring_pow(f, v, 3), ring_mul(f, z1, z2)))), ring_sub(f, ring_sub(f, ring_mul(f, ring_pow(f, u, 2), ring_mul(f, z1, z2)), ring_pow(f, v, 3)), ring_mul(f, ring_of_num(f, 2), ring_mul(f, ring_pow(f, v, 2), ring_mul(f, x1, z2)))))), ring_sub(f, ring_mul(f, y2, z1), ring_mul(f, y1, z2)), ring_sub(f, ring_mul(f, x2, z1), ring_mul(f, x1, z2))) } } } })")))
 }
-
-///|
-let projective_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projective_add")
 
 ///|
 /// `projective_add`
 pub fn projective_add() -> @kernel.Thm {
-  projective_add_c.get()
+  thm_store.get("projective_add")
 }
 
 ///|
@@ -125,16 +104,13 @@ pub fn projective_add() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t1 = @simp.simp_tac(@list.List([projective_curve(), projective_point()]))
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm()])), t1)
-  projective_curve_imp_point_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ b : _, ∀ p : (_, _, _), projective_curve((f, a, b), p) → projective_point(f, p)"), t2))
+  thm_store.set("PROJECTIVE_CURVE_IMP_POINT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ b : _, ∀ p : (_, _, _), projective_curve((f, a, b), p) → projective_point(f, p)"), t2))
 }
-
-///|
-let projective_curve_imp_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_CURVE_IMP_POINT")
 
 ///|
 /// `PROJECTIVE_CURVE_IMP_POINT`
 pub fn projective_curve_imp_point() -> @kernel.Thm {
-  projective_curve_imp_point_c.get()
+  thm_store.get("PROJECTIVE_CURVE_IMP_POINT")
 }
 
 ///|
@@ -143,32 +119,26 @@ fn step_10() -> Unit raise {
   let t4 = @simp.simp_tac(@list.List([projective_point(), @ringtheory.ring_0_v1(), @ringtheory.ring_1_v1()]))
   let t3 = @simp.rewrite_tac(@list.List([@weierstrass.weierstrass_point(), projective_of_weierstrass()]))
   let t5 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm()])), t3), t4)
-  projective_of_weierstrass_point_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], projective_point(f, projective_of_weierstrass(f, p)) == weierstrass_point(f, p)"), t5))
+  thm_store.set("PROJECTIVE_OF_WEIERSTRASS_POINT_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], projective_point(f, projective_of_weierstrass(f, p)) == weierstrass_point(f, p)"), t5))
 }
-
-///|
-let projective_of_weierstrass_point_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_OF_WEIERSTRASS_POINT_EQ")
 
 ///|
 /// `PROJECTIVE_OF_WEIERSTRASS_POINT_EQ`
 pub fn projective_of_weierstrass_point_eq() -> @kernel.Thm {
-  projective_of_weierstrass_point_eq_c.get()
+  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_POINT_EQ")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_POINT
 fn step_11() -> Unit raise {
   let t6 = @simp.rewrite_tac(@list.List([projective_of_weierstrass_point_eq()]))
-  projective_of_weierstrass_point_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], weierstrass_point(f, p) → projective_point(f, projective_of_weierstrass(f, p))"), t6))
+  thm_store.set("PROJECTIVE_OF_WEIERSTRASS_POINT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], weierstrass_point(f, p) → projective_point(f, projective_of_weierstrass(f, p))"), t6))
 }
-
-///|
-let projective_of_weierstrass_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_OF_WEIERSTRASS_POINT")
 
 ///|
 /// `PROJECTIVE_OF_WEIERSTRASS_POINT`
 pub fn projective_of_weierstrass_point() -> @kernel.Thm {
-  projective_of_weierstrass_point_c.get()
+  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_POINT")
 }
 
 ///|
@@ -177,16 +147,13 @@ fn step_12() -> Unit raise {
   let t8 = @simp.asm_simp_tac(@list.List([@weierstrass.weierstrass_point(), @ringtheory.ring_div_v1()]))
   let t7 = @tactics.repeat_tac(@tactics.gen_tac)
   let t9 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@pair.forall_pair_thm(), weierstrass_of_projective(), projective_point()])), t7), @class.cond_cases_tac), t8)
-  weierstrass_of_projective_point_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : (A, A, A), projective_point(f, p) → weierstrass_point(f, weierstrass_of_projective(f, p))"), t9))
+  thm_store.set("WEIERSTRASS_OF_PROJECTIVE_POINT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : (A, A, A), projective_point(f, p) → weierstrass_point(f, weierstrass_of_projective(f, p))"), t9))
 }
-
-///|
-let weierstrass_of_projective_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_OF_PROJECTIVE_POINT")
 
 ///|
 /// `WEIERSTRASS_OF_PROJECTIVE_POINT`
 pub fn weierstrass_of_projective_point() -> @kernel.Thm {
-  weierstrass_of_projective_point_c.get()
+  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_POINT")
 }
 
 ///|
@@ -195,16 +162,13 @@ fn step_13() -> Unit raise {
   let t11 = @simp.simp_tac(@list.List([@pair.pair_eq()]))
   let t10 = @simp.rewrite_tac(@list.List([projective_of_weierstrass(), @ind_types.option_distinct(), @ind_types.option_inj()]))
   let t12 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), @ringtheory.field()])), t10), t11)
-  projective_of_weierstrass_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) → (projective_of_weierstrass(f, p) == projective_of_weierstrass(f, q)) == (p == q)"), t12))
+  thm_store.set("PROJECTIVE_OF_WEIERSTRASS_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) → (projective_of_weierstrass(f, p) == projective_of_weierstrass(f, q)) == (p == q)"), t12))
 }
-
-///|
-let projective_of_weierstrass_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_OF_WEIERSTRASS_EQ")
 
 ///|
 /// `PROJECTIVE_OF_WEIERSTRASS_EQ`
 pub fn projective_of_weierstrass_eq() -> @kernel.Thm {
-  projective_of_weierstrass_eq_c.get()
+  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_EQ")
 }
 
 ///|
@@ -235,16 +199,13 @@ fn step_14() -> Unit raise {
       })(x27))
     })(x28)(x28)
   }), t29)
-  weierstrass_of_projective_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : (A, A, A), ∀ q : (A, A, A), field(f) && projective_point(f, p) && projective_point(f, q) → (weierstrass_of_projective(f, p) == weierstrass_of_projective(f, q)) == projective_eq(f, p, q)"), t30))
+  thm_store.set("WEIERSTRASS_OF_PROJECTIVE_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : (A, A, A), ∀ q : (A, A, A), field(f) && projective_point(f, p) && projective_point(f, q) → (weierstrass_of_projective(f, p) == weierstrass_of_projective(f, q)) == projective_eq(f, p, q)"), t30))
 }
-
-///|
-let weierstrass_of_projective_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_OF_PROJECTIVE_EQ")
 
 ///|
 /// `WEIERSTRASS_OF_PROJECTIVE_EQ`
 pub fn weierstrass_of_projective_eq() -> @kernel.Thm {
-  weierstrass_of_projective_eq_c.get()
+  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_EQ")
 }
 
 ///|
@@ -252,32 +213,26 @@ pub fn weierstrass_of_projective_eq() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t31 = @simp.simp_tac(@list.List([weierstrass_of_projective(), projective_of_weierstrass(), @weierstrass.weierstrass_point(), @ringtheory.ring_div_1()]))
   let t32 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), @ringtheory.field()])), t31)
-  weierstrass_of_projective_of_weierstrass_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], field(f) && weierstrass_point(f, p) → weierstrass_of_projective(f, projective_of_weierstrass(f, p)) == p"), t32))
+  thm_store.set("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], field(f) && weierstrass_point(f, p) → weierstrass_of_projective(f, projective_of_weierstrass(f, p)) == p"), t32))
 }
-
-///|
-let weierstrass_of_projective_of_weierstrass_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS")
 
 ///|
 /// `WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS`
 pub fn weierstrass_of_projective_of_weierstrass() -> @kernel.Thm {
-  weierstrass_of_projective_of_weierstrass_c.get()
+  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE
 fn step_16() -> Unit raise {
   let t33 = @simp.simp_tac(@list.List([@equal.gsym(weierstrass_of_projective_eq()), weierstrass_of_projective_of_weierstrass(), projective_of_weierstrass_point_eq(), weierstrass_of_projective_point()]))
-  projective_of_weierstrass_of_projective_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : (A, A, A), field(f) && projective_point(f, p) → projective_eq(f, projective_of_weierstrass(f, weierstrass_of_projective(f, p)), p)"), t33))
+  thm_store.set("PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : (A, A, A), field(f) && projective_point(f, p) → projective_eq(f, projective_of_weierstrass(f, weierstrass_of_projective(f, p)), p)"), t33))
 }
-
-///|
-let projective_of_weierstrass_of_projective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE")
 
 ///|
 /// `PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE`
 pub fn projective_of_weierstrass_of_projective() -> @kernel.Thm {
-  projective_of_weierstrass_of_projective_c.get()
+  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE")
 }
 
 ///|
@@ -304,32 +259,26 @@ fn step_17() -> Unit raise {
       })(x44))
     })(x45)(x45)
   }), t46)
-  projective_of_weierstrass_curve_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) → projective_curve((f, a, b), projective_of_weierstrass(f, p)) == weierstrass_curve((f, a, b), p)"), t47))
+  thm_store.set("PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) → projective_curve((f, a, b), projective_of_weierstrass(f, p)) == weierstrass_curve((f, a, b), p)"), t47))
 }
-
-///|
-let projective_of_weierstrass_curve_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ")
 
 ///|
 /// `PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ`
 pub fn projective_of_weierstrass_curve_eq() -> @kernel.Thm {
-  projective_of_weierstrass_curve_eq_c.get()
+  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_CURVE
 fn step_18() -> Unit raise {
   let t48 = @meson.meson_tac(@list.List([projective_of_weierstrass_curve_eq(), @weierstrass.weierstrass_curve_imp_point()]))
-  projective_of_weierstrass_curve_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) → projective_curve((f, a, b), projective_of_weierstrass(f, p))"), t48))
+  thm_store.set("PROJECTIVE_OF_WEIERSTRASS_CURVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) → projective_curve((f, a, b), projective_of_weierstrass(f, p))"), t48))
 }
-
-///|
-let projective_of_weierstrass_curve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_OF_WEIERSTRASS_CURVE")
 
 ///|
 /// `PROJECTIVE_OF_WEIERSTRASS_CURVE`
 pub fn projective_of_weierstrass_curve() -> @kernel.Thm {
-  projective_of_weierstrass_curve_c.get()
+  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_CURVE")
 }
 
 ///|
@@ -366,16 +315,13 @@ fn step_19() -> Unit raise {
       })(x66))
     })(x67)(x67)
   }), t68)
-  weierstrass_of_projective_curve_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_curve((f, a, b), p) → weierstrass_curve((f, a, b), weierstrass_of_projective(f, p))"), t69))
+  thm_store.set("WEIERSTRASS_OF_PROJECTIVE_CURVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_curve((f, a, b), p) → weierstrass_curve((f, a, b), weierstrass_of_projective(f, p))"), t69))
 }
-
-///|
-let weierstrass_of_projective_curve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_OF_PROJECTIVE_CURVE")
 
 ///|
 /// `WEIERSTRASS_OF_PROJECTIVE_CURVE`
 pub fn weierstrass_of_projective_curve() -> @kernel.Thm {
-  weierstrass_of_projective_curve_c.get()
+  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_CURVE")
 }
 
 ///|
@@ -401,16 +347,13 @@ fn step_20() -> Unit raise {
       })(x79))
     })(x80)(x80)
   }), t81)
-  projective_point_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) → projective_point(f, projective_neg((f, a, b), p))"), t82))
+  thm_store.set("PROJECTIVE_POINT_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) → projective_point(f, projective_neg((f, a, b), p))"), t82))
 }
-
-///|
-let projective_point_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_POINT_NEG")
 
 ///|
 /// `PROJECTIVE_POINT_NEG`
 pub fn projective_point_neg() -> @kernel.Thm {
-  projective_point_neg_c.get()
+  thm_store.get("PROJECTIVE_POINT_NEG")
 }
 
 ///|
@@ -436,16 +379,13 @@ fn step_21() -> Unit raise {
       })(x92))
     })(x93)(x93)
   }), t94)
-  projective_curve_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_curve((f, a, b), p) → projective_curve((f, a, b), projective_neg((f, a, b), p))"), t95))
+  thm_store.set("PROJECTIVE_CURVE_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_curve((f, a, b), p) → projective_curve((f, a, b), projective_neg((f, a, b), p))"), t95))
 }
-
-///|
-let projective_curve_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_CURVE_NEG")
 
 ///|
 /// `PROJECTIVE_CURVE_NEG`
 pub fn projective_curve_neg() -> @kernel.Thm {
-  projective_curve_neg_c.get()
+  thm_store.get("PROJECTIVE_CURVE_NEG")
 }
 
 ///|
@@ -454,16 +394,13 @@ fn step_22() -> Unit raise {
   let t97 = @simp.asm_rewrite_tac(@list.List([@weierstrass.weierstrass_neg(), @ind_types.option_inj(), @pair.pair_eq()]))
   let t96 = @tactics.repeat_tac(@tactics.strip_tac)
   let t98 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), projective_neg(), weierstrass_of_projective(), projective_point()])), t96), @class.cond_cases_tac), t97), @ringtheory.field_tac)
-  weierstrass_of_projective_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) → weierstrass_of_projective(f, projective_neg((f, a, b), p)) == weierstrass_neg((f, a, b), weierstrass_of_projective(f, p))"), t98))
+  thm_store.set("WEIERSTRASS_OF_PROJECTIVE_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) → weierstrass_of_projective(f, projective_neg((f, a, b), p)) == weierstrass_neg((f, a, b), weierstrass_of_projective(f, p))"), t98))
 }
-
-///|
-let weierstrass_of_projective_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_OF_PROJECTIVE_NEG")
 
 ///|
 /// `WEIERSTRASS_OF_PROJECTIVE_NEG`
 pub fn weierstrass_of_projective_neg() -> @kernel.Thm {
-  weierstrass_of_projective_neg_c.get()
+  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_NEG")
 }
 
 ///|
@@ -483,48 +420,39 @@ fn step_23() -> Unit raise {
     }
   })))
   let t108 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t105), t106), t107)
-  projective_eq_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ p' : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) && projective_point(f, p') && projective_eq(f, p, p') → projective_eq(f, projective_neg((f, a, b), p), projective_neg((f, a, b), p'))"), t108))
+  thm_store.set("PROJECTIVE_EQ_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ p' : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) && projective_point(f, p') && projective_eq(f, p, p') → projective_eq(f, projective_neg((f, a, b), p), projective_neg((f, a, b), p'))"), t108))
 }
-
-///|
-let projective_eq_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_EQ_NEG")
 
 ///|
 /// `PROJECTIVE_EQ_NEG`
 pub fn projective_eq_neg() -> @kernel.Thm {
-  projective_eq_neg_c.get()
+  thm_store.get("PROJECTIVE_EQ_NEG")
 }
 
 ///|
 /// WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS
 fn step_24() -> Unit raise {
   let t109 = @simp.simp_tac(@list.List([weierstrass_of_projective_neg(), projective_of_weierstrass_point(), weierstrass_of_projective_of_weierstrass()]))
-  weierstrass_of_projective_neg_of_weierstrass_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) → weierstrass_of_projective(f, projective_neg((f, a, b), projective_of_weierstrass(f, p))) == weierstrass_neg((f, a, b), p)"), t109))
+  thm_store.set("WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) → weierstrass_of_projective(f, projective_neg((f, a, b), projective_of_weierstrass(f, p))) == weierstrass_neg((f, a, b), p)"), t109))
 }
-
-///|
-let weierstrass_of_projective_neg_of_weierstrass_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS")
 
 ///|
 /// `WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS`
 pub fn weierstrass_of_projective_neg_of_weierstrass() -> @kernel.Thm {
-  weierstrass_of_projective_neg_of_weierstrass_c.get()
+  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_NEG
 fn step_25() -> Unit raise {
   let t110 = @simp.simp_tac(@list.List([@equal.gsym(weierstrass_of_projective_eq()), projective_of_weierstrass_point(), projective_point_neg(), @weierstrass.weierstrass_point_neg(), weierstrass_of_projective_neg(), weierstrass_of_projective_of_weierstrass()]))
-  projective_of_weierstrass_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) → projective_eq(f, projective_of_weierstrass(f, weierstrass_neg((f, a, b), p)), projective_neg((f, a, b), projective_of_weierstrass(f, p)))"), t110))
+  thm_store.set("PROJECTIVE_OF_WEIERSTRASS_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) → projective_eq(f, projective_of_weierstrass(f, weierstrass_neg((f, a, b), p)), projective_neg((f, a, b), projective_of_weierstrass(f, p)))"), t110))
 }
-
-///|
-let projective_of_weierstrass_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_OF_WEIERSTRASS_NEG")
 
 ///|
 /// `PROJECTIVE_OF_WEIERSTRASS_NEG`
 pub fn projective_of_weierstrass_neg() -> @kernel.Thm {
-  projective_of_weierstrass_neg_c.get()
+  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_NEG")
 }
 
 ///|
@@ -535,16 +463,13 @@ fn step_26() -> Unit raise {
   let t112 = @tactics.try_tac(@ringtheory.ring_carrier_tac)
   let t111 = @tactics.repeat_tac(@tactics.strip_tac)
   let t115 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), projective_add(), projective_point(), projective_0(), projective_eq(), @pair.let_def(), @pair.let_end_def()])), t111), t112), t113), t114), @ringtheory.ring_carrier_tac)
-  projective_point_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ q : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) && projective_point(f, q) → projective_point(f, projective_add((f, a, b), p, q))"), t115))
+  thm_store.set("PROJECTIVE_POINT_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ q : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) && projective_point(f, q) → projective_point(f, projective_add((f, a, b), p, q))"), t115))
 }
-
-///|
-let projective_point_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_POINT_ADD")
 
 ///|
 /// `PROJECTIVE_POINT_ADD`
 pub fn projective_point_add() -> @kernel.Thm {
-  projective_point_add_c.get()
+  thm_store.get("PROJECTIVE_POINT_ADD")
 }
 
 ///|
@@ -573,16 +498,13 @@ fn step_27() -> Unit raise {
       })(x128))
     })(x129)(x129)
   }), t130)
-  projective_curve_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ q : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_curve((f, a, b), p) && projective_curve((f, a, b), q) → projective_curve((f, a, b), projective_add((f, a, b), p, q))"), t131))
+  thm_store.set("PROJECTIVE_CURVE_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ q : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_curve((f, a, b), p) && projective_curve((f, a, b), q) → projective_curve((f, a, b), projective_add((f, a, b), p, q))"), t131))
 }
-
-///|
-let projective_curve_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_CURVE_ADD")
 
 ///|
 /// `PROJECTIVE_CURVE_ADD`
 pub fn projective_curve_add() -> @kernel.Thm {
-  projective_curve_add_c.get()
+  thm_store.get("PROJECTIVE_CURVE_ADD")
 }
 
 ///|
@@ -617,16 +539,13 @@ fn step_28() -> Unit raise {
   let t139 = @term_syntax.parse_term("(a : A)")
   let t140 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(f : Ring[A])"), t139, t138, t137, t136, t135, t134, t133, t132]))
   let t158 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not23(), @pair.forall_pair_thm(), projective_point()])), t140), @tactics.strip_tac), t141), t143), t144), t145), t146), t147), t148), t149), t150), t151), t152), t157), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  weierstrass_of_projective_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ q : (A, A, A), field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) && projective_point(f, q) → weierstrass_of_projective(f, projective_add((f, a, b), p, q)) == weierstrass_add((f, a, b), weierstrass_of_projective(f, p), weierstrass_of_projective(f, q))"), t158))
+  thm_store.set("WEIERSTRASS_OF_PROJECTIVE_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ q : (A, A, A), field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) && projective_point(f, q) → weierstrass_of_projective(f, projective_add((f, a, b), p, q)) == weierstrass_add((f, a, b), weierstrass_of_projective(f, p), weierstrass_of_projective(f, q))"), t158))
 }
-
-///|
-let weierstrass_of_projective_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_OF_PROJECTIVE_ADD")
 
 ///|
 /// `WEIERSTRASS_OF_PROJECTIVE_ADD`
 pub fn weierstrass_of_projective_add() -> @kernel.Thm {
-  weierstrass_of_projective_add_c.get()
+  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_ADD")
 }
 
 ///|
@@ -646,48 +565,39 @@ fn step_29() -> Unit raise {
     }
   })))
   let t168 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t165), t166), t167)
-  projective_eq_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ p' : (A, A, A), ∀ q : (A, A, A), ∀ q' : (A, A, A), field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) && projective_point(f, p') && projective_point(f, q) && projective_point(f, q') && projective_eq(f, p, p') && projective_eq(f, q, q') → projective_eq(f, projective_add((f, a, b), p, q), projective_add((f, a, b), p', q'))"), t168))
+  thm_store.set("PROJECTIVE_EQ_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ p' : (A, A, A), ∀ q : (A, A, A), ∀ q' : (A, A, A), field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) && projective_point(f, p') && projective_point(f, q) && projective_point(f, q') && projective_eq(f, p, p') && projective_eq(f, q, q') → projective_eq(f, projective_add((f, a, b), p, q), projective_add((f, a, b), p', q'))"), t168))
 }
-
-///|
-let projective_eq_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_EQ_ADD")
 
 ///|
 /// `PROJECTIVE_EQ_ADD`
 pub fn projective_eq_add() -> @kernel.Thm {
-  projective_eq_add_c.get()
+  thm_store.get("PROJECTIVE_EQ_ADD")
 }
 
 ///|
 /// WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS
 fn step_30() -> Unit raise {
   let t169 = @simp.simp_tac(@list.List([weierstrass_of_projective_add(), projective_of_weierstrass_point(), weierstrass_of_projective_of_weierstrass()]))
-  weierstrass_of_projective_add_of_weierstrass_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) && weierstrass_point(f, q) → weierstrass_of_projective(f, projective_add((f, a, b), projective_of_weierstrass(f, p), projective_of_weierstrass(f, q))) == weierstrass_add((f, a, b), p, q)"), t169))
+  thm_store.set("WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) && weierstrass_point(f, q) → weierstrass_of_projective(f, projective_add((f, a, b), projective_of_weierstrass(f, p), projective_of_weierstrass(f, q))) == weierstrass_add((f, a, b), p, q)"), t169))
 }
-
-///|
-let weierstrass_of_projective_add_of_weierstrass_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS")
 
 ///|
 /// `WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS`
 pub fn weierstrass_of_projective_add_of_weierstrass() -> @kernel.Thm {
-  weierstrass_of_projective_add_of_weierstrass_c.get()
+  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_ADD
 fn step_31() -> Unit raise {
   let t170 = @simp.simp_tac(@list.List([@equal.gsym(weierstrass_of_projective_eq()), projective_of_weierstrass_point(), projective_point_add(), @weierstrass.weierstrass_point_add(), weierstrass_of_projective_add(), weierstrass_of_projective_of_weierstrass()]))
-  projective_of_weierstrass_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) && weierstrass_point(f, q) → projective_eq(f, projective_of_weierstrass(f, weierstrass_add((f, a, b), p, q)), projective_add((f, a, b), projective_of_weierstrass(f, p), projective_of_weierstrass(f, q)))"), t170))
+  thm_store.set("PROJECTIVE_OF_WEIERSTRASS_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) && weierstrass_point(f, q) → projective_eq(f, projective_of_weierstrass(f, weierstrass_add((f, a, b), p, q)), projective_add((f, a, b), projective_of_weierstrass(f, p), projective_of_weierstrass(f, q)))"), t170))
 }
-
-///|
-let projective_of_weierstrass_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_OF_WEIERSTRASS_ADD")
 
 ///|
 /// `PROJECTIVE_OF_WEIERSTRASS_ADD`
 pub fn projective_of_weierstrass_add() -> @kernel.Thm {
-  projective_of_weierstrass_add_c.get()
+  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_ADD")
 }
 
 ///|

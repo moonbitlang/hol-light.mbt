@@ -1,19 +1,19 @@
 // Translated from upstream Quaternions/qnormalizer.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Quaternions/qnormalizer")
+
+///|
 /// QUAT_MUL_HX_MUL_SYM
 fn step_1() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([@quaternion.quat_mul_assoc(), @quaternion.quat_mul_hx_sym()]))
-  quat_mul_hx_mul_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 4], ∀ y : Cart[Real, 4], ∀ a : Real, quat_mul(x, quat_mul(Hx(a), y)) == quat_mul(Hx(a), quat_mul(x, y))"), t1))
+  thm_store.set("QUAT_MUL_HX_MUL_SYM", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 4], ∀ y : Cart[Real, 4], ∀ a : Real, quat_mul(x, quat_mul(Hx(a), y)) == quat_mul(Hx(a), quat_mul(x, y))"), t1))
 }
-
-///|
-let quat_mul_hx_mul_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUAT_MUL_HX_MUL_SYM")
 
 ///|
 /// `QUAT_MUL_HX_MUL_SYM`
 pub fn quat_mul_hx_mul_sym() -> @kernel.Thm {
-  quat_mul_hx_mul_sym_c.get()
+  thm_store.get("QUAT_MUL_HX_MUL_SYM")
 }
 
 ///|

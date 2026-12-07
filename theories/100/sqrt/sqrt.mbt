@@ -1,6 +1,9 @@
 // Translated from upstream 100/sqrt.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/sqrt")
+
+///|
 /// IRRATIONAL_SQRT_NONSQUARE
 fn step_1() -> Unit raise {
   let t24 = @meson.asm_meson_tac(@list.List([@prime.exp_mult_exists(), @real.real_abs_zero(), @realax.real_of_num_eq()]))
@@ -35,16 +38,13 @@ fn step_1() -> Unit raise {
   })
   let t1 = @tactics.repeat_tac(@tactics.strip_tac)
   let t25 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@floor.rational()])), t1), t8), t9), t10), t14), t15), t21), @tactics.ants_tac), t22), t23), t24)
-  irrational_sqrt_nonsquare_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, rational(sqrt(real_of_num(n))) → (∃ m : Num, n == EXP(m, 2))"), t25))
+  thm_store.set("IRRATIONAL_SQRT_NONSQUARE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, rational(sqrt(real_of_num(n))) → (∃ m : Num, n == EXP(m, 2))"), t25))
 }
-
-///|
-let irrational_sqrt_nonsquare_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IRRATIONAL_SQRT_NONSQUARE")
 
 ///|
 /// `IRRATIONAL_SQRT_NONSQUARE`
 pub fn irrational_sqrt_nonsquare() -> @kernel.Thm {
-  irrational_sqrt_nonsquare_c.get()
+  thm_store.get("IRRATIONAL_SQRT_NONSQUARE")
 }
 
 ///|
@@ -63,32 +63,26 @@ fn step_2() -> Unit raise {
   })
   let t26 = @simp.rewrite_tac(@list.List([]))
   let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@equal.gsym(@class.contrapos_thm())]))), t26), t33), t34)
-  irrational_sqrt_prime_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → !rational(sqrt(real_of_num(p)))"), t35))
+  thm_store.set("IRRATIONAL_SQRT_PRIME", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → !rational(sqrt(real_of_num(p)))"), t35))
 }
-
-///|
-let irrational_sqrt_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IRRATIONAL_SQRT_PRIME")
 
 ///|
 /// `IRRATIONAL_SQRT_PRIME`
 pub fn irrational_sqrt_prime() -> @kernel.Thm {
-  irrational_sqrt_prime_c.get()
+  thm_store.get("IRRATIONAL_SQRT_PRIME")
 }
 
 ///|
 /// IRRATIONAL_SQRT_2
 fn step_3() -> Unit raise {
   let t36 = @simp.simp_tac(@list.List([irrational_sqrt_prime(), @prime.prime_2()]))
-  irrational_sqrt_2_c.set(@tactics.prove(@term_syntax.parse_term("!rational(sqrt(real_of_num(2)))"), t36))
+  thm_store.set("IRRATIONAL_SQRT_2", @tactics.prove(@term_syntax.parse_term("!rational(sqrt(real_of_num(2)))"), t36))
 }
-
-///|
-let irrational_sqrt_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IRRATIONAL_SQRT_2")
 
 ///|
 /// `IRRATIONAL_SQRT_2`
 pub fn irrational_sqrt_2() -> @kernel.Thm {
-  irrational_sqrt_2_c.get()
+  thm_store.get("IRRATIONAL_SQRT_2")
 }
 
 ///|

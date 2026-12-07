@@ -1,6 +1,9 @@
 // Translated from upstream 100/ballot.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/ballot")
+
+///|
 /// 100/ballot.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -15,16 +18,13 @@ fn step_2() -> Unit {
 ///|
 /// funspace
 fn step_3() -> Unit raise {
-  funspace_c.set(@pair.new_definition(@term_syntax.parse_term("(op_minus_minus_gt : ((A) -> Bool, (B) -> Bool, (A) -> B) -> Bool)((s : (A) -> Bool), (t : (B) -> Bool)) == {(f : (A) -> B) | (∀ x : A, IN(x, s) → IN(f(x), t)) && (∀ x : A, !IN(x, s) → f(x) == select((y : B) => true))}")))
+  thm_store.set("funspace", @pair.new_definition(@term_syntax.parse_term("(op_minus_minus_gt : ((A) -> Bool, (B) -> Bool, (A) -> B) -> Bool)((s : (A) -> Bool), (t : (B) -> Bool)) == {(f : (A) -> B) | (∀ x : A, IN(x, s) → IN(f(x), t)) && (∀ x : A, !IN(x, s) → f(x) == select((y : B) => true))}")))
 }
-
-///|
-let funspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("funspace")
 
 ///|
 /// `funspace`
 pub fn funspace() -> @kernel.Thm {
-  funspace_c.get()
+  thm_store.get("funspace")
 }
 
 ///|
@@ -32,16 +32,13 @@ pub fn funspace() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_sing(), funspace(), @sets.in_elim_thm(), @sets.not_in_empty()])), t1)
-  funspace_empty_c.set(@tactics.prove(@term_syntax.parse_term("op_minus_minus_gt({}, (t : (_) -> Bool)) == {(x : _) => select((y : _) => true)}"), t2))
+  thm_store.set("FUNSPACE_EMPTY", @tactics.prove(@term_syntax.parse_term("op_minus_minus_gt({}, (t : (_) -> Bool)) == {(x : _) => select((y : _) => true)}"), t2))
 }
-
-///|
-let funspace_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FUNSPACE_EMPTY")
 
 ///|
 /// `FUNSPACE_EMPTY`
 pub fn funspace_empty() -> @kernel.Thm {
-  funspace_empty_c.get()
+  thm_store.get("FUNSPACE_EMPTY")
 }
 
 ///|
@@ -113,118 +110,94 @@ fn step_5() -> Unit raise {
   let t4 = @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))
   let t3 = @simp.once_rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t58 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.has_size(), @equal.gsym(@theorems.conj_assoc())])), t3), t4), t5), @tactics.conj_tac), t10), t11), t12), t16), t37), t38), @tactics.conj_tac), t49), t54), t55), t56), t57)
-  has_size_funspace_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE(op_minus_minus_gt(s, t), EXP(n, m))"), t58))
+  thm_store.set("HAS_SIZE_FUNSPACE", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE(op_minus_minus_gt(s, t), EXP(n, m))"), t58))
 }
-
-///|
-let has_size_funspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_FUNSPACE")
 
 ///|
 /// `HAS_SIZE_FUNSPACE`
 pub fn has_size_funspace() -> @kernel.Thm {
-  has_size_funspace_c.get()
+  thm_store.get("HAS_SIZE_FUNSPACE")
 }
 
 ///|
 /// FINITE_FUNSPACE
 fn step_6() -> Unit raise {
   let t59 = @meson.meson_tac(@list.List([has_size_funspace(), @sets.has_size()]))
-  finite_funspace_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, FINITE(s) && FINITE(t) → FINITE(op_minus_minus_gt(s, t))"), t59))
+  thm_store.set("FINITE_FUNSPACE", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, FINITE(s) && FINITE(t) → FINITE(op_minus_minus_gt(s, t))"), t59))
 }
-
-///|
-let finite_funspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_FUNSPACE")
 
 ///|
 /// `FINITE_FUNSPACE`
 pub fn finite_funspace() -> @kernel.Thm {
-  finite_funspace_c.get()
+  thm_store.get("FINITE_FUNSPACE")
 }
-
-///|
-let vote_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("vote_INDUCT")
 
 ///|
 /// `vote_INDUCT`
 pub fn vote_induct() -> @kernel.Thm {
-  vote_induct_c.get()
+  thm_store.get("vote_INDUCT")
 }
-
-///|
-let vote_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("vote_RECURSION")
 
 ///|
 /// `vote_RECURSION`
 pub fn vote_recursion() -> @kernel.Thm {
-  vote_recursion_c.get()
+  thm_store.get("vote_RECURSION")
 }
 
 ///|
 /// vote_INDUCT, vote_RECURSION
 fn step_7() -> Unit raise {
   let (vote_induct, vote_recursion) = @ind_types.define_type("enum Vote { A; B }")
-  vote_induct_c.set(vote_induct)
-  vote_recursion_c.set(vote_recursion)
+  thm_store.set("vote_INDUCT", vote_induct)
+  thm_store.set("vote_RECURSION", vote_recursion)
 }
 
 ///|
 /// all_countings
 fn step_8() -> Unit raise {
-  all_countings_c.set(@pair.new_definition(@term_syntax.parse_term("(all_countings : (Num, Num) -> Num)((a : Num), (b : Num)) == LET((n : Num) => LET_END(CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, n), {A, B})) && CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && f(i) == A}) == a && CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && f(i) == B}) == b})), a + b)")))
+  thm_store.set("all_countings", @pair.new_definition(@term_syntax.parse_term("(all_countings : (Num, Num) -> Num)((a : Num), (b : Num)) == LET((n : Num) => LET_END(CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, n), {A, B})) && CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && f(i) == A}) == a && CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && f(i) == B}) == b})), a + b)")))
 }
-
-///|
-let all_countings_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("all_countings")
 
 ///|
 /// `all_countings`
 pub fn all_countings() -> @kernel.Thm {
-  all_countings_c.get()
+  thm_store.get("all_countings")
 }
 
 ///|
 /// valid_countings
 fn step_9() -> Unit raise {
-  valid_countings_c.set(@pair.new_definition(@term_syntax.parse_term("(valid_countings : (Num, Num) -> Num)((a : Num), (b : Num)) == LET((n : Num) => LET_END(CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, n), {A, B})) && CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && f(i) == A}) == a && CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && f(i) == B}) == b && (∀ m : Num, 1 <= m && m <= n → CARD({(i : Num) | IN(i, op_dot_dot(1, m)) && f(i) == A}) > CARD({(i : Num) | IN(i, op_dot_dot(1, m)) && f(i) == B}))})), a + b)")))
+  thm_store.set("valid_countings", @pair.new_definition(@term_syntax.parse_term("(valid_countings : (Num, Num) -> Num)((a : Num), (b : Num)) == LET((n : Num) => LET_END(CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, n), {A, B})) && CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && f(i) == A}) == a && CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && f(i) == B}) == b && (∀ m : Num, 1 <= m && m <= n → CARD({(i : Num) | IN(i, op_dot_dot(1, m)) && f(i) == A}) > CARD({(i : Num) | IN(i, op_dot_dot(1, m)) && f(i) == B}))})), a + b)")))
 }
-
-///|
-let valid_countings_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("valid_countings")
 
 ///|
 /// `valid_countings`
 pub fn valid_countings() -> @kernel.Thm {
-  valid_countings_c.get()
+  thm_store.get("valid_countings")
 }
 
 ///|
 /// vote_CASES
 fn step_10() -> Unit raise {
-  vote_cases_c.set(@ind_types.cases("vote"))
+  thm_store.set("vote_CASES", @ind_types.cases("vote"))
 }
-
-///|
-let vote_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("vote_CASES")
 
 ///|
 /// `vote_CASES`
 pub fn vote_cases() -> @kernel.Thm {
-  vote_cases_c.get()
+  thm_store.get("vote_CASES")
 }
 
 ///|
 /// vote_DISTINCT
 fn step_11() -> Unit raise {
-  vote_distinct_c.set(@ind_types.distinctness("vote"))
+  thm_store.set("vote_DISTINCT", @ind_types.distinctness("vote"))
 }
-
-///|
-let vote_distinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("vote_DISTINCT")
 
 ///|
 /// `vote_DISTINCT`
 pub fn vote_distinct() -> @kernel.Thm {
-  vote_distinct_c.get()
+  thm_store.get("vote_DISTINCT")
 }
 
 ///|
@@ -233,48 +206,39 @@ fn step_12() -> Unit raise {
   let t61 = @simp.rewrite_tac(@list.List([@iterate.finite_numseg(), @sets.finite_insert(), @sets.finite_rules()]))
   let t60 = @tactics.match_mp_tac(finite_funspace())
   let t62 = @tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@sets.finite_restrict()), t60), t61)
-  finite_countings_c.set(@tactics.prove(@term_syntax.parse_term("FINITE({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, (n : Num)), {A, B})) && (P : ((Num) -> Vote) -> Bool)(f)})"), t62))
+  thm_store.set("FINITE_COUNTINGS", @tactics.prove(@term_syntax.parse_term("FINITE({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, (n : Num)), {A, B})) && (P : ((Num) -> Vote) -> Bool)(f)})"), t62))
 }
-
-///|
-let finite_countings_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_COUNTINGS")
 
 ///|
 /// `FINITE_COUNTINGS`
 pub fn finite_countings() -> @kernel.Thm {
-  finite_countings_c.get()
+  thm_store.get("FINITE_COUNTINGS")
 }
 
 ///|
 /// UNIV_VOTE
 fn step_13() -> Unit raise {
   let t63 = @simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_univ(), @sets.in_insert(), @sets.not_in_empty(), vote_cases()]))
-  univ_vote_c.set(@tactics.prove(@term_syntax.parse_term("UNIV == {A, B}"), t63))
+  thm_store.set("UNIV_VOTE", @tactics.prove(@term_syntax.parse_term("UNIV == {A, B}"), t63))
 }
-
-///|
-let univ_vote_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIV_VOTE")
 
 ///|
 /// `UNIV_VOTE`
 pub fn univ_vote() -> @kernel.Thm {
-  univ_vote_c.get()
+  thm_store.get("UNIV_VOTE")
 }
 
 ///|
 /// ADD1_NOT_IN_NUMSEG
 fn step_14() -> Unit raise {
   let t64 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.in_numseg()])), @int.arith_tac)
-  add1_not_in_numseg_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, !IN(n + 1, op_dot_dot(m, n))"), t64))
+  thm_store.set("ADD1_NOT_IN_NUMSEG", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, !IN(n + 1, op_dot_dot(m, n))"), t64))
 }
-
-///|
-let add1_not_in_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADD1_NOT_IN_NUMSEG")
 
 ///|
 /// `ADD1_NOT_IN_NUMSEG`
 pub fn add1_not_in_numseg() -> @kernel.Thm {
-  add1_not_in_numseg_c.get()
+  thm_store.get("ADD1_NOT_IN_NUMSEG")
 }
 
 ///|
@@ -282,16 +246,13 @@ pub fn add1_not_in_numseg() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t65 = @int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))"))
   let t66 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.add1()), @iterate.numseg_clauses(), t65]))
-  numseg_1_clauses_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, op_dot_dot(1, n + 1) == INSERT(n + 1, op_dot_dot(1, n))"), t66))
+  thm_store.set("NUMSEG_1_CLAUSES", @tactics.prove(@term_syntax.parse_term("∀ n : Num, op_dot_dot(1, n + 1) == INSERT(n + 1, op_dot_dot(1, n))"), t66))
 }
-
-///|
-let numseg_1_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_1_CLAUSES")
 
 ///|
 /// `NUMSEG_1_CLAUSES`
 pub fn numseg_1_clauses() -> @kernel.Thm {
-  numseg_1_clauses_c.get()
+  thm_store.get("NUMSEG_1_CLAUSES")
 }
 
 ///|
@@ -300,16 +261,13 @@ fn step_16() -> Unit raise {
   let t68 = @meson.asm_meson_tac(@list.List([add1_not_in_numseg()]))
   let t67 = @simp.asm_rewrite_tac(@list.List([@sets.extension(), @sets.in_elim_thm(), numseg_1_clauses(), @sets.in_insert()]))
   let t69 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @class.cond_cases_tac), t67), t68)
-  numseg_restrict_suc_c.set(@tactics.prove(@term_syntax.parse_term("{(i : Num) | IN(i, op_dot_dot(1, (n : Num) + 1)) && (P : (Num) -> Bool)(i)} == (if P(n + 1) { INSERT(n + 1, {(i : Num) | IN(i, op_dot_dot(1, n)) && P(i)}) } else { {(i : Num) | IN(i, op_dot_dot(1, n)) && P(i)} })"), t69))
+  thm_store.set("NUMSEG_RESTRICT_SUC", @tactics.prove(@term_syntax.parse_term("{(i : Num) | IN(i, op_dot_dot(1, (n : Num) + 1)) && (P : (Num) -> Bool)(i)} == (if P(n + 1) { INSERT(n + 1, {(i : Num) | IN(i, op_dot_dot(1, n)) && P(i)}) } else { {(i : Num) | IN(i, op_dot_dot(1, n)) && P(i)} })"), t69))
 }
-
-///|
-let numseg_restrict_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_RESTRICT_SUC")
 
 ///|
 /// `NUMSEG_RESTRICT_SUC`
 pub fn numseg_restrict_suc() -> @kernel.Thm {
-  numseg_restrict_suc_c.get()
+  thm_store.get("NUMSEG_RESTRICT_SUC")
 }
 
 ///|
@@ -319,16 +277,13 @@ fn step_17() -> Unit raise {
   let t71 = @simp.asm_simp_tac(@list.List([@sets.card_clauses(), @sets.finite_restrict(), @iterate.finite_numseg()]))
   let t70 = @simp.rewrite_tac(@list.List([numseg_restrict_suc()]))
   let t73 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t70), @class.cond_cases_tac), t71), t72)
-  card_numseg_restrict_suc_c.set(@tactics.prove(@term_syntax.parse_term("CARD({(i : Num) | IN(i, op_dot_dot(1, (n : Num) + 1)) && (P : (Num) -> Bool)(i)}) == (if P(n + 1) { CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && P(i)}) + 1 } else { CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && P(i)}) })"), t73))
+  thm_store.set("CARD_NUMSEG_RESTRICT_SUC", @tactics.prove(@term_syntax.parse_term("CARD({(i : Num) | IN(i, op_dot_dot(1, (n : Num) + 1)) && (P : (Num) -> Bool)(i)}) == (if P(n + 1) { CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && P(i)}) + 1 } else { CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && P(i)}) })"), t73))
 }
-
-///|
-let card_numseg_restrict_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_NUMSEG_RESTRICT_SUC")
 
 ///|
 /// `CARD_NUMSEG_RESTRICT_SUC`
 pub fn card_numseg_restrict_suc() -> @kernel.Thm {
-  card_numseg_restrict_suc_c.get()
+  thm_store.get("CARD_NUMSEG_RESTRICT_SUC")
 }
 
 ///|
@@ -336,16 +291,13 @@ pub fn card_numseg_restrict_suc() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t74 = @meson.meson_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("1 <= (n : Num) + 1"))]))
   let t75 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((i : Num) <= (n : Num) + 1) == (i <= n || i == n + 1)"))])), t74)
-  forall_range_suc_c.set(@tactics.prove(@term_syntax.parse_term("(∀ i : Num, 1 <= i && i <= (n : Num) + 1 → (P : (Num) -> Bool)(i)) == (P(n + 1) && (∀ i : Num, 1 <= i && i <= n → P(i)))"), t75))
+  thm_store.set("FORALL_RANGE_SUC", @tactics.prove(@term_syntax.parse_term("(∀ i : Num, 1 <= i && i <= (n : Num) + 1 → (P : (Num) -> Bool)(i)) == (P(n + 1) && (∀ i : Num, 1 <= i && i <= n → P(i)))"), t75))
 }
-
-///|
-let forall_range_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_RANGE_SUC")
 
 ///|
 /// `FORALL_RANGE_SUC`
 pub fn forall_range_suc() -> @kernel.Thm {
-  forall_range_suc_c.get()
+  thm_store.get("FORALL_RANGE_SUC")
 }
 
 ///|
@@ -353,16 +305,13 @@ pub fn forall_range_suc() -> @kernel.Thm {
 fn step_19() -> Unit raise {
   let t76 = @meson.meson_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(i : Num) <= (m : Num) && m <= (n : Num) → !(i == n + 1)"))]))
   let t77 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.in_numseg()])), t76)
-  in_numseg_restrict_false_c.set(@tactics.prove(@term_syntax.parse_term("(m : Num) <= (n : Num) → (IN((i : Num), op_dot_dot(1, m)) && (if i == n + 1 { (p : (Num) -> Bool)(i) } else { (q : (Num) -> Bool)(i) })) == (IN(i, op_dot_dot(1, m)) && q(i))"), t77))
+  thm_store.set("IN_NUMSEG_RESTRICT_FALSE", @tactics.prove(@term_syntax.parse_term("(m : Num) <= (n : Num) → (IN((i : Num), op_dot_dot(1, m)) && (if i == n + 1 { (p : (Num) -> Bool)(i) } else { (q : (Num) -> Bool)(i) })) == (IN(i, op_dot_dot(1, m)) && q(i))"), t77))
 }
-
-///|
-let in_numseg_restrict_false_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_NUMSEG_RESTRICT_FALSE")
 
 ///|
 /// `IN_NUMSEG_RESTRICT_FALSE`
 pub fn in_numseg_restrict_false() -> @kernel.Thm {
-  in_numseg_restrict_false_c.get()
+  thm_store.get("IN_NUMSEG_RESTRICT_FALSE")
 }
 
 ///|
@@ -377,32 +326,26 @@ fn step_20() -> Unit raise {
   let t78 = @term_syntax.parse_term("op_dot_dot(1, (n : Num))")
   let t79 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(i : Num) | IN(i, op_dot_dot(1, (n : Num))) && (P : (Num) -> Bool)(i)}"), t78]), @sets.subset_card_eq()))
   let t85 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@sets.card_eq_0(), @sets.finite_restrict(), @iterate.finite_numseg()])), t79), t80), t82), t83), t84)
-  card_numseg_restrict_extrema_c.set(@tactics.prove(@term_syntax.parse_term("(CARD({(i : Num) | IN(i, op_dot_dot(1, (n : Num))) && (P : (Num) -> Bool)(i)}) == n) == (∀ i : Num, 1 <= i && i <= n → P(i)) && (CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && P(i)}) == 0) == (∀ i : Num, 1 <= i && i <= n → !P(i))"), t85))
+  thm_store.set("CARD_NUMSEG_RESTRICT_EXTREMA", @tactics.prove(@term_syntax.parse_term("(CARD({(i : Num) | IN(i, op_dot_dot(1, (n : Num))) && (P : (Num) -> Bool)(i)}) == n) == (∀ i : Num, 1 <= i && i <= n → P(i)) && (CARD({(i : Num) | IN(i, op_dot_dot(1, n)) && P(i)}) == 0) == (∀ i : Num, 1 <= i && i <= n → !P(i))"), t85))
 }
-
-///|
-let card_numseg_restrict_extrema_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_NUMSEG_RESTRICT_EXTREMA")
 
 ///|
 /// `CARD_NUMSEG_RESTRICT_EXTREMA`
 pub fn card_numseg_restrict_extrema() -> @kernel.Thm {
-  card_numseg_restrict_extrema_c.get()
+  thm_store.get("CARD_NUMSEG_RESTRICT_EXTREMA")
 }
 
 ///|
 /// VOTE_NOT_EQ
 fn step_21() -> Unit raise {
   let t86 = @meson.meson_tac(@list.List([vote_cases(), vote_distinct()]))
-  vote_not_eq_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Vote, !(x == A) == (x == B)) && (∀ x : Vote, !(x == B) == (x == A))"), t86))
+  thm_store.set("VOTE_NOT_EQ", @tactics.prove(@term_syntax.parse_term("(∀ x : Vote, !(x == A) == (x == B)) && (∀ x : Vote, !(x == B) == (x == A))"), t86))
 }
-
-///|
-let vote_not_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VOTE_NOT_EQ")
 
 ///|
 /// `VOTE_NOT_EQ`
 pub fn vote_not_eq() -> @kernel.Thm {
-  vote_not_eq_c.get()
+  thm_store.get("VOTE_NOT_EQ")
 }
 
 ///|
@@ -412,16 +355,13 @@ fn step_22() -> Unit raise {
   let t88 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
   let t87 = @simp.asm_rewrite_tac(@list.List([@sets.in_elim_thm(), funspace(), @sets.not_in_empty(), @sets.in_sing()]))
   let t90 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.not_in_empty()])), @tactics.gen_tac), @class.cond_cases_tac), t87), t88), t89)
-  funspace_fixed_c.set(@tactics.prove(@term_syntax.parse_term("{(f : (_) -> _) | IN(f, op_minus_minus_gt((s : (_) -> Bool), (t : (_) -> Bool))) && (∀ i : _, IN(i, s) → f(i) == (a : _))} == (if s == {} || IN(a, t) { {(i : _) => if IN(i, s) { a } else { select((x : _) => true) }} } else { {} })"), t90))
+  thm_store.set("FUNSPACE_FIXED", @tactics.prove(@term_syntax.parse_term("{(f : (_) -> _) | IN(f, op_minus_minus_gt((s : (_) -> Bool), (t : (_) -> Bool))) && (∀ i : _, IN(i, s) → f(i) == (a : _))} == (if s == {} || IN(a, t) { {(i : _) => if IN(i, s) { a } else { select((x : _) => true) }} } else { {} })"), t90))
 }
-
-///|
-let funspace_fixed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FUNSPACE_FIXED")
 
 ///|
 /// `FUNSPACE_FIXED`
 pub fn funspace_fixed() -> @kernel.Thm {
-  funspace_fixed_c.get()
+  thm_store.get("FUNSPACE_FIXED")
 }
 
 ///|
@@ -450,16 +390,13 @@ fn step_23() -> Unit raise {
   let t96 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.conv_tac(@equal.sym_conv), t92), t93), t94), t95), @tactics.all_tac])
   let t91 = @tactics.exists_tac(@term_syntax.parse_term("CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, (n : Num) + 1), {A, B})) && f(n + 1) == A && (P : ((Num) -> Vote) -> Bool)(f)}) + CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, n + 1), {A, B})) && f(n + 1) == B && P(f)})"))
   let t111 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.eq_trans()), t91), @tactics.conj_tac), t96), @tactics.binop_tac), t97), t98), t100), t101), t102), t103), t104), t107), t109), t110)
-  counting_lemma_c.set(@tactics.prove(@term_syntax.parse_term("CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, (n : Num) + 1), {A, B})) && (P : ((Num) -> Vote) -> Bool)(f)}) == CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, n), {A, B})) && P((i : Num) => if i == n + 1 { A } else { f(i) })}) + CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, n), {A, B})) && P((i : Num) => if i == n + 1 { B } else { f(i) })})"), t111))
+  thm_store.set("COUNTING_LEMMA", @tactics.prove(@term_syntax.parse_term("CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, (n : Num) + 1), {A, B})) && (P : ((Num) -> Vote) -> Bool)(f)}) == CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, n), {A, B})) && P((i : Num) => if i == n + 1 { A } else { f(i) })}) + CARD({(f : (Num) -> Vote) | IN(f, op_minus_minus_gt(op_dot_dot(1, n), {A, B})) && P((i : Num) => if i == n + 1 { B } else { f(i) })})"), t111))
 }
-
-///|
-let counting_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNTING_LEMMA")
 
 ///|
 /// `COUNTING_LEMMA`
 pub fn counting_lemma() -> @kernel.Thm {
-  counting_lemma_c.get()
+  thm_store.get("COUNTING_LEMMA")
 }
 
 ///|
@@ -468,16 +405,13 @@ fn step_24() -> Unit raise {
   let t113 = @simp.simp_tac(@list.List([@sets.card_clauses(), @sets.finite_rules(), @sets.not_in_empty(), @calc_num.arith_suc()]))
   let t112 = @simp.rewrite_tac(@list.List([funspace_fixed(), @sets.in_insert()]))
   let t114 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([all_countings(), card_numseg_restrict_extrema(), @equal.gsym(@iterate.in_numseg()), @pair.let_def(), @pair.let_end_def(), @arith.add_clauses(), vote_not_eq()])), t112), t113)
-  all_countings_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, all_countings(a, 0) == 1 && all_countings(0, a) == 1"), t114))
+  thm_store.set("ALL_COUNTINGS_0", @tactics.prove(@term_syntax.parse_term("∀ a : Num, all_countings(a, 0) == 1 && all_countings(0, a) == 1"), t114))
 }
-
-///|
-let all_countings_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_COUNTINGS_0")
 
 ///|
 /// `ALL_COUNTINGS_0`
 pub fn all_countings_0() -> @kernel.Thm {
-  all_countings_0_c.get()
+  thm_store.get("ALL_COUNTINGS_0")
 }
 
 ///|
@@ -548,16 +482,13 @@ fn step_25() -> Unit raise {
   let t117 = @simp.rewrite_tac(@list.List([@bool.conjunct1(@iterate.numseg_clauses()), @calc_num.arith_eq(), @sets.not_in_empty()]))
   let t116 = @class.taut(@term_syntax.parse_term("((a : Bool) && a && (b : Bool)) == (a && b)"))
   let t165 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([valid_countings(), card_numseg_restrict_extrema(), @equal.gsym(@iterate.in_numseg()), @pair.let_def(), @pair.let_end_def(), @arith.add_clauses(), vote_not_eq(), t116])), t117), @tactics.conj_tac), t120), t121), t122), t123), @tactics.gen_tac), @tactics.conj_tac), @class.cond_cases_tac), t124), t128), t129), t164)
-  valid_countings_0_c.set(@tactics.prove(@term_syntax.parse_term("valid_countings(0, 0) == 1 && (∀ a : Num, valid_countings(SUC(a), 0) == 1 && valid_countings(0, SUC(a)) == 0)"), t165))
+  thm_store.set("VALID_COUNTINGS_0", @tactics.prove(@term_syntax.parse_term("valid_countings(0, 0) == 1 && (∀ a : Num, valid_countings(SUC(a), 0) == 1 && valid_countings(0, SUC(a)) == 0)"), t165))
 }
-
-///|
-let valid_countings_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALID_COUNTINGS_0")
 
 ///|
 /// `VALID_COUNTINGS_0`
 pub fn valid_countings_0() -> @kernel.Thm {
-  valid_countings_0_c.get()
+  thm_store.get("VALID_COUNTINGS_0")
 }
 
 ///|
@@ -581,16 +512,13 @@ fn step_26() -> Unit raise {
   let t167 = @tactics.subst1_tac(@int.arith_rule(@term_syntax.parse_term("(a : Num) + 1 + ((b : Num) + 1) == a + (b + 1) + 1")))
   let t166 = @simp.rewrite_tac(@list.List([all_countings()]))
   let t181 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t166), t167), t168), t169), t170), t174), t175), @tactics.binop_tac), t176), t177), t178), t179), t180)
-  all_countings_suc_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, all_countings(a + 1, b + 1) == all_countings(a, b + 1) + all_countings(a + 1, b)"), t181))
+  thm_store.set("ALL_COUNTINGS_SUC", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, all_countings(a + 1, b + 1) == all_countings(a, b + 1) + all_countings(a + 1, b)"), t181))
 }
-
-///|
-let all_countings_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_COUNTINGS_SUC")
 
 ///|
 /// `ALL_COUNTINGS_SUC`
 pub fn all_countings_suc() -> @kernel.Thm {
-  all_countings_suc_c.get()
+  thm_store.get("ALL_COUNTINGS_SUC")
 }
 
 ///|
@@ -620,16 +548,13 @@ fn step_27() -> Unit raise {
   let t183 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@arith.not_lt())]))
   let t182 = @class.asm_cases_tac(@term_syntax.parse_term("(b : Num) < (a : Num)"))
   let t203 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t182), t183), t184), t185), t186), t187), t188), t192), t193), t194), t195), t196), t197), t198), t199), t200), t201), t202)
-  valid_countings_suc_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, valid_countings(a + 1, b + 1) == (if a <= b { 0 } else { valid_countings(a, b + 1) + valid_countings(a + 1, b) })"), t203))
+  thm_store.set("VALID_COUNTINGS_SUC", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, valid_countings(a + 1, b + 1) == (if a <= b { 0 } else { valid_countings(a, b + 1) + valid_countings(a + 1, b) })"), t203))
 }
-
-///|
-let valid_countings_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALID_COUNTINGS_SUC")
 
 ///|
 /// `VALID_COUNTINGS_SUC`
 pub fn valid_countings_suc() -> @kernel.Thm {
-  valid_countings_suc_c.get()
+  thm_store.get("VALID_COUNTINGS_SUC")
 }
 
 ///|
@@ -642,16 +567,13 @@ fn step_28() -> Unit raise {
   let t206 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(1 == (a : Num) + 1) == (a == 0)")), @binomial.binom_eq_0(), t205]))
   let t204 = @simp.rewrite_tac(@list.List([@arith.add_clauses(), @binomial.binom_refl(), @binomial.binom(), all_countings_0()]))
   let t210 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.add_clauses(), @binomial.binom_refl(), @binomial.binom(), all_countings_0()]))), @nums.induct_tac), t204), t206), t207), t208), t209)
-  all_countings_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, all_countings(a, b) == binom((a + b, a))"), t210))
+  thm_store.set("ALL_COUNTINGS", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, all_countings(a, b) == binom((a + b, a))"), t210))
 }
-
-///|
-let all_countings_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_COUNTINGS")
 
 ///|
 /// `ALL_COUNTINGS`
 pub fn all_countings_v1() -> @kernel.Thm {
-  all_countings_v1_c.get()
+  thm_store.get("ALL_COUNTINGS")
 }
 
 ///|
@@ -686,16 +608,13 @@ fn step_29() -> Unit raise {
   let t212 = @list.List([@simp.rewrite_tac(@list.List([valid_countings_0(), @arith.add_clauses(), @binomial.binom_refl(), @arith.sub_0()])), @tactics.all_tac])
   let t211 = @simp.asm_rewrite_tac(@list.List([valid_countings_0(), @arith.mult_clauses(), @arith.add_clauses()]))
   let t238 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@nums.induct_tac, @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([valid_countings_0(), @arith.sub_0(), @arith.mult_clauses()])), @nums.induct_tac), t211), @tactics.all_tac])), @nums.induct_tac), t212), t213), t214), @class.cond_cases_tac), t215), t216), t217), t219), t221), t223), t224), t225), t230), t236), t237)
-  valid_countings_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, (a + b) * valid_countings(a, b) == (a - b) * binom((a + b, a))"), t238))
+  thm_store.set("VALID_COUNTINGS", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, (a + b) * valid_countings(a, b) == (a - b) * binom((a + b, a))"), t238))
 }
-
-///|
-let valid_countings_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALID_COUNTINGS")
 
 ///|
 /// `VALID_COUNTINGS`
 pub fn valid_countings_v1() -> @kernel.Thm {
-  valid_countings_v1_c.get()
+  thm_store.get("VALID_COUNTINGS")
 }
 
 ///|
@@ -717,16 +636,13 @@ fn step_30() -> Unit raise {
   let t240 = @simp.rewrite_tac(@list.List([@arith.le_refl(), @realax.real_mul_lid(), @arith.le_0(), @nums.not_suc(), @bool.conjunct1(@arith.le())]))
   let t239 = @simp.rewrite_tac(@list.List([all_countings_0(), valid_countings_0()]))
   let t254 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@nums.induct_tac), t239), t240), t241), t243), t244), @class.cond_cases_tac), t245), t246), t252), t253)
-  ballot_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, real_of_num(valid_countings(a, b)) == (if a <= b { if b == 0 { real_of_num(1) } else { real_of_num(0) } } else { (real_of_num(a) - real_of_num(b)) / (real_of_num(a) + real_of_num(b)) * real_of_num(all_countings(a, b)) })"), t254))
+  thm_store.set("BALLOT", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, real_of_num(valid_countings(a, b)) == (if a <= b { if b == 0 { real_of_num(1) } else { real_of_num(0) } } else { (real_of_num(a) - real_of_num(b)) / (real_of_num(a) + real_of_num(b)) * real_of_num(all_countings(a, b)) })"), t254))
 }
-
-///|
-let ballot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BALLOT")
 
 ///|
 /// `BALLOT`
 pub fn ballot() -> @kernel.Thm {
-  ballot_c.get()
+  thm_store.get("BALLOT")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream 100/feuerbach.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/feuerbach")
+
+///|
 /// CIRCLES_TANGENT
 fn step_1() -> Unit raise {
   let t115 = @tactics.conv_tac(@calc_rat.real_field)
@@ -156,16 +159,13 @@ fn step_1() -> Unit raise {
   let t1 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, ∀ y : _, (P : (_, _) -> Bool)(x, y) == (Q : (_, _) -> Bool)(y, x)) → (∀ x : _, ∀ y : _, P(x, y)) == (∀ x : _, ∀ y : _, Q(x, y))")))
   let t3 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1), t2), @tactics.all_tac])
   let t120 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@real.real_wlog_le()), @tactics.conj_tac), t3), t4), @tactics.disch_tac), t5), t6), t8), t9), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t10), t11), @tactics.strip_tac), t119)
-  circles_tangent_c.set(@tactics.prove(@term_syntax.parse_term("∀ r1 : Real, ∀ r2 : Real, ∀ c1 : Cart[Real, 2], ∀ c2 : Cart[Real, 2], real_of_num(0) <= r1 && real_of_num(0) <= r2 && (distance((c1, c2)) == r1 + r2 || distance((c1, c2)) == abs(r1 - r2)) → c1 == c2 && r1 == r2 || existsunique((x : Cart[Real, 2]) => distance((c1, x)) == r1 && distance((c2, x)) == r2)"), t120))
+  thm_store.set("CIRCLES_TANGENT", @tactics.prove(@term_syntax.parse_term("∀ r1 : Real, ∀ r2 : Real, ∀ c1 : Cart[Real, 2], ∀ c2 : Cart[Real, 2], real_of_num(0) <= r1 && real_of_num(0) <= r2 && (distance((c1, c2)) == r1 + r2 || distance((c1, c2)) == abs(r1 - r2)) → c1 == c2 && r1 == r2 || existsunique((x : Cart[Real, 2]) => distance((c1, x)) == r1 && distance((c2, x)) == r2)"), t120))
 }
-
-///|
-let circles_tangent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CIRCLES_TANGENT")
 
 ///|
 /// `CIRCLES_TANGENT`
 pub fn circles_tangent() -> @kernel.Thm {
-  circles_tangent_c.get()
+  thm_store.get("CIRCLES_TANGENT")
 }
 
 ///|
@@ -229,16 +229,13 @@ fn step_2() -> Unit raise {
   })
   let t121 = @tactics.match_mp_tac(circles_tangent())
   let t167 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t121), t125), t130), t131), t133), t134), t136), t137), t138), t139), @tactics.conj_tac), t140), (x142 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_basis_multiple_tac(1L, t141, x142)), t143), @tactics.gen_tac), t145), t146), t150), t151), t152), t160), t161), t162), t163), t164), t165), t166)
-  feuerbach_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ mbc : Cart[Real, 2], ∀ mac : Cart[Real, 2], ∀ mab : Cart[Real, 2], ∀ pbc : Cart[Real, 2], ∀ pac : Cart[Real, 2], ∀ pab : Cart[Real, 2], ∀ ncenter : Cart[Real, 2], ∀ icenter : Cart[Real, 2], ∀ nradius : Real, ∀ iradius : Real, !collinear({a, b, c}) && midpoint((a, b)) == mab && midpoint((b, c)) == mbc && midpoint((c, a)) == mac && distance((ncenter, mbc)) == nradius && distance((ncenter, mac)) == nradius && distance((ncenter, mab)) == nradius && distance((icenter, pbc)) == iradius && distance((icenter, pac)) == iradius && distance((icenter, pab)) == iradius && collinear({a, b, pab}) && orthogonal(a - b, icenter - pab) && collinear({b, c, pbc}) && orthogonal(b - c, icenter - pbc) && collinear({a, c, pac}) && orthogonal(a - c, icenter - pac) → ncenter == icenter && nradius == iradius || existsunique((x : Cart[Real, 2]) => distance((ncenter, x)) == nradius && distance((icenter, x)) == iradius)"), t167))
+  thm_store.set("FEUERBACH", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ mbc : Cart[Real, 2], ∀ mac : Cart[Real, 2], ∀ mab : Cart[Real, 2], ∀ pbc : Cart[Real, 2], ∀ pac : Cart[Real, 2], ∀ pab : Cart[Real, 2], ∀ ncenter : Cart[Real, 2], ∀ icenter : Cart[Real, 2], ∀ nradius : Real, ∀ iradius : Real, !collinear({a, b, c}) && midpoint((a, b)) == mab && midpoint((b, c)) == mbc && midpoint((c, a)) == mac && distance((ncenter, mbc)) == nradius && distance((ncenter, mac)) == nradius && distance((ncenter, mab)) == nradius && distance((icenter, pbc)) == iradius && distance((icenter, pac)) == iradius && distance((icenter, pab)) == iradius && collinear({a, b, pab}) && orthogonal(a - b, icenter - pab) && collinear({b, c, pbc}) && orthogonal(b - c, icenter - pbc) && collinear({a, c, pac}) && orthogonal(a - c, icenter - pac) → ncenter == icenter && nradius == iradius || existsunique((x : Cart[Real, 2]) => distance((ncenter, x)) == nradius && distance((icenter, x)) == iradius)"), t167))
 }
-
-///|
-let feuerbach_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FEUERBACH")
 
 ///|
 /// `FEUERBACH`
 pub fn feuerbach() -> @kernel.Thm {
-  feuerbach_c.get()
+  thm_store.get("FEUERBACH")
 }
 
 ///|
@@ -267,16 +264,13 @@ fn step_3() -> Unit raise {
   })))
   let t168 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) && (c : Bool) && (d : Bool) && (e : Bool)) == (b && c && d && a && e)"))]))
   let t185 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t168), t176), t177), t178), t179), t180), t181), t182), t183), t184)
-  nine_point_circle_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ mbc : Cart[Real, 2], ∀ mac : Cart[Real, 2], ∀ mab : Cart[Real, 2], ∀ fbc : Cart[Real, 2], ∀ fac : Cart[Real, 2], ∀ fab : Cart[Real, 2], ∀ ncenter : Cart[Real, 2], ∀ nradius : Real, !collinear({a, b, c}) && midpoint((a, b)) == mab && midpoint((b, c)) == mbc && midpoint((c, a)) == mac && distance((ncenter, mbc)) == nradius && distance((ncenter, mac)) == nradius && distance((ncenter, mab)) == nradius && collinear({a, b, fab}) && orthogonal(a - b, c - fab) && collinear({b, c, fbc}) && orthogonal(b - c, a - fbc) && collinear({c, a, fac}) && orthogonal(c - a, b - fac) → distance((ncenter, fab)) == nradius && distance((ncenter, fbc)) == nradius && distance((ncenter, fac)) == nradius"), t185))
+  thm_store.set("NINE_POINT_CIRCLE_1", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ mbc : Cart[Real, 2], ∀ mac : Cart[Real, 2], ∀ mab : Cart[Real, 2], ∀ fbc : Cart[Real, 2], ∀ fac : Cart[Real, 2], ∀ fab : Cart[Real, 2], ∀ ncenter : Cart[Real, 2], ∀ nradius : Real, !collinear({a, b, c}) && midpoint((a, b)) == mab && midpoint((b, c)) == mbc && midpoint((c, a)) == mac && distance((ncenter, mbc)) == nradius && distance((ncenter, mac)) == nradius && distance((ncenter, mab)) == nradius && collinear({a, b, fab}) && orthogonal(a - b, c - fab) && collinear({b, c, fbc}) && orthogonal(b - c, a - fbc) && collinear({c, a, fac}) && orthogonal(c - a, b - fac) → distance((ncenter, fab)) == nradius && distance((ncenter, fbc)) == nradius && distance((ncenter, fac)) == nradius"), t185))
 }
-
-///|
-let nine_point_circle_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NINE_POINT_CIRCLE_1")
 
 ///|
 /// `NINE_POINT_CIRCLE_1`
 pub fn nine_point_circle_1() -> @kernel.Thm {
-  nine_point_circle_1_c.get()
+  thm_store.get("NINE_POINT_CIRCLE_1")
 }
 
 ///|
@@ -305,16 +299,13 @@ fn step_4() -> Unit raise {
   })))
   let t186 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) && (c : Bool) && (d : Bool) && (e : Bool)) == (b && c && d && a && e)"))]))
   let t203 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t186), t194), t195), t196), t197), t198), t199), t200), t201), t202)
-  nine_point_circle_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ mbc : Cart[Real, 2], ∀ mac : Cart[Real, 2], ∀ mab : Cart[Real, 2], ∀ fbc : Cart[Real, 2], ∀ fac : Cart[Real, 2], ∀ fab : Cart[Real, 2], ∀ ncenter : Cart[Real, 2], ∀ nradius : Real, !collinear({a, b, c}) && midpoint((a, b)) == mab && midpoint((b, c)) == mbc && midpoint((c, a)) == mac && distance((ncenter, mbc)) == nradius && distance((ncenter, mac)) == nradius && distance((ncenter, mab)) == nradius && collinear({a, b, fab}) && orthogonal(a - b, c - fab) && collinear({b, c, fbc}) && orthogonal(b - c, a - fbc) && collinear({c, a, fac}) && orthogonal(c - a, b - fac) && collinear({(oc : Cart[Real, 2]), a, fbc}) && collinear({oc, b, fac}) && collinear({oc, c, fab}) → distance((ncenter, midpoint((oc, a)))) == nradius && distance((ncenter, midpoint((oc, b)))) == nradius && distance((ncenter, midpoint((oc, c)))) == nradius"), t203))
+  thm_store.set("NINE_POINT_CIRCLE_2", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ mbc : Cart[Real, 2], ∀ mac : Cart[Real, 2], ∀ mab : Cart[Real, 2], ∀ fbc : Cart[Real, 2], ∀ fac : Cart[Real, 2], ∀ fab : Cart[Real, 2], ∀ ncenter : Cart[Real, 2], ∀ nradius : Real, !collinear({a, b, c}) && midpoint((a, b)) == mab && midpoint((b, c)) == mbc && midpoint((c, a)) == mac && distance((ncenter, mbc)) == nradius && distance((ncenter, mac)) == nradius && distance((ncenter, mab)) == nradius && collinear({a, b, fab}) && orthogonal(a - b, c - fab) && collinear({b, c, fbc}) && orthogonal(b - c, a - fbc) && collinear({c, a, fac}) && orthogonal(c - a, b - fac) && collinear({(oc : Cart[Real, 2]), a, fbc}) && collinear({oc, b, fac}) && collinear({oc, c, fab}) → distance((ncenter, midpoint((oc, a)))) == nradius && distance((ncenter, midpoint((oc, b)))) == nradius && distance((ncenter, midpoint((oc, c)))) == nradius"), t203))
 }
-
-///|
-let nine_point_circle_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NINE_POINT_CIRCLE_2")
 
 ///|
 /// `NINE_POINT_CIRCLE_2`
 pub fn nine_point_circle_2() -> @kernel.Thm {
-  nine_point_circle_2_c.get()
+  thm_store.get("NINE_POINT_CIRCLE_2")
 }
 
 ///|

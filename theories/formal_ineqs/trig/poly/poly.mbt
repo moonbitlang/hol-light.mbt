@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/trig/poly.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/trig/poly")
+
+///|
 /// Formal_ineqs/trig/poly.hl:21
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,141 +12,114 @@ fn step_1() -> Unit raise {
 ///|
 /// real_zero
 fn step_2() -> Unit raise {
-  real_zero_c.set(@pair.new_definition(@term_syntax.parse_term("(real_zero : Real) == real_of_num(0)")))
+  thm_store.set("real_zero", @pair.new_definition(@term_syntax.parse_term("(real_zero : Real) == real_of_num(0)")))
 }
-
-///|
-let real_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_zero")
 
 ///|
 /// `Poly.real_zero`
 pub fn real_zero() -> @kernel.Thm {
-  real_zero_c.get()
+  thm_store.get("real_zero")
 }
 
 ///|
 /// poly_f
 fn step_3() -> Unit raise {
-  poly_f_c.set(@pair.new_definition(@term_syntax.parse_term("(poly_f : (List[Real], Real) -> Real)((cs : List[Real]), (x : Real)) == ITLIST((c : Real) => (s : Real) => c + x * s, cs, real_of_num(0))")))
+  thm_store.set("poly_f", @pair.new_definition(@term_syntax.parse_term("(poly_f : (List[Real], Real) -> Real)((cs : List[Real]), (x : Real)) == ITLIST((c : Real) => (s : Real) => c + x * s, cs, real_of_num(0))")))
 }
-
-///|
-let poly_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f")
 
 ///|
 /// `Poly.poly_f`
 pub fn poly_f() -> @kernel.Thm {
-  poly_f_c.get()
+  thm_store.get("poly_f")
 }
 
 ///|
 /// poly_f_even
 fn step_4() -> Unit raise {
-  poly_f_even_c.set(@pair.new_definition(@term_syntax.parse_term("(poly_f_even : (List[Real], Real) -> Real)((cs : List[Real]), (x : Real)) == poly_f(cs, x * x)")))
+  thm_store.set("poly_f_even", @pair.new_definition(@term_syntax.parse_term("(poly_f_even : (List[Real], Real) -> Real)((cs : List[Real]), (x : Real)) == poly_f(cs, x * x)")))
 }
-
-///|
-let poly_f_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_even")
 
 ///|
 /// `Poly.poly_f_even`
 pub fn poly_f_even() -> @kernel.Thm {
-  poly_f_even_c.get()
+  thm_store.get("poly_f_even")
 }
 
 ///|
 /// poly_f_odd
 fn step_5() -> Unit raise {
-  poly_f_odd_c.set(@pair.new_definition(@term_syntax.parse_term("(poly_f_odd : (List[Real], Real) -> Real)((cs : List[Real]), (x : Real)) == x * poly_f_even(cs, x)")))
+  thm_store.set("poly_f_odd", @pair.new_definition(@term_syntax.parse_term("(poly_f_odd : (List[Real], Real) -> Real)((cs : List[Real]), (x : Real)) == x * poly_f_even(cs, x)")))
 }
-
-///|
-let poly_f_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_odd")
 
 ///|
 /// `Poly.poly_f_odd`
 pub fn poly_f_odd() -> @kernel.Thm {
-  poly_f_odd_c.get()
+  thm_store.get("poly_f_odd")
 }
 
 ///|
 /// poly_f_empty
 fn step_6() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([poly_f(), @lists.itlist()]))
-  poly_f_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, poly_f(NIL, x) == real_of_num(0)"), t1))
+  thm_store.set("poly_f_empty", @tactics.prove(@term_syntax.parse_term("∀ x : Real, poly_f(NIL, x) == real_of_num(0)"), t1))
 }
-
-///|
-let poly_f_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_empty")
 
 ///|
 /// `Poly.poly_f_empty`
 pub fn poly_f_empty() -> @kernel.Thm {
-  poly_f_empty_c.get()
+  thm_store.get("poly_f_empty")
 }
 
 ///|
 /// poly_f_cons
 fn step_7() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([poly_f(), @lists.itlist()]))
-  poly_f_cons_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ h : Real, ∀ t : List[Real], poly_f(CONS(h, t), x) == h + x * poly_f(t, x)"), t2))
+  thm_store.set("poly_f_cons", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ h : Real, ∀ t : List[Real], poly_f(CONS(h, t), x) == h + x * poly_f(t, x)"), t2))
 }
-
-///|
-let poly_f_cons_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_cons")
 
 ///|
 /// `Poly.poly_f_cons`
 pub fn poly_f_cons() -> @kernel.Thm {
-  poly_f_cons_c.get()
+  thm_store.get("poly_f_cons")
 }
 
 ///|
 /// poly_f_even_empty
 fn step_8() -> Unit raise {
   let t3 = @simp.rewrite_tac(@list.List([poly_f_even(), poly_f_empty()]))
-  poly_f_even_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, poly_f_even(NIL, x) == real_of_num(0)"), t3))
+  thm_store.set("poly_f_even_empty", @tactics.prove(@term_syntax.parse_term("∀ x : Real, poly_f_even(NIL, x) == real_of_num(0)"), t3))
 }
-
-///|
-let poly_f_even_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_even_empty")
 
 ///|
 /// `Poly.poly_f_even_empty`
 pub fn poly_f_even_empty() -> @kernel.Thm {
-  poly_f_even_empty_c.get()
+  thm_store.get("poly_f_even_empty")
 }
 
 ///|
 /// poly_f_even_cons
 fn step_9() -> Unit raise {
   let t4 = @simp.rewrite_tac(@list.List([poly_f_even(), poly_f_cons()]))
-  poly_f_even_cons_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ h : Real, ∀ t : List[Real], poly_f_even(CONS(h, t), x) == h + x * x * poly_f_even(t, x)"), t4))
+  thm_store.set("poly_f_even_cons", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ h : Real, ∀ t : List[Real], poly_f_even(CONS(h, t), x) == h + x * x * poly_f_even(t, x)"), t4))
 }
-
-///|
-let poly_f_even_cons_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_even_cons")
 
 ///|
 /// `Poly.poly_f_even_cons`
 pub fn poly_f_even_cons() -> @kernel.Thm {
-  poly_f_even_cons_c.get()
+  thm_store.get("poly_f_even_cons")
 }
 
 ///|
 /// poly_f_odd_empty
 fn step_10() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([poly_f_odd(), poly_f_even_empty(), @calc_int.real_mul_rzero()]))
-  poly_f_odd_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, poly_f_odd(NIL, x) == real_of_num(0)"), t5))
+  thm_store.set("poly_f_odd_empty", @tactics.prove(@term_syntax.parse_term("∀ x : Real, poly_f_odd(NIL, x) == real_of_num(0)"), t5))
 }
-
-///|
-let poly_f_odd_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_odd_empty")
 
 ///|
 /// `Poly.poly_f_odd_empty`
 pub fn poly_f_odd_empty() -> @kernel.Thm {
-  poly_f_odd_empty_c.get()
+  thm_store.get("poly_f_odd_empty")
 }
 
 ///|
@@ -157,16 +133,13 @@ fn step_11() -> Unit raise {
   let t7 = @tactics.repeat_tac(@tactics.strip_tac)
   let t6 = @tactics.match_mp_tac(@ind_types.list_induct())
   let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t6), t7), t9), t10), t11), t12), @calc_rat.real_arith_tac)
-  poly_f_append_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ b : List[Real], ∀ a : List[Real], poly_f(APPEND(a, b), x) == poly_f(a, x) + pow(x, LENGTH(a)) * poly_f(b, x)"), t13))
+  thm_store.set("poly_f_append", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ b : List[Real], ∀ a : List[Real], poly_f(APPEND(a, b), x) == poly_f(a, x) + pow(x, LENGTH(a)) * poly_f(b, x)"), t13))
 }
-
-///|
-let poly_f_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_append")
 
 ///|
 /// `Poly.poly_f_append`
 pub fn poly_f_append() -> @kernel.Thm {
-  poly_f_append_c.get()
+  thm_store.get("poly_f_append")
 }
 
 ///|
@@ -174,16 +147,13 @@ pub fn poly_f_append() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t14 = @simp.rewrite_tac(@list.List([@equal.gsym(@realarith.real_pow_2()), @real.real_pow_pow()]))
   let t15 = @tactics.then_tac(@simp.rewrite_tac(@list.List([poly_f_even(), poly_f_append()])), t14)
-  poly_f_even_append_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ b : List[Real], ∀ a : List[Real], poly_f_even(APPEND(a, b), x) == poly_f_even(a, x) + pow(x, 2 * LENGTH(a)) * poly_f_even(b, x)"), t15))
+  thm_store.set("poly_f_even_append", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ b : List[Real], ∀ a : List[Real], poly_f_even(APPEND(a, b), x) == poly_f_even(a, x) + pow(x, 2 * LENGTH(a)) * poly_f_even(b, x)"), t15))
 }
-
-///|
-let poly_f_even_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_even_append")
 
 ///|
 /// `Poly.poly_f_even_append`
 pub fn poly_f_even_append() -> @kernel.Thm {
-  poly_f_even_append_c.get()
+  thm_store.get("poly_f_even_append")
 }
 
 ///|
@@ -192,112 +162,91 @@ fn step_13() -> Unit raise {
   let t17 = @simp.rewrite_tac(@list.List([poly_f_even_append()]))
   let t16 = @simp.rewrite_tac(@list.List([poly_f_odd()]))
   let t18 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t16), t17), @calc_rat.real_arith_tac)
-  poly_f_odd_append_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ b : List[Real], ∀ a : List[Real], poly_f_odd(APPEND(a, b), x) == poly_f_odd(a, x) + pow(x, 2 * LENGTH(a)) * poly_f_odd(b, x)"), t18))
+  thm_store.set("poly_f_odd_append", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ b : List[Real], ∀ a : List[Real], poly_f_odd(APPEND(a, b), x) == poly_f_odd(a, x) + pow(x, 2 * LENGTH(a)) * poly_f_odd(b, x)"), t18))
 }
-
-///|
-let poly_f_odd_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_odd_append")
 
 ///|
 /// `Poly.poly_f_odd_append`
 pub fn poly_f_odd_append() -> @kernel.Thm {
-  poly_f_odd_append_c.get()
+  thm_store.get("poly_f_odd_append")
 }
 
 ///|
 /// poly_f_empty_interval
 fn step_14() -> Unit raise {
   let t19 = @simp.rewrite_tac(@list.List([@interval_arith.interval_arith(), poly_f_empty(), @realax.real_le_refl()]))
-  poly_f_empty_interval_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, interval_arith(poly_f(NIL, x), (real_of_num(0), real_of_num(0)))"), t19))
+  thm_store.set("poly_f_empty_interval", @tactics.prove(@term_syntax.parse_term("∀ x : Real, interval_arith(poly_f(NIL, x), (real_of_num(0), real_of_num(0)))"), t19))
 }
-
-///|
-let poly_f_empty_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_empty_interval")
 
 ///|
 /// `Poly.poly_f_empty_interval`
 pub fn poly_f_empty_interval() -> @kernel.Thm {
-  poly_f_empty_interval_c.get()
+  thm_store.get("poly_f_empty_interval")
 }
 
 ///|
 /// poly_f_sing
 fn step_15() -> Unit raise {
   let t20 = @simp.rewrite_tac(@list.List([poly_f(), @lists.itlist(), @calc_int.real_mul_rzero(), @calc_int.real_add_rid()]))
-  poly_f_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, poly_f([c], x) == c"), t20))
+  thm_store.set("poly_f_sing", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, poly_f([c], x) == c"), t20))
 }
-
-///|
-let poly_f_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_sing")
 
 ///|
 /// `Poly.poly_f_sing`
 pub fn poly_f_sing() -> @kernel.Thm {
-  poly_f_sing_c.get()
+  thm_store.get("poly_f_sing")
 }
 
 ///|
 /// poly_f_even_sing
 fn step_16() -> Unit raise {
   let t21 = @simp.rewrite_tac(@list.List([poly_f_even(), poly_f_sing()]))
-  poly_f_even_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, poly_f_even([c], x) == c"), t21))
+  thm_store.set("poly_f_even_sing", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, poly_f_even([c], x) == c"), t21))
 }
-
-///|
-let poly_f_even_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_even_sing")
 
 ///|
 /// `Poly.poly_f_even_sing`
 pub fn poly_f_even_sing() -> @kernel.Thm {
-  poly_f_even_sing_c.get()
+  thm_store.get("poly_f_even_sing")
 }
 
 ///|
 /// poly_f_odd_sing
 fn step_17() -> Unit raise {
   let t22 = @simp.rewrite_tac(@list.List([poly_f_odd(), poly_f_even_sing(), @real.real_mul_ac()]))
-  poly_f_odd_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, poly_f_odd([c], x) == c * x"), t22))
+  thm_store.set("poly_f_odd_sing", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, poly_f_odd([c], x) == c * x"), t22))
 }
-
-///|
-let poly_f_odd_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_odd_sing")
 
 ///|
 /// `Poly.poly_f_odd_sing`
 pub fn poly_f_odd_sing() -> @kernel.Thm {
-  poly_f_odd_sing_c.get()
+  thm_store.get("poly_f_odd_sing")
 }
 
 ///|
 /// poly_f_empty_high_pos
 fn step_18() -> Unit raise {
   let t23 = @simp.rewrite_tac(@list.List([real_zero(), @interval_arith.interval_arith(), poly_f_empty(), @realax.real_le_refl()]))
-  poly_f_empty_high_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, interval_arith(poly_f(NIL, x), (real_zero, real_of_num(0)))"), t23))
+  thm_store.set("poly_f_empty_high_pos", @tactics.prove(@term_syntax.parse_term("∀ x : Real, interval_arith(poly_f(NIL, x), (real_zero, real_of_num(0)))"), t23))
 }
-
-///|
-let poly_f_empty_high_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_empty_high_pos")
 
 ///|
 /// `Poly.poly_f_empty_high_pos`
 pub fn poly_f_empty_high_pos() -> @kernel.Thm {
-  poly_f_empty_high_pos_c.get()
+  thm_store.get("poly_f_empty_high_pos")
 }
 
 ///|
 /// poly_f_sing_high_pos
 fn step_19() -> Unit raise {
   let t24 = @simp.simp_tac(@list.List([poly_f_sing()]))
-  poly_f_sing_high_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, ∀ bounds : (Real, Real), interval_arith(c, bounds) → interval_arith(poly_f([c], x), bounds)"), t24))
+  thm_store.set("poly_f_sing_high_pos", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, ∀ bounds : (Real, Real), interval_arith(c, bounds) → interval_arith(poly_f([c], x), bounds)"), t24))
 }
-
-///|
-let poly_f_sing_high_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_sing_high_pos")
 
 ///|
 /// `Poly.poly_f_sing_high_pos`
 pub fn poly_f_sing_high_pos() -> @kernel.Thm {
-  poly_f_sing_high_pos_c.get()
+  thm_store.get("poly_f_sing_high_pos")
 }
 
 ///|
@@ -319,48 +268,39 @@ fn step_20() -> Unit raise {
   let t29 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@realarith.real_le_add()), t26), t27), t28), @tactics.all_tac])
   let t25 = @tactics.repeat_tac(@tactics.strip_tac)
   let t40 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([poly_f_cons(), @interval_arith.interval_arith(), real_zero()])), t25), t29), t30), t31), t32), t33), t34), t35), t36), t37), t38), t39)
-  poly_f_cons_high_pos_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ h : Real, ∀ t : List[Real], ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ m : Real, ∀ r : Real, interval_arith(poly_f(t, x), (real_zero, a)) && interval_arith(h, (real_zero, b)) && interval_arith(x, (real_zero, c)) && c * a <= m && b + m <= r → interval_arith(poly_f(CONS(h, t), x), (real_zero, r))"), t40))
+  thm_store.set("poly_f_cons_high_pos_pos", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ h : Real, ∀ t : List[Real], ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ m : Real, ∀ r : Real, interval_arith(poly_f(t, x), (real_zero, a)) && interval_arith(h, (real_zero, b)) && interval_arith(x, (real_zero, c)) && c * a <= m && b + m <= r → interval_arith(poly_f(CONS(h, t), x), (real_zero, r))"), t40))
 }
-
-///|
-let poly_f_cons_high_pos_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_cons_high_pos_pos")
 
 ///|
 /// `Poly.poly_f_cons_high_pos_pos`
 pub fn poly_f_cons_high_pos_pos() -> @kernel.Thm {
-  poly_f_cons_high_pos_pos_c.get()
+  thm_store.get("poly_f_cons_high_pos_pos")
 }
 
 ///|
 /// poly_f_empty_low_pos
 fn step_21() -> Unit raise {
   let t41 = @simp.rewrite_tac(@list.List([real_zero(), @interval_arith.interval_arith(), poly_f_empty(), @realax.real_le_refl()]))
-  poly_f_empty_low_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, interval_arith(real_of_num(0), (real_zero, poly_f(NIL, x)))"), t41))
+  thm_store.set("poly_f_empty_low_pos", @tactics.prove(@term_syntax.parse_term("∀ x : Real, interval_arith(real_of_num(0), (real_zero, poly_f(NIL, x)))"), t41))
 }
-
-///|
-let poly_f_empty_low_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_empty_low_pos")
 
 ///|
 /// `Poly.poly_f_empty_low_pos`
 pub fn poly_f_empty_low_pos() -> @kernel.Thm {
-  poly_f_empty_low_pos_c.get()
+  thm_store.get("poly_f_empty_low_pos")
 }
 
 ///|
 /// poly_f_sing_low_pos
 fn step_22() -> Unit raise {
   let t42 = @simp.simp_tac(@list.List([poly_f_sing()]))
-  poly_f_sing_low_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ b : Real, ∀ x : Real, interval_arith(b, (real_zero, c)) → interval_arith(b, (real_zero, poly_f([c], x)))"), t42))
+  thm_store.set("poly_f_sing_low_pos", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ b : Real, ∀ x : Real, interval_arith(b, (real_zero, c)) → interval_arith(b, (real_zero, poly_f([c], x)))"), t42))
 }
-
-///|
-let poly_f_sing_low_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_sing_low_pos")
 
 ///|
 /// `Poly.poly_f_sing_low_pos`
 pub fn poly_f_sing_low_pos() -> @kernel.Thm {
-  poly_f_sing_low_pos_c.get()
+  thm_store.get("poly_f_sing_low_pos")
 }
 
 ///|
@@ -379,16 +319,13 @@ fn step_23() -> Unit raise {
   let t44 = @simp.asm_rewrite_tac(@list.List([]))
   let t43 = @tactics.repeat_tac(@tactics.strip_tac)
   let t55 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([poly_f_cons(), @interval_arith.interval_arith(), real_zero()])), t43), t44), t45), t46), t47), t48), t49), t50), t51), t52), t53), t54)
-  poly_f_cons_low_pos_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ h : Real, ∀ t : List[Real], ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ m : Real, ∀ r : Real, interval_arith(a, (real_zero, poly_f(t, x))) && interval_arith(b, (real_zero, h)) && interval_arith(c, (real_zero, x)) && m <= c * a && r <= b + m && real_zero <= r → interval_arith(r, (real_zero, poly_f(CONS(h, t), x)))"), t55))
+  thm_store.set("poly_f_cons_low_pos_pos", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ h : Real, ∀ t : List[Real], ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ m : Real, ∀ r : Real, interval_arith(a, (real_zero, poly_f(t, x))) && interval_arith(b, (real_zero, h)) && interval_arith(c, (real_zero, x)) && m <= c * a && r <= b + m && real_zero <= r → interval_arith(r, (real_zero, poly_f(CONS(h, t), x)))"), t55))
 }
-
-///|
-let poly_f_cons_low_pos_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_f_cons_low_pos_pos")
 
 ///|
 /// `Poly.poly_f_cons_low_pos_pos`
 pub fn poly_f_cons_low_pos_pos() -> @kernel.Thm {
-  poly_f_cons_low_pos_pos_c.get()
+  thm_store.get("poly_f_cons_low_pos_pos")
 }
 
 ///|
@@ -399,32 +336,26 @@ fn step_24() -> Unit raise {
   let t57 = @list.List([@simp.rewrite_tac(@list.List([@iterate.sum_clauses_numseg(), @more_list.table_suc(), @more_list.table_0(), @lists.append(), poly_f_sing(), @realax.real_pow(), @realarith.real_mul_rid()])), @tactics.all_tac])
   let t56 = @simp.rewrite_tac(@list.List([@iterate.sum_clauses_numseg(), @arith.le_0()]))
   let t60 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t56), t57), t58), t59)
-  sum_eq_poly_f_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == poly_f(TABLE(a, SUC(n)), x)"), t60))
+  thm_store.set("sum_eq_poly_f", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == poly_f(TABLE(a, SUC(n)), x)"), t60))
 }
-
-///|
-let sum_eq_poly_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sum_eq_poly_f")
 
 ///|
 /// `Poly.sum_eq_poly_f`
 pub fn sum_eq_poly_f() -> @kernel.Thm {
-  sum_eq_poly_f_c.get()
+  thm_store.get("sum_eq_poly_f")
 }
 
 ///|
 /// sum_eq_poly_f_even
 fn step_25() -> Unit raise {
   let t61 = @simp.rewrite_tac(@list.List([@equal.gsym(@real.real_pow_pow()), sum_eq_poly_f(), poly_f_even(), @realarith.real_pow_2()]))
-  sum_eq_poly_f_even_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, 2 * i)) == poly_f_even(TABLE(a, SUC(n)), x)"), t61))
+  thm_store.set("sum_eq_poly_f_even", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, 2 * i)) == poly_f_even(TABLE(a, SUC(n)), x)"), t61))
 }
-
-///|
-let sum_eq_poly_f_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sum_eq_poly_f_even")
 
 ///|
 /// `Poly.sum_eq_poly_f_even`
 pub fn sum_eq_poly_f_even() -> @kernel.Thm {
-  sum_eq_poly_f_even_c.get()
+  thm_store.get("sum_eq_poly_f_even")
 }
 
 ///|
@@ -433,16 +364,13 @@ fn step_26() -> Unit raise {
   let t63 = @simp.rewrite_tac(@list.List([@realarith.real_pow_2(), @real.real_mul_ac()]))
   let t62 = @simp.rewrite_tac(@list.List([@equal.gsym(@real.real_pow_pow()), sum_eq_poly_f(), poly_f_odd(), poly_f_even()]))
   let t64 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@real.real_pow_add(), @realax.real_mul_assoc(), @iterate.sum_rmul(), @real.real_pow_1()])), t62), t63)
-  sum_eq_poly_f_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, 2 * i + 1)) == poly_f_odd(TABLE(a, SUC(n)), x)"), t64))
+  thm_store.set("sum_eq_poly_f_odd", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, 2 * i + 1)) == poly_f_odd(TABLE(a, SUC(n)), x)"), t64))
 }
-
-///|
-let sum_eq_poly_f_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sum_eq_poly_f_odd")
 
 ///|
 /// `Poly.sum_eq_poly_f_odd`
 pub fn sum_eq_poly_f_odd() -> @kernel.Thm {
-  sum_eq_poly_f_odd_c.get()
+  thm_store.get("sum_eq_poly_f_odd")
 }
 
 ///|
@@ -456,16 +384,13 @@ fn step_27() -> Unit raise {
     @simp.rewrite_tac(@list.List([th]))
   })
   let t71 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t67), @nums.induct_tac), t68), t69), t70)
-  two_induct_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && P(1) && (∀ k : Num, P(k) && P(k + 1) → P(k + 2)) → (∀ k : Num, P(k))"), t71))
+  thm_store.set("two_induct", @tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && P(1) && (∀ k : Num, P(k) && P(k + 1) → P(k + 2)) → (∀ k : Num, P(k))"), t71))
 }
-
-///|
-let two_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("two_induct")
 
 ///|
 /// `Poly.two_induct`
 pub fn two_induct() -> @kernel.Thm {
-  two_induct_c.get()
+  thm_store.get("two_induct")
 }
 
 ///|
@@ -553,48 +478,39 @@ fn step_28() -> Unit raise {
   let t73 = @tactics.repeat_tac(@tactics.strip_tac)
   let t72 = @tactics.match_mp_tac(two_induct())
   let t141 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t72), t73), t82), t83), t84), t87), t89), t92), t94), t95), t96), t100), t105), t106), t124), t128), t129), @tactics.strip_tac), t130), t131), t132), t135), t137), t138), t139), t140), @calc_rat.real_arith_tac)
-  alt_sum_eq_poly_f_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) * a(i) * pow(x, i)) == poly_f_even(TABLE((i : Num) => a(2 * i), DIV(n, 2) + 1), x) - poly_f_odd(TABLE((i : Num) => a(2 * i + 1), DIV(SUC(n), 2)), x)"), t141))
+  thm_store.set("alt_sum_eq_poly_f", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) * a(i) * pow(x, i)) == poly_f_even(TABLE((i : Num) => a(2 * i), DIV(n, 2) + 1), x) - poly_f_odd(TABLE((i : Num) => a(2 * i + 1), DIV(SUC(n), 2)), x)"), t141))
 }
-
-///|
-let alt_sum_eq_poly_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("alt_sum_eq_poly_f")
 
 ///|
 /// `Poly.alt_sum_eq_poly_f`
 pub fn alt_sum_eq_poly_f() -> @kernel.Thm {
-  alt_sum_eq_poly_f_c.get()
+  thm_store.get("alt_sum_eq_poly_f")
 }
 
 ///|
 /// alt_sum_eq_poly_f_even
 fn step_29() -> Unit raise {
   let t142 = @simp.rewrite_tac(@list.List([@equal.gsym(@real.real_pow_pow()), alt_sum_eq_poly_f(), @realarith.real_pow_2()]))
-  alt_sum_eq_poly_f_even_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) * a(i) * pow(x, 2 * i)) == poly_f_even(TABLE((i : Num) => a(2 * i), DIV(n, 2) + 1), x * x) - poly_f_odd(TABLE((i : Num) => a(2 * i + 1), DIV(SUC(n), 2)), x * x)"), t142))
+  thm_store.set("alt_sum_eq_poly_f_even", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) * a(i) * pow(x, 2 * i)) == poly_f_even(TABLE((i : Num) => a(2 * i), DIV(n, 2) + 1), x * x) - poly_f_odd(TABLE((i : Num) => a(2 * i + 1), DIV(SUC(n), 2)), x * x)"), t142))
 }
-
-///|
-let alt_sum_eq_poly_f_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("alt_sum_eq_poly_f_even")
 
 ///|
 /// `Poly.alt_sum_eq_poly_f_even`
 pub fn alt_sum_eq_poly_f_even() -> @kernel.Thm {
-  alt_sum_eq_poly_f_even_c.get()
+  thm_store.get("alt_sum_eq_poly_f_even")
 }
 
 ///|
 /// alt_sum_eq_poly_f_odd
 fn step_30() -> Unit raise {
   let t143 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@real.real_pow_add(), @realax.real_mul_assoc(), @iterate.sum_rmul(), alt_sum_eq_poly_f_even()])), @calc_rat.real_arith_tac)
-  alt_sum_eq_poly_f_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) * a(i) * pow(x, 2 * i + 1)) == x * (poly_f_even(TABLE((i : Num) => a(2 * i), DIV(n, 2) + 1), x * x) - poly_f_odd(TABLE((i : Num) => a(2 * i + 1), DIV(SUC(n), 2)), x * x))"), t143))
+  thm_store.set("alt_sum_eq_poly_f_odd", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ x : Real, ∀ n : Num, sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) * a(i) * pow(x, 2 * i + 1)) == x * (poly_f_even(TABLE((i : Num) => a(2 * i), DIV(n, 2) + 1), x * x) - poly_f_odd(TABLE((i : Num) => a(2 * i + 1), DIV(SUC(n), 2)), x * x))"), t143))
 }
-
-///|
-let alt_sum_eq_poly_f_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("alt_sum_eq_poly_f_odd")
 
 ///|
 /// `Poly.alt_sum_eq_poly_f_odd`
 pub fn alt_sum_eq_poly_f_odd() -> @kernel.Thm {
-  alt_sum_eq_poly_f_odd_c.get()
+  thm_store.get("alt_sum_eq_poly_f_odd")
 }
 
 ///|

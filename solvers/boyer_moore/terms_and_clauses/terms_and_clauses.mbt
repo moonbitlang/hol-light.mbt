@@ -1,6 +1,9 @@
 // Translated from upstream Boyer_Moore/terms_and_clauses.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Boyer_Moore/terms_and_clauses")
+
+///|
 /// `SUBST_CONV`
 pub fn subst_conv(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Term, x3 : @kernel.Term) -> @kernel.Thm raise {
   let thvars = x1
@@ -136,21 +139,15 @@ pub fn rewrite_explicit_value(x27 : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-let cond_t_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COND_T")
-
-///|
 /// `COND_T`
 pub fn cond_t() -> @kernel.Thm {
-  cond_t_c.get()
+  thm_store.get("COND_T")
 }
-
-///|
-let cond_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COND_F")
 
 ///|
 /// `COND_F`
 pub fn cond_f() -> @kernel.Thm {
-  cond_f_c.get()
+  thm_store.get("COND_F")
 }
 
 ///|
@@ -158,8 +155,8 @@ pub fn cond_f() -> @kernel.Thm {
 fn step_2() -> Unit raise {
   match @bool.conjuncts_rule(@bool.spec_all(@class.cond_clauses())) {
     More(cond_t, tail=More(cond_f, tail=Empty)) => {
-      cond_t_c.set(cond_t)
-      cond_f_c.set(cond_f)
+      thm_store.set("COND_T", cond_t)
+      thm_store.set("COND_F", cond_f)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:98:4")
@@ -172,16 +169,13 @@ fn step_3() -> Unit raise {
   let t32 = @simp.rewrite_tac(@list.List([]))
   let t31 = @class.bool_cases_tac(@term_syntax.parse_term("(b : Bool)"))
   let t33 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t31), t32)
-  cond_left_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Bool, ∀ x : X, ∀ x' : X, ∀ y : X, (b → x == x') → (if b { x } else { y }) == (if b { x' } else { y })"), t33))
+  thm_store.set("COND_LEFT", @tactics.prove(@term_syntax.parse_term("∀ b : Bool, ∀ x : X, ∀ x' : X, ∀ y : X, (b → x == x') → (if b { x } else { y }) == (if b { x' } else { y })"), t33))
 }
-
-///|
-let cond_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COND_LEFT")
 
 ///|
 /// `COND_LEFT`
 pub fn cond_left() -> @kernel.Thm {
-  cond_left_c.get()
+  thm_store.get("COND_LEFT")
 }
 
 ///|
@@ -190,16 +184,13 @@ fn step_4() -> Unit raise {
   let t35 = @simp.rewrite_tac(@list.List([]))
   let t34 = @class.bool_cases_tac(@term_syntax.parse_term("(b : Bool)"))
   let t36 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t34), t35)
-  cond_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Bool, ∀ y : X, ∀ y' : X, ∀ x : X, (!b → y == y') → (if b { x } else { y }) == (if b { x } else { y' })"), t36))
+  thm_store.set("COND_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ b : Bool, ∀ y : X, ∀ y' : X, ∀ x : X, (!b → y == y') → (if b { x } else { y }) == (if b { x } else { y' })"), t36))
 }
-
-///|
-let cond_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COND_RIGHT")
 
 ///|
 /// `COND_RIGHT`
 pub fn cond_right() -> @kernel.Thm {
-  cond_right_c.get()
+  thm_store.get("COND_RIGHT")
 }
 
 ///|
@@ -207,16 +198,13 @@ pub fn cond_right() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t37 = @simp.rewrite_tac(@list.List([]))
   let t38 = @tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(b : Bool)")), t37)
-  cond_right_f_c.set(@tactics.prove(@term_syntax.parse_term("(if (b : Bool) { b } else { false }) == b"), t38))
+  thm_store.set("COND_RIGHT_F", @tactics.prove(@term_syntax.parse_term("(if (b : Bool) { b } else { false }) == b"), t38))
 }
-
-///|
-let cond_right_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COND_RIGHT_F")
 
 ///|
 /// `COND_RIGHT_F`
 pub fn cond_right_f() -> @kernel.Thm {
-  cond_right_f_c.get()
+  thm_store.get("COND_RIGHT_F")
 }
 
 ///|
@@ -224,16 +212,13 @@ pub fn cond_right_f() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t39 = @simp.rewrite_tac(@list.List([]))
   let t40 = @tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(b : Bool)")), t39)
-  cond_t_f_c.set(@tactics.prove(@term_syntax.parse_term("(if (b : Bool) { true } else { false }) == b"), t40))
+  thm_store.set("COND_T_F", @tactics.prove(@term_syntax.parse_term("(if (b : Bool) { true } else { false }) == b"), t40))
 }
-
-///|
-let cond_t_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COND_T_F")
 
 ///|
 /// `COND_T_F`
 pub fn cond_t_f() -> @kernel.Thm {
-  cond_t_f_c.get()
+  thm_store.get("COND_T_F")
 }
 
 ///|
@@ -280,16 +265,13 @@ pub fn rewrite_conditional(x41 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -
 fn step_7() -> Unit raise {
   let t49 = @simp.rewrite_tac(@list.List([]))
   let t50 = @tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t49)
-  eq_t_c.set(@tactics.prove(@term_syntax.parse_term("((x : Bool) == true) == x"), t50))
+  thm_store.set("EQ_T", @tactics.prove(@term_syntax.parse_term("((x : Bool) == true) == x"), t50))
 }
-
-///|
-let eq_t_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_T")
 
 ///|
 /// `EQ_T`
 pub fn eq_t() -> @kernel.Thm {
-  eq_t_c.get()
+  thm_store.get("EQ_T")
 }
 
 ///|
@@ -298,16 +280,13 @@ fn step_8() -> Unit raise {
   let t52 = @simp.rewrite_tac(@list.List([]))
   let t51 = @class.bool_cases_tac(@term_syntax.parse_term("(y : X) == (z : X)"))
   let t53 = @tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t51), t52)
-  eq_eq_c.set(@tactics.prove(@term_syntax.parse_term("((x : Bool) == ((y : X) == (z : X))) == (if y == z { x == true } else { x == false })"), t53))
+  thm_store.set("EQ_EQ", @tactics.prove(@term_syntax.parse_term("((x : Bool) == ((y : X) == (z : X))) == (if y == z { x == true } else { x == false })"), t53))
 }
-
-///|
-let eq_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_EQ")
 
 ///|
 /// `EQ_EQ`
 pub fn eq_eq() -> @kernel.Thm {
-  eq_eq_c.get()
+  thm_store.get("EQ_EQ")
 }
 
 ///|
@@ -315,16 +294,13 @@ pub fn eq_eq() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t54 = @simp.rewrite_tac(@list.List([]))
   let t55 = @tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t54)
-  eq_f_c.set(@tactics.prove(@term_syntax.parse_term("((x : Bool) == false) == (if x { false } else { true })"), t55))
+  thm_store.set("EQ_F", @tactics.prove(@term_syntax.parse_term("((x : Bool) == false) == (if x { false } else { true })"), t55))
 }
-
-///|
-let eq_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_F")
 
 ///|
 /// `EQ_F`
 pub fn eq_f() -> @kernel.Thm {
-  eq_f_c.get()
+  thm_store.get("EQ_F")
 }
 
 ///|
@@ -583,16 +559,13 @@ pub fn move_cond_up_conv(x94 : @kernel.Term) -> @kernel.Thm raise {
 fn step_10() -> Unit raise {
   let t99 = @simp.rewrite_tac(@list.List([]))
   let t100 = @tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(b : Bool)")), t99)
-  cond_or_c.set(@tactics.prove(@term_syntax.parse_term("((if (b : Bool) { (x : Bool) } else { (y : Bool) }) || (z : Bool)) == ((!b || x || z) && (b || y || z))"), t100))
+  thm_store.set("COND_OR", @tactics.prove(@term_syntax.parse_term("((if (b : Bool) { (x : Bool) } else { (y : Bool) }) || (z : Bool)) == ((!b || x || z) && (b || y || z))"), t100))
 }
-
-///|
-let cond_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COND_OR")
 
 ///|
 /// `COND_OR`
 pub fn cond_or() -> @kernel.Thm {
-  cond_or_c.get()
+  thm_store.get("COND_OR")
 }
 
 ///|
@@ -886,16 +859,13 @@ pub fn hl_simplify_heuristic(x158 : @list.List[@kernel.Thm], x159 : (@kernel.Ter
 fn step_11() -> Unit raise {
   let t162 = @lib.el(1, @bool.conjuncts_rule(@class.not_clauses()))
   let t161 = @bool.spec_all(@theorems.refl_clause())
-  not_eq_f_c.set(@bool.gen_all(@kernel.trans(@equal.ap_term(@term_syntax.parse_term("op_tilde"), t161), t162)))
+  thm_store.set("NOT_EQ_F", @bool.gen_all(@kernel.trans(@equal.ap_term(@term_syntax.parse_term("op_tilde"), t161), t162)))
 }
-
-///|
-let not_eq_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_EQ_F")
 
 ///|
 /// `NOT_EQ_F`
 pub fn not_eq_f() -> @kernel.Thm {
-  not_eq_f_c.get()
+  thm_store.get("NOT_EQ_F")
 }
 
 ///|

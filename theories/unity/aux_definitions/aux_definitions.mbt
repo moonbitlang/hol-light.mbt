@@ -1,6 +1,9 @@
 // Translated from upstream Unity/aux_definitions.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Unity/aux_definitions")
+
+///|
 /// `prove_thm`
 pub fn prove_thm(x1 : String, x2 : @kernel.Term, x3 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> @kernel.Thm raise {
   let (_, thm_term, thm_tactic) = (x1, x2, x3)
@@ -82,16 +85,13 @@ pub fn undisch_one_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// LIST_INDUCT
 fn step_3() -> Unit {
-  list_induct_c.set(@ind_types.list_induct())
+  thm_store.set("LIST_INDUCT", @ind_types.list_induct())
 }
-
-///|
-let list_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_INDUCT")
 
 ///|
 /// `LIST_INDUCT`
 pub fn list_induct() -> @kernel.Thm {
-  list_induct_c.get()
+  thm_store.get("LIST_INDUCT")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Library/permutations.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/permutations")
+
+///|
 /// Library/permutations.ml:5
 fn step_1() -> Unit {
   @printer.parse_as_infix("permutes", (12L, "right"))
@@ -9,7 +12,7 @@ fn step_1() -> Unit {
 ///|
 /// permutes
 fn step_2() -> Unit raise {
-  permutes_c.set(
+  thm_store.set("permutes",
     @pair.new_definition(
       @term_syntax.parse_term("(permutes : ((_) -> _, (_) -> Bool) -> Bool)((p : (_) -> _), (s : (_) -> Bool)) == ((∀ x : _, !IN(x, s) → p(x) == x) && (∀ y : _, existsunique((x : _) => p(x) == y)))"),
     ),
@@ -17,29 +20,23 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let permutes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("permutes")
-
-///|
 /// `permutes`
 pub fn permutes() -> @kernel.Thm {
-  permutes_c.get()
+  thm_store.get("permutes")
 }
 
 ///|
 /// inverse
 fn step_3() -> Unit raise {
-  inverse_c.set(
+  thm_store.set("inverse",
     @pair.new_definition(@term_syntax.parse_term("(inverse : ((_) -> _, _) -> _)((f : (_) -> _)) == ((y : _) => select((x : _) => f(x) == y))")),
   )
 }
 
 ///|
-let inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inverse")
-
-///|
 /// `inverse`
 pub fn inverse() -> @kernel.Thm {
-  inverse_c.get()
+  thm_store.get("inverse")
 }
 
 ///|
@@ -50,7 +47,7 @@ fn step_4() -> Unit raise {
     @simp.rewrite_tac(@list.List([@sets.surjective_right_inverse(), inverse()])),
     t1,
   )
-  surjective_inverse_c.set(
+  thm_store.set("SURJECTIVE_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, (∀ y : _, ∃ x : _, f(x) == y) == (∀ y : _, f(inverse(f, y)) == y)"),
       t2,
@@ -59,14 +56,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let surjective_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SURJECTIVE_INVERSE",
-)
-
-///|
 /// `SURJECTIVE_INVERSE`
 pub fn surjective_inverse() -> @kernel.Thm {
-  surjective_inverse_c.get()
+  thm_store.get("SURJECTIVE_INVERSE")
 }
 
 ///|
@@ -80,7 +72,7 @@ fn step_5() -> Unit raise {
       surjective_inverse(),
     ]),
   )
-  surjective_inverse_o_c.set(
+  thm_store.set("SURJECTIVE_INVERSE_o",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, (∀ y : _, ∃ x : _, f(x) == y) == (o(f, inverse(f)) == I)"),
       t3,
@@ -89,21 +81,16 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let surjective_inverse_o_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SURJECTIVE_INVERSE_o",
-)
-
-///|
 /// `SURJECTIVE_INVERSE_o`
 pub fn surjective_inverse_o() -> @kernel.Thm {
-  surjective_inverse_o_c.get()
+  thm_store.get("SURJECTIVE_INVERSE_o")
 }
 
 ///|
 /// INJECTIVE_INVERSE
 fn step_6() -> Unit raise {
   let t4 = @meson.meson_tac(@list.List([inverse()]))
-  injective_inverse_c.set(
+  thm_store.set("INJECTIVE_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, (∀ x : _, ∀ x' : _, f(x) == f(x') → x == x') == (∀ x : _, inverse(f, f(x)) == x)"),
       t4,
@@ -112,14 +99,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let injective_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INJECTIVE_INVERSE",
-)
-
-///|
 /// `INJECTIVE_INVERSE`
 pub fn injective_inverse() -> @kernel.Thm {
-  injective_inverse_c.get()
+  thm_store.get("INJECTIVE_INVERSE")
 }
 
 ///|
@@ -133,7 +115,7 @@ fn step_7() -> Unit raise {
       injective_inverse(),
     ]),
   )
-  injective_inverse_o_c.set(
+  thm_store.set("INJECTIVE_INVERSE_o",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, (∀ x : _, ∀ x' : _, f(x) == f(x') → x == x') == (o(inverse(f), f) == I)"),
       t5,
@@ -142,14 +124,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let injective_inverse_o_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INJECTIVE_INVERSE_o",
-)
-
-///|
 /// `INJECTIVE_INVERSE_o`
 pub fn injective_inverse_o() -> @kernel.Thm {
-  injective_inverse_o_c.get()
+  thm_store.get("INJECTIVE_INVERSE_o")
 }
 
 ///|
@@ -164,7 +141,7 @@ fn step_8() -> Unit raise {
     ),
     t6,
   )
-  inverse_unique_o_c.set(
+  thm_store.set("INVERSE_UNIQUE_o",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, ∀ g : (_) -> _, o(f, g) == I && o(g, f) == I → inverse(f) == g"),
       t7,
@@ -173,14 +150,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let inverse_unique_o_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INVERSE_UNIQUE_o",
-)
-
-///|
 /// `INVERSE_UNIQUE_o`
 pub fn inverse_unique_o() -> @kernel.Thm {
-  inverse_unique_o_c.get()
+  thm_store.get("INVERSE_UNIQUE_o")
 }
 
 ///|
@@ -188,16 +160,13 @@ pub fn inverse_unique_o() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t8 = @simp.rewrite_tac(@list.List([@trivia.i_o_id()]))
   let t9 = @tactics.then_tac(@tactics.match_mp_tac(inverse_unique_o()), t8)
-  inverse_i_c.set(@tactics.prove(@term_syntax.parse_term("(inverse : ((_) -> _, _) -> _)((I : (_) -> _)) == (I : (_) -> _)"), t9))
+  thm_store.set("INVERSE_I", @tactics.prove(@term_syntax.parse_term("(inverse : ((_) -> _, _) -> _)((I : (_) -> _)) == (I : (_) -> _)"), t9))
 }
-
-///|
-let inverse_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVERSE_I")
 
 ///|
 /// `INVERSE_I`
 pub fn inverse_i() -> @kernel.Thm {
-  inverse_i_c.get()
+  thm_store.get("INVERSE_I")
 }
 
 ///|
@@ -224,7 +193,7 @@ fn step_10() -> Unit raise {
     ),
     t14,
   )
-  inverse_unique_alt_c.set(
+  thm_store.set("INVERSE_UNIQUE_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> A, ∀ g : (A) -> A, (∀ x : A, f(g(x)) == x) && (∀ x : A, g(f(x)) == x) → inverse(f) == g"),
       t15,
@@ -233,20 +202,15 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let inverse_unique_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INVERSE_UNIQUE_ALT",
-)
-
-///|
 /// `INVERSE_UNIQUE_ALT`
 pub fn inverse_unique_alt() -> @kernel.Thm {
-  inverse_unique_alt_c.get()
+  thm_store.get("INVERSE_UNIQUE_ALT")
 }
 
 ///|
 /// swap
 fn step_11() -> Unit raise {
-  swap_c.set(
+  thm_store.set("swap",
     @pair.new_definition(
       @term_syntax.parse_term("(swap : ((_, _), _) -> _)(((i : _), (j : _)), (k : _)) == (if k == i { j } else { if k == j { i } else { k } })"),
     ),
@@ -254,12 +218,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("swap")
-
-///|
 /// `swap`
 pub fn swap() -> @kernel.Thm {
-  swap_c.get()
+  thm_store.get("swap")
 }
 
 ///|
@@ -272,16 +233,13 @@ fn step_12() -> Unit raise {
     ),
     t16,
   )
-  swap_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : _, swap((a, a)) == I"), t17))
+  thm_store.set("SWAP_REFL", @tactics.prove(@term_syntax.parse_term("∀ a : _, swap((a, a)) == I"), t17))
 }
-
-///|
-let swap_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_REFL")
 
 ///|
 /// `SWAP_REFL`
 pub fn swap_refl() -> @kernel.Thm {
-  swap_refl_c.get()
+  thm_store.get("SWAP_REFL")
 }
 
 ///|
@@ -294,18 +252,15 @@ fn step_13() -> Unit raise {
     ),
     t18,
   )
-  swap_sym_c.set(
+  thm_store.set("SWAP_SYM",
     @tactics.prove(@term_syntax.parse_term("∀ a : _, ∀ b : _, swap((a, b)) == swap((b, a))"), t19),
   )
 }
 
 ///|
-let swap_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_SYM")
-
-///|
 /// `SWAP_SYM`
 pub fn swap_sym() -> @kernel.Thm {
-  swap_sym_c.get()
+  thm_store.get("SWAP_SYM")
 }
 
 ///|
@@ -318,20 +273,15 @@ fn step_14() -> Unit raise {
     ),
     t20,
   )
-  swap_idempotent_c.set(
+  thm_store.set("SWAP_IDEMPOTENT",
     @tactics.prove(@term_syntax.parse_term("∀ a : _, ∀ b : _, o(swap((a, b)), swap((a, b))) == I"), t21),
   )
 }
 
 ///|
-let swap_idempotent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAP_IDEMPOTENT",
-)
-
-///|
 /// `SWAP_IDEMPOTENT`
 pub fn swap_idempotent() -> @kernel.Thm {
-  swap_idempotent_c.get()
+  thm_store.get("SWAP_IDEMPOTENT")
 }
 
 ///|
@@ -343,7 +293,7 @@ fn step_15() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t22),
     t23,
   )
-  inverse_swap_c.set(
+  thm_store.set("INVERSE_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : _, ∀ b : _, inverse(swap((a, b))) == swap((a, b))"),
       t24,
@@ -352,12 +302,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let inverse_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVERSE_SWAP")
-
-///|
 /// `INVERSE_SWAP`
 pub fn inverse_swap() -> @kernel.Thm {
-  inverse_swap_c.get()
+  thm_store.get("INVERSE_SWAP")
 }
 
 ///|
@@ -365,7 +312,7 @@ pub fn inverse_swap() -> @kernel.Thm {
 fn step_16() -> Unit raise {
   let t25 = @meson.meson_tac(@list.List([]))
   let t26 = @tactics.then_tac(@simp.rewrite_tac(@list.List([swap()])), t25)
-  swap_galois_c.set(
+  thm_store.set("SWAP_GALOIS",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : _, ∀ b : _, ∀ x : _, ∀ y : _, (x == swap((a, b), y)) == (y == swap((a, b), x))"),
       t26,
@@ -374,30 +321,24 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let swap_galois_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_GALOIS")
-
-///|
 /// `SWAP_GALOIS`
 pub fn swap_galois() -> @kernel.Thm {
-  swap_galois_c.get()
+  thm_store.get("SWAP_GALOIS")
 }
 
 ///|
 /// SWAP_LEFT
 fn step_17() -> Unit raise {
   let t27 = @simp.rewrite_tac(@list.List([swap()]))
-  swap_left_c.set(
+  thm_store.set("SWAP_LEFT",
     @tactics.prove(@term_syntax.parse_term("∀ a : A, ∀ b : A, swap((a, b), a) == b"), t27),
   )
 }
 
 ///|
-let swap_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_LEFT")
-
-///|
 /// `SWAP_LEFT`
 pub fn swap_left() -> @kernel.Thm {
-  swap_left_c.get()
+  thm_store.get("SWAP_LEFT")
 }
 
 ///|
@@ -405,18 +346,15 @@ pub fn swap_left() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t28 = @meson.meson_tac(@list.List([]))
   let t29 = @tactics.then_tac(@simp.rewrite_tac(@list.List([swap()])), t28)
-  swap_right_c.set(
+  thm_store.set("SWAP_RIGHT",
     @tactics.prove(@term_syntax.parse_term("∀ a : A, ∀ b : A, swap((a, b), b) == a"), t29),
   )
 }
 
 ///|
-let swap_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_RIGHT")
-
-///|
 /// `SWAP_RIGHT`
 pub fn swap_right() -> @kernel.Thm {
-  swap_right_c.get()
+  thm_store.get("SWAP_RIGHT")
 }
 
 ///|
@@ -424,7 +362,7 @@ pub fn swap_right() -> @kernel.Thm {
 fn step_19() -> Unit raise {
   let t30 = @meson.meson_tac(@list.List([]))
   let t31 = @tactics.then_tac(@simp.rewrite_tac(@list.List([swap()])), t30)
-  swap_other_c.set(
+  thm_store.set("SWAP_OTHER",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ x : A, !(x == a) && !(x == b) → swap((a, b), x) == x"),
       t31,
@@ -433,12 +371,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let swap_other_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_OTHER")
-
-///|
 /// `SWAP_OTHER`
 pub fn swap_other() -> @kernel.Thm {
-  swap_other_c.get()
+  thm_store.get("SWAP_OTHER")
 }
 
 ///|
@@ -493,7 +428,7 @@ fn step_20() -> Unit raise {
     ),
     t41,
   )
-  swap_triple_c.set(
+  thm_store.set("SWAP_TRIPLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ c : A, !(a == b) && !(b == c) && !(a == c) → o(swap((a, b)), o(swap((b, c)), swap((a, b)))) == swap((a, c))"),
       t42,
@@ -502,12 +437,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let swap_triple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_TRIPLE")
-
-///|
 /// `SWAP_TRIPLE`
 pub fn swap_triple() -> @kernel.Thm {
-  swap_triple_c.get()
+  thm_store.get("SWAP_TRIPLE")
 }
 
 ///|
@@ -562,7 +494,7 @@ fn step_21() -> Unit raise {
     ),
     t52,
   )
-  swap_triple_alt_c.set(
+  thm_store.set("SWAP_TRIPLE_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ x : A, ∀ y : A, !(a == x) && !(a == y) && !(x == y) → o(swap((a, x)), o(swap((a, y)), swap((a, x)))) == swap((x, y))"),
       t53,
@@ -571,14 +503,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let swap_triple_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAP_TRIPLE_ALT",
-)
-
-///|
 /// `SWAP_TRIPLE_ALT`
 pub fn swap_triple_alt() -> @kernel.Thm {
-  swap_triple_alt_c.get()
+  thm_store.get("SWAP_TRIPLE_ALT")
 }
 
 ///|
@@ -678,7 +605,7 @@ fn step_22() -> Unit raise {
     ),
     t62,
   )
-  involution_size_2_is_swap_c.set(
+  thm_store.set("INVOLUTION_SIZE_2_IS_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (A) -> A, (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ x : A, IN(x, s) → p(p(x)) == x) && HAS_SIZE({(x : A) | IN(x, s) && !(p(x) == x)}, 2) → (∃ a : A, ∃ b : A, IN(a, s) && IN(b, s) && !(a == b) && (∀ x : A, IN(x, s) → p(x) == swap((a, b), x)))"),
       t63,
@@ -687,14 +614,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let involution_size_2_is_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INVOLUTION_SIZE_2_IS_SWAP",
-)
-
-///|
 /// `INVOLUTION_SIZE_2_IS_SWAP`
 pub fn involution_size_2_is_swap() -> @kernel.Thm {
-  involution_size_2_is_swap_c.get()
+  thm_store.get("INVOLUTION_SIZE_2_IS_SWAP")
 }
 
 ///|
@@ -712,7 +634,7 @@ fn step_23() -> Unit raise {
     ),
     t66,
   )
-  involution_moves_2_is_swap_c.set(
+  thm_store.set("INVOLUTION_MOVES_2_IS_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (A) -> A, FINITE(s) && (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ x : A, IN(x, s) → p(p(x)) == x) && CARD({(x : A) | IN(x, s) && !(p(x) == x)}) == 2 → (∃ a : A, ∃ b : A, IN(a, s) && IN(b, s) && !(a == b) && (∀ x : A, IN(x, s) → p(x) == swap((a, b), x)))"),
       t67,
@@ -721,14 +643,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let involution_moves_2_is_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INVOLUTION_MOVES_2_IS_SWAP",
-)
-
-///|
 /// `INVOLUTION_MOVES_2_IS_SWAP`
 pub fn involution_moves_2_is_swap() -> @kernel.Thm {
-  involution_moves_2_is_swap_c.get()
+  thm_store.get("INVOLUTION_MOVES_2_IS_SWAP")
 }
 
 ///|
@@ -736,7 +653,7 @@ pub fn involution_moves_2_is_swap() -> @kernel.Thm {
 fn step_24() -> Unit raise {
   let t68 = @meson.meson_tac(@list.List([]))
   let t69 = @tactics.then_tac(@simp.rewrite_tac(@list.List([permutes()])), t68)
-  permutes_in_image_c.set(
+  thm_store.set("PERMUTES_IN_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ s : (_) -> Bool, ∀ x : _, permutes(p, s) → IN(p(x), s) == IN(x, s)"),
       t69,
@@ -745,14 +662,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let permutes_in_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_IN_IMAGE",
-)
-
-///|
 /// `PERMUTES_IN_IMAGE`
 pub fn permutes_in_image() -> @kernel.Thm {
-  permutes_in_image_c.get()
+  thm_store.get("PERMUTES_IN_IMAGE")
 }
 
 ///|
@@ -765,7 +677,7 @@ fn step_25() -> Unit raise {
     ),
     t70,
   )
-  permutes_image_c.set(
+  thm_store.set("PERMUTES_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → IMAGE(p, s) == s"),
       t71,
@@ -774,12 +686,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let permutes_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERMUTES_IMAGE")
-
-///|
 /// `PERMUTES_IMAGE`
 pub fn permutes_image() -> @kernel.Thm {
-  permutes_image_c.get()
+  thm_store.get("PERMUTES_IMAGE")
 }
 
 ///|
@@ -787,7 +696,7 @@ pub fn permutes_image() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t72 = @meson.meson_tac(@list.List([]))
   let t73 = @tactics.then_tac(@simp.rewrite_tac(@list.List([permutes()])), t72)
-  permutes_injective_c.set(
+  thm_store.set("PERMUTES_INJECTIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → (∀ x : _, ∀ y : _, (p(x) == p(y)) == (x == y))"),
       t73,
@@ -796,14 +705,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let permutes_injective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INJECTIVE",
-)
-
-///|
 /// `PERMUTES_INJECTIVE`
 pub fn permutes_injective() -> @kernel.Thm {
-  permutes_injective_c.get()
+  thm_store.get("PERMUTES_INJECTIVE")
 }
 
 ///|
@@ -811,7 +715,7 @@ pub fn permutes_injective() -> @kernel.Thm {
 fn step_27() -> Unit raise {
   let t74 = @meson.meson_tac(@list.List([]))
   let t75 = @tactics.then_tac(@simp.rewrite_tac(@list.List([permutes()])), t74)
-  permutes_surjective_c.set(
+  thm_store.set("PERMUTES_SURJECTIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → (∀ y : _, ∃ x : _, p(x) == y)"),
       t75,
@@ -820,14 +724,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let permutes_surjective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_SURJECTIVE",
-)
-
-///|
 /// `PERMUTES_SURJECTIVE`
 pub fn permutes_surjective() -> @kernel.Thm {
-  permutes_surjective_c.get()
+  thm_store.get("PERMUTES_SURJECTIVE")
 }
 
 ///|
@@ -843,7 +742,7 @@ fn step_28() -> Unit raise {
     ),
     t78,
   )
-  permutes_inverses_o_c.set(
+  thm_store.set("PERMUTES_INVERSES_o",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → o(p, inverse(p)) == I && o(inverse(p), p) == I"),
       t79,
@@ -852,14 +751,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let permutes_inverses_o_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INVERSES_o",
-)
-
-///|
 /// `PERMUTES_INVERSES_o`
 pub fn permutes_inverses_o() -> @kernel.Thm {
-  permutes_inverses_o_c.get()
+  thm_store.get("PERMUTES_INVERSES_o")
 }
 
 ///|
@@ -941,7 +835,7 @@ fn step_29() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t85),
     t86,
   )
-  permutes_inverses_c.set(
+  thm_store.set("PERMUTES_INVERSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → (∀ x : _, p(inverse(p, x)) == x) && (∀ x : _, inverse(p, p(x)) == x)"),
       t87,
@@ -950,14 +844,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let permutes_inverses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INVERSES",
-)
-
-///|
 /// `PERMUTES_INVERSES`
 pub fn permutes_inverses() -> @kernel.Thm {
-  permutes_inverses_c.get()
+  thm_store.get("PERMUTES_INVERSES")
 }
 
 ///|
@@ -968,7 +857,7 @@ fn step_30() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes(), @sets.subset()])),
     t88,
   )
-  permutes_subset_c.set(
+  thm_store.set("PERMUTES_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, permutes(p, s) && SUBSET(s, t) → permutes(p, t)"),
       t89,
@@ -977,14 +866,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let permutes_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_SUBSET",
-)
-
-///|
 /// `PERMUTES_SUBSET`
 pub fn permutes_subset() -> @kernel.Thm {
-  permutes_subset_c.get()
+  thm_store.get("PERMUTES_SUBSET")
 }
 
 ///|
@@ -1002,18 +886,15 @@ fn step_31() -> Unit raise {
     ),
     t90,
   )
-  permutes_empty_c.set(
+  thm_store.set("PERMUTES_EMPTY",
     @tactics.prove(@term_syntax.parse_term("∀ p : (_) -> _, permutes(p, {}) == (p == I)"), t91),
   )
 }
 
 ///|
-let permutes_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERMUTES_EMPTY")
-
-///|
 /// `PERMUTES_EMPTY`
 pub fn permutes_empty() -> @kernel.Thm {
-  permutes_empty_c.get()
+  thm_store.get("PERMUTES_EMPTY")
 }
 
 ///|
@@ -1031,18 +912,15 @@ fn step_32() -> Unit raise {
     ),
     t92,
   )
-  permutes_sing_c.set(
+  thm_store.set("PERMUTES_SING",
     @tactics.prove(@term_syntax.parse_term("∀ p : (_) -> _, ∀ a : _, permutes(p, {a}) == (p == I)"), t93),
   )
 }
 
 ///|
-let permutes_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERMUTES_SING")
-
-///|
 /// `PERMUTES_SING`
 pub fn permutes_sing() -> @kernel.Thm {
-  permutes_sing_c.get()
+  thm_store.get("PERMUTES_SING")
 }
 
 ///|
@@ -1053,7 +931,7 @@ fn step_33() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes(), @sets.in_univ()])),
     t94,
   )
-  permutes_univ_c.set(
+  thm_store.set("PERMUTES_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, permutes(p, UNIV) == (∀ y : A, existsunique((x : A) => p(x) == y))"),
       t95,
@@ -1062,12 +940,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let permutes_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERMUTES_UNIV")
-
-///|
 /// `PERMUTES_UNIV`
 pub fn permutes_univ() -> @kernel.Thm {
-  permutes_univ_c.get()
+  thm_store.get("PERMUTES_UNIV")
 }
 
 ///|
@@ -1078,7 +953,7 @@ fn step_34() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes(), inverse()])),
     t96,
   )
-  permutes_inverse_eq_c.set(
+  thm_store.set("PERMUTES_INVERSE_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → (∀ x : _, ∀ y : _, (inverse(p, y) == x) == (p(x) == y))"),
       t97,
@@ -1087,14 +962,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let permutes_inverse_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INVERSE_EQ",
-)
-
-///|
 /// `PERMUTES_INVERSE_EQ`
 pub fn permutes_inverse_eq() -> @kernel.Thm {
-  permutes_inverse_eq_c.get()
+  thm_store.get("PERMUTES_INVERSE_EQ")
 }
 
 ///|
@@ -1105,7 +975,7 @@ fn step_35() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes(), swap()])),
     t98,
   )
-  permutes_swap_c.set(
+  thm_store.set("PERMUTES_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : _, ∀ b : _, ∀ s : (_) -> Bool, IN(a, s) && IN(b, s) → permutes(swap((a, b)), s)"),
       t99,
@@ -1114,12 +984,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let permutes_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERMUTES_SWAP")
-
-///|
 /// `PERMUTES_SWAP`
 pub fn permutes_swap() -> @kernel.Thm {
-  permutes_swap_c.get()
+  thm_store.get("PERMUTES_SWAP")
 }
 
 ///|
@@ -1130,7 +997,7 @@ fn step_36() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes(), @sets.in_diff()])),
     t100,
   )
-  permutes_superset_c.set(
+  thm_store.set("PERMUTES_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, permutes(p, s) && (∀ x : _, IN(x, DIFF(s, t)) → p(x) == x) → permutes(p, t)"),
       t101,
@@ -1139,14 +1006,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let permutes_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_SUPERSET",
-)
-
-///|
 /// `PERMUTES_SUPERSET`
 pub fn permutes_superset() -> @kernel.Thm {
-  permutes_superset_c.get()
+  thm_store.get("PERMUTES_SUPERSET")
 }
 
 ///|
@@ -1157,7 +1019,7 @@ fn step_37() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes()])),
     t102,
   )
-  permutes_bijections_c.set(
+  thm_store.set("PERMUTES_BIJECTIONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ q : (_) -> _, (∀ x : _, IN(x, (s : (_) -> Bool)) → IN(p(x), s)) && (∀ x : _, !IN(x, s) → p(x) == x) && (∀ x : _, IN(x, s) → IN(q(x), s)) && (∀ x : _, !IN(x, s) → q(x) == x) && (∀ x : _, p(q(x)) == x) && (∀ x : _, q(p(x)) == x) → permutes(p, s)"),
       t103,
@@ -1166,14 +1028,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let permutes_bijections_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_BIJECTIONS",
-)
-
-///|
 /// `PERMUTES_BIJECTIONS`
 pub fn permutes_bijections() -> @kernel.Thm {
-  permutes_bijections_c.get()
+  thm_store.get("PERMUTES_BIJECTIONS")
 }
 
 ///|
@@ -1224,7 +1081,7 @@ fn step_38() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac),
     t112,
   )
-  permutes_inverse_function_c.set(
+  thm_store.set("PERMUTES_INVERSE_FUNCTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (A) -> A, permutes(p, s) == (∃ q : (A) -> A, (∀ x : A, !IN(x, s) → p(x) == x) && (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ x : A, IN(x, s) → p(q(x)) == x && q(p(x)) == x))"),
       t113,
@@ -1233,14 +1090,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let permutes_inverse_function_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INVERSE_FUNCTION",
-)
-
-///|
 /// `PERMUTES_INVERSE_FUNCTION`
 pub fn permutes_inverse_function() -> @kernel.Thm {
-  permutes_inverse_function_c.get()
+  thm_store.get("PERMUTES_INVERSE_FUNCTION")
 }
 
 ///|
@@ -1280,7 +1132,7 @@ fn step_39() -> Unit raise {
     ),
     t120,
   )
-  permutes_alt_c.set(
+  thm_store.set("PERMUTES_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, ∀ s : (A) -> Bool, permutes(p, s) == ((∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ x : A, !IN(x, s) → p(x) == x) && (∀ y : A, IN(y, s) → existsunique((x : A) => IN(x, s) && p(x) == y)))"),
       t121,
@@ -1289,12 +1141,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let permutes_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERMUTES_ALT")
-
-///|
 /// `PERMUTES_ALT`
 pub fn permutes_alt() -> @kernel.Thm {
-  permutes_alt_c.get()
+  thm_store.get("PERMUTES_ALT")
 }
 
 ///|
@@ -1305,7 +1154,7 @@ fn step_40() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes_alt()])),
     t122,
   )
-  permutes_restrict_set_c.set(
+  thm_store.set("PERMUTES_RESTRICT_SET",
     @tactics.prove(
       @term_syntax.parse_term("∀ Q : (A) -> Bool, ∀ p : (A) -> A, ∀ s : (A) -> Bool, permutes(p, s) && (∀ x : A, IN(x, s) → Q(p(x)) == Q(x)) → permutes((i : A) => if Q(i) { p(i) } else { i }, {(x : A) | IN(x, s) && Q(x)})"),
       t123,
@@ -1314,14 +1163,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let permutes_restrict_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_RESTRICT_SET",
-)
-
-///|
 /// `PERMUTES_RESTRICT_SET`
 pub fn permutes_restrict_set() -> @kernel.Thm {
-  permutes_restrict_set_c.get()
+  thm_store.get("PERMUTES_RESTRICT_SET")
 }
 
 ///|
@@ -1332,7 +1176,7 @@ fn step_41() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes_alt()])),
     t124,
   )
-  permutes_restrict_c.set(
+  thm_store.set("PERMUTES_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ Q : (A) -> Bool, ∀ p : (A) -> A, ∀ s : (A) -> Bool, permutes(p, s) && (∀ x : A, IN(x, s) → Q(p(x)) == Q(x)) → permutes((i : A) => if Q(i) { p(i) } else { i }, s)"),
       t125,
@@ -1341,14 +1185,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let permutes_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_RESTRICT",
-)
-
-///|
 /// `PERMUTES_RESTRICT`
 pub fn permutes_restrict() -> @kernel.Thm {
-  permutes_restrict_c.get()
+  thm_store.get("PERMUTES_RESTRICT")
 }
 
 ///|
@@ -1384,7 +1223,7 @@ fn step_42() -> Unit raise {
     ),
     t130,
   )
-  permutes_cartesian_product_c.set(
+  thm_store.set("PERMUTES_CARTESIAN_PRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, ∀ q : (B) -> B, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, permutes(p, s) && permutes(q, t) → permutes(fn { (i, j) => if IN(i, s) && IN(j, t) { (p(i), q(j)) } else { (i, j) } }, CROSS(s, t))"),
       t131,
@@ -1393,14 +1232,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let permutes_cartesian_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_CARTESIAN_PRODUCT",
-)
-
-///|
 /// `PERMUTES_CARTESIAN_PRODUCT`
 pub fn permutes_cartesian_product() -> @kernel.Thm {
-  permutes_cartesian_product_c.get()
+  thm_store.get("PERMUTES_CARTESIAN_PRODUCT")
 }
 
 ///|
@@ -1411,7 +1245,7 @@ fn step_43() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes(), @trivia.o_thm()])),
     t132,
   )
-  permutes_transfer_bijections_c.set(
+  thm_store.set("PERMUTES_TRANSFER_BIJECTIONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ f' : (B) -> A, ∀ p : (B) -> B, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, (∀ x : A, f'(f(x)) == x) && (∀ y : B, f(f'(y)) == y) && (∀ x : A, IN(x, s) → IN(f(x), t)) && (∀ y : B, IN(y, t) → IN(f'(y), s)) → permutes(o(f', o(p, f)), s) == permutes(p, t)"),
       t133,
@@ -1420,14 +1254,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let permutes_transfer_bijections_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_TRANSFER_BIJECTIONS",
-)
-
-///|
 /// `PERMUTES_TRANSFER_BIJECTIONS`
 pub fn permutes_transfer_bijections() -> @kernel.Thm {
-  permutes_transfer_bijections_c.get()
+  thm_store.get("PERMUTES_TRANSFER_BIJECTIONS")
 }
 
 ///|
@@ -1438,7 +1267,7 @@ fn step_44() -> Unit raise {
     @simp.simp_tac(@list.List([permutes_alt()])),
     t134,
   )
-  permutes_transfer_c.set(
+  thm_store.set("PERMUTES_TRANSFER",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ p : (A) -> A, ∀ q : (B) -> B, ∀ s : (A) -> Bool, permutes(p, s) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) && (∀ x : A, IN(x, s) → q(f(x)) == f(p(x))) && (∀ y : B, !IN(y, IMAGE(f, s)) → q(y) == y) → permutes(q, IMAGE(f, s))"),
       t135,
@@ -1447,14 +1276,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let permutes_transfer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_TRANSFER",
-)
-
-///|
 /// `PERMUTES_TRANSFER`
 pub fn permutes_transfer() -> @kernel.Thm {
-  permutes_transfer_c.get()
+  thm_store.get("PERMUTES_TRANSFER")
 }
 
 ///|
@@ -1747,7 +1571,7 @@ fn step_45() -> Unit raise {
     ),
     t167,
   )
-  swap_conjugate_c.set(
+  thm_store.set("SWAP_CONJUGATE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, ∀ s : (A) -> Bool, ∀ a : A, ∀ b : A, permutes(p, s) → o(p, o(swap((a, b)), inverse(p))) == swap((p(a), p(b)))"),
       t168,
@@ -1756,12 +1580,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let swap_conjugate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_CONJUGATE")
-
-///|
 /// `SWAP_CONJUGATE`
 pub fn swap_conjugate() -> @kernel.Thm {
-  swap_conjugate_c.get()
+  thm_store.get("SWAP_CONJUGATE")
 }
 
 ///|
@@ -1772,18 +1593,15 @@ fn step_46() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes()])),
     t169,
   )
-  permutes_id_c.set(
+  thm_store.set("PERMUTES_ID",
     @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, permutes((x : A) => x, s)"), t170),
   )
 }
 
 ///|
-let permutes_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERMUTES_ID")
-
-///|
 /// `PERMUTES_ID`
 pub fn permutes_id() -> @kernel.Thm {
-  permutes_id_c.get()
+  thm_store.get("PERMUTES_ID")
 }
 
 ///|
@@ -1794,16 +1612,13 @@ fn step_47() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes(), @trivia.i_thm()])),
     t171,
   )
-  permutes_i_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, permutes(I, s)"), t172))
+  thm_store.set("PERMUTES_I", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, permutes(I, s)"), t172))
 }
-
-///|
-let permutes_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERMUTES_I")
 
 ///|
 /// `PERMUTES_I`
 pub fn permutes_i() -> @kernel.Thm {
-  permutes_i_c.get()
+  thm_store.get("PERMUTES_I")
 }
 
 ///|
@@ -1814,7 +1629,7 @@ fn step_48() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes(), @trivia.o_thm()])),
     t173,
   )
-  permutes_compose_c.set(
+  thm_store.set("PERMUTES_COMPOSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ q : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) && permutes(q, s) → permutes(o(q, p), s)"),
       t174,
@@ -1823,14 +1638,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let permutes_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_COMPOSE",
-)
-
-///|
 /// `PERMUTES_COMPOSE`
 pub fn permutes_compose() -> @kernel.Thm {
-  permutes_compose_c.get()
+  thm_store.get("PERMUTES_COMPOSE")
 }
 
 ///|
@@ -1963,7 +1773,7 @@ fn step_49() -> Unit raise {
     ),
     t186,
   )
-  permutes_inverse_c.set(
+  thm_store.set("PERMUTES_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → permutes(inverse(p), s)"),
       t187,
@@ -1972,14 +1782,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let permutes_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INVERSE",
-)
-
-///|
 /// `PERMUTES_INVERSE`
 pub fn permutes_inverse() -> @kernel.Thm {
-  permutes_inverse_c.get()
+  thm_store.get("PERMUTES_INVERSE")
 }
 
 ///|
@@ -1992,7 +1797,7 @@ fn step_50() -> Unit raise {
     @simp.simp_tac(@list.List([@class.fun_eq_thm()])),
     t188,
   )
-  permutes_inverse_inverse_c.set(
+  thm_store.set("PERMUTES_INVERSE_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, permutes(p, (s : (_) -> Bool)) → inverse(inverse(p)) == p"),
       t189,
@@ -2001,14 +1806,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let permutes_inverse_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INVERSE_INVERSE",
-)
-
-///|
 /// `PERMUTES_INVERSE_INVERSE`
 pub fn permutes_inverse_inverse() -> @kernel.Thm {
-  permutes_inverse_inverse_c.get()
+  thm_store.get("PERMUTES_INVERSE_INVERSE")
 }
 
 ///|
@@ -2044,7 +1844,7 @@ fn step_51() -> Unit raise {
     ),
     t194,
   )
-  permutes_insert_lemma_c.set(
+  thm_store.set("PERMUTES_INSERT_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, ∀ a : A, ∀ s : (A) -> Bool, permutes(p, INSERT(a, s)) → permutes(o(swap((a, p(a))), p), s)"),
       t195,
@@ -2053,14 +1853,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let permutes_insert_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INSERT_LEMMA",
-)
-
-///|
 /// `PERMUTES_INSERT_LEMMA`
 pub fn permutes_insert_lemma() -> @kernel.Thm {
-  permutes_insert_lemma_c.get()
+  thm_store.get("PERMUTES_INSERT_LEMMA")
 }
 
 ///|
@@ -2201,7 +1996,7 @@ fn step_52() -> Unit raise {
     ),
     t213,
   )
-  permutes_insert_c.set(
+  thm_store.set("PERMUTES_INSERT",
     @tactics.prove(
       @term_syntax.parse_term("{(p : (A) -> A) | permutes(p, INSERT((a : A), (s : (A) -> Bool)))} == IMAGE(fn { (b, p) => o(swap((a, b)), p) }, {((b : A), (p : (A) -> A)) | IN(b, INSERT(a, s)) && IN(p, {(p : (A) -> A) | permutes(p, s)})})"),
       t214,
@@ -2210,14 +2005,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let permutes_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INSERT",
-)
-
-///|
 /// `PERMUTES_INSERT`
 pub fn permutes_insert() -> @kernel.Thm {
-  permutes_insert_c.get()
+  thm_store.get("PERMUTES_INSERT")
 }
 
 ///|
@@ -2726,7 +2516,7 @@ fn step_53() -> Unit raise {
     ),
     t268,
   )
-  has_size_permutations_c.set(
+  thm_store.set("HAS_SIZE_PERMUTATIONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ n : Num, HAS_SIZE(s, n) → HAS_SIZE({(p : (A) -> A) | permutes(p, s)}, FACT(n))"),
       t269,
@@ -2735,14 +2525,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let has_size_permutations_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_PERMUTATIONS",
-)
-
-///|
 /// `HAS_SIZE_PERMUTATIONS`
 pub fn has_size_permutations() -> @kernel.Thm {
-  has_size_permutations_c.get()
+  thm_store.get("HAS_SIZE_PERMUTATIONS")
 }
 
 ///|
@@ -2751,7 +2536,7 @@ fn step_54() -> Unit raise {
   let t270 = @meson.meson_tac(
     @list.List([has_size_permutations(), @sets.has_size()]),
   )
-  finite_permutations_c.set(
+  thm_store.set("FINITE_PERMUTATIONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (_) -> Bool, FINITE(s) → FINITE({(p : (_) -> _) | permutes(p, s)})"),
       t270,
@@ -2760,14 +2545,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let finite_permutations_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_PERMUTATIONS",
-)
-
-///|
 /// `FINITE_PERMUTATIONS`
 pub fn finite_permutations() -> @kernel.Thm {
-  finite_permutations_c.get()
+  thm_store.get("FINITE_PERMUTATIONS")
 }
 
 ///|
@@ -2776,7 +2556,7 @@ fn step_55() -> Unit raise {
   let t271 = @meson.meson_tac(
     @list.List([@sets.has_size(), has_size_permutations()]),
   )
-  card_permutations_c.set(
+  thm_store.set("CARD_PERMUTATIONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (_) -> Bool, FINITE(s) → CARD({(p : (_) -> _) | permutes(p, s)}) == FACT(CARD(s))"),
       t271,
@@ -2785,14 +2565,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let card_permutations_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARD_PERMUTATIONS",
-)
-
-///|
 /// `CARD_PERMUTATIONS`
 pub fn card_permutations() -> @kernel.Thm {
-  card_permutations_c.get()
+  thm_store.get("CARD_PERMUTATIONS")
 }
 
 ///|
@@ -2949,7 +2724,7 @@ fn step_56() -> Unit raise {
     ),
     t287,
   )
-  permutes_finite_injective_c.set(
+  thm_store.set("PERMUTES_FINITE_INJECTIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (A) -> A, FINITE(s) → permutes(p, s) == ((∀ x : A, !IN(x, s) → p(x) == x) && (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && p(x) == p(y) → x == y))"),
       t288,
@@ -2958,14 +2733,9 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let permutes_finite_injective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_FINITE_INJECTIVE",
-)
-
-///|
 /// `PERMUTES_FINITE_INJECTIVE`
 pub fn permutes_finite_injective() -> @kernel.Thm {
-  permutes_finite_injective_c.get()
+  thm_store.get("PERMUTES_FINITE_INJECTIVE")
 }
 
 ///|
@@ -3122,7 +2892,7 @@ fn step_57() -> Unit raise {
     ),
     t304,
   )
-  permutes_finite_surjective_c.set(
+  thm_store.set("PERMUTES_FINITE_SURJECTIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (A) -> A, FINITE(s) → permutes(p, s) == ((∀ x : A, !IN(x, s) → p(x) == x) && (∀ x : A, IN(x, s) → IN(p(x), s)) && (∀ y : A, IN(y, s) → (∃ x : A, IN(x, s) && p(x) == y)))"),
       t305,
@@ -3131,14 +2901,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let permutes_finite_surjective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_FINITE_SURJECTIVE",
-)
-
-///|
 /// `PERMUTES_FINITE_SURJECTIVE`
 pub fn permutes_finite_surjective() -> @kernel.Thm {
-  permutes_finite_surjective_c.get()
+  thm_store.get("PERMUTES_FINITE_SURJECTIVE")
 }
 
 ///|
@@ -3291,7 +3056,7 @@ fn step_58() -> Unit raise {
     ),
     t328,
   )
-  restrict_permutes_subset_c.set(
+  thm_store.set("RESTRICT_PERMUTES_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ f : (A) -> A, FINITE(t) && SUBSET(t, s) && permutes(f, s) && IMAGE(f, t) == t → permutes((x : A) => if IN(x, t) { f(x) } else { x }, t)"),
       t329,
@@ -3300,14 +3065,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let restrict_permutes_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RESTRICT_PERMUTES_SUBSET",
-)
-
-///|
 /// `RESTRICT_PERMUTES_SUBSET`
 pub fn restrict_permutes_subset() -> @kernel.Thm {
-  restrict_permutes_subset_c.get()
+  thm_store.get("RESTRICT_PERMUTES_SUBSET")
 }
 
 ///|
@@ -3327,7 +3087,7 @@ fn step_59() -> Unit raise {
     ),
     t330,
   )
-  restrict_i_c.set(
+  thm_store.set("RESTRICT_I",
     @tactics.prove(
       @term_syntax.parse_term("∀ t : (A) -> Bool, ((x : A) => if IN(x, t) { I(x) } else { x }) == I"),
       t331,
@@ -3336,12 +3096,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let restrict_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICT_I")
-
-///|
 /// `RESTRICT_I`
 pub fn restrict_i() -> @kernel.Thm {
-  restrict_i_c.get()
+  thm_store.get("RESTRICT_I")
 }
 
 ///|
@@ -3418,7 +3175,7 @@ fn step_60() -> Unit raise {
     ),
     t342,
   )
-  restrict_compose_c.set(
+  thm_store.set("RESTRICT_COMPOSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ f : (A) -> A, ∀ g : (A) -> A, SUBSET(t, s) && permutes(f, s) && permutes(g, s) && IMAGE(f, t) == t && IMAGE(g, t) == t → ((x : A) => if IN(x, t) { o(f, g, x) } else { x }) == o((x : A) => if IN(x, t) { f(x) } else { x }, (x : A) => if IN(x, t) { g(x) } else { x })"),
       t343,
@@ -3427,14 +3184,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let restrict_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RESTRICT_COMPOSE",
-)
-
-///|
 /// `RESTRICT_COMPOSE`
 pub fn restrict_compose() -> @kernel.Thm {
-  restrict_compose_c.get()
+  thm_store.get("RESTRICT_COMPOSE")
 }
 
 ///|
@@ -4228,7 +3980,7 @@ fn step_61() -> Unit raise {
     ),
     t423,
   )
-  restrict_inverse_c.set(
+  thm_store.set("RESTRICT_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ f : (A) -> A, FINITE(t) && SUBSET(t, s) && permutes(f, s) && IMAGE(f, t) == t → ((x : A) => if IN(x, t) { inverse(f, x) } else { x }) == inverse((x : A) => if IN(x, t) { f(x) } else { x })"),
       t424,
@@ -4237,14 +3989,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let restrict_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RESTRICT_INVERSE",
-)
-
-///|
 /// `RESTRICT_INVERSE`
 pub fn restrict_inverse() -> @kernel.Thm {
-  restrict_inverse_c.get()
+  thm_store.get("RESTRICT_INVERSE")
 }
 
 ///|
@@ -4276,7 +4023,7 @@ fn step_62() -> Unit raise {
     ),
     t431,
   )
-  restrict_swap_c.set(
+  thm_store.set("RESTRICT_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : A, ∀ b : A, IN(a, s) && IN(b, s) → ((x : A) => if IN(x, s) { swap((a, b), x) } else { x }) == swap((a, b))"),
       t432,
@@ -4285,12 +4032,9 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let restrict_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICT_SWAP")
-
-///|
 /// `RESTRICT_SWAP`
 pub fn restrict_swap() -> @kernel.Thm {
-  restrict_swap_c.get()
+  thm_store.get("RESTRICT_SWAP")
 }
 
 ///|
@@ -4325,7 +4069,7 @@ fn step_63() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t435),
     t436,
   )
-  iterate_permute_c.set(
+  thm_store.set("ITERATE_PERMUTE",
     @tactics.prove(
       @term_syntax.parse_term("∀ op : (_, _) -> _, monoidal(op) → (∀ f : (_) -> _, ∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → iterate(op, s, f) == iterate(op, s, o(f, p)))"),
       t437,
@@ -4334,14 +4078,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-let iterate_permute_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_PERMUTE",
-)
-
-///|
 /// `ITERATE_PERMUTE`
 pub fn iterate_permute() -> @kernel.Thm {
-  iterate_permute_c.get()
+  thm_store.get("ITERATE_PERMUTE")
 }
 
 ///|
@@ -4353,7 +4092,7 @@ fn step_64() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.nsum()])), t438),
     t439,
   )
-  nsum_permute_c.set(
+  thm_store.set("NSUM_PERMUTE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → nsum(s, f) == nsum(s, o(f, p))"),
       t440,
@@ -4362,12 +4101,9 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let nsum_permute_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_PERMUTE")
-
-///|
 /// `NSUM_PERMUTE`
 pub fn nsum_permute() -> @kernel.Thm {
-  nsum_permute_c.get()
+  thm_store.get("NSUM_PERMUTE")
 }
 
 ///|
@@ -4376,7 +4112,7 @@ fn step_65() -> Unit raise {
   let t441 = @meson.meson_tac(
     @list.List([nsum_permute(), @iterate.finite_numseg()]),
   )
-  nsum_permute_numseg_c.set(
+  thm_store.set("NSUM_PERMUTE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ p : (Num) -> Num, ∀ m : Num, ∀ n : Num, permutes(p, op_dot_dot(m, n)) → nsum(op_dot_dot(m, n), f) == nsum(op_dot_dot(m, n), o(f, p))"),
       t441,
@@ -4385,14 +4121,9 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-let nsum_permute_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NSUM_PERMUTE_NUMSEG",
-)
-
-///|
 /// `NSUM_PERMUTE_NUMSEG`
 pub fn nsum_permute_numseg() -> @kernel.Thm {
-  nsum_permute_numseg_c.get()
+  thm_store.get("NSUM_PERMUTE_NUMSEG")
 }
 
 ///|
@@ -4404,7 +4135,7 @@ fn step_66() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.sum()])), t442),
     t443,
   )
-  sum_permute_c.set(
+  thm_store.set("SUM_PERMUTE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → sum(s, f) == sum(s, o(f, p))"),
       t444,
@@ -4413,12 +4144,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let sum_permute_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_PERMUTE")
-
-///|
 /// `SUM_PERMUTE`
 pub fn sum_permute() -> @kernel.Thm {
-  sum_permute_c.get()
+  thm_store.get("SUM_PERMUTE")
 }
 
 ///|
@@ -4427,7 +4155,7 @@ fn step_67() -> Unit raise {
   let t445 = @meson.meson_tac(
     @list.List([sum_permute(), @iterate.finite_numseg()]),
   )
-  sum_permute_numseg_c.set(
+  thm_store.set("SUM_PERMUTE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ p : (Num) -> Num, ∀ m : Num, ∀ n : Num, permutes(p, op_dot_dot(m, n)) → sum(op_dot_dot(m, n), f) == sum(op_dot_dot(m, n), o(f, p))"),
       t445,
@@ -4436,14 +4164,9 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let sum_permute_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_PERMUTE_NUMSEG",
-)
-
-///|
 /// `SUM_PERMUTE_NUMSEG`
 pub fn sum_permute_numseg() -> @kernel.Thm {
-  sum_permute_numseg_c.get()
+  thm_store.get("SUM_PERMUTE_NUMSEG")
 }
 
 ///|
@@ -4528,7 +4251,7 @@ fn step_68() -> Unit raise {
     ),
     t456,
   )
-  swap_common_c.set(
+  thm_store.set("SWAP_COMMON",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ c : A, !(a == c) && !(b == c) → o(swap((a, b)), swap((a, c))) == o(swap((b, c)), swap((a, b)))"),
       t457,
@@ -4537,12 +4260,9 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-let swap_common_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_COMMON")
-
-///|
 /// `SWAP_COMMON`
 pub fn swap_common() -> @kernel.Thm {
-  swap_common_c.get()
+  thm_store.get("SWAP_COMMON")
 }
 
 ///|
@@ -4577,7 +4297,7 @@ fn step_69() -> Unit raise {
     ),
     t467,
   )
-  swap_common_p_c.set(
+  thm_store.set("SWAP_COMMON'",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ c : A, !(a == b) && !(a == c) → o(swap((a, c)), swap((b, c))) == o(swap((b, c)), swap((a, b)))"),
       t468,
@@ -4586,12 +4306,9 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-let swap_common_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_COMMON'")
-
-///|
 /// `SWAP_COMMON'`
 pub fn swap_common_p() -> @kernel.Thm {
-  swap_common_p_c.get()
+  thm_store.get("SWAP_COMMON'")
 }
 
 ///|
@@ -4676,7 +4393,7 @@ fn step_70() -> Unit raise {
     ),
     t479,
   )
-  swap_independent_c.set(
+  thm_store.set("SWAP_INDEPENDENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ c : A, ∀ d : A, !(a == c) && !(a == d) && !(b == c) && !(b == d) → o(swap((a, b)), swap((c, d))) == o(swap((c, d)), swap((a, b)))"),
       t480,
@@ -4685,20 +4402,15 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-let swap_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAP_INDEPENDENT",
-)
-
-///|
 /// `SWAP_INDEPENDENT`
 pub fn swap_independent() -> @kernel.Thm {
-  swap_independent_c.get()
+  thm_store.get("SWAP_INDEPENDENT")
 }
 
 ///|
 /// three_cycle
 fn step_71() -> Unit raise {
-  three_cycle_c.set(
+  thm_store.set("three_cycle",
     @pair.new_definition(
       @term_syntax.parse_term("(three_cycle : (A, A, A, A) -> A)((a : A), (b : A), (c : A)) == ((x : A) => if x == a { b } else { if x == b { c } else { if x == c { a } else { x } } })"),
     ),
@@ -4706,12 +4418,9 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-let three_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("three_cycle")
-
-///|
 /// `three_cycle`
 pub fn three_cycle() -> @kernel.Thm {
-  three_cycle_c.get()
+  thm_store.get("three_cycle")
 }
 
 ///|
@@ -4723,7 +4432,7 @@ fn step_72() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t481),
     t482,
   )
-  permutes_three_cycle_c.set(
+  thm_store.set("PERMUTES_THREE_CYCLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : A, ∀ b : A, ∀ c : A, IN(a, s) && IN(b, s) && IN(c, s) && !(a == b) && !(b == c) && !(a == c) → permutes(three_cycle(a, b, c), s)"),
       t483,
@@ -4732,14 +4441,9 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-let permutes_three_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_THREE_CYCLE",
-)
-
-///|
 /// `PERMUTES_THREE_CYCLE`
 pub fn permutes_three_cycle() -> @kernel.Thm {
-  permutes_three_cycle_c.get()
+  thm_store.get("PERMUTES_THREE_CYCLE")
 }
 
 ///|
@@ -4757,7 +4461,7 @@ fn step_73() -> Unit raise {
     ),
     t484,
   )
-  three_cycle_compose_reverse_c.set(
+  thm_store.set("THREE_CYCLE_COMPOSE_REVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ c : A, !(a == b) && !(b == c) && !(a == c) → o(three_cycle(a, b, c), three_cycle(a, c, b)) == I && o(three_cycle(a, c, b), three_cycle(a, b, c)) == I"),
       t485,
@@ -4766,14 +4470,9 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-let three_cycle_compose_reverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "THREE_CYCLE_COMPOSE_REVERSE",
-)
-
-///|
 /// `THREE_CYCLE_COMPOSE_REVERSE`
 pub fn three_cycle_compose_reverse() -> @kernel.Thm {
-  three_cycle_compose_reverse_c.get()
+  thm_store.get("THREE_CYCLE_COMPOSE_REVERSE")
 }
 
 ///|
@@ -4806,7 +4505,7 @@ fn step_74() -> Unit raise {
     ),
     t492,
   )
-  three_cycle_inverse_c.set(
+  thm_store.set("THREE_CYCLE_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ c : A, !(a == b) && !(b == c) && !(a == c) → inverse(three_cycle(a, b, c)) == three_cycle(a, c, b)"),
       t493,
@@ -4815,14 +4514,9 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-let three_cycle_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "THREE_CYCLE_INVERSE",
-)
-
-///|
 /// `THREE_CYCLE_INVERSE`
 pub fn three_cycle_inverse() -> @kernel.Thm {
-  three_cycle_inverse_c.get()
+  thm_store.get("THREE_CYCLE_INVERSE")
 }
 
 ///|
@@ -4883,7 +4577,7 @@ fn step_75() -> Unit raise {
     ),
     t506,
   )
-  three_cycle_as_commutator_c.set(
+  thm_store.set("THREE_CYCLE_AS_COMMUTATOR",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ c : A, ∀ d : A, ∀ e : A, !(a == b) && !(a == c) && !(a == d) && !(a == e) && !(b == c) && !(b == d) && !(b == e) && !(c == d) && !(c == e) && !(d == e) → three_cycle(a, b, c) == o(three_cycle(d, c, a), o(three_cycle(c, b, e), o(three_cycle(d, a, c), three_cycle(c, e, b))))"),
       t507,
@@ -4892,14 +4586,9 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-let three_cycle_as_commutator_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "THREE_CYCLE_AS_COMMUTATOR",
-)
-
-///|
 /// `THREE_CYCLE_AS_COMMUTATOR`
 pub fn three_cycle_as_commutator() -> @kernel.Thm {
-  three_cycle_as_commutator_c.get()
+  thm_store.get("THREE_CYCLE_AS_COMMUTATOR")
 }
 
 ///|
@@ -5031,7 +4720,7 @@ fn step_76() -> Unit raise {
     ),
     t521,
   )
-  three_cycle_commutator_c.set(
+  thm_store.set("THREE_CYCLE_COMMUTATOR",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ c : A, ∀ d : A, ∀ e : A, !(a == b) && !(a == c) && !(a == d) && !(a == e) && !(b == c) && !(b == d) && !(b == e) && !(c == d) && !(c == e) && !(d == e) → three_cycle(a, b, c) == o(inverse(three_cycle(d, a, c)), o(inverse(three_cycle(c, e, b)), o(three_cycle(d, a, c), three_cycle(c, e, b))))"),
       t522,
@@ -5040,14 +4729,9 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let three_cycle_commutator_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "THREE_CYCLE_COMMUTATOR",
-)
-
-///|
 /// `THREE_CYCLE_COMMUTATOR`
 pub fn three_cycle_commutator() -> @kernel.Thm {
-  three_cycle_commutator_c.get()
+  thm_store.get("THREE_CYCLE_COMMUTATOR")
 }
 
 ///|
@@ -5060,7 +4744,7 @@ fn step_77() -> Unit raise {
     ),
     t523,
   )
-  three_cycle_not_i_c.set(
+  thm_store.set("THREE_CYCLE_NOT_I",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ c : A, !(a == b) && !(b == c) && !(a == c) → !(three_cycle(a, b, c) == I)"),
       t524,
@@ -5069,41 +4753,27 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-let three_cycle_not_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "THREE_CYCLE_NOT_I",
-)
-
-///|
 /// `THREE_CYCLE_NOT_I`
 pub fn three_cycle_not_i() -> @kernel.Thm {
-  three_cycle_not_i_c.get()
+  thm_store.get("THREE_CYCLE_NOT_I")
 }
-
-///|
-let swapseq_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("swapseq_RULES")
 
 ///|
 /// `swapseq_RULES`
 pub fn swapseq_rules() -> @kernel.Thm {
-  swapseq_rules_c.get()
+  thm_store.get("swapseq_RULES")
 }
-
-///|
-let swapseq_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("swapseq_INDUCT")
 
 ///|
 /// `swapseq_INDUCT`
 pub fn swapseq_induct() -> @kernel.Thm {
-  swapseq_induct_c.get()
+  thm_store.get("swapseq_INDUCT")
 }
-
-///|
-let swapseq_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("swapseq_CASES")
 
 ///|
 /// `swapseq_CASES`
 pub fn swapseq_cases() -> @kernel.Thm {
-  swapseq_cases_c.get()
+  thm_store.get("swapseq_CASES")
 }
 
 ///|
@@ -5112,15 +4782,15 @@ fn step_78() -> Unit raise {
   let (swapseq_rules, swapseq_induct, swapseq_cases) = @ind_defs.new_inductive_definition(
     @term_syntax.parse_term("(swapseq : (Num, (_) -> _) -> Bool)(0, I) && (∀ a : _, ∀ b : _, ∀ p : (_) -> _, ∀ n : Num, swapseq(n, p) && !(a == b) → swapseq(SUC(n), o(swap((a, b)), p)))"),
   )
-  swapseq_rules_c.set(swapseq_rules)
-  swapseq_induct_c.set(swapseq_induct)
-  swapseq_cases_c.set(swapseq_cases)
+  thm_store.set("swapseq_RULES", swapseq_rules)
+  thm_store.set("swapseq_INDUCT", swapseq_induct)
+  thm_store.set("swapseq_CASES", swapseq_cases)
 }
 
 ///|
 /// permutation
 fn step_79() -> Unit raise {
-  permutation_c.set(
+  thm_store.set("permutation",
     @pair.new_definition(
       @term_syntax.parse_term("(permutation : ((_) -> _) -> Bool)((p : (_) -> _)) == (∃ n : Num, swapseq(n, p))"),
     ),
@@ -5128,27 +4798,21 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-let permutation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("permutation")
-
-///|
 /// `permutation`
 pub fn permutation() -> @kernel.Thm {
-  permutation_c.get()
+  thm_store.get("permutation")
 }
 
 ///|
 /// SWAPSEQ_I
 fn step_80() -> Unit raise {
-  swapseq_i_c.set(@bool.conjunct1(swapseq_rules()))
+  thm_store.set("SWAPSEQ_I", @bool.conjunct1(swapseq_rules()))
 }
-
-///|
-let swapseq_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAPSEQ_I")
 
 ///|
 /// `SWAPSEQ_I`
 pub fn swapseq_i() -> @kernel.Thm {
-  swapseq_i_c.get()
+  thm_store.get("SWAPSEQ_I")
 }
 
 ///|
@@ -5159,16 +4823,13 @@ fn step_81() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutation()])),
     t525,
   )
-  permutation_i_c.set(@tactics.prove(@term_syntax.parse_term("(permutation : ((_) -> _) -> Bool)((I : (_) -> _))"), t526))
+  thm_store.set("PERMUTATION_I", @tactics.prove(@term_syntax.parse_term("(permutation : ((_) -> _) -> Bool)((I : (_) -> _))"), t526))
 }
-
-///|
-let permutation_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERMUTATION_I")
 
 ///|
 /// `PERMUTATION_I`
 pub fn permutation_i() -> @kernel.Thm {
-  permutation_i_c.get()
+  thm_store.get("PERMUTATION_I")
 }
 
 ///|
@@ -5190,7 +4851,7 @@ fn step_82() -> Unit raise {
     ),
     t528,
   )
-  swapseq_swap_c.set(
+  thm_store.set("SWAPSEQ_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : _, ∀ b : _, swapseq(if a == b { 0 } else { 1 }, swap((a, b)))"),
       t529,
@@ -5199,12 +4860,9 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-let swapseq_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAPSEQ_SWAP")
-
-///|
 /// `SWAPSEQ_SWAP`
 pub fn swapseq_swap() -> @kernel.Thm {
-  swapseq_swap_c.get()
+  thm_store.get("SWAPSEQ_SWAP")
 }
 
 ///|
@@ -5215,20 +4873,15 @@ fn step_83() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutation()])),
     t530,
   )
-  permutation_swap_c.set(
+  thm_store.set("PERMUTATION_SWAP",
     @tactics.prove(@term_syntax.parse_term("∀ a : _, ∀ b : _, permutation(swap((a, b)))"), t531),
   )
 }
 
 ///|
-let permutation_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_SWAP",
-)
-
-///|
 /// `PERMUTATION_SWAP`
 pub fn permutation_swap() -> @kernel.Thm {
-  permutation_swap_c.get()
+  thm_store.get("PERMUTATION_SWAP")
 }
 
 ///|
@@ -5255,7 +4908,7 @@ fn step_84() -> Unit raise {
     ),
     t534,
   )
-  swapseq_compose_c.set(
+  thm_store.set("SWAPSEQ_COMPOSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : (_) -> _, ∀ m : Num, ∀ q : (_) -> _, swapseq(n, p) && swapseq(m, q) → swapseq(n + m, o(p, q))"),
       t535,
@@ -5264,14 +4917,9 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-let swapseq_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAPSEQ_COMPOSE",
-)
-
-///|
 /// `SWAPSEQ_COMPOSE`
 pub fn swapseq_compose() -> @kernel.Thm {
-  swapseq_compose_c.get()
+  thm_store.get("SWAPSEQ_COMPOSE")
 }
 
 ///|
@@ -5282,7 +4930,7 @@ fn step_85() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutation()])),
     t536,
   )
-  permutation_compose_c.set(
+  thm_store.set("PERMUTATION_COMPOSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ q : (_) -> _, permutation(p) && permutation(q) → permutation(o(p, q))"),
       t537,
@@ -5291,14 +4939,9 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let permutation_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_COMPOSE",
-)
-
-///|
 /// `PERMUTATION_COMPOSE`
 pub fn permutation_compose() -> @kernel.Thm {
-  permutation_compose_c.get()
+  thm_store.get("PERMUTATION_COMPOSE")
 }
 
 ///|
@@ -5323,7 +4966,7 @@ fn step_86() -> Unit raise {
     ),
     t540,
   )
-  swapseq_endswap_c.set(
+  thm_store.set("SWAPSEQ_ENDSWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : (A) -> A, ∀ a : A, ∀ b : A, swapseq(n, p) && !(a == b) → swapseq(SUC(n), o(p, swap((a, b))))"),
       t541,
@@ -5332,14 +4975,9 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-let swapseq_endswap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAPSEQ_ENDSWAP",
-)
-
-///|
 /// `SWAPSEQ_ENDSWAP`
 pub fn swapseq_endswap() -> @kernel.Thm {
-  swapseq_endswap_c.get()
+  thm_store.get("SWAPSEQ_ENDSWAP")
 }
 
 ///|
@@ -5427,7 +5065,7 @@ fn step_87() -> Unit raise {
     ),
     t563,
   )
-  swapseq_inverse_exists_c.set(
+  thm_store.set("SWAPSEQ_INVERSE_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : (A) -> A, swapseq(n, p) → (∃ q : (A) -> A, swapseq(n, q) && o(p, q) == I && o(q, p) == I)"),
       t564,
@@ -5436,14 +5074,9 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-let swapseq_inverse_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAPSEQ_INVERSE_EXISTS",
-)
-
-///|
 /// `SWAPSEQ_INVERSE_EXISTS`
 pub fn swapseq_inverse_exists() -> @kernel.Thm {
-  swapseq_inverse_exists_c.get()
+  thm_store.get("SWAPSEQ_INVERSE_EXISTS")
 }
 
 ///|
@@ -5452,7 +5085,7 @@ fn step_88() -> Unit raise {
   let t565 = @meson.meson_tac(
     @list.List([swapseq_inverse_exists(), inverse_unique_o()]),
   )
-  swapseq_inverse_c.set(
+  thm_store.set("SWAPSEQ_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : (_) -> _, swapseq(n, p) → swapseq(n, inverse(p))"),
       t565,
@@ -5461,14 +5094,9 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-let swapseq_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAPSEQ_INVERSE",
-)
-
-///|
 /// `SWAPSEQ_INVERSE`
 pub fn swapseq_inverse() -> @kernel.Thm {
-  swapseq_inverse_c.get()
+  thm_store.get("SWAPSEQ_INVERSE")
 }
 
 ///|
@@ -5479,7 +5107,7 @@ fn step_89() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutation()])),
     t566,
   )
-  permutation_inverse_c.set(
+  thm_store.set("PERMUTATION_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, permutation(p) → permutation(inverse(p))"),
       t567,
@@ -5488,14 +5116,9 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let permutation_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_INVERSE",
-)
-
-///|
 /// `PERMUTATION_INVERSE`
 pub fn permutation_inverse() -> @kernel.Thm {
-  permutation_inverse_c.get()
+  thm_store.get("PERMUTATION_INVERSE")
 }
 
 ///|
@@ -5513,7 +5136,7 @@ fn step_90() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t571),
     t572,
   )
-  symmetry_lemma_c.set(
+  thm_store.set("SYMMETRY_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : A, ∀ b : A, ∀ c : A, ∀ d : A, (P : (A, A, A, A) -> Bool)(a, b, c, d) → P(a, b, d, c)) && (∀ a : A, ∀ b : A, ∀ c : A, ∀ d : A, !(a == b) && !(c == d) && (a == c && b == d || a == c && !(b == d) || !(a == c) && b == d || !(a == c) && !(a == d) && !(b == c) && !(b == d)) → P(a, b, c, d)) → (∀ a : A, ∀ b : A, ∀ c : A, ∀ d : A, !(a == b) && !(c == d) → P(a, b, c, d))"),
       t573,
@@ -5522,12 +5145,9 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-let symmetry_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYMMETRY_LEMMA")
-
-///|
 /// `SYMMETRY_LEMMA`
 pub fn symmetry_lemma() -> @kernel.Thm {
-  symmetry_lemma_c.get()
+  thm_store.get("SYMMETRY_LEMMA")
 }
 
 ///|
@@ -5783,7 +5403,7 @@ fn step_91() -> Unit raise {
     ),
     t602,
   )
-  swap_general_c.set(
+  thm_store.set("SWAP_GENERAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, ∀ c : A, ∀ d : A, !(a == b) && !(c == d) → o(swap((a, b)), swap((c, d))) == I || (∃ x : A, ∃ y : A, ∃ z : A, !(x == a) && !(y == a) && !(z == a) && !(x == y) && o(swap((a, b)), swap((c, d))) == o(swap((x, y)), swap((a, z))))"),
       t603,
@@ -5792,12 +5412,9 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-let swap_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SWAP_GENERAL")
-
-///|
 /// `SWAP_GENERAL`
 pub fn swap_general() -> @kernel.Thm {
-  swap_general_c.get()
+  thm_store.get("SWAP_GENERAL")
 }
 
 ///|
@@ -6784,7 +6401,7 @@ fn step_92() -> Unit raise {
     ),
     t705,
   )
-  fixing_swapseq_decrease_c.set(
+  thm_store.set("FIXING_SWAPSEQ_DECREASE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : (A) -> A, ∀ a : A, ∀ b : A, swapseq(n, p) && !(a == b) && o(swap((a, b)), p, a) == a → !(n == 0) && swapseq(n - 1, o(swap((a, b)), p))"),
       t706,
@@ -6793,14 +6410,9 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-let fixing_swapseq_decrease_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIXING_SWAPSEQ_DECREASE",
-)
-
-///|
 /// `FIXING_SWAPSEQ_DECREASE`
 pub fn fixing_swapseq_decrease() -> @kernel.Thm {
-  fixing_swapseq_decrease_c.get()
+  thm_store.get("FIXING_SWAPSEQ_DECREASE")
 }
 
 ///|
@@ -7173,7 +6785,7 @@ fn step_93() -> Unit raise {
     ),
     t748,
   )
-  swapseq_identity_even_c.set(
+  thm_store.set("SWAPSEQ_IDENTITY_EVEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, (swapseq : (Num, (A) -> A) -> Bool)(n, (I : (A) -> A)) → EVEN(n)"),
       t749,
@@ -7182,20 +6794,15 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let swapseq_identity_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAPSEQ_IDENTITY_EVEN",
-)
-
-///|
 /// `SWAPSEQ_IDENTITY_EVEN`
 pub fn swapseq_identity_even() -> @kernel.Thm {
-  swapseq_identity_even_c.get()
+  thm_store.get("SWAPSEQ_IDENTITY_EVEN")
 }
 
 ///|
 /// evenperm
 fn step_94() -> Unit raise {
-  evenperm_c.set(
+  thm_store.set("evenperm",
     @pair.new_definition(
       @term_syntax.parse_term("(evenperm : ((_) -> _) -> Bool)((p : (_) -> _)) == EVEN(select((n : Num) => swapseq(n, p)))"),
     ),
@@ -7203,12 +6810,9 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-let evenperm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("evenperm")
-
-///|
 /// `evenperm`
 pub fn evenperm() -> @kernel.Thm {
-  evenperm_c.get()
+  thm_store.get("evenperm")
 }
 
 ///|
@@ -7439,7 +7043,7 @@ fn step_95() -> Unit raise {
     ),
     t770,
   )
-  swapseq_even_even_c.set(
+  thm_store.set("SWAPSEQ_EVEN_EVEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : (A) -> A, swapseq(m, p) && swapseq(n, p) → EVEN(m) == EVEN(n)"),
       t771,
@@ -7448,14 +7052,9 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-let swapseq_even_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAPSEQ_EVEN_EVEN",
-)
-
-///|
 /// `SWAPSEQ_EVEN_EVEN`
 pub fn swapseq_even_even() -> @kernel.Thm {
-  swapseq_even_even_c.get()
+  thm_store.get("SWAPSEQ_EVEN_EVEN")
 }
 
 ///|
@@ -7466,7 +7065,7 @@ fn step_96() -> Unit raise {
     @simp.rewrite_tac(@list.List([evenperm()])),
     t772,
   )
-  evenperm_unique_c.set(
+  thm_store.set("EVENPERM_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : (_) -> _, ∀ b : Bool, swapseq(n, p) && EVEN(n) == b → evenperm(p) == b"),
       t773,
@@ -7475,14 +7074,9 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-let evenperm_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EVENPERM_UNIQUE",
-)
-
-///|
 /// `EVENPERM_UNIQUE`
 pub fn evenperm_unique() -> @kernel.Thm {
-  evenperm_unique_c.get()
+  thm_store.get("EVENPERM_UNIQUE")
 }
 
 ///|
@@ -7490,16 +7084,13 @@ pub fn evenperm_unique() -> @kernel.Thm {
 fn step_97() -> Unit raise {
   let t774 = @meson.meson_tac(@list.List([swapseq_rules(), @arith.even()]))
   let t775 = @tactics.then_tac(@tactics.match_mp_tac(evenperm_unique()), t774)
-  evenperm_i_c.set(@tactics.prove(@term_syntax.parse_term("(evenperm : ((_) -> _) -> Bool)((I : (_) -> _)) == true"), t775))
+  thm_store.set("EVENPERM_I", @tactics.prove(@term_syntax.parse_term("(evenperm : ((_) -> _) -> Bool)((I : (_) -> _)) == true"), t775))
 }
-
-///|
-let evenperm_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVENPERM_I")
 
 ///|
 /// `EVENPERM_I`
 pub fn evenperm_i() -> @kernel.Thm {
-  evenperm_i_c.get()
+  thm_store.get("EVENPERM_I")
 }
 
 ///|
@@ -7508,18 +7099,15 @@ fn step_98() -> Unit raise {
   let t776 = @simp.rewrite_tac(
     @list.List([@equal.gsym(@trivia.i_def()), evenperm_i()]),
   )
-  evenperm_id_c.set(
+  thm_store.set("EVENPERM_ID",
     @tactics.prove(@term_syntax.parse_term("evenperm((x : A) => x)"), t776),
   )
 }
 
 ///|
-let evenperm_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVENPERM_ID")
-
-///|
 /// `EVENPERM_ID`
 pub fn evenperm_id() -> @kernel.Thm {
-  evenperm_id_c.get()
+  thm_store.get("EVENPERM_ID")
 }
 
 ///|
@@ -7538,7 +7126,7 @@ fn step_99() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t777),
     t779,
   )
-  evenperm_swap_c.set(
+  thm_store.set("EVENPERM_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, evenperm(swap((a, b))) == (a == b)"),
       t780,
@@ -7547,12 +7135,9 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-let evenperm_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVENPERM_SWAP")
-
-///|
 /// `EVENPERM_SWAP`
 pub fn evenperm_swap() -> @kernel.Thm {
-  evenperm_swap_c.get()
+  thm_store.get("EVENPERM_SWAP")
 }
 
 ///|
@@ -7607,7 +7192,7 @@ fn step_100() -> Unit raise {
     ),
     t787,
   )
-  evenperm_compose_c.set(
+  thm_store.set("EVENPERM_COMPOSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ q : (_) -> _, permutation(p) && permutation(q) → evenperm(o(p, q)) == (evenperm(p) == evenperm(q))"),
       t788,
@@ -7616,14 +7201,9 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-let evenperm_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EVENPERM_COMPOSE",
-)
-
-///|
 /// `EVENPERM_COMPOSE`
 pub fn evenperm_compose() -> @kernel.Thm {
-  evenperm_compose_c.get()
+  thm_store.get("EVENPERM_COMPOSE")
 }
 
 ///|
@@ -7641,7 +7221,7 @@ fn step_101() -> Unit raise {
     ),
     t791,
   )
-  evenperm_inverse_c.set(
+  thm_store.set("EVENPERM_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, permutation(p) → evenperm(inverse(p)) == evenperm(p)"),
       t792,
@@ -7650,14 +7230,9 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-let evenperm_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EVENPERM_INVERSE",
-)
-
-///|
 /// `EVENPERM_INVERSE`
 pub fn evenperm_inverse() -> @kernel.Thm {
-  evenperm_inverse_c.get()
+  thm_store.get("EVENPERM_INVERSE")
 }
 
 ///|
@@ -7752,7 +7327,7 @@ fn step_102() -> Unit raise {
     ),
     t801,
   )
-  permutation_bijective_c.set(
+  thm_store.set("PERMUTATION_BIJECTIVE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, permutation(p) → (∀ y : _, existsunique((x : _) => p(x) == y))"),
       t802,
@@ -7761,14 +7336,9 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-let permutation_bijective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_BIJECTIVE",
-)
-
-///|
 /// `PERMUTATION_BIJECTIVE`
 pub fn permutation_bijective() -> @kernel.Thm {
-  permutation_bijective_c.get()
+  thm_store.get("PERMUTATION_BIJECTIVE")
 }
 
 ///|
@@ -7839,7 +7409,7 @@ fn step_103() -> Unit raise {
     ),
     t813,
   )
-  permutation_finite_support_c.set(
+  thm_store.set("PERMUTATION_FINITE_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, permutation(p) → FINITE({(x : A) | !(p(x) == x)})"),
       t814,
@@ -7848,14 +7418,9 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-let permutation_finite_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_FINITE_SUPPORT",
-)
-
-///|
 /// `PERMUTATION_FINITE_SUPPORT`
 pub fn permutation_finite_support() -> @kernel.Thm {
-  permutation_finite_support_c.get()
+  thm_store.get("PERMUTATION_FINITE_SUPPORT")
 }
 
 ///|
@@ -8080,7 +7645,7 @@ fn step_104() -> Unit raise {
     ),
     t847,
   )
-  permutation_lemma_c.set(
+  thm_store.set("PERMUTATION_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (A) -> A, FINITE(s) && (∀ y : A, existsunique((x : A) => p(x) == y)) && (∀ x : A, !IN(x, s) → p(x) == x) → permutation(p)"),
       t848,
@@ -8089,14 +7654,9 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-let permutation_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_LEMMA",
-)
-
-///|
 /// `PERMUTATION_LEMMA`
 pub fn permutation_lemma() -> @kernel.Thm {
-  permutation_lemma_c.get()
+  thm_store.get("PERMUTATION_LEMMA")
 }
 
 ///|
@@ -8124,7 +7684,7 @@ fn step_105() -> Unit raise {
     ),
     t852,
   )
-  permutation_v1_c.set(
+  thm_store.set("PERMUTATION",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, permutation(p) == ((∀ y : A, existsunique((x : A) => p(x) == y)) && FINITE({(x : A) | !(p(x) == x)}))"),
       t853,
@@ -8133,12 +7693,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-let permutation_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERMUTATION")
-
-///|
 /// `PERMUTATION`
 pub fn permutation_v1() -> @kernel.Thm {
-  permutation_v1_c.get()
+  thm_store.get("PERMUTATION")
 }
 
 ///|
@@ -8151,7 +7708,7 @@ fn step_106() -> Unit raise {
       injective_inverse_o(),
     ]),
   )
-  permutation_inverse_works_c.set(
+  thm_store.set("PERMUTATION_INVERSE_WORKS",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, permutation(p) → o(inverse(p), p) == I && o(p, inverse(p)) == I"),
       t854,
@@ -8160,14 +7717,9 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-let permutation_inverse_works_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_INVERSE_WORKS",
-)
-
-///|
 /// `PERMUTATION_INVERSE_WORKS`
 pub fn permutation_inverse_works() -> @kernel.Thm {
-  permutation_inverse_works_c.get()
+  thm_store.get("PERMUTATION_INVERSE_WORKS")
 }
 
 ///|
@@ -8284,7 +7836,7 @@ fn step_107() -> Unit raise {
     ),
     t872,
   )
-  permutation_inverse_compose_c.set(
+  thm_store.set("PERMUTATION_INVERSE_COMPOSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ q : (_) -> _, permutation(p) && permutation(q) → inverse(o(p, q)) == o(inverse(q), inverse(p))"),
       t873,
@@ -8293,14 +7845,9 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-let permutation_inverse_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_INVERSE_COMPOSE",
-)
-
-///|
 /// `PERMUTATION_INVERSE_COMPOSE`
 pub fn permutation_inverse_compose() -> @kernel.Thm {
-  permutation_inverse_compose_c.get()
+  thm_store.get("PERMUTATION_INVERSE_COMPOSE")
 }
 
 ///|
@@ -8597,7 +8144,7 @@ fn step_108() -> Unit raise {
     ),
     t901,
   )
-  permutation_compose_eq_c.set(
+  thm_store.set("PERMUTATION_COMPOSE_EQ",
     @tactics.prove(
       @term_syntax.parse_term("(∀ p : (A) -> A, ∀ q : (A) -> A, permutation(p) → permutation(o(p, q)) == permutation(q)) && (∀ p : (A) -> A, ∀ q : (A) -> A, permutation(q) → permutation(o(p, q)) == permutation(p))"),
       t902,
@@ -8606,14 +8153,9 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-let permutation_compose_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_COMPOSE_EQ",
-)
-
-///|
 /// `PERMUTATION_COMPOSE_EQ`
 pub fn permutation_compose_eq() -> @kernel.Thm {
-  permutation_compose_eq_c.get()
+  thm_store.get("PERMUTATION_COMPOSE_EQ")
 }
 
 ///|
@@ -8622,7 +8164,7 @@ fn step_109() -> Unit raise {
   let t903 = @simp.simp_tac(
     @list.List([permutation_compose_eq(), permutation_swap()]),
   )
-  permutation_compose_swap_c.set(
+  thm_store.set("PERMUTATION_COMPOSE_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("(∀ p : (A) -> A, ∀ a : A, ∀ b : A, permutation(o(swap((a, b)), p)) == permutation(p)) && (∀ p : (A) -> A, ∀ a : A, ∀ b : A, permutation(o(p, swap((a, b)))) == permutation(p))"),
       t903,
@@ -8631,14 +8173,9 @@ fn step_109() -> Unit raise {
 }
 
 ///|
-let permutation_compose_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_COMPOSE_SWAP",
-)
-
-///|
 /// `PERMUTATION_COMPOSE_SWAP`
 pub fn permutation_compose_swap() -> @kernel.Thm {
-  permutation_compose_swap_c.get()
+  thm_store.get("PERMUTATION_COMPOSE_SWAP")
 }
 
 ///|
@@ -8681,7 +8218,7 @@ fn step_110() -> Unit raise {
     ),
     t910,
   )
-  permutation_permutes_c.set(
+  thm_store.set("PERMUTATION_PERMUTES",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, permutation(p) == (∃ s : (A) -> Bool, FINITE(s) && permutes(p, s))"),
       t911,
@@ -8690,14 +8227,9 @@ fn step_110() -> Unit raise {
 }
 
 ///|
-let permutation_permutes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_PERMUTES",
-)
-
-///|
 /// `PERMUTATION_PERMUTES`
 pub fn permutation_permutes() -> @kernel.Thm {
-  permutation_permutes_c.get()
+  thm_store.get("PERMUTATION_PERMUTES")
 }
 
 ///|
@@ -8720,7 +8252,7 @@ fn step_111() -> Unit raise {
     ),
     t915,
   )
-  permutation_restrict_c.set(
+  thm_store.set("PERMUTATION_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ Q : (A) -> Bool, ∀ p : (A) -> A, permutation(p) && (∀ x : A, Q(p(x)) == Q(x)) → permutation((i : A) => if Q(i) { p(i) } else { i })"),
       t916,
@@ -8729,14 +8261,9 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-let permutation_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_RESTRICT",
-)
-
-///|
 /// `PERMUTATION_RESTRICT`
 pub fn permutation_restrict() -> @kernel.Thm {
-  permutation_restrict_c.get()
+  thm_store.get("PERMUTATION_RESTRICT")
 }
 
 ///|
@@ -8971,7 +8498,7 @@ fn step_112() -> Unit raise {
     ),
     t941,
   )
-  permutes_induct_c.set(
+  thm_store.set("PERMUTES_INDUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A) -> A) -> Bool, ∀ s : (A) -> Bool, FINITE(s) && P(I) && (∀ a : A, ∀ b : A, ∀ p : (A) -> A, IN(a, s) && IN(b, s) && P(p) && permutation(p) → P(o(swap((a, b)), p))) → (∀ p : (A) -> A, permutes(p, s) → P(p))"),
       t942,
@@ -8980,14 +8507,9 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-let permutes_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INDUCT",
-)
-
-///|
 /// `PERMUTES_INDUCT`
 pub fn permutes_induct() -> @kernel.Thm {
-  permutes_induct_c.get()
+  thm_store.get("PERMUTES_INDUCT")
 }
 
 ///|
@@ -9029,7 +8551,7 @@ fn step_113() -> Unit raise {
     ),
     t949,
   )
-  permutes_induct_strong_c.set(
+  thm_store.set("PERMUTES_INDUCT_STRONG",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A) -> A) -> Bool, ∀ s : (A) -> Bool, FINITE(s) && P(I) && (∀ a : A, ∀ b : A, ∀ p : (A) -> A, IN(a, s) && IN(b, s) && !(a == b) && P(p) && permutes(p, s) → P(o(swap((a, b)), p))) → (∀ p : (A) -> A, permutes(p, s) → P(p))"),
       t950,
@@ -9038,20 +8560,15 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-let permutes_induct_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INDUCT_STRONG",
-)
-
-///|
 /// `PERMUTES_INDUCT_STRONG`
 pub fn permutes_induct_strong() -> @kernel.Thm {
-  permutes_induct_strong_c.get()
+  thm_store.get("PERMUTES_INDUCT_STRONG")
 }
 
 ///|
 /// sign
 fn step_114() -> Unit raise {
-  sign_c.set(
+  thm_store.set("sign",
     @pair.new_definition(
       @term_syntax.parse_term("(sign : ((_) -> _) -> Real)((p : (_) -> _)) == (if evenperm(p) { real_of_num(1) } else { -real_of_num(1) })"),
     ),
@@ -9059,12 +8576,9 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-let sign_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sign")
-
-///|
 /// `sign`
 pub fn sign() -> @kernel.Thm {
-  sign_c.get()
+  thm_store.get("sign")
 }
 
 ///|
@@ -9074,48 +8588,39 @@ fn step_115() -> Unit raise {
     @simp.rewrite_tac(@list.List([sign()])),
     @calc_rat.real_arith_tac,
   )
-  sign_nz_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (_) -> _, !(sign(p) == real_of_num(0))"), t951))
+  thm_store.set("SIGN_NZ", @tactics.prove(@term_syntax.parse_term("∀ p : (_) -> _, !(sign(p) == real_of_num(0))"), t951))
 }
-
-///|
-let sign_nz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGN_NZ")
 
 ///|
 /// `SIGN_NZ`
 pub fn sign_nz() -> @kernel.Thm {
-  sign_nz_c.get()
+  thm_store.get("SIGN_NZ")
 }
 
 ///|
 /// SIGN_I
 fn step_116() -> Unit raise {
   let t952 = @simp.rewrite_tac(@list.List([sign(), evenperm_i()]))
-  sign_i_c.set(@tactics.prove(@term_syntax.parse_term("(sign : ((_) -> _) -> Real)((I : (_) -> _)) == real_of_num(1)"), t952))
+  thm_store.set("SIGN_I", @tactics.prove(@term_syntax.parse_term("(sign : ((_) -> _) -> Real)((I : (_) -> _)) == real_of_num(1)"), t952))
 }
-
-///|
-let sign_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGN_I")
 
 ///|
 /// `SIGN_I`
 pub fn sign_i() -> @kernel.Thm {
-  sign_i_c.get()
+  thm_store.get("SIGN_I")
 }
 
 ///|
 /// SIGN_ID
 fn step_117() -> Unit raise {
   let t953 = @simp.rewrite_tac(@list.List([sign(), evenperm_id()]))
-  sign_id_c.set(@tactics.prove(@term_syntax.parse_term("sign((x : A) => x) == real_of_num(1)"), t953))
+  thm_store.set("SIGN_ID", @tactics.prove(@term_syntax.parse_term("sign((x : A) => x) == real_of_num(1)"), t953))
 }
-
-///|
-let sign_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGN_ID")
 
 ///|
 /// `SIGN_ID`
 pub fn sign_id() -> @kernel.Thm {
-  sign_id_c.get()
+  thm_store.get("SIGN_ID")
 }
 
 ///|
@@ -9125,7 +8630,7 @@ fn step_118() -> Unit raise {
     @simp.simp_tac(@list.List([sign(), evenperm_inverse()])),
     @calc_rat.real_arith_tac,
   )
-  sign_inverse_c.set(
+  thm_store.set("SIGN_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, permutation(p) → sign(inverse(p)) == sign(p)"),
       t954,
@@ -9134,12 +8639,9 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-let sign_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGN_INVERSE")
-
-///|
 /// `SIGN_INVERSE`
 pub fn sign_inverse() -> @kernel.Thm {
-  sign_inverse_c.get()
+  thm_store.get("SIGN_INVERSE")
 }
 
 ///|
@@ -9149,7 +8651,7 @@ fn step_119() -> Unit raise {
     @simp.simp_tac(@list.List([sign(), evenperm_compose()])),
     @calc_rat.real_arith_tac,
   )
-  sign_compose_c.set(
+  thm_store.set("SIGN_COMPOSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (_) -> _, ∀ q : (_) -> _, permutation(p) && permutation(q) → sign(o(p, q)) == sign(p) * sign(q)"),
       t955,
@@ -9158,19 +8660,16 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-let sign_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGN_COMPOSE")
-
-///|
 /// `SIGN_COMPOSE`
 pub fn sign_compose() -> @kernel.Thm {
-  sign_compose_c.get()
+  thm_store.get("SIGN_COMPOSE")
 }
 
 ///|
 /// SIGN_SWAP
 fn step_120() -> Unit raise {
   let t956 = @simp.rewrite_tac(@list.List([sign(), evenperm_swap()]))
-  sign_swap_c.set(
+  thm_store.set("SIGN_SWAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : _, ∀ b : _, sign(swap((a, b))) == (if a == b { real_of_num(1) } else { -real_of_num(1) })"),
       t956,
@@ -9179,12 +8678,9 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-let sign_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGN_SWAP")
-
-///|
 /// `SIGN_SWAP`
 pub fn sign_swap() -> @kernel.Thm {
-  sign_swap_c.get()
+  thm_store.get("SIGN_SWAP")
 }
 
 ///|
@@ -9205,20 +8701,15 @@ fn step_121() -> Unit raise {
     ),
     t958,
   )
-  sign_idempotent_c.set(
+  thm_store.set("SIGN_IDEMPOTENT",
     @tactics.prove(@term_syntax.parse_term("∀ p : (_) -> _, sign(p) * sign(p) == real_of_num(1)"), t959),
   )
 }
 
 ///|
-let sign_idempotent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SIGN_IDEMPOTENT",
-)
-
-///|
 /// `SIGN_IDEMPOTENT`
 pub fn sign_idempotent() -> @kernel.Thm {
-  sign_idempotent_c.get()
+  thm_store.get("SIGN_IDEMPOTENT")
 }
 
 ///|
@@ -9228,18 +8719,15 @@ fn step_122() -> Unit raise {
     @simp.rewrite_tac(@list.List([sign()])),
     @calc_rat.real_arith_tac,
   )
-  real_abs_sign_c.set(
+  thm_store.set("REAL_ABS_SIGN",
     @tactics.prove(@term_syntax.parse_term("∀ p : (_) -> _, abs(sign(p)) == real_of_num(1)"), t960),
   )
 }
 
 ///|
-let real_abs_sign_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_ABS_SIGN")
-
-///|
 /// `REAL_ABS_SIGN`
 pub fn real_abs_sign() -> @kernel.Thm {
-  real_abs_sign_c.get()
+  thm_store.get("REAL_ABS_SIGN")
 }
 
 ///|
@@ -9260,7 +8748,7 @@ fn step_123() -> Unit raise {
     ),
     t962,
   )
-  real_sgn_sign_c.set(
+  thm_store.set("REAL_SGN_SIGN",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, real_sgn(sign(p)) == sign(p)"),
       t963,
@@ -9269,12 +8757,9 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-let real_sgn_sign_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_SGN_SIGN")
-
-///|
 /// `REAL_SGN_SIGN`
 pub fn real_sgn_sign() -> @kernel.Thm {
-  real_sgn_sign_c.get()
+  thm_store.get("REAL_SGN_SIGN")
 }
 
 ///|
@@ -10635,7 +10120,7 @@ fn step_124() -> Unit raise {
     ),
     t1061,
   )
-  evenperm_transfer_c.set(
+  thm_store.set("EVENPERM_TRANSFER",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ p : (A) -> A, ∀ q : (B) -> B, FINITE(s) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) && permutes(p, s) && (∀ x : A, IN(x, s) → q(f(x)) == f(p(x))) && (∀ y : B, !IN(y, IMAGE(f, s)) → q(y) == y) → evenperm(q) == evenperm(p)"),
       t1062,
@@ -10644,14 +10129,9 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-let evenperm_transfer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EVENPERM_TRANSFER",
-)
-
-///|
 /// `EVENPERM_TRANSFER`
 pub fn evenperm_transfer() -> @kernel.Thm {
-  evenperm_transfer_c.get()
+  thm_store.get("EVENPERM_TRANSFER")
 }
 
 ///|
@@ -10735,7 +10215,7 @@ fn step_125() -> Unit raise {
     ),
     t1070,
   )
-  sign_transfer_c.set(
+  thm_store.set("SIGN_TRANSFER",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ p : (A) -> A, ∀ q : (B) -> B, FINITE(s) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) && permutes(p, s) && (∀ x : A, IN(x, s) → q(f(x)) == f(p(x))) && (∀ y : B, !IN(y, IMAGE(f, s)) → q(y) == y) → sign(q) == sign(p)"),
       t1071,
@@ -10744,12 +10224,9 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-let sign_transfer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGN_TRANSFER")
-
-///|
 /// `SIGN_TRANSFER`
 pub fn sign_transfer() -> @kernel.Thm {
-  sign_transfer_c.get()
+  thm_store.get("SIGN_TRANSFER")
 }
 
 ///|
@@ -11682,7 +11159,7 @@ fn step_126() -> Unit raise {
     ),
     t1163,
   )
-  sign_cartesian_product_c.set(
+  thm_store.set("SIGN_CARTESIAN_PRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, ∀ q : (B) -> B, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) && permutes(p, s) && permutes(q, t) → sign(fn { (i, j) => if IN(i, s) && IN(j, t) { (p(i), q(j)) } else { (i, j) } }) == pow(sign(p), CARD(t)) * pow(sign(q), CARD(s))"),
       t1164,
@@ -11691,14 +11168,9 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-let sign_cartesian_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SIGN_CARTESIAN_PRODUCT",
-)
-
-///|
 /// `SIGN_CARTESIAN_PRODUCT`
 pub fn sign_cartesian_product() -> @kernel.Thm {
-  sign_cartesian_product_c.get()
+  thm_store.get("SIGN_CARTESIAN_PRODUCT")
 }
 
 ///|
@@ -11750,7 +11222,7 @@ fn step_127() -> Unit raise {
     ),
     t1172,
   )
-  permutes_numset_le_c.set(
+  thm_store.set("PERMUTES_NUMSET_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Num) -> Num, ∀ s : (Num) -> Bool, permutes(p, s) && (∀ i : Num, IN(i, s) → p(i) <= i) → p == I"),
       t1173,
@@ -11759,14 +11231,9 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-let permutes_numset_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_NUMSET_LE",
-)
-
-///|
 /// `PERMUTES_NUMSET_LE`
 pub fn permutes_numset_le() -> @kernel.Thm {
-  permutes_numset_le_c.get()
+  thm_store.get("PERMUTES_NUMSET_LE")
 }
 
 ///|
@@ -11795,7 +11262,7 @@ fn step_128() -> Unit raise {
     ),
     t1177,
   )
-  permutes_numset_ge_c.set(
+  thm_store.set("PERMUTES_NUMSET_GE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Num) -> Num, ∀ s : (Num) -> Bool, permutes(p, s) && (∀ i : Num, IN(i, s) → i <= p(i)) → p == I"),
       t1178,
@@ -11804,14 +11271,9 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-let permutes_numset_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_NUMSET_GE",
-)
-
-///|
 /// `PERMUTES_NUMSET_GE`
 pub fn permutes_numset_ge() -> @kernel.Thm {
-  permutes_numset_ge_c.get()
+  thm_store.get("PERMUTES_NUMSET_GE")
 }
 
 ///|
@@ -11824,7 +11286,7 @@ fn step_129() -> Unit raise {
     @simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_elim_thm()])),
     t1179,
   )
-  image_inverse_permutations_c.set(
+  thm_store.set("IMAGE_INVERSE_PERMUTATIONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, {inverse((p : (A) -> A)) | permutes(p, s)} == {(p : (A) -> A) | permutes(p, s)}"),
       t1180,
@@ -11833,14 +11295,9 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-let image_inverse_permutations_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IMAGE_INVERSE_PERMUTATIONS",
-)
-
-///|
 /// `IMAGE_INVERSE_PERMUTATIONS`
 pub fn image_inverse_permutations() -> @kernel.Thm {
-  image_inverse_permutations_c.get()
+  thm_store.get("IMAGE_INVERSE_PERMUTATIONS")
 }
 
 ///|
@@ -11886,7 +11343,7 @@ fn step_130() -> Unit raise {
     ),
     t1186,
   )
-  image_compose_permutations_l_c.set(
+  thm_store.set("IMAGE_COMPOSE_PERMUTATIONS_L",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ q : (A) -> A, permutes(q, s) → {o(q, (p : (A) -> A)) | permutes(p, s)} == {(p : (A) -> A) | permutes(p, s)}"),
       t1187,
@@ -11895,14 +11352,9 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-let image_compose_permutations_l_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IMAGE_COMPOSE_PERMUTATIONS_L",
-)
-
-///|
 /// `IMAGE_COMPOSE_PERMUTATIONS_L`
 pub fn image_compose_permutations_l() -> @kernel.Thm {
-  image_compose_permutations_l_c.get()
+  thm_store.get("IMAGE_COMPOSE_PERMUTATIONS_L")
 }
 
 ///|
@@ -11952,7 +11404,7 @@ fn step_131() -> Unit raise {
     ),
     t1193,
   )
-  image_compose_permutations_r_c.set(
+  thm_store.set("IMAGE_COMPOSE_PERMUTATIONS_R",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ q : (A) -> A, permutes(q, s) → {o((p : (A) -> A), q) | permutes(p, s)} == {(p : (A) -> A) | permutes(p, s)}"),
       t1194,
@@ -11961,14 +11413,9 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-let image_compose_permutations_r_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IMAGE_COMPOSE_PERMUTATIONS_R",
-)
-
-///|
 /// `IMAGE_COMPOSE_PERMUTATIONS_R`
 pub fn image_compose_permutations_r() -> @kernel.Thm {
-  image_compose_permutations_r_c.get()
+  thm_store.get("IMAGE_COMPOSE_PERMUTATIONS_R")
 }
 
 ///|
@@ -11979,7 +11426,7 @@ fn step_132() -> Unit raise {
     @simp.rewrite_tac(@list.List([permutes(), @iterate.in_numseg()])),
     t1195,
   )
-  permutes_in_numseg_c.set(
+  thm_store.set("PERMUTES_IN_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, permutes(p, op_dot_dot(1, n)) && IN(i, op_dot_dot(1, n)) → 1 <= p(i) && p(i) <= n"),
       t1196,
@@ -11988,14 +11435,9 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-let permutes_in_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_IN_NUMSEG",
-)
-
-///|
 /// `PERMUTES_IN_NUMSEG`
 pub fn permutes_in_numseg() -> @kernel.Thm {
-  permutes_in_numseg_c.get()
+  thm_store.get("PERMUTES_IN_NUMSEG")
 }
 
 ///|
@@ -12078,7 +11520,7 @@ fn step_133() -> Unit raise {
     ),
     t1217,
   )
-  sum_permutations_inverse_c.set(
+  thm_store.set("SUM_PERMUTATIONS_INVERSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : ((Num) -> Num) -> Real, ∀ m : Num, ∀ n : Num, sum({(p : (Num) -> Num) | permutes(p, op_dot_dot(m, n))}, f) == sum({(p : (Num) -> Num) | permutes(p, op_dot_dot(m, n))}, (p : (Num) -> Num) => f(inverse(p)))"),
       t1218,
@@ -12087,14 +11529,9 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-let sum_permutations_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_PERMUTATIONS_INVERSE",
-)
-
-///|
 /// `SUM_PERMUTATIONS_INVERSE`
 pub fn sum_permutations_inverse() -> @kernel.Thm {
-  sum_permutations_inverse_c.get()
+  thm_store.get("SUM_PERMUTATIONS_INVERSE")
 }
 
 ///|
@@ -12358,7 +11795,7 @@ fn step_134() -> Unit raise {
     ),
     t1257,
   )
-  sum_permutations_compose_l_c.set(
+  thm_store.set("SUM_PERMUTATIONS_COMPOSE_L",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : ((Num) -> Num) -> Real, ∀ m : Num, ∀ n : Num, ∀ q : (Num) -> Num, permutes(q, op_dot_dot(m, n)) → sum({(p : (Num) -> Num) | permutes(p, op_dot_dot(m, n))}, f) == sum({(p : (Num) -> Num) | permutes(p, op_dot_dot(m, n))}, (p : (Num) -> Num) => f(o(q, p)))"),
       t1258,
@@ -12367,14 +11804,9 @@ fn step_134() -> Unit raise {
 }
 
 ///|
-let sum_permutations_compose_l_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_PERMUTATIONS_COMPOSE_L",
-)
-
-///|
 /// `SUM_PERMUTATIONS_COMPOSE_L`
 pub fn sum_permutations_compose_l() -> @kernel.Thm {
-  sum_permutations_compose_l_c.get()
+  thm_store.get("SUM_PERMUTATIONS_COMPOSE_L")
 }
 
 ///|
@@ -12638,7 +12070,7 @@ fn step_135() -> Unit raise {
     ),
     t1297,
   )
-  sum_permutations_compose_r_c.set(
+  thm_store.set("SUM_PERMUTATIONS_COMPOSE_R",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : ((Num) -> Num) -> Real, ∀ m : Num, ∀ n : Num, ∀ q : (Num) -> Num, permutes(q, op_dot_dot(m, n)) → sum({(p : (Num) -> Num) | permutes(p, op_dot_dot(m, n))}, f) == sum({(p : (Num) -> Num) | permutes(p, op_dot_dot(m, n))}, (p : (Num) -> Num) => f(o(p, q)))"),
       t1298,
@@ -12647,14 +12079,9 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-let sum_permutations_compose_r_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_PERMUTATIONS_COMPOSE_R",
-)
-
-///|
 /// `SUM_PERMUTATIONS_COMPOSE_R`
 pub fn sum_permutations_compose_r() -> @kernel.Thm {
-  sum_permutations_compose_r_c.get()
+  thm_store.get("SUM_PERMUTATIONS_COMPOSE_R")
 }
 
 ///|
@@ -13276,7 +12703,7 @@ fn step_136() -> Unit raise {
     ),
     t1352,
   )
-  card_even_permutations_c.set(
+  thm_store.set("CARD_EVEN_PERMUTATIONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) && 2 <= CARD(s) → 2 * CARD({(p : (A) -> A) | permutes(p, s) && evenperm(p)}) == FACT(CARD(s))"),
       t1353,
@@ -13285,14 +12712,9 @@ fn step_136() -> Unit raise {
 }
 
 ///|
-let card_even_permutations_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARD_EVEN_PERMUTATIONS",
-)
-
-///|
 /// `CARD_EVEN_PERMUTATIONS`
 pub fn card_even_permutations() -> @kernel.Thm {
-  card_even_permutations_c.get()
+  thm_store.get("CARD_EVEN_PERMUTATIONS")
 }
 
 ///|
@@ -13308,7 +12730,7 @@ fn step_137() -> Unit raise {
     ),
     t1356,
   )
-  permutes_involution_c.set(
+  thm_store.set("PERMUTES_INVOLUTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, ∀ s : (A) -> Bool, (∀ x : A, p(p(x)) == x) && (∀ x : A, !IN(x, s) → p(x) == x) → permutes(p, s)"),
       t1357,
@@ -13317,14 +12739,9 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-let permutes_involution_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_INVOLUTION",
-)
-
-///|
 /// `PERMUTES_INVOLUTION`
 pub fn permutes_involution() -> @kernel.Thm {
-  permutes_involution_c.get()
+  thm_store.get("PERMUTES_INVOLUTION")
 }
 
 ///|
@@ -13908,7 +13325,7 @@ fn step_138() -> Unit raise {
     ),
     t1422,
   )
-  sign_involution_c.set(
+  thm_store.set("SIGN_INVOLUTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A) -> A, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, p(p(x)) == x) && (∀ x : A, !IN(x, s) → p(x) == x) → sign(p) == pow(-real_of_num(1), DIV(CARD({(x : A) | !(p(x) == x)}), 2))"),
       t1423,
@@ -13917,14 +13334,9 @@ fn step_138() -> Unit raise {
 }
 
 ///|
-let sign_involution_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SIGN_INVOLUTION",
-)
-
-///|
 /// `SIGN_INVOLUTION`
 pub fn sign_involution() -> @kernel.Thm {
-  sign_involution_c.get()
+  thm_store.get("SIGN_INVOLUTION")
 }
 
 ///|
@@ -13958,7 +13370,7 @@ fn step_139() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  permutes_cyclic_c.set(
+  thm_store.set("PERMUTES_CYCLIC",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, permutes((i : Num) => if i < n { MOD(i + 1, n) } else { i }, {(i : Num) | i < n})"),
       t1427,
@@ -13967,14 +13379,9 @@ fn step_139() -> Unit raise {
 }
 
 ///|
-let permutes_cyclic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_CYCLIC",
-)
-
-///|
 /// `PERMUTES_CYCLIC`
 pub fn permutes_cyclic() -> @kernel.Thm {
-  permutes_cyclic_c.get()
+  thm_store.get("PERMUTES_CYCLIC")
 }
 
 ///|
@@ -14088,7 +13495,7 @@ fn step_140() -> Unit raise {
     ),
     t1442,
   )
-  permutes_cyclic_n_c.set(
+  thm_store.set("PERMUTES_CYCLIC_N",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, permutes((i : Num) => if i < n { MOD(i + k, n) } else { i }, {(i : Num) | i < n})"),
       t1443,
@@ -14097,14 +13504,9 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-let permutes_cyclic_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTES_CYCLIC_N",
-)
-
-///|
 /// `PERMUTES_CYCLIC_N`
 pub fn permutes_cyclic_n() -> @kernel.Thm {
-  permutes_cyclic_n_c.get()
+  thm_store.get("PERMUTES_CYCLIC_N")
 }
 
 ///|
@@ -14124,7 +13526,7 @@ fn step_141() -> Unit raise {
     ),
     t1445,
   )
-  permutation_cyclic_c.set(
+  thm_store.set("PERMUTATION_CYCLIC",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, permutation((i : Num) => if i < n { MOD(i + 1, n) } else { i })"),
       t1446,
@@ -14133,14 +13535,9 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-let permutation_cyclic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_CYCLIC",
-)
-
-///|
 /// `PERMUTATION_CYCLIC`
 pub fn permutation_cyclic() -> @kernel.Thm {
-  permutation_cyclic_c.get()
+  thm_store.get("PERMUTATION_CYCLIC")
 }
 
 ///|
@@ -14158,7 +13555,7 @@ fn step_142() -> Unit raise {
     ),
     t1449,
   )
-  permutation_cyclic_n_c.set(
+  thm_store.set("PERMUTATION_CYCLIC_N",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, permutation((i : Num) => if i < n { MOD(i + k, n) } else { i })"),
       t1450,
@@ -14167,14 +13564,9 @@ fn step_142() -> Unit raise {
 }
 
 ///|
-let permutation_cyclic_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PERMUTATION_CYCLIC_N",
-)
-
-///|
 /// `PERMUTATION_CYCLIC_N`
 pub fn permutation_cyclic_n() -> @kernel.Thm {
-  permutation_cyclic_n_c.get()
+  thm_store.get("PERMUTATION_CYCLIC_N")
 }
 
 ///|
@@ -14345,7 +13737,7 @@ fn step_143() -> Unit raise {
     ),
     t1468,
   )
-  evenperm_cyclic_c.set(
+  thm_store.set("EVENPERM_CYCLIC",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, evenperm((i : Num) => if i < n { MOD(i + 1, n) } else { i }) == (n == 0 || ODD(n))"),
       t1469,
@@ -14354,14 +13746,9 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-let evenperm_cyclic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EVENPERM_CYCLIC",
-)
-
-///|
 /// `EVENPERM_CYCLIC`
 pub fn evenperm_cyclic() -> @kernel.Thm {
-  evenperm_cyclic_c.get()
+  thm_store.get("EVENPERM_CYCLIC")
 }
 
 ///|
@@ -14495,7 +13882,7 @@ fn step_144() -> Unit raise {
     ),
     t1487,
   )
-  evenperm_cyclic_n_c.set(
+  thm_store.set("EVENPERM_CYCLIC_N",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, evenperm((i : Num) => if i < n { MOD(i + k, n) } else { i }) == (n == 0 || ODD(n) || EVEN(k))"),
       t1488,
@@ -14504,14 +13891,9 @@ fn step_144() -> Unit raise {
 }
 
 ///|
-let evenperm_cyclic_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EVENPERM_CYCLIC_N",
-)
-
-///|
 /// `EVENPERM_CYCLIC_N`
 pub fn evenperm_cyclic_n() -> @kernel.Thm {
-  evenperm_cyclic_n_c.get()
+  thm_store.get("EVENPERM_CYCLIC_N")
 }
 
 ///|
@@ -14551,7 +13933,7 @@ fn step_145() -> Unit raise {
     ),
     t1492,
   )
-  sign_cyclic_c.set(
+  thm_store.set("SIGN_CYCLIC",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, sign((i : Num) => if i < n { MOD(i + 1, n) } else { i }) == pow(-real_of_num(1), n - 1)"),
       t1493,
@@ -14560,12 +13942,9 @@ fn step_145() -> Unit raise {
 }
 
 ///|
-let sign_cyclic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGN_CYCLIC")
-
-///|
 /// `SIGN_CYCLIC`
 pub fn sign_cyclic() -> @kernel.Thm {
-  sign_cyclic_c.get()
+  thm_store.get("SIGN_CYCLIC")
 }
 
 ///|
@@ -14608,7 +13987,7 @@ fn step_146() -> Unit raise {
     ),
     t1499,
   )
-  sign_cyclic_n_c.set(
+  thm_store.set("SIGN_CYCLIC_N",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, sign((i : Num) => if i < n { MOD(i + k, n) } else { i }) == pow(-real_of_num(1), k * (n - 1))"),
       t1500,
@@ -14617,12 +13996,9 @@ fn step_146() -> Unit raise {
 }
 
 ///|
-let sign_cyclic_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGN_CYCLIC_N")
-
-///|
 /// `SIGN_CYCLIC_N`
 pub fn sign_cyclic_n() -> @kernel.Thm {
-  sign_cyclic_n_c.get()
+  thm_store.get("SIGN_CYCLIC_N")
 }
 
 ///|
@@ -14984,7 +14360,7 @@ fn step_148() -> Unit raise {
     ),
     t1548,
   )
-  sum_over_permutations_insert_c.set(
+  thm_store.set("SUM_OVER_PERMUTATIONS_INSERT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : ((A) -> A) -> Real, ∀ a : A, ∀ s : (A) -> Bool, FINITE(s) && !IN(a, s) → sum({(p : (A) -> A) | permutes(p, INSERT(a, s))}, f) == sum(INSERT(a, s), (b : A) => sum({(p : (A) -> A) | permutes(p, s)}, (q : (A) -> A) => f(o(swap((a, b)), q))))"),
       t1549,
@@ -14993,14 +14369,9 @@ fn step_148() -> Unit raise {
 }
 
 ///|
-let sum_over_permutations_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_OVER_PERMUTATIONS_INSERT",
-)
-
-///|
 /// `SUM_OVER_PERMUTATIONS_INSERT`
 pub fn sum_over_permutations_insert() -> @kernel.Thm {
-  sum_over_permutations_insert_c.get()
+  thm_store.get("SUM_OVER_PERMUTATIONS_INSERT")
 }
 
 ///|
@@ -15023,7 +14394,7 @@ fn step_149() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  sum_over_permutations_numseg_c.set(
+  thm_store.set("SUM_OVER_PERMUTATIONS_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : ((Num) -> Num) -> Real, ∀ m : Num, ∀ n : Num, m <= n → sum({(p : (Num) -> Num) | permutes(p, op_dot_dot(m, n))}, f) == sum(op_dot_dot(m, n), (i : Num) => sum({(p : (Num) -> Num) | permutes(p, op_dot_dot(m + 1, n))}, (q : (Num) -> Num) => f(o(swap((m, i)), q))))"),
       t1553,
@@ -15032,14 +14403,9 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-let sum_over_permutations_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUM_OVER_PERMUTATIONS_NUMSEG",
-)
-
-///|
 /// `SUM_OVER_PERMUTATIONS_NUMSEG`
 pub fn sum_over_permutations_numseg() -> @kernel.Thm {
-  sum_over_permutations_numseg_c.get()
+  thm_store.get("SUM_OVER_PERMUTATIONS_NUMSEG")
 }
 
 ///|

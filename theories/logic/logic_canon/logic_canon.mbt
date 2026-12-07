@@ -1,39 +1,33 @@
 // Translated from upstream Logic/canon.ml; edit this file directly.
 
 ///|
-let terms_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("terms_RULES")
+let thm_store : @theory.Store = @theory.store("Logic/canon")
 
 ///|
 /// `terms_RULES`
 pub fn terms_rules() -> @kernel.Thm {
-  terms_rules_c.get()
+  thm_store.get("terms_RULES")
 }
-
-///|
-let terms_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("terms_INDUCT")
 
 ///|
 /// `terms_INDUCT`
 pub fn terms_induct() -> @kernel.Thm {
-  terms_induct_c.get()
+  thm_store.get("terms_INDUCT")
 }
-
-///|
-let terms_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("terms_CASES")
 
 ///|
 /// `terms_CASES`
 pub fn terms_cases() -> @kernel.Thm {
-  terms_cases_c.get()
+  thm_store.get("terms_CASES")
 }
 
 ///|
 /// terms_RULES, terms_INDUCT, terms_CASES
 fn step_1() -> Unit raise {
   let (terms_rules, terms_induct, terms_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ x : Num, (terms : (((Num, Num)) -> Bool, Term) -> Bool)((fns : ((Num, Num)) -> Bool), V(x))) && (∀ f : Num, ∀ l : List[Term], IN((f, LENGTH(l)), fns) && ALL(terms(fns), l) → terms(fns, Fn(f, l)))"))
-  terms_rules_c.set(terms_rules)
-  terms_induct_c.set(terms_induct)
-  terms_cases_c.set(terms_cases)
+  thm_store.set("terms_RULES", terms_rules)
+  thm_store.set("terms_INDUCT", terms_induct)
+  thm_store.set("terms_CASES", terms_cases)
 }
 
 ///|
@@ -56,16 +50,13 @@ fn step_2() -> Unit raise {
   let t8 = @simp.rewrite_tac(@list.List([@fol.functions_term(), @sets.empty_subset()]))
   let t7 = @tactics.match_mp_tac(terms_induct())
   let t14 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_()])), t7), t8), t9), t10), t11), t12), t13)
-  stupid_canondom_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : Term, IN(t, terms(FST((L : (((Num, Num)) -> Bool, _))))) → SUBSET(functions_term(t), FST(L))"), t14))
+  thm_store.set("STUPID_CANONDOM_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ t : Term, IN(t, terms(FST((L : (((Num, Num)) -> Bool, _))))) → SUBSET(functions_term(t), FST(L))"), t14))
 }
-
-///|
-let stupid_canondom_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STUPID_CANONDOM_LEMMA")
 
 ///|
 /// `STUPID_CANONDOM_LEMMA`
 pub fn stupid_canondom_lemma() -> @kernel.Thm {
-  stupid_canondom_lemma_c.get()
+  thm_store.get("STUPID_CANONDOM_LEMMA")
 }
 
 ///|
@@ -134,16 +125,13 @@ fn step_3() -> Unit raise {
   let t16 = @tactics.exists_tac(@term_syntax.parse_term("({} : (Form) -> Bool)"))
   let t60 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.empty_subset()])), t16), t17), t59])
   let t61 = @tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@sets.finite_induct()), @tactics.conj_tac), t60)
-  finite_subset_instance_c.set(@tactics.prove(@term_syntax.parse_term("∀ t' : (Form) -> Bool, FINITE(t') → SUBSET(t', {formsubst((v : (Num) -> Term), (p : Form)) | (P : ((Num) -> Term) -> Bool)(v) && IN(p, (s : (Form) -> Bool))}) → (∃ t : (Form) -> Bool, FINITE(t) && SUBSET(t, s) && SUBSET(t', {formsubst((v : (Num) -> Term), (p : Form)) | P(v) && IN(p, t)}))"), t61))
+  thm_store.set("FINITE_SUBSET_INSTANCE", @tactics.prove(@term_syntax.parse_term("∀ t' : (Form) -> Bool, FINITE(t') → SUBSET(t', {formsubst((v : (Num) -> Term), (p : Form)) | (P : ((Num) -> Term) -> Bool)(v) && IN(p, (s : (Form) -> Bool))}) → (∃ t : (Form) -> Bool, FINITE(t) && SUBSET(t, s) && SUBSET(t', {formsubst((v : (Num) -> Term), (p : Form)) | P(v) && IN(p, t)}))"), t61))
 }
-
-///|
-let finite_subset_instance_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SUBSET_INSTANCE")
 
 ///|
 /// `FINITE_SUBSET_INSTANCE`
 pub fn finite_subset_instance() -> @kernel.Thm {
-  finite_subset_instance_c.get()
+  thm_store.get("FINITE_SUBSET_INSTANCE")
 }
 
 ///|
@@ -212,16 +200,13 @@ fn step_4() -> Unit raise {
   let t65 = @tactics.exists_tac(@term_syntax.parse_term("({} : (Form) -> Bool)"))
   let t68 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.empty_subset()])), t65), t66), t67), @tactics.all_tac])
   let t106 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@sets.finite_induct())), @tactics.conj_tac), t68), t69), @tactics.disch_tac), t70), t78), t79), t80), t81), t88), t94), t99), @tactics.strip_tac), t100), t105), @tactics.refl_tac)
-  finite_subset_skolem_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Form) -> Bool, ∀ u : (Form) -> Bool, FINITE(u) → SUBSET(u, {SKOLEM((p : Form)) | IN(p, s)}) → (∃ t : (Form) -> Bool, FINITE(t) && SUBSET(t, s) && u == {SKOLEM((p : Form)) | IN(p, t)})"), t106))
+  thm_store.set("FINITE_SUBSET_SKOLEM", @tactics.prove(@term_syntax.parse_term("∀ s : (Form) -> Bool, ∀ u : (Form) -> Bool, FINITE(u) → SUBSET(u, {SKOLEM((p : Form)) | IN(p, s)}) → (∃ t : (Form) -> Bool, FINITE(t) && SUBSET(t, s) && u == {SKOLEM((p : Form)) | IN(p, t)})"), t106))
 }
-
-///|
-let finite_subset_skolem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SUBSET_SKOLEM")
 
 ///|
 /// `FINITE_SUBSET_SKOLEM`
 pub fn finite_subset_skolem() -> @kernel.Thm {
-  finite_subset_skolem_c.get()
+  thm_store.get("FINITE_SUBSET_SKOLEM")
 }
 
 ///|
@@ -232,16 +217,13 @@ fn step_5() -> Unit raise {
   let t107 = @term_syntax.parse_term("(a : A)")
   let t109 = @tactics.disch_then((x108 : @kernel.Thm) => @tactics.x_choose_tac(t107, x108))
   let t112 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@equal.gsym(@sets.member_not_empty())]))), t109), t110), t111)
-  valuation_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), !(Dom(M) == {}) → (∃ v : (Num) -> A, valuation(M, v))"), t112))
+  thm_store.set("VALUATION_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), !(Dom(M) == {}) → (∃ v : (Num) -> A, valuation(M, v))"), t112))
 }
-
-///|
-let valuation_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALUATION_EXISTS")
 
 ///|
 /// `VALUATION_EXISTS`
 pub fn valuation_exists() -> @kernel.Thm {
-  valuation_exists_c.get()
+  thm_store.get("VALUATION_EXISTS")
 }
 
 ///|
@@ -270,61 +252,49 @@ fn step_6() -> Unit raise {
   let t115 = @list.List([@meson.meson_tac(@list.List([@lists.all(), @lists.length()])), t114])
   let t113 = @simp.asm_rewrite_tac(@list.List([@fol.holds_v1(), @lists.length(), @lists.itlist(), @lists.map2_def(), @lists.hd(), @lists.tl(), @lists.reverse(), @lists.append()]))
   let t131 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t113), t115), @tactics.gen_tac), @tactics.eq_tac), t130)
-  holds_itlist_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ xs : List[Num], ∀ v : (Num) -> A, holds(M, v, ITLIST(op_q_q, xs, (p : Form))) == (∃ as_ : List[A], LENGTH(as_) == LENGTH(xs) && ALL(Dom(M), as_) && holds(M, ITLIST(valmod, REVERSE(MAP2((x : Num) => (a : A) => (x, a), xs, as_)), v), p))"), t131))
+  thm_store.set("HOLDS_ITLIST_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ xs : List[Num], ∀ v : (Num) -> A, holds(M, v, ITLIST(op_q_q, xs, (p : Form))) == (∃ as_ : List[A], LENGTH(as_) == LENGTH(xs) && ALL(Dom(M), as_) && holds(M, ITLIST(valmod, REVERSE(MAP2((x : Num) => (a : A) => (x, a), xs, as_)), v), p))"), t131))
 }
-
-///|
-let holds_itlist_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLDS_ITLIST_EXISTS")
 
 ///|
 /// `HOLDS_ITLIST_EXISTS`
 pub fn holds_itlist_exists() -> @kernel.Thm {
-  holds_itlist_exists_c.get()
+  thm_store.get("HOLDS_ITLIST_EXISTS")
 }
 
 ///|
 /// canonical
 fn step_7() -> Unit raise {
-  canonical_c.set(@pair.new_definition(@term_syntax.parse_term("(canonical : ((((Num, Num)) -> Bool, ((Num, Num)) -> Bool), ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool)) -> Bool)((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), (M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))) == (Dom(M) == terms(FST(L)) && (∀ f : Num, Fun(M, f) == Fn(f)))")))
+  thm_store.set("canonical", @pair.new_definition(@term_syntax.parse_term("(canonical : ((((Num, Num)) -> Bool, ((Num, Num)) -> Bool), ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool)) -> Bool)((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), (M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))) == (Dom(M) == terms(FST(L)) && (∀ f : Num, Fun(M, f) == Fn(f)))")))
 }
-
-///|
-let canonical_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("canonical")
 
 ///|
 /// `canonical`
 pub fn canonical() -> @kernel.Thm {
-  canonical_c.get()
+  thm_store.get("canonical")
 }
 
 ///|
 /// prop_of_model
 fn step_8() -> Unit raise {
-  prop_of_model_c.set(@pair.new_definition(@term_syntax.parse_term("(prop_of_model : (((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool), (Num) -> _, Form) -> Bool)((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), (v : (Num) -> _), Atom((p : Num), (l : List[Term]))) == holds(M, v, Atom(p, l))")))
+  thm_store.set("prop_of_model", @pair.new_definition(@term_syntax.parse_term("(prop_of_model : (((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool), (Num) -> _, Form) -> Bool)((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), (v : (Num) -> _), Atom((p : Num), (l : List[Term]))) == holds(M, v, Atom(p, l))")))
 }
-
-///|
-let prop_of_model_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_of_model")
 
 ///|
 /// `prop_of_model`
 pub fn prop_of_model() -> @kernel.Thm {
-  prop_of_model_c.get()
+  thm_store.get("prop_of_model")
 }
 
 ///|
 /// canon_of_prop
 fn step_9() -> Unit raise {
-  canon_of_prop_c.set(@pair.new_definition(@term_syntax.parse_term("(canon_of_prop : ((((Num, Num)) -> Bool, ((Num, Num)) -> Bool), (Form) -> Bool) -> ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), (d : (Form) -> Bool)) == (terms(FST(L)), Fn, (p : Num) => (l : List[Term]) => d(Atom(p, l)))")))
+  thm_store.set("canon_of_prop", @pair.new_definition(@term_syntax.parse_term("(canon_of_prop : ((((Num, Num)) -> Bool, ((Num, Num)) -> Bool), (Form) -> Bool) -> ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), (d : (Form) -> Bool)) == (terms(FST(L)), Fn, (p : Num) => (l : List[Term]) => d(Atom(p, l)))")))
 }
-
-///|
-let canon_of_prop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("canon_of_prop")
 
 ///|
 /// `canon_of_prop`
 pub fn canon_of_prop() -> @kernel.Thm {
-  canon_of_prop_c.get()
+  thm_store.get("canon_of_prop")
 }
 
 ///|
@@ -340,16 +310,13 @@ fn step_10() -> Unit raise {
   let t138 = @list.List([@simp.rewrite_tac(@list.List([prop_of_model(), @fol.holds()])), t137])
   let t132 = @simp.rewrite_tac(@list.List([@prenex.qfree(), @fol.holds(), @fol_prop.pholds()]))
   let t139 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@fol.form_induction()), t132), @tactics.conj_tac), t138)
-  pholds_prop_of_model_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, qfree(p) → pholds(prop_of_model((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), (v : (Num) -> _)), p) == holds(M, v, p)"), t139))
+  thm_store.set("PHOLDS_PROP_OF_MODEL", @tactics.prove(@term_syntax.parse_term("∀ p : Form, qfree(p) → pholds(prop_of_model((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), (v : (Num) -> _)), p) == holds(M, v, p)"), t139))
 }
-
-///|
-let pholds_prop_of_model_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHOLDS_PROP_OF_MODEL")
 
 ///|
 /// `PHOLDS_PROP_OF_MODEL`
 pub fn pholds_prop_of_model() -> @kernel.Thm {
-  pholds_prop_of_model_c.get()
+  thm_store.get("PHOLDS_PROP_OF_MODEL")
 }
 
 ///|
@@ -369,16 +336,13 @@ fn step_11() -> Unit raise {
   let t141 = @tactics.repeat_tac(@tactics.ap_term_tac)
   let t140 = @tactics.repeat_tac(@tactics.gen_tac)
   let t153 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([prop_of_model(), canon_of_prop(), @fol.holds(), @fol.pred_def()])), t140), t141), t142), t144), @lists.list_induct_tac), t145), t147), t148), t149), t150), @tactics.ap_term_tac), t151), t152)
-  prop_of_canon_of_prop_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ l : List[Term], prop_of_model(canon_of_prop((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), (d : (Form) -> Bool)), V, Atom(p, l)) == d(Atom(p, l))"), t153))
+  thm_store.set("PROP_OF_CANON_OF_PROP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ l : List[Term], prop_of_model(canon_of_prop((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), (d : (Form) -> Bool)), V, Atom(p, l)) == d(Atom(p, l))"), t153))
 }
-
-///|
-let prop_of_canon_of_prop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROP_OF_CANON_OF_PROP")
 
 ///|
 /// `PROP_OF_CANON_OF_PROP`
 pub fn prop_of_canon_of_prop() -> @kernel.Thm {
-  prop_of_canon_of_prop_c.get()
+  thm_store.get("PROP_OF_CANON_OF_PROP")
 }
 
 ///|
@@ -400,16 +364,13 @@ fn step_12() -> Unit raise {
     let t156 = @simp.rewrite_tac(@list.List([@equal.gsym(@drule.match_mp(pholds_prop_of_model())(th))]))
     @tactics.then_tac(@tactics.mp_tac(th), t156)
   })), t158), t159), t160), t161), @tactics.strip_tac), t165), @tactics.refl_tac)
-  holds_canon_of_prop_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, qfree(p) → holds(canon_of_prop((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), (d : (Form) -> Bool)), V, p) == pholds(d, p)"), t166))
+  thm_store.set("HOLDS_CANON_OF_PROP", @tactics.prove(@term_syntax.parse_term("∀ p : Form, qfree(p) → holds(canon_of_prop((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), (d : (Form) -> Bool)), V, p) == pholds(d, p)"), t166))
 }
-
-///|
-let holds_canon_of_prop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLDS_CANON_OF_PROP")
 
 ///|
 /// `HOLDS_CANON_OF_PROP`
 pub fn holds_canon_of_prop() -> @kernel.Thm {
-  holds_canon_of_prop_c.get()
+  thm_store.get("HOLDS_CANON_OF_PROP")
 }
 
 ///|
@@ -437,32 +398,26 @@ fn step_13() -> Unit raise {
     let t169 = @simp.rewrite_tac(@list.List([@equal.gsym(@drule.match_mp(pholds_prop_of_model())(th))]))
     @tactics.then_tac(@tactics.mp_tac(th), t169)
   }), t171), t172), t173), t174), @tactics.strip_tac), t179), t180), t181), t182), @tactics.ap_term_tac), @tactics.ap_term_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), t183), t184)
-  holds_canon_of_prop_general_c.set(@tactics.prove(@term_syntax.parse_term("qfree((p : Form)) → holds(canon_of_prop((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), (d : (Form) -> Bool)), (v : (Num) -> Term), p) == pholds(d, formsubst(v, p))"), t185))
+  thm_store.set("HOLDS_CANON_OF_PROP_GENERAL", @tactics.prove(@term_syntax.parse_term("qfree((p : Form)) → holds(canon_of_prop((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), (d : (Form) -> Bool)), (v : (Num) -> Term), p) == pholds(d, formsubst(v, p))"), t185))
 }
-
-///|
-let holds_canon_of_prop_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLDS_CANON_OF_PROP_GENERAL")
 
 ///|
 /// `HOLDS_CANON_OF_PROP_GENERAL`
 pub fn holds_canon_of_prop_general() -> @kernel.Thm {
-  holds_canon_of_prop_general_c.get()
+  thm_store.get("HOLDS_CANON_OF_PROP_GENERAL")
 }
 
 ///|
 /// CANONICAL_CANON_OF_PROP
 fn step_14() -> Unit raise {
   let t186 = @simp.rewrite_tac(@list.List([canonical(), canon_of_prop(), @fol.dom_def(), @fol.fun_def(), @class.fun_eq_thm()]))
-  canonical_canon_of_prop_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : (Form) -> Bool, canonical((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), canon_of_prop(L, d))"), t186))
+  thm_store.set("CANONICAL_CANON_OF_PROP", @tactics.prove(@term_syntax.parse_term("∀ d : (Form) -> Bool, canonical((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)), canon_of_prop(L, d))"), t186))
 }
-
-///|
-let canonical_canon_of_prop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CANONICAL_CANON_OF_PROP")
 
 ///|
 /// `CANONICAL_CANON_OF_PROP`
 pub fn canonical_canon_of_prop() -> @kernel.Thm {
-  canonical_canon_of_prop_c.get()
+  thm_store.get("CANONICAL_CANON_OF_PROP")
 }
 
 ///|
@@ -470,48 +425,39 @@ pub fn canonical_canon_of_prop() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t187 = @meson.meson_tac(@list.List([terms_rules(), @sets.in_()]))
   let t188 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), @sets.in_(), @class.eta_ax(), @fol.interpretation(), canon_of_prop(), @fol.fun_def(), @fol.dom_def()])), t187)
-  interpretation_canon_of_prop_c.set(@tactics.prove(@term_syntax.parse_term("∀ L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool), ∀ d : (Form) -> Bool, interpretation(L, canon_of_prop(L, d))"), t188))
+  thm_store.set("INTERPRETATION_CANON_OF_PROP", @tactics.prove(@term_syntax.parse_term("∀ L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool), ∀ d : (Form) -> Bool, interpretation(L, canon_of_prop(L, d))"), t188))
 }
-
-///|
-let interpretation_canon_of_prop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERPRETATION_CANON_OF_PROP")
 
 ///|
 /// `INTERPRETATION_CANON_OF_PROP`
 pub fn interpretation_canon_of_prop() -> @kernel.Thm {
-  interpretation_canon_of_prop_c.get()
+  thm_store.get("INTERPRETATION_CANON_OF_PROP")
 }
 
 ///|
 /// PROP_VALID_IMP_FOL_VALID
 fn step_16() -> Unit raise {
   let t189 = @meson.meson_tac(@list.List([pholds_prop_of_model()]))
-  prop_valid_imp_fol_valid_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, qfree(p) && (∀ d : (Form) -> Bool, pholds(d, p)) → (∀ M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool), ∀ v : (Num) -> _, holds(M, v, p))"), t189))
+  thm_store.set("PROP_VALID_IMP_FOL_VALID", @tactics.prove(@term_syntax.parse_term("∀ p : Form, qfree(p) && (∀ d : (Form) -> Bool, pholds(d, p)) → (∀ M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool), ∀ v : (Num) -> _, holds(M, v, p))"), t189))
 }
-
-///|
-let prop_valid_imp_fol_valid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROP_VALID_IMP_FOL_VALID")
 
 ///|
 /// `PROP_VALID_IMP_FOL_VALID`
 pub fn prop_valid_imp_fol_valid() -> @kernel.Thm {
-  prop_valid_imp_fol_valid_c.get()
+  thm_store.get("PROP_VALID_IMP_FOL_VALID")
 }
 
 ///|
 /// FOL_VALID_IMP_PROP_VALID
 fn step_17() -> Unit raise {
   let t190 = @meson.meson_tac(@list.List([canonical_canon_of_prop(), holds_canon_of_prop()]))
-  fol_valid_imp_prop_valid_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, qfree(p) && (∀ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), ∀ v : (Num) -> Term, canonical(language({p}), C) → holds(C, v, p)) → (∀ d : (Form) -> Bool, pholds(d, p))"), t190))
+  thm_store.set("FOL_VALID_IMP_PROP_VALID", @tactics.prove(@term_syntax.parse_term("∀ p : Form, qfree(p) && (∀ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), ∀ v : (Num) -> Term, canonical(language({p}), C) → holds(C, v, p)) → (∀ d : (Form) -> Bool, pholds(d, p))"), t190))
 }
-
-///|
-let fol_valid_imp_prop_valid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FOL_VALID_IMP_PROP_VALID")
 
 ///|
 /// `FOL_VALID_IMP_PROP_VALID`
 pub fn fol_valid_imp_prop_valid() -> @kernel.Thm {
-  fol_valid_imp_prop_valid_c.get()
+  thm_store.get("FOL_VALID_IMP_PROP_VALID")
 }
 
 ///|
@@ -519,16 +465,13 @@ pub fn fol_valid_imp_prop_valid() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t191 = @meson.meson_tac(@list.List([pholds_prop_of_model()]))
   let t192 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.satisfies(), @fol_prop.psatisfies()])), t191)
-  satisfies_psatisfies_c.set(@tactics.prove(@term_syntax.parse_term("(∀ p : Form, IN(p, (s : (Form) -> Bool)) → qfree(p)) && satisfies((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), s) && valuation(M, (v : (Num) -> _)) → psatisfies(prop_of_model(M, v), s)"), t192))
+  thm_store.set("SATISFIES_PSATISFIES", @tactics.prove(@term_syntax.parse_term("(∀ p : Form, IN(p, (s : (Form) -> Bool)) → qfree(p)) && satisfies((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), s) && valuation(M, (v : (Num) -> _)) → psatisfies(prop_of_model(M, v), s)"), t192))
 }
-
-///|
-let satisfies_psatisfies_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SATISFIES_PSATISFIES")
 
 ///|
 /// `SATISFIES_PSATISFIES`
 pub fn satisfies_psatisfies() -> @kernel.Thm {
-  satisfies_psatisfies_c.get()
+  thm_store.get("SATISFIES_PSATISFIES")
 }
 
 ///|
@@ -582,16 +525,13 @@ fn step_19() -> Unit raise {
   }, @list.List([canon_of_prop(), @fol.dom_def(), @fol.valuation()]))
   let t193 = @tactics.repeat_tac(@tactics.gen_tac)
   let t229 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.satisfies(), @fol_prop.psatisfies(), @sets.in_elim_thm(), @theorems.left_imp_exists_thm()])), @tactics.strip_tac), t193), t201), @tactics.strip_tac), t210), t211), @tactics.disch_tac), t215), t216), t220), t228)
-  psatisfies_instances_c.set(@tactics.prove(@term_syntax.parse_term("(∀ p : Form, IN(p, (s : (Form) -> Bool)) → qfree(p)) && psatisfies((d : (Form) -> Bool), {formsubst((v : (Num) -> Term), (p : Form)) | (∀ x : Num, IN(v(x), terms(FST((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)))))) && IN(p, s)}) → satisfies(canon_of_prop(L, d), s)"), t229))
+  thm_store.set("PSATISFIES_INSTANCES", @tactics.prove(@term_syntax.parse_term("(∀ p : Form, IN(p, (s : (Form) -> Bool)) → qfree(p)) && psatisfies((d : (Form) -> Bool), {formsubst((v : (Num) -> Term), (p : Form)) | (∀ x : Num, IN(v(x), terms(FST((L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool)))))) && IN(p, s)}) → satisfies(canon_of_prop(L, d), s)"), t229))
 }
-
-///|
-let psatisfies_instances_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSATISFIES_INSTANCES")
 
 ///|
 /// `PSATISFIES_INSTANCES`
 pub fn psatisfies_instances() -> @kernel.Thm {
-  psatisfies_instances_c.get()
+  thm_store.get("PSATISFIES_INSTANCES")
 }
 
 ///|
@@ -620,16 +560,13 @@ fn step_20() -> Unit raise {
   let t231 = @tactics.repeat_tac(@tactics.strip_tac)
   let t230 = @simp.rewrite_tac(@list.List([@fol.satisfies(), @sets.in_elim_thm()]))
   let t250 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t230), @tactics.eq_tac), t231), t232), t233), t234), t235), t236), @tactics.gen_tac), t237), t238), t239), t240), t241), t242), t246), t247), t248), t249)
-  satisfies_instances_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ s : (Form) -> Bool, ∀ t : (Form) -> Bool, interpretation(language(t), M) → satisfies(M, {formsubst((i : (Num) -> Term), (p : Form)) | IN(p, s) && (∀ x : Num, IN(i(x), terms(FST(language(t)))))}) == satisfies(M, s)"), t250))
+  thm_store.set("SATISFIES_INSTANCES", @tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ s : (Form) -> Bool, ∀ t : (Form) -> Bool, interpretation(language(t), M) → satisfies(M, {formsubst((i : (Num) -> Term), (p : Form)) | IN(p, s) && (∀ x : Num, IN(i(x), terms(FST(language(t)))))}) == satisfies(M, s)"), t250))
 }
-
-///|
-let satisfies_instances_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SATISFIES_INSTANCES")
 
 ///|
 /// `SATISFIES_INSTANCES`
 pub fn satisfies_instances() -> @kernel.Thm {
-  satisfies_instances_c.get()
+  thm_store.get("SATISFIES_INSTANCES")
 }
 
 ///|
@@ -698,16 +635,13 @@ fn step_21() -> Unit raise {
     }
   })
   let t305 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t254), t295), t296), t300), t301), t302), t303), t304)
-  compact_canon_qfree_c.set(@tactics.prove(@term_syntax.parse_term("(∀ p : Form, IN(p, (s : (Form) -> Bool)) → qfree(p)) && (∀ t : (Form) -> Bool, FINITE(t) && SUBSET(t, s) → (∃ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), interpretation(language((ss : (Form) -> Bool)), M) && !(Dom(M) == {}) && satisfies(M, t))) → (∃ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), interpretation(language(ss), C) && canonical(language(ss), C) && satisfies(C, s))"), t305))
+  thm_store.set("COMPACT_CANON_QFREE", @tactics.prove(@term_syntax.parse_term("(∀ p : Form, IN(p, (s : (Form) -> Bool)) → qfree(p)) && (∀ t : (Form) -> Bool, FINITE(t) && SUBSET(t, s) → (∃ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), interpretation(language((ss : (Form) -> Bool)), M) && !(Dom(M) == {}) && satisfies(M, t))) → (∃ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), interpretation(language(ss), C) && canonical(language(ss), C) && satisfies(C, s))"), t305))
 }
-
-///|
-let compact_canon_qfree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPACT_CANON_QFREE")
 
 ///|
 /// `COMPACT_CANON_QFREE`
 pub fn compact_canon_qfree() -> @kernel.Thm {
-  compact_canon_qfree_c.get()
+  thm_store.get("COMPACT_CANON_QFREE")
 }
 
 ///|
@@ -726,16 +660,13 @@ fn step_22() -> Unit raise {
   let t307 = @simp.rewrite_tac(@list.List([@fol.language()]))
   let t306 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t316 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t306), @tactics.disch_tac), t307), t308), t309), t313), t314), t315)
-  interpretation_restrictlanguage_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool), ∀ s : (Form) -> Bool, ∀ t : (Form) -> Bool, SUBSET(t, s) && interpretation(language(s), M) → interpretation(language(t), M)"), t316))
+  thm_store.set("INTERPRETATION_RESTRICTLANGUAGE", @tactics.prove(@term_syntax.parse_term("∀ M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool), ∀ s : (Form) -> Bool, ∀ t : (Form) -> Bool, SUBSET(t, s) && interpretation(language(s), M) → interpretation(language(t), M)"), t316))
 }
-
-///|
-let interpretation_restrictlanguage_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERPRETATION_RESTRICTLANGUAGE")
 
 ///|
 /// `INTERPRETATION_RESTRICTLANGUAGE`
 pub fn interpretation_restrictlanguage() -> @kernel.Thm {
-  interpretation_restrictlanguage_c.get()
+  thm_store.get("INTERPRETATION_RESTRICTLANGUAGE")
 }
 
 ///|
@@ -776,16 +707,13 @@ fn step_23() -> Unit raise {
   let t318 = @simp.rewrite_tac(@list.List([@fol.dom_def(), @fol.fun_def(), @fol.pred_def(), @fol.interpretation(), @fol.language()]))
   let t317 = @tactics.exists_tac(@term_syntax.parse_term("(Dom((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool))), (g : Num) => (zs : List[A]) => if IN((g, LENGTH(zs)), functions((t : (Form) -> Bool))) { Fun(M, g, zs) } else { select((a : A) => IN(a, Dom(M))) }, Pred(M))"))
   let t346 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t317), t318), @tactics.conj_tac), t345)
-  interpretation_extendlanguage_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ s : (Form) -> Bool, ∀ t : (Form) -> Bool, interpretation(language(t), M) && !(Dom(M) == {}) && satisfies(M, t) → (∃ M' : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), Dom(M') == Dom(M) && Pred(M') == Pred(M) && interpretation(language(s), M') && satisfies(M', t))"), t346))
+  thm_store.set("INTERPRETATION_EXTENDLANGUAGE", @tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ s : (Form) -> Bool, ∀ t : (Form) -> Bool, interpretation(language(t), M) && !(Dom(M) == {}) && satisfies(M, t) → (∃ M' : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), Dom(M') == Dom(M) && Pred(M') == Pred(M) && interpretation(language(s), M') && satisfies(M', t))"), t346))
 }
-
-///|
-let interpretation_extendlanguage_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERPRETATION_EXTENDLANGUAGE")
 
 ///|
 /// `INTERPRETATION_EXTENDLANGUAGE`
 pub fn interpretation_extendlanguage() -> @kernel.Thm {
-  interpretation_extendlanguage_c.get()
+  thm_store.get("INTERPRETATION_EXTENDLANGUAGE")
 }
 
 ///|
@@ -895,16 +823,13 @@ fn step_24() -> Unit raise {
       })(x411))
     })(x412)(x412)
   }), t415), t417), t421), t422), t423), @tactics.gen_tac), @tactics.strip_tac), t424), t425), t426)
-  compact_ls_c.set(@tactics.prove(@term_syntax.parse_term("(∀ t : (Form) -> Bool, FINITE(t) && SUBSET(t, (s : (Form) -> Bool)) → (∃ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), interpretation(language(s), M) && !(Dom(M) == {}) && satisfies(M, t))) → (∃ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), interpretation(language(s), C) && !(Dom(C) == {}) && satisfies(C, s))"), t427))
+  thm_store.set("COMPACT_LS", @tactics.prove(@term_syntax.parse_term("(∀ t : (Form) -> Bool, FINITE(t) && SUBSET(t, (s : (Form) -> Bool)) → (∃ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), interpretation(language(s), M) && !(Dom(M) == {}) && satisfies(M, t))) → (∃ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), interpretation(language(s), C) && !(Dom(C) == {}) && satisfies(C, s))"), t427))
 }
-
-///|
-let compact_ls_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPACT_LS")
 
 ///|
 /// `COMPACT_LS`
 pub fn compact_ls() -> @kernel.Thm {
-  compact_ls_c.get()
+  thm_store.get("COMPACT_LS")
 }
 
 ///|
@@ -913,62 +838,50 @@ fn step_25() -> Unit raise {
   let t429 = @meson.asm_meson_tac(@list.List([@fol.satisfies(), @sets.subset()]))
   let t428 = @tactics.match_mp_tac(compact_ls())
   let t430 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t428), t429)
-  canon_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ s : (Form) -> Bool, interpretation(language(s), M) && !(Dom(M) == {}) && (∀ p : Form, IN(p, s) → qfree(p)) && satisfies(M, s) → (∃ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), interpretation(language(s), C) && !(Dom(C) == {}) && satisfies(C, s))"), t430))
+  thm_store.set("CANON", @tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ s : (Form) -> Bool, interpretation(language(s), M) && !(Dom(M) == {}) && (∀ p : Form, IN(p, s) → qfree(p)) && satisfies(M, s) → (∃ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), interpretation(language(s), C) && !(Dom(C) == {}) && satisfies(C, s))"), t430))
 }
-
-///|
-let canon_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CANON")
 
 ///|
 /// `CANON`
 pub fn canon() -> @kernel.Thm {
-  canon_c.get()
+  thm_store.get("CANON")
 }
 
 ///|
 /// term_of_num
 fn step_26() -> Unit raise {
-  term_of_num_c.set(@pair.new_definition(@term_syntax.parse_term("(term_of_num : (Num) -> Term)((n : Num)) == select((t : Term) => num_of_term(t) == n)")))
+  thm_store.set("term_of_num", @pair.new_definition(@term_syntax.parse_term("(term_of_num : (Num) -> Term)((n : Num)) == select((t : Term) => num_of_term(t) == n)")))
 }
-
-///|
-let term_of_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("term_of_num")
 
 ///|
 /// `term_of_num`
 pub fn term_of_num() -> @kernel.Thm {
-  term_of_num_c.get()
+  thm_store.get("term_of_num")
 }
 
 ///|
 /// TERM_OF_NUM
 fn step_27() -> Unit raise {
   let t431 = @simp.rewrite_tac(@list.List([term_of_num(), @skolem.num_of_term_inj()]))
-  term_of_num_v1_c.set(@tactics.prove(@term_syntax.parse_term("term_of_num(num_of_term((t : Term))) == t"), t431))
+  thm_store.set("TERM_OF_NUM", @tactics.prove(@term_syntax.parse_term("term_of_num(num_of_term((t : Term))) == t"), t431))
 }
-
-///|
-let term_of_num_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TERM_OF_NUM")
 
 ///|
 /// `TERM_OF_NUM`
 pub fn term_of_num_v1() -> @kernel.Thm {
-  term_of_num_v1_c.get()
+  thm_store.get("TERM_OF_NUM")
 }
 
 ///|
 /// LOWMOD
 fn step_28() -> Unit raise {
-  lowmod_c.set(@pair.new_definition(@term_syntax.parse_term("(LOWMOD : (((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool)) -> ((Num) -> Bool, (Num, List[Num]) -> Num, (Num, List[Num]) -> Bool))((M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))) == ({num_of_term((t : Term)) | IN(t, Dom(M))}, (g : Num) => (zs : List[Num]) => num_of_term(Fun(M, g, MAP(term_of_num, zs))), (p : Num) => (zs : List[Num]) => Pred(M, p, MAP(term_of_num, zs)))")))
+  thm_store.set("LOWMOD", @pair.new_definition(@term_syntax.parse_term("(LOWMOD : (((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool)) -> ((Num) -> Bool, (Num, List[Num]) -> Num, (Num, List[Num]) -> Bool))((M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))) == ({num_of_term((t : Term)) | IN(t, Dom(M))}, (g : Num) => (zs : List[Num]) => num_of_term(Fun(M, g, MAP(term_of_num, zs))), (p : Num) => (zs : List[Num]) => Pred(M, p, MAP(term_of_num, zs)))")))
 }
-
-///|
-let lowmod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOWMOD")
 
 ///|
 /// `LOWMOD`
 pub fn lowmod() -> @kernel.Thm {
-  lowmod_c.get()
+  thm_store.get("LOWMOD")
 }
 
 ///|
@@ -976,16 +889,13 @@ pub fn lowmod() -> @kernel.Thm {
 fn step_29() -> Unit raise {
   let t432 = @meson.meson_tac(@list.List([]))
   let t433 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.dom_def(), lowmod(), @sets.extension(), @sets.in_elim_thm(), @sets.not_in_empty()])), t432)
-  lowmod_dom_empty_c.set(@tactics.prove(@term_syntax.parse_term("(Dom(LOWMOD((M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool)))) == {}) == (Dom(M) == {})"), t433))
+  thm_store.set("LOWMOD_DOM_EMPTY", @tactics.prove(@term_syntax.parse_term("(Dom(LOWMOD((M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool)))) == {}) == (Dom(M) == {})"), t433))
 }
-
-///|
-let lowmod_dom_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOWMOD_DOM_EMPTY")
 
 ///|
 /// `LOWMOD_DOM_EMPTY`
 pub fn lowmod_dom_empty() -> @kernel.Thm {
-  lowmod_dom_empty_c.get()
+  thm_store.get("LOWMOD_DOM_EMPTY")
 }
 
 ///|
@@ -1024,16 +934,13 @@ fn step_30() -> Unit raise {
       }
     })(t437(x438))
   })), t439), t440), @tactics.conj_tac), t441), t442), t443), t444), @tactics.ap_term_tac), @tactics.ap_term_tac), t445), t446), t447), t454), t455), t456), t457)
-  lowmod_termval_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Num, valuation(LOWMOD((M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))), v) → (∀ t : Term, termval(LOWMOD(M), v, t) == num_of_term(termval(M, o(term_of_num, v), t)))"), t458))
+  thm_store.set("LOWMOD_TERMVAL", @tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Num, valuation(LOWMOD((M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))), v) → (∀ t : Term, termval(LOWMOD(M), v, t) == num_of_term(termval(M, o(term_of_num, v), t)))"), t458))
 }
-
-///|
-let lowmod_termval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOWMOD_TERMVAL")
 
 ///|
 /// `LOWMOD_TERMVAL`
 pub fn lowmod_termval() -> @kernel.Thm {
-  lowmod_termval_c.get()
+  thm_store.get("LOWMOD_TERMVAL")
 }
 
 ///|
@@ -1076,16 +983,13 @@ fn step_31() -> Unit raise {
   let t460 = @tactics.repeat_tac(@tactics.conj_tac)
   let t459 = @simp.rewrite_tac(@list.List([@fol.holds()]))
   let t491 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@fol.form_induction()), t459), t460), t490)
-  lowmod_holds_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ v : (Num) -> Num, valuation(LOWMOD((M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))), v) → holds(LOWMOD(M), v, p) == holds(M, o(term_of_num, v), p)"), t491))
+  thm_store.set("LOWMOD_HOLDS", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ v : (Num) -> Num, valuation(LOWMOD((M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))), v) → holds(LOWMOD(M), v, p) == holds(M, o(term_of_num, v), p)"), t491))
 }
-
-///|
-let lowmod_holds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOWMOD_HOLDS")
 
 ///|
 /// `LOWMOD_HOLDS`
 pub fn lowmod_holds() -> @kernel.Thm {
-  lowmod_holds_c.get()
+  thm_store.get("LOWMOD_HOLDS")
 }
 
 ///|
@@ -1226,16 +1130,13 @@ fn step_32() -> Unit raise {
   })
   let t492 = @simp.rewrite_tac(@list.List([@fol.fun_def(), @fol.dom_def(), lowmod()]))
   let t591 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), @fol.interpretation()])), t492), t495), t497), t498), @tactics.ap_term_tac), @tactics.abs_tac), @tactics.eq_tac), @tactics.disch_tac), @lists.list_induct_tac), t499), t590)
-  lowmod_interpretation_c.set(@tactics.prove(@term_syntax.parse_term("∀ L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool), ∀ M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), interpretation(L, LOWMOD(M)) == interpretation(L, M)"), t591))
+  thm_store.set("LOWMOD_INTERPRETATION", @tactics.prove(@term_syntax.parse_term("∀ L : (((Num, Num)) -> Bool, ((Num, Num)) -> Bool), ∀ M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), interpretation(L, LOWMOD(M)) == interpretation(L, M)"), t591))
 }
-
-///|
-let lowmod_interpretation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOWMOD_INTERPRETATION")
 
 ///|
 /// `LOWMOD_INTERPRETATION`
 pub fn lowmod_interpretation() -> @kernel.Thm {
-  lowmod_interpretation_c.get()
+  thm_store.get("LOWMOD_INTERPRETATION")
 }
 
 ///|
@@ -1278,16 +1179,13 @@ fn step_33() -> Unit raise {
     @tactics.strip_assume_tac(t592(x593))
   })
   let t619 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t594), t595), t596), t603), t604), t605), t606), t607), t614), t615), t616), t617), t618)
-  ls_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ s : (Form) -> Bool, interpretation(language(s), M) && !(Dom(M) == {}) && (∀ p : Form, IN(p, s) → qfree(p)) && satisfies(M, s) → (∃ N : ((Num) -> Bool, (Num, List[Num]) -> Num, (Num, List[Num]) -> Bool), interpretation(language(s), N) && !(Dom(N) == {}) && satisfies(N, s))"), t619))
+  thm_store.set("LS", @tactics.prove(@term_syntax.parse_term("∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ s : (Form) -> Bool, interpretation(language(s), M) && !(Dom(M) == {}) && (∀ p : Form, IN(p, s) → qfree(p)) && satisfies(M, s) → (∃ N : ((Num) -> Bool, (Num, List[Num]) -> Num, (Num, List[Num]) -> Bool), interpretation(language(s), N) && !(Dom(N) == {}) && satisfies(N, s))"), t619))
 }
-
-///|
-let ls_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LS")
 
 ///|
 /// `LS`
 pub fn ls() -> @kernel.Thm {
-  ls_c.get()
+  thm_store.get("LS")
 }
 
 ///|
@@ -1565,16 +1463,13 @@ fn step_34() -> Unit raise {
       })(x630))
     })(x631)(x631)
   }), t733), t734), t738), t799), t803), t806), t813), t814), t815), t816), t817), t818), t819), t820)
-  uniformity_c.set(@tactics.prove(@term_syntax.parse_term("qfree((p : Form)) && (∀ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), ∀ v : (Num) -> Term, !(Dom(C) == {}) && valuation(C, v) → holds(C, v, ITLIST(op_q_q, (xs : List[Num]), p))) → (∃ is_ : List[(Num) -> Term], (∀ i : (Num) -> Term, ∀ x : Num, MEM(i, is_) → terms(FST(language({p})), i(x))) && (∀ d : (Form) -> Bool, pholds(d, ITLIST(op_bar_bar, MAP((i : (Num) -> Term) => formsubst(i, p), is_), False))))"), t821))
+  thm_store.set("UNIFORMITY", @tactics.prove(@term_syntax.parse_term("qfree((p : Form)) && (∀ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), ∀ v : (Num) -> Term, !(Dom(C) == {}) && valuation(C, v) → holds(C, v, ITLIST(op_q_q, (xs : List[Num]), p))) → (∃ is_ : List[(Num) -> Term], (∀ i : (Num) -> Term, ∀ x : Num, MEM(i, is_) → terms(FST(language({p})), i(x))) && (∀ d : (Form) -> Bool, pholds(d, ITLIST(op_bar_bar, MAP((i : (Num) -> Term) => formsubst(i, p), is_), False))))"), t821))
 }
-
-///|
-let uniformity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIFORMITY")
 
 ///|
 /// `UNIFORMITY`
 pub fn uniformity() -> @kernel.Thm {
-  uniformity_c.get()
+  thm_store.get("UNIFORMITY")
 }
 
 ///|

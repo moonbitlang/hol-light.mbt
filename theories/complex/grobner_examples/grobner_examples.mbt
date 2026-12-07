@@ -1,6 +1,9 @@
 // Translated from upstream Complex/grobner_examples.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Complex/grobner_examples")
+
+///|
 /// Complex/grobner_examples.ml:5
 fn step_1() -> Unit raise {
   ignore(@lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("∀ a : Complex, ∀ b : Complex, ∀ c : Complex, a * pow((x : Complex), 2) + (b * x + c) == Cx(real_of_num(0)) && a * pow((y : Complex), 2) + (b * y + c) == Cx(real_of_num(0)) && !(x == y) → a * (x + y) + b == Cx(real_of_num(0))")))
@@ -57,91 +60,73 @@ fn step_9() -> Unit raise {
 ///|
 /// LAGRANGE_4
 fn step_10() -> Unit raise {
-  lagrange_4_c.set(@lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("(pow((x1 : Complex), 2) + (pow((x2 : Complex), 2) + (pow((x3 : Complex), 2) + pow((x4 : Complex), 2)))) * (pow((y1 : Complex), 2) + (pow((y2 : Complex), 2) + (pow((y3 : Complex), 2) + pow((y4 : Complex), 2)))) == pow(x1 * y1 - x2 * y2 - x3 * y3 - x4 * y4, 2) + (pow(x1 * y2 + x2 * y1 + x3 * y4 - x4 * y3, 2) + (pow(x1 * y3 - x2 * y4 + x3 * y1 + x4 * y2, 2) + pow(x1 * y4 + x2 * y3 - x3 * y2 + x4 * y1, 2)))")))
+  thm_store.set("LAGRANGE_4", @lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("(pow((x1 : Complex), 2) + (pow((x2 : Complex), 2) + (pow((x3 : Complex), 2) + pow((x4 : Complex), 2)))) * (pow((y1 : Complex), 2) + (pow((y2 : Complex), 2) + (pow((y3 : Complex), 2) + pow((y4 : Complex), 2)))) == pow(x1 * y1 - x2 * y2 - x3 * y3 - x4 * y4, 2) + (pow(x1 * y2 + x2 * y1 + x3 * y4 - x4 * y3, 2) + (pow(x1 * y3 - x2 * y4 + x3 * y1 + x4 * y2, 2) + pow(x1 * y4 + x2 * y3 - x3 * y2 + x4 * y1, 2)))")))
 }
-
-///|
-let lagrange_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAGRANGE_4")
 
 ///|
 /// `LAGRANGE_4`
 pub fn lagrange_4() -> @kernel.Thm {
-  lagrange_4_c.get()
+  thm_store.get("LAGRANGE_4")
 }
 
 ///|
 /// LAGRANGE_8
 fn step_11() -> Unit raise {
-  lagrange_8_c.set(@lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("(pow((p1 : Complex), 2) + (pow((q1 : Complex), 2) + (pow((r1 : Complex), 2) + (pow((s1 : Complex), 2) + (pow((t1 : Complex), 2) + (pow((u1 : Complex), 2) + (pow((v1 : Complex), 2) + pow((w1 : Complex), 2)))))))) * (pow((p2 : Complex), 2) + (pow((q2 : Complex), 2) + (pow((r2 : Complex), 2) + (pow((s2 : Complex), 2) + (pow((t2 : Complex), 2) + (pow((u2 : Complex), 2) + (pow((v2 : Complex), 2) + pow((w2 : Complex), 2)))))))) == pow(p1 * p2 - q1 * q2 - r1 * r2 - s1 * s2 - t1 * t2 - u1 * u2 - v1 * v2 - w1 * w2, 2) + (pow(p1 * q2 + (q1 * p2 + (r1 * s2 - s1 * r2 + (t1 * u2 - u1 * t2 - v1 * w2 + w1 * v2))), 2) + (pow(p1 * r2 - q1 * s2 + (r1 * p2 + (s1 * q2 + (t1 * v2 + (u1 * w2 - v1 * t2 - w1 * u2)))), 2) + (pow(p1 * s2 + (q1 * r2 - r1 * q2 + (s1 * p2 + (t1 * w2 - u1 * v2 + (v1 * u2 - w1 * t2)))), 2) + (pow(p1 * t2 - q1 * u2 - r1 * v2 - s1 * w2 + (t1 * p2 + (u1 * q2 + (v1 * r2 + w1 * s2))), 2) + (pow(p1 * u2 + (q1 * t2 - r1 * w2 + (s1 * v2 - t1 * q2 + (u1 * p2 - v1 * s2 + w1 * r2))), 2) + (pow(p1 * v2 + (q1 * w2 + (r1 * t2 - s1 * u2 - t1 * r2 + (u1 * s2 + (v1 * p2 - w1 * q2)))), 2) + pow(p1 * w2 - q1 * v2 + (r1 * u2 + (s1 * t2 - t1 * s2 - u1 * r2 + (v1 * q2 + w1 * p2))), 2)))))))")))
+  thm_store.set("LAGRANGE_8", @lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("(pow((p1 : Complex), 2) + (pow((q1 : Complex), 2) + (pow((r1 : Complex), 2) + (pow((s1 : Complex), 2) + (pow((t1 : Complex), 2) + (pow((u1 : Complex), 2) + (pow((v1 : Complex), 2) + pow((w1 : Complex), 2)))))))) * (pow((p2 : Complex), 2) + (pow((q2 : Complex), 2) + (pow((r2 : Complex), 2) + (pow((s2 : Complex), 2) + (pow((t2 : Complex), 2) + (pow((u2 : Complex), 2) + (pow((v2 : Complex), 2) + pow((w2 : Complex), 2)))))))) == pow(p1 * p2 - q1 * q2 - r1 * r2 - s1 * s2 - t1 * t2 - u1 * u2 - v1 * v2 - w1 * w2, 2) + (pow(p1 * q2 + (q1 * p2 + (r1 * s2 - s1 * r2 + (t1 * u2 - u1 * t2 - v1 * w2 + w1 * v2))), 2) + (pow(p1 * r2 - q1 * s2 + (r1 * p2 + (s1 * q2 + (t1 * v2 + (u1 * w2 - v1 * t2 - w1 * u2)))), 2) + (pow(p1 * s2 + (q1 * r2 - r1 * q2 + (s1 * p2 + (t1 * w2 - u1 * v2 + (v1 * u2 - w1 * t2)))), 2) + (pow(p1 * t2 - q1 * u2 - r1 * v2 - s1 * w2 + (t1 * p2 + (u1 * q2 + (v1 * r2 + w1 * s2))), 2) + (pow(p1 * u2 + (q1 * t2 - r1 * w2 + (s1 * v2 - t1 * q2 + (u1 * p2 - v1 * s2 + w1 * r2))), 2) + (pow(p1 * v2 + (q1 * w2 + (r1 * t2 - s1 * u2 - t1 * r2 + (u1 * s2 + (v1 * p2 - w1 * q2)))), 2) + pow(p1 * w2 - q1 * v2 + (r1 * u2 + (s1 * t2 - t1 * s2 - u1 * r2 + (v1 * q2 + w1 * p2))), 2)))))))")))
 }
-
-///|
-let lagrange_8_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAGRANGE_8")
 
 ///|
 /// `LAGRANGE_8`
 pub fn lagrange_8() -> @kernel.Thm {
-  lagrange_8_c.get()
+  thm_store.get("LAGRANGE_8")
 }
 
 ///|
 /// LIOUVILLE
 fn step_12() -> Unit raise {
-  liouville_c.set(@lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("pow(pow((x1 : Complex), 2) + (pow((x2 : Complex), 2) + (pow((x3 : Complex), 2) + pow((x4 : Complex), 2))), 2) == Cx(real_of_num(1) / real_of_num(6)) * (pow(x1 + x2, 4) + (pow(x1 + x3, 4) + (pow(x1 + x4, 4) + (pow(x2 + x3, 4) + (pow(x2 + x4, 4) + pow(x3 + x4, 4)))))) + Cx(real_of_num(1) / real_of_num(6)) * (pow(x1 - x2, 4) + (pow(x1 - x3, 4) + (pow(x1 - x4, 4) + (pow(x2 - x3, 4) + (pow(x2 - x4, 4) + pow(x3 - x4, 4))))))")))
+  thm_store.set("LIOUVILLE", @lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("pow(pow((x1 : Complex), 2) + (pow((x2 : Complex), 2) + (pow((x3 : Complex), 2) + pow((x4 : Complex), 2))), 2) == Cx(real_of_num(1) / real_of_num(6)) * (pow(x1 + x2, 4) + (pow(x1 + x3, 4) + (pow(x1 + x4, 4) + (pow(x2 + x3, 4) + (pow(x2 + x4, 4) + pow(x3 + x4, 4)))))) + Cx(real_of_num(1) / real_of_num(6)) * (pow(x1 - x2, 4) + (pow(x1 - x3, 4) + (pow(x1 - x4, 4) + (pow(x2 - x3, 4) + (pow(x2 - x4, 4) + pow(x3 - x4, 4))))))")))
 }
-
-///|
-let liouville_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIOUVILLE")
 
 ///|
 /// `LIOUVILLE`
 pub fn liouville() -> @kernel.Thm {
-  liouville_c.get()
+  thm_store.get("LIOUVILLE")
 }
 
 ///|
 /// FLECK
 fn step_13() -> Unit raise {
-  fleck_c.set(@lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("pow(pow((x1 : Complex), 2) + (pow((x2 : Complex), 2) + (pow((x3 : Complex), 2) + pow((x4 : Complex), 2))), 3) == Cx(real_of_num(1) / real_of_num(60)) * (pow(x1 + (x2 + x3), 6) + (pow(x1 + (x2 - x3), 6) + (pow(x1 - x2 + x3, 6) + (pow(x1 - x2 - x3, 6) + (pow(x1 + (x2 + x4), 6) + (pow(x1 + (x2 - x4), 6) + (pow(x1 - x2 + x4, 6) + (pow(x1 - x2 - x4, 6) + (pow(x1 + (x3 + x4), 6) + (pow(x1 + (x3 - x4), 6) + (pow(x1 - x3 + x4, 6) + (pow(x1 - x3 - x4, 6) + (pow(x2 + (x3 + x4), 6) + (pow(x2 + (x3 - x4), 6) + (pow(x2 - x3 + x4, 6) + pow(x2 - x3 - x4, 6)))))))))))))))) + (Cx(real_of_num(1) / real_of_num(30)) * (pow(x1 + x2, 6) + (pow(x1 - x2, 6) + (pow(x1 + x3, 6) + (pow(x1 - x3, 6) + (pow(x1 + x4, 6) + (pow(x1 - x4, 6) + (pow(x2 + x3, 6) + (pow(x2 - x3, 6) + (pow(x2 + x4, 6) + (pow(x2 - x4, 6) + (pow(x3 + x4, 6) + pow(x3 - x4, 6)))))))))))) + Cx(real_of_num(3) / real_of_num(5)) * (pow(x1, 6) + (pow(x2, 6) + (pow(x3, 6) + pow(x4, 6)))))")))
+  thm_store.set("FLECK", @lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("pow(pow((x1 : Complex), 2) + (pow((x2 : Complex), 2) + (pow((x3 : Complex), 2) + pow((x4 : Complex), 2))), 3) == Cx(real_of_num(1) / real_of_num(60)) * (pow(x1 + (x2 + x3), 6) + (pow(x1 + (x2 - x3), 6) + (pow(x1 - x2 + x3, 6) + (pow(x1 - x2 - x3, 6) + (pow(x1 + (x2 + x4), 6) + (pow(x1 + (x2 - x4), 6) + (pow(x1 - x2 + x4, 6) + (pow(x1 - x2 - x4, 6) + (pow(x1 + (x3 + x4), 6) + (pow(x1 + (x3 - x4), 6) + (pow(x1 - x3 + x4, 6) + (pow(x1 - x3 - x4, 6) + (pow(x2 + (x3 + x4), 6) + (pow(x2 + (x3 - x4), 6) + (pow(x2 - x3 + x4, 6) + pow(x2 - x3 - x4, 6)))))))))))))))) + (Cx(real_of_num(1) / real_of_num(30)) * (pow(x1 + x2, 6) + (pow(x1 - x2, 6) + (pow(x1 + x3, 6) + (pow(x1 - x3, 6) + (pow(x1 + x4, 6) + (pow(x1 - x4, 6) + (pow(x2 + x3, 6) + (pow(x2 - x3, 6) + (pow(x2 + x4, 6) + (pow(x2 - x4, 6) + (pow(x3 + x4, 6) + pow(x3 - x4, 6)))))))))))) + Cx(real_of_num(3) / real_of_num(5)) * (pow(x1, 6) + (pow(x2, 6) + (pow(x3, 6) + pow(x4, 6)))))")))
 }
-
-///|
-let fleck_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLECK")
 
 ///|
 /// `FLECK`
 pub fn fleck() -> @kernel.Thm {
-  fleck_c.get()
+  thm_store.get("FLECK")
 }
 
 ///|
 /// HURWITZ
 fn step_14() -> Unit raise {
-  hurwitz_c.set(@lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("∀ x1 : Complex, ∀ x2 : Complex, ∀ x3 : Complex, ∀ x4 : Complex, pow(pow(x1, 2) + (pow(x2, 2) + (pow(x3, 2) + pow(x4, 2))), 4) == Cx(real_of_num(1) / real_of_num(840)) * (pow(x1 + (x2 + (x3 + x4)), 8) + (pow(x1 + (x2 + (x3 - x4)), 8) + (pow(x1 + (x2 - x3 + x4), 8) + (pow(x1 + (x2 - x3 - x4), 8) + (pow(x1 - x2 + (x3 + x4), 8) + (pow(x1 - x2 + (x3 - x4), 8) + (pow(x1 - x2 - x3 + x4, 8) + pow(x1 - x2 - x3 - x4, 8)))))))) + (Cx(real_of_num(1) / real_of_num(5040)) * (pow(Cx(real_of_num(2)) * x1 + (x2 + x3), 8) + (pow(Cx(real_of_num(2)) * x1 + (x2 - x3), 8) + (pow(Cx(real_of_num(2)) * x1 - x2 + x3, 8) + (pow(Cx(real_of_num(2)) * x1 - x2 - x3, 8) + (pow(Cx(real_of_num(2)) * x1 + (x2 + x4), 8) + (pow(Cx(real_of_num(2)) * x1 + (x2 - x4), 8) + (pow(Cx(real_of_num(2)) * x1 - x2 + x4, 8) + (pow(Cx(real_of_num(2)) * x1 - x2 - x4, 8) + (pow(Cx(real_of_num(2)) * x1 + (x3 + x4), 8) + (pow(Cx(real_of_num(2)) * x1 + (x3 - x4), 8) + (pow(Cx(real_of_num(2)) * x1 - x3 + x4, 8) + (pow(Cx(real_of_num(2)) * x1 - x3 - x4, 8) + (pow(Cx(real_of_num(2)) * x2 + (x3 + x4), 8) + (pow(Cx(real_of_num(2)) * x2 + (x3 - x4), 8) + (pow(Cx(real_of_num(2)) * x2 - x3 + x4, 8) + (pow(Cx(real_of_num(2)) * x2 - x3 - x4, 8) + (pow(x1 + (Cx(real_of_num(2)) * x2 + x3), 8) + (pow(x1 + (Cx(real_of_num(2)) * x2 - x3), 8) + (pow(x1 - Cx(real_of_num(2)) * x2 + x3, 8) + (pow(x1 - Cx(real_of_num(2)) * x2 - x3, 8) + (pow(x1 + (Cx(real_of_num(2)) * x2 + x4), 8) + (pow(x1 + (Cx(real_of_num(2)) * x2 - x4), 8) + (pow(x1 - Cx(real_of_num(2)) * x2 + x4, 8) + (pow(x1 - Cx(real_of_num(2)) * x2 - x4, 8) + (pow(x1 + (Cx(real_of_num(2)) * x3 + x4), 8) + (pow(x1 + (Cx(real_of_num(2)) * x3 - x4), 8) + (pow(x1 - Cx(real_of_num(2)) * x3 + x4, 8) + (pow(x1 - Cx(real_of_num(2)) * x3 - x4, 8) + (pow(x2 + (Cx(real_of_num(2)) * x3 + x4), 8) + (pow(x2 + (Cx(real_of_num(2)) * x3 - x4), 8) + (pow(x2 - Cx(real_of_num(2)) * x3 + x4, 8) + (pow(x2 - Cx(real_of_num(2)) * x3 - x4, 8) + (pow(x1 + (x2 + Cx(real_of_num(2)) * x3), 8) + (pow(x1 + (x2 - Cx(real_of_num(2)) * x3), 8) + (pow(x1 - x2 + Cx(real_of_num(2)) * x3, 8) + (pow(x1 - x2 - Cx(real_of_num(2)) * x3, 8) + (pow(x1 + (x2 + Cx(real_of_num(2)) * x4), 8) + (pow(x1 + (x2 - Cx(real_of_num(2)) * x4), 8) + (pow(x1 - x2 + Cx(real_of_num(2)) * x4, 8) + (pow(x1 - x2 - Cx(real_of_num(2)) * x4, 8) + (pow(x1 + (x3 + Cx(real_of_num(2)) * x4), 8) + (pow(x1 + (x3 - Cx(real_of_num(2)) * x4), 8) + (pow(x1 - x3 + Cx(real_of_num(2)) * x4, 8) + (pow(x1 - x3 - Cx(real_of_num(2)) * x4, 8) + (pow(x2 + (x3 + Cx(real_of_num(2)) * x4), 8) + (pow(x2 + (x3 - Cx(real_of_num(2)) * x4), 8) + (pow(x2 - x3 + Cx(real_of_num(2)) * x4, 8) + pow(x2 - x3 - Cx(real_of_num(2)) * x4, 8)))))))))))))))))))))))))))))))))))))))))))))))) + (Cx(real_of_num(1) / real_of_num(84)) * (pow(x1 + x2, 8) + (pow(x1 - x2, 8) + (pow(x1 + x3, 8) + (pow(x1 - x3, 8) + (pow(x1 + x4, 8) + (pow(x1 - x4, 8) + (pow(x2 + x3, 8) + (pow(x2 - x3, 8) + (pow(x2 + x4, 8) + (pow(x2 - x4, 8) + (pow(x3 + x4, 8) + pow(x3 - x4, 8)))))))))))) + Cx(real_of_num(1) / real_of_num(840)) * (pow(Cx(real_of_num(2)) * x1, 8) + (pow(Cx(real_of_num(2)) * x2, 8) + (pow(Cx(real_of_num(2)) * x3, 8) + pow(Cx(real_of_num(2)) * x4, 8))))))")))
+  thm_store.set("HURWITZ", @lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("∀ x1 : Complex, ∀ x2 : Complex, ∀ x3 : Complex, ∀ x4 : Complex, pow(pow(x1, 2) + (pow(x2, 2) + (pow(x3, 2) + pow(x4, 2))), 4) == Cx(real_of_num(1) / real_of_num(840)) * (pow(x1 + (x2 + (x3 + x4)), 8) + (pow(x1 + (x2 + (x3 - x4)), 8) + (pow(x1 + (x2 - x3 + x4), 8) + (pow(x1 + (x2 - x3 - x4), 8) + (pow(x1 - x2 + (x3 + x4), 8) + (pow(x1 - x2 + (x3 - x4), 8) + (pow(x1 - x2 - x3 + x4, 8) + pow(x1 - x2 - x3 - x4, 8)))))))) + (Cx(real_of_num(1) / real_of_num(5040)) * (pow(Cx(real_of_num(2)) * x1 + (x2 + x3), 8) + (pow(Cx(real_of_num(2)) * x1 + (x2 - x3), 8) + (pow(Cx(real_of_num(2)) * x1 - x2 + x3, 8) + (pow(Cx(real_of_num(2)) * x1 - x2 - x3, 8) + (pow(Cx(real_of_num(2)) * x1 + (x2 + x4), 8) + (pow(Cx(real_of_num(2)) * x1 + (x2 - x4), 8) + (pow(Cx(real_of_num(2)) * x1 - x2 + x4, 8) + (pow(Cx(real_of_num(2)) * x1 - x2 - x4, 8) + (pow(Cx(real_of_num(2)) * x1 + (x3 + x4), 8) + (pow(Cx(real_of_num(2)) * x1 + (x3 - x4), 8) + (pow(Cx(real_of_num(2)) * x1 - x3 + x4, 8) + (pow(Cx(real_of_num(2)) * x1 - x3 - x4, 8) + (pow(Cx(real_of_num(2)) * x2 + (x3 + x4), 8) + (pow(Cx(real_of_num(2)) * x2 + (x3 - x4), 8) + (pow(Cx(real_of_num(2)) * x2 - x3 + x4, 8) + (pow(Cx(real_of_num(2)) * x2 - x3 - x4, 8) + (pow(x1 + (Cx(real_of_num(2)) * x2 + x3), 8) + (pow(x1 + (Cx(real_of_num(2)) * x2 - x3), 8) + (pow(x1 - Cx(real_of_num(2)) * x2 + x3, 8) + (pow(x1 - Cx(real_of_num(2)) * x2 - x3, 8) + (pow(x1 + (Cx(real_of_num(2)) * x2 + x4), 8) + (pow(x1 + (Cx(real_of_num(2)) * x2 - x4), 8) + (pow(x1 - Cx(real_of_num(2)) * x2 + x4, 8) + (pow(x1 - Cx(real_of_num(2)) * x2 - x4, 8) + (pow(x1 + (Cx(real_of_num(2)) * x3 + x4), 8) + (pow(x1 + (Cx(real_of_num(2)) * x3 - x4), 8) + (pow(x1 - Cx(real_of_num(2)) * x3 + x4, 8) + (pow(x1 - Cx(real_of_num(2)) * x3 - x4, 8) + (pow(x2 + (Cx(real_of_num(2)) * x3 + x4), 8) + (pow(x2 + (Cx(real_of_num(2)) * x3 - x4), 8) + (pow(x2 - Cx(real_of_num(2)) * x3 + x4, 8) + (pow(x2 - Cx(real_of_num(2)) * x3 - x4, 8) + (pow(x1 + (x2 + Cx(real_of_num(2)) * x3), 8) + (pow(x1 + (x2 - Cx(real_of_num(2)) * x3), 8) + (pow(x1 - x2 + Cx(real_of_num(2)) * x3, 8) + (pow(x1 - x2 - Cx(real_of_num(2)) * x3, 8) + (pow(x1 + (x2 + Cx(real_of_num(2)) * x4), 8) + (pow(x1 + (x2 - Cx(real_of_num(2)) * x4), 8) + (pow(x1 - x2 + Cx(real_of_num(2)) * x4, 8) + (pow(x1 - x2 - Cx(real_of_num(2)) * x4, 8) + (pow(x1 + (x3 + Cx(real_of_num(2)) * x4), 8) + (pow(x1 + (x3 - Cx(real_of_num(2)) * x4), 8) + (pow(x1 - x3 + Cx(real_of_num(2)) * x4, 8) + (pow(x1 - x3 - Cx(real_of_num(2)) * x4, 8) + (pow(x2 + (x3 + Cx(real_of_num(2)) * x4), 8) + (pow(x2 + (x3 - Cx(real_of_num(2)) * x4), 8) + (pow(x2 - x3 + Cx(real_of_num(2)) * x4, 8) + pow(x2 - x3 - Cx(real_of_num(2)) * x4, 8)))))))))))))))))))))))))))))))))))))))))))))))) + (Cx(real_of_num(1) / real_of_num(84)) * (pow(x1 + x2, 8) + (pow(x1 - x2, 8) + (pow(x1 + x3, 8) + (pow(x1 - x3, 8) + (pow(x1 + x4, 8) + (pow(x1 - x4, 8) + (pow(x2 + x3, 8) + (pow(x2 - x3, 8) + (pow(x2 + x4, 8) + (pow(x2 - x4, 8) + (pow(x3 + x4, 8) + pow(x3 - x4, 8)))))))))))) + Cx(real_of_num(1) / real_of_num(840)) * (pow(Cx(real_of_num(2)) * x1, 8) + (pow(Cx(real_of_num(2)) * x2, 8) + (pow(Cx(real_of_num(2)) * x3, 8) + pow(Cx(real_of_num(2)) * x4, 8))))))")))
 }
-
-///|
-let hurwitz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HURWITZ")
 
 ///|
 /// `HURWITZ`
 pub fn hurwitz() -> @kernel.Thm {
-  hurwitz_c.get()
+  thm_store.get("HURWITZ")
 }
 
 ///|
 /// SCHUR
 fn step_15() -> Unit raise {
-  schur_c.set(@lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("Cx(real_of_num(22680)) * pow(pow((x1 : Complex), 2) + (pow((x2 : Complex), 2) + (pow((x3 : Complex), 2) + pow((x4 : Complex), 2))), 5) == Cx(real_of_num(9)) * (pow(Cx(real_of_num(2)) * x1, 10) + (pow(Cx(real_of_num(2)) * x2, 10) + (pow(Cx(real_of_num(2)) * x3, 10) + pow(Cx(real_of_num(2)) * x4, 10)))) + (Cx(real_of_num(180)) * (pow(x1 + x2, 10) + (pow(x1 - x2, 10) + (pow(x1 + x3, 10) + (pow(x1 - x3, 10) + (pow(x1 + x4, 10) + (pow(x1 - x4, 10) + (pow(x2 + x3, 10) + (pow(x2 - x3, 10) + (pow(x2 + x4, 10) + (pow(x2 - x4, 10) + (pow(x3 + x4, 10) + pow(x3 - x4, 10)))))))))))) + (pow(Cx(real_of_num(2)) * x1 + (x2 + x3), 10) + (pow(Cx(real_of_num(2)) * x1 + (x2 - x3), 10) + (pow(Cx(real_of_num(2)) * x1 - x2 + x3, 10) + (pow(Cx(real_of_num(2)) * x1 - x2 - x3, 10) + (pow(Cx(real_of_num(2)) * x1 + (x2 + x4), 10) + (pow(Cx(real_of_num(2)) * x1 + (x2 - x4), 10) + (pow(Cx(real_of_num(2)) * x1 - x2 + x4, 10) + (pow(Cx(real_of_num(2)) * x1 - x2 - x4, 10) + (pow(Cx(real_of_num(2)) * x1 + (x3 + x4), 10) + (pow(Cx(real_of_num(2)) * x1 + (x3 - x4), 10) + (pow(Cx(real_of_num(2)) * x1 - x3 + x4, 10) + (pow(Cx(real_of_num(2)) * x1 - x3 - x4, 10) + (pow(Cx(real_of_num(2)) * x2 + (x3 + x4), 10) + (pow(Cx(real_of_num(2)) * x2 + (x3 - x4), 10) + (pow(Cx(real_of_num(2)) * x2 - x3 + x4, 10) + (pow(Cx(real_of_num(2)) * x2 - x3 - x4, 10) + (pow(x1 + (Cx(real_of_num(2)) * x2 + x3), 10) + (pow(x1 + (Cx(real_of_num(2)) * x2 - x3), 10) + (pow(x1 - Cx(real_of_num(2)) * x2 + x3, 10) + (pow(x1 - Cx(real_of_num(2)) * x2 - x3, 10) + (pow(x1 + (Cx(real_of_num(2)) * x2 + x4), 10) + (pow(x1 + (Cx(real_of_num(2)) * x2 - x4), 10) + (pow(x1 - Cx(real_of_num(2)) * x2 + x4, 10) + (pow(x1 - Cx(real_of_num(2)) * x2 - x4, 10) + (pow(x1 + (Cx(real_of_num(2)) * x3 + x4), 10) + (pow(x1 + (Cx(real_of_num(2)) * x3 - x4), 10) + (pow(x1 - Cx(real_of_num(2)) * x3 + x4, 10) + (pow(x1 - Cx(real_of_num(2)) * x3 - x4, 10) + (pow(x2 + (Cx(real_of_num(2)) * x3 + x4), 10) + (pow(x2 + (Cx(real_of_num(2)) * x3 - x4), 10) + (pow(x2 - Cx(real_of_num(2)) * x3 + x4, 10) + (pow(x2 - Cx(real_of_num(2)) * x3 - x4, 10) + (pow(x1 + (x2 + Cx(real_of_num(2)) * x3), 10) + (pow(x1 + (x2 - Cx(real_of_num(2)) * x3), 10) + (pow(x1 - x2 + Cx(real_of_num(2)) * x3, 10) + (pow(x1 - x2 - Cx(real_of_num(2)) * x3, 10) + (pow(x1 + (x2 + Cx(real_of_num(2)) * x4), 10) + (pow(x1 + (x2 - Cx(real_of_num(2)) * x4), 10) + (pow(x1 - x2 + Cx(real_of_num(2)) * x4, 10) + (pow(x1 - x2 - Cx(real_of_num(2)) * x4, 10) + (pow(x1 + (x3 + Cx(real_of_num(2)) * x4), 10) + (pow(x1 + (x3 - Cx(real_of_num(2)) * x4), 10) + (pow(x1 - x3 + Cx(real_of_num(2)) * x4, 10) + (pow(x1 - x3 - Cx(real_of_num(2)) * x4, 10) + (pow(x2 + (x3 + Cx(real_of_num(2)) * x4), 10) + (pow(x2 + (x3 - Cx(real_of_num(2)) * x4), 10) + (pow(x2 - x3 + Cx(real_of_num(2)) * x4, 10) + pow(x2 - x3 - Cx(real_of_num(2)) * x4, 10))))))))))))))))))))))))))))))))))))))))))))))) + Cx(real_of_num(9)) * (pow(x1 + (x2 + (x3 + x4)), 10) + (pow(x1 + (x2 + (x3 - x4)), 10) + (pow(x1 + (x2 - x3 + x4), 10) + (pow(x1 + (x2 - x3 - x4), 10) + (pow(x1 - x2 + (x3 + x4), 10) + (pow(x1 - x2 + (x3 - x4), 10) + (pow(x1 - x2 - x3 + x4, 10) + pow(x1 - x2 - x3 - x4, 10))))))))))")))
+  thm_store.set("SCHUR", @lib.time(@complex_grobner.complex_arith, @term_syntax.parse_term("Cx(real_of_num(22680)) * pow(pow((x1 : Complex), 2) + (pow((x2 : Complex), 2) + (pow((x3 : Complex), 2) + pow((x4 : Complex), 2))), 5) == Cx(real_of_num(9)) * (pow(Cx(real_of_num(2)) * x1, 10) + (pow(Cx(real_of_num(2)) * x2, 10) + (pow(Cx(real_of_num(2)) * x3, 10) + pow(Cx(real_of_num(2)) * x4, 10)))) + (Cx(real_of_num(180)) * (pow(x1 + x2, 10) + (pow(x1 - x2, 10) + (pow(x1 + x3, 10) + (pow(x1 - x3, 10) + (pow(x1 + x4, 10) + (pow(x1 - x4, 10) + (pow(x2 + x3, 10) + (pow(x2 - x3, 10) + (pow(x2 + x4, 10) + (pow(x2 - x4, 10) + (pow(x3 + x4, 10) + pow(x3 - x4, 10)))))))))))) + (pow(Cx(real_of_num(2)) * x1 + (x2 + x3), 10) + (pow(Cx(real_of_num(2)) * x1 + (x2 - x3), 10) + (pow(Cx(real_of_num(2)) * x1 - x2 + x3, 10) + (pow(Cx(real_of_num(2)) * x1 - x2 - x3, 10) + (pow(Cx(real_of_num(2)) * x1 + (x2 + x4), 10) + (pow(Cx(real_of_num(2)) * x1 + (x2 - x4), 10) + (pow(Cx(real_of_num(2)) * x1 - x2 + x4, 10) + (pow(Cx(real_of_num(2)) * x1 - x2 - x4, 10) + (pow(Cx(real_of_num(2)) * x1 + (x3 + x4), 10) + (pow(Cx(real_of_num(2)) * x1 + (x3 - x4), 10) + (pow(Cx(real_of_num(2)) * x1 - x3 + x4, 10) + (pow(Cx(real_of_num(2)) * x1 - x3 - x4, 10) + (pow(Cx(real_of_num(2)) * x2 + (x3 + x4), 10) + (pow(Cx(real_of_num(2)) * x2 + (x3 - x4), 10) + (pow(Cx(real_of_num(2)) * x2 - x3 + x4, 10) + (pow(Cx(real_of_num(2)) * x2 - x3 - x4, 10) + (pow(x1 + (Cx(real_of_num(2)) * x2 + x3), 10) + (pow(x1 + (Cx(real_of_num(2)) * x2 - x3), 10) + (pow(x1 - Cx(real_of_num(2)) * x2 + x3, 10) + (pow(x1 - Cx(real_of_num(2)) * x2 - x3, 10) + (pow(x1 + (Cx(real_of_num(2)) * x2 + x4), 10) + (pow(x1 + (Cx(real_of_num(2)) * x2 - x4), 10) + (pow(x1 - Cx(real_of_num(2)) * x2 + x4, 10) + (pow(x1 - Cx(real_of_num(2)) * x2 - x4, 10) + (pow(x1 + (Cx(real_of_num(2)) * x3 + x4), 10) + (pow(x1 + (Cx(real_of_num(2)) * x3 - x4), 10) + (pow(x1 - Cx(real_of_num(2)) * x3 + x4, 10) + (pow(x1 - Cx(real_of_num(2)) * x3 - x4, 10) + (pow(x2 + (Cx(real_of_num(2)) * x3 + x4), 10) + (pow(x2 + (Cx(real_of_num(2)) * x3 - x4), 10) + (pow(x2 - Cx(real_of_num(2)) * x3 + x4, 10) + (pow(x2 - Cx(real_of_num(2)) * x3 - x4, 10) + (pow(x1 + (x2 + Cx(real_of_num(2)) * x3), 10) + (pow(x1 + (x2 - Cx(real_of_num(2)) * x3), 10) + (pow(x1 - x2 + Cx(real_of_num(2)) * x3, 10) + (pow(x1 - x2 - Cx(real_of_num(2)) * x3, 10) + (pow(x1 + (x2 + Cx(real_of_num(2)) * x4), 10) + (pow(x1 + (x2 - Cx(real_of_num(2)) * x4), 10) + (pow(x1 - x2 + Cx(real_of_num(2)) * x4, 10) + (pow(x1 - x2 - Cx(real_of_num(2)) * x4, 10) + (pow(x1 + (x3 + Cx(real_of_num(2)) * x4), 10) + (pow(x1 + (x3 - Cx(real_of_num(2)) * x4), 10) + (pow(x1 - x3 + Cx(real_of_num(2)) * x4, 10) + (pow(x1 - x3 - Cx(real_of_num(2)) * x4, 10) + (pow(x2 + (x3 + Cx(real_of_num(2)) * x4), 10) + (pow(x2 + (x3 - Cx(real_of_num(2)) * x4), 10) + (pow(x2 - x3 + Cx(real_of_num(2)) * x4, 10) + pow(x2 - x3 - Cx(real_of_num(2)) * x4, 10))))))))))))))))))))))))))))))))))))))))))))))) + Cx(real_of_num(9)) * (pow(x1 + (x2 + (x3 + x4)), 10) + (pow(x1 + (x2 + (x3 - x4)), 10) + (pow(x1 + (x2 - x3 + x4), 10) + (pow(x1 + (x2 - x3 - x4), 10) + (pow(x1 - x2 + (x3 + x4), 10) + (pow(x1 - x2 + (x3 - x4), 10) + (pow(x1 - x2 - x3 + x4, 10) + pow(x1 - x2 - x3 - x4, 10))))))))))")))
 }
-
-///|
-let schur_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHUR")
 
 ///|
 /// `SCHUR`
 pub fn schur() -> @kernel.Thm {
-  schur_c.get()
+  thm_store.get("SCHUR")
 }
 
 ///|
@@ -171,16 +156,13 @@ fn step_19() -> Unit raise {
 ///|
 /// det3
 fn step_20() -> Unit raise {
-  det3_c.set(@pair.new_definition(@term_syntax.parse_term("(det3 : ((Complex, Complex, Complex, Complex, Complex, Complex, Complex, Complex, Complex)) -> Complex)(((a11 : Complex), (a12 : Complex), (a13 : Complex), (a21 : Complex), (a22 : Complex), (a23 : Complex), (a31 : Complex), (a32 : Complex), (a33 : Complex))) == a11 * (a22 * a33 - a32 * a23) - a12 * (a21 * a33 - a31 * a23) + a13 * (a21 * a32 - a31 * a22)")))
+  thm_store.set("det3", @pair.new_definition(@term_syntax.parse_term("(det3 : ((Complex, Complex, Complex, Complex, Complex, Complex, Complex, Complex, Complex)) -> Complex)(((a11 : Complex), (a12 : Complex), (a13 : Complex), (a21 : Complex), (a22 : Complex), (a23 : Complex), (a31 : Complex), (a32 : Complex), (a33 : Complex))) == a11 * (a22 * a33 - a32 * a23) - a12 * (a21 * a33 - a31 * a23) + a13 * (a21 * a32 - a31 * a22)")))
 }
-
-///|
-let det3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("det3")
 
 ///|
 /// `det3`
 pub fn det3() -> @kernel.Thm {
-  det3_c.get()
+  thm_store.get("det3")
 }
 
 ///|
@@ -188,31 +170,25 @@ pub fn det3() -> @kernel.Thm {
 fn step_21() -> Unit raise {
   let t2 = @tactics.conv_tac((x1 : @kernel.Term) => @lib.time(@complex_grobner.complex_arith, x1))
   let t3 = @tactics.then_tac(@simp.rewrite_tac(@list.List([det3()])), t2)
-  det_transpose_c.set(@tactics.prove(@term_syntax.parse_term("det3(((a1 : Complex), (b1 : Complex), (c1 : Complex), (a2 : Complex), (b2 : Complex), (c2 : Complex), (a3 : Complex), (b3 : Complex), (c3 : Complex))) == det3((a1, a2, a3, b1, b2, b3, c1, c2, c3))"), t3))
+  thm_store.set("DET_TRANSPOSE", @tactics.prove(@term_syntax.parse_term("det3(((a1 : Complex), (b1 : Complex), (c1 : Complex), (a2 : Complex), (b2 : Complex), (c2 : Complex), (a3 : Complex), (b3 : Complex), (c3 : Complex))) == det3((a1, a2, a3, b1, b2, b3, c1, c2, c3))"), t3))
 }
-
-///|
-let det_transpose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_TRANSPOSE")
 
 ///|
 /// `DET_TRANSPOSE`
 pub fn det_transpose() -> @kernel.Thm {
-  det_transpose_c.get()
+  thm_store.get("DET_TRANSPOSE")
 }
 
 ///|
 /// sdet3
 fn step_22() -> Unit raise {
-  sdet3_c.set(@pair.new_definition(@term_syntax.parse_term("(sdet3 : (((Complex, Complex), (Complex, Complex), Complex, Complex)) -> Complex)(((p : (Complex, Complex)), (q : (Complex, Complex)), (r : (Complex, Complex)))) == det3((FST(p), SND(p), Cx(real_of_num(1)), FST(q), SND(q), Cx(real_of_num(1)), FST(r), SND(r), Cx(real_of_num(1))))")))
+  thm_store.set("sdet3", @pair.new_definition(@term_syntax.parse_term("(sdet3 : (((Complex, Complex), (Complex, Complex), Complex, Complex)) -> Complex)(((p : (Complex, Complex)), (q : (Complex, Complex)), (r : (Complex, Complex)))) == det3((FST(p), SND(p), Cx(real_of_num(1)), FST(q), SND(q), Cx(real_of_num(1)), FST(r), SND(r), Cx(real_of_num(1))))")))
 }
-
-///|
-let sdet3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sdet3")
 
 ///|
 /// `sdet3`
 pub fn sdet3() -> @kernel.Thm {
-  sdet3_c.get()
+  thm_store.get("sdet3")
 }
 
 ///|
@@ -220,16 +196,13 @@ pub fn sdet3() -> @kernel.Thm {
 fn step_23() -> Unit raise {
   let t5 = @tactics.conv_tac((x4 : @kernel.Term) => @lib.time(@complex_grobner.complex_arith, x4))
   let t6 = @tactics.then_tac(@simp.rewrite_tac(@list.List([sdet3(), det3()])), t5)
-  sdet3_permute_1_c.set(@tactics.prove(@term_syntax.parse_term("sdet3(((p : (Complex, Complex)), (q : (Complex, Complex)), (r : (Complex, Complex)))) == sdet3((q, r, p))"), t6))
+  thm_store.set("SDET3_PERMUTE_1", @tactics.prove(@term_syntax.parse_term("sdet3(((p : (Complex, Complex)), (q : (Complex, Complex)), (r : (Complex, Complex)))) == sdet3((q, r, p))"), t6))
 }
-
-///|
-let sdet3_permute_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SDET3_PERMUTE_1")
 
 ///|
 /// `SDET3_PERMUTE_1`
 pub fn sdet3_permute_1() -> @kernel.Thm {
-  sdet3_permute_1_c.get()
+  thm_store.get("SDET3_PERMUTE_1")
 }
 
 ///|
@@ -237,16 +210,13 @@ pub fn sdet3_permute_1() -> @kernel.Thm {
 fn step_24() -> Unit raise {
   let t8 = @tactics.conv_tac((x7 : @kernel.Term) => @lib.time(@complex_grobner.complex_arith, x7))
   let t9 = @tactics.then_tac(@simp.rewrite_tac(@list.List([sdet3(), det3()])), t8)
-  sdet3_permute_2_c.set(@tactics.prove(@term_syntax.parse_term("sdet3(((p : (Complex, Complex)), (q : (Complex, Complex)), (r : (Complex, Complex)))) == -sdet3((p, r, q))"), t9))
+  thm_store.set("SDET3_PERMUTE_2", @tactics.prove(@term_syntax.parse_term("sdet3(((p : (Complex, Complex)), (q : (Complex, Complex)), (r : (Complex, Complex)))) == -sdet3((p, r, q))"), t9))
 }
-
-///|
-let sdet3_permute_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SDET3_PERMUTE_2")
 
 ///|
 /// `SDET3_PERMUTE_2`
 pub fn sdet3_permute_2() -> @kernel.Thm {
-  sdet3_permute_2_c.get()
+  thm_store.get("SDET3_PERMUTE_2")
 }
 
 ///|
@@ -254,16 +224,13 @@ pub fn sdet3_permute_2() -> @kernel.Thm {
 fn step_25() -> Unit raise {
   let t11 = @tactics.conv_tac((x10 : @kernel.Term) => @lib.time(@complex_grobner.complex_arith, x10))
   let t12 = @tactics.then_tac(@simp.rewrite_tac(@list.List([sdet3(), det3()])), t11)
-  sdet_sum_c.set(@tactics.prove(@term_syntax.parse_term("sdet3(((p : (Complex, Complex)), (q : (Complex, Complex)), (r : (Complex, Complex)))) - sdet3(((t : (Complex, Complex)), q, r)) - sdet3((p, t, r)) - sdet3((p, q, t)) == Cx(real_of_num(0))"), t12))
+  thm_store.set("SDET_SUM", @tactics.prove(@term_syntax.parse_term("sdet3(((p : (Complex, Complex)), (q : (Complex, Complex)), (r : (Complex, Complex)))) - sdet3(((t : (Complex, Complex)), q, r)) - sdet3((p, t, r)) - sdet3((p, q, t)) == Cx(real_of_num(0))"), t12))
 }
-
-///|
-let sdet_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SDET_SUM")
 
 ///|
 /// `SDET_SUM`
 pub fn sdet_sum() -> @kernel.Thm {
-  sdet_sum_c.get()
+  thm_store.get("SDET_SUM")
 }
 
 ///|
@@ -271,16 +238,13 @@ pub fn sdet_sum() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t14 = @tactics.conv_tac((x13 : @kernel.Term) => @lib.time(@complex_grobner.complex_arith, x13))
   let t15 = @tactics.then_tac(@simp.rewrite_tac(@list.List([sdet3(), det3()])), t14)
-  sdet_cramer_c.set(@tactics.prove(@term_syntax.parse_term("sdet3(((s : (Complex, Complex)), (t : (Complex, Complex)), (q : (Complex, Complex)))) * sdet3((t, (p : (Complex, Complex)), (r : (Complex, Complex)))) == sdet3((t, q, r)) * sdet3((s, t, p)) + sdet3((t, p, q)) * sdet3((s, t, r))"), t15))
+  thm_store.set("SDET_CRAMER", @tactics.prove(@term_syntax.parse_term("sdet3(((s : (Complex, Complex)), (t : (Complex, Complex)), (q : (Complex, Complex)))) * sdet3((t, (p : (Complex, Complex)), (r : (Complex, Complex)))) == sdet3((t, q, r)) * sdet3((s, t, p)) + sdet3((t, p, q)) * sdet3((s, t, r))"), t15))
 }
-
-///|
-let sdet_cramer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SDET_CRAMER")
 
 ///|
 /// `SDET_CRAMER`
 pub fn sdet_cramer() -> @kernel.Thm {
-  sdet_cramer_c.get()
+  thm_store.get("SDET_CRAMER")
 }
 
 ///|
@@ -288,16 +252,13 @@ pub fn sdet_cramer() -> @kernel.Thm {
 fn step_27() -> Unit raise {
   let t17 = @tactics.conv_tac((x16 : @kernel.Term) => @lib.time(@complex_grobner.complex_arith, x16))
   let t18 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), @pair.pair_eq(), sdet3(), det3()])), t17)
-  sdet_nz_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Complex, Complex), ∀ q : (Complex, Complex), ∀ r : (Complex, Complex), !(sdet3((p, q, r)) == Cx(real_of_num(0))) → !(p == q) && !(q == r) && !(r == p)"), t18))
+  thm_store.set("SDET_NZ", @tactics.prove(@term_syntax.parse_term("∀ p : (Complex, Complex), ∀ q : (Complex, Complex), ∀ r : (Complex, Complex), !(sdet3((p, q, r)) == Cx(real_of_num(0))) → !(p == q) && !(q == r) && !(r == p)"), t18))
 }
-
-///|
-let sdet_nz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SDET_NZ")
 
 ///|
 /// `SDET_NZ`
 pub fn sdet_nz() -> @kernel.Thm {
-  sdet_nz_c.get()
+  thm_store.get("SDET_NZ")
 }
 
 ///|
@@ -305,16 +266,13 @@ pub fn sdet_nz() -> @kernel.Thm {
 fn step_28() -> Unit raise {
   let t20 = @tactics.conv_tac((x19 : @kernel.Term) => @lib.time(@complex_grobner.complex_arith, x19))
   let t21 = @tactics.then_tac(@simp.rewrite_tac(@list.List([sdet3(), det3()])), t20)
-  sdet_lincomb_c.set(@tactics.prove(@term_syntax.parse_term("FST((p : (Complex, Complex))) * sdet3(((i : (Complex, Complex)), (j : (Complex, Complex)), (k : (Complex, Complex)))) == FST(i) * sdet3((j, k, p)) + (FST(j) * sdet3((k, i, p)) + FST(k) * sdet3((i, j, p))) && SND(p) * sdet3((i, j, k)) == SND(i) * sdet3((j, k, p)) + (SND(j) * sdet3((k, i, p)) + SND(k) * sdet3((i, j, p)))"), t21))
+  thm_store.set("SDET_LINCOMB", @tactics.prove(@term_syntax.parse_term("FST((p : (Complex, Complex))) * sdet3(((i : (Complex, Complex)), (j : (Complex, Complex)), (k : (Complex, Complex)))) == FST(i) * sdet3((j, k, p)) + (FST(j) * sdet3((k, i, p)) + FST(k) * sdet3((i, j, p))) && SND(p) * sdet3((i, j, k)) == SND(i) * sdet3((j, k, p)) + (SND(j) * sdet3((k, i, p)) + SND(k) * sdet3((i, j, p)))"), t21))
 }
-
-///|
-let sdet_lincomb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SDET_LINCOMB")
 
 ///|
 /// `SDET_LINCOMB`
 pub fn sdet_lincomb() -> @kernel.Thm {
-  sdet_lincomb_c.get()
+  thm_store.get("SDET_LINCOMB")
 }
 
 ///|
@@ -326,151 +284,121 @@ fn step_29() -> Unit raise {
 ///|
 /// collinear
 fn step_30() -> Unit raise {
-  collinear_c.set(@pair.new_definition(@term_syntax.parse_term("(collinear : ((Real, Real), (Real, Real), (Real, Real)) -> Bool)((a : (Real, Real)), (b : (Real, Real)), (c : (Real, Real))) == ((FST(a) - FST(b)) * (SND(b) - SND(c)) == (SND(a) - SND(b)) * (FST(b) - FST(c)))")))
+  thm_store.set("collinear", @pair.new_definition(@term_syntax.parse_term("(collinear : ((Real, Real), (Real, Real), (Real, Real)) -> Bool)((a : (Real, Real)), (b : (Real, Real)), (c : (Real, Real))) == ((FST(a) - FST(b)) * (SND(b) - SND(c)) == (SND(a) - SND(b)) * (FST(b) - FST(c)))")))
 }
-
-///|
-let collinear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("collinear")
 
 ///|
 /// `collinear`
 pub fn collinear() -> @kernel.Thm {
-  collinear_c.get()
+  thm_store.get("collinear")
 }
 
 ///|
 /// parallel
 fn step_31() -> Unit raise {
-  parallel_c.set(@pair.new_definition(@term_syntax.parse_term("(parallel : (((Real, Real), Real, Real), ((Real, Real), Real, Real)) -> Bool)(((a : (Real, Real)), (b : (Real, Real))), ((c : (Real, Real)), (d : (Real, Real)))) == ((FST(a) - FST(b)) * (SND(c) - SND(d)) == (SND(a) - SND(b)) * (FST(c) - FST(d)))")))
+  thm_store.set("parallel", @pair.new_definition(@term_syntax.parse_term("(parallel : (((Real, Real), Real, Real), ((Real, Real), Real, Real)) -> Bool)(((a : (Real, Real)), (b : (Real, Real))), ((c : (Real, Real)), (d : (Real, Real)))) == ((FST(a) - FST(b)) * (SND(c) - SND(d)) == (SND(a) - SND(b)) * (FST(c) - FST(d)))")))
 }
-
-///|
-let parallel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("parallel")
 
 ///|
 /// `parallel`
 pub fn parallel() -> @kernel.Thm {
-  parallel_c.get()
+  thm_store.get("parallel")
 }
 
 ///|
 /// perpendicular
 fn step_32() -> Unit raise {
-  perpendicular_c.set(@pair.new_definition(@term_syntax.parse_term("(perpendicular : (((Real, Real), Real, Real), ((Real, Real), Real, Real)) -> Bool)(((a : (Real, Real)), (b : (Real, Real))), ((c : (Real, Real)), (d : (Real, Real)))) == ((FST(a) - FST(b)) * (FST(c) - FST(d)) + (SND(a) - SND(b)) * (SND(c) - SND(d)) == real_of_num(0))")))
+  thm_store.set("perpendicular", @pair.new_definition(@term_syntax.parse_term("(perpendicular : (((Real, Real), Real, Real), ((Real, Real), Real, Real)) -> Bool)(((a : (Real, Real)), (b : (Real, Real))), ((c : (Real, Real)), (d : (Real, Real)))) == ((FST(a) - FST(b)) * (FST(c) - FST(d)) + (SND(a) - SND(b)) * (SND(c) - SND(d)) == real_of_num(0))")))
 }
-
-///|
-let perpendicular_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("perpendicular")
 
 ///|
 /// `perpendicular`
 pub fn perpendicular() -> @kernel.Thm {
-  perpendicular_c.get()
+  thm_store.get("perpendicular")
 }
 
 ///|
 /// oncircle_with_diagonal
 fn step_33() -> Unit raise {
-  oncircle_with_diagonal_c.set(@pair.new_definition(@term_syntax.parse_term("(oncircle_with_diagonal : ((Real, Real), ((Real, Real), Real, Real)) -> Bool)((a : (Real, Real)), ((b : (Real, Real)), (c : (Real, Real)))) == perpendicular((b, a), (c, a))")))
+  thm_store.set("oncircle_with_diagonal", @pair.new_definition(@term_syntax.parse_term("(oncircle_with_diagonal : ((Real, Real), ((Real, Real), Real, Real)) -> Bool)((a : (Real, Real)), ((b : (Real, Real)), (c : (Real, Real)))) == perpendicular((b, a), (c, a))")))
 }
-
-///|
-let oncircle_with_diagonal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("oncircle_with_diagonal")
 
 ///|
 /// `oncircle_with_diagonal`
 pub fn oncircle_with_diagonal() -> @kernel.Thm {
-  oncircle_with_diagonal_c.get()
+  thm_store.get("oncircle_with_diagonal")
 }
 
 ///|
 /// length
 fn step_34() -> Unit raise {
-  length_c.set(@pair.new_definition(@term_syntax.parse_term("(length : (((Real, Real), Real, Real)) -> Real)(((a : (Real, Real)), (b : (Real, Real)))) == sqrt(pow(FST(a) - FST(b), 2) + pow(SND(a) - SND(b), 2))")))
+  thm_store.set("length", @pair.new_definition(@term_syntax.parse_term("(length : (((Real, Real), Real, Real)) -> Real)(((a : (Real, Real)), (b : (Real, Real)))) == sqrt(pow(FST(a) - FST(b), 2) + pow(SND(a) - SND(b), 2))")))
 }
-
-///|
-let length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("length")
 
 ///|
 /// `length`
 pub fn length() -> @kernel.Thm {
-  length_c.get()
+  thm_store.get("length")
 }
 
 ///|
 /// lengths_eq
 fn step_35() -> Unit raise {
-  lengths_eq_c.set(@pair.new_definition(@term_syntax.parse_term("(lengths_eq : (((Real, Real), Real, Real), ((Real, Real), Real, Real)) -> Bool)(((a : (Real, Real)), (b : (Real, Real))), ((c : (Real, Real)), (d : (Real, Real)))) == (pow(FST(a) - FST(b), 2) + pow(SND(a) - SND(b), 2) == pow(FST(c) - FST(d), 2) + pow(SND(c) - SND(d), 2))")))
+  thm_store.set("lengths_eq", @pair.new_definition(@term_syntax.parse_term("(lengths_eq : (((Real, Real), Real, Real), ((Real, Real), Real, Real)) -> Bool)(((a : (Real, Real)), (b : (Real, Real))), ((c : (Real, Real)), (d : (Real, Real)))) == (pow(FST(a) - FST(b), 2) + pow(SND(a) - SND(b), 2) == pow(FST(c) - FST(d), 2) + pow(SND(c) - SND(d), 2))")))
 }
-
-///|
-let lengths_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lengths_eq")
 
 ///|
 /// `lengths_eq`
 pub fn lengths_eq() -> @kernel.Thm {
-  lengths_eq_c.get()
+  thm_store.get("lengths_eq")
 }
 
 ///|
 /// is_midpoint
 fn step_36() -> Unit raise {
-  is_midpoint_c.set(@pair.new_definition(@term_syntax.parse_term("(is_midpoint : ((Real, Real), ((Real, Real), Real, Real)) -> Bool)((b : (Real, Real)), ((a : (Real, Real)), (c : (Real, Real)))) == (real_of_num(2) * FST(b) == FST(a) + FST(c) && real_of_num(2) * SND(b) == SND(a) + SND(c))")))
+  thm_store.set("is_midpoint", @pair.new_definition(@term_syntax.parse_term("(is_midpoint : ((Real, Real), ((Real, Real), Real, Real)) -> Bool)((b : (Real, Real)), ((a : (Real, Real)), (c : (Real, Real)))) == (real_of_num(2) * FST(b) == FST(a) + FST(c) && real_of_num(2) * SND(b) == SND(a) + SND(c))")))
 }
-
-///|
-let is_midpoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_midpoint")
 
 ///|
 /// `is_midpoint`
 pub fn is_midpoint() -> @kernel.Thm {
-  is_midpoint_c.get()
+  thm_store.get("is_midpoint")
 }
 
 ///|
 /// is_intersection
 fn step_37() -> Unit raise {
-  is_intersection_c.set(@pair.new_definition(@term_syntax.parse_term("(is_intersection : ((Real, Real), ((Real, Real), Real, Real), ((Real, Real), Real, Real)) -> Bool)((p : (Real, Real)), ((a : (Real, Real)), (b : (Real, Real))), ((c : (Real, Real)), (d : (Real, Real)))) == (collinear(a, p, b) && collinear(c, p, d))")))
+  thm_store.set("is_intersection", @pair.new_definition(@term_syntax.parse_term("(is_intersection : ((Real, Real), ((Real, Real), Real, Real), ((Real, Real), Real, Real)) -> Bool)((p : (Real, Real)), ((a : (Real, Real)), (b : (Real, Real))), ((c : (Real, Real)), (d : (Real, Real)))) == (collinear(a, p, b) && collinear(c, p, d))")))
 }
-
-///|
-let is_intersection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_intersection")
 
 ///|
 /// `is_intersection`
 pub fn is_intersection() -> @kernel.Thm {
-  is_intersection_c.get()
+  thm_store.get("is_intersection")
 }
 
 ///|
 /// isotropic
 fn step_38() -> Unit raise {
-  isotropic_c.set(@pair.new_definition(@term_syntax.parse_term("(isotropic : (((Real, Real), Real, Real)) -> Bool)(((a : (Real, Real)), (b : (Real, Real)))) == perpendicular((a, b), (a, b))")))
+  thm_store.set("isotropic", @pair.new_definition(@term_syntax.parse_term("(isotropic : (((Real, Real), Real, Real)) -> Bool)(((a : (Real, Real)), (b : (Real, Real)))) == perpendicular((a, b), (a, b))")))
 }
-
-///|
-let isotropic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("isotropic")
 
 ///|
 /// `isotropic`
 pub fn isotropic() -> @kernel.Thm {
-  isotropic_c.get()
+  thm_store.get("isotropic")
 }
 
 ///|
 /// distinctpairs
 fn step_39() -> Unit raise {
-  distinctpairs_c.set(@pair.new_definition(@term_syntax.parse_term("(distinctpairs : (List[((Real, Real), Real, Real)]) -> Bool)((pprs : List[((Real, Real), Real, Real)])) == !(ITLIST(GABS((f : (((Real, Real), Real, Real), Real) -> Real) => ∀ a : (Real, Real), ∀ b : (Real, Real), GEQ(f((a, b)), (pr : Real) => (pow(FST(a) - FST(b), 2) + pow(SND(a) - SND(b), 2)) * pr)), pprs, real_of_num(1)) == real_of_num(0))")))
+  thm_store.set("distinctpairs", @pair.new_definition(@term_syntax.parse_term("(distinctpairs : (List[((Real, Real), Real, Real)]) -> Bool)((pprs : List[((Real, Real), Real, Real)])) == !(ITLIST(GABS((f : (((Real, Real), Real, Real), Real) -> Real) => ∀ a : (Real, Real), ∀ b : (Real, Real), GEQ(f((a, b)), (pr : Real) => (pow(FST(a) - FST(b), 2) + pow(SND(a) - SND(b), 2)) * pr)), pprs, real_of_num(1)) == real_of_num(0))")))
 }
-
-///|
-let distinctpairs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("distinctpairs")
 
 ///|
 /// `distinctpairs`
 pub fn distinctpairs() -> @kernel.Thm {
-  distinctpairs_c.get()
+  thm_store.get("distinctpairs")
 }
 
 ///|
@@ -510,16 +438,13 @@ pub fn expand_coords_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// PAIR_BETA_THM
 fn step_41() -> Unit raise {
   let t31 = @tactics.then_tac(@tactics.conv_tac(@equal.land_conv(@pair.gen_beta_conv)), @tactics.refl_tac)
-  pair_beta_thm_c.set(@tactics.prove(@term_syntax.parse_term("GABS((f : ((_, _)) -> _) => ∀ x : _, ∀ y : _, GEQ(f((x, y)), (P : (_, _) -> _)(x, y)), ((a : _), (b : _))) == P(a, b)"), t31))
+  thm_store.set("PAIR_BETA_THM", @tactics.prove(@term_syntax.parse_term("GABS((f : ((_, _)) -> _) => ∀ x : _, ∀ y : _, GEQ(f((x, y)), (P : (_, _) -> _)(x, y)), ((a : _), (b : _))) == P(a, b)"), t31))
 }
-
-///|
-let pair_beta_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PAIR_BETA_THM")
 
 ///|
 /// `PAIR_BETA_THM`
 pub fn pair_beta_thm() -> @kernel.Thm {
-  pair_beta_thm_c.get()
+  thm_store.get("PAIR_BETA_THM")
 }
 
 ///|
@@ -546,36 +471,30 @@ pub fn geom_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// CENTROID
 fn step_43() -> Unit raise {
   let t36 = @tactics.then_tac(geom_tac, @tactics.conv_tac(@complex_real.grobner_real_arith))
-  centroid_c.set(@lib.time(fn(x35 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("CENTROID", @lib.time(fn(x35 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x35.0, x35.1)
   }, (@term_syntax.parse_term("is_midpoint((d : (Real, Real)), ((b : (Real, Real)), (c : (Real, Real)))) && is_midpoint((e : (Real, Real)), ((a : (Real, Real)), c)) && is_midpoint((f : (Real, Real)), (a, b)) && is_intersection((m : (Real, Real)), (b, e), (a, d)) → collinear(c, f, m)"), t36)))
 }
 
 ///|
-let centroid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CENTROID")
-
-///|
 /// `CENTROID`
 pub fn centroid() -> @kernel.Thm {
-  centroid_c.get()
+  thm_store.get("CENTROID")
 }
 
 ///|
 /// GAUSS
 fn step_44() -> Unit raise {
   let t38 = @tactics.then_tac(geom_tac, @tactics.conv_tac(@complex_real.grobner_real_arith))
-  gauss_c.set(@lib.time(fn(x37 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("GAUSS", @lib.time(fn(x37 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x37.0, x37.1)
   }, (@term_syntax.parse_term("collinear((x : (Real, Real)), (a0 : (Real, Real)), (a3 : (Real, Real))) && collinear(x, (a1 : (Real, Real)), (a2 : (Real, Real))) && collinear((y : (Real, Real)), a2, a3) && collinear(y, a1, a0) && is_midpoint((m1 : (Real, Real)), (a1, a3)) && is_midpoint((m2 : (Real, Real)), (a0, a2)) && is_midpoint((m3 : (Real, Real)), (x, y)) → collinear(m1, m2, m3)"), t38)))
 }
 
 ///|
-let gauss_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GAUSS")
-
-///|
 /// `GAUSS`
 pub fn gauss() -> @kernel.Thm {
-  gauss_c.get()
+  thm_store.get("GAUSS")
 }
 
 ///|

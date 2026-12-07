@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/arith/arith_float.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/arith/arith_float")
+
+///|
 /// Formal_ineqs/arith/arith_float.hl:108
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -10,18 +13,15 @@ fn step_1() -> Unit raise {
 /// APPROX_INTERVAL'
 fn step_2() -> Unit raise {
   let t1 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  approx_interval_p_c.set((fn(x2 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("APPROX_INTERVAL'", (fn(x2 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1(x2))
   })(@bool.spec_all(@interval_arith.approx_interval())))
 }
 
 ///|
-let approx_interval_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPROX_INTERVAL'")
-
-///|
 /// `APPROX_INTERVAL'` (not in the signature of its module)
 pub fn approx_interval_p() -> @kernel.Thm {
-  approx_interval_p_c.get()
+  thm_store.get("APPROX_INTERVAL'")
 }
 
 ///|
@@ -114,16 +114,13 @@ pub fn base_const() -> @kernel.Term {
 /// NUM_REMOVE
 fn step_8() -> Unit raise {
   let t9 = @simp.rewrite_tac(@list.List([@arith_num.num_def(), @nums.numeral()]))
-  num_remove_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(@arith_num.num_const(), @misc_vars.n_var_num()), @misc_vars.n_var_num()), t9))
+  thm_store.set("NUM_REMOVE", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(@arith_num.num_const(), @misc_vars.n_var_num()), @misc_vars.n_var_num()), t9))
 }
-
-///|
-let num_remove_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_REMOVE")
 
 ///|
 /// `NUM_REMOVE` (not in the signature of its module)
 pub fn num_remove() -> @kernel.Thm {
-  num_remove_c.get()
+  thm_store.get("NUM_REMOVE")
 }
 
 ///|
@@ -145,16 +142,13 @@ fn step_9() -> Unit raise {
   let t11 = @tactics.try_tac(@int.arith_tac)
   let t20 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@lib.array_get(@arith_num.def_array(), 0)])), t11), t19), @int.arith_tac)
   let t10 = @basics.mk_binop(@misc_vars.mul_op_num(), base_const(), @misc_vars.n_var_num())
-  b0_thm_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), t10), t20))
+  thm_store.set("b0_thm", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), t10), t20))
 }
-
-///|
-let b0_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("b0_thm")
 
 ///|
 /// `b0_thm` (not in the signature of its module)
 pub fn b0_thm() -> @kernel.Thm {
-  b0_thm_c.get()
+  thm_store.get("b0_thm")
 }
 
 ///|
@@ -268,62 +262,50 @@ pub fn mk_float(x : Int64) -> ((Int64) -> @kernel.Term raise) raise {
 ///|
 /// NUM_EXP_EXP'
 fn step_13() -> Unit raise {
-  num_exp_exp_p_c.set(@bool.spec_all(@num_exp_theory.num_exp_exp()))
+  thm_store.set("NUM_EXP_EXP'", @bool.spec_all(@num_exp_theory.num_exp_exp()))
 }
-
-///|
-let num_exp_exp_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_EXP'")
 
 ///|
 /// `NUM_EXP_EXP'` (not in the signature of its module)
 pub fn num_exp_exp_p() -> @kernel.Thm {
-  num_exp_exp_p_c.get()
+  thm_store.get("NUM_EXP_EXP'")
 }
 
 ///|
 /// NUM_EXP_0'
 fn step_14() -> Unit raise {
   let t32 = @simp.rewrite_rule(@list.List([@nums.numeral()]))
-  num_exp_0_p_c.set(@bool.spec_all(t32(@num_exp_theory.num_exp_0())))
+  thm_store.set("NUM_EXP_0'", @bool.spec_all(t32(@num_exp_theory.num_exp_0())))
 }
-
-///|
-let num_exp_0_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_0'")
 
 ///|
 /// `NUM_EXP_0'` (not in the signature of its module)
 pub fn num_exp_0_p() -> @kernel.Thm {
-  num_exp_0_p_c.get()
+  thm_store.get("NUM_EXP_0'")
 }
 
 ///|
 /// NUM_EXP_LE'
 fn step_15() -> Unit raise {
-  num_exp_le_p_c.set(@bool.undisch_all(@bool.spec_all(@num_exp_theory.num_exp_le())))
+  thm_store.set("NUM_EXP_LE'", @bool.undisch_all(@bool.spec_all(@num_exp_theory.num_exp_le())))
 }
-
-///|
-let num_exp_le_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LE'")
 
 ///|
 /// `NUM_EXP_LE'` (not in the signature of its module)
 pub fn num_exp_le_p() -> @kernel.Thm {
-  num_exp_le_p_c.get()
+  thm_store.get("NUM_EXP_LE'")
 }
 
 ///|
 /// NUM_EXP_LT'
 fn step_16() -> Unit raise {
-  num_exp_lt_p_c.set(@bool.undisch_all(@bool.spec_all(@num_exp_theory.num_exp_lt())))
+  thm_store.set("NUM_EXP_LT'", @bool.undisch_all(@bool.spec_all(@num_exp_theory.num_exp_lt())))
 }
-
-///|
-let num_exp_lt_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LT'")
 
 ///|
 /// `NUM_EXP_LT'` (not in the signature of its module)
 pub fn num_exp_lt_p() -> @kernel.Thm {
-  num_exp_lt_p_c.get()
+  thm_store.get("NUM_EXP_LT'")
 }
 
 ///|
@@ -345,31 +327,25 @@ fn step_17() -> Unit raise {
   let t34 = @tactics.try_tac(@int.arith_tac)
   let t43 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@lib.array_get(@arith_num.def_array(), 0), @num_exp_theory.num_exp()])), t34), t42), @int.arith_tac)
   let t33 = @term_syntax.parse_term("num_exp((n : Num), 1)")
-  normal_lemma1_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), t33), t43))
+  thm_store.set("normal_lemma1", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), t33), t43))
 }
-
-///|
-let normal_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("normal_lemma1")
 
 ///|
 /// `normal_lemma1` (not in the signature of its module)
 pub fn normal_lemma1() -> @kernel.Thm {
-  normal_lemma1_c.get()
+  thm_store.get("normal_lemma1")
 }
 
 ///|
 /// NORMAL_LEMMA1
 fn step_18() -> Unit raise {
-  normal_lemma1_v1_c.set(@arith_nat.numerals_to_num(normal_lemma1()))
+  thm_store.set("NORMAL_LEMMA1", @arith_nat.numerals_to_num(normal_lemma1()))
 }
-
-///|
-let normal_lemma1_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMAL_LEMMA1")
 
 ///|
 /// `NORMAL_LEMMA1` (not in the signature of its module)
 pub fn normal_lemma1_v1() -> @kernel.Thm {
-  normal_lemma1_v1_c.get()
+  thm_store.get("NORMAL_LEMMA1")
 }
 
 ///|
@@ -377,16 +353,13 @@ pub fn normal_lemma1_v1() -> @kernel.Thm {
 fn step_19() -> Unit raise {
   let t45 = @tactics.then_tac(@simp.rewrite_tac(@list.List([normal_lemma1(), @num_exp_theory.num_exp_exp()])), @int.arith_tac)
   let t44 = @term_syntax.parse_term("num_exp((n : Num), SUC((e : Num)))")
-  normal_lemma2_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @term_syntax.parse_term("num_exp((n : Num), (e : Num))")), t44), t45))
+  thm_store.set("normal_lemma2", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @term_syntax.parse_term("num_exp((n : Num), (e : Num))")), t44), t45))
 }
-
-///|
-let normal_lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("normal_lemma2")
 
 ///|
 /// `normal_lemma2` (not in the signature of its module)
 pub fn normal_lemma2() -> @kernel.Thm {
-  normal_lemma2_c.get()
+  thm_store.get("normal_lemma2")
 }
 
 ///|
@@ -463,48 +436,39 @@ pub fn to_num_exp(x60 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// SYM_NUM_EXP_0'
 fn step_20() -> Unit raise {
-  sym_num_exp_0_p_c.set(@equal.sym(num_exp_0_p()))
+  thm_store.set("SYM_NUM_EXP_0'", @equal.sym(num_exp_0_p()))
 }
-
-///|
-let sym_num_exp_0_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYM_NUM_EXP_0'")
 
 ///|
 /// `SYM_NUM_EXP_0'` (not in the signature of its module)
 pub fn sym_num_exp_0_p() -> @kernel.Thm {
-  sym_num_exp_0_p_c.get()
+  thm_store.get("SYM_NUM_EXP_0'")
 }
 
 ///|
 /// NUM_EXP_n0
 fn step_21() -> Unit raise {
   let t61 = @simp.rewrite_tac(@list.List([@num_exp_theory.num_exp(), @arith.mult_clauses()]))
-  num_exp_n0_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Num, num_exp(0, e) == 0"), t61))
+  thm_store.set("NUM_EXP_n0", @tactics.prove(@term_syntax.parse_term("∀ e : Num, num_exp(0, e) == 0"), t61))
 }
-
-///|
-let num_exp_n0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_n0")
 
 ///|
 /// `NUM_EXP_n0` (not in the signature of its module)
 pub fn num_exp_n0() -> @kernel.Thm {
-  num_exp_n0_c.get()
+  thm_store.get("NUM_EXP_n0")
 }
 
 ///|
 /// NUM_EXP_n0'
 fn step_22() -> Unit raise {
   let t62 = @simp.rewrite_rule(@list.List([@nums.numeral()]))
-  num_exp_n0_p_c.set(t62(@bool.spec_all(num_exp_n0())))
+  thm_store.set("NUM_EXP_n0'", t62(@bool.spec_all(num_exp_n0())))
 }
-
-///|
-let num_exp_n0_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_n0'")
 
 ///|
 /// `NUM_EXP_n0'` (not in the signature of its module)
 pub fn num_exp_n0_p() -> @kernel.Thm {
-  num_exp_n0_p_c.get()
+  thm_store.get("NUM_EXP_n0'")
 }
 
 ///|
@@ -522,18 +486,15 @@ fn step_23() -> Unit raise {
   let t64 = @kernel.mk_comb(b0_const(), @term_syntax.parse_term("num_exp((n : Num), PRE((e : Num)))"))
   let t65 = @basics.mk_eq(@term_syntax.parse_term("num_exp((n : Num), (e : Num))"), t64)
   let t75 = (@bool.mk_imp(@term_syntax.parse_term("((e : Num) == _0) == false"), t65), t74)
-  num_exp_denorm_c.set(@bool.undisch_all((fn(x63 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("NUM_EXP_DENORM", @bool.undisch_all((fn(x63 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x63.0, x63.1)
   })(t75)))
 }
 
 ///|
-let num_exp_denorm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_DENORM")
-
-///|
 /// `NUM_EXP_DENORM` (not in the signature of its module)
 pub fn num_exp_denorm() -> @kernel.Thm {
-  num_exp_denorm_c.get()
+  thm_store.get("NUM_EXP_DENORM")
 }
 
 ///|
@@ -771,34 +732,28 @@ fn step_32() -> Unit raise {
 ///|
 /// LE_REFL'
 fn step_33() -> Unit raise {
-  le_refl_p_c.set(@bool.spec_all(@arith.le_refl()))
+  thm_store.set("LE_REFL'", @bool.spec_all(@arith.le_refl()))
 }
-
-///|
-let le_refl_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_REFL'")
 
 ///|
 /// `LE_REFL'` (not in the signature of its module)
 pub fn le_refl_p() -> @kernel.Thm {
-  le_refl_p_c.get()
+  thm_store.get("LE_REFL'")
 }
 
 ///|
 /// LE_TRANS'
 fn step_34() -> Unit raise {
   let t110 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  le_trans_p_c.set((fn(x109 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("LE_TRANS'", (fn(x109 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(@bool.spec_all(x109))
   })(t110(@arith.le_trans())))
 }
 
 ///|
-let le_trans_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_TRANS'")
-
-///|
 /// `LE_TRANS'` (not in the signature of its module)
 pub fn le_trans_p() -> @kernel.Thm {
-  le_trans_p_c.get()
+  thm_store.get("LE_TRANS'")
 }
 
 ///|
@@ -834,62 +789,50 @@ pub fn lo_num_conv(x111 : Int64, x112 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// N_LT_SUC
 fn step_35() -> Unit raise {
-  n_lt_suc_c.set(@int.arith_rule(@term_syntax.parse_term("(n : Num) < SUC(n)")))
+  thm_store.set("N_LT_SUC", @int.arith_rule(@term_syntax.parse_term("(n : Num) < SUC(n)")))
 }
-
-///|
-let n_lt_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("N_LT_SUC")
 
 ///|
 /// `N_LT_SUC` (not in the signature of its module)
 pub fn n_lt_suc() -> @kernel.Thm {
-  n_lt_suc_c.get()
+  thm_store.get("N_LT_SUC")
 }
 
 ///|
 /// LT_IMP_LE'
 fn step_36() -> Unit raise {
-  lt_imp_le_p_c.set(@bool.undisch_all(@bool.spec_all(@arith.lt_imp_le())))
+  thm_store.set("LT_IMP_LE'", @bool.undisch_all(@bool.spec_all(@arith.lt_imp_le())))
 }
-
-///|
-let lt_imp_le_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LT_IMP_LE'")
 
 ///|
 /// `LT_IMP_LE'` (not in the signature of its module)
 pub fn lt_imp_le_p() -> @kernel.Thm {
-  lt_imp_le_p_c.get()
+  thm_store.get("LT_IMP_LE'")
 }
 
 ///|
 /// N_LT_SUC
 fn step_37() -> Unit raise {
-  n_lt_suc_v1_c.set(@int.arith_rule(@term_syntax.parse_term("(n : Num) < SUC(n)")))
+  thm_store.set("N_LT_SUC#v1", @int.arith_rule(@term_syntax.parse_term("(n : Num) < SUC(n)")))
 }
-
-///|
-let n_lt_suc_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("N_LT_SUC")
 
 ///|
 /// `N_LT_SUC` (not in the signature of its module)
 pub fn n_lt_suc_v1() -> @kernel.Thm {
-  n_lt_suc_v1_c.get()
+  thm_store.get("N_LT_SUC#v1")
 }
 
 ///|
 /// LT_LE_TRANS
 fn step_38() -> Unit raise {
   let t115 = @term_syntax.parse_term("(n : Num) < (e : Num) → e <= (m : Num) → n < m")
-  lt_le_trans_c.set(@bool.undisch_all(@int.arith_rule(t115)))
+  thm_store.set("LT_LE_TRANS", @bool.undisch_all(@int.arith_rule(t115)))
 }
-
-///|
-let lt_le_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LT_LE_TRANS")
 
 ///|
 /// `LT_LE_TRANS` (not in the signature of its module)
 pub fn lt_le_trans() -> @kernel.Thm {
-  lt_le_trans_c.get()
+  thm_store.get("LT_LE_TRANS")
 }
 
 ///|
@@ -1131,61 +1074,49 @@ pub fn transform(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// NUM_EXP_LT1_EQ'
 fn step_40() -> Unit raise {
-  num_exp_lt1_eq_p_c.set(transform(@num_exp_theory.num_exp_lt1_eq()))
+  thm_store.set("NUM_EXP_LT1_EQ'", transform(@num_exp_theory.num_exp_lt1_eq()))
 }
-
-///|
-let num_exp_lt1_eq_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LT1_EQ'")
 
 ///|
 /// `NUM_EXP_LT1_EQ'` (not in the signature of its module)
 pub fn num_exp_lt1_eq_p() -> @kernel.Thm {
-  num_exp_lt1_eq_p_c.get()
+  thm_store.get("NUM_EXP_LT1_EQ'")
 }
 
 ///|
 /// NUM_EXP_LT2_EQ'
 fn step_41() -> Unit raise {
-  num_exp_lt2_eq_p_c.set(transform(@num_exp_theory.num_exp_lt2_eq()))
+  thm_store.set("NUM_EXP_LT2_EQ'", transform(@num_exp_theory.num_exp_lt2_eq()))
 }
-
-///|
-let num_exp_lt2_eq_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LT2_EQ'")
 
 ///|
 /// `NUM_EXP_LT2_EQ'` (not in the signature of its module)
 pub fn num_exp_lt2_eq_p() -> @kernel.Thm {
-  num_exp_lt2_eq_p_c.get()
+  thm_store.get("NUM_EXP_LT2_EQ'")
 }
 
 ///|
 /// NUM_EXP_LE1_EQ'
 fn step_42() -> Unit raise {
-  num_exp_le1_eq_p_c.set(transform(@num_exp_theory.num_exp_le1_eq()))
+  thm_store.set("NUM_EXP_LE1_EQ'", transform(@num_exp_theory.num_exp_le1_eq()))
 }
-
-///|
-let num_exp_le1_eq_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LE1_EQ'")
 
 ///|
 /// `NUM_EXP_LE1_EQ'` (not in the signature of its module)
 pub fn num_exp_le1_eq_p() -> @kernel.Thm {
-  num_exp_le1_eq_p_c.get()
+  thm_store.get("NUM_EXP_LE1_EQ'")
 }
 
 ///|
 /// NUM_EXP_LE2_EQ'
 fn step_43() -> Unit raise {
-  num_exp_le2_eq_p_c.set(transform(@num_exp_theory.num_exp_le2_eq()))
+  thm_store.set("NUM_EXP_LE2_EQ'", transform(@num_exp_theory.num_exp_le2_eq()))
 }
-
-///|
-let num_exp_le2_eq_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LE2_EQ'")
 
 ///|
 /// `NUM_EXP_LE2_EQ'` (not in the signature of its module)
 pub fn num_exp_le2_eq_p() -> @kernel.Thm {
-  num_exp_le2_eq_p_c.get()
+  thm_store.get("NUM_EXP_LE2_EQ'")
 }
 
 ///|
@@ -1247,16 +1178,13 @@ pub fn num_exp_le(x153 : @kernel.Term, x154 : @kernel.Term) -> @kernel.Thm raise
 ///|
 /// NUM_EXP_MUL'
 fn step_44() -> Unit raise {
-  num_exp_mul_p_c.set(@bool.spec_all(@num_exp_theory.num_exp_mul()))
+  thm_store.set("NUM_EXP_MUL'", @bool.spec_all(@num_exp_theory.num_exp_mul()))
 }
-
-///|
-let num_exp_mul_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_MUL'")
 
 ///|
 /// `NUM_EXP_MUL'` (not in the signature of its module)
 pub fn num_exp_mul_p() -> @kernel.Thm {
-  num_exp_mul_p_c.get()
+  thm_store.get("NUM_EXP_MUL'")
 }
 
 ///|
@@ -1279,31 +1207,25 @@ pub fn num_exp_mul(x155 : @kernel.Term, x156 : @kernel.Term) -> @kernel.Thm rais
 ///|
 /// NUM_EXP_ADD'
 fn step_45() -> Unit raise {
-  num_exp_add_p_c.set(@bool.undisch_all(@bool.spec_all(@num_exp_theory.num_exp_add())))
+  thm_store.set("NUM_EXP_ADD'", @bool.undisch_all(@bool.spec_all(@num_exp_theory.num_exp_add())))
 }
-
-///|
-let num_exp_add_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_ADD'")
 
 ///|
 /// `NUM_EXP_ADD'` (not in the signature of its module)
 pub fn num_exp_add_p() -> @kernel.Thm {
-  num_exp_add_p_c.get()
+  thm_store.get("NUM_EXP_ADD'")
 }
 
 ///|
 /// ADD_COMM
 fn step_46() -> Unit raise {
-  add_comm_c.set(@int.arith_rule(@term_syntax.parse_term("(m : Num) + (n : Num) == n + m")))
+  thm_store.set("ADD_COMM", @int.arith_rule(@term_syntax.parse_term("(m : Num) + (n : Num) == n + m")))
 }
-
-///|
-let add_comm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADD_COMM")
 
 ///|
 /// `ADD_COMM` (not in the signature of its module)
 pub fn add_comm() -> @kernel.Thm {
-  add_comm_c.get()
+  thm_store.get("ADD_COMM")
 }
 
 ///|
@@ -1343,72 +1265,60 @@ pub fn num_exp_add(x157 : @kernel.Term, x158 : @kernel.Term) -> @kernel.Thm rais
 /// NUM_EXP_SUB1'
 fn step_47() -> Unit raise {
   let t159 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  num_exp_sub1_p_c.set((fn(x160 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("NUM_EXP_SUB1'", (fn(x160 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t159(x160))
   })(@bool.spec_all(@num_exp_theory.num_exp_sub1())))
 }
 
 ///|
-let num_exp_sub1_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_SUB1'")
-
-///|
 /// `NUM_EXP_SUB1'` (not in the signature of its module)
 pub fn num_exp_sub1_p() -> @kernel.Thm {
-  num_exp_sub1_p_c.get()
+  thm_store.get("NUM_EXP_SUB1'")
 }
 
 ///|
 /// NUM_EXP_SUB2'
 fn step_48() -> Unit raise {
   let t161 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  num_exp_sub2_p_c.set((fn(x162 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("NUM_EXP_SUB2'", (fn(x162 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t161(x162))
   })(@bool.spec_all(@num_exp_theory.num_exp_sub2())))
 }
 
 ///|
-let num_exp_sub2_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_SUB2'")
-
-///|
 /// `NUM_EXP_SUB2'` (not in the signature of its module)
 pub fn num_exp_sub2_p() -> @kernel.Thm {
-  num_exp_sub2_p_c.get()
+  thm_store.get("NUM_EXP_SUB2'")
 }
 
 ///|
 /// NUM_EXP_LE1'
 fn step_49() -> Unit raise {
   let t163 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  num_exp_le1_p_c.set((fn(x164 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("NUM_EXP_LE1'", (fn(x164 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t163(x164))
   })(@bool.spec_all(@num_exp_theory.num_exp_le1())))
 }
 
 ///|
-let num_exp_le1_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LE1'")
-
-///|
 /// `NUM_EXP_LE1'` (not in the signature of its module)
 pub fn num_exp_le1_p() -> @kernel.Thm {
-  num_exp_le1_p_c.get()
+  thm_store.get("NUM_EXP_LE1'")
 }
 
 ///|
 /// NUM_EXP_LE2'
 fn step_50() -> Unit raise {
   let t165 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  num_exp_le2_p_c.set((fn(x166 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("NUM_EXP_LE2'", (fn(x166 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t165(x166))
   })(@bool.spec_all(@num_exp_theory.num_exp_le2())))
 }
 
 ///|
-let num_exp_le2_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LE2'")
-
-///|
 /// `NUM_EXP_LE2'` (not in the signature of its module)
 pub fn num_exp_le2_p() -> @kernel.Thm {
-  num_exp_le2_p_c.get()
+  thm_store.get("NUM_EXP_LE2'")
 }
 
 ///|
@@ -1484,7 +1394,7 @@ fn step_51() -> Unit raise {
   let t177 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
   let t175 = @simp.pure_once_rewrite_rule(@list.List([@int.arith_rule(@term_syntax.parse_term("!((x : Num) == 0) == ((x == 0) == false)"))]))
   let t173 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
-  num_exp_div1_p_c.set((fn(x176 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("NUM_EXP_DIV1'", (fn(x176 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x174 : @kernel.Thm) -> @kernel.Thm raise {
       @bool.undisch_all(t173(x174))
     })(t175(x176))
@@ -1492,12 +1402,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let num_exp_div1_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_DIV1'")
-
-///|
 /// `NUM_EXP_DIV1'` (not in the signature of its module)
 pub fn num_exp_div1_p() -> @kernel.Thm {
-  num_exp_div1_p_c.get()
+  thm_store.get("NUM_EXP_DIV1'")
 }
 
 ///|
@@ -1506,7 +1413,7 @@ fn step_52() -> Unit raise {
   let t182 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
   let t180 = @simp.pure_once_rewrite_rule(@list.List([@int.arith_rule(@term_syntax.parse_term("!((x : Num) == 0) == ((x == 0) == false)"))]))
   let t178 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
-  num_exp_div2_p_c.set((fn(x181 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("NUM_EXP_DIV2'", (fn(x181 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x179 : @kernel.Thm) -> @kernel.Thm raise {
       @bool.undisch_all(t178(x179))
     })(t180(x181))
@@ -1514,12 +1421,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let num_exp_div2_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_DIV2'")
-
-///|
 /// `NUM_EXP_DIV2'` (not in the signature of its module)
 pub fn num_exp_div2_p() -> @kernel.Thm {
-  num_exp_div2_p_c.get()
+  thm_store.get("NUM_EXP_DIV2'")
 }
 
 ///|
@@ -1621,16 +1525,13 @@ pub fn[TA, TB] num_exp_op_hi_lt(x198 : Int64, x199 : (TB) -> ((TA) -> @kernel.Th
 ///|
 /// mod_plus
 fn step_53() -> Unit raise {
-  mod_plus_c.set(@pair.new_definition(@term_syntax.parse_term("(mod_plus : (Bool, Bool) -> Bool)((s1 : Bool), (s2 : Bool)) == (!(s1 && s2) && (s1 || s2))")))
+  thm_store.set("mod_plus", @pair.new_definition(@term_syntax.parse_term("(mod_plus : (Bool, Bool) -> Bool)((s1 : Bool), (s2 : Bool)) == (!(s1 && s2) && (s1 || s2))")))
 }
-
-///|
-let mod_plus_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mod_plus")
 
 ///|
 /// `mod_plus` (not in the signature of its module)
 pub fn mod_plus() -> @kernel.Thm {
-  mod_plus_c.get()
+  thm_store.get("mod_plus")
 }
 
 ///|
@@ -1640,16 +1541,13 @@ fn step_54() -> Unit raise {
   let t203 = @tactics.match_mp_tac(@real.real_lt_inv())
   let t202 = @tactics.match_mp_tac(@real.real_lt_rmul_eq())
   let t205 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float(), @equal.gsym(@real.real_of_num_lt()), @realax.real_mul_lid(), @realax.real_div()])), t202), t203), t204), @int.arith_tac)
-  float_lt_ff_c.set(@tactics.prove(@term_syntax.parse_term("(float_num(false, (n1 : Num), (e1 : Num)) < float_num(false, (n2 : Num), (e2 : Num))) == (num_exp(n1, e1) < num_exp(n2, e2))"), t205))
+  thm_store.set("FLOAT_LT_FF", @tactics.prove(@term_syntax.parse_term("(float_num(false, (n1 : Num), (e1 : Num)) < float_num(false, (n2 : Num), (e2 : Num))) == (num_exp(n1, e1) < num_exp(n2, e2))"), t205))
 }
-
-///|
-let float_lt_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LT_FF")
 
 ///|
 /// `FLOAT_LT_FF` (not in the signature of its module)
 pub fn float_lt_ff() -> @kernel.Thm {
-  float_lt_ff_c.get()
+  thm_store.get("FLOAT_LT_FF")
 }
 
 ///|
@@ -1657,16 +1555,13 @@ pub fn float_lt_ff() -> @kernel.Thm {
 fn step_55() -> Unit raise {
   let t206 = @simp.rewrite_tac(@list.List([float_lt_ff()]))
   let t207 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t(), @calc_rat.real_arith(@term_syntax.parse_term("(-(a : Real) < -(b : Real)) == (b < a)"))])), t206)
-  float_lt_tt_c.set(@tactics.prove(@term_syntax.parse_term("(float_num(true, (n1 : Num), (e1 : Num)) < float_num(true, (n2 : Num), (e2 : Num))) == (num_exp(n2, e2) < num_exp(n1, e1))"), t207))
+  thm_store.set("FLOAT_LT_TT", @tactics.prove(@term_syntax.parse_term("(float_num(true, (n1 : Num), (e1 : Num)) < float_num(true, (n2 : Num), (e2 : Num))) == (num_exp(n2, e2) < num_exp(n1, e1))"), t207))
 }
-
-///|
-let float_lt_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LT_TT")
 
 ///|
 /// `FLOAT_LT_TT` (not in the signature of its module)
 pub fn float_lt_tt() -> @kernel.Thm {
-  float_lt_tt_c.get()
+  thm_store.get("FLOAT_LT_TT")
 }
 
 ///|
@@ -1676,16 +1571,13 @@ fn step_56() -> Unit raise {
   let t210 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n1 : Num)"), t209]), @float_theory.float_f_pos()))
   let t208 = @term_syntax.parse_term("(e2 : Num)")
   let t211 = @tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n2 : Num)"), t208]), @float_theory.float_t_neg())), t210), @calc_rat.real_arith_tac)
-  float_lt_ft_c.set(@tactics.prove(@term_syntax.parse_term("(float_num(false, (n1 : Num), (e1 : Num)) < float_num(true, (n2 : Num), (e2 : Num))) == false"), t211))
+  thm_store.set("FLOAT_LT_FT", @tactics.prove(@term_syntax.parse_term("(float_num(false, (n1 : Num), (e1 : Num)) < float_num(true, (n2 : Num), (e2 : Num))) == false"), t211))
 }
-
-///|
-let float_lt_ft_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LT_FT")
 
 ///|
 /// `FLOAT_LT_FT` (not in the signature of its module)
 pub fn float_lt_ft() -> @kernel.Thm {
-  float_lt_ft_c.get()
+  thm_store.get("FLOAT_LT_FT")
 }
 
 ///|
@@ -1704,18 +1596,15 @@ fn step_57() -> Unit raise {
   let t222 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("true"), t214, t213]), @float_theory.float_eq_0())), t217), t218), t221), @calc_rat.real_arith_tac)
   let t223 = (@term_syntax.parse_term("(float_num(true, 0, (e1 : Num)) < float_num(false, 0, (e2 : Num))) == false"), t222)
   let t224 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
-  float_lt_tf_00_c.set(t224((fn(x212 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_LT_TF_00", t224((fn(x212 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x212.0, x212.1)
   })(t223)))
 }
 
 ///|
-let float_lt_tf_00_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LT_TF_00")
-
-///|
 /// `FLOAT_LT_TF_00` (not in the signature of its module)
 pub fn float_lt_tf_00() -> @kernel.Thm {
-  float_lt_tf_00_c.get()
+  thm_store.get("FLOAT_LT_TF_00")
 }
 
 ///|
@@ -1727,7 +1616,7 @@ fn step_58() -> Unit raise {
   let t231 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("(a : Real) < real_of_num(0) && real_of_num(0) <= (b : Real) → (a < b) == true")))), t228), t229), t230)
   let t232 = (@term_syntax.parse_term("((n1 : Num) == 0) == false → (float_num(true, n1, (e1 : Num)) < float_num(false, (n2 : Num), (e2 : Num))) == true"), t231)
   let t225 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
-  float_lt_tf_1_c.set((fn(x226 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_LT_TF_1", (fn(x226 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t225(x226))
   })((fn(x227 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x227.0, x227.1)
@@ -1735,12 +1624,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let float_lt_tf_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LT_TF_1")
-
-///|
 /// `FLOAT_LT_TF_1` (not in the signature of its module)
 pub fn float_lt_tf_1() -> @kernel.Thm {
-  float_lt_tf_1_c.get()
+  thm_store.get("FLOAT_LT_TF_1")
 }
 
 ///|
@@ -1752,7 +1638,7 @@ fn step_59() -> Unit raise {
   let t239 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("(a : Real) <= real_of_num(0) && real_of_num(0) < (b : Real) → (a < b) == true")))), t236), t237), t238)
   let t240 = (@term_syntax.parse_term("((n2 : Num) == 0) == false → (float_num(true, (n1 : Num), (e1 : Num)) < float_num(false, n2, (e2 : Num))) == true"), t239)
   let t233 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
-  float_lt_tf_2_c.set((fn(x234 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_LT_TF_2", (fn(x234 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t233(x234))
   })((fn(x235 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x235.0, x235.1)
@@ -1760,28 +1646,22 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let float_lt_tf_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LT_TF_2")
-
-///|
 /// `FLOAT_LT_TF_2` (not in the signature of its module)
 pub fn float_lt_tf_2() -> @kernel.Thm {
-  float_lt_tf_2_c.get()
+  thm_store.get("FLOAT_LT_TF_2")
 }
 
 ///|
 /// FLOAT_F_LT_0
 fn step_60() -> Unit raise {
   let t241 = @tactics.then_tac(@tactics.mp_tac(@bool.spec_all(@float_theory.float_f_pos())), @calc_rat.real_arith_tac)
-  float_f_lt_0_c.set(@tactics.prove(@term_syntax.parse_term("(float_num(false, (n : Num), (e : Num)) < real_of_num(0)) == false"), t241))
+  thm_store.set("FLOAT_F_LT_0", @tactics.prove(@term_syntax.parse_term("(float_num(false, (n : Num), (e : Num)) < real_of_num(0)) == false"), t241))
 }
-
-///|
-let float_f_lt_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_F_LT_0")
 
 ///|
 /// `FLOAT_F_LT_0` (not in the signature of its module)
 pub fn float_f_lt_0() -> @kernel.Thm {
-  float_f_lt_0_c.get()
+  thm_store.get("FLOAT_F_LT_0")
 }
 
 ///|
@@ -1791,18 +1671,15 @@ fn step_61() -> Unit raise {
   let t246 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((a : Real) < real_of_num(0)) == (a <= real_of_num(0) && !(a == real_of_num(0)))"))])), t245), @int.arith_tac)
   let t247 = (@term_syntax.parse_term("(float_num(true, (n : Num), (e : Num)) < real_of_num(0)) == (0 < n)"), t246)
   let t242 = @equal.rand_conv(@simp.rewrite_conv(@list.List([@nums.numeral()])))
-  float_t_lt_0_c.set(((x243 : @kernel.Thm) => @equal.conv_rule(t242, x243))((fn(x244 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_T_LT_0", ((x243 : @kernel.Thm) => @equal.conv_rule(t242, x243))((fn(x244 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x244.0, x244.1)
   })(t247)))
 }
 
 ///|
-let float_t_lt_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_T_LT_0")
-
-///|
 /// `FLOAT_T_LT_0` (not in the signature of its module)
 pub fn float_t_lt_0() -> @kernel.Thm {
-  float_t_lt_0_c.get()
+  thm_store.get("FLOAT_T_LT_0")
 }
 
 ///|
@@ -1812,34 +1689,28 @@ fn step_62() -> Unit raise {
   let t252 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(0) < (a : Real)) == (real_of_num(0) <= a && !(a == real_of_num(0)))"))])), t251), @int.arith_tac)
   let t253 = (@term_syntax.parse_term("(real_of_num(0) < float_num(false, (n : Num), (e : Num))) == (0 < n)"), t252)
   let t248 = @equal.rand_conv(@simp.rewrite_conv(@list.List([@nums.numeral()])))
-  float_f_gt_0_c.set(((x249 : @kernel.Thm) => @equal.conv_rule(t248, x249))((fn(x250 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_F_GT_0", ((x249 : @kernel.Thm) => @equal.conv_rule(t248, x249))((fn(x250 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x250.0, x250.1)
   })(t253)))
 }
 
 ///|
-let float_f_gt_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_F_GT_0")
-
-///|
 /// `FLOAT_F_GT_0` (not in the signature of its module)
 pub fn float_f_gt_0() -> @kernel.Thm {
-  float_f_gt_0_c.get()
+  thm_store.get("FLOAT_F_GT_0")
 }
 
 ///|
 /// FLOAT_T_GT_0
 fn step_63() -> Unit raise {
   let t254 = @tactics.then_tac(@tactics.mp_tac(@bool.spec_all(@float_theory.float_t_neg())), @calc_rat.real_arith_tac)
-  float_t_gt_0_c.set(@tactics.prove(@term_syntax.parse_term("(real_of_num(0) < float_num(true, (n : Num), (e : Num))) == false"), t254))
+  thm_store.set("FLOAT_T_GT_0", @tactics.prove(@term_syntax.parse_term("(real_of_num(0) < float_num(true, (n : Num), (e : Num))) == false"), t254))
 }
-
-///|
-let float_t_gt_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_T_GT_0")
 
 ///|
 /// `FLOAT_T_GT_0` (not in the signature of its module)
 pub fn float_t_gt_0() -> @kernel.Thm {
-  float_t_gt_0_c.get()
+  thm_store.get("FLOAT_T_GT_0")
 }
 
 ///|
@@ -1936,16 +1807,13 @@ fn step_64() -> Unit raise {
   let t271 = @tactics.match_mp_tac(@real.real_lt_inv())
   let t270 = @tactics.match_mp_tac(@real.real_le_rmul_eq())
   let t273 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float(), @equal.gsym(@realax.real_of_num_le()), @realax.real_mul_lid(), @realax.real_div()])), t270), t271), t272), @int.arith_tac)
-  float_le_ff_c.set(@tactics.prove(@term_syntax.parse_term("(float_num(false, (n1 : Num), (e1 : Num)) <= float_num(false, (n2 : Num), (e2 : Num))) == (num_exp(n1, e1) <= num_exp(n2, e2))"), t273))
+  thm_store.set("FLOAT_LE_FF", @tactics.prove(@term_syntax.parse_term("(float_num(false, (n1 : Num), (e1 : Num)) <= float_num(false, (n2 : Num), (e2 : Num))) == (num_exp(n1, e1) <= num_exp(n2, e2))"), t273))
 }
-
-///|
-let float_le_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LE_FF")
 
 ///|
 /// `FLOAT_LE_FF` (not in the signature of its module)
 pub fn float_le_ff() -> @kernel.Thm {
-  float_le_ff_c.get()
+  thm_store.get("FLOAT_LE_FF")
 }
 
 ///|
@@ -1953,16 +1821,13 @@ pub fn float_le_ff() -> @kernel.Thm {
 fn step_65() -> Unit raise {
   let t274 = @simp.rewrite_tac(@list.List([float_le_ff()]))
   let t275 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t(), @calc_rat.real_arith(@term_syntax.parse_term("(-(a : Real) <= -(b : Real)) == (b <= a)"))])), t274)
-  float_le_tt_c.set(@tactics.prove(@term_syntax.parse_term("(float_num(true, (n1 : Num), (e1 : Num)) <= float_num(true, (n2 : Num), (e2 : Num))) == (num_exp(n2, e2) <= num_exp(n1, e1))"), t275))
+  thm_store.set("FLOAT_LE_TT", @tactics.prove(@term_syntax.parse_term("(float_num(true, (n1 : Num), (e1 : Num)) <= float_num(true, (n2 : Num), (e2 : Num))) == (num_exp(n2, e2) <= num_exp(n1, e1))"), t275))
 }
-
-///|
-let float_le_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LE_TT")
 
 ///|
 /// `FLOAT_LE_TT` (not in the signature of its module)
 pub fn float_le_tt() -> @kernel.Thm {
-  float_le_tt_c.get()
+  thm_store.get("FLOAT_LE_TT")
 }
 
 ///|
@@ -1972,16 +1837,13 @@ fn step_66() -> Unit raise {
   let t278 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n2 : Num)"), t277]), @float_theory.float_f_pos()))
   let t276 = @term_syntax.parse_term("(e1 : Num)")
   let t279 = @tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n1 : Num)"), t276]), @float_theory.float_t_neg())), t278), @calc_rat.real_arith_tac)
-  float_le_tf_c.set(@tactics.prove(@term_syntax.parse_term("(float_num(true, (n1 : Num), (e1 : Num)) <= float_num(false, (n2 : Num), (e2 : Num))) == true"), t279))
+  thm_store.set("FLOAT_LE_TF", @tactics.prove(@term_syntax.parse_term("(float_num(true, (n1 : Num), (e1 : Num)) <= float_num(false, (n2 : Num), (e2 : Num))) == true"), t279))
 }
-
-///|
-let float_le_tf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LE_TF")
 
 ///|
 /// `FLOAT_LE_TF` (not in the signature of its module)
 pub fn float_le_tf() -> @kernel.Thm {
-  float_le_tf_c.get()
+  thm_store.get("FLOAT_LE_TF")
 }
 
 ///|
@@ -2005,16 +1867,13 @@ fn step_67() -> Unit raise {
     }
   })), t287), t288), t292])
   let t294 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realarith.real_le_lt(), float_lt_ft()])), @tactics.eq_tac), t293)
-  float_le_ft_c.set(@tactics.prove(@term_syntax.parse_term("(float_num(false, (n1 : Num), (e1 : Num)) <= float_num(true, (n2 : Num), (e2 : Num))) == (n1 == 0 && n2 == 0)"), t294))
+  thm_store.set("FLOAT_LE_FT", @tactics.prove(@term_syntax.parse_term("(float_num(false, (n1 : Num), (e1 : Num)) <= float_num(true, (n2 : Num), (e2 : Num))) == (n1 == 0 && n2 == 0)"), t294))
 }
-
-///|
-let float_le_ft_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LE_FT")
 
 ///|
 /// `FLOAT_LE_FT` (not in the signature of its module)
 pub fn float_le_ft() -> @kernel.Thm {
-  float_le_ft_c.get()
+  thm_store.get("FLOAT_LE_FT")
 }
 
 ///|
@@ -2023,18 +1882,15 @@ fn step_68() -> Unit raise {
   let t296 = @simp.rewrite_tac(@list.List([float_le_ft()]))
   let t297 = (@term_syntax.parse_term("(float_num(false, 0, (e1 : Num)) <= float_num(true, 0, (e2 : Num))) == true"), t296)
   let t298 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
-  float_le_ft_00_c.set(t298((fn(x295 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_LE_FT_00", t298((fn(x295 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x295.0, x295.1)
   })(t297)))
 }
 
 ///|
-let float_le_ft_00_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LE_FT_00")
-
-///|
 /// `FLOAT_LE_FT_00` (not in the signature of its module)
 pub fn float_le_ft_00() -> @kernel.Thm {
-  float_le_ft_00_c.get()
+  thm_store.get("FLOAT_LE_FT_00")
 }
 
 ///|
@@ -2043,7 +1899,7 @@ fn step_69() -> Unit raise {
   let t302 = @tactics.then_tac(@tactics.disch_tac, @simp.asm_rewrite_tac(@list.List([float_le_ft()])))
   let t303 = (@term_syntax.parse_term("((n1 : Num) == 0) == false → (float_num(false, n1, (e1 : Num)) <= float_num(true, (n2 : Num), (e2 : Num))) == false"), t302)
   let t299 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
-  float_le_ft_1_c.set((fn(x300 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_LE_FT_1", (fn(x300 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t299(x300))
   })((fn(x301 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x301.0, x301.1)
@@ -2051,12 +1907,9 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-let float_le_ft_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LE_FT_1")
-
-///|
 /// `FLOAT_LE_FT_1` (not in the signature of its module)
 pub fn float_le_ft_1() -> @kernel.Thm {
-  float_le_ft_1_c.get()
+  thm_store.get("FLOAT_LE_FT_1")
 }
 
 ///|
@@ -2065,7 +1918,7 @@ fn step_70() -> Unit raise {
   let t307 = @tactics.then_tac(@tactics.disch_tac, @simp.asm_rewrite_tac(@list.List([float_le_ft()])))
   let t308 = (@term_syntax.parse_term("((n2 : Num) == 0) == false → (float_num(false, (n1 : Num), (e1 : Num)) <= float_num(true, n2, (e2 : Num))) == false"), t307)
   let t304 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
-  float_le_ft_2_c.set((fn(x305 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_LE_FT_2", (fn(x305 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t304(x305))
   })((fn(x306 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x306.0, x306.1)
@@ -2073,12 +1926,9 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-let float_le_ft_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_LE_FT_2")
-
-///|
 /// `FLOAT_LE_FT_2` (not in the signature of its module)
 pub fn float_le_ft_2() -> @kernel.Thm {
-  float_le_ft_2_c.get()
+  thm_store.get("FLOAT_LE_FT_2")
 }
 
 ///|
@@ -2088,50 +1938,41 @@ fn step_71() -> Unit raise {
   let t313 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@bool.spec(@term_syntax.parse_term("false"), @float_theory.float_eq_0()))])), t312), @calc_rat.real_arith_tac)
   let t314 = (@term_syntax.parse_term("(float_num(false, (n : Num), (e : Num)) <= real_of_num(0)) == (n == 0)"), t313)
   let t309 = @equal.rand_conv(@simp.rewrite_conv(@list.List([@nums.numeral()])))
-  float_f_le_0_c.set(((x310 : @kernel.Thm) => @equal.conv_rule(t309, x310))((fn(x311 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_F_LE_0", ((x310 : @kernel.Thm) => @equal.conv_rule(t309, x310))((fn(x311 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x311.0, x311.1)
   })(t314)))
 }
 
 ///|
-let float_f_le_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_F_LE_0")
-
-///|
 /// `FLOAT_F_LE_0` (not in the signature of its module)
 pub fn float_f_le_0() -> @kernel.Thm {
-  float_f_le_0_c.get()
+  thm_store.get("FLOAT_F_LE_0")
 }
 
 ///|
 /// FLOAT_T_LE_0
 fn step_72() -> Unit raise {
   let t315 = @simp.rewrite_tac(@list.List([@float_theory.float_t_neg()]))
-  float_t_le_0_c.set(@tactics.prove(@term_syntax.parse_term("(float_num(true, (n : Num), (e : Num)) <= real_of_num(0)) == true"), t315))
+  thm_store.set("FLOAT_T_LE_0", @tactics.prove(@term_syntax.parse_term("(float_num(true, (n : Num), (e : Num)) <= real_of_num(0)) == true"), t315))
 }
-
-///|
-let float_t_le_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_T_LE_0")
 
 ///|
 /// `FLOAT_T_LE_0` (not in the signature of its module)
 pub fn float_t_le_0() -> @kernel.Thm {
-  float_t_le_0_c.get()
+  thm_store.get("FLOAT_T_LE_0")
 }
 
 ///|
 /// FLOAT_F_GE_0
 fn step_73() -> Unit raise {
   let t316 = @simp.rewrite_tac(@list.List([@float_theory.float_f_pos()]))
-  float_f_ge_0_c.set(@tactics.prove(@term_syntax.parse_term("(real_of_num(0) <= float_num(false, (n : Num), (e : Num))) == true"), t316))
+  thm_store.set("FLOAT_F_GE_0", @tactics.prove(@term_syntax.parse_term("(real_of_num(0) <= float_num(false, (n : Num), (e : Num))) == true"), t316))
 }
-
-///|
-let float_f_ge_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_F_GE_0")
 
 ///|
 /// `FLOAT_F_GE_0` (not in the signature of its module)
 pub fn float_f_ge_0() -> @kernel.Thm {
-  float_f_ge_0_c.get()
+  thm_store.get("FLOAT_F_GE_0")
 }
 
 ///|
@@ -2141,18 +1982,15 @@ fn step_74() -> Unit raise {
   let t321 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@bool.spec(@term_syntax.parse_term("true"), @float_theory.float_eq_0()))])), t320), @calc_rat.real_arith_tac)
   let t322 = (@term_syntax.parse_term("(real_of_num(0) <= float_num(true, (n : Num), (e : Num))) == (n == 0)"), t321)
   let t317 = @equal.rand_conv(@simp.rewrite_conv(@list.List([@nums.numeral()])))
-  float_t_ge_0_c.set(((x318 : @kernel.Thm) => @equal.conv_rule(t317, x318))((fn(x319 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_T_GE_0", ((x318 : @kernel.Thm) => @equal.conv_rule(t317, x318))((fn(x319 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x319.0, x319.1)
   })(t322)))
 }
 
 ///|
-let float_t_ge_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_T_GE_0")
-
-///|
 /// `FLOAT_T_GE_0` (not in the signature of its module)
 pub fn float_t_ge_0() -> @kernel.Thm {
-  float_t_ge_0_c.get()
+  thm_store.get("FLOAT_T_GE_0")
 }
 
 ///|
@@ -2246,72 +2084,60 @@ pub fn float_le(x327 : @kernel.Term, x328 : @kernel.Term) -> @kernel.Thm raise {
 /// FLOAT_MIN_1
 fn step_75() -> Unit raise {
   let t339 = (@term_syntax.parse_term("((f1 : Real) <= (f2 : Real)) == true → min(f1, f2) == f1"), @calc_rat.real_arith_tac)
-  float_min_1_c.set(@bool.undisch_all((fn(x338 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_MIN_1", @bool.undisch_all((fn(x338 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x338.0, x338.1)
   })(t339)))
 }
 
 ///|
-let float_min_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MIN_1")
-
-///|
 /// `FLOAT_MIN_1` (not in the signature of its module)
 pub fn float_min_1() -> @kernel.Thm {
-  float_min_1_c.get()
+  thm_store.get("FLOAT_MIN_1")
 }
 
 ///|
 /// FLOAT_MIN_2
 fn step_76() -> Unit raise {
   let t341 = (@term_syntax.parse_term("((f1 : Real) <= (f2 : Real)) == false → min(f1, f2) == f2"), @calc_rat.real_arith_tac)
-  float_min_2_c.set(@bool.undisch_all((fn(x340 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_MIN_2", @bool.undisch_all((fn(x340 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x340.0, x340.1)
   })(t341)))
 }
 
 ///|
-let float_min_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MIN_2")
-
-///|
 /// `FLOAT_MIN_2` (not in the signature of its module)
 pub fn float_min_2() -> @kernel.Thm {
-  float_min_2_c.get()
+  thm_store.get("FLOAT_MIN_2")
 }
 
 ///|
 /// FLOAT_MAX_1
 fn step_77() -> Unit raise {
   let t343 = (@term_syntax.parse_term("((f1 : Real) <= (f2 : Real)) == true → max(f1, f2) == f2"), @calc_rat.real_arith_tac)
-  float_max_1_c.set(@bool.undisch_all((fn(x342 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_MAX_1", @bool.undisch_all((fn(x342 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x342.0, x342.1)
   })(t343)))
 }
 
 ///|
-let float_max_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MAX_1")
-
-///|
 /// `FLOAT_MAX_1` (not in the signature of its module)
 pub fn float_max_1() -> @kernel.Thm {
-  float_max_1_c.get()
+  thm_store.get("FLOAT_MAX_1")
 }
 
 ///|
 /// FLOAT_MAX_2
 fn step_78() -> Unit raise {
   let t345 = (@term_syntax.parse_term("((f1 : Real) <= (f2 : Real)) == false → max(f1, f2) == f1"), @calc_rat.real_arith_tac)
-  float_max_2_c.set(@bool.undisch_all((fn(x344 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_MAX_2", @bool.undisch_all((fn(x344 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x344.0, x344.1)
   })(t345)))
 }
 
 ///|
-let float_max_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MAX_2")
-
-///|
 /// `FLOAT_MAX_2` (not in the signature of its module)
 pub fn float_max_2() -> @kernel.Thm {
-  float_max_2_c.get()
+  thm_store.get("FLOAT_MAX_2")
 }
 
 ///|
@@ -2417,116 +2243,89 @@ fn step_79() -> Unit raise {
   let t371 = @simp.once_rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(a : Real) * ((b : Real) / (c : Real)) * ((d : Real) * ((e : Real) / (f : Real))) == a * d * (b * e / c / f)"))]))
   let t370 = @simp.rewrite_tac(@list.List([@float_theory.float()]))
   let t393 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t370), t371), t375), t377), t380), t381), t382), t383), @tactics.disj2_tac), t386), t387), t390), t391), t392)
-  float_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ s1 : Bool, ∀ s2 : Bool, min_exp <= (e : Num) && num_exp((n1 : Num), (e1 : Num)) * num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), e) → float_num(s1, n1, e1) * float_num(s2, n2, e2) == float_num(mod_plus(s1, s2), n, e - min_exp)"), t393))
+  thm_store.set("FLOAT_MUL", @tactics.prove(@term_syntax.parse_term("∀ s1 : Bool, ∀ s2 : Bool, min_exp <= (e : Num) && num_exp((n1 : Num), (e1 : Num)) * num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), e) → float_num(s1, n1, e1) * float_num(s2, n2, e2) == float_num(mod_plus(s1, s2), n, e - min_exp)"), t393))
 }
-
-///|
-let float_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL")
 
 ///|
 /// `FLOAT_MUL` (not in the signature of its module)
 pub fn float_mul() -> @kernel.Thm {
-  float_mul_c.get()
+  thm_store.get("FLOAT_MUL")
 }
 
 ///|
 /// FLOAT_MUL_FF
 fn step_80() -> Unit raise {
   let t394 = @simp.simp_tac(@list.List([float_mul(), mod_plus()]))
-  float_mul_ff_c.set(@tactics.prove(@term_syntax.parse_term("min_exp <= (e : Num) && e - min_exp == (r : Num) && num_exp((n1 : Num), (e1 : Num)) * num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), e) → float_num(false, n1, e1) * float_num(false, n2, e2) == float_num(false, n, r)"), t394))
+  thm_store.set("FLOAT_MUL_FF", @tactics.prove(@term_syntax.parse_term("min_exp <= (e : Num) && e - min_exp == (r : Num) && num_exp((n1 : Num), (e1 : Num)) * num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), e) → float_num(false, n1, e1) * float_num(false, n2, e2) == float_num(false, n, r)"), t394))
 }
-
-///|
-let float_mul_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FF")
 
 ///|
 /// `FLOAT_MUL_FF` (not in the signature of its module)
 pub fn float_mul_ff() -> @kernel.Thm {
-  float_mul_ff_c.get()
+  thm_store.get("FLOAT_MUL_FF")
 }
 
 ///|
 /// FLOAT_MUL_FT
 fn step_81() -> Unit raise {
   let t395 = @simp.simp_tac(@list.List([float_mul(), mod_plus()]))
-  float_mul_ft_c.set(@tactics.prove(@term_syntax.parse_term("min_exp <= (e : Num) && e - min_exp == (r : Num) && num_exp((n1 : Num), (e1 : Num)) * num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), e) → float_num(false, n1, e1) * float_num(true, n2, e2) == float_num(true, n, r)"), t395))
+  thm_store.set("FLOAT_MUL_FT", @tactics.prove(@term_syntax.parse_term("min_exp <= (e : Num) && e - min_exp == (r : Num) && num_exp((n1 : Num), (e1 : Num)) * num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), e) → float_num(false, n1, e1) * float_num(true, n2, e2) == float_num(true, n, r)"), t395))
 }
-
-///|
-let float_mul_ft_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FT")
 
 ///|
 /// `FLOAT_MUL_FT` (not in the signature of its module)
 pub fn float_mul_ft() -> @kernel.Thm {
-  float_mul_ft_c.get()
+  thm_store.get("FLOAT_MUL_FT")
 }
 
 ///|
 /// FLOAT_MUL_TF
 fn step_82() -> Unit raise {
   let t396 = @simp.simp_tac(@list.List([float_mul(), mod_plus()]))
-  float_mul_tf_c.set(@tactics.prove(@term_syntax.parse_term("min_exp <= (e : Num) && e - min_exp == (r : Num) && num_exp((n1 : Num), (e1 : Num)) * num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), e) → float_num(true, n1, e1) * float_num(false, n2, e2) == float_num(true, n, r)"), t396))
+  thm_store.set("FLOAT_MUL_TF", @tactics.prove(@term_syntax.parse_term("min_exp <= (e : Num) && e - min_exp == (r : Num) && num_exp((n1 : Num), (e1 : Num)) * num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), e) → float_num(true, n1, e1) * float_num(false, n2, e2) == float_num(true, n, r)"), t396))
 }
-
-///|
-let float_mul_tf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TF")
 
 ///|
 /// `FLOAT_MUL_TF` (not in the signature of its module)
 pub fn float_mul_tf() -> @kernel.Thm {
-  float_mul_tf_c.get()
+  thm_store.get("FLOAT_MUL_TF")
 }
 
 ///|
 /// FLOAT_MUL_TT
 fn step_83() -> Unit raise {
   let t397 = @simp.simp_tac(@list.List([float_mul(), mod_plus()]))
-  float_mul_tt_c.set(@tactics.prove(@term_syntax.parse_term("min_exp <= (e : Num) && e - min_exp == (r : Num) && num_exp((n1 : Num), (e1 : Num)) * num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), e) → float_num(true, n1, e1) * float_num(true, n2, e2) == float_num(false, n, r)"), t397))
+  thm_store.set("FLOAT_MUL_TT", @tactics.prove(@term_syntax.parse_term("min_exp <= (e : Num) && e - min_exp == (r : Num) && num_exp((n1 : Num), (e1 : Num)) * num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), e) → float_num(true, n1, e1) * float_num(true, n2, e2) == float_num(false, n, r)"), t397))
 }
-
-///|
-let float_mul_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TT")
 
 ///|
 /// `FLOAT_MUL_TT` (not in the signature of its module)
 pub fn float_mul_tt() -> @kernel.Thm {
-  float_mul_tt_c.get()
+  thm_store.get("FLOAT_MUL_TT")
 }
-
-///|
-let float_mul_0x_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_0x_hi")
 
 ///|
 /// `FLOAT_MUL_0x_hi` (not in the signature of its module)
 pub fn float_mul_0x_hi() -> @kernel.Thm {
-  float_mul_0x_hi_c.get()
+  thm_store.get("FLOAT_MUL_0x_hi")
 }
-
-///|
-let float_mul_0x_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_0x_lo")
 
 ///|
 /// `FLOAT_MUL_0x_lo` (not in the signature of its module)
 pub fn float_mul_0x_lo() -> @kernel.Thm {
-  float_mul_0x_lo_c.get()
+  thm_store.get("FLOAT_MUL_0x_lo")
 }
-
-///|
-let float_mul_x0_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_x0_hi")
 
 ///|
 /// `FLOAT_MUL_x0_hi` (not in the signature of its module)
 pub fn float_mul_x0_hi() -> @kernel.Thm {
-  float_mul_x0_hi_c.get()
+  thm_store.get("FLOAT_MUL_x0_hi")
 }
-
-///|
-let float_mul_x0_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_x0_lo")
 
 ///|
 /// `FLOAT_MUL_x0_lo` (not in the signature of its module)
 pub fn float_mul_x0_lo() -> @kernel.Thm {
-  float_mul_x0_lo_c.get()
+  thm_store.get("FLOAT_MUL_x0_lo")
 }
 
 ///|
@@ -2543,28 +2342,22 @@ fn step_84() -> Unit raise {
   let t401 = @tactics.prove(mul_x0_hi, proof)
   let t402 = @tactics.prove(mul_0x_lo, proof)
   let (float_mul_0x_hi, float_mul_0x_lo, float_mul_x0_hi, float_mul_x0_lo) = (@tactics.prove(mul_0x_hi, proof), t402, t401, t400)
-  float_mul_0x_hi_c.set(float_mul_0x_hi)
-  float_mul_0x_lo_c.set(float_mul_0x_lo)
-  float_mul_x0_hi_c.set(float_mul_x0_hi)
-  float_mul_x0_lo_c.set(float_mul_x0_lo)
+  thm_store.set("FLOAT_MUL_0x_hi", float_mul_0x_hi)
+  thm_store.set("FLOAT_MUL_0x_lo", float_mul_0x_lo)
+  thm_store.set("FLOAT_MUL_x0_hi", float_mul_x0_hi)
+  thm_store.set("FLOAT_MUL_x0_lo", float_mul_x0_lo)
 }
-
-///|
-let float_mul_ff_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FF_hi")
 
 ///|
 /// `FLOAT_MUL_FF_hi` (not in the signature of its module)
 pub fn float_mul_ff_hi() -> @kernel.Thm {
-  float_mul_ff_hi_c.get()
+  thm_store.get("FLOAT_MUL_FF_hi")
 }
-
-///|
-let float_mul_ff_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FF_lo")
 
 ///|
 /// `FLOAT_MUL_FF_lo` (not in the signature of its module)
 pub fn float_mul_ff_lo() -> @kernel.Thm {
-  float_mul_ff_lo_c.get()
+  thm_store.get("FLOAT_MUL_FF_lo")
 }
 
 ///|
@@ -2606,26 +2399,20 @@ fn step_85() -> Unit raise {
   let proof : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t406), t409), t411), @tactics.disch_tac), t414), t415), t416), t417), t418), t419), t420), t423), t424), t427), t428), t429)
   let t430 = @tactics.prove(ff_lo, proof)
   let (float_mul_ff_hi, float_mul_ff_lo) = (@tactics.prove(ff_hi, proof), t430)
-  float_mul_ff_hi_c.set(float_mul_ff_hi)
-  float_mul_ff_lo_c.set(float_mul_ff_lo)
+  thm_store.set("FLOAT_MUL_FF_hi", float_mul_ff_hi)
+  thm_store.set("FLOAT_MUL_FF_lo", float_mul_ff_lo)
 }
-
-///|
-let float_mul_tt_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TT_hi")
 
 ///|
 /// `FLOAT_MUL_TT_hi` (not in the signature of its module)
 pub fn float_mul_tt_hi() -> @kernel.Thm {
-  float_mul_tt_hi_c.get()
+  thm_store.get("FLOAT_MUL_TT_hi")
 }
-
-///|
-let float_mul_tt_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TT_lo")
 
 ///|
 /// `FLOAT_MUL_TT_lo` (not in the signature of its module)
 pub fn float_mul_tt_lo() -> @kernel.Thm {
-  float_mul_tt_lo_c.get()
+  thm_store.get("FLOAT_MUL_TT_lo")
 }
 
 ///|
@@ -2638,26 +2425,20 @@ fn step_86() -> Unit raise {
   let proof : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t431), t432)
   let t433 = @tactics.prove(tt_lo, proof)
   let (float_mul_tt_hi, float_mul_tt_lo) = (@tactics.prove(tt_hi, proof), t433)
-  float_mul_tt_hi_c.set(float_mul_tt_hi)
-  float_mul_tt_lo_c.set(float_mul_tt_lo)
+  thm_store.set("FLOAT_MUL_TT_hi", float_mul_tt_hi)
+  thm_store.set("FLOAT_MUL_TT_lo", float_mul_tt_lo)
 }
-
-///|
-let float_mul_ft_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FT_hi")
 
 ///|
 /// `FLOAT_MUL_FT_hi` (not in the signature of its module)
 pub fn float_mul_ft_hi() -> @kernel.Thm {
-  float_mul_ft_hi_c.get()
+  thm_store.get("FLOAT_MUL_FT_hi")
 }
-
-///|
-let float_mul_ft_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FT_lo")
 
 ///|
 /// `FLOAT_MUL_FT_lo` (not in the signature of its module)
 pub fn float_mul_ft_lo() -> @kernel.Thm {
-  float_mul_ft_lo_c.get()
+  thm_store.get("FLOAT_MUL_FT_lo")
 }
 
 ///|
@@ -2671,26 +2452,20 @@ fn step_87() -> Unit raise {
   let proof : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t434), t435), t436)
   let t437 = @tactics.prove(ft_lo, proof)
   let (float_mul_ft_hi, float_mul_ft_lo) = (@tactics.prove(ft_hi, proof), t437)
-  float_mul_ft_hi_c.set(float_mul_ft_hi)
-  float_mul_ft_lo_c.set(float_mul_ft_lo)
+  thm_store.set("FLOAT_MUL_FT_hi", float_mul_ft_hi)
+  thm_store.set("FLOAT_MUL_FT_lo", float_mul_ft_lo)
 }
-
-///|
-let float_mul_tf_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TF_hi")
 
 ///|
 /// `FLOAT_MUL_TF_hi` (not in the signature of its module)
 pub fn float_mul_tf_hi() -> @kernel.Thm {
-  float_mul_tf_hi_c.get()
+  thm_store.get("FLOAT_MUL_TF_hi")
 }
-
-///|
-let float_mul_tf_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TF_lo")
 
 ///|
 /// `FLOAT_MUL_TF_lo` (not in the signature of its module)
 pub fn float_mul_tf_lo() -> @kernel.Thm {
-  float_mul_tf_lo_c.get()
+  thm_store.get("FLOAT_MUL_TF_lo")
 }
 
 ///|
@@ -2704,8 +2479,8 @@ fn step_88() -> Unit raise {
   let proof : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t438), t439), t440)
   let t441 = @tactics.prove(ft_lo, proof)
   let (float_mul_tf_hi, float_mul_tf_lo) = (@tactics.prove(ft_hi, proof), t441)
-  float_mul_tf_hi_c.set(float_mul_tf_hi)
-  float_mul_tf_lo_c.set(float_mul_tf_lo)
+  thm_store.set("FLOAT_MUL_TF_hi", float_mul_tf_hi)
+  thm_store.set("FLOAT_MUL_TF_lo", float_mul_tf_lo)
 }
 
 ///|
@@ -2731,241 +2506,193 @@ pub fn transform_v1(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// FLOAT_MUL_FF_hi'
 fn step_90() -> Unit raise {
-  float_mul_ff_hi_p_c.set(transform_v1(float_mul_ff_hi()))
+  thm_store.set("FLOAT_MUL_FF_hi'", transform_v1(float_mul_ff_hi()))
 }
-
-///|
-let float_mul_ff_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FF_hi'")
 
 ///|
 /// `FLOAT_MUL_FF_hi'` (not in the signature of its module)
 pub fn float_mul_ff_hi_p() -> @kernel.Thm {
-  float_mul_ff_hi_p_c.get()
+  thm_store.get("FLOAT_MUL_FF_hi'")
 }
 
 ///|
 /// FLOAT_MUL_FF_lo'
 fn step_91() -> Unit raise {
-  float_mul_ff_lo_p_c.set(transform_v1(float_mul_ff_lo()))
+  thm_store.set("FLOAT_MUL_FF_lo'", transform_v1(float_mul_ff_lo()))
 }
-
-///|
-let float_mul_ff_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FF_lo'")
 
 ///|
 /// `FLOAT_MUL_FF_lo'` (not in the signature of its module)
 pub fn float_mul_ff_lo_p() -> @kernel.Thm {
-  float_mul_ff_lo_p_c.get()
+  thm_store.get("FLOAT_MUL_FF_lo'")
 }
 
 ///|
 /// FLOAT_MUL_TT_hi'
 fn step_92() -> Unit raise {
-  float_mul_tt_hi_p_c.set(transform_v1(float_mul_tt_hi()))
+  thm_store.set("FLOAT_MUL_TT_hi'", transform_v1(float_mul_tt_hi()))
 }
-
-///|
-let float_mul_tt_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TT_hi'")
 
 ///|
 /// `FLOAT_MUL_TT_hi'` (not in the signature of its module)
 pub fn float_mul_tt_hi_p() -> @kernel.Thm {
-  float_mul_tt_hi_p_c.get()
+  thm_store.get("FLOAT_MUL_TT_hi'")
 }
 
 ///|
 /// FLOAT_MUL_TT_lo'
 fn step_93() -> Unit raise {
-  float_mul_tt_lo_p_c.set(transform_v1(float_mul_tt_lo()))
+  thm_store.set("FLOAT_MUL_TT_lo'", transform_v1(float_mul_tt_lo()))
 }
-
-///|
-let float_mul_tt_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TT_lo'")
 
 ///|
 /// `FLOAT_MUL_TT_lo'` (not in the signature of its module)
 pub fn float_mul_tt_lo_p() -> @kernel.Thm {
-  float_mul_tt_lo_p_c.get()
+  thm_store.get("FLOAT_MUL_TT_lo'")
 }
 
 ///|
 /// FLOAT_MUL_FT_hi'
 fn step_94() -> Unit raise {
-  float_mul_ft_hi_p_c.set(transform_v1(float_mul_ft_hi()))
+  thm_store.set("FLOAT_MUL_FT_hi'", transform_v1(float_mul_ft_hi()))
 }
-
-///|
-let float_mul_ft_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FT_hi'")
 
 ///|
 /// `FLOAT_MUL_FT_hi'` (not in the signature of its module)
 pub fn float_mul_ft_hi_p() -> @kernel.Thm {
-  float_mul_ft_hi_p_c.get()
+  thm_store.get("FLOAT_MUL_FT_hi'")
 }
 
 ///|
 /// FLOAT_MUL_FT_lo'
 fn step_95() -> Unit raise {
-  float_mul_ft_lo_p_c.set(transform_v1(float_mul_ft_lo()))
+  thm_store.set("FLOAT_MUL_FT_lo'", transform_v1(float_mul_ft_lo()))
 }
-
-///|
-let float_mul_ft_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FT_lo'")
 
 ///|
 /// `FLOAT_MUL_FT_lo'` (not in the signature of its module)
 pub fn float_mul_ft_lo_p() -> @kernel.Thm {
-  float_mul_ft_lo_p_c.get()
+  thm_store.get("FLOAT_MUL_FT_lo'")
 }
 
 ///|
 /// FLOAT_MUL_TF_hi'
 fn step_96() -> Unit raise {
-  float_mul_tf_hi_p_c.set(transform_v1(float_mul_tf_hi()))
+  thm_store.set("FLOAT_MUL_TF_hi'", transform_v1(float_mul_tf_hi()))
 }
-
-///|
-let float_mul_tf_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TF_hi'")
 
 ///|
 /// `FLOAT_MUL_TF_hi'` (not in the signature of its module)
 pub fn float_mul_tf_hi_p() -> @kernel.Thm {
-  float_mul_tf_hi_p_c.get()
+  thm_store.get("FLOAT_MUL_TF_hi'")
 }
 
 ///|
 /// FLOAT_MUL_TF_lo'
 fn step_97() -> Unit raise {
-  float_mul_tf_lo_p_c.set(transform_v1(float_mul_tf_lo()))
+  thm_store.set("FLOAT_MUL_TF_lo'", transform_v1(float_mul_tf_lo()))
 }
-
-///|
-let float_mul_tf_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TF_lo'")
 
 ///|
 /// `FLOAT_MUL_TF_lo'` (not in the signature of its module)
 pub fn float_mul_tf_lo_p() -> @kernel.Thm {
-  float_mul_tf_lo_p_c.get()
+  thm_store.get("FLOAT_MUL_TF_lo'")
 }
 
 ///|
 /// FLOAT_MUL_0x_hi'
 fn step_98() -> Unit raise {
-  float_mul_0x_hi_p_c.set(transform_v1(float_mul_0x_hi()))
+  thm_store.set("FLOAT_MUL_0x_hi'", transform_v1(float_mul_0x_hi()))
 }
-
-///|
-let float_mul_0x_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_0x_hi'")
 
 ///|
 /// `FLOAT_MUL_0x_hi'` (not in the signature of its module)
 pub fn float_mul_0x_hi_p() -> @kernel.Thm {
-  float_mul_0x_hi_p_c.get()
+  thm_store.get("FLOAT_MUL_0x_hi'")
 }
 
 ///|
 /// FLOAT_MUL_0x_lo'
 fn step_99() -> Unit raise {
-  float_mul_0x_lo_p_c.set(transform_v1(float_mul_0x_lo()))
+  thm_store.set("FLOAT_MUL_0x_lo'", transform_v1(float_mul_0x_lo()))
 }
-
-///|
-let float_mul_0x_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_0x_lo'")
 
 ///|
 /// `FLOAT_MUL_0x_lo'` (not in the signature of its module)
 pub fn float_mul_0x_lo_p() -> @kernel.Thm {
-  float_mul_0x_lo_p_c.get()
+  thm_store.get("FLOAT_MUL_0x_lo'")
 }
 
 ///|
 /// FLOAT_MUL_x0_hi'
 fn step_100() -> Unit raise {
-  float_mul_x0_hi_p_c.set(transform_v1(float_mul_x0_hi()))
+  thm_store.set("FLOAT_MUL_x0_hi'", transform_v1(float_mul_x0_hi()))
 }
-
-///|
-let float_mul_x0_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_x0_hi'")
 
 ///|
 /// `FLOAT_MUL_x0_hi'` (not in the signature of its module)
 pub fn float_mul_x0_hi_p() -> @kernel.Thm {
-  float_mul_x0_hi_p_c.get()
+  thm_store.get("FLOAT_MUL_x0_hi'")
 }
 
 ///|
 /// FLOAT_MUL_x0_lo'
 fn step_101() -> Unit raise {
-  float_mul_x0_lo_p_c.set(transform_v1(float_mul_x0_lo()))
+  thm_store.set("FLOAT_MUL_x0_lo'", transform_v1(float_mul_x0_lo()))
 }
-
-///|
-let float_mul_x0_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_x0_lo'")
 
 ///|
 /// `FLOAT_MUL_x0_lo'` (not in the signature of its module)
 pub fn float_mul_x0_lo_p() -> @kernel.Thm {
-  float_mul_x0_lo_p_c.get()
+  thm_store.get("FLOAT_MUL_x0_lo'")
 }
 
 ///|
 /// FLOAT_MUL_FF'
 fn step_102() -> Unit raise {
-  float_mul_ff_p_c.set(transform_v1(float_mul_ff()))
+  thm_store.set("FLOAT_MUL_FF'", transform_v1(float_mul_ff()))
 }
-
-///|
-let float_mul_ff_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FF'")
 
 ///|
 /// `FLOAT_MUL_FF'` (not in the signature of its module)
 pub fn float_mul_ff_p() -> @kernel.Thm {
-  float_mul_ff_p_c.get()
+  thm_store.get("FLOAT_MUL_FF'")
 }
 
 ///|
 /// FLOAT_MUL_TT'
 fn step_103() -> Unit raise {
-  float_mul_tt_p_c.set(transform_v1(float_mul_tt()))
+  thm_store.set("FLOAT_MUL_TT'", transform_v1(float_mul_tt()))
 }
-
-///|
-let float_mul_tt_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TT'")
 
 ///|
 /// `FLOAT_MUL_TT'` (not in the signature of its module)
 pub fn float_mul_tt_p() -> @kernel.Thm {
-  float_mul_tt_p_c.get()
+  thm_store.get("FLOAT_MUL_TT'")
 }
 
 ///|
 /// FLOAT_MUL_FT'
 fn step_104() -> Unit raise {
-  float_mul_ft_p_c.set(transform_v1(float_mul_ft()))
+  thm_store.set("FLOAT_MUL_FT'", transform_v1(float_mul_ft()))
 }
-
-///|
-let float_mul_ft_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_FT'")
 
 ///|
 /// `FLOAT_MUL_FT'` (not in the signature of its module)
 pub fn float_mul_ft_p() -> @kernel.Thm {
-  float_mul_ft_p_c.get()
+  thm_store.get("FLOAT_MUL_FT'")
 }
 
 ///|
 /// FLOAT_MUL_TF'
 fn step_105() -> Unit raise {
-  float_mul_tf_p_c.set(transform_v1(float_mul_tf()))
+  thm_store.set("FLOAT_MUL_TF'", transform_v1(float_mul_tf()))
 }
-
-///|
-let float_mul_tf_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_MUL_TF'")
 
 ///|
 /// `FLOAT_MUL_TF'` (not in the signature of its module)
 pub fn float_mul_tf_p() -> @kernel.Thm {
-  float_mul_tf_p_c.get()
+  thm_store.get("FLOAT_MUL_TF'")
 }
 
 ///|
@@ -3165,16 +2892,13 @@ fn step_106() -> Unit raise {
   let t480 = @term_syntax.parse_term("(x : Num)")
   let t481 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(y : Num)"), t480]), @floor.floor_div_div()))
   let t487 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t481), t482), t485), t486)
-  div_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ y : Num, !(y == 0) → real_of_num(DIV(x, y)) <= real_of_num(x) / real_of_num(y) && real_of_num(x) / real_of_num(y) <= real_of_num(DIV(x, y) + 1)"), t487))
+  thm_store.set("DIV_lemma", @tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ y : Num, !(y == 0) → real_of_num(DIV(x, y)) <= real_of_num(x) / real_of_num(y) && real_of_num(x) / real_of_num(y) <= real_of_num(DIV(x, y) + 1)"), t487))
 }
-
-///|
-let div_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIV_lemma")
 
 ///|
 /// `DIV_lemma` (not in the signature of its module)
 pub fn div_lemma() -> @kernel.Thm {
-  div_lemma_c.get()
+  thm_store.get("DIV_lemma")
 }
 
 ///|
@@ -3242,48 +2966,39 @@ fn step_107() -> Unit raise {
   let t488 = @term_syntax.parse_term("(y : Num) == num_exp((n2 : Num), 0)")
   let t489 = @term_syntax.parse_term("(x : Num) == num_exp((n1 : Num), (k : Num))")
   let t542 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@simp.abbrev_tac, @list.List([@term_syntax.parse_term("(z : Num) == num_exp((n : Num), (e : Num))"), t489, t488])), t490), t491), t492), t493), t497), t498), t499), t500), t504), t522), t525), t526), t527), t528), t529), t530), t531), t532), t533), t534), t535), t536), t537), @tactics.ants_tac), t540), t541)
-  float_div_ff_c.set(@tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) <= min_exp + ((e : Num) + (e1 : Num)) && !((n2 : Num) == 0) && DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) == num_exp((n : Num), e) → float_num(false, n, min_exp + (e + e1) - (e2 + k)) <= float_num(false, n1, e1) / float_num(false, n2, e2)"), t542))
+  thm_store.set("FLOAT_DIV_FF", @tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) <= min_exp + ((e : Num) + (e1 : Num)) && !((n2 : Num) == 0) && DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) == num_exp((n : Num), e) → float_num(false, n, min_exp + (e + e1) - (e2 + k)) <= float_num(false, n1, e1) / float_num(false, n2, e2)"), t542))
 }
-
-///|
-let float_div_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_FF")
 
 ///|
 /// `FLOAT_DIV_FF` (not in the signature of its module)
 pub fn float_div_ff() -> @kernel.Thm {
-  float_div_ff_c.get()
+  thm_store.get("FLOAT_DIV_FF")
 }
 
 ///|
 /// FLOAT_DIV_0x_lo
 fn step_108() -> Unit raise {
   let t543 = @simp.simp_tac(@list.List([@realax.real_div(), float_mul_0x_lo()]))
-  float_div_0x_lo_c.set(@tactics.prove(@term_syntax.parse_term("((n1 : Num) == 0) == true → float_num(false, 0, min_exp) <= float_num((s1 : Bool), n1, (e1 : Num)) / (f2 : Real)"), t543))
+  thm_store.set("FLOAT_DIV_0x_lo", @tactics.prove(@term_syntax.parse_term("((n1 : Num) == 0) == true → float_num(false, 0, min_exp) <= float_num((s1 : Bool), n1, (e1 : Num)) / (f2 : Real)"), t543))
 }
-
-///|
-let float_div_0x_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_0x_lo")
 
 ///|
 /// `FLOAT_DIV_0x_lo` (not in the signature of its module)
 pub fn float_div_0x_lo() -> @kernel.Thm {
-  float_div_0x_lo_c.get()
+  thm_store.get("FLOAT_DIV_0x_lo")
 }
 
 ///|
 /// FLOAT_DIV_0x_hi
 fn step_109() -> Unit raise {
   let t544 = @simp.simp_tac(@list.List([@realax.real_div(), float_mul_0x_hi()]))
-  float_div_0x_hi_c.set(@tactics.prove(@term_syntax.parse_term("((n1 : Num) == 0) == true → float_num((s1 : Bool), n1, (e1 : Num)) / (f2 : Real) <= float_num(false, 0, min_exp)"), t544))
+  thm_store.set("FLOAT_DIV_0x_hi", @tactics.prove(@term_syntax.parse_term("((n1 : Num) == 0) == true → float_num((s1 : Bool), n1, (e1 : Num)) / (f2 : Real) <= float_num(false, 0, min_exp)"), t544))
 }
-
-///|
-let float_div_0x_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_0x_hi")
 
 ///|
 /// `FLOAT_DIV_0x_hi` (not in the signature of its module)
 pub fn float_div_0x_hi() -> @kernel.Thm {
-  float_div_0x_hi_c.get()
+  thm_store.get("FLOAT_DIV_0x_hi")
 }
 
 ///|
@@ -3364,16 +3079,13 @@ fn step_110() -> Unit raise {
   let t545 = @term_syntax.parse_term("(y : Num) == num_exp((n2 : Num), 0)")
   let t546 = @term_syntax.parse_term("(x : Num) == num_exp((n1 : Num), (k : Num))")
   let t609 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@simp.abbrev_tac, @list.List([@term_syntax.parse_term("(z : Num) == num_exp((n : Num), (e : Num))"), t546, t545])), t547), t551), t554), t555), t556), t557), t558), t562), t563), t564), t565), t569), t587), t590), t591), t592), t593), t594), t595), t596), t597), t598), t599), t600), t601), t602), @tactics.ants_tac), t605), @tactics.strip_tac), t606), t607), t608)
-  float_div_ff_lo_c.set(@tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && num_exp((n : Num), e) <= DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) → float_num(false, n, r) <= float_num(false, n1, e1) / float_num(false, n2, e2)"), t609))
+  thm_store.set("FLOAT_DIV_FF_lo", @tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && num_exp((n : Num), e) <= DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) → float_num(false, n, r) <= float_num(false, n1, e1) / float_num(false, n2, e2)"), t609))
 }
-
-///|
-let float_div_ff_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_FF_lo")
 
 ///|
 /// `FLOAT_DIV_FF_lo` (not in the signature of its module)
 pub fn float_div_ff_lo() -> @kernel.Thm {
-  float_div_ff_lo_c.get()
+  thm_store.get("FLOAT_DIV_FF_lo")
 }
 
 ///|
@@ -3455,16 +3167,13 @@ fn step_111() -> Unit raise {
   let t610 = @term_syntax.parse_term("(y : Num) == num_exp((n2 : Num), 0)")
   let t611 = @term_syntax.parse_term("(x : Num) == num_exp((n1 : Num), (k : Num))")
   let t675 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@simp.abbrev_tac, @list.List([@term_syntax.parse_term("(z : Num) == num_exp((n : Num), (e : Num))"), t611, t610])), t612), t616), t619), t620), t621), t622), t623), t627), t628), t629), t630), t634), t652), t655), t656), t657), t658), t659), t660), t661), t662), t663), t664), t665), t666), t667), @tactics.ants_tac), t670), @tactics.strip_tac), t671), t672), t673), t674), @int.arith_tac)
-  float_div_ff_hi_c.set(@tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) < num_exp((n : Num), e) → float_num(false, n1, e1) / float_num(false, n2, e2) <= float_num(false, n, r)"), t675))
+  thm_store.set("FLOAT_DIV_FF_hi", @tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) < num_exp((n : Num), e) → float_num(false, n1, e1) / float_num(false, n2, e2) <= float_num(false, n, r)"), t675))
 }
-
-///|
-let float_div_ff_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_FF_hi")
 
 ///|
 /// `FLOAT_DIV_FF_hi` (not in the signature of its module)
 pub fn float_div_ff_hi() -> @kernel.Thm {
-  float_div_ff_hi_c.get()
+  thm_store.get("FLOAT_DIV_FF_hi")
 }
 
 ///|
@@ -3474,16 +3183,13 @@ fn step_112() -> Unit raise {
   let t677 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_div())]))
   let t676 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_neg(), @real.real_neg_mul2()]))
   let t679 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t676), t677), t678)
-  float_div_tt_lo_c.set(@tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && num_exp((n : Num), e) <= DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) → float_num(false, n, r) <= float_num(true, n1, e1) / float_num(true, n2, e2)"), t679))
+  thm_store.set("FLOAT_DIV_TT_lo", @tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && num_exp((n : Num), e) <= DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) → float_num(false, n, r) <= float_num(true, n1, e1) / float_num(true, n2, e2)"), t679))
 }
-
-///|
-let float_div_tt_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_TT_lo")
 
 ///|
 /// `FLOAT_DIV_TT_lo` (not in the signature of its module)
 pub fn float_div_tt_lo() -> @kernel.Thm {
-  float_div_tt_lo_c.get()
+  thm_store.get("FLOAT_DIV_TT_lo")
 }
 
 ///|
@@ -3493,16 +3199,13 @@ fn step_113() -> Unit raise {
   let t681 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_div())]))
   let t680 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_neg(), @real.real_neg_mul2()]))
   let t683 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t680), t681), t682)
-  float_div_tt_hi_c.set(@tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) < num_exp((n : Num), e) → float_num(true, n1, e1) / float_num(true, n2, e2) <= float_num(false, n, r)"), t683))
+  thm_store.set("FLOAT_DIV_TT_hi", @tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) < num_exp((n : Num), e) → float_num(true, n1, e1) / float_num(true, n2, e2) <= float_num(false, n, r)"), t683))
 }
-
-///|
-let float_div_tt_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_TT_hi")
 
 ///|
 /// `FLOAT_DIV_TT_hi` (not in the signature of its module)
 pub fn float_div_tt_hi() -> @kernel.Thm {
-  float_div_tt_hi_c.get()
+  thm_store.get("FLOAT_DIV_TT_hi")
 }
 
 ///|
@@ -3513,16 +3216,13 @@ fn step_114() -> Unit raise {
   let t685 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(-(a : Real) <= (b : Real) * -(c : Real)) == (b * c <= a)"))]))
   let t684 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_neg()]))
   let t688 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t684), t685), t686), t687)
-  float_div_ft_lo_c.set(@tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) < num_exp((n : Num), e) → float_num(true, n, r) <= float_num(false, n1, e1) / float_num(true, n2, e2)"), t688))
+  thm_store.set("FLOAT_DIV_FT_lo", @tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) < num_exp((n : Num), e) → float_num(true, n, r) <= float_num(false, n1, e1) / float_num(true, n2, e2)"), t688))
 }
-
-///|
-let float_div_ft_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_FT_lo")
 
 ///|
 /// `FLOAT_DIV_FT_lo` (not in the signature of its module)
 pub fn float_div_ft_lo() -> @kernel.Thm {
-  float_div_ft_lo_c.get()
+  thm_store.get("FLOAT_DIV_FT_lo")
 }
 
 ///|
@@ -3533,16 +3233,13 @@ fn step_115() -> Unit raise {
   let t690 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((a : Real) * -(b : Real) <= -(c : Real)) == (c <= a * b)"))]))
   let t689 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_neg()]))
   let t693 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t689), t690), t691), t692)
-  float_div_ft_hi_c.set(@tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && num_exp((n : Num), e) <= DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) → float_num(false, n1, e1) / float_num(true, n2, e2) <= float_num(true, n, r)"), t693))
+  thm_store.set("FLOAT_DIV_FT_hi", @tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && num_exp((n : Num), e) <= DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) → float_num(false, n1, e1) / float_num(true, n2, e2) <= float_num(true, n, r)"), t693))
 }
-
-///|
-let float_div_ft_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_FT_hi")
 
 ///|
 /// `FLOAT_DIV_FT_hi` (not in the signature of its module)
 pub fn float_div_ft_hi() -> @kernel.Thm {
-  float_div_ft_hi_c.get()
+  thm_store.get("FLOAT_DIV_FT_hi")
 }
 
 ///|
@@ -3553,16 +3250,13 @@ fn step_116() -> Unit raise {
   let t695 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(-(a : Real) <= -(b : Real) * (c : Real)) == (b * c <= a)"))]))
   let t694 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_neg()]))
   let t698 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t694), t695), t696), t697)
-  float_div_tf_lo_c.set(@tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) < num_exp((n : Num), e) → float_num(true, n, r) <= float_num(true, n1, e1) / float_num(false, n2, e2)"), t698))
+  thm_store.set("FLOAT_DIV_TF_lo", @tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) < num_exp((n : Num), e) → float_num(true, n, r) <= float_num(true, n1, e1) / float_num(false, n2, e2)"), t698))
 }
-
-///|
-let float_div_tf_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_TF_lo")
 
 ///|
 /// `FLOAT_DIV_TF_lo` (not in the signature of its module)
 pub fn float_div_tf_lo() -> @kernel.Thm {
-  float_div_tf_lo_c.get()
+  thm_store.get("FLOAT_DIV_TF_lo")
 }
 
 ///|
@@ -3573,16 +3267,13 @@ fn step_117() -> Unit raise {
   let t700 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(-(a : Real) * (b : Real) <= -(c : Real)) == (c <= a * b)"))]))
   let t699 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_neg()]))
   let t703 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t699), t700), t701), t702)
-  float_div_tf_hi_c.set(@tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && num_exp((n : Num), e) <= DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) → float_num(true, n1, e1) / float_num(false, n2, e2) <= float_num(true, n, r)"), t703))
+  thm_store.set("FLOAT_DIV_TF_hi", @tactics.prove(@term_syntax.parse_term("(e2 : Num) + (k : Num) == (r1 : Num) && min_exp + ((e : Num) + (e1 : Num)) == (r2 : Num) && r2 - r1 == (r : Num) && r1 <= r2 && !((n2 : Num) == 0) && num_exp((n : Num), e) <= DIV(num_exp((n1 : Num), k), num_exp(n2, 0)) → float_num(true, n1, e1) / float_num(false, n2, e2) <= float_num(true, n, r)"), t703))
 }
-
-///|
-let float_div_tf_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_TF_hi")
 
 ///|
 /// `FLOAT_DIV_TF_hi` (not in the signature of its module)
 pub fn float_div_tf_hi() -> @kernel.Thm {
-  float_div_tf_hi_c.get()
+  thm_store.get("FLOAT_DIV_TF_hi")
 }
 
 ///|
@@ -3611,151 +3302,121 @@ pub fn transform_v2(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// FLOAT_DIV_FF_hi'
 fn step_119() -> Unit raise {
-  float_div_ff_hi_p_c.set(transform_v2(float_div_ff_hi()))
+  thm_store.set("FLOAT_DIV_FF_hi'", transform_v2(float_div_ff_hi()))
 }
-
-///|
-let float_div_ff_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_FF_hi'")
 
 ///|
 /// `FLOAT_DIV_FF_hi'` (not in the signature of its module)
 pub fn float_div_ff_hi_p() -> @kernel.Thm {
-  float_div_ff_hi_p_c.get()
+  thm_store.get("FLOAT_DIV_FF_hi'")
 }
 
 ///|
 /// FLOAT_DIV_FF_lo'
 fn step_120() -> Unit raise {
-  float_div_ff_lo_p_c.set(transform_v2(float_div_ff_lo()))
+  thm_store.set("FLOAT_DIV_FF_lo'", transform_v2(float_div_ff_lo()))
 }
-
-///|
-let float_div_ff_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_FF_lo'")
 
 ///|
 /// `FLOAT_DIV_FF_lo'` (not in the signature of its module)
 pub fn float_div_ff_lo_p() -> @kernel.Thm {
-  float_div_ff_lo_p_c.get()
+  thm_store.get("FLOAT_DIV_FF_lo'")
 }
 
 ///|
 /// FLOAT_DIV_TT_hi'
 fn step_121() -> Unit raise {
-  float_div_tt_hi_p_c.set(transform_v2(float_div_tt_hi()))
+  thm_store.set("FLOAT_DIV_TT_hi'", transform_v2(float_div_tt_hi()))
 }
-
-///|
-let float_div_tt_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_TT_hi'")
 
 ///|
 /// `FLOAT_DIV_TT_hi'` (not in the signature of its module)
 pub fn float_div_tt_hi_p() -> @kernel.Thm {
-  float_div_tt_hi_p_c.get()
+  thm_store.get("FLOAT_DIV_TT_hi'")
 }
 
 ///|
 /// FLOAT_DIV_TT_lo'
 fn step_122() -> Unit raise {
-  float_div_tt_lo_p_c.set(transform_v2(float_div_tt_lo()))
+  thm_store.set("FLOAT_DIV_TT_lo'", transform_v2(float_div_tt_lo()))
 }
-
-///|
-let float_div_tt_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_TT_lo'")
 
 ///|
 /// `FLOAT_DIV_TT_lo'` (not in the signature of its module)
 pub fn float_div_tt_lo_p() -> @kernel.Thm {
-  float_div_tt_lo_p_c.get()
+  thm_store.get("FLOAT_DIV_TT_lo'")
 }
 
 ///|
 /// FLOAT_DIV_FT_hi'
 fn step_123() -> Unit raise {
-  float_div_ft_hi_p_c.set(transform_v2(float_div_ft_hi()))
+  thm_store.set("FLOAT_DIV_FT_hi'", transform_v2(float_div_ft_hi()))
 }
-
-///|
-let float_div_ft_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_FT_hi'")
 
 ///|
 /// `FLOAT_DIV_FT_hi'` (not in the signature of its module)
 pub fn float_div_ft_hi_p() -> @kernel.Thm {
-  float_div_ft_hi_p_c.get()
+  thm_store.get("FLOAT_DIV_FT_hi'")
 }
 
 ///|
 /// FLOAT_DIV_FT_lo'
 fn step_124() -> Unit raise {
-  float_div_ft_lo_p_c.set(transform_v2(float_div_ft_lo()))
+  thm_store.set("FLOAT_DIV_FT_lo'", transform_v2(float_div_ft_lo()))
 }
-
-///|
-let float_div_ft_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_FT_lo'")
 
 ///|
 /// `FLOAT_DIV_FT_lo'` (not in the signature of its module)
 pub fn float_div_ft_lo_p() -> @kernel.Thm {
-  float_div_ft_lo_p_c.get()
+  thm_store.get("FLOAT_DIV_FT_lo'")
 }
 
 ///|
 /// FLOAT_DIV_TF_hi'
 fn step_125() -> Unit raise {
-  float_div_tf_hi_p_c.set(transform_v2(float_div_tf_hi()))
+  thm_store.set("FLOAT_DIV_TF_hi'", transform_v2(float_div_tf_hi()))
 }
-
-///|
-let float_div_tf_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_TF_hi'")
 
 ///|
 /// `FLOAT_DIV_TF_hi'` (not in the signature of its module)
 pub fn float_div_tf_hi_p() -> @kernel.Thm {
-  float_div_tf_hi_p_c.get()
+  thm_store.get("FLOAT_DIV_TF_hi'")
 }
 
 ///|
 /// FLOAT_DIV_TF_lo'
 fn step_126() -> Unit raise {
-  float_div_tf_lo_p_c.set(transform_v2(float_div_tf_lo()))
+  thm_store.set("FLOAT_DIV_TF_lo'", transform_v2(float_div_tf_lo()))
 }
-
-///|
-let float_div_tf_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_TF_lo'")
 
 ///|
 /// `FLOAT_DIV_TF_lo'` (not in the signature of its module)
 pub fn float_div_tf_lo_p() -> @kernel.Thm {
-  float_div_tf_lo_p_c.get()
+  thm_store.get("FLOAT_DIV_TF_lo'")
 }
 
 ///|
 /// FLOAT_DIV_0x_hi'
 fn step_127() -> Unit raise {
-  float_div_0x_hi_p_c.set(transform_v2(float_div_0x_hi()))
+  thm_store.set("FLOAT_DIV_0x_hi'", transform_v2(float_div_0x_hi()))
 }
-
-///|
-let float_div_0x_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_0x_hi'")
 
 ///|
 /// `FLOAT_DIV_0x_hi'` (not in the signature of its module)
 pub fn float_div_0x_hi_p() -> @kernel.Thm {
-  float_div_0x_hi_p_c.get()
+  thm_store.get("FLOAT_DIV_0x_hi'")
 }
 
 ///|
 /// FLOAT_DIV_0x_lo'
 fn step_128() -> Unit raise {
-  float_div_0x_lo_p_c.set(transform_v2(float_div_0x_lo()))
+  thm_store.set("FLOAT_DIV_0x_lo'", transform_v2(float_div_0x_lo()))
 }
-
-///|
-let float_div_0x_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_DIV_0x_lo'")
 
 ///|
 /// `FLOAT_DIV_0x_lo'` (not in the signature of its module)
 pub fn float_div_0x_lo_p() -> @kernel.Thm {
-  float_div_0x_lo_p_c.get()
+  thm_store.get("FLOAT_DIV_0x_lo'")
 }
 
 ///|
@@ -3911,16 +3572,13 @@ fn step_129() -> Unit raise {
   let t734 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(a : Real) / (b : Real) + (c : Real) / b == (a + c) / b"))]))
   let t733 = @simp.rewrite_tac(@list.List([@float_theory.float(), @realax.real_mul_lid()]))
   let t736 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t733), t734), t735)
-  float_add_ff_c.set(@tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), (e : Num)) → float_num(false, n1, e1) + float_num(false, n2, e2) == float_num(false, n, e)"), t736))
+  thm_store.set("FLOAT_ADD_FF", @tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), (e : Num)) → float_num(false, n1, e1) + float_num(false, n2, e2) == float_num(false, n, e)"), t736))
 }
-
-///|
-let float_add_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FF")
 
 ///|
 /// `FLOAT_ADD_FF` (not in the signature of its module)
 pub fn float_add_ff() -> @kernel.Thm {
-  float_add_ff_c.get()
+  thm_store.get("FLOAT_ADD_FF")
 }
 
 ///|
@@ -3928,16 +3586,13 @@ pub fn float_add_ff() -> @kernel.Thm {
 fn step_130() -> Unit raise {
   let t737 = @simp.rewrite_tac(@list.List([float_add_ff()]))
   let t738 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t(), @calc_rat.real_arith(@term_syntax.parse_term("(-(a : Real) + -(b : Real) == -(c : Real)) == (a + b == c)"))])), t737)
-  float_add_tt_c.set(@tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), (e : Num)) → float_num(true, n1, e1) + float_num(true, n2, e2) == float_num(true, n, e)"), t738))
+  thm_store.set("FLOAT_ADD_TT", @tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) == num_exp((n : Num), (e : Num)) → float_num(true, n1, e1) + float_num(true, n2, e2) == float_num(true, n, e)"), t738))
 }
-
-///|
-let float_add_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_TT")
 
 ///|
 /// `FLOAT_ADD_TT` (not in the signature of its module)
 pub fn float_add_tt() -> @kernel.Thm {
-  float_add_tt_c.get()
+  thm_store.get("FLOAT_ADD_TT")
 }
 
 ///|
@@ -3954,16 +3609,13 @@ fn step_131() -> Unit raise {
   let t740 = @tactics.repeat_tac(@tactics.strip_tac)
   let t739 = @equal.gsym(@realax.real_of_num_add())
   let t749 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_le()), t739])), t740), t743), t744), t745), t746), t747), t748)
-  float_add_ff_lo_c.set(@tactics.prove(@term_syntax.parse_term("num_exp((n : Num), (e : Num)) <= num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) → float_num(false, n, e) <= float_num(false, n1, e1) + float_num(false, n2, e2)"), t749))
+  thm_store.set("FLOAT_ADD_FF_lo", @tactics.prove(@term_syntax.parse_term("num_exp((n : Num), (e : Num)) <= num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) → float_num(false, n, e) <= float_num(false, n1, e1) + float_num(false, n2, e2)"), t749))
 }
-
-///|
-let float_add_ff_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FF_lo")
 
 ///|
 /// `FLOAT_ADD_FF_lo` (not in the signature of its module)
 pub fn float_add_ff_lo() -> @kernel.Thm {
-  float_add_ff_lo_c.get()
+  thm_store.get("FLOAT_ADD_FF_lo")
 }
 
 ///|
@@ -3980,16 +3632,13 @@ fn step_132() -> Unit raise {
   let t751 = @tactics.repeat_tac(@tactics.strip_tac)
   let t750 = @equal.gsym(@realax.real_of_num_add())
   let t760 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_le()), t750])), t751), t754), t755), t756), t757), t758), t759)
-  float_add_ff_hi_c.set(@tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) <= num_exp((n : Num), (e : Num)) → float_num(false, n1, e1) + float_num(false, n2, e2) <= float_num(false, n, e)"), t760))
+  thm_store.set("FLOAT_ADD_FF_hi", @tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) <= num_exp((n : Num), (e : Num)) → float_num(false, n1, e1) + float_num(false, n2, e2) <= float_num(false, n, e)"), t760))
 }
-
-///|
-let float_add_ff_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FF_hi")
 
 ///|
 /// `FLOAT_ADD_FF_hi` (not in the signature of its module)
 pub fn float_add_ff_hi() -> @kernel.Thm {
-  float_add_ff_hi_c.get()
+  thm_store.get("FLOAT_ADD_FF_hi")
 }
 
 ///|
@@ -3997,16 +3646,13 @@ pub fn float_add_ff_hi() -> @kernel.Thm {
 fn step_133() -> Unit raise {
   let t761 = @simp.rewrite_tac(@list.List([float_add_ff_hi()]))
   let t762 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t(), @calc_rat.real_arith(@term_syntax.parse_term("(-(a : Real) <= -(b : Real) + -(c : Real)) == (b + c <= a)"))])), t761)
-  float_add_tt_lo_c.set(@tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) <= num_exp((n : Num), (e : Num)) → float_num(true, n, e) <= float_num(true, n1, e1) + float_num(true, n2, e2)"), t762))
+  thm_store.set("FLOAT_ADD_TT_lo", @tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) <= num_exp((n : Num), (e : Num)) → float_num(true, n, e) <= float_num(true, n1, e1) + float_num(true, n2, e2)"), t762))
 }
-
-///|
-let float_add_tt_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_TT_lo")
 
 ///|
 /// `FLOAT_ADD_TT_lo` (not in the signature of its module)
 pub fn float_add_tt_lo() -> @kernel.Thm {
-  float_add_tt_lo_c.get()
+  thm_store.get("FLOAT_ADD_TT_lo")
 }
 
 ///|
@@ -4014,16 +3660,13 @@ pub fn float_add_tt_lo() -> @kernel.Thm {
 fn step_134() -> Unit raise {
   let t763 = @simp.rewrite_tac(@list.List([float_add_ff_lo()]))
   let t764 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t(), @calc_rat.real_arith(@term_syntax.parse_term("(-(b : Real) + -(c : Real) <= -(a : Real)) == (a <= b + c)"))])), t763)
-  float_add_tt_hi_c.set(@tactics.prove(@term_syntax.parse_term("num_exp((n : Num), (e : Num)) <= num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) → float_num(true, n1, e1) + float_num(true, n2, e2) <= float_num(true, n, e)"), t764))
+  thm_store.set("FLOAT_ADD_TT_hi", @tactics.prove(@term_syntax.parse_term("num_exp((n : Num), (e : Num)) <= num_exp((n1 : Num), (e1 : Num)) + num_exp((n2 : Num), (e2 : Num)) → float_num(true, n1, e1) + float_num(true, n2, e2) <= float_num(true, n, e)"), t764))
 }
-
-///|
-let float_add_tt_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_TT_hi")
 
 ///|
 /// `FLOAT_ADD_TT_hi` (not in the signature of its module)
 pub fn float_add_tt_hi() -> @kernel.Thm {
-  float_add_tt_hi_c.get()
+  thm_store.get("FLOAT_ADD_TT_hi")
 }
 
 ///|
@@ -4036,16 +3679,13 @@ fn step_135() -> Unit raise {
   let t765 = @term_syntax.parse_term("(y : Num) == num_exp((n2 : Num), (e2 : Num))")
   let t766 = @term_syntax.parse_term("(x : Num) == num_exp((n1 : Num), (e1 : Num))")
   let t771 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@simp.abbrev_tac, @list.List([@term_syntax.parse_term("(z : Num) == num_exp((n : Num), (e : Num))"), t766, t765])), t767), @tactics.disch_tac), t769), t770), @calc_rat.real_arith_tac)
-  float_add_ft_f_lo_c.set(@tactics.prove(@term_syntax.parse_term("num_exp((n2 : Num), (e2 : Num)) <= num_exp((n1 : Num), (e1 : Num)) → num_exp((n : Num), (e : Num)) <= num_exp(n1, e1) - num_exp(n2, e2) → float_num(false, n, e) <= float_num(false, n1, e1) + float_num(true, n2, e2)"), t771))
+  thm_store.set("FLOAT_ADD_FT_F_lo", @tactics.prove(@term_syntax.parse_term("num_exp((n2 : Num), (e2 : Num)) <= num_exp((n1 : Num), (e1 : Num)) → num_exp((n : Num), (e : Num)) <= num_exp(n1, e1) - num_exp(n2, e2) → float_num(false, n, e) <= float_num(false, n1, e1) + float_num(true, n2, e2)"), t771))
 }
-
-///|
-let float_add_ft_f_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FT_F_lo")
 
 ///|
 /// `FLOAT_ADD_FT_F_lo` (not in the signature of its module)
 pub fn float_add_ft_f_lo() -> @kernel.Thm {
-  float_add_ft_f_lo_c.get()
+  thm_store.get("FLOAT_ADD_FT_F_lo")
 }
 
 ///|
@@ -4058,16 +3698,13 @@ fn step_136() -> Unit raise {
   let t772 = @term_syntax.parse_term("(y : Num) == num_exp((n2 : Num), (e2 : Num))")
   let t773 = @term_syntax.parse_term("(x : Num) == num_exp((n1 : Num), (e1 : Num))")
   let t778 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@simp.abbrev_tac, @list.List([@term_syntax.parse_term("(z : Num) == num_exp((n : Num), (e : Num))"), t773, t772])), t774), @tactics.disch_tac), t776), t777), @calc_rat.real_arith_tac)
-  float_add_ft_t_lo_c.set(@tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) <= num_exp((n2 : Num), (e2 : Num)) → num_exp(n2, e2) - num_exp(n1, e1) <= num_exp((n : Num), (e : Num)) → float_num(true, n, e) <= float_num(false, n1, e1) + float_num(true, n2, e2)"), t778))
+  thm_store.set("FLOAT_ADD_FT_T_lo", @tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) <= num_exp((n2 : Num), (e2 : Num)) → num_exp(n2, e2) - num_exp(n1, e1) <= num_exp((n : Num), (e : Num)) → float_num(true, n, e) <= float_num(false, n1, e1) + float_num(true, n2, e2)"), t778))
 }
-
-///|
-let float_add_ft_t_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FT_T_lo")
 
 ///|
 /// `FLOAT_ADD_FT_T_lo` (not in the signature of its module)
 pub fn float_add_ft_t_lo() -> @kernel.Thm {
-  float_add_ft_t_lo_c.get()
+  thm_store.get("FLOAT_ADD_FT_T_lo")
 }
 
 ///|
@@ -4075,16 +3712,13 @@ pub fn float_add_ft_t_lo() -> @kernel.Thm {
 fn step_137() -> Unit raise {
   let t779 = @simp.rewrite_tac(@list.List([@equal.gsym(@float_theory.float_neg_t()), float_add_ft_t_lo()]))
   let t780 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t(), @calc_rat.real_arith(@term_syntax.parse_term("((a : Real) + -(b : Real) <= (c : Real)) == (-c <= b + -a)"))])), t779)
-  float_add_ft_f_hi_c.set(@tactics.prove(@term_syntax.parse_term("num_exp((n2 : Num), (e2 : Num)) <= num_exp((n1 : Num), (e1 : Num)) → num_exp(n1, e1) - num_exp(n2, e2) <= num_exp((n : Num), (e : Num)) → float_num(false, n1, e1) + float_num(true, n2, e2) <= float_num(false, n, e)"), t780))
+  thm_store.set("FLOAT_ADD_FT_F_hi", @tactics.prove(@term_syntax.parse_term("num_exp((n2 : Num), (e2 : Num)) <= num_exp((n1 : Num), (e1 : Num)) → num_exp(n1, e1) - num_exp(n2, e2) <= num_exp((n : Num), (e : Num)) → float_num(false, n1, e1) + float_num(true, n2, e2) <= float_num(false, n, e)"), t780))
 }
-
-///|
-let float_add_ft_f_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FT_F_hi")
 
 ///|
 /// `FLOAT_ADD_FT_F_hi` (not in the signature of its module)
 pub fn float_add_ft_f_hi() -> @kernel.Thm {
-  float_add_ft_f_hi_c.get()
+  thm_store.get("FLOAT_ADD_FT_F_hi")
 }
 
 ///|
@@ -4092,31 +3726,25 @@ pub fn float_add_ft_f_hi() -> @kernel.Thm {
 fn step_138() -> Unit raise {
   let t781 = @simp.rewrite_tac(@list.List([@equal.gsym(@float_theory.float_neg_t()), float_add_ft_f_lo()]))
   let t782 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t(), @calc_rat.real_arith(@term_syntax.parse_term("((a : Real) + -(b : Real) <= -(c : Real)) == (c <= b + -a)"))])), t781)
-  float_add_ft_t_hi_c.set(@tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) <= num_exp((n2 : Num), (e2 : Num)) → num_exp((n : Num), (e : Num)) <= num_exp(n2, e2) - num_exp(n1, e1) → float_num(false, n1, e1) + float_num(true, n2, e2) <= float_num(true, n, e)"), t782))
+  thm_store.set("FLOAT_ADD_FT_T_hi", @tactics.prove(@term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num)) <= num_exp((n2 : Num), (e2 : Num)) → num_exp((n : Num), (e : Num)) <= num_exp(n2, e2) - num_exp(n1, e1) → float_num(false, n1, e1) + float_num(true, n2, e2) <= float_num(true, n, e)"), t782))
 }
-
-///|
-let float_add_ft_t_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FT_T_hi")
 
 ///|
 /// `FLOAT_ADD_FT_T_hi` (not in the signature of its module)
 pub fn float_add_ft_t_hi() -> @kernel.Thm {
-  float_add_ft_t_hi_c.get()
+  thm_store.get("FLOAT_ADD_FT_T_hi")
 }
 
 ///|
 /// REAL_ADD_COMM
 fn step_139() -> Unit raise {
-  real_add_comm_c.set(@bool.conjunct1(@calc_int.real_add_ac()))
+  thm_store.set("REAL_ADD_COMM", @bool.conjunct1(@calc_int.real_add_ac()))
 }
-
-///|
-let real_add_comm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_ADD_COMM")
 
 ///|
 /// `REAL_ADD_COMM` (not in the signature of its module)
 pub fn real_add_comm() -> @kernel.Thm {
-  real_add_comm_c.get()
+  thm_store.get("REAL_ADD_COMM")
 }
 
 ///|
@@ -4142,121 +3770,97 @@ pub fn transform_v3(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// FLOAT_ADD_FF_hi'
 fn step_141() -> Unit raise {
-  float_add_ff_hi_p_c.set(transform_v3(float_add_ff_hi()))
+  thm_store.set("FLOAT_ADD_FF_hi'", transform_v3(float_add_ff_hi()))
 }
-
-///|
-let float_add_ff_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FF_hi'")
 
 ///|
 /// `FLOAT_ADD_FF_hi'` (not in the signature of its module)
 pub fn float_add_ff_hi_p() -> @kernel.Thm {
-  float_add_ff_hi_p_c.get()
+  thm_store.get("FLOAT_ADD_FF_hi'")
 }
 
 ///|
 /// FLOAT_ADD_FF_lo'
 fn step_142() -> Unit raise {
-  float_add_ff_lo_p_c.set(transform_v3(float_add_ff_lo()))
+  thm_store.set("FLOAT_ADD_FF_lo'", transform_v3(float_add_ff_lo()))
 }
-
-///|
-let float_add_ff_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FF_lo'")
 
 ///|
 /// `FLOAT_ADD_FF_lo'` (not in the signature of its module)
 pub fn float_add_ff_lo_p() -> @kernel.Thm {
-  float_add_ff_lo_p_c.get()
+  thm_store.get("FLOAT_ADD_FF_lo'")
 }
 
 ///|
 /// FLOAT_ADD_TT_hi'
 fn step_143() -> Unit raise {
-  float_add_tt_hi_p_c.set(transform_v3(float_add_tt_hi()))
+  thm_store.set("FLOAT_ADD_TT_hi'", transform_v3(float_add_tt_hi()))
 }
-
-///|
-let float_add_tt_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_TT_hi'")
 
 ///|
 /// `FLOAT_ADD_TT_hi'` (not in the signature of its module)
 pub fn float_add_tt_hi_p() -> @kernel.Thm {
-  float_add_tt_hi_p_c.get()
+  thm_store.get("FLOAT_ADD_TT_hi'")
 }
 
 ///|
 /// FLOAT_ADD_TT_lo'
 fn step_144() -> Unit raise {
-  float_add_tt_lo_p_c.set(transform_v3(float_add_tt_lo()))
+  thm_store.set("FLOAT_ADD_TT_lo'", transform_v3(float_add_tt_lo()))
 }
-
-///|
-let float_add_tt_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_TT_lo'")
 
 ///|
 /// `FLOAT_ADD_TT_lo'` (not in the signature of its module)
 pub fn float_add_tt_lo_p() -> @kernel.Thm {
-  float_add_tt_lo_p_c.get()
+  thm_store.get("FLOAT_ADD_TT_lo'")
 }
 
 ///|
 /// FLOAT_ADD_FT_F_lo'
 fn step_145() -> Unit raise {
-  float_add_ft_f_lo_p_c.set(transform_v3(float_add_ft_f_lo()))
+  thm_store.set("FLOAT_ADD_FT_F_lo'", transform_v3(float_add_ft_f_lo()))
 }
-
-///|
-let float_add_ft_f_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FT_F_lo'")
 
 ///|
 /// `FLOAT_ADD_FT_F_lo'` (not in the signature of its module)
 pub fn float_add_ft_f_lo_p() -> @kernel.Thm {
-  float_add_ft_f_lo_p_c.get()
+  thm_store.get("FLOAT_ADD_FT_F_lo'")
 }
 
 ///|
 /// FLOAT_ADD_FT_T_lo'
 fn step_146() -> Unit raise {
-  float_add_ft_t_lo_p_c.set(transform_v3(float_add_ft_t_lo()))
+  thm_store.set("FLOAT_ADD_FT_T_lo'", transform_v3(float_add_ft_t_lo()))
 }
-
-///|
-let float_add_ft_t_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FT_T_lo'")
 
 ///|
 /// `FLOAT_ADD_FT_T_lo'` (not in the signature of its module)
 pub fn float_add_ft_t_lo_p() -> @kernel.Thm {
-  float_add_ft_t_lo_p_c.get()
+  thm_store.get("FLOAT_ADD_FT_T_lo'")
 }
 
 ///|
 /// FLOAT_ADD_FT_F_hi'
 fn step_147() -> Unit raise {
-  float_add_ft_f_hi_p_c.set(transform_v3(float_add_ft_f_hi()))
+  thm_store.set("FLOAT_ADD_FT_F_hi'", transform_v3(float_add_ft_f_hi()))
 }
-
-///|
-let float_add_ft_f_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FT_F_hi'")
 
 ///|
 /// `FLOAT_ADD_FT_F_hi'` (not in the signature of its module)
 pub fn float_add_ft_f_hi_p() -> @kernel.Thm {
-  float_add_ft_f_hi_p_c.get()
+  thm_store.get("FLOAT_ADD_FT_F_hi'")
 }
 
 ///|
 /// FLOAT_ADD_FT_T_hi'
 fn step_148() -> Unit raise {
-  float_add_ft_t_hi_p_c.set(transform_v3(float_add_ft_t_hi()))
+  thm_store.set("FLOAT_ADD_FT_T_hi'", transform_v3(float_add_ft_t_hi()))
 }
-
-///|
-let float_add_ft_t_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_ADD_FT_T_hi'")
 
 ///|
 /// `FLOAT_ADD_FT_T_hi'` (not in the signature of its module)
 pub fn float_add_ft_t_hi_p() -> @kernel.Thm {
-  float_add_ft_t_hi_p_c.get()
+  thm_store.get("FLOAT_ADD_FT_T_hi'")
 }
 
 ///|
@@ -4386,18 +3990,15 @@ pub fn float_add_hi(x795 : Int64, x796 : @kernel.Term, x797 : @kernel.Term) -> @
 fn step_149() -> Unit raise {
   let t807 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), @calc_rat.real_arith_tac)
   let t808 = (@term_syntax.parse_term("(f1 : Real) - float_num(false, (n2 : Num), (e2 : Num)) == f1 + float_num(true, n2, e2)"), t807)
-  float_sub_f_eq_add_c.set(@equal.sym((fn(x806 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_SUB_F_EQ_ADD", @equal.sym((fn(x806 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x806.0, x806.1)
   })(t808)))
 }
 
 ///|
-let float_sub_f_eq_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_SUB_F_EQ_ADD")
-
-///|
 /// `FLOAT_SUB_F_EQ_ADD` (not in the signature of its module)
 pub fn float_sub_f_eq_add() -> @kernel.Thm {
-  float_sub_f_eq_add_c.get()
+  thm_store.get("FLOAT_SUB_F_EQ_ADD")
 }
 
 ///|
@@ -4405,18 +4006,15 @@ pub fn float_sub_f_eq_add() -> @kernel.Thm {
 fn step_150() -> Unit raise {
   let t810 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), @calc_rat.real_arith_tac)
   let t811 = (@term_syntax.parse_term("(f1 : Real) - float_num(true, (n2 : Num), (e2 : Num)) == f1 + float_num(false, n2, e2)"), t810)
-  float_sub_t_eq_add_c.set(@equal.sym((fn(x809 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_SUB_T_EQ_ADD", @equal.sym((fn(x809 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x809.0, x809.1)
   })(t811)))
 }
 
 ///|
-let float_sub_t_eq_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_SUB_T_EQ_ADD")
-
-///|
 /// `FLOAT_SUB_T_EQ_ADD` (not in the signature of its module)
 pub fn float_sub_t_eq_add() -> @kernel.Thm {
-  float_sub_t_eq_add_c.get()
+  thm_store.get("FLOAT_SUB_T_EQ_ADD")
 }
 
 ///|
@@ -4486,16 +4084,13 @@ fn step_151() -> Unit raise {
   let t819 = @kernel.mk_comb(b0_const(), @misc_vars.m_var_num())
   let t821 = @kernel.mk_comb(@kernel.mk_comb(@term_syntax.parse_term("float_num(false)"), t819), t820)
   let t822 = @basics.mk_eq(@term_syntax.parse_term("float_num(false, (m : Num), (e : Num))"), t821)
-  float_pre_exp_c.set(@tactics.prove(@bool.mk_imp(@term_syntax.parse_term("!((e : Num) == 0) && PRE(e) == (e1 : Num)"), t822), t839))
+  thm_store.set("FLOAT_PRE_EXP", @tactics.prove(@bool.mk_imp(@term_syntax.parse_term("!((e : Num) == 0) && PRE(e) == (e1 : Num)"), t822), t839))
 }
-
-///|
-let float_pre_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_PRE_EXP")
 
 ///|
 /// `FLOAT_PRE_EXP` (not in the signature of its module)
 pub fn float_pre_exp() -> @kernel.Thm {
-  float_pre_exp_c.get()
+  thm_store.get("FLOAT_PRE_EXP")
 }
 
 ///|
@@ -4505,16 +4100,13 @@ fn step_152() -> Unit raise {
   let t841 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("(x : Num) == (y : Num) → 2 * x == 2 * y")))
   let t840 = @simp.asm_rewrite_tac(@list.List([]))
   let t843 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@arith.even_exists()]))), @tactics.strip_tac), t840), t841), t842), @int.arith_tac)
-  div2_even_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, EVEN(n) → 2 * DIV(n, 2) == n"), t843))
+  thm_store.set("DIV2_EVEN_lemma", @tactics.prove(@term_syntax.parse_term("∀ n : Num, EVEN(n) → 2 * DIV(n, 2) == n"), t843))
 }
-
-///|
-let div2_even_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIV2_EVEN_lemma")
 
 ///|
 /// `DIV2_EVEN_lemma` (not in the signature of its module)
 pub fn div2_even_lemma() -> @kernel.Thm {
-  div2_even_lemma_c.get()
+  thm_store.get("DIV2_EVEN_lemma")
 }
 
 ///|
@@ -4660,16 +4252,13 @@ fn step_153() -> Unit raise {
   })
   let t844 = @tactics.undisch_tac(@term_syntax.parse_term("num_exp((m : Num), 2 * (p : Num)) == (x : Num)"))
   let t956 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.undisch_tac(@term_syntax.parse_term("(f2 : Num) <= (x : Num)"))), t844), t847), t848), t851), t852), t853), t856), t860), t861), t862), t863), t866), t867), t868), t869), t870), t871), @tactics.conj_tac), t953), t954), t955), @int.arith_tac)
-  float_sqrt_even_lo_c.set(@tactics.prove(@term_syntax.parse_term("(f1 : Num) * f1 == (f2 : Num) && f2 <= (x : Num) && num_exp((m : Num), 2 * (p : Num)) == x && f1 == num_exp((n1 : Num), (e1 : Num)) && EVEN((e : Num)) && DIV(e, 2) == (e2 : Num) && e1 + (e2 + DIV(min_exp, 2)) == (r : Num) && p <= r && r - p == (r2 : Num) → float_num(false, n1, r2) <= sqrt(float_num(false, m, e))"), t956))
+  thm_store.set("FLOAT_SQRT_EVEN_lo", @tactics.prove(@term_syntax.parse_term("(f1 : Num) * f1 == (f2 : Num) && f2 <= (x : Num) && num_exp((m : Num), 2 * (p : Num)) == x && f1 == num_exp((n1 : Num), (e1 : Num)) && EVEN((e : Num)) && DIV(e, 2) == (e2 : Num) && e1 + (e2 + DIV(min_exp, 2)) == (r : Num) && p <= r && r - p == (r2 : Num) → float_num(false, n1, r2) <= sqrt(float_num(false, m, e))"), t956))
 }
-
-///|
-let float_sqrt_even_lo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_SQRT_EVEN_lo")
 
 ///|
 /// `FLOAT_SQRT_EVEN_lo` (not in the signature of its module)
 pub fn float_sqrt_even_lo() -> @kernel.Thm {
-  float_sqrt_even_lo_c.get()
+  thm_store.get("FLOAT_SQRT_EVEN_lo")
 }
 
 ///|
@@ -4821,16 +4410,13 @@ fn step_154() -> Unit raise {
   })
   let t957 = @tactics.undisch_tac(@term_syntax.parse_term("num_exp((m : Num), 2 * (p : Num)) == (x : Num)"))
   let t1075 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.undisch_tac(@term_syntax.parse_term("(x : Num) <= (f2 : Num)"))), t957), t960), t961), t964), t965), t966), t969), t973), t974), t975), t976), t979), t980), t981), t986), t987), t988), t989), t990), @tactics.conj_tac), t1072), t1073), t1074), @int.arith_tac)
-  float_sqrt_even_hi_c.set(@tactics.prove(@term_syntax.parse_term("(f1 : Num) * f1 == (f2 : Num) && (x : Num) <= f2 && num_exp((m : Num), 2 * (p : Num)) == x && f1 == num_exp((n1 : Num), (e1 : Num)) && EVEN((e : Num)) && DIV(e, 2) == (e2 : Num) && e1 + (e2 + DIV(min_exp, 2)) == (r : Num) && p <= r && r - p == (r2 : Num) → sqrt(float_num(false, m, e)) <= float_num(false, n1, r2)"), t1075))
+  thm_store.set("FLOAT_SQRT_EVEN_hi", @tactics.prove(@term_syntax.parse_term("(f1 : Num) * f1 == (f2 : Num) && (x : Num) <= f2 && num_exp((m : Num), 2 * (p : Num)) == x && f1 == num_exp((n1 : Num), (e1 : Num)) && EVEN((e : Num)) && DIV(e, 2) == (e2 : Num) && e1 + (e2 + DIV(min_exp, 2)) == (r : Num) && p <= r && r - p == (r2 : Num) → sqrt(float_num(false, m, e)) <= float_num(false, n1, r2)"), t1075))
 }
-
-///|
-let float_sqrt_even_hi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_SQRT_EVEN_hi")
 
 ///|
 /// `FLOAT_SQRT_EVEN_hi` (not in the signature of its module)
 pub fn float_sqrt_even_hi() -> @kernel.Thm {
-  float_sqrt_even_hi_c.get()
+  thm_store.get("FLOAT_SQRT_EVEN_hi")
 }
 
 ///|
@@ -4862,31 +4448,25 @@ pub fn transform_v4(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// FLOAT_SQRT_EVEN_lo'
 fn step_156() -> Unit raise {
-  float_sqrt_even_lo_p_c.set(transform_v4(float_sqrt_even_lo()))
+  thm_store.set("FLOAT_SQRT_EVEN_lo'", transform_v4(float_sqrt_even_lo()))
 }
-
-///|
-let float_sqrt_even_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_SQRT_EVEN_lo'")
 
 ///|
 /// `FLOAT_SQRT_EVEN_lo'` (not in the signature of its module)
 pub fn float_sqrt_even_lo_p() -> @kernel.Thm {
-  float_sqrt_even_lo_p_c.get()
+  thm_store.get("FLOAT_SQRT_EVEN_lo'")
 }
 
 ///|
 /// FLOAT_SQRT_EVEN_hi'
 fn step_157() -> Unit raise {
-  float_sqrt_even_hi_p_c.set(transform_v4(float_sqrt_even_hi()))
+  thm_store.set("FLOAT_SQRT_EVEN_hi'", transform_v4(float_sqrt_even_hi()))
 }
-
-///|
-let float_sqrt_even_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_SQRT_EVEN_hi'")
 
 ///|
 /// `FLOAT_SQRT_EVEN_hi'` (not in the signature of its module)
 pub fn float_sqrt_even_hi_p() -> @kernel.Thm {
-  float_sqrt_even_hi_p_c.get()
+  thm_store.get("FLOAT_SQRT_EVEN_hi'")
 }
 
 ///|
@@ -4894,18 +4474,15 @@ pub fn float_sqrt_even_hi_p() -> @kernel.Thm {
 fn step_158() -> Unit raise {
   let t1086 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp()), @nums.numeral()]))
   let t1084 = @simp.pure_once_rewrite_rule(@list.List([@class.taut(@term_syntax.parse_term("!((e : Num) == _0) == ((e == _0) == false)"))]))
-  float_pre_exp_p_c.set((fn(x1085 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_PRE_EXP'", (fn(x1085 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1084(x1085))
   })(t1086(float_pre_exp())))
 }
 
 ///|
-let float_pre_exp_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_PRE_EXP'")
-
-///|
 /// `FLOAT_PRE_EXP'` (not in the signature of its module)
 pub fn float_pre_exp_p() -> @kernel.Thm {
-  float_pre_exp_p_c.get()
+  thm_store.get("FLOAT_PRE_EXP'")
 }
 
 ///|
@@ -7100,16 +6677,13 @@ pub fn float_compare_interval(x : @kernel.Term) -> ((@kernel.Thm) -> (Int64, @ke
 /// FLOAT_OF_NUM'
 fn step_219() -> Unit raise {
   let t1323 = @simp.rewrite_rule(@list.List([@float_theory.min_exp_def()]))
-  float_of_num_p_c.set(@bool.spec_all(t1323(@float_theory.float_of_num())))
+  thm_store.set("FLOAT_OF_NUM'", @bool.spec_all(t1323(@float_theory.float_of_num())))
 }
-
-///|
-let float_of_num_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_OF_NUM'")
 
 ///|
 /// `FLOAT_OF_NUM'` (not in the signature of its module)
 pub fn float_of_num_p() -> @kernel.Thm {
-  float_of_num_p_c.get()
+  thm_store.get("FLOAT_OF_NUM'")
 }
 
 ///|
@@ -7118,7 +6692,7 @@ fn step_220() -> Unit raise {
   let t1327 = @simp.rewrite_tac(@list.List([@float_theory.float_of_num(), @interval_arith.const_interval()]))
   let t1328 = (@term_syntax.parse_term("interval_arith(real_of_num((n : Num)), (float_num(false, n, min_exp), float_num(false, n, min_exp)))"), t1327)
   let t1324 = @simp.rewrite_rule(@list.List([@float_theory.min_exp_def()]))
-  float_interval_of_num_c.set((fn(x1325 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_OF_NUM", (fn(x1325 : @kernel.Thm) -> @kernel.Thm raise {
     @arith_nat.numerals_to_num(t1324(x1325))
   })((fn(x1326 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1326.0, x1326.1)
@@ -7126,42 +6700,33 @@ fn step_220() -> Unit raise {
 }
 
 ///|
-let float_interval_of_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_OF_NUM")
-
-///|
 /// `FLOAT_INTERVAL_OF_NUM` (not in the signature of its module)
 pub fn float_interval_of_num() -> @kernel.Thm {
-  float_interval_of_num_c.get()
+  thm_store.get("FLOAT_INTERVAL_OF_NUM")
 }
 
 ///|
 /// FLOAT_F_bound'
 fn step_221() -> Unit raise {
-  float_f_bound_p_c.set(@bool.undisch_all(@bool.spec_all(@float_theory.float_f_bound())))
+  thm_store.set("FLOAT_F_bound'", @bool.undisch_all(@bool.spec_all(@float_theory.float_f_bound())))
 }
-
-///|
-let float_f_bound_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_F_bound'")
 
 ///|
 /// `FLOAT_F_bound'` (not in the signature of its module)
 pub fn float_f_bound_p() -> @kernel.Thm {
-  float_f_bound_p_c.get()
+  thm_store.get("FLOAT_F_bound'")
 }
 
 ///|
 /// FLOAT_T_bound'
 fn step_222() -> Unit raise {
-  float_t_bound_p_c.set(@bool.undisch_all(@bool.spec_all(@float_theory.float_t_bound())))
+  thm_store.set("FLOAT_T_bound'", @bool.undisch_all(@bool.spec_all(@float_theory.float_t_bound())))
 }
-
-///|
-let float_t_bound_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_T_bound'")
 
 ///|
 /// `FLOAT_T_bound'` (not in the signature of its module)
 pub fn float_t_bound_p() -> @kernel.Thm {
-  float_t_bound_p_c.get()
+  thm_store.get("FLOAT_T_bound'")
 }
 
 ///|
@@ -7295,18 +6860,15 @@ fn step_224() -> Unit raise {
     })(t1345(x1346))
   }), t1347), @calc_rat.real_arith_tac)
   let t1349 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) → interval_arith(abs(x), (float_num(false, 0, min_exp), float_num(false, 0, min_exp)))"), t1348)
-  float_interval_abs_ft_c.set(rule((fn(x1341 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("float_interval_abs_ft", rule((fn(x1341 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1341.0, x1341.1)
   })(t1349)))
 }
 
 ///|
-let float_interval_abs_ft_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("float_interval_abs_ft")
-
-///|
 /// `float_interval_abs_ft` (not in the signature of its module)
 pub fn float_interval_abs_ft() -> @kernel.Thm {
-  float_interval_abs_ft_c.get()
+  thm_store.get("float_interval_abs_ft")
 }
 
 ///|
@@ -7316,18 +6878,15 @@ fn step_225() -> Unit raise {
   let t1351 = @term_syntax.parse_term("(e1 : Num)")
   let t1353 = @tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n1 : Num)"), t1351]), @float_theory.float_f_pos())), t1352), @calc_rat.real_arith_tac)
   let t1354 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) → interval_arith(abs(x), (float_num(false, n1, e1), float_num(false, n2, e2)))"), t1353)
-  float_interval_abs_ff_c.set(rule((fn(x1350 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("float_interval_abs_ff", rule((fn(x1350 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1350.0, x1350.1)
   })(t1354)))
 }
 
 ///|
-let float_interval_abs_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("float_interval_abs_ff")
-
-///|
 /// `float_interval_abs_ff` (not in the signature of its module)
 pub fn float_interval_abs_ff() -> @kernel.Thm {
-  float_interval_abs_ff_c.get()
+  thm_store.get("float_interval_abs_ff")
 }
 
 ///|
@@ -7340,18 +6899,15 @@ fn step_226() -> Unit raise {
   let t1356 = @term_syntax.parse_term("true")
   let t1362 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@equal.gsym(((x1357 : @kernel.Thm) => @bool.spec(t1356, x1357))(@float_theory.float_neg()))), t1358), @tactics.disch_tac), t1360), t1361), @calc_rat.real_arith_tac)
   let t1363 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) → interval_arith(abs(x), (float_num(false, n2, e2), float_num(false, n1, e1)))"), t1362)
-  float_interval_abs_tt_c.set(rule((fn(x1355 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("float_interval_abs_tt", rule((fn(x1355 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1355.0, x1355.1)
   })(t1363)))
 }
 
 ///|
-let float_interval_abs_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("float_interval_abs_tt")
-
-///|
 /// `float_interval_abs_tt` (not in the signature of its module)
 pub fn float_interval_abs_tt() -> @kernel.Thm {
-  float_interval_abs_tt_c.get()
+  thm_store.get("float_interval_abs_tt")
 }
 
 ///|
@@ -7362,18 +6918,15 @@ fn step_227() -> Unit raise {
   let t1365 = @term_syntax.parse_term("false")
   let t1369 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@equal.gsym(((x1366 : @kernel.Thm) => @bool.spec(t1365, x1366))(@float_theory.float_neg()))), t1367), @tactics.disch_tac), t1368), @calc_rat.real_arith_tac)
   let t1370 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && max(float_num(false, n1, e1), float_num(false, n2, e2)) == (t : Real) → interval_arith(abs(x), (float_num(false, 0, min_exp), t))"), t1369)
-  float_interval_abs_tf_c.set(rule((fn(x1364 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("float_interval_abs_tf", rule((fn(x1364 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1364.0, x1364.1)
   })(t1370)))
 }
 
 ///|
-let float_interval_abs_tf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("float_interval_abs_tf")
-
-///|
 /// `float_interval_abs_tf` (not in the signature of its module)
 pub fn float_interval_abs_tf() -> @kernel.Thm {
-  float_interval_abs_tf_c.get()
+  thm_store.get("float_interval_abs_tf")
 }
 
 ///|
@@ -7406,16 +6959,13 @@ pub fn float_interval_abs(x1371 : @kernel.Thm) -> @kernel.Thm raise {
 /// FLOAT_INTERVAL_LT
 fn step_228() -> Unit raise {
   let t1373 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), @calc_rat.real_arith_tac)
-  float_interval_lt_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith((x : Real), ((lo1 : Real), (hi1 : Real))) && interval_arith((y : Real), ((lo2 : Real), (hi2 : Real))) && hi1 < lo2 → x < y"), t1373))
+  thm_store.set("FLOAT_INTERVAL_LT", @tactics.prove(@term_syntax.parse_term("interval_arith((x : Real), ((lo1 : Real), (hi1 : Real))) && interval_arith((y : Real), ((lo2 : Real), (hi2 : Real))) && hi1 < lo2 → x < y"), t1373))
 }
-
-///|
-let float_interval_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_LT")
 
 ///|
 /// `FLOAT_INTERVAL_LT` (not in the signature of its module)
 pub fn float_interval_lt() -> @kernel.Thm {
-  float_interval_lt_c.get()
+  thm_store.get("FLOAT_INTERVAL_LT")
 }
 
 ///|
@@ -7427,16 +6977,13 @@ fn step_229() -> Unit raise {
     @tactics.mp_tac(@drule.match_mp(@interval_arith.interval_neg_v1())(th))
   })
   let t1378 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1376), t1377)
-  float_interval_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ s1 : Bool, ∀ s2 : Bool, interval_arith((x : Real), (float_num(s1, (n1 : Num), (e1 : Num)), float_num(s2, (n2 : Num), (e2 : Num)))) → interval_arith(-x, (float_num(!s2, n2, e2), float_num(!s1, n1, e1)))"), t1378))
+  thm_store.set("FLOAT_INTERVAL_NEG", @tactics.prove(@term_syntax.parse_term("∀ s1 : Bool, ∀ s2 : Bool, interval_arith((x : Real), (float_num(s1, (n1 : Num), (e1 : Num)), float_num(s2, (n2 : Num), (e2 : Num)))) → interval_arith(-x, (float_num(!s2, n2, e2), float_num(!s1, n1, e1)))"), t1378))
 }
-
-///|
-let float_interval_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_NEG")
 
 ///|
 /// `FLOAT_INTERVAL_NEG` (not in the signature of its module)
 pub fn float_interval_neg() -> @kernel.Thm {
-  float_interval_neg_c.get()
+  thm_store.get("FLOAT_INTERVAL_NEG")
 }
 
 ///|
@@ -7445,18 +6992,15 @@ fn step_230() -> Unit raise {
   let t1381 = @term_syntax.parse_term("false")
   let t1382 = @list.List([@term_syntax.parse_term("false"), t1381])
   let t1379 = @simp.rewrite_rule(@list.List([]))
-  float_interval_neg_ff_c.set((fn(x1380 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_NEG_FF", (fn(x1380 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1379(x1380))
   })(((x1383 : @kernel.Thm) => @bool.specl(t1382, x1383))(float_interval_neg())))
 }
 
 ///|
-let float_interval_neg_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_NEG_FF")
-
-///|
 /// `FLOAT_INTERVAL_NEG_FF` (not in the signature of its module)
 pub fn float_interval_neg_ff() -> @kernel.Thm {
-  float_interval_neg_ff_c.get()
+  thm_store.get("FLOAT_INTERVAL_NEG_FF")
 }
 
 ///|
@@ -7465,18 +7009,15 @@ fn step_231() -> Unit raise {
   let t1386 = @term_syntax.parse_term("true")
   let t1387 = @list.List([@term_syntax.parse_term("false"), t1386])
   let t1384 = @simp.rewrite_rule(@list.List([]))
-  float_interval_neg_ft_c.set((fn(x1385 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_NEG_FT", (fn(x1385 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1384(x1385))
   })(((x1388 : @kernel.Thm) => @bool.specl(t1387, x1388))(float_interval_neg())))
 }
 
 ///|
-let float_interval_neg_ft_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_NEG_FT")
-
-///|
 /// `FLOAT_INTERVAL_NEG_FT` (not in the signature of its module)
 pub fn float_interval_neg_ft() -> @kernel.Thm {
-  float_interval_neg_ft_c.get()
+  thm_store.get("FLOAT_INTERVAL_NEG_FT")
 }
 
 ///|
@@ -7485,18 +7026,15 @@ fn step_232() -> Unit raise {
   let t1391 = @term_syntax.parse_term("false")
   let t1392 = @list.List([@term_syntax.parse_term("true"), t1391])
   let t1389 = @simp.rewrite_rule(@list.List([]))
-  float_interval_neg_tf_c.set((fn(x1390 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_NEG_TF", (fn(x1390 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1389(x1390))
   })(((x1393 : @kernel.Thm) => @bool.specl(t1392, x1393))(float_interval_neg())))
 }
 
 ///|
-let float_interval_neg_tf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_NEG_TF")
-
-///|
 /// `FLOAT_INTERVAL_NEG_TF` (not in the signature of its module)
 pub fn float_interval_neg_tf() -> @kernel.Thm {
-  float_interval_neg_tf_c.get()
+  thm_store.get("FLOAT_INTERVAL_NEG_TF")
 }
 
 ///|
@@ -7505,18 +7043,15 @@ fn step_233() -> Unit raise {
   let t1396 = @term_syntax.parse_term("true")
   let t1397 = @list.List([@term_syntax.parse_term("true"), t1396])
   let t1394 = @simp.rewrite_rule(@list.List([]))
-  float_interval_neg_tt_c.set((fn(x1395 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_NEG_TT", (fn(x1395 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1394(x1395))
   })(((x1398 : @kernel.Thm) => @bool.specl(t1397, x1398))(float_interval_neg())))
 }
 
 ///|
-let float_interval_neg_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_NEG_TT")
-
-///|
 /// `FLOAT_INTERVAL_NEG_TT` (not in the signature of its module)
 pub fn float_interval_neg_tt() -> @kernel.Thm {
-  float_interval_neg_tt_c.get()
+  thm_store.get("FLOAT_INTERVAL_NEG_TT")
 }
 
 ///|
@@ -7616,7 +7151,7 @@ fn step_238() -> Unit raise {
   })), t1407), t1409), t1410)
   let t1412 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) → interval_arith(x * (y : Real), (float_num(false, 0, min_exp), float_num(false, 0, min_exp)))"), t1411)
   let t1402 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp()), @float_theory.min_exp_def()]))
-  float_interval_mul_ft_xx_c.set((fn(x1403 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_FT_xx", (fn(x1403 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1401 : @kernel.Thm) -> @kernel.Thm raise {
       @bool.undisch_all(@arith_nat.numerals_to_num(x1401))
     })(t1402(x1403))
@@ -7626,12 +7161,9 @@ fn step_238() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_ft_xx_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_FT_xx")
-
-///|
 /// `FLOAT_INTERVAL_MUL_FT_xx` (not in the signature of its module)
 pub fn float_interval_mul_ft_xx() -> @kernel.Thm {
-  float_interval_mul_ft_xx_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_FT_xx")
 }
 
 ///|
@@ -7647,7 +7179,7 @@ fn step_239() -> Unit raise {
   })), t1419), t1421), t1422)
   let t1424 = (@term_syntax.parse_term("interval_arith((y : Real), (float_num(false, (m1 : Num), (r1 : Num)), float_num(true, (m2 : Num), (r2 : Num)))) → interval_arith((x : Real) * y, (float_num(false, 0, min_exp), float_num(false, 0, min_exp)))"), t1423)
   let t1414 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp()), @float_theory.min_exp_def()]))
-  float_interval_mul_xx_ft_c.set((fn(x1415 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_xx_FT", (fn(x1415 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1413 : @kernel.Thm) -> @kernel.Thm raise {
       @bool.undisch_all(@arith_nat.numerals_to_num(x1413))
     })(t1414(x1415))
@@ -7657,12 +7189,9 @@ fn step_239() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_xx_ft_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_xx_FT")
-
-///|
 /// `FLOAT_INTERVAL_MUL_xx_FT` (not in the signature of its module)
 pub fn float_interval_mul_xx_ft() -> @kernel.Thm {
-  float_interval_mul_xx_ft_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_xx_FT")
 }
 
 ///|
@@ -7708,7 +7237,7 @@ fn step_240() -> Unit raise {
   let t1460 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.map_every(@simp.abbrev_tac, @list.List([@term_syntax.parse_term("(a : Real) == float_num(false, (n1 : Num), (e1 : Num))"), t1430, t1429, t1428])), t1434), t1439), t1442), t1443), t1444), t1459)
   let t1461 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(false, (m1 : Num), (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(false, n1, e1) * float_num(false, m1, r1) && float_num(false, n2, e2) * float_num(false, m2, r2) <= (f2 : Real) → interval_arith(x * y, (f1, f2))"), t1460)
   let t1425 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  float_interval_mul_ff_ff_c.set((fn(x1426 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_FF_FF", (fn(x1426 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1425(x1426))
   })((fn(x1427 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1427.0, x1427.1)
@@ -7716,12 +7245,9 @@ fn step_240() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_ff_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_FF_FF")
-
-///|
 /// `FLOAT_INTERVAL_MUL_FF_FF` (not in the signature of its module)
 pub fn float_interval_mul_ff_ff() -> @kernel.Thm {
-  float_interval_mul_ff_ff_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_FF_FF")
 }
 
 ///|
@@ -7770,7 +7296,7 @@ fn step_241() -> Unit raise {
   let t1501 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t1465), t1469), t1473), t1478), t1479), t1480), t1500)
   let t1502 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(true, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(true, n2, e2) * float_num(true, m2, r2) && float_num(true, n1, e1) * float_num(true, m1, r1) <= (f2 : Real) → interval_arith(x * y, (f1, f2))"), t1501)
   let t1462 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  float_interval_mul_tt_tt_c.set((fn(x1463 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_TT_TT", (fn(x1463 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1462(x1463))
   })((fn(x1464 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1464.0, x1464.1)
@@ -7778,12 +7304,9 @@ fn step_241() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_tt_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_TT_TT")
-
-///|
 /// `FLOAT_INTERVAL_MUL_TT_TT` (not in the signature of its module)
 pub fn float_interval_mul_tt_tt() -> @kernel.Thm {
-  float_interval_mul_tt_tt_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_TT_TT")
 }
 
 ///|
@@ -7831,7 +7354,7 @@ fn step_242() -> Unit raise {
   let t1541 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t1506), t1510), t1514), t1519), t1520), t1540)
   let t1542 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(true, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(false, n2, e2) * float_num(true, m1, r1) && float_num(false, n1, e1) * float_num(true, m2, r2) <= (f2 : Real) → interval_arith(x * y, (f1, f2))"), t1541)
   let t1503 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  float_interval_mul_ff_tt_c.set((fn(x1504 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_FF_TT", (fn(x1504 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1503(x1504))
   })((fn(x1505 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1505.0, x1505.1)
@@ -7839,12 +7362,9 @@ fn step_242() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_ff_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_FF_TT")
-
-///|
 /// `FLOAT_INTERVAL_MUL_FF_TT` (not in the signature of its module)
 pub fn float_interval_mul_ff_tt() -> @kernel.Thm {
-  float_interval_mul_ff_tt_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_FF_TT")
 }
 
 ///|
@@ -7888,7 +7408,7 @@ fn step_243() -> Unit raise {
   let t1575 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.mp_tac(@bool.gen_all(@bool.disch_all(float_interval_mul_ff_tt())))), t1559), t1569), t1573), t1574)
   let t1576 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(false, (m1 : Num), (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(true, n1, e1) * float_num(false, m2, r2) && float_num(true, n2, e2) * float_num(false, m1, r1) <= (f2 : Real) → interval_arith(x * y, (f1, f2))"), t1575)
   let t1543 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  float_interval_mul_tt_ff_c.set((fn(x1544 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_TT_FF", (fn(x1544 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1543(x1544))
   })((fn(x1545 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1545.0, x1545.1)
@@ -7896,12 +7416,9 @@ fn step_243() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_tt_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_TT_FF")
-
-///|
 /// `FLOAT_INTERVAL_MUL_TT_FF` (not in the signature of its module)
 pub fn float_interval_mul_tt_ff() -> @kernel.Thm {
-  float_interval_mul_tt_ff_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_TT_FF")
 }
 
 ///|
@@ -7970,7 +7487,7 @@ fn step_244() -> Unit raise {
   let t1634 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t1580), t1584), @tactics.strip_tac), t1588), t1593), t1597), t1600), @tactics.conj_tac), t1633)
   let t1635 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(false, (m1 : Num), (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(true, n1, e1) * float_num(false, m2, r2) && float_num(false, n2, e2) * float_num(false, m2, r2) <= (f2 : Real) → interval_arith(x * y, (f1, f2))"), t1634)
   let t1577 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  float_interval_mul_tf_ff_c.set((fn(x1578 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_TF_FF", (fn(x1578 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1577(x1578))
   })((fn(x1579 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1579.0, x1579.1)
@@ -7978,12 +7495,9 @@ fn step_244() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_tf_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_TF_FF")
-
-///|
 /// `FLOAT_INTERVAL_MUL_TF_FF` (not in the signature of its module)
 pub fn float_interval_mul_tf_ff() -> @kernel.Thm {
-  float_interval_mul_tf_ff_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_TF_FF")
 }
 
 ///|
@@ -8056,7 +7570,7 @@ fn step_245() -> Unit raise {
   let t1697 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t1639), t1643), @tactics.strip_tac), t1647), t1652), t1656), t1660), @tactics.conj_tac), t1696)
   let t1698 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(true, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(false, n2, e2) * float_num(true, m1, r1) && float_num(true, n1, e1) * float_num(true, m1, r1) <= (f2 : Real) → interval_arith(x * y, (f1, f2))"), t1697)
   let t1636 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  float_interval_mul_tf_tt_c.set((fn(x1637 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_TF_TT", (fn(x1637 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1636(x1637))
   })((fn(x1638 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1638.0, x1638.1)
@@ -8064,12 +7578,9 @@ fn step_245() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_tf_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_TF_TT")
-
-///|
 /// `FLOAT_INTERVAL_MUL_TF_TT` (not in the signature of its module)
 pub fn float_interval_mul_tf_tt() -> @kernel.Thm {
-  float_interval_mul_tf_tt_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_TF_TT")
 }
 
 ///|
@@ -8100,7 +7611,7 @@ fn step_246() -> Unit raise {
   })(@bool.disch_all(float_interval_mul_tf_ff())))), t1716), t1717), t1721), @calc_rat.real_arith_tac)
   let t1723 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(false, n2, e2) * float_num(true, m1, r1) && float_num(false, n2, e2) * float_num(false, m2, r2) <= (f2 : Real) → interval_arith(x * y, (f1, f2))"), t1722)
   let t1699 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  float_interval_mul_ff_tf_c.set((fn(x1700 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_FF_TF", (fn(x1700 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1699(x1700))
   })((fn(x1701 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1701.0, x1701.1)
@@ -8108,12 +7619,9 @@ fn step_246() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_ff_tf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_FF_TF")
-
-///|
 /// `FLOAT_INTERVAL_MUL_FF_TF` (not in the signature of its module)
 pub fn float_interval_mul_ff_tf() -> @kernel.Thm {
-  float_interval_mul_ff_tf_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_FF_TF")
 }
 
 ///|
@@ -8150,7 +7658,7 @@ fn step_247() -> Unit raise {
   })(@bool.disch_all(float_interval_mul_tf_tt())))), t1741), t1745), t1749), t1750)
   let t1752 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(true, n1, e1) * float_num(false, m2, r2) && float_num(true, n1, e1) * float_num(true, m1, r1) <= (f2 : Real) → interval_arith(x * y, (f1, f2))"), t1751)
   let t1724 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  float_interval_mul_tt_tf_c.set((fn(x1725 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_TT_TF", (fn(x1725 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1724(x1725))
   })((fn(x1726 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1726.0, x1726.1)
@@ -8158,12 +7666,9 @@ fn step_247() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_tt_tf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_TT_TF")
-
-///|
 /// `FLOAT_INTERVAL_MUL_TT_TF` (not in the signature of its module)
 pub fn float_interval_mul_tt_tf() -> @kernel.Thm {
-  float_interval_mul_tt_tf_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_TT_TF")
 }
 
 ///|
@@ -8281,7 +7786,7 @@ fn step_248() -> Unit raise {
   let t1861 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.eq_sym_eq(), @float_theory.float_neg_t()])), t1756), t1760), @tactics.strip_tac), t1764), t1769), t1770), t1813), t1814), t1837), @tactics.conj_tac), t1850), t1851), t1852), @tactics.conj_tac), t1857), t1858), t1859), t1860)
   let t1862 = (@term_syntax.parse_term("interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1_1 : Real) <= float_num(true, n1, e1) * float_num(false, m2, r2) && (f1_2 : Real) <= float_num(false, n2, e2) * float_num(true, m1, r1) && min(f1_1, f1_2) == (f1 : Real) && float_num(true, n1, e1) * float_num(true, m1, r1) <= (f2_1 : Real) && float_num(false, n2, e2) * float_num(false, m2, r2) <= (f2_2 : Real) && max(f2_1, f2_2) == (f2 : Real) → interval_arith(x * y, (f1, f2))"), t1861)
   let t1753 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  float_interval_mul_tf_tf_c.set((fn(x1754 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_MUL_TF_TF", (fn(x1754 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1753(x1754))
   })((fn(x1755 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1755.0, x1755.1)
@@ -8289,12 +7794,9 @@ fn step_248() -> Unit raise {
 }
 
 ///|
-let float_interval_mul_tf_tf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_MUL_TF_TF")
-
-///|
 /// `FLOAT_INTERVAL_MUL_TF_TF` (not in the signature of its module)
 pub fn float_interval_mul_tf_tf() -> @kernel.Thm {
-  float_interval_mul_tf_tf_c.get()
+  thm_store.get("FLOAT_INTERVAL_MUL_TF_TF")
 }
 
 ///|
@@ -8479,16 +7981,13 @@ fn step_250() -> Unit raise {
     })(t1913(x1914))
   })
   let t1920 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_div()])), t1915), t1916), t1918), t1919)
-  float_interval_div_ft_xx_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) → interval_arith(x / (y : Real), (float_num(false, 0, min_exp), float_num(false, 0, min_exp)))"), t1920))
+  thm_store.set("FLOAT_INTERVAL_DIV_FT_xx", @tactics.prove(@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) → interval_arith(x / (y : Real), (float_num(false, 0, min_exp), float_num(false, 0, min_exp)))"), t1920))
 }
-
-///|
-let float_interval_div_ft_xx_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_FT_xx")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_FT_xx` (not in the signature of its module)
 pub fn float_interval_div_ft_xx() -> @kernel.Thm {
-  float_interval_div_ft_xx_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_FT_xx")
 }
 
 ///|
@@ -8566,16 +8065,13 @@ fn step_251() -> Unit raise {
   let t1922 = @term_syntax.parse_term("(c : Real) == float_num(false, (m1 : Num), (r1 : Num))")
   let t1923 = @term_syntax.parse_term("(b : Real) == float_num(false, (n2 : Num), (e2 : Num))")
   let t1981 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@simp.abbrev_tac, @list.List([@term_syntax.parse_term("(a : Real) == float_num(false, (n1 : Num), (e1 : Num))"), t1923, t1922, t1921])), t1924), @tactics.strip_tac), t1928), t1933), t1937), t1939), @tactics.strip_tac), t1943), t1947), t1951), t1954), t1955), t1956), t1980)
-  float_interval_div_ff_ff_c.set(@tactics.prove(@term_syntax.parse_term("!((m1 : Num) == 0) && interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(false, m1, (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(false, n1, e1) / float_num(false, m2, r2) && float_num(false, n2, e2) / float_num(false, m1, r1) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t1981))
+  thm_store.set("FLOAT_INTERVAL_DIV_FF_FF", @tactics.prove(@term_syntax.parse_term("!((m1 : Num) == 0) && interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(false, m1, (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(false, n1, e1) / float_num(false, m2, r2) && float_num(false, n2, e2) / float_num(false, m1, r1) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t1981))
 }
-
-///|
-let float_interval_div_ff_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_FF_FF")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_FF_FF` (not in the signature of its module)
 pub fn float_interval_div_ff_ff() -> @kernel.Thm {
-  float_interval_div_ff_ff_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_FF_FF")
 }
 
 ///|
@@ -8624,16 +8120,13 @@ fn step_252() -> Unit raise {
   }, @list.List([@interval_arith.interval_arith()]))
   let t1982 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_neg(), @real.real_neg_mul2()]))
   let t2015 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t1982), t1990), t1991), t1999), @tactics.strip_tac), t2011), t2012), t2013), t2014)
-  float_interval_div_tt_tt_c.set(@tactics.prove(@term_syntax.parse_term("!((m2 : Num) == 0) && interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(true, m2, (r2 : Num)))) && (f1 : Real) <= float_num(true, n2, e2) / float_num(true, m1, r1) && float_num(true, n1, e1) / float_num(true, m2, r2) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t2015))
+  thm_store.set("FLOAT_INTERVAL_DIV_TT_TT", @tactics.prove(@term_syntax.parse_term("!((m2 : Num) == 0) && interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(true, m2, (r2 : Num)))) && (f1 : Real) <= float_num(true, n2, e2) / float_num(true, m1, r1) && float_num(true, n1, e1) / float_num(true, m2, r2) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t2015))
 }
-
-///|
-let float_interval_div_tt_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_TT_TT")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_TT_TT` (not in the signature of its module)
 pub fn float_interval_div_tt_tt() -> @kernel.Thm {
-  float_interval_div_tt_tt_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_TT_TT")
 }
 
 ///|
@@ -8685,16 +8178,13 @@ fn step_253() -> Unit raise {
   let t2017 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((a : Real) * -(b : Real) <= (c : Real)) == (-c <= a * b)"))]))
   let t2016 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_neg()]))
   let t2052 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t2016), t2017), t2018), t2026), t2027), t2035), @tactics.strip_tac), t2049), @tactics.ants_tac), t2050), t2051), @calc_rat.real_arith_tac)
-  float_interval_div_ff_tt_c.set(@tactics.prove(@term_syntax.parse_term("!((m2 : Num) == 0) && interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(true, m2, (r2 : Num)))) && (f1 : Real) <= float_num(false, n2, e2) / float_num(true, m2, r2) && float_num(false, n1, e1) / float_num(true, m1, r1) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t2052))
+  thm_store.set("FLOAT_INTERVAL_DIV_FF_TT", @tactics.prove(@term_syntax.parse_term("!((m2 : Num) == 0) && interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(true, m2, (r2 : Num)))) && (f1 : Real) <= float_num(false, n2, e2) / float_num(true, m2, r2) && float_num(false, n1, e1) / float_num(true, m1, r1) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t2052))
 }
-
-///|
-let float_interval_div_ff_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_FF_TT")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_FF_TT` (not in the signature of its module)
 pub fn float_interval_div_ff_tt() -> @kernel.Thm {
-  float_interval_div_ff_tt_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_FF_TT")
 }
 
 ///|
@@ -8746,16 +8236,13 @@ fn step_254() -> Unit raise {
   let t2054 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(-(a : Real) * (b : Real) <= (c : Real)) == (-c <= a * b)"))]))
   let t2053 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_neg()]))
   let t2089 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), t2053), t2054), t2055), t2063), t2064), t2072), @tactics.strip_tac), t2086), @tactics.ants_tac), t2087), t2088), @calc_rat.real_arith_tac)
-  float_interval_div_tt_ff_c.set(@tactics.prove(@term_syntax.parse_term("!((m1 : Num) == 0) && interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(false, m1, (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(true, n1, e1) / float_num(false, m1, r1) && float_num(true, n2, e2) / float_num(false, m2, r2) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t2089))
+  thm_store.set("FLOAT_INTERVAL_DIV_TT_FF", @tactics.prove(@term_syntax.parse_term("!((m1 : Num) == 0) && interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(false, m1, (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(true, n1, e1) / float_num(false, m1, r1) && float_num(true, n2, e2) / float_num(false, m2, r2) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t2089))
 }
-
-///|
-let float_interval_div_tt_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_TT_FF")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_TT_FF` (not in the signature of its module)
 pub fn float_interval_div_tt_ff() -> @kernel.Thm {
-  float_interval_div_tt_ff_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_TT_FF")
 }
 
 ///|
@@ -8841,16 +8328,13 @@ fn step_255() -> Unit raise {
   let t2092 = @term_syntax.parse_term("(b : Real) == float_num(false, (n2 : Num), (e2 : Num))")
   let t2093 = @tactics.map_every(@simp.abbrev_tac, @list.List([@term_syntax.parse_term("(a : Real) == float_num(false, (n1 : Num), (e1 : Num))"), t2092, t2091, t2090]))
   let t2157 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), @tactics.strip_tac), t2093), t2097), t2102), t2103), t2130), t2134), t2140), t2144), t2145), t2146), t2147), t2148), t2149), t2150), @tactics.conj_tac), t2151), t2152), t2153), t2154), t2155), t2156)
-  float_interval_div_tf_ff_c.set(@tactics.prove(@term_syntax.parse_term("!((m1 : Num) == 0) && interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(false, m1, (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(true, n1, e1) / float_num(false, m1, r1) && float_num(false, n2, e2) / float_num(false, m1, r1) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t2157))
+  thm_store.set("FLOAT_INTERVAL_DIV_TF_FF", @tactics.prove(@term_syntax.parse_term("!((m1 : Num) == 0) && interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(false, m1, (r1 : Num)), float_num(false, (m2 : Num), (r2 : Num)))) && (f1 : Real) <= float_num(true, n1, e1) / float_num(false, m1, r1) && float_num(false, n2, e2) / float_num(false, m1, r1) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t2157))
 }
-
-///|
-let float_interval_div_tf_ff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_TF_FF")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_TF_FF` (not in the signature of its module)
 pub fn float_interval_div_tf_ff() -> @kernel.Thm {
-  float_interval_div_tf_ff_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_TF_FF")
 }
 
 ///|
@@ -8937,16 +8421,13 @@ fn step_256() -> Unit raise {
   let t2160 = @term_syntax.parse_term("(b : Real) == float_num(false, (n2 : Num), (e2 : Num))")
   let t2161 = @tactics.map_every(@simp.abbrev_tac, @list.List([@term_syntax.parse_term("(a : Real) == float_num(false, (n1 : Num), (e1 : Num))"), t2160, t2159, t2158]))
   let t2226 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float_theory.float_neg_t()])), @tactics.strip_tac), t2161), t2165), t2170), t2171), t2199), t2203), t2209), t2213), t2214), t2215), t2216), t2217), t2218), @tactics.conj_tac), t2219), t2220), t2221), t2222), t2223), t2224), t2225)
-  float_interval_div_tf_tt_c.set(@tactics.prove(@term_syntax.parse_term("!((m2 : Num) == 0) && interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(true, m2, (r2 : Num)))) && (f1 : Real) <= float_num(false, n2, e2) / float_num(true, m2, r2) && float_num(true, n1, e1) / float_num(true, m2, r2) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t2226))
+  thm_store.set("FLOAT_INTERVAL_DIV_TF_TT", @tactics.prove(@term_syntax.parse_term("!((m2 : Num) == 0) && interval_arith((x : Real), (float_num(true, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) && interval_arith((y : Real), (float_num(true, (m1 : Num), (r1 : Num)), float_num(true, m2, (r2 : Num)))) && (f1 : Real) <= float_num(false, n2, e2) / float_num(true, m2, r2) && float_num(true, n1, e1) / float_num(true, m2, r2) <= (f2 : Real) → interval_arith(x / y, (f1, f2))"), t2226))
 }
-
-///|
-let float_interval_div_tf_tt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_TF_TT")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_TF_TT` (not in the signature of its module)
 pub fn float_interval_div_tf_tt() -> @kernel.Thm {
-  float_interval_div_tf_tt_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_TF_TT")
 }
 
 ///|
@@ -8975,106 +8456,85 @@ pub fn transform_v5(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// FLOAT_INTERVAL_DIV_FT_xx'
 fn step_258() -> Unit raise {
-  float_interval_div_ft_xx_p_c.set(transform_v5(float_interval_div_ft_xx()))
+  thm_store.set("FLOAT_INTERVAL_DIV_FT_xx'", transform_v5(float_interval_div_ft_xx()))
 }
-
-///|
-let float_interval_div_ft_xx_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_FT_xx'")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_FT_xx'` (not in the signature of its module)
 pub fn float_interval_div_ft_xx_p() -> @kernel.Thm {
-  float_interval_div_ft_xx_p_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_FT_xx'")
 }
 
 ///|
 /// FLOAT_INTERVAL_DIV_FF_FF'
 fn step_259() -> Unit raise {
-  float_interval_div_ff_ff_p_c.set(transform_v5(float_interval_div_ff_ff()))
+  thm_store.set("FLOAT_INTERVAL_DIV_FF_FF'", transform_v5(float_interval_div_ff_ff()))
 }
-
-///|
-let float_interval_div_ff_ff_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_FF_FF'")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_FF_FF'` (not in the signature of its module)
 pub fn float_interval_div_ff_ff_p() -> @kernel.Thm {
-  float_interval_div_ff_ff_p_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_FF_FF'")
 }
 
 ///|
 /// FLOAT_INTERVAL_DIV_TT_TT'
 fn step_260() -> Unit raise {
-  float_interval_div_tt_tt_p_c.set(transform_v5(float_interval_div_tt_tt()))
+  thm_store.set("FLOAT_INTERVAL_DIV_TT_TT'", transform_v5(float_interval_div_tt_tt()))
 }
-
-///|
-let float_interval_div_tt_tt_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_TT_TT'")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_TT_TT'` (not in the signature of its module)
 pub fn float_interval_div_tt_tt_p() -> @kernel.Thm {
-  float_interval_div_tt_tt_p_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_TT_TT'")
 }
 
 ///|
 /// FLOAT_INTERVAL_DIV_FF_TT'
 fn step_261() -> Unit raise {
-  float_interval_div_ff_tt_p_c.set(transform_v5(float_interval_div_ff_tt()))
+  thm_store.set("FLOAT_INTERVAL_DIV_FF_TT'", transform_v5(float_interval_div_ff_tt()))
 }
-
-///|
-let float_interval_div_ff_tt_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_FF_TT'")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_FF_TT'` (not in the signature of its module)
 pub fn float_interval_div_ff_tt_p() -> @kernel.Thm {
-  float_interval_div_ff_tt_p_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_FF_TT'")
 }
 
 ///|
 /// FLOAT_INTERVAL_DIV_TT_FF'
 fn step_262() -> Unit raise {
-  float_interval_div_tt_ff_p_c.set(transform_v5(float_interval_div_tt_ff()))
+  thm_store.set("FLOAT_INTERVAL_DIV_TT_FF'", transform_v5(float_interval_div_tt_ff()))
 }
-
-///|
-let float_interval_div_tt_ff_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_TT_FF'")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_TT_FF'` (not in the signature of its module)
 pub fn float_interval_div_tt_ff_p() -> @kernel.Thm {
-  float_interval_div_tt_ff_p_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_TT_FF'")
 }
 
 ///|
 /// FLOAT_INTERVAL_DIV_TF_FF'
 fn step_263() -> Unit raise {
-  float_interval_div_tf_ff_p_c.set(transform_v5(float_interval_div_tf_ff()))
+  thm_store.set("FLOAT_INTERVAL_DIV_TF_FF'", transform_v5(float_interval_div_tf_ff()))
 }
-
-///|
-let float_interval_div_tf_ff_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_TF_FF'")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_TF_FF'` (not in the signature of its module)
 pub fn float_interval_div_tf_ff_p() -> @kernel.Thm {
-  float_interval_div_tf_ff_p_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_TF_FF'")
 }
 
 ///|
 /// FLOAT_INTERVAL_DIV_TF_TT'
 fn step_264() -> Unit raise {
-  float_interval_div_tf_tt_p_c.set(transform_v5(float_interval_div_tf_tt()))
+  thm_store.set("FLOAT_INTERVAL_DIV_TF_TT'", transform_v5(float_interval_div_tf_tt()))
 }
-
-///|
-let float_interval_div_tf_tt_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_DIV_TF_TT'")
 
 ///|
 /// `FLOAT_INTERVAL_DIV_TF_TT'` (not in the signature of its module)
 pub fn float_interval_div_tf_tt_p() -> @kernel.Thm {
-  float_interval_div_tf_tt_p_c.get()
+  thm_store.get("FLOAT_INTERVAL_DIV_TF_TT'")
 }
 
 ///|
@@ -9239,7 +8699,7 @@ fn step_271() -> Unit raise {
   let t2258 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), @calc_rat.real_arith_tac)
   let t2259 = (@term_syntax.parse_term("interval_arith((x : Real), ((n1 : Real), (m1 : Real))) && interval_arith((y : Real), ((n2 : Real), (m2 : Real))) && (n : Real) <= n1 + n2 && m1 + m2 <= (m : Real) → interval_arith(x + y, (n, m))"), t2258)
   let t2255 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  interval_add_c.set((fn(x2256 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("INTERVAL_ADD", (fn(x2256 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t2255(x2256))
   })((fn(x2257 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2257.0, x2257.1)
@@ -9247,12 +8707,9 @@ fn step_271() -> Unit raise {
 }
 
 ///|
-let interval_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERVAL_ADD")
-
-///|
 /// `INTERVAL_ADD` (not in the signature of its module)
 pub fn interval_add() -> @kernel.Thm {
-  interval_add_c.get()
+  thm_store.get("INTERVAL_ADD")
 }
 
 ///|
@@ -9261,7 +8718,7 @@ fn step_272() -> Unit raise {
   let t2263 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), @calc_rat.real_arith_tac)
   let t2264 = (@term_syntax.parse_term("interval_arith((x : Real), ((n1 : Real), (m1 : Real))) && interval_arith((y : Real), ((n2 : Real), (m2 : Real))) && (n : Real) <= n1 - m2 && m1 - n2 <= (m : Real) → interval_arith(x - y, (n, m))"), t2263)
   let t2260 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  interval_sub_c.set((fn(x2261 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("INTERVAL_SUB", (fn(x2261 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t2260(x2261))
   })((fn(x2262 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2262.0, x2262.1)
@@ -9269,12 +8726,9 @@ fn step_272() -> Unit raise {
 }
 
 ///|
-let interval_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERVAL_SUB")
-
-///|
 /// `INTERVAL_SUB` (not in the signature of its module)
 pub fn interval_sub() -> @kernel.Thm {
-  interval_sub_c.get()
+  thm_store.get("INTERVAL_SUB")
 }
 
 ///|
@@ -9377,32 +8831,26 @@ fn step_274() -> Unit raise {
   })
   let t2273 = @simp.rewrite_tac(@list.List([@interval_arith.interval_arith()]))
   let t2301 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.abbrev_tac(@term_syntax.parse_term("(lo : Real) == float_num(false, (n1 : Num), (e1 : Num))")), t2273), @tactics.strip_tac), t2277), t2287), t2291), t2294), @tactics.conj_tac), t2300)
-  float_interval_sqrt_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), (hi : Real))) && (f1 : Real) <= sqrt(float_num(false, n1, e1)) && sqrt(hi) <= (f2 : Real) → interval_arith(sqrt(x), (f1, f2))"), t2301))
+  thm_store.set("FLOAT_INTERVAL_SQRT", @tactics.prove(@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n1 : Num), (e1 : Num)), (hi : Real))) && (f1 : Real) <= sqrt(float_num(false, n1, e1)) && sqrt(hi) <= (f2 : Real) → interval_arith(sqrt(x), (f1, f2))"), t2301))
 }
-
-///|
-let float_interval_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_SQRT")
 
 ///|
 /// `FLOAT_INTERVAL_SQRT` (not in the signature of its module)
 pub fn float_interval_sqrt() -> @kernel.Thm {
-  float_interval_sqrt_c.get()
+  thm_store.get("FLOAT_INTERVAL_SQRT")
 }
 
 ///|
 /// FLOAT_INTERVAL_SQRT'
 fn step_275() -> Unit raise {
   let t2302 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
-  float_interval_sqrt_p_c.set(@bool.undisch_all(t2302(float_interval_sqrt())))
+  thm_store.set("FLOAT_INTERVAL_SQRT'", @bool.undisch_all(t2302(float_interval_sqrt())))
 }
-
-///|
-let float_interval_sqrt_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLOAT_INTERVAL_SQRT'")
 
 ///|
 /// `FLOAT_INTERVAL_SQRT'` (not in the signature of its module)
 pub fn float_interval_sqrt_p() -> @kernel.Thm {
-  float_interval_sqrt_p_c.get()
+  thm_store.get("FLOAT_INTERVAL_SQRT'")
 }
 
 ///|

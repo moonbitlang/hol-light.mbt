@@ -1,18 +1,18 @@
 // Translated from upstream Formal_ineqs/lib/ssreflect/ssreflect.hl; edit this file directly.
 
 ///|
-/// ssreflect_eq_def
-fn step_1() -> Unit raise {
-  ssreflect_eq_def_c.set(@pair.new_definition(@term_syntax.parse_term("∀ v : A, ∀ P : Bool, (ssreflect_eq : (A, Bool) -> Bool)(v, P) == P")))
-}
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/lib/ssreflect/ssreflect")
 
 ///|
-let ssreflect_eq_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ssreflect_eq_def")
+/// ssreflect_eq_def
+fn step_1() -> Unit raise {
+  thm_store.set("ssreflect_eq_def", @pair.new_definition(@term_syntax.parse_term("∀ v : A, ∀ P : Bool, (ssreflect_eq : (A, Bool) -> Bool)(v, P) == P")))
+}
 
 ///|
 /// `Ssreflect.ssreflect_eq_def`
 pub fn ssreflect_eq_def() -> @kernel.Thm {
-  ssreflect_eq_def_c.get()
+  thm_store.get("ssreflect_eq_def")
 }
 
 ///|
@@ -1674,16 +1674,13 @@ pub fn spec_mp(x385 : @list.List[String], x386 : @kernel.Thm, x387 : (@list.List
 ///|
 /// bool_cases
 fn step_11() -> Unit raise {
-  bool_cases_c.set(@simp.once_rewrite_rule(@list.List([@theorems.conj_aci()]))(@class.bool_induct()))
+  thm_store.set("bool_cases", @simp.once_rewrite_rule(@list.List([@theorems.conj_aci()]))(@class.bool_induct()))
 }
-
-///|
-let bool_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bool_cases")
 
 ///|
 /// `Ssreflect.bool_cases`
 pub fn bool_cases() -> @kernel.Thm {
-  bool_cases_c.get()
+  thm_store.get("bool_cases")
 }
 
 ///|
@@ -1709,31 +1706,25 @@ fn step_12() -> Unit raise {
   let t389 = @tactics.disch_then(@tactics.disj_cases_tac)
   let t388 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(l : List[A])"), @lists.list_cases()))
   let t402 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t388), t389), t390), t394), t398), t401)
-  list_cases_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (List[A]) -> Bool, P(NIL) && (∀ h : A, ∀ t : List[A], P(CONS(h, t))) → (∀ l : List[A], P(l))"), t402))
+  thm_store.set("list_cases", @tactics.prove(@term_syntax.parse_term("∀ P : (List[A]) -> Bool, P(NIL) && (∀ h : A, ∀ t : List[A], P(CONS(h, t))) → (∀ l : List[A], P(l))"), t402))
 }
-
-///|
-let list_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("list_cases")
 
 ///|
 /// `Ssreflect.list_cases`
 pub fn list_cases() -> @kernel.Thm {
-  list_cases_c.get()
+  thm_store.get("list_cases")
 }
 
 ///|
 /// pair_cases
 fn step_13() -> Unit {
-  pair_cases_c.set(@pair.pair_induct())
+  thm_store.set("pair_cases", @pair.pair_induct())
 }
-
-///|
-let pair_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pair_cases")
 
 ///|
 /// `Ssreflect.pair_cases`
 pub fn pair_cases() -> @kernel.Thm {
-  pair_cases_c.get()
+  thm_store.get("pair_cases")
 }
 
 ///|
@@ -1747,31 +1738,25 @@ fn step_14() -> Unit raise {
   let t404 = @tactics.disch_then(@tactics.disj_cases_tac)
   let t403 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(m : Num)"), @nums.num_cases()))
   let t409 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t403), t404), t405), t408)
-  num_cases_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && (∀ n : Num, P(SUC(n))) → (∀ m : Num, P(m))"), t409))
+  thm_store.set("num_cases", @tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && (∀ n : Num, P(SUC(n))) → (∀ m : Num, P(m))"), t409))
 }
-
-///|
-let num_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_cases")
 
 ///|
 /// `Ssreflect.num_cases`
 pub fn num_cases() -> @kernel.Thm {
-  num_cases_c.get()
+  thm_store.get("num_cases")
 }
 
 ///|
 /// option_cases
 fn step_15() -> Unit {
-  option_cases_c.set(@ind_types.option_induct())
+  thm_store.set("option_cases", @ind_types.option_induct())
 }
-
-///|
-let option_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("option_cases")
 
 ///|
 /// `Ssreflect.option_cases`
 pub fn option_cases() -> @kernel.Thm {
-  option_cases_c.get()
+  thm_store.get("option_cases")
 }
 
 ///|
@@ -1822,76 +1807,61 @@ fn step_21() -> Unit {
 ///|
 /// bool_elim
 fn step_22() -> Unit {
-  bool_elim_c.set(bool_cases())
+  thm_store.set("bool_elim", bool_cases())
 }
-
-///|
-let bool_elim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bool_elim")
 
 ///|
 /// `Ssreflect.bool_elim`
 pub fn bool_elim() -> @kernel.Thm {
-  bool_elim_c.get()
+  thm_store.get("bool_elim")
 }
 
 ///|
 /// list_elim
 fn step_23() -> Unit {
-  list_elim_c.set(@ind_types.list_induct())
+  thm_store.set("list_elim", @ind_types.list_induct())
 }
-
-///|
-let list_elim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("list_elim")
 
 ///|
 /// `Ssreflect.list_elim`
 pub fn list_elim() -> @kernel.Thm {
-  list_elim_c.get()
+  thm_store.get("list_elim")
 }
 
 ///|
 /// pair_elim
 fn step_24() -> Unit {
-  pair_elim_c.set(@pair.pair_induct())
+  thm_store.set("pair_elim", @pair.pair_induct())
 }
-
-///|
-let pair_elim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pair_elim")
 
 ///|
 /// `Ssreflect.pair_elim`
 pub fn pair_elim() -> @kernel.Thm {
-  pair_elim_c.get()
+  thm_store.get("pair_elim")
 }
 
 ///|
 /// num_elim
 fn step_25() -> Unit {
-  num_elim_c.set(@nums.num_induction())
+  thm_store.set("num_elim", @nums.num_induction())
 }
-
-///|
-let num_elim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_elim")
 
 ///|
 /// `Ssreflect.num_elim`
 pub fn num_elim() -> @kernel.Thm {
-  num_elim_c.get()
+  thm_store.get("num_elim")
 }
 
 ///|
 /// option_elim
 fn step_26() -> Unit {
-  option_elim_c.set(@ind_types.option_induct())
+  thm_store.set("option_elim", @ind_types.option_induct())
 }
-
-///|
-let option_elim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("option_elim")
 
 ///|
 /// `Ssreflect.option_elim`
 pub fn option_elim() -> @kernel.Thm {
-  option_elim_c.get()
+  thm_store.get("option_elim")
 }
 
 ///|

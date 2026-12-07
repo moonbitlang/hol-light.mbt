@@ -1,6 +1,9 @@
 // Translated from upstream nums.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("nums")
+
+///|
 /// nums.ml:16
 fn step_1() -> Unit raise {
   @kernel.new_type("ind", 0L)
@@ -9,7 +12,7 @@ fn step_1() -> Unit raise {
 ///|
 /// ONE_ONE
 fn step_2() -> Unit raise {
-  one_one_c.set(
+  thm_store.set("ONE_ONE",
     @pair.new_definition(
       @term_syntax.parse_term("(ONE_ONE : ((A) -> B) -> Bool)((f : (A) -> B)) == (∀ x1 : A, ∀ x2 : A, f(x1) == f(x2) → x1 == x2)"),
     ),
@@ -17,35 +20,29 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let one_one_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONE_ONE")
-
-///|
 /// `ONE_ONE`
 pub fn one_one() -> @kernel.Thm {
-  one_one_c.get()
+  thm_store.get("ONE_ONE")
 }
 
 ///|
 /// ONTO
 fn step_3() -> Unit raise {
-  onto_c.set(
+  thm_store.set("ONTO",
     @pair.new_definition(@term_syntax.parse_term("(ONTO : ((A) -> B) -> Bool)((f : (A) -> B)) == (∀ y : B, ∃ x : A, y == f(x))")),
   )
 }
 
 ///|
-let onto_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONTO")
-
-///|
 /// `ONTO`
 pub fn onto() -> @kernel.Thm {
-  onto_c.get()
+  thm_store.get("ONTO")
 }
 
 ///|
 /// INFINITY_AX
 fn step_4() -> Unit raise {
-  infinity_ax_c.set(
+  thm_store.set("INFINITY_AX",
     @kernel.new_axiom(
       @term_syntax.parse_term("∃ f : (Ind) -> Ind, ONE_ONE(f) && !ONTO(f)"),
     ),
@@ -53,12 +50,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let infinity_ax_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INFINITY_AX")
-
-///|
 /// `INFINITY_AX`
 pub fn infinity_ax() -> @kernel.Thm {
-  infinity_ax_c.get()
+  thm_store.get("INFINITY_AX")
 }
 
 ///|
@@ -126,7 +120,7 @@ fn step_5() -> Unit raise {
     ),
     t7,
   )
-  ind_suc_0_exists_c.set(
+  thm_store.set("IND_SUC_0_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∃ f : (Ind) -> Ind, ∃ z : Ind, (∀ x1 : Ind, ∀ x2 : Ind, (f(x1) == f(x2)) == (x1 == x2)) && (∀ x : Ind, !(f(x) == z))"),
       t8,
@@ -135,14 +129,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let ind_suc_0_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IND_SUC_0_EXISTS",
-)
-
-///|
 /// `IND_SUC_0_EXISTS`
 pub fn ind_suc_0_exists() -> @kernel.Thm {
-  ind_suc_0_exists_c.get()
+  thm_store.get("IND_SUC_0_EXISTS")
 }
 
 ///|
@@ -157,69 +146,51 @@ fn step_6() -> Unit raise {
     @term_syntax.parse_term("(IND_0 : Ind) == select((z : Ind) => (∀ x1 : Ind, ∀ x2 : Ind, (IND_SUC(x1) == IND_SUC(x2)) == (x1 == x2)) && (∀ x : Ind, !(IND_SUC(x) == z)))"),
   )
   let t10 = @class.select_rule(th2)
-  ind_suc_spec_c.set(@simp.rewrite_rule(@list.List([@equal.gsym(th3)]))(t10))
+  thm_store.set("IND_SUC_SPEC", @simp.rewrite_rule(@list.List([@equal.gsym(th3)]))(t10))
 }
-
-///|
-let ind_suc_spec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IND_SUC_SPEC")
 
 ///|
 /// `IND_SUC_SPEC`
 pub fn ind_suc_spec() -> @kernel.Thm {
-  ind_suc_spec_c.get()
+  thm_store.get("IND_SUC_SPEC")
 }
-
-///|
-let ind_suc_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IND_SUC_INJ")
 
 ///|
 /// `IND_SUC_INJ`
 pub fn ind_suc_inj() -> @kernel.Thm {
-  ind_suc_inj_c.get()
+  thm_store.get("IND_SUC_INJ")
 }
-
-///|
-let ind_suc_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IND_SUC_0")
 
 ///|
 /// `IND_SUC_0`
 pub fn ind_suc_0() -> @kernel.Thm {
-  ind_suc_0_c.get()
+  thm_store.get("IND_SUC_0")
 }
 
 ///|
 /// IND_SUC_INJ, IND_SUC_0
 fn step_7() -> Unit raise {
   let (ind_suc_inj, ind_suc_0) = @bool.conj_pair(ind_suc_spec())
-  ind_suc_inj_c.set(ind_suc_inj)
-  ind_suc_0_c.set(ind_suc_0)
+  thm_store.set("IND_SUC_INJ", ind_suc_inj)
+  thm_store.set("IND_SUC_0", ind_suc_0)
 }
-
-///|
-let num_rep_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_REP_RULES")
 
 ///|
 /// `NUM_REP_RULES`
 pub fn num_rep_rules() -> @kernel.Thm {
-  num_rep_rules_c.get()
+  thm_store.get("NUM_REP_RULES")
 }
-
-///|
-let num_rep_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_REP_INDUCT")
 
 ///|
 /// `NUM_REP_INDUCT`
 pub fn num_rep_induct() -> @kernel.Thm {
-  num_rep_induct_c.get()
+  thm_store.get("NUM_REP_INDUCT")
 }
-
-///|
-let num_rep_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_REP_CASES")
 
 ///|
 /// `NUM_REP_CASES`
 pub fn num_rep_cases() -> @kernel.Thm {
-  num_rep_cases_c.get()
+  thm_store.get("NUM_REP_CASES")
 }
 
 ///|
@@ -228,9 +199,9 @@ fn step_8() -> Unit raise {
   let (num_rep_rules, num_rep_induct, num_rep_cases) = @ind_defs.new_inductive_definition(
     @term_syntax.parse_term("(NUM_REP : (Ind) -> Bool)(IND_0) && (∀ i : Ind, NUM_REP(i) → NUM_REP(IND_SUC(i)))"),
   )
-  num_rep_rules_c.set(num_rep_rules)
-  num_rep_induct_c.set(num_rep_induct)
-  num_rep_cases_c.set(num_rep_cases)
+  thm_store.set("NUM_REP_RULES", num_rep_rules)
+  thm_store.set("NUM_REP_INDUCT", num_rep_induct)
+  thm_store.set("NUM_REP_CASES", num_rep_cases)
 }
 
 ///|
@@ -260,22 +231,19 @@ pub fn num_tydef() -> (@kernel.Thm, @kernel.Thm) {
 ///|
 /// ZERO_DEF
 fn step_10() -> Unit raise {
-  zero_def_c.set(@pair.new_definition(@term_syntax.parse_term("(_0 : Num) == mk_num(IND_0)")))
+  thm_store.set("ZERO_DEF", @pair.new_definition(@term_syntax.parse_term("(_0 : Num) == mk_num(IND_0)")))
 }
-
-///|
-let zero_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZERO_DEF")
 
 ///|
 /// `ZERO_DEF`
 pub fn zero_def() -> @kernel.Thm {
-  zero_def_c.get()
+  thm_store.get("ZERO_DEF")
 }
 
 ///|
 /// SUC_DEF
 fn step_11() -> Unit raise {
-  suc_def_c.set(
+  thm_store.set("SUC_DEF",
     @pair.new_definition(
       @term_syntax.parse_term("(SUC : (Num) -> Num)((n : Num)) == mk_num(IND_SUC(dest_num(n)))"),
     ),
@@ -283,12 +251,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let suc_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_DEF")
-
-///|
 /// `SUC_DEF`
 pub fn suc_def() -> @kernel.Thm {
-  suc_def_c.get()
+  thm_store.get("SUC_DEF")
 }
 
 ///|
@@ -301,16 +266,13 @@ fn step_12() -> Unit raise {
     @simp.rewrite_tac(@list.List([suc_def(), zero_def()])),
     t11,
   )
-  not_suc_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(SUC(n) == _0)"), t12))
+  thm_store.set("NOT_SUC#v1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(SUC(n) == _0)"), t12))
 }
-
-///|
-let not_suc_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_SUC")
 
 ///|
 /// `NOT_SUC`
 pub fn not_suc_v1() -> @kernel.Thm {
-  not_suc_v1_c.get()
+  thm_store.get("NOT_SUC#v1")
 }
 
 ///|
@@ -552,18 +514,15 @@ fn step_13() -> Unit raise {
     ),
     t36,
   )
-  suc_inj_c.set(
+  thm_store.set("SUC_INJ",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, (SUC(m) == SUC(n)) == (m == n)"), t37),
   )
 }
 
 ///|
-let suc_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_INJ")
-
-///|
 /// `SUC_INJ`
 pub fn suc_inj() -> @kernel.Thm {
-  suc_inj_c.get()
+  thm_store.get("SUC_INJ")
 }
 
 ///|
@@ -1064,7 +1023,7 @@ fn step_14() -> Unit raise {
     ),
     t79,
   )
-  num_induction_v1_c.set(
+  thm_store.set("num_INDUCTION#v1",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, P(_0) && (∀ n : Num, P(n) → P(SUC(n))) → (∀ n : Num, P(n))"),
       t80,
@@ -1073,14 +1032,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let num_induction_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "num_INDUCTION",
-)
-
-///|
 /// `num_INDUCTION`
 pub fn num_induction_v1() -> @kernel.Thm {
-  num_induction_v1_c.get()
+  thm_store.get("num_INDUCTION#v1")
 }
 
 ///|
@@ -1781,7 +1735,7 @@ fn step_15() -> Unit raise {
     ),
     t153,
   )
-  num_axiom_v1_c.set(
+  thm_store.set("num_Axiom#v1",
     @tactics.prove(
       @term_syntax.parse_term("∀ e : A, ∀ f : (A, Num) -> A, existsunique((fn_ : (Num) -> A) => fn_(_0) == e && (∀ n : Num, fn_(SUC(n)) == f(fn_(n), n)))"),
       t154,
@@ -1790,12 +1744,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let num_axiom_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_Axiom")
-
-///|
 /// `num_Axiom`
 pub fn num_axiom_v1() -> @kernel.Thm {
-  num_axiom_v1_c.get()
+  thm_store.get("num_Axiom#v1")
 }
 
 ///|
@@ -1805,45 +1756,33 @@ fn step_16() -> Unit raise {
   let funn_ty = @basics.mk_fun_ty(num_ty, num_ty)
   let numeral_tm = @kernel.mk_var("NUMERAL", funn_ty)
   let n_tm = @kernel.mk_var("n", num_ty)
-  numeral_c.set(
+  thm_store.set("NUMERAL",
     @pair.new_definition(@basics.mk_eq(@kernel.mk_comb(numeral_tm, n_tm), n_tm)),
   )
 }
 
 ///|
-let numeral_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMERAL")
-
-///|
 /// `NUMERAL`
 pub fn numeral() -> @kernel.Thm {
-  numeral_c.get()
+  thm_store.get("NUMERAL")
 }
-
-///|
-let not_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_SUC")
 
 ///|
 /// `NOT_SUC`
 pub fn not_suc() -> @kernel.Thm {
-  not_suc_c.get()
+  thm_store.get("NOT_SUC")
 }
-
-///|
-let num_induction_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_INDUCTION")
 
 ///|
 /// `num_INDUCTION`
 pub fn num_induction() -> @kernel.Thm {
-  num_induction_c.get()
+  thm_store.get("num_INDUCTION")
 }
-
-///|
-let num_axiom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_Axiom")
 
 ///|
 /// `num_Axiom`
 pub fn num_axiom() -> @kernel.Thm {
-  num_axiom_c.get()
+  thm_store.get("num_Axiom")
 }
 
 ///|
@@ -1865,9 +1804,9 @@ fn step_17() -> Unit raise {
       @list.List([not_suc_v1(), num_induction_v1(), num_axiom_v1()]),
     ) {
     More(not_suc, tail=More(num_induction, tail=More(num_axiom, tail=Empty))) => {
-      not_suc_c.set(not_suc)
-      num_induction_c.set(num_induction)
-      num_axiom_c.set(num_axiom)
+      thm_store.set("NOT_SUC", not_suc)
+      thm_store.set("num_INDUCTION", num_induction)
+      thm_store.set("num_Axiom", num_axiom)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:156:4")
@@ -1905,36 +1844,30 @@ pub fn induct_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// num_RECURSION
 fn step_19() -> Unit raise {
   let avs = @basics.strip_forall(@kernel.concl(num_axiom())).0
-  num_recursion_c.set(
+  thm_store.set("num_RECURSION",
     @bool.genl(avs, @bool.existence(@bool.specl(avs, num_axiom()))),
   )
 }
 
 ///|
-let num_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_RECURSION")
-
-///|
 /// `num_RECURSION`
 pub fn num_recursion() -> @kernel.Thm {
-  num_recursion_c.get()
+  thm_store.get("num_RECURSION")
 }
 
 ///|
 /// num_CASES
 fn step_20() -> Unit raise {
   let t160 = @tactics.then_tac(induct_tac, @meson.meson_tac(@list.List([])))
-  num_cases_c.set(
+  thm_store.set("num_CASES",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, m == 0 || (∃ n : Num, m == SUC(n))"), t160),
   )
 }
 
 ///|
-let num_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_CASES")
-
-///|
 /// `num_CASES`
 pub fn num_cases() -> @kernel.Thm {
-  num_cases_c.get()
+  thm_store.get("num_CASES")
 }
 
 ///|
@@ -1964,16 +1897,13 @@ fn step_22() -> Unit raise {
     @bool.ispecl(@list.List([@term_syntax.parse_term("0"), t161]), num_recursion()),
   )
   let t162 = @class.select_rule(th)
-  bit0_def_c.set(@simp.rewrite_rule(@list.List([@equal.gsym(def)]))(t162))
+  thm_store.set("BIT0_DEF", @simp.rewrite_rule(@list.List([@equal.gsym(def)]))(t162))
 }
-
-///|
-let bit0_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIT0_DEF")
 
 ///|
 /// `BIT0_DEF`
 pub fn bit0_def() -> @kernel.Thm {
-  bit0_def_c.get()
+  thm_store.get("BIT0_DEF")
 }
 
 ///|
@@ -1986,18 +1916,15 @@ fn step_23() -> Unit raise {
   let n_tm = @kernel.mk_var("n", num_ty)
   let bit1_tm = @kernel.mk_var("BIT1", funn_ty)
   let t163 = @term_syntax.parse_term("SUC(BIT0((n : Num)))")
-  bit1_def_c.set(
+  thm_store.set("BIT1_DEF",
     @pair.new_definition(@basics.mk_eq(@kernel.mk_comb(bit1_tm, n_tm), t163)),
   )
 }
 
 ///|
-let bit1_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIT1_DEF")
-
-///|
 /// `BIT1_DEF`
 pub fn bit1_def() -> @kernel.Thm {
-  bit1_def_c.get()
+  thm_store.get("BIT1_DEF")
 }
 
 ///|

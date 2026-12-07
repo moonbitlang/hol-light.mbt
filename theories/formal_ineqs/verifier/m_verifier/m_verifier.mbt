@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/verifier/m_verifier.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/verifier/m_verifier")
+
+///|
 /// `mk_real_vars`
 pub fn mk_real_vars(x1 : Int64, x2 : String) -> @list.List[@kernel.Term] {
   let n = x1
@@ -16,18 +19,15 @@ pub fn mk_real_vars(x1 : Int64, x2 : String) -> @list.List[@kernel.Term] {
 fn step_1() -> Unit raise {
   let t5 = @simp.simp_tac(@list.List([@interval_arith.interval_arith()]))
   let t6 = (@term_syntax.parse_term("(∀ x : Cart[Real, _], IN(x, interval([(domain : (Cart[Real, _], Cart[Real, _]))])) → interval_arith((f : (Cart[Real, _]) -> Real)(x), ((lo : Real), (hi : Real)))) → (∀ x : Cart[Real, _], IN(x, interval([domain])) → f(x) <= hi)"), t5)
-  bounded_interval_arith_imp_hi_p_c.set(@m_taylor.my_rule((fn(x4 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("BOUNDED_INTERVAL_ARITH_IMP_HI'", @m_taylor.my_rule((fn(x4 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x4.0, x4.1)
   })(t6)))
 }
 
 ///|
-let bounded_interval_arith_imp_hi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUNDED_INTERVAL_ARITH_IMP_HI'")
-
-///|
 /// `M_verifier.BOUNDED_INTERVAL_ARITH_IMP_HI'`
 pub fn bounded_interval_arith_imp_hi_p() -> @kernel.Thm {
-  bounded_interval_arith_imp_hi_p_c.get()
+  thm_store.get("BOUNDED_INTERVAL_ARITH_IMP_HI'")
 }
 
 ///|
@@ -35,18 +35,15 @@ pub fn bounded_interval_arith_imp_hi_p() -> @kernel.Thm {
 fn step_2() -> Unit raise {
   let t8 = @simp.simp_tac(@list.List([@interval_arith.interval_arith()]))
   let t9 = (@term_syntax.parse_term("(∀ x : Cart[Real, _], IN(x, interval([(domain : (Cart[Real, _], Cart[Real, _]))])) → interval_arith((f : (Cart[Real, _]) -> Real)(x), ((lo : Real), (hi : Real)))) → (∀ x : Cart[Real, _], IN(x, interval([domain])) → lo <= f(x))"), t8)
-  bounded_interval_arith_imp_lo_p_c.set(@m_taylor.my_rule((fn(x7 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("BOUNDED_INTERVAL_ARITH_IMP_LO'", @m_taylor.my_rule((fn(x7 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x7.0, x7.1)
   })(t9)))
 }
 
 ///|
-let bounded_interval_arith_imp_lo_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUNDED_INTERVAL_ARITH_IMP_LO'")
-
-///|
 /// `M_verifier.BOUNDED_INTERVAL_ARITH_IMP_LO'`
 pub fn bounded_interval_arith_imp_lo_p() -> @kernel.Thm {
-  bounded_interval_arith_imp_lo_p_c.get()
+  thm_store.get("BOUNDED_INTERVAL_ARITH_IMP_LO'")
 }
 
 ///|
@@ -185,16 +182,13 @@ pub fn eval_subset_refl(x : @kernel.Term) -> @kernel.Thm raise {
 /// SUBSET_INTERVAL_IMP
 fn step_5() -> Unit raise {
   let t57 = @simp.simp_tac(@list.List([@vectors.subset_interval(), @equal.gsym(@iterate.in_numseg())]))
-  subset_interval_imp_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], ∀ d : Cart[Real, N], (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar : (Cart[Real, N], Num) -> Real)(a, i) <= (op_dollar : (Cart[Real, N], Num) -> Real)(c, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(d, i) <= (op_dollar : (Cart[Real, N], Num) -> Real)(b, i)) → (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(c, d)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)]))"), t57))
+  thm_store.set("SUBSET_INTERVAL_IMP", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], ∀ d : Cart[Real, N], (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar : (Cart[Real, N], Num) -> Real)(a, i) <= (op_dollar : (Cart[Real, N], Num) -> Real)(c, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(d, i) <= (op_dollar : (Cart[Real, N], Num) -> Real)(b, i)) → (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(c, d)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)]))"), t57))
 }
-
-///|
-let subset_interval_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_INTERVAL_IMP")
 
 ///|
 /// `M_verifier.SUBSET_INTERVAL_IMP`
 pub fn subset_interval_imp() -> @kernel.Thm {
-  subset_interval_imp_c.get()
+  thm_store.get("SUBSET_INTERVAL_IMP")
 }
 
 ///|
@@ -313,16 +307,13 @@ fn step_7() -> Unit raise {
   let t90 = @list.List([@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t82), t83), t89), @tactics.all_tac])
   let t81 = @tactics.repeat_tac(@tactics.gen_tac)
   let t110 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_cell_domain(), @vectors.subset_interval(), @equal.gsym(@iterate.in_numseg())])), t81), @tactics.strip_tac), @tactics.conj_tac), t90), @tactics.disch_tac), @tactics.gen_tac), @tactics.disch_tac), t91), t103), t108), t109)
-  m_restrict_right_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ y : Cart[Real, N], ∀ w : Cart[Real, N], ∀ u : Cart[Real, N], ∀ y' : Cart[Real, N], ∀ w' : Cart[Real, N], (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((x, z), y, w) && (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(y', i) == (op_dollar : (Cart[Real, N], Num) -> Real)(y, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(w', i) == (op_dollar : (Cart[Real, N], Num) -> Real)(w, i)) && (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, j) && (op_dollar : (Cart[Real, N], Num) -> Real)(y', j) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, j) && (op_dollar : (Cart[Real, N], Num) -> Real)(w', j) == real_of_num(0) → (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((u, z), y', w') && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, z)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]))"), t110))
+  thm_store.set("M_RESTRICT_RIGHT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ y : Cart[Real, N], ∀ w : Cart[Real, N], ∀ u : Cart[Real, N], ∀ y' : Cart[Real, N], ∀ w' : Cart[Real, N], (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((x, z), y, w) && (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(y', i) == (op_dollar : (Cart[Real, N], Num) -> Real)(y, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(w', i) == (op_dollar : (Cart[Real, N], Num) -> Real)(w, i)) && (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, j) && (op_dollar : (Cart[Real, N], Num) -> Real)(y', j) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, j) && (op_dollar : (Cart[Real, N], Num) -> Real)(w', j) == real_of_num(0) → (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((u, z), y', w') && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, z)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]))"), t110))
 }
-
-///|
-let m_restrict_right_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_RESTRICT_RIGHT_LEMMA")
 
 ///|
 /// `M_verifier.M_RESTRICT_RIGHT_LEMMA`
 pub fn m_restrict_right_lemma() -> @kernel.Thm {
-  m_restrict_right_lemma_c.get()
+  thm_store.get("M_RESTRICT_RIGHT_LEMMA")
 }
 
 ///|
@@ -361,16 +352,13 @@ fn step_8() -> Unit raise {
   let t120 = @list.List([@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t112), t113), t119), @tactics.all_tac])
   let t111 = @tactics.repeat_tac(@tactics.gen_tac)
   let t140 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_cell_domain(), @vectors.subset_interval(), @equal.gsym(@iterate.in_numseg())])), t111), @tactics.strip_tac), @tactics.conj_tac), t120), @tactics.disch_tac), @tactics.gen_tac), @tactics.disch_tac), t121), t133), t138), t139)
-  m_restrict_left_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ y : Cart[Real, N], ∀ w : Cart[Real, N], ∀ u : Cart[Real, N], ∀ y' : Cart[Real, N], ∀ w' : Cart[Real, N], (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((x, z), y, w) && (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(y', i) == (op_dollar : (Cart[Real, N], Num) -> Real)(y, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(w', i) == (op_dollar : (Cart[Real, N], Num) -> Real)(w, i)) && (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) && (op_dollar : (Cart[Real, N], Num) -> Real)(y', j) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) && (op_dollar : (Cart[Real, N], Num) -> Real)(w', j) == real_of_num(0) → (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((x, u), y', w') && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, u)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]))"), t140))
+  thm_store.set("M_RESTRICT_LEFT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ y : Cart[Real, N], ∀ w : Cart[Real, N], ∀ u : Cart[Real, N], ∀ y' : Cart[Real, N], ∀ w' : Cart[Real, N], (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((x, z), y, w) && (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(y', i) == (op_dollar : (Cart[Real, N], Num) -> Real)(y, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(w', i) == (op_dollar : (Cart[Real, N], Num) -> Real)(w, i)) && (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) && (op_dollar : (Cart[Real, N], Num) -> Real)(y', j) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) && (op_dollar : (Cart[Real, N], Num) -> Real)(w', j) == real_of_num(0) → (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((x, u), y', w') && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, u)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]))"), t140))
 }
-
-///|
-let m_restrict_left_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_RESTRICT_LEFT_LEMMA")
 
 ///|
 /// `M_verifier.M_RESTRICT_LEFT_LEMMA`
 pub fn m_restrict_left_lemma() -> @kernel.Thm {
-  m_restrict_left_lemma_c.get()
+  thm_store.get("M_RESTRICT_LEFT_LEMMA")
 }
 
 ///|
@@ -484,31 +472,25 @@ pub fn right_restrict_thms_array() -> FixedArray[FixedArray[@kernel.Thm]] {
 ///|
 /// m_cell_pass
 fn step_11() -> Unit raise {
-  m_cell_pass_c.set(@pair.new_definition(@term_syntax.parse_term("(m_cell_pass : ((Cart[Real, _]) -> Real, (Cart[Real, _], Cart[Real, _])) -> Bool)((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _]))) == (∀ x : Cart[Real, _], IN(x, interval([domain])) → f(x) < real_of_num(0))")))
+  thm_store.set("m_cell_pass", @pair.new_definition(@term_syntax.parse_term("(m_cell_pass : ((Cart[Real, _]) -> Real, (Cart[Real, _], Cart[Real, _])) -> Bool)((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _]))) == (∀ x : Cart[Real, _], IN(x, interval([domain])) → f(x) < real_of_num(0))")))
 }
-
-///|
-let m_cell_pass_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_cell_pass")
 
 ///|
 /// `M_verifier.m_cell_pass`
 pub fn m_cell_pass() -> @kernel.Thm {
-  m_cell_pass_c.get()
+  thm_store.get("m_cell_pass")
 }
 
 ///|
 /// m_cell_list_pass
 fn step_12() -> Unit raise {
-  m_cell_list_pass_c.set(@pair.new_definition(@term_syntax.parse_term("(m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)((fs : List[(Cart[Real, N]) -> Real]), (domain : (Cart[Real, N], Cart[Real, N]))) == (∀ x : Cart[Real, N], IN(x, interval([domain])) → ITLIST((f : (Cart[Real, N]) -> Real) => (r : Bool) => f(x) < real_of_num(0) || r, fs, false))")))
+  thm_store.set("m_cell_list_pass", @pair.new_definition(@term_syntax.parse_term("(m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)((fs : List[(Cart[Real, N]) -> Real]), (domain : (Cart[Real, N], Cart[Real, N]))) == (∀ x : Cart[Real, N], IN(x, interval([domain])) → ITLIST((f : (Cart[Real, N]) -> Real) => (r : Bool) => f(x) < real_of_num(0) || r, fs, false))")))
 }
-
-///|
-let m_cell_list_pass_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_cell_list_pass")
 
 ///|
 /// `M_verifier.m_cell_list_pass`
 pub fn m_cell_list_pass() -> @kernel.Thm {
-  m_cell_list_pass_c.get()
+  thm_store.get("m_cell_list_pass")
 }
 
 ///|
@@ -531,32 +513,26 @@ pub fn dest_m_cell_list_pass(x157 : @kernel.Term) -> ((@list.List[@kernel.Term],
 /// M_CELL_PASS_EQ_LIST_PASS1
 fn step_13() -> Unit raise {
   let t158 = @simp.rewrite_tac(@list.List([m_cell_pass(), m_cell_list_pass(), @lists.itlist()]))
-  m_cell_pass_eq_list_pass1_c.set(@tactics.prove(@term_syntax.parse_term("m_cell_pass((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass([f], domain)"), t158))
+  thm_store.set("M_CELL_PASS_EQ_LIST_PASS1", @tactics.prove(@term_syntax.parse_term("m_cell_pass((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass([f], domain)"), t158))
 }
-
-///|
-let m_cell_pass_eq_list_pass1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_PASS_EQ_LIST_PASS1")
 
 ///|
 /// `M_verifier.M_CELL_PASS_EQ_LIST_PASS1`
 pub fn m_cell_pass_eq_list_pass1() -> @kernel.Thm {
-  m_cell_pass_eq_list_pass1_c.get()
+  thm_store.get("M_CELL_PASS_EQ_LIST_PASS1")
 }
 
 ///|
 /// M_CELL_PASS_IMP_LIST_PASS1
 fn step_14() -> Unit raise {
   let t159 = @simp.rewrite_tac(@list.List([m_cell_pass_eq_list_pass1()]))
-  m_cell_pass_imp_list_pass1_c.set(@tactics.prove(@term_syntax.parse_term("m_cell_pass((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _]))) → m_cell_list_pass([f], domain)"), t159))
+  thm_store.set("M_CELL_PASS_IMP_LIST_PASS1", @tactics.prove(@term_syntax.parse_term("m_cell_pass((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _]))) → m_cell_list_pass([f], domain)"), t159))
 }
-
-///|
-let m_cell_pass_imp_list_pass1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_PASS_IMP_LIST_PASS1")
 
 ///|
 /// `M_verifier.M_CELL_PASS_IMP_LIST_PASS1`
 pub fn m_cell_pass_imp_list_pass1() -> @kernel.Thm {
-  m_cell_pass_imp_list_pass1_c.get()
+  thm_store.get("M_CELL_PASS_IMP_LIST_PASS1")
 }
 
 ///|
@@ -569,16 +545,13 @@ fn step_15() -> Unit raise {
   let t161 = @tactics.match_mp_tac(@realarith.real_let_trans())
   let t160 = @tactics.repeat_tac(@tactics.strip_tac)
   let t166 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([m_cell_pass()])), t160), t161), t162), t163), t164), t165)
-  m_cell_pass_lemma_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, _], IN(x, interval([(domain : (Cart[Real, _], Cart[Real, _]))])) → (f : (Cart[Real, _]) -> Real)(x) <= (hi : Real)) && (hi < real_of_num(0)) == true → m_cell_pass(f, domain)"), t166))
+  thm_store.set("M_CELL_PASS_LEMMA", @tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, _], IN(x, interval([(domain : (Cart[Real, _], Cart[Real, _]))])) → (f : (Cart[Real, _]) -> Real)(x) <= (hi : Real)) && (hi < real_of_num(0)) == true → m_cell_pass(f, domain)"), t166))
 }
-
-///|
-let m_cell_pass_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_PASS_LEMMA")
 
 ///|
 /// `M_verifier.M_CELL_PASS_LEMMA`
 pub fn m_cell_pass_lemma() -> @kernel.Thm {
-  m_cell_pass_lemma_c.get()
+  thm_store.get("M_CELL_PASS_LEMMA")
 }
 
 ///|
@@ -594,46 +567,37 @@ fn step_16() -> Unit raise {
       }
     })(t170(x171))
   }), t172)
-  m_cell_list_pass1_lemma_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, _], IN(x, interval([(domain : (Cart[Real, _], Cart[Real, _]))])) → (f : (Cart[Real, _]) -> Real)(x) <= (hi : Real)) && (hi < real_of_num(0)) == true → m_cell_list_pass([f], domain)"), t173))
+  thm_store.set("M_CELL_LIST_PASS1_LEMMA", @tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, _], IN(x, interval([(domain : (Cart[Real, _], Cart[Real, _]))])) → (f : (Cart[Real, _]) -> Real)(x) <= (hi : Real)) && (hi < real_of_num(0)) == true → m_cell_list_pass([f], domain)"), t173))
 }
-
-///|
-let m_cell_list_pass1_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_LIST_PASS1_LEMMA")
 
 ///|
 /// `M_verifier.M_CELL_LIST_PASS1_LEMMA`
 pub fn m_cell_list_pass1_lemma() -> @kernel.Thm {
-  m_cell_list_pass1_lemma_c.get()
+  thm_store.get("M_CELL_LIST_PASS1_LEMMA")
 }
 
 ///|
 /// M_CELL_PASS_LEMMA'
 fn step_17() -> Unit raise {
-  m_cell_pass_lemma_p_c.set(@m_taylor.my_rule(m_cell_pass_lemma()))
+  thm_store.set("M_CELL_PASS_LEMMA'", @m_taylor.my_rule(m_cell_pass_lemma()))
 }
-
-///|
-let m_cell_pass_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_PASS_LEMMA'")
 
 ///|
 /// `M_verifier.M_CELL_PASS_LEMMA'`
 pub fn m_cell_pass_lemma_p() -> @kernel.Thm {
-  m_cell_pass_lemma_p_c.get()
+  thm_store.get("M_CELL_PASS_LEMMA'")
 }
 
 ///|
 /// M_CELL_LIST_PASS1_LEMMA'
 fn step_18() -> Unit raise {
-  m_cell_list_pass1_lemma_p_c.set(@m_taylor.my_rule(m_cell_list_pass1_lemma()))
+  thm_store.set("M_CELL_LIST_PASS1_LEMMA'", @m_taylor.my_rule(m_cell_list_pass1_lemma()))
 }
-
-///|
-let m_cell_list_pass1_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_LIST_PASS1_LEMMA'")
 
 ///|
 /// `M_verifier.M_CELL_LIST_PASS1_LEMMA'`
 pub fn m_cell_list_pass1_lemma_p() -> @kernel.Thm {
-  m_cell_list_pass1_lemma_p_c.get()
+  thm_store.get("M_CELL_LIST_PASS1_LEMMA'")
 }
 
 ///|
@@ -643,18 +607,15 @@ fn step_19() -> Unit raise {
   let t175 = @tactics.match_mp_tac(m_cell_pass_lemma())
   let t177 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), @tactics.strip_tac), t175), t176)
   let t178 = (@term_syntax.parse_term("(∀ x : Cart[Real, _], IN(x, interval([(domain : (Cart[Real, _], Cart[Real, _]))])) → interval_arith((f : (Cart[Real, _]) -> Real)(x), ((lo : Real), (hi : Real)))) && hi < real_of_num(0) → m_cell_pass(f, domain)"), t177)
-  m_cell_pass_interval_lemma_p_c.set(@m_taylor.my_rule((fn(x174 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("M_CELL_PASS_INTERVAL_LEMMA'", @m_taylor.my_rule((fn(x174 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x174.0, x174.1)
   })(t178)))
 }
 
 ///|
-let m_cell_pass_interval_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_PASS_INTERVAL_LEMMA'")
-
-///|
 /// `M_verifier.M_CELL_PASS_INTERVAL_LEMMA'`
 pub fn m_cell_pass_interval_lemma_p() -> @kernel.Thm {
-  m_cell_pass_interval_lemma_p_c.get()
+  thm_store.get("M_CELL_PASS_INTERVAL_LEMMA'")
 }
 
 ///|
@@ -664,18 +625,15 @@ fn step_20() -> Unit raise {
   let t180 = @tactics.match_mp_tac(m_cell_list_pass1_lemma())
   let t182 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), @tactics.strip_tac), t180), t181)
   let t183 = (@term_syntax.parse_term("(∀ x : Cart[Real, _], IN(x, interval([(domain : (Cart[Real, _], Cart[Real, _]))])) → interval_arith((f : (Cart[Real, _]) -> Real)(x), ((lo : Real), (hi : Real)))) && hi < real_of_num(0) → m_cell_list_pass([f], domain)"), t182)
-  m_cell_list_pass1_interval_lemma_p_c.set(@m_taylor.my_rule((fn(x179 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("M_CELL_LIST_PASS1_INTERVAL_LEMMA'", @m_taylor.my_rule((fn(x179 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x179.0, x179.1)
   })(t183)))
 }
 
 ///|
-let m_cell_list_pass1_interval_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_LIST_PASS1_INTERVAL_LEMMA'")
-
-///|
 /// `M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA'`
 pub fn m_cell_list_pass1_interval_lemma_p() -> @kernel.Thm {
-  m_cell_list_pass1_interval_lemma_p_c.get()
+  thm_store.get("M_CELL_LIST_PASS1_INTERVAL_LEMMA'")
 }
 
 ///|
@@ -857,18 +815,15 @@ fn step_21() -> Unit raise {
   let t257 = @tactics.repeat_tac(@tactics.strip_tac)
   let t259 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([m_cell_pass(), @sets.subset()])), t257), t258)
   let t260 = (@term_syntax.parse_term("SUBSET(interval([(domain2 : (Cart[Real, _], Cart[Real, _]))]), interval([(domain : (Cart[Real, _], Cart[Real, _]))])) && m_cell_pass((f : (Cart[Real, _]) -> Real), domain) → m_cell_pass(f, domain2)"), t259)
-  m_cell_pass_subdomain_p_c.set(@m_taylor.my_rule((fn(x256 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("M_CELL_PASS_SUBDOMAIN'", @m_taylor.my_rule((fn(x256 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x256.0, x256.1)
   })(t260)))
 }
 
 ///|
-let m_cell_pass_subdomain_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_PASS_SUBDOMAIN'")
-
-///|
 /// `M_verifier.M_CELL_PASS_SUBDOMAIN'`
 pub fn m_cell_pass_subdomain_p() -> @kernel.Thm {
-  m_cell_pass_subdomain_p_c.get()
+  thm_store.get("M_CELL_PASS_SUBDOMAIN'")
 }
 
 ///|
@@ -878,18 +833,15 @@ fn step_22() -> Unit raise {
   let t262 = @tactics.repeat_tac(@tactics.strip_tac)
   let t264 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([m_cell_list_pass(), @sets.subset()])), t262), t263)
   let t265 = (@term_syntax.parse_term("SUBSET(interval([(domain2 : (Cart[Real, _], Cart[Real, _]))]), interval([(domain : (Cart[Real, _], Cart[Real, _]))])) && m_cell_list_pass((fs : List[(Cart[Real, _]) -> Real]), domain) → m_cell_list_pass(fs, domain2)"), t264)
-  m_cell_list_pass_subdomain_p_c.set(@m_taylor.my_rule((fn(x261 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("M_CELL_LIST_PASS_SUBDOMAIN'", @m_taylor.my_rule((fn(x261 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x261.0, x261.1)
   })(t265)))
 }
 
 ///|
-let m_cell_list_pass_subdomain_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_LIST_PASS_SUBDOMAIN'")
-
-///|
 /// `M_verifier.M_CELL_LIST_PASS_SUBDOMAIN'`
 pub fn m_cell_list_pass_subdomain_p() -> @kernel.Thm {
-  m_cell_list_pass_subdomain_p_c.get()
+  thm_store.get("M_CELL_LIST_PASS_SUBDOMAIN'")
 }
 
 ///|
@@ -1009,16 +961,13 @@ fn step_23() -> Unit raise {
   let t285 = @ssreflect.move_(@list.List(["eq1", "eq_vu", "cell1", "cell2", "y", "ineq"]))
   let t284 = @tactics.repeat_tac(@tactics.gen_tac)
   let t347 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.in_interval()])), t284), t285), t286), t311), t317), @tactics.disj2_tac), t318), @tactics.gen_tac), @tactics.disch_tac), t323), t324), t325), t334), t339), t340), t345), t346)
-  glue_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ v : Cart[Real, N], ∀ u : Cart[Real, N], ∀ P : (Cart[Real, N]) -> Bool, ∀ Q : (Cart[Real, N]) -> Bool, (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(v, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(v, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, v)])) → P(p)) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, z)])) → Q(p)) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)])) → P(p) || Q(p))"), t347))
+  thm_store.set("GLUE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ v : Cart[Real, N], ∀ u : Cart[Real, N], ∀ P : (Cart[Real, N]) -> Bool, ∀ Q : (Cart[Real, N]) -> Bool, (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(v, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(v, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, v)])) → P(p)) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, z)])) → Q(p)) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)])) → P(p) || Q(p))"), t347))
 }
-
-///|
-let glue_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GLUE_LEMMA")
 
 ///|
 /// `M_verifier.GLUE_LEMMA`
 pub fn glue_lemma() -> @kernel.Thm {
-  glue_lemma_c.get()
+  thm_store.get("GLUE_LEMMA")
 }
 
 ///|
@@ -1046,16 +995,13 @@ fn step_24() -> Unit raise {
   })
   let t348 = @simp.rewrite_tac(@list.List([m_cell_pass()]))
   let t364 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t348), t354), t362), t363)
-  m_cell_pass_glue_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ v : Cart[Real, N], ∀ u : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Real, (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(v, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(v, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, v)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (u, z)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, z))"), t364))
+  thm_store.set("M_CELL_PASS_GLUE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ v : Cart[Real, N], ∀ u : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Real, (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(v, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(v, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, v)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (u, z)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, z))"), t364))
 }
-
-///|
-let m_cell_pass_glue_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_PASS_GLUE_LEMMA")
 
 ///|
 /// `M_verifier.M_CELL_PASS_GLUE_LEMMA`
 pub fn m_cell_pass_glue_lemma() -> @kernel.Thm {
-  m_cell_pass_glue_lemma_c.get()
+  thm_store.get("M_CELL_PASS_GLUE_LEMMA")
 }
 
 ///|
@@ -1064,16 +1010,13 @@ fn step_25() -> Unit raise {
   let t366 = @simp.asm_rewrite_tac(@list.List([@lists.itlist(), @theorems.disj_aci()]))
   let t365 = @simp.rewrite_tac(@list.List([@lists.append(), @lists.itlist(), @lists.append_nil()]))
   let t367 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), @lists.list_induct_tac), t365), t366)
-  itlist_disj_append_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, ∀ l1 : List[_], ∀ l2 : List[_], ITLIST((a : _) => (r : Bool) => P(a) || r, APPEND(l1, l2), false) == (ITLIST((a : _) => (r : Bool) => P(a) || r, l1, false) || ITLIST((a : _) => (r : Bool) => P(a) || r, l2, false))"), t367))
+  thm_store.set("ITLIST_DISJ_APPEND", @tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, ∀ l1 : List[_], ∀ l2 : List[_], ITLIST((a : _) => (r : Bool) => P(a) || r, APPEND(l1, l2), false) == (ITLIST((a : _) => (r : Bool) => P(a) || r, l1, false) || ITLIST((a : _) => (r : Bool) => P(a) || r, l2, false))"), t367))
 }
-
-///|
-let itlist_disj_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITLIST_DISJ_APPEND")
 
 ///|
 /// `M_verifier.ITLIST_DISJ_APPEND`
 pub fn itlist_disj_append() -> @kernel.Thm {
-  itlist_disj_append_c.get()
+  thm_store.get("ITLIST_DISJ_APPEND")
 }
 
 ///|
@@ -1081,16 +1024,13 @@ pub fn itlist_disj_append() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t368 = @simp.rewrite_tac(@list.List([m_cell_list_pass(), itlist_disj_append()]))
   let t370 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t368), (x369 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(glue_lemma(), x369))
-  m_cell_list_pass_glue_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ v : Cart[Real, N], ∀ u : Cart[Real, N], ∀ fs1 : List[(Cart[Real, N]) -> Real], ∀ fs2 : List[(Cart[Real, N]) -> Real], (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(v, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(v, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs1, (x, v)) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs2, (u, z)) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)((APPEND : (List[(Cart[Real, N]) -> Real], List[(Cart[Real, N]) -> Real]) -> List[(Cart[Real, N]) -> Real])(fs1, fs2), (x, z))"), t370))
+  thm_store.set("M_CELL_LIST_PASS_GLUE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ v : Cart[Real, N], ∀ u : Cart[Real, N], ∀ fs1 : List[(Cart[Real, N]) -> Real], ∀ fs2 : List[(Cart[Real, N]) -> Real], (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(v, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(v, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs1, (x, v)) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs2, (u, z)) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)((APPEND : (List[(Cart[Real, N]) -> Real], List[(Cart[Real, N]) -> Real]) -> List[(Cart[Real, N]) -> Real])(fs1, fs2), (x, z))"), t370))
 }
-
-///|
-let m_cell_list_pass_glue_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_LIST_PASS_GLUE_LEMMA")
 
 ///|
 /// `M_verifier.M_CELL_LIST_PASS_GLUE_LEMMA`
 pub fn m_cell_list_pass_glue_lemma() -> @kernel.Thm {
-  m_cell_list_pass_glue_lemma_c.get()
+  thm_store.get("M_CELL_LIST_PASS_GLUE_LEMMA")
 }
 
 ///|
@@ -1168,127 +1108,103 @@ pub fn glue_thms_array() -> FixedArray[FixedArray[(@kernel.Thm, @kernel.Thm)]] {
 /// CELL_LIST_PASS_ACC_INTRO
 fn step_28() -> Unit raise {
   let t383 = @simp.rewrite_tac(@list.List([@lists.append_nil()]))
-  cell_list_pass_acc_intro_c.set(@tactics.prove(@term_syntax.parse_term("m_cell_list_pass((fs1 : List[(Cart[Real, _]) -> Real]), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(fs1, NIL), domain)"), t383))
+  thm_store.set("CELL_LIST_PASS_ACC_INTRO", @tactics.prove(@term_syntax.parse_term("m_cell_list_pass((fs1 : List[(Cart[Real, _]) -> Real]), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(fs1, NIL), domain)"), t383))
 }
-
-///|
-let cell_list_pass_acc_intro_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_LIST_PASS_ACC_INTRO")
 
 ///|
 /// `M_verifier.CELL_LIST_PASS_ACC_INTRO`
 pub fn cell_list_pass_acc_intro() -> @kernel.Thm {
-  cell_list_pass_acc_intro_c.get()
+  thm_store.get("CELL_LIST_PASS_ACC_INTRO")
 }
 
 ///|
 /// CELL_LIST_PASS_ACC_ELIM
 fn step_29() -> Unit raise {
-  cell_list_pass_acc_elim_c.set(@equal.sym(cell_list_pass_acc_intro()))
+  thm_store.set("CELL_LIST_PASS_ACC_ELIM", @equal.sym(cell_list_pass_acc_intro()))
 }
-
-///|
-let cell_list_pass_acc_elim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_LIST_PASS_ACC_ELIM")
 
 ///|
 /// `M_verifier.CELL_LIST_PASS_ACC_ELIM`
 pub fn cell_list_pass_acc_elim() -> @kernel.Thm {
-  cell_list_pass_acc_elim_c.get()
+  thm_store.get("CELL_LIST_PASS_ACC_ELIM")
 }
 
 ///|
 /// CELL_LIST_PASS_ACC_REV
 fn step_30() -> Unit raise {
   let t384 = @simp.rewrite_tac(@list.List([m_cell_list_pass(), itlist_disj_append(), @lists.itlist(), @theorems.disj_aci()]))
-  cell_list_pass_acc_rev_c.set(@tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND((acc : List[(Cart[Real, _]) -> Real]), CONS((h : (Cart[Real, _]) -> Real), (fs2 : List[(Cart[Real, _]) -> Real]))), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(CONS(h, acc), fs2), domain)"), t384))
+  thm_store.set("CELL_LIST_PASS_ACC_REV", @tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND((acc : List[(Cart[Real, _]) -> Real]), CONS((h : (Cart[Real, _]) -> Real), (fs2 : List[(Cart[Real, _]) -> Real]))), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(CONS(h, acc), fs2), domain)"), t384))
 }
-
-///|
-let cell_list_pass_acc_rev_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_LIST_PASS_ACC_REV")
 
 ///|
 /// `M_verifier.CELL_LIST_PASS_ACC_REV`
 pub fn cell_list_pass_acc_rev() -> @kernel.Thm {
-  cell_list_pass_acc_rev_c.get()
+  thm_store.get("CELL_LIST_PASS_ACC_REV")
 }
 
 ///|
 /// CELL_LIST_PASS_NIL1
 fn step_31() -> Unit raise {
   let t385 = @simp.rewrite_tac(@list.List([@lists.append()]))
-  cell_list_pass_nil1_c.set(@tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND(APPEND(NIL, (fs2 : List[(Cart[Real, _]) -> Real])), (acc : List[(Cart[Real, _]) -> Real])), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(fs2, acc), domain)"), t385))
+  thm_store.set("CELL_LIST_PASS_NIL1", @tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND(APPEND(NIL, (fs2 : List[(Cart[Real, _]) -> Real])), (acc : List[(Cart[Real, _]) -> Real])), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(fs2, acc), domain)"), t385))
 }
-
-///|
-let cell_list_pass_nil1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_LIST_PASS_NIL1")
 
 ///|
 /// `M_verifier.CELL_LIST_PASS_NIL1`
 pub fn cell_list_pass_nil1() -> @kernel.Thm {
-  cell_list_pass_nil1_c.get()
+  thm_store.get("CELL_LIST_PASS_NIL1")
 }
 
 ///|
 /// CELL_LIST_PASS_NIL2
 fn step_32() -> Unit raise {
   let t386 = @simp.rewrite_tac(@list.List([@lists.append_nil()]))
-  cell_list_pass_nil2_c.set(@tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND(APPEND((fs1 : List[(Cart[Real, _]) -> Real]), NIL), (acc : List[(Cart[Real, _]) -> Real])), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(fs1, acc), domain)"), t386))
+  thm_store.set("CELL_LIST_PASS_NIL2", @tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND(APPEND((fs1 : List[(Cart[Real, _]) -> Real]), NIL), (acc : List[(Cart[Real, _]) -> Real])), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(fs1, acc), domain)"), t386))
 }
-
-///|
-let cell_list_pass_nil2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_LIST_PASS_NIL2")
 
 ///|
 /// `M_verifier.CELL_LIST_PASS_NIL2`
 pub fn cell_list_pass_nil2() -> @kernel.Thm {
-  cell_list_pass_nil2_c.get()
+  thm_store.get("CELL_LIST_PASS_NIL2")
 }
 
 ///|
 /// CELL_LIST_PASS_SAME_HD
 fn step_33() -> Unit raise {
   let t387 = @simp.rewrite_tac(@list.List([m_cell_list_pass(), itlist_disj_append(), @lists.itlist(), @theorems.disj_aci()]))
-  cell_list_pass_same_hd_c.set(@tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND(APPEND(CONS((h : (Cart[Real, _]) -> Real), (fs1 : List[(Cart[Real, _]) -> Real])), CONS(h, (fs2 : List[(Cart[Real, _]) -> Real]))), (acc : List[(Cart[Real, _]) -> Real])), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(APPEND(fs1, fs2), CONS(h, acc)), domain)"), t387))
+  thm_store.set("CELL_LIST_PASS_SAME_HD", @tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND(APPEND(CONS((h : (Cart[Real, _]) -> Real), (fs1 : List[(Cart[Real, _]) -> Real])), CONS(h, (fs2 : List[(Cart[Real, _]) -> Real]))), (acc : List[(Cart[Real, _]) -> Real])), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(APPEND(fs1, fs2), CONS(h, acc)), domain)"), t387))
 }
-
-///|
-let cell_list_pass_same_hd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_LIST_PASS_SAME_HD")
 
 ///|
 /// `M_verifier.CELL_LIST_PASS_SAME_HD`
 pub fn cell_list_pass_same_hd() -> @kernel.Thm {
-  cell_list_pass_same_hd_c.get()
+  thm_store.get("CELL_LIST_PASS_SAME_HD")
 }
 
 ///|
 /// CELL_LIST_PASS_MOVE1
 fn step_34() -> Unit raise {
   let t388 = @simp.rewrite_tac(@list.List([m_cell_list_pass(), itlist_disj_append(), @lists.itlist(), @theorems.disj_aci()]))
-  cell_list_pass_move1_c.set(@tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND(APPEND(CONS((h : (Cart[Real, _]) -> Real), (fs1 : List[(Cart[Real, _]) -> Real])), (fs2 : List[(Cart[Real, _]) -> Real])), (acc : List[(Cart[Real, _]) -> Real])), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(APPEND(fs1, fs2), CONS(h, acc)), domain)"), t388))
+  thm_store.set("CELL_LIST_PASS_MOVE1", @tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND(APPEND(CONS((h : (Cart[Real, _]) -> Real), (fs1 : List[(Cart[Real, _]) -> Real])), (fs2 : List[(Cart[Real, _]) -> Real])), (acc : List[(Cart[Real, _]) -> Real])), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(APPEND(fs1, fs2), CONS(h, acc)), domain)"), t388))
 }
-
-///|
-let cell_list_pass_move1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_LIST_PASS_MOVE1")
 
 ///|
 /// `M_verifier.CELL_LIST_PASS_MOVE1`
 pub fn cell_list_pass_move1() -> @kernel.Thm {
-  cell_list_pass_move1_c.get()
+  thm_store.get("CELL_LIST_PASS_MOVE1")
 }
 
 ///|
 /// CELL_LIST_PASS_MOVE2
 fn step_35() -> Unit raise {
   let t389 = @simp.rewrite_tac(@list.List([m_cell_list_pass(), itlist_disj_append(), @lists.itlist(), @theorems.disj_aci()]))
-  cell_list_pass_move2_c.set(@tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND(APPEND((fs1 : List[(Cart[Real, _]) -> Real]), CONS((h : (Cart[Real, _]) -> Real), (fs2 : List[(Cart[Real, _]) -> Real]))), (acc : List[(Cart[Real, _]) -> Real])), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(APPEND(fs1, fs2), CONS(h, acc)), domain)"), t389))
+  thm_store.set("CELL_LIST_PASS_MOVE2", @tactics.prove(@term_syntax.parse_term("m_cell_list_pass(APPEND(APPEND((fs1 : List[(Cart[Real, _]) -> Real]), CONS((h : (Cart[Real, _]) -> Real), (fs2 : List[(Cart[Real, _]) -> Real]))), (acc : List[(Cart[Real, _]) -> Real])), (domain : (Cart[Real, _], Cart[Real, _]))) == m_cell_list_pass(APPEND(APPEND(fs1, fs2), CONS(h, acc)), domain)"), t389))
 }
-
-///|
-let cell_list_pass_move2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_LIST_PASS_MOVE2")
 
 ///|
 /// `M_verifier.CELL_LIST_PASS_MOVE2`
 pub fn cell_list_pass_move2() -> @kernel.Thm {
-  cell_list_pass_move2_c.get()
+  thm_store.get("CELL_LIST_PASS_MOVE2")
 }
 
 ///|
@@ -1388,16 +1304,13 @@ fn step_36() -> Unit raise {
   let t412 = @class.asm_cases_tac(@term_syntax.parse_term("interval([((x : Cart[Real, N]), (z : Cart[Real, N]))]) == {}"))
   let t411 = @tactics.repeat_tac(@tactics.strip_tac)
   let t423 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([m_cell_pass()])), t411), t412), t414), t416), t417), t418), t419), t420), t421), t422)
-  m_cell_sup_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], continuous_on(o(lift, f), interval([(x, z)])) && m_cell_pass(f, (x, z)) → (∃ a : Real, a < real_of_num(0) && (∀ y : Cart[Real, N], IN(y, interval([(x, z)])) → f(y) <= a))"), t423))
+  thm_store.set("M_CELL_SUP", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], continuous_on(o(lift, f), interval([(x, z)])) && m_cell_pass(f, (x, z)) → (∃ a : Real, a < real_of_num(0) && (∀ y : Cart[Real, N], IN(y, interval([(x, z)])) → f(y) <= a))"), t423))
 }
-
-///|
-let m_cell_sup_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_SUP")
 
 ///|
 /// `M_verifier.M_CELL_SUP`
 pub fn m_cell_sup() -> @kernel.Thm {
-  m_cell_sup_c.get()
+  thm_store.get("M_CELL_SUP")
 }
 
 ///|
@@ -1410,16 +1323,13 @@ fn step_37() -> Unit raise {
   let t425 = @tactics.match_mp_tac(@topology.continuous_at_imp_continuous_on())
   let t424 = @tactics.repeat_tac(@tactics.strip_tac)
   let t430 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2_domain()])), t424), t425), t426), t427), t428), t429)
-  diff2_domain_imp_continuous_on_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ domain : (Cart[Real, N], Cart[Real, N]), diff2_domain(domain, f) → continuous_on(o(lift, f), interval([domain]))"), t430))
+  thm_store.set("DIFF2_DOMAIN_IMP_CONTINUOUS_ON", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ domain : (Cart[Real, N], Cart[Real, N]), diff2_domain(domain, f) → continuous_on(o(lift, f), interval([domain]))"), t430))
 }
-
-///|
-let diff2_domain_imp_continuous_on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIFF2_DOMAIN_IMP_CONTINUOUS_ON")
 
 ///|
 /// `M_verifier.DIFF2_DOMAIN_IMP_CONTINUOUS_ON`
 pub fn diff2_domain_imp_continuous_on() -> @kernel.Thm {
-  diff2_domain_imp_continuous_on_c.get()
+  thm_store.get("DIFF2_DOMAIN_IMP_CONTINUOUS_ON")
 }
 
 ///|
@@ -1539,16 +1449,13 @@ fn step_38() -> Unit raise {
   let t432 = @simp.rewrite_tac(@list.List([m_cell_pass()]))
   let t431 = @tactics.repeat_tac(@tactics.strip_tac)
   let t528 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset()])), t431), t432), t433), t434), t452), t456), t457), @tactics.disch_tac), t461), t463), t466), @tactics.ants_tac), t501), t502), @tactics.disch_tac), t508), t509), @tactics.ants_tac), t516), @tactics.ants_tac), t522), @tactics.disch_tac), t523), t524), t525), t526), t527)
-  m_cell_increasing_pass_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ u : Cart[Real, N], ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ lo : Real, ∀ f : (Cart[Real, N]) -> Real, (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, f) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, j) → real_of_num(0) <= lo → (∀ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → lo <= (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, f, y)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (u, z)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, z))"), t528))
+  thm_store.set("M_CELL_INCREASING_PASS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ u : Cart[Real, N], ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ lo : Real, ∀ f : (Cart[Real, N]) -> Real, (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, f) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, j) → real_of_num(0) <= lo → (∀ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → lo <= (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, f, y)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (u, z)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, z))"), t528))
 }
-
-///|
-let m_cell_increasing_pass_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_INCREASING_PASS_LEMMA")
 
 ///|
 /// `M_verifier.M_CELL_INCREASING_PASS_LEMMA`
 pub fn m_cell_increasing_pass_lemma() -> @kernel.Thm {
-  m_cell_increasing_pass_lemma_c.get()
+  thm_store.get("M_CELL_INCREASING_PASS_LEMMA")
 }
 
 ///|
@@ -1669,16 +1576,13 @@ fn step_39() -> Unit raise {
   let t530 = @simp.rewrite_tac(@list.List([m_cell_pass()]))
   let t529 = @tactics.repeat_tac(@tactics.strip_tac)
   let t627 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset()])), t529), t530), t531), t532), t550), t554), t555), @tactics.disch_tac), t559), t561), t564), @tactics.ants_tac), t599), t600), @tactics.disch_tac), t606), t607), @tactics.ants_tac), t615), @tactics.ants_tac), t621), @tactics.disch_tac), t622), t623), t624), t625), t626)
-  m_cell_decreasing_pass_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ u : Cart[Real, N], ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ hi : Real, ∀ f : (Cart[Real, N]) -> Real, (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, f) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) → hi <= real_of_num(0) → (∀ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, f, y) <= hi) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, u)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, z))"), t627))
+  thm_store.set("M_CELL_DECREASING_PASS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ u : Cart[Real, N], ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ hi : Real, ∀ f : (Cart[Real, N]) -> Real, (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, f) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) → hi <= real_of_num(0) → (∀ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, f, y) <= hi) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, u)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, z))"), t627))
 }
-
-///|
-let m_cell_decreasing_pass_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_DECREASING_PASS_LEMMA")
 
 ///|
 /// `M_verifier.M_CELL_DECREASING_PASS_LEMMA`
 pub fn m_cell_decreasing_pass_lemma() -> @kernel.Thm {
-  m_cell_decreasing_pass_lemma_c.get()
+  thm_store.get("M_CELL_DECREASING_PASS_LEMMA")
 }
 
 ///|
@@ -1828,16 +1732,13 @@ fn step_40() -> Unit raise {
   let t629 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : Cart[Real, N])"))
   let t628 = @simp.rewrite_tac(@list.List([m_cell_pass()]))
   let t753 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t628), t629), @tactics.disch_tac), t633), t643), t647), t649), t652), @tactics.ants_tac), t687), t688), t691), @tactics.ants_tac), t726), t727), t734), t735), @tactics.ants_tac), t741), @tactics.ants_tac), t745), @tactics.ants_tac), t749), @tactics.disch_tac), t750), t751), t752), @calc_rat.asm_real_arith_tac)
-  m_cell_convex_pass_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ u : Cart[Real, N], ∀ v : Cart[Real, N], ∀ lo : Real, ∀ f : (Cart[Real, N]) -> Real, (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)((x, z), f) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(v, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) → (op_dollar : (Cart[Real, N], Num) -> Real)(v, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, j) → real_of_num(0) <= lo → (∀ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)])) → lo <= (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, j, f, y)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, u)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (v, z)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, z))"), t753))
+  thm_store.set("M_CELL_CONVEX_PASS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ u : Cart[Real, N], ∀ v : Cart[Real, N], ∀ lo : Real, ∀ f : (Cart[Real, N]) -> Real, (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)((x, z), f) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(v, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) → (op_dollar : (Cart[Real, N], Num) -> Real)(v, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, j) → real_of_num(0) <= lo → (∀ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)])) → lo <= (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, j, f, y)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, u)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (v, z)) → (m_cell_pass : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N])) -> Bool)(f, (x, z))"), t753))
 }
-
-///|
-let m_cell_convex_pass_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_CONVEX_PASS_LEMMA")
 
 ///|
 /// `M_verifier.M_CELL_CONVEX_PASS_LEMMA`
 pub fn m_cell_convex_pass_lemma() -> @kernel.Thm {
-  m_cell_convex_pass_lemma_c.get()
+  thm_store.get("M_CELL_CONVEX_PASS_LEMMA")
 }
 
 ///|
@@ -1861,48 +1762,39 @@ fn step_41() -> Unit raise {
   let t757 = @list.List([@tactics.then_tac(@tactics.thenl(@tactics.strip_tac, @list.List([@tactics.exists_tac(@term_syntax.parse_term("(h : A)")), t755])), t756), @tactics.all_tac])
   let t754 = @simp.asm_rewrite_tac(@list.List([@lists.itlist(), @lists.mem()]))
   let t768 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t754), @tactics.eq_tac), t757), t758), t767)
-  itlist_disj_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l : List[A], ITLIST((x : A) => (r : Bool) => P(x) || r, l, false) == (∃ x : A, MEM(x, l) && P(x))"), t768))
+  thm_store.set("ITLIST_DISJ_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ P : (A) -> Bool, ∀ l : List[A], ITLIST((x : A) => (r : Bool) => P(x) || r, l, false) == (∃ x : A, MEM(x, l) && P(x))"), t768))
 }
-
-///|
-let itlist_disj_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITLIST_DISJ_EXISTS")
 
 ///|
 /// `M_verifier.ITLIST_DISJ_EXISTS`
 pub fn itlist_disj_exists() -> @kernel.Thm {
-  itlist_disj_exists_c.get()
+  thm_store.get("ITLIST_DISJ_EXISTS")
 }
 
 ///|
 /// M_CELL_LIST_PASS_ALT
 fn step_42() -> Unit raise {
   let t769 = @simp.rewrite_tac(@list.List([m_cell_list_pass(), itlist_disj_exists()]))
-  m_cell_list_pass_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ fs : List[(Cart[Real, N]) -> Real], ∀ domain : (Cart[Real, N], Cart[Real, N]), m_cell_list_pass(fs, domain) == (∀ y : Cart[Real, N], IN(y, interval([domain])) → (∃ f : (Cart[Real, N]) -> Real, MEM(f, fs) && f(y) < real_of_num(0)))"), t769))
+  thm_store.set("M_CELL_LIST_PASS_ALT", @tactics.prove(@term_syntax.parse_term("∀ fs : List[(Cart[Real, N]) -> Real], ∀ domain : (Cart[Real, N], Cart[Real, N]), m_cell_list_pass(fs, domain) == (∀ y : Cart[Real, N], IN(y, interval([domain])) → (∃ f : (Cart[Real, N]) -> Real, MEM(f, fs) && f(y) < real_of_num(0)))"), t769))
 }
-
-///|
-let m_cell_list_pass_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_LIST_PASS_ALT")
 
 ///|
 /// `M_verifier.M_CELL_LIST_PASS_ALT`
 pub fn m_cell_list_pass_alt() -> @kernel.Thm {
-  m_cell_list_pass_alt_c.get()
+  thm_store.get("M_CELL_LIST_PASS_ALT")
 }
 
 ///|
 /// M_CELL_LIST_PASS_APPEND
 fn step_43() -> Unit raise {
   let t770 = @meson.meson_tac(@list.List([m_cell_list_pass_alt(), @lists.mem_append()]))
-  m_cell_list_pass_append_c.set(@tactics.prove(@term_syntax.parse_term("∀ fs : List[(Cart[Real, _]) -> Real], ∀ fs2 : List[(Cart[Real, _]) -> Real], ∀ domain : (Cart[Real, _], Cart[Real, _]), m_cell_list_pass(fs, domain) → m_cell_list_pass(APPEND(fs, fs2), domain)"), t770))
+  thm_store.set("M_CELL_LIST_PASS_APPEND", @tactics.prove(@term_syntax.parse_term("∀ fs : List[(Cart[Real, _]) -> Real], ∀ fs2 : List[(Cart[Real, _]) -> Real], ∀ domain : (Cart[Real, _], Cart[Real, _]), m_cell_list_pass(fs, domain) → m_cell_list_pass(APPEND(fs, fs2), domain)"), t770))
 }
-
-///|
-let m_cell_list_pass_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_LIST_PASS_APPEND")
 
 ///|
 /// `M_verifier.M_CELL_LIST_PASS_APPEND`
 pub fn m_cell_list_pass_append() -> @kernel.Thm {
-  m_cell_list_pass_append_c.get()
+  thm_store.get("M_CELL_LIST_PASS_APPEND")
 }
 
 ///|
@@ -1924,16 +1816,13 @@ fn step_44() -> Unit raise {
   let t772 = @simp.simp_tac(@list.List([@realax.real_le_refl()]))
   let t771 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : Cart[Real, N])"))
   let t784 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_sing(), @vectors.in_interval()]))), t771), @tactics.eq_tac), t772), @tactics.disch_tac), t773), t774), @tactics.gen_tac), @tactics.disch_tac), t775), t782), t783), @int.arith_tac)
-  one_point_interval_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], interval([(x, x)]) == {x}"), t784))
+  thm_store.set("ONE_POINT_INTERVAL", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], interval([(x, x)]) == {x}"), t784))
 }
-
-///|
-let one_point_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONE_POINT_INTERVAL")
 
 ///|
 /// `M_verifier.ONE_POINT_INTERVAL`
 pub fn one_point_interval() -> @kernel.Thm {
-  one_point_interval_c.get()
+  thm_store.get("ONE_POINT_INTERVAL")
 }
 
 ///|
@@ -2095,16 +1984,13 @@ fn step_45() -> Unit raise {
   let t786 = @simp.abbrev_tac(@term_syntax.parse_term("(xx : Cart[Real, N]) == lambda((i : Num) => if i == (j : Num) { op_dollar((x : Cart[Real, N]), i) } else { op_dollar((y : Cart[Real, N]), i) })"))
   let t785 = @tactics.repeat_tac(@tactics.strip_tac)
   let t909 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset(), m_cell_list_pass_alt()])), t785), t786), t787), t791), t823), t827), t842), t849), @tactics.ants_tac), t874), t878), t879), t880), t886), t887), t894), t895), @tactics.strip_tac), t902), t903), @tactics.ants_tac), t907), t908)
-  m_cell_list_increasing_pass_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ u : Cart[Real, N], ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ fs : List[(Cart[Real, N]) -> Real], (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, j) → (ALL : (((Cart[Real, N]) -> Real) -> Bool, List[(Cart[Real, N]) -> Real]) -> Bool)((f : (Cart[Real, N]) -> Real) => (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, f) && (∀ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → real_of_num(0) <= (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, f, y)), fs) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs, (u, z)) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs, (x, z))"), t909))
+  thm_store.set("M_CELL_LIST_INCREASING_PASS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ u : Cart[Real, N], ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ fs : List[(Cart[Real, N]) -> Real], (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, j) → (ALL : (((Cart[Real, N]) -> Real) -> Bool, List[(Cart[Real, N]) -> Real]) -> Bool)((f : (Cart[Real, N]) -> Real) => (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, f) && (∀ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → real_of_num(0) <= (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, f, y)), fs) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs, (u, z)) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs, (x, z))"), t909))
 }
-
-///|
-let m_cell_list_increasing_pass_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_LIST_INCREASING_PASS_LEMMA")
 
 ///|
 /// `M_verifier.M_CELL_LIST_INCREASING_PASS_LEMMA`
 pub fn m_cell_list_increasing_pass_lemma() -> @kernel.Thm {
-  m_cell_list_increasing_pass_lemma_c.get()
+  thm_store.get("M_CELL_LIST_INCREASING_PASS_LEMMA")
 }
 
 ///|
@@ -2266,32 +2152,26 @@ fn step_46() -> Unit raise {
   let t911 = @simp.abbrev_tac(@term_syntax.parse_term("(xx : Cart[Real, N]) == lambda((i : Num) => if i == (j : Num) { op_dollar((x : Cart[Real, N]), i) } else { op_dollar((y : Cart[Real, N]), i) })"))
   let t910 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1034 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset(), m_cell_list_pass_alt()])), t910), t911), t912), t916), t948), t952), t967), t974), @tactics.ants_tac), t999), t1003), t1004), t1005), t1011), t1012), t1019), t1020), @tactics.strip_tac), t1027), t1028), @tactics.ants_tac), t1032), t1033)
-  m_cell_list_decreasing_pass_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ u : Cart[Real, N], ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ fs : List[(Cart[Real, N]) -> Real], (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) → (ALL : (((Cart[Real, N]) -> Real) -> Bool, List[(Cart[Real, N]) -> Real]) -> Bool)((f : (Cart[Real, N]) -> Real) => (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, f) && (∀ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, f, y) <= real_of_num(0)), fs) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs, (x, u)) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs, (x, z))"), t1034))
+  thm_store.set("M_CELL_LIST_DECREASING_PASS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ j : Num, ∀ x : Cart[Real, N], ∀ z : Cart[Real, N], ∀ u : Cart[Real, N], ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ fs : List[(Cart[Real, N]) -> Real], (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(x, z)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(z, i)) → (op_dollar : (Cart[Real, N], Num) -> Real)(u, j) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) → (ALL : (((Cart[Real, N]) -> Real) -> Bool, List[(Cart[Real, N]) -> Real]) -> Bool)((f : (Cart[Real, N]) -> Real) => (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, f) && (∀ y : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, f, y) <= real_of_num(0)), fs) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs, (x, u)) → (m_cell_list_pass : (List[(Cart[Real, N]) -> Real], (Cart[Real, N], Cart[Real, N])) -> Bool)(fs, (x, z))"), t1034))
 }
-
-///|
-let m_cell_list_decreasing_pass_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_CELL_LIST_DECREASING_PASS_LEMMA")
 
 ///|
 /// `M_verifier.M_CELL_LIST_DECREASING_PASS_LEMMA`
 pub fn m_cell_list_decreasing_pass_lemma() -> @kernel.Thm {
-  m_cell_list_decreasing_pass_lemma_c.get()
+  thm_store.get("M_CELL_LIST_DECREASING_PASS_LEMMA")
 }
 
 ///|
 /// ZERO_EQ_ZERO_CONST
 fn step_47() -> Unit raise {
   let t1035 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
-  zero_eq_zero_const_c.set(@tactics.prove(@term_syntax.parse_term("0 == _0"), t1035))
+  thm_store.set("ZERO_EQ_ZERO_CONST", @tactics.prove(@term_syntax.parse_term("0 == _0"), t1035))
 }
-
-///|
-let zero_eq_zero_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZERO_EQ_ZERO_CONST")
 
 ///|
 /// `M_verifier.ZERO_EQ_ZERO_CONST`
 pub fn zero_eq_zero_const() -> @kernel.Thm {
-  zero_eq_zero_const_c.get()
+  thm_store.get("ZERO_EQ_ZERO_CONST")
 }
 
 ///|

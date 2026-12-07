@@ -1,9 +1,12 @@
 // Translated from upstream Library/symmetric_group.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/symmetric_group")
+
+///|
 /// symmetric_group
 fn step_1() -> Unit raise {
-  symmetric_group_c.set(
+  thm_store.set("symmetric_group",
     @pair.new_definition(
       @term_syntax.parse_term("(symmetric_group : ((A) -> Bool) -> Group[(A) -> A])((s : (A) -> Bool)) == group(({(p : (A) -> A) | permutes(p, s)}, I, inverse, o))"),
     ),
@@ -11,14 +14,9 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let symmetric_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "symmetric_group",
-)
-
-///|
 /// `symmetric_group`
 pub fn symmetric_group() -> @kernel.Thm {
-  symmetric_group_c.get()
+  thm_store.get("symmetric_group")
 }
 
 ///|
@@ -67,7 +65,7 @@ fn step_2() -> Unit raise {
     ),
     t4,
   )
-  symmetric_group_v1_c.set(
+  thm_store.set("SYMMETRIC_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("(∀ s : (A) -> Bool, group_carrier(symmetric_group(s)) == {(p : (A) -> A) | permutes(p, s)}) && (∀ s : (A) -> Bool, group_id(symmetric_group(s)) == I) && (∀ s : (A) -> Bool, group_inv(symmetric_group(s)) == inverse) && (∀ s : (A) -> Bool, group_mul(symmetric_group(s)) == o)"),
       t5,
@@ -76,14 +74,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let symmetric_group_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SYMMETRIC_GROUP",
-)
-
-///|
 /// `SYMMETRIC_GROUP`
 pub fn symmetric_group_v1() -> @kernel.Thm {
-  symmetric_group_v1_c.get()
+  thm_store.get("SYMMETRIC_GROUP")
 }
 
 ///|
@@ -92,7 +85,7 @@ fn step_3() -> Unit raise {
   let t6 = @simp.simp_tac(
     @list.List([symmetric_group_v1(), @permutations.finite_permutations()]),
   )
-  finite_symmetric_group_c.set(
+  thm_store.set("FINITE_SYMMETRIC_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) → FINITE(group_carrier(symmetric_group(s)))"),
       t6,
@@ -101,14 +94,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let finite_symmetric_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_SYMMETRIC_GROUP",
-)
-
-///|
 /// `FINITE_SYMMETRIC_GROUP`
 pub fn finite_symmetric_group() -> @kernel.Thm {
-  finite_symmetric_group_c.get()
+  thm_store.get("FINITE_SYMMETRIC_GROUP")
 }
 
 ///|
@@ -117,7 +105,7 @@ fn step_4() -> Unit raise {
   let t7 = @simp.simp_tac(
     @list.List([symmetric_group_v1(), @permutations.card_permutations()]),
   )
-  card_symmetric_group_c.set(
+  thm_store.set("CARD_SYMMETRIC_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) → CARD(group_carrier(symmetric_group(s))) == FACT(CARD(s))"),
       t7,
@@ -126,21 +114,16 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let card_symmetric_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARD_SYMMETRIC_GROUP",
-)
-
-///|
 /// `CARD_SYMMETRIC_GROUP`
 pub fn card_symmetric_group() -> @kernel.Thm {
-  card_symmetric_group_c.get()
+  thm_store.get("CARD_SYMMETRIC_GROUP")
 }
 
 ///|
 /// SYMMETRIC_GROUP_MUL
 fn step_5() -> Unit raise {
   let t8 = @simp.rewrite_tac(@list.List([symmetric_group_v1()]))
-  symmetric_group_mul_c.set(
+  thm_store.set("SYMMETRIC_GROUP_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (A) -> A, ∀ q : (A) -> A, group_mul(symmetric_group(s), p, q) == o(p, q)"),
       t8,
@@ -149,21 +132,16 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let symmetric_group_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SYMMETRIC_GROUP_MUL",
-)
-
-///|
 /// `SYMMETRIC_GROUP_MUL`
 pub fn symmetric_group_mul() -> @kernel.Thm {
-  symmetric_group_mul_c.get()
+  thm_store.get("SYMMETRIC_GROUP_MUL")
 }
 
 ///|
 /// SYMMETRIC_GROUP_INV
 fn step_6() -> Unit raise {
   let t9 = @simp.rewrite_tac(@list.List([symmetric_group_v1()]))
-  symmetric_group_inv_c.set(
+  thm_store.set("SYMMETRIC_GROUP_INV",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (A) -> A, group_inv(symmetric_group(s), p) == inverse(p)"),
       t9,
@@ -172,21 +150,16 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let symmetric_group_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SYMMETRIC_GROUP_INV",
-)
-
-///|
 /// `SYMMETRIC_GROUP_INV`
 pub fn symmetric_group_inv() -> @kernel.Thm {
-  symmetric_group_inv_c.get()
+  thm_store.get("SYMMETRIC_GROUP_INV")
 }
 
 ///|
 /// SYMMETRIC_GROUP_ID
 fn step_7() -> Unit raise {
   let t10 = @simp.rewrite_tac(@list.List([symmetric_group_v1()]))
-  symmetric_group_id_c.set(
+  thm_store.set("SYMMETRIC_GROUP_ID",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, group_id(symmetric_group(s)) == I"),
       t10,
@@ -195,14 +168,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let symmetric_group_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SYMMETRIC_GROUP_ID",
-)
-
-///|
 /// `SYMMETRIC_GROUP_ID`
 pub fn symmetric_group_id() -> @kernel.Thm {
-  symmetric_group_id_c.get()
+  thm_store.get("SYMMETRIC_GROUP_ID")
 }
 
 ///|
@@ -215,7 +183,7 @@ fn step_8() -> Unit raise {
       @permutations.permutes_swap(),
     ]),
   )
-  swap_in_symmetric_group_c.set(
+  thm_store.set("SWAP_IN_SYMMETRIC_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : A, ∀ b : A, IN(a, s) && IN(b, s) → IN(swap((a, b)), group_carrier(symmetric_group(s)))"),
       t11,
@@ -224,14 +192,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let swap_in_symmetric_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAP_IN_SYMMETRIC_GROUP",
-)
-
-///|
 /// `SWAP_IN_SYMMETRIC_GROUP`
 pub fn swap_in_symmetric_group() -> @kernel.Thm {
-  swap_in_symmetric_group_c.get()
+  thm_store.get("SWAP_IN_SYMMETRIC_GROUP")
 }
 
 ///|
@@ -244,7 +207,7 @@ fn step_9() -> Unit raise {
       @permutations.permutes_three_cycle(),
     ]),
   )
-  three_cycle_in_symmetric_c.set(
+  thm_store.set("THREE_CYCLE_IN_SYMMETRIC",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : A, ∀ b : A, ∀ c : A, IN(a, s) && IN(b, s) && IN(c, s) && !(a == b) && !(b == c) && !(a == c) → IN(three_cycle(a, b, c), group_carrier(symmetric_group(s)))"),
       t12,
@@ -253,14 +216,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let three_cycle_in_symmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "THREE_CYCLE_IN_SYMMETRIC",
-)
-
-///|
 /// `THREE_CYCLE_IN_SYMMETRIC`
 pub fn three_cycle_in_symmetric() -> @kernel.Thm {
-  three_cycle_in_symmetric_c.get()
+  thm_store.get("THREE_CYCLE_IN_SYMMETRIC")
 }
 
 ///|
@@ -420,7 +378,7 @@ fn step_10() -> Unit raise {
     ),
     t25,
   )
-  cayley_theorem_explicit_c.set(
+  thm_store.set("CAYLEY_THEOREM_EXPLICIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ G : Group[A], group_monomorphism((G, symmetric_group(group_carrier(G))), (a : A) => (x : A) => if IN(x, group_carrier(G)) { group_mul(G, a, x) } else { x })"),
       t26,
@@ -429,14 +387,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let cayley_theorem_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CAYLEY_THEOREM_EXPLICIT",
-)
-
-///|
 /// `CAYLEY_THEOREM_EXPLICIT`
 pub fn cayley_theorem_explicit() -> @kernel.Thm {
-  cayley_theorem_explicit_c.get()
+  thm_store.get("CAYLEY_THEOREM_EXPLICIT")
 }
 
 ///|
@@ -490,7 +443,7 @@ fn step_11() -> Unit raise {
     ),
     t33,
   )
-  cayley_theorem_c.set(
+  thm_store.set("CAYLEY_THEOREM",
     @tactics.prove(
       @term_syntax.parse_term("∀ G : Group[A], ∃ h : ((A) -> A) -> Bool, subgroup_of(h, symmetric_group(group_carrier(G))) && isomorphic_group(subgroup_generated(symmetric_group(group_carrier(G)), h), G)"),
       t34,
@@ -499,12 +452,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let cayley_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CAYLEY_THEOREM")
-
-///|
 /// `CAYLEY_THEOREM`
 pub fn cayley_theorem() -> @kernel.Thm {
-  cayley_theorem_c.get()
+  thm_store.get("CAYLEY_THEOREM")
 }
 
 ///|
@@ -542,7 +492,7 @@ fn step_12() -> Unit raise {
     ),
     t40,
   )
-  symmetric_group_action_c.set(
+  thm_store.set("SYMMETRIC_GROUP_ACTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, group_action(symmetric_group(s), s, (f : (A) -> A) => (x : A) => f(x))"),
       t41,
@@ -551,14 +501,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let symmetric_group_action_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SYMMETRIC_GROUP_ACTION",
-)
-
-///|
 /// `SYMMETRIC_GROUP_ACTION`
 pub fn symmetric_group_action() -> @kernel.Thm {
-  symmetric_group_action_c.get()
+  thm_store.get("SYMMETRIC_GROUP_ACTION")
 }
 
 ///|
@@ -880,7 +825,7 @@ fn step_13() -> Unit raise {
     ),
     t79,
   )
-  chain_step_three_cycles_gen_c.set(
+  thm_store.set("CHAIN_STEP_THREE_CYCLES_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ H : Group[(A) -> A], ∀ n : ((A) -> A) -> Bool, 5 <= CARD(s) && FINITE(s) && normal_subgroup_of(n, H) && abelian_group(quotient_group(H, n)) && group_mul(H) == o && group_inv(H) == inverse && (∀ a : A, ∀ b : A, ∀ c : A, IN(a, s) && IN(b, s) && IN(c, s) && !(a == b) && !(b == c) && !(a == c) → IN(three_cycle(a, b, c), group_carrier(H))) → (∀ a : A, ∀ b : A, ∀ c : A, IN(a, s) && IN(b, s) && IN(c, s) && !(a == b) && !(b == c) && !(a == c) → IN(three_cycle(a, b, c), n))"),
       t80,
@@ -889,14 +834,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let chain_step_three_cycles_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CHAIN_STEP_THREE_CYCLES_GEN",
-)
-
-///|
 /// `CHAIN_STEP_THREE_CYCLES_GEN`
 pub fn chain_step_three_cycles_gen() -> @kernel.Thm {
-  chain_step_three_cycles_gen_c.get()
+  thm_store.get("CHAIN_STEP_THREE_CYCLES_GEN")
 }
 
 ///|
@@ -2062,7 +2002,7 @@ fn step_14() -> Unit raise {
     ),
     t194,
   )
-  not_solvable_symmetric_group_c.set(
+  thm_store.set("NOT_SOLVABLE_SYMMETRIC_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) && 5 <= CARD(s) → !solvable_group(symmetric_group(s))"),
       t195,
@@ -2071,14 +2011,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let not_solvable_symmetric_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NOT_SOLVABLE_SYMMETRIC_GROUP",
-)
-
-///|
 /// `NOT_SOLVABLE_SYMMETRIC_GROUP`
 pub fn not_solvable_symmetric_group() -> @kernel.Thm {
-  not_solvable_symmetric_group_c.get()
+  thm_store.get("NOT_SOLVABLE_SYMMETRIC_GROUP")
 }
 
 ///|
@@ -2180,7 +2115,7 @@ fn step_15() -> Unit raise {
     ),
     t207,
   )
-  point_transpositions_generate_all_c.set(
+  thm_store.set("POINT_TRANSPOSITIONS_GENERATE_ALL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : A, ∀ h : ((A) -> A) -> Bool, IN(a, s) && subgroup_of(h, symmetric_group(s)) && (∀ x : A, IN(x, s) && !(x == a) → IN(swap((a, x)), h)) → (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && !(x == y) → IN(swap((x, y)), h))"),
       t208,
@@ -2189,14 +2124,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let point_transpositions_generate_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POINT_TRANSPOSITIONS_GENERATE_ALL",
-)
-
-///|
 /// `POINT_TRANSPOSITIONS_GENERATE_ALL`
 pub fn point_transpositions_generate_all() -> @kernel.Thm {
-  point_transpositions_generate_all_c.get()
+  thm_store.get("POINT_TRANSPOSITIONS_GENERATE_ALL")
 }
 
 ///|
@@ -2443,7 +2373,7 @@ fn step_16() -> Unit raise {
     ),
     t244,
   )
-  restrict_symmetric_group_homomorphism_c.set(
+  thm_store.set("RESTRICT_SYMMETRIC_GROUP_HOMOMORPHISM",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ h : ((A) -> A) -> Bool, FINITE(t) && SUBSET(t, s) && subgroup_of(h, symmetric_group(s)) && (∀ f : (A) -> A, IN(f, h) → IMAGE(f, t) == t) → group_homomorphism((subgroup_generated(symmetric_group(s), h), symmetric_group(t)), (f : (A) -> A) => (x : A) => if IN(x, t) { f(x) } else { x })"),
       t245,
@@ -2452,14 +2382,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let restrict_symmetric_group_homomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RESTRICT_SYMMETRIC_GROUP_HOMOMORPHISM",
-)
-
-///|
 /// `RESTRICT_SYMMETRIC_GROUP_HOMOMORPHISM`
 pub fn restrict_symmetric_group_homomorphism() -> @kernel.Thm {
-  restrict_symmetric_group_homomorphism_c.get()
+  thm_store.get("RESTRICT_SYMMETRIC_GROUP_HOMOMORPHISM")
 }
 
 ///|
@@ -2763,7 +2688,7 @@ fn step_17() -> Unit raise {
     ),
     t283,
   )
-  subgroup_restrict_permutes_c.set(
+  thm_store.set("SUBGROUP_RESTRICT_PERMUTES",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ h : ((A) -> A) -> Bool, SUBSET(t, s) && subgroup_of(h, symmetric_group(s)) → subgroup_of(INTER(h, group_carrier(symmetric_group(t))), symmetric_group(t))"),
       t284,
@@ -2772,14 +2697,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let subgroup_restrict_permutes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBGROUP_RESTRICT_PERMUTES",
-)
-
-///|
 /// `SUBGROUP_RESTRICT_PERMUTES`
 pub fn subgroup_restrict_permutes() -> @kernel.Thm {
-  subgroup_restrict_permutes_c.get()
+  thm_store.get("SUBGROUP_RESTRICT_PERMUTES")
 }
 
 ///|
@@ -2880,7 +2800,7 @@ fn step_18() -> Unit raise {
     ),
     t295,
   )
-  all_transpositions_generate_symmetric_c.set(
+  thm_store.set("ALL_TRANSPOSITIONS_GENERATE_SYMMETRIC",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ h : ((A) -> A) -> Bool, FINITE(s) && subgroup_of(h, symmetric_group(s)) && (∀ a : A, ∀ b : A, IN(a, s) && IN(b, s) && !(a == b) → IN(swap((a, b)), h)) → SUBSET(group_carrier(symmetric_group(s)), h)"),
       t296,
@@ -2889,14 +2809,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let all_transpositions_generate_symmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALL_TRANSPOSITIONS_GENERATE_SYMMETRIC",
-)
-
-///|
 /// `ALL_TRANSPOSITIONS_GENERATE_SYMMETRIC`
 pub fn all_transpositions_generate_symmetric() -> @kernel.Thm {
-  all_transpositions_generate_symmetric_c.get()
+  thm_store.get("ALL_TRANSPOSITIONS_GENERATE_SYMMETRIC")
 }
 
 ///|
@@ -2915,7 +2830,7 @@ fn step_19() -> Unit raise {
     ),
     t297,
   )
-  symmetric_group_pow_c.set(
+  thm_store.set("SYMMETRIC_GROUP_POW",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ sigma : (A) -> A, ∀ n : Num, group_pow(symmetric_group(s), sigma, n) == group_pow(symmetric_group(t), sigma, n)"),
       t298,
@@ -2924,14 +2839,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let symmetric_group_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SYMMETRIC_GROUP_POW",
-)
-
-///|
 /// `SYMMETRIC_GROUP_POW`
 pub fn symmetric_group_pow() -> @kernel.Thm {
-  symmetric_group_pow_c.get()
+  thm_store.get("SYMMETRIC_GROUP_POW")
 }
 
 ///|
@@ -2959,7 +2869,7 @@ fn step_20() -> Unit raise {
     ),
     t301,
   )
-  symmetric_group_pow_in_c.set(
+  thm_store.set("SYMMETRIC_GROUP_POW_IN",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ sigma : (A) -> A, ∀ n : Num, ∀ a : A, permutes(sigma, s) && IN(a, s) → IN(group_pow(symmetric_group(s), sigma, n, a), s)"),
       t302,
@@ -2968,14 +2878,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let symmetric_group_pow_in_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SYMMETRIC_GROUP_POW_IN",
-)
-
-///|
 /// `SYMMETRIC_GROUP_POW_IN`
 pub fn symmetric_group_pow_in() -> @kernel.Thm {
-  symmetric_group_pow_in_c.get()
+  thm_store.get("SYMMETRIC_GROUP_POW_IN")
 }
 
 ///|
@@ -3569,7 +3474,7 @@ fn step_21() -> Unit raise {
     ),
     t362,
   )
-  prime_order_perm_no_fixpoint_c.set(
+  thm_store.set("PRIME_ORDER_PERM_NO_FIXPOINT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ sigma : (A) -> A, ∀ a : A, FINITE(s) && prime(CARD(s)) && permutes(sigma, s) && group_element_order(symmetric_group(s), sigma) == CARD(s) && IN(a, s) → !(sigma(a) == a)"),
       t363,
@@ -3578,14 +3483,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let prime_order_perm_no_fixpoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_ORDER_PERM_NO_FIXPOINT",
-)
-
-///|
 /// `PRIME_ORDER_PERM_NO_FIXPOINT`
 pub fn prime_order_perm_no_fixpoint() -> @kernel.Thm {
-  prime_order_perm_no_fixpoint_c.get()
+  thm_store.get("PRIME_ORDER_PERM_NO_FIXPOINT")
 }
 
 ///|
@@ -3696,7 +3596,7 @@ fn step_22() -> Unit raise {
     ),
     t378,
   )
-  prime_order_pow_perm_c.set(
+  thm_store.set("PRIME_ORDER_POW_PERM",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ sigma : (A) -> A, ∀ d : Num, FINITE(s) && prime(CARD(s)) && permutes(sigma, s) && group_element_order(symmetric_group(s), sigma) == CARD(s) && 0 < d && d < CARD(s) → group_element_order(symmetric_group(s), group_pow(symmetric_group(s), sigma, d)) == CARD(s)"),
       t379,
@@ -3705,14 +3605,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let prime_order_pow_perm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_ORDER_POW_PERM",
-)
-
-///|
 /// `PRIME_ORDER_POW_PERM`
 pub fn prime_order_pow_perm() -> @kernel.Thm {
-  prime_order_pow_perm_c.get()
+  thm_store.get("PRIME_ORDER_POW_PERM")
 }
 
 ///|
@@ -4553,7 +4448,7 @@ fn step_23() -> Unit raise {
     ),
     t484,
   )
-  prime_order_perm_orbit_c.set(
+  thm_store.set("PRIME_ORDER_PERM_ORBIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ sigma : (A) -> A, ∀ a : A, ∀ x : A, FINITE(s) && prime(CARD(s)) && permutes(sigma, s) && group_element_order(symmetric_group(s), sigma) == CARD(s) && IN(a, s) && IN(x, s) → (∃ k : Num, k < CARD(s) && group_pow(symmetric_group(s), sigma, k, a) == x)"),
       t485,
@@ -4562,14 +4457,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let prime_order_perm_orbit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_ORDER_PERM_ORBIT",
-)
-
-///|
 /// `PRIME_ORDER_PERM_ORBIT`
 pub fn prime_order_perm_orbit() -> @kernel.Thm {
-  prime_order_perm_orbit_c.get()
+  thm_store.get("PRIME_ORDER_PERM_ORBIT")
 }
 
 ///|
@@ -4782,7 +4672,7 @@ fn step_24() -> Unit raise {
     ),
     t511,
   )
-  swap_conjugate_in_subgroup_c.set(
+  thm_store.set("SWAP_CONJUGATE_IN_SUBGROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ sigma : (A) -> A, ∀ a : A, ∀ b : A, ∀ h : ((A) -> A) -> Bool, ∀ k : Num, FINITE(s) && subgroup_of(h, symmetric_group(s)) && permutes(sigma, s) && IN(sigma, h) && IN(swap((a, b)), h) && IN(a, s) && IN(b, s) → IN(swap((group_pow(symmetric_group(s), sigma, k, a), group_pow(symmetric_group(s), sigma, k, b))), h)"),
       t512,
@@ -4791,14 +4681,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let swap_conjugate_in_subgroup_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAP_CONJUGATE_IN_SUBGROUP",
-)
-
-///|
 /// `SWAP_CONJUGATE_IN_SUBGROUP`
 pub fn swap_conjugate_in_subgroup() -> @kernel.Thm {
-  swap_conjugate_in_subgroup_c.get()
+  thm_store.get("SWAP_CONJUGATE_IN_SUBGROUP")
 }
 
 ///|
@@ -6803,7 +6688,7 @@ fn step_25() -> Unit raise {
     ),
     t753,
   )
-  transposition_pcycle_generates_c.set(
+  thm_store.set("TRANSPOSITION_PCYCLE_GENERATES",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ sigma : (A) -> A, ∀ a : A, ∀ b : A, ∀ h : ((A) -> A) -> Bool, FINITE(s) && prime(CARD(s)) && subgroup_of(h, symmetric_group(s)) && IN(sigma, h) && group_element_order(symmetric_group(s), sigma) == CARD(s) && IN(swap((a, b)), h) && IN(a, s) && IN(b, s) && !(a == b) → SUBSET(group_carrier(symmetric_group(s)), h)"),
       t754,
@@ -6812,14 +6697,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let transposition_pcycle_generates_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSPOSITION_PCYCLE_GENERATES",
-)
-
-///|
 /// `TRANSPOSITION_PCYCLE_GENERATES`
 pub fn transposition_pcycle_generates() -> @kernel.Thm {
-  transposition_pcycle_generates_c.get()
+  thm_store.get("TRANSPOSITION_PCYCLE_GENERATES")
 }
 
 ///|
@@ -7570,7 +7450,7 @@ fn step_26() -> Unit raise {
     ),
     t840,
   )
-  transitive_transposition_generates_symmetric_c.set(
+  thm_store.set("TRANSITIVE_TRANSPOSITION_GENERATES_SYMMETRIC",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : A, ∀ b : A, ∀ h : ((A) -> A) -> Bool, FINITE(s) && prime(CARD(s)) && subgroup_of(h, symmetric_group(s)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) → (∃ sigma : (A) -> A, IN(sigma, h) && sigma(x) == y)) && IN(swap((a, b)), h) && IN(a, s) && IN(b, s) && !(a == b) → SUBSET(group_carrier(symmetric_group(s)), h)"),
       t841,
@@ -7579,14 +7459,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let transitive_transposition_generates_symmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSITIVE_TRANSPOSITION_GENERATES_SYMMETRIC",
-)
-
-///|
 /// `TRANSITIVE_TRANSPOSITION_GENERATES_SYMMETRIC`
 pub fn transitive_transposition_generates_symmetric() -> @kernel.Thm {
-  transitive_transposition_generates_symmetric_c.get()
+  thm_store.get("TRANSITIVE_TRANSPOSITION_GENERATES_SYMMETRIC")
 }
 
 ///|

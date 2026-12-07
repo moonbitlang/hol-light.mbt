@@ -1,6 +1,9 @@
 // Translated from upstream RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read")
+
+///|
 /// RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml:19
 fn step_1() -> Unit raise {
   @kernel.new_type("TarskiPlane", 0L)
@@ -45,172 +48,139 @@ fn step_7() -> Unit raise {
 ///|
 /// cong_DEF
 fn step_8() -> Unit raise {
-  cong_def_c.set(@readable.newdefinition("(TarskiTriangleCong : ((TarskiPlane, TarskiPlane, TarskiPlane), (TarskiPlane, TarskiPlane, TarskiPlane)) -> Bool)(((a : TarskiPlane), (b : TarskiPlane), (c : TarskiPlane)), ((x : TarskiPlane), (y : TarskiPlane), (z : TarskiPlane))) == (TarskiCong((a, b), (x, y)) && TarskiCong((a, c), (x, z)) && TarskiCong((b, c), (y, z)))"))
+  thm_store.set("cong_DEF", @readable.newdefinition("(TarskiTriangleCong : ((TarskiPlane, TarskiPlane, TarskiPlane), (TarskiPlane, TarskiPlane, TarskiPlane)) -> Bool)(((a : TarskiPlane), (b : TarskiPlane), (c : TarskiPlane)), ((x : TarskiPlane), (y : TarskiPlane), (z : TarskiPlane))) == (TarskiCong((a, b), (x, y)) && TarskiCong((a, c), (x, z)) && TarskiCong((b, c), (y, z)))"))
 }
-
-///|
-let cong_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cong_DEF")
 
 ///|
 /// `cong_DEF`
 pub fn cong_def() -> @kernel.Thm {
-  cong_def_c.get()
+  thm_store.get("cong_DEF")
 }
 
 ///|
 /// is_ordered_DEF
 fn step_9() -> Unit raise {
-  is_ordered_def_c.set(@readable.newdefinition("(is_ordered : ((TarskiPlane, TarskiPlane, TarskiPlane, TarskiPlane)) -> Bool)(((a : TarskiPlane), (b : TarskiPlane), (c : TarskiPlane), (d : TarskiPlane))) == (TarskiBetween(a, b, c) && TarskiBetween(a, b, d) && TarskiBetween(a, c, d) && TarskiBetween(b, c, d))"))
+  thm_store.set("is_ordered_DEF", @readable.newdefinition("(is_ordered : ((TarskiPlane, TarskiPlane, TarskiPlane, TarskiPlane)) -> Bool)(((a : TarskiPlane), (b : TarskiPlane), (c : TarskiPlane), (d : TarskiPlane))) == (TarskiBetween(a, b, c) && TarskiBetween(a, b, d) && TarskiBetween(a, c, d) && TarskiBetween(b, c, d))"))
 }
-
-///|
-let is_ordered_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_ordered_DEF")
 
 ///|
 /// `is_ordered_DEF`
 pub fn is_ordered_def() -> @kernel.Thm {
-  is_ordered_def_c.get()
+  thm_store.get("is_ordered_DEF")
 }
 
 ///|
 /// Line_DEF
 fn step_10() -> Unit raise {
-  line_def_c.set(@readable.newdefinition("(on_line : (TarskiPlane, (TarskiPlane, TarskiPlane)) -> Bool)((x : TarskiPlane), ((a : TarskiPlane), (b : TarskiPlane))) == (!(a == b) && (TarskiBetween(a, b, x) || TarskiBetween(a, x, b) || TarskiBetween(x, a, b)))"))
+  thm_store.set("Line_DEF", @readable.newdefinition("(on_line : (TarskiPlane, (TarskiPlane, TarskiPlane)) -> Bool)((x : TarskiPlane), ((a : TarskiPlane), (b : TarskiPlane))) == (!(a == b) && (TarskiBetween(a, b, x) || TarskiBetween(a, x, b) || TarskiBetween(x, a, b)))"))
 }
-
-///|
-let line_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Line_DEF")
 
 ///|
 /// `Line_DEF`
 pub fn line_def() -> @kernel.Thm {
-  line_def_c.get()
+  thm_store.get("Line_DEF")
 }
 
 ///|
 /// LineEq_DEF
 fn step_11() -> Unit raise {
-  lineeq_def_c.set(@readable.newdefinition("(equal_line : ((TarskiPlane, TarskiPlane), (TarskiPlane, TarskiPlane)) -> Bool)(((a : TarskiPlane), (b : TarskiPlane)), ((x : TarskiPlane), (y : TarskiPlane))) == (!(a == b) && !(x == y) && (∀ c : TarskiPlane, on_line(c, (a, b)) == on_line(c, (x, y))))"))
+  thm_store.set("LineEq_DEF", @readable.newdefinition("(equal_line : ((TarskiPlane, TarskiPlane), (TarskiPlane, TarskiPlane)) -> Bool)(((a : TarskiPlane), (b : TarskiPlane)), ((x : TarskiPlane), (y : TarskiPlane))) == (!(a == b) && !(x == y) && (∀ c : TarskiPlane, on_line(c, (a, b)) == on_line(c, (x, y))))"))
 }
-
-///|
-let lineeq_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LineEq_DEF")
 
 ///|
 /// `LineEq_DEF`
 pub fn lineeq_def() -> @kernel.Thm {
-  lineeq_def_c.get()
+  thm_store.get("LineEq_DEF")
 }
 
 ///|
 /// A1
 fn step_12() -> Unit raise {
-  a1_c.set(@readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, TarskiCong((a, b), (b, a))"))
+  thm_store.set("A1", @readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, TarskiCong((a, b), (b, a))"))
 }
-
-///|
-let a1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("A1")
 
 ///|
 /// `A1`
 pub fn a1() -> @kernel.Thm {
-  a1_c.get()
+  thm_store.get("A1")
 }
 
 ///|
 /// A2
 fn step_13() -> Unit raise {
-  a2_c.set(@readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ p : TarskiPlane, ∀ q : TarskiPlane, ∀ r : TarskiPlane, ∀ s : TarskiPlane, TarskiCong((a, b), (p, q)) && TarskiCong((a, b), (r, s)) → TarskiCong((p, q), (r, s))"))
+  thm_store.set("A2", @readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ p : TarskiPlane, ∀ q : TarskiPlane, ∀ r : TarskiPlane, ∀ s : TarskiPlane, TarskiCong((a, b), (p, q)) && TarskiCong((a, b), (r, s)) → TarskiCong((p, q), (r, s))"))
 }
-
-///|
-let a2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("A2")
 
 ///|
 /// `A2`
 pub fn a2() -> @kernel.Thm {
-  a2_c.get()
+  thm_store.get("A2")
 }
 
 ///|
 /// A3
 fn step_14() -> Unit raise {
-  a3_c.set(@readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, TarskiCong((a, b), (c, c)) → a == b"))
+  thm_store.set("A3", @readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, TarskiCong((a, b), (c, c)) → a == b"))
 }
-
-///|
-let a3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("A3")
 
 ///|
 /// `A3`
 pub fn a3() -> @kernel.Thm {
-  a3_c.get()
+  thm_store.get("A3")
 }
 
 ///|
 /// A4
 fn step_15() -> Unit raise {
-  a4_c.set(@readable.newaxiom("∀ a : TarskiPlane, ∀ q : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∃ x : TarskiPlane, TarskiBetween(q, a, x) && TarskiCong((a, x), (b, c))"))
+  thm_store.set("A4", @readable.newaxiom("∀ a : TarskiPlane, ∀ q : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∃ x : TarskiPlane, TarskiBetween(q, a, x) && TarskiCong((a, x), (b, c))"))
 }
-
-///|
-let a4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("A4")
 
 ///|
 /// `A4`
 pub fn a4() -> @kernel.Thm {
-  a4_c.get()
+  thm_store.get("A4")
 }
 
 ///|
 /// A5
 fn step_16() -> Unit raise {
-  a5_c.set(@readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ x : TarskiPlane, ∀ a' : TarskiPlane, ∀ b' : TarskiPlane, ∀ c' : TarskiPlane, ∀ x' : TarskiPlane, !(a == b) && TarskiTriangleCong((a, b, c), (a', b', c')) && TarskiBetween(a, b, x) && TarskiBetween(a', b', x') && TarskiCong((b, x), (b', x')) → TarskiCong((c, x), (c', x'))"))
+  thm_store.set("A5", @readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ x : TarskiPlane, ∀ a' : TarskiPlane, ∀ b' : TarskiPlane, ∀ c' : TarskiPlane, ∀ x' : TarskiPlane, !(a == b) && TarskiTriangleCong((a, b, c), (a', b', c')) && TarskiBetween(a, b, x) && TarskiBetween(a', b', x') && TarskiCong((b, x), (b', x')) → TarskiCong((c, x), (c', x'))"))
 }
-
-///|
-let a5_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("A5")
 
 ///|
 /// `A5`
 pub fn a5() -> @kernel.Thm {
-  a5_c.get()
+  thm_store.get("A5")
 }
 
 ///|
 /// A6
 fn step_17() -> Unit raise {
-  a6_c.set(@readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, TarskiBetween(a, b, a) → a == b"))
+  thm_store.set("A6", @readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, TarskiBetween(a, b, a) → a == b"))
 }
-
-///|
-let a6_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("A6")
 
 ///|
 /// `A6`
 pub fn a6() -> @kernel.Thm {
-  a6_c.get()
+  thm_store.get("A6")
 }
 
 ///|
 /// A7
 fn step_18() -> Unit raise {
-  a7_c.set(@readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ p : TarskiPlane, ∀ q : TarskiPlane, ∀ z : TarskiPlane, TarskiBetween(a, p, z) && TarskiBetween(b, q, z) → (∃ x : TarskiPlane, TarskiBetween(p, x, b) && TarskiBetween(q, x, a))"))
+  thm_store.set("A7", @readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ p : TarskiPlane, ∀ q : TarskiPlane, ∀ z : TarskiPlane, TarskiBetween(a, p, z) && TarskiBetween(b, q, z) → (∃ x : TarskiPlane, TarskiBetween(p, x, b) && TarskiBetween(q, x, a))"))
 }
-
-///|
-let a7_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("A7")
 
 ///|
 /// `A7`
 pub fn a7() -> @kernel.Thm {
-  a7_c.get()
+  thm_store.get("A7")
 }
 
 ///|
 /// EquivReflexive
 fn step_19() -> Unit raise {
-  equivreflexive_c.set(@readable.prove(
+  thm_store.set("EquivReflexive", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, TarskiCong((a, b), (a, b))",
     @readable.by(
       @readable.fol,
@@ -220,18 +190,15 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let equivreflexive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EquivReflexive")
-
-///|
 /// `EquivReflexive`
 pub fn equivreflexive() -> @kernel.Thm {
-  equivreflexive_c.get()
+  thm_store.get("EquivReflexive")
 }
 
 ///|
 /// EquivSymmetric
 fn step_23() -> Unit raise {
-  equivsymmetric_c.set(@readable.prove(
+  thm_store.set("EquivSymmetric", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, TarskiCong((a, b), (c, d)) → TarskiCong((c, d), (a, b))",
     @readable.by(
       @readable.fol,
@@ -244,18 +211,15 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let equivsymmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EquivSymmetric")
-
-///|
 /// `EquivSymmetric`
 pub fn equivsymmetric() -> @kernel.Thm {
-  equivsymmetric_c.get()
+  thm_store.get("EquivSymmetric")
 }
 
 ///|
 /// EquivTransitive
 fn step_25() -> Unit raise {
-  equivtransitive_c.set(@readable.prove(
+  thm_store.set("EquivTransitive", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ p : TarskiPlane, ∀ q : TarskiPlane, ∀ r : TarskiPlane, ∀ s : TarskiPlane, TarskiCong((a, b), (p, q)) && TarskiCong((p, q), (r, s)) → TarskiCong((a, b), (r, s))",
     @readable.by(
       @readable.fol,
@@ -268,18 +232,15 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let equivtransitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EquivTransitive")
-
-///|
 /// `EquivTransitive`
 pub fn equivtransitive() -> @kernel.Thm {
-  equivtransitive_c.get()
+  thm_store.get("EquivTransitive")
 }
 
 ///|
 /// Baaa_THM
 fn step_27() -> Unit raise {
-  baaa_thm_c.set(@readable.prove(
+  thm_store.set("Baaa_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, TarskiBetween(a, a, a) && TarskiCong((a, a), (b, b))",
     @readable.by(
       @readable.fol,
@@ -289,18 +250,15 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let baaa_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Baaa_THM")
-
-///|
 /// `Baaa_THM`
 pub fn baaa_thm() -> @kernel.Thm {
-  baaa_thm_c.get()
+  thm_store.get("Baaa_THM")
 }
 
 ///|
 /// Bqaa_THM
 fn step_30() -> Unit raise {
-  bqaa_thm_c.set(@readable.prove(
+  thm_store.set("Bqaa_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ q : TarskiPlane, TarskiBetween(q, a, a)",
     @readable.by(
       @readable.fol,
@@ -310,18 +268,15 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let bqaa_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Bqaa_THM")
-
-///|
 /// `Bqaa_THM`
 pub fn bqaa_thm() -> @kernel.Thm {
-  bqaa_thm_c.get()
+  thm_store.get("Bqaa_THM")
 }
 
 ///|
 /// C1_THM
 fn step_31() -> Unit raise {
-  c1_thm_c.set(@readable.prove(
+  thm_store.set("C1_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ x : TarskiPlane, ∀ y : TarskiPlane, !(a == b) && TarskiBetween(a, b, x) && TarskiBetween(a, b, y) && TarskiCong((b, x), (b, y)) → y == x",
     @readable.steps(
       [
@@ -359,18 +314,15 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let c1_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C1_THM")
-
-///|
 /// `C1_THM`
 pub fn c1_thm() -> @kernel.Thm {
-  c1_thm_c.get()
+  thm_store.get("C1_THM")
 }
 
 ///|
 /// Bsymmetry_THM
 fn step_34() -> Unit raise {
-  bsymmetry_thm_c.set(@readable.prove(
+  thm_store.set("Bsymmetry_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ p : TarskiPlane, ∀ z : TarskiPlane, TarskiBetween(a, p, z) → TarskiBetween(z, p, a)",
     @readable.steps(
       [
@@ -396,18 +348,15 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let bsymmetry_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Bsymmetry_THM")
-
-///|
 /// `Bsymmetry_THM`
 pub fn bsymmetry_thm() -> @kernel.Thm {
-  bsymmetry_thm_c.get()
+  thm_store.get("Bsymmetry_THM")
 }
 
 ///|
 /// Baaq_THM
 fn step_38() -> Unit raise {
-  baaq_thm_c.set(@readable.prove(
+  thm_store.set("Baaq_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ q : TarskiPlane, TarskiBetween(a, a, q)",
     @readable.by(
       @readable.fol,
@@ -420,18 +369,15 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let baaq_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Baaq_THM")
-
-///|
 /// `Baaq_THM`
 pub fn baaq_thm() -> @kernel.Thm {
-  baaq_thm_c.get()
+  thm_store.get("Baaq_THM")
 }
 
 ///|
 /// BEquality_THM
 fn step_40() -> Unit raise {
-  bequality_thm_c.set(@readable.prove(
+  thm_store.set("BEquality_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, TarskiBetween(a, b, c) && TarskiBetween(b, a, c) → a == b",
     @readable.steps(
       [
@@ -456,18 +402,15 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let bequality_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BEquality_THM")
-
-///|
 /// `BEquality_THM`
 pub fn bequality_thm() -> @kernel.Thm {
-  bequality_thm_c.get()
+  thm_store.get("BEquality_THM")
 }
 
 ///|
 /// B124and234then123_THM
 fn step_41() -> Unit raise {
-  b124and234then123_thm_c.set(@readable.prove(
+  thm_store.set("B124and234then123_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, TarskiBetween(a, b, d) && TarskiBetween(b, c, d) → TarskiBetween(a, b, c)",
     @readable.steps(
       [
@@ -499,18 +442,15 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let b124and234then123_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B124and234then123_THM")
-
-///|
 /// `B124and234then123_THM`
 pub fn b124and234then123_thm() -> @kernel.Thm {
-  b124and234then123_thm_c.get()
+  thm_store.get("B124and234then123_THM")
 }
 
 ///|
 /// BTransitivity_THM
 fn step_42() -> Unit raise {
-  btransitivity_thm_c.set(@readable.prove(
+  thm_store.set("BTransitivity_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, !(b == c) && TarskiBetween(a, b, c) && TarskiBetween(b, c, d) → TarskiBetween(a, c, d)",
     @readable.steps(
       [
@@ -556,18 +496,15 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let btransitivity_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BTransitivity_THM")
-
-///|
 /// `BTransitivity_THM`
 pub fn btransitivity_thm() -> @kernel.Thm {
-  btransitivity_thm_c.get()
+  thm_store.get("BTransitivity_THM")
 }
 
 ///|
 /// BTransitivityOrdered_THM
 fn step_45() -> Unit raise {
-  btransitivityordered_thm_c.set(@readable.prove(
+  thm_store.set("BTransitivityOrdered_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, !(b == c) && TarskiBetween(a, b, c) && TarskiBetween(b, c, d) → is_ordered((a, b, c, d))",
     @readable.steps(
       [
@@ -616,18 +553,15 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let btransitivityordered_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BTransitivityOrdered_THM")
-
-///|
 /// `BTransitivityOrdered_THM`
 pub fn btransitivityordered_thm() -> @kernel.Thm {
-  btransitivityordered_thm_c.get()
+  thm_store.get("BTransitivityOrdered_THM")
 }
 
 ///|
 /// B124and234Ordered_THM
 fn step_48() -> Unit raise {
-  b124and234ordered_thm_c.set(@readable.prove(
+  thm_store.set("B124and234Ordered_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, TarskiBetween(a, b, d) && TarskiBetween(b, c, d) → is_ordered((a, b, c, d))",
     @readable.steps(
       [
@@ -673,18 +607,15 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let b124and234ordered_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B124and234Ordered_THM")
-
-///|
 /// `B124and234Ordered_THM`
 pub fn b124and234ordered_thm() -> @kernel.Thm {
-  b124and234ordered_thm_c.get()
+  thm_store.get("B124and234Ordered_THM")
 }
 
 ///|
 /// SegmentAddition_THM
 fn step_50() -> Unit raise {
-  segmentaddition_thm_c.set(@readable.prove(
+  thm_store.set("SegmentAddition_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ a' : TarskiPlane, ∀ b' : TarskiPlane, ∀ c' : TarskiPlane, TarskiBetween(a, b, c) && TarskiBetween(a', b', c') && TarskiCong((a, b), (a', b')) && TarskiCong((b, c), (b', c')) → TarskiCong((a, c), (a', c'))",
     @readable.steps(
       [
@@ -733,18 +664,15 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let segmentaddition_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentAddition_THM")
-
-///|
 /// `SegmentAddition_THM`
 pub fn segmentaddition_thm() -> @kernel.Thm {
-  segmentaddition_thm_c.get()
+  thm_store.get("SegmentAddition_THM")
 }
 
 ///|
 /// CongruenceDoubleSymmetry_THM
 fn step_53() -> Unit raise {
-  congruencedoublesymmetry_thm_c.set(@readable.prove(
+  thm_store.set("CongruenceDoubleSymmetry_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, TarskiCong((a, b), (c, d)) → TarskiCong((b, a), (d, c))",
     @readable.by(
       @readable.fol,
@@ -757,18 +685,15 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let congruencedoublesymmetry_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CongruenceDoubleSymmetry_THM")
-
-///|
 /// `CongruenceDoubleSymmetry_THM`
 pub fn congruencedoublesymmetry_thm() -> @kernel.Thm {
-  congruencedoublesymmetry_thm_c.get()
+  thm_store.get("CongruenceDoubleSymmetry_THM")
 }
 
 ///|
 /// C1prime_THM
 fn step_54() -> Unit raise {
-  c1prime_thm_c.set(@readable.prove(
+  thm_store.set("C1prime_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ x : TarskiPlane, ∀ y : TarskiPlane, !(a == b) && TarskiBetween(a, b, x) && TarskiBetween(a, b, y) && TarskiCong((a, x), (a, y)) → x == y",
     @readable.steps(
       [
@@ -867,18 +792,15 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let c1prime_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("C1prime_THM")
-
-///|
 /// `C1prime_THM`
 pub fn c1prime_thm() -> @kernel.Thm {
-  c1prime_thm_c.get()
+  thm_store.get("C1prime_THM")
 }
 
 ///|
 /// SegmentSubtraction_THM
 fn step_55() -> Unit raise {
-  segmentsubtraction_thm_c.set(@readable.prove(
+  thm_store.set("SegmentSubtraction_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ a' : TarskiPlane, ∀ b' : TarskiPlane, ∀ c' : TarskiPlane, TarskiBetween(a, b, c) && TarskiBetween(a', b', c') && TarskiCong((a, b), (a', b')) && TarskiCong((a, c), (a', c')) → TarskiCong((b, c), (b', c'))",
     @readable.steps(
       [
@@ -950,18 +872,15 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let segmentsubtraction_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SegmentSubtraction_THM")
-
-///|
 /// `SegmentSubtraction_THM`
 pub fn segmentsubtraction_thm() -> @kernel.Thm {
-  segmentsubtraction_thm_c.get()
+  thm_store.get("SegmentSubtraction_THM")
 }
 
 ///|
 /// EasyAngleTransport_THM
 fn step_58() -> Unit raise {
-  easyangletransport_thm_c.set(@readable.prove(
+  thm_store.set("EasyAngleTransport_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ O : TarskiPlane, ∀ b : TarskiPlane, !(O == a) → (∃ x : TarskiPlane, ∃ y : TarskiPlane, TarskiBetween(b, O, x) && TarskiBetween(a, O, y) && TarskiTriangleCong((x, y, O), (a, b, O)))",
     @readable.steps(
       [
@@ -1038,18 +957,15 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let easyangletransport_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EasyAngleTransport_THM")
-
-///|
 /// `EasyAngleTransport_THM`
 pub fn easyangletransport_thm() -> @kernel.Thm {
-  easyangletransport_thm_c.get()
+  thm_store.get("EasyAngleTransport_THM")
 }
 
 ///|
 /// B123and134Ordered_THM
 fn step_60() -> Unit raise {
-  b123and134ordered_thm_c.set(@readable.prove(
+  thm_store.set("B123and134Ordered_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, TarskiBetween(a, b, c) && TarskiBetween(a, c, d) → is_ordered((a, b, c, d))",
     @readable.steps(
       [
@@ -1091,18 +1007,15 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let b123and134ordered_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B123and134Ordered_THM")
-
-///|
 /// `B123and134Ordered_THM`
 pub fn b123and134ordered_thm() -> @kernel.Thm {
-  b123and134ordered_thm_c.get()
+  thm_store.get("B123and134Ordered_THM")
 }
 
 ///|
 /// BextendToLine_THM
 fn step_62() -> Unit raise {
-  bextendtoline_thm_c.set(@readable.prove(
+  thm_store.set("BextendToLine_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, !(a == b) && TarskiBetween(a, b, c) && TarskiBetween(a, b, d) → (∃ x : TarskiPlane, is_ordered((a, b, c, x)) && is_ordered((a, b, d, x)))",
     @readable.steps(
       [
@@ -1243,18 +1156,15 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let bextendtoline_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BextendToLine_THM")
-
-///|
 /// `BextendToLine_THM`
 pub fn bextendtoline_thm() -> @kernel.Thm {
-  bextendtoline_thm_c.get()
+  thm_store.get("BextendToLine_THM")
 }
 
 ///|
 /// GuptaEasy_THM
 fn step_64() -> Unit raise {
-  guptaeasy_thm_c.set(@readable.prove(
+  thm_store.set("GuptaEasy_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, !(a == b) && TarskiBetween(a, b, c) && TarskiBetween(a, b, d) && !(b == c) && !(b == d) → !TarskiBetween(c, b, d)",
     @readable.steps(
       [
@@ -1327,18 +1237,15 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let guptaeasy_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GuptaEasy_THM")
-
-///|
 /// `GuptaEasy_THM`
 pub fn guptaeasy_thm() -> @kernel.Thm {
-  guptaeasy_thm_c.get()
+  thm_store.get("GuptaEasy_THM")
 }
 
 ///|
 /// Inner5Segments_THM
 fn step_67() -> Unit raise {
-  inner5segments_thm_c.set(@readable.prove(
+  thm_store.set("Inner5Segments_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ x : TarskiPlane, ∀ a' : TarskiPlane, ∀ b' : TarskiPlane, ∀ c' : TarskiPlane, ∀ x' : TarskiPlane, TarskiTriangleCong((a, b, c), (a', b', c')) && TarskiBetween(a, x, c) && TarskiBetween(a', x', c') && TarskiCong((c, x), (c', x')) → TarskiCong((b, x), (b', x'))",
     @readable.steps(
       [
@@ -1523,18 +1430,15 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let inner5segments_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Inner5Segments_THM")
-
-///|
 /// `Inner5Segments_THM`
 pub fn inner5segments_thm() -> @kernel.Thm {
-  inner5segments_thm_c.get()
+  thm_store.get("Inner5Segments_THM")
 }
 
 ///|
 /// RhombusDiagBisect_THM
 fn step_68() -> Unit raise {
-  rhombusdiagbisect_thm_c.set(@readable.prove(
+  thm_store.set("RhombusDiagBisect_THM", @readable.prove(
     "∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, ∀ c' : TarskiPlane, ∀ d' : TarskiPlane, TarskiBetween(b, c, d') && TarskiBetween(b, d, c') && TarskiCong((c, d'), (c, d)) && TarskiCong((d, c'), (c, d)) && TarskiCong((d', c'), (c, d)) → (∃ e : TarskiPlane, TarskiBetween(c, e, c') && TarskiBetween(d, e, d') && TarskiCong((c, e), (c', e)) && TarskiCong((d, e), (d', e)))",
     @readable.steps(
       [
@@ -1680,18 +1584,15 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-let rhombusdiagbisect_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RhombusDiagBisect_THM")
-
-///|
 /// `RhombusDiagBisect_THM`
 pub fn rhombusdiagbisect_thm() -> @kernel.Thm {
-  rhombusdiagbisect_thm_c.get()
+  thm_store.get("RhombusDiagBisect_THM")
 }
 
 ///|
 /// FlatNormal_THM
 fn step_70() -> Unit raise {
-  flatnormal_thm_c.set(@readable.prove(
+  thm_store.set("FlatNormal_THM", @readable.prove(
     "∀ a : _, ∀ b : _, ∀ c : TarskiPlane, ∀ d : TarskiPlane, ∀ d' : TarskiPlane, ∀ e : TarskiPlane, TarskiBetween(d, e, d') && TarskiCong((c, d'), (c, d)) && TarskiCong((d, e), (d', e)) && !(c == d) && !(e == d) → (∃ p : TarskiPlane, ∃ r : TarskiPlane, ∃ q : TarskiPlane, TarskiBetween(p, r, q) && TarskiBetween(r, c, d') && TarskiBetween(e, c, p) && TarskiTriangleCong((r, c, p), (r, c, q)) && TarskiCong((r, c), (e, c)) && TarskiCong((p, r), (d, e)))",
     @readable.steps(
       [
@@ -1836,18 +1737,15 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-let flatnormal_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FlatNormal_THM")
-
-///|
 /// `FlatNormal_THM`
 pub fn flatnormal_thm() -> @kernel.Thm {
-  flatnormal_thm_c.get()
+  thm_store.get("FlatNormal_THM")
 }
 
 ///|
 /// EqDist2PointsBetween_THM
 fn step_72() -> Unit raise {
-  eqdist2pointsbetween_thm_c.set(@readable.prove(
+  thm_store.set("EqDist2PointsBetween_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ p : TarskiPlane, ∀ q : TarskiPlane, !(a == b) && TarskiBetween(a, b, c) && TarskiCong((a, p), (a, q)) && TarskiCong((b, p), (b, q)) → TarskiCong((c, p), (c, q))",
     @readable.steps(
       [
@@ -1895,18 +1793,15 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-let eqdist2pointsbetween_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EqDist2PointsBetween_THM")
-
-///|
 /// `EqDist2PointsBetween_THM`
 pub fn eqdist2pointsbetween_thm() -> @kernel.Thm {
-  eqdist2pointsbetween_thm_c.get()
+  thm_store.get("EqDist2PointsBetween_THM")
 }
 
 ///|
 /// EqDist2PointsInnerBetween_THM
 fn step_73() -> Unit raise {
-  eqdist2pointsinnerbetween_thm_c.set(@readable.prove(
+  thm_store.set("EqDist2PointsInnerBetween_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ x : TarskiPlane, ∀ c : TarskiPlane, ∀ p : TarskiPlane, ∀ q : TarskiPlane, TarskiBetween(a, x, c) && TarskiCong((a, p), (a, q)) && TarskiCong((c, p), (c, q)) → TarskiCong((x, p), (x, q))",
     @readable.steps(
       [
@@ -1957,18 +1852,15 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-let eqdist2pointsinnerbetween_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EqDist2PointsInnerBetween_THM")
-
-///|
 /// `EqDist2PointsInnerBetween_THM`
 pub fn eqdist2pointsinnerbetween_thm() -> @kernel.Thm {
-  eqdist2pointsinnerbetween_thm_c.get()
+  thm_store.get("EqDist2PointsInnerBetween_THM")
 }
 
 ///|
 /// Gupta_THM
 fn step_74() -> Unit raise {
-  gupta_thm_c.set(@readable.prove(
+  thm_store.set("Gupta_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, !(a == b) && TarskiBetween(a, b, c) && TarskiBetween(a, b, d) → TarskiBetween(b, d, c) || TarskiBetween(b, c, d)",
     @readable.steps(
       [
@@ -2561,18 +2453,15 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-let gupta_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Gupta_THM")
-
-///|
 /// `Gupta_THM`
 pub fn gupta_thm() -> @kernel.Thm {
-  gupta_thm_c.get()
+  thm_store.get("Gupta_THM")
 }
 
 ///|
 /// I1part1_THM
 fn step_82() -> Unit raise {
-  i1part1_thm_c.set(@readable.prove(
+  thm_store.set("I1part1_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ x : TarskiPlane, !(a == b) && !(a == x) && on_line(x, (a, b)) → (∀ c : TarskiPlane, on_line(c, (a, b)) → on_line(c, (a, x)))",
     @readable.steps(
       [
@@ -2937,18 +2826,15 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-let i1part1_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I1part1_THM")
-
-///|
 /// `I1part1_THM`
 pub fn i1part1_thm() -> @kernel.Thm {
-  i1part1_thm_c.get()
+  thm_store.get("I1part1_THM")
 }
 
 ///|
 /// I1part2_THM
 fn step_85() -> Unit raise {
-  i1part2_thm_c.set(@readable.prove(
+  thm_store.set("I1part2_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ x : TarskiPlane, !(a == b) && !(a == x) && on_line(x, (a, b)) → equal_line((a, b), (a, x))",
     @readable.steps(
       [
@@ -3012,36 +2898,30 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let i1part2_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I1part2_THM")
-
-///|
 /// `I1part2_THM`
 pub fn i1part2_thm() -> @kernel.Thm {
-  i1part2_thm_c.get()
+  thm_store.get("I1part2_THM")
 }
 
 ///|
 /// LineEqRefl_THM
 fn step_88() -> Unit raise {
-  lineeqrefl_thm_c.set(@readable.prove(
+  thm_store.set("LineEqRefl_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, !(a == b) → equal_line((a, b), (a, b))",
     @readable.by(@readable.fol, [@readable.Thm("LineEq_DEF", () => lineeq_def())]),
   ))
 }
 
 ///|
-let lineeqrefl_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LineEqRefl_THM")
-
-///|
 /// `LineEqRefl_THM`
 pub fn lineeqrefl_thm() -> @kernel.Thm {
-  lineeqrefl_thm_c.get()
+  thm_store.get("LineEqRefl_THM")
 }
 
 ///|
 /// LineEqA1_THM
 fn step_89() -> Unit raise {
-  lineeqa1_thm_c.set(@readable.prove(
+  thm_store.set("LineEqA1_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, !(a == b) → equal_line((a, b), (b, a))",
     @readable.steps(
       [
@@ -3072,36 +2952,30 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let lineeqa1_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LineEqA1_THM")
-
-///|
 /// `LineEqA1_THM`
 pub fn lineeqa1_thm() -> @kernel.Thm {
-  lineeqa1_thm_c.get()
+  thm_store.get("LineEqA1_THM")
 }
 
 ///|
 /// LineEqSymmetric_THM
 fn step_90() -> Unit raise {
-  lineeqsymmetric_thm_c.set(@readable.prove(
+  thm_store.set("LineEqSymmetric_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, !(a == b) && !(c == d) → equal_line((a, b), (c, d)) → equal_line((c, d), (a, b))",
     @readable.by(@readable.fol, [@readable.Thm("LineEq_DEF", () => lineeq_def())]),
   ))
 }
 
 ///|
-let lineeqsymmetric_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LineEqSymmetric_THM")
-
-///|
 /// `LineEqSymmetric_THM`
 pub fn lineeqsymmetric_thm() -> @kernel.Thm {
-  lineeqsymmetric_thm_c.get()
+  thm_store.get("LineEqSymmetric_THM")
 }
 
 ///|
 /// LineEqTrans_THM
 fn step_91() -> Unit raise {
-  lineeqtrans_thm_c.set(@readable.prove(
+  thm_store.set("LineEqTrans_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, ∀ e : TarskiPlane, ∀ f : TarskiPlane, !(a == b) && !(c == d) && !(e == f) → equal_line((a, b), (c, d)) → equal_line((c, d), (e, f)) → equal_line((a, b), (e, f))",
     @readable.steps(
       [
@@ -3132,36 +3006,30 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-let lineeqtrans_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LineEqTrans_THM")
-
-///|
 /// `LineEqTrans_THM`
 pub fn lineeqtrans_thm() -> @kernel.Thm {
-  lineeqtrans_thm_c.get()
+  thm_store.get("LineEqTrans_THM")
 }
 
 ///|
 /// onlineEq_THM
 fn step_92() -> Unit raise {
-  onlineeq_thm_c.set(@readable.prove(
+  thm_store.set("onlineEq_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, ∀ x : TarskiPlane, on_line(x, (a, b)) → equal_line((a, b), (c, d)) → on_line(x, (c, d))",
     @readable.by(@readable.fol, [@readable.Thm("LineEq_DEF", () => lineeq_def())]),
   ))
 }
 
 ///|
-let onlineeq_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("onlineEq_THM")
-
-///|
 /// `onlineEq_THM`
 pub fn onlineeq_thm() -> @kernel.Thm {
-  onlineeq_thm_c.get()
+  thm_store.get("onlineEq_THM")
 }
 
 ///|
 /// I1part2Reverse_THM
 fn step_93() -> Unit raise {
-  i1part2reverse_thm_c.set(@readable.prove(
+  thm_store.set("I1part2Reverse_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ y : TarskiPlane, !(a == b) && !(b == y) → on_line(y, (a, b)) → equal_line((a, b), (y, b))",
     @readable.steps(
       [
@@ -3215,18 +3083,15 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let i1part2reverse_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I1part2Reverse_THM")
-
-///|
 /// `I1part2Reverse_THM`
 pub fn i1part2reverse_thm() -> @kernel.Thm {
-  i1part2reverse_thm_c.get()
+  thm_store.get("I1part2Reverse_THM")
 }
 
 ///|
 /// I1_THM
 fn step_98() -> Unit raise {
-  i1_thm_c.set(@readable.prove(
+  thm_store.set("I1_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ x : TarskiPlane, ∀ y : TarskiPlane, !(a == b) && !(x == y) && on_line(a, (x, y)) && on_line(b, (x, y)) → equal_line((x, y), (a, b))",
     @readable.steps_then(
       [@readable.intro_tac("forall a b x y, H1 H2 H3 H4")],
@@ -3331,12 +3196,9 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-let i1_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I1_THM")
-
-///|
 /// `I1_THM`
 pub fn i1_thm() -> @kernel.Thm {
-  i1_thm_c.get()
+  thm_store.get("I1_THM")
 }
 
 ///|

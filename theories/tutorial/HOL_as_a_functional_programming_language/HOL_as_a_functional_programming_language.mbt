@@ -1,6 +1,9 @@
 // Translated from upstream Tutorial/HOL_as_a_functional_programming_language.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Tutorial/HOL_as_a_functional_programming_language")
+
+///|
 /// `ite`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Ite {
@@ -31,59 +34,47 @@ pub fn norm_v1(x1 : Ite) -> Ite raise {
 }
 
 ///|
-let ite_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ite_INDUCT")
-
-///|
 /// `ite_INDUCT`
 pub fn ite_induct() -> @kernel.Thm {
-  ite_induct_c.get()
+  thm_store.get("ite_INDUCT")
 }
-
-///|
-let ite_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ite_RECURSION")
 
 ///|
 /// `ite_RECURSION`
 pub fn ite_recursion() -> @kernel.Thm {
-  ite_recursion_c.get()
+  thm_store.get("ite_RECURSION")
 }
 
 ///|
 /// ite_INDUCT, ite_RECURSION
 fn step_1() -> Unit raise {
   let (ite_induct, ite_recursion) = @ind_types.define_type("enum Ite { False; True; Atomic(Num); Ite(Ite, Ite, Ite) }")
-  ite_induct_c.set(ite_induct)
-  ite_recursion_c.set(ite_recursion)
+  thm_store.set("ite_INDUCT", ite_induct)
+  thm_store.set("ite_RECURSION", ite_recursion)
 }
 
 ///|
 /// eth
 fn step_2() -> Unit raise {
-  eth_c.set(@define.prove_general_recursive_function_exists(@term_syntax.parse_term("∃ norm : (Ite) -> Ite, norm(False) == False && norm(True) == True && (∀ i : Num, norm(Atomic(i)) == Atomic(i)) && (∀ y : Ite, ∀ z : Ite, norm(Ite(False, y, z)) == norm(z)) && (∀ y : Ite, ∀ z : Ite, norm(Ite(True, y, z)) == norm(y)) && (∀ i : Num, ∀ y : Ite, ∀ z : Ite, norm(Ite(Atomic(i), y, z)) == Ite(Atomic(i), norm(y), norm(z))) && (∀ u : Ite, ∀ v : Ite, ∀ w : Ite, ∀ y : Ite, ∀ z : Ite, norm(Ite(Ite(u, v, w), y, z)) == norm(Ite(u, Ite(v, y, z), Ite(w, y, z))))")))
+  thm_store.set("eth", @define.prove_general_recursive_function_exists(@term_syntax.parse_term("∃ norm : (Ite) -> Ite, norm(False) == False && norm(True) == True && (∀ i : Num, norm(Atomic(i)) == Atomic(i)) && (∀ y : Ite, ∀ z : Ite, norm(Ite(False, y, z)) == norm(z)) && (∀ y : Ite, ∀ z : Ite, norm(Ite(True, y, z)) == norm(y)) && (∀ i : Num, ∀ y : Ite, ∀ z : Ite, norm(Ite(Atomic(i), y, z)) == Ite(Atomic(i), norm(y), norm(z))) && (∀ u : Ite, ∀ v : Ite, ∀ w : Ite, ∀ y : Ite, ∀ z : Ite, norm(Ite(Ite(u, v, w), y, z)) == norm(Ite(u, Ite(v, y, z), Ite(w, y, z))))")))
 }
-
-///|
-let eth_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eth")
 
 ///|
 /// `eth`
 pub fn eth() -> @kernel.Thm {
-  eth_c.get()
+  thm_store.get("eth")
 }
 
 ///|
 /// sizeof
 fn step_3() -> Unit raise {
-  sizeof__c.set(@define.define_(@term_syntax.parse_term("(sizeof : (Ite) -> Num)(False) == 1 && sizeof(True) == 1 && sizeof(Atomic((i : Num))) == 1 && sizeof(Ite((x : Ite), (y : Ite), (z : Ite))) == sizeof(x) * (1 + (sizeof(y) + sizeof(z)))")))
+  thm_store.set("sizeof", @define.define_(@term_syntax.parse_term("(sizeof : (Ite) -> Num)(False) == 1 && sizeof(True) == 1 && sizeof(Atomic((i : Num))) == 1 && sizeof(Ite((x : Ite), (y : Ite), (z : Ite))) == sizeof(x) * (1 + (sizeof(y) + sizeof(z)))")))
 }
-
-///|
-let sizeof__c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sizeof")
 
 ///|
 /// `sizeof`
 pub fn sizeof_() -> @kernel.Thm {
-  sizeof__c.get()
+  thm_store.get("sizeof")
 }
 
 ///|
@@ -92,47 +83,38 @@ fn step_4() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([@wf.wf_measure(), @wf.measure_le(), @wf.measure(), sizeof_()]))
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("MEASURE(sizeof)")), t5), @int.arith_tac)
   let th = @tactics.prove(@lib.hd(@kernel.hyp(eth())), t6)
-  eth_p_c.set(@bool.prove_hyp(th, eth()))
+  thm_store.set("eth'", @bool.prove_hyp(th, eth()))
 }
-
-///|
-let eth_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eth'")
 
 ///|
 /// `eth'`
 pub fn eth_p() -> @kernel.Thm {
-  eth_p_c.get()
+  thm_store.get("eth'")
 }
 
 ///|
 /// norm
 fn step_5() -> Unit raise {
-  norm_c.set(@nums.new_specification(@list.List(["norm"]))(eth_p()))
+  thm_store.set("norm", @nums.new_specification(@list.List(["norm"]))(eth_p()))
 }
-
-///|
-let norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("norm")
 
 ///|
 /// `norm`
 pub fn norm() -> @kernel.Thm {
-  norm_c.get()
+  thm_store.get("norm")
 }
 
 ///|
 /// SIZEOF_INDUCT
 fn step_6() -> Unit raise {
   let t7 = @bool.ispec(@term_syntax.parse_term("sizeof"), @wf.wf_measure())
-  sizeof_induct_c.set(@simp.rewrite_rule(@list.List([@wf.wf_ind(), @wf.measure()]))(t7))
+  thm_store.set("SIZEOF_INDUCT", @simp.rewrite_rule(@list.List([@wf.wf_ind(), @wf.measure()]))(t7))
 }
-
-///|
-let sizeof_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIZEOF_INDUCT")
 
 ///|
 /// `SIZEOF_INDUCT`
 pub fn sizeof_induct() -> @kernel.Thm {
-  sizeof_induct_c.get()
+  thm_store.get("SIZEOF_INDUCT")
 }
 
 ///|
@@ -140,16 +122,13 @@ pub fn sizeof_induct() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t8 = @simp.simp_tac(@list.List([sizeof_(), @arith.add_eq_0(), @arith.mult_eq_0(), @calc_num.arith()]))
   let t9 = @tactics.then_tac(@tactics.match_mp_tac(ite_induct()), t8)
-  sizeof_nz_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Ite, !(sizeof(e) == 0)"), t9))
+  thm_store.set("SIZEOF_NZ", @tactics.prove(@term_syntax.parse_term("∀ e : Ite, !(sizeof(e) == 0)"), t9))
 }
-
-///|
-let sizeof_nz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIZEOF_NZ")
 
 ///|
 /// `SIZEOF_NZ`
 pub fn sizeof_nz() -> @kernel.Thm {
-  sizeof_nz_c.get()
+  thm_store.get("SIZEOF_NZ")
 }
 
 ///|
@@ -177,31 +156,25 @@ fn step_8() -> Unit raise {
   let t11 = @tactics.match_mp_tac(ite_induct())
   let t10 = @tactics.match_mp_tac(sizeof_induct())
   let t29 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t10), t11), t12), t13), t17), t18), t19), t21), t22), t23), t24), t25), t26), t27), t28)
-  ite_induct_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Ite) -> Bool, P(False) && P(True) && (∀ i : Num, P(Atomic(i))) && (∀ y : Ite, ∀ z : Ite, P(z) → P(Ite(False, y, z))) && (∀ y : Ite, ∀ z : Ite, P(y) → P(Ite(True, y, z))) && (∀ i : Num, ∀ y : Ite, ∀ z : Ite, P(y) && P(z) → P(Ite(Atomic(i), y, z))) && (∀ u : Ite, ∀ v : Ite, ∀ w : Ite, ∀ x : _, ∀ y : Ite, ∀ z : Ite, P(Ite(u, Ite(v, y, z), Ite(w, y, z))) → P(Ite(Ite(u, v, w), y, z))) → (∀ e : Ite, P(e))"), t29))
+  thm_store.set("ITE_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ P : (Ite) -> Bool, P(False) && P(True) && (∀ i : Num, P(Atomic(i))) && (∀ y : Ite, ∀ z : Ite, P(z) → P(Ite(False, y, z))) && (∀ y : Ite, ∀ z : Ite, P(y) → P(Ite(True, y, z))) && (∀ i : Num, ∀ y : Ite, ∀ z : Ite, P(y) && P(z) → P(Ite(Atomic(i), y, z))) && (∀ u : Ite, ∀ v : Ite, ∀ w : Ite, ∀ x : _, ∀ y : Ite, ∀ z : Ite, P(Ite(u, Ite(v, y, z), Ite(w, y, z))) → P(Ite(Ite(u, v, w), y, z))) → (∀ e : Ite, P(e))"), t29))
 }
-
-///|
-let ite_induct_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITE_INDUCT")
 
 ///|
 /// `ITE_INDUCT`
 pub fn ite_induct_v1() -> @kernel.Thm {
-  ite_induct_v1_c.get()
+  thm_store.get("ITE_INDUCT")
 }
 
 ///|
 /// normalized
 fn step_9() -> Unit raise {
-  normalized_c.set(@define.define_(@term_syntax.parse_term("(normalized : (Ite) -> Bool)(False) == true && normalized(True) == true && normalized(Atomic((a : Num))) == true && normalized(Ite(False, (x : Ite), (y : Ite))) == false && normalized(Ite(True, x, y)) == false && normalized(Ite(Atomic(a), x, y)) == (normalized(x) && normalized(y)) && normalized(Ite(Ite((u : Ite), (v : Ite), (w : Ite)), x, y)) == false")))
+  thm_store.set("normalized", @define.define_(@term_syntax.parse_term("(normalized : (Ite) -> Bool)(False) == true && normalized(True) == true && normalized(Atomic((a : Num))) == true && normalized(Ite(False, (x : Ite), (y : Ite))) == false && normalized(Ite(True, x, y)) == false && normalized(Ite(Atomic(a), x, y)) == (normalized(x) && normalized(y)) && normalized(Ite(Ite((u : Ite), (v : Ite), (w : Ite)), x, y)) == false")))
 }
-
-///|
-let normalized_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("normalized")
 
 ///|
 /// `normalized`
 pub fn normalized() -> @kernel.Thm {
-  normalized_c.get()
+  thm_store.get("normalized")
 }
 
 ///|
@@ -209,16 +182,13 @@ pub fn normalized() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t30 = @simp.rewrite_tac(@list.List([norm(), normalized()]))
   let t31 = @tactics.then_tac(@tactics.match_mp_tac(ite_induct_v1()), t30)
-  normalized_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Ite, normalized(norm(e))"), t31))
+  thm_store.set("NORMALIZED_NORM", @tactics.prove(@term_syntax.parse_term("∀ e : Ite, normalized(norm(e))"), t31))
 }
-
-///|
-let normalized_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMALIZED_NORM")
 
 ///|
 /// `NORMALIZED_NORM`
 pub fn normalized_norm() -> @kernel.Thm {
-  normalized_norm_c.get()
+  thm_store.get("NORMALIZED_NORM")
 }
 
 ///|
@@ -228,31 +198,25 @@ fn step_11() -> Unit raise {
   let t33 = @tactics.match_mp_tac(ite_induct())
   let t32 = @simp.asm_rewrite_tac(@list.List([normalized()]))
   let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.match_mp_tac(ite_induct())), t32), t33), t34)
-  normalized_induct_c.set(@tactics.prove(@term_syntax.parse_term("(P : (Ite) -> Bool)(False) && P(True) && (∀ i : Num, P(Atomic(i))) && (∀ i : Num, ∀ x : Ite, ∀ y : Ite, P(x) && P(y) → P(Ite(Atomic(i), x, y))) → (∀ e : Ite, normalized(e) → P(e))"), t35))
+  thm_store.set("NORMALIZED_INDUCT", @tactics.prove(@term_syntax.parse_term("(P : (Ite) -> Bool)(False) && P(True) && (∀ i : Num, P(Atomic(i))) && (∀ i : Num, ∀ x : Ite, ∀ y : Ite, P(x) && P(y) → P(Ite(Atomic(i), x, y))) → (∀ e : Ite, normalized(e) → P(e))"), t35))
 }
-
-///|
-let normalized_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMALIZED_INDUCT")
 
 ///|
 /// `NORMALIZED_INDUCT`
 pub fn normalized_induct() -> @kernel.Thm {
-  normalized_induct_c.get()
+  thm_store.get("NORMALIZED_INDUCT")
 }
 
 ///|
 /// holds
 fn step_12() -> Unit raise {
-  holds_c.set(@define.define_(@term_syntax.parse_term("(holds : ((Num) -> Bool, Ite) -> Bool)((v : (Num) -> Bool), False) == false && holds(v, True) == true && holds(v, Atomic((i : Num))) == v(i) && holds(v, Ite((b : Ite), (x : Ite), (y : Ite))) == (if holds(v, b) { holds(v, x) } else { holds(v, y) })")))
+  thm_store.set("holds", @define.define_(@term_syntax.parse_term("(holds : ((Num) -> Bool, Ite) -> Bool)((v : (Num) -> Bool), False) == false && holds(v, True) == true && holds(v, Atomic((i : Num))) == v(i) && holds(v, Ite((b : Ite), (x : Ite), (y : Ite))) == (if holds(v, b) { holds(v, x) } else { holds(v, y) })")))
 }
-
-///|
-let holds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("holds")
 
 ///|
 /// `holds`
 pub fn holds() -> @kernel.Thm {
-  holds_c.get()
+  thm_store.get("holds")
 }
 
 ///|
@@ -262,46 +226,37 @@ fn step_13() -> Unit raise {
   let t37 = @tactics.repeat_tac(@tactics.strip_tac)
   let t36 = @simp.simp_tac(@list.List([holds(), norm()]))
   let t39 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(ite_induct_v1()), t36), t37), t38)
-  holds_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Ite, ∀ v : (Num) -> Bool, holds(v, norm(e)) == holds(v, e)"), t39))
+  thm_store.set("HOLDS_NORM", @tactics.prove(@term_syntax.parse_term("∀ e : Ite, ∀ v : (Num) -> Bool, holds(v, norm(e)) == holds(v, e)"), t39))
 }
-
-///|
-let holds_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLDS_NORM")
 
 ///|
 /// `HOLDS_NORM`
 pub fn holds_norm() -> @kernel.Thm {
-  holds_norm_c.get()
+  thm_store.get("HOLDS_NORM")
 }
 
 ///|
 /// taut
 fn step_14() -> Unit raise {
-  taut_c.set(@define.define_(@term_syntax.parse_term("(taut : ((List[Num], List[Num]), Ite) -> Bool)(((t : List[Num]), (f : List[Num])), False) == false && taut((t, f), True) == true && taut((t, f), Atomic((i : Num))) == MEM(i, t) && taut((t, f), Ite(Atomic(i), (x : Ite), (y : Ite))) == (if MEM(i, t) { taut((t, f), x) } else { if MEM(i, f) { taut((t, f), y) } else { taut((CONS(i, t), f), x) && taut((t, CONS(i, f)), y) } })")))
+  thm_store.set("taut", @define.define_(@term_syntax.parse_term("(taut : ((List[Num], List[Num]), Ite) -> Bool)(((t : List[Num]), (f : List[Num])), False) == false && taut((t, f), True) == true && taut((t, f), Atomic((i : Num))) == MEM(i, t) && taut((t, f), Ite(Atomic(i), (x : Ite), (y : Ite))) == (if MEM(i, t) { taut((t, f), x) } else { if MEM(i, f) { taut((t, f), y) } else { taut((CONS(i, t), f), x) && taut((t, CONS(i, f)), y) } })")))
 }
-
-///|
-let taut_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taut")
 
 ///|
 /// `taut`
 pub fn taut() -> @kernel.Thm {
-  taut_c.get()
+  thm_store.get("taut")
 }
 
 ///|
 /// tautology
 fn step_15() -> Unit raise {
-  tautology_c.set(@define.define_(@term_syntax.parse_term("(tautology : (Ite) -> Bool)((e : Ite)) == taut((NIL, NIL), norm(e))")))
+  thm_store.set("tautology", @define.define_(@term_syntax.parse_term("(tautology : (Ite) -> Bool)((e : Ite)) == taut((NIL, NIL), norm(e))")))
 }
-
-///|
-let tautology_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("tautology")
 
 ///|
 /// `tautology`
 pub fn tautology() -> @kernel.Thm {
-  tautology_c.get()
+  thm_store.get("tautology")
 }
 
 ///|
@@ -323,32 +278,26 @@ fn step_16() -> Unit raise {
   let t41 = @simp.rewrite_tac(@list.List([@class.not_forall_thm()]))
   let t40 = @simp.rewrite_tac(@list.List([holds(), taut()]))
   let t55 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(normalized_induct()), t40), t41), t42), t50), t52), t53), @tactics.ap_term_tac), @tactics.abs_tac), t54)
-  normalized_taut_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Ite, normalized(e) → (∀ f : List[Num], ∀ t : List[Num], (∀ a : Num, !(MEM(a, t) && MEM(a, f))) → taut((t, f), e) == (∀ v : (Num) -> Bool, (∀ a : Num, MEM(a, t) → v(a)) && (∀ a : Num, MEM(a, f) → !v(a)) → holds(v, e)))"), t55))
+  thm_store.set("NORMALIZED_TAUT", @tactics.prove(@term_syntax.parse_term("∀ e : Ite, normalized(e) → (∀ f : List[Num], ∀ t : List[Num], (∀ a : Num, !(MEM(a, t) && MEM(a, f))) → taut((t, f), e) == (∀ v : (Num) -> Bool, (∀ a : Num, MEM(a, t) → v(a)) && (∀ a : Num, MEM(a, f) → !v(a)) → holds(v, e)))"), t55))
 }
-
-///|
-let normalized_taut_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMALIZED_TAUT")
 
 ///|
 /// `NORMALIZED_TAUT`
 pub fn normalized_taut() -> @kernel.Thm {
-  normalized_taut_c.get()
+  thm_store.get("NORMALIZED_TAUT")
 }
 
 ///|
 /// TAUTOLOGY
 fn step_17() -> Unit raise {
   let t56 = @meson.meson_tac(@list.List([tautology(), holds_norm(), normalized_taut(), @lists.mem(), normalized_norm()]))
-  tautology_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Ite, tautology(e) == (∀ v : (Num) -> Bool, holds(v, e))"), t56))
+  thm_store.set("TAUTOLOGY", @tactics.prove(@term_syntax.parse_term("∀ e : Ite, tautology(e) == (∀ v : (Num) -> Bool, holds(v, e))"), t56))
 }
-
-///|
-let tautology_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TAUTOLOGY")
 
 ///|
 /// `TAUTOLOGY`
 pub fn tautology_v1() -> @kernel.Thm {
-  tautology_v1_c.get()
+  thm_store.get("TAUTOLOGY")
 }
 
 ///|
@@ -356,16 +305,13 @@ pub fn tautology_v1() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t57 = @tactics.conv_tac(@class.taut)
   let t58 = @tactics.then_tac(@simp.rewrite_tac(@list.List([holds()])), t57)
-  holds_back_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Bool, false == holds(v, False) && true == holds(v, True) && (∀ i : Num, v(i) == holds(v, Atomic(i))) && (∀ p : Ite, !holds(v, p) == holds(v, Ite(p, False, True))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) && holds(v, q)) == holds(v, Ite(p, q, False))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) || holds(v, q)) == holds(v, Ite(p, True, q))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) == holds(v, q)) == holds(v, Ite(p, q, Ite(q, False, True)))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) → holds(v, q)) == holds(v, Ite(p, q, True)))"), t58))
+  thm_store.set("HOLDS_BACK", @tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Bool, false == holds(v, False) && true == holds(v, True) && (∀ i : Num, v(i) == holds(v, Atomic(i))) && (∀ p : Ite, !holds(v, p) == holds(v, Ite(p, False, True))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) && holds(v, q)) == holds(v, Ite(p, q, False))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) || holds(v, q)) == holds(v, Ite(p, True, q))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) == holds(v, q)) == holds(v, Ite(p, q, Ite(q, False, True)))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) → holds(v, q)) == holds(v, Ite(p, q, True)))"), t58))
 }
-
-///|
-let holds_back_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLDS_BACK")
 
 ///|
 /// `HOLDS_BACK`
 pub fn holds_back() -> @kernel.Thm {
-  holds_back_c.get()
+  thm_store.get("HOLDS_BACK")
 }
 
 ///|

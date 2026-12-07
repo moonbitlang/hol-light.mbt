@@ -1,6 +1,9 @@
 // Translated from upstream Examples/sylvester_gallai.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/sylvester_gallai")
+
+///|
 /// SYLVESTER_GALLAI_LEMMA
 fn step_1() -> Unit raise {
   let t117 = @simp.asm_simp_tac(@list.List([@calc_num.arith_eq(), @real.real_lt_rdiv_eq(), @real.real_le_ldiv_eq()]))
@@ -153,16 +156,13 @@ fn step_1() -> Unit raise {
   let t3 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : Real)"))
   let t1 = @term_syntax.parse_term("(c : Cart[Real, 2])")
   let t120 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@determinants.geom_origin_tac(@term_syntax.parse_term("(q : Cart[Real, 2])")), (x2 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_basis_multiple_tac(1L, t1, x2)), t3), t4), t5), t6), @tactics.disch_tac), t8), t9), t16), t22), t23), t24), t28), t29), t36), t37), t38), t39), t40), t41), @tactics.strip_tac), t50), t51), t52), t53), t59), t60), @tactics.strip_tac), t68), t86), t87), @tactics.conj_tac), t94), t95), t96), t97), t98), t99), t100), t101), t102), t104), t105), t119)
-  sylvester_gallai_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cart[Real, 2], ∀ q : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], between(b, (q, c)) && !IN(p, hull(affine, {q, c})) && orthogonal(p - q, c - q) && !(c == b) && !(c == q) → !IN(b, hull(affine, {p, c})) && (∃ x : Cart[Real, 2], IN(x, hull(affine, {p, c})) && distance((b, x)) < distance((p, q)))"), t120))
+  thm_store.set("SYLVESTER_GALLAI_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Cart[Real, 2], ∀ q : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], between(b, (q, c)) && !IN(p, hull(affine, {q, c})) && orthogonal(p - q, c - q) && !(c == b) && !(c == q) → !IN(b, hull(affine, {p, c})) && (∃ x : Cart[Real, 2], IN(x, hull(affine, {p, c})) && distance((b, x)) < distance((p, q)))"), t120))
 }
-
-///|
-let sylvester_gallai_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYLVESTER_GALLAI_LEMMA")
 
 ///|
 /// `SYLVESTER_GALLAI_LEMMA`
 pub fn sylvester_gallai_lemma() -> @kernel.Thm {
-  sylvester_gallai_lemma_c.get()
+  thm_store.get("SYLVESTER_GALLAI_LEMMA")
 }
 
 ///|
@@ -185,16 +185,13 @@ fn step_2() -> Unit raise {
   let t122 = @simp.rewrite_tac(@list.List([@convex.collinear_affine_hull(), @theorems.left_imp_exists_thm()]))
   let t121 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t138 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t121), t122), t124), t125), (x127 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_basis_multiple_tac(1L, t126, x127)), @tactics.gen_tac), @tactics.disch_tac), t128), t129), t130), t131), @tactics.strip_tac), t132), t133), t134), t135), t136), t137), @calc_rat.real_arith_tac)
-  cases_quick_c.set(@tactics.prove(@term_syntax.parse_term("∀ q : Cart[Real, N], ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], collinear({q, a, b, c}) && between(b, (a, c)) → between(b, (q, a)) || between(b, (q, c))"), t138))
+  thm_store.set("cases_quick", @tactics.prove(@term_syntax.parse_term("∀ q : Cart[Real, N], ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], collinear({q, a, b, c}) && between(b, (a, c)) → between(b, (q, a)) || between(b, (q, c))"), t138))
 }
-
-///|
-let cases_quick_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cases_quick")
 
 ///|
 /// `cases_quick`
 pub fn cases_quick() -> @kernel.Thm {
-  cases_quick_c.get()
+  thm_store.get("cases_quick")
 }
 
 ///|
@@ -223,16 +220,13 @@ fn step_3() -> Unit raise {
     }
   })
   let t156 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t142), t155)
-  cases_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ q : Cart[Real, N], ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], collinear({q, a, b, c}) → between(a, (q, b)) || between(a, (q, c)) || between(b, (q, c)) || between(b, (q, a)) || between(c, (q, a)) || between(c, (q, b))"), t156))
+  thm_store.set("cases_lemma", @tactics.prove(@term_syntax.parse_term("∀ q : Cart[Real, N], ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], collinear({q, a, b, c}) → between(a, (q, b)) || between(a, (q, c)) || between(b, (q, c)) || between(b, (q, a)) || between(c, (q, a)) || between(c, (q, b))"), t156))
 }
-
-///|
-let cases_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cases_lemma")
 
 ///|
 /// `cases_lemma`
 pub fn cases_lemma() -> @kernel.Thm {
-  cases_lemma_c.get()
+  thm_store.get("cases_lemma")
 }
 
 ///|
@@ -426,16 +420,13 @@ fn step_4() -> Unit raise {
   let t158 = @class.asm_cases_tac(@term_syntax.parse_term("∃ a : Cart[Real, 2], (s : (Cart[Real, 2]) -> Bool) == {a}"))
   let t157 = @simp.asm_rewrite_tac(@list.List([@vectors.collinear_empty()]))
   let t317 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, 2]) -> Bool) == {}"))), t157), t158), t159), t160), t164), t167), t168), t171), t172), t173), t174), t175), @tactics.conj_tac), t208), t209), t211), @tactics.disch_tac), t212), t217), t223), t224), @tactics.disch_tac), t225), @tactics.disch_tac), t227), t228), @tactics.disch_tac), t232), t233), t234), t263), t267), t268), t272), t273), t277), t278), @tactics.ants_tac), t316)
-  sylvester_gallai_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, FINITE(s) && (∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], IN(a, s) && IN(b, s) && !(a == b) → (∃ c : Cart[Real, 2], IN(c, s) && !(c == a) && !(c == b) && collinear({a, b, c}))) → collinear(s)"), t317))
+  thm_store.set("SYLVESTER_GALLAI", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, FINITE(s) && (∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], IN(a, s) && IN(b, s) && !(a == b) → (∃ c : Cart[Real, 2], IN(c, s) && !(c == a) && !(c == b) && collinear({a, b, c}))) → collinear(s)"), t317))
 }
-
-///|
-let sylvester_gallai_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYLVESTER_GALLAI")
 
 ///|
 /// `SYLVESTER_GALLAI`
 pub fn sylvester_gallai() -> @kernel.Thm {
-  sylvester_gallai_c.get()
+  thm_store.get("SYLVESTER_GALLAI")
 }
 
 ///|

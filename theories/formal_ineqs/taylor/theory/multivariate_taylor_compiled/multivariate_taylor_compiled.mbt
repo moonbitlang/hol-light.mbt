@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/taylor/theory/multivariate_taylor-compiled")
+
+///|
 /// Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:14
 fn step_1() -> Unit raise {
   @preterm.prioritize_overload(@term_syntax.parse_type("Cart[Real, N]"))
@@ -16,61 +19,49 @@ fn step_2() -> Unit raise {
 /// IMAGE_DELETE_INJ_COMPAT
 fn step_3() -> Unit raise {
   let t1 = @sets.set_tac(@list.List([]))
-  image_delete_inj_compat_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ s : (_) -> Bool, ∀ a : _, (∀ x : _, f(x) == f(a) → x == a) → IMAGE(f, DELETE(s, a)) == DELETE(IMAGE(f, s), f(a))"), t1))
+  thm_store.set("IMAGE_DELETE_INJ_COMPAT", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ s : (_) -> Bool, ∀ a : _, (∀ x : _, f(x) == f(a) → x == a) → IMAGE(f, DELETE(s, a)) == DELETE(IMAGE(f, s), f(a))"), t1))
 }
-
-///|
-let image_delete_inj_compat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMAGE_DELETE_INJ_COMPAT")
 
 ///|
 /// `Multivariate_taylor.IMAGE_DELETE_INJ_COMPAT`
 pub fn image_delete_inj_compat() -> @kernel.Thm {
-  image_delete_inj_compat_c.get()
+  thm_store.get("IMAGE_DELETE_INJ_COMPAT")
 }
 
 ///|
 /// partial
 fn step_4() -> Unit raise {
-  partial_c.set(@pair.new_definition(@term_syntax.parse_term("(partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)((i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) == derivative(o(f, (t : Real) => x + op_pct(t, basis(i))), real_of_num(0))")))
+  thm_store.set("partial", @pair.new_definition(@term_syntax.parse_term("(partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)((i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) == derivative(o(f, (t : Real) => x + op_pct(t, basis(i))), real_of_num(0))")))
 }
-
-///|
-let partial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial")
 
 ///|
 /// `Multivariate_taylor.partial`
 pub fn partial() -> @kernel.Thm {
-  partial_c.get()
+  thm_store.get("partial")
 }
 
 ///|
 /// all_n
 fn step_5() -> Unit raise {
-  all_n_c.set(@define.define_(@term_syntax.parse_term("(all_n : (Num, List[_], (Num, _) -> Bool) -> Bool)((n : Num), NIL, (s : (Num, _) -> Bool)) == true && all_n(n, CONS((h : _), (t : List[_])), s) == (s(n, h) && all_n(SUC(n), t, s))")))
+  thm_store.set("all_n", @define.define_(@term_syntax.parse_term("(all_n : (Num, List[_], (Num, _) -> Bool) -> Bool)((n : Num), NIL, (s : (Num, _) -> Bool)) == true && all_n(n, CONS((h : _), (t : List[_])), s) == (s(n, h) && all_n(SUC(n), t, s))")))
 }
-
-///|
-let all_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("all_n")
 
 ///|
 /// `Multivariate_taylor.all_n`
 pub fn all_n() -> @kernel.Thm {
-  all_n_c.get()
+  thm_store.get("all_n")
 }
 
 ///|
 /// m_lin_approx
 fn step_6() -> Unit raise {
-  m_lin_approx_c.set(@pair.new_definition(@term_syntax.parse_term("(m_lin_approx : ((Cart[Real, N]) -> Real, Cart[Real, N], (Real, Real), List[(Real, Real)]) -> Bool)((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]), (f_bounds : (Real, Real)), (df_bounds_list : List[(Real, Real)])) == (differentiable(o(lift, f), at(x)) && interval_arith(f(x), f_bounds) && all_n(1, df_bounds_list, (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x), int)))")))
+  thm_store.set("m_lin_approx", @pair.new_definition(@term_syntax.parse_term("(m_lin_approx : ((Cart[Real, N]) -> Real, Cart[Real, N], (Real, Real), List[(Real, Real)]) -> Bool)((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]), (f_bounds : (Real, Real)), (df_bounds_list : List[(Real, Real)])) == (differentiable(o(lift, f), at(x)) && interval_arith(f(x), f_bounds) && all_n(1, df_bounds_list, (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x), int)))")))
 }
-
-///|
-let m_lin_approx_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx`
 pub fn m_lin_approx() -> @kernel.Thm {
-  m_lin_approx_c.get()
+  thm_store.get("m_lin_approx")
 }
 
 ///|
@@ -99,16 +90,13 @@ fn step_8() -> Unit raise {
     }
   })
   let t22 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x8 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x7 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t6, x7), x8), t15), @ssreflect.simp_tac), (x21 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("LIFT_NEG", @list.List([@vectors.lift_neg()])), t20, x21)), @ssreflect.done_tac)])
-  f_lift_neg_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("o(lift, (x : _) => -(f : (_) -> Real)(x)) == ((x : _) => -o(lift, f, x))"), t22))
+  thm_store.set("f_lift_neg", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("o(lift, (x : _) => -(f : (_) -> Real)(x)) == ((x : _) => -o(lift, f, x))"), t22))
 }
-
-///|
-let f_lift_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_neg")
 
 ///|
 /// `Multivariate_taylor.f_lift_neg`
 pub fn f_lift_neg() -> @kernel.Thm {
-  f_lift_neg_c.get()
+  thm_store.get("f_lift_neg")
 }
 
 ///|
@@ -131,16 +119,13 @@ fn step_9() -> Unit raise {
     }
   })
   let t43 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x29 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x28 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t27, x28), x29), t36), @ssreflect.simp_tac), (x42 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("LIFT_CMUL", @list.List([@vectors.lift_cmul()])), t41, x42)), @ssreflect.done_tac)])
-  f_lift_scale_c.set(@sections.section_proof(@list.List(["f", "c"]), @term_syntax.parse_term("o(lift, (x : _) => (c : Real) * (f : (_) -> Real)(x)) == ((x : _) => op_pct(c, o(lift, f, x)))"), t43))
+  thm_store.set("f_lift_scale", @sections.section_proof(@list.List(["f", "c"]), @term_syntax.parse_term("o(lift, (x : _) => (c : Real) * (f : (_) -> Real)(x)) == ((x : _) => op_pct(c, o(lift, f, x)))"), t43))
 }
-
-///|
-let f_lift_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_scale")
 
 ///|
 /// `Multivariate_taylor.f_lift_scale`
 pub fn f_lift_scale() -> @kernel.Thm {
-  f_lift_scale_c.get()
+  thm_store.get("f_lift_scale")
 }
 
 ///|
@@ -163,16 +148,13 @@ fn step_10() -> Unit raise {
     }
   })
   let t64 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x50 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x49 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t48, x49), x50), t57), @ssreflect.simp_tac), (x63 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("LIFT_ADD", @list.List([@vectors.lift_add()])), t62, x63)), @ssreflect.done_tac)])
-  f_lift_add_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("o(lift, (x : _) => (f : (_) -> Real)(x) + (g : (_) -> Real)(x)) == ((x : _) => o(lift, f, x) + o(lift, g, x))"), t64))
+  thm_store.set("f_lift_add", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("o(lift, (x : _) => (f : (_) -> Real)(x) + (g : (_) -> Real)(x)) == ((x : _) => o(lift, f, x) + o(lift, g, x))"), t64))
 }
-
-///|
-let f_lift_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_add")
 
 ///|
 /// `Multivariate_taylor.f_lift_add`
 pub fn f_lift_add() -> @kernel.Thm {
-  f_lift_add_c.get()
+  thm_store.get("f_lift_add")
 }
 
 ///|
@@ -195,16 +177,13 @@ fn step_11() -> Unit raise {
     }
   })
   let t85 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x71 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x70 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t69, x70), x71), t78), @ssreflect.simp_tac), (x84 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("LIFT_SUB", @list.List([@vectors.lift_sub()])), t83, x84)), @ssreflect.done_tac)])
-  f_lift_sub_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("o(lift, (x : _) => (f : (_) -> Real)(x) - (g : (_) -> Real)(x)) == ((x : _) => o(lift, f, x) - o(lift, g, x))"), t85))
+  thm_store.set("f_lift_sub", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("o(lift, (x : _) => (f : (_) -> Real)(x) - (g : (_) -> Real)(x)) == ((x : _) => o(lift, f, x) - o(lift, g, x))"), t85))
 }
-
-///|
-let f_lift_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_sub")
 
 ///|
 /// `Multivariate_taylor.f_lift_sub`
 pub fn f_lift_sub() -> @kernel.Thm {
-  f_lift_sub_c.get()
+  thm_store.get("f_lift_sub")
 }
 
 ///|
@@ -222,16 +201,13 @@ fn step_12() -> Unit raise {
     }
   })
   let t100 = @list.List([@tactics.then_tac(@tactics.then_tac((x92 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x91 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t90, x91), x92), t99), @ssreflect.done_tac)])
-  f_binary_drop_c.set(@sections.section_proof(@list.List(["op", "f", "g"]), @term_syntax.parse_term("o((t : Real) => (op : (_, _) -> _)((f : (Real) -> _)(t), (g : (Real) -> _)(t)), drop) == ((x : Cart[Real, Unit]) => op(f(drop(x)), g(drop(x))))"), t100))
+  thm_store.set("f_binary_drop", @sections.section_proof(@list.List(["op", "f", "g"]), @term_syntax.parse_term("o((t : Real) => (op : (_, _) -> _)((f : (Real) -> _)(t), (g : (Real) -> _)(t)), drop) == ((x : Cart[Real, Unit]) => op(f(drop(x)), g(drop(x))))"), t100))
 }
-
-///|
-let f_binary_drop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_binary_drop")
 
 ///|
 /// `Multivariate_taylor.f_binary_drop`
 pub fn f_binary_drop() -> @kernel.Thm {
-  f_binary_drop_c.get()
+  thm_store.get("f_binary_drop")
 }
 
 ///|
@@ -249,16 +225,13 @@ fn step_13() -> Unit raise {
     }
   })
   let t115 = @list.List([@tactics.then_tac(@tactics.then_tac((x107 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x106 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t105, x106), x107), t114), @ssreflect.done_tac)])
-  f_unary_drop_c.set(@sections.section_proof(@list.List(["op", "f"]), @term_syntax.parse_term("o((t : Real) => (op : (_) -> _)((f : (Real) -> _)(t)), drop) == ((x : Cart[Real, Unit]) => op(f(drop(x))))"), t115))
+  thm_store.set("f_unary_drop", @sections.section_proof(@list.List(["op", "f"]), @term_syntax.parse_term("o((t : Real) => (op : (_) -> _)((f : (Real) -> _)(t)), drop) == ((x : Cart[Real, Unit]) => op(f(drop(x))))"), t115))
 }
-
-///|
-let f_unary_drop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_unary_drop")
 
 ///|
 /// `Multivariate_taylor.f_unary_drop`
 pub fn f_unary_drop() -> @kernel.Thm {
-  f_unary_drop_c.get()
+  thm_store.get("f_unary_drop")
 }
 
 ///|
@@ -308,16 +281,13 @@ fn step_17() -> Unit raise {
   })
   let t116 = @ssreflect.move_(@list.List(["dg"]))
   let t140 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t116), (x122 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t121, x122)), (x126 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_AT", @list.List([@derivatives.frechet_derivative_at()])), t125, x126)), t139])
-  frechet_compose_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("differentiable((f : (Cart[Real, _]) -> Cart[Real, _]), at((g : (Cart[Real, _]) -> Cart[Real, _])((x : Cart[Real, _])))) → differentiable(g, at(x)) → frechet_derivative(o(f, g), at(x)) == o(frechet_derivative(f, at(g(x))), frechet_derivative(g, at(x)))"), t140))
+  thm_store.set("frechet_compose", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("differentiable((f : (Cart[Real, _]) -> Cart[Real, _]), at((g : (Cart[Real, _]) -> Cart[Real, _])((x : Cart[Real, _])))) → differentiable(g, at(x)) → frechet_derivative(o(f, g), at(x)) == o(frechet_derivative(f, at(g(x))), frechet_derivative(g, at(x)))"), t140))
 }
-
-///|
-let frechet_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_compose")
 
 ///|
 /// `Multivariate_taylor.frechet_compose`
 pub fn frechet_compose() -> @kernel.Thm {
-  frechet_compose_c.get()
+  thm_store.get("frechet_compose")
 }
 
 ///|
@@ -339,16 +309,13 @@ fn step_18() -> Unit raise {
     }
   })
   let t157 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x146 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t145, x146), (x150 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_AT", @list.List([@derivatives.frechet_derivative_at()])), t149, x150)), (x156 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_DERIVATIVE_CONST", @list.List([@derivatives.has_derivative_const()])), t155, x156)), @ssreflect.done_tac)])
-  frechet_const_c.set(@sections.section_proof(@list.List(["z"]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => (y : Cart[Real, _]), at((z : Cart[Real, _]))) == ((x : Cart[Real, _]) => vec(0))"), t157))
+  thm_store.set("frechet_const", @sections.section_proof(@list.List(["z"]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => (y : Cart[Real, _]), at((z : Cart[Real, _]))) == ((x : Cart[Real, _]) => vec(0))"), t157))
 }
-
-///|
-let frechet_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_const")
 
 ///|
 /// `Multivariate_taylor.frechet_const`
 pub fn frechet_const() -> @kernel.Thm {
-  frechet_const_c.get()
+  thm_store.get("frechet_const")
 }
 
 ///|
@@ -370,16 +337,13 @@ fn step_19() -> Unit raise {
     }
   })
   let t174 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x163 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t162, x163), (x167 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_AT", @list.List([@derivatives.frechet_derivative_at()])), t166, x167)), (x173 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_DERIVATIVE_ID", @list.List([@derivatives.has_derivative_id()])), t172, x173)), @ssreflect.done_tac)])
-  frechet_id_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => x, at((y : Cart[Real, _]))) == ((x : Cart[Real, _]) => x)"), t174))
+  thm_store.set("frechet_id", @sections.section_proof(@list.List([]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => x, at((y : Cart[Real, _]))) == ((x : Cart[Real, _]) => x)"), t174))
 }
-
-///|
-let frechet_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_id")
 
 ///|
 /// `Multivariate_taylor.frechet_id`
 pub fn frechet_id() -> @kernel.Thm {
-  frechet_id_c.get()
+  thm_store.get("frechet_id")
 }
 
 ///|
@@ -406,16 +370,13 @@ fn step_20() -> Unit raise {
     }
   })
   let t195 = @list.List([@tactics.then_tac(@tactics.then_tac((x180 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t179, x180), (x184 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_AT", @list.List([@derivatives.frechet_derivative_at()])), t183, x184)), (x188 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_DERIVATIVE_VMUL_DROP", @list.List([@derivatives.has_derivative_vmul_drop()])), t187, x188)), (x194 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_DERIVATIVE_ID", @list.List([@derivatives.has_derivative_id()])), t193, x194)])
-  frechet_vmul_c.set(@sections.section_proof(@list.List(["z"]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, Unit]) => op_pct(drop(x), (y : Cart[Real, _])), at((z : Cart[Real, Unit]))) == ((x : Cart[Real, Unit]) => op_pct(drop(x), y))"), t195))
+  thm_store.set("frechet_vmul", @sections.section_proof(@list.List(["z"]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, Unit]) => op_pct(drop(x), (y : Cart[Real, _])), at((z : Cart[Real, Unit]))) == ((x : Cart[Real, Unit]) => op_pct(drop(x), y))"), t195))
 }
-
-///|
-let frechet_vmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_vmul")
 
 ///|
 /// `Multivariate_taylor.frechet_vmul`
 pub fn frechet_vmul() -> @kernel.Thm {
-  frechet_vmul_c.get()
+  thm_store.get("frechet_vmul")
 }
 
 ///|
@@ -452,16 +413,13 @@ fn step_22() -> Unit raise {
     }
   })
   let t221 = @list.List([@tactics.then_tac(@tactics.then_tac((x201 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t200, x201), (x205 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_AT", @list.List([@derivatives.frechet_derivative_at()])), t204, x205)), (x209 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_DERIVATIVE_NEG", @list.List([@derivatives.has_derivative_neg()])), t208, x209)), t220])
-  frechet_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => vector_neg((f : (Cart[Real, _]) -> Cart[Real, _])(x)), at((x : Cart[Real, _]))) == ((y : Cart[Real, _]) => vector_neg(frechet_derivative(f, at(x), y)))"), t221))
+  thm_store.set("frechet_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => vector_neg((f : (Cart[Real, _]) -> Cart[Real, _])(x)), at((x : Cart[Real, _]))) == ((y : Cart[Real, _]) => vector_neg(frechet_derivative(f, at(x), y)))"), t221))
 }
-
-///|
-let frechet_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_neg")
 
 ///|
 /// `Multivariate_taylor.frechet_neg`
 pub fn frechet_neg() -> @kernel.Thm {
-  frechet_neg_c.get()
+  thm_store.get("frechet_neg")
 }
 
 ///|
@@ -492,16 +450,13 @@ fn step_23() -> Unit raise {
     }
   })
   let t247 = @list.List([@tactics.then_tac(@tactics.then_tac((x227 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t226, x227), (x231 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_AT", @list.List([@derivatives.frechet_derivative_at()])), t230, x231)), (x235 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_DERIVATIVE_CMUL", @list.List([@derivatives.has_derivative_cmul()])), t234, x235)), t246])
-  frechet_scale_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => op_pct((c : Real), (f : (Cart[Real, _]) -> Cart[Real, _])(x)), at((x : Cart[Real, _]))) == ((y : Cart[Real, _]) => op_pct(c, frechet_derivative(f, at(x), y)))"), t247))
+  thm_store.set("frechet_scale", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => op_pct((c : Real), (f : (Cart[Real, _]) -> Cart[Real, _])(x)), at((x : Cart[Real, _]))) == ((y : Cart[Real, _]) => op_pct(c, frechet_derivative(f, at(x), y)))"), t247))
 }
-
-///|
-let frechet_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_scale")
 
 ///|
 /// `Multivariate_taylor.frechet_scale`
 pub fn frechet_scale() -> @kernel.Thm {
-  frechet_scale_c.get()
+  thm_store.get("frechet_scale")
 }
 
 ///|
@@ -538,16 +493,13 @@ fn step_25() -> Unit raise {
     }
   })
   let t273 = @list.List([@tactics.then_tac(@tactics.then_tac((x253 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t252, x253), (x257 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_AT", @list.List([@derivatives.frechet_derivative_at()])), t256, x257)), (x261 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_DERIVATIVE_ADD", @list.List([@derivatives.has_derivative_add()])), t260, x261)), t272])
-  frechet_add_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => vector_add((f : (Cart[Real, _]) -> Cart[Real, _])(x), (g : (Cart[Real, _]) -> Cart[Real, _])(x)), at((x : Cart[Real, _]))) == ((y : Cart[Real, _]) => vector_add(frechet_derivative(f, at(x), y), frechet_derivative(g, at(x), y)))"), t273))
+  thm_store.set("frechet_add", @sections.section_proof(@list.List([]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => vector_add((f : (Cart[Real, _]) -> Cart[Real, _])(x), (g : (Cart[Real, _]) -> Cart[Real, _])(x)), at((x : Cart[Real, _]))) == ((y : Cart[Real, _]) => vector_add(frechet_derivative(f, at(x), y), frechet_derivative(g, at(x), y)))"), t273))
 }
-
-///|
-let frechet_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_add")
 
 ///|
 /// `Multivariate_taylor.frechet_add`
 pub fn frechet_add() -> @kernel.Thm {
-  frechet_add_c.get()
+  thm_store.get("frechet_add")
 }
 
 ///|
@@ -578,136 +530,109 @@ fn step_26() -> Unit raise {
     }
   })
   let t299 = @list.List([@tactics.then_tac(@tactics.then_tac((x279 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t278, x279), (x283 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_AT", @list.List([@derivatives.frechet_derivative_at()])), t282, x283)), (x287 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_DERIVATIVE_SUB", @list.List([@derivatives.has_derivative_sub()])), t286, x287)), t298])
-  frechet_sub_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => vector_sub((f : (Cart[Real, _]) -> Cart[Real, _])(x), (g : (Cart[Real, _]) -> Cart[Real, _])(x)), at((x : Cart[Real, _]))) == ((y : Cart[Real, _]) => vector_sub(frechet_derivative(f, at(x), y), frechet_derivative(g, at(x), y)))"), t299))
+  thm_store.set("frechet_sub", @sections.section_proof(@list.List([]), @term_syntax.parse_term("frechet_derivative((x : Cart[Real, _]) => vector_sub((f : (Cart[Real, _]) -> Cart[Real, _])(x), (g : (Cart[Real, _]) -> Cart[Real, _])(x)), at((x : Cart[Real, _]))) == ((y : Cart[Real, _]) => vector_sub(frechet_derivative(f, at(x), y), frechet_derivative(g, at(x), y)))"), t299))
 }
-
-///|
-let frechet_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_sub")
 
 ///|
 /// `Multivariate_taylor.frechet_sub`
 pub fn frechet_sub() -> @kernel.Thm {
-  frechet_sub_c.get()
+  thm_store.get("frechet_sub")
 }
 
 ///|
 /// frechet_compose
 fn step_27() -> Unit raise {
-  frechet_compose_v1_c.set(@sections.finalize_theorem(frechet_compose()))
+  thm_store.set("frechet_compose#v1", @sections.finalize_theorem(frechet_compose()))
 }
-
-///|
-let frechet_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_compose")
 
 ///|
 /// `Multivariate_taylor.frechet_compose`
 pub fn frechet_compose_v1() -> @kernel.Thm {
-  frechet_compose_v1_c.get()
+  thm_store.get("frechet_compose#v1")
 }
 
 ///|
 /// frechet_const
 fn step_28() -> Unit raise {
-  frechet_const_v1_c.set(@sections.finalize_theorem(frechet_const()))
+  thm_store.set("frechet_const#v1", @sections.finalize_theorem(frechet_const()))
 }
-
-///|
-let frechet_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_const")
 
 ///|
 /// `Multivariate_taylor.frechet_const`
 pub fn frechet_const_v1() -> @kernel.Thm {
-  frechet_const_v1_c.get()
+  thm_store.get("frechet_const#v1")
 }
 
 ///|
 /// frechet_id
 fn step_29() -> Unit raise {
-  frechet_id_v1_c.set(@sections.finalize_theorem(frechet_id()))
+  thm_store.set("frechet_id#v1", @sections.finalize_theorem(frechet_id()))
 }
-
-///|
-let frechet_id_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_id")
 
 ///|
 /// `Multivariate_taylor.frechet_id`
 pub fn frechet_id_v1() -> @kernel.Thm {
-  frechet_id_v1_c.get()
+  thm_store.get("frechet_id#v1")
 }
 
 ///|
 /// frechet_vmul
 fn step_30() -> Unit raise {
-  frechet_vmul_v1_c.set(@sections.finalize_theorem(frechet_vmul()))
+  thm_store.set("frechet_vmul#v1", @sections.finalize_theorem(frechet_vmul()))
 }
-
-///|
-let frechet_vmul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_vmul")
 
 ///|
 /// `Multivariate_taylor.frechet_vmul`
 pub fn frechet_vmul_v1() -> @kernel.Thm {
-  frechet_vmul_v1_c.get()
+  thm_store.get("frechet_vmul#v1")
 }
 
 ///|
 /// frechet_neg
 fn step_31() -> Unit raise {
-  frechet_neg_v1_c.set(@sections.finalize_theorem(frechet_neg()))
+  thm_store.set("frechet_neg#v1", @sections.finalize_theorem(frechet_neg()))
 }
-
-///|
-let frechet_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_neg")
 
 ///|
 /// `Multivariate_taylor.frechet_neg`
 pub fn frechet_neg_v1() -> @kernel.Thm {
-  frechet_neg_v1_c.get()
+  thm_store.get("frechet_neg#v1")
 }
 
 ///|
 /// frechet_scale
 fn step_32() -> Unit raise {
-  frechet_scale_v1_c.set(@sections.finalize_theorem(frechet_scale()))
+  thm_store.set("frechet_scale#v1", @sections.finalize_theorem(frechet_scale()))
 }
-
-///|
-let frechet_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_scale")
 
 ///|
 /// `Multivariate_taylor.frechet_scale`
 pub fn frechet_scale_v1() -> @kernel.Thm {
-  frechet_scale_v1_c.get()
+  thm_store.get("frechet_scale#v1")
 }
 
 ///|
 /// frechet_add
 fn step_33() -> Unit raise {
-  frechet_add_v1_c.set(@sections.finalize_theorem(frechet_add()))
+  thm_store.set("frechet_add#v1", @sections.finalize_theorem(frechet_add()))
 }
-
-///|
-let frechet_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_add")
 
 ///|
 /// `Multivariate_taylor.frechet_add`
 pub fn frechet_add_v1() -> @kernel.Thm {
-  frechet_add_v1_c.get()
+  thm_store.get("frechet_add#v1")
 }
 
 ///|
 /// frechet_sub
 fn step_34() -> Unit raise {
-  frechet_sub_v1_c.set(@sections.finalize_theorem(frechet_sub()))
+  thm_store.set("frechet_sub#v1", @sections.finalize_theorem(frechet_sub()))
 }
-
-///|
-let frechet_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_sub")
 
 ///|
 /// `Multivariate_taylor.frechet_sub`
 pub fn frechet_sub_v1() -> @kernel.Thm {
-  frechet_sub_v1_c.get()
+  thm_store.get("frechet_sub#v1")
 }
 
 ///|
@@ -744,16 +669,13 @@ fn step_36() -> Unit raise {
   })
   let t300 = @ssreflect.move_(@list.List(["dg"]))
   let t327 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t300), (x306 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_WORKS", @list.List([@derivatives.frechet_derivative_works()])), t305, x306)), t326])
-  differentiable_compose_at_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("differentiable((f : (Cart[Real, _]) -> Cart[Real, _]), at((g : (Cart[Real, _]) -> Cart[Real, _])((x : Cart[Real, _])))) → differentiable(g, at(x)) → differentiable(o(f, g), at(x))"), t327))
+  thm_store.set("differentiable_compose_at", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("differentiable((f : (Cart[Real, _]) -> Cart[Real, _]), at((g : (Cart[Real, _]) -> Cart[Real, _])((x : Cart[Real, _])))) → differentiable(g, at(x)) → differentiable(o(f, g), at(x))"), t327))
 }
-
-///|
-let differentiable_compose_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_compose_at")
 
 ///|
 /// `Multivariate_taylor.differentiable_compose_at`
 pub fn differentiable_compose_at() -> @kernel.Thm {
-  differentiable_compose_at_c.get()
+  thm_store.get("differentiable_compose_at")
 }
 
 ///|
@@ -785,16 +707,13 @@ fn step_37() -> Unit raise {
   let t356 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x334 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("jacobian", @list.List([@derivatives.jacobian()])), t333, x334)), (x340 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("frechet_compose", @list.List([frechet_compose_v1()])), t339, x340)), t341), (x347 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("MATRIX_COMPOSE", @list.List([@vectors.matrix_compose()])), t346, x347)), t348), t355), @ssreflect.done_tac)
   let t328 = @ssreflect.move_(@list.List(["dg"]))
   let t357 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t328), t356])
-  jacobian_compose_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("differentiable((f : (Cart[Real, _]) -> Cart[Real, _]), at((g : (Cart[Real, _]) -> Cart[Real, _])((x : Cart[Real, _])))) → differentiable(g, at(x)) → jacobian(o(f, g), at(x)) == matrix_mul(jacobian(f, at(g(x))), jacobian(g, at(x)))"), t357))
+  thm_store.set("jacobian_compose", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("differentiable((f : (Cart[Real, _]) -> Cart[Real, _]), at((g : (Cart[Real, _]) -> Cart[Real, _])((x : Cart[Real, _])))) → differentiable(g, at(x)) → jacobian(o(f, g), at(x)) == matrix_mul(jacobian(f, at(g(x))), jacobian(g, at(x)))"), t357))
 }
-
-///|
-let jacobian_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("jacobian_compose")
 
 ///|
 /// `Multivariate_taylor.jacobian_compose`
 pub fn jacobian_compose() -> @kernel.Thm {
-  jacobian_compose_c.get()
+  thm_store.get("jacobian_compose")
 }
 
 ///|
@@ -818,16 +737,13 @@ fn step_38() -> Unit raise {
   })
   let t378 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x363 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t362, x363), (x369 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_AT", @list.List([@derivatives.frechet_derivative_at()])), t368, x369)), t370), (x377 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("JACOBIAN_WORKS", @list.List([@derivatives.jacobian_works()])), (x376 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t375, x376), x377)), @ssreflect.done_tac)
   let t379 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t378])
-  frechet_eq_jacobian_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("differentiable((f : (Cart[Real, _]) -> Cart[Real, _]), at((x : Cart[Real, _]))) → frechet_derivative(f, at(x)) == ((h : Cart[Real, _]) => matrix_vector_mul(jacobian(f, at(x)), h))"), t379))
+  thm_store.set("frechet_eq_jacobian", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("differentiable((f : (Cart[Real, _]) -> Cart[Real, _]), at((x : Cart[Real, _]))) → frechet_derivative(f, at(x)) == ((h : Cart[Real, _]) => matrix_vector_mul(jacobian(f, at(x)), h))"), t379))
 }
-
-///|
-let frechet_eq_jacobian_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_eq_jacobian")
 
 ///|
 /// `Multivariate_taylor.frechet_eq_jacobian`
 pub fn frechet_eq_jacobian() -> @kernel.Thm {
-  frechet_eq_jacobian_c.get()
+  thm_store.get("frechet_eq_jacobian")
 }
 
 ///|
@@ -874,16 +790,13 @@ fn step_40() -> Unit raise {
     }, x389)
   })((x390 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x390)), @ssreflect.case), t392)
   let t421 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ineq"]))), t420, t419, t418])
-  real_let_mul2_c.set(@sections.section_proof(@list.List(["w", "x", "y", "z"]), @term_syntax.parse_term("real_of_num(0) < (w : Real) && w <= (x : Real) && real_of_num(0) <= (y : Real) && y < (z : Real) → w * y < x * z"), t421))
+  thm_store.set("REAL_LET_MUL2", @sections.section_proof(@list.List(["w", "x", "y", "z"]), @term_syntax.parse_term("real_of_num(0) < (w : Real) && w <= (x : Real) && real_of_num(0) <= (y : Real) && y < (z : Real) → w * y < x * z"), t421))
 }
-
-///|
-let real_let_mul2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LET_MUL2")
 
 ///|
 /// `Multivariate_taylor.REAL_LET_MUL2`
 pub fn real_let_mul2() -> @kernel.Thm {
-  real_let_mul2_c.get()
+  thm_store.get("REAL_LET_MUL2")
 }
 
 ///|
@@ -1234,16 +1147,13 @@ fn step_41() -> Unit raise {
     }
   })
   let t801 = @list.List([@tactics.then_tac((x427 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_derivative_at", @list.List([@derivatives.has_derivative_at()])), t426, x427), @ssreflect.split_tac), t800, t799, t798, t797, t796, t795, t794, t793, t792, t791, t790, (x642 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), @ssreflect.split_tac, x642), t789, t788, t787, t786, t785, t784])
-  has_derivative_x12_c.set(@sections.section_proof(@list.List(["y"]), @term_syntax.parse_term("has_derivative(o(lift, (x : Cart[Real, 2]) => op_dollar(x, 1) * op_dollar(x, 2)), o(lift, (x : Cart[Real, 2]) => op_dollar((y : Cart[Real, 2]), 2) * op_dollar(x, 1) + op_dollar(y, 1) * op_dollar(x, 2)), at(y))"), t801))
+  thm_store.set("has_derivative_x12", @sections.section_proof(@list.List(["y"]), @term_syntax.parse_term("has_derivative(o(lift, (x : Cart[Real, 2]) => op_dollar(x, 1) * op_dollar(x, 2)), o(lift, (x : Cart[Real, 2]) => op_dollar((y : Cart[Real, 2]), 2) * op_dollar(x, 1) + op_dollar(y, 1) * op_dollar(x, 2)), at(y))"), t801))
 }
-
-///|
-let has_derivative_x12_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_x12")
 
 ///|
 /// `Multivariate_taylor.has_derivative_x12`
 pub fn has_derivative_x12() -> @kernel.Thm {
-  has_derivative_x12_c.get()
+  thm_store.get("has_derivative_x12")
 }
 
 ///|
@@ -1556,16 +1466,13 @@ fn step_42() -> Unit raise {
     }
   })
   let t1140 = @list.List([@tactics.then_tac(@tactics.then_tac((x808 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x807 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t806, x807), x808), @ssreflect.simp_tac), t809), t1139, t1138, t1137, t1136, t1135, t1134, t1133, t1132, t1131, t1130, t1129, t1128])
-  lambda_eq_vsum_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("((x : A) => (lambda : ((Num) -> Real) -> Cart[Real, N])((i : Num) => (f : (Num, A) -> Real)(i, x))) == ((x : A) => (vsum : ((Num) -> Bool, (Num) -> Cart[Real, N]) -> Cart[Real, N])(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(f(i, x), (basis : (Num) -> Cart[Real, N])(i))))"), t1140))
+  thm_store.set("lambda_eq_vsum", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("((x : A) => (lambda : ((Num) -> Real) -> Cart[Real, N])((i : Num) => (f : (Num, A) -> Real)(i, x))) == ((x : A) => (vsum : ((Num) -> Bool, (Num) -> Cart[Real, N]) -> Cart[Real, N])(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(f(i, x), (basis : (Num) -> Cart[Real, N])(i))))"), t1140))
 }
-
-///|
-let lambda_eq_vsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lambda_eq_vsum")
 
 ///|
 /// `Multivariate_taylor.lambda_eq_vsum`
 pub fn lambda_eq_vsum() -> @kernel.Thm {
-  lambda_eq_vsum_c.get()
+  thm_store.get("lambda_eq_vsum")
 }
 
 ///|
@@ -1666,16 +1573,13 @@ fn step_43() -> Unit raise {
   })
   let t1147 = @ssreflect.repeat_tactic(1L, 9L, (x1146 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lambda_eq_vsum", @list.List([lambda_eq_vsum()])), t1145, x1146))
   let t1240 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t1147), (x1151 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_DERIVATIVE_VSUM", @list.List([@derivatives.has_derivative_vsum()])), t1150, x1151)), t1239, t1238, t1237, t1236])
-  has_derivative_lambda_c.set(@sections.section_proof(@list.List(["f", "f'", "y"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)))) → has_derivative(o(lift, (f : (Num, Cart[Real, N]) -> Real)(i)), o(lift, (f' : (Num, Cart[Real, N]) -> Real)(i)), at((y : Cart[Real, N])))) → (has_derivative : ((Cart[Real, N]) -> Cart[Real, M], (Cart[Real, N]) -> Cart[Real, M], Net[Cart[Real, N]]) -> Bool)((x : Cart[Real, N]) => (lambda : ((Num) -> Real) -> Cart[Real, M])((i : Num) => f(i, x)), (x : Cart[Real, N]) => (lambda : ((Num) -> Real) -> Cart[Real, M])((i : Num) => f'(i, x)), at(y))"), t1240))
+  thm_store.set("has_derivative_lambda", @sections.section_proof(@list.List(["f", "f'", "y"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)))) → has_derivative(o(lift, (f : (Num, Cart[Real, N]) -> Real)(i)), o(lift, (f' : (Num, Cart[Real, N]) -> Real)(i)), at((y : Cart[Real, N])))) → (has_derivative : ((Cart[Real, N]) -> Cart[Real, M], (Cart[Real, N]) -> Cart[Real, M], Net[Cart[Real, N]]) -> Bool)((x : Cart[Real, N]) => (lambda : ((Num) -> Real) -> Cart[Real, M])((i : Num) => f(i, x)), (x : Cart[Real, N]) => (lambda : ((Num) -> Real) -> Cart[Real, M])((i : Num) => f'(i, x)), at(y))"), t1240))
 }
-
-///|
-let has_derivative_lambda_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_lambda")
 
 ///|
 /// `Multivariate_taylor.has_derivative_lambda`
 pub fn has_derivative_lambda() -> @kernel.Thm {
-  has_derivative_lambda_c.get()
+  thm_store.get("has_derivative_lambda")
 }
 
 ///|
@@ -1733,16 +1637,13 @@ fn step_44() -> Unit raise {
     }
   })
   let t1290 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1246 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("CART_EQ", @list.List([@cart.cart_eq()])), t1245, x1246), (x1252 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("DIMINDEX_2", @list.List([@cart.dimindex_2()])), t1251, x1252)), t1253), t1260), t1289])
-  vector2_eq_lambda_c.set(@sections.section_proof(@list.List(["x", "y"]), @term_syntax.parse_term("(vector : (List[Real]) -> Cart[Real, 2])([(x : Real), (y : Real)]) == (lambda : ((Num) -> Real) -> Cart[Real, 2])((i : Num) => if i == 1 { x } else { y })"), t1290))
+  thm_store.set("vector2_eq_lambda", @sections.section_proof(@list.List(["x", "y"]), @term_syntax.parse_term("(vector : (List[Real]) -> Cart[Real, 2])([(x : Real), (y : Real)]) == (lambda : ((Num) -> Real) -> Cart[Real, 2])((i : Num) => if i == 1 { x } else { y })"), t1290))
 }
-
-///|
-let vector2_eq_lambda_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("vector2_eq_lambda")
 
 ///|
 /// `Multivariate_taylor.vector2_eq_lambda`
 pub fn vector2_eq_lambda() -> @kernel.Thm {
-  vector2_eq_lambda_c.get()
+  thm_store.get("vector2_eq_lambda")
 }
 
 ///|
@@ -1807,16 +1708,13 @@ fn step_45() -> Unit raise {
   let t1298 = @ssreflect.repeat_tactic(1L, 9L, (x1297 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("vector2_eq_lambda", @list.List([vector2_eq_lambda()])), t1296, x1297))
   let t1291 = @ssreflect.move_(@list.List(["dg"]))
   let t1347 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t1291), t1298), t1346, t1345, t1344])
-  has_derivative_vector2_c.set(@sections.section_proof(@list.List(["f", "g", "f'", "g'", "y"]), @term_syntax.parse_term("(has_derivative : ((Cart[Real, _]) -> Cart[Real, Unit], (Cart[Real, _]) -> Cart[Real, Unit], Net[Cart[Real, _]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, _]) -> Real, Cart[Real, _]) -> Cart[Real, Unit])(lift, (f : (Cart[Real, _]) -> Real)), (o : ((Real) -> Cart[Real, Unit], (Cart[Real, _]) -> Real, Cart[Real, _]) -> Cart[Real, Unit])(lift, (f' : (Cart[Real, _]) -> Real)), (at : (Cart[Real, _]) -> Net[Cart[Real, _]])((y : Cart[Real, _]))) → (has_derivative : ((Cart[Real, _]) -> Cart[Real, Unit], (Cart[Real, _]) -> Cart[Real, Unit], Net[Cart[Real, _]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, _]) -> Real, Cart[Real, _]) -> Cart[Real, Unit])(lift, (g : (Cart[Real, _]) -> Real)), (o : ((Real) -> Cart[Real, Unit], (Cart[Real, _]) -> Real, Cart[Real, _]) -> Cart[Real, Unit])(lift, (g' : (Cart[Real, _]) -> Real)), (at : (Cart[Real, _]) -> Net[Cart[Real, _]])(y)) → (has_derivative : ((Cart[Real, _]) -> Cart[Real, 2], (Cart[Real, _]) -> Cart[Real, 2], Net[Cart[Real, _]]) -> Bool)((x : Cart[Real, _]) => (vector : (List[Real]) -> Cart[Real, 2])([f(x), g(x)]), (x : Cart[Real, _]) => (vector : (List[Real]) -> Cart[Real, 2])([f'(x), g'(x)]), (at : (Cart[Real, _]) -> Net[Cart[Real, _]])(y))"), t1347))
+  thm_store.set("has_derivative_vector2", @sections.section_proof(@list.List(["f", "g", "f'", "g'", "y"]), @term_syntax.parse_term("(has_derivative : ((Cart[Real, _]) -> Cart[Real, Unit], (Cart[Real, _]) -> Cart[Real, Unit], Net[Cart[Real, _]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, _]) -> Real, Cart[Real, _]) -> Cart[Real, Unit])(lift, (f : (Cart[Real, _]) -> Real)), (o : ((Real) -> Cart[Real, Unit], (Cart[Real, _]) -> Real, Cart[Real, _]) -> Cart[Real, Unit])(lift, (f' : (Cart[Real, _]) -> Real)), (at : (Cart[Real, _]) -> Net[Cart[Real, _]])((y : Cart[Real, _]))) → (has_derivative : ((Cart[Real, _]) -> Cart[Real, Unit], (Cart[Real, _]) -> Cart[Real, Unit], Net[Cart[Real, _]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, _]) -> Real, Cart[Real, _]) -> Cart[Real, Unit])(lift, (g : (Cart[Real, _]) -> Real)), (o : ((Real) -> Cart[Real, Unit], (Cart[Real, _]) -> Real, Cart[Real, _]) -> Cart[Real, Unit])(lift, (g' : (Cart[Real, _]) -> Real)), (at : (Cart[Real, _]) -> Net[Cart[Real, _]])(y)) → (has_derivative : ((Cart[Real, _]) -> Cart[Real, 2], (Cart[Real, _]) -> Cart[Real, 2], Net[Cart[Real, _]]) -> Bool)((x : Cart[Real, _]) => (vector : (List[Real]) -> Cart[Real, 2])([f(x), g(x)]), (x : Cart[Real, _]) => (vector : (List[Real]) -> Cart[Real, 2])([f'(x), g'(x)]), (at : (Cart[Real, _]) -> Net[Cart[Real, _]])(y))"), t1347))
 }
-
-///|
-let has_derivative_vector2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_vector2")
 
 ///|
 /// `Multivariate_taylor.has_derivative_vector2`
 pub fn has_derivative_vector2() -> @kernel.Thm {
-  has_derivative_vector2_c.get()
+  thm_store.get("has_derivative_vector2")
 }
 
 ///|
@@ -1941,16 +1839,13 @@ fn step_46() -> Unit raise {
   }))
   let t1348 = @ssreflect.move_(@list.List(["dg"]))
   let t1468 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t1348), t1467, t1466, t1465, t1464, t1463, t1462])
-  has_derivative_mul_c.set(@sections.section_proof(@list.List(["f", "g", "f'", "g'", "y"]), @term_syntax.parse_term("has_derivative(o(lift, (f : (Cart[Real, _]) -> Real)), o(lift, (f' : (Cart[Real, _]) -> Real)), at((y : Cart[Real, _]))) → has_derivative(o(lift, (g : (Cart[Real, _]) -> Real)), o(lift, (g' : (Cart[Real, _]) -> Real)), at(y)) → has_derivative(o(lift, (x : Cart[Real, _]) => f(x) * g(x)), o(lift, (x : Cart[Real, _]) => f'(x) * g(y) + f(y) * g'(x)), at(y))"), t1468))
+  thm_store.set("has_derivative_mul", @sections.section_proof(@list.List(["f", "g", "f'", "g'", "y"]), @term_syntax.parse_term("has_derivative(o(lift, (f : (Cart[Real, _]) -> Real)), o(lift, (f' : (Cart[Real, _]) -> Real)), at((y : Cart[Real, _]))) → has_derivative(o(lift, (g : (Cart[Real, _]) -> Real)), o(lift, (g' : (Cart[Real, _]) -> Real)), at(y)) → has_derivative(o(lift, (x : Cart[Real, _]) => f(x) * g(x)), o(lift, (x : Cart[Real, _]) => f'(x) * g(y) + f(y) * g'(x)), at(y))"), t1468))
 }
-
-///|
-let has_derivative_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_mul")
 
 ///|
 /// `Multivariate_taylor.has_derivative_mul`
 pub fn has_derivative_mul() -> @kernel.Thm {
-  has_derivative_mul_c.get()
+  thm_store.get("has_derivative_mul")
 }
 
 ///|
@@ -1973,16 +1868,13 @@ fn step_47() -> Unit raise {
     }
   })
   let t1489 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1475 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x1474 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t1473, x1474), x1475), t1482), (x1488 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("LIFT_DROP", @list.List([@vectors.lift_drop()])), t1487, x1488)), @ssreflect.done_tac)])
-  f_eq_lift_drop_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("(f : (_) -> Cart[Real, Unit]) == o(lift, o(drop, f))"), t1489))
+  thm_store.set("f_eq_lift_drop", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("(f : (_) -> Cart[Real, Unit]) == o(lift, o(drop, f))"), t1489))
 }
-
-///|
-let f_eq_lift_drop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_eq_lift_drop")
 
 ///|
 /// `Multivariate_taylor.f_eq_lift_drop`
 pub fn f_eq_lift_drop() -> @kernel.Thm {
-  f_eq_lift_drop_c.get()
+  thm_store.get("f_eq_lift_drop")
 }
 
 ///|
@@ -2063,16 +1955,13 @@ fn step_48() -> Unit raise {
     }
   })
   let t1564 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(2L, 0L, (x1495 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("differentiable", @list.List([@derivatives.differentiable()])), t1494, x1495)), @tactics.all_tac), t1496), t1497), t1498), t1499), t1563, t1562, t1561])
-  differentiable_mul_c.set(@sections.section_proof(@list.List(["f", "g", "y"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((y : Cart[Real, _]))) → differentiable(o(lift, (g : (Cart[Real, _]) -> Real)), at(y)) → differentiable(o(lift, (x : Cart[Real, _]) => f(x) * g(x)), at(y))"), t1564))
+  thm_store.set("differentiable_mul", @sections.section_proof(@list.List(["f", "g", "y"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((y : Cart[Real, _]))) → differentiable(o(lift, (g : (Cart[Real, _]) -> Real)), at(y)) → differentiable(o(lift, (x : Cart[Real, _]) => f(x) * g(x)), at(y))"), t1564))
 }
-
-///|
-let differentiable_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_mul")
 
 ///|
 /// `Multivariate_taylor.differentiable_mul`
 pub fn differentiable_mul() -> @kernel.Thm {
-  differentiable_mul_c.get()
+  thm_store.get("differentiable_mul")
 }
 
 ///|
@@ -2189,166 +2078,133 @@ fn step_49() -> Unit raise {
     }
   })
   let t1680 = @list.List([@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x1570 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_WORKS", @list.List([@derivatives.frechet_derivative_works()])), t1569, x1570)), (x1577 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("f_eq_lift_drop", @list.List([f_eq_lift_drop()])), t1576, x1577)), t1578), t1679, t1678, t1677, t1676])
-  frechet_mul_c.set(@sections.section_proof(@list.List(["f", "g", "y"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((y : Cart[Real, _]))) → differentiable(o(lift, (g : (Cart[Real, _]) -> Real)), at(y)) → frechet_derivative(o(lift, (x : Cart[Real, _]) => f(x) * g(x)), at(y)) == ((x : Cart[Real, _]) => op_pct(g(y), frechet_derivative(o(lift, f), at(y), x)) + op_pct(f(y), frechet_derivative(o(lift, g), at(y), x)))"), t1680))
+  thm_store.set("frechet_mul", @sections.section_proof(@list.List(["f", "g", "y"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((y : Cart[Real, _]))) → differentiable(o(lift, (g : (Cart[Real, _]) -> Real)), at(y)) → frechet_derivative(o(lift, (x : Cart[Real, _]) => f(x) * g(x)), at(y)) == ((x : Cart[Real, _]) => op_pct(g(y), frechet_derivative(o(lift, f), at(y), x)) + op_pct(f(y), frechet_derivative(o(lift, g), at(y), x)))"), t1680))
 }
-
-///|
-let frechet_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_mul")
 
 ///|
 /// `Multivariate_taylor.frechet_mul`
 pub fn frechet_mul() -> @kernel.Thm {
-  frechet_mul_c.get()
+  thm_store.get("frechet_mul")
 }
 
 ///|
 /// REAL_LET_MUL2
 fn step_50() -> Unit raise {
-  real_let_mul2_v1_c.set(@sections.finalize_theorem(real_let_mul2()))
+  thm_store.set("REAL_LET_MUL2#v1", @sections.finalize_theorem(real_let_mul2()))
 }
-
-///|
-let real_let_mul2_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LET_MUL2")
 
 ///|
 /// `Multivariate_taylor.REAL_LET_MUL2`
 pub fn real_let_mul2_v1() -> @kernel.Thm {
-  real_let_mul2_v1_c.get()
+  thm_store.get("REAL_LET_MUL2#v1")
 }
 
 ///|
 /// has_derivative_x12
 fn step_51() -> Unit raise {
-  has_derivative_x12_v1_c.set(@sections.finalize_theorem(has_derivative_x12()))
+  thm_store.set("has_derivative_x12#v1", @sections.finalize_theorem(has_derivative_x12()))
 }
-
-///|
-let has_derivative_x12_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_x12")
 
 ///|
 /// `Multivariate_taylor.has_derivative_x12`
 pub fn has_derivative_x12_v1() -> @kernel.Thm {
-  has_derivative_x12_v1_c.get()
+  thm_store.get("has_derivative_x12#v1")
 }
 
 ///|
 /// lambda_eq_vsum
 fn step_52() -> Unit raise {
-  lambda_eq_vsum_v1_c.set(@sections.finalize_theorem(lambda_eq_vsum()))
+  thm_store.set("lambda_eq_vsum#v1", @sections.finalize_theorem(lambda_eq_vsum()))
 }
-
-///|
-let lambda_eq_vsum_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lambda_eq_vsum")
 
 ///|
 /// `Multivariate_taylor.lambda_eq_vsum`
 pub fn lambda_eq_vsum_v1() -> @kernel.Thm {
-  lambda_eq_vsum_v1_c.get()
+  thm_store.get("lambda_eq_vsum#v1")
 }
 
 ///|
 /// has_derivative_lambda
 fn step_53() -> Unit raise {
-  has_derivative_lambda_v1_c.set(@sections.finalize_theorem(has_derivative_lambda()))
+  thm_store.set("has_derivative_lambda#v1", @sections.finalize_theorem(has_derivative_lambda()))
 }
-
-///|
-let has_derivative_lambda_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_lambda")
 
 ///|
 /// `Multivariate_taylor.has_derivative_lambda`
 pub fn has_derivative_lambda_v1() -> @kernel.Thm {
-  has_derivative_lambda_v1_c.get()
+  thm_store.get("has_derivative_lambda#v1")
 }
 
 ///|
 /// vector2_eq_lambda
 fn step_54() -> Unit raise {
-  vector2_eq_lambda_v1_c.set(@sections.finalize_theorem(vector2_eq_lambda()))
+  thm_store.set("vector2_eq_lambda#v1", @sections.finalize_theorem(vector2_eq_lambda()))
 }
-
-///|
-let vector2_eq_lambda_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("vector2_eq_lambda")
 
 ///|
 /// `Multivariate_taylor.vector2_eq_lambda`
 pub fn vector2_eq_lambda_v1() -> @kernel.Thm {
-  vector2_eq_lambda_v1_c.get()
+  thm_store.get("vector2_eq_lambda#v1")
 }
 
 ///|
 /// has_derivative_vector2
 fn step_55() -> Unit raise {
-  has_derivative_vector2_v1_c.set(@sections.finalize_theorem(has_derivative_vector2()))
+  thm_store.set("has_derivative_vector2#v1", @sections.finalize_theorem(has_derivative_vector2()))
 }
-
-///|
-let has_derivative_vector2_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_vector2")
 
 ///|
 /// `Multivariate_taylor.has_derivative_vector2`
 pub fn has_derivative_vector2_v1() -> @kernel.Thm {
-  has_derivative_vector2_v1_c.get()
+  thm_store.get("has_derivative_vector2#v1")
 }
 
 ///|
 /// has_derivative_mul
 fn step_56() -> Unit raise {
-  has_derivative_mul_v1_c.set(@sections.finalize_theorem(has_derivative_mul()))
+  thm_store.set("has_derivative_mul#v1", @sections.finalize_theorem(has_derivative_mul()))
 }
-
-///|
-let has_derivative_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_mul")
 
 ///|
 /// `Multivariate_taylor.has_derivative_mul`
 pub fn has_derivative_mul_v1() -> @kernel.Thm {
-  has_derivative_mul_v1_c.get()
+  thm_store.get("has_derivative_mul#v1")
 }
 
 ///|
 /// f_eq_lift_drop
 fn step_57() -> Unit raise {
-  f_eq_lift_drop_v1_c.set(@sections.finalize_theorem(f_eq_lift_drop()))
+  thm_store.set("f_eq_lift_drop#v1", @sections.finalize_theorem(f_eq_lift_drop()))
 }
-
-///|
-let f_eq_lift_drop_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_eq_lift_drop")
 
 ///|
 /// `Multivariate_taylor.f_eq_lift_drop`
 pub fn f_eq_lift_drop_v1() -> @kernel.Thm {
-  f_eq_lift_drop_v1_c.get()
+  thm_store.get("f_eq_lift_drop#v1")
 }
 
 ///|
 /// differentiable_mul
 fn step_58() -> Unit raise {
-  differentiable_mul_v1_c.set(@sections.finalize_theorem(differentiable_mul()))
+  thm_store.set("differentiable_mul#v1", @sections.finalize_theorem(differentiable_mul()))
 }
-
-///|
-let differentiable_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_mul")
 
 ///|
 /// `Multivariate_taylor.differentiable_mul`
 pub fn differentiable_mul_v1() -> @kernel.Thm {
-  differentiable_mul_v1_c.get()
+  thm_store.get("differentiable_mul#v1")
 }
 
 ///|
 /// frechet_mul
 fn step_59() -> Unit raise {
-  frechet_mul_v1_c.set(@sections.finalize_theorem(frechet_mul()))
+  thm_store.set("frechet_mul#v1", @sections.finalize_theorem(frechet_mul()))
 }
-
-///|
-let frechet_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_mul")
 
 ///|
 /// `Multivariate_taylor.frechet_mul`
 pub fn frechet_mul_v1() -> @kernel.Thm {
-  frechet_mul_v1_c.get()
+  thm_store.get("frechet_mul#v1")
 }
 
 ///|
@@ -2360,406 +2216,325 @@ fn step_60() -> Unit raise {
 ///|
 /// f_lift_neg
 fn step_61() -> Unit raise {
-  f_lift_neg_v1_c.set(@sections.finalize_theorem(f_lift_neg()))
+  thm_store.set("f_lift_neg#v1", @sections.finalize_theorem(f_lift_neg()))
 }
-
-///|
-let f_lift_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_neg")
 
 ///|
 /// `Multivariate_taylor.f_lift_neg`
 pub fn f_lift_neg_v1() -> @kernel.Thm {
-  f_lift_neg_v1_c.get()
+  thm_store.get("f_lift_neg#v1")
 }
 
 ///|
 /// f_lift_scale
 fn step_62() -> Unit raise {
-  f_lift_scale_v1_c.set(@sections.finalize_theorem(f_lift_scale()))
+  thm_store.set("f_lift_scale#v1", @sections.finalize_theorem(f_lift_scale()))
 }
-
-///|
-let f_lift_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_scale")
 
 ///|
 /// `Multivariate_taylor.f_lift_scale`
 pub fn f_lift_scale_v1() -> @kernel.Thm {
-  f_lift_scale_v1_c.get()
+  thm_store.get("f_lift_scale#v1")
 }
 
 ///|
 /// f_lift_add
 fn step_63() -> Unit raise {
-  f_lift_add_v1_c.set(@sections.finalize_theorem(f_lift_add()))
+  thm_store.set("f_lift_add#v1", @sections.finalize_theorem(f_lift_add()))
 }
-
-///|
-let f_lift_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_add")
 
 ///|
 /// `Multivariate_taylor.f_lift_add`
 pub fn f_lift_add_v1() -> @kernel.Thm {
-  f_lift_add_v1_c.get()
+  thm_store.get("f_lift_add#v1")
 }
 
 ///|
 /// f_lift_sub
 fn step_64() -> Unit raise {
-  f_lift_sub_v1_c.set(@sections.finalize_theorem(f_lift_sub()))
+  thm_store.set("f_lift_sub#v1", @sections.finalize_theorem(f_lift_sub()))
 }
-
-///|
-let f_lift_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_sub")
 
 ///|
 /// `Multivariate_taylor.f_lift_sub`
 pub fn f_lift_sub_v1() -> @kernel.Thm {
-  f_lift_sub_v1_c.get()
+  thm_store.get("f_lift_sub#v1")
 }
 
 ///|
 /// f_binary_drop
 fn step_65() -> Unit raise {
-  f_binary_drop_v1_c.set(@sections.finalize_theorem(f_binary_drop()))
+  thm_store.set("f_binary_drop#v1", @sections.finalize_theorem(f_binary_drop()))
 }
-
-///|
-let f_binary_drop_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_binary_drop")
 
 ///|
 /// `Multivariate_taylor.f_binary_drop`
 pub fn f_binary_drop_v1() -> @kernel.Thm {
-  f_binary_drop_v1_c.get()
+  thm_store.get("f_binary_drop#v1")
 }
 
 ///|
 /// f_unary_drop
 fn step_66() -> Unit raise {
-  f_unary_drop_v1_c.set(@sections.finalize_theorem(f_unary_drop()))
+  thm_store.set("f_unary_drop#v1", @sections.finalize_theorem(f_unary_drop()))
 }
-
-///|
-let f_unary_drop_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_unary_drop")
 
 ///|
 /// `Multivariate_taylor.f_unary_drop`
 pub fn f_unary_drop_v1() -> @kernel.Thm {
-  f_unary_drop_v1_c.get()
+  thm_store.get("f_unary_drop#v1")
 }
 
 ///|
 /// frechet_compose
 fn step_67() -> Unit raise {
-  frechet_compose_v2_c.set(@sections.finalize_theorem(frechet_compose_v1()))
+  thm_store.set("frechet_compose#v2", @sections.finalize_theorem(frechet_compose_v1()))
 }
-
-///|
-let frechet_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_compose")
 
 ///|
 /// `Multivariate_taylor.frechet_compose`
 pub fn frechet_compose_v2() -> @kernel.Thm {
-  frechet_compose_v2_c.get()
+  thm_store.get("frechet_compose#v2")
 }
 
 ///|
 /// frechet_const
 fn step_68() -> Unit raise {
-  frechet_const_v2_c.set(@sections.finalize_theorem(frechet_const_v1()))
+  thm_store.set("frechet_const#v2", @sections.finalize_theorem(frechet_const_v1()))
 }
-
-///|
-let frechet_const_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_const")
 
 ///|
 /// `Multivariate_taylor.frechet_const`
 pub fn frechet_const_v2() -> @kernel.Thm {
-  frechet_const_v2_c.get()
+  thm_store.get("frechet_const#v2")
 }
 
 ///|
 /// frechet_id
 fn step_69() -> Unit raise {
-  frechet_id_v2_c.set(@sections.finalize_theorem(frechet_id_v1()))
+  thm_store.set("frechet_id#v2", @sections.finalize_theorem(frechet_id_v1()))
 }
-
-///|
-let frechet_id_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_id")
 
 ///|
 /// `Multivariate_taylor.frechet_id`
 pub fn frechet_id_v2() -> @kernel.Thm {
-  frechet_id_v2_c.get()
+  thm_store.get("frechet_id#v2")
 }
 
 ///|
 /// frechet_vmul
 fn step_70() -> Unit raise {
-  frechet_vmul_v2_c.set(@sections.finalize_theorem(frechet_vmul_v1()))
+  thm_store.set("frechet_vmul#v2", @sections.finalize_theorem(frechet_vmul_v1()))
 }
-
-///|
-let frechet_vmul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_vmul")
 
 ///|
 /// `Multivariate_taylor.frechet_vmul`
 pub fn frechet_vmul_v2() -> @kernel.Thm {
-  frechet_vmul_v2_c.get()
+  thm_store.get("frechet_vmul#v2")
 }
 
 ///|
 /// frechet_neg
 fn step_71() -> Unit raise {
-  frechet_neg_v2_c.set(@sections.finalize_theorem(frechet_neg_v1()))
+  thm_store.set("frechet_neg#v2", @sections.finalize_theorem(frechet_neg_v1()))
 }
-
-///|
-let frechet_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_neg")
 
 ///|
 /// `Multivariate_taylor.frechet_neg`
 pub fn frechet_neg_v2() -> @kernel.Thm {
-  frechet_neg_v2_c.get()
+  thm_store.get("frechet_neg#v2")
 }
 
 ///|
 /// frechet_scale
 fn step_72() -> Unit raise {
-  frechet_scale_v2_c.set(@sections.finalize_theorem(frechet_scale_v1()))
+  thm_store.set("frechet_scale#v2", @sections.finalize_theorem(frechet_scale_v1()))
 }
-
-///|
-let frechet_scale_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_scale")
 
 ///|
 /// `Multivariate_taylor.frechet_scale`
 pub fn frechet_scale_v2() -> @kernel.Thm {
-  frechet_scale_v2_c.get()
+  thm_store.get("frechet_scale#v2")
 }
 
 ///|
 /// frechet_add
 fn step_73() -> Unit raise {
-  frechet_add_v2_c.set(@sections.finalize_theorem(frechet_add_v1()))
+  thm_store.set("frechet_add#v2", @sections.finalize_theorem(frechet_add_v1()))
 }
-
-///|
-let frechet_add_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_add")
 
 ///|
 /// `Multivariate_taylor.frechet_add`
 pub fn frechet_add_v2() -> @kernel.Thm {
-  frechet_add_v2_c.get()
+  thm_store.get("frechet_add#v2")
 }
 
 ///|
 /// frechet_sub
 fn step_74() -> Unit raise {
-  frechet_sub_v2_c.set(@sections.finalize_theorem(frechet_sub_v1()))
+  thm_store.set("frechet_sub#v2", @sections.finalize_theorem(frechet_sub_v1()))
 }
-
-///|
-let frechet_sub_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_sub")
 
 ///|
 /// `Multivariate_taylor.frechet_sub`
 pub fn frechet_sub_v2() -> @kernel.Thm {
-  frechet_sub_v2_c.get()
+  thm_store.get("frechet_sub#v2")
 }
 
 ///|
 /// differentiable_compose_at
 fn step_75() -> Unit raise {
-  differentiable_compose_at_v1_c.set(@sections.finalize_theorem(differentiable_compose_at()))
+  thm_store.set("differentiable_compose_at#v1", @sections.finalize_theorem(differentiable_compose_at()))
 }
-
-///|
-let differentiable_compose_at_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_compose_at")
 
 ///|
 /// `Multivariate_taylor.differentiable_compose_at`
 pub fn differentiable_compose_at_v1() -> @kernel.Thm {
-  differentiable_compose_at_v1_c.get()
+  thm_store.get("differentiable_compose_at#v1")
 }
 
 ///|
 /// jacobian_compose
 fn step_76() -> Unit raise {
-  jacobian_compose_v1_c.set(@sections.finalize_theorem(jacobian_compose()))
+  thm_store.set("jacobian_compose#v1", @sections.finalize_theorem(jacobian_compose()))
 }
-
-///|
-let jacobian_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("jacobian_compose")
 
 ///|
 /// `Multivariate_taylor.jacobian_compose`
 pub fn jacobian_compose_v1() -> @kernel.Thm {
-  jacobian_compose_v1_c.get()
+  thm_store.get("jacobian_compose#v1")
 }
 
 ///|
 /// frechet_eq_jacobian
 fn step_77() -> Unit raise {
-  frechet_eq_jacobian_v1_c.set(@sections.finalize_theorem(frechet_eq_jacobian()))
+  thm_store.set("frechet_eq_jacobian#v1", @sections.finalize_theorem(frechet_eq_jacobian()))
 }
-
-///|
-let frechet_eq_jacobian_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_eq_jacobian")
 
 ///|
 /// `Multivariate_taylor.frechet_eq_jacobian`
 pub fn frechet_eq_jacobian_v1() -> @kernel.Thm {
-  frechet_eq_jacobian_v1_c.get()
+  thm_store.get("frechet_eq_jacobian#v1")
 }
 
 ///|
 /// REAL_LET_MUL2
 fn step_78() -> Unit raise {
-  real_let_mul2_v2_c.set(@sections.finalize_theorem(real_let_mul2_v1()))
+  thm_store.set("REAL_LET_MUL2#v2", @sections.finalize_theorem(real_let_mul2_v1()))
 }
-
-///|
-let real_let_mul2_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LET_MUL2")
 
 ///|
 /// `Multivariate_taylor.REAL_LET_MUL2`
 pub fn real_let_mul2_v2() -> @kernel.Thm {
-  real_let_mul2_v2_c.get()
+  thm_store.get("REAL_LET_MUL2#v2")
 }
 
 ///|
 /// has_derivative_x12
 fn step_79() -> Unit raise {
-  has_derivative_x12_v2_c.set(@sections.finalize_theorem(has_derivative_x12_v1()))
+  thm_store.set("has_derivative_x12#v2", @sections.finalize_theorem(has_derivative_x12_v1()))
 }
-
-///|
-let has_derivative_x12_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_x12")
 
 ///|
 /// `Multivariate_taylor.has_derivative_x12`
 pub fn has_derivative_x12_v2() -> @kernel.Thm {
-  has_derivative_x12_v2_c.get()
+  thm_store.get("has_derivative_x12#v2")
 }
 
 ///|
 /// lambda_eq_vsum
 fn step_80() -> Unit raise {
-  lambda_eq_vsum_v2_c.set(@sections.finalize_theorem(lambda_eq_vsum_v1()))
+  thm_store.set("lambda_eq_vsum#v2", @sections.finalize_theorem(lambda_eq_vsum_v1()))
 }
-
-///|
-let lambda_eq_vsum_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lambda_eq_vsum")
 
 ///|
 /// `Multivariate_taylor.lambda_eq_vsum`
 pub fn lambda_eq_vsum_v2() -> @kernel.Thm {
-  lambda_eq_vsum_v2_c.get()
+  thm_store.get("lambda_eq_vsum#v2")
 }
 
 ///|
 /// has_derivative_lambda
 fn step_81() -> Unit raise {
-  has_derivative_lambda_v2_c.set(@sections.finalize_theorem(has_derivative_lambda_v1()))
+  thm_store.set("has_derivative_lambda#v2", @sections.finalize_theorem(has_derivative_lambda_v1()))
 }
-
-///|
-let has_derivative_lambda_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_lambda")
 
 ///|
 /// `Multivariate_taylor.has_derivative_lambda`
 pub fn has_derivative_lambda_v2() -> @kernel.Thm {
-  has_derivative_lambda_v2_c.get()
+  thm_store.get("has_derivative_lambda#v2")
 }
 
 ///|
 /// vector2_eq_lambda
 fn step_82() -> Unit raise {
-  vector2_eq_lambda_v2_c.set(@sections.finalize_theorem(vector2_eq_lambda_v1()))
+  thm_store.set("vector2_eq_lambda#v2", @sections.finalize_theorem(vector2_eq_lambda_v1()))
 }
-
-///|
-let vector2_eq_lambda_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("vector2_eq_lambda")
 
 ///|
 /// `Multivariate_taylor.vector2_eq_lambda`
 pub fn vector2_eq_lambda_v2() -> @kernel.Thm {
-  vector2_eq_lambda_v2_c.get()
+  thm_store.get("vector2_eq_lambda#v2")
 }
 
 ///|
 /// has_derivative_vector2
 fn step_83() -> Unit raise {
-  has_derivative_vector2_v2_c.set(@sections.finalize_theorem(has_derivative_vector2_v1()))
+  thm_store.set("has_derivative_vector2#v2", @sections.finalize_theorem(has_derivative_vector2_v1()))
 }
-
-///|
-let has_derivative_vector2_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_vector2")
 
 ///|
 /// `Multivariate_taylor.has_derivative_vector2`
 pub fn has_derivative_vector2_v2() -> @kernel.Thm {
-  has_derivative_vector2_v2_c.get()
+  thm_store.get("has_derivative_vector2#v2")
 }
 
 ///|
 /// has_derivative_mul
 fn step_84() -> Unit raise {
-  has_derivative_mul_v2_c.set(@sections.finalize_theorem(has_derivative_mul_v1()))
+  thm_store.set("has_derivative_mul#v2", @sections.finalize_theorem(has_derivative_mul_v1()))
 }
-
-///|
-let has_derivative_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_mul")
 
 ///|
 /// `Multivariate_taylor.has_derivative_mul`
 pub fn has_derivative_mul_v2() -> @kernel.Thm {
-  has_derivative_mul_v2_c.get()
+  thm_store.get("has_derivative_mul#v2")
 }
 
 ///|
 /// f_eq_lift_drop
 fn step_85() -> Unit raise {
-  f_eq_lift_drop_v2_c.set(@sections.finalize_theorem(f_eq_lift_drop_v1()))
+  thm_store.set("f_eq_lift_drop#v2", @sections.finalize_theorem(f_eq_lift_drop_v1()))
 }
-
-///|
-let f_eq_lift_drop_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_eq_lift_drop")
 
 ///|
 /// `Multivariate_taylor.f_eq_lift_drop`
 pub fn f_eq_lift_drop_v2() -> @kernel.Thm {
-  f_eq_lift_drop_v2_c.get()
+  thm_store.get("f_eq_lift_drop#v2")
 }
 
 ///|
 /// differentiable_mul
 fn step_86() -> Unit raise {
-  differentiable_mul_v2_c.set(@sections.finalize_theorem(differentiable_mul_v1()))
+  thm_store.set("differentiable_mul#v2", @sections.finalize_theorem(differentiable_mul_v1()))
 }
-
-///|
-let differentiable_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_mul")
 
 ///|
 /// `Multivariate_taylor.differentiable_mul`
 pub fn differentiable_mul_v2() -> @kernel.Thm {
-  differentiable_mul_v2_c.get()
+  thm_store.get("differentiable_mul#v2")
 }
 
 ///|
 /// frechet_mul
 fn step_87() -> Unit raise {
-  frechet_mul_v2_c.set(@sections.finalize_theorem(frechet_mul_v1()))
+  thm_store.set("frechet_mul#v2", @sections.finalize_theorem(frechet_mul_v1()))
 }
-
-///|
-let frechet_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_mul")
 
 ///|
 /// `Multivariate_taylor.frechet_mul`
 pub fn frechet_mul_v2() -> @kernel.Thm {
-  frechet_mul_v2_c.get()
+  thm_store.get("frechet_mul#v2")
 }
 
 ///|
@@ -2981,16 +2756,13 @@ fn step_90() -> Unit raise {
   let t1900 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1683 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff_h", @list.List([])), (x1682 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x1682), x1683), (x1685 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff_f", @list.List([])), (x1684 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x1684), x1685)), @tactics.beta_tac), t1692)
   let t1681 = @ssreflect.move_(@list.List(["diff_h"]))
   let t1901 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["diff_f"]))), t1681), t1900, t1899, t1898, t1897, t1896, t1895, (x1748 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot(1L, t1747, x1748), t1894, t1893, t1892, t1891, t1890, t1889, t1888])
-  real_derivative_compose_frechet_c.set(@sections.section_proof(@list.List(["f", "h", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((h : (Real) -> Cart[Real, _])((t : Real)))) → differentiable(o(h, drop), at(lift(t))) → has_real_derivative(o(f, h), o(drop, o(o(frechet_derivative(o(lift, f), at(h(t))), frechet_derivative(o(h, drop), at(lift(t)))), lift), real_of_num(1)), atreal(t))"), t1901))
+  thm_store.set("real_derivative_compose_frechet", @sections.section_proof(@list.List(["f", "h", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((h : (Real) -> Cart[Real, _])((t : Real)))) → differentiable(o(h, drop), at(lift(t))) → has_real_derivative(o(f, h), o(drop, o(o(frechet_derivative(o(lift, f), at(h(t))), frechet_derivative(o(h, drop), at(lift(t)))), lift), real_of_num(1)), atreal(t))"), t1901))
 }
-
-///|
-let real_derivative_compose_frechet_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_derivative_compose_frechet")
 
 ///|
 /// `Multivariate_taylor.real_derivative_compose_frechet`
 pub fn real_derivative_compose_frechet() -> @kernel.Thm {
-  real_derivative_compose_frechet_c.get()
+  thm_store.get("real_derivative_compose_frechet")
 }
 
 ///|
@@ -3067,16 +2839,13 @@ fn step_91() -> Unit raise {
   })((x1920 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x1920)), @tactics.beta_tac)
   let t1902 = @ssreflect.move_(@list.List(["dh"]))
   let t1981 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t1902), t1980, t1979, t1978, t1977])
-  real_derivative_compose_jacobian_c.set(@sections.section_proof(@list.List(["f", "h", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((h : (Real) -> Cart[Real, _])((t : Real)))) → differentiable(o(h, drop), at(lift(t))) → has_real_derivative(o(f, h), op_dollar(op_dollar(matrix_mul(jacobian(o(lift, f), at(h(t))), jacobian(o(h, drop), at(lift(t)))), 1), 1), atreal(t))"), t1981))
+  thm_store.set("real_derivative_compose_jacobian", @sections.section_proof(@list.List(["f", "h", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((h : (Real) -> Cart[Real, _])((t : Real)))) → differentiable(o(h, drop), at(lift(t))) → has_real_derivative(o(f, h), op_dollar(op_dollar(matrix_mul(jacobian(o(lift, f), at(h(t))), jacobian(o(h, drop), at(lift(t)))), 1), 1), atreal(t))"), t1981))
 }
-
-///|
-let real_derivative_compose_jacobian_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_derivative_compose_jacobian")
 
 ///|
 /// `Multivariate_taylor.real_derivative_compose_jacobian`
 pub fn real_derivative_compose_jacobian() -> @kernel.Thm {
-  real_derivative_compose_jacobian_c.get()
+  thm_store.get("real_derivative_compose_jacobian")
 }
 
 ///|
@@ -3123,16 +2892,13 @@ fn step_92() -> Unit raise {
   })((x2000 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2000)), @tactics.beta_tac)
   let t1982 = @ssreflect.move_(@list.List(["diff_h"]))
   let t2021 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["diff_f"]))), t1982), t2020, t2019, t2018])
-  diff_imp_real_diff_c.set(@sections.section_proof(@list.List(["f", "h", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((h : (Real) -> Cart[Real, _])((t : Real)))) → differentiable(o(h, drop), at(lift(t))) → real_differentiable(o(f, h), atreal(t))"), t2021))
+  thm_store.set("diff_imp_real_diff", @sections.section_proof(@list.List(["f", "h", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((h : (Real) -> Cart[Real, _])((t : Real)))) → differentiable(o(h, drop), at(lift(t))) → real_differentiable(o(f, h), atreal(t))"), t2021))
 }
-
-///|
-let diff_imp_real_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff_imp_real_diff")
 
 ///|
 /// `Multivariate_taylor.diff_imp_real_diff`
 pub fn diff_imp_real_diff() -> @kernel.Thm {
-  diff_imp_real_diff_c.get()
+  thm_store.get("diff_imp_real_diff")
 }
 
 ///|
@@ -3206,16 +2972,13 @@ fn step_93() -> Unit raise {
       ((x2032 : @kernel.Term, x2033 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.have_gen_tac(@list.List([]), t2031, x2032, x2033))(x2034, x2035)
     }
   })))(t2049), t2087, (x2071 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_DERIVATIVE_IMP_DIFFERENTIABLE", @list.List([@derivatives.has_derivative_imp_differentiable()])), t2070, x2071), t2086])
-  diff_direction_c.set(@sections.section_proof(@list.List(["y", "e", "net"]), @term_syntax.parse_term("differentiable(o((t : Real) => vector_add((y : Cart[Real, _]), op_pct(t, (e : Cart[Real, _]))), drop), (net : Net[Cart[Real, Unit]]))"), t2088))
+  thm_store.set("diff_direction", @sections.section_proof(@list.List(["y", "e", "net"]), @term_syntax.parse_term("differentiable(o((t : Real) => vector_add((y : Cart[Real, _]), op_pct(t, (e : Cart[Real, _]))), drop), (net : Net[Cart[Real, Unit]]))"), t2088))
 }
-
-///|
-let diff_direction_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff_direction")
 
 ///|
 /// `Multivariate_taylor.diff_direction`
 pub fn diff_direction() -> @kernel.Thm {
-  diff_direction_c.get()
+  thm_store.get("diff_direction")
 }
 
 ///|
@@ -3282,16 +3045,13 @@ fn step_94() -> Unit raise {
     }
   })
   let t2152 = @list.List([@tactics.then_tac((x2094 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("f_unary_drop", @list.List([f_unary_drop_v1()])), t2093, x2094), (x2100 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("frechet_add", @list.List([frechet_add_v2()])), t2099, x2100)), t2151, t2150, t2149])
-  frechet_direction_c.set(@sections.section_proof(@list.List(["y", "e", "t"]), @term_syntax.parse_term("frechet_derivative(o((t : Real) => vector_add((y : Cart[Real, _]), op_pct(t, (e : Cart[Real, _]))), drop), at(lift((t : Real)))) == ((x : Cart[Real, Unit]) => op_pct(drop(x), e))"), t2152))
+  thm_store.set("frechet_direction", @sections.section_proof(@list.List(["y", "e", "t"]), @term_syntax.parse_term("frechet_derivative(o((t : Real) => vector_add((y : Cart[Real, _]), op_pct(t, (e : Cart[Real, _]))), drop), at(lift((t : Real)))) == ((x : Cart[Real, Unit]) => op_pct(drop(x), e))"), t2152))
 }
-
-///|
-let frechet_direction_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_direction")
 
 ///|
 /// `Multivariate_taylor.frechet_direction`
 pub fn frechet_direction() -> @kernel.Thm {
-  frechet_direction_c.get()
+  thm_store.get("frechet_direction")
 }
 
 ///|
@@ -3361,16 +3121,13 @@ fn step_95() -> Unit raise {
     })
   })((x2179 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2179)), @tactics.beta_tac)
   let t2219 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t2218, t2217])
-  real_dir_derivative_frechet_c.set(@sections.section_proof(@list.List(["f", "y", "e", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(vector_add((y : Cart[Real, _]), op_pct((t : Real), (e : Cart[Real, _]))))) → has_real_derivative(o(f, (t : Real) => vector_add(y, op_pct(t, e))), drop(frechet_derivative(o(lift, f), at(vector_add(y, op_pct(t, e))), e)), atreal(t))"), t2219))
+  thm_store.set("real_dir_derivative_frechet", @sections.section_proof(@list.List(["f", "y", "e", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(vector_add((y : Cart[Real, _]), op_pct((t : Real), (e : Cart[Real, _]))))) → has_real_derivative(o(f, (t : Real) => vector_add(y, op_pct(t, e))), drop(frechet_derivative(o(lift, f), at(vector_add(y, op_pct(t, e))), e)), atreal(t))"), t2219))
 }
-
-///|
-let real_dir_derivative_frechet_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_dir_derivative_frechet")
 
 ///|
 /// `Multivariate_taylor.real_dir_derivative_frechet`
 pub fn real_dir_derivative_frechet() -> @kernel.Thm {
-  real_dir_derivative_frechet_c.get()
+  thm_store.get("real_dir_derivative_frechet")
 }
 
 ///|
@@ -3411,16 +3168,13 @@ fn step_96() -> Unit raise {
     })
   })((x2245 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2245)), @tactics.beta_tac)
   let t2254 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t2253, t2252])
-  real_dir_derivative_jacobian_c.set(@sections.section_proof(@list.List(["f", "y", "e", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(vector_add((y : Cart[Real, _]), op_pct((t : Real), (e : Cart[Real, _]))))) → has_real_derivative(o(f, (t : Real) => vector_add(y, op_pct(t, e))), drop(matrix_vector_mul(jacobian(o(lift, f), at(vector_add(y, op_pct(t, e)))), e)), atreal(t))"), t2254))
+  thm_store.set("real_dir_derivative_jacobian", @sections.section_proof(@list.List(["f", "y", "e", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(vector_add((y : Cart[Real, _]), op_pct((t : Real), (e : Cart[Real, _]))))) → has_real_derivative(o(f, (t : Real) => vector_add(y, op_pct(t, e))), drop(matrix_vector_mul(jacobian(o(lift, f), at(vector_add(y, op_pct(t, e)))), e)), atreal(t))"), t2254))
 }
-
-///|
-let real_dir_derivative_jacobian_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_dir_derivative_jacobian")
 
 ///|
 /// `Multivariate_taylor.real_dir_derivative_jacobian`
 pub fn real_dir_derivative_jacobian() -> @kernel.Thm {
-  real_dir_derivative_jacobian_c.get()
+  thm_store.get("real_dir_derivative_jacobian")
 }
 
 ///|
@@ -3516,16 +3270,13 @@ fn step_97() -> Unit raise {
     }
   })
   let t2335 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), (x2260 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial", @list.List([partial()])), t2259, x2260)), t2334, t2333])
-  partial_eq_frechet_c.set(@sections.section_proof(@list.List(["f", "y", "i"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N]))) → partial((i : Num), f, y) == drop(frechet_derivative(o(lift, f), at(y), basis(i)))"), t2335))
+  thm_store.set("partial_eq_frechet", @sections.section_proof(@list.List(["f", "y", "i"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N]))) → partial((i : Num), f, y) == drop(frechet_derivative(o(lift, f), at(y), basis(i)))"), t2335))
 }
-
-///|
-let partial_eq_frechet_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq_frechet")
 
 ///|
 /// `Multivariate_taylor.partial_eq_frechet`
 pub fn partial_eq_frechet() -> @kernel.Thm {
-  partial_eq_frechet_c.get()
+  thm_store.get("partial_eq_frechet")
 }
 
 ///|
@@ -3566,16 +3317,13 @@ fn step_98() -> Unit raise {
   let t2370 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2343 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_eq_frechet", @list.List([partial_eq_frechet()])), t2342, x2343), t2344), (x2350 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("JACOBIAN_WORKS", @list.List([@derivatives.jacobian_works()])), t2349, x2350)), t2359), t2369)
   let t2371 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2337 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), (x2336 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2336), x2337), @tactics.beta_tac), t2370), @ssreflect.done_tac)
   let t2372 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t2371])
-  partial_eq_jacobian_c.set(@sections.section_proof(@list.List(["f", "y", "i"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((y : Cart[Real, _]))) → partial((i : Num), f, y) == drop(matrix_vector_mul(jacobian(o(lift, f), at(y)), basis(i)))"), t2372))
+  thm_store.set("partial_eq_jacobian", @sections.section_proof(@list.List(["f", "y", "i"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((y : Cart[Real, _]))) → partial((i : Num), f, y) == drop(matrix_vector_mul(jacobian(o(lift, f), at(y)), basis(i)))"), t2372))
 }
-
-///|
-let partial_eq_jacobian_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq_jacobian")
 
 ///|
 /// `Multivariate_taylor.partial_eq_jacobian`
 pub fn partial_eq_jacobian() -> @kernel.Thm {
-  partial_eq_jacobian_c.get()
+  thm_store.get("partial_eq_jacobian")
 }
 
 ///|
@@ -3601,16 +3349,13 @@ fn step_99() -> Unit raise {
     }
   })
   let t2395 = @list.List([@tactics.then_tac(@tactics.then_tac((x2378 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("IN_NUMSEG", @list.List([@iterate.in_numseg()])), t2377, x2378), t2379), t2380), t2394])
-  partial_eq_jacobian_column_c.set(@sections.section_proof(@list.List(["f", "y", "i"]), @term_syntax.parse_term("(differentiable : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (f : (Cart[Real, N]) -> Real)), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])((y : Cart[Real, N]))) → (IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y) == drop((column : (Num, Cart[Cart[Real, N], Unit]) -> Cart[Real, Unit])(i, (jacobian : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Cart[Cart[Real, N], Unit])((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, f), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])(y))))"), t2395))
+  thm_store.set("partial_eq_jacobian_column", @sections.section_proof(@list.List(["f", "y", "i"]), @term_syntax.parse_term("(differentiable : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (f : (Cart[Real, N]) -> Real)), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])((y : Cart[Real, N]))) → (IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y) == drop((column : (Num, Cart[Cart[Real, N], Unit]) -> Cart[Real, Unit])(i, (jacobian : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Cart[Cart[Real, N], Unit])((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, f), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])(y))))"), t2395))
 }
-
-///|
-let partial_eq_jacobian_column_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq_jacobian_column")
 
 ///|
 /// `Multivariate_taylor.partial_eq_jacobian_column`
 pub fn partial_eq_jacobian_column() -> @kernel.Thm {
-  partial_eq_jacobian_column_c.get()
+  thm_store.get("partial_eq_jacobian_column")
 }
 
 ///|
@@ -3635,16 +3380,13 @@ fn step_100() -> Unit raise {
   let t2416 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2402 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_eq_jacobian_column", @list.List([partial_eq_jacobian_column()])), t2401, x2402), t2403), (x2409 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("column", @list.List([@vectors.column()])), t2408, x2409)), (x2415 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("DROP_LAMBDA", @list.List([@vectors.drop_lambda()])), t2414, x2415))
   let t2396 = @ssreflect.move_(@list.List(["ineq"]))
   let t2417 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t2396), t2416), @ssreflect.done_tac)])
-  partial_eq_jacobian_entry_c.set(@sections.section_proof(@list.List(["f", "y", "i"]), @term_syntax.parse_term("(differentiable : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (f : (Cart[Real, N]) -> Real)), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])((y : Cart[Real, N]))) → (IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y) == (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], Unit], Num) -> Cart[Real, N])((jacobian : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Cart[Cart[Real, N], Unit])((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, f), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])(y)), 1), i)"), t2417))
+  thm_store.set("partial_eq_jacobian_entry", @sections.section_proof(@list.List(["f", "y", "i"]), @term_syntax.parse_term("(differentiable : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (f : (Cart[Real, N]) -> Real)), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])((y : Cart[Real, N]))) → (IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y) == (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], Unit], Num) -> Cart[Real, N])((jacobian : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Cart[Cart[Real, N], Unit])((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, f), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])(y)), 1), i)"), t2417))
 }
-
-///|
-let partial_eq_jacobian_entry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq_jacobian_entry")
 
 ///|
 /// `Multivariate_taylor.partial_eq_jacobian_entry`
 pub fn partial_eq_jacobian_entry() -> @kernel.Thm {
-  partial_eq_jacobian_entry_c.get()
+  thm_store.get("partial_eq_jacobian_entry")
 }
 
 ///|
@@ -3734,16 +3476,13 @@ fn step_103() -> Unit raise {
     }
   })
   let t2489 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ineq"]))), (x2423 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial", @list.List([partial()])), t2422, x2423)), t2488, t2487, t2486, t2485, t2484])
-  partial_eq0_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("!IN((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → partial(i, (f : (Cart[Real, _]) -> Real), (y : Cart[Real, _])) == real_of_num(0)"), t2489))
+  thm_store.set("partial_eq0", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("!IN((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → partial(i, (f : (Cart[Real, _]) -> Real), (y : Cart[Real, _])) == real_of_num(0)"), t2489))
 }
-
-///|
-let partial_eq0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq0")
 
 ///|
 /// `Multivariate_taylor.partial_eq0`
 pub fn partial_eq0() -> @kernel.Thm {
-  partial_eq0_c.get()
+  thm_store.get("partial_eq0")
 }
 
 ///|
@@ -3792,16 +3531,13 @@ fn step_104() -> Unit raise {
   })))(t2518)
   let t2490 = @ssreflect.move_(@list.List(["dg"]))
   let t2534 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t2490), t2533, t2532])
-  derivative_compose_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((g : (Real) -> Real)((x : Real)))) → real_differentiable(g, atreal(x)) → derivative(o(f, g), x) == derivative(f, g(x)) * derivative(g, x)"), t2534))
+  thm_store.set("derivative_compose", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((g : (Real) -> Real)((x : Real)))) → real_differentiable(g, atreal(x)) → derivative(o(f, g), x) == derivative(f, g(x)) * derivative(g, x)"), t2534))
 }
-
-///|
-let derivative_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose")
 
 ///|
 /// `Multivariate_taylor.derivative_compose`
 pub fn derivative_compose() -> @kernel.Thm {
-  derivative_compose_c.get()
+  thm_store.get("derivative_compose")
 }
 
 ///|
@@ -3883,16 +3619,13 @@ fn step_105() -> Unit raise {
     }
   })
   let t2617 = @list.List([@tactics.then_tac((x2540 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("IN_NUMSEG", @list.List([@iterate.in_numseg()])), t2539, x2540), t2541), t2616, t2615, t2614])
-  projection_has_derivative_c.set(@sections.section_proof(@list.List(["i", "net"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (has_derivative : ((Cart[Real, N]) -> Cart[Real, Unit], (Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)), (o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)), (net : Net[Cart[Real, N]]))"), t2617))
+  thm_store.set("projection_has_derivative", @sections.section_proof(@list.List(["i", "net"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (has_derivative : ((Cart[Real, N]) -> Cart[Real, Unit], (Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)), (o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)), (net : Net[Cart[Real, N]]))"), t2617))
 }
-
-///|
-let projection_has_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projection_has_derivative")
 
 ///|
 /// `Multivariate_taylor.projection_has_derivative`
 pub fn projection_has_derivative() -> @kernel.Thm {
-  projection_has_derivative_c.get()
+  thm_store.get("projection_has_derivative")
 }
 
 ///|
@@ -3940,16 +3673,13 @@ fn step_106() -> Unit raise {
     }
   })
   let t2654 = @list.List([@tactics.then_tac(@tactics.then_tac((x2623 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("differentiable", @list.List([@derivatives.differentiable()])), t2622, x2623), t2647), t2648), t2653])
-  projection_diff_c.set(@sections.section_proof(@list.List(["i", "net"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (differentiable : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)), (net : Net[Cart[Real, N]]))"), t2654))
+  thm_store.set("projection_diff", @sections.section_proof(@list.List(["i", "net"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (differentiable : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)), (net : Net[Cart[Real, N]]))"), t2654))
 }
-
-///|
-let projection_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projection_diff")
 
 ///|
 /// `Multivariate_taylor.projection_diff`
 pub fn projection_diff() -> @kernel.Thm {
-  projection_diff_c.get()
+  thm_store.get("projection_diff")
 }
 
 ///|
@@ -3972,16 +3702,13 @@ fn step_107() -> Unit raise {
     }
   })
   let t2672 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ineq"]))), (x2660 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t2659, x2660)), (x2664 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FRECHET_DERIVATIVE_AT", @list.List([@derivatives.frechet_derivative_at()])), t2663, x2664)), t2671])
-  frechet_projection_c.set(@sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (frechet_derivative : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]], Cart[Real, N]) -> Cart[Real, Unit])((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])((x : Cart[Real, N]))) == (o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, i))"), t2672))
+  thm_store.set("frechet_projection", @sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (frechet_derivative : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]], Cart[Real, N]) -> Cart[Real, Unit])((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])((x : Cart[Real, N]))) == (o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, i))"), t2672))
 }
-
-///|
-let frechet_projection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_projection")
 
 ///|
 /// `Multivariate_taylor.frechet_projection`
 pub fn frechet_projection() -> @kernel.Thm {
-  frechet_projection_c.get()
+  thm_store.get("frechet_projection")
 }
 
 ///|
@@ -4130,16 +3857,13 @@ fn step_108() -> Unit raise {
   })))(t2701)
   let t2673 = @ssreflect.move_(@list.List(["dh"]))
   let t2818 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ineq"]))), t2673), t2817, t2816, t2815, t2814, t2813, t2812, t2811])
-  has_derivative_vector_frechet_c.set(@sections.section_proof(@list.List(["h", "t", "i"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (differentiable : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Bool)((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])((h : (Real) -> Cart[Real, N]), drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift((t : Real)))) → has_real_derivative((s : Real) => (op_dollar : (Cart[Real, N], Num) -> Real)(h(s), i), (op_dollar : (Cart[Real, N], Num) -> Real)((frechet_derivative : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]], Cart[Real, Unit]) -> Cart[Real, N])((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])(h, drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift(t)), lift(real_of_num(1))), i), atreal(t))"), t2818))
+  thm_store.set("has_derivative_vector_frechet", @sections.section_proof(@list.List(["h", "t", "i"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (differentiable : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Bool)((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])((h : (Real) -> Cart[Real, N]), drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift((t : Real)))) → has_real_derivative((s : Real) => (op_dollar : (Cart[Real, N], Num) -> Real)(h(s), i), (op_dollar : (Cart[Real, N], Num) -> Real)((frechet_derivative : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]], Cart[Real, Unit]) -> Cart[Real, N])((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])(h, drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift(t)), lift(real_of_num(1))), i), atreal(t))"), t2818))
 }
-
-///|
-let has_derivative_vector_frechet_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_vector_frechet")
 
 ///|
 /// `Multivariate_taylor.has_derivative_vector_frechet`
 pub fn has_derivative_vector_frechet() -> @kernel.Thm {
-  has_derivative_vector_frechet_c.get()
+  thm_store.get("has_derivative_vector_frechet")
 }
 
 ///|
@@ -4291,16 +4015,13 @@ fn step_109() -> Unit raise {
   })((x2837 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2837)), @tactics.beta_tac)
   let t2819 = @ssreflect.move_(@list.List(["dh"]))
   let t2970 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ineq"]))), t2819), t2969, t2968, t2967, t2966, t2965, t2964, t2963, t2962])
-  has_derivative_vector_jacobian_c.set(@sections.section_proof(@list.List(["h", "t", "i"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (differentiable : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Bool)((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])((h : (Real) -> Cart[Real, N]), drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift((t : Real)))) → has_real_derivative((s : Real) => (op_dollar : (Cart[Real, N], Num) -> Real)(h(s), i), (op_dollar : (Cart[Real, Unit], Num) -> Real)((op_dollar : (Cart[Cart[Real, Unit], N], Num) -> Cart[Real, Unit])((jacobian : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Cart[Cart[Real, Unit], N])((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])(h, drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift(t))), i), 1), atreal(t))"), t2970))
+  thm_store.set("has_derivative_vector_jacobian", @sections.section_proof(@list.List(["h", "t", "i"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (differentiable : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Bool)((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])((h : (Real) -> Cart[Real, N]), drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift((t : Real)))) → has_real_derivative((s : Real) => (op_dollar : (Cart[Real, N], Num) -> Real)(h(s), i), (op_dollar : (Cart[Real, Unit], Num) -> Real)((op_dollar : (Cart[Cart[Real, Unit], N], Num) -> Cart[Real, Unit])((jacobian : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Cart[Cart[Real, Unit], N])((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])(h, drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift(t))), i), 1), atreal(t))"), t2970))
 }
-
-///|
-let has_derivative_vector_jacobian_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_vector_jacobian")
 
 ///|
 /// `Multivariate_taylor.has_derivative_vector_jacobian`
 pub fn has_derivative_vector_jacobian() -> @kernel.Thm {
-  has_derivative_vector_jacobian_c.get()
+  thm_store.get("has_derivative_vector_jacobian")
 }
 
 ///|
@@ -4318,16 +4039,13 @@ fn step_110() -> Unit raise {
   })
   let t2971 = @ssreflect.move_(@list.List(["dh"]))
   let t2982 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ineq"]))), t2971), (x2975 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([@taylor_interval_compiled.derivative_unique_v1()])), t2974, x2975)), (x2981 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_derivative_vector_jacobian", @list.List([has_derivative_vector_jacobian()])), t2980, x2981)), @ssreflect.done_tac)])
-  derivative_vector_jacobian_c.set(@sections.section_proof(@list.List(["h", "t", "i"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (differentiable : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Bool)((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])((h : (Real) -> Cart[Real, N]), drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift((t : Real)))) → derivative((s : Real) => (op_dollar : (Cart[Real, N], Num) -> Real)(h(s), i), t) == (op_dollar : (Cart[Real, Unit], Num) -> Real)((op_dollar : (Cart[Cart[Real, Unit], N], Num) -> Cart[Real, Unit])((jacobian : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Cart[Cart[Real, Unit], N])((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])(h, drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift(t))), i), 1)"), t2982))
+  thm_store.set("derivative_vector_jacobian", @sections.section_proof(@list.List(["h", "t", "i"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (differentiable : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Bool)((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])((h : (Real) -> Cart[Real, N]), drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift((t : Real)))) → derivative((s : Real) => (op_dollar : (Cart[Real, N], Num) -> Real)(h(s), i), t) == (op_dollar : (Cart[Real, Unit], Num) -> Real)((op_dollar : (Cart[Cart[Real, Unit], N], Num) -> Cart[Real, Unit])((jacobian : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Cart[Cart[Real, Unit], N])((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])(h, drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift(t))), i), 1)"), t2982))
 }
-
-///|
-let derivative_vector_jacobian_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_vector_jacobian")
 
 ///|
 /// `Multivariate_taylor.derivative_vector_jacobian`
 pub fn derivative_vector_jacobian() -> @kernel.Thm {
-  derivative_vector_jacobian_c.get()
+  thm_store.get("derivative_vector_jacobian")
 }
 
 ///|
@@ -4473,16 +4191,13 @@ fn step_111() -> Unit raise {
   })((x3001 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x3001)), @tactics.beta_tac)
   let t2983 = @ssreflect.move_(@list.List(["dh"]))
   let t3127 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t2983), t3126, t3125, t3124, (x3038 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lhs_def", @list.List([])), (x3037 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t3036, x3037), x3038), t3123, t3122, t3121, t3120])
-  real_derivative_compose_partial_c.set(@sections.section_proof(@list.List(["f", "h", "t"]), @term_syntax.parse_term("(differentiable : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (f : (Cart[Real, N]) -> Real)), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])((h : (Real) -> Cart[Real, N])((t : Real)))) → (differentiable : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Bool)((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])(h, drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift(t))) → has_real_derivative((o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)(f, h), (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, h(t)) * derivative((s : Real) => (op_dollar : (Cart[Real, N], Num) -> Real)(h(s), i), t)), atreal(t))"), t3127))
+  thm_store.set("real_derivative_compose_partial", @sections.section_proof(@list.List(["f", "h", "t"]), @term_syntax.parse_term("(differentiable : ((Cart[Real, N]) -> Cart[Real, Unit], Net[Cart[Real, N]]) -> Bool)((o : ((Real) -> Cart[Real, Unit], (Cart[Real, N]) -> Real, Cart[Real, N]) -> Cart[Real, Unit])(lift, (f : (Cart[Real, N]) -> Real)), (at : (Cart[Real, N]) -> Net[Cart[Real, N]])((h : (Real) -> Cart[Real, N])((t : Real)))) → (differentiable : ((Cart[Real, Unit]) -> Cart[Real, N], Net[Cart[Real, Unit]]) -> Bool)((o : ((Real) -> Cart[Real, N], (Cart[Real, Unit]) -> Real, Cart[Real, Unit]) -> Cart[Real, N])(h, drop), (at : (Cart[Real, Unit]) -> Net[Cart[Real, Unit]])(lift(t))) → has_real_derivative((o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)(f, h), (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, h(t)) * derivative((s : Real) => (op_dollar : (Cart[Real, N], Num) -> Real)(h(s), i), t)), atreal(t))"), t3127))
 }
-
-///|
-let real_derivative_compose_partial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_derivative_compose_partial")
 
 ///|
 /// `Multivariate_taylor.real_derivative_compose_partial`
 pub fn real_derivative_compose_partial() -> @kernel.Thm {
-  real_derivative_compose_partial_c.get()
+  thm_store.get("real_derivative_compose_partial")
 }
 
 ///|
@@ -4609,16 +4324,13 @@ fn step_112() -> Unit raise {
     })
   })((x3161 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x3161)), @tactics.beta_tac)
   let t3250 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t3249, t3248, t3247, t3246, t3245, t3244])
-  real_dir_derivative_partial_c.set(@sections.section_proof(@list.List(["f", "e", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(vector_add((y : Cart[Real, _]), op_pct((t : Real), (e : Cart[Real, _]))))) → has_real_derivative(o(f, (t : Real) => vector_add(y, op_pct(t, e))), sum(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => real_mul(op_dollar(e, i), o(partial(i, f), (t : Real) => vector_add(y, op_pct(t, e)), t))), atreal(t))"), t3250))
+  thm_store.set("real_dir_derivative_partial", @sections.section_proof(@list.List(["f", "e", "t"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(vector_add((y : Cart[Real, _]), op_pct((t : Real), (e : Cart[Real, _]))))) → has_real_derivative(o(f, (t : Real) => vector_add(y, op_pct(t, e))), sum(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => real_mul(op_dollar(e, i), o(partial(i, f), (t : Real) => vector_add(y, op_pct(t, e)), t))), atreal(t))"), t3250))
 }
-
-///|
-let real_dir_derivative_partial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_dir_derivative_partial")
 
 ///|
 /// `Multivariate_taylor.real_dir_derivative_partial`
 pub fn real_dir_derivative_partial() -> @kernel.Thm {
-  real_dir_derivative_partial_c.get()
+  thm_store.get("real_dir_derivative_partial")
 }
 
 ///|
@@ -4698,16 +4410,13 @@ fn step_115() -> Unit raise {
   })
   let t3277 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x3256 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial", @list.List([partial()])), t3255, x3256)), (x3263 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("o_ASSOC", @list.List([@trivia.o_assoc()])), (x3262 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t3261, x3262), x3263)), (x3269 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_compose", @list.List([derivative_compose()])), t3268, x3269)), t3276), @ssreflect.simp_tac)
   let t3323 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["du"]))), t3277), t3322, t3321])
-  partial_uni_compose_c.set(@sections.section_proof(@list.List(["u"]), @term_syntax.parse_term("real_differentiable((u : (Real) -> Real), atreal((f : (Cart[Real, _]) -> Real)((y : Cart[Real, _])))) → partial((i : Num), o(u, f), y) == derivative(u, f(y)) * partial(i, f, y)"), t3323))
+  thm_store.set("partial_uni_compose", @sections.section_proof(@list.List(["u"]), @term_syntax.parse_term("real_differentiable((u : (Real) -> Real), atreal((f : (Cart[Real, _]) -> Real)((y : Cart[Real, _])))) → partial((i : Num), o(u, f), y) == derivative(u, f(y)) * partial(i, f, y)"), t3323))
 }
-
-///|
-let partial_uni_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_uni_compose")
 
 ///|
 /// `Multivariate_taylor.partial_uni_compose`
 pub fn partial_uni_compose() -> @kernel.Thm {
-  partial_uni_compose_c.get()
+  thm_store.get("partial_uni_compose")
 }
 
 ///|
@@ -4746,16 +4455,13 @@ fn step_116() -> Unit raise {
     }
   })
   let t3360 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x3329 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_eq_frechet", @list.List([partial_eq_frechet()])), t3328, x3329)), t3336), t3343), t3344), t3351), t3359), @ssreflect.done_tac)])
-  partial_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, _]) => -(f : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _])) == -partial(i, f, y)"), t3360))
+  thm_store.set("partial_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, _]) => -(f : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _])) == -partial(i, f, y)"), t3360))
 }
-
-///|
-let partial_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_neg")
 
 ///|
 /// `Multivariate_taylor.partial_neg`
 pub fn partial_neg() -> @kernel.Thm {
-  partial_neg_c.get()
+  thm_store.get("partial_neg")
 }
 
 ///|
@@ -4797,16 +4503,13 @@ fn step_117() -> Unit raise {
     }
   })
   let t3401 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x3366 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_eq_frechet", @list.List([partial_eq_frechet()])), t3365, x3366)), t3373), t3380), t3381), t3388), t3393), t3400])
-  partial_scale_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, _]) => (c : Real) * (f : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _])) == c * partial(i, f, y)"), t3401))
+  thm_store.set("partial_scale", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, _]) => (c : Real) * (f : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _])) == c * partial(i, f, y)"), t3401))
 }
-
-///|
-let partial_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_scale")
 
 ///|
 /// `Multivariate_taylor.partial_scale`
 pub fn partial_scale() -> @kernel.Thm {
-  partial_scale_c.get()
+  thm_store.get("partial_scale")
 }
 
 ///|
@@ -4854,16 +4557,13 @@ fn step_119() -> Unit raise {
     }
   })
   let t3442 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x3407 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_eq_frechet", @list.List([partial_eq_frechet()])), t3406, x3407)), t3414), t3421), t3422), t3429), t3434), t3441])
-  partial_add_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) + (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _])) == partial(i, f, y) + partial(i, g, y)"), t3442))
+  thm_store.set("partial_add", @sections.section_proof(@list.List([]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) + (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _])) == partial(i, f, y) + partial(i, g, y)"), t3442))
 }
-
-///|
-let partial_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_add")
 
 ///|
 /// `Multivariate_taylor.partial_add`
 pub fn partial_add() -> @kernel.Thm {
-  partial_add_c.get()
+  thm_store.get("partial_add")
 }
 
 ///|
@@ -4905,16 +4605,13 @@ fn step_120() -> Unit raise {
     }
   })
   let t3483 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x3448 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_eq_frechet", @list.List([partial_eq_frechet()])), t3447, x3448)), t3455), t3462), t3463), t3470), t3475), t3482])
-  partial_sub_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) - (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _])) == partial(i, f, y) - partial(i, g, y)"), t3483))
+  thm_store.set("partial_sub", @sections.section_proof(@list.List([]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) - (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _])) == partial(i, f, y) - partial(i, g, y)"), t3483))
 }
-
-///|
-let partial_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_sub")
 
 ///|
 /// `Multivariate_taylor.partial_sub`
 pub fn partial_sub() -> @kernel.Thm {
-  partial_sub_c.get()
+  thm_store.get("partial_sub")
 }
 
 ///|
@@ -5090,421 +4787,337 @@ fn step_121() -> Unit raise {
     }
   })
   let t3670 = @list.List([@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x3489 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial", @list.List([partial()])), t3488, x3489)), t3496), t3669, t3668, (x3531 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), (x3530 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_mul", @list.List([@taylor_interval_compiled.derivative_mul_v2()])), t3529, x3530), x3531), t3667, t3666, t3665, t3664, t3663])
-  partial_mul_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) * (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _])) == partial(i, f, y) * g(y) + f(y) * partial(i, g, y)"), t3670))
+  thm_store.set("partial_mul", @sections.section_proof(@list.List([]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) * (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _])) == partial(i, f, y) * g(y) + f(y) * partial(i, g, y)"), t3670))
 }
-
-///|
-let partial_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_mul")
 
 ///|
 /// `Multivariate_taylor.partial_mul`
 pub fn partial_mul() -> @kernel.Thm {
-  partial_mul_c.get()
+  thm_store.get("partial_mul")
 }
 
 ///|
 /// real_derivative_compose_frechet
 fn step_122() -> Unit raise {
-  real_derivative_compose_frechet_v1_c.set(@sections.finalize_theorem(real_derivative_compose_frechet()))
+  thm_store.set("real_derivative_compose_frechet#v1", @sections.finalize_theorem(real_derivative_compose_frechet()))
 }
-
-///|
-let real_derivative_compose_frechet_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_derivative_compose_frechet")
 
 ///|
 /// `Multivariate_taylor.real_derivative_compose_frechet`
 pub fn real_derivative_compose_frechet_v1() -> @kernel.Thm {
-  real_derivative_compose_frechet_v1_c.get()
+  thm_store.get("real_derivative_compose_frechet#v1")
 }
 
 ///|
 /// real_derivative_compose_jacobian
 fn step_123() -> Unit raise {
-  real_derivative_compose_jacobian_v1_c.set(@sections.finalize_theorem(real_derivative_compose_jacobian()))
+  thm_store.set("real_derivative_compose_jacobian#v1", @sections.finalize_theorem(real_derivative_compose_jacobian()))
 }
-
-///|
-let real_derivative_compose_jacobian_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_derivative_compose_jacobian")
 
 ///|
 /// `Multivariate_taylor.real_derivative_compose_jacobian`
 pub fn real_derivative_compose_jacobian_v1() -> @kernel.Thm {
-  real_derivative_compose_jacobian_v1_c.get()
+  thm_store.get("real_derivative_compose_jacobian#v1")
 }
 
 ///|
 /// diff_imp_real_diff
 fn step_124() -> Unit raise {
-  diff_imp_real_diff_v1_c.set(@sections.finalize_theorem(diff_imp_real_diff()))
+  thm_store.set("diff_imp_real_diff#v1", @sections.finalize_theorem(diff_imp_real_diff()))
 }
-
-///|
-let diff_imp_real_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff_imp_real_diff")
 
 ///|
 /// `Multivariate_taylor.diff_imp_real_diff`
 pub fn diff_imp_real_diff_v1() -> @kernel.Thm {
-  diff_imp_real_diff_v1_c.get()
+  thm_store.get("diff_imp_real_diff#v1")
 }
 
 ///|
 /// diff_direction
 fn step_125() -> Unit raise {
-  diff_direction_v1_c.set(@sections.finalize_theorem(diff_direction()))
+  thm_store.set("diff_direction#v1", @sections.finalize_theorem(diff_direction()))
 }
-
-///|
-let diff_direction_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff_direction")
 
 ///|
 /// `Multivariate_taylor.diff_direction`
 pub fn diff_direction_v1() -> @kernel.Thm {
-  diff_direction_v1_c.get()
+  thm_store.get("diff_direction#v1")
 }
 
 ///|
 /// frechet_direction
 fn step_126() -> Unit raise {
-  frechet_direction_v1_c.set(@sections.finalize_theorem(frechet_direction()))
+  thm_store.set("frechet_direction#v1", @sections.finalize_theorem(frechet_direction()))
 }
-
-///|
-let frechet_direction_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_direction")
 
 ///|
 /// `Multivariate_taylor.frechet_direction`
 pub fn frechet_direction_v1() -> @kernel.Thm {
-  frechet_direction_v1_c.get()
+  thm_store.get("frechet_direction#v1")
 }
 
 ///|
 /// real_dir_derivative_frechet
 fn step_127() -> Unit raise {
-  real_dir_derivative_frechet_v1_c.set(@sections.finalize_theorem(real_dir_derivative_frechet()))
+  thm_store.set("real_dir_derivative_frechet#v1", @sections.finalize_theorem(real_dir_derivative_frechet()))
 }
-
-///|
-let real_dir_derivative_frechet_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_dir_derivative_frechet")
 
 ///|
 /// `Multivariate_taylor.real_dir_derivative_frechet`
 pub fn real_dir_derivative_frechet_v1() -> @kernel.Thm {
-  real_dir_derivative_frechet_v1_c.get()
+  thm_store.get("real_dir_derivative_frechet#v1")
 }
 
 ///|
 /// real_dir_derivative_jacobian
 fn step_128() -> Unit raise {
-  real_dir_derivative_jacobian_v1_c.set(@sections.finalize_theorem(real_dir_derivative_jacobian()))
+  thm_store.set("real_dir_derivative_jacobian#v1", @sections.finalize_theorem(real_dir_derivative_jacobian()))
 }
-
-///|
-let real_dir_derivative_jacobian_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_dir_derivative_jacobian")
 
 ///|
 /// `Multivariate_taylor.real_dir_derivative_jacobian`
 pub fn real_dir_derivative_jacobian_v1() -> @kernel.Thm {
-  real_dir_derivative_jacobian_v1_c.get()
+  thm_store.get("real_dir_derivative_jacobian#v1")
 }
 
 ///|
 /// partial_eq_frechet
 fn step_129() -> Unit raise {
-  partial_eq_frechet_v1_c.set(@sections.finalize_theorem(partial_eq_frechet()))
+  thm_store.set("partial_eq_frechet#v1", @sections.finalize_theorem(partial_eq_frechet()))
 }
-
-///|
-let partial_eq_frechet_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq_frechet")
 
 ///|
 /// `Multivariate_taylor.partial_eq_frechet`
 pub fn partial_eq_frechet_v1() -> @kernel.Thm {
-  partial_eq_frechet_v1_c.get()
+  thm_store.get("partial_eq_frechet#v1")
 }
 
 ///|
 /// partial_eq_jacobian
 fn step_130() -> Unit raise {
-  partial_eq_jacobian_v1_c.set(@sections.finalize_theorem(partial_eq_jacobian()))
+  thm_store.set("partial_eq_jacobian#v1", @sections.finalize_theorem(partial_eq_jacobian()))
 }
-
-///|
-let partial_eq_jacobian_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq_jacobian")
 
 ///|
 /// `Multivariate_taylor.partial_eq_jacobian`
 pub fn partial_eq_jacobian_v1() -> @kernel.Thm {
-  partial_eq_jacobian_v1_c.get()
+  thm_store.get("partial_eq_jacobian#v1")
 }
 
 ///|
 /// partial_eq_jacobian_column
 fn step_131() -> Unit raise {
-  partial_eq_jacobian_column_v1_c.set(@sections.finalize_theorem(partial_eq_jacobian_column()))
+  thm_store.set("partial_eq_jacobian_column#v1", @sections.finalize_theorem(partial_eq_jacobian_column()))
 }
-
-///|
-let partial_eq_jacobian_column_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq_jacobian_column")
 
 ///|
 /// `Multivariate_taylor.partial_eq_jacobian_column`
 pub fn partial_eq_jacobian_column_v1() -> @kernel.Thm {
-  partial_eq_jacobian_column_v1_c.get()
+  thm_store.get("partial_eq_jacobian_column#v1")
 }
 
 ///|
 /// partial_eq_jacobian_entry
 fn step_132() -> Unit raise {
-  partial_eq_jacobian_entry_v1_c.set(@sections.finalize_theorem(partial_eq_jacobian_entry()))
+  thm_store.set("partial_eq_jacobian_entry#v1", @sections.finalize_theorem(partial_eq_jacobian_entry()))
 }
-
-///|
-let partial_eq_jacobian_entry_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq_jacobian_entry")
 
 ///|
 /// `Multivariate_taylor.partial_eq_jacobian_entry`
 pub fn partial_eq_jacobian_entry_v1() -> @kernel.Thm {
-  partial_eq_jacobian_entry_v1_c.get()
+  thm_store.get("partial_eq_jacobian_entry#v1")
 }
 
 ///|
 /// partial_eq0
 fn step_133() -> Unit raise {
-  partial_eq0_v1_c.set(@sections.finalize_theorem(partial_eq0()))
+  thm_store.set("partial_eq0#v1", @sections.finalize_theorem(partial_eq0()))
 }
-
-///|
-let partial_eq0_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq0")
 
 ///|
 /// `Multivariate_taylor.partial_eq0`
 pub fn partial_eq0_v1() -> @kernel.Thm {
-  partial_eq0_v1_c.get()
+  thm_store.get("partial_eq0#v1")
 }
 
 ///|
 /// derivative_compose
 fn step_134() -> Unit raise {
-  derivative_compose_v1_c.set(@sections.finalize_theorem(derivative_compose()))
+  thm_store.set("derivative_compose#v1", @sections.finalize_theorem(derivative_compose()))
 }
-
-///|
-let derivative_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose")
 
 ///|
 /// `Multivariate_taylor.derivative_compose`
 pub fn derivative_compose_v1() -> @kernel.Thm {
-  derivative_compose_v1_c.get()
+  thm_store.get("derivative_compose#v1")
 }
 
 ///|
 /// projection_has_derivative
 fn step_135() -> Unit raise {
-  projection_has_derivative_v1_c.set(@sections.finalize_theorem(projection_has_derivative()))
+  thm_store.set("projection_has_derivative#v1", @sections.finalize_theorem(projection_has_derivative()))
 }
-
-///|
-let projection_has_derivative_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projection_has_derivative")
 
 ///|
 /// `Multivariate_taylor.projection_has_derivative`
 pub fn projection_has_derivative_v1() -> @kernel.Thm {
-  projection_has_derivative_v1_c.get()
+  thm_store.get("projection_has_derivative#v1")
 }
 
 ///|
 /// projection_diff
 fn step_136() -> Unit raise {
-  projection_diff_v1_c.set(@sections.finalize_theorem(projection_diff()))
+  thm_store.set("projection_diff#v1", @sections.finalize_theorem(projection_diff()))
 }
-
-///|
-let projection_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projection_diff")
 
 ///|
 /// `Multivariate_taylor.projection_diff`
 pub fn projection_diff_v1() -> @kernel.Thm {
-  projection_diff_v1_c.get()
+  thm_store.get("projection_diff#v1")
 }
 
 ///|
 /// frechet_projection
 fn step_137() -> Unit raise {
-  frechet_projection_v1_c.set(@sections.finalize_theorem(frechet_projection()))
+  thm_store.set("frechet_projection#v1", @sections.finalize_theorem(frechet_projection()))
 }
-
-///|
-let frechet_projection_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frechet_projection")
 
 ///|
 /// `Multivariate_taylor.frechet_projection`
 pub fn frechet_projection_v1() -> @kernel.Thm {
-  frechet_projection_v1_c.get()
+  thm_store.get("frechet_projection#v1")
 }
 
 ///|
 /// has_derivative_vector_frechet
 fn step_138() -> Unit raise {
-  has_derivative_vector_frechet_v1_c.set(@sections.finalize_theorem(has_derivative_vector_frechet()))
+  thm_store.set("has_derivative_vector_frechet#v1", @sections.finalize_theorem(has_derivative_vector_frechet()))
 }
-
-///|
-let has_derivative_vector_frechet_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_vector_frechet")
 
 ///|
 /// `Multivariate_taylor.has_derivative_vector_frechet`
 pub fn has_derivative_vector_frechet_v1() -> @kernel.Thm {
-  has_derivative_vector_frechet_v1_c.get()
+  thm_store.get("has_derivative_vector_frechet#v1")
 }
 
 ///|
 /// has_derivative_vector_jacobian
 fn step_139() -> Unit raise {
-  has_derivative_vector_jacobian_v1_c.set(@sections.finalize_theorem(has_derivative_vector_jacobian()))
+  thm_store.set("has_derivative_vector_jacobian#v1", @sections.finalize_theorem(has_derivative_vector_jacobian()))
 }
-
-///|
-let has_derivative_vector_jacobian_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_vector_jacobian")
 
 ///|
 /// `Multivariate_taylor.has_derivative_vector_jacobian`
 pub fn has_derivative_vector_jacobian_v1() -> @kernel.Thm {
-  has_derivative_vector_jacobian_v1_c.get()
+  thm_store.get("has_derivative_vector_jacobian#v1")
 }
 
 ///|
 /// derivative_vector_jacobian
 fn step_140() -> Unit raise {
-  derivative_vector_jacobian_v1_c.set(@sections.finalize_theorem(derivative_vector_jacobian()))
+  thm_store.set("derivative_vector_jacobian#v1", @sections.finalize_theorem(derivative_vector_jacobian()))
 }
-
-///|
-let derivative_vector_jacobian_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_vector_jacobian")
 
 ///|
 /// `Multivariate_taylor.derivative_vector_jacobian`
 pub fn derivative_vector_jacobian_v1() -> @kernel.Thm {
-  derivative_vector_jacobian_v1_c.get()
+  thm_store.get("derivative_vector_jacobian#v1")
 }
 
 ///|
 /// real_derivative_compose_partial
 fn step_141() -> Unit raise {
-  real_derivative_compose_partial_v1_c.set(@sections.finalize_theorem(real_derivative_compose_partial()))
+  thm_store.set("real_derivative_compose_partial#v1", @sections.finalize_theorem(real_derivative_compose_partial()))
 }
-
-///|
-let real_derivative_compose_partial_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_derivative_compose_partial")
 
 ///|
 /// `Multivariate_taylor.real_derivative_compose_partial`
 pub fn real_derivative_compose_partial_v1() -> @kernel.Thm {
-  real_derivative_compose_partial_v1_c.get()
+  thm_store.get("real_derivative_compose_partial#v1")
 }
 
 ///|
 /// real_dir_derivative_partial
 fn step_142() -> Unit raise {
-  real_dir_derivative_partial_v1_c.set(@sections.finalize_theorem(real_dir_derivative_partial()))
+  thm_store.set("real_dir_derivative_partial#v1", @sections.finalize_theorem(real_dir_derivative_partial()))
 }
-
-///|
-let real_dir_derivative_partial_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_dir_derivative_partial")
 
 ///|
 /// `Multivariate_taylor.real_dir_derivative_partial`
 pub fn real_dir_derivative_partial_v1() -> @kernel.Thm {
-  real_dir_derivative_partial_v1_c.get()
+  thm_store.get("real_dir_derivative_partial#v1")
 }
 
 ///|
 /// partial_uni_compose
 fn step_143() -> Unit raise {
-  partial_uni_compose_v1_c.set(@sections.finalize_theorem(partial_uni_compose()))
+  thm_store.set("partial_uni_compose#v1", @sections.finalize_theorem(partial_uni_compose()))
 }
-
-///|
-let partial_uni_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_uni_compose")
 
 ///|
 /// `Multivariate_taylor.partial_uni_compose`
 pub fn partial_uni_compose_v1() -> @kernel.Thm {
-  partial_uni_compose_v1_c.get()
+  thm_store.get("partial_uni_compose#v1")
 }
 
 ///|
 /// partial_neg
 fn step_144() -> Unit raise {
-  partial_neg_v1_c.set(@sections.finalize_theorem(partial_neg()))
+  thm_store.set("partial_neg#v1", @sections.finalize_theorem(partial_neg()))
 }
-
-///|
-let partial_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_neg")
 
 ///|
 /// `Multivariate_taylor.partial_neg`
 pub fn partial_neg_v1() -> @kernel.Thm {
-  partial_neg_v1_c.get()
+  thm_store.get("partial_neg#v1")
 }
 
 ///|
 /// partial_scale
 fn step_145() -> Unit raise {
-  partial_scale_v1_c.set(@sections.finalize_theorem(partial_scale()))
+  thm_store.set("partial_scale#v1", @sections.finalize_theorem(partial_scale()))
 }
-
-///|
-let partial_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_scale")
 
 ///|
 /// `Multivariate_taylor.partial_scale`
 pub fn partial_scale_v1() -> @kernel.Thm {
-  partial_scale_v1_c.get()
+  thm_store.get("partial_scale#v1")
 }
 
 ///|
 /// partial_add
 fn step_146() -> Unit raise {
-  partial_add_v1_c.set(@sections.finalize_theorem(partial_add()))
+  thm_store.set("partial_add#v1", @sections.finalize_theorem(partial_add()))
 }
-
-///|
-let partial_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_add")
 
 ///|
 /// `Multivariate_taylor.partial_add`
 pub fn partial_add_v1() -> @kernel.Thm {
-  partial_add_v1_c.get()
+  thm_store.get("partial_add#v1")
 }
 
 ///|
 /// partial_sub
 fn step_147() -> Unit raise {
-  partial_sub_v1_c.set(@sections.finalize_theorem(partial_sub()))
+  thm_store.set("partial_sub#v1", @sections.finalize_theorem(partial_sub()))
 }
-
-///|
-let partial_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_sub")
 
 ///|
 /// `Multivariate_taylor.partial_sub`
 pub fn partial_sub_v1() -> @kernel.Thm {
-  partial_sub_v1_c.get()
+  thm_store.get("partial_sub#v1")
 }
 
 ///|
 /// partial_mul
 fn step_148() -> Unit raise {
-  partial_mul_v1_c.set(@sections.finalize_theorem(partial_mul()))
+  thm_store.set("partial_mul#v1", @sections.finalize_theorem(partial_mul()))
 }
-
-///|
-let partial_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_mul")
 
 ///|
 /// `Multivariate_taylor.partial_mul`
 pub fn partial_mul_v1() -> @kernel.Thm {
-  partial_mul_v1_c.get()
+  thm_store.get("partial_mul#v1")
 }
 
 ///|
@@ -5589,16 +5202,13 @@ fn step_151() -> Unit raise {
   })
   let t3747 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x3676 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_compose", @list.List([derivative_compose_v1()])), t3675, x3676), @ssreflect.simp_tac), t3683), t3690)
   let t3748 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["diff_f"]))), t3747, t3746, t3745, t3744])
-  derivative_translation_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((x : Real))) → derivative(f, x) == derivative(o(f, (t : Real) => x + t), real_of_num(0))"), t3748))
+  thm_store.set("derivative_translation", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((x : Real))) → derivative(f, x) == derivative(o(f, (t : Real) => x + t), real_of_num(0))"), t3748))
 }
-
-///|
-let derivative_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_translation")
 
 ///|
 /// `Multivariate_taylor.derivative_translation`
 pub fn derivative_translation() -> @kernel.Thm {
-  derivative_translation_c.get()
+  thm_store.get("derivative_translation")
 }
 
 ///|
@@ -6341,16 +5951,13 @@ fn step_153() -> Unit raise {
     }
   })
   let t4505 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x3754 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("IN_NUMSEG", @list.List([@iterate.in_numseg()])), t3753, x3754), t3761), t3762), t3763), t3764), t3765), t3766), t3767), t3768), t4504, t4503, (x3798 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot(1L, t3797, x3798), t4502, t4501, t4500, t4499, t4498, t4497, t4496, t4495, t4494, t4493, t4492, t4491, t4490, t4489, t4488, t4487, t4486, t4485, t4484, t4483, t4482, t4481, t4480, t4479, (x4162 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t4161, x4162), t4478, t4477, t4476, t4475, t4474, t4473, t4472, t4471, t4470, t4469, t4468, t4467, t4466, t4465])
-  partial_increasing_left_c.set(@sections.section_proof(@list.List(["f", "j", "u", "x", "z", "lo"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == (j : Num)) → op_dollar((u : Cart[Real, _]), i) == op_dollar((z : Cart[Real, _]), i)) → op_dollar(u, j) == op_dollar((x : Cart[Real, _]), j) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(y))) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → real_of_num(0) <= partial(j, f, y)) → (∀ y : Cart[Real, _], IN(y, interval([(x, u)])) → (lo : Real) <= f(y)) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → lo <= f(y))"), t4505))
+  thm_store.set("partial_increasing_left", @sections.section_proof(@list.List(["f", "j", "u", "x", "z", "lo"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == (j : Num)) → op_dollar((u : Cart[Real, _]), i) == op_dollar((z : Cart[Real, _]), i)) → op_dollar(u, j) == op_dollar((x : Cart[Real, _]), j) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(y))) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → real_of_num(0) <= partial(j, f, y)) → (∀ y : Cart[Real, _], IN(y, interval([(x, u)])) → (lo : Real) <= f(y)) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → lo <= f(y))"), t4505))
 }
-
-///|
-let partial_increasing_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_increasing_left")
 
 ///|
 /// `Multivariate_taylor.partial_increasing_left`
 pub fn partial_increasing_left() -> @kernel.Thm {
-  partial_increasing_left_c.get()
+  thm_store.get("partial_increasing_left")
 }
 
 ///|
@@ -6534,16 +6141,13 @@ fn step_154() -> Unit raise {
   let t4507 = @ssreflect.move_(@list.List(["diff_f"]))
   let t4506 = @ssreflect.move_(@list.List(["u_eq_j"]))
   let t4666 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["u_eq_i"]))), t4506), t4507), t4508), t4509), t4510), t4511), t4665, t4664, @tactics.ants_tac, t4663, t4662, t4661])
-  partial_decreasing_left_c.set(@sections.section_proof(@list.List(["f", "j", "u", "x", "z", "hi"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == (j : Num)) → op_dollar((u : Cart[Real, _]), i) == op_dollar((z : Cart[Real, _]), i)) → op_dollar(u, j) == op_dollar((x : Cart[Real, _]), j) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(y))) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → partial(j, f, y) <= real_of_num(0)) → (∀ y : Cart[Real, _], IN(y, interval([(x, u)])) → f(y) <= (hi : Real)) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → f(y) <= hi)"), t4666))
+  thm_store.set("partial_decreasing_left", @sections.section_proof(@list.List(["f", "j", "u", "x", "z", "hi"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == (j : Num)) → op_dollar((u : Cart[Real, _]), i) == op_dollar((z : Cart[Real, _]), i)) → op_dollar(u, j) == op_dollar((x : Cart[Real, _]), j) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(y))) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → partial(j, f, y) <= real_of_num(0)) → (∀ y : Cart[Real, _], IN(y, interval([(x, u)])) → f(y) <= (hi : Real)) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → f(y) <= hi)"), t4666))
 }
-
-///|
-let partial_decreasing_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_decreasing_left")
 
 ///|
 /// `Multivariate_taylor.partial_decreasing_left`
 pub fn partial_decreasing_left() -> @kernel.Thm {
-  partial_decreasing_left_c.get()
+  thm_store.get("partial_decreasing_left")
 }
 
 ///|
@@ -6652,16 +6256,13 @@ fn step_155() -> Unit raise {
     }
   }))
   let t4785 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["diff"]))), t4784, t4783, t4782, t4781, t4780, t4779])
-  partial_translation_c.set(@sections.section_proof(@list.List(["f", "i", "p", "y"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(vector_add((p : Cart[Real, _]), (y : Cart[Real, _])))) → partial((i : Num), o(f, (x : Cart[Real, _]) => vector_add(p, x)), y) == partial(i, f, vector_add(p, y))"), t4785))
+  thm_store.set("partial_translation", @sections.section_proof(@list.List(["f", "i", "p", "y"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(vector_add((p : Cart[Real, _]), (y : Cart[Real, _])))) → partial((i : Num), o(f, (x : Cart[Real, _]) => vector_add(p, x)), y) == partial(i, f, vector_add(p, y))"), t4785))
 }
-
-///|
-let partial_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_translation")
 
 ///|
 /// `Multivariate_taylor.partial_translation`
 pub fn partial_translation() -> @kernel.Thm {
-  partial_translation_c.get()
+  thm_store.get("partial_translation")
 }
 
 ///|
@@ -6788,16 +6389,13 @@ fn step_156() -> Unit raise {
     }
   }))
   let t4921 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["diff"]))), t4920, t4919, t4918, t4917, t4916, t4915, t4914])
-  partial_rev_translation_c.set(@sections.section_proof(@list.List(["f", "i", "p", "y"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(vector_sub((p : Cart[Real, _]), (y : Cart[Real, _])))) → partial((i : Num), o(f, (x : Cart[Real, _]) => vector_sub(p, x)), y) == real_neg(partial(i, f, vector_sub(p, y)))"), t4921))
+  thm_store.set("partial_rev_translation", @sections.section_proof(@list.List(["f", "i", "p", "y"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(vector_sub((p : Cart[Real, _]), (y : Cart[Real, _])))) → partial((i : Num), o(f, (x : Cart[Real, _]) => vector_sub(p, x)), y) == real_neg(partial(i, f, vector_sub(p, y)))"), t4921))
 }
-
-///|
-let partial_rev_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_rev_translation")
 
 ///|
 /// `Multivariate_taylor.partial_rev_translation`
 pub fn partial_rev_translation() -> @kernel.Thm {
-  partial_rev_translation_c.get()
+  thm_store.get("partial_rev_translation")
 }
 
 ///|
@@ -7272,106 +6870,85 @@ fn step_157() -> Unit raise {
   let t4923 = @ssreflect.move_(@list.List(["diff_f"]))
   let t4922 = @ssreflect.move_(@list.List(["u_eq_j"]))
   let t5407 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["u_eq_i"]))), t4922), t4923), t4924), t4925), t4926), t4927), t5406, t5405, t5404, t5403, t5402, @tactics.ants_tac, t5401, t5400, t5399, t5398, t5397, t5396, t5395, t5394, t5393, t5392, t5391, @tactics.ants_tac, t5390, t5389, t5388, t5387, @tactics.ants_tac, t5386, t5385, t5384, t5383, t5382, t5381])
-  partial_increasing_right_c.set(@sections.section_proof(@list.List(["f", "j", "u", "x", "z", "hi"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == (j : Num)) → op_dollar((u : Cart[Real, _]), i) == op_dollar((x : Cart[Real, _]), i)) → op_dollar(u, j) == op_dollar((z : Cart[Real, _]), j) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(y))) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → real_of_num(0) <= partial(j, f, y)) → (∀ y : Cart[Real, _], IN(y, interval([(u, z)])) → f(y) <= (hi : Real)) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → f(y) <= hi)"), t5407))
+  thm_store.set("partial_increasing_right", @sections.section_proof(@list.List(["f", "j", "u", "x", "z", "hi"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == (j : Num)) → op_dollar((u : Cart[Real, _]), i) == op_dollar((x : Cart[Real, _]), i)) → op_dollar(u, j) == op_dollar((z : Cart[Real, _]), j) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at(y))) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → real_of_num(0) <= partial(j, f, y)) → (∀ y : Cart[Real, _], IN(y, interval([(u, z)])) → f(y) <= (hi : Real)) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → f(y) <= hi)"), t5407))
 }
-
-///|
-let partial_increasing_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_increasing_right")
 
 ///|
 /// `Multivariate_taylor.partial_increasing_right`
 pub fn partial_increasing_right() -> @kernel.Thm {
-  partial_increasing_right_c.get()
+  thm_store.get("partial_increasing_right")
 }
 
 ///|
 /// derivative_translation
 fn step_158() -> Unit raise {
-  derivative_translation_v1_c.set(@sections.finalize_theorem(derivative_translation()))
+  thm_store.set("derivative_translation#v1", @sections.finalize_theorem(derivative_translation()))
 }
-
-///|
-let derivative_translation_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_translation")
 
 ///|
 /// `Multivariate_taylor.derivative_translation`
 pub fn derivative_translation_v1() -> @kernel.Thm {
-  derivative_translation_v1_c.get()
+  thm_store.get("derivative_translation#v1")
 }
 
 ///|
 /// partial_increasing_left
 fn step_159() -> Unit raise {
-  partial_increasing_left_v1_c.set(@sections.finalize_theorem(partial_increasing_left()))
+  thm_store.set("partial_increasing_left#v1", @sections.finalize_theorem(partial_increasing_left()))
 }
-
-///|
-let partial_increasing_left_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_increasing_left")
 
 ///|
 /// `Multivariate_taylor.partial_increasing_left`
 pub fn partial_increasing_left_v1() -> @kernel.Thm {
-  partial_increasing_left_v1_c.get()
+  thm_store.get("partial_increasing_left#v1")
 }
 
 ///|
 /// partial_decreasing_left
 fn step_160() -> Unit raise {
-  partial_decreasing_left_v1_c.set(@sections.finalize_theorem(partial_decreasing_left()))
+  thm_store.set("partial_decreasing_left#v1", @sections.finalize_theorem(partial_decreasing_left()))
 }
-
-///|
-let partial_decreasing_left_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_decreasing_left")
 
 ///|
 /// `Multivariate_taylor.partial_decreasing_left`
 pub fn partial_decreasing_left_v1() -> @kernel.Thm {
-  partial_decreasing_left_v1_c.get()
+  thm_store.get("partial_decreasing_left#v1")
 }
 
 ///|
 /// partial_translation
 fn step_161() -> Unit raise {
-  partial_translation_v1_c.set(@sections.finalize_theorem(partial_translation()))
+  thm_store.set("partial_translation#v1", @sections.finalize_theorem(partial_translation()))
 }
-
-///|
-let partial_translation_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_translation")
 
 ///|
 /// `Multivariate_taylor.partial_translation`
 pub fn partial_translation_v1() -> @kernel.Thm {
-  partial_translation_v1_c.get()
+  thm_store.get("partial_translation#v1")
 }
 
 ///|
 /// partial_rev_translation
 fn step_162() -> Unit raise {
-  partial_rev_translation_v1_c.set(@sections.finalize_theorem(partial_rev_translation()))
+  thm_store.set("partial_rev_translation#v1", @sections.finalize_theorem(partial_rev_translation()))
 }
-
-///|
-let partial_rev_translation_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_rev_translation")
 
 ///|
 /// `Multivariate_taylor.partial_rev_translation`
 pub fn partial_rev_translation_v1() -> @kernel.Thm {
-  partial_rev_translation_v1_c.get()
+  thm_store.get("partial_rev_translation#v1")
 }
 
 ///|
 /// partial_increasing_right
 fn step_163() -> Unit raise {
-  partial_increasing_right_v1_c.set(@sections.finalize_theorem(partial_increasing_right()))
+  thm_store.set("partial_increasing_right#v1", @sections.finalize_theorem(partial_increasing_right()))
 }
-
-///|
-let partial_increasing_right_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_increasing_right")
 
 ///|
 /// `Multivariate_taylor.partial_increasing_right`
 pub fn partial_increasing_right_v1() -> @kernel.Thm {
-  partial_increasing_right_v1_c.get()
+  thm_store.get("partial_increasing_right#v1")
 }
 
 ///|
@@ -7742,16 +7319,13 @@ fn step_166() -> Unit raise {
     }
   })
   let t5767 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x5413 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([@taylor_interval_compiled.nth_diff_strong_int()])), t5412, x5413), (x5419 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq_alt", @list.List([@taylor_interval_compiled.nth_diff_strong2_eq_alt_v1()])), t5418, x5419)), t5420), t5421), t5766, t5765, t5764, t5763, t5762, t5761, t5760, t5759, t5758, t5757, t5756, t5755, t5754, t5753])
-  real_taylor2_bound_c.set(@sections.section_proof(@list.List(["f", "dd_bound"]), @term_syntax.parse_term("nth_diff_strong_int(2, (real_of_num(0), real_of_num(1)), (f : (Real) -> Real)) → (∀ t : Real, interval_arith(t, (real_of_num(0), real_of_num(1))) → abs(nth_derivative(2, f, t)) <= (dd_bound : Real)) → abs(f(real_of_num(1)) - (f(real_of_num(0)) + derivative(f, real_of_num(0)))) <= dd_bound / real_of_num(2)"), t5767))
+  thm_store.set("real_taylor2_bound", @sections.section_proof(@list.List(["f", "dd_bound"]), @term_syntax.parse_term("nth_diff_strong_int(2, (real_of_num(0), real_of_num(1)), (f : (Real) -> Real)) → (∀ t : Real, interval_arith(t, (real_of_num(0), real_of_num(1))) → abs(nth_derivative(2, f, t)) <= (dd_bound : Real)) → abs(f(real_of_num(1)) - (f(real_of_num(0)) + derivative(f, real_of_num(0)))) <= dd_bound / real_of_num(2)"), t5767))
 }
-
-///|
-let real_taylor2_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_taylor2_bound")
 
 ///|
 /// `Multivariate_taylor.real_taylor2_bound`
 pub fn real_taylor2_bound() -> @kernel.Thm {
-  real_taylor2_bound_c.get()
+  thm_store.get("real_taylor2_bound")
 }
 
 ///|
@@ -8053,46 +7627,37 @@ fn step_167() -> Unit raise {
     }
   }))
   let t6069 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t6068, t6067, t6066, t6065, t6064, t6063, t6062, t6061, t6060, t6059, t6058, t6057, t6056])
-  real_taylor1_bound_c.set(@sections.section_proof(@list.List(["f", "d_bound"]), @term_syntax.parse_term("(∀ t : Real, interval_arith(t, (real_of_num(0), real_of_num(1))) → real_differentiable((f : (Real) -> Real), atreal(t)) && abs(derivative(f, t)) <= (d_bound : Real)) → abs(f(real_of_num(1)) - f(real_of_num(0))) <= d_bound"), t6069))
+  thm_store.set("real_taylor1_bound", @sections.section_proof(@list.List(["f", "d_bound"]), @term_syntax.parse_term("(∀ t : Real, interval_arith(t, (real_of_num(0), real_of_num(1))) → real_differentiable((f : (Real) -> Real), atreal(t)) && abs(derivative(f, t)) <= (d_bound : Real)) → abs(f(real_of_num(1)) - f(real_of_num(0))) <= d_bound"), t6069))
 }
-
-///|
-let real_taylor1_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_taylor1_bound")
 
 ///|
 /// `Multivariate_taylor.real_taylor1_bound`
 pub fn real_taylor1_bound() -> @kernel.Thm {
-  real_taylor1_bound_c.get()
+  thm_store.get("real_taylor1_bound")
 }
 
 ///|
 /// m_taylor_error
 fn step_168() -> Unit raise {
-  m_taylor_error_c.set(@pair.new_definition(@term_syntax.parse_term("(m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (w : Cart[Real, N]), (error : Real)) == (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, j) * abs((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f), x)))) <= error)")))
+  thm_store.set("m_taylor_error", @pair.new_definition(@term_syntax.parse_term("(m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (w : Cart[Real, N]), (error : Real)) == (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, j) * abs((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f), x)))) <= error)")))
 }
-
-///|
-let m_taylor_error_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_error")
 
 ///|
 /// `Multivariate_taylor.m_taylor_error`
 pub fn m_taylor_error() -> @kernel.Thm {
-  m_taylor_error_c.get()
+  thm_store.get("m_taylor_error")
 }
 
 ///|
 /// m_taylor_partial_error
 fn step_169() -> Unit raise {
-  m_taylor_partial_error_c.set(@pair.new_definition(@term_syntax.parse_term("(m_taylor_partial_error : ((Cart[Real, N]) -> Real, Num, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)((f : (Cart[Real, N]) -> Real), (i : Num), (domain : (Cart[Real, N], Cart[Real, N])), (w : Cart[Real, N]), (error : Real)) == (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, j) * abs((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f), x))) <= error)")))
+  thm_store.set("m_taylor_partial_error", @pair.new_definition(@term_syntax.parse_term("(m_taylor_partial_error : ((Cart[Real, N]) -> Real, Num, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)((f : (Cart[Real, N]) -> Real), (i : Num), (domain : (Cart[Real, N], Cart[Real, N])), (w : Cart[Real, N]), (error : Real)) == (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, j) * abs((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f), x))) <= error)")))
 }
-
-///|
-let m_taylor_partial_error_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_partial_error")
 
 ///|
 /// `Multivariate_taylor.m_taylor_partial_error`
 pub fn m_taylor_partial_error() -> @kernel.Thm {
-  m_taylor_partial_error_c.get()
+  thm_store.get("m_taylor_partial_error")
 }
 
 ///|
@@ -8162,61 +7727,49 @@ fn step_170() -> Unit raise {
     }
   })
   let t6137 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x6075 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_partial_error", @list.List([m_taylor_partial_error()])), t6074, x6075), (x6081 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_error", @list.List([m_taylor_error()])), t6080, x6081)), t6082), t6083), t6084), t6085), t6136, t6135, t6134])
-  taylor_error_eq_sum_partial_errors_c.set(@sections.section_proof(@list.List(["f", "domain", "w", "p_error", "error"]), @term_syntax.parse_term("(∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (m_taylor_partial_error : ((Cart[Real, N]) -> Real, Num, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)((f : (Cart[Real, N]) -> Real), i, (domain : (Cart[Real, N], Cart[Real, N])), (w : Cart[Real, N]), (p_error : (Num) -> Real)(i)) && real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)(w, i)) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * p_error(i)) <= (error : Real) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, w, error)"), t6137))
+  thm_store.set("taylor_error_eq_sum_partial_errors", @sections.section_proof(@list.List(["f", "domain", "w", "p_error", "error"]), @term_syntax.parse_term("(∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (m_taylor_partial_error : ((Cart[Real, N]) -> Real, Num, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)((f : (Cart[Real, N]) -> Real), i, (domain : (Cart[Real, N], Cart[Real, N])), (w : Cart[Real, N]), (p_error : (Num) -> Real)(i)) && real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)(w, i)) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * p_error(i)) <= (error : Real) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, w, error)"), t6137))
 }
-
-///|
-let taylor_error_eq_sum_partial_errors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_error_eq_sum_partial_errors")
 
 ///|
 /// `Multivariate_taylor.taylor_error_eq_sum_partial_errors`
 pub fn taylor_error_eq_sum_partial_errors() -> @kernel.Thm {
-  taylor_error_eq_sum_partial_errors_c.get()
+  thm_store.get("taylor_error_eq_sum_partial_errors")
 }
 
 ///|
 /// partial2
 fn step_171() -> Unit raise {
-  partial2_c.set(@pair.new_definition(@term_syntax.parse_term("(partial2 : (Num, Num, (Cart[Real, _]) -> Real, Cart[Real, _]) -> Real)((j : Num), (i : Num), (f : (Cart[Real, _]) -> Real)) == partial(j, partial(i, f))")))
+  thm_store.set("partial2", @pair.new_definition(@term_syntax.parse_term("(partial2 : (Num, Num, (Cart[Real, _]) -> Real, Cart[Real, _]) -> Real)((j : Num), (i : Num), (f : (Cart[Real, _]) -> Real)) == partial(j, partial(i, f))")))
 }
-
-///|
-let partial2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial2")
 
 ///|
 /// `Multivariate_taylor.partial2`
 pub fn partial2() -> @kernel.Thm {
-  partial2_c.get()
+  thm_store.get("partial2")
 }
 
 ///|
 /// diff2
 fn step_172() -> Unit raise {
-  diff2_c.set(@pair.new_definition(@term_syntax.parse_term("(diff2 : ((Cart[Real, _]) -> Real, Cart[Real, _]) -> Bool)((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) == (∃ s : (Cart[Real, _]) -> Bool, open(s) && IN(x, s) && (∀ y : Cart[Real, _], IN(y, s) → differentiable(o(lift, f), at(y)) && (∀ i : Num, differentiable(o(lift, partial(i, f)), at(y)))))")))
+  thm_store.set("diff2", @pair.new_definition(@term_syntax.parse_term("(diff2 : ((Cart[Real, _]) -> Real, Cart[Real, _]) -> Bool)((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) == (∃ s : (Cart[Real, _]) -> Bool, open(s) && IN(x, s) && (∀ y : Cart[Real, _], IN(y, s) → differentiable(o(lift, f), at(y)) && (∀ i : Num, differentiable(o(lift, partial(i, f)), at(y)))))")))
 }
-
-///|
-let diff2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2")
 
 ///|
 /// `Multivariate_taylor.diff2`
 pub fn diff2() -> @kernel.Thm {
-  diff2_c.get()
+  thm_store.get("diff2")
 }
 
 ///|
 /// diff2c
 fn step_173() -> Unit raise {
-  diff2c_c.set(@pair.new_definition(@term_syntax.parse_term("(diff2c : ((Cart[Real, _]) -> Real, Cart[Real, _]) -> Bool)((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) == (diff2(f, x) && (∀ i : Num, ∀ j : Num, continuous(o(lift, partial2(j, i, f)), at(x))))")))
+  thm_store.set("diff2c", @pair.new_definition(@term_syntax.parse_term("(diff2c : ((Cart[Real, _]) -> Real, Cart[Real, _]) -> Bool)((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) == (diff2(f, x) && (∀ i : Num, ∀ j : Num, continuous(o(lift, partial2(j, i, f)), at(x))))")))
 }
-
-///|
-let diff2c_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c")
 
 ///|
 /// `Multivariate_taylor.diff2c`
 pub fn diff2c() -> @kernel.Thm {
-  diff2c_c.get()
+  thm_store.get("diff2c")
 }
 
 ///|
@@ -8228,16 +7781,13 @@ fn step_174() -> Unit raise {
     }
   })
   let t6144 = @list.List([@tactics.then_tac(@tactics.then_tac((x6143 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c", @list.List([diff2c()])), t6142, x6143), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  diff2c_imp_diff2_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(f, x)"), t6144))
+  thm_store.set("diff2c_imp_diff2", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(f, x)"), t6144))
 }
-
-///|
-let diff2c_imp_diff2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_imp_diff2")
 
 ///|
 /// `Multivariate_taylor.diff2c_imp_diff2`
 pub fn diff2c_imp_diff2() -> @kernel.Thm {
-  diff2c_imp_diff2_c.get()
+  thm_store.get("diff2c_imp_diff2")
 }
 
 ///|
@@ -8306,16 +7856,13 @@ fn step_175() -> Unit raise {
     }
   })
   let t6211 = @list.List([@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x6150 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t6149, x6150)), t6155), t6210, t6209, t6208])
-  diff2_eq_diff2_on_open_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) == (∃ s : (Cart[Real, _]) -> Bool, open(s) && IN(x, s) && (∀ y : Cart[Real, _], IN(y, s) → diff2(f, y)))"), t6211))
+  thm_store.set("diff2_eq_diff2_on_open", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) == (∃ s : (Cart[Real, _]) -> Bool, open(s) && IN(x, s) && (∀ y : Cart[Real, _], IN(y, s) → diff2(f, y)))"), t6211))
 }
-
-///|
-let diff2_eq_diff2_on_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_eq_diff2_on_open")
 
 ///|
 /// `Multivariate_taylor.diff2_eq_diff2_on_open`
 pub fn diff2_eq_diff2_on_open() -> @kernel.Thm {
-  diff2_eq_diff2_on_open_c.get()
+  thm_store.get("diff2_eq_diff2_on_open")
 }
 
 ///|
@@ -8349,16 +7896,13 @@ fn step_176() -> Unit raise {
     }
   })
   let t6241 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x6217 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t6216, x6217), @tactics.all_tac), t6218), t6219), t6220), t6221), t6240])
-  diff2_imp_real_diff_c.set(@sections.section_proof(@list.List(["f", "x", "e", "t"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), vector_add((x : Cart[Real, _]), op_pct((t : Real), (e : Cart[Real, _])))) → real_differentiable(o(f, (t : Real) => vector_add(x, op_pct(t, e))), atreal(t))"), t6241))
+  thm_store.set("diff2_imp_real_diff", @sections.section_proof(@list.List(["f", "x", "e", "t"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), vector_add((x : Cart[Real, _]), op_pct((t : Real), (e : Cart[Real, _])))) → real_differentiable(o(f, (t : Real) => vector_add(x, op_pct(t, e))), atreal(t))"), t6241))
 }
-
-///|
-let diff2_imp_real_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_real_diff")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_real_diff`
 pub fn diff2_imp_real_diff() -> @kernel.Thm {
-  diff2_imp_real_diff_c.get()
+  thm_store.get("diff2_imp_real_diff")
 }
 
 ///|
@@ -8391,16 +7935,13 @@ fn step_177() -> Unit raise {
     }
   })
   let t6271 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x6247 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t6246, x6247), @tactics.all_tac), t6248), t6249), t6250), t6251), t6270])
-  diff2_dir_derivative_c.set(@sections.section_proof(@list.List(["f", "x", "e", "t"]), @term_syntax.parse_term("(diff2 : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((t : Real), (e : Cart[Real, N]))) → derivative((o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)(f, (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e)), t) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(e, i) * (o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e), t))"), t6271))
+  thm_store.set("diff2_dir_derivative", @sections.section_proof(@list.List(["f", "x", "e", "t"]), @term_syntax.parse_term("(diff2 : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((t : Real), (e : Cart[Real, N]))) → derivative((o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)(f, (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e)), t) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(e, i) * (o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e), t))"), t6271))
 }
-
-///|
-let diff2_dir_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_dir_derivative")
 
 ///|
 /// `Multivariate_taylor.diff2_dir_derivative`
 pub fn diff2_dir_derivative() -> @kernel.Thm {
-  diff2_dir_derivative_c.get()
+  thm_store.get("diff2_dir_derivative")
 }
 
 ///|
@@ -8433,16 +7974,13 @@ fn step_178() -> Unit raise {
     }
   })
   let t6302 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x6277 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t6276, x6277), @tactics.all_tac), t6278), t6279), t6280), t6281), t6301])
-  diff2_partial_real_diff_c.set(@sections.section_proof(@list.List(["f", "i", "x", "e", "t"]), @term_syntax.parse_term("diff2((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + op_pct((t : Real), (e : Cart[Real, N]))) → real_differentiable(o(partial((i : Num), f), (t : Real) => x + op_pct(t, e)), atreal(t))"), t6302))
+  thm_store.set("diff2_partial_real_diff", @sections.section_proof(@list.List(["f", "i", "x", "e", "t"]), @term_syntax.parse_term("diff2((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + op_pct((t : Real), (e : Cart[Real, N]))) → real_differentiable(o(partial((i : Num), f), (t : Real) => x + op_pct(t, e)), atreal(t))"), t6302))
 }
-
-///|
-let diff2_partial_real_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_partial_real_diff")
 
 ///|
 /// `Multivariate_taylor.diff2_partial_real_diff`
 pub fn diff2_partial_real_diff() -> @kernel.Thm {
-  diff2_partial_real_diff_c.get()
+  thm_store.get("diff2_partial_real_diff")
 }
 
 ///|
@@ -8457,16 +7995,13 @@ fn step_179() -> Unit raise {
     }
   })
   let t6314 = @list.List([@tactics.then_tac(@tactics.then_tac((x6308 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("SUBSET", @list.List([@sets.subset()])), t6307, x6308), t6309), t6310), t6313])
-  in_trans_c.set(@sections.section_proof(@list.List(["x", "s", "t"]), @term_syntax.parse_term("SUBSET((t : (_) -> Bool), (s : (_) -> Bool)) → IN((x : _), t) → IN(x, s)"), t6314))
+  thm_store.set("in_trans", @sections.section_proof(@list.List(["x", "s", "t"]), @term_syntax.parse_term("SUBSET((t : (_) -> Bool), (s : (_) -> Bool)) → IN((x : _), t) → IN(x, s)"), t6314))
 }
-
-///|
-let in_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("in_trans")
 
 ///|
 /// `Multivariate_taylor.in_trans`
 pub fn in_trans() -> @kernel.Thm {
-  in_trans_c.get()
+  thm_store.get("in_trans")
 }
 
 ///|
@@ -8855,16 +8390,13 @@ fn step_180() -> Unit raise {
     }
   })
   let t6718 = @list.List([@tactics.then_tac((x6320 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("OPEN_CONTAINS_BALL", @list.List([@topology.open_contains_ball()])), t6319, x6320), t6321), t6717, t6716, t6715, t6714, t6713, t6712, t6711, t6710, t6709, t6708, t6707, t6706, t6705, t6704, t6703, t6702, t6701, t6700])
-  open_contains_open_interval_c.set(@sections.section_proof(@list.List(["e", "s", "x"]), @term_syntax.parse_term("open((s : (Cart[Real, _]) -> Bool)) → IN((x : Cart[Real, _]), s) → (∃ a : Real, ∃ b : Real, IN(real_of_num(0), open_real_interval((a, b))) && SUBSET(IMAGE((t : Real) => vector_add(x, op_pct(t, (e : Cart[Real, _]))), open_real_interval((a, b))), s))"), t6718))
+  thm_store.set("open_contains_open_interval", @sections.section_proof(@list.List(["e", "s", "x"]), @term_syntax.parse_term("open((s : (Cart[Real, _]) -> Bool)) → IN((x : Cart[Real, _]), s) → (∃ a : Real, ∃ b : Real, IN(real_of_num(0), open_real_interval((a, b))) && SUBSET(IMAGE((t : Real) => vector_add(x, op_pct(t, (e : Cart[Real, _]))), open_real_interval((a, b))), s))"), t6718))
 }
-
-///|
-let open_contains_open_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("open_contains_open_interval")
 
 ///|
 /// `Multivariate_taylor.open_contains_open_interval`
 pub fn open_contains_open_interval() -> @kernel.Thm {
-  open_contains_open_interval_c.get()
+  thm_store.get("open_contains_open_interval")
 }
 
 ///|
@@ -9160,16 +8692,13 @@ fn step_181() -> Unit raise {
     }
   })
   let t7030 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x6724 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_eq_diff2_on_open", @list.List([diff2_eq_diff2_on_open()])), t6723, x6724), (x6730 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([@taylor_interval_compiled.nth_diff_strong2_eq_v1()])), t6729, x6730)), @tactics.all_tac), t6731), t6732), t6733), t6734), t7029, t7028, t7027, t7026, t7025, t7024, t7023, t7022, (x6854 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("differentiable_local", @list.List([@taylor_interval_compiled.differentiable_local_v1()])), t6853, x6854), t7021, t7020, t7019, t7018, t7017, t7016, t7015, t7014, t7013, t7012, t7011, t7010, t7009])
-  diff2_dir_c.set(@sections.section_proof(@list.List(["f", "x", "e", "t"]), @term_syntax.parse_term("diff2((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + op_pct((t : Real), (e : Cart[Real, N]))) → nth_diff_strong(2, o(f, (t : Real) => x + op_pct(t, e)), t)"), t7030))
+  thm_store.set("diff2_dir", @sections.section_proof(@list.List(["f", "x", "e", "t"]), @term_syntax.parse_term("diff2((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + op_pct((t : Real), (e : Cart[Real, N]))) → nth_diff_strong(2, o(f, (t : Real) => x + op_pct(t, e)), t)"), t7030))
 }
-
-///|
-let diff2_dir_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_dir")
 
 ///|
 /// `Multivariate_taylor.diff2_dir`
 pub fn diff2_dir() -> @kernel.Thm {
-  diff2_dir_c.get()
+  thm_store.get("diff2_dir")
 }
 
 ///|
@@ -9384,16 +8913,13 @@ fn step_182() -> Unit raise {
     }
   })
   let t7247 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x7036 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_eq_diff2_on_open", @list.List([diff2_eq_diff2_on_open()])), t7035, x7036), @tactics.all_tac), t7037), t7038), t7039), t7040), t7246, t7245, t7244, t7243, t7242, (x7101 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_dir_derivative_partial", @list.List([real_dir_derivative_partial_v1()])), t7100, x7101), t7241, t7240, t7239, t7238, t7237, t7236, t7235, t7234])
-  diff2_dir_derivative2_c.set(@sections.section_proof(@list.List(["f", "x", "e", "t"]), @term_syntax.parse_term("(diff2 : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((t : Real), (e : Cart[Real, N]))) → nth_derivative(2, (o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)(f, (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e)), t) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(e, i) * ((op_dollar : (Cart[Real, N], Num) -> Real)(e, j) * (o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f)), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e), t))))"), t7247))
+  thm_store.set("diff2_dir_derivative2", @sections.section_proof(@list.List(["f", "x", "e", "t"]), @term_syntax.parse_term("(diff2 : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((t : Real), (e : Cart[Real, N]))) → nth_derivative(2, (o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)(f, (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e)), t) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(e, i) * ((op_dollar : (Cart[Real, N], Num) -> Real)(e, j) * (o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f)), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e), t))))"), t7247))
 }
-
-///|
-let diff2_dir_derivative2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_dir_derivative2")
 
 ///|
 /// `Multivariate_taylor.diff2_dir_derivative2`
 pub fn diff2_dir_derivative2() -> @kernel.Thm {
-  diff2_dir_derivative2_c.get()
+  thm_store.get("diff2_dir_derivative2")
 }
 
 ///|
@@ -9420,16 +8946,13 @@ fn step_183() -> Unit raise {
     }
   })
   let t7271 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x7253 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t7252, x7253), @tactics.all_tac), t7254), t7255), t7256), t7257), t7270])
-  diff2_has_derivative_partial_c.set(@sections.section_proof(@list.List(["f", "i", "x", "e", "t"]), @term_syntax.parse_term("(diff2 : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((t : Real), (e : Cart[Real, N]))) → has_real_derivative((o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)((i : Num), f), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e)), (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(e, j) * (o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f)), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e), t)), atreal(t))"), t7271))
+  thm_store.set("diff2_has_derivative_partial", @sections.section_proof(@list.List(["f", "i", "x", "e", "t"]), @term_syntax.parse_term("(diff2 : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((t : Real), (e : Cart[Real, N]))) → has_real_derivative((o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)((i : Num), f), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e)), (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(e, j) * (o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f)), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e), t)), atreal(t))"), t7271))
 }
-
-///|
-let diff2_has_derivative_partial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_has_derivative_partial")
 
 ///|
 /// `Multivariate_taylor.diff2_has_derivative_partial`
 pub fn diff2_has_derivative_partial() -> @kernel.Thm {
-  diff2_has_derivative_partial_c.get()
+  thm_store.get("diff2_has_derivative_partial")
 }
 
 ///|
@@ -9443,16 +8966,13 @@ fn step_184() -> Unit raise {
   })
   let t7277 = @tactics.then_tac(@tactics.then_tac((x7273 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([@taylor_interval_compiled.derivative_unique_v1()])), (x7272 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x7272), x7273), @ssreflect.clear_assumption("derivative_unique")), t7276)
   let t7281 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t7277), t7280), @ssreflect.done_tac)])
-  diff2_derivative_partial_c.set(@sections.section_proof(@list.List(["f", "i", "x", "e", "t"]), @term_syntax.parse_term("(diff2 : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((t : Real), (e : Cart[Real, N]))) → derivative((o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)((i : Num), f), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e)), t) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(e, j) * (o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f)), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e), t))"), t7281))
+  thm_store.set("diff2_derivative_partial", @sections.section_proof(@list.List(["f", "i", "x", "e", "t"]), @term_syntax.parse_term("(diff2 : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((t : Real), (e : Cart[Real, N]))) → derivative((o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)((i : Num), f), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e)), t) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(e, j) * (o : ((Cart[Real, N]) -> Real, (Real) -> Cart[Real, N], Real) -> Real)((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f)), (t : Real) => x + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(t, e), t))"), t7281))
 }
-
-///|
-let diff2_derivative_partial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_derivative_partial")
 
 ///|
 /// `Multivariate_taylor.diff2_derivative_partial`
 pub fn diff2_derivative_partial() -> @kernel.Thm {
-  diff2_derivative_partial_c.get()
+  thm_store.get("diff2_derivative_partial")
 }
 
 ///|
@@ -9498,16 +9018,13 @@ fn step_185() -> Unit raise {
     })
   })((x7299 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x7299)), @tactics.beta_tac), t7306)
   let t7320 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df2"]))), t7319, t7318])
-  diff2_real_diff_partial_c.set(@sections.section_proof(@list.List(["f", "i", "x", "e", "t"]), @term_syntax.parse_term("diff2((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + op_pct((t : Real), (e : Cart[Real, N]))) → real_differentiable(o(partial((i : Num), f), (t : Real) => x + op_pct(t, e)), atreal(t))"), t7320))
+  thm_store.set("diff2_real_diff_partial", @sections.section_proof(@list.List(["f", "i", "x", "e", "t"]), @term_syntax.parse_term("diff2((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N]) + op_pct((t : Real), (e : Cart[Real, N]))) → real_differentiable(o(partial((i : Num), f), (t : Real) => x + op_pct(t, e)), atreal(t))"), t7320))
 }
-
-///|
-let diff2_real_diff_partial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_real_diff_partial")
 
 ///|
 /// `Multivariate_taylor.diff2_real_diff_partial`
 pub fn diff2_real_diff_partial() -> @kernel.Thm {
-  diff2_real_diff_partial_c.get()
+  thm_store.get("diff2_real_diff_partial")
 }
 
 ///|
@@ -9560,16 +9077,13 @@ fn step_186() -> Unit raise {
     }
   })
   let t7372 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x7327 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x7326 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t7325, x7326), x7327), (x7333 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial", @list.List([partial()])), t7332, x7333)), t7334), @ssreflect.simp_tac), (x7350 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot(1L, t7349, x7350), t7371, t7370])
-  partial_const_c.set(@sections.section_proof(@list.List(["i", "c"]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, N]) => (c : Real)) == ((x : Cart[Real, N]) => real_of_num(0))"), t7372))
+  thm_store.set("partial_const", @sections.section_proof(@list.List(["i", "c"]), @term_syntax.parse_term("partial((i : Num), (x : Cart[Real, N]) => (c : Real)) == ((x : Cart[Real, N]) => real_of_num(0))"), t7372))
 }
-
-///|
-let partial_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_const")
 
 ///|
 /// `Multivariate_taylor.partial_const`
 pub fn partial_const() -> @kernel.Thm {
-  partial_const_c.get()
+  thm_store.get("partial_const")
 }
 
 ///|
@@ -9588,16 +9102,13 @@ fn step_187() -> Unit raise {
   })
   let t7380 = @tactics.then_tac((x7378 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("FUN_EQ_THM", @list.List([@class.fun_eq_thm()])), t7377, x7378), t7379)
   let t7387 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ih"]))), t7380), (x7386 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_eq0", @list.List([partial_eq0_v1()])), t7385, x7386)), @ssreflect.done_tac)])
-  partial_eq0_alt_c.set(@sections.section_proof(@list.List(["i", "f"]), @term_syntax.parse_term("!(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, (f : (Cart[Real, N]) -> Real)) == ((x : Cart[Real, N]) => real_of_num(0))"), t7387))
+  thm_store.set("partial_eq0_alt", @sections.section_proof(@list.List(["i", "f"]), @term_syntax.parse_term("!(IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, (f : (Cart[Real, N]) -> Real)) == ((x : Cart[Real, N]) => real_of_num(0))"), t7387))
 }
-
-///|
-let partial_eq0_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq0_alt")
 
 ///|
 /// `Multivariate_taylor.partial_eq0_alt`
 pub fn partial_eq0_alt() -> @kernel.Thm {
-  partial_eq0_alt_c.get()
+  thm_store.get("partial_eq0_alt")
 }
 
 ///|
@@ -9811,16 +9322,13 @@ fn step_188() -> Unit raise {
   let t7389 = @ssreflect.move_(@list.List(["a"]))
   let t7388 = @ssreflect.move_(@list.List(["f'"]))
   let t7599 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f"]))), t7388), t7389), t7390), t7598, t7597, t7596, t7595, t7594, t7593, t7592, t7591, t7590, t7589, t7588, t7587, t7586, t7585])
-  real_mvt0_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ f : (Real) -> Real, ∀ f' : (Real) -> Real, ∀ a : Real, (∀ x : Real, abs(x) <= abs(a) → has_real_derivative(f, f'(x), atreal(x))) → (∃ t : Real, abs(t) <= abs(a) && f(a) - f(real_of_num(0)) == f'(t) * a)"), t7599))
+  thm_store.set("real_mvt0", @sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ f : (Real) -> Real, ∀ f' : (Real) -> Real, ∀ a : Real, (∀ x : Real, abs(x) <= abs(a) → has_real_derivative(f, f'(x), atreal(x))) → (∃ t : Real, abs(t) <= abs(a) && f(a) - f(real_of_num(0)) == f'(t) * a)"), t7599))
 }
-
-///|
-let real_mvt0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_mvt0")
 
 ///|
 /// `Multivariate_taylor.real_mvt0`
 pub fn real_mvt0() -> @kernel.Thm {
-  real_mvt0_c.get()
+  thm_store.get("real_mvt0")
 }
 
 ///|
@@ -12675,76 +12183,61 @@ fn step_189() -> Unit raise {
     }
   })
   let t10636 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x7605 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c", @list.List([diff2c()])), t7604, x7605), t7612), @tactics.all_tac), t7614), (x7628 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t7627, x7628), t10635, (x7662 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t7661, x7662), t10634, t10633, t10632, t10631, t10630, t10629, t10628, t10627, t10626, t10625, t10624, t10623, t10622, t10621, t10620, t10619, t10618, t10617, t10616, t10615, t10614, t10613, t10612, t10611, t10610, t10609, t10608, t10607, t10606, t10605, t10604, t10603, t10602, t10601, t10600, t10599, t10598, t10597, @tactics.ants_tac, t10596, t10595, t10594, t10593, t10592, t10591, t10590, t10589, t10588, t10587, @tactics.ants_tac, t10586, t10585, t10584, t10583, t10582, t10581, t10580, t10579, t10578, t10577, (x8629 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_translation", @list.List([derivative_translation_v1()])), t8628, x8629), t10576, t10575, t10574, t10573, t10572, t10571, t10570, t10569, t10568, t10567, t10566, t10565, t10564, t10563, t10562, t10561, t10560, t10559, t10558, @tactics.ants_tac, t10557, t10556, t10555, t10554, t10553, t10552, t10551, t10550, t10549, t10548, @tactics.ants_tac, t10547, t10546, t10545, t10544, t10543, t10542, t10541, t10540, t10539, t10538, (x9318 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_translation", @list.List([derivative_translation_v1()])), t9317, x9318), t10537, t10536, t10535, t10534, t10533, t10532, t10531, t10530, t10529, t10528, t10527, t10526, t10525, t10524, t10523, t10522, t10521, t10520, t10519, t10518, t10517, t10516, t10515, t10514, t10513, t10512, t10511, t10510, t10509, t10508, t10507, t10506, t10505, t10504, t10503, t10502, t10501, t10500, t10499, t10498, t10497, t10496, t10495, t10494, t10493, t10492, t10491, t10490, t10489, t10488, t10487, t10486, t10485, t10484, t10483, t10482, t10481, t10480, t10479, t10478, t10477, t10476, t10475, t10474])
-  mixed_second_partials_c.set(@sections.section_proof(@list.List(["f", "x", "i", "j"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) → partial2((i : Num), (j : Num), f, x) == partial2(j, i, f, x)"), t10636))
+  thm_store.set("mixed_second_partials", @sections.section_proof(@list.List(["f", "x", "i", "j"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) → partial2((i : Num), (j : Num), f, x) == partial2(j, i, f, x)"), t10636))
 }
-
-///|
-let mixed_second_partials_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mixed_second_partials")
 
 ///|
 /// `Multivariate_taylor.mixed_second_partials`
 pub fn mixed_second_partials() -> @kernel.Thm {
-  mixed_second_partials_c.get()
+  thm_store.get("mixed_second_partials")
 }
 
 ///|
 /// m_cell_domain
 fn step_190() -> Unit raise {
-  m_cell_domain_c.set(@pair.new_definition(@term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)(((x : Cart[Real, N]), (z : Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) == (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) <= (op_dollar : (Cart[Real, N], Num) -> Real)(y, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(y, i) <= (op_dollar : (Cart[Real, N], Num) -> Real)(z, i) && max((op_dollar : (Cart[Real, N], Num) -> Real)(y, i) - (op_dollar : (Cart[Real, N], Num) -> Real)(x, i), (op_dollar : (Cart[Real, N], Num) -> Real)(z, i) - (op_dollar : (Cart[Real, N], Num) -> Real)(y, i)) <= (op_dollar : (Cart[Real, N], Num) -> Real)(w, i))")))
+  thm_store.set("m_cell_domain", @pair.new_definition(@term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)(((x : Cart[Real, N]), (z : Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) == (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) <= (op_dollar : (Cart[Real, N], Num) -> Real)(y, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(y, i) <= (op_dollar : (Cart[Real, N], Num) -> Real)(z, i) && max((op_dollar : (Cart[Real, N], Num) -> Real)(y, i) - (op_dollar : (Cart[Real, N], Num) -> Real)(x, i), (op_dollar : (Cart[Real, N], Num) -> Real)(z, i) - (op_dollar : (Cart[Real, N], Num) -> Real)(y, i)) <= (op_dollar : (Cart[Real, N], Num) -> Real)(w, i))")))
 }
-
-///|
-let m_cell_domain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_cell_domain")
 
 ///|
 /// `Multivariate_taylor.m_cell_domain`
 pub fn m_cell_domain() -> @kernel.Thm {
-  m_cell_domain_c.get()
+  thm_store.get("m_cell_domain")
 }
 
 ///|
 /// m_bounded_on_int
 fn step_191() -> Unit raise {
-  m_bounded_on_int_c.set(@pair.new_definition(@term_syntax.parse_term("(m_bounded_on_int : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), (Real, Real)) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (f_bounds : (Real, Real))) == (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith(f(x), f_bounds))")))
+  thm_store.set("m_bounded_on_int", @pair.new_definition(@term_syntax.parse_term("(m_bounded_on_int : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), (Real, Real)) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (f_bounds : (Real, Real))) == (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith(f(x), f_bounds))")))
 }
-
-///|
-let m_bounded_on_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_bounded_on_int")
 
 ///|
 /// `Multivariate_taylor.m_bounded_on_int`
 pub fn m_bounded_on_int() -> @kernel.Thm {
-  m_bounded_on_int_c.get()
+  thm_store.get("m_bounded_on_int")
 }
 
 ///|
 /// diff2_domain
 fn step_192() -> Unit raise {
-  diff2_domain_c.set(@pair.new_definition(@term_syntax.parse_term("(diff2_domain : ((Cart[Real, _], Cart[Real, _]), (Cart[Real, _]) -> Real) -> Bool)((domain : (Cart[Real, _], Cart[Real, _])), (f : (Cart[Real, _]) -> Real)) == (∀ x : Cart[Real, _], IN(x, interval([domain])) → diff2(f, x))")))
+  thm_store.set("diff2_domain", @pair.new_definition(@term_syntax.parse_term("(diff2_domain : ((Cart[Real, _], Cart[Real, _]), (Cart[Real, _]) -> Real) -> Bool)((domain : (Cart[Real, _], Cart[Real, _])), (f : (Cart[Real, _]) -> Real)) == (∀ x : Cart[Real, _], IN(x, interval([domain])) → diff2(f, x))")))
 }
-
-///|
-let diff2_domain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain")
 
 ///|
 /// `Multivariate_taylor.diff2_domain`
 pub fn diff2_domain() -> @kernel.Thm {
-  diff2_domain_c.get()
+  thm_store.get("diff2_domain")
 }
 
 ///|
 /// diff2c_domain
 fn step_193() -> Unit raise {
-  diff2c_domain_c.set(@pair.new_definition(@term_syntax.parse_term("(diff2c_domain : ((Cart[Real, _], Cart[Real, _]), (Cart[Real, _]) -> Real) -> Bool)((domain : (Cart[Real, _], Cart[Real, _])), (f : (Cart[Real, _]) -> Real)) == (∀ x : Cart[Real, _], IN(x, interval([domain])) → diff2c(f, x))")))
+  thm_store.set("diff2c_domain", @pair.new_definition(@term_syntax.parse_term("(diff2c_domain : ((Cart[Real, _], Cart[Real, _]), (Cart[Real, _]) -> Real) -> Bool)((domain : (Cart[Real, _], Cart[Real, _])), (f : (Cart[Real, _]) -> Real)) == (∀ x : Cart[Real, _], IN(x, interval([domain])) → diff2c(f, x))")))
 }
-
-///|
-let diff2c_domain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain`
 pub fn diff2c_domain() -> @kernel.Thm {
-  diff2c_domain_c.get()
+  thm_store.get("diff2c_domain")
 }
 
 ///|
@@ -12802,16 +12295,13 @@ fn step_194() -> Unit raise {
     }
   })
   let t10692 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x10642 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t10641, x10642), (x10648 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c", @list.List([diff2c()])), t10647, x10648)), (x10654 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t10653, x10654)), t10659), t10691, t10690])
-  diff2c_domain_alt_c.set(@sections.section_proof(@list.List(["f", "domain"]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (f : (Cart[Real, _]) -> Real)) == (diff2_domain(domain, f) && (∀ x : Cart[Real, _], IN(x, interval([domain])) → (∀ i : Num, ∀ j : Num, continuous(o(lift, partial2(j, i, f)), at(x)))))"), t10692))
+  thm_store.set("diff2c_domain_alt", @sections.section_proof(@list.List(["f", "domain"]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (f : (Cart[Real, _]) -> Real)) == (diff2_domain(domain, f) && (∀ x : Cart[Real, _], IN(x, interval([domain])) → (∀ i : Num, ∀ j : Num, continuous(o(lift, partial2(j, i, f)), at(x)))))"), t10692))
 }
-
-///|
-let diff2c_domain_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_alt")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_alt`
 pub fn diff2c_domain_alt() -> @kernel.Thm {
-  diff2c_domain_alt_c.get()
+  thm_store.get("diff2c_domain_alt")
 }
 
 ///|
@@ -12851,16 +12341,13 @@ fn step_195() -> Unit raise {
   let t10696 = @ssreflect.move_(@list.List(["z"]))
   let t10695 = @ssreflect.move_(@list.List(["x"]))
   let t10728 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x10694 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("domain", @list.List([])), (x10693 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x10693), x10694), @ssreflect.clear_assumption("domain")), @ssreflect.case), t10695), t10696), t10718), t10727])
-  y_in_domain_c.set(@sections.section_proof(@list.List(["domain", "y", "w"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, _], Cart[Real, _])), (y : Cart[Real, _]), (w : Cart[Real, _])) → IN(y, interval([domain]))"), t10728))
+  thm_store.set("y_in_domain", @sections.section_proof(@list.List(["domain", "y", "w"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, _], Cart[Real, _])), (y : Cart[Real, _]), (w : Cart[Real, _])) → IN(y, interval([domain]))"), t10728))
 }
-
-///|
-let y_in_domain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("y_in_domain")
 
 ///|
 /// `Multivariate_taylor.y_in_domain`
 pub fn y_in_domain() -> @kernel.Thm {
-  y_in_domain_c.get()
+  thm_store.get("y_in_domain")
 }
 
 ///|
@@ -12923,16 +12410,13 @@ fn step_196() -> Unit raise {
   let t10732 = @ssreflect.move_(@list.List(["z"]))
   let t10731 = @ssreflect.move_(@list.List(["x"]))
   let t10787 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x10730 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("domain", @list.List([])), (x10729 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x10729), x10730), @ssreflect.clear_assumption("domain")), @ssreflect.case), t10731), t10732), t10743), t10786])
-  domain_width_c.set(@sections.section_proof(@list.List(["p", "domain", "y", "w"]), @term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)((p : Cart[Real, N]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → abs((op_dollar : (Cart[Real, N], Num) -> Real)(p, i) - (op_dollar : (Cart[Real, N], Num) -> Real)(y, i)) <= (op_dollar : (Cart[Real, N], Num) -> Real)(w, i))"), t10787))
+  thm_store.set("domain_width", @sections.section_proof(@list.List(["p", "domain", "y", "w"]), @term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)((p : Cart[Real, N]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (∀ i : Num, (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → abs((op_dollar : (Cart[Real, N], Num) -> Real)(p, i) - (op_dollar : (Cart[Real, N], Num) -> Real)(y, i)) <= (op_dollar : (Cart[Real, N], Num) -> Real)(w, i))"), t10787))
 }
-
-///|
-let domain_width_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("domain_width")
 
 ///|
 /// `Multivariate_taylor.domain_width`
 pub fn domain_width() -> @kernel.Thm {
-  domain_width_c.get()
+  thm_store.get("domain_width")
 }
 
 ///|
@@ -13169,16 +12653,13 @@ fn step_197() -> Unit raise {
     }
   })
   let t11024 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x10793 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("SUM_SUM_PRODUCT", @list.List([@iterate.sum_sum_product()])), t10792, x10793)), t10800), t10801), t10808), t11023, t11022, t11021, t11020, t11019, t11018, t11017, t11016, t11015, t11014, t11013, t11012, t11011])
-  sum_swap1_c.set(@sections.section_proof(@list.List(["g", "n"]), @term_syntax.parse_term("sum(op_dot_dot(1, (n : Num)), (i : Num) => sum(op_dot_dot(i + 1, n), (j : Num) => (g : (Num, Num) -> Real)(i, j))) == sum(op_dot_dot(1, n), (i : Num) => sum(op_dot_dot(1, i - 1), (j : Num) => g(j, i)))"), t11024))
+  thm_store.set("sum_swap1", @sections.section_proof(@list.List(["g", "n"]), @term_syntax.parse_term("sum(op_dot_dot(1, (n : Num)), (i : Num) => sum(op_dot_dot(i + 1, n), (j : Num) => (g : (Num, Num) -> Real)(i, j))) == sum(op_dot_dot(1, n), (i : Num) => sum(op_dot_dot(1, i - 1), (j : Num) => g(j, i)))"), t11024))
 }
-
-///|
-let sum_swap1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sum_swap1")
 
 ///|
 /// `Multivariate_taylor.sum_swap1`
 pub fn sum_swap1() -> @kernel.Thm {
-  sum_swap1_c.get()
+  thm_store.get("sum_swap1")
 }
 
 ///|
@@ -13577,16 +13058,13 @@ fn step_198() -> Unit raise {
     }
   })
   let t11445 = @list.List([@tactics.then_tac(@tactics.then_tac((x11030 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t11029, x11030), (x11036 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_error", @list.List([m_taylor_error()])), t11035, x11036)), t11037), t11444, t11443, t11442, t11441, t11440, t11439, t11438, t11437, t11436, t11435, t11434, t11433, t11432, t11431, t11430, t11429, t11428, (x11270 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot(1L, t11269, x11270), t11427, t11426, t11425, t11424, t11423, t11422, t11421])
-  m_taylor_error_eq_c.set(@sections.section_proof(@list.List(["f", "domain", "w", "error"]), @term_syntax.parse_term("(diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real)) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (w : Cart[Real, N]), (error : Real)) == (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * ((op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * abs((partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, i, f, x)) + real_of_num(2) * (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, i - 1), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, j) * abs((partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, i, f, x))))) <= error)"), t11445))
+  thm_store.set("m_taylor_error_eq", @sections.section_proof(@list.List(["f", "domain", "w", "error"]), @term_syntax.parse_term("(diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real)) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (w : Cart[Real, N]), (error : Real)) == (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * ((op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * abs((partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, i, f, x)) + real_of_num(2) * (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, i - 1), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, j) * abs((partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, i, f, x))))) <= error)"), t11445))
 }
-
-///|
-let m_taylor_error_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_error_eq")
 
 ///|
 /// `Multivariate_taylor.m_taylor_error_eq`
 pub fn m_taylor_error_eq() -> @kernel.Thm {
-  m_taylor_error_eq_c.get()
+  thm_store.get("m_taylor_error_eq")
 }
 
 ///|
@@ -13848,16 +13326,13 @@ fn step_199() -> Unit raise {
     }
   })
   let t11728 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x11451 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t11450, x11451), (x11457 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_error", @list.List([m_taylor_error()])), t11456, x11457)), t11458), t11459), t11460), t11461), t11462), t11463), t11727, t11726, t11725, t11724, t11723, t11722, t11721, t11720, t11719, t11718])
-  diff2_derivative2_bound_c.set(@sections.section_proof(@list.List(["domain", "y", "w", "p", "f", "dd_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → IN((p : Cart[Real, N]), interval([domain])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_error(f, domain, w, (dd_bound : Real)) → (∀ t : Real, interval_arith(t, (real_of_num(0), real_of_num(1))) → abs(nth_derivative(2, o(f, (t : Real) => y + op_pct(t, p - y)), t)) <= dd_bound)"), t11728))
+  thm_store.set("diff2_derivative2_bound", @sections.section_proof(@list.List(["domain", "y", "w", "p", "f", "dd_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → IN((p : Cart[Real, N]), interval([domain])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_error(f, domain, w, (dd_bound : Real)) → (∀ t : Real, interval_arith(t, (real_of_num(0), real_of_num(1))) → abs(nth_derivative(2, o(f, (t : Real) => y + op_pct(t, p - y)), t)) <= dd_bound)"), t11728))
 }
-
-///|
-let diff2_derivative2_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_derivative2_bound")
 
 ///|
 /// `Multivariate_taylor.diff2_derivative2_bound`
 pub fn diff2_derivative2_bound() -> @kernel.Thm {
-  diff2_derivative2_bound_c.get()
+  thm_store.get("diff2_derivative2_bound")
 }
 
 ///|
@@ -14074,16 +13549,13 @@ fn step_200() -> Unit raise {
     }
   })
   let t11957 = @list.List([@tactics.then_tac((x11734 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t11733, x11734), t11738), t11956, t11955, t11954, t11953, t11952, t11951, t11950, t11949, t11948])
-  m_taylor_error_lemma_c.set(@sections.section_proof(@list.List(["domain", "y", "w", "p", "f", "dd_bound"]), @term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)((p : Cart[Real, N]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (diff2_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, (f : (Cart[Real, N]) -> Real)) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, w, (dd_bound : Real)) → abs(f(p) - (f(y) + (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(p - y, i) * (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y)))) <= dd_bound / real_of_num(2)"), t11957))
+  thm_store.set("m_taylor_error_lemma", @sections.section_proof(@list.List(["domain", "y", "w", "p", "f", "dd_bound"]), @term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)((p : Cart[Real, N]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (diff2_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, (f : (Cart[Real, N]) -> Real)) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, w, (dd_bound : Real)) → abs(f(p) - (f(y) + (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(p - y, i) * (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y)))) <= dd_bound / real_of_num(2)"), t11957))
 }
-
-///|
-let m_taylor_error_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_error_lemma")
 
 ///|
 /// `Multivariate_taylor.m_taylor_error_lemma`
 pub fn m_taylor_error_lemma() -> @kernel.Thm {
-  m_taylor_error_lemma_c.get()
+  thm_store.get("m_taylor_error_lemma")
 }
 
 ///|
@@ -14304,16 +13776,13 @@ fn step_201() -> Unit raise {
   let t11959 = @ssreflect.move_(@list.List(["errorH"]))
   let t11958 = @ssreflect.move_(@list.List(["df"]))
   let t12179 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["domainH"]))), t11958), t11959), t11960), t11961), t11962), t11963), t12178, t12177, t12176, t12175, t12174, t12173, t12172, t12171, t12170])
-  m_taylor_upper_bound_c.set(@sections.section_proof(@list.List(["domain", "y", "w", "f", "dd_bound", "hi", "hi_bound"]), @term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (diff2_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, (f : (Cart[Real, N]) -> Real)) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, w, (dd_bound : Real)) → f(y) <= (hi : Real) → hi + ((sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * abs((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y))) + dd_bound / real_of_num(2)) <= (hi_bound : Real) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → f(p) <= hi_bound)"), t12179))
+  thm_store.set("m_taylor_upper_bound", @sections.section_proof(@list.List(["domain", "y", "w", "f", "dd_bound", "hi", "hi_bound"]), @term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (diff2_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, (f : (Cart[Real, N]) -> Real)) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, w, (dd_bound : Real)) → f(y) <= (hi : Real) → hi + ((sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * abs((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y))) + dd_bound / real_of_num(2)) <= (hi_bound : Real) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → f(p) <= hi_bound)"), t12179))
 }
-
-///|
-let m_taylor_upper_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_upper_bound")
 
 ///|
 /// `Multivariate_taylor.m_taylor_upper_bound`
 pub fn m_taylor_upper_bound() -> @kernel.Thm {
-  m_taylor_upper_bound_c.get()
+  thm_store.get("m_taylor_upper_bound")
 }
 
 ///|
@@ -14547,16 +14016,13 @@ fn step_202() -> Unit raise {
   let t12181 = @ssreflect.move_(@list.List(["errorH"]))
   let t12180 = @ssreflect.move_(@list.List(["df"]))
   let t12412 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["domainH"]))), t12180), t12181), t12182), t12183), t12184), t12185), t12411, t12410, t12409, t12408, t12407, t12406, t12405, t12404, t12403])
-  m_taylor_lower_bound_c.set(@sections.section_proof(@list.List(["domain", "y", "w", "f", "dd_bound", "lo", "lo_bound"]), @term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (diff2_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, (f : (Cart[Real, N]) -> Real)) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, w, (dd_bound : Real)) → (lo : Real) <= f(y) → (lo_bound : Real) <= lo - ((sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * abs((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y))) + dd_bound / real_of_num(2)) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → lo_bound <= f(p))"), t12412))
+  thm_store.set("m_taylor_lower_bound", @sections.section_proof(@list.List(["domain", "y", "w", "f", "dd_bound", "lo", "lo_bound"]), @term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (diff2_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, (f : (Cart[Real, N]) -> Real)) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, w, (dd_bound : Real)) → (lo : Real) <= f(y) → (lo_bound : Real) <= lo - ((sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * abs((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y))) + dd_bound / real_of_num(2)) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → lo_bound <= f(p))"), t12412))
 }
-
-///|
-let m_taylor_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_lower_bound")
 
 ///|
 /// `Multivariate_taylor.m_taylor_lower_bound`
 pub fn m_taylor_lower_bound() -> @kernel.Thm {
-  m_taylor_lower_bound_c.get()
+  thm_store.get("m_taylor_lower_bound")
 }
 
 ///|
@@ -14795,16 +14261,13 @@ fn step_203() -> Unit raise {
     }
   })
   let t12644 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x12418 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t12417, x12418), t12425), t12426), t12427), t12428), t12430), t12431), t12432), t12433), t12434), t12435), t12643, t12642, t12641, t12640, t12639, t12638])
-  m_taylor_bounds_c.set(@sections.section_proof(@list.List(["domain", "y", "w", "f", "dd_bound", "lo", "hi", "err_bound", "lo_bound", "hi_bound"]), @term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (diff2_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, (f : (Cart[Real, N]) -> Real)) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, w, (dd_bound : Real)) → interval_arith(f(y), ((lo : Real), (hi : Real))) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * abs((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y))) + dd_bound / real_of_num(2) <= (err_bound : Real) → (lo_bound : Real) <= lo - err_bound → hi + err_bound <= (hi_bound : Real) → (m_bounded_on_int : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), (Real, Real)) -> Bool)(f, domain, (lo_bound, hi_bound))"), t12644))
+  thm_store.set("m_taylor_bounds", @sections.section_proof(@list.List(["domain", "y", "w", "f", "dd_bound", "lo", "hi", "err_bound", "lo_bound", "hi_bound"]), @term_syntax.parse_term("(m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (diff2_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, (f : (Cart[Real, N]) -> Real)) → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, w, (dd_bound : Real)) → interval_arith(f(y), ((lo : Real), (hi : Real))) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)(w, i) * abs((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, y))) + dd_bound / real_of_num(2) <= (err_bound : Real) → (lo_bound : Real) <= lo - err_bound → hi + err_bound <= (hi_bound : Real) → (m_bounded_on_int : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), (Real, Real)) -> Bool)(f, domain, (lo_bound, hi_bound))"), t12644))
 }
-
-///|
-let m_taylor_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_bounds")
 
 ///|
 /// `Multivariate_taylor.m_taylor_bounds`
 pub fn m_taylor_bounds() -> @kernel.Thm {
-  m_taylor_bounds_c.get()
+  thm_store.get("m_taylor_bounds")
 }
 
 ///|
@@ -14984,16 +14447,13 @@ fn step_204() -> Unit raise {
     }
   })
   let t12835 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x12650 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t12649, x12650), (x12656 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_partial_error", @list.List([m_taylor_partial_error()])), t12655, x12656)), t12657), t12658), t12659), t12660), t12661), t12662), t12834, t12833, t12832, t12831, t12830, t12829, t12828, t12827])
-  diff2_derivative_partial_bound_c.set(@sections.section_proof(@list.List(["domain", "y", "w", "p", "f", "i", "d_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → IN((p : Cart[Real, N]), interval([domain])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_partial_error(f, (i : Num), domain, w, (d_bound : Real)) → (∀ t : Real, interval_arith(t, (real_of_num(0), real_of_num(1))) → abs(derivative(o(partial(i, f), (t : Real) => y + op_pct(t, p - y)), t)) <= d_bound)"), t12835))
+  thm_store.set("diff2_derivative_partial_bound", @sections.section_proof(@list.List(["domain", "y", "w", "p", "f", "i", "d_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → IN((p : Cart[Real, N]), interval([domain])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_partial_error(f, (i : Num), domain, w, (d_bound : Real)) → (∀ t : Real, interval_arith(t, (real_of_num(0), real_of_num(1))) → abs(derivative(o(partial(i, f), (t : Real) => y + op_pct(t, p - y)), t)) <= d_bound)"), t12835))
 }
-
-///|
-let diff2_derivative_partial_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_derivative_partial_bound")
 
 ///|
 /// `Multivariate_taylor.diff2_derivative_partial_bound`
 pub fn diff2_derivative_partial_bound() -> @kernel.Thm {
-  diff2_derivative_partial_bound_c.get()
+  thm_store.get("diff2_derivative_partial_bound")
 }
 
 ///|
@@ -15165,16 +14625,13 @@ fn step_205() -> Unit raise {
     }
   })
   let t13012 = @list.List([@tactics.then_tac((x12841 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t12840, x12841), t12845), t13011, t13010, t13009, t13008, @tactics.ants_tac, t13007, t13006, t13005])
-  m_taylor_partial_error_lemma_c.set(@sections.section_proof(@list.List(["domain", "y", "w", "p", "f", "i", "dd_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → IN((p : Cart[Real, N]), interval([domain])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_partial_error(f, (i : Num), domain, w, (dd_bound : Real)) → abs(partial(i, f, p) - partial(i, f, y)) <= dd_bound"), t13012))
+  thm_store.set("m_taylor_partial_error_lemma", @sections.section_proof(@list.List(["domain", "y", "w", "p", "f", "i", "dd_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → IN((p : Cart[Real, N]), interval([domain])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_partial_error(f, (i : Num), domain, w, (dd_bound : Real)) → abs(partial(i, f, p) - partial(i, f, y)) <= dd_bound"), t13012))
 }
-
-///|
-let m_taylor_partial_error_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_partial_error_lemma")
 
 ///|
 /// `Multivariate_taylor.m_taylor_partial_error_lemma`
 pub fn m_taylor_partial_error_lemma() -> @kernel.Thm {
-  m_taylor_partial_error_lemma_c.get()
+  thm_store.get("m_taylor_partial_error_lemma")
 }
 
 ///|
@@ -15276,16 +14733,13 @@ fn step_206() -> Unit raise {
   let t13014 = @ssreflect.move_(@list.List(["errorH"]))
   let t13013 = @ssreflect.move_(@list.List(["df"]))
   let t13102 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["domainH"]))), t13013), t13014), t13015), t13016), t13017), t13018), t13101, t13100, t13099, t13098, t13097])
-  m_taylor_upper_partial_bound_c.set(@sections.section_proof(@list.List(["domain", "y", "w", "f", "i", "dd_bound", "hi", "hi_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_partial_error(f, (i : Num), domain, w, (dd_bound : Real)) → partial(i, f, y) <= (hi : Real) → hi + dd_bound <= (hi_bound : Real) → (∀ p : Cart[Real, N], IN(p, interval([domain])) → partial(i, f, p) <= hi_bound)"), t13102))
+  thm_store.set("m_taylor_upper_partial_bound", @sections.section_proof(@list.List(["domain", "y", "w", "f", "i", "dd_bound", "hi", "hi_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_partial_error(f, (i : Num), domain, w, (dd_bound : Real)) → partial(i, f, y) <= (hi : Real) → hi + dd_bound <= (hi_bound : Real) → (∀ p : Cart[Real, N], IN(p, interval([domain])) → partial(i, f, p) <= hi_bound)"), t13102))
 }
-
-///|
-let m_taylor_upper_partial_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_upper_partial_bound")
 
 ///|
 /// `Multivariate_taylor.m_taylor_upper_partial_bound`
 pub fn m_taylor_upper_partial_bound() -> @kernel.Thm {
-  m_taylor_upper_partial_bound_c.get()
+  thm_store.get("m_taylor_upper_partial_bound")
 }
 
 ///|
@@ -15392,16 +14846,13 @@ fn step_207() -> Unit raise {
   let t13104 = @ssreflect.move_(@list.List(["errorH"]))
   let t13103 = @ssreflect.move_(@list.List(["df"]))
   let t13198 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["domainH"]))), t13103), t13104), t13105), t13106), t13107), t13108), t13197, t13196, t13195, t13194, t13193])
-  m_taylor_lower_partial_bound_c.set(@sections.section_proof(@list.List(["domain", "y", "w", "f", "i", "dd_bound", "lo", "lo_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_partial_error(f, (i : Num), domain, w, (dd_bound : Real)) → (lo : Real) <= partial(i, f, y) → (lo_bound : Real) <= lo - dd_bound → (∀ p : Cart[Real, N], IN(p, interval([domain])) → lo_bound <= partial(i, f, p))"), t13198))
+  thm_store.set("m_taylor_lower_partial_bound", @sections.section_proof(@list.List(["domain", "y", "w", "f", "i", "dd_bound", "lo", "lo_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_partial_error(f, (i : Num), domain, w, (dd_bound : Real)) → (lo : Real) <= partial(i, f, y) → (lo_bound : Real) <= lo - dd_bound → (∀ p : Cart[Real, N], IN(p, interval([domain])) → lo_bound <= partial(i, f, p))"), t13198))
 }
-
-///|
-let m_taylor_lower_partial_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_lower_partial_bound")
 
 ///|
 /// `Multivariate_taylor.m_taylor_lower_partial_bound`
 pub fn m_taylor_lower_partial_bound() -> @kernel.Thm {
-  m_taylor_lower_partial_bound_c.get()
+  thm_store.get("m_taylor_lower_partial_bound")
 }
 
 ///|
@@ -15541,526 +14992,421 @@ fn step_208() -> Unit raise {
     }
   })
   let t13324 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x13204 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t13203, x13204), t13211), t13212), t13213), t13214), t13216), t13217), t13218), t13219), t13220), t13323, t13322])
-  m_taylor_partial_bounds_c.set(@sections.section_proof(@list.List(["domain", "y", "w", "f", "i", "dd_bound", "lo", "hi", "lo_bound", "hi_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_partial_error(f, (i : Num), domain, w, (dd_bound : Real)) → interval_arith(partial(i, f, y), ((lo : Real), (hi : Real))) → (lo_bound : Real) <= lo - dd_bound → hi + dd_bound <= (hi_bound : Real) → m_bounded_on_int(partial(i, f), domain, (lo_bound, hi_bound))"), t13324))
+  thm_store.set("m_taylor_partial_bounds", @sections.section_proof(@list.List(["domain", "y", "w", "f", "i", "dd_bound", "lo", "hi", "lo_bound", "hi_bound"]), @term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2_domain(domain, (f : (Cart[Real, N]) -> Real)) → m_taylor_partial_error(f, (i : Num), domain, w, (dd_bound : Real)) → interval_arith(partial(i, f, y), ((lo : Real), (hi : Real))) → (lo_bound : Real) <= lo - dd_bound → hi + dd_bound <= (hi_bound : Real) → m_bounded_on_int(partial(i, f), domain, (lo_bound, hi_bound))"), t13324))
 }
-
-///|
-let m_taylor_partial_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_partial_bounds")
 
 ///|
 /// `Multivariate_taylor.m_taylor_partial_bounds`
 pub fn m_taylor_partial_bounds() -> @kernel.Thm {
-  m_taylor_partial_bounds_c.get()
+  thm_store.get("m_taylor_partial_bounds")
 }
 
 ///|
 /// real_taylor2_bound
 fn step_209() -> Unit raise {
-  real_taylor2_bound_v1_c.set(@sections.finalize_theorem(real_taylor2_bound()))
+  thm_store.set("real_taylor2_bound#v1", @sections.finalize_theorem(real_taylor2_bound()))
 }
-
-///|
-let real_taylor2_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_taylor2_bound")
 
 ///|
 /// `Multivariate_taylor.real_taylor2_bound`
 pub fn real_taylor2_bound_v1() -> @kernel.Thm {
-  real_taylor2_bound_v1_c.get()
+  thm_store.get("real_taylor2_bound#v1")
 }
 
 ///|
 /// real_taylor1_bound
 fn step_210() -> Unit raise {
-  real_taylor1_bound_v1_c.set(@sections.finalize_theorem(real_taylor1_bound()))
+  thm_store.set("real_taylor1_bound#v1", @sections.finalize_theorem(real_taylor1_bound()))
 }
-
-///|
-let real_taylor1_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_taylor1_bound")
 
 ///|
 /// `Multivariate_taylor.real_taylor1_bound`
 pub fn real_taylor1_bound_v1() -> @kernel.Thm {
-  real_taylor1_bound_v1_c.get()
+  thm_store.get("real_taylor1_bound#v1")
 }
 
 ///|
 /// taylor_error_eq_sum_partial_errors
 fn step_211() -> Unit raise {
-  taylor_error_eq_sum_partial_errors_v1_c.set(@sections.finalize_theorem(taylor_error_eq_sum_partial_errors()))
+  thm_store.set("taylor_error_eq_sum_partial_errors#v1", @sections.finalize_theorem(taylor_error_eq_sum_partial_errors()))
 }
-
-///|
-let taylor_error_eq_sum_partial_errors_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_error_eq_sum_partial_errors")
 
 ///|
 /// `Multivariate_taylor.taylor_error_eq_sum_partial_errors`
 pub fn taylor_error_eq_sum_partial_errors_v1() -> @kernel.Thm {
-  taylor_error_eq_sum_partial_errors_v1_c.get()
+  thm_store.get("taylor_error_eq_sum_partial_errors#v1")
 }
 
 ///|
 /// diff2c_imp_diff2
 fn step_212() -> Unit raise {
-  diff2c_imp_diff2_v1_c.set(@sections.finalize_theorem(diff2c_imp_diff2()))
+  thm_store.set("diff2c_imp_diff2#v1", @sections.finalize_theorem(diff2c_imp_diff2()))
 }
-
-///|
-let diff2c_imp_diff2_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_imp_diff2")
 
 ///|
 /// `Multivariate_taylor.diff2c_imp_diff2`
 pub fn diff2c_imp_diff2_v1() -> @kernel.Thm {
-  diff2c_imp_diff2_v1_c.get()
+  thm_store.get("diff2c_imp_diff2#v1")
 }
 
 ///|
 /// diff2_eq_diff2_on_open
 fn step_213() -> Unit raise {
-  diff2_eq_diff2_on_open_v1_c.set(@sections.finalize_theorem(diff2_eq_diff2_on_open()))
+  thm_store.set("diff2_eq_diff2_on_open#v1", @sections.finalize_theorem(diff2_eq_diff2_on_open()))
 }
-
-///|
-let diff2_eq_diff2_on_open_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_eq_diff2_on_open")
 
 ///|
 /// `Multivariate_taylor.diff2_eq_diff2_on_open`
 pub fn diff2_eq_diff2_on_open_v1() -> @kernel.Thm {
-  diff2_eq_diff2_on_open_v1_c.get()
+  thm_store.get("diff2_eq_diff2_on_open#v1")
 }
 
 ///|
 /// diff2_imp_real_diff
 fn step_214() -> Unit raise {
-  diff2_imp_real_diff_v1_c.set(@sections.finalize_theorem(diff2_imp_real_diff()))
+  thm_store.set("diff2_imp_real_diff#v1", @sections.finalize_theorem(diff2_imp_real_diff()))
 }
-
-///|
-let diff2_imp_real_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_real_diff")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_real_diff`
 pub fn diff2_imp_real_diff_v1() -> @kernel.Thm {
-  diff2_imp_real_diff_v1_c.get()
+  thm_store.get("diff2_imp_real_diff#v1")
 }
 
 ///|
 /// diff2_dir_derivative
 fn step_215() -> Unit raise {
-  diff2_dir_derivative_v1_c.set(@sections.finalize_theorem(diff2_dir_derivative()))
+  thm_store.set("diff2_dir_derivative#v1", @sections.finalize_theorem(diff2_dir_derivative()))
 }
-
-///|
-let diff2_dir_derivative_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_dir_derivative")
 
 ///|
 /// `Multivariate_taylor.diff2_dir_derivative`
 pub fn diff2_dir_derivative_v1() -> @kernel.Thm {
-  diff2_dir_derivative_v1_c.get()
+  thm_store.get("diff2_dir_derivative#v1")
 }
 
 ///|
 /// diff2_partial_real_diff
 fn step_216() -> Unit raise {
-  diff2_partial_real_diff_v1_c.set(@sections.finalize_theorem(diff2_partial_real_diff()))
+  thm_store.set("diff2_partial_real_diff#v1", @sections.finalize_theorem(diff2_partial_real_diff()))
 }
-
-///|
-let diff2_partial_real_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_partial_real_diff")
 
 ///|
 /// `Multivariate_taylor.diff2_partial_real_diff`
 pub fn diff2_partial_real_diff_v1() -> @kernel.Thm {
-  diff2_partial_real_diff_v1_c.get()
+  thm_store.get("diff2_partial_real_diff#v1")
 }
 
 ///|
 /// in_trans
 fn step_217() -> Unit raise {
-  in_trans_v1_c.set(@sections.finalize_theorem(in_trans()))
+  thm_store.set("in_trans#v1", @sections.finalize_theorem(in_trans()))
 }
-
-///|
-let in_trans_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("in_trans")
 
 ///|
 /// `Multivariate_taylor.in_trans`
 pub fn in_trans_v1() -> @kernel.Thm {
-  in_trans_v1_c.get()
+  thm_store.get("in_trans#v1")
 }
 
 ///|
 /// open_contains_open_interval
 fn step_218() -> Unit raise {
-  open_contains_open_interval_v1_c.set(@sections.finalize_theorem(open_contains_open_interval()))
+  thm_store.set("open_contains_open_interval#v1", @sections.finalize_theorem(open_contains_open_interval()))
 }
-
-///|
-let open_contains_open_interval_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("open_contains_open_interval")
 
 ///|
 /// `Multivariate_taylor.open_contains_open_interval`
 pub fn open_contains_open_interval_v1() -> @kernel.Thm {
-  open_contains_open_interval_v1_c.get()
+  thm_store.get("open_contains_open_interval#v1")
 }
 
 ///|
 /// diff2_dir
 fn step_219() -> Unit raise {
-  diff2_dir_v1_c.set(@sections.finalize_theorem(diff2_dir()))
+  thm_store.set("diff2_dir#v1", @sections.finalize_theorem(diff2_dir()))
 }
-
-///|
-let diff2_dir_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_dir")
 
 ///|
 /// `Multivariate_taylor.diff2_dir`
 pub fn diff2_dir_v1() -> @kernel.Thm {
-  diff2_dir_v1_c.get()
+  thm_store.get("diff2_dir#v1")
 }
 
 ///|
 /// diff2_dir_derivative2
 fn step_220() -> Unit raise {
-  diff2_dir_derivative2_v1_c.set(@sections.finalize_theorem(diff2_dir_derivative2()))
+  thm_store.set("diff2_dir_derivative2#v1", @sections.finalize_theorem(diff2_dir_derivative2()))
 }
-
-///|
-let diff2_dir_derivative2_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_dir_derivative2")
 
 ///|
 /// `Multivariate_taylor.diff2_dir_derivative2`
 pub fn diff2_dir_derivative2_v1() -> @kernel.Thm {
-  diff2_dir_derivative2_v1_c.get()
+  thm_store.get("diff2_dir_derivative2#v1")
 }
 
 ///|
 /// diff2_has_derivative_partial
 fn step_221() -> Unit raise {
-  diff2_has_derivative_partial_v1_c.set(@sections.finalize_theorem(diff2_has_derivative_partial()))
+  thm_store.set("diff2_has_derivative_partial#v1", @sections.finalize_theorem(diff2_has_derivative_partial()))
 }
-
-///|
-let diff2_has_derivative_partial_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_has_derivative_partial")
 
 ///|
 /// `Multivariate_taylor.diff2_has_derivative_partial`
 pub fn diff2_has_derivative_partial_v1() -> @kernel.Thm {
-  diff2_has_derivative_partial_v1_c.get()
+  thm_store.get("diff2_has_derivative_partial#v1")
 }
 
 ///|
 /// diff2_derivative_partial
 fn step_222() -> Unit raise {
-  diff2_derivative_partial_v1_c.set(@sections.finalize_theorem(diff2_derivative_partial()))
+  thm_store.set("diff2_derivative_partial#v1", @sections.finalize_theorem(diff2_derivative_partial()))
 }
-
-///|
-let diff2_derivative_partial_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_derivative_partial")
 
 ///|
 /// `Multivariate_taylor.diff2_derivative_partial`
 pub fn diff2_derivative_partial_v1() -> @kernel.Thm {
-  diff2_derivative_partial_v1_c.get()
+  thm_store.get("diff2_derivative_partial#v1")
 }
 
 ///|
 /// diff2_real_diff_partial
 fn step_223() -> Unit raise {
-  diff2_real_diff_partial_v1_c.set(@sections.finalize_theorem(diff2_real_diff_partial()))
+  thm_store.set("diff2_real_diff_partial#v1", @sections.finalize_theorem(diff2_real_diff_partial()))
 }
-
-///|
-let diff2_real_diff_partial_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_real_diff_partial")
 
 ///|
 /// `Multivariate_taylor.diff2_real_diff_partial`
 pub fn diff2_real_diff_partial_v1() -> @kernel.Thm {
-  diff2_real_diff_partial_v1_c.get()
+  thm_store.get("diff2_real_diff_partial#v1")
 }
 
 ///|
 /// partial_const
 fn step_224() -> Unit raise {
-  partial_const_v1_c.set(@sections.finalize_theorem(partial_const()))
+  thm_store.set("partial_const#v1", @sections.finalize_theorem(partial_const()))
 }
-
-///|
-let partial_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_const")
 
 ///|
 /// `Multivariate_taylor.partial_const`
 pub fn partial_const_v1() -> @kernel.Thm {
-  partial_const_v1_c.get()
+  thm_store.get("partial_const#v1")
 }
 
 ///|
 /// partial_eq0_alt
 fn step_225() -> Unit raise {
-  partial_eq0_alt_v1_c.set(@sections.finalize_theorem(partial_eq0_alt()))
+  thm_store.set("partial_eq0_alt#v1", @sections.finalize_theorem(partial_eq0_alt()))
 }
-
-///|
-let partial_eq0_alt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_eq0_alt")
 
 ///|
 /// `Multivariate_taylor.partial_eq0_alt`
 pub fn partial_eq0_alt_v1() -> @kernel.Thm {
-  partial_eq0_alt_v1_c.get()
+  thm_store.get("partial_eq0_alt#v1")
 }
 
 ///|
 /// real_mvt0
 fn step_226() -> Unit raise {
-  real_mvt0_v1_c.set(@sections.finalize_theorem(real_mvt0()))
+  thm_store.set("real_mvt0#v1", @sections.finalize_theorem(real_mvt0()))
 }
-
-///|
-let real_mvt0_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_mvt0")
 
 ///|
 /// `Multivariate_taylor.real_mvt0`
 pub fn real_mvt0_v1() -> @kernel.Thm {
-  real_mvt0_v1_c.get()
+  thm_store.get("real_mvt0#v1")
 }
 
 ///|
 /// mixed_second_partials
 fn step_227() -> Unit raise {
-  mixed_second_partials_v1_c.set(@sections.finalize_theorem(mixed_second_partials()))
+  thm_store.set("mixed_second_partials#v1", @sections.finalize_theorem(mixed_second_partials()))
 }
-
-///|
-let mixed_second_partials_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mixed_second_partials")
 
 ///|
 /// `Multivariate_taylor.mixed_second_partials`
 pub fn mixed_second_partials_v1() -> @kernel.Thm {
-  mixed_second_partials_v1_c.get()
+  thm_store.get("mixed_second_partials#v1")
 }
 
 ///|
 /// diff2c_domain_alt
 fn step_228() -> Unit raise {
-  diff2c_domain_alt_v1_c.set(@sections.finalize_theorem(diff2c_domain_alt()))
+  thm_store.set("diff2c_domain_alt#v1", @sections.finalize_theorem(diff2c_domain_alt()))
 }
-
-///|
-let diff2c_domain_alt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_alt")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_alt`
 pub fn diff2c_domain_alt_v1() -> @kernel.Thm {
-  diff2c_domain_alt_v1_c.get()
+  thm_store.get("diff2c_domain_alt#v1")
 }
 
 ///|
 /// y_in_domain
 fn step_229() -> Unit raise {
-  y_in_domain_v1_c.set(@sections.finalize_theorem(y_in_domain()))
+  thm_store.set("y_in_domain#v1", @sections.finalize_theorem(y_in_domain()))
 }
-
-///|
-let y_in_domain_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("y_in_domain")
 
 ///|
 /// `Multivariate_taylor.y_in_domain`
 pub fn y_in_domain_v1() -> @kernel.Thm {
-  y_in_domain_v1_c.get()
+  thm_store.get("y_in_domain#v1")
 }
 
 ///|
 /// domain_width
 fn step_230() -> Unit raise {
-  domain_width_v1_c.set(@sections.finalize_theorem(domain_width()))
+  thm_store.set("domain_width#v1", @sections.finalize_theorem(domain_width()))
 }
-
-///|
-let domain_width_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("domain_width")
 
 ///|
 /// `Multivariate_taylor.domain_width`
 pub fn domain_width_v1() -> @kernel.Thm {
-  domain_width_v1_c.get()
+  thm_store.get("domain_width#v1")
 }
 
 ///|
 /// sum_swap1
 fn step_231() -> Unit raise {
-  sum_swap1_v1_c.set(@sections.finalize_theorem(sum_swap1()))
+  thm_store.set("sum_swap1#v1", @sections.finalize_theorem(sum_swap1()))
 }
-
-///|
-let sum_swap1_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sum_swap1")
 
 ///|
 /// `Multivariate_taylor.sum_swap1`
 pub fn sum_swap1_v1() -> @kernel.Thm {
-  sum_swap1_v1_c.get()
+  thm_store.get("sum_swap1#v1")
 }
 
 ///|
 /// m_taylor_error_eq
 fn step_232() -> Unit raise {
-  m_taylor_error_eq_v1_c.set(@sections.finalize_theorem(m_taylor_error_eq()))
+  thm_store.set("m_taylor_error_eq#v1", @sections.finalize_theorem(m_taylor_error_eq()))
 }
-
-///|
-let m_taylor_error_eq_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_error_eq")
 
 ///|
 /// `Multivariate_taylor.m_taylor_error_eq`
 pub fn m_taylor_error_eq_v1() -> @kernel.Thm {
-  m_taylor_error_eq_v1_c.get()
+  thm_store.get("m_taylor_error_eq#v1")
 }
 
 ///|
 /// diff2_derivative2_bound
 fn step_233() -> Unit raise {
-  diff2_derivative2_bound_v1_c.set(@sections.finalize_theorem(diff2_derivative2_bound()))
+  thm_store.set("diff2_derivative2_bound#v1", @sections.finalize_theorem(diff2_derivative2_bound()))
 }
-
-///|
-let diff2_derivative2_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_derivative2_bound")
 
 ///|
 /// `Multivariate_taylor.diff2_derivative2_bound`
 pub fn diff2_derivative2_bound_v1() -> @kernel.Thm {
-  diff2_derivative2_bound_v1_c.get()
+  thm_store.get("diff2_derivative2_bound#v1")
 }
 
 ///|
 /// m_taylor_error_lemma
 fn step_234() -> Unit raise {
-  m_taylor_error_lemma_v1_c.set(@sections.finalize_theorem(m_taylor_error_lemma()))
+  thm_store.set("m_taylor_error_lemma#v1", @sections.finalize_theorem(m_taylor_error_lemma()))
 }
-
-///|
-let m_taylor_error_lemma_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_error_lemma")
 
 ///|
 /// `Multivariate_taylor.m_taylor_error_lemma`
 pub fn m_taylor_error_lemma_v1() -> @kernel.Thm {
-  m_taylor_error_lemma_v1_c.get()
+  thm_store.get("m_taylor_error_lemma#v1")
 }
 
 ///|
 /// m_taylor_upper_bound
 fn step_235() -> Unit raise {
-  m_taylor_upper_bound_v1_c.set(@sections.finalize_theorem(m_taylor_upper_bound()))
+  thm_store.set("m_taylor_upper_bound#v1", @sections.finalize_theorem(m_taylor_upper_bound()))
 }
-
-///|
-let m_taylor_upper_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_upper_bound")
 
 ///|
 /// `Multivariate_taylor.m_taylor_upper_bound`
 pub fn m_taylor_upper_bound_v1() -> @kernel.Thm {
-  m_taylor_upper_bound_v1_c.get()
+  thm_store.get("m_taylor_upper_bound#v1")
 }
 
 ///|
 /// m_taylor_lower_bound
 fn step_236() -> Unit raise {
-  m_taylor_lower_bound_v1_c.set(@sections.finalize_theorem(m_taylor_lower_bound()))
+  thm_store.set("m_taylor_lower_bound#v1", @sections.finalize_theorem(m_taylor_lower_bound()))
 }
-
-///|
-let m_taylor_lower_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_lower_bound")
 
 ///|
 /// `Multivariate_taylor.m_taylor_lower_bound`
 pub fn m_taylor_lower_bound_v1() -> @kernel.Thm {
-  m_taylor_lower_bound_v1_c.get()
+  thm_store.get("m_taylor_lower_bound#v1")
 }
 
 ///|
 /// m_taylor_bounds
 fn step_237() -> Unit raise {
-  m_taylor_bounds_v1_c.set(@sections.finalize_theorem(m_taylor_bounds()))
+  thm_store.set("m_taylor_bounds#v1", @sections.finalize_theorem(m_taylor_bounds()))
 }
-
-///|
-let m_taylor_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_bounds")
 
 ///|
 /// `Multivariate_taylor.m_taylor_bounds`
 pub fn m_taylor_bounds_v1() -> @kernel.Thm {
-  m_taylor_bounds_v1_c.get()
+  thm_store.get("m_taylor_bounds#v1")
 }
 
 ///|
 /// diff2_derivative_partial_bound
 fn step_238() -> Unit raise {
-  diff2_derivative_partial_bound_v1_c.set(@sections.finalize_theorem(diff2_derivative_partial_bound()))
+  thm_store.set("diff2_derivative_partial_bound#v1", @sections.finalize_theorem(diff2_derivative_partial_bound()))
 }
-
-///|
-let diff2_derivative_partial_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_derivative_partial_bound")
 
 ///|
 /// `Multivariate_taylor.diff2_derivative_partial_bound`
 pub fn diff2_derivative_partial_bound_v1() -> @kernel.Thm {
-  diff2_derivative_partial_bound_v1_c.get()
+  thm_store.get("diff2_derivative_partial_bound#v1")
 }
 
 ///|
 /// m_taylor_partial_error_lemma
 fn step_239() -> Unit raise {
-  m_taylor_partial_error_lemma_v1_c.set(@sections.finalize_theorem(m_taylor_partial_error_lemma()))
+  thm_store.set("m_taylor_partial_error_lemma#v1", @sections.finalize_theorem(m_taylor_partial_error_lemma()))
 }
-
-///|
-let m_taylor_partial_error_lemma_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_partial_error_lemma")
 
 ///|
 /// `Multivariate_taylor.m_taylor_partial_error_lemma`
 pub fn m_taylor_partial_error_lemma_v1() -> @kernel.Thm {
-  m_taylor_partial_error_lemma_v1_c.get()
+  thm_store.get("m_taylor_partial_error_lemma#v1")
 }
 
 ///|
 /// m_taylor_upper_partial_bound
 fn step_240() -> Unit raise {
-  m_taylor_upper_partial_bound_v1_c.set(@sections.finalize_theorem(m_taylor_upper_partial_bound()))
+  thm_store.set("m_taylor_upper_partial_bound#v1", @sections.finalize_theorem(m_taylor_upper_partial_bound()))
 }
-
-///|
-let m_taylor_upper_partial_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_upper_partial_bound")
 
 ///|
 /// `Multivariate_taylor.m_taylor_upper_partial_bound`
 pub fn m_taylor_upper_partial_bound_v1() -> @kernel.Thm {
-  m_taylor_upper_partial_bound_v1_c.get()
+  thm_store.get("m_taylor_upper_partial_bound#v1")
 }
 
 ///|
 /// m_taylor_lower_partial_bound
 fn step_241() -> Unit raise {
-  m_taylor_lower_partial_bound_v1_c.set(@sections.finalize_theorem(m_taylor_lower_partial_bound()))
+  thm_store.set("m_taylor_lower_partial_bound#v1", @sections.finalize_theorem(m_taylor_lower_partial_bound()))
 }
-
-///|
-let m_taylor_lower_partial_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_lower_partial_bound")
 
 ///|
 /// `Multivariate_taylor.m_taylor_lower_partial_bound`
 pub fn m_taylor_lower_partial_bound_v1() -> @kernel.Thm {
-  m_taylor_lower_partial_bound_v1_c.get()
+  thm_store.get("m_taylor_lower_partial_bound#v1")
 }
 
 ///|
 /// m_taylor_partial_bounds
 fn step_242() -> Unit raise {
-  m_taylor_partial_bounds_v1_c.set(@sections.finalize_theorem(m_taylor_partial_bounds()))
+  thm_store.set("m_taylor_partial_bounds#v1", @sections.finalize_theorem(m_taylor_partial_bounds()))
 }
-
-///|
-let m_taylor_partial_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_partial_bounds")
 
 ///|
 /// `Multivariate_taylor.m_taylor_partial_bounds`
 pub fn m_taylor_partial_bounds_v1() -> @kernel.Thm {
-  m_taylor_partial_bounds_v1_c.get()
+  thm_store.get("m_taylor_partial_bounds#v1")
 }
 
 ///|
@@ -16193,16 +15539,13 @@ fn step_248() -> Unit raise {
     }
   })
   let t13429 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x13330 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("OPEN_CONTAINS_BALL", @list.List([@topology.open_contains_ball()])), t13329, x13330), t13331), t13332), t13333), t13334), t13428, t13427, t13426])
-  differentiable_local_at_c.set(@sections.section_proof(@list.List(["s", "f", "g", "x"]), @term_syntax.parse_term("differentiable((f : (Cart[Real, _]) -> Cart[Real, _]), at((x : Cart[Real, _]))) → open((s : (Cart[Real, _]) -> Bool)) → IN(x, s) → (∀ y : Cart[Real, _], IN(y, s) → (g : (Cart[Real, _]) -> Cart[Real, _])(y) == f(y)) → differentiable(g, at(x))"), t13429))
+  thm_store.set("differentiable_local_at", @sections.section_proof(@list.List(["s", "f", "g", "x"]), @term_syntax.parse_term("differentiable((f : (Cart[Real, _]) -> Cart[Real, _]), at((x : Cart[Real, _]))) → open((s : (Cart[Real, _]) -> Bool)) → IN(x, s) → (∀ y : Cart[Real, _], IN(y, s) → (g : (Cart[Real, _]) -> Cart[Real, _])(y) == f(y)) → differentiable(g, at(x))"), t13429))
 }
-
-///|
-let differentiable_local_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_local_at")
 
 ///|
 /// `Multivariate_taylor.differentiable_local_at`
 pub fn differentiable_local_at() -> @kernel.Thm {
-  differentiable_local_at_c.get()
+  thm_store.get("differentiable_local_at")
 }
 
 ///|
@@ -16364,16 +15707,13 @@ fn step_250() -> Unit raise {
     }
   })
   let t13592 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x13435 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t13434, x13435)), @tactics.all_tac), t13436), t13437), t13438), t13439), t13591, t13590, t13589, t13588, t13587])
-  diff2_scale_c.set(@sections.section_proof(@list.List(["f", "c"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((x : Cart[Real, _]) => (c : Real) * f(x), x)"), t13592))
+  thm_store.set("diff2_scale", @sections.section_proof(@list.List(["f", "c"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((x : Cart[Real, _]) => (c : Real) * f(x), x)"), t13592))
 }
-
-///|
-let diff2_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_scale")
 
 ///|
 /// `Multivariate_taylor.diff2_scale`
 pub fn diff2_scale() -> @kernel.Thm {
-  diff2_scale_c.get()
+  thm_store.get("diff2_scale")
 }
 
 ///|
@@ -16414,16 +15754,13 @@ fn step_251() -> Unit raise {
       }
     }, x13616)))
   }), @tactics.beta_tac), (x13623 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_NEG_MINUS1", @list.List([@real.real_neg_minus1()])), (x13622 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t13621, x13622), x13623)), @ssreflect.done_tac)])
-  diff2_neg_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((x : Cart[Real, _]) => -f(x), x)"), t13624))
+  thm_store.set("diff2_neg", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((x : Cart[Real, _]) => -f(x), x)"), t13624))
 }
-
-///|
-let diff2_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_neg")
 
 ///|
 /// `Multivariate_taylor.diff2_neg`
 pub fn diff2_neg() -> @kernel.Thm {
-  diff2_neg_c.get()
+  thm_store.get("diff2_neg")
 }
 
 ///|
@@ -16522,16 +15859,13 @@ fn step_253() -> Unit raise {
   }))
   let t13625 = @ssreflect.move_(@list.List(["du"]))
   let t13714 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t13625), t13713, t13712, t13711, t13710])
-  has_derivative_uni_compose_c.set(@sections.section_proof(@list.List(["u", "f", "u'", "f'", "x"]), @term_syntax.parse_term("has_derivative(o(lift, (f : (Cart[Real, _]) -> Real)), (f' : (Cart[Real, _]) -> Cart[Real, Unit]), at((x : Cart[Real, _]))) → has_real_derivative((u : (Real) -> Real), (u' : Real), atreal(f(x))) → has_derivative(o(lift, o(u, f)), (x : Cart[Real, _]) => op_pct(u', f'(x)), at(x))"), t13714))
+  thm_store.set("has_derivative_uni_compose", @sections.section_proof(@list.List(["u", "f", "u'", "f'", "x"]), @term_syntax.parse_term("has_derivative(o(lift, (f : (Cart[Real, _]) -> Real)), (f' : (Cart[Real, _]) -> Cart[Real, Unit]), at((x : Cart[Real, _]))) → has_real_derivative((u : (Real) -> Real), (u' : Real), atreal(f(x))) → has_derivative(o(lift, o(u, f)), (x : Cart[Real, _]) => op_pct(u', f'(x)), at(x))"), t13714))
 }
-
-///|
-let has_derivative_uni_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_uni_compose")
 
 ///|
 /// `Multivariate_taylor.has_derivative_uni_compose`
 pub fn has_derivative_uni_compose() -> @kernel.Thm {
-  has_derivative_uni_compose_c.get()
+  thm_store.get("has_derivative_uni_compose")
 }
 
 ///|
@@ -16565,16 +15899,13 @@ fn step_254() -> Unit raise {
     }
   })
   let t13740 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x13720 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("differentiable", @list.List([@derivatives.differentiable()])), t13719, x13720)), (x13726 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_differentiable", @list.List([@realanalysis.real_differentiable()])), t13725, x13726)), @tactics.all_tac), t13727), t13728), t13729), t13730), t13739])
-  diff_uni_compose_c.set(@sections.section_proof(@list.List(["u", "f", "x"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → real_differentiable((u : (Real) -> Real), atreal(f(x))) → differentiable(o(lift, o(u, f)), at(x))"), t13740))
+  thm_store.set("diff_uni_compose", @sections.section_proof(@list.List(["u", "f", "x"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → real_differentiable((u : (Real) -> Real), atreal(f(x))) → differentiable(o(lift, o(u, f)), at(x))"), t13740))
 }
-
-///|
-let diff_uni_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff_uni_compose`
 pub fn diff_uni_compose() -> @kernel.Thm {
-  diff_uni_compose_c.get()
+  thm_store.get("diff_uni_compose")
 }
 
 ///|
@@ -16893,16 +16224,13 @@ fn step_255() -> Unit raise {
     }
   })
   let t14074 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x13746 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t13745, x13746)), (x13752 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([@taylor_interval_compiled.nth_diff_strong2_eq_v1()])), t13751, x13752)), @tactics.all_tac), t13753), t13754), t13755), t13756), t13757), t13758), t13759), t13760), t14073, t14072, t14071, t14070, t14069, t14068, t14067, t14066, t14065, t14064, t14063, t14062, t14061, t14060])
-  diff2_uni_compose_c.set(@sections.section_proof(@list.List(["u", "f"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → nth_diff_strong(2, (u : (Real) -> Real), f(x)) → diff2(o(u, f), x)"), t14074))
+  thm_store.set("diff2_uni_compose", @sections.section_proof(@list.List(["u", "f"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → nth_diff_strong(2, (u : (Real) -> Real), f(x)) → diff2(o(u, f), x)"), t14074))
 }
-
-///|
-let diff2_uni_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_uni_compose`
 pub fn diff2_uni_compose() -> @kernel.Thm {
-  diff2_uni_compose_c.get()
+  thm_store.get("diff2_uni_compose")
 }
 
 ///|
@@ -16925,16 +16253,13 @@ fn step_256() -> Unit raise {
     }, x14080))
     (x14082 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_abs_pos", @list.List([@taylor_interval_compiled.diff2_abs_pos_v1()])), t14081, x14082)
   })), t14083), t14084), (x14090 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14089, x14090)), @ssreflect.done_tac)])
-  diff2_abs_pos_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2(f, x) → diff2(o(abs, f), x)"), t14091))
+  thm_store.set("diff2_abs_pos_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2(f, x) → diff2(o(abs, f), x)"), t14091))
 }
-
-///|
-let diff2_abs_pos_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_abs_pos_compose`
 pub fn diff2_abs_pos_compose() -> @kernel.Thm {
-  diff2_abs_pos_compose_c.get()
+  thm_store.get("diff2_abs_pos_compose")
 }
 
 ///|
@@ -16957,16 +16282,13 @@ fn step_257() -> Unit raise {
     }, x14097))
     (x14099 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_abs_neg", @list.List([@taylor_interval_compiled.diff2_abs_neg_v1()])), t14098, x14099)
   })), t14100), t14101), (x14107 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14106, x14107)), @ssreflect.done_tac)])
-  diff2_abs_neg_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) < real_of_num(0) → diff2(f, x) → diff2(o(abs, f), x)"), t14108))
+  thm_store.set("diff2_abs_neg_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) < real_of_num(0) → diff2(f, x) → diff2(o(abs, f), x)"), t14108))
 }
-
-///|
-let diff2_abs_neg_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_abs_neg_compose`
 pub fn diff2_abs_neg_compose() -> @kernel.Thm {
-  diff2_abs_neg_compose_c.get()
+  thm_store.get("diff2_abs_neg_compose")
 }
 
 ///|
@@ -16984,16 +16306,13 @@ fn step_258() -> Unit raise {
   })
   let t14121 = @tactics.then_tac((x14114 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14113, x14114), (x14120 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_pow_x", @list.List([@taylor_interval_compiled.diff2_pow_x_v1()])), t14119, x14120))
   let t14122 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t14121), @ssreflect.done_tac)])
-  diff2_pow_compose_c.set(@sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(o((x : Real) => pow(x, (n : Num)), f), x)"), t14122))
+  thm_store.set("diff2_pow_compose", @sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(o((x : Real) => pow(x, (n : Num)), f), x)"), t14122))
 }
-
-///|
-let diff2_pow_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_pow_compose`
 pub fn diff2_pow_compose() -> @kernel.Thm {
-  diff2_pow_compose_c.get()
+  thm_store.get("diff2_pow_compose")
 }
 
 ///|
@@ -17016,16 +16335,13 @@ fn step_259() -> Unit raise {
     }, x14128))
     (x14130 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_inv", @list.List([@taylor_interval_compiled.diff2_inv_v1()])), t14129, x14130)
   })), t14131), t14132), (x14138 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14137, x14138)), @ssreflect.done_tac)])
-  diff2_inv_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("!((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) == real_of_num(0)) → diff2(f, x) → diff2(o(inv, f), x)"), t14139))
+  thm_store.set("diff2_inv_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("!((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) == real_of_num(0)) → diff2(f, x) → diff2(o(inv, f), x)"), t14139))
 }
-
-///|
-let diff2_inv_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_inv_compose`
 pub fn diff2_inv_compose() -> @kernel.Thm {
-  diff2_inv_compose_c.get()
+  thm_store.get("diff2_inv_compose")
 }
 
 ///|
@@ -17048,16 +16364,13 @@ fn step_260() -> Unit raise {
     }, x14145))
     (x14147 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_sqrt", @list.List([@taylor_interval_compiled.diff2_sqrt_v1()])), t14146, x14147)
   })), t14148), t14149), (x14155 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14154, x14155)), @ssreflect.done_tac)])
-  diff2_sqrt_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2(f, x) → diff2(o(sqrt, f), x)"), t14156))
+  thm_store.set("diff2_sqrt_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2(f, x) → diff2(o(sqrt, f), x)"), t14156))
 }
-
-///|
-let diff2_sqrt_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_sqrt_compose`
 pub fn diff2_sqrt_compose() -> @kernel.Thm {
-  diff2_sqrt_compose_c.get()
+  thm_store.get("diff2_sqrt_compose")
 }
 
 ///|
@@ -17075,16 +16388,13 @@ fn step_261() -> Unit raise {
   })
   let t14169 = @tactics.then_tac((x14162 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14161, x14162), (x14168 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_atn", @list.List([@taylor_interval_compiled.diff2_atn_v1()])), t14167, x14168))
   let t14170 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t14169), @ssreflect.done_tac)])
-  diff2_atn_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(o(atn, f), x)"), t14170))
+  thm_store.set("diff2_atn_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(o(atn, f), x)"), t14170))
 }
-
-///|
-let diff2_atn_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_atn_compose`
 pub fn diff2_atn_compose() -> @kernel.Thm {
-  diff2_atn_compose_c.get()
+  thm_store.get("diff2_atn_compose")
 }
 
 ///|
@@ -17102,16 +16412,13 @@ fn step_262() -> Unit raise {
   })
   let t14183 = @tactics.then_tac((x14176 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14175, x14176), (x14182 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_cos", @list.List([@taylor_interval_compiled.diff2_cos_v1()])), t14181, x14182))
   let t14184 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t14183), @ssreflect.done_tac)])
-  diff2_cos_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(o(cos, f), x)"), t14184))
+  thm_store.set("diff2_cos_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(o(cos, f), x)"), t14184))
 }
-
-///|
-let diff2_cos_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_cos_compose`
 pub fn diff2_cos_compose() -> @kernel.Thm {
-  diff2_cos_compose_c.get()
+  thm_store.get("diff2_cos_compose")
 }
 
 ///|
@@ -17129,16 +16436,13 @@ fn step_263() -> Unit raise {
   })
   let t14197 = @tactics.then_tac((x14190 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14189, x14190), (x14196 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_sin", @list.List([@taylor_interval_compiled.diff2_sin_v1()])), t14195, x14196))
   let t14198 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t14197), @ssreflect.done_tac)])
-  diff2_sin_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(o(sin, f), x)"), t14198))
+  thm_store.set("diff2_sin_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(o(sin, f), x)"), t14198))
 }
-
-///|
-let diff2_sin_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_sin_compose`
 pub fn diff2_sin_compose() -> @kernel.Thm {
-  diff2_sin_compose_c.get()
+  thm_store.get("diff2_sin_compose")
 }
 
 ///|
@@ -17156,16 +16460,13 @@ fn step_264() -> Unit raise {
   })
   let t14211 = @tactics.then_tac((x14204 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14203, x14204), (x14210 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_exp", @list.List([@taylor_interval_compiled.diff2_exp_v1()])), t14209, x14210))
   let t14212 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t14211), @ssreflect.done_tac)])
-  diff2_exp_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(o(exp, f), x)"), t14212))
+  thm_store.set("diff2_exp_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2(o(exp, f), x)"), t14212))
 }
-
-///|
-let diff2_exp_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_exp_compose`
 pub fn diff2_exp_compose() -> @kernel.Thm {
-  diff2_exp_compose_c.get()
+  thm_store.get("diff2_exp_compose")
 }
 
 ///|
@@ -17188,16 +16489,13 @@ fn step_265() -> Unit raise {
     }, x14218))
     (x14220 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_log", @list.List([@taylor_interval_compiled.diff2_log_v1()])), t14219, x14220)
   })), t14221), t14222), (x14228 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14227, x14228)), @ssreflect.done_tac)])
-  diff2_log_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2(f, x) → diff2(o(log, f), x)"), t14229))
+  thm_store.set("diff2_log_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2(f, x) → diff2(o(log, f), x)"), t14229))
 }
-
-///|
-let diff2_log_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_log_compose`
 pub fn diff2_log_compose() -> @kernel.Thm {
-  diff2_log_compose_c.get()
+  thm_store.get("diff2_log_compose")
 }
 
 ///|
@@ -17220,16 +16518,13 @@ fn step_266() -> Unit raise {
     }, x14235))
     (x14237 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_acs", @list.List([@taylor_interval_compiled.diff2_acs_v1()])), t14236, x14237)
   })), t14238), t14239), (x14245 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14244, x14245)), @ssreflect.done_tac)])
-  diff2_acs_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _]))) < real_of_num(1) → diff2(f, x) → diff2(o(acs, f), x)"), t14246))
+  thm_store.set("diff2_acs_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _]))) < real_of_num(1) → diff2(f, x) → diff2(o(acs, f), x)"), t14246))
 }
-
-///|
-let diff2_acs_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_acs_compose`
 pub fn diff2_acs_compose() -> @kernel.Thm {
-  diff2_acs_compose_c.get()
+  thm_store.get("diff2_acs_compose")
 }
 
 ///|
@@ -17252,16 +16547,13 @@ fn step_267() -> Unit raise {
     }, x14252))
     (x14254 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_asn", @list.List([@taylor_interval_compiled.diff2_asn_v1()])), t14253, x14254)
   })), t14255), t14256), (x14262 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14261, x14262)), @ssreflect.done_tac)])
-  diff2_asn_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _]))) < real_of_num(1) → diff2(f, x) → diff2(o(asn, f), x)"), t14263))
+  thm_store.set("diff2_asn_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _]))) < real_of_num(1) → diff2(f, x) → diff2(o(asn, f), x)"), t14263))
 }
-
-///|
-let diff2_asn_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_asn_compose`
 pub fn diff2_asn_compose() -> @kernel.Thm {
-  diff2_asn_compose_c.get()
+  thm_store.get("diff2_asn_compose")
 }
 
 ///|
@@ -17284,256 +16576,205 @@ fn step_268() -> Unit raise {
     }, x14269))
     (x14271 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_matan", @list.List([@taylor_interval_compiled.diff2_matan_v1()])), t14270, x14271)
   })), t14272), t14273), (x14279 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_uni_compose", @list.List([diff2_uni_compose()])), t14278, x14279)), @ssreflect.done_tac)])
-  diff2_matan_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("-real_of_num(1) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2(f, x) → diff2(o(matan, f), x)"), t14280))
+  thm_store.set("diff2_matan_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("-real_of_num(1) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2(f, x) → diff2(o(matan, f), x)"), t14280))
 }
-
-///|
-let diff2_matan_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_matan_compose`
 pub fn diff2_matan_compose() -> @kernel.Thm {
-  diff2_matan_compose_c.get()
+  thm_store.get("diff2_matan_compose")
 }
 
 ///|
 /// has_derivative_uni_compose
 fn step_269() -> Unit raise {
-  has_derivative_uni_compose_v1_c.set(@sections.finalize_theorem(has_derivative_uni_compose()))
+  thm_store.set("has_derivative_uni_compose#v1", @sections.finalize_theorem(has_derivative_uni_compose()))
 }
-
-///|
-let has_derivative_uni_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_uni_compose")
 
 ///|
 /// `Multivariate_taylor.has_derivative_uni_compose`
 pub fn has_derivative_uni_compose_v1() -> @kernel.Thm {
-  has_derivative_uni_compose_v1_c.get()
+  thm_store.get("has_derivative_uni_compose#v1")
 }
 
 ///|
 /// diff_uni_compose
 fn step_270() -> Unit raise {
-  diff_uni_compose_v1_c.set(@sections.finalize_theorem(diff_uni_compose()))
+  thm_store.set("diff_uni_compose#v1", @sections.finalize_theorem(diff_uni_compose()))
 }
-
-///|
-let diff_uni_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff_uni_compose`
 pub fn diff_uni_compose_v1() -> @kernel.Thm {
-  diff_uni_compose_v1_c.get()
+  thm_store.get("diff_uni_compose#v1")
 }
 
 ///|
 /// diff2_uni_compose
 fn step_271() -> Unit raise {
-  diff2_uni_compose_v1_c.set(@sections.finalize_theorem(diff2_uni_compose()))
+  thm_store.set("diff2_uni_compose#v1", @sections.finalize_theorem(diff2_uni_compose()))
 }
-
-///|
-let diff2_uni_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_uni_compose`
 pub fn diff2_uni_compose_v1() -> @kernel.Thm {
-  diff2_uni_compose_v1_c.get()
+  thm_store.get("diff2_uni_compose#v1")
 }
 
 ///|
 /// diff2_abs_pos_compose
 fn step_272() -> Unit raise {
-  diff2_abs_pos_compose_v1_c.set(@sections.finalize_theorem(diff2_abs_pos_compose()))
+  thm_store.set("diff2_abs_pos_compose#v1", @sections.finalize_theorem(diff2_abs_pos_compose()))
 }
-
-///|
-let diff2_abs_pos_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_abs_pos_compose`
 pub fn diff2_abs_pos_compose_v1() -> @kernel.Thm {
-  diff2_abs_pos_compose_v1_c.get()
+  thm_store.get("diff2_abs_pos_compose#v1")
 }
 
 ///|
 /// diff2_abs_neg_compose
 fn step_273() -> Unit raise {
-  diff2_abs_neg_compose_v1_c.set(@sections.finalize_theorem(diff2_abs_neg_compose()))
+  thm_store.set("diff2_abs_neg_compose#v1", @sections.finalize_theorem(diff2_abs_neg_compose()))
 }
-
-///|
-let diff2_abs_neg_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_abs_neg_compose`
 pub fn diff2_abs_neg_compose_v1() -> @kernel.Thm {
-  diff2_abs_neg_compose_v1_c.get()
+  thm_store.get("diff2_abs_neg_compose#v1")
 }
 
 ///|
 /// diff2_pow_compose
 fn step_274() -> Unit raise {
-  diff2_pow_compose_v1_c.set(@sections.finalize_theorem(diff2_pow_compose()))
+  thm_store.set("diff2_pow_compose#v1", @sections.finalize_theorem(diff2_pow_compose()))
 }
-
-///|
-let diff2_pow_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_pow_compose`
 pub fn diff2_pow_compose_v1() -> @kernel.Thm {
-  diff2_pow_compose_v1_c.get()
+  thm_store.get("diff2_pow_compose#v1")
 }
 
 ///|
 /// diff2_inv_compose
 fn step_275() -> Unit raise {
-  diff2_inv_compose_v1_c.set(@sections.finalize_theorem(diff2_inv_compose()))
+  thm_store.set("diff2_inv_compose#v1", @sections.finalize_theorem(diff2_inv_compose()))
 }
-
-///|
-let diff2_inv_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_inv_compose`
 pub fn diff2_inv_compose_v1() -> @kernel.Thm {
-  diff2_inv_compose_v1_c.get()
+  thm_store.get("diff2_inv_compose#v1")
 }
 
 ///|
 /// diff2_sqrt_compose
 fn step_276() -> Unit raise {
-  diff2_sqrt_compose_v1_c.set(@sections.finalize_theorem(diff2_sqrt_compose()))
+  thm_store.set("diff2_sqrt_compose#v1", @sections.finalize_theorem(diff2_sqrt_compose()))
 }
-
-///|
-let diff2_sqrt_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_sqrt_compose`
 pub fn diff2_sqrt_compose_v1() -> @kernel.Thm {
-  diff2_sqrt_compose_v1_c.get()
+  thm_store.get("diff2_sqrt_compose#v1")
 }
 
 ///|
 /// diff2_atn_compose
 fn step_277() -> Unit raise {
-  diff2_atn_compose_v1_c.set(@sections.finalize_theorem(diff2_atn_compose()))
+  thm_store.set("diff2_atn_compose#v1", @sections.finalize_theorem(diff2_atn_compose()))
 }
-
-///|
-let diff2_atn_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_atn_compose`
 pub fn diff2_atn_compose_v1() -> @kernel.Thm {
-  diff2_atn_compose_v1_c.get()
+  thm_store.get("diff2_atn_compose#v1")
 }
 
 ///|
 /// diff2_cos_compose
 fn step_278() -> Unit raise {
-  diff2_cos_compose_v1_c.set(@sections.finalize_theorem(diff2_cos_compose()))
+  thm_store.set("diff2_cos_compose#v1", @sections.finalize_theorem(diff2_cos_compose()))
 }
-
-///|
-let diff2_cos_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_cos_compose`
 pub fn diff2_cos_compose_v1() -> @kernel.Thm {
-  diff2_cos_compose_v1_c.get()
+  thm_store.get("diff2_cos_compose#v1")
 }
 
 ///|
 /// diff2_sin_compose
 fn step_279() -> Unit raise {
-  diff2_sin_compose_v1_c.set(@sections.finalize_theorem(diff2_sin_compose()))
+  thm_store.set("diff2_sin_compose#v1", @sections.finalize_theorem(diff2_sin_compose()))
 }
-
-///|
-let diff2_sin_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_sin_compose`
 pub fn diff2_sin_compose_v1() -> @kernel.Thm {
-  diff2_sin_compose_v1_c.get()
+  thm_store.get("diff2_sin_compose#v1")
 }
 
 ///|
 /// diff2_exp_compose
 fn step_280() -> Unit raise {
-  diff2_exp_compose_v1_c.set(@sections.finalize_theorem(diff2_exp_compose()))
+  thm_store.set("diff2_exp_compose#v1", @sections.finalize_theorem(diff2_exp_compose()))
 }
-
-///|
-let diff2_exp_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_exp_compose`
 pub fn diff2_exp_compose_v1() -> @kernel.Thm {
-  diff2_exp_compose_v1_c.get()
+  thm_store.get("diff2_exp_compose#v1")
 }
 
 ///|
 /// diff2_log_compose
 fn step_281() -> Unit raise {
-  diff2_log_compose_v1_c.set(@sections.finalize_theorem(diff2_log_compose()))
+  thm_store.set("diff2_log_compose#v1", @sections.finalize_theorem(diff2_log_compose()))
 }
-
-///|
-let diff2_log_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_log_compose`
 pub fn diff2_log_compose_v1() -> @kernel.Thm {
-  diff2_log_compose_v1_c.get()
+  thm_store.get("diff2_log_compose#v1")
 }
 
 ///|
 /// diff2_acs_compose
 fn step_282() -> Unit raise {
-  diff2_acs_compose_v1_c.set(@sections.finalize_theorem(diff2_acs_compose()))
+  thm_store.set("diff2_acs_compose#v1", @sections.finalize_theorem(diff2_acs_compose()))
 }
-
-///|
-let diff2_acs_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_acs_compose`
 pub fn diff2_acs_compose_v1() -> @kernel.Thm {
-  diff2_acs_compose_v1_c.get()
+  thm_store.get("diff2_acs_compose#v1")
 }
 
 ///|
 /// diff2_asn_compose
 fn step_283() -> Unit raise {
-  diff2_asn_compose_v1_c.set(@sections.finalize_theorem(diff2_asn_compose()))
+  thm_store.set("diff2_asn_compose#v1", @sections.finalize_theorem(diff2_asn_compose()))
 }
-
-///|
-let diff2_asn_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_asn_compose`
 pub fn diff2_asn_compose_v1() -> @kernel.Thm {
-  diff2_asn_compose_v1_c.get()
+  thm_store.get("diff2_asn_compose#v1")
 }
 
 ///|
 /// diff2_matan_compose
 fn step_284() -> Unit raise {
-  diff2_matan_compose_v1_c.set(@sections.finalize_theorem(diff2_matan_compose()))
+  thm_store.set("diff2_matan_compose#v1", @sections.finalize_theorem(diff2_matan_compose()))
 }
-
-///|
-let diff2_matan_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_matan_compose`
 pub fn diff2_matan_compose_v1() -> @kernel.Thm {
-  diff2_matan_compose_v1_c.get()
+  thm_store.get("diff2_matan_compose#v1")
 }
 
 ///|
@@ -17749,16 +16990,13 @@ fn step_286() -> Unit raise {
     }
   })
   let t14500 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x14286 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t14285, x14286)), @tactics.all_tac), t14287), t14288), t14289), t14290), t14291), t14292), t14293), t14294), t14499, t14498, t14497, t14496, t14495, t14494, t14493])
-  diff2_add_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → diff2((x : Cart[Real, _]) => f(x) + g(x), x)"), t14500))
+  thm_store.set("diff2_add", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → diff2((x : Cart[Real, _]) => f(x) + g(x), x)"), t14500))
 }
-
-///|
-let diff2_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_add")
 
 ///|
 /// `Multivariate_taylor.diff2_add`
 pub fn diff2_add() -> @kernel.Thm {
-  diff2_add_c.get()
+  thm_store.get("diff2_add")
 }
 
 ///|
@@ -17783,16 +17021,13 @@ fn step_287() -> Unit raise {
   let t14521 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14507 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_sub", @list.List([@realax.real_sub()])), t14506, x14507), (x14513 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_add", @list.List([diff2_add()])), t14512, x14513)), t14514), (x14520 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_neg", @list.List([diff2_neg()])), t14519, x14520))
   let t14501 = @ssreflect.move_(@list.List(["d2g"]))
   let t14522 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["d2f"]))), t14501), t14521), @ssreflect.done_tac)])
-  diff2_sub_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → diff2((x : Cart[Real, _]) => f(x) - g(x), x)"), t14522))
+  thm_store.set("diff2_sub", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → diff2((x : Cart[Real, _]) => f(x) - g(x), x)"), t14522))
 }
-
-///|
-let diff2_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sub")
 
 ///|
 /// `Multivariate_taylor.diff2_sub`
 pub fn diff2_sub() -> @kernel.Thm {
-  diff2_sub_c.get()
+  thm_store.get("diff2_sub")
 }
 
 ///|
@@ -18003,331 +17238,265 @@ fn step_288() -> Unit raise {
     }
   })
   let t14743 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x14528 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t14527, x14528)), @tactics.all_tac), t14529), t14530), t14531), t14532), t14533), t14534), t14535), t14536), t14742, t14741, t14740, t14739, t14738, t14737])
-  diff2_mul_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → diff2((x : Cart[Real, _]) => f(x) * g(x), x)"), t14743))
+  thm_store.set("diff2_mul", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → diff2((x : Cart[Real, _]) => f(x) * g(x), x)"), t14743))
 }
-
-///|
-let diff2_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_mul")
 
 ///|
 /// `Multivariate_taylor.diff2_mul`
 pub fn diff2_mul() -> @kernel.Thm {
-  diff2_mul_c.get()
+  thm_store.get("diff2_mul")
 }
 
 ///|
 /// diff2_scale
 fn step_289() -> Unit raise {
-  diff2_scale_v1_c.set(@sections.finalize_theorem(diff2_scale()))
+  thm_store.set("diff2_scale#v1", @sections.finalize_theorem(diff2_scale()))
 }
-
-///|
-let diff2_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_scale")
 
 ///|
 /// `Multivariate_taylor.diff2_scale`
 pub fn diff2_scale_v1() -> @kernel.Thm {
-  diff2_scale_v1_c.get()
+  thm_store.get("diff2_scale#v1")
 }
 
 ///|
 /// diff2_neg
 fn step_290() -> Unit raise {
-  diff2_neg_v1_c.set(@sections.finalize_theorem(diff2_neg()))
+  thm_store.set("diff2_neg#v1", @sections.finalize_theorem(diff2_neg()))
 }
-
-///|
-let diff2_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_neg")
 
 ///|
 /// `Multivariate_taylor.diff2_neg`
 pub fn diff2_neg_v1() -> @kernel.Thm {
-  diff2_neg_v1_c.get()
+  thm_store.get("diff2_neg#v1")
 }
 
 ///|
 /// has_derivative_uni_compose
 fn step_291() -> Unit raise {
-  has_derivative_uni_compose_v2_c.set(@sections.finalize_theorem(has_derivative_uni_compose_v1()))
+  thm_store.set("has_derivative_uni_compose#v2", @sections.finalize_theorem(has_derivative_uni_compose_v1()))
 }
-
-///|
-let has_derivative_uni_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_uni_compose")
 
 ///|
 /// `Multivariate_taylor.has_derivative_uni_compose`
 pub fn has_derivative_uni_compose_v2() -> @kernel.Thm {
-  has_derivative_uni_compose_v2_c.get()
+  thm_store.get("has_derivative_uni_compose#v2")
 }
 
 ///|
 /// diff_uni_compose
 fn step_292() -> Unit raise {
-  diff_uni_compose_v2_c.set(@sections.finalize_theorem(diff_uni_compose_v1()))
+  thm_store.set("diff_uni_compose#v2", @sections.finalize_theorem(diff_uni_compose_v1()))
 }
-
-///|
-let diff_uni_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff_uni_compose`
 pub fn diff_uni_compose_v2() -> @kernel.Thm {
-  diff_uni_compose_v2_c.get()
+  thm_store.get("diff_uni_compose#v2")
 }
 
 ///|
 /// diff2_uni_compose
 fn step_293() -> Unit raise {
-  diff2_uni_compose_v2_c.set(@sections.finalize_theorem(diff2_uni_compose_v1()))
+  thm_store.set("diff2_uni_compose#v2", @sections.finalize_theorem(diff2_uni_compose_v1()))
 }
-
-///|
-let diff2_uni_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_uni_compose`
 pub fn diff2_uni_compose_v2() -> @kernel.Thm {
-  diff2_uni_compose_v2_c.get()
+  thm_store.get("diff2_uni_compose#v2")
 }
 
 ///|
 /// diff2_abs_pos_compose
 fn step_294() -> Unit raise {
-  diff2_abs_pos_compose_v2_c.set(@sections.finalize_theorem(diff2_abs_pos_compose_v1()))
+  thm_store.set("diff2_abs_pos_compose#v2", @sections.finalize_theorem(diff2_abs_pos_compose_v1()))
 }
-
-///|
-let diff2_abs_pos_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_abs_pos_compose`
 pub fn diff2_abs_pos_compose_v2() -> @kernel.Thm {
-  diff2_abs_pos_compose_v2_c.get()
+  thm_store.get("diff2_abs_pos_compose#v2")
 }
 
 ///|
 /// diff2_abs_neg_compose
 fn step_295() -> Unit raise {
-  diff2_abs_neg_compose_v2_c.set(@sections.finalize_theorem(diff2_abs_neg_compose_v1()))
+  thm_store.set("diff2_abs_neg_compose#v2", @sections.finalize_theorem(diff2_abs_neg_compose_v1()))
 }
-
-///|
-let diff2_abs_neg_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_abs_neg_compose`
 pub fn diff2_abs_neg_compose_v2() -> @kernel.Thm {
-  diff2_abs_neg_compose_v2_c.get()
+  thm_store.get("diff2_abs_neg_compose#v2")
 }
 
 ///|
 /// diff2_pow_compose
 fn step_296() -> Unit raise {
-  diff2_pow_compose_v2_c.set(@sections.finalize_theorem(diff2_pow_compose_v1()))
+  thm_store.set("diff2_pow_compose#v2", @sections.finalize_theorem(diff2_pow_compose_v1()))
 }
-
-///|
-let diff2_pow_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_pow_compose`
 pub fn diff2_pow_compose_v2() -> @kernel.Thm {
-  diff2_pow_compose_v2_c.get()
+  thm_store.get("diff2_pow_compose#v2")
 }
 
 ///|
 /// diff2_inv_compose
 fn step_297() -> Unit raise {
-  diff2_inv_compose_v2_c.set(@sections.finalize_theorem(diff2_inv_compose_v1()))
+  thm_store.set("diff2_inv_compose#v2", @sections.finalize_theorem(diff2_inv_compose_v1()))
 }
-
-///|
-let diff2_inv_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_inv_compose`
 pub fn diff2_inv_compose_v2() -> @kernel.Thm {
-  diff2_inv_compose_v2_c.get()
+  thm_store.get("diff2_inv_compose#v2")
 }
 
 ///|
 /// diff2_sqrt_compose
 fn step_298() -> Unit raise {
-  diff2_sqrt_compose_v2_c.set(@sections.finalize_theorem(diff2_sqrt_compose_v1()))
+  thm_store.set("diff2_sqrt_compose#v2", @sections.finalize_theorem(diff2_sqrt_compose_v1()))
 }
-
-///|
-let diff2_sqrt_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_sqrt_compose`
 pub fn diff2_sqrt_compose_v2() -> @kernel.Thm {
-  diff2_sqrt_compose_v2_c.get()
+  thm_store.get("diff2_sqrt_compose#v2")
 }
 
 ///|
 /// diff2_atn_compose
 fn step_299() -> Unit raise {
-  diff2_atn_compose_v2_c.set(@sections.finalize_theorem(diff2_atn_compose_v1()))
+  thm_store.set("diff2_atn_compose#v2", @sections.finalize_theorem(diff2_atn_compose_v1()))
 }
-
-///|
-let diff2_atn_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_atn_compose`
 pub fn diff2_atn_compose_v2() -> @kernel.Thm {
-  diff2_atn_compose_v2_c.get()
+  thm_store.get("diff2_atn_compose#v2")
 }
 
 ///|
 /// diff2_cos_compose
 fn step_300() -> Unit raise {
-  diff2_cos_compose_v2_c.set(@sections.finalize_theorem(diff2_cos_compose_v1()))
+  thm_store.set("diff2_cos_compose#v2", @sections.finalize_theorem(diff2_cos_compose_v1()))
 }
-
-///|
-let diff2_cos_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_cos_compose`
 pub fn diff2_cos_compose_v2() -> @kernel.Thm {
-  diff2_cos_compose_v2_c.get()
+  thm_store.get("diff2_cos_compose#v2")
 }
 
 ///|
 /// diff2_sin_compose
 fn step_301() -> Unit raise {
-  diff2_sin_compose_v2_c.set(@sections.finalize_theorem(diff2_sin_compose_v1()))
+  thm_store.set("diff2_sin_compose#v2", @sections.finalize_theorem(diff2_sin_compose_v1()))
 }
-
-///|
-let diff2_sin_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_sin_compose`
 pub fn diff2_sin_compose_v2() -> @kernel.Thm {
-  diff2_sin_compose_v2_c.get()
+  thm_store.get("diff2_sin_compose#v2")
 }
 
 ///|
 /// diff2_exp_compose
 fn step_302() -> Unit raise {
-  diff2_exp_compose_v2_c.set(@sections.finalize_theorem(diff2_exp_compose_v1()))
+  thm_store.set("diff2_exp_compose#v2", @sections.finalize_theorem(diff2_exp_compose_v1()))
 }
-
-///|
-let diff2_exp_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_exp_compose`
 pub fn diff2_exp_compose_v2() -> @kernel.Thm {
-  diff2_exp_compose_v2_c.get()
+  thm_store.get("diff2_exp_compose#v2")
 }
 
 ///|
 /// diff2_log_compose
 fn step_303() -> Unit raise {
-  diff2_log_compose_v2_c.set(@sections.finalize_theorem(diff2_log_compose_v1()))
+  thm_store.set("diff2_log_compose#v2", @sections.finalize_theorem(diff2_log_compose_v1()))
 }
-
-///|
-let diff2_log_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_log_compose`
 pub fn diff2_log_compose_v2() -> @kernel.Thm {
-  diff2_log_compose_v2_c.get()
+  thm_store.get("diff2_log_compose#v2")
 }
 
 ///|
 /// diff2_acs_compose
 fn step_304() -> Unit raise {
-  diff2_acs_compose_v2_c.set(@sections.finalize_theorem(diff2_acs_compose_v1()))
+  thm_store.set("diff2_acs_compose#v2", @sections.finalize_theorem(diff2_acs_compose_v1()))
 }
-
-///|
-let diff2_acs_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_acs_compose`
 pub fn diff2_acs_compose_v2() -> @kernel.Thm {
-  diff2_acs_compose_v2_c.get()
+  thm_store.get("diff2_acs_compose#v2")
 }
 
 ///|
 /// diff2_asn_compose
 fn step_305() -> Unit raise {
-  diff2_asn_compose_v2_c.set(@sections.finalize_theorem(diff2_asn_compose_v1()))
+  thm_store.set("diff2_asn_compose#v2", @sections.finalize_theorem(diff2_asn_compose_v1()))
 }
-
-///|
-let diff2_asn_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_asn_compose`
 pub fn diff2_asn_compose_v2() -> @kernel.Thm {
-  diff2_asn_compose_v2_c.get()
+  thm_store.get("diff2_asn_compose#v2")
 }
 
 ///|
 /// diff2_matan_compose
 fn step_306() -> Unit raise {
-  diff2_matan_compose_v2_c.set(@sections.finalize_theorem(diff2_matan_compose_v1()))
+  thm_store.set("diff2_matan_compose#v2", @sections.finalize_theorem(diff2_matan_compose_v1()))
 }
-
-///|
-let diff2_matan_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_matan_compose`
 pub fn diff2_matan_compose_v2() -> @kernel.Thm {
-  diff2_matan_compose_v2_c.get()
+  thm_store.get("diff2_matan_compose#v2")
 }
 
 ///|
 /// diff2_add
 fn step_307() -> Unit raise {
-  diff2_add_v1_c.set(@sections.finalize_theorem(diff2_add()))
+  thm_store.set("diff2_add#v1", @sections.finalize_theorem(diff2_add()))
 }
-
-///|
-let diff2_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_add")
 
 ///|
 /// `Multivariate_taylor.diff2_add`
 pub fn diff2_add_v1() -> @kernel.Thm {
-  diff2_add_v1_c.get()
+  thm_store.get("diff2_add#v1")
 }
 
 ///|
 /// diff2_sub
 fn step_308() -> Unit raise {
-  diff2_sub_v1_c.set(@sections.finalize_theorem(diff2_sub()))
+  thm_store.set("diff2_sub#v1", @sections.finalize_theorem(diff2_sub()))
 }
-
-///|
-let diff2_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sub")
 
 ///|
 /// `Multivariate_taylor.diff2_sub`
 pub fn diff2_sub_v1() -> @kernel.Thm {
-  diff2_sub_v1_c.get()
+  thm_store.get("diff2_sub#v1")
 }
 
 ///|
 /// diff2_mul
 fn step_309() -> Unit raise {
-  diff2_mul_v1_c.set(@sections.finalize_theorem(diff2_mul()))
+  thm_store.set("diff2_mul#v1", @sections.finalize_theorem(diff2_mul()))
 }
-
-///|
-let diff2_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_mul")
 
 ///|
 /// `Multivariate_taylor.diff2_mul`
 pub fn diff2_mul_v1() -> @kernel.Thm {
-  diff2_mul_v1_c.get()
+  thm_store.get("diff2_mul#v1")
 }
 
 ///|
@@ -18372,16 +17541,13 @@ fn step_313() -> Unit raise {
   })
   let t14755 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x14751 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t14750, x14751)), t14752), t14753), t14754)
   let t14769 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14745 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x14744 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x14744), x14745), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t14755), t14768), @ssreflect.done_tac)])
-  diff2_domain_scale_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (c : Real) * (f : (Cart[Real, _]) -> Real)(x))"), t14769))
+  thm_store.set("diff2_domain_scale", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (c : Real) * (f : (Cart[Real, _]) -> Real)(x))"), t14769))
 }
-
-///|
-let diff2_domain_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_scale")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_scale`
 pub fn diff2_domain_scale() -> @kernel.Thm {
-  diff2_domain_scale_c.get()
+  thm_store.get("diff2_domain_scale")
 }
 
 ///|
@@ -18408,16 +17574,13 @@ fn step_314() -> Unit raise {
   })
   let t14781 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x14777 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t14776, x14777)), t14778), t14779), t14780)
   let t14795 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14771 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x14770 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x14770), x14771), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t14781), t14794), @ssreflect.done_tac)])
-  diff2_domain_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => -(f : (Cart[Real, _]) -> Real)(x))"), t14795))
+  thm_store.set("diff2_domain_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => -(f : (Cart[Real, _]) -> Real)(x))"), t14795))
 }
-
-///|
-let diff2_domain_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_neg")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_neg`
 pub fn diff2_domain_neg() -> @kernel.Thm {
-  diff2_domain_neg_c.get()
+  thm_store.get("diff2_domain_neg")
 }
 
 ///|
@@ -18487,16 +17650,13 @@ fn step_316() -> Unit raise {
   })
   let t14816 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14803 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t14802, x14803), t14810), t14811), t14812), t14813), t14814), t14815)
   let t14859 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14797 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x14796 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x14796), x14797), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t14816), t14858])
-  diff2_domain_inv_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_not_zero(bounds) → diff2_domain(domain, o(inv, f))"), t14859))
+  thm_store.set("diff2_domain_inv_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_not_zero(bounds) → diff2_domain(domain, o(inv, f))"), t14859))
 }
-
-///|
-let diff2_domain_inv_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_inv_compose`
 pub fn diff2_domain_inv_compose() -> @kernel.Thm {
-  diff2_domain_inv_compose_c.get()
+  thm_store.get("diff2_domain_inv_compose")
 }
 
 ///|
@@ -18560,16 +17720,13 @@ fn step_317() -> Unit raise {
   })
   let t14880 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14867 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t14866, x14867), t14874), t14875), t14876), t14877), t14878), t14879)
   let t14923 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14861 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x14860 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x14860), x14861), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t14880), t14922])
-  diff2_domain_sqrt_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2_domain(domain, o(sqrt, f))"), t14923))
+  thm_store.set("diff2_domain_sqrt_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2_domain(domain, o(sqrt, f))"), t14923))
 }
-
-///|
-let diff2_domain_sqrt_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_sqrt_compose`
 pub fn diff2_domain_sqrt_compose() -> @kernel.Thm {
-  diff2_domain_sqrt_compose_c.get()
+  thm_store.get("diff2_domain_sqrt_compose")
 }
 
 ///|
@@ -18633,16 +17790,13 @@ fn step_318() -> Unit raise {
   })
   let t14944 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14931 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t14930, x14931), t14938), t14939), t14940), t14941), t14942), t14943)
   let t14987 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14925 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x14924 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x14924), x14925), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t14944), t14986])
-  diff2_domain_abs_pos_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2_domain(domain, o(abs, f))"), t14987))
+  thm_store.set("diff2_domain_abs_pos_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2_domain(domain, o(abs, f))"), t14987))
 }
-
-///|
-let diff2_domain_abs_pos_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_abs_pos_compose`
 pub fn diff2_domain_abs_pos_compose() -> @kernel.Thm {
-  diff2_domain_abs_pos_compose_c.get()
+  thm_store.get("diff2_domain_abs_pos_compose")
 }
 
 ///|
@@ -18706,16 +17860,13 @@ fn step_319() -> Unit raise {
   })
   let t15008 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14995 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t14994, x14995), t15002), t15003), t15004), t15005), t15006), t15007)
   let t15051 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14989 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x14988 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x14988), x14989), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t15008), t15050])
-  diff2_domain_abs_neg_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_neg(bounds) → diff2_domain(domain, o(abs, f))"), t15051))
+  thm_store.set("diff2_domain_abs_neg_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_neg(bounds) → diff2_domain(domain, o(abs, f))"), t15051))
 }
-
-///|
-let diff2_domain_abs_neg_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_abs_neg_compose`
 pub fn diff2_domain_abs_neg_compose() -> @kernel.Thm {
-  diff2_domain_abs_neg_compose_c.get()
+  thm_store.get("diff2_domain_abs_neg_compose")
 }
 
 ///|
@@ -18742,16 +17893,13 @@ fn step_320() -> Unit raise {
   })
   let t15063 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x15059 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t15058, x15059)), t15060), t15061), t15062)
   let t15077 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15053 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15052 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15052), x15053), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t15063), t15076), @ssreflect.done_tac)])
-  diff2_domain_pow_compose_c.set(@sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), o((x : Real) => pow(x, (n : Num)), (f : (Cart[Real, _]) -> Real)))"), t15077))
+  thm_store.set("diff2_domain_pow_compose", @sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), o((x : Real) => pow(x, (n : Num)), (f : (Cart[Real, _]) -> Real)))"), t15077))
 }
-
-///|
-let diff2_domain_pow_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_pow_compose`
 pub fn diff2_domain_pow_compose() -> @kernel.Thm {
-  diff2_domain_pow_compose_c.get()
+  thm_store.get("diff2_domain_pow_compose")
 }
 
 ///|
@@ -18778,16 +17926,13 @@ fn step_321() -> Unit raise {
   })
   let t15089 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x15085 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t15084, x15085)), t15086), t15087), t15088)
   let t15103 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15079 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15078 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15078), x15079), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t15089), t15102), @ssreflect.done_tac)])
-  diff2_domain_atn_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), o(atn, (f : (Cart[Real, _]) -> Real)))"), t15103))
+  thm_store.set("diff2_domain_atn_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), o(atn, (f : (Cart[Real, _]) -> Real)))"), t15103))
 }
-
-///|
-let diff2_domain_atn_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_atn_compose`
 pub fn diff2_domain_atn_compose() -> @kernel.Thm {
-  diff2_domain_atn_compose_c.get()
+  thm_store.get("diff2_domain_atn_compose")
 }
 
 ///|
@@ -18814,16 +17959,13 @@ fn step_322() -> Unit raise {
   })
   let t15115 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x15111 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t15110, x15111)), t15112), t15113), t15114)
   let t15129 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15105 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15104 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15104), x15105), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t15115), t15128), @ssreflect.done_tac)])
-  diff2_domain_cos_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), o(cos, (f : (Cart[Real, _]) -> Real)))"), t15129))
+  thm_store.set("diff2_domain_cos_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), o(cos, (f : (Cart[Real, _]) -> Real)))"), t15129))
 }
-
-///|
-let diff2_domain_cos_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_cos_compose`
 pub fn diff2_domain_cos_compose() -> @kernel.Thm {
-  diff2_domain_cos_compose_c.get()
+  thm_store.get("diff2_domain_cos_compose")
 }
 
 ///|
@@ -18850,16 +17992,13 @@ fn step_323() -> Unit raise {
   })
   let t15141 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x15137 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t15136, x15137)), t15138), t15139), t15140)
   let t15155 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15131 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15130 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15130), x15131), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t15141), t15154), @ssreflect.done_tac)])
-  diff2_domain_sin_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), o(sin, (f : (Cart[Real, _]) -> Real)))"), t15155))
+  thm_store.set("diff2_domain_sin_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), o(sin, (f : (Cart[Real, _]) -> Real)))"), t15155))
 }
-
-///|
-let diff2_domain_sin_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_sin_compose`
 pub fn diff2_domain_sin_compose() -> @kernel.Thm {
-  diff2_domain_sin_compose_c.get()
+  thm_store.get("diff2_domain_sin_compose")
 }
 
 ///|
@@ -18886,16 +18025,13 @@ fn step_324() -> Unit raise {
   })
   let t15167 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x15163 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t15162, x15163)), t15164), t15165), t15166)
   let t15181 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15157 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15156 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15156), x15157), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t15167), t15180), @ssreflect.done_tac)])
-  diff2_domain_exp_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), o(exp, (f : (Cart[Real, _]) -> Real)))"), t15181))
+  thm_store.set("diff2_domain_exp_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), o(exp, (f : (Cart[Real, _]) -> Real)))"), t15181))
 }
-
-///|
-let diff2_domain_exp_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_exp_compose`
 pub fn diff2_domain_exp_compose() -> @kernel.Thm {
-  diff2_domain_exp_compose_c.get()
+  thm_store.get("diff2_domain_exp_compose")
 }
 
 ///|
@@ -18959,16 +18095,13 @@ fn step_325() -> Unit raise {
   })
   let t15202 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15189 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t15188, x15189), t15196), t15197), t15198), t15199), t15200), t15201)
   let t15245 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15183 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15182 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15182), x15183), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t15202), t15244])
-  diff2_domain_log_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2_domain(domain, o(log, f))"), t15245))
+  thm_store.set("diff2_domain_log_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2_domain(domain, o(log, f))"), t15245))
 }
-
-///|
-let diff2_domain_log_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_log_compose`
 pub fn diff2_domain_log_compose() -> @kernel.Thm {
-  diff2_domain_log_compose_c.get()
+  thm_store.get("diff2_domain_log_compose")
 }
 
 ///|
@@ -19032,16 +18165,13 @@ fn step_326() -> Unit raise {
   })
   let t15266 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15253 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t15252, x15253), t15260), t15261), t15262), t15263), t15264), t15265)
   let t15309 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15247 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15246 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15246), x15247), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t15266), t15308])
-  diff2_domain_acs_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → iabs(bounds) < real_of_num(1) → diff2_domain(domain, o(acs, f))"), t15309))
+  thm_store.set("diff2_domain_acs_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → iabs(bounds) < real_of_num(1) → diff2_domain(domain, o(acs, f))"), t15309))
 }
-
-///|
-let diff2_domain_acs_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_acs_compose`
 pub fn diff2_domain_acs_compose() -> @kernel.Thm {
-  diff2_domain_acs_compose_c.get()
+  thm_store.get("diff2_domain_acs_compose")
 }
 
 ///|
@@ -19105,16 +18235,13 @@ fn step_327() -> Unit raise {
   })
   let t15330 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15317 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t15316, x15317), t15324), t15325), t15326), t15327), t15328), t15329)
   let t15373 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15311 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15310 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15310), x15311), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t15330), t15372])
-  diff2_domain_asn_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → iabs(bounds) < real_of_num(1) → diff2_domain(domain, o(asn, f))"), t15373))
+  thm_store.set("diff2_domain_asn_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → iabs(bounds) < real_of_num(1) → diff2_domain(domain, o(asn, f))"), t15373))
 }
-
-///|
-let diff2_domain_asn_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_asn_compose`
 pub fn diff2_domain_asn_compose() -> @kernel.Thm {
-  diff2_domain_asn_compose_c.get()
+  thm_store.get("diff2_domain_asn_compose")
 }
 
 ///|
@@ -19178,16 +18305,13 @@ fn step_328() -> Unit raise {
   })
   let t15394 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15381 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t15380, x15381), t15388), t15389), t15390), t15391), t15392), t15393)
   let t15437 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15375 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15374 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15374), x15375), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t15394), t15436])
-  diff2_domain_matan_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_gt(-real_of_num(1), bounds) → diff2_domain(domain, o(matan, f))"), t15437))
+  thm_store.set("diff2_domain_matan_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_gt(-real_of_num(1), bounds) → diff2_domain(domain, o(matan, f))"), t15437))
 }
-
-///|
-let diff2_domain_matan_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_matan_compose`
 pub fn diff2_domain_matan_compose() -> @kernel.Thm {
-  diff2_domain_matan_compose_c.get()
+  thm_store.get("diff2_domain_matan_compose")
 }
 
 ///|
@@ -19228,16 +18352,13 @@ fn step_330() -> Unit raise {
   let t15453 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x15448 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t15447, x15448)), t15449), t15450), t15451), t15452)
   let t15442 = @ssreflect.clear_assumption("d2f")
   let t15474 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15439 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2g", @list.List([])), (x15438 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15438), x15439), @ssreflect.clear_assumption("d2g")), (x15441 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15440 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15440), x15441)), t15442), @tactics.beta_tac), t15453), t15473), @ssreflect.done_tac)])
-  diff2_domain_add_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) + (g : (Cart[Real, _]) -> Real)(x))"), t15474))
+  thm_store.set("diff2_domain_add", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) + (g : (Cart[Real, _]) -> Real)(x))"), t15474))
 }
-
-///|
-let diff2_domain_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_add")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_add`
 pub fn diff2_domain_add() -> @kernel.Thm {
-  diff2_domain_add_c.get()
+  thm_store.get("diff2_domain_add")
 }
 
 ///|
@@ -19272,16 +18393,13 @@ fn step_331() -> Unit raise {
   let t15490 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x15485 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t15484, x15485)), t15486), t15487), t15488), t15489)
   let t15479 = @ssreflect.clear_assumption("d2f")
   let t15511 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15476 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2g", @list.List([])), (x15475 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15475), x15476), @ssreflect.clear_assumption("d2g")), (x15478 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15477 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15477), x15478)), t15479), @tactics.beta_tac), t15490), t15510), @ssreflect.done_tac)])
-  diff2_domain_sub_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) - (g : (Cart[Real, _]) -> Real)(x))"), t15511))
+  thm_store.set("diff2_domain_sub", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) - (g : (Cart[Real, _]) -> Real)(x))"), t15511))
 }
-
-///|
-let diff2_domain_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_sub")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_sub`
 pub fn diff2_domain_sub() -> @kernel.Thm {
-  diff2_domain_sub_c.get()
+  thm_store.get("diff2_domain_sub")
 }
 
 ///|
@@ -19316,286 +18434,229 @@ fn step_332() -> Unit raise {
   let t15527 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x15522 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t15521, x15522)), t15523), t15524), t15525), t15526)
   let t15516 = @ssreflect.clear_assumption("d2f")
   let t15548 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15513 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2g", @list.List([])), (x15512 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15512), x15513), @ssreflect.clear_assumption("d2g")), (x15515 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x15514 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x15514), x15515)), t15516), @tactics.beta_tac), t15527), t15547), @ssreflect.done_tac)])
-  diff2_domain_mul_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) * (g : (Cart[Real, _]) -> Real)(x))"), t15548))
+  thm_store.set("diff2_domain_mul", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) * (g : (Cart[Real, _]) -> Real)(x))"), t15548))
 }
-
-///|
-let diff2_domain_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_mul")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_mul`
 pub fn diff2_domain_mul() -> @kernel.Thm {
-  diff2_domain_mul_c.get()
+  thm_store.get("diff2_domain_mul")
 }
 
 ///|
 /// diff2_domain_scale
 fn step_333() -> Unit raise {
-  diff2_domain_scale_v1_c.set(@sections.finalize_theorem(diff2_domain_scale()))
+  thm_store.set("diff2_domain_scale#v1", @sections.finalize_theorem(diff2_domain_scale()))
 }
-
-///|
-let diff2_domain_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_scale")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_scale`
 pub fn diff2_domain_scale_v1() -> @kernel.Thm {
-  diff2_domain_scale_v1_c.get()
+  thm_store.get("diff2_domain_scale#v1")
 }
 
 ///|
 /// diff2_domain_neg
 fn step_334() -> Unit raise {
-  diff2_domain_neg_v1_c.set(@sections.finalize_theorem(diff2_domain_neg()))
+  thm_store.set("diff2_domain_neg#v1", @sections.finalize_theorem(diff2_domain_neg()))
 }
-
-///|
-let diff2_domain_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_neg")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_neg`
 pub fn diff2_domain_neg_v1() -> @kernel.Thm {
-  diff2_domain_neg_v1_c.get()
+  thm_store.get("diff2_domain_neg#v1")
 }
 
 ///|
 /// diff2_domain_inv_compose
 fn step_335() -> Unit raise {
-  diff2_domain_inv_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_inv_compose()))
+  thm_store.set("diff2_domain_inv_compose#v1", @sections.finalize_theorem(diff2_domain_inv_compose()))
 }
-
-///|
-let diff2_domain_inv_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_inv_compose`
 pub fn diff2_domain_inv_compose_v1() -> @kernel.Thm {
-  diff2_domain_inv_compose_v1_c.get()
+  thm_store.get("diff2_domain_inv_compose#v1")
 }
 
 ///|
 /// diff2_domain_sqrt_compose
 fn step_336() -> Unit raise {
-  diff2_domain_sqrt_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_sqrt_compose()))
+  thm_store.set("diff2_domain_sqrt_compose#v1", @sections.finalize_theorem(diff2_domain_sqrt_compose()))
 }
-
-///|
-let diff2_domain_sqrt_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_sqrt_compose`
 pub fn diff2_domain_sqrt_compose_v1() -> @kernel.Thm {
-  diff2_domain_sqrt_compose_v1_c.get()
+  thm_store.get("diff2_domain_sqrt_compose#v1")
 }
 
 ///|
 /// diff2_domain_abs_pos_compose
 fn step_337() -> Unit raise {
-  diff2_domain_abs_pos_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_abs_pos_compose()))
+  thm_store.set("diff2_domain_abs_pos_compose#v1", @sections.finalize_theorem(diff2_domain_abs_pos_compose()))
 }
-
-///|
-let diff2_domain_abs_pos_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_abs_pos_compose`
 pub fn diff2_domain_abs_pos_compose_v1() -> @kernel.Thm {
-  diff2_domain_abs_pos_compose_v1_c.get()
+  thm_store.get("diff2_domain_abs_pos_compose#v1")
 }
 
 ///|
 /// diff2_domain_abs_neg_compose
 fn step_338() -> Unit raise {
-  diff2_domain_abs_neg_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_abs_neg_compose()))
+  thm_store.set("diff2_domain_abs_neg_compose#v1", @sections.finalize_theorem(diff2_domain_abs_neg_compose()))
 }
-
-///|
-let diff2_domain_abs_neg_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_abs_neg_compose`
 pub fn diff2_domain_abs_neg_compose_v1() -> @kernel.Thm {
-  diff2_domain_abs_neg_compose_v1_c.get()
+  thm_store.get("diff2_domain_abs_neg_compose#v1")
 }
 
 ///|
 /// diff2_domain_pow_compose
 fn step_339() -> Unit raise {
-  diff2_domain_pow_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_pow_compose()))
+  thm_store.set("diff2_domain_pow_compose#v1", @sections.finalize_theorem(diff2_domain_pow_compose()))
 }
-
-///|
-let diff2_domain_pow_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_pow_compose`
 pub fn diff2_domain_pow_compose_v1() -> @kernel.Thm {
-  diff2_domain_pow_compose_v1_c.get()
+  thm_store.get("diff2_domain_pow_compose#v1")
 }
 
 ///|
 /// diff2_domain_atn_compose
 fn step_340() -> Unit raise {
-  diff2_domain_atn_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_atn_compose()))
+  thm_store.set("diff2_domain_atn_compose#v1", @sections.finalize_theorem(diff2_domain_atn_compose()))
 }
-
-///|
-let diff2_domain_atn_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_atn_compose`
 pub fn diff2_domain_atn_compose_v1() -> @kernel.Thm {
-  diff2_domain_atn_compose_v1_c.get()
+  thm_store.get("diff2_domain_atn_compose#v1")
 }
 
 ///|
 /// diff2_domain_cos_compose
 fn step_341() -> Unit raise {
-  diff2_domain_cos_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_cos_compose()))
+  thm_store.set("diff2_domain_cos_compose#v1", @sections.finalize_theorem(diff2_domain_cos_compose()))
 }
-
-///|
-let diff2_domain_cos_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_cos_compose`
 pub fn diff2_domain_cos_compose_v1() -> @kernel.Thm {
-  diff2_domain_cos_compose_v1_c.get()
+  thm_store.get("diff2_domain_cos_compose#v1")
 }
 
 ///|
 /// diff2_domain_sin_compose
 fn step_342() -> Unit raise {
-  diff2_domain_sin_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_sin_compose()))
+  thm_store.set("diff2_domain_sin_compose#v1", @sections.finalize_theorem(diff2_domain_sin_compose()))
 }
-
-///|
-let diff2_domain_sin_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_sin_compose`
 pub fn diff2_domain_sin_compose_v1() -> @kernel.Thm {
-  diff2_domain_sin_compose_v1_c.get()
+  thm_store.get("diff2_domain_sin_compose#v1")
 }
 
 ///|
 /// diff2_domain_exp_compose
 fn step_343() -> Unit raise {
-  diff2_domain_exp_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_exp_compose()))
+  thm_store.set("diff2_domain_exp_compose#v1", @sections.finalize_theorem(diff2_domain_exp_compose()))
 }
-
-///|
-let diff2_domain_exp_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_exp_compose`
 pub fn diff2_domain_exp_compose_v1() -> @kernel.Thm {
-  diff2_domain_exp_compose_v1_c.get()
+  thm_store.get("diff2_domain_exp_compose#v1")
 }
 
 ///|
 /// diff2_domain_log_compose
 fn step_344() -> Unit raise {
-  diff2_domain_log_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_log_compose()))
+  thm_store.set("diff2_domain_log_compose#v1", @sections.finalize_theorem(diff2_domain_log_compose()))
 }
-
-///|
-let diff2_domain_log_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_log_compose`
 pub fn diff2_domain_log_compose_v1() -> @kernel.Thm {
-  diff2_domain_log_compose_v1_c.get()
+  thm_store.get("diff2_domain_log_compose#v1")
 }
 
 ///|
 /// diff2_domain_acs_compose
 fn step_345() -> Unit raise {
-  diff2_domain_acs_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_acs_compose()))
+  thm_store.set("diff2_domain_acs_compose#v1", @sections.finalize_theorem(diff2_domain_acs_compose()))
 }
-
-///|
-let diff2_domain_acs_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_acs_compose`
 pub fn diff2_domain_acs_compose_v1() -> @kernel.Thm {
-  diff2_domain_acs_compose_v1_c.get()
+  thm_store.get("diff2_domain_acs_compose#v1")
 }
 
 ///|
 /// diff2_domain_asn_compose
 fn step_346() -> Unit raise {
-  diff2_domain_asn_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_asn_compose()))
+  thm_store.set("diff2_domain_asn_compose#v1", @sections.finalize_theorem(diff2_domain_asn_compose()))
 }
-
-///|
-let diff2_domain_asn_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_asn_compose`
 pub fn diff2_domain_asn_compose_v1() -> @kernel.Thm {
-  diff2_domain_asn_compose_v1_c.get()
+  thm_store.get("diff2_domain_asn_compose#v1")
 }
 
 ///|
 /// diff2_domain_matan_compose
 fn step_347() -> Unit raise {
-  diff2_domain_matan_compose_v1_c.set(@sections.finalize_theorem(diff2_domain_matan_compose()))
+  thm_store.set("diff2_domain_matan_compose#v1", @sections.finalize_theorem(diff2_domain_matan_compose()))
 }
-
-///|
-let diff2_domain_matan_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_matan_compose`
 pub fn diff2_domain_matan_compose_v1() -> @kernel.Thm {
-  diff2_domain_matan_compose_v1_c.get()
+  thm_store.get("diff2_domain_matan_compose#v1")
 }
 
 ///|
 /// diff2_domain_add
 fn step_348() -> Unit raise {
-  diff2_domain_add_v1_c.set(@sections.finalize_theorem(diff2_domain_add()))
+  thm_store.set("diff2_domain_add#v1", @sections.finalize_theorem(diff2_domain_add()))
 }
-
-///|
-let diff2_domain_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_add")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_add`
 pub fn diff2_domain_add_v1() -> @kernel.Thm {
-  diff2_domain_add_v1_c.get()
+  thm_store.get("diff2_domain_add#v1")
 }
 
 ///|
 /// diff2_domain_sub
 fn step_349() -> Unit raise {
-  diff2_domain_sub_v1_c.set(@sections.finalize_theorem(diff2_domain_sub()))
+  thm_store.set("diff2_domain_sub#v1", @sections.finalize_theorem(diff2_domain_sub()))
 }
-
-///|
-let diff2_domain_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_sub")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_sub`
 pub fn diff2_domain_sub_v1() -> @kernel.Thm {
-  diff2_domain_sub_v1_c.get()
+  thm_store.get("diff2_domain_sub#v1")
 }
 
 ///|
 /// diff2_domain_mul
 fn step_350() -> Unit raise {
-  diff2_domain_mul_v1_c.set(@sections.finalize_theorem(diff2_domain_mul()))
+  thm_store.set("diff2_domain_mul#v1", @sections.finalize_theorem(diff2_domain_mul()))
 }
-
-///|
-let diff2_domain_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_mul")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_mul`
 pub fn diff2_domain_mul_v1() -> @kernel.Thm {
-  diff2_domain_mul_v1_c.get()
+  thm_store.get("diff2_domain_mul#v1")
 }
 
 ///|
@@ -19632,16 +18693,13 @@ fn step_353() -> Unit raise {
     }
   })
   let t15566 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15554 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t15553, x15554), @tactics.all_tac), t15555), t15556), t15557), t15565), @ssreflect.done_tac)])
-  diff2_imp_diff_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → differentiable(o(lift, f), at(x))"), t15566))
+  thm_store.set("diff2_imp_diff", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → differentiable(o(lift, f), at(x))"), t15566))
 }
-
-///|
-let diff2_imp_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_diff")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_diff`
 pub fn diff2_imp_diff() -> @kernel.Thm {
-  diff2_imp_diff_c.get()
+  thm_store.get("diff2_imp_diff")
 }
 
 ///|
@@ -19666,16 +18724,13 @@ fn step_354() -> Unit raise {
     }
   })
   let t15584 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15572 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t15571, x15572), @tactics.all_tac), t15573), t15574), t15575), t15583), @ssreflect.done_tac)])
-  diff2_imp_partial_diff_c.set(@sections.section_proof(@list.List(["f", "i", "x"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → differentiable(o(lift, partial((i : Num), f)), at(x))"), t15584))
+  thm_store.set("diff2_imp_partial_diff", @sections.section_proof(@list.List(["f", "i", "x"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → differentiable(o(lift, partial((i : Num), f)), at(x))"), t15584))
 }
-
-///|
-let diff2_imp_partial_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_partial_diff")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_partial_diff`
 pub fn diff2_imp_partial_diff() -> @kernel.Thm {
-  diff2_imp_partial_diff_c.get()
+  thm_store.get("diff2_imp_partial_diff")
 }
 
 ///|
@@ -19899,16 +18954,13 @@ fn step_355() -> Unit raise {
   let t15586 = @ssreflect.move_(@list.List(["xs"]))
   let t15585 = @ssreflect.move_(@list.List(["open_s"]))
   let t15805 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t15585), t15586), t15587), t15594), t15804, t15803, t15802, t15801, t15800, t15799, t15798, t15797, t15796])
-  partial_local_c.set(@sections.section_proof(@list.List(["s", "f", "g", "i", "x"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((x : Cart[Real, N]))) → open((s : (Cart[Real, N]) -> Bool)) → IN(x, s) → (∀ y : Cart[Real, N], IN(y, s) → f(y) == (g : (Cart[Real, N]) -> Real)(y)) → partial((i : Num), f, x) == partial(i, g, x)"), t15805))
+  thm_store.set("partial_local", @sections.section_proof(@list.List(["s", "f", "g", "i", "x"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((x : Cart[Real, N]))) → open((s : (Cart[Real, N]) -> Bool)) → IN(x, s) → (∀ y : Cart[Real, N], IN(y, s) → f(y) == (g : (Cart[Real, N]) -> Real)(y)) → partial((i : Num), f, x) == partial(i, g, x)"), t15805))
 }
-
-///|
-let partial_local_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_local")
 
 ///|
 /// `Multivariate_taylor.partial_local`
 pub fn partial_local() -> @kernel.Thm {
-  partial_local_c.get()
+  thm_store.get("partial_local")
 }
 
 ///|
@@ -20017,16 +19069,13 @@ fn step_357() -> Unit raise {
   })
   let t15833 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x15811 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial2", @list.List([partial2()])), t15810, x15811)), (x15818 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_scale", @list.List([partial_scale_v1()])), (x15817 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t15816, x15817), x15818)), t15825), t15826), (x15832 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_SYM_EQ", @list.List([@theorems.eq_sym_eq()])), t15831, x15832))
   let t15915 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["d2f"]))), t15833), t15914, t15913, t15912, t15911])
-  second_partial_scale_c.set(@sections.section_proof(@list.List(["f", "c"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → partial2((i : Num), (j : Num), (x : Cart[Real, _]) => (c : Real) * f(x), x) == c * partial2(i, j, f, x)"), t15915))
+  thm_store.set("second_partial_scale", @sections.section_proof(@list.List(["f", "c"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → partial2((i : Num), (j : Num), (x : Cart[Real, _]) => (c : Real) * f(x), x) == c * partial2(i, j, f, x)"), t15915))
 }
-
-///|
-let second_partial_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_scale")
 
 ///|
 /// `Multivariate_taylor.second_partial_scale`
 pub fn second_partial_scale() -> @kernel.Thm {
-  second_partial_scale_c.get()
+  thm_store.get("second_partial_scale")
 }
 
 ///|
@@ -20068,16 +19117,13 @@ fn step_358() -> Unit raise {
       }
     }, x15939)))
   }), @tactics.beta_tac), t15947), @ssreflect.done_tac)])
-  second_partial_neg_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → partial2((i : Num), (j : Num), (x : Cart[Real, _]) => -f(x), x) == -partial2(i, j, f, x)"), t15948))
+  thm_store.set("second_partial_neg", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → partial2((i : Num), (j : Num), (x : Cart[Real, _]) => -f(x), x) == -partial2(i, j, f, x)"), t15948))
 }
-
-///|
-let second_partial_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_neg")
 
 ///|
 /// `Multivariate_taylor.second_partial_neg`
 pub fn second_partial_neg() -> @kernel.Thm {
-  second_partial_neg_c.get()
+  thm_store.get("second_partial_neg")
 }
 
 ///|
@@ -20216,16 +19262,13 @@ fn step_359() -> Unit raise {
     }
   })
   let t16096 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x15954 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t15953, x15954)), @tactics.all_tac), t15955), t15956), t15957), t15958), t15959), t15960), t15961), t15962), t16095, t16094, t16093, t16092, t16091])
-  second_partial_add_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → partial2((i : Num), (j : Num), (x : Cart[Real, _]) => f(x) + g(x), x) == partial2(i, j, f, x) + partial2(i, j, g, x)"), t16096))
+  thm_store.set("second_partial_add", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → partial2((i : Num), (j : Num), (x : Cart[Real, _]) => f(x) + g(x), x) == partial2(i, j, f, x) + partial2(i, j, g, x)"), t16096))
 }
-
-///|
-let second_partial_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_add")
 
 ///|
 /// `Multivariate_taylor.second_partial_add`
 pub fn second_partial_add() -> @kernel.Thm {
-  second_partial_add_c.get()
+  thm_store.get("second_partial_add")
 }
 
 ///|
@@ -20262,16 +19305,13 @@ fn step_360() -> Unit raise {
   let t16132 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x16103 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_sub", @list.List([@realax.real_sub()])), t16102, x16103), (x16109 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_partial_add", @list.List([second_partial_add()])), t16108, x16109)), t16116), t16117), (x16123 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_partial_neg", @list.List([second_partial_neg()])), t16122, x16123)), t16124), (x16131 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_sub", @list.List([@realax.real_sub()])), (x16130 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t16129, x16130), x16131))
   let t16097 = @ssreflect.move_(@list.List(["d2g"]))
   let t16133 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["d2f"]))), t16097), t16132), @ssreflect.done_tac)])
-  second_partial_sub_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → partial2((i : Num), (j : Num), (x : Cart[Real, _]) => f(x) - g(x), x) == partial2(i, j, f, x) - partial2(i, j, g, x)"), t16133))
+  thm_store.set("second_partial_sub", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → partial2((i : Num), (j : Num), (x : Cart[Real, _]) => f(x) - g(x), x) == partial2(i, j, f, x) - partial2(i, j, g, x)"), t16133))
 }
-
-///|
-let second_partial_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_sub")
 
 ///|
 /// `Multivariate_taylor.second_partial_sub`
 pub fn second_partial_sub() -> @kernel.Thm {
-  second_partial_sub_c.get()
+  thm_store.get("second_partial_sub")
 }
 
 ///|
@@ -20448,16 +19488,13 @@ fn step_361() -> Unit raise {
     }
   })
   let t16325 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x16139 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t16138, x16139)), @tactics.all_tac), t16140), t16141), t16142), t16143), t16144), t16145), t16146), t16147), t16324, t16323, (x16218 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_local", @list.List([partial_local()])), t16217, x16218), t16322, t16321, t16320, t16319])
-  second_partial_mul_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → partial2((i : Num), (j : Num), (x : Cart[Real, _]) => f(x) * g(x), x) == partial2(i, j, f, x) * g(x) + partial(j, f, x) * partial(i, g, x) + (partial(i, f, x) * partial(j, g, x) + f(x) * partial2(i, j, g, x))"), t16325))
+  thm_store.set("second_partial_mul", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2((g : (Cart[Real, _]) -> Real), x) → partial2((i : Num), (j : Num), (x : Cart[Real, _]) => f(x) * g(x), x) == partial2(i, j, f, x) * g(x) + partial(j, f, x) * partial(i, g, x) + (partial(i, f, x) * partial(j, g, x) + f(x) * partial2(i, j, g, x))"), t16325))
 }
-
-///|
-let second_partial_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_mul")
 
 ///|
 /// `Multivariate_taylor.second_partial_mul`
 pub fn second_partial_mul() -> @kernel.Thm {
-  second_partial_mul_c.get()
+  thm_store.get("second_partial_mul")
 }
 
 ///|
@@ -20858,151 +19895,121 @@ fn step_362() -> Unit raise {
     }
   })
   let t16752 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x16331 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t16330, x16331)), (x16337 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([@taylor_interval_compiled.nth_diff_strong2_eq_v1()])), t16336, x16337)), @tactics.all_tac), t16338), t16339), t16340), t16341), t16342), t16343), t16344), t16345), t16751, t16750, t16749, t16748, t16747, t16746, t16745, t16744, t16743, (x16552 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t16551, x16552), t16742, t16741, t16740, t16739, t16738, t16737, t16736])
-  second_partial_uni_compose_c.set(@sections.section_proof(@list.List(["f", "u"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → nth_diff_strong(2, (u : (Real) -> Real), f(x)) → partial2((i : Num), (j : Num), o(u, f), x) == nth_derivative(2, u, f(x)) * partial(i, f, x) * partial(j, f, x) + derivative(u, f(x)) * partial2(i, j, f, x)"), t16752))
+  thm_store.set("second_partial_uni_compose", @sections.section_proof(@list.List(["f", "u"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → nth_diff_strong(2, (u : (Real) -> Real), f(x)) → partial2((i : Num), (j : Num), o(u, f), x) == nth_derivative(2, u, f(x)) * partial(i, f, x) * partial(j, f, x) + derivative(u, f(x)) * partial2(i, j, f, x)"), t16752))
 }
-
-///|
-let second_partial_uni_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_uni_compose")
 
 ///|
 /// `Multivariate_taylor.second_partial_uni_compose`
 pub fn second_partial_uni_compose() -> @kernel.Thm {
-  second_partial_uni_compose_c.get()
+  thm_store.get("second_partial_uni_compose")
 }
 
 ///|
 /// diff2_imp_diff
 fn step_363() -> Unit raise {
-  diff2_imp_diff_v1_c.set(@sections.finalize_theorem(diff2_imp_diff()))
+  thm_store.set("diff2_imp_diff#v1", @sections.finalize_theorem(diff2_imp_diff()))
 }
-
-///|
-let diff2_imp_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_diff")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_diff`
 pub fn diff2_imp_diff_v1() -> @kernel.Thm {
-  diff2_imp_diff_v1_c.get()
+  thm_store.get("diff2_imp_diff#v1")
 }
 
 ///|
 /// diff2_imp_partial_diff
 fn step_364() -> Unit raise {
-  diff2_imp_partial_diff_v1_c.set(@sections.finalize_theorem(diff2_imp_partial_diff()))
+  thm_store.set("diff2_imp_partial_diff#v1", @sections.finalize_theorem(diff2_imp_partial_diff()))
 }
-
-///|
-let diff2_imp_partial_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_partial_diff")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_partial_diff`
 pub fn diff2_imp_partial_diff_v1() -> @kernel.Thm {
-  diff2_imp_partial_diff_v1_c.get()
+  thm_store.get("diff2_imp_partial_diff#v1")
 }
 
 ///|
 /// partial_local
 fn step_365() -> Unit raise {
-  partial_local_v1_c.set(@sections.finalize_theorem(partial_local()))
+  thm_store.set("partial_local#v1", @sections.finalize_theorem(partial_local()))
 }
-
-///|
-let partial_local_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_local")
 
 ///|
 /// `Multivariate_taylor.partial_local`
 pub fn partial_local_v1() -> @kernel.Thm {
-  partial_local_v1_c.get()
+  thm_store.get("partial_local#v1")
 }
 
 ///|
 /// second_partial_scale
 fn step_366() -> Unit raise {
-  second_partial_scale_v1_c.set(@sections.finalize_theorem(second_partial_scale()))
+  thm_store.set("second_partial_scale#v1", @sections.finalize_theorem(second_partial_scale()))
 }
-
-///|
-let second_partial_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_scale")
 
 ///|
 /// `Multivariate_taylor.second_partial_scale`
 pub fn second_partial_scale_v1() -> @kernel.Thm {
-  second_partial_scale_v1_c.get()
+  thm_store.get("second_partial_scale#v1")
 }
 
 ///|
 /// second_partial_neg
 fn step_367() -> Unit raise {
-  second_partial_neg_v1_c.set(@sections.finalize_theorem(second_partial_neg()))
+  thm_store.set("second_partial_neg#v1", @sections.finalize_theorem(second_partial_neg()))
 }
-
-///|
-let second_partial_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_neg")
 
 ///|
 /// `Multivariate_taylor.second_partial_neg`
 pub fn second_partial_neg_v1() -> @kernel.Thm {
-  second_partial_neg_v1_c.get()
+  thm_store.get("second_partial_neg#v1")
 }
 
 ///|
 /// second_partial_add
 fn step_368() -> Unit raise {
-  second_partial_add_v1_c.set(@sections.finalize_theorem(second_partial_add()))
+  thm_store.set("second_partial_add#v1", @sections.finalize_theorem(second_partial_add()))
 }
-
-///|
-let second_partial_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_add")
 
 ///|
 /// `Multivariate_taylor.second_partial_add`
 pub fn second_partial_add_v1() -> @kernel.Thm {
-  second_partial_add_v1_c.get()
+  thm_store.get("second_partial_add#v1")
 }
 
 ///|
 /// second_partial_sub
 fn step_369() -> Unit raise {
-  second_partial_sub_v1_c.set(@sections.finalize_theorem(second_partial_sub()))
+  thm_store.set("second_partial_sub#v1", @sections.finalize_theorem(second_partial_sub()))
 }
-
-///|
-let second_partial_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_sub")
 
 ///|
 /// `Multivariate_taylor.second_partial_sub`
 pub fn second_partial_sub_v1() -> @kernel.Thm {
-  second_partial_sub_v1_c.get()
+  thm_store.get("second_partial_sub#v1")
 }
 
 ///|
 /// second_partial_mul
 fn step_370() -> Unit raise {
-  second_partial_mul_v1_c.set(@sections.finalize_theorem(second_partial_mul()))
+  thm_store.set("second_partial_mul#v1", @sections.finalize_theorem(second_partial_mul()))
 }
-
-///|
-let second_partial_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_mul")
 
 ///|
 /// `Multivariate_taylor.second_partial_mul`
 pub fn second_partial_mul_v1() -> @kernel.Thm {
-  second_partial_mul_v1_c.get()
+  thm_store.get("second_partial_mul#v1")
 }
 
 ///|
 /// second_partial_uni_compose
 fn step_371() -> Unit raise {
-  second_partial_uni_compose_v1_c.set(@sections.finalize_theorem(second_partial_uni_compose()))
+  thm_store.set("second_partial_uni_compose#v1", @sections.finalize_theorem(second_partial_uni_compose()))
 }
-
-///|
-let second_partial_uni_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_uni_compose")
 
 ///|
 /// `Multivariate_taylor.second_partial_uni_compose`
 pub fn second_partial_uni_compose_v1() -> @kernel.Thm {
-  second_partial_uni_compose_v1_c.get()
+  thm_store.get("second_partial_uni_compose#v1")
 }
 
 ///|
@@ -21014,736 +20021,589 @@ fn step_372() -> Unit raise {
 ///|
 /// differentiable_local_at
 fn step_373() -> Unit raise {
-  differentiable_local_at_v1_c.set(@sections.finalize_theorem(differentiable_local_at()))
+  thm_store.set("differentiable_local_at#v1", @sections.finalize_theorem(differentiable_local_at()))
 }
-
-///|
-let differentiable_local_at_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_local_at")
 
 ///|
 /// `Multivariate_taylor.differentiable_local_at`
 pub fn differentiable_local_at_v1() -> @kernel.Thm {
-  differentiable_local_at_v1_c.get()
+  thm_store.get("differentiable_local_at#v1")
 }
 
 ///|
 /// diff2_scale
 fn step_374() -> Unit raise {
-  diff2_scale_v2_c.set(@sections.finalize_theorem(diff2_scale_v1()))
+  thm_store.set("diff2_scale#v2", @sections.finalize_theorem(diff2_scale_v1()))
 }
-
-///|
-let diff2_scale_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_scale")
 
 ///|
 /// `Multivariate_taylor.diff2_scale`
 pub fn diff2_scale_v2() -> @kernel.Thm {
-  diff2_scale_v2_c.get()
+  thm_store.get("diff2_scale#v2")
 }
 
 ///|
 /// diff2_neg
 fn step_375() -> Unit raise {
-  diff2_neg_v2_c.set(@sections.finalize_theorem(diff2_neg_v1()))
+  thm_store.set("diff2_neg#v2", @sections.finalize_theorem(diff2_neg_v1()))
 }
-
-///|
-let diff2_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_neg")
 
 ///|
 /// `Multivariate_taylor.diff2_neg`
 pub fn diff2_neg_v2() -> @kernel.Thm {
-  diff2_neg_v2_c.get()
+  thm_store.get("diff2_neg#v2")
 }
 
 ///|
 /// has_derivative_uni_compose
 fn step_376() -> Unit raise {
-  has_derivative_uni_compose_v3_c.set(@sections.finalize_theorem(has_derivative_uni_compose_v2()))
+  thm_store.set("has_derivative_uni_compose#v3", @sections.finalize_theorem(has_derivative_uni_compose_v2()))
 }
-
-///|
-let has_derivative_uni_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_uni_compose")
 
 ///|
 /// `Multivariate_taylor.has_derivative_uni_compose`
 pub fn has_derivative_uni_compose_v3() -> @kernel.Thm {
-  has_derivative_uni_compose_v3_c.get()
+  thm_store.get("has_derivative_uni_compose#v3")
 }
 
 ///|
 /// diff_uni_compose
 fn step_377() -> Unit raise {
-  diff_uni_compose_v3_c.set(@sections.finalize_theorem(diff_uni_compose_v2()))
+  thm_store.set("diff_uni_compose#v3", @sections.finalize_theorem(diff_uni_compose_v2()))
 }
-
-///|
-let diff_uni_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff_uni_compose`
 pub fn diff_uni_compose_v3() -> @kernel.Thm {
-  diff_uni_compose_v3_c.get()
+  thm_store.get("diff_uni_compose#v3")
 }
 
 ///|
 /// diff2_uni_compose
 fn step_378() -> Unit raise {
-  diff2_uni_compose_v3_c.set(@sections.finalize_theorem(diff2_uni_compose_v2()))
+  thm_store.set("diff2_uni_compose#v3", @sections.finalize_theorem(diff2_uni_compose_v2()))
 }
-
-///|
-let diff2_uni_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_uni_compose`
 pub fn diff2_uni_compose_v3() -> @kernel.Thm {
-  diff2_uni_compose_v3_c.get()
+  thm_store.get("diff2_uni_compose#v3")
 }
 
 ///|
 /// diff2_abs_pos_compose
 fn step_379() -> Unit raise {
-  diff2_abs_pos_compose_v3_c.set(@sections.finalize_theorem(diff2_abs_pos_compose_v2()))
+  thm_store.set("diff2_abs_pos_compose#v3", @sections.finalize_theorem(diff2_abs_pos_compose_v2()))
 }
-
-///|
-let diff2_abs_pos_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_abs_pos_compose`
 pub fn diff2_abs_pos_compose_v3() -> @kernel.Thm {
-  diff2_abs_pos_compose_v3_c.get()
+  thm_store.get("diff2_abs_pos_compose#v3")
 }
 
 ///|
 /// diff2_abs_neg_compose
 fn step_380() -> Unit raise {
-  diff2_abs_neg_compose_v3_c.set(@sections.finalize_theorem(diff2_abs_neg_compose_v2()))
+  thm_store.set("diff2_abs_neg_compose#v3", @sections.finalize_theorem(diff2_abs_neg_compose_v2()))
 }
-
-///|
-let diff2_abs_neg_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_abs_neg_compose`
 pub fn diff2_abs_neg_compose_v3() -> @kernel.Thm {
-  diff2_abs_neg_compose_v3_c.get()
+  thm_store.get("diff2_abs_neg_compose#v3")
 }
 
 ///|
 /// diff2_pow_compose
 fn step_381() -> Unit raise {
-  diff2_pow_compose_v3_c.set(@sections.finalize_theorem(diff2_pow_compose_v2()))
+  thm_store.set("diff2_pow_compose#v3", @sections.finalize_theorem(diff2_pow_compose_v2()))
 }
-
-///|
-let diff2_pow_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_pow_compose`
 pub fn diff2_pow_compose_v3() -> @kernel.Thm {
-  diff2_pow_compose_v3_c.get()
+  thm_store.get("diff2_pow_compose#v3")
 }
 
 ///|
 /// diff2_inv_compose
 fn step_382() -> Unit raise {
-  diff2_inv_compose_v3_c.set(@sections.finalize_theorem(diff2_inv_compose_v2()))
+  thm_store.set("diff2_inv_compose#v3", @sections.finalize_theorem(diff2_inv_compose_v2()))
 }
-
-///|
-let diff2_inv_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_inv_compose`
 pub fn diff2_inv_compose_v3() -> @kernel.Thm {
-  diff2_inv_compose_v3_c.get()
+  thm_store.get("diff2_inv_compose#v3")
 }
 
 ///|
 /// diff2_sqrt_compose
 fn step_383() -> Unit raise {
-  diff2_sqrt_compose_v3_c.set(@sections.finalize_theorem(diff2_sqrt_compose_v2()))
+  thm_store.set("diff2_sqrt_compose#v3", @sections.finalize_theorem(diff2_sqrt_compose_v2()))
 }
-
-///|
-let diff2_sqrt_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_sqrt_compose`
 pub fn diff2_sqrt_compose_v3() -> @kernel.Thm {
-  diff2_sqrt_compose_v3_c.get()
+  thm_store.get("diff2_sqrt_compose#v3")
 }
 
 ///|
 /// diff2_atn_compose
 fn step_384() -> Unit raise {
-  diff2_atn_compose_v3_c.set(@sections.finalize_theorem(diff2_atn_compose_v2()))
+  thm_store.set("diff2_atn_compose#v3", @sections.finalize_theorem(diff2_atn_compose_v2()))
 }
-
-///|
-let diff2_atn_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_atn_compose`
 pub fn diff2_atn_compose_v3() -> @kernel.Thm {
-  diff2_atn_compose_v3_c.get()
+  thm_store.get("diff2_atn_compose#v3")
 }
 
 ///|
 /// diff2_cos_compose
 fn step_385() -> Unit raise {
-  diff2_cos_compose_v3_c.set(@sections.finalize_theorem(diff2_cos_compose_v2()))
+  thm_store.set("diff2_cos_compose#v3", @sections.finalize_theorem(diff2_cos_compose_v2()))
 }
-
-///|
-let diff2_cos_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_cos_compose`
 pub fn diff2_cos_compose_v3() -> @kernel.Thm {
-  diff2_cos_compose_v3_c.get()
+  thm_store.get("diff2_cos_compose#v3")
 }
 
 ///|
 /// diff2_sin_compose
 fn step_386() -> Unit raise {
-  diff2_sin_compose_v3_c.set(@sections.finalize_theorem(diff2_sin_compose_v2()))
+  thm_store.set("diff2_sin_compose#v3", @sections.finalize_theorem(diff2_sin_compose_v2()))
 }
-
-///|
-let diff2_sin_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_sin_compose`
 pub fn diff2_sin_compose_v3() -> @kernel.Thm {
-  diff2_sin_compose_v3_c.get()
+  thm_store.get("diff2_sin_compose#v3")
 }
 
 ///|
 /// diff2_exp_compose
 fn step_387() -> Unit raise {
-  diff2_exp_compose_v3_c.set(@sections.finalize_theorem(diff2_exp_compose_v2()))
+  thm_store.set("diff2_exp_compose#v3", @sections.finalize_theorem(diff2_exp_compose_v2()))
 }
-
-///|
-let diff2_exp_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_exp_compose`
 pub fn diff2_exp_compose_v3() -> @kernel.Thm {
-  diff2_exp_compose_v3_c.get()
+  thm_store.get("diff2_exp_compose#v3")
 }
 
 ///|
 /// diff2_log_compose
 fn step_388() -> Unit raise {
-  diff2_log_compose_v3_c.set(@sections.finalize_theorem(diff2_log_compose_v2()))
+  thm_store.set("diff2_log_compose#v3", @sections.finalize_theorem(diff2_log_compose_v2()))
 }
-
-///|
-let diff2_log_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_log_compose`
 pub fn diff2_log_compose_v3() -> @kernel.Thm {
-  diff2_log_compose_v3_c.get()
+  thm_store.get("diff2_log_compose#v3")
 }
 
 ///|
 /// diff2_acs_compose
 fn step_389() -> Unit raise {
-  diff2_acs_compose_v3_c.set(@sections.finalize_theorem(diff2_acs_compose_v2()))
+  thm_store.set("diff2_acs_compose#v3", @sections.finalize_theorem(diff2_acs_compose_v2()))
 }
-
-///|
-let diff2_acs_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_acs_compose`
 pub fn diff2_acs_compose_v3() -> @kernel.Thm {
-  diff2_acs_compose_v3_c.get()
+  thm_store.get("diff2_acs_compose#v3")
 }
 
 ///|
 /// diff2_asn_compose
 fn step_390() -> Unit raise {
-  diff2_asn_compose_v3_c.set(@sections.finalize_theorem(diff2_asn_compose_v2()))
+  thm_store.set("diff2_asn_compose#v3", @sections.finalize_theorem(diff2_asn_compose_v2()))
 }
-
-///|
-let diff2_asn_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_asn_compose`
 pub fn diff2_asn_compose_v3() -> @kernel.Thm {
-  diff2_asn_compose_v3_c.get()
+  thm_store.get("diff2_asn_compose#v3")
 }
 
 ///|
 /// diff2_matan_compose
 fn step_391() -> Unit raise {
-  diff2_matan_compose_v3_c.set(@sections.finalize_theorem(diff2_matan_compose_v2()))
+  thm_store.set("diff2_matan_compose#v3", @sections.finalize_theorem(diff2_matan_compose_v2()))
 }
-
-///|
-let diff2_matan_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_matan_compose`
 pub fn diff2_matan_compose_v3() -> @kernel.Thm {
-  diff2_matan_compose_v3_c.get()
+  thm_store.get("diff2_matan_compose#v3")
 }
 
 ///|
 /// diff2_add
 fn step_392() -> Unit raise {
-  diff2_add_v2_c.set(@sections.finalize_theorem(diff2_add_v1()))
+  thm_store.set("diff2_add#v2", @sections.finalize_theorem(diff2_add_v1()))
 }
-
-///|
-let diff2_add_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_add")
 
 ///|
 /// `Multivariate_taylor.diff2_add`
 pub fn diff2_add_v2() -> @kernel.Thm {
-  diff2_add_v2_c.get()
+  thm_store.get("diff2_add#v2")
 }
 
 ///|
 /// diff2_sub
 fn step_393() -> Unit raise {
-  diff2_sub_v2_c.set(@sections.finalize_theorem(diff2_sub_v1()))
+  thm_store.set("diff2_sub#v2", @sections.finalize_theorem(diff2_sub_v1()))
 }
-
-///|
-let diff2_sub_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sub")
 
 ///|
 /// `Multivariate_taylor.diff2_sub`
 pub fn diff2_sub_v2() -> @kernel.Thm {
-  diff2_sub_v2_c.get()
+  thm_store.get("diff2_sub#v2")
 }
 
 ///|
 /// diff2_mul
 fn step_394() -> Unit raise {
-  diff2_mul_v2_c.set(@sections.finalize_theorem(diff2_mul_v1()))
+  thm_store.set("diff2_mul#v2", @sections.finalize_theorem(diff2_mul_v1()))
 }
-
-///|
-let diff2_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_mul")
 
 ///|
 /// `Multivariate_taylor.diff2_mul`
 pub fn diff2_mul_v2() -> @kernel.Thm {
-  diff2_mul_v2_c.get()
+  thm_store.get("diff2_mul#v2")
 }
 
 ///|
 /// diff2_domain_scale
 fn step_395() -> Unit raise {
-  diff2_domain_scale_v2_c.set(@sections.finalize_theorem(diff2_domain_scale_v1()))
+  thm_store.set("diff2_domain_scale#v2", @sections.finalize_theorem(diff2_domain_scale_v1()))
 }
-
-///|
-let diff2_domain_scale_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_scale")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_scale`
 pub fn diff2_domain_scale_v2() -> @kernel.Thm {
-  diff2_domain_scale_v2_c.get()
+  thm_store.get("diff2_domain_scale#v2")
 }
 
 ///|
 /// diff2_domain_neg
 fn step_396() -> Unit raise {
-  diff2_domain_neg_v2_c.set(@sections.finalize_theorem(diff2_domain_neg_v1()))
+  thm_store.set("diff2_domain_neg#v2", @sections.finalize_theorem(diff2_domain_neg_v1()))
 }
-
-///|
-let diff2_domain_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_neg")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_neg`
 pub fn diff2_domain_neg_v2() -> @kernel.Thm {
-  diff2_domain_neg_v2_c.get()
+  thm_store.get("diff2_domain_neg#v2")
 }
 
 ///|
 /// diff2_domain_inv_compose
 fn step_397() -> Unit raise {
-  diff2_domain_inv_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_inv_compose_v1()))
+  thm_store.set("diff2_domain_inv_compose#v2", @sections.finalize_theorem(diff2_domain_inv_compose_v1()))
 }
-
-///|
-let diff2_domain_inv_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_inv_compose`
 pub fn diff2_domain_inv_compose_v2() -> @kernel.Thm {
-  diff2_domain_inv_compose_v2_c.get()
+  thm_store.get("diff2_domain_inv_compose#v2")
 }
 
 ///|
 /// diff2_domain_sqrt_compose
 fn step_398() -> Unit raise {
-  diff2_domain_sqrt_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_sqrt_compose_v1()))
+  thm_store.set("diff2_domain_sqrt_compose#v2", @sections.finalize_theorem(diff2_domain_sqrt_compose_v1()))
 }
-
-///|
-let diff2_domain_sqrt_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_sqrt_compose`
 pub fn diff2_domain_sqrt_compose_v2() -> @kernel.Thm {
-  diff2_domain_sqrt_compose_v2_c.get()
+  thm_store.get("diff2_domain_sqrt_compose#v2")
 }
 
 ///|
 /// diff2_domain_abs_pos_compose
 fn step_399() -> Unit raise {
-  diff2_domain_abs_pos_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_abs_pos_compose_v1()))
+  thm_store.set("diff2_domain_abs_pos_compose#v2", @sections.finalize_theorem(diff2_domain_abs_pos_compose_v1()))
 }
-
-///|
-let diff2_domain_abs_pos_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_abs_pos_compose`
 pub fn diff2_domain_abs_pos_compose_v2() -> @kernel.Thm {
-  diff2_domain_abs_pos_compose_v2_c.get()
+  thm_store.get("diff2_domain_abs_pos_compose#v2")
 }
 
 ///|
 /// diff2_domain_abs_neg_compose
 fn step_400() -> Unit raise {
-  diff2_domain_abs_neg_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_abs_neg_compose_v1()))
+  thm_store.set("diff2_domain_abs_neg_compose#v2", @sections.finalize_theorem(diff2_domain_abs_neg_compose_v1()))
 }
-
-///|
-let diff2_domain_abs_neg_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_abs_neg_compose`
 pub fn diff2_domain_abs_neg_compose_v2() -> @kernel.Thm {
-  diff2_domain_abs_neg_compose_v2_c.get()
+  thm_store.get("diff2_domain_abs_neg_compose#v2")
 }
 
 ///|
 /// diff2_domain_pow_compose
 fn step_401() -> Unit raise {
-  diff2_domain_pow_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_pow_compose_v1()))
+  thm_store.set("diff2_domain_pow_compose#v2", @sections.finalize_theorem(diff2_domain_pow_compose_v1()))
 }
-
-///|
-let diff2_domain_pow_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_pow_compose`
 pub fn diff2_domain_pow_compose_v2() -> @kernel.Thm {
-  diff2_domain_pow_compose_v2_c.get()
+  thm_store.get("diff2_domain_pow_compose#v2")
 }
 
 ///|
 /// diff2_domain_atn_compose
 fn step_402() -> Unit raise {
-  diff2_domain_atn_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_atn_compose_v1()))
+  thm_store.set("diff2_domain_atn_compose#v2", @sections.finalize_theorem(diff2_domain_atn_compose_v1()))
 }
-
-///|
-let diff2_domain_atn_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_atn_compose`
 pub fn diff2_domain_atn_compose_v2() -> @kernel.Thm {
-  diff2_domain_atn_compose_v2_c.get()
+  thm_store.get("diff2_domain_atn_compose#v2")
 }
 
 ///|
 /// diff2_domain_cos_compose
 fn step_403() -> Unit raise {
-  diff2_domain_cos_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_cos_compose_v1()))
+  thm_store.set("diff2_domain_cos_compose#v2", @sections.finalize_theorem(diff2_domain_cos_compose_v1()))
 }
-
-///|
-let diff2_domain_cos_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_cos_compose`
 pub fn diff2_domain_cos_compose_v2() -> @kernel.Thm {
-  diff2_domain_cos_compose_v2_c.get()
+  thm_store.get("diff2_domain_cos_compose#v2")
 }
 
 ///|
 /// diff2_domain_sin_compose
 fn step_404() -> Unit raise {
-  diff2_domain_sin_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_sin_compose_v1()))
+  thm_store.set("diff2_domain_sin_compose#v2", @sections.finalize_theorem(diff2_domain_sin_compose_v1()))
 }
-
-///|
-let diff2_domain_sin_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_sin_compose`
 pub fn diff2_domain_sin_compose_v2() -> @kernel.Thm {
-  diff2_domain_sin_compose_v2_c.get()
+  thm_store.get("diff2_domain_sin_compose#v2")
 }
 
 ///|
 /// diff2_domain_exp_compose
 fn step_405() -> Unit raise {
-  diff2_domain_exp_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_exp_compose_v1()))
+  thm_store.set("diff2_domain_exp_compose#v2", @sections.finalize_theorem(diff2_domain_exp_compose_v1()))
 }
-
-///|
-let diff2_domain_exp_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_exp_compose`
 pub fn diff2_domain_exp_compose_v2() -> @kernel.Thm {
-  diff2_domain_exp_compose_v2_c.get()
+  thm_store.get("diff2_domain_exp_compose#v2")
 }
 
 ///|
 /// diff2_domain_log_compose
 fn step_406() -> Unit raise {
-  diff2_domain_log_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_log_compose_v1()))
+  thm_store.set("diff2_domain_log_compose#v2", @sections.finalize_theorem(diff2_domain_log_compose_v1()))
 }
-
-///|
-let diff2_domain_log_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_log_compose`
 pub fn diff2_domain_log_compose_v2() -> @kernel.Thm {
-  diff2_domain_log_compose_v2_c.get()
+  thm_store.get("diff2_domain_log_compose#v2")
 }
 
 ///|
 /// diff2_domain_acs_compose
 fn step_407() -> Unit raise {
-  diff2_domain_acs_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_acs_compose_v1()))
+  thm_store.set("diff2_domain_acs_compose#v2", @sections.finalize_theorem(diff2_domain_acs_compose_v1()))
 }
-
-///|
-let diff2_domain_acs_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_acs_compose`
 pub fn diff2_domain_acs_compose_v2() -> @kernel.Thm {
-  diff2_domain_acs_compose_v2_c.get()
+  thm_store.get("diff2_domain_acs_compose#v2")
 }
 
 ///|
 /// diff2_domain_asn_compose
 fn step_408() -> Unit raise {
-  diff2_domain_asn_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_asn_compose_v1()))
+  thm_store.set("diff2_domain_asn_compose#v2", @sections.finalize_theorem(diff2_domain_asn_compose_v1()))
 }
-
-///|
-let diff2_domain_asn_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_asn_compose`
 pub fn diff2_domain_asn_compose_v2() -> @kernel.Thm {
-  diff2_domain_asn_compose_v2_c.get()
+  thm_store.get("diff2_domain_asn_compose#v2")
 }
 
 ///|
 /// diff2_domain_matan_compose
 fn step_409() -> Unit raise {
-  diff2_domain_matan_compose_v2_c.set(@sections.finalize_theorem(diff2_domain_matan_compose_v1()))
+  thm_store.set("diff2_domain_matan_compose#v2", @sections.finalize_theorem(diff2_domain_matan_compose_v1()))
 }
-
-///|
-let diff2_domain_matan_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_matan_compose`
 pub fn diff2_domain_matan_compose_v2() -> @kernel.Thm {
-  diff2_domain_matan_compose_v2_c.get()
+  thm_store.get("diff2_domain_matan_compose#v2")
 }
 
 ///|
 /// diff2_domain_add
 fn step_410() -> Unit raise {
-  diff2_domain_add_v2_c.set(@sections.finalize_theorem(diff2_domain_add_v1()))
+  thm_store.set("diff2_domain_add#v2", @sections.finalize_theorem(diff2_domain_add_v1()))
 }
-
-///|
-let diff2_domain_add_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_add")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_add`
 pub fn diff2_domain_add_v2() -> @kernel.Thm {
-  diff2_domain_add_v2_c.get()
+  thm_store.get("diff2_domain_add#v2")
 }
 
 ///|
 /// diff2_domain_sub
 fn step_411() -> Unit raise {
-  diff2_domain_sub_v2_c.set(@sections.finalize_theorem(diff2_domain_sub_v1()))
+  thm_store.set("diff2_domain_sub#v2", @sections.finalize_theorem(diff2_domain_sub_v1()))
 }
-
-///|
-let diff2_domain_sub_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_sub")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_sub`
 pub fn diff2_domain_sub_v2() -> @kernel.Thm {
-  diff2_domain_sub_v2_c.get()
+  thm_store.get("diff2_domain_sub#v2")
 }
 
 ///|
 /// diff2_domain_mul
 fn step_412() -> Unit raise {
-  diff2_domain_mul_v2_c.set(@sections.finalize_theorem(diff2_domain_mul_v1()))
+  thm_store.set("diff2_domain_mul#v2", @sections.finalize_theorem(diff2_domain_mul_v1()))
 }
-
-///|
-let diff2_domain_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_mul")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_mul`
 pub fn diff2_domain_mul_v2() -> @kernel.Thm {
-  diff2_domain_mul_v2_c.get()
+  thm_store.get("diff2_domain_mul#v2")
 }
 
 ///|
 /// diff2_imp_diff
 fn step_413() -> Unit raise {
-  diff2_imp_diff_v2_c.set(@sections.finalize_theorem(diff2_imp_diff_v1()))
+  thm_store.set("diff2_imp_diff#v2", @sections.finalize_theorem(diff2_imp_diff_v1()))
 }
-
-///|
-let diff2_imp_diff_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_diff")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_diff`
 pub fn diff2_imp_diff_v2() -> @kernel.Thm {
-  diff2_imp_diff_v2_c.get()
+  thm_store.get("diff2_imp_diff#v2")
 }
 
 ///|
 /// diff2_imp_partial_diff
 fn step_414() -> Unit raise {
-  diff2_imp_partial_diff_v2_c.set(@sections.finalize_theorem(diff2_imp_partial_diff_v1()))
+  thm_store.set("diff2_imp_partial_diff#v2", @sections.finalize_theorem(diff2_imp_partial_diff_v1()))
 }
-
-///|
-let diff2_imp_partial_diff_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_partial_diff")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_partial_diff`
 pub fn diff2_imp_partial_diff_v2() -> @kernel.Thm {
-  diff2_imp_partial_diff_v2_c.get()
+  thm_store.get("diff2_imp_partial_diff#v2")
 }
 
 ///|
 /// partial_local
 fn step_415() -> Unit raise {
-  partial_local_v2_c.set(@sections.finalize_theorem(partial_local_v1()))
+  thm_store.set("partial_local#v2", @sections.finalize_theorem(partial_local_v1()))
 }
-
-///|
-let partial_local_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_local")
 
 ///|
 /// `Multivariate_taylor.partial_local`
 pub fn partial_local_v2() -> @kernel.Thm {
-  partial_local_v2_c.get()
+  thm_store.get("partial_local#v2")
 }
 
 ///|
 /// second_partial_scale
 fn step_416() -> Unit raise {
-  second_partial_scale_v2_c.set(@sections.finalize_theorem(second_partial_scale_v1()))
+  thm_store.set("second_partial_scale#v2", @sections.finalize_theorem(second_partial_scale_v1()))
 }
-
-///|
-let second_partial_scale_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_scale")
 
 ///|
 /// `Multivariate_taylor.second_partial_scale`
 pub fn second_partial_scale_v2() -> @kernel.Thm {
-  second_partial_scale_v2_c.get()
+  thm_store.get("second_partial_scale#v2")
 }
 
 ///|
 /// second_partial_neg
 fn step_417() -> Unit raise {
-  second_partial_neg_v2_c.set(@sections.finalize_theorem(second_partial_neg_v1()))
+  thm_store.set("second_partial_neg#v2", @sections.finalize_theorem(second_partial_neg_v1()))
 }
-
-///|
-let second_partial_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_neg")
 
 ///|
 /// `Multivariate_taylor.second_partial_neg`
 pub fn second_partial_neg_v2() -> @kernel.Thm {
-  second_partial_neg_v2_c.get()
+  thm_store.get("second_partial_neg#v2")
 }
 
 ///|
 /// second_partial_add
 fn step_418() -> Unit raise {
-  second_partial_add_v2_c.set(@sections.finalize_theorem(second_partial_add_v1()))
+  thm_store.set("second_partial_add#v2", @sections.finalize_theorem(second_partial_add_v1()))
 }
-
-///|
-let second_partial_add_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_add")
 
 ///|
 /// `Multivariate_taylor.second_partial_add`
 pub fn second_partial_add_v2() -> @kernel.Thm {
-  second_partial_add_v2_c.get()
+  thm_store.get("second_partial_add#v2")
 }
 
 ///|
 /// second_partial_sub
 fn step_419() -> Unit raise {
-  second_partial_sub_v2_c.set(@sections.finalize_theorem(second_partial_sub_v1()))
+  thm_store.set("second_partial_sub#v2", @sections.finalize_theorem(second_partial_sub_v1()))
 }
-
-///|
-let second_partial_sub_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_sub")
 
 ///|
 /// `Multivariate_taylor.second_partial_sub`
 pub fn second_partial_sub_v2() -> @kernel.Thm {
-  second_partial_sub_v2_c.get()
+  thm_store.get("second_partial_sub#v2")
 }
 
 ///|
 /// second_partial_mul
 fn step_420() -> Unit raise {
-  second_partial_mul_v2_c.set(@sections.finalize_theorem(second_partial_mul_v1()))
+  thm_store.set("second_partial_mul#v2", @sections.finalize_theorem(second_partial_mul_v1()))
 }
-
-///|
-let second_partial_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_mul")
 
 ///|
 /// `Multivariate_taylor.second_partial_mul`
 pub fn second_partial_mul_v2() -> @kernel.Thm {
-  second_partial_mul_v2_c.get()
+  thm_store.get("second_partial_mul#v2")
 }
 
 ///|
 /// second_partial_uni_compose
 fn step_421() -> Unit raise {
-  second_partial_uni_compose_v2_c.set(@sections.finalize_theorem(second_partial_uni_compose_v1()))
+  thm_store.set("second_partial_uni_compose#v2", @sections.finalize_theorem(second_partial_uni_compose_v1()))
 }
-
-///|
-let second_partial_uni_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_uni_compose")
 
 ///|
 /// `Multivariate_taylor.second_partial_uni_compose`
 pub fn second_partial_uni_compose_v2() -> @kernel.Thm {
-  second_partial_uni_compose_v2_c.get()
+  thm_store.get("second_partial_uni_compose#v2")
 }
 
 ///|
@@ -21901,16 +20761,13 @@ fn step_424() -> Unit raise {
       ((x16755 : @kernel.Thm, x16756 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x16755, x16756))(x16757, x16758)
     }
   }))), t16759), t16760), t16761), t16762), t16763), t16764), t16891, t16890, t16889, t16888, t16887, t16886, t16885, t16884])
-  real_cont_at_local_c.set(@sections.section_proof(@list.List(["f", "g", "x", "s"]), @term_syntax.parse_term("real_continuous((g : (Cart[Real, _]) -> Real), at((x : Cart[Real, _]))) → open((s : (Cart[Real, _]) -> Bool)) → IN(x, s) → (∀ y : Cart[Real, _], IN(y, s) → (f : (Cart[Real, _]) -> Real)(y) == g(y)) → real_continuous(f, at(x))"), t16892))
+  thm_store.set("real_cont_at_local", @sections.section_proof(@list.List(["f", "g", "x", "s"]), @term_syntax.parse_term("real_continuous((g : (Cart[Real, _]) -> Real), at((x : Cart[Real, _]))) → open((s : (Cart[Real, _]) -> Bool)) → IN(x, s) → (∀ y : Cart[Real, _], IN(y, s) → (f : (Cart[Real, _]) -> Real)(y) == g(y)) → real_continuous(f, at(x))"), t16892))
 }
-
-///|
-let real_cont_at_local_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_cont_at_local")
 
 ///|
 /// `Multivariate_taylor.real_cont_at_local`
 pub fn real_cont_at_local() -> @kernel.Thm {
-  real_cont_at_local_c.get()
+  thm_store.get("real_cont_at_local")
 }
 
 ///|
@@ -22006,16 +20863,13 @@ fn step_425() -> Unit raise {
       ((x16895 : @kernel.Thm, x16896 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x16895, x16896))(x16897, x16898)
     }
   }))), t16979, (x16920 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_cont_at_local", @list.List([real_cont_at_local()])), t16919, x16920), t16978, t16977])
-  real_cont_atreal_local_c.set(@sections.section_proof(@list.List(["v", "u", "t", "x"]), @term_syntax.parse_term("real_continuous((v : (Real) -> Real), atreal((x : Real))) → real_open((t : (Real) -> Bool)) → IN(x, t) → (∀ y : Real, IN(y, t) → (u : (Real) -> Real)(y) == v(y)) → real_continuous(u, atreal(x))"), t16980))
+  thm_store.set("real_cont_atreal_local", @sections.section_proof(@list.List(["v", "u", "t", "x"]), @term_syntax.parse_term("real_continuous((v : (Real) -> Real), atreal((x : Real))) → real_open((t : (Real) -> Bool)) → IN(x, t) → (∀ y : Real, IN(y, t) → (u : (Real) -> Real)(y) == v(y)) → real_continuous(u, atreal(x))"), t16980))
 }
-
-///|
-let real_cont_atreal_local_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_cont_atreal_local")
 
 ///|
 /// `Multivariate_taylor.real_cont_atreal_local`
 pub fn real_cont_atreal_local() -> @kernel.Thm {
-  real_cont_atreal_local_c.get()
+  thm_store.get("real_cont_atreal_local")
 }
 
 ///|
@@ -22165,16 +21019,13 @@ fn step_430() -> Unit raise {
     }
   })
   let t17103 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x16986 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c", @list.List([diff2c()])), t16985, x16986)), @tactics.all_tac), t16988), t17004), t17102, (x17036 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_cont_at_local", @list.List([real_cont_at_local()])), t17035, x17036), t17101, t17100, t17099, t17098, t17097])
-  diff2c_scale_c.set(@sections.section_proof(@list.List(["f", "c"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c((x : Cart[Real, _]) => (c : Real) * f(x), x)"), t17103))
+  thm_store.set("diff2c_scale", @sections.section_proof(@list.List(["f", "c"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c((x : Cart[Real, _]) => (c : Real) * f(x), x)"), t17103))
 }
-
-///|
-let diff2c_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_scale")
 
 ///|
 /// `Multivariate_taylor.diff2c_scale`
 pub fn diff2c_scale() -> @kernel.Thm {
-  diff2c_scale_c.get()
+  thm_store.get("diff2c_scale")
 }
 
 ///|
@@ -22215,16 +21066,13 @@ fn step_431() -> Unit raise {
       }
     }, x17127)))
   }), @tactics.beta_tac), (x17134 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_NEG_MINUS1", @list.List([@real.real_neg_minus1()])), (x17133 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t17132, x17133), x17134)), @ssreflect.done_tac)])
-  diff2c_neg_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c((x : Cart[Real, _]) => -f(x), x)"), t17135))
+  thm_store.set("diff2c_neg", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c((x : Cart[Real, _]) => -f(x), x)"), t17135))
 }
-
-///|
-let diff2c_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_neg")
 
 ///|
 /// `Multivariate_taylor.diff2c_neg`
 pub fn diff2c_neg() -> @kernel.Thm {
-  diff2c_neg_c.get()
+  thm_store.get("diff2c_neg")
 }
 
 ///|
@@ -22271,16 +21119,13 @@ fn step_433() -> Unit raise {
     }
   })
   let t17171 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x17141 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong", @list.List([@taylor_interval_compiled.nth_diff_strong()])), t17140, x17141)), @tactics.all_tac), t17142), t17143), t17144), t17145), t17170, t17169])
-  nth_diff_strong_eq_on_open_c.set(@sections.section_proof(@list.List(["n", "u", "x"]), @term_syntax.parse_term("nth_diff_strong((n : Num), (u : (Real) -> Real), (x : Real)) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → nth_diff_strong(n, u, y)))"), t17171))
+  thm_store.set("nth_diff_strong_eq_on_open", @sections.section_proof(@list.List(["n", "u", "x"]), @term_syntax.parse_term("nth_diff_strong((n : Num), (u : (Real) -> Real), (x : Real)) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → nth_diff_strong(n, u, y)))"), t17171))
 }
-
-///|
-let nth_diff_strong_eq_on_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong_eq_on_open")
 
 ///|
 /// `Multivariate_taylor.nth_diff_strong_eq_on_open`
 pub fn nth_diff_strong_eq_on_open() -> @kernel.Thm {
-  nth_diff_strong_eq_on_open_c.get()
+  thm_store.get("nth_diff_strong_eq_on_open")
 }
 
 ///|
@@ -22314,16 +21159,13 @@ fn step_434() -> Unit raise {
     }
   })
   let t17201 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x17177 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t17176, x17177), @tactics.all_tac), t17178), t17179), t17180), t17181), t17200])
-  diff2_imp_cont_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → real_continuous(f, at(x))"), t17201))
+  thm_store.set("diff2_imp_cont", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → real_continuous(f, at(x))"), t17201))
 }
-
-///|
-let diff2_imp_cont_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_cont")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_cont`
 pub fn diff2_imp_cont() -> @kernel.Thm {
-  diff2_imp_cont_c.get()
+  thm_store.get("diff2_imp_cont")
 }
 
 ///|
@@ -22357,16 +21199,13 @@ fn step_435() -> Unit raise {
     }
   })
   let t17231 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x17207 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t17206, x17207), @tactics.all_tac), t17208), t17209), t17210), t17211), t17230])
-  diff2_imp_partial_cont_c.set(@sections.section_proof(@list.List(["f", "i", "x"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → real_continuous(partial((i : Num), f), at(x))"), t17231))
+  thm_store.set("diff2_imp_partial_cont", @sections.section_proof(@list.List(["f", "i", "x"]), @term_syntax.parse_term("diff2((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → real_continuous(partial((i : Num), f), at(x))"), t17231))
 }
-
-///|
-let diff2_imp_partial_cont_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_partial_cont")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_partial_cont`
 pub fn diff2_imp_partial_cont() -> @kernel.Thm {
-  diff2_imp_partial_cont_c.get()
+  thm_store.get("diff2_imp_partial_cont")
 }
 
 ///|
@@ -22874,16 +21713,13 @@ fn step_436() -> Unit raise {
     }
   })
   let t17768 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x17237 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c", @list.List([diff2c()])), t17236, x17237)), @tactics.all_tac), t17238), t17239), t17240), t17241), t17767, t17766, (x17302 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_cont_at_local", @list.List([real_cont_at_local()])), t17301, x17302), t17765, t17764, t17763, t17762, t17761, t17760, (x17403 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("DIFFERENTIABLE_AT_WITHIN", @list.List([@derivatives.differentiable_at_within()])), t17402, x17403), t17759, t17758, t17757, (x17479 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t17478, x17479), t17756, t17755, t17754, t17753, t17752, t17751, t17750, t17749, t17748, t17747, t17746, t17745, t17744, t17743, t17742])
-  diff2c_uni_compose_c.set(@sections.section_proof(@list.List(["u", "f", "x"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → nth_diff_strong(2, (u : (Real) -> Real), f(x)) → real_continuous(nth_derivative(2, u), atreal(f(x))) → diff2c(o(u, f), x)"), t17768))
+  thm_store.set("diff2c_uni_compose", @sections.section_proof(@list.List(["u", "f", "x"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → nth_diff_strong(2, (u : (Real) -> Real), f(x)) → real_continuous(nth_derivative(2, u), atreal(f(x))) → diff2c(o(u, f), x)"), t17768))
 }
-
-///|
-let diff2c_uni_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_uni_compose`
 pub fn diff2c_uni_compose() -> @kernel.Thm {
-  diff2c_uni_compose_c.get()
+  thm_store.get("diff2c_uni_compose")
 }
 
 ///|
@@ -22940,16 +21776,13 @@ fn step_437() -> Unit raise {
     }
   })
   let t17814 = @list.List([@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x17774 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_OPEN", @list.List([@realanalysis.real_open()])), t17773, x17774)), t17783), t17799), t17813])
-  real_open_delete_c.set(@sections.section_proof(@list.List(["s", "x"]), @term_syntax.parse_term("real_open((s : (Real) -> Bool)) → real_open(DELETE(s, (x : Real)))"), t17814))
+  thm_store.set("real_open_delete", @sections.section_proof(@list.List(["s", "x"]), @term_syntax.parse_term("real_open((s : (Real) -> Bool)) → real_open(DELETE(s, (x : Real)))"), t17814))
 }
-
-///|
-let real_open_delete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_open_delete")
 
 ///|
 /// `Multivariate_taylor.real_open_delete`
 pub fn real_open_delete() -> @kernel.Thm {
-  real_open_delete_c.get()
+  thm_store.get("real_open_delete")
 }
 
 ///|
@@ -23067,16 +21900,13 @@ fn step_438() -> Unit raise {
   })
   let t17815 = @ssreflect.move_(@list.List(["d2f"]))
   let t17934 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn0"]))), t17815), (x17821 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t17820, x17821)), t17933, t17932, t17931, (x17889 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t17888, x17889), t17930, t17929, t17928])
-  diff2c_inv_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("!((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) == real_of_num(0)) → diff2c(f, x) → diff2c(o(inv, f), x)"), t17934))
+  thm_store.set("diff2c_inv_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("!((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) == real_of_num(0)) → diff2c(f, x) → diff2c(o(inv, f), x)"), t17934))
 }
-
-///|
-let diff2c_inv_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_inv_compose`
 pub fn diff2c_inv_compose() -> @kernel.Thm {
-  diff2c_inv_compose_c.get()
+  thm_store.get("diff2c_inv_compose")
 }
 
 ///|
@@ -23288,16 +22118,13 @@ fn step_439() -> Unit raise {
   })
   let t17935 = @ssreflect.move_(@list.List(["d2f"]))
   let t18151 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn0"]))), t17935), (x17941 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t17940, x17941)), t18150, t18149, t18148, (x17996 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t17995, x17996), t18147, t18146, (x18037 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t18036, x18037), t18145, t18144, t18143, t18142, t18141, t18140])
-  diff2c_sqrt_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2c(f, x) → diff2c(o(sqrt, f), x)"), t18151))
+  thm_store.set("diff2c_sqrt_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2c(f, x) → diff2c(o(sqrt, f), x)"), t18151))
 }
-
-///|
-let diff2c_sqrt_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_sqrt_compose`
 pub fn diff2c_sqrt_compose() -> @kernel.Thm {
-  diff2c_sqrt_compose_c.get()
+  thm_store.get("diff2c_sqrt_compose")
 }
 
 ///|
@@ -23406,16 +22233,13 @@ fn step_440() -> Unit raise {
   })
   let t18152 = @ssreflect.move_(@list.List(["d2f"]))
   let t18252 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn0"]))), t18152), (x18158 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t18157, x18158)), t18251, t18250, t18249, (x18213 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t18212, x18213), t18248, t18247, t18246])
-  diff2c_abs_pos_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2c(f, x) → diff2c(o(abs, f), x)"), t18252))
+  thm_store.set("diff2c_abs_pos_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2c(f, x) → diff2c(o(abs, f), x)"), t18252))
 }
-
-///|
-let diff2c_abs_pos_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_abs_pos_compose`
 pub fn diff2c_abs_pos_compose() -> @kernel.Thm {
-  diff2c_abs_pos_compose_c.get()
+  thm_store.get("diff2c_abs_pos_compose")
 }
 
 ///|
@@ -23518,16 +22342,13 @@ fn step_441() -> Unit raise {
   })
   let t18253 = @ssreflect.move_(@list.List(["d2f"]))
   let t18346 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn0"]))), t18253), (x18259 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t18258, x18259)), t18345, t18344, t18343, (x18307 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t18306, x18307), t18342, t18341, t18340])
-  diff2c_abs_neg_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("(f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) < real_of_num(0) → diff2c(f, x) → diff2c(o(abs, f), x)"), t18346))
+  thm_store.set("diff2c_abs_neg_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("(f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) < real_of_num(0) → diff2c(f, x) → diff2c(o(abs, f), x)"), t18346))
 }
-
-///|
-let diff2c_abs_neg_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_abs_neg_compose`
 pub fn diff2c_abs_neg_compose() -> @kernel.Thm {
-  diff2c_abs_neg_compose_c.get()
+  thm_store.get("diff2c_abs_neg_compose")
 }
 
 ///|
@@ -23576,16 +22397,13 @@ fn step_442() -> Unit raise {
     }
   })
   let t18397 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["d2f"]))), (x18352 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t18351, x18352)), t18396, t18395])
-  diff2c_pow_compose_c.set(@sections.section_proof(@list.List(["n", "f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c(o((x : Real) => pow(x, (n : Num)), f), x)"), t18397))
+  thm_store.set("diff2c_pow_compose", @sections.section_proof(@list.List(["n", "f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c(o((x : Real) => pow(x, (n : Num)), f), x)"), t18397))
 }
-
-///|
-let diff2c_pow_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_pow_compose`
 pub fn diff2c_pow_compose() -> @kernel.Thm {
-  diff2c_pow_compose_c.get()
+  thm_store.get("diff2c_pow_compose")
 }
 
 ///|
@@ -23703,16 +22521,13 @@ fn step_443() -> Unit raise {
     }
   })
   let t18520 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["d2f"]))), (x18403 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t18402, x18403)), t18519, t18518, t18517, t18516, (x18498 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_RNEG_UNIQ", @list.List([@real.real_rneg_uniq()])), t18497, x18498), t18515, t18514])
-  diff2c_atn_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c(o(atn, f), x)"), t18520))
+  thm_store.set("diff2c_atn_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c(o(atn, f), x)"), t18520))
 }
-
-///|
-let diff2c_atn_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_atn_compose`
 pub fn diff2c_atn_compose() -> @kernel.Thm {
-  diff2c_atn_compose_c.get()
+  thm_store.get("diff2c_atn_compose")
 }
 
 ///|
@@ -23751,16 +22566,13 @@ fn step_444() -> Unit raise {
     }
   })
   let t18559 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["d2f"]))), (x18526 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t18525, x18526)), t18558, t18557])
-  diff2c_cos_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c(o(cos, f), x)"), t18559))
+  thm_store.set("diff2c_cos_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c(o(cos, f), x)"), t18559))
 }
-
-///|
-let diff2c_cos_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_cos_compose`
 pub fn diff2c_cos_compose() -> @kernel.Thm {
-  diff2c_cos_compose_c.get()
+  thm_store.get("diff2c_cos_compose")
 }
 
 ///|
@@ -23799,16 +22611,13 @@ fn step_445() -> Unit raise {
     }
   })
   let t18598 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["d2f"]))), (x18565 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t18564, x18565)), t18597, t18596])
-  diff2c_sin_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c(o(sin, f), x)"), t18598))
+  thm_store.set("diff2c_sin_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c(o(sin, f), x)"), t18598))
 }
-
-///|
-let diff2c_sin_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_sin_compose`
 pub fn diff2c_sin_compose() -> @kernel.Thm {
-  diff2c_sin_compose_c.get()
+  thm_store.get("diff2c_sin_compose")
 }
 
 ///|
@@ -23842,16 +22651,13 @@ fn step_446() -> Unit raise {
     }
   })
   let t18631 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["d2f"]))), (x18604 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t18603, x18604)), t18630, t18629])
-  diff2c_exp_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c(o(exp, f), x)"), t18631))
+  thm_store.set("diff2c_exp_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c(o(exp, f), x)"), t18631))
 }
-
-///|
-let diff2c_exp_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_exp_compose`
 pub fn diff2c_exp_compose() -> @kernel.Thm {
-  diff2c_exp_compose_c.get()
+  thm_store.get("diff2c_exp_compose")
 }
 
 ///|
@@ -23984,16 +22790,13 @@ fn step_447() -> Unit raise {
   })
   let t18632 = @ssreflect.move_(@list.List(["d2f"]))
   let t18762 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn0"]))), t18632), (x18638 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t18637, x18638)), t18761, t18760, t18759, (x18693 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t18692, x18693), t18758, t18757, t18756, t18755])
-  diff2c_log_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2c(f, x) → diff2c(o(log, f), x)"), t18762))
+  thm_store.set("diff2c_log_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2c(f, x) → diff2c(o(log, f), x)"), t18762))
 }
-
-///|
-let diff2c_log_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_log_compose`
 pub fn diff2c_log_compose() -> @kernel.Thm {
-  diff2c_log_compose_c.get()
+  thm_store.get("diff2c_log_compose")
 }
 
 ///|
@@ -24252,16 +23055,13 @@ fn step_448() -> Unit raise {
   })
   let t18763 = @ssreflect.move_(@list.List(["d2f"]))
   let t19035 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn1"]))), t18763), (x18769 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t18768, x18769)), t19034, t19033, t19032, t19031, (x18845 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t18844, x18845), t19030, t19029, t19028, (x18889 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_CONTINUOUS_NEG", @list.List([@realanalysis.real_continuous_neg()])), t18888, x18889), (x18893 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_CONTINUOUS_DIV_ATREAL", @list.List([@realanalysis.real_continuous_div_atreal()])), t18892, x18893), t19027, (x18906 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_POW_LT", @list.List([@real.real_pow_lt()])), t18905, x18906), t19026, t19025, (x18928 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t18927, x18928), t19024, t19023, t19022, t19021, t19020, t19019])
-  diff2c_acs_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("abs((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _]))) < real_of_num(1) → diff2c(f, x) → diff2c(o(acs, f), x)"), t19035))
+  thm_store.set("diff2c_acs_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("abs((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _]))) < real_of_num(1) → diff2c(f, x) → diff2c(o(acs, f), x)"), t19035))
 }
-
-///|
-let diff2c_acs_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_acs_compose`
 pub fn diff2c_acs_compose() -> @kernel.Thm {
-  diff2c_acs_compose_c.get()
+  thm_store.get("diff2c_acs_compose")
 }
 
 ///|
@@ -24515,16 +23315,13 @@ fn step_449() -> Unit raise {
   })
   let t19036 = @ssreflect.move_(@list.List(["d2f"]))
   let t19302 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn1"]))), t19036), (x19042 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t19041, x19042)), t19301, t19300, t19299, t19298, (x19118 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t19117, x19118), t19297, t19296, t19295, (x19160 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_CONTINUOUS_DIV_ATREAL", @list.List([@realanalysis.real_continuous_div_atreal()])), t19159, x19160), t19294, (x19173 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_POW_LT", @list.List([@real.real_pow_lt()])), t19172, x19173), t19293, t19292, (x19195 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t19194, x19195), t19291, t19290, t19289, t19288, t19287, t19286])
-  diff2c_asn_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("abs((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _]))) < real_of_num(1) → diff2c(f, x) → diff2c(o(asn, f), x)"), t19302))
+  thm_store.set("diff2c_asn_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("abs((f : (Cart[Real, _]) -> Real)((x : Cart[Real, _]))) < real_of_num(1) → diff2c(f, x) → diff2c(o(asn, f), x)"), t19302))
 }
-
-///|
-let diff2c_asn_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_asn_compose`
 pub fn diff2c_asn_compose() -> @kernel.Thm {
-  diff2c_asn_compose_c.get()
+  thm_store.get("diff2c_asn_compose")
 }
 
 ///|
@@ -25006,286 +23803,229 @@ fn step_450() -> Unit raise {
   })
   let t19303 = @ssreflect.move_(@list.List(["d2f"]))
   let t19824 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn1"]))), t19303), (x19309 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_uni_compose", @list.List([diff2c_uni_compose()])), t19308, x19309)), t19823, (x19342 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t19341, x19342), t19822, t19821, t19820, (x19396 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t19395, x19396), t19819, t19818, t19817, t19816, t19815, t19814, t19813, t19812, t19811, t19810, t19809, t19808, t19807, t19806, t19805, t19804, t19803, t19802, t19801, t19800, t19799, t19798, t19797])
-  diff2c_matan_compose_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("-real_of_num(1) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2c(f, x) → diff2c(o(matan, f), x)"), t19824))
+  thm_store.set("diff2c_matan_compose", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("-real_of_num(1) < (f : (Cart[Real, _]) -> Real)((x : Cart[Real, _])) → diff2c(f, x) → diff2c(o(matan, f), x)"), t19824))
 }
-
-///|
-let diff2c_matan_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_matan_compose`
 pub fn diff2c_matan_compose() -> @kernel.Thm {
-  diff2c_matan_compose_c.get()
+  thm_store.get("diff2c_matan_compose")
 }
 
 ///|
 /// nth_diff_strong_eq_on_open
 fn step_451() -> Unit raise {
-  nth_diff_strong_eq_on_open_v1_c.set(@sections.finalize_theorem(nth_diff_strong_eq_on_open()))
+  thm_store.set("nth_diff_strong_eq_on_open#v1", @sections.finalize_theorem(nth_diff_strong_eq_on_open()))
 }
-
-///|
-let nth_diff_strong_eq_on_open_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong_eq_on_open")
 
 ///|
 /// `Multivariate_taylor.nth_diff_strong_eq_on_open`
 pub fn nth_diff_strong_eq_on_open_v1() -> @kernel.Thm {
-  nth_diff_strong_eq_on_open_v1_c.get()
+  thm_store.get("nth_diff_strong_eq_on_open#v1")
 }
 
 ///|
 /// diff2_imp_cont
 fn step_452() -> Unit raise {
-  diff2_imp_cont_v1_c.set(@sections.finalize_theorem(diff2_imp_cont()))
+  thm_store.set("diff2_imp_cont#v1", @sections.finalize_theorem(diff2_imp_cont()))
 }
-
-///|
-let diff2_imp_cont_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_cont")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_cont`
 pub fn diff2_imp_cont_v1() -> @kernel.Thm {
-  diff2_imp_cont_v1_c.get()
+  thm_store.get("diff2_imp_cont#v1")
 }
 
 ///|
 /// diff2_imp_partial_cont
 fn step_453() -> Unit raise {
-  diff2_imp_partial_cont_v1_c.set(@sections.finalize_theorem(diff2_imp_partial_cont()))
+  thm_store.set("diff2_imp_partial_cont#v1", @sections.finalize_theorem(diff2_imp_partial_cont()))
 }
-
-///|
-let diff2_imp_partial_cont_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_partial_cont")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_partial_cont`
 pub fn diff2_imp_partial_cont_v1() -> @kernel.Thm {
-  diff2_imp_partial_cont_v1_c.get()
+  thm_store.get("diff2_imp_partial_cont#v1")
 }
 
 ///|
 /// diff2c_uni_compose
 fn step_454() -> Unit raise {
-  diff2c_uni_compose_v1_c.set(@sections.finalize_theorem(diff2c_uni_compose()))
+  thm_store.set("diff2c_uni_compose#v1", @sections.finalize_theorem(diff2c_uni_compose()))
 }
-
-///|
-let diff2c_uni_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_uni_compose`
 pub fn diff2c_uni_compose_v1() -> @kernel.Thm {
-  diff2c_uni_compose_v1_c.get()
+  thm_store.get("diff2c_uni_compose#v1")
 }
 
 ///|
 /// real_open_delete
 fn step_455() -> Unit raise {
-  real_open_delete_v1_c.set(@sections.finalize_theorem(real_open_delete()))
+  thm_store.set("real_open_delete#v1", @sections.finalize_theorem(real_open_delete()))
 }
-
-///|
-let real_open_delete_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_open_delete")
 
 ///|
 /// `Multivariate_taylor.real_open_delete`
 pub fn real_open_delete_v1() -> @kernel.Thm {
-  real_open_delete_v1_c.get()
+  thm_store.get("real_open_delete#v1")
 }
 
 ///|
 /// diff2c_inv_compose
 fn step_456() -> Unit raise {
-  diff2c_inv_compose_v1_c.set(@sections.finalize_theorem(diff2c_inv_compose()))
+  thm_store.set("diff2c_inv_compose#v1", @sections.finalize_theorem(diff2c_inv_compose()))
 }
-
-///|
-let diff2c_inv_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_inv_compose`
 pub fn diff2c_inv_compose_v1() -> @kernel.Thm {
-  diff2c_inv_compose_v1_c.get()
+  thm_store.get("diff2c_inv_compose#v1")
 }
 
 ///|
 /// diff2c_sqrt_compose
 fn step_457() -> Unit raise {
-  diff2c_sqrt_compose_v1_c.set(@sections.finalize_theorem(diff2c_sqrt_compose()))
+  thm_store.set("diff2c_sqrt_compose#v1", @sections.finalize_theorem(diff2c_sqrt_compose()))
 }
-
-///|
-let diff2c_sqrt_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_sqrt_compose`
 pub fn diff2c_sqrt_compose_v1() -> @kernel.Thm {
-  diff2c_sqrt_compose_v1_c.get()
+  thm_store.get("diff2c_sqrt_compose#v1")
 }
 
 ///|
 /// diff2c_abs_pos_compose
 fn step_458() -> Unit raise {
-  diff2c_abs_pos_compose_v1_c.set(@sections.finalize_theorem(diff2c_abs_pos_compose()))
+  thm_store.set("diff2c_abs_pos_compose#v1", @sections.finalize_theorem(diff2c_abs_pos_compose()))
 }
-
-///|
-let diff2c_abs_pos_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_abs_pos_compose`
 pub fn diff2c_abs_pos_compose_v1() -> @kernel.Thm {
-  diff2c_abs_pos_compose_v1_c.get()
+  thm_store.get("diff2c_abs_pos_compose#v1")
 }
 
 ///|
 /// diff2c_abs_neg_compose
 fn step_459() -> Unit raise {
-  diff2c_abs_neg_compose_v1_c.set(@sections.finalize_theorem(diff2c_abs_neg_compose()))
+  thm_store.set("diff2c_abs_neg_compose#v1", @sections.finalize_theorem(diff2c_abs_neg_compose()))
 }
-
-///|
-let diff2c_abs_neg_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_abs_neg_compose`
 pub fn diff2c_abs_neg_compose_v1() -> @kernel.Thm {
-  diff2c_abs_neg_compose_v1_c.get()
+  thm_store.get("diff2c_abs_neg_compose#v1")
 }
 
 ///|
 /// diff2c_pow_compose
 fn step_460() -> Unit raise {
-  diff2c_pow_compose_v1_c.set(@sections.finalize_theorem(diff2c_pow_compose()))
+  thm_store.set("diff2c_pow_compose#v1", @sections.finalize_theorem(diff2c_pow_compose()))
 }
-
-///|
-let diff2c_pow_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_pow_compose`
 pub fn diff2c_pow_compose_v1() -> @kernel.Thm {
-  diff2c_pow_compose_v1_c.get()
+  thm_store.get("diff2c_pow_compose#v1")
 }
 
 ///|
 /// diff2c_atn_compose
 fn step_461() -> Unit raise {
-  diff2c_atn_compose_v1_c.set(@sections.finalize_theorem(diff2c_atn_compose()))
+  thm_store.set("diff2c_atn_compose#v1", @sections.finalize_theorem(diff2c_atn_compose()))
 }
-
-///|
-let diff2c_atn_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_atn_compose`
 pub fn diff2c_atn_compose_v1() -> @kernel.Thm {
-  diff2c_atn_compose_v1_c.get()
+  thm_store.get("diff2c_atn_compose#v1")
 }
 
 ///|
 /// diff2c_cos_compose
 fn step_462() -> Unit raise {
-  diff2c_cos_compose_v1_c.set(@sections.finalize_theorem(diff2c_cos_compose()))
+  thm_store.set("diff2c_cos_compose#v1", @sections.finalize_theorem(diff2c_cos_compose()))
 }
-
-///|
-let diff2c_cos_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_cos_compose`
 pub fn diff2c_cos_compose_v1() -> @kernel.Thm {
-  diff2c_cos_compose_v1_c.get()
+  thm_store.get("diff2c_cos_compose#v1")
 }
 
 ///|
 /// diff2c_sin_compose
 fn step_463() -> Unit raise {
-  diff2c_sin_compose_v1_c.set(@sections.finalize_theorem(diff2c_sin_compose()))
+  thm_store.set("diff2c_sin_compose#v1", @sections.finalize_theorem(diff2c_sin_compose()))
 }
-
-///|
-let diff2c_sin_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_sin_compose`
 pub fn diff2c_sin_compose_v1() -> @kernel.Thm {
-  diff2c_sin_compose_v1_c.get()
+  thm_store.get("diff2c_sin_compose#v1")
 }
 
 ///|
 /// diff2c_exp_compose
 fn step_464() -> Unit raise {
-  diff2c_exp_compose_v1_c.set(@sections.finalize_theorem(diff2c_exp_compose()))
+  thm_store.set("diff2c_exp_compose#v1", @sections.finalize_theorem(diff2c_exp_compose()))
 }
-
-///|
-let diff2c_exp_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_exp_compose`
 pub fn diff2c_exp_compose_v1() -> @kernel.Thm {
-  diff2c_exp_compose_v1_c.get()
+  thm_store.get("diff2c_exp_compose#v1")
 }
 
 ///|
 /// diff2c_log_compose
 fn step_465() -> Unit raise {
-  diff2c_log_compose_v1_c.set(@sections.finalize_theorem(diff2c_log_compose()))
+  thm_store.set("diff2c_log_compose#v1", @sections.finalize_theorem(diff2c_log_compose()))
 }
-
-///|
-let diff2c_log_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_log_compose`
 pub fn diff2c_log_compose_v1() -> @kernel.Thm {
-  diff2c_log_compose_v1_c.get()
+  thm_store.get("diff2c_log_compose#v1")
 }
 
 ///|
 /// diff2c_acs_compose
 fn step_466() -> Unit raise {
-  diff2c_acs_compose_v1_c.set(@sections.finalize_theorem(diff2c_acs_compose()))
+  thm_store.set("diff2c_acs_compose#v1", @sections.finalize_theorem(diff2c_acs_compose()))
 }
-
-///|
-let diff2c_acs_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_acs_compose`
 pub fn diff2c_acs_compose_v1() -> @kernel.Thm {
-  diff2c_acs_compose_v1_c.get()
+  thm_store.get("diff2c_acs_compose#v1")
 }
 
 ///|
 /// diff2c_asn_compose
 fn step_467() -> Unit raise {
-  diff2c_asn_compose_v1_c.set(@sections.finalize_theorem(diff2c_asn_compose()))
+  thm_store.set("diff2c_asn_compose#v1", @sections.finalize_theorem(diff2c_asn_compose()))
 }
-
-///|
-let diff2c_asn_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_asn_compose`
 pub fn diff2c_asn_compose_v1() -> @kernel.Thm {
-  diff2c_asn_compose_v1_c.get()
+  thm_store.get("diff2c_asn_compose#v1")
 }
 
 ///|
 /// diff2c_matan_compose
 fn step_468() -> Unit raise {
-  diff2c_matan_compose_v1_c.set(@sections.finalize_theorem(diff2c_matan_compose()))
+  thm_store.set("diff2c_matan_compose#v1", @sections.finalize_theorem(diff2c_matan_compose()))
 }
-
-///|
-let diff2c_matan_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_matan_compose`
 pub fn diff2c_matan_compose_v1() -> @kernel.Thm {
-  diff2c_matan_compose_v1_c.get()
+  thm_store.get("diff2c_matan_compose#v1")
 }
 
 ///|
@@ -25465,16 +24205,13 @@ fn step_470() -> Unit raise {
     }
   })
   let t20002 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x19830 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c", @list.List([diff2c()])), t19829, x19830)), @tactics.all_tac), t19832), t19834), t19850), t20001, (x19902 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_cont_at_local", @list.List([real_cont_at_local()])), t19901, x19902), t20000, t19999, t19998, t19997, t19996])
-  diff2c_add_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c((g : (Cart[Real, _]) -> Real), x) → diff2c((x : Cart[Real, _]) => f(x) + g(x), x)"), t20002))
+  thm_store.set("diff2c_add", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c((g : (Cart[Real, _]) -> Real), x) → diff2c((x : Cart[Real, _]) => f(x) + g(x), x)"), t20002))
 }
-
-///|
-let diff2c_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_add")
 
 ///|
 /// `Multivariate_taylor.diff2c_add`
 pub fn diff2c_add() -> @kernel.Thm {
-  diff2c_add_c.get()
+  thm_store.get("diff2c_add")
 }
 
 ///|
@@ -25499,16 +24236,13 @@ fn step_471() -> Unit raise {
   let t20023 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20009 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_sub", @list.List([@realax.real_sub()])), t20008, x20009), (x20015 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_add", @list.List([diff2c_add()])), t20014, x20015)), t20016), (x20022 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_neg", @list.List([diff2c_neg()])), t20021, x20022))
   let t20003 = @ssreflect.move_(@list.List(["d2g"]))
   let t20024 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["d2f"]))), t20003), t20023), @ssreflect.done_tac)])
-  diff2c_sub_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c((g : (Cart[Real, _]) -> Real), x) → diff2c((x : Cart[Real, _]) => f(x) - g(x), x)"), t20024))
+  thm_store.set("diff2c_sub", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c((g : (Cart[Real, _]) -> Real), x) → diff2c((x : Cart[Real, _]) => f(x) - g(x), x)"), t20024))
 }
-
-///|
-let diff2c_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sub")
 
 ///|
 /// `Multivariate_taylor.diff2c_sub`
 pub fn diff2c_sub() -> @kernel.Thm {
-  diff2c_sub_c.get()
+  thm_store.get("diff2c_sub")
 }
 
 ///|
@@ -25726,361 +24460,289 @@ fn step_472() -> Unit raise {
     }
   })
   let t20254 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x20030 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c", @list.List([diff2c()])), t20029, x20030)), @tactics.all_tac), t20032), t20034), t20050), t20253, (x20102 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_cont_at_local", @list.List([real_cont_at_local()])), t20101, x20102), t20252, t20251, t20250, (x20164 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t20163, x20164), t20249, t20248])
-  diff2c_mul_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c((g : (Cart[Real, _]) -> Real), x) → diff2c((x : Cart[Real, _]) => f(x) * g(x), x)"), t20254))
+  thm_store.set("diff2c_mul", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("diff2c((f : (Cart[Real, _]) -> Real), (x : Cart[Real, _])) → diff2c((g : (Cart[Real, _]) -> Real), x) → diff2c((x : Cart[Real, _]) => f(x) * g(x), x)"), t20254))
 }
-
-///|
-let diff2c_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_mul")
 
 ///|
 /// `Multivariate_taylor.diff2c_mul`
 pub fn diff2c_mul() -> @kernel.Thm {
-  diff2c_mul_c.get()
+  thm_store.get("diff2c_mul")
 }
 
 ///|
 /// diff2c_scale
 fn step_473() -> Unit raise {
-  diff2c_scale_v1_c.set(@sections.finalize_theorem(diff2c_scale()))
+  thm_store.set("diff2c_scale#v1", @sections.finalize_theorem(diff2c_scale()))
 }
-
-///|
-let diff2c_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_scale")
 
 ///|
 /// `Multivariate_taylor.diff2c_scale`
 pub fn diff2c_scale_v1() -> @kernel.Thm {
-  diff2c_scale_v1_c.get()
+  thm_store.get("diff2c_scale#v1")
 }
 
 ///|
 /// diff2c_neg
 fn step_474() -> Unit raise {
-  diff2c_neg_v1_c.set(@sections.finalize_theorem(diff2c_neg()))
+  thm_store.set("diff2c_neg#v1", @sections.finalize_theorem(diff2c_neg()))
 }
-
-///|
-let diff2c_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_neg")
 
 ///|
 /// `Multivariate_taylor.diff2c_neg`
 pub fn diff2c_neg_v1() -> @kernel.Thm {
-  diff2c_neg_v1_c.get()
+  thm_store.get("diff2c_neg#v1")
 }
 
 ///|
 /// nth_diff_strong_eq_on_open
 fn step_475() -> Unit raise {
-  nth_diff_strong_eq_on_open_v2_c.set(@sections.finalize_theorem(nth_diff_strong_eq_on_open_v1()))
+  thm_store.set("nth_diff_strong_eq_on_open#v2", @sections.finalize_theorem(nth_diff_strong_eq_on_open_v1()))
 }
-
-///|
-let nth_diff_strong_eq_on_open_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong_eq_on_open")
 
 ///|
 /// `Multivariate_taylor.nth_diff_strong_eq_on_open`
 pub fn nth_diff_strong_eq_on_open_v2() -> @kernel.Thm {
-  nth_diff_strong_eq_on_open_v2_c.get()
+  thm_store.get("nth_diff_strong_eq_on_open#v2")
 }
 
 ///|
 /// diff2_imp_cont
 fn step_476() -> Unit raise {
-  diff2_imp_cont_v2_c.set(@sections.finalize_theorem(diff2_imp_cont_v1()))
+  thm_store.set("diff2_imp_cont#v2", @sections.finalize_theorem(diff2_imp_cont_v1()))
 }
-
-///|
-let diff2_imp_cont_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_cont")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_cont`
 pub fn diff2_imp_cont_v2() -> @kernel.Thm {
-  diff2_imp_cont_v2_c.get()
+  thm_store.get("diff2_imp_cont#v2")
 }
 
 ///|
 /// diff2_imp_partial_cont
 fn step_477() -> Unit raise {
-  diff2_imp_partial_cont_v2_c.set(@sections.finalize_theorem(diff2_imp_partial_cont_v1()))
+  thm_store.set("diff2_imp_partial_cont#v2", @sections.finalize_theorem(diff2_imp_partial_cont_v1()))
 }
-
-///|
-let diff2_imp_partial_cont_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_partial_cont")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_partial_cont`
 pub fn diff2_imp_partial_cont_v2() -> @kernel.Thm {
-  diff2_imp_partial_cont_v2_c.get()
+  thm_store.get("diff2_imp_partial_cont#v2")
 }
 
 ///|
 /// diff2c_uni_compose
 fn step_478() -> Unit raise {
-  diff2c_uni_compose_v2_c.set(@sections.finalize_theorem(diff2c_uni_compose_v1()))
+  thm_store.set("diff2c_uni_compose#v2", @sections.finalize_theorem(diff2c_uni_compose_v1()))
 }
-
-///|
-let diff2c_uni_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_uni_compose`
 pub fn diff2c_uni_compose_v2() -> @kernel.Thm {
-  diff2c_uni_compose_v2_c.get()
+  thm_store.get("diff2c_uni_compose#v2")
 }
 
 ///|
 /// real_open_delete
 fn step_479() -> Unit raise {
-  real_open_delete_v2_c.set(@sections.finalize_theorem(real_open_delete_v1()))
+  thm_store.set("real_open_delete#v2", @sections.finalize_theorem(real_open_delete_v1()))
 }
-
-///|
-let real_open_delete_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_open_delete")
 
 ///|
 /// `Multivariate_taylor.real_open_delete`
 pub fn real_open_delete_v2() -> @kernel.Thm {
-  real_open_delete_v2_c.get()
+  thm_store.get("real_open_delete#v2")
 }
 
 ///|
 /// diff2c_inv_compose
 fn step_480() -> Unit raise {
-  diff2c_inv_compose_v2_c.set(@sections.finalize_theorem(diff2c_inv_compose_v1()))
+  thm_store.set("diff2c_inv_compose#v2", @sections.finalize_theorem(diff2c_inv_compose_v1()))
 }
-
-///|
-let diff2c_inv_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_inv_compose`
 pub fn diff2c_inv_compose_v2() -> @kernel.Thm {
-  diff2c_inv_compose_v2_c.get()
+  thm_store.get("diff2c_inv_compose#v2")
 }
 
 ///|
 /// diff2c_sqrt_compose
 fn step_481() -> Unit raise {
-  diff2c_sqrt_compose_v2_c.set(@sections.finalize_theorem(diff2c_sqrt_compose_v1()))
+  thm_store.set("diff2c_sqrt_compose#v2", @sections.finalize_theorem(diff2c_sqrt_compose_v1()))
 }
-
-///|
-let diff2c_sqrt_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_sqrt_compose`
 pub fn diff2c_sqrt_compose_v2() -> @kernel.Thm {
-  diff2c_sqrt_compose_v2_c.get()
+  thm_store.get("diff2c_sqrt_compose#v2")
 }
 
 ///|
 /// diff2c_abs_pos_compose
 fn step_482() -> Unit raise {
-  diff2c_abs_pos_compose_v2_c.set(@sections.finalize_theorem(diff2c_abs_pos_compose_v1()))
+  thm_store.set("diff2c_abs_pos_compose#v2", @sections.finalize_theorem(diff2c_abs_pos_compose_v1()))
 }
-
-///|
-let diff2c_abs_pos_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_abs_pos_compose`
 pub fn diff2c_abs_pos_compose_v2() -> @kernel.Thm {
-  diff2c_abs_pos_compose_v2_c.get()
+  thm_store.get("diff2c_abs_pos_compose#v2")
 }
 
 ///|
 /// diff2c_abs_neg_compose
 fn step_483() -> Unit raise {
-  diff2c_abs_neg_compose_v2_c.set(@sections.finalize_theorem(diff2c_abs_neg_compose_v1()))
+  thm_store.set("diff2c_abs_neg_compose#v2", @sections.finalize_theorem(diff2c_abs_neg_compose_v1()))
 }
-
-///|
-let diff2c_abs_neg_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_abs_neg_compose`
 pub fn diff2c_abs_neg_compose_v2() -> @kernel.Thm {
-  diff2c_abs_neg_compose_v2_c.get()
+  thm_store.get("diff2c_abs_neg_compose#v2")
 }
 
 ///|
 /// diff2c_pow_compose
 fn step_484() -> Unit raise {
-  diff2c_pow_compose_v2_c.set(@sections.finalize_theorem(diff2c_pow_compose_v1()))
+  thm_store.set("diff2c_pow_compose#v2", @sections.finalize_theorem(diff2c_pow_compose_v1()))
 }
-
-///|
-let diff2c_pow_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_pow_compose`
 pub fn diff2c_pow_compose_v2() -> @kernel.Thm {
-  diff2c_pow_compose_v2_c.get()
+  thm_store.get("diff2c_pow_compose#v2")
 }
 
 ///|
 /// diff2c_atn_compose
 fn step_485() -> Unit raise {
-  diff2c_atn_compose_v2_c.set(@sections.finalize_theorem(diff2c_atn_compose_v1()))
+  thm_store.set("diff2c_atn_compose#v2", @sections.finalize_theorem(diff2c_atn_compose_v1()))
 }
-
-///|
-let diff2c_atn_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_atn_compose`
 pub fn diff2c_atn_compose_v2() -> @kernel.Thm {
-  diff2c_atn_compose_v2_c.get()
+  thm_store.get("diff2c_atn_compose#v2")
 }
 
 ///|
 /// diff2c_cos_compose
 fn step_486() -> Unit raise {
-  diff2c_cos_compose_v2_c.set(@sections.finalize_theorem(diff2c_cos_compose_v1()))
+  thm_store.set("diff2c_cos_compose#v2", @sections.finalize_theorem(diff2c_cos_compose_v1()))
 }
-
-///|
-let diff2c_cos_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_cos_compose`
 pub fn diff2c_cos_compose_v2() -> @kernel.Thm {
-  diff2c_cos_compose_v2_c.get()
+  thm_store.get("diff2c_cos_compose#v2")
 }
 
 ///|
 /// diff2c_sin_compose
 fn step_487() -> Unit raise {
-  diff2c_sin_compose_v2_c.set(@sections.finalize_theorem(diff2c_sin_compose_v1()))
+  thm_store.set("diff2c_sin_compose#v2", @sections.finalize_theorem(diff2c_sin_compose_v1()))
 }
-
-///|
-let diff2c_sin_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_sin_compose`
 pub fn diff2c_sin_compose_v2() -> @kernel.Thm {
-  diff2c_sin_compose_v2_c.get()
+  thm_store.get("diff2c_sin_compose#v2")
 }
 
 ///|
 /// diff2c_exp_compose
 fn step_488() -> Unit raise {
-  diff2c_exp_compose_v2_c.set(@sections.finalize_theorem(diff2c_exp_compose_v1()))
+  thm_store.set("diff2c_exp_compose#v2", @sections.finalize_theorem(diff2c_exp_compose_v1()))
 }
-
-///|
-let diff2c_exp_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_exp_compose`
 pub fn diff2c_exp_compose_v2() -> @kernel.Thm {
-  diff2c_exp_compose_v2_c.get()
+  thm_store.get("diff2c_exp_compose#v2")
 }
 
 ///|
 /// diff2c_log_compose
 fn step_489() -> Unit raise {
-  diff2c_log_compose_v2_c.set(@sections.finalize_theorem(diff2c_log_compose_v1()))
+  thm_store.set("diff2c_log_compose#v2", @sections.finalize_theorem(diff2c_log_compose_v1()))
 }
-
-///|
-let diff2c_log_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_log_compose`
 pub fn diff2c_log_compose_v2() -> @kernel.Thm {
-  diff2c_log_compose_v2_c.get()
+  thm_store.get("diff2c_log_compose#v2")
 }
 
 ///|
 /// diff2c_acs_compose
 fn step_490() -> Unit raise {
-  diff2c_acs_compose_v2_c.set(@sections.finalize_theorem(diff2c_acs_compose_v1()))
+  thm_store.set("diff2c_acs_compose#v2", @sections.finalize_theorem(diff2c_acs_compose_v1()))
 }
-
-///|
-let diff2c_acs_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_acs_compose`
 pub fn diff2c_acs_compose_v2() -> @kernel.Thm {
-  diff2c_acs_compose_v2_c.get()
+  thm_store.get("diff2c_acs_compose#v2")
 }
 
 ///|
 /// diff2c_asn_compose
 fn step_491() -> Unit raise {
-  diff2c_asn_compose_v2_c.set(@sections.finalize_theorem(diff2c_asn_compose_v1()))
+  thm_store.set("diff2c_asn_compose#v2", @sections.finalize_theorem(diff2c_asn_compose_v1()))
 }
-
-///|
-let diff2c_asn_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_asn_compose`
 pub fn diff2c_asn_compose_v2() -> @kernel.Thm {
-  diff2c_asn_compose_v2_c.get()
+  thm_store.get("diff2c_asn_compose#v2")
 }
 
 ///|
 /// diff2c_matan_compose
 fn step_492() -> Unit raise {
-  diff2c_matan_compose_v2_c.set(@sections.finalize_theorem(diff2c_matan_compose_v1()))
+  thm_store.set("diff2c_matan_compose#v2", @sections.finalize_theorem(diff2c_matan_compose_v1()))
 }
-
-///|
-let diff2c_matan_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_matan_compose`
 pub fn diff2c_matan_compose_v2() -> @kernel.Thm {
-  diff2c_matan_compose_v2_c.get()
+  thm_store.get("diff2c_matan_compose#v2")
 }
 
 ///|
 /// diff2c_add
 fn step_493() -> Unit raise {
-  diff2c_add_v1_c.set(@sections.finalize_theorem(diff2c_add()))
+  thm_store.set("diff2c_add#v1", @sections.finalize_theorem(diff2c_add()))
 }
-
-///|
-let diff2c_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_add")
 
 ///|
 /// `Multivariate_taylor.diff2c_add`
 pub fn diff2c_add_v1() -> @kernel.Thm {
-  diff2c_add_v1_c.get()
+  thm_store.get("diff2c_add#v1")
 }
 
 ///|
 /// diff2c_sub
 fn step_494() -> Unit raise {
-  diff2c_sub_v1_c.set(@sections.finalize_theorem(diff2c_sub()))
+  thm_store.set("diff2c_sub#v1", @sections.finalize_theorem(diff2c_sub()))
 }
-
-///|
-let diff2c_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sub")
 
 ///|
 /// `Multivariate_taylor.diff2c_sub`
 pub fn diff2c_sub_v1() -> @kernel.Thm {
-  diff2c_sub_v1_c.get()
+  thm_store.get("diff2c_sub#v1")
 }
 
 ///|
 /// diff2c_mul
 fn step_495() -> Unit raise {
-  diff2c_mul_v1_c.set(@sections.finalize_theorem(diff2c_mul()))
+  thm_store.set("diff2c_mul#v1", @sections.finalize_theorem(diff2c_mul()))
 }
-
-///|
-let diff2c_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_mul")
 
 ///|
 /// `Multivariate_taylor.diff2c_mul`
 pub fn diff2c_mul_v1() -> @kernel.Thm {
-  diff2c_mul_v1_c.get()
+  thm_store.get("diff2c_mul#v1")
 }
 
 ///|
@@ -26132,16 +24794,13 @@ fn step_500() -> Unit raise {
   })
   let t20266 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x20262 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t20261, x20262)), t20263), t20264), t20265)
   let t20280 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20256 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20255 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20255), x20256), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20266), t20279), @ssreflect.done_tac)])
-  diff2c_domain_scale_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (c : Real) * (f : (Cart[Real, _]) -> Real)(x))"), t20280))
+  thm_store.set("diff2c_domain_scale", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (c : Real) * (f : (Cart[Real, _]) -> Real)(x))"), t20280))
 }
-
-///|
-let diff2c_domain_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_scale")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_scale`
 pub fn diff2c_domain_scale() -> @kernel.Thm {
-  diff2c_domain_scale_c.get()
+  thm_store.get("diff2c_domain_scale")
 }
 
 ///|
@@ -26168,16 +24827,13 @@ fn step_501() -> Unit raise {
   })
   let t20292 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x20288 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t20287, x20288)), t20289), t20290), t20291)
   let t20306 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20282 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20281 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20281), x20282), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20292), t20305), @ssreflect.done_tac)])
-  diff2c_domain_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => -(f : (Cart[Real, _]) -> Real)(x))"), t20306))
+  thm_store.set("diff2c_domain_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => -(f : (Cart[Real, _]) -> Real)(x))"), t20306))
 }
-
-///|
-let diff2c_domain_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_neg")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_neg`
 pub fn diff2c_domain_neg() -> @kernel.Thm {
-  diff2c_domain_neg_c.get()
+  thm_store.get("diff2c_domain_neg")
 }
 
 ///|
@@ -26247,16 +24903,13 @@ fn step_503() -> Unit raise {
   })
   let t20327 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20314 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t20313, x20314), t20321), t20322), t20323), t20324), t20325), t20326)
   let t20370 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20308 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20307 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20307), x20308), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20327), t20369])
-  diff2c_domain_inv_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_not_zero(bounds) → diff2c_domain(domain, o(inv, f))"), t20370))
+  thm_store.set("diff2c_domain_inv_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_not_zero(bounds) → diff2c_domain(domain, o(inv, f))"), t20370))
 }
-
-///|
-let diff2c_domain_inv_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_inv_compose`
 pub fn diff2c_domain_inv_compose() -> @kernel.Thm {
-  diff2c_domain_inv_compose_c.get()
+  thm_store.get("diff2c_domain_inv_compose")
 }
 
 ///|
@@ -26320,16 +24973,13 @@ fn step_504() -> Unit raise {
   })
   let t20391 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20378 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t20377, x20378), t20385), t20386), t20387), t20388), t20389), t20390)
   let t20434 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20372 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20371 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20371), x20372), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20391), t20433])
-  diff2c_domain_sqrt_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2c_domain(domain, o(sqrt, f))"), t20434))
+  thm_store.set("diff2c_domain_sqrt_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2c_domain(domain, o(sqrt, f))"), t20434))
 }
-
-///|
-let diff2c_domain_sqrt_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_sqrt_compose`
 pub fn diff2c_domain_sqrt_compose() -> @kernel.Thm {
-  diff2c_domain_sqrt_compose_c.get()
+  thm_store.get("diff2c_domain_sqrt_compose")
 }
 
 ///|
@@ -26393,16 +25043,13 @@ fn step_505() -> Unit raise {
   })
   let t20455 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20442 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t20441, x20442), t20449), t20450), t20451), t20452), t20453), t20454)
   let t20498 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20436 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20435 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20435), x20436), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20455), t20497])
-  diff2c_domain_abs_pos_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2c_domain(domain, o(abs, f))"), t20498))
+  thm_store.set("diff2c_domain_abs_pos_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2c_domain(domain, o(abs, f))"), t20498))
 }
-
-///|
-let diff2c_domain_abs_pos_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_abs_pos_compose`
 pub fn diff2c_domain_abs_pos_compose() -> @kernel.Thm {
-  diff2c_domain_abs_pos_compose_c.get()
+  thm_store.get("diff2c_domain_abs_pos_compose")
 }
 
 ///|
@@ -26466,16 +25113,13 @@ fn step_506() -> Unit raise {
   })
   let t20519 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20506 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t20505, x20506), t20513), t20514), t20515), t20516), t20517), t20518)
   let t20562 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20500 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20499 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20499), x20500), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20519), t20561])
-  diff2c_domain_abs_neg_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_neg(bounds) → diff2c_domain(domain, o(abs, f))"), t20562))
+  thm_store.set("diff2c_domain_abs_neg_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_neg(bounds) → diff2c_domain(domain, o(abs, f))"), t20562))
 }
-
-///|
-let diff2c_domain_abs_neg_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_abs_neg_compose`
 pub fn diff2c_domain_abs_neg_compose() -> @kernel.Thm {
-  diff2c_domain_abs_neg_compose_c.get()
+  thm_store.get("diff2c_domain_abs_neg_compose")
 }
 
 ///|
@@ -26502,16 +25146,13 @@ fn step_507() -> Unit raise {
   })
   let t20574 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x20570 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t20569, x20570)), t20571), t20572), t20573)
   let t20588 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20564 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20563 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20563), x20564), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20574), t20587), @ssreflect.done_tac)])
-  diff2c_domain_pow_compose_c.set(@sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), o((x : Real) => pow(x, (n : Num)), (f : (Cart[Real, _]) -> Real)))"), t20588))
+  thm_store.set("diff2c_domain_pow_compose", @sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), o((x : Real) => pow(x, (n : Num)), (f : (Cart[Real, _]) -> Real)))"), t20588))
 }
-
-///|
-let diff2c_domain_pow_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_pow_compose`
 pub fn diff2c_domain_pow_compose() -> @kernel.Thm {
-  diff2c_domain_pow_compose_c.get()
+  thm_store.get("diff2c_domain_pow_compose")
 }
 
 ///|
@@ -26538,16 +25179,13 @@ fn step_508() -> Unit raise {
   })
   let t20600 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x20596 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t20595, x20596)), t20597), t20598), t20599)
   let t20614 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20590 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20589 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20589), x20590), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20600), t20613), @ssreflect.done_tac)])
-  diff2c_domain_atn_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), o(atn, (f : (Cart[Real, _]) -> Real)))"), t20614))
+  thm_store.set("diff2c_domain_atn_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), o(atn, (f : (Cart[Real, _]) -> Real)))"), t20614))
 }
-
-///|
-let diff2c_domain_atn_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_atn_compose`
 pub fn diff2c_domain_atn_compose() -> @kernel.Thm {
-  diff2c_domain_atn_compose_c.get()
+  thm_store.get("diff2c_domain_atn_compose")
 }
 
 ///|
@@ -26574,16 +25212,13 @@ fn step_509() -> Unit raise {
   })
   let t20626 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x20622 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t20621, x20622)), t20623), t20624), t20625)
   let t20640 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20616 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20615 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20615), x20616), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20626), t20639), @ssreflect.done_tac)])
-  diff2c_domain_cos_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), o(cos, (f : (Cart[Real, _]) -> Real)))"), t20640))
+  thm_store.set("diff2c_domain_cos_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), o(cos, (f : (Cart[Real, _]) -> Real)))"), t20640))
 }
-
-///|
-let diff2c_domain_cos_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_cos_compose`
 pub fn diff2c_domain_cos_compose() -> @kernel.Thm {
-  diff2c_domain_cos_compose_c.get()
+  thm_store.get("diff2c_domain_cos_compose")
 }
 
 ///|
@@ -26610,16 +25245,13 @@ fn step_510() -> Unit raise {
   })
   let t20652 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x20648 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t20647, x20648)), t20649), t20650), t20651)
   let t20666 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20642 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20641 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20641), x20642), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20652), t20665), @ssreflect.done_tac)])
-  diff2c_domain_sin_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), o(sin, (f : (Cart[Real, _]) -> Real)))"), t20666))
+  thm_store.set("diff2c_domain_sin_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), o(sin, (f : (Cart[Real, _]) -> Real)))"), t20666))
 }
-
-///|
-let diff2c_domain_sin_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_sin_compose`
 pub fn diff2c_domain_sin_compose() -> @kernel.Thm {
-  diff2c_domain_sin_compose_c.get()
+  thm_store.get("diff2c_domain_sin_compose")
 }
 
 ///|
@@ -26646,16 +25278,13 @@ fn step_511() -> Unit raise {
   })
   let t20678 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x20674 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t20673, x20674)), t20675), t20676), t20677)
   let t20692 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20668 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20667 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20667), x20668), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20678), t20691), @ssreflect.done_tac)])
-  diff2c_domain_exp_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), o(exp, (f : (Cart[Real, _]) -> Real)))"), t20692))
+  thm_store.set("diff2c_domain_exp_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), o(exp, (f : (Cart[Real, _]) -> Real)))"), t20692))
 }
-
-///|
-let diff2c_domain_exp_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_exp_compose`
 pub fn diff2c_domain_exp_compose() -> @kernel.Thm {
-  diff2c_domain_exp_compose_c.get()
+  thm_store.get("diff2c_domain_exp_compose")
 }
 
 ///|
@@ -26719,16 +25348,13 @@ fn step_512() -> Unit raise {
   })
   let t20713 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20700 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t20699, x20700), t20707), t20708), t20709), t20710), t20711), t20712)
   let t20756 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20694 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20693 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20693), x20694), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20713), t20755])
-  diff2c_domain_log_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2c_domain(domain, o(log, f))"), t20756))
+  thm_store.set("diff2c_domain_log_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_pos(bounds) → diff2c_domain(domain, o(log, f))"), t20756))
 }
-
-///|
-let diff2c_domain_log_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_log_compose`
 pub fn diff2c_domain_log_compose() -> @kernel.Thm {
-  diff2c_domain_log_compose_c.get()
+  thm_store.get("diff2c_domain_log_compose")
 }
 
 ///|
@@ -26792,16 +25418,13 @@ fn step_513() -> Unit raise {
   })
   let t20777 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20764 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t20763, x20764), t20771), t20772), t20773), t20774), t20775), t20776)
   let t20820 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20758 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20757 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20757), x20758), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20777), t20819])
-  diff2c_domain_acs_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → iabs(bounds) < real_of_num(1) → diff2c_domain(domain, o(acs, f))"), t20820))
+  thm_store.set("diff2c_domain_acs_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → iabs(bounds) < real_of_num(1) → diff2c_domain(domain, o(acs, f))"), t20820))
 }
-
-///|
-let diff2c_domain_acs_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_acs_compose`
 pub fn diff2c_domain_acs_compose() -> @kernel.Thm {
-  diff2c_domain_acs_compose_c.get()
+  thm_store.get("diff2c_domain_acs_compose")
 }
 
 ///|
@@ -26865,16 +25488,13 @@ fn step_514() -> Unit raise {
   })
   let t20841 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20828 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t20827, x20828), t20835), t20836), t20837), t20838), t20839), t20840)
   let t20884 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20822 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20821 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20821), x20822), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20841), t20883])
-  diff2c_domain_asn_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → iabs(bounds) < real_of_num(1) → diff2c_domain(domain, o(asn, f))"), t20884))
+  thm_store.set("diff2c_domain_asn_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → iabs(bounds) < real_of_num(1) → diff2c_domain(domain, o(asn, f))"), t20884))
 }
-
-///|
-let diff2c_domain_asn_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_asn_compose`
 pub fn diff2c_domain_asn_compose() -> @kernel.Thm {
-  diff2c_domain_asn_compose_c.get()
+  thm_store.get("diff2c_domain_asn_compose")
 }
 
 ///|
@@ -26938,16 +25558,13 @@ fn step_515() -> Unit raise {
   })
   let t20905 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20892 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_bounded_on_int", @list.List([m_bounded_on_int()])), t20891, x20892), t20899), t20900), t20901), t20902), t20903), t20904)
   let t20948 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20886 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20885 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20885), x20886), @ssreflect.clear_assumption("d2f")), @tactics.beta_tac), t20905), t20947])
-  diff2c_domain_matan_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_gt(-real_of_num(1), bounds) → diff2c_domain(domain, o(matan, f))"), t20948))
+  thm_store.set("diff2c_domain_matan_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (bounds : (Real, Real))) → interval_gt(-real_of_num(1), bounds) → diff2c_domain(domain, o(matan, f))"), t20948))
 }
-
-///|
-let diff2c_domain_matan_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_matan_compose`
 pub fn diff2c_domain_matan_compose() -> @kernel.Thm {
-  diff2c_domain_matan_compose_c.get()
+  thm_store.get("diff2c_domain_matan_compose")
 }
 
 ///|
@@ -26988,16 +25605,13 @@ fn step_517() -> Unit raise {
   let t20964 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x20959 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t20958, x20959)), t20960), t20961), t20962), t20963)
   let t20953 = @ssreflect.clear_assumption("d2f")
   let t20985 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20950 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2g", @list.List([])), (x20949 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20949), x20950), @ssreflect.clear_assumption("d2g")), (x20952 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20951 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20951), x20952)), t20953), @tactics.beta_tac), t20964), t20984), @ssreflect.done_tac)])
-  diff2c_domain_add_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) + (g : (Cart[Real, _]) -> Real)(x))"), t20985))
+  thm_store.set("diff2c_domain_add", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) + (g : (Cart[Real, _]) -> Real)(x))"), t20985))
 }
-
-///|
-let diff2c_domain_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_add")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_add`
 pub fn diff2c_domain_add() -> @kernel.Thm {
-  diff2c_domain_add_c.get()
+  thm_store.get("diff2c_domain_add")
 }
 
 ///|
@@ -27032,16 +25646,13 @@ fn step_518() -> Unit raise {
   let t21001 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x20996 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t20995, x20996)), t20997), t20998), t20999), t21000)
   let t20990 = @ssreflect.clear_assumption("d2f")
   let t21022 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20987 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2g", @list.List([])), (x20986 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20986), x20987), @ssreflect.clear_assumption("d2g")), (x20989 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x20988 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x20988), x20989)), t20990), @tactics.beta_tac), t21001), t21021), @ssreflect.done_tac)])
-  diff2c_domain_sub_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) - (g : (Cart[Real, _]) -> Real)(x))"), t21022))
+  thm_store.set("diff2c_domain_sub", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) - (g : (Cart[Real, _]) -> Real)(x))"), t21022))
 }
-
-///|
-let diff2c_domain_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_sub")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_sub`
 pub fn diff2c_domain_sub() -> @kernel.Thm {
-  diff2c_domain_sub_c.get()
+  thm_store.get("diff2c_domain_sub")
 }
 
 ///|
@@ -27076,286 +25687,229 @@ fn step_519() -> Unit raise {
   let t21038 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x21033 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t21032, x21033)), t21034), t21035), t21036), t21037)
   let t21027 = @ssreflect.clear_assumption("d2f")
   let t21059 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x21024 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2g", @list.List([])), (x21023 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x21023), x21024), @ssreflect.clear_assumption("d2g")), (x21026 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("d2f", @list.List([])), (x21025 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x21025), x21026)), t21027), @tactics.beta_tac), t21038), t21058), @ssreflect.done_tac)])
-  diff2c_domain_mul_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) * (g : (Cart[Real, _]) -> Real)(x))"), t21059))
+  thm_store.set("diff2c_domain_mul", @sections.section_proof(@list.List([]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, _], Cart[Real, _])), (x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) * (g : (Cart[Real, _]) -> Real)(x))"), t21059))
 }
-
-///|
-let diff2c_domain_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_mul")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_mul`
 pub fn diff2c_domain_mul() -> @kernel.Thm {
-  diff2c_domain_mul_c.get()
+  thm_store.get("diff2c_domain_mul")
 }
 
 ///|
 /// diff2c_domain_scale
 fn step_520() -> Unit raise {
-  diff2c_domain_scale_v1_c.set(@sections.finalize_theorem(diff2c_domain_scale()))
+  thm_store.set("diff2c_domain_scale#v1", @sections.finalize_theorem(diff2c_domain_scale()))
 }
-
-///|
-let diff2c_domain_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_scale")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_scale`
 pub fn diff2c_domain_scale_v1() -> @kernel.Thm {
-  diff2c_domain_scale_v1_c.get()
+  thm_store.get("diff2c_domain_scale#v1")
 }
 
 ///|
 /// diff2c_domain_neg
 fn step_521() -> Unit raise {
-  diff2c_domain_neg_v1_c.set(@sections.finalize_theorem(diff2c_domain_neg()))
+  thm_store.set("diff2c_domain_neg#v1", @sections.finalize_theorem(diff2c_domain_neg()))
 }
-
-///|
-let diff2c_domain_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_neg")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_neg`
 pub fn diff2c_domain_neg_v1() -> @kernel.Thm {
-  diff2c_domain_neg_v1_c.get()
+  thm_store.get("diff2c_domain_neg#v1")
 }
 
 ///|
 /// diff2c_domain_inv_compose
 fn step_522() -> Unit raise {
-  diff2c_domain_inv_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_inv_compose()))
+  thm_store.set("diff2c_domain_inv_compose#v1", @sections.finalize_theorem(diff2c_domain_inv_compose()))
 }
-
-///|
-let diff2c_domain_inv_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_inv_compose`
 pub fn diff2c_domain_inv_compose_v1() -> @kernel.Thm {
-  diff2c_domain_inv_compose_v1_c.get()
+  thm_store.get("diff2c_domain_inv_compose#v1")
 }
 
 ///|
 /// diff2c_domain_sqrt_compose
 fn step_523() -> Unit raise {
-  diff2c_domain_sqrt_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_sqrt_compose()))
+  thm_store.set("diff2c_domain_sqrt_compose#v1", @sections.finalize_theorem(diff2c_domain_sqrt_compose()))
 }
-
-///|
-let diff2c_domain_sqrt_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_sqrt_compose`
 pub fn diff2c_domain_sqrt_compose_v1() -> @kernel.Thm {
-  diff2c_domain_sqrt_compose_v1_c.get()
+  thm_store.get("diff2c_domain_sqrt_compose#v1")
 }
 
 ///|
 /// diff2c_domain_abs_pos_compose
 fn step_524() -> Unit raise {
-  diff2c_domain_abs_pos_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_abs_pos_compose()))
+  thm_store.set("diff2c_domain_abs_pos_compose#v1", @sections.finalize_theorem(diff2c_domain_abs_pos_compose()))
 }
-
-///|
-let diff2c_domain_abs_pos_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_abs_pos_compose`
 pub fn diff2c_domain_abs_pos_compose_v1() -> @kernel.Thm {
-  diff2c_domain_abs_pos_compose_v1_c.get()
+  thm_store.get("diff2c_domain_abs_pos_compose#v1")
 }
 
 ///|
 /// diff2c_domain_abs_neg_compose
 fn step_525() -> Unit raise {
-  diff2c_domain_abs_neg_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_abs_neg_compose()))
+  thm_store.set("diff2c_domain_abs_neg_compose#v1", @sections.finalize_theorem(diff2c_domain_abs_neg_compose()))
 }
-
-///|
-let diff2c_domain_abs_neg_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_abs_neg_compose`
 pub fn diff2c_domain_abs_neg_compose_v1() -> @kernel.Thm {
-  diff2c_domain_abs_neg_compose_v1_c.get()
+  thm_store.get("diff2c_domain_abs_neg_compose#v1")
 }
 
 ///|
 /// diff2c_domain_pow_compose
 fn step_526() -> Unit raise {
-  diff2c_domain_pow_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_pow_compose()))
+  thm_store.set("diff2c_domain_pow_compose#v1", @sections.finalize_theorem(diff2c_domain_pow_compose()))
 }
-
-///|
-let diff2c_domain_pow_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_pow_compose`
 pub fn diff2c_domain_pow_compose_v1() -> @kernel.Thm {
-  diff2c_domain_pow_compose_v1_c.get()
+  thm_store.get("diff2c_domain_pow_compose#v1")
 }
 
 ///|
 /// diff2c_domain_atn_compose
 fn step_527() -> Unit raise {
-  diff2c_domain_atn_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_atn_compose()))
+  thm_store.set("diff2c_domain_atn_compose#v1", @sections.finalize_theorem(diff2c_domain_atn_compose()))
 }
-
-///|
-let diff2c_domain_atn_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_atn_compose`
 pub fn diff2c_domain_atn_compose_v1() -> @kernel.Thm {
-  diff2c_domain_atn_compose_v1_c.get()
+  thm_store.get("diff2c_domain_atn_compose#v1")
 }
 
 ///|
 /// diff2c_domain_cos_compose
 fn step_528() -> Unit raise {
-  diff2c_domain_cos_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_cos_compose()))
+  thm_store.set("diff2c_domain_cos_compose#v1", @sections.finalize_theorem(diff2c_domain_cos_compose()))
 }
-
-///|
-let diff2c_domain_cos_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_cos_compose`
 pub fn diff2c_domain_cos_compose_v1() -> @kernel.Thm {
-  diff2c_domain_cos_compose_v1_c.get()
+  thm_store.get("diff2c_domain_cos_compose#v1")
 }
 
 ///|
 /// diff2c_domain_sin_compose
 fn step_529() -> Unit raise {
-  diff2c_domain_sin_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_sin_compose()))
+  thm_store.set("diff2c_domain_sin_compose#v1", @sections.finalize_theorem(diff2c_domain_sin_compose()))
 }
-
-///|
-let diff2c_domain_sin_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_sin_compose`
 pub fn diff2c_domain_sin_compose_v1() -> @kernel.Thm {
-  diff2c_domain_sin_compose_v1_c.get()
+  thm_store.get("diff2c_domain_sin_compose#v1")
 }
 
 ///|
 /// diff2c_domain_exp_compose
 fn step_530() -> Unit raise {
-  diff2c_domain_exp_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_exp_compose()))
+  thm_store.set("diff2c_domain_exp_compose#v1", @sections.finalize_theorem(diff2c_domain_exp_compose()))
 }
-
-///|
-let diff2c_domain_exp_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_exp_compose`
 pub fn diff2c_domain_exp_compose_v1() -> @kernel.Thm {
-  diff2c_domain_exp_compose_v1_c.get()
+  thm_store.get("diff2c_domain_exp_compose#v1")
 }
 
 ///|
 /// diff2c_domain_log_compose
 fn step_531() -> Unit raise {
-  diff2c_domain_log_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_log_compose()))
+  thm_store.set("diff2c_domain_log_compose#v1", @sections.finalize_theorem(diff2c_domain_log_compose()))
 }
-
-///|
-let diff2c_domain_log_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_log_compose`
 pub fn diff2c_domain_log_compose_v1() -> @kernel.Thm {
-  diff2c_domain_log_compose_v1_c.get()
+  thm_store.get("diff2c_domain_log_compose#v1")
 }
 
 ///|
 /// diff2c_domain_acs_compose
 fn step_532() -> Unit raise {
-  diff2c_domain_acs_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_acs_compose()))
+  thm_store.set("diff2c_domain_acs_compose#v1", @sections.finalize_theorem(diff2c_domain_acs_compose()))
 }
-
-///|
-let diff2c_domain_acs_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_acs_compose`
 pub fn diff2c_domain_acs_compose_v1() -> @kernel.Thm {
-  diff2c_domain_acs_compose_v1_c.get()
+  thm_store.get("diff2c_domain_acs_compose#v1")
 }
 
 ///|
 /// diff2c_domain_asn_compose
 fn step_533() -> Unit raise {
-  diff2c_domain_asn_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_asn_compose()))
+  thm_store.set("diff2c_domain_asn_compose#v1", @sections.finalize_theorem(diff2c_domain_asn_compose()))
 }
-
-///|
-let diff2c_domain_asn_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_asn_compose`
 pub fn diff2c_domain_asn_compose_v1() -> @kernel.Thm {
-  diff2c_domain_asn_compose_v1_c.get()
+  thm_store.get("diff2c_domain_asn_compose#v1")
 }
 
 ///|
 /// diff2c_domain_matan_compose
 fn step_534() -> Unit raise {
-  diff2c_domain_matan_compose_v1_c.set(@sections.finalize_theorem(diff2c_domain_matan_compose()))
+  thm_store.set("diff2c_domain_matan_compose#v1", @sections.finalize_theorem(diff2c_domain_matan_compose()))
 }
-
-///|
-let diff2c_domain_matan_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_matan_compose`
 pub fn diff2c_domain_matan_compose_v1() -> @kernel.Thm {
-  diff2c_domain_matan_compose_v1_c.get()
+  thm_store.get("diff2c_domain_matan_compose#v1")
 }
 
 ///|
 /// diff2c_domain_add
 fn step_535() -> Unit raise {
-  diff2c_domain_add_v1_c.set(@sections.finalize_theorem(diff2c_domain_add()))
+  thm_store.set("diff2c_domain_add#v1", @sections.finalize_theorem(diff2c_domain_add()))
 }
-
-///|
-let diff2c_domain_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_add")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_add`
 pub fn diff2c_domain_add_v1() -> @kernel.Thm {
-  diff2c_domain_add_v1_c.get()
+  thm_store.get("diff2c_domain_add#v1")
 }
 
 ///|
 /// diff2c_domain_sub
 fn step_536() -> Unit raise {
-  diff2c_domain_sub_v1_c.set(@sections.finalize_theorem(diff2c_domain_sub()))
+  thm_store.set("diff2c_domain_sub#v1", @sections.finalize_theorem(diff2c_domain_sub()))
 }
-
-///|
-let diff2c_domain_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_sub")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_sub`
 pub fn diff2c_domain_sub_v1() -> @kernel.Thm {
-  diff2c_domain_sub_v1_c.get()
+  thm_store.get("diff2c_domain_sub#v1")
 }
 
 ///|
 /// diff2c_domain_mul
 fn step_537() -> Unit raise {
-  diff2c_domain_mul_v1_c.set(@sections.finalize_theorem(diff2c_domain_mul()))
+  thm_store.set("diff2c_domain_mul#v1", @sections.finalize_theorem(diff2c_domain_mul()))
 }
-
-///|
-let diff2c_domain_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_mul")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_mul`
 pub fn diff2c_domain_mul_v1() -> @kernel.Thm {
-  diff2c_domain_mul_v1_c.get()
+  thm_store.get("diff2c_domain_mul#v1")
 }
 
 ///|
@@ -27367,646 +25921,517 @@ fn step_538() -> Unit raise {
 ///|
 /// real_cont_at_local
 fn step_539() -> Unit raise {
-  real_cont_at_local_v1_c.set(@sections.finalize_theorem(real_cont_at_local()))
+  thm_store.set("real_cont_at_local#v1", @sections.finalize_theorem(real_cont_at_local()))
 }
-
-///|
-let real_cont_at_local_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_cont_at_local")
 
 ///|
 /// `Multivariate_taylor.real_cont_at_local`
 pub fn real_cont_at_local_v1() -> @kernel.Thm {
-  real_cont_at_local_v1_c.get()
+  thm_store.get("real_cont_at_local#v1")
 }
 
 ///|
 /// real_cont_atreal_local
 fn step_540() -> Unit raise {
-  real_cont_atreal_local_v1_c.set(@sections.finalize_theorem(real_cont_atreal_local()))
+  thm_store.set("real_cont_atreal_local#v1", @sections.finalize_theorem(real_cont_atreal_local()))
 }
-
-///|
-let real_cont_atreal_local_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_cont_atreal_local")
 
 ///|
 /// `Multivariate_taylor.real_cont_atreal_local`
 pub fn real_cont_atreal_local_v1() -> @kernel.Thm {
-  real_cont_atreal_local_v1_c.get()
+  thm_store.get("real_cont_atreal_local#v1")
 }
 
 ///|
 /// diff2c_scale
 fn step_541() -> Unit raise {
-  diff2c_scale_v2_c.set(@sections.finalize_theorem(diff2c_scale_v1()))
+  thm_store.set("diff2c_scale#v2", @sections.finalize_theorem(diff2c_scale_v1()))
 }
-
-///|
-let diff2c_scale_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_scale")
 
 ///|
 /// `Multivariate_taylor.diff2c_scale`
 pub fn diff2c_scale_v2() -> @kernel.Thm {
-  diff2c_scale_v2_c.get()
+  thm_store.get("diff2c_scale#v2")
 }
 
 ///|
 /// diff2c_neg
 fn step_542() -> Unit raise {
-  diff2c_neg_v2_c.set(@sections.finalize_theorem(diff2c_neg_v1()))
+  thm_store.set("diff2c_neg#v2", @sections.finalize_theorem(diff2c_neg_v1()))
 }
-
-///|
-let diff2c_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_neg")
 
 ///|
 /// `Multivariate_taylor.diff2c_neg`
 pub fn diff2c_neg_v2() -> @kernel.Thm {
-  diff2c_neg_v2_c.get()
+  thm_store.get("diff2c_neg#v2")
 }
 
 ///|
 /// nth_diff_strong_eq_on_open
 fn step_543() -> Unit raise {
-  nth_diff_strong_eq_on_open_v3_c.set(@sections.finalize_theorem(nth_diff_strong_eq_on_open_v2()))
+  thm_store.set("nth_diff_strong_eq_on_open#v3", @sections.finalize_theorem(nth_diff_strong_eq_on_open_v2()))
 }
-
-///|
-let nth_diff_strong_eq_on_open_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong_eq_on_open")
 
 ///|
 /// `Multivariate_taylor.nth_diff_strong_eq_on_open`
 pub fn nth_diff_strong_eq_on_open_v3() -> @kernel.Thm {
-  nth_diff_strong_eq_on_open_v3_c.get()
+  thm_store.get("nth_diff_strong_eq_on_open#v3")
 }
 
 ///|
 /// diff2_imp_cont
 fn step_544() -> Unit raise {
-  diff2_imp_cont_v3_c.set(@sections.finalize_theorem(diff2_imp_cont_v2()))
+  thm_store.set("diff2_imp_cont#v3", @sections.finalize_theorem(diff2_imp_cont_v2()))
 }
-
-///|
-let diff2_imp_cont_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_cont")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_cont`
 pub fn diff2_imp_cont_v3() -> @kernel.Thm {
-  diff2_imp_cont_v3_c.get()
+  thm_store.get("diff2_imp_cont#v3")
 }
 
 ///|
 /// diff2_imp_partial_cont
 fn step_545() -> Unit raise {
-  diff2_imp_partial_cont_v3_c.set(@sections.finalize_theorem(diff2_imp_partial_cont_v2()))
+  thm_store.set("diff2_imp_partial_cont#v3", @sections.finalize_theorem(diff2_imp_partial_cont_v2()))
 }
-
-///|
-let diff2_imp_partial_cont_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_imp_partial_cont")
 
 ///|
 /// `Multivariate_taylor.diff2_imp_partial_cont`
 pub fn diff2_imp_partial_cont_v3() -> @kernel.Thm {
-  diff2_imp_partial_cont_v3_c.get()
+  thm_store.get("diff2_imp_partial_cont#v3")
 }
 
 ///|
 /// diff2c_uni_compose
 fn step_546() -> Unit raise {
-  diff2c_uni_compose_v3_c.set(@sections.finalize_theorem(diff2c_uni_compose_v2()))
+  thm_store.set("diff2c_uni_compose#v3", @sections.finalize_theorem(diff2c_uni_compose_v2()))
 }
-
-///|
-let diff2c_uni_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_uni_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_uni_compose`
 pub fn diff2c_uni_compose_v3() -> @kernel.Thm {
-  diff2c_uni_compose_v3_c.get()
+  thm_store.get("diff2c_uni_compose#v3")
 }
 
 ///|
 /// real_open_delete
 fn step_547() -> Unit raise {
-  real_open_delete_v3_c.set(@sections.finalize_theorem(real_open_delete_v2()))
+  thm_store.set("real_open_delete#v3", @sections.finalize_theorem(real_open_delete_v2()))
 }
-
-///|
-let real_open_delete_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_open_delete")
 
 ///|
 /// `Multivariate_taylor.real_open_delete`
 pub fn real_open_delete_v3() -> @kernel.Thm {
-  real_open_delete_v3_c.get()
+  thm_store.get("real_open_delete#v3")
 }
 
 ///|
 /// diff2c_inv_compose
 fn step_548() -> Unit raise {
-  diff2c_inv_compose_v3_c.set(@sections.finalize_theorem(diff2c_inv_compose_v2()))
+  thm_store.set("diff2c_inv_compose#v3", @sections.finalize_theorem(diff2c_inv_compose_v2()))
 }
-
-///|
-let diff2c_inv_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_inv_compose`
 pub fn diff2c_inv_compose_v3() -> @kernel.Thm {
-  diff2c_inv_compose_v3_c.get()
+  thm_store.get("diff2c_inv_compose#v3")
 }
 
 ///|
 /// diff2c_sqrt_compose
 fn step_549() -> Unit raise {
-  diff2c_sqrt_compose_v3_c.set(@sections.finalize_theorem(diff2c_sqrt_compose_v2()))
+  thm_store.set("diff2c_sqrt_compose#v3", @sections.finalize_theorem(diff2c_sqrt_compose_v2()))
 }
-
-///|
-let diff2c_sqrt_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_sqrt_compose`
 pub fn diff2c_sqrt_compose_v3() -> @kernel.Thm {
-  diff2c_sqrt_compose_v3_c.get()
+  thm_store.get("diff2c_sqrt_compose#v3")
 }
 
 ///|
 /// diff2c_abs_pos_compose
 fn step_550() -> Unit raise {
-  diff2c_abs_pos_compose_v3_c.set(@sections.finalize_theorem(diff2c_abs_pos_compose_v2()))
+  thm_store.set("diff2c_abs_pos_compose#v3", @sections.finalize_theorem(diff2c_abs_pos_compose_v2()))
 }
-
-///|
-let diff2c_abs_pos_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_abs_pos_compose`
 pub fn diff2c_abs_pos_compose_v3() -> @kernel.Thm {
-  diff2c_abs_pos_compose_v3_c.get()
+  thm_store.get("diff2c_abs_pos_compose#v3")
 }
 
 ///|
 /// diff2c_abs_neg_compose
 fn step_551() -> Unit raise {
-  diff2c_abs_neg_compose_v3_c.set(@sections.finalize_theorem(diff2c_abs_neg_compose_v2()))
+  thm_store.set("diff2c_abs_neg_compose#v3", @sections.finalize_theorem(diff2c_abs_neg_compose_v2()))
 }
-
-///|
-let diff2c_abs_neg_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_abs_neg_compose`
 pub fn diff2c_abs_neg_compose_v3() -> @kernel.Thm {
-  diff2c_abs_neg_compose_v3_c.get()
+  thm_store.get("diff2c_abs_neg_compose#v3")
 }
 
 ///|
 /// diff2c_pow_compose
 fn step_552() -> Unit raise {
-  diff2c_pow_compose_v3_c.set(@sections.finalize_theorem(diff2c_pow_compose_v2()))
+  thm_store.set("diff2c_pow_compose#v3", @sections.finalize_theorem(diff2c_pow_compose_v2()))
 }
-
-///|
-let diff2c_pow_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_pow_compose`
 pub fn diff2c_pow_compose_v3() -> @kernel.Thm {
-  diff2c_pow_compose_v3_c.get()
+  thm_store.get("diff2c_pow_compose#v3")
 }
 
 ///|
 /// diff2c_atn_compose
 fn step_553() -> Unit raise {
-  diff2c_atn_compose_v3_c.set(@sections.finalize_theorem(diff2c_atn_compose_v2()))
+  thm_store.set("diff2c_atn_compose#v3", @sections.finalize_theorem(diff2c_atn_compose_v2()))
 }
-
-///|
-let diff2c_atn_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_atn_compose`
 pub fn diff2c_atn_compose_v3() -> @kernel.Thm {
-  diff2c_atn_compose_v3_c.get()
+  thm_store.get("diff2c_atn_compose#v3")
 }
 
 ///|
 /// diff2c_cos_compose
 fn step_554() -> Unit raise {
-  diff2c_cos_compose_v3_c.set(@sections.finalize_theorem(diff2c_cos_compose_v2()))
+  thm_store.set("diff2c_cos_compose#v3", @sections.finalize_theorem(diff2c_cos_compose_v2()))
 }
-
-///|
-let diff2c_cos_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_cos_compose`
 pub fn diff2c_cos_compose_v3() -> @kernel.Thm {
-  diff2c_cos_compose_v3_c.get()
+  thm_store.get("diff2c_cos_compose#v3")
 }
 
 ///|
 /// diff2c_sin_compose
 fn step_555() -> Unit raise {
-  diff2c_sin_compose_v3_c.set(@sections.finalize_theorem(diff2c_sin_compose_v2()))
+  thm_store.set("diff2c_sin_compose#v3", @sections.finalize_theorem(diff2c_sin_compose_v2()))
 }
-
-///|
-let diff2c_sin_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_sin_compose`
 pub fn diff2c_sin_compose_v3() -> @kernel.Thm {
-  diff2c_sin_compose_v3_c.get()
+  thm_store.get("diff2c_sin_compose#v3")
 }
 
 ///|
 /// diff2c_exp_compose
 fn step_556() -> Unit raise {
-  diff2c_exp_compose_v3_c.set(@sections.finalize_theorem(diff2c_exp_compose_v2()))
+  thm_store.set("diff2c_exp_compose#v3", @sections.finalize_theorem(diff2c_exp_compose_v2()))
 }
-
-///|
-let diff2c_exp_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_exp_compose`
 pub fn diff2c_exp_compose_v3() -> @kernel.Thm {
-  diff2c_exp_compose_v3_c.get()
+  thm_store.get("diff2c_exp_compose#v3")
 }
 
 ///|
 /// diff2c_log_compose
 fn step_557() -> Unit raise {
-  diff2c_log_compose_v3_c.set(@sections.finalize_theorem(diff2c_log_compose_v2()))
+  thm_store.set("diff2c_log_compose#v3", @sections.finalize_theorem(diff2c_log_compose_v2()))
 }
-
-///|
-let diff2c_log_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_log_compose`
 pub fn diff2c_log_compose_v3() -> @kernel.Thm {
-  diff2c_log_compose_v3_c.get()
+  thm_store.get("diff2c_log_compose#v3")
 }
 
 ///|
 /// diff2c_acs_compose
 fn step_558() -> Unit raise {
-  diff2c_acs_compose_v3_c.set(@sections.finalize_theorem(diff2c_acs_compose_v2()))
+  thm_store.set("diff2c_acs_compose#v3", @sections.finalize_theorem(diff2c_acs_compose_v2()))
 }
-
-///|
-let diff2c_acs_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_acs_compose`
 pub fn diff2c_acs_compose_v3() -> @kernel.Thm {
-  diff2c_acs_compose_v3_c.get()
+  thm_store.get("diff2c_acs_compose#v3")
 }
 
 ///|
 /// diff2c_asn_compose
 fn step_559() -> Unit raise {
-  diff2c_asn_compose_v3_c.set(@sections.finalize_theorem(diff2c_asn_compose_v2()))
+  thm_store.set("diff2c_asn_compose#v3", @sections.finalize_theorem(diff2c_asn_compose_v2()))
 }
-
-///|
-let diff2c_asn_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_asn_compose`
 pub fn diff2c_asn_compose_v3() -> @kernel.Thm {
-  diff2c_asn_compose_v3_c.get()
+  thm_store.get("diff2c_asn_compose#v3")
 }
 
 ///|
 /// diff2c_matan_compose
 fn step_560() -> Unit raise {
-  diff2c_matan_compose_v3_c.set(@sections.finalize_theorem(diff2c_matan_compose_v2()))
+  thm_store.set("diff2c_matan_compose#v3", @sections.finalize_theorem(diff2c_matan_compose_v2()))
 }
-
-///|
-let diff2c_matan_compose_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_matan_compose`
 pub fn diff2c_matan_compose_v3() -> @kernel.Thm {
-  diff2c_matan_compose_v3_c.get()
+  thm_store.get("diff2c_matan_compose#v3")
 }
 
 ///|
 /// diff2c_add
 fn step_561() -> Unit raise {
-  diff2c_add_v2_c.set(@sections.finalize_theorem(diff2c_add_v1()))
+  thm_store.set("diff2c_add#v2", @sections.finalize_theorem(diff2c_add_v1()))
 }
-
-///|
-let diff2c_add_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_add")
 
 ///|
 /// `Multivariate_taylor.diff2c_add`
 pub fn diff2c_add_v2() -> @kernel.Thm {
-  diff2c_add_v2_c.get()
+  thm_store.get("diff2c_add#v2")
 }
 
 ///|
 /// diff2c_sub
 fn step_562() -> Unit raise {
-  diff2c_sub_v2_c.set(@sections.finalize_theorem(diff2c_sub_v1()))
+  thm_store.set("diff2c_sub#v2", @sections.finalize_theorem(diff2c_sub_v1()))
 }
-
-///|
-let diff2c_sub_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_sub")
 
 ///|
 /// `Multivariate_taylor.diff2c_sub`
 pub fn diff2c_sub_v2() -> @kernel.Thm {
-  diff2c_sub_v2_c.get()
+  thm_store.get("diff2c_sub#v2")
 }
 
 ///|
 /// diff2c_mul
 fn step_563() -> Unit raise {
-  diff2c_mul_v2_c.set(@sections.finalize_theorem(diff2c_mul_v1()))
+  thm_store.set("diff2c_mul#v2", @sections.finalize_theorem(diff2c_mul_v1()))
 }
-
-///|
-let diff2c_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_mul")
 
 ///|
 /// `Multivariate_taylor.diff2c_mul`
 pub fn diff2c_mul_v2() -> @kernel.Thm {
-  diff2c_mul_v2_c.get()
+  thm_store.get("diff2c_mul#v2")
 }
 
 ///|
 /// diff2c_domain_scale
 fn step_564() -> Unit raise {
-  diff2c_domain_scale_v2_c.set(@sections.finalize_theorem(diff2c_domain_scale_v1()))
+  thm_store.set("diff2c_domain_scale#v2", @sections.finalize_theorem(diff2c_domain_scale_v1()))
 }
-
-///|
-let diff2c_domain_scale_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_scale")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_scale`
 pub fn diff2c_domain_scale_v2() -> @kernel.Thm {
-  diff2c_domain_scale_v2_c.get()
+  thm_store.get("diff2c_domain_scale#v2")
 }
 
 ///|
 /// diff2c_domain_neg
 fn step_565() -> Unit raise {
-  diff2c_domain_neg_v2_c.set(@sections.finalize_theorem(diff2c_domain_neg_v1()))
+  thm_store.set("diff2c_domain_neg#v2", @sections.finalize_theorem(diff2c_domain_neg_v1()))
 }
-
-///|
-let diff2c_domain_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_neg")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_neg`
 pub fn diff2c_domain_neg_v2() -> @kernel.Thm {
-  diff2c_domain_neg_v2_c.get()
+  thm_store.get("diff2c_domain_neg#v2")
 }
 
 ///|
 /// diff2c_domain_inv_compose
 fn step_566() -> Unit raise {
-  diff2c_domain_inv_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_inv_compose_v1()))
+  thm_store.set("diff2c_domain_inv_compose#v2", @sections.finalize_theorem(diff2c_domain_inv_compose_v1()))
 }
-
-///|
-let diff2c_domain_inv_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_inv_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_inv_compose`
 pub fn diff2c_domain_inv_compose_v2() -> @kernel.Thm {
-  diff2c_domain_inv_compose_v2_c.get()
+  thm_store.get("diff2c_domain_inv_compose#v2")
 }
 
 ///|
 /// diff2c_domain_sqrt_compose
 fn step_567() -> Unit raise {
-  diff2c_domain_sqrt_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_sqrt_compose_v1()))
+  thm_store.set("diff2c_domain_sqrt_compose#v2", @sections.finalize_theorem(diff2c_domain_sqrt_compose_v1()))
 }
-
-///|
-let diff2c_domain_sqrt_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_sqrt_compose`
 pub fn diff2c_domain_sqrt_compose_v2() -> @kernel.Thm {
-  diff2c_domain_sqrt_compose_v2_c.get()
+  thm_store.get("diff2c_domain_sqrt_compose#v2")
 }
 
 ///|
 /// diff2c_domain_abs_pos_compose
 fn step_568() -> Unit raise {
-  diff2c_domain_abs_pos_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_abs_pos_compose_v1()))
+  thm_store.set("diff2c_domain_abs_pos_compose#v2", @sections.finalize_theorem(diff2c_domain_abs_pos_compose_v1()))
 }
-
-///|
-let diff2c_domain_abs_pos_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_abs_pos_compose`
 pub fn diff2c_domain_abs_pos_compose_v2() -> @kernel.Thm {
-  diff2c_domain_abs_pos_compose_v2_c.get()
+  thm_store.get("diff2c_domain_abs_pos_compose#v2")
 }
 
 ///|
 /// diff2c_domain_abs_neg_compose
 fn step_569() -> Unit raise {
-  diff2c_domain_abs_neg_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_abs_neg_compose_v1()))
+  thm_store.set("diff2c_domain_abs_neg_compose#v2", @sections.finalize_theorem(diff2c_domain_abs_neg_compose_v1()))
 }
-
-///|
-let diff2c_domain_abs_neg_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_abs_neg_compose`
 pub fn diff2c_domain_abs_neg_compose_v2() -> @kernel.Thm {
-  diff2c_domain_abs_neg_compose_v2_c.get()
+  thm_store.get("diff2c_domain_abs_neg_compose#v2")
 }
 
 ///|
 /// diff2c_domain_pow_compose
 fn step_570() -> Unit raise {
-  diff2c_domain_pow_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_pow_compose_v1()))
+  thm_store.set("diff2c_domain_pow_compose#v2", @sections.finalize_theorem(diff2c_domain_pow_compose_v1()))
 }
-
-///|
-let diff2c_domain_pow_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_pow_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_pow_compose`
 pub fn diff2c_domain_pow_compose_v2() -> @kernel.Thm {
-  diff2c_domain_pow_compose_v2_c.get()
+  thm_store.get("diff2c_domain_pow_compose#v2")
 }
 
 ///|
 /// diff2c_domain_atn_compose
 fn step_571() -> Unit raise {
-  diff2c_domain_atn_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_atn_compose_v1()))
+  thm_store.set("diff2c_domain_atn_compose#v2", @sections.finalize_theorem(diff2c_domain_atn_compose_v1()))
 }
-
-///|
-let diff2c_domain_atn_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_atn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_atn_compose`
 pub fn diff2c_domain_atn_compose_v2() -> @kernel.Thm {
-  diff2c_domain_atn_compose_v2_c.get()
+  thm_store.get("diff2c_domain_atn_compose#v2")
 }
 
 ///|
 /// diff2c_domain_cos_compose
 fn step_572() -> Unit raise {
-  diff2c_domain_cos_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_cos_compose_v1()))
+  thm_store.set("diff2c_domain_cos_compose#v2", @sections.finalize_theorem(diff2c_domain_cos_compose_v1()))
 }
-
-///|
-let diff2c_domain_cos_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_cos_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_cos_compose`
 pub fn diff2c_domain_cos_compose_v2() -> @kernel.Thm {
-  diff2c_domain_cos_compose_v2_c.get()
+  thm_store.get("diff2c_domain_cos_compose#v2")
 }
 
 ///|
 /// diff2c_domain_sin_compose
 fn step_573() -> Unit raise {
-  diff2c_domain_sin_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_sin_compose_v1()))
+  thm_store.set("diff2c_domain_sin_compose#v2", @sections.finalize_theorem(diff2c_domain_sin_compose_v1()))
 }
-
-///|
-let diff2c_domain_sin_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_sin_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_sin_compose`
 pub fn diff2c_domain_sin_compose_v2() -> @kernel.Thm {
-  diff2c_domain_sin_compose_v2_c.get()
+  thm_store.get("diff2c_domain_sin_compose#v2")
 }
 
 ///|
 /// diff2c_domain_exp_compose
 fn step_574() -> Unit raise {
-  diff2c_domain_exp_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_exp_compose_v1()))
+  thm_store.set("diff2c_domain_exp_compose#v2", @sections.finalize_theorem(diff2c_domain_exp_compose_v1()))
 }
-
-///|
-let diff2c_domain_exp_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_exp_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_exp_compose`
 pub fn diff2c_domain_exp_compose_v2() -> @kernel.Thm {
-  diff2c_domain_exp_compose_v2_c.get()
+  thm_store.get("diff2c_domain_exp_compose#v2")
 }
 
 ///|
 /// diff2c_domain_log_compose
 fn step_575() -> Unit raise {
-  diff2c_domain_log_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_log_compose_v1()))
+  thm_store.set("diff2c_domain_log_compose#v2", @sections.finalize_theorem(diff2c_domain_log_compose_v1()))
 }
-
-///|
-let diff2c_domain_log_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_log_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_log_compose`
 pub fn diff2c_domain_log_compose_v2() -> @kernel.Thm {
-  diff2c_domain_log_compose_v2_c.get()
+  thm_store.get("diff2c_domain_log_compose#v2")
 }
 
 ///|
 /// diff2c_domain_acs_compose
 fn step_576() -> Unit raise {
-  diff2c_domain_acs_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_acs_compose_v1()))
+  thm_store.set("diff2c_domain_acs_compose#v2", @sections.finalize_theorem(diff2c_domain_acs_compose_v1()))
 }
-
-///|
-let diff2c_domain_acs_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_acs_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_acs_compose`
 pub fn diff2c_domain_acs_compose_v2() -> @kernel.Thm {
-  diff2c_domain_acs_compose_v2_c.get()
+  thm_store.get("diff2c_domain_acs_compose#v2")
 }
 
 ///|
 /// diff2c_domain_asn_compose
 fn step_577() -> Unit raise {
-  diff2c_domain_asn_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_asn_compose_v1()))
+  thm_store.set("diff2c_domain_asn_compose#v2", @sections.finalize_theorem(diff2c_domain_asn_compose_v1()))
 }
-
-///|
-let diff2c_domain_asn_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_asn_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_asn_compose`
 pub fn diff2c_domain_asn_compose_v2() -> @kernel.Thm {
-  diff2c_domain_asn_compose_v2_c.get()
+  thm_store.get("diff2c_domain_asn_compose#v2")
 }
 
 ///|
 /// diff2c_domain_matan_compose
 fn step_578() -> Unit raise {
-  diff2c_domain_matan_compose_v2_c.set(@sections.finalize_theorem(diff2c_domain_matan_compose_v1()))
+  thm_store.set("diff2c_domain_matan_compose#v2", @sections.finalize_theorem(diff2c_domain_matan_compose_v1()))
 }
-
-///|
-let diff2c_domain_matan_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_matan_compose")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_matan_compose`
 pub fn diff2c_domain_matan_compose_v2() -> @kernel.Thm {
-  diff2c_domain_matan_compose_v2_c.get()
+  thm_store.get("diff2c_domain_matan_compose#v2")
 }
 
 ///|
 /// diff2c_domain_add
 fn step_579() -> Unit raise {
-  diff2c_domain_add_v2_c.set(@sections.finalize_theorem(diff2c_domain_add_v1()))
+  thm_store.set("diff2c_domain_add#v2", @sections.finalize_theorem(diff2c_domain_add_v1()))
 }
-
-///|
-let diff2c_domain_add_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_add")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_add`
 pub fn diff2c_domain_add_v2() -> @kernel.Thm {
-  diff2c_domain_add_v2_c.get()
+  thm_store.get("diff2c_domain_add#v2")
 }
 
 ///|
 /// diff2c_domain_sub
 fn step_580() -> Unit raise {
-  diff2c_domain_sub_v2_c.set(@sections.finalize_theorem(diff2c_domain_sub_v1()))
+  thm_store.set("diff2c_domain_sub#v2", @sections.finalize_theorem(diff2c_domain_sub_v1()))
 }
-
-///|
-let diff2c_domain_sub_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_sub")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_sub`
 pub fn diff2c_domain_sub_v2() -> @kernel.Thm {
-  diff2c_domain_sub_v2_c.get()
+  thm_store.get("diff2c_domain_sub#v2")
 }
 
 ///|
 /// diff2c_domain_mul
 fn step_581() -> Unit raise {
-  diff2c_domain_mul_v2_c.set(@sections.finalize_theorem(diff2c_domain_mul_v1()))
+  thm_store.set("diff2c_domain_mul#v2", @sections.finalize_theorem(diff2c_domain_mul_v1()))
 }
-
-///|
-let diff2c_domain_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_mul")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_mul`
 pub fn diff2c_domain_mul_v2() -> @kernel.Thm {
-  diff2c_domain_mul_v2_c.get()
+  thm_store.get("diff2c_domain_mul#v2")
 }
 
 ///|
@@ -28084,16 +26509,13 @@ fn step_588() -> Unit raise {
   let t21061 = @ssreflect.move_(@list.List(["db"]))
   let t21060 = @ssreflect.move_(@list.List(["b"]))
   let t21099 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t21060), t21061), t21098, t21097])
-  m_lin_approx_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → interval_arith(-f(x), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(-partial(i, f, x), int)) → m_lin_approx((x : Cart[Real, _]) => -f(x), x, bounds, d_bounds_list)"), t21099))
+  thm_store.set("m_lin_approx_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → interval_arith(-f(x), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(-partial(i, f, x), int)) → m_lin_approx((x : Cart[Real, _]) => -f(x), x, bounds, d_bounds_list)"), t21099))
 }
-
-///|
-let m_lin_approx_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx_neg")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx_neg`
 pub fn m_lin_approx_neg() -> @kernel.Thm {
-  m_lin_approx_neg_c.get()
+  thm_store.get("m_lin_approx_neg")
 }
 
 ///|
@@ -28134,16 +26556,13 @@ fn step_589() -> Unit raise {
   let t21101 = @ssreflect.move_(@list.List(["dbH"]))
   let t21100 = @ssreflect.move_(@list.List(["bH"]))
   let t21139 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t21100), t21101), t21138, t21137])
-  m_lin_approx_scale_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → interval_arith((c : Real) * f(x), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(c * partial(i, f, x), int)) → m_lin_approx((x : Cart[Real, _]) => c * f(x), x, bounds, d_bounds_list)"), t21139))
+  thm_store.set("m_lin_approx_scale", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → interval_arith((c : Real) * f(x), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(c * partial(i, f, x), int)) → m_lin_approx((x : Cart[Real, _]) => c * f(x), x, bounds, d_bounds_list)"), t21139))
 }
-
-///|
-let m_lin_approx_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx_scale")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx_scale`
 pub fn m_lin_approx_scale() -> @kernel.Thm {
-  m_lin_approx_scale_c.get()
+  thm_store.get("m_lin_approx_scale")
 }
 
 ///|
@@ -28185,16 +26604,13 @@ fn step_590() -> Unit raise {
   let t21141 = @ssreflect.move_(@list.List(["bH"]))
   let t21140 = @ssreflect.move_(@list.List(["dg"]))
   let t21180 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t21140), t21141), t21142), t21179, t21178])
-  m_lin_approx_add_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → differentiable(o(lift, (g : (Cart[Real, _]) -> Real)), at(x)) → interval_arith(f(x) + g(x), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x) + partial(i, g, x), int)) → m_lin_approx((x : Cart[Real, _]) => f(x) + g(x), x, bounds, d_bounds_list)"), t21180))
+  thm_store.set("m_lin_approx_add", @sections.section_proof(@list.List([]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → differentiable(o(lift, (g : (Cart[Real, _]) -> Real)), at(x)) → interval_arith(f(x) + g(x), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x) + partial(i, g, x), int)) → m_lin_approx((x : Cart[Real, _]) => f(x) + g(x), x, bounds, d_bounds_list)"), t21180))
 }
-
-///|
-let m_lin_approx_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx_add")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx_add`
 pub fn m_lin_approx_add() -> @kernel.Thm {
-  m_lin_approx_add_c.get()
+  thm_store.get("m_lin_approx_add")
 }
 
 ///|
@@ -28236,16 +26652,13 @@ fn step_591() -> Unit raise {
   let t21182 = @ssreflect.move_(@list.List(["bH"]))
   let t21181 = @ssreflect.move_(@list.List(["dg"]))
   let t21221 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t21181), t21182), t21183), t21220, t21219])
-  m_lin_approx_sub_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → differentiable(o(lift, (g : (Cart[Real, _]) -> Real)), at(x)) → interval_arith(f(x) - g(x), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x) - partial(i, g, x), int)) → m_lin_approx((x : Cart[Real, _]) => f(x) - g(x), x, bounds, d_bounds_list)"), t21221))
+  thm_store.set("m_lin_approx_sub", @sections.section_proof(@list.List([]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → differentiable(o(lift, (g : (Cart[Real, _]) -> Real)), at(x)) → interval_arith(f(x) - g(x), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x) - partial(i, g, x), int)) → m_lin_approx((x : Cart[Real, _]) => f(x) - g(x), x, bounds, d_bounds_list)"), t21221))
 }
-
-///|
-let m_lin_approx_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx_sub")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx_sub`
 pub fn m_lin_approx_sub() -> @kernel.Thm {
-  m_lin_approx_sub_c.get()
+  thm_store.get("m_lin_approx_sub")
 }
 
 ///|
@@ -28279,91 +26692,73 @@ fn step_592() -> Unit raise {
   let t21223 = @ssreflect.move_(@list.List(["bH"]))
   let t21222 = @ssreflect.move_(@list.List(["dg"]))
   let t21253 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t21222), t21223), t21224), t21252, t21251])
-  m_lin_approx_mul_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → differentiable(o(lift, (g : (Cart[Real, _]) -> Real)), at(x)) → interval_arith(f(x) * g(x), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x) * g(x) + f(x) * partial(i, g, x), int)) → m_lin_approx((x : Cart[Real, _]) => f(x) * g(x), x, bounds, d_bounds_list)"), t21253))
+  thm_store.set("m_lin_approx_mul", @sections.section_proof(@list.List([]), @term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, _]) -> Real)), at((x : Cart[Real, _]))) → differentiable(o(lift, (g : (Cart[Real, _]) -> Real)), at(x)) → interval_arith(f(x) * g(x), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x) * g(x) + f(x) * partial(i, g, x), int)) → m_lin_approx((x : Cart[Real, _]) => f(x) * g(x), x, bounds, d_bounds_list)"), t21253))
 }
-
-///|
-let m_lin_approx_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx_mul")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx_mul`
 pub fn m_lin_approx_mul() -> @kernel.Thm {
-  m_lin_approx_mul_c.get()
+  thm_store.get("m_lin_approx_mul")
 }
 
 ///|
 /// m_lin_approx_neg
 fn step_593() -> Unit raise {
-  m_lin_approx_neg_v1_c.set(@sections.finalize_theorem(m_lin_approx_neg()))
+  thm_store.set("m_lin_approx_neg#v1", @sections.finalize_theorem(m_lin_approx_neg()))
 }
-
-///|
-let m_lin_approx_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx_neg")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx_neg`
 pub fn m_lin_approx_neg_v1() -> @kernel.Thm {
-  m_lin_approx_neg_v1_c.get()
+  thm_store.get("m_lin_approx_neg#v1")
 }
 
 ///|
 /// m_lin_approx_scale
 fn step_594() -> Unit raise {
-  m_lin_approx_scale_v1_c.set(@sections.finalize_theorem(m_lin_approx_scale()))
+  thm_store.set("m_lin_approx_scale#v1", @sections.finalize_theorem(m_lin_approx_scale()))
 }
-
-///|
-let m_lin_approx_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx_scale")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx_scale`
 pub fn m_lin_approx_scale_v1() -> @kernel.Thm {
-  m_lin_approx_scale_v1_c.get()
+  thm_store.get("m_lin_approx_scale#v1")
 }
 
 ///|
 /// m_lin_approx_add
 fn step_595() -> Unit raise {
-  m_lin_approx_add_v1_c.set(@sections.finalize_theorem(m_lin_approx_add()))
+  thm_store.set("m_lin_approx_add#v1", @sections.finalize_theorem(m_lin_approx_add()))
 }
-
-///|
-let m_lin_approx_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx_add")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx_add`
 pub fn m_lin_approx_add_v1() -> @kernel.Thm {
-  m_lin_approx_add_v1_c.get()
+  thm_store.get("m_lin_approx_add#v1")
 }
 
 ///|
 /// m_lin_approx_sub
 fn step_596() -> Unit raise {
-  m_lin_approx_sub_v1_c.set(@sections.finalize_theorem(m_lin_approx_sub()))
+  thm_store.set("m_lin_approx_sub#v1", @sections.finalize_theorem(m_lin_approx_sub()))
 }
-
-///|
-let m_lin_approx_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx_sub")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx_sub`
 pub fn m_lin_approx_sub_v1() -> @kernel.Thm {
-  m_lin_approx_sub_v1_c.get()
+  thm_store.get("m_lin_approx_sub#v1")
 }
 
 ///|
 /// m_lin_approx_mul
 fn step_597() -> Unit raise {
-  m_lin_approx_mul_v1_c.set(@sections.finalize_theorem(m_lin_approx_mul()))
+  thm_store.set("m_lin_approx_mul#v1", @sections.finalize_theorem(m_lin_approx_mul()))
 }
-
-///|
-let m_lin_approx_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_lin_approx_mul")
 
 ///|
 /// `Multivariate_taylor.m_lin_approx_mul`
 pub fn m_lin_approx_mul_v1() -> @kernel.Thm {
-  m_lin_approx_mul_v1_c.get()
+  thm_store.get("m_lin_approx_mul#v1")
 }
 
 ///|
@@ -28375,31 +26770,25 @@ fn step_598() -> Unit raise {
 ///|
 /// second_bounded
 fn step_599() -> Unit raise {
-  second_bounded_c.set(@pair.new_definition(@term_syntax.parse_term("(second_bounded : ((Cart[Real, _]) -> Real, (Cart[Real, _], Cart[Real, _]), List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) == (∀ x : Cart[Real, _], IN(x, interval([domain])) → all_n(1, dd_bounds_list, (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x), int))))")))
+  thm_store.set("second_bounded", @pair.new_definition(@term_syntax.parse_term("(second_bounded : ((Cart[Real, _]) -> Real, (Cart[Real, _], Cart[Real, _]), List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) == (∀ x : Cart[Real, _], IN(x, interval([domain])) → all_n(1, dd_bounds_list, (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x), int))))")))
 }
-
-///|
-let second_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_bounded")
 
 ///|
 /// `Multivariate_taylor.second_bounded`
 pub fn second_bounded() -> @kernel.Thm {
-  second_bounded_c.get()
+  thm_store.get("second_bounded")
 }
 
 ///|
 /// m_taylor_interval
 fn step_600() -> Unit raise {
-  m_taylor_interval_c.set(@pair.new_definition(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, _]) -> Real, (Cart[Real, _], Cart[Real, _]), Cart[Real, _], Cart[Real, _], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (y : Cart[Real, _]), (w : Cart[Real, _]), (f_bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) == (m_cell_domain(domain, y, w) && diff2c_domain(domain, f) && m_lin_approx(f, y, f_bounds, d_bounds_list) && second_bounded(f, domain, dd_bounds_list))")))
+  thm_store.set("m_taylor_interval", @pair.new_definition(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, _]) -> Real, (Cart[Real, _], Cart[Real, _]), Cart[Real, _], Cart[Real, _], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (y : Cart[Real, _]), (w : Cart[Real, _]), (f_bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) == (m_cell_domain(domain, y, w) && diff2c_domain(domain, f) && m_lin_approx(f, y, f_bounds, d_bounds_list) && second_bounded(f, domain, dd_bounds_list))")))
 }
-
-///|
-let m_taylor_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_interval")
 
 ///|
 /// `Multivariate_taylor.m_taylor_interval`
 pub fn m_taylor_interval() -> @kernel.Thm {
-  m_taylor_interval_c.get()
+  thm_store.get("m_taylor_interval")
 }
 
 ///|
@@ -28501,16 +26890,13 @@ fn step_610() -> Unit raise {
   let t21255 = @ssreflect.move_(@list.List(["lin"]))
   let t21254 = @ssreflect.move_(@list.List(["fn0"]))
   let t21285 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["bf"]))), t21254), t21255), t21256), (x21262 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21261, x21262)), t21284])
-  m_taylor_inv_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_not_zero(f_bounds) → m_lin_approx(o(inv, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(inv, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(inv, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21285))
+  thm_store.set("m_taylor_inv_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_not_zero(f_bounds) → m_lin_approx(o(inv, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(inv, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(inv, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21285))
 }
-
-///|
-let m_taylor_inv_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_inv_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_inv_compose`
 pub fn m_taylor_inv_compose() -> @kernel.Thm {
-  m_taylor_inv_compose_c.get()
+  thm_store.get("m_taylor_inv_compose")
 }
 
 ///|
@@ -28548,16 +26934,13 @@ fn step_611() -> Unit raise {
   let t21287 = @ssreflect.move_(@list.List(["lin"]))
   let t21286 = @ssreflect.move_(@list.List(["fn0"]))
   let t21317 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["bf"]))), t21286), t21287), t21288), (x21294 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21293, x21294)), t21316])
-  m_taylor_sqrt_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → m_lin_approx(o(sqrt, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(sqrt, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(sqrt, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21317))
+  thm_store.set("m_taylor_sqrt_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → m_lin_approx(o(sqrt, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(sqrt, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(sqrt, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21317))
 }
-
-///|
-let m_taylor_sqrt_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_sqrt_compose`
 pub fn m_taylor_sqrt_compose() -> @kernel.Thm {
-  m_taylor_sqrt_compose_c.get()
+  thm_store.get("m_taylor_sqrt_compose")
 }
 
 ///|
@@ -28595,16 +26978,13 @@ fn step_612() -> Unit raise {
   let t21319 = @ssreflect.move_(@list.List(["lin"]))
   let t21318 = @ssreflect.move_(@list.List(["fn0"]))
   let t21349 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["bf"]))), t21318), t21319), t21320), (x21326 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21325, x21326)), t21348])
-  m_taylor_abs_pos_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → m_lin_approx(o(abs, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(abs, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(abs, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21349))
+  thm_store.set("m_taylor_abs_pos_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → m_lin_approx(o(abs, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(abs, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(abs, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21349))
 }
-
-///|
-let m_taylor_abs_pos_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_abs_pos_compose`
 pub fn m_taylor_abs_pos_compose() -> @kernel.Thm {
-  m_taylor_abs_pos_compose_c.get()
+  thm_store.get("m_taylor_abs_pos_compose")
 }
 
 ///|
@@ -28642,16 +27022,13 @@ fn step_613() -> Unit raise {
   let t21351 = @ssreflect.move_(@list.List(["lin"]))
   let t21350 = @ssreflect.move_(@list.List(["fn0"]))
   let t21381 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["bf"]))), t21350), t21351), t21352), (x21358 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21357, x21358)), t21380])
-  m_taylor_abs_neg_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_neg(f_bounds) → m_lin_approx(o(abs, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(abs, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(abs, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21381))
+  thm_store.set("m_taylor_abs_neg_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_neg(f_bounds) → m_lin_approx(o(abs, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(abs, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(abs, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21381))
 }
-
-///|
-let m_taylor_abs_neg_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_abs_neg_compose`
 pub fn m_taylor_abs_neg_compose() -> @kernel.Thm {
-  m_taylor_abs_neg_compose_c.get()
+  thm_store.get("m_taylor_abs_neg_compose")
 }
 
 ///|
@@ -28670,16 +27047,13 @@ fn step_614() -> Unit raise {
   let t21395 = @tactics.then_tac((x21388 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21387, x21388), (x21394 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain_pow_compose", @list.List([diff2c_domain_pow_compose_v2()])), t21393, x21394))
   let t21382 = @ssreflect.move_(@list.List(["second"]))
   let t21396 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["lin"]))), t21382), t21395), @ssreflect.done_tac)])
-  m_taylor_pow_compose_c.set(@sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("m_lin_approx(o((x : Real) => pow(x, (n : Num)), (f : (Cart[Real, _]) -> Real)), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o((x : Real) => pow(x, n), f), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o((x : Real) => pow(x, n), f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21396))
+  thm_store.set("m_taylor_pow_compose", @sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("m_lin_approx(o((x : Real) => pow(x, (n : Num)), (f : (Cart[Real, _]) -> Real)), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o((x : Real) => pow(x, n), f), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o((x : Real) => pow(x, n), f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21396))
 }
-
-///|
-let m_taylor_pow_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_pow_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_pow_compose`
 pub fn m_taylor_pow_compose() -> @kernel.Thm {
-  m_taylor_pow_compose_c.get()
+  thm_store.get("m_taylor_pow_compose")
 }
 
 ///|
@@ -28698,16 +27072,13 @@ fn step_615() -> Unit raise {
   let t21410 = @tactics.then_tac((x21403 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21402, x21403), (x21409 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain_atn_compose", @list.List([diff2c_domain_atn_compose_v2()])), t21408, x21409))
   let t21397 = @ssreflect.move_(@list.List(["second"]))
   let t21411 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["lin"]))), t21397), t21410), @ssreflect.done_tac)])
-  m_taylor_atn_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx(o(atn, (f : (Cart[Real, _]) -> Real)), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(atn, f), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(atn, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21411))
+  thm_store.set("m_taylor_atn_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx(o(atn, (f : (Cart[Real, _]) -> Real)), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(atn, f), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(atn, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21411))
 }
-
-///|
-let m_taylor_atn_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_atn_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_atn_compose`
 pub fn m_taylor_atn_compose() -> @kernel.Thm {
-  m_taylor_atn_compose_c.get()
+  thm_store.get("m_taylor_atn_compose")
 }
 
 ///|
@@ -28726,16 +27097,13 @@ fn step_616() -> Unit raise {
   let t21425 = @tactics.then_tac((x21418 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21417, x21418), (x21424 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain_cos_compose", @list.List([diff2c_domain_cos_compose_v2()])), t21423, x21424))
   let t21412 = @ssreflect.move_(@list.List(["second"]))
   let t21426 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["lin"]))), t21412), t21425), @ssreflect.done_tac)])
-  m_taylor_cos_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx(o(cos, (f : (Cart[Real, _]) -> Real)), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(cos, f), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(cos, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21426))
+  thm_store.set("m_taylor_cos_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx(o(cos, (f : (Cart[Real, _]) -> Real)), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(cos, f), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(cos, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21426))
 }
-
-///|
-let m_taylor_cos_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_cos_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_cos_compose`
 pub fn m_taylor_cos_compose() -> @kernel.Thm {
-  m_taylor_cos_compose_c.get()
+  thm_store.get("m_taylor_cos_compose")
 }
 
 ///|
@@ -28754,16 +27122,13 @@ fn step_617() -> Unit raise {
   let t21440 = @tactics.then_tac((x21433 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21432, x21433), (x21439 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain_sin_compose", @list.List([diff2c_domain_sin_compose_v2()])), t21438, x21439))
   let t21427 = @ssreflect.move_(@list.List(["second"]))
   let t21441 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["lin"]))), t21427), t21440), @ssreflect.done_tac)])
-  m_taylor_sin_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx(o(sin, (f : (Cart[Real, _]) -> Real)), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(sin, f), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(sin, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21441))
+  thm_store.set("m_taylor_sin_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx(o(sin, (f : (Cart[Real, _]) -> Real)), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(sin, f), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(sin, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21441))
 }
-
-///|
-let m_taylor_sin_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_sin_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_sin_compose`
 pub fn m_taylor_sin_compose() -> @kernel.Thm {
-  m_taylor_sin_compose_c.get()
+  thm_store.get("m_taylor_sin_compose")
 }
 
 ///|
@@ -28782,16 +27147,13 @@ fn step_618() -> Unit raise {
   let t21455 = @tactics.then_tac((x21448 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21447, x21448), (x21454 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain_exp_compose", @list.List([diff2c_domain_exp_compose_v2()])), t21453, x21454))
   let t21442 = @ssreflect.move_(@list.List(["second"]))
   let t21456 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["lin"]))), t21442), t21455), @ssreflect.done_tac)])
-  m_taylor_exp_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx(o(exp, (f : (Cart[Real, _]) -> Real)), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(exp, f), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(exp, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21456))
+  thm_store.set("m_taylor_exp_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx(o(exp, (f : (Cart[Real, _]) -> Real)), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(exp, f), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(exp, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21456))
 }
-
-///|
-let m_taylor_exp_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_exp_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_exp_compose`
 pub fn m_taylor_exp_compose() -> @kernel.Thm {
-  m_taylor_exp_compose_c.get()
+  thm_store.get("m_taylor_exp_compose")
 }
 
 ///|
@@ -28829,16 +27191,13 @@ fn step_619() -> Unit raise {
   let t21458 = @ssreflect.move_(@list.List(["lin"]))
   let t21457 = @ssreflect.move_(@list.List(["fn0"]))
   let t21488 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["bf"]))), t21457), t21458), t21459), (x21465 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21464, x21465)), t21487])
-  m_taylor_log_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → m_lin_approx(o(log, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(log, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(log, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21488))
+  thm_store.set("m_taylor_log_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → m_lin_approx(o(log, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(log, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(log, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21488))
 }
-
-///|
-let m_taylor_log_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_log_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_log_compose`
 pub fn m_taylor_log_compose() -> @kernel.Thm {
-  m_taylor_log_compose_c.get()
+  thm_store.get("m_taylor_log_compose")
 }
 
 ///|
@@ -28876,16 +27235,13 @@ fn step_620() -> Unit raise {
   let t21490 = @ssreflect.move_(@list.List(["lin"]))
   let t21489 = @ssreflect.move_(@list.List(["fn0"]))
   let t21520 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["bf"]))), t21489), t21490), t21491), (x21497 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21496, x21497)), t21519])
-  m_taylor_acs_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → iabs(f_bounds) < real_of_num(1) → m_lin_approx(o(acs, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(acs, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(acs, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21520))
+  thm_store.set("m_taylor_acs_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → iabs(f_bounds) < real_of_num(1) → m_lin_approx(o(acs, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(acs, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(acs, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21520))
 }
-
-///|
-let m_taylor_acs_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_acs_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_acs_compose`
 pub fn m_taylor_acs_compose() -> @kernel.Thm {
-  m_taylor_acs_compose_c.get()
+  thm_store.get("m_taylor_acs_compose")
 }
 
 ///|
@@ -28923,16 +27279,13 @@ fn step_621() -> Unit raise {
   let t21522 = @ssreflect.move_(@list.List(["lin"]))
   let t21521 = @ssreflect.move_(@list.List(["fn0"]))
   let t21552 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["bf"]))), t21521), t21522), t21523), (x21529 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21528, x21529)), t21551])
-  m_taylor_asn_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → iabs(f_bounds) < real_of_num(1) → m_lin_approx(o(asn, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(asn, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(asn, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21552))
+  thm_store.set("m_taylor_asn_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → iabs(f_bounds) < real_of_num(1) → m_lin_approx(o(asn, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(asn, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(asn, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21552))
 }
-
-///|
-let m_taylor_asn_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_asn_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_asn_compose`
 pub fn m_taylor_asn_compose() -> @kernel.Thm {
-  m_taylor_asn_compose_c.get()
+  thm_store.get("m_taylor_asn_compose")
 }
 
 ///|
@@ -28970,16 +27323,13 @@ fn step_622() -> Unit raise {
   let t21554 = @ssreflect.move_(@list.List(["lin"]))
   let t21553 = @ssreflect.move_(@list.List(["fn0"]))
   let t21584 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["bf"]))), t21553), t21554), t21555), (x21561 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21560, x21561)), t21583])
-  m_taylor_matan_compose_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_gt(-real_of_num(1), f_bounds) → m_lin_approx(o(matan, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(matan, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(matan, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21584))
+  thm_store.set("m_taylor_matan_compose", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_bounded_on_int((f : (Cart[Real, _]) -> Real), (domain : (Cart[Real, _], Cart[Real, _])), (f_bounds : (Real, Real))) → interval_gt(-real_of_num(1), f_bounds) → m_lin_approx(o(matan, f), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded(o(matan, f), domain, (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval(o(matan, f), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21584))
 }
-
-///|
-let m_taylor_matan_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_matan_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_matan_compose`
 pub fn m_taylor_matan_compose() -> @kernel.Thm {
-  m_taylor_matan_compose_c.get()
+  thm_store.get("m_taylor_matan_compose")
 }
 
 ///|
@@ -28998,16 +27348,13 @@ fn step_623() -> Unit raise {
   let t21598 = @tactics.then_tac((x21591 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21590, x21591), (x21597 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain_neg", @list.List([diff2c_domain_neg_v2()])), t21596, x21597))
   let t21585 = @ssreflect.move_(@list.List(["second"]))
   let t21599 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["lin"]))), t21585), t21598), @ssreflect.done_tac)])
-  m_taylor_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx((x : Cart[Real, _]) => -(f : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded((x : Cart[Real, _]) => -f(x), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval((x : Cart[Real, _]) => -f(x), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21599))
+  thm_store.set("m_taylor_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx((x : Cart[Real, _]) => -(f : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded((x : Cart[Real, _]) => -f(x), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval((x : Cart[Real, _]) => -f(x), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21599))
 }
-
-///|
-let m_taylor_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_neg")
 
 ///|
 /// `Multivariate_taylor.m_taylor_neg`
 pub fn m_taylor_neg() -> @kernel.Thm {
-  m_taylor_neg_c.get()
+  thm_store.get("m_taylor_neg")
 }
 
 ///|
@@ -29026,16 +27373,13 @@ fn step_624() -> Unit raise {
   let t21613 = @tactics.then_tac((x21606 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21605, x21606), (x21612 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain_scale", @list.List([diff2c_domain_scale_v2()])), t21611, x21612))
   let t21600 = @ssreflect.move_(@list.List(["second"]))
   let t21614 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["lin"]))), t21600), t21613), @ssreflect.done_tac)])
-  m_taylor_scale_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("m_lin_approx((x : Cart[Real, _]) => (c : Real) * (f : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded((x : Cart[Real, _]) => c * f(x), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval((x : Cart[Real, _]) => c * f(x), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21614))
+  thm_store.set("m_taylor_scale", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("m_lin_approx((x : Cart[Real, _]) => (c : Real) * (f : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded((x : Cart[Real, _]) => c * f(x), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval((x : Cart[Real, _]) => c * f(x), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21614))
 }
-
-///|
-let m_taylor_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_scale")
 
 ///|
 /// `Multivariate_taylor.m_taylor_scale`
 pub fn m_taylor_scale() -> @kernel.Thm {
-  m_taylor_scale_c.get()
+  thm_store.get("m_taylor_scale")
 }
 
 ///|
@@ -29060,16 +27404,13 @@ fn step_626() -> Unit raise {
   let t21628 = @tactics.then_tac((x21621 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21620, x21621), (x21627 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain_add", @list.List([diff2c_domain_add_v2()])), t21626, x21627))
   let t21615 = @ssreflect.move_(@list.List(["second"]))
   let t21629 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["lin"]))), t21615), t21628), @ssreflect.done_tac)])
-  m_taylor_add_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx((x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) + (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded((x : Cart[Real, _]) => f(x) + g(x), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval((x : Cart[Real, _]) => f(x) + g(x), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21629))
+  thm_store.set("m_taylor_add", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx((x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) + (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded((x : Cart[Real, _]) => f(x) + g(x), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval((x : Cart[Real, _]) => f(x) + g(x), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21629))
 }
-
-///|
-let m_taylor_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_add")
 
 ///|
 /// `Multivariate_taylor.m_taylor_add`
 pub fn m_taylor_add() -> @kernel.Thm {
-  m_taylor_add_c.get()
+  thm_store.get("m_taylor_add")
 }
 
 ///|
@@ -29088,16 +27429,13 @@ fn step_627() -> Unit raise {
   let t21643 = @tactics.then_tac((x21636 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21635, x21636), (x21642 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain_sub", @list.List([diff2c_domain_sub_v2()])), t21641, x21642))
   let t21630 = @ssreflect.move_(@list.List(["second"]))
   let t21644 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["lin"]))), t21630), t21643), @ssreflect.done_tac)])
-  m_taylor_sub_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx((x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) - (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded((x : Cart[Real, _]) => f(x) - g(x), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval((x : Cart[Real, _]) => f(x) - g(x), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21644))
+  thm_store.set("m_taylor_sub", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx((x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) - (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded((x : Cart[Real, _]) => f(x) - g(x), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval((x : Cart[Real, _]) => f(x) - g(x), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21644))
 }
-
-///|
-let m_taylor_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_sub")
 
 ///|
 /// `Multivariate_taylor.m_taylor_sub`
 pub fn m_taylor_sub() -> @kernel.Thm {
-  m_taylor_sub_c.get()
+  thm_store.get("m_taylor_sub")
 }
 
 ///|
@@ -29116,286 +27454,229 @@ fn step_628() -> Unit raise {
   let t21658 = @tactics.then_tac((x21651 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m_taylor_interval", @list.List([m_taylor_interval()])), t21650, x21651), (x21657 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain_mul", @list.List([diff2c_domain_mul_v2()])), t21656, x21657))
   let t21645 = @ssreflect.move_(@list.List(["second"]))
   let t21659 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["lin"]))), t21645), t21658), @ssreflect.done_tac)])
-  m_taylor_mul_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx((x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) * (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded((x : Cart[Real, _]) => f(x) * g(x), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval((x : Cart[Real, _]) => f(x) * g(x), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21659))
+  thm_store.set("m_taylor_mul", @sections.section_proof(@list.List([]), @term_syntax.parse_term("m_lin_approx((x : Cart[Real, _]) => (f : (Cart[Real, _]) -> Real)(x) * (g : (Cart[Real, _]) -> Real)(x), (y : Cart[Real, _]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)])) → second_bounded((x : Cart[Real, _]) => f(x) * g(x), (domain : (Cart[Real, _], Cart[Real, _])), (dd_bounds_list : List[List[(Real, Real)]])) → m_taylor_interval((x : Cart[Real, _]) => f(x) * g(x), domain, y, (w : Cart[Real, _]), bounds, d_bounds_list, dd_bounds_list)"), t21659))
 }
-
-///|
-let m_taylor_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_mul")
 
 ///|
 /// `Multivariate_taylor.m_taylor_mul`
 pub fn m_taylor_mul() -> @kernel.Thm {
-  m_taylor_mul_c.get()
+  thm_store.get("m_taylor_mul")
 }
 
 ///|
 /// m_taylor_inv_compose
 fn step_629() -> Unit raise {
-  m_taylor_inv_compose_v1_c.set(@sections.finalize_theorem(m_taylor_inv_compose()))
+  thm_store.set("m_taylor_inv_compose#v1", @sections.finalize_theorem(m_taylor_inv_compose()))
 }
-
-///|
-let m_taylor_inv_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_inv_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_inv_compose`
 pub fn m_taylor_inv_compose_v1() -> @kernel.Thm {
-  m_taylor_inv_compose_v1_c.get()
+  thm_store.get("m_taylor_inv_compose#v1")
 }
 
 ///|
 /// m_taylor_sqrt_compose
 fn step_630() -> Unit raise {
-  m_taylor_sqrt_compose_v1_c.set(@sections.finalize_theorem(m_taylor_sqrt_compose()))
+  thm_store.set("m_taylor_sqrt_compose#v1", @sections.finalize_theorem(m_taylor_sqrt_compose()))
 }
-
-///|
-let m_taylor_sqrt_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_sqrt_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_sqrt_compose`
 pub fn m_taylor_sqrt_compose_v1() -> @kernel.Thm {
-  m_taylor_sqrt_compose_v1_c.get()
+  thm_store.get("m_taylor_sqrt_compose#v1")
 }
 
 ///|
 /// m_taylor_abs_pos_compose
 fn step_631() -> Unit raise {
-  m_taylor_abs_pos_compose_v1_c.set(@sections.finalize_theorem(m_taylor_abs_pos_compose()))
+  thm_store.set("m_taylor_abs_pos_compose#v1", @sections.finalize_theorem(m_taylor_abs_pos_compose()))
 }
-
-///|
-let m_taylor_abs_pos_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_abs_pos_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_abs_pos_compose`
 pub fn m_taylor_abs_pos_compose_v1() -> @kernel.Thm {
-  m_taylor_abs_pos_compose_v1_c.get()
+  thm_store.get("m_taylor_abs_pos_compose#v1")
 }
 
 ///|
 /// m_taylor_abs_neg_compose
 fn step_632() -> Unit raise {
-  m_taylor_abs_neg_compose_v1_c.set(@sections.finalize_theorem(m_taylor_abs_neg_compose()))
+  thm_store.set("m_taylor_abs_neg_compose#v1", @sections.finalize_theorem(m_taylor_abs_neg_compose()))
 }
-
-///|
-let m_taylor_abs_neg_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_abs_neg_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_abs_neg_compose`
 pub fn m_taylor_abs_neg_compose_v1() -> @kernel.Thm {
-  m_taylor_abs_neg_compose_v1_c.get()
+  thm_store.get("m_taylor_abs_neg_compose#v1")
 }
 
 ///|
 /// m_taylor_pow_compose
 fn step_633() -> Unit raise {
-  m_taylor_pow_compose_v1_c.set(@sections.finalize_theorem(m_taylor_pow_compose()))
+  thm_store.set("m_taylor_pow_compose#v1", @sections.finalize_theorem(m_taylor_pow_compose()))
 }
-
-///|
-let m_taylor_pow_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_pow_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_pow_compose`
 pub fn m_taylor_pow_compose_v1() -> @kernel.Thm {
-  m_taylor_pow_compose_v1_c.get()
+  thm_store.get("m_taylor_pow_compose#v1")
 }
 
 ///|
 /// m_taylor_atn_compose
 fn step_634() -> Unit raise {
-  m_taylor_atn_compose_v1_c.set(@sections.finalize_theorem(m_taylor_atn_compose()))
+  thm_store.set("m_taylor_atn_compose#v1", @sections.finalize_theorem(m_taylor_atn_compose()))
 }
-
-///|
-let m_taylor_atn_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_atn_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_atn_compose`
 pub fn m_taylor_atn_compose_v1() -> @kernel.Thm {
-  m_taylor_atn_compose_v1_c.get()
+  thm_store.get("m_taylor_atn_compose#v1")
 }
 
 ///|
 /// m_taylor_cos_compose
 fn step_635() -> Unit raise {
-  m_taylor_cos_compose_v1_c.set(@sections.finalize_theorem(m_taylor_cos_compose()))
+  thm_store.set("m_taylor_cos_compose#v1", @sections.finalize_theorem(m_taylor_cos_compose()))
 }
-
-///|
-let m_taylor_cos_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_cos_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_cos_compose`
 pub fn m_taylor_cos_compose_v1() -> @kernel.Thm {
-  m_taylor_cos_compose_v1_c.get()
+  thm_store.get("m_taylor_cos_compose#v1")
 }
 
 ///|
 /// m_taylor_sin_compose
 fn step_636() -> Unit raise {
-  m_taylor_sin_compose_v1_c.set(@sections.finalize_theorem(m_taylor_sin_compose()))
+  thm_store.set("m_taylor_sin_compose#v1", @sections.finalize_theorem(m_taylor_sin_compose()))
 }
-
-///|
-let m_taylor_sin_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_sin_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_sin_compose`
 pub fn m_taylor_sin_compose_v1() -> @kernel.Thm {
-  m_taylor_sin_compose_v1_c.get()
+  thm_store.get("m_taylor_sin_compose#v1")
 }
 
 ///|
 /// m_taylor_exp_compose
 fn step_637() -> Unit raise {
-  m_taylor_exp_compose_v1_c.set(@sections.finalize_theorem(m_taylor_exp_compose()))
+  thm_store.set("m_taylor_exp_compose#v1", @sections.finalize_theorem(m_taylor_exp_compose()))
 }
-
-///|
-let m_taylor_exp_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_exp_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_exp_compose`
 pub fn m_taylor_exp_compose_v1() -> @kernel.Thm {
-  m_taylor_exp_compose_v1_c.get()
+  thm_store.get("m_taylor_exp_compose#v1")
 }
 
 ///|
 /// m_taylor_log_compose
 fn step_638() -> Unit raise {
-  m_taylor_log_compose_v1_c.set(@sections.finalize_theorem(m_taylor_log_compose()))
+  thm_store.set("m_taylor_log_compose#v1", @sections.finalize_theorem(m_taylor_log_compose()))
 }
-
-///|
-let m_taylor_log_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_log_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_log_compose`
 pub fn m_taylor_log_compose_v1() -> @kernel.Thm {
-  m_taylor_log_compose_v1_c.get()
+  thm_store.get("m_taylor_log_compose#v1")
 }
 
 ///|
 /// m_taylor_acs_compose
 fn step_639() -> Unit raise {
-  m_taylor_acs_compose_v1_c.set(@sections.finalize_theorem(m_taylor_acs_compose()))
+  thm_store.set("m_taylor_acs_compose#v1", @sections.finalize_theorem(m_taylor_acs_compose()))
 }
-
-///|
-let m_taylor_acs_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_acs_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_acs_compose`
 pub fn m_taylor_acs_compose_v1() -> @kernel.Thm {
-  m_taylor_acs_compose_v1_c.get()
+  thm_store.get("m_taylor_acs_compose#v1")
 }
 
 ///|
 /// m_taylor_asn_compose
 fn step_640() -> Unit raise {
-  m_taylor_asn_compose_v1_c.set(@sections.finalize_theorem(m_taylor_asn_compose()))
+  thm_store.set("m_taylor_asn_compose#v1", @sections.finalize_theorem(m_taylor_asn_compose()))
 }
-
-///|
-let m_taylor_asn_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_asn_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_asn_compose`
 pub fn m_taylor_asn_compose_v1() -> @kernel.Thm {
-  m_taylor_asn_compose_v1_c.get()
+  thm_store.get("m_taylor_asn_compose#v1")
 }
 
 ///|
 /// m_taylor_matan_compose
 fn step_641() -> Unit raise {
-  m_taylor_matan_compose_v1_c.set(@sections.finalize_theorem(m_taylor_matan_compose()))
+  thm_store.set("m_taylor_matan_compose#v1", @sections.finalize_theorem(m_taylor_matan_compose()))
 }
-
-///|
-let m_taylor_matan_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_matan_compose")
 
 ///|
 /// `Multivariate_taylor.m_taylor_matan_compose`
 pub fn m_taylor_matan_compose_v1() -> @kernel.Thm {
-  m_taylor_matan_compose_v1_c.get()
+  thm_store.get("m_taylor_matan_compose#v1")
 }
 
 ///|
 /// m_taylor_neg
 fn step_642() -> Unit raise {
-  m_taylor_neg_v1_c.set(@sections.finalize_theorem(m_taylor_neg()))
+  thm_store.set("m_taylor_neg#v1", @sections.finalize_theorem(m_taylor_neg()))
 }
-
-///|
-let m_taylor_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_neg")
 
 ///|
 /// `Multivariate_taylor.m_taylor_neg`
 pub fn m_taylor_neg_v1() -> @kernel.Thm {
-  m_taylor_neg_v1_c.get()
+  thm_store.get("m_taylor_neg#v1")
 }
 
 ///|
 /// m_taylor_scale
 fn step_643() -> Unit raise {
-  m_taylor_scale_v1_c.set(@sections.finalize_theorem(m_taylor_scale()))
+  thm_store.set("m_taylor_scale#v1", @sections.finalize_theorem(m_taylor_scale()))
 }
-
-///|
-let m_taylor_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_scale")
 
 ///|
 /// `Multivariate_taylor.m_taylor_scale`
 pub fn m_taylor_scale_v1() -> @kernel.Thm {
-  m_taylor_scale_v1_c.get()
+  thm_store.get("m_taylor_scale#v1")
 }
 
 ///|
 /// m_taylor_add
 fn step_644() -> Unit raise {
-  m_taylor_add_v1_c.set(@sections.finalize_theorem(m_taylor_add()))
+  thm_store.set("m_taylor_add#v1", @sections.finalize_theorem(m_taylor_add()))
 }
-
-///|
-let m_taylor_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_add")
 
 ///|
 /// `Multivariate_taylor.m_taylor_add`
 pub fn m_taylor_add_v1() -> @kernel.Thm {
-  m_taylor_add_v1_c.get()
+  thm_store.get("m_taylor_add#v1")
 }
 
 ///|
 /// m_taylor_sub
 fn step_645() -> Unit raise {
-  m_taylor_sub_v1_c.set(@sections.finalize_theorem(m_taylor_sub()))
+  thm_store.set("m_taylor_sub#v1", @sections.finalize_theorem(m_taylor_sub()))
 }
-
-///|
-let m_taylor_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_sub")
 
 ///|
 /// `Multivariate_taylor.m_taylor_sub`
 pub fn m_taylor_sub_v1() -> @kernel.Thm {
-  m_taylor_sub_v1_c.get()
+  thm_store.get("m_taylor_sub#v1")
 }
 
 ///|
 /// m_taylor_mul
 fn step_646() -> Unit raise {
-  m_taylor_mul_v1_c.set(@sections.finalize_theorem(m_taylor_mul()))
+  thm_store.set("m_taylor_mul#v1", @sections.finalize_theorem(m_taylor_mul()))
 }
-
-///|
-let m_taylor_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("m_taylor_mul")
 
 ///|
 /// `Multivariate_taylor.m_taylor_mul`
 pub fn m_taylor_mul_v1() -> @kernel.Thm {
-  m_taylor_mul_v1_c.get()
+  thm_store.get("m_taylor_mul#v1")
 }
 
 ///|
@@ -29432,16 +27713,13 @@ fn step_650() -> Unit raise {
   })
   let t21673 = @tactics.then_tac(@tactics.then_tac((x21665 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_LE_LDIV_EQ", @list.List([@real.real_le_ldiv_eq()])), t21664, x21665), t21666), (x21672 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_MUL_LID", @list.List([@realax.real_mul_lid()])), t21671, x21672))
   let t21674 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["b_gt"]))), t21673), @ssreflect.done_tac)])
-  real_le_div_1_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("real_of_num(0) < (b : Real) → ((a : Real) / b <= real_of_num(1)) == (a <= b)"), t21674))
+  thm_store.set("REAL_LE_DIV_1", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("real_of_num(0) < (b : Real) → ((a : Real) / b <= real_of_num(1)) == (a <= b)"), t21674))
 }
-
-///|
-let real_le_div_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LE_DIV_1")
 
 ///|
 /// `Multivariate_taylor.REAL_LE_DIV_1`
 pub fn real_le_div_1() -> @kernel.Thm {
-  real_le_div_1_c.get()
+  thm_store.get("REAL_LE_DIV_1")
 }
 
 ///|
@@ -31080,46 +29358,37 @@ fn step_651() -> Unit raise {
     }
   })
   let t23422 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x21680 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("IN_NUMSEG", @list.List([@iterate.in_numseg()])), t21679, x21680), t21681), t21682), t21683), t23421, t23420, t23419, t23418, t23417, t23416, t23415, t23414, t23413, t23412, t23411, t23410, (x21893 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot(1L, t21892, x21893), t23409, t23408, t23407, t23406, t23405, t23404, t23403, t23402, t23401, t23400, t23399, t23398, t23397, t23396, t23395, t23394, t23393, t23392, t23391, t23390, t23389, t23388, t23387, t23386, t23385, t23384, t23383, t23382, t23381, t23380, t23379, t23378, t23377, t23376, t23375, (x22529 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t22528, x22529), t23374, t23373, t23372, t23371, t23370, t23369, t23368, t23367, t23366, t23365, t23364, t23363, t23362, t23361, t23360, t23359, t23358, t23357, t23356, t23355, t23354, t23353, t23352, t23351, t23350, t23349, t23348, t23347, t23346, t23345, t23344, (x23180 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t23179, x23180), t23343, @ssreflect.split_tac, t23342, t23341, t23340, t23339, t23338, t23337, t23336, t23335])
-  partial_convex_max_c.set(@sections.section_proof(@list.List(["f", "j", "x", "z", "u", "v", "hi"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == (j : Num)) → op_dollar((u : Cart[Real, _]), i) == op_dollar((z : Cart[Real, _]), i) && op_dollar((v : Cart[Real, _]), i) == op_dollar((x : Cart[Real, _]), i)) → op_dollar(u, j) == op_dollar(x, j) → op_dollar(v, j) == op_dollar(z, j) → diff2_domain((x, z), (f : (Cart[Real, _]) -> Real)) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → real_of_num(0) <= partial2(j, j, f, y)) → (∀ y : Cart[Real, _], IN(y, interval([(x, u)])) → f(y) <= (hi : Real)) → (∀ y : Cart[Real, _], IN(y, interval([(v, z)])) → f(y) <= hi) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → f(y) <= hi)"), t23422))
+  thm_store.set("partial_convex_max", @sections.section_proof(@list.List(["f", "j", "x", "z", "u", "v", "hi"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !(i == (j : Num)) → op_dollar((u : Cart[Real, _]), i) == op_dollar((z : Cart[Real, _]), i) && op_dollar((v : Cart[Real, _]), i) == op_dollar((x : Cart[Real, _]), i)) → op_dollar(u, j) == op_dollar(x, j) → op_dollar(v, j) == op_dollar(z, j) → diff2_domain((x, z), (f : (Cart[Real, _]) -> Real)) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → real_of_num(0) <= partial2(j, j, f, y)) → (∀ y : Cart[Real, _], IN(y, interval([(x, u)])) → f(y) <= (hi : Real)) → (∀ y : Cart[Real, _], IN(y, interval([(v, z)])) → f(y) <= hi) → (∀ y : Cart[Real, _], IN(y, interval([(x, z)])) → f(y) <= hi)"), t23422))
 }
-
-///|
-let partial_convex_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_convex_max")
 
 ///|
 /// `Multivariate_taylor.partial_convex_max`
 pub fn partial_convex_max() -> @kernel.Thm {
-  partial_convex_max_c.get()
+  thm_store.get("partial_convex_max")
 }
 
 ///|
 /// REAL_LE_DIV_1
 fn step_652() -> Unit raise {
-  real_le_div_1_v1_c.set(@sections.finalize_theorem(real_le_div_1()))
+  thm_store.set("REAL_LE_DIV_1#v1", @sections.finalize_theorem(real_le_div_1()))
 }
-
-///|
-let real_le_div_1_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LE_DIV_1")
 
 ///|
 /// `Multivariate_taylor.REAL_LE_DIV_1`
 pub fn real_le_div_1_v1() -> @kernel.Thm {
-  real_le_div_1_v1_c.get()
+  thm_store.get("REAL_LE_DIV_1#v1")
 }
 
 ///|
 /// partial_convex_max
 fn step_653() -> Unit raise {
-  partial_convex_max_v1_c.set(@sections.finalize_theorem(partial_convex_max()))
+  thm_store.set("partial_convex_max#v1", @sections.finalize_theorem(partial_convex_max()))
 }
-
-///|
-let partial_convex_max_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_convex_max")
 
 ///|
 /// `Multivariate_taylor.partial_convex_max`
 pub fn partial_convex_max_v1() -> @kernel.Thm {
-  partial_convex_max_v1_c.get()
+  thm_store.get("partial_convex_max#v1")
 }
 
 ///|
@@ -31148,16 +29417,13 @@ fn step_656() -> Unit raise {
     }
   })
   let t23436 = @list.List([@tactics.then_tac(@tactics.then_tac((x23429 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x23428 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t23427, x23428), x23429), (x23435 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("o_THM", @list.List([@trivia.o_thm()])), t23434, x23435)), @ssreflect.done_tac)])
-  f_lift_const_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("o(lift, (x : _) => (c : Real)) == ((x : _) => lift(c))"), t23436))
+  thm_store.set("f_lift_const", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("o(lift, (x : _) => (c : Real)) == ((x : _) => lift(c))"), t23436))
 }
-
-///|
-let f_lift_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_const")
 
 ///|
 /// `Multivariate_taylor.f_lift_const`
 pub fn f_lift_const() -> @kernel.Thm {
-  f_lift_const_c.get()
+  thm_store.get("f_lift_const")
 }
 
 ///|
@@ -31174,16 +29440,13 @@ fn step_657() -> Unit raise {
     }
   })
   let t23450 = @list.List([@tactics.then_tac(@tactics.then_tac((x23443 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x23442 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t23441, x23442), x23443), (x23449 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("o_THM", @list.List([@trivia.o_thm()])), t23448, x23449)), @ssreflect.done_tac)])
-  f_lift_unary_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("o(lift, (x : _) => (f : (_) -> Real)(x)) == ((x : _) => lift(f(x)))"), t23450))
+  thm_store.set("f_lift_unary", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("o(lift, (x : _) => (f : (_) -> Real)(x)) == ((x : _) => lift(f(x)))"), t23450))
 }
-
-///|
-let f_lift_unary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_unary")
 
 ///|
 /// `Multivariate_taylor.f_lift_unary`
 pub fn f_lift_unary() -> @kernel.Thm {
-  f_lift_unary_c.get()
+  thm_store.get("f_lift_unary")
 }
 
 ///|
@@ -31240,16 +29503,13 @@ fn step_658() -> Unit raise {
     }
   })
   let t23505 = @list.List([@tactics.then_tac(@tactics.then_tac((x23456 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t23455, x23456), t23461), t23483), t23504])
-  diff2_const_c.set(@sections.section_proof(@list.List(["c", "x"]), @term_syntax.parse_term("diff2((x : Cart[Real, N]) => (c : Real), (x : Cart[Real, N]))"), t23505))
+  thm_store.set("diff2_const", @sections.section_proof(@list.List(["c", "x"]), @term_syntax.parse_term("diff2((x : Cart[Real, N]) => (c : Real), (x : Cart[Real, N]))"), t23505))
 }
-
-///|
-let diff2_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_const")
 
 ///|
 /// `Multivariate_taylor.diff2_const`
 pub fn diff2_const() -> @kernel.Thm {
-  diff2_const_c.get()
+  thm_store.get("diff2_const")
 }
 
 ///|
@@ -31266,16 +29526,13 @@ fn step_659() -> Unit raise {
     }
   })
   let t23518 = @list.List([@tactics.then_tac(@tactics.then_tac((x23511 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_domain", @list.List([diff2_domain()])), t23510, x23511), (x23517 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_const", @list.List([diff2_const()])), t23516, x23517)), @ssreflect.done_tac)])
-  diff2_domain_const_c.set(@sections.section_proof(@list.List(["c", "domain"]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, N], Cart[Real, N])), (x : Cart[Real, N]) => (c : Real))"), t23518))
+  thm_store.set("diff2_domain_const", @sections.section_proof(@list.List(["c", "domain"]), @term_syntax.parse_term("diff2_domain((domain : (Cart[Real, N], Cart[Real, N])), (x : Cart[Real, N]) => (c : Real))"), t23518))
 }
-
-///|
-let diff2_domain_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_const")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_const`
 pub fn diff2_domain_const() -> @kernel.Thm {
-  diff2_domain_const_c.get()
+  thm_store.get("diff2_domain_const")
 }
 
 ///|
@@ -31293,16 +29550,13 @@ fn step_660() -> Unit raise {
     }
   })
   let t23532 = @list.List([@tactics.then_tac(@tactics.then_tac((x23524 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial2", @list.List([partial2()])), t23523, x23524), t23531), @ssreflect.done_tac)])
-  partial2_const_c.set(@sections.section_proof(@list.List(["i", "j", "c"]), @term_syntax.parse_term("partial2((i : Num), (j : Num), (x : Cart[Real, N]) => (c : Real)) == ((x : Cart[Real, N]) => real_of_num(0))"), t23532))
+  thm_store.set("partial2_const", @sections.section_proof(@list.List(["i", "j", "c"]), @term_syntax.parse_term("partial2((i : Num), (j : Num), (x : Cart[Real, N]) => (c : Real)) == ((x : Cart[Real, N]) => real_of_num(0))"), t23532))
 }
-
-///|
-let partial2_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial2_const")
 
 ///|
 /// `Multivariate_taylor.partial2_const`
 pub fn partial2_const() -> @kernel.Thm {
-  partial2_const_c.get()
+  thm_store.get("partial2_const")
 }
 
 ///|
@@ -31338,16 +29592,13 @@ fn step_661() -> Unit raise {
     }
   })
   let t23566 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x23538 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c", @list.List([diff2c()])), t23537, x23538), (x23544 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_const", @list.List([diff2_const()])), t23543, x23544)), (x23550 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial2_const", @list.List([partial2_const()])), t23549, x23550)), t23559), (x23565 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_CONTINUOUS_CONST", @list.List([@realanalysis.real_continuous_const()])), t23564, x23565)), @ssreflect.done_tac)])
-  diff2c_const_c.set(@sections.section_proof(@list.List(["c", "x"]), @term_syntax.parse_term("diff2c((x : Cart[Real, N]) => (c : Real), (x : Cart[Real, N]))"), t23566))
+  thm_store.set("diff2c_const", @sections.section_proof(@list.List(["c", "x"]), @term_syntax.parse_term("diff2c((x : Cart[Real, N]) => (c : Real), (x : Cart[Real, N]))"), t23566))
 }
-
-///|
-let diff2c_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_const")
 
 ///|
 /// `Multivariate_taylor.diff2c_const`
 pub fn diff2c_const() -> @kernel.Thm {
-  diff2c_const_c.get()
+  thm_store.get("diff2c_const")
 }
 
 ///|
@@ -31364,16 +29615,13 @@ fn step_662() -> Unit raise {
     }
   })
   let t23579 = @list.List([@tactics.then_tac(@tactics.then_tac((x23572 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_domain", @list.List([diff2c_domain()])), t23571, x23572), (x23578 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_const", @list.List([diff2c_const()])), t23577, x23578)), @ssreflect.done_tac)])
-  diff2c_domain_const_c.set(@sections.section_proof(@list.List(["c", "domain"]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (x : Cart[Real, N]) => (c : Real))"), t23579))
+  thm_store.set("diff2c_domain_const", @sections.section_proof(@list.List(["c", "domain"]), @term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (x : Cart[Real, N]) => (c : Real))"), t23579))
 }
-
-///|
-let diff2c_domain_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_const")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_const`
 pub fn diff2c_domain_const() -> @kernel.Thm {
-  diff2c_domain_const_c.get()
+  thm_store.get("diff2c_domain_const")
 }
 
 ///|
@@ -31495,16 +29743,13 @@ fn step_663() -> Unit raise {
     }
   })
   let t23711 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x23586 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x23585 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t23584, x23585), x23586), (x23592 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial", @list.List([partial()])), t23591, x23592)), t23593), @ssreflect.simp_tac), t23710, t23709, t23708, t23707, t23706, t23705])
-  partial_x_lemma_c.set(@sections.section_proof(@list.List(["k", "i"]), @term_syntax.parse_term("(partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)((i : Num), (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, (k : Num))) == ((x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)((basis : (Num) -> Cart[Real, N])(i), k))"), t23711))
+  thm_store.set("partial_x_lemma", @sections.section_proof(@list.List(["k", "i"]), @term_syntax.parse_term("(partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)((i : Num), (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, (k : Num))) == ((x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)((basis : (Num) -> Cart[Real, N])(i), k))"), t23711))
 }
-
-///|
-let partial_x_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_x_lemma")
 
 ///|
 /// `Multivariate_taylor.partial_x_lemma`
 pub fn partial_x_lemma() -> @kernel.Thm {
-  partial_x_lemma_c.get()
+  thm_store.get("partial_x_lemma")
 }
 
 ///|
@@ -31529,16 +29774,13 @@ fn step_664() -> Unit raise {
   })
   let t23733 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x23717 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_x_lemma", @list.List([partial_x_lemma()])), t23716, x23717), (x23723 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("BASIS_COMPONENT", @list.List([@vectors.basis_component()])), t23722, x23723)), t23731), t23732)
   let t23734 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["k_ineq"]))), t23733), @ssreflect.arith_tac), @ssreflect.done_tac)])
-  partial_x_c.set(@sections.section_proof(@list.List(["k", "i"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((k : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)((i : Num), (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, k)) == ((x : Cart[Real, N]) => if i == k { real_of_num(1) } else { real_of_num(0) })"), t23734))
+  thm_store.set("partial_x", @sections.section_proof(@list.List(["k", "i"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((k : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)((i : Num), (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, k)) == ((x : Cart[Real, N]) => if i == k { real_of_num(1) } else { real_of_num(0) })"), t23734))
 }
-
-///|
-let partial_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_x")
 
 ///|
 /// `Multivariate_taylor.partial_x`
 pub fn partial_x() -> @kernel.Thm {
-  partial_x_c.get()
+  thm_store.get("partial_x")
 }
 
 ///|
@@ -31560,16 +29802,13 @@ fn step_665() -> Unit raise {
     }
   })
   let t23753 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x23740 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial2", @list.List([partial2()])), t23739, x23740), (x23746 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_x_lemma", @list.List([partial_x_lemma()])), t23745, x23746)), (x23752 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("partial_const", @list.List([partial_const_v1()])), t23751, x23752)), @ssreflect.done_tac)])
-  partial2_x_c.set(@sections.section_proof(@list.List(["k", "i", "j"]), @term_syntax.parse_term("partial2((i : Num), (j : Num), (x : Cart[Real, N]) => op_dollar(x, (k : Num))) == ((x : Cart[Real, N]) => real_of_num(0))"), t23753))
+  thm_store.set("partial2_x", @sections.section_proof(@list.List(["k", "i", "j"]), @term_syntax.parse_term("partial2((i : Num), (j : Num), (x : Cart[Real, N]) => op_dollar(x, (k : Num))) == ((x : Cart[Real, N]) => real_of_num(0))"), t23753))
 }
-
-///|
-let partial2_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial2_x")
 
 ///|
 /// `Multivariate_taylor.partial2_x`
 pub fn partial2_x() -> @kernel.Thm {
-  partial2_x_c.get()
+  thm_store.get("partial2_x")
 }
 
 ///|
@@ -31631,16 +29870,13 @@ fn step_666() -> Unit raise {
     }
   })
   let t23814 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["k_ineq"]))), (x23759 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2", @list.List([diff2()])), t23758, x23759)), t23764), t23786), t23813])
-  diff2_x_c.set(@sections.section_proof(@list.List(["k", "x"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((k : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (diff2 : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, k), (x : Cart[Real, N]))"), t23814))
+  thm_store.set("diff2_x", @sections.section_proof(@list.List(["k", "x"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((k : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (diff2 : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, k), (x : Cart[Real, N]))"), t23814))
 }
-
-///|
-let diff2_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_x")
 
 ///|
 /// `Multivariate_taylor.diff2_x`
 pub fn diff2_x() -> @kernel.Thm {
-  diff2_x_c.get()
+  thm_store.get("diff2_x")
 }
 
 ///|
@@ -31672,16 +29908,13 @@ fn step_667() -> Unit raise {
     }, x23820))
     (x23822 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_x", @list.List([diff2_x()])), t23821, x23822)
   }), @tactics.beta_tac), t23837), @ssreflect.done_tac)])
-  diff2_domain_x_c.set(@sections.section_proof(@list.List(["k", "domain"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((k : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (diff2_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, k))"), t23838))
+  thm_store.set("diff2_domain_x", @sections.section_proof(@list.List(["k", "domain"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((k : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (diff2_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, k))"), t23838))
 }
-
-///|
-let diff2_domain_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_x")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_x`
 pub fn diff2_domain_x() -> @kernel.Thm {
-  diff2_domain_x_c.get()
+  thm_store.get("diff2_domain_x")
 }
 
 ///|
@@ -31719,16 +29952,13 @@ fn step_668() -> Unit raise {
   })
   let t23852 = @tactics.then_tac(@tactics.then_tac((x23844 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c", @list.List([diff2c()])), t23843, x23844), (x23850 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_x", @list.List([diff2_x()])), t23849, x23850)), t23851)
   let t23874 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["k_ineq"]))), t23852), t23873])
-  diff2c_x_c.set(@sections.section_proof(@list.List(["k", "x"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((k : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (diff2c : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, k), (x : Cart[Real, N]))"), t23874))
+  thm_store.set("diff2c_x", @sections.section_proof(@list.List(["k", "x"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((k : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (diff2c : ((Cart[Real, N]) -> Real, Cart[Real, N]) -> Bool)((x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, k), (x : Cart[Real, N]))"), t23874))
 }
-
-///|
-let diff2c_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_x")
 
 ///|
 /// `Multivariate_taylor.diff2c_x`
 pub fn diff2c_x() -> @kernel.Thm {
-  diff2c_x_c.get()
+  thm_store.get("diff2c_x")
 }
 
 ///|
@@ -31760,226 +29990,181 @@ fn step_669() -> Unit raise {
     }, x23880))
     (x23882 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2c_x", @list.List([diff2c_x()])), t23881, x23882)
   }), @tactics.beta_tac), t23897), @ssreflect.done_tac)])
-  diff2c_domain_x_c.set(@sections.section_proof(@list.List(["k", "domain"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((k : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, k))"), t23898))
+  thm_store.set("diff2c_domain_x", @sections.section_proof(@list.List(["k", "domain"]), @term_syntax.parse_term("(IN : (Num, (Num) -> Bool) -> Bool)((k : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)((domain : (Cart[Real, N], Cart[Real, N])), (x : Cart[Real, N]) => (op_dollar : (Cart[Real, N], Num) -> Real)(x, k))"), t23898))
 }
-
-///|
-let diff2c_domain_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_x")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_x`
 pub fn diff2c_domain_x() -> @kernel.Thm {
-  diff2c_domain_x_c.get()
+  thm_store.get("diff2c_domain_x")
 }
 
 ///|
 /// f_lift_const
 fn step_670() -> Unit raise {
-  f_lift_const_v1_c.set(@sections.finalize_theorem(f_lift_const()))
+  thm_store.set("f_lift_const#v1", @sections.finalize_theorem(f_lift_const()))
 }
-
-///|
-let f_lift_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_const")
 
 ///|
 /// `Multivariate_taylor.f_lift_const`
 pub fn f_lift_const_v1() -> @kernel.Thm {
-  f_lift_const_v1_c.get()
+  thm_store.get("f_lift_const#v1")
 }
 
 ///|
 /// f_lift_unary
 fn step_671() -> Unit raise {
-  f_lift_unary_v1_c.set(@sections.finalize_theorem(f_lift_unary()))
+  thm_store.set("f_lift_unary#v1", @sections.finalize_theorem(f_lift_unary()))
 }
-
-///|
-let f_lift_unary_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_lift_unary")
 
 ///|
 /// `Multivariate_taylor.f_lift_unary`
 pub fn f_lift_unary_v1() -> @kernel.Thm {
-  f_lift_unary_v1_c.get()
+  thm_store.get("f_lift_unary#v1")
 }
 
 ///|
 /// diff2_const
 fn step_672() -> Unit raise {
-  diff2_const_v1_c.set(@sections.finalize_theorem(diff2_const()))
+  thm_store.set("diff2_const#v1", @sections.finalize_theorem(diff2_const()))
 }
-
-///|
-let diff2_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_const")
 
 ///|
 /// `Multivariate_taylor.diff2_const`
 pub fn diff2_const_v1() -> @kernel.Thm {
-  diff2_const_v1_c.get()
+  thm_store.get("diff2_const#v1")
 }
 
 ///|
 /// diff2_domain_const
 fn step_673() -> Unit raise {
-  diff2_domain_const_v1_c.set(@sections.finalize_theorem(diff2_domain_const()))
+  thm_store.set("diff2_domain_const#v1", @sections.finalize_theorem(diff2_domain_const()))
 }
-
-///|
-let diff2_domain_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_const")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_const`
 pub fn diff2_domain_const_v1() -> @kernel.Thm {
-  diff2_domain_const_v1_c.get()
+  thm_store.get("diff2_domain_const#v1")
 }
 
 ///|
 /// partial2_const
 fn step_674() -> Unit raise {
-  partial2_const_v1_c.set(@sections.finalize_theorem(partial2_const()))
+  thm_store.set("partial2_const#v1", @sections.finalize_theorem(partial2_const()))
 }
-
-///|
-let partial2_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial2_const")
 
 ///|
 /// `Multivariate_taylor.partial2_const`
 pub fn partial2_const_v1() -> @kernel.Thm {
-  partial2_const_v1_c.get()
+  thm_store.get("partial2_const#v1")
 }
 
 ///|
 /// diff2c_const
 fn step_675() -> Unit raise {
-  diff2c_const_v1_c.set(@sections.finalize_theorem(diff2c_const()))
+  thm_store.set("diff2c_const#v1", @sections.finalize_theorem(diff2c_const()))
 }
-
-///|
-let diff2c_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_const")
 
 ///|
 /// `Multivariate_taylor.diff2c_const`
 pub fn diff2c_const_v1() -> @kernel.Thm {
-  diff2c_const_v1_c.get()
+  thm_store.get("diff2c_const#v1")
 }
 
 ///|
 /// diff2c_domain_const
 fn step_676() -> Unit raise {
-  diff2c_domain_const_v1_c.set(@sections.finalize_theorem(diff2c_domain_const()))
+  thm_store.set("diff2c_domain_const#v1", @sections.finalize_theorem(diff2c_domain_const()))
 }
-
-///|
-let diff2c_domain_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_const")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_const`
 pub fn diff2c_domain_const_v1() -> @kernel.Thm {
-  diff2c_domain_const_v1_c.get()
+  thm_store.get("diff2c_domain_const#v1")
 }
 
 ///|
 /// partial_x_lemma
 fn step_677() -> Unit raise {
-  partial_x_lemma_v1_c.set(@sections.finalize_theorem(partial_x_lemma()))
+  thm_store.set("partial_x_lemma#v1", @sections.finalize_theorem(partial_x_lemma()))
 }
-
-///|
-let partial_x_lemma_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_x_lemma")
 
 ///|
 /// `Multivariate_taylor.partial_x_lemma`
 pub fn partial_x_lemma_v1() -> @kernel.Thm {
-  partial_x_lemma_v1_c.get()
+  thm_store.get("partial_x_lemma#v1")
 }
 
 ///|
 /// partial_x
 fn step_678() -> Unit raise {
-  partial_x_v1_c.set(@sections.finalize_theorem(partial_x()))
+  thm_store.set("partial_x#v1", @sections.finalize_theorem(partial_x()))
 }
-
-///|
-let partial_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_x")
 
 ///|
 /// `Multivariate_taylor.partial_x`
 pub fn partial_x_v1() -> @kernel.Thm {
-  partial_x_v1_c.get()
+  thm_store.get("partial_x#v1")
 }
 
 ///|
 /// partial2_x
 fn step_679() -> Unit raise {
-  partial2_x_v1_c.set(@sections.finalize_theorem(partial2_x()))
+  thm_store.set("partial2_x#v1", @sections.finalize_theorem(partial2_x()))
 }
-
-///|
-let partial2_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial2_x")
 
 ///|
 /// `Multivariate_taylor.partial2_x`
 pub fn partial2_x_v1() -> @kernel.Thm {
-  partial2_x_v1_c.get()
+  thm_store.get("partial2_x#v1")
 }
 
 ///|
 /// diff2_x
 fn step_680() -> Unit raise {
-  diff2_x_v1_c.set(@sections.finalize_theorem(diff2_x()))
+  thm_store.set("diff2_x#v1", @sections.finalize_theorem(diff2_x()))
 }
-
-///|
-let diff2_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_x")
 
 ///|
 /// `Multivariate_taylor.diff2_x`
 pub fn diff2_x_v1() -> @kernel.Thm {
-  diff2_x_v1_c.get()
+  thm_store.get("diff2_x#v1")
 }
 
 ///|
 /// diff2_domain_x
 fn step_681() -> Unit raise {
-  diff2_domain_x_v1_c.set(@sections.finalize_theorem(diff2_domain_x()))
+  thm_store.set("diff2_domain_x#v1", @sections.finalize_theorem(diff2_domain_x()))
 }
-
-///|
-let diff2_domain_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_domain_x")
 
 ///|
 /// `Multivariate_taylor.diff2_domain_x`
 pub fn diff2_domain_x_v1() -> @kernel.Thm {
-  diff2_domain_x_v1_c.get()
+  thm_store.get("diff2_domain_x#v1")
 }
 
 ///|
 /// diff2c_x
 fn step_682() -> Unit raise {
-  diff2c_x_v1_c.set(@sections.finalize_theorem(diff2c_x()))
+  thm_store.set("diff2c_x#v1", @sections.finalize_theorem(diff2c_x()))
 }
-
-///|
-let diff2c_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_x")
 
 ///|
 /// `Multivariate_taylor.diff2c_x`
 pub fn diff2c_x_v1() -> @kernel.Thm {
-  diff2c_x_v1_c.get()
+  thm_store.get("diff2c_x#v1")
 }
 
 ///|
 /// diff2c_domain_x
 fn step_683() -> Unit raise {
-  diff2c_domain_x_v1_c.set(@sections.finalize_theorem(diff2c_domain_x()))
+  thm_store.set("diff2c_domain_x#v1", @sections.finalize_theorem(diff2c_domain_x()))
 }
-
-///|
-let diff2c_domain_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_x")
 
 ///|
 /// `Multivariate_taylor.diff2c_domain_x`
 pub fn diff2c_domain_x_v1() -> @kernel.Thm {
-  diff2c_domain_x_v1_c.get()
+  thm_store.get("diff2c_domain_x#v1")
 }
 
 ///|

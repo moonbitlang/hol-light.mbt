@@ -1,6 +1,9 @@
 // Translated from upstream Rqe/basic.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Rqe/basic")
+
+///|
 /// dest_beq
 fn step_1() -> Unit raise {
   let t1 = @term_syntax.parse_term("(op_eq : (Bool, Bool) -> Bool)")
@@ -55,16 +58,13 @@ fn step_4() -> Unit {
 ///|
 /// NEQ
 fn step_5() -> Unit raise {
-  neq_c.set(@pair.new_definition(@term_syntax.parse_term("(op_lt_gt : (_, _) -> Bool)((x : _), (y : _)) == !(x == y)")))
+  thm_store.set("NEQ", @pair.new_definition(@term_syntax.parse_term("(op_lt_gt : (_, _) -> Bool)((x : _), (y : _)) == !(x == y)")))
 }
-
-///|
-let neq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEQ")
 
 ///|
 /// `NEQ`
 pub fn neq() -> @kernel.Thm {
-  neq_c.get()
+  thm_store.get("NEQ")
 }
 
 ///|
@@ -99,31 +99,25 @@ pub fn mk_neq(x3 : @kernel.Term, x4 : @kernel.Term) -> @kernel.Term raise {
 ///|
 /// IMP_AND_THM
 fn step_7() -> Unit raise {
-  imp_and_thm_c.set(@class.taut(@term_syntax.parse_term("((p : Bool) → (q : Bool) → (r : Bool)) == (p && q → r)")))
+  thm_store.set("IMP_AND_THM", @class.taut(@term_syntax.parse_term("((p : Bool) → (q : Bool) → (r : Bool)) == (p && q → r)")))
 }
-
-///|
-let imp_and_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_AND_THM")
 
 ///|
 /// `IMP_AND_THM`
 pub fn imp_and_thm() -> @kernel.Thm {
-  imp_and_thm_c.get()
+  thm_store.get("IMP_AND_THM")
 }
 
 ///|
 /// AND_IMP_THM
 fn step_8() -> Unit raise {
-  and_imp_thm_c.set(@class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool) → (r : Bool)) == (p → q → r)")))
+  thm_store.set("AND_IMP_THM", @class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool) → (r : Bool)) == (p → q → r)")))
 }
-
-///|
-let and_imp_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AND_IMP_THM")
 
 ///|
 /// `AND_IMP_THM`
 pub fn and_imp_thm() -> @kernel.Thm {
-  and_imp_thm_c.get()
+  thm_store.get("AND_IMP_THM")
 }
 
 ///|

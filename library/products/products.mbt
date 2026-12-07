@@ -1,6 +1,9 @@
 // Translated from upstream Library/products.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/products")
+
+///|
 /// Library/products.ml:5
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -12,7 +15,7 @@ fn step_2() -> Unit raise {
   let t1 = @simp.rewrite_tac(
     @list.List([@iterate.nproduct(), @iterate.iterate_support()]),
   )
-  nproduct_support_c.set(
+  thm_store.set("NPRODUCT_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ s : (_) -> Bool, nproduct(support(op_star, f, s), f) == nproduct(s, f)"),
       t1,
@@ -21,14 +24,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let nproduct_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_SUPPORT",
-)
-
-///|
 /// `NPRODUCT_SUPPORT`
 pub fn nproduct_support() -> @kernel.Thm {
-  nproduct_support_c.get()
+  thm_store.get("NPRODUCT_SUPPORT")
 }
 
 ///|
@@ -41,7 +39,7 @@ fn step_3() -> Unit raise {
       @iterate.monoidal_mul(),
     ]),
   )
-  nproduct_union_c.set(
+  thm_store.set("NPRODUCT_UNION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, FINITE(s) && FINITE(t) && DISJOINT(s, t) → nproduct(UNION(s, t), f) == nproduct(s, f) * nproduct(t, f)"),
       t2,
@@ -50,12 +48,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let nproduct_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_UNION")
-
-///|
 /// `NPRODUCT_UNION`
 pub fn nproduct_union() -> @kernel.Thm {
-  nproduct_union_c.get()
+  thm_store.get("NPRODUCT_UNION")
 }
 
 ///|
@@ -72,7 +67,7 @@ fn step_4() -> Unit raise {
     ),
     t4,
   )
-  nproduct_image_c.set(
+  thm_store.set("NPRODUCT_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, ∀ g : (_) -> Num, ∀ s : (_) -> Bool, (∀ x : _, ∀ y : _, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) → nproduct(IMAGE(f, s), g) == nproduct(s, o(g, f))"),
       t5,
@@ -81,12 +76,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let nproduct_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_IMAGE")
-
-///|
 /// `NPRODUCT_IMAGE`
 pub fn nproduct_image() -> @kernel.Thm {
-  nproduct_image_c.get()
+  thm_store.get("NPRODUCT_IMAGE")
 }
 
 ///|
@@ -98,7 +90,7 @@ fn step_5() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.nproduct()])), t6),
     t7,
   )
-  nproduct_injection_c.set(
+  thm_store.set("NPRODUCT_INJECTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ p : (_) -> _, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → IN(p(x), s)) && (∀ x : _, ∀ y : _, IN(x, s) && IN(y, s) && p(x) == p(y) → x == y) → nproduct(s, o(f, p)) == nproduct(s, f)"),
       t8,
@@ -107,14 +99,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let nproduct_injection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_INJECTION",
-)
-
-///|
 /// `NPRODUCT_INJECTION`
 pub fn nproduct_injection() -> @kernel.Thm {
-  nproduct_injection_c.get()
+  thm_store.get("NPRODUCT_INJECTION")
 }
 
 ///|
@@ -129,7 +116,7 @@ fn step_6() -> Unit raise {
       @int.arith_rule(@term_syntax.parse_term("(x : Num) < x + 1")),
     ]),
   )
-  nproduct_add_split_c.set(
+  thm_store.set("NPRODUCT_ADD_SPLIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, ∀ p : Num, m <= n + 1 → nproduct(op_dot_dot(m, n + p), f) == nproduct(op_dot_dot(m, n), f) * nproduct(op_dot_dot(n + 1, n + p), f)"),
       t9,
@@ -138,14 +125,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let nproduct_add_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_ADD_SPLIT",
-)
-
-///|
 /// `NPRODUCT_ADD_SPLIT`
 pub fn nproduct_add_split() -> @kernel.Thm {
-  nproduct_add_split_c.get()
+  thm_store.get("NPRODUCT_ADD_SPLIT")
 }
 
 ///|
@@ -170,7 +152,7 @@ fn step_7() -> Unit raise {
     ),
     t11,
   )
-  nproduct_pos_lt_c.set(
+  thm_store.set("NPRODUCT_POS_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → 0 < f(x)) → 0 < nproduct(s, f)"),
       t12,
@@ -179,14 +161,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let nproduct_pos_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_POS_LT",
-)
-
-///|
 /// `NPRODUCT_POS_LT`
 pub fn nproduct_pos_lt() -> @kernel.Thm {
-  nproduct_pos_lt_c.get()
+  thm_store.get("NPRODUCT_POS_LT")
 }
 
 ///|
@@ -199,7 +176,7 @@ fn step_8() -> Unit raise {
       @iterate.in_numseg(),
     ]),
   )
-  nproduct_pos_lt_numseg_c.set(
+  thm_store.set("NPRODUCT_POS_LT_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, (∀ x : Num, m <= x && x <= n → 0 < f(x)) → 0 < nproduct(op_dot_dot(m, n), f)"),
       t13,
@@ -208,14 +185,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let nproduct_pos_lt_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_POS_LT_NUMSEG",
-)
-
-///|
 /// `NPRODUCT_POS_LT_NUMSEG`
 pub fn nproduct_pos_lt_numseg() -> @kernel.Thm {
-  nproduct_pos_lt_numseg_c.get()
+  thm_store.get("NPRODUCT_POS_LT_NUMSEG")
 }
 
 ///|
@@ -233,7 +205,7 @@ fn step_9() -> Unit raise {
     ),
     t14,
   )
-  nproduct_offset_c.set(
+  thm_store.set("NPRODUCT_OFFSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ p : Num, nproduct(op_dot_dot(m + p, (n : Num) + p), f) == nproduct(op_dot_dot(m, n), (i : Num) => f(i + p))"),
       t15,
@@ -242,14 +214,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let nproduct_offset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_OFFSET",
-)
-
-///|
 /// `NPRODUCT_OFFSET`
 pub fn nproduct_offset() -> @kernel.Thm {
-  nproduct_offset_c.get()
+  thm_store.get("NPRODUCT_OFFSET")
 }
 
 ///|
@@ -263,18 +230,15 @@ fn step_10() -> Unit raise {
       @arith.mult_clauses(),
     ]),
   )
-  nproduct_sing_c.set(
+  thm_store.set("NPRODUCT_SING",
     @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Num, ∀ x : _, nproduct({x}, f) == f(x)"), t16),
   )
 }
 
 ///|
-let nproduct_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_SING")
-
-///|
 /// `NPRODUCT_SING`
 pub fn nproduct_sing() -> @kernel.Thm {
-  nproduct_sing_c.get()
+  thm_store.get("NPRODUCT_SING")
 }
 
 ///|
@@ -283,20 +247,15 @@ fn step_11() -> Unit raise {
   let t17 = @simp.rewrite_tac(
     @list.List([@iterate.numseg_sing(), nproduct_sing()]),
   )
-  nproduct_sing_numseg_c.set(
+  thm_store.set("NPRODUCT_SING_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Num, ∀ n : Num, nproduct(op_dot_dot(n, n), f) == f(n)"), t17),
   )
 }
 
 ///|
-let nproduct_sing_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_SING_NUMSEG",
-)
-
-///|
 /// `NPRODUCT_SING_NUMSEG`
 pub fn nproduct_sing_numseg() -> @kernel.Thm {
-  nproduct_sing_numseg_c.get()
+  thm_store.get("NPRODUCT_SING_NUMSEG")
 }
 
 ///|
@@ -330,7 +289,7 @@ fn step_12() -> Unit raise {
     ),
     t20,
   )
-  nproduct_clauses_numseg_c.set(
+  thm_store.set("NPRODUCT_CLAUSES_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, nproduct(op_dot_dot(m, 0), (f : (Num) -> Num)) == (if m == 0 { f(0) } else { 1 })) && (∀ m : Num, ∀ n : Num, nproduct(op_dot_dot(m, SUC(n)), f) == (if m <= SUC(n) { nproduct(op_dot_dot(m, n), f) * f(SUC(n)) } else { nproduct(op_dot_dot(m, n), f) }))"),
       t21,
@@ -339,14 +298,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let nproduct_clauses_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_CLAUSES_NUMSEG",
-)
-
-///|
 /// `NPRODUCT_CLAUSES_NUMSEG`
 pub fn nproduct_clauses_numseg() -> @kernel.Thm {
-  nproduct_clauses_numseg_c.get()
+  thm_store.get("NPRODUCT_CLAUSES_NUMSEG")
 }
 
 ///|
@@ -358,7 +312,7 @@ fn step_13() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.nproduct()])), t22),
     t23,
   )
-  nproduct_eq_c.set(
+  thm_store.set("NPRODUCT_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ g : (_) -> Num, ∀ s : (_) -> Bool, (∀ x : _, IN(x, s) → f(x) == g(x)) → nproduct(s, f) == nproduct(s, g)"),
       t24,
@@ -367,12 +321,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let nproduct_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_EQ")
-
-///|
 /// `NPRODUCT_EQ`
 pub fn nproduct_eq() -> @kernel.Thm {
-  nproduct_eq_c.get()
+  thm_store.get("NPRODUCT_EQ")
 }
 
 ///|
@@ -381,7 +332,7 @@ fn step_14() -> Unit raise {
   let t25 = @meson.meson_tac(
     @list.List([nproduct_eq(), @iterate.finite_numseg(), @iterate.in_numseg()]),
   )
-  nproduct_eq_numseg_c.set(
+  thm_store.set("NPRODUCT_EQ_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ g : (Num) -> Num, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == g(i)) → nproduct(op_dot_dot(m, n), f) == nproduct(op_dot_dot(m, n), g)"),
       t25,
@@ -390,14 +341,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let nproduct_eq_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_EQ_NUMSEG",
-)
-
-///|
 /// `NPRODUCT_EQ_NUMSEG`
 pub fn nproduct_eq_numseg() -> @kernel.Thm {
-  nproduct_eq_numseg_c.get()
+  thm_store.get("NPRODUCT_EQ_NUMSEG")
 }
 
 ///|
@@ -423,7 +369,7 @@ fn step_15() -> Unit raise {
     ),
     t27,
   )
-  nproduct_eq_0_c.set(
+  thm_store.set("NPRODUCT_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ s : (_) -> Bool, FINITE(s) → (nproduct(s, f) == 0) == (∃ x : _, IN(x, s) && f(x) == 0)"),
       t28,
@@ -432,12 +378,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let nproduct_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_EQ_0")
-
-///|
 /// `NPRODUCT_EQ_0`
 pub fn nproduct_eq_0() -> @kernel.Thm {
-  nproduct_eq_0_c.get()
+  thm_store.get("NPRODUCT_EQ_0")
 }
 
 ///|
@@ -451,7 +394,7 @@ fn step_16() -> Unit raise {
       @equal.gsym(@theorems.conj_assoc()),
     ]),
   )
-  nproduct_eq_0_numseg_c.set(
+  thm_store.set("NPRODUCT_EQ_0_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, (nproduct(op_dot_dot(m, n), f) == 0) == (∃ x : Num, m <= x && x <= n && f(x) == 0)"),
       t29,
@@ -460,14 +403,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let nproduct_eq_0_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_EQ_0_NUMSEG",
-)
-
-///|
 /// `NPRODUCT_EQ_0_NUMSEG`
 pub fn nproduct_eq_0_numseg() -> @kernel.Thm {
-  nproduct_eq_0_numseg_c.get()
+  thm_store.get("NPRODUCT_EQ_0_NUMSEG")
 }
 
 ///|
@@ -479,7 +417,7 @@ fn step_17() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t30),
     t31,
   )
-  nproduct_restrict_c.set(
+  thm_store.set("NPRODUCT_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ s : (_) -> Bool, FINITE(s) → nproduct(s, (i : _) => if IN(i, s) { f(i) } else { 1 }) == nproduct(s, f)"),
       t32,
@@ -488,14 +426,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let nproduct_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_RESTRICT",
-)
-
-///|
 /// `NPRODUCT_RESTRICT`
 pub fn nproduct_restrict() -> @kernel.Thm {
-  nproduct_restrict_c.get()
+  thm_store.get("NPRODUCT_RESTRICT")
 }
 
 ///|
@@ -512,7 +445,7 @@ fn step_18() -> Unit raise {
     ),
     t34,
   )
-  nproduct_restrict_set_c.set(
+  thm_store.set("NPRODUCT_RESTRICT_SET",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ s : (A) -> Bool, ∀ f : (A) -> Num, nproduct({(i : A) | IN(i, s) && P(i)}, f) == nproduct(s, (i : A) => if P(i) { f(i) } else { 1 })"),
       t35,
@@ -521,14 +454,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let nproduct_restrict_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_RESTRICT_SET",
-)
-
-///|
 /// `NPRODUCT_RESTRICT_SET`
 pub fn nproduct_restrict_set() -> @kernel.Thm {
-  nproduct_restrict_set_c.get()
+  thm_store.get("NPRODUCT_RESTRICT_SET")
 }
 
 ///|
@@ -557,7 +485,7 @@ fn step_19() -> Unit raise {
     ),
     t38,
   )
-  nproduct_le_c.set(
+  thm_store.set("NPRODUCT_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → f(x) <= (g : (_) -> Num)(x)) → nproduct(s, f) <= nproduct(s, g)"),
       t39,
@@ -566,12 +494,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let nproduct_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_LE")
-
-///|
 /// `NPRODUCT_LE`
 pub fn nproduct_le() -> @kernel.Thm {
-  nproduct_le_c.get()
+  thm_store.get("NPRODUCT_LE")
 }
 
 ///|
@@ -580,7 +505,7 @@ fn step_20() -> Unit raise {
   let t40 = @simp.simp_tac(
     @list.List([nproduct_le(), @iterate.finite_numseg(), @iterate.in_numseg()]),
   )
-  nproduct_le_numseg_c.set(
+  thm_store.set("NPRODUCT_LE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) <= (g : (Num) -> Num)(i)) → nproduct(op_dot_dot(m, n), f) <= nproduct(op_dot_dot(m, n), g)"),
       t40,
@@ -589,14 +514,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let nproduct_le_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_LE_NUMSEG",
-)
-
-///|
 /// `NPRODUCT_LE_NUMSEG`
 pub fn nproduct_le_numseg() -> @kernel.Thm {
-  nproduct_le_numseg_c.get()
+  thm_store.get("NPRODUCT_LE_NUMSEG")
 }
 
 ///|
@@ -611,7 +531,7 @@ fn step_21() -> Unit raise {
     ),
     t41,
   )
-  nproduct_eq_1_c.set(
+  thm_store.set("NPRODUCT_EQ_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == 1) → nproduct(s, f) == 1"),
       t42,
@@ -620,19 +540,16 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let nproduct_eq_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_EQ_1")
-
-///|
 /// `NPRODUCT_EQ_1`
 pub fn nproduct_eq_1() -> @kernel.Thm {
-  nproduct_eq_1_c.get()
+  thm_store.get("NPRODUCT_EQ_1")
 }
 
 ///|
 /// NPRODUCT_EQ_1_NUMSEG
 fn step_22() -> Unit raise {
   let t43 = @simp.simp_tac(@list.List([nproduct_eq_1(), @iterate.in_numseg()]))
-  nproduct_eq_1_numseg_c.set(
+  thm_store.set("NPRODUCT_EQ_1_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == 1) → nproduct(op_dot_dot(m, n), f) == 1"),
       t43,
@@ -641,14 +558,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let nproduct_eq_1_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_EQ_1_NUMSEG",
-)
-
-///|
 /// `NPRODUCT_EQ_1_NUMSEG`
 pub fn nproduct_eq_1_numseg() -> @kernel.Thm {
-  nproduct_eq_1_numseg_c.get()
+  thm_store.get("NPRODUCT_EQ_1_NUMSEG")
 }
 
 ///|
@@ -670,7 +582,7 @@ fn step_23() -> Unit raise {
     ),
     t46,
   )
-  nproduct_mul_gen_c.set(
+  thm_store.set("NPRODUCT_MUL_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ g : (_) -> Num, ∀ s : (_) -> Bool, FINITE({(x : _) | IN(x, s) && !(f(x) == 1)}) && FINITE({(x : _) | IN(x, s) && !(g(x) == 1)}) → nproduct(s, (x : _) => f(x) * g(x)) == nproduct(s, f) * nproduct(s, g)"),
       t47,
@@ -679,14 +591,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let nproduct_mul_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_MUL_GEN",
-)
-
-///|
 /// `NPRODUCT_MUL_GEN`
 pub fn nproduct_mul_gen() -> @kernel.Thm {
-  nproduct_mul_gen_c.get()
+  thm_store.get("NPRODUCT_MUL_GEN")
 }
 
 ///|
@@ -707,7 +614,7 @@ fn step_24() -> Unit raise {
     ),
     t49,
   )
-  nproduct_mul_c.set(
+  thm_store.set("NPRODUCT_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ g : (_) -> Num, ∀ s : (_) -> Bool, FINITE(s) → nproduct(s, (x : _) => f(x) * g(x)) == nproduct(s, f) * nproduct(s, g)"),
       t50,
@@ -716,12 +623,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let nproduct_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_MUL")
-
-///|
 /// `NPRODUCT_MUL`
 pub fn nproduct_mul() -> @kernel.Thm {
-  nproduct_mul_c.get()
+  thm_store.get("NPRODUCT_MUL")
 }
 
 ///|
@@ -730,7 +634,7 @@ fn step_25() -> Unit raise {
   let t51 = @simp.simp_tac(
     @list.List([nproduct_mul(), @iterate.finite_numseg()]),
   )
-  nproduct_mul_numseg_c.set(
+  thm_store.set("NPRODUCT_MUL_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ g : (Num) -> Num, ∀ m : Num, ∀ n : Num, nproduct(op_dot_dot(m, n), (x : Num) => f(x) * g(x)) == nproduct(op_dot_dot(m, n), f) * nproduct(op_dot_dot(m, n), g)"),
       t51,
@@ -739,14 +643,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let nproduct_mul_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_MUL_NUMSEG",
-)
-
-///|
 /// `NPRODUCT_MUL_NUMSEG`
 pub fn nproduct_mul_numseg() -> @kernel.Thm {
-  nproduct_mul_numseg_c.get()
+  thm_store.get("NPRODUCT_MUL_NUMSEG")
 }
 
 ///|
@@ -762,7 +661,7 @@ fn step_26() -> Unit raise {
     ),
     t52,
   )
-  nproduct_const_c.set(
+  thm_store.set("NPRODUCT_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Num, ∀ s : (_) -> Bool, FINITE(s) → nproduct(s, (x : _) => c) == EXP(c, CARD(s))"),
       t53,
@@ -771,12 +670,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let nproduct_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_CONST")
-
-///|
 /// `NPRODUCT_CONST`
 pub fn nproduct_const() -> @kernel.Thm {
-  nproduct_const_c.get()
+  thm_store.get("NPRODUCT_CONST")
 }
 
 ///|
@@ -789,7 +685,7 @@ fn step_27() -> Unit raise {
       @iterate.finite_numseg(),
     ]),
   )
-  nproduct_const_numseg_c.set(
+  thm_store.set("NPRODUCT_CONST_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Num, ∀ m : Num, ∀ n : Num, nproduct(op_dot_dot(m, n), (x : Num) => c) == EXP(c, n + 1 - m)"),
       t54,
@@ -798,14 +694,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let nproduct_const_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_CONST_NUMSEG",
-)
-
-///|
 /// `NPRODUCT_CONST_NUMSEG`
 pub fn nproduct_const_numseg() -> @kernel.Thm {
-  nproduct_const_numseg_c.get()
+  thm_store.get("NPRODUCT_CONST_NUMSEG")
 }
 
 ///|
@@ -818,7 +709,7 @@ fn step_28() -> Unit raise {
       @iterate.finite_numseg(),
     ]),
   )
-  nproduct_const_numseg_1_c.set(
+  thm_store.set("NPRODUCT_CONST_NUMSEG_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Num, ∀ n : Num, nproduct(op_dot_dot(1, n), (x : Num) => c) == EXP(c, n)"),
       t55,
@@ -827,32 +718,24 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let nproduct_const_numseg_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_CONST_NUMSEG_1",
-)
-
-///|
 /// `NPRODUCT_CONST_NUMSEG_1`
 pub fn nproduct_const_numseg_1() -> @kernel.Thm {
-  nproduct_const_numseg_1_c.get()
+  thm_store.get("NPRODUCT_CONST_NUMSEG_1")
 }
 
 ///|
 /// NPRODUCT_ONE
 fn step_29() -> Unit raise {
   let t56 = @simp.simp_tac(@list.List([nproduct_eq_1()]))
-  nproduct_one_c.set(
+  thm_store.set("NPRODUCT_ONE",
     @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, nproduct(s, (n : _) => 1) == 1"), t56),
   )
 }
 
 ///|
-let nproduct_one_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_ONE")
-
-///|
 /// `NPRODUCT_ONE`
 pub fn nproduct_one() -> @kernel.Thm {
-  nproduct_one_c.get()
+  thm_store.get("NPRODUCT_ONE")
 }
 
 ///|
@@ -940,7 +823,7 @@ fn step_30() -> Unit raise {
     ),
     t65,
   )
-  nproduct_closed_c.set(
+  thm_store.set("NPRODUCT_CLOSED",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, ∀ f : (A) -> Num, ∀ s : (A) -> Bool, P(1) && (∀ x : Num, ∀ y : Num, P(x) && P(y) → P(x * y)) && (∀ a : A, IN(a, s) → P(f(a))) → P(nproduct(s, f))"),
       t66,
@@ -949,14 +832,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let nproduct_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_CLOSED",
-)
-
-///|
 /// `NPRODUCT_CLOSED`
 pub fn nproduct_closed() -> @kernel.Thm {
-  nproduct_closed_c.get()
+  thm_store.get("NPRODUCT_CLOSED")
 }
 
 ///|
@@ -992,7 +870,7 @@ fn step_31() -> Unit raise {
     ),
     t71,
   )
-  nproduct_related_c.set(
+  thm_store.set("NPRODUCT_RELATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (Num, Num) -> Bool, ∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, R(1, 1) && (∀ m : Num, ∀ n : Num, ∀ m' : Num, ∀ n' : Num, R(m, n) && R(m', n') → R(m * m', n * n')) && FINITE(s) && (∀ i : A, IN(i, s) → R(f(i), g(i))) → R(nproduct(s, f), nproduct(s, g))"),
       t72,
@@ -1001,14 +879,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let nproduct_related_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_RELATED",
-)
-
-///|
 /// `NPRODUCT_RELATED`
 pub fn nproduct_related() -> @kernel.Thm {
-  nproduct_related_c.get()
+  thm_store.get("NPRODUCT_RELATED")
 }
 
 ///|
@@ -1096,7 +969,7 @@ fn step_32() -> Unit raise {
     ),
     t81,
   )
-  nproduct_closed_nonempty_c.set(
+  thm_store.set("NPRODUCT_CLOSED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, ∀ f : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && (∀ x : Num, ∀ y : Num, P(x) && P(y) → P(x * y)) && (∀ a : A, IN(a, s) → P(f(a))) → P(nproduct(s, f))"),
       t82,
@@ -1105,14 +978,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let nproduct_closed_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_CLOSED_NONEMPTY",
-)
-
-///|
 /// `NPRODUCT_CLOSED_NONEMPTY`
 pub fn nproduct_closed_nonempty() -> @kernel.Thm {
-  nproduct_closed_nonempty_c.get()
+  thm_store.get("NPRODUCT_CLOSED_NONEMPTY")
 }
 
 ///|
@@ -1150,7 +1018,7 @@ fn step_33() -> Unit raise {
     ),
     t87,
   )
-  nproduct_related_nonempty_c.set(
+  thm_store.set("NPRODUCT_RELATED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (Num, Num) -> Bool, ∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, (∀ m : Num, ∀ n : Num, ∀ m' : Num, ∀ n' : Num, R(m, n) && R(m', n') → R(m * m', n * n')) && FINITE(s) && !(s == {}) && (∀ i : A, IN(i, s) → R(f(i), g(i))) → R(nproduct(s, f), nproduct(s, g))"),
       t88,
@@ -1159,14 +1027,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let nproduct_related_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_RELATED_NONEMPTY",
-)
-
-///|
 /// `NPRODUCT_RELATED_NONEMPTY`
 pub fn nproduct_related_nonempty() -> @kernel.Thm {
-  nproduct_related_nonempty_c.get()
+  thm_store.get("NPRODUCT_RELATED_NONEMPTY")
 }
 
 ///|
@@ -1199,7 +1062,7 @@ fn step_34() -> Unit raise {
     ),
     t95,
   )
-  cong_nproduct_c.set(
+  thm_store.set("CONG_NPRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → op_eq_eq(f(x), g(x), mod(n))) → op_eq_eq(nproduct(s, f), nproduct(s, g), mod(n))"),
       t96,
@@ -1208,12 +1071,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let cong_nproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_NPRODUCT")
-
-///|
 /// `CONG_NPRODUCT`
 pub fn cong_nproduct() -> @kernel.Thm {
-  cong_nproduct_c.get()
+  thm_store.get("CONG_NPRODUCT")
 }
 
 ///|
@@ -1230,7 +1090,7 @@ fn step_35() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  nproduct_clauses_left_c.set(
+  thm_store.set("NPRODUCT_CLAUSES_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, m <= n → nproduct(op_dot_dot(m, n), f) == f(m) * nproduct(op_dot_dot(m + 1, n), f)"),
       t97,
@@ -1239,14 +1099,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let nproduct_clauses_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_CLAUSES_LEFT",
-)
-
-///|
 /// `NPRODUCT_CLAUSES_LEFT`
 pub fn nproduct_clauses_left() -> @kernel.Thm {
-  nproduct_clauses_left_c.get()
+  thm_store.get("NPRODUCT_CLAUSES_LEFT")
 }
 
 ///|
@@ -1262,7 +1117,7 @@ fn step_36() -> Unit raise {
     ),
     t98,
   )
-  nproduct_clauses_right_c.set(
+  thm_store.set("NPRODUCT_CLAUSES_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, 0 < n && m <= n → nproduct(op_dot_dot(m, n), f) == nproduct(op_dot_dot(m, n - 1), f) * f(n)"),
       t99,
@@ -1271,14 +1126,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let nproduct_clauses_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_CLAUSES_RIGHT",
-)
-
-///|
 /// `NPRODUCT_CLAUSES_RIGHT`
 pub fn nproduct_clauses_right() -> @kernel.Thm {
-  nproduct_clauses_right_c.get()
+  thm_store.get("NPRODUCT_CLAUSES_RIGHT")
 }
 
 ///|
@@ -1292,7 +1142,7 @@ fn step_37() -> Unit raise {
       @iterate.monoidal_mul(),
     ]),
   )
-  nproduct_superset_c.set(
+  thm_store.set("NPRODUCT_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, SUBSET(u, v) && (∀ x : A, IN(x, v) && !IN(x, u) → f(x) == 1) → nproduct(v, f) == nproduct(u, f)"),
       t100,
@@ -1301,14 +1151,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let nproduct_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_SUPERSET",
-)
-
-///|
 /// `NPRODUCT_SUPERSET`
 pub fn nproduct_superset() -> @kernel.Thm {
-  nproduct_superset_c.get()
+  thm_store.get("NPRODUCT_SUPERSET")
 }
 
 ///|
@@ -1323,7 +1168,7 @@ fn step_38() -> Unit raise {
     ),
     t102,
   )
-  nproduct_univ_c.set(
+  thm_store.set("NPRODUCT_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, SUBSET(support(op_star, f, UNIV), s) → nproduct(s, f) == nproduct(UNIV, f)"),
       t103,
@@ -1332,12 +1177,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let nproduct_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_UNIV")
-
-///|
 /// `NPRODUCT_UNIV`
 pub fn nproduct_univ() -> @kernel.Thm {
-  nproduct_univ_c.get()
+  thm_store.get("NPRODUCT_UNIV")
 }
 
 ///|
@@ -1352,7 +1194,7 @@ fn step_39() -> Unit raise {
     ),
     t104,
   )
-  nproduct_pair_c.set(
+  thm_store.set("NPRODUCT_PAIR",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, nproduct(op_dot_dot(2 * m, 2 * n + 1), f) == nproduct(op_dot_dot(m, n), (i : Num) => f(2 * i) * f(2 * i + 1))"),
       t105,
@@ -1361,12 +1203,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let nproduct_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_PAIR")
-
-///|
 /// `NPRODUCT_PAIR`
 pub fn nproduct_pair() -> @kernel.Thm {
-  nproduct_pair_c.get()
+  thm_store.get("NPRODUCT_PAIR")
 }
 
 ///|
@@ -1392,7 +1231,7 @@ fn step_40() -> Unit raise {
     ),
     t111,
   )
-  nproduct_reflect_c.set(
+  thm_store.set("NPRODUCT_REFLECT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : (Num) -> Num, ∀ m : Num, ∀ n : Num, nproduct(op_dot_dot(m, n), x) == (if n < m { 1 } else { nproduct(op_dot_dot(0, n - m), (i : Num) => x(n - i)) })"),
       t112,
@@ -1401,14 +1240,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let nproduct_reflect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_REFLECT",
-)
-
-///|
 /// `NPRODUCT_REFLECT`
 pub fn nproduct_reflect() -> @kernel.Thm {
-  nproduct_reflect_c.get()
+  thm_store.get("NPRODUCT_REFLECT")
 }
 
 ///|
@@ -1421,7 +1255,7 @@ fn step_41() -> Unit raise {
       @iterate.monoidal_mul(),
     ]),
   )
-  nproduct_delete_c.set(
+  thm_store.set("NPRODUCT_DELETE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Num, ∀ s : (_) -> Bool, ∀ a : _, FINITE(s) && IN(a, s) → f(a) * nproduct(DELETE(s, a), f) == nproduct(s, f)"),
       t113,
@@ -1430,14 +1264,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let nproduct_delete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NPRODUCT_DELETE",
-)
-
-///|
 /// `NPRODUCT_DELETE`
 pub fn nproduct_delete() -> @kernel.Thm {
-  nproduct_delete_c.get()
+  thm_store.get("NPRODUCT_DELETE")
 }
 
 ///|
@@ -1458,7 +1287,7 @@ fn step_42() -> Unit raise {
     ),
     t114,
   )
-  nproduct_fact_c.set(
+  thm_store.set("NPRODUCT_FACT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, nproduct(op_dot_dot(1, n), (m : Num) => m) == FACT(n)"),
       t115,
@@ -1467,12 +1296,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let nproduct_fact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_FACT")
-
-///|
 /// `NPRODUCT_FACT`
 pub fn nproduct_fact() -> @kernel.Thm {
-  nproduct_fact_c.get()
+  thm_store.get("NPRODUCT_FACT")
 }
 
 ///|
@@ -1487,7 +1313,7 @@ fn step_43() -> Unit raise {
     ),
     t116,
   )
-  nproduct_delta_c.set(
+  thm_store.set("NPRODUCT_DELTA",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (_) -> Bool, ∀ a : _, nproduct(s, (x : _) => if x == a { (b : Num) } else { 1 }) == (if IN(a, s) { b } else { 1 })"),
       t117,
@@ -1496,12 +1322,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let nproduct_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_DELTA")
-
-///|
 /// `NPRODUCT_DELTA`
 pub fn nproduct_delta() -> @kernel.Thm {
-  nproduct_delta_c.get()
+  thm_store.get("NPRODUCT_DELTA")
 }
 
 ///|
@@ -1523,7 +1346,7 @@ fn step_44() -> Unit raise {
     ),
     t119,
   )
-  exp_nsum_c.set(
+  thm_store.set("EXP_NSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) → EXP(m, nsum(s, n)) == nproduct(s, (i : A) => EXP(m, n(i)))"),
       t120,
@@ -1532,12 +1355,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let exp_nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXP_NSUM")
-
-///|
 /// `EXP_NSUM`
 pub fn exp_nsum() -> @kernel.Thm {
-  exp_nsum_c.get()
+  thm_store.get("EXP_NSUM")
 }
 
 ///|
@@ -2108,7 +1928,7 @@ fn step_45() -> Unit raise {
     ),
     t189,
   )
-  has_size_cart_c.set(
+  thm_store.set("HAS_SIZE_CART",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num, A) -> Bool, ∀ m : (Num) -> Num, (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (HAS_SIZE : ((A) -> Bool, Num) -> Bool)({(x : A) | P(i, x)}, m(i))) → (HAS_SIZE : ((Cart[A, N]) -> Bool, Num) -> Bool)({(v : Cart[A, N]) | ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → P(i, (op_dollar : (Cart[A, N], Num) -> A)(v, i))}, (nproduct : ((Num) -> Bool, (Num) -> Num) -> Num)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), m))"),
       t190,
@@ -2117,12 +1937,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let has_size_cart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_CART")
-
-///|
 /// `HAS_SIZE_CART`
 pub fn has_size_cart() -> @kernel.Thm {
-  has_size_cart_c.get()
+  thm_store.get("HAS_SIZE_CART")
 }
 
 ///|
@@ -2145,7 +1962,7 @@ fn step_46() -> Unit raise {
     ),
     t193,
   )
-  card_cart_c.set(
+  thm_store.set("CARD_CART",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num, A) -> Bool, (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (FINITE : ((A) -> Bool) -> Bool)({(x : A) | P(i, x)})) → (CARD : ((Cart[A, N]) -> Bool) -> Num)({(v : Cart[A, N]) | ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → P(i, (op_dollar : (Cart[A, N], Num) -> A)(v, i))}) == (nproduct : ((Num) -> Bool, (Num) -> Num) -> Num)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (CARD : ((A) -> Bool) -> Num)({(x : A) | P(i, x)}))"),
       t194,
@@ -2154,12 +1971,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let card_cart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_CART")
-
-///|
 /// `CARD_CART`
 pub fn card_cart() -> @kernel.Thm {
-  card_cart_c.get()
+  thm_store.get("CARD_CART")
 }
 
 ///|
@@ -2186,7 +2000,7 @@ fn step_48() -> Unit raise {
   let t198 = @simp.rewrite_tac(
     @list.List([@iterate.iproduct(), @iterate.iterate_support()]),
   )
-  iproduct_support_c.set(
+  thm_store.set("IPRODUCT_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ s : (_) -> Bool, iproduct(support(op_star, f, s), f) == iproduct(s, f)"),
       t198,
@@ -2195,14 +2009,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let iproduct_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_SUPPORT",
-)
-
-///|
 /// `IPRODUCT_SUPPORT`
 pub fn iproduct_support() -> @kernel.Thm {
-  iproduct_support_c.get()
+  thm_store.get("IPRODUCT_SUPPORT")
 }
 
 ///|
@@ -2215,7 +2024,7 @@ fn step_49() -> Unit raise {
       @iterate.monoidal_int_mul(),
     ]),
   )
-  iproduct_union_c.set(
+  thm_store.set("IPRODUCT_UNION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, FINITE(s) && FINITE(t) && DISJOINT(s, t) → iproduct(UNION(s, t), f) == iproduct(s, f) * iproduct(t, f)"),
       t199,
@@ -2224,12 +2033,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let iproduct_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_UNION")
-
-///|
 /// `IPRODUCT_UNION`
 pub fn iproduct_union() -> @kernel.Thm {
-  iproduct_union_c.get()
+  thm_store.get("IPRODUCT_UNION")
 }
 
 ///|
@@ -2249,7 +2055,7 @@ fn step_50() -> Unit raise {
     ),
     t201,
   )
-  iproduct_image_c.set(
+  thm_store.set("IPRODUCT_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, ∀ g : (_) -> Int, ∀ s : (_) -> Bool, (∀ x : _, ∀ y : _, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) → iproduct(IMAGE(f, s), g) == iproduct(s, o(g, f))"),
       t202,
@@ -2258,12 +2064,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let iproduct_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_IMAGE")
-
-///|
 /// `IPRODUCT_IMAGE`
 pub fn iproduct_image() -> @kernel.Thm {
-  iproduct_image_c.get()
+  thm_store.get("IPRODUCT_IMAGE")
 }
 
 ///|
@@ -2278,7 +2081,7 @@ fn step_51() -> Unit raise {
     ),
     t204,
   )
-  iproduct_injection_c.set(
+  thm_store.set("IPRODUCT_INJECTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ p : (_) -> _, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → IN(p(x), s)) && (∀ x : _, ∀ y : _, IN(x, s) && IN(y, s) && p(x) == p(y) → x == y) → iproduct(s, o(f, p)) == iproduct(s, f)"),
       t205,
@@ -2287,14 +2090,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let iproduct_injection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_INJECTION",
-)
-
-///|
 /// `IPRODUCT_INJECTION`
 pub fn iproduct_injection() -> @kernel.Thm {
-  iproduct_injection_c.get()
+  thm_store.get("IPRODUCT_INJECTION")
 }
 
 ///|
@@ -2309,7 +2107,7 @@ fn step_52() -> Unit raise {
       @int.arith_rule(@term_syntax.parse_term("(x : Num) < x + 1")),
     ]),
   )
-  iproduct_add_split_c.set(
+  thm_store.set("IPRODUCT_ADD_SPLIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, ∀ p : Num, m <= n + 1 → iproduct(op_dot_dot(m, n + p), f) == iproduct(op_dot_dot(m, n), f) * iproduct(op_dot_dot(n + 1, n + p), f)"),
       t206,
@@ -2318,14 +2116,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let iproduct_add_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_ADD_SPLIT",
-)
-
-///|
 /// `IPRODUCT_ADD_SPLIT`
 pub fn iproduct_add_split() -> @kernel.Thm {
-  iproduct_add_split_c.get()
+  thm_store.get("IPRODUCT_ADD_SPLIT")
 }
 
 ///|
@@ -2350,7 +2143,7 @@ fn step_53() -> Unit raise {
     ),
     t208,
   )
-  iproduct_pos_le_c.set(
+  thm_store.set("IPRODUCT_POS_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → int_of_num(0) <= f(x)) → int_of_num(0) <= iproduct(s, f)"),
       t209,
@@ -2359,14 +2152,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let iproduct_pos_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_POS_LE",
-)
-
-///|
 /// `IPRODUCT_POS_LE`
 pub fn iproduct_pos_le() -> @kernel.Thm {
-  iproduct_pos_le_c.get()
+  thm_store.get("IPRODUCT_POS_LE")
 }
 
 ///|
@@ -2379,7 +2167,7 @@ fn step_54() -> Unit raise {
       @iterate.in_numseg(),
     ]),
   )
-  iproduct_pos_le_numseg_c.set(
+  thm_store.set("IPRODUCT_POS_LE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, (∀ x : Num, m <= x && x <= n → int_of_num(0) <= f(x)) → int_of_num(0) <= iproduct(op_dot_dot(m, n), f)"),
       t210,
@@ -2388,14 +2176,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let iproduct_pos_le_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_POS_LE_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_POS_LE_NUMSEG`
 pub fn iproduct_pos_le_numseg() -> @kernel.Thm {
-  iproduct_pos_le_numseg_c.get()
+  thm_store.get("IPRODUCT_POS_LE_NUMSEG")
 }
 
 ///|
@@ -2420,7 +2203,7 @@ fn step_55() -> Unit raise {
     ),
     t212,
   )
-  iproduct_pos_lt_c.set(
+  thm_store.set("IPRODUCT_POS_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → int_of_num(0) < f(x)) → int_of_num(0) < iproduct(s, f)"),
       t213,
@@ -2429,14 +2212,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let iproduct_pos_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_POS_LT",
-)
-
-///|
 /// `IPRODUCT_POS_LT`
 pub fn iproduct_pos_lt() -> @kernel.Thm {
-  iproduct_pos_lt_c.get()
+  thm_store.get("IPRODUCT_POS_LT")
 }
 
 ///|
@@ -2449,7 +2227,7 @@ fn step_56() -> Unit raise {
       @iterate.in_numseg(),
     ]),
   )
-  iproduct_pos_lt_numseg_c.set(
+  thm_store.set("IPRODUCT_POS_LT_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, (∀ x : Num, m <= x && x <= n → int_of_num(0) < f(x)) → int_of_num(0) < iproduct(op_dot_dot(m, n), f)"),
       t214,
@@ -2458,14 +2236,9 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let iproduct_pos_lt_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_POS_LT_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_POS_LT_NUMSEG`
 pub fn iproduct_pos_lt_numseg() -> @kernel.Thm {
-  iproduct_pos_lt_numseg_c.get()
+  thm_store.get("IPRODUCT_POS_LT_NUMSEG")
 }
 
 ///|
@@ -2483,7 +2256,7 @@ fn step_57() -> Unit raise {
     ),
     t215,
   )
-  iproduct_offset_c.set(
+  thm_store.set("IPRODUCT_OFFSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ p : Num, iproduct(op_dot_dot(m + p, (n : Num) + p), f) == iproduct(op_dot_dot(m, n), (i : Num) => f(i + p))"),
       t216,
@@ -2492,14 +2265,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let iproduct_offset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_OFFSET",
-)
-
-///|
 /// `IPRODUCT_OFFSET`
 pub fn iproduct_offset() -> @kernel.Thm {
-  iproduct_offset_c.get()
+  thm_store.get("IPRODUCT_OFFSET")
 }
 
 ///|
@@ -2513,18 +2281,15 @@ fn step_58() -> Unit raise {
       @int.int_mul_rid(),
     ]),
   )
-  iproduct_sing_c.set(
+  thm_store.set("IPRODUCT_SING",
     @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Int, ∀ x : _, iproduct({x}, f) == f(x)"), t217),
   )
 }
 
 ///|
-let iproduct_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_SING")
-
-///|
 /// `IPRODUCT_SING`
 pub fn iproduct_sing() -> @kernel.Thm {
-  iproduct_sing_c.get()
+  thm_store.get("IPRODUCT_SING")
 }
 
 ///|
@@ -2533,20 +2298,15 @@ fn step_59() -> Unit raise {
   let t218 = @simp.rewrite_tac(
     @list.List([@iterate.numseg_sing(), iproduct_sing()]),
   )
-  iproduct_sing_numseg_c.set(
+  thm_store.set("IPRODUCT_SING_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Int, ∀ n : Num, iproduct(op_dot_dot(n, n), f) == f(n)"), t218),
   )
 }
 
 ///|
-let iproduct_sing_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_SING_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_SING_NUMSEG`
 pub fn iproduct_sing_numseg() -> @kernel.Thm {
-  iproduct_sing_numseg_c.get()
+  thm_store.get("IPRODUCT_SING_NUMSEG")
 }
 
 ///|
@@ -2580,7 +2340,7 @@ fn step_60() -> Unit raise {
     ),
     t221,
   )
-  iproduct_clauses_numseg_c.set(
+  thm_store.set("IPRODUCT_CLAUSES_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, iproduct(op_dot_dot(m, 0), (f : (Num) -> Int)) == (if m == 0 { f(0) } else { int_of_num(1) })) && (∀ m : Num, ∀ n : Num, iproduct(op_dot_dot(m, SUC(n)), f) == (if m <= SUC(n) { iproduct(op_dot_dot(m, n), f) * f(SUC(n)) } else { iproduct(op_dot_dot(m, n), f) }))"),
       t222,
@@ -2589,14 +2349,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let iproduct_clauses_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_CLAUSES_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_CLAUSES_NUMSEG`
 pub fn iproduct_clauses_numseg() -> @kernel.Thm {
-  iproduct_clauses_numseg_c.get()
+  thm_store.get("IPRODUCT_CLAUSES_NUMSEG")
 }
 
 ///|
@@ -2611,7 +2366,7 @@ fn step_61() -> Unit raise {
     ),
     t224,
   )
-  iproduct_eq_c.set(
+  thm_store.set("IPRODUCT_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ g : (_) -> Int, ∀ s : (_) -> Bool, (∀ x : _, IN(x, s) → f(x) == g(x)) → iproduct(s, f) == iproduct(s, g)"),
       t225,
@@ -2620,12 +2375,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let iproduct_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_EQ")
-
-///|
 /// `IPRODUCT_EQ`
 pub fn iproduct_eq() -> @kernel.Thm {
-  iproduct_eq_c.get()
+  thm_store.get("IPRODUCT_EQ")
 }
 
 ///|
@@ -2634,7 +2386,7 @@ fn step_62() -> Unit raise {
   let t226 = @meson.meson_tac(
     @list.List([iproduct_eq(), @iterate.finite_numseg(), @iterate.in_numseg()]),
   )
-  iproduct_eq_numseg_c.set(
+  thm_store.set("IPRODUCT_EQ_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ g : (Num) -> Int, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == g(i)) → iproduct(op_dot_dot(m, n), f) == iproduct(op_dot_dot(m, n), g)"),
       t226,
@@ -2643,14 +2395,9 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let iproduct_eq_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_EQ_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_EQ_NUMSEG`
 pub fn iproduct_eq_numseg() -> @kernel.Thm {
-  iproduct_eq_numseg_c.get()
+  thm_store.get("IPRODUCT_EQ_NUMSEG")
 }
 
 ///|
@@ -2677,7 +2424,7 @@ fn step_63() -> Unit raise {
     ),
     t228,
   )
-  iproduct_eq_0_c.set(
+  thm_store.set("IPRODUCT_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ s : (_) -> Bool, FINITE(s) → (iproduct(s, f) == int_of_num(0)) == (∃ x : _, IN(x, s) && f(x) == int_of_num(0))"),
       t229,
@@ -2686,12 +2433,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-let iproduct_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_EQ_0")
-
-///|
 /// `IPRODUCT_EQ_0`
 pub fn iproduct_eq_0() -> @kernel.Thm {
-  iproduct_eq_0_c.get()
+  thm_store.get("IPRODUCT_EQ_0")
 }
 
 ///|
@@ -2705,7 +2449,7 @@ fn step_64() -> Unit raise {
       @equal.gsym(@theorems.conj_assoc()),
     ]),
   )
-  iproduct_eq_0_numseg_c.set(
+  thm_store.set("IPRODUCT_EQ_0_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, (iproduct(op_dot_dot(m, n), f) == int_of_num(0)) == (∃ x : Num, m <= x && x <= n && f(x) == int_of_num(0))"),
       t230,
@@ -2714,14 +2458,9 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let iproduct_eq_0_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_EQ_0_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_EQ_0_NUMSEG`
 pub fn iproduct_eq_0_numseg() -> @kernel.Thm {
-  iproduct_eq_0_numseg_c.get()
+  thm_store.get("IPRODUCT_EQ_0_NUMSEG")
 }
 
 ///|
@@ -2733,7 +2472,7 @@ fn step_65() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t231),
     t232,
   )
-  iproduct_restrict_c.set(
+  thm_store.set("IPRODUCT_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ s : (_) -> Bool, FINITE(s) → iproduct(s, (i : _) => if IN(i, s) { f(i) } else { int_of_num(1) }) == iproduct(s, f)"),
       t233,
@@ -2742,14 +2481,9 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-let iproduct_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_RESTRICT",
-)
-
-///|
 /// `IPRODUCT_RESTRICT`
 pub fn iproduct_restrict() -> @kernel.Thm {
-  iproduct_restrict_c.get()
+  thm_store.get("IPRODUCT_RESTRICT")
 }
 
 ///|
@@ -2769,7 +2503,7 @@ fn step_66() -> Unit raise {
     ),
     t235,
   )
-  iproduct_restrict_set_c.set(
+  thm_store.set("IPRODUCT_RESTRICT_SET",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ s : (A) -> Bool, ∀ f : (A) -> Int, iproduct({(i : A) | IN(i, s) && P(i)}, f) == iproduct(s, (i : A) => if P(i) { f(i) } else { int_of_num(1) })"),
       t236,
@@ -2778,14 +2512,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let iproduct_restrict_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_RESTRICT_SET",
-)
-
-///|
 /// `IPRODUCT_RESTRICT_SET`
 pub fn iproduct_restrict_set() -> @kernel.Thm {
-  iproduct_restrict_set_c.get()
+  thm_store.get("IPRODUCT_RESTRICT_SET")
 }
 
 ///|
@@ -2816,7 +2545,7 @@ fn step_67() -> Unit raise {
     ),
     t239,
   )
-  iproduct_le_c.set(
+  thm_store.set("IPRODUCT_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → int_of_num(0) <= f(x) && f(x) <= (g : (_) -> Int)(x)) → iproduct(s, f) <= iproduct(s, g)"),
       t240,
@@ -2825,12 +2554,9 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let iproduct_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_LE")
-
-///|
 /// `IPRODUCT_LE`
 pub fn iproduct_le() -> @kernel.Thm {
-  iproduct_le_c.get()
+  thm_store.get("IPRODUCT_LE")
 }
 
 ///|
@@ -2839,7 +2565,7 @@ fn step_68() -> Unit raise {
   let t241 = @simp.simp_tac(
     @list.List([iproduct_le(), @iterate.finite_numseg(), @iterate.in_numseg()]),
   )
-  iproduct_le_numseg_c.set(
+  thm_store.set("IPRODUCT_LE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → int_of_num(0) <= f(i) && f(i) <= (g : (Num) -> Int)(i)) → iproduct(op_dot_dot(m, n), f) <= iproduct(op_dot_dot(m, n), g)"),
       t241,
@@ -2848,14 +2574,9 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-let iproduct_le_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_LE_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_LE_NUMSEG`
 pub fn iproduct_le_numseg() -> @kernel.Thm {
-  iproduct_le_numseg_c.get()
+  thm_store.get("IPRODUCT_LE_NUMSEG")
 }
 
 ///|
@@ -2870,7 +2591,7 @@ fn step_69() -> Unit raise {
     ),
     t242,
   )
-  iproduct_eq_1_c.set(
+  thm_store.set("IPRODUCT_EQ_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Int, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == int_of_num(1)) → iproduct(s, f) == int_of_num(1)"),
       t243,
@@ -2879,19 +2600,16 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-let iproduct_eq_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_EQ_1")
-
-///|
 /// `IPRODUCT_EQ_1`
 pub fn iproduct_eq_1() -> @kernel.Thm {
-  iproduct_eq_1_c.get()
+  thm_store.get("IPRODUCT_EQ_1")
 }
 
 ///|
 /// IPRODUCT_EQ_1_NUMSEG
 fn step_70() -> Unit raise {
   let t244 = @simp.simp_tac(@list.List([iproduct_eq_1(), @iterate.in_numseg()]))
-  iproduct_eq_1_numseg_c.set(
+  thm_store.set("IPRODUCT_EQ_1_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == int_of_num(1)) → iproduct(op_dot_dot(m, n), f) == int_of_num(1)"),
       t244,
@@ -2900,14 +2618,9 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-let iproduct_eq_1_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_EQ_1_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_EQ_1_NUMSEG`
 pub fn iproduct_eq_1_numseg() -> @kernel.Thm {
-  iproduct_eq_1_numseg_c.get()
+  thm_store.get("IPRODUCT_EQ_1_NUMSEG")
 }
 
 ///|
@@ -2929,7 +2642,7 @@ fn step_71() -> Unit raise {
     ),
     t247,
   )
-  iproduct_mul_gen_c.set(
+  thm_store.set("IPRODUCT_MUL_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ g : (_) -> Int, ∀ s : (_) -> Bool, FINITE({(x : _) | IN(x, s) && !(f(x) == int_of_num(1))}) && FINITE({(x : _) | IN(x, s) && !(g(x) == int_of_num(1))}) → iproduct(s, (x : _) => f(x) * g(x)) == iproduct(s, f) * iproduct(s, g)"),
       t248,
@@ -2938,14 +2651,9 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-let iproduct_mul_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_MUL_GEN",
-)
-
-///|
 /// `IPRODUCT_MUL_GEN`
 pub fn iproduct_mul_gen() -> @kernel.Thm {
-  iproduct_mul_gen_c.get()
+  thm_store.get("IPRODUCT_MUL_GEN")
 }
 
 ///|
@@ -2966,7 +2674,7 @@ fn step_72() -> Unit raise {
     ),
     t250,
   )
-  iproduct_mul_c.set(
+  thm_store.set("IPRODUCT_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ g : (_) -> Int, ∀ s : (_) -> Bool, FINITE(s) → iproduct(s, (x : _) => f(x) * g(x)) == iproduct(s, f) * iproduct(s, g)"),
       t251,
@@ -2975,12 +2683,9 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-let iproduct_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_MUL")
-
-///|
 /// `IPRODUCT_MUL`
 pub fn iproduct_mul() -> @kernel.Thm {
-  iproduct_mul_c.get()
+  thm_store.get("IPRODUCT_MUL")
 }
 
 ///|
@@ -2989,7 +2694,7 @@ fn step_73() -> Unit raise {
   let t252 = @simp.simp_tac(
     @list.List([iproduct_mul(), @iterate.finite_numseg()]),
   )
-  iproduct_mul_numseg_c.set(
+  thm_store.set("IPRODUCT_MUL_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ g : (Num) -> Int, ∀ m : Num, ∀ n : Num, iproduct(op_dot_dot(m, n), (x : Num) => f(x) * g(x)) == iproduct(op_dot_dot(m, n), f) * iproduct(op_dot_dot(m, n), g)"),
       t252,
@@ -2998,14 +2703,9 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-let iproduct_mul_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_MUL_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_MUL_NUMSEG`
 pub fn iproduct_mul_numseg() -> @kernel.Thm {
-  iproduct_mul_numseg_c.get()
+  thm_store.get("IPRODUCT_MUL_NUMSEG")
 }
 
 ///|
@@ -3025,7 +2725,7 @@ fn step_74() -> Unit raise {
     ),
     t253,
   )
-  iproduct_const_c.set(
+  thm_store.set("IPRODUCT_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Int, ∀ s : (_) -> Bool, FINITE(s) → iproduct(s, (x : _) => c) == pow(c, CARD(s))"),
       t254,
@@ -3034,12 +2734,9 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-let iproduct_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_CONST")
-
-///|
 /// `IPRODUCT_CONST`
 pub fn iproduct_const() -> @kernel.Thm {
-  iproduct_const_c.get()
+  thm_store.get("IPRODUCT_CONST")
 }
 
 ///|
@@ -3052,7 +2749,7 @@ fn step_75() -> Unit raise {
       @iterate.finite_numseg(),
     ]),
   )
-  iproduct_const_numseg_c.set(
+  thm_store.set("IPRODUCT_CONST_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Int, ∀ m : Num, ∀ n : Num, iproduct(op_dot_dot(m, n), (x : Num) => c) == pow(c, n + 1 - m)"),
       t255,
@@ -3061,14 +2758,9 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-let iproduct_const_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_CONST_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_CONST_NUMSEG`
 pub fn iproduct_const_numseg() -> @kernel.Thm {
-  iproduct_const_numseg_c.get()
+  thm_store.get("IPRODUCT_CONST_NUMSEG")
 }
 
 ///|
@@ -3081,7 +2773,7 @@ fn step_76() -> Unit raise {
       @iterate.finite_numseg(),
     ]),
   )
-  iproduct_const_numseg_1_c.set(
+  thm_store.set("IPRODUCT_CONST_NUMSEG_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Int, ∀ n : Num, iproduct(op_dot_dot(1, n), (x : Num) => c) == pow(c, n)"),
       t256,
@@ -3090,14 +2782,9 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let iproduct_const_numseg_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_CONST_NUMSEG_1",
-)
-
-///|
 /// `IPRODUCT_CONST_NUMSEG_1`
 pub fn iproduct_const_numseg_1() -> @kernel.Thm {
-  iproduct_const_numseg_1_c.get()
+  thm_store.get("IPRODUCT_CONST_NUMSEG_1")
 }
 
 ///|
@@ -3111,7 +2798,7 @@ fn step_77() -> Unit raise {
     @simp.simp_tac(@list.List([@equal.gsym(iproduct_const()), t257])),
     t258,
   )
-  iproduct_neg_c.set(
+  thm_store.set("IPRODUCT_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Int, ∀ s : (A) -> Bool, FINITE(s) → iproduct(s, (i : A) => -f(i)) == pow(-int_of_num(1), CARD(s)) * iproduct(s, f)"),
       t259,
@@ -3120,12 +2807,9 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-let iproduct_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_NEG")
-
-///|
 /// `IPRODUCT_NEG`
 pub fn iproduct_neg() -> @kernel.Thm {
-  iproduct_neg_c.get()
+  thm_store.get("IPRODUCT_NEG")
 }
 
 ///|
@@ -3138,7 +2822,7 @@ fn step_78() -> Unit raise {
       @iterate.finite_numseg(),
     ]),
   )
-  iproduct_neg_numseg_c.set(
+  thm_store.set("IPRODUCT_NEG_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, iproduct(op_dot_dot(m, n), (i : Num) => -f(i)) == pow(-int_of_num(1), n + 1 - m) * iproduct(op_dot_dot(m, n), f)"),
       t260,
@@ -3147,14 +2831,9 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-let iproduct_neg_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_NEG_NUMSEG",
-)
-
-///|
 /// `IPRODUCT_NEG_NUMSEG`
 pub fn iproduct_neg_numseg() -> @kernel.Thm {
-  iproduct_neg_numseg_c.get()
+  thm_store.get("IPRODUCT_NEG_NUMSEG")
 }
 
 ///|
@@ -3163,7 +2842,7 @@ fn step_79() -> Unit raise {
   let t261 = @simp.rewrite_tac(
     @list.List([iproduct_neg_numseg(), @arith.add_sub()]),
   )
-  iproduct_neg_numseg_1_c.set(
+  thm_store.set("IPRODUCT_NEG_NUMSEG_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ n : Num, iproduct(op_dot_dot(1, n), (i : Num) => -f(i)) == pow(-int_of_num(1), n) * iproduct(op_dot_dot(1, n), f)"),
       t261,
@@ -3172,32 +2851,24 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-let iproduct_neg_numseg_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_NEG_NUMSEG_1",
-)
-
-///|
 /// `IPRODUCT_NEG_NUMSEG_1`
 pub fn iproduct_neg_numseg_1() -> @kernel.Thm {
-  iproduct_neg_numseg_1_c.get()
+  thm_store.get("IPRODUCT_NEG_NUMSEG_1")
 }
 
 ///|
 /// IPRODUCT_ONE
 fn step_80() -> Unit raise {
   let t262 = @simp.simp_tac(@list.List([iproduct_eq_1()]))
-  iproduct_one_c.set(
+  thm_store.set("IPRODUCT_ONE",
     @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, iproduct(s, (n : _) => int_of_num(1)) == int_of_num(1)"), t262),
   )
 }
 
 ///|
-let iproduct_one_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_ONE")
-
-///|
 /// `IPRODUCT_ONE`
 pub fn iproduct_one() -> @kernel.Thm {
-  iproduct_one_c.get()
+  thm_store.get("IPRODUCT_ONE")
 }
 
 ///|
@@ -3245,7 +2916,7 @@ fn step_81() -> Unit raise {
     ),
     t271,
   )
-  iproduct_le_1_c.set(
+  thm_store.set("IPRODUCT_LE_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → int_of_num(0) <= f(x) && f(x) <= int_of_num(1)) → iproduct(s, f) <= int_of_num(1)"),
       t272,
@@ -3254,12 +2925,9 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-let iproduct_le_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_LE_1")
-
-///|
 /// `IPRODUCT_LE_1`
 pub fn iproduct_le_1() -> @kernel.Thm {
-  iproduct_le_1_c.get()
+  thm_store.get("IPRODUCT_LE_1")
 }
 
 ///|
@@ -3279,7 +2947,7 @@ fn step_82() -> Unit raise {
     ),
     t273,
   )
-  iproduct_abs_c.set(
+  thm_store.set("IPRODUCT_ABS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ s : (_) -> Bool, FINITE(s) → iproduct(s, (x : _) => abs(f(x))) == abs(iproduct(s, f))"),
       t274,
@@ -3288,12 +2956,9 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-let iproduct_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_ABS")
-
-///|
 /// `IPRODUCT_ABS`
 pub fn iproduct_abs() -> @kernel.Thm {
-  iproduct_abs_c.get()
+  thm_store.get("IPRODUCT_ABS")
 }
 
 ///|
@@ -3381,7 +3046,7 @@ fn step_83() -> Unit raise {
     ),
     t283,
   )
-  iproduct_closed_c.set(
+  thm_store.set("IPRODUCT_CLOSED",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Int) -> Bool, ∀ f : (A) -> Int, ∀ s : (A) -> Bool, P(int_of_num(1)) && (∀ x : Int, ∀ y : Int, P(x) && P(y) → P(x * y)) && (∀ a : A, IN(a, s) → P(f(a))) → P(iproduct(s, f))"),
       t284,
@@ -3390,14 +3055,9 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-let iproduct_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_CLOSED",
-)
-
-///|
 /// `IPRODUCT_CLOSED`
 pub fn iproduct_closed() -> @kernel.Thm {
-  iproduct_closed_c.get()
+  thm_store.get("IPRODUCT_CLOSED")
 }
 
 ///|
@@ -3435,7 +3095,7 @@ fn step_84() -> Unit raise {
     ),
     t289,
   )
-  iproduct_related_c.set(
+  thm_store.set("IPRODUCT_RELATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (Int, Int) -> Bool, ∀ f : (A) -> Int, ∀ g : (A) -> Int, ∀ s : (A) -> Bool, R(int_of_num(1), int_of_num(1)) && (∀ m : Int, ∀ n : Int, ∀ m' : Int, ∀ n' : Int, R(m, n) && R(m', n') → R(m * m', n * n')) && FINITE(s) && (∀ i : A, IN(i, s) → R(f(i), g(i))) → R(iproduct(s, f), iproduct(s, g))"),
       t290,
@@ -3444,14 +3104,9 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-let iproduct_related_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_RELATED",
-)
-
-///|
 /// `IPRODUCT_RELATED`
 pub fn iproduct_related() -> @kernel.Thm {
-  iproduct_related_c.get()
+  thm_store.get("IPRODUCT_RELATED")
 }
 
 ///|
@@ -3541,7 +3196,7 @@ fn step_85() -> Unit raise {
     ),
     t299,
   )
-  iproduct_closed_nonempty_c.set(
+  thm_store.set("IPRODUCT_CLOSED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Int) -> Bool, ∀ f : (A) -> Int, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && (∀ x : Int, ∀ y : Int, P(x) && P(y) → P(x * y)) && (∀ a : A, IN(a, s) → P(f(a))) → P(iproduct(s, f))"),
       t300,
@@ -3550,14 +3205,9 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let iproduct_closed_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_CLOSED_NONEMPTY",
-)
-
-///|
 /// `IPRODUCT_CLOSED_NONEMPTY`
 pub fn iproduct_closed_nonempty() -> @kernel.Thm {
-  iproduct_closed_nonempty_c.get()
+  thm_store.get("IPRODUCT_CLOSED_NONEMPTY")
 }
 
 ///|
@@ -3595,7 +3245,7 @@ fn step_86() -> Unit raise {
     ),
     t305,
   )
-  iproduct_related_nonempty_c.set(
+  thm_store.set("IPRODUCT_RELATED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (Int, Int) -> Bool, ∀ f : (A) -> Int, ∀ g : (A) -> Int, ∀ s : (A) -> Bool, (∀ m : Int, ∀ n : Int, ∀ m' : Int, ∀ n' : Int, R(m, n) && R(m', n') → R(m * m', n * n')) && FINITE(s) && !(s == {}) && (∀ i : A, IN(i, s) → R(f(i), g(i))) → R(iproduct(s, f), iproduct(s, g))"),
       t306,
@@ -3604,14 +3254,9 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-let iproduct_related_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_RELATED_NONEMPTY",
-)
-
-///|
 /// `IPRODUCT_RELATED_NONEMPTY`
 pub fn iproduct_related_nonempty() -> @kernel.Thm {
-  iproduct_related_nonempty_c.get()
+  thm_store.get("IPRODUCT_RELATED_NONEMPTY")
 }
 
 ///|
@@ -3628,7 +3273,7 @@ fn step_87() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  iproduct_clauses_left_c.set(
+  thm_store.set("IPRODUCT_CLAUSES_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, m <= n → iproduct(op_dot_dot(m, n), f) == f(m) * iproduct(op_dot_dot(m + 1, n), f)"),
       t307,
@@ -3637,14 +3282,9 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-let iproduct_clauses_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_CLAUSES_LEFT",
-)
-
-///|
 /// `IPRODUCT_CLAUSES_LEFT`
 pub fn iproduct_clauses_left() -> @kernel.Thm {
-  iproduct_clauses_left_c.get()
+  thm_store.get("IPRODUCT_CLAUSES_LEFT")
 }
 
 ///|
@@ -3660,7 +3300,7 @@ fn step_88() -> Unit raise {
     ),
     t308,
   )
-  iproduct_clauses_right_c.set(
+  thm_store.set("IPRODUCT_CLAUSES_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, 0 < n && m <= n → iproduct(op_dot_dot(m, n), f) == iproduct(op_dot_dot(m, n - 1), f) * f(n)"),
       t309,
@@ -3669,14 +3309,9 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-let iproduct_clauses_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_CLAUSES_RIGHT",
-)
-
-///|
 /// `IPRODUCT_CLAUSES_RIGHT`
 pub fn iproduct_clauses_right() -> @kernel.Thm {
-  iproduct_clauses_right_c.get()
+  thm_store.get("IPRODUCT_CLAUSES_RIGHT")
 }
 
 ///|
@@ -3696,7 +3331,7 @@ fn step_89() -> Unit raise {
     ),
     t310,
   )
-  int_of_num_nproduct_c.set(
+  thm_store.set("INT_OF_NUM_NPRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) → int_of_num(nproduct(s, f)) == iproduct(s, (x : A) => int_of_num(f(x)))"),
       t311,
@@ -3705,14 +3340,9 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let int_of_num_nproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_OF_NUM_NPRODUCT",
-)
-
-///|
 /// `INT_OF_NUM_NPRODUCT`
 pub fn int_of_num_nproduct() -> @kernel.Thm {
-  int_of_num_nproduct_c.get()
+  thm_store.get("INT_OF_NUM_NPRODUCT")
 }
 
 ///|
@@ -3726,7 +3356,7 @@ fn step_90() -> Unit raise {
       @iterate.monoidal_int_mul(),
     ]),
   )
-  iproduct_superset_c.set(
+  thm_store.set("IPRODUCT_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Int, ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, SUBSET(u, v) && (∀ x : A, IN(x, v) && !IN(x, u) → f(x) == int_of_num(1)) → iproduct(v, f) == iproduct(u, f)"),
       t312,
@@ -3735,14 +3365,9 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-let iproduct_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_SUPERSET",
-)
-
-///|
 /// `IPRODUCT_SUPERSET`
 pub fn iproduct_superset() -> @kernel.Thm {
-  iproduct_superset_c.get()
+  thm_store.get("IPRODUCT_SUPERSET")
 }
 
 ///|
@@ -3757,7 +3382,7 @@ fn step_91() -> Unit raise {
     ),
     t314,
   )
-  iproduct_univ_c.set(
+  thm_store.set("IPRODUCT_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Int, ∀ s : (A) -> Bool, SUBSET(support(op_star, f, UNIV), s) → iproduct(s, f) == iproduct(UNIV, f)"),
       t315,
@@ -3766,12 +3391,9 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-let iproduct_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_UNIV")
-
-///|
 /// `IPRODUCT_UNIV`
 pub fn iproduct_univ() -> @kernel.Thm {
-  iproduct_univ_c.get()
+  thm_store.get("IPRODUCT_UNIV")
 }
 
 ///|
@@ -3786,7 +3408,7 @@ fn step_92() -> Unit raise {
     ),
     t316,
   )
-  iproduct_pair_c.set(
+  thm_store.set("IPRODUCT_PAIR",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, iproduct(op_dot_dot(2 * m, 2 * n + 1), f) == iproduct(op_dot_dot(m, n), (i : Num) => f(2 * i) * f(2 * i + 1))"),
       t317,
@@ -3795,12 +3417,9 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-let iproduct_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_PAIR")
-
-///|
 /// `IPRODUCT_PAIR`
 pub fn iproduct_pair() -> @kernel.Thm {
-  iproduct_pair_c.get()
+  thm_store.get("IPRODUCT_PAIR")
 }
 
 ///|
@@ -3826,7 +3445,7 @@ fn step_93() -> Unit raise {
     ),
     t323,
   )
-  iproduct_reflect_c.set(
+  thm_store.set("IPRODUCT_REFLECT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : (Num) -> Int, ∀ m : Num, ∀ n : Num, iproduct(op_dot_dot(m, n), x) == (if n < m { int_of_num(1) } else { iproduct(op_dot_dot(0, n - m), (i : Num) => x(n - i)) })"),
       t324,
@@ -3835,14 +3454,9 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let iproduct_reflect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_REFLECT",
-)
-
-///|
 /// `IPRODUCT_REFLECT`
 pub fn iproduct_reflect() -> @kernel.Thm {
-  iproduct_reflect_c.get()
+  thm_store.get("IPRODUCT_REFLECT")
 }
 
 ///|
@@ -3855,7 +3469,7 @@ fn step_94() -> Unit raise {
       @iterate.monoidal_int_mul(),
     ]),
   )
-  iproduct_delete_c.set(
+  thm_store.set("IPRODUCT_DELETE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Int, ∀ s : (_) -> Bool, ∀ a : _, FINITE(s) && IN(a, s) → f(a) * iproduct(DELETE(s, a), f) == iproduct(s, f)"),
       t325,
@@ -3864,14 +3478,9 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-let iproduct_delete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IPRODUCT_DELETE",
-)
-
-///|
 /// `IPRODUCT_DELETE`
 pub fn iproduct_delete() -> @kernel.Thm {
-  iproduct_delete_c.get()
+  thm_store.get("IPRODUCT_DELETE")
 }
 
 ///|
@@ -3886,7 +3495,7 @@ fn step_95() -> Unit raise {
     ),
     t326,
   )
-  iproduct_delta_c.set(
+  thm_store.set("IPRODUCT_DELTA",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (_) -> Bool, ∀ a : _, iproduct(s, (x : _) => if x == a { (b : Int) } else { int_of_num(1) }) == (if IN(a, s) { b } else { int_of_num(1) })"),
       t327,
@@ -3895,12 +3504,9 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-let iproduct_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IPRODUCT_DELTA")
-
-///|
 /// `IPRODUCT_DELTA`
 pub fn iproduct_delta() -> @kernel.Thm {
-  iproduct_delta_c.get()
+  thm_store.get("IPRODUCT_DELTA")
 }
 
 ///|
@@ -3922,7 +3528,7 @@ fn step_96() -> Unit raise {
     ),
     t329,
   )
-  int_pow_nsum_c.set(
+  thm_store.set("INT_POW_NSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Int, ∀ n : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) → pow(x, nsum(s, n)) == iproduct(s, (i : A) => pow(x, n(i)))"),
       t330,
@@ -3931,12 +3537,9 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-let int_pow_nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_POW_NSUM")
-
-///|
 /// `INT_POW_NSUM`
 pub fn int_pow_nsum() -> @kernel.Thm {
-  int_pow_nsum_c.get()
+  thm_store.get("INT_POW_NSUM")
 }
 
 ///|
@@ -3969,7 +3572,7 @@ fn step_99() -> Unit raise {
   let t334 = @simp.rewrite_tac(
     @list.List([@iterate.product(), @iterate.iterate_support()]),
   )
-  product_support_c.set(
+  thm_store.set("PRODUCT_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, product(support(op_star, f, s), f) == product(s, f)"),
       t334,
@@ -3978,14 +3581,9 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-let product_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_SUPPORT",
-)
-
-///|
 /// `PRODUCT_SUPPORT`
 pub fn product_support() -> @kernel.Thm {
-  product_support_c.get()
+  thm_store.get("PRODUCT_SUPPORT")
 }
 
 ///|
@@ -3998,7 +3596,7 @@ fn step_100() -> Unit raise {
       @iterate.monoidal_real_mul(),
     ]),
   )
-  product_union_c.set(
+  thm_store.set("PRODUCT_UNION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, FINITE(s) && FINITE(t) && DISJOINT(s, t) → product(UNION(s, t), f) == product(s, f) * product(t, f)"),
       t335,
@@ -4007,12 +3605,9 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-let product_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_UNION")
-
-///|
 /// `PRODUCT_UNION`
 pub fn product_union() -> @kernel.Thm {
-  product_union_c.get()
+  thm_store.get("PRODUCT_UNION")
 }
 
 ///|
@@ -4032,7 +3627,7 @@ fn step_101() -> Unit raise {
     ),
     t337,
   )
-  product_image_c.set(
+  thm_store.set("PRODUCT_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, ∀ g : (_) -> Real, ∀ s : (_) -> Bool, (∀ x : _, ∀ y : _, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) → product(IMAGE(f, s), g) == product(s, o(g, f))"),
       t338,
@@ -4041,12 +3636,9 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-let product_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_IMAGE")
-
-///|
 /// `PRODUCT_IMAGE`
 pub fn product_image() -> @kernel.Thm {
-  product_image_c.get()
+  thm_store.get("PRODUCT_IMAGE")
 }
 
 ///|
@@ -4058,7 +3650,7 @@ fn step_102() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.product()])), t339),
     t340,
   )
-  product_injection_c.set(
+  thm_store.set("PRODUCT_INJECTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ p : (_) -> _, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → IN(p(x), s)) && (∀ x : _, ∀ y : _, IN(x, s) && IN(y, s) && p(x) == p(y) → x == y) → product(s, o(f, p)) == product(s, f)"),
       t341,
@@ -4067,14 +3659,9 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-let product_injection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_INJECTION",
-)
-
-///|
 /// `PRODUCT_INJECTION`
 pub fn product_injection() -> @kernel.Thm {
-  product_injection_c.get()
+  thm_store.get("PRODUCT_INJECTION")
 }
 
 ///|
@@ -4089,7 +3676,7 @@ fn step_103() -> Unit raise {
       @int.arith_rule(@term_syntax.parse_term("(x : Num) < x + 1")),
     ]),
   )
-  product_add_split_c.set(
+  thm_store.set("PRODUCT_ADD_SPLIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, ∀ p : Num, m <= n + 1 → product(op_dot_dot(m, n + p), f) == product(op_dot_dot(m, n), f) * product(op_dot_dot(n + 1, n + p), f)"),
       t342,
@@ -4098,14 +3685,9 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-let product_add_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_ADD_SPLIT",
-)
-
-///|
 /// `PRODUCT_ADD_SPLIT`
 pub fn product_add_split() -> @kernel.Thm {
-  product_add_split_c.get()
+  thm_store.get("PRODUCT_ADD_SPLIT")
 }
 
 ///|
@@ -4130,7 +3712,7 @@ fn step_104() -> Unit raise {
     ),
     t344,
   )
-  product_pos_le_c.set(
+  thm_store.set("PRODUCT_POS_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → real_of_num(0) <= f(x)) → real_of_num(0) <= product(s, f)"),
       t345,
@@ -4139,12 +3721,9 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-let product_pos_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_POS_LE")
-
-///|
 /// `PRODUCT_POS_LE`
 pub fn product_pos_le() -> @kernel.Thm {
-  product_pos_le_c.get()
+  thm_store.get("PRODUCT_POS_LE")
 }
 
 ///|
@@ -4157,7 +3736,7 @@ fn step_105() -> Unit raise {
       @iterate.in_numseg(),
     ]),
   )
-  product_pos_le_numseg_c.set(
+  thm_store.set("PRODUCT_POS_LE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∀ x : Num, m <= x && x <= n → real_of_num(0) <= f(x)) → real_of_num(0) <= product(op_dot_dot(m, n), f)"),
       t346,
@@ -4166,14 +3745,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-let product_pos_le_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_POS_LE_NUMSEG",
-)
-
-///|
 /// `PRODUCT_POS_LE_NUMSEG`
 pub fn product_pos_le_numseg() -> @kernel.Thm {
-  product_pos_le_numseg_c.get()
+  thm_store.get("PRODUCT_POS_LE_NUMSEG")
 }
 
 ///|
@@ -4198,7 +3772,7 @@ fn step_106() -> Unit raise {
     ),
     t348,
   )
-  product_pos_lt_c.set(
+  thm_store.set("PRODUCT_POS_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → real_of_num(0) < f(x)) → real_of_num(0) < product(s, f)"),
       t349,
@@ -4207,12 +3781,9 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-let product_pos_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_POS_LT")
-
-///|
 /// `PRODUCT_POS_LT`
 pub fn product_pos_lt() -> @kernel.Thm {
-  product_pos_lt_c.get()
+  thm_store.get("PRODUCT_POS_LT")
 }
 
 ///|
@@ -4225,7 +3796,7 @@ fn step_107() -> Unit raise {
       @iterate.in_numseg(),
     ]),
   )
-  product_pos_lt_numseg_c.set(
+  thm_store.set("PRODUCT_POS_LT_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∀ x : Num, m <= x && x <= n → real_of_num(0) < f(x)) → real_of_num(0) < product(op_dot_dot(m, n), f)"),
       t350,
@@ -4234,14 +3805,9 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-let product_pos_lt_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_POS_LT_NUMSEG",
-)
-
-///|
 /// `PRODUCT_POS_LT_NUMSEG`
 pub fn product_pos_lt_numseg() -> @kernel.Thm {
-  product_pos_lt_numseg_c.get()
+  thm_store.get("PRODUCT_POS_LT_NUMSEG")
 }
 
 ///|
@@ -4259,7 +3825,7 @@ fn step_108() -> Unit raise {
     ),
     t351,
   )
-  product_offset_c.set(
+  thm_store.set("PRODUCT_OFFSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ p : Num, product(op_dot_dot(m + p, (n : Num) + p), f) == product(op_dot_dot(m, n), (i : Num) => f(i + p))"),
       t352,
@@ -4268,12 +3834,9 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-let product_offset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_OFFSET")
-
-///|
 /// `PRODUCT_OFFSET`
 pub fn product_offset() -> @kernel.Thm {
-  product_offset_c.get()
+  thm_store.get("PRODUCT_OFFSET")
 }
 
 ///|
@@ -4287,18 +3850,15 @@ fn step_109() -> Unit raise {
       @realarith.real_mul_rid(),
     ]),
   )
-  product_sing_c.set(
+  thm_store.set("PRODUCT_SING",
     @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Real, ∀ x : _, product({x}, f) == f(x)"), t353),
   )
 }
 
 ///|
-let product_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_SING")
-
-///|
 /// `PRODUCT_SING`
 pub fn product_sing() -> @kernel.Thm {
-  product_sing_c.get()
+  thm_store.get("PRODUCT_SING")
 }
 
 ///|
@@ -4307,20 +3867,15 @@ fn step_110() -> Unit raise {
   let t354 = @simp.rewrite_tac(
     @list.List([@iterate.numseg_sing(), product_sing()]),
   )
-  product_sing_numseg_c.set(
+  thm_store.set("PRODUCT_SING_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ n : Num, product(op_dot_dot(n, n), f) == f(n)"), t354),
   )
 }
 
 ///|
-let product_sing_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_SING_NUMSEG",
-)
-
-///|
 /// `PRODUCT_SING_NUMSEG`
 pub fn product_sing_numseg() -> @kernel.Thm {
-  product_sing_numseg_c.get()
+  thm_store.get("PRODUCT_SING_NUMSEG")
 }
 
 ///|
@@ -4354,7 +3909,7 @@ fn step_111() -> Unit raise {
     ),
     t357,
   )
-  product_clauses_numseg_c.set(
+  thm_store.set("PRODUCT_CLAUSES_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, product(op_dot_dot(m, 0), (f : (Num) -> Real)) == (if m == 0 { f(0) } else { real_of_num(1) })) && (∀ m : Num, ∀ n : Num, product(op_dot_dot(m, SUC(n)), f) == (if m <= SUC(n) { product(op_dot_dot(m, n), f) * f(SUC(n)) } else { product(op_dot_dot(m, n), f) }))"),
       t358,
@@ -4363,14 +3918,9 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-let product_clauses_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_CLAUSES_NUMSEG",
-)
-
-///|
 /// `PRODUCT_CLAUSES_NUMSEG`
 pub fn product_clauses_numseg() -> @kernel.Thm {
-  product_clauses_numseg_c.get()
+  thm_store.get("PRODUCT_CLAUSES_NUMSEG")
 }
 
 ///|
@@ -4382,7 +3932,7 @@ fn step_112() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.product()])), t359),
     t360,
   )
-  product_eq_c.set(
+  thm_store.set("PRODUCT_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ g : (_) -> Real, ∀ s : (_) -> Bool, (∀ x : _, IN(x, s) → f(x) == g(x)) → product(s, f) == product(s, g)"),
       t361,
@@ -4391,12 +3941,9 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-let product_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_EQ")
-
-///|
 /// `PRODUCT_EQ`
 pub fn product_eq() -> @kernel.Thm {
-  product_eq_c.get()
+  thm_store.get("PRODUCT_EQ")
 }
 
 ///|
@@ -4405,7 +3952,7 @@ fn step_113() -> Unit raise {
   let t362 = @meson.meson_tac(
     @list.List([product_eq(), @iterate.finite_numseg(), @iterate.in_numseg()]),
   )
-  product_eq_numseg_c.set(
+  thm_store.set("PRODUCT_EQ_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == g(i)) → product(op_dot_dot(m, n), f) == product(op_dot_dot(m, n), g)"),
       t362,
@@ -4414,14 +3961,9 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-let product_eq_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_EQ_NUMSEG",
-)
-
-///|
 /// `PRODUCT_EQ_NUMSEG`
 pub fn product_eq_numseg() -> @kernel.Thm {
-  product_eq_numseg_c.get()
+  thm_store.get("PRODUCT_EQ_NUMSEG")
 }
 
 ///|
@@ -4448,7 +3990,7 @@ fn step_114() -> Unit raise {
     ),
     t364,
   )
-  product_eq_0_c.set(
+  thm_store.set("PRODUCT_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, FINITE(s) → (product(s, f) == real_of_num(0)) == (∃ x : _, IN(x, s) && f(x) == real_of_num(0))"),
       t365,
@@ -4457,12 +3999,9 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-let product_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_EQ_0")
-
-///|
 /// `PRODUCT_EQ_0`
 pub fn product_eq_0() -> @kernel.Thm {
-  product_eq_0_c.get()
+  thm_store.get("PRODUCT_EQ_0")
 }
 
 ///|
@@ -4476,7 +4015,7 @@ fn step_115() -> Unit raise {
       @equal.gsym(@theorems.conj_assoc()),
     ]),
   )
-  product_eq_0_numseg_c.set(
+  thm_store.set("PRODUCT_EQ_0_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, (product(op_dot_dot(m, n), f) == real_of_num(0)) == (∃ x : Num, m <= x && x <= n && f(x) == real_of_num(0))"),
       t366,
@@ -4485,14 +4024,9 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-let product_eq_0_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_EQ_0_NUMSEG",
-)
-
-///|
 /// `PRODUCT_EQ_0_NUMSEG`
 pub fn product_eq_0_numseg() -> @kernel.Thm {
-  product_eq_0_numseg_c.get()
+  thm_store.get("PRODUCT_EQ_0_NUMSEG")
 }
 
 ///|
@@ -4504,7 +4038,7 @@ fn step_116() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t367),
     t368,
   )
-  product_restrict_c.set(
+  thm_store.set("PRODUCT_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, FINITE(s) → product(s, (i : _) => if IN(i, s) { f(i) } else { real_of_num(1) }) == product(s, f)"),
       t369,
@@ -4513,14 +4047,9 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-let product_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_RESTRICT",
-)
-
-///|
 /// `PRODUCT_RESTRICT`
 pub fn product_restrict() -> @kernel.Thm {
-  product_restrict_c.get()
+  thm_store.get("PRODUCT_RESTRICT")
 }
 
 ///|
@@ -4540,7 +4069,7 @@ fn step_117() -> Unit raise {
     ),
     t371,
   )
-  product_restrict_set_c.set(
+  thm_store.set("PRODUCT_RESTRICT_SET",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ s : (A) -> Bool, ∀ f : (A) -> Real, product({(i : A) | IN(i, s) && P(i)}, f) == product(s, (i : A) => if P(i) { f(i) } else { real_of_num(1) })"),
       t372,
@@ -4549,14 +4078,9 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-let product_restrict_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_RESTRICT_SET",
-)
-
-///|
 /// `PRODUCT_RESTRICT_SET`
 pub fn product_restrict_set() -> @kernel.Thm {
-  product_restrict_set_c.get()
+  thm_store.get("PRODUCT_RESTRICT_SET")
 }
 
 ///|
@@ -4587,7 +4111,7 @@ fn step_118() -> Unit raise {
     ),
     t375,
   )
-  product_le_c.set(
+  thm_store.set("PRODUCT_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → real_of_num(0) <= f(x) && f(x) <= (g : (_) -> Real)(x)) → product(s, f) <= product(s, g)"),
       t376,
@@ -4596,12 +4120,9 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-let product_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_LE")
-
-///|
 /// `PRODUCT_LE`
 pub fn product_le() -> @kernel.Thm {
-  product_le_c.get()
+  thm_store.get("PRODUCT_LE")
 }
 
 ///|
@@ -4610,7 +4131,7 @@ fn step_119() -> Unit raise {
   let t377 = @simp.simp_tac(
     @list.List([product_le(), @iterate.finite_numseg(), @iterate.in_numseg()]),
   )
-  product_le_numseg_c.set(
+  thm_store.set("PRODUCT_LE_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → real_of_num(0) <= f(i) && f(i) <= (g : (Num) -> Real)(i)) → product(op_dot_dot(m, n), f) <= product(op_dot_dot(m, n), g)"),
       t377,
@@ -4619,14 +4140,9 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-let product_le_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_LE_NUMSEG",
-)
-
-///|
 /// `PRODUCT_LE_NUMSEG`
 pub fn product_le_numseg() -> @kernel.Thm {
-  product_le_numseg_c.get()
+  thm_store.get("PRODUCT_LE_NUMSEG")
 }
 
 ///|
@@ -4641,7 +4157,7 @@ fn step_120() -> Unit raise {
     ),
     t378,
   )
-  product_eq_1_c.set(
+  thm_store.set("PRODUCT_EQ_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == real_of_num(1)) → product(s, f) == real_of_num(1)"),
       t379,
@@ -4650,19 +4166,16 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-let product_eq_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_EQ_1")
-
-///|
 /// `PRODUCT_EQ_1`
 pub fn product_eq_1() -> @kernel.Thm {
-  product_eq_1_c.get()
+  thm_store.get("PRODUCT_EQ_1")
 }
 
 ///|
 /// PRODUCT_EQ_1_NUMSEG
 fn step_121() -> Unit raise {
   let t380 = @simp.simp_tac(@list.List([product_eq_1(), @iterate.in_numseg()]))
-  product_eq_1_numseg_c.set(
+  thm_store.set("PRODUCT_EQ_1_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == real_of_num(1)) → product(op_dot_dot(m, n), f) == real_of_num(1)"),
       t380,
@@ -4671,14 +4184,9 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-let product_eq_1_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_EQ_1_NUMSEG",
-)
-
-///|
 /// `PRODUCT_EQ_1_NUMSEG`
 pub fn product_eq_1_numseg() -> @kernel.Thm {
-  product_eq_1_numseg_c.get()
+  thm_store.get("PRODUCT_EQ_1_NUMSEG")
 }
 
 ///|
@@ -4700,7 +4208,7 @@ fn step_122() -> Unit raise {
     ),
     t383,
   )
-  product_mul_gen_c.set(
+  thm_store.set("PRODUCT_MUL_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ g : (_) -> Real, ∀ s : (_) -> Bool, FINITE({(x : _) | IN(x, s) && !(f(x) == real_of_num(1))}) && FINITE({(x : _) | IN(x, s) && !(g(x) == real_of_num(1))}) → product(s, (x : _) => f(x) * g(x)) == product(s, f) * product(s, g)"),
       t384,
@@ -4709,14 +4217,9 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-let product_mul_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_MUL_GEN",
-)
-
-///|
 /// `PRODUCT_MUL_GEN`
 pub fn product_mul_gen() -> @kernel.Thm {
-  product_mul_gen_c.get()
+  thm_store.get("PRODUCT_MUL_GEN")
 }
 
 ///|
@@ -4737,7 +4240,7 @@ fn step_123() -> Unit raise {
     ),
     t386,
   )
-  product_mul_c.set(
+  thm_store.set("PRODUCT_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ g : (_) -> Real, ∀ s : (_) -> Bool, FINITE(s) → product(s, (x : _) => f(x) * g(x)) == product(s, f) * product(s, g)"),
       t387,
@@ -4746,12 +4249,9 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-let product_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_MUL")
-
-///|
 /// `PRODUCT_MUL`
 pub fn product_mul() -> @kernel.Thm {
-  product_mul_c.get()
+  thm_store.get("PRODUCT_MUL")
 }
 
 ///|
@@ -4760,7 +4260,7 @@ fn step_124() -> Unit raise {
   let t388 = @simp.simp_tac(
     @list.List([product_mul(), @iterate.finite_numseg()]),
   )
-  product_mul_numseg_c.set(
+  thm_store.set("PRODUCT_MUL_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ m : Num, ∀ n : Num, product(op_dot_dot(m, n), (x : Num) => f(x) * g(x)) == product(op_dot_dot(m, n), f) * product(op_dot_dot(m, n), g)"),
       t388,
@@ -4769,14 +4269,9 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-let product_mul_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_MUL_NUMSEG",
-)
-
-///|
 /// `PRODUCT_MUL_NUMSEG`
 pub fn product_mul_numseg() -> @kernel.Thm {
-  product_mul_numseg_c.get()
+  thm_store.get("PRODUCT_MUL_NUMSEG")
 }
 
 ///|
@@ -4796,7 +4291,7 @@ fn step_125() -> Unit raise {
     ),
     t389,
   )
-  product_const_c.set(
+  thm_store.set("PRODUCT_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Real, ∀ s : (_) -> Bool, FINITE(s) → product(s, (x : _) => c) == pow(c, CARD(s))"),
       t390,
@@ -4805,12 +4300,9 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-let product_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_CONST")
-
-///|
 /// `PRODUCT_CONST`
 pub fn product_const() -> @kernel.Thm {
-  product_const_c.get()
+  thm_store.get("PRODUCT_CONST")
 }
 
 ///|
@@ -4823,7 +4315,7 @@ fn step_126() -> Unit raise {
       @iterate.finite_numseg(),
     ]),
   )
-  product_const_numseg_c.set(
+  thm_store.set("PRODUCT_CONST_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Real, ∀ m : Num, ∀ n : Num, product(op_dot_dot(m, n), (x : Num) => c) == pow(c, n + 1 - m)"),
       t391,
@@ -4832,14 +4324,9 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-let product_const_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_CONST_NUMSEG",
-)
-
-///|
 /// `PRODUCT_CONST_NUMSEG`
 pub fn product_const_numseg() -> @kernel.Thm {
-  product_const_numseg_c.get()
+  thm_store.get("PRODUCT_CONST_NUMSEG")
 }
 
 ///|
@@ -4852,7 +4339,7 @@ fn step_127() -> Unit raise {
       @iterate.finite_numseg(),
     ]),
   )
-  product_const_numseg_1_c.set(
+  thm_store.set("PRODUCT_CONST_NUMSEG_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Real, ∀ n : Num, product(op_dot_dot(1, n), (x : Num) => c) == pow(c, n)"),
       t392,
@@ -4861,14 +4348,9 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-let product_const_numseg_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_CONST_NUMSEG_1",
-)
-
-///|
 /// `PRODUCT_CONST_NUMSEG_1`
 pub fn product_const_numseg_1() -> @kernel.Thm {
-  product_const_numseg_1_c.get()
+  thm_store.get("PRODUCT_CONST_NUMSEG_1")
 }
 
 ///|
@@ -4882,7 +4364,7 @@ fn step_128() -> Unit raise {
     @simp.simp_tac(@list.List([@equal.gsym(product_const()), t393])),
     t394,
   )
-  product_neg_c.set(
+  thm_store.set("PRODUCT_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) → product(s, (i : A) => -f(i)) == pow(-real_of_num(1), CARD(s)) * product(s, f)"),
       t395,
@@ -4891,12 +4373,9 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-let product_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_NEG")
-
-///|
 /// `PRODUCT_NEG`
 pub fn product_neg() -> @kernel.Thm {
-  product_neg_c.get()
+  thm_store.get("PRODUCT_NEG")
 }
 
 ///|
@@ -4905,7 +4384,7 @@ fn step_129() -> Unit raise {
   let t396 = @simp.simp_tac(
     @list.List([product_neg(), @iterate.card_numseg(), @iterate.finite_numseg()]),
   )
-  product_neg_numseg_c.set(
+  thm_store.set("PRODUCT_NEG_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, product(op_dot_dot(m, n), (i : Num) => -f(i)) == pow(-real_of_num(1), n + 1 - m) * product(op_dot_dot(m, n), f)"),
       t396,
@@ -4914,14 +4393,9 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-let product_neg_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_NEG_NUMSEG",
-)
-
-///|
 /// `PRODUCT_NEG_NUMSEG`
 pub fn product_neg_numseg() -> @kernel.Thm {
-  product_neg_numseg_c.get()
+  thm_store.get("PRODUCT_NEG_NUMSEG")
 }
 
 ///|
@@ -4930,7 +4404,7 @@ fn step_130() -> Unit raise {
   let t397 = @simp.rewrite_tac(
     @list.List([product_neg_numseg(), @arith.add_sub()]),
   )
-  product_neg_numseg_1_c.set(
+  thm_store.set("PRODUCT_NEG_NUMSEG_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ n : Num, product(op_dot_dot(1, n), (i : Num) => -f(i)) == pow(-real_of_num(1), n) * product(op_dot_dot(1, n), f)"),
       t397,
@@ -4939,14 +4413,9 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-let product_neg_numseg_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_NEG_NUMSEG_1",
-)
-
-///|
 /// `PRODUCT_NEG_NUMSEG_1`
 pub fn product_neg_numseg_1() -> @kernel.Thm {
-  product_neg_numseg_1_c.get()
+  thm_store.get("PRODUCT_NEG_NUMSEG_1")
 }
 
 ///|
@@ -4966,7 +4435,7 @@ fn step_131() -> Unit raise {
     ),
     t398,
   )
-  product_inv_c.set(
+  thm_store.set("PRODUCT_INV",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, FINITE(s) → product(s, (x : _) => inv(f(x))) == inv(product(s, f))"),
       t399,
@@ -4975,12 +4444,9 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-let product_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_INV")
-
-///|
 /// `PRODUCT_INV`
 pub fn product_inv() -> @kernel.Thm {
-  product_inv_c.get()
+  thm_store.get("PRODUCT_INV")
 }
 
 ///|
@@ -4989,7 +4455,7 @@ fn step_132() -> Unit raise {
   let t400 = @simp.simp_tac(
     @list.List([@realax.real_div(), product_mul(), product_inv()]),
   )
-  product_div_c.set(
+  thm_store.set("PRODUCT_DIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ g : (_) -> Real, ∀ s : (_) -> Bool, FINITE(s) → product(s, (x : _) => f(x) / g(x)) == product(s, f) / product(s, g)"),
       t400,
@@ -4998,12 +4464,9 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-let product_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_DIV")
-
-///|
 /// `PRODUCT_DIV`
 pub fn product_div() -> @kernel.Thm {
-  product_div_c.get()
+  thm_store.get("PRODUCT_DIV")
 }
 
 ///|
@@ -5012,7 +4475,7 @@ fn step_133() -> Unit raise {
   let t401 = @simp.simp_tac(
     @list.List([product_div(), @iterate.finite_numseg()]),
   )
-  product_div_numseg_c.set(
+  thm_store.set("PRODUCT_DIV_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ m : Num, ∀ n : Num, product(op_dot_dot(m, n), (x : Num) => f(x) / g(x)) == product(op_dot_dot(m, n), f) / product(op_dot_dot(m, n), g)"),
       t401,
@@ -5021,32 +4484,24 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-let product_div_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_DIV_NUMSEG",
-)
-
-///|
 /// `PRODUCT_DIV_NUMSEG`
 pub fn product_div_numseg() -> @kernel.Thm {
-  product_div_numseg_c.get()
+  thm_store.get("PRODUCT_DIV_NUMSEG")
 }
 
 ///|
 /// PRODUCT_ONE
 fn step_134() -> Unit raise {
   let t402 = @simp.simp_tac(@list.List([product_eq_1()]))
-  product_one_c.set(
+  thm_store.set("PRODUCT_ONE",
     @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, product(s, (n : _) => real_of_num(1)) == real_of_num(1)"), t402),
   )
 }
 
 ///|
-let product_one_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_ONE")
-
-///|
 /// `PRODUCT_ONE`
 pub fn product_one() -> @kernel.Thm {
-  product_one_c.get()
+  thm_store.get("PRODUCT_ONE")
 }
 
 ///|
@@ -5094,7 +4549,7 @@ fn step_135() -> Unit raise {
     ),
     t411,
   )
-  product_le_1_c.set(
+  thm_store.set("PRODUCT_LE_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → real_of_num(0) <= f(x) && f(x) <= real_of_num(1)) → product(s, f) <= real_of_num(1)"),
       t412,
@@ -5103,12 +4558,9 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-let product_le_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_LE_1")
-
-///|
 /// `PRODUCT_LE_1`
 pub fn product_le_1() -> @kernel.Thm {
-  product_le_1_c.get()
+  thm_store.get("PRODUCT_LE_1")
 }
 
 ///|
@@ -5128,7 +4580,7 @@ fn step_136() -> Unit raise {
     ),
     t413,
   )
-  product_abs_c.set(
+  thm_store.set("PRODUCT_ABS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, FINITE(s) → product(s, (x : _) => abs(f(x))) == abs(product(s, f))"),
       t414,
@@ -5137,12 +4589,9 @@ fn step_136() -> Unit raise {
 }
 
 ///|
-let product_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_ABS")
-
-///|
 /// `PRODUCT_ABS`
 pub fn product_abs() -> @kernel.Thm {
-  product_abs_c.get()
+  thm_store.get("PRODUCT_ABS")
 }
 
 ///|
@@ -5230,7 +4679,7 @@ fn step_137() -> Unit raise {
     ),
     t423,
   )
-  product_closed_c.set(
+  thm_store.set("PRODUCT_CLOSED",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Real) -> Bool, ∀ f : (A) -> Real, ∀ s : (A) -> Bool, P(real_of_num(1)) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x * y)) && (∀ a : A, IN(a, s) → P(f(a))) → P(product(s, f))"),
       t424,
@@ -5239,12 +4688,9 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-let product_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_CLOSED")
-
-///|
 /// `PRODUCT_CLOSED`
 pub fn product_closed() -> @kernel.Thm {
-  product_closed_c.get()
+  thm_store.get("PRODUCT_CLOSED")
 }
 
 ///|
@@ -5282,7 +4728,7 @@ fn step_138() -> Unit raise {
     ),
     t429,
   )
-  product_related_c.set(
+  thm_store.set("PRODUCT_RELATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (Real, Real) -> Bool, ∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, R(real_of_num(1), real_of_num(1)) && (∀ m : Real, ∀ n : Real, ∀ m' : Real, ∀ n' : Real, R(m, n) && R(m', n') → R(m * m', n * n')) && FINITE(s) && (∀ i : A, IN(i, s) → R(f(i), g(i))) → R(product(s, f), product(s, g))"),
       t430,
@@ -5291,14 +4737,9 @@ fn step_138() -> Unit raise {
 }
 
 ///|
-let product_related_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_RELATED",
-)
-
-///|
 /// `PRODUCT_RELATED`
 pub fn product_related() -> @kernel.Thm {
-  product_related_c.get()
+  thm_store.get("PRODUCT_RELATED")
 }
 
 ///|
@@ -5388,7 +4829,7 @@ fn step_139() -> Unit raise {
     ),
     t439,
   )
-  product_closed_nonempty_c.set(
+  thm_store.set("PRODUCT_CLOSED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Real) -> Bool, ∀ f : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x * y)) && (∀ a : A, IN(a, s) → P(f(a))) → P(product(s, f))"),
       t440,
@@ -5397,14 +4838,9 @@ fn step_139() -> Unit raise {
 }
 
 ///|
-let product_closed_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_CLOSED_NONEMPTY",
-)
-
-///|
 /// `PRODUCT_CLOSED_NONEMPTY`
 pub fn product_closed_nonempty() -> @kernel.Thm {
-  product_closed_nonempty_c.get()
+  thm_store.get("PRODUCT_CLOSED_NONEMPTY")
 }
 
 ///|
@@ -5442,7 +4878,7 @@ fn step_140() -> Unit raise {
     ),
     t445,
   )
-  product_related_nonempty_c.set(
+  thm_store.set("PRODUCT_RELATED_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (Real, Real) -> Bool, ∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, (∀ m : Real, ∀ n : Real, ∀ m' : Real, ∀ n' : Real, R(m, n) && R(m', n') → R(m * m', n * n')) && FINITE(s) && !(s == {}) && (∀ i : A, IN(i, s) → R(f(i), g(i))) → R(product(s, f), product(s, g))"),
       t446,
@@ -5451,14 +4887,9 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-let product_related_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_RELATED_NONEMPTY",
-)
-
-///|
 /// `PRODUCT_RELATED_NONEMPTY`
 pub fn product_related_nonempty() -> @kernel.Thm {
-  product_related_nonempty_c.get()
+  thm_store.get("PRODUCT_RELATED_NONEMPTY")
 }
 
 ///|
@@ -5475,7 +4906,7 @@ fn step_141() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  product_clauses_left_c.set(
+  thm_store.set("PRODUCT_CLAUSES_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, m <= n → product(op_dot_dot(m, n), f) == f(m) * product(op_dot_dot(m + 1, n), f)"),
       t447,
@@ -5484,14 +4915,9 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-let product_clauses_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_CLAUSES_LEFT",
-)
-
-///|
 /// `PRODUCT_CLAUSES_LEFT`
 pub fn product_clauses_left() -> @kernel.Thm {
-  product_clauses_left_c.get()
+  thm_store.get("PRODUCT_CLAUSES_LEFT")
 }
 
 ///|
@@ -5507,7 +4933,7 @@ fn step_142() -> Unit raise {
     ),
     t448,
   )
-  product_clauses_right_c.set(
+  thm_store.set("PRODUCT_CLAUSES_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, 0 < n && m <= n → product(op_dot_dot(m, n), f) == product(op_dot_dot(m, n - 1), f) * f(n)"),
       t449,
@@ -5516,14 +4942,9 @@ fn step_142() -> Unit raise {
 }
 
 ///|
-let product_clauses_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_CLAUSES_RIGHT",
-)
-
-///|
 /// `PRODUCT_CLAUSES_RIGHT`
 pub fn product_clauses_right() -> @kernel.Thm {
-  product_clauses_right_c.get()
+  thm_store.get("PRODUCT_CLAUSES_RIGHT")
 }
 
 ///|
@@ -5543,7 +4964,7 @@ fn step_143() -> Unit raise {
     ),
     t450,
   )
-  real_of_num_nproduct_c.set(
+  thm_store.set("REAL_OF_NUM_NPRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) → real_of_num(nproduct(s, f)) == product(s, (x : A) => real_of_num(f(x)))"),
       t451,
@@ -5552,14 +4973,9 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-let real_of_num_nproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_OF_NUM_NPRODUCT",
-)
-
-///|
 /// `REAL_OF_NUM_NPRODUCT`
 pub fn real_of_num_nproduct() -> @kernel.Thm {
-  real_of_num_nproduct_c.get()
+  thm_store.get("REAL_OF_NUM_NPRODUCT")
 }
 
 ///|
@@ -5573,7 +4989,7 @@ fn step_144() -> Unit raise {
       @iterate.monoidal_real_mul(),
     ]),
   )
-  product_superset_c.set(
+  thm_store.set("PRODUCT_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, SUBSET(u, v) && (∀ x : A, IN(x, v) && !IN(x, u) → f(x) == real_of_num(1)) → product(v, f) == product(u, f)"),
       t452,
@@ -5582,14 +4998,9 @@ fn step_144() -> Unit raise {
 }
 
 ///|
-let product_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_SUPERSET",
-)
-
-///|
 /// `PRODUCT_SUPERSET`
 pub fn product_superset() -> @kernel.Thm {
-  product_superset_c.get()
+  thm_store.get("PRODUCT_SUPERSET")
 }
 
 ///|
@@ -5601,7 +5012,7 @@ fn step_145() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.product()])), t453),
     t454,
   )
-  product_univ_c.set(
+  thm_store.set("PRODUCT_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, SUBSET(support(op_star, f, UNIV), s) → product(s, f) == product(UNIV, f)"),
       t455,
@@ -5610,12 +5021,9 @@ fn step_145() -> Unit raise {
 }
 
 ///|
-let product_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_UNIV")
-
-///|
 /// `PRODUCT_UNIV`
 pub fn product_univ() -> @kernel.Thm {
-  product_univ_c.get()
+  thm_store.get("PRODUCT_UNIV")
 }
 
 ///|
@@ -5630,7 +5038,7 @@ fn step_146() -> Unit raise {
     ),
     t456,
   )
-  product_pair_c.set(
+  thm_store.set("PRODUCT_PAIR",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, product(op_dot_dot(2 * m, 2 * n + 1), f) == product(op_dot_dot(m, n), (i : Num) => f(2 * i) * f(2 * i + 1))"),
       t457,
@@ -5639,12 +5047,9 @@ fn step_146() -> Unit raise {
 }
 
 ///|
-let product_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_PAIR")
-
-///|
 /// `PRODUCT_PAIR`
 pub fn product_pair() -> @kernel.Thm {
-  product_pair_c.get()
+  thm_store.get("PRODUCT_PAIR")
 }
 
 ///|
@@ -5670,7 +5075,7 @@ fn step_147() -> Unit raise {
     ),
     t463,
   )
-  product_reflect_c.set(
+  thm_store.set("PRODUCT_REFLECT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : (Num) -> Real, ∀ m : Num, ∀ n : Num, product(op_dot_dot(m, n), x) == (if n < m { real_of_num(1) } else { product(op_dot_dot(0, n - m), (i : Num) => x(n - i)) })"),
       t464,
@@ -5679,14 +5084,9 @@ fn step_147() -> Unit raise {
 }
 
 ///|
-let product_reflect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_REFLECT",
-)
-
-///|
 /// `PRODUCT_REFLECT`
 pub fn product_reflect() -> @kernel.Thm {
-  product_reflect_c.get()
+  thm_store.get("PRODUCT_REFLECT")
 }
 
 ///|
@@ -5699,7 +5099,7 @@ fn step_148() -> Unit raise {
       @iterate.monoidal_real_mul(),
     ]),
   )
-  product_delete_c.set(
+  thm_store.set("PRODUCT_DELETE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, ∀ a : _, FINITE(s) && IN(a, s) → f(a) * product(DELETE(s, a), f) == product(s, f)"),
       t465,
@@ -5708,12 +5108,9 @@ fn step_148() -> Unit raise {
 }
 
 ///|
-let product_delete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_DELETE")
-
-///|
 /// `PRODUCT_DELETE`
 pub fn product_delete() -> @kernel.Thm {
-  product_delete_c.get()
+  thm_store.get("PRODUCT_DELETE")
 }
 
 ///|
@@ -5728,7 +5125,7 @@ fn step_149() -> Unit raise {
     ),
     t466,
   )
-  product_delta_c.set(
+  thm_store.set("PRODUCT_DELTA",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (_) -> Bool, ∀ a : _, product(s, (x : _) => if x == a { (b : Real) } else { real_of_num(1) }) == (if IN(a, s) { b } else { real_of_num(1) })"),
       t467,
@@ -5737,12 +5134,9 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-let product_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_DELTA")
-
-///|
 /// `PRODUCT_DELTA`
 pub fn product_delta() -> @kernel.Thm {
-  product_delta_c.get()
+  thm_store.get("PRODUCT_DELTA")
 }
 
 ///|
@@ -5764,7 +5158,7 @@ fn step_150() -> Unit raise {
     ),
     t469,
   )
-  real_pow_nsum_c.set(
+  thm_store.set("REAL_POW_NSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ n : (A) -> Num, ∀ s : (A) -> Bool, FINITE(s) → pow(x, nsum(s, n)) == product(s, (i : A) => pow(x, n(i)))"),
       t470,
@@ -5773,12 +5167,9 @@ fn step_150() -> Unit raise {
 }
 
 ///|
-let real_pow_nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_POW_NSUM")
-
-///|
 /// `REAL_POW_NSUM`
 pub fn real_pow_nsum() -> @kernel.Thm {
-  real_pow_nsum_c.get()
+  thm_store.get("REAL_POW_NSUM")
 }
 
 ///|
@@ -5806,7 +5197,7 @@ fn step_151() -> Unit raise {
     ),
     t473,
   )
-  polynomial_function_product_c.set(
+  thm_store.set("POLYNOMIAL_FUNCTION_PRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (Real, A) -> Real, FINITE(s) && (∀ i : A, IN(i, s) → polynomial_function((x : Real) => p(x, i))) → polynomial_function((x : Real) => product(s, p(x)))"),
       t474,
@@ -5815,14 +5206,9 @@ fn step_151() -> Unit raise {
 }
 
 ///|
-let polynomial_function_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLYNOMIAL_FUNCTION_PRODUCT",
-)
-
-///|
 /// `POLYNOMIAL_FUNCTION_PRODUCT`
 pub fn polynomial_function_product() -> @kernel.Thm {
-  polynomial_function_product_c.get()
+  thm_store.get("POLYNOMIAL_FUNCTION_PRODUCT")
 }
 
 ///|

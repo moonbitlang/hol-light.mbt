@@ -1,6 +1,9 @@
 // Translated from upstream Examples/schnirelmann.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/schnirelmann")
+
+///|
 /// Examples/schnirelmann.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,31 +12,25 @@ fn step_1() -> Unit raise {
 ///|
 /// count
 fn step_2() -> Unit raise {
-  count_c.set(@pair.new_definition(@term_syntax.parse_term("(count : ((Num) -> Bool, Num) -> Num)((s : (Num) -> Bool), (n : Num)) == CARD(INTER(s, op_dot_dot(1, n)))")))
+  thm_store.set("count", @pair.new_definition(@term_syntax.parse_term("(count : ((Num) -> Bool, Num) -> Num)((s : (Num) -> Bool), (n : Num)) == CARD(INTER(s, op_dot_dot(1, n)))")))
 }
-
-///|
-let count_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("count")
 
 ///|
 /// `count`
 pub fn count() -> @kernel.Thm {
-  count_c.get()
+  thm_store.get("count")
 }
 
 ///|
 /// schnirelmann
 fn step_3() -> Unit raise {
-  schnirelmann_c.set(@pair.new_definition(@term_syntax.parse_term("(schnirelmann : ((Num) -> Bool) -> Real)((s : (Num) -> Bool)) == inf({real_of_num(count(s, (n : Num))) / real_of_num(n) | 1 <= n})")))
+  thm_store.set("schnirelmann", @pair.new_definition(@term_syntax.parse_term("(schnirelmann : ((Num) -> Bool) -> Real)((s : (Num) -> Bool)) == inf({real_of_num(count(s, (n : Num))) / real_of_num(n) | 1 <= n})")))
 }
-
-///|
-let schnirelmann_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("schnirelmann")
 
 ///|
 /// `schnirelmann`
 pub fn schnirelmann() -> @kernel.Thm {
-  schnirelmann_c.get()
+  thm_store.get("schnirelmann")
 }
 
 ///|
@@ -49,32 +46,26 @@ fn step_4() -> Unit raise {
     }
   }, @list.List([@equal.gsym(@iterate.card_numseg_1())]))
   let t8 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([count()]))), t4), t5), t6), t7)
-  count_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, count(s, (n : Num)) <= n"), t8))
+  thm_store.set("COUNT_BOUND", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, count(s, (n : Num)) <= n"), t8))
 }
-
-///|
-let count_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT_BOUND")
 
 ///|
 /// `COUNT_BOUND`
 pub fn count_bound() -> @kernel.Thm {
-  count_bound_c.get()
+  thm_store.get("COUNT_BOUND")
 }
 
 ///|
 /// COUNT_UNIV
 fn step_5() -> Unit raise {
   let t9 = @simp.rewrite_tac(@list.List([count(), @sets.inter_univ(), @iterate.card_numseg_1()]))
-  count_univ_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, count(UNIV, n) == n"), t9))
+  thm_store.set("COUNT_UNIV", @tactics.prove(@term_syntax.parse_term("∀ n : Num, count(UNIV, n) == n"), t9))
 }
-
-///|
-let count_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT_UNIV")
 
 ///|
 /// `COUNT_UNIV`
 pub fn count_univ() -> @kernel.Thm {
-  count_univ_c.get()
+  thm_store.get("COUNT_UNIV")
 }
 
 ///|
@@ -85,16 +76,13 @@ fn step_6() -> Unit raise {
   let t11 = @tactics.match_mp_tac(@sets.card_subset())
   let t10 = @simp.rewrite_tac(@list.List([count()]))
   let t14 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t10), t11), t12), t13)
-  count_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, SUBSET(s, t) → count(s, n) <= count(t, n)"), t14))
+  thm_store.set("COUNT_MONO", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, SUBSET(s, t) → count(s, n) <= count(t, n)"), t14))
 }
-
-///|
-let count_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT_MONO")
 
 ///|
 /// `COUNT_MONO`
 pub fn count_mono() -> @kernel.Thm {
-  count_mono_c.get()
+  thm_store.get("COUNT_MONO")
 }
 
 ///|
@@ -104,34 +92,25 @@ fn step_7() -> Unit raise {
   let t16 = @simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_inter(), @iterate.in_numseg()]))
   let t15 = @simp.rewrite_tac(@list.List([count()]))
   let t18 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t15), @tactics.ap_term_tac), t16), t17)
-  count_insensitive_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, (∀ m : Num, 1 <= m → IN(m, s) == IN(m, t)) → count(s, n) == count(t, n)"), t18))
+  thm_store.set("COUNT_INSENSITIVE", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, (∀ m : Num, 1 <= m → IN(m, s) == IN(m, t)) → count(s, n) == count(t, n)"), t18))
 }
-
-///|
-let count_insensitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT_INSENSITIVE")
 
 ///|
 /// `COUNT_INSENSITIVE`
 pub fn count_insensitive() -> @kernel.Thm {
-  count_insensitive_c.get()
+  thm_store.get("COUNT_INSENSITIVE")
 }
-
-///|
-let schnirelmann_ubound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_UBOUND")
 
 ///|
 /// `SCHNIRELMANN_UBOUND`
 pub fn schnirelmann_ubound() -> @kernel.Thm {
-  schnirelmann_ubound_c.get()
+  thm_store.get("SCHNIRELMANN_UBOUND")
 }
-
-///|
-let schnirelmann_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_LBOUND")
 
 ///|
 /// `SCHNIRELMANN_LBOUND`
 pub fn schnirelmann_lbound() -> @kernel.Thm {
-  schnirelmann_lbound_c.get()
+  thm_store.get("SCHNIRELMANN_LBOUND")
 }
 
 ///|
@@ -148,8 +127,8 @@ fn step_8() -> Unit raise {
   let (schnirelmann_ubound, schnirelmann_lbound) = @bool.conj_pair((fn(x19 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x19.0, x19.1)
   })(t27))
-  schnirelmann_ubound_c.set(schnirelmann_ubound)
-  schnirelmann_lbound_c.set(schnirelmann_lbound)
+  thm_store.set("SCHNIRELMANN_UBOUND", schnirelmann_ubound)
+  thm_store.set("SCHNIRELMANN_LBOUND", schnirelmann_lbound)
 }
 
 ///|
@@ -159,16 +138,13 @@ fn step_9() -> Unit raise {
   let t29 = @simp.asm_rewrite_tac(@list.List([@calc_int.real_mul_rzero(), @realarith.real_pos()]))
   let t28 = @tactics.disj_cases_tac(@int.arith_rule(@term_syntax.parse_term("(n : Num) == 0 || 1 <= n")))
   let t31 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t28), t29), t30)
-  schnirelmann_ubound_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : (Num) -> Bool, schnirelmann(s) * real_of_num(n) <= real_of_num(count(s, n))"), t31))
+  thm_store.set("SCHNIRELMANN_UBOUND_MUL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : (Num) -> Bool, schnirelmann(s) * real_of_num(n) <= real_of_num(count(s, n))"), t31))
 }
-
-///|
-let schnirelmann_ubound_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_UBOUND_MUL")
 
 ///|
 /// `SCHNIRELMANN_UBOUND_MUL`
 pub fn schnirelmann_ubound_mul() -> @kernel.Thm {
-  schnirelmann_ubound_mul_c.get()
+  thm_store.get("SCHNIRELMANN_UBOUND_MUL")
 }
 
 ///|
@@ -179,16 +155,13 @@ fn step_10() -> Unit raise {
   let t33 = @list.List([@sets.set_tac(@list.List([@arith.le_refl()])), @tactics.all_tac])
   let t32 = @tactics.match_mp_tac(@sets.real_inf_bounds())
   let t36 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([schnirelmann()]))), t32), @tactics.conj_tac), t33), t34), t35)
-  schnirelmann_bounds_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, real_of_num(0) <= schnirelmann(s) && schnirelmann(s) <= real_of_num(1)"), t36))
+  thm_store.set("SCHNIRELMANN_BOUNDS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, real_of_num(0) <= schnirelmann(s) && schnirelmann(s) <= real_of_num(1)"), t36))
 }
-
-///|
-let schnirelmann_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_BOUNDS")
 
 ///|
 /// `SCHNIRELMANN_BOUNDS`
 pub fn schnirelmann_bounds() -> @kernel.Thm {
-  schnirelmann_bounds_c.get()
+  thm_store.get("SCHNIRELMANN_BOUNDS")
 }
 
 ///|
@@ -202,16 +175,13 @@ fn step_11() -> Unit raise {
   let t38 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t37 = @tactics.match_mp_tac(schnirelmann_lbound())
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t37), t38), @tactics.disch_tac), t39), t40), t41), t42), t43)
-  schnirelmann_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(s, t) → schnirelmann(s) <= schnirelmann(t)"), t44))
+  thm_store.set("SCHNIRELMANN_MONO", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(s, t) → schnirelmann(s) <= schnirelmann(t)"), t44))
 }
-
-///|
-let schnirelmann_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_MONO")
 
 ///|
 /// `SCHNIRELMANN_MONO`
 pub fn schnirelmann_mono() -> @kernel.Thm {
-  schnirelmann_mono_c.get()
+  thm_store.get("SCHNIRELMANN_MONO")
 }
 
 ///|
@@ -228,16 +198,13 @@ fn step_12() -> Unit raise {
     })(t48(x49))
   })
   let t52 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t50), t51)
-  schnirelmann_insensitive_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (∀ n : Num, 1 <= n → IN(n, s) == IN(n, t)) → schnirelmann(s) == schnirelmann(t)"), t52))
+  thm_store.set("SCHNIRELMANN_INSENSITIVE", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (∀ n : Num, 1 <= n → IN(n, s) == IN(n, t)) → schnirelmann(s) == schnirelmann(t)"), t52))
 }
-
-///|
-let schnirelmann_insensitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_INSENSITIVE")
 
 ///|
 /// `SCHNIRELMANN_INSENSITIVE`
 pub fn schnirelmann_insensitive() -> @kernel.Thm {
-  schnirelmann_insensitive_c.get()
+  thm_store.get("SCHNIRELMANN_INSENSITIVE")
 }
 
 ///|
@@ -259,16 +226,13 @@ fn step_13() -> Unit raise {
   let t54 = @tactics.exists_tac(@term_syntax.parse_term("real_of_num(count((s : (Num) -> Bool), (k : Num))) / real_of_num(k)"))
   let t53 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t66 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t53), t54), t55), t56), t57), t61), t62), t63), t64), t65)
-  schnirelmann_sensitive_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ k : Num, 1 <= k && !IN(k, s) → schnirelmann(s) <= real_of_num(1) - real_of_num(1) / real_of_num(k)"), t66))
+  thm_store.set("SCHNIRELMANN_SENSITIVE", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ k : Num, 1 <= k && !IN(k, s) → schnirelmann(s) <= real_of_num(1) - real_of_num(1) / real_of_num(k)"), t66))
 }
-
-///|
-let schnirelmann_sensitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_SENSITIVE")
 
 ///|
 /// `SCHNIRELMANN_SENSITIVE`
 pub fn schnirelmann_sensitive() -> @kernel.Thm {
-  schnirelmann_sensitive_c.get()
+  thm_store.get("SCHNIRELMANN_SENSITIVE")
 }
 
 ///|
@@ -279,16 +243,13 @@ fn step_14() -> Unit raise {
   let t67 = @term_syntax.parse_term("1")
   let t68 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(s : (Num) -> Bool)"), t67]), schnirelmann_sensitive()))
   let t71 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t68), t69), t70), @calc_rat.real_arith_tac)
-  schnirelmann_sensitive_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, !IN(1, s) → schnirelmann(s) == real_of_num(0)"), t71))
+  thm_store.set("SCHNIRELMANN_SENSITIVE_1", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, !IN(1, s) → schnirelmann(s) == real_of_num(0)"), t71))
 }
-
-///|
-let schnirelmann_sensitive_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_SENSITIVE_1")
 
 ///|
 /// `SCHNIRELMANN_SENSITIVE_1`
 pub fn schnirelmann_sensitive_1() -> @kernel.Thm {
-  schnirelmann_sensitive_1_c.get()
+  thm_store.get("SCHNIRELMANN_SENSITIVE_1")
 }
 
 ///|
@@ -297,16 +258,13 @@ fn step_15() -> Unit raise {
   let t73 = @simp.simp_tac(@list.List([count_univ(), @real.real_div_refl(), @realax.real_of_num_eq(), @arith.le_1(), @realax.real_le_refl()]))
   let t72 = @tactics.match_mp_tac(schnirelmann_lbound())
   let t74 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_le_antisym()), schnirelmann_bounds()])), t72), t73)
-  schnirelmann_univ_c.set(@tactics.prove(@term_syntax.parse_term("schnirelmann(UNIV) == real_of_num(1)"), t74))
+  thm_store.set("SCHNIRELMANN_UNIV", @tactics.prove(@term_syntax.parse_term("schnirelmann(UNIV) == real_of_num(1)"), t74))
 }
-
-///|
-let schnirelmann_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_UNIV")
 
 ///|
 /// `SCHNIRELMANN_UNIV`
 pub fn schnirelmann_univ() -> @kernel.Thm {
-  schnirelmann_univ_c.get()
+  thm_store.get("SCHNIRELMANN_UNIV")
 }
 
 ///|
@@ -341,16 +299,13 @@ fn step_16() -> Unit raise {
   let t75 = @simp.rewrite_tac(@list.List([@sets.extension(), @class.not_forall_thm(), @sets.in_univ(), @class.not_imp()]))
   let t95 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@class.contrapos_thm())])), t75), t79), t85), t86), t87), t94])
   let t96 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t95)
-  schnirelmann_eq_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, (schnirelmann(s) == real_of_num(1)) == (∀ n : Num, 1 <= n → IN(n, s))"), t96))
+  thm_store.set("SCHNIRELMANN_EQ_1", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, (schnirelmann(s) == real_of_num(1)) == (∀ n : Num, 1 <= n → IN(n, s))"), t96))
 }
-
-///|
-let schnirelmann_eq_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_EQ_1")
 
 ///|
 /// `SCHNIRELMANN_EQ_1`
 pub fn schnirelmann_eq_1() -> @kernel.Thm {
-  schnirelmann_eq_1_c.get()
+  thm_store.get("SCHNIRELMANN_EQ_1")
 }
 
 ///|
@@ -362,16 +317,13 @@ fn step_17() -> Unit {
 ///|
 /// sumset
 fn step_18() -> Unit raise {
-  sumset_c.set(@pair.new_definition(@term_syntax.parse_term("(op_plus_plus_plus : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((s : (Num) -> Bool), (t : (Num) -> Bool)) == {(x : Num) + (y : Num) | IN(x, s) && IN(y, t)}")))
+  thm_store.set("sumset", @pair.new_definition(@term_syntax.parse_term("(op_plus_plus_plus : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((s : (Num) -> Bool), (t : (Num) -> Bool)) == {(x : Num) + (y : Num) | IN(x, s) && IN(y, t)}")))
 }
-
-///|
-let sumset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sumset")
 
 ///|
 /// `sumset`
 pub fn sumset() -> @kernel.Thm {
-  sumset_c.get()
+  thm_store.get("sumset")
 }
 
 ///|
@@ -379,16 +331,13 @@ pub fn sumset() -> @kernel.Thm {
 fn step_19() -> Unit raise {
   let t97 = @meson.meson_tac(@list.List([@arith.add_clauses()]))
   let t98 = @tactics.then_tac(@simp.simp_tac(@list.List([sumset(), @sets.in_elim_thm()])), t97)
-  sumset_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(0, s) && IN(0, t) → IN(0, op_plus_plus_plus(s, t))"), t98))
+  thm_store.set("SUMSET_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(0, s) && IN(0, t) → IN(0, op_plus_plus_plus(s, t))"), t98))
 }
-
-///|
-let sumset_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMSET_0")
 
 ///|
 /// `SUMSET_0`
 pub fn sumset_0() -> @kernel.Thm {
-  sumset_0_c.get()
+  thm_store.get("SUMSET_0")
 }
 
 ///|
@@ -405,16 +354,13 @@ fn step_20() -> Unit raise {
   let t100 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t99 = @simp.rewrite_tac(@list.List([@sets.subset(), sumset(), @sets.in_elim_thm()]))
   let t107 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t99), t100), @tactics.disch_tac), t105), t106)
-  sumset_superset_lzero_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(0, s) → SUBSET(t, op_plus_plus_plus(s, t))"), t107))
+  thm_store.set("SUMSET_SUPERSET_LZERO", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(0, s) → SUBSET(t, op_plus_plus_plus(s, t))"), t107))
 }
-
-///|
-let sumset_superset_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMSET_SUPERSET_LZERO")
 
 ///|
 /// `SUMSET_SUPERSET_LZERO`
 pub fn sumset_superset_lzero() -> @kernel.Thm {
-  sumset_superset_lzero_c.get()
+  thm_store.get("SUMSET_SUPERSET_LZERO")
 }
 
 ///|
@@ -431,16 +377,13 @@ fn step_21() -> Unit raise {
   let t109 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t108 = @simp.rewrite_tac(@list.List([@sets.subset(), sumset(), @sets.in_elim_thm()]))
   let t116 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t108), t109), @tactics.disch_tac), t114), t115)
-  sumset_superset_rzero_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(0, t) → SUBSET(s, op_plus_plus_plus(s, t))"), t116))
+  thm_store.set("SUMSET_SUPERSET_RZERO", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(0, t) → SUBSET(s, op_plus_plus_plus(s, t))"), t116))
 }
-
-///|
-let sumset_superset_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMSET_SUPERSET_RZERO")
 
 ///|
 /// `SUMSET_SUPERSET_RZERO`
 pub fn sumset_superset_rzero() -> @kernel.Thm {
-  sumset_superset_rzero_c.get()
+  thm_store.get("SUMSET_SUPERSET_RZERO")
 }
 
 ///|
@@ -448,16 +391,13 @@ pub fn sumset_superset_rzero() -> @kernel.Thm {
 fn step_22() -> Unit raise {
   let t117 = @meson.meson_tac(@list.List([@arith.add_sym()]))
   let t118 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_elim_thm(), sumset()])), t117)
-  sumset_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, op_plus_plus_plus(s, t) == op_plus_plus_plus(t, s)"), t118))
+  thm_store.set("SUMSET_SYM", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, op_plus_plus_plus(s, t) == op_plus_plus_plus(t, s)"), t118))
 }
-
-///|
-let sumset_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMSET_SYM")
 
 ///|
 /// `SUMSET_SYM`
 pub fn sumset_sym() -> @kernel.Thm {
-  sumset_sym_c.get()
+  thm_store.get("SUMSET_SYM")
 }
 
 ///|
@@ -465,16 +405,13 @@ pub fn sumset_sym() -> @kernel.Thm {
 fn step_23() -> Unit raise {
   let t119 = @meson.meson_tac(@list.List([@arith.add_assoc()]))
   let t120 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_elim_thm(), sumset()])), t119)
-  sumset_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, op_plus_plus_plus(s, op_plus_plus_plus(t, u)) == op_plus_plus_plus(op_plus_plus_plus(s, t), u)"), t120))
+  thm_store.set("SUMSET_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, op_plus_plus_plus(s, op_plus_plus_plus(t, u)) == op_plus_plus_plus(op_plus_plus_plus(s, t), u)"), t120))
 }
-
-///|
-let sumset_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMSET_ASSOC")
 
 ///|
 /// `SUMSET_ASSOC`
 pub fn sumset_assoc() -> @kernel.Thm {
-  sumset_assoc_c.get()
+  thm_store.get("SUMSET_ASSOC")
 }
 
 ///|
@@ -495,16 +432,13 @@ fn step_24() -> Unit raise {
   let t122 = @tactics.x_gen_tac(@term_syntax.parse_term("(s : (Num) -> Bool)"))
   let t121 = @tactics.match_mp_tac(@class.select_unique())
   let t133 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.neutral()])), t121), t122), t123), @tactics.eq_tac), t131), t132)
-  neutral_sumset_c.set(@tactics.prove(@term_syntax.parse_term("neutral(op_plus_plus_plus) == {0}"), t133))
+  thm_store.set("NEUTRAL_SUMSET", @tactics.prove(@term_syntax.parse_term("neutral(op_plus_plus_plus) == {0}"), t133))
 }
-
-///|
-let neutral_sumset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEUTRAL_SUMSET")
 
 ///|
 /// `NEUTRAL_SUMSET`
 pub fn neutral_sumset() -> @kernel.Thm {
-  neutral_sumset_c.get()
+  thm_store.get("NEUTRAL_SUMSET")
 }
 
 ///|
@@ -514,16 +448,13 @@ fn step_25() -> Unit raise {
   let t135 = @simp.rewrite_tac(@list.List([@sets.extension(), sumset(), @sets.in_elim_thm(), @sets.in_sing()]))
   let t134 = @simp.rewrite_tac(@list.List([@bool.eqt_intro(@bool.spec_all(sumset_sym()))]))
   let t137 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.monoidal(), neutral_sumset(), sumset_assoc()])), t134), t135), t136)
-  monoidal_sumset_c.set(@tactics.prove(@term_syntax.parse_term("monoidal(op_plus_plus_plus)"), t137))
+  thm_store.set("MONOIDAL_SUMSET", @tactics.prove(@term_syntax.parse_term("monoidal(op_plus_plus_plus)"), t137))
 }
-
-///|
-let monoidal_sumset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONOIDAL_SUMSET")
 
 ///|
 /// `MONOIDAL_SUMSET`
 pub fn monoidal_sumset() -> @kernel.Thm {
-  monoidal_sumset_c.get()
+  thm_store.get("MONOIDAL_SUMSET")
 }
 
 ///|
@@ -533,16 +464,13 @@ fn step_26() -> Unit raise {
   let t139 = @simp.simp_tac(@list.List([@iterate.iterate_clauses(), monoidal_sumset(), neutral_sumset(), @sets.in_sing()]))
   let t138 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t141 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))), t138), t139), t140)
-  sumset_0_iter_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (_, Num) -> Bool, ∀ s : (_) -> Bool, FINITE(s) && (∀ k : _, IN(k, s) → IN(0, a(k))) → IN(0, iterate(op_plus_plus_plus, s, a))"), t141))
+  thm_store.set("SUMSET_0_ITER", @tactics.prove(@term_syntax.parse_term("∀ a : (_, Num) -> Bool, ∀ s : (_) -> Bool, FINITE(s) && (∀ k : _, IN(k, s) → IN(0, a(k))) → IN(0, iterate(op_plus_plus_plus, s, a))"), t141))
 }
-
-///|
-let sumset_0_iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMSET_0_ITER")
 
 ///|
 /// `SUMSET_0_ITER`
 pub fn sumset_0_iter() -> @kernel.Thm {
-  sumset_0_iter_c.get()
+  thm_store.get("SUMSET_0_ITER")
 }
 
 ///|
@@ -610,16 +538,13 @@ fn step_27() -> Unit raise {
   let t143 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(!(p : Bool) → false) → p")))
   let t142 = @tactics.repeat_tac(@tactics.strip_tac)
   let t195 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_inter()])), t142), t143), @tactics.disch_tac), t144), t145), t146), t147), t148), t149), t153), t194)
-  schnirelman_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, IN(0, INTER(s, t)) && count(s, n) + count(t, n) >= n → IN(n, op_plus_plus_plus(s, t))"), t195))
+  thm_store.set("SCHNIRELMAN_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, IN(0, INTER(s, t)) && count(s, n) + count(t, n) >= n → IN(n, op_plus_plus_plus(s, t))"), t195))
 }
-
-///|
-let schnirelman_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMAN_LEMMA")
 
 ///|
 /// `SCHNIRELMAN_LEMMA`
 pub fn schnirelman_lemma() -> @kernel.Thm {
-  schnirelman_lemma_c.get()
+  thm_store.get("SCHNIRELMAN_LEMMA")
 }
 
 ///|
@@ -649,16 +574,13 @@ fn step_28() -> Unit raise {
   let t197 = @simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_univ()]))
   let t196 = @tactics.repeat_tac(@tactics.strip_tac)
   let t216 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_inter()])), t196), t197), t198), t199), t200), t201), t202), t204), t208), t209), t210), t211), t214), @tactics.conj_tac), t215), @int.asm_arith_tac)
-  schnirelmann_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(0, INTER(s, t)) && schnirelmann(s) + schnirelmann(t) >= real_of_num(1) → op_plus_plus_plus(s, t) == UNIV"), t216))
+  thm_store.set("SCHNIRELMANN_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(0, INTER(s, t)) && schnirelmann(s) + schnirelmann(t) >= real_of_num(1) → op_plus_plus_plus(s, t) == UNIV"), t216))
 }
-
-///|
-let schnirelmann_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_THEOREM")
 
 ///|
 /// `SCHNIRELMANN_THEOREM`
 pub fn schnirelmann_theorem() -> @kernel.Thm {
-  schnirelmann_theorem_c.get()
+  thm_store.get("SCHNIRELMANN_THEOREM")
 }
 
 ///|
@@ -667,16 +589,13 @@ fn step_29() -> Unit raise {
   let t218 = @simp.asm_rewrite_tac(@list.List([@sets.in_inter()]))
   let t217 = @tactics.match_mp_tac(schnirelmann_theorem())
   let t219 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t217), t218), @calc_rat.asm_real_arith_tac)
-  schnirelmann_theorem_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, IN(0, s) && schnirelmann(s) >= real_of_num(1) / real_of_num(2) → op_plus_plus_plus(s, s) == UNIV"), t219))
+  thm_store.set("SCHNIRELMANN_THEOREM_2", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, IN(0, s) && schnirelmann(s) >= real_of_num(1) / real_of_num(2) → op_plus_plus_plus(s, s) == UNIV"), t219))
 }
-
-///|
-let schnirelmann_theorem_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_THEOREM_2")
 
 ///|
 /// `SCHNIRELMANN_THEOREM_2`
 pub fn schnirelmann_theorem_2() -> @kernel.Thm {
-  schnirelmann_theorem_2_c.get()
+  thm_store.get("SCHNIRELMANN_THEOREM_2")
 }
 
 ///|
@@ -732,16 +651,13 @@ fn step_30() -> Unit raise {
   let t221 = @simp.rewrite_tac(@list.List([@arith.le_trans(), @arith.le_antisym()]))
   let t220 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(op_lt_eq : (Num, Num) -> Bool)"), @iterate.topological_sort()))
   let t262 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t220), t221), t229), t230), t231), t232), t233), @tactics.conj_tac), t235), t236), @tactics.conj_tac), t237), t241), t245), t247), @tactics.strip_tac), t255), t256), t257), t261), @int.asm_arith_tac)
-  enumeration_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : (Num) -> Bool, ∀ p : Num, HAS_SIZE(s, n) && (∀ k : Num, IN(k, s) → 1 <= k && k <= p) → (∃ a : (Num) -> Num, a(0) == 0 && a(n + 1) == p + 1 && s == IMAGE(a, op_dot_dot(1, n)) && (∀ j : Num, ∀ k : Num, j <= n && k <= n + 1 && j < k → a(j) < a(k)) && (∀ j : Num, ∀ k : Num, j <= n && k <= n + 1 && j <= k → a(j) <= a(k)))"), t262))
+  thm_store.set("ENUMERATION_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : (Num) -> Bool, ∀ p : Num, HAS_SIZE(s, n) && (∀ k : Num, IN(k, s) → 1 <= k && k <= p) → (∃ a : (Num) -> Num, a(0) == 0 && a(n + 1) == p + 1 && s == IMAGE(a, op_dot_dot(1, n)) && (∀ j : Num, ∀ k : Num, j <= n && k <= n + 1 && j < k → a(j) < a(k)) && (∀ j : Num, ∀ k : Num, j <= n && k <= n + 1 && j <= k → a(j) <= a(k)))"), t262))
 }
-
-///|
-let enumeration_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ENUMERATION_LEMMA")
 
 ///|
 /// `ENUMERATION_LEMMA`
 pub fn enumeration_lemma() -> @kernel.Thm {
-  enumeration_lemma_c.get()
+  thm_store.get("ENUMERATION_LEMMA")
 }
 
 ///|
@@ -757,16 +673,13 @@ fn step_31() -> Unit raise {
     }
   })
   let t270 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t266), t269)
-  card_inter_0_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : (Num) -> Bool, IN(0, s) → CARD(INTER(s, op_dot_dot(0, n))) == SUC(CARD(INTER(s, op_dot_dot(1, n))))"), t270))
+  thm_store.set("CARD_INTER_0_1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : (Num) -> Bool, IN(0, s) → CARD(INTER(s, op_dot_dot(0, n))) == SUC(CARD(INTER(s, op_dot_dot(1, n))))"), t270))
 }
-
-///|
-let card_inter_0_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_INTER_0_1")
 
 ///|
 /// `CARD_INTER_0_1`
 pub fn card_inter_0_1() -> @kernel.Thm {
-  card_inter_0_1_c.get()
+  thm_store.get("CARD_INTER_0_1")
 }
 
 ///|
@@ -986,16 +899,13 @@ fn step_32() -> Unit raise {
       })(x390))
     })(x391)(x391)
   }), t392), @tactics.ants_tac), t405), t409), t410), t411), t412), t413), t414), @tactics.conj_tac), t418), t419), t420), t421), t422), t423), @tactics.conj_tac), t432), t433), t434), t435), t436), t437), t438), t439), t440), t441), t442), t443)
-  schnirelmann_sumset_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(0, INTER(s, t)) → schnirelmann(op_plus_plus_plus(s, t)) >= schnirelmann(s) + schnirelmann(t) - schnirelmann(s) * schnirelmann(t)"), t444))
+  thm_store.set("SCHNIRELMANN_SUMSET", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(0, INTER(s, t)) → schnirelmann(op_plus_plus_plus(s, t)) >= schnirelmann(s) + schnirelmann(t) - schnirelmann(s) * schnirelmann(t)"), t444))
 }
-
-///|
-let schnirelmann_sumset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_SUMSET")
 
 ///|
 /// `SCHNIRELMANN_SUMSET`
 pub fn schnirelmann_sumset() -> @kernel.Thm {
-  schnirelmann_sumset_c.get()
+  thm_store.get("SCHNIRELMANN_SUMSET")
 }
 
 ///|
@@ -1030,16 +940,13 @@ fn step_33() -> Unit raise {
   let t446 = @simp.simp_tac(@list.List([@iterate.product_clauses(), @realax.real_ge(), @real.real_sub_refl(), schnirelmann_bounds()]))
   let t445 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t468 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))), t445), t446), t448), @tactics.strip_tac), @tactics.disch_tac), t457), @tactics.ants_tac), t458), t459), t460), t461), @tactics.conj_tac), t467)
-  schnirelmann_sumset_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (A, Num) -> Bool, ∀ s : (A) -> Bool, FINITE(s) && (∀ i : A, IN(i, s) → IN(0, a(i))) → schnirelmann(iterate(op_plus_plus_plus, s, a)) >= real_of_num(1) - product(s, (i : A) => real_of_num(1) - schnirelmann(a(i)))"), t468))
+  thm_store.set("SCHNIRELMANN_SUMSET_GEN", @tactics.prove(@term_syntax.parse_term("∀ a : (A, Num) -> Bool, ∀ s : (A) -> Bool, FINITE(s) && (∀ i : A, IN(i, s) → IN(0, a(i))) → schnirelmann(iterate(op_plus_plus_plus, s, a)) >= real_of_num(1) - product(s, (i : A) => real_of_num(1) - schnirelmann(a(i)))"), t468))
 }
-
-///|
-let schnirelmann_sumset_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_SUMSET_GEN")
 
 ///|
 /// `SCHNIRELMANN_SUMSET_GEN`
 pub fn schnirelmann_sumset_gen() -> @kernel.Thm {
-  schnirelmann_sumset_gen_c.get()
+  thm_store.get("SCHNIRELMANN_SUMSET_GEN")
 }
 
 ///|
@@ -1049,16 +956,13 @@ fn step_34() -> Unit raise {
   let t469 = @term_syntax.parse_term("(i : (A) -> Bool)")
   let t470 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(i : A) => (s : (Num) -> Bool)"), t469]), schnirelmann_sumset_gen()))
   let t472 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t470), t471)
-  schnirelmann_sumset_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : (A) -> Bool, ∀ s : (Num) -> Bool, FINITE(i) && IN(0, s) → schnirelmann(iterate(op_plus_plus_plus, i, (k : A) => s)) >= real_of_num(1) - pow(real_of_num(1) - schnirelmann(s), CARD(i))"), t472))
+  thm_store.set("SCHNIRELMANN_SUMSET_POW", @tactics.prove(@term_syntax.parse_term("∀ i : (A) -> Bool, ∀ s : (Num) -> Bool, FINITE(i) && IN(0, s) → schnirelmann(iterate(op_plus_plus_plus, i, (k : A) => s)) >= real_of_num(1) - pow(real_of_num(1) - schnirelmann(s), CARD(i))"), t472))
 }
-
-///|
-let schnirelmann_sumset_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_SUMSET_POW")
 
 ///|
 /// `SCHNIRELMANN_SUMSET_POW`
 pub fn schnirelmann_sumset_pow() -> @kernel.Thm {
-  schnirelmann_sumset_pow_c.get()
+  thm_store.get("SCHNIRELMANN_SUMSET_POW")
 }
 
 ///|
@@ -1117,16 +1021,13 @@ fn step_35() -> Unit raise {
   let t475 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("real_of_num(1) - schnirelmann((s : (Num) -> Bool))"), t474]), @real.real_arch_pow_inv()))
   let t473 = @simp.rewrite_tac(@list.List([@sets.has_size()]))
   let t519 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t473), t475), @tactics.ants_tac), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t478), t479), t480), @tactics.strip_tac), t486), t507), t508), t509), t510), t511), t513), t515), t516), t517), t518)
-  schnirelmann_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, IN(0, s) && schnirelmann(s) > real_of_num(0) → (∃ k : Num, ∀ i : (A) -> Bool, HAS_SIZE(i, k) → iterate(op_plus_plus_plus, i, (a : A) => s) == UNIV)"), t519))
+  thm_store.set("SCHNIRELMANN", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, IN(0, s) && schnirelmann(s) > real_of_num(0) → (∃ k : Num, ∀ i : (A) -> Bool, HAS_SIZE(i, k) → iterate(op_plus_plus_plus, i, (a : A) => s) == UNIV)"), t519))
 }
-
-///|
-let schnirelmann_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN")
 
 ///|
 /// `SCHNIRELMANN`
 pub fn schnirelmann_v1() -> @kernel.Thm {
-  schnirelmann_v1_c.get()
+  thm_store.get("SCHNIRELMANN")
 }
 
 ///|
@@ -1224,16 +1125,13 @@ fn step_36() -> Unit raise {
     }
   })
   let t594 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t523), t532), t533), t534), t541), t542), t543), t545), t547), @nums.induct_tac), t548), t549), t557), t558), t559), t560), t561), t565), t566), t567), t568), t569), t576), t577), t579), @tactics.strip_tac), t584), t585), @tactics.conj_tac), t586), t587), t591), @tactics.ap_term_tac), t592), t593)
-  schnirelmann_direct_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, schnirelmann(s) > real_of_num(0) → (∃ k : Num, ∀ n : Num, ∃ m : Num, ∃ f : (Num) -> Num, m <= k && (∀ i : Num, IN(i, op_dot_dot(1, m)) → IN(f(i), s)) && n == nsum(op_dot_dot(1, m), f))"), t594))
+  thm_store.set("SCHNIRELMANN_DIRECT", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, schnirelmann(s) > real_of_num(0) → (∃ k : Num, ∀ n : Num, ∃ m : Num, ∃ f : (Num) -> Num, m <= k && (∀ i : Num, IN(i, op_dot_dot(1, m)) → IN(f(i), s)) && n == nsum(op_dot_dot(1, m), f))"), t594))
 }
-
-///|
-let schnirelmann_direct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCHNIRELMANN_DIRECT")
 
 ///|
 /// `SCHNIRELMANN_DIRECT`
 pub fn schnirelmann_direct() -> @kernel.Thm {
-  schnirelmann_direct_c.get()
+  thm_store.get("SCHNIRELMANN_DIRECT")
 }
 
 ///|

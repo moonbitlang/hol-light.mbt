@@ -1,63 +1,54 @@
 // Translated from upstream 100/konigsberg.ml; edit this file directly.
 
 ///|
-/// edges
-fn step_1() -> Unit raise {
-  edges_c.set(@pair.new_definition(@term_syntax.parse_term("(edges : (((E) -> Bool, (V) -> Bool, (E, V) -> Bool), E) -> Bool)(((E : (E) -> Bool), (V : (V) -> Bool), (Ter : (E, V) -> Bool))) == E")))
-}
+let thm_store : @theory.Store = @theory.store("100/konigsberg")
 
 ///|
-let edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edges")
+/// edges
+fn step_1() -> Unit raise {
+  thm_store.set("edges", @pair.new_definition(@term_syntax.parse_term("(edges : (((E) -> Bool, (V) -> Bool, (E, V) -> Bool), E) -> Bool)(((E : (E) -> Bool), (V : (V) -> Bool), (Ter : (E, V) -> Bool))) == E")))
+}
 
 ///|
 /// `edges`
 pub fn edges() -> @kernel.Thm {
-  edges_c.get()
+  thm_store.get("edges")
 }
 
 ///|
 /// vertices
 fn step_2() -> Unit raise {
-  vertices_c.set(@pair.new_definition(@term_syntax.parse_term("(vertices : (((E) -> Bool, (V) -> Bool, (E, V) -> Bool), V) -> Bool)(((E : (E) -> Bool), (V : (V) -> Bool), (Ter : (E, V) -> Bool))) == V")))
+  thm_store.set("vertices", @pair.new_definition(@term_syntax.parse_term("(vertices : (((E) -> Bool, (V) -> Bool, (E, V) -> Bool), V) -> Bool)(((E : (E) -> Bool), (V : (V) -> Bool), (Ter : (E, V) -> Bool))) == V")))
 }
-
-///|
-let vertices_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("vertices")
 
 ///|
 /// `vertices`
 pub fn vertices() -> @kernel.Thm {
-  vertices_c.get()
+  thm_store.get("vertices")
 }
 
 ///|
 /// termini
 fn step_3() -> Unit raise {
-  termini_c.set(@pair.new_definition(@term_syntax.parse_term("(termini : (((E) -> Bool, (V) -> Bool, (E, V) -> Bool), E, V) -> Bool)(((E : (E) -> Bool), (V : (V) -> Bool), (Ter : (E, V) -> Bool))) == Ter")))
+  thm_store.set("termini", @pair.new_definition(@term_syntax.parse_term("(termini : (((E) -> Bool, (V) -> Bool, (E, V) -> Bool), E, V) -> Bool)(((E : (E) -> Bool), (V : (V) -> Bool), (Ter : (E, V) -> Bool))) == Ter")))
 }
-
-///|
-let termini_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("termini")
 
 ///|
 /// `termini`
 pub fn termini() -> @kernel.Thm {
-  termini_c.get()
+  thm_store.get("termini")
 }
 
 ///|
 /// graph
 fn step_4() -> Unit raise {
-  graph_c.set(@pair.new_definition(@term_syntax.parse_term("(graph : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool)) -> Bool)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool))) == (∀ e : _, IN(e, edges(G)) → (∃ a : _, ∃ b : _, IN(a, vertices(G)) && IN(b, vertices(G)) && termini(G, e) == INSERT(a, INSERT(b, EMPTY))))")))
+  thm_store.set("graph", @pair.new_definition(@term_syntax.parse_term("(graph : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool)) -> Bool)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool))) == (∀ e : _, IN(e, edges(G)) → (∃ a : _, ∃ b : _, IN(a, vertices(G)) && IN(b, vertices(G)) && termini(G, e) == INSERT(a, INSERT(b, EMPTY))))")))
 }
-
-///|
-let graph_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("graph")
 
 ///|
 /// `graph`
 pub fn graph() -> @kernel.Thm {
-  graph_c.get()
+  thm_store.get("graph")
 }
 
 ///|
@@ -65,62 +56,50 @@ pub fn graph() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([]))
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([graph(), @sets.extension(), @sets.in_insert(), @sets.not_in_empty()])), t1)
-  termini_in_vertices_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ e : _, ∀ v : _, graph(G) && IN(e, edges(G)) && IN(v, termini(G, e)) → IN(v, vertices(G))"), t2))
+  thm_store.set("TERMINI_IN_VERTICES", @tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ e : _, ∀ v : _, graph(G) && IN(e, edges(G)) && IN(v, termini(G, e)) → IN(v, vertices(G))"), t2))
 }
-
-///|
-let termini_in_vertices_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TERMINI_IN_VERTICES")
 
 ///|
 /// `TERMINI_IN_VERTICES`
 pub fn termini_in_vertices() -> @kernel.Thm {
-  termini_in_vertices_c.get()
+  thm_store.get("TERMINI_IN_VERTICES")
 }
 
 ///|
 /// connects
 fn step_6() -> Unit raise {
-  connects_c.set(@pair.new_definition(@term_syntax.parse_term("(connects : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool), _, (_, _)) -> Bool)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool)), (e : _), ((a : _), (b : _))) == (termini(G, e) == INSERT(a, INSERT(b, EMPTY)))")))
+  thm_store.set("connects", @pair.new_definition(@term_syntax.parse_term("(connects : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool), _, (_, _)) -> Bool)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool)), (e : _), ((a : _), (b : _))) == (termini(G, e) == INSERT(a, INSERT(b, EMPTY)))")))
 }
-
-///|
-let connects_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("connects")
 
 ///|
 /// `connects`
 pub fn connects() -> @kernel.Thm {
-  connects_c.get()
+  thm_store.get("connects")
 }
 
 ///|
 /// delete_edge
 fn step_7() -> Unit raise {
-  delete_edge_c.set(@pair.new_definition(@term_syntax.parse_term("(delete_edge : (_, ((_) -> Bool, _, _)) -> ((_) -> Bool, _, _))((e : _), ((E : (_) -> Bool), (V : _), (Ter : _))) == (DELETE(E, e), V, Ter)")))
+  thm_store.set("delete_edge", @pair.new_definition(@term_syntax.parse_term("(delete_edge : (_, ((_) -> Bool, _, _)) -> ((_) -> Bool, _, _))((e : _), ((E : (_) -> Bool), (V : _), (Ter : _))) == (DELETE(E, e), V, Ter)")))
 }
-
-///|
-let delete_edge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("delete_edge")
 
 ///|
 /// `delete_edge`
 pub fn delete_edge() -> @kernel.Thm {
-  delete_edge_c.get()
+  thm_store.get("delete_edge")
 }
 
 ///|
 /// DELETE_EDGE_CLAUSES
 fn step_8() -> Unit raise {
   let t3 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), delete_edge(), edges(), vertices(), termini()]))
-  delete_edge_clauses_c.set(@tactics.prove(@term_syntax.parse_term("(∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), edges(delete_edge((e : _), G)) == DELETE(edges(G), e)) && (∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), vertices(delete_edge(e, G)) == vertices(G)) && (∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), termini(delete_edge(e, G)) == termini(G))"), t3))
+  thm_store.set("DELETE_EDGE_CLAUSES", @tactics.prove(@term_syntax.parse_term("(∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), edges(delete_edge((e : _), G)) == DELETE(edges(G), e)) && (∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), vertices(delete_edge(e, G)) == vertices(G)) && (∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), termini(delete_edge(e, G)) == termini(G))"), t3))
 }
-
-///|
-let delete_edge_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DELETE_EDGE_CLAUSES")
 
 ///|
 /// `DELETE_EDGE_CLAUSES`
 pub fn delete_edge_clauses() -> @kernel.Thm {
-  delete_edge_clauses_c.get()
+  thm_store.get("DELETE_EDGE_CLAUSES")
 }
 
 ///|
@@ -128,61 +107,49 @@ pub fn delete_edge_clauses() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t4 = @meson.meson_tac(@list.List([]))
   let t5 = @tactics.then_tac(@simp.rewrite_tac(@list.List([graph(), delete_edge_clauses(), @sets.in_delete()])), t4)
-  graph_delete_edge_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ e : _, graph(G) → graph(delete_edge(e, G))"), t5))
+  thm_store.set("GRAPH_DELETE_EDGE", @tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ e : _, graph(G) → graph(delete_edge(e, G))"), t5))
 }
-
-///|
-let graph_delete_edge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GRAPH_DELETE_EDGE")
 
 ///|
 /// `GRAPH_DELETE_EDGE`
 pub fn graph_delete_edge() -> @kernel.Thm {
-  graph_delete_edge_c.get()
+  thm_store.get("GRAPH_DELETE_EDGE")
 }
 
 ///|
 /// locally_finite
 fn step_10() -> Unit raise {
-  locally_finite_c.set(@pair.new_definition(@term_syntax.parse_term("(locally_finite : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool)) -> Bool)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool))) == (∀ v : _, IN(v, vertices(G)) → FINITE({(e : _) | IN(e, edges(G)) && IN(v, termini(G, e))}))")))
+  thm_store.set("locally_finite", @pair.new_definition(@term_syntax.parse_term("(locally_finite : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool)) -> Bool)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool))) == (∀ v : _, IN(v, vertices(G)) → FINITE({(e : _) | IN(e, edges(G)) && IN(v, termini(G, e))}))")))
 }
-
-///|
-let locally_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("locally_finite")
 
 ///|
 /// `locally_finite`
 pub fn locally_finite() -> @kernel.Thm {
-  locally_finite_c.get()
+  thm_store.get("locally_finite")
 }
 
 ///|
 /// localdegree
 fn step_11() -> Unit raise {
-  localdegree_c.set(@pair.new_definition(@term_syntax.parse_term("(localdegree : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool), _, _) -> Num)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool)), (v : _), (e : _)) == (if termini(G, e) == INSERT(v, EMPTY) { 2 } else { if IN(v, termini(G, e)) { 1 } else { 0 } })")))
+  thm_store.set("localdegree", @pair.new_definition(@term_syntax.parse_term("(localdegree : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool), _, _) -> Num)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool)), (v : _), (e : _)) == (if termini(G, e) == INSERT(v, EMPTY) { 2 } else { if IN(v, termini(G, e)) { 1 } else { 0 } })")))
 }
-
-///|
-let localdegree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("localdegree")
 
 ///|
 /// `localdegree`
 pub fn localdegree() -> @kernel.Thm {
-  localdegree_c.get()
+  thm_store.get("localdegree")
 }
 
 ///|
 /// degree
 fn step_12() -> Unit raise {
-  degree_c.set(@pair.new_definition(@term_syntax.parse_term("(degree : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool), _) -> Num)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool)), (v : _)) == nsum({(e : _) | IN(e, edges(G)) && IN(v, termini(G, e))}, localdegree(G, v))")))
+  thm_store.set("degree", @pair.new_definition(@term_syntax.parse_term("(degree : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool), _) -> Num)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool)), (v : _)) == nsum({(e : _) | IN(e, edges(G)) && IN(v, termini(G, e))}, localdegree(G, v))")))
 }
-
-///|
-let degree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("degree")
 
 ///|
 /// `degree`
 pub fn degree() -> @kernel.Thm {
-  degree_c.get()
+  thm_store.get("degree")
 }
 
 ///|
@@ -224,52 +191,40 @@ fn step_13() -> Unit raise {
   })
   let t6 = @simp.rewrite_tac(@list.List([degree(), delete_edge_clauses(), @sets.in_delete()]))
   let t36 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6), t10), t13), t14), t15), t19), t22), t26), t27), t28), t32), t33), t34), t35)
-  degree_delete_edge_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool), ∀ e : E, ∀ v : V, graph(G) && locally_finite(G) && IN(e, edges(G)) → degree(G, v) == (if termini(G, e) == INSERT(v, EMPTY) { degree(delete_edge(e, G), v) + 2 } else { if IN(v, termini(G, e)) { degree(delete_edge(e, G), v) + 1 } else { degree(delete_edge(e, G), v) } })"), t36))
+  thm_store.set("DEGREE_DELETE_EDGE", @tactics.prove(@term_syntax.parse_term("∀ G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool), ∀ e : E, ∀ v : V, graph(G) && locally_finite(G) && IN(e, edges(G)) → degree(G, v) == (if termini(G, e) == INSERT(v, EMPTY) { degree(delete_edge(e, G), v) + 2 } else { if IN(v, termini(G, e)) { degree(delete_edge(e, G), v) + 1 } else { degree(delete_edge(e, G), v) } })"), t36))
 }
-
-///|
-let degree_delete_edge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEGREE_DELETE_EDGE")
 
 ///|
 /// `DEGREE_DELETE_EDGE`
 pub fn degree_delete_edge() -> @kernel.Thm {
-  degree_delete_edge_c.get()
+  thm_store.get("DEGREE_DELETE_EDGE")
 }
-
-///|
-let eulerian_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eulerian_RULES")
 
 ///|
 /// `eulerian_RULES`
 pub fn eulerian_rules() -> @kernel.Thm {
-  eulerian_rules_c.get()
+  thm_store.get("eulerian_RULES")
 }
-
-///|
-let eulerian_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eulerian_INDUCT")
 
 ///|
 /// `eulerian_INDUCT`
 pub fn eulerian_induct() -> @kernel.Thm {
-  eulerian_induct_c.get()
+  thm_store.get("eulerian_INDUCT")
 }
-
-///|
-let eulerian_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eulerian_CASES")
 
 ///|
 /// `eulerian_CASES`
 pub fn eulerian_cases() -> @kernel.Thm {
-  eulerian_cases_c.get()
+  thm_store.get("eulerian_CASES")
 }
 
 ///|
 /// eulerian_RULES, eulerian_INDUCT, eulerian_CASES
 fn step_14() -> Unit raise {
   let (eulerian_rules, eulerian_induct, eulerian_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ a : _, IN(a, vertices(G)) && edges(G) == EMPTY → (eulerian : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool), List[_], (_, _)) -> Bool)(G, NIL, (a, a))) && (∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ a : _, ∀ b : _, ∀ c : _, ∀ e : _, ∀ es : List[_], IN(e, edges(G)) && connects(G, e, (a, b)) && eulerian(delete_edge(e, G), es, (b, c)) → eulerian(G, CONS(e, es), (a, c)))"))
-  eulerian_rules_c.set(eulerian_rules)
-  eulerian_induct_c.set(eulerian_induct)
-  eulerian_cases_c.set(eulerian_cases)
+  thm_store.set("eulerian_RULES", eulerian_rules)
+  thm_store.set("eulerian_INDUCT", eulerian_induct)
+  thm_store.set("eulerian_CASES", eulerian_cases)
 }
 
 ///|
@@ -277,16 +232,13 @@ fn step_14() -> Unit raise {
 fn step_15() -> Unit raise {
   let t37 = @simp.simp_tac(@list.List([delete_edge_clauses(), @sets.finite_delete(), @sets.finite_rules()]))
   let t38 = @tactics.then_tac(@tactics.match_mp_tac(eulerian_induct()), t37)
-  eulerian_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ es : List[_], ∀ ab : (_, _), eulerian(G, es, ab) → FINITE(edges(G))"), t38))
+  thm_store.set("EULERIAN_FINITE", @tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ es : List[_], ∀ ab : (_, _), eulerian(G, es, ab) → FINITE(edges(G))"), t38))
 }
-
-///|
-let eulerian_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULERIAN_FINITE")
 
 ///|
 /// `EULERIAN_FINITE`
 pub fn eulerian_finite() -> @kernel.Thm {
-  eulerian_finite_c.get()
+  thm_store.get("EULERIAN_FINITE")
 }
 
 ///|
@@ -344,16 +296,13 @@ fn step_16() -> Unit raise {
   let t39 = @simp.simp_tac(@list.List([@iterate.nsum_clauses(), @sets.finite_rules(), @calc_num.arith()]))
   let t40 = @list.List([@tactics.then_tac(@simp.simp_tac(@list.List([degree(), @sets.not_in_empty(), @sets.set_rule(@term_syntax.parse_term("{(x : _) | false} == {}"))])), t39), @tactics.all_tac])
   let t81 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(eulerian_induct()), @tactics.conj_tac), t40), t41), t42), t45), t46), @tactics.strip_tac), t47), @tactics.disch_tac), t50), @tactics.ants_tac), t54), t58), t60), t61), t68), t72), t73), t74), t75), t77), t78), @class.cond_cases_tac), t79), t80)
-  eulerian_odd_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool), ∀ es : List[E], ∀ ab : (V, V), eulerian(G, es, ab) → graph(G) → FINITE(edges(G)) && (∀ v : V, IN(v, vertices(G)) → ODD(degree(G, v)) == (!(FST(ab) == SND(ab)) && (v == FST(ab) || v == SND(ab))))"), t81))
+  thm_store.set("EULERIAN_ODD_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool), ∀ es : List[E], ∀ ab : (V, V), eulerian(G, es, ab) → graph(G) → FINITE(edges(G)) && (∀ v : V, IN(v, vertices(G)) → ODD(degree(G, v)) == (!(FST(ab) == SND(ab)) && (v == FST(ab) || v == SND(ab))))"), t81))
 }
-
-///|
-let eulerian_odd_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULERIAN_ODD_LEMMA")
 
 ///|
 /// `EULERIAN_ODD_LEMMA`
 pub fn eulerian_odd_lemma() -> @kernel.Thm {
-  eulerian_odd_lemma_c.get()
+  thm_store.get("EULERIAN_ODD_LEMMA")
 }
 
 ///|
@@ -381,16 +330,13 @@ fn step_17() -> Unit raise {
     }
   }))
   let t96 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t88), t94), t95)
-  eulerian_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ es : List[_], ∀ a : _, ∀ b : _, graph(G) && eulerian(G, es, (a, b)) → (∀ v : _, IN(v, vertices(G)) → ODD(degree(G, v)) == (!(a == b) && (v == a || v == b)))"), t96))
+  thm_store.set("EULERIAN_ODD", @tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ es : List[_], ∀ a : _, ∀ b : _, graph(G) && eulerian(G, es, (a, b)) → (∀ v : _, IN(v, vertices(G)) → ODD(degree(G, v)) == (!(a == b) && (v == a || v == b)))"), t96))
 }
-
-///|
-let eulerian_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULERIAN_ODD")
 
 ///|
 /// `EULERIAN_ODD`
 pub fn eulerian_odd() -> @kernel.Thm {
-  eulerian_odd_c.get()
+  thm_store.get("EULERIAN_ODD")
 }
 
 ///|
@@ -430,16 +376,13 @@ fn step_18() -> Unit raise {
   let t98 = @simp.rewrite_tac(@list.List([@class.not_exists_thm()]))
   let t97 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(G : ((Num) -> Bool, (Num) -> Bool, (Num, Num) -> Bool))"), eulerian_odd()))
   let t128 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t97), t98), t99), t102), @tactics.ants_tac), t106), t107), t108), t109), t110), t111), t112), t113), t114), t115), t116), t117), t118), t119), t120), t126), t127), @int.arith_tac)
-  koenigsberg_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : ((Num) -> Bool, (Num) -> Bool, (Num, Num) -> Bool), vertices(G) == INSERT(0, INSERT(1, INSERT(2, INSERT(3, EMPTY)))) && edges(G) == INSERT(10, INSERT(20, INSERT(30, INSERT(40, INSERT(50, INSERT(60, INSERT(70, EMPTY))))))) && termini(G, 10) == INSERT(0, INSERT(1, EMPTY)) && termini(G, 20) == INSERT(0, INSERT(2, EMPTY)) && termini(G, 30) == INSERT(0, INSERT(3, EMPTY)) && termini(G, 40) == INSERT(1, INSERT(2, EMPTY)) && termini(G, 50) == INSERT(1, INSERT(2, EMPTY)) && termini(G, 60) == INSERT(2, INSERT(3, EMPTY)) && termini(G, 70) == INSERT(2, INSERT(3, EMPTY)) → !(∃ es : List[Num], ∃ a : Num, ∃ b : Num, eulerian(G, es, (a, b)))"), t128))
+  thm_store.set("KOENIGSBERG", @tactics.prove(@term_syntax.parse_term("∀ G : ((Num) -> Bool, (Num) -> Bool, (Num, Num) -> Bool), vertices(G) == INSERT(0, INSERT(1, INSERT(2, INSERT(3, EMPTY)))) && edges(G) == INSERT(10, INSERT(20, INSERT(30, INSERT(40, INSERT(50, INSERT(60, INSERT(70, EMPTY))))))) && termini(G, 10) == INSERT(0, INSERT(1, EMPTY)) && termini(G, 20) == INSERT(0, INSERT(2, EMPTY)) && termini(G, 30) == INSERT(0, INSERT(3, EMPTY)) && termini(G, 40) == INSERT(1, INSERT(2, EMPTY)) && termini(G, 50) == INSERT(1, INSERT(2, EMPTY)) && termini(G, 60) == INSERT(2, INSERT(3, EMPTY)) && termini(G, 70) == INSERT(2, INSERT(3, EMPTY)) → !(∃ es : List[Num], ∃ a : Num, ∃ b : Num, eulerian(G, es, (a, b)))"), t128))
 }
-
-///|
-let koenigsberg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("KOENIGSBERG")
 
 ///|
 /// `KOENIGSBERG`
 pub fn koenigsberg() -> @kernel.Thm {
-  koenigsberg_c.get()
+  thm_store.get("KOENIGSBERG")
 }
 
 ///|

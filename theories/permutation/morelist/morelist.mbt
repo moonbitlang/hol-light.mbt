@@ -1,6 +1,9 @@
 // Translated from upstream Permutation/morelist.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Permutation/morelist")
+
+///|
 /// Permutation/morelist.ml:11
 fn step_1() -> Unit {
   @printer.parse_as_infix("::", (23L, "right"))
@@ -58,32 +61,26 @@ pub fn list_cases_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// NULL_EQ_NIL
 fn step_4() -> Unit raise {
   let t14 = @tactics.then_tac(list_cases_tac, @simp.rewrite_tac(@list.List([@lists.null(), @lists.not_cons_nil()])))
-  null_eq_nil_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[_], NULL(l) == (l == NIL)"), t14))
+  thm_store.set("NULL_EQ_NIL", @tactics.prove(@term_syntax.parse_term("∀ l : List[_], NULL(l) == (l == NIL)"), t14))
 }
-
-///|
-let null_eq_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NULL_EQ_NIL")
 
 ///|
 /// `NULL_EQ_NIL`
 pub fn null_eq_nil() -> @kernel.Thm {
-  null_eq_nil_c.get()
+  thm_store.get("NULL_EQ_NIL")
 }
 
 ///|
 /// NULL_LENGTH
 fn step_5() -> Unit raise {
   let t15 = @tactics.then_tac(list_cases_tac, @simp.rewrite_tac(@list.List([@lists.null(), @lists.length(), @nums.not_suc()])))
-  null_length_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[_], NULL(l) == (LENGTH(l) == 0)"), t15))
+  thm_store.set("NULL_LENGTH", @tactics.prove(@term_syntax.parse_term("∀ l : List[_], NULL(l) == (LENGTH(l) == 0)"), t15))
 }
-
-///|
-let null_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NULL_LENGTH")
 
 ///|
 /// `NULL_LENGTH`
 pub fn null_length() -> @kernel.Thm {
-  null_length_c.get()
+  thm_store.get("NULL_LENGTH")
 }
 
 ///|
@@ -92,16 +89,13 @@ fn step_6() -> Unit raise {
   let t17 = @simp.asm_simp_tac(@list.List([@lists.length(), @arith.le_suc(), @int.arith_rule(@term_syntax.parse_term("(n : Num) <= (m : Num) → n <= SUC(m)"))]))
   let t16 = @simp.rewrite_tac(@list.List([@lists.filter(), @lists.length(), @arith.le_0()]))
   let t18 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t16), @class.cond_cases_tac), t17)
-  length_filter_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Bool, ∀ l : List[A], LENGTH(FILTER(f, l)) <= LENGTH(l)"), t18))
+  thm_store.set("LENGTH_FILTER_LE", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Bool, ∀ l : List[A], LENGTH(FILTER(f, l)) <= LENGTH(l)"), t18))
 }
-
-///|
-let length_filter_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_FILTER_LE")
 
 ///|
 /// `LENGTH_FILTER_LE`
 pub fn length_filter_le() -> @kernel.Thm {
-  length_filter_le_c.get()
+  thm_store.get("LENGTH_FILTER_LE")
 }
 
 ///|
@@ -109,31 +103,25 @@ pub fn length_filter_le() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t19 = @simp.rewrite_tac(@list.List([@wf.wf_ind(), @wf.measure()]))
   let t20 = @tactics.then_tac(@tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(LENGTH : (List[A]) -> Num)"), @wf.wf_measure())), t19)
-  list_wf_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (List[A]) -> Bool, (∀ l : List[A], (∀ l' : List[A], LENGTH(l') < LENGTH(l) → P(l')) → P(l)) → (∀ l : List[A], P(l))"), t20))
+  thm_store.set("list_WF", @tactics.prove(@term_syntax.parse_term("∀ P : (List[A]) -> Bool, (∀ l : List[A], (∀ l' : List[A], LENGTH(l') < LENGTH(l) → P(l')) → P(l)) → (∀ l : List[A], P(l))"), t20))
 }
-
-///|
-let list_wf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("list_WF")
 
 ///|
 /// `list_WF`
 pub fn list_wf() -> @kernel.Thm {
-  list_wf_c.get()
+  thm_store.get("list_WF")
 }
 
 ///|
 /// DELETE1
 fn step_8() -> Unit raise {
-  delete1_c.set(@define.define_(@term_syntax.parse_term("(∀ x : _, (DELETE1 : (_, List[_]) -> List[_])(x, NIL) == NIL) && (∀ x : _, ∀ h : _, ∀ t : List[_], DELETE1(x, CONS(h, t)) == (if x == h { t } else { CONS(h, DELETE1(x, t)) }))")))
+  thm_store.set("DELETE1", @define.define_(@term_syntax.parse_term("(∀ x : _, (DELETE1 : (_, List[_]) -> List[_])(x, NIL) == NIL) && (∀ x : _, ∀ h : _, ∀ t : List[_], DELETE1(x, CONS(h, t)) == (if x == h { t } else { CONS(h, DELETE1(x, t)) }))")))
 }
-
-///|
-let delete1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DELETE1")
 
 ///|
 /// `DELETE1`
 pub fn delete1() -> @kernel.Thm {
-  delete1_c.get()
+  thm_store.get("DELETE1")
 }
 
 ///|
@@ -142,16 +130,13 @@ fn step_9() -> Unit raise {
   let t22 = @simp.asm_rewrite_tac(@list.List([@lists.not_cons_nil(), @lists.cons_11()]))
   let t21 = @simp.rewrite_tac(@list.List([@lists.mem(), delete1()]))
   let t23 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t21), @class.cond_cases_tac), t22)
-  delete1_id_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l : List[_], !MEM(x, l) → DELETE1(x, l) == l"), t23))
+  thm_store.set("DELETE1_ID", @tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l : List[_], !MEM(x, l) → DELETE1(x, l) == l"), t23))
 }
-
-///|
-let delete1_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DELETE1_ID")
 
 ///|
 /// `DELETE1_ID`
 pub fn delete1_id() -> @kernel.Thm {
-  delete1_id_c.get()
+  thm_store.get("DELETE1_ID")
 }
 
 ///|
@@ -161,16 +146,13 @@ fn step_10() -> Unit raise {
   let t25 = @simp.asm_rewrite_tac(@list.List([@lists.mem(), @lists.append()]))
   let t24 = @simp.rewrite_tac(@list.List([@lists.append(), delete1(), @lists.mem()]))
   let t27 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t24), @tactics.gen_tac), @class.cond_cases_tac), t25), @class.cond_cases_tac), t26)
-  delete1_append_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l1 : List[_], ∀ l2 : List[_], DELETE1(x, APPEND(l1, l2)) == (if MEM(x, l1) { APPEND(DELETE1(x, l1), l2) } else { APPEND(l1, DELETE1(x, l2)) })"), t27))
+  thm_store.set("DELETE1_APPEND", @tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l1 : List[_], ∀ l2 : List[_], DELETE1(x, APPEND(l1, l2)) == (if MEM(x, l1) { APPEND(DELETE1(x, l1), l2) } else { APPEND(l1, DELETE1(x, l2)) })"), t27))
 }
-
-///|
-let delete1_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DELETE1_APPEND")
 
 ///|
 /// `DELETE1_APPEND`
 pub fn delete1_append() -> @kernel.Thm {
-  delete1_append_c.get()
+  thm_store.get("DELETE1_APPEND")
 }
 
 ///|
@@ -179,16 +161,13 @@ fn step_11() -> Unit raise {
   let t29 = @meson.asm_meson_tac(@list.List([]))
   let t28 = @tactics.repeat_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([delete1(), @lists.filter()])), @class.cond_cases_tac))
   let t30 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t28), t29)
-  filter_delete1_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, ∀ x : _, ∀ l : List[_], FILTER(P, DELETE1(x, l)) == (if P(x) { DELETE1(x, FILTER(P, l)) } else { FILTER(P, l) })"), t30))
+  thm_store.set("FILTER_DELETE1", @tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, ∀ x : _, ∀ l : List[_], FILTER(P, DELETE1(x, l)) == (if P(x) { DELETE1(x, FILTER(P, l)) } else { FILTER(P, l) })"), t30))
 }
-
-///|
-let filter_delete1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FILTER_DELETE1")
 
 ///|
 /// `FILTER_DELETE1`
 pub fn filter_delete1() -> @kernel.Thm {
-  filter_delete1_c.get()
+  thm_store.get("FILTER_DELETE1")
 }
 
 ///|
@@ -198,16 +177,13 @@ fn step_12() -> Unit raise {
   let t32 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(SUC(PRE((n : Num))) == n) == !(n == 0)")), @lists.length_eq_nil()]))
   let t31 = @simp.asm_rewrite_tac(@list.List([@arith.pre(), @lists.length()]))
   let t34 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([@lists.mem(), @lists.length(), delete1()]))), @tactics.gen_tac), @class.cond_cases_tac), t31), @class.cond_cases_tac), t32), t33)
-  length_delete1_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ x : A, LENGTH(DELETE1(x, l)) == (if MEM(x, l) { PRE(LENGTH(l)) } else { LENGTH(l) })"), t34))
+  thm_store.set("LENGTH_DELETE1", @tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ x : A, LENGTH(DELETE1(x, l)) == (if MEM(x, l) { PRE(LENGTH(l)) } else { LENGTH(l) })"), t34))
 }
-
-///|
-let length_delete1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_DELETE1")
 
 ///|
 /// `LENGTH_DELETE1`
 pub fn length_delete1() -> @kernel.Thm {
-  length_delete1_c.get()
+  thm_store.get("LENGTH_DELETE1")
 }
 
 ///|
@@ -217,16 +193,13 @@ fn step_13() -> Unit raise {
   let t36 = @simp.rewrite_tac(@list.List([@lists.mem()]))
   let t35 = @simp.rewrite_tac(@list.List([@lists.mem(), delete1()]))
   let t38 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), @tactics.gen_tac), t35), @class.cond_cases_tac), t36), @tactics.strip_tac), t37)
-  mem_delete1_mem_imp_c.set(@tactics.prove(@term_syntax.parse_term("∀ h : _, ∀ t : List[_], ∀ x : _, MEM(x, DELETE1(h, t)) → MEM(x, t)"), t38))
+  thm_store.set("MEM_DELETE1_MEM_IMP", @tactics.prove(@term_syntax.parse_term("∀ h : _, ∀ t : List[_], ∀ x : _, MEM(x, DELETE1(h, t)) → MEM(x, t)"), t38))
 }
-
-///|
-let mem_delete1_mem_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_DELETE1_MEM_IMP")
 
 ///|
 /// `MEM_DELETE1_MEM_IMP`
 pub fn mem_delete1_mem_imp() -> @kernel.Thm {
-  mem_delete1_mem_imp_c.get()
+  thm_store.get("MEM_DELETE1_MEM_IMP")
 }
 
 ///|
@@ -236,16 +209,13 @@ fn step_14() -> Unit raise {
   let t40 = @simp.rewrite_tac(@list.List([@lists.mem(), @class.de_morgan_thm()]))
   let t39 = @simp.rewrite_tac(@list.List([@lists.mem(), delete1()]))
   let t42 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @tactics.gen_tac), @tactics.gen_tac), t39), @class.cond_cases_tac), t40), @tactics.strip_tac), t41)
-  not_mem_delete1_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : List[_], ∀ h : _, ∀ x : _, !MEM(x, t) → !MEM(x, DELETE1(h, t))"), t42))
+  thm_store.set("NOT_MEM_DELETE1", @tactics.prove(@term_syntax.parse_term("∀ t : List[_], ∀ h : _, ∀ x : _, !MEM(x, t) → !MEM(x, DELETE1(h, t))"), t42))
 }
-
-///|
-let not_mem_delete1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_MEM_DELETE1")
 
 ///|
 /// `NOT_MEM_DELETE1`
 pub fn not_mem_delete1() -> @kernel.Thm {
-  not_mem_delete1_c.get()
+  thm_store.get("NOT_MEM_DELETE1")
 }
 
 ///|
@@ -256,16 +226,13 @@ fn step_15() -> Unit raise {
   let t43 = @meson.meson_tac(@list.List([]))
   let t46 = @list.List([@tactics.then_tac(@simp.expand_tac("h"), t43), t45])
   let t47 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([@lists.mem(), delete1()]))), @tactics.gen_tac), @tactics.gen_tac), @class.cond_cases_tac), t46)
-  mem_delete1_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ x : A, ∀ y : A, MEM(x, l) && !(x == y) → MEM(x, DELETE1(y, l))"), t47))
+  thm_store.set("MEM_DELETE1", @tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ x : A, ∀ y : A, MEM(x, l) && !(x == y) → MEM(x, DELETE1(y, l))"), t47))
 }
-
-///|
-let mem_delete1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_DELETE1")
 
 ///|
 /// `MEM_DELETE1`
 pub fn mem_delete1() -> @kernel.Thm {
-  mem_delete1_c.get()
+  thm_store.get("MEM_DELETE1")
 }
 
 ///|
@@ -274,31 +241,25 @@ fn step_16() -> Unit raise {
   let t49 = @simp.asm_simp_tac(@list.List([@lists.all()]))
   let t48 = @simp.rewrite_tac(@list.List([@lists.all(), delete1()]))
   let t50 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t48), @class.cond_cases_tac), t49)
-  all_delete1_all_imp_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, ∀ x : _, ∀ l : List[_], P(x) && ALL(P, DELETE1(x, l)) → ALL(P, l)"), t50))
+  thm_store.set("ALL_DELETE1_ALL_IMP", @tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, ∀ x : _, ∀ l : List[_], P(x) && ALL(P, DELETE1(x, l)) → ALL(P, l)"), t50))
 }
-
-///|
-let all_delete1_all_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_DELETE1_ALL_IMP")
 
 ///|
 /// `ALL_DELETE1_ALL_IMP`
 pub fn all_delete1_all_imp() -> @kernel.Thm {
-  all_delete1_all_imp_c.get()
+  thm_store.get("ALL_DELETE1_ALL_IMP")
 }
 
 ///|
 /// COUNT
 fn step_17() -> Unit raise {
-  count_c.set(@define.define_(@term_syntax.parse_term("(∀ x : _, (COUNT : (_, List[_]) -> Num)(x, NIL) == 0) && (∀ x : _, ∀ h : _, ∀ t : List[_], COUNT(x, CONS(h, t)) == (if x == h { SUC(COUNT(x, t)) } else { COUNT(x, t) }))")))
+  thm_store.set("COUNT", @define.define_(@term_syntax.parse_term("(∀ x : _, (COUNT : (_, List[_]) -> Num)(x, NIL) == 0) && (∀ x : _, ∀ h : _, ∀ t : List[_], COUNT(x, CONS(h, t)) == (if x == h { SUC(COUNT(x, t)) } else { COUNT(x, t) }))")))
 }
-
-///|
-let count_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT")
 
 ///|
 /// `COUNT`
 pub fn count() -> @kernel.Thm {
-  count_c.get()
+  thm_store.get("COUNT")
 }
 
 ///|
@@ -307,16 +268,13 @@ fn step_18() -> Unit raise {
   let t52 = @simp.asm_rewrite_tac(@list.List([@lists.length()]))
   let t51 = @simp.rewrite_tac(@list.List([count(), @lists.filter(), @lists.length()]))
   let t53 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t51), @class.cond_cases_tac), t52)
-  count_length_filter_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l : List[_], COUNT(x, l) == LENGTH(FILTER(op_eq(x), l))"), t53))
+  thm_store.set("COUNT_LENGTH_FILTER", @tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l : List[_], COUNT(x, l) == LENGTH(FILTER(op_eq(x), l))"), t53))
 }
-
-///|
-let count_length_filter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT_LENGTH_FILTER")
 
 ///|
 /// `COUNT_LENGTH_FILTER`
 pub fn count_length_filter() -> @kernel.Thm {
-  count_length_filter_c.get()
+  thm_store.get("COUNT_LENGTH_FILTER")
 }
 
 ///|
@@ -325,32 +283,26 @@ fn step_19() -> Unit raise {
   let t55 = @meson.asm_meson_tac(@list.List([]))
   let t54 = @tactics.repeat_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([count(), @lists.filter()])), @class.cond_cases_tac))
   let t56 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t54), t55)
-  count_filter_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, ∀ x : _, ∀ l : List[_], COUNT(x, FILTER(P, l)) == (if P(x) { COUNT(x, l) } else { 0 })"), t56))
+  thm_store.set("COUNT_FILTER", @tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, ∀ x : _, ∀ l : List[_], COUNT(x, FILTER(P, l)) == (if P(x) { COUNT(x, l) } else { 0 })"), t56))
 }
-
-///|
-let count_filter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT_FILTER")
 
 ///|
 /// `COUNT_FILTER`
 pub fn count_filter() -> @kernel.Thm {
-  count_filter_c.get()
+  thm_store.get("COUNT_FILTER")
 }
 
 ///|
 /// COUNT_APPEND
 fn step_20() -> Unit raise {
   let t57 = @simp.rewrite_tac(@list.List([count_length_filter(), @lists.length_append(), @lists.filter_append()]))
-  count_append_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l1 : List[_], ∀ l2 : List[_], COUNT(x, APPEND(l1, l2)) == COUNT(x, l1) + COUNT(x, l2)"), t57))
+  thm_store.set("COUNT_APPEND", @tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l1 : List[_], ∀ l2 : List[_], COUNT(x, APPEND(l1, l2)) == COUNT(x, l1) + COUNT(x, l2)"), t57))
 }
-
-///|
-let count_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT_APPEND")
 
 ///|
 /// `COUNT_APPEND`
 pub fn count_append() -> @kernel.Thm {
-  count_append_c.get()
+  thm_store.get("COUNT_APPEND")
 }
 
 ///|
@@ -359,16 +311,13 @@ fn step_21() -> Unit raise {
   let t59 = @simp.asm_simp_tac(@list.List([@arith.le_suc(), @int.arith_rule(@term_syntax.parse_term("(n : Num) <= (m : Num) → n <= SUC(m)"))]))
   let t58 = @simp.asm_rewrite_tac(@list.List([count(), @lists.length(), @arith.le_refl()]))
   let t60 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t58), @class.cond_cases_tac), t59)
-  count_le_length_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l : List[_], COUNT(x, l) <= LENGTH(l)"), t60))
+  thm_store.set("COUNT_LE_LENGTH", @tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l : List[_], COUNT(x, l) <= LENGTH(l)"), t60))
 }
-
-///|
-let count_le_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT_LE_LENGTH")
 
 ///|
 /// `COUNT_LE_LENGTH`
 pub fn count_le_length() -> @kernel.Thm {
-  count_le_length_c.get()
+  thm_store.get("COUNT_LE_LENGTH")
 }
 
 ///|
@@ -377,32 +326,26 @@ fn step_22() -> Unit raise {
   let t62 = @simp.asm_rewrite_tac(@list.List([@lists.not_cons_nil()]))
   let t61 = @simp.rewrite_tac(@list.List([@lists.filter(), @lists.mem()]))
   let t63 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([count_length_filter(), @lists.length_eq_nil()]))), @lists.list_induct_tac), t61), @class.cond_cases_tac), t62)
-  count_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l : List[_], (COUNT(x, l) == 0) == !MEM(x, l)"), t63))
+  thm_store.set("COUNT_ZERO", @tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l : List[_], (COUNT(x, l) == 0) == !MEM(x, l)"), t63))
 }
-
-///|
-let count_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT_ZERO")
 
 ///|
 /// `COUNT_ZERO`
 pub fn count_zero() -> @kernel.Thm {
-  count_zero_c.get()
+  thm_store.get("COUNT_ZERO")
 }
 
 ///|
 /// MEM_COUNT
 fn step_23() -> Unit raise {
   let t64 = @meson.meson_tac(@list.List([count_zero()]))
-  mem_count_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l : List[_], MEM(x, l) == !(COUNT(x, l) == 0)"), t64))
+  thm_store.set("MEM_COUNT", @tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ l : List[_], MEM(x, l) == !(COUNT(x, l) == 0)"), t64))
 }
-
-///|
-let mem_count_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_COUNT")
 
 ///|
 /// `MEM_COUNT`
 pub fn mem_count() -> @kernel.Thm {
-  mem_count_c.get()
+  thm_store.get("MEM_COUNT")
 }
 
 ///|
@@ -411,52 +354,40 @@ fn step_24() -> Unit raise {
   let t66 = @simp.asm_rewrite_tac(@list.List([@lists.mem_filter(), length_delete1()]))
   let t65 = @tactics.repeat_tac(@tactics.gen_tac)
   let t67 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([count_length_filter(), filter_delete1()])), t65), @class.cond_cases_tac), t66)
-  count_delete1_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : A, ∀ x : A, ∀ l : List[A], COUNT(y, DELETE1(x, l)) == (if y == x && MEM(x, l) { PRE(COUNT(y, l)) } else { COUNT(y, l) })"), t67))
+  thm_store.set("COUNT_DELETE1", @tactics.prove(@term_syntax.parse_term("∀ y : A, ∀ x : A, ∀ l : List[A], COUNT(y, DELETE1(x, l)) == (if y == x && MEM(x, l) { PRE(COUNT(y, l)) } else { COUNT(y, l) })"), t67))
 }
-
-///|
-let count_delete1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNT_DELETE1")
 
 ///|
 /// `COUNT_DELETE1`
 pub fn count_delete1() -> @kernel.Thm {
-  count_delete1_c.get()
+  thm_store.get("COUNT_DELETE1")
 }
-
-///|
-let list_uniq_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_UNIQ_RULES")
 
 ///|
 /// `LIST_UNIQ_RULES`
 pub fn list_uniq_rules() -> @kernel.Thm {
-  list_uniq_rules_c.get()
+  thm_store.get("LIST_UNIQ_RULES")
 }
-
-///|
-let list_uniq_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_UNIQ_INDUCT")
 
 ///|
 /// `LIST_UNIQ_INDUCT`
 pub fn list_uniq_induct() -> @kernel.Thm {
-  list_uniq_induct_c.get()
+  thm_store.get("LIST_UNIQ_INDUCT")
 }
-
-///|
-let list_uniq_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_UNIQ_CASES")
 
 ///|
 /// `LIST_UNIQ_CASES`
 pub fn list_uniq_cases() -> @kernel.Thm {
-  list_uniq_cases_c.get()
+  thm_store.get("LIST_UNIQ_CASES")
 }
 
 ///|
 /// LIST_UNIQ_RULES, LIST_UNIQ_INDUCT, LIST_UNIQ_CASES
 fn step_25() -> Unit raise {
   let (list_uniq_rules, list_uniq_induct, list_uniq_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(LIST_UNIQ : (List[_]) -> Bool)(NIL) && (∀ x : _, ∀ xs : List[_], LIST_UNIQ(xs) && !MEM(x, xs) → LIST_UNIQ(CONS(x, xs)))"))
-  list_uniq_rules_c.set(list_uniq_rules)
-  list_uniq_induct_c.set(list_uniq_induct)
-  list_uniq_cases_c.set(list_uniq_cases)
+  thm_store.set("LIST_UNIQ_RULES", list_uniq_rules)
+  thm_store.set("LIST_UNIQ_INDUCT", list_uniq_induct)
+  thm_store.set("LIST_UNIQ_CASES", list_uniq_cases)
 }
 
 ///|
@@ -469,16 +400,13 @@ fn step_26() -> Unit raise {
   let t73 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@bool.ispec(@term_syntax.parse_term("CONS((h : _), (t : List[_]))"), list_uniq_cases())])), t69), t70), t71), t72])
   let t68 = @tactics.repeat_tac(@tactics.gen_tac)
   let t74 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([list_uniq_rules(), @lists.mem()])), t68), @tactics.eq_tac), t73)
-  list_uniq_c.set(@tactics.prove(@term_syntax.parse_term("(LIST_UNIQ : (List[_]) -> Bool)((NIL : List[_])) && (∀ x : _, LIST_UNIQ([x])) && (∀ x : _, ∀ xs : List[_], LIST_UNIQ(CONS(x, xs)) == (!MEM(x, xs) && LIST_UNIQ(xs)))"), t74))
+  thm_store.set("LIST_UNIQ", @tactics.prove(@term_syntax.parse_term("(LIST_UNIQ : (List[_]) -> Bool)((NIL : List[_])) && (∀ x : _, LIST_UNIQ([x])) && (∀ x : _, ∀ xs : List[_], LIST_UNIQ(CONS(x, xs)) == (!MEM(x, xs) && LIST_UNIQ(xs)))"), t74))
 }
-
-///|
-let list_uniq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_UNIQ")
 
 ///|
 /// `LIST_UNIQ`
 pub fn list_uniq() -> @kernel.Thm {
-  list_uniq_c.get()
+  thm_store.get("LIST_UNIQ")
 }
 
 ///|
@@ -489,16 +417,13 @@ fn step_27() -> Unit raise {
   let t76 = @simp.asm_rewrite_tac(@list.List([list_uniq(), @lists.pairwise()]))
   let t75 = @tactics.match_mp_tac(@ind_types.list_induct())
   let t79 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm()])), t75), t76), t77), t78)
-  list_uniq_eq_pairwise_distinct_c.set(@tactics.prove(@term_syntax.parse_term("LIST_UNIQ == PAIRWISE((x : _) => (y : _) => !(x == y))"), t79))
+  thm_store.set("LIST_UNIQ_EQ_PAIRWISE_DISTINCT", @tactics.prove(@term_syntax.parse_term("LIST_UNIQ == PAIRWISE((x : _) => (y : _) => !(x == y))"), t79))
 }
-
-///|
-let list_uniq_eq_pairwise_distinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_UNIQ_EQ_PAIRWISE_DISTINCT")
 
 ///|
 /// `LIST_UNIQ_EQ_PAIRWISE_DISTINCT`
 pub fn list_uniq_eq_pairwise_distinct() -> @kernel.Thm {
-  list_uniq_eq_pairwise_distinct_c.get()
+  thm_store.get("LIST_UNIQ_EQ_PAIRWISE_DISTINCT")
 }
 
 ///|
@@ -532,16 +457,13 @@ fn step_28() -> Unit raise {
   let t80 = @simp.rewrite_tac(@list.List([count(), @lists.mem()]))
   let t101 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(list_uniq_induct()), t80), t81), @class.cond_cases_tac), t82), t100])
   let t102 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([iff_expand, @theorems.forall_and_thm()])), @tactics.conj_tac), t101)
-  list_uniq_count_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[A], LIST_UNIQ(l) == (∀ x : A, COUNT(x, l) == (if MEM(x, l) { 1 } else { 0 }))"), t102))
+  thm_store.set("LIST_UNIQ_COUNT", @tactics.prove(@term_syntax.parse_term("∀ l : List[A], LIST_UNIQ(l) == (∀ x : A, COUNT(x, l) == (if MEM(x, l) { 1 } else { 0 }))"), t102))
 }
-
-///|
-let list_uniq_count_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_UNIQ_COUNT")
 
 ///|
 /// `LIST_UNIQ_COUNT`
 pub fn list_uniq_count() -> @kernel.Thm {
-  list_uniq_count_c.get()
+  thm_store.get("LIST_UNIQ_COUNT")
 }
 
 ///|
@@ -550,16 +472,13 @@ fn step_29() -> Unit raise {
   let t104 = @simp.asm_simp_tac(@list.List([list_uniq(), not_mem_delete1()]))
   let t103 = @simp.rewrite_tac(@list.List([list_uniq(), delete1()]))
   let t105 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @tactics.gen_tac), t103), @tactics.strip_tac), @class.cond_cases_tac), t104)
-  list_uniq_delete1_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[_], ∀ x : _, LIST_UNIQ(l) → LIST_UNIQ(DELETE1(x, l))"), t105))
+  thm_store.set("LIST_UNIQ_DELETE1", @tactics.prove(@term_syntax.parse_term("∀ l : List[_], ∀ x : _, LIST_UNIQ(l) → LIST_UNIQ(DELETE1(x, l))"), t105))
 }
-
-///|
-let list_uniq_delete1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_UNIQ_DELETE1")
 
 ///|
 /// `LIST_UNIQ_DELETE1`
 pub fn list_uniq_delete1() -> @kernel.Thm {
-  list_uniq_delete1_c.get()
+  thm_store.get("LIST_UNIQ_DELETE1")
 }
 
 ///|
@@ -571,16 +490,13 @@ fn step_30() -> Unit raise {
   let t110 = @list.List([@meson.asm_meson_tac(@list.List([mem_delete1()])), t109])
   let t106 = @simp.asm_rewrite_tac(@list.List([@lists.mem(), list_uniq()]))
   let t111 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([list_uniq(), delete1(), @lists.mem()]))), @tactics.gen_tac), @class.cond_cases_tac), t106), @tactics.strip_tac), @tactics.conj_tac), t110)
-  delete1_list_uniq_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ x : A, !MEM(x, DELETE1(x, l)) && LIST_UNIQ(DELETE1(x, l)) → LIST_UNIQ(l)"), t111))
+  thm_store.set("DELETE1_LIST_UNIQ", @tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ x : A, !MEM(x, DELETE1(x, l)) && LIST_UNIQ(DELETE1(x, l)) → LIST_UNIQ(l)"), t111))
 }
-
-///|
-let delete1_list_uniq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DELETE1_LIST_UNIQ")
 
 ///|
 /// `DELETE1_LIST_UNIQ`
 pub fn delete1_list_uniq() -> @kernel.Thm {
-  delete1_list_uniq_c.get()
+  thm_store.get("DELETE1_LIST_UNIQ")
 }
 
 ///|
@@ -588,16 +504,13 @@ pub fn delete1_list_uniq() -> @kernel.Thm {
 fn step_31() -> Unit raise {
   let t112 = @meson.meson_tac(@list.List([]))
   let t113 = @tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.asm_rewrite_tac(@list.List([@lists.append(), list_uniq(), @lists.mem(), @lists.mem_append()]))), t112)
-  list_uniq_append_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[_], ∀ m : List[_], LIST_UNIQ(APPEND(l, m)) == (LIST_UNIQ(l) && LIST_UNIQ(m) && (∀ x : _, !(MEM(x, l) && MEM(x, m))))"), t113))
+  thm_store.set("LIST_UNIQ_APPEND", @tactics.prove(@term_syntax.parse_term("∀ l : List[_], ∀ m : List[_], LIST_UNIQ(APPEND(l, m)) == (LIST_UNIQ(l) && LIST_UNIQ(m) && (∀ x : _, !(MEM(x, l) && MEM(x, m))))"), t113))
 }
-
-///|
-let list_uniq_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_UNIQ_APPEND")
 
 ///|
 /// `LIST_UNIQ_APPEND`
 pub fn list_uniq_append() -> @kernel.Thm {
-  list_uniq_append_c.get()
+  thm_store.get("LIST_UNIQ_APPEND")
 }
 
 ///|
@@ -608,16 +521,13 @@ fn step_32() -> Unit raise {
   let t114 = @tactics.exists_tac(@term_syntax.parse_term("LENGTH((t : List[A]))"))
   let t117 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@arith.le_trans()), t114), t115), @int.arith_tac), t116])
   let t118 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.simp_tac(@list.List([@sets.set_of_list(), @sets.card_clauses(), @lists.length(), @sets.finite_set_of_list(), @calc_num.arith()]))), @class.cond_cases_tac), t117)
-  card_length_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[A], CARD(set_of_list(l)) <= LENGTH(l)"), t118))
+  thm_store.set("CARD_LENGTH", @tactics.prove(@term_syntax.parse_term("∀ l : List[A], CARD(set_of_list(l)) <= LENGTH(l)"), t118))
 }
-
-///|
-let card_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_LENGTH")
 
 ///|
 /// `CARD_LENGTH`
 pub fn card_length() -> @kernel.Thm {
-  card_length_c.get()
+  thm_store.get("CARD_LENGTH")
 }
 
 ///|
@@ -632,32 +542,26 @@ fn step_33() -> Unit raise {
     }
   })
   let t125 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.simp_tac(@list.List([list_uniq(), @sets.set_of_list(), @sets.finite_set_of_list(), @lists.length(), @sets.card_clauses(), @sets.in_set_of_list()]))), t122), @class.cond_cases_tac), t123), t124), @int.arith_tac)
-  list_uniq_card_length_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[A], LIST_UNIQ(l) == (CARD(set_of_list(l)) == LENGTH(l))"), t125))
+  thm_store.set("LIST_UNIQ_CARD_LENGTH", @tactics.prove(@term_syntax.parse_term("∀ l : List[A], LIST_UNIQ(l) == (CARD(set_of_list(l)) == LENGTH(l))"), t125))
 }
-
-///|
-let list_uniq_card_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_UNIQ_CARD_LENGTH")
 
 ///|
 /// `LIST_UNIQ_CARD_LENGTH`
 pub fn list_uniq_card_length() -> @kernel.Thm {
-  list_uniq_card_length_c.get()
+  thm_store.get("LIST_UNIQ_CARD_LENGTH")
 }
 
 ///|
 /// LIST_UNIQ_LIST_OF_SET
 fn step_34() -> Unit raise {
   let t126 = @simp.simp_tac(@list.List([list_uniq_card_length(), @sets.set_of_list_of_set(), @sets.length_list_of_set()]))
-  list_uniq_list_of_set_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, FINITE(s) → LIST_UNIQ(list_of_set(s))"), t126))
+  thm_store.set("LIST_UNIQ_LIST_OF_SET", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, FINITE(s) → LIST_UNIQ(list_of_set(s))"), t126))
 }
-
-///|
-let list_uniq_list_of_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_UNIQ_LIST_OF_SET")
 
 ///|
 /// `LIST_UNIQ_LIST_OF_SET`
 pub fn list_uniq_list_of_set() -> @kernel.Thm {
-  list_uniq_list_of_set_c.get()
+  thm_store.get("LIST_UNIQ_LIST_OF_SET")
 }
 
 ///|

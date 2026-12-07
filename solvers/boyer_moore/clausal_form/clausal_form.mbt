@@ -1,48 +1,42 @@
 // Translated from upstream Boyer_Moore/clausal_form.ml; edit this file directly.
 
 ///|
-/// IMP_DISJ_THM
-fn step_1() -> Unit raise {
-  imp_disj_thm_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 → t2) == (!t1 || t2)")))
-}
+let thm_store : @theory.Store = @theory.store("Boyer_Moore/clausal_form")
 
 ///|
-let imp_disj_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_DISJ_THM")
+/// IMP_DISJ_THM
+fn step_1() -> Unit raise {
+  thm_store.set("IMP_DISJ_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 → t2) == (!t1 || t2)")))
+}
 
 ///|
 /// `IMP_DISJ_THM`
 pub fn imp_disj_thm() -> @kernel.Thm {
-  imp_disj_thm_c.get()
+  thm_store.get("IMP_DISJ_THM")
 }
 
 ///|
 /// RIGHT_OR_OVER_AND
 fn step_2() -> Unit raise {
-  right_or_over_and_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t2 && t3 || t1) == ((t2 || t1) && (t3 || t1))")))
+  thm_store.set("RIGHT_OR_OVER_AND", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t2 && t3 || t1) == ((t2 || t1) && (t3 || t1))")))
 }
-
-///|
-let right_or_over_and_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RIGHT_OR_OVER_AND")
 
 ///|
 /// `RIGHT_OR_OVER_AND`
 pub fn right_or_over_and() -> @kernel.Thm {
-  right_or_over_and_c.get()
+  thm_store.get("RIGHT_OR_OVER_AND")
 }
 
 ///|
 /// LEFT_OR_OVER_AND
 fn step_3() -> Unit raise {
-  left_or_over_and_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 || t2 && t3) == ((t1 || t2) && (t1 || t3))")))
+  thm_store.set("LEFT_OR_OVER_AND", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 || t2 && t3) == ((t1 || t2) && (t1 || t3))")))
 }
-
-///|
-let left_or_over_and_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEFT_OR_OVER_AND")
 
 ///|
 /// `LEFT_OR_OVER_AND`
 pub fn left_or_over_and() -> @kernel.Thm {
-  left_or_over_and_c.get()
+  thm_store.get("LEFT_OR_OVER_AND")
 }
 
 ///|
@@ -51,32 +45,26 @@ fn step_4() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([]))
   let t1 = @class.bool_cases_tac(@term_syntax.parse_term("(y : Bool)"))
   let t3 = @tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t1), t2)
-  eq_expand_c.set(@tactics.prove(@term_syntax.parse_term("((x : Bool) == (y : Bool)) == ((!x || y) && (!y || x))"), t3))
+  thm_store.set("EQ_EXPAND", @tactics.prove(@term_syntax.parse_term("((x : Bool) == (y : Bool)) == ((!x || y) && (!y || x))"), t3))
 }
-
-///|
-let eq_expand_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_EXPAND")
 
 ///|
 /// `EQ_EXPAND`
 pub fn eq_expand() -> @kernel.Thm {
-  eq_expand_c.get()
+  thm_store.get("EQ_EXPAND")
 }
 
 ///|
 /// IMP_EXPAND
 fn step_5() -> Unit raise {
   let t4 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), imp_disj_thm())
-  imp_expand_c.set(@bool.spec(@term_syntax.parse_term("(y : Bool)"), t4))
+  thm_store.set("IMP_EXPAND", @bool.spec(@term_syntax.parse_term("(y : Bool)"), t4))
 }
-
-///|
-let imp_expand_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_EXPAND")
 
 ///|
 /// `IMP_EXPAND`
 pub fn imp_expand() -> @kernel.Thm {
-  imp_expand_c.get()
+  thm_store.get("IMP_EXPAND")
 }
 
 ///|
@@ -86,64 +74,52 @@ fn step_6() -> Unit raise {
   let t6 = @class.bool_cases_tac(@term_syntax.parse_term("(z : Bool)"))
   let t5 = @class.bool_cases_tac(@term_syntax.parse_term("(y : Bool)"))
   let t8 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t5), t6), t7)
-  cond_expand_c.set(@tactics.prove(@term_syntax.parse_term("(if (x : Bool) { (y : Bool) } else { (z : Bool) }) == ((!x || y) && (x || z))"), t8))
+  thm_store.set("COND_EXPAND", @tactics.prove(@term_syntax.parse_term("(if (x : Bool) { (y : Bool) } else { (z : Bool) }) == ((!x || y) && (x || z))"), t8))
 }
-
-///|
-let cond_expand_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COND_EXPAND")
 
 ///|
 /// `COND_EXPAND`
 pub fn cond_expand() -> @kernel.Thm {
-  cond_expand_c.get()
+  thm_store.get("COND_EXPAND")
 }
 
 ///|
 /// NOT_NOT_NORM
 fn step_7() -> Unit raise {
   let t9 = @bool.conjunct1(@class.not_clauses())
-  not_not_norm_c.set(@bool.spec(@term_syntax.parse_term("(x : Bool)"), t9))
+  thm_store.set("NOT_NOT_NORM", @bool.spec(@term_syntax.parse_term("(x : Bool)"), t9))
 }
-
-///|
-let not_not_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_NOT_NORM")
 
 ///|
 /// `NOT_NOT_NORM`
 pub fn not_not_norm() -> @kernel.Thm {
-  not_not_norm_c.get()
+  thm_store.get("NOT_NOT_NORM")
 }
 
 ///|
 /// NOT_CONJ_NORM
 fn step_8() -> Unit raise {
   let t10 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @class.de_morgan_thm())
-  not_conj_norm_c.set(@bool.conjunct1(@bool.spec(@term_syntax.parse_term("(y : Bool)"), t10)))
+  thm_store.set("NOT_CONJ_NORM", @bool.conjunct1(@bool.spec(@term_syntax.parse_term("(y : Bool)"), t10)))
 }
-
-///|
-let not_conj_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_CONJ_NORM")
 
 ///|
 /// `NOT_CONJ_NORM`
 pub fn not_conj_norm() -> @kernel.Thm {
-  not_conj_norm_c.get()
+  thm_store.get("NOT_CONJ_NORM")
 }
 
 ///|
 /// NOT_DISJ_NORM
 fn step_9() -> Unit raise {
   let t11 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @class.de_morgan_thm())
-  not_disj_norm_c.set(@bool.conjunct2(@bool.spec(@term_syntax.parse_term("(y : Bool)"), t11)))
+  thm_store.set("NOT_DISJ_NORM", @bool.conjunct2(@bool.spec(@term_syntax.parse_term("(y : Bool)"), t11)))
 }
-
-///|
-let not_disj_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_DISJ_NORM")
 
 ///|
 /// `NOT_DISJ_NORM`
 pub fn not_disj_norm() -> @kernel.Thm {
-  not_disj_norm_c.get()
+  thm_store.get("NOT_DISJ_NORM")
 }
 
 ///|
@@ -151,16 +127,13 @@ pub fn not_disj_norm() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t12 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), left_or_over_and())
   let t13 = @bool.spec(@term_syntax.parse_term("(y : Bool)"), t12)
-  left_dist_norm_c.set(@bool.spec(@term_syntax.parse_term("(z : Bool)"), t13))
+  thm_store.set("LEFT_DIST_NORM", @bool.spec(@term_syntax.parse_term("(z : Bool)"), t13))
 }
-
-///|
-let left_dist_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEFT_DIST_NORM")
 
 ///|
 /// `LEFT_DIST_NORM`
 pub fn left_dist_norm() -> @kernel.Thm {
-  left_dist_norm_c.get()
+  thm_store.get("LEFT_DIST_NORM")
 }
 
 ///|
@@ -168,16 +141,13 @@ pub fn left_dist_norm() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t14 = @bool.spec(@term_syntax.parse_term("(z : Bool)"), right_or_over_and())
   let t15 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), t14)
-  right_dist_norm_c.set(@bool.spec(@term_syntax.parse_term("(y : Bool)"), t15))
+  thm_store.set("RIGHT_DIST_NORM", @bool.spec(@term_syntax.parse_term("(y : Bool)"), t15))
 }
-
-///|
-let right_dist_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RIGHT_DIST_NORM")
 
 ///|
 /// `RIGHT_DIST_NORM`
 pub fn right_dist_norm() -> @kernel.Thm {
-  right_dist_norm_c.get()
+  thm_store.get("RIGHT_DIST_NORM")
 }
 
 ///|
@@ -185,16 +155,13 @@ pub fn right_dist_norm() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t16 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @theorems.conj_assoc())
   let t17 = @bool.spec(@term_syntax.parse_term("(y : Bool)"), t16)
-  conj_assoc_norm_c.set(@equal.sym(@bool.spec(@term_syntax.parse_term("(z : Bool)"), t17)))
+  thm_store.set("CONJ_ASSOC_NORM", @equal.sym(@bool.spec(@term_syntax.parse_term("(z : Bool)"), t17)))
 }
-
-///|
-let conj_assoc_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJ_ASSOC_NORM")
 
 ///|
 /// `CONJ_ASSOC_NORM`
 pub fn conj_assoc_norm() -> @kernel.Thm {
-  conj_assoc_norm_c.get()
+  thm_store.get("CONJ_ASSOC_NORM")
 }
 
 ///|
@@ -202,16 +169,13 @@ pub fn conj_assoc_norm() -> @kernel.Thm {
 fn step_13() -> Unit raise {
   let t18 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @theorems.disj_assoc())
   let t19 = @bool.spec(@term_syntax.parse_term("(y : Bool)"), t18)
-  disj_assoc_norm_c.set(@equal.sym(@bool.spec(@term_syntax.parse_term("(z : Bool)"), t19)))
+  thm_store.set("DISJ_ASSOC_NORM", @equal.sym(@bool.spec(@term_syntax.parse_term("(z : Bool)"), t19)))
 }
-
-///|
-let disj_assoc_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJ_ASSOC_NORM")
 
 ///|
 /// `DISJ_ASSOC_NORM`
 pub fn disj_assoc_norm() -> @kernel.Thm {
-  disj_assoc_norm_c.get()
+  thm_store.get("DISJ_ASSOC_NORM")
 }
 
 ///|

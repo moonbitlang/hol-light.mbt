@@ -1,22 +1,22 @@
 // Translated from upstream 100/primerecip.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/primerecip")
+
+///|
 /// INDUCTION_FROM_1
 fn step_1() -> Unit raise {
   let t2 = @int.arith_rule(@term_syntax.parse_term("(n : Num) == 0 || 1 <= n"))
   let t3 = @meson.asm_meson_tac(@list.List([@calc_num.num_conv(@term_syntax.parse_term("1")), t2]))
   let t1 = @simp.asm_rewrite_tac(@list.List([]))
   let t4 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), @nums.induct_tac), t1), t3)
-  induction_from_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && P(1) && (∀ n : Num, 1 <= n && P(n) → P(SUC(n))) → (∀ n : Num, P(n))"), t4))
+  thm_store.set("INDUCTION_FROM_1", @tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && P(1) && (∀ n : Num, 1 <= n && P(n) → P(SUC(n))) → (∀ n : Num, P(n))"), t4))
 }
-
-///|
-let induction_from_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDUCTION_FROM_1")
 
 ///|
 /// `INDUCTION_FROM_1`
 pub fn induction_from_1() -> @kernel.Thm {
-  induction_from_1_c.get()
+  thm_store.get("INDUCTION_FROM_1")
 }
 
 ///|
@@ -158,16 +158,13 @@ fn step_3() -> Unit raise {
   let t11 = @simp.rewrite_tac(@list.List([@prime.prime_1(), @analysis.real_le_refl()]))
   let t12 = @list.List([@tactics.then_tac(@simp.simp_tac(@list.List([@iterate.sum_triv_numseg(), @calc_num.arith(), @iterate.sum_sing_numseg(), @analysis.real_mul_rzero()])), t11), @tactics.all_tac])
   let t103 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(induction_from_1()), @tactics.conj_tac), t12), @tactics.conj_tac), t32), t33), t40), t41), t42), t43), t44), @tactics.ants_tac), t48), t49), @tactics.ants_tac), t53), t54), t60), t61), t62), t63), t64), t65), t66), @tactics.strip_tac), t67), t68), @tactics.conj_tac), t80), t84), t85), t88), t89), t90), t91), t92), t93), t94), t95), t96), t97), t101), t102), @calc_rat.real_arith_tac)
-  primerecip_harmonic_lbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, real_of_num(3) / (real_of_num(16) * ln(real_of_num(32))) * sum(op_dot_dot(1, n), (i : Num) => real_of_num(1) / real_of_num(i)) <= sum(op_dot_dot(1, EXP(32, n)), (i : Num) => if prime(i) { real_of_num(1) / real_of_num(i) } else { real_of_num(0) })"), t103))
+  thm_store.set("PRIMERECIP_HARMONIC_LBOUND", @tactics.prove(@term_syntax.parse_term("∀ n : Num, real_of_num(3) / (real_of_num(16) * ln(real_of_num(32))) * sum(op_dot_dot(1, n), (i : Num) => real_of_num(1) / real_of_num(i)) <= sum(op_dot_dot(1, EXP(32, n)), (i : Num) => if prime(i) { real_of_num(1) / real_of_num(i) } else { real_of_num(0) })"), t103))
 }
-
-///|
-let primerecip_harmonic_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIMERECIP_HARMONIC_LBOUND")
 
 ///|
 /// `PRIMERECIP_HARMONIC_LBOUND`
 pub fn primerecip_harmonic_lbound() -> @kernel.Thm {
-  primerecip_harmonic_lbound_c.get()
+  thm_store.get("PRIMERECIP_HARMONIC_LBOUND")
 }
 
 ///|
@@ -180,16 +177,13 @@ fn step_4() -> Unit raise {
   let t105 = @simp.rewrite_tac(@list.List([primerecip_harmonic_lbound()]))
   let t104 = @tactics.exists_tac(@term_syntax.parse_term("real_of_num(3) / (real_of_num(16) * ln(real_of_num(32))) * sum(op_dot_dot(1, EXP(2, (n : Num))), (i : Num) => real_of_num(1) / real_of_num(i))"))
   let t110 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@analysis.real_le_trans())), t104), t105), t106), t107), t108), t109)
-  primerecip_lbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, real_of_num(3) / (real_of_num(32) * ln(real_of_num(32))) * real_of_num(n) <= sum(op_dot_dot(1, EXP(32, EXP(2, n))), (i : Num) => if prime(i) { real_of_num(1) / real_of_num(i) } else { real_of_num(0) })"), t110))
+  thm_store.set("PRIMERECIP_LBOUND", @tactics.prove(@term_syntax.parse_term("∀ n : Num, real_of_num(3) / (real_of_num(32) * ln(real_of_num(32))) * real_of_num(n) <= sum(op_dot_dot(1, EXP(32, EXP(2, n))), (i : Num) => if prime(i) { real_of_num(1) / real_of_num(i) } else { real_of_num(0) })"), t110))
 }
-
-///|
-let primerecip_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIMERECIP_LBOUND")
 
 ///|
 /// `PRIMERECIP_LBOUND`
 pub fn primerecip_lbound() -> @kernel.Thm {
-  primerecip_lbound_c.get()
+  thm_store.get("PRIMERECIP_LBOUND")
 }
 
 ///|
@@ -237,16 +231,13 @@ fn step_5() -> Unit raise {
   })
   let t111 = @tactics.repeat_tac(@tactics.strip_tac)
   let t144 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@analysis.convergent(), @analysis.seq()])), t111), t118), t119), @tactics.strip_tac), t126), t127), t128), t135), t142), t143), @calc_rat.real_arith_tac)
-  unbounded_divergent_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, (∀ k : Real, ∃ N : Num, ∀ n : Num, n >= N → sum(op_dot_dot(1, n), s) >= k) → !convergent((n : Num) => sum(op_dot_dot(1, n), s))"), t144))
+  thm_store.set("UNBOUNDED_DIVERGENT", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, (∀ k : Real, ∃ N : Num, ∀ n : Num, n >= N → sum(op_dot_dot(1, n), s) >= k) → !convergent((n : Num) => sum(op_dot_dot(1, n), s))"), t144))
 }
-
-///|
-let unbounded_divergent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNBOUNDED_DIVERGENT")
 
 ///|
 /// `UNBOUNDED_DIVERGENT`
 pub fn unbounded_divergent() -> @kernel.Thm {
-  unbounded_divergent_c.get()
+  thm_store.get("UNBOUNDED_DIVERGENT")
 }
 
 ///|
@@ -299,16 +290,13 @@ fn step_6() -> Unit raise {
   let t146 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("real_of_num(3) / (real_of_num(32) * ln(real_of_num(32)))"), @analysis.real_arch()))
   let t145 = @tactics.x_gen_tac(@term_syntax.parse_term("(k : Real)"))
   let t184 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(unbounded_divergent()), t145), t146), t147), t154), t157), t158), t159), t160), @tactics.strip_tac), t161), t162), t163), t167), t168), t169), t170), t178), t179), t180), t181), t182), @class.cond_cases_tac), t183)
-  primerecip_diverges_numseg_c.set(@tactics.prove(@term_syntax.parse_term("!convergent((n : Num) => sum(op_dot_dot(1, n), (i : Num) => if prime(i) { real_of_num(1) / real_of_num(i) } else { real_of_num(0) }))"), t184))
+  thm_store.set("PRIMERECIP_DIVERGES_NUMSEG", @tactics.prove(@term_syntax.parse_term("!convergent((n : Num) => sum(op_dot_dot(1, n), (i : Num) => if prime(i) { real_of_num(1) / real_of_num(i) } else { real_of_num(0) }))"), t184))
 }
-
-///|
-let primerecip_diverges_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIMERECIP_DIVERGES_NUMSEG")
 
 ///|
 /// `PRIMERECIP_DIVERGES_NUMSEG`
 pub fn primerecip_diverges_numseg() -> @kernel.Thm {
-  primerecip_diverges_numseg_c.get()
+  thm_store.get("PRIMERECIP_DIVERGES_NUMSEG")
 }
 
 ///|
@@ -346,16 +334,13 @@ fn step_7() -> Unit raise {
   let t186 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
   let t185 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(a : Bool) == (b : Bool) → !a → !b")))
   let t212 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(primerecip_diverges_numseg()), t185), @tactics.ap_term_tac), t186), t187), t189), @nums.induct_tac), t194), t195), t199), t202), @class.cond_cases_tac), t203), t206), t211)
-  primerecip_diverges_c.set(@tactics.prove(@term_syntax.parse_term("!convergent((n : Num) => sum({(p : Num) | prime(p) && p <= n}, (p : Num) => real_of_num(1) / real_of_num(p)))"), t212))
+  thm_store.set("PRIMERECIP_DIVERGES", @tactics.prove(@term_syntax.parse_term("!convergent((n : Num) => sum({(p : Num) | prime(p) && p <= n}, (p : Num) => real_of_num(1) / real_of_num(p)))"), t212))
 }
-
-///|
-let primerecip_diverges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIMERECIP_DIVERGES")
 
 ///|
 /// `PRIMERECIP_DIVERGES`
 pub fn primerecip_diverges() -> @kernel.Thm {
-  primerecip_diverges_c.get()
+  thm_store.get("PRIMERECIP_DIVERGES")
 }
 
 ///|

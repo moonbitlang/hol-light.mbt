@@ -1,6 +1,9 @@
 // Translated from upstream EC/secp192k1.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("EC/secp192k1")
+
+///|
 /// EC/secp192k1.ml:9
 fn step_1() -> Unit {
   @computegroup.add_curve(@weierstrass.weierstrass_curve())
@@ -21,46 +24,37 @@ fn step_3() -> Unit {
 ///|
 /// p_192k1
 fn step_4() -> Unit raise {
-  p_192k1_c.set(@define.define_(@term_syntax.parse_term("(p_192k1 : Num) == 6277101735386680763835789423207666416102355444459739541047")))
+  thm_store.set("p_192k1", @define.define_(@term_syntax.parse_term("(p_192k1 : Num) == 6277101735386680763835789423207666416102355444459739541047")))
 }
-
-///|
-let p_192k1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("p_192k1")
 
 ///|
 /// `p_192k1`
 pub fn p_192k1() -> @kernel.Thm {
-  p_192k1_c.get()
+  thm_store.get("p_192k1")
 }
 
 ///|
 /// n_192k1
 fn step_5() -> Unit raise {
-  n_192k1_c.set(@define.define_(@term_syntax.parse_term("(n_192k1 : Num) == 6277101735386680763835789423061264271957123915200845512077")))
+  thm_store.set("n_192k1", @define.define_(@term_syntax.parse_term("(n_192k1 : Num) == 6277101735386680763835789423061264271957123915200845512077")))
 }
-
-///|
-let n_192k1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("n_192k1")
 
 ///|
 /// `n_192k1`
 pub fn n_192k1() -> @kernel.Thm {
-  n_192k1_c.get()
+  thm_store.get("n_192k1")
 }
 
 ///|
 /// G_192K1
 fn step_6() -> Unit raise {
-  g_192k1_c.set(@define.define_(@term_syntax.parse_term("(G_192K1 : Option[(Int, Int)]) == SOME((int_of_num(5377521262291226325198505011805525673063229037935769709693), int_of_num(3805108391982600717572440947423858335415441070543209377693)))")))
+  thm_store.set("G_192K1", @define.define_(@term_syntax.parse_term("(G_192K1 : Option[(Int, Int)]) == SOME((int_of_num(5377521262291226325198505011805525673063229037935769709693), int_of_num(3805108391982600717572440947423858335415441070543209377693)))")))
 }
-
-///|
-let g_192k1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("G_192K1")
 
 ///|
 /// `G_192K1`
 pub fn g_192k1() -> @kernel.Thm {
-  g_192k1_c.get()
+  thm_store.get("G_192K1")
 }
 
 ///|
@@ -68,16 +62,13 @@ pub fn g_192k1() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t1 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([p_192k1()])), t1)
-  p_192k1_v1_c.set(@tactics.prove(@term_syntax.parse_term("p_192k1 == EXP(2, 192) - EXP(2, 32) - 4553"), t2))
+  thm_store.set("P_192K1", @tactics.prove(@term_syntax.parse_term("p_192k1 == EXP(2, 192) - EXP(2, 32) - 4553"), t2))
 }
-
-///|
-let p_192k1_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("P_192K1")
 
 ///|
 /// `P_192K1`
 pub fn p_192k1_v1() -> @kernel.Thm {
-  p_192k1_v1_c.get()
+  thm_store.get("P_192K1")
 }
 
 ///|
@@ -85,16 +76,13 @@ pub fn p_192k1_v1() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t3 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t4 = @tactics.then_tac(@simp.rewrite_tac(@list.List([p_192k1()])), t3)
-  p_192k1_alt_c.set(@tactics.prove(@term_syntax.parse_term("p_192k1 == EXP(2, 192) - EXP(2, 32) - EXP(2, 12) - EXP(2, 8) - EXP(2, 7) - EXP(2, 6) - EXP(2, 3) - 1"), t4))
+  thm_store.set("P_192K1_ALT", @tactics.prove(@term_syntax.parse_term("p_192k1 == EXP(2, 192) - EXP(2, 32) - EXP(2, 12) - EXP(2, 8) - EXP(2, 7) - EXP(2, 6) - EXP(2, 3) - 1"), t4))
 }
-
-///|
-let p_192k1_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("P_192K1_ALT")
 
 ///|
 /// `P_192K1_ALT`
 pub fn p_192k1_alt() -> @kernel.Thm {
-  p_192k1_alt_c.get()
+  thm_store.get("P_192K1_ALT")
 }
 
 ///|
@@ -108,18 +96,15 @@ fn step_9() -> Unit raise {
   })(@pocklington.prime_rule(@list.List(["2", "3", "5", "7", "11", "13", "17", "19", "23", "29", "37", "41", "43", "47", "61", "79", "103", "149", "193", "251", "281", "487", "563", "1559", "2473", "2683", "3119", "7057", "393721", "706151", "3651619", "8473813", "14606477", "2307823367", "11113956389", "16189543961", "138580737803", "1295233555201613", "10489845818524887021689201254173392444641"])))
   let t6 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t11 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([p_192k1()])), t6), t10)
-  prime_p192k1_c.set(@lib.time(fn(x5 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("PRIME_P192K1", @lib.time(fn(x5 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x5.0, x5.1)
   }, (@term_syntax.parse_term("prime(p_192k1)"), t11)))
 }
 
 ///|
-let prime_p192k1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_P192K1")
-
-///|
 /// `PRIME_P192K1`
 pub fn prime_p192k1() -> @kernel.Thm {
-  prime_p192k1_c.get()
+  thm_store.get("PRIME_P192K1")
 }
 
 ///|
@@ -133,33 +118,27 @@ fn step_10() -> Unit raise {
   })(@pocklington.prime_rule(@list.List(["2", "3", "5", "7", "11", "13", "17", "19", "23", "29", "31", "41", "59", "73", "83", "97", "137", "167", "443", "971", "2341", "4933", "11519", "29131", "54151", "169361", "444791", "445097", "552913", "815669", "866417", "1611297632578441", "31767070186748510944261247684750677", "434093022356392396149847294750353440317757907331", "143250697377609490729449607267616635304860109419231"])))
   let t13 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t18 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([n_192k1()])), t13), t17)
-  prime_n192k1_c.set(@lib.time(fn(x12 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("PRIME_N192K1", @lib.time(fn(x12 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x12.0, x12.1)
   }, (@term_syntax.parse_term("prime(n_192k1)"), t18)))
 }
 
 ///|
-let prime_n192k1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_N192K1")
-
-///|
 /// `PRIME_N192K1`
 pub fn prime_n192k1() -> @kernel.Thm {
-  prime_n192k1_c.get()
+  thm_store.get("PRIME_N192K1")
 }
 
 ///|
 /// p192k1_group
 fn step_11() -> Unit raise {
-  p192k1_group_c.set(@define.define_(@term_syntax.parse_term("(p192k1_group : Group[Option[(Int, Int)]]) == weierstrass_group((integer_mod_ring(p_192k1), int_of_num(0), int_of_num(3)))")))
+  thm_store.set("p192k1_group", @define.define_(@term_syntax.parse_term("(p192k1_group : Group[Option[(Int, Int)]]) == weierstrass_group((integer_mod_ring(p_192k1), int_of_num(0), int_of_num(3)))")))
 }
-
-///|
-let p192k1_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("p192k1_group")
 
 ///|
 /// `p192k1_group`
 pub fn p192k1_group() -> @kernel.Thm {
-  p192k1_group_c.get()
+  thm_store.get("p192k1_group")
 }
 
 ///|
@@ -171,16 +150,13 @@ fn step_12() -> Unit raise {
   let t20 = @simp.rewrite_tac(@list.List([@ringtheory.field_integer_mod_ring(), @ringtheory.integer_mod_ring_char(), prime_p192k1()]))
   let t19 = @tactics.match_mp_tac(@weierstrass.weierstrass_group_v1())
   let t24 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([p192k1_group()])), t19), t20), t21), t22), t23)
-  p192k1_group_v1_c.set(@tactics.prove(@term_syntax.parse_term("group_carrier(p192k1_group) == weierstrass_curve((integer_mod_ring(p_192k1), int_of_num(0), int_of_num(3))) && group_id(p192k1_group) == NONE && group_inv(p192k1_group) == weierstrass_neg((integer_mod_ring(p_192k1), int_of_num(0), int_of_num(3))) && group_mul(p192k1_group) == weierstrass_add((integer_mod_ring(p_192k1), int_of_num(0), int_of_num(3)))"), t24))
+  thm_store.set("P192K1_GROUP", @tactics.prove(@term_syntax.parse_term("group_carrier(p192k1_group) == weierstrass_curve((integer_mod_ring(p_192k1), int_of_num(0), int_of_num(3))) && group_id(p192k1_group) == NONE && group_inv(p192k1_group) == weierstrass_neg((integer_mod_ring(p_192k1), int_of_num(0), int_of_num(3))) && group_mul(p192k1_group) == weierstrass_add((integer_mod_ring(p_192k1), int_of_num(0), int_of_num(3)))"), t24))
 }
-
-///|
-let p192k1_group_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("P192K1_GROUP")
 
 ///|
 /// `P192K1_GROUP`
 pub fn p192k1_group_v1() -> @kernel.Thm {
-  p192k1_group_v1_c.get()
+  thm_store.get("P192K1_GROUP")
 }
 
 ///|
@@ -193,16 +169,13 @@ fn step_13() -> Unit raise {
 /// NO_ROOTS_192K1
 fn step_14() -> Unit raise {
   let t25 = @excluderoots.exclude_modular_cubic_roots_tac(prime_p192k1(), @list.List([p_192k1()]))
-  no_roots_192k1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Int, !op_eq_eq(pow(x, 3) + int_of_num(3), int_of_num(0), mod(int_of_num(p_192k1)))"), t25))
+  thm_store.set("NO_ROOTS_192K1", @tactics.prove(@term_syntax.parse_term("∀ x : Int, !op_eq_eq(pow(x, 3) + int_of_num(3), int_of_num(0), mod(int_of_num(p_192k1)))"), t25))
 }
-
-///|
-let no_roots_192k1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NO_ROOTS_192K1")
 
 ///|
 /// `NO_ROOTS_192K1`
 pub fn no_roots_192k1() -> @kernel.Thm {
-  no_roots_192k1_c.get()
+  thm_store.get("NO_ROOTS_192K1")
 }
 
 ///|
@@ -210,16 +183,13 @@ pub fn no_roots_192k1() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t26 = @tactics.conv_tac(@computegroup.ecgroup_carrier_conv)
   let t27 = @tactics.then_tac(@simp.rewrite_tac(@list.List([g_192k1()])), t26)
-  generator_in_group_carrier_192k1_c.set(@tactics.prove(@term_syntax.parse_term("IN(G_192K1, group_carrier(p192k1_group))"), t27))
+  thm_store.set("GENERATOR_IN_GROUP_CARRIER_192K1", @tactics.prove(@term_syntax.parse_term("IN(G_192K1, group_carrier(p192k1_group))"), t27))
 }
-
-///|
-let generator_in_group_carrier_192k1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GENERATOR_IN_GROUP_CARRIER_192K1")
 
 ///|
 /// `GENERATOR_IN_GROUP_CARRIER_192K1`
 pub fn generator_in_group_carrier_192k1() -> @kernel.Thm {
-  generator_in_group_carrier_192k1_c.get()
+  thm_store.get("GENERATOR_IN_GROUP_CARRIER_192K1")
 }
 
 ///|
@@ -229,16 +199,13 @@ fn step_16() -> Unit raise {
   let t29 = @simp.rewrite_tac(@list.List([n_192k1()]))
   let t28 = @simp.rewrite_tac(@list.List([g_192k1(), @lib.el(1, @bool.conjuncts_rule(p192k1_group_v1())), @ind_types.option_distinct()]))
   let t31 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@grouptheory.group_element_order_unique_prime(), generator_in_group_carrier_192k1(), prime_n192k1()])), t28), t29), t30), @tactics.refl_tac)
-  group_element_order_g192k1_c.set(@tactics.prove(@term_syntax.parse_term("group_element_order(p192k1_group, G_192K1) == n_192k1"), t31))
+  thm_store.set("GROUP_ELEMENT_ORDER_G192K1", @tactics.prove(@term_syntax.parse_term("group_element_order(p192k1_group, G_192K1) == n_192k1"), t31))
 }
-
-///|
-let group_element_order_g192k1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ELEMENT_ORDER_G192K1")
 
 ///|
 /// `GROUP_ELEMENT_ORDER_G192K1`
 pub fn group_element_order_g192k1() -> @kernel.Thm {
-  group_element_order_g192k1_c.get()
+  thm_store.get("GROUP_ELEMENT_ORDER_G192K1")
 }
 
 ///|
@@ -249,16 +216,13 @@ fn step_17() -> Unit raise {
   let t33 = @simp.rewrite_tac(@list.List([@ringtheory.finite_integer_mod_ring(), @ringtheory.field_integer_mod_ring(), prime_p192k1()]))
   let t32 = @tactics.match_mp_tac(@weierstrass.finite_weierstrass_curve())
   let t36 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([p192k1_group_v1()])), t32), t33), t34), t35)
-  finite_group_carrier_p192k1_c.set(@tactics.prove(@term_syntax.parse_term("FINITE(group_carrier(p192k1_group))"), t36))
+  thm_store.set("FINITE_GROUP_CARRIER_P192K1", @tactics.prove(@term_syntax.parse_term("FINITE(group_carrier(p192k1_group))"), t36))
 }
-
-///|
-let finite_group_carrier_p192k1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_GROUP_CARRIER_P192K1")
 
 ///|
 /// `FINITE_GROUP_CARRIER_P192K1`
 pub fn finite_group_carrier_p192k1() -> @kernel.Thm {
-  finite_group_carrier_p192k1_c.get()
+  thm_store.get("FINITE_GROUP_CARRIER_P192K1")
 }
 
 ///|
@@ -349,48 +313,39 @@ fn step_18() -> Unit raise {
   let t38 = @simp.rewrite_tac(@list.List([generator_in_group_carrier_192k1(), group_element_order_g192k1(), finite_group_carrier_p192k1()]))
   let t37 = @tactics.exists_tac(@term_syntax.parse_term("G_192K1"))
   let t101 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@misc.group_adhoc_order_unique_lemma()), t37), t38), t39), @tactics.conj_tac), t67), t68), t100)
-  size_p192k1_group_c.set(@tactics.prove(@term_syntax.parse_term("HAS_SIZE(group_carrier(p192k1_group), n_192k1)"), t101))
+  thm_store.set("SIZE_P192K1_GROUP", @tactics.prove(@term_syntax.parse_term("HAS_SIZE(group_carrier(p192k1_group), n_192k1)"), t101))
 }
-
-///|
-let size_p192k1_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIZE_P192K1_GROUP")
 
 ///|
 /// `SIZE_P192K1_GROUP`
 pub fn size_p192k1_group() -> @kernel.Thm {
-  size_p192k1_group_c.get()
+  thm_store.get("SIZE_P192K1_GROUP")
 }
 
 ///|
 /// P192K1_GROUP_ORDER
 fn step_19() -> Unit raise {
   let t102 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@sets.has_size()]))(size_p192k1_group())]))
-  p192k1_group_order_c.set(@tactics.prove(@term_syntax.parse_term("CARD(group_carrier(p192k1_group)) == n_192k1"), t102))
+  thm_store.set("P192K1_GROUP_ORDER", @tactics.prove(@term_syntax.parse_term("CARD(group_carrier(p192k1_group)) == n_192k1"), t102))
 }
-
-///|
-let p192k1_group_order_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("P192K1_GROUP_ORDER")
 
 ///|
 /// `P192K1_GROUP_ORDER`
 pub fn p192k1_group_order() -> @kernel.Thm {
-  p192k1_group_order_c.get()
+  thm_store.get("P192K1_GROUP_ORDER")
 }
 
 ///|
 /// P192K1_GROUP_ELEMENT_ORDER
 fn step_20() -> Unit raise {
   let t103 = @meson.meson_tac(@list.List([size_p192k1_group(), @sets.has_size(), @grouptheory.group_element_order_prime(), prime_n192k1()]))
-  p192k1_group_element_order_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : Option[(Int, Int)], IN(P, group_carrier(p192k1_group)) → group_element_order(p192k1_group, P) == (if P == group_id(p192k1_group) { 1 } else { n_192k1 })"), t103))
+  thm_store.set("P192K1_GROUP_ELEMENT_ORDER", @tactics.prove(@term_syntax.parse_term("∀ P : Option[(Int, Int)], IN(P, group_carrier(p192k1_group)) → group_element_order(p192k1_group, P) == (if P == group_id(p192k1_group) { 1 } else { n_192k1 })"), t103))
 }
-
-///|
-let p192k1_group_element_order_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("P192K1_GROUP_ELEMENT_ORDER")
 
 ///|
 /// `P192K1_GROUP_ELEMENT_ORDER`
 pub fn p192k1_group_element_order() -> @kernel.Thm {
-  p192k1_group_element_order_c.get()
+  thm_store.get("P192K1_GROUP_ELEMENT_ORDER")
 }
 
 ///|
@@ -398,48 +353,39 @@ pub fn p192k1_group_element_order() -> @kernel.Thm {
 fn step_21() -> Unit raise {
   let t104 = @simp.rewrite_tac(@list.List([group_element_order_g192k1(), @simp.rewrite_rule(@list.List([@sets.has_size()]))(size_p192k1_group())]))
   let t105 = @tactics.then_tac(@simp.simp_tac(@list.List([@grouptheory.subgroup_generated_element_order(), generator_in_group_carrier_192k1(), finite_group_carrier_p192k1()])), t104)
-  generated_p192k1_group_c.set(@tactics.prove(@term_syntax.parse_term("subgroup_generated(p192k1_group, {G_192K1}) == p192k1_group"), t105))
+  thm_store.set("GENERATED_P192K1_GROUP", @tactics.prove(@term_syntax.parse_term("subgroup_generated(p192k1_group, {G_192K1}) == p192k1_group"), t105))
 }
-
-///|
-let generated_p192k1_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GENERATED_P192K1_GROUP")
 
 ///|
 /// `GENERATED_P192K1_GROUP`
 pub fn generated_p192k1_group() -> @kernel.Thm {
-  generated_p192k1_group_c.get()
+  thm_store.get("GENERATED_P192K1_GROUP")
 }
 
 ///|
 /// CYCLIC_P192K1_GROUP
 fn step_22() -> Unit raise {
   let t106 = @meson.meson_tac(@list.List([@grouptheory.cyclic_group_alt(), generated_p192k1_group()]))
-  cyclic_p192k1_group_c.set(@tactics.prove(@term_syntax.parse_term("cyclic_group(p192k1_group)"), t106))
+  thm_store.set("CYCLIC_P192K1_GROUP", @tactics.prove(@term_syntax.parse_term("cyclic_group(p192k1_group)"), t106))
 }
-
-///|
-let cyclic_p192k1_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CYCLIC_P192K1_GROUP")
 
 ///|
 /// `CYCLIC_P192K1_GROUP`
 pub fn cyclic_p192k1_group() -> @kernel.Thm {
-  cyclic_p192k1_group_c.get()
+  thm_store.get("CYCLIC_P192K1_GROUP")
 }
 
 ///|
 /// ABELIAN_P192K1_GROUP
 fn step_23() -> Unit raise {
   let t107 = @meson.meson_tac(@list.List([cyclic_p192k1_group(), @grouptheory.cyclic_imp_abelian_group()]))
-  abelian_p192k1_group_c.set(@tactics.prove(@term_syntax.parse_term("abelian_group(p192k1_group)"), t107))
+  thm_store.set("ABELIAN_P192K1_GROUP", @tactics.prove(@term_syntax.parse_term("abelian_group(p192k1_group)"), t107))
 }
-
-///|
-let abelian_p192k1_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABELIAN_P192K1_GROUP")
 
 ///|
 /// `ABELIAN_P192K1_GROUP`
 pub fn abelian_p192k1_group() -> @kernel.Thm {
-  abelian_p192k1_group_c.get()
+  thm_store.get("ABELIAN_P192K1_GROUP")
 }
 
 ///|

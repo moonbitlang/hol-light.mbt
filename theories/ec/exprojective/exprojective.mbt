@@ -1,18 +1,18 @@
 // Translated from upstream EC/exprojective.ml; edit this file directly.
 
 ///|
-/// exprojective
-fn step_1() -> Unit raise {
-  exprojective_c.set(@define.define_(@term_syntax.parse_term("(exprojective : (Ring[A], (A, A), (A, A, A, A)) -> Bool)((f : Ring[A]), ((x : A), (y : A)), ((X : A), (Y : A), (Z : A), (W : A))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(W, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_div(f, X, Z) == x && ring_div(f, Y, Z) == y && ring_div(f, W, Z) == ring_mul(f, x, y))")))
-}
+let thm_store : @theory.Store = @theory.store("EC/exprojective")
 
 ///|
-let exprojective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exprojective")
+/// exprojective
+fn step_1() -> Unit raise {
+  thm_store.set("exprojective", @define.define_(@term_syntax.parse_term("(exprojective : (Ring[A], (A, A), (A, A, A, A)) -> Bool)((f : Ring[A]), ((x : A), (y : A)), ((X : A), (Y : A), (Z : A), (W : A))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(W, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_div(f, X, Z) == x && ring_div(f, Y, Z) == y && ring_div(f, W, Z) == ring_mul(f, x, y))")))
+}
 
 ///|
 /// `exprojective`
 pub fn exprojective() -> @kernel.Thm {
-  exprojective_c.get()
+  thm_store.get("exprojective")
 }
 
 ///|
@@ -21,31 +21,25 @@ fn step_2() -> Unit raise {
   let t2 = @simp.asm_rewrite_tac(@list.List([]))
   let t1 = @simp.rewrite_tac(@list.List([exprojective()]))
   let t3 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1), @tactics.eq_tac), @tactics.strip_tac), t2), @ringtheory.field_tac)
-  exprojective_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ y : A, ∀ X : A, ∀ Y : A, ∀ Z : A, ∀ W : A, field(f) → exprojective(f, (x, y), (X, Y, Z, W)) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(W, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_mul(f, x, Z) == X && ring_mul(f, y, Z) == Y && ring_mul(f, W, Z) == ring_mul(f, X, Y))"), t3))
+  thm_store.set("EXPROJECTIVE_ALT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ y : A, ∀ X : A, ∀ Y : A, ∀ Z : A, ∀ W : A, field(f) → exprojective(f, (x, y), (X, Y, Z, W)) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(W, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_mul(f, x, Z) == X && ring_mul(f, y, Z) == Y && ring_mul(f, W, Z) == ring_mul(f, X, Y))"), t3))
 }
-
-///|
-let exprojective_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPROJECTIVE_ALT")
 
 ///|
 /// `EXPROJECTIVE_ALT`
 pub fn exprojective_alt() -> @kernel.Thm {
-  exprojective_alt_c.get()
+  thm_store.get("EXPROJECTIVE_ALT")
 }
 
 ///|
 /// projective
 fn step_3() -> Unit raise {
-  projective_c.set(@define.define_(@term_syntax.parse_term("(projective : (Ring[A], (A, A), (A, A, A)) -> Bool)((f : Ring[A]), ((x : A), (y : A)), ((X : A), (Y : A), (Z : A))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_div(f, X, Z) == x && ring_div(f, Y, Z) == y)")))
+  thm_store.set("projective", @define.define_(@term_syntax.parse_term("(projective : (Ring[A], (A, A), (A, A, A)) -> Bool)((f : Ring[A]), ((x : A), (y : A)), ((X : A), (Y : A), (Z : A))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_div(f, X, Z) == x && ring_div(f, Y, Z) == y)")))
 }
-
-///|
-let projective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("projective")
 
 ///|
 /// `projective`
 pub fn projective() -> @kernel.Thm {
-  projective_c.get()
+  thm_store.get("projective")
 }
 
 ///|
@@ -54,16 +48,13 @@ fn step_4() -> Unit raise {
   let t5 = @simp.asm_rewrite_tac(@list.List([]))
   let t4 = @simp.rewrite_tac(@list.List([projective()]))
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4), @tactics.eq_tac), @tactics.strip_tac), t5), @ringtheory.field_tac)
-  projective_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ y : A, ∀ X : A, ∀ Y : A, ∀ Z : A, field(f) → projective(f, (x, y), (X, Y, Z)) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_mul(f, x, Z) == X && ring_mul(f, y, Z) == Y)"), t6))
+  thm_store.set("PROJECTIVE_ALT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ y : A, ∀ X : A, ∀ Y : A, ∀ Z : A, field(f) → projective(f, (x, y), (X, Y, Z)) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_mul(f, x, Z) == X && ring_mul(f, y, Z) == Y)"), t6))
 }
-
-///|
-let projective_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_ALT")
 
 ///|
 /// `PROJECTIVE_ALT`
 pub fn projective_alt() -> @kernel.Thm {
-  projective_alt_c.get()
+  thm_store.get("PROJECTIVE_ALT")
 }
 
 ///|
@@ -74,16 +65,13 @@ fn step_5() -> Unit raise {
   let t8 = @simp.asm_rewrite_tac(@list.List([]))
   let t7 = @simp.simp_tac(@list.List([projective(), exprojective()]))
   let t11 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7), @tactics.eq_tac), @tactics.strip_tac), t8), t9), t10), @ringtheory.field_tac)
-  projective_exprojective_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ y : A, ∀ X : A, ∀ Y : A, ∀ Z : A, field(f) → projective(f, (x, y), (X, Y, Z)) == exprojective(f, (x, y), (X, Y, Z, ring_div(f, ring_mul(f, X, Y), Z)))"), t11))
+  thm_store.set("PROJECTIVE_EXPROJECTIVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ y : A, ∀ X : A, ∀ Y : A, ∀ Z : A, field(f) → projective(f, (x, y), (X, Y, Z)) == exprojective(f, (x, y), (X, Y, Z, ring_div(f, ring_mul(f, X, Y), Z)))"), t11))
 }
-
-///|
-let projective_exprojective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROJECTIVE_EXPROJECTIVE")
 
 ///|
 /// `PROJECTIVE_EXPROJECTIVE`
 pub fn projective_exprojective() -> @kernel.Thm {
-  projective_exprojective_c.get()
+  thm_store.get("PROJECTIVE_EXPROJECTIVE")
 }
 
 ///|
@@ -94,16 +82,13 @@ fn step_6() -> Unit raise {
   let t13 = @simp.asm_rewrite_tac(@list.List([]))
   let t12 = @simp.simp_tac(@list.List([projective(), exprojective()]))
   let t16 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t12), @tactics.eq_tac), @tactics.strip_tac), t13), t14), t15), @ringtheory.field_tac)
-  exprojective_projective_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ y : A, ∀ X : A, ∀ Y : A, ∀ Z : A, ∀ W : A, field(f) → exprojective(f, (x, y), (X, Y, Z, W)) == (projective(f, (x, y), (X, Y, Z)) && ring_div(f, ring_mul(f, X, Y), Z) == W)"), t16))
+  thm_store.set("EXPROJECTIVE_PROJECTIVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ y : A, ∀ X : A, ∀ Y : A, ∀ Z : A, ∀ W : A, field(f) → exprojective(f, (x, y), (X, Y, Z, W)) == (projective(f, (x, y), (X, Y, Z)) && ring_div(f, ring_mul(f, X, Y), Z) == W)"), t16))
 }
-
-///|
-let exprojective_projective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPROJECTIVE_PROJECTIVE")
 
 ///|
 /// `EXPROJECTIVE_PROJECTIVE`
 pub fn exprojective_projective() -> @kernel.Thm {
-  exprojective_projective_c.get()
+  thm_store.get("EXPROJECTIVE_PROJECTIVE")
 }
 
 ///|
@@ -114,31 +99,25 @@ fn step_7() -> Unit raise {
   let t18 = @simp.asm_rewrite_tac(@list.List([]))
   let t17 = @simp.simp_tac(@list.List([projective(), exprojective()]))
   let t21 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t17), @tactics.eq_tac), @tactics.strip_tac), t18), t19), t20), @ringtheory.field_tac)
-  exprojective_projective_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ y : A, ∀ X : A, ∀ Y : A, ∀ Z : A, ∀ W : A, field(f) → exprojective(f, (x, y), (X, Y, Z, W)) == (projective(f, (x, y), (X, Y, Z)) && IN(W, ring_carrier(f)) && ring_mul(f, X, Y) == ring_mul(f, W, Z))"), t21))
+  thm_store.set("EXPROJECTIVE_PROJECTIVE_ALT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ x : A, ∀ y : A, ∀ X : A, ∀ Y : A, ∀ Z : A, ∀ W : A, field(f) → exprojective(f, (x, y), (X, Y, Z, W)) == (projective(f, (x, y), (X, Y, Z)) && IN(W, ring_carrier(f)) && ring_mul(f, X, Y) == ring_mul(f, W, Z))"), t21))
 }
-
-///|
-let exprojective_projective_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPROJECTIVE_PROJECTIVE_ALT")
 
 ///|
 /// `EXPROJECTIVE_PROJECTIVE_ALT`
 pub fn exprojective_projective_alt() -> @kernel.Thm {
-  exprojective_projective_alt_c.get()
+  thm_store.get("EXPROJECTIVE_PROJECTIVE_ALT")
 }
 
 ///|
 /// edwards_excurve
 fn step_8() -> Unit raise {
-  edwards_excurve_c.set(@define.define_(@term_syntax.parse_term("(edwards_excurve : ((Ring[_], _, _), (_, _, _, _)) -> Bool)(((f : Ring[_]), (a : _), (d : _)), ((X : _), (Y : _), (Z : _), (W : _))) == (IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(Z, ring_carrier(f)) && IN(W, ring_carrier(f)) && !(Z == ring_0(f)) && ring_add(f, ring_mul(f, a, ring_pow(f, X, 2)), ring_pow(f, Y, 2)) == ring_add(f, ring_pow(f, Z, 2), ring_mul(f, d, ring_pow(f, W, 2))))")))
+  thm_store.set("edwards_excurve", @define.define_(@term_syntax.parse_term("(edwards_excurve : ((Ring[_], _, _), (_, _, _, _)) -> Bool)(((f : Ring[_]), (a : _), (d : _)), ((X : _), (Y : _), (Z : _), (W : _))) == (IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(Z, ring_carrier(f)) && IN(W, ring_carrier(f)) && !(Z == ring_0(f)) && ring_add(f, ring_mul(f, a, ring_pow(f, X, 2)), ring_pow(f, Y, 2)) == ring_add(f, ring_pow(f, Z, 2), ring_mul(f, d, ring_pow(f, W, 2))))")))
 }
-
-///|
-let edwards_excurve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_excurve")
 
 ///|
 /// `edwards_excurve`
 pub fn edwards_excurve() -> @kernel.Thm {
-  edwards_excurve_c.get()
+  thm_store.get("edwards_excurve")
 }
 
 ///|
@@ -147,31 +126,25 @@ fn step_9() -> Unit raise {
   let t23 = @simp.asm_rewrite_tac(@list.List([]))
   let t22 = @tactics.repeat_tac(@tactics.strip_tac)
   let t24 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), exprojective(), @edwards.edwards_curve(), edwards_excurve()])), t22), t23), @ringtheory.field_tac)
-  edwards_excurve_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ Q : (A, A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && exprojective(f, p, Q) → edwards_curve((f, a, d), p) == edwards_excurve((f, a, d), Q)"), t24))
+  thm_store.set("EDWARDS_EXCURVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ Q : (A, A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && exprojective(f, p, Q) → edwards_curve((f, a, d), p) == edwards_excurve((f, a, d), Q)"), t24))
 }
-
-///|
-let edwards_excurve_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_EXCURVE")
 
 ///|
 /// `EDWARDS_EXCURVE`
 pub fn edwards_excurve_v1() -> @kernel.Thm {
-  edwards_excurve_v1_c.get()
+  thm_store.get("EDWARDS_EXCURVE")
 }
 
 ///|
 /// edwards_pcurve
 fn step_10() -> Unit raise {
-  edwards_pcurve_c.set(@define.define_(@term_syntax.parse_term("(edwards_pcurve : ((Ring[_], _, _), (_, _, _)) -> Bool)(((f : Ring[_]), (a : _), (d : _)), ((X : _), (Y : _), (Z : _))) == (IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_mul(f, ring_pow(f, Z, 2), ring_add(f, ring_mul(f, a, ring_pow(f, X, 2)), ring_pow(f, Y, 2))) == ring_add(f, ring_pow(f, Z, 4), ring_mul(f, d, ring_mul(f, ring_pow(f, X, 2), ring_pow(f, Y, 2)))))")))
+  thm_store.set("edwards_pcurve", @define.define_(@term_syntax.parse_term("(edwards_pcurve : ((Ring[_], _, _), (_, _, _)) -> Bool)(((f : Ring[_]), (a : _), (d : _)), ((X : _), (Y : _), (Z : _))) == (IN(X, ring_carrier(f)) && IN(Y, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_mul(f, ring_pow(f, Z, 2), ring_add(f, ring_mul(f, a, ring_pow(f, X, 2)), ring_pow(f, Y, 2))) == ring_add(f, ring_pow(f, Z, 4), ring_mul(f, d, ring_mul(f, ring_pow(f, X, 2), ring_pow(f, Y, 2)))))")))
 }
-
-///|
-let edwards_pcurve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_pcurve")
 
 ///|
 /// `edwards_pcurve`
 pub fn edwards_pcurve() -> @kernel.Thm {
-  edwards_pcurve_c.get()
+  thm_store.get("edwards_pcurve")
 }
 
 ///|
@@ -180,31 +153,25 @@ fn step_11() -> Unit raise {
   let t26 = @simp.asm_rewrite_tac(@list.List([]))
   let t25 = @tactics.repeat_tac(@tactics.strip_tac)
   let t27 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), projective(), @edwards.edwards_curve(), edwards_pcurve()])), t25), t26), @ringtheory.field_tac)
-  edwards_pcurve_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ Q : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && projective(f, p, Q) → edwards_curve((f, a, d), p) == edwards_pcurve((f, a, d), Q)"), t27))
+  thm_store.set("EDWARDS_PCURVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ Q : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && projective(f, p, Q) → edwards_curve((f, a, d), p) == edwards_pcurve((f, a, d), Q)"), t27))
 }
-
-///|
-let edwards_pcurve_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_PCURVE")
 
 ///|
 /// `EDWARDS_PCURVE`
 pub fn edwards_pcurve_v1() -> @kernel.Thm {
-  edwards_pcurve_v1_c.get()
+  thm_store.get("EDWARDS_PCURVE")
 }
 
 ///|
 /// edwards_exprojadd
 fn step_12() -> Unit raise {
-  edwards_exprojadd_c.set(@define.define_(@term_syntax.parse_term("(edwards_exprojadd : ((Ring[A], A, A), (A, A, A, A), (A, A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A), (T1 : A)), ((X2 : A), (Y2 : A), (Z2 : A), (T2 : A))) == (ring_mul(f, ring_add(f, ring_mul(f, X1, Y2), ring_mul(f, Y1, X2)), ring_sub(f, ring_mul(f, Z1, Z2), ring_mul(f, d, ring_mul(f, T1, T2)))), ring_mul(f, ring_sub(f, ring_mul(f, Y1, Y2), ring_mul(f, a, ring_mul(f, X1, X2))), ring_add(f, ring_mul(f, Z1, Z2), ring_mul(f, d, ring_mul(f, T1, T2)))), ring_mul(f, ring_sub(f, ring_mul(f, Z1, Z2), ring_mul(f, d, ring_mul(f, T1, T2))), ring_add(f, ring_mul(f, Z1, Z2), ring_mul(f, d, ring_mul(f, T1, T2)))), ring_mul(f, ring_sub(f, ring_mul(f, Y1, Y2), ring_mul(f, a, ring_mul(f, X1, X2))), ring_add(f, ring_mul(f, X1, Y2), ring_mul(f, Y1, X2))))")))
+  thm_store.set("edwards_exprojadd", @define.define_(@term_syntax.parse_term("(edwards_exprojadd : ((Ring[A], A, A), (A, A, A, A), (A, A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A), (T1 : A)), ((X2 : A), (Y2 : A), (Z2 : A), (T2 : A))) == (ring_mul(f, ring_add(f, ring_mul(f, X1, Y2), ring_mul(f, Y1, X2)), ring_sub(f, ring_mul(f, Z1, Z2), ring_mul(f, d, ring_mul(f, T1, T2)))), ring_mul(f, ring_sub(f, ring_mul(f, Y1, Y2), ring_mul(f, a, ring_mul(f, X1, X2))), ring_add(f, ring_mul(f, Z1, Z2), ring_mul(f, d, ring_mul(f, T1, T2)))), ring_mul(f, ring_sub(f, ring_mul(f, Z1, Z2), ring_mul(f, d, ring_mul(f, T1, T2))), ring_add(f, ring_mul(f, Z1, Z2), ring_mul(f, d, ring_mul(f, T1, T2)))), ring_mul(f, ring_sub(f, ring_mul(f, Y1, Y2), ring_mul(f, a, ring_mul(f, X1, X2))), ring_add(f, ring_mul(f, X1, Y2), ring_mul(f, Y1, X2))))")))
 }
-
-///|
-let edwards_exprojadd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_exprojadd")
 
 ///|
 /// `edwards_exprojadd`
 pub fn edwards_exprojadd() -> @kernel.Thm {
-  edwards_exprojadd_c.get()
+  thm_store.get("edwards_exprojadd")
 }
 
 ///|
@@ -250,31 +217,25 @@ fn step_13() -> Unit raise {
   }), t54), fn(x55 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     @ringtheory.ring_pull_div_tac(x55.0, x55.1)
   }), @ringtheory.field_tac)
-  edwards_exprojadd_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, ∀ T1 : A, ∀ x2 : A, ∀ y2 : A, ∀ X2 : A, ∀ Y2 : A, ∀ Z2 : A, ∀ T2 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && edwards_curve((f, a, d), (x2, y2)) && exprojective(f, (x1, y1), (X1, Y1, Z1, T1)) && exprojective(f, (x2, y2), (X2, Y2, Z2, T2)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x2, y2)), edwards_exprojadd((f, a, d), (X1, Y1, Z1, T1), (X2, Y2, Z2, T2)))"), t56))
+  thm_store.set("EDWARDS_EXPROJADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, ∀ T1 : A, ∀ x2 : A, ∀ y2 : A, ∀ X2 : A, ∀ Y2 : A, ∀ Z2 : A, ∀ T2 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && edwards_curve((f, a, d), (x2, y2)) && exprojective(f, (x1, y1), (X1, Y1, Z1, T1)) && exprojective(f, (x2, y2), (X2, Y2, Z2, T2)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x2, y2)), edwards_exprojadd((f, a, d), (X1, Y1, Z1, T1), (X2, Y2, Z2, T2)))"), t56))
 }
-
-///|
-let edwards_exprojadd_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_EXPROJADD")
 
 ///|
 /// `EDWARDS_EXPROJADD`
 pub fn edwards_exprojadd_v1() -> @kernel.Thm {
-  edwards_exprojadd_v1_c.get()
+  thm_store.get("EDWARDS_EXPROJADD")
 }
 
 ///|
 /// edwards_exprojadd4
 fn step_14() -> Unit raise {
-  edwards_exprojadd4_c.set(@define.define_(@term_syntax.parse_term("(edwards_exprojadd4 : ((Ring[A], A, A), (A, A, A, A), (A, A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A), (T1 : A)), ((X2 : A), (Y2 : A), (Z2 : A), (T2 : A))) == LET(fn { (X3, Y3, Z3, T3) => LET_END((ring_mul(f, ring_of_num(f, 4), X3), ring_mul(f, ring_of_num(f, 4), Y3), ring_mul(f, ring_of_num(f, 4), Z3), ring_mul(f, ring_of_num(f, 4), T3))) }, edwards_exprojadd((f, a, d), (X1, Y1, Z1, T1), (X2, Y2, Z2, T2)))")))
+  thm_store.set("edwards_exprojadd4", @define.define_(@term_syntax.parse_term("(edwards_exprojadd4 : ((Ring[A], A, A), (A, A, A, A), (A, A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A), (T1 : A)), ((X2 : A), (Y2 : A), (Z2 : A), (T2 : A))) == LET(fn { (X3, Y3, Z3, T3) => LET_END((ring_mul(f, ring_of_num(f, 4), X3), ring_mul(f, ring_of_num(f, 4), Y3), ring_mul(f, ring_of_num(f, 4), Z3), ring_mul(f, ring_of_num(f, 4), T3))) }, edwards_exprojadd((f, a, d), (X1, Y1, Z1, T1), (X2, Y2, Z2, T2)))")))
 }
-
-///|
-let edwards_exprojadd4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_exprojadd4")
 
 ///|
 /// `edwards_exprojadd4`
 pub fn edwards_exprojadd4() -> @kernel.Thm {
-  edwards_exprojadd4_c.get()
+  thm_store.get("edwards_exprojadd4")
 }
 
 ///|
@@ -321,31 +282,25 @@ fn step_15() -> Unit raise {
   }), t84), fn(x85 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     @ringtheory.ring_pull_div_tac(x85.0, x85.1)
   }), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  edwards_exprojadd4_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, ∀ T1 : A, ∀ x2 : A, ∀ y2 : A, ∀ X2 : A, ∀ Y2 : A, ∀ Z2 : A, ∀ T2 : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && edwards_curve((f, a, d), (x2, y2)) && exprojective(f, (x1, y1), (X1, Y1, Z1, T1)) && exprojective(f, (x2, y2), (X2, Y2, Z2, T2)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x2, y2)), edwards_exprojadd4((f, a, d), (X1, Y1, Z1, T1), (X2, Y2, Z2, T2)))"), t86))
+  thm_store.set("EDWARDS_EXPROJADD4", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, ∀ T1 : A, ∀ x2 : A, ∀ y2 : A, ∀ X2 : A, ∀ Y2 : A, ∀ Z2 : A, ∀ T2 : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && edwards_curve((f, a, d), (x2, y2)) && exprojective(f, (x1, y1), (X1, Y1, Z1, T1)) && exprojective(f, (x2, y2), (X2, Y2, Z2, T2)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x2, y2)), edwards_exprojadd4((f, a, d), (X1, Y1, Z1, T1), (X2, Y2, Z2, T2)))"), t86))
 }
-
-///|
-let edwards_exprojadd4_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_EXPROJADD4")
 
 ///|
 /// `EDWARDS_EXPROJADD4`
 pub fn edwards_exprojadd4_v1() -> @kernel.Thm {
-  edwards_exprojadd4_v1_c.get()
+  thm_store.get("EDWARDS_EXPROJADD4")
 }
 
 ///|
 /// edwards_exprojaddn
 fn step_16() -> Unit raise {
-  edwards_exprojaddn_c.set(@define.define_(@term_syntax.parse_term("(edwards_exprojaddn : ((Ring[A], A, A), (A, A, A, A), (A, A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A), (T1 : A)), ((X2 : A), (Y2 : A), (Z2 : A), (T2 : A))) == LET(fn { (X3, Y3, Z3, T3) => LET_END((ring_neg(f, X3), ring_neg(f, Y3), ring_neg(f, Z3), ring_neg(f, T3))) }, edwards_exprojadd((f, a, d), (X1, Y1, Z1, T1), (X2, Y2, Z2, T2)))")))
+  thm_store.set("edwards_exprojaddn", @define.define_(@term_syntax.parse_term("(edwards_exprojaddn : ((Ring[A], A, A), (A, A, A, A), (A, A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A), (T1 : A)), ((X2 : A), (Y2 : A), (Z2 : A), (T2 : A))) == LET(fn { (X3, Y3, Z3, T3) => LET_END((ring_neg(f, X3), ring_neg(f, Y3), ring_neg(f, Z3), ring_neg(f, T3))) }, edwards_exprojadd((f, a, d), (X1, Y1, Z1, T1), (X2, Y2, Z2, T2)))")))
 }
-
-///|
-let edwards_exprojaddn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_exprojaddn")
 
 ///|
 /// `edwards_exprojaddn`
 pub fn edwards_exprojaddn() -> @kernel.Thm {
-  edwards_exprojaddn_c.get()
+  thm_store.get("edwards_exprojaddn")
 }
 
 ///|
@@ -391,31 +346,25 @@ fn step_17() -> Unit raise {
   }), t113), fn(x114 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     @ringtheory.ring_pull_div_tac(x114.0, x114.1)
   }), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  edwards_exprojaddn_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, ∀ T1 : A, ∀ x2 : A, ∀ y2 : A, ∀ X2 : A, ∀ Y2 : A, ∀ Z2 : A, ∀ T2 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && edwards_curve((f, a, d), (x2, y2)) && exprojective(f, (x1, y1), (X1, Y1, Z1, T1)) && exprojective(f, (x2, y2), (X2, Y2, Z2, T2)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x2, y2)), edwards_exprojaddn((f, a, d), (X1, Y1, Z1, T1), (X2, Y2, Z2, T2)))"), t115))
+  thm_store.set("EDWARDS_EXPROJADDN", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, ∀ T1 : A, ∀ x2 : A, ∀ y2 : A, ∀ X2 : A, ∀ Y2 : A, ∀ Z2 : A, ∀ T2 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && edwards_curve((f, a, d), (x2, y2)) && exprojective(f, (x1, y1), (X1, Y1, Z1, T1)) && exprojective(f, (x2, y2), (X2, Y2, Z2, T2)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x2, y2)), edwards_exprojaddn((f, a, d), (X1, Y1, Z1, T1), (X2, Y2, Z2, T2)))"), t115))
 }
-
-///|
-let edwards_exprojaddn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_EXPROJADDN")
 
 ///|
 /// `EDWARDS_EXPROJADDN`
 pub fn edwards_exprojaddn_v1() -> @kernel.Thm {
-  edwards_exprojaddn_v1_c.get()
+  thm_store.get("EDWARDS_EXPROJADDN")
 }
 
 ///|
 /// edwards_prexprojdouble
 fn step_18() -> Unit raise {
-  edwards_prexprojdouble_c.set(@define.define_(@term_syntax.parse_term("(edwards_prexprojdouble : ((Ring[A], A, A), (A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A))) == (ring_mul(f, ring_of_num(f, 2), ring_mul(f, X1, ring_mul(f, Y1, ring_sub(f, ring_sub(f, ring_mul(f, ring_of_num(f, 2), ring_pow(f, Z1, 2)), ring_pow(f, Y1, 2)), ring_mul(f, a, ring_pow(f, X1, 2)))))), ring_mul(f, ring_add(f, ring_pow(f, Y1, 2), ring_mul(f, a, ring_pow(f, X1, 2))), ring_sub(f, ring_pow(f, Y1, 2), ring_mul(f, a, ring_pow(f, X1, 2)))), ring_mul(f, ring_add(f, ring_pow(f, Y1, 2), ring_mul(f, a, ring_pow(f, X1, 2))), ring_sub(f, ring_sub(f, ring_mul(f, ring_of_num(f, 2), ring_pow(f, Z1, 2)), ring_pow(f, Y1, 2)), ring_mul(f, a, ring_pow(f, X1, 2)))), ring_mul(f, ring_of_num(f, 2), ring_mul(f, X1, ring_mul(f, Y1, ring_sub(f, ring_pow(f, Y1, 2), ring_mul(f, a, ring_pow(f, X1, 2)))))))")))
+  thm_store.set("edwards_prexprojdouble", @define.define_(@term_syntax.parse_term("(edwards_prexprojdouble : ((Ring[A], A, A), (A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A))) == (ring_mul(f, ring_of_num(f, 2), ring_mul(f, X1, ring_mul(f, Y1, ring_sub(f, ring_sub(f, ring_mul(f, ring_of_num(f, 2), ring_pow(f, Z1, 2)), ring_pow(f, Y1, 2)), ring_mul(f, a, ring_pow(f, X1, 2)))))), ring_mul(f, ring_add(f, ring_pow(f, Y1, 2), ring_mul(f, a, ring_pow(f, X1, 2))), ring_sub(f, ring_pow(f, Y1, 2), ring_mul(f, a, ring_pow(f, X1, 2)))), ring_mul(f, ring_add(f, ring_pow(f, Y1, 2), ring_mul(f, a, ring_pow(f, X1, 2))), ring_sub(f, ring_sub(f, ring_mul(f, ring_of_num(f, 2), ring_pow(f, Z1, 2)), ring_pow(f, Y1, 2)), ring_mul(f, a, ring_pow(f, X1, 2)))), ring_mul(f, ring_of_num(f, 2), ring_mul(f, X1, ring_mul(f, Y1, ring_sub(f, ring_pow(f, Y1, 2), ring_mul(f, a, ring_pow(f, X1, 2)))))))")))
 }
-
-///|
-let edwards_prexprojdouble_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_prexprojdouble")
 
 ///|
 /// `edwards_prexprojdouble`
 pub fn edwards_prexprojdouble() -> @kernel.Thm {
-  edwards_prexprojdouble_c.get()
+  thm_store.get("edwards_prexprojdouble")
 }
 
 ///|
@@ -423,16 +372,13 @@ pub fn edwards_prexprojdouble() -> @kernel.Thm {
 fn step_19() -> Unit raise {
   let t116 = @tactics.repeat_tac(@tactics.strip_tac)
   let t117 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), exprojective(), @pair.let_def(), @pair.let_end_def(), edwards_excurve(), edwards_exprojadd(), edwards_prexprojdouble(), @pair.pair_eq()])), t116), @ringtheory.field_tac)
-  edwards_prexprojdouble_exprojadd_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ d : _, ∀ X1 : _, ∀ Y1 : _, ∀ Z1 : _, ∀ T1 : _, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_excurve((f, a, d), (X1, Y1, Z1, T1)) → edwards_prexprojdouble((f, a, d), (X1, Y1, Z1)) == edwards_exprojadd((f, a, d), (X1, Y1, Z1, T1), (X1, Y1, Z1, T1))"), t117))
+  thm_store.set("EDWARDS_PREXPROJDOUBLE_EXPROJADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ d : _, ∀ X1 : _, ∀ Y1 : _, ∀ Z1 : _, ∀ T1 : _, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_excurve((f, a, d), (X1, Y1, Z1, T1)) → edwards_prexprojdouble((f, a, d), (X1, Y1, Z1)) == edwards_exprojadd((f, a, d), (X1, Y1, Z1, T1), (X1, Y1, Z1, T1))"), t117))
 }
-
-///|
-let edwards_prexprojdouble_exprojadd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_PREXPROJDOUBLE_EXPROJADD")
 
 ///|
 /// `EDWARDS_PREXPROJDOUBLE_EXPROJADD`
 pub fn edwards_prexprojdouble_exprojadd() -> @kernel.Thm {
-  edwards_prexprojdouble_exprojadd_c.get()
+  thm_store.get("EDWARDS_PREXPROJDOUBLE_EXPROJADD")
 }
 
 ///|
@@ -465,31 +411,25 @@ fn step_20() -> Unit raise {
     }
   })))
   let t140 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t124), t125), t126), t133), t138), t139)
-  edwards_prexprojdouble_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && projective(f, (x1, y1), (X1, Y1, Z1)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x1, y1)), edwards_prexprojdouble((f, a, d), (X1, Y1, Z1)))"), t140))
+  thm_store.set("EDWARDS_PREXPROJDOUBLE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && projective(f, (x1, y1), (X1, Y1, Z1)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x1, y1)), edwards_prexprojdouble((f, a, d), (X1, Y1, Z1)))"), t140))
 }
-
-///|
-let edwards_prexprojdouble_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_PREXPROJDOUBLE")
 
 ///|
 /// `EDWARDS_PREXPROJDOUBLE`
 pub fn edwards_prexprojdouble_v1() -> @kernel.Thm {
-  edwards_prexprojdouble_v1_c.get()
+  thm_store.get("EDWARDS_PREXPROJDOUBLE")
 }
 
 ///|
 /// edwards_exprojdouble
 fn step_21() -> Unit raise {
-  edwards_exprojdouble_c.set(@define.define_(@term_syntax.parse_term("(edwards_exprojdouble : ((Ring[A], A, A), (A, A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A), (T1 : A))) == edwards_prexprojdouble((f, a, d), (X1, Y1, Z1))")))
+  thm_store.set("edwards_exprojdouble", @define.define_(@term_syntax.parse_term("(edwards_exprojdouble : ((Ring[A], A, A), (A, A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A), (T1 : A))) == edwards_prexprojdouble((f, a, d), (X1, Y1, Z1))")))
 }
-
-///|
-let edwards_exprojdouble_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_exprojdouble")
 
 ///|
 /// `edwards_exprojdouble`
 pub fn edwards_exprojdouble() -> @kernel.Thm {
-  edwards_exprojdouble_c.get()
+  thm_store.get("edwards_exprojdouble")
 }
 
 ///|
@@ -497,47 +437,38 @@ pub fn edwards_exprojdouble() -> @kernel.Thm {
 fn step_22() -> Unit raise {
   let t141 = @tactics.repeat_tac(@tactics.strip_tac)
   let t142 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), exprojective(), @pair.let_def(), @pair.let_end_def(), edwards_excurve(), edwards_exprojadd(), edwards_exprojdouble(), edwards_prexprojdouble(), @pair.pair_eq()])), t141), @ringtheory.field_tac)
-  edwards_exprojdouble_exprojadd_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ d : _, ∀ X1 : _, ∀ Y1 : _, ∀ Z1 : _, ∀ T1 : _, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_excurve((f, a, d), (X1, Y1, Z1, T1)) → edwards_exprojdouble((f, a, d), (X1, Y1, Z1, T1)) == edwards_exprojadd((f, a, d), (X1, Y1, Z1, T1), (X1, Y1, Z1, T1))"), t142))
+  thm_store.set("EDWARDS_EXPROJDOUBLE_EXPROJADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ d : _, ∀ X1 : _, ∀ Y1 : _, ∀ Z1 : _, ∀ T1 : _, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_excurve((f, a, d), (X1, Y1, Z1, T1)) → edwards_exprojdouble((f, a, d), (X1, Y1, Z1, T1)) == edwards_exprojadd((f, a, d), (X1, Y1, Z1, T1), (X1, Y1, Z1, T1))"), t142))
 }
-
-///|
-let edwards_exprojdouble_exprojadd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_EXPROJDOUBLE_EXPROJADD")
 
 ///|
 /// `EDWARDS_EXPROJDOUBLE_EXPROJADD`
 pub fn edwards_exprojdouble_exprojadd() -> @kernel.Thm {
-  edwards_exprojdouble_exprojadd_c.get()
+  thm_store.get("EDWARDS_EXPROJDOUBLE_EXPROJADD")
 }
 
 ///|
 /// EDWARDS_EXPROJDOUBLE
 fn step_23() -> Unit raise {
   let t143 = @simp.simp_tac(@list.List([@theorems.imp_conj(), exprojective_projective(), edwards_exprojdouble(), edwards_prexprojdouble_v1()]))
-  edwards_exprojdouble_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, ∀ T1 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && exprojective(f, (x1, y1), (X1, Y1, Z1, T1)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x1, y1)), edwards_exprojdouble((f, a, d), (X1, Y1, Z1, T1)))"), t143))
+  thm_store.set("EDWARDS_EXPROJDOUBLE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, ∀ T1 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && exprojective(f, (x1, y1), (X1, Y1, Z1, T1)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x1, y1)), edwards_exprojdouble((f, a, d), (X1, Y1, Z1, T1)))"), t143))
 }
-
-///|
-let edwards_exprojdouble_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_EXPROJDOUBLE")
 
 ///|
 /// `EDWARDS_EXPROJDOUBLE`
 pub fn edwards_exprojdouble_v1() -> @kernel.Thm {
-  edwards_exprojdouble_v1_c.get()
+  thm_store.get("EDWARDS_EXPROJDOUBLE")
 }
 
 ///|
 /// edwards_projdouble
 fn step_24() -> Unit raise {
-  edwards_projdouble_c.set(@define.define_(@term_syntax.parse_term("(edwards_projdouble : ((Ring[A], A, A), (A, A, A)) -> (A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A))) == LET(GABS((f : ((A, A, A, A)) -> (A, A, A)) => ∀ X2 : A, ∀ Y2 : A, ∀ Z2 : A, ∀ T2 : A, GEQ(f((X2, Y2, Z2, T2)), LET_END((X2, Y2, Z2)))), edwards_prexprojdouble((f, a, d), (X1, Y1, Z1)))")))
+  thm_store.set("edwards_projdouble", @define.define_(@term_syntax.parse_term("(edwards_projdouble : ((Ring[A], A, A), (A, A, A)) -> (A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A))) == LET(GABS((f : ((A, A, A, A)) -> (A, A, A)) => ∀ X2 : A, ∀ Y2 : A, ∀ Z2 : A, ∀ T2 : A, GEQ(f((X2, Y2, Z2, T2)), LET_END((X2, Y2, Z2)))), edwards_prexprojdouble((f, a, d), (X1, Y1, Z1)))")))
 }
-
-///|
-let edwards_projdouble_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_projdouble")
 
 ///|
 /// `edwards_projdouble`
 pub fn edwards_projdouble() -> @kernel.Thm {
-  edwards_projdouble_c.get()
+  thm_store.get("edwards_projdouble")
 }
 
 ///|
@@ -555,31 +486,25 @@ fn step_25() -> Unit raise {
     })(t147(x148))
   })
   let t152 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t149), t150), t151)
-  edwards_projdouble_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && projective(f, (x1, y1), (X1, Y1, Z1)) → projective(f, edwards_add((f, a, d), (x1, y1), (x1, y1)), edwards_projdouble((f, a, d), (X1, Y1, Z1)))"), t152))
+  thm_store.set("EDWARDS_PROJDOUBLE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && projective(f, (x1, y1), (X1, Y1, Z1)) → projective(f, edwards_add((f, a, d), (x1, y1), (x1, y1)), edwards_projdouble((f, a, d), (X1, Y1, Z1)))"), t152))
 }
-
-///|
-let edwards_projdouble_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_PROJDOUBLE")
 
 ///|
 /// `EDWARDS_PROJDOUBLE`
 pub fn edwards_projdouble_v1() -> @kernel.Thm {
-  edwards_projdouble_v1_c.get()
+  thm_store.get("EDWARDS_PROJDOUBLE")
 }
 
 ///|
 /// edwards_prexprojdoublen
 fn step_26() -> Unit raise {
-  edwards_prexprojdoublen_c.set(@define.define_(@term_syntax.parse_term("(edwards_prexprojdoublen : ((Ring[A], A, A), (A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A))) == LET(fn { (X3, Y3, Z3, T3) => LET_END((ring_neg(f, X3), ring_neg(f, Y3), ring_neg(f, Z3), ring_neg(f, T3))) }, edwards_prexprojdouble((f, a, d), (X1, Y1, Z1)))")))
+  thm_store.set("edwards_prexprojdoublen", @define.define_(@term_syntax.parse_term("(edwards_prexprojdoublen : ((Ring[A], A, A), (A, A, A)) -> (A, A, A, A))(((f : Ring[A]), (a : A), (d : A)), ((X1 : A), (Y1 : A), (Z1 : A))) == LET(fn { (X3, Y3, Z3, T3) => LET_END((ring_neg(f, X3), ring_neg(f, Y3), ring_neg(f, Z3), ring_neg(f, T3))) }, edwards_prexprojdouble((f, a, d), (X1, Y1, Z1)))")))
 }
-
-///|
-let edwards_prexprojdoublen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_prexprojdoublen")
 
 ///|
 /// `edwards_prexprojdoublen`
 pub fn edwards_prexprojdoublen() -> @kernel.Thm {
-  edwards_prexprojdoublen_c.get()
+  thm_store.get("edwards_prexprojdoublen")
 }
 
 ///|
@@ -587,16 +512,13 @@ pub fn edwards_prexprojdoublen() -> @kernel.Thm {
 fn step_27() -> Unit raise {
   let t153 = @simp.asm_simp_tac(@list.List([@equal.gsym(edwards_prexprojdouble_exprojadd())]))
   let t154 = @tactics.then_tac(@simp.rewrite_tac(@list.List([edwards_prexprojdoublen(), edwards_exprojaddn()])), t153)
-  edwards_prexprojdoublen_exprojaddn_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ d : _, ∀ X1 : _, ∀ Y1 : _, ∀ Z1 : _, ∀ T1 : _, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_excurve((f, a, d), (X1, Y1, Z1, T1)) → edwards_prexprojdoublen((f, a, d), (X1, Y1, Z1)) == edwards_exprojaddn((f, a, d), (X1, Y1, Z1, T1), (X1, Y1, Z1, T1))"), t154))
+  thm_store.set("EDWARDS_PREXPROJDOUBLEN_EXPROJADDN", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ d : _, ∀ X1 : _, ∀ Y1 : _, ∀ Z1 : _, ∀ T1 : _, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_excurve((f, a, d), (X1, Y1, Z1, T1)) → edwards_prexprojdoublen((f, a, d), (X1, Y1, Z1)) == edwards_exprojaddn((f, a, d), (X1, Y1, Z1, T1), (X1, Y1, Z1, T1))"), t154))
 }
-
-///|
-let edwards_prexprojdoublen_exprojaddn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_PREXPROJDOUBLEN_EXPROJADDN")
 
 ///|
 /// `EDWARDS_PREXPROJDOUBLEN_EXPROJADDN`
 pub fn edwards_prexprojdoublen_exprojaddn() -> @kernel.Thm {
-  edwards_prexprojdoublen_exprojaddn_c.get()
+  thm_store.get("EDWARDS_PREXPROJDOUBLEN_EXPROJADDN")
 }
 
 ///|
@@ -629,16 +551,13 @@ fn step_28() -> Unit raise {
     }
   })))
   let t177 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t161), t162), t163), t170), t175), t176)
-  edwards_prexprojdoublen_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && projective(f, (x1, y1), (X1, Y1, Z1)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x1, y1)), edwards_prexprojdoublen((f, a, d), (X1, Y1, Z1)))"), t177))
+  thm_store.set("EDWARDS_PREXPROJDOUBLEN", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ X1 : A, ∀ Y1 : A, ∀ Z1 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && projective(f, (x1, y1), (X1, Y1, Z1)) → exprojective(f, edwards_add((f, a, d), (x1, y1), (x1, y1)), edwards_prexprojdoublen((f, a, d), (X1, Y1, Z1)))"), t177))
 }
-
-///|
-let edwards_prexprojdoublen_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_PREXPROJDOUBLEN")
 
 ///|
 /// `EDWARDS_PREXPROJDOUBLEN`
 pub fn edwards_prexprojdoublen_v1() -> @kernel.Thm {
-  edwards_prexprojdoublen_v1_c.get()
+  thm_store.get("EDWARDS_PREXPROJDOUBLEN")
 }
 
 ///|

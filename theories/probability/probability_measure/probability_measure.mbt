@@ -1,18 +1,18 @@
 // Translated from upstream Probability/measure.ml; edit this file directly.
 
 ///|
-/// sigma_algebra
-fn step_1() -> Unit raise {
-  sigma_algebra_c.set(@pair.new_definition(@term_syntax.parse_term("(sigma_algebra : (((A) -> Bool) -> Bool) -> Bool)((f : ((A) -> Bool) -> Bool)) == (IN(UNIONS(f), f) && (∀ a : (A) -> Bool, IN(a, f) → IN(DIFF(UNIONS(f), a), f)) && (∀ s : ((A) -> Bool) -> Bool, SUBSET(s, f) && COUNTABLE(s) → IN(UNIONS(s), f)))")))
-}
+let thm_store : @theory.Store = @theory.store("Probability/measure")
 
 ///|
-let sigma_algebra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sigma_algebra")
+/// sigma_algebra
+fn step_1() -> Unit raise {
+  thm_store.set("sigma_algebra", @pair.new_definition(@term_syntax.parse_term("(sigma_algebra : (((A) -> Bool) -> Bool) -> Bool)((f : ((A) -> Bool) -> Bool)) == (IN(UNIONS(f), f) && (∀ a : (A) -> Bool, IN(a, f) → IN(DIFF(UNIONS(f), a), f)) && (∀ s : ((A) -> Bool) -> Bool, SUBSET(s, f) && COUNTABLE(s) → IN(UNIONS(s), f)))")))
+}
 
 ///|
 /// `sigma_algebra`
 pub fn sigma_algebra() -> @kernel.Thm {
-  sigma_algebra_c.get()
+  thm_store.get("sigma_algebra")
 }
 
 ///|
@@ -20,32 +20,26 @@ pub fn sigma_algebra() -> @kernel.Thm {
 fn step_2() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([]))
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_unions()])), t1)
-  sigma_algebra_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, IN(a, f) → SUBSET(a, UNIONS(f))"), t2))
+  thm_store.set("SIGMA_ALGEBRA_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, IN(a, f) → SUBSET(a, UNIONS(f))"), t2))
 }
-
-///|
-let sigma_algebra_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_SUBSET")
 
 ///|
 /// `SIGMA_ALGEBRA_SUBSET`
 pub fn sigma_algebra_subset() -> @kernel.Thm {
-  sigma_algebra_subset_c.get()
+  thm_store.get("SIGMA_ALGEBRA_SUBSET")
 }
 
 ///|
 /// SIGMA_ALGEBRA_CARRIER
 fn step_3() -> Unit raise {
   let t3 = @simp.simp_tac(@list.List([sigma_algebra()]))
-  sigma_algebra_carrier_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, sigma_algebra(f) → IN(UNIONS(f), f)"), t3))
+  thm_store.set("SIGMA_ALGEBRA_CARRIER", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, sigma_algebra(f) → IN(UNIONS(f), f)"), t3))
 }
-
-///|
-let sigma_algebra_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_CARRIER")
 
 ///|
 /// `SIGMA_ALGEBRA_CARRIER`
 pub fn sigma_algebra_carrier() -> @kernel.Thm {
-  sigma_algebra_carrier_c.get()
+  thm_store.get("SIGMA_ALGEBRA_CARRIER")
 }
 
 ///|
@@ -60,16 +54,13 @@ fn step_4() -> Unit raise {
     }
   })
   let t10 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([sigma_algebra()]))), @tactics.strip_tac), t7), t9)
-  sigma_algebra_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, sigma_algebra(f) → IN({}, f)"), t10))
+  thm_store.set("SIGMA_ALGEBRA_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, sigma_algebra(f) → IN({}, f)"), t10))
 }
-
-///|
-let sigma_algebra_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_EMPTY")
 
 ///|
 /// `SIGMA_ALGEBRA_EMPTY`
 pub fn sigma_algebra_empty() -> @kernel.Thm {
-  sigma_algebra_empty_c.get()
+  thm_store.get("SIGMA_ALGEBRA_EMPTY")
 }
 
 ///|
@@ -77,16 +68,13 @@ pub fn sigma_algebra_empty() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t11 = @meson.meson_tac(@list.List([]))
   let t12 = @tactics.then_tac(@simp.rewrite_tac(@list.List([sigma_algebra()])), t11)
-  sigma_algebra_compl_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, sigma_algebra(f) && IN(a, f) → IN(DIFF(UNIONS(f), a), f)"), t12))
+  thm_store.set("SIGMA_ALGEBRA_COMPL", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, sigma_algebra(f) && IN(a, f) → IN(DIFF(UNIONS(f), a), f)"), t12))
 }
-
-///|
-let sigma_algebra_compl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_COMPL")
 
 ///|
 /// `SIGMA_ALGEBRA_COMPL`
 pub fn sigma_algebra_compl() -> @kernel.Thm {
-  sigma_algebra_compl_c.get()
+  thm_store.get("SIGMA_ALGEBRA_COMPL")
 }
 
 ///|
@@ -94,16 +82,13 @@ pub fn sigma_algebra_compl() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t13 = @meson.meson_tac(@list.List([]))
   let t14 = @tactics.then_tac(@simp.rewrite_tac(@list.List([sigma_algebra()])), t13)
-  sigma_algebra_union_countable_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ s : ((A) -> Bool) -> Bool, sigma_algebra(f) && SUBSET(s, f) && COUNTABLE(s) → IN(UNIONS(s), f)"), t14))
+  thm_store.set("SIGMA_ALGEBRA_UNION_COUNTABLE", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ s : ((A) -> Bool) -> Bool, sigma_algebra(f) && SUBSET(s, f) && COUNTABLE(s) → IN(UNIONS(s), f)"), t14))
 }
-
-///|
-let sigma_algebra_union_countable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_UNION_COUNTABLE")
 
 ///|
 /// `SIGMA_ALGEBRA_UNION_COUNTABLE`
 pub fn sigma_algebra_union_countable() -> @kernel.Thm {
-  sigma_algebra_union_countable_c.get()
+  thm_store.get("SIGMA_ALGEBRA_UNION_COUNTABLE")
 }
 
 ///|
@@ -120,16 +105,13 @@ fn step_7() -> Unit raise {
     }
   })
   let t23 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t18), t19), t20), t21), t22)
-  sigma_algebra_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sigma_algebra(f) && IN(a, f) && IN(b, f) → IN(UNION(a, b), f)"), t23))
+  thm_store.set("SIGMA_ALGEBRA_UNION", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sigma_algebra(f) && IN(a, f) && IN(b, f) → IN(UNION(a, b), f)"), t23))
 }
-
-///|
-let sigma_algebra_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_UNION")
 
 ///|
 /// `SIGMA_ALGEBRA_UNION`
 pub fn sigma_algebra_union() -> @kernel.Thm {
-  sigma_algebra_union_c.get()
+  thm_store.get("SIGMA_ALGEBRA_UNION")
 }
 
 ///|
@@ -152,16 +134,13 @@ fn step_8() -> Unit raise {
     }
   })
   let t38 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t27), t37)
-  sigma_algebra_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sigma_algebra(f) && IN(a, f) && IN(b, f) → IN(INTER(a, b), f)"), t38))
+  thm_store.set("SIGMA_ALGEBRA_INTER", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sigma_algebra(f) && IN(a, f) && IN(b, f) → IN(INTER(a, b), f)"), t38))
 }
-
-///|
-let sigma_algebra_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_INTER")
 
 ///|
 /// `SIGMA_ALGEBRA_INTER`
 pub fn sigma_algebra_inter() -> @kernel.Thm {
-  sigma_algebra_inter_c.get()
+  thm_store.get("SIGMA_ALGEBRA_INTER")
 }
 
 ///|
@@ -180,16 +159,13 @@ fn step_9() -> Unit raise {
     }
   })
   let t49 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t42), t48)
-  sigma_algebra_diff_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sigma_algebra(f) && IN(a, f) && IN(b, f) → IN(DIFF(a, b), f)"), t49))
+  thm_store.set("SIGMA_ALGEBRA_DIFF", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sigma_algebra(f) && IN(a, f) && IN(b, f) → IN(DIFF(a, b), f)"), t49))
 }
-
-///|
-let sigma_algebra_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_DIFF")
 
 ///|
 /// `SIGMA_ALGEBRA_DIFF`
 pub fn sigma_algebra_diff() -> @kernel.Thm {
-  sigma_algebra_diff_c.get()
+  thm_store.get("SIGMA_ALGEBRA_DIFF")
 }
 
 ///|
@@ -198,16 +174,13 @@ fn step_10() -> Unit raise {
   let t51 = @simp.asm_simp_tac(@list.List([@card.finite_imp_countable()]))
   let t50 = @tactics.match_mp_tac(sigma_algebra_union_countable())
   let t52 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t50), t51)
-  sigma_algebra_unions_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ s : ((A) -> Bool) -> Bool, sigma_algebra(f) && SUBSET(s, f) && FINITE(s) → IN(UNIONS(s), f)"), t52))
+  thm_store.set("SIGMA_ALGEBRA_UNIONS_FINITE", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ s : ((A) -> Bool) -> Bool, sigma_algebra(f) && SUBSET(s, f) && FINITE(s) → IN(UNIONS(s), f)"), t52))
 }
-
-///|
-let sigma_algebra_unions_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_UNIONS_FINITE")
 
 ///|
 /// `SIGMA_ALGEBRA_UNIONS_FINITE`
 pub fn sigma_algebra_unions_finite() -> @kernel.Thm {
-  sigma_algebra_unions_finite_c.get()
+  thm_store.get("SIGMA_ALGEBRA_UNIONS_FINITE")
 }
 
 ///|
@@ -222,16 +195,13 @@ fn step_11() -> Unit raise {
     x53
   }, @list.List([@sets.extension()]))
   let t60 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t54), t55), t56), t57), t58), t59)
-  inters_compl_unions_c.set(@tactics.prove(@term_syntax.parse_term("∀ u : (A) -> Bool, ∀ s : ((A) -> Bool) -> Bool, !(s == {}) && (∀ a : (A) -> Bool, IN(a, s) → SUBSET(a, u)) → INTERS(s) == DIFF(u, UNIONS(IMAGE((a : (A) -> Bool) => DIFF(u, a), s)))"), t60))
+  thm_store.set("INTERS_COMPL_UNIONS", @tactics.prove(@term_syntax.parse_term("∀ u : (A) -> Bool, ∀ s : ((A) -> Bool) -> Bool, !(s == {}) && (∀ a : (A) -> Bool, IN(a, s) → SUBSET(a, u)) → INTERS(s) == DIFF(u, UNIONS(IMAGE((a : (A) -> Bool) => DIFF(u, a), s)))"), t60))
 }
-
-///|
-let inters_compl_unions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERS_COMPL_UNIONS")
 
 ///|
 /// `INTERS_COMPL_UNIONS`
 pub fn inters_compl_unions() -> @kernel.Thm {
-  inters_compl_unions_c.get()
+  thm_store.get("INTERS_COMPL_UNIONS")
 }
 
 ///|
@@ -259,16 +229,13 @@ fn step_12() -> Unit raise {
     }
   })
   let t80 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t64), t69), t70), t71), t72), t73), @tactics.conj_tac), t79)
-  sigma_algebra_inters_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ s : ((A) -> Bool) -> Bool, sigma_algebra(f) && SUBSET(s, f) && FINITE(s) && !(s == {}) → IN(INTERS(s), f)"), t80))
+  thm_store.set("SIGMA_ALGEBRA_INTERS_FINITE", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ s : ((A) -> Bool) -> Bool, sigma_algebra(f) && SUBSET(s, f) && FINITE(s) && !(s == {}) → IN(INTERS(s), f)"), t80))
 }
-
-///|
-let sigma_algebra_inters_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_INTERS_FINITE")
 
 ///|
 /// `SIGMA_ALGEBRA_INTERS_FINITE`
 pub fn sigma_algebra_inters_finite() -> @kernel.Thm {
-  sigma_algebra_inters_finite_c.get()
+  thm_store.get("SIGMA_ALGEBRA_INTERS_FINITE")
 }
 
 ///|
@@ -296,16 +263,13 @@ fn step_13() -> Unit raise {
     }
   })
   let t100 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t84), t89), t90), t91), t92), t93), @tactics.conj_tac), t99)
-  sigma_algebra_inters_countable_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ s : ((A) -> Bool) -> Bool, sigma_algebra(f) && SUBSET(s, f) && COUNTABLE(s) && !(s == {}) → IN(INTERS(s), f)"), t100))
+  thm_store.set("SIGMA_ALGEBRA_INTERS_COUNTABLE", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ s : ((A) -> Bool) -> Bool, sigma_algebra(f) && SUBSET(s, f) && COUNTABLE(s) && !(s == {}) → IN(INTERS(s), f)"), t100))
 }
-
-///|
-let sigma_algebra_inters_countable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_INTERS_COUNTABLE")
 
 ///|
 /// `SIGMA_ALGEBRA_INTERS_COUNTABLE`
 pub fn sigma_algebra_inters_countable() -> @kernel.Thm {
-  sigma_algebra_inters_countable_c.get()
+  thm_store.get("SIGMA_ALGEBRA_INTERS_COUNTABLE")
 }
 
 ///|
@@ -314,16 +278,13 @@ fn step_14() -> Unit raise {
   let t102 = @simp.asm_simp_tac(@list.List([sigma_algebra_diff()]))
   let t101 = @tactics.match_mp_tac(sigma_algebra_union())
   let t103 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t101), t102)
-  sigma_algebra_sym_diff_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sigma_algebra(f) && IN(a, f) && IN(b, f) → IN(UNION(DIFF(a, b), DIFF(b, a)), f)"), t103))
+  thm_store.set("SIGMA_ALGEBRA_SYM_DIFF", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Bool, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, sigma_algebra(f) && IN(a, f) && IN(b, f) → IN(UNION(DIFF(a, b), DIFF(b, a)), f)"), t103))
 }
-
-///|
-let sigma_algebra_sym_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_ALGEBRA_SYM_DIFF")
 
 ///|
 /// `SIGMA_ALGEBRA_SYM_DIFF`
 pub fn sigma_algebra_sym_diff() -> @kernel.Thm {
-  sigma_algebra_sym_diff_c.get()
+  thm_store.get("SIGMA_ALGEBRA_SYM_DIFF")
 }
 
 ///|
@@ -344,16 +305,13 @@ fn step_15() -> Unit raise {
     @simp.rewrite_tac(@list.List([th]))
   })
   let t117 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([sigma_algebra(), @sets.in_elim_thm()]))), t106), t116)
-  borel_in_sigma_algebra_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], sigma_algebra({(s : (A) -> Bool) | borel_in(top, s)})"), t117))
+  thm_store.set("BOREL_IN_SIGMA_ALGEBRA", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], sigma_algebra({(s : (A) -> Bool) | borel_in(top, s)})"), t117))
 }
-
-///|
-let borel_in_sigma_algebra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOREL_IN_SIGMA_ALGEBRA")
 
 ///|
 /// `BOREL_IN_SIGMA_ALGEBRA`
 pub fn borel_in_sigma_algebra() -> @kernel.Thm {
-  borel_in_sigma_algebra_c.get()
+  thm_store.get("BOREL_IN_SIGMA_ALGEBRA")
 }
 
 ///|
@@ -535,7 +493,7 @@ fn step_16() -> Unit raise {
     }
   }, @list.List([@term_syntax.parse_term("{{(ARB : A)}, ({} : (A) -> Bool)}"), t121])), @tactics.beta_tac), t122), t123), t258)
   let eth = @tactics.prove(@term_syntax.parse_term("∃ ev : ((A) -> Bool) -> Bool, ∃ p : ((A) -> Bool) -> Real, sigma_algebra(ev) && (∀ a : (A) -> Bool, IN(a, ev) → real_of_num(0) <= p(a)) && p(UNIONS(ev)) == real_of_num(1) && p({}) == real_of_num(0) && (∀ A : (Num, A) -> Bool, (∀ n : Num, IN(A(n), ev)) && (∀ i : Num, ∀ j : Num, !(i == j) → DISJOINT(A(i), A(j))) → real_sums((n : Num) => p(A(n)), p(UNIONS({A((n : Num)) | IN(n, UNIV)})), from(0)))"), t259)
-  prob_space_tybij_c.set(@class.new_type_definition("prob_space", ("prob_space", "prob_space_operations"), @simp.gen_rewrite_rule(fn(x260 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+  thm_store.set("prob_space_tybij", @class.new_type_definition("prob_space", ("prob_space", "prob_space_operations"), @simp.gen_rewrite_rule(fn(x260 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s261 = @equal.depth_conv(x260)
     fn(x262 : @kernel.Term) -> @kernel.Thm raise {
       s261(x262)
@@ -544,72 +502,57 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let prob_space_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prob_space_tybij")
-
-///|
 /// `prob_space_tybij`
 pub fn prob_space_tybij() -> @kernel.Thm {
-  prob_space_tybij_c.get()
+  thm_store.get("prob_space_tybij")
 }
 
 ///|
 /// prob_events
 fn step_17() -> Unit raise {
-  prob_events_c.set(@pair.new_definition(@term_syntax.parse_term("(prob_events : (Prob_space[A], (A) -> Bool) -> Bool)((p : Prob_space[A])) == FST(prob_space_operations(p))")))
+  thm_store.set("prob_events", @pair.new_definition(@term_syntax.parse_term("(prob_events : (Prob_space[A], (A) -> Bool) -> Bool)((p : Prob_space[A])) == FST(prob_space_operations(p))")))
 }
-
-///|
-let prob_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prob_events")
 
 ///|
 /// `prob_events`
 pub fn prob_events() -> @kernel.Thm {
-  prob_events_c.get()
+  thm_store.get("prob_events")
 }
 
 ///|
 /// prob
 fn step_18() -> Unit raise {
-  prob_c.set(@pair.new_definition(@term_syntax.parse_term("(prob : (Prob_space[A], (A) -> Bool) -> Real)((p : Prob_space[A])) == SND(prob_space_operations(p))")))
+  thm_store.set("prob", @pair.new_definition(@term_syntax.parse_term("(prob : (Prob_space[A], (A) -> Bool) -> Real)((p : Prob_space[A])) == SND(prob_space_operations(p))")))
 }
-
-///|
-let prob_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prob")
 
 ///|
 /// `prob`
 pub fn prob() -> @kernel.Thm {
-  prob_c.get()
+  thm_store.get("prob")
 }
 
 ///|
 /// prob_carrier
 fn step_19() -> Unit raise {
-  prob_carrier_c.set(@pair.new_definition(@term_syntax.parse_term("(prob_carrier : (Prob_space[A], A) -> Bool)((p : Prob_space[A])) == UNIONS(prob_events(p))")))
+  thm_store.set("prob_carrier", @pair.new_definition(@term_syntax.parse_term("(prob_carrier : (Prob_space[A], A) -> Bool)((p : Prob_space[A])) == UNIONS(prob_events(p))")))
 }
-
-///|
-let prob_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prob_carrier")
 
 ///|
 /// `prob_carrier`
 pub fn prob_carrier() -> @kernel.Thm {
-  prob_carrier_c.get()
+  thm_store.get("prob_carrier")
 }
 
 ///|
 /// PROB_SPACE_EXTRACT
 fn step_20() -> Unit raise {
-  prob_space_extract_c.set(@drule.match_mp(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ a : _, (mk : (_) -> _)((dest : (_) -> _)(a)) == a) && (∀ r : _, (P : (_) -> Bool)(r) == (dest(mk(r)) == r)) → (∀ a : _, P(dest(a)))")))(prob_space_tybij()))
+  thm_store.set("PROB_SPACE_EXTRACT", @drule.match_mp(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ a : _, (mk : (_) -> _)((dest : (_) -> _)(a)) == a) && (∀ r : _, (P : (_) -> Bool)(r) == (dest(mk(r)) == r)) → (∀ a : _, P(dest(a)))")))(prob_space_tybij()))
 }
-
-///|
-let prob_space_extract_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_SPACE_EXTRACT")
 
 ///|
 /// `PROB_SPACE_EXTRACT`
 pub fn prob_space_extract() -> @kernel.Thm {
-  prob_space_extract_c.get()
+  thm_store.get("PROB_SPACE_EXTRACT")
 }
 
 ///|
@@ -618,16 +561,13 @@ fn step_21() -> Unit raise {
   let t264 = @simp.simp_tac(@list.List([]))
   let t263 = @simp.rewrite_tac(@list.List([prob_events(), prob()]))
   let t265 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(p : Prob_space[A])"), prob_space_extract()))), t263), t264)
-  prob_space_sigma_algebra_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], sigma_algebra(prob_events(p))"), t265))
+  thm_store.set("PROB_SPACE_SIGMA_ALGEBRA", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], sigma_algebra(prob_events(p))"), t265))
 }
-
-///|
-let prob_space_sigma_algebra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_SPACE_SIGMA_ALGEBRA")
 
 ///|
 /// `PROB_SPACE_SIGMA_ALGEBRA`
 pub fn prob_space_sigma_algebra() -> @kernel.Thm {
-  prob_space_sigma_algebra_c.get()
+  thm_store.get("PROB_SPACE_SIGMA_ALGEBRA")
 }
 
 ///|
@@ -636,16 +576,13 @@ fn step_22() -> Unit raise {
   let t267 = @simp.simp_tac(@list.List([]))
   let t266 = @simp.rewrite_tac(@list.List([prob_events(), prob()]))
   let t268 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(p : Prob_space[A])"), prob_space_extract()))), t266), t267)
-  prob_positive_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, IN(a, prob_events(p)) → real_of_num(0) <= prob(p, a)"), t268))
+  thm_store.set("PROB_POSITIVE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, IN(a, prob_events(p)) → real_of_num(0) <= prob(p, a)"), t268))
 }
-
-///|
-let prob_positive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_POSITIVE")
 
 ///|
 /// `PROB_POSITIVE`
 pub fn prob_positive() -> @kernel.Thm {
-  prob_positive_c.get()
+  thm_store.get("PROB_POSITIVE")
 }
 
 ///|
@@ -654,16 +591,13 @@ fn step_23() -> Unit raise {
   let t270 = @simp.simp_tac(@list.List([]))
   let t269 = @simp.rewrite_tac(@list.List([prob_carrier(), prob_events(), prob()]))
   let t271 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(p : Prob_space[A])"), prob_space_extract()))), t269), t270)
-  prob_space_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], prob(p, prob_carrier(p)) == real_of_num(1)"), t271))
+  thm_store.set("PROB_SPACE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], prob(p, prob_carrier(p)) == real_of_num(1)"), t271))
 }
-
-///|
-let prob_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_SPACE")
 
 ///|
 /// `PROB_SPACE`
 pub fn prob_space() -> @kernel.Thm {
-  prob_space_c.get()
+  thm_store.get("PROB_SPACE")
 }
 
 ///|
@@ -672,16 +606,13 @@ fn step_24() -> Unit raise {
   let t273 = @simp.simp_tac(@list.List([]))
   let t272 = @simp.rewrite_tac(@list.List([prob_events(), prob()]))
   let t274 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(p : Prob_space[A])"), prob_space_extract()))), t272), t273)
-  prob_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], prob(p, {}) == real_of_num(0)"), t274))
+  thm_store.set("PROB_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], prob(p, {}) == real_of_num(0)"), t274))
 }
-
-///|
-let prob_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_EMPTY")
 
 ///|
 /// `PROB_EMPTY`
 pub fn prob_empty() -> @kernel.Thm {
-  prob_empty_c.get()
+  thm_store.get("PROB_EMPTY")
 }
 
 ///|
@@ -690,16 +621,13 @@ fn step_25() -> Unit raise {
   let t276 = @simp.simp_tac(@list.List([]))
   let t275 = @simp.rewrite_tac(@list.List([prob_events(), prob()]))
   let t277 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(p : Prob_space[A])"), prob_space_extract()))), t275), t276)
-  prob_countably_additive_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ A : (Num, A) -> Bool, (∀ n : Num, IN(A(n), prob_events(p))) && (∀ i : Num, ∀ j : Num, !(i == j) → DISJOINT(A(i), A(j))) → real_sums((n : Num) => prob(p, A(n)), prob(p, UNIONS({A((n : Num)) | IN(n, UNIV)})), from(0))"), t277))
+  thm_store.set("PROB_COUNTABLY_ADDITIVE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ A : (Num, A) -> Bool, (∀ n : Num, IN(A(n), prob_events(p))) && (∀ i : Num, ∀ j : Num, !(i == j) → DISJOINT(A(i), A(j))) → real_sums((n : Num) => prob(p, A(n)), prob(p, UNIONS({A((n : Num)) | IN(n, UNIV)})), from(0))"), t277))
 }
-
-///|
-let prob_countably_additive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_COUNTABLY_ADDITIVE")
 
 ///|
 /// `PROB_COUNTABLY_ADDITIVE`
 pub fn prob_countably_additive() -> @kernel.Thm {
-  prob_countably_additive_c.get()
+  thm_store.get("PROB_COUNTABLY_ADDITIVE")
 }
 
 ///|
@@ -709,16 +637,13 @@ fn step_26() -> Unit raise {
   let t279 = @simp.rewrite_tac(@list.List([sigma_algebra()]))
   let t278 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(p : Prob_space[A])"), prob_space_sigma_algebra()))
   let t281 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([prob_carrier()]))), t278), t279), t280)
-  prob_carrier_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], IN(prob_carrier(p), prob_events(p))"), t281))
+  thm_store.set("PROB_CARRIER_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], IN(prob_carrier(p), prob_events(p))"), t281))
 }
-
-///|
-let prob_carrier_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_CARRIER_IN_EVENTS")
 
 ///|
 /// `PROB_CARRIER_IN_EVENTS`
 pub fn prob_carrier_in_events() -> @kernel.Thm {
-  prob_carrier_in_events_c.get()
+  thm_store.get("PROB_CARRIER_IN_EVENTS")
 }
 
 ///|
@@ -726,16 +651,13 @@ pub fn prob_carrier_in_events() -> @kernel.Thm {
 fn step_27() -> Unit raise {
   let t282 = @simp.rewrite_tac(@list.List([prob_space_sigma_algebra()]))
   let t283 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(sigma_algebra_empty())), t282)
-  prob_empty_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], IN({}, prob_events(p))"), t283))
+  thm_store.set("PROB_EMPTY_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], IN({}, prob_events(p))"), t283))
 }
-
-///|
-let prob_empty_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_EMPTY_IN_EVENTS")
 
 ///|
 /// `PROB_EMPTY_IN_EVENTS`
 pub fn prob_empty_in_events() -> @kernel.Thm {
-  prob_empty_in_events_c.get()
+  thm_store.get("PROB_EMPTY_IN_EVENTS")
 }
 
 ///|
@@ -745,16 +667,13 @@ fn step_28() -> Unit raise {
   let t285 = @tactics.match_mp_tac(sigma_algebra_compl())
   let t284 = @tactics.repeat_tac(@tactics.strip_tac)
   let t287 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([prob_carrier()])), t284), t285), t286)
-  prob_compl_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, IN(a, prob_events(p)) → IN(DIFF(prob_carrier(p), a), prob_events(p))"), t287))
+  thm_store.set("PROB_COMPL_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, IN(a, prob_events(p)) → IN(DIFF(prob_carrier(p), a), prob_events(p))"), t287))
 }
-
-///|
-let prob_compl_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_COMPL_IN_EVENTS")
 
 ///|
 /// `PROB_COMPL_IN_EVENTS`
 pub fn prob_compl_in_events() -> @kernel.Thm {
-  prob_compl_in_events_c.get()
+  thm_store.get("PROB_COMPL_IN_EVENTS")
 }
 
 ///|
@@ -763,16 +682,13 @@ fn step_29() -> Unit raise {
   let t289 = @simp.asm_rewrite_tac(@list.List([prob_space_sigma_algebra()]))
   let t288 = @tactics.match_mp_tac(sigma_algebra_union())
   let t290 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t288), t289)
-  prob_union_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → IN(UNION(a, b), prob_events(p))"), t290))
+  thm_store.set("PROB_UNION_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → IN(UNION(a, b), prob_events(p))"), t290))
 }
-
-///|
-let prob_union_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_UNION_IN_EVENTS")
 
 ///|
 /// `PROB_UNION_IN_EVENTS`
 pub fn prob_union_in_events() -> @kernel.Thm {
-  prob_union_in_events_c.get()
+  thm_store.get("PROB_UNION_IN_EVENTS")
 }
 
 ///|
@@ -781,16 +697,13 @@ fn step_30() -> Unit raise {
   let t292 = @simp.asm_rewrite_tac(@list.List([prob_space_sigma_algebra()]))
   let t291 = @tactics.match_mp_tac(sigma_algebra_inter())
   let t293 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t291), t292)
-  prob_inter_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → IN(INTER(a, b), prob_events(p))"), t293))
+  thm_store.set("PROB_INTER_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → IN(INTER(a, b), prob_events(p))"), t293))
 }
-
-///|
-let prob_inter_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_INTER_IN_EVENTS")
 
 ///|
 /// `PROB_INTER_IN_EVENTS`
 pub fn prob_inter_in_events() -> @kernel.Thm {
-  prob_inter_in_events_c.get()
+  thm_store.get("PROB_INTER_IN_EVENTS")
 }
 
 ///|
@@ -799,16 +712,13 @@ fn step_31() -> Unit raise {
   let t295 = @simp.asm_rewrite_tac(@list.List([prob_space_sigma_algebra()]))
   let t294 = @tactics.match_mp_tac(sigma_algebra_diff())
   let t296 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t294), t295)
-  prob_diff_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → IN(DIFF(a, b), prob_events(p))"), t296))
+  thm_store.set("PROB_DIFF_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → IN(DIFF(a, b), prob_events(p))"), t296))
 }
-
-///|
-let prob_diff_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_DIFF_IN_EVENTS")
 
 ///|
 /// `PROB_DIFF_IN_EVENTS`
 pub fn prob_diff_in_events() -> @kernel.Thm {
-  prob_diff_in_events_c.get()
+  thm_store.get("PROB_DIFF_IN_EVENTS")
 }
 
 ///|
@@ -816,16 +726,13 @@ pub fn prob_diff_in_events() -> @kernel.Thm {
 fn step_32() -> Unit raise {
   let t297 = @meson.meson_tac(@list.List([]))
   let t298 = @tactics.then_tac(@simp.rewrite_tac(@list.List([prob_carrier(), @sets.subset(), @sets.in_unions()])), t297)
-  prob_event_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, IN(a, prob_events(p)) → SUBSET(a, prob_carrier(p))"), t298))
+  thm_store.set("PROB_EVENT_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, IN(a, prob_events(p)) → SUBSET(a, prob_carrier(p))"), t298))
 }
-
-///|
-let prob_event_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_EVENT_SUBSET")
 
 ///|
 /// `PROB_EVENT_SUBSET`
 pub fn prob_event_subset() -> @kernel.Thm {
-  prob_event_subset_c.get()
+  thm_store.get("PROB_EVENT_SUBSET")
 }
 
 ///|
@@ -926,16 +833,13 @@ fn step_33() -> Unit raise {
   let t299 = @term_syntax.parse_term("(n : Num) => if n == 0 { (a : (A) -> Bool) } else { if n == 1 { (b : (A) -> Bool) } else { {} } }")
   let t300 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t299]), prob_countably_additive()))
   let t381 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t300), t301), @tactics.ants_tac), t323), t326), t338), @tactics.disch_tac), t344), t345), t346), t347), t348), t349), @tactics.disch_tac), t352), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t356), t357), t358), t359), t362), t363), t367), t368), t369), t370), t374), t380)
-  prob_additive_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && DISJOINT(a, b) → prob(p, UNION(a, b)) == prob(p, a) + prob(p, b)"), t381))
+  thm_store.set("PROB_ADDITIVE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && DISJOINT(a, b) → prob(p, UNION(a, b)) == prob(p, a) + prob(p, b)"), t381))
 }
-
-///|
-let prob_additive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_ADDITIVE")
 
 ///|
 /// `PROB_ADDITIVE`
 pub fn prob_additive() -> @kernel.Thm {
-  prob_additive_c.get()
+  thm_store.get("PROB_ADDITIVE")
 }
 
 ///|
@@ -977,16 +881,13 @@ fn step_34() -> Unit raise {
     }
   })
   let t407 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t385), t386), t390), t406)
-  prob_compl_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, IN(a, prob_events(p)) → prob(p, DIFF(prob_carrier(p), a)) == real_of_num(1) - prob(p, a)"), t407))
+  thm_store.set("PROB_COMPL", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, IN(a, prob_events(p)) → prob(p, DIFF(prob_carrier(p), a)) == real_of_num(1) - prob(p, a)"), t407))
 }
-
-///|
-let prob_compl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_COMPL")
 
 ///|
 /// `PROB_COMPL`
 pub fn prob_compl() -> @kernel.Thm {
-  prob_compl_c.get()
+  thm_store.get("PROB_COMPL")
 }
 
 ///|
@@ -1003,16 +904,13 @@ fn step_35() -> Unit raise {
     }
   })
   let t416 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t411), t415)
-  prob_le_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, IN(a, prob_events(p)) → prob(p, a) <= real_of_num(1)"), t416))
+  thm_store.set("PROB_LE_1", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, IN(a, prob_events(p)) → prob(p, a) <= real_of_num(1)"), t416))
 }
-
-///|
-let prob_le_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_LE_1")
 
 ///|
 /// `PROB_LE_1`
 pub fn prob_le_1() -> @kernel.Thm {
-  prob_le_1_c.get()
+  thm_store.get("PROB_LE_1")
 }
 
 ///|
@@ -1038,16 +936,13 @@ fn step_36() -> Unit raise {
     }
   })
   let t432 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t420), t431)
-  prob_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && SUBSET(a, b) → prob(p, a) <= prob(p, b)"), t432))
+  thm_store.set("PROB_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && SUBSET(a, b) → prob(p, a) <= prob(p, b)"), t432))
 }
-
-///|
-let prob_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_MONO")
 
 ///|
 /// `PROB_MONO`
 pub fn prob_mono() -> @kernel.Thm {
-  prob_mono_c.get()
+  thm_store.get("PROB_MONO")
 }
 
 ///|
@@ -1096,16 +991,13 @@ fn step_37() -> Unit raise {
     }
   })
   let t463 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t436), t437), t441), t444), t448), t462)
-  prob_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → prob(p, UNION(a, b)) == prob(p, a) + (prob(p, b) - prob(p, INTER(a, b)))"), t463))
+  thm_store.set("PROB_UNION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → prob(p, UNION(a, b)) == prob(p, a) + (prob(p, b) - prob(p, INTER(a, b)))"), t463))
 }
-
-///|
-let prob_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_UNION")
 
 ///|
 /// `PROB_UNION`
 pub fn prob_union() -> @kernel.Thm {
-  prob_union_c.get()
+  thm_store.get("PROB_UNION")
 }
 
 ///|
@@ -1136,16 +1028,13 @@ fn step_38() -> Unit raise {
   let t465 = @term_syntax.parse_term("(a : (A) -> Bool)")
   let t466 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t465, t464]), prob_union()))
   let t485 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t466), t467), @tactics.disch_tac), t470), t471), @tactics.disch_tac), t475), t476), t479), t480), t483), t484), @calc_rat.real_arith_tac)
-  prob_union_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, ∀ c : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && IN(c, prob_events(p)) → prob(p, UNION(a, UNION(b, c))) == prob(p, a) + (prob(p, b) + (prob(p, c) - prob(p, INTER(a, b)) - prob(p, INTER(a, c)) - prob(p, INTER(b, c)) + prob(p, INTER(a, INTER(b, c)))))"), t485))
+  thm_store.set("PROB_UNION_3", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, ∀ c : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && IN(c, prob_events(p)) → prob(p, UNION(a, UNION(b, c))) == prob(p, a) + (prob(p, b) + (prob(p, c) - prob(p, INTER(a, b)) - prob(p, INTER(a, c)) - prob(p, INTER(b, c)) + prob(p, INTER(a, INTER(b, c)))))"), t485))
 }
-
-///|
-let prob_union_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_UNION_3")
 
 ///|
 /// `PROB_UNION_3`
 pub fn prob_union_3() -> @kernel.Thm {
-  prob_union_3_c.get()
+  thm_store.get("PROB_UNION_3")
 }
 
 ///|
@@ -1156,16 +1045,13 @@ fn step_39() -> Unit raise {
   let t487 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) <= (z : Real) → (x : Real) + ((y : Real) - z) <= x + y")))
   let t486 = @simp.asm_simp_tac(@list.List([prob_union()]))
   let t490 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t486), t487), t488), t489)
-  prob_subadditive_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → prob(p, UNION(a, b)) <= prob(p, a) + prob(p, b)"), t490))
+  thm_store.set("PROB_SUBADDITIVE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → prob(p, UNION(a, b)) <= prob(p, a) + prob(p, b)"), t490))
 }
-
-///|
-let prob_subadditive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_SUBADDITIVE")
 
 ///|
 /// `PROB_SUBADDITIVE`
 pub fn prob_subadditive() -> @kernel.Thm {
-  prob_subadditive_c.get()
+  thm_store.get("PROB_SUBADDITIVE")
 }
 
 ///|
@@ -1178,16 +1064,13 @@ fn step_40() -> Unit raise {
   let t492 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) <= (ac : Real) && real_of_num(0) <= (bc : Real) && (abc : Real) <= (ab : Real) → (a : Real) + ((b : Real) + ((c : Real) - ab - ac - bc + abc)) <= a + (b + c)")))
   let t491 = @simp.asm_simp_tac(@list.List([prob_union_3()]))
   let t497 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t491), t492), t493), t494), t495), t496)
-  prob_subadditive_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, ∀ c : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && IN(c, prob_events(p)) → prob(p, UNION(a, UNION(b, c))) <= prob(p, a) + (prob(p, b) + prob(p, c))"), t497))
+  thm_store.set("PROB_SUBADDITIVE_3", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, ∀ c : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && IN(c, prob_events(p)) → prob(p, UNION(a, UNION(b, c))) <= prob(p, a) + (prob(p, b) + prob(p, c))"), t497))
 }
-
-///|
-let prob_subadditive_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_SUBADDITIVE_3")
 
 ///|
 /// `PROB_SUBADDITIVE_3`
 pub fn prob_subadditive_3() -> @kernel.Thm {
-  prob_subadditive_3_c.get()
+  thm_store.get("PROB_SUBADDITIVE_3")
 }
 
 ///|
@@ -1207,16 +1090,13 @@ fn step_41() -> Unit raise {
   let t499 = @tactics.exists_tac(@term_syntax.parse_term("(s : (A) -> Bool) => IN(s, prob_events((p : Prob_space[A])))"))
   let t498 = @tactics.match_mp_tac(@inclusion_exclusion.inclusion_exclusion_real_restricted())
   let t511 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t498), t499), t500), t501), t510)
-  prob_inclusion_exclusion_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ A : ((A) -> Bool) -> Bool, FINITE(A) && SUBSET(A, prob_events(p)) → prob(p, UNIONS(A)) == sum({(B : ((A) -> Bool) -> Bool) | SUBSET(B, A) && !(B == {})}, (B : ((A) -> Bool) -> Bool) => pow(-real_of_num(1), CARD(B) + 1) * prob(p, INTERS(B)))"), t511))
+  thm_store.set("PROB_INCLUSION_EXCLUSION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ A : ((A) -> Bool) -> Bool, FINITE(A) && SUBSET(A, prob_events(p)) → prob(p, UNIONS(A)) == sum({(B : ((A) -> Bool) -> Bool) | SUBSET(B, A) && !(B == {})}, (B : ((A) -> Bool) -> Bool) => pow(-real_of_num(1), CARD(B) + 1) * prob(p, INTERS(B)))"), t511))
 }
-
-///|
-let prob_inclusion_exclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_INCLUSION_EXCLUSION")
 
 ///|
 /// `PROB_INCLUSION_EXCLUSION`
 pub fn prob_inclusion_exclusion() -> @kernel.Thm {
-  prob_inclusion_exclusion_c.get()
+  thm_store.get("PROB_INCLUSION_EXCLUSION")
 }
 
 ///|
@@ -1238,16 +1118,13 @@ fn step_42() -> Unit raise {
   let t526 = @list.List([@simp.rewrite_tac(@list.List([@sets.unions_0(), @iterate.sum_clauses(), prob_empty(), @realax.real_le_refl()])), t525])
   let t512 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t527 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))), t512), @tactics.conj_tac), t526)
-  prob_subadditive_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ A : ((A) -> Bool) -> Bool, FINITE(A) && SUBSET(A, prob_events(p)) → prob(p, UNIONS(A)) <= sum(A, prob(p))"), t527))
+  thm_store.set("PROB_SUBADDITIVE_FINITE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ A : ((A) -> Bool) -> Bool, FINITE(A) && SUBSET(A, prob_events(p)) → prob(p, UNIONS(A)) <= sum(A, prob(p))"), t527))
 }
-
-///|
-let prob_subadditive_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_SUBADDITIVE_FINITE")
 
 ///|
 /// `PROB_SUBADDITIVE_FINITE`
 pub fn prob_subadditive_finite() -> @kernel.Thm {
-  prob_subadditive_finite_c.get()
+  thm_store.get("PROB_SUBADDITIVE_FINITE")
 }
 
 ///|
@@ -1274,16 +1151,13 @@ fn step_43() -> Unit raise {
     }
   })
   let t543 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t531), t532), t535), t539), t542)
-  prob_diff_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → prob(p, DIFF(a, b)) == prob(p, a) - prob(p, INTER(a, b))"), t543))
+  thm_store.set("PROB_DIFF", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → prob(p, DIFF(a, b)) == prob(p, a) - prob(p, INTER(a, b))"), t543))
 }
-
-///|
-let prob_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_DIFF")
 
 ///|
 /// `PROB_DIFF`
 pub fn prob_diff() -> @kernel.Thm {
-  prob_diff_c.get()
+  thm_store.get("PROB_DIFF")
 }
 
 ///|
@@ -1292,16 +1166,13 @@ fn step_44() -> Unit raise {
   let t545 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t544 = @simp.asm_simp_tac(@list.List([prob_diff()]))
   let t546 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t544), @tactics.ap_term_tac), @tactics.ap_term_tac), t545)
-  prob_diff_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && SUBSET(a, b) → prob(p, DIFF(b, a)) == prob(p, b) - prob(p, a)"), t546))
+  thm_store.set("PROB_DIFF_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && SUBSET(a, b) → prob(p, DIFF(b, a)) == prob(p, b) - prob(p, a)"), t546))
 }
-
-///|
-let prob_diff_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_DIFF_SUBSET")
 
 ///|
 /// `PROB_DIFF_SUBSET`
 pub fn prob_diff_subset() -> @kernel.Thm {
-  prob_diff_subset_c.get()
+  thm_store.get("PROB_DIFF_SUBSET")
 }
 
 ///|
@@ -1312,16 +1183,13 @@ fn step_45() -> Unit raise {
   let t548 = @simp.rewrite_tac(@list.List([sigma_algebra()]))
   let t547 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(p : Prob_space[A])"), prob_space_sigma_algebra()))
   let t551 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t547), t548), @tactics.strip_tac), t549), t550)
-  prob_countable_union_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ s : ((A) -> Bool) -> Bool, SUBSET(s, prob_events(p)) && COUNTABLE(s) → IN(UNIONS(s), prob_events(p))"), t551))
+  thm_store.set("PROB_COUNTABLE_UNION_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ s : ((A) -> Bool) -> Bool, SUBSET(s, prob_events(p)) && COUNTABLE(s) → IN(UNIONS(s), prob_events(p))"), t551))
 }
-
-///|
-let prob_countable_union_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_COUNTABLE_UNION_IN_EVENTS")
 
 ///|
 /// `PROB_COUNTABLE_UNION_IN_EVENTS`
 pub fn prob_countable_union_in_events() -> @kernel.Thm {
-  prob_countable_union_in_events_c.get()
+  thm_store.get("PROB_COUNTABLE_UNION_IN_EVENTS")
 }
 
 ///|
@@ -1330,16 +1198,13 @@ fn step_46() -> Unit raise {
   let t553 = @simp.asm_simp_tac(@list.List([@card.finite_imp_countable()]))
   let t552 = @tactics.match_mp_tac(prob_countable_union_in_events())
   let t554 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t552), t553)
-  prob_finite_union_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ s : ((A) -> Bool) -> Bool, SUBSET(s, prob_events(p)) && FINITE(s) → IN(UNIONS(s), prob_events(p))"), t554))
+  thm_store.set("PROB_FINITE_UNION_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ s : ((A) -> Bool) -> Bool, SUBSET(s, prob_events(p)) && FINITE(s) → IN(UNIONS(s), prob_events(p))"), t554))
 }
-
-///|
-let prob_finite_union_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_FINITE_UNION_IN_EVENTS")
 
 ///|
 /// `PROB_FINITE_UNION_IN_EVENTS`
 pub fn prob_finite_union_in_events() -> @kernel.Thm {
-  prob_finite_union_in_events_c.get()
+  thm_store.get("PROB_FINITE_UNION_IN_EVENTS")
 }
 
 ///|
@@ -1362,31 +1227,25 @@ fn step_47() -> Unit raise {
     }
   })
   let t569 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t558), t561), t562), t563), t564), t565), t566), t567), t568)
-  prob_countable_inters_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ s : ((A) -> Bool) -> Bool, SUBSET(s, prob_events(p)) && COUNTABLE(s) && !(s == {}) → IN(INTERS(s), prob_events(p))"), t569))
+  thm_store.set("PROB_COUNTABLE_INTERS_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ s : ((A) -> Bool) -> Bool, SUBSET(s, prob_events(p)) && COUNTABLE(s) && !(s == {}) → IN(INTERS(s), prob_events(p))"), t569))
 }
-
-///|
-let prob_countable_inters_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_COUNTABLE_INTERS_IN_EVENTS")
 
 ///|
 /// `PROB_COUNTABLE_INTERS_IN_EVENTS`
 pub fn prob_countable_inters_in_events() -> @kernel.Thm {
-  prob_countable_inters_in_events_c.get()
+  thm_store.get("PROB_COUNTABLE_INTERS_IN_EVENTS")
 }
 
 ///|
 /// cond_prob
 fn step_48() -> Unit raise {
-  cond_prob_c.set(@pair.new_definition(@term_syntax.parse_term("(cond_prob : (Prob_space[A], (A) -> Bool, (A) -> Bool) -> Real)((p : Prob_space[A]), (a : (A) -> Bool), (b : (A) -> Bool)) == prob(p, INTER(a, b)) / prob(p, b)")))
+  thm_store.set("cond_prob", @pair.new_definition(@term_syntax.parse_term("(cond_prob : (Prob_space[A], (A) -> Bool, (A) -> Bool) -> Real)((p : Prob_space[A]), (a : (A) -> Bool), (b : (A) -> Bool)) == prob(p, INTER(a, b)) / prob(p, b)")))
 }
-
-///|
-let cond_prob_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cond_prob")
 
 ///|
 /// `cond_prob`
 pub fn cond_prob() -> @kernel.Thm {
-  cond_prob_c.get()
+  thm_store.get("cond_prob")
 }
 
 ///|
@@ -1411,16 +1270,13 @@ fn step_49() -> Unit raise {
   })
   let t570 = @simp.rewrite_tac(@list.List([cond_prob()]))
   let t584 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t570), t574), t576), t580), t582), t583)
-  bayes_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && !(prob(p, a) == real_of_num(0)) && !(prob(p, b) == real_of_num(0)) → cond_prob(p, a, b) * prob(p, b) == cond_prob(p, b, a) * prob(p, a)"), t584))
+  thm_store.set("BAYES_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && !(prob(p, a) == real_of_num(0)) && !(prob(p, b) == real_of_num(0)) → cond_prob(p, a, b) * prob(p, b) == cond_prob(p, b, a) * prob(p, a)"), t584))
 }
-
-///|
-let bayes_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BAYES_THEOREM")
 
 ///|
 /// `BAYES_THEOREM`
 pub fn bayes_theorem() -> @kernel.Thm {
-  bayes_theorem_c.get()
+  thm_store.get("BAYES_THEOREM")
 }
 
 ///|
@@ -1435,16 +1291,13 @@ fn step_50() -> Unit raise {
   let t592 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@real.real_le_div()), t586), t591])
   let t585 = @simp.rewrite_tac(@list.List([cond_prob()]))
   let t593 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t585), t592)
-  cond_prob_bounds_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && real_of_num(0) < prob(p, b) → real_of_num(0) <= cond_prob(p, a, b) && cond_prob(p, a, b) <= real_of_num(1)"), t593))
+  thm_store.set("COND_PROB_BOUNDS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && real_of_num(0) < prob(p, b) → real_of_num(0) <= cond_prob(p, a, b) && cond_prob(p, a, b) <= real_of_num(1)"), t593))
 }
-
-///|
-let cond_prob_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COND_PROB_BOUNDS")
 
 ///|
 /// `COND_PROB_BOUNDS`
 pub fn cond_prob_bounds() -> @kernel.Thm {
-  cond_prob_bounds_c.get()
+  thm_store.get("COND_PROB_BOUNDS")
 }
 
 ///|
@@ -1496,16 +1349,13 @@ fn step_51() -> Unit raise {
     }
   })
   let t625 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t597), t624)
-  prob_total_two_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && UNION(a, b) == prob_carrier(p) && DISJOINT(a, b) → (∀ c : (A) -> Bool, IN(c, prob_events(p)) → prob(p, c) == prob(p, INTER(c, a)) + prob(p, INTER(c, b)))"), t625))
+  thm_store.set("PROB_TOTAL_TWO", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && UNION(a, b) == prob_carrier(p) && DISJOINT(a, b) → (∀ c : (A) -> Bool, IN(c, prob_events(p)) → prob(p, c) == prob(p, INTER(c, a)) + prob(p, INTER(c, b)))"), t625))
 }
-
-///|
-let prob_total_two_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_TOTAL_TWO")
 
 ///|
 /// `PROB_TOTAL_TWO`
 pub fn prob_total_two() -> @kernel.Thm {
-  prob_total_two_c.get()
+  thm_store.get("PROB_TOTAL_TWO")
 }
 
 ///|
@@ -1519,16 +1369,13 @@ fn step_52() -> Unit raise {
   let t632 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t628, t627]), prob_subadditive())), t629), @calc_rat.real_arith_tac), t631])
   let t626 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_le_antisym())]))
   let t633 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t626), @tactics.conj_tac), t632)
-  prob_zero_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && prob(p, a) == real_of_num(0) && prob(p, b) == real_of_num(0) → prob(p, UNION(a, b)) == real_of_num(0)"), t633))
+  thm_store.set("PROB_ZERO_UNION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && prob(p, a) == real_of_num(0) && prob(p, b) == real_of_num(0) → prob(p, UNION(a, b)) == real_of_num(0)"), t633))
 }
-
-///|
-let prob_zero_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_ZERO_UNION")
 
 ///|
 /// `PROB_ZERO_UNION`
 pub fn prob_zero_union() -> @kernel.Thm {
-  prob_zero_union_c.get()
+  thm_store.get("PROB_ZERO_UNION")
 }
 
 ///|
@@ -1545,16 +1392,13 @@ fn step_53() -> Unit raise {
   let t643 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(prob_le_1()), t635), t642])
   let t634 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_le_antisym())]))
   let t644 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t634), @tactics.conj_tac), t643)
-  prob_one_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && prob(p, a) == real_of_num(1) && prob(p, b) == real_of_num(1) → prob(p, INTER(a, b)) == real_of_num(1)"), t644))
+  thm_store.set("PROB_ONE_INTER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && prob(p, a) == real_of_num(1) && prob(p, b) == real_of_num(1) → prob(p, INTER(a, b)) == real_of_num(1)"), t644))
 }
-
-///|
-let prob_one_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_ONE_INTER")
 
 ///|
 /// `PROB_ONE_INTER`
 pub fn prob_one_inter() -> @kernel.Thm {
-  prob_one_inter_c.get()
+  thm_store.get("PROB_ONE_INTER")
 }
 
 ///|
@@ -1568,16 +1412,13 @@ fn step_54() -> Unit raise {
   let t651 = @list.List([@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t647, t646]), prob_mono())), t648), t650])
   let t645 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_le_antisym())]))
   let t652 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t645), @tactics.conj_tac), t651)
-  prob_zero_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && prob(p, a) == real_of_num(0) → prob(p, INTER(a, b)) == real_of_num(0)"), t652))
+  thm_store.set("PROB_ZERO_INTER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && prob(p, a) == real_of_num(0) → prob(p, INTER(a, b)) == real_of_num(0)"), t652))
 }
-
-///|
-let prob_zero_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_ZERO_INTER")
 
 ///|
 /// `PROB_ZERO_INTER`
 pub fn prob_zero_inter() -> @kernel.Thm {
-  prob_zero_inter_c.get()
+  thm_store.get("PROB_ZERO_INTER")
 }
 
 ///|
@@ -1591,16 +1432,13 @@ fn step_55() -> Unit raise {
   let t659 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(prob_le_1()), t654), t658])
   let t653 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_le_antisym())]))
   let t660 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t653), @tactics.conj_tac), t659)
-  prob_one_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && prob(p, a) == real_of_num(1) → prob(p, UNION(a, b)) == real_of_num(1)"), t660))
+  thm_store.set("PROB_ONE_UNION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) && prob(p, a) == real_of_num(1) → prob(p, UNION(a, b)) == real_of_num(1)"), t660))
 }
-
-///|
-let prob_one_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_ONE_UNION")
 
 ///|
 /// `PROB_ONE_UNION`
 pub fn prob_one_union() -> @kernel.Thm {
-  prob_one_union_c.get()
+  thm_store.get("PROB_ONE_UNION")
 }
 
 ///|
@@ -1613,16 +1451,13 @@ fn step_56() -> Unit raise {
   let t662 = @term_syntax.parse_term("(a : (A) -> Bool)")
   let t663 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t662, t661]), prob_union()))
   let t667 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t663), t665), t666), @calc_rat.real_arith_tac)
-  prob_inter_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → prob(p, a) + (prob(p, b) - real_of_num(1)) <= prob(p, INTER(a, b))"), t667))
+  thm_store.set("PROB_INTER_LOWER_BOUND", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → prob(p, a) + (prob(p, b) - real_of_num(1)) <= prob(p, INTER(a, b))"), t667))
 }
-
-///|
-let prob_inter_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_INTER_LOWER_BOUND")
 
 ///|
 /// `PROB_INTER_LOWER_BOUND`
 pub fn prob_inter_lower_bound() -> @kernel.Thm {
-  prob_inter_lower_bound_c.get()
+  thm_store.get("PROB_INTER_LOWER_BOUND")
 }
 
 ///|
@@ -1656,77 +1491,62 @@ fn step_57() -> Unit raise {
     }
   })
   let t691 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t671), t672), t675), t676), @tactics.disch_tac), t679), t680), @tactics.disch_tac), t683), t684), t688), t689), @tactics.disch_tac), t690), @calc_rat.real_arith_tac)
-  prob_symmetric_difference_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → prob(p, UNION(DIFF(a, b), DIFF(b, a))) == prob(p, a) + (prob(p, b) - real_of_num(2) * prob(p, INTER(a, b)))"), t691))
+  thm_store.set("PROB_SYMMETRIC_DIFFERENCE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, IN(a, prob_events(p)) && IN(b, prob_events(p)) → prob(p, UNION(DIFF(a, b), DIFF(b, a))) == prob(p, a) + (prob(p, b) - real_of_num(2) * prob(p, INTER(a, b)))"), t691))
 }
-
-///|
-let prob_symmetric_difference_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_SYMMETRIC_DIFFERENCE")
 
 ///|
 /// `PROB_SYMMETRIC_DIFFERENCE`
 pub fn prob_symmetric_difference() -> @kernel.Thm {
-  prob_symmetric_difference_c.get()
+  thm_store.get("PROB_SYMMETRIC_DIFFERENCE")
 }
 
 ///|
 /// signed_measure
 fn step_58() -> Unit raise {
-  signed_measure_c.set(@pair.new_definition(@term_syntax.parse_term("(signed_measure : (Prob_space[A], ((A) -> Bool) -> Real) -> Bool)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real)) == (mu({}) == real_of_num(0) && (∀ A : (Num, A) -> Bool, (∀ n : Num, IN(A(n), prob_events(p))) && (∀ i : Num, ∀ j : Num, !(i == j) → DISJOINT(A(i), A(j))) → real_sums((n : Num) => mu(A(n)), mu(UNIONS({A((n : Num)) | IN(n, UNIV)})), from(0))))")))
+  thm_store.set("signed_measure", @pair.new_definition(@term_syntax.parse_term("(signed_measure : (Prob_space[A], ((A) -> Bool) -> Real) -> Bool)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real)) == (mu({}) == real_of_num(0) && (∀ A : (Num, A) -> Bool, (∀ n : Num, IN(A(n), prob_events(p))) && (∀ i : Num, ∀ j : Num, !(i == j) → DISJOINT(A(i), A(j))) → real_sums((n : Num) => mu(A(n)), mu(UNIONS({A((n : Num)) | IN(n, UNIV)})), from(0))))")))
 }
-
-///|
-let signed_measure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("signed_measure")
 
 ///|
 /// `signed_measure`
 pub fn signed_measure() -> @kernel.Thm {
-  signed_measure_c.get()
+  thm_store.get("signed_measure")
 }
 
 ///|
 /// positive_set
 fn step_59() -> Unit raise {
-  positive_set_c.set(@pair.new_definition(@term_syntax.parse_term("(positive_set : (Prob_space[A], ((A) -> Bool) -> Real, (A) -> Bool) -> Bool)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real), (A : (A) -> Bool)) == (IN(A, prob_events(p)) && (∀ B : (A) -> Bool, IN(B, prob_events(p)) && SUBSET(B, A) → real_of_num(0) <= mu(B)))")))
+  thm_store.set("positive_set", @pair.new_definition(@term_syntax.parse_term("(positive_set : (Prob_space[A], ((A) -> Bool) -> Real, (A) -> Bool) -> Bool)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real), (A : (A) -> Bool)) == (IN(A, prob_events(p)) && (∀ B : (A) -> Bool, IN(B, prob_events(p)) && SUBSET(B, A) → real_of_num(0) <= mu(B)))")))
 }
-
-///|
-let positive_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("positive_set")
 
 ///|
 /// `positive_set`
 pub fn positive_set() -> @kernel.Thm {
-  positive_set_c.get()
+  thm_store.get("positive_set")
 }
 
 ///|
 /// negative_set
 fn step_60() -> Unit raise {
-  negative_set_c.set(@pair.new_definition(@term_syntax.parse_term("(negative_set : (Prob_space[A], ((A) -> Bool) -> Real, (A) -> Bool) -> Bool)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real), (A : (A) -> Bool)) == (IN(A, prob_events(p)) && (∀ B : (A) -> Bool, IN(B, prob_events(p)) && SUBSET(B, A) → mu(B) <= real_of_num(0)))")))
+  thm_store.set("negative_set", @pair.new_definition(@term_syntax.parse_term("(negative_set : (Prob_space[A], ((A) -> Bool) -> Real, (A) -> Bool) -> Bool)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real), (A : (A) -> Bool)) == (IN(A, prob_events(p)) && (∀ B : (A) -> Bool, IN(B, prob_events(p)) && SUBSET(B, A) → mu(B) <= real_of_num(0)))")))
 }
-
-///|
-let negative_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negative_set")
 
 ///|
 /// `negative_set`
 pub fn negative_set() -> @kernel.Thm {
-  negative_set_c.get()
+  thm_store.get("negative_set")
 }
 
 ///|
 /// SIGNED_MEASURE_EMPTY
 fn step_61() -> Unit raise {
   let t692 = @simp.simp_tac(@list.List([signed_measure()]))
-  signed_measure_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → mu({}) == real_of_num(0)"), t692))
+  thm_store.set("SIGNED_MEASURE_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → mu({}) == real_of_num(0)"), t692))
 }
-
-///|
-let signed_measure_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGNED_MEASURE_EMPTY")
 
 ///|
 /// `SIGNED_MEASURE_EMPTY`
 pub fn signed_measure_empty() -> @kernel.Thm {
-  signed_measure_empty_c.get()
+  thm_store.get("SIGNED_MEASURE_EMPTY")
 }
 
 ///|
@@ -1845,16 +1665,13 @@ fn step_62() -> Unit raise {
     })(t697(x698))
   })
   let t787 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t699), @tactics.strip_tac), t706), t707), @tactics.ants_tac), t729), t732), t744), @tactics.disch_tac), t750), t751), t752), t753), t754), t755), @tactics.disch_tac), t758), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t762), t763), t764), t765), t768), t769), t773), t774), t775), t776), t780), t786)
-  signed_measure_finitely_additive_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, signed_measure(p, mu) && IN(a, prob_events(p)) && IN(b, prob_events(p)) && DISJOINT(a, b) → mu(UNION(a, b)) == mu(a) + mu(b)"), t787))
+  thm_store.set("SIGNED_MEASURE_FINITELY_ADDITIVE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, signed_measure(p, mu) && IN(a, prob_events(p)) && IN(b, prob_events(p)) && DISJOINT(a, b) → mu(UNION(a, b)) == mu(a) + mu(b)"), t787))
 }
-
-///|
-let signed_measure_finitely_additive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGNED_MEASURE_FINITELY_ADDITIVE")
 
 ///|
 /// `SIGNED_MEASURE_FINITELY_ADDITIVE`
 pub fn signed_measure_finitely_additive() -> @kernel.Thm {
-  signed_measure_finitely_additive_c.get()
+  thm_store.get("SIGNED_MEASURE_FINITELY_ADDITIVE")
 }
 
 ///|
@@ -1878,16 +1695,13 @@ fn step_63() -> Unit raise {
   let t790 = @term_syntax.parse_term("(mu : ((A) -> Bool) -> Real)")
   let t791 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t790, t789, t788]), signed_measure_finitely_additive()))
   let t802 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t791), t795), t796), @tactics.ants_tac), t801)
-  signed_measure_diff_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, signed_measure(p, mu) && IN(a, prob_events(p)) && IN(b, prob_events(p)) && SUBSET(b, a) → mu(DIFF(a, b)) == mu(a) - mu(b)"), t802))
+  thm_store.set("SIGNED_MEASURE_DIFF", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ a : (A) -> Bool, ∀ b : (A) -> Bool, signed_measure(p, mu) && IN(a, prob_events(p)) && IN(b, prob_events(p)) && SUBSET(b, a) → mu(DIFF(a, b)) == mu(a) - mu(b)"), t802))
 }
-
-///|
-let signed_measure_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGNED_MEASURE_DIFF")
 
 ///|
 /// `SIGNED_MEASURE_DIFF`
 pub fn signed_measure_diff() -> @kernel.Thm {
-  signed_measure_diff_c.get()
+  thm_store.get("SIGNED_MEASURE_DIFF")
 }
 
 ///|
@@ -1898,16 +1712,13 @@ fn step_64() -> Unit raise {
   let t805 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([]))(t804))
   let t803 = @tactics.repeat_tac(@tactics.strip_tac)
   let t807 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([signed_measure(), prob_empty()]))), t803), t805), t806)
-  prob_is_signed_measure_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], signed_measure(p, prob(p))"), t807))
+  thm_store.set("PROB_IS_SIGNED_MEASURE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], signed_measure(p, prob(p))"), t807))
 }
-
-///|
-let prob_is_signed_measure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROB_IS_SIGNED_MEASURE")
 
 ///|
 /// `PROB_IS_SIGNED_MEASURE`
 pub fn prob_is_signed_measure() -> @kernel.Thm {
-  prob_is_signed_measure_c.get()
+  thm_store.get("PROB_IS_SIGNED_MEASURE")
 }
 
 ///|
@@ -1923,16 +1734,13 @@ fn step_65() -> Unit raise {
   })
   let t808 = @tactics.repeat_tac(@tactics.strip_tac)
   let t815 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_set(), prob_empty_in_events()])), t808), t812), t814)
-  positive_set_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → positive_set(p, mu, {})"), t815))
+  thm_store.set("POSITIVE_SET_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → positive_set(p, mu, {})"), t815))
 }
-
-///|
-let positive_set_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SET_EMPTY")
 
 ///|
 /// `POSITIVE_SET_EMPTY`
 pub fn positive_set_empty() -> @kernel.Thm {
-  positive_set_empty_c.get()
+  thm_store.get("POSITIVE_SET_EMPTY")
 }
 
 ///|
@@ -1948,16 +1756,13 @@ fn step_66() -> Unit raise {
   })
   let t816 = @tactics.repeat_tac(@tactics.strip_tac)
   let t823 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([negative_set(), prob_empty_in_events()])), t816), t820), t822)
-  negative_set_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → negative_set(p, mu, {})"), t823))
+  thm_store.set("NEGATIVE_SET_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → negative_set(p, mu, {})"), t823))
 }
-
-///|
-let negative_set_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEGATIVE_SET_EMPTY")
 
 ///|
 /// `NEGATIVE_SET_EMPTY`
 pub fn negative_set_empty() -> @kernel.Thm {
-  negative_set_empty_c.get()
+  thm_store.get("NEGATIVE_SET_EMPTY")
 }
 
 ///|
@@ -1969,16 +1774,13 @@ fn step_67() -> Unit raise {
   let t825 = @simp.asm_rewrite_tac(@list.List([]))
   let t824 = @tactics.repeat_tac(@tactics.strip_tac)
   let t829 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_set()])), t824), t825), t826), t827), t828)
-  positive_set_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, ∀ B : (A) -> Bool, positive_set(p, mu, A) && IN(B, prob_events(p)) && SUBSET(B, A) → positive_set(p, mu, B)"), t829))
+  thm_store.set("POSITIVE_SET_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, ∀ B : (A) -> Bool, positive_set(p, mu, A) && IN(B, prob_events(p)) && SUBSET(B, A) → positive_set(p, mu, B)"), t829))
 }
-
-///|
-let positive_set_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SET_SUBSET")
 
 ///|
 /// `POSITIVE_SET_SUBSET`
 pub fn positive_set_subset() -> @kernel.Thm {
-  positive_set_subset_c.get()
+  thm_store.get("POSITIVE_SET_SUBSET")
 }
 
 ///|
@@ -1990,16 +1792,13 @@ fn step_68() -> Unit raise {
   let t831 = @simp.asm_rewrite_tac(@list.List([]))
   let t830 = @tactics.repeat_tac(@tactics.strip_tac)
   let t835 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([negative_set()])), t830), t831), t832), t833), t834)
-  negative_set_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, ∀ B : (A) -> Bool, negative_set(p, mu, A) && IN(B, prob_events(p)) && SUBSET(B, A) → negative_set(p, mu, B)"), t835))
+  thm_store.set("NEGATIVE_SET_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, ∀ B : (A) -> Bool, negative_set(p, mu, A) && IN(B, prob_events(p)) && SUBSET(B, A) → negative_set(p, mu, B)"), t835))
 }
-
-///|
-let negative_set_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEGATIVE_SET_SUBSET")
 
 ///|
 /// `NEGATIVE_SET_SUBSET`
 pub fn negative_set_subset() -> @kernel.Thm {
-  negative_set_subset_c.get()
+  thm_store.get("NEGATIVE_SET_SUBSET")
 }
 
 ///|
@@ -2052,16 +1851,13 @@ fn step_69() -> Unit raise {
   let t837 = @list.List([@simp.asm_simp_tac(@list.List([prob_union_in_events()])), @tactics.all_tac])
   let t836 = @tactics.repeat_tac(@tactics.strip_tac)
   let t872 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_set()])), t836), t837), t841), t842), t846), t847), t851), t852), t856), t857), @tactics.ants_tac), t858), t862), t863), @tactics.conj_tac), t871)
-  positive_set_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, ∀ B : (A) -> Bool, signed_measure(p, mu) && positive_set(p, mu, A) && positive_set(p, mu, B) → positive_set(p, mu, UNION(A, B))"), t872))
+  thm_store.set("POSITIVE_SET_UNION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, ∀ B : (A) -> Bool, signed_measure(p, mu) && positive_set(p, mu, A) && positive_set(p, mu, B) → positive_set(p, mu, UNION(A, B))"), t872))
 }
-
-///|
-let positive_set_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SET_UNION")
 
 ///|
 /// `POSITIVE_SET_UNION`
 pub fn positive_set_union() -> @kernel.Thm {
-  positive_set_union_c.get()
+  thm_store.get("POSITIVE_SET_UNION")
 }
 
 ///|
@@ -2114,16 +1910,13 @@ fn step_70() -> Unit raise {
   let t874 = @list.List([@simp.asm_simp_tac(@list.List([prob_union_in_events()])), @tactics.all_tac])
   let t873 = @tactics.repeat_tac(@tactics.strip_tac)
   let t909 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([negative_set()])), t873), t874), t878), t879), t883), t884), t888), t889), t893), t894), @tactics.ants_tac), t895), t899), t900), @tactics.conj_tac), t908)
-  negative_set_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, ∀ B : (A) -> Bool, signed_measure(p, mu) && negative_set(p, mu, A) && negative_set(p, mu, B) → negative_set(p, mu, UNION(A, B))"), t909))
+  thm_store.set("NEGATIVE_SET_UNION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, ∀ B : (A) -> Bool, signed_measure(p, mu) && negative_set(p, mu, A) && negative_set(p, mu, B) → negative_set(p, mu, UNION(A, B))"), t909))
 }
-
-///|
-let negative_set_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEGATIVE_SET_UNION")
 
 ///|
 /// `NEGATIVE_SET_UNION`
 pub fn negative_set_union() -> @kernel.Thm {
-  negative_set_union_c.get()
+  thm_store.get("NEGATIVE_SET_UNION")
 }
 
 ///|
@@ -2134,16 +1927,13 @@ fn step_71() -> Unit raise {
   let t913 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset(), @sets.forall_in_image()])), t911), t912])
   let t910 = @tactics.match_mp_tac(prob_finite_union_in_events())
   let t914 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t910), @tactics.conj_tac), t913)
-  image_numseg_in_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ A : (Num, A) -> Bool, ∀ n : Num, (∀ m : Num, IN(A(m), prob_events(p))) → IN(UNIONS(IMAGE(A, op_dot_dot(0, n))), prob_events(p))"), t914))
+  thm_store.set("IMAGE_NUMSEG_IN_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ A : (Num, A) -> Bool, ∀ n : Num, (∀ m : Num, IN(A(m), prob_events(p))) → IN(UNIONS(IMAGE(A, op_dot_dot(0, n))), prob_events(p))"), t914))
 }
-
-///|
-let image_numseg_in_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMAGE_NUMSEG_IN_EVENTS")
 
 ///|
 /// `IMAGE_NUMSEG_IN_EVENTS`
 pub fn image_numseg_in_events() -> @kernel.Thm {
-  image_numseg_in_events_c.get()
+  thm_store.get("IMAGE_NUMSEG_IN_EVENTS")
 }
 
 ///|
@@ -2302,16 +2092,13 @@ fn step_72() -> Unit raise {
   let t921 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(prob_countable_union_in_events()), @tactics.conj_tac), t920), @tactics.all_tac])
   let t915 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1041 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_set()])), t915), t921), t925), t926), t927), t931), t946), t950), t964), t968), t997), t1001), t1003), t1007), t1017), t1024), @tactics.strip_tac), t1031), t1032), @tactics.disch_tac), t1037), t1038), @tactics.ants_tac), t1040)
-  positive_set_countable_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (Num, A) -> Bool, signed_measure(p, mu) && (∀ n : Num, positive_set(p, mu, A(n))) → positive_set(p, mu, UNIONS({A((n : Num)) | IN(n, UNIV)}))"), t1041))
+  thm_store.set("POSITIVE_SET_COUNTABLE_UNION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (Num, A) -> Bool, signed_measure(p, mu) && (∀ n : Num, positive_set(p, mu, A(n))) → positive_set(p, mu, UNIONS({A((n : Num)) | IN(n, UNIV)}))"), t1041))
 }
-
-///|
-let positive_set_countable_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SET_COUNTABLE_UNION")
 
 ///|
 /// `POSITIVE_SET_COUNTABLE_UNION`
 pub fn positive_set_countable_union() -> @kernel.Thm {
-  positive_set_countable_union_c.get()
+  thm_store.get("POSITIVE_SET_COUNTABLE_UNION")
 }
 
 ///|
@@ -2334,16 +2121,13 @@ fn step_73() -> Unit raise {
   let t1043 = @list.List([@meson.asm_meson_tac(@list.List([])), @tactics.all_tac])
   let t1042 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1056 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_set()])), t1042), t1043), t1047), t1048), @tactics.disch_tac), t1052), t1055)
-  positive_set_monotone_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, ∀ B : (A) -> Bool, signed_measure(p, mu) && positive_set(p, mu, A) && IN(B, prob_events(p)) && SUBSET(B, A) → real_of_num(0) <= mu(B) && mu(B) <= mu(A)"), t1056))
+  thm_store.set("POSITIVE_SET_MONOTONE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, ∀ B : (A) -> Bool, signed_measure(p, mu) && positive_set(p, mu, A) && IN(B, prob_events(p)) && SUBSET(B, A) → real_of_num(0) <= mu(B) && mu(B) <= mu(A)"), t1056))
 }
-
-///|
-let positive_set_monotone_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SET_MONOTONE")
 
 ///|
 /// `POSITIVE_SET_MONOTONE`
 pub fn positive_set_monotone() -> @kernel.Thm {
-  positive_set_monotone_c.get()
+  thm_store.get("POSITIVE_SET_MONOTONE")
 }
 
 ///|
@@ -2387,16 +2171,13 @@ fn step_74() -> Unit raise {
   })
   let t1057 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1085 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_set()])), t1057), t1063), t1064), t1065), @tactics.strip_tac), t1069), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t1073), t1074), t1075), t1076), t1077), t1081), t1084)
-  not_positive_has_neg_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ S : (A) -> Bool, IN(S, prob_events(p)) && !positive_set(p, mu, S) → (∃ k : Num, ∃ D : (A) -> Bool, IN(D, prob_events(p)) && SUBSET(D, S) && mu(D) <= -inv(real_of_num(k + 1)))"), t1085))
+  thm_store.set("NOT_POSITIVE_HAS_NEG_INV", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ S : (A) -> Bool, IN(S, prob_events(p)) && !positive_set(p, mu, S) → (∃ k : Num, ∃ D : (A) -> Bool, IN(D, prob_events(p)) && SUBSET(D, S) && mu(D) <= -inv(real_of_num(k + 1)))"), t1085))
 }
-
-///|
-let not_positive_has_neg_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_POSITIVE_HAS_NEG_INV")
 
 ///|
 /// `NOT_POSITIVE_HAS_NEG_INV`
 pub fn not_positive_has_neg_inv() -> @kernel.Thm {
-  not_positive_has_neg_inv_c.get()
+  thm_store.get("NOT_POSITIVE_HAS_NEG_INV")
 }
 
 ///|
@@ -3045,16 +2826,13 @@ fn step_75() -> Unit raise {
   let t1089 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(A : (A) -> Bool)")), t1087), t1088), @tactics.all_tac])
   let t1086 = @class.asm_cases_tac(@term_syntax.parse_term("positive_set((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real), (A : (A) -> Bool))"))
   let t1585 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1086), t1089), t1091), t1092), t1093), t1094), t1098), t1108), t1112), t1127), t1131), t1134), t1138), t1146), t1147), t1151), t1155), t1159), t1187), t1191), t1197), t1201), t1216), t1217), t1221), t1228), t1232), t1235), t1239), t1241), t1245), t1277), t1281), t1355), t1359), t1367), t1371), t1376), t1377), t1378), @tactics.conj_tac), t1379), @tactics.conj_tac), @list.List([@tactics.all_tac, @calc_rat.asm_real_arith_tac])), t1380), t1381), t1382), @tactics.strip_tac), t1383), @tactics.disch_tac), t1387), t1390), t1394), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t1398), t1399), t1403), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t1407), t1420), t1424), t1456), t1460), t1549), t1553), t1555), t1556), t1563), t1564), t1571), t1572), t1584), @calc_rat.real_arith_tac)
-  extract_positive_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, signed_measure(p, mu) && IN(A, prob_events(p)) && real_of_num(0) < mu(A) → (∃ B : (A) -> Bool, IN(B, prob_events(p)) && SUBSET(B, A) && positive_set(p, mu, B) && real_of_num(0) < mu(B))"), t1585))
+  thm_store.set("EXTRACT_POSITIVE_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, signed_measure(p, mu) && IN(A, prob_events(p)) && real_of_num(0) < mu(A) → (∃ B : (A) -> Bool, IN(B, prob_events(p)) && SUBSET(B, A) && positive_set(p, mu, B) && real_of_num(0) < mu(B))"), t1585))
 }
-
-///|
-let extract_positive_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTRACT_POSITIVE_SUBSET")
 
 ///|
 /// `EXTRACT_POSITIVE_SUBSET`
 pub fn extract_positive_subset() -> @kernel.Thm {
-  extract_positive_subset_c.get()
+  thm_store.get("EXTRACT_POSITIVE_SUBSET")
 }
 
 ///|
@@ -3137,16 +2915,13 @@ fn step_76() -> Unit raise {
   })
   let t1586 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(!(p : Bool) → false) → p")))
   let t1648 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1586), @tactics.disch_tac), t1592), @tactics.disch_tac), t1596), t1597), t1603), t1606), t1607), t1611), t1614), t1618), t1627), t1631), t1635), t1636), t1639), t1646), t1647), @calc_rat.real_arith_tac)
-  sup_positive_measure_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → (∃ B : Real, ∀ E : (A) -> Bool, positive_set(p, mu, E) → mu(E) <= B)"), t1648))
+  thm_store.set("SUP_POSITIVE_MEASURE_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → (∃ B : Real, ∀ E : (A) -> Bool, positive_set(p, mu, E) → mu(E) <= B)"), t1648))
 }
-
-///|
-let sup_positive_measure_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUP_POSITIVE_MEASURE_BOUNDED")
 
 ///|
 /// `SUP_POSITIVE_MEASURE_BOUNDED`
 pub fn sup_positive_measure_bounded() -> @kernel.Thm {
-  sup_positive_measure_bounded_c.get()
+  thm_store.get("SUP_POSITIVE_MEASURE_BOUNDED")
 }
 
 ///|
@@ -3402,31 +3177,25 @@ fn step_77() -> Unit raise {
   })
   let t1649 = @simp.abbrev_tac(@term_syntax.parse_term("(s : Real) == sup({(mu : ((A) -> Bool) -> Real)(E) | E : (A) -> Bool | positive_set((p : Prob_space[A]), mu, E)})"))
   let t1852 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1649), t1653), t1657), t1661), t1670), t1674), t1680), t1684), t1685), t1689), t1700), t1701), t1702), @tactics.disch_tac), t1703), t1707), t1722), t1726), t1734), t1735), t1739), t1747), t1751), t1793), t1794), t1795), t1796), t1800), t1801), t1802), t1851)
-  hahn_decomposition_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → (∃ P : (A) -> Bool, ∃ N : (A) -> Bool, positive_set(p, mu, P) && negative_set(p, mu, N) && DISJOINT(P, N) && UNION(P, N) == prob_carrier(p))"), t1852))
+  thm_store.set("HAHN_DECOMPOSITION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → (∃ P : (A) -> Bool, ∃ N : (A) -> Bool, positive_set(p, mu, P) && negative_set(p, mu, N) && DISJOINT(P, N) && UNION(P, N) == prob_carrier(p))"), t1852))
 }
-
-///|
-let hahn_decomposition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAHN_DECOMPOSITION")
 
 ///|
 /// `HAHN_DECOMPOSITION`
 pub fn hahn_decomposition() -> @kernel.Thm {
-  hahn_decomposition_c.get()
+  thm_store.get("HAHN_DECOMPOSITION")
 }
 
 ///|
 /// hahn_pos_set
 fn step_78() -> Unit raise {
-  hahn_pos_set_c.set(@pair.new_definition(@term_syntax.parse_term("(hahn_pos_set : (Prob_space[A], ((A) -> Bool) -> Real, A) -> Bool)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real)) == select((P : (A) -> Bool) => positive_set(p, mu, P) && negative_set(p, mu, DIFF(prob_carrier(p), P)) && SUBSET(P, prob_carrier(p)))")))
+  thm_store.set("hahn_pos_set", @pair.new_definition(@term_syntax.parse_term("(hahn_pos_set : (Prob_space[A], ((A) -> Bool) -> Real, A) -> Bool)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real)) == select((P : (A) -> Bool) => positive_set(p, mu, P) && negative_set(p, mu, DIFF(prob_carrier(p), P)) && SUBSET(P, prob_carrier(p)))")))
 }
-
-///|
-let hahn_pos_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hahn_pos_set")
 
 ///|
 /// `hahn_pos_set`
 pub fn hahn_pos_set() -> @kernel.Thm {
-  hahn_pos_set_c.get()
+  thm_store.get("hahn_pos_set")
 }
 
 ///|
@@ -3451,46 +3220,37 @@ fn step_79() -> Unit raise {
   let t1854 = @tactics.conv_tac(@class.select_conv)
   let t1853 = @simp.rewrite_tac(@list.List([hahn_pos_set()]))
   let t1869 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.disch_tac), t1853), t1854), t1856), t1857), t1859), t1860), t1861), @tactics.conj_tac), t1868)
-  hahn_pos_set_works_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → positive_set(p, mu, hahn_pos_set(p, mu)) && negative_set(p, mu, DIFF(prob_carrier(p), hahn_pos_set(p, mu))) && SUBSET(hahn_pos_set(p, mu), prob_carrier(p))"), t1869))
+  thm_store.set("HAHN_POS_SET_WORKS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → positive_set(p, mu, hahn_pos_set(p, mu)) && negative_set(p, mu, DIFF(prob_carrier(p), hahn_pos_set(p, mu))) && SUBSET(hahn_pos_set(p, mu), prob_carrier(p))"), t1869))
 }
-
-///|
-let hahn_pos_set_works_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAHN_POS_SET_WORKS")
 
 ///|
 /// `HAHN_POS_SET_WORKS`
 pub fn hahn_pos_set_works() -> @kernel.Thm {
-  hahn_pos_set_works_c.get()
+  thm_store.get("HAHN_POS_SET_WORKS")
 }
 
 ///|
 /// jordan_pos
 fn step_80() -> Unit raise {
-  jordan_pos_c.set(@pair.new_definition(@term_syntax.parse_term("(jordan_pos : (Prob_space[A], ((A) -> Bool) -> Real, (A) -> Bool) -> Real)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real), (A : (A) -> Bool)) == mu(INTER(A, hahn_pos_set(p, mu)))")))
+  thm_store.set("jordan_pos", @pair.new_definition(@term_syntax.parse_term("(jordan_pos : (Prob_space[A], ((A) -> Bool) -> Real, (A) -> Bool) -> Real)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real), (A : (A) -> Bool)) == mu(INTER(A, hahn_pos_set(p, mu)))")))
 }
-
-///|
-let jordan_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("jordan_pos")
 
 ///|
 /// `jordan_pos`
 pub fn jordan_pos() -> @kernel.Thm {
-  jordan_pos_c.get()
+  thm_store.get("jordan_pos")
 }
 
 ///|
 /// jordan_neg
 fn step_81() -> Unit raise {
-  jordan_neg_c.set(@pair.new_definition(@term_syntax.parse_term("(jordan_neg : (Prob_space[A], ((A) -> Bool) -> Real, (A) -> Bool) -> Real)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real), (A : (A) -> Bool)) == -mu(INTER(A, DIFF(prob_carrier(p), hahn_pos_set(p, mu))))")))
+  thm_store.set("jordan_neg", @pair.new_definition(@term_syntax.parse_term("(jordan_neg : (Prob_space[A], ((A) -> Bool) -> Real, (A) -> Bool) -> Real)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real), (A : (A) -> Bool)) == -mu(INTER(A, DIFF(prob_carrier(p), hahn_pos_set(p, mu))))")))
 }
-
-///|
-let jordan_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("jordan_neg")
 
 ///|
 /// `jordan_neg`
 pub fn jordan_neg() -> @kernel.Thm {
-  jordan_neg_c.get()
+  thm_store.get("jordan_neg")
 }
 
 ///|
@@ -3505,16 +3265,13 @@ fn step_82() -> Unit raise {
   let t1872 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t1871]), hahn_pos_set_works()))
   let t1870 = @simp.rewrite_tac(@list.List([jordan_pos()]))
   let t1878 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1870), t1872), t1873), t1874), @tactics.strip_tac), t1875), t1876), t1877)
-  jordan_pos_nonneg_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, signed_measure(p, mu) && IN(A, prob_events(p)) → real_of_num(0) <= jordan_pos(p, mu, A)"), t1878))
+  thm_store.set("JORDAN_POS_NONNEG", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, signed_measure(p, mu) && IN(A, prob_events(p)) → real_of_num(0) <= jordan_pos(p, mu, A)"), t1878))
 }
-
-///|
-let jordan_pos_nonneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JORDAN_POS_NONNEG")
 
 ///|
 /// `JORDAN_POS_NONNEG`
 pub fn jordan_pos_nonneg() -> @kernel.Thm {
-  jordan_pos_nonneg_c.get()
+  thm_store.get("JORDAN_POS_NONNEG")
 }
 
 ///|
@@ -3530,16 +3287,13 @@ fn step_83() -> Unit raise {
   let t1880 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(0) <= -(x : Real)) == (x <= real_of_num(0))"))]))
   let t1879 = @simp.rewrite_tac(@list.List([jordan_neg()]))
   let t1888 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1879), t1880), t1882), t1883), t1884), @tactics.strip_tac), t1885), t1886), t1887)
-  jordan_neg_nonneg_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, signed_measure(p, mu) && IN(A, prob_events(p)) → real_of_num(0) <= jordan_neg(p, mu, A)"), t1888))
+  thm_store.set("JORDAN_NEG_NONNEG", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, signed_measure(p, mu) && IN(A, prob_events(p)) → real_of_num(0) <= jordan_neg(p, mu, A)"), t1888))
 }
-
-///|
-let jordan_neg_nonneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JORDAN_NEG_NONNEG")
 
 ///|
 /// `JORDAN_NEG_NONNEG`
 pub fn jordan_neg_nonneg() -> @kernel.Thm {
-  jordan_neg_nonneg_c.get()
+  thm_store.get("JORDAN_NEG_NONNEG")
 }
 
 ///|
@@ -3586,31 +3340,25 @@ fn step_84() -> Unit raise {
   let t1891 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t1890]), hahn_pos_set_works()))
   let t1889 = @simp.rewrite_tac(@list.List([jordan_pos(), jordan_neg(), @real.real_sub_rneg()]))
   let t1922 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1889), t1891), t1892), t1893), @tactics.strip_tac), t1897), t1898), t1902), t1903), t1906), t1912), t1913), t1914), t1915), t1921)
-  jordan_decomposition_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, signed_measure(p, mu) && IN(A, prob_events(p)) → mu(A) == jordan_pos(p, mu, A) - jordan_neg(p, mu, A)"), t1922))
+  thm_store.set("JORDAN_DECOMPOSITION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, signed_measure(p, mu) && IN(A, prob_events(p)) → mu(A) == jordan_pos(p, mu, A) - jordan_neg(p, mu, A)"), t1922))
 }
-
-///|
-let jordan_decomposition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JORDAN_DECOMPOSITION")
 
 ///|
 /// `JORDAN_DECOMPOSITION`
 pub fn jordan_decomposition() -> @kernel.Thm {
-  jordan_decomposition_c.get()
+  thm_store.get("JORDAN_DECOMPOSITION")
 }
 
 ///|
 /// absolutely_continuous
 fn step_85() -> Unit raise {
-  absolutely_continuous_c.set(@pair.new_definition(@term_syntax.parse_term("(absolutely_continuous : (Prob_space[A], ((A) -> Bool) -> Real) -> Bool)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real)) == (signed_measure(p, mu) && (∀ A : (A) -> Bool, IN(A, prob_events(p)) && prob(p, A) == real_of_num(0) → mu(A) == real_of_num(0)))")))
+  thm_store.set("absolutely_continuous", @pair.new_definition(@term_syntax.parse_term("(absolutely_continuous : (Prob_space[A], ((A) -> Bool) -> Real) -> Bool)((p : Prob_space[A]), (mu : ((A) -> Bool) -> Real)) == (signed_measure(p, mu) && (∀ A : (A) -> Bool, IN(A, prob_events(p)) && prob(p, A) == real_of_num(0) → mu(A) == real_of_num(0)))")))
 }
-
-///|
-let absolutely_continuous_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("absolutely_continuous")
 
 ///|
 /// `absolutely_continuous`
 pub fn absolutely_continuous() -> @kernel.Thm {
-  absolutely_continuous_c.get()
+  thm_store.get("absolutely_continuous")
 }
 
 ///|
@@ -3636,16 +3384,13 @@ fn step_86() -> Unit raise {
   let t1924 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1923 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1938 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([absolutely_continuous()])), t1923), t1924), t1925), t1929), t1930), t1934), t1936), t1937), @calc_rat.real_arith_tac)
-  absolutely_continuous_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, absolutely_continuous(p, mu) && IN(A, prob_events(p)) && prob(p, A) == real_of_num(0) → (∀ B : (A) -> Bool, IN(B, prob_events(p)) && SUBSET(B, A) → mu(B) == real_of_num(0))"), t1938))
+  thm_store.set("ABSOLUTELY_CONTINUOUS_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, absolutely_continuous(p, mu) && IN(A, prob_events(p)) && prob(p, A) == real_of_num(0) → (∀ B : (A) -> Bool, IN(B, prob_events(p)) && SUBSET(B, A) → mu(B) == real_of_num(0))"), t1938))
 }
-
-///|
-let absolutely_continuous_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABSOLUTELY_CONTINUOUS_SUBSET")
 
 ///|
 /// `ABSOLUTELY_CONTINUOUS_SUBSET`
 pub fn absolutely_continuous_subset() -> @kernel.Thm {
-  absolutely_continuous_subset_c.get()
+  thm_store.get("ABSOLUTELY_CONTINUOUS_SUBSET")
 }
 
 ///|
@@ -3720,16 +3465,13 @@ fn step_87() -> Unit raise {
   let t1993 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([jordan_pos()])), t1942), t1943), t1945), t1946), @tactics.strip_tac), t1950), t1952), @tactics.conj_tac), t1953), t1957), t1958), t1962), t1965), t1966), @calc_rat.real_arith_tac), t1992])
   let t1939 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1994 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([absolutely_continuous()])), t1939), t1993)
-  absolutely_continuous_jordan_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, absolutely_continuous(p, mu) && IN(A, prob_events(p)) && prob(p, A) == real_of_num(0) → jordan_pos(p, mu, A) == real_of_num(0) && jordan_neg(p, mu, A) == real_of_num(0)"), t1994))
+  thm_store.set("ABSOLUTELY_CONTINUOUS_JORDAN", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, ∀ A : (A) -> Bool, absolutely_continuous(p, mu) && IN(A, prob_events(p)) && prob(p, A) == real_of_num(0) → jordan_pos(p, mu, A) == real_of_num(0) && jordan_neg(p, mu, A) == real_of_num(0)"), t1994))
 }
-
-///|
-let absolutely_continuous_jordan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABSOLUTELY_CONTINUOUS_JORDAN")
 
 ///|
 /// `ABSOLUTELY_CONTINUOUS_JORDAN`
 pub fn absolutely_continuous_jordan() -> @kernel.Thm {
-  absolutely_continuous_jordan_c.get()
+  thm_store.get("ABSOLUTELY_CONTINUOUS_JORDAN")
 }
 
 ///|
@@ -3805,16 +3547,13 @@ fn step_88() -> Unit raise {
   }), t1999), t2000), @tactics.all_tac])
   let t1995 = @simp.rewrite_tac(@list.List([signed_measure(), jordan_pos()]))
   let t2048 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t1995), @tactics.conj_tac), t2001), t2002), @tactics.strip_tac), t2003), t2007), t2009), t2013), t2015), t2022), t2032), t2033), @tactics.ants_tac), t2047)
-  jordan_pos_signed_measure_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → signed_measure(p, jordan_pos(p, mu))"), t2048))
+  thm_store.set("JORDAN_POS_SIGNED_MEASURE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → signed_measure(p, jordan_pos(p, mu))"), t2048))
 }
-
-///|
-let jordan_pos_signed_measure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JORDAN_POS_SIGNED_MEASURE")
 
 ///|
 /// `JORDAN_POS_SIGNED_MEASURE`
 pub fn jordan_pos_signed_measure() -> @kernel.Thm {
-  jordan_pos_signed_measure_c.get()
+  thm_store.get("JORDAN_POS_SIGNED_MEASURE")
 }
 
 ///|
@@ -3894,16 +3633,13 @@ fn step_89() -> Unit raise {
   let t2056 = @list.List([@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.inter_empty(), @calc_int.real_neg_0()])), t2053), t2055), @tactics.all_tac])
   let t2049 = @simp.rewrite_tac(@list.List([signed_measure(), jordan_neg()]))
   let t2106 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t2049), @tactics.conj_tac), t2056), t2057), @tactics.strip_tac), t2058), t2062), t2064), t2068), t2070), t2071), t2072), t2073), t2080), t2090), t2091), @tactics.ants_tac), t2105)
-  jordan_neg_signed_measure_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → signed_measure(p, jordan_neg(p, mu))"), t2106))
+  thm_store.set("JORDAN_NEG_SIGNED_MEASURE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, signed_measure(p, mu) → signed_measure(p, jordan_neg(p, mu))"), t2106))
 }
-
-///|
-let jordan_neg_signed_measure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JORDAN_NEG_SIGNED_MEASURE")
 
 ///|
 /// `JORDAN_NEG_SIGNED_MEASURE`
 pub fn jordan_neg_signed_measure() -> @kernel.Thm {
-  jordan_neg_signed_measure_c.get()
+  thm_store.get("JORDAN_NEG_SIGNED_MEASURE")
 }
 
 ///|
@@ -3940,16 +3676,13 @@ fn step_90() -> Unit raise {
   let t2130 = @list.List([@meson.asm_meson_tac(@list.List([jordan_pos_signed_measure()])), t2129])
   let t2107 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2131 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([absolutely_continuous()])), t2107), t2130)
-  jordan_pos_absolutely_continuous_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, absolutely_continuous(p, mu) → absolutely_continuous(p, jordan_pos(p, mu))"), t2131))
+  thm_store.set("JORDAN_POS_ABSOLUTELY_CONTINUOUS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, absolutely_continuous(p, mu) → absolutely_continuous(p, jordan_pos(p, mu))"), t2131))
 }
-
-///|
-let jordan_pos_absolutely_continuous_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JORDAN_POS_ABSOLUTELY_CONTINUOUS")
 
 ///|
 /// `JORDAN_POS_ABSOLUTELY_CONTINUOUS`
 pub fn jordan_pos_absolutely_continuous() -> @kernel.Thm {
-  jordan_pos_absolutely_continuous_c.get()
+  thm_store.get("JORDAN_POS_ABSOLUTELY_CONTINUOUS")
 }
 
 ///|
@@ -3986,16 +3719,13 @@ fn step_91() -> Unit raise {
   let t2155 = @list.List([@meson.asm_meson_tac(@list.List([jordan_neg_signed_measure()])), t2154])
   let t2132 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2156 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([absolutely_continuous()])), t2132), t2155)
-  jordan_neg_absolutely_continuous_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, absolutely_continuous(p, mu) → absolutely_continuous(p, jordan_neg(p, mu))"), t2156))
+  thm_store.set("JORDAN_NEG_ABSOLUTELY_CONTINUOUS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ mu : ((A) -> Bool) -> Real, absolutely_continuous(p, mu) → absolutely_continuous(p, jordan_neg(p, mu))"), t2156))
 }
-
-///|
-let jordan_neg_absolutely_continuous_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JORDAN_NEG_ABSOLUTELY_CONTINUOUS")
 
 ///|
 /// `JORDAN_NEG_ABSOLUTELY_CONTINUOUS`
 pub fn jordan_neg_absolutely_continuous() -> @kernel.Thm {
-  jordan_neg_absolutely_continuous_c.get()
+  thm_store.get("JORDAN_NEG_ABSOLUTELY_CONTINUOUS")
 }
 
 ///|

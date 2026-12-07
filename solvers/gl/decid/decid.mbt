@@ -1,20 +1,20 @@
 // Translated from upstream GL/decid.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("GL/decid")
+
+///|
 /// HOLDS_NNFC_UNFOLD
 fn step_1() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([]))
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@modal.holds()])), t1)
-  holds_nnfc_unfold_c.set(@tactics.prove(@term_syntax.parse_term("(∀ V : (List[Char], W) -> Bool, ∀ w : W, !holds(((W : (W) -> Bool), (R : (W, W) -> Bool)), V, False, w)) && (∀ V : (List[Char], W) -> Bool, ∀ w : W, holds((W, R), V, True, w)) && (∀ V : (List[Char], W) -> Bool, ∀ s : List[Char], ∀ w : W, holds((W, R), V, Atom(s), w) == V(s, w)) && (∀ V : (List[Char], W) -> Bool, ∀ p : Form, ∀ w : W, holds((W, R), V, Not(p), w) == !holds((W, R), V, p, w)) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_amp_amp(p, q), w) == (holds((W, R), V, p, w) && holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_bar_bar(p, q), w) == (holds((W, R), V, p, w) || holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_minus_minus_gt(p, q), w) == (!holds((W, R), V, p, w) || holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_lt_minus_gt(p, q), w) == ((holds((W, R), V, p, w) || !holds((W, R), V, q, w)) && (!holds((W, R), V, p, w) || holds((W, R), V, q, w))))"), t2))
+  thm_store.set("HOLDS_NNFC_UNFOLD", @tactics.prove(@term_syntax.parse_term("(∀ V : (List[Char], W) -> Bool, ∀ w : W, !holds(((W : (W) -> Bool), (R : (W, W) -> Bool)), V, False, w)) && (∀ V : (List[Char], W) -> Bool, ∀ w : W, holds((W, R), V, True, w)) && (∀ V : (List[Char], W) -> Bool, ∀ s : List[Char], ∀ w : W, holds((W, R), V, Atom(s), w) == V(s, w)) && (∀ V : (List[Char], W) -> Bool, ∀ p : Form, ∀ w : W, holds((W, R), V, Not(p), w) == !holds((W, R), V, p, w)) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_amp_amp(p, q), w) == (holds((W, R), V, p, w) && holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_bar_bar(p, q), w) == (holds((W, R), V, p, w) || holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_minus_minus_gt(p, q), w) == (!holds((W, R), V, p, w) || holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_lt_minus_gt(p, q), w) == ((holds((W, R), V, p, w) || !holds((W, R), V, q, w)) && (!holds((W, R), V, p, w) || holds((W, R), V, q, w))))"), t2))
 }
-
-///|
-let holds_nnfc_unfold_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLDS_NNFC_UNFOLD")
 
 ///|
 /// `HOLDS_NNFC_UNFOLD`
 pub fn holds_nnfc_unfold() -> @kernel.Thm {
-  holds_nnfc_unfold_c.get()
+  thm_store.get("HOLDS_NNFC_UNFOLD")
 }
 
 ///|
@@ -59,16 +59,13 @@ fn step_2() -> Unit raise {
   let t18 = @simp.rewrite_tac(@list.List([@modal.valid(), @pair.forall_pair_thm(), @modal.holds_in()]))
   let t17 = @tactics.match_mp_tac(completeness_theorem_num)
   let t37 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.imp_imp()]))), @tactics.disch_tac), t17), t18), t19), t20), t21), t22), t23), @tactics.conj_tac), t24), t25), @tactics.conj_tac), t29), @tactics.disch_tac), @tactics.conj_tac), t34), t35), t36)
-  completeness_num_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, (∀ W : (Num) -> Bool, ∀ R : (Num, Num) -> Bool, ∀ V : (List[Char], Num) -> Bool, ∀ w : Num, (∀ x : Num, ∀ y : Num, ∀ z : Num, R(y, z) → R(x, y) → R(x, z)) && (∀ p : Form, ∀ w : Num, IN(w, W) && (∀ y : Num, IN(y, W) && R(w, y) && holds((W, R), V, Box(p), y) → holds((W, R), V, p, y)) → holds((W, R), V, Box(p), w)) && (∀ Q : Bool, ∀ p : Form, ∀ w : Num, IN(w, W) && (∀ y : Num, IN(y, W) && R(w, y) && holds((W, R), V, Box(p), y) → holds((W, R), V, p, y) || Q) → holds((W, R), V, Box(p), w) || Q) && (∀ w : Num, ∀ w' : Num, R(w, w') → (∀ p : Form, holds((W, R), V, Box(p), w) → holds((W, R), V, p, w'))) && (∀ p : Form, ∀ w : Num, holds((W, R), V, Box(p), w) → (∀ w' : Num, R(w, w') → holds((W, R), V, p, w'))) && IN(w, W) → holds((W, R), V, p, w)) → op_bar_minus_minus(p)"), t37))
+  thm_store.set("COMPLETENESS_NUM", @tactics.prove(@term_syntax.parse_term("∀ p : Form, (∀ W : (Num) -> Bool, ∀ R : (Num, Num) -> Bool, ∀ V : (List[Char], Num) -> Bool, ∀ w : Num, (∀ x : Num, ∀ y : Num, ∀ z : Num, R(y, z) → R(x, y) → R(x, z)) && (∀ p : Form, ∀ w : Num, IN(w, W) && (∀ y : Num, IN(y, W) && R(w, y) && holds((W, R), V, Box(p), y) → holds((W, R), V, p, y)) → holds((W, R), V, Box(p), w)) && (∀ Q : Bool, ∀ p : Form, ∀ w : Num, IN(w, W) && (∀ y : Num, IN(y, W) && R(w, y) && holds((W, R), V, Box(p), y) → holds((W, R), V, p, y) || Q) → holds((W, R), V, Box(p), w) || Q) && (∀ w : Num, ∀ w' : Num, R(w, w') → (∀ p : Form, holds((W, R), V, Box(p), w) → holds((W, R), V, p, w'))) && (∀ p : Form, ∀ w : Num, holds((W, R), V, Box(p), w) → (∀ w' : Num, R(w, w') → holds((W, R), V, p, w'))) && IN(w, W) → holds((W, R), V, p, w)) → op_bar_minus_minus(p)"), t37))
 }
-
-///|
-let completeness_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLETENESS_NUM")
 
 ///|
 /// `COMPLETENESS_NUM`
 pub fn completeness_num() -> @kernel.Thm {
-  completeness_num_c.get()
+  thm_store.get("COMPLETENESS_NUM")
 }
 
 ///|
@@ -644,106 +641,85 @@ pub fn gl_rule(x169 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// GL_second_incompleteness_theorem
 fn step_19() -> Unit raise {
-  gl_second_incompleteness_theorem_c.set(@lib.time(gl_rule, @term_syntax.parse_term("op_bar_minus_minus(op_minus_minus_gt(Not(Box(False)), Not(Box(Diam(True)))))")))
+  thm_store.set("GL_second_incompleteness_theorem", @lib.time(gl_rule, @term_syntax.parse_term("op_bar_minus_minus(op_minus_minus_gt(Not(Box(False)), Not(Box(Diam(True)))))")))
 }
-
-///|
-let gl_second_incompleteness_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_second_incompleteness_theorem")
 
 ///|
 /// `GL_second_incompleteness_theorem`
 pub fn gl_second_incompleteness_theorem() -> @kernel.Thm {
-  gl_second_incompleteness_theorem_c.get()
+  thm_store.get("GL_second_incompleteness_theorem")
 }
 
 ///|
 /// GL_PA_ignorance
 fn step_20() -> Unit raise {
-  gl_pa_ignorance_c.set(@lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_lt_minus_gt(Box(False), Box(Diam(p))))")))
+  thm_store.set("GL_PA_ignorance", @lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_lt_minus_gt(Box(False), Box(Diam(p))))")))
 }
-
-///|
-let gl_pa_ignorance_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_PA_ignorance")
 
 ///|
 /// `GL_PA_ignorance`
 pub fn gl_pa_ignorance() -> @kernel.Thm {
-  gl_pa_ignorance_c.get()
+  thm_store.get("GL_PA_ignorance")
 }
 
 ///|
 /// GL_PA_undecidability_of_consistency
 fn step_21() -> Unit raise {
-  gl_pa_undecidability_of_consistency_c.set(@lib.time(gl_rule, @term_syntax.parse_term("op_bar_minus_minus(op_minus_minus_gt(Not(Box(Box(False))), op_amp_amp(Not(Box(Not(Box(False)))), Not(Box(Not(Not(Box(False))))))))")))
+  thm_store.set("GL_PA_undecidability_of_consistency", @lib.time(gl_rule, @term_syntax.parse_term("op_bar_minus_minus(op_minus_minus_gt(Not(Box(Box(False))), op_amp_amp(Not(Box(Not(Box(False)))), Not(Box(Not(Not(Box(False))))))))")))
 }
-
-///|
-let gl_pa_undecidability_of_consistency_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_PA_undecidability_of_consistency")
 
 ///|
 /// `GL_PA_undecidability_of_consistency`
 pub fn gl_pa_undecidability_of_consistency() -> @kernel.Thm {
-  gl_pa_undecidability_of_consistency_c.get()
+  thm_store.get("GL_PA_undecidability_of_consistency")
 }
 
 ///|
 /// GL_undecidability_of_Godels_formula
 fn step_22() -> Unit raise {
-  gl_undecidability_of_godels_formula_c.set(@lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_minus_minus_gt(op_amp_amp(Box(op_lt_minus_gt(p, Not(Box(p)))), Not(Box(Box(False)))), op_amp_amp(Not(Box(p)), Not(Box(Not(p))))))")))
+  thm_store.set("GL_undecidability_of_Godels_formula", @lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_minus_minus_gt(op_amp_amp(Box(op_lt_minus_gt(p, Not(Box(p)))), Not(Box(Box(False)))), op_amp_amp(Not(Box(p)), Not(Box(Not(p))))))")))
 }
-
-///|
-let gl_undecidability_of_godels_formula_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_undecidability_of_Godels_formula")
 
 ///|
 /// `GL_undecidability_of_Godels_formula`
 pub fn gl_undecidability_of_godels_formula() -> @kernel.Thm {
-  gl_undecidability_of_godels_formula_c.get()
+  thm_store.get("GL_undecidability_of_Godels_formula")
 }
 
 ///|
 /// GL_reflection_and_iterated_consistency
 fn step_23() -> Unit raise {
-  gl_reflection_and_iterated_consistency_c.set(@lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_minus_minus_gt(Box(op_minus_minus_gt(op_minus_minus_gt(Box(p), p), Diam(Diam(True)))), op_minus_minus_gt(Diam(Diam(True)), op_minus_minus_gt(Box(p), p))))")))
+  thm_store.set("GL_reflection_and_iterated_consistency", @lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_minus_minus_gt(Box(op_minus_minus_gt(op_minus_minus_gt(Box(p), p), Diam(Diam(True)))), op_minus_minus_gt(Diam(Diam(True)), op_minus_minus_gt(Box(p), p))))")))
 }
-
-///|
-let gl_reflection_and_iterated_consistency_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_reflection_and_iterated_consistency")
 
 ///|
 /// `GL_reflection_and_iterated_consistency`
 pub fn gl_reflection_and_iterated_consistency() -> @kernel.Thm {
-  gl_reflection_and_iterated_consistency_c.get()
+  thm_store.get("GL_reflection_and_iterated_consistency")
 }
 
 ///|
 /// GL_Godel_sentence_equiconsistent_consistency
 fn step_24() -> Unit raise {
-  gl_godel_sentence_equiconsistent_consistency_c.set(@lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_lt_minus_gt(Box(op_lt_minus_gt(p, Not(Box(p)))), Box(op_lt_minus_gt(p, Not(Box(False))))))")))
+  thm_store.set("GL_Godel_sentence_equiconsistent_consistency", @lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_lt_minus_gt(Box(op_lt_minus_gt(p, Not(Box(p)))), Box(op_lt_minus_gt(p, Not(Box(False))))))")))
 }
-
-///|
-let gl_godel_sentence_equiconsistent_consistency_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_Godel_sentence_equiconsistent_consistency")
 
 ///|
 /// `GL_Godel_sentence_equiconsistent_consistency`
 pub fn gl_godel_sentence_equiconsistent_consistency() -> @kernel.Thm {
-  gl_godel_sentence_equiconsistent_consistency_c.get()
+  thm_store.get("GL_Godel_sentence_equiconsistent_consistency")
 }
 
 ///|
 /// GL_arithmetical_fixpoint
 fn step_25() -> Unit raise {
-  gl_arithmetical_fixpoint_c.set(@lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, ∀ q : Form, op_bar_minus_minus(op_lt_minus_gt(Dotbox(op_lt_minus_gt(p, Not(Box(op_minus_minus_gt(q, p))))), Dotbox(op_lt_minus_gt(p, Diam(q)))))")))
+  thm_store.set("GL_arithmetical_fixpoint", @lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, ∀ q : Form, op_bar_minus_minus(op_lt_minus_gt(Dotbox(op_lt_minus_gt(p, Not(Box(op_minus_minus_gt(q, p))))), Dotbox(op_lt_minus_gt(p, Diam(q)))))")))
 }
-
-///|
-let gl_arithmetical_fixpoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_arithmetical_fixpoint")
 
 ///|
 /// `GL_arithmetical_fixpoint`
 pub fn gl_arithmetical_fixpoint() -> @kernel.Thm {
-  gl_arithmetical_fixpoint_c.get()
+  thm_store.get("GL_arithmetical_fixpoint")
 }
 
 ///|

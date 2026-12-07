@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/trig/sin_eval.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/trig/sin_eval")
+
+///|
 /// Formal_ineqs/trig/sin_eval.hl:35
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -28,16 +31,13 @@ pub fn th_rule(x : @kernel.Thm) -> @kernel.Thm raise {
 /// cos_pi2_eq_sin
 fn step_3() -> Unit raise {
   let t3 = @simp.rewrite_tac(@list.List([@transcendentals.sin_cos(), @calc_rat.real_arith(@term_syntax.parse_term("pi / real_of_num(2) - (x : Real) == -(x - pi / real_of_num(2))")), @transcendentals.cos_neg()]))
-  cos_pi2_eq_sin_c.set(@tactics.prove(@term_syntax.parse_term("cos((x : Real) - pi / real_of_num(2)) == sin(x)"), t3))
+  thm_store.set("cos_pi2_eq_sin", @tactics.prove(@term_syntax.parse_term("cos((x : Real) - pi / real_of_num(2)) == sin(x)"), t3))
 }
-
-///|
-let cos_pi2_eq_sin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cos_pi2_eq_sin")
 
 ///|
 /// `cos_pi2_eq_sin` (not in the signature of its module)
 pub fn cos_pi2_eq_sin() -> @kernel.Thm {
-  cos_pi2_eq_sin_c.get()
+  thm_store.get("cos_pi2_eq_sin")
 }
 
 ///|
@@ -45,18 +45,15 @@ pub fn cos_pi2_eq_sin() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([cos_pi2_eq_sin()]))
   let t6 = (@term_syntax.parse_term("interval_arith(cos((x : Real) - pi / real_of_num(2)), ((low : Real), (high : Real))) → interval_arith(sin(x), (low, high))"), t5)
-  sin_reduce_th_c.set(th_rule((fn(x4 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("sin_reduce_th", th_rule((fn(x4 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x4.0, x4.1)
   })(t6)))
 }
 
 ///|
-let sin_reduce_th_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sin_reduce_th")
-
-///|
 /// `sin_reduce_th` (not in the signature of its module)
 pub fn sin_reduce_th() -> @kernel.Thm {
-  sin_reduce_th_c.get()
+  thm_store.get("sin_reduce_th")
 }
 
 ///|
@@ -64,18 +61,15 @@ pub fn sin_reduce_th() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t8 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), @calc_rat.real_arith_tac)
   let t9 = (@term_syntax.parse_term("interval_arith((x : Real), ((a : Real), (b : Real))) && interval_arith((c : Real), ((lo : Real), (hi : Real))) && (a1 : Real) <= a - hi && b - lo <= (b1 : Real) → interval_arith(x - c, (a1, b1))"), t8)
-  translate_interval_const_c.set(th_rule((fn(x7 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("translate_interval_const", th_rule((fn(x7 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x7.0, x7.1)
   })(t9)))
 }
 
 ///|
-let translate_interval_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("translate_interval_const")
-
-///|
 /// `translate_interval_const` (not in the signature of its module)
 pub fn translate_interval_const() -> @kernel.Thm {
-  translate_interval_const_c.get()
+  thm_store.get("translate_interval_const")
 }
 
 ///|

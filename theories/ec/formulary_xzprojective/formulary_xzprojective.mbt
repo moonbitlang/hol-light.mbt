@@ -1,18 +1,18 @@
 // Translated from upstream EC/formulary_xzprojective.ml; edit this file directly.
 
 ///|
-/// mladd_1987_m
-fn step_1() -> Unit raise {
-  mladd_1987_m_c.set(@pair.new_definition(@term_syntax.parse_term("(mladd_1987_m : ((Ring[A], A, A), A, A, (A, A), (A, A)) -> ((A, A), A, A))(((f : Ring[A]), (a : A), (b : A)), (a24 : A), (X1 : A), ((X2 : A), (Z2 : A)), ((X3 : A), (Z3 : A))) == LET((A : A) => LET_END(LET((AA : A) => LET_END(LET((B : A) => LET_END(LET((BB : A) => LET_END(LET((E : A) => LET_END(LET((C : A) => LET_END(LET((D : A) => LET_END(LET((DA : A) => LET_END(LET((CB : A) => LET_END(LET((t0 : A) => LET_END(LET((X5 : A) => LET_END(LET((t1 : A) => LET_END(LET((t2 : A) => LET_END(LET((Z5 : A) => LET_END(LET((X4 : A) => LET_END(LET((t3 : A) => LET_END(LET((t4 : A) => LET_END(LET((Z4 : A) => LET_END(((X4, Z4), X5, Z5)), ring_mul(f, E, t4))), ring_add(f, BB, t3))), ring_mul(f, a24, E))), ring_mul(f, AA, BB))), ring_mul(f, X1, t2))), ring_pow(f, t1, 2))), ring_sub(f, DA, CB))), ring_pow(f, t0, 2))), ring_add(f, DA, CB))), ring_mul(f, C, B))), ring_mul(f, D, A))), ring_sub(f, X3, Z3))), ring_add(f, X3, Z3))), ring_sub(f, AA, BB))), ring_pow(f, B, 2))), ring_sub(f, X2, Z2))), ring_pow(f, A, 2))), ring_add(f, X2, Z2))")))
-}
+let thm_store : @theory.Store = @theory.store("EC/formulary_xzprojective")
 
 ///|
-let mladd_1987_m_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mladd_1987_m")
+/// mladd_1987_m
+fn step_1() -> Unit raise {
+  thm_store.set("mladd_1987_m", @pair.new_definition(@term_syntax.parse_term("(mladd_1987_m : ((Ring[A], A, A), A, A, (A, A), (A, A)) -> ((A, A), A, A))(((f : Ring[A]), (a : A), (b : A)), (a24 : A), (X1 : A), ((X2 : A), (Z2 : A)), ((X3 : A), (Z3 : A))) == LET((A : A) => LET_END(LET((AA : A) => LET_END(LET((B : A) => LET_END(LET((BB : A) => LET_END(LET((E : A) => LET_END(LET((C : A) => LET_END(LET((D : A) => LET_END(LET((DA : A) => LET_END(LET((CB : A) => LET_END(LET((t0 : A) => LET_END(LET((X5 : A) => LET_END(LET((t1 : A) => LET_END(LET((t2 : A) => LET_END(LET((Z5 : A) => LET_END(LET((X4 : A) => LET_END(LET((t3 : A) => LET_END(LET((t4 : A) => LET_END(LET((Z4 : A) => LET_END(((X4, Z4), X5, Z5)), ring_mul(f, E, t4))), ring_add(f, BB, t3))), ring_mul(f, a24, E))), ring_mul(f, AA, BB))), ring_mul(f, X1, t2))), ring_pow(f, t1, 2))), ring_sub(f, DA, CB))), ring_pow(f, t0, 2))), ring_add(f, DA, CB))), ring_mul(f, C, B))), ring_mul(f, D, A))), ring_sub(f, X3, Z3))), ring_add(f, X3, Z3))), ring_sub(f, AA, BB))), ring_pow(f, B, 2))), ring_sub(f, X2, Z2))), ring_pow(f, A, 2))), ring_add(f, X2, Z2))")))
+}
 
 ///|
 /// `mladd_1987_m`
 pub fn mladd_1987_m() -> @kernel.Thm {
-  mladd_1987_m_c.get()
+  thm_store.get("mladd_1987_m")
 }
 
 ///|
@@ -23,31 +23,25 @@ fn step_2() -> Unit raise {
   let t2 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1 = @simp.rewrite_tac(@list.List([mladd_1987_m(), @xzprojective.montgomery_xzdouble(), @xzprojective.montgomery_xzdiffadd()]))
   let t5 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t1), t2), t3), t4), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  mladd_1987_m_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ a24 : A, ∀ X1 : A, ∀ X2 : A, ∀ Z2 : A, ∀ X3 : A, ∀ Z3 : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && IN(a24, ring_carrier(f)) && IN(X1, ring_carrier(f)) && IN(X2, ring_carrier(f)) && IN(Z2, ring_carrier(f)) && IN(X3, ring_carrier(f)) && IN(Z3, ring_carrier(f)) && ring_mul(f, ring_of_num(f, 4), a24) == ring_add(f, a, ring_of_num(f, 2)) → mladd_1987_m((f, a, b), a24, X1, (X2, Z2), (X3, Z3)) == (montgomery_xzdouble((f, a, b), (X2, Z2)), montgomery_xzdiffadd((f, a, b), (X1, ring_1(f)), (X2, Z2), (X3, Z3)))"), t5))
+  thm_store.set("MLADD_1987_M", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ a24 : A, ∀ X1 : A, ∀ X2 : A, ∀ Z2 : A, ∀ X3 : A, ∀ Z3 : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && IN(a24, ring_carrier(f)) && IN(X1, ring_carrier(f)) && IN(X2, ring_carrier(f)) && IN(Z2, ring_carrier(f)) && IN(X3, ring_carrier(f)) && IN(Z3, ring_carrier(f)) && ring_mul(f, ring_of_num(f, 4), a24) == ring_add(f, a, ring_of_num(f, 2)) → mladd_1987_m((f, a, b), a24, X1, (X2, Z2), (X3, Z3)) == (montgomery_xzdouble((f, a, b), (X2, Z2)), montgomery_xzdiffadd((f, a, b), (X1, ring_1(f)), (X2, Z2), (X3, Z3)))"), t5))
 }
-
-///|
-let mladd_1987_m_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MLADD_1987_M")
 
 ///|
 /// `MLADD_1987_M`
 pub fn mladd_1987_m_v1() -> @kernel.Thm {
-  mladd_1987_m_v1_c.get()
+  thm_store.get("MLADD_1987_M")
 }
 
 ///|
 /// okeya_sakurai_1
 fn step_3() -> Unit raise {
-  okeya_sakurai_1_c.set(@pair.new_definition(@term_syntax.parse_term("(okeya_sakurai_1 : ((Ring[A], A, A), (A, A), (A, A), (A, A)) -> (A, A, A))(((f : Ring[A]), (a : A), (b : A)), ((x : A), (y : A)), ((X1 : A), (Z1 : A)), ((X2 : A), (Z2 : A))) == LET((a2 : A) => (b2 : A) => LET_END(LET((t1 : A) => LET_END(LET((t2 : A) => LET_END(LET((t3 : A) => LET_END(LET((t3 : A) => LET_END(LET((t3 : A) => LET_END(LET((t1 : A) => LET_END(LET((t2 : A) => LET_END(LET((t4 : A) => LET_END(LET((t4 : A) => LET_END(LET((t2 : A) => LET_END(LET((t1 : A) => LET_END(LET((t2 : A) => LET_END(LET((t2 : A) => LET_END(LET((y' : A) => LET_END(LET((t1 : A) => LET_END(LET((t1 : A) => LET_END(LET((t1 : A) => LET_END(LET((x' : A) => LET_END(LET((z' : A) => LET_END((x', y', z')), ring_mul(f, t1, Z1))), ring_mul(f, t1, X1))), ring_mul(f, t1, Z2))), ring_mul(f, t1, Z1))), ring_mul(f, b2, y))), ring_sub(f, t2, t3))), ring_mul(f, t2, Z2))), ring_sub(f, t2, t1))), ring_mul(f, t1, Z1))), ring_mul(f, t2, t4))), ring_add(f, t4, Z1))), ring_mul(f, x, X1))), ring_add(f, t2, t1))), ring_mul(f, a2, Z1))), ring_mul(f, t3, X2))), ring_mul(f, t3, t3))), ring_sub(f, X1, t1))), ring_add(f, X1, t1))), ring_mul(f, x, Z1))), ring_add(f, a, a), ring_add(f, b, b))")))
+  thm_store.set("okeya_sakurai_1", @pair.new_definition(@term_syntax.parse_term("(okeya_sakurai_1 : ((Ring[A], A, A), (A, A), (A, A), (A, A)) -> (A, A, A))(((f : Ring[A]), (a : A), (b : A)), ((x : A), (y : A)), ((X1 : A), (Z1 : A)), ((X2 : A), (Z2 : A))) == LET((a2 : A) => (b2 : A) => LET_END(LET((t1 : A) => LET_END(LET((t2 : A) => LET_END(LET((t3 : A) => LET_END(LET((t3 : A) => LET_END(LET((t3 : A) => LET_END(LET((t1 : A) => LET_END(LET((t2 : A) => LET_END(LET((t4 : A) => LET_END(LET((t4 : A) => LET_END(LET((t2 : A) => LET_END(LET((t1 : A) => LET_END(LET((t2 : A) => LET_END(LET((t2 : A) => LET_END(LET((y' : A) => LET_END(LET((t1 : A) => LET_END(LET((t1 : A) => LET_END(LET((t1 : A) => LET_END(LET((x' : A) => LET_END(LET((z' : A) => LET_END((x', y', z')), ring_mul(f, t1, Z1))), ring_mul(f, t1, X1))), ring_mul(f, t1, Z2))), ring_mul(f, t1, Z1))), ring_mul(f, b2, y))), ring_sub(f, t2, t3))), ring_mul(f, t2, Z2))), ring_sub(f, t2, t1))), ring_mul(f, t1, Z1))), ring_mul(f, t2, t4))), ring_add(f, t4, Z1))), ring_mul(f, x, X1))), ring_add(f, t2, t1))), ring_mul(f, a2, Z1))), ring_mul(f, t3, X2))), ring_mul(f, t3, t3))), ring_sub(f, X1, t1))), ring_add(f, X1, t1))), ring_mul(f, x, Z1))), ring_add(f, a, a), ring_add(f, b, b))")))
 }
-
-///|
-let okeya_sakurai_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("okeya_sakurai_1")
 
 ///|
 /// `okeya_sakurai_1`
 pub fn okeya_sakurai_1() -> @kernel.Thm {
-  okeya_sakurai_1_c.get()
+  thm_store.get("okeya_sakurai_1")
 }
 
 ///|
@@ -133,16 +127,13 @@ fn step_4() -> Unit raise {
   let t8 = @term_syntax.parse_term("(b : A)")
   let t9 = @term_syntax.parse_term("(a : A)")
   let t69 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(f : Ring[A])"), t9, t8, t7, t6])), t10), t11), @tactics.conj_tac), t22), t28), t32), t33), t34), t35), t50), t51), t52), t53), t57), t62), @tactics.conj_tac), @list.List([@ringtheory.field_tac, @tactics.all_tac])), t66), t68)
-  okeya_sakurai_1_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ x : A, ∀ y : A, ∀ p : Option[(A, A)], ∀ X1 : A, ∀ Z1 : A, ∀ X2 : A, ∀ Z2 : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && !(b == ring_0(f)) && montgomery_curve((f, a, b), SOME((x, y))) && !(y == ring_0(f)) && montgomery_curve((f, a, b), p) && montgomery_xz(f, p, (X1, Z1)) && montgomery_xz(f, montgomery_add((f, a, b), SOME((x, y)), p), (X2, Z2)) → LET(fn { (x', y', z') => LET_END(p == (if z' == ring_0(f) { if Z1 == ring_0(f) { NONE } else { SOME((x, ring_neg(f, y))) } } else { SOME((ring_div(f, x', z'), ring_div(f, y', z'))) })) }, okeya_sakurai_1((f, a, b), (x, y), (X1, Z1), (X2, Z2)))"), t69))
+  thm_store.set("OKEYA_SAKURAI_1", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ x : A, ∀ y : A, ∀ p : Option[(A, A)], ∀ X1 : A, ∀ Z1 : A, ∀ X2 : A, ∀ Z2 : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && !(b == ring_0(f)) && montgomery_curve((f, a, b), SOME((x, y))) && !(y == ring_0(f)) && montgomery_curve((f, a, b), p) && montgomery_xz(f, p, (X1, Z1)) && montgomery_xz(f, montgomery_add((f, a, b), SOME((x, y)), p), (X2, Z2)) → LET(fn { (x', y', z') => LET_END(p == (if z' == ring_0(f) { if Z1 == ring_0(f) { NONE } else { SOME((x, ring_neg(f, y))) } } else { SOME((ring_div(f, x', z'), ring_div(f, y', z'))) })) }, okeya_sakurai_1((f, a, b), (x, y), (X1, Z1), (X2, Z2)))"), t69))
 }
-
-///|
-let okeya_sakurai_1_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OKEYA_SAKURAI_1")
 
 ///|
 /// `OKEYA_SAKURAI_1`
 pub fn okeya_sakurai_1_v1() -> @kernel.Thm {
-  okeya_sakurai_1_v1_c.get()
+  thm_store.get("OKEYA_SAKURAI_1")
 }
 
 ///|

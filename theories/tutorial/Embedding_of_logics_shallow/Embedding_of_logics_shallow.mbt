@@ -1,6 +1,9 @@
 // Translated from upstream Tutorial/Embedding_of_logics_shallow.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Tutorial/Embedding_of_logics_shallow")
+
+///|
 /// Tutorial/Embedding_of_logics_shallow.ml:1
 fn step_1() -> Unit {
   @printer.parse_as_prefix("Not")
@@ -33,151 +36,121 @@ fn step_5() -> Unit {
 ///|
 /// false_def
 fn step_6() -> Unit raise {
-  false_def_c.set(@define.define_(@term_syntax.parse_term("(False : (Num) -> Bool) == ((t : Num) => false)")))
+  thm_store.set("false_def", @define.define_(@term_syntax.parse_term("(False : (Num) -> Bool) == ((t : Num) => false)")))
 }
-
-///|
-let false_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("false_def")
 
 ///|
 /// `false_def`
 pub fn false_def() -> @kernel.Thm {
-  false_def_c.get()
+  thm_store.get("false_def")
 }
 
 ///|
 /// true_def
 fn step_7() -> Unit raise {
-  true_def_c.set(@define.define_(@term_syntax.parse_term("(True : (Num) -> Bool) == ((t : Num) => true)")))
+  thm_store.set("true_def", @define.define_(@term_syntax.parse_term("(True : (Num) -> Bool) == ((t : Num) => true)")))
 }
-
-///|
-let true_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("true_def")
 
 ///|
 /// `true_def`
 pub fn true_def() -> @kernel.Thm {
-  true_def_c.get()
+  thm_store.get("true_def")
 }
 
 ///|
 /// not_def
 fn step_8() -> Unit raise {
-  not_def_c.set(@define.define_(@term_syntax.parse_term("(Not : ((Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool)) == ((t : Num) => !p(t))")))
+  thm_store.set("not_def", @define.define_(@term_syntax.parse_term("(Not : ((Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool)) == ((t : Num) => !p(t))")))
 }
-
-///|
-let not_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("not_def")
 
 ///|
 /// `not_def`
 pub fn not_def() -> @kernel.Thm {
-  not_def_c.get()
+  thm_store.get("not_def")
 }
 
 ///|
 /// and_def
 fn step_9() -> Unit raise {
-  and_def_c.set(@define.define_(@term_syntax.parse_term("(op_amp_amp : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool), (q : (Num) -> Bool)) == ((t : Num) => p(t) && q(t))")))
+  thm_store.set("and_def", @define.define_(@term_syntax.parse_term("(op_amp_amp : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool), (q : (Num) -> Bool)) == ((t : Num) => p(t) && q(t))")))
 }
-
-///|
-let and_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("and_def")
 
 ///|
 /// `and_def`
 pub fn and_def() -> @kernel.Thm {
-  and_def_c.get()
+  thm_store.get("and_def")
 }
 
 ///|
 /// or_def
 fn step_10() -> Unit raise {
-  or_def_c.set(@define.define_(@term_syntax.parse_term("(op_bar_bar : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool), (q : (Num) -> Bool)) == ((t : Num) => p(t) || q(t))")))
+  thm_store.set("or_def", @define.define_(@term_syntax.parse_term("(op_bar_bar : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool), (q : (Num) -> Bool)) == ((t : Num) => p(t) || q(t))")))
 }
-
-///|
-let or_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("or_def")
 
 ///|
 /// `or_def`
 pub fn or_def() -> @kernel.Thm {
-  or_def_c.get()
+  thm_store.get("or_def")
 }
 
 ///|
 /// imp_def
 fn step_11() -> Unit raise {
-  imp_def_c.set(@define.define_(@term_syntax.parse_term("(op_minus_minus_gt : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool), (q : (Num) -> Bool)) == ((t : Num) => p(t) → q(t))")))
+  thm_store.set("imp_def", @define.define_(@term_syntax.parse_term("(op_minus_minus_gt : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool), (q : (Num) -> Bool)) == ((t : Num) => p(t) → q(t))")))
 }
-
-///|
-let imp_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("imp_def")
 
 ///|
 /// `imp_def`
 pub fn imp_def() -> @kernel.Thm {
-  imp_def_c.get()
+  thm_store.get("imp_def")
 }
 
 ///|
 /// iff_def
 fn step_12() -> Unit raise {
-  iff_def_c.set(@define.define_(@term_syntax.parse_term("(op_lt_minus_gt : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool), (q : (Num) -> Bool)) == ((t : Num) => p(t) == q(t))")))
+  thm_store.set("iff_def", @define.define_(@term_syntax.parse_term("(op_lt_minus_gt : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool), (q : (Num) -> Bool)) == ((t : Num) => p(t) == q(t))")))
 }
-
-///|
-let iff_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iff_def")
 
 ///|
 /// `iff_def`
 pub fn iff_def() -> @kernel.Thm {
-  iff_def_c.get()
+  thm_store.get("iff_def")
 }
 
 ///|
 /// forever
 fn step_13() -> Unit raise {
-  forever_c.set(@define.define_(@term_syntax.parse_term("(forever : ((Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool)) == ((t : Num) => ∀ t' : Num, t <= t' → p(t'))")))
+  thm_store.set("forever", @define.define_(@term_syntax.parse_term("(forever : ((Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool)) == ((t : Num) => ∀ t' : Num, t <= t' → p(t'))")))
 }
-
-///|
-let forever_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("forever")
 
 ///|
 /// `forever`
 pub fn forever() -> @kernel.Thm {
-  forever_c.get()
+  thm_store.get("forever")
 }
 
 ///|
 /// sometime
 fn step_14() -> Unit raise {
-  sometime_c.set(@define.define_(@term_syntax.parse_term("(sometime : ((Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool)) == ((t : Num) => ∃ t' : Num, t <= t' && p(t'))")))
+  thm_store.set("sometime", @define.define_(@term_syntax.parse_term("(sometime : ((Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool)) == ((t : Num) => ∃ t' : Num, t <= t' && p(t'))")))
 }
-
-///|
-let sometime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sometime")
 
 ///|
 /// `sometime`
 pub fn sometime() -> @kernel.Thm {
-  sometime_c.get()
+  thm_store.get("sometime")
 }
 
 ///|
 /// next
 fn step_15() -> Unit raise {
-  next_c.set(@define.define_(@term_syntax.parse_term("(next : ((Num) -> _, Num) -> _)((p : (Num) -> _)) == ((t : Num) => p(t + 1))")))
+  thm_store.set("next", @define.define_(@term_syntax.parse_term("(next : ((Num) -> _, Num) -> _)((p : (Num) -> _)) == ((t : Num) => p(t + 1))")))
 }
-
-///|
-let next_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("next")
 
 ///|
 /// `next`
 pub fn next() -> @kernel.Thm {
-  next_c.get()
+  thm_store.get("next")
 }
 
 ///|
@@ -189,16 +162,13 @@ fn step_16() -> Unit {
 ///|
 /// until
 fn step_17() -> Unit raise {
-  until_c.set(@define.define_(@term_syntax.parse_term("(until : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool), (q : (Num) -> Bool)) == ((t : Num) => ∃ t' : Num, t <= t' && (∀ t'' : Num, t <= t'' && t'' < t' → p(t'')) && q(t'))")))
+  thm_store.set("until", @define.define_(@term_syntax.parse_term("(until : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((p : (Num) -> Bool), (q : (Num) -> Bool)) == ((t : Num) => ∃ t' : Num, t <= t' && (∀ t'' : Num, t <= t'' && t'' < t' → p(t'')) && q(t'))")))
 }
-
-///|
-let until_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("until")
 
 ///|
 /// `until`
 pub fn until() -> @kernel.Thm {
-  until_c.get()
+  thm_store.get("until")
 }
 
 ///|

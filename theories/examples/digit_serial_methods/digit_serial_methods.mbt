@@ -1,6 +1,9 @@
 // Translated from upstream Examples/digit_serial_methods.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/digit_serial_methods")
+
+///|
 /// THEOREM_V_1
 fn step_1() -> Unit raise {
   let t50 = @meson.asm_meson_tac(@list.List([@real.real_abs_pos()]))
@@ -62,31 +65,25 @@ fn step_1() -> Unit raise {
   })
   let t1 = @simp.rewrite_tac(@list.List([@arith.ge(), @realax.real_gt(), @realax.real_gt(), @arith.le_0()]))
   let t51 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1), @tactics.strip_tac), t5), t6), t7), @tactics.conj_tac), t17), t18), @nums.induct_tac), t19), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), @tactics.conj_tac), t26), t31), t32), t34), @tactics.conj_tac), t35), t37), @tactics.conj_tac), t41), t42), t43), t44), t45), t46), t48), t49), t50)
-  theorem_v_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ V : Real, ∀ beta : (Num) -> Real, ∀ omega : (Num) -> Real, ∀ DSF : (Num, Real) -> Real, ∀ B : (Num) -> Real, ∀ H : (Num) -> Real, ∀ v : (Num) -> Real, ∀ Tl : (Num) -> Real, ∀ Tp : (Num) -> Real, ∀ PSI : (Num, (Real, Real)) -> Real, ∀ psi : (Num, (Real, Real)) -> Real, ∀ tau : (Num, Real) -> Real, ∀ taup : (Num, Real) -> Real, real_of_num(0) <= V && (∀ i : Num, i >= 0 → beta(i) > real_of_num(0)) && (∀ i : Num, i >= 1 → (∀ x : Real, abs(x - DSF(i, x)) <= omega(i))) && (∀ i : Num, i >= 0 → abs(psi(i, (V, Tl(i)))) <= PSI(i, (V, abs(Tl(i))))) && (∀ i : Num, ∀ x : Real, ∀ y : Real, real_of_num(0) <= x && x <= y → PSI(i, (V, x)) <= PSI(i, (V, y))) && (∀ u : Real, tau(0, u) == u) && (∀ i : Num, ∀ u : Real, tau(i + 1, u) == beta(i + 1) * (PSI(i, (u, tau(i, u))) * tau(i, u)) + omega(i + 1)) && (∀ i : Num, ∀ u : Real, taup(i, u) == (real_of_num(1) + PSI(i, (u, tau(i, u)))) * tau(i, u)) && B(0) == real_of_num(1) && H(0) == real_of_num(0) && Tl(0) == V && (∀ i : Num, Tp(i) == (real_of_num(1) + psi(i, (V, Tl(i)))) * Tl(i)) && (∀ i : Num, v(i + 1) == DSF(i + 1, beta(i + 1) * Tp(i))) && (∀ i : Num, B(i + 1) == beta(i + 1) * B(i)) && (∀ i : Num, H(i + 1) == H(i) + v(i + 1) / B(i + 1)) && (∀ i : Num, Tl(i + 1) == beta(i + 1) * Tl(i) - v(i + 1)) → (∀ i : Num, V == H(i) + Tl(i) / B(i)) && (∀ i : Num, i >= 0 → abs(Tl(i)) <= tau(i, V)) && (∀ i : Num, i >= 0 → abs(Tp(i)) <= taup(i, V))"), t51))
+  thm_store.set("THEOREM_V_1", @tactics.prove(@term_syntax.parse_term("∀ V : Real, ∀ beta : (Num) -> Real, ∀ omega : (Num) -> Real, ∀ DSF : (Num, Real) -> Real, ∀ B : (Num) -> Real, ∀ H : (Num) -> Real, ∀ v : (Num) -> Real, ∀ Tl : (Num) -> Real, ∀ Tp : (Num) -> Real, ∀ PSI : (Num, (Real, Real)) -> Real, ∀ psi : (Num, (Real, Real)) -> Real, ∀ tau : (Num, Real) -> Real, ∀ taup : (Num, Real) -> Real, real_of_num(0) <= V && (∀ i : Num, i >= 0 → beta(i) > real_of_num(0)) && (∀ i : Num, i >= 1 → (∀ x : Real, abs(x - DSF(i, x)) <= omega(i))) && (∀ i : Num, i >= 0 → abs(psi(i, (V, Tl(i)))) <= PSI(i, (V, abs(Tl(i))))) && (∀ i : Num, ∀ x : Real, ∀ y : Real, real_of_num(0) <= x && x <= y → PSI(i, (V, x)) <= PSI(i, (V, y))) && (∀ u : Real, tau(0, u) == u) && (∀ i : Num, ∀ u : Real, tau(i + 1, u) == beta(i + 1) * (PSI(i, (u, tau(i, u))) * tau(i, u)) + omega(i + 1)) && (∀ i : Num, ∀ u : Real, taup(i, u) == (real_of_num(1) + PSI(i, (u, tau(i, u)))) * tau(i, u)) && B(0) == real_of_num(1) && H(0) == real_of_num(0) && Tl(0) == V && (∀ i : Num, Tp(i) == (real_of_num(1) + psi(i, (V, Tl(i)))) * Tl(i)) && (∀ i : Num, v(i + 1) == DSF(i + 1, beta(i + 1) * Tp(i))) && (∀ i : Num, B(i + 1) == beta(i + 1) * B(i)) && (∀ i : Num, H(i + 1) == H(i) + v(i + 1) / B(i + 1)) && (∀ i : Num, Tl(i + 1) == beta(i + 1) * Tl(i) - v(i + 1)) → (∀ i : Num, V == H(i) + Tl(i) / B(i)) && (∀ i : Num, i >= 0 → abs(Tl(i)) <= tau(i, V)) && (∀ i : Num, i >= 0 → abs(Tp(i)) <= taup(i, V))"), t51))
 }
-
-///|
-let theorem_v_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("THEOREM_V_1")
 
 ///|
 /// `THEOREM_V_1`
 pub fn theorem_v_1() -> @kernel.Thm {
-  theorem_v_1_c.get()
+  thm_store.get("THEOREM_V_1")
 }
 
 ///|
 /// posynomial
 fn step_2() -> Unit raise {
-  posynomial_c.set(@pair.new_definition(@term_syntax.parse_term("(posynomial : ((Real) -> Real) -> Bool)((p : (Real) -> Real)) == (∃ c : (Num) -> Real, ∃ n : (Num) -> Real, ∃ k : Num, (∀ i : Num, 1 <= i && i <= k → c(i) > real_of_num(0) && integer(n(i))) && (∀ v : Real, real_of_num(0) < v → sum(op_dot_dot(1, k), (i : Num) => c(i) * rpow(v, n(i))) == p(v)))")))
+  thm_store.set("posynomial", @pair.new_definition(@term_syntax.parse_term("(posynomial : ((Real) -> Real) -> Bool)((p : (Real) -> Real)) == (∃ c : (Num) -> Real, ∃ n : (Num) -> Real, ∃ k : Num, (∀ i : Num, 1 <= i && i <= k → c(i) > real_of_num(0) && integer(n(i))) && (∀ v : Real, real_of_num(0) < v → sum(op_dot_dot(1, k), (i : Num) => c(i) * rpow(v, n(i))) == p(v)))")))
 }
-
-///|
-let posynomial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("posynomial")
 
 ///|
 /// `posynomial`
 pub fn posynomial() -> @kernel.Thm {
-  posynomial_c.get()
+  thm_store.get("posynomial")
 }
 
 ///|
@@ -102,16 +99,13 @@ fn step_3() -> Unit raise {
     }
   }, @list.List([@term_syntax.parse_term("(i : Num) => real_of_num(1)"), t56, t55]))
   let t59 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([posynomial()])), t57), t58), @int.arith_tac)
-  posynomial_0_c.set(@tactics.prove(@term_syntax.parse_term("posynomial((v : Real) => real_of_num(0))"), t59))
+  thm_store.set("POSYNOMIAL_0", @tactics.prove(@term_syntax.parse_term("posynomial((v : Real) => real_of_num(0))"), t59))
 }
-
-///|
-let posynomial_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_0")
 
 ///|
 /// `POSYNOMIAL_0`
 pub fn posynomial_0() -> @kernel.Thm {
-  posynomial_0_c.get()
+  thm_store.get("POSYNOMIAL_0")
 }
 
 ///|
@@ -127,16 +121,13 @@ fn step_4() -> Unit raise {
     }
   }, @list.List([@term_syntax.parse_term("(i : Num) => real_of_num(1)"), t64, t63]))
   let t67 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([posynomial()])), t65), t66), @calc_rat.real_arith_tac)
-  posynomial_1_c.set(@tactics.prove(@term_syntax.parse_term("posynomial((v : Real) => real_of_num(1))"), t67))
+  thm_store.set("POSYNOMIAL_1", @tactics.prove(@term_syntax.parse_term("posynomial((v : Real) => real_of_num(1))"), t67))
 }
-
-///|
-let posynomial_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_1")
 
 ///|
 /// `POSYNOMIAL_1`
 pub fn posynomial_1() -> @kernel.Thm {
-  posynomial_1_c.get()
+  thm_store.get("POSYNOMIAL_1")
 }
 
 ///|
@@ -163,16 +154,13 @@ fn step_5() -> Unit raise {
     }
   }))
   let t83 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t74), t75), t79), t80), t81), t82)
-  posynomial_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, ∀ c : Real, posynomial(p) && real_of_num(0) < c → posynomial((v : Real) => c * p(v))"), t83))
+  thm_store.set("POSYNOMIAL_CMUL", @tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, ∀ c : Real, posynomial(p) && real_of_num(0) < c → posynomial((v : Real) => c * p(v))"), t83))
 }
-
-///|
-let posynomial_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_CMUL")
 
 ///|
 /// `POSYNOMIAL_CMUL`
 pub fn posynomial_cmul() -> @kernel.Thm {
-  posynomial_cmul_c.get()
+  thm_store.get("POSYNOMIAL_CMUL")
 }
 
 ///|
@@ -196,16 +184,13 @@ fn step_6() -> Unit raise {
   let t85 = @simp.asm_rewrite_tac(@list.List([posynomial_0()]))
   let t84 = @tactics.repeat_tac(@tactics.strip_tac)
   let t96 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(0) <= (c : Real)) == (c == real_of_num(0) || real_of_num(0) < c)"))])), t84), t85), t93), t94), t95)
-  posynomial_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, real_of_num(0) <= c → posynomial((v : Real) => c)"), t96))
+  thm_store.set("POSYNOMIAL_CONST", @tactics.prove(@term_syntax.parse_term("∀ c : Real, real_of_num(0) <= c → posynomial((v : Real) => c)"), t96))
 }
-
-///|
-let posynomial_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_CONST")
 
 ///|
 /// `POSYNOMIAL_CONST`
 pub fn posynomial_const() -> @kernel.Thm {
-  posynomial_const_c.get()
+  thm_store.get("POSYNOMIAL_CONST")
 }
 
 ///|
@@ -237,16 +222,13 @@ fn step_7() -> Unit raise {
     }
   }))
   let t116 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t103), t104), t105), t106), t110), t111), t112), t113), t114), t115)
-  posynomial_vpowmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, ∀ n : Real, posynomial(p) && integer(n) → posynomial((v : Real) => p(v) * rpow(v, n))"), t116))
+  thm_store.set("POSYNOMIAL_VPOWMUL", @tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, ∀ n : Real, posynomial(p) && integer(n) → posynomial((v : Real) => p(v) * rpow(v, n))"), t116))
 }
-
-///|
-let posynomial_vpowmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_VPOWMUL")
 
 ///|
 /// `POSYNOMIAL_VPOWMUL`
 pub fn posynomial_vpowmul() -> @kernel.Thm {
-  posynomial_vpowmul_c.get()
+  thm_store.get("POSYNOMIAL_VPOWMUL")
 }
 
 ///|
@@ -256,16 +238,13 @@ fn step_8() -> Unit raise {
   let t117 = @term_syntax.parse_term("real_of_num(1)")
   let t118 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Real) -> Real)"), t117]), posynomial_vpowmul()))
   let t120 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t118), t119)
-  posynomial_vmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, posynomial(p) → posynomial((v : Real) => p(v) * v)"), t120))
+  thm_store.set("POSYNOMIAL_VMUL", @tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, posynomial(p) → posynomial((v : Real) => p(v) * v)"), t120))
 }
-
-///|
-let posynomial_vmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_VMUL")
 
 ///|
 /// `POSYNOMIAL_VMUL`
 pub fn posynomial_vmul() -> @kernel.Thm {
-  posynomial_vmul_c.get()
+  thm_store.get("POSYNOMIAL_VMUL")
 }
 
 ///|
@@ -275,16 +254,13 @@ fn step_9() -> Unit raise {
   let t121 = @term_syntax.parse_term("-real_of_num(1)")
   let t122 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Real) -> Real)"), t121]), posynomial_vpowmul()))
   let t124 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t122), t123)
-  posynomial_vdiv_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, posynomial(p) → posynomial((v : Real) => p(v) / v)"), t124))
+  thm_store.set("POSYNOMIAL_VDIV", @tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, posynomial(p) → posynomial((v : Real) => p(v) / v)"), t124))
 }
-
-///|
-let posynomial_vdiv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_VDIV")
 
 ///|
 /// `POSYNOMIAL_VDIV`
 pub fn posynomial_vdiv() -> @kernel.Thm {
-  posynomial_vdiv_c.get()
+  thm_store.get("POSYNOMIAL_VDIV")
 }
 
 ///|
@@ -305,16 +281,13 @@ fn step_10() -> Unit raise {
       }
     })(x131))
   }, @list.List([@equal.gsym(@realax.real_mul_lid())])), t132), t133)
-  posynomial_v_c.set(@tactics.prove(@term_syntax.parse_term("posynomial((v : Real) => v)"), t134))
+  thm_store.set("POSYNOMIAL_V", @tactics.prove(@term_syntax.parse_term("posynomial((v : Real) => v)"), t134))
 }
-
-///|
-let posynomial_v_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_V")
 
 ///|
 /// `POSYNOMIAL_V`
 pub fn posynomial_v() -> @kernel.Thm {
-  posynomial_v_c.get()
+  thm_store.get("POSYNOMIAL_V")
 }
 
 ///|
@@ -342,16 +315,13 @@ fn step_11() -> Unit raise {
   let t138 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(c1 : (Num) -> Real)"), t137, t136]))
   let t135 = @simp.rewrite_tac(@list.List([posynomial(), @theorems.imp_conj(), @theorems.left_imp_exists_thm()]))
   let t156 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t135), t138), @tactics.disch_tac), @tactics.disch_tac), t141), @tactics.disch_tac), @tactics.disch_tac), t142), t143), t144), t145), @tactics.conj_tac), t155)
-  posynomial_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, ∀ q : (Real) -> Real, posynomial(p) && posynomial(q) → posynomial((v : Real) => p(v) + q(v))"), t156))
+  thm_store.set("POSYNOMIAL_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, ∀ q : (Real) -> Real, posynomial(p) && posynomial(q) → posynomial((v : Real) => p(v) + q(v))"), t156))
 }
-
-///|
-let posynomial_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_ADD")
 
 ///|
 /// `POSYNOMIAL_ADD`
 pub fn posynomial_add() -> @kernel.Thm {
-  posynomial_add_c.get()
+  thm_store.get("POSYNOMIAL_ADD")
 }
 
 ///|
@@ -360,16 +330,13 @@ fn step_12() -> Unit raise {
   let t158 = @simp.simp_tac(@list.List([@iterate.sum_clauses(), posynomial_0(), posynomial_add(), @sets.forall_in_insert(), @class.eta_ax()]))
   let t157 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t159 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()])), t157), t158)
-  posynomial_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : (A) -> Bool, ∀ p : (Real, A) -> Real, FINITE(k) && (∀ i : A, IN(i, k) → posynomial((v : Real) => p(v, i))) → posynomial((v : Real) => sum(k, p(v)))"), t159))
+  thm_store.set("POSYNOMIAL_SUM", @tactics.prove(@term_syntax.parse_term("∀ k : (A) -> Bool, ∀ p : (Real, A) -> Real, FINITE(k) && (∀ i : A, IN(i, k) → posynomial((v : Real) => p(v, i))) → posynomial((v : Real) => sum(k, p(v)))"), t159))
 }
-
-///|
-let posynomial_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_SUM")
 
 ///|
 /// `POSYNOMIAL_SUM`
 pub fn posynomial_sum() -> @kernel.Thm {
-  posynomial_sum_c.get()
+  thm_store.get("POSYNOMIAL_SUM")
 }
 
 ///|
@@ -406,16 +373,13 @@ fn step_13() -> Unit raise {
     })(x166))
   }, @list.List([@equal.conv_rule(@equal.rand_conv(@equal.once_depth_conv(@equal.sym_conv)), t167)]))
   let t185 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t168), @tactics.strip_tac), t169), t170), t171), t172), t173), t174), t175), t176), t177), t178), t179), t180), t181), t182), t183), t184)
-  posynomial_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, ∀ q : (Real) -> Real, posynomial(p) && posynomial(q) → posynomial((v : Real) => p(v) * q(v))"), t185))
+  thm_store.set("POSYNOMIAL_MUL", @tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, ∀ q : (Real) -> Real, posynomial(p) && posynomial(q) → posynomial((v : Real) => p(v) * q(v))"), t185))
 }
-
-///|
-let posynomial_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSYNOMIAL_MUL")
 
 ///|
 /// `POSYNOMIAL_MUL`
 pub fn posynomial_mul() -> @kernel.Thm {
-  posynomial_mul_c.get()
+  thm_store.get("POSYNOMIAL_MUL")
 }
 
 ///|
@@ -458,16 +422,13 @@ fn step_14() -> Unit raise {
   let t187 = @term_syntax.parse_term("(n : (Num) -> Real)")
   let t188 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(c : (Num) -> Real)"), t187, t186]))
   let t213 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([posynomial(), @theorems.left_imp_exists_thm(), @realax.real_gt()]))), t188), t195), t203), t204), t205), t206), t207), t208), @tactics.strip_tac), t209), t210), t211), t212)
-  real_convex_on_posynomial_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, posynomial(p) → real_convex_on(p, {(x : Real) | x > real_of_num(0)})"), t213))
+  thm_store.set("REAL_CONVEX_ON_POSYNOMIAL", @tactics.prove(@term_syntax.parse_term("∀ p : (Real) -> Real, posynomial(p) → real_convex_on(p, {(x : Real) | x > real_of_num(0)})"), t213))
 }
-
-///|
-let real_convex_on_posynomial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_CONVEX_ON_POSYNOMIAL")
 
 ///|
 /// `REAL_CONVEX_ON_POSYNOMIAL`
 pub fn real_convex_on_posynomial() -> @kernel.Thm {
-  real_convex_on_posynomial_c.get()
+  thm_store.get("REAL_CONVEX_ON_POSYNOMIAL")
 }
 
 ///|
@@ -552,16 +513,13 @@ fn step_15() -> Unit raise {
   })
   let t214 = @tactics.repeat_tac(@tactics.gen_tac)
   let t274 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_gt(), @realax.real_ge(), @arith.gt(), @arith.ge(), @arith.le_0()])), t214), @tactics.strip_tac), t220), t221), @tactics.disch_tac), t225), t237), t241), t261), t262), t263), t264), t267), t268), t269), t273)
-  corollary_v_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ V : Real, ∀ beta : (Num) -> Real, ∀ omega : (Num) -> Real, ∀ DSF : (Num, Real) -> Real, ∀ B : (Num) -> Real, ∀ H : (Num) -> Real, ∀ v : (Num) -> Real, ∀ Tl : (Num) -> Real, ∀ Tp : (Num) -> Real, ∀ PSI : (Num, (Real, Real)) -> Real, ∀ psi : (Num, (Real, Real)) -> Real, ∀ tau : (Num, Real) -> Real, ∀ taup : (Num, Real) -> Real, real_of_num(0) < V && (∀ i : Num, i >= 0 → beta(i) > real_of_num(0)) && (∀ i : Num, i >= 1 → (∀ x : Real, abs(x - DSF(i, x)) <= omega(i))) && (∀ i : Num, i >= 0 → abs(psi(i, (V, Tl(i)))) <= PSI(i, (V, abs(Tl(i))))) && (∀ i : Num, ∀ x : Real, ∀ y : Real, real_of_num(0) <= x && x <= y → PSI(i, (V, x)) <= PSI(i, (V, y))) && (∀ u : Real, tau(0, u) == u) && (∀ i : Num, ∀ u : Real, tau(i + 1, u) == beta(i + 1) * (PSI(i, (u, tau(i, u))) * tau(i, u)) + omega(i + 1)) && (∀ i : Num, ∀ u : Real, taup(i, u) == (real_of_num(1) + PSI(i, (u, tau(i, u)))) * tau(i, u)) && B(0) == real_of_num(1) && H(0) == real_of_num(0) && Tl(0) == V && (∀ i : Num, Tp(i) == (real_of_num(1) + psi(i, (V, Tl(i)))) * Tl(i)) && (∀ i : Num, v(i + 1) == DSF(i + 1, beta(i + 1) * Tp(i))) && (∀ i : Num, B(i + 1) == beta(i + 1) * B(i)) && (∀ i : Num, H(i + 1) == H(i) + v(i + 1) / B(i + 1)) && (∀ i : Num, Tl(i + 1) == beta(i + 1) * Tl(i) - v(i + 1)) && (∀ i : Num, ∀ p : (Real) -> Real, i >= 0 && posynomial(p) → posynomial((v : Real) => PSI(i, (v, p(v))))) → (∀ a : Real, ∀ b : Real, SUBSET(real_interval([(a, b)]), {(x : Real) | x > real_of_num(0)}) → (∀ i : Num, ∀ u : Real, IN(u, real_interval([(a, b)])) → tau(i, u) <= max(tau(i, a), tau(i, b)) && taup(i, u) <= max(taup(i, a), taup(i, b))))"), t274))
+  thm_store.set("COROLLARY_V_3", @tactics.prove(@term_syntax.parse_term("∀ V : Real, ∀ beta : (Num) -> Real, ∀ omega : (Num) -> Real, ∀ DSF : (Num, Real) -> Real, ∀ B : (Num) -> Real, ∀ H : (Num) -> Real, ∀ v : (Num) -> Real, ∀ Tl : (Num) -> Real, ∀ Tp : (Num) -> Real, ∀ PSI : (Num, (Real, Real)) -> Real, ∀ psi : (Num, (Real, Real)) -> Real, ∀ tau : (Num, Real) -> Real, ∀ taup : (Num, Real) -> Real, real_of_num(0) < V && (∀ i : Num, i >= 0 → beta(i) > real_of_num(0)) && (∀ i : Num, i >= 1 → (∀ x : Real, abs(x - DSF(i, x)) <= omega(i))) && (∀ i : Num, i >= 0 → abs(psi(i, (V, Tl(i)))) <= PSI(i, (V, abs(Tl(i))))) && (∀ i : Num, ∀ x : Real, ∀ y : Real, real_of_num(0) <= x && x <= y → PSI(i, (V, x)) <= PSI(i, (V, y))) && (∀ u : Real, tau(0, u) == u) && (∀ i : Num, ∀ u : Real, tau(i + 1, u) == beta(i + 1) * (PSI(i, (u, tau(i, u))) * tau(i, u)) + omega(i + 1)) && (∀ i : Num, ∀ u : Real, taup(i, u) == (real_of_num(1) + PSI(i, (u, tau(i, u)))) * tau(i, u)) && B(0) == real_of_num(1) && H(0) == real_of_num(0) && Tl(0) == V && (∀ i : Num, Tp(i) == (real_of_num(1) + psi(i, (V, Tl(i)))) * Tl(i)) && (∀ i : Num, v(i + 1) == DSF(i + 1, beta(i + 1) * Tp(i))) && (∀ i : Num, B(i + 1) == beta(i + 1) * B(i)) && (∀ i : Num, H(i + 1) == H(i) + v(i + 1) / B(i + 1)) && (∀ i : Num, Tl(i + 1) == beta(i + 1) * Tl(i) - v(i + 1)) && (∀ i : Num, ∀ p : (Real) -> Real, i >= 0 && posynomial(p) → posynomial((v : Real) => PSI(i, (v, p(v))))) → (∀ a : Real, ∀ b : Real, SUBSET(real_interval([(a, b)]), {(x : Real) | x > real_of_num(0)}) → (∀ i : Num, ∀ u : Real, IN(u, real_interval([(a, b)])) → tau(i, u) <= max(tau(i, a), tau(i, b)) && taup(i, u) <= max(taup(i, a), taup(i, b))))"), t274))
 }
-
-///|
-let corollary_v_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COROLLARY_V_3")
 
 ///|
 /// `COROLLARY_V_3`
 pub fn corollary_v_3() -> @kernel.Thm {
-  corollary_v_3_c.get()
+  thm_store.get("COROLLARY_V_3")
 }
 
 ///|
@@ -610,16 +568,13 @@ fn step_16() -> Unit raise {
   })
   let t275 = @tactics.repeat_tac(@tactics.gen_tac)
   let t310 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_gt(), @realax.real_ge(), @arith.gt(), @arith.ge(), @arith.le_0()])), t275), @tactics.strip_tac), t281), t282), @tactics.conj_tac), t309)
-  full_corollary_c.set(@tactics.prove(@term_syntax.parse_term("∀ V : Real, ∀ beta : (Num) -> Real, ∀ omega : (Num) -> Real, ∀ DSF : (Num, Real) -> Real, ∀ B : (Num) -> Real, ∀ H : (Num) -> Real, ∀ v : (Num) -> Real, ∀ Tl : (Num) -> Real, ∀ Tp : (Num) -> Real, ∀ PSI : (Num, (Real, Real)) -> Real, ∀ psi : (Num, (Real, Real)) -> Real, ∀ tau : (Num, Real) -> Real, ∀ taup : (Num, Real) -> Real, real_of_num(0) < V && (∀ i : Num, i >= 0 → beta(i) > real_of_num(0)) && (∀ i : Num, i >= 1 → (∀ x : Real, abs(x - DSF(i, x)) <= omega(i))) && (∀ i : Num, i >= 0 → abs(psi(i, (V, Tl(i)))) <= PSI(i, (V, abs(Tl(i))))) && (∀ i : Num, ∀ x : Real, ∀ y : Real, real_of_num(0) <= x && x <= y → PSI(i, (V, x)) <= PSI(i, (V, y))) && (∀ u : Real, tau(0, u) == u) && (∀ i : Num, ∀ u : Real, tau(i + 1, u) == beta(i + 1) * (PSI(i, (u, tau(i, u))) * tau(i, u)) + omega(i + 1)) && (∀ i : Num, ∀ u : Real, taup(i, u) == (real_of_num(1) + PSI(i, (u, tau(i, u)))) * tau(i, u)) && B(0) == real_of_num(1) && H(0) == real_of_num(0) && Tl(0) == V && (∀ i : Num, Tp(i) == (real_of_num(1) + psi(i, (V, Tl(i)))) * Tl(i)) && (∀ i : Num, v(i + 1) == DSF(i + 1, beta(i + 1) * Tp(i))) && (∀ i : Num, B(i + 1) == beta(i + 1) * B(i)) && (∀ i : Num, H(i + 1) == H(i) + v(i + 1) / B(i + 1)) && (∀ i : Num, Tl(i + 1) == beta(i + 1) * Tl(i) - v(i + 1)) && (∀ i : Num, ∀ p : (Real) -> Real, i >= 0 && posynomial(p) → posynomial((v : Real) => PSI(i, (v, p(v))))) → (∀ i : Num, V == H(i) + Tl(i) / B(i)) && (∀ i : Num, abs(Tl(i)) <= tau(i, V)) && (∀ i : Num, abs(Tp(i)) <= taup(i, V)) && (∀ a : Real, ∀ b : Real, SUBSET(real_interval([(a, b)]), {(x : Real) | x > real_of_num(0)}) → (∀ i : Num, ∀ u : Real, IN(u, real_interval([(a, b)])) → tau(i, u) <= max(tau(i, a), tau(i, b)) && taup(i, u) <= max(taup(i, a), taup(i, b))))"), t310))
+  thm_store.set("FULL_COROLLARY", @tactics.prove(@term_syntax.parse_term("∀ V : Real, ∀ beta : (Num) -> Real, ∀ omega : (Num) -> Real, ∀ DSF : (Num, Real) -> Real, ∀ B : (Num) -> Real, ∀ H : (Num) -> Real, ∀ v : (Num) -> Real, ∀ Tl : (Num) -> Real, ∀ Tp : (Num) -> Real, ∀ PSI : (Num, (Real, Real)) -> Real, ∀ psi : (Num, (Real, Real)) -> Real, ∀ tau : (Num, Real) -> Real, ∀ taup : (Num, Real) -> Real, real_of_num(0) < V && (∀ i : Num, i >= 0 → beta(i) > real_of_num(0)) && (∀ i : Num, i >= 1 → (∀ x : Real, abs(x - DSF(i, x)) <= omega(i))) && (∀ i : Num, i >= 0 → abs(psi(i, (V, Tl(i)))) <= PSI(i, (V, abs(Tl(i))))) && (∀ i : Num, ∀ x : Real, ∀ y : Real, real_of_num(0) <= x && x <= y → PSI(i, (V, x)) <= PSI(i, (V, y))) && (∀ u : Real, tau(0, u) == u) && (∀ i : Num, ∀ u : Real, tau(i + 1, u) == beta(i + 1) * (PSI(i, (u, tau(i, u))) * tau(i, u)) + omega(i + 1)) && (∀ i : Num, ∀ u : Real, taup(i, u) == (real_of_num(1) + PSI(i, (u, tau(i, u)))) * tau(i, u)) && B(0) == real_of_num(1) && H(0) == real_of_num(0) && Tl(0) == V && (∀ i : Num, Tp(i) == (real_of_num(1) + psi(i, (V, Tl(i)))) * Tl(i)) && (∀ i : Num, v(i + 1) == DSF(i + 1, beta(i + 1) * Tp(i))) && (∀ i : Num, B(i + 1) == beta(i + 1) * B(i)) && (∀ i : Num, H(i + 1) == H(i) + v(i + 1) / B(i + 1)) && (∀ i : Num, Tl(i + 1) == beta(i + 1) * Tl(i) - v(i + 1)) && (∀ i : Num, ∀ p : (Real) -> Real, i >= 0 && posynomial(p) → posynomial((v : Real) => PSI(i, (v, p(v))))) → (∀ i : Num, V == H(i) + Tl(i) / B(i)) && (∀ i : Num, abs(Tl(i)) <= tau(i, V)) && (∀ i : Num, abs(Tp(i)) <= taup(i, V)) && (∀ a : Real, ∀ b : Real, SUBSET(real_interval([(a, b)]), {(x : Real) | x > real_of_num(0)}) → (∀ i : Num, ∀ u : Real, IN(u, real_interval([(a, b)])) → tau(i, u) <= max(tau(i, a), tau(i, b)) && taup(i, u) <= max(taup(i, a), taup(i, b))))"), t310))
 }
-
-///|
-let full_corollary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FULL_COROLLARY")
 
 ///|
 /// `FULL_COROLLARY`
 pub fn full_corollary() -> @kernel.Thm {
-  full_corollary_c.get()
+  thm_store.get("FULL_COROLLARY")
 }
 
 ///|
@@ -823,16 +778,13 @@ fn step_17() -> Unit raise {
   })
   let t311 = @simp.rewrite_tac(@list.List([@arith.ge(), @arith.le_0(), @realax.real_gt()]))
   let t467 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t311), @tactics.strip_tac), t315), t322), t326), t327), t328), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t332), t333), t335), t341), t347), t348), t361), t362), @tactics.ants_tac), t466)
-  bound_theorem_div_c.set(@tactics.prove(@term_syntax.parse_term("∀ beta : (Num) -> Real, ∀ Sigma : Real, ∀ omega : (Num) -> Real, ∀ B : (Num) -> Real, ∀ DSF : (Num, Real) -> Real, ∀ H : (Num) -> Real, ∀ R : (Num) -> Real, ∀ Tp : (Num) -> Real, ∀ X : Real, ∀ Y : Real, ∀ g : (Real) -> Real, ∀ sigma : (Real) -> Real, ∀ v : (Num) -> Real, (∀ i : Num, i >= 0 → beta(i) > real_of_num(0)) && real_of_num(1) / real_of_num(2) <= X && X < real_of_num(1) && real_of_num(1) <= Y && Y < real_of_num(2) && (∀ y : Real, real_of_num(1) <= y && y < real_of_num(2) → g(y) == (real_of_num(1) + sigma(y)) / y && abs(sigma(y)) <= Sigma) && (∀ i : Num, i >= 1 → (∀ x : Real, abs(x - DSF(i, x)) <= omega(i))) && B(0) == real_of_num(1) && H(0) == real_of_num(0) && R(0) == X && (∀ i : Num, Tp(i) == g(Y) * R(i)) && (∀ i : Num, v(i + 1) == DSF(i + 1, beta(i + 1) * Tp(i))) && (∀ i : Num, B(i + 1) == beta(i + 1) * B(i)) && (∀ i : Num, H(i + 1) == H(i) + v(i + 1) / B(i + 1)) && (∀ i : Num, R(i + 1) == beta(i + 1) * R(i) - v(i + 1) * Y) → (∃ tau : (Num, Real) -> Real, (∀ u : Real, tau(0, u) == u) && (∀ i : Num, ∀ u : Real, tau(i + 1, u) == beta(i + 1) * (Sigma * tau(i, u)) + omega(i + 1)) && (∀ i : Num, abs(X / Y - H(i)) <= max(tau(i, real_of_num(1) / real_of_num(4)), tau(i, real_of_num(1))) / B(i)))"), t467))
+  thm_store.set("BOUND_THEOREM_DIV", @tactics.prove(@term_syntax.parse_term("∀ beta : (Num) -> Real, ∀ Sigma : Real, ∀ omega : (Num) -> Real, ∀ B : (Num) -> Real, ∀ DSF : (Num, Real) -> Real, ∀ H : (Num) -> Real, ∀ R : (Num) -> Real, ∀ Tp : (Num) -> Real, ∀ X : Real, ∀ Y : Real, ∀ g : (Real) -> Real, ∀ sigma : (Real) -> Real, ∀ v : (Num) -> Real, (∀ i : Num, i >= 0 → beta(i) > real_of_num(0)) && real_of_num(1) / real_of_num(2) <= X && X < real_of_num(1) && real_of_num(1) <= Y && Y < real_of_num(2) && (∀ y : Real, real_of_num(1) <= y && y < real_of_num(2) → g(y) == (real_of_num(1) + sigma(y)) / y && abs(sigma(y)) <= Sigma) && (∀ i : Num, i >= 1 → (∀ x : Real, abs(x - DSF(i, x)) <= omega(i))) && B(0) == real_of_num(1) && H(0) == real_of_num(0) && R(0) == X && (∀ i : Num, Tp(i) == g(Y) * R(i)) && (∀ i : Num, v(i + 1) == DSF(i + 1, beta(i + 1) * Tp(i))) && (∀ i : Num, B(i + 1) == beta(i + 1) * B(i)) && (∀ i : Num, H(i + 1) == H(i) + v(i + 1) / B(i + 1)) && (∀ i : Num, R(i + 1) == beta(i + 1) * R(i) - v(i + 1) * Y) → (∃ tau : (Num, Real) -> Real, (∀ u : Real, tau(0, u) == u) && (∀ i : Num, ∀ u : Real, tau(i + 1, u) == beta(i + 1) * (Sigma * tau(i, u)) + omega(i + 1)) && (∀ i : Num, abs(X / Y - H(i)) <= max(tau(i, real_of_num(1) / real_of_num(4)), tau(i, real_of_num(1))) / B(i)))"), t467))
 }
-
-///|
-let bound_theorem_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUND_THEOREM_DIV")
 
 ///|
 /// `BOUND_THEOREM_DIV`
 pub fn bound_theorem_div() -> @kernel.Thm {
-  bound_theorem_div_c.get()
+  thm_store.get("BOUND_THEOREM_DIV")
 }
 
 ///|
@@ -1110,16 +1062,13 @@ fn step_18() -> Unit raise {
   })
   let t468 = @simp.rewrite_tac(@list.List([@arith.ge(), @arith.le_0(), @realax.real_gt()]))
   let t690 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t468), @tactics.strip_tac), t472), t479), t483), t484), t488), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t492), t493), t495), t501), t507), t508), t521), t522), @tactics.ants_tac), t689)
-  bound_theorem_sqrt_c.set(@tactics.prove(@term_syntax.parse_term("∀ beta : (Num) -> Real, ∀ Sigma : Real, ∀ omega : (Num) -> Real, ∀ B : (Num) -> Real, ∀ DSF : (Num, Real) -> Real, ∀ H : (Num) -> Real, ∀ R : (Num) -> Real, ∀ Tp : (Num) -> Real, ∀ X : Real, ∀ g : (Real) -> Real, ∀ sigma : (Real) -> Real, ∀ v : (Num) -> Real, (∀ i : Num, i >= 0 → beta(i) > real_of_num(0)) && real_of_num(1) / real_of_num(4) <= X && X < real_of_num(1) && (∀ x : Real, real_of_num(1) / real_of_num(4) <= x && x < real_of_num(1) → g(x) == (real_of_num(1) + sigma(x)) / sqrt(x) && abs(sigma(x)) <= Sigma) && (∀ i : Num, i >= 1 → (∀ x : Real, abs(x - DSF(i, x)) <= omega(i))) && B(0) == real_of_num(1) && H(0) == real_of_num(0) && R(0) == X / real_of_num(2) && (∀ i : Num, Tp(i) == (if i == 0 { real_of_num(2) } else { real_of_num(1) }) * (g(X) * R(i))) && (∀ i : Num, v(i + 1) == DSF(i + 1, beta(i + 1) * Tp(i))) && (∀ i : Num, B(i + 1) == beta(i + 1) * B(i)) && (∀ i : Num, H(i + 1) == H(i) + v(i + 1) / B(i + 1)) && (∀ i : Num, R(i + 1) == beta(i + 1) * R(i) - v(i + 1) * ((H(i + 1) + H(i)) / real_of_num(2))) → (∃ tau : (Num, Real) -> Real, (∀ u : Real, tau(0, u) == u) && (∀ i : Num, ∀ u : Real, tau(i + 1, u) == beta(i + 1) * ((if i == 0 { Sigma } else { Sigma + (real_of_num(1) + Sigma) * (tau(i, u) / (real_of_num(2) * (u * B(i)))) }) * tau(i, u)) + omega(i + 1)) && (∀ i : Num, abs(sqrt(X) - H(i)) <= max(tau(i, real_of_num(1) / real_of_num(2)), tau(i, real_of_num(1))) / B(i)))"), t690))
+  thm_store.set("BOUND_THEOREM_SQRT", @tactics.prove(@term_syntax.parse_term("∀ beta : (Num) -> Real, ∀ Sigma : Real, ∀ omega : (Num) -> Real, ∀ B : (Num) -> Real, ∀ DSF : (Num, Real) -> Real, ∀ H : (Num) -> Real, ∀ R : (Num) -> Real, ∀ Tp : (Num) -> Real, ∀ X : Real, ∀ g : (Real) -> Real, ∀ sigma : (Real) -> Real, ∀ v : (Num) -> Real, (∀ i : Num, i >= 0 → beta(i) > real_of_num(0)) && real_of_num(1) / real_of_num(4) <= X && X < real_of_num(1) && (∀ x : Real, real_of_num(1) / real_of_num(4) <= x && x < real_of_num(1) → g(x) == (real_of_num(1) + sigma(x)) / sqrt(x) && abs(sigma(x)) <= Sigma) && (∀ i : Num, i >= 1 → (∀ x : Real, abs(x - DSF(i, x)) <= omega(i))) && B(0) == real_of_num(1) && H(0) == real_of_num(0) && R(0) == X / real_of_num(2) && (∀ i : Num, Tp(i) == (if i == 0 { real_of_num(2) } else { real_of_num(1) }) * (g(X) * R(i))) && (∀ i : Num, v(i + 1) == DSF(i + 1, beta(i + 1) * Tp(i))) && (∀ i : Num, B(i + 1) == beta(i + 1) * B(i)) && (∀ i : Num, H(i + 1) == H(i) + v(i + 1) / B(i + 1)) && (∀ i : Num, R(i + 1) == beta(i + 1) * R(i) - v(i + 1) * ((H(i + 1) + H(i)) / real_of_num(2))) → (∃ tau : (Num, Real) -> Real, (∀ u : Real, tau(0, u) == u) && (∀ i : Num, ∀ u : Real, tau(i + 1, u) == beta(i + 1) * ((if i == 0 { Sigma } else { Sigma + (real_of_num(1) + Sigma) * (tau(i, u) / (real_of_num(2) * (u * B(i)))) }) * tau(i, u)) + omega(i + 1)) && (∀ i : Num, abs(sqrt(X) - H(i)) <= max(tau(i, real_of_num(1) / real_of_num(2)), tau(i, real_of_num(1))) / B(i)))"), t690))
 }
-
-///|
-let bound_theorem_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUND_THEOREM_SQRT")
 
 ///|
 /// `BOUND_THEOREM_SQRT`
 pub fn bound_theorem_sqrt() -> @kernel.Thm {
-  bound_theorem_sqrt_c.get()
+  thm_store.get("BOUND_THEOREM_SQRT")
 }
 
 ///|
@@ -1274,16 +1223,13 @@ fn step_21() -> Unit raise {
   let t736 = @term_syntax.parse_term("(i : Num) => real_of_num(5) / real_of_num(8)")
   let t737 = @term_syntax.parse_term("inv(pow(real_of_num(2), 9))")
   let t738 = @term_syntax.parse_term("(i : Num) => real_of_num(128)")
-  table_part_1_c.set(bounds_instatiation(bound_theorem_div())(t738)(t737)(t736)(4L)(4L))
+  thm_store.set("TABLE_PART_1", bounds_instatiation(bound_theorem_div())(t738)(t737)(t736)(4L)(4L))
 }
-
-///|
-let table_part_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TABLE_PART_1")
 
 ///|
 /// `TABLE_PART_1`
 pub fn table_part_1() -> @kernel.Thm {
-  table_part_1_c.get()
+  thm_store.get("TABLE_PART_1")
 }
 
 ///|
@@ -1292,16 +1238,13 @@ fn step_22() -> Unit raise {
   let t739 = @term_syntax.parse_term("(i : Num) => real_of_num(5) / real_of_num(8)")
   let t740 = @term_syntax.parse_term("inv(pow(real_of_num(2), 9))")
   let t741 = @term_syntax.parse_term("(i : Num) => if i == 2 { real_of_num(32) } else { real_of_num(128) }")
-  table_part_2_c.set(bounds_instatiation(bound_theorem_div())(t741)(t740)(t739)(4L)(4L))
+  thm_store.set("TABLE_PART_2", bounds_instatiation(bound_theorem_div())(t741)(t740)(t739)(4L)(4L))
 }
-
-///|
-let table_part_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TABLE_PART_2")
 
 ///|
 /// `TABLE_PART_2`
 pub fn table_part_2() -> @kernel.Thm {
-  table_part_2_c.get()
+  thm_store.get("TABLE_PART_2")
 }
 
 ///|
@@ -1310,16 +1253,13 @@ fn step_23() -> Unit raise {
   let t742 = @term_syntax.parse_term("(i : Num) => real_of_num(5) / real_of_num(8)")
   let t743 = @term_syntax.parse_term("inv(pow(real_of_num(2), 9))")
   let t744 = @term_syntax.parse_term("(i : Num) => real_of_num(128)")
-  table_part_3_c.set(bounds_instatiation(bound_theorem_sqrt())(t744)(t743)(t742)(4L)(4L))
+  thm_store.set("TABLE_PART_3", bounds_instatiation(bound_theorem_sqrt())(t744)(t743)(t742)(4L)(4L))
 }
-
-///|
-let table_part_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TABLE_PART_3")
 
 ///|
 /// `TABLE_PART_3`
 pub fn table_part_3() -> @kernel.Thm {
-  table_part_3_c.get()
+  thm_store.get("TABLE_PART_3")
 }
 
 ///|
@@ -1328,16 +1268,13 @@ fn step_24() -> Unit raise {
   let t745 = @term_syntax.parse_term("(i : Num) => real_of_num(5) / real_of_num(8)")
   let t746 = @term_syntax.parse_term("inv(pow(real_of_num(2), 9))")
   let t747 = @term_syntax.parse_term("(i : Num) => if i == 2 { real_of_num(32) } else { real_of_num(128) }")
-  table_part_4_c.set(bounds_instatiation(bound_theorem_sqrt())(t747)(t746)(t745)(4L)(4L))
+  thm_store.set("TABLE_PART_4", bounds_instatiation(bound_theorem_sqrt())(t747)(t746)(t745)(4L)(4L))
 }
-
-///|
-let table_part_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TABLE_PART_4")
 
 ///|
 /// `TABLE_PART_4`
 pub fn table_part_4() -> @kernel.Thm {
-  table_part_4_c.get()
+  thm_store.get("TABLE_PART_4")
 }
 
 ///|

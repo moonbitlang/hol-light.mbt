@@ -1,18 +1,18 @@
 // Translated from upstream 100/morley.ml; edit this file directly.
 
 ///|
-/// reflect2d
-fn step_1() -> Unit raise {
-  reflect2d_c.set(@pair.new_definition(@term_syntax.parse_term("(reflect2d : (Real, Cart[Real, 2]) -> Cart[Real, 2])((t : Real)) == o(rotate2d(t), o(cnj, rotate2d(-t)))")))
-}
+let thm_store : @theory.Store = @theory.store("100/morley")
 
 ///|
-let reflect2d_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reflect2d")
+/// reflect2d
+fn step_1() -> Unit raise {
+  thm_store.set("reflect2d", @pair.new_definition(@term_syntax.parse_term("(reflect2d : (Real, Cart[Real, 2]) -> Cart[Real, 2])((t : Real)) == o(rotate2d(t), o(cnj, rotate2d(-t)))")))
+}
 
 ///|
 /// `reflect2d`
 pub fn reflect2d() -> @kernel.Thm {
-  reflect2d_c.get()
+  thm_store.get("reflect2d")
 }
 
 ///|
@@ -24,46 +24,37 @@ fn step_2() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@transcendentals.rotate2d_complex(), @transcendentals.cnj_cexp(), @complexes.cnj_mul(), @complexes.cnj_cnj()]))
   let t1 = @tactics.repeat_tac(@tactics.gen_tac)
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), @trivia.o_thm(), reflect2d()])), t1), t2), t3), @tactics.ap_thm_tac), @tactics.ap_term_tac), t4), t5), @tactics.ap_term_tac), @complexes.simple_complex_arith_tac)
-  reflect2d_compose_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Real, ∀ t : Real, o(reflect2d(s), reflect2d(t)) == rotate2d(real_of_num(2) * (s - t))"), t6))
+  thm_store.set("REFLECT2D_COMPOSE", @tactics.prove(@term_syntax.parse_term("∀ s : Real, ∀ t : Real, o(reflect2d(s), reflect2d(t)) == rotate2d(real_of_num(2) * (s - t))"), t6))
 }
-
-///|
-let reflect2d_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT2D_COMPOSE")
 
 ///|
 /// `REFLECT2D_COMPOSE`
 pub fn reflect2d_compose() -> @kernel.Thm {
-  reflect2d_compose_c.get()
+  thm_store.get("REFLECT2D_COMPOSE")
 }
 
 ///|
 /// rotate_about
 fn step_3() -> Unit raise {
-  rotate_about_c.set(@pair.new_definition(@term_syntax.parse_term("(rotate_about : (Cart[Real, 2], Real, Cart[Real, 2]) -> Cart[Real, 2])((a : Cart[Real, 2]), (t : Real), (x : Cart[Real, 2])) == a + rotate2d(t, x - a)")))
+  thm_store.set("rotate_about", @pair.new_definition(@term_syntax.parse_term("(rotate_about : (Cart[Real, 2], Real, Cart[Real, 2]) -> Cart[Real, 2])((a : Cart[Real, 2]), (t : Real), (x : Cart[Real, 2])) == a + rotate2d(t, x - a)")))
 }
-
-///|
-let rotate_about_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rotate_about")
 
 ///|
 /// `rotate_about`
 pub fn rotate_about() -> @kernel.Thm {
-  rotate_about_c.get()
+  thm_store.get("rotate_about")
 }
 
 ///|
 /// reflect_across
 fn step_4() -> Unit raise {
-  reflect_across_c.set(@pair.new_definition(@term_syntax.parse_term("(reflect_across : ((Cart[Real, 2], Cart[Real, 2]), Cart[Real, 2]) -> Cart[Real, 2])(((a : Cart[Real, 2]), (b : Cart[Real, 2])), (x : Cart[Real, 2])) == a + reflect2d(Arg(b - a), x - a)")))
+  thm_store.set("reflect_across", @pair.new_definition(@term_syntax.parse_term("(reflect_across : ((Cart[Real, 2], Cart[Real, 2]), Cart[Real, 2]) -> Cart[Real, 2])(((a : Cart[Real, 2]), (b : Cart[Real, 2])), (x : Cart[Real, 2])) == a + reflect2d(Arg(b - a), x - a)")))
 }
-
-///|
-let reflect_across_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reflect_across")
 
 ///|
 /// `reflect_across`
 pub fn reflect_across() -> @kernel.Thm {
-  reflect_across_c.get()
+  thm_store.get("reflect_across")
 }
 
 ///|
@@ -76,16 +67,13 @@ fn step_5() -> Unit raise {
   let t8 = @simp.rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("(a : Cart[Real, N]) + (x : Cart[Real, N]) - a == x"))]))
   let t7 = @simp.rewrite_tac(@list.List([reflect_across(), @class.fun_eq_thm(), @trivia.o_thm(), rotate_about()]))
   let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7), t8), t9), t10), @tactics.ap_term_tac), t11), t12)
-  reflect_across_compose_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], !(b == a) && !(c == a) → o(reflect_across((a, b)), reflect_across((a, c))) == rotate_about(a, real_of_num(2) * Arg((b - a) / (c - a)))"), t13))
+  thm_store.set("REFLECT_ACROSS_COMPOSE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], !(b == a) && !(c == a) → o(reflect_across((a, b)), reflect_across((a, c))) == rotate_about(a, real_of_num(2) * Arg((b - a) / (c - a)))"), t13))
 }
-
-///|
-let reflect_across_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ACROSS_COMPOSE")
 
 ///|
 /// `REFLECT_ACROSS_COMPOSE`
 pub fn reflect_across_compose() -> @kernel.Thm {
-  reflect_across_compose_c.get()
+  thm_store.get("REFLECT_ACROSS_COMPOSE")
 }
 
 ///|
@@ -95,16 +83,13 @@ fn step_6() -> Unit raise {
   let t15 = @simp.asm_simp_tac(@list.List([reflect_across_compose()]))
   let t14 = @simp.once_rewrite_tac(@list.List([@geom.angle_sym()]))
   let t17 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t14), t15), t16)
-  reflect_across_compose_angle_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], !(b == a) && !(c == a) && real_of_num(0) <= Im((c - a) / (b - a)) → o(reflect_across((a, c)), reflect_across((a, b))) == rotate_about(a, real_of_num(2) * angle((c, a, b)))"), t17))
+  thm_store.set("REFLECT_ACROSS_COMPOSE_ANGLE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], !(b == a) && !(c == a) && real_of_num(0) <= Im((c - a) / (b - a)) → o(reflect_across((a, c)), reflect_across((a, b))) == rotate_about(a, real_of_num(2) * angle((c, a, b)))"), t17))
 }
-
-///|
-let reflect_across_compose_angle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ACROSS_COMPOSE_ANGLE")
 
 ///|
 /// `REFLECT_ACROSS_COMPOSE_ANGLE`
 pub fn reflect_across_compose_angle() -> @kernel.Thm {
-  reflect_across_compose_angle_c.get()
+  thm_store.get("REFLECT_ACROSS_COMPOSE_ANGLE")
 }
 
 ///|
@@ -114,16 +99,13 @@ fn step_7() -> Unit raise {
   let t19 = @simp.rewrite_tac(@list.List([@transcendentals.rotate2d_zero(), @trivia.i_thm()]))
   let t18 = @simp.rewrite_tac(@list.List([@transcendentals.arg_num(), @calc_int.real_mul_rzero(), rotate_about(), @class.fun_eq_thm()]))
   let t21 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([reflect_across_compose(), @complexes.complex_div_refl(), @complexes.complex_sub_0()])), t18), t19), t20), @vectors.vector_arith_tac)
-  reflect_across_compose_involution_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], !(a == b) → o(reflect_across((a, b)), reflect_across((a, b))) == I"), t21))
+  thm_store.set("REFLECT_ACROSS_COMPOSE_INVOLUTION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], !(a == b) → o(reflect_across((a, b)), reflect_across((a, b))) == I"), t21))
 }
-
-///|
-let reflect_across_compose_involution_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ACROSS_COMPOSE_INVOLUTION")
 
 ///|
 /// `REFLECT_ACROSS_COMPOSE_INVOLUTION`
 pub fn reflect_across_compose_involution() -> @kernel.Thm {
-  reflect_across_compose_involution_c.get()
+  thm_store.get("REFLECT_ACROSS_COMPOSE_INVOLUTION")
 }
 
 ///|
@@ -154,16 +136,13 @@ fn step_8() -> Unit raise {
   let t23 = @simp.asm_rewrite_tac(@list.List([]))
   let t22 = @class.asm_cases_tac(@term_syntax.parse_term("(a : Cart[Real, 2]) == (b : Cart[Real, 2])"))
   let t44 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t22), t23), t24), t25), t26), t31), t43)
-  reflect_across_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], reflect_across((a, b)) == reflect_across((b, a))"), t44))
+  thm_store.set("REFLECT_ACROSS_SYM", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], reflect_across((a, b)) == reflect_across((b, a))"), t44))
 }
-
-///|
-let reflect_across_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ACROSS_SYM")
 
 ///|
 /// `REFLECT_ACROSS_SYM`
 pub fn reflect_across_sym() -> @kernel.Thm {
-  reflect_across_sym_c.get()
+  thm_store.get("REFLECT_ACROSS_SYM")
 }
 
 ///|
@@ -177,16 +156,13 @@ fn step_9() -> Unit raise {
   let t46 = @simp.rewrite_tac(@list.List([@iter.iter_alt(), @calc_int.real_mul_lzero(), @transcendentals.rotate2d_zero()]))
   let t45 = @simp.rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("((a : Cart[Real, N]) + (b : Cart[Real, N]) == a + (c : Cart[Real, N])) == (b == c)"))]))
   let t52 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), rotate_about()])), t45), @nums.induct_tac), t46), t48), t49), t50), @tactics.ap_term_tac), @tactics.ap_term_tac), t51), @vectors.vector_arith_tac)
-  iter_rotate_about_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : Cart[Real, 2], ∀ t : Real, ITER(n, rotate_about(a, t)) == rotate_about(a, real_of_num(n) * t)"), t52))
+  thm_store.set("ITER_ROTATE_ABOUT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : Cart[Real, 2], ∀ t : Real, ITER(n, rotate_about(a, t)) == rotate_about(a, real_of_num(n) * t)"), t52))
 }
-
-///|
-let iter_rotate_about_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_ROTATE_ABOUT")
 
 ///|
 /// `ITER_ROTATE_ABOUT`
 pub fn iter_rotate_about() -> @kernel.Thm {
-  iter_rotate_about_c.get()
+  thm_store.get("ITER_ROTATE_ABOUT")
 }
 
 ///|
@@ -194,16 +170,13 @@ pub fn iter_rotate_about() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t53 = @simp.rewrite_tac(@list.List([@complexes.complex_mul(), @complexes.im(), @complexes.im_sub(), @complexes.re_sub(), @complexes.im_cnj(), @complexes.cnj_sub(), @complexes.re_cnj()]))
   let t54 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@complexes.im_complex_div_ge_0()])), t53), @calc_rat.real_arith_tac)
-  real_le_im_div_cyclic_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], (real_of_num(0) <= Im((c - a) / (b - a))) == (real_of_num(0) <= Im((a - b) / (c - b)))"), t54))
+  thm_store.set("REAL_LE_IM_DIV_CYCLIC", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], (real_of_num(0) <= Im((c - a) / (b - a))) == (real_of_num(0) <= Im((a - b) / (c - b)))"), t54))
 }
-
-///|
-let real_le_im_div_cyclic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LE_IM_DIV_CYCLIC")
 
 ///|
 /// `REAL_LE_IM_DIV_CYCLIC`
 pub fn real_le_im_div_cyclic() -> @kernel.Thm {
-  real_le_im_div_cyclic_c.get()
+  thm_store.get("REAL_LE_IM_DIV_CYCLIC")
 }
 
 ///|
@@ -213,16 +186,13 @@ fn step_11() -> Unit raise {
   let t56 = @simp.rewrite_tac(@list.List([@realax.real_add_linv(), @calc_int.real_add_rinv()]))
   let t55 = @simp.rewrite_tac(@list.List([rotate_about(), @vectors.vector_add_sub(), @equal.gsym(@transcendentals.rotate2d_add())]))
   let t58 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, (f : (_) -> _)((g : (_) -> _)(x)) == x) && (∀ y : _, g(f(y)) == y) → (f((x : _)) == (y : _)) == (x == g(y))"))), t55), t56), t57), @vectors.vector_arith_tac)
-  rotate_about_invert_c.set(@tactics.prove(@term_syntax.parse_term("(rotate_about((a : Cart[Real, 2]), (t : Real), (w : Cart[Real, 2])) == (z : Cart[Real, 2])) == (w == rotate_about(a, -t, z))"), t58))
+  thm_store.set("ROTATE_ABOUT_INVERT", @tactics.prove(@term_syntax.parse_term("(rotate_about((a : Cart[Real, 2]), (t : Real), (w : Cart[Real, 2])) == (z : Cart[Real, 2])) == (w == rotate_about(a, -t, z))"), t58))
 }
-
-///|
-let rotate_about_invert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTATE_ABOUT_INVERT")
 
 ///|
 /// `ROTATE_ABOUT_INVERT`
 pub fn rotate_about_invert() -> @kernel.Thm {
-  rotate_about_invert_c.get()
+  thm_store.get("ROTATE_ABOUT_INVERT")
 }
 
 ///|
@@ -277,16 +247,13 @@ fn step_12() -> Unit raise {
   let t60 = @simp.rewrite_tac(@list.List([@transcendentals.rotate2d_complex(), reflect2d(), @trivia.o_thm()]))
   let t59 = @simp.rewrite_tac(@list.List([rotate_about(), reflect_across()]))
   let t98 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t59), @tactics.ap_term_tac), t60), t61), t62), t63), t64), t65), t68), t69), t81), t82), t84), t85), t88), t89), t91), t92), t93), t94), @class.cond_cases_tac), t96), t97), @calc_rat.real_arith_tac)
-  rotate_eq_reflect_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ t : Real, !(b == a) && real_of_num(2) * Arg((b - a) / (z - a)) == t → rotate_about(a, t, z) == reflect_across((a, b), z)"), t98))
+  thm_store.set("ROTATE_EQ_REFLECT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ t : Real, !(b == a) && real_of_num(2) * Arg((b - a) / (z - a)) == t → rotate_about(a, t, z) == reflect_across((a, b), z)"), t98))
 }
-
-///|
-let rotate_eq_reflect_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTATE_EQ_REFLECT_LEMMA")
 
 ///|
 /// `ROTATE_EQ_REFLECT_LEMMA`
 pub fn rotate_eq_reflect_lemma() -> @kernel.Thm {
-  rotate_eq_reflect_lemma_c.get()
+  thm_store.get("ROTATE_EQ_REFLECT_LEMMA")
 }
 
 ///|
@@ -306,16 +273,13 @@ fn step_13() -> Unit raise {
   let t100 = @simp.asm_rewrite_tac(@list.List([]))
   let t99 = @tactics.repeat_tac(@tactics.strip_tac)
   let t112 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((a : Real) == real_of_num(4) * pi + (t : Real)) == (t == a + -(real_of_num(4) * pi))"))])), t99), t100), t101), t102), @tactics.conj_tac), t104), t105), @tactics.ap_term_tac), @tactics.ap_term_tac), t106), t107), t108), t109), t110), t111)
-  rotate_eq_reflect_pi_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ t : Real, !(b == a) && real_of_num(2) * Arg((b - a) / (z - a)) == real_of_num(4) * pi + t → rotate_about(a, t, z) == reflect_across((a, b), z)"), t112))
+  thm_store.set("ROTATE_EQ_REFLECT_PI_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ t : Real, !(b == a) && real_of_num(2) * Arg((b - a) / (z - a)) == real_of_num(4) * pi + t → rotate_about(a, t, z) == reflect_across((a, b), z)"), t112))
 }
-
-///|
-let rotate_eq_reflect_pi_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTATE_EQ_REFLECT_PI_LEMMA")
 
 ///|
 /// `ROTATE_EQ_REFLECT_PI_LEMMA`
 pub fn rotate_eq_reflect_pi_lemma() -> @kernel.Thm {
-  rotate_eq_reflect_pi_lemma_c.get()
+  thm_store.get("ROTATE_EQ_REFLECT_PI_LEMMA")
 }
 
 ///|
@@ -354,16 +318,13 @@ fn step_14() -> Unit raise {
   let t118 = @tactics.subgoal_then(@term_syntax.parse_term("(C : Cart[Real, 2]) - (A : Cart[Real, 2]) == (j : Cart[Real, 2]) * ((B : Cart[Real, 2]) - C) && A - B == pow(j, 2) * (B - C)"), t117)
   let t113 = @simp.rewrite_tac(@list.List([@vectors.dist()]))
   let t136 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t113), t118), t123), t127), t134), t135), @calc_rat.real_arith_tac)
-  equilateral_triangle_algebraic_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ j : Cart[Real, 2], pow(j, 3) == Cx(real_of_num(1)) && !(j == Cx(real_of_num(1))) && A + (j * B + pow(j, 2) * C) == Cx(real_of_num(0)) → distance((A, B)) == distance((B, C)) && distance((C, A)) == distance((B, C))"), t136))
+  thm_store.set("EQUILATERAL_TRIANGLE_ALGEBRAIC", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ j : Cart[Real, 2], pow(j, 3) == Cx(real_of_num(1)) && !(j == Cx(real_of_num(1))) && A + (j * B + pow(j, 2) * C) == Cx(real_of_num(0)) → distance((A, B)) == distance((B, C)) && distance((C, A)) == distance((B, C))"), t136))
 }
-
-///|
-let equilateral_triangle_algebraic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQUILATERAL_TRIANGLE_ALGEBRAIC")
 
 ///|
 /// `EQUILATERAL_TRIANGLE_ALGEBRAIC`
 pub fn equilateral_triangle_algebraic() -> @kernel.Thm {
-  equilateral_triangle_algebraic_c.get()
+  thm_store.get("EQUILATERAL_TRIANGLE_ALGEBRAIC")
 }
 
 ///|
@@ -374,16 +335,13 @@ fn step_15() -> Unit raise {
   let t138 = @simp.rewrite_tac(@list.List([@iter.iter(), @class.fun_eq_thm()]))
   let t137 = @term_syntax.parse_term("3")
   let t141 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.top_depth_conv(@calc_num.num_conv)(t137)])), t138), t139), t140)
-  affine_group_iter_3_c.set(@tactics.prove(@term_syntax.parse_term("ITER(3, (z : Cart[Real, 2]) => (a : Cart[Real, 2]) * z + (b : Cart[Real, 2])) == ((z : Cart[Real, 2]) => pow(a, 3) * z + b * (Cx(real_of_num(1)) + (a + pow(a, 2))))"), t141))
+  thm_store.set("AFFINE_GROUP_ITER_3", @tactics.prove(@term_syntax.parse_term("ITER(3, (z : Cart[Real, 2]) => (a : Cart[Real, 2]) * z + (b : Cart[Real, 2])) == ((z : Cart[Real, 2]) => pow(a, 3) * z + b * (Cx(real_of_num(1)) + (a + pow(a, 2))))"), t141))
 }
-
-///|
-let affine_group_iter_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFINE_GROUP_ITER_3")
 
 ///|
 /// `AFFINE_GROUP_ITER_3`
 pub fn affine_group_iter_3() -> @kernel.Thm {
-  affine_group_iter_3_c.get()
+  thm_store.get("AFFINE_GROUP_ITER_3")
 }
 
 ///|
@@ -391,16 +349,13 @@ pub fn affine_group_iter_3() -> @kernel.Thm {
 fn step_16() -> Unit raise {
   let t142 = @tactics.conv_tac(@complexes.complex_ring)
   let t143 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@trivia.o_thm(), @class.fun_eq_thm()])), t142)
-  affine_group_compose_c.set(@tactics.prove(@term_syntax.parse_term("o((z : Cart[Real, 2]) => (a1 : Cart[Real, 2]) * z + (b1 : Cart[Real, 2]), (z : Cart[Real, 2]) => (a2 : Cart[Real, 2]) * z + (b2 : Cart[Real, 2])) == ((z : Cart[Real, 2]) => a1 * a2 * z + (b1 + a1 * b2))"), t143))
+  thm_store.set("AFFINE_GROUP_COMPOSE", @tactics.prove(@term_syntax.parse_term("o((z : Cart[Real, 2]) => (a1 : Cart[Real, 2]) * z + (b1 : Cart[Real, 2]), (z : Cart[Real, 2]) => (a2 : Cart[Real, 2]) * z + (b2 : Cart[Real, 2])) == ((z : Cart[Real, 2]) => a1 * a2 * z + (b1 + a1 * b2))"), t143))
 }
-
-///|
-let affine_group_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFINE_GROUP_COMPOSE")
 
 ///|
 /// `AFFINE_GROUP_COMPOSE`
 pub fn affine_group_compose() -> @kernel.Thm {
-  affine_group_compose_c.get()
+  thm_store.get("AFFINE_GROUP_COMPOSE")
 }
 
 ///|
@@ -408,16 +363,13 @@ pub fn affine_group_compose() -> @kernel.Thm {
 fn step_17() -> Unit raise {
   let t144 = @tactics.conv_tac(@complexes.complex_ring)
   let t145 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@trivia.i_thm(), @class.fun_eq_thm()])), t144)
-  affine_group_i_c.set(@tactics.prove(@term_syntax.parse_term("I == ((z : Cart[Real, 2]) => Cx(real_of_num(1)) * z + Cx(real_of_num(0)))"), t145))
+  thm_store.set("AFFINE_GROUP_I", @tactics.prove(@term_syntax.parse_term("I == ((z : Cart[Real, 2]) => Cx(real_of_num(1)) * z + Cx(real_of_num(0)))"), t145))
 }
-
-///|
-let affine_group_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFINE_GROUP_I")
 
 ///|
 /// `AFFINE_GROUP_I`
 pub fn affine_group_i() -> @kernel.Thm {
-  affine_group_i_c.get()
+  thm_store.get("AFFINE_GROUP_I")
 }
 
 ///|
@@ -444,16 +396,13 @@ fn step_18() -> Unit raise {
   })
   let t146 = @simp.simp_tac(@list.List([@class.fun_eq_thm()]))
   let t162 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t146), @tactics.disch_tac), t153), t160), t161)
-  affine_group_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : _, ∀ a' : Cart[Real, 2], ∀ b : Cart[Real, 2], (((z : Cart[Real, 2]) => a * z + b) == ((z : Cart[Real, 2]) => a' * z + (b' : Cart[Real, 2]))) == (a == a' && b == b')"), t162))
+  thm_store.set("AFFINE_GROUP_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : _, ∀ a' : Cart[Real, 2], ∀ b : Cart[Real, 2], (((z : Cart[Real, 2]) => a * z + b) == ((z : Cart[Real, 2]) => a' * z + (b' : Cart[Real, 2]))) == (a == a' && b == b')"), t162))
 }
-
-///|
-let affine_group_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFINE_GROUP_EQ")
 
 ///|
 /// `AFFINE_GROUP_EQ`
 pub fn affine_group_eq() -> @kernel.Thm {
-  affine_group_eq_c.get()
+  thm_store.get("AFFINE_GROUP_EQ")
 }
 
 ///|
@@ -461,16 +410,13 @@ pub fn affine_group_eq() -> @kernel.Thm {
 fn step_19() -> Unit raise {
   let t163 = @tactics.conv_tac(@complexes.complex_ring)
   let t164 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rotate_about(), @class.fun_eq_thm(), @transcendentals.rotate2d_complex()])), t163)
-  affine_group_rotate_about_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ t : Real, rotate_about(a, t) == ((z : Cart[Real, 2]) => cexp(ii * Cx(t)) * z + (Cx(real_of_num(1)) - cexp(ii * Cx(t))) * a)"), t164))
+  thm_store.set("AFFINE_GROUP_ROTATE_ABOUT", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ t : Real, rotate_about(a, t) == ((z : Cart[Real, 2]) => cexp(ii * Cx(t)) * z + (Cx(real_of_num(1)) - cexp(ii * Cx(t))) * a)"), t164))
 }
-
-///|
-let affine_group_rotate_about_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFINE_GROUP_ROTATE_ABOUT")
 
 ///|
 /// `AFFINE_GROUP_ROTATE_ABOUT`
 pub fn affine_group_rotate_about() -> @kernel.Thm {
-  affine_group_rotate_about_c.get()
+  thm_store.get("AFFINE_GROUP_ROTATE_ABOUT")
 }
 
 ///|
@@ -520,16 +466,13 @@ fn step_20() -> Unit raise {
   let t166 = @simp.asm_rewrite_tac(@list.List([]))
   let t165 = @tactics.repeat_tac(@tactics.gen_tac)
   let t196 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([affine_group_iter_3(), affine_group_compose(), affine_group_i(), affine_group_eq()])), t165), @tactics.strip_tac), t166), @tactics.conj_tac), t171), t175), t190), t194), t195)
-  algebraic_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ a1 : Cart[Real, 2], ∀ a2 : Cart[Real, 2], ∀ a3 : Cart[Real, 2], ∀ b1 : Cart[Real, 2], ∀ b2 : Cart[Real, 2], ∀ b3 : Cart[Real, 2], ∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ((z : Cart[Real, 2]) => a3 * z + b3)(((z : Cart[Real, 2]) => a1 * z + b1)(B)) == B && ((z : Cart[Real, 2]) => a1 * z + b1)(((z : Cart[Real, 2]) => a2 * z + b2)(C)) == C && ((z : Cart[Real, 2]) => a2 * z + b2)(((z : Cart[Real, 2]) => a3 * z + b3)(A)) == A && o(ITER(3, (z : Cart[Real, 2]) => a1 * z + b1), o(ITER(3, (z : Cart[Real, 2]) => a2 * z + b2), ITER(3, (z : Cart[Real, 2]) => a3 * z + b3))) == I && !(a1 * (a2 * a3) == Cx(real_of_num(1))) && !(a1 * a2 == Cx(real_of_num(1))) && !(a2 * a3 == Cx(real_of_num(1))) && !(a3 * a1 == Cx(real_of_num(1))) → pow(a1 * (a2 * a3), 3) == Cx(real_of_num(1)) && !(a1 * (a2 * a3) == Cx(real_of_num(1))) && C + (a1 * (a2 * a3) * A + pow(a1 * (a2 * a3), 2) * B) == Cx(real_of_num(0))"), t196))
+  thm_store.set("ALGEBRAIC_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ a1 : Cart[Real, 2], ∀ a2 : Cart[Real, 2], ∀ a3 : Cart[Real, 2], ∀ b1 : Cart[Real, 2], ∀ b2 : Cart[Real, 2], ∀ b3 : Cart[Real, 2], ∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ((z : Cart[Real, 2]) => a3 * z + b3)(((z : Cart[Real, 2]) => a1 * z + b1)(B)) == B && ((z : Cart[Real, 2]) => a1 * z + b1)(((z : Cart[Real, 2]) => a2 * z + b2)(C)) == C && ((z : Cart[Real, 2]) => a2 * z + b2)(((z : Cart[Real, 2]) => a3 * z + b3)(A)) == A && o(ITER(3, (z : Cart[Real, 2]) => a1 * z + b1), o(ITER(3, (z : Cart[Real, 2]) => a2 * z + b2), ITER(3, (z : Cart[Real, 2]) => a3 * z + b3))) == I && !(a1 * (a2 * a3) == Cx(real_of_num(1))) && !(a1 * a2 == Cx(real_of_num(1))) && !(a2 * a3 == Cx(real_of_num(1))) && !(a3 * a1 == Cx(real_of_num(1))) → pow(a1 * (a2 * a3), 3) == Cx(real_of_num(1)) && !(a1 * (a2 * a3) == Cx(real_of_num(1))) && C + (a1 * (a2 * a3) * A + pow(a1 * (a2 * a3), 2) * B) == Cx(real_of_num(0))"), t196))
 }
-
-///|
-let algebraic_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALGEBRAIC_LEMMA")
 
 ///|
 /// `ALGEBRAIC_LEMMA`
 pub fn algebraic_lemma() -> @kernel.Thm {
-  algebraic_lemma_c.get()
+  thm_store.get("ALGEBRAIC_LEMMA")
 }
 
 ///|
@@ -888,16 +831,13 @@ fn step_22() -> Unit raise {
   let t255 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t237), t238), @calc_rat.real_arith_tac), t254, @tactics.all_tac])
   let t233 = @tactics.repeat_tac(@tactics.conj_tac)
   let t451 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], real_of_num(0) <= Im((C - A) / (B - A)) || real_of_num(0) <= Im((B - A) / (C - A))) && (∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], (Property : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]) -> Bool)(A, B, C) → Property(A, C, B)) && (∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], real_of_num(0) <= Im((C - A) / (B - A)) → Property(A, B, C)) → (∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], Property(A, B, C))"))), t233), t255), t256), @tactics.disch_tac), t257), t263), @tactics.strip_tac), t269), t270), t271), t272), t273), t274), t275), t279), t292), t293), t312), t313), t337), t338), t344), t348), t408), t417), t418), t432), t438), t439), t440), t441), t442), t448), t449), t450)
-  morley_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ P : Cart[Real, 2], ∀ Q : Cart[Real, 2], ∀ R : Cart[Real, 2], !collinear({A, B, C}) && SUBSET({P, Q, R}, hull(convex, {A, B, C})) && angle((A, B, R)) == angle((A, B, C)) / real_of_num(3) && angle((B, A, R)) == angle((B, A, C)) / real_of_num(3) && angle((B, C, P)) == angle((B, C, A)) / real_of_num(3) && angle((C, B, P)) == angle((C, B, A)) / real_of_num(3) && angle((C, A, Q)) == angle((C, A, B)) / real_of_num(3) && angle((A, C, Q)) == angle((A, C, B)) / real_of_num(3) → distance((R, P)) == distance((P, Q)) && distance((Q, R)) == distance((P, Q))"), t451))
+  thm_store.set("MORLEY", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ P : Cart[Real, 2], ∀ Q : Cart[Real, 2], ∀ R : Cart[Real, 2], !collinear({A, B, C}) && SUBSET({P, Q, R}, hull(convex, {A, B, C})) && angle((A, B, R)) == angle((A, B, C)) / real_of_num(3) && angle((B, A, R)) == angle((B, A, C)) / real_of_num(3) && angle((B, C, P)) == angle((B, C, A)) / real_of_num(3) && angle((C, B, P)) == angle((C, B, A)) / real_of_num(3) && angle((C, A, Q)) == angle((C, A, B)) / real_of_num(3) && angle((A, C, Q)) == angle((A, C, B)) / real_of_num(3) → distance((R, P)) == distance((P, Q)) && distance((Q, R)) == distance((P, Q))"), t451))
 }
-
-///|
-let morley_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MORLEY")
 
 ///|
 /// `MORLEY`
 pub fn morley() -> @kernel.Thm {
-  morley_c.get()
+  thm_store.get("MORLEY")
 }
 
 ///|

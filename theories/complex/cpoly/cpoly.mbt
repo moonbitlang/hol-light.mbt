@@ -1,6 +1,9 @@
 // Translated from upstream Complex/cpoly.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Complex/cpoly")
+
+///|
 /// Complex/cpoly.ml:7
 fn step_1() -> Unit raise {
   @complexnumbers.prioritize_complex(())
@@ -61,95 +64,77 @@ pub fn simple_complex_arith(x8 : @kernel.Term) -> @kernel.Thm raise {
 /// poly
 fn step_8() -> Unit raise {
   let t9 = @term_syntax.parse_term("(poly : (List[Complex], Complex) -> Complex)(NIL, (x : Complex)) == Cx(real_of_num(0)) && poly(CONS((h : Complex), (t : List[Complex])), x) == h + x * poly(t, x)")
-  poly_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t9))
+  thm_store.set("poly", @recursion.new_recursive_definition(@ind_types.list_recursion())(t9))
 }
-
-///|
-let poly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly")
 
 ///|
 /// `poly`
 pub fn poly() -> @kernel.Thm {
-  poly_c.get()
+  thm_store.get("poly")
 }
 
 ///|
 /// poly_add
 fn step_9() -> Unit raise {
   let t10 = @term_syntax.parse_term("(poly_add : (List[Complex], List[Complex]) -> List[Complex])(NIL, (l2 : List[Complex])) == l2 && poly_add(CONS((h : Complex), (t : List[Complex])), l2) == (if l2 == NIL { CONS(h, t) } else { CONS(h + HD(l2), poly_add(t, TL(l2))) })")
-  poly_add_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t10))
+  thm_store.set("poly_add", @recursion.new_recursive_definition(@ind_types.list_recursion())(t10))
 }
-
-///|
-let poly_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_add")
 
 ///|
 /// `poly_add`
 pub fn poly_add() -> @kernel.Thm {
-  poly_add_c.get()
+  thm_store.get("poly_add")
 }
 
 ///|
 /// poly_cmul
 fn step_10() -> Unit raise {
   let t11 = @term_syntax.parse_term("(poly_cmul : (Complex, List[Complex]) -> List[Complex])((c : Complex), NIL) == NIL && poly_cmul(c, CONS((h : Complex), (t : List[Complex]))) == CONS(c * h, poly_cmul(c, t))")
-  poly_cmul_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t11))
+  thm_store.set("poly_cmul", @recursion.new_recursive_definition(@ind_types.list_recursion())(t11))
 }
-
-///|
-let poly_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_cmul")
 
 ///|
 /// `poly_cmul`
 pub fn poly_cmul() -> @kernel.Thm {
-  poly_cmul_c.get()
+  thm_store.get("poly_cmul")
 }
 
 ///|
 /// poly_neg
 fn step_11() -> Unit raise {
-  poly_neg_c.set(@pair.new_definition(@term_syntax.parse_term("(poly_neg : (List[Complex]) -> List[Complex]) == poly_cmul(-Cx(real_of_num(1)))")))
+  thm_store.set("poly_neg", @pair.new_definition(@term_syntax.parse_term("(poly_neg : (List[Complex]) -> List[Complex]) == poly_cmul(-Cx(real_of_num(1)))")))
 }
-
-///|
-let poly_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_neg")
 
 ///|
 /// `poly_neg`
 pub fn poly_neg() -> @kernel.Thm {
-  poly_neg_c.get()
+  thm_store.get("poly_neg")
 }
 
 ///|
 /// poly_mul
 fn step_12() -> Unit raise {
   let t12 = @term_syntax.parse_term("(poly_mul : (List[Complex], List[Complex]) -> List[Complex])(NIL, (l2 : List[Complex])) == NIL && poly_mul(CONS((h : Complex), (t : List[Complex])), l2) == (if t == NIL { poly_cmul(h, l2) } else { poly_add(poly_cmul(h, l2), CONS(Cx(real_of_num(0)), poly_mul(t, l2))) })")
-  poly_mul_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t12))
+  thm_store.set("poly_mul", @recursion.new_recursive_definition(@ind_types.list_recursion())(t12))
 }
-
-///|
-let poly_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_mul")
 
 ///|
 /// `poly_mul`
 pub fn poly_mul() -> @kernel.Thm {
-  poly_mul_c.get()
+  thm_store.get("poly_mul")
 }
 
 ///|
 /// poly_exp
 fn step_13() -> Unit raise {
   let t13 = @term_syntax.parse_term("(poly_exp : (List[Complex], Num) -> List[Complex])((p : List[Complex]), 0) == [Cx(real_of_num(1))] && poly_exp(p, SUC((n : Num))) == poly_mul(p, poly_exp(p, n))")
-  poly_exp_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(t13))
+  thm_store.set("poly_exp", @recursion.new_recursive_definition(@nums.num_recursion())(t13))
 }
-
-///|
-let poly_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_exp")
 
 ///|
 /// `poly_exp`
 pub fn poly_exp() -> @kernel.Thm {
-  poly_exp_c.get()
+  thm_store.get("poly_exp")
 }
 
 ///|
@@ -159,64 +144,52 @@ fn step_14() -> Unit raise {
   let t14 = @term_syntax.parse_term("(p1 : List[Complex])")
   let t15 = @tactics.spec_tac(@term_syntax.parse_term("(p1 : List[Complex])"), t14)
   let t17 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([poly_add(), @lists.not_cons_nil(), @lists.hd(), @lists.tl()])), t15), @lists.list_induct_tac), t16)
-  poly_add_clauses_c.set(@tactics.prove(@term_syntax.parse_term("poly_add(NIL, (p2 : List[Complex])) == p2 && poly_add((p1 : List[Complex]), NIL) == p1 && poly_add(CONS((h1 : Complex), (t1 : List[Complex])), CONS((h2 : Complex), (t2 : List[Complex]))) == CONS(h1 + h2, poly_add(t1, t2))"), t17))
+  thm_store.set("POLY_ADD_CLAUSES", @tactics.prove(@term_syntax.parse_term("poly_add(NIL, (p2 : List[Complex])) == p2 && poly_add((p1 : List[Complex]), NIL) == p1 && poly_add(CONS((h1 : Complex), (t1 : List[Complex])), CONS((h2 : Complex), (t2 : List[Complex]))) == CONS(h1 + h2, poly_add(t1, t2))"), t17))
 }
-
-///|
-let poly_add_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ADD_CLAUSES")
 
 ///|
 /// `POLY_ADD_CLAUSES`
 pub fn poly_add_clauses() -> @kernel.Thm {
-  poly_add_clauses_c.get()
+  thm_store.get("POLY_ADD_CLAUSES")
 }
 
 ///|
 /// POLY_CMUL_CLAUSES
 fn step_15() -> Unit raise {
   let t18 = @simp.rewrite_tac(@list.List([poly_cmul()]))
-  poly_cmul_clauses_c.set(@tactics.prove(@term_syntax.parse_term("poly_cmul((c : Complex), NIL) == NIL && poly_cmul(c, CONS((h : Complex), (t : List[Complex]))) == CONS(c * h, poly_cmul(c, t))"), t18))
+  thm_store.set("POLY_CMUL_CLAUSES", @tactics.prove(@term_syntax.parse_term("poly_cmul((c : Complex), NIL) == NIL && poly_cmul(c, CONS((h : Complex), (t : List[Complex]))) == CONS(c * h, poly_cmul(c, t))"), t18))
 }
-
-///|
-let poly_cmul_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_CMUL_CLAUSES")
 
 ///|
 /// `POLY_CMUL_CLAUSES`
 pub fn poly_cmul_clauses() -> @kernel.Thm {
-  poly_cmul_clauses_c.get()
+  thm_store.get("POLY_CMUL_CLAUSES")
 }
 
 ///|
 /// POLY_NEG_CLAUSES
 fn step_16() -> Unit raise {
   let t19 = @simp.rewrite_tac(@list.List([poly_neg(), poly_cmul_clauses(), @complexnumbers.complex_mul_lneg(), @complexnumbers.complex_mul_lid()]))
-  poly_neg_clauses_c.set(@tactics.prove(@term_syntax.parse_term("poly_neg(NIL) == NIL && poly_neg(CONS((h : Complex), (t : List[Complex]))) == CONS(-h, poly_neg(t))"), t19))
+  thm_store.set("POLY_NEG_CLAUSES", @tactics.prove(@term_syntax.parse_term("poly_neg(NIL) == NIL && poly_neg(CONS((h : Complex), (t : List[Complex]))) == CONS(-h, poly_neg(t))"), t19))
 }
-
-///|
-let poly_neg_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_NEG_CLAUSES")
 
 ///|
 /// `POLY_NEG_CLAUSES`
 pub fn poly_neg_clauses() -> @kernel.Thm {
-  poly_neg_clauses_c.get()
+  thm_store.get("POLY_NEG_CLAUSES")
 }
 
 ///|
 /// POLY_MUL_CLAUSES
 fn step_17() -> Unit raise {
   let t20 = @simp.rewrite_tac(@list.List([poly_mul(), @lists.not_cons_nil()]))
-  poly_mul_clauses_c.set(@tactics.prove(@term_syntax.parse_term("poly_mul(NIL, (p2 : List[Complex])) == NIL && poly_mul([(h1 : Complex)], p2) == poly_cmul(h1, p2) && poly_mul(CONS(h1, CONS((k1 : Complex), (t1 : List[Complex]))), p2) == poly_add(poly_cmul(h1, p2), CONS(Cx(real_of_num(0)), poly_mul(CONS(k1, t1), p2)))"), t20))
+  thm_store.set("POLY_MUL_CLAUSES", @tactics.prove(@term_syntax.parse_term("poly_mul(NIL, (p2 : List[Complex])) == NIL && poly_mul([(h1 : Complex)], p2) == poly_cmul(h1, p2) && poly_mul(CONS(h1, CONS((k1 : Complex), (t1 : List[Complex]))), p2) == poly_add(poly_cmul(h1, p2), CONS(Cx(real_of_num(0)), poly_mul(CONS(k1, t1), p2)))"), t20))
 }
-
-///|
-let poly_mul_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MUL_CLAUSES")
 
 ///|
 /// `POLY_MUL_CLAUSES`
 pub fn poly_mul_clauses() -> @kernel.Thm {
-  poly_mul_clauses_c.get()
+  thm_store.get("POLY_MUL_CLAUSES")
 }
 
 ///|
@@ -224,48 +197,39 @@ pub fn poly_mul_clauses() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t21 = @simp.asm_rewrite_tac(@list.List([@lists.not_cons_nil(), @lists.hd(), @lists.tl(), poly(), @complexnumbers.complex_add_rid()]))
   let t22 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([poly_add(), poly(), @complexnumbers.complex_add_lid()]))), @lists.list_induct_tac), t21), @complexnumbers.simple_complex_arith_tac)
-  poly_add_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p1 : List[Complex], ∀ p2 : List[Complex], ∀ x : Complex, poly(poly_add(p1, p2), x) == poly(p1, x) + poly(p2, x)"), t22))
+  thm_store.set("POLY_ADD", @tactics.prove(@term_syntax.parse_term("∀ p1 : List[Complex], ∀ p2 : List[Complex], ∀ x : Complex, poly(poly_add(p1, p2), x) == poly(p1, x) + poly(p2, x)"), t22))
 }
-
-///|
-let poly_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ADD")
 
 ///|
 /// `POLY_ADD`
 pub fn poly_add_v1() -> @kernel.Thm {
-  poly_add_v1_c.get()
+  thm_store.get("POLY_ADD")
 }
 
 ///|
 /// POLY_CMUL
 fn step_19() -> Unit raise {
   let t23 = @tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.asm_rewrite_tac(@list.List([poly(), poly_cmul()]))), @complexnumbers.simple_complex_arith_tac)
-  poly_cmul_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ c : Complex, ∀ x : Complex, poly(poly_cmul(c, p), x) == c * poly(p, x)"), t23))
+  thm_store.set("POLY_CMUL", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ c : Complex, ∀ x : Complex, poly(poly_cmul(c, p), x) == c * poly(p, x)"), t23))
 }
-
-///|
-let poly_cmul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_CMUL")
 
 ///|
 /// `POLY_CMUL`
 pub fn poly_cmul_v1() -> @kernel.Thm {
-  poly_cmul_v1_c.get()
+  thm_store.get("POLY_CMUL")
 }
 
 ///|
 /// POLY_NEG
 fn step_20() -> Unit raise {
   let t24 = @tactics.then_tac(@simp.rewrite_tac(@list.List([poly_neg(), poly_cmul_v1()])), @complexnumbers.simple_complex_arith_tac)
-  poly_neg_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ x : Complex, poly(poly_neg(p), x) == -poly(p, x)"), t24))
+  thm_store.set("POLY_NEG", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ x : Complex, poly(poly_neg(p), x) == -poly(p, x)"), t24))
 }
-
-///|
-let poly_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_NEG")
 
 ///|
 /// `POLY_NEG`
 pub fn poly_neg_v1() -> @kernel.Thm {
-  poly_neg_v1_c.get()
+  thm_store.get("POLY_NEG")
 }
 
 ///|
@@ -279,16 +243,13 @@ fn step_21() -> Unit raise {
   let t27 = @tactics.spec_tac(@term_syntax.parse_term("(h : Complex)"), t26)
   let t25 = @simp.rewrite_tac(@list.List([poly_mul(), poly(), @complexnumbers.complex_mul_lzero(), poly_cmul_v1(), poly_add_v1()]))
   let t32 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t25), t27), t29), @lists.list_induct_tac), t30), t31), @complexnumbers.simple_complex_arith_tac)
-  poly_mul_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Complex, ∀ p1 : List[Complex], ∀ p2 : List[Complex], poly(poly_mul(p1, p2), x) == poly(p1, x) * poly(p2, x)"), t32))
+  thm_store.set("POLY_MUL", @tactics.prove(@term_syntax.parse_term("∀ x : Complex, ∀ p1 : List[Complex], ∀ p2 : List[Complex], poly(poly_mul(p1, p2), x) == poly(p1, x) * poly(p2, x)"), t32))
 }
-
-///|
-let poly_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MUL")
 
 ///|
 /// `POLY_MUL`
 pub fn poly_mul_v1() -> @kernel.Thm {
-  poly_mul_v1_c.get()
+  thm_store.get("POLY_MUL")
 }
 
 ///|
@@ -297,48 +258,39 @@ fn step_22() -> Unit raise {
   let t34 = @simp.rewrite_tac(@list.List([poly()]))
   let t33 = @simp.asm_rewrite_tac(@list.List([poly_exp(), @complexnumbers.complex_pow(), poly_mul_v1()]))
   let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t33), t34), @complexnumbers.simple_complex_arith_tac)
-  poly_exp_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ n : Num, ∀ x : Complex, poly(poly_exp(p, n), x) == pow(poly(p, x), n)"), t35))
+  thm_store.set("POLY_EXP", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ n : Num, ∀ x : Complex, poly(poly_exp(p, n), x) == pow(poly(p, x), n)"), t35))
 }
-
-///|
-let poly_exp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_EXP")
 
 ///|
 /// `POLY_EXP`
 pub fn poly_exp_v1() -> @kernel.Thm {
-  poly_exp_v1_c.get()
+  thm_store.get("POLY_EXP")
 }
 
 ///|
 /// POLY_ADD_RZERO
 fn step_23() -> Unit raise {
   let t36 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), poly_add_v1(), poly(), @complexnumbers.complex_add_rid()]))
-  poly_add_rzero_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], poly(poly_add(p, NIL)) == poly(p)"), t36))
+  thm_store.set("POLY_ADD_RZERO", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], poly(poly_add(p, NIL)) == poly(p)"), t36))
 }
-
-///|
-let poly_add_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ADD_RZERO")
 
 ///|
 /// `POLY_ADD_RZERO`
 pub fn poly_add_rzero() -> @kernel.Thm {
-  poly_add_rzero_c.get()
+  thm_store.get("POLY_ADD_RZERO")
 }
 
 ///|
 /// POLY_MUL_ASSOC
 fn step_24() -> Unit raise {
   let t37 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), poly_mul_v1(), @complexnumbers.complex_mul_assoc()]))
-  poly_mul_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], poly(poly_mul(p, poly_mul(q, r))) == poly(poly_mul(poly_mul(p, q), r))"), t37))
+  thm_store.set("POLY_MUL_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], poly(poly_mul(p, poly_mul(q, r))) == poly(poly_mul(poly_mul(p, q), r))"), t37))
 }
-
-///|
-let poly_mul_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MUL_ASSOC")
 
 ///|
 /// `POLY_MUL_ASSOC`
 pub fn poly_mul_assoc() -> @kernel.Thm {
-  poly_mul_assoc_c.get()
+  thm_store.get("POLY_MUL_ASSOC")
 }
 
 ///|
@@ -346,16 +298,13 @@ pub fn poly_mul_assoc() -> @kernel.Thm {
 fn step_25() -> Unit raise {
   let t38 = @simp.asm_rewrite_tac(@list.List([poly_mul_v1(), @arith.add_clauses(), poly_exp(), poly()]))
   let t39 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), poly_mul_v1()])), @nums.induct_tac), t38), @complexnumbers.simple_complex_arith_tac)
-  poly_exp_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Num, ∀ n : Num, ∀ p : List[Complex], poly(poly_exp(p, n + d)) == poly(poly_mul(poly_exp(p, n), poly_exp(p, d)))"), t39))
+  thm_store.set("POLY_EXP_ADD", @tactics.prove(@term_syntax.parse_term("∀ d : Num, ∀ n : Num, ∀ p : List[Complex], poly(poly_exp(p, n + d)) == poly(poly_mul(poly_exp(p, n), poly_exp(p, d)))"), t39))
 }
-
-///|
-let poly_exp_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_EXP_ADD")
 
 ///|
 /// `POLY_EXP_ADD`
 pub fn poly_exp_add() -> @kernel.Thm {
-  poly_exp_add_c.get()
+  thm_store.get("POLY_EXP_ADD")
 }
 
 ///|
@@ -380,16 +329,13 @@ fn step_26() -> Unit raise {
   let t40 = @tactics.exists_tac(@term_syntax.parse_term("(h : Complex)"))
   let t57 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.exists_tac(@term_syntax.parse_term("(NIL : List[Complex])"))), t40), t41), t42), t56])
   let t58 = @tactics.thenl(@tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([]))), t57)
-  poly_linear_rem_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : List[Complex], ∀ h : Complex, ∃ q : List[Complex], ∃ r : Complex, CONS(h, t) == poly_add([r], poly_mul([-(a : Complex), Cx(real_of_num(1))], q))"), t58))
+  thm_store.set("POLY_LINEAR_REM", @tactics.prove(@term_syntax.parse_term("∀ t : List[Complex], ∀ h : Complex, ∃ q : List[Complex], ∃ r : Complex, CONS(h, t) == poly_add([r], poly_mul([-(a : Complex), Cx(real_of_num(1))], q))"), t58))
 }
-
-///|
-let poly_linear_rem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_LINEAR_REM")
 
 ///|
 /// `POLY_LINEAR_REM`
 pub fn poly_linear_rem() -> @kernel.Thm {
-  poly_linear_rem_c.get()
+  thm_store.get("POLY_LINEAR_REM")
 }
 
 ///|
@@ -425,16 +371,13 @@ fn step_27() -> Unit raise {
   let t85 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disj2_tac, @tactics.strip_assume_tac(@bool.spec_all(poly_linear_rem()))), t60), t61), t65), t76), t84, t83])
   let t59 = @list.List([@simp.rewrite_tac(@list.List([poly()])), @tactics.all_tac])
   let t86 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t59), @tactics.eq_tac), @tactics.strip_tac), t85)
-  poly_linear_divides_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ p : List[Complex], (poly(p, a) == Cx(real_of_num(0))) == (p == NIL || (∃ q : List[Complex], p == poly_mul([-a, Cx(real_of_num(1))], q)))"), t86))
+  thm_store.set("POLY_LINEAR_DIVIDES", @tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ p : List[Complex], (poly(p, a) == Cx(real_of_num(0))) == (p == NIL || (∃ q : List[Complex], p == poly_mul([-a, Cx(real_of_num(1))], q)))"), t86))
 }
-
-///|
-let poly_linear_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_LINEAR_DIVIDES")
 
 ///|
 /// `POLY_LINEAR_DIVIDES`
 pub fn poly_linear_divides() -> @kernel.Thm {
-  poly_linear_divides_c.get()
+  thm_store.get("POLY_LINEAR_DIVIDES")
 }
 
 ///|
@@ -443,16 +386,13 @@ fn step_28() -> Unit raise {
   let t87 = @tactics.then_tac(@lists.list_induct_tac, @simp.asm_rewrite_tac(@list.List([poly_cmul(), poly_add_clauses(), @lists.length()])))
   let lemma = @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ h : Complex, ∀ k : Complex, ∀ a : Complex, LENGTH(poly_add(poly_cmul(k, p), CONS(h, poly_cmul(a, p)))) == SUC(LENGTH(p))"), t87)
   let t88 = @simp.rewrite_tac(@list.List([poly_mul(), @lists.not_cons_nil(), lemma]))
-  poly_length_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ q : List[Complex], LENGTH(poly_mul([-(a : Complex), Cx(real_of_num(1))], q)) == SUC(LENGTH(q))"), t88))
+  thm_store.set("POLY_LENGTH_MUL", @tactics.prove(@term_syntax.parse_term("∀ q : List[Complex], LENGTH(poly_mul([-(a : Complex), Cx(real_of_num(1))], q)) == SUC(LENGTH(q))"), t88))
 }
-
-///|
-let poly_length_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_LENGTH_MUL")
 
 ///|
 /// `POLY_LENGTH_MUL`
 pub fn poly_length_mul() -> @kernel.Thm {
-  poly_length_mul_c.get()
+  thm_store.get("POLY_LENGTH_MUL")
 }
 
 ///|
@@ -557,48 +497,39 @@ fn step_29() -> Unit raise {
   let t164 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t90), t163)
   let t89 = @meson.meson_tac(@list.List([]))
   let t165 = @tactics.thenl(@nums.induct_tac, @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@lists.length_eq_nil()])), t89), t164]))
-  poly_roots_index_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : List[Complex], !(poly(p) == poly(NIL)) && LENGTH(p) == n → (∃ i : (Num) -> Complex, ∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → (∃ m : Num, m <= n && x == i(m)))"), t165))
+  thm_store.set("POLY_ROOTS_INDEX_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : List[Complex], !(poly(p) == poly(NIL)) && LENGTH(p) == n → (∃ i : (Num) -> Complex, ∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → (∃ m : Num, m <= n && x == i(m)))"), t165))
 }
-
-///|
-let poly_roots_index_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ROOTS_INDEX_LEMMA")
 
 ///|
 /// `POLY_ROOTS_INDEX_LEMMA`
 pub fn poly_roots_index_lemma() -> @kernel.Thm {
-  poly_roots_index_lemma_c.get()
+  thm_store.get("POLY_ROOTS_INDEX_LEMMA")
 }
 
 ///|
 /// POLY_ROOTS_INDEX_LENGTH
 fn step_30() -> Unit raise {
   let t166 = @meson.meson_tac(@list.List([poly_roots_index_lemma()]))
-  poly_roots_index_length_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(poly(p) == poly(NIL)) → (∃ i : (Num) -> Complex, ∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → (∃ n : Num, n <= LENGTH(p) && x == i(n)))"), t166))
+  thm_store.set("POLY_ROOTS_INDEX_LENGTH", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(poly(p) == poly(NIL)) → (∃ i : (Num) -> Complex, ∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → (∃ n : Num, n <= LENGTH(p) && x == i(n)))"), t166))
 }
-
-///|
-let poly_roots_index_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ROOTS_INDEX_LENGTH")
 
 ///|
 /// `POLY_ROOTS_INDEX_LENGTH`
 pub fn poly_roots_index_length() -> @kernel.Thm {
-  poly_roots_index_length_c.get()
+  thm_store.get("POLY_ROOTS_INDEX_LENGTH")
 }
 
 ///|
 /// POLY_ROOTS_FINITE_LEMMA
 fn step_31() -> Unit raise {
   let t167 = @meson.meson_tac(@list.List([poly_roots_index_length(), @arith.lt_suc_le()]))
-  poly_roots_finite_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(poly(p) == poly(NIL)) → (∃ N : Num, ∃ i : (Num) -> Complex, ∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → (∃ n : Num, n < N && x == i(n)))"), t167))
+  thm_store.set("POLY_ROOTS_FINITE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(poly(p) == poly(NIL)) → (∃ N : Num, ∃ i : (Num) -> Complex, ∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → (∃ n : Num, n < N && x == i(n)))"), t167))
 }
-
-///|
-let poly_roots_finite_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ROOTS_FINITE_LEMMA")
 
 ///|
 /// `POLY_ROOTS_FINITE_LEMMA`
 pub fn poly_roots_finite_lemma() -> @kernel.Thm {
-  poly_roots_finite_lemma_c.get()
+  thm_store.get("POLY_ROOTS_FINITE_LEMMA")
 }
 
 ///|
@@ -634,16 +565,13 @@ fn step_32() -> Unit raise {
   let t168 = @meson.meson_tac(@list.List([]))
   let t169 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.lt()])), t168), @tactics.all_tac])
   let t193 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@class.right_imp_exists_thm()]))), @nums.induct_tac), t169), t170), t177), t180), t181), t185), t186), t190), @tactics.conj_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t191), t192), @calc_rat.real_arith_tac)
-  finite_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Complex, ∀ N : Num, ∀ P : (Complex) -> Bool, (∀ x : Complex, P(x) → (∃ n : Num, n < N && x == i(n))) → (∃ a : Real, ∀ x : Complex, P(x) → norm(x) < a)"), t193))
+  thm_store.set("FINITE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Complex, ∀ N : Num, ∀ P : (Complex) -> Bool, (∀ x : Complex, P(x) → (∃ n : Num, n < N && x == i(n))) → (∃ a : Real, ∀ x : Complex, P(x) → norm(x) < a)"), t193))
 }
-
-///|
-let finite_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_LEMMA")
 
 ///|
 /// `FINITE_LEMMA`
 pub fn finite_lemma() -> @kernel.Thm {
-  finite_lemma_c.get()
+  thm_store.get("FINITE_LEMMA")
 }
 
 ///|
@@ -659,16 +587,13 @@ fn step_33() -> Unit raise {
   let t195 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), @theorems.left_imp_exists_thm(), @class.not_forall_thm(), poly()]))
   let t194 = @simp.rewrite_tac(@list.List([poly_roots_finite_lemma()]))
   let t203 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t194), t195), t200), t201), t202)
-  poly_roots_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(poly(p) == poly(NIL)) == (∃ N : Num, ∃ i : (Num) -> Complex, ∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → (∃ n : Num, n < N && x == i(n)))"), t203))
+  thm_store.set("POLY_ROOTS_FINITE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(poly(p) == poly(NIL)) == (∃ N : Num, ∃ i : (Num) -> Complex, ∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → (∃ n : Num, n < N && x == i(n)))"), t203))
 }
-
-///|
-let poly_roots_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ROOTS_FINITE")
 
 ///|
 /// `POLY_ROOTS_FINITE`
 pub fn poly_roots_finite() -> @kernel.Thm {
-  poly_roots_finite_c.get()
+  thm_store.get("POLY_ROOTS_FINITE")
 }
 
 ///|
@@ -705,16 +630,13 @@ fn step_34() -> Unit raise {
   }))
   let t204 = @simp.rewrite_tac(@list.List([poly_roots_finite()]))
   let t232 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t204), t208), t211), t214), t215), t216), t217), t218), t221), t231)
-  poly_entire_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], !(poly(p) == poly(NIL)) && !(poly(q) == poly(NIL)) → !(poly(poly_mul(p, q)) == poly(NIL))"), t232))
+  thm_store.set("POLY_ENTIRE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], !(poly(p) == poly(NIL)) && !(poly(q) == poly(NIL)) → !(poly(poly_mul(p, q)) == poly(NIL))"), t232))
 }
-
-///|
-let poly_entire_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ENTIRE_LEMMA")
 
 ///|
 /// `POLY_ENTIRE_LEMMA`
 pub fn poly_entire_lemma() -> @kernel.Thm {
-  poly_entire_lemma_c.get()
+  thm_store.get("POLY_ENTIRE_LEMMA")
 }
 
 ///|
@@ -724,16 +646,13 @@ fn step_35() -> Unit raise {
   let t234 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), poly_mul_v1()])), @tactics.strip_tac), t233)
   let t235 = @list.List([@meson.meson_tac(@list.List([poly_entire_lemma()])), t234])
   let t236 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t235)
-  poly_entire_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], (poly(poly_mul(p, q)) == poly(NIL)) == (poly(p) == poly(NIL) || poly(q) == poly(NIL))"), t236))
+  thm_store.set("POLY_ENTIRE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], (poly(poly_mul(p, q)) == poly(NIL)) == (poly(p) == poly(NIL) || poly(q) == poly(NIL))"), t236))
 }
-
-///|
-let poly_entire_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ENTIRE")
 
 ///|
 /// `POLY_ENTIRE`
 pub fn poly_entire() -> @kernel.Thm {
-  poly_entire_c.get()
+  thm_store.get("POLY_ENTIRE")
 }
 
 ///|
@@ -747,16 +666,13 @@ fn step_36() -> Unit raise {
   let t241 = @simp.rewrite_tac(@list.List([lemma1]))
   let t240 = @simp.rewrite_tac(@list.List([lemma2, poly_entire()]))
   let t242 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(lemma1)])), t240), t241)
-  poly_mul_lcancel_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], (poly(poly_mul(p, q)) == poly(poly_mul(p, r))) == (poly(p) == poly(NIL) || poly(q) == poly(r))"), t242))
+  thm_store.set("POLY_MUL_LCANCEL", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], (poly(poly_mul(p, q)) == poly(poly_mul(p, r))) == (poly(p) == poly(NIL) || poly(q) == poly(r))"), t242))
 }
-
-///|
-let poly_mul_lcancel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MUL_LCANCEL")
 
 ///|
 /// `POLY_MUL_LCANCEL`
 pub fn poly_mul_lcancel() -> @kernel.Thm {
-  poly_mul_lcancel_c.get()
+  thm_store.get("POLY_MUL_LCANCEL")
 }
 
 ///|
@@ -770,16 +686,13 @@ fn step_37() -> Unit raise {
   let t244 = @simp.rewrite_tac(@list.List([@theorems.left_and_forall_thm()]))
   let t243 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), poly()]))
   let t250 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t243), t244), @tactics.ap_term_tac), @tactics.abs_tac), t246), @nums.induct_tac), t247), t248), t249)
-  poly_exp_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ n : Num, (poly(poly_exp(p, n)) == poly(NIL)) == (poly(p) == poly(NIL) && !(n == 0))"), t250))
+  thm_store.set("POLY_EXP_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ n : Num, (poly(poly_exp(p, n)) == poly(NIL)) == (poly(p) == poly(NIL) && !(n == 0))"), t250))
 }
-
-///|
-let poly_exp_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_EXP_EQ_0")
 
 ///|
 /// `POLY_EXP_EQ_0`
 pub fn poly_exp_eq_0() -> @kernel.Thm {
-  poly_exp_eq_0_c.get()
+  thm_store.get("POLY_EXP_EQ_0")
 }
 
 ///|
@@ -795,32 +708,26 @@ fn step_38() -> Unit raise {
     })(((x255 : @kernel.Thm) => @bool.spec(t254, x255))(x256))
   })
   let t258 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), poly()]))), t257), @complexnumbers.simple_complex_arith_tac)
-  poly_prime_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Complex, !(poly([a, Cx(real_of_num(1))]) == poly(NIL))"), t258))
+  thm_store.set("POLY_PRIME_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ a : Complex, !(poly([a, Cx(real_of_num(1))]) == poly(NIL))"), t258))
 }
-
-///|
-let poly_prime_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_PRIME_EQ_0")
 
 ///|
 /// `POLY_PRIME_EQ_0`
 pub fn poly_prime_eq_0() -> @kernel.Thm {
-  poly_prime_eq_0_c.get()
+  thm_store.get("POLY_PRIME_EQ_0")
 }
 
 ///|
 /// POLY_EXP_PRIME_EQ_0
 fn step_39() -> Unit raise {
   let t259 = @meson.meson_tac(@list.List([poly_exp_eq_0(), poly_prime_eq_0()]))
-  poly_exp_prime_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ n : Num, !(poly(poly_exp([a, Cx(real_of_num(1))], n)) == poly(NIL))"), t259))
+  thm_store.set("POLY_EXP_PRIME_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ n : Num, !(poly(poly_exp([a, Cx(real_of_num(1))], n)) == poly(NIL))"), t259))
 }
-
-///|
-let poly_exp_prime_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_EXP_PRIME_EQ_0")
 
 ///|
 /// `POLY_EXP_PRIME_EQ_0`
 pub fn poly_exp_prime_eq_0() -> @kernel.Thm {
-  poly_exp_prime_eq_0_c.get()
+  thm_store.get("POLY_EXP_PRIME_EQ_0")
 }
 
 ///|
@@ -886,16 +793,13 @@ fn step_40() -> Unit raise {
   let t261 = @class.asm_cases_tac(@term_syntax.parse_term("(h : Complex) == Cx(real_of_num(0))"))
   let t260 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), poly()]))
   let t308 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t260), t261), t262), t274), t275), t281), t284), t287), t288), t291), t298), t299), @tactics.conj_tac), t307)
-  poly_zero_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ h : Complex, ∀ t : List[Complex], poly(CONS(h, t)) == poly(NIL) → h == Cx(real_of_num(0)) && poly(t) == poly(NIL)"), t308))
+  thm_store.set("POLY_ZERO_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ h : Complex, ∀ t : List[Complex], poly(CONS(h, t)) == poly(NIL) → h == Cx(real_of_num(0)) && poly(t) == poly(NIL)"), t308))
 }
-
-///|
-let poly_zero_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ZERO_LEMMA")
 
 ///|
 /// `POLY_ZERO_LEMMA`
 pub fn poly_zero_lemma() -> @kernel.Thm {
-  poly_zero_lemma_c.get()
+  thm_store.get("POLY_ZERO_LEMMA")
 }
 
 ///|
@@ -921,31 +825,25 @@ fn step_41() -> Unit raise {
     })(t312(x313))
   }), t314), t320])
   let t322 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.asm_rewrite_tac(@list.List([@lists.all()]))), @tactics.eq_tac), t321)
-  poly_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], (poly(p) == poly(NIL)) == ALL((c : Complex) => c == Cx(real_of_num(0)), p)"), t322))
+  thm_store.set("POLY_ZERO", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], (poly(p) == poly(NIL)) == ALL((c : Complex) => c == Cx(real_of_num(0)), p)"), t322))
 }
-
-///|
-let poly_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ZERO")
 
 ///|
 /// `POLY_ZERO`
 pub fn poly_zero() -> @kernel.Thm {
-  poly_zero_c.get()
+  thm_store.get("POLY_ZERO")
 }
 
 ///|
 /// divides
 fn step_42() -> Unit raise {
-  divides_c.set(@pair.new_definition(@term_syntax.parse_term("(poly_divides : (List[Complex], List[Complex]) -> Bool)((p1 : List[Complex]), (p2 : List[Complex])) == (∃ q : List[Complex], poly(p2) == poly(poly_mul(p1, q)))")))
+  thm_store.set("divides", @pair.new_definition(@term_syntax.parse_term("(poly_divides : (List[Complex], List[Complex]) -> Bool)((p1 : List[Complex]), (p2 : List[Complex])) == (∃ q : List[Complex], poly(p2) == poly(poly_mul(p1, q)))")))
 }
-
-///|
-let divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divides")
 
 ///|
 /// `divides`
 pub fn divides() -> @kernel.Thm {
-  divides_c.get()
+  thm_store.get("divides")
 }
 
 ///|
@@ -996,16 +894,13 @@ fn step_43() -> Unit raise {
   let t324 = @simp.rewrite_tac(@list.List([@complexnumbers.complex_mul_rzero(), @complexnumbers.complex_add_rid(), @complexnumbers.complex_mul_rid()]))
   let t323 = @simp.rewrite_tac(@list.List([divides(), poly_mul_v1(), @class.fun_eq_thm(), poly()]))
   let t359 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t323), t324), @tactics.eq_tac), t358)
-  poly_primes_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ p : List[Complex], ∀ q : List[Complex], poly_divides([a, Cx(real_of_num(1))], poly_mul(p, q)) == (poly_divides([a, Cx(real_of_num(1))], p) || poly_divides([a, Cx(real_of_num(1))], q))"), t359))
+  thm_store.set("POLY_PRIMES", @tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ p : List[Complex], ∀ q : List[Complex], poly_divides([a, Cx(real_of_num(1))], poly_mul(p, q)) == (poly_divides([a, Cx(real_of_num(1))], p) || poly_divides([a, Cx(real_of_num(1))], q))"), t359))
 }
-
-///|
-let poly_primes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_PRIMES")
 
 ///|
 /// `POLY_PRIMES`
 pub fn poly_primes() -> @kernel.Thm {
-  poly_primes_c.get()
+  thm_store.get("POLY_PRIMES")
 }
 
 ///|
@@ -1014,16 +909,13 @@ fn step_44() -> Unit raise {
   let t361 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), poly_mul_v1(), poly()]))
   let t360 = @tactics.exists_tac(@term_syntax.parse_term("[Cx(real_of_num(1))]"))
   let t362 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([divides()]))), t360), t361), @complexnumbers.simple_complex_arith_tac)
-  poly_divides_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], poly_divides(p, p)"), t362))
+  thm_store.set("POLY_DIVIDES_REFL", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], poly_divides(p, p)"), t362))
 }
-
-///|
-let poly_divides_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIVIDES_REFL")
 
 ///|
 /// `POLY_DIVIDES_REFL`
 pub fn poly_divides_refl() -> @kernel.Thm {
-  poly_divides_refl_c.get()
+  thm_store.get("POLY_DIVIDES_REFL")
 }
 
 ///|
@@ -1051,16 +943,13 @@ fn step_45() -> Unit raise {
   }))
   let t363 = @simp.rewrite_tac(@list.List([divides()]))
   let t378 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t363), t367), t371), t375), t376), t377)
-  poly_divides_trans_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], poly_divides(p, q) && poly_divides(q, r) → poly_divides(p, r)"), t378))
+  thm_store.set("POLY_DIVIDES_TRANS", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], poly_divides(p, q) && poly_divides(q, r) → poly_divides(p, r)"), t378))
 }
-
-///|
-let poly_divides_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIVIDES_TRANS")
 
 ///|
 /// `POLY_DIVIDES_TRANS`
 pub fn poly_divides_trans() -> @kernel.Thm {
-  poly_divides_trans_c.get()
+  thm_store.get("POLY_DIVIDES_TRANS")
 }
 
 ///|
@@ -1083,32 +972,26 @@ fn step_46() -> Unit raise {
   }))
   let t379 = @simp.rewrite_tac(@list.List([@arith.le_exists()]))
   let t393 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t379), t383), t385), @nums.induct_tac), t386), t387), t388), t389), t390), t391), t392), @complexnumbers.simple_complex_arith_tac)
-  poly_divides_exp_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ m : Num, ∀ n : Num, m <= n → poly_divides(poly_exp(p, m), poly_exp(p, n))"), t393))
+  thm_store.set("POLY_DIVIDES_EXP", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ m : Num, ∀ n : Num, m <= n → poly_divides(poly_exp(p, m), poly_exp(p, n))"), t393))
 }
-
-///|
-let poly_divides_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIVIDES_EXP")
 
 ///|
 /// `POLY_DIVIDES_EXP`
 pub fn poly_divides_exp() -> @kernel.Thm {
-  poly_divides_exp_c.get()
+  thm_store.get("POLY_DIVIDES_EXP")
 }
 
 ///|
 /// POLY_EXP_DIVIDES
 fn step_47() -> Unit raise {
   let t394 = @meson.meson_tac(@list.List([poly_divides_trans(), poly_divides_exp()]))
-  poly_exp_divides_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ m : Num, ∀ n : Num, poly_divides(poly_exp(p, n), q) && m <= n → poly_divides(poly_exp(p, m), q)"), t394))
+  thm_store.set("POLY_EXP_DIVIDES", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ m : Num, ∀ n : Num, poly_divides(poly_exp(p, n), q) && m <= n → poly_divides(poly_exp(p, m), q)"), t394))
 }
-
-///|
-let poly_exp_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_EXP_DIVIDES")
 
 ///|
 /// `POLY_EXP_DIVIDES`
 pub fn poly_exp_divides() -> @kernel.Thm {
-  poly_exp_divides_c.get()
+  thm_store.get("POLY_EXP_DIVIDES")
 }
 
 ///|
@@ -1136,16 +1019,13 @@ fn step_48() -> Unit raise {
   }))
   let t395 = @simp.rewrite_tac(@list.List([divides()]))
   let t410 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t395), t399), t403), t407), t408), t409), @complexnumbers.simple_complex_arith_tac)
-  poly_divides_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], poly_divides(p, q) && poly_divides(p, r) → poly_divides(p, poly_add(q, r))"), t410))
+  thm_store.set("POLY_DIVIDES_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], poly_divides(p, q) && poly_divides(p, r) → poly_divides(p, poly_add(q, r))"), t410))
 }
-
-///|
-let poly_divides_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIVIDES_ADD")
 
 ///|
 /// `POLY_DIVIDES_ADD`
 pub fn poly_divides_add() -> @kernel.Thm {
-  poly_divides_add_c.get()
+  thm_store.get("POLY_DIVIDES_ADD")
 }
 
 ///|
@@ -1186,16 +1066,13 @@ fn step_49() -> Unit raise {
   }))
   let t411 = @simp.rewrite_tac(@list.List([divides()]))
   let t436 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t411), t415), t419), t423), t424), t430), t431), t433), t434), t435), @complexnumbers.simple_complex_arith_tac)
-  poly_divides_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], poly_divides(p, q) && poly_divides(p, poly_add(q, r)) → poly_divides(p, r)"), t436))
+  thm_store.set("POLY_DIVIDES_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], poly_divides(p, q) && poly_divides(p, poly_add(q, r)) → poly_divides(p, r)"), t436))
 }
-
-///|
-let poly_divides_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIVIDES_SUB")
 
 ///|
 /// `POLY_DIVIDES_SUB`
 pub fn poly_divides_sub() -> @kernel.Thm {
-  poly_divides_sub_c.get()
+  thm_store.get("POLY_DIVIDES_SUB")
 }
 
 ///|
@@ -1220,16 +1097,13 @@ fn step_50() -> Unit raise {
   let t438 = @tactics.exists_tac(@term_syntax.parse_term("(r : List[Complex])"))
   let t437 = @tactics.match_mp_tac(poly_divides_sub())
   let t454 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t437), t438), t439), t440), t441), t444), t445), t446), t453), @complexnumbers.simple_complex_arith_tac)
-  poly_divides_sub2_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], poly_divides(p, r) && poly_divides(p, poly_add(q, r)) → poly_divides(p, q)"), t454))
+  thm_store.set("POLY_DIVIDES_SUB2", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ r : List[Complex], poly_divides(p, r) && poly_divides(p, poly_add(q, r)) → poly_divides(p, q)"), t454))
 }
-
-///|
-let poly_divides_sub2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIVIDES_SUB2")
 
 ///|
 /// `POLY_DIVIDES_SUB2`
 pub fn poly_divides_sub2() -> @kernel.Thm {
-  poly_divides_sub2_c.get()
+  thm_store.get("POLY_DIVIDES_SUB2")
 }
 
 ///|
@@ -1239,16 +1113,13 @@ fn step_51() -> Unit raise {
   let t456 = @tactics.exists_tac(@term_syntax.parse_term("(NIL : List[Complex])"))
   let t455 = @simp.rewrite_tac(@list.List([divides()]))
   let t458 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t455), t456), t457)
-  poly_divides_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], poly(p) == poly(NIL) → poly_divides(q, p)"), t458))
+  thm_store.set("POLY_DIVIDES_ZERO", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], poly(p) == poly(NIL) → poly_divides(q, p)"), t458))
 }
-
-///|
-let poly_divides_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIVIDES_ZERO")
 
 ///|
 /// `POLY_DIVIDES_ZERO`
 pub fn poly_divides_zero() -> @kernel.Thm {
-  poly_divides_zero_c.get()
+  thm_store.get("POLY_DIVIDES_ZERO")
 }
 
 ///|
@@ -1368,47 +1239,38 @@ fn step_52() -> Unit raise {
   let t459 = @term_syntax.parse_term("(∀ p : List[Complex], ∀ q : List[Complex], (mulexp : (Num, List[Complex], List[Complex]) -> List[Complex])(0, p, q) == q) && (∀ p : List[Complex], ∀ q : List[Complex], ∀ n : Num, mulexp(SUC(n), p, q) == poly_mul(p, mulexp(n, p, q)))")
   let t460 = @recursion.prove_recursive_functions_exist(@nums.num_recursion())
   let t551 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_assume_tac(t460(t459))), t464), t550)
-  poly_order_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ d : Num, ∀ p : List[Complex], LENGTH(p) == d && !(poly(p) == poly(NIL)) → (∃ n : Num, poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(n)), p))"), t551))
+  thm_store.set("POLY_ORDER_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ d : Num, ∀ p : List[Complex], LENGTH(p) == d && !(poly(p) == poly(NIL)) → (∃ n : Num, poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(n)), p))"), t551))
 }
-
-///|
-let poly_order_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ORDER_EXISTS")
 
 ///|
 /// `POLY_ORDER_EXISTS`
 pub fn poly_order_exists() -> @kernel.Thm {
-  poly_order_exists_c.get()
+  thm_store.get("POLY_ORDER_EXISTS")
 }
 
 ///|
 /// POLY_ORDER
 fn step_53() -> Unit raise {
   let t552 = @meson.meson_tac(@list.List([poly_order_exists(), poly_exp_divides(), @arith.le_suc_lt(), @arith.lt_cases()]))
-  poly_order_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, !(poly(p) == poly(NIL)) → existsunique((n : Num) => poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(n)), p))"), t552))
+  thm_store.set("POLY_ORDER", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, !(poly(p) == poly(NIL)) → existsunique((n : Num) => poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(n)), p))"), t552))
 }
-
-///|
-let poly_order_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ORDER")
 
 ///|
 /// `POLY_ORDER`
 pub fn poly_order() -> @kernel.Thm {
-  poly_order_c.get()
+  thm_store.get("POLY_ORDER")
 }
 
 ///|
 /// order
 fn step_54() -> Unit raise {
-  order_c.set(@pair.new_definition(@term_syntax.parse_term("(order : (Complex, List[Complex]) -> Num)((a : Complex), (p : List[Complex])) == select((n : Num) => poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(n)), p))")))
+  thm_store.set("order", @pair.new_definition(@term_syntax.parse_term("(order : (Complex, List[Complex]) -> Num)((a : Complex), (p : List[Complex])) == select((n : Num) => poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(n)), p))")))
 }
-
-///|
-let order_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("order")
 
 ///|
 /// `order`
 pub fn order() -> @kernel.Thm {
-  order_c.get()
+  thm_store.get("order")
 }
 
 ///|
@@ -1453,48 +1315,39 @@ fn step_55() -> Unit raise {
   }), t577), t579])
   let t553 = @simp.rewrite_tac(@list.List([order()]))
   let t582 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t553), @tactics.eq_tac), @tactics.strip_tac), t580), t581)
-  order_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, ∀ n : Num, (poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(n)), p)) == (n == order(a, p) && !(poly(p) == poly(NIL)))"), t582))
+  thm_store.set("ORDER", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, ∀ n : Num, (poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(n)), p)) == (n == order(a, p) && !(poly(p) == poly(NIL)))"), t582))
 }
-
-///|
-let order_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER")
 
 ///|
 /// `ORDER`
 pub fn order_v1() -> @kernel.Thm {
-  order_v1_c.get()
+  thm_store.get("ORDER")
 }
 
 ///|
 /// ORDER_THM
 fn step_56() -> Unit raise {
   let t583 = @meson.meson_tac(@list.List([order_v1()]))
-  order_thm_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, !(poly(p) == poly(NIL)) → poly_divides(poly_exp([-a, Cx(real_of_num(1))], order(a, p)), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(order(a, p))), p)"), t583))
+  thm_store.set("ORDER_THM", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, !(poly(p) == poly(NIL)) → poly_divides(poly_exp([-a, Cx(real_of_num(1))], order(a, p)), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(order(a, p))), p)"), t583))
 }
-
-///|
-let order_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_THM")
 
 ///|
 /// `ORDER_THM`
 pub fn order_thm() -> @kernel.Thm {
-  order_thm_c.get()
+  thm_store.get("ORDER_THM")
 }
 
 ///|
 /// ORDER_UNIQUE
 fn step_57() -> Unit raise {
   let t584 = @meson.meson_tac(@list.List([order_v1()]))
-  order_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, ∀ n : Num, !(poly(p) == poly(NIL)) && poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(n)), p) → n == order(a, p)"), t584))
+  thm_store.set("ORDER_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, ∀ n : Num, !(poly(p) == poly(NIL)) && poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) && !poly_divides(poly_exp([-a, Cx(real_of_num(1))], SUC(n)), p) → n == order(a, p)"), t584))
 }
-
-///|
-let order_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_UNIQUE")
 
 ///|
 /// `ORDER_UNIQUE`
 pub fn order_unique() -> @kernel.Thm {
-  order_unique_c.get()
+  thm_store.get("ORDER_UNIQUE")
 }
 
 ///|
@@ -1502,16 +1355,13 @@ pub fn order_unique() -> @kernel.Thm {
 fn step_58() -> Unit raise {
   let t585 = @simp.asm_rewrite_tac(@list.List([order(), divides(), @class.fun_eq_thm(), poly_mul_v1()]))
   let t586 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t585)
-  order_poly_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ a : Complex, poly(p) == poly(q) → order(a, p) == order(a, q)"), t586))
+  thm_store.set("ORDER_POLY", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], ∀ a : Complex, poly(p) == poly(q) → order(a, p) == order(a, q)"), t586))
 }
-
-///|
-let order_poly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_POLY")
 
 ///|
 /// `ORDER_POLY`
 pub fn order_poly() -> @kernel.Thm {
-  order_poly_c.get()
+  thm_store.get("ORDER_POLY")
 }
 
 ///|
@@ -1586,16 +1436,13 @@ fn step_59() -> Unit raise {
   let t588 = @simp.asm_rewrite_tac(@list.List([poly()]))
   let t587 = @class.asm_cases_tac(@term_syntax.parse_term("poly((p : List[Complex])) == poly(NIL)"))
   let t639 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t587), t588), @tactics.eq_tac), t638)
-  order_root_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, (poly(p, a) == Cx(real_of_num(0))) == (poly(p) == poly(NIL) || !(order(a, p) == 0))"), t639))
+  thm_store.set("ORDER_ROOT", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, (poly(p, a) == Cx(real_of_num(0))) == (poly(p) == poly(NIL) || !(order(a, p) == 0))"), t639))
 }
-
-///|
-let order_root_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_ROOT")
 
 ///|
 /// `ORDER_ROOT`
 pub fn order_root() -> @kernel.Thm {
-  order_root_c.get()
+  thm_store.get("ORDER_ROOT")
 }
 
 ///|
@@ -1608,16 +1455,13 @@ fn step_60() -> Unit raise {
   let t641 = @simp.asm_rewrite_tac(@list.List([]))
   let t640 = @class.asm_cases_tac(@term_syntax.parse_term("poly((p : List[Complex])) == poly(NIL)"))
   let t646 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t640), t641), t645)
-  order_divides_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, ∀ n : Num, poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) == (poly(p) == poly(NIL) || n <= order(a, p))"), t646))
+  thm_store.set("ORDER_DIVIDES", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, ∀ n : Num, poly_divides(poly_exp([-a, Cx(real_of_num(1))], n), p) == (poly(p) == poly(NIL) || n <= order(a, p))"), t646))
 }
-
-///|
-let order_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_DIVIDES")
 
 ///|
 /// `ORDER_DIVIDES`
 pub fn order_divides() -> @kernel.Thm {
-  order_divides_c.get()
+  thm_store.get("ORDER_DIVIDES")
 }
 
 ///|
@@ -1665,16 +1509,13 @@ fn step_61() -> Unit raise {
     })(t650(x651))
   })
   let t681 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t652), t663), t668), t669), t670), t675), t676), t677), t678), t679), t680), @complexnumbers.simple_complex_arith_tac)
-  order_decomp_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, !(poly(p) == poly(NIL)) → (∃ q : List[Complex], poly(p) == poly(poly_mul(poly_exp([-a, Cx(real_of_num(1))], order(a, p)), q)) && !poly_divides([-a, Cx(real_of_num(1))], q))"), t681))
+  thm_store.set("ORDER_DECOMP", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, !(poly(p) == poly(NIL)) → (∃ q : List[Complex], poly(p) == poly(poly_mul(poly_exp([-a, Cx(real_of_num(1))], order(a, p)), q)) && !poly_divides([-a, Cx(real_of_num(1))], q))"), t681))
 }
-
-///|
-let order_decomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_DECOMP")
 
 ///|
 /// `ORDER_DECOMP`
 pub fn order_decomp() -> @kernel.Thm {
-  order_decomp_c.get()
+  thm_store.get("ORDER_DECOMP")
 }
 
 ///|
@@ -1763,32 +1604,26 @@ fn step_62() -> Unit raise {
     @tactics.then_tac(@tactics.assume_tac(th), t684)
   })
   let t750 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t685), t686), @tactics.strip_tac), t690), t691), t692), @tactics.conj_tac), t749)
-  order_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ p : List[Complex], ∀ q : List[Complex], !(poly(poly_mul(p, q)) == poly(NIL)) → order(a, poly_mul(p, q)) == order(a, p) + order(a, q)"), t750))
+  thm_store.set("ORDER_MUL", @tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ p : List[Complex], ∀ q : List[Complex], !(poly(poly_mul(p, q)) == poly(NIL)) → order(a, poly_mul(p, q)) == order(a, p) + order(a, q)"), t750))
 }
-
-///|
-let order_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_MUL")
 
 ///|
 /// `ORDER_MUL`
 pub fn order_mul() -> @kernel.Thm {
-  order_mul_c.get()
+  thm_store.get("ORDER_MUL")
 }
 
 ///|
 /// normalize
 fn step_63() -> Unit raise {
   let t751 = @term_syntax.parse_term("(normalize : (List[Complex]) -> List[Complex])(NIL) == NIL && normalize(CONS((h : Complex), (t : List[Complex]))) == (if normalize(t) == NIL { if h == Cx(real_of_num(0)) { NIL } else { [h] } } else { CONS(h, normalize(t)) })")
-  normalize_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t751))
+  thm_store.set("normalize", @recursion.new_recursive_definition(@ind_types.list_recursion())(t751))
 }
-
-///|
-let normalize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("normalize")
 
 ///|
 /// `normalize`
 pub fn normalize() -> @kernel.Thm {
-  normalize_c.get()
+  thm_store.get("normalize")
 }
 
 ///|
@@ -1809,16 +1644,13 @@ fn step_64() -> Unit raise {
   let t753 = @simp.asm_rewrite_tac(@list.List([]))
   let t752 = @class.asm_cases_tac(@term_syntax.parse_term("(h : Complex) == Cx(real_of_num(0))"))
   let t763 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([normalize(), poly()]))), t752), t753), @class.cond_cases_tac), t754), t755), t760), t761), t762)
-  poly_normalize_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], poly(normalize(p)) == poly(p)"), t763))
+  thm_store.set("POLY_NORMALIZE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], poly(normalize(p)) == poly(p)"), t763))
 }
-
-///|
-let poly_normalize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_NORMALIZE")
 
 ///|
 /// `POLY_NORMALIZE`
 pub fn poly_normalize() -> @kernel.Thm {
-  poly_normalize_c.get()
+  thm_store.get("POLY_NORMALIZE")
 }
 
 ///|
@@ -1827,31 +1659,25 @@ fn step_65() -> Unit raise {
   let t765 = @simp.rewrite_tac(@list.List([@lists.length()]))
   let t764 = @simp.asm_rewrite_tac(@list.List([@lists.length(), @arith.le_suc()]))
   let t766 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([@lists.length(), normalize(), @arith.le_refl()]))), @class.cond_cases_tac), t764), @class.cond_cases_tac), t765), @int.arith_tac)
-  length_normalize_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], LENGTH(normalize(p)) <= LENGTH(p)"), t766))
+  thm_store.set("LENGTH_NORMALIZE_LE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], LENGTH(normalize(p)) <= LENGTH(p)"), t766))
 }
-
-///|
-let length_normalize_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_NORMALIZE_LE")
 
 ///|
 /// `LENGTH_NORMALIZE_LE`
 pub fn length_normalize_le() -> @kernel.Thm {
-  length_normalize_le_c.get()
+  thm_store.get("LENGTH_NORMALIZE_LE")
 }
 
 ///|
 /// degree
 fn step_66() -> Unit raise {
-  degree_c.set(@pair.new_definition(@term_syntax.parse_term("(degree : (List[Complex]) -> Num)((p : List[Complex])) == PRE(LENGTH(normalize(p)))")))
+  thm_store.set("degree", @pair.new_definition(@term_syntax.parse_term("(degree : (List[Complex]) -> Num)((p : List[Complex])) == PRE(LENGTH(normalize(p)))")))
 }
-
-///|
-let degree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("degree")
 
 ///|
 /// `degree`
 pub fn degree() -> @kernel.Thm {
-  degree_c.get()
+  thm_store.get("degree")
 }
 
 ///|
@@ -1883,16 +1709,13 @@ fn step_67() -> Unit raise {
   })
   let t767 = @simp.rewrite_tac(@list.List([degree()]))
   let t787 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t767), t771), t786)
-  degree_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], poly(p) == poly(NIL) → degree(p) == 0"), t787))
+  thm_store.set("DEGREE_ZERO", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], poly(p) == poly(NIL) → degree(p) == 0"), t787))
 }
-
-///|
-let degree_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEGREE_ZERO")
 
 ///|
 /// `DEGREE_ZERO`
 pub fn degree_zero() -> @kernel.Thm {
-  degree_zero_c.get()
+  thm_store.get("DEGREE_ZERO")
 }
 
 ///|
@@ -1921,16 +1744,13 @@ fn step_68() -> Unit raise {
   let t789 = @simp.once_rewrite_tac(@list.List([simple_complex_arith(@term_syntax.parse_term("((a : Complex) == (b : Complex)) == (a + -b == Cx(real_of_num(0)))"))]))
   let t788 = @list.List([@tactics.all_tac, @simp.simp_tac(@list.List([poly()]))])
   let t805 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm()])), @tactics.eq_tac), t788), t789), t791), @tactics.disch_tac), t795), t796), t797), t803), t804)
-  poly_cons_eq_c.set(@tactics.prove(@term_syntax.parse_term("(poly(CONS((h1 : Complex), (t1 : List[Complex]))) == poly(CONS((h2 : Complex), (t2 : List[Complex])))) == (h1 == h2 && poly(t1) == poly(t2))"), t805))
+  thm_store.set("POLY_CONS_EQ", @tactics.prove(@term_syntax.parse_term("(poly(CONS((h1 : Complex), (t1 : List[Complex]))) == poly(CONS((h2 : Complex), (t2 : List[Complex])))) == (h1 == h2 && poly(t1) == poly(t2))"), t805))
 }
-
-///|
-let poly_cons_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_CONS_EQ")
 
 ///|
 /// `POLY_CONS_EQ`
 pub fn poly_cons_eq() -> @kernel.Thm {
-  poly_cons_eq_c.get()
+  thm_store.get("POLY_CONS_EQ")
 }
 
 ///|
@@ -1942,16 +1762,13 @@ fn step_69() -> Unit raise {
   let t807 = @class.asm_cases_tac(@term_syntax.parse_term("normalize((t : List[Complex])) == NIL"))
   let t806 = @simp.rewrite_tac(@list.List([@lists.all(), normalize()]))
   let t811 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([poly_zero()])), @lists.list_induct_tac), t806), t807), t808), t809), @class.cond_cases_tac), t810)
-  poly_normalize_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], (poly(p) == poly(NIL)) == (normalize(p) == NIL)"), t811))
+  thm_store.set("POLY_NORMALIZE_ZERO", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], (poly(p) == poly(NIL)) == (normalize(p) == NIL)"), t811))
 }
-
-///|
-let poly_normalize_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_NORMALIZE_ZERO")
 
 ///|
 /// `POLY_NORMALIZE_ZERO`
 pub fn poly_normalize_zero() -> @kernel.Thm {
-  poly_normalize_zero_c.get()
+  thm_store.get("POLY_NORMALIZE_ZERO")
 }
 
 ///|
@@ -1977,48 +1794,39 @@ fn step_70() -> Unit raise {
   let t813 = @simp.rewrite_tac(@list.List([poly_cons_eq()]))
   let t812 = @list.List([@meson.meson_tac(@list.List([poly_normalize_zero()])), @tactics.all_tac])
   let t827 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@lists.list_induct_tac, @list.List([@meson.meson_tac(@list.List([poly_normalize_zero()])), @tactics.all_tac])), @lists.list_induct_tac), t812), t813), @tactics.strip_tac), t814), t821), t822), t826), @tactics.refl_tac)
-  poly_normalize_eq_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], poly(p) == poly(q) → normalize(p) == normalize(q)"), t827))
+  thm_store.set("POLY_NORMALIZE_EQ_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], poly(p) == poly(q) → normalize(p) == normalize(q)"), t827))
 }
-
-///|
-let poly_normalize_eq_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_NORMALIZE_EQ_LEMMA")
 
 ///|
 /// `POLY_NORMALIZE_EQ_LEMMA`
 pub fn poly_normalize_eq_lemma() -> @kernel.Thm {
-  poly_normalize_eq_lemma_c.get()
+  thm_store.get("POLY_NORMALIZE_EQ_LEMMA")
 }
 
 ///|
 /// POLY_NORMALIZE_EQ
 fn step_71() -> Unit raise {
   let t828 = @meson.meson_tac(@list.List([poly_normalize_eq_lemma(), poly_normalize()]))
-  poly_normalize_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], (poly(p) == poly(q)) == (normalize(p) == normalize(q))"), t828))
+  thm_store.set("POLY_NORMALIZE_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], (poly(p) == poly(q)) == (normalize(p) == normalize(q))"), t828))
 }
-
-///|
-let poly_normalize_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_NORMALIZE_EQ")
 
 ///|
 /// `POLY_NORMALIZE_EQ`
 pub fn poly_normalize_eq() -> @kernel.Thm {
-  poly_normalize_eq_c.get()
+  thm_store.get("POLY_NORMALIZE_EQ")
 }
 
 ///|
 /// DEGREE_WELLDEF
 fn step_72() -> Unit raise {
   let t829 = @simp.simp_tac(@list.List([degree(), poly_normalize_eq()]))
-  degree_welldef_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], poly(p) == poly(q) → degree(p) == degree(q)"), t829))
+  thm_store.set("DEGREE_WELLDEF", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], poly(p) == poly(q) → degree(p) == degree(q)"), t829))
 }
-
-///|
-let degree_welldef_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEGREE_WELLDEF")
 
 ///|
 /// `DEGREE_WELLDEF`
 pub fn degree_welldef() -> @kernel.Thm {
-  degree_welldef_c.get()
+  thm_store.get("DEGREE_WELLDEF")
 }
 
 ///|
@@ -2029,16 +1837,13 @@ fn step_73() -> Unit raise {
   let t831 = @simp.rewrite_tac(@list.List([normalize(), @lists.last()]))
   let t830 = @simp.rewrite_tac(@list.List([@lists.not_cons_nil()]))
   let t834 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@ind_types.list_induct()), t830), t831), t832), t833)
-  normalize_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(LAST(p) == Cx(real_of_num(0))) → normalize(p) == p"), t834))
+  thm_store.set("NORMALIZE_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(LAST(p) == Cx(real_of_num(0))) → normalize(p) == p"), t834))
 }
-
-///|
-let normalize_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMALIZE_EQ")
 
 ///|
 /// `NORMALIZE_EQ`
 pub fn normalize_eq() -> @kernel.Thm {
-  normalize_eq_c.get()
+  thm_store.get("NORMALIZE_EQ")
 }
 
 ///|
@@ -2046,16 +1851,13 @@ pub fn normalize_eq() -> @kernel.Thm {
 fn step_74() -> Unit raise {
   let t835 = @tactics.repeat_tac(@tactics.strip_tac)
   let t836 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([degree(), normalize_eq()])), t835), @int.arith_tac)
-  normal_degree_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(LAST(p) == Cx(real_of_num(0))) → degree(p) == LENGTH(p) - 1"), t836))
+  thm_store.set("NORMAL_DEGREE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(LAST(p) == Cx(real_of_num(0))) → degree(p) == LENGTH(p) - 1"), t836))
 }
-
-///|
-let normal_degree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMAL_DEGREE")
 
 ///|
 /// `NORMAL_DEGREE`
 pub fn normal_degree() -> @kernel.Thm {
-  normal_degree_c.get()
+  thm_store.get("NORMAL_DEGREE")
 }
 
 ///|
@@ -2074,32 +1876,26 @@ fn step_75() -> Unit raise {
   })
   let t837 = @tactics.repeat_tac(@tactics.gen_tac)
   let t847 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([poly_cmul(), poly_add(), @lists.last(), @lists.hd(), @lists.tl(), @lists.not_cons_nil()]))), t837), t841), t844), t845), @class.cond_cases_tac), t846)
-  last_linear_mul_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, ∀ b : Complex, ∀ x : Complex, LAST(poly_add(poly_cmul(a, p), CONS(x, poly_cmul(b, p)))) == (if p == NIL { x } else { b * LAST(p) })"), t847))
+  thm_store.set("LAST_LINEAR_MUL_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, ∀ b : Complex, ∀ x : Complex, LAST(poly_add(poly_cmul(a, p), CONS(x, poly_cmul(b, p)))) == (if p == NIL { x } else { b * LAST(p) })"), t847))
 }
-
-///|
-let last_linear_mul_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAST_LINEAR_MUL_LEMMA")
 
 ///|
 /// `LAST_LINEAR_MUL_LEMMA`
 pub fn last_linear_mul_lemma() -> @kernel.Thm {
-  last_linear_mul_lemma_c.get()
+  thm_store.get("LAST_LINEAR_MUL_LEMMA")
 }
 
 ///|
 /// LAST_LINEAR_MUL
 fn step_76() -> Unit raise {
   let t848 = @simp.simp_tac(@list.List([poly_mul(), @lists.not_cons_nil(), last_linear_mul_lemma(), @complexnumbers.complex_mul_lid()]))
-  last_linear_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(p == NIL) → LAST(poly_mul([(a : Complex), Cx(real_of_num(1))], p)) == LAST(p)"), t848))
+  thm_store.set("LAST_LINEAR_MUL", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(p == NIL) → LAST(poly_mul([(a : Complex), Cx(real_of_num(1))], p)) == LAST(p)"), t848))
 }
-
-///|
-let last_linear_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAST_LINEAR_MUL")
 
 ///|
 /// `LAST_LINEAR_MUL`
 pub fn last_linear_mul() -> @kernel.Thm {
-  last_linear_mul_c.get()
+  thm_store.get("LAST_LINEAR_MUL")
 }
 
 ///|
@@ -2115,16 +1911,13 @@ fn step_77() -> Unit raise {
     }
   })
   let t856 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([normalize()]))), t852), t853), t854), @class.cond_cases_tac), t855)
-  normal_normalize_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(normalize(p) == NIL) → !(LAST(normalize(p)) == Cx(real_of_num(0)))"), t856))
+  thm_store.set("NORMAL_NORMALIZE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(normalize(p) == NIL) → !(LAST(normalize(p)) == Cx(real_of_num(0)))"), t856))
 }
-
-///|
-let normal_normalize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMAL_NORMALIZE")
 
 ///|
 /// `NORMAL_NORMALIZE`
 pub fn normal_normalize() -> @kernel.Thm {
-  normal_normalize_c.get()
+  thm_store.get("NORMAL_NORMALIZE")
 }
 
 ///|
@@ -2181,16 +1974,13 @@ fn step_78() -> Unit raise {
     }
   })
   let t894 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t860), t893)
-  linear_mul_degree_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, !(poly(p) == poly(NIL)) → degree(poly_mul([a, Cx(real_of_num(1))], p)) == degree(p) + 1"), t894))
+  thm_store.set("LINEAR_MUL_DEGREE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ a : Complex, !(poly(p) == poly(NIL)) → degree(poly_mul([a, Cx(real_of_num(1))], p)) == degree(p) + 1"), t894))
 }
-
-///|
-let linear_mul_degree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINEAR_MUL_DEGREE")
 
 ///|
 /// `LINEAR_MUL_DEGREE`
 pub fn linear_mul_degree() -> @kernel.Thm {
-  linear_mul_degree_c.get()
+  thm_store.get("LINEAR_MUL_DEGREE")
 }
 
 ///|
@@ -2226,16 +2016,13 @@ fn step_79() -> Unit raise {
   let t895 = @simp.asm_rewrite_tac(@list.List([]))
   let t908 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.cond_cases_tac), t895), t907), @tactics.all_tac])
   let t923 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([poly_exp()]))), t908), t909), t910), t911), @tactics.conj_tac), t913), t914), t915), t916), t917), t920), t921), t922)
-  linear_pow_mul_degree_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : Complex, ∀ p : List[Complex], degree(poly_mul(poly_exp([a, Cx(real_of_num(1))], n), p)) == (if poly(p) == poly(NIL) { 0 } else { degree(p) + n })"), t923))
+  thm_store.set("LINEAR_POW_MUL_DEGREE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : Complex, ∀ p : List[Complex], degree(poly_mul(poly_exp([a, Cx(real_of_num(1))], n), p)) == (if poly(p) == poly(NIL) { 0 } else { degree(p) + n })"), t923))
 }
-
-///|
-let linear_pow_mul_degree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINEAR_POW_MUL_DEGREE")
 
 ///|
 /// `LINEAR_POW_MUL_DEGREE`
 pub fn linear_pow_mul_degree() -> @kernel.Thm {
-  linear_pow_mul_degree_c.get()
+  thm_store.get("LINEAR_POW_MUL_DEGREE")
 }
 
 ///|
@@ -2296,16 +2083,13 @@ fn step_80() -> Unit raise {
     })(t930(x931))
   })
   let t962 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t932), t939), t943), t949), t950), t957), @class.cond_cases_tac), t958), t961)
-  order_degree_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ p : List[Complex], !(poly(p) == poly(NIL)) → order(a, p) <= degree(p)"), t962))
+  thm_store.set("ORDER_DEGREE", @tactics.prove(@term_syntax.parse_term("∀ a : Complex, ∀ p : List[Complex], !(poly(p) == poly(NIL)) → order(a, p) <= degree(p)"), t962))
 }
-
-///|
-let order_degree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_DEGREE")
 
 ///|
 /// `ORDER_DEGREE`
 pub fn order_degree() -> @kernel.Thm {
-  order_degree_c.get()
+  thm_store.get("ORDER_DEGREE")
 }
 
 ///|
@@ -2347,16 +2131,13 @@ fn step_81() -> Unit raise {
     }
   }))
   let t990 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([poly_roots_finite()]))), t966), t970), t971), t972), @tactics.conj_tac), t989)
-  poly_roots_finite_set_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(poly(p) == poly(NIL)) → FINITE({(x : Complex) | poly(p, x) == Cx(real_of_num(0))})"), t990))
+  thm_store.set("POLY_ROOTS_FINITE_SET", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], !(poly(p) == poly(NIL)) → FINITE({(x : Complex) | poly(p, x) == Cx(real_of_num(0))})"), t990))
 }
-
-///|
-let poly_roots_finite_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ROOTS_FINITE_SET")
 
 ///|
 /// `POLY_ROOTS_FINITE_SET`
 pub fn poly_roots_finite_set() -> @kernel.Thm {
-  poly_roots_finite_set_c.get()
+  thm_store.get("POLY_ROOTS_FINITE_SET")
 }
 
 ///|

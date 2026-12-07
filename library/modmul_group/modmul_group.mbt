@@ -1,6 +1,9 @@
 // Translated from upstream Library/modmul_group.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/modmul_group")
+
+///|
 /// MULT_EQ_2
 fn step_1() -> Unit raise {
   let t10 = @tactics.match_mp_tac(@arith.le_mult2())
@@ -57,7 +60,7 @@ fn step_1() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  mult_eq_2_c.set(
+  thm_store.set("MULT_EQ_2",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (m * n == 2) == (m == 1 && n == 2 || m == 2 && n == 1)"),
       t11,
@@ -66,18 +69,15 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let mult_eq_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULT_EQ_2")
-
-///|
 /// `MULT_EQ_2`
 pub fn mult_eq_2() -> @kernel.Thm {
-  mult_eq_2_c.get()
+  thm_store.get("MULT_EQ_2")
 }
 
 ///|
 /// modmul_group
 fn step_2() -> Unit raise {
-  modmul_group_c.set(
+  thm_store.set("modmul_group",
     @pair.new_definition(
       @term_syntax.parse_term("(modmul_group : (Num) -> Group[Num])((n : Num)) == (if n <= 1 { singleton_group(1) } else { group(({(m : Num) | m < n && coprime((m, n))}, 1, inverse_mod(n), (a : Num) => (b : Num) => MOD(a * b, n))) })"),
     ),
@@ -85,12 +85,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("modmul_group")
-
-///|
 /// `modmul_group`
 pub fn modmul_group() -> @kernel.Thm {
-  modmul_group_c.get()
+  thm_store.get("modmul_group")
 }
 
 ///|
@@ -254,7 +251,7 @@ fn step_3() -> Unit raise {
     ),
     t41,
   )
-  modmul_group_v1_c.set(
+  thm_store.set("MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, group_carrier(modmul_group(n)) == (if n <= 1 { {1} } else { {(m : Num) | m < n && coprime((m, n))} })) && (∀ n : Num, group_id(modmul_group(n)) == 1) && (∀ n : Num, group_inv(modmul_group(n)) == inverse_mod(n)) && (∀ n : Num, group_mul(modmul_group(n)) == (if n <= 1 { (a : Num) => (b : Num) => 1 } else { (a : Num) => (b : Num) => MOD(a * b, n) }))"),
       t42,
@@ -263,12 +260,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let modmul_group_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MODMUL_GROUP")
-
-///|
 /// `MODMUL_GROUP`
 pub fn modmul_group_v1() -> @kernel.Thm {
-  modmul_group_v1_c.get()
+  thm_store.get("MODMUL_GROUP")
 }
 
 ///|
@@ -307,7 +301,7 @@ fn step_4() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  finite_modmul_group_c.set(
+  thm_store.set("FINITE_MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, FINITE(group_carrier(modmul_group(n)))"),
       t47,
@@ -316,14 +310,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let finite_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_MODMUL_GROUP",
-)
-
-///|
 /// `FINITE_MODMUL_GROUP`
 pub fn finite_modmul_group() -> @kernel.Thm {
-  finite_modmul_group_c.get()
+  thm_store.get("FINITE_MODMUL_GROUP")
 }
 
 ///|
@@ -362,7 +351,7 @@ fn step_5() -> Unit raise {
     ),
     t53,
   )
-  order_modmul_group_c.set(
+  thm_store.set("ORDER_MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, CARD(group_carrier(modmul_group(n))) == (if n == 0 { 1 } else { phi(n) })"),
       t54,
@@ -371,14 +360,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let order_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDER_MODMUL_GROUP",
-)
-
-///|
 /// `ORDER_MODMUL_GROUP`
 pub fn order_modmul_group() -> @kernel.Thm {
-  order_modmul_group_c.get()
+  thm_store.get("ORDER_MODMUL_GROUP")
 }
 
 ///|
@@ -389,7 +373,7 @@ fn step_6() -> Unit raise {
     @simp.simp_tac(@list.List([@sets.has_size(), finite_modmul_group()])),
     t55,
   )
-  has_size_modmul_group_c.set(
+  thm_store.set("HAS_SIZE_MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → HAS_SIZE(group_carrier(modmul_group(n)), phi(n))"),
       t56,
@@ -398,14 +382,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let has_size_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_MODMUL_GROUP",
-)
-
-///|
 /// `HAS_SIZE_MODMUL_GROUP`
 pub fn has_size_modmul_group() -> @kernel.Thm {
-  has_size_modmul_group_c.get()
+  thm_store.get("HAS_SIZE_MODMUL_GROUP")
 }
 
 ///|
@@ -432,20 +411,15 @@ fn step_7() -> Unit raise {
     ),
     t59,
   )
-  abelian_modmul_group_c.set(
+  thm_store.set("ABELIAN_MODMUL_GROUP",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, abelian_group(modmul_group(n))"), t60),
   )
 }
 
 ///|
-let abelian_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ABELIAN_MODMUL_GROUP",
-)
-
-///|
 /// `ABELIAN_MODMUL_GROUP`
 pub fn abelian_modmul_group() -> @kernel.Thm {
-  abelian_modmul_group_c.get()
+  thm_store.get("ABELIAN_MODMUL_GROUP")
 }
 
 ///|
@@ -516,7 +490,7 @@ fn step_8() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  trivial_modmul_group_c.set(
+  thm_store.set("TRIVIAL_MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, trivial_group(modmul_group(n)) == (n <= 2)"),
       t70,
@@ -525,14 +499,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let trivial_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRIVIAL_MODMUL_GROUP",
-)
-
-///|
 /// `TRIVIAL_MODMUL_GROUP`
 pub fn trivial_modmul_group() -> @kernel.Thm {
-  trivial_modmul_group_c.get()
+  thm_store.get("TRIVIAL_MODMUL_GROUP")
 }
 
 ///|
@@ -596,7 +565,7 @@ fn step_9() -> Unit raise {
     ),
     t77,
   )
-  group_homomorphism_prod_modmul_group_c.set(
+  thm_store.set("GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, 2 <= m && 2 <= n → group_homomorphism((modmul_group(m * n), prod_group(modmul_group(m), modmul_group(n))), (a : Num) => (MOD(a, m), MOD(a, n)))"),
       t78,
@@ -605,14 +574,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let group_homomorphism_prod_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP",
-)
-
-///|
 /// `GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP`
 pub fn group_homomorphism_prod_modmul_group() -> @kernel.Thm {
-  group_homomorphism_prod_modmul_group_c.get()
+  thm_store.get("GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP")
 }
 
 ///|
@@ -929,7 +893,7 @@ fn step_10() -> Unit raise {
     ),
     t103,
   )
-  group_isomorphism_prod_modmul_group_c.set(
+  thm_store.set("GROUP_ISOMORPHISM_PROD_MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, 2 <= m && 2 <= n && coprime((m, n)) → group_isomorphism((modmul_group(m * n), prod_group(modmul_group(m), modmul_group(n))), (a : Num) => (MOD(a, m), MOD(a, n)))"),
       t104,
@@ -938,14 +902,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let group_isomorphism_prod_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GROUP_ISOMORPHISM_PROD_MODMUL_GROUP",
-)
-
-///|
 /// `GROUP_ISOMORPHISM_PROD_MODMUL_GROUP`
 pub fn group_isomorphism_prod_modmul_group() -> @kernel.Thm {
-  group_isomorphism_prod_modmul_group_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_PROD_MODMUL_GROUP")
 }
 
 ///|
@@ -1145,7 +1104,7 @@ fn step_11() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  isomorphic_group_modmul_group_c.set(
+  thm_store.set("ISOMORPHIC_GROUP_MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, coprime((m, n)) → isomorphic_group(prod_group(modmul_group(m), modmul_group(n)), modmul_group(m * n))"),
       t129,
@@ -1154,14 +1113,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let isomorphic_group_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ISOMORPHIC_GROUP_MODMUL_GROUP",
-)
-
-///|
 /// `ISOMORPHIC_GROUP_MODMUL_GROUP`
 pub fn isomorphic_group_modmul_group() -> @kernel.Thm {
-  isomorphic_group_modmul_group_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_MODMUL_GROUP")
 }
 
 ///|
@@ -1202,7 +1156,7 @@ fn step_12() -> Unit raise {
     ),
     t134,
   )
-  group_pow_modmul_group_c.set(
+  thm_store.set("GROUP_POW_MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, group_pow(modmul_group(n), a, k) == (if n <= 1 { 1 } else { MOD(EXP(a, k), n) })"),
       t135,
@@ -1211,14 +1165,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let group_pow_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GROUP_POW_MODMUL_GROUP",
-)
-
-///|
 /// `GROUP_POW_MODMUL_GROUP`
 pub fn group_pow_modmul_group() -> @kernel.Thm {
-  group_pow_modmul_group_c.get()
+  thm_store.get("GROUP_POW_MODMUL_GROUP")
 }
 
 ///|
@@ -1343,7 +1292,7 @@ fn step_13() -> Unit raise {
     ),
     t149,
   )
-  group_element_order_modmul_group_c.set(
+  thm_store.set("GROUP_ELEMENT_ORDER_MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, IN(a, group_carrier(modmul_group(n))) → group_element_order(modmul_group(n), a) == order(n, a)"),
       t150,
@@ -1352,14 +1301,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let group_element_order_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GROUP_ELEMENT_ORDER_MODMUL_GROUP",
-)
-
-///|
 /// `GROUP_ELEMENT_ORDER_MODMUL_GROUP`
 pub fn group_element_order_modmul_group() -> @kernel.Thm {
-  group_element_order_modmul_group_c.get()
+  thm_store.get("GROUP_ELEMENT_ORDER_MODMUL_GROUP")
 }
 
 ///|
@@ -1661,7 +1605,7 @@ fn step_14() -> Unit raise {
     ),
     t186,
   )
-  cyclic_modmul_group_c.set(
+  thm_store.set("CYCLIC_MODMUL_GROUP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, cyclic_group(modmul_group(n)) == (n == 0 || n == 1 || n == 2 || n == 4 || (∃ p : Num, ∃ k : Num, prime(p) && 3 <= p && (n == EXP(p, k) || n == 2 * EXP(p, k))))"),
       t187,
@@ -1670,14 +1614,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let cyclic_modmul_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CYCLIC_MODMUL_GROUP",
-)
-
-///|
 /// `CYCLIC_MODMUL_GROUP`
 pub fn cyclic_modmul_group() -> @kernel.Thm {
-  cyclic_modmul_group_c.get()
+  thm_store.get("CYCLIC_MODMUL_GROUP")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream 100/polyhedron.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/polyhedron")
+
+///|
 /// 100/polyhedron.ml:10
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,63 +12,51 @@ fn step_1() -> Unit raise {
 ///|
 /// hyperplane_side
 fn step_2() -> Unit raise {
-  hyperplane_side_c.set(@pair.new_definition(@term_syntax.parse_term("(hyperplane_side : ((Cart[Real, N], Real), Cart[Real, N]) -> Real)(((a : Cart[Real, N]), (b : Real)), (x : Cart[Real, N])) == real_sgn(dot(a, x) - b)")))
+  thm_store.set("hyperplane_side", @pair.new_definition(@term_syntax.parse_term("(hyperplane_side : ((Cart[Real, N], Real), Cart[Real, N]) -> Real)(((a : Cart[Real, N]), (b : Real)), (x : Cart[Real, N])) == real_sgn(dot(a, x) - b)")))
 }
-
-///|
-let hyperplane_side_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hyperplane_side")
 
 ///|
 /// `hyperplane_side`
 pub fn hyperplane_side() -> @kernel.Thm {
-  hyperplane_side_c.get()
+  thm_store.get("hyperplane_side")
 }
 
 ///|
 /// hyperplane_equiv
 fn step_3() -> Unit raise {
-  hyperplane_equiv_c.set(@pair.new_definition(@term_syntax.parse_term("(hyperplane_equiv : (((Cart[Real, _], Real)) -> Bool, Cart[Real, _], Cart[Real, _]) -> Bool)((A : ((Cart[Real, _], Real)) -> Bool), (x : Cart[Real, _]), (y : Cart[Real, _])) == (∀ h : (Cart[Real, _], Real), IN(h, A) → hyperplane_side(h, x) == hyperplane_side(h, y))")))
+  thm_store.set("hyperplane_equiv", @pair.new_definition(@term_syntax.parse_term("(hyperplane_equiv : (((Cart[Real, _], Real)) -> Bool, Cart[Real, _], Cart[Real, _]) -> Bool)((A : ((Cart[Real, _], Real)) -> Bool), (x : Cart[Real, _]), (y : Cart[Real, _])) == (∀ h : (Cart[Real, _], Real), IN(h, A) → hyperplane_side(h, x) == hyperplane_side(h, y))")))
 }
-
-///|
-let hyperplane_equiv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hyperplane_equiv")
 
 ///|
 /// `hyperplane_equiv`
 pub fn hyperplane_equiv() -> @kernel.Thm {
-  hyperplane_equiv_c.get()
+  thm_store.get("hyperplane_equiv")
 }
 
 ///|
 /// HYPERPLANE_EQUIV_REFL
 fn step_4() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([hyperplane_equiv()]))
-  hyperplane_equiv_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ x : Cart[Real, _], hyperplane_equiv(A, x, x)"), t1))
+  thm_store.set("HYPERPLANE_EQUIV_REFL", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ x : Cart[Real, _], hyperplane_equiv(A, x, x)"), t1))
 }
-
-///|
-let hyperplane_equiv_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_EQUIV_REFL")
 
 ///|
 /// `HYPERPLANE_EQUIV_REFL`
 pub fn hyperplane_equiv_refl() -> @kernel.Thm {
-  hyperplane_equiv_refl_c.get()
+  thm_store.get("HYPERPLANE_EQUIV_REFL")
 }
 
 ///|
 /// HYPERPLANE_EQUIV_SYM
 fn step_5() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([hyperplane_equiv(), @theorems.eq_sym_eq()]))
-  hyperplane_equiv_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ x : Cart[Real, _], ∀ y : Cart[Real, _], hyperplane_equiv(A, x, y) == hyperplane_equiv(A, y, x)"), t2))
+  thm_store.set("HYPERPLANE_EQUIV_SYM", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ x : Cart[Real, _], ∀ y : Cart[Real, _], hyperplane_equiv(A, x, y) == hyperplane_equiv(A, y, x)"), t2))
 }
-
-///|
-let hyperplane_equiv_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_EQUIV_SYM")
 
 ///|
 /// `HYPERPLANE_EQUIV_SYM`
 pub fn hyperplane_equiv_sym() -> @kernel.Thm {
-  hyperplane_equiv_sym_c.get()
+  thm_store.get("HYPERPLANE_EQUIV_SYM")
 }
 
 ///|
@@ -73,16 +64,13 @@ pub fn hyperplane_equiv_sym() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t3 = @meson.meson_tac(@list.List([]))
   let t4 = @tactics.then_tac(@simp.rewrite_tac(@list.List([hyperplane_equiv()])), t3)
-  hyperplane_equiv_trans_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ x : Cart[Real, _], ∀ y : Cart[Real, _], ∀ z : Cart[Real, _], hyperplane_equiv(A, x, y) && hyperplane_equiv(A, y, z) → hyperplane_equiv(A, x, z)"), t4))
+  thm_store.set("HYPERPLANE_EQUIV_TRANS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ x : Cart[Real, _], ∀ y : Cart[Real, _], ∀ z : Cart[Real, _], hyperplane_equiv(A, x, y) && hyperplane_equiv(A, y, z) → hyperplane_equiv(A, x, z)"), t4))
 }
-
-///|
-let hyperplane_equiv_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_EQUIV_TRANS")
 
 ///|
 /// `HYPERPLANE_EQUIV_TRANS`
 pub fn hyperplane_equiv_trans() -> @kernel.Thm {
-  hyperplane_equiv_trans_c.get()
+  thm_store.get("HYPERPLANE_EQUIV_TRANS")
 }
 
 ///|
@@ -90,31 +78,25 @@ pub fn hyperplane_equiv_trans() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t5 = @meson.meson_tac(@list.List([]))
   let t6 = @tactics.then_tac(@simp.rewrite_tac(@list.List([hyperplane_equiv(), @sets.in_union()])), t5)
-  hyperplane_equiv_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ B : ((Cart[Real, _], Real)) -> Bool, ∀ x : Cart[Real, _], ∀ y : Cart[Real, _], hyperplane_equiv(UNION(A, B), x, y) == (hyperplane_equiv(A, x, y) && hyperplane_equiv(B, x, y))"), t6))
+  thm_store.set("HYPERPLANE_EQUIV_UNION", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ B : ((Cart[Real, _], Real)) -> Bool, ∀ x : Cart[Real, _], ∀ y : Cart[Real, _], hyperplane_equiv(UNION(A, B), x, y) == (hyperplane_equiv(A, x, y) && hyperplane_equiv(B, x, y))"), t6))
 }
-
-///|
-let hyperplane_equiv_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_EQUIV_UNION")
 
 ///|
 /// `HYPERPLANE_EQUIV_UNION`
 pub fn hyperplane_equiv_union() -> @kernel.Thm {
-  hyperplane_equiv_union_c.get()
+  thm_store.get("HYPERPLANE_EQUIV_UNION")
 }
 
 ///|
 /// hyperplane_cell
 fn step_8() -> Unit raise {
-  hyperplane_cell_c.set(@pair.new_definition(@term_syntax.parse_term("(hyperplane_cell : (((Cart[Real, _], Real)) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((A : ((Cart[Real, _], Real)) -> Bool), (c : (Cart[Real, _]) -> Bool)) == (∃ x : Cart[Real, _], c == hyperplane_equiv(A, x))")))
+  thm_store.set("hyperplane_cell", @pair.new_definition(@term_syntax.parse_term("(hyperplane_cell : (((Cart[Real, _], Real)) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((A : ((Cart[Real, _], Real)) -> Bool), (c : (Cart[Real, _]) -> Bool)) == (∃ x : Cart[Real, _], c == hyperplane_equiv(A, x))")))
 }
-
-///|
-let hyperplane_cell_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hyperplane_cell")
 
 ///|
 /// `hyperplane_cell`
 pub fn hyperplane_cell() -> @kernel.Thm {
-  hyperplane_cell_c.get()
+  thm_store.get("hyperplane_cell")
 }
 
 ///|
@@ -122,16 +104,13 @@ pub fn hyperplane_cell() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t7 = @meson.meson_tac(@list.List([]))
   let t8 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), hyperplane_cell(), @sets.in_elim_thm(), @sets.in_()])), t7)
-  hyperplane_cell_v1_c.set(@tactics.prove(@term_syntax.parse_term("hyperplane_cell((A : ((Cart[Real, _], Real)) -> Bool), (c : (Cart[Real, _]) -> Bool)) == (∃ x : Cart[Real, _], c == {(y : Cart[Real, _]) | hyperplane_equiv(A, x, y)})"), t8))
+  thm_store.set("HYPERPLANE_CELL", @tactics.prove(@term_syntax.parse_term("hyperplane_cell((A : ((Cart[Real, _], Real)) -> Bool), (c : (Cart[Real, _]) -> Bool)) == (∃ x : Cart[Real, _], c == {(y : Cart[Real, _]) | hyperplane_equiv(A, x, y)})"), t8))
 }
-
-///|
-let hyperplane_cell_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL")
 
 ///|
 /// `HYPERPLANE_CELL`
 pub fn hyperplane_cell_v1() -> @kernel.Thm {
-  hyperplane_cell_v1_c.get()
+  thm_store.get("HYPERPLANE_CELL")
 }
 
 ///|
@@ -139,32 +118,26 @@ pub fn hyperplane_cell_v1() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t9 = @meson.meson_tac(@list.List([hyperplane_equiv_refl(), @sets.in_()]))
   let t10 = @tactics.then_tac(@simp.rewrite_tac(@list.List([hyperplane_cell(), @sets.extension(), @sets.not_in_empty()])), t9)
-  not_hyperplane_cell_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, !hyperplane_cell(A, {})"), t10))
+  thm_store.set("NOT_HYPERPLANE_CELL_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, !hyperplane_cell(A, {})"), t10))
 }
-
-///|
-let not_hyperplane_cell_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_HYPERPLANE_CELL_EMPTY")
 
 ///|
 /// `NOT_HYPERPLANE_CELL_EMPTY`
 pub fn not_hyperplane_cell_empty() -> @kernel.Thm {
-  not_hyperplane_cell_empty_c.get()
+  thm_store.get("NOT_HYPERPLANE_CELL_EMPTY")
 }
 
 ///|
 /// NONEMPTY_HYPERPLANE_CELL
 fn step_11() -> Unit raise {
   let t11 = @meson.meson_tac(@list.List([not_hyperplane_cell_empty()]))
-  nonempty_hyperplane_cell_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ c : (Cart[Real, _]) -> Bool, hyperplane_cell(A, c) → !(c == {})"), t11))
+  thm_store.set("NONEMPTY_HYPERPLANE_CELL", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ c : (Cart[Real, _]) -> Bool, hyperplane_cell(A, c) → !(c == {})"), t11))
 }
-
-///|
-let nonempty_hyperplane_cell_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NONEMPTY_HYPERPLANE_CELL")
 
 ///|
 /// `NONEMPTY_HYPERPLANE_CELL`
 pub fn nonempty_hyperplane_cell() -> @kernel.Thm {
-  nonempty_hyperplane_cell_c.get()
+  thm_store.get("NONEMPTY_HYPERPLANE_CELL")
 }
 
 ///|
@@ -173,16 +146,13 @@ fn step_12() -> Unit raise {
   let t13 = @meson.meson_tac(@list.List([hyperplane_equiv_refl(), @sets.in_()]))
   let t12 = @simp.rewrite_tac(@list.List([hyperplane_cell()]))
   let t14 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_unions(), @sets.in_univ(), @sets.in_elim_thm()])), t12), t13)
-  unions_hyperplane_cells_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, UNIONS({(c : (Cart[Real, N]) -> Bool) | hyperplane_cell(A, c)}) == UNIV"), t14))
+  thm_store.set("UNIONS_HYPERPLANE_CELLS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, UNIONS({(c : (Cart[Real, N]) -> Bool) | hyperplane_cell(A, c)}) == UNIV"), t14))
 }
-
-///|
-let unions_hyperplane_cells_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIONS_HYPERPLANE_CELLS")
 
 ///|
 /// `UNIONS_HYPERPLANE_CELLS`
 pub fn unions_hyperplane_cells() -> @kernel.Thm {
-  unions_hyperplane_cells_c.get()
+  thm_store.get("UNIONS_HYPERPLANE_CELLS")
 }
 
 ///|
@@ -206,32 +176,26 @@ fn step_13() -> Unit raise {
   })
   let t15 = @tactics.repeat_tac(@tactics.strip_tac)
   let t27 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([hyperplane_cell()])), t15), t24), t25), t26)
-  disjoint_hyperplane_cells_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ c1 : (Cart[Real, _]) -> Bool, ∀ c2 : (Cart[Real, _]) -> Bool, hyperplane_cell(A, c1) && hyperplane_cell(A, c2) && !(c1 == c2) → DISJOINT(c1, c2)"), t27))
+  thm_store.set("DISJOINT_HYPERPLANE_CELLS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ c1 : (Cart[Real, _]) -> Bool, ∀ c2 : (Cart[Real, _]) -> Bool, hyperplane_cell(A, c1) && hyperplane_cell(A, c2) && !(c1 == c2) → DISJOINT(c1, c2)"), t27))
 }
-
-///|
-let disjoint_hyperplane_cells_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJOINT_HYPERPLANE_CELLS")
 
 ///|
 /// `DISJOINT_HYPERPLANE_CELLS`
 pub fn disjoint_hyperplane_cells() -> @kernel.Thm {
-  disjoint_hyperplane_cells_c.get()
+  thm_store.get("DISJOINT_HYPERPLANE_CELLS")
 }
 
 ///|
 /// DISJOINT_HYPERPLANE_CELLS_EQ
 fn step_14() -> Unit raise {
   let t28 = @meson.meson_tac(@list.List([nonempty_hyperplane_cell(), disjoint_hyperplane_cells(), @sets.set_rule(@term_syntax.parse_term("DISJOINT((s : (_) -> Bool), s) == (s == {})"))]))
-  disjoint_hyperplane_cells_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ c1 : (Cart[Real, _]) -> Bool, ∀ c2 : (Cart[Real, _]) -> Bool, hyperplane_cell(A, c1) && hyperplane_cell(A, c2) → DISJOINT(c1, c2) == !(c1 == c2)"), t28))
+  thm_store.set("DISJOINT_HYPERPLANE_CELLS_EQ", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ c1 : (Cart[Real, _]) -> Bool, ∀ c2 : (Cart[Real, _]) -> Bool, hyperplane_cell(A, c1) && hyperplane_cell(A, c2) → DISJOINT(c1, c2) == !(c1 == c2)"), t28))
 }
-
-///|
-let disjoint_hyperplane_cells_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJOINT_HYPERPLANE_CELLS_EQ")
 
 ///|
 /// `DISJOINT_HYPERPLANE_CELLS_EQ`
 pub fn disjoint_hyperplane_cells_eq() -> @kernel.Thm {
-  disjoint_hyperplane_cells_eq_c.get()
+  thm_store.get("DISJOINT_HYPERPLANE_CELLS_EQ")
 }
 
 ///|
@@ -239,16 +203,13 @@ pub fn disjoint_hyperplane_cells_eq() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t29 = @sets.set_tac(@list.List([]))
   let t30 = @tactics.then_tac(@simp.rewrite_tac(@list.List([hyperplane_cell_v1(), @sets.not_in_empty(), hyperplane_equiv()])), t29)
-  hyperplane_cell_empty_c.set(@tactics.prove(@term_syntax.parse_term("hyperplane_cell({}, (c : (Cart[Real, N]) -> Bool)) == (c == UNIV)"), t30))
+  thm_store.set("HYPERPLANE_CELL_EMPTY", @tactics.prove(@term_syntax.parse_term("hyperplane_cell({}, (c : (Cart[Real, N]) -> Bool)) == (c == UNIV)"), t30))
 }
-
-///|
-let hyperplane_cell_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_EMPTY")
 
 ///|
 /// `HYPERPLANE_CELL_EMPTY`
 pub fn hyperplane_cell_empty() -> @kernel.Thm {
-  hyperplane_cell_empty_c.get()
+  thm_store.get("HYPERPLANE_CELL_EMPTY")
 }
 
 ///|
@@ -292,16 +253,13 @@ fn step_16() -> Unit raise {
   let t32 = @tactics.repeat_tac(@tactics.gen_tac)
   let t31 = @simp.rewrite_tac(@list.List([@theorems.forall_unwind_thm2(), @sets.in_sing(), hyperplane_side()]))
   let t56 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([hyperplane_cell_v1(), hyperplane_equiv()])), t31), t32), t36), t48), t53), t54), t55)
-  hyperplane_cell_sing_cases_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell({(a, b)}, c) → c == {(x : Cart[Real, N]) | dot(a, x) == b} || c == {(x : Cart[Real, N]) | dot(a, x) < b} || c == {(x : Cart[Real, N]) | dot(a, x) > b}"), t56))
+  thm_store.set("HYPERPLANE_CELL_SING_CASES", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell({(a, b)}, c) → c == {(x : Cart[Real, N]) | dot(a, x) == b} || c == {(x : Cart[Real, N]) | dot(a, x) < b} || c == {(x : Cart[Real, N]) | dot(a, x) > b}"), t56))
 }
-
-///|
-let hyperplane_cell_sing_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_SING_CASES")
 
 ///|
 /// `HYPERPLANE_CELL_SING_CASES`
 pub fn hyperplane_cell_sing_cases() -> @kernel.Thm {
-  hyperplane_cell_sing_cases_c.get()
+  thm_store.get("HYPERPLANE_CELL_SING_CASES")
 }
 
 ///|
@@ -330,16 +288,13 @@ fn step_17() -> Unit raise {
   let t57 = @simp.rewrite_tac(@list.List([@sets.in_()]))
   let t78 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([hyperplane_cell(), hyperplane_equiv(), @sets.extension(), @sets.in_univ()])), t57), t58), t59), t60), t77])
   let t79 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @class.cond_cases_tac), t78)
-  hyperplane_cell_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell({(a, b)}, c) == (if a == vec(0) { c == UNIV } else { c == {(x : Cart[Real, N]) | dot(a, x) == b} || c == {(x : Cart[Real, N]) | dot(a, x) < b} || c == {(x : Cart[Real, N]) | dot(a, x) > b} })"), t79))
+  thm_store.set("HYPERPLANE_CELL_SING", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell({(a, b)}, c) == (if a == vec(0) { c == UNIV } else { c == {(x : Cart[Real, N]) | dot(a, x) == b} || c == {(x : Cart[Real, N]) | dot(a, x) < b} || c == {(x : Cart[Real, N]) | dot(a, x) > b} })"), t79))
 }
-
-///|
-let hyperplane_cell_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_SING")
 
 ///|
 /// `HYPERPLANE_CELL_SING`
 pub fn hyperplane_cell_sing() -> @kernel.Thm {
-  hyperplane_cell_sing_c.get()
+  thm_store.get("HYPERPLANE_CELL_SING")
 }
 
 ///|
@@ -373,16 +328,13 @@ fn step_18() -> Unit raise {
   let t82 = @list.List([@meson.asm_meson_tac(@list.List([nonempty_hyperplane_cell()])), t81])
   let t80 = @class.asm_cases_tac(@term_syntax.parse_term("(c : (Cart[Real, N]) -> Bool) == {}"))
   let t103 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t80), t82), t83), t84), t85), @tactics.eq_tac), t87), t89), t93), t97), t98), t99), t100), t101), t102)
-  hyperplane_cell_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ B : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell(UNION(A, B), c) == (!(c == {}) && (∃ c1 : (Cart[Real, N]) -> Bool, ∃ c2 : (Cart[Real, N]) -> Bool, hyperplane_cell(A, c1) && hyperplane_cell(B, c2) && c == INTER(c1, c2)))"), t103))
+  thm_store.set("HYPERPLANE_CELL_UNION", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ B : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell(UNION(A, B), c) == (!(c == {}) && (∃ c1 : (Cart[Real, N]) -> Bool, ∃ c2 : (Cart[Real, N]) -> Bool, hyperplane_cell(A, c1) && hyperplane_cell(B, c2) && c == INTER(c1, c2)))"), t103))
 }
-
-///|
-let hyperplane_cell_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_UNION")
 
 ///|
 /// `HYPERPLANE_CELL_UNION`
 pub fn hyperplane_cell_union() -> @kernel.Thm {
-  hyperplane_cell_union_c.get()
+  thm_store.get("HYPERPLANE_CELL_UNION")
 }
 
 ///|
@@ -406,16 +358,13 @@ fn step_19() -> Unit raise {
   let t105 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm()]))
   let t104 = @simp.rewrite_tac(@list.List([hyperplane_cell_empty(), @sets.sing_gspec(), @sets.finite_sing()]))
   let t121 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@sets.finite_induct_strong()), t104), t105), t108), @tactics.strip_tac), t109), t110), t111), t112), @tactics.conj_tac), t120)
-  finite_hyperplane_cells_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, FINITE(A) → FINITE({(c : (Cart[Real, N]) -> Bool) | hyperplane_cell(A, c)})"), t121))
+  thm_store.set("FINITE_HYPERPLANE_CELLS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, FINITE(A) → FINITE({(c : (Cart[Real, N]) -> Bool) | hyperplane_cell(A, c)})"), t121))
 }
-
-///|
-let finite_hyperplane_cells_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_HYPERPLANE_CELLS")
 
 ///|
 /// `FINITE_HYPERPLANE_CELLS`
 pub fn finite_hyperplane_cells() -> @kernel.Thm {
-  finite_hyperplane_cells_c.get()
+  thm_store.get("FINITE_HYPERPLANE_CELLS")
 }
 
 ///|
@@ -426,16 +375,13 @@ fn step_20() -> Unit raise {
   let t123 = @tactics.exists_tac(@term_syntax.parse_term("{(c : (Cart[Real, N]) -> Bool) | hyperplane_cell((A : ((Cart[Real, N], Real)) -> Bool), c)}"))
   let t122 = @tactics.match_mp_tac(@sets.finite_subset())
   let t126 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t122), t123), t124), t125)
-  finite_restrict_hyperplane_cells_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : ((Cart[Real, N]) -> Bool) -> Bool, ∀ A : ((Cart[Real, N], Real)) -> Bool, FINITE(A) → FINITE({(c : (Cart[Real, N]) -> Bool) | hyperplane_cell(A, c) && P(c)})"), t126))
+  thm_store.set("FINITE_RESTRICT_HYPERPLANE_CELLS", @tactics.prove(@term_syntax.parse_term("∀ P : ((Cart[Real, N]) -> Bool) -> Bool, ∀ A : ((Cart[Real, N], Real)) -> Bool, FINITE(A) → FINITE({(c : (Cart[Real, N]) -> Bool) | hyperplane_cell(A, c) && P(c)})"), t126))
 }
-
-///|
-let finite_restrict_hyperplane_cells_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_RESTRICT_HYPERPLANE_CELLS")
 
 ///|
 /// `FINITE_RESTRICT_HYPERPLANE_CELLS`
 pub fn finite_restrict_hyperplane_cells() -> @kernel.Thm {
-  finite_restrict_hyperplane_cells_c.get()
+  thm_store.get("FINITE_RESTRICT_HYPERPLANE_CELLS")
 }
 
 ///|
@@ -446,16 +392,13 @@ fn step_21() -> Unit raise {
   let t128 = @tactics.exists_tac(@term_syntax.parse_term("{(c : (Cart[Real, N]) -> Bool) | hyperplane_cell((A : ((Cart[Real, N], Real)) -> Bool), c)}"))
   let t127 = @tactics.match_mp_tac(@sets.finite_subset())
   let t131 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t127), t128), t129), t130)
-  finite_set_of_hyperplane_cells_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(A) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, C) → hyperplane_cell(A, c)) → FINITE(C)"), t131))
+  thm_store.set("FINITE_SET_OF_HYPERPLANE_CELLS#v1", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(A) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, C) → hyperplane_cell(A, c)) → FINITE(C)"), t131))
 }
-
-///|
-let finite_set_of_hyperplane_cells_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SET_OF_HYPERPLANE_CELLS")
 
 ///|
 /// `FINITE_SET_OF_HYPERPLANE_CELLS`
 pub fn finite_set_of_hyperplane_cells_v1() -> @kernel.Thm {
-  finite_set_of_hyperplane_cells_v1_c.get()
+  thm_store.get("FINITE_SET_OF_HYPERPLANE_CELLS#v1")
 }
 
 ///|
@@ -463,16 +406,13 @@ pub fn finite_set_of_hyperplane_cells_v1() -> @kernel.Thm {
 fn step_22() -> Unit raise {
   let t132 = @meson.meson_tac(@list.List([disjoint_hyperplane_cells()]))
   let t133 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.pairwise()])), t132)
-  pairwise_disjoint_hyperplane_cells_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ C : ((Cart[Real, _]) -> Bool) -> Bool, (∀ c : (Cart[Real, _]) -> Bool, IN(c, C) → hyperplane_cell(A, c)) → pairwise(DISJOINT, C)"), t133))
+  thm_store.set("PAIRWISE_DISJOINT_HYPERPLANE_CELLS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ C : ((Cart[Real, _]) -> Bool) -> Bool, (∀ c : (Cart[Real, _]) -> Bool, IN(c, C) → hyperplane_cell(A, c)) → pairwise(DISJOINT, C)"), t133))
 }
-
-///|
-let pairwise_disjoint_hyperplane_cells_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PAIRWISE_DISJOINT_HYPERPLANE_CELLS")
 
 ///|
 /// `PAIRWISE_DISJOINT_HYPERPLANE_CELLS`
 pub fn pairwise_disjoint_hyperplane_cells() -> @kernel.Thm {
-  pairwise_disjoint_hyperplane_cells_c.get()
+  thm_store.get("PAIRWISE_DISJOINT_HYPERPLANE_CELLS")
 }
 
 ///|
@@ -579,16 +519,13 @@ fn step_23() -> Unit raise {
   let t138 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([hyperplane_cell_empty()])), t135), t136), t137), @tactics.all_tac])
   let t134 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t212 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()])), t134), @tactics.conj_tac), t138), t139), t142), @tactics.strip_tac), t143), t144), t145), t152), t153), t155), t165), t172), t173), t175), @tactics.strip_tac), t176), @class.cond_cases_tac), t177), @tactics.strip_tac), t181), t211)
-  hyperplane_cell_inter_open_affine_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, FINITE(A) && hyperplane_cell(A, c) → (∃ s : (Cart[Real, N]) -> Bool, ∃ t : (Cart[Real, N]) -> Bool, open(s) && affine(t) && c == INTER(s, t))"), t212))
+  thm_store.set("HYPERPLANE_CELL_INTER_OPEN_AFFINE", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, FINITE(A) && hyperplane_cell(A, c) → (∃ s : (Cart[Real, N]) -> Bool, ∃ t : (Cart[Real, N]) -> Bool, open(s) && affine(t) && c == INTER(s, t))"), t212))
 }
-
-///|
-let hyperplane_cell_inter_open_affine_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_INTER_OPEN_AFFINE")
 
 ///|
 /// `HYPERPLANE_CELL_INTER_OPEN_AFFINE`
 pub fn hyperplane_cell_inter_open_affine() -> @kernel.Thm {
-  hyperplane_cell_inter_open_affine_c.get()
+  thm_store.get("HYPERPLANE_CELL_INTER_OPEN_AFFINE")
 }
 
 ///|
@@ -628,32 +565,26 @@ fn step_24() -> Unit raise {
     })(t216(x217))
   })
   let t239 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t218), t219), t221), @tactics.strip_tac), t225), t226), t227), t231), t238)
-  hyperplane_cell_relatively_open_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, FINITE(A) && hyperplane_cell(A, c) → open_in(subtopology(euclidean, hull(affine, c)), c)"), t239))
+  thm_store.set("HYPERPLANE_CELL_RELATIVELY_OPEN", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, FINITE(A) && hyperplane_cell(A, c) → open_in(subtopology(euclidean, hull(affine, c)), c)"), t239))
 }
-
-///|
-let hyperplane_cell_relatively_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_RELATIVELY_OPEN")
 
 ///|
 /// `HYPERPLANE_CELL_RELATIVELY_OPEN`
 pub fn hyperplane_cell_relatively_open() -> @kernel.Thm {
-  hyperplane_cell_relatively_open_c.get()
+  thm_store.get("HYPERPLANE_CELL_RELATIVELY_OPEN")
 }
 
 ///|
 /// HYPERPLANE_CELL_RELATIVE_INTERIOR
 fn step_25() -> Unit raise {
   let t240 = @meson.meson_tac(@list.List([@convex.relative_interior_open_in(), hyperplane_cell_relatively_open()]))
-  hyperplane_cell_relative_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, FINITE(A) && hyperplane_cell(A, c) → relative_interior(c) == c"), t240))
+  thm_store.set("HYPERPLANE_CELL_RELATIVE_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, FINITE(A) && hyperplane_cell(A, c) → relative_interior(c) == c"), t240))
 }
-
-///|
-let hyperplane_cell_relative_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_RELATIVE_INTERIOR")
 
 ///|
 /// `HYPERPLANE_CELL_RELATIVE_INTERIOR`
 pub fn hyperplane_cell_relative_interior() -> @kernel.Thm {
-  hyperplane_cell_relative_interior_c.get()
+  thm_store.get("HYPERPLANE_CELL_RELATIVE_INTERIOR")
 }
 
 ///|
@@ -688,16 +619,13 @@ fn step_26() -> Unit raise {
   }))
   let t241 = @simp.rewrite_tac(@list.List([hyperplane_cell_v1()]))
   let t265 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t241), t245), t246), t247), t248), t249), t250), t251), t253), @tactics.disch_tac), t254), t255), t260), t261), t263), t264)
-  hyperplane_cell_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell(A, c) → convex(c)"), t265))
+  thm_store.set("HYPERPLANE_CELL_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell(A, c) → convex(c)"), t265))
 }
-
-///|
-let hyperplane_cell_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_CONVEX")
 
 ///|
 /// `HYPERPLANE_CELL_CONVEX`
 pub fn hyperplane_cell_convex() -> @kernel.Thm {
-  hyperplane_cell_convex_c.get()
+  thm_store.get("HYPERPLANE_CELL_CONVEX")
 }
 
 ///|
@@ -747,16 +675,13 @@ fn step_27() -> Unit raise {
   })))
   let t266 = @simp.rewrite_tac(@list.List([hyperplane_cell_v1(), @equal.gsym(@sets.member_not_empty())]))
   let t301 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t266), t273), t274), t275), t276), @tactics.disch_tac), t278), t279), t280), @tactics.eq_tac), @tactics.disch_tac), t284), t291), t292), t293), t297), t298), t299), t300)
-  hyperplane_cell_inters_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, (∀ c : (Cart[Real, N]) -> Bool, IN(c, C) → hyperplane_cell(A, c)) && !(C == {}) && !(INTERS(C) == {}) → hyperplane_cell(A, INTERS(C))"), t301))
+  thm_store.set("HYPERPLANE_CELL_INTERS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, (∀ c : (Cart[Real, N]) -> Bool, IN(c, C) → hyperplane_cell(A, c)) && !(C == {}) && !(INTERS(C) == {}) → hyperplane_cell(A, INTERS(C))"), t301))
 }
-
-///|
-let hyperplane_cell_inters_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_INTERS")
 
 ///|
 /// `HYPERPLANE_CELL_INTERS`
 pub fn hyperplane_cell_inters() -> @kernel.Thm {
-  hyperplane_cell_inters_c.get()
+  thm_store.get("HYPERPLANE_CELL_INTERS")
 }
 
 ///|
@@ -766,31 +691,25 @@ fn step_28() -> Unit raise {
   let t303 = @tactics.match_mp_tac(hyperplane_cell_inters())
   let t302 = @tactics.repeat_tac(@tactics.strip_tac)
   let t305 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@sets.inters_2())])), t302), t303), t304)
-  hyperplane_cell_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, hyperplane_cell(A, s) && hyperplane_cell(A, t) && !(INTER(s, t) == {}) → hyperplane_cell(A, INTER(s, t))"), t305))
+  thm_store.set("HYPERPLANE_CELL_INTER", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, hyperplane_cell(A, s) && hyperplane_cell(A, t) && !(INTER(s, t) == {}) → hyperplane_cell(A, INTER(s, t))"), t305))
 }
-
-///|
-let hyperplane_cell_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_INTER")
 
 ///|
 /// `HYPERPLANE_CELL_INTER`
 pub fn hyperplane_cell_inter() -> @kernel.Thm {
-  hyperplane_cell_inter_c.get()
+  thm_store.get("HYPERPLANE_CELL_INTER")
 }
 
 ///|
 /// hyperplane_cellcomplex
 fn step_29() -> Unit raise {
-  hyperplane_cellcomplex_c.set(@pair.new_definition(@term_syntax.parse_term("(hyperplane_cellcomplex : (((Cart[Real, _], Real)) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((A : ((Cart[Real, _], Real)) -> Bool), (s : (Cart[Real, _]) -> Bool)) == (∃ t : ((Cart[Real, _]) -> Bool) -> Bool, (∀ c : (Cart[Real, _]) -> Bool, IN(c, t) → hyperplane_cell(A, c)) && s == UNIONS(t))")))
+  thm_store.set("hyperplane_cellcomplex", @pair.new_definition(@term_syntax.parse_term("(hyperplane_cellcomplex : (((Cart[Real, _], Real)) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((A : ((Cart[Real, _], Real)) -> Bool), (s : (Cart[Real, _]) -> Bool)) == (∃ t : ((Cart[Real, _]) -> Bool) -> Bool, (∀ c : (Cart[Real, _]) -> Bool, IN(c, t) → hyperplane_cell(A, c)) && s == UNIONS(t))")))
 }
-
-///|
-let hyperplane_cellcomplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hyperplane_cellcomplex")
 
 ///|
 /// `hyperplane_cellcomplex`
 pub fn hyperplane_cellcomplex() -> @kernel.Thm {
-  hyperplane_cellcomplex_c.get()
+  thm_store.get("hyperplane_cellcomplex")
 }
 
 ///|
@@ -799,16 +718,13 @@ fn step_30() -> Unit raise {
   let t307 = @simp.rewrite_tac(@list.List([@sets.not_in_empty(), @sets.unions_0()]))
   let t306 = @tactics.exists_tac(@term_syntax.parse_term("({} : ((Cart[Real, N]) -> Bool) -> Bool)"))
   let t308 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([hyperplane_cellcomplex()]))), t306), t307)
-  hyperplane_cellcomplex_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, hyperplane_cellcomplex(A, {})"), t308))
+  thm_store.set("HYPERPLANE_CELLCOMPLEX_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, hyperplane_cellcomplex(A, {})"), t308))
 }
-
-///|
-let hyperplane_cellcomplex_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELLCOMPLEX_EMPTY")
 
 ///|
 /// `HYPERPLANE_CELLCOMPLEX_EMPTY`
 pub fn hyperplane_cellcomplex_empty() -> @kernel.Thm {
-  hyperplane_cellcomplex_empty_c.get()
+  thm_store.get("HYPERPLANE_CELLCOMPLEX_EMPTY")
 }
 
 ///|
@@ -818,16 +734,13 @@ fn step_31() -> Unit raise {
   let t310 = @tactics.exists_tac(@term_syntax.parse_term("{(c : (Cart[Real, N]) -> Bool)}"))
   let t309 = @simp.rewrite_tac(@list.List([hyperplane_cellcomplex()]))
   let t312 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t309), t310), t311)
-  hyperplane_cell_cellcomplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell(A, c) → hyperplane_cellcomplex(A, c)"), t312))
+  thm_store.set("HYPERPLANE_CELL_CELLCOMPLEX", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell(A, c) → hyperplane_cellcomplex(A, c)"), t312))
 }
-
-///|
-let hyperplane_cell_cellcomplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELL_CELLCOMPLEX")
 
 ///|
 /// `HYPERPLANE_CELL_CELLCOMPLEX`
 pub fn hyperplane_cell_cellcomplex() -> @kernel.Thm {
-  hyperplane_cell_cellcomplex_c.get()
+  thm_store.get("HYPERPLANE_CELL_CELLCOMPLEX")
 }
 
 ///|
@@ -860,16 +773,13 @@ fn step_32() -> Unit raise {
   }, @list.List([@class.right_imp_exists_thm()]))
   let t313 = @simp.rewrite_tac(@list.List([hyperplane_cellcomplex()]))
   let t333 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t313), t321), t322), t323), @tactics.disch_tac), t324), t325), t326), @tactics.conj_tac), t328), t330), t331), t332)
-  hyperplane_cellcomplex_unions_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, (∀ s : (Cart[Real, N]) -> Bool, IN(s, C) → hyperplane_cellcomplex(A, s)) → hyperplane_cellcomplex(A, UNIONS(C))"), t333))
+  thm_store.set("HYPERPLANE_CELLCOMPLEX_UNIONS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, (∀ s : (Cart[Real, N]) -> Bool, IN(s, C) → hyperplane_cellcomplex(A, s)) → hyperplane_cellcomplex(A, UNIONS(C))"), t333))
 }
-
-///|
-let hyperplane_cellcomplex_unions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELLCOMPLEX_UNIONS")
 
 ///|
 /// `HYPERPLANE_CELLCOMPLEX_UNIONS`
 pub fn hyperplane_cellcomplex_unions() -> @kernel.Thm {
-  hyperplane_cellcomplex_unions_c.get()
+  thm_store.get("HYPERPLANE_CELLCOMPLEX_UNIONS")
 }
 
 ///|
@@ -879,16 +789,13 @@ fn step_33() -> Unit raise {
   let t335 = @tactics.match_mp_tac(hyperplane_cellcomplex_unions())
   let t334 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.unions_2())]))
   let t337 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t334), t335), t336)
-  hyperplane_cellcomplex_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, hyperplane_cellcomplex(A, s) && hyperplane_cellcomplex(A, t) → hyperplane_cellcomplex(A, UNION(s, t))"), t337))
+  thm_store.set("HYPERPLANE_CELLCOMPLEX_UNION", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, hyperplane_cellcomplex(A, s) && hyperplane_cellcomplex(A, t) → hyperplane_cellcomplex(A, UNION(s, t))"), t337))
 }
-
-///|
-let hyperplane_cellcomplex_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELLCOMPLEX_UNION")
 
 ///|
 /// `HYPERPLANE_CELLCOMPLEX_UNION`
 pub fn hyperplane_cellcomplex_union() -> @kernel.Thm {
-  hyperplane_cellcomplex_union_c.get()
+  thm_store.get("HYPERPLANE_CELLCOMPLEX_UNION")
 }
 
 ///|
@@ -898,16 +805,13 @@ fn step_34() -> Unit raise {
   let t339 = @tactics.match_mp_tac(hyperplane_cellcomplex_unions())
   let t338 = @simp.rewrite_tac(@list.List([@equal.gsym(unions_hyperplane_cells())]))
   let t341 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t338), t339), t340)
-  hyperplane_cellcomplex_univ_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, hyperplane_cellcomplex(A, UNIV)"), t341))
+  thm_store.set("HYPERPLANE_CELLCOMPLEX_UNIV", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, hyperplane_cellcomplex(A, UNIV)"), t341))
 }
-
-///|
-let hyperplane_cellcomplex_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELLCOMPLEX_UNIV")
 
 ///|
 /// `HYPERPLANE_CELLCOMPLEX_UNIV`
 pub fn hyperplane_cellcomplex_univ() -> @kernel.Thm {
-  hyperplane_cellcomplex_univ_c.get()
+  thm_store.get("HYPERPLANE_CELLCOMPLEX_UNIV")
 }
 
 ///|
@@ -959,16 +863,13 @@ fn step_35() -> Unit raise {
   let t348 = @simp.asm_rewrite_tac(@list.List([@sets.inters_0(), hyperplane_cellcomplex_univ()]))
   let t347 = @class.asm_cases_tac(@term_syntax.parse_term("(C : ((Cart[Real, N]) -> Bool) -> Bool) == {}"))
   let t377 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t347), t348), t356), t357), t358), @tactics.disch_tac), t362), t366), t367), t368), t369), t370), t371), t372), t373), t374), @tactics.conj_tac), t376)
-  hyperplane_cellcomplex_inters_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, (∀ s : (Cart[Real, N]) -> Bool, IN(s, C) → hyperplane_cellcomplex(A, s)) → hyperplane_cellcomplex(A, INTERS(C))"), t377))
+  thm_store.set("HYPERPLANE_CELLCOMPLEX_INTERS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, (∀ s : (Cart[Real, N]) -> Bool, IN(s, C) → hyperplane_cellcomplex(A, s)) → hyperplane_cellcomplex(A, INTERS(C))"), t377))
 }
-
-///|
-let hyperplane_cellcomplex_inters_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELLCOMPLEX_INTERS")
 
 ///|
 /// `HYPERPLANE_CELLCOMPLEX_INTERS`
 pub fn hyperplane_cellcomplex_inters() -> @kernel.Thm {
-  hyperplane_cellcomplex_inters_c.get()
+  thm_store.get("HYPERPLANE_CELLCOMPLEX_INTERS")
 }
 
 ///|
@@ -978,16 +879,13 @@ fn step_36() -> Unit raise {
   let t379 = @tactics.match_mp_tac(hyperplane_cellcomplex_inters())
   let t378 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.inters_2())]))
   let t381 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t378), t379), t380)
-  hyperplane_cellcomplex_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, hyperplane_cellcomplex(A, s) && hyperplane_cellcomplex(A, t) → hyperplane_cellcomplex(A, INTER(s, t))"), t381))
+  thm_store.set("HYPERPLANE_CELLCOMPLEX_INTER", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, hyperplane_cellcomplex(A, s) && hyperplane_cellcomplex(A, t) → hyperplane_cellcomplex(A, INTER(s, t))"), t381))
 }
-
-///|
-let hyperplane_cellcomplex_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELLCOMPLEX_INTER")
 
 ///|
 /// `HYPERPLANE_CELLCOMPLEX_INTER`
 pub fn hyperplane_cellcomplex_inter() -> @kernel.Thm {
-  hyperplane_cellcomplex_inter_c.get()
+  thm_store.get("HYPERPLANE_CELLCOMPLEX_INTER")
 }
 
 ///|
@@ -1038,16 +936,13 @@ fn step_37() -> Unit raise {
     })(x388))
   }, @list.List([hyperplane_cellcomplex()]))
   let t417 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t389), t390), t391), @tactics.strip_tac), t392), t393), t394), t395), @tactics.disch_tac), t399), t416)
-  hyperplane_cellcomplex_compl_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, hyperplane_cellcomplex(A, s) → hyperplane_cellcomplex(A, DIFF(UNIV, s))"), t417))
+  thm_store.set("HYPERPLANE_CELLCOMPLEX_COMPL", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, hyperplane_cellcomplex(A, s) → hyperplane_cellcomplex(A, DIFF(UNIV, s))"), t417))
 }
-
-///|
-let hyperplane_cellcomplex_compl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELLCOMPLEX_COMPL")
 
 ///|
 /// `HYPERPLANE_CELLCOMPLEX_COMPL`
 pub fn hyperplane_cellcomplex_compl() -> @kernel.Thm {
-  hyperplane_cellcomplex_compl_c.get()
+  thm_store.get("HYPERPLANE_CELLCOMPLEX_COMPL")
 }
 
 ///|
@@ -1055,16 +950,13 @@ pub fn hyperplane_cellcomplex_compl() -> @kernel.Thm {
 fn step_38() -> Unit raise {
   let t418 = @simp.simp_tac(@list.List([hyperplane_cellcomplex_compl(), hyperplane_cellcomplex_inter()]))
   let t419 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("DIFF((s : (_) -> Bool), (t : (_) -> Bool)) == INTER(s, DIFF(UNIV, t))"))])), t418)
-  hyperplane_cellcomplex_diff_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, hyperplane_cellcomplex(A, s) && hyperplane_cellcomplex(A, t) → hyperplane_cellcomplex(A, DIFF(s, t))"), t419))
+  thm_store.set("HYPERPLANE_CELLCOMPLEX_DIFF", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, hyperplane_cellcomplex(A, s) && hyperplane_cellcomplex(A, t) → hyperplane_cellcomplex(A, DIFF(s, t))"), t419))
 }
-
-///|
-let hyperplane_cellcomplex_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELLCOMPLEX_DIFF")
 
 ///|
 /// `HYPERPLANE_CELLCOMPLEX_DIFF`
 pub fn hyperplane_cellcomplex_diff() -> @kernel.Thm {
-  hyperplane_cellcomplex_diff_c.get()
+  thm_store.get("HYPERPLANE_CELLCOMPLEX_DIFF")
 }
 
 ///|
@@ -1136,16 +1028,13 @@ fn step_39() -> Unit raise {
     })(t424(x425))
   })
   let t470 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t426), t427), t431), t432), t433), @tactics.disch_tac), t440), t441), @tactics.disch_tac), t445), t446), t447), t448), t449), @tactics.conj_tac), t469)
-  hyperplane_cellcomplex_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ B : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, hyperplane_cellcomplex(A, s) && SUBSET(A, B) → hyperplane_cellcomplex(B, s)"), t470))
+  thm_store.set("HYPERPLANE_CELLCOMPLEX_MONO", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ B : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, hyperplane_cellcomplex(A, s) && SUBSET(A, B) → hyperplane_cellcomplex(B, s)"), t470))
 }
-
-///|
-let hyperplane_cellcomplex_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELLCOMPLEX_MONO")
 
 ///|
 /// `HYPERPLANE_CELLCOMPLEX_MONO`
 pub fn hyperplane_cellcomplex_mono() -> @kernel.Thm {
-  hyperplane_cellcomplex_mono_c.get()
+  thm_store.get("HYPERPLANE_CELLCOMPLEX_MONO")
 }
 
 ///|
@@ -1157,16 +1046,13 @@ fn step_40() -> Unit raise {
   let t472 = @tactics.exists_tac(@term_syntax.parse_term("IMAGE(UNIONS, {(t : ((Cart[Real, N]) -> Bool) -> Bool) | SUBSET(t, {(c : (Cart[Real, N]) -> Bool) | hyperplane_cell((A : ((Cart[Real, N], Real)) -> Bool), c)})})"))
   let t471 = @tactics.match_mp_tac(@sets.finite_subset())
   let t476 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t471), t472), t473), t474), t475)
-  finite_hyperplane_cellcomplexes_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, FINITE(A) → FINITE({(c : (Cart[Real, N]) -> Bool) | hyperplane_cellcomplex(A, c)})"), t476))
+  thm_store.set("FINITE_HYPERPLANE_CELLCOMPLEXES", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, FINITE(A) → FINITE({(c : (Cart[Real, N]) -> Bool) | hyperplane_cellcomplex(A, c)})"), t476))
 }
-
-///|
-let finite_hyperplane_cellcomplexes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_HYPERPLANE_CELLCOMPLEXES")
 
 ///|
 /// `FINITE_HYPERPLANE_CELLCOMPLEXES`
 pub fn finite_hyperplane_cellcomplexes() -> @kernel.Thm {
-  finite_hyperplane_cellcomplexes_c.get()
+  thm_store.get("FINITE_HYPERPLANE_CELLCOMPLEXES")
 }
 
 ///|
@@ -1177,16 +1063,13 @@ fn step_41() -> Unit raise {
   let t478 = @tactics.exists_tac(@term_syntax.parse_term("{(c : (Cart[Real, N]) -> Bool) | hyperplane_cellcomplex((A : ((Cart[Real, N], Real)) -> Bool), c)}"))
   let t477 = @tactics.match_mp_tac(@sets.finite_subset())
   let t481 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t477), t478), t479), t480)
-  finite_restrict_hyperplane_cellcomplexes_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : ((Cart[Real, N]) -> Bool) -> Bool, ∀ A : ((Cart[Real, N], Real)) -> Bool, FINITE(A) → FINITE({(c : (Cart[Real, N]) -> Bool) | hyperplane_cellcomplex(A, c) && P(c)})"), t481))
+  thm_store.set("FINITE_RESTRICT_HYPERPLANE_CELLCOMPLEXES", @tactics.prove(@term_syntax.parse_term("∀ P : ((Cart[Real, N]) -> Bool) -> Bool, ∀ A : ((Cart[Real, N], Real)) -> Bool, FINITE(A) → FINITE({(c : (Cart[Real, N]) -> Bool) | hyperplane_cellcomplex(A, c) && P(c)})"), t481))
 }
-
-///|
-let finite_restrict_hyperplane_cellcomplexes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_RESTRICT_HYPERPLANE_CELLCOMPLEXES")
 
 ///|
 /// `FINITE_RESTRICT_HYPERPLANE_CELLCOMPLEXES`
 pub fn finite_restrict_hyperplane_cellcomplexes() -> @kernel.Thm {
-  finite_restrict_hyperplane_cellcomplexes_c.get()
+  thm_store.get("FINITE_RESTRICT_HYPERPLANE_CELLCOMPLEXES")
 }
 
 ///|
@@ -1197,16 +1080,13 @@ fn step_42() -> Unit raise {
   let t483 = @tactics.exists_tac(@term_syntax.parse_term("{(c : (Cart[Real, N]) -> Bool) | hyperplane_cellcomplex((A : ((Cart[Real, N], Real)) -> Bool), c)}"))
   let t482 = @tactics.match_mp_tac(@sets.finite_subset())
   let t486 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t482), t483), t484), t485)
-  finite_set_of_hyperplane_cells_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(A) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, C) → hyperplane_cellcomplex(A, c)) → FINITE(C)"), t486))
+  thm_store.set("FINITE_SET_OF_HYPERPLANE_CELLS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(A) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, C) → hyperplane_cellcomplex(A, c)) → FINITE(C)"), t486))
 }
-
-///|
-let finite_set_of_hyperplane_cells_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SET_OF_HYPERPLANE_CELLS")
 
 ///|
 /// `FINITE_SET_OF_HYPERPLANE_CELLS`
 pub fn finite_set_of_hyperplane_cells() -> @kernel.Thm {
-  finite_set_of_hyperplane_cells_c.get()
+  thm_store.get("FINITE_SET_OF_HYPERPLANE_CELLS")
 }
 
 ///|
@@ -1250,31 +1130,25 @@ fn step_43() -> Unit raise {
     })(t491(x492))
   })
   let t517 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t493), t494), t498), @tactics.eq_tac), t516)
-  cell_subset_cellcomplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell(A, c) && hyperplane_cellcomplex(A, s) → SUBSET(c, s) == !DISJOINT(c, s)"), t517))
+  thm_store.set("CELL_SUBSET_CELLCOMPLEX", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, hyperplane_cell(A, c) && hyperplane_cellcomplex(A, s) → SUBSET(c, s) == !DISJOINT(c, s)"), t517))
 }
-
-///|
-let cell_subset_cellcomplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_SUBSET_CELLCOMPLEX")
 
 ///|
 /// `CELL_SUBSET_CELLCOMPLEX`
 pub fn cell_subset_cellcomplex() -> @kernel.Thm {
-  cell_subset_cellcomplex_c.get()
+  thm_store.get("CELL_SUBSET_CELLCOMPLEX")
 }
 
 ///|
 /// euler_characteristic
 fn step_44() -> Unit raise {
-  euler_characteristic_c.set(@pair.new_definition(@term_syntax.parse_term("(euler_characteristic : (((Cart[Real, N], Real)) -> Bool, (Cart[Real, N]) -> Bool) -> Real)((A : ((Cart[Real, N], Real)) -> Bool), (s : (Cart[Real, N]) -> Bool)) == sum({(c : (Cart[Real, N]) -> Bool) | hyperplane_cell(A, c) && SUBSET(c, s)}, (c : (Cart[Real, N]) -> Bool) => pow(-real_of_num(1), num_of_int(aff_dim(c))))")))
+  thm_store.set("euler_characteristic", @pair.new_definition(@term_syntax.parse_term("(euler_characteristic : (((Cart[Real, N], Real)) -> Bool, (Cart[Real, N]) -> Bool) -> Real)((A : ((Cart[Real, N], Real)) -> Bool), (s : (Cart[Real, N]) -> Bool)) == sum({(c : (Cart[Real, N]) -> Bool) | hyperplane_cell(A, c) && SUBSET(c, s)}, (c : (Cart[Real, N]) -> Bool) => pow(-real_of_num(1), num_of_int(aff_dim(c))))")))
 }
-
-///|
-let euler_characteristic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("euler_characteristic")
 
 ///|
 /// `euler_characteristic`
 pub fn euler_characteristic() -> @kernel.Thm {
-  euler_characteristic_c.get()
+  thm_store.get("euler_characteristic")
 }
 
 ///|
@@ -1285,16 +1159,13 @@ fn step_45() -> Unit raise {
   let t519 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("!(∃ x : _, IN(x, (s : (_) -> Bool))) → (∀ x : _, IN(x, s) → (P : (_) -> Bool)(x))")))
   let t518 = @tactics.match_mp_tac(@iterate.sum_eq_0())
   let t522 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([euler_characteristic(), @sets.subset_empty()])), t518), t519), t520), t521)
-  euler_characteristic_empty_c.set(@tactics.prove(@term_syntax.parse_term("euler_characteristic((A : ((Cart[Real, _], Real)) -> Bool), {}) == real_of_num(0)"), t522))
+  thm_store.set("EULER_CHARACTERISTIC_EMPTY", @tactics.prove(@term_syntax.parse_term("euler_characteristic((A : ((Cart[Real, _], Real)) -> Bool), {}) == real_of_num(0)"), t522))
 }
-
-///|
-let euler_characteristic_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_CHARACTERISTIC_EMPTY")
 
 ///|
 /// `EULER_CHARACTERISTIC_EMPTY`
 pub fn euler_characteristic_empty() -> @kernel.Thm {
-  euler_characteristic_empty_c.get()
+  thm_store.get("EULER_CHARACTERISTIC_EMPTY")
 }
 
 ///|
@@ -1346,16 +1217,13 @@ fn step_46() -> Unit raise {
   let t524 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(s : (_) -> Bool) == (t : (_) -> Bool) → sum(s, (f : (_) -> Real)) == sum(t, f)")))
   let t523 = @simp.rewrite_tac(@list.List([euler_characteristic()]))
   let t558 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t523), t524), t525), t526), @tactics.eq_tac), t527), t534), t538), t539), t540), t541), t542), @tactics.disch_tac), t549), t550), t551), t555), t557)
-  euler_characteristic_cell_unions_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, (∀ c : (Cart[Real, N]) -> Bool, IN(c, C) → hyperplane_cell(A, c)) → euler_characteristic(A, UNIONS(C)) == sum(C, (c : (Cart[Real, N]) -> Bool) => pow(-real_of_num(1), num_of_int(aff_dim(c))))"), t558))
+  thm_store.set("EULER_CHARACTERISTIC_CELL_UNIONS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, (∀ c : (Cart[Real, N]) -> Bool, IN(c, C) → hyperplane_cell(A, c)) → euler_characteristic(A, UNIONS(C)) == sum(C, (c : (Cart[Real, N]) -> Bool) => pow(-real_of_num(1), num_of_int(aff_dim(c))))"), t558))
 }
-
-///|
-let euler_characteristic_cell_unions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_CHARACTERISTIC_CELL_UNIONS")
 
 ///|
 /// `EULER_CHARACTERISTIC_CELL_UNIONS`
 pub fn euler_characteristic_cell_unions() -> @kernel.Thm {
-  euler_characteristic_cell_unions_c.get()
+  thm_store.get("EULER_CHARACTERISTIC_CELL_UNIONS")
 }
 
 ///|
@@ -1376,16 +1244,13 @@ fn step_47() -> Unit raise {
     })(x565))
   }, @list.List([@equal.gsym(@sets.unions_1())]))
   let t568 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t566), t567)
-  euler_characteristic_cell_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ c : (Cart[Real, _]) -> Bool, hyperplane_cell(A, c) → euler_characteristic(A, c) == pow(-real_of_num(1), num_of_int(aff_dim(c)))"), t568))
+  thm_store.set("EULER_CHARACTERISTIC_CELL", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, _], Real)) -> Bool, ∀ c : (Cart[Real, _]) -> Bool, hyperplane_cell(A, c) → euler_characteristic(A, c) == pow(-real_of_num(1), num_of_int(aff_dim(c)))"), t568))
 }
-
-///|
-let euler_characteristic_cell_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_CHARACTERISTIC_CELL")
 
 ///|
 /// `EULER_CHARACTERISTIC_CELL`
 pub fn euler_characteristic_cell() -> @kernel.Thm {
-  euler_characteristic_cell_c.get()
+  thm_store.get("EULER_CHARACTERISTIC_CELL")
 }
 
 ///|
@@ -1406,16 +1271,13 @@ fn step_48() -> Unit raise {
   let t570 = @tactics.conv_tac(@equal.sym_conv)
   let t569 = @simp.rewrite_tac(@list.List([euler_characteristic()]))
   let t583 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t569), t570), t571), t572), t573), @tactics.conj_tac), t574), t582)
-  euler_characteristic_cellcomplex_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, FINITE(A) && hyperplane_cellcomplex(A, s) && hyperplane_cellcomplex(A, t) && DISJOINT(s, t) → euler_characteristic(A, UNION(s, t)) == euler_characteristic(A, s) + euler_characteristic(A, t)"), t583))
+  thm_store.set("EULER_CHARACTERISTIC_CELLCOMPLEX_UNION", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, FINITE(A) && hyperplane_cellcomplex(A, s) && hyperplane_cellcomplex(A, t) && DISJOINT(s, t) → euler_characteristic(A, UNION(s, t)) == euler_characteristic(A, s) + euler_characteristic(A, t)"), t583))
 }
-
-///|
-let euler_characteristic_cellcomplex_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_CHARACTERISTIC_CELLCOMPLEX_UNION")
 
 ///|
 /// `EULER_CHARACTERISTIC_CELLCOMPLEX_UNION`
 pub fn euler_characteristic_cellcomplex_union() -> @kernel.Thm {
-  euler_characteristic_cellcomplex_union_c.get()
+  thm_store.get("EULER_CHARACTERISTIC_CELLCOMPLEX_UNION")
 }
 
 ///|
@@ -1498,16 +1360,13 @@ fn step_49() -> Unit raise {
       })(x608))
     })(x609)(x609)
   }), @tactics.ants_tac), t637)
-  euler_characteristic_cellcomplex_unions_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(A) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, C) → hyperplane_cellcomplex(A, c)) && pairwise(DISJOINT, C) → euler_characteristic(A, UNIONS(C)) == sum(C, (c : (Cart[Real, N]) -> Bool) => euler_characteristic(A, c))"), t638))
+  thm_store.set("EULER_CHARACTERISTIC_CELLCOMPLEX_UNIONS", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ C : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(A) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, C) → hyperplane_cellcomplex(A, c)) && pairwise(DISJOINT, C) → euler_characteristic(A, UNIONS(C)) == sum(C, (c : (Cart[Real, N]) -> Bool) => euler_characteristic(A, c))"), t638))
 }
-
-///|
-let euler_characteristic_cellcomplex_unions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_CHARACTERISTIC_CELLCOMPLEX_UNIONS")
 
 ///|
 /// `EULER_CHARACTERISTIC_CELLCOMPLEX_UNIONS`
 pub fn euler_characteristic_cellcomplex_unions() -> @kernel.Thm {
-  euler_characteristic_cellcomplex_unions_c.get()
+  thm_store.get("EULER_CHARACTERISTIC_CELLCOMPLEX_UNIONS")
 }
 
 ///|
@@ -1542,32 +1401,26 @@ fn step_50() -> Unit raise {
   let t643 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(c : (Cart[Real, N]) -> Bool) => aff_dim(c)"), t642, t641, t640]), @iterate.sum_group()))
   let t639 = @simp.rewrite_tac(@list.List([euler_characteristic()]))
   let t663 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t639), t643), t644), @tactics.ants_tac), t662)
-  euler_characteristic_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, (FINITE : (((Cart[Real, N], Real)) -> Bool) -> Bool)(A) → (euler_characteristic : (((Cart[Real, N], Real)) -> Bool, (Cart[Real, N]) -> Bool) -> Real)(A, s) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (d : Num) => pow(-real_of_num(1), d) * real_of_num((CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)({(c : (Cart[Real, N]) -> Bool) | (hyperplane_cell : (((Cart[Real, N], Real)) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(A, c) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(c, s) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(c) == int_of_num(d)})))"), t663))
+  thm_store.set("EULER_CHARACTERISTIC", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, (FINITE : (((Cart[Real, N], Real)) -> Bool) -> Bool)(A) → (euler_characteristic : (((Cart[Real, N], Real)) -> Bool, (Cart[Real, N]) -> Bool) -> Real)(A, s) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (d : Num) => pow(-real_of_num(1), d) * real_of_num((CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)({(c : (Cart[Real, N]) -> Bool) | (hyperplane_cell : (((Cart[Real, N], Real)) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(A, c) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(c, s) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(c) == int_of_num(d)})))"), t663))
 }
-
-///|
-let euler_characteristic_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_CHARACTERISTIC")
 
 ///|
 /// `EULER_CHARACTERISTIC`
 pub fn euler_characteristic_v1() -> @kernel.Thm {
-  euler_characteristic_v1_c.get()
+  thm_store.get("EULER_CHARACTERISTIC")
 }
 
 ///|
 /// HYPERPLANE_CELLS_DISTINCT_LEMMA
 fn step_51() -> Unit raise {
   let t664 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_inter(), @sets.in_elim_thm(), @sets.not_in_empty()])), @calc_rat.real_arith_tac)
-  hyperplane_cells_distinct_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Real, INTER({(x : Cart[Real, _]) | dot(a, x) == b}, {(x : Cart[Real, _]) | dot(a, x) < b}) == {} && INTER({(x : Cart[Real, _]) | dot(a, x) == b}, {(x : Cart[Real, _]) | dot(a, x) > b}) == {} && INTER({(x : Cart[Real, _]) | dot(a, x) < b}, {(x : Cart[Real, _]) | dot(a, x) == b}) == {} && INTER({(x : Cart[Real, _]) | dot(a, x) < b}, {(x : Cart[Real, _]) | dot(a, x) > b}) == {} && INTER({(x : Cart[Real, _]) | dot(a, x) > b}, {(x : Cart[Real, _]) | dot(a, x) == b}) == {} && INTER({(x : Cart[Real, _]) | dot(a, x) > b}, {(x : Cart[Real, _]) | dot(a, x) < b}) == {}"), t664))
+  thm_store.set("HYPERPLANE_CELLS_DISTINCT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Real, INTER({(x : Cart[Real, _]) | dot(a, x) == b}, {(x : Cart[Real, _]) | dot(a, x) < b}) == {} && INTER({(x : Cart[Real, _]) | dot(a, x) == b}, {(x : Cart[Real, _]) | dot(a, x) > b}) == {} && INTER({(x : Cart[Real, _]) | dot(a, x) < b}, {(x : Cart[Real, _]) | dot(a, x) == b}) == {} && INTER({(x : Cart[Real, _]) | dot(a, x) < b}, {(x : Cart[Real, _]) | dot(a, x) > b}) == {} && INTER({(x : Cart[Real, _]) | dot(a, x) > b}, {(x : Cart[Real, _]) | dot(a, x) == b}) == {} && INTER({(x : Cart[Real, _]) | dot(a, x) > b}, {(x : Cart[Real, _]) | dot(a, x) < b}) == {}"), t664))
 }
-
-///|
-let hyperplane_cells_distinct_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_CELLS_DISTINCT_LEMMA")
 
 ///|
 /// `HYPERPLANE_CELLS_DISTINCT_LEMMA`
 pub fn hyperplane_cells_distinct_lemma() -> @kernel.Thm {
-  hyperplane_cells_distinct_lemma_c.get()
+  thm_store.get("HYPERPLANE_CELLS_DISTINCT_LEMMA")
 }
 
 ///|
@@ -1925,16 +1778,13 @@ fn step_52() -> Unit raise {
   let t667 = @term_syntax.parse_term("(a : Cart[Real, N])")
   let t668 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(A : ((Cart[Real, N], Real)) -> Bool)"), t667, t666, t665]))
   let t947 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm()])), t668), t675), t676), t677), t681), t685), t691), t695), t696), t697), t698), t699), @tactics.disch_tac), t700), t701), t705), t724), t725), t726), t727), t728), t729), @tactics.conj_tac), t765), t766), t770), t771), t793), t797), t822), t823), t875), t876), t877), @tactics.conj_tac), t888), t889), t890), t891), t896), t900), t904), t946)
-  euler_characterstic_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ h : (Cart[Real, N], Real), ∀ s : (Cart[Real, N]) -> Bool, FINITE(A) && hyperplane_cellcomplex(A, s) → euler_characteristic(INSERT(h, A), s) == euler_characteristic(A, s)"), t947))
+  thm_store.set("EULER_CHARACTERSTIC_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ h : (Cart[Real, N], Real), ∀ s : (Cart[Real, N]) -> Bool, FINITE(A) && hyperplane_cellcomplex(A, s) → euler_characteristic(INSERT(h, A), s) == euler_characteristic(A, s)"), t947))
 }
-
-///|
-let euler_characterstic_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_CHARACTERSTIC_LEMMA")
 
 ///|
 /// `EULER_CHARACTERSTIC_LEMMA`
 pub fn euler_characterstic_lemma() -> @kernel.Thm {
-  euler_characterstic_lemma_c.get()
+  thm_store.get("EULER_CHARACTERSTIC_LEMMA")
 }
 
 ///|
@@ -1971,16 +1821,13 @@ fn step_53() -> Unit raise {
       s949(x950)
     }
   }), t972)
-  euler_characterstic_invariant_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ B : ((Cart[Real, N], Real)) -> Bool, ∀ h : _, ∀ s : (Cart[Real, N]) -> Bool, FINITE(A) && FINITE(B) && hyperplane_cellcomplex(A, s) && hyperplane_cellcomplex(B, s) → euler_characteristic(A, s) == euler_characteristic(B, s)"), t973))
+  thm_store.set("EULER_CHARACTERSTIC_INVARIANT", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ B : ((Cart[Real, N], Real)) -> Bool, ∀ h : _, ∀ s : (Cart[Real, N]) -> Bool, FINITE(A) && FINITE(B) && hyperplane_cellcomplex(A, s) && hyperplane_cellcomplex(B, s) → euler_characteristic(A, s) == euler_characteristic(B, s)"), t973))
 }
-
-///|
-let euler_characterstic_invariant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_CHARACTERSTIC_INVARIANT")
 
 ///|
 /// `EULER_CHARACTERSTIC_INVARIANT`
 pub fn euler_characterstic_invariant() -> @kernel.Thm {
-  euler_characterstic_invariant_c.get()
+  thm_store.get("EULER_CHARACTERSTIC_INVARIANT")
 }
 
 ///|
@@ -1992,16 +1839,13 @@ fn step_54() -> Unit raise {
   let t975 = @term_syntax.parse_term("euler_characteristic((A : ((Cart[Real, N], Real)) -> Bool))")
   let t976 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("hyperplane_cellcomplex((A : ((Cart[Real, N], Real)) -> Bool))"), t975, t974]), @inclusion_exclusion.inclusion_exclusion_real_restricted()))
   let t979 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t976), t977), t978)
-  euler_characteristic_inclusion_exclusion_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(A) && FINITE(s) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, s) → hyperplane_cellcomplex(A, k)) → euler_characteristic(A, UNIONS(s)) == sum({(t : ((Cart[Real, N]) -> Bool) -> Bool) | SUBSET(t, s) && !(t == {})}, (t : ((Cart[Real, N]) -> Bool) -> Bool) => pow(-real_of_num(1), CARD(t) + 1) * euler_characteristic(A, INTERS(t)))"), t979))
+  thm_store.set("EULER_CHARACTERISTIC_INCLUSION_EXCLUSION", @tactics.prove(@term_syntax.parse_term("∀ A : ((Cart[Real, N], Real)) -> Bool, ∀ s : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(A) && FINITE(s) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, s) → hyperplane_cellcomplex(A, k)) → euler_characteristic(A, UNIONS(s)) == sum({(t : ((Cart[Real, N]) -> Bool) -> Bool) | SUBSET(t, s) && !(t == {})}, (t : ((Cart[Real, N]) -> Bool) -> Bool) => pow(-real_of_num(1), CARD(t) + 1) * euler_characteristic(A, INTERS(t)))"), t979))
 }
-
-///|
-let euler_characteristic_inclusion_exclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_CHARACTERISTIC_INCLUSION_EXCLUSION")
 
 ///|
 /// `EULER_CHARACTERISTIC_INCLUSION_EXCLUSION`
 pub fn euler_characteristic_inclusion_exclusion() -> @kernel.Thm {
-  euler_characteristic_inclusion_exclusion_c.get()
+  thm_store.get("EULER_CHARACTERISTIC_INCLUSION_EXCLUSION")
 }
 
 ///|
@@ -3746,16 +3590,13 @@ fn step_55() -> Unit raise {
       })(x2061))
     })(x2062)(x2062)
   }), @tactics.ants_tac), t2069), t2070), t2071), @tactics.conj_tac), t2215), t2216), t2217), t2221), @tactics.ants_tac), t2249), t2250), t2251), @tactics.conj_tac), t2300), t2303), t2304), t2305), t2306), t2307), t2308), t2309), t2310), @class.cond_cases_tac), t2311), t2312), t2313), t2317), t2318)
-  euler_polyhedral_cone_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (polyhedron : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (conic : ((Cart[Real, N]) -> Bool) -> Bool)(s) && !((interior : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(s) == ({} : (Cart[Real, N]) -> Bool)) && !(s == (UNIV : (Cart[Real, N]) -> Bool)) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (d : Num) => pow(-real_of_num(1), d) * real_of_num((CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)({(f : (Cart[Real, N]) -> Bool) | (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, s) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) == int_of_num(d)}))) == real_of_num(0)"), t2319))
+  thm_store.set("EULER_POLYHEDRAL_CONE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (polyhedron : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (conic : ((Cart[Real, N]) -> Bool) -> Bool)(s) && !((interior : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(s) == ({} : (Cart[Real, N]) -> Bool)) && !(s == (UNIV : (Cart[Real, N]) -> Bool)) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (d : Num) => pow(-real_of_num(1), d) * real_of_num((CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)({(f : (Cart[Real, N]) -> Bool) | (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, s) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) == int_of_num(d)}))) == real_of_num(0)"), t2319))
 }
-
-///|
-let euler_polyhedral_cone_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_POLYHEDRAL_CONE")
 
 ///|
 /// `EULER_POLYHEDRAL_CONE`
 pub fn euler_polyhedral_cone() -> @kernel.Thm {
-  euler_polyhedral_cone_c.get()
+  thm_store.get("EULER_POLYHEDRAL_CONE")
 }
 
 ///|
@@ -4727,16 +4568,13 @@ fn step_56() -> Unit raise {
       })(x2540))
     })(x2541)(x2541)
   }), t2542), t2546), t2547), t2550), t2601), t2602), t2603), t2613), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t2614), t2615), t2616), @tactics.strip_tac), t2617), @tactics.ap_term_tac), t2618), @tactics.ap_term_tac), @tactics.ap_term_tac), t2619), t2620), t2621), t2622), @tactics.conj_tac), t2627), t2631), t2638), t2642), t2651), t2655), t2687), t2691), t2995), t3000), t3043), t3044), @tactics.strip_tac), t3045), @tactics.conj_tac), t3071)
-  euler_poincare_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (polytope : ((Cart[Real, N]) -> Bool) -> Bool)(p) && (hull : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((affine : ((Cart[Real, N]) -> Bool) -> Bool), p) == {(x : Cart[Real, N]) | (op_dollar : (Cart[Real, N], Num) -> Real)(x, 1) == real_of_num(1)} → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) - 1), (d : Num) => pow(-real_of_num(1), d) * real_of_num((CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)({(f : (Cart[Real, N]) -> Bool) | (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, p) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) == int_of_num(d)}))) == real_of_num(1)"), t3072))
+  thm_store.set("EULER_POINCARE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (polytope : ((Cart[Real, N]) -> Bool) -> Bool)(p) && (hull : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((affine : ((Cart[Real, N]) -> Bool) -> Bool), p) == {(x : Cart[Real, N]) | (op_dollar : (Cart[Real, N], Num) -> Real)(x, 1) == real_of_num(1)} → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) - 1), (d : Num) => pow(-real_of_num(1), d) * real_of_num((CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)({(f : (Cart[Real, N]) -> Bool) | (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, p) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) == int_of_num(d)}))) == real_of_num(1)"), t3072))
 }
-
-///|
-let euler_poincare_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_POINCARE_LEMMA")
 
 ///|
 /// `EULER_POINCARE_LEMMA`
 pub fn euler_poincare_lemma() -> @kernel.Thm {
-  euler_poincare_lemma_c.get()
+  thm_store.get("EULER_POINCARE_LEMMA")
 }
 
 ///|
@@ -4786,16 +4624,13 @@ fn step_57() -> Unit raise {
   let t3074 = @simp.asm_rewrite_tac(@list.List([@polytope.polytope_translation_eq(), @convex.affine_hull_translation()]))
   let t3073 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("IMAGE((x : Cart[Real, N]) => basis(1) + x, (p : (Cart[Real, N]) -> Bool))"), euler_poincare_lemma()))
   let t3108 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3073), t3074), @tactics.ants_tac), t3107)
-  euler_poincare_special_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (polytope : ((Cart[Real, N]) -> Bool) -> Bool)(p) && (hull : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((affine : ((Cart[Real, N]) -> Bool) -> Bool), p) == {(x : Cart[Real, N]) | (op_dollar : (Cart[Real, N], Num) -> Real)(x, 1) == real_of_num(0)} → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) - 1), (d : Num) => pow(-real_of_num(1), d) * real_of_num((CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)({(f : (Cart[Real, N]) -> Bool) | (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, p) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) == int_of_num(d)}))) == real_of_num(1)"), t3108))
+  thm_store.set("EULER_POINCARE_SPECIAL", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (polytope : ((Cart[Real, N]) -> Bool) -> Bool)(p) && (hull : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((affine : ((Cart[Real, N]) -> Bool) -> Bool), p) == {(x : Cart[Real, N]) | (op_dollar : (Cart[Real, N], Num) -> Real)(x, 1) == real_of_num(0)} → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) - 1), (d : Num) => pow(-real_of_num(1), d) * real_of_num((CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)({(f : (Cart[Real, N]) -> Bool) | (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, p) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) == int_of_num(d)}))) == real_of_num(1)"), t3108))
 }
-
-///|
-let euler_poincare_special_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_POINCARE_SPECIAL")
 
 ///|
 /// `EULER_POINCARE_SPECIAL`
 pub fn euler_poincare_special() -> @kernel.Thm {
-  euler_poincare_special_c.get()
+  thm_store.get("EULER_POINCARE_SPECIAL")
 }
 
 ///|
@@ -4905,16 +4740,13 @@ fn step_58() -> Unit raise {
   let t3110 = @simp.abbrev_tac(@term_syntax.parse_term("(s : (Cart[Real, Finite_sum[N, Unit]]) -> Bool) == IMAGE((f : (Cart[Real, N]) -> Cart[Real, Finite_sum[N, Unit]]), (p : (Cart[Real, N]) -> Bool))"))
   let t3109 = @simp.abbrev_tac(@term_syntax.parse_term("(f : (Cart[Real, N]) -> Cart[Real, Finite_sum[N, Unit]]) == ((x : Cart[Real, N]) => lambda((i : Num) => if i == 1 { real_of_num(0) } else { op_dollar(x, i - 1) }))"))
   let t3196 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3109), t3110), t3111), t3112), t3113), t3117), t3120), t3121), t3122), t3123), t3124), @tactics.ants_tac), t3195)
-  euler_poincare_full_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, (polytope : ((Cart[Real, N]) -> Bool) -> Bool)(p) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(p) == int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (d : Num) => pow(-real_of_num(1), d) * real_of_num((CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)({(f : (Cart[Real, N]) -> Bool) | (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, p) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) == int_of_num(d)}))) == real_of_num(1)"), t3196))
+  thm_store.set("EULER_POINCARE_FULL", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, (polytope : ((Cart[Real, N]) -> Bool) -> Bool)(p) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(p) == int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (d : Num) => pow(-real_of_num(1), d) * real_of_num((CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)({(f : (Cart[Real, N]) -> Bool) | (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, p) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) == int_of_num(d)}))) == real_of_num(1)"), t3196))
 }
-
-///|
-let euler_poincare_full_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_POINCARE_FULL")
 
 ///|
 /// `EULER_POINCARE_FULL`
 pub fn euler_poincare_full() -> @kernel.Thm {
-  euler_poincare_full_c.get()
+  thm_store.get("EULER_POINCARE_FULL")
 }
 
 ///|
@@ -4948,16 +4780,13 @@ fn step_59() -> Unit raise {
   let t3198 = @simp.asm_rewrite_tac(@list.List([@cart.dimindex_3()]))
   let t3197 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(p : (Cart[Real, 3]) -> Bool)"), euler_poincare_full()))
   let t3221 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3197), t3198), t3200), t3201), t3202), t3203), t3206), t3220)
-  euler_relation_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, 3]) -> Bool, polytope(p) && aff_dim(p) == int_of_num(3) → CARD({(v : (Cart[Real, 3]) -> Bool) | face_of(v, p) && aff_dim(v) == int_of_num(0)}) + CARD({(f : (Cart[Real, 3]) -> Bool) | face_of(f, p) && aff_dim(f) == int_of_num(2)}) - CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, p) && aff_dim(e) == int_of_num(1)}) == 2"), t3221))
+  thm_store.set("EULER_RELATION", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, 3]) -> Bool, polytope(p) && aff_dim(p) == int_of_num(3) → CARD({(v : (Cart[Real, 3]) -> Bool) | face_of(v, p) && aff_dim(v) == int_of_num(0)}) + CARD({(f : (Cart[Real, 3]) -> Bool) | face_of(f, p) && aff_dim(f) == int_of_num(2)}) - CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, p) && aff_dim(e) == int_of_num(1)}) == 2"), t3221))
 }
-
-///|
-let euler_relation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_RELATION")
 
 ///|
 /// `EULER_RELATION`
 pub fn euler_relation() -> @kernel.Thm {
-  euler_relation_c.get()
+  thm_store.get("EULER_RELATION")
 }
 
 ///|

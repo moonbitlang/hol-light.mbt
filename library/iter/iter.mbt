@@ -1,9 +1,12 @@
 // Translated from upstream Library/iter.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/iter")
+
+///|
 /// ITER
 fn step_1() -> Unit raise {
-  iter_c.set(
+  thm_store.set("ITER",
     @define.define_(
       @term_syntax.parse_term("(∀ f : (_) -> _, (ITER : (Num, (_) -> _, _) -> _)(0, f, (x : _)) == x) && (∀ f : (_) -> _, ∀ n : Num, ITER(SUC(n), f, x) == f(ITER(n, f, x)))"),
     ),
@@ -11,12 +14,9 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER")
-
-///|
 /// `ITER`
 pub fn iter() -> @kernel.Thm {
-  iter_c.get()
+  thm_store.get("ITER")
 }
 
 ///|
@@ -25,7 +25,7 @@ fn step_2() -> Unit raise {
   let t1 = @simp.rewrite_tac(
     @list.List([@class.fun_eq_thm(), @trivia.i_thm(), @trivia.o_thm(), iter()]),
   )
-  iter_pointless_c.set(
+  thm_store.set("ITER_POINTLESS",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (_) -> _, ITER(0, f) == I) && (∀ f : (_) -> _, ∀ n : Num, ITER(SUC(n), f) == o(f, ITER(n, f)))"),
       t1,
@@ -34,12 +34,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let iter_pointless_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_POINTLESS")
-
-///|
 /// `ITER_POINTLESS`
 pub fn iter_pointless() -> @kernel.Thm {
-  iter_pointless_c.get()
+  thm_store.get("ITER_POINTLESS")
 }
 
 ///|
@@ -56,7 +53,7 @@ fn step_3() -> Unit raise {
     ),
     t2,
   )
-  iter_alt_c.set(
+  thm_store.set("ITER_ALT",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (_) -> _, ∀ x : _, ITER(0, f, x) == x) && (∀ f : (_) -> _, ∀ n : Num, ∀ x : _, ITER(SUC(n), f, x) == ITER(n, f, f(x)))"),
       t3,
@@ -65,12 +62,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let iter_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_ALT")
-
-///|
 /// `ITER_ALT`
 pub fn iter_alt() -> @kernel.Thm {
-  iter_alt_c.get()
+  thm_store.get("ITER_ALT")
 }
 
 ///|
@@ -84,7 +78,7 @@ fn step_4() -> Unit raise {
       iter_alt(),
     ]),
   )
-  iter_alt_pointless_c.set(
+  thm_store.set("ITER_ALT_POINTLESS",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (_) -> _, ITER(0, f) == I) && (∀ f : (_) -> _, ∀ n : Num, ITER(SUC(n), f) == o(ITER(n, f), f))"),
       t4,
@@ -93,14 +87,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let iter_alt_pointless_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITER_ALT_POINTLESS",
-)
-
-///|
 /// `ITER_ALT_POINTLESS`
 pub fn iter_alt_pointless() -> @kernel.Thm {
-  iter_alt_pointless_c.get()
+  thm_store.get("ITER_ALT_POINTLESS")
 }
 
 ///|
@@ -109,16 +98,13 @@ fn step_5() -> Unit raise {
   let t5 = @simp.rewrite_tac(
     @list.List([@calc_num.num_conv(@term_syntax.parse_term("1")), iter()]),
   )
-  iter_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ x : _, ITER(1, f, x) == f(x)"), t5))
+  thm_store.set("ITER_1", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ x : _, ITER(1, f, x) == f(x)"), t5))
 }
-
-///|
-let iter_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_1")
 
 ///|
 /// `ITER_1`
 pub fn iter_1() -> @kernel.Thm {
-  iter_1_c.get()
+  thm_store.get("ITER_1")
 }
 
 ///|
@@ -129,7 +115,7 @@ fn step_6() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
     t6,
   )
-  iter_add_c.set(
+  thm_store.set("ITER_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, ∀ n : Num, ∀ m : Num, ∀ x : _, ITER(n, f, ITER(m, f, x)) == ITER(n + m, f, x)"),
       t7,
@@ -138,12 +124,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let iter_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_ADD")
-
-///|
 /// `ITER_ADD`
 pub fn iter_add() -> @kernel.Thm {
-  iter_add_c.get()
+  thm_store.get("ITER_ADD")
 }
 
 ///|
@@ -152,7 +135,7 @@ fn step_7() -> Unit raise {
   let t8 = @simp.rewrite_tac(
     @list.List([@class.fun_eq_thm(), @trivia.o_thm(), iter_add()]),
   )
-  iter_add_pointless_c.set(
+  thm_store.set("ITER_ADD_POINTLESS",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ITER(m + n, (f : (_) -> _)) == o(ITER(m, f), ITER(n, f))"),
       t8,
@@ -161,14 +144,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let iter_add_pointless_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITER_ADD_POINTLESS",
-)
-
-///|
 /// `ITER_ADD_POINTLESS`
 pub fn iter_add_pointless() -> @kernel.Thm {
-  iter_add_pointless_c.get()
+  thm_store.get("ITER_ADD_POINTLESS")
 }
 
 ///|
@@ -181,7 +159,7 @@ fn step_8() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
     t9,
   )
-  iter_mul_c.set(
+  thm_store.set("ITER_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, ∀ n : Num, ∀ m : Num, ∀ x : _, ITER(n, ITER(m, f), x) == ITER(n * m, f, x)"),
       t10,
@@ -190,12 +168,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let iter_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_MUL")
-
-///|
 /// `ITER_MUL`
 pub fn iter_mul() -> @kernel.Thm {
-  iter_mul_c.get()
+  thm_store.get("ITER_MUL")
 }
 
 ///|
@@ -206,7 +181,7 @@ fn step_9() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
     t11,
   )
-  iter_fixpoint_c.set(
+  thm_store.set("ITER_FIXPOINT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (_) -> _, ∀ n : Num, ∀ x : _, f(x) == x → ITER(n, f, x) == x"),
       t12,
@@ -215,12 +190,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let iter_fixpoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_FIXPOINT")
-
-///|
 /// `ITER_FIXPOINT`
 pub fn iter_fixpoint() -> @kernel.Thm {
-  iter_fixpoint_c.get()
+  thm_store.get("ITER_FIXPOINT")
 }
 
 ///|
@@ -541,7 +513,7 @@ fn step_10() -> Unit raise {
     ),
     t51,
   )
-  order_existence_gen_c.set(
+  thm_store.set("ORDER_EXISTENCE_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ f : (Num) -> A, P(f(0)) && (∀ m : Num, ∀ n : Num, P(f(m)) && !(m == 0) → P(f(m + n)) == P(f(n))) → (∃ d : Num, ∀ n : Num, P(f(n)) == divides(d, n))"),
       t52,
@@ -550,14 +522,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let order_existence_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDER_EXISTENCE_GEN",
-)
-
-///|
 /// `ORDER_EXISTENCE_GEN`
 pub fn order_existence_gen() -> @kernel.Thm {
-  order_existence_gen_c.get()
+  thm_store.get("ORDER_EXISTENCE_GEN")
 }
 
 ///|
@@ -629,7 +596,7 @@ fn step_11() -> Unit raise {
     ),
     t65,
   )
-  order_existence_iter_c.set(
+  thm_store.set("ORDER_EXISTENCE_ITER",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ f : (A) -> A, ∀ z : A, R(z, z) && (∀ x : A, ∀ y : A, R(x, y) → R(y, x)) && (∀ x : A, ∀ y : A, ∀ z : A, R(x, y) && R(y, z) → R(x, z)) && (∀ x : A, ∀ y : A, R(x, y) → R(f(x), f(y))) → (∃ d : Num, ∀ n : Num, R(ITER(n, f, z), z) == divides(d, n))"),
       t66,
@@ -638,14 +605,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let order_existence_iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDER_EXISTENCE_ITER",
-)
-
-///|
 /// `ORDER_EXISTENCE_ITER`
 pub fn order_existence_iter() -> @kernel.Thm {
-  order_existence_iter_c.get()
+  thm_store.get("ORDER_EXISTENCE_ITER")
 }
 
 ///|
@@ -1261,7 +1223,7 @@ fn step_12() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t67),
     t139,
   )
-  order_existence_card_c.set(
+  thm_store.set("ORDER_EXISTENCE_CARD",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ f : (A) -> A, ∀ z : A, ∀ k : Num, FINITE({R(ITER((n : Num), f, z)) | IN(n, UNIV)}) && CARD({R(ITER((n : Num), f, z)) | IN(n, UNIV)}) <= k && R(z, z) && (∀ x : A, ∀ y : A, R(x, y) → R(y, x)) && (∀ x : A, ∀ y : A, ∀ z : A, R(x, y) && R(y, z) → R(x, z)) && (∀ x : A, ∀ y : A, R(f(x), f(y)) == R(x, y)) → (∃ d : Num, 0 < d && d <= k && (∀ n : Num, R(ITER(n, f, z), z) == divides(d, n)))"),
       t140,
@@ -1270,14 +1232,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let order_existence_card_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDER_EXISTENCE_CARD",
-)
-
-///|
 /// `ORDER_EXISTENCE_CARD`
 pub fn order_existence_card() -> @kernel.Thm {
-  order_existence_card_c.get()
+  thm_store.get("ORDER_EXISTENCE_CARD")
 }
 
 ///|
@@ -1301,7 +1258,7 @@ fn step_13() -> Unit raise {
     ),
     t146,
   )
-  order_existence_finite_c.set(
+  thm_store.set("ORDER_EXISTENCE_FINITE",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ f : (A) -> A, ∀ z : A, FINITE({R(ITER((n : Num), f, z)) | IN(n, UNIV)}) && R(z, z) && (∀ x : A, ∀ y : A, R(x, y) → R(y, x)) && (∀ x : A, ∀ y : A, ∀ z : A, R(x, y) && R(y, z) → R(x, z)) && (∀ x : A, ∀ y : A, R(f(x), f(y)) == R(x, y)) → (∃ d : Num, 0 < d && (∀ n : Num, R(ITER(n, f, z), z) == divides(d, n)))"),
       t147,
@@ -1310,14 +1267,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let order_existence_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDER_EXISTENCE_FINITE",
-)
-
-///|
 /// `ORDER_EXISTENCE_FINITE`
 pub fn order_existence_finite() -> @kernel.Thm {
-  order_existence_finite_c.get()
+  thm_store.get("ORDER_EXISTENCE_FINITE")
 }
 
 ///|

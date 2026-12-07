@@ -1,48 +1,42 @@
 // Translated from upstream Divstep/divstep.ml; edit this file directly.
 
 ///|
-/// divstep
-fn step_1() -> Unit raise {
-  divstep_c.set(@pair.new_definition(@term_syntax.parse_term("(divstep : ((Real, Int, Int)) -> (Real, Int, Int))(((d : Real), (f : Int), (g : Int))) == (if d > real_of_num(0) && rem(g, int_of_num(2)) == int_of_num(1) { (real_of_num(1) - d, g, div(g - f, int_of_num(2))) } else { (real_of_num(1) + d, f, div(g + rem(g, int_of_num(2)) * f, int_of_num(2))) })")))
-}
+let thm_store : @theory.Store = @theory.store("Divstep/divstep")
 
 ///|
-let divstep_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divstep")
+/// divstep
+fn step_1() -> Unit raise {
+  thm_store.set("divstep", @pair.new_definition(@term_syntax.parse_term("(divstep : ((Real, Int, Int)) -> (Real, Int, Int))(((d : Real), (f : Int), (g : Int))) == (if d > real_of_num(0) && rem(g, int_of_num(2)) == int_of_num(1) { (real_of_num(1) - d, g, div(g - f, int_of_num(2))) } else { (real_of_num(1) + d, f, div(g + rem(g, int_of_num(2)) * f, int_of_num(2))) })")))
+}
 
 ///|
 /// `divstep`
 pub fn divstep() -> @kernel.Thm {
-  divstep_c.get()
+  thm_store.get("divstep")
 }
 
 ///|
 /// divstep1
 fn step_2() -> Unit raise {
-  divstep1_c.set(@pair.new_definition(@term_syntax.parse_term("(divstep1 : ((Real, Int, Int)) -> (Real, Int, Int))(((d : Real), (f : Int), (g : Int))) == (if d > real_of_num(0) && rem(g, int_of_num(2)) == int_of_num(1) { (-d, g, -f) } else { (d, f, g) })")))
+  thm_store.set("divstep1", @pair.new_definition(@term_syntax.parse_term("(divstep1 : ((Real, Int, Int)) -> (Real, Int, Int))(((d : Real), (f : Int), (g : Int))) == (if d > real_of_num(0) && rem(g, int_of_num(2)) == int_of_num(1) { (-d, g, -f) } else { (d, f, g) })")))
 }
-
-///|
-let divstep1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divstep1")
 
 ///|
 /// `divstep1`
 pub fn divstep1() -> @kernel.Thm {
-  divstep1_c.get()
+  thm_store.get("divstep1")
 }
 
 ///|
 /// divstep2
 fn step_3() -> Unit raise {
-  divstep2_c.set(@pair.new_definition(@term_syntax.parse_term("(divstep2 : ((Real, Int, Int)) -> (Real, Int, Int))(((d : Real), (f : Int), (g : Int))) == (real_of_num(1) + d, f, div(g + rem(g, int_of_num(2)) * f, int_of_num(2)))")))
+  thm_store.set("divstep2", @pair.new_definition(@term_syntax.parse_term("(divstep2 : ((Real, Int, Int)) -> (Real, Int, Int))(((d : Real), (f : Int), (g : Int))) == (real_of_num(1) + d, f, div(g + rem(g, int_of_num(2)) * f, int_of_num(2)))")))
 }
-
-///|
-let divstep2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divstep2")
 
 ///|
 /// `divstep2`
 pub fn divstep2() -> @kernel.Thm {
-  divstep2_c.get()
+  thm_store.get("divstep2")
 }
 
 ///|
@@ -53,16 +47,13 @@ fn step_4() -> Unit raise {
   let t2 = @simp.asm_rewrite_tac(@list.List([divstep2()]))
   let t1 = @simp.asm_rewrite_tac(@list.List([@trivia.o_thm(), divstep1(), divstep()]))
   let t5 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1), @class.cond_cases_tac), t2), t3), @tactics.conj_tac), t4), @tactics.ap_thm_tac), @tactics.ap_term_tac), @int.int_arith_tac)
-  divstep1_divstep2_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Real, ∀ f : Int, ∀ g : Int, rem(f, int_of_num(2)) == int_of_num(1) → o(divstep2, divstep1, (d, f, g)) == divstep((d, f, g))"), t5))
+  thm_store.set("DIVSTEP1_DIVSTEP2", @tactics.prove(@term_syntax.parse_term("∀ d : Real, ∀ f : Int, ∀ g : Int, rem(f, int_of_num(2)) == int_of_num(1) → o(divstep2, divstep1, (d, f, g)) == divstep((d, f, g))"), t5))
 }
-
-///|
-let divstep1_divstep2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVSTEP1_DIVSTEP2")
 
 ///|
 /// `DIVSTEP1_DIVSTEP2`
 pub fn divstep1_divstep2() -> @kernel.Thm {
-  divstep1_divstep2_c.get()
+  thm_store.get("DIVSTEP1_DIVSTEP2")
 }
 
 ///|
@@ -70,16 +61,13 @@ pub fn divstep1_divstep2() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t6 = @meson.meson_tac(@list.List([@pair.pair_eq()]))
   let t7 = @tactics.then_tac(@simp.rewrite_tac(@list.List([divstep()])), t6)
-  divstep_stays_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, rem(f, int_of_num(2)) == int_of_num(1) && divstep((d, f, g)) == (d', f', g') → rem(f', int_of_num(2)) == int_of_num(1)"), t7))
+  thm_store.set("DIVSTEP_STAYS_ODD", @tactics.prove(@term_syntax.parse_term("∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, rem(f, int_of_num(2)) == int_of_num(1) && divstep((d, f, g)) == (d', f', g') → rem(f', int_of_num(2)) == int_of_num(1)"), t7))
 }
-
-///|
-let divstep_stays_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVSTEP_STAYS_ODD")
 
 ///|
 /// `DIVSTEP_STAYS_ODD`
 pub fn divstep_stays_odd() -> @kernel.Thm {
-  divstep_stays_odd_c.get()
+  thm_store.get("DIVSTEP_STAYS_ODD")
 }
 
 ///|
@@ -88,16 +76,13 @@ fn step_6() -> Unit raise {
   let t9 = @meson.meson_tac(@list.List([]))
   let t8 = @simp.rewrite_tac(@list.List([@int.int_mul_lzero(), @int.int_add_lid(), @int.int_div_zero(), @pair.pair_eq()]))
   let t10 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([divstep(), @theorems.imp_conj(), @int.int_rem_zero(), @int.int_of_num_eq(), @calc_num.arith_eq()])), t8), t9)
-  divstep_stays_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, g == int_of_num(0) && divstep((d, f, g)) == (d', f', g') → g' == int_of_num(0)"), t10))
+  thm_store.set("DIVSTEP_STAYS_ZERO", @tactics.prove(@term_syntax.parse_term("∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, g == int_of_num(0) && divstep((d, f, g)) == (d', f', g') → g' == int_of_num(0)"), t10))
 }
-
-///|
-let divstep_stays_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVSTEP_STAYS_ZERO")
 
 ///|
 /// `DIVSTEP_STAYS_ZERO`
 pub fn divstep_stays_zero() -> @kernel.Thm {
-  divstep_stays_zero_c.get()
+  thm_store.get("DIVSTEP_STAYS_ZERO")
 }
 
 ///|
@@ -197,16 +182,13 @@ fn step_7() -> Unit raise {
       })(x58))
     })(x59)(x59)
   }), t61), t62), t63), t64), t68), t69), t70), t74), t75), t76)
-  divstep_maintains_gcd_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, rem(f, int_of_num(2)) == int_of_num(1) && divstep((d, f, g)) == (d', f', g') → gcd((f', g')) == gcd((f, g))"), t77))
+  thm_store.set("DIVSTEP_MAINTAINS_GCD", @tactics.prove(@term_syntax.parse_term("∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, rem(f, int_of_num(2)) == int_of_num(1) && divstep((d, f, g)) == (d', f', g') → gcd((f', g')) == gcd((f, g))"), t77))
 }
-
-///|
-let divstep_maintains_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVSTEP_MAINTAINS_GCD")
 
 ///|
 /// `DIVSTEP_MAINTAINS_GCD`
 pub fn divstep_maintains_gcd() -> @kernel.Thm {
-  divstep_maintains_gcd_c.get()
+  thm_store.get("DIVSTEP_MAINTAINS_GCD")
 }
 
 ///|
@@ -244,16 +226,13 @@ fn step_8() -> Unit raise {
     })(t84(x85))
   })
   let t99 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t86), @class.cond_cases_tac), t87), t92), t93), @list.List([@int.asm_int_arith_tac, @tactics.all_tac])), t98), @int.asm_int_arith_tac)
-  divstep_range_2scomplement_c.set(@tactics.prove(@term_syntax.parse_term("∀ B : Int, ∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, divstep((d, f, g)) == (d', f', g') && -B <= f && f < B && -B <= g && g < B → -B <= f' && f' < B && -B <= g' && g' < B"), t99))
+  thm_store.set("DIVSTEP_RANGE_2SCOMPLEMENT", @tactics.prove(@term_syntax.parse_term("∀ B : Int, ∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, divstep((d, f, g)) == (d', f', g') && -B <= f && f < B && -B <= g && g < B → -B <= f' && f' < B && -B <= g' && g' < B"), t99))
 }
-
-///|
-let divstep_range_2scomplement_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVSTEP_RANGE_2SCOMPLEMENT")
 
 ///|
 /// `DIVSTEP_RANGE_2SCOMPLEMENT`
 pub fn divstep_range_2scomplement() -> @kernel.Thm {
-  divstep_range_2scomplement_c.get()
+  thm_store.get("DIVSTEP_RANGE_2SCOMPLEMENT")
 }
 
 ///|
@@ -291,16 +270,13 @@ fn step_9() -> Unit raise {
     })(t106(x107))
   })
   let t121 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t108), @class.cond_cases_tac), t109), t114), t115), @list.List([@int.asm_int_arith_tac, @tactics.all_tac])), t120), @int.asm_int_arith_tac)
-  divstep_range_signmagnitude_c.set(@tactics.prove(@term_syntax.parse_term("∀ B : Int, ∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, divstep((d, f, g)) == (d', f', g') && -B < f && f < B && -B < g && g < B → -B < f' && f' < B && -B < g' && g' < B"), t121))
+  thm_store.set("DIVSTEP_RANGE_SIGNMAGNITUDE", @tactics.prove(@term_syntax.parse_term("∀ B : Int, ∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, divstep((d, f, g)) == (d', f', g') && -B < f && f < B && -B < g && g < B → -B < f' && f' < B && -B < g' && g' < B"), t121))
 }
-
-///|
-let divstep_range_signmagnitude_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVSTEP_RANGE_SIGNMAGNITUDE")
 
 ///|
 /// `DIVSTEP_RANGE_SIGNMAGNITUDE`
 pub fn divstep_range_signmagnitude() -> @kernel.Thm {
-  divstep_range_signmagnitude_c.get()
+  thm_store.get("DIVSTEP_RANGE_SIGNMAGNITUDE")
 }
 
 ///|
@@ -311,16 +287,13 @@ fn step_10() -> Unit raise {
   let t123 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t122)
   let t124 = @list.List([@meson.meson_tac(@list.List([])), t123])
   let t126 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@nums.induct_tac, @simp.asm_simp_tac(@list.List([@iter.iter_alt(), @pair.pair_eq()]))), t124), t125)
-  iter_divstep_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, rem(f, int_of_num(2)) == int_of_num(1) && ITER(n, divstep, (d, f, g)) == (d', f', g') → rem(f', int_of_num(2)) == int_of_num(1)"), t126))
+  thm_store.set("ITER_DIVSTEP_ODD", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, rem(f, int_of_num(2)) == int_of_num(1) && ITER(n, divstep, (d, f, g)) == (d', f', g') → rem(f', int_of_num(2)) == int_of_num(1)"), t126))
 }
-
-///|
-let iter_divstep_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_DIVSTEP_ODD")
 
 ///|
 /// `ITER_DIVSTEP_ODD`
 pub fn iter_divstep_odd() -> @kernel.Thm {
-  iter_divstep_odd_c.get()
+  thm_store.get("ITER_DIVSTEP_ODD")
 }
 
 ///|
@@ -331,16 +304,13 @@ fn step_11() -> Unit raise {
   let t128 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t127)
   let t129 = @list.List([@meson.meson_tac(@list.List([])), t128])
   let t131 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@iter.iter_alt(), @pair.pair_eq()]))), t129), t130)
-  iter_divstep_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, g == int_of_num(0) && ITER(n, divstep, (d, f, g)) == (d', f', g') → g' == int_of_num(0)"), t131))
+  thm_store.set("ITER_DIVSTEP_ZERO", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, g == int_of_num(0) && ITER(n, divstep, (d, f, g)) == (d', f', g') → g' == int_of_num(0)"), t131))
 }
-
-///|
-let iter_divstep_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_DIVSTEP_ZERO")
 
 ///|
 /// `ITER_DIVSTEP_ZERO`
 pub fn iter_divstep_zero() -> @kernel.Thm {
-  iter_divstep_zero_c.get()
+  thm_store.get("ITER_DIVSTEP_ZERO")
 }
 
 ///|
@@ -348,16 +318,13 @@ pub fn iter_divstep_zero() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t132 = @metis.asm_metis_tac(@list.List([divstep_stays_odd(), divstep_maintains_gcd(), @pair.pair()]))
   let t133 = @tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.asm_simp_tac(@list.List([@iter.iter_alt(), @pair.pair_eq()]))), t132)
-  iter_divstep_gcd_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, rem(f, int_of_num(2)) == int_of_num(1) && ITER(n, divstep, (d, f, g)) == (d', f', g') → gcd((f', g')) == gcd((f, g))"), t133))
+  thm_store.set("ITER_DIVSTEP_GCD", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ d : Real, ∀ f : Int, ∀ g : Int, ∀ d' : Real, ∀ f' : Int, ∀ g' : Int, rem(f, int_of_num(2)) == int_of_num(1) && ITER(n, divstep, (d, f, g)) == (d', f', g') → gcd((f', g')) == gcd((f, g))"), t133))
 }
-
-///|
-let iter_divstep_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_DIVSTEP_GCD")
 
 ///|
 /// `ITER_DIVSTEP_GCD`
 pub fn iter_divstep_gcd() -> @kernel.Thm {
-  iter_divstep_gcd_c.get()
+  thm_store.get("ITER_DIVSTEP_GCD")
 }
 
 ///|
@@ -381,16 +348,13 @@ fn step_13() -> Unit raise {
   let t135 = @simp.rewrite_tac(@list.List([@arith.le_exists(), @theorems.left_imp_exists_thm(), @theorems.left_and_exists_thm()]))
   let t134 = @list.List([@tactics.all_tac, @meson.meson_tac(@list.List([@arith.le_refl()]))])
   let t148 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t134), t135), t137), t138), t143), t145), t146), t147)
-  iter_divstep_bound_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : (Real, Int, Int), ∀ m : Num, (∃ n : Num, n <= m && SND(SND(ITER(n, divstep, t))) == int_of_num(0)) == (SND(SND(ITER(m, divstep, t))) == int_of_num(0))"), t148))
+  thm_store.set("ITER_DIVSTEP_BOUND_ALT", @tactics.prove(@term_syntax.parse_term("∀ t : (Real, Int, Int), ∀ m : Num, (∃ n : Num, n <= m && SND(SND(ITER(n, divstep, t))) == int_of_num(0)) == (SND(SND(ITER(m, divstep, t))) == int_of_num(0))"), t148))
 }
-
-///|
-let iter_divstep_bound_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_DIVSTEP_BOUND_ALT")
 
 ///|
 /// `ITER_DIVSTEP_BOUND_ALT`
 pub fn iter_divstep_bound_alt() -> @kernel.Thm {
-  iter_divstep_bound_alt_c.get()
+  thm_store.get("ITER_DIVSTEP_BOUND_ALT")
 }
 
 ///|

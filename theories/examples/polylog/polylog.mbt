@@ -1,6 +1,9 @@
 // Translated from upstream Examples/polylog.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/polylog")
+
+///|
 /// FACTOR_1X4_LEMMA
 fn step_1() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([@realax.real_pow(), @realax.real_mul_assoc(), @analysis.real_mul_rid()]))
@@ -9,16 +12,13 @@ fn step_1() -> Unit raise {
   let t2 = @simp.simp_tac(@list.List([@simp.rewrite_rule(@list.List([@realarith.real_pow_2()]))(@real.sqrt_pow_2()), @analysis.real_pos()]))
   let t1 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(2) * ((x : Real) * x * real_of_num(1)) + ((a : Real) - x * (s : Real) * (x * s) + real_of_num(1) * real_of_num(1)) == (real_of_num(2) - s * s) * (x * x) + (real_of_num(1) + a)"))]))
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((a : Real) + ((b : Real) + (c : Real))) * (a - b + c) == real_of_num(2) * (a * c) + (a * a - b * b + c * c)"))])), t1), t2), t3), t4), t5)
-  factor_1x4_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, (x * x + (x * sqrt(real_of_num(2)) + real_of_num(1))) * (x * x - x * sqrt(real_of_num(2)) + real_of_num(1)) == real_of_num(1) + pow(x, 4)"), t6))
+  thm_store.set("FACTOR_1X4_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ x : Real, (x * x + (x * sqrt(real_of_num(2)) + real_of_num(1))) * (x * x - x * sqrt(real_of_num(2)) + real_of_num(1)) == real_of_num(1) + pow(x, 4)"), t6))
 }
-
-///|
-let factor_1x4_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACTOR_1X4_LEMMA")
 
 ///|
 /// `FACTOR_1X4_LEMMA`
 pub fn factor_1x4_lemma() -> @kernel.Thm {
-  factor_1x4_lemma_c.get()
+  thm_store.get("FACTOR_1X4_LEMMA")
 }
 
 ///|
@@ -242,16 +242,13 @@ fn step_2() -> Unit raise {
       })(x17))
     })(x18)(x18)
   }), t19), t20), @tactics.conj_tac), t63), @tactics.strip_tac), t64), t65), @tactics.ap_thm_tac), @tactics.ap_term_tac), t66), t67), t68), t69), t70), t72), t73), t74), t75), t76), t77), t78), t79), t80), t81), t82), t83), t84), t85), t86), t87), t88), t94), t102), t103), t104), @tactics.strip_tac), t105), t108), t128), t129), t130), t139), t140), t141), t142), t143), t144), @tactics.conj_tac), t155), t156), t159), t162), t163), @tactics.strip_tac), t165), t166), t168), t169), t170), t171), t172), t175), t178), t179), @tactics.strip_tac), t180), t183), t184), t185), @tactics.strip_tac), t186), t187), t188), t189), t190), @calc_rat.real_arith_tac)
-  magic_derivative_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → diffl((x : Real) => ln(pow(x - real_of_num(1), 2)) + (ln(pow(x + real_of_num(1), 2)) + (ln((pow(x, 2) + (x * sqrt(real_of_num(2)) + real_of_num(1))) / (pow(x, 2) - x * sqrt(real_of_num(2)) + real_of_num(1))) + (real_of_num(2) * atn(x * sqrt(real_of_num(2)) + real_of_num(1)) + (real_of_num(2) * atn(x * sqrt(real_of_num(2)) - real_of_num(1)) + (real_of_num(2) * atn(pow(x, 2)) - ln(pow(x, 4) + real_of_num(1))))))), (real_of_num(4) * sqrt(real_of_num(2)) - real_of_num(8) * pow(x, 3) - real_of_num(4) * (sqrt(real_of_num(2)) * pow(x, 4)) - real_of_num(8) * pow(x, 5)) / (real_of_num(1) - pow(x, 8)), x)"), t191))
+  thm_store.set("MAGIC_DERIVATIVE", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → diffl((x : Real) => ln(pow(x - real_of_num(1), 2)) + (ln(pow(x + real_of_num(1), 2)) + (ln((pow(x, 2) + (x * sqrt(real_of_num(2)) + real_of_num(1))) / (pow(x, 2) - x * sqrt(real_of_num(2)) + real_of_num(1))) + (real_of_num(2) * atn(x * sqrt(real_of_num(2)) + real_of_num(1)) + (real_of_num(2) * atn(x * sqrt(real_of_num(2)) - real_of_num(1)) + (real_of_num(2) * atn(pow(x, 2)) - ln(pow(x, 4) + real_of_num(1))))))), (real_of_num(4) * sqrt(real_of_num(2)) - real_of_num(8) * pow(x, 3) - real_of_num(4) * (sqrt(real_of_num(2)) * pow(x, 4)) - real_of_num(8) * pow(x, 5)) / (real_of_num(1) - pow(x, 8)), x)"), t191))
 }
-
-///|
-let magic_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAGIC_DERIVATIVE")
 
 ///|
 /// `MAGIC_DERIVATIVE`
 pub fn magic_derivative() -> @kernel.Thm {
-  magic_derivative_c.get()
+  thm_store.get("MAGIC_DERIVATIVE")
 }
 
 ///|
@@ -283,16 +280,13 @@ fn step_3() -> Unit raise {
   let t193 = @tactics.exists_tac(@term_syntax.parse_term("(n : Num) => pow(abs((x : Real)), (a : Num) * n + (b : Num))"))
   let t192 = @tactics.match_mp_tac(@analysis.ser_compar())
   let t215 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t192), t193), @tactics.conj_tac), t204), t205), t206), t207), t208), t209), t210), t211), t212), t213), t214)
-  polylog_converges_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ x : Real, !(a == 0) && !(b == 0) && abs(x) < real_of_num(1) → summable((n : Num) => pow(x, a * n + b) / real_of_num(a * n + b))"), t215))
+  thm_store.set("POLYLOG_CONVERGES", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ x : Real, !(a == 0) && !(b == 0) && abs(x) < real_of_num(1) → summable((n : Num) => pow(x, a * n + b) / real_of_num(a * n + b))"), t215))
 }
-
-///|
-let polylog_converges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYLOG_CONVERGES")
 
 ///|
 /// `POLYLOG_CONVERGES`
 pub fn polylog_converges() -> @kernel.Thm {
-  polylog_converges_c.get()
+  thm_store.get("POLYLOG_CONVERGES")
 }
 
 ///|
@@ -634,16 +628,13 @@ fn step_4() -> Unit raise {
     }
   })
   let t486 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t219), t223), t224), t225), @tactics.strip_tac), t229), t256), t257), t259), t260), t266), t267), t269), t270), t276), t277), t281), t301), t310), t311), t312), t313), t314), t315), t316), t322), t329), t333), t349), t353), t359), t365), t372), t373), t379), t380), t383), t413), t419), t424), t429), t430), t432), t433), t434), t435), t436), @tactics.disch_tac), t437), t438), t439), @tactics.strip_tac), t440), t441), @tactics.ap_thm_tac), @tactics.ap_term_tac), t445), t446), t449), t450), @tactics.disch_tac), t451), t452), t453), t454), t462), t463), t464), t465), t466), t467), @tactics.conj_tac), t478), t479), t480), t481), t482), t483), t484), t485)
-  polylog_derivative_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ x : Real, !(a == 0) && !(b == 0) && abs(x) < real_of_num(1) → diffl((x : Real) => suminf((n : Num) => pow(x, a * n + b) / real_of_num(a * n + b)), pow(x, b - 1) / (real_of_num(1) - pow(x, a)), x)"), t486))
+  thm_store.set("POLYLOG_DERIVATIVE", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ x : Real, !(a == 0) && !(b == 0) && abs(x) < real_of_num(1) → diffl((x : Real) => suminf((n : Num) => pow(x, a * n + b) / real_of_num(a * n + b)), pow(x, b - 1) / (real_of_num(1) - pow(x, a)), x)"), t486))
 }
-
-///|
-let polylog_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYLOG_DERIVATIVE")
 
 ///|
 /// `POLYLOG_DERIVATIVE`
 pub fn polylog_derivative() -> @kernel.Thm {
-  polylog_derivative_c.get()
+  thm_store.get("POLYLOG_DERIVATIVE")
 }
 
 ///|
@@ -1061,16 +1052,13 @@ fn step_5() -> Unit raise {
       })(x619))
     })(x620)(x620)
   }), t653), t655), t656), t657), t658), t659), t660), t664), t668), t669), t670), t674), t675), t679), t681), t682), t685), t710), t711), t712), t714), t715), t716), t717), t718), t719), t722), t733), t735), t738), t739), t740), t741), t742), t745), t746), t749), t750), t754), t756), t757), t758), t759), t760), t762), t763), t764), t765), @tactics.disch_tac), t769), t795), t801), t802), t803), t804), @tactics.ap_term_tac), t805), t806), t807), t808), t809), t816), t817), t818), t819), t820), t821), @tactics.conj_tac), t826)
-  polylog_thm_c.set(@tactics.prove(@term_syntax.parse_term("sums((n : Num) => inv(pow(real_of_num(16), n)) * (real_of_num(4) / real_of_num(8 * n + 1) - real_of_num(2) / real_of_num(8 * n + 4) - real_of_num(1) / real_of_num(8 * n + 5) - real_of_num(1) / real_of_num(8 * n + 6)), pi)"), t827))
+  thm_store.set("POLYLOG_THM", @tactics.prove(@term_syntax.parse_term("sums((n : Num) => inv(pow(real_of_num(16), n)) * (real_of_num(4) / real_of_num(8 * n + 1) - real_of_num(2) / real_of_num(8 * n + 4) - real_of_num(1) / real_of_num(8 * n + 5) - real_of_num(1) / real_of_num(8 * n + 6)), pi)"), t827))
 }
-
-///|
-let polylog_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYLOG_THM")
 
 ///|
 /// `POLYLOG_THM`
 pub fn polylog_thm() -> @kernel.Thm {
-  polylog_thm_c.get()
+  thm_store.get("POLYLOG_THM")
 }
 
 ///|

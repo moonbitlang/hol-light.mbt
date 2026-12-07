@@ -1,6 +1,9 @@
 // Translated from upstream 100/cosine.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/cosine")
+
+///|
 /// 100/cosine.ml:7
 fn step_1() -> Unit raise {
   @vectors.prioritize_vector(())
@@ -9,31 +12,25 @@ fn step_1() -> Unit raise {
 ///|
 /// vangle
 fn step_2() -> Unit raise {
-  vangle_c.set(@pair.new_definition(@term_syntax.parse_term("(vangle : (Cart[Real, _], Cart[Real, _]) -> Real)((x : Cart[Real, _]), (y : Cart[Real, _])) == (if x == vec(0) || y == vec(0) { pi / real_of_num(2) } else { acs(dot(x, y) / (norm(x) * norm(y))) })")))
+  thm_store.set("vangle", @pair.new_definition(@term_syntax.parse_term("(vangle : (Cart[Real, _], Cart[Real, _]) -> Real)((x : Cart[Real, _]), (y : Cart[Real, _])) == (if x == vec(0) || y == vec(0) { pi / real_of_num(2) } else { acs(dot(x, y) / (norm(x) * norm(y))) })")))
 }
-
-///|
-let vangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("vangle")
 
 ///|
 /// `vangle`
 pub fn vangle() -> @kernel.Thm {
-  vangle_c.get()
+  thm_store.get("vangle")
 }
 
 ///|
 /// angle
 fn step_3() -> Unit raise {
-  angle_c.set(@pair.new_definition(@term_syntax.parse_term("(angle : ((Cart[Real, _], Cart[Real, _], Cart[Real, _])) -> Real)(((a : Cart[Real, _]), (b : Cart[Real, _]), (c : Cart[Real, _]))) == vangle(vector_sub(a, b), vector_sub(c, b))")))
+  thm_store.set("angle", @pair.new_definition(@term_syntax.parse_term("(angle : ((Cart[Real, _], Cart[Real, _], Cart[Real, _])) -> Real)(((a : Cart[Real, _]), (b : Cart[Real, _]), (c : Cart[Real, _]))) == vangle(vector_sub(a, b), vector_sub(c, b))")))
 }
-
-///|
-let angle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("angle")
 
 ///|
 /// `angle`
 pub fn angle() -> @kernel.Thm {
-  angle_c.get()
+  thm_store.get("angle")
 }
 
 ///|
@@ -52,16 +49,13 @@ fn step_4() -> Unit raise {
   let t2 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Cart[Real, N]) == vec(0)"))
   let t1 = @simp.rewrite_tac(@list.List([vangle()]))
   let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1), t2), t3), t4), t5), t7), t8), t9), t10), t12), @calc_rat.real_arith_tac)
-  vangle_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ y : Cart[Real, N], dot(x, y) == norm(x) * (norm(y) * cos(vangle(x, y)))"), t13))
+  thm_store.set("VANGLE", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ y : Cart[Real, N], dot(x, y) == norm(x) * (norm(y) * cos(vangle(x, y)))"), t13))
 }
-
-///|
-let vangle_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VANGLE")
 
 ///|
 /// `VANGLE`
 pub fn vangle_v1() -> @kernel.Thm {
-  vangle_v1_c.get()
+  thm_store.get("VANGLE")
 }
 
 ///|
@@ -75,16 +69,13 @@ fn step_5() -> Unit raise {
   let t15 = @list.List([@tactics.then_tac(@tactics.mp_tac(@transcendentals.pi_pos()), @calc_rat.real_arith_tac), @tactics.all_tac])
   let t14 = @simp.rewrite_tac(@list.List([vangle()]))
   let t21 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t14), @class.cond_cases_tac), t15), t16), t17), t18), t19), t20)
-  vangle_range_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ y : Cart[Real, N], real_of_num(0) <= vangle(x, y) && vangle(x, y) <= pi"), t21))
+  thm_store.set("VANGLE_RANGE", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ y : Cart[Real, N], real_of_num(0) <= vangle(x, y) && vangle(x, y) <= pi"), t21))
 }
-
-///|
-let vangle_range_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VANGLE_RANGE")
 
 ///|
 /// `VANGLE_RANGE`
 pub fn vangle_range() -> @kernel.Thm {
-  vangle_range_c.get()
+  thm_store.get("VANGLE_RANGE")
 }
 
 ///|
@@ -132,16 +123,13 @@ fn step_6() -> Unit raise {
   let t23 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Cart[Real, N]) == vec(0)"))
   let t22 = @simp.rewrite_tac(@list.List([@vectors.orthogonal(), vangle()]))
   let t56 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t22), t23), t24), t25), t26), @tactics.eq_tac), t55)
-  orthogonal_vangle_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ y : Cart[Real, N], orthogonal(x, y) == (vangle(x, y) == pi / real_of_num(2))"), t56))
+  thm_store.set("ORTHOGONAL_VANGLE", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ y : Cart[Real, N], orthogonal(x, y) == (vangle(x, y) == pi / real_of_num(2))"), t56))
 }
-
-///|
-let orthogonal_vangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_VANGLE")
 
 ///|
 /// `ORTHOGONAL_VANGLE`
 pub fn orthogonal_vangle() -> @kernel.Thm {
-  orthogonal_vangle_c.get()
+  thm_store.get("ORTHOGONAL_VANGLE")
 }
 
 ///|
@@ -155,16 +143,13 @@ fn step_7() -> Unit raise {
   let t57 = @term_syntax.parse_term("(y : Cart[Real, N])")
   let t58 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t57]), vangle_v1()))
   let t64 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t58), t59), @tactics.strip_tac), t61), t62), t63), @vectors.vector_arith_tac)
-  vangle_eq_pi_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ y : Cart[Real, N], vangle(x, y) == pi → op_pct(norm(x), y) + op_pct(norm(y), x) == vec(0)"), t64))
+  thm_store.set("VANGLE_EQ_PI", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ y : Cart[Real, N], vangle(x, y) == pi → op_pct(norm(x), y) + op_pct(norm(y), x) == vec(0)"), t64))
 }
-
-///|
-let vangle_eq_pi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VANGLE_EQ_PI")
 
 ///|
 /// `VANGLE_EQ_PI`
 pub fn vangle_eq_pi() -> @kernel.Thm {
-  vangle_eq_pi_c.get()
+  thm_store.get("VANGLE_EQ_PI")
 }
 
 ///|
@@ -191,64 +176,52 @@ fn step_8() -> Unit raise {
   })
   let t65 = @simp.rewrite_tac(@list.List([angle()]))
   let t81 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t65), t71), t72), t77), t78), t79), t80)
-  angle_eq_pi_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], angle((A, B, C)) == pi → distance((A, C)) == distance((A, B)) + distance((B, C))"), t81))
+  thm_store.set("ANGLE_EQ_PI", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], angle((A, B, C)) == pi → distance((A, C)) == distance((A, B)) + distance((B, C))"), t81))
 }
-
-///|
-let angle_eq_pi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANGLE_EQ_PI")
 
 ///|
 /// `ANGLE_EQ_PI`
 pub fn angle_eq_pi() -> @kernel.Thm {
-  angle_eq_pi_c.get()
+  thm_store.get("ANGLE_EQ_PI")
 }
 
 ///|
 /// SIN_ANGLE_POS
 fn step_9() -> Unit raise {
   let t82 = @simp.simp_tac(@list.List([@transcendentals.sin_pos_pi_le(), angle(), vangle_range()]))
-  sin_angle_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], ∀ C : Cart[Real, _], real_of_num(0) <= sin(angle((A, B, C)))"), t82))
+  thm_store.set("SIN_ANGLE_POS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], ∀ C : Cart[Real, _], real_of_num(0) <= sin(angle((A, B, C)))"), t82))
 }
-
-///|
-let sin_angle_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIN_ANGLE_POS")
 
 ///|
 /// `SIN_ANGLE_POS`
 pub fn sin_angle_pos() -> @kernel.Thm {
-  sin_angle_pos_c.get()
+  thm_store.get("SIN_ANGLE_POS")
 }
 
 ///|
 /// ANGLE
 fn step_10() -> Unit raise {
   let t83 = @simp.rewrite_tac(@list.List([angle(), @vectors.dist(), @equal.gsym(vangle_v1())]))
-  angle_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], ∀ C : Cart[Real, _], dot(vector_sub(A, C), vector_sub(B, C)) == real_mul(distance((A, C)), real_mul(distance((B, C)), cos(angle((A, C, B)))))"), t83))
+  thm_store.set("ANGLE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], ∀ C : Cart[Real, _], dot(vector_sub(A, C), vector_sub(B, C)) == real_mul(distance((A, C)), real_mul(distance((B, C)), cos(angle((A, C, B)))))"), t83))
 }
-
-///|
-let angle_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANGLE")
 
 ///|
 /// `ANGLE`
 pub fn angle_v1() -> @kernel.Thm {
-  angle_v1_c.get()
+  thm_store.get("ANGLE")
 }
 
 ///|
 /// ANGLE_REFL
 fn step_11() -> Unit raise {
   let t84 = @simp.rewrite_tac(@list.List([angle(), vangle(), @vectors.vector_sub_refl()]))
-  angle_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], angle((A, A, B)) == pi / real_of_num(2) && angle((B, A, A)) == pi / real_of_num(2)"), t84))
+  thm_store.set("ANGLE_REFL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], angle((A, A, B)) == pi / real_of_num(2) && angle((B, A, A)) == pi / real_of_num(2)"), t84))
 }
-
-///|
-let angle_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANGLE_REFL")
 
 ///|
 /// `ANGLE_REFL`
 pub fn angle_refl() -> @kernel.Thm {
-  angle_refl_c.get()
+  thm_store.get("ANGLE_REFL")
 }
 
 ///|
@@ -256,48 +229,39 @@ pub fn angle_refl() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t85 = @equal.gsym(@realarith.real_pow_2())
   let t86 = @simp.simp_tac(@list.List([angle(), vangle(), @vectors.vector_sub_eq(), @equal.gsym(@vectors.norm_pow_2()), t85, @real.real_div_refl(), @transcendentals.acs_1(), @real.real_pow_eq_0(), @calc_num.arith(), @vectors.norm_eq_0()]))
-  angle_refl_mid_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], !(A == B) → angle((A, B, A)) == real_of_num(0)"), t86))
+  thm_store.set("ANGLE_REFL_MID", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], !(A == B) → angle((A, B, A)) == real_of_num(0)"), t86))
 }
-
-///|
-let angle_refl_mid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANGLE_REFL_MID")
 
 ///|
 /// `ANGLE_REFL_MID`
 pub fn angle_refl_mid() -> @kernel.Thm {
-  angle_refl_mid_c.get()
+  thm_store.get("ANGLE_REFL_MID")
 }
 
 ///|
 /// ANGLE_SYM
 fn step_13() -> Unit raise {
   let t87 = @simp.rewrite_tac(@list.List([angle(), vangle(), @vectors.vector_sub_eq(), @theorems.disj_sym(), @realax.real_mul_sym(), @vectors.dot_sym()]))
-  angle_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], ∀ C : Cart[Real, _], angle((A, B, C)) == angle((C, B, A))"), t87))
+  thm_store.set("ANGLE_SYM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], ∀ C : Cart[Real, _], angle((A, B, C)) == angle((C, B, A))"), t87))
 }
-
-///|
-let angle_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANGLE_SYM")
 
 ///|
 /// `ANGLE_SYM`
 pub fn angle_sym() -> @kernel.Thm {
-  angle_sym_c.get()
+  thm_store.get("ANGLE_SYM")
 }
 
 ///|
 /// ANGLE_RANGE
 fn step_14() -> Unit raise {
   let t88 = @simp.rewrite_tac(@list.List([angle(), vangle_range()]))
-  angle_range_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], ∀ C : Cart[Real, _], real_of_num(0) <= angle((A, B, C)) && angle((A, B, C)) <= pi"), t88))
+  thm_store.set("ANGLE_RANGE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, _], ∀ B : Cart[Real, _], ∀ C : Cart[Real, _], real_of_num(0) <= angle((A, B, C)) && angle((A, B, C)) <= pi"), t88))
 }
-
-///|
-let angle_range_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANGLE_RANGE")
 
 ///|
 /// `ANGLE_RANGE`
 pub fn angle_range() -> @kernel.Thm {
-  angle_range_c.get()
+  thm_store.get("ANGLE_RANGE")
 }
 
 ///|
@@ -306,16 +270,13 @@ fn step_15() -> Unit raise {
   let t89 = @equal.gsym(vangle_v1())
   let t90 = @simp.rewrite_tac(@list.List([angle(), @simp.once_rewrite_rule(@list.List([@vectors.norm_sub()]))(@vectors.dist()), t89, @vectors.norm_pow_2()]))
   let t91 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t90), @vectors.vector_arith_tac)
-  law_of_cosines_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], pow(distance((B, C)), 2) == pow(distance((A, B)), 2) + (pow(distance((A, C)), 2) - real_of_num(2) * (distance((A, B)) * (distance((A, C)) * cos(angle((B, A, C))))))"), t91))
+  thm_store.set("LAW_OF_COSINES", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], pow(distance((B, C)), 2) == pow(distance((A, B)), 2) + (pow(distance((A, C)), 2) - real_of_num(2) * (distance((A, B)) * (distance((A, C)) * cos(angle((B, A, C))))))"), t91))
 }
-
-///|
-let law_of_cosines_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAW_OF_COSINES")
 
 ///|
 /// `LAW_OF_COSINES`
 pub fn law_of_cosines() -> @kernel.Thm {
-  law_of_cosines_c.get()
+  thm_store.get("LAW_OF_COSINES")
 }
 
 ///|
@@ -363,16 +324,13 @@ fn step_16() -> Unit raise {
   let t93 = @tactics.exists_tac(@term_syntax.parse_term("2"))
   let t92 = @tactics.match_mp_tac(@real.real_pow_eq())
   let t124 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t92), t93), t94), t96), t97), t98), t99), t100), t103), t104), t105), t117), t118), t120), t121), t122), t123)
-  law_of_sines_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], sin(angle((A, B, C))) * distance((B, C)) == sin(angle((B, A, C))) * distance((A, C))"), t124))
+  thm_store.set("LAW_OF_SINES", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], sin(angle((A, B, C))) * distance((B, C)) == sin(angle((B, A, C))) * distance((A, C))"), t124))
 }
-
-///|
-let law_of_sines_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAW_OF_SINES")
 
 ///|
 /// `LAW_OF_SINES`
 pub fn law_of_sines() -> @kernel.Thm {
-  law_of_sines_c.get()
+  thm_store.get("LAW_OF_SINES")
 }
 
 ///|
@@ -408,16 +366,13 @@ fn step_17() -> Unit raise {
   let t126 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.norm_eq_0())]))
   let t125 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@vectors.vector_sub_eq())]))
   let t153 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t125), t126), t129), t132), t135), t138), t141), t144), t145), t150), t151), t152)
-  triangle_angle_sum_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], !(A == B) && !(A == C) && !(B == C) → cos(angle((B, A, C)) + (angle((A, B, C)) + angle((B, C, A)))) == -real_of_num(1)"), t153))
+  thm_store.set("TRIANGLE_ANGLE_SUM_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], !(A == B) && !(A == C) && !(B == C) → cos(angle((B, A, C)) + (angle((A, B, C)) + angle((B, C, A)))) == -real_of_num(1)"), t153))
 }
-
-///|
-let triangle_angle_sum_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGLE_ANGLE_SUM_LEMMA")
 
 ///|
 /// `TRIANGLE_ANGLE_SUM_LEMMA`
 pub fn triangle_angle_sum_lemma() -> @kernel.Thm {
-  triangle_angle_sum_lemma_c.get()
+  thm_store.get("TRIANGLE_ANGLE_SUM_LEMMA")
 }
 
 ///|
@@ -479,16 +434,13 @@ fn step_18() -> Unit raise {
   let t161 = @tactics.x_choose_then(@term_syntax.parse_term("(nn : Real)"))(t160)
   let t162 = @tactics.subgoal_then(@term_syntax.parse_term("∃ n : Real, integer(n) && (x : Real) == n * pi"), t161)
   let t195 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t162), t163), t166), t171), t180), t181), t182), t183), t184), t185), @tactics.conj_tac), t189), t193), t194), @calc_rat.real_arith_tac)
-  cos_minus1_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, cos(x) == -real_of_num(1) && real_of_num(0) <= x && x < real_of_num(3) * pi → x == pi"), t195))
+  thm_store.set("COS_MINUS1_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ x : Real, cos(x) == -real_of_num(1) && real_of_num(0) <= x && x < real_of_num(3) * pi → x == pi"), t195))
 }
-
-///|
-let cos_minus1_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COS_MINUS1_LEMMA")
 
 ///|
 /// `COS_MINUS1_LEMMA`
 pub fn cos_minus1_lemma() -> @kernel.Thm {
-  cos_minus1_lemma_c.get()
+  thm_store.get("COS_MINUS1_LEMMA")
 }
 
 ///|
@@ -524,16 +476,13 @@ fn step_19() -> Unit raise {
   let t197 = @simp.asm_simp_tac(@list.List([triangle_angle_sum_lemma(), @realarith.real_le_add(), angle_range()]))
   let t196 = @tactics.match_mp_tac(cos_minus1_lemma())
   let t217 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t196), t197), t198), t199), t200), t206), t215), t216), @calc_rat.real_arith_tac)
-  triangle_angle_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], !(A == B) && !(A == C) && !(B == C) → angle((B, A, C)) + (angle((A, B, C)) + angle((B, C, A))) == pi"), t217))
+  thm_store.set("TRIANGLE_ANGLE_SUM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, N], ∀ B : Cart[Real, N], ∀ C : Cart[Real, N], !(A == B) && !(A == C) && !(B == C) → angle((B, A, C)) + (angle((A, B, C)) + angle((B, C, A))) == pi"), t217))
 }
-
-///|
-let triangle_angle_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGLE_ANGLE_SUM")
 
 ///|
 /// `TRIANGLE_ANGLE_SUM`
 pub fn triangle_angle_sum() -> @kernel.Thm {
-  triangle_angle_sum_c.get()
+  thm_store.get("TRIANGLE_ANGLE_SUM")
 }
 
 ///|

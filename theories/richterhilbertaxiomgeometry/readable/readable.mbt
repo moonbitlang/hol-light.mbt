@@ -1,6 +1,9 @@
 // Translated from upstream RichterHilbertAxiomGeometry/readable.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("RichterHilbertAxiomGeometry/readable")
+
+///|
 /// `parse_qproof`
 pub fn parse_qproof(x1 : String) -> String raise {
   let s = x1
@@ -471,7 +474,7 @@ pub fn interactive_goal(x203 : String) -> @tactics.Goalstack raise {
 ///|
 /// SKOLEM_THM_GEN
 fn step_23() -> Unit raise {
-  skolem_thm_gen_c.set(prove(
+  thm_store.set("SKOLEM_THM_GEN", prove(
     "∀ P : (_) -> Bool, ∀ R : (_, _) -> Bool, (∀ x : _, P(x) → (∃ y : _, R(x, y))) == (∃ f : (_) -> _, ∀ x : _, P(x) → R(x, f(x)))",
     steps(
       [
@@ -486,18 +489,15 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let skolem_thm_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SKOLEM_THM_GEN")
-
-///|
 /// `SKOLEM_THM_GEN`
 pub fn skolem_thm_gen() -> @kernel.Thm {
-  skolem_thm_gen_c.get()
+  thm_store.get("SKOLEM_THM_GEN")
 }
 
 ///|
 /// MOD_MOD_REFL'
 fn step_25() -> Unit raise {
-  mod_mod_refl_p_c.set(prove(
+  thm_store.set("MOD_MOD_REFL'", prove(
     "∀ m : Num, ∀ n : Num, !(n == 0) → MOD(MOD(m, n), n) == MOD(m, n)",
     steps(
       [
@@ -526,18 +526,15 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let mod_mod_refl_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOD_MOD_REFL'")
-
-///|
 /// `MOD_MOD_REFL'`
 pub fn mod_mod_refl_p() -> @kernel.Thm {
-  mod_mod_refl_p_c.get()
+  thm_store.get("MOD_MOD_REFL'")
 }
 
 ///|
 /// NSQRT_2
 fn step_33() -> Unit raise {
-  nsqrt_2_v1_c.set(prove(
+  thm_store.set("NSQRT_2#v1", prove(
     "∀ p : Num, ∀ q : Num, p * p == 2 * (q * q) → q == 0",
     steps_then(
       [
@@ -598,12 +595,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let nsqrt_2_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSQRT_2")
-
-///|
 /// `NSQRT_2`
 pub fn nsqrt_2_v1() -> @kernel.Thm {
-  nsqrt_2_v1_c.get()
+  thm_store.get("NSQRT_2#v1")
 }
 
 ///|
@@ -712,22 +706,19 @@ fn step_48() -> Unit raise {
 ///|
 /// NSQRT_2
 fn step_49() -> Unit raise {
-  nsqrt_2_c.set(@tactics.top_thm())
+  thm_store.set("NSQRT_2", @tactics.top_thm())
 }
-
-///|
-let nsqrt_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSQRT_2")
 
 ///|
 /// `NSQRT_2`
 pub fn nsqrt_2() -> @kernel.Thm {
-  nsqrt_2_c.get()
+  thm_store.get("NSQRT_2")
 }
 
 ///|
 /// EXP_2
 fn step_50() -> Unit raise {
-  exp_2_c.set(prove(
+  thm_store.set("EXP_2", prove(
     "∀ n : Num, EXP(n, 2) == n * n",
     by(
       rewrite,
@@ -744,33 +735,27 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let exp_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXP_2")
-
-///|
 /// `EXP_2`
 pub fn exp_2() -> @kernel.Thm {
-  exp_2_c.get()
+  thm_store.get("EXP_2")
 }
 
 ///|
 /// binom
 fn step_57() -> Unit raise {
-  binom_c.set(@define.define_(@term_syntax.parse_term("(∀ n : Num, (binom : ((Num, Num)) -> Num)((n, 0)) == 1) && (∀ k : Num, binom((0, SUC(k))) == 0) && (∀ n : Num, ∀ k : Num, binom((SUC(n), SUC(k))) == binom((n, SUC(k))) + binom((n, k)))")))
+  thm_store.set("binom", @define.define_(@term_syntax.parse_term("(∀ n : Num, (binom : ((Num, Num)) -> Num)((n, 0)) == 1) && (∀ k : Num, binom((0, SUC(k))) == 0) && (∀ n : Num, ∀ k : Num, binom((SUC(n), SUC(k))) == binom((n, SUC(k))) + binom((n, k)))")))
 }
-
-///|
-let binom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("binom")
 
 ///|
 /// `binom`
 pub fn binom() -> @kernel.Thm {
-  binom_c.get()
+  thm_store.get("binom")
 }
 
 ///|
 /// BINOM_LT
 fn step_58() -> Unit raise {
-  binom_lt_c.set(prove(
+  thm_store.set("BINOM_LT", prove(
     "∀ n : Num, ∀ k : Num, n < k → binom((n, k)) == 0",
     steps(
       [
@@ -798,18 +783,15 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let binom_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_LT")
-
-///|
 /// `BINOM_LT`
 pub fn binom_lt() -> @kernel.Thm {
-  binom_lt_c.get()
+  thm_store.get("BINOM_LT")
 }
 
 ///|
 /// BINOMIAL_THEOREM
 fn step_66() -> Unit raise {
-  binomial_theorem_c.set(prove(
+  thm_store.set("BINOMIAL_THEOREM", prove(
     "∀ n : Num, EXP((x : Num) + (y : Num), n) == nsum(op_dot_dot(0, n), (k : Num) => binom((n, k)) * (EXP(x, k) * EXP(y, n - k)))",
     steps(
       [
@@ -893,12 +875,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let binomial_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOMIAL_THEOREM")
-
-///|
 /// `BINOMIAL_THEOREM`
 pub fn binomial_theorem() -> @kernel.Thm {
-  binomial_theorem_c.get()
+  thm_store.get("BINOMIAL_THEOREM")
 }
 
 ///|

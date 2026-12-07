@@ -1,6 +1,9 @@
 // Translated from upstream Multivariate/canal.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Multivariate/canal")
+
+///|
 /// Multivariate/canal.ml:14
 fn step_1() -> Unit raise {
   @complexes.prioritize_complex(())
@@ -15,16 +18,13 @@ fn step_2() -> Unit raise {
   let t2 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t1 = @term_syntax.parse_term("(b : Real)")
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("Cx(real_of_num(1))"), t1]), @topology.closed_halfspace_ge()))), t2), @tactics.ap_term_tac), t4), t5), @calc_rat.real_arith_tac)
-  closed_halfspace_re_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Re(z) >= b})"), t6))
+  thm_store.set("CLOSED_HALFSPACE_RE_GE", @tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Re(z) >= b})"), t6))
 }
-
-///|
-let closed_halfspace_re_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_HALFSPACE_RE_GE")
 
 ///|
 /// `CLOSED_HALFSPACE_RE_GE`
 pub fn closed_halfspace_re_ge() -> @kernel.Thm {
-  closed_halfspace_re_ge_c.get()
+  thm_store.get("CLOSED_HALFSPACE_RE_GE")
 }
 
 ///|
@@ -36,16 +36,13 @@ fn step_3() -> Unit raise {
   let t8 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t7 = @term_syntax.parse_term("(b : Real)")
   let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("Cx(real_of_num(1))"), t7]), @topology.closed_halfspace_le()))), t8), @tactics.ap_term_tac), t10), t11), @calc_rat.real_arith_tac)
-  closed_halfspace_re_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Re(z) <= b})"), t12))
+  thm_store.set("CLOSED_HALFSPACE_RE_LE", @tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Re(z) <= b})"), t12))
 }
-
-///|
-let closed_halfspace_re_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_HALFSPACE_RE_LE")
 
 ///|
 /// `CLOSED_HALFSPACE_RE_LE`
 pub fn closed_halfspace_re_le() -> @kernel.Thm {
-  closed_halfspace_re_le_c.get()
+  thm_store.get("CLOSED_HALFSPACE_RE_LE")
 }
 
 ///|
@@ -54,16 +51,13 @@ fn step_4() -> Unit raise {
   let t14 = @simp.simp_tac(@list.List([@topology.closed_inter(), closed_halfspace_re_ge(), closed_halfspace_re_le()]))
   let t13 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : _) | (P : (_) -> Bool)(x) && (Q : (_) -> Bool)(x)} == INTER({(x : _) | P(x)}, {(x : _) | Q(x)})"))]))
   let t15 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((x : Real) == (y : Real)) == (x >= y && x <= y)"))]))), t13), t14)
-  closed_halfspace_re_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Re(z) == b})"), t15))
+  thm_store.set("CLOSED_HALFSPACE_RE_EQ", @tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Re(z) == b})"), t15))
 }
-
-///|
-let closed_halfspace_re_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_HALFSPACE_RE_EQ")
 
 ///|
 /// `CLOSED_HALFSPACE_RE_EQ`
 pub fn closed_halfspace_re_eq() -> @kernel.Thm {
-  closed_halfspace_re_eq_c.get()
+  thm_store.get("CLOSED_HALFSPACE_RE_EQ")
 }
 
 ///|
@@ -71,16 +65,13 @@ pub fn closed_halfspace_re_eq() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t16 = @sets.set_rule(@term_syntax.parse_term("DIFF(UNIV, {(x : _) | !(p : (_) -> Bool)(x)}) == {(x : _) | p(x)}"))
   let t17 = @simp.rewrite_tac(@list.List([@topology.open_closed(), closed_halfspace_re_le(), @calc_rat.real_arith(@term_syntax.parse_term("((x : Real) > (y : Real)) == !(x <= y)")), t16]))
-  open_halfspace_re_gt_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, open({(z : Cart[Real, 2]) | Re(z) > b})"), t17))
+  thm_store.set("OPEN_HALFSPACE_RE_GT", @tactics.prove(@term_syntax.parse_term("∀ b : Real, open({(z : Cart[Real, 2]) | Re(z) > b})"), t17))
 }
-
-///|
-let open_halfspace_re_gt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPEN_HALFSPACE_RE_GT")
 
 ///|
 /// `OPEN_HALFSPACE_RE_GT`
 pub fn open_halfspace_re_gt() -> @kernel.Thm {
-  open_halfspace_re_gt_c.get()
+  thm_store.get("OPEN_HALFSPACE_RE_GT")
 }
 
 ///|
@@ -88,16 +79,13 @@ pub fn open_halfspace_re_gt() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t18 = @sets.set_rule(@term_syntax.parse_term("DIFF(UNIV, {(x : _) | !(p : (_) -> Bool)(x)}) == {(x : _) | p(x)}"))
   let t19 = @simp.rewrite_tac(@list.List([@topology.open_closed(), closed_halfspace_re_ge(), @calc_rat.real_arith(@term_syntax.parse_term("((x : Real) < (y : Real)) == !(x >= y)")), t18]))
-  open_halfspace_re_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, open({(z : Cart[Real, 2]) | Re(z) < b})"), t19))
+  thm_store.set("OPEN_HALFSPACE_RE_LT", @tactics.prove(@term_syntax.parse_term("∀ b : Real, open({(z : Cart[Real, 2]) | Re(z) < b})"), t19))
 }
-
-///|
-let open_halfspace_re_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPEN_HALFSPACE_RE_LT")
 
 ///|
 /// `OPEN_HALFSPACE_RE_LT`
 pub fn open_halfspace_re_lt() -> @kernel.Thm {
-  open_halfspace_re_lt_c.get()
+  thm_store.get("OPEN_HALFSPACE_RE_LT")
 }
 
 ///|
@@ -109,16 +97,13 @@ fn step_7() -> Unit raise {
   let t21 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t20 = @term_syntax.parse_term("(b : Real)")
   let t25 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("ii"), t20]), @topology.closed_halfspace_ge()))), t21), @tactics.ap_term_tac), t23), t24), @calc_rat.real_arith_tac)
-  closed_halfspace_im_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Im(z) >= b})"), t25))
+  thm_store.set("CLOSED_HALFSPACE_IM_GE", @tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Im(z) >= b})"), t25))
 }
-
-///|
-let closed_halfspace_im_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_HALFSPACE_IM_GE")
 
 ///|
 /// `CLOSED_HALFSPACE_IM_GE`
 pub fn closed_halfspace_im_ge() -> @kernel.Thm {
-  closed_halfspace_im_ge_c.get()
+  thm_store.get("CLOSED_HALFSPACE_IM_GE")
 }
 
 ///|
@@ -130,16 +115,13 @@ fn step_8() -> Unit raise {
   let t27 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t26 = @term_syntax.parse_term("(b : Real)")
   let t31 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("ii"), t26]), @topology.closed_halfspace_le()))), t27), @tactics.ap_term_tac), t29), t30), @calc_rat.real_arith_tac)
-  closed_halfspace_im_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Im(z) <= b})"), t31))
+  thm_store.set("CLOSED_HALFSPACE_IM_LE", @tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Im(z) <= b})"), t31))
 }
-
-///|
-let closed_halfspace_im_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_HALFSPACE_IM_LE")
 
 ///|
 /// `CLOSED_HALFSPACE_IM_LE`
 pub fn closed_halfspace_im_le() -> @kernel.Thm {
-  closed_halfspace_im_le_c.get()
+  thm_store.get("CLOSED_HALFSPACE_IM_LE")
 }
 
 ///|
@@ -148,16 +130,13 @@ fn step_9() -> Unit raise {
   let t33 = @simp.simp_tac(@list.List([@topology.closed_inter(), closed_halfspace_im_ge(), closed_halfspace_im_le()]))
   let t32 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : _) | (P : (_) -> Bool)(x) && (Q : (_) -> Bool)(x)} == INTER({(x : _) | P(x)}, {(x : _) | Q(x)})"))]))
   let t34 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((x : Real) == (y : Real)) == (x >= y && x <= y)"))]))), t32), t33)
-  closed_halfspace_im_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Im(z) == b})"), t34))
+  thm_store.set("CLOSED_HALFSPACE_IM_EQ", @tactics.prove(@term_syntax.parse_term("∀ b : Real, closed({(z : Cart[Real, 2]) | Im(z) == b})"), t34))
 }
-
-///|
-let closed_halfspace_im_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_HALFSPACE_IM_EQ")
 
 ///|
 /// `CLOSED_HALFSPACE_IM_EQ`
 pub fn closed_halfspace_im_eq() -> @kernel.Thm {
-  closed_halfspace_im_eq_c.get()
+  thm_store.get("CLOSED_HALFSPACE_IM_EQ")
 }
 
 ///|
@@ -165,16 +144,13 @@ pub fn closed_halfspace_im_eq() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t35 = @sets.set_rule(@term_syntax.parse_term("DIFF(UNIV, {(x : _) | !(p : (_) -> Bool)(x)}) == {(x : _) | p(x)}"))
   let t36 = @simp.rewrite_tac(@list.List([@topology.open_closed(), closed_halfspace_im_le(), @calc_rat.real_arith(@term_syntax.parse_term("((x : Real) > (y : Real)) == !(x <= y)")), t35]))
-  open_halfspace_im_gt_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, open({(z : Cart[Real, 2]) | Im(z) > b})"), t36))
+  thm_store.set("OPEN_HALFSPACE_IM_GT", @tactics.prove(@term_syntax.parse_term("∀ b : Real, open({(z : Cart[Real, 2]) | Im(z) > b})"), t36))
 }
-
-///|
-let open_halfspace_im_gt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPEN_HALFSPACE_IM_GT")
 
 ///|
 /// `OPEN_HALFSPACE_IM_GT`
 pub fn open_halfspace_im_gt() -> @kernel.Thm {
-  open_halfspace_im_gt_c.get()
+  thm_store.get("OPEN_HALFSPACE_IM_GT")
 }
 
 ///|
@@ -182,16 +158,13 @@ pub fn open_halfspace_im_gt() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t37 = @sets.set_rule(@term_syntax.parse_term("DIFF(UNIV, {(x : _) | !(p : (_) -> Bool)(x)}) == {(x : _) | p(x)}"))
   let t38 = @simp.rewrite_tac(@list.List([@topology.open_closed(), closed_halfspace_im_ge(), @calc_rat.real_arith(@term_syntax.parse_term("((x : Real) < (y : Real)) == !(x >= y)")), t37]))
-  open_halfspace_im_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, open({(z : Cart[Real, 2]) | Im(z) < b})"), t38))
+  thm_store.set("OPEN_HALFSPACE_IM_LT", @tactics.prove(@term_syntax.parse_term("∀ b : Real, open({(z : Cart[Real, 2]) | Im(z) < b})"), t38))
 }
-
-///|
-let open_halfspace_im_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPEN_HALFSPACE_IM_LT")
 
 ///|
 /// `OPEN_HALFSPACE_IM_LT`
 pub fn open_halfspace_im_lt() -> @kernel.Thm {
-  open_halfspace_im_lt_c.get()
+  thm_store.get("OPEN_HALFSPACE_IM_LT")
 }
 
 ///|
@@ -203,16 +176,13 @@ fn step_12() -> Unit raise {
   let t40 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t39 = @term_syntax.parse_term("(b : Real)")
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("Cx(real_of_num(1))"), t39]), @convex.convex_halfspace_ge()))), t40), @tactics.ap_term_tac), t42), t43), @calc_rat.real_arith_tac)
-  convex_halfspace_re_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Re(z) >= b})"), t44))
+  thm_store.set("CONVEX_HALFSPACE_RE_GE", @tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Re(z) >= b})"), t44))
 }
-
-///|
-let convex_halfspace_re_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HALFSPACE_RE_GE")
 
 ///|
 /// `CONVEX_HALFSPACE_RE_GE`
 pub fn convex_halfspace_re_ge() -> @kernel.Thm {
-  convex_halfspace_re_ge_c.get()
+  thm_store.get("CONVEX_HALFSPACE_RE_GE")
 }
 
 ///|
@@ -224,16 +194,13 @@ fn step_13() -> Unit raise {
   let t46 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t45 = @term_syntax.parse_term("(b : Real)")
   let t50 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("Cx(real_of_num(1))"), t45]), @convex.convex_halfspace_gt()))), t46), @tactics.ap_term_tac), t48), t49), @calc_rat.real_arith_tac)
-  convex_halfspace_re_gt_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Re(z) > b})"), t50))
+  thm_store.set("CONVEX_HALFSPACE_RE_GT", @tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Re(z) > b})"), t50))
 }
-
-///|
-let convex_halfspace_re_gt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HALFSPACE_RE_GT")
 
 ///|
 /// `CONVEX_HALFSPACE_RE_GT`
 pub fn convex_halfspace_re_gt() -> @kernel.Thm {
-  convex_halfspace_re_gt_c.get()
+  thm_store.get("CONVEX_HALFSPACE_RE_GT")
 }
 
 ///|
@@ -245,16 +212,13 @@ fn step_14() -> Unit raise {
   let t52 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t51 = @term_syntax.parse_term("(b : Real)")
   let t56 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("Cx(real_of_num(1))"), t51]), @convex.convex_halfspace_le()))), t52), @tactics.ap_term_tac), t54), t55), @calc_rat.real_arith_tac)
-  convex_halfspace_re_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Re(z) <= b})"), t56))
+  thm_store.set("CONVEX_HALFSPACE_RE_LE", @tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Re(z) <= b})"), t56))
 }
-
-///|
-let convex_halfspace_re_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HALFSPACE_RE_LE")
 
 ///|
 /// `CONVEX_HALFSPACE_RE_LE`
 pub fn convex_halfspace_re_le() -> @kernel.Thm {
-  convex_halfspace_re_le_c.get()
+  thm_store.get("CONVEX_HALFSPACE_RE_LE")
 }
 
 ///|
@@ -266,16 +230,13 @@ fn step_15() -> Unit raise {
   let t58 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t57 = @term_syntax.parse_term("(b : Real)")
   let t62 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("Cx(real_of_num(1))"), t57]), @convex.convex_halfspace_lt()))), t58), @tactics.ap_term_tac), t60), t61), @calc_rat.real_arith_tac)
-  convex_halfspace_re_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Re(z) < b})"), t62))
+  thm_store.set("CONVEX_HALFSPACE_RE_LT", @tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Re(z) < b})"), t62))
 }
-
-///|
-let convex_halfspace_re_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HALFSPACE_RE_LT")
 
 ///|
 /// `CONVEX_HALFSPACE_RE_LT`
 pub fn convex_halfspace_re_lt() -> @kernel.Thm {
-  convex_halfspace_re_lt_c.get()
+  thm_store.get("CONVEX_HALFSPACE_RE_LT")
 }
 
 ///|
@@ -287,16 +248,13 @@ fn step_16() -> Unit raise {
   let t64 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t63 = @term_syntax.parse_term("(b : Real)")
   let t68 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("ii"), t63]), @convex.convex_halfspace_ge()))), t64), @tactics.ap_term_tac), t66), t67), @calc_rat.real_arith_tac)
-  convex_halfspace_im_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Im(z) >= b})"), t68))
+  thm_store.set("CONVEX_HALFSPACE_IM_GE", @tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Im(z) >= b})"), t68))
 }
-
-///|
-let convex_halfspace_im_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HALFSPACE_IM_GE")
 
 ///|
 /// `CONVEX_HALFSPACE_IM_GE`
 pub fn convex_halfspace_im_ge() -> @kernel.Thm {
-  convex_halfspace_im_ge_c.get()
+  thm_store.get("CONVEX_HALFSPACE_IM_GE")
 }
 
 ///|
@@ -308,16 +266,13 @@ fn step_17() -> Unit raise {
   let t70 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t69 = @term_syntax.parse_term("(b : Real)")
   let t74 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("ii"), t69]), @convex.convex_halfspace_gt()))), t70), @tactics.ap_term_tac), t72), t73), @calc_rat.real_arith_tac)
-  convex_halfspace_im_gt_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Im(z) > b})"), t74))
+  thm_store.set("CONVEX_HALFSPACE_IM_GT", @tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Im(z) > b})"), t74))
 }
-
-///|
-let convex_halfspace_im_gt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HALFSPACE_IM_GT")
 
 ///|
 /// `CONVEX_HALFSPACE_IM_GT`
 pub fn convex_halfspace_im_gt() -> @kernel.Thm {
-  convex_halfspace_im_gt_c.get()
+  thm_store.get("CONVEX_HALFSPACE_IM_GT")
 }
 
 ///|
@@ -329,16 +284,13 @@ fn step_18() -> Unit raise {
   let t76 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t75 = @term_syntax.parse_term("(b : Real)")
   let t80 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("ii"), t75]), @convex.convex_halfspace_le()))), t76), @tactics.ap_term_tac), t78), t79), @calc_rat.real_arith_tac)
-  convex_halfspace_im_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Im(z) <= b})"), t80))
+  thm_store.set("CONVEX_HALFSPACE_IM_LE", @tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Im(z) <= b})"), t80))
 }
-
-///|
-let convex_halfspace_im_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HALFSPACE_IM_LE")
 
 ///|
 /// `CONVEX_HALFSPACE_IM_LE`
 pub fn convex_halfspace_im_le() -> @kernel.Thm {
-  convex_halfspace_im_le_c.get()
+  thm_store.get("CONVEX_HALFSPACE_IM_LE")
 }
 
 ///|
@@ -350,96 +302,78 @@ fn step_19() -> Unit raise {
   let t82 = @tactics.match_mp_tac(@theorems.eq_imp())
   let t81 = @term_syntax.parse_term("(b : Real)")
   let t86 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("ii"), t81]), @convex.convex_halfspace_lt()))), t82), @tactics.ap_term_tac), t84), t85), @calc_rat.real_arith_tac)
-  convex_halfspace_im_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Im(z) < b})"), t86))
+  thm_store.set("CONVEX_HALFSPACE_IM_LT", @tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | Im(z) < b})"), t86))
 }
-
-///|
-let convex_halfspace_im_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HALFSPACE_IM_LT")
 
 ///|
 /// `CONVEX_HALFSPACE_IM_LT`
 pub fn convex_halfspace_im_lt() -> @kernel.Thm {
-  convex_halfspace_im_lt_c.get()
+  thm_store.get("CONVEX_HALFSPACE_IM_LT")
 }
 
 ///|
 /// CONVEX_HALFSPACE_RE_SGN
 fn step_20() -> Unit raise {
   let t87 = @simp.rewrite_tac(@list.List([@complexes.re_def(), @convex.convex_halfspace_component_sgn()]))
-  convex_halfspace_re_sgn_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | real_sgn(Re(z)) == b})"), t87))
+  thm_store.set("CONVEX_HALFSPACE_RE_SGN", @tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | real_sgn(Re(z)) == b})"), t87))
 }
-
-///|
-let convex_halfspace_re_sgn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HALFSPACE_RE_SGN")
 
 ///|
 /// `CONVEX_HALFSPACE_RE_SGN`
 pub fn convex_halfspace_re_sgn() -> @kernel.Thm {
-  convex_halfspace_re_sgn_c.get()
+  thm_store.get("CONVEX_HALFSPACE_RE_SGN")
 }
 
 ///|
 /// CONVEX_HALFSPACE_IM_SGN
 fn step_21() -> Unit raise {
   let t88 = @simp.rewrite_tac(@list.List([@complexes.im_def(), @convex.convex_halfspace_component_sgn()]))
-  convex_halfspace_im_sgn_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | real_sgn(Im(z)) == b})"), t88))
+  thm_store.set("CONVEX_HALFSPACE_IM_SGN", @tactics.prove(@term_syntax.parse_term("∀ b : Real, convex({(z : Cart[Real, 2]) | real_sgn(Im(z)) == b})"), t88))
 }
-
-///|
-let convex_halfspace_im_sgn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HALFSPACE_IM_SGN")
 
 ///|
 /// `CONVEX_HALFSPACE_IM_SGN`
 pub fn convex_halfspace_im_sgn() -> @kernel.Thm {
-  convex_halfspace_im_sgn_c.get()
+  thm_store.get("CONVEX_HALFSPACE_IM_SGN")
 }
 
 ///|
 /// COMPLEX_IN_BALL_0
 fn step_22() -> Unit raise {
   let t89 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), @topology.in_ball_0()]))
-  complex_in_ball_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, 2], ∀ r : Real, IN(v, ball((Cx(real_of_num(0)), r))) == (norm(v) < r)"), t89))
+  thm_store.set("COMPLEX_IN_BALL_0", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, 2], ∀ r : Real, IN(v, ball((Cx(real_of_num(0)), r))) == (norm(v) < r)"), t89))
 }
-
-///|
-let complex_in_ball_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_IN_BALL_0")
 
 ///|
 /// `COMPLEX_IN_BALL_0`
 pub fn complex_in_ball_0() -> @kernel.Thm {
-  complex_in_ball_0_c.get()
+  thm_store.get("COMPLEX_IN_BALL_0")
 }
 
 ///|
 /// COMPLEX_IN_CBALL_0
 fn step_23() -> Unit raise {
   let t90 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), @topology.in_cball_0()]))
-  complex_in_cball_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, 2], ∀ r : Real, IN(v, cball((Cx(real_of_num(0)), r))) == (norm(v) <= r)"), t90))
+  thm_store.set("COMPLEX_IN_CBALL_0", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, 2], ∀ r : Real, IN(v, cball((Cx(real_of_num(0)), r))) == (norm(v) <= r)"), t90))
 }
-
-///|
-let complex_in_cball_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_IN_CBALL_0")
 
 ///|
 /// `COMPLEX_IN_CBALL_0`
 pub fn complex_in_cball_0() -> @kernel.Thm {
-  complex_in_cball_0_c.get()
+  thm_store.get("COMPLEX_IN_CBALL_0")
 }
 
 ///|
 /// COMPLEX_IN_SPHERE_0
 fn step_24() -> Unit raise {
   let t91 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), @topology.in_sphere_0()]))
-  complex_in_sphere_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, 2], ∀ r : Real, IN(v, sphere((Cx(real_of_num(0)), r))) == (norm(v) == r)"), t91))
+  thm_store.set("COMPLEX_IN_SPHERE_0", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, 2], ∀ r : Real, IN(v, sphere((Cx(real_of_num(0)), r))) == (norm(v) == r)"), t91))
 }
-
-///|
-let complex_in_sphere_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_IN_SPHERE_0")
 
 ///|
 /// `COMPLEX_IN_SPHERE_0`
 pub fn complex_in_sphere_0() -> @kernel.Thm {
-  complex_in_sphere_0_c.get()
+  thm_store.get("COMPLEX_IN_SPHERE_0")
 }
 
 ///|
@@ -449,16 +383,13 @@ fn step_25() -> Unit raise {
   let t93 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(z : Cart[Real, 2]) - (x : Cart[Real, 2])"), @complexes.complex_norm_ge_re_im()))
   let t92 = @simp.rewrite_tac(@list.List([@topology.in_ball(), @vectors.dist()]))
   let t95 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t92), t93), t94), @calc_rat.real_arith_tac)
-  in_ball_re_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ e : Real, IN(x, ball((z, e))) → abs(Re(x) - Re(z)) < e"), t95))
+  thm_store.set("IN_BALL_RE", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ e : Real, IN(x, ball((z, e))) → abs(Re(x) - Re(z)) < e"), t95))
 }
-
-///|
-let in_ball_re_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_BALL_RE")
 
 ///|
 /// `IN_BALL_RE`
 pub fn in_ball_re() -> @kernel.Thm {
-  in_ball_re_c.get()
+  thm_store.get("IN_BALL_RE")
 }
 
 ///|
@@ -468,16 +399,13 @@ fn step_26() -> Unit raise {
   let t97 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(z : Cart[Real, 2]) - (x : Cart[Real, 2])"), @complexes.complex_norm_ge_re_im()))
   let t96 = @simp.rewrite_tac(@list.List([@topology.in_ball(), @vectors.dist()]))
   let t99 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t96), t97), t98), @calc_rat.real_arith_tac)
-  in_ball_im_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ e : Real, IN(x, ball((z, e))) → abs(Im(x) - Im(z)) < e"), t99))
+  thm_store.set("IN_BALL_IM", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ e : Real, IN(x, ball((z, e))) → abs(Im(x) - Im(z)) < e"), t99))
 }
-
-///|
-let in_ball_im_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_BALL_IM")
 
 ///|
 /// `IN_BALL_IM`
 pub fn in_ball_im() -> @kernel.Thm {
-  in_ball_im_c.get()
+  thm_store.get("IN_BALL_IM")
 }
 
 ///|
@@ -487,16 +415,13 @@ fn step_27() -> Unit raise {
   let t101 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(z : Cart[Real, 2]) - (x : Cart[Real, 2])"), @complexes.complex_norm_ge_re_im()))
   let t100 = @simp.rewrite_tac(@list.List([@topology.in_cball(), @vectors.dist()]))
   let t103 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t100), t101), t102), @calc_rat.real_arith_tac)
-  in_cball_re_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ e : Real, IN(x, cball((z, e))) → abs(Re(x) - Re(z)) <= e"), t103))
+  thm_store.set("IN_CBALL_RE", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ e : Real, IN(x, cball((z, e))) → abs(Re(x) - Re(z)) <= e"), t103))
 }
-
-///|
-let in_cball_re_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_CBALL_RE")
 
 ///|
 /// `IN_CBALL_RE`
 pub fn in_cball_re() -> @kernel.Thm {
-  in_cball_re_c.get()
+  thm_store.get("IN_CBALL_RE")
 }
 
 ///|
@@ -506,32 +431,26 @@ fn step_28() -> Unit raise {
   let t105 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(z : Cart[Real, 2]) - (x : Cart[Real, 2])"), @complexes.complex_norm_ge_re_im()))
   let t104 = @simp.rewrite_tac(@list.List([@topology.in_cball(), @vectors.dist()]))
   let t107 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t104), t105), t106), @calc_rat.real_arith_tac)
-  in_cball_im_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ e : Real, IN(x, cball((z, e))) → abs(Im(x) - Im(z)) <= e"), t107))
+  thm_store.set("IN_CBALL_IM", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ e : Real, IN(x, cball((z, e))) → abs(Im(x) - Im(z)) <= e"), t107))
 }
-
-///|
-let in_cball_im_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_CBALL_IM")
 
 ///|
 /// `IN_CBALL_IM`
 pub fn in_cball_im() -> @kernel.Thm {
-  in_cball_im_c.get()
+  thm_store.get("IN_CBALL_IM")
 }
 
 ///|
 /// CLOSED_REAL_SET
 fn step_29() -> Unit raise {
   let t108 = @simp.rewrite_tac(@list.List([closed_halfspace_im_eq(), @complexes.real()]))
-  closed_real_set_c.set(@tactics.prove(@term_syntax.parse_term("closed({(z : Cart[Real, 2]) | real(z)})"), t108))
+  thm_store.set("CLOSED_REAL_SET", @tactics.prove(@term_syntax.parse_term("closed({(z : Cart[Real, 2]) | real(z)})"), t108))
 }
-
-///|
-let closed_real_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_REAL_SET")
 
 ///|
 /// `CLOSED_REAL_SET`
 pub fn closed_real_set() -> @kernel.Thm {
-  closed_real_set_c.get()
+  thm_store.get("CLOSED_REAL_SET")
 }
 
 ///|
@@ -544,16 +463,13 @@ fn step_30() -> Unit raise {
       s110(x111)
     }
   }, @list.List([@sets.set_rule(@term_syntax.parse_term("(s : (_) -> Bool) == {(x : _) | s(x)}"))])), t112)
-  closed_real_c.set(@tactics.prove(@term_syntax.parse_term("closed(real)"), t113))
+  thm_store.set("CLOSED_REAL", @tactics.prove(@term_syntax.parse_term("closed(real)"), t113))
 }
-
-///|
-let closed_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_REAL")
 
 ///|
 /// `CLOSED_REAL`
 pub fn closed_real() -> @kernel.Thm {
-  closed_real_c.get()
+  thm_store.get("CLOSED_REAL")
 }
 
 ///|
@@ -561,48 +477,39 @@ pub fn closed_real() -> @kernel.Thm {
 fn step_31() -> Unit raise {
   let t114 = @meson.meson_tac(@list.List([@complexes.complex_norm_cx(), @calc_rat.real_arith(@term_syntax.parse_term("!(abs(abs((B : Real)) + real_of_num(1)) <= B)"))]))
   let t115 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.bounded(), @sets.in_(), @complexes.real_exists(), @theorems.left_imp_exists_thm()])), t114)
-  unbounded_real_c.set(@tactics.prove(@term_syntax.parse_term("!bounded(real)"), t115))
+  thm_store.set("UNBOUNDED_REAL", @tactics.prove(@term_syntax.parse_term("!bounded(real)"), t115))
 }
-
-///|
-let unbounded_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNBOUNDED_REAL")
 
 ///|
 /// `UNBOUNDED_REAL`
 pub fn unbounded_real() -> @kernel.Thm {
-  unbounded_real_c.get()
+  thm_store.get("UNBOUNDED_REAL")
 }
 
 ///|
 /// CONNECTED_REAL
 fn step_32() -> Unit raise {
   let t116 = @simp.simp_tac(@list.List([@complexes.convex_real(), @convex.convex_connected()]))
-  connected_real_c.set(@tactics.prove(@term_syntax.parse_term("connected(real)"), t116))
+  thm_store.set("CONNECTED_REAL", @tactics.prove(@term_syntax.parse_term("connected(real)"), t116))
 }
-
-///|
-let connected_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONNECTED_REAL")
 
 ///|
 /// `CONNECTED_REAL`
 pub fn connected_real() -> @kernel.Thm {
-  connected_real_c.get()
+  thm_store.get("CONNECTED_REAL")
 }
 
 ///|
 /// PATH_CONNECTED_REAL
 fn step_33() -> Unit raise {
   let t117 = @simp.simp_tac(@list.List([@complexes.convex_real(), @paths.convex_imp_path_connected()]))
-  path_connected_real_c.set(@tactics.prove(@term_syntax.parse_term("path_connected(real)"), t117))
+  thm_store.set("PATH_CONNECTED_REAL", @tactics.prove(@term_syntax.parse_term("path_connected(real)"), t117))
 }
-
-///|
-let path_connected_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_CONNECTED_REAL")
 
 ///|
 /// `PATH_CONNECTED_REAL`
 pub fn path_connected_real() -> @kernel.Thm {
-  path_connected_real_c.get()
+  thm_store.get("PATH_CONNECTED_REAL")
 }
 
 ///|
@@ -618,16 +525,13 @@ fn step_34() -> Unit raise {
     }
   }, @list.List([@equal.gsym(@sets.in_())]))
   let t125 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@topology.trivial_limit_within()]))), @tactics.ap_term_tac), t121), t122), t123), t124)
-  trivial_limit_within_real_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], trivial_limit(within(at(z), real)) == !real(z)"), t125))
+  thm_store.set("TRIVIAL_LIMIT_WITHIN_REAL", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], trivial_limit(within(at(z), real)) == !real(z)"), t125))
 }
-
-///|
-let trivial_limit_within_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_LIMIT_WITHIN_REAL")
 
 ///|
 /// `TRIVIAL_LIMIT_WITHIN_REAL`
 pub fn trivial_limit_within_real() -> @kernel.Thm {
-  trivial_limit_within_real_c.get()
+  thm_store.get("TRIVIAL_LIMIT_WITHIN_REAL")
 }
 
 ///|
@@ -643,16 +547,13 @@ fn step_35() -> Unit raise {
     })(((x129 : @kernel.Thm) => @bool.conj(@complexes.bilinear_complex_mul(), x129))(x130))
   })
   let t133 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t131), t132)
-  uniform_lim_complex_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ P : (B) -> Bool, ∀ f : (B, A) -> Cart[Real, 2], ∀ g : (B, A) -> Cart[Real, 2], ∀ l : (B) -> Cart[Real, 2], ∀ m : (B) -> Cart[Real, 2], ∀ b1 : Real, ∀ b2 : Real, eventually((x : A) => ∀ n : B, P(n) → norm(l(n)) <= b1, net) && eventually((x : A) => ∀ n : B, P(n) → norm(m(n)) <= b2, net) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) - l(n)) < e, net)) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(g(n, x) - m(n)) < e, net)) → (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) * g(n, x) - l(n) * m(n)) < e, net))"), t133))
+  thm_store.set("UNIFORM_LIM_COMPLEX_MUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ P : (B) -> Bool, ∀ f : (B, A) -> Cart[Real, 2], ∀ g : (B, A) -> Cart[Real, 2], ∀ l : (B) -> Cart[Real, 2], ∀ m : (B) -> Cart[Real, 2], ∀ b1 : Real, ∀ b2 : Real, eventually((x : A) => ∀ n : B, P(n) → norm(l(n)) <= b1, net) && eventually((x : A) => ∀ n : B, P(n) → norm(m(n)) <= b2, net) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) - l(n)) < e, net)) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(g(n, x) - m(n)) < e, net)) → (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) * g(n, x) - l(n) * m(n)) < e, net))"), t133))
 }
-
-///|
-let uniform_lim_complex_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIFORM_LIM_COMPLEX_MUL")
 
 ///|
 /// `UNIFORM_LIM_COMPLEX_MUL`
 pub fn uniform_lim_complex_mul() -> @kernel.Thm {
-  uniform_lim_complex_mul_c.get()
+  thm_store.get("UNIFORM_LIM_COMPLEX_MUL")
 }
 
 ///|
@@ -721,16 +622,13 @@ fn step_36() -> Unit raise {
   let t135 = @tactics.exists_tac(@term_syntax.parse_term("(x : A) => ∀ n : B, (P : (B) -> Bool)(n) → (b : Real) <= norm((l : (B) -> Cart[Real, 2])(n)) && b / real_of_num(2) <= norm((f : (B, A) -> Cart[Real, 2])(n, x)) && norm(f(n, x) - l(n)) < (e : Real) * (pow(b, 2) / real_of_num(2))"))
   let t134 = @tactics.match_mp_tac(@metric.eventually_mono())
   let t186 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t134), t135), t136), t137), @tactics.conj_tac), t185)
-  uniform_lim_complex_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ P : (B) -> Bool, ∀ f : (B, A) -> Cart[Real, 2], ∀ l : (B) -> Cart[Real, 2], ∀ b : Real, (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) - l(n)) < e, net)) && real_of_num(0) < b && eventually((x : A) => ∀ n : B, P(n) → b <= norm(l(n)), net) → (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(inv(f(n, x)) - inv(l(n))) < e, net))"), t186))
+  thm_store.set("UNIFORM_LIM_COMPLEX_INV", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ P : (B) -> Bool, ∀ f : (B, A) -> Cart[Real, 2], ∀ l : (B) -> Cart[Real, 2], ∀ b : Real, (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) - l(n)) < e, net)) && real_of_num(0) < b && eventually((x : A) => ∀ n : B, P(n) → b <= norm(l(n)), net) → (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(inv(f(n, x)) - inv(l(n))) < e, net))"), t186))
 }
-
-///|
-let uniform_lim_complex_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIFORM_LIM_COMPLEX_INV")
 
 ///|
 /// `UNIFORM_LIM_COMPLEX_INV`
 pub fn uniform_lim_complex_inv() -> @kernel.Thm {
-  uniform_lim_complex_inv_c.get()
+  thm_store.get("UNIFORM_LIM_COMPLEX_INV")
 }
 
 ///|
@@ -773,32 +671,26 @@ fn step_37() -> Unit raise {
   let t188 = @tactics.match_mp_tac(uniform_lim_complex_mul())
   let t187 = @simp.rewrite_tac(@list.List([@complexes.complex_div()]))
   let t215 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t187), t188), t193), t194), @tactics.conj_tac), t214)
-  uniform_lim_complex_div_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ P : (B) -> Bool, ∀ f : (B, A) -> Cart[Real, 2], ∀ g : (B, A) -> Cart[Real, 2], ∀ l : (B) -> Cart[Real, 2], ∀ m : (B) -> Cart[Real, 2], ∀ b1 : Real, ∀ b2 : Real, eventually((x : A) => ∀ n : B, P(n) → norm(l(n)) <= b1, net) && real_of_num(0) < b2 && eventually((x : A) => ∀ n : B, P(n) → b2 <= norm(m(n)), net) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) - l(n)) < e, net)) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(g(n, x) - m(n)) < e, net)) → (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) / g(n, x) - l(n) / m(n)) < e, net))"), t215))
+  thm_store.set("UNIFORM_LIM_COMPLEX_DIV", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ P : (B) -> Bool, ∀ f : (B, A) -> Cart[Real, 2], ∀ g : (B, A) -> Cart[Real, 2], ∀ l : (B) -> Cart[Real, 2], ∀ m : (B) -> Cart[Real, 2], ∀ b1 : Real, ∀ b2 : Real, eventually((x : A) => ∀ n : B, P(n) → norm(l(n)) <= b1, net) && real_of_num(0) < b2 && eventually((x : A) => ∀ n : B, P(n) → b2 <= norm(m(n)), net) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) - l(n)) < e, net)) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(g(n, x) - m(n)) < e, net)) → (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) / g(n, x) - l(n) / m(n)) < e, net))"), t215))
 }
-
-///|
-let uniform_lim_complex_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIFORM_LIM_COMPLEX_DIV")
 
 ///|
 /// `UNIFORM_LIM_COMPLEX_DIV`
 pub fn uniform_lim_complex_div() -> @kernel.Thm {
-  uniform_lim_complex_div_c.get()
+  thm_store.get("UNIFORM_LIM_COMPLEX_DIV")
 }
 
 ///|
 /// LIM_COMPLEX_MUL
 fn step_38() -> Unit raise {
   let t216 = @simp.simp_tac(@list.List([@topology.lim_bilinear(), @complexes.bilinear_complex_mul()]))
-  lim_complex_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ g : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ m : Cart[Real, 2], op_minus_minus_gt(f, l, net) && op_minus_minus_gt(g, m, net) → op_minus_minus_gt((x : A) => f(x) * g(x), l * m, net)"), t216))
+  thm_store.set("LIM_COMPLEX_MUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ g : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ m : Cart[Real, 2], op_minus_minus_gt(f, l, net) && op_minus_minus_gt(g, m, net) → op_minus_minus_gt((x : A) => f(x) * g(x), l * m, net)"), t216))
 }
-
-///|
-let lim_complex_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_COMPLEX_MUL")
 
 ///|
 /// `LIM_COMPLEX_MUL`
 pub fn lim_complex_mul() -> @kernel.Thm {
-  lim_complex_mul_c.get()
+  thm_store.get("LIM_COMPLEX_MUL")
 }
 
 ///|
@@ -813,16 +705,13 @@ fn step_39() -> Unit raise {
   let t220 = @term_syntax.parse_term("(x : X) => true")
   let t221 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t220, t219, t218, t217]), uniform_lim_complex_inv()))
   let t225 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t221), t222), t224)
-  lim_complex_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ g : _, ∀ l : Cart[Real, 2], ∀ m : _, op_minus_minus_gt(f, l, net) && !(l == Cx(real_of_num(0))) → op_minus_minus_gt((x : A) => inv(f(x)), inv(l), net)"), t225))
+  thm_store.set("LIM_COMPLEX_INV", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ g : _, ∀ l : Cart[Real, 2], ∀ m : _, op_minus_minus_gt(f, l, net) && !(l == Cx(real_of_num(0))) → op_minus_minus_gt((x : A) => inv(f(x)), inv(l), net)"), t225))
 }
-
-///|
-let lim_complex_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_COMPLEX_INV")
 
 ///|
 /// `LIM_COMPLEX_INV`
 pub fn lim_complex_inv() -> @kernel.Thm {
-  lim_complex_inv_c.get()
+  thm_store.get("LIM_COMPLEX_INV")
 }
 
 ///|
@@ -832,16 +721,13 @@ fn step_40() -> Unit raise {
   let t227 = @tactics.match_mp_tac(lim_complex_mul())
   let t226 = @simp.rewrite_tac(@list.List([@complexes.complex_div()]))
   let t229 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t226), t227), t228)
-  lim_complex_div_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ g : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ m : Cart[Real, 2], op_minus_minus_gt(f, l, net) && op_minus_minus_gt(g, m, net) && !(m == Cx(real_of_num(0))) → op_minus_minus_gt((x : A) => f(x) / g(x), l / m, net)"), t229))
+  thm_store.set("LIM_COMPLEX_DIV", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ g : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ m : Cart[Real, 2], op_minus_minus_gt(f, l, net) && op_minus_minus_gt(g, m, net) && !(m == Cx(real_of_num(0))) → op_minus_minus_gt((x : A) => f(x) / g(x), l / m, net)"), t229))
 }
-
-///|
-let lim_complex_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_COMPLEX_DIV")
 
 ///|
 /// `LIM_COMPLEX_DIV`
 pub fn lim_complex_div() -> @kernel.Thm {
-  lim_complex_div_c.get()
+  thm_store.get("LIM_COMPLEX_DIV")
 }
 
 ///|
@@ -850,64 +736,52 @@ fn step_41() -> Unit raise {
   let t231 = @simp.asm_simp_tac(@list.List([lim_complex_mul(), @complexes.complex_pow(), @topology.lim_const()]))
   let t230 = @tactics.repeat_tac(@tactics.gen_tac)
   let t232 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])), t230), @tactics.disch_tac), @nums.induct_tac), t231)
-  lim_complex_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ n : Num, op_minus_minus_gt(f, l, net) → op_minus_minus_gt((x : A) => pow(f(x), n), pow(l, n), net)"), t232))
+  thm_store.set("LIM_COMPLEX_POW", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ n : Num, op_minus_minus_gt(f, l, net) → op_minus_minus_gt((x : A) => pow(f(x), n), pow(l, n), net)"), t232))
 }
-
-///|
-let lim_complex_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_COMPLEX_POW")
 
 ///|
 /// `LIM_COMPLEX_POW`
 pub fn lim_complex_pow() -> @kernel.Thm {
-  lim_complex_pow_c.get()
+  thm_store.get("LIM_COMPLEX_POW")
 }
 
 ///|
 /// LIM_COMPLEX_LMUL
 fn step_42() -> Unit raise {
   let t233 = @simp.simp_tac(@list.List([lim_complex_mul(), @topology.lim_const()]))
-  lim_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ c : Cart[Real, 2], op_minus_minus_gt(f, l, (net : Net[_])) → op_minus_minus_gt((x : _) => c * f(x), c * l, net)"), t233))
+  thm_store.set("LIM_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ c : Cart[Real, 2], op_minus_minus_gt(f, l, (net : Net[_])) → op_minus_minus_gt((x : _) => c * f(x), c * l, net)"), t233))
 }
-
-///|
-let lim_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_COMPLEX_LMUL")
 
 ///|
 /// `LIM_COMPLEX_LMUL`
 pub fn lim_complex_lmul() -> @kernel.Thm {
-  lim_complex_lmul_c.get()
+  thm_store.get("LIM_COMPLEX_LMUL")
 }
 
 ///|
 /// LIM_COMPLEX_RMUL
 fn step_43() -> Unit raise {
   let t234 = @simp.simp_tac(@list.List([lim_complex_mul(), @topology.lim_const()]))
-  lim_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ c : Cart[Real, 2], op_minus_minus_gt(f, l, (net : Net[_])) → op_minus_minus_gt((x : _) => f(x) * c, l * c, net)"), t234))
+  thm_store.set("LIM_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ c : Cart[Real, 2], op_minus_minus_gt(f, l, (net : Net[_])) → op_minus_minus_gt((x : _) => f(x) * c, l * c, net)"), t234))
 }
-
-///|
-let lim_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_COMPLEX_RMUL")
 
 ///|
 /// `LIM_COMPLEX_RMUL`
 pub fn lim_complex_rmul() -> @kernel.Thm {
-  lim_complex_rmul_c.get()
+  thm_store.get("LIM_COMPLEX_RMUL")
 }
 
 ///|
 /// LIM_CX_LIFT
 fn step_44() -> Unit raise {
   let t235 = @simp.rewrite_tac(@list.List([@topology.tendsto(), @vectors.dist_lift(), @complexes.dist_cx()]))
-  lim_cx_lift_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Real, ∀ l : Real, op_minus_minus_gt((x : _) => Cx(f(x)), Cx(l), net) == op_minus_minus_gt((x : _) => lift(f(x)), lift(l), net)"), t235))
+  thm_store.set("LIM_CX_LIFT", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Real, ∀ l : Real, op_minus_minus_gt((x : _) => Cx(f(x)), Cx(l), net) == op_minus_minus_gt((x : _) => lift(f(x)), lift(l), net)"), t235))
 }
-
-///|
-let lim_cx_lift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_CX_LIFT")
 
 ///|
 /// `LIM_CX_LIFT`
 pub fn lim_cx_lift() -> @kernel.Thm {
-  lim_cx_lift_c.get()
+  thm_store.get("LIM_CX_LIFT")
 }
 
 ///|
@@ -916,16 +790,13 @@ fn step_45() -> Unit raise {
   let t236 = @equal.gsym(@vectors.lift_sum())
   let t237 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@trivia.o_def()]))(t236)]))
   let t238 = @tactics.then_tac(@simp.simp_tac(@list.List([@topology.sums(), lim_cx_lift(), @complexes.vsum_cx(), @sets.finite_inter(), @iterate.finite_numseg()])), t237)
-  series_cx_lift_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ s : (Num) -> Bool, ∀ x : Real, sums((x : Num) => Cx(f(x)), Cx(x), s) == sums((x : Num) => lift(f(x)), lift(x), s)"), t238))
+  thm_store.set("SERIES_CX_LIFT", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ s : (Num) -> Bool, ∀ x : Real, sums((x : Num) => Cx(f(x)), Cx(x), s) == sums((x : Num) => lift(f(x)), lift(x), s)"), t238))
 }
-
-///|
-let series_cx_lift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_CX_LIFT")
 
 ///|
 /// `SERIES_CX_LIFT`
 pub fn series_cx_lift() -> @kernel.Thm {
-  series_cx_lift_c.get()
+  thm_store.get("SERIES_CX_LIFT")
 }
 
 ///|
@@ -933,16 +804,13 @@ pub fn series_cx_lift() -> @kernel.Thm {
 fn step_46() -> Unit raise {
   let t239 = @meson.meson_tac(@list.List([@complexes.complex_norm_cx(), @calc_rat.real_arith(@term_syntax.parse_term("(x : Real) >= (b : Real) → abs(x) >= b"))]))
   let t240 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.lim_at_infinity(), @topology.lim_at_posinfinity(), @trivia.o_thm()])), t239)
-  lim_infinity_posinfinity_cx_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, N], ∀ l : Cart[Real, N], op_minus_minus_gt(f, l, at_infinity) → op_minus_minus_gt(o(f, Cx), l, at_posinfinity)"), t240))
+  thm_store.set("LIM_INFINITY_POSINFINITY_CX", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, N], ∀ l : Cart[Real, N], op_minus_minus_gt(f, l, at_infinity) → op_minus_minus_gt(o(f, Cx), l, at_posinfinity)"), t240))
 }
-
-///|
-let lim_infinity_posinfinity_cx_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_INFINITY_POSINFINITY_CX")
 
 ///|
 /// `LIM_INFINITY_POSINFINITY_CX`
 pub fn lim_infinity_posinfinity_cx() -> @kernel.Thm {
-  lim_infinity_posinfinity_cx_c.get()
+  thm_store.get("LIM_INFINITY_POSINFINITY_CX")
 }
 
 ///|
@@ -950,16 +818,13 @@ pub fn lim_infinity_posinfinity_cx() -> @kernel.Thm {
 fn step_47() -> Unit raise {
   let t241 = @equal.gsym(@topology.lim_null())
   let t242 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), t241]))
-  lim_null_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], op_minus_minus_gt(f, (l : Cart[Real, 2]), net) == op_minus_minus_gt((x : _) => f(x) - l, Cx(real_of_num(0)), net)"), t242))
+  thm_store.set("LIM_NULL_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], op_minus_minus_gt(f, (l : Cart[Real, 2]), net) == op_minus_minus_gt((x : _) => f(x) - l, Cx(real_of_num(0)), net)"), t242))
 }
-
-///|
-let lim_null_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX")
 
 ///|
 /// `LIM_NULL_COMPLEX`
 pub fn lim_null_complex() -> @kernel.Thm {
-  lim_null_complex_c.get()
+  thm_store.get("LIM_NULL_COMPLEX")
 }
 
 ///|
@@ -968,16 +833,13 @@ fn step_48() -> Unit raise {
   let t244 = @simp.rewrite_tac(@list.List([@complexes.complex_norm_cx(), @vectors.real_abs_norm()]))
   let t243 = @simp.once_rewrite_tac(@list.List([@topology.lim_null_norm()]))
   let t245 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0())])), t243), t244)
-  lim_null_complex_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) == op_minus_minus_gt((x : _) => Cx(norm(f(x))), Cx(real_of_num(0)), net)"), t245))
+  thm_store.set("LIM_NULL_COMPLEX_NORM", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) == op_minus_minus_gt((x : _) => Cx(norm(f(x))), Cx(real_of_num(0)), net)"), t245))
 }
-
-///|
-let lim_null_complex_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX_NORM")
 
 ///|
 /// `LIM_NULL_COMPLEX_NORM`
 pub fn lim_null_complex_norm() -> @kernel.Thm {
-  lim_null_complex_norm_c.get()
+  thm_store.get("LIM_NULL_COMPLEX_NORM")
 }
 
 ///|
@@ -994,16 +856,13 @@ fn step_49() -> Unit raise {
     })(t249(x250))
   })
   let t253 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t251), t252)
-  lim_null_complex_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => -f(x), Cx(real_of_num(0)), net)"), t253))
+  thm_store.set("LIM_NULL_COMPLEX_NEG", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => -f(x), Cx(real_of_num(0)), net)"), t253))
 }
-
-///|
-let lim_null_complex_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX_NEG")
 
 ///|
 /// `LIM_NULL_COMPLEX_NEG`
 pub fn lim_null_complex_neg() -> @kernel.Thm {
-  lim_null_complex_neg_c.get()
+  thm_store.get("LIM_NULL_COMPLEX_NEG")
 }
 
 ///|
@@ -1020,16 +879,13 @@ fn step_50() -> Unit raise {
     })(t257(x258))
   })
   let t261 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t259), t260)
-  lim_null_complex_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => f(x) + g(x), Cx(real_of_num(0)), net)"), t261))
+  thm_store.set("LIM_NULL_COMPLEX_ADD", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => f(x) + g(x), Cx(real_of_num(0)), net)"), t261))
 }
-
-///|
-let lim_null_complex_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX_ADD")
 
 ///|
 /// `LIM_NULL_COMPLEX_ADD`
 pub fn lim_null_complex_add() -> @kernel.Thm {
-  lim_null_complex_add_c.get()
+  thm_store.get("LIM_NULL_COMPLEX_ADD")
 }
 
 ///|
@@ -1046,16 +902,13 @@ fn step_51() -> Unit raise {
     })(t265(x266))
   })
   let t269 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t267), t268)
-  lim_null_complex_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => f(x) - g(x), Cx(real_of_num(0)), net)"), t269))
+  thm_store.set("LIM_NULL_COMPLEX_SUB", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => f(x) - g(x), Cx(real_of_num(0)), net)"), t269))
 }
-
-///|
-let lim_null_complex_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX_SUB")
 
 ///|
 /// `LIM_NULL_COMPLEX_SUB`
 pub fn lim_null_complex_sub() -> @kernel.Thm {
-  lim_null_complex_sub_c.get()
+  thm_store.get("LIM_NULL_COMPLEX_SUB")
 }
 
 ///|
@@ -1072,16 +925,13 @@ fn step_52() -> Unit raise {
     })(t273(x274))
   })
   let t277 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t275), t276)
-  lim_null_complex_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => f(x) * g(x), Cx(real_of_num(0)), net)"), t277))
+  thm_store.set("LIM_NULL_COMPLEX_MUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => f(x) * g(x), Cx(real_of_num(0)), net)"), t277))
 }
-
-///|
-let lim_null_complex_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX_MUL")
 
 ///|
 /// `LIM_NULL_COMPLEX_MUL`
 pub fn lim_null_complex_mul() -> @kernel.Thm {
-  lim_null_complex_mul_c.get()
+  thm_store.get("LIM_NULL_COMPLEX_MUL")
 }
 
 ///|
@@ -1090,16 +940,13 @@ fn step_53() -> Unit raise {
   let t279 = @simp.asm_simp_tac(@list.List([lim_complex_lmul()]))
   let t278 = @tactics.subst1_tac(@complexes.complex_ring(@term_syntax.parse_term("Cx(real_of_num(0)) == (c : Cart[Real, 2]) * Cx(real_of_num(0))")))
   let t280 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t278), t279)
-  lim_null_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ c : Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => c * f(x), Cx(real_of_num(0)), net)"), t280))
+  thm_store.set("LIM_NULL_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ c : Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => c * f(x), Cx(real_of_num(0)), net)"), t280))
 }
-
-///|
-let lim_null_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX_LMUL")
 
 ///|
 /// `LIM_NULL_COMPLEX_LMUL`
 pub fn lim_null_complex_lmul() -> @kernel.Thm {
-  lim_null_complex_lmul_c.get()
+  thm_store.get("LIM_NULL_COMPLEX_LMUL")
 }
 
 ///|
@@ -1108,16 +955,13 @@ fn step_54() -> Unit raise {
   let t282 = @simp.asm_simp_tac(@list.List([lim_complex_rmul()]))
   let t281 = @tactics.subst1_tac(@complexes.complex_ring(@term_syntax.parse_term("Cx(real_of_num(0)) == Cx(real_of_num(0)) * (c : Cart[Real, 2])")))
   let t283 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t281), t282)
-  lim_null_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ c : Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => f(x) * c, Cx(real_of_num(0)), net)"), t283))
+  thm_store.set("LIM_NULL_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ c : Cart[Real, 2], op_minus_minus_gt(f, Cx(real_of_num(0)), net) → op_minus_minus_gt((x : _) => f(x) * c, Cx(real_of_num(0)), net)"), t283))
 }
-
-///|
-let lim_null_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX_RMUL")
 
 ///|
 /// `LIM_NULL_COMPLEX_RMUL`
 pub fn lim_null_complex_rmul() -> @kernel.Thm {
-  lim_null_complex_rmul_c.get()
+  thm_store.get("LIM_NULL_COMPLEX_RMUL")
 }
 
 ///|
@@ -1137,32 +981,26 @@ fn step_55() -> Unit raise {
     })(t290(x291))
   })
   let t294 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t292), t293)
-  lim_null_complex_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ n : Num, op_minus_minus_gt(f, Cx(real_of_num(0)), net) && !(n == 0) → op_minus_minus_gt((x : _) => pow(f(x), n), Cx(real_of_num(0)), net)"), t294))
+  thm_store.set("LIM_NULL_COMPLEX_POW", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ n : Num, op_minus_minus_gt(f, Cx(real_of_num(0)), net) && !(n == 0) → op_minus_minus_gt((x : _) => pow(f(x), n), Cx(real_of_num(0)), net)"), t294))
 }
-
-///|
-let lim_null_complex_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX_POW")
 
 ///|
 /// `LIM_NULL_COMPLEX_POW`
 pub fn lim_null_complex_pow() -> @kernel.Thm {
-  lim_null_complex_pow_c.get()
+  thm_store.get("LIM_NULL_COMPLEX_POW")
 }
 
 ///|
 /// SUMS_COMPLEX_0
 fn step_56() -> Unit raise {
   let t295 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), @topology.sums_0()]))
-  sums_complex_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ s : (Num) -> Bool, (∀ n : Num, IN(n, s) → f(n) == Cx(real_of_num(0))) → sums(f, Cx(real_of_num(0)), s)"), t295))
+  thm_store.set("SUMS_COMPLEX_0", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ s : (Num) -> Bool, (∀ n : Num, IN(n, s) → f(n) == Cx(real_of_num(0))) → sums(f, Cx(real_of_num(0)), s)"), t295))
 }
-
-///|
-let sums_complex_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMS_COMPLEX_0")
 
 ///|
 /// `SUMS_COMPLEX_0`
 pub fn sums_complex_0() -> @kernel.Thm {
-  sums_complex_0_c.get()
+  thm_store.get("SUMS_COMPLEX_0")
 }
 
 ///|
@@ -1175,16 +1013,13 @@ fn step_57() -> Unit raise {
   let t297 = @simp.rewrite_tac(@list.List([@vectors.lift_cmul(), @complexes.complex_norm_mul()]))
   let t296 = @simp.once_rewrite_tac(@list.List([@topology.lim_null_norm()]))
   let t302 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0())])), t296), t297), t298), t299), t300), t301)
-  lim_null_complex_rmul_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], ∀ B : Real, op_minus_minus_gt(f, Cx(real_of_num(0)), net) && eventually((a : _) => f(a) == Cx(real_of_num(0)) || norm(g(a)) <= B, net) → op_minus_minus_gt((z : _) => f(z) * g(z), Cx(real_of_num(0)), net)"), t302))
+  thm_store.set("LIM_NULL_COMPLEX_RMUL_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], ∀ B : Real, op_minus_minus_gt(f, Cx(real_of_num(0)), net) && eventually((a : _) => f(a) == Cx(real_of_num(0)) || norm(g(a)) <= B, net) → op_minus_minus_gt((z : _) => f(z) * g(z), Cx(real_of_num(0)), net)"), t302))
 }
-
-///|
-let lim_null_complex_rmul_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX_RMUL_BOUNDED")
 
 ///|
 /// `LIM_NULL_COMPLEX_RMUL_BOUNDED`
 pub fn lim_null_complex_rmul_bounded() -> @kernel.Thm {
-  lim_null_complex_rmul_bounded_c.get()
+  thm_store.get("LIM_NULL_COMPLEX_RMUL_BOUNDED")
 }
 
 ///|
@@ -1194,16 +1029,13 @@ fn step_58() -> Unit raise {
   let t304 = @tactics.match_mp_tac(lim_null_complex_rmul_bounded())
   let t303 = @tactics.repeat_tac(@tactics.strip_tac)
   let t306 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.disj_sym(), @complexes.complex_mul_sym()])), t303), t304), t305)
-  lim_null_complex_lmul_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], ∀ B : Real, eventually((a : _) => norm(f(a)) <= B || g(a) == Cx(real_of_num(0)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt((z : _) => f(z) * g(z), Cx(real_of_num(0)), net)"), t306))
+  thm_store.set("LIM_NULL_COMPLEX_LMUL_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], ∀ B : Real, eventually((a : _) => norm(f(a)) <= B || g(a) == Cx(real_of_num(0)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt((z : _) => f(z) * g(z), Cx(real_of_num(0)), net)"), t306))
 }
-
-///|
-let lim_null_complex_lmul_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPLEX_LMUL_BOUNDED")
 
 ///|
 /// `LIM_NULL_COMPLEX_LMUL_BOUNDED`
 pub fn lim_null_complex_lmul_bounded() -> @kernel.Thm {
-  lim_null_complex_lmul_bounded_c.get()
+  thm_store.get("LIM_NULL_COMPLEX_LMUL_BOUNDED")
 }
 
 ///|
@@ -1217,16 +1049,13 @@ fn step_59() -> Unit raise {
   let t312 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t311, t310, t309, t308]), @topology.lim_component_ubound()))
   let t307 = @tactics.repeat_tac(@tactics.strip_tac)
   let t314 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@complexes.re_def()])), t307), t312), t313)
-  lim_re_ubound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Re(f(x)) <= b, net) → Re(l) <= b"), t314))
+  thm_store.set("LIM_RE_UBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Re(f(x)) <= b, net) → Re(l) <= b"), t314))
 }
-
-///|
-let lim_re_ubound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_RE_UBOUND")
 
 ///|
 /// `LIM_RE_UBOUND`
 pub fn lim_re_ubound() -> @kernel.Thm {
-  lim_re_ubound_c.get()
+  thm_store.get("LIM_RE_UBOUND")
 }
 
 ///|
@@ -1240,16 +1069,13 @@ fn step_60() -> Unit raise {
   let t320 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t319, t318, t317, t316]), @topology.lim_component_lbound()))
   let t315 = @tactics.repeat_tac(@tactics.strip_tac)
   let t322 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@complexes.re_def()])), t315), t320), t321)
-  lim_re_lbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Re(f(x)), net) → b <= Re(l)"), t322))
+  thm_store.set("LIM_RE_LBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Re(f(x)), net) → b <= Re(l)"), t322))
 }
-
-///|
-let lim_re_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_RE_LBOUND")
 
 ///|
 /// `LIM_RE_LBOUND`
 pub fn lim_re_lbound() -> @kernel.Thm {
-  lim_re_lbound_c.get()
+  thm_store.get("LIM_RE_LBOUND")
 }
 
 ///|
@@ -1263,16 +1089,13 @@ fn step_61() -> Unit raise {
   let t328 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t327, t326, t325, t324]), @topology.lim_component_ubound()))
   let t323 = @tactics.repeat_tac(@tactics.strip_tac)
   let t330 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@complexes.im_def()])), t323), t328), t329)
-  lim_im_ubound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Im(f(x)) <= b, net) → Im(l) <= b"), t330))
+  thm_store.set("LIM_IM_UBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Im(f(x)) <= b, net) → Im(l) <= b"), t330))
 }
-
-///|
-let lim_im_ubound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_IM_UBOUND")
 
 ///|
 /// `LIM_IM_UBOUND`
 pub fn lim_im_ubound() -> @kernel.Thm {
-  lim_im_ubound_c.get()
+  thm_store.get("LIM_IM_UBOUND")
 }
 
 ///|
@@ -1286,16 +1109,13 @@ fn step_62() -> Unit raise {
   let t336 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t335, t334, t333, t332]), @topology.lim_component_lbound()))
   let t331 = @tactics.repeat_tac(@tactics.strip_tac)
   let t338 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@complexes.im_def()])), t331), t336), t337)
-  lim_im_lbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Im(f(x)), net) → b <= Im(l)"), t338))
+  thm_store.set("LIM_IM_LBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Im(f(x)), net) → b <= Im(l)"), t338))
 }
-
-///|
-let lim_im_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_IM_LBOUND")
 
 ///|
 /// `LIM_IM_LBOUND`
 pub fn lim_im_lbound() -> @kernel.Thm {
-  lim_im_lbound_c.get()
+  thm_store.get("LIM_IM_LBOUND")
 }
 
 ///|
@@ -1539,16 +1359,13 @@ fn step_63() -> Unit raise {
   }), t346), t347), t348), @tactics.strip_tac), t349), t350), @tactics.disj2_tac), t351), t352)])
   let t339 = @class.asm_cases_tac(@term_syntax.parse_term("∀ e : Real, real_of_num(0) < e → (∃ z : Cart[Real, N], norm(z - (a : Cart[Real, N])) < e && !(z == a) && (f : (Cart[Real, N]) -> Cart[Real, 2])(z) == Cx(real_of_num(0)))"))
   let t527 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t339), t353), t357), t393), t394), t449), t450), t451), @tactics.conj_tac), t452), t453), @tactics.strip_tac), t454), t455), t462), t463), t464), t468), t477), t478), t479), t486), @tactics.ants_tac), t487), t494), t495), t502), t503), t504), @tactics.conj_tac), t526)
-  lim_complex_inv_nondegenerate_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ l : Cart[Real, 2], 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(a, s) && (open : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (continuous_on : ((Cart[Real, N]) -> Cart[Real, 2], (Cart[Real, N]) -> Bool) -> Bool)(f, (DELETE : ((Cart[Real, N]) -> Bool, Cart[Real, N], Cart[Real, N]) -> Bool)(s, a)) && (op_minus_minus_gt : ((Cart[Real, N]) -> Cart[Real, 2], Cart[Real, 2], Net[Cart[Real, N]]) -> Bool)((o : ((Cart[Real, 2]) -> Cart[Real, 2], (Cart[Real, N]) -> Cart[Real, 2], Cart[Real, N]) -> Cart[Real, 2])(inv, f), l, (at : (Cart[Real, N]) -> Net[Cart[Real, N]])(a)) → (∃ t : (Cart[Real, N]) -> Bool, (open : ((Cart[Real, N]) -> Bool) -> Bool)(t) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(t, s) && ((∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (DELETE : ((Cart[Real, N]) -> Bool, Cart[Real, N], Cart[Real, N]) -> Bool)(t, a)) → f(x) == Cx(real_of_num(0))) && l == Cx(real_of_num(0)) || (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (DELETE : ((Cart[Real, N]) -> Bool, Cart[Real, N], Cart[Real, N]) -> Bool)(t, a)) → !(f(x) == Cx(real_of_num(0))))))"), t527))
+  thm_store.set("LIM_COMPLEX_INV_NONDEGENERATE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ l : Cart[Real, 2], 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(a, s) && (open : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (continuous_on : ((Cart[Real, N]) -> Cart[Real, 2], (Cart[Real, N]) -> Bool) -> Bool)(f, (DELETE : ((Cart[Real, N]) -> Bool, Cart[Real, N], Cart[Real, N]) -> Bool)(s, a)) && (op_minus_minus_gt : ((Cart[Real, N]) -> Cart[Real, 2], Cart[Real, 2], Net[Cart[Real, N]]) -> Bool)((o : ((Cart[Real, 2]) -> Cart[Real, 2], (Cart[Real, N]) -> Cart[Real, 2], Cart[Real, N]) -> Cart[Real, 2])(inv, f), l, (at : (Cart[Real, N]) -> Net[Cart[Real, N]])(a)) → (∃ t : (Cart[Real, N]) -> Bool, (open : ((Cart[Real, N]) -> Bool) -> Bool)(t) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(t, s) && ((∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (DELETE : ((Cart[Real, N]) -> Bool, Cart[Real, N], Cart[Real, N]) -> Bool)(t, a)) → f(x) == Cx(real_of_num(0))) && l == Cx(real_of_num(0)) || (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (DELETE : ((Cart[Real, N]) -> Bool, Cart[Real, N], Cart[Real, N]) -> Bool)(t, a)) → !(f(x) == Cx(real_of_num(0))))))"), t527))
 }
-
-///|
-let lim_complex_inv_nondegenerate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_COMPLEX_INV_NONDEGENERATE")
 
 ///|
 /// `LIM_COMPLEX_INV_NONDEGENERATE`
 pub fn lim_complex_inv_nondegenerate() -> @kernel.Thm {
-  lim_complex_inv_nondegenerate_c.get()
+  thm_store.get("LIM_COMPLEX_INV_NONDEGENERATE")
 }
 
 ///|
@@ -1564,16 +1381,13 @@ fn step_64() -> Unit raise {
   let t529 = @simp.asm_rewrite_tac(@list.List([]))
   let t528 = @tactics.match_mp_tac(@topology.series_linear())
   let t535 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t528), t529), t533), t534)
-  series_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, sums(f, l, s) → sums((x : Num) => c * f(x), c * l, s)"), t535))
+  thm_store.set("SERIES_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, sums(f, l, s) → sums((x : Num) => c * f(x), c * l, s)"), t535))
 }
-
-///|
-let series_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_COMPLEX_LMUL")
 
 ///|
 /// `SERIES_COMPLEX_LMUL`
 pub fn series_complex_lmul() -> @kernel.Thm {
-  series_complex_lmul_c.get()
+  thm_store.get("SERIES_COMPLEX_LMUL")
 }
 
 ///|
@@ -1581,32 +1395,26 @@ pub fn series_complex_lmul() -> @kernel.Thm {
 fn step_65() -> Unit raise {
   let t536 = @simp.rewrite_tac(@list.List([series_complex_lmul()]))
   let t537 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()])), t536)
-  series_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, sums(f, l, s) → sums((x : Num) => f(x) * c, l * c, s)"), t537))
+  thm_store.set("SERIES_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, sums(f, l, s) → sums((x : Num) => f(x) * c, l * c, s)"), t537))
 }
-
-///|
-let series_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_COMPLEX_RMUL")
 
 ///|
 /// `SERIES_COMPLEX_RMUL`
 pub fn series_complex_rmul() -> @kernel.Thm {
-  series_complex_rmul_c.get()
+  thm_store.get("SERIES_COMPLEX_RMUL")
 }
 
 ///|
 /// SERIES_COMPLEX_DIV
 fn step_66() -> Unit raise {
   let t538 = @simp.rewrite_tac(@list.List([@complexes.complex_div(), series_complex_rmul()]))
-  series_complex_div_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, sums(f, l, s) → sums((x : Num) => f(x) / c, l / c, s)"), t538))
+  thm_store.set("SERIES_COMPLEX_DIV", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, sums(f, l, s) → sums((x : Num) => f(x) / c, l / c, s)"), t538))
 }
-
-///|
-let series_complex_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_COMPLEX_DIV")
 
 ///|
 /// `SERIES_COMPLEX_DIV`
 pub fn series_complex_div() -> @kernel.Thm {
-  series_complex_div_c.get()
+  thm_store.get("SERIES_COMPLEX_DIV")
 }
 
 ///|
@@ -1614,16 +1422,13 @@ pub fn series_complex_div() -> @kernel.Thm {
 fn step_67() -> Unit raise {
   let t539 = @meson.meson_tac(@list.List([series_complex_lmul()]))
   let t540 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.summable()])), t539)
-  summable_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, summable(s, f) → summable(s, (x : Num) => c * f(x))"), t540))
+  thm_store.set("SUMMABLE_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, summable(s, f) → summable(s, (x : Num) => c * f(x))"), t540))
 }
-
-///|
-let summable_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_COMPLEX_LMUL")
 
 ///|
 /// `SUMMABLE_COMPLEX_LMUL`
 pub fn summable_complex_lmul() -> @kernel.Thm {
-  summable_complex_lmul_c.get()
+  thm_store.get("SUMMABLE_COMPLEX_LMUL")
 }
 
 ///|
@@ -1631,16 +1436,13 @@ pub fn summable_complex_lmul() -> @kernel.Thm {
 fn step_68() -> Unit raise {
   let t541 = @meson.meson_tac(@list.List([series_complex_rmul()]))
   let t542 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.summable()])), t541)
-  summable_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, summable(s, f) → summable(s, (x : Num) => f(x) * c)"), t542))
+  thm_store.set("SUMMABLE_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, summable(s, f) → summable(s, (x : Num) => f(x) * c)"), t542))
 }
-
-///|
-let summable_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_COMPLEX_RMUL")
 
 ///|
 /// `SUMMABLE_COMPLEX_RMUL`
 pub fn summable_complex_rmul() -> @kernel.Thm {
-  summable_complex_rmul_c.get()
+  thm_store.get("SUMMABLE_COMPLEX_RMUL")
 }
 
 ///|
@@ -1648,16 +1450,13 @@ pub fn summable_complex_rmul() -> @kernel.Thm {
 fn step_69() -> Unit raise {
   let t543 = @meson.meson_tac(@list.List([series_complex_div()]))
   let t544 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.summable()])), t543)
-  summable_complex_div_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, summable(s, f) → summable(s, (x : Num) => f(x) / c)"), t544))
+  thm_store.set("SUMMABLE_COMPLEX_DIV", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Num) -> Bool, summable(s, f) → summable(s, (x : Num) => f(x) / c)"), t544))
 }
-
-///|
-let summable_complex_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_COMPLEX_DIV")
 
 ///|
 /// `SUMMABLE_COMPLEX_DIV`
 pub fn summable_complex_div() -> @kernel.Thm {
-  summable_complex_div_c.get()
+  thm_store.get("SUMMABLE_COMPLEX_DIV")
 }
 
 ///|
@@ -1665,16 +1464,13 @@ pub fn summable_complex_div() -> @kernel.Thm {
 fn step_70() -> Unit raise {
   let t545 = @simp.rewrite_tac(@list.List([@complexes.bilinear_complex_mul()]))
   let t546 = @tactics.then_tac(@tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("complex_mul"), @topology.series_bilinear())), t545)
-  series_complex_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, 2], ∀ y : (Num) -> Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], sums(x, a, from(0)) && sums(y, b, from(0)) && (summable(from(0), (n : Num) => lift(norm(x(n)))) || summable(from(0), (n : Num) => lift(norm(y(n))))) → sums((n : Num) => vsum(op_dot_dot(0, n), (i : Num) => x(i) * y(n - i)), a * b, from(0))"), t546))
+  thm_store.set("SERIES_COMPLEX_MUL", @tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, 2], ∀ y : (Num) -> Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], sums(x, a, from(0)) && sums(y, b, from(0)) && (summable(from(0), (n : Num) => lift(norm(x(n)))) || summable(from(0), (n : Num) => lift(norm(y(n))))) → sums((n : Num) => vsum(op_dot_dot(0, n), (i : Num) => x(i) * y(n - i)), a * b, from(0))"), t546))
 }
-
-///|
-let series_complex_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_COMPLEX_MUL")
 
 ///|
 /// `SERIES_COMPLEX_MUL`
 pub fn series_complex_mul() -> @kernel.Thm {
-  series_complex_mul_c.get()
+  thm_store.get("SERIES_COMPLEX_MUL")
 }
 
 ///|
@@ -1682,16 +1478,13 @@ pub fn series_complex_mul() -> @kernel.Thm {
 fn step_71() -> Unit raise {
   let t547 = @simp.rewrite_tac(@list.List([@complexes.bilinear_complex_mul()]))
   let t548 = @tactics.then_tac(@tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("complex_mul"), @topology.series_bilinear_unique())), t547)
-  series_complex_mul_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, 2], ∀ y : (Num) -> Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], sums(x, a, from(0)) && sums(y, b, from(0)) && sums((n : Num) => vsum(op_dot_dot(0, n), (i : Num) => x(i) * y(n - i)), c, from(0)) → a * b == c"), t548))
+  thm_store.set("SERIES_COMPLEX_MUL_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, 2], ∀ y : (Num) -> Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], sums(x, a, from(0)) && sums(y, b, from(0)) && sums((n : Num) => vsum(op_dot_dot(0, n), (i : Num) => x(i) * y(n - i)), c, from(0)) → a * b == c"), t548))
 }
-
-///|
-let series_complex_mul_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_COMPLEX_MUL_UNIQUE")
 
 ///|
 /// `SERIES_COMPLEX_MUL_UNIQUE`
 pub fn series_complex_mul_unique() -> @kernel.Thm {
-  series_complex_mul_unique_c.get()
+  thm_store.get("SERIES_COMPLEX_MUL_UNIQUE")
 }
 
 ///|
@@ -1699,16 +1492,13 @@ pub fn series_complex_mul_unique() -> @kernel.Thm {
 fn step_72() -> Unit raise {
   let t549 = @simp.rewrite_tac(@list.List([@complexes.bilinear_complex_mul()]))
   let t550 = @tactics.then_tac(@tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("complex_mul"), @topology.summable_bilinear_left())), t549)
-  summable_complex_mul_left_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, 2], ∀ y : (Num) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, ∀ p : Num, summable(from(m), (n : Num) => lift(norm(x(n)))) && summable(from(n), y) → summable(from(p), (n : Num) => vsum(op_dot_dot(0, n), (i : Num) => x(i) * y(n - i)))"), t550))
+  thm_store.set("SUMMABLE_COMPLEX_MUL_LEFT", @tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, 2], ∀ y : (Num) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, ∀ p : Num, summable(from(m), (n : Num) => lift(norm(x(n)))) && summable(from(n), y) → summable(from(p), (n : Num) => vsum(op_dot_dot(0, n), (i : Num) => x(i) * y(n - i)))"), t550))
 }
-
-///|
-let summable_complex_mul_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_COMPLEX_MUL_LEFT")
 
 ///|
 /// `SUMMABLE_COMPLEX_MUL_LEFT`
 pub fn summable_complex_mul_left() -> @kernel.Thm {
-  summable_complex_mul_left_c.get()
+  thm_store.get("SUMMABLE_COMPLEX_MUL_LEFT")
 }
 
 ///|
@@ -1716,112 +1506,91 @@ pub fn summable_complex_mul_left() -> @kernel.Thm {
 fn step_73() -> Unit raise {
   let t551 = @simp.rewrite_tac(@list.List([@complexes.bilinear_complex_mul()]))
   let t552 = @tactics.then_tac(@tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("complex_mul"), @topology.summable_bilinear_right())), t551)
-  summable_complex_mul_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, 2], ∀ y : (Num) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, ∀ p : Num, summable(from(m), x) && summable(from(n), (n : Num) => lift(norm(y(n)))) → summable(from(p), (n : Num) => vsum(op_dot_dot(0, n), (i : Num) => x(i) * y(n - i)))"), t552))
+  thm_store.set("SUMMABLE_COMPLEX_MUL_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, 2], ∀ y : (Num) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, ∀ p : Num, summable(from(m), x) && summable(from(n), (n : Num) => lift(norm(y(n)))) → summable(from(p), (n : Num) => vsum(op_dot_dot(0, n), (i : Num) => x(i) * y(n - i)))"), t552))
 }
-
-///|
-let summable_complex_mul_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_COMPLEX_MUL_RIGHT")
 
 ///|
 /// `SUMMABLE_COMPLEX_MUL_RIGHT`
 pub fn summable_complex_mul_right() -> @kernel.Thm {
-  summable_complex_mul_right_c.get()
+  thm_store.get("SUMMABLE_COMPLEX_MUL_RIGHT")
 }
 
 ///|
 /// CONTINUOUS_COMPLEX_MUL
 fn step_74() -> Unit raise {
   let t553 = @simp.simp_tac(@list.List([@topology.continuous(), lim_complex_mul()]))
-  continuous_complex_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], continuous(f, net) && continuous(g, net) → continuous((x : _) => f(x) * g(x), net)"), t553))
+  thm_store.set("CONTINUOUS_COMPLEX_MUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], continuous(f, net) && continuous(g, net) → continuous((x : _) => f(x) * g(x), net)"), t553))
 }
-
-///|
-let continuous_complex_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_COMPLEX_MUL")
 
 ///|
 /// `CONTINUOUS_COMPLEX_MUL`
 pub fn continuous_complex_mul() -> @kernel.Thm {
-  continuous_complex_mul_c.get()
+  thm_store.get("CONTINUOUS_COMPLEX_MUL")
 }
 
 ///|
 /// CONTINUOUS_COMPLEX_LMUL
 fn step_75() -> Unit raise {
   let t554 = @simp.simp_tac(@list.List([continuous_complex_mul(), @topology.continuous_const()]))
-  continuous_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ f : (_) -> Cart[Real, 2], ∀ net : Net[_], continuous(f, net) → continuous((x : _) => c * f(x), net)"), t554))
+  thm_store.set("CONTINUOUS_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ f : (_) -> Cart[Real, 2], ∀ net : Net[_], continuous(f, net) → continuous((x : _) => c * f(x), net)"), t554))
 }
-
-///|
-let continuous_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_COMPLEX_LMUL")
 
 ///|
 /// `CONTINUOUS_COMPLEX_LMUL`
 pub fn continuous_complex_lmul() -> @kernel.Thm {
-  continuous_complex_lmul_c.get()
+  thm_store.get("CONTINUOUS_COMPLEX_LMUL")
 }
 
 ///|
 /// CONTINUOUS_COMPLEX_RMUL
 fn step_76() -> Unit raise {
   let t555 = @simp.simp_tac(@list.List([continuous_complex_mul(), @topology.continuous_const()]))
-  continuous_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ f : (_) -> Cart[Real, 2], ∀ net : Net[_], continuous(f, net) → continuous((x : _) => f(x) * c, net)"), t555))
+  thm_store.set("CONTINUOUS_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ f : (_) -> Cart[Real, 2], ∀ net : Net[_], continuous(f, net) → continuous((x : _) => f(x) * c, net)"), t555))
 }
-
-///|
-let continuous_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_COMPLEX_RMUL")
 
 ///|
 /// `CONTINUOUS_COMPLEX_RMUL`
 pub fn continuous_complex_rmul() -> @kernel.Thm {
-  continuous_complex_rmul_c.get()
+  thm_store.get("CONTINUOUS_COMPLEX_RMUL")
 }
 
 ///|
 /// CONTINUOUS_COMPLEX_INV
 fn step_77() -> Unit raise {
   let t556 = @simp.simp_tac(@list.List([@topology.continuous(), lim_complex_inv()]))
-  continuous_complex_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], continuous(f, net) && !(f(netlimit(net)) == Cx(real_of_num(0))) → continuous((x : _) => inv(f(x)), net)"), t556))
+  thm_store.set("CONTINUOUS_COMPLEX_INV", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], continuous(f, net) && !(f(netlimit(net)) == Cx(real_of_num(0))) → continuous((x : _) => inv(f(x)), net)"), t556))
 }
-
-///|
-let continuous_complex_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_COMPLEX_INV")
 
 ///|
 /// `CONTINUOUS_COMPLEX_INV`
 pub fn continuous_complex_inv() -> @kernel.Thm {
-  continuous_complex_inv_c.get()
+  thm_store.get("CONTINUOUS_COMPLEX_INV")
 }
 
 ///|
 /// CONTINUOUS_COMPLEX_DIV
 fn step_78() -> Unit raise {
   let t557 = @simp.simp_tac(@list.List([@topology.continuous(), lim_complex_div()]))
-  continuous_complex_div_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], continuous(f, net) && continuous(g, net) && !(g(netlimit(net)) == Cx(real_of_num(0))) → continuous((x : _) => f(x) / g(x), net)"), t557))
+  thm_store.set("CONTINUOUS_COMPLEX_DIV", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], continuous(f, net) && continuous(g, net) && !(g(netlimit(net)) == Cx(real_of_num(0))) → continuous((x : _) => f(x) / g(x), net)"), t557))
 }
-
-///|
-let continuous_complex_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_COMPLEX_DIV")
 
 ///|
 /// `CONTINUOUS_COMPLEX_DIV`
 pub fn continuous_complex_div() -> @kernel.Thm {
-  continuous_complex_div_c.get()
+  thm_store.get("CONTINUOUS_COMPLEX_DIV")
 }
 
 ///|
 /// CONTINUOUS_COMPLEX_POW
 fn step_79() -> Unit raise {
   let t558 = @simp.simp_tac(@list.List([@topology.continuous(), lim_complex_pow()]))
-  continuous_complex_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ n : Num, continuous(f, net) → continuous((x : _) => pow(f(x), n), net)"), t558))
+  thm_store.set("CONTINUOUS_COMPLEX_POW", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ n : Num, continuous(f, net) → continuous((x : _) => pow(f(x), n), net)"), t558))
 }
-
-///|
-let continuous_complex_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_COMPLEX_POW")
 
 ///|
 /// `CONTINUOUS_COMPLEX_POW`
 pub fn continuous_complex_pow() -> @kernel.Thm {
-  continuous_complex_pow_c.get()
+  thm_store.get("CONTINUOUS_COMPLEX_POW")
 }
 
 ///|
@@ -1831,80 +1600,65 @@ fn step_80() -> Unit raise {
   let t560 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t559 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
   let t562 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t559), t560), t561)
-  continuous_cproduct_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, N]], ∀ f : (A, Cart[Real, N]) -> Cart[Real, 2], ∀ k : (A) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → continuous(f(i), net)) → continuous((z : Cart[Real, N]) => cproduct(k, (i : A) => f(i, z)), net)"), t562))
+  thm_store.set("CONTINUOUS_CPRODUCT", @tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, N]], ∀ f : (A, Cart[Real, N]) -> Cart[Real, 2], ∀ k : (A) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → continuous(f(i), net)) → continuous((z : Cart[Real, N]) => cproduct(k, (i : A) => f(i, z)), net)"), t562))
 }
-
-///|
-let continuous_cproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_CPRODUCT")
 
 ///|
 /// `CONTINUOUS_CPRODUCT`
 pub fn continuous_cproduct() -> @kernel.Thm {
-  continuous_cproduct_c.get()
+  thm_store.get("CONTINUOUS_CPRODUCT")
 }
 
 ///|
 /// CONTINUOUS_COMPLEX_INV_WITHIN
 fn step_81() -> Unit raise {
   let t563 = @meson.meson_tac(@list.List([continuous_complex_inv(), @topology.continuous_trivial_limit(), @topology.netlimit_within()]))
-  continuous_complex_inv_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, ∀ a : Cart[Real, _], continuous(f, within(at(a), s)) && !(f(a) == Cx(real_of_num(0))) → continuous((x : Cart[Real, _]) => inv(f(x)), within(at(a), s))"), t563))
+  thm_store.set("CONTINUOUS_COMPLEX_INV_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, ∀ a : Cart[Real, _], continuous(f, within(at(a), s)) && !(f(a) == Cx(real_of_num(0))) → continuous((x : Cart[Real, _]) => inv(f(x)), within(at(a), s))"), t563))
 }
-
-///|
-let continuous_complex_inv_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_COMPLEX_INV_WITHIN")
 
 ///|
 /// `CONTINUOUS_COMPLEX_INV_WITHIN`
 pub fn continuous_complex_inv_within() -> @kernel.Thm {
-  continuous_complex_inv_within_c.get()
+  thm_store.get("CONTINUOUS_COMPLEX_INV_WITHIN")
 }
 
 ///|
 /// CONTINUOUS_COMPLEX_INV_AT
 fn step_82() -> Unit raise {
   let t564 = @simp.simp_tac(@list.List([continuous_complex_inv(), @topology.netlimit_at()]))
-  continuous_complex_inv_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ a : Cart[Real, _], continuous(f, at(a)) && !(f(a) == Cx(real_of_num(0))) → continuous((x : Cart[Real, _]) => inv(f(x)), at(a))"), t564))
+  thm_store.set("CONTINUOUS_COMPLEX_INV_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ a : Cart[Real, _], continuous(f, at(a)) && !(f(a) == Cx(real_of_num(0))) → continuous((x : Cart[Real, _]) => inv(f(x)), at(a))"), t564))
 }
-
-///|
-let continuous_complex_inv_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_COMPLEX_INV_AT")
 
 ///|
 /// `CONTINUOUS_COMPLEX_INV_AT`
 pub fn continuous_complex_inv_at() -> @kernel.Thm {
-  continuous_complex_inv_at_c.get()
+  thm_store.get("CONTINUOUS_COMPLEX_INV_AT")
 }
 
 ///|
 /// CONTINUOUS_COMPLEX_DIV_WITHIN
 fn step_83() -> Unit raise {
   let t565 = @meson.meson_tac(@list.List([continuous_complex_div(), @topology.continuous_trivial_limit(), @topology.netlimit_within()]))
-  continuous_complex_div_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ g : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, ∀ a : Cart[Real, _], continuous(f, within(at(a), s)) && continuous(g, within(at(a), s)) && !(g(a) == Cx(real_of_num(0))) → continuous((x : Cart[Real, _]) => f(x) / g(x), within(at(a), s))"), t565))
+  thm_store.set("CONTINUOUS_COMPLEX_DIV_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ g : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, ∀ a : Cart[Real, _], continuous(f, within(at(a), s)) && continuous(g, within(at(a), s)) && !(g(a) == Cx(real_of_num(0))) → continuous((x : Cart[Real, _]) => f(x) / g(x), within(at(a), s))"), t565))
 }
-
-///|
-let continuous_complex_div_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_COMPLEX_DIV_WITHIN")
 
 ///|
 /// `CONTINUOUS_COMPLEX_DIV_WITHIN`
 pub fn continuous_complex_div_within() -> @kernel.Thm {
-  continuous_complex_div_within_c.get()
+  thm_store.get("CONTINUOUS_COMPLEX_DIV_WITHIN")
 }
 
 ///|
 /// CONTINUOUS_COMPLEX_DIV_AT
 fn step_84() -> Unit raise {
   let t566 = @simp.simp_tac(@list.List([continuous_complex_div(), @topology.netlimit_at()]))
-  continuous_complex_div_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ g : (Cart[Real, _]) -> Cart[Real, 2], ∀ a : Cart[Real, _], continuous(f, at(a)) && continuous(g, at(a)) && !(g(a) == Cx(real_of_num(0))) → continuous((x : Cart[Real, _]) => f(x) / g(x), at(a))"), t566))
+  thm_store.set("CONTINUOUS_COMPLEX_DIV_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ g : (Cart[Real, _]) -> Cart[Real, 2], ∀ a : Cart[Real, _], continuous(f, at(a)) && continuous(g, at(a)) && !(g(a) == Cx(real_of_num(0))) → continuous((x : Cart[Real, _]) => f(x) / g(x), at(a))"), t566))
 }
-
-///|
-let continuous_complex_div_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_COMPLEX_DIV_AT")
 
 ///|
 /// `CONTINUOUS_COMPLEX_DIV_AT`
 pub fn continuous_complex_div_at() -> @kernel.Thm {
-  continuous_complex_div_at_c.get()
+  thm_store.get("CONTINUOUS_COMPLEX_DIV_AT")
 }
 
 ///|
@@ -1912,16 +1666,13 @@ pub fn continuous_complex_div_at() -> @kernel.Thm {
 fn step_85() -> Unit raise {
   let t567 = @simp.simp_tac(@list.List([continuous_complex_mul()]))
   let t568 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous_on_eq_continuous_within()])), t567)
-  continuous_on_complex_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ g : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, continuous_on(f, s) && continuous_on(g, s) → continuous_on((x : Cart[Real, _]) => f(x) * g(x), s)"), t568))
+  thm_store.set("CONTINUOUS_ON_COMPLEX_MUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ g : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, continuous_on(f, s) && continuous_on(g, s) → continuous_on((x : Cart[Real, _]) => f(x) * g(x), s)"), t568))
 }
-
-///|
-let continuous_on_complex_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_COMPLEX_MUL")
 
 ///|
 /// `CONTINUOUS_ON_COMPLEX_MUL`
 pub fn continuous_on_complex_mul() -> @kernel.Thm {
-  continuous_on_complex_mul_c.get()
+  thm_store.get("CONTINUOUS_ON_COMPLEX_MUL")
 }
 
 ///|
@@ -1929,16 +1680,13 @@ pub fn continuous_on_complex_mul() -> @kernel.Thm {
 fn step_86() -> Unit raise {
   let t569 = @simp.simp_tac(@list.List([lim_complex_mul(), @topology.lim_const()]))
   let t570 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous_on_v1()])), t569)
-  continuous_on_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => (c : Cart[Real, 2]) * f(x), s)"), t570))
+  thm_store.set("CONTINUOUS_ON_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => (c : Cart[Real, 2]) * f(x), s)"), t570))
 }
-
-///|
-let continuous_on_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_COMPLEX_LMUL")
 
 ///|
 /// `CONTINUOUS_ON_COMPLEX_LMUL`
 pub fn continuous_on_complex_lmul() -> @kernel.Thm {
-  continuous_on_complex_lmul_c.get()
+  thm_store.get("CONTINUOUS_ON_COMPLEX_LMUL")
 }
 
 ///|
@@ -1946,32 +1694,26 @@ pub fn continuous_on_complex_lmul() -> @kernel.Thm {
 fn step_87() -> Unit raise {
   let t571 = @simp.simp_tac(@list.List([lim_complex_mul(), @topology.lim_const()]))
   let t572 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous_on_v1()])), t571)
-  continuous_on_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => f(x) * (c : Cart[Real, 2]), s)"), t572))
+  thm_store.set("CONTINUOUS_ON_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => f(x) * (c : Cart[Real, 2]), s)"), t572))
 }
-
-///|
-let continuous_on_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_COMPLEX_RMUL")
 
 ///|
 /// `CONTINUOUS_ON_COMPLEX_RMUL`
 pub fn continuous_on_complex_rmul() -> @kernel.Thm {
-  continuous_on_complex_rmul_c.get()
+  thm_store.get("CONTINUOUS_ON_COMPLEX_RMUL")
 }
 
 ///|
 /// CONTINUOUS_ON_COMPLEX_INV
 fn step_88() -> Unit raise {
   let t573 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_complex_inv_within()]))
-  continuous_on_complex_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], continuous_on(f, (s : (Cart[Real, N]) -> Bool)) && (∀ x : Cart[Real, N], IN(x, s) → !(f(x) == Cx(real_of_num(0)))) → continuous_on((x : Cart[Real, N]) => inv(f(x)), s)"), t573))
+  thm_store.set("CONTINUOUS_ON_COMPLEX_INV", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], continuous_on(f, (s : (Cart[Real, N]) -> Bool)) && (∀ x : Cart[Real, N], IN(x, s) → !(f(x) == Cx(real_of_num(0)))) → continuous_on((x : Cart[Real, N]) => inv(f(x)), s)"), t573))
 }
-
-///|
-let continuous_on_complex_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_COMPLEX_INV")
 
 ///|
 /// `CONTINUOUS_ON_COMPLEX_INV`
 pub fn continuous_on_complex_inv() -> @kernel.Thm {
-  continuous_on_complex_inv_c.get()
+  thm_store.get("CONTINUOUS_ON_COMPLEX_INV")
 }
 
 ///|
@@ -1979,48 +1721,39 @@ pub fn continuous_on_complex_inv() -> @kernel.Thm {
 fn step_89() -> Unit raise {
   let t574 = @simp.simp_tac(@list.List([continuous_complex_div_within()]))
   let t575 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous_on_eq_continuous_within()])), t574)
-  continuous_on_complex_div_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ g : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, continuous_on(f, s) && continuous_on(g, s) && (∀ x : Cart[Real, _], IN(x, s) → !(g(x) == Cx(real_of_num(0)))) → continuous_on((x : Cart[Real, _]) => f(x) / g(x), s)"), t575))
+  thm_store.set("CONTINUOUS_ON_COMPLEX_DIV", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ g : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, continuous_on(f, s) && continuous_on(g, s) && (∀ x : Cart[Real, _], IN(x, s) → !(g(x) == Cx(real_of_num(0)))) → continuous_on((x : Cart[Real, _]) => f(x) / g(x), s)"), t575))
 }
-
-///|
-let continuous_on_complex_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_COMPLEX_DIV")
 
 ///|
 /// `CONTINUOUS_ON_COMPLEX_DIV`
 pub fn continuous_on_complex_div() -> @kernel.Thm {
-  continuous_on_complex_div_c.get()
+  thm_store.get("CONTINUOUS_ON_COMPLEX_DIV")
 }
 
 ///|
 /// CONTINUOUS_ON_COMPLEX_POW
 fn step_90() -> Unit raise {
   let t576 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_complex_pow()]))
-  continuous_on_complex_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ n : Num, ∀ s : (Cart[Real, _]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, _]) => pow(f(x), n), s)"), t576))
+  thm_store.set("CONTINUOUS_ON_COMPLEX_POW", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ n : Num, ∀ s : (Cart[Real, _]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, _]) => pow(f(x), n), s)"), t576))
 }
-
-///|
-let continuous_on_complex_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_COMPLEX_POW")
 
 ///|
 /// `CONTINUOUS_ON_COMPLEX_POW`
 pub fn continuous_on_complex_pow() -> @kernel.Thm {
-  continuous_on_complex_pow_c.get()
+  thm_store.get("CONTINUOUS_ON_COMPLEX_POW")
 }
 
 ///|
 /// CONTINUOUS_ON_CPRODUCT
 fn step_91() -> Unit raise {
   let t577 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_cproduct()]))
-  continuous_on_cproduct_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A, Cart[Real, _]) -> Cart[Real, 2], ∀ k : (A) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → continuous_on(f(i), s)) → continuous_on((z : Cart[Real, _]) => cproduct(k, (i : A) => f(i, z)), s)"), t577))
+  thm_store.set("CONTINUOUS_ON_CPRODUCT", @tactics.prove(@term_syntax.parse_term("∀ f : (A, Cart[Real, _]) -> Cart[Real, 2], ∀ k : (A) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → continuous_on(f(i), s)) → continuous_on((z : Cart[Real, _]) => cproduct(k, (i : A) => f(i, z)), s)"), t577))
 }
-
-///|
-let continuous_on_cproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_CPRODUCT")
 
 ///|
 /// `CONTINUOUS_ON_CPRODUCT`
 pub fn continuous_on_cproduct() -> @kernel.Thm {
-  continuous_on_cproduct_c.get()
+  thm_store.get("CONTINUOUS_ON_CPRODUCT")
 }
 
 ///|
@@ -2032,16 +1765,13 @@ fn step_92() -> Unit raise {
   let t580 = @term_syntax.parse_term("(g : (Cart[Real, N]) -> Cart[Real, 2])")
   let t581 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Cart[Real, N]) -> Cart[Real, 2])"), t580, t579, t578]), @topology.bilinear_uniformly_continuous_on_compose()))
   let t583 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t581), t582)
-  uniformly_continuous_on_complex_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, uniformly_continuous_on(f, s) && uniformly_continuous_on(g, s) && bounded(IMAGE(f, s)) && bounded(IMAGE(g, s)) → uniformly_continuous_on((x : Cart[Real, N]) => f(x) * g(x), s)"), t583))
+  thm_store.set("UNIFORMLY_CONTINUOUS_ON_COMPLEX_MUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, uniformly_continuous_on(f, s) && uniformly_continuous_on(g, s) && bounded(IMAGE(f, s)) && bounded(IMAGE(g, s)) → uniformly_continuous_on((x : Cart[Real, N]) => f(x) * g(x), s)"), t583))
 }
-
-///|
-let uniformly_continuous_on_complex_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIFORMLY_CONTINUOUS_ON_COMPLEX_MUL")
 
 ///|
 /// `UNIFORMLY_CONTINUOUS_ON_COMPLEX_MUL`
 pub fn uniformly_continuous_on_complex_mul() -> @kernel.Thm {
-  uniformly_continuous_on_complex_mul_c.get()
+  thm_store.get("UNIFORMLY_CONTINUOUS_ON_COMPLEX_MUL")
 }
 
 ///|
@@ -2061,16 +1791,13 @@ fn step_93() -> Unit raise {
     })(t590(x591))
   })
   let t594 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t592), t593)
-  uniformly_continuous_on_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, uniformly_continuous_on(f, s) → uniformly_continuous_on((x : Cart[Real, N]) => c * f(x), s)"), t594))
+  thm_store.set("UNIFORMLY_CONTINUOUS_ON_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, uniformly_continuous_on(f, s) → uniformly_continuous_on((x : Cart[Real, N]) => c * f(x), s)"), t594))
 }
-
-///|
-let uniformly_continuous_on_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIFORMLY_CONTINUOUS_ON_COMPLEX_LMUL")
 
 ///|
 /// `UNIFORMLY_CONTINUOUS_ON_COMPLEX_LMUL`
 pub fn uniformly_continuous_on_complex_lmul() -> @kernel.Thm {
-  uniformly_continuous_on_complex_lmul_c.get()
+  thm_store.get("UNIFORMLY_CONTINUOUS_ON_COMPLEX_LMUL")
 }
 
 ///|
@@ -2078,16 +1805,13 @@ pub fn uniformly_continuous_on_complex_lmul() -> @kernel.Thm {
 fn step_94() -> Unit raise {
   let t595 = @simp.rewrite_tac(@list.List([uniformly_continuous_on_complex_lmul()]))
   let t596 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()])), t595)
-  uniformly_continuous_on_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, uniformly_continuous_on(f, s) → uniformly_continuous_on((x : Cart[Real, N]) => f(x) * c, s)"), t596))
+  thm_store.set("UNIFORMLY_CONTINUOUS_ON_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, uniformly_continuous_on(f, s) → uniformly_continuous_on((x : Cart[Real, N]) => f(x) * c, s)"), t596))
 }
-
-///|
-let uniformly_continuous_on_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIFORMLY_CONTINUOUS_ON_COMPLEX_RMUL")
 
 ///|
 /// `UNIFORMLY_CONTINUOUS_ON_COMPLEX_RMUL`
 pub fn uniformly_continuous_on_complex_rmul() -> @kernel.Thm {
-  uniformly_continuous_on_complex_rmul_c.get()
+  thm_store.get("UNIFORMLY_CONTINUOUS_ON_COMPLEX_RMUL")
 }
 
 ///|
@@ -2164,48 +1888,39 @@ pub fn lim_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 fn step_97() -> Unit raise {
   let t620 = @meson.meson_tac(@list.List([@vectors.norm_arith(@term_syntax.parse_term("norm((a : Cart[Real, N]) - (b : Cart[Real, N])) < (d : Real) → abs(norm(a) - norm(b)) < d"))]))
   let t621 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous_at_v1(), @vectors.dist(), @equal.gsym(@complexes.cx_sub()), @complexes.complex_norm_cx()])), t620)
-  continuous_at_cx_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, N], continuous((z : Cart[Real, N]) => Cx(norm(z)), at(z))"), t621))
+  thm_store.set("CONTINUOUS_AT_CX_NORM", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, N], continuous((z : Cart[Real, N]) => Cx(norm(z)), at(z))"), t621))
 }
-
-///|
-let continuous_at_cx_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_AT_CX_NORM")
 
 ///|
 /// `CONTINUOUS_AT_CX_NORM`
 pub fn continuous_at_cx_norm() -> @kernel.Thm {
-  continuous_at_cx_norm_c.get()
+  thm_store.get("CONTINUOUS_AT_CX_NORM")
 }
 
 ///|
 /// CONTINUOUS_WITHIN_CX_NORM
 fn step_98() -> Unit raise {
   let t622 = @simp.simp_tac(@list.List([continuous_at_cx_norm(), @topology.continuous_at_within()]))
-  continuous_within_cx_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, continuous((z : Cart[Real, N]) => Cx(norm(z)), within(at(z), s))"), t622))
+  thm_store.set("CONTINUOUS_WITHIN_CX_NORM", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, continuous((z : Cart[Real, N]) => Cx(norm(z)), within(at(z), s))"), t622))
 }
-
-///|
-let continuous_within_cx_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_WITHIN_CX_NORM")
 
 ///|
 /// `CONTINUOUS_WITHIN_CX_NORM`
 pub fn continuous_within_cx_norm() -> @kernel.Thm {
-  continuous_within_cx_norm_c.get()
+  thm_store.get("CONTINUOUS_WITHIN_CX_NORM")
 }
 
 ///|
 /// CONTINUOUS_ON_CX_NORM
 fn step_99() -> Unit raise {
   let t623 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_within_cx_norm()]))
-  continuous_on_cx_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, continuous_on((z : Cart[Real, _]) => Cx(norm(z)), s)"), t623))
+  thm_store.set("CONTINUOUS_ON_CX_NORM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, continuous_on((z : Cart[Real, _]) => Cx(norm(z)), s)"), t623))
 }
-
-///|
-let continuous_on_cx_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_CX_NORM")
 
 ///|
 /// `CONTINUOUS_ON_CX_NORM`
 pub fn continuous_on_cx_norm() -> @kernel.Thm {
-  continuous_on_cx_norm_c.get()
+  thm_store.get("CONTINUOUS_ON_CX_NORM")
 }
 
 ///|
@@ -2214,48 +1929,39 @@ fn step_100() -> Unit raise {
   let t625 = @simp.rewrite_tac(@list.List([@vectors.linear(), @vectors.dot_radd(), @vectors.dot_rmul(), @complexes.cx_add(), @complexes.complex_cmul(), @complexes.cx_mul()]))
   let t624 = @tactics.match_mp_tac(@topology.linear_continuous_at())
   let t626 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t624), t625)
-  continuous_at_cx_dot_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, N], ∀ z : Cart[Real, N], continuous((z : Cart[Real, N]) => Cx(dot(c, z)), at(z))"), t626))
+  thm_store.set("CONTINUOUS_AT_CX_DOT", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, N], ∀ z : Cart[Real, N], continuous((z : Cart[Real, N]) => Cx(dot(c, z)), at(z))"), t626))
 }
-
-///|
-let continuous_at_cx_dot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_AT_CX_DOT")
 
 ///|
 /// `CONTINUOUS_AT_CX_DOT`
 pub fn continuous_at_cx_dot() -> @kernel.Thm {
-  continuous_at_cx_dot_c.get()
+  thm_store.get("CONTINUOUS_AT_CX_DOT")
 }
 
 ///|
 /// CONTINUOUS_WITHIN_CX_DOT
 fn step_101() -> Unit raise {
   let t627 = @simp.simp_tac(@list.List([continuous_at_cx_dot(), @topology.continuous_at_within()]))
-  continuous_within_cx_dot_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, N], ∀ z : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, continuous((z : Cart[Real, N]) => Cx(dot(c, z)), within(at(z), s))"), t627))
+  thm_store.set("CONTINUOUS_WITHIN_CX_DOT", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, N], ∀ z : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, continuous((z : Cart[Real, N]) => Cx(dot(c, z)), within(at(z), s))"), t627))
 }
-
-///|
-let continuous_within_cx_dot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_WITHIN_CX_DOT")
 
 ///|
 /// `CONTINUOUS_WITHIN_CX_DOT`
 pub fn continuous_within_cx_dot() -> @kernel.Thm {
-  continuous_within_cx_dot_c.get()
+  thm_store.get("CONTINUOUS_WITHIN_CX_DOT")
 }
 
 ///|
 /// CONTINUOUS_ON_CX_DOT
 fn step_102() -> Unit raise {
   let t628 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_within_cx_dot()]))
-  continuous_on_cx_dot_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, N], continuous_on((z : Cart[Real, N]) => Cx(dot(c, z)), s)"), t628))
+  thm_store.set("CONTINUOUS_ON_CX_DOT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, N], continuous_on((z : Cart[Real, N]) => Cx(dot(c, z)), s)"), t628))
 }
-
-///|
-let continuous_on_cx_dot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_CX_DOT")
 
 ///|
 /// `CONTINUOUS_ON_CX_DOT`
 pub fn continuous_on_cx_dot() -> @kernel.Thm {
-  continuous_on_cx_dot_c.get()
+  thm_store.get("CONTINUOUS_ON_CX_DOT")
 }
 
 ///|
@@ -2265,32 +1971,26 @@ fn step_103() -> Unit raise {
   let t629 = @equal.gsym(@vectors.drop_sub())
   let t630 = @simp.rewrite_tac(@list.List([@vectors.dist(), @equal.gsym(@complexes.cx_sub()), @complexes.complex_norm_cx(), t629]))
   let t632 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous(), @topology.tendsto()])), t630), t631)
-  continuous_cx_drop_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, Unit], continuous(f, net) → continuous((x : _) => Cx(drop(f(x))), net)"), t632))
+  thm_store.set("CONTINUOUS_CX_DROP", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, Unit], continuous(f, net) → continuous((x : _) => Cx(drop(f(x))), net)"), t632))
 }
-
-///|
-let continuous_cx_drop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_CX_DROP")
 
 ///|
 /// `CONTINUOUS_CX_DROP`
 pub fn continuous_cx_drop() -> @kernel.Thm {
-  continuous_cx_drop_c.get()
+  thm_store.get("CONTINUOUS_CX_DROP")
 }
 
 ///|
 /// CONTINUOUS_ON_CX_DROP
 fn step_104() -> Unit raise {
   let t633 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_cx_drop()]))
-  continuous_on_cx_drop_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, Unit], ∀ s : (Cart[Real, _]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, _]) => Cx(drop(f(x))), s)"), t633))
+  thm_store.set("CONTINUOUS_ON_CX_DROP", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, Unit], ∀ s : (Cart[Real, _]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, _]) => Cx(drop(f(x))), s)"), t633))
 }
-
-///|
-let continuous_on_cx_drop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_CX_DROP")
 
 ///|
 /// `CONTINUOUS_ON_CX_DROP`
 pub fn continuous_on_cx_drop() -> @kernel.Thm {
-  continuous_on_cx_drop_c.get()
+  thm_store.get("CONTINUOUS_ON_CX_DROP")
 }
 
 ///|
@@ -2299,128 +1999,104 @@ fn step_105() -> Unit raise {
   let t635 = @simp.rewrite_tac(@list.List([@complexes.complex_norm_cx(), @vectors.norm_lift()]))
   let t634 = @equal.gsym(@vectors.lift_sub())
   let t636 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous(), @topology.tendsto(), @vectors.dist(), @equal.gsym(@complexes.cx_sub()), t634])), t635)
-  continuous_cx_lift_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Real, continuous((x : _) => Cx(f(x)), (net : Net[_])) == continuous((x : _) => lift(f(x)), net)"), t636))
+  thm_store.set("CONTINUOUS_CX_LIFT", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Real, continuous((x : _) => Cx(f(x)), (net : Net[_])) == continuous((x : _) => lift(f(x)), net)"), t636))
 }
-
-///|
-let continuous_cx_lift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_CX_LIFT")
 
 ///|
 /// `CONTINUOUS_CX_LIFT`
 pub fn continuous_cx_lift() -> @kernel.Thm {
-  continuous_cx_lift_c.get()
+  thm_store.get("CONTINUOUS_CX_LIFT")
 }
 
 ///|
 /// CONTINUOUS_ON_CX_LIFT
 fn step_106() -> Unit raise {
   let t637 = @simp.rewrite_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_cx_lift()]))
-  continuous_on_cx_lift_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Real, ∀ s : (Cart[Real, _]) -> Bool, continuous_on((x : Cart[Real, _]) => Cx(f(x)), s) == continuous_on((x : Cart[Real, _]) => lift(f(x)), s)"), t637))
+  thm_store.set("CONTINUOUS_ON_CX_LIFT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Real, ∀ s : (Cart[Real, _]) -> Bool, continuous_on((x : Cart[Real, _]) => Cx(f(x)), s) == continuous_on((x : Cart[Real, _]) => lift(f(x)), s)"), t637))
 }
-
-///|
-let continuous_on_cx_lift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_CX_LIFT")
 
 ///|
 /// `CONTINUOUS_ON_CX_LIFT`
 pub fn continuous_on_cx_lift() -> @kernel.Thm {
-  continuous_on_cx_lift_c.get()
+  thm_store.get("CONTINUOUS_ON_CX_LIFT")
 }
 
 ///|
 /// LINEAR_CX_RE
 fn step_107() -> Unit raise {
   let t638 = @simp.simp_tac(@list.List([@vectors.linear(), @trivia.o_thm(), @complexes.complex_cmul(), @complexes.re_add(), @complexes.re_mul_cx(), @complexes.cx_mul(), @complexes.cx_add()]))
-  linear_cx_re_c.set(@tactics.prove(@term_syntax.parse_term("linear(o(Cx, Re))"), t638))
+  thm_store.set("LINEAR_CX_RE", @tactics.prove(@term_syntax.parse_term("linear(o(Cx, Re))"), t638))
 }
-
-///|
-let linear_cx_re_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINEAR_CX_RE")
 
 ///|
 /// `LINEAR_CX_RE`
 pub fn linear_cx_re() -> @kernel.Thm {
-  linear_cx_re_c.get()
+  thm_store.get("LINEAR_CX_RE")
 }
 
 ///|
 /// CONTINUOUS_AT_CX_RE
 fn step_108() -> Unit raise {
   let t639 = @simp.simp_tac(@list.List([@topology.linear_continuous_at(), linear_cx_re()]))
-  continuous_at_cx_re_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], continuous(o(Cx, Re), at(z))"), t639))
+  thm_store.set("CONTINUOUS_AT_CX_RE", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], continuous(o(Cx, Re), at(z))"), t639))
 }
-
-///|
-let continuous_at_cx_re_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_AT_CX_RE")
 
 ///|
 /// `CONTINUOUS_AT_CX_RE`
 pub fn continuous_at_cx_re() -> @kernel.Thm {
-  continuous_at_cx_re_c.get()
+  thm_store.get("CONTINUOUS_AT_CX_RE")
 }
 
 ///|
 /// CONTINUOUS_ON_CX_RE
 fn step_109() -> Unit raise {
   let t640 = @simp.simp_tac(@list.List([@topology.linear_continuous_on(), linear_cx_re()]))
-  continuous_on_cx_re_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, continuous_on(o(Cx, Re), s)"), t640))
+  thm_store.set("CONTINUOUS_ON_CX_RE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, continuous_on(o(Cx, Re), s)"), t640))
 }
-
-///|
-let continuous_on_cx_re_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_CX_RE")
 
 ///|
 /// `CONTINUOUS_ON_CX_RE`
 pub fn continuous_on_cx_re() -> @kernel.Thm {
-  continuous_on_cx_re_c.get()
+  thm_store.get("CONTINUOUS_ON_CX_RE")
 }
 
 ///|
 /// LINEAR_CX_IM
 fn step_110() -> Unit raise {
   let t641 = @simp.simp_tac(@list.List([@vectors.linear(), @trivia.o_thm(), @complexes.complex_cmul(), @complexes.im_add(), @complexes.im_mul_cx(), @complexes.cx_mul(), @complexes.cx_add()]))
-  linear_cx_im_c.set(@tactics.prove(@term_syntax.parse_term("linear(o(Cx, Im))"), t641))
+  thm_store.set("LINEAR_CX_IM", @tactics.prove(@term_syntax.parse_term("linear(o(Cx, Im))"), t641))
 }
-
-///|
-let linear_cx_im_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINEAR_CX_IM")
 
 ///|
 /// `LINEAR_CX_IM`
 pub fn linear_cx_im() -> @kernel.Thm {
-  linear_cx_im_c.get()
+  thm_store.get("LINEAR_CX_IM")
 }
 
 ///|
 /// CONTINUOUS_AT_CX_IM
 fn step_111() -> Unit raise {
   let t642 = @simp.simp_tac(@list.List([@topology.linear_continuous_at(), linear_cx_im()]))
-  continuous_at_cx_im_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], continuous(o(Cx, Im), at(z))"), t642))
+  thm_store.set("CONTINUOUS_AT_CX_IM", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], continuous(o(Cx, Im), at(z))"), t642))
 }
-
-///|
-let continuous_at_cx_im_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_AT_CX_IM")
 
 ///|
 /// `CONTINUOUS_AT_CX_IM`
 pub fn continuous_at_cx_im() -> @kernel.Thm {
-  continuous_at_cx_im_c.get()
+  thm_store.get("CONTINUOUS_AT_CX_IM")
 }
 
 ///|
 /// CONTINUOUS_ON_CX_IM
 fn step_112() -> Unit raise {
   let t643 = @simp.simp_tac(@list.List([@topology.linear_continuous_on(), linear_cx_im()]))
-  continuous_on_cx_im_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, continuous_on(o(Cx, Im), s)"), t643))
+  thm_store.set("CONTINUOUS_ON_CX_IM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, continuous_on(o(Cx, Im), s)"), t643))
 }
-
-///|
-let continuous_on_cx_im_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_CX_IM")
 
 ///|
 /// `CONTINUOUS_ON_CX_IM`
 pub fn continuous_on_cx_im() -> @kernel.Thm {
-  continuous_on_cx_im_c.get()
+  thm_store.get("CONTINUOUS_ON_CX_IM")
 }
 
 ///|
@@ -2444,108 +2120,87 @@ fn step_115() -> Unit {
 ///|
 /// has_complex_derivative
 fn step_116() -> Unit raise {
-  has_complex_derivative_c.set(@pair.new_definition(@term_syntax.parse_term("(has_complex_derivative : ((Cart[Real, 2]) -> Cart[Real, 2], Cart[Real, 2], Net[Cart[Real, 2]]) -> Bool)((f : (Cart[Real, 2]) -> Cart[Real, 2]), (f' : Cart[Real, 2]), (net : Net[Cart[Real, 2]])) == has_derivative(f, (x : Cart[Real, 2]) => f' * x, net)")))
+  thm_store.set("has_complex_derivative", @pair.new_definition(@term_syntax.parse_term("(has_complex_derivative : ((Cart[Real, 2]) -> Cart[Real, 2], Cart[Real, 2], Net[Cart[Real, 2]]) -> Bool)((f : (Cart[Real, 2]) -> Cart[Real, 2]), (f' : Cart[Real, 2]), (net : Net[Cart[Real, 2]])) == has_derivative(f, (x : Cart[Real, 2]) => f' * x, net)")))
 }
-
-///|
-let has_complex_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_complex_derivative")
 
 ///|
 /// `has_complex_derivative`
 pub fn has_complex_derivative() -> @kernel.Thm {
-  has_complex_derivative_c.get()
+  thm_store.get("has_complex_derivative")
 }
 
 ///|
 /// complex_differentiable
 fn step_117() -> Unit raise {
-  complex_differentiable_c.set(@pair.new_definition(@term_syntax.parse_term("(complex_differentiable : ((Cart[Real, 2]) -> Cart[Real, 2], Net[Cart[Real, 2]]) -> Bool)((f : (Cart[Real, 2]) -> Cart[Real, 2]), (net : Net[Cart[Real, 2]])) == (∃ f' : Cart[Real, 2], has_complex_derivative(f, f', net))")))
+  thm_store.set("complex_differentiable", @pair.new_definition(@term_syntax.parse_term("(complex_differentiable : ((Cart[Real, 2]) -> Cart[Real, 2], Net[Cart[Real, 2]]) -> Bool)((f : (Cart[Real, 2]) -> Cart[Real, 2]), (net : Net[Cart[Real, 2]])) == (∃ f' : Cart[Real, 2], has_complex_derivative(f, f', net))")))
 }
-
-///|
-let complex_differentiable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("complex_differentiable")
 
 ///|
 /// `complex_differentiable`
 pub fn complex_differentiable() -> @kernel.Thm {
-  complex_differentiable_c.get()
+  thm_store.get("complex_differentiable")
 }
 
 ///|
 /// complex_derivative
 fn step_118() -> Unit raise {
-  complex_derivative_c.set(@pair.new_definition(@term_syntax.parse_term("(complex_derivative : ((Cart[Real, 2]) -> Cart[Real, 2], Cart[Real, 2]) -> Cart[Real, 2])((f : (Cart[Real, 2]) -> Cart[Real, 2]), (x : Cart[Real, 2])) == select((f' : Cart[Real, 2]) => has_complex_derivative(f, f', at(x)))")))
+  thm_store.set("complex_derivative", @pair.new_definition(@term_syntax.parse_term("(complex_derivative : ((Cart[Real, 2]) -> Cart[Real, 2], Cart[Real, 2]) -> Cart[Real, 2])((f : (Cart[Real, 2]) -> Cart[Real, 2]), (x : Cart[Real, 2])) == select((f' : Cart[Real, 2]) => has_complex_derivative(f, f', at(x)))")))
 }
-
-///|
-let complex_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("complex_derivative")
 
 ///|
 /// `complex_derivative`
 pub fn complex_derivative() -> @kernel.Thm {
-  complex_derivative_c.get()
+  thm_store.get("complex_derivative")
 }
 
 ///|
 /// higher_complex_derivative
 fn step_119() -> Unit raise {
-  higher_complex_derivative_c.set(@define.define_(@term_syntax.parse_term("(higher_complex_derivative : (Num, (Cart[Real, 2]) -> Cart[Real, 2], Cart[Real, 2]) -> Cart[Real, 2])(0, (f : (Cart[Real, 2]) -> Cart[Real, 2])) == f && (∀ n : Num, higher_complex_derivative(SUC(n), f) == complex_derivative(higher_complex_derivative(n, f)))")))
+  thm_store.set("higher_complex_derivative", @define.define_(@term_syntax.parse_term("(higher_complex_derivative : (Num, (Cart[Real, 2]) -> Cart[Real, 2], Cart[Real, 2]) -> Cart[Real, 2])(0, (f : (Cart[Real, 2]) -> Cart[Real, 2])) == f && (∀ n : Num, higher_complex_derivative(SUC(n), f) == complex_derivative(higher_complex_derivative(n, f)))")))
 }
-
-///|
-let higher_complex_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("higher_complex_derivative")
 
 ///|
 /// `higher_complex_derivative`
 pub fn higher_complex_derivative() -> @kernel.Thm {
-  higher_complex_derivative_c.get()
+  thm_store.get("higher_complex_derivative")
 }
 
 ///|
 /// holomorphic_on
 fn step_120() -> Unit raise {
-  holomorphic_on_c.set(@pair.new_definition(@term_syntax.parse_term("(holomorphic_on : ((Cart[Real, 2]) -> Cart[Real, 2], (Cart[Real, 2]) -> Bool) -> Bool)((f : (Cart[Real, 2]) -> Cart[Real, 2]), (s : (Cart[Real, 2]) -> Bool)) == (∀ x : Cart[Real, 2], IN(x, s) → (∃ f' : Cart[Real, 2], has_complex_derivative(f, f', within(at(x), s))))")))
+  thm_store.set("holomorphic_on", @pair.new_definition(@term_syntax.parse_term("(holomorphic_on : ((Cart[Real, 2]) -> Cart[Real, 2], (Cart[Real, 2]) -> Bool) -> Bool)((f : (Cart[Real, 2]) -> Cart[Real, 2]), (s : (Cart[Real, 2]) -> Bool)) == (∀ x : Cart[Real, 2], IN(x, s) → (∃ f' : Cart[Real, 2], has_complex_derivative(f, f', within(at(x), s))))")))
 }
-
-///|
-let holomorphic_on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("holomorphic_on")
 
 ///|
 /// `holomorphic_on`
 pub fn holomorphic_on() -> @kernel.Thm {
-  holomorphic_on_c.get()
+  thm_store.get("holomorphic_on")
 }
 
 ///|
 /// HOLOMORPHIC_ON_EMPTY
 fn step_121() -> Unit raise {
   let t644 = @simp.rewrite_tac(@list.List([holomorphic_on(), @sets.not_in_empty()]))
-  holomorphic_on_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], holomorphic_on(f, {})"), t644))
+  thm_store.set("HOLOMORPHIC_ON_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], holomorphic_on(f, {})"), t644))
 }
-
-///|
-let holomorphic_on_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_EMPTY")
 
 ///|
 /// `HOLOMORPHIC_ON_EMPTY`
 pub fn holomorphic_on_empty() -> @kernel.Thm {
-  holomorphic_on_empty_c.get()
+  thm_store.get("HOLOMORPHIC_ON_EMPTY")
 }
 
 ///|
 /// HOLOMORPHIC_ON_DIFFERENTIABLE
 fn step_122() -> Unit raise {
   let t645 = @simp.rewrite_tac(@list.List([holomorphic_on(), complex_differentiable()]))
-  holomorphic_on_differentiable_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) == (∀ x : Cart[Real, 2], IN(x, s) → complex_differentiable(f, within(at(x), s)))"), t645))
+  thm_store.set("HOLOMORPHIC_ON_DIFFERENTIABLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) == (∀ x : Cart[Real, 2], IN(x, s) → complex_differentiable(f, within(at(x), s)))"), t645))
 }
-
-///|
-let holomorphic_on_differentiable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_DIFFERENTIABLE")
 
 ///|
 /// `HOLOMORPHIC_ON_DIFFERENTIABLE`
 pub fn holomorphic_on_differentiable() -> @kernel.Thm {
-  holomorphic_on_differentiable_c.get()
+  thm_store.get("HOLOMORPHIC_ON_DIFFERENTIABLE")
 }
 
 ///|
@@ -2554,48 +2209,39 @@ fn step_123() -> Unit raise {
   let t647 = @simp.simp_tac(@list.List([@topology.lim_within_open()]))
   let t646 = @simp.rewrite_tac(@list.List([@derivatives.has_derivative_at(), @derivatives.has_derivative_within()]))
   let t648 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([holomorphic_on(), has_complex_derivative()])), t646), t647)
-  holomorphic_on_open_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, open(s) → holomorphic_on(f, s) == (∀ x : Cart[Real, 2], IN(x, s) → (∃ f' : Cart[Real, 2], has_complex_derivative(f, f', at(x))))"), t648))
+  thm_store.set("HOLOMORPHIC_ON_OPEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, open(s) → holomorphic_on(f, s) == (∀ x : Cart[Real, 2], IN(x, s) → (∃ f' : Cart[Real, 2], has_complex_derivative(f, f', at(x))))"), t648))
 }
-
-///|
-let holomorphic_on_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_OPEN")
 
 ///|
 /// `HOLOMORPHIC_ON_OPEN`
 pub fn holomorphic_on_open() -> @kernel.Thm {
-  holomorphic_on_open_c.get()
+  thm_store.get("HOLOMORPHIC_ON_OPEN")
 }
 
 ///|
 /// HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_WITHIN
 fn step_124() -> Unit raise {
   let t649 = @meson.meson_tac(@list.List([holomorphic_on_differentiable()]))
-  holomorphic_on_imp_differentiable_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ x : Cart[Real, 2], holomorphic_on(f, s) && IN(x, s) → complex_differentiable(f, within(at(x), s))"), t649))
+  thm_store.set("HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ x : Cart[Real, 2], holomorphic_on(f, s) && IN(x, s) → complex_differentiable(f, within(at(x), s))"), t649))
 }
-
-///|
-let holomorphic_on_imp_differentiable_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_WITHIN")
 
 ///|
 /// `HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_WITHIN`
 pub fn holomorphic_on_imp_differentiable_within() -> @kernel.Thm {
-  holomorphic_on_imp_differentiable_within_c.get()
+  thm_store.get("HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_WITHIN")
 }
 
 ///|
 /// HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT
 fn step_125() -> Unit raise {
   let t650 = @meson.meson_tac(@list.List([holomorphic_on_open(), complex_differentiable()]))
-  holomorphic_on_imp_differentiable_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ x : Cart[Real, 2], holomorphic_on(f, s) && open(s) && IN(x, s) → complex_differentiable(f, at(x))"), t650))
+  thm_store.set("HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ x : Cart[Real, 2], holomorphic_on(f, s) && open(s) && IN(x, s) → complex_differentiable(f, at(x))"), t650))
 }
-
-///|
-let holomorphic_on_imp_differentiable_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT")
 
 ///|
 /// `HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT`
 pub fn holomorphic_on_imp_differentiable_at() -> @kernel.Thm {
-  holomorphic_on_imp_differentiable_at_c.get()
+  thm_store.get("HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT")
 }
 
 ///|
@@ -2603,16 +2249,13 @@ pub fn holomorphic_on_imp_differentiable_at() -> @kernel.Thm {
 fn step_126() -> Unit raise {
   let t651 = @meson.meson_tac(@list.List([@derivatives.differentiable(), @derivatives.differentiable_imp_continuous_at()]))
   let t652 = @tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative()])), t651)
-  has_complex_derivative_imp_continuous_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → continuous(f, at(x))"), t652))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → continuous(f, at(x))"), t652))
 }
-
-///|
-let has_complex_derivative_imp_continuous_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_AT`
 pub fn has_complex_derivative_imp_continuous_at() -> @kernel.Thm {
-  has_complex_derivative_imp_continuous_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_AT")
 }
 
 ///|
@@ -2620,16 +2263,13 @@ pub fn has_complex_derivative_imp_continuous_at() -> @kernel.Thm {
 fn step_127() -> Unit raise {
   let t653 = @meson.meson_tac(@list.List([@derivatives.differentiable(), @derivatives.differentiable_imp_continuous_within()]))
   let t654 = @tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative()])), t653)
-  has_complex_derivative_imp_continuous_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) → continuous(f, within(at(x), s))"), t654))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) → continuous(f, within(at(x), s))"), t654))
 }
-
-///|
-let has_complex_derivative_imp_continuous_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_WITHIN`
 pub fn has_complex_derivative_imp_continuous_within() -> @kernel.Thm {
-  has_complex_derivative_imp_continuous_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_WITHIN")
 }
 
 ///|
@@ -2637,48 +2277,39 @@ pub fn has_complex_derivative_imp_continuous_within() -> @kernel.Thm {
 fn step_128() -> Unit raise {
   let t655 = @meson.meson_tac(@list.List([]))
   let t656 = @tactics.then_tac(@simp.simp_tac(@list.List([complex_differentiable(), @derivatives.differentiable(), has_complex_derivative()])), t655)
-  complex_differentiable_imp_differentiable_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, 2]], ∀ f : (Cart[Real, 2]) -> Cart[Real, 2], complex_differentiable(f, net) → differentiable(f, net)"), t656))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_IMP_DIFFERENTIABLE", @tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, 2]], ∀ f : (Cart[Real, 2]) -> Cart[Real, 2], complex_differentiable(f, net) → differentiable(f, net)"), t656))
 }
-
-///|
-let complex_differentiable_imp_differentiable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_IMP_DIFFERENTIABLE")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_IMP_DIFFERENTIABLE`
 pub fn complex_differentiable_imp_differentiable() -> @kernel.Thm {
-  complex_differentiable_imp_differentiable_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_IMP_DIFFERENTIABLE")
 }
 
 ///|
 /// COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT
 fn step_129() -> Unit raise {
   let t657 = @meson.meson_tac(@list.List([has_complex_derivative_imp_continuous_at(), complex_differentiable()]))
-  complex_differentiable_imp_continuous_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], complex_differentiable(f, at(x)) → continuous(f, at(x))"), t657))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], complex_differentiable(f, at(x)) → continuous(f, at(x))"), t657))
 }
-
-///|
-let complex_differentiable_imp_continuous_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT`
 pub fn complex_differentiable_imp_continuous_at() -> @kernel.Thm {
-  complex_differentiable_imp_continuous_at_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT")
 }
 
 ///|
 /// COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN
 fn step_130() -> Unit raise {
   let t658 = @meson.meson_tac(@list.List([complex_differentiable_imp_differentiable(), @derivatives.differentiable_imp_continuous_within()]))
-  complex_differentiable_imp_continuous_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(x), s)) → continuous(f, within(at(x), s))"), t658))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(x), s)) → continuous(f, within(at(x), s))"), t658))
 }
-
-///|
-let complex_differentiable_imp_continuous_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN`
 pub fn complex_differentiable_imp_continuous_within() -> @kernel.Thm {
-  complex_differentiable_imp_continuous_within_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN")
 }
 
 ///|
@@ -2687,16 +2318,13 @@ fn step_131() -> Unit raise {
   let t660 = @meson.meson_tac(@list.List([@derivatives.differentiable_imp_continuous_within(), @derivatives.differentiable()]))
   let t659 = @simp.rewrite_tac(@list.List([has_complex_derivative()]))
   let t661 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([holomorphic_on(), @topology.continuous_on_eq_continuous_within()])), t659), t660)
-  holomorphic_on_imp_continuous_on_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) → continuous_on(f, s)"), t661))
+  thm_store.set("HOLOMORPHIC_ON_IMP_CONTINUOUS_ON", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) → continuous_on(f, s)"), t661))
 }
-
-///|
-let holomorphic_on_imp_continuous_on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_IMP_CONTINUOUS_ON")
 
 ///|
 /// `HOLOMORPHIC_ON_IMP_CONTINUOUS_ON`
 pub fn holomorphic_on_imp_continuous_on() -> @kernel.Thm {
-  holomorphic_on_imp_continuous_on_c.get()
+  thm_store.get("HOLOMORPHIC_ON_IMP_CONTINUOUS_ON")
 }
 
 ///|
@@ -2704,32 +2332,26 @@ pub fn holomorphic_on_imp_continuous_on() -> @kernel.Thm {
 fn step_132() -> Unit raise {
   let t662 = @meson.meson_tac(@list.List([@sets.subset(), @derivatives.has_derivative_within_subset()]))
   let t663 = @tactics.then_tac(@simp.rewrite_tac(@list.List([holomorphic_on(), has_complex_derivative()])), t662)
-  holomorphic_on_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && SUBSET(t, s) → holomorphic_on(f, t)"), t663))
+  thm_store.set("HOLOMORPHIC_ON_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && SUBSET(t, s) → holomorphic_on(f, t)"), t663))
 }
-
-///|
-let holomorphic_on_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_SUBSET")
 
 ///|
 /// `HOLOMORPHIC_ON_SUBSET`
 pub fn holomorphic_on_subset() -> @kernel.Thm {
-  holomorphic_on_subset_c.get()
+  thm_store.get("HOLOMORPHIC_ON_SUBSET")
 }
 
 ///|
 /// HAS_COMPLEX_DERIVATIVE_WITHIN_SUBSET
 fn step_133() -> Unit raise {
   let t664 = @simp.rewrite_tac(@list.List([has_complex_derivative(), @derivatives.has_derivative_within_subset()]))
-  has_complex_derivative_within_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, ∀ x : Cart[Real, 2], has_complex_derivative(f, (f' : Cart[Real, 2]), within(at(x), s)) && SUBSET(t, s) → has_complex_derivative(f, f', within(at(x), t))"), t664))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_WITHIN_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, ∀ x : Cart[Real, 2], has_complex_derivative(f, (f' : Cart[Real, 2]), within(at(x), s)) && SUBSET(t, s) → has_complex_derivative(f, f', within(at(x), t))"), t664))
 }
-
-///|
-let has_complex_derivative_within_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_WITHIN_SUBSET")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_WITHIN_SUBSET`
 pub fn has_complex_derivative_within_subset() -> @kernel.Thm {
-  has_complex_derivative_within_subset_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_WITHIN_SUBSET")
 }
 
 ///|
@@ -2737,48 +2359,39 @@ pub fn has_complex_derivative_within_subset() -> @kernel.Thm {
 fn step_134() -> Unit raise {
   let t665 = @meson.meson_tac(@list.List([has_complex_derivative_within_subset()]))
   let t666 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t665)
-  complex_differentiable_within_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at((x : Cart[Real, 2])), s)) && SUBSET(t, s) → complex_differentiable(f, within(at(x), t))"), t666))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_WITHIN_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at((x : Cart[Real, 2])), s)) && SUBSET(t, s) → complex_differentiable(f, within(at(x), t))"), t666))
 }
-
-///|
-let complex_differentiable_within_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_WITHIN_SUBSET")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_WITHIN_SUBSET`
 pub fn complex_differentiable_within_subset() -> @kernel.Thm {
-  complex_differentiable_within_subset_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_WITHIN_SUBSET")
 }
 
 ///|
 /// HAS_COMPLEX_DERIVATIVE_AT_WITHIN
 fn step_135() -> Unit raise {
   let t667 = @simp.rewrite_tac(@list.List([has_complex_derivative(), @derivatives.has_derivative_at_within()]))
-  has_complex_derivative_at_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', at(x)) → has_complex_derivative(f, f', within(at(x), s))"), t667))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_AT_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', at(x)) → has_complex_derivative(f, f', within(at(x), s))"), t667))
 }
-
-///|
-let has_complex_derivative_at_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_AT_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_AT_WITHIN`
 pub fn has_complex_derivative_at_within() -> @kernel.Thm {
-  has_complex_derivative_at_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_AT_WITHIN")
 }
 
 ///|
 /// HAS_COMPLEX_DERIVATIVE_WITHIN_OPEN
 fn step_136() -> Unit raise {
   let t668 = @simp.rewrite_tac(@list.List([has_complex_derivative(), @derivatives.has_derivative_within_open()]))
-  has_complex_derivative_within_open_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, IN(a, s) && open(s) → has_complex_derivative(f, f', within(at(a), s)) == has_complex_derivative(f, f', at(a))"), t668))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_WITHIN_OPEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, IN(a, s) && open(s) → has_complex_derivative(f, f', within(at(a), s)) == has_complex_derivative(f, f', at(a))"), t668))
 }
-
-///|
-let has_complex_derivative_within_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_WITHIN_OPEN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_WITHIN_OPEN`
 pub fn has_complex_derivative_within_open() -> @kernel.Thm {
-  has_complex_derivative_within_open_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_WITHIN_OPEN")
 }
 
 ///|
@@ -2786,16 +2399,13 @@ pub fn has_complex_derivative_within_open() -> @kernel.Thm {
 fn step_137() -> Unit raise {
   let t669 = @meson.meson_tac(@list.List([has_complex_derivative_at_within()]))
   let t670 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t669)
-  complex_differentiable_at_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) → complex_differentiable(f, within(at(z), s))"), t670))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_AT_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) → complex_differentiable(f, within(at(z), s))"), t670))
 }
-
-///|
-let complex_differentiable_at_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_AT_WITHIN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_AT_WITHIN`
 pub fn complex_differentiable_at_within() -> @kernel.Thm {
-  complex_differentiable_at_within_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_AT_WITHIN")
 }
 
 ///|
@@ -2803,16 +2413,13 @@ pub fn complex_differentiable_at_within() -> @kernel.Thm {
 fn step_138() -> Unit raise {
   let t671 = @meson.meson_tac(@list.List([@derivatives.has_derivative_transform_within()]))
   let t672 = @tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative()])), t671)
-  has_complex_derivative_transform_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ d : Real, real_of_num(0) < d && IN(x, s) && (∀ x' : Cart[Real, 2], IN(x', s) && distance((x', x)) < d → f(x') == g(x')) && has_complex_derivative(f, f', within(at(x), s)) → has_complex_derivative(g, f', within(at(x), s))"), t672))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ d : Real, real_of_num(0) < d && IN(x, s) && (∀ x' : Cart[Real, 2], IN(x', s) && distance((x', x)) < d → f(x') == g(x')) && has_complex_derivative(f, f', within(at(x), s)) → has_complex_derivative(g, f', within(at(x), s))"), t672))
 }
-
-///|
-let has_complex_derivative_transform_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN`
 pub fn has_complex_derivative_transform_within() -> @kernel.Thm {
-  has_complex_derivative_transform_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN")
 }
 
 ///|
@@ -2820,16 +2427,13 @@ pub fn has_complex_derivative_transform_within() -> @kernel.Thm {
 fn step_139() -> Unit raise {
   let t673 = @meson.asm_meson_tac(@list.List([@derivatives.has_derivative_transform_within_open()]))
   let t674 = @tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative()])), t673)
-  has_complex_derivative_transform_within_open_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ z : Cart[Real, 2], open(s) && IN(z, s) && (∀ w : Cart[Real, 2], IN(w, s) → f(w) == g(w)) && has_complex_derivative(f, f', at(z)) → has_complex_derivative(g, f', at(z))"), t674))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ z : Cart[Real, 2], open(s) && IN(z, s) && (∀ w : Cart[Real, 2], IN(w, s) → f(w) == g(w)) && has_complex_derivative(f, f', at(z)) → has_complex_derivative(g, f', at(z))"), t674))
 }
-
-///|
-let has_complex_derivative_transform_within_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN`
 pub fn has_complex_derivative_transform_within_open() -> @kernel.Thm {
-  has_complex_derivative_transform_within_open_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN")
 }
 
 ///|
@@ -2837,16 +2441,13 @@ pub fn has_complex_derivative_transform_within_open() -> @kernel.Thm {
 fn step_140() -> Unit raise {
   let t675 = @meson.meson_tac(@list.List([has_complex_derivative_transform_within(), @sets.in_univ()]))
   let t676 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@topology.within_univ())])), t675)
-  has_complex_derivative_transform_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ d : Real, real_of_num(0) < d && (∀ x' : Cart[Real, 2], distance((x', x)) < d → f(x') == g(x')) && has_complex_derivative(f, f', at(x)) → has_complex_derivative(g, f', at(x))"), t676))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_TRANSFORM_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ d : Real, real_of_num(0) < d && (∀ x' : Cart[Real, 2], distance((x', x)) < d → f(x') == g(x')) && has_complex_derivative(f, f', at(x)) → has_complex_derivative(g, f', at(x))"), t676))
 }
-
-///|
-let has_complex_derivative_transform_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_TRANSFORM_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_TRANSFORM_AT`
 pub fn has_complex_derivative_transform_at() -> @kernel.Thm {
-  has_complex_derivative_transform_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_TRANSFORM_AT")
 }
 
 ///|
@@ -2854,16 +2455,13 @@ pub fn has_complex_derivative_transform_at() -> @kernel.Thm {
 fn step_141() -> Unit raise {
   let t677 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), @derivatives.has_derivative_zero_constant()]))
   let t678 = @tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative(), @complexes.complex_mul_lzero()])), t677)
-  has_complex_derivative_zero_constant_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, convex(s) && (∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f, Cx(real_of_num(0)), within(at(x), s))) → (∃ c : Cart[Real, 2], ∀ x : Cart[Real, 2], IN(x, s) → f(x) == c)"), t678))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_ZERO_CONSTANT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, convex(s) && (∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f, Cx(real_of_num(0)), within(at(x), s))) → (∃ c : Cart[Real, 2], ∀ x : Cart[Real, 2], IN(x, s) → f(x) == c)"), t678))
 }
-
-///|
-let has_complex_derivative_zero_constant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_ZERO_CONSTANT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_ZERO_CONSTANT`
 pub fn has_complex_derivative_zero_constant() -> @kernel.Thm {
-  has_complex_derivative_zero_constant_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_ZERO_CONSTANT")
 }
 
 ///|
@@ -2871,16 +2469,13 @@ pub fn has_complex_derivative_zero_constant() -> @kernel.Thm {
 fn step_142() -> Unit raise {
   let t679 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), @derivatives.has_derivative_zero_unique()]))
   let t680 = @tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative(), @complexes.complex_mul_lzero()])), t679)
-  has_complex_derivative_zero_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ c : Cart[Real, 2], ∀ a : Cart[Real, 2], convex(s) && IN(a, s) && f(a) == c && (∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f, Cx(real_of_num(0)), within(at(x), s))) → (∀ x : Cart[Real, 2], IN(x, s) → f(x) == c)"), t680))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_ZERO_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ c : Cart[Real, 2], ∀ a : Cart[Real, 2], convex(s) && IN(a, s) && f(a) == c && (∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f, Cx(real_of_num(0)), within(at(x), s))) → (∀ x : Cart[Real, 2], IN(x, s) → f(x) == c)"), t680))
 }
-
-///|
-let has_complex_derivative_zero_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_ZERO_UNIQUE")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_ZERO_UNIQUE`
 pub fn has_complex_derivative_zero_unique() -> @kernel.Thm {
-  has_complex_derivative_zero_unique_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_ZERO_UNIQUE")
 }
 
 ///|
@@ -2888,16 +2483,13 @@ pub fn has_complex_derivative_zero_unique() -> @kernel.Thm {
 fn step_143() -> Unit raise {
   let t681 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), @derivatives.has_derivative_zero_connected_constant()]))
   let t682 = @tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative(), @complexes.complex_mul_lzero()])), t681)
-  has_complex_derivative_zero_connected_constant_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, open(s) && connected(s) && (∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f, Cx(real_of_num(0)), at(x))) → (∃ c : Cart[Real, 2], ∀ x : Cart[Real, 2], IN(x, s) → f(x) == c)"), t682))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_CONSTANT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, open(s) && connected(s) && (∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f, Cx(real_of_num(0)), at(x))) → (∃ c : Cart[Real, 2], ∀ x : Cart[Real, 2], IN(x, s) → f(x) == c)"), t682))
 }
-
-///|
-let has_complex_derivative_zero_connected_constant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_CONSTANT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_CONSTANT`
 pub fn has_complex_derivative_zero_connected_constant() -> @kernel.Thm {
-  has_complex_derivative_zero_connected_constant_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_CONSTANT")
 }
 
 ///|
@@ -2905,16 +2497,13 @@ pub fn has_complex_derivative_zero_connected_constant() -> @kernel.Thm {
 fn step_144() -> Unit raise {
   let t683 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), @derivatives.has_derivative_zero_connected_unique()]))
   let t684 = @tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative(), @complexes.complex_mul_lzero()])), t683)
-  has_complex_derivative_zero_connected_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ c : Cart[Real, 2], ∀ a : Cart[Real, 2], open(s) && connected(s) && IN(a, s) && f(a) == c && (∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f, Cx(real_of_num(0)), at(x))) → (∀ x : Cart[Real, 2], IN(x, s) → f(x) == c)"), t684))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ c : Cart[Real, 2], ∀ a : Cart[Real, 2], open(s) && connected(s) && IN(a, s) && f(a) == c && (∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f, Cx(real_of_num(0)), at(x))) → (∀ x : Cart[Real, 2], IN(x, s) → f(x) == c)"), t684))
 }
-
-///|
-let has_complex_derivative_zero_connected_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_UNIQUE")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_UNIQUE`
 pub fn has_complex_derivative_zero_connected_unique() -> @kernel.Thm {
-  has_complex_derivative_zero_connected_unique_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_UNIQUE")
 }
 
 ///|
@@ -2932,16 +2521,13 @@ fn step_145() -> Unit raise {
   })
   let t685 = @simp.rewrite_tac(@list.List([has_complex_derivative()]))
   let t693 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t685), t691), t692)
-  complex_diff_chain_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) && has_complex_derivative(g, g', within(at(f(x)), IMAGE(f, s))) → has_complex_derivative(o(g, f), g' * f', within(at(x), s))"), t693))
+  thm_store.set("COMPLEX_DIFF_CHAIN_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) && has_complex_derivative(g, g', within(at(f(x)), IMAGE(f, s))) → has_complex_derivative(o(g, f), g' * f', within(at(x), s))"), t693))
 }
-
-///|
-let complex_diff_chain_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFF_CHAIN_WITHIN")
 
 ///|
 /// `COMPLEX_DIFF_CHAIN_WITHIN`
 pub fn complex_diff_chain_within() -> @kernel.Thm {
-  complex_diff_chain_within_c.get()
+  thm_store.get("COMPLEX_DIFF_CHAIN_WITHIN")
 }
 
 ///|
@@ -2949,16 +2535,13 @@ pub fn complex_diff_chain_within() -> @kernel.Thm {
 fn step_146() -> Unit raise {
   let t694 = @meson.asm_meson_tac(@list.List([complex_diff_chain_within(), @sets.subset_univ(), has_complex_derivative_within_subset()]))
   let t695 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@topology.within_univ())])), t694)
-  complex_diff_chain_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) && has_complex_derivative(g, g', at(f(x))) → has_complex_derivative(o(g, f), g' * f', at(x))"), t695))
+  thm_store.set("COMPLEX_DIFF_CHAIN_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) && has_complex_derivative(g, g', at(f(x))) → has_complex_derivative(o(g, f), g' * f', at(x))"), t695))
 }
-
-///|
-let complex_diff_chain_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFF_CHAIN_AT")
 
 ///|
 /// `COMPLEX_DIFF_CHAIN_AT`
 pub fn complex_diff_chain_at() -> @kernel.Thm {
-  complex_diff_chain_at_c.get()
+  thm_store.get("COMPLEX_DIFF_CHAIN_AT")
 }
 
 ///|
@@ -2968,16 +2551,13 @@ fn step_147() -> Unit raise {
   let t697 = @simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()]))
   let t696 = @simp.rewrite_tac(@list.List([@equal.gsym(@trivia.o_def())]))
   let t699 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t696), t697), t698)
-  has_complex_derivative_chain_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Cart[Real, 2]) -> Bool, ∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ x : Cart[Real, 2], P(x) → has_complex_derivative(g, (g' : (Cart[Real, 2]) -> Cart[Real, 2])(x), at(x))) → (∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, (f' : Cart[Real, 2]), within(at(x), s)) && P(f(x)) → has_complex_derivative((x : Cart[Real, 2]) => g(f(x)), f' * g'(f(x)), within(at(x), s))) && (∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) && P(f(x)) → has_complex_derivative((x : Cart[Real, 2]) => g(f(x)), f' * g'(f(x)), at(x)))"), t699))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_CHAIN", @tactics.prove(@term_syntax.parse_term("∀ P : (Cart[Real, 2]) -> Bool, ∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ x : Cart[Real, 2], P(x) → has_complex_derivative(g, (g' : (Cart[Real, 2]) -> Cart[Real, 2])(x), at(x))) → (∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, (f' : Cart[Real, 2]), within(at(x), s)) && P(f(x)) → has_complex_derivative((x : Cart[Real, 2]) => g(f(x)), f' * g'(f(x)), within(at(x), s))) && (∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) && P(f(x)) → has_complex_derivative((x : Cart[Real, 2]) => g(f(x)), f' * g'(f(x)), at(x)))"), t699))
 }
-
-///|
-let has_complex_derivative_chain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_CHAIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_CHAIN`
 pub fn has_complex_derivative_chain() -> @kernel.Thm {
-  has_complex_derivative_chain_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_CHAIN")
 }
 
 ///|
@@ -2985,16 +2565,13 @@ pub fn has_complex_derivative_chain() -> @kernel.Thm {
 fn step_148() -> Unit raise {
   let t700 = @simp.simp_tac(@list.List([]))
   let t701 = @tactics.then_tac(@tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Cart[Real, 2]) => true"), has_complex_derivative_chain())), t700)
-  has_complex_derivative_chain_univ_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ x : Cart[Real, 2], has_complex_derivative(g, (g' : (Cart[Real, 2]) -> Cart[Real, 2])(x), at(x))) → (∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, (f' : Cart[Real, 2]), within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => g(f(x)), f' * g'(f(x)), within(at(x), s))) && (∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => g(f(x)), f' * g'(f(x)), at(x)))"), t701))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_CHAIN_UNIV", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ x : Cart[Real, 2], has_complex_derivative(g, (g' : (Cart[Real, 2]) -> Cart[Real, 2])(x), at(x))) → (∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, (f' : Cart[Real, 2]), within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => g(f(x)), f' * g'(f(x)), within(at(x), s))) && (∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => g(f(x)), f' * g'(f(x)), at(x)))"), t701))
 }
-
-///|
-let has_complex_derivative_chain_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_CHAIN_UNIV")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_CHAIN_UNIV`
 pub fn has_complex_derivative_chain_univ() -> @kernel.Thm {
-  has_complex_derivative_chain_univ_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_CHAIN_UNIV")
 }
 
 ///|
@@ -3027,32 +2604,26 @@ fn step_149() -> Unit raise {
   })
   let t702 = @simp.rewrite_tac(@list.List([has_complex_derivative()]))
   let t719 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t702), t708), t717), t718)
-  complex_derivative_unique_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ f'' : Cart[Real, 2], has_complex_derivative(f, f', at(z)) && has_complex_derivative(f, f'', at(z)) → f' == f''"), t719))
+  thm_store.set("COMPLEX_DERIVATIVE_UNIQUE_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ f'' : Cart[Real, 2], has_complex_derivative(f, f', at(z)) && has_complex_derivative(f, f'', at(z)) → f' == f''"), t719))
 }
-
-///|
-let complex_derivative_unique_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_UNIQUE_AT")
 
 ///|
 /// `COMPLEX_DERIVATIVE_UNIQUE_AT`
 pub fn complex_derivative_unique_at() -> @kernel.Thm {
-  complex_derivative_unique_at_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_UNIQUE_AT")
 }
 
 ///|
 /// HIGHER_COMPLEX_DERIVATIVE_1
 fn step_150() -> Unit raise {
   let t720 = @simp.rewrite_tac(@list.List([@calc_num.num_conv(@term_syntax.parse_term("1")), higher_complex_derivative()]))
-  higher_complex_derivative_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], higher_complex_derivative(1, f, z) == complex_derivative(f, z)"), t720))
+  thm_store.set("HIGHER_COMPLEX_DERIVATIVE_1", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], higher_complex_derivative(1, f, z) == complex_derivative(f, z)"), t720))
 }
-
-///|
-let higher_complex_derivative_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HIGHER_COMPLEX_DERIVATIVE_1")
 
 ///|
 /// `HIGHER_COMPLEX_DERIVATIVE_1`
 pub fn higher_complex_derivative_1() -> @kernel.Thm {
-  higher_complex_derivative_1_c.get()
+  thm_store.get("HIGHER_COMPLEX_DERIVATIVE_1")
 }
 
 ///|
@@ -3071,16 +2642,13 @@ fn step_151() -> Unit raise {
   let t722 = @simp.rewrite_tac(@list.List([@complexes.linear_complex_mul()]))
   let t721 = @tactics.repeat_tac(@tactics.gen_tac)
   let t731 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative(), @derivatives.has_derivative_within()])), t721), t722), t726), t727), t728), t729), t730)
-  has_complex_derivative_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ a : Cart[Real, 2], has_complex_derivative(f, (f' : Cart[Real, 2]), within(at(a), s)) == op_minus_minus_gt((x : Cart[Real, 2]) => (f(x) - f(a)) / (x - a), f', within(at(a), s))"), t731))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ a : Cart[Real, 2], has_complex_derivative(f, (f' : Cart[Real, 2]), within(at(a), s)) == op_minus_minus_gt((x : Cart[Real, 2]) => (f(x) - f(a)) / (x - a), f', within(at(a), s))"), t731))
 }
-
-///|
-let has_complex_derivative_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_WITHIN`
 pub fn has_complex_derivative_within() -> @kernel.Thm {
-  has_complex_derivative_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_WITHIN")
 }
 
 ///|
@@ -3088,16 +2656,13 @@ pub fn has_complex_derivative_within() -> @kernel.Thm {
 fn step_152() -> Unit raise {
   let t732 = @simp.rewrite_tac(@list.List([has_complex_derivative_within()]))
   let t733 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@topology.within_univ())])), t732)
-  has_complex_derivative_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : Cart[Real, 2], has_complex_derivative(f, (f' : Cart[Real, 2]), at(a)) == op_minus_minus_gt((x : Cart[Real, 2]) => (f(x) - f(a)) / (x - a), f', at(a))"), t733))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : Cart[Real, 2], has_complex_derivative(f, (f' : Cart[Real, 2]), at(a)) == op_minus_minus_gt((x : Cart[Real, 2]) => (f(x) - f(a)) / (x - a), f', at(a))"), t733))
 }
-
-///|
-let has_complex_derivative_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_AT`
 pub fn has_complex_derivative_at() -> @kernel.Thm {
-  has_complex_derivative_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_AT")
 }
 
 ///|
@@ -3106,16 +2671,13 @@ fn step_153() -> Unit raise {
   let t735 = @simp.rewrite_tac(@list.List([@complexes.linear_complex_mul()]))
   let t734 = @tactics.match_mp_tac(@derivatives.has_derivative_linear())
   let t736 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t734), t735)
-  has_derivative_complex_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, 2]], ∀ c : Cart[Real, 2], has_derivative((x : Cart[Real, 2]) => c * x, (x : Cart[Real, 2]) => c * x, net)"), t736))
+  thm_store.set("HAS_DERIVATIVE_COMPLEX_CMUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, 2]], ∀ c : Cart[Real, 2], has_derivative((x : Cart[Real, 2]) => c * x, (x : Cart[Real, 2]) => c * x, net)"), t736))
 }
-
-///|
-let has_derivative_complex_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_DERIVATIVE_COMPLEX_CMUL")
 
 ///|
 /// `HAS_DERIVATIVE_COMPLEX_CMUL`
 pub fn has_derivative_complex_cmul() -> @kernel.Thm {
-  has_derivative_complex_cmul_c.get()
+  thm_store.get("HAS_DERIVATIVE_COMPLEX_CMUL")
 }
 
 ///|
@@ -3126,16 +2688,13 @@ fn step_154() -> Unit raise {
   let t738 = @tactics.match_mp_tac(@derivatives.has_derivative_linear())
   let t737 = @simp.rewrite_tac(@list.List([has_complex_derivative()]))
   let t741 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t737), t738), t739), t740)
-  has_complex_derivative_linear_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, 2]], ∀ c : Cart[Real, 2], has_complex_derivative((x : Cart[Real, 2]) => c * x, c, net)"), t741))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_LINEAR", @tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, 2]], ∀ c : Cart[Real, 2], has_complex_derivative((x : Cart[Real, 2]) => c * x, c, net)"), t741))
 }
-
-///|
-let has_complex_derivative_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_LINEAR")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_LINEAR`
 pub fn has_complex_derivative_linear() -> @kernel.Thm {
-  has_complex_derivative_linear_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_LINEAR")
 }
 
 ///|
@@ -3155,16 +2714,13 @@ fn step_155() -> Unit raise {
   let t742 = @term_syntax.parse_term("(c : Cart[Real, 2])")
   let t743 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("within(at((f : (Cart[Real, 2]) -> Cart[Real, 2])((x : Cart[Real, 2]))), IMAGE(f, (s : (Cart[Real, 2]) -> Bool)))"), t742]), has_complex_derivative_linear()))
   let t752 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t743), t744), t750), t751)
-  has_complex_derivative_lmul_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => c * f(x), c * f', within(at(x), s))"), t752))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_LMUL_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => c * f(x), c * f', within(at(x), s))"), t752))
 }
-
-///|
-let has_complex_derivative_lmul_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_LMUL_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_LMUL_WITHIN`
 pub fn has_complex_derivative_lmul_within() -> @kernel.Thm {
-  has_complex_derivative_lmul_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_LMUL_WITHIN")
 }
 
 ///|
@@ -3172,16 +2728,13 @@ pub fn has_complex_derivative_lmul_within() -> @kernel.Thm {
 fn step_156() -> Unit raise {
   let t753 = @simp.rewrite_tac(@list.List([has_complex_derivative_lmul_within()]))
   let t754 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@topology.within_univ())])), t753)
-  has_complex_derivative_lmul_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => c * f(x), c * f', at(x))"), t754))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_LMUL_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => c * f(x), c * f', at(x))"), t754))
 }
-
-///|
-let has_complex_derivative_lmul_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_LMUL_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_LMUL_AT`
 pub fn has_complex_derivative_lmul_at() -> @kernel.Thm {
-  has_complex_derivative_lmul_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_LMUL_AT")
 }
 
 ///|
@@ -3189,16 +2742,13 @@ pub fn has_complex_derivative_lmul_at() -> @kernel.Thm {
 fn step_157() -> Unit raise {
   let t755 = @simp.rewrite_tac(@list.List([has_complex_derivative_lmul_within()]))
   let t756 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()])), t755)
-  has_complex_derivative_rmul_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) * c, f' * c, within(at(x), s))"), t756))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_RMUL_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) * c, f' * c, within(at(x), s))"), t756))
 }
-
-///|
-let has_complex_derivative_rmul_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_RMUL_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_RMUL_WITHIN`
 pub fn has_complex_derivative_rmul_within() -> @kernel.Thm {
-  has_complex_derivative_rmul_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_RMUL_WITHIN")
 }
 
 ///|
@@ -3206,64 +2756,52 @@ pub fn has_complex_derivative_rmul_within() -> @kernel.Thm {
 fn step_158() -> Unit raise {
   let t757 = @simp.rewrite_tac(@list.List([has_complex_derivative_lmul_at()]))
   let t758 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()])), t757)
-  has_complex_derivative_rmul_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) * c, f' * c, at(x))"), t758))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_RMUL_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) * c, f' * c, at(x))"), t758))
 }
-
-///|
-let has_complex_derivative_rmul_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_RMUL_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_RMUL_AT`
 pub fn has_complex_derivative_rmul_at() -> @kernel.Thm {
-  has_complex_derivative_rmul_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_RMUL_AT")
 }
 
 ///|
 /// HAS_COMPLEX_DERIVATIVE_CDIV_WITHIN
 fn step_159() -> Unit raise {
   let t759 = @simp.simp_tac(@list.List([@complexes.complex_div(), has_complex_derivative_rmul_within()]))
-  has_complex_derivative_cdiv_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) / c, f' / c, within(at(x), s))"), t759))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_CDIV_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) / c, f' / c, within(at(x), s))"), t759))
 }
-
-///|
-let has_complex_derivative_cdiv_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_CDIV_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_CDIV_WITHIN`
 pub fn has_complex_derivative_cdiv_within() -> @kernel.Thm {
-  has_complex_derivative_cdiv_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_CDIV_WITHIN")
 }
 
 ///|
 /// HAS_COMPLEX_DERIVATIVE_CDIV_AT
 fn step_160() -> Unit raise {
   let t760 = @simp.simp_tac(@list.List([@complexes.complex_div(), has_complex_derivative_rmul_at()]))
-  has_complex_derivative_cdiv_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) / c, f' / c, at(x))"), t760))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_CDIV_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) / c, f' / c, at(x))"), t760))
 }
-
-///|
-let has_complex_derivative_cdiv_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_CDIV_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_CDIV_AT`
 pub fn has_complex_derivative_cdiv_at() -> @kernel.Thm {
-  has_complex_derivative_cdiv_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_CDIV_AT")
 }
 
 ///|
 /// HAS_COMPLEX_DERIVATIVE_ID
 fn step_161() -> Unit raise {
   let t761 = @simp.rewrite_tac(@list.List([has_complex_derivative(), @derivatives.has_derivative_id(), @complexes.complex_mul_lid()]))
-  has_complex_derivative_id_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, 2]], has_complex_derivative((x : Cart[Real, 2]) => x, Cx(real_of_num(1)), net)"), t761))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_ID", @tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, 2]], has_complex_derivative((x : Cart[Real, 2]) => x, Cx(real_of_num(1)), net)"), t761))
 }
-
-///|
-let has_complex_derivative_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_ID")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_ID`
 pub fn has_complex_derivative_id() -> @kernel.Thm {
-  has_complex_derivative_id_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_ID")
 }
 
 ///|
@@ -3271,64 +2809,52 @@ pub fn has_complex_derivative_id() -> @kernel.Thm {
 fn step_162() -> Unit raise {
   let t762 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), @derivatives.has_derivative_const()]))
   let t763 = @tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative(), @complexes.complex_mul_lzero()])), t762)
-  has_complex_derivative_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], has_complex_derivative((x : Cart[Real, 2]) => c, Cx(real_of_num(0)), net)"), t763))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_CONST", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], has_complex_derivative((x : Cart[Real, 2]) => c, Cx(real_of_num(0)), net)"), t763))
 }
-
-///|
-let has_complex_derivative_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_CONST")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_CONST`
 pub fn has_complex_derivative_const() -> @kernel.Thm {
-  has_complex_derivative_const_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_CONST")
 }
 
 ///|
 /// HAS_COMPLEX_DERIVATIVE_NEG
 fn step_163() -> Unit raise {
   let t764 = @simp.simp_tac(@list.List([has_complex_derivative(), @complexes.complex_mul_lneg(), @derivatives.has_derivative_neg()]))
-  has_complex_derivative_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], has_complex_derivative(f, f', net) → has_complex_derivative((x : Cart[Real, 2]) => -f(x), -f', net)"), t764))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], has_complex_derivative(f, f', net) → has_complex_derivative((x : Cart[Real, 2]) => -f(x), -f', net)"), t764))
 }
-
-///|
-let has_complex_derivative_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_NEG")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_NEG`
 pub fn has_complex_derivative_neg() -> @kernel.Thm {
-  has_complex_derivative_neg_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_NEG")
 }
 
 ///|
 /// HAS_COMPLEX_DERIVATIVE_ADD
 fn step_164() -> Unit raise {
   let t765 = @simp.simp_tac(@list.List([has_complex_derivative(), @complexes.complex_add_rdistrib(), @derivatives.has_derivative_add()]))
-  has_complex_derivative_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], has_complex_derivative(f, f', net) && has_complex_derivative(g, g', net) → has_complex_derivative((x : Cart[Real, 2]) => f(x) + g(x), f' + g', net)"), t765))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], has_complex_derivative(f, f', net) && has_complex_derivative(g, g', net) → has_complex_derivative((x : Cart[Real, 2]) => f(x) + g(x), f' + g', net)"), t765))
 }
-
-///|
-let has_complex_derivative_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_ADD")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_ADD`
 pub fn has_complex_derivative_add() -> @kernel.Thm {
-  has_complex_derivative_add_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_ADD")
 }
 
 ///|
 /// HAS_COMPLEX_DERIVATIVE_SUB
 fn step_165() -> Unit raise {
   let t766 = @simp.simp_tac(@list.List([has_complex_derivative(), @complexes.complex_sub_rdistrib(), @derivatives.has_derivative_sub()]))
-  has_complex_derivative_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], has_complex_derivative(f, f', net) && has_complex_derivative(g, g', net) → has_complex_derivative((x : Cart[Real, 2]) => f(x) - g(x), f' - g', net)"), t766))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_SUB", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], has_complex_derivative(f, f', net) && has_complex_derivative(g, g', net) → has_complex_derivative((x : Cart[Real, 2]) => f(x) - g(x), f' - g', net)"), t766))
 }
-
-///|
-let has_complex_derivative_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_SUB")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_SUB`
 pub fn has_complex_derivative_sub() -> @kernel.Thm {
-  has_complex_derivative_sub_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_SUB")
 }
 
 ///|
@@ -3363,16 +2889,13 @@ fn step_166() -> Unit raise {
   })
   let t767 = @simp.simp_tac(@list.List([has_complex_derivative()]))
   let t786 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t767), t775), t776), t782), t783), @tactics.ap_thm_tac), @tactics.ap_term_tac), t784), t785)
-  has_complex_derivative_mul_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) && has_complex_derivative(g, g', within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) * g(x), f(x) * g' + f' * g(x), within(at(x), s))"), t786))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_MUL_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) && has_complex_derivative(g, g', within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) * g(x), f(x) * g' + f' * g(x), within(at(x), s))"), t786))
 }
-
-///|
-let has_complex_derivative_mul_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_MUL_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_MUL_WITHIN`
 pub fn has_complex_derivative_mul_within() -> @kernel.Thm {
-  has_complex_derivative_mul_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_MUL_WITHIN")
 }
 
 ///|
@@ -3380,16 +2903,13 @@ pub fn has_complex_derivative_mul_within() -> @kernel.Thm {
 fn step_167() -> Unit raise {
   let t787 = @simp.rewrite_tac(@list.List([has_complex_derivative_mul_within()]))
   let t788 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@topology.within_univ())])), t787)
-  has_complex_derivative_mul_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) && has_complex_derivative(g, g', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) * g(x), f(x) * g' + f' * g(x), at(x))"), t788))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_MUL_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) && has_complex_derivative(g, g', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => f(x) * g(x), f(x) * g' + f' * g(x), at(x))"), t788))
 }
-
-///|
-let has_complex_derivative_mul_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_MUL_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_MUL_AT`
 pub fn has_complex_derivative_mul_at() -> @kernel.Thm {
-  has_complex_derivative_mul_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_MUL_AT")
 }
 
 ///|
@@ -3425,16 +2945,13 @@ fn step_168() -> Unit raise {
   let t790 = @simp.rewrite_tac(@list.List([@complexes.complex_pow()]))
   let t789 = @tactics.repeat_tac(@tactics.gen_tac)
   let t813 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])), t789), @tactics.disch_tac), @nums.induct_tac), t790), t791), t797), t803), t804), t805), @tactics.ap_thm_tac), @tactics.binop_tac), t806), t808), t809), @nums.induct_tac), t810), t811), t812)
-  has_complex_derivative_pow_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ n : Num, has_complex_derivative(f, f', within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => pow(f(x), n), Cx(real_of_num(n)) * (pow(f(x), n - 1) * f'), within(at(x), s))"), t813))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_POW_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ n : Num, has_complex_derivative(f, f', within(at(x), s)) → has_complex_derivative((x : Cart[Real, 2]) => pow(f(x), n), Cx(real_of_num(n)) * (pow(f(x), n - 1) * f'), within(at(x), s))"), t813))
 }
-
-///|
-let has_complex_derivative_pow_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_POW_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_POW_WITHIN`
 pub fn has_complex_derivative_pow_within() -> @kernel.Thm {
-  has_complex_derivative_pow_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_POW_WITHIN")
 }
 
 ///|
@@ -3442,16 +2959,13 @@ pub fn has_complex_derivative_pow_within() -> @kernel.Thm {
 fn step_169() -> Unit raise {
   let t814 = @simp.rewrite_tac(@list.List([has_complex_derivative_pow_within()]))
   let t815 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@topology.within_univ())])), t814)
-  has_complex_derivative_pow_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ n : Num, has_complex_derivative(f, f', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => pow(f(x), n), Cx(real_of_num(n)) * (pow(f(x), n - 1) * f'), at(x))"), t815))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_POW_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ n : Num, has_complex_derivative(f, f', at(x)) → has_complex_derivative((x : Cart[Real, 2]) => pow(f(x), n), Cx(real_of_num(n)) * (pow(f(x), n - 1) * f'), at(x))"), t815))
 }
-
-///|
-let has_complex_derivative_pow_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_POW_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_POW_AT`
 pub fn has_complex_derivative_pow_at() -> @kernel.Thm {
-  has_complex_derivative_pow_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_POW_AT")
 }
 
 ///|
@@ -3499,16 +3013,13 @@ fn step_170() -> Unit raise {
   let t817 = @simp.rewrite_tac(@list.List([@complexes.linear_complex_mul(), @complexes.complex_vec_0()]))
   let t816 = @simp.rewrite_tac(@list.List([has_complex_derivative(), @derivatives.has_derivative_at()]))
   let t849 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t816), t817), t818), t823), t824), @tactics.conj_tac), t829), t833), t838), t839), t840), t841), t842), t843), t844), @tactics.ap_term_tac), @tactics.abs_tac), t845), t847), t848)
-  has_complex_derivative_inv_basic_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], !(x == Cx(real_of_num(0))) → has_complex_derivative(inv, -inv(pow(x, 2)), at(x))"), t849))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_INV_BASIC", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], !(x == Cx(real_of_num(0))) → has_complex_derivative(inv, -inv(pow(x, 2)), at(x))"), t849))
 }
-
-///|
-let has_complex_derivative_inv_basic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_INV_BASIC")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_INV_BASIC`
 pub fn has_complex_derivative_inv_basic() -> @kernel.Thm {
-  has_complex_derivative_inv_basic_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_INV_BASIC")
 }
 
 ///|
@@ -3521,16 +3032,13 @@ fn step_171() -> Unit raise {
   let t851 = @simp.asm_simp_tac(@list.List([@complexes.complex_field(@term_syntax.parse_term("!((g : Cart[Real, 2]) == Cx(real_of_num(0))) → -(f : Cart[Real, 2]) / pow(g, 2) == -inv(pow(g, 2)) * f"))]))
   let t850 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_def())]))
   let t856 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t850), t851), t852), t853), t854), t855)
-  has_complex_derivative_inv_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) && !(f(x) == Cx(real_of_num(0))) → has_complex_derivative((x : Cart[Real, 2]) => inv(f(x)), -f' / pow(f(x), 2), within(at(x), s))"), t856))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_INV_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) && !(f(x) == Cx(real_of_num(0))) → has_complex_derivative((x : Cart[Real, 2]) => inv(f(x)), -f' / pow(f(x), 2), within(at(x), s))"), t856))
 }
-
-///|
-let has_complex_derivative_inv_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_INV_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_INV_WITHIN`
 pub fn has_complex_derivative_inv_within() -> @kernel.Thm {
-  has_complex_derivative_inv_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_INV_WITHIN")
 }
 
 ///|
@@ -3538,16 +3046,13 @@ pub fn has_complex_derivative_inv_within() -> @kernel.Thm {
 fn step_172() -> Unit raise {
   let t857 = @simp.rewrite_tac(@list.List([has_complex_derivative_inv_within()]))
   let t858 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@topology.within_univ())])), t857)
-  has_complex_derivative_inv_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) && !(f(x) == Cx(real_of_num(0))) → has_complex_derivative((x : Cart[Real, 2]) => inv(f(x)), -f' / pow(f(x), 2), at(x))"), t858))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_INV_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) && !(f(x) == Cx(real_of_num(0))) → has_complex_derivative((x : Cart[Real, 2]) => inv(f(x)), -f' / pow(f(x), 2), at(x))"), t858))
 }
-
-///|
-let has_complex_derivative_inv_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_INV_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_INV_AT`
 pub fn has_complex_derivative_inv_at() -> @kernel.Thm {
-  has_complex_derivative_inv_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_INV_AT")
 }
 
 ///|
@@ -3599,16 +3104,13 @@ fn step_173() -> Unit raise {
     }
   }))
   let t891 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t865), t869), t875), t876), t877), t883), t884), t885), @tactics.ap_thm_tac), @tactics.ap_term_tac), t889), t890)
-  has_complex_derivative_div_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) && has_complex_derivative(g, g', within(at(x), s)) && !(g(x) == Cx(real_of_num(0))) → has_complex_derivative((x : Cart[Real, 2]) => f(x) / g(x), (f' * g(x) - f(x) * g') / pow(g(x), 2), within(at(x), s))"), t891))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_DIV_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(x), s)) && has_complex_derivative(g, g', within(at(x), s)) && !(g(x) == Cx(real_of_num(0))) → has_complex_derivative((x : Cart[Real, 2]) => f(x) / g(x), (f' * g(x) - f(x) * g') / pow(g(x), 2), within(at(x), s))"), t891))
 }
-
-///|
-let has_complex_derivative_div_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_DIV_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_DIV_WITHIN`
 pub fn has_complex_derivative_div_within() -> @kernel.Thm {
-  has_complex_derivative_div_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_DIV_WITHIN")
 }
 
 ///|
@@ -3616,16 +3118,13 @@ pub fn has_complex_derivative_div_within() -> @kernel.Thm {
 fn step_174() -> Unit raise {
   let t892 = @simp.rewrite_tac(@list.List([has_complex_derivative_div_within()]))
   let t893 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@topology.within_univ())])), t892)
-  has_complex_derivative_div_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) && has_complex_derivative(g, g', at(x)) && !(g(x) == Cx(real_of_num(0))) → has_complex_derivative((x : Cart[Real, 2]) => f(x) / g(x), (f' * g(x) - f(x) * g') / pow(g(x), 2), at(x))"), t893))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_DIV_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) && has_complex_derivative(g, g', at(x)) && !(g(x) == Cx(real_of_num(0))) → has_complex_derivative((x : Cart[Real, 2]) => f(x) / g(x), (f' * g(x) - f(x) * g') / pow(g(x), 2), at(x))"), t893))
 }
-
-///|
-let has_complex_derivative_div_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_DIV_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_DIV_AT`
 pub fn has_complex_derivative_div_at() -> @kernel.Thm {
-  has_complex_derivative_div_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_DIV_AT")
 }
 
 ///|
@@ -3643,16 +3142,13 @@ fn step_175() -> Unit raise {
   })
   let t894 = @tactics.repeat_tac(@tactics.gen_tac)
   let t902 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@equal.gsym(@complexes.vsum_complex_rmul()), has_complex_derivative()])), t894), t900), t901)
-  has_complex_derivative_vsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_, Cart[Real, 2]) -> Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], ∀ s : (_) -> Bool, FINITE(s) && (∀ a : _, IN(a, s) → has_complex_derivative(f(a), (f' : (_) -> Cart[Real, 2])(a), net)) → has_complex_derivative((x : Cart[Real, 2]) => vsum(s, (a : _) => f(a, x)), vsum(s, f'), net)"), t902))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_VSUM", @tactics.prove(@term_syntax.parse_term("∀ f : (_, Cart[Real, 2]) -> Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], ∀ s : (_) -> Bool, FINITE(s) && (∀ a : _, IN(a, s) → has_complex_derivative(f(a), (f' : (_) -> Cart[Real, 2])(a), net)) → has_complex_derivative((x : Cart[Real, 2]) => vsum(s, (a : _) => f(a, x)), vsum(s, f'), net)"), t902))
 }
-
-///|
-let has_complex_derivative_vsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_VSUM")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_VSUM`
 pub fn has_complex_derivative_vsum() -> @kernel.Thm {
-  has_complex_derivative_vsum_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_VSUM")
 }
 
 ///|
@@ -3660,16 +3156,13 @@ pub fn has_complex_derivative_vsum() -> @kernel.Thm {
 fn step_176() -> Unit raise {
   let t903 = @meson.meson_tac(@list.List([has_complex_derivative_linear()]))
   let t904 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t903)
-  complex_differentiable_linear_c.set(@tactics.prove(@term_syntax.parse_term("complex_differentiable((z : Cart[Real, 2]) => (c : Cart[Real, 2]) * z, (p : Net[Cart[Real, 2]]))"), t904))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_LINEAR", @tactics.prove(@term_syntax.parse_term("complex_differentiable((z : Cart[Real, 2]) => (c : Cart[Real, 2]) * z, (p : Net[Cart[Real, 2]]))"), t904))
 }
-
-///|
-let complex_differentiable_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_LINEAR")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_LINEAR`
 pub fn complex_differentiable_linear() -> @kernel.Thm {
-  complex_differentiable_linear_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_LINEAR")
 }
 
 ///|
@@ -3677,16 +3170,13 @@ pub fn complex_differentiable_linear() -> @kernel.Thm {
 fn step_177() -> Unit raise {
   let t905 = @meson.meson_tac(@list.List([has_complex_derivative_const()]))
   let t906 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t905)
-  complex_differentiable_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], complex_differentiable((z : Cart[Real, 2]) => c, net)"), t906))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_CONST", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], complex_differentiable((z : Cart[Real, 2]) => c, net)"), t906))
 }
-
-///|
-let complex_differentiable_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_CONST")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_CONST`
 pub fn complex_differentiable_const() -> @kernel.Thm {
-  complex_differentiable_const_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_CONST")
 }
 
 ///|
@@ -3694,16 +3184,13 @@ pub fn complex_differentiable_const() -> @kernel.Thm {
 fn step_178() -> Unit raise {
   let t907 = @meson.meson_tac(@list.List([has_complex_derivative_id()]))
   let t908 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t907)
-  complex_differentiable_id_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, 2]], complex_differentiable((z : Cart[Real, 2]) => z, net)"), t908))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_ID", @tactics.prove(@term_syntax.parse_term("∀ net : Net[Cart[Real, 2]], complex_differentiable((z : Cart[Real, 2]) => z, net)"), t908))
 }
-
-///|
-let complex_differentiable_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_ID")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_ID`
 pub fn complex_differentiable_id() -> @kernel.Thm {
-  complex_differentiable_id_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_ID")
 }
 
 ///|
@@ -3711,16 +3198,13 @@ pub fn complex_differentiable_id() -> @kernel.Thm {
 fn step_179() -> Unit raise {
   let t909 = @meson.meson_tac(@list.List([has_complex_derivative_neg()]))
   let t910 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t909)
-  complex_differentiable_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], complex_differentiable(f, net) → complex_differentiable((z : Cart[Real, 2]) => -f(z), net)"), t910))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], complex_differentiable(f, net) → complex_differentiable((z : Cart[Real, 2]) => -f(z), net)"), t910))
 }
-
-///|
-let complex_differentiable_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_NEG")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_NEG`
 pub fn complex_differentiable_neg() -> @kernel.Thm {
-  complex_differentiable_neg_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_NEG")
 }
 
 ///|
@@ -3728,16 +3212,13 @@ pub fn complex_differentiable_neg() -> @kernel.Thm {
 fn step_180() -> Unit raise {
   let t911 = @meson.meson_tac(@list.List([has_complex_derivative_add()]))
   let t912 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t911)
-  complex_differentiable_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], complex_differentiable(f, net) && complex_differentiable(g, net) → complex_differentiable((z : Cart[Real, 2]) => f(z) + g(z), net)"), t912))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], complex_differentiable(f, net) && complex_differentiable(g, net) → complex_differentiable((z : Cart[Real, 2]) => f(z) + g(z), net)"), t912))
 }
-
-///|
-let complex_differentiable_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_ADD")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_ADD`
 pub fn complex_differentiable_add() -> @kernel.Thm {
-  complex_differentiable_add_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_ADD")
 }
 
 ///|
@@ -3745,16 +3226,13 @@ pub fn complex_differentiable_add() -> @kernel.Thm {
 fn step_181() -> Unit raise {
   let t913 = @meson.meson_tac(@list.List([has_complex_derivative_sub()]))
   let t914 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t913)
-  complex_differentiable_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], complex_differentiable(f, net) && complex_differentiable(g, net) → complex_differentiable((z : Cart[Real, 2]) => f(z) - g(z), net)"), t914))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_SUB", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ net : Net[Cart[Real, 2]], complex_differentiable(f, net) && complex_differentiable(g, net) → complex_differentiable((z : Cart[Real, 2]) => f(z) - g(z), net)"), t914))
 }
-
-///|
-let complex_differentiable_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_SUB")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_SUB`
 pub fn complex_differentiable_sub() -> @kernel.Thm {
-  complex_differentiable_sub_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_SUB")
 }
 
 ///|
@@ -3762,16 +3240,13 @@ pub fn complex_differentiable_sub() -> @kernel.Thm {
 fn step_182() -> Unit raise {
   let t915 = @meson.meson_tac(@list.List([has_complex_derivative_inv_within()]))
   let t916 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t915)
-  complex_differentiable_inv_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(z), s)) && !(f(z) == Cx(real_of_num(0))) → complex_differentiable((z : Cart[Real, 2]) => inv(f(z)), within(at(z), s))"), t916))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_INV_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(z), s)) && !(f(z) == Cx(real_of_num(0))) → complex_differentiable((z : Cart[Real, 2]) => inv(f(z)), within(at(z), s))"), t916))
 }
-
-///|
-let complex_differentiable_inv_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_INV_WITHIN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_INV_WITHIN`
 pub fn complex_differentiable_inv_within() -> @kernel.Thm {
-  complex_differentiable_inv_within_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_INV_WITHIN")
 }
 
 ///|
@@ -3779,16 +3254,13 @@ pub fn complex_differentiable_inv_within() -> @kernel.Thm {
 fn step_183() -> Unit raise {
   let t917 = @meson.meson_tac(@list.List([has_complex_derivative_mul_within()]))
   let t918 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t917)
-  complex_differentiable_mul_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(z), s)) && complex_differentiable(g, within(at(z), s)) → complex_differentiable((z : Cart[Real, 2]) => f(z) * g(z), within(at(z), s))"), t918))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_MUL_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(z), s)) && complex_differentiable(g, within(at(z), s)) → complex_differentiable((z : Cart[Real, 2]) => f(z) * g(z), within(at(z), s))"), t918))
 }
-
-///|
-let complex_differentiable_mul_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_MUL_WITHIN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_MUL_WITHIN`
 pub fn complex_differentiable_mul_within() -> @kernel.Thm {
-  complex_differentiable_mul_within_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_MUL_WITHIN")
 }
 
 ///|
@@ -3796,16 +3268,13 @@ pub fn complex_differentiable_mul_within() -> @kernel.Thm {
 fn step_184() -> Unit raise {
   let t919 = @meson.meson_tac(@list.List([has_complex_derivative_div_within()]))
   let t920 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t919)
-  complex_differentiable_div_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(z), s)) && complex_differentiable(g, within(at(z), s)) && !(g(z) == Cx(real_of_num(0))) → complex_differentiable((z : Cart[Real, 2]) => f(z) / g(z), within(at(z), s))"), t920))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_DIV_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(z), s)) && complex_differentiable(g, within(at(z), s)) && !(g(z) == Cx(real_of_num(0))) → complex_differentiable((z : Cart[Real, 2]) => f(z) / g(z), within(at(z), s))"), t920))
 }
-
-///|
-let complex_differentiable_div_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_DIV_WITHIN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_DIV_WITHIN`
 pub fn complex_differentiable_div_within() -> @kernel.Thm {
-  complex_differentiable_div_within_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_DIV_WITHIN")
 }
 
 ///|
@@ -3813,16 +3282,13 @@ pub fn complex_differentiable_div_within() -> @kernel.Thm {
 fn step_185() -> Unit raise {
   let t921 = @meson.meson_tac(@list.List([has_complex_derivative_pow_within()]))
   let t922 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t921)
-  complex_differentiable_pow_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(z), s)) → complex_differentiable((z : Cart[Real, 2]) => pow(f(z), n), within(at(z), s))"), t922))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_POW_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(z), s)) → complex_differentiable((z : Cart[Real, 2]) => pow(f(z), n), within(at(z), s))"), t922))
 }
-
-///|
-let complex_differentiable_pow_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_POW_WITHIN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_POW_WITHIN`
 pub fn complex_differentiable_pow_within() -> @kernel.Thm {
-  complex_differentiable_pow_within_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_POW_WITHIN")
 }
 
 ///|
@@ -3831,16 +3297,13 @@ fn step_186() -> Unit raise {
   let t924 = @simp.simp_tac(@list.List([@complexes.cproduct_clauses(), complex_differentiable_const(), @sets.forall_in_insert(), @class.eta_ax(), complex_differentiable_mul_within()]))
   let t923 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t925 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))), t923), t924)
-  complex_differentiable_cproduct_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A, Cart[Real, 2]) -> Cart[Real, 2], ∀ k : (A) -> Bool, ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → complex_differentiable(f(i), within(at(z), s))) → complex_differentiable((z : Cart[Real, 2]) => cproduct(k, (i : A) => f(i, z)), within(at(z), s))"), t925))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_CPRODUCT_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (A, Cart[Real, 2]) -> Cart[Real, 2], ∀ k : (A) -> Bool, ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → complex_differentiable(f(i), within(at(z), s))) → complex_differentiable((z : Cart[Real, 2]) => cproduct(k, (i : A) => f(i, z)), within(at(z), s))"), t925))
 }
-
-///|
-let complex_differentiable_cproduct_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_CPRODUCT_WITHIN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_CPRODUCT_WITHIN`
 pub fn complex_differentiable_cproduct_within() -> @kernel.Thm {
-  complex_differentiable_cproduct_within_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_CPRODUCT_WITHIN")
 }
 
 ///|
@@ -3848,16 +3311,13 @@ pub fn complex_differentiable_cproduct_within() -> @kernel.Thm {
 fn step_187() -> Unit raise {
   let t926 = @meson.meson_tac(@list.List([has_complex_derivative_transform_within()]))
   let t927 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t926)
-  complex_differentiable_transform_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ d : Real, real_of_num(0) < d && IN(x, s) && (∀ x' : Cart[Real, 2], IN(x', s) && distance((x', x)) < d → f(x') == g(x')) && complex_differentiable(f, within(at(x), s)) → complex_differentiable(g, within(at(x), s))"), t927))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_TRANSFORM_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ d : Real, real_of_num(0) < d && IN(x, s) && (∀ x' : Cart[Real, 2], IN(x', s) && distance((x', x)) < d → f(x') == g(x')) && complex_differentiable(f, within(at(x), s)) → complex_differentiable(g, within(at(x), s))"), t927))
 }
-
-///|
-let complex_differentiable_transform_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_TRANSFORM_WITHIN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_TRANSFORM_WITHIN`
 pub fn complex_differentiable_transform_within() -> @kernel.Thm {
-  complex_differentiable_transform_within_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_TRANSFORM_WITHIN")
 }
 
 ///|
@@ -3891,32 +3351,26 @@ fn step_188() -> Unit raise {
     }
   }))
   let t948 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t934), t935), t936), @tactics.gen_tac), t939), t940), @tactics.disch_tac), t941), t946), t947)
-  holomorphic_transform_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, (∀ x : Cart[Real, 2], IN(x, s) → f(x) == g(x)) && holomorphic_on(f, s) → holomorphic_on(g, s)"), t948))
+  thm_store.set("HOLOMORPHIC_TRANSFORM", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, (∀ x : Cart[Real, 2], IN(x, s) → f(x) == g(x)) && holomorphic_on(f, s) → holomorphic_on(g, s)"), t948))
 }
-
-///|
-let holomorphic_transform_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_TRANSFORM")
 
 ///|
 /// `HOLOMORPHIC_TRANSFORM`
 pub fn holomorphic_transform() -> @kernel.Thm {
-  holomorphic_transform_c.get()
+  thm_store.get("HOLOMORPHIC_TRANSFORM")
 }
 
 ///|
 /// HOLOMORPHIC_EQ
 fn step_189() -> Unit raise {
   let t949 = @meson.meson_tac(@list.List([holomorphic_transform()]))
-  holomorphic_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, (∀ x : Cart[Real, 2], IN(x, s) → f(x) == g(x)) → holomorphic_on(f, s) == holomorphic_on(g, s)"), t949))
+  thm_store.set("HOLOMORPHIC_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, (∀ x : Cart[Real, 2], IN(x, s) → f(x) == g(x)) → holomorphic_on(f, s) == holomorphic_on(g, s)"), t949))
 }
-
-///|
-let holomorphic_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_EQ")
 
 ///|
 /// `HOLOMORPHIC_EQ`
 pub fn holomorphic_eq() -> @kernel.Thm {
-  holomorphic_eq_c.get()
+  thm_store.get("HOLOMORPHIC_EQ")
 }
 
 ///|
@@ -3924,16 +3378,13 @@ pub fn holomorphic_eq() -> @kernel.Thm {
 fn step_190() -> Unit raise {
   let t950 = @meson.meson_tac(@list.List([has_complex_derivative_inv_at()]))
   let t951 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t950)
-  complex_differentiable_inv_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && !(f(z) == Cx(real_of_num(0))) → complex_differentiable((z : Cart[Real, 2]) => inv(f(z)), at(z))"), t951))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_INV_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && !(f(z) == Cx(real_of_num(0))) → complex_differentiable((z : Cart[Real, 2]) => inv(f(z)), at(z))"), t951))
 }
-
-///|
-let complex_differentiable_inv_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_INV_AT")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_INV_AT`
 pub fn complex_differentiable_inv_at() -> @kernel.Thm {
-  complex_differentiable_inv_at_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_INV_AT")
 }
 
 ///|
@@ -3941,16 +3392,13 @@ pub fn complex_differentiable_inv_at() -> @kernel.Thm {
 fn step_191() -> Unit raise {
   let t952 = @meson.meson_tac(@list.List([has_complex_derivative_mul_at()]))
   let t953 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t952)
-  complex_differentiable_mul_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(z)) → complex_differentiable((z : Cart[Real, 2]) => f(z) * g(z), at(z))"), t953))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_MUL_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(z)) → complex_differentiable((z : Cart[Real, 2]) => f(z) * g(z), at(z))"), t953))
 }
-
-///|
-let complex_differentiable_mul_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_MUL_AT")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_MUL_AT`
 pub fn complex_differentiable_mul_at() -> @kernel.Thm {
-  complex_differentiable_mul_at_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_MUL_AT")
 }
 
 ///|
@@ -3958,16 +3406,13 @@ pub fn complex_differentiable_mul_at() -> @kernel.Thm {
 fn step_192() -> Unit raise {
   let t954 = @meson.meson_tac(@list.List([has_complex_derivative_div_at()]))
   let t955 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t954)
-  complex_differentiable_div_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(z)) && !(g(z) == Cx(real_of_num(0))) → complex_differentiable((z : Cart[Real, 2]) => f(z) / g(z), at(z))"), t955))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_DIV_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(z)) && !(g(z) == Cx(real_of_num(0))) → complex_differentiable((z : Cart[Real, 2]) => f(z) / g(z), at(z))"), t955))
 }
-
-///|
-let complex_differentiable_div_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_DIV_AT")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_DIV_AT`
 pub fn complex_differentiable_div_at() -> @kernel.Thm {
-  complex_differentiable_div_at_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_DIV_AT")
 }
 
 ///|
@@ -3975,16 +3420,13 @@ pub fn complex_differentiable_div_at() -> @kernel.Thm {
 fn step_193() -> Unit raise {
   let t956 = @meson.meson_tac(@list.List([has_complex_derivative_pow_at()]))
   let t957 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t956)
-  complex_differentiable_pow_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) → complex_differentiable((z : Cart[Real, 2]) => pow(f(z), n), at(z))"), t957))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_POW_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) → complex_differentiable((z : Cart[Real, 2]) => pow(f(z), n), at(z))"), t957))
 }
-
-///|
-let complex_differentiable_pow_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_POW_AT")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_POW_AT`
 pub fn complex_differentiable_pow_at() -> @kernel.Thm {
-  complex_differentiable_pow_at_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_POW_AT")
 }
 
 ///|
@@ -3993,16 +3435,13 @@ fn step_194() -> Unit raise {
   let t959 = @simp.simp_tac(@list.List([@complexes.cproduct_clauses(), complex_differentiable_const(), @sets.forall_in_insert(), @class.eta_ax(), complex_differentiable_mul_at()]))
   let t958 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t960 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))), t958), t959)
-  complex_differentiable_cproduct_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A, Cart[Real, 2]) -> Cart[Real, 2], ∀ k : (A) -> Bool, ∀ z : Cart[Real, 2], FINITE(k) && (∀ i : A, IN(i, k) → complex_differentiable(f(i), at(z))) → complex_differentiable((z : Cart[Real, 2]) => cproduct(k, (i : A) => f(i, z)), at(z))"), t960))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_CPRODUCT_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (A, Cart[Real, 2]) -> Cart[Real, 2], ∀ k : (A) -> Bool, ∀ z : Cart[Real, 2], FINITE(k) && (∀ i : A, IN(i, k) → complex_differentiable(f(i), at(z))) → complex_differentiable((z : Cart[Real, 2]) => cproduct(k, (i : A) => f(i, z)), at(z))"), t960))
 }
-
-///|
-let complex_differentiable_cproduct_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_CPRODUCT_AT")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_CPRODUCT_AT`
 pub fn complex_differentiable_cproduct_at() -> @kernel.Thm {
-  complex_differentiable_cproduct_at_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_CPRODUCT_AT")
 }
 
 ///|
@@ -4010,16 +3449,13 @@ pub fn complex_differentiable_cproduct_at() -> @kernel.Thm {
 fn step_195() -> Unit raise {
   let t961 = @meson.meson_tac(@list.List([has_complex_derivative_transform_at()]))
   let t962 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t961)
-  complex_differentiable_transform_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ d : Real, real_of_num(0) < d && (∀ x' : Cart[Real, 2], distance((x', x)) < d → f(x') == g(x')) && complex_differentiable(f, at(x)) → complex_differentiable(g, at(x))"), t962))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_TRANSFORM_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ d : Real, real_of_num(0) < d && (∀ x' : Cart[Real, 2], distance((x', x)) < d → f(x') == g(x')) && complex_differentiable(f, at(x)) → complex_differentiable(g, at(x))"), t962))
 }
-
-///|
-let complex_differentiable_transform_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_TRANSFORM_AT")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_TRANSFORM_AT`
 pub fn complex_differentiable_transform_at() -> @kernel.Thm {
-  complex_differentiable_transform_at_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_TRANSFORM_AT")
 }
 
 ///|
@@ -4027,16 +3463,13 @@ pub fn complex_differentiable_transform_at() -> @kernel.Thm {
 fn step_196() -> Unit raise {
   let t963 = @meson.meson_tac(@list.List([complex_diff_chain_within()]))
   let t964 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t963)
-  complex_differentiable_compose_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(x), s)) && complex_differentiable(g, within(at(f(x)), IMAGE(f, s))) → complex_differentiable(o(g, f), within(at(x), s))"), t964))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_COMPOSE_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(x), s)) && complex_differentiable(g, within(at(f(x)), IMAGE(f, s))) → complex_differentiable(o(g, f), within(at(x), s))"), t964))
 }
-
-///|
-let complex_differentiable_compose_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_COMPOSE_WITHIN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_COMPOSE_WITHIN`
 pub fn complex_differentiable_compose_within() -> @kernel.Thm {
-  complex_differentiable_compose_within_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_COMPOSE_WITHIN")
 }
 
 ///|
@@ -4044,32 +3477,26 @@ pub fn complex_differentiable_compose_within() -> @kernel.Thm {
 fn step_197() -> Unit raise {
   let t965 = @meson.meson_tac(@list.List([complex_diff_chain_at()]))
   let t966 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable()])), t965)
-  complex_differentiable_compose_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], complex_differentiable(f, at(x)) && complex_differentiable(g, at(f(x))) → complex_differentiable(o(g, f), at(x))"), t966))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_COMPOSE_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], complex_differentiable(f, at(x)) && complex_differentiable(g, at(f(x))) → complex_differentiable(o(g, f), at(x))"), t966))
 }
-
-///|
-let complex_differentiable_compose_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_COMPOSE_AT")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_COMPOSE_AT`
 pub fn complex_differentiable_compose_at() -> @kernel.Thm {
-  complex_differentiable_compose_at_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_COMPOSE_AT")
 }
 
 ///|
 /// COMPLEX_DIFFERENTIABLE_WITHIN_OPEN
 fn step_198() -> Unit raise {
   let t967 = @simp.simp_tac(@list.List([complex_differentiable(), has_complex_derivative_within_open()]))
-  complex_differentiable_within_open_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, IN(a, s) && open(s) → complex_differentiable(f, within(at(a), s)) == complex_differentiable(f, at(a))"), t967))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_WITHIN_OPEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, IN(a, s) && open(s) → complex_differentiable(f, within(at(a), s)) == complex_differentiable(f, at(a))"), t967))
 }
-
-///|
-let complex_differentiable_within_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_WITHIN_OPEN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_WITHIN_OPEN`
 pub fn complex_differentiable_within_open() -> @kernel.Thm {
-  complex_differentiable_within_open_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_WITHIN_OPEN")
 }
 
 ///|
@@ -4077,48 +3504,39 @@ pub fn complex_differentiable_within_open() -> @kernel.Thm {
 fn step_199() -> Unit raise {
   let t968 = @meson.meson_tac(@list.List([has_complex_derivative_linear()]))
   let t969 = @tactics.then_tac(@simp.rewrite_tac(@list.List([holomorphic_on()])), t968)
-  holomorphic_on_linear_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, ∀ c : Cart[Real, 2], holomorphic_on((w : Cart[Real, 2]) => c * w, s)"), t969))
+  thm_store.set("HOLOMORPHIC_ON_LINEAR", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, ∀ c : Cart[Real, 2], holomorphic_on((w : Cart[Real, 2]) => c * w, s)"), t969))
 }
-
-///|
-let holomorphic_on_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_LINEAR")
 
 ///|
 /// `HOLOMORPHIC_ON_LINEAR`
 pub fn holomorphic_on_linear() -> @kernel.Thm {
-  holomorphic_on_linear_c.get()
+  thm_store.get("HOLOMORPHIC_ON_LINEAR")
 }
 
 ///|
 /// HOLOMORPHIC_ON_CONST
 fn step_200() -> Unit raise {
   let t970 = @simp.rewrite_tac(@list.List([holomorphic_on_differentiable(), complex_differentiable_const()]))
-  holomorphic_on_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on((z : Cart[Real, 2]) => c, s)"), t970))
+  thm_store.set("HOLOMORPHIC_ON_CONST", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on((z : Cart[Real, 2]) => c, s)"), t970))
 }
-
-///|
-let holomorphic_on_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_CONST")
 
 ///|
 /// `HOLOMORPHIC_ON_CONST`
 pub fn holomorphic_on_const() -> @kernel.Thm {
-  holomorphic_on_const_c.get()
+  thm_store.get("HOLOMORPHIC_ON_CONST")
 }
 
 ///|
 /// HOLOMORPHIC_ON_ID
 fn step_201() -> Unit raise {
   let t971 = @simp.rewrite_tac(@list.List([holomorphic_on_differentiable(), complex_differentiable_id()]))
-  holomorphic_on_id_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on((z : Cart[Real, 2]) => z, s)"), t971))
+  thm_store.set("HOLOMORPHIC_ON_ID", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on((z : Cart[Real, 2]) => z, s)"), t971))
 }
-
-///|
-let holomorphic_on_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_ID")
 
 ///|
 /// `HOLOMORPHIC_ON_ID`
 pub fn holomorphic_on_id() -> @kernel.Thm {
-  holomorphic_on_id_c.get()
+  thm_store.get("HOLOMORPHIC_ON_ID")
 }
 
 ///|
@@ -4126,160 +3544,130 @@ pub fn holomorphic_on_id() -> @kernel.Thm {
 fn step_202() -> Unit raise {
   let t972 = @meson.meson_tac(@list.List([complex_differentiable_compose_within()]))
   let t973 = @tactics.then_tac(@simp.simp_tac(@list.List([holomorphic_on(), @equal.gsym(complex_differentiable()), @sets.forall_in_image()])), t972)
-  holomorphic_on_compose_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, IMAGE(f, s)) → holomorphic_on(o(g, f), s)"), t973))
+  thm_store.set("HOLOMORPHIC_ON_COMPOSE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, IMAGE(f, s)) → holomorphic_on(o(g, f), s)"), t973))
 }
-
-///|
-let holomorphic_on_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_COMPOSE")
 
 ///|
 /// `HOLOMORPHIC_ON_COMPOSE`
 pub fn holomorphic_on_compose() -> @kernel.Thm {
-  holomorphic_on_compose_c.get()
+  thm_store.get("HOLOMORPHIC_ON_COMPOSE")
 }
 
 ///|
 /// HOLOMORPHIC_ON_NEG
 fn step_203() -> Unit raise {
   let t974 = @simp.simp_tac(@list.List([holomorphic_on_differentiable(), complex_differentiable_neg()]))
-  holomorphic_on_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) → holomorphic_on((z : Cart[Real, 2]) => -f(z), s)"), t974))
+  thm_store.set("HOLOMORPHIC_ON_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) → holomorphic_on((z : Cart[Real, 2]) => -f(z), s)"), t974))
 }
-
-///|
-let holomorphic_on_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_NEG")
 
 ///|
 /// `HOLOMORPHIC_ON_NEG`
 pub fn holomorphic_on_neg() -> @kernel.Thm {
-  holomorphic_on_neg_c.get()
+  thm_store.get("HOLOMORPHIC_ON_NEG")
 }
 
 ///|
 /// HOLOMORPHIC_ON_ADD
 fn step_204() -> Unit raise {
   let t975 = @simp.simp_tac(@list.List([holomorphic_on_differentiable(), complex_differentiable_add()]))
-  holomorphic_on_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, s) → holomorphic_on((z : Cart[Real, 2]) => f(z) + g(z), s)"), t975))
+  thm_store.set("HOLOMORPHIC_ON_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, s) → holomorphic_on((z : Cart[Real, 2]) => f(z) + g(z), s)"), t975))
 }
-
-///|
-let holomorphic_on_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_ADD")
 
 ///|
 /// `HOLOMORPHIC_ON_ADD`
 pub fn holomorphic_on_add() -> @kernel.Thm {
-  holomorphic_on_add_c.get()
+  thm_store.get("HOLOMORPHIC_ON_ADD")
 }
 
 ///|
 /// HOLOMORPHIC_ON_SUB
 fn step_205() -> Unit raise {
   let t976 = @simp.simp_tac(@list.List([holomorphic_on_differentiable(), complex_differentiable_sub()]))
-  holomorphic_on_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, s) → holomorphic_on((z : Cart[Real, 2]) => f(z) - g(z), s)"), t976))
+  thm_store.set("HOLOMORPHIC_ON_SUB", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, s) → holomorphic_on((z : Cart[Real, 2]) => f(z) - g(z), s)"), t976))
 }
-
-///|
-let holomorphic_on_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_SUB")
 
 ///|
 /// `HOLOMORPHIC_ON_SUB`
 pub fn holomorphic_on_sub() -> @kernel.Thm {
-  holomorphic_on_sub_c.get()
+  thm_store.get("HOLOMORPHIC_ON_SUB")
 }
 
 ///|
 /// HOLOMORPHIC_ON_MUL
 fn step_206() -> Unit raise {
   let t977 = @simp.simp_tac(@list.List([holomorphic_on_differentiable(), complex_differentiable_mul_within()]))
-  holomorphic_on_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, s) → holomorphic_on((z : Cart[Real, 2]) => f(z) * g(z), s)"), t977))
+  thm_store.set("HOLOMORPHIC_ON_MUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, s) → holomorphic_on((z : Cart[Real, 2]) => f(z) * g(z), s)"), t977))
 }
-
-///|
-let holomorphic_on_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_MUL")
 
 ///|
 /// `HOLOMORPHIC_ON_MUL`
 pub fn holomorphic_on_mul() -> @kernel.Thm {
-  holomorphic_on_mul_c.get()
+  thm_store.get("HOLOMORPHIC_ON_MUL")
 }
 
 ///|
 /// HOLOMORPHIC_ON_LMUL
 fn step_207() -> Unit raise {
   let t978 = @simp.simp_tac(@list.List([holomorphic_on_mul(), holomorphic_on_const()]))
-  holomorphic_on_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) → holomorphic_on((x : Cart[Real, 2]) => c * f(x), s)"), t978))
+  thm_store.set("HOLOMORPHIC_ON_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) → holomorphic_on((x : Cart[Real, 2]) => c * f(x), s)"), t978))
 }
-
-///|
-let holomorphic_on_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_LMUL")
 
 ///|
 /// `HOLOMORPHIC_ON_LMUL`
 pub fn holomorphic_on_lmul() -> @kernel.Thm {
-  holomorphic_on_lmul_c.get()
+  thm_store.get("HOLOMORPHIC_ON_LMUL")
 }
 
 ///|
 /// HOLOMORPHIC_ON_RMUL
 fn step_208() -> Unit raise {
   let t979 = @simp.simp_tac(@list.List([holomorphic_on_mul(), holomorphic_on_const()]))
-  holomorphic_on_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) → holomorphic_on((x : Cart[Real, 2]) => f(x) * c, s)"), t979))
+  thm_store.set("HOLOMORPHIC_ON_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) → holomorphic_on((x : Cart[Real, 2]) => f(x) * c, s)"), t979))
 }
-
-///|
-let holomorphic_on_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_RMUL")
 
 ///|
 /// `HOLOMORPHIC_ON_RMUL`
 pub fn holomorphic_on_rmul() -> @kernel.Thm {
-  holomorphic_on_rmul_c.get()
+  thm_store.get("HOLOMORPHIC_ON_RMUL")
 }
 
 ///|
 /// HOLOMORPHIC_ON_INV
 fn step_209() -> Unit raise {
   let t980 = @simp.simp_tac(@list.List([holomorphic_on_differentiable(), complex_differentiable_inv_within()]))
-  holomorphic_on_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && (∀ z : Cart[Real, 2], IN(z, s) → !(f(z) == Cx(real_of_num(0)))) → holomorphic_on((z : Cart[Real, 2]) => inv(f(z)), s)"), t980))
+  thm_store.set("HOLOMORPHIC_ON_INV", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && (∀ z : Cart[Real, 2], IN(z, s) → !(f(z) == Cx(real_of_num(0)))) → holomorphic_on((z : Cart[Real, 2]) => inv(f(z)), s)"), t980))
 }
-
-///|
-let holomorphic_on_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_INV")
 
 ///|
 /// `HOLOMORPHIC_ON_INV`
 pub fn holomorphic_on_inv() -> @kernel.Thm {
-  holomorphic_on_inv_c.get()
+  thm_store.get("HOLOMORPHIC_ON_INV")
 }
 
 ///|
 /// HOLOMORPHIC_ON_DIV
 fn step_210() -> Unit raise {
   let t981 = @simp.simp_tac(@list.List([holomorphic_on_differentiable(), complex_differentiable_div_within()]))
-  holomorphic_on_div_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, s) && (∀ z : Cart[Real, 2], IN(z, s) → !(g(z) == Cx(real_of_num(0)))) → holomorphic_on((z : Cart[Real, 2]) => f(z) / g(z), s)"), t981))
+  thm_store.set("HOLOMORPHIC_ON_DIV", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, s) && (∀ z : Cart[Real, 2], IN(z, s) → !(g(z) == Cx(real_of_num(0)))) → holomorphic_on((z : Cart[Real, 2]) => f(z) / g(z), s)"), t981))
 }
-
-///|
-let holomorphic_on_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_DIV")
 
 ///|
 /// `HOLOMORPHIC_ON_DIV`
 pub fn holomorphic_on_div() -> @kernel.Thm {
-  holomorphic_on_div_c.get()
+  thm_store.get("HOLOMORPHIC_ON_DIV")
 }
 
 ///|
 /// HOLOMORPHIC_ON_POW
 fn step_211() -> Unit raise {
   let t982 = @simp.simp_tac(@list.List([holomorphic_on_differentiable(), complex_differentiable_pow_within()]))
-  holomorphic_on_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ n : Num, holomorphic_on(f, s) → holomorphic_on((z : Cart[Real, 2]) => pow(f(z), n), s)"), t982))
+  thm_store.set("HOLOMORPHIC_ON_POW", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ n : Num, holomorphic_on(f, s) → holomorphic_on((z : Cart[Real, 2]) => pow(f(z), n), s)"), t982))
 }
-
-///|
-let holomorphic_on_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_POW")
 
 ///|
 /// `HOLOMORPHIC_ON_POW`
 pub fn holomorphic_on_pow() -> @kernel.Thm {
-  holomorphic_on_pow_c.get()
+  thm_store.get("HOLOMORPHIC_ON_POW")
 }
 
 ///|
@@ -4293,32 +3681,26 @@ fn step_212() -> Unit raise {
   let t984 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t983 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t990 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t983), t984), t985), t986), t987), t988), t989)
-  holomorphic_on_vsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_, Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ k : (_) -> Bool, FINITE(k) && (∀ a : _, IN(a, k) → holomorphic_on(f(a), s)) → holomorphic_on((x : Cart[Real, 2]) => vsum(k, (a : _) => f(a, x)), s)"), t990))
+  thm_store.set("HOLOMORPHIC_ON_VSUM", @tactics.prove(@term_syntax.parse_term("∀ f : (_, Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ k : (_) -> Bool, FINITE(k) && (∀ a : _, IN(a, k) → holomorphic_on(f(a), s)) → holomorphic_on((x : Cart[Real, 2]) => vsum(k, (a : _) => f(a, x)), s)"), t990))
 }
-
-///|
-let holomorphic_on_vsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_VSUM")
 
 ///|
 /// `HOLOMORPHIC_ON_VSUM`
 pub fn holomorphic_on_vsum() -> @kernel.Thm {
-  holomorphic_on_vsum_c.get()
+  thm_store.get("HOLOMORPHIC_ON_VSUM")
 }
 
 ///|
 /// HOLOMORPHIC_ON_CPRODUCT
 fn step_213() -> Unit raise {
   let t991 = @simp.simp_tac(@list.List([holomorphic_on_differentiable(), complex_differentiable_cproduct_within()]))
-  holomorphic_on_cproduct_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A, Cart[Real, 2]) -> Cart[Real, 2], ∀ k : (A) -> Bool, ∀ s : (Cart[Real, 2]) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → holomorphic_on(f(i), s)) → holomorphic_on((z : Cart[Real, 2]) => cproduct(k, (i : A) => f(i, z)), s)"), t991))
+  thm_store.set("HOLOMORPHIC_ON_CPRODUCT", @tactics.prove(@term_syntax.parse_term("∀ f : (A, Cart[Real, 2]) -> Cart[Real, 2], ∀ k : (A) -> Bool, ∀ s : (Cart[Real, 2]) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → holomorphic_on(f(i), s)) → holomorphic_on((z : Cart[Real, 2]) => cproduct(k, (i : A) => f(i, z)), s)"), t991))
 }
-
-///|
-let holomorphic_on_cproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_CPRODUCT")
 
 ///|
 /// `HOLOMORPHIC_ON_CPRODUCT`
 pub fn holomorphic_on_cproduct() -> @kernel.Thm {
-  holomorphic_on_cproduct_c.get()
+  thm_store.get("HOLOMORPHIC_ON_CPRODUCT")
 }
 
 ///|
@@ -4334,16 +3716,13 @@ fn step_214() -> Unit raise {
   })
   let t992 = @tactics.repeat_tac(@tactics.strip_tac)
   let t999 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([holomorphic_on()])), t992), t996), t998)
-  holomorphic_on_compose_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, t) && (∀ z : Cart[Real, 2], IN(z, s) → IN(f(z), t)) → holomorphic_on(o(g, f), s)"), t999))
+  thm_store.set("HOLOMORPHIC_ON_COMPOSE_GEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, holomorphic_on(f, s) && holomorphic_on(g, t) && (∀ z : Cart[Real, 2], IN(z, s) → IN(f(z), t)) → holomorphic_on(o(g, f), s)"), t999))
 }
-
-///|
-let holomorphic_on_compose_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ON_COMPOSE_GEN")
 
 ///|
 /// `HOLOMORPHIC_ON_COMPOSE_GEN`
 pub fn holomorphic_on_compose_gen() -> @kernel.Thm {
-  holomorphic_on_compose_gen_c.get()
+  thm_store.get("HOLOMORPHIC_ON_COMPOSE_GEN")
 }
 
 ///|
@@ -4351,16 +3730,13 @@ pub fn holomorphic_on_compose_gen() -> @kernel.Thm {
 fn step_215() -> Unit raise {
   let t1000 = @meson.meson_tac(@list.List([complex_derivative_unique_at()]))
   let t1001 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_derivative()])), t1000)
-  has_complex_derivative_derivative_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → complex_derivative(f, x) == f'"), t1001))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_DERIVATIVE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, f', at(x)) → complex_derivative(f, x) == f'"), t1001))
 }
-
-///|
-let has_complex_derivative_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_DERIVATIVE")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_DERIVATIVE`
 pub fn has_complex_derivative_derivative() -> @kernel.Thm {
-  has_complex_derivative_derivative_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_DERIVATIVE")
 }
 
 ///|
@@ -4368,32 +3744,26 @@ pub fn has_complex_derivative_derivative() -> @kernel.Thm {
 fn step_216() -> Unit raise {
   let t1002 = @meson.meson_tac(@list.List([]))
   let t1003 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable(), complex_derivative()])), t1002)
-  has_complex_derivative_differentiable_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, complex_derivative(f, x), at(x)) == complex_differentiable(f, at(x))"), t1003))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], has_complex_derivative(f, complex_derivative(f, x), at(x)) == complex_differentiable(f, at(x))"), t1003))
 }
-
-///|
-let has_complex_derivative_differentiable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE`
 pub fn has_complex_derivative_differentiable() -> @kernel.Thm {
-  has_complex_derivative_differentiable_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE")
 }
 
 ///|
 /// COMPLEX_DERIVATIVE_CHAIN
 fn step_217() -> Unit raise {
   let t1004 = @meson.meson_tac(@list.List([has_complex_derivative_derivative(), complex_diff_chain_at(), has_complex_derivative_differentiable()]))
-  complex_derivative_chain_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(f(z))) → complex_derivative(o(g, f), z) == complex_derivative(g, f(z)) * complex_derivative(f, z)"), t1004))
+  thm_store.set("COMPLEX_DERIVATIVE_CHAIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(f(z))) → complex_derivative(o(g, f), z) == complex_derivative(g, f(z)) * complex_derivative(f, z)"), t1004))
 }
-
-///|
-let complex_derivative_chain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_CHAIN")
 
 ///|
 /// `COMPLEX_DERIVATIVE_CHAIN`
 pub fn complex_derivative_chain() -> @kernel.Thm {
-  complex_derivative_chain_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_CHAIN")
 }
 
 ///|
@@ -4403,16 +3773,13 @@ fn step_218() -> Unit raise {
   let t1006 = @tactics.match_mp_tac(has_complex_derivative_derivative())
   let t1005 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1008 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm()])), t1005), t1006), t1007)
-  complex_derivative_linear_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], complex_derivative((w : Cart[Real, 2]) => c * w) == ((z : Cart[Real, 2]) => c)"), t1008))
+  thm_store.set("COMPLEX_DERIVATIVE_LINEAR", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], complex_derivative((w : Cart[Real, 2]) => c * w) == ((z : Cart[Real, 2]) => c)"), t1008))
 }
-
-///|
-let complex_derivative_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_LINEAR")
 
 ///|
 /// `COMPLEX_DERIVATIVE_LINEAR`
 pub fn complex_derivative_linear() -> @kernel.Thm {
-  complex_derivative_linear_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_LINEAR")
 }
 
 ///|
@@ -4420,16 +3787,13 @@ pub fn complex_derivative_linear() -> @kernel.Thm {
 fn step_219() -> Unit raise {
   let t1009 = @meson.meson_tac(@list.List([has_complex_derivative_derivative(), has_complex_derivative_id()]))
   let t1010 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm()])), t1009)
-  complex_derivative_id_c.set(@tactics.prove(@term_syntax.parse_term("complex_derivative((w : Cart[Real, 2]) => w) == ((z : Cart[Real, 2]) => Cx(real_of_num(1)))"), t1010))
+  thm_store.set("COMPLEX_DERIVATIVE_ID", @tactics.prove(@term_syntax.parse_term("complex_derivative((w : Cart[Real, 2]) => w) == ((z : Cart[Real, 2]) => Cx(real_of_num(1)))"), t1010))
 }
-
-///|
-let complex_derivative_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_ID")
 
 ///|
 /// `COMPLEX_DERIVATIVE_ID`
 pub fn complex_derivative_id() -> @kernel.Thm {
-  complex_derivative_id_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_ID")
 }
 
 ///|
@@ -4437,16 +3801,13 @@ pub fn complex_derivative_id() -> @kernel.Thm {
 fn step_220() -> Unit raise {
   let t1011 = @meson.meson_tac(@list.List([has_complex_derivative_derivative(), has_complex_derivative_const()]))
   let t1012 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm()])), t1011)
-  complex_derivative_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], complex_derivative((w : Cart[Real, 2]) => c) == ((z : Cart[Real, 2]) => Cx(real_of_num(0)))"), t1012))
+  thm_store.set("COMPLEX_DERIVATIVE_CONST", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], complex_derivative((w : Cart[Real, 2]) => c) == ((z : Cart[Real, 2]) => Cx(real_of_num(0)))"), t1012))
 }
-
-///|
-let complex_derivative_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_CONST")
 
 ///|
 /// `COMPLEX_DERIVATIVE_CONST`
 pub fn complex_derivative_const() -> @kernel.Thm {
-  complex_derivative_const_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_CONST")
 }
 
 ///|
@@ -4455,16 +3816,13 @@ fn step_221() -> Unit raise {
   let t1014 = @simp.asm_simp_tac(@list.List([has_complex_derivative_add(), has_complex_derivative_differentiable()]))
   let t1013 = @tactics.match_mp_tac(has_complex_derivative_derivative())
   let t1015 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1013), t1014)
-  complex_derivative_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(z)) → complex_derivative((w : Cart[Real, 2]) => f(w) + g(w), z) == complex_derivative(f, z) + complex_derivative(g, z)"), t1015))
+  thm_store.set("COMPLEX_DERIVATIVE_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(z)) → complex_derivative((w : Cart[Real, 2]) => f(w) + g(w), z) == complex_derivative(f, z) + complex_derivative(g, z)"), t1015))
 }
-
-///|
-let complex_derivative_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_ADD")
 
 ///|
 /// `COMPLEX_DERIVATIVE_ADD`
 pub fn complex_derivative_add() -> @kernel.Thm {
-  complex_derivative_add_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_ADD")
 }
 
 ///|
@@ -4473,16 +3831,13 @@ fn step_222() -> Unit raise {
   let t1017 = @simp.asm_simp_tac(@list.List([has_complex_derivative_sub(), has_complex_derivative_differentiable()]))
   let t1016 = @tactics.match_mp_tac(has_complex_derivative_derivative())
   let t1018 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1016), t1017)
-  complex_derivative_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(z)) → complex_derivative((w : Cart[Real, 2]) => f(w) - g(w), z) == complex_derivative(f, z) - complex_derivative(g, z)"), t1018))
+  thm_store.set("COMPLEX_DERIVATIVE_SUB", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(z)) → complex_derivative((w : Cart[Real, 2]) => f(w) - g(w), z) == complex_derivative(f, z) - complex_derivative(g, z)"), t1018))
 }
-
-///|
-let complex_derivative_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_SUB")
 
 ///|
 /// `COMPLEX_DERIVATIVE_SUB`
 pub fn complex_derivative_sub() -> @kernel.Thm {
-  complex_derivative_sub_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_SUB")
 }
 
 ///|
@@ -4491,16 +3846,13 @@ fn step_223() -> Unit raise {
   let t1020 = @simp.asm_simp_tac(@list.List([has_complex_derivative_mul_at(), has_complex_derivative_differentiable()]))
   let t1019 = @tactics.match_mp_tac(has_complex_derivative_derivative())
   let t1021 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1019), t1020)
-  complex_derivative_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(z)) → complex_derivative((w : Cart[Real, 2]) => f(w) * g(w), z) == f(z) * complex_derivative(g, z) + complex_derivative(f, z) * g(z)"), t1021))
+  thm_store.set("COMPLEX_DERIVATIVE_MUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) && complex_differentiable(g, at(z)) → complex_derivative((w : Cart[Real, 2]) => f(w) * g(w), z) == f(z) * complex_derivative(g, z) + complex_derivative(f, z) * g(z)"), t1021))
 }
-
-///|
-let complex_derivative_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_MUL")
 
 ///|
 /// `COMPLEX_DERIVATIVE_MUL`
 pub fn complex_derivative_mul() -> @kernel.Thm {
-  complex_derivative_mul_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_MUL")
 }
 
 ///|
@@ -4509,16 +3861,13 @@ fn step_224() -> Unit raise {
   let t1023 = @simp.asm_simp_tac(@list.List([has_complex_derivative_lmul_at(), has_complex_derivative_differentiable()]))
   let t1022 = @tactics.match_mp_tac(has_complex_derivative_derivative())
   let t1024 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1022), t1023)
-  complex_derivative_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) → complex_derivative((w : Cart[Real, 2]) => c * f(w), z) == c * complex_derivative(f, z)"), t1024))
+  thm_store.set("COMPLEX_DERIVATIVE_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) → complex_derivative((w : Cart[Real, 2]) => c * f(w), z) == c * complex_derivative(f, z)"), t1024))
 }
-
-///|
-let complex_derivative_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_LMUL")
 
 ///|
 /// `COMPLEX_DERIVATIVE_LMUL`
 pub fn complex_derivative_lmul() -> @kernel.Thm {
-  complex_derivative_lmul_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_LMUL")
 }
 
 ///|
@@ -4527,16 +3876,13 @@ fn step_225() -> Unit raise {
   let t1026 = @simp.asm_simp_tac(@list.List([has_complex_derivative_rmul_at(), has_complex_derivative_differentiable()]))
   let t1025 = @tactics.match_mp_tac(has_complex_derivative_derivative())
   let t1027 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1025), t1026)
-  complex_derivative_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) → complex_derivative((w : Cart[Real, 2]) => f(w) * c, z) == complex_derivative(f, z) * c"), t1027))
+  thm_store.set("COMPLEX_DERIVATIVE_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) → complex_derivative((w : Cart[Real, 2]) => f(w) * c, z) == complex_derivative(f, z) * c"), t1027))
 }
-
-///|
-let complex_derivative_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_RMUL")
 
 ///|
 /// `COMPLEX_DERIVATIVE_RMUL`
 pub fn complex_derivative_rmul() -> @kernel.Thm {
-  complex_derivative_rmul_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_RMUL")
 }
 
 ///|
@@ -4545,16 +3891,13 @@ fn step_226() -> Unit raise {
   let t1029 = @meson.asm_meson_tac(@list.List([has_complex_derivative_transform_within_open(), holomorphic_on_imp_differentiable_at(), has_complex_derivative_differentiable()]))
   let t1028 = @tactics.match_mp_tac(complex_derivative_unique_at())
   let t1030 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1028), t1029)
-  complex_derivative_transform_within_open_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ z : Cart[Real, 2], open(s) && holomorphic_on(f, s) && holomorphic_on(g, s) && IN(z, s) && (∀ w : Cart[Real, 2], IN(w, s) → f(w) == g(w)) → complex_derivative(f, z) == complex_derivative(g, z)"), t1030))
+  thm_store.set("COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ z : Cart[Real, 2], open(s) && holomorphic_on(f, s) && holomorphic_on(g, s) && IN(z, s) && (∀ w : Cart[Real, 2], IN(w, s) → f(w) == g(w)) → complex_derivative(f, z) == complex_derivative(g, z)"), t1030))
 }
-
-///|
-let complex_derivative_transform_within_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN")
 
 ///|
 /// `COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN`
 pub fn complex_derivative_transform_within_open() -> @kernel.Thm {
-  complex_derivative_transform_within_open_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN")
 }
 
 ///|
@@ -4562,16 +3905,13 @@ pub fn complex_derivative_transform_within_open() -> @kernel.Thm {
 fn step_227() -> Unit raise {
   let t1031 = @bool.specl(@list.List([@term_syntax.parse_term("(w : Cart[Real, 2]) => (c : Cart[Real, 2]) * w")]), complex_derivative_chain())
   let t1032 = @simp.simp_tac(@list.List([@complexes.complex_mul_sym(), @simp.rewrite_rule(@list.List([@trivia.o_def(), complex_differentiable_id(), complex_differentiable_linear(), complex_derivative_linear()]))(t1031)]))
-  complex_derivative_compose_linear_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(c * z)) → complex_derivative((w : Cart[Real, 2]) => f(c * w), z) == c * complex_derivative(f, c * z)"), t1032))
+  thm_store.set("COMPLEX_DERIVATIVE_COMPOSE_LINEAR", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(c * z)) → complex_derivative((w : Cart[Real, 2]) => f(c * w), z) == c * complex_derivative(f, c * z)"), t1032))
 }
-
-///|
-let complex_derivative_compose_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_COMPOSE_LINEAR")
 
 ///|
 /// `COMPLEX_DERIVATIVE_COMPOSE_LINEAR`
 pub fn complex_derivative_compose_linear() -> @kernel.Thm {
-  complex_derivative_compose_linear_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_COMPOSE_LINEAR")
 }
 
 ///|
@@ -4602,16 +3942,13 @@ fn step_228() -> Unit raise {
   let t1034 = @simp.simp_tac(@list.List([@equal.gsym(@class.fun_eq_thm()), has_complex_derivative_at(), @topology.continuous_at()]))
   let t1033 = @simp.rewrite_tac(@list.List([@complexes.complex_ring(@term_syntax.parse_term("((w' : Cart[Real, 2]) - (z' : Cart[Real, 2]) == (a : Cart[Real, 2])) == (w' == z' + a)"))]))
   let t1052 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1033), t1034), @tactics.eq_tac), @tactics.strip_tac), t1035), t1051)
-  has_complex_derivative_caratheodory_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ z : Cart[Real, 2], has_complex_derivative(f, f', at(z)) == (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ w : Cart[Real, 2], f(w) - f(z) == g(w) * (w - z)) && continuous(g, at(z)) && g(z) == f')"), t1052))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_CARATHEODORY_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ z : Cart[Real, 2], has_complex_derivative(f, f', at(z)) == (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ w : Cart[Real, 2], f(w) - f(z) == g(w) * (w - z)) && continuous(g, at(z)) && g(z) == f')"), t1052))
 }
-
-///|
-let has_complex_derivative_caratheodory_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_CARATHEODORY_AT")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_CARATHEODORY_AT`
 pub fn has_complex_derivative_caratheodory_at() -> @kernel.Thm {
-  has_complex_derivative_caratheodory_at_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_CARATHEODORY_AT")
 }
 
 ///|
@@ -4642,16 +3979,13 @@ fn step_229() -> Unit raise {
   let t1054 = @simp.simp_tac(@list.List([@equal.gsym(@class.fun_eq_thm()), has_complex_derivative_within(), @topology.continuous_within()]))
   let t1053 = @simp.rewrite_tac(@list.List([@complexes.complex_ring(@term_syntax.parse_term("((w' : Cart[Real, 2]) - (z' : Cart[Real, 2]) == (a : Cart[Real, 2])) == (w' == z' + a)"))]))
   let t1072 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1053), t1054), @tactics.eq_tac), @tactics.strip_tac), t1055), t1071)
-  has_complex_derivative_caratheodory_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(z), s)) == (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ w : Cart[Real, 2], f(w) - f(z) == g(w) * (w - z)) && continuous(g, within(at(z), s)) && g(z) == f')"), t1072))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_CARATHEODORY_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, has_complex_derivative(f, f', within(at(z), s)) == (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ w : Cart[Real, 2], f(w) - f(z) == g(w) * (w - z)) && continuous(g, within(at(z), s)) && g(z) == f')"), t1072))
 }
-
-///|
-let has_complex_derivative_caratheodory_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_CARATHEODORY_WITHIN")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_CARATHEODORY_WITHIN`
 pub fn has_complex_derivative_caratheodory_within() -> @kernel.Thm {
-  has_complex_derivative_caratheodory_within_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_CARATHEODORY_WITHIN")
 }
 
 ///|
@@ -4659,16 +3993,13 @@ pub fn has_complex_derivative_caratheodory_within() -> @kernel.Thm {
 fn step_230() -> Unit raise {
   let t1073 = @meson.meson_tac(@list.List([]))
   let t1074 = @tactics.then_tac(@simp.simp_tac(@list.List([complex_differentiable(), has_complex_derivative_caratheodory_at()])), t1073)
-  complex_differentiable_caratheodory_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) == (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ w : Cart[Real, 2], f(w) - f(z) == g(w) * (w - z)) && continuous(g, at(z)))"), t1074))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_CARATHEODORY_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) == (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ w : Cart[Real, 2], f(w) - f(z) == g(w) * (w - z)) && continuous(g, at(z)))"), t1074))
 }
-
-///|
-let complex_differentiable_caratheodory_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_CARATHEODORY_AT")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_CARATHEODORY_AT`
 pub fn complex_differentiable_caratheodory_at() -> @kernel.Thm {
-  complex_differentiable_caratheodory_at_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_CARATHEODORY_AT")
 }
 
 ///|
@@ -4676,16 +4007,13 @@ pub fn complex_differentiable_caratheodory_at() -> @kernel.Thm {
 fn step_231() -> Unit raise {
   let t1075 = @meson.meson_tac(@list.List([]))
   let t1076 = @tactics.then_tac(@simp.simp_tac(@list.List([complex_differentiable(), has_complex_derivative_caratheodory_within()])), t1075)
-  complex_differentiable_caratheodory_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(z), s)) == (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ w : Cart[Real, 2], f(w) - f(z) == g(w) * (w - z)) && continuous(g, within(at(z), s)))"), t1076))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_CARATHEODORY_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, complex_differentiable(f, within(at(z), s)) == (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], (∀ w : Cart[Real, 2], f(w) - f(z) == g(w) * (w - z)) && continuous(g, within(at(z), s)))"), t1076))
 }
-
-///|
-let complex_differentiable_caratheodory_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_CARATHEODORY_WITHIN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_CARATHEODORY_WITHIN`
 pub fn complex_differentiable_caratheodory_within() -> @kernel.Thm {
-  complex_differentiable_caratheodory_within_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_CARATHEODORY_WITHIN")
 }
 
 ///|
@@ -4697,16 +4025,13 @@ fn step_232() -> Unit {
 ///|
 /// analytic_on
 fn step_233() -> Unit raise {
-  analytic_on_c.set(@pair.new_definition(@term_syntax.parse_term("(analytic_on : ((Cart[Real, 2]) -> Cart[Real, 2], (Cart[Real, 2]) -> Bool) -> Bool)((f : (Cart[Real, 2]) -> Cart[Real, 2]), (s : (Cart[Real, 2]) -> Bool)) == (∀ x : Cart[Real, 2], IN(x, s) → (∃ e : Real, real_of_num(0) < e && holomorphic_on(f, ball((x, e)))))")))
+  thm_store.set("analytic_on", @pair.new_definition(@term_syntax.parse_term("(analytic_on : ((Cart[Real, 2]) -> Cart[Real, 2], (Cart[Real, 2]) -> Bool) -> Bool)((f : (Cart[Real, 2]) -> Cart[Real, 2]), (s : (Cart[Real, 2]) -> Bool)) == (∀ x : Cart[Real, 2], IN(x, s) → (∃ e : Real, real_of_num(0) < e && holomorphic_on(f, ball((x, e)))))")))
 }
-
-///|
-let analytic_on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("analytic_on")
 
 ///|
 /// `analytic_on`
 pub fn analytic_on() -> @kernel.Thm {
-  analytic_on_c.get()
+  thm_store.get("analytic_on")
 }
 
 ///|
@@ -4715,16 +4040,13 @@ fn step_234() -> Unit raise {
   let t1078 = @meson.meson_tac(@list.List([has_complex_derivative_at_within(), @topology.centre_in_ball()]))
   let t1077 = @simp.simp_tac(@list.List([has_complex_derivative_within_open(), @topology.open_ball()]))
   let t1079 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_on(), holomorphic_on()])), t1077), t1078)
-  analytic_imp_holomorphic_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) → holomorphic_on(f, s)"), t1079))
+  thm_store.set("ANALYTIC_IMP_HOLOMORPHIC", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) → holomorphic_on(f, s)"), t1079))
 }
-
-///|
-let analytic_imp_holomorphic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_IMP_HOLOMORPHIC")
 
 ///|
 /// `ANALYTIC_IMP_HOLOMORPHIC`
 pub fn analytic_imp_holomorphic() -> @kernel.Thm {
-  analytic_imp_holomorphic_c.get()
+  thm_store.get("ANALYTIC_IMP_HOLOMORPHIC")
 }
 
 ///|
@@ -4747,16 +4069,13 @@ fn step_235() -> Unit raise {
   let t1081 = @simp.rewrite_tac(@list.List([analytic_on(), holomorphic_on()]))
   let t1080 = @simp.rewrite_tac(@list.List([analytic_imp_holomorphic()]))
   let t1092 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t1080), t1081), t1082), t1089), t1090), t1091)
-  analytic_on_open_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, open(s) → analytic_on(f, s) == holomorphic_on(f, s)"), t1092))
+  thm_store.set("ANALYTIC_ON_OPEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, open(s) → analytic_on(f, s) == holomorphic_on(f, s)"), t1092))
 }
-
-///|
-let analytic_on_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_OPEN")
 
 ///|
 /// `ANALYTIC_ON_OPEN`
 pub fn analytic_on_open() -> @kernel.Thm {
-  analytic_on_open_c.get()
+  thm_store.get("ANALYTIC_ON_OPEN")
 }
 
 ///|
@@ -4764,16 +4083,13 @@ pub fn analytic_on_open() -> @kernel.Thm {
 fn step_236() -> Unit raise {
   let t1093 = @meson.meson_tac(@list.List([@topology.centre_in_ball()]))
   let t1094 = @tactics.then_tac(@simp.simp_tac(@list.List([analytic_on(), holomorphic_on_open(), @topology.open_ball(), complex_differentiable()])), t1093)
-  analytic_on_imp_differentiable_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ x : Cart[Real, 2], analytic_on(f, s) && IN(x, s) → complex_differentiable(f, at(x))"), t1094))
+  thm_store.set("ANALYTIC_ON_IMP_DIFFERENTIABLE_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ x : Cart[Real, 2], analytic_on(f, s) && IN(x, s) → complex_differentiable(f, at(x))"), t1094))
 }
-
-///|
-let analytic_on_imp_differentiable_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_IMP_DIFFERENTIABLE_AT")
 
 ///|
 /// `ANALYTIC_ON_IMP_DIFFERENTIABLE_AT`
 pub fn analytic_on_imp_differentiable_at() -> @kernel.Thm {
-  analytic_on_imp_differentiable_at_c.get()
+  thm_store.get("ANALYTIC_ON_IMP_DIFFERENTIABLE_AT")
 }
 
 ///|
@@ -4781,16 +4097,13 @@ pub fn analytic_on_imp_differentiable_at() -> @kernel.Thm {
 fn step_237() -> Unit raise {
   let t1095 = @meson.meson_tac(@list.List([]))
   let t1096 = @tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_on(), @sets.subset()])), t1095)
-  analytic_on_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && SUBSET(t, s) → analytic_on(f, t)"), t1096))
+  thm_store.set("ANALYTIC_ON_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && SUBSET(t, s) → analytic_on(f, t)"), t1096))
 }
-
-///|
-let analytic_on_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_SUBSET")
 
 ///|
 /// `ANALYTIC_ON_SUBSET`
 pub fn analytic_on_subset() -> @kernel.Thm {
-  analytic_on_subset_c.get()
+  thm_store.get("ANALYTIC_ON_SUBSET")
 }
 
 ///|
@@ -4798,16 +4111,13 @@ pub fn analytic_on_subset() -> @kernel.Thm {
 fn step_238() -> Unit raise {
   let t1097 = @meson.meson_tac(@list.List([]))
   let t1098 = @tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_on(), @sets.in_union()])), t1097)
-  analytic_on_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, analytic_on(f, UNION(s, t)) == (analytic_on(f, s) && analytic_on(f, t))"), t1098))
+  thm_store.set("ANALYTIC_ON_UNION", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, analytic_on(f, UNION(s, t)) == (analytic_on(f, s) && analytic_on(f, t))"), t1098))
 }
-
-///|
-let analytic_on_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_UNION")
 
 ///|
 /// `ANALYTIC_ON_UNION`
 pub fn analytic_on_union() -> @kernel.Thm {
-  analytic_on_union_c.get()
+  thm_store.get("ANALYTIC_ON_UNION")
 }
 
 ///|
@@ -4815,16 +4125,13 @@ pub fn analytic_on_union() -> @kernel.Thm {
 fn step_239() -> Unit raise {
   let t1099 = @meson.meson_tac(@list.List([]))
   let t1100 = @tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_on(), @sets.in_unions()])), t1099)
-  analytic_on_unions_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : ((Cart[Real, 2]) -> Bool) -> Bool, analytic_on(f, UNIONS(s)) == (∀ t : (Cart[Real, 2]) -> Bool, IN(t, s) → analytic_on(f, t))"), t1100))
+  thm_store.set("ANALYTIC_ON_UNIONS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : ((Cart[Real, 2]) -> Bool) -> Bool, analytic_on(f, UNIONS(s)) == (∀ t : (Cart[Real, 2]) -> Bool, IN(t, s) → analytic_on(f, t))"), t1100))
 }
-
-///|
-let analytic_on_unions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_UNIONS")
 
 ///|
 /// `ANALYTIC_ON_UNIONS`
 pub fn analytic_on_unions() -> @kernel.Thm {
-  analytic_on_unions_c.get()
+  thm_store.get("ANALYTIC_ON_UNIONS")
 }
 
 ///|
@@ -4839,16 +4146,13 @@ fn step_240() -> Unit raise {
   let t1102 = @tactics.exists_tac(@term_syntax.parse_term("∃ t : (Cart[Real, 2]) -> Bool, open(t) && SUBSET((s : (Cart[Real, 2]) -> Bool), t) && analytic_on((f : (Cart[Real, 2]) -> Cart[Real, 2]), t)"))
   let t1101 = @tactics.match_mp_tac(@theorems.eq_trans())
   let t1109 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1101), t1102), @tactics.conj_tac), t1108)
-  analytic_on_holomorphic_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) == (∃ t : (Cart[Real, 2]) -> Bool, open(t) && SUBSET(s, t) && holomorphic_on(f, t))"), t1109))
+  thm_store.set("ANALYTIC_ON_HOLOMORPHIC", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) == (∃ t : (Cart[Real, 2]) -> Bool, open(t) && SUBSET(s, t) && holomorphic_on(f, t))"), t1109))
 }
-
-///|
-let analytic_on_holomorphic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_HOLOMORPHIC")
 
 ///|
 /// `ANALYTIC_ON_HOLOMORPHIC`
 pub fn analytic_on_holomorphic() -> @kernel.Thm {
-  analytic_on_holomorphic_c.get()
+  thm_store.get("ANALYTIC_ON_HOLOMORPHIC")
 }
 
 ///|
@@ -4858,16 +4162,13 @@ fn step_241() -> Unit raise {
   let t1111 = @tactics.exists_tac(@term_syntax.parse_term("(UNIV : (Cart[Real, 2]) -> Bool)"))
   let t1110 = @simp.rewrite_tac(@list.List([analytic_on_holomorphic(), holomorphic_on_linear()]))
   let t1113 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1110), t1111), t1112)
-  analytic_on_linear_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, ∀ c : Cart[Real, 2], analytic_on((w : Cart[Real, 2]) => c * w, s)"), t1113))
+  thm_store.set("ANALYTIC_ON_LINEAR", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, ∀ c : Cart[Real, 2], analytic_on((w : Cart[Real, 2]) => c * w, s)"), t1113))
 }
-
-///|
-let analytic_on_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_LINEAR")
 
 ///|
 /// `ANALYTIC_ON_LINEAR`
 pub fn analytic_on_linear() -> @kernel.Thm {
-  analytic_on_linear_c.get()
+  thm_store.get("ANALYTIC_ON_LINEAR")
 }
 
 ///|
@@ -4875,16 +4176,13 @@ pub fn analytic_on_linear() -> @kernel.Thm {
 fn step_242() -> Unit raise {
   let t1114 = @meson.meson_tac(@list.List([@real.real_lt_01()]))
   let t1115 = @tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_on(), holomorphic_on_const()])), t1114)
-  analytic_on_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on((z : Cart[Real, 2]) => c, s)"), t1115))
+  thm_store.set("ANALYTIC_ON_CONST", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on((z : Cart[Real, 2]) => c, s)"), t1115))
 }
-
-///|
-let analytic_on_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_CONST")
 
 ///|
 /// `ANALYTIC_ON_CONST`
 pub fn analytic_on_const() -> @kernel.Thm {
-  analytic_on_const_c.get()
+  thm_store.get("ANALYTIC_ON_CONST")
 }
 
 ///|
@@ -4892,16 +4190,13 @@ pub fn analytic_on_const() -> @kernel.Thm {
 fn step_243() -> Unit raise {
   let t1116 = @meson.meson_tac(@list.List([@real.real_lt_01()]))
   let t1117 = @tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_on(), holomorphic_on_id()])), t1116)
-  analytic_on_id_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, analytic_on((z : Cart[Real, 2]) => z, s)"), t1117))
+  thm_store.set("ANALYTIC_ON_ID", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, analytic_on((z : Cart[Real, 2]) => z, s)"), t1117))
 }
-
-///|
-let analytic_on_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_ID")
 
 ///|
 /// `ANALYTIC_ON_ID`
 pub fn analytic_on_id() -> @kernel.Thm {
-  analytic_on_id_c.get()
+  thm_store.get("ANALYTIC_ON_ID")
 }
 
 ///|
@@ -4982,16 +4277,13 @@ fn step_244() -> Unit raise {
   }))
   let t1118 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1179 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_on(), @sets.forall_in_image()])), t1118), t1127), t1128), @tactics.disch_tac), t1135), t1136), t1137), t1143), t1144), t1151), t1152), t1159), t1160), t1161), t1168), t1169), t1170), t1171), t1172), t1173), @tactics.conj_tac), t1174), t1176), t1177), t1178)
-  analytic_on_compose_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, IMAGE(f, s)) → analytic_on(o(g, f), s)"), t1179))
+  thm_store.set("ANALYTIC_ON_COMPOSE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, IMAGE(f, s)) → analytic_on(o(g, f), s)"), t1179))
 }
-
-///|
-let analytic_on_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_COMPOSE")
 
 ///|
 /// `ANALYTIC_ON_COMPOSE`
 pub fn analytic_on_compose() -> @kernel.Thm {
-  analytic_on_compose_c.get()
+  thm_store.get("ANALYTIC_ON_COMPOSE")
 }
 
 ///|
@@ -5002,16 +4294,13 @@ fn step_245() -> Unit raise {
   let t1181 = @simp.asm_rewrite_tac(@list.List([]))
   let t1180 = @tactics.match_mp_tac(analytic_on_compose())
   let t1184 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1180), t1181), t1182), t1183)
-  analytic_on_compose_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, t) && (∀ z : Cart[Real, 2], IN(z, s) → IN(f(z), t)) → analytic_on(o(g, f), s)"), t1184))
+  thm_store.set("ANALYTIC_ON_COMPOSE_GEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ t : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, t) && (∀ z : Cart[Real, 2], IN(z, s) → IN(f(z), t)) → analytic_on(o(g, f), s)"), t1184))
 }
-
-///|
-let analytic_on_compose_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_COMPOSE_GEN")
 
 ///|
 /// `ANALYTIC_ON_COMPOSE_GEN`
 pub fn analytic_on_compose_gen() -> @kernel.Thm {
-  analytic_on_compose_gen_c.get()
+  thm_store.get("ANALYTIC_ON_COMPOSE_GEN")
 }
 
 ///|
@@ -5019,16 +4308,13 @@ pub fn analytic_on_compose_gen() -> @kernel.Thm {
 fn step_246() -> Unit raise {
   let t1185 = @meson.meson_tac(@list.List([holomorphic_on_neg()]))
   let t1186 = @tactics.then_tac(@simp.simp_tac(@list.List([analytic_on()])), t1185)
-  analytic_on_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) → analytic_on((z : Cart[Real, 2]) => -f(z), s)"), t1186))
+  thm_store.set("ANALYTIC_ON_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) → analytic_on((z : Cart[Real, 2]) => -f(z), s)"), t1186))
 }
-
-///|
-let analytic_on_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_NEG")
 
 ///|
 /// `ANALYTIC_ON_NEG`
 pub fn analytic_on_neg() -> @kernel.Thm {
-  analytic_on_neg_c.get()
+  thm_store.get("ANALYTIC_ON_NEG")
 }
 
 ///|
@@ -5050,32 +4336,26 @@ fn step_247() -> Unit raise {
   let t1188 = @simp.rewrite_tac(@list.List([@theorems.and_forall_thm()]))
   let t1187 = @simp.rewrite_tac(@list.List([analytic_on()]))
   let t1203 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1187), t1188), t1189), @tactics.gen_tac), t1192), t1193), t1198), t1199), t1200), t1201), t1202)
-  analytic_on_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, s) → analytic_on((z : Cart[Real, 2]) => f(z) + g(z), s)"), t1203))
+  thm_store.set("ANALYTIC_ON_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, s) → analytic_on((z : Cart[Real, 2]) => f(z) + g(z), s)"), t1203))
 }
-
-///|
-let analytic_on_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_ADD")
 
 ///|
 /// `ANALYTIC_ON_ADD`
 pub fn analytic_on_add() -> @kernel.Thm {
-  analytic_on_add_c.get()
+  thm_store.get("ANALYTIC_ON_ADD")
 }
 
 ///|
 /// ANALYTIC_ON_SUB
 fn step_248() -> Unit raise {
   let t1204 = @simp.simp_tac(@list.List([@complexes.complex_sub(), analytic_on_add(), analytic_on_neg()]))
-  analytic_on_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, s) → analytic_on((z : Cart[Real, 2]) => f(z) - g(z), s)"), t1204))
+  thm_store.set("ANALYTIC_ON_SUB", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, s) → analytic_on((z : Cart[Real, 2]) => f(z) - g(z), s)"), t1204))
 }
-
-///|
-let analytic_on_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_SUB")
 
 ///|
 /// `ANALYTIC_ON_SUB`
 pub fn analytic_on_sub() -> @kernel.Thm {
-  analytic_on_sub_c.get()
+  thm_store.get("ANALYTIC_ON_SUB")
 }
 
 ///|
@@ -5097,16 +4377,13 @@ fn step_249() -> Unit raise {
   let t1206 = @simp.rewrite_tac(@list.List([@theorems.and_forall_thm()]))
   let t1205 = @simp.rewrite_tac(@list.List([analytic_on()]))
   let t1221 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1205), t1206), t1207), @tactics.gen_tac), t1210), t1211), t1216), t1217), t1218), t1219), t1220)
-  analytic_on_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, s) → analytic_on((z : Cart[Real, 2]) => f(z) * g(z), s)"), t1221))
+  thm_store.set("ANALYTIC_ON_MUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, s) → analytic_on((z : Cart[Real, 2]) => f(z) * g(z), s)"), t1221))
 }
-
-///|
-let analytic_on_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_MUL")
 
 ///|
 /// `ANALYTIC_ON_MUL`
 pub fn analytic_on_mul() -> @kernel.Thm {
-  analytic_on_mul_c.get()
+  thm_store.get("ANALYTIC_ON_MUL")
 }
 
 ///|
@@ -5153,32 +4430,26 @@ fn step_250() -> Unit raise {
   let t1223 = @tactics.x_gen_tac(@term_syntax.parse_term("(z : Cart[Real, 2])"))
   let t1222 = @simp.rewrite_tac(@list.List([analytic_on()]))
   let t1254 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1222), t1223), @tactics.disch_tac), t1230), t1237), t1238), t1239), t1243), t1253)
-  analytic_on_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && (∀ z : Cart[Real, 2], IN(z, s) → !(f(z) == Cx(real_of_num(0)))) → analytic_on((z : Cart[Real, 2]) => inv(f(z)), s)"), t1254))
+  thm_store.set("ANALYTIC_ON_INV", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && (∀ z : Cart[Real, 2], IN(z, s) → !(f(z) == Cx(real_of_num(0)))) → analytic_on((z : Cart[Real, 2]) => inv(f(z)), s)"), t1254))
 }
-
-///|
-let analytic_on_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_INV")
 
 ///|
 /// `ANALYTIC_ON_INV`
 pub fn analytic_on_inv() -> @kernel.Thm {
-  analytic_on_inv_c.get()
+  thm_store.get("ANALYTIC_ON_INV")
 }
 
 ///|
 /// ANALYTIC_ON_DIV
 fn step_251() -> Unit raise {
   let t1255 = @simp.simp_tac(@list.List([@complexes.complex_div(), analytic_on_mul(), analytic_on_inv()]))
-  analytic_on_div_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, s) && (∀ z : Cart[Real, 2], IN(z, s) → !(g(z) == Cx(real_of_num(0)))) → analytic_on((z : Cart[Real, 2]) => f(z) / g(z), s)"), t1255))
+  thm_store.set("ANALYTIC_ON_DIV", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) && analytic_on(g, s) && (∀ z : Cart[Real, 2], IN(z, s) → !(g(z) == Cx(real_of_num(0)))) → analytic_on((z : Cart[Real, 2]) => f(z) / g(z), s)"), t1255))
 }
-
-///|
-let analytic_on_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_DIV")
 
 ///|
 /// `ANALYTIC_ON_DIV`
 pub fn analytic_on_div() -> @kernel.Thm {
-  analytic_on_div_c.get()
+  thm_store.get("ANALYTIC_ON_DIV")
 }
 
 ///|
@@ -5188,16 +4459,13 @@ fn step_252() -> Unit raise {
   let t1257 = @simp.rewrite_tac(@list.List([@complexes.complex_pow()]))
   let t1256 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1259 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])), t1256), @tactics.disch_tac), @nums.induct_tac), t1257), t1258)
-  analytic_on_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ n : Num, analytic_on(f, s) → analytic_on((z : Cart[Real, 2]) => pow(f(z), n), s)"), t1259))
+  thm_store.set("ANALYTIC_ON_POW", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ n : Num, analytic_on(f, s) → analytic_on((z : Cart[Real, 2]) => pow(f(z), n), s)"), t1259))
 }
-
-///|
-let analytic_on_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_POW")
 
 ///|
 /// `ANALYTIC_ON_POW`
 pub fn analytic_on_pow() -> @kernel.Thm {
-  analytic_on_pow_c.get()
+  thm_store.get("ANALYTIC_ON_POW")
 }
 
 ///|
@@ -5211,16 +4479,13 @@ fn step_253() -> Unit raise {
   let t1261 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t1260 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t1267 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t1260), t1261), t1262), t1263), t1264), t1265), t1266)
-  analytic_on_vsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_, Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ k : (_) -> Bool, FINITE(k) && (∀ a : _, IN(a, k) → analytic_on(f(a), s)) → analytic_on((x : Cart[Real, 2]) => vsum(k, (a : _) => f(a, x)), s)"), t1267))
+  thm_store.set("ANALYTIC_ON_VSUM", @tactics.prove(@term_syntax.parse_term("∀ f : (_, Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ k : (_) -> Bool, FINITE(k) && (∀ a : _, IN(a, k) → analytic_on(f(a), s)) → analytic_on((x : Cart[Real, 2]) => vsum(k, (a : _) => f(a, x)), s)"), t1267))
 }
-
-///|
-let analytic_on_vsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_VSUM")
 
 ///|
 /// `ANALYTIC_ON_VSUM`
 pub fn analytic_on_vsum() -> @kernel.Thm {
-  analytic_on_vsum_c.get()
+  thm_store.get("ANALYTIC_ON_VSUM")
 }
 
 ///|
@@ -5228,48 +4493,39 @@ pub fn analytic_on_vsum() -> @kernel.Thm {
 fn step_254() -> Unit raise {
   let t1268 = @meson.meson_tac(@list.List([]))
   let t1269 = @tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_on(), @sets.in_sing()])), t1268)
-  analytic_at_ball_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) == (∃ e : Real, real_of_num(0) < e && holomorphic_on(f, ball((z, e))))"), t1269))
+  thm_store.set("ANALYTIC_AT_BALL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) == (∃ e : Real, real_of_num(0) < e && holomorphic_on(f, ball((z, e))))"), t1269))
 }
-
-///|
-let analytic_at_ball_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_AT_BALL")
 
 ///|
 /// `ANALYTIC_AT_BALL`
 pub fn analytic_at_ball() -> @kernel.Thm {
-  analytic_at_ball_c.get()
+  thm_store.get("ANALYTIC_AT_BALL")
 }
 
 ///|
 /// ANALYTIC_AT
 fn step_255() -> Unit raise {
   let t1270 = @simp.rewrite_tac(@list.List([analytic_on_holomorphic(), @sets.sing_subset()]))
-  analytic_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) == (∃ s : (Cart[Real, 2]) -> Bool, open(s) && IN(z, s) && holomorphic_on(f, s))"), t1270))
+  thm_store.set("ANALYTIC_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) == (∃ s : (Cart[Real, 2]) -> Bool, open(s) && IN(z, s) && holomorphic_on(f, s))"), t1270))
 }
-
-///|
-let analytic_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_AT")
 
 ///|
 /// `ANALYTIC_AT`
 pub fn analytic_at() -> @kernel.Thm {
-  analytic_at_c.get()
+  thm_store.get("ANALYTIC_AT")
 }
 
 ///|
 /// ANALYTIC_ON_ANALYTIC_AT
 fn step_256() -> Unit raise {
   let t1271 = @simp.rewrite_tac(@list.List([analytic_at_ball(), analytic_on()]))
-  analytic_on_analytic_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) == (∀ z : Cart[Real, 2], IN(z, s) → analytic_on(f, {z}))"), t1271))
+  thm_store.set("ANALYTIC_ON_ANALYTIC_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, analytic_on(f, s) == (∀ z : Cart[Real, 2], IN(z, s) → analytic_on(f, {z}))"), t1271))
 }
-
-///|
-let analytic_on_analytic_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ON_ANALYTIC_AT")
 
 ///|
 /// `ANALYTIC_ON_ANALYTIC_AT`
 pub fn analytic_on_analytic_at() -> @kernel.Thm {
-  analytic_on_analytic_at_c.get()
+  thm_store.get("ANALYTIC_ON_ANALYTIC_AT")
 }
 
 ///|
@@ -5277,16 +4533,13 @@ pub fn analytic_on_analytic_at() -> @kernel.Thm {
 fn step_257() -> Unit raise {
   let t1272 = @meson.meson_tac(@list.List([holomorphic_on_subset(), @topology.open_inter(), @sets.inter_subset(), @sets.in_inter()]))
   let t1273 = @tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_at()])), t1272)
-  analytic_at_two_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], (analytic_on(f, {z}) && analytic_on(g, {z})) == (∃ s : (Cart[Real, 2]) -> Bool, open(s) && IN(z, s) && holomorphic_on(f, s) && holomorphic_on(g, s))"), t1273))
+  thm_store.set("ANALYTIC_AT_TWO", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], (analytic_on(f, {z}) && analytic_on(g, {z})) == (∃ s : (Cart[Real, 2]) -> Bool, open(s) && IN(z, s) && holomorphic_on(f, s) && holomorphic_on(g, s))"), t1273))
 }
-
-///|
-let analytic_at_two_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_AT_TWO")
 
 ///|
 /// `ANALYTIC_AT_TWO`
 pub fn analytic_at_two() -> @kernel.Thm {
-  analytic_at_two_c.get()
+  thm_store.get("ANALYTIC_AT_TWO")
 }
 
 ///|
@@ -5295,16 +4548,13 @@ fn step_258() -> Unit raise {
   let t1275 = @meson.meson_tac(@list.List([holomorphic_on_add()]))
   let t1274 = @simp.rewrite_tac(@list.List([analytic_at()]))
   let t1276 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_at_two()])), t1274), t1275)
-  analytic_at_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → analytic_on((w : Cart[Real, 2]) => f(w) + g(w), {z})"), t1276))
+  thm_store.set("ANALYTIC_AT_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → analytic_on((w : Cart[Real, 2]) => f(w) + g(w), {z})"), t1276))
 }
-
-///|
-let analytic_at_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_AT_ADD")
 
 ///|
 /// `ANALYTIC_AT_ADD`
 pub fn analytic_at_add() -> @kernel.Thm {
-  analytic_at_add_c.get()
+  thm_store.get("ANALYTIC_AT_ADD")
 }
 
 ///|
@@ -5313,16 +4563,13 @@ fn step_259() -> Unit raise {
   let t1278 = @meson.meson_tac(@list.List([holomorphic_on_sub()]))
   let t1277 = @simp.rewrite_tac(@list.List([analytic_at()]))
   let t1279 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_at_two()])), t1277), t1278)
-  analytic_at_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → analytic_on((w : Cart[Real, 2]) => f(w) - g(w), {z})"), t1279))
+  thm_store.set("ANALYTIC_AT_SUB", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → analytic_on((w : Cart[Real, 2]) => f(w) - g(w), {z})"), t1279))
 }
-
-///|
-let analytic_at_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_AT_SUB")
 
 ///|
 /// `ANALYTIC_AT_SUB`
 pub fn analytic_at_sub() -> @kernel.Thm {
-  analytic_at_sub_c.get()
+  thm_store.get("ANALYTIC_AT_SUB")
 }
 
 ///|
@@ -5331,16 +4578,13 @@ fn step_260() -> Unit raise {
   let t1281 = @meson.meson_tac(@list.List([holomorphic_on_mul()]))
   let t1280 = @simp.rewrite_tac(@list.List([analytic_at()]))
   let t1282 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_at_two()])), t1280), t1281)
-  analytic_at_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → analytic_on((w : Cart[Real, 2]) => f(w) * g(w), {z})"), t1282))
+  thm_store.set("ANALYTIC_AT_MUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → analytic_on((w : Cart[Real, 2]) => f(w) * g(w), {z})"), t1282))
 }
-
-///|
-let analytic_at_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_AT_MUL")
 
 ///|
 /// `ANALYTIC_AT_MUL`
 pub fn analytic_at_mul() -> @kernel.Thm {
-  analytic_at_mul_c.get()
+  thm_store.get("ANALYTIC_AT_MUL")
 }
 
 ///|
@@ -5348,16 +4592,13 @@ pub fn analytic_at_mul() -> @kernel.Thm {
 fn step_261() -> Unit raise {
   let t1283 = @meson.meson_tac(@list.List([holomorphic_on_pow()]))
   let t1284 = @tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_at()])), t1283)
-  analytic_at_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, ∀ z : Cart[Real, 2], analytic_on(f, {z}) → analytic_on((w : Cart[Real, 2]) => pow(f(w), n), {z})"), t1284))
+  thm_store.set("ANALYTIC_AT_POW", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, ∀ z : Cart[Real, 2], analytic_on(f, {z}) → analytic_on((w : Cart[Real, 2]) => pow(f(w), n), {z})"), t1284))
 }
-
-///|
-let analytic_at_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_AT_POW")
 
 ///|
 /// `ANALYTIC_AT_POW`
 pub fn analytic_at_pow() -> @kernel.Thm {
-  analytic_at_pow_c.get()
+  thm_store.get("ANALYTIC_AT_POW")
 }
 
 ///|
@@ -5367,16 +4608,13 @@ fn step_262() -> Unit raise {
   let t1286 = @tactics.match_mp_tac(complex_derivative_add())
   let t1285 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1288 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_at_two()])), t1285), t1286), t1287)
-  complex_derivative_add_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → complex_derivative((w : Cart[Real, 2]) => f(w) + g(w), z) == complex_derivative(f, z) + complex_derivative(g, z)"), t1288))
+  thm_store.set("COMPLEX_DERIVATIVE_ADD_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → complex_derivative((w : Cart[Real, 2]) => f(w) + g(w), z) == complex_derivative(f, z) + complex_derivative(g, z)"), t1288))
 }
-
-///|
-let complex_derivative_add_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_ADD_AT")
 
 ///|
 /// `COMPLEX_DERIVATIVE_ADD_AT`
 pub fn complex_derivative_add_at() -> @kernel.Thm {
-  complex_derivative_add_at_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_ADD_AT")
 }
 
 ///|
@@ -5386,16 +4624,13 @@ fn step_263() -> Unit raise {
   let t1290 = @tactics.match_mp_tac(complex_derivative_sub())
   let t1289 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1292 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_at_two()])), t1289), t1290), t1291)
-  complex_derivative_sub_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → complex_derivative((w : Cart[Real, 2]) => f(w) - g(w), z) == complex_derivative(f, z) - complex_derivative(g, z)"), t1292))
+  thm_store.set("COMPLEX_DERIVATIVE_SUB_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → complex_derivative((w : Cart[Real, 2]) => f(w) - g(w), z) == complex_derivative(f, z) - complex_derivative(g, z)"), t1292))
 }
-
-///|
-let complex_derivative_sub_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_SUB_AT")
 
 ///|
 /// `COMPLEX_DERIVATIVE_SUB_AT`
 pub fn complex_derivative_sub_at() -> @kernel.Thm {
-  complex_derivative_sub_at_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_SUB_AT")
 }
 
 ///|
@@ -5405,16 +4640,13 @@ fn step_264() -> Unit raise {
   let t1294 = @tactics.match_mp_tac(complex_derivative_mul())
   let t1293 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1296 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_at_two()])), t1293), t1294), t1295)
-  complex_derivative_mul_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → complex_derivative((w : Cart[Real, 2]) => f(w) * g(w), z) == f(z) * complex_derivative(g, z) + complex_derivative(f, z) * g(z)"), t1296))
+  thm_store.set("COMPLEX_DERIVATIVE_MUL_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) && analytic_on(g, {z}) → complex_derivative((w : Cart[Real, 2]) => f(w) * g(w), z) == f(z) * complex_derivative(g, z) + complex_derivative(f, z) * g(z)"), t1296))
 }
-
-///|
-let complex_derivative_mul_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_MUL_AT")
 
 ///|
 /// `COMPLEX_DERIVATIVE_MUL_AT`
 pub fn complex_derivative_mul_at() -> @kernel.Thm {
-  complex_derivative_mul_at_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_MUL_AT")
 }
 
 ///|
@@ -5422,16 +4654,13 @@ pub fn complex_derivative_mul_at() -> @kernel.Thm {
 fn step_265() -> Unit raise {
   let t1297 = @meson.meson_tac(@list.List([holomorphic_on_imp_differentiable_at(), complex_derivative_lmul()]))
   let t1298 = @tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_at()])), t1297)
-  complex_derivative_lmul_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) → complex_derivative((w : Cart[Real, 2]) => c * f(w), z) == c * complex_derivative(f, z)"), t1298))
+  thm_store.set("COMPLEX_DERIVATIVE_LMUL_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) → complex_derivative((w : Cart[Real, 2]) => c * f(w), z) == c * complex_derivative(f, z)"), t1298))
 }
-
-///|
-let complex_derivative_lmul_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_LMUL_AT")
 
 ///|
 /// `COMPLEX_DERIVATIVE_LMUL_AT`
 pub fn complex_derivative_lmul_at() -> @kernel.Thm {
-  complex_derivative_lmul_at_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_LMUL_AT")
 }
 
 ///|
@@ -5439,16 +4668,13 @@ pub fn complex_derivative_lmul_at() -> @kernel.Thm {
 fn step_266() -> Unit raise {
   let t1299 = @meson.meson_tac(@list.List([holomorphic_on_imp_differentiable_at(), complex_derivative_rmul()]))
   let t1300 = @tactics.then_tac(@simp.rewrite_tac(@list.List([analytic_at()])), t1299)
-  complex_derivative_rmul_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) → complex_derivative((w : Cart[Real, 2]) => f(w) * c, z) == complex_derivative(f, z) * c"), t1300))
+  thm_store.set("COMPLEX_DERIVATIVE_RMUL_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ z : Cart[Real, 2], analytic_on(f, {z}) → complex_derivative((w : Cart[Real, 2]) => f(w) * c, z) == complex_derivative(f, z) * c"), t1300))
 }
-
-///|
-let complex_derivative_rmul_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_RMUL_AT")
 
 ///|
 /// `COMPLEX_DERIVATIVE_RMUL_AT`
 pub fn complex_derivative_rmul_at() -> @kernel.Thm {
-  complex_derivative_rmul_at_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_RMUL_AT")
 }
 
 ///|
@@ -5465,16 +4691,13 @@ fn step_267() -> Unit raise {
   let t1306 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, Unit]) => Cx(drop(x))"), t1305, t1304, t1303, t1302]), @derivatives.diff_chain_at()))
   let t1301 = @simp.rewrite_tac(@list.List([@complexes.complex_cmul()]))
   let t1311 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative(), @derivatives.has_vector_derivative()])), t1301), t1306), t1307), t1308), t1309), t1310)
-  has_vector_derivative_real_complex_c.set(@tactics.prove(@term_syntax.parse_term("has_complex_derivative((f : (Cart[Real, 2]) -> Cart[Real, 2]), (f' : Cart[Real, 2]), at(Cx(drop((a : Cart[Real, Unit]))))) → has_vector_derivative((x : Cart[Real, Unit]) => f(Cx(drop(x))), f', at(a))"), t1311))
+  thm_store.set("HAS_VECTOR_DERIVATIVE_REAL_COMPLEX", @tactics.prove(@term_syntax.parse_term("has_complex_derivative((f : (Cart[Real, 2]) -> Cart[Real, 2]), (f' : Cart[Real, 2]), at(Cx(drop((a : Cart[Real, Unit]))))) → has_vector_derivative((x : Cart[Real, Unit]) => f(Cx(drop(x))), f', at(a))"), t1311))
 }
-
-///|
-let has_vector_derivative_real_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_VECTOR_DERIVATIVE_REAL_COMPLEX")
 
 ///|
 /// `HAS_VECTOR_DERIVATIVE_REAL_COMPLEX`
 pub fn has_vector_derivative_real_complex() -> @kernel.Thm {
-  has_vector_derivative_real_complex_c.get()
+  thm_store.get("HAS_VECTOR_DERIVATIVE_REAL_COMPLEX")
 }
 
 ///|
@@ -5484,16 +4707,13 @@ fn step_268() -> Unit raise {
   let t1313 = @simp.rewrite_tac(@list.List([@derivatives.vector_derivative()]))
   let t1312 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1315 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([complex_differentiable(), @derivatives.vector_derivative_works()])), t1312), t1313), t1314)
-  differentiable_real_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : Cart[Real, Unit], complex_differentiable(f, at(Cx(drop(a)))) → differentiable((x : Cart[Real, Unit]) => f(Cx(drop(x))), at(a))"), t1315))
+  thm_store.set("DIFFERENTIABLE_REAL_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : Cart[Real, Unit], complex_differentiable(f, at(Cx(drop(a)))) → differentiable((x : Cart[Real, Unit]) => f(Cx(drop(x))), at(a))"), t1315))
 }
-
-///|
-let differentiable_real_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIFFERENTIABLE_REAL_COMPLEX")
 
 ///|
 /// `DIFFERENTIABLE_REAL_COMPLEX`
 pub fn differentiable_real_complex() -> @kernel.Thm {
-  differentiable_real_complex_c.get()
+  thm_store.get("DIFFERENTIABLE_REAL_COMPLEX")
 }
 
 ///|
@@ -5507,16 +4727,13 @@ fn step_269() -> Unit raise {
   let t1317 = @tactics.match_mp_tac(@derivatives.has_derivative_sequence())
   let t1316 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1323 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative()])), t1316), t1317), t1318), t1319), @tactics.conj_tac), t1320), t1321), t1322)
-  has_complex_derivative_sequence_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, ∀ f : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : (Cart[Real, 2]) -> Cart[Real, 2], convex(s) && (∀ n : Num, ∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f(n), f'(n, x), within(at(x), s))) && (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, ∀ x : Cart[Real, 2], n >= N && IN(x, s) → norm(f'(n, x) - g'(x)) <= e)) && (∃ x : Cart[Real, 2], ∃ l : Cart[Real, 2], IN(x, s) && op_minus_minus_gt((n : Num) => f(n, x), l, sequentially)) → (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], IN(x, s) → op_minus_minus_gt((n : Num) => f(n, x), g(x), sequentially) && has_complex_derivative(g, g'(x), within(at(x), s)))"), t1323))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_SEQUENCE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, ∀ f : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : (Cart[Real, 2]) -> Cart[Real, 2], convex(s) && (∀ n : Num, ∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f(n), f'(n, x), within(at(x), s))) && (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, ∀ x : Cart[Real, 2], n >= N && IN(x, s) → norm(f'(n, x) - g'(x)) <= e)) && (∃ x : Cart[Real, 2], ∃ l : Cart[Real, 2], IN(x, s) && op_minus_minus_gt((n : Num) => f(n, x), l, sequentially)) → (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], IN(x, s) → op_minus_minus_gt((n : Num) => f(n, x), g(x), sequentially) && has_complex_derivative(g, g'(x), within(at(x), s)))"), t1323))
 }
-
-///|
-let has_complex_derivative_sequence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_SEQUENCE")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_SEQUENCE`
 pub fn has_complex_derivative_sequence() -> @kernel.Thm {
-  has_complex_derivative_sequence_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_SEQUENCE")
 }
 
 ///|
@@ -5530,16 +4747,13 @@ fn step_270() -> Unit raise {
   let t1325 = @tactics.match_mp_tac(@derivatives.has_derivative_series())
   let t1324 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1331 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative()])), t1324), t1325), t1326), t1327), @tactics.conj_tac), t1328), t1329), t1330)
-  has_complex_derivative_series_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, ∀ f : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ k : (Num) -> Bool, convex(s) && (∀ n : Num, ∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f(n), f'(n, x), within(at(x), s))) && (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, ∀ x : Cart[Real, 2], n >= N && IN(x, s) → norm(vsum(INTER(k, op_dot_dot(0, n)), (i : Num) => f'(i, x)) - g'(x)) <= e)) && (∃ x : Cart[Real, 2], ∃ l : Cart[Real, 2], IN(x, s) && sums((n : Num) => f(n, x), l, k)) → (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], IN(x, s) → sums((n : Num) => f(n, x), g(x), k) && has_complex_derivative(g, g'(x), within(at(x), s)))"), t1331))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_SERIES", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, ∀ f : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ g' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ k : (Num) -> Bool, convex(s) && (∀ n : Num, ∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f(n), f'(n, x), within(at(x), s))) && (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, ∀ x : Cart[Real, 2], n >= N && IN(x, s) → norm(vsum(INTER(k, op_dot_dot(0, n)), (i : Num) => f'(i, x)) - g'(x)) <= e)) && (∃ x : Cart[Real, 2], ∃ l : Cart[Real, 2], IN(x, s) && sums((n : Num) => f(n, x), l, k)) → (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ x : Cart[Real, 2], IN(x, s) → sums((n : Num) => f(n, x), g(x), k) && has_complex_derivative(g, g'(x), within(at(x), s)))"), t1331))
 }
-
-///|
-let has_complex_derivative_series_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_SERIES")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_SERIES`
 pub fn has_complex_derivative_series() -> @kernel.Thm {
-  has_complex_derivative_series_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_SERIES")
 }
 
 ///|
@@ -5558,16 +4772,13 @@ fn step_271() -> Unit raise {
   let t1333 = @tactics.match_mp_tac(@derivatives.differentiable_bound())
   let t1332 = @simp.rewrite_tac(@list.List([has_complex_derivative()]))
   let t1343 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1332), @tactics.strip_tac), t1333), t1334), t1335), t1336), t1337), t1338), t1340), @tactics.gen_tac), t1341), t1342)
-  complex_differentiable_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ B : Real, convex(s) && (∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f, f'(x), within(at(x), s)) && norm(f'(x)) <= B) → (∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], IN(x, s) && IN(y, s) → norm(f(x) - f(y)) <= B * norm(x - y))"), t1343))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_BOUND", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ B : Real, convex(s) && (∀ x : Cart[Real, 2], IN(x, s) → has_complex_derivative(f, f'(x), within(at(x), s)) && norm(f'(x)) <= B) → (∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], IN(x, s) && IN(y, s) → norm(f(x) - f(y)) <= B * norm(x - y))"), t1343))
 }
-
-///|
-let complex_differentiable_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_BOUND")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_BOUND`
 pub fn complex_differentiable_bound() -> @kernel.Thm {
-  complex_differentiable_bound_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_BOUND")
 }
 
 ///|
@@ -5587,16 +4798,13 @@ fn step_272() -> Unit raise {
   let t1345 = @tactics.match_mp_tac(@derivatives.has_derivative_inverse_basic())
   let t1344 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1355 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative()])), t1344), t1345), t1351), t1352), t1353), t1354)
-  has_complex_derivative_inverse_basic_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ t : (Cart[Real, 2]) -> Bool, ∀ y : Cart[Real, 2], has_complex_derivative(f, f', at(g(y))) && !(f' == Cx(real_of_num(0))) && continuous(g, at(y)) && open(t) && IN(y, t) && (∀ z : Cart[Real, 2], IN(z, t) → f(g(z)) == z) → has_complex_derivative(g, inv(f'), at(y))"), t1355))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_INVERSE_BASIC", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ t : (Cart[Real, 2]) -> Bool, ∀ y : Cart[Real, 2], has_complex_derivative(f, f', at(g(y))) && !(f' == Cx(real_of_num(0))) && continuous(g, at(y)) && open(t) && IN(y, t) && (∀ z : Cart[Real, 2], IN(z, t) → f(g(z)) == z) → has_complex_derivative(g, inv(f'), at(y))"), t1355))
 }
-
-///|
-let has_complex_derivative_inverse_basic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_INVERSE_BASIC")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_INVERSE_BASIC`
 pub fn has_complex_derivative_inverse_basic() -> @kernel.Thm {
-  has_complex_derivative_inverse_basic_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_INVERSE_BASIC")
 }
 
 ///|
@@ -5616,16 +4824,13 @@ fn step_273() -> Unit raise {
   let t1357 = @tactics.match_mp_tac(@derivatives.has_derivative_inverse_strong())
   let t1356 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1367 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative()])), t1356), t1357), t1362), t1363), t1364), t1365), t1366)
-  has_complex_derivative_inverse_strong_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ x : Cart[Real, 2], open(s) && IN(x, s) && continuous_on(f, s) && (∀ x : Cart[Real, 2], IN(x, s) → g(f(x)) == x) && has_complex_derivative(f, f', at(x)) && !(f' == Cx(real_of_num(0))) → has_complex_derivative(g, inv(f'), at(f(x)))"), t1367))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ x : Cart[Real, 2], open(s) && IN(x, s) && continuous_on(f, s) && (∀ x : Cart[Real, 2], IN(x, s) → g(f(x)) == x) && has_complex_derivative(f, f', at(x)) && !(f' == Cx(real_of_num(0))) → has_complex_derivative(g, inv(f'), at(f(x)))"), t1367))
 }
-
-///|
-let has_complex_derivative_inverse_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG`
 pub fn has_complex_derivative_inverse_strong() -> @kernel.Thm {
-  has_complex_derivative_inverse_strong_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG")
 }
 
 ///|
@@ -5646,16 +4851,13 @@ fn step_274() -> Unit raise {
   let t1369 = @tactics.match_mp_tac(@derivatives.has_derivative_inverse_strong_x())
   let t1368 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1380 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([has_complex_derivative()])), t1368), t1369), t1375), t1376), t1377), t1378), t1379)
-  has_complex_derivative_inverse_strong_x_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ y : Cart[Real, 2], open(s) && IN(g(y), s) && continuous_on(f, s) && (∀ x : Cart[Real, 2], IN(x, s) → g(f(x)) == x) && has_complex_derivative(f, f', at(g(y))) && !(f' == Cx(real_of_num(0))) && f(g(y)) == y → has_complex_derivative(g, inv(f'), at(y))"), t1380))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG_X", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ y : Cart[Real, 2], open(s) && IN(g(y), s) && continuous_on(f, s) && (∀ x : Cart[Real, 2], IN(x, s) → g(f(x)) == x) && has_complex_derivative(f, f', at(g(y))) && !(f' == Cx(real_of_num(0))) && f(g(y)) == y → has_complex_derivative(g, inv(f'), at(y))"), t1380))
 }
-
-///|
-let has_complex_derivative_inverse_strong_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG_X")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG_X`
 pub fn has_complex_derivative_inverse_strong_x() -> @kernel.Thm {
-  has_complex_derivative_inverse_strong_x_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG_X")
 }
 
 ///|
@@ -5678,16 +4880,13 @@ fn step_275() -> Unit raise {
   let t1382 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ y : (Cart[Real, _]) -> Cart[Real, _], has_derivative((f : (Cart[Real, _]) -> Cart[Real, _]), y, at((z : Cart[Real, _]))) → (∃ x : _, y == (h : (_, Cart[Real, _]) -> Cart[Real, _])(x)) == (P : ((Cart[Real, _]) -> Cart[Real, _]) -> Bool)(f)) → (∃ x : _, has_derivative(f, h(x), at(z))) == ((∃ y : (Cart[Real, _]) -> Cart[Real, _], has_derivative(f, y, at(z))) && P(f))")))
   let t1381 = @simp.simp_tac(@list.List([complex_differentiable(), @derivatives.differentiable(), has_complex_derivative()]))
   let t1393 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1381), t1382), @tactics.gen_tac), @tactics.disch_tac), t1383), t1390), t1391), t1392)
-  cauchy_riemann_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) == (differentiable(f, at(z)) && op_dollar(op_dollar(jacobian(f, at(z)), 1), 1) == op_dollar(op_dollar(jacobian(f, at(z)), 2), 2) && op_dollar(op_dollar(jacobian(f, at(z)), 1), 2) == -op_dollar(op_dollar(jacobian(f, at(z)), 2), 1))"), t1393))
+  thm_store.set("CAUCHY_RIEMANN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) == (differentiable(f, at(z)) && op_dollar(op_dollar(jacobian(f, at(z)), 1), 1) == op_dollar(op_dollar(jacobian(f, at(z)), 2), 2) && op_dollar(op_dollar(jacobian(f, at(z)), 1), 2) == -op_dollar(op_dollar(jacobian(f, at(z)), 2), 1))"), t1393))
 }
-
-///|
-let cauchy_riemann_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CAUCHY_RIEMANN")
 
 ///|
 /// `CAUCHY_RIEMANN`
 pub fn cauchy_riemann() -> @kernel.Thm {
-  cauchy_riemann_c.get()
+  thm_store.get("CAUCHY_RIEMANN")
 }
 
 ///|
@@ -5725,16 +4924,13 @@ fn step_276() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("(f : (Cart[Real, 2]) -> Cart[Real, 2])"), t1398]))
   let t1394 = @tactics.match_mp_tac(complex_derivative_unique_at())
   let t1417 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1394), t1399), t1400), t1401), t1405), t1412), t1413), @tactics.ap_thm_tac), @tactics.ap_term_tac), t1414), t1416), @calc_rat.real_arith_tac)
-  complex_derivative_jacobian_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) → complex_derivative(f, z) == complex((op_dollar(op_dollar(jacobian(f, at(z)), 1), 1), op_dollar(op_dollar(jacobian(f, at(z)), 2), 1)))"), t1417))
+  thm_store.set("COMPLEX_DERIVATIVE_JACOBIAN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], complex_differentiable(f, at(z)) → complex_derivative(f, z) == complex((op_dollar(op_dollar(jacobian(f, at(z)), 1), 1), op_dollar(op_dollar(jacobian(f, at(z)), 2), 1)))"), t1417))
 }
-
-///|
-let complex_derivative_jacobian_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_JACOBIAN")
 
 ///|
 /// `COMPLEX_DERIVATIVE_JACOBIAN`
 pub fn complex_derivative_jacobian() -> @kernel.Thm {
-  complex_derivative_jacobian_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_JACOBIAN")
 }
 
 ///|
@@ -5759,16 +4955,13 @@ fn step_277() -> Unit raise {
   let t1418 = @term_syntax.parse_term("(z : Cart[Real, 2])")
   let t1419 = @tactics.mp_tac(@bool.eq_imp_rule(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Cart[Real, 2]) -> Cart[Real, 2])"), t1418]), cauchy_riemann())).0)
   let t1433 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1419), @tactics.ants_tac), t1420), t1423), t1424), t1425), t1431), t1432), @calc_rat.real_arith_tac)
-  jacobian_complex_derivative_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ z : Cart[Real, 2], has_complex_derivative(f, f', at(z)) → det(jacobian(f, at(z))) == pow(norm(f'), 2)"), t1433))
+  thm_store.set("JACOBIAN_COMPLEX_DERIVATIVE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : Cart[Real, 2], ∀ z : Cart[Real, 2], has_complex_derivative(f, f', at(z)) → det(jacobian(f, at(z))) == pow(norm(f'), 2)"), t1433))
 }
-
-///|
-let jacobian_complex_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBIAN_COMPLEX_DERIVATIVE")
 
 ///|
 /// `JACOBIAN_COMPLEX_DERIVATIVE`
 pub fn jacobian_complex_derivative() -> @kernel.Thm {
-  jacobian_complex_derivative_c.get()
+  thm_store.get("JACOBIAN_COMPLEX_DERIVATIVE")
 }
 
 ///|
@@ -5843,16 +5036,13 @@ fn step_278() -> Unit raise {
     }
   })), t1440), t1442), t1445), t1446), t1447), t1448), @tactics.disch_tac), t1450), t1451), t1452), t1453), t1485])
   let t1487 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t1486)
-  complex_differentiable_eq_conformal_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], (complex_differentiable(f, at(z)) && !(complex_derivative(f, z) == Cx(real_of_num(0)))) == (differentiable(f, at(z)) && (∃ a : Real, !(a == real_of_num(0)) && rotation_matrix(op_pct_pct(a, jacobian(f, at(z))))))"), t1487))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_EQ_CONFORMAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], (complex_differentiable(f, at(z)) && !(complex_derivative(f, z) == Cx(real_of_num(0)))) == (differentiable(f, at(z)) && (∃ a : Real, !(a == real_of_num(0)) && rotation_matrix(op_pct_pct(a, jacobian(f, at(z))))))"), t1487))
 }
-
-///|
-let complex_differentiable_eq_conformal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_EQ_CONFORMAL")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_EQ_CONFORMAL`
 pub fn complex_differentiable_eq_conformal() -> @kernel.Thm {
-  complex_differentiable_eq_conformal_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_EQ_CONFORMAL")
 }
 
 ///|
@@ -5918,16 +5108,13 @@ fn step_279() -> Unit raise {
   let t1489 = @simp.asm_rewrite_tac(@list.List([]))
   let t1488 = @tactics.match_mp_tac(@derivatives.has_derivative_zero_connected_constant())
   let t1536 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1488), t1489), t1493), t1494), t1495), @tactics.strip_tac), t1496), @tactics.disch_tac), t1499), t1503), t1535)
-  holomorphic_constant_re_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, open(s) && connected(s) && holomorphic_on(f, s) && (∃ c : Real, ∀ z : Cart[Real, 2], IN(z, s) → Re(f(z)) == c) → (∃ a : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(z, s) → f(z) == a)"), t1536))
+  thm_store.set("HOLOMORPHIC_CONSTANT_RE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, open(s) && connected(s) && holomorphic_on(f, s) && (∃ c : Real, ∀ z : Cart[Real, 2], IN(z, s) → Re(f(z)) == c) → (∃ a : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(z, s) → f(z) == a)"), t1536))
 }
-
-///|
-let holomorphic_constant_re_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_CONSTANT_RE")
 
 ///|
 /// `HOLOMORPHIC_CONSTANT_RE`
 pub fn holomorphic_constant_re() -> @kernel.Thm {
-  holomorphic_constant_re_c.get()
+  thm_store.get("HOLOMORPHIC_CONSTANT_RE")
 }
 
 ///|
@@ -5993,16 +5180,13 @@ fn step_280() -> Unit raise {
   let t1538 = @simp.asm_rewrite_tac(@list.List([]))
   let t1537 = @tactics.match_mp_tac(@derivatives.has_derivative_zero_connected_constant())
   let t1585 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1537), t1538), t1542), t1543), t1544), @tactics.strip_tac), t1545), @tactics.disch_tac), t1548), t1552), t1584)
-  holomorphic_constant_im_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, open(s) && connected(s) && holomorphic_on(f, s) && (∃ c : Real, ∀ z : Cart[Real, 2], IN(z, s) → Im(f(z)) == c) → (∃ a : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(z, s) → f(z) == a)"), t1585))
+  thm_store.set("HOLOMORPHIC_CONSTANT_IM", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, open(s) && connected(s) && holomorphic_on(f, s) && (∃ c : Real, ∀ z : Cart[Real, 2], IN(z, s) → Im(f(z)) == c) → (∃ a : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(z, s) → f(z) == a)"), t1585))
 }
-
-///|
-let holomorphic_constant_im_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_CONSTANT_IM")
 
 ///|
 /// `HOLOMORPHIC_CONSTANT_IM`
 pub fn holomorphic_constant_im() -> @kernel.Thm {
-  holomorphic_constant_im_c.get()
+  thm_store.get("HOLOMORPHIC_CONSTANT_IM")
 }
 
 ///|
@@ -6339,16 +5523,13 @@ fn step_287() -> Unit raise {
   let t1648 = @term_syntax.parse_term("(w : Cart[Real, 2]) => (f : (Num, Cart[Real, 2]) -> Cart[Real, 2])((n : Num) + 1, w) * (pow((z : Cart[Real, 2]) - w, n) / Cx(real_of_num(FACT(n))))")
   let t1649 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(w : Cart[Real, 2]) => vsum(op_dot_dot(0, (n : Num)), (i : Num) => (f : (Num, Cart[Real, 2]) -> Cart[Real, 2])(i, w) * (pow((z : Cart[Real, 2]) - w, i) / Cx(real_of_num(FACT(i)))))"), t1648, t1647, t1646]), complex_differentiable_bound()))
   let t1728 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1649), @tactics.ants_tac), t1710), t1718), @tactics.ants_tac), t1719), t1720), @tactics.binop_tac), t1721), @tactics.ap_term_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), t1722), t1723), t1724), t1725), @nums.induct_tac), t1726), t1727), @int.arith_tac)
-  complex_taylor_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, ∀ s : (Cart[Real, 2]) -> Bool, ∀ B : Real, convex(s) && (∀ i : Num, ∀ x : Cart[Real, 2], IN(x, s) && i <= n → has_complex_derivative(f(i), f(i + 1, x), within(at(x), s))) && (∀ x : Cart[Real, 2], IN(x, s) → norm(f(n + 1, x)) <= B) → (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, s) && IN(z, s) → norm(f(0, z) - vsum(op_dot_dot(0, n), (i : Num) => f(i, w) * (pow(z - w, i) / Cx(real_of_num(FACT(i)))))) <= B * (pow(norm(z - w), n + 1) / real_of_num(FACT(n))))"), t1728))
+  thm_store.set("COMPLEX_TAYLOR", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, ∀ s : (Cart[Real, 2]) -> Bool, ∀ B : Real, convex(s) && (∀ i : Num, ∀ x : Cart[Real, 2], IN(x, s) && i <= n → has_complex_derivative(f(i), f(i + 1, x), within(at(x), s))) && (∀ x : Cart[Real, 2], IN(x, s) → norm(f(n + 1, x)) <= B) → (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, s) && IN(z, s) → norm(f(0, z) - vsum(op_dot_dot(0, n), (i : Num) => f(i, w) * (pow(z - w, i) / Cx(real_of_num(FACT(i)))))) <= B * (pow(norm(z - w), n + 1) / real_of_num(FACT(n))))"), t1728))
 }
-
-///|
-let complex_taylor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_TAYLOR")
 
 ///|
 /// `COMPLEX_TAYLOR`
 pub fn complex_taylor() -> @kernel.Thm {
-  complex_taylor_c.get()
+  thm_store.get("COMPLEX_TAYLOR")
 }
 
 ///|
@@ -6362,16 +5543,13 @@ fn step_288() -> Unit raise {
   let t1731 = @term_syntax.parse_term("0")
   let t1732 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n : Num) => if n == 0 { (f : (Cart[Real, 2]) -> Cart[Real, 2]) } else { (f' : (Cart[Real, 2]) -> Cart[Real, 2]) }"), t1731, t1730, t1729]), complex_taylor()))
   let t1736 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1732), t1733), t1734), t1735)
-  complex_mvt_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ B : Real, convex(s) && (∀ z : Cart[Real, 2], IN(z, s) → has_complex_derivative(f, f'(z), within(at(z), s))) && (∀ z : Cart[Real, 2], IN(z, s) → norm(f'(z)) <= B) → (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, s) && IN(z, s) → norm(f(z) - f(w)) <= B * norm(z - w))"), t1736))
+  thm_store.set("COMPLEX_MVT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Cart[Real, 2]) -> Bool, ∀ B : Real, convex(s) && (∀ z : Cart[Real, 2], IN(z, s) → has_complex_derivative(f, f'(z), within(at(z), s))) && (∀ z : Cart[Real, 2], IN(z, s) → norm(f'(z)) <= B) → (∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], IN(w, s) && IN(z, s) → norm(f(z) - f(w)) <= B * norm(z - w))"), t1736))
 }
-
-///|
-let complex_mvt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_MVT")
 
 ///|
 /// `COMPLEX_MVT`
 pub fn complex_mvt() -> @kernel.Thm {
-  complex_mvt_c.get()
+  thm_store.get("COMPLEX_MVT")
 }
 
 ///|
@@ -6437,16 +5615,13 @@ fn step_289() -> Unit raise {
   let t1739 = @term_syntax.parse_term("(u : Cart[Real, Unit]) => o(o(lift, Re), o((h : Cart[Real, 2]) => (f' : (Cart[Real, 2]) -> Cart[Real, 2])(op_pct(real_of_num(1) - drop(u), (w : Cart[Real, 2])) + op_pct(drop(u), (z : Cart[Real, 2]))) * h, (t : Cart[Real, Unit]) => op_pct(drop(t), z - w)))")
   let t1740 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("o(o(lift, Re), o((f : (Cart[Real, 2]) -> Cart[Real, 2]), (t : Cart[Real, Unit]) => op_pct(real_of_num(1) - drop(t), (w : Cart[Real, 2])) + op_pct(drop(t), (z : Cart[Real, 2]))))"), t1739, t1738, t1737]), @derivatives.mvt_very_simple()))
   let t1784 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1740), @tactics.ants_tac), t1772), t1773), t1774), t1775), t1782), t1783)
-  complex_mvt_line_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], (∀ u : Cart[Real, 2], IN(u, segment([(w, z)])) → has_complex_derivative(f, f'(u), at(u))) → (∃ u : Cart[Real, 2], IN(u, segment([(w, z)])) && Re(f(z)) - Re(f(w)) == Re(f'(u) * (z - w)))"), t1784))
+  thm_store.set("COMPLEX_MVT_LINE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ f' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], (∀ u : Cart[Real, 2], IN(u, segment([(w, z)])) → has_complex_derivative(f, f'(u), at(u))) → (∃ u : Cart[Real, 2], IN(u, segment([(w, z)])) && Re(f(z)) - Re(f(w)) == Re(f'(u) * (z - w)))"), t1784))
 }
-
-///|
-let complex_mvt_line_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_MVT_LINE")
 
 ///|
 /// `COMPLEX_MVT_LINE`
 pub fn complex_mvt_line() -> @kernel.Thm {
-  complex_mvt_line_c.get()
+  thm_store.get("COMPLEX_MVT_LINE")
 }
 
 ///|
@@ -6545,96 +5720,78 @@ fn step_290() -> Unit raise {
   let t1794 = @term_syntax.parse_term("(w : Cart[Real, 2]) => (f : (Num, Cart[Real, 2]) -> Cart[Real, 2])((n : Num) + 1, w) * (pow((z : Cart[Real, 2]) - w, n) / Cx(real_of_num(FACT(n))))")
   let t1795 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(w : Cart[Real, 2]) => vsum(op_dot_dot(0, (n : Num)), (i : Num) => (f : (Num, Cart[Real, 2]) -> Cart[Real, 2])(i, w) * (pow((z : Cart[Real, 2]) - w, i) / Cx(real_of_num(FACT(i)))))"), t1794, t1793, t1792]), complex_mvt_line()))
   let t1860 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1795), @tactics.ants_tac), t1841), t1842), t1843), t1844), t1845), t1846), t1851), t1852), t1853), t1854), t1855), t1856), @nums.induct_tac), t1857), t1858), t1859)
-  complex_taylor_mvt_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ n : Num, (∀ i : Num, ∀ x : Cart[Real, 2], IN(x, segment([(w, z)])) && i <= n → has_complex_derivative(f(i), f(i + 1, x), at(x))) → (∃ u : Cart[Real, 2], IN(u, segment([(w, z)])) && Re(f(0, z)) == Re(vsum(op_dot_dot(0, n), (i : Num) => f(i, w) * (pow(z - w, i) / Cx(real_of_num(FACT(i))))) + f(n + 1, u) * (pow(z - u, n) / Cx(real_of_num(FACT(n)))) * (z - w)))"), t1860))
+  thm_store.set("COMPLEX_TAYLOR_MVT", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, 2]) -> Cart[Real, 2], ∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ n : Num, (∀ i : Num, ∀ x : Cart[Real, 2], IN(x, segment([(w, z)])) && i <= n → has_complex_derivative(f(i), f(i + 1, x), at(x))) → (∃ u : Cart[Real, 2], IN(u, segment([(w, z)])) && Re(f(0, z)) == Re(vsum(op_dot_dot(0, n), (i : Num) => f(i, w) * (pow(z - w, i) / Cx(real_of_num(FACT(i))))) + f(n + 1, u) * (pow(z - u, n) / Cx(real_of_num(FACT(n)))) * (z - w)))"), t1860))
 }
-
-///|
-let complex_taylor_mvt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_TAYLOR_MVT")
 
 ///|
 /// `COMPLEX_TAYLOR_MVT`
 pub fn complex_taylor_mvt() -> @kernel.Thm {
-  complex_taylor_mvt_c.get()
+  thm_store.get("COMPLEX_TAYLOR_MVT")
 }
 
 ///|
 /// LIM_CNJ
 fn step_291() -> Unit raise {
   let t1861 = @simp.rewrite_tac(@list.List([@topology.tendsto(), @vectors.dist(), @equal.gsym(@complexes.cnj_sub()), @complexes.complex_norm_cnj()]))
-  lim_cnj_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ l : Cart[Real, 2], op_minus_minus_gt((x : _) => cnj(f(x)), cnj(l), net) == op_minus_minus_gt(f, l, net)"), t1861))
+  thm_store.set("LIM_CNJ", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_) -> Cart[Real, 2], ∀ l : Cart[Real, 2], op_minus_minus_gt((x : _) => cnj(f(x)), cnj(l), net) == op_minus_minus_gt(f, l, net)"), t1861))
 }
-
-///|
-let lim_cnj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_CNJ")
 
 ///|
 /// `LIM_CNJ`
 pub fn lim_cnj() -> @kernel.Thm {
-  lim_cnj_c.get()
+  thm_store.get("LIM_CNJ")
 }
 
 ///|
 /// SUMS_CNJ
 fn step_292() -> Unit raise {
   let t1862 = @simp.simp_tac(@list.List([@topology.sums(), lim_cnj(), @equal.gsym(@complexes.cnj_vsum()), @misc.finite_inter_numseg()]))
-  sums_cnj_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : (Num) -> Bool, ∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], sums((x : Num) => cnj(f(x)), cnj(l), net) == sums(f, l, net)"), t1862))
+  thm_store.set("SUMS_CNJ", @tactics.prove(@term_syntax.parse_term("∀ net : (Num) -> Bool, ∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], sums((x : Num) => cnj(f(x)), cnj(l), net) == sums(f, l, net)"), t1862))
 }
-
-///|
-let sums_cnj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMS_CNJ")
 
 ///|
 /// `SUMS_CNJ`
 pub fn sums_cnj() -> @kernel.Thm {
-  sums_cnj_c.get()
+  thm_store.get("SUMS_CNJ")
 }
 
 ///|
 /// CONTINUOUS_WITHIN_CNJ
 fn step_293() -> Unit raise {
   let t1863 = @simp.simp_tac(@list.List([@topology.linear_continuous_within(), @complexes.linear_cnj()]))
-  continuous_within_cnj_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, ∀ z : Cart[Real, 2], continuous(cnj, within(at(z), s))"), t1863))
+  thm_store.set("CONTINUOUS_WITHIN_CNJ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, ∀ z : Cart[Real, 2], continuous(cnj, within(at(z), s))"), t1863))
 }
-
-///|
-let continuous_within_cnj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_WITHIN_CNJ")
 
 ///|
 /// `CONTINUOUS_WITHIN_CNJ`
 pub fn continuous_within_cnj() -> @kernel.Thm {
-  continuous_within_cnj_c.get()
+  thm_store.get("CONTINUOUS_WITHIN_CNJ")
 }
 
 ///|
 /// CONTINUOUS_AT_CNJ
 fn step_294() -> Unit raise {
   let t1864 = @simp.simp_tac(@list.List([@topology.linear_continuous_at(), @complexes.linear_cnj()]))
-  continuous_at_cnj_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], continuous(cnj, at(z))"), t1864))
+  thm_store.set("CONTINUOUS_AT_CNJ", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], continuous(cnj, at(z))"), t1864))
 }
-
-///|
-let continuous_at_cnj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_AT_CNJ")
 
 ///|
 /// `CONTINUOUS_AT_CNJ`
 pub fn continuous_at_cnj() -> @kernel.Thm {
-  continuous_at_cnj_c.get()
+  thm_store.get("CONTINUOUS_AT_CNJ")
 }
 
 ///|
 /// CONTINUOUS_ON_CNJ
 fn step_295() -> Unit raise {
   let t1865 = @simp.simp_tac(@list.List([@topology.linear_continuous_on(), @complexes.linear_cnj()]))
-  continuous_on_cnj_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, continuous_on(cnj, s)"), t1865))
+  thm_store.set("CONTINUOUS_ON_CNJ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 2]) -> Bool, continuous_on(cnj, s)"), t1865))
 }
-
-///|
-let continuous_on_cnj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_CNJ")
 
 ///|
 /// `CONTINUOUS_ON_CNJ`
 pub fn continuous_on_cnj() -> @kernel.Thm {
-  continuous_on_cnj_c.get()
+  thm_store.get("CONTINUOUS_ON_CNJ")
 }
 
 ///|
@@ -6645,16 +5802,13 @@ fn step_296() -> Unit raise {
   let t1867 = @tactics.match_mp_tac(@topology.lim_component_eq())
   let t1866 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1870 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@complexes.im_def(), @complexes.real()])), t1866), t1867), t1868), t1869)
-  real_lim_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], op_minus_minus_gt(f, l, net) && !trivial_limit(net) && eventually((a : A) => real(f(a)), net) → real(l)"), t1870))
+  thm_store.set("REAL_LIM", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ l : Cart[Real, 2], op_minus_minus_gt(f, l, net) && !trivial_limit(net) && eventually((a : A) => real(f(a)), net) → real(l)"), t1870))
 }
-
-///|
-let real_lim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIM")
 
 ///|
 /// `REAL_LIM`
 pub fn real_lim() -> @kernel.Thm {
-  real_lim_c.get()
+  thm_store.get("REAL_LIM")
 }
 
 ///|
@@ -6664,16 +5818,13 @@ fn step_297() -> Unit raise {
   let t1872 = @simp.rewrite_tac(@list.List([@metric.sequentially_v1(), @metric.eventually_sequentially(), @metric.trivial_limit_sequentially()]))
   let t1871 = @tactics.match_mp_tac(@bool.ispec(@term_syntax.parse_term("sequentially"), real_lim()))
   let t1874 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1871), t1872), t1873)
-  real_lim_sequentially_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], op_minus_minus_gt(f, l, sequentially) && (∃ N : Num, ∀ n : Num, n >= N → real(f(n))) → real(l)"), t1874))
+  thm_store.set("REAL_LIM_SEQUENTIALLY", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], op_minus_minus_gt(f, l, sequentially) && (∃ N : Num, ∀ n : Num, n >= N → real(f(n))) → real(l)"), t1874))
 }
-
-///|
-let real_lim_sequentially_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIM_SEQUENTIALLY")
 
 ///|
 /// `REAL_LIM_SEQUENTIALLY`
 pub fn real_lim_sequentially() -> @kernel.Thm {
-  real_lim_sequentially_c.get()
+  thm_store.get("REAL_LIM_SEQUENTIALLY")
 }
 
 ///|
@@ -6684,16 +5835,13 @@ fn step_298() -> Unit raise {
   let t1876 = @tactics.match_mp_tac(real_lim_sequentially())
   let t1875 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1879 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.sums()])), t1875), t1876), t1877), t1878)
-  real_series_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ s : (Num) -> Bool, sums(f, l, s) && (∀ n : Num, real(f(n))) → real(l)"), t1879))
+  thm_store.set("REAL_SERIES", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ l : Cart[Real, 2], ∀ s : (Num) -> Bool, sums(f, l, s) && (∀ n : Num, real(f(n))) → real(l)"), t1879))
 }
-
-///|
-let real_series_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_SERIES")
 
 ///|
 /// `REAL_SERIES`
 pub fn real_series() -> @kernel.Thm {
-  real_series_c.get()
+  thm_store.get("REAL_SERIES")
 }
 
 ///|
@@ -6704,16 +5852,13 @@ fn step_299() -> Unit raise {
   let t1881 = @tactics.match_mp_tac(@bool.ispec(@term_syntax.parse_term("(net : Net[A])"), @topology.lim_null_comparison()))
   let t1880 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1884 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0())])), t1880), t1881), t1882), t1883)
-  lim_null_comparison_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ g : (A) -> Cart[Real, 2], eventually((x : A) => norm(f(x)) <= norm(g(x)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt(f, Cx(real_of_num(0)), net)"), t1884))
+  thm_store.set("LIM_NULL_COMPARISON_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ g : (A) -> Cart[Real, 2], eventually((x : A) => norm(f(x)) <= norm(g(x)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt(f, Cx(real_of_num(0)), net)"), t1884))
 }
-
-///|
-let lim_null_comparison_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPARISON_COMPLEX")
 
 ///|
 /// `LIM_NULL_COMPARISON_COMPLEX`
 pub fn lim_null_comparison_complex() -> @kernel.Thm {
-  lim_null_comparison_complex_c.get()
+  thm_store.get("LIM_NULL_COMPARISON_COMPLEX")
 }
 
 ///|
@@ -6729,16 +5874,13 @@ fn step_300() -> Unit raise {
   let t1886 = @tactics.exists_tac(@term_syntax.parse_term("(g : (A) -> Cart[Real, 2])"))
   let t1885 = @tactics.match_mp_tac(@bool.ispec(@term_syntax.parse_term("(net : Net[A])"), lim_null_comparison_complex()))
   let t1893 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1885), t1886), t1887), t1890), t1891), t1892)
-  lim_null_comparison_complex_re_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ g : (A) -> Cart[Real, 2], eventually((x : A) => norm(f(x)) <= Re(g(x)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt(f, Cx(real_of_num(0)), net)"), t1893))
+  thm_store.set("LIM_NULL_COMPARISON_COMPLEX_RE", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 2], ∀ g : (A) -> Cart[Real, 2], eventually((x : A) => norm(f(x)) <= Re(g(x)), net) && op_minus_minus_gt(g, Cx(real_of_num(0)), net) → op_minus_minus_gt(f, Cx(real_of_num(0)), net)"), t1893))
 }
-
-///|
-let lim_null_comparison_complex_re_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_COMPARISON_COMPLEX_RE")
 
 ///|
 /// `LIM_NULL_COMPARISON_COMPLEX_RE`
 pub fn lim_null_comparison_complex_re() -> @kernel.Thm {
-  lim_null_comparison_complex_re_c.get()
+  thm_store.get("LIM_NULL_COMPARISON_COMPLEX_RE")
 }
 
 ///|
@@ -6763,16 +5905,13 @@ fn step_301() -> Unit raise {
   }))
   let t1894 = @simp.rewrite_tac(@list.List([@topology.summable()]))
   let t1910 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1894), t1898), t1899), t1900), t1901), t1902), t1903), t1904), t1905), t1906), t1907), t1908), t1909)
-  series_comparison_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, N], ∀ g : (Num) -> Cart[Real, 2], ∀ s : (Num) -> Bool, summable(s, g) && (∀ n : Num, IN(n, s) → real(g(n)) && real_of_num(0) <= Re(g(n))) && (∃ N : Num, ∀ n : Num, n >= N && IN(n, s) → norm(f(n)) <= norm(g(n))) → summable(s, f)"), t1910))
+  thm_store.set("SERIES_COMPARISON_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, N], ∀ g : (Num) -> Cart[Real, 2], ∀ s : (Num) -> Bool, summable(s, g) && (∀ n : Num, IN(n, s) → real(g(n)) && real_of_num(0) <= Re(g(n))) && (∃ N : Num, ∀ n : Num, n >= N && IN(n, s) → norm(f(n)) <= norm(g(n))) → summable(s, f)"), t1910))
 }
-
-///|
-let series_comparison_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_COMPARISON_COMPLEX")
 
 ///|
 /// `SERIES_COMPARISON_COMPLEX`
 pub fn series_comparison_complex() -> @kernel.Thm {
-  series_comparison_complex_c.get()
+  thm_store.get("SERIES_COMPARISON_COMPLEX")
 }
 
 ///|
@@ -6797,16 +5936,13 @@ fn step_302() -> Unit raise {
   }))
   let t1911 = @simp.rewrite_tac(@list.List([@topology.summable()]))
   let t1927 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1911), t1915), t1916), t1917), t1918), t1919), t1920), t1921), t1922), t1923), t1924), t1925), t1926)
-  series_comparison_uniform_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A, Num) -> Cart[Real, N], ∀ g : (Num) -> Cart[Real, 2], ∀ P : (A) -> Bool, ∀ s : (Num) -> Bool, summable(s, g) && (∀ n : Num, IN(n, s) → real(g(n)) && real_of_num(0) <= Re(g(n))) && (∃ N : Num, ∀ n : Num, ∀ x : A, N <= n && IN(n, s) && P(x) → norm(f(x, n)) <= norm(g(n))) → (∃ l : (A) -> Cart[Real, N], ∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, ∀ x : A, N <= n && P(x) → distance((vsum(INTER(s, op_dot_dot(0, n)), f(x)), l(x))) < e))"), t1927))
+  thm_store.set("SERIES_COMPARISON_UNIFORM_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ f : (A, Num) -> Cart[Real, N], ∀ g : (Num) -> Cart[Real, 2], ∀ P : (A) -> Bool, ∀ s : (Num) -> Bool, summable(s, g) && (∀ n : Num, IN(n, s) → real(g(n)) && real_of_num(0) <= Re(g(n))) && (∃ N : Num, ∀ n : Num, ∀ x : A, N <= n && IN(n, s) && P(x) → norm(f(x, n)) <= norm(g(n))) → (∃ l : (A) -> Cart[Real, N], ∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, ∀ x : A, N <= n && P(x) → distance((vsum(INTER(s, op_dot_dot(0, n)), f(x)), l(x))) < e))"), t1927))
 }
-
-///|
-let series_comparison_uniform_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_COMPARISON_UNIFORM_COMPLEX")
 
 ///|
 /// `SERIES_COMPARISON_UNIFORM_COMPLEX`
 pub fn series_comparison_uniform_complex() -> @kernel.Thm {
-  series_comparison_uniform_complex_c.get()
+  thm_store.get("SERIES_COMPARISON_UNIFORM_COMPLEX")
 }
 
 ///|
@@ -6820,16 +5956,13 @@ fn step_303() -> Unit raise {
   let t1929 = @tactics.exists_tac(@term_syntax.parse_term("(s : (Num) -> Bool)"))
   let t1928 = @tactics.match_mp_tac(@topology.summable_subset())
   let t1935 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1928), t1929), t1930), t1931), t1932), t1933), t1934)
-  summable_subset_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (∀ n : Num, IN(n, s) → real(x(n)) && real_of_num(0) <= Re(x(n))) && summable(s, x) && SUBSET(t, s) → summable(t, x)"), t1935))
+  thm_store.set("SUMMABLE_SUBSET_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (∀ n : Num, IN(n, s) → real(x(n)) && real_of_num(0) <= Re(x(n))) && summable(s, x) && SUBSET(t, s) → summable(t, x)"), t1935))
 }
-
-///|
-let summable_subset_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_SUBSET_COMPLEX")
 
 ///|
 /// `SUMMABLE_SUBSET_COMPLEX`
 pub fn summable_subset_complex() -> @kernel.Thm {
-  summable_subset_complex_c.get()
+  thm_store.get("SUMMABLE_SUBSET_COMPLEX")
 }
 
 ///|
@@ -6840,16 +5973,13 @@ fn step_304() -> Unit raise {
   let t1937 = @tactics.exists_tac(@term_syntax.parse_term("(n : Num) => Cx(norm((x : (Num) -> Cart[Real, N])(n)))"))
   let t1936 = @tactics.match_mp_tac(series_comparison_complex())
   let t1940 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1936), t1937), t1938), t1939)
-  series_absconv_imp_conv_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, N], ∀ k : (Num) -> Bool, summable(k, (n : Num) => Cx(norm(x(n)))) → summable(k, x)"), t1940))
+  thm_store.set("SERIES_ABSCONV_IMP_CONV", @tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, N], ∀ k : (Num) -> Bool, summable(k, (n : Num) => Cx(norm(x(n)))) → summable(k, x)"), t1940))
 }
-
-///|
-let series_absconv_imp_conv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_ABSCONV_IMP_CONV")
 
 ///|
 /// `SERIES_ABSCONV_IMP_CONV`
 pub fn series_absconv_imp_conv() -> @kernel.Thm {
-  series_absconv_imp_conv_c.get()
+  thm_store.get("SERIES_ABSCONV_IMP_CONV")
 }
 
 ///|
@@ -6898,16 +6028,13 @@ fn step_305() -> Unit raise {
   let t1942 = @class.asm_cases_tac(@term_syntax.parse_term("(z : Cart[Real, 2]) == Cx(real_of_num(1))"))
   let t1941 = @simp.rewrite_tac(@list.List([@topology.series_from(), @complexes.vsum_gp()]))
   let t1977 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1941), t1942), t1943), t1944), t1945), @tactics.conj_tac), t1976)
-  sums_gp_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ z : Cart[Real, 2], norm(z) < real_of_num(1) → sums((k : Num) => pow(z, k), pow(z, n) / (Cx(real_of_num(1)) - z), from(n))"), t1977))
+  thm_store.set("SUMS_GP", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ z : Cart[Real, 2], norm(z) < real_of_num(1) → sums((k : Num) => pow(z, k), pow(z, n) / (Cx(real_of_num(1)) - z), from(n))"), t1977))
 }
-
-///|
-let sums_gp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMS_GP")
 
 ///|
 /// `SUMS_GP`
 pub fn sums_gp() -> @kernel.Thm {
-  sums_gp_c.get()
+  thm_store.get("SUMS_GP")
 }
 
 ///|
@@ -6923,16 +6050,13 @@ fn step_306() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("norm((z : Cart[Real, 2]))"), t1982]))
   let t1978 = @tactics.match_mp_tac(@topology.summable_ratio())
   let t1985 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1978), t1983), t1984)
-  summable_gp_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ k : (Num) -> Bool, norm(z) < real_of_num(1) → summable(k, (n : Num) => pow(z, n))"), t1985))
+  thm_store.set("SUMMABLE_GP", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ k : (Num) -> Bool, norm(z) < real_of_num(1) → summable(k, (n : Num) => pow(z, n))"), t1985))
 }
-
-///|
-let summable_gp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_GP")
 
 ///|
 /// `SUMMABLE_GP`
 pub fn summable_gp() -> @kernel.Thm {
-  summable_gp_c.get()
+  thm_store.get("SUMMABLE_GP")
 }
 
 ///|
@@ -6965,16 +6089,13 @@ fn step_307() -> Unit raise {
   let t1987 = @tactics.match_mp_tac(@topology.series_dirichlet_bilinear())
   let t1986 = @simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()]))
   let t2006 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1986), t1987), t1993), t1994), t1995), t1996), t2003), t2004), t2005)
-  series_dirichlet_complex_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ g : (Num) -> Cart[Real, 2], ∀ k : Num, ∀ m : Num, ∀ p : Num, ∀ l : Cart[Real, 2], bounded({vsum(op_dot_dot(m, (n : Num)), f) | IN(n, UNIV)}) && summable(from(p), (n : Num) => Cx(norm(g(n + 1) - g(n)))) && op_minus_minus_gt((n : Num) => vsum(op_dot_dot(1, n), f) * g(n + 1), l, sequentially) → summable(from(k), (n : Num) => f(n) * g(n))"), t2006))
+  thm_store.set("SERIES_DIRICHLET_COMPLEX_GEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ g : (Num) -> Cart[Real, 2], ∀ k : Num, ∀ m : Num, ∀ p : Num, ∀ l : Cart[Real, 2], bounded({vsum(op_dot_dot(m, (n : Num)), f) | IN(n, UNIV)}) && summable(from(p), (n : Num) => Cx(norm(g(n + 1) - g(n)))) && op_minus_minus_gt((n : Num) => vsum(op_dot_dot(1, n), f) * g(n + 1), l, sequentially) → summable(from(k), (n : Num) => f(n) * g(n))"), t2006))
 }
-
-///|
-let series_dirichlet_complex_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_DIRICHLET_COMPLEX_GEN")
 
 ///|
 /// `SERIES_DIRICHLET_COMPLEX_GEN`
 pub fn series_dirichlet_complex_gen() -> @kernel.Thm {
-  series_dirichlet_complex_gen_c.get()
+  thm_store.get("SERIES_DIRICHLET_COMPLEX_GEN")
 }
 
 ///|
@@ -7004,16 +6125,13 @@ fn step_308() -> Unit raise {
   let t2010 = @term_syntax.parse_term("(n : Num) => Re((g : (Num) -> Cart[Real, 2])(n))")
   let t2011 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Num) -> Cart[Real, 2])"), t2010, t2009, t2008, t2007]), @topology.series_dirichlet()))
   let t2026 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2011), t2012), @tactics.ants_tac), t2025)
-  series_dirichlet_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ g : (Num) -> Cart[Real, 2], ∀ N : Num, ∀ k : Num, ∀ m : Num, bounded({vsum(op_dot_dot(m, (n : Num)), f) | IN(n, UNIV)}) && (∀ n : Num, real(g(n))) && (∀ n : Num, N <= n → Re(g(n + 1)) <= Re(g(n))) && op_minus_minus_gt(g, Cx(real_of_num(0)), sequentially) → summable(from(k), (n : Num) => f(n) * g(n))"), t2026))
+  thm_store.set("SERIES_DIRICHLET_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ g : (Num) -> Cart[Real, 2], ∀ N : Num, ∀ k : Num, ∀ m : Num, bounded({vsum(op_dot_dot(m, (n : Num)), f) | IN(n, UNIV)}) && (∀ n : Num, real(g(n))) && (∀ n : Num, N <= n → Re(g(n + 1)) <= Re(g(n))) && op_minus_minus_gt(g, Cx(real_of_num(0)), sequentially) → summable(from(k), (n : Num) => f(n) * g(n))"), t2026))
 }
-
-///|
-let series_dirichlet_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_DIRICHLET_COMPLEX")
 
 ///|
 /// `SERIES_DIRICHLET_COMPLEX`
 pub fn series_dirichlet_complex() -> @kernel.Thm {
-  series_dirichlet_complex_c.get()
+  thm_store.get("SERIES_DIRICHLET_COMPLEX")
 }
 
 ///|
@@ -7065,16 +6183,13 @@ fn step_309() -> Unit raise {
   let t2028 = @tactics.exists_tac(@term_syntax.parse_term("norm(vsum(op_dot_dot((m : Num), (n : Num)), (k : Num) => (vsum(op_dot_dot((p : Num), k), (f : (Num) -> Cart[Real, 2])) - vsum(op_dot_dot(p, k - 1), f)) * (g : (Num) -> Cart[Real, 2])(k)))"))
   let t2027 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t2069 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2027), t2028), @tactics.conj_tac), t2036), t2037), t2038), @class.cond_cases_tac), t2039), t2040), t2041), t2042), @tactics.conj_tac), t2048), t2049), t2050), @tactics.conj_tac), t2060), t2061), t2062), t2064), t2065), t2066), t2067), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t2068), @calc_rat.real_arith_tac)
-  series_dirichlet_complex_very_explicit_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ g : (Num) -> Cart[Real, 2], ∀ B : Real, ∀ p : Num, real_of_num(0) < B && 1 <= p && (∀ m : Num, ∀ n : Num, p <= m → norm(vsum(op_dot_dot(m, n), f)) <= B) && (∀ n : Num, p <= n → real(g(n)) && real_of_num(0) <= Re(g(n))) && (∀ n : Num, p <= n → Re(g(n + 1)) <= Re(g(n))) → (∀ m : Num, ∀ n : Num, p <= m → norm(vsum(op_dot_dot(m, n), (k : Num) => f(k) * g(k))) <= real_of_num(2) * (B * norm(g(m))))"), t2069))
+  thm_store.set("SERIES_DIRICHLET_COMPLEX_VERY_EXPLICIT", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ g : (Num) -> Cart[Real, 2], ∀ B : Real, ∀ p : Num, real_of_num(0) < B && 1 <= p && (∀ m : Num, ∀ n : Num, p <= m → norm(vsum(op_dot_dot(m, n), f)) <= B) && (∀ n : Num, p <= n → real(g(n)) && real_of_num(0) <= Re(g(n))) && (∀ n : Num, p <= n → Re(g(n + 1)) <= Re(g(n))) → (∀ m : Num, ∀ n : Num, p <= m → norm(vsum(op_dot_dot(m, n), (k : Num) => f(k) * g(k))) <= real_of_num(2) * (B * norm(g(m))))"), t2069))
 }
-
-///|
-let series_dirichlet_complex_very_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_DIRICHLET_COMPLEX_VERY_EXPLICIT")
 
 ///|
 /// `SERIES_DIRICHLET_COMPLEX_VERY_EXPLICIT`
 pub fn series_dirichlet_complex_very_explicit() -> @kernel.Thm {
-  series_dirichlet_complex_very_explicit_c.get()
+  thm_store.get("SERIES_DIRICHLET_COMPLEX_VERY_EXPLICIT")
 }
 
 ///|
@@ -7098,16 +6213,13 @@ fn step_310() -> Unit raise {
   })
   let t2070 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2084 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.forall_and_thm()])), t2070), t2076), t2077), t2078), t2079), @tactics.strip_tac), t2080), t2081), t2082), t2083)
-  series_dirichlet_complex_explicit_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ g : (Num) -> Cart[Real, 2], ∀ p : Num, ∀ q : Num, 1 <= p && bounded({vsum(op_dot_dot(q, (n : Num)), f) | IN(n, UNIV)}) && (∀ n : Num, p <= n → real(g(n)) && real_of_num(0) <= Re(g(n))) && (∀ n : Num, p <= n → Re(g(n + 1)) <= Re(g(n))) → (∃ B : Real, real_of_num(0) < B && (∀ m : Num, ∀ n : Num, p <= m → norm(vsum(op_dot_dot(m, n), (k : Num) => f(k) * g(k))) <= B * norm(g(m))))"), t2084))
+  thm_store.set("SERIES_DIRICHLET_COMPLEX_EXPLICIT", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 2], ∀ g : (Num) -> Cart[Real, 2], ∀ p : Num, ∀ q : Num, 1 <= p && bounded({vsum(op_dot_dot(q, (n : Num)), f) | IN(n, UNIV)}) && (∀ n : Num, p <= n → real(g(n)) && real_of_num(0) <= Re(g(n))) && (∀ n : Num, p <= n → Re(g(n + 1)) <= Re(g(n))) → (∃ B : Real, real_of_num(0) < B && (∀ m : Num, ∀ n : Num, p <= m → norm(vsum(op_dot_dot(m, n), (k : Num) => f(k) * g(k))) <= B * norm(g(m))))"), t2084))
 }
-
-///|
-let series_dirichlet_complex_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_DIRICHLET_COMPLEX_EXPLICIT")
 
 ///|
 /// `SERIES_DIRICHLET_COMPLEX_EXPLICIT`
 pub fn series_dirichlet_complex_explicit() -> @kernel.Thm {
-  series_dirichlet_complex_explicit_c.get()
+  thm_store.get("SERIES_DIRICHLET_COMPLEX_EXPLICIT")
 }
 
 ///|
@@ -7117,16 +6229,13 @@ fn step_311() -> Unit raise {
   let t2086 = @simp.asm_rewrite_tac(@list.List([@vectors.linear(), @complexes.complex_cmul()]))
   let t2085 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@trivia.o_def()]))(@integration.has_integral_linear()))
   let t2088 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2085), t2086), t2087)
-  has_integral_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ y : Cart[Real, 2], ∀ i : (Cart[Real, _]) -> Bool, ∀ c : Cart[Real, 2], has_integral(f, y, i) → has_integral((x : Cart[Real, _]) => c * f(x), c * y, i)"), t2088))
+  thm_store.set("HAS_INTEGRAL_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ y : Cart[Real, 2], ∀ i : (Cart[Real, _]) -> Bool, ∀ c : Cart[Real, 2], has_integral(f, y, i) → has_integral((x : Cart[Real, _]) => c * f(x), c * y, i)"), t2088))
 }
-
-///|
-let has_integral_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_INTEGRAL_COMPLEX_LMUL")
 
 ///|
 /// `HAS_INTEGRAL_COMPLEX_LMUL`
 pub fn has_integral_complex_lmul() -> @kernel.Thm {
-  has_integral_complex_lmul_c.get()
+  thm_store.get("HAS_INTEGRAL_COMPLEX_LMUL")
 }
 
 ///|
@@ -7134,32 +6243,26 @@ pub fn has_integral_complex_lmul() -> @kernel.Thm {
 fn step_312() -> Unit raise {
   let t2089 = @simp.rewrite_tac(@list.List([has_integral_complex_lmul()]))
   let t2090 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()])), t2089)
-  has_integral_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ y : Cart[Real, 2], ∀ i : (Cart[Real, _]) -> Bool, ∀ c : Cart[Real, 2], has_integral(f, y, i) → has_integral((x : Cart[Real, _]) => f(x) * c, y * c, i)"), t2090))
+  thm_store.set("HAS_INTEGRAL_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ y : Cart[Real, 2], ∀ i : (Cart[Real, _]) -> Bool, ∀ c : Cart[Real, 2], has_integral(f, y, i) → has_integral((x : Cart[Real, _]) => f(x) * c, y * c, i)"), t2090))
 }
-
-///|
-let has_integral_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_INTEGRAL_COMPLEX_RMUL")
 
 ///|
 /// `HAS_INTEGRAL_COMPLEX_RMUL`
 pub fn has_integral_complex_rmul() -> @kernel.Thm {
-  has_integral_complex_rmul_c.get()
+  thm_store.get("HAS_INTEGRAL_COMPLEX_RMUL")
 }
 
 ///|
 /// HAS_INTEGRAL_COMPLEX_0
 fn step_313() -> Unit raise {
   let t2091 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_vec_0()), @integration.has_integral_0()]))
-  has_integral_complex_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, has_integral((x : Cart[Real, _]) => Cx(real_of_num(0)), Cx(real_of_num(0)), s)"), t2091))
+  thm_store.set("HAS_INTEGRAL_COMPLEX_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, has_integral((x : Cart[Real, _]) => Cx(real_of_num(0)), Cx(real_of_num(0)), s)"), t2091))
 }
-
-///|
-let has_integral_complex_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_INTEGRAL_COMPLEX_0")
 
 ///|
 /// `HAS_INTEGRAL_COMPLEX_0`
 pub fn has_integral_complex_0() -> @kernel.Thm {
-  has_integral_complex_0_c.get()
+  thm_store.get("HAS_INTEGRAL_COMPLEX_0")
 }
 
 ///|
@@ -7167,16 +6270,13 @@ pub fn has_integral_complex_0() -> @kernel.Thm {
 fn step_314() -> Unit raise {
   let t2092 = @meson.meson_tac(@list.List([has_integral_complex_lmul()]))
   let t2093 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@integration.integrable_on()])), t2092)
-  integrable_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on(f, s) → integrable_on((x : Cart[Real, N]) => c * f(x), s)"), t2093))
+  thm_store.set("INTEGRABLE_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on(f, s) → integrable_on((x : Cart[Real, N]) => c * f(x), s)"), t2093))
 }
-
-///|
-let integrable_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRABLE_COMPLEX_LMUL")
 
 ///|
 /// `INTEGRABLE_COMPLEX_LMUL`
 pub fn integrable_complex_lmul() -> @kernel.Thm {
-  integrable_complex_lmul_c.get()
+  thm_store.get("INTEGRABLE_COMPLEX_LMUL")
 }
 
 ///|
@@ -7184,16 +6284,13 @@ pub fn integrable_complex_lmul() -> @kernel.Thm {
 fn step_315() -> Unit raise {
   let t2094 = @simp.rewrite_tac(@list.List([integrable_complex_lmul()]))
   let t2095 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()])), t2094)
-  integrable_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on(f, s) → integrable_on((x : Cart[Real, N]) => f(x) * c, s)"), t2095))
+  thm_store.set("INTEGRABLE_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on(f, s) → integrable_on((x : Cart[Real, N]) => f(x) * c, s)"), t2095))
 }
-
-///|
-let integrable_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRABLE_COMPLEX_RMUL")
 
 ///|
 /// `INTEGRABLE_COMPLEX_RMUL`
 pub fn integrable_complex_rmul() -> @kernel.Thm {
-  integrable_complex_rmul_c.get()
+  thm_store.get("INTEGRABLE_COMPLEX_RMUL")
 }
 
 ///|
@@ -7201,16 +6298,13 @@ pub fn integrable_complex_rmul() -> @kernel.Thm {
 fn step_316() -> Unit raise {
   let t2096 = @meson.meson_tac(@list.List([has_integral_complex_0()]))
   let t2097 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@integration.integrable_on()])), t2096)
-  integrable_complex_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, integrable_on((x : Cart[Real, _]) => Cx(real_of_num(0)), s)"), t2097))
+  thm_store.set("INTEGRABLE_COMPLEX_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, integrable_on((x : Cart[Real, _]) => Cx(real_of_num(0)), s)"), t2097))
 }
-
-///|
-let integrable_complex_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRABLE_COMPLEX_0")
 
 ///|
 /// `INTEGRABLE_COMPLEX_0`
 pub fn integrable_complex_0() -> @kernel.Thm {
-  integrable_complex_0_c.get()
+  thm_store.get("INTEGRABLE_COMPLEX_0")
 }
 
 ///|
@@ -7234,16 +6328,13 @@ fn step_317() -> Unit raise {
   let t2099 = @simp.rewrite_tac(@list.List([integrable_complex_0()]))
   let t2098 = @simp.asm_simp_tac(@list.List([integrable_complex_lmul(), @complexes.complex_mul_lzero()]))
   let t2112 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.orelse_tac(@tactics.strip_tac, @tactics.eq_tac)), t2098), t2099), t2100), t2101), t2110), t2111)
-  integrable_complex_lmul_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on((x : Cart[Real, N]) => c * f(x), s) == (c == Cx(real_of_num(0)) || integrable_on(f, s))"), t2112))
+  thm_store.set("INTEGRABLE_COMPLEX_LMUL_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on((x : Cart[Real, N]) => c * f(x), s) == (c == Cx(real_of_num(0)) || integrable_on(f, s))"), t2112))
 }
-
-///|
-let integrable_complex_lmul_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRABLE_COMPLEX_LMUL_EQ")
 
 ///|
 /// `INTEGRABLE_COMPLEX_LMUL_EQ`
 pub fn integrable_complex_lmul_eq() -> @kernel.Thm {
-  integrable_complex_lmul_eq_c.get()
+  thm_store.get("INTEGRABLE_COMPLEX_LMUL_EQ")
 }
 
 ///|
@@ -7251,16 +6342,13 @@ pub fn integrable_complex_lmul_eq() -> @kernel.Thm {
 fn step_318() -> Unit raise {
   let t2113 = @simp.rewrite_tac(@list.List([integrable_complex_lmul_eq()]))
   let t2114 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()])), t2113)
-  integrable_complex_rmul_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on((x : Cart[Real, N]) => f(x) * c, s) == (c == Cx(real_of_num(0)) || integrable_on(f, s))"), t2114))
+  thm_store.set("INTEGRABLE_COMPLEX_RMUL_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on((x : Cart[Real, N]) => f(x) * c, s) == (c == Cx(real_of_num(0)) || integrable_on(f, s))"), t2114))
 }
-
-///|
-let integrable_complex_rmul_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRABLE_COMPLEX_RMUL_EQ")
 
 ///|
 /// `INTEGRABLE_COMPLEX_RMUL_EQ`
 pub fn integrable_complex_rmul_eq() -> @kernel.Thm {
-  integrable_complex_rmul_eq_c.get()
+  thm_store.get("INTEGRABLE_COMPLEX_RMUL_EQ")
 }
 
 ///|
@@ -7270,16 +6358,13 @@ fn step_319() -> Unit raise {
   let t2116 = @tactics.match_mp_tac(has_integral_complex_lmul())
   let t2115 = @tactics.match_mp_tac(@integration.integral_unique())
   let t2118 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2115), t2116), t2117)
-  integral_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on(f, s) → integral(s, (x : Cart[Real, N]) => c * f(x)) == c * integral(s, f)"), t2118))
+  thm_store.set("INTEGRAL_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on(f, s) → integral(s, (x : Cart[Real, N]) => c * f(x)) == c * integral(s, f)"), t2118))
 }
-
-///|
-let integral_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRAL_COMPLEX_LMUL")
 
 ///|
 /// `INTEGRAL_COMPLEX_LMUL`
 pub fn integral_complex_lmul() -> @kernel.Thm {
-  integral_complex_lmul_c.get()
+  thm_store.get("INTEGRAL_COMPLEX_LMUL")
 }
 
 ///|
@@ -7287,16 +6372,13 @@ pub fn integral_complex_lmul() -> @kernel.Thm {
 fn step_320() -> Unit raise {
   let t2119 = @simp.rewrite_tac(@list.List([integral_complex_lmul()]))
   let t2120 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()])), t2119)
-  integral_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on(f, s) → integral(s, (x : Cart[Real, N]) => f(x) * c) == integral(s, f) * c"), t2120))
+  thm_store.set("INTEGRAL_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, 2], integrable_on(f, s) → integral(s, (x : Cart[Real, N]) => f(x) * c) == integral(s, f) * c"), t2120))
 }
-
-///|
-let integral_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRAL_COMPLEX_RMUL")
 
 ///|
 /// `INTEGRAL_COMPLEX_RMUL`
 pub fn integral_complex_rmul() -> @kernel.Thm {
-  integral_complex_rmul_c.get()
+  thm_store.get("INTEGRAL_COMPLEX_RMUL")
 }
 
 ///|
@@ -7304,16 +6386,13 @@ pub fn integral_complex_rmul() -> @kernel.Thm {
 fn step_321() -> Unit raise {
   let t2121 = @simp.simp_tac(@list.List([@complexes.complex_norm_mul(), @vectors.lift_cmul(), @integration.integrable_cmul()]))
   let t2122 = @tactics.then_tac(@simp.simp_tac(@list.List([@integration.absolutely_integrable_on(), integrable_complex_lmul()])), t2121)
-  absolutely_integrable_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, ∀ c : Cart[Real, 2], absolutely_integrable_on(f, s) → absolutely_integrable_on((x : Cart[Real, _]) => c * f(x), s)"), t2122))
+  thm_store.set("ABSOLUTELY_INTEGRABLE_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, ∀ c : Cart[Real, 2], absolutely_integrable_on(f, s) → absolutely_integrable_on((x : Cart[Real, _]) => c * f(x), s)"), t2122))
 }
-
-///|
-let absolutely_integrable_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABSOLUTELY_INTEGRABLE_COMPLEX_LMUL")
 
 ///|
 /// `ABSOLUTELY_INTEGRABLE_COMPLEX_LMUL`
 pub fn absolutely_integrable_complex_lmul() -> @kernel.Thm {
-  absolutely_integrable_complex_lmul_c.get()
+  thm_store.get("ABSOLUTELY_INTEGRABLE_COMPLEX_LMUL")
 }
 
 ///|
@@ -7321,16 +6400,13 @@ pub fn absolutely_integrable_complex_lmul() -> @kernel.Thm {
 fn step_322() -> Unit raise {
   let t2123 = @simp.rewrite_tac(@list.List([absolutely_integrable_complex_lmul()]))
   let t2124 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()])), t2123)
-  absolutely_integrable_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, ∀ c : Cart[Real, 2], absolutely_integrable_on(f, s) → absolutely_integrable_on((x : Cart[Real, _]) => f(x) * c, s)"), t2124))
+  thm_store.set("ABSOLUTELY_INTEGRABLE_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, 2], ∀ s : (Cart[Real, _]) -> Bool, ∀ c : Cart[Real, 2], absolutely_integrable_on(f, s) → absolutely_integrable_on((x : Cart[Real, _]) => f(x) * c, s)"), t2124))
 }
-
-///|
-let absolutely_integrable_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABSOLUTELY_INTEGRABLE_COMPLEX_RMUL")
 
 ///|
 /// `ABSOLUTELY_INTEGRABLE_COMPLEX_RMUL`
 pub fn absolutely_integrable_complex_rmul() -> @kernel.Thm {
-  absolutely_integrable_complex_rmul_c.get()
+  thm_store.get("ABSOLUTELY_INTEGRABLE_COMPLEX_RMUL")
 }
 
 ///|
@@ -7342,16 +6418,13 @@ fn step_323() -> Unit raise {
   let t2126 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2125 = @simp.simp_tac(@list.List([@integration.integral_component()]))
   let t2130 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@complexes.real(), @complexes.im_def()])), t2125), t2126), t2127), t2128), t2129)
-  real_complex_integral_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, integrable_on(f, s) && (∀ x : Cart[Real, N], IN(x, s) → real(f(x))) → real(integral(s, f))"), t2130))
+  thm_store.set("REAL_COMPLEX_INTEGRAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, integrable_on(f, s) && (∀ x : Cart[Real, N], IN(x, s) → real(f(x))) → real(integral(s, f))"), t2130))
 }
-
-///|
-let real_complex_integral_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_COMPLEX_INTEGRAL")
 
 ///|
 /// `REAL_COMPLEX_INTEGRAL`
 pub fn real_complex_integral() -> @kernel.Thm {
-  real_complex_integral_c.get()
+  thm_store.get("REAL_COMPLEX_INTEGRAL")
 }
 
 ///|
@@ -7360,16 +6433,13 @@ fn step_324() -> Unit raise {
   let t2132 = @simp.asm_rewrite_tac(@list.List([@complexes.bilinear_complex_mul()]))
   let t2131 = @tactics.match_mp_tac(@integration.integrable_bounded_variation_bilinear_lmul())
   let t2133 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2131), t2132)
-  integrable_bounded_variation_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ a : Cart[Real, Unit], ∀ b : Cart[Real, Unit], integrable_on(f, interval([(a, b)])) && has_bounded_variation_on(g, interval([(a, b)])) → integrable_on((x : Cart[Real, Unit]) => g(x) * f(x), interval([(a, b)]))"), t2133))
+  thm_store.set("INTEGRABLE_BOUNDED_VARIATION_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ a : Cart[Real, Unit], ∀ b : Cart[Real, Unit], integrable_on(f, interval([(a, b)])) && has_bounded_variation_on(g, interval([(a, b)])) → integrable_on((x : Cart[Real, Unit]) => g(x) * f(x), interval([(a, b)]))"), t2133))
 }
-
-///|
-let integrable_bounded_variation_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRABLE_BOUNDED_VARIATION_COMPLEX_LMUL")
 
 ///|
 /// `INTEGRABLE_BOUNDED_VARIATION_COMPLEX_LMUL`
 pub fn integrable_bounded_variation_complex_lmul() -> @kernel.Thm {
-  integrable_bounded_variation_complex_lmul_c.get()
+  thm_store.get("INTEGRABLE_BOUNDED_VARIATION_COMPLEX_LMUL")
 }
 
 ///|
@@ -7377,16 +6447,13 @@ pub fn integrable_bounded_variation_complex_lmul() -> @kernel.Thm {
 fn step_325() -> Unit raise {
   let t2134 = @simp.rewrite_tac(@list.List([integrable_bounded_variation_complex_lmul()]))
   let t2135 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@complexes.complex_mul_sym()])), t2134)
-  integrable_bounded_variation_complex_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ a : Cart[Real, Unit], ∀ b : Cart[Real, Unit], integrable_on(f, interval([(a, b)])) && has_bounded_variation_on(g, interval([(a, b)])) → integrable_on((x : Cart[Real, Unit]) => f(x) * g(x), interval([(a, b)]))"), t2135))
+  thm_store.set("INTEGRABLE_BOUNDED_VARIATION_COMPLEX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ a : Cart[Real, Unit], ∀ b : Cart[Real, Unit], integrable_on(f, interval([(a, b)])) && has_bounded_variation_on(g, interval([(a, b)])) → integrable_on((x : Cart[Real, Unit]) => f(x) * g(x), interval([(a, b)]))"), t2135))
 }
-
-///|
-let integrable_bounded_variation_complex_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRABLE_BOUNDED_VARIATION_COMPLEX_RMUL")
 
 ///|
 /// `INTEGRABLE_BOUNDED_VARIATION_COMPLEX_RMUL`
 pub fn integrable_bounded_variation_complex_rmul() -> @kernel.Thm {
-  integrable_bounded_variation_complex_rmul_c.get()
+  thm_store.get("INTEGRABLE_BOUNDED_VARIATION_COMPLEX_RMUL")
 }
 
 ///|
@@ -7422,16 +6489,13 @@ fn step_326() -> Unit raise {
   let t2138 = @simp.rewrite_tac(@list.List([@complexes.complex_mul(), @cart.dimindex_2(), @vectors.forall_2(), @equal.gsym(@complexes.im_def()), t2137]))
   let t2136 = @simp.once_rewrite_tac(@list.List([@integration.has_bounded_variation_on_componentwise()]))
   let t2157 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2136), t2138), t2139), t2140), t2142), @tactics.conj_tac), t2154), t2155), t2156)
-  has_bounded_variation_on_complex_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ s : (Cart[Real, Unit]) -> Bool, has_bounded_variation_on(f, s) && has_bounded_variation_on(g, s) && is_interval(s) → has_bounded_variation_on((x : Cart[Real, Unit]) => f(x) * g(x), s)"), t2157))
+  thm_store.set("HAS_BOUNDED_VARIATION_ON_COMPLEX_MUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ s : (Cart[Real, Unit]) -> Bool, has_bounded_variation_on(f, s) && has_bounded_variation_on(g, s) && is_interval(s) → has_bounded_variation_on((x : Cart[Real, Unit]) => f(x) * g(x), s)"), t2157))
 }
-
-///|
-let has_bounded_variation_on_complex_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_BOUNDED_VARIATION_ON_COMPLEX_MUL")
 
 ///|
 /// `HAS_BOUNDED_VARIATION_ON_COMPLEX_MUL`
 pub fn has_bounded_variation_on_complex_mul() -> @kernel.Thm {
-  has_bounded_variation_on_complex_mul_c.get()
+  thm_store.get("HAS_BOUNDED_VARIATION_ON_COMPLEX_MUL")
 }
 
 ///|
@@ -7496,16 +6560,13 @@ fn step_327() -> Unit raise {
     }
   }, @tactics.strip_assume_tac))
   let t2208 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2161), t2162), t2163), t2164), t2165), t2167), @tactics.strip_tac), t2175), t2176), t2182), t2183), t2184), t2185), t2186), t2189), t2190), t2192), @tactics.strip_tac), t2193), t2196), t2197), t2198), t2199), t2200), t2201), t2202), t2203), t2204), @tactics.conj_tac), t2205), t2206), t2207)
-  has_bounded_variation_on_complex_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ s : (Cart[Real, Unit]) -> Bool, ∀ e : Real, has_bounded_variation_on(f, s) && real_of_num(0) < e && (∀ x : Cart[Real, Unit], IN(x, s) → e <= norm(f(x))) → has_bounded_variation_on((x : Cart[Real, Unit]) => inv(f(x)), s)"), t2208))
+  thm_store.set("HAS_BOUNDED_VARIATION_ON_COMPLEX_INV", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ s : (Cart[Real, Unit]) -> Bool, ∀ e : Real, has_bounded_variation_on(f, s) && real_of_num(0) < e && (∀ x : Cart[Real, Unit], IN(x, s) → e <= norm(f(x))) → has_bounded_variation_on((x : Cart[Real, Unit]) => inv(f(x)), s)"), t2208))
 }
-
-///|
-let has_bounded_variation_on_complex_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_BOUNDED_VARIATION_ON_COMPLEX_INV")
 
 ///|
 /// `HAS_BOUNDED_VARIATION_ON_COMPLEX_INV`
 pub fn has_bounded_variation_on_complex_inv() -> @kernel.Thm {
-  has_bounded_variation_on_complex_inv_c.get()
+  thm_store.get("HAS_BOUNDED_VARIATION_ON_COMPLEX_INV")
 }
 
 ///|
@@ -7575,16 +6636,13 @@ fn step_328() -> Unit raise {
     }
   })
   let t2263 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2212), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t2213), t2214), t2218), t2239), t2240), t2241), t2242), t2262)
-  abel_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, _], ∀ M : Real, ∀ r : Real, ∀ r0 : Real, real_of_num(0) <= r && r < r0 && (∀ n : Num, IN(n, (k : (Num) -> Bool)) → norm(a(n)) * pow(r0, n) <= M) → summable(k, (n : Num) => Cx(norm(a(n)) * pow(r, n)))"), t2263))
+  thm_store.set("ABEL_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, _], ∀ M : Real, ∀ r : Real, ∀ r0 : Real, real_of_num(0) <= r && r < r0 && (∀ n : Num, IN(n, (k : (Num) -> Bool)) → norm(a(n)) * pow(r0, n) <= M) → summable(k, (n : Num) => Cx(norm(a(n)) * pow(r, n)))"), t2263))
 }
-
-///|
-let abel_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABEL_LEMMA")
 
 ///|
 /// `ABEL_LEMMA`
 pub fn abel_lemma() -> @kernel.Thm {
-  abel_lemma_c.get()
+  thm_store.get("ABEL_LEMMA")
 }
 
 ///|
@@ -7609,16 +6667,13 @@ fn step_329() -> Unit raise {
   let t2265 = @tactics.match_mp_tac(abel_lemma())
   let t2264 = @simp.rewrite_tac(@list.List([@complexes.complex_norm_mul(), @complexes.complex_norm_pow()]))
   let t2279 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2264), t2265), t2271), t2272), t2273), t2274), @tactics.strip_tac), t2275), t2276), t2278)
-  power_series_conv_imp_absconv_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], summable(k, (n : Num) => a(n) * pow(z, n)) && norm(w) < norm(z) → summable(k, (n : Num) => Cx(norm(a(n) * pow(w, n))))"), t2279))
+  thm_store.set("POWER_SERIES_CONV_IMP_ABSCONV", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], summable(k, (n : Num) => a(n) * pow(z, n)) && norm(w) < norm(z) → summable(k, (n : Num) => Cx(norm(a(n) * pow(w, n))))"), t2279))
 }
-
-///|
-let power_series_conv_imp_absconv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POWER_SERIES_CONV_IMP_ABSCONV")
 
 ///|
 /// `POWER_SERIES_CONV_IMP_ABSCONV`
 pub fn power_series_conv_imp_absconv() -> @kernel.Thm {
-  power_series_conv_imp_absconv_c.get()
+  thm_store.get("POWER_SERIES_CONV_IMP_ABSCONV")
 }
 
 ///|
@@ -7632,16 +6687,13 @@ fn step_330() -> Unit raise {
   let t2281 = @tactics.exists_tac(@term_syntax.parse_term("(n : Num) => Cx(norm((a : (Num) -> Cart[Real, 2])(n) * pow((w : Cart[Real, 2]), n)))"))
   let t2280 = @tactics.match_mp_tac(series_comparison_complex())
   let t2287 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2280), t2281), @tactics.conj_tac), t2284), t2285), t2286)
-  power_series_conv_imp_absconv_weak_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], summable(k, (n : Num) => a(n) * pow(z, n)) && norm(w) < norm(z) → summable(k, (n : Num) => Cx(norm(a(n))) * pow(w, n))"), t2287))
+  thm_store.set("POWER_SERIES_CONV_IMP_ABSCONV_WEAK", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], summable(k, (n : Num) => a(n) * pow(z, n)) && norm(w) < norm(z) → summable(k, (n : Num) => Cx(norm(a(n))) * pow(w, n))"), t2287))
 }
-
-///|
-let power_series_conv_imp_absconv_weak_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POWER_SERIES_CONV_IMP_ABSCONV_WEAK")
 
 ///|
 /// `POWER_SERIES_CONV_IMP_ABSCONV_WEAK`
 pub fn power_series_conv_imp_absconv_weak() -> @kernel.Thm {
-  power_series_conv_imp_absconv_weak_c.get()
+  thm_store.get("POWER_SERIES_CONV_IMP_ABSCONV_WEAK")
 }
 
 ///|
@@ -7651,16 +6703,13 @@ fn step_331() -> Unit raise {
   let t2289 = @simp.rewrite_tac(@list.List([]))
   let t2288 = @tactics.match_mp_tac(series_absconv_imp_conv())
   let t2291 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2288), t2289), t2290)
-  power_series_radius_of_convergence_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], summable(k, (n : Num) => a(n) * pow(z, n)) && norm(w) < norm(z) → summable(k, (n : Num) => a(n) * pow(w, n))"), t2291))
+  thm_store.set("POWER_SERIES_RADIUS_OF_CONVERGENCE", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ w : Cart[Real, 2], ∀ z : Cart[Real, 2], summable(k, (n : Num) => a(n) * pow(z, n)) && norm(w) < norm(z) → summable(k, (n : Num) => a(n) * pow(w, n))"), t2291))
 }
-
-///|
-let power_series_radius_of_convergence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POWER_SERIES_RADIUS_OF_CONVERGENCE")
 
 ///|
 /// `POWER_SERIES_RADIUS_OF_CONVERGENCE`
 pub fn power_series_radius_of_convergence() -> @kernel.Thm {
-  power_series_radius_of_convergence_c.get()
+  thm_store.get("POWER_SERIES_RADIUS_OF_CONVERGENCE")
 }
 
 ///|
@@ -7737,16 +6786,13 @@ fn step_332() -> Unit raise {
   let t2293 = @tactics.exists_tac(@term_syntax.parse_term("-sum(op_dot_dot((m : Num), (n : Num)), (k : Num) => Re((g : (Cart[Real, 2]) -> Cart[Real, 2])(Cx(real_of_num(k)))) - Re(g(Cx(real_of_num(k + 1)))))"))
   let t2292 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t2348 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2292), t2293), @tactics.conj_tac), t2295), t2296), t2297), t2298), t2299), @tactics.strip_tac), t2303), @tactics.ants_tac), t2347)
-  sum_integral_ubound_increasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m)), Cx(real_of_num(n) + real_of_num(1)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) <= x && x <= y && y <= real_of_num(n) + real_of_num(1) → Re(f(Cx(x))) <= Re(f(Cx(y)))) → sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) <= Re(g(Cx(real_of_num(n) + real_of_num(1))) - g(Cx(real_of_num(m))))"), t2348))
+  thm_store.set("SUM_INTEGRAL_UBOUND_INCREASING", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m)), Cx(real_of_num(n) + real_of_num(1)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) <= x && x <= y && y <= real_of_num(n) + real_of_num(1) → Re(f(Cx(x))) <= Re(f(Cx(y)))) → sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) <= Re(g(Cx(real_of_num(n) + real_of_num(1))) - g(Cx(real_of_num(m))))"), t2348))
 }
-
-///|
-let sum_integral_ubound_increasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_INTEGRAL_UBOUND_INCREASING")
 
 ///|
 /// `SUM_INTEGRAL_UBOUND_INCREASING`
 pub fn sum_integral_ubound_increasing() -> @kernel.Thm {
-  sum_integral_ubound_increasing_c.get()
+  thm_store.get("SUM_INTEGRAL_UBOUND_INCREASING")
 }
 
 ///|
@@ -7833,16 +6879,13 @@ fn step_333() -> Unit raise {
   let t2350 = @tactics.exists_tac(@term_syntax.parse_term("-sum(op_dot_dot((m : Num), (n : Num)), (k : Num) => Re((g : (Cart[Real, 2]) -> Cart[Real, 2])(Cx(real_of_num(k) - real_of_num(1)))) - Re(g(Cx(real_of_num(k + 1) - real_of_num(1)))))"))
   let t2349 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t2413 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2349), t2350), @tactics.conj_tac), t2354), t2355), t2356), t2357), t2358), @tactics.strip_tac), t2360), t2364), @tactics.ants_tac), t2412)
-  sum_integral_ubound_decreasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m) - real_of_num(1)), Cx(real_of_num(n)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) - real_of_num(1) <= x && x <= y && y <= real_of_num(n) → Re(f(Cx(y))) <= Re(f(Cx(x)))) → sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) <= Re(g(Cx(real_of_num(n))) - g(Cx(real_of_num(m) - real_of_num(1))))"), t2413))
+  thm_store.set("SUM_INTEGRAL_UBOUND_DECREASING", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m) - real_of_num(1)), Cx(real_of_num(n)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) - real_of_num(1) <= x && x <= y && y <= real_of_num(n) → Re(f(Cx(y))) <= Re(f(Cx(x)))) → sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) <= Re(g(Cx(real_of_num(n))) - g(Cx(real_of_num(m) - real_of_num(1))))"), t2413))
 }
-
-///|
-let sum_integral_ubound_decreasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_INTEGRAL_UBOUND_DECREASING")
 
 ///|
 /// `SUM_INTEGRAL_UBOUND_DECREASING`
 pub fn sum_integral_ubound_decreasing() -> @kernel.Thm {
-  sum_integral_ubound_decreasing_c.get()
+  thm_store.get("SUM_INTEGRAL_UBOUND_DECREASING")
 }
 
 ///|
@@ -7855,16 +6898,13 @@ fn step_334() -> Unit raise {
   let t2416 = @term_syntax.parse_term("(z : Cart[Real, 2]) => -(g : (Cart[Real, 2]) -> Cart[Real, 2])(z)")
   let t2417 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(z : Cart[Real, 2]) => -(f : (Cart[Real, 2]) -> Cart[Real, 2])(z)"), t2416, t2415, t2414]), sum_integral_ubound_decreasing()))
   let t2420 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2417), t2418), t2419)
-  sum_integral_lbound_increasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m) - real_of_num(1)), Cx(real_of_num(n)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) - real_of_num(1) <= x && x <= y && y <= real_of_num(n) → Re(f(Cx(x))) <= Re(f(Cx(y)))) → Re(g(Cx(real_of_num(n))) - g(Cx(real_of_num(m) - real_of_num(1)))) <= sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k)))))"), t2420))
+  thm_store.set("SUM_INTEGRAL_LBOUND_INCREASING", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m) - real_of_num(1)), Cx(real_of_num(n)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) - real_of_num(1) <= x && x <= y && y <= real_of_num(n) → Re(f(Cx(x))) <= Re(f(Cx(y)))) → Re(g(Cx(real_of_num(n))) - g(Cx(real_of_num(m) - real_of_num(1)))) <= sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k)))))"), t2420))
 }
-
-///|
-let sum_integral_lbound_increasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_INTEGRAL_LBOUND_INCREASING")
 
 ///|
 /// `SUM_INTEGRAL_LBOUND_INCREASING`
 pub fn sum_integral_lbound_increasing() -> @kernel.Thm {
-  sum_integral_lbound_increasing_c.get()
+  thm_store.get("SUM_INTEGRAL_LBOUND_INCREASING")
 }
 
 ///|
@@ -7877,16 +6917,13 @@ fn step_335() -> Unit raise {
   let t2423 = @term_syntax.parse_term("(z : Cart[Real, 2]) => -(g : (Cart[Real, 2]) -> Cart[Real, 2])(z)")
   let t2424 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(z : Cart[Real, 2]) => -(f : (Cart[Real, 2]) -> Cart[Real, 2])(z)"), t2423, t2422, t2421]), sum_integral_ubound_increasing()))
   let t2427 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2424), t2425), t2426)
-  sum_integral_lbound_decreasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m)), Cx(real_of_num(n) + real_of_num(1)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) <= x && x <= y && y <= real_of_num(n) + real_of_num(1) → Re(f(Cx(y))) <= Re(f(Cx(x)))) → Re(g(Cx(real_of_num(n) + real_of_num(1))) - g(Cx(real_of_num(m)))) <= sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k)))))"), t2427))
+  thm_store.set("SUM_INTEGRAL_LBOUND_DECREASING", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m)), Cx(real_of_num(n) + real_of_num(1)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) <= x && x <= y && y <= real_of_num(n) + real_of_num(1) → Re(f(Cx(y))) <= Re(f(Cx(x)))) → Re(g(Cx(real_of_num(n) + real_of_num(1))) - g(Cx(real_of_num(m)))) <= sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k)))))"), t2427))
 }
-
-///|
-let sum_integral_lbound_decreasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_INTEGRAL_LBOUND_DECREASING")
 
 ///|
 /// `SUM_INTEGRAL_LBOUND_DECREASING`
 pub fn sum_integral_lbound_decreasing() -> @kernel.Thm {
-  sum_integral_lbound_decreasing_c.get()
+  thm_store.get("SUM_INTEGRAL_LBOUND_DECREASING")
 }
 
 ///|
@@ -7900,16 +6937,13 @@ fn step_336() -> Unit raise {
   let t2428 = @tactics.match_mp_tac(sum_integral_ubound_increasing())
   let t2429 = @list.List([@tactics.match_mp_tac(sum_integral_lbound_increasing()), t2428])
   let t2435 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t2429), t2430), t2431), t2432), t2433), t2434), @calc_rat.asm_real_arith_tac)
-  sum_integral_bounds_increasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m) - real_of_num(1)), Cx(real_of_num(n) + real_of_num(1)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) - real_of_num(1) <= x && x <= y && y <= real_of_num(n) + real_of_num(1) → Re(f(Cx(x))) <= Re(f(Cx(y)))) → Re(g(Cx(real_of_num(n))) - g(Cx(real_of_num(m) - real_of_num(1)))) <= sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) && sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) <= Re(g(Cx(real_of_num(n) + real_of_num(1))) - g(Cx(real_of_num(m))))"), t2435))
+  thm_store.set("SUM_INTEGRAL_BOUNDS_INCREASING", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m) - real_of_num(1)), Cx(real_of_num(n) + real_of_num(1)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) - real_of_num(1) <= x && x <= y && y <= real_of_num(n) + real_of_num(1) → Re(f(Cx(x))) <= Re(f(Cx(y)))) → Re(g(Cx(real_of_num(n))) - g(Cx(real_of_num(m) - real_of_num(1)))) <= sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) && sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) <= Re(g(Cx(real_of_num(n) + real_of_num(1))) - g(Cx(real_of_num(m))))"), t2435))
 }
-
-///|
-let sum_integral_bounds_increasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_INTEGRAL_BOUNDS_INCREASING")
 
 ///|
 /// `SUM_INTEGRAL_BOUNDS_INCREASING`
 pub fn sum_integral_bounds_increasing() -> @kernel.Thm {
-  sum_integral_bounds_increasing_c.get()
+  thm_store.get("SUM_INTEGRAL_BOUNDS_INCREASING")
 }
 
 ///|
@@ -7923,16 +6957,13 @@ fn step_337() -> Unit raise {
   let t2436 = @tactics.match_mp_tac(sum_integral_ubound_decreasing())
   let t2437 = @list.List([@tactics.match_mp_tac(sum_integral_lbound_decreasing()), t2436])
   let t2443 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t2437), t2438), t2439), t2440), t2441), t2442), @calc_rat.asm_real_arith_tac)
-  sum_integral_bounds_decreasing_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m) - real_of_num(1)), Cx(real_of_num(n) + real_of_num(1)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) - real_of_num(1) <= x && x <= y && y <= real_of_num(n) + real_of_num(1) → Re(f(Cx(y))) <= Re(f(Cx(x)))) → Re(g(Cx(real_of_num(n) + real_of_num(1))) - g(Cx(real_of_num(m)))) <= sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) && sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) <= Re(g(Cx(real_of_num(n))) - g(Cx(real_of_num(m) - real_of_num(1))))"), t2443))
+  thm_store.set("SUM_INTEGRAL_BOUNDS_DECREASING", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n && (∀ x : Cart[Real, 2], IN(x, segment([(Cx(real_of_num(m) - real_of_num(1)), Cx(real_of_num(n) + real_of_num(1)))])) → has_complex_derivative(g, f(x), at(x))) && (∀ x : Real, ∀ y : Real, real_of_num(m) - real_of_num(1) <= x && x <= y && y <= real_of_num(n) + real_of_num(1) → Re(f(Cx(y))) <= Re(f(Cx(x)))) → Re(g(Cx(real_of_num(n) + real_of_num(1))) - g(Cx(real_of_num(m)))) <= sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) && sum(op_dot_dot(m, n), (k : Num) => Re(f(Cx(real_of_num(k))))) <= Re(g(Cx(real_of_num(n))) - g(Cx(real_of_num(m) - real_of_num(1))))"), t2443))
 }
-
-///|
-let sum_integral_bounds_decreasing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_INTEGRAL_BOUNDS_DECREASING")
 
 ///|
 /// `SUM_INTEGRAL_BOUNDS_DECREASING`
 pub fn sum_integral_bounds_decreasing() -> @kernel.Thm {
-  sum_integral_bounds_decreasing_c.get()
+  thm_store.get("SUM_INTEGRAL_BOUNDS_DECREASING")
 }
 
 ///|
@@ -7966,16 +6997,13 @@ fn step_338() -> Unit raise {
   let t2445 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
   let t2444 = @simp.rewrite_tac(@list.List([@topology.lim_at_infinity(), @topology.lim_sequentially()]))
   let t2468 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2444), @tactics.disch_tac), t2445), @tactics.disch_tac), t2452), t2453), t2456), t2457), t2458), t2459), t2460), t2461), t2462), t2466), t2467), @calc_rat.real_arith_tac)
-  lim_infinity_sequentially_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, _], ∀ l : Cart[Real, _], op_minus_minus_gt(f, l, at_infinity) → op_minus_minus_gt((n : Num) => f(Cx(real_of_num(n))), l, sequentially)"), t2468))
+  thm_store.set("LIM_INFINITY_SEQUENTIALLY_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, _], ∀ l : Cart[Real, _], op_minus_minus_gt(f, l, at_infinity) → op_minus_minus_gt((n : Num) => f(Cx(real_of_num(n))), l, sequentially)"), t2468))
 }
-
-///|
-let lim_infinity_sequentially_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_INFINITY_SEQUENTIALLY_COMPLEX")
 
 ///|
 /// `LIM_INFINITY_SEQUENTIALLY_COMPLEX`
 pub fn lim_infinity_sequentially_complex() -> @kernel.Thm {
-  lim_infinity_sequentially_complex_c.get()
+  thm_store.get("LIM_INFINITY_SEQUENTIALLY_COMPLEX")
 }
 
 ///|
@@ -8025,16 +7053,13 @@ fn step_339() -> Unit raise {
   let t2470 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.dist_nz()), @realax.real_ge()]))
   let t2469 = @simp.rewrite_tac(@list.List([@topology.lim_at_le(), @topology.lim_at_infinity_pos(), @trivia.o_def()]))
   let t2506 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2469), t2470), t2471), @tactics.eq_tac), @tactics.disch_tac), t2472), @tactics.disch_tac), t2479), t2480), t2481), t2482), t2483), t2484), @tactics.strip_tac), t2485), t2486), t2505)
-  lim_at_infinity_complex_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, N], ∀ l : Cart[Real, N], op_minus_minus_gt(f, l, at_infinity) == op_minus_minus_gt(o(f, inv), l, at(Cx(real_of_num(0))))"), t2506))
+  thm_store.set("LIM_AT_INFINITY_COMPLEX_0", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, N], ∀ l : Cart[Real, N], op_minus_minus_gt(f, l, at_infinity) == op_minus_minus_gt(o(f, inv), l, at(Cx(real_of_num(0))))"), t2506))
 }
-
-///|
-let lim_at_infinity_complex_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_AT_INFINITY_COMPLEX_0")
 
 ///|
 /// `LIM_AT_INFINITY_COMPLEX_0`
 pub fn lim_at_infinity_complex_0() -> @kernel.Thm {
-  lim_at_infinity_complex_0_c.get()
+  thm_store.get("LIM_AT_INFINITY_COMPLEX_0")
 }
 
 ///|
@@ -8042,16 +7067,13 @@ pub fn lim_at_infinity_complex_0() -> @kernel.Thm {
 fn step_340() -> Unit raise {
   let t2507 = @simp.rewrite_tac(@list.List([@complexes.complex_mul_lid()]))
   let t2508 = @tactics.then_tac(@simp.rewrite_tac(@list.List([lim_at_infinity_complex_0(), @trivia.o_def(), @complexes.complex_div()])), t2507)
-  lim_zero_infinity_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, N], ∀ l : Cart[Real, N], op_minus_minus_gt((x : Cart[Real, 2]) => f(Cx(real_of_num(1)) / x), l, at(Cx(real_of_num(0)))) → op_minus_minus_gt(f, l, at_infinity)"), t2508))
+  thm_store.set("LIM_ZERO_INFINITY_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, N], ∀ l : Cart[Real, N], op_minus_minus_gt((x : Cart[Real, 2]) => f(Cx(real_of_num(1)) / x), l, at(Cx(real_of_num(0)))) → op_minus_minus_gt(f, l, at_infinity)"), t2508))
 }
-
-///|
-let lim_zero_infinity_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_ZERO_INFINITY_COMPLEX")
 
 ///|
 /// `LIM_ZERO_INFINITY_COMPLEX`
 pub fn lim_zero_infinity_complex() -> @kernel.Thm {
-  lim_zero_infinity_complex_c.get()
+  thm_store.get("LIM_ZERO_INFINITY_COMPLEX")
 }
 
 ///|
@@ -8123,16 +7145,13 @@ fn step_341() -> Unit raise {
   let t2520 = @tactics.disch_then(@tactics.conjuncts_then2((x2511 : @kernel.Thm) => @tactics.x_choose_tac(t2510, x2511), t2519))
   let t2509 = @simp.rewrite_tac(@list.List([@metric.eventually_sequentially(), @topology.lim_sequentially()]))
   let t2561 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2509), t2520), t2521), @tactics.disch_tac), t2528), t2529), t2532), t2533), t2534), t2537), t2544), t2551), t2552), t2557), t2558), t2559), t2560)
-  lim_complex_real_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Cart[Real, 2], ∀ l : Real, ∀ m : Cart[Real, 2], eventually((n : Num) => Re(g(n)) == f(n), sequentially) && Re(m) == l && op_minus_minus_gt(g, m, sequentially) → (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, N <= n → abs(f(n) - l) < e))"), t2561))
+  thm_store.set("LIM_COMPLEX_REAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Cart[Real, 2], ∀ l : Real, ∀ m : Cart[Real, 2], eventually((n : Num) => Re(g(n)) == f(n), sequentially) && Re(m) == l && op_minus_minus_gt(g, m, sequentially) → (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, N <= n → abs(f(n) - l) < e))"), t2561))
 }
-
-///|
-let lim_complex_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_COMPLEX_REAL")
 
 ///|
 /// `LIM_COMPLEX_REAL`
 pub fn lim_complex_real() -> @kernel.Thm {
-  lim_complex_real_c.get()
+  thm_store.get("LIM_COMPLEX_REAL")
 }
 
 ///|
@@ -8151,16 +7170,13 @@ fn step_342() -> Unit raise {
   })
   let t2562 = @tactics.replicate_tac(2, @tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_forall()), @tactics.gen_tac))
   let t2572 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(lim_complex_real()), t2562), t2570), t2571)
-  lim_complex_real_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Cart[Real, 2], eventually((n : Num) => Re(g(n)) == f(n), sequentially) && op_minus_minus_gt(g, Cx(real_of_num(0)), sequentially) → (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, N <= n → abs(f(n)) < e))"), t2572))
+  thm_store.set("LIM_COMPLEX_REAL_0", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Cart[Real, 2], eventually((n : Num) => Re(g(n)) == f(n), sequentially) && op_minus_minus_gt(g, Cx(real_of_num(0)), sequentially) → (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, N <= n → abs(f(n)) < e))"), t2572))
 }
-
-///|
-let lim_complex_real_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_COMPLEX_REAL_0")
 
 ///|
 /// `LIM_COMPLEX_REAL_0`
 pub fn lim_complex_real_0() -> @kernel.Thm {
-  lim_complex_real_0_c.get()
+  thm_store.get("LIM_COMPLEX_REAL_0")
 }
 
 ///|
@@ -8412,16 +7428,13 @@ fn step_343() -> Unit raise {
       s2599(x2600)
     }
   }), t2614), t2615), t2616), t2617), @tactics.conj_tac), t2631), t2632), t2633), t2634), t2636), t2637), t2638), @tactics.conj_tac), t2778)
-  power_series_uniform_convergence_stolz_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ a : (Num) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ e : Real, summable(s, a) && real_of_num(0) < M && real_of_num(0) < e → eventually((n : Num) => ∀ z : Cart[Real, 2], norm(Cx(real_of_num(1)) - z) <= M * (real_of_num(1) - norm(z)) → norm(vsum(INTER(s, op_dot_dot(0, n)), (i : Num) => a(i) * pow(z, i)) - infsum(s, (i : Num) => a(i) * pow(z, i))) < e, sequentially)"), t2779))
+  thm_store.set("POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ_1", @tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ a : (Num) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ e : Real, summable(s, a) && real_of_num(0) < M && real_of_num(0) < e → eventually((n : Num) => ∀ z : Cart[Real, 2], norm(Cx(real_of_num(1)) - z) <= M * (real_of_num(1) - norm(z)) → norm(vsum(INTER(s, op_dot_dot(0, n)), (i : Num) => a(i) * pow(z, i)) - infsum(s, (i : Num) => a(i) * pow(z, i))) < e, sequentially)"), t2779))
 }
-
-///|
-let power_series_uniform_convergence_stolz_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ_1")
 
 ///|
 /// `POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ_1`
 pub fn power_series_uniform_convergence_stolz_1() -> @kernel.Thm {
-  power_series_uniform_convergence_stolz_1_c.get()
+  thm_store.get("POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ_1")
 }
 
 ///|
@@ -8481,16 +7494,13 @@ fn step_344() -> Unit raise {
   let t2827 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@complexes.complex_sub_lzero(), @real.real_sub_lzero(), @complexes.complex_norm_0()])), t2781), t2782), t2783), t2784), t2785), t2786), @tactics.disch_tac), t2787), t2788), t2789), t2790), t2791), t2792), t2793), t2794), t2795), t2796), @tactics.disch_tac), t2797), t2798), t2826])
   let t2780 = @class.asm_cases_tac(@term_syntax.parse_term("(w : Cart[Real, 2]) == Cx(real_of_num(0))"))
   let t2828 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t2780), t2827)
-  power_series_uniform_convergence_stolz_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ a : (Num) -> Cart[Real, 2], ∀ w : Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ e : Real, summable(s, (i : Num) => a(i) * pow(w, i)) && real_of_num(0) < M && real_of_num(0) < e → eventually((n : Num) => ∀ z : Cart[Real, 2], norm(w - z) <= M * (norm(w) - norm(z)) → norm(vsum(INTER(s, op_dot_dot(0, n)), (i : Num) => a(i) * pow(z, i)) - infsum(s, (i : Num) => a(i) * pow(z, i))) < e, sequentially)"), t2828))
+  thm_store.set("POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ", @tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ a : (Num) -> Cart[Real, 2], ∀ w : Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ e : Real, summable(s, (i : Num) => a(i) * pow(w, i)) && real_of_num(0) < M && real_of_num(0) < e → eventually((n : Num) => ∀ z : Cart[Real, 2], norm(w - z) <= M * (norm(w) - norm(z)) → norm(vsum(INTER(s, op_dot_dot(0, n)), (i : Num) => a(i) * pow(z, i)) - infsum(s, (i : Num) => a(i) * pow(z, i))) < e, sequentially)"), t2828))
 }
-
-///|
-let power_series_uniform_convergence_stolz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ")
 
 ///|
 /// `POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ`
 pub fn power_series_uniform_convergence_stolz() -> @kernel.Thm {
-  power_series_uniform_convergence_stolz_c.get()
+  thm_store.get("POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ")
 }
 
 ///|
@@ -8505,16 +7515,13 @@ fn step_345() -> Unit raise {
   let t2830 = @tactics.exists_tac(@term_syntax.parse_term("(n : Num) => (z : Cart[Real, 2]) => vsum(INTER((s : (Num) -> Bool), op_dot_dot(0, n)), (i : Num) => (a : (Num) -> Cart[Real, 2])(i) * pow(z, i))"))
   let t2829 = @tactics.match_mp_tac(@bool.ispec(@term_syntax.parse_term("sequentially"), @topology.continuous_uniform_limit()))
   let t2837 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2829), t2830), t2831), t2832), t2833), t2834), t2835), t2836)
-  abel_power_series_continuous_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ s : (Num) -> Bool, ∀ a : (Num) -> Cart[Real, 2], ∀ w : Cart[Real, 2], summable(s, (i : Num) => a(i) * pow(w, i)) && real_of_num(0) < M → continuous_on((z : Cart[Real, 2]) => infsum(s, (i : Num) => a(i) * pow(z, i)), {(z : Cart[Real, 2]) | norm(w - z) <= M * (norm(w) - norm(z))})"), t2837))
+  thm_store.set("ABEL_POWER_SERIES_CONTINUOUS", @tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ s : (Num) -> Bool, ∀ a : (Num) -> Cart[Real, 2], ∀ w : Cart[Real, 2], summable(s, (i : Num) => a(i) * pow(w, i)) && real_of_num(0) < M → continuous_on((z : Cart[Real, 2]) => infsum(s, (i : Num) => a(i) * pow(z, i)), {(z : Cart[Real, 2]) | norm(w - z) <= M * (norm(w) - norm(z))})"), t2837))
 }
-
-///|
-let abel_power_series_continuous_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABEL_POWER_SERIES_CONTINUOUS")
 
 ///|
 /// `ABEL_POWER_SERIES_CONTINUOUS`
 pub fn abel_power_series_continuous() -> @kernel.Thm {
-  abel_power_series_continuous_c.get()
+  thm_store.get("ABEL_POWER_SERIES_CONTINUOUS")
 }
 
 ///|
@@ -8533,16 +7540,13 @@ fn step_346() -> Unit raise {
   })
   let t2838 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_forall()), @tactics.gen_tac))
   let t2848 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(abel_power_series_continuous()), t2838), t2845), t2846), t2847)
-  abel_power_series_continuous_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ s : (Num) -> Bool, ∀ a : (Num) -> Cart[Real, 2], summable(s, a) && real_of_num(0) < M → continuous_on((z : Cart[Real, 2]) => infsum(s, (i : Num) => a(i) * pow(z, i)), {(z : Cart[Real, 2]) | norm(Cx(real_of_num(1)) - z) <= M * (real_of_num(1) - norm(z))})"), t2848))
+  thm_store.set("ABEL_POWER_SERIES_CONTINUOUS_1", @tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ s : (Num) -> Bool, ∀ a : (Num) -> Cart[Real, 2], summable(s, a) && real_of_num(0) < M → continuous_on((z : Cart[Real, 2]) => infsum(s, (i : Num) => a(i) * pow(z, i)), {(z : Cart[Real, 2]) | norm(Cx(real_of_num(1)) - z) <= M * (real_of_num(1) - norm(z))})"), t2848))
 }
-
-///|
-let abel_power_series_continuous_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABEL_POWER_SERIES_CONTINUOUS_1")
 
 ///|
 /// `ABEL_POWER_SERIES_CONTINUOUS_1`
 pub fn abel_power_series_continuous_1() -> @kernel.Thm {
-  abel_power_series_continuous_1_c.get()
+  thm_store.get("ABEL_POWER_SERIES_CONTINUOUS_1")
 }
 
 ///|
@@ -8563,16 +7567,13 @@ fn step_347() -> Unit raise {
   })
   let t2849 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_forall()), @tactics.gen_tac))
   let t2861 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(abel_power_series_continuous()), t2849), t2852), t2853), t2854), t2855), t2858), t2859), t2860), @calc_rat.real_arith_tac)
-  abel_limit_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ s : (Num) -> Bool, ∀ a : (Num) -> Cart[Real, 2], ∀ w : Cart[Real, 2], summable(s, (i : Num) => a(i) * pow(w, i)) && real_of_num(0) < M → (∀ z : Cart[Real, 2], norm(z) < norm(w) → summable(s, (i : Num) => a(i) * pow(z, i))) && op_minus_minus_gt((z : Cart[Real, 2]) => infsum(s, (i : Num) => a(i) * pow(z, i)), infsum(s, (i : Num) => a(i) * pow(w, i)), within(at(w), {(z : Cart[Real, 2]) | norm(w - z) <= M * (norm(w) - norm(z))}))"), t2861))
+  thm_store.set("ABEL_LIMIT_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ s : (Num) -> Bool, ∀ a : (Num) -> Cart[Real, 2], ∀ w : Cart[Real, 2], summable(s, (i : Num) => a(i) * pow(w, i)) && real_of_num(0) < M → (∀ z : Cart[Real, 2], norm(z) < norm(w) → summable(s, (i : Num) => a(i) * pow(z, i))) && op_minus_minus_gt((z : Cart[Real, 2]) => infsum(s, (i : Num) => a(i) * pow(z, i)), infsum(s, (i : Num) => a(i) * pow(w, i)), within(at(w), {(z : Cart[Real, 2]) | norm(w - z) <= M * (norm(w) - norm(z))}))"), t2861))
 }
-
-///|
-let abel_limit_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABEL_LIMIT_THEOREM")
 
 ///|
 /// `ABEL_LIMIT_THEOREM`
 pub fn abel_limit_theorem() -> @kernel.Thm {
-  abel_limit_theorem_c.get()
+  thm_store.get("ABEL_LIMIT_THEOREM")
 }
 
 ///|
@@ -8591,16 +7592,13 @@ fn step_348() -> Unit raise {
   })
   let t2862 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_forall()), @tactics.gen_tac))
   let t2872 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(abel_limit_theorem()), t2862), t2869), t2870), t2871)
-  abel_limit_theorem_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ s : (Num) -> Bool, ∀ a : (Num) -> Cart[Real, 2], summable(s, a) && real_of_num(0) < M → (∀ z : Cart[Real, 2], norm(z) < real_of_num(1) → summable(s, (i : Num) => a(i) * pow(z, i))) && op_minus_minus_gt((z : Cart[Real, 2]) => infsum(s, (i : Num) => a(i) * pow(z, i)), infsum(s, a), within(at(Cx(real_of_num(1))), {(z : Cart[Real, 2]) | norm(Cx(real_of_num(1)) - z) <= M * (real_of_num(1) - norm(z))}))"), t2872))
+  thm_store.set("ABEL_LIMIT_THEOREM_1", @tactics.prove(@term_syntax.parse_term("∀ M : Real, ∀ s : (Num) -> Bool, ∀ a : (Num) -> Cart[Real, 2], summable(s, a) && real_of_num(0) < M → (∀ z : Cart[Real, 2], norm(z) < real_of_num(1) → summable(s, (i : Num) => a(i) * pow(z, i))) && op_minus_minus_gt((z : Cart[Real, 2]) => infsum(s, (i : Num) => a(i) * pow(z, i)), infsum(s, a), within(at(Cx(real_of_num(1))), {(z : Cart[Real, 2]) | norm(Cx(real_of_num(1)) - z) <= M * (real_of_num(1) - norm(z))}))"), t2872))
 }
-
-///|
-let abel_limit_theorem_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABEL_LIMIT_THEOREM_1")
 
 ///|
 /// `ABEL_LIMIT_THEOREM_1`
 pub fn abel_limit_theorem_1() -> @kernel.Thm {
-  abel_limit_theorem_1_c.get()
+  thm_store.get("ABEL_LIMIT_THEOREM_1")
 }
 
 ///|
@@ -8699,16 +7697,13 @@ fn step_349() -> Unit raise {
   let t2874 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_at(), @topology.open_ball()]))
   let t2873 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2959 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.in_ball()])), t2873), t2874), t2875), t2876), @tactics.disch_tac), t2877), t2878), t2879), t2880), @tactics.conj_tac), t2883), t2884), t2885), t2886), @tactics.conj_tac), t2896), t2900), t2901), @tactics.ants_tac), t2958)
-  power_series_continuous_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ r : Real, (∀ w : Cart[Real, 2], IN(w, ball((z, r))) → sums((n : Num) => a(n) * pow(w - z, n), f(w), k)) → continuous_on(f, ball((z, r)))"), t2959))
+  thm_store.set("POWER_SERIES_CONTINUOUS", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ r : Real, (∀ w : Cart[Real, 2], IN(w, ball((z, r))) → sums((n : Num) => a(n) * pow(w - z, n), f(w), k)) → continuous_on(f, ball((z, r)))"), t2959))
 }
-
-///|
-let power_series_continuous_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POWER_SERIES_CONTINUOUS")
 
 ///|
 /// `POWER_SERIES_CONTINUOUS`
 pub fn power_series_continuous() -> @kernel.Thm {
-  power_series_continuous_c.get()
+  thm_store.get("POWER_SERIES_CONTINUOUS")
 }
 
 ///|
@@ -8862,16 +7857,13 @@ fn step_350() -> Unit raise {
   }, @list.List([@arith.num_wop()]))
   let t2960 = @simp.once_rewrite_tac(@list.List([@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, (P : (_) -> Bool)(x) → (Q : (_) -> Bool)(x)) == !(∃ x : _, P(x) && !Q(x))"))]))
   let t3086 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t2960), t2964), t2965), t2966), t2970), t3006), t3010), t3016), t3020), t3028), t3032), t3034), t3038), t3085)
-  power_series_limit_point_of_zeros_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : (Num) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ r : Real, ∀ s : (Cart[Real, 2]) -> Bool, real_of_num(0) < r && (∀ w : Cart[Real, 2], distance((w, z)) < r → sums((i : Num) => c(i) * pow(w - z, i), f(w), k)) && (∀ w : Cart[Real, 2], IN(w, s) → f(w) == Cx(real_of_num(0))) && limit_point_of(z, s) → (∀ i : Num, IN(i, k) → c(i) == Cx(real_of_num(0)))"), t3086))
+  thm_store.set("POWER_SERIES_LIMIT_POINT_OF_ZEROS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : (Num) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ r : Real, ∀ s : (Cart[Real, 2]) -> Bool, real_of_num(0) < r && (∀ w : Cart[Real, 2], distance((w, z)) < r → sums((i : Num) => c(i) * pow(w - z, i), f(w), k)) && (∀ w : Cart[Real, 2], IN(w, s) → f(w) == Cx(real_of_num(0))) && limit_point_of(z, s) → (∀ i : Num, IN(i, k) → c(i) == Cx(real_of_num(0)))"), t3086))
 }
-
-///|
-let power_series_limit_point_of_zeros_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POWER_SERIES_LIMIT_POINT_OF_ZEROS")
 
 ///|
 /// `POWER_SERIES_LIMIT_POINT_OF_ZEROS`
 pub fn power_series_limit_point_of_zeros() -> @kernel.Thm {
-  power_series_limit_point_of_zeros_c.get()
+  thm_store.get("POWER_SERIES_LIMIT_POINT_OF_ZEROS")
 }
 
 ///|
@@ -8894,16 +7886,13 @@ fn step_351() -> Unit raise {
   let t3088 = @tactics.match_mp_tac(power_series_limit_point_of_zeros())
   let t3087 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@complexes.complex_sub_0())]))
   let t3101 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t3087), t3088), t3095), t3096), t3097), t3098), t3099), t3100)
-  power_series_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : (Num) -> Cart[Real, 2], ∀ d : (Num) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ r : Real, ∀ s : Real, ∀ t : (Cart[Real, 2]) -> Bool, ∀ z : Cart[Real, 2], real_of_num(0) < r && real_of_num(0) < s && (∀ w : Cart[Real, 2], IN(w, ball((z, r))) → sums((i : Num) => c(i) * pow(w - z, i), f(w), k)) && (∀ w : Cart[Real, 2], IN(w, ball((z, s))) → sums((i : Num) => d(i) * pow(w - z, i), g(w), k)) && (∀ w : Cart[Real, 2], IN(w, t) → f(w) == g(w)) && limit_point_of(z, t) → (∀ i : Num, IN(i, k) → c(i) == d(i))"), t3101))
+  thm_store.set("POWER_SERIES_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ g : (Cart[Real, 2]) -> Cart[Real, 2], ∀ c : (Num) -> Cart[Real, 2], ∀ d : (Num) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ r : Real, ∀ s : Real, ∀ t : (Cart[Real, 2]) -> Bool, ∀ z : Cart[Real, 2], real_of_num(0) < r && real_of_num(0) < s && (∀ w : Cart[Real, 2], IN(w, ball((z, r))) → sums((i : Num) => c(i) * pow(w - z, i), f(w), k)) && (∀ w : Cart[Real, 2], IN(w, ball((z, s))) → sums((i : Num) => d(i) * pow(w - z, i), g(w), k)) && (∀ w : Cart[Real, 2], IN(w, t) → f(w) == g(w)) && limit_point_of(z, t) → (∀ i : Num, IN(i, k) → c(i) == d(i))"), t3101))
 }
-
-///|
-let power_series_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POWER_SERIES_UNIQUE")
 
 ///|
 /// `POWER_SERIES_UNIQUE`
 pub fn power_series_unique() -> @kernel.Thm {
-  power_series_unique_c.get()
+  thm_store.get("POWER_SERIES_UNIQUE")
 }
 
 ///|
@@ -8994,16 +7983,13 @@ fn step_352() -> Unit raise {
   let t3102 = @tactics.match_mp_tac(@measure.continuous_imp_measurable_on())
   let t3105 = @list.List([@tactics.strip_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @simp.asm_rewrite_tac(@list.List([@measure.measurable_on_const(), @complexes.complex_mul_lzero(), @complexes.complex_add_lid(), @trivia.i_thm(), @complexes.cnj_add(), @complexes.cnj_mul()]))), t3102), t3103), t3104)])
   let t3166 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t3105), t3109), t3110), t3111), @tactics.disch_tac), t3115), t3152), t3156), t3158), t3159), t3160), t3161), t3162), t3163), t3164), t3165)
-  measurable_complex_endomorphism_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], (measurable_on(f, UNIV) && (∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], f(x + y) == f(x) + f(y)) && (∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], f(x * y) == f(x) * f(y))) == (f == ((x : Cart[Real, 2]) => Cx(real_of_num(0))) || f == I || f == cnj)"), t3166))
+  thm_store.set("MEASURABLE_COMPLEX_ENDOMORPHISM", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], (measurable_on(f, UNIV) && (∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], f(x + y) == f(x) + f(y)) && (∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], f(x * y) == f(x) * f(y))) == (f == ((x : Cart[Real, 2]) => Cx(real_of_num(0))) || f == I || f == cnj)"), t3166))
 }
-
-///|
-let measurable_complex_endomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURABLE_COMPLEX_ENDOMORPHISM")
 
 ///|
 /// `MEASURABLE_COMPLEX_ENDOMORPHISM`
 pub fn measurable_complex_endomorphism() -> @kernel.Thm {
-  measurable_complex_endomorphism_c.get()
+  thm_store.get("MEASURABLE_COMPLEX_ENDOMORPHISM")
 }
 
 ///|
@@ -9209,16 +8195,13 @@ fn step_353() -> Unit raise {
   let t3167 = @simp.rewrite_tac(@list.List([@sets.in_(), @complexes.cnj_cnj(), @complexes.real_cx(), @complexes.real_cnj(), @theorems.eq_sym_eq()]))
   let t3168 = @list.List([@tactics.strip_tac, @tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @simp.asm_rewrite_tac(@list.List([@sets.subset(), @sets.forall_in_image(), @complexes.complex_mul_lzero(), @complexes.complex_add_lid(), @trivia.i_thm(), @complexes.cnj_add(), @complexes.cnj_mul()]))), t3167)])
   let t3321 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t3168), t3169), @tactics.disch_tac), t3173), t3307), t3311), t3313), t3314), t3315), t3316), t3317), t3318), t3319), t3320)
-  real_complex_endomorphism_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], (SUBSET(IMAGE(f, real), real) && (∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], f(x + y) == f(x) + f(y)) && (∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], f(x * y) == f(x) * f(y))) == (f == ((x : Cart[Real, 2]) => Cx(real_of_num(0))) || f == I || f == cnj)"), t3321))
+  thm_store.set("REAL_COMPLEX_ENDOMORPHISM", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], (SUBSET(IMAGE(f, real), real) && (∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], f(x + y) == f(x) + f(y)) && (∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], f(x * y) == f(x) * f(y))) == (f == ((x : Cart[Real, 2]) => Cx(real_of_num(0))) || f == I || f == cnj)"), t3321))
 }
-
-///|
-let real_complex_endomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_COMPLEX_ENDOMORPHISM")
 
 ///|
 /// `REAL_COMPLEX_ENDOMORPHISM`
 pub fn real_complex_endomorphism() -> @kernel.Thm {
-  real_complex_endomorphism_c.get()
+  thm_store.get("REAL_COMPLEX_ENDOMORPHISM")
 }
 
 ///|

@@ -1,19 +1,19 @@
 // Translated from upstream Geometric_Algebra/quaternions.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Geometric_Algebra/quaternions")
+
+///|
 /// DIMINDEX_GA010
 fn step_1() -> Unit raise {
   let t1 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@cart.dimindex_2(), @geometricalgebra.dimindex_geomalg(), @geometricalgebra.pdimindex_0(), @geometricalgebra.pdimindex_1()])), @int.arith_tac)
-  dimindex_ga010_c.set(@tactics.prove(@term_syntax.parse_term("(dimindex : ((Geomalg[Zero, One, Zero]) -> Bool) -> Num)((UNIV : (Geomalg[Zero, One, Zero]) -> Bool)) == (dimindex : ((2) -> Bool) -> Num)((UNIV : (2) -> Bool))"), t1))
+  thm_store.set("DIMINDEX_GA010", @tactics.prove(@term_syntax.parse_term("(dimindex : ((Geomalg[Zero, One, Zero]) -> Bool) -> Num)((UNIV : (Geomalg[Zero, One, Zero]) -> Bool)) == (dimindex : ((2) -> Bool) -> Num)((UNIV : (2) -> Bool))"), t1))
 }
-
-///|
-let dimindex_ga010_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_GA010")
 
 ///|
 /// `DIMINDEX_GA010`
 pub fn dimindex_ga010() -> @kernel.Thm {
-  dimindex_ga010_c.get()
+  thm_store.get("DIMINDEX_GA010")
 }
 
 ///|
@@ -66,16 +66,13 @@ fn step_2() -> Unit raise {
     })(x12))
   }, @list.List([@equal.gsym(@geometricalgebra.mvbasis_expansion())]))
   let t32 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t13), t25), t26), t29), t30), t31)
-  complex_product_ga010_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[Zero, One, Zero]], ∀ y : Cart[Real, Geomalg[Zero, One, Zero]], x * y == op_pct(setindex(x, {}) * setindex(y, {}) - setindex(x, {1}) * setindex(y, {1}), mbasis({})) + op_pct(setindex(x, {}) * setindex(y, {1}) + setindex(x, {1}) * setindex(y, {}), mbasis({1}))"), t32))
+  thm_store.set("COMPLEX_PRODUCT_GA010", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[Zero, One, Zero]], ∀ y : Cart[Real, Geomalg[Zero, One, Zero]], x * y == op_pct(setindex(x, {}) * setindex(y, {}) - setindex(x, {1}) * setindex(y, {1}), mbasis({})) + op_pct(setindex(x, {}) * setindex(y, {1}) + setindex(x, {1}) * setindex(y, {}), mbasis({1}))"), t32))
 }
-
-///|
-let complex_product_ga010_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_PRODUCT_GA010")
 
 ///|
 /// `COMPLEX_PRODUCT_GA010`
 pub fn complex_product_ga010() -> @kernel.Thm {
-  complex_product_ga010_c.get()
+  thm_store.get("COMPLEX_PRODUCT_GA010")
 }
 
 ///|
@@ -94,16 +91,13 @@ fn step_4() -> Unit raise {
 /// DIMINDEX_GA020
 fn step_5() -> Unit raise {
   let t33 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@cart.dimindex_4(), @geometricalgebra.dimindex_geomalg(), @geometricalgebra.pdimindex_0(), @geometricalgebra.pdimindex_2()])), @int.arith_tac)
-  dimindex_ga020_c.set(@tactics.prove(@term_syntax.parse_term("(dimindex : ((Geomalg[Zero, Two, Zero]) -> Bool) -> Num)((UNIV : (Geomalg[Zero, Two, Zero]) -> Bool)) == (dimindex : ((4) -> Bool) -> Num)((UNIV : (4) -> Bool))"), t33))
+  thm_store.set("DIMINDEX_GA020", @tactics.prove(@term_syntax.parse_term("(dimindex : ((Geomalg[Zero, Two, Zero]) -> Bool) -> Num)((UNIV : (Geomalg[Zero, Two, Zero]) -> Bool)) == (dimindex : ((4) -> Bool) -> Num)((UNIV : (4) -> Bool))"), t33))
 }
-
-///|
-let dimindex_ga020_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_GA020")
 
 ///|
 /// `DIMINDEX_GA020`
 pub fn dimindex_ga020() -> @kernel.Thm {
-  dimindex_ga020_c.get()
+  thm_store.get("DIMINDEX_GA020")
 }
 
 ///|
@@ -190,16 +184,13 @@ fn step_6() -> Unit raise {
     })(x44))
   }, @list.List([@equal.gsym(@geometricalgebra.mvbasis_expansion())]))
   let t93 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t45), t57), t58), t66), t67), t68), t85), t86), t87), t91), t92)
-  quat_product_ga020_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[Zero, Two, Zero]], ∀ y : Cart[Real, Geomalg[Zero, Two, Zero]], x * y == op_pct(setindex(x, {}) * setindex(y, {}) - setindex(x, {1}) * setindex(y, {1}) - setindex(x, {2}) * setindex(y, {2}) - setindex(x, {1, 2}) * setindex(y, {1, 2}), mbasis({})) + (op_pct(setindex(x, {}) * setindex(y, {1}) + (setindex(x, {1}) * setindex(y, {}) + (setindex(x, {2}) * setindex(y, {1, 2}) - setindex(x, {1, 2}) * setindex(y, {2}))), mbasis({1})) + (op_pct(setindex(x, {}) * setindex(y, {2}) - setindex(x, {1}) * setindex(y, {1, 2}) + (setindex(x, {2}) * setindex(y, {}) + setindex(x, {1, 2}) * setindex(y, {1})), mbasis({2})) + op_pct(setindex(x, {}) * setindex(y, {1, 2}) + (setindex(x, {1}) * setindex(y, {2}) - setindex(x, {2}) * setindex(y, {1}) + setindex(x, {1, 2}) * setindex(y, {})), mbasis({1, 2}))))"), t93))
+  thm_store.set("QUAT_PRODUCT_GA020", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Geomalg[Zero, Two, Zero]], ∀ y : Cart[Real, Geomalg[Zero, Two, Zero]], x * y == op_pct(setindex(x, {}) * setindex(y, {}) - setindex(x, {1}) * setindex(y, {1}) - setindex(x, {2}) * setindex(y, {2}) - setindex(x, {1, 2}) * setindex(y, {1, 2}), mbasis({})) + (op_pct(setindex(x, {}) * setindex(y, {1}) + (setindex(x, {1}) * setindex(y, {}) + (setindex(x, {2}) * setindex(y, {1, 2}) - setindex(x, {1, 2}) * setindex(y, {2}))), mbasis({1})) + (op_pct(setindex(x, {}) * setindex(y, {2}) - setindex(x, {1}) * setindex(y, {1, 2}) + (setindex(x, {2}) * setindex(y, {}) + setindex(x, {1, 2}) * setindex(y, {1})), mbasis({2})) + op_pct(setindex(x, {}) * setindex(y, {1, 2}) + (setindex(x, {1}) * setindex(y, {2}) - setindex(x, {2}) * setindex(y, {1}) + setindex(x, {1, 2}) * setindex(y, {})), mbasis({1, 2}))))"), t93))
 }
-
-///|
-let quat_product_ga020_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUAT_PRODUCT_GA020")
 
 ///|
 /// `QUAT_PRODUCT_GA020`
 pub fn quat_product_ga020() -> @kernel.Thm {
-  quat_product_ga020_c.get()
+  thm_store.get("QUAT_PRODUCT_GA020")
 }
 
 ///|
@@ -265,16 +256,13 @@ fn step_16() -> Unit raise {
 ///|
 /// geomalg_300_quat
 fn step_17() -> Unit raise {
-  geomalg_300_quat_c.set(@pair.new_definition(@term_syntax.parse_term("(geomalg_300_quat : (Cart[Real, 4]) -> Cart[Real, Geomalg[Three, Zero, Zero]])((q : Cart[Real, 4])) == op_pct(Re(q), mbasis({})) + (op_pct(Im1(q), mbasis({2, 3})) + (op_pct(Im2(q), mbasis({1, 2})) + op_pct(Im3(q), -mbasis({1, 3}))))")))
+  thm_store.set("geomalg_300_quat", @pair.new_definition(@term_syntax.parse_term("(geomalg_300_quat : (Cart[Real, 4]) -> Cart[Real, Geomalg[Three, Zero, Zero]])((q : Cart[Real, 4])) == op_pct(Re(q), mbasis({})) + (op_pct(Im1(q), mbasis({2, 3})) + (op_pct(Im2(q), mbasis({1, 2})) + op_pct(Im3(q), -mbasis({1, 3}))))")))
 }
-
-///|
-let geomalg_300_quat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("geomalg_300_quat")
 
 ///|
 /// `geomalg_300_quat`
 pub fn geomalg_300_quat() -> @kernel.Thm {
-  geomalg_300_quat_c.get()
+  thm_store.get("geomalg_300_quat")
 }
 
 ///|
@@ -298,16 +286,13 @@ fn step_18() -> Unit raise {
   let t95 = @tactics.repeat_tac(@tactics.strip_tac)
   let t94 = @simp.simp_tac(@list.List([@geometricalgebra.geomalg_beta(), @geometricalgebra.geomalg_eq()]))
   let t111 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@geometricalgebra.conjugation(), geomalg_300_quat(), @quaternion.quat_cnj(), @quaternion.quat_components()]))), t94), t95), t96), t97), t98), @tactics.binop_tac), t101), @tactics.binop_tac), t104), @tactics.binop_tac), t107), @class.cond_cases_tac), t108), t109), t110), @calc_rat.real_arith_tac), @calc_rat.real_arith_tac)
-  cnj_quat_c.set(@tactics.prove(@term_syntax.parse_term("∀ q : Cart[Real, 4], conjugation(geomalg_300_quat(q)) == geomalg_300_quat(cnj(q))"), t111))
+  thm_store.set("CNJ_QUAT", @tactics.prove(@term_syntax.parse_term("∀ q : Cart[Real, 4], conjugation(geomalg_300_quat(q)) == geomalg_300_quat(cnj(q))"), t111))
 }
-
-///|
-let cnj_quat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CNJ_QUAT")
 
 ///|
 /// `CNJ_QUAT`
 pub fn cnj_quat() -> @kernel.Thm {
-  cnj_quat_c.get()
+  thm_store.get("CNJ_QUAT")
 }
 
 ///|

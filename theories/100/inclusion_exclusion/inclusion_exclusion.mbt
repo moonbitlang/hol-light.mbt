@@ -1,6 +1,9 @@
 // Translated from upstream 100/inclusion_exclusion.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/inclusion_exclusion")
+
+///|
 /// SUBSET_INSERT_EXISTS
 fn step_1() -> Unit raise {
   let t4 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -8,16 +11,13 @@ fn step_1() -> Unit raise {
   let t2 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((a : Bool) && !(b : Bool) → (c : Bool)) → a → b || c")))
   let t1 = @list.List([@tactics.all_tac, @sets.set_tac(@list.List([]))])
   let t5 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t1), t2), @tactics.disch_tac), t3), t4)
-  subset_insert_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ x : A, ∀ t : (A) -> Bool, SUBSET(s, INSERT(x, t)) == (SUBSET(s, t) || (∃ u : (A) -> Bool, SUBSET(u, t) && s == INSERT(x, u)))"), t5))
+  thm_store.set("SUBSET_INSERT_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ x : A, ∀ t : (A) -> Bool, SUBSET(s, INSERT(x, t)) == (SUBSET(s, t) || (∃ u : (A) -> Bool, SUBSET(u, t) && s == INSERT(x, u)))"), t5))
 }
-
-///|
-let subset_insert_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_INSERT_EXISTS")
 
 ///|
 /// `SUBSET_INSERT_EXISTS`
 pub fn subset_insert_exists() -> @kernel.Thm {
-  subset_insert_exists_c.get()
+  thm_store.get("SUBSET_INSERT_EXISTS")
 }
 
 ///|
@@ -28,16 +28,13 @@ fn step_2() -> Unit raise {
   let t7 = @tactics.exists_tac(@term_syntax.parse_term("{(t : (A) -> Bool) | SUBSET(t, (s : (A) -> Bool))}"))
   let t6 = @tactics.match_mp_tac(@sets.finite_subset())
   let t10 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6), t7), t8), t9)
-  finite_subsets_restrict_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : ((A) -> Bool) -> Bool, FINITE(s) → FINITE({(t : (A) -> Bool) | SUBSET(t, s) && p(t)})"), t10))
+  thm_store.set("FINITE_SUBSETS_RESTRICT#v1", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : ((A) -> Bool) -> Bool, FINITE(s) → FINITE({(t : (A) -> Bool) | SUBSET(t, s) && p(t)})"), t10))
 }
-
-///|
-let finite_subsets_restrict_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SUBSETS_RESTRICT")
 
 ///|
 /// `FINITE_SUBSETS_RESTRICT`
 pub fn finite_subsets_restrict_v1() -> @kernel.Thm {
-  finite_subsets_restrict_v1_c.get()
+  thm_store.get("FINITE_SUBSETS_RESTRICT#v1")
 }
 
 ///|
@@ -303,16 +300,13 @@ fn step_3() -> Unit raise {
       })(x143))
     })(x144)(x144)
   }), @tactics.ants_tac), t155), t156), t157), t158), @tactics.conj_tac), t207)
-  inclusion_exclusion_real_restricted_indexed_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : ((A) -> Bool) -> Bool, ∀ f : ((A) -> Bool) -> Real, ∀ A : (I) -> Bool, ∀ x : (I, A) -> Bool, (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, P(s) && P(t) && DISJOINT(s, t) → f(UNION(s, t)) == f(s) + f(t)) && P({}) && (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, P(s) && P(t) → P(INTER(s, t)) && P(UNION(s, t)) && P(DIFF(s, t))) && FINITE(A) && (∀ a : I, IN(a, A) → P(x(a))) → f(UNIONS(IMAGE(x, A))) == sum({(B : (I) -> Bool) | SUBSET(B, A) && !(B == {})}, (B : (I) -> Bool) => pow(-real_of_num(1), CARD(B) + 1) * f(INTERS(IMAGE(x, B))))"), t208))
+  thm_store.set("INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED", @tactics.prove(@term_syntax.parse_term("∀ P : ((A) -> Bool) -> Bool, ∀ f : ((A) -> Bool) -> Real, ∀ A : (I) -> Bool, ∀ x : (I, A) -> Bool, (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, P(s) && P(t) && DISJOINT(s, t) → f(UNION(s, t)) == f(s) + f(t)) && P({}) && (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, P(s) && P(t) → P(INTER(s, t)) && P(UNION(s, t)) && P(DIFF(s, t))) && FINITE(A) && (∀ a : I, IN(a, A) → P(x(a))) → f(UNIONS(IMAGE(x, A))) == sum({(B : (I) -> Bool) | SUBSET(B, A) && !(B == {})}, (B : (I) -> Bool) => pow(-real_of_num(1), CARD(B) + 1) * f(INTERS(IMAGE(x, B))))"), t208))
 }
-
-///|
-let inclusion_exclusion_real_restricted_indexed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED")
 
 ///|
 /// `INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED`
 pub fn inclusion_exclusion_real_restricted_indexed() -> @kernel.Thm {
-  inclusion_exclusion_real_restricted_indexed_c.get()
+  thm_store.get("INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED")
 }
 
 ///|
@@ -324,16 +318,13 @@ fn step_4() -> Unit raise {
   let t211 = @term_syntax.parse_term("(f : ((A) -> Bool) -> Real)")
   let t212 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(P : ((A) -> Bool) -> Bool)"), t211, t210, t209]), inclusion_exclusion_real_restricted_indexed()))
   let t214 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t212), t213)
-  inclusion_exclusion_real_restricted_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : ((A) -> Bool) -> Bool, ∀ f : ((A) -> Bool) -> Real, ∀ A : ((A) -> Bool) -> Bool, (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, P(s) && P(t) && DISJOINT(s, t) → f(UNION(s, t)) == f(s) + f(t)) && P({}) && (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, P(s) && P(t) → P(INTER(s, t)) && P(UNION(s, t)) && P(DIFF(s, t))) && FINITE(A) && (∀ a : (A) -> Bool, IN(a, A) → P(a)) → f(UNIONS(A)) == sum({(B : ((A) -> Bool) -> Bool) | SUBSET(B, A) && !(B == {})}, (B : ((A) -> Bool) -> Bool) => pow(-real_of_num(1), CARD(B) + 1) * f(INTERS(B)))"), t214))
+  thm_store.set("INCLUSION_EXCLUSION_REAL_RESTRICTED", @tactics.prove(@term_syntax.parse_term("∀ P : ((A) -> Bool) -> Bool, ∀ f : ((A) -> Bool) -> Real, ∀ A : ((A) -> Bool) -> Bool, (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, P(s) && P(t) && DISJOINT(s, t) → f(UNION(s, t)) == f(s) + f(t)) && P({}) && (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, P(s) && P(t) → P(INTER(s, t)) && P(UNION(s, t)) && P(DIFF(s, t))) && FINITE(A) && (∀ a : (A) -> Bool, IN(a, A) → P(a)) → f(UNIONS(A)) == sum({(B : ((A) -> Bool) -> Bool) | SUBSET(B, A) && !(B == {})}, (B : ((A) -> Bool) -> Bool) => pow(-real_of_num(1), CARD(B) + 1) * f(INTERS(B)))"), t214))
 }
-
-///|
-let inclusion_exclusion_real_restricted_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INCLUSION_EXCLUSION_REAL_RESTRICTED")
 
 ///|
 /// `INCLUSION_EXCLUSION_REAL_RESTRICTED`
 pub fn inclusion_exclusion_real_restricted() -> @kernel.Thm {
-  inclusion_exclusion_real_restricted_c.get()
+  thm_store.get("INCLUSION_EXCLUSION_REAL_RESTRICTED")
 }
 
 ///|
@@ -341,16 +332,13 @@ pub fn inclusion_exclusion_real_restricted() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t215 = @simp.rewrite_tac(@list.List([]))
   let t216 = @tactics.then_tac(@tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(x : (A) -> Bool) => true"), inclusion_exclusion_real_restricted_indexed())), t215)
-  inclusion_exclusion_real_indexed_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Real, ∀ A : (I) -> Bool, ∀ x : (I, A) -> Bool, (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, DISJOINT(s, t) → f(UNION(s, t)) == f(s) + f(t)) && FINITE(A) → f(UNIONS(IMAGE(x, A))) == sum({(B : (I) -> Bool) | SUBSET(B, A) && !(B == {})}, (B : (I) -> Bool) => pow(-real_of_num(1), CARD(B) + 1) * f(INTERS(IMAGE(x, B))))"), t216))
+  thm_store.set("INCLUSION_EXCLUSION_REAL_INDEXED", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Real, ∀ A : (I) -> Bool, ∀ x : (I, A) -> Bool, (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, DISJOINT(s, t) → f(UNION(s, t)) == f(s) + f(t)) && FINITE(A) → f(UNIONS(IMAGE(x, A))) == sum({(B : (I) -> Bool) | SUBSET(B, A) && !(B == {})}, (B : (I) -> Bool) => pow(-real_of_num(1), CARD(B) + 1) * f(INTERS(IMAGE(x, B))))"), t216))
 }
-
-///|
-let inclusion_exclusion_real_indexed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INCLUSION_EXCLUSION_REAL_INDEXED")
 
 ///|
 /// `INCLUSION_EXCLUSION_REAL_INDEXED`
 pub fn inclusion_exclusion_real_indexed() -> @kernel.Thm {
-  inclusion_exclusion_real_indexed_c.get()
+  thm_store.get("INCLUSION_EXCLUSION_REAL_INDEXED")
 }
 
 ///|
@@ -361,16 +349,13 @@ fn step_6() -> Unit raise {
   let t218 = @term_syntax.parse_term("(A : ((A) -> Bool) -> Bool)")
   let t219 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : ((A) -> Bool) -> Real)"), t218, t217]), inclusion_exclusion_real_indexed()))
   let t221 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t219), t220)
-  inclusion_exclusion_real_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Real, ∀ A : ((A) -> Bool) -> Bool, (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, DISJOINT(s, t) → f(UNION(s, t)) == f(s) + f(t)) && FINITE(A) → f(UNIONS(A)) == sum({(B : ((A) -> Bool) -> Bool) | SUBSET(B, A) && !(B == {})}, (B : ((A) -> Bool) -> Bool) => pow(-real_of_num(1), CARD(B) + 1) * f(INTERS(B)))"), t221))
+  thm_store.set("INCLUSION_EXCLUSION_REAL", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Real, ∀ A : ((A) -> Bool) -> Bool, (∀ s : (A) -> Bool, ∀ t : (A) -> Bool, DISJOINT(s, t) → f(UNION(s, t)) == f(s) + f(t)) && FINITE(A) → f(UNIONS(A)) == sum({(B : ((A) -> Bool) -> Bool) | SUBSET(B, A) && !(B == {})}, (B : ((A) -> Bool) -> Bool) => pow(-real_of_num(1), CARD(B) + 1) * f(INTERS(B)))"), t221))
 }
-
-///|
-let inclusion_exclusion_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INCLUSION_EXCLUSION_REAL")
 
 ///|
 /// `INCLUSION_EXCLUSION_REAL`
 pub fn inclusion_exclusion_real() -> @kernel.Thm {
-  inclusion_exclusion_real_c.get()
+  thm_store.get("INCLUSION_EXCLUSION_REAL")
 }
 
 ///|
@@ -383,16 +368,13 @@ fn step_7() -> Unit raise {
   let t223 = @term_syntax.parse_term("(s : (A) -> Bool) => real_of_num(CARD(s))")
   let t224 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (A) -> Bool) => FINITE(s)"), t223, t222]), inclusion_exclusion_real_restricted()))
   let t228 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t224), t225), t226), t227)
-  inclusion_exclusion_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : ((A) -> Bool) -> Bool, FINITE(s) && (∀ k : (A) -> Bool, IN(k, s) → FINITE(k)) → real_of_num(CARD(UNIONS(s))) == sum({(t : ((A) -> Bool) -> Bool) | SUBSET(t, s) && !(t == {})}, (t : ((A) -> Bool) -> Bool) => pow(-real_of_num(1), CARD(t) + 1) * real_of_num(CARD(INTERS(t))))"), t228))
+  thm_store.set("INCLUSION_EXCLUSION", @tactics.prove(@term_syntax.parse_term("∀ s : ((A) -> Bool) -> Bool, FINITE(s) && (∀ k : (A) -> Bool, IN(k, s) → FINITE(k)) → real_of_num(CARD(UNIONS(s))) == sum({(t : ((A) -> Bool) -> Bool) | SUBSET(t, s) && !(t == {})}, (t : ((A) -> Bool) -> Bool) => pow(-real_of_num(1), CARD(t) + 1) * real_of_num(CARD(INTERS(t))))"), t228))
 }
-
-///|
-let inclusion_exclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INCLUSION_EXCLUSION")
 
 ///|
 /// `INCLUSION_EXCLUSION`
 pub fn inclusion_exclusion() -> @kernel.Thm {
-  inclusion_exclusion_c.get()
+  thm_store.get("INCLUSION_EXCLUSION")
 }
 
 ///|
@@ -442,16 +424,13 @@ fn step_8() -> Unit raise {
       })(x238))
     })(x239)(x239)
   }), t240), t244), t245), @tactics.conj_tac), t250), t251), t252), t253), @tactics.strip_tac), t254), @tactics.ap_term_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), t255), t257), t258), t259)
-  inclusion_exclusion_usual_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : ((A) -> Bool) -> Bool, FINITE(s) && (∀ k : (A) -> Bool, IN(k, s) → FINITE(k)) → real_of_num(CARD(UNIONS(s))) == sum(op_dot_dot(1, CARD(s)), (n : Num) => pow(-real_of_num(1), n + 1) * sum({(t : ((A) -> Bool) -> Bool) | SUBSET(t, s) && HAS_SIZE(t, n)}, (t : ((A) -> Bool) -> Bool) => real_of_num(CARD(INTERS(t)))))"), t260))
+  thm_store.set("INCLUSION_EXCLUSION_USUAL", @tactics.prove(@term_syntax.parse_term("∀ s : ((A) -> Bool) -> Bool, FINITE(s) && (∀ k : (A) -> Bool, IN(k, s) → FINITE(k)) → real_of_num(CARD(UNIONS(s))) == sum(op_dot_dot(1, CARD(s)), (n : Num) => pow(-real_of_num(1), n + 1) * sum({(t : ((A) -> Bool) -> Bool) | SUBSET(t, s) && HAS_SIZE(t, n)}, (t : ((A) -> Bool) -> Bool) => real_of_num(CARD(INTERS(t)))))"), t260))
 }
-
-///|
-let inclusion_exclusion_usual_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INCLUSION_EXCLUSION_USUAL")
 
 ///|
 /// `INCLUSION_EXCLUSION_USUAL`
 pub fn inclusion_exclusion_usual() -> @kernel.Thm {
-  inclusion_exclusion_usual_c.get()
+  thm_store.get("INCLUSION_EXCLUSION_USUAL")
 }
 
 ///|
@@ -462,32 +441,26 @@ fn step_9() -> Unit raise {
   let t262 = @tactics.exists_tac(@term_syntax.parse_term("{(t : (A) -> Bool) | SUBSET(t, (s : (A) -> Bool))}"))
   let t261 = @tactics.match_mp_tac(@sets.finite_subset())
   let t265 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t261), t262), t263), t264)
-  finite_subsets_restrict_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : ((A) -> Bool) -> Bool, FINITE(s) → FINITE({(t : (A) -> Bool) | SUBSET(t, s) && p(t)})"), t265))
+  thm_store.set("FINITE_SUBSETS_RESTRICT", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : ((A) -> Bool) -> Bool, FINITE(s) → FINITE({(t : (A) -> Bool) | SUBSET(t, s) && p(t)})"), t265))
 }
-
-///|
-let finite_subsets_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SUBSETS_RESTRICT")
 
 ///|
 /// `FINITE_SUBSETS_RESTRICT`
 pub fn finite_subsets_restrict() -> @kernel.Thm {
-  finite_subsets_restrict_c.get()
+  thm_store.get("FINITE_SUBSETS_RESTRICT")
 }
 
 ///|
 /// CARD_ADJUST_LEMMA
 fn step_10() -> Unit raise {
   let t266 = @meson.meson_tac(@list.List([@sets.card_image_inj()]))
-  card_adjust_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ x : Num, ∀ y : Num, FINITE(s) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) && x == y + CARD(IMAGE(f, s)) → x == y + CARD(s)"), t266))
+  thm_store.set("CARD_ADJUST_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ x : Num, ∀ y : Num, FINITE(s) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) && x == y + CARD(IMAGE(f, s)) → x == y + CARD(s)"), t266))
 }
-
-///|
-let card_adjust_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_ADJUST_LEMMA")
 
 ///|
 /// `CARD_ADJUST_LEMMA`
 pub fn card_adjust_lemma() -> @kernel.Thm {
-  card_adjust_lemma_c.get()
+  thm_store.get("CARD_ADJUST_LEMMA")
 }
 
 ///|
@@ -523,16 +496,13 @@ fn step_11() -> Unit raise {
   let t267 = @term_syntax.parse_type("B")
   let t268 = @tactics.match_mp_tac(@kernel.inst_type(@list.List([(@term_syntax.parse_type("A"), t267)]), card_adjust_lemma()))
   let t294 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t268), t269), t270), t293)
-  card_subsets_step_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : A, ∀ s : (A) -> Bool, FINITE(s) && !IN(x, s) && SUBSET((u : (A) -> Bool), s) → CARD({(t : (A) -> Bool) | SUBSET(t, INSERT(x, s)) && SUBSET(u, t) && ODD(CARD(t))}) == CARD({(t : (A) -> Bool) | SUBSET(t, s) && SUBSET(u, t) && ODD(CARD(t))}) + CARD({(t : (A) -> Bool) | SUBSET(t, s) && SUBSET(u, t) && EVEN(CARD(t))}) && CARD({(t : (A) -> Bool) | SUBSET(t, INSERT(x, s)) && SUBSET(u, t) && EVEN(CARD(t))}) == CARD({(t : (A) -> Bool) | SUBSET(t, s) && SUBSET(u, t) && EVEN(CARD(t))}) + CARD({(t : (A) -> Bool) | SUBSET(t, s) && SUBSET(u, t) && ODD(CARD(t))})"), t294))
+  thm_store.set("CARD_SUBSETS_STEP", @tactics.prove(@term_syntax.parse_term("∀ x : A, ∀ s : (A) -> Bool, FINITE(s) && !IN(x, s) && SUBSET((u : (A) -> Bool), s) → CARD({(t : (A) -> Bool) | SUBSET(t, INSERT(x, s)) && SUBSET(u, t) && ODD(CARD(t))}) == CARD({(t : (A) -> Bool) | SUBSET(t, s) && SUBSET(u, t) && ODD(CARD(t))}) + CARD({(t : (A) -> Bool) | SUBSET(t, s) && SUBSET(u, t) && EVEN(CARD(t))}) && CARD({(t : (A) -> Bool) | SUBSET(t, INSERT(x, s)) && SUBSET(u, t) && EVEN(CARD(t))}) == CARD({(t : (A) -> Bool) | SUBSET(t, s) && SUBSET(u, t) && EVEN(CARD(t))}) + CARD({(t : (A) -> Bool) | SUBSET(t, s) && SUBSET(u, t) && ODD(CARD(t))})"), t294))
 }
-
-///|
-let card_subsets_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_SUBSETS_STEP")
 
 ///|
 /// `CARD_SUBSETS_STEP`
 pub fn card_subsets_step() -> @kernel.Thm {
-  card_subsets_step_c.get()
+  thm_store.get("CARD_SUBSETS_STEP")
 }
 
 ///|
@@ -572,16 +542,13 @@ fn step_12() -> Unit raise {
   let t296 = @wf.wf_induct_tac(@term_syntax.parse_term("CARD((u : (A) -> Bool))"))
   let t295 = @tactics.repeat_tac(@tactics.gen_tac)
   let t321 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) && (c : Bool)) == (b && a && c)"))])), t295), t296), t297), t304), t305), t311), t312), t313), @tactics.strip_tac), t314), t315), t316), t317), t320)
-  card_subsupersets_even_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ u : (A) -> Bool, FINITE(u) && PSUBSET(s, u) → CARD({(t : (A) -> Bool) | SUBSET(s, t) && SUBSET(t, u) && EVEN(CARD(t))}) == CARD({(t : (A) -> Bool) | SUBSET(s, t) && SUBSET(t, u) && ODD(CARD(t))})"), t321))
+  thm_store.set("CARD_SUBSUPERSETS_EVEN_ODD", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ u : (A) -> Bool, FINITE(u) && PSUBSET(s, u) → CARD({(t : (A) -> Bool) | SUBSET(s, t) && SUBSET(t, u) && EVEN(CARD(t))}) == CARD({(t : (A) -> Bool) | SUBSET(s, t) && SUBSET(t, u) && ODD(CARD(t))})"), t321))
 }
-
-///|
-let card_subsupersets_even_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_SUBSUPERSETS_EVEN_ODD")
 
 ///|
 /// `CARD_SUBSUPERSETS_EVEN_ODD`
 pub fn card_subsupersets_even_odd() -> @kernel.Thm {
-  card_subsupersets_even_odd_c.get()
+  thm_store.get("CARD_SUBSUPERSETS_EVEN_ODD")
 }
 
 ///|
@@ -597,16 +564,13 @@ fn step_13() -> Unit raise {
   let t323 = @tactics.exists_tac(@term_syntax.parse_term("sum({(x : A) | IN(x, (s : (A) -> Bool)) && EVEN((f : (A) -> Num)(x))}, (x : A) => pow(-real_of_num(1), f(x))) + sum({(x : A) | IN(x, s) && ODD(f(x))}, (x : A) => pow(-real_of_num(1), f(x)))"))
   let t322 = @tactics.match_mp_tac(@theorems.eq_trans())
   let t331 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t322), t323), @tactics.conj_tac), t328), t330)
-  sum_alternating_cancels_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Num, FINITE(s) && CARD({(x : A) | IN(x, s) && EVEN(f(x))}) == CARD({(x : A) | IN(x, s) && ODD(f(x))}) → sum(s, (x : A) => pow(-real_of_num(1), f(x))) == real_of_num(0)"), t331))
+  thm_store.set("SUM_ALTERNATING_CANCELS", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ f : (A) -> Num, FINITE(s) && CARD({(x : A) | IN(x, s) && EVEN(f(x))}) == CARD({(x : A) | IN(x, s) && ODD(f(x))}) → sum(s, (x : A) => pow(-real_of_num(1), f(x))) == real_of_num(0)"), t331))
 }
-
-///|
-let sum_alternating_cancels_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_ALTERNATING_CANCELS")
 
 ///|
 /// `SUM_ALTERNATING_CANCELS`
 pub fn sum_alternating_cancels() -> @kernel.Thm {
-  sum_alternating_cancels_c.get()
+  thm_store.get("SUM_ALTERNATING_CANCELS")
 }
 
 ///|
@@ -663,16 +627,13 @@ fn step_14() -> Unit raise {
       })(x347))
     })(x348)(x348)
   }), t349), t353), t354), t355), t356), @tactics.conj_tac), t357), t358), t359), t360), @tactics.strip_tac), @class.cond_cases_tac), t361), t364), t365), t366), t367), t368), t369), t370), t371)
-  inclusion_exclusion_symmetric_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Real, ∀ g : ((A) -> Bool) -> Real, (∀ s : (A) -> Bool, FINITE(s) → g(s) == sum({(t : (A) -> Bool) | SUBSET(t, s)}, (t : (A) -> Bool) => pow(-real_of_num(1), CARD(t)) * f(t))) → (∀ s : (A) -> Bool, FINITE(s) → f(s) == sum({(t : (A) -> Bool) | SUBSET(t, s)}, (t : (A) -> Bool) => pow(-real_of_num(1), CARD(t)) * g(t)))"), t372))
+  thm_store.set("INCLUSION_EXCLUSION_SYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Real, ∀ g : ((A) -> Bool) -> Real, (∀ s : (A) -> Bool, FINITE(s) → g(s) == sum({(t : (A) -> Bool) | SUBSET(t, s)}, (t : (A) -> Bool) => pow(-real_of_num(1), CARD(t)) * f(t))) → (∀ s : (A) -> Bool, FINITE(s) → f(s) == sum({(t : (A) -> Bool) | SUBSET(t, s)}, (t : (A) -> Bool) => pow(-real_of_num(1), CARD(t)) * g(t)))"), t372))
 }
-
-///|
-let inclusion_exclusion_symmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INCLUSION_EXCLUSION_SYMMETRIC")
 
 ///|
 /// `INCLUSION_EXCLUSION_SYMMETRIC`
 pub fn inclusion_exclusion_symmetric() -> @kernel.Thm {
-  inclusion_exclusion_symmetric_c.get()
+  thm_store.get("INCLUSION_EXCLUSION_SYMMETRIC")
 }
 
 ///|
@@ -720,16 +681,13 @@ fn step_15() -> Unit raise {
   let t373 = @term_syntax.parse_term("(g : ((A) -> Bool) -> Real)")
   let t374 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(t : (A) -> Bool) => pow(-real_of_num(1), CARD(t)) * (f : ((A) -> Bool) -> Real)(t)"), t373]), inclusion_exclusion_symmetric()))
   let t408 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t374), t375), @tactics.ants_tac), t376), t383), t384), t391), t393), t394), t395), t396), t400), t401), t402), t403), t404), t405), t406), t407), @calc_rat.real_arith_tac)
-  inclusion_exclusion_mobius_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Real, ∀ g : ((A) -> Bool) -> Real, (∀ s : (A) -> Bool, FINITE(s) → g(s) == sum({(t : (A) -> Bool) | SUBSET(t, s)}, f)) → (∀ s : (A) -> Bool, FINITE(s) → f(s) == sum({(t : (A) -> Bool) | SUBSET(t, s)}, (t : (A) -> Bool) => pow(-real_of_num(1), CARD(s) - CARD(t)) * g(t)))"), t408))
+  thm_store.set("INCLUSION_EXCLUSION_MOBIUS", @tactics.prove(@term_syntax.parse_term("∀ f : ((A) -> Bool) -> Real, ∀ g : ((A) -> Bool) -> Real, (∀ s : (A) -> Bool, FINITE(s) → g(s) == sum({(t : (A) -> Bool) | SUBSET(t, s)}, f)) → (∀ s : (A) -> Bool, FINITE(s) → f(s) == sum({(t : (A) -> Bool) | SUBSET(t, s)}, (t : (A) -> Bool) => pow(-real_of_num(1), CARD(s) - CARD(t)) * g(t)))"), t408))
 }
-
-///|
-let inclusion_exclusion_mobius_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INCLUSION_EXCLUSION_MOBIUS")
 
 ///|
 /// `INCLUSION_EXCLUSION_MOBIUS`
 pub fn inclusion_exclusion_mobius() -> @kernel.Thm {
-  inclusion_exclusion_mobius_c.get()
+  thm_store.get("INCLUSION_EXCLUSION_MOBIUS")
 }
 
 ///|

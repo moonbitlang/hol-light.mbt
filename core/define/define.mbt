@@ -1,28 +1,28 @@
 // Translated from upstream define.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("define")
+
+///|
 /// CASEWISE_DEF
 fn step_1() -> Unit raise {
   let t1 = @term_syntax.parse_term("(CASEWISE : (List[((_) -> _, (_, _) -> _)], _, _) -> _)(NIL, (f : _), (x : _)) == select((y : _) => true) && CASEWISE(CONS((h : ((_) -> _, (_, _) -> _)), (t : List[((_) -> _, (_, _) -> _)])), f, x) == (if (∃ y : _, FST(h, y) == x) { SND(h, f, select((y : _) => FST(h, y) == x)) } else { CASEWISE(t, f, x) })")
-  casewise_def_c.set(
+  thm_store.set("CASEWISE_DEF",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t1),
   )
 }
 
 ///|
-let casewise_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CASEWISE_DEF")
-
-///|
 /// `CASEWISE_DEF`
 pub fn casewise_def() -> @kernel.Thm {
-  casewise_def_c.get()
+  thm_store.get("CASEWISE_DEF")
 }
 
 ///|
 /// CASEWISE
 fn step_2() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([casewise_def()]))
-  casewise_c.set(
+  thm_store.set("CASEWISE",
     @tactics.prove(
       @term_syntax.parse_term("(CASEWISE : (List[((_) -> _, (_, _) -> _)], _, _) -> _)((NIL : List[((_) -> _, (_, _) -> _)]), (f : _), (x : _)) == select((y : _) => true) && CASEWISE(CONS(((s : (_) -> _), (t : (_, _) -> _)), (clauses : List[((_) -> _, (_, _) -> _)])), f, x) == (if (∃ y : _, s(y) == x) { t(f, select((y : _) => s(y) == x)) } else { CASEWISE(clauses, f, x) })"),
       t2,
@@ -31,12 +31,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let casewise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CASEWISE")
-
-///|
 /// `CASEWISE`
 pub fn casewise() -> @kernel.Thm {
-  casewise_c.get()
+  thm_store.get("CASEWISE")
 }
 
 ///|
@@ -62,7 +59,7 @@ fn step_3() -> Unit raise {
     ),
     t5,
   )
-  casewise_cases_c.set(
+  thm_store.set("CASEWISE_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ clauses : List[((_) -> _, (_, _) -> _)], ∀ c : _, ∀ x : _, (∃ s : (_) -> _, ∃ t : (_, _) -> _, ∃ a : _, MEM((s, t), clauses) && s(a) == x && CASEWISE(clauses, c, x) == t(c, a)) || !(∃ s : (_) -> _, ∃ t : (_, _) -> _, ∃ a : _, MEM((s, t), clauses) && s(a) == x) && CASEWISE(clauses, c, x) == select((y : _) => true)"),
       t6,
@@ -71,12 +68,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let casewise_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CASEWISE_CASES")
-
-///|
 /// `CASEWISE_CASES`
 pub fn casewise_cases() -> @kernel.Thm {
-  casewise_cases_c.get()
+  thm_store.get("CASEWISE_CASES")
 }
 
 ///|
@@ -89,7 +83,7 @@ fn step_4() -> Unit raise {
     ),
     t7,
   )
-  casewise_works_c.set(
+  thm_store.set("CASEWISE_WORKS",
     @tactics.prove(
       @term_syntax.parse_term("∀ clauses : List[((P) -> A, (C, P) -> B)], ∀ c : C, (∀ s : (P) -> A, ∀ t : (C, P) -> B, ∀ s' : (P) -> A, ∀ t' : (C, P) -> B, ∀ x : P, ∀ y : P, MEM((s, t), clauses) && MEM((s', t'), clauses) && s(x) == s'(y) → t(c, x) == t'(c, y)) → ALL(fn { (s, t) => ∀ x : P, CASEWISE(clauses, c, s(x)) == t(c, x) }, clauses)"),
       t8,
@@ -98,18 +92,15 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let casewise_works_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CASEWISE_WORKS")
-
-///|
 /// `CASEWISE_WORKS`
 pub fn casewise_works() -> @kernel.Thm {
-  casewise_works_c.get()
+  thm_store.get("CASEWISE_WORKS")
 }
 
 ///|
 /// admissible
 fn step_5() -> Unit raise {
-  admissible_c.set(
+  thm_store.set("admissible",
     @pair.new_definition(
       @term_syntax.parse_term("(admissible : ((_, _) -> Bool, ((_) -> _, _) -> Bool, (_) -> _, ((_) -> _, _) -> _) -> Bool)((op_lt_lt : (_, _) -> Bool), (p : ((_) -> _, _) -> Bool), (s : (_) -> _), (t : ((_) -> _, _) -> _)) == (∀ f : (_) -> _, ∀ g : (_) -> _, ∀ a : _, p(f, a) && p(g, a) && (∀ z : _, op_lt_lt(z, s(a)) → f(z) == g(z)) → t(f, a) == t(g, a))"),
     ),
@@ -117,18 +108,15 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let admissible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("admissible")
-
-///|
 /// `admissible`
 pub fn admissible() -> @kernel.Thm {
-  admissible_c.get()
+  thm_store.get("admissible")
 }
 
 ///|
 /// tailadmissible
 fn step_6() -> Unit raise {
-  tailadmissible_c.set(
+  thm_store.set("tailadmissible",
     @pair.new_definition(
       @term_syntax.parse_term("(tailadmissible : ((A, A) -> Bool, ((A) -> B, P) -> Bool, (P) -> A, ((A) -> B, P) -> B) -> Bool)((op_lt_lt : (A, A) -> Bool), (p : ((A) -> B, P) -> Bool), (s : (P) -> A), (t : ((A) -> B, P) -> B)) == (∃ P : ((A) -> B, P) -> Bool, ∃ G : ((A) -> B, P) -> A, ∃ H : ((A) -> B, P) -> B, (∀ f : (A) -> B, ∀ a : P, ∀ y : A, P(f, a) && op_lt_lt(y, G(f, a)) → op_lt_lt(y, s(a))) && (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ a : P, (∀ z : A, op_lt_lt(z, s(a)) → f(z) == g(z)) → P(f, a) == P(g, a) && G(f, a) == G(g, a) && H(f, a) == H(g, a)) && (∀ f : (A) -> B, ∀ a : P, p(f, a) → t(f, a) == (if P(f, a) { f(G(f, a)) } else { H(f, a) })))"),
     ),
@@ -136,18 +124,15 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let tailadmissible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("tailadmissible")
-
-///|
 /// `tailadmissible`
 pub fn tailadmissible() -> @kernel.Thm {
-  tailadmissible_c.get()
+  thm_store.get("tailadmissible")
 }
 
 ///|
 /// superadmissible
 fn step_7() -> Unit raise {
-  superadmissible_c.set(
+  thm_store.set("superadmissible",
     @pair.new_definition(
       @term_syntax.parse_term("(superadmissible : ((_, _) -> Bool, ((_) -> _, _) -> Bool, (_) -> _, ((_) -> _, _) -> _) -> Bool)((op_lt_lt : (_, _) -> Bool), (p : ((_) -> _, _) -> Bool), (s : (_) -> _), (t : ((_) -> _, _) -> _)) == (admissible(op_lt_lt, (f : (_) -> _) => (a : _) => true, s, p) → tailadmissible(op_lt_lt, p, s, t))"),
     ),
@@ -155,14 +140,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let superadmissible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "superadmissible",
-)
-
-///|
 /// `superadmissible`
 pub fn superadmissible() -> @kernel.Thm {
-  superadmissible_c.get()
+  thm_store.get("superadmissible")
 }
 
 ///|
@@ -173,7 +153,7 @@ fn step_8() -> Unit raise {
     @simp.rewrite_tac(@list.List([@pair._match(), @pair._seqpattern()])),
     t9,
   )
-  match_seqpattern_c.set(
+  thm_store.set("MATCH_SEQPATTERN",
     @tactics.prove(
       @term_syntax.parse_term("_MATCH((x : _), _SEQPATTERN((r : (_, _) -> Bool), (s : (_, _) -> Bool))) == (if (∃ y : _, r(x, y)) { _MATCH(x, r) } else { _MATCH(x, s) })"),
       t10,
@@ -182,21 +162,16 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let match_seqpattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MATCH_SEQPATTERN",
-)
-
-///|
 /// `MATCH_SEQPATTERN`
 pub fn match_seqpattern() -> @kernel.Thm {
-  match_seqpattern_c.get()
+  thm_store.get("MATCH_SEQPATTERN")
 }
 
 ///|
 /// ADMISSIBLE_CONST
 fn step_9() -> Unit raise {
   let t11 = @simp.rewrite_tac(@list.List([admissible()]))
-  admissible_const_c.set(
+  thm_store.set("ADMISSIBLE_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : ((_) -> _, _) -> Bool, ∀ s : (_) -> _, ∀ c : (_) -> _, admissible((op_lt_lt : (_, _) -> Bool), p, s, (f : (_) -> _) => c)"),
       t11,
@@ -205,14 +180,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let admissible_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_CONST",
-)
-
-///|
 /// `ADMISSIBLE_CONST`
 pub fn admissible_const() -> @kernel.Thm {
-  admissible_const_c.get()
+  thm_store.get("ADMISSIBLE_CONST")
 }
 
 ///|
@@ -223,7 +193,7 @@ fn step_10() -> Unit raise {
     @simp.rewrite_tac(@list.List([admissible()])),
     t12,
   )
-  admissible_base_c.set(
+  thm_store.set("ADMISSIBLE_BASE",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ t : (P) -> A, (∀ f : (A) -> B, ∀ a : P, p(f, a) → `<<`(t(a), s(a))) → admissible(`<<`, p, s, (f : (A) -> B) => (x : P) => f(t(x)))"),
       t13,
@@ -232,14 +202,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let admissible_base_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_BASE",
-)
-
-///|
 /// `ADMISSIBLE_BASE`
 pub fn admissible_base() -> @kernel.Thm {
-  admissible_base_c.get()
+  thm_store.get("ADMISSIBLE_BASE")
 }
 
 ///|
@@ -247,7 +212,7 @@ pub fn admissible_base() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t14 = @meson.meson_tac(@list.List([]))
   let t15 = @tactics.then_tac(@simp.simp_tac(@list.List([admissible()])), t14)
-  admissible_comb_c.set(
+  thm_store.set("ADMISSIBLE_COMB",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ g : ((A) -> B, P, C) -> D, ∀ y : ((A) -> B, P) -> C, admissible(`<<`, p, s, g) && admissible(`<<`, p, s, y) → admissible(`<<`, p, s, (f : (A) -> B) => (x : P) => g(f, x, y(f, x)))"),
       t15,
@@ -256,14 +221,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let admissible_comb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_COMB",
-)
-
-///|
 /// `ADMISSIBLE_COMB`
 pub fn admissible_comb() -> @kernel.Thm {
-  admissible_comb_c.get()
+  thm_store.get("ADMISSIBLE_COMB")
 }
 
 ///|
@@ -271,7 +231,7 @@ pub fn admissible_comb() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t16 = @meson.meson_tac(@list.List([]))
   let t17 = @tactics.then_tac(@simp.simp_tac(@list.List([admissible()])), t16)
-  admissible_rand_c.set(
+  thm_store.set("ADMISSIBLE_RAND",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ g : (P, C) -> D, ∀ y : ((A) -> B, P) -> C, admissible(`<<`, p, s, y) → admissible(`<<`, p, s, (f : (A) -> B) => (x : P) => g(x, y(f, x)))"),
       t17,
@@ -280,14 +240,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let admissible_rand_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_RAND",
-)
-
-///|
 /// `ADMISSIBLE_RAND`
 pub fn admissible_rand() -> @kernel.Thm {
-  admissible_rand_c.get()
+  thm_store.get("ADMISSIBLE_RAND")
 }
 
 ///|
@@ -300,7 +255,7 @@ fn step_13() -> Unit raise {
     ),
     t18,
   )
-  admissible_lambda_c.set(
+  thm_store.set("ADMISSIBLE_LAMBDA",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ t : ((A) -> B, C, P) -> Bool, admissible(`<<`, (f : (A) -> B) => fn { (u, x) => p(f, x) }, fn { (u, x) => s(x) }, (f : (A) -> B) => fn { (u, x) => t(f, u, x) }) → admissible(`<<`, p, s, (f : (A) -> B) => (x : P) => (u : C) => t(f, u, x))"),
       t19,
@@ -309,14 +264,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let admissible_lambda_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_LAMBDA",
-)
-
-///|
 /// `ADMISSIBLE_LAMBDA`
 pub fn admissible_lambda() -> @kernel.Thm {
-  admissible_lambda_c.get()
+  thm_store.get("ADMISSIBLE_LAMBDA")
 }
 
 ///|
@@ -327,7 +277,7 @@ fn step_14() -> Unit raise {
     @simp.rewrite_tac(@list.List([admissible()])),
     t20,
   )
-  admissible_nest_c.set(
+  thm_store.set("ADMISSIBLE_NEST",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ t : ((A) -> B, P) -> A, admissible(`<<`, p, s, t) && (∀ f : (A) -> B, ∀ a : P, p(f, a) → `<<`(t(f, a), s(a))) → admissible(`<<`, p, s, (f : (A) -> B) => (x : P) => f(t(f, x)))"),
       t21,
@@ -336,14 +286,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let admissible_nest_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_NEST",
-)
-
-///|
 /// `ADMISSIBLE_NEST`
 pub fn admissible_nest() -> @kernel.Thm {
-  admissible_nest_c.get()
+  thm_store.get("ADMISSIBLE_NEST")
 }
 
 ///|
@@ -397,7 +342,7 @@ fn step_15() -> Unit raise {
     ),
     t28,
   )
-  admissible_cond_c.set(
+  thm_store.set("ADMISSIBLE_COND",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (_, _) -> Bool, ∀ p : ((_) -> _, P) -> Bool, ∀ P : ((_) -> _, P) -> Bool, ∀ s : (P) -> _, ∀ h : ((_) -> _, P) -> _, ∀ k : ((_) -> _, P) -> _, admissible(`<<`, p, s, P) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && P(f, x), s, h) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && !P(f, x), s, k) → admissible(`<<`, p, s, (f : (_) -> _) => (x : P) => if P(f, x) { h(f, x) } else { k(f, x) })"),
       t29,
@@ -406,14 +351,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let admissible_cond_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_COND",
-)
-
-///|
 /// `ADMISSIBLE_COND`
 pub fn admissible_cond() -> @kernel.Thm {
-  admissible_cond_c.get()
+  thm_store.get("ADMISSIBLE_COND")
 }
 
 ///|
@@ -432,7 +372,7 @@ fn step_16() -> Unit raise {
     ),
     t32,
   )
-  admissible_match_c.set(
+  thm_store.set("ADMISSIBLE_MATCH",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (_, _) -> Bool, ∀ p : ((_) -> _, P) -> Bool, ∀ s : (P) -> _, ∀ e : ((_) -> _, P) -> _, ∀ c : ((_) -> _, P, _, _) -> Bool, admissible(`<<`, p, s, e) && admissible(`<<`, p, s, (f : (_) -> _) => (x : P) => c(f, x, e(f, x))) → admissible(`<<`, p, s, (f : (_) -> _) => (x : P) => _MATCH(e(f, x), c(f, x)))"),
       t33,
@@ -441,14 +381,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let admissible_match_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_MATCH",
-)
-
-///|
 /// `ADMISSIBLE_MATCH`
 pub fn admissible_match() -> @kernel.Thm {
-  admissible_match_c.get()
+  thm_store.get("ADMISSIBLE_MATCH")
 }
 
 ///|
@@ -459,7 +394,7 @@ fn step_17() -> Unit raise {
     @simp.rewrite_tac(@list.List([@pair._seqpattern(), admissible()])),
     t34,
   )
-  admissible_seqpattern_c.set(
+  thm_store.set("ADMISSIBLE_SEQPATTERN",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (_, _) -> Bool, ∀ p : ((_) -> _, P) -> Bool, ∀ s : (P) -> _, ∀ c1 : ((_) -> _, P, _, _) -> Bool, ∀ c2 : ((_) -> _, P, _, _) -> Bool, ∀ e : ((_) -> _, P) -> _, admissible(`<<`, p, s, (f : (_) -> _) => (x : P) => ∃ y : _, c1(f, x, e(f, x), y)) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && (∃ y : _, c1(f, x, e(f, x), y)), s, (f : (_) -> _) => (x : P) => c1(f, x, e(f, x))) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && !(∃ y : _, c1(f, x, e(f, x), y)), s, (f : (_) -> _) => (x : P) => c2(f, x, e(f, x))) → admissible(`<<`, p, s, (f : (_) -> _) => (x : P) => _SEQPATTERN(c1(f, x), c2(f, x), e(f, x)))"),
       t35,
@@ -468,14 +403,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let admissible_seqpattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_SEQPATTERN",
-)
-
-///|
 /// `ADMISSIBLE_SEQPATTERN`
 pub fn admissible_seqpattern() -> @kernel.Thm {
-  admissible_seqpattern_c.get()
+  thm_store.get("ADMISSIBLE_SEQPATTERN")
 }
 
 ///|
@@ -509,7 +439,7 @@ fn step_18() -> Unit raise {
     ),
     t40,
   )
-  admissible_unguarded_pattern_c.set(
+  thm_store.set("ADMISSIBLE_UNGUARDED_PATTERN",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (_, _) -> Bool, ∀ p : ((_) -> _, P) -> Bool, ∀ s : (P) -> _, ∀ pat : ((_) -> _, P) -> _, ∀ e : ((_) -> _, P) -> _, ∀ t : ((_) -> _, P) -> _, ∀ y : ((_) -> _, P) -> _, admissible(`<<`, p, s, pat) && admissible(`<<`, p, s, e) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && pat(f, x) == e(f, x), s, t) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && pat(f, x) == e(f, x), s, y) → admissible(`<<`, p, s, (f : (_) -> _) => (x : P) => _UNGUARDED_PATTERN(GEQ(pat(f, x), e(f, x)), GEQ(t(f, x), y(f, x))))"),
       t41,
@@ -518,14 +448,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let admissible_unguarded_pattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_UNGUARDED_PATTERN",
-)
-
-///|
 /// `ADMISSIBLE_UNGUARDED_PATTERN`
 pub fn admissible_unguarded_pattern() -> @kernel.Thm {
-  admissible_unguarded_pattern_c.get()
+  thm_store.get("ADMISSIBLE_UNGUARDED_PATTERN")
 }
 
 ///|
@@ -572,7 +497,7 @@ fn step_19() -> Unit raise {
     ),
     t48,
   )
-  admissible_guarded_pattern_c.set(
+  thm_store.set("ADMISSIBLE_GUARDED_PATTERN",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (_, _) -> Bool, ∀ p : ((_) -> _, P) -> Bool, ∀ s : (P) -> _, ∀ pat : ((_) -> _, P) -> _, ∀ q : ((_) -> _, P) -> Bool, ∀ e : ((_) -> _, P) -> _, ∀ t : ((_) -> _, P) -> _, ∀ y : ((_) -> _, P) -> _, admissible(`<<`, p, s, pat) && admissible(`<<`, p, s, e) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && pat(f, x) == e(f, x) && q(f, x), s, t) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && pat(f, x) == e(f, x), s, q) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && pat(f, x) == e(f, x) && q(f, x), s, y) → admissible(`<<`, p, s, (f : (_) -> _) => (x : P) => _GUARDED_PATTERN(GEQ(pat(f, x), e(f, x)), q(f, x), GEQ(t(f, x), y(f, x))))"),
       t49,
@@ -581,14 +506,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let admissible_guarded_pattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_GUARDED_PATTERN",
-)
-
-///|
 /// `ADMISSIBLE_GUARDED_PATTERN`
 pub fn admissible_guarded_pattern() -> @kernel.Thm {
-  admissible_guarded_pattern_c.get()
+  thm_store.get("ADMISSIBLE_GUARDED_PATTERN")
 }
 
 ///|
@@ -607,7 +527,7 @@ fn step_20() -> Unit raise {
     ),
     t52,
   )
-  admissible_nsum_c.set(
+  thm_store.set("ADMISSIBLE_NSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (B, A) -> Bool, ∀ p : ((B) -> C, P) -> Bool, ∀ s : (P) -> A, ∀ h : ((B) -> C, P, Num) -> Num, ∀ a : (P) -> Num, ∀ b : (P) -> Num, admissible(`<<`, (f : (B) -> C) => fn { (k, x) => a(x) <= k && k <= b(x) && p(f, x) }, fn { (k, x) => s(x) }, (f : (B) -> C) => fn { (k, x) => h(f, x, k) }) → admissible(`<<`, p, s, (f : (B) -> C) => (x : P) => nsum(op_dot_dot(a(x), b(x)), h(f, x)))"),
       t53,
@@ -616,14 +536,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let admissible_nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_NSUM",
-)
-
-///|
 /// `ADMISSIBLE_NSUM`
 pub fn admissible_nsum() -> @kernel.Thm {
-  admissible_nsum_c.get()
+  thm_store.get("ADMISSIBLE_NSUM")
 }
 
 ///|
@@ -642,7 +557,7 @@ fn step_21() -> Unit raise {
     ),
     t56,
   )
-  admissible_sum_c.set(
+  thm_store.set("ADMISSIBLE_SUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (B, A) -> Bool, ∀ p : ((B) -> C, P) -> Bool, ∀ s : (P) -> A, ∀ h : ((B) -> C, P, Num) -> Real, ∀ a : (P) -> Num, ∀ b : (P) -> Num, admissible(`<<`, (f : (B) -> C) => fn { (k, x) => a(x) <= k && k <= b(x) && p(f, x) }, fn { (k, x) => s(x) }, (f : (B) -> C) => fn { (k, x) => h(f, x, k) }) → admissible(`<<`, p, s, (f : (B) -> C) => (x : P) => sum(op_dot_dot(a(x), b(x)), h(f, x)))"),
       t57,
@@ -651,12 +566,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let admissible_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADMISSIBLE_SUM")
-
-///|
 /// `ADMISSIBLE_SUM`
 pub fn admissible_sum() -> @kernel.Thm {
-  admissible_sum_c.get()
+  thm_store.get("ADMISSIBLE_SUM")
 }
 
 ///|
@@ -709,7 +621,7 @@ fn step_22() -> Unit raise {
     ),
     t66,
   )
-  admissible_map_c.set(
+  thm_store.set("ADMISSIBLE_MAP",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, _) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> _, ∀ h : ((A) -> B, P, _) -> _, ∀ l : ((A) -> B, P) -> List[_], admissible(`<<`, p, s, l) && admissible(`<<`, (f : (A) -> B) => fn { (y, x) => p(f, x) && MEM(y, l(f, x)) }, fn { (y, x) => s(x) }, (f : (A) -> B) => fn { (y, x) => h(f, x, y) }) → admissible(`<<`, p, s, (f : (A) -> B) => (x : P) => MAP(h(f, x), l(f, x)))"),
       t67,
@@ -718,12 +630,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let admissible_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADMISSIBLE_MAP")
-
-///|
 /// `ADMISSIBLE_MAP`
 pub fn admissible_map() -> @kernel.Thm {
-  admissible_map_c.get()
+  thm_store.get("ADMISSIBLE_MAP")
 }
 
 ///|
@@ -732,7 +641,7 @@ fn step_23() -> Unit raise {
   let t68 = @simp.rewrite_tac(
     @list.List([match_seqpattern(), admissible_cond()]),
   )
-  admissible_match_seqpattern_c.set(
+  thm_store.set("ADMISSIBLE_MATCH_SEQPATTERN",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (_, _) -> Bool, ∀ p : ((_) -> _, P) -> Bool, ∀ s : (P) -> _, ∀ c1 : ((_) -> _, P, _, _) -> Bool, ∀ c2 : ((_) -> _, P, _, _) -> Bool, ∀ e : ((_) -> _, P) -> _, admissible(`<<`, p, s, (f : (_) -> _) => (x : P) => ∃ y : _, c1(f, x, e(f, x), y)) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && (∃ y : _, c1(f, x, e(f, x), y)), s, (f : (_) -> _) => (x : P) => _MATCH(e(f, x), c1(f, x))) && admissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && !(∃ y : _, c1(f, x, e(f, x), y)), s, (f : (_) -> _) => (x : P) => _MATCH(e(f, x), c2(f, x))) → admissible(`<<`, p, s, (f : (_) -> _) => (x : P) => _MATCH(e(f, x), _SEQPATTERN(c1(f, x), c2(f, x))))"),
       t68,
@@ -741,14 +650,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let admissible_match_seqpattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_MATCH_SEQPATTERN",
-)
-
-///|
 /// `ADMISSIBLE_MATCH_SEQPATTERN`
 pub fn admissible_match_seqpattern() -> @kernel.Thm {
-  admissible_match_seqpattern_c.get()
+  thm_store.get("ADMISSIBLE_MATCH_SEQPATTERN")
 }
 
 ///|
@@ -823,7 +727,7 @@ fn step_24() -> Unit raise {
     ),
     t77,
   )
-  admissible_imp_superadmissible_c.set(
+  thm_store.set("ADMISSIBLE_IMP_SUPERADMISSIBLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ t : ((A) -> B, P) -> B, admissible(`<<`, p, s, t) → superadmissible(`<<`, p, s, t)"),
       t78,
@@ -832,14 +736,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let admissible_imp_superadmissible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ADMISSIBLE_IMP_SUPERADMISSIBLE",
-)
-
-///|
 /// `ADMISSIBLE_IMP_SUPERADMISSIBLE`
 pub fn admissible_imp_superadmissible() -> @kernel.Thm {
-  admissible_imp_superadmissible_c.get()
+  thm_store.get("ADMISSIBLE_IMP_SUPERADMISSIBLE")
 }
 
 ///|
@@ -851,7 +750,7 @@ fn step_25() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t79),
     t80,
   )
-  superadmissible_const_c.set(
+  thm_store.set("SUPERADMISSIBLE_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : ((_) -> _, _) -> Bool, ∀ s : (_) -> _, ∀ c : (_) -> _, superadmissible((op_lt_lt : (_, _) -> Bool), p, s, (f : (_) -> _) => c)"),
       t81,
@@ -860,14 +759,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let superadmissible_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUPERADMISSIBLE_CONST",
-)
-
-///|
 /// `SUPERADMISSIBLE_CONST`
 pub fn superadmissible_const() -> @kernel.Thm {
-  superadmissible_const_c.get()
+  thm_store.get("SUPERADMISSIBLE_CONST")
 }
 
 ///|
@@ -942,7 +836,7 @@ fn step_26() -> Unit raise {
     ),
     t90,
   )
-  superadmissible_tail_c.set(
+  thm_store.set("SUPERADMISSIBLE_TAIL",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ t : ((A) -> B, P) -> A, admissible(`<<`, p, s, t) && (∀ f : (A) -> B, ∀ a : P, p(f, a) → (∀ y : A, `<<`(y, t(f, a)) → `<<`(y, s(a)))) → superadmissible(`<<`, p, s, (f : (A) -> B) => (x : P) => f(t(f, x)))"),
       t91,
@@ -951,14 +845,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let superadmissible_tail_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUPERADMISSIBLE_TAIL",
-)
-
-///|
 /// `SUPERADMISSIBLE_TAIL`
 pub fn superadmissible_tail() -> @kernel.Thm {
-  superadmissible_tail_c.get()
+  thm_store.get("SUPERADMISSIBLE_TAIL")
 }
 
 ///|
@@ -1456,7 +1345,7 @@ fn step_27() -> Unit raise {
     ),
     t144,
   )
-  superadmissible_cond_c.set(
+  thm_store.set("SUPERADMISSIBLE_COND",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ P : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ h : ((A) -> B, P) -> B, ∀ k : ((A) -> B, P) -> B, admissible(`<<`, p, s, P) && superadmissible(`<<`, (f : (A) -> B) => (x : P) => p(f, x) && P(f, x), s, h) && superadmissible(`<<`, (f : (A) -> B) => (x : P) => p(f, x) && !P(f, x), s, k) → superadmissible(`<<`, p, s, (f : (A) -> B) => (x : P) => if P(f, x) { h(f, x) } else { k(f, x) })"),
       t145,
@@ -1465,14 +1354,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let superadmissible_cond_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUPERADMISSIBLE_COND",
-)
-
-///|
 /// `SUPERADMISSIBLE_COND`
 pub fn superadmissible_cond() -> @kernel.Thm {
-  superadmissible_cond_c.get()
+  thm_store.get("SUPERADMISSIBLE_COND")
 }
 
 ///|
@@ -1481,7 +1365,7 @@ fn step_28() -> Unit raise {
   let t146 = @simp.rewrite_tac(
     @list.List([match_seqpattern(), superadmissible_cond()]),
   )
-  superadmissible_match_seqpattern_c.set(
+  thm_store.set("SUPERADMISSIBLE_MATCH_SEQPATTERN",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (_, _) -> Bool, ∀ p : ((_) -> _, P) -> Bool, ∀ s : (P) -> _, ∀ c1 : ((_) -> _, P, _, _) -> Bool, ∀ c2 : ((_) -> _, P, _, _) -> Bool, ∀ e : ((_) -> _, P) -> _, admissible(`<<`, p, s, (f : (_) -> _) => (x : P) => ∃ y : _, c1(f, x, e(f, x), y)) && superadmissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && (∃ y : _, c1(f, x, e(f, x), y)), s, (f : (_) -> _) => (x : P) => _MATCH(e(f, x), c1(f, x))) && superadmissible(`<<`, (f : (_) -> _) => (x : P) => p(f, x) && !(∃ y : _, c1(f, x, e(f, x), y)), s, (f : (_) -> _) => (x : P) => _MATCH(e(f, x), c2(f, x))) → superadmissible(`<<`, p, s, (f : (_) -> _) => (x : P) => _MATCH(e(f, x), _SEQPATTERN(c1(f, x), c2(f, x))))"),
       t146,
@@ -1490,14 +1374,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let superadmissible_match_seqpattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUPERADMISSIBLE_MATCH_SEQPATTERN",
-)
-
-///|
 /// `SUPERADMISSIBLE_MATCH_SEQPATTERN`
 pub fn superadmissible_match_seqpattern() -> @kernel.Thm {
-  superadmissible_match_seqpattern_c.get()
+  thm_store.get("SUPERADMISSIBLE_MATCH_SEQPATTERN")
 }
 
 ///|
@@ -1630,7 +1509,7 @@ fn step_29() -> Unit raise {
     ),
     t162,
   )
-  superadmissible_match_unguarded_pattern_c.set(
+  thm_store.set("SUPERADMISSIBLE_MATCH_UNGUARDED_PATTERN",
     @tactics.prove(
       @term_syntax.parse_term(
         "∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ e : (P) -> D, ∀ pat : (Q) -> D, ∀ arg : (P, Q) -> A, (∀ f : (A) -> B, ∀ a : P, ∀ t : Q, ∀ u : Q, p(f, a) && pat(t) == e(a) && pat(u) == e(a) → arg(a, t) == arg(a, u)) && (∀ f : (A) -> B, ∀ a : P, ∀ t : Q, p(f, a) && pat(t) == e(a) → (∀ y : A, `<<`(y, arg(a, t)) → `<<`(y, s(a)))) → superadmissible(`<<`, p, s, (f : (A) -> B) => (x : P) => _MATCH(e(x), (u : D) => (v : B) => ∃ t : Q, _UNGUARDED_PATTERN(GEQ(pat(t), u), GEQ(f(arg(x, t)), v))))",
@@ -1641,14 +1520,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let superadmissible_match_unguarded_pattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUPERADMISSIBLE_MATCH_UNGUARDED_PATTERN",
-)
-
-///|
 /// `SUPERADMISSIBLE_MATCH_UNGUARDED_PATTERN`
 pub fn superadmissible_match_unguarded_pattern() -> @kernel.Thm {
-  superadmissible_match_unguarded_pattern_c.get()
+  thm_store.get("SUPERADMISSIBLE_MATCH_UNGUARDED_PATTERN")
 }
 
 ///|
@@ -1781,7 +1655,7 @@ fn step_30() -> Unit raise {
     ),
     t179,
   )
-  superadmissible_match_guarded_pattern_c.set(
+  thm_store.set("SUPERADMISSIBLE_MATCH_GUARDED_PATTERN",
     @tactics.prove(
       @term_syntax.parse_term(
         "∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ e : (P) -> D, ∀ pat : (Q) -> D, ∀ q : (P, Q) -> Bool, ∀ arg : (P, Q) -> A, (∀ f : (A) -> B, ∀ a : P, ∀ t : Q, ∀ u : Q, p(f, a) && pat(t) == e(a) && q(a, t) && pat(u) == e(a) && q(a, u) → arg(a, t) == arg(a, u)) && (∀ f : (A) -> B, ∀ a : P, ∀ t : Q, p(f, a) && q(a, t) && pat(t) == e(a) → (∀ y : A, `<<`(y, arg(a, t)) → `<<`(y, s(a)))) → superadmissible(`<<`, p, s, (f : (A) -> B) => (x : P) => _MATCH(e(x), (u : D) => (v : B) => ∃ t : Q, _GUARDED_PATTERN(GEQ(pat(t), u), q(x, t), GEQ(f(arg(x, t)), v))))",
@@ -1792,14 +1666,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let superadmissible_match_guarded_pattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUPERADMISSIBLE_MATCH_GUARDED_PATTERN",
-)
-
-///|
 /// `SUPERADMISSIBLE_MATCH_GUARDED_PATTERN`
 pub fn superadmissible_match_guarded_pattern() -> @kernel.Thm {
-  superadmissible_match_guarded_pattern_c.get()
+  thm_store.get("SUPERADMISSIBLE_MATCH_GUARDED_PATTERN")
 }
 
 ///|
@@ -1815,7 +1684,7 @@ fn step_31() -> Unit raise {
     ),
     t183,
   )
-  wf_rec_tail_general_p_c.set(
+  thm_store.set("WF_REC_TAIL_GENERAL'",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((_) -> _, _) -> Bool, ∀ G : ((_) -> _, _) -> _, ∀ H : ((_) -> _, _) -> _, ∀ H' : ((_) -> _, _) -> _, WF((op_lt_lt : (_, _) -> Bool)) && (∀ f : (_) -> _, ∀ g : (_) -> _, ∀ x : _, (∀ z : _, op_lt_lt(z, x) → f(z) == g(z)) → P(f, x) == P(g, x) && G(f, x) == G(g, x) && H'(f, x) == H'(g, x)) && (∀ f : (_) -> _, ∀ x : _, ∀ y : _, P(f, x) && op_lt_lt(y, G(f, x)) → op_lt_lt(y, x)) && (∀ f : (_) -> _, ∀ x : _, H(f, x) == (if P(f, x) { f(G(f, x)) } else { H'(f, x) })) → (∃ f : (_) -> _, ∀ x : _, f(x) == H(f, x))"),
       t184,
@@ -1824,14 +1693,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let wf_rec_tail_general_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WF_REC_TAIL_GENERAL'",
-)
-
-///|
 /// `WF_REC_TAIL_GENERAL'`
 pub fn wf_rec_tail_general_p() -> @kernel.Thm {
-  wf_rec_tail_general_p_c.get()
+  thm_store.get("WF_REC_TAIL_GENERAL'")
 }
 
 ///|
@@ -2264,7 +2128,7 @@ fn step_32() -> Unit raise {
     ),
     t239,
   )
-  wf_rec_cases_c.set(
+  thm_store.set("WF_REC_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ clauses : List[((P) -> A, ((A) -> B, P) -> B)], WF(`<<`) && ALL(fn { (s, t) => ∃ P : ((A) -> B, P) -> Bool, ∃ G : ((A) -> B, P) -> A, ∃ H : ((A) -> B, P) -> B, (∀ f : (A) -> B, ∀ a : P, ∀ y : A, P(f, a) && `<<`(y, G(f, a)) → `<<`(y, s(a))) && (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ a : P, (∀ z : A, `<<`(z, s(a)) → f(z) == g(z)) → P(f, a) == P(g, a) && G(f, a) == G(g, a) && H(f, a) == H(g, a)) && (∀ f : (A) -> B, ∀ a : P, t(f, a) == (if P(f, a) { f(G(f, a)) } else { H(f, a) })) }, clauses) → (∃ f : (A) -> B, ∀ x : A, f(x) == CASEWISE(clauses, f, x))"),
       t240,
@@ -2273,19 +2137,16 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let wf_rec_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_REC_CASES")
-
-///|
 /// `WF_REC_CASES`
 pub fn wf_rec_cases() -> @kernel.Thm {
-  wf_rec_cases_c.get()
+  thm_store.get("WF_REC_CASES")
 }
 
 ///|
 /// WF_REC_CASES'
 fn step_33() -> Unit raise {
   let t241 = @simp.rewrite_tac(@list.List([wf_rec_cases(), tailadmissible()]))
-  wf_rec_cases_p_c.set(
+  thm_store.set("WF_REC_CASES'",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ clauses : List[((_) -> A, ((A) -> B, _) -> B)], WF(`<<`) && ALL(fn { (s, t) => tailadmissible(`<<`, (f : (A) -> B) => (a : _) => true, s, t) }, clauses) → (∃ f : (A) -> B, ∀ x : A, f(x) == CASEWISE(clauses, f, x))"),
       t241,
@@ -2294,12 +2155,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let wf_rec_cases_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_REC_CASES'")
-
-///|
 /// `WF_REC_CASES'`
 pub fn wf_rec_cases_p() -> @kernel.Thm {
-  wf_rec_cases_p_c.get()
+  thm_store.get("WF_REC_CASES'")
 }
 
 ///|
@@ -2498,7 +2356,7 @@ fn step_34() -> Unit raise {
     ),
     t259,
   )
-  recursion_casewise_c.set(
+  thm_store.set("RECURSION_CASEWISE",
     @tactics.prove(
       @term_syntax.parse_term("∀ clauses : List[((P) -> A, ((A) -> B, P) -> B)], (∃ `<<` : (A, A) -> Bool, WF(`<<`) && ALL(fn { (s, t) => tailadmissible(`<<`, (f : (A) -> B) => (a : P) => true, s, t) }, clauses)) && (∀ s : (P) -> A, ∀ t : ((A) -> B, P) -> B, ∀ s' : (P) -> A, ∀ t' : ((A) -> B, P) -> B, ∀ f : (A) -> B, ∀ x : P, ∀ y : P, MEM((s, t), clauses) && MEM((s', t'), clauses) → s(x) == s'(y) → t(f, x) == t'(f, y)) → (∃ f : (A) -> B, ALL(fn { (s, t) => ∀ x : P, f(s(x)) == t(f, x) }, clauses))"),
       t260,
@@ -2507,14 +2365,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let recursion_casewise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RECURSION_CASEWISE",
-)
-
-///|
 /// `RECURSION_CASEWISE`
 pub fn recursion_casewise() -> @kernel.Thm {
-  recursion_casewise_c.get()
+  thm_store.get("RECURSION_CASEWISE")
 }
 
 ///|
@@ -2577,7 +2430,7 @@ fn step_35() -> Unit raise {
     ),
     t268,
   )
-  recursion_casewise_pairwise_c.set(
+  thm_store.set("RECURSION_CASEWISE_PAIRWISE",
     @tactics.prove(
       @term_syntax.parse_term("∀ clauses : List[((_) -> _, ((_) -> _, _) -> _)], (∃ `<<` : (_, _) -> Bool, WF(`<<`) && ALL(fn { (s, t) => tailadmissible(`<<`, (f : (_) -> _) => (a : _) => true, s, t) }, clauses)) && ALL(fn { (s, t) => ∀ f : (_) -> _, ∀ x : _, ∀ y : _, s(x) == s(y) → t(f, x) == t(f, y) }, clauses) && PAIRWISE(fn { (s, t) => fn { (s', t') => ∀ f : (_) -> _, ∀ x : _, ∀ y : _, s(x) == s'(y) → t(f, x) == t'(f, y) } }, clauses) → (∃ f : (_) -> _, ALL(fn { (s, t) => ∀ x : _, f(s(x)) == t(f, x) }, clauses))"),
       t269,
@@ -2586,21 +2439,16 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let recursion_casewise_pairwise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RECURSION_CASEWISE_PAIRWISE",
-)
-
-///|
 /// `RECURSION_CASEWISE_PAIRWISE`
 pub fn recursion_casewise_pairwise() -> @kernel.Thm {
-  recursion_casewise_pairwise_c.get()
+  thm_store.get("RECURSION_CASEWISE_PAIRWISE")
 }
 
 ///|
 /// SUPERADMISSIBLE_T
 fn step_36() -> Unit raise {
   let t270 = @simp.rewrite_tac(@list.List([superadmissible(), admissible()]))
-  superadmissible_t_c.set(
+  thm_store.set("SUPERADMISSIBLE_T",
     @tactics.prove(
       @term_syntax.parse_term("superadmissible((op_lt_lt : (_, _) -> Bool), (f : (_) -> _) => (x : _) => true, (s : (_) -> _), (t : ((_) -> _, _) -> _)) == tailadmissible(op_lt_lt, (f : (_) -> _) => (x : _) => true, s, t)"),
       t270,
@@ -2609,20 +2457,15 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let superadmissible_t_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUPERADMISSIBLE_T",
-)
-
-///|
 /// `SUPERADMISSIBLE_T`
 pub fn superadmissible_t() -> @kernel.Thm {
-  superadmissible_t_c.get()
+  thm_store.get("SUPERADMISSIBLE_T")
 }
 
 ///|
 /// RECURSION_SUPERADMISSIBLE
 fn step_37() -> Unit raise {
-  recursion_superadmissible_c.set(
+  thm_store.set("RECURSION_SUPERADMISSIBLE",
     @simp.rewrite_rule(@list.List([@equal.gsym(superadmissible_t())]))(
       recursion_casewise_pairwise(),
     ),
@@ -2630,14 +2473,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let recursion_superadmissible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RECURSION_SUPERADMISSIBLE",
-)
-
-///|
 /// `RECURSION_SUPERADMISSIBLE`
 pub fn recursion_superadmissible() -> @kernel.Thm {
-  recursion_superadmissible_c.get()
+  thm_store.get("RECURSION_SUPERADMISSIBLE")
 }
 
 ///|

@@ -1,18 +1,18 @@
 // Translated from upstream Multivariate/homology.ml; edit this file directly.
 
 ///|
-/// standard_simplex
-fn step_1() -> Unit raise {
-  standard_simplex_c.set(@pair.new_definition(@term_syntax.parse_term("(standard_simplex : (Num, (Num) -> Real) -> Bool)((p : Num)) == {(x : (Num) -> Real) | (∀ i : Num, real_of_num(0) <= x(i) && x(i) <= real_of_num(1)) && (∀ i : Num, p < i → x(i) == real_of_num(0)) && sum(op_dot_dot(0, p), x) == real_of_num(1)}")))
-}
+let thm_store : @theory.Store = @theory.store("Multivariate/homology")
 
 ///|
-let standard_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("standard_simplex")
+/// standard_simplex
+fn step_1() -> Unit raise {
+  thm_store.set("standard_simplex", @pair.new_definition(@term_syntax.parse_term("(standard_simplex : (Num, (Num) -> Real) -> Bool)((p : Num)) == {(x : (Num) -> Real) | (∀ i : Num, real_of_num(0) <= x(i) && x(i) <= real_of_num(1)) && (∀ i : Num, p < i → x(i) == real_of_num(0)) && sum(op_dot_dot(0, p), x) == real_of_num(1)}")))
+}
 
 ///|
 /// `standard_simplex`
 pub fn standard_simplex() -> @kernel.Thm {
-  standard_simplex_c.get()
+  thm_store.get("standard_simplex")
 }
 
 ///|
@@ -21,16 +21,13 @@ fn step_2() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@sets.inter_univ()]))
   let t1 = @simp.rewrite_tac(@list.List([@trivia.o_def(), @metric.topspace_euclideanreal(), @sets.cartesian_product_univ()]))
   let t3 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@metric.topspace_subtopology(), @metric.topspace_product_topology()])), t1), t2)
-  topspace_standard_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, topspace(subtopology(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p))) == standard_simplex(p)"), t3))
+  thm_store.set("TOPSPACE_STANDARD_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, topspace(subtopology(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p))) == standard_simplex(p)"), t3))
 }
-
-///|
-let topspace_standard_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TOPSPACE_STANDARD_SIMPLEX")
 
 ///|
 /// `TOPSPACE_STANDARD_SIMPLEX`
 pub fn topspace_standard_simplex() -> @kernel.Thm {
-  topspace_standard_simplex_c.get()
+  thm_store.get("TOPSPACE_STANDARD_SIMPLEX")
 }
 
 ///|
@@ -40,16 +37,13 @@ fn step_3() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([@iterate.sum_delta(), @iterate.in_numseg(), @arith.le_0()]))
   let t4 = @simp.rewrite_tac(@list.List([standard_simplex(), @sets.in_elim_thm()]))
   let t7 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4), t5), t6)
-  basis_in_standard_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ i : Num, IN((j : Num) => if j == i { real_of_num(1) } else { real_of_num(0) }, standard_simplex(p)) == (i <= p)"), t7))
+  thm_store.set("BASIS_IN_STANDARD_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ i : Num, IN((j : Num) => if j == i { real_of_num(1) } else { real_of_num(0) }, standard_simplex(p)) == (i <= p)"), t7))
 }
-
-///|
-let basis_in_standard_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BASIS_IN_STANDARD_SIMPLEX")
 
 ///|
 /// `BASIS_IN_STANDARD_SIMPLEX`
 pub fn basis_in_standard_simplex() -> @kernel.Thm {
-  basis_in_standard_simplex_c.get()
+  thm_store.get("BASIS_IN_STANDARD_SIMPLEX")
 }
 
 ///|
@@ -58,16 +52,13 @@ fn step_4() -> Unit raise {
   let t9 = @simp.rewrite_tac(@list.List([basis_in_standard_simplex(), @arith.le_0()]))
   let t8 = @tactics.exists_tac(@term_syntax.parse_term("(i : Num) => if i == 0 { real_of_num(1) } else { real_of_num(0) }"))
   let t10 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@equal.gsym(@sets.member_not_empty())]))), t8), t9)
-  nonempty_standard_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, !(standard_simplex(p) == {})"), t10))
+  thm_store.set("NONEMPTY_STANDARD_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, !(standard_simplex(p) == {})"), t10))
 }
-
-///|
-let nonempty_standard_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NONEMPTY_STANDARD_SIMPLEX")
 
 ///|
 /// `NONEMPTY_STANDARD_SIMPLEX`
 pub fn nonempty_standard_simplex() -> @kernel.Thm {
-  nonempty_standard_simplex_c.get()
+  thm_store.get("NONEMPTY_STANDARD_SIMPLEX")
 }
 
 ///|
@@ -85,16 +76,13 @@ fn step_5() -> Unit raise {
     }
   }, @list.List([@class.fun_eq_thm()]))
   let t20 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), standard_simplex(), @sets.in_elim_thm(), @sets.in_sing()])), @tactics.gen_tac), t14), t15), @tactics.eq_tac), @tactics.strip_tac), t16), t17), @class.cond_cases_tac), t18), t19), @int.asm_arith_tac)
-  standard_simplex_0_c.set(@tactics.prove(@term_syntax.parse_term("standard_simplex(0) == {(j : Num) => if j == 0 { real_of_num(1) } else { real_of_num(0) }}"), t20))
+  thm_store.set("STANDARD_SIMPLEX_0", @tactics.prove(@term_syntax.parse_term("standard_simplex(0) == {(j : Num) => if j == 0 { real_of_num(1) } else { real_of_num(0) }}"), t20))
 }
-
-///|
-let standard_simplex_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STANDARD_SIMPLEX_0")
 
 ///|
 /// `STANDARD_SIMPLEX_0`
 pub fn standard_simplex_0() -> @kernel.Thm {
-  standard_simplex_0_c.get()
+  thm_store.get("STANDARD_SIMPLEX_0")
 }
 
 ///|
@@ -115,16 +103,13 @@ fn step_6() -> Unit raise {
   let t22 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : (Num) -> Real)"))
   let t21 = @simp.rewrite_tac(@list.List([@sets.subset(), standard_simplex(), @sets.in_elim_thm()]))
   let t32 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t21), t22), @tactics.strip_tac), t23), @tactics.conj_tac), t24), t29), t30), t31), @int.asm_arith_tac)
-  standard_simplex_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, p <= q → SUBSET(standard_simplex(p), standard_simplex(q))"), t32))
+  thm_store.set("STANDARD_SIMPLEX_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, p <= q → SUBSET(standard_simplex(p), standard_simplex(q))"), t32))
 }
-
-///|
-let standard_simplex_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STANDARD_SIMPLEX_MONO")
 
 ///|
 /// `STANDARD_SIMPLEX_MONO`
 pub fn standard_simplex_mono() -> @kernel.Thm {
-  standard_simplex_mono_c.get()
+  thm_store.get("STANDARD_SIMPLEX_MONO")
 }
 
 ///|
@@ -161,16 +146,13 @@ fn step_7() -> Unit raise {
     }
   })
   let t60 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.abbrev_tac(@term_syntax.parse_term("(top : Topology[(Num) -> Real]) == product_topology(UNIV, (i : Num) => euclideanreal)"))), t36), t59)
-  closed_in_standard_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, closed_in(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p))"), t60))
+  thm_store.set("CLOSED_IN_STANDARD_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, closed_in(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p))"), t60))
 }
-
-///|
-let closed_in_standard_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_IN_STANDARD_SIMPLEX")
 
 ///|
 /// `CLOSED_IN_STANDARD_SIMPLEX`
 pub fn closed_in_standard_simplex() -> @kernel.Thm {
-  closed_in_standard_simplex_c.get()
+  thm_store.get("CLOSED_IN_STANDARD_SIMPLEX")
 }
 
 ///|
@@ -184,16 +166,13 @@ fn step_8() -> Unit raise {
   let t62 = @simp.rewrite_tac(@list.List([@metric.compact_in_cartesian_product()]))
   let t61 = @tactics.exists_tac(@term_syntax.parse_term("cartesian_product(UNIV, (i : Num) => real_interval([(real_of_num(0), real_of_num(1))]))"))
   let t68 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@metric.closed_compact_in())), t61), t62), t63), t64), t65), t66), t67)
-  compact_in_standard_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, compact_in(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p))"), t68))
+  thm_store.set("COMPACT_IN_STANDARD_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, compact_in(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p))"), t68))
 }
-
-///|
-let compact_in_standard_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPACT_IN_STANDARD_SIMPLEX")
 
 ///|
 /// `COMPACT_IN_STANDARD_SIMPLEX`
 pub fn compact_in_standard_simplex() -> @kernel.Thm {
-  compact_in_standard_simplex_c.get()
+  thm_store.get("COMPACT_IN_STANDARD_SIMPLEX")
 }
 
 ///|
@@ -205,16 +184,13 @@ fn step_9() -> Unit raise {
   let t70 = @simp.asm_simp_tac(@list.List([@iterate.sum_add_numseg(), @iterate.sum_lmul()]))
   let t69 = @simp.rewrite_tac(@list.List([standard_simplex(), @sets.in_elim_thm()]))
   let t74 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t69), @tactics.strip_tac), t70), @tactics.conj_tac), @list.List([@tactics.all_tac, @calc_rat.real_arith_tac])), t71), @tactics.gen_tac), t72), t73), @calc_rat.real_arith_tac)
-  convex_standard_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : (Num) -> Real, ∀ y : (Num) -> Real, ∀ u : Real, IN(x, standard_simplex(p)) && IN(y, standard_simplex(p)) && real_of_num(0) <= u && u <= real_of_num(1) → IN((i : Num) => (real_of_num(1) - u) * x(i) + u * y(i), standard_simplex(p))"), t74))
+  thm_store.set("CONVEX_STANDARD_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : (Num) -> Real, ∀ y : (Num) -> Real, ∀ u : Real, IN(x, standard_simplex(p)) && IN(y, standard_simplex(p)) && real_of_num(0) <= u && u <= real_of_num(1) → IN((i : Num) => (real_of_num(1) - u) * x(i) + u * y(i), standard_simplex(p))"), t74))
 }
-
-///|
-let convex_standard_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_STANDARD_SIMPLEX")
 
 ///|
 /// `CONVEX_STANDARD_SIMPLEX`
 pub fn convex_standard_simplex() -> @kernel.Thm {
-  convex_standard_simplex_c.get()
+  thm_store.get("CONVEX_STANDARD_SIMPLEX")
 }
 
 ///|
@@ -234,16 +210,13 @@ fn step_10() -> Unit raise {
   let t77 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(x : (Num) -> Real)"), t76]))
   let t75 = @simp.rewrite_tac(@list.List([topspace_standard_simplex(), @metric.topspace_product_topology(), @metric.continuous_map_in_subtopology(), @trivia.o_def(), @metric.topspace_euclideanreal(), @metric.topspace_euclideanreal_subtopology(), @sets.cartesian_product_univ(), @sets.subset(), @sets.forall_in_image(), @sets.in_univ()]))
   let t88 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@metric.path_connected_in(), @metric.path_connected_space(), @metric.path_in()]))), t75), t77), @tactics.strip_tac), t78), t79), t80), t81), t82), @tactics.conj_tac), @list.List([@tactics.gen_tac, @calc_rat.real_arith_tac])), t83), t84), @tactics.conj_tac), t85), @tactics.conj_tac), t86), t87)
-  path_connected_in_standard_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, path_connected_in(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p))"), t88))
+  thm_store.set("PATH_CONNECTED_IN_STANDARD_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, path_connected_in(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p))"), t88))
 }
-
-///|
-let path_connected_in_standard_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_CONNECTED_IN_STANDARD_SIMPLEX")
 
 ///|
 /// `PATH_CONNECTED_IN_STANDARD_SIMPLEX`
 pub fn path_connected_in_standard_simplex() -> @kernel.Thm {
-  path_connected_in_standard_simplex_c.get()
+  thm_store.get("PATH_CONNECTED_IN_STANDARD_SIMPLEX")
 }
 
 ///|
@@ -251,31 +224,25 @@ pub fn path_connected_in_standard_simplex() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t89 = @simp.rewrite_tac(@list.List([path_connected_in_standard_simplex()]))
   let t90 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@metric.path_connected_in_imp_connected_in())), t89)
-  connected_in_standard_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, connected_in(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p))"), t90))
+  thm_store.set("CONNECTED_IN_STANDARD_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, connected_in(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p))"), t90))
 }
-
-///|
-let connected_in_standard_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONNECTED_IN_STANDARD_SIMPLEX")
 
 ///|
 /// `CONNECTED_IN_STANDARD_SIMPLEX`
 pub fn connected_in_standard_simplex() -> @kernel.Thm {
-  connected_in_standard_simplex_c.get()
+  thm_store.get("CONNECTED_IN_STANDARD_SIMPLEX")
 }
 
 ///|
 /// simplicial_face
 fn step_12() -> Unit raise {
-  simplicial_face_c.set(@pair.new_definition(@term_syntax.parse_term("(simplicial_face : (Num, (Num) -> Real, Num) -> Real)((k : Num), (x : (Num) -> Real)) == ((i : Num) => if i < k { x(i) } else { if i == k { real_of_num(0) } else { x(i - 1) } })")))
+  thm_store.set("simplicial_face", @pair.new_definition(@term_syntax.parse_term("(simplicial_face : (Num, (Num) -> Real, Num) -> Real)((k : Num), (x : (Num) -> Real)) == ((i : Num) => if i < k { x(i) } else { if i == k { real_of_num(0) } else { x(i - 1) } })")))
 }
-
-///|
-let simplicial_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simplicial_face")
 
 ///|
 /// `simplicial_face`
 pub fn simplicial_face() -> @kernel.Thm {
-  simplicial_face_c.get()
+  thm_store.get("simplicial_face")
 }
 
 ///|
@@ -339,31 +306,25 @@ fn step_13() -> Unit raise {
   let t92 = @tactics.repeat_tac(@tactics.conj_tac)
   let t91 = @tactics.repeat_tac(@tactics.gen_tac)
   let t132 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([standard_simplex(), simplicial_face(), @sets.in_elim_thm()])), t91), @tactics.strip_tac), t92), t131)
-  simplicial_face_in_standard_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ k : Num, ∀ x : (Num) -> Real, 1 <= p && k <= p && IN(x, standard_simplex(p - 1)) → IN(simplicial_face(k, x), standard_simplex(p))"), t132))
+  thm_store.set("SIMPLICIAL_FACE_IN_STANDARD_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ k : Num, ∀ x : (Num) -> Real, 1 <= p && k <= p && IN(x, standard_simplex(p - 1)) → IN(simplicial_face(k, x), standard_simplex(p))"), t132))
 }
-
-///|
-let simplicial_face_in_standard_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_FACE_IN_STANDARD_SIMPLEX")
 
 ///|
 /// `SIMPLICIAL_FACE_IN_STANDARD_SIMPLEX`
 pub fn simplicial_face_in_standard_simplex() -> @kernel.Thm {
-  simplicial_face_in_standard_simplex_c.get()
+  thm_store.get("SIMPLICIAL_FACE_IN_STANDARD_SIMPLEX")
 }
 
 ///|
 /// singular_simplex
 fn step_14() -> Unit raise {
-  singular_simplex_c.set(@pair.new_definition(@term_syntax.parse_term("(singular_simplex : ((Num, Topology[A]), ((Num) -> Real) -> A) -> Bool)(((p : Num), (top : Topology[A])), (f : ((Num) -> Real) -> A)) == (continuous_map((subtopology(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p)), top), f) && EXTENSIONAL(standard_simplex(p), f))")))
+  thm_store.set("singular_simplex", @pair.new_definition(@term_syntax.parse_term("(singular_simplex : ((Num, Topology[A]), ((Num) -> Real) -> A) -> Bool)(((p : Num), (top : Topology[A])), (f : ((Num) -> Real) -> A)) == (continuous_map((subtopology(product_topology(UNIV, (i : Num) => euclideanreal), standard_simplex(p)), top), f) && EXTENSIONAL(standard_simplex(p), f))")))
 }
-
-///|
-let singular_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("singular_simplex")
 
 ///|
 /// `singular_simplex`
 pub fn singular_simplex() -> @kernel.Thm {
-  singular_simplex_c.get()
+  thm_store.get("singular_simplex")
 }
 
 ///|
@@ -376,16 +337,13 @@ fn step_15() -> Unit raise {
     x133
   }, @list.List([@equal.gsym(@class.contrapos_thm())]))
   let t138 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t134), t135), t136), t137)
-  singular_simplex_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : ((Num) -> Real) -> A, topspace(top) == {} → !singular_simplex((p, top), f)"), t138))
+  thm_store.set("SINGULAR_SIMPLEX_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : ((Num) -> Real) -> A, topspace(top) == {} → !singular_simplex((p, top), f)"), t138))
 }
-
-///|
-let singular_simplex_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SIMPLEX_EMPTY")
 
 ///|
 /// `SINGULAR_SIMPLEX_EMPTY`
 pub fn singular_simplex_empty() -> @kernel.Thm {
-  singular_simplex_empty_c.get()
+  thm_store.get("SINGULAR_SIMPLEX_EMPTY")
 }
 
 ///|
@@ -393,16 +351,13 @@ pub fn singular_simplex_empty() -> @kernel.Thm {
 fn step_16() -> Unit raise {
   let t139 = @meson.meson_tac(@list.List([@sets.subset_trans()]))
   let t140 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_simplex(), @metric.continuous_map_in_subtopology()])), t139)
-  singular_simplex_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ f : ((Num) -> Real) -> A, SUBSET(t, s) && singular_simplex((p, subtopology(top, t)), f) → singular_simplex((p, subtopology(top, s)), f)"), t140))
+  thm_store.set("SINGULAR_SIMPLEX_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ f : ((Num) -> Real) -> A, SUBSET(t, s) && singular_simplex((p, subtopology(top, t)), f) → singular_simplex((p, subtopology(top, s)), f)"), t140))
 }
-
-///|
-let singular_simplex_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SIMPLEX_MONO")
 
 ///|
 /// `SINGULAR_SIMPLEX_MONO`
 pub fn singular_simplex_mono() -> @kernel.Thm {
-  singular_simplex_mono_c.get()
+  thm_store.get("SINGULAR_SIMPLEX_MONO")
 }
 
 ///|
@@ -412,31 +367,25 @@ fn step_17() -> Unit raise {
   let t142 = @simp.rewrite_tac(@list.List([@trivia.o_def(), @metric.topspace_euclideanreal(), @sets.cartesian_product_univ()]))
   let t141 = @simp.rewrite_tac(@list.List([@metric.topspace_subtopology(), @metric.topspace_product_topology()]))
   let t144 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([singular_simplex(), @metric.continuous_map_in_subtopology()])), t141), t142), t143)
-  singular_simplex_subtopology_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : ((Num) -> Real) -> A, singular_simplex((p, subtopology(top, s)), f) == (singular_simplex((p, top), f) && SUBSET(IMAGE(f, standard_simplex(p)), s))"), t144))
+  thm_store.set("SINGULAR_SIMPLEX_SUBTOPOLOGY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : ((Num) -> Real) -> A, singular_simplex((p, subtopology(top, s)), f) == (singular_simplex((p, top), f) && SUBSET(IMAGE(f, standard_simplex(p)), s))"), t144))
 }
-
-///|
-let singular_simplex_subtopology_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SIMPLEX_SUBTOPOLOGY")
 
 ///|
 /// `SINGULAR_SIMPLEX_SUBTOPOLOGY`
 pub fn singular_simplex_subtopology() -> @kernel.Thm {
-  singular_simplex_subtopology_c.get()
+  thm_store.get("SINGULAR_SIMPLEX_SUBTOPOLOGY")
 }
 
 ///|
 /// singular_face
 fn step_18() -> Unit raise {
-  singular_face_c.set(@pair.new_definition(@term_syntax.parse_term("(singular_face : (Num, Num, ((Num) -> Real) -> _, (Num) -> Real) -> _)((p : Num), (k : Num), (f : ((Num) -> Real) -> _)) == RESTRICTION(standard_simplex(p - 1), o(f, simplicial_face(k)))")))
+  thm_store.set("singular_face", @pair.new_definition(@term_syntax.parse_term("(singular_face : (Num, Num, ((Num) -> Real) -> _, (Num) -> Real) -> _)((p : Num), (k : Num), (f : ((Num) -> Real) -> _)) == RESTRICTION(standard_simplex(p - 1), o(f, simplicial_face(k)))")))
 }
-
-///|
-let singular_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("singular_face")
 
 ///|
 /// `singular_face`
 pub fn singular_face() -> @kernel.Thm {
-  singular_face_c.get()
+  thm_store.get("singular_face")
 }
 
 ///|
@@ -459,31 +408,25 @@ fn step_19() -> Unit raise {
   let t146 = @simp.rewrite_tac(@list.List([singular_face(), @simp.rewrite_rule(@list.List([@sets.in_()]))(@sets.restriction_in_extensional())]))
   let t145 = @simp.rewrite_tac(@list.List([singular_simplex()]))
   let t161 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t145), @tactics.strip_tac), t146), t147), t148), t149), t150), t151), t152), t153), t154), t155), t156), t158), t159), t160)
-  singular_simplex_singular_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ k : Num, ∀ f : ((Num) -> Real) -> A, singular_simplex((p, top), f) && 1 <= p && k <= p → singular_simplex((p - 1, top), singular_face(p, k, f))"), t161))
+  thm_store.set("SINGULAR_SIMPLEX_SINGULAR_FACE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ k : Num, ∀ f : ((Num) -> Real) -> A, singular_simplex((p, top), f) && 1 <= p && k <= p → singular_simplex((p - 1, top), singular_face(p, k, f))"), t161))
 }
-
-///|
-let singular_simplex_singular_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SIMPLEX_SINGULAR_FACE")
 
 ///|
 /// `SINGULAR_SIMPLEX_SINGULAR_FACE`
 pub fn singular_simplex_singular_face() -> @kernel.Thm {
-  singular_simplex_singular_face_c.get()
+  thm_store.get("SINGULAR_SIMPLEX_SINGULAR_FACE")
 }
 
 ///|
 /// singular_chain
 fn step_20() -> Unit raise {
-  singular_chain_c.set(@pair.new_definition(@term_syntax.parse_term("(singular_chain : ((Num, Topology[A]), Frag[((Num) -> Real) -> A]) -> Bool)(((p : Num), (top : Topology[A])), (c : Frag[((Num) -> Real) -> A])) == SUBSET(frag_support(c), singular_simplex((p, top)))")))
+  thm_store.set("singular_chain", @pair.new_definition(@term_syntax.parse_term("(singular_chain : ((Num, Topology[A]), Frag[((Num) -> Real) -> A]) -> Bool)(((p : Num), (top : Topology[A])), (c : Frag[((Num) -> Real) -> A])) == SUBSET(frag_support(c), singular_simplex((p, top)))")))
 }
-
-///|
-let singular_chain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("singular_chain")
 
 ///|
 /// `singular_chain`
 pub fn singular_chain() -> @kernel.Thm {
-  singular_chain_c.get()
+  thm_store.get("singular_chain")
 }
 
 ///|
@@ -493,16 +436,13 @@ fn step_21() -> Unit raise {
   let t163 = @simp.asm_rewrite_tac(@list.List([singular_chain(), @frag.frag_support_0(), @sets.empty_subset()]))
   let t162 = @class.asm_cases_tac(@term_syntax.parse_term("(c : Frag[((Num) -> Real) -> A]) == frag_0"))
   let t165 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t162), t163), t164)
-  singular_chain_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {} → singular_chain((p, top), c) == (c == frag_0)"), t165))
+  thm_store.set("SINGULAR_CHAIN_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {} → singular_chain((p, top), c) == (c == frag_0)"), t165))
 }
-
-///|
-let singular_chain_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_EMPTY")
 
 ///|
 /// `SINGULAR_CHAIN_EMPTY`
 pub fn singular_chain_empty() -> @kernel.Thm {
-  singular_chain_empty_c.get()
+  thm_store.get("SINGULAR_CHAIN_EMPTY")
 }
 
 ///|
@@ -524,16 +464,13 @@ fn step_22() -> Unit raise {
     }
   }))
   let t177 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t172), t173), t174), t175), t176)
-  singular_chain_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], SUBSET(t, s) && singular_chain((p, subtopology(top, t)), c) → singular_chain((p, subtopology(top, s)), c)"), t177))
+  thm_store.set("SINGULAR_CHAIN_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], SUBSET(t, s) && singular_chain((p, subtopology(top, t)), c) → singular_chain((p, subtopology(top, s)), c)"), t177))
 }
-
-///|
-let singular_chain_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_MONO")
 
 ///|
 /// `SINGULAR_CHAIN_MONO`
 pub fn singular_chain_mono() -> @kernel.Thm {
-  singular_chain_mono_c.get()
+  thm_store.get("SINGULAR_CHAIN_MONO")
 }
 
 ///|
@@ -542,32 +479,26 @@ fn step_23() -> Unit raise {
   let t179 = @sets.set_tac(@list.List([]))
   let t178 = @simp.rewrite_tac(@list.List([singular_simplex_subtopology()]))
   let t180 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([singular_chain(), @sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), (P : (_) -> Bool)) == (∀ x : _, IN(x, s) → P(x))"))])), t178), t179)
-  singular_chain_subtopology_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, subtopology(top, s)), c) == (singular_chain((p, top), c) && (∀ f : ((Num) -> Real) -> A, IN(f, frag_support(c)) → SUBSET(IMAGE(f, standard_simplex(p)), s)))"), t180))
+  thm_store.set("SINGULAR_CHAIN_SUBTOPOLOGY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, subtopology(top, s)), c) == (singular_chain((p, top), c) && (∀ f : ((Num) -> Real) -> A, IN(f, frag_support(c)) → SUBSET(IMAGE(f, standard_simplex(p)), s)))"), t180))
 }
-
-///|
-let singular_chain_subtopology_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_SUBTOPOLOGY")
 
 ///|
 /// `SINGULAR_CHAIN_SUBTOPOLOGY`
 pub fn singular_chain_subtopology() -> @kernel.Thm {
-  singular_chain_subtopology_c.get()
+  thm_store.get("SINGULAR_CHAIN_SUBTOPOLOGY")
 }
 
 ///|
 /// SINGULAR_CHAIN_0
 fn step_24() -> Unit raise {
   let t181 = @simp.rewrite_tac(@list.List([singular_chain(), @frag.frag_support_0(), @sets.empty_subset()]))
-  singular_chain_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], singular_chain((p, top), frag_0)"), t181))
+  thm_store.set("SINGULAR_CHAIN_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], singular_chain((p, top), frag_0)"), t181))
 }
-
-///|
-let singular_chain_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_0")
 
 ///|
 /// `SINGULAR_CHAIN_0`
 pub fn singular_chain_0() -> @kernel.Thm {
-  singular_chain_0_c.get()
+  thm_store.get("SINGULAR_CHAIN_0")
 }
 
 ///|
@@ -575,16 +506,13 @@ pub fn singular_chain_0() -> @kernel.Thm {
 fn step_25() -> Unit raise {
   let t182 = @sets.set_tac(@list.List([]))
   let t183 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_chain(), @frag.frag_support_of()])), t182)
-  singular_chain_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : ((Num) -> Real) -> A, singular_chain((p, top), frag_of(c)) == singular_simplex((p, top), c)"), t183))
+  thm_store.set("SINGULAR_CHAIN_OF", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : ((Num) -> Real) -> A, singular_chain((p, top), frag_of(c)) == singular_simplex((p, top), c)"), t183))
 }
-
-///|
-let singular_chain_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_OF")
 
 ///|
 /// `SINGULAR_CHAIN_OF`
 pub fn singular_chain_of() -> @kernel.Thm {
-  singular_chain_of_c.get()
+  thm_store.get("SINGULAR_CHAIN_OF")
 }
 
 ///|
@@ -592,32 +520,26 @@ pub fn singular_chain_of() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t184 = @meson.meson_tac(@list.List([@frag.frag_support_cmul(), @sets.subset_trans()]))
   let t185 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_chain()])), t184)
-  singular_chain_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : Int, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → singular_chain((p, top), frag_cmul(a, c))"), t185))
+  thm_store.set("SINGULAR_CHAIN_CMUL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : Int, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → singular_chain((p, top), frag_cmul(a, c))"), t185))
 }
-
-///|
-let singular_chain_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_CMUL")
 
 ///|
 /// `SINGULAR_CHAIN_CMUL`
 pub fn singular_chain_cmul() -> @kernel.Thm {
-  singular_chain_cmul_c.get()
+  thm_store.get("SINGULAR_CHAIN_CMUL")
 }
 
 ///|
 /// SINGULAR_CHAIN_NEG
 fn step_27() -> Unit raise {
   let t186 = @simp.rewrite_tac(@list.List([singular_chain(), @frag.frag_support_neg()]))
-  singular_chain_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), frag_neg(c)) == singular_chain((p, top), c)"), t186))
+  thm_store.set("SINGULAR_CHAIN_NEG", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), frag_neg(c)) == singular_chain((p, top), c)"), t186))
 }
-
-///|
-let singular_chain_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_NEG")
 
 ///|
 /// `SINGULAR_CHAIN_NEG`
 pub fn singular_chain_neg() -> @kernel.Thm {
-  singular_chain_neg_c.get()
+  thm_store.get("SINGULAR_CHAIN_NEG")
 }
 
 ///|
@@ -625,16 +547,13 @@ pub fn singular_chain_neg() -> @kernel.Thm {
 fn step_28() -> Unit raise {
   let t187 = @meson.meson_tac(@list.List([@frag.frag_support_add(), @sets.subset_trans(), @sets.union_subset()]))
   let t188 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_chain()])), t187)
-  singular_chain_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_chain((p, top), c1) && singular_chain((p, top), c2) → singular_chain((p, top), frag_add(c1, c2))"), t188))
+  thm_store.set("SINGULAR_CHAIN_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_chain((p, top), c1) && singular_chain((p, top), c2) → singular_chain((p, top), frag_add(c1, c2))"), t188))
 }
-
-///|
-let singular_chain_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_ADD")
 
 ///|
 /// `SINGULAR_CHAIN_ADD`
 pub fn singular_chain_add() -> @kernel.Thm {
-  singular_chain_add_c.get()
+  thm_store.get("SINGULAR_CHAIN_ADD")
 }
 
 ///|
@@ -642,16 +561,13 @@ pub fn singular_chain_add() -> @kernel.Thm {
 fn step_29() -> Unit raise {
   let t189 = @meson.meson_tac(@list.List([@frag.frag_support_sub(), @sets.subset_trans(), @sets.union_subset()]))
   let t190 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_chain()])), t189)
-  singular_chain_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_chain((p, top), c1) && singular_chain((p, top), c2) → singular_chain((p, top), frag_sub(c1, c2))"), t190))
+  thm_store.set("SINGULAR_CHAIN_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_chain((p, top), c1) && singular_chain((p, top), c2) → singular_chain((p, top), frag_sub(c1, c2))"), t190))
 }
-
-///|
-let singular_chain_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_SUB")
 
 ///|
 /// `SINGULAR_CHAIN_SUB`
 pub fn singular_chain_sub() -> @kernel.Thm {
-  singular_chain_sub_c.get()
+  thm_store.get("SINGULAR_CHAIN_SUB")
 }
 
 ///|
@@ -677,16 +593,13 @@ fn step_30() -> Unit raise {
       })(x199))
     })(x200)(x200)
   }), t201), t202)
-  singular_chain_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : (_) -> Frag[((Num) -> Real) -> A], ∀ k : (_) -> Bool, (∀ c : _, IN(c, k) → singular_chain((p, top), f(c))) → singular_chain((p, top), iterate(frag_add, k, f))"), t203))
+  thm_store.set("SINGULAR_CHAIN_SUM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : (_) -> Frag[((Num) -> Real) -> A], ∀ k : (_) -> Bool, (∀ c : _, IN(c, k) → singular_chain((p, top), f(c))) → singular_chain((p, top), iterate(frag_add, k, f))"), t203))
 }
-
-///|
-let singular_chain_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_SUM")
 
 ///|
 /// `SINGULAR_CHAIN_SUM`
 pub fn singular_chain_sum() -> @kernel.Thm {
-  singular_chain_sum_c.get()
+  thm_store.get("SINGULAR_CHAIN_SUM")
 }
 
 ///|
@@ -697,31 +610,25 @@ fn step_31() -> Unit raise {
   let t205 = @tactics.match_mp_tac(singular_chain_sum())
   let t204 = @simp.rewrite_tac(@list.List([@frag.frag_extend()]))
   let t208 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t204), t205), t206), t207)
-  singular_chain_extend_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[B], ∀ f : (((Num) -> Real) -> A) -> Frag[((Num) -> Real) -> B], ∀ x : Frag[((Num) -> Real) -> A], (∀ c : ((Num) -> Real) -> A, IN(c, frag_support(x)) → singular_chain((p, top), f(c))) → singular_chain((p, top), frag_extend(f, x))"), t208))
+  thm_store.set("SINGULAR_CHAIN_EXTEND", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[B], ∀ f : (((Num) -> Real) -> A) -> Frag[((Num) -> Real) -> B], ∀ x : Frag[((Num) -> Real) -> A], (∀ c : ((Num) -> Real) -> A, IN(c, frag_support(x)) → singular_chain((p, top), f(c))) → singular_chain((p, top), frag_extend(f, x))"), t208))
 }
-
-///|
-let singular_chain_extend_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_EXTEND")
 
 ///|
 /// `SINGULAR_CHAIN_EXTEND`
 pub fn singular_chain_extend() -> @kernel.Thm {
-  singular_chain_extend_c.get()
+  thm_store.get("SINGULAR_CHAIN_EXTEND")
 }
 
 ///|
 /// chain_boundary
 fn step_32() -> Unit raise {
-  chain_boundary_c.set(@pair.new_definition(@term_syntax.parse_term("(chain_boundary : (Num, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> A])((p : Num), (c : Frag[((Num) -> Real) -> A])) == (if p == 0 { frag_0 } else { frag_extend((f : ((Num) -> Real) -> A) => iterate(frag_add, op_dot_dot(0, p), (k : Num) => frag_cmul(pow(-int_of_num(1), k), frag_of(singular_face(p, k, f)))), c) })")))
+  thm_store.set("chain_boundary", @pair.new_definition(@term_syntax.parse_term("(chain_boundary : (Num, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> A])((p : Num), (c : Frag[((Num) -> Real) -> A])) == (if p == 0 { frag_0 } else { frag_extend((f : ((Num) -> Real) -> A) => iterate(frag_add, op_dot_dot(0, p), (k : Num) => frag_cmul(pow(-int_of_num(1), k), frag_of(singular_face(p, k, f)))), c) })")))
 }
-
-///|
-let chain_boundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("chain_boundary")
 
 ///|
 /// `chain_boundary`
 pub fn chain_boundary() -> @kernel.Thm {
-  chain_boundary_c.get()
+  thm_store.get("chain_boundary")
 }
 
 ///|
@@ -750,16 +657,13 @@ fn step_33() -> Unit raise {
   let t210 = @simp.asm_rewrite_tac(@list.List([singular_chain_0()]))
   let t209 = @simp.rewrite_tac(@list.List([chain_boundary()]))
   let t228 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t209), @class.cond_cases_tac), t210), t216), t217), t218), t219), t220), t221), t222), t223), t224), t225), t226), t227)
-  singular_chain_boundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → singular_chain((p - 1, top), chain_boundary(p, c))"), t228))
+  thm_store.set("SINGULAR_CHAIN_BOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → singular_chain((p - 1, top), chain_boundary(p, c))"), t228))
 }
-
-///|
-let singular_chain_boundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_BOUNDARY")
 
 ///|
 /// `SINGULAR_CHAIN_BOUNDARY`
 pub fn singular_chain_boundary() -> @kernel.Thm {
-  singular_chain_boundary_c.get()
+  thm_store.get("SINGULAR_CHAIN_BOUNDARY")
 }
 
 ///|
@@ -776,16 +680,13 @@ fn step_34() -> Unit raise {
     })(t232(x233))
   })
   let t236 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t234), t235)
-  singular_chain_boundary_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p + 1, top), c) → singular_chain((p, top), chain_boundary(p + 1, c))"), t236))
+  thm_store.set("SINGULAR_CHAIN_BOUNDARY_ALT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p + 1, top), c) → singular_chain((p, top), chain_boundary(p + 1, c))"), t236))
 }
-
-///|
-let singular_chain_boundary_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_BOUNDARY_ALT")
 
 ///|
 /// `SINGULAR_CHAIN_BOUNDARY_ALT`
 pub fn singular_chain_boundary_alt() -> @kernel.Thm {
-  singular_chain_boundary_alt_c.get()
+  thm_store.get("SINGULAR_CHAIN_BOUNDARY_ALT")
 }
 
 ///|
@@ -794,16 +695,13 @@ fn step_35() -> Unit raise {
   let t238 = @simp.rewrite_tac(@list.List([@frag.frag_extend_0()]))
   let t237 = @simp.asm_rewrite_tac(@list.List([]))
   let t239 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([chain_boundary()]))), @class.cond_cases_tac), t237), t238)
-  chain_boundary_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, (chain_boundary : (Num, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> A])(p, (frag_0 : Frag[((Num) -> Real) -> A])) == (frag_0 : Frag[((Num) -> Real) -> A])"), t239))
+  thm_store.set("CHAIN_BOUNDARY_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, (chain_boundary : (Num, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> A])(p, (frag_0 : Frag[((Num) -> Real) -> A])) == (frag_0 : Frag[((Num) -> Real) -> A])"), t239))
 }
-
-///|
-let chain_boundary_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_0")
 
 ///|
 /// `CHAIN_BOUNDARY_0`
 pub fn chain_boundary_0() -> @kernel.Thm {
-  chain_boundary_0_c.get()
+  thm_store.get("CHAIN_BOUNDARY_0")
 }
 
 ///|
@@ -814,16 +712,13 @@ fn step_36() -> Unit raise {
   let t241 = @simp.asm_rewrite_tac(@list.List([]))
   let t240 = @simp.rewrite_tac(@list.List([chain_boundary()]))
   let t244 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t240), @class.cond_cases_tac), t241), t242), t243)
-  chain_boundary_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Int, ∀ c : Frag[((Num) -> Real) -> A], chain_boundary(p, frag_cmul(a, c)) == frag_cmul(a, chain_boundary(p, c))"), t244))
+  thm_store.set("CHAIN_BOUNDARY_CMUL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Int, ∀ c : Frag[((Num) -> Real) -> A], chain_boundary(p, frag_cmul(a, c)) == frag_cmul(a, chain_boundary(p, c))"), t244))
 }
-
-///|
-let chain_boundary_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_CMUL")
 
 ///|
 /// `CHAIN_BOUNDARY_CMUL`
 pub fn chain_boundary_cmul() -> @kernel.Thm {
-  chain_boundary_cmul_c.get()
+  thm_store.get("CHAIN_BOUNDARY_CMUL")
 }
 
 ///|
@@ -831,16 +726,13 @@ pub fn chain_boundary_cmul() -> @kernel.Thm {
 fn step_37() -> Unit raise {
   let t245 = @simp.rewrite_tac(@list.List([chain_boundary_cmul()]))
   let t246 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@frag.frag_module(@term_syntax.parse_term("frag_neg((x : Frag[_])) == frag_cmul(-int_of_num(1), x)"))])), t245)
-  chain_boundary_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c : Frag[((Num) -> Real) -> A], chain_boundary(p, frag_neg(c)) == frag_neg(chain_boundary(p, c))"), t246))
+  thm_store.set("CHAIN_BOUNDARY_NEG", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c : Frag[((Num) -> Real) -> A], chain_boundary(p, frag_neg(c)) == frag_neg(chain_boundary(p, c))"), t246))
 }
-
-///|
-let chain_boundary_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_NEG")
 
 ///|
 /// `CHAIN_BOUNDARY_NEG`
 pub fn chain_boundary_neg() -> @kernel.Thm {
-  chain_boundary_neg_c.get()
+  thm_store.get("CHAIN_BOUNDARY_NEG")
 }
 
 ///|
@@ -851,16 +743,13 @@ fn step_38() -> Unit raise {
   let t248 = @simp.asm_rewrite_tac(@list.List([]))
   let t247 = @simp.rewrite_tac(@list.List([chain_boundary()]))
   let t251 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t247), @class.cond_cases_tac), t248), t249), t250)
-  chain_boundary_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], chain_boundary(p, frag_add(c1, c2)) == frag_add(chain_boundary(p, c1), chain_boundary(p, c2))"), t251))
+  thm_store.set("CHAIN_BOUNDARY_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], chain_boundary(p, frag_add(c1, c2)) == frag_add(chain_boundary(p, c1), chain_boundary(p, c2))"), t251))
 }
-
-///|
-let chain_boundary_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_ADD")
 
 ///|
 /// `CHAIN_BOUNDARY_ADD`
 pub fn chain_boundary_add() -> @kernel.Thm {
-  chain_boundary_add_c.get()
+  thm_store.get("CHAIN_BOUNDARY_ADD")
 }
 
 ///|
@@ -868,16 +757,13 @@ pub fn chain_boundary_add() -> @kernel.Thm {
 fn step_39() -> Unit raise {
   let t252 = @simp.rewrite_tac(@list.List([chain_boundary_add(), singular_chain_neg(), chain_boundary_neg()]))
   let t253 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@frag.frag_module(@term_syntax.parse_term("frag_sub((x : Frag[_]), (y : Frag[_])) == frag_add(x, frag_neg(y))"))])), t252)
-  chain_boundary_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], chain_boundary(p, frag_sub(c1, c2)) == frag_sub(chain_boundary(p, c1), chain_boundary(p, c2))"), t253))
+  thm_store.set("CHAIN_BOUNDARY_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], chain_boundary(p, frag_sub(c1, c2)) == frag_sub(chain_boundary(p, c1), chain_boundary(p, c2))"), t253))
 }
-
-///|
-let chain_boundary_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_SUB")
 
 ///|
 /// `CHAIN_BOUNDARY_SUB`
 pub fn chain_boundary_sub() -> @kernel.Thm {
-  chain_boundary_sub_c.get()
+  thm_store.get("CHAIN_BOUNDARY_SUB")
 }
 
 ///|
@@ -889,47 +775,38 @@ fn step_40() -> Unit raise {
   let t255 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t254 = @tactics.conv_tac(@equal.once_depth_conv(@equal.sym_conv))
   let t259 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t254), t255), t256), t257), t258)
-  chain_boundary_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (K) -> Frag[((Num) -> Real) -> A], ∀ k : (K) -> Bool, FINITE(k) → chain_boundary(p, iterate(frag_add, k, g)) == iterate(frag_add, k, o(chain_boundary(p), g))"), t259))
+  thm_store.set("CHAIN_BOUNDARY_SUM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (K) -> Frag[((Num) -> Real) -> A], ∀ k : (K) -> Bool, FINITE(k) → chain_boundary(p, iterate(frag_add, k, g)) == iterate(frag_add, k, o(chain_boundary(p), g))"), t259))
 }
-
-///|
-let chain_boundary_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_SUM")
 
 ///|
 /// `CHAIN_BOUNDARY_SUM`
 pub fn chain_boundary_sum() -> @kernel.Thm {
-  chain_boundary_sum_c.get()
+  thm_store.get("CHAIN_BOUNDARY_SUM")
 }
 
 ///|
 /// CHAIN_BOUNDARY_OF
 fn step_41() -> Unit raise {
   let t260 = @simp.rewrite_tac(@list.List([chain_boundary(), @frag.frag_extend_of()]))
-  chain_boundary_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real) -> A, chain_boundary(p, frag_of(f)) == (if p == 0 { frag_0 } else { iterate(frag_add, op_dot_dot(0, p), (k : Num) => frag_cmul(pow(-int_of_num(1), k), frag_of(singular_face(p, k, f)))) })"), t260))
+  thm_store.set("CHAIN_BOUNDARY_OF", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real) -> A, chain_boundary(p, frag_of(f)) == (if p == 0 { frag_0 } else { iterate(frag_add, op_dot_dot(0, p), (k : Num) => frag_cmul(pow(-int_of_num(1), k), frag_of(singular_face(p, k, f)))) })"), t260))
 }
-
-///|
-let chain_boundary_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_OF")
 
 ///|
 /// `CHAIN_BOUNDARY_OF`
 pub fn chain_boundary_of() -> @kernel.Thm {
-  chain_boundary_of_c.get()
+  thm_store.get("CHAIN_BOUNDARY_OF")
 }
 
 ///|
 /// mod_subset
 fn step_42() -> Unit raise {
-  mod_subset_c.set(@pair.new_definition(@term_syntax.parse_term("(mod_subset : ((Num, Topology[_]), Frag[((Num) -> Real) -> _], Frag[((Num) -> Real) -> _]) -> Bool)(((p : Num), (top : Topology[_])), (c1 : Frag[((Num) -> Real) -> _]), (c2 : Frag[((Num) -> Real) -> _])) == singular_chain((p, top), frag_sub(c1, c2))")))
+  thm_store.set("mod_subset", @pair.new_definition(@term_syntax.parse_term("(mod_subset : ((Num, Topology[_]), Frag[((Num) -> Real) -> _], Frag[((Num) -> Real) -> _]) -> Bool)(((p : Num), (top : Topology[_])), (c1 : Frag[((Num) -> Real) -> _]), (c2 : Frag[((Num) -> Real) -> _])) == singular_chain((p, top), frag_sub(c1, c2))")))
 }
-
-///|
-let mod_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mod_subset")
 
 ///|
 /// `mod_subset`
 pub fn mod_subset() -> @kernel.Thm {
-  mod_subset_c.get()
+  thm_store.get("mod_subset")
 }
 
 ///|
@@ -938,16 +815,13 @@ fn step_43() -> Unit raise {
   let t262 = @tactics.conv_tac(@frag.frag_module)
   let t261 = @tactics.repeat_tac(@tactics.strip_tac)
   let t263 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@int.cong(), mod_subset(), @metric.topspace_subtopology(), @sets.inter_empty(), singular_chain_empty()])), t261), t262)
-  mod_subset_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], op_eq_eq(c1, c2, mod_subset((p, subtopology(top, {})))) == (c1 == c2)"), t263))
+  thm_store.set("MOD_SUBSET_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], op_eq_eq(c1, c2, mod_subset((p, subtopology(top, {})))) == (c1 == c2)"), t263))
 }
-
-///|
-let mod_subset_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOD_SUBSET_EMPTY")
 
 ///|
 /// `MOD_SUBSET_EMPTY`
 pub fn mod_subset_empty() -> @kernel.Thm {
-  mod_subset_empty_c.get()
+  thm_store.get("MOD_SUBSET_EMPTY")
 }
 
 ///|
@@ -955,16 +829,13 @@ pub fn mod_subset_empty() -> @kernel.Thm {
 fn step_44() -> Unit raise {
   let t264 = @simp.rewrite_tac(@list.List([singular_chain_0()]))
   let t265 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@int.cong(), mod_subset(), @frag.frag_module(@term_syntax.parse_term("frag_sub((x : Frag[_]), x) == frag_0"))])), t264)
-  mod_subset_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], op_eq_eq(c, c, mod_subset((p, top)))"), t265))
+  thm_store.set("MOD_SUBSET_REFL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], op_eq_eq(c, c, mod_subset((p, top)))"), t265))
 }
-
-///|
-let mod_subset_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOD_SUBSET_REFL")
 
 ///|
 /// `MOD_SUBSET_REFL`
 pub fn mod_subset_refl() -> @kernel.Thm {
-  mod_subset_refl_c.get()
+  thm_store.get("MOD_SUBSET_REFL")
 }
 
 ///|
@@ -986,16 +857,13 @@ fn step_45() -> Unit raise {
   })
   let t266 = @simp.rewrite_tac(@list.List([@int.cong(), mod_subset()]))
   let t278 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t266), t275), t276), @tactics.ap_term_tac), t277)
-  mod_subset_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : Int, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], op_eq_eq(c1, c2, mod_subset((p, top))) → op_eq_eq(frag_cmul(a, c1), frag_cmul(a, c2), mod_subset((p, top)))"), t278))
+  thm_store.set("MOD_SUBSET_CMUL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : Int, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], op_eq_eq(c1, c2, mod_subset((p, top))) → op_eq_eq(frag_cmul(a, c1), frag_cmul(a, c2), mod_subset((p, top)))"), t278))
 }
-
-///|
-let mod_subset_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOD_SUBSET_CMUL")
 
 ///|
 /// `MOD_SUBSET_CMUL`
 pub fn mod_subset_cmul() -> @kernel.Thm {
-  mod_subset_cmul_c.get()
+  thm_store.get("MOD_SUBSET_CMUL")
 }
 
 ///|
@@ -1014,47 +882,38 @@ fn step_46() -> Unit raise {
   })
   let t279 = @simp.rewrite_tac(@list.List([@int.cong(), mod_subset()]))
   let t288 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t279), t285), t286), @tactics.ap_term_tac), t287)
-  mod_subset_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], ∀ d1 : Frag[((Num) -> Real) -> A], ∀ d2 : Frag[((Num) -> Real) -> A], op_eq_eq(c1, c2, mod_subset((p, top))) && op_eq_eq(d1, d2, mod_subset((p, top))) → op_eq_eq(frag_add(c1, d1), frag_add(c2, d2), mod_subset((p, top)))"), t288))
+  thm_store.set("MOD_SUBSET_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], ∀ d1 : Frag[((Num) -> Real) -> A], ∀ d2 : Frag[((Num) -> Real) -> A], op_eq_eq(c1, c2, mod_subset((p, top))) && op_eq_eq(d1, d2, mod_subset((p, top))) → op_eq_eq(frag_add(c1, d1), frag_add(c2, d2), mod_subset((p, top)))"), t288))
 }
-
-///|
-let mod_subset_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOD_SUBSET_ADD")
 
 ///|
 /// `MOD_SUBSET_ADD`
 pub fn mod_subset_add() -> @kernel.Thm {
-  mod_subset_add_c.get()
+  thm_store.get("MOD_SUBSET_ADD")
 }
 
 ///|
 /// singular_relcycle
 fn step_47() -> Unit raise {
-  singular_relcycle_c.set(@pair.new_definition(@term_syntax.parse_term("(singular_relcycle : ((Num, Topology[_], (_) -> Bool), Frag[((Num) -> Real) -> _]) -> Bool)(((p : Num), (top : Topology[_]), (s : (_) -> Bool)), (c : Frag[((Num) -> Real) -> _])) == (singular_chain((p, top), c) && op_eq_eq(chain_boundary(p, c), frag_0, mod_subset((p - 1, subtopology(top, s)))))")))
+  thm_store.set("singular_relcycle", @pair.new_definition(@term_syntax.parse_term("(singular_relcycle : ((Num, Topology[_], (_) -> Bool), Frag[((Num) -> Real) -> _]) -> Bool)(((p : Num), (top : Topology[_]), (s : (_) -> Bool)), (c : Frag[((Num) -> Real) -> _])) == (singular_chain((p, top), c) && op_eq_eq(chain_boundary(p, c), frag_0, mod_subset((p - 1, subtopology(top, s)))))")))
 }
-
-///|
-let singular_relcycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("singular_relcycle")
 
 ///|
 /// `singular_relcycle`
 pub fn singular_relcycle() -> @kernel.Thm {
-  singular_relcycle_c.get()
+  thm_store.get("singular_relcycle")
 }
 
 ///|
 /// SINGULAR_RELCYCLE_RESTRICT
 fn step_48() -> Unit raise {
   let t289 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), singular_relcycle(), @equal.gsym(@metric.subtopology_restrict())]))
-  singular_relcycle_restrict_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, singular_relcycle((p, top, s)) == singular_relcycle((p, top, INTER(topspace(top), s)))"), t289))
+  thm_store.set("SINGULAR_RELCYCLE_RESTRICT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, singular_relcycle((p, top, s)) == singular_relcycle((p, top, INTER(topspace(top), s)))"), t289))
 }
-
-///|
-let singular_relcycle_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELCYCLE_RESTRICT")
 
 ///|
 /// `SINGULAR_RELCYCLE_RESTRICT`
 pub fn singular_relcycle_restrict() -> @kernel.Thm {
-  singular_relcycle_restrict_c.get()
+  thm_store.get("SINGULAR_RELCYCLE_RESTRICT")
 }
 
 ///|
@@ -1062,16 +921,13 @@ pub fn singular_relcycle_restrict() -> @kernel.Thm {
 fn step_49() -> Unit raise {
   let t290 = @simp.rewrite_tac(@list.List([@frag.frag_module(@term_syntax.parse_term("frag_sub((x : Frag[_]), frag_0) == x"))]))
   let t291 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_relcycle(), @int.cong(), mod_subset()])), t290)
-  singular_relcycle_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c) == (singular_chain((p, top), c) && singular_chain((p - 1, subtopology(top, s)), chain_boundary(p, c)))"), t291))
+  thm_store.set("SINGULAR_RELCYCLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c) == (singular_chain((p, top), c) && singular_chain((p - 1, subtopology(top, s)), chain_boundary(p, c)))"), t291))
 }
-
-///|
-let singular_relcycle_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELCYCLE")
 
 ///|
 /// `SINGULAR_RELCYCLE`
 pub fn singular_relcycle_v1() -> @kernel.Thm {
-  singular_relcycle_v1_c.get()
+  thm_store.get("SINGULAR_RELCYCLE")
 }
 
 ///|
@@ -1079,16 +935,13 @@ pub fn singular_relcycle_v1() -> @kernel.Thm {
 fn step_50() -> Unit raise {
   let t292 = @simp.rewrite_tac(@list.List([mod_subset_refl()]))
   let t293 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_relcycle(), singular_chain_0(), chain_boundary_0()])), t292)
-  singular_relcycle_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, singular_relcycle((p, top, s), frag_0)"), t293))
+  thm_store.set("SINGULAR_RELCYCLE_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, singular_relcycle((p, top, s), frag_0)"), t293))
 }
-
-///|
-let singular_relcycle_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELCYCLE_0")
 
 ///|
 /// `SINGULAR_RELCYCLE_0`
 pub fn singular_relcycle_0() -> @kernel.Thm {
-  singular_relcycle_0_c.get()
+  thm_store.get("SINGULAR_RELCYCLE_0")
 }
 
 ///|
@@ -1110,16 +963,13 @@ fn step_51() -> Unit raise {
   let t295 = @tactics.repeat_tac(@tactics.strip_tac)
   let t294 = @simp.rewrite_tac(@list.List([chain_boundary_cmul()]))
   let t306 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([singular_relcycle(), singular_chain_cmul()])), t294), t295), t304), t305)
-  singular_relcycle_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ a : Int, ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c) → singular_relcycle((p, top, s), frag_cmul(a, c))"), t306))
+  thm_store.set("SINGULAR_RELCYCLE_CMUL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ a : Int, ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c) → singular_relcycle((p, top, s), frag_cmul(a, c))"), t306))
 }
-
-///|
-let singular_relcycle_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELCYCLE_CMUL")
 
 ///|
 /// `SINGULAR_RELCYCLE_CMUL`
 pub fn singular_relcycle_cmul() -> @kernel.Thm {
-  singular_relcycle_cmul_c.get()
+  thm_store.get("SINGULAR_RELCYCLE_CMUL")
 }
 
 ///|
@@ -1127,16 +977,13 @@ pub fn singular_relcycle_cmul() -> @kernel.Thm {
 fn step_52() -> Unit raise {
   let t307 = @frag.frag_module(@term_syntax.parse_term("frag_neg((x : Frag[_])) == frag_cmul(-int_of_num(1), x)"))
   let t308 = @meson.meson_tac(@list.List([singular_relcycle_cmul(), @frag.frag_module(@term_syntax.parse_term("frag_neg(frag_neg((x : Frag[_]))) == x")), t307]))
-  singular_relcycle_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), frag_neg(c)) == singular_relcycle((p, top, s), c)"), t308))
+  thm_store.set("SINGULAR_RELCYCLE_NEG", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), frag_neg(c)) == singular_relcycle((p, top, s), c)"), t308))
 }
-
-///|
-let singular_relcycle_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELCYCLE_NEG")
 
 ///|
 /// `SINGULAR_RELCYCLE_NEG`
 pub fn singular_relcycle_neg() -> @kernel.Thm {
-  singular_relcycle_neg_c.get()
+  thm_store.get("SINGULAR_RELCYCLE_NEG")
 }
 
 ///|
@@ -1166,16 +1013,13 @@ fn step_53() -> Unit raise {
   })))
   let t309 = @simp.simp_tac(@list.List([singular_relcycle(), singular_chain_add()]))
   let t325 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t309), t316), t317), t323), t324)
-  singular_relcycle_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c1) && singular_relcycle((p, top, s), c2) → singular_relcycle((p, top, s), frag_add(c1, c2))"), t325))
+  thm_store.set("SINGULAR_RELCYCLE_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c1) && singular_relcycle((p, top, s), c2) → singular_relcycle((p, top, s), frag_add(c1, c2))"), t325))
 }
-
-///|
-let singular_relcycle_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELCYCLE_ADD")
 
 ///|
 /// `SINGULAR_RELCYCLE_ADD`
 pub fn singular_relcycle_add() -> @kernel.Thm {
-  singular_relcycle_add_c.get()
+  thm_store.get("SINGULAR_RELCYCLE_ADD")
 }
 
 ///|
@@ -1187,16 +1031,13 @@ fn step_54() -> Unit raise {
   let t327 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t326 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t331 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(4, @tactics.gen_tac), t326), t327), t328), t329), t330)
-  singular_relcycle_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : (K) -> Frag[((Num) -> Real) -> A], ∀ k : (K) -> Bool, FINITE(k) && (∀ c : K, IN(c, k) → singular_relcycle((p, top, s), f(c))) → singular_relcycle((p, top, s), iterate(frag_add, k, f))"), t331))
+  thm_store.set("SINGULAR_RELCYCLE_SUM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : (K) -> Frag[((Num) -> Real) -> A], ∀ k : (K) -> Bool, FINITE(k) && (∀ c : K, IN(c, k) → singular_relcycle((p, top, s), f(c))) → singular_relcycle((p, top, s), iterate(frag_add, k, f))"), t331))
 }
-
-///|
-let singular_relcycle_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELCYCLE_SUM")
 
 ///|
 /// `SINGULAR_RELCYCLE_SUM`
 pub fn singular_relcycle_sum() -> @kernel.Thm {
-  singular_relcycle_sum_c.get()
+  thm_store.get("SINGULAR_RELCYCLE_SUM")
 }
 
 ///|
@@ -1204,32 +1045,26 @@ pub fn singular_relcycle_sum() -> @kernel.Thm {
 fn step_55() -> Unit raise {
   let t332 = @simp.simp_tac(@list.List([singular_relcycle_add(), singular_relcycle_neg()]))
   let t333 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@frag.frag_module(@term_syntax.parse_term("frag_sub((x : Frag[_]), (y : Frag[_])) == frag_add(x, frag_neg(y))"))])), t332)
-  singular_relcycle_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c1) && singular_relcycle((p, top, s), c2) → singular_relcycle((p, top, s), frag_sub(c1, c2))"), t333))
+  thm_store.set("SINGULAR_RELCYCLE_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c1) && singular_relcycle((p, top, s), c2) → singular_relcycle((p, top, s), frag_sub(c1, c2))"), t333))
 }
-
-///|
-let singular_relcycle_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELCYCLE_SUB")
 
 ///|
 /// `SINGULAR_RELCYCLE_SUB`
 pub fn singular_relcycle_sub() -> @kernel.Thm {
-  singular_relcycle_sub_c.get()
+  thm_store.get("SINGULAR_RELCYCLE_SUB")
 }
 
 ///|
 /// SINGULAR_CYCLE
 fn step_56() -> Unit raise {
   let t334 = @simp.rewrite_tac(@list.List([singular_relcycle(), mod_subset_empty()]))
-  singular_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, {}), c) == (singular_chain((p, top), c) && chain_boundary(p, c) == frag_0)"), t334))
+  thm_store.set("SINGULAR_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, {}), c) == (singular_chain((p, top), c) && chain_boundary(p, c) == frag_0)"), t334))
 }
-
-///|
-let singular_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CYCLE")
 
 ///|
 /// `SINGULAR_CYCLE`
 pub fn singular_cycle() -> @kernel.Thm {
-  singular_cycle_c.get()
+  thm_store.get("SINGULAR_CYCLE")
 }
 
 ///|
@@ -1237,47 +1072,38 @@ pub fn singular_cycle() -> @kernel.Thm {
 fn step_57() -> Unit raise {
   let t335 = @meson.meson_tac(@list.List([singular_chain_mono()]))
   let t336 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_cycle()])), t335)
-  singular_cycle_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], SUBSET(t, s) && singular_relcycle((p, subtopology(top, t), {}), c) → singular_relcycle((p, subtopology(top, s), {}), c)"), t336))
+  thm_store.set("SINGULAR_CYCLE_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], SUBSET(t, s) && singular_relcycle((p, subtopology(top, t), {}), c) → singular_relcycle((p, subtopology(top, s), {}), c)"), t336))
 }
-
-///|
-let singular_cycle_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CYCLE_MONO")
 
 ///|
 /// `SINGULAR_CYCLE_MONO`
 pub fn singular_cycle_mono() -> @kernel.Thm {
-  singular_cycle_mono_c.get()
+  thm_store.get("SINGULAR_CYCLE_MONO")
 }
 
 ///|
 /// singular_relboundary
 fn step_58() -> Unit raise {
-  singular_relboundary_c.set(@pair.new_definition(@term_syntax.parse_term("(singular_relboundary : ((Num, Topology[_], (_) -> Bool), Frag[((Num) -> Real) -> _]) -> Bool)(((p : Num), (top : Topology[_]), (s : (_) -> Bool)), (c : Frag[((Num) -> Real) -> _])) == (∃ d : Frag[((Num) -> Real) -> _], singular_chain((p + 1, top), d) && op_eq_eq(chain_boundary(p + 1, d), c, mod_subset((p, subtopology(top, s)))))")))
+  thm_store.set("singular_relboundary", @pair.new_definition(@term_syntax.parse_term("(singular_relboundary : ((Num, Topology[_], (_) -> Bool), Frag[((Num) -> Real) -> _]) -> Bool)(((p : Num), (top : Topology[_]), (s : (_) -> Bool)), (c : Frag[((Num) -> Real) -> _])) == (∃ d : Frag[((Num) -> Real) -> _], singular_chain((p + 1, top), d) && op_eq_eq(chain_boundary(p + 1, d), c, mod_subset((p, subtopology(top, s)))))")))
 }
-
-///|
-let singular_relboundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("singular_relboundary")
 
 ///|
 /// `singular_relboundary`
 pub fn singular_relboundary() -> @kernel.Thm {
-  singular_relboundary_c.get()
+  thm_store.get("singular_relboundary")
 }
 
 ///|
 /// SINGULAR_RELBOUNDARY_RESTRICT
 fn step_59() -> Unit raise {
   let t337 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), singular_relboundary(), @equal.gsym(@metric.subtopology_restrict())]))
-  singular_relboundary_restrict_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, singular_relboundary((p, top, s)) == singular_relboundary((p, top, INTER(topspace(top), s)))"), t337))
+  thm_store.set("SINGULAR_RELBOUNDARY_RESTRICT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, singular_relboundary((p, top, s)) == singular_relboundary((p, top, INTER(topspace(top), s)))"), t337))
 }
-
-///|
-let singular_relboundary_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY_RESTRICT")
 
 ///|
 /// `SINGULAR_RELBOUNDARY_RESTRICT`
 pub fn singular_relboundary_restrict() -> @kernel.Thm {
-  singular_relboundary_restrict_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY_RESTRICT")
 }
 
 ///|
@@ -1286,16 +1112,13 @@ fn step_60() -> Unit raise {
   let t339 = @meson.meson_tac(@list.List([]))
   let t338 = @simp.rewrite_tac(@list.List([@frag.frag_module(@term_syntax.parse_term("((d : Frag[_]) == frag_add((c : Frag[_]), (e : Frag[_]))) == (e == frag_sub(d, c))"))]))
   let t340 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([singular_relboundary(), @int.cong(), mod_subset()])), t338), t339)
-  singular_relboundary_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) == (∃ d : Frag[((Num) -> Real) -> A], ∃ e : Frag[((Num) -> Real) -> A], singular_chain((p + 1, top), d) && singular_chain((p, subtopology(top, s)), e) && chain_boundary(p + 1, d) == frag_add(c, e))"), t340))
+  thm_store.set("SINGULAR_RELBOUNDARY_ALT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) == (∃ d : Frag[((Num) -> Real) -> A], ∃ e : Frag[((Num) -> Real) -> A], singular_chain((p + 1, top), d) && singular_chain((p, subtopology(top, s)), e) && chain_boundary(p + 1, d) == frag_add(c, e))"), t340))
 }
-
-///|
-let singular_relboundary_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY_ALT")
 
 ///|
 /// `SINGULAR_RELBOUNDARY_ALT`
 pub fn singular_relboundary_alt() -> @kernel.Thm {
-  singular_relboundary_alt_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY_ALT")
 }
 
 ///|
@@ -1303,32 +1126,26 @@ pub fn singular_relboundary_alt() -> @kernel.Thm {
 fn step_61() -> Unit raise {
   let t341 = @meson.meson_tac(@list.List([singular_chain_neg(), @frag.frag_module(@term_syntax.parse_term("frag_neg(frag_neg((x : Frag[_]))) == x"))]))
   let t342 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_relboundary_alt(), @frag.frag_module(@term_syntax.parse_term("((d : Frag[_]) == frag_add((c : Frag[_]), (e : Frag[_]))) == (frag_add(d, frag_neg(e)) == c)"))])), t341)
-  singular_relboundary_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) == (∃ d : Frag[((Num) -> Real) -> A], ∃ e : Frag[((Num) -> Real) -> A], singular_chain((p + 1, top), d) && singular_chain((p, subtopology(top, s)), e) && frag_add(chain_boundary(p + 1, d), e) == c)"), t342))
+  thm_store.set("SINGULAR_RELBOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) == (∃ d : Frag[((Num) -> Real) -> A], ∃ e : Frag[((Num) -> Real) -> A], singular_chain((p + 1, top), d) && singular_chain((p, subtopology(top, s)), e) && frag_add(chain_boundary(p + 1, d), e) == c)"), t342))
 }
-
-///|
-let singular_relboundary_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY")
 
 ///|
 /// `SINGULAR_RELBOUNDARY`
 pub fn singular_relboundary_v1() -> @kernel.Thm {
-  singular_relboundary_v1_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY")
 }
 
 ///|
 /// SINGULAR_BOUNDARY
 fn step_62() -> Unit raise {
   let t343 = @simp.rewrite_tac(@list.List([singular_relboundary(), mod_subset_empty()]))
-  singular_boundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, {}), c) == (∃ d : Frag[((Num) -> Real) -> A], singular_chain((p + 1, top), d) && chain_boundary(p + 1, d) == c)"), t343))
+  thm_store.set("SINGULAR_BOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, {}), c) == (∃ d : Frag[((Num) -> Real) -> A], singular_chain((p + 1, top), d) && chain_boundary(p + 1, d) == c)"), t343))
 }
-
-///|
-let singular_boundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_BOUNDARY")
 
 ///|
 /// `SINGULAR_BOUNDARY`
 pub fn singular_boundary() -> @kernel.Thm {
-  singular_boundary_c.get()
+  thm_store.get("SINGULAR_BOUNDARY")
 }
 
 ///|
@@ -1354,16 +1171,13 @@ fn step_63() -> Unit raise {
   })
   let t344 = @tactics.repeat_tac(@tactics.strip_tac)
   let t357 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([singular_relboundary(), mod_subset_empty()])), t344), t349), t355), t356)
-  singular_boundary_imp_chain_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, {}), c) → singular_chain((p, top), c)"), t357))
+  thm_store.set("SINGULAR_BOUNDARY_IMP_CHAIN", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, {}), c) → singular_chain((p, top), c)"), t357))
 }
-
-///|
-let singular_boundary_imp_chain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_BOUNDARY_IMP_CHAIN")
 
 ///|
 /// `SINGULAR_BOUNDARY_IMP_CHAIN`
 pub fn singular_boundary_imp_chain() -> @kernel.Thm {
-  singular_boundary_imp_chain_c.get()
+  thm_store.get("SINGULAR_BOUNDARY_IMP_CHAIN")
 }
 
 ///|
@@ -1371,16 +1185,13 @@ pub fn singular_boundary_imp_chain() -> @kernel.Thm {
 fn step_64() -> Unit raise {
   let t358 = @meson.meson_tac(@list.List([singular_chain_mono()]))
   let t359 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_boundary()])), t358)
-  singular_boundary_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], SUBSET(t, s) && singular_relboundary((p, subtopology(top, t), {}), c) → singular_relboundary((p, subtopology(top, s), {}), c)"), t359))
+  thm_store.set("SINGULAR_BOUNDARY_MONO", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], SUBSET(t, s) && singular_relboundary((p, subtopology(top, t), {}), c) → singular_relboundary((p, subtopology(top, s), {}), c)"), t359))
 }
-
-///|
-let singular_boundary_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_BOUNDARY_MONO")
 
 ///|
 /// `SINGULAR_BOUNDARY_MONO`
 pub fn singular_boundary_mono() -> @kernel.Thm {
-  singular_boundary_mono_c.get()
+  thm_store.get("SINGULAR_BOUNDARY_MONO")
 }
 
 ///|
@@ -1408,16 +1219,13 @@ fn step_65() -> Unit raise {
     }
   }, @list.List([singular_relboundary_v1()]))
   let t376 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t363), @tactics.strip_tac), t368), t369), t370), t371), t372), t373), t374), t375)
-  singular_relboundary_imp_chain_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) → singular_chain((p, top), c)"), t376))
+  thm_store.set("SINGULAR_RELBOUNDARY_IMP_CHAIN", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) → singular_chain((p, top), c)"), t376))
 }
-
-///|
-let singular_relboundary_imp_chain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY_IMP_CHAIN")
 
 ///|
 /// `SINGULAR_RELBOUNDARY_IMP_CHAIN`
 pub fn singular_relboundary_imp_chain() -> @kernel.Thm {
-  singular_relboundary_imp_chain_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY_IMP_CHAIN")
 }
 
 ///|
@@ -1429,16 +1237,13 @@ fn step_66() -> Unit raise {
   let t378 = @tactics.exists_tac(@term_syntax.parse_term("(frag_0 : Frag[((Num) -> Real) -> A])"))
   let t377 = @tactics.repeat_tac(@tactics.strip_tac)
   let t382 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([singular_relboundary()])), t377), t378), t379), t380), t381)
-  singular_chain_imp_relboundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, subtopology(top, s)), c) → singular_relboundary((p, top, s), c)"), t382))
+  thm_store.set("SINGULAR_CHAIN_IMP_RELBOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, subtopology(top, s)), c) → singular_relboundary((p, top, s), c)"), t382))
 }
-
-///|
-let singular_chain_imp_relboundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_IMP_RELBOUNDARY")
 
 ///|
 /// `SINGULAR_CHAIN_IMP_RELBOUNDARY`
 pub fn singular_chain_imp_relboundary() -> @kernel.Thm {
-  singular_chain_imp_relboundary_c.get()
+  thm_store.get("SINGULAR_CHAIN_IMP_RELBOUNDARY")
 }
 
 ///|
@@ -1448,16 +1253,13 @@ fn step_67() -> Unit raise {
   let t384 = @tactics.exists_tac(@term_syntax.parse_term("(frag_0 : Frag[((Num) -> Real) -> A])"))
   let t383 = @simp.rewrite_tac(@list.List([singular_relboundary()]))
   let t386 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t383), t384), t385)
-  singular_relboundary_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, singular_relboundary((p, top, s), frag_0)"), t386))
+  thm_store.set("SINGULAR_RELBOUNDARY_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, singular_relboundary((p, top, s), frag_0)"), t386))
 }
-
-///|
-let singular_relboundary_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY_0")
 
 ///|
 /// `SINGULAR_RELBOUNDARY_0`
 pub fn singular_relboundary_0() -> @kernel.Thm {
-  singular_relboundary_0_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY_0")
 }
 
 ///|
@@ -1465,16 +1267,13 @@ pub fn singular_relboundary_0() -> @kernel.Thm {
 fn step_68() -> Unit raise {
   let t387 = @meson.meson_tac(@list.List([singular_chain_cmul(), chain_boundary_cmul(), mod_subset_cmul()]))
   let t388 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_relboundary()])), t387)
-  singular_relboundary_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ a : Int, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) → singular_relboundary((p, top, s), frag_cmul(a, c))"), t388))
+  thm_store.set("SINGULAR_RELBOUNDARY_CMUL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ a : Int, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) → singular_relboundary((p, top, s), frag_cmul(a, c))"), t388))
 }
-
-///|
-let singular_relboundary_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY_CMUL")
 
 ///|
 /// `SINGULAR_RELBOUNDARY_CMUL`
 pub fn singular_relboundary_cmul() -> @kernel.Thm {
-  singular_relboundary_cmul_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY_CMUL")
 }
 
 ///|
@@ -1482,16 +1281,13 @@ pub fn singular_relboundary_cmul() -> @kernel.Thm {
 fn step_69() -> Unit raise {
   let t389 = @frag.frag_module(@term_syntax.parse_term("frag_neg((x : Frag[_])) == frag_cmul(-int_of_num(1), x)"))
   let t390 = @meson.meson_tac(@list.List([singular_relboundary_cmul(), @frag.frag_module(@term_syntax.parse_term("frag_neg(frag_neg((x : Frag[_]))) == x")), t389]))
-  singular_relboundary_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), frag_neg(c)) == singular_relboundary((p, top, s), c)"), t390))
+  thm_store.set("SINGULAR_RELBOUNDARY_NEG", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), frag_neg(c)) == singular_relboundary((p, top, s), c)"), t390))
 }
-
-///|
-let singular_relboundary_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY_NEG")
 
 ///|
 /// `SINGULAR_RELBOUNDARY_NEG`
 pub fn singular_relboundary_neg() -> @kernel.Thm {
-  singular_relboundary_neg_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY_NEG")
 }
 
 ///|
@@ -1499,16 +1295,13 @@ pub fn singular_relboundary_neg() -> @kernel.Thm {
 fn step_70() -> Unit raise {
   let t391 = @meson.meson_tac(@list.List([singular_chain_add(), chain_boundary_add(), mod_subset_add()]))
   let t392 = @tactics.then_tac(@simp.rewrite_tac(@list.List([singular_relboundary()])), t391)
-  singular_relboundary_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c1) && singular_relboundary((p, top, s), c2) → singular_relboundary((p, top, s), frag_add(c1, c2))"), t392))
+  thm_store.set("SINGULAR_RELBOUNDARY_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c1) && singular_relboundary((p, top, s), c2) → singular_relboundary((p, top, s), frag_add(c1, c2))"), t392))
 }
-
-///|
-let singular_relboundary_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY_ADD")
 
 ///|
 /// `SINGULAR_RELBOUNDARY_ADD`
 pub fn singular_relboundary_add() -> @kernel.Thm {
-  singular_relboundary_add_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY_ADD")
 }
 
 ///|
@@ -1516,47 +1309,38 @@ pub fn singular_relboundary_add() -> @kernel.Thm {
 fn step_71() -> Unit raise {
   let t393 = @simp.simp_tac(@list.List([singular_relboundary_add(), singular_relboundary_neg()]))
   let t394 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@frag.frag_module(@term_syntax.parse_term("frag_sub((x : Frag[_]), (y : Frag[_])) == frag_add(x, frag_neg(y))"))])), t393)
-  singular_relboundary_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c1) && singular_relboundary((p, top, s), c2) → singular_relboundary((p, top, s), frag_sub(c1, c2))"), t394))
+  thm_store.set("SINGULAR_RELBOUNDARY_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c1) && singular_relboundary((p, top, s), c2) → singular_relboundary((p, top, s), frag_sub(c1, c2))"), t394))
 }
-
-///|
-let singular_relboundary_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY_SUB")
 
 ///|
 /// `SINGULAR_RELBOUNDARY_SUB`
 pub fn singular_relboundary_sub() -> @kernel.Thm {
-  singular_relboundary_sub_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY_SUB")
 }
 
 ///|
 /// homologous_rel
 fn step_72() -> Unit raise {
-  homologous_rel_c.set(@pair.new_definition(@term_syntax.parse_term("(homologous_rel : ((Num, Topology[A], (A) -> Bool), Frag[((Num) -> Real) -> A], Frag[((Num) -> Real) -> A]) -> Bool)(((p : Num), (top : Topology[A]), (s : (A) -> Bool)), (c1 : Frag[((Num) -> Real) -> A]), (c2 : Frag[((Num) -> Real) -> A])) == singular_relboundary((p, top, s), frag_sub(c1, c2))")))
+  thm_store.set("homologous_rel", @pair.new_definition(@term_syntax.parse_term("(homologous_rel : ((Num, Topology[A], (A) -> Bool), Frag[((Num) -> Real) -> A], Frag[((Num) -> Real) -> A]) -> Bool)(((p : Num), (top : Topology[A]), (s : (A) -> Bool)), (c1 : Frag[((Num) -> Real) -> A]), (c2 : Frag[((Num) -> Real) -> A])) == singular_relboundary((p, top, s), frag_sub(c1, c2))")))
 }
-
-///|
-let homologous_rel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("homologous_rel")
 
 ///|
 /// `homologous_rel`
 pub fn homologous_rel() -> @kernel.Thm {
-  homologous_rel_c.get()
+  thm_store.get("homologous_rel")
 }
 
 ///|
 /// HOMOLOGOUS_REL_RESTRICT
 fn step_73() -> Unit raise {
   let t395 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), homologous_rel(), @equal.gsym(singular_relboundary_restrict())]))
-  homologous_rel_restrict_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, homologous_rel((p, top, s)) == homologous_rel((p, top, INTER(topspace(top), s)))"), t395))
+  thm_store.set("HOMOLOGOUS_REL_RESTRICT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, homologous_rel((p, top, s)) == homologous_rel((p, top, INTER(topspace(top), s)))"), t395))
 }
-
-///|
-let homologous_rel_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_RESTRICT")
 
 ///|
 /// `HOMOLOGOUS_REL_RESTRICT`
 pub fn homologous_rel_restrict() -> @kernel.Thm {
-  homologous_rel_restrict_c.get()
+  thm_store.get("HOMOLOGOUS_REL_RESTRICT")
 }
 
 ///|
@@ -1564,16 +1348,13 @@ pub fn homologous_rel_restrict() -> @kernel.Thm {
 fn step_74() -> Unit raise {
   let t396 = @simp.rewrite_tac(@list.List([singular_relboundary_0()]))
   let t397 = @tactics.then_tac(@simp.rewrite_tac(@list.List([homologous_rel(), @frag.frag_module(@term_syntax.parse_term("frag_sub((x : Frag[_]), x) == frag_0"))])), t396)
-  homologous_rel_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c, c)"), t397))
+  thm_store.set("HOMOLOGOUS_REL_REFL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c, c)"), t397))
 }
-
-///|
-let homologous_rel_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_REFL")
 
 ///|
 /// `HOMOLOGOUS_REL_REFL`
 pub fn homologous_rel_refl() -> @kernel.Thm {
-  homologous_rel_refl_c.get()
+  thm_store.get("HOMOLOGOUS_REL_REFL")
 }
 
 ///|
@@ -1588,16 +1369,13 @@ fn step_75() -> Unit raise {
   }, @list.List([@equal.gsym(singular_relboundary_neg())]))
   let t398 = @simp.rewrite_tac(@list.List([homologous_rel()]))
   let t404 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t398), t402), t403)
-  homologous_rel_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c2) == homologous_rel((p, top, s), c2, c1)"), t404))
+  thm_store.set("HOMOLOGOUS_REL_SYM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c2) == homologous_rel((p, top, s), c2, c1)"), t404))
 }
-
-///|
-let homologous_rel_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_SYM")
 
 ///|
 /// `HOMOLOGOUS_REL_SYM`
 pub fn homologous_rel_sym() -> @kernel.Thm {
-  homologous_rel_sym_c.get()
+  thm_store.get("HOMOLOGOUS_REL_SYM")
 }
 
 ///|
@@ -1616,16 +1394,13 @@ fn step_76() -> Unit raise {
   })
   let t405 = @simp.rewrite_tac(@list.List([homologous_rel()]))
   let t414 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t405), t411), t412), @tactics.ap_term_tac), t413)
-  homologous_rel_trans_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], ∀ c3 : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c2) && homologous_rel((p, top, s), c2, c3) → homologous_rel((p, top, s), c1, c3)"), t414))
+  thm_store.set("HOMOLOGOUS_REL_TRANS", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], ∀ c3 : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c2) && homologous_rel((p, top, s), c2, c3) → homologous_rel((p, top, s), c1, c3)"), t414))
 }
-
-///|
-let homologous_rel_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_TRANS")
 
 ///|
 /// `HOMOLOGOUS_REL_TRANS`
 pub fn homologous_rel_trans() -> @kernel.Thm {
-  homologous_rel_trans_c.get()
+  thm_store.get("HOMOLOGOUS_REL_TRANS")
 }
 
 ///|
@@ -1633,16 +1408,13 @@ pub fn homologous_rel_trans() -> @kernel.Thm {
 fn step_77() -> Unit raise {
   let t415 = @meson.meson_tac(@list.List([homologous_rel_refl(), homologous_rel_sym(), homologous_rel_trans()]))
   let t416 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm()])), t415)
-  homologous_rel_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], (homologous_rel((p, top, s), c1) == homologous_rel((p, top, s), c2)) == homologous_rel((p, top, s), c1, c2)"), t416))
+  thm_store.set("HOMOLOGOUS_REL_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], (homologous_rel((p, top, s), c1) == homologous_rel((p, top, s), c2)) == homologous_rel((p, top, s), c1, c2)"), t416))
 }
-
-///|
-let homologous_rel_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_EQ")
 
 ///|
 /// `HOMOLOGOUS_REL_EQ`
 pub fn homologous_rel_eq() -> @kernel.Thm {
-  homologous_rel_eq_c.get()
+  thm_store.get("HOMOLOGOUS_REL_EQ")
 }
 
 ///|
@@ -1673,16 +1445,13 @@ fn step_78() -> Unit raise {
   let t419 = @list.List([@meson.meson_tac(@list.List([homologous_rel_sym()])), t418])
   let t417 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, ∀ y : _, (R : (_, _) -> Bool)(x, y) → R(y, x)) && (∀ x : _, ∀ y : _, R(x, y) → (P : (_) -> Bool)(y) → P(x)) → (∀ x : _, ∀ y : _, R(x, y) → P(x) == P(y))")))
   let t435 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(3, @tactics.gen_tac), t417), @tactics.conj_tac), t419), t420), @tactics.disch_tac), t426), t427), t433), t434)
-  homologous_rel_singular_chain_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c2) → singular_chain((p, top), c1) == singular_chain((p, top), c2)"), t435))
+  thm_store.set("HOMOLOGOUS_REL_SINGULAR_CHAIN", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c2) → singular_chain((p, top), c1) == singular_chain((p, top), c2)"), t435))
 }
-
-///|
-let homologous_rel_singular_chain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_SINGULAR_CHAIN")
 
 ///|
 /// `HOMOLOGOUS_REL_SINGULAR_CHAIN`
 pub fn homologous_rel_singular_chain() -> @kernel.Thm {
-  homologous_rel_singular_chain_c.get()
+  thm_store.get("HOMOLOGOUS_REL_SINGULAR_CHAIN")
 }
 
 ///|
@@ -1701,16 +1470,13 @@ fn step_79() -> Unit raise {
   })
   let t436 = @simp.rewrite_tac(@list.List([homologous_rel()]))
   let t445 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t436), t442), t443), @tactics.ap_term_tac), t444)
-  homologous_rel_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c1' : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], ∀ c2' : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c1') && homologous_rel((p, top, s), c2, c2') → homologous_rel((p, top, s), frag_add(c1, c2), frag_add(c1', c2'))"), t445))
+  thm_store.set("HOMOLOGOUS_REL_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c1' : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], ∀ c2' : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c1') && homologous_rel((p, top, s), c2, c2') → homologous_rel((p, top, s), frag_add(c1, c2), frag_add(c1', c2'))"), t445))
 }
-
-///|
-let homologous_rel_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_ADD")
 
 ///|
 /// `HOMOLOGOUS_REL_ADD`
 pub fn homologous_rel_add() -> @kernel.Thm {
-  homologous_rel_add_c.get()
+  thm_store.get("HOMOLOGOUS_REL_ADD")
 }
 
 ///|
@@ -1729,16 +1495,13 @@ fn step_80() -> Unit raise {
   })
   let t446 = @simp.rewrite_tac(@list.List([homologous_rel()]))
   let t455 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t446), t452), t453), @tactics.ap_term_tac), t454)
-  homologous_rel_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c1' : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], ∀ c2' : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c1') && homologous_rel((p, top, s), c2, c2') → homologous_rel((p, top, s), frag_sub(c1, c2), frag_sub(c1', c2'))"), t455))
+  thm_store.set("HOMOLOGOUS_REL_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c1' : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], ∀ c2' : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c1') && homologous_rel((p, top, s), c2, c2') → homologous_rel((p, top, s), frag_sub(c1, c2), frag_sub(c1', c2'))"), t455))
 }
-
-///|
-let homologous_rel_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_SUB")
 
 ///|
 /// `HOMOLOGOUS_REL_SUB`
 pub fn homologous_rel_sub() -> @kernel.Thm {
-  homologous_rel_sub_c.get()
+  thm_store.get("HOMOLOGOUS_REL_SUB")
 }
 
 ///|
@@ -1774,16 +1537,13 @@ fn step_81() -> Unit raise {
   let t457 = @simp.abbrev_tac(@term_syntax.parse_term("(l : (K) -> Bool) == UNION({(i : K) | IN(i, (k : (K) -> Bool)) && !((f : (K) -> Frag[((Num) -> Real) -> A])(i) == frag_0)}, {(i : K) | IN(i, k) && !((g : (K) -> Frag[((Num) -> Real) -> A])(i) == frag_0)})"))
   let t456 = @tactics.repeat_tac(@tactics.strip_tac)
   let t480 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@sets.finite_union())])), t456), t457), t462), t466), t470), t471), t472), t474), t476), t477), t478), t479)
-  homologous_rel_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : (K) -> Frag[((Num) -> Real) -> A], ∀ g : (K) -> Frag[((Num) -> Real) -> A], ∀ k : (K) -> Bool, (∀ i : K, IN(i, k) → homologous_rel((p, top, s), f(i), g(i))) && FINITE({(i : K) | IN(i, k) && !(f(i) == frag_0)}) && FINITE({(i : K) | IN(i, k) && !(g(i) == frag_0)}) → homologous_rel((p, top, s), iterate(frag_add, k, f), iterate(frag_add, k, g))"), t480))
+  thm_store.set("HOMOLOGOUS_REL_SUM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : (K) -> Frag[((Num) -> Real) -> A], ∀ g : (K) -> Frag[((Num) -> Real) -> A], ∀ k : (K) -> Bool, (∀ i : K, IN(i, k) → homologous_rel((p, top, s), f(i), g(i))) && FINITE({(i : K) | IN(i, k) && !(f(i) == frag_0)}) && FINITE({(i : K) | IN(i, k) && !(g(i) == frag_0)}) → homologous_rel((p, top, s), iterate(frag_add, k, f), iterate(frag_add, k, g))"), t480))
 }
-
-///|
-let homologous_rel_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_SUM")
 
 ///|
 /// `HOMOLOGOUS_REL_SUM`
 pub fn homologous_rel_sum() -> @kernel.Thm {
-  homologous_rel_sum_c.get()
+  thm_store.get("HOMOLOGOUS_REL_SUM")
 }
 
 ///|
@@ -1810,16 +1570,13 @@ fn step_82() -> Unit raise {
     }
   })))
   let t496 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t487), t489), t490), t491), t492), @tactics.strip_tac), t493), t494), t495)
-  chain_homotopic_imp_homologous_rel_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ h : (Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> B], ∀ h' : (Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> B], ∀ f : (Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> B], ∀ g : (Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> B], (∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → singular_chain((p + 1, top'), h(c))) && (∀ c : Frag[((Num) -> Real) -> A], singular_chain((p - 1, subtopology(top, s)), c) → singular_chain((p, subtopology(top', t)), h'(c))) && (∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → frag_add(chain_boundary(p + 1, h(c)), h'(chain_boundary(p, c))) == frag_sub(f(c), g(c))) → (∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c) → homologous_rel((p, top', t), f(c), g(c)))"), t496))
+  thm_store.set("CHAIN_HOMOTOPIC_IMP_HOMOLOGOUS_REL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ h : (Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> B], ∀ h' : (Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> B], ∀ f : (Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> B], ∀ g : (Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> B], (∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → singular_chain((p + 1, top'), h(c))) && (∀ c : Frag[((Num) -> Real) -> A], singular_chain((p - 1, subtopology(top, s)), c) → singular_chain((p, subtopology(top', t)), h'(c))) && (∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → frag_add(chain_boundary(p + 1, h(c)), h'(chain_boundary(p, c))) == frag_sub(f(c), g(c))) → (∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c) → homologous_rel((p, top', t), f(c), g(c)))"), t496))
 }
-
-///|
-let chain_homotopic_imp_homologous_rel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_HOMOTOPIC_IMP_HOMOLOGOUS_REL")
 
 ///|
 /// `CHAIN_HOMOTOPIC_IMP_HOMOLOGOUS_REL`
 pub fn chain_homotopic_imp_homologous_rel() -> @kernel.Thm {
-  chain_homotopic_imp_homologous_rel_c.get()
+  thm_store.get("CHAIN_HOMOTOPIC_IMP_HOMOLOGOUS_REL")
 }
 
 ///|
@@ -1961,16 +1718,13 @@ fn step_83() -> Unit raise {
       })(x573))
     })(x574)(x574)
   }), @tactics.ants_tac), t580), t581), t582), t584), @tactics.strip_tac), t585), t586), @tactics.ap_term_tac), @tactics.ap_term_tac), t587), t588), t589), t590), t591), t594), t595), t596), t597), t598), t599), @int.asm_arith_tac)
-  chain_boundary_boundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → chain_boundary(p - 1, chain_boundary(p, c)) == frag_0"), t600))
+  thm_store.set("CHAIN_BOUNDARY_BOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → chain_boundary(p - 1, chain_boundary(p, c)) == frag_0"), t600))
 }
-
-///|
-let chain_boundary_boundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_BOUNDARY")
 
 ///|
 /// `CHAIN_BOUNDARY_BOUNDARY`
 pub fn chain_boundary_boundary() -> @kernel.Thm {
-  chain_boundary_boundary_c.get()
+  thm_store.get("CHAIN_BOUNDARY_BOUNDARY")
 }
 
 ///|
@@ -1988,16 +1742,13 @@ fn step_84() -> Unit raise {
   })
   let t601 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(p : Num) + 2 == p + 1 + 1"))]))
   let t609 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t601), t607), t608)
-  chain_boundary_boundary_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p + 1, top), c) → chain_boundary(p, chain_boundary(p + 1, c)) == frag_0"), t609))
+  thm_store.set("CHAIN_BOUNDARY_BOUNDARY_ALT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p + 1, top), c) → chain_boundary(p, chain_boundary(p + 1, c)) == frag_0"), t609))
 }
-
-///|
-let chain_boundary_boundary_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_BOUNDARY_ALT")
 
 ///|
 /// `CHAIN_BOUNDARY_BOUNDARY_ALT`
 pub fn chain_boundary_boundary_alt() -> @kernel.Thm {
-  chain_boundary_boundary_alt_c.get()
+  thm_store.get("CHAIN_BOUNDARY_BOUNDARY_ALT")
 }
 
 ///|
@@ -2031,16 +1782,13 @@ fn step_85() -> Unit raise {
   })
   let t610 = @simp.rewrite_tac(@list.List([singular_relboundary_v1(), singular_relcycle_v1()]))
   let t631 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t610), @tactics.strip_tac), t615), t616), @tactics.conj_tac), t617), t618), t624), t625), t626), t627), t628), t629), t630)
-  singular_relboundary_imp_relcycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : (A) -> Bool, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) → singular_relcycle((p, top, s), c)"), t631))
+  thm_store.set("SINGULAR_RELBOUNDARY_IMP_RELCYCLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : (A) -> Bool, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) → singular_relcycle((p, top, s), c)"), t631))
 }
-
-///|
-let singular_relboundary_imp_relcycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY_IMP_RELCYCLE")
 
 ///|
 /// `SINGULAR_RELBOUNDARY_IMP_RELCYCLE`
 pub fn singular_relboundary_imp_relcycle() -> @kernel.Thm {
-  singular_relboundary_imp_relcycle_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY_IMP_RELCYCLE")
 }
 
 ///|
@@ -2090,31 +1838,25 @@ fn step_86() -> Unit raise {
   let t634 = @list.List([@meson.meson_tac(@list.List([homologous_rel_sym()])), t633])
   let t632 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, ∀ y : _, (R : (_, _) -> Bool)(x, y) → R(y, x)) && (∀ x : _, ∀ y : _, R(x, y) → (P : (_) -> Bool)(y) → P(x)) → (∀ x : _, ∀ y : _, R(x, y) → P(x) == P(y))")))
   let t664 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(3, @tactics.gen_tac), t632), @tactics.conj_tac), t634), @tactics.disch_tac), t635), t636), @tactics.conj_tac), t637), t641), t642), t648), t649), t654), t655), t661), t662), t663)
-  homologous_rel_singular_relcycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c2) → singular_relcycle((p, top, s), c1) == singular_relcycle((p, top, s), c2)"), t664))
+  thm_store.set("HOMOLOGOUS_REL_SINGULAR_RELCYCLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], homologous_rel((p, top, s), c1, c2) → singular_relcycle((p, top, s), c1) == singular_relcycle((p, top, s), c2)"), t664))
 }
-
-///|
-let homologous_rel_singular_relcycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_SINGULAR_RELCYCLE")
 
 ///|
 /// `HOMOLOGOUS_REL_SINGULAR_RELCYCLE`
 pub fn homologous_rel_singular_relcycle() -> @kernel.Thm {
-  homologous_rel_singular_relcycle_c.get()
+  thm_store.get("HOMOLOGOUS_REL_SINGULAR_RELCYCLE")
 }
 
 ///|
 /// simplex_map
 fn step_87() -> Unit raise {
-  simplex_map_c.set(@pair.new_definition(@term_syntax.parse_term("(simplex_map : (Num, (A) -> B, ((Num) -> Real) -> A, (Num) -> Real) -> B)((p : Num), (g : (A) -> B), (c : ((Num) -> Real) -> A)) == RESTRICTION(standard_simplex(p), o(g, c))")))
+  thm_store.set("simplex_map", @pair.new_definition(@term_syntax.parse_term("(simplex_map : (Num, (A) -> B, ((Num) -> Real) -> A, (Num) -> Real) -> B)((p : Num), (g : (A) -> B), (c : ((Num) -> Real) -> A)) == RESTRICTION(standard_simplex(p), o(g, c))")))
 }
-
-///|
-let simplex_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simplex_map")
 
 ///|
 /// `simplex_map`
 pub fn simplex_map() -> @kernel.Thm {
-  simplex_map_c.get()
+  thm_store.get("simplex_map")
 }
 
 ///|
@@ -2126,16 +1868,13 @@ fn step_88() -> Unit raise {
   let t666 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@sets.in_()]))(@sets.restriction_in_extensional())]))
   let t665 = @tactics.repeat_tac(@tactics.strip_tac)
   let t670 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([singular_simplex(), simplex_map()])), t665), t666), t667), t668), t669)
-  singular_simplex_simplex_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : ((Num) -> Real) -> A, ∀ g : (A) -> B, singular_simplex((p, top), f) && continuous_map((top, top'), g) → singular_simplex((p, top'), simplex_map(p, g, f))"), t670))
+  thm_store.set("SINGULAR_SIMPLEX_SIMPLEX_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : ((Num) -> Real) -> A, ∀ g : (A) -> B, singular_simplex((p, top), f) && continuous_map((top, top'), g) → singular_simplex((p, top'), simplex_map(p, g, f))"), t670))
 }
-
-///|
-let singular_simplex_simplex_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SIMPLEX_SIMPLEX_MAP")
 
 ///|
 /// `SINGULAR_SIMPLEX_SIMPLEX_MAP`
 pub fn singular_simplex_simplex_map() -> @kernel.Thm {
-  singular_simplex_simplex_map_c.get()
+  thm_store.get("SINGULAR_SIMPLEX_SIMPLEX_MAP")
 }
 
 ///|
@@ -2147,16 +1886,13 @@ fn step_89() -> Unit raise {
   let t672 = @simp.rewrite_tac(@list.List([@metric.continuous_map()]))
   let t671 = @simp.simp_tac(@list.List([@sets.restriction(), @trivia.o_def(), @sets.extensional(), @sets.in_elim_thm()]))
   let t676 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([simplex_map(), singular_simplex(), @class.fun_eq_thm()])), t671), t672), t673), t674), t675)
-  simplex_map_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (A) -> B, ∀ g : (A) -> B, ∀ top : Topology[A], ∀ c : ((Num) -> Real) -> A, singular_simplex((p, top), c) && (∀ x : A, IN(x, topspace(top)) → f(x) == g(x)) → simplex_map(p, f, c) == simplex_map(p, g, c)"), t676))
+  thm_store.set("SIMPLEX_MAP_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (A) -> B, ∀ g : (A) -> B, ∀ top : Topology[A], ∀ c : ((Num) -> Real) -> A, singular_simplex((p, top), c) && (∀ x : A, IN(x, topspace(top)) → f(x) == g(x)) → simplex_map(p, f, c) == simplex_map(p, g, c)"), t676))
 }
-
-///|
-let simplex_map_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_MAP_EQ")
 
 ///|
 /// `SIMPLEX_MAP_EQ`
 pub fn simplex_map_eq() -> @kernel.Thm {
-  simplex_map_eq_c.get()
+  thm_store.get("SIMPLEX_MAP_EQ")
 }
 
 ///|
@@ -2168,32 +1904,26 @@ fn step_90() -> Unit raise {
   let t678 = @simp.rewrite_tac(@list.List([@metric.continuous_map()]))
   let t677 = @simp.simp_tac(@list.List([@sets.restriction(), @trivia.o_def(), @sets.extensional(), @sets.in_elim_thm()]))
   let t682 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([simplex_map(), singular_simplex(), @class.fun_eq_thm()])), t677), t678), t679), t680), t681)
-  simplex_map_id_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (A) -> A, ∀ top : Topology[A], ∀ c : ((Num) -> Real) -> A, singular_simplex((p, top), c) && (∀ x : A, IN(x, topspace(top)) → f(x) == x) → simplex_map(p, f, c) == c"), t682))
+  thm_store.set("SIMPLEX_MAP_ID_GEN", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (A) -> A, ∀ top : Topology[A], ∀ c : ((Num) -> Real) -> A, singular_simplex((p, top), c) && (∀ x : A, IN(x, topspace(top)) → f(x) == x) → simplex_map(p, f, c) == c"), t682))
 }
-
-///|
-let simplex_map_id_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_MAP_ID_GEN")
 
 ///|
 /// `SIMPLEX_MAP_ID_GEN`
 pub fn simplex_map_id_gen() -> @kernel.Thm {
-  simplex_map_id_gen_c.get()
+  thm_store.get("SIMPLEX_MAP_ID_GEN")
 }
 
 ///|
 /// SIMPLEX_MAP_I
 fn step_91() -> Unit raise {
   let t683 = @simp.rewrite_tac(@list.List([simplex_map(), @class.fun_eq_thm(), @trivia.i_o_id()]))
-  simplex_map_i_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, (simplex_map : (Num, (A) -> A, ((Num) -> Real) -> A, (Num) -> Real) -> A)(p, (I : (A) -> A)) == (RESTRICTION : (((Num) -> Real) -> Bool, ((Num) -> Real) -> A, (Num) -> Real) -> A)(standard_simplex(p))"), t683))
+  thm_store.set("SIMPLEX_MAP_I", @tactics.prove(@term_syntax.parse_term("∀ p : Num, (simplex_map : (Num, (A) -> A, ((Num) -> Real) -> A, (Num) -> Real) -> A)(p, (I : (A) -> A)) == (RESTRICTION : (((Num) -> Real) -> Bool, ((Num) -> Real) -> A, (Num) -> Real) -> A)(standard_simplex(p))"), t683))
 }
-
-///|
-let simplex_map_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_MAP_I")
 
 ///|
 /// `SIMPLEX_MAP_I`
 pub fn simplex_map_i() -> @kernel.Thm {
-  simplex_map_i_c.get()
+  thm_store.get("SIMPLEX_MAP_I")
 }
 
 ///|
@@ -2201,16 +1931,13 @@ pub fn simplex_map_i() -> @kernel.Thm {
 fn step_92() -> Unit raise {
   let t684 = @simp.rewrite_tac(@list.List([@trivia.o_assoc()]))
   let t685 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplex_map(), @class.fun_eq_thm(), @trivia.o_thm(), @sets.restriction_compose_right()])), t684)
-  simplex_map_compose_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ h : (B) -> C, simplex_map(p, o(h, g)) == o(simplex_map(p, h), simplex_map(p, g))"), t685))
+  thm_store.set("SIMPLEX_MAP_COMPOSE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ h : (B) -> C, simplex_map(p, o(h, g)) == o(simplex_map(p, h), simplex_map(p, g))"), t685))
 }
-
-///|
-let simplex_map_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_MAP_COMPOSE")
 
 ///|
 /// `SIMPLEX_MAP_COMPOSE`
 pub fn simplex_map_compose() -> @kernel.Thm {
-  simplex_map_compose_c.get()
+  thm_store.get("SIMPLEX_MAP_COMPOSE")
 }
 
 ///|
@@ -2218,31 +1945,25 @@ pub fn simplex_map_compose() -> @kernel.Thm {
 fn step_93() -> Unit raise {
   let t686 = @simp.simp_tac(@list.List([simplicial_face_in_standard_simplex(), @sets.restriction(), @trivia.o_thm()]))
   let t687 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), simplex_map(), singular_face()])), t686)
-  singular_face_simplex_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ k : Num, ∀ f : (A) -> B, ∀ c : ((Num) -> Real) -> A, 1 <= p && k <= p → singular_face(p, k, simplex_map(p, f, c)) == simplex_map(p - 1, f, o(c, simplicial_face(k)))"), t687))
+  thm_store.set("SINGULAR_FACE_SIMPLEX_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ k : Num, ∀ f : (A) -> B, ∀ c : ((Num) -> Real) -> A, 1 <= p && k <= p → singular_face(p, k, simplex_map(p, f, c)) == simplex_map(p - 1, f, o(c, simplicial_face(k)))"), t687))
 }
-
-///|
-let singular_face_simplex_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_FACE_SIMPLEX_MAP")
 
 ///|
 /// `SINGULAR_FACE_SIMPLEX_MAP`
 pub fn singular_face_simplex_map() -> @kernel.Thm {
-  singular_face_simplex_map_c.get()
+  thm_store.get("SINGULAR_FACE_SIMPLEX_MAP")
 }
 
 ///|
 /// chain_map
 fn step_94() -> Unit raise {
-  chain_map_c.set(@pair.new_definition(@term_syntax.parse_term("(chain_map : (Num, (A) -> B, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> B])((p : Num), (g : (A) -> B), (c : Frag[((Num) -> Real) -> A])) == frag_extend(o(frag_of, simplex_map(p, g)), c)")))
+  thm_store.set("chain_map", @pair.new_definition(@term_syntax.parse_term("(chain_map : (Num, (A) -> B, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> B])((p : Num), (g : (A) -> B), (c : Frag[((Num) -> Real) -> A])) == frag_extend(o(frag_of, simplex_map(p, g)), c)")))
 }
-
-///|
-let chain_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("chain_map")
 
 ///|
 /// `chain_map`
 pub fn chain_map() -> @kernel.Thm {
-  chain_map_c.get()
+  thm_store.get("chain_map")
 }
 
 ///|
@@ -2256,128 +1977,104 @@ fn step_95() -> Unit raise {
   let t689 = @tactics.match_mp_tac(singular_chain_extend())
   let t688 = @simp.rewrite_tac(@list.List([chain_map()]))
   let t695 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t688), t689), t690), t691), t692), t693), t694)
-  singular_chain_chain_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) && continuous_map((top, top'), g) → singular_chain((p, top'), chain_map(p, g, c))"), t695))
+  thm_store.set("SINGULAR_CHAIN_CHAIN_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) && continuous_map((top, top'), g) → singular_chain((p, top'), chain_map(p, g, c))"), t695))
 }
-
-///|
-let singular_chain_chain_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_CHAIN_MAP")
 
 ///|
 /// `SINGULAR_CHAIN_CHAIN_MAP`
 pub fn singular_chain_chain_map() -> @kernel.Thm {
-  singular_chain_chain_map_c.get()
+  thm_store.get("SINGULAR_CHAIN_CHAIN_MAP")
 }
 
 ///|
 /// CHAIN_MAP_0
 fn step_96() -> Unit raise {
   let t696 = @simp.rewrite_tac(@list.List([chain_map(), @frag.frag_extend_0()]))
-  chain_map_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, chain_map(p, g, frag_0) == frag_0"), t696))
+  thm_store.set("CHAIN_MAP_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, chain_map(p, g, frag_0) == frag_0"), t696))
 }
-
-///|
-let chain_map_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_0")
 
 ///|
 /// `CHAIN_MAP_0`
 pub fn chain_map_0() -> @kernel.Thm {
-  chain_map_0_c.get()
+  thm_store.get("CHAIN_MAP_0")
 }
 
 ///|
 /// CHAIN_MAP_OF
 fn step_97() -> Unit raise {
   let t697 = @simp.rewrite_tac(@list.List([chain_map(), @frag.frag_extend_of(), @trivia.o_thm()]))
-  chain_map_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ f : ((Num) -> Real) -> A, chain_map(p, g, frag_of(f)) == frag_of(simplex_map(p, g, f))"), t697))
+  thm_store.set("CHAIN_MAP_OF", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ f : ((Num) -> Real) -> A, chain_map(p, g, frag_of(f)) == frag_of(simplex_map(p, g, f))"), t697))
 }
-
-///|
-let chain_map_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_OF")
 
 ///|
 /// `CHAIN_MAP_OF`
 pub fn chain_map_of() -> @kernel.Thm {
-  chain_map_of_c.get()
+  thm_store.get("CHAIN_MAP_OF")
 }
 
 ///|
 /// CHAIN_MAP_CMUL
 fn step_98() -> Unit raise {
   let t698 = @simp.rewrite_tac(@list.List([chain_map(), @frag.frag_extend_cmul()]))
-  chain_map_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ a : Int, ∀ c : Frag[((Num) -> Real) -> A], chain_map(p, g, frag_cmul(a, c)) == frag_cmul(a, chain_map(p, g, c))"), t698))
+  thm_store.set("CHAIN_MAP_CMUL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ a : Int, ∀ c : Frag[((Num) -> Real) -> A], chain_map(p, g, frag_cmul(a, c)) == frag_cmul(a, chain_map(p, g, c))"), t698))
 }
-
-///|
-let chain_map_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_CMUL")
 
 ///|
 /// `CHAIN_MAP_CMUL`
 pub fn chain_map_cmul() -> @kernel.Thm {
-  chain_map_cmul_c.get()
+  thm_store.get("CHAIN_MAP_CMUL")
 }
 
 ///|
 /// CHAIN_MAP_NEG
 fn step_99() -> Unit raise {
   let t699 = @simp.rewrite_tac(@list.List([chain_map(), @frag.frag_extend_neg()]))
-  chain_map_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], chain_map(p, g, frag_neg(c)) == frag_neg(chain_map(p, g, c))"), t699))
+  thm_store.set("CHAIN_MAP_NEG", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], chain_map(p, g, frag_neg(c)) == frag_neg(chain_map(p, g, c))"), t699))
 }
-
-///|
-let chain_map_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_NEG")
 
 ///|
 /// `CHAIN_MAP_NEG`
 pub fn chain_map_neg() -> @kernel.Thm {
-  chain_map_neg_c.get()
+  thm_store.get("CHAIN_MAP_NEG")
 }
 
 ///|
 /// CHAIN_MAP_ADD
 fn step_100() -> Unit raise {
   let t700 = @simp.rewrite_tac(@list.List([chain_map(), @frag.frag_extend_add()]))
-  chain_map_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], chain_map(p, g, frag_add(c1, c2)) == frag_add(chain_map(p, g, c1), chain_map(p, g, c2))"), t700))
+  thm_store.set("CHAIN_MAP_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], chain_map(p, g, frag_add(c1, c2)) == frag_add(chain_map(p, g, c1), chain_map(p, g, c2))"), t700))
 }
-
-///|
-let chain_map_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_ADD")
 
 ///|
 /// `CHAIN_MAP_ADD`
 pub fn chain_map_add() -> @kernel.Thm {
-  chain_map_add_c.get()
+  thm_store.get("CHAIN_MAP_ADD")
 }
 
 ///|
 /// CHAIN_MAP_SUB
 fn step_101() -> Unit raise {
   let t701 = @simp.rewrite_tac(@list.List([chain_map(), @frag.frag_extend_sub()]))
-  chain_map_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], chain_map(p, g, frag_sub(c1, c2)) == frag_sub(chain_map(p, g, c1), chain_map(p, g, c2))"), t701))
+  thm_store.set("CHAIN_MAP_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], chain_map(p, g, frag_sub(c1, c2)) == frag_sub(chain_map(p, g, c1), chain_map(p, g, c2))"), t701))
 }
-
-///|
-let chain_map_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_SUB")
 
 ///|
 /// `CHAIN_MAP_SUB`
 pub fn chain_map_sub() -> @kernel.Thm {
-  chain_map_sub_c.get()
+  thm_store.get("CHAIN_MAP_SUB")
 }
 
 ///|
 /// CHAIN_MAP_SUM
 fn step_102() -> Unit raise {
   let t702 = @simp.simp_tac(@list.List([chain_map(), @frag.frag_extend_sum(), @trivia.o_def()]))
-  chain_map_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ f : (K) -> Frag[((Num) -> Real) -> A], ∀ k : (K) -> Bool, FINITE(k) → chain_map(p, g, iterate(frag_add, k, f)) == iterate(frag_add, k, o(chain_map(p, g), f))"), t702))
+  thm_store.set("CHAIN_MAP_SUM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ f : (K) -> Frag[((Num) -> Real) -> A], ∀ k : (K) -> Bool, FINITE(k) → chain_map(p, g, iterate(frag_add, k, f)) == iterate(frag_add, k, o(chain_map(p, g), f))"), t702))
 }
-
-///|
-let chain_map_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_SUM")
 
 ///|
 /// `CHAIN_MAP_SUM`
 pub fn chain_map_sum() -> @kernel.Thm {
-  chain_map_sum_c.get()
+  thm_store.get("CHAIN_MAP_SUM")
 }
 
 ///|
@@ -2389,16 +2086,13 @@ fn step_103() -> Unit raise {
   let t704 = @simp.rewrite_tac(@list.List([singular_chain()]))
   let t703 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t708 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(4, @tactics.gen_tac), t703), t704), t705), t706), t707)
-  chain_map_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (A) -> B, ∀ g : (A) -> B, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) && (∀ x : A, IN(x, topspace(top)) → f(x) == g(x)) → chain_map(p, f, c) == chain_map(p, g, c)"), t708))
+  thm_store.set("CHAIN_MAP_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (A) -> B, ∀ g : (A) -> B, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) && (∀ x : A, IN(x, topspace(top)) → f(x) == g(x)) → chain_map(p, f, c) == chain_map(p, g, c)"), t708))
 }
-
-///|
-let chain_map_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_EQ")
 
 ///|
 /// `CHAIN_MAP_EQ`
 pub fn chain_map_eq() -> @kernel.Thm {
-  chain_map_eq_c.get()
+  thm_store.get("CHAIN_MAP_EQ")
 }
 
 ///|
@@ -2410,16 +2104,13 @@ fn step_104() -> Unit raise {
   let t710 = @simp.rewrite_tac(@list.List([singular_chain()]))
   let t709 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t714 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(3, @tactics.gen_tac), t709), t710), t711), t712), t713)
-  chain_map_id_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (A) -> A, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) && (∀ x : A, IN(x, topspace(top)) → f(x) == x) → chain_map(p, f, c) == c"), t714))
+  thm_store.set("CHAIN_MAP_ID_GEN", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (A) -> A, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) && (∀ x : A, IN(x, topspace(top)) → f(x) == x) → chain_map(p, f, c) == c"), t714))
 }
-
-///|
-let chain_map_id_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_ID_GEN")
 
 ///|
 /// `CHAIN_MAP_ID_GEN`
 pub fn chain_map_id_gen() -> @kernel.Thm {
-  chain_map_id_gen_c.get()
+  thm_store.get("CHAIN_MAP_ID_GEN")
 }
 
 ///|
@@ -2429,32 +2120,26 @@ fn step_105() -> Unit raise {
   let t716 = @simp.rewrite_tac(@list.List([]))
   let t715 = @tactics.match_mp_tac(chain_map_id_gen())
   let t718 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t715), t716), t717)
-  chain_map_id_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[B], ∀ c : Frag[((Num) -> Real) -> B], singular_chain((p, top), c) → chain_map(p, (x : B) => x, c) == c"), t718))
+  thm_store.set("CHAIN_MAP_ID", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[B], ∀ c : Frag[((Num) -> Real) -> B], singular_chain((p, top), c) → chain_map(p, (x : B) => x, c) == c"), t718))
 }
-
-///|
-let chain_map_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_ID")
 
 ///|
 /// `CHAIN_MAP_ID`
 pub fn chain_map_id() -> @kernel.Thm {
-  chain_map_id_c.get()
+  thm_store.get("CHAIN_MAP_ID")
 }
 
 ///|
 /// CHAIN_MAP_I
 fn step_106() -> Unit raise {
   let t719 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), chain_map(), simplex_map_i(), @trivia.o_def()]))
-  chain_map_i_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, (chain_map : (Num, (_) -> _, Frag[((Num) -> Real) -> _]) -> Frag[((Num) -> Real) -> _])(p, (I : (_) -> _)) == (frag_extend : ((((Num) -> Real) -> _) -> Frag[((Num) -> Real) -> _], Frag[((Num) -> Real) -> _]) -> Frag[((Num) -> Real) -> _])((o : ((((Num) -> Real) -> _) -> Frag[((Num) -> Real) -> _], (((Num) -> Real) -> _, (Num) -> Real) -> _, ((Num) -> Real) -> _) -> Frag[((Num) -> Real) -> _])((frag_of : (((Num) -> Real) -> _) -> Frag[((Num) -> Real) -> _]), (RESTRICTION : (((Num) -> Real) -> Bool, ((Num) -> Real) -> _, (Num) -> Real) -> _)(standard_simplex(p))))"), t719))
+  thm_store.set("CHAIN_MAP_I", @tactics.prove(@term_syntax.parse_term("∀ p : Num, (chain_map : (Num, (_) -> _, Frag[((Num) -> Real) -> _]) -> Frag[((Num) -> Real) -> _])(p, (I : (_) -> _)) == (frag_extend : ((((Num) -> Real) -> _) -> Frag[((Num) -> Real) -> _], Frag[((Num) -> Real) -> _]) -> Frag[((Num) -> Real) -> _])((o : ((((Num) -> Real) -> _) -> Frag[((Num) -> Real) -> _], (((Num) -> Real) -> _, (Num) -> Real) -> _, ((Num) -> Real) -> _) -> Frag[((Num) -> Real) -> _])((frag_of : (((Num) -> Real) -> _) -> Frag[((Num) -> Real) -> _]), (RESTRICTION : (((Num) -> Real) -> Bool, ((Num) -> Real) -> _, (Num) -> Real) -> _)(standard_simplex(p))))"), t719))
 }
-
-///|
-let chain_map_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_I")
 
 ///|
 /// `CHAIN_MAP_I`
 pub fn chain_map_i() -> @kernel.Thm {
-  chain_map_i_c.get()
+  thm_store.get("CHAIN_MAP_I")
 }
 
 ///|
@@ -2466,16 +2151,13 @@ fn step_107() -> Unit raise {
   let t721 = @tactics.match_mp_tac(@meson.meson(@list.List([@sets.subset_univ()]), @term_syntax.parse_term("(∀ c : Frag[B], SUBSET(frag_support(c), UNIV) → (P : (Frag[B]) -> Bool)(c)) → (∀ c : Frag[B], P(c))")))
   let t720 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
   let t725 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t720), t721), t722), t723), t724)
-  chain_map_compose_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ h : (B) -> C, chain_map(p, o(h, g)) == o(chain_map(p, h), chain_map(p, g))"), t725))
+  thm_store.set("CHAIN_MAP_COMPOSE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ g : (A) -> B, ∀ h : (B) -> C, chain_map(p, o(h, g)) == o(chain_map(p, h), chain_map(p, g))"), t725))
 }
-
-///|
-let chain_map_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_COMPOSE")
 
 ///|
 /// `CHAIN_MAP_COMPOSE`
 pub fn chain_map_compose() -> @kernel.Thm {
-  chain_map_compose_c.get()
+  thm_store.get("CHAIN_MAP_COMPOSE")
 }
 
 ///|
@@ -2495,16 +2177,13 @@ fn step_108() -> Unit raise {
   })
   let t726 = @simp.rewrite_tac(@list.List([singular_simplex(), @sets.extensional(), @sets.in_elim_thm()]))
   let t736 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t726), t731), t732), t733), @tactics.ap_term_tac), t734), t735)
-  singular_simplex_chain_map_i_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : ((Num) -> Real) -> A, singular_simplex((p, top), f) → chain_map(p, f, frag_of(RESTRICTION(standard_simplex(p), I))) == frag_of(f)"), t736))
+  thm_store.set("SINGULAR_SIMPLEX_CHAIN_MAP_I", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : ((Num) -> Real) -> A, singular_simplex((p, top), f) → chain_map(p, f, frag_of(RESTRICTION(standard_simplex(p), I))) == frag_of(f)"), t736))
 }
-
-///|
-let singular_simplex_chain_map_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SIMPLEX_CHAIN_MAP_I")
 
 ///|
 /// `SINGULAR_SIMPLEX_CHAIN_MAP_I`
 pub fn singular_simplex_chain_map_i() -> @kernel.Thm {
-  singular_simplex_chain_map_i_c.get()
+  thm_store.get("SINGULAR_SIMPLEX_CHAIN_MAP_I")
 }
 
 ///|
@@ -2527,16 +2206,13 @@ fn step_109() -> Unit raise {
   let t738 = @tactics.match_mp_tac(@frag.frag_induction())
   let t737 = @simp.rewrite_tac(@list.List([singular_chain()]))
   let t753 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(3, @tactics.gen_tac), t737), t738), t739), t740), t741), t742), @tactics.disch_tac), t743), @class.cond_cases_tac), t744), t745), t746), t747), t748), t749), @tactics.strip_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t750), t751), t752)
-  chain_boundary_chain_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → chain_boundary(p, chain_map(p, g, c)) == chain_map(p - 1, g, chain_boundary(p, c))"), t753))
+  thm_store.set("CHAIN_BOUNDARY_CHAIN_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → chain_boundary(p, chain_map(p, g, c)) == chain_map(p - 1, g, chain_boundary(p, c))"), t753))
 }
-
-///|
-let chain_boundary_chain_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_CHAIN_MAP")
 
 ///|
 /// `CHAIN_BOUNDARY_CHAIN_MAP`
 pub fn chain_boundary_chain_map() -> @kernel.Thm {
-  chain_boundary_chain_map_c.get()
+  thm_store.get("CHAIN_BOUNDARY_CHAIN_MAP")
 }
 
 ///|
@@ -2558,16 +2234,13 @@ fn step_110() -> Unit raise {
   let t755 = @list.List([@meson.asm_meson_tac(@list.List([singular_chain_chain_map()])), @tactics.all_tac])
   let t754 = @tactics.repeat_tac(@tactics.strip_tac)
   let t768 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([singular_relcycle_v1()])), t754), t755), t758), t759), t761), t762), t763), t764), t765), t766), t767)
-  singular_relcycle_chain_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c) && continuous_map((top, top'), g) && SUBSET(IMAGE(g, s), t) → singular_relcycle((p, top', t), chain_map(p, g, c))"), t768))
+  thm_store.set("SINGULAR_RELCYCLE_CHAIN_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c) && continuous_map((top, top'), g) && SUBSET(IMAGE(g, s), t) → singular_relcycle((p, top', t), chain_map(p, g, c))"), t768))
 }
-
-///|
-let singular_relcycle_chain_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELCYCLE_CHAIN_MAP")
 
 ///|
 /// `SINGULAR_RELCYCLE_CHAIN_MAP`
 pub fn singular_relcycle_chain_map() -> @kernel.Thm {
-  singular_relcycle_chain_map_c.get()
+  thm_store.get("SINGULAR_RELCYCLE_CHAIN_MAP")
 }
 
 ///|
@@ -2605,16 +2278,13 @@ fn step_111() -> Unit raise {
   }, @tactics.strip_assume_tac))
   let t769 = @simp.rewrite_tac(@list.List([singular_relboundary_v1()]))
   let t793 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t769), t773), t774), t775), @tactics.strip_tac), t780), t785), t786), @tactics.conj_tac), t787), @tactics.conj_tac), t788), t790), t791), t792)
-  singular_relboundary_chain_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) && continuous_map((top, top'), g) && SUBSET(IMAGE(g, s), t) → singular_relboundary((p, top', t), chain_map(p, g, c))"), t793))
+  thm_store.set("SINGULAR_RELBOUNDARY_CHAIN_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], singular_relboundary((p, top, s), c) && continuous_map((top, top'), g) && SUBSET(IMAGE(g, s), t) → singular_relboundary((p, top', t), chain_map(p, g, c))"), t793))
 }
-
-///|
-let singular_relboundary_chain_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_RELBOUNDARY_CHAIN_MAP")
 
 ///|
 /// `SINGULAR_RELBOUNDARY_CHAIN_MAP`
 pub fn singular_relboundary_chain_map() -> @kernel.Thm {
-  singular_relboundary_chain_map_c.get()
+  thm_store.get("SINGULAR_RELBOUNDARY_CHAIN_MAP")
 }
 
 ///|
@@ -2643,16 +2313,13 @@ fn step_112() -> Unit raise {
   }), t798), t804), t805), t806), t807), t808), t810])
   let t794 = @simp.rewrite_tac(@list.List([singular_simplex()]))
   let t812 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t794), @tactics.eq_tac), @tactics.strip_tac), t811)
-  singular_simplex_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ f : ((Num) -> Real) -> A, topspace(top) == {a} → singular_simplex((p, top), f) == (f == RESTRICTION(standard_simplex(p), (x : (Num) -> Real) => a))"), t812))
+  thm_store.set("SINGULAR_SIMPLEX_SING", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ f : ((Num) -> Real) -> A, topspace(top) == {a} → singular_simplex((p, top), f) == (f == RESTRICTION(standard_simplex(p), (x : (Num) -> Real) => a))"), t812))
 }
-
-///|
-let singular_simplex_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SIMPLEX_SING")
 
 ///|
 /// `SINGULAR_SIMPLEX_SING`
 pub fn singular_simplex_sing() -> @kernel.Thm {
-  singular_simplex_sing_c.get()
+  thm_store.get("SINGULAR_SIMPLEX_SING")
 }
 
 ///|
@@ -2681,16 +2348,13 @@ fn step_113() -> Unit raise {
   let t814 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), (t : (_) -> Bool)) == (∀ x : _, IN(x, s) → t(x))"))]))
   let t813 = @simp.rewrite_tac(@list.List([singular_chain()]))
   let t830 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t813), t814), t815), @tactics.eq_tac), t816), t817), @tactics.strip_tac), t818), t826), t827), t828), t829)
-  singular_chain_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {a} → singular_chain((p, top), c) == (∃ b : Int, c == frag_cmul(b, frag_of(RESTRICTION(standard_simplex(p), (x : (Num) -> Real) => a))))"), t830))
+  thm_store.set("SINGULAR_CHAIN_SING", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {a} → singular_chain((p, top), c) == (∃ b : Int, c == frag_cmul(b, frag_of(RESTRICTION(standard_simplex(p), (x : (Num) -> Real) => a))))"), t830))
 }
-
-///|
-let singular_chain_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_SING")
 
 ///|
 /// `SINGULAR_CHAIN_SING`
 pub fn singular_chain_sing() -> @kernel.Thm {
-  singular_chain_sing_c.get()
+  thm_store.get("SINGULAR_CHAIN_SING")
 }
 
 ///|
@@ -2738,16 +2402,13 @@ fn step_114() -> Unit raise {
   let t832 = @simp.asm_rewrite_tac(@list.List([chain_boundary()]))
   let t831 = @class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 0"))
   let t869 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t831), t832), t834), @tactics.conj_tac), t839), t840), t843), t844), t845), @tactics.strip_tac), t847), @tactics.conj_tac), t868)
-  chain_boundary_of_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {a} && singular_chain((p, top), c) → chain_boundary(p, c) == (if p == 0 || ODD(p) { frag_0 } else { frag_extend((f : ((Num) -> Real) -> A) => frag_of(RESTRICTION(standard_simplex(p - 1), (x : (Num) -> Real) => a)), c) })"), t869))
+  thm_store.set("CHAIN_BOUNDARY_OF_SING", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {a} && singular_chain((p, top), c) → chain_boundary(p, c) == (if p == 0 || ODD(p) { frag_0 } else { frag_extend((f : ((Num) -> Real) -> A) => frag_of(RESTRICTION(standard_simplex(p - 1), (x : (Num) -> Real) => a)), c) })"), t869))
 }
-
-///|
-let chain_boundary_of_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_OF_SING")
 
 ///|
 /// `CHAIN_BOUNDARY_OF_SING`
 pub fn chain_boundary_of_sing() -> @kernel.Thm {
-  chain_boundary_of_sing_c.get()
+  thm_store.get("CHAIN_BOUNDARY_OF_SING")
 }
 
 ///|
@@ -2777,16 +2438,13 @@ fn step_115() -> Unit raise {
   let t871 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((p : Bool) → (q : Bool) == (r : Bool)) → (p && q) == (p && r)")))
   let t870 = @simp.rewrite_tac(@list.List([singular_cycle()]))
   let t890 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t870), t871), @tactics.disch_tac), t872), t875), t876), t878), @class.cond_cases_tac), t879), t883), t884), t888), t889)
-  singular_cycle_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {a} → singular_relcycle((p, top, {}), c) == (singular_chain((p, top), c) && (p == 0 || ODD(p) || c == frag_0))"), t890))
+  thm_store.set("SINGULAR_CYCLE_SING", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {a} → singular_relcycle((p, top, {}), c) == (singular_chain((p, top), c) && (p == 0 || ODD(p) || c == frag_0))"), t890))
 }
-
-///|
-let singular_cycle_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CYCLE_SING")
 
 ///|
 /// `SINGULAR_CYCLE_SING`
 pub fn singular_cycle_sing() -> @kernel.Thm {
-  singular_cycle_sing_c.get()
+  thm_store.get("SINGULAR_CYCLE_SING")
 }
 
 ///|
@@ -2824,62 +2482,50 @@ fn step_116() -> Unit raise {
   let t893 = @list.List([@simp.asm_rewrite_tac(@list.List([])), t892])
   let t891 = @class.asm_cases_tac(@term_syntax.parse_term("singular_chain(((p : Num), (top : Topology[A])), (c : Frag[((Num) -> Real) -> A]))"))
   let t918 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t891), t893), t894), t897), t898), t900), t901), t902), t905), t906), t908), t912), t913), t914), t915), t916), t917)
-  singular_boundary_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {a} → singular_relboundary((p, top, {}), c) == (singular_chain((p, top), c) && (ODD(p) || c == frag_0))"), t918))
+  thm_store.set("SINGULAR_BOUNDARY_SING", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {a} → singular_relboundary((p, top, {}), c) == (singular_chain((p, top), c) && (ODD(p) || c == frag_0))"), t918))
 }
-
-///|
-let singular_boundary_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_BOUNDARY_SING")
 
 ///|
 /// `SINGULAR_BOUNDARY_SING`
 pub fn singular_boundary_sing() -> @kernel.Thm {
-  singular_boundary_sing_c.get()
+  thm_store.get("SINGULAR_BOUNDARY_SING")
 }
 
 ///|
 /// SINGULAR_BOUNDARY_EQ_CYCLE_SING
 fn step_117() -> Unit raise {
   let t919 = @metis.metis_tac(@list.List([@arith.le_1(), singular_cycle_sing(), singular_boundary_sing()]))
-  singular_boundary_eq_cycle_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {a} && 1 <= p → singular_relboundary((p, top, {}), c) == singular_relcycle((p, top, {}), c)"), t919))
+  thm_store.set("SINGULAR_BOUNDARY_EQ_CYCLE_SING", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ a : A, ∀ c : Frag[((Num) -> Real) -> A], topspace(top) == {a} && 1 <= p → singular_relboundary((p, top, {}), c) == singular_relcycle((p, top, {}), c)"), t919))
 }
-
-///|
-let singular_boundary_eq_cycle_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_BOUNDARY_EQ_CYCLE_SING")
 
 ///|
 /// `SINGULAR_BOUNDARY_EQ_CYCLE_SING`
 pub fn singular_boundary_eq_cycle_sing() -> @kernel.Thm {
-  singular_boundary_eq_cycle_sing_c.get()
+  thm_store.get("SINGULAR_BOUNDARY_EQ_CYCLE_SING")
 }
 
 ///|
 /// oriented_simplex
 fn step_118() -> Unit raise {
-  oriented_simplex_c.set(@pair.new_definition(@term_syntax.parse_term("(oriented_simplex : (Num, (Num, Num) -> Real, (Num) -> Real, Num) -> Real)((p : Num), (l : (Num, Num) -> Real)) == RESTRICTION(standard_simplex(p), (x : (Num) -> Real) => (i : Num) => sum(op_dot_dot(0, p), (j : Num) => l(j, i) * x(j)))")))
+  thm_store.set("oriented_simplex", @pair.new_definition(@term_syntax.parse_term("(oriented_simplex : (Num, (Num, Num) -> Real, (Num) -> Real, Num) -> Real)((p : Num), (l : (Num, Num) -> Real)) == RESTRICTION(standard_simplex(p), (x : (Num) -> Real) => (i : Num) => sum(op_dot_dot(0, p), (j : Num) => l(j, i) * x(j)))")))
 }
-
-///|
-let oriented_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("oriented_simplex")
 
 ///|
 /// `oriented_simplex`
 pub fn oriented_simplex() -> @kernel.Thm {
-  oriented_simplex_c.get()
+  thm_store.get("oriented_simplex")
 }
 
 ///|
 /// simplicial_simplex
 fn step_119() -> Unit raise {
-  simplicial_simplex_c.set(@pair.new_definition(@term_syntax.parse_term("(simplicial_simplex : ((Num, ((Num) -> Real) -> Bool), ((Num) -> Real, Num) -> Real) -> Bool)(((p : Num), (s : ((Num) -> Real) -> Bool)), (f : ((Num) -> Real, Num) -> Real)) == (singular_simplex((p, subtopology(product_topology(UNIV, (i : Num) => euclideanreal), s)), f) && (∃ l : (Num, Num) -> Real, f == oriented_simplex(p, l)))")))
+  thm_store.set("simplicial_simplex", @pair.new_definition(@term_syntax.parse_term("(simplicial_simplex : ((Num, ((Num) -> Real) -> Bool), ((Num) -> Real, Num) -> Real) -> Bool)(((p : Num), (s : ((Num) -> Real) -> Bool)), (f : ((Num) -> Real, Num) -> Real)) == (singular_simplex((p, subtopology(product_topology(UNIV, (i : Num) => euclideanreal), s)), f) && (∃ l : (Num, Num) -> Real, f == oriented_simplex(p, l)))")))
 }
-
-///|
-let simplicial_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simplicial_simplex")
 
 ///|
 /// `simplicial_simplex`
 pub fn simplicial_simplex() -> @kernel.Thm {
-  simplicial_simplex_c.get()
+  thm_store.get("simplicial_simplex")
 }
 
 ///|
@@ -2901,63 +2547,51 @@ fn step_120() -> Unit raise {
   let t921 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((r : Bool) → (p : Bool)) → ((p && (q : Bool)) && r) == (q && r)")))
   let t920 = @simp.rewrite_tac(@list.List([simplicial_simplex(), singular_simplex_subtopology()]))
   let t935 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t920), t921), t922), t923), t924), t925), t926), t927), t928), t929), t930), t931), @tactics.strip_tac), t932), t933), t934)
-  simplicial_simplex_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_simplex((p, s), f) == (SUBSET(IMAGE(f, standard_simplex(p)), s) && (∃ l : (Num, Num) -> Real, f == oriented_simplex(p, l)))"), t935))
+  thm_store.set("SIMPLICIAL_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_simplex((p, s), f) == (SUBSET(IMAGE(f, standard_simplex(p)), s) && (∃ l : (Num, Num) -> Real, f == oriented_simplex(p, l)))"), t935))
 }
-
-///|
-let simplicial_simplex_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SIMPLEX")
 
 ///|
 /// `SIMPLICIAL_SIMPLEX`
 pub fn simplicial_simplex_v1() -> @kernel.Thm {
-  simplicial_simplex_v1_c.get()
+  thm_store.get("SIMPLICIAL_SIMPLEX")
 }
 
 ///|
 /// SIMPLICIAL_SIMPLEX_EMPTY
 fn step_121() -> Unit raise {
   let t936 = @simp.simp_tac(@list.List([simplicial_simplex(), @metric.topspace_subtopology(), @sets.inter_empty(), singular_simplex_empty()]))
-  simplicial_simplex_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, !simplicial_simplex((p, {}), f)"), t936))
+  thm_store.set("SIMPLICIAL_SIMPLEX_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, !simplicial_simplex((p, {}), f)"), t936))
 }
-
-///|
-let simplicial_simplex_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SIMPLEX_EMPTY")
 
 ///|
 /// `SIMPLICIAL_SIMPLEX_EMPTY`
 pub fn simplicial_simplex_empty() -> @kernel.Thm {
-  simplicial_simplex_empty_c.get()
+  thm_store.get("SIMPLICIAL_SIMPLEX_EMPTY")
 }
 
 ///|
 /// simplicial_chain
 fn step_122() -> Unit raise {
-  simplicial_chain_c.set(@pair.new_definition(@term_syntax.parse_term("(simplicial_chain : ((Num, ((Num) -> Real) -> Bool), Frag[((Num) -> Real, Num) -> Real]) -> Bool)(((p : Num), (s : ((Num) -> Real) -> Bool)), (c : Frag[((Num) -> Real, Num) -> Real])) == SUBSET(frag_support(c), simplicial_simplex((p, s)))")))
+  thm_store.set("simplicial_chain", @pair.new_definition(@term_syntax.parse_term("(simplicial_chain : ((Num, ((Num) -> Real) -> Bool), Frag[((Num) -> Real, Num) -> Real]) -> Bool)(((p : Num), (s : ((Num) -> Real) -> Bool)), (c : Frag[((Num) -> Real, Num) -> Real])) == SUBSET(frag_support(c), simplicial_simplex((p, s)))")))
 }
-
-///|
-let simplicial_chain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simplicial_chain")
 
 ///|
 /// `simplicial_chain`
 pub fn simplicial_chain() -> @kernel.Thm {
-  simplicial_chain_c.get()
+  thm_store.get("simplicial_chain")
 }
 
 ///|
 /// SIMPLICIAL_CHAIN_0
 fn step_123() -> Unit raise {
   let t937 = @simp.rewrite_tac(@list.List([simplicial_chain(), @frag.frag_support_0(), @sets.empty_subset()]))
-  simplicial_chain_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, simplicial_chain((p, s), frag_0)"), t937))
+  thm_store.set("SIMPLICIAL_CHAIN_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, simplicial_chain((p, s), frag_0)"), t937))
 }
-
-///|
-let simplicial_chain_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_CHAIN_0")
 
 ///|
 /// `SIMPLICIAL_CHAIN_0`
 pub fn simplicial_chain_0() -> @kernel.Thm {
-  simplicial_chain_0_c.get()
+  thm_store.get("SIMPLICIAL_CHAIN_0")
 }
 
 ///|
@@ -2965,16 +2599,13 @@ pub fn simplicial_chain_0() -> @kernel.Thm {
 fn step_124() -> Unit raise {
   let t938 = @sets.set_tac(@list.List([]))
   let t939 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplicial_chain(), @frag.frag_support_of()])), t938)
-  simplicial_chain_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : ((Num) -> Real, Num) -> Real, simplicial_chain((p, s), frag_of(c)) == simplicial_simplex((p, s), c)"), t939))
+  thm_store.set("SIMPLICIAL_CHAIN_OF", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : ((Num) -> Real, Num) -> Real, simplicial_chain((p, s), frag_of(c)) == simplicial_simplex((p, s), c)"), t939))
 }
-
-///|
-let simplicial_chain_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_CHAIN_OF")
 
 ///|
 /// `SIMPLICIAL_CHAIN_OF`
 pub fn simplicial_chain_of() -> @kernel.Thm {
-  simplicial_chain_of_c.get()
+  thm_store.get("SIMPLICIAL_CHAIN_OF")
 }
 
 ///|
@@ -2982,16 +2613,13 @@ pub fn simplicial_chain_of() -> @kernel.Thm {
 fn step_125() -> Unit raise {
   let t940 = @meson.meson_tac(@list.List([@frag.frag_support_cmul(), @sets.subset_trans()]))
   let t941 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplicial_chain()])), t940)
-  simplicial_chain_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ a : Int, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → simplicial_chain((p, s), frag_cmul(a, c))"), t941))
+  thm_store.set("SIMPLICIAL_CHAIN_CMUL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ a : Int, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → simplicial_chain((p, s), frag_cmul(a, c))"), t941))
 }
-
-///|
-let simplicial_chain_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_CHAIN_CMUL")
 
 ///|
 /// `SIMPLICIAL_CHAIN_CMUL`
 pub fn simplicial_chain_cmul() -> @kernel.Thm {
-  simplicial_chain_cmul_c.get()
+  thm_store.get("SIMPLICIAL_CHAIN_CMUL")
 }
 
 ///|
@@ -2999,16 +2627,13 @@ pub fn simplicial_chain_cmul() -> @kernel.Thm {
 fn step_126() -> Unit raise {
   let t942 = @meson.meson_tac(@list.List([@frag.frag_support_sub(), @sets.subset_trans(), @sets.union_subset()]))
   let t943 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplicial_chain()])), t942)
-  simplicial_chain_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c1 : Frag[((Num) -> Real, Num) -> Real], ∀ c2 : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c1) && simplicial_chain((p, s), c2) → simplicial_chain((p, s), frag_sub(c1, c2))"), t943))
+  thm_store.set("SIMPLICIAL_CHAIN_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c1 : Frag[((Num) -> Real, Num) -> Real], ∀ c2 : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c1) && simplicial_chain((p, s), c2) → simplicial_chain((p, s), frag_sub(c1, c2))"), t943))
 }
-
-///|
-let simplicial_chain_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_CHAIN_SUB")
 
 ///|
 /// `SIMPLICIAL_CHAIN_SUB`
 pub fn simplicial_chain_sub() -> @kernel.Thm {
-  simplicial_chain_sub_c.get()
+  thm_store.get("SIMPLICIAL_CHAIN_SUB")
 }
 
 ///|
@@ -3034,16 +2659,13 @@ fn step_127() -> Unit raise {
       })(x952))
     })(x953)(x953)
   }), t954), t955)
-  simplicial_chain_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ f : (_) -> Frag[((Num) -> Real, Num) -> Real], ∀ k : (_) -> Bool, (∀ c : _, IN(c, k) → simplicial_chain((p, s), f(c))) → simplicial_chain((p, s), iterate(frag_add, k, f))"), t956))
+  thm_store.set("SIMPLICIAL_CHAIN_SUM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ f : (_) -> Frag[((Num) -> Real, Num) -> Real], ∀ k : (_) -> Bool, (∀ c : _, IN(c, k) → simplicial_chain((p, s), f(c))) → simplicial_chain((p, s), iterate(frag_add, k, f))"), t956))
 }
-
-///|
-let simplicial_chain_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_CHAIN_SUM")
 
 ///|
 /// `SIMPLICIAL_CHAIN_SUM`
 pub fn simplicial_chain_sum() -> @kernel.Thm {
-  simplicial_chain_sum_c.get()
+  thm_store.get("SIMPLICIAL_CHAIN_SUM")
 }
 
 ///|
@@ -3055,32 +2677,26 @@ fn step_128() -> Unit raise {
   let t958 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(q : Bool) && (p : Bool) == (p' : Bool) → (p && q) == p'")))
   let t957 = @simp.rewrite_tac(@list.List([simplicial_simplex_v1()]))
   let t962 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t957), t958), @tactics.conj_tac), t960), t961)
-  simplicial_simplex_oriented_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ l : (Num, Num) -> Real, simplicial_simplex((p, s), oriented_simplex(p, l)) == SUBSET(IMAGE((x : (Num) -> Real) => (i : Num) => sum(op_dot_dot(0, p), (j : Num) => l(j, i) * x(j)), standard_simplex(p)), s)"), t962))
+  thm_store.set("SIMPLICIAL_SIMPLEX_ORIENTED_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ l : (Num, Num) -> Real, simplicial_simplex((p, s), oriented_simplex(p, l)) == SUBSET(IMAGE((x : (Num) -> Real) => (i : Num) => sum(op_dot_dot(0, p), (j : Num) => l(j, i) * x(j)), standard_simplex(p)), s)"), t962))
 }
-
-///|
-let simplicial_simplex_oriented_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SIMPLEX_ORIENTED_SIMPLEX")
 
 ///|
 /// `SIMPLICIAL_SIMPLEX_ORIENTED_SIMPLEX`
 pub fn simplicial_simplex_oriented_simplex() -> @kernel.Thm {
-  simplicial_simplex_oriented_simplex_c.get()
+  thm_store.get("SIMPLICIAL_SIMPLEX_ORIENTED_SIMPLEX")
 }
 
 ///|
 /// SIMPLICIAL_IMP_SINGULAR_SIMPLEX
 fn step_129() -> Unit raise {
   let t963 = @simp.simp_tac(@list.List([simplicial_simplex()]))
-  simplicial_imp_singular_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_simplex((p, s), f) → singular_simplex((p, subtopology(product_topology(UNIV, (i : Num) => euclideanreal), s)), f)"), t963))
+  thm_store.set("SIMPLICIAL_IMP_SINGULAR_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_simplex((p, s), f) → singular_simplex((p, subtopology(product_topology(UNIV, (i : Num) => euclideanreal), s)), f)"), t963))
 }
-
-///|
-let simplicial_imp_singular_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_IMP_SINGULAR_SIMPLEX")
 
 ///|
 /// `SIMPLICIAL_IMP_SINGULAR_SIMPLEX`
 pub fn simplicial_imp_singular_simplex() -> @kernel.Thm {
-  simplicial_imp_singular_simplex_c.get()
+  thm_store.get("SIMPLICIAL_IMP_SINGULAR_SIMPLEX")
 }
 
 ///|
@@ -3088,16 +2704,13 @@ pub fn simplicial_imp_singular_simplex() -> @kernel.Thm {
 fn step_130() -> Unit raise {
   let t964 = @simp.simp_tac(@list.List([@sets.subset(), @sets.in_(), simplicial_imp_singular_simplex()]))
   let t965 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplicial_chain(), singular_chain()])), t964)
-  simplicial_imp_singular_chain_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → singular_chain((p, subtopology(product_topology(UNIV, (i : Num) => euclideanreal), s)), c)"), t965))
+  thm_store.set("SIMPLICIAL_IMP_SINGULAR_CHAIN", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → singular_chain((p, subtopology(product_topology(UNIV, (i : Num) => euclideanreal), s)), c)"), t965))
 }
-
-///|
-let simplicial_imp_singular_chain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_IMP_SINGULAR_CHAIN")
 
 ///|
 /// `SIMPLICIAL_IMP_SINGULAR_CHAIN`
 pub fn simplicial_imp_singular_chain() -> @kernel.Thm {
-  simplicial_imp_singular_chain_c.get()
+  thm_store.get("SIMPLICIAL_IMP_SINGULAR_CHAIN")
 }
 
 ///|
@@ -3128,16 +2741,13 @@ fn step_131() -> Unit raise {
   let t983 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))), @tactics.disch_tac), t975), t976), t977), t978), t982])
   let t966 = @simp.rewrite_tac(@list.List([oriented_simplex()]))
   let t984 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t966), @tactics.eq_tac), t983)
-  oriented_simplex_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ l : (Num, Num) -> Real, ∀ l' : (Num, Num) -> Real, (oriented_simplex(p, l) == oriented_simplex(p, l')) == (∀ i : Num, i <= p → l(i) == l'(i))"), t984))
+  thm_store.set("ORIENTED_SIMPLEX_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ l : (Num, Num) -> Real, ∀ l' : (Num, Num) -> Real, (oriented_simplex(p, l) == oriented_simplex(p, l')) == (∀ i : Num, i <= p → l(i) == l'(i))"), t984))
 }
-
-///|
-let oriented_simplex_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORIENTED_SIMPLEX_EQ")
 
 ///|
 /// `ORIENTED_SIMPLEX_EQ`
 pub fn oriented_simplex_eq() -> @kernel.Thm {
-  oriented_simplex_eq_c.get()
+  thm_store.get("ORIENTED_SIMPLEX_EQ")
 }
 
 ///|
@@ -3169,16 +2779,13 @@ fn step_132() -> Unit raise {
   let t986 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), @sets.restriction()]))
   let t985 = @simp.rewrite_tac(@list.List([singular_face(), oriented_simplex()]))
   let t1008 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t985), t986), t988), @class.cond_cases_tac), t989), t990), t991), t993), t994), t995), t996), t997), t998), t1001), @list.List([@int.asm_arith_tac, @tactics.all_tac])), @tactics.ap_term_tac), t1004), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t1005), @tactics.binop_tac), t1006), t1007), @int.asm_arith_tac)
-  singular_face_oriented_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ k : Num, ∀ l : (Num, Num) -> Real, 1 <= p && k <= p → singular_face(p, k, oriented_simplex(p, l)) == oriented_simplex(p - 1, (j : Num) => if j < k { l(j) } else { l(j + 1) })"), t1008))
+  thm_store.set("SINGULAR_FACE_ORIENTED_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ k : Num, ∀ l : (Num, Num) -> Real, 1 <= p && k <= p → singular_face(p, k, oriented_simplex(p, l)) == oriented_simplex(p - 1, (j : Num) => if j < k { l(j) } else { l(j + 1) })"), t1008))
 }
-
-///|
-let singular_face_oriented_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_FACE_ORIENTED_SIMPLEX")
 
 ///|
 /// `SINGULAR_FACE_ORIENTED_SIMPLEX`
 pub fn singular_face_oriented_simplex() -> @kernel.Thm {
-  singular_face_oriented_simplex_c.get()
+  thm_store.get("SINGULAR_FACE_ORIENTED_SIMPLEX")
 }
 
 ///|
@@ -3227,16 +2834,13 @@ fn step_133() -> Unit raise {
   }))
   let t1009 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1042 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([simplicial_simplex(), singular_simplex_singular_face()])), t1009), t1013), t1017), t1018), t1019), t1020), t1021), @tactics.ap_term_tac), t1022), t1024), t1033), t1034), t1035), @tactics.ap_term_tac), t1036), t1037), t1038), t1039), t1040), t1041)
-  simplicial_simplex_singular_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ k : Num, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_simplex((p, s), f) && 1 <= p && k <= p → simplicial_simplex((p - 1, s), singular_face(p, k, f))"), t1042))
+  thm_store.set("SIMPLICIAL_SIMPLEX_SINGULAR_FACE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ k : Num, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_simplex((p, s), f) && 1 <= p && k <= p → simplicial_simplex((p - 1, s), singular_face(p, k, f))"), t1042))
 }
-
-///|
-let simplicial_simplex_singular_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SIMPLEX_SINGULAR_FACE")
 
 ///|
 /// `SIMPLICIAL_SIMPLEX_SINGULAR_FACE`
 pub fn simplicial_simplex_singular_face() -> @kernel.Thm {
-  simplicial_simplex_singular_face_c.get()
+  thm_store.get("SIMPLICIAL_SIMPLEX_SINGULAR_FACE")
 }
 
 ///|
@@ -3272,16 +2876,13 @@ fn step_134() -> Unit raise {
   let t1044 = @tactics.match_mp_tac(@frag.frag_induction())
   let t1043 = @simp.rewrite_tac(@list.List([simplicial_chain()]))
   let t1068 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t1043), t1044), t1045), t1046), @tactics.conj_tac), t1048), t1049), @tactics.disch_tac), t1050), t1051), @class.cond_cases_tac), t1052), t1053), t1054), t1055), @tactics.disch_tac), t1056), t1057), t1064), t1065), @tactics.strip_tac), t1066), t1067)
-  simplicial_chain_boundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → simplicial_chain((p - 1, s), chain_boundary(p, c))"), t1068))
+  thm_store.set("SIMPLICIAL_CHAIN_BOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → simplicial_chain((p - 1, s), chain_boundary(p, c))"), t1068))
 }
-
-///|
-let simplicial_chain_boundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_CHAIN_BOUNDARY")
 
 ///|
 /// `SIMPLICIAL_CHAIN_BOUNDARY`
 pub fn simplicial_chain_boundary() -> @kernel.Thm {
-  simplicial_chain_boundary_c.get()
+  thm_store.get("SIMPLICIAL_CHAIN_BOUNDARY")
 }
 
 ///|
@@ -3312,16 +2913,13 @@ fn step_135() -> Unit raise {
   let t1069 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1086 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@class.skolem_thm())])), t1069), t1070), t1078), t1079), t1081), t1082), t1083), @class.cond_cases_tac), t1084), t1085), @int.asm_arith_tac)
   let exth = @tactics.prove(@term_syntax.parse_term("∃ cone : (Num, (Num) -> Real, ((Num) -> Real, Num) -> Real, (Num) -> Real, Num) -> Real, ∀ p : Num, ∀ v : (Num) -> Real, ∀ l : (Num, Num) -> Real, cone(p, v, oriented_simplex(p, l)) == oriented_simplex(p + 1, (i : Num) => if i == 0 { v } else { l(i - 1) })"), t1086)
-  simplex_cone_c.set(@nums.new_specification(@list.List(["simplex_cone"]))(exth))
+  thm_store.set("simplex_cone", @nums.new_specification(@list.List(["simplex_cone"]))(exth))
 }
-
-///|
-let simplex_cone_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simplex_cone")
 
 ///|
 /// `simplex_cone`
 pub fn simplex_cone() -> @kernel.Thm {
-  simplex_cone_c.get()
+  thm_store.get("simplex_cone")
 }
 
 ///|
@@ -3434,31 +3032,25 @@ fn step_136() -> Unit raise {
   let t1088 = @simp.asm_rewrite_tac(@list.List([simplicial_simplex_empty()]))
   let t1087 = @class.asm_cases_tac(@term_syntax.parse_term("(s : ((Num) -> Real) -> Bool) == {}"))
   let t1177 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1087), t1088), t1095), t1096), t1097), t1101), t1102), t1106), t1107), @tactics.disch_tac), t1108), @tactics.strip_tac), t1109), t1110), t1111), t1112), t1176)
-  simplicial_simplex_simplex_cone_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, ∀ v : (Num) -> Real, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_simplex((p, s), f) && (∀ x : (Num) -> Real, ∀ u : Real, real_of_num(0) <= u && u <= real_of_num(1) && IN(x, s) → IN((i : Num) => (real_of_num(1) - u) * v(i) + u * x(i), t)) → simplicial_simplex((p + 1, t), simplex_cone(p, v, f))"), t1177))
+  thm_store.set("SIMPLICIAL_SIMPLEX_SIMPLEX_CONE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, ∀ v : (Num) -> Real, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_simplex((p, s), f) && (∀ x : (Num) -> Real, ∀ u : Real, real_of_num(0) <= u && u <= real_of_num(1) && IN(x, s) → IN((i : Num) => (real_of_num(1) - u) * v(i) + u * x(i), t)) → simplicial_simplex((p + 1, t), simplex_cone(p, v, f))"), t1177))
 }
-
-///|
-let simplicial_simplex_simplex_cone_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SIMPLEX_SIMPLEX_CONE")
 
 ///|
 /// `SIMPLICIAL_SIMPLEX_SIMPLEX_CONE`
 pub fn simplicial_simplex_simplex_cone() -> @kernel.Thm {
-  simplicial_simplex_simplex_cone_c.get()
+  thm_store.get("SIMPLICIAL_SIMPLEX_SIMPLEX_CONE")
 }
 
 ///|
 /// simplicial_cone
 fn step_137() -> Unit raise {
-  simplicial_cone_c.set(@pair.new_definition(@term_syntax.parse_term("(simplicial_cone : (Num, (Num) -> Real, Frag[((Num) -> Real, Num) -> Real]) -> Frag[((Num) -> Real, Num) -> Real])((p : Num), (v : (Num) -> Real)) == frag_extend(o(frag_of, simplex_cone(p, v)))")))
+  thm_store.set("simplicial_cone", @pair.new_definition(@term_syntax.parse_term("(simplicial_cone : (Num, (Num) -> Real, Frag[((Num) -> Real, Num) -> Real]) -> Frag[((Num) -> Real, Num) -> Real])((p : Num), (v : (Num) -> Real)) == frag_extend(o(frag_of, simplex_cone(p, v)))")))
 }
-
-///|
-let simplicial_cone_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simplicial_cone")
 
 ///|
 /// `simplicial_cone`
 pub fn simplicial_cone() -> @kernel.Thm {
-  simplicial_cone_c.get()
+  thm_store.get("simplicial_cone")
 }
 
 ///|
@@ -3477,16 +3069,13 @@ fn step_138() -> Unit raise {
   let t1179 = @simp.rewrite_tac(@list.List([@theorems.imp_imp(), @equal.gsym(@theorems.conj_assoc())]))
   let t1178 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1190 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj_alt(), @theorems.right_forall_imp_thm()])), t1178), t1179), @tactics.disch_tac), t1180), t1181), t1182), t1183), t1184), t1185), @tactics.conj_tac), t1189)
-  simplicial_chain_simplicial_cone_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, ∀ v : (Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) && (∀ x : (Num) -> Real, ∀ u : Real, real_of_num(0) <= u && u <= real_of_num(1) && IN(x, s) → IN((i : Num) => (real_of_num(1) - u) * v(i) + u * x(i), t)) → simplicial_chain((p + 1, t), simplicial_cone(p, v, c))"), t1190))
+  thm_store.set("SIMPLICIAL_CHAIN_SIMPLICIAL_CONE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, ∀ v : (Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) && (∀ x : (Num) -> Real, ∀ u : Real, real_of_num(0) <= u && u <= real_of_num(1) && IN(x, s) → IN((i : Num) => (real_of_num(1) - u) * v(i) + u * x(i), t)) → simplicial_chain((p + 1, t), simplicial_cone(p, v, c))"), t1190))
 }
-
-///|
-let simplicial_chain_simplicial_cone_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_CHAIN_SIMPLICIAL_CONE")
 
 ///|
 /// `SIMPLICIAL_CHAIN_SIMPLICIAL_CONE`
 pub fn simplicial_chain_simplicial_cone() -> @kernel.Thm {
-  simplicial_chain_simplicial_cone_c.get()
+  thm_store.get("SIMPLICIAL_CHAIN_SIMPLICIAL_CONE")
 }
 
 ///|
@@ -3574,16 +3163,13 @@ fn step_139() -> Unit raise {
   }, @list.List([@theorems.swap_forall_thm()]))
   let t1191 = @simp.rewrite_tac(@list.List([simplicial_simplex(), @theorems.imp_conj_alt(), @theorems.left_imp_exists_thm()]))
   let t1255 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(3, @tactics.gen_tac), t1191), t1193), t1194), t1195), t1197), t1198), t1199), t1200), t1201), t1202), t1254)
-  chain_boundary_simplicial_cone_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ v : (Num) -> Real, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_simplex((p, s), f) → chain_boundary(p + 1, simplicial_cone(p, v, frag_of(f))) == frag_sub(frag_of(f), if p == 0 { frag_of(RESTRICTION(standard_simplex(p), (u : (Num) -> Real) => v)) } else { simplicial_cone(p - 1, v, chain_boundary(p, frag_of(f))) })"), t1255))
+  thm_store.set("CHAIN_BOUNDARY_SIMPLICIAL_CONE_OF", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ v : (Num) -> Real, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_simplex((p, s), f) → chain_boundary(p + 1, simplicial_cone(p, v, frag_of(f))) == frag_sub(frag_of(f), if p == 0 { frag_of(RESTRICTION(standard_simplex(p), (u : (Num) -> Real) => v)) } else { simplicial_cone(p - 1, v, chain_boundary(p, frag_of(f))) })"), t1255))
 }
-
-///|
-let chain_boundary_simplicial_cone_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_SIMPLICIAL_CONE_OF")
 
 ///|
 /// `CHAIN_BOUNDARY_SIMPLICIAL_CONE_OF`
 pub fn chain_boundary_simplicial_cone_of() -> @kernel.Thm {
-  chain_boundary_simplicial_cone_of_c.get()
+  thm_store.get("CHAIN_BOUNDARY_SIMPLICIAL_CONE_OF")
 }
 
 ///|
@@ -3621,16 +3207,13 @@ fn step_140() -> Unit raise {
   let t1257 = @tactics.match_mp_tac(@frag.frag_induction())
   let t1256 = @simp.rewrite_tac(@list.List([simplicial_chain()]))
   let t1279 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(3, @tactics.gen_tac), t1256), t1257), t1258), t1278)
-  chain_boundary_simplicial_cone_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ v : (Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → chain_boundary(p + 1, simplicial_cone(p, v, c)) == frag_sub(c, if p == 0 { frag_extend((f : ((Num) -> Real, Num) -> Real) => frag_of(RESTRICTION(standard_simplex(p), (u : (Num) -> Real) => v)), c) } else { simplicial_cone(p - 1, v, chain_boundary(p, c)) })"), t1279))
+  thm_store.set("CHAIN_BOUNDARY_SIMPLICIAL_CONE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ v : (Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → chain_boundary(p + 1, simplicial_cone(p, v, c)) == frag_sub(c, if p == 0 { frag_extend((f : ((Num) -> Real, Num) -> Real) => frag_of(RESTRICTION(standard_simplex(p), (u : (Num) -> Real) => v)), c) } else { simplicial_cone(p - 1, v, chain_boundary(p, c)) })"), t1279))
 }
-
-///|
-let chain_boundary_simplicial_cone_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_SIMPLICIAL_CONE")
 
 ///|
 /// `CHAIN_BOUNDARY_SIMPLICIAL_CONE`
 pub fn chain_boundary_simplicial_cone() -> @kernel.Thm {
-  chain_boundary_simplicial_cone_c.get()
+  thm_store.get("CHAIN_BOUNDARY_SIMPLICIAL_CONE")
 }
 
 ///|
@@ -3714,16 +3297,13 @@ fn step_141() -> Unit raise {
   let t1281 = @simp.rewrite_tac(@list.List([@trivia.o_def()]))
   let t1280 = @simp.rewrite_tac(@list.List([oriented_simplex(), simplex_map(), @sets.restriction_compose_right()]))
   let t1339 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1280), t1281), t1283), t1284), t1285), @class.cond_cases_tac), t1286), t1287), t1288), t1295), t1299), t1300), t1304), t1305), t1306), t1314), t1315), @tactics.disch_tac), t1325), t1326), t1327), t1329), @tactics.disch_tac), t1331), t1332), t1333), t1337), t1338)
-  simplex_map_oriented_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ g : ((Num) -> Real, Num) -> Real, ∀ l : (Num, Num) -> Real, ∀ s : ((Num) -> Real) -> Bool, simplicial_simplex((p, standard_simplex(q)), oriented_simplex(p, l)) && simplicial_simplex((r, s), g) && q <= r → simplex_map(p, g, oriented_simplex(p, l)) == oriented_simplex(p, o(g, l))"), t1339))
+  thm_store.set("SIMPLEX_MAP_ORIENTED_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ g : ((Num) -> Real, Num) -> Real, ∀ l : (Num, Num) -> Real, ∀ s : ((Num) -> Real) -> Bool, simplicial_simplex((p, standard_simplex(q)), oriented_simplex(p, l)) && simplicial_simplex((r, s), g) && q <= r → simplex_map(p, g, oriented_simplex(p, l)) == oriented_simplex(p, o(g, l))"), t1339))
 }
-
-///|
-let simplex_map_oriented_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_MAP_ORIENTED_SIMPLEX")
 
 ///|
 /// `SIMPLEX_MAP_ORIENTED_SIMPLEX`
 pub fn simplex_map_oriented_simplex() -> @kernel.Thm {
-  simplex_map_oriented_simplex_c.get()
+  thm_store.get("SIMPLEX_MAP_ORIENTED_SIMPLEX")
 }
 
 ///|
@@ -3812,31 +3392,25 @@ fn step_142() -> Unit raise {
   let t1341 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1340 = @simp.rewrite_tac(@list.List([simplicial_chain()]))
   let t1408 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([chain_map(), simplicial_cone(), @frag.frag_extend_compose()])), t1340), t1341), t1342), t1343), t1344), @tactics.ap_term_tac), t1353), t1354), t1355), @tactics.disch_tac), t1356), t1357), t1364), t1368), t1369), t1375), t1376), @tactics.ants_tac), t1393), t1399), t1401), t1405), t1406), t1407)
-  chain_map_simplicial_cone_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : ((Num) -> Real) -> Bool, ∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ v : (Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], ∀ g : ((Num) -> Real, Num) -> Real, simplicial_simplex((r, s), g) && simplicial_chain((p, standard_simplex(q)), c) && IN(v, standard_simplex(q)) && q <= r → chain_map(p + 1, g, simplicial_cone(p, v, c)) == simplicial_cone(p, g(v), chain_map(p, g, c))"), t1408))
+  thm_store.set("CHAIN_MAP_SIMPLICIAL_CONE", @tactics.prove(@term_syntax.parse_term("∀ s : ((Num) -> Real) -> Bool, ∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ v : (Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], ∀ g : ((Num) -> Real, Num) -> Real, simplicial_simplex((r, s), g) && simplicial_chain((p, standard_simplex(q)), c) && IN(v, standard_simplex(q)) && q <= r → chain_map(p + 1, g, simplicial_cone(p, v, c)) == simplicial_cone(p, g(v), chain_map(p, g, c))"), t1408))
 }
-
-///|
-let chain_map_simplicial_cone_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_MAP_SIMPLICIAL_CONE")
 
 ///|
 /// `CHAIN_MAP_SIMPLICIAL_CONE`
 pub fn chain_map_simplicial_cone() -> @kernel.Thm {
-  chain_map_simplicial_cone_c.get()
+  thm_store.get("CHAIN_MAP_SIMPLICIAL_CONE")
 }
 
 ///|
 /// simplicial_vertex
 fn step_143() -> Unit raise {
-  simplicial_vertex_c.set(@pair.new_definition(@term_syntax.parse_term("(simplicial_vertex : (Num, ((Num) -> Real, Num) -> Real, Num) -> Real)((i : Num), (f : ((Num) -> Real, Num) -> Real)) == f((j : Num) => if j == i { real_of_num(1) } else { real_of_num(0) })")))
+  thm_store.set("simplicial_vertex", @pair.new_definition(@term_syntax.parse_term("(simplicial_vertex : (Num, ((Num) -> Real, Num) -> Real, Num) -> Real)((i : Num), (f : ((Num) -> Real, Num) -> Real)) == f((j : Num) => if j == i { real_of_num(1) } else { real_of_num(0) })")))
 }
-
-///|
-let simplicial_vertex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simplicial_vertex")
 
 ///|
 /// `simplicial_vertex`
 pub fn simplicial_vertex() -> @kernel.Thm {
-  simplicial_vertex_c.get()
+  thm_store.get("simplicial_vertex")
 }
 
 ///|
@@ -3848,64 +3422,52 @@ fn step_144() -> Unit raise {
   let t1410 = @simp.rewrite_tac(@list.List([@sets.restriction(), basis_in_standard_simplex()]))
   let t1409 = @simp.rewrite_tac(@list.List([simplicial_vertex(), oriented_simplex()]))
   let t1414 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1409), t1410), @class.cond_cases_tac), t1411), t1412), t1413)
-  simplicial_vertex_oriented_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ p : Num, ∀ l : (Num, Num) -> Real, simplicial_vertex(i, oriented_simplex(p, l)) == (if i <= p { l(i) } else { ARB })"), t1414))
+  thm_store.set("SIMPLICIAL_VERTEX_ORIENTED_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ p : Num, ∀ l : (Num, Num) -> Real, simplicial_vertex(i, oriented_simplex(p, l)) == (if i <= p { l(i) } else { ARB })"), t1414))
 }
-
-///|
-let simplicial_vertex_oriented_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_VERTEX_ORIENTED_SIMPLEX")
 
 ///|
 /// `SIMPLICIAL_VERTEX_ORIENTED_SIMPLEX`
 pub fn simplicial_vertex_oriented_simplex() -> @kernel.Thm {
-  simplicial_vertex_oriented_simplex_c.get()
+  thm_store.get("SIMPLICIAL_VERTEX_ORIENTED_SIMPLEX")
 }
 
 ///|
 /// simplicial_subdivision
 fn step_145() -> Unit raise {
   let t1415 = @term_syntax.parse_term("(simplicial_subdivision : (Num, Frag[((Num) -> Real, Num) -> Real]) -> Frag[((Num) -> Real, Num) -> Real])(0) == I && simplicial_subdivision(SUC((p : Num))) == frag_extend((f : ((Num) -> Real, Num) -> Real) => simplicial_cone(p, (i : Num) => sum(op_dot_dot(0, SUC(p)), (j : Num) => simplicial_vertex(j, f, i)) / (real_of_num(p) + real_of_num(2)), simplicial_subdivision(p, chain_boundary(SUC(p), frag_of(f)))))")
-  simplicial_subdivision_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(t1415))
+  thm_store.set("simplicial_subdivision", @recursion.new_recursive_definition(@nums.num_recursion())(t1415))
 }
-
-///|
-let simplicial_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simplicial_subdivision")
 
 ///|
 /// `simplicial_subdivision`
 pub fn simplicial_subdivision() -> @kernel.Thm {
-  simplicial_subdivision_c.get()
+  thm_store.get("simplicial_subdivision")
 }
 
 ///|
 /// SIMPLICIAL_SUBDIVISION_0
 fn step_146() -> Unit raise {
   let t1416 = @tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([simplicial_subdivision(), @frag.frag_extend_0(), @trivia.i_thm()])))
-  simplicial_subdivision_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, simplicial_subdivision(p, frag_0) == frag_0"), t1416))
+  thm_store.set("SIMPLICIAL_SUBDIVISION_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, simplicial_subdivision(p, frag_0) == frag_0"), t1416))
 }
-
-///|
-let simplicial_subdivision_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SUBDIVISION_0")
 
 ///|
 /// `SIMPLICIAL_SUBDIVISION_0`
 pub fn simplicial_subdivision_0() -> @kernel.Thm {
-  simplicial_subdivision_0_c.get()
+  thm_store.get("SIMPLICIAL_SUBDIVISION_0")
 }
 
 ///|
 /// SIMPLICIAL_SUBDIVISION_SUB
 fn step_147() -> Unit raise {
   let t1417 = @tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([simplicial_subdivision(), @frag.frag_extend_sub(), @trivia.i_thm()])))
-  simplicial_subdivision_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c1 : Frag[((Num) -> Real, Num) -> Real], ∀ c2 : Frag[((Num) -> Real, Num) -> Real], simplicial_subdivision(p, frag_sub(c1, c2)) == frag_sub(simplicial_subdivision(p, c1), simplicial_subdivision(p, c2))"), t1417))
+  thm_store.set("SIMPLICIAL_SUBDIVISION_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c1 : Frag[((Num) -> Real, Num) -> Real], ∀ c2 : Frag[((Num) -> Real, Num) -> Real], simplicial_subdivision(p, frag_sub(c1, c2)) == frag_sub(simplicial_subdivision(p, c1), simplicial_subdivision(p, c2))"), t1417))
 }
-
-///|
-let simplicial_subdivision_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SUBDIVISION_SUB")
 
 ///|
 /// `SIMPLICIAL_SUBDIVISION_SUB`
 pub fn simplicial_subdivision_sub() -> @kernel.Thm {
-  simplicial_subdivision_sub_c.get()
+  thm_store.get("SIMPLICIAL_SUBDIVISION_SUB")
 }
 
 ///|
@@ -3914,16 +3476,13 @@ fn step_148() -> Unit raise {
   let t1419 = @simp.rewrite_tac(@list.List([@realax.real_of_num_add(), @int.arith_rule(@term_syntax.parse_term("SUC((p : Num)) + 1 == p + 2"))]))
   let t1418 = @simp.rewrite_tac(@list.List([@nums.not_suc(), @arith.suc_sub1(), @frag.frag_extend_of()]))
   let t1420 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([simplicial_subdivision(), @trivia.i_thm()]))), t1418), t1419)
-  simplicial_subdivision_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_subdivision(p, frag_of(f)) == (if p == 0 { frag_of(f) } else { simplicial_cone(p - 1, (i : Num) => sum(op_dot_dot(0, p), (j : Num) => simplicial_vertex(j, f, i)) / (real_of_num(p) + real_of_num(1)), simplicial_subdivision(p - 1, chain_boundary(p, frag_of(f)))) })"), t1420))
+  thm_store.set("SIMPLICIAL_SUBDIVISION_OF", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, simplicial_subdivision(p, frag_of(f)) == (if p == 0 { frag_of(f) } else { simplicial_cone(p - 1, (i : Num) => sum(op_dot_dot(0, p), (j : Num) => simplicial_vertex(j, f, i)) / (real_of_num(p) + real_of_num(1)), simplicial_subdivision(p - 1, chain_boundary(p, frag_of(f)))) })"), t1420))
 }
-
-///|
-let simplicial_subdivision_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SUBDIVISION_OF")
 
 ///|
 /// `SIMPLICIAL_SUBDIVISION_OF`
 pub fn simplicial_subdivision_of() -> @kernel.Thm {
-  simplicial_subdivision_of_c.get()
+  thm_store.get("SIMPLICIAL_SUBDIVISION_OF")
 }
 
 ///|
@@ -4014,16 +3573,13 @@ fn step_149() -> Unit raise {
   let t1422 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : Num)"))
   let t1421 = @list.List([@simp.simp_tac(@list.List([simplicial_subdivision(), @trivia.i_thm()])), @tactics.all_tac])
   let t1492 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@nums.num_induction()), @tactics.conj_tac), t1421), t1422), @tactics.disch_tac), t1423), t1424), t1425), t1426), t1427), @tactics.conj_tac), t1428), t1429), t1430), t1431), @tactics.disch_tac), t1432), t1433), t1434), @tactics.conj_tac), t1491)
-  simplicial_chain_simplicial_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → simplicial_chain((p, s), simplicial_subdivision(p, c))"), t1492))
+  thm_store.set("SIMPLICIAL_CHAIN_SIMPLICIAL_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → simplicial_chain((p, s), simplicial_subdivision(p, c))"), t1492))
 }
-
-///|
-let simplicial_chain_simplicial_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_CHAIN_SIMPLICIAL_SUBDIVISION")
 
 ///|
 /// `SIMPLICIAL_CHAIN_SIMPLICIAL_SUBDIVISION`
 pub fn simplicial_chain_simplicial_subdivision() -> @kernel.Thm {
-  simplicial_chain_simplicial_subdivision_c.get()
+  thm_store.get("SIMPLICIAL_CHAIN_SIMPLICIAL_SUBDIVISION")
 }
 
 ///|
@@ -4146,16 +3702,13 @@ fn step_150() -> Unit raise {
       })(x1513))
     })(x1514)(x1514)
   }), @tactics.ants_tac), t1529), t1530), t1531), t1532), t1541), t1555), @tactics.ants_tac), t1569), t1570), t1571), t1572), t1573), t1574), t1575)
-  chain_boundary_simplicial_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → chain_boundary(p, simplicial_subdivision(p, c)) == simplicial_subdivision(p - 1, chain_boundary(p, c))"), t1576))
+  thm_store.set("CHAIN_BOUNDARY_SIMPLICIAL_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → chain_boundary(p, simplicial_subdivision(p, c)) == simplicial_subdivision(p - 1, chain_boundary(p, c))"), t1576))
 }
-
-///|
-let chain_boundary_simplicial_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_SIMPLICIAL_SUBDIVISION")
 
 ///|
 /// `CHAIN_BOUNDARY_SIMPLICIAL_SUBDIVISION`
 pub fn chain_boundary_simplicial_subdivision() -> @kernel.Thm {
-  chain_boundary_simplicial_subdivision_c.get()
+  thm_store.get("CHAIN_BOUNDARY_SIMPLICIAL_SUBDIVISION")
 }
 
 ///|
@@ -4547,79 +4100,64 @@ fn step_151() -> Unit raise {
       })(x1833))
     })(x1834)(x1834)
   }), t1835), t1837), @tactics.conj_tac), t1875)
-  simplicial_subdivision_shrinks_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : ((Num) -> Real) -> Bool, ∀ k : Num, ∀ p : Num, ∀ d : Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) && (∀ f : ((Num) -> Real, Num) -> Real, ∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(f, frag_support(c)) && IN(x, standard_simplex(p)) && IN(y, standard_simplex(p)) → abs(f(x, k) - f(y, k)) <= d) → (∀ f : ((Num) -> Real, Num) -> Real, ∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(f, frag_support(simplicial_subdivision(p, c))) && IN(x, standard_simplex(p)) && IN(y, standard_simplex(p)) → abs(f(x, k) - f(y, k)) <= real_of_num(p) / (real_of_num(p) + real_of_num(1)) * d)"), t1876))
+  thm_store.set("SIMPLICIAL_SUBDIVISION_SHRINKS", @tactics.prove(@term_syntax.parse_term("∀ s : ((Num) -> Real) -> Bool, ∀ k : Num, ∀ p : Num, ∀ d : Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) && (∀ f : ((Num) -> Real, Num) -> Real, ∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(f, frag_support(c)) && IN(x, standard_simplex(p)) && IN(y, standard_simplex(p)) → abs(f(x, k) - f(y, k)) <= d) → (∀ f : ((Num) -> Real, Num) -> Real, ∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(f, frag_support(simplicial_subdivision(p, c))) && IN(x, standard_simplex(p)) && IN(y, standard_simplex(p)) → abs(f(x, k) - f(y, k)) <= real_of_num(p) / (real_of_num(p) + real_of_num(1)) * d)"), t1876))
 }
-
-///|
-let simplicial_subdivision_shrinks_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SUBDIVISION_SHRINKS")
 
 ///|
 /// `SIMPLICIAL_SUBDIVISION_SHRINKS`
 pub fn simplicial_subdivision_shrinks() -> @kernel.Thm {
-  simplicial_subdivision_shrinks_c.get()
+  thm_store.get("SIMPLICIAL_SUBDIVISION_SHRINKS")
 }
 
 ///|
 /// singular_subdivision
 fn step_152() -> Unit raise {
-  singular_subdivision_c.set(@pair.new_definition(@term_syntax.parse_term("(singular_subdivision : (Num, Frag[((Num) -> Real) -> _]) -> Frag[((Num) -> Real) -> _])((p : Num)) == frag_extend((f : ((Num) -> Real) -> _) => chain_map(p, f, simplicial_subdivision(p, frag_of(RESTRICTION(standard_simplex(p), I)))))")))
+  thm_store.set("singular_subdivision", @pair.new_definition(@term_syntax.parse_term("(singular_subdivision : (Num, Frag[((Num) -> Real) -> _]) -> Frag[((Num) -> Real) -> _])((p : Num)) == frag_extend((f : ((Num) -> Real) -> _) => chain_map(p, f, simplicial_subdivision(p, frag_of(RESTRICTION(standard_simplex(p), I)))))")))
 }
-
-///|
-let singular_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("singular_subdivision")
 
 ///|
 /// `singular_subdivision`
 pub fn singular_subdivision() -> @kernel.Thm {
-  singular_subdivision_c.get()
+  thm_store.get("singular_subdivision")
 }
 
 ///|
 /// SINGULAR_SUBDIVISION_0
 fn step_153() -> Unit raise {
   let t1877 = @simp.rewrite_tac(@list.List([singular_subdivision(), @frag.frag_extend_0()]))
-  singular_subdivision_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, (singular_subdivision : (Num, Frag[((Num) -> Real) -> _]) -> Frag[((Num) -> Real) -> _])(p, (frag_0 : Frag[((Num) -> Real) -> _])) == (frag_0 : Frag[((Num) -> Real) -> _])"), t1877))
+  thm_store.set("SINGULAR_SUBDIVISION_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, (singular_subdivision : (Num, Frag[((Num) -> Real) -> _]) -> Frag[((Num) -> Real) -> _])(p, (frag_0 : Frag[((Num) -> Real) -> _])) == (frag_0 : Frag[((Num) -> Real) -> _])"), t1877))
 }
-
-///|
-let singular_subdivision_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SUBDIVISION_0")
 
 ///|
 /// `SINGULAR_SUBDIVISION_0`
 pub fn singular_subdivision_0() -> @kernel.Thm {
-  singular_subdivision_0_c.get()
+  thm_store.get("SINGULAR_SUBDIVISION_0")
 }
 
 ///|
 /// SINGULAR_SUBDIVISION_SUB
 fn step_154() -> Unit raise {
   let t1878 = @simp.rewrite_tac(@list.List([singular_subdivision(), @frag.frag_extend_sub()]))
-  singular_subdivision_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> _], ∀ c2 : Frag[((Num) -> Real) -> _], singular_subdivision(p, frag_sub(c1, c2)) == frag_sub(singular_subdivision(p, c1), singular_subdivision(p, c2))"), t1878))
+  thm_store.set("SINGULAR_SUBDIVISION_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> _], ∀ c2 : Frag[((Num) -> Real) -> _], singular_subdivision(p, frag_sub(c1, c2)) == frag_sub(singular_subdivision(p, c1), singular_subdivision(p, c2))"), t1878))
 }
-
-///|
-let singular_subdivision_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SUBDIVISION_SUB")
 
 ///|
 /// `SINGULAR_SUBDIVISION_SUB`
 pub fn singular_subdivision_sub() -> @kernel.Thm {
-  singular_subdivision_sub_c.get()
+  thm_store.get("SINGULAR_SUBDIVISION_SUB")
 }
 
 ///|
 /// SINGULAR_SUBDIVISION_ADD
 fn step_155() -> Unit raise {
   let t1879 = @simp.rewrite_tac(@list.List([singular_subdivision(), @frag.frag_extend_add()]))
-  singular_subdivision_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> _], ∀ c2 : Frag[((Num) -> Real) -> _], singular_subdivision(p, frag_add(c1, c2)) == frag_add(singular_subdivision(p, c1), singular_subdivision(p, c2))"), t1879))
+  thm_store.set("SINGULAR_SUBDIVISION_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> _], ∀ c2 : Frag[((Num) -> Real) -> _], singular_subdivision(p, frag_add(c1, c2)) == frag_add(singular_subdivision(p, c1), singular_subdivision(p, c2))"), t1879))
 }
-
-///|
-let singular_subdivision_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SUBDIVISION_ADD")
 
 ///|
 /// `SINGULAR_SUBDIVISION_ADD`
 pub fn singular_subdivision_add() -> @kernel.Thm {
-  singular_subdivision_add_c.get()
+  thm_store.get("SINGULAR_SUBDIVISION_ADD")
 }
 
 ///|
@@ -4639,16 +4177,13 @@ fn step_156() -> Unit raise {
   let t1881 = @simp.simp_tac(@list.List([@metric.restriction_continuous_map(), @metric.topspace_subtopology(), @sets.inter_univ(), @metric.continuous_map_in_subtopology(), @metric.topspace_product_topology(), @trivia.o_def(), @sets.cartesian_product_univ(), @sets.subset_refl(), @metric.topspace_euclideanreal()]))
   let t1880 = @simp.rewrite_tac(@list.List([simplicial_simplex(), singular_simplex()]))
   let t1893 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1880), t1881), t1882), t1883), t1884), t1885), t1886), t1887), t1888), @tactics.strip_tac), t1889), t1890), t1891), t1892)
-  simplicial_simplex_i_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, simplicial_simplex((p, s), RESTRICTION(standard_simplex(p), I)) == SUBSET(standard_simplex(p), s)"), t1893))
+  thm_store.set("SIMPLICIAL_SIMPLEX_I", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, simplicial_simplex((p, s), RESTRICTION(standard_simplex(p), I)) == SUBSET(standard_simplex(p), s)"), t1893))
 }
-
-///|
-let simplicial_simplex_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SIMPLEX_I")
 
 ///|
 /// `SIMPLICIAL_SIMPLEX_I`
 pub fn simplicial_simplex_i() -> @kernel.Thm {
-  simplicial_simplex_i_c.get()
+  thm_store.get("SIMPLICIAL_SIMPLEX_I")
 }
 
 ///|
@@ -4676,16 +4211,13 @@ fn step_157() -> Unit raise {
   let t1895 = @tactics.match_mp_tac(singular_chain_extend())
   let t1894 = @simp.rewrite_tac(@list.List([singular_subdivision()]))
   let t1911 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1894), t1895), t1896), t1897), @tactics.disch_tac), t1898), t1899), @tactics.conj_tac), t1910)
-  singular_chain_singular_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, s), c) → singular_chain((p, s), singular_subdivision(p, c))"), t1911))
+  thm_store.set("SINGULAR_CHAIN_SINGULAR_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, s), c) → singular_chain((p, s), singular_subdivision(p, c))"), t1911))
 }
-
-///|
-let singular_chain_singular_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_CHAIN_SINGULAR_SUBDIVISION")
 
 ///|
 /// `SINGULAR_CHAIN_SINGULAR_SUBDIVISION`
 pub fn singular_chain_singular_subdivision() -> @kernel.Thm {
-  singular_chain_singular_subdivision_c.get()
+  thm_store.get("SINGULAR_CHAIN_SINGULAR_SUBDIVISION")
 }
 
 ///|
@@ -4720,16 +4252,13 @@ fn step_158() -> Unit raise {
   let t1913 = @tactics.match_mp_tac(@frag.frag_induction())
   let t1912 = @simp.rewrite_tac(@list.List([singular_chain()]))
   let t1938 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(3, @tactics.gen_tac), t1912), t1913), t1914), t1915), t1916), t1917), t1918), t1919), @tactics.disch_tac), t1920), t1924), t1927), t1928), t1930), t1931), t1932), t1933), t1934), t1935), t1936), t1937)
-  naturality_singular_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : Topology[A], ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, s), c) → singular_subdivision(p, chain_map(p, g, c)) == chain_map(p, g, singular_subdivision(p, c))"), t1938))
+  thm_store.set("NATURALITY_SINGULAR_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : Topology[A], ∀ g : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, s), c) → singular_subdivision(p, chain_map(p, g, c)) == chain_map(p, g, singular_subdivision(p, c))"), t1938))
 }
-
-///|
-let naturality_singular_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NATURALITY_SINGULAR_SUBDIVISION")
 
 ///|
 /// `NATURALITY_SINGULAR_SUBDIVISION`
 pub fn naturality_singular_subdivision() -> @kernel.Thm {
-  naturality_singular_subdivision_c.get()
+  thm_store.get("NATURALITY_SINGULAR_SUBDIVISION")
 }
 
 ///|
@@ -4798,16 +4327,13 @@ fn step_159() -> Unit raise {
   let t1940 = @simp.rewrite_tac(@list.List([simplicial_chain()]))
   let t1939 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1990 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()])), t1939), @tactics.disch_tac), t1940), t1941), t1942), t1943), t1944), t1945), t1946), t1950), t1951), t1952), @tactics.disch_tac), t1953), @tactics.disch_tac), @tactics.disch_tac), t1954), @tactics.disch_tac), @tactics.conj_tac), t1989)
-  simplicial_chain_chain_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_simplex((q, s), f) && simplicial_chain((p, standard_simplex(q)), c) → simplicial_chain((p, s), chain_map(p, f, c))"), t1990))
+  thm_store.set("SIMPLICIAL_CHAIN_CHAIN_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_simplex((q, s), f) && simplicial_chain((p, standard_simplex(q)), c) → simplicial_chain((p, s), chain_map(p, f, c))"), t1990))
 }
-
-///|
-let simplicial_chain_chain_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_CHAIN_CHAIN_MAP")
 
 ///|
 /// `SIMPLICIAL_CHAIN_CHAIN_MAP`
 pub fn simplicial_chain_chain_map() -> @kernel.Thm {
-  simplicial_chain_chain_map_c.get()
+  thm_store.get("SIMPLICIAL_CHAIN_CHAIN_MAP")
 }
 
 ///|
@@ -5092,16 +4618,13 @@ fn step_160() -> Unit raise {
   let t1991 = @tactics.x_gen_tac(@term_syntax.parse_term("(s : ((Num) -> Real) -> Bool)"))
   let t2005 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([singular_subdivision(), simplicial_subdivision(), @trivia.i_thm()])), t1991), t1992), t1993), t1994), t1995), t1996), t1997), t2003), t2004), @tactics.all_tac])
   let t2200 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@nums.num_induction()), @tactics.conj_tac), t2005), t2006), @tactics.disch_tac), t2007), t2008), t2009), t2010), t2015), t2016), t2017), t2021), t2022), t2035), t2036), @tactics.ants_tac), t2064), @tactics.binop_tac), t2104), t2110), t2116), t2121), t2123), t2124), t2130), t2131), t2134), t2135), t2143), @tactics.ants_tac), t2158), t2166), @tactics.ants_tac), t2184), t2185), t2186), t2187), t2195), t2196), t2197), t2198), t2199)
-  singular_subdivision_simplicial_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → singular_subdivision(p, c) == simplicial_subdivision(p, c)"), t2200))
+  thm_store.set("SINGULAR_SUBDIVISION_SIMPLICIAL_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, s), c) → singular_subdivision(p, c) == simplicial_subdivision(p, c)"), t2200))
 }
-
-///|
-let singular_subdivision_simplicial_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SUBDIVISION_SIMPLICIAL_SIMPLEX")
 
 ///|
 /// `SINGULAR_SUBDIVISION_SIMPLICIAL_SIMPLEX`
 pub fn singular_subdivision_simplicial_simplex() -> @kernel.Thm {
-  singular_subdivision_simplicial_simplex_c.get()
+  thm_store.get("SINGULAR_SUBDIVISION_SIMPLICIAL_SIMPLEX")
 }
 
 ///|
@@ -5130,16 +4653,13 @@ fn step_161() -> Unit raise {
     })(t2205(x2206))
   })
   let t2218 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2207), t2211), t2212), t2213), t2214), t2215), t2216), t2217)
-  naturality_simplicial_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ g : ((Num) -> Real, Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, standard_simplex(q)), c) && simplicial_simplex((q, s), g) → simplicial_subdivision(p, chain_map(p, g, c)) == chain_map(p, g, simplicial_subdivision(p, c))"), t2218))
+  thm_store.set("NATURALITY_SIMPLICIAL_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ g : ((Num) -> Real, Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, standard_simplex(q)), c) && simplicial_simplex((q, s), g) → simplicial_subdivision(p, chain_map(p, g, c)) == chain_map(p, g, simplicial_subdivision(p, c))"), t2218))
 }
-
-///|
-let naturality_simplicial_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NATURALITY_SIMPLICIAL_SUBDIVISION")
 
 ///|
 /// `NATURALITY_SIMPLICIAL_SUBDIVISION`
 pub fn naturality_simplicial_subdivision() -> @kernel.Thm {
-  naturality_simplicial_subdivision_c.get()
+  thm_store.get("NATURALITY_SIMPLICIAL_SUBDIVISION")
 }
 
 ///|
@@ -5240,16 +4760,13 @@ fn step_162() -> Unit raise {
   let t2220 = @tactics.match_mp_tac(@frag.frag_induction())
   let t2219 = @simp.rewrite_tac(@list.List([singular_chain()]))
   let t2291 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(2, @tactics.gen_tac), t2219), t2220), t2221), t2222), t2223), t2224), t2225), t2226), @tactics.disch_tac), t2229), t2230), t2232), t2234), t2248), t2249), t2253), t2256), @tactics.ants_tac), t2263), t2267), @tactics.ants_tac), t2276), @tactics.ap_term_tac), t2280), t2281), @tactics.ants_tac), t2288), @tactics.ap_term_tac), t2289), t2290)
-  chain_boundary_singular_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, s), c) → chain_boundary(p, singular_subdivision(p, c)) == singular_subdivision(p - 1, chain_boundary(p, c))"), t2291))
+  thm_store.set("CHAIN_BOUNDARY_SINGULAR_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, s), c) → chain_boundary(p, singular_subdivision(p, c)) == singular_subdivision(p - 1, chain_boundary(p, c))"), t2291))
 }
-
-///|
-let chain_boundary_singular_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_BOUNDARY_SINGULAR_SUBDIVISION")
 
 ///|
 /// `CHAIN_BOUNDARY_SINGULAR_SUBDIVISION`
 pub fn chain_boundary_singular_subdivision() -> @kernel.Thm {
-  chain_boundary_singular_subdivision_c.get()
+  thm_store.get("CHAIN_BOUNDARY_SINGULAR_SUBDIVISION")
 }
 
 ///|
@@ -5266,16 +4783,13 @@ fn step_163() -> Unit raise {
   let t2293 = @simp.simp_tac(@list.List([singular_subdivision(), @frag.frag_extend_0(), @frag.frag_extend_sub()]))
   let t2292 = @tactics.match_mp_tac(@frag.frag_induction())
   let t2302 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([singular_chain()]))), t2292), t2293), t2294), t2295), t2296), t2297), t2298), t2299), @tactics.ap_term_tac), t2300), t2301)
-  singular_subdivision_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Topology[_], ∀ c : Frag[((Num) -> Real) -> _], singular_chain((0, s), c) → singular_subdivision(0, c) == c"), t2302))
+  thm_store.set("SINGULAR_SUBDIVISION_ZERO", @tactics.prove(@term_syntax.parse_term("∀ s : Topology[_], ∀ c : Frag[((Num) -> Real) -> _], singular_chain((0, s), c) → singular_subdivision(0, c) == c"), t2302))
 }
-
-///|
-let singular_subdivision_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SINGULAR_SUBDIVISION_ZERO")
 
 ///|
 /// `SINGULAR_SUBDIVISION_ZERO`
 pub fn singular_subdivision_zero() -> @kernel.Thm {
-  singular_subdivision_zero_c.get()
+  thm_store.get("SINGULAR_SUBDIVISION_ZERO")
 }
 
 ///|
@@ -5765,16 +5279,13 @@ fn step_164() -> Unit raise {
   let t2304 = @recursion.prove_recursive_functions_exist(@nums.num_recursion())
   let t2305 = @tactics.strip_assume_tac(t2304(t2303))
   let t2670 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2305), t2306), t2308), @tactics.conj_tac), t2311), t2312), t2314), t2315), t2316), t2317), t2318), t2319), @tactics.conj_tac), t2324), t2332), @tactics.strip_tac), t2336), t2338), t2342), t2345), t2346), t2347), t2348), t2349), t2350), t2351), t2352), @tactics.conj_tac), t2353), @tactics.conj_tac), t2366), t2370), t2412), t2413), t2669)
-  chain_homotopic_simplicial_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∃ h : (Num, Frag[((Num) -> Real, Num) -> Real]) -> Frag[((Num) -> Real, Num) -> Real], (∀ p : Num, h(p, frag_0) == frag_0) && (∀ p : Num, ∀ c1 : Frag[((Num) -> Real, Num) -> Real], ∀ c2 : Frag[((Num) -> Real, Num) -> Real], h(p, frag_sub(c1, c2)) == frag_sub(h(p, c1), h(p, c2))) && (∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ g : ((Num) -> Real, Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, standard_simplex(q)), c) && simplicial_simplex((q, standard_simplex(r)), g) → chain_map(p + 1, g, h(p, c)) == h(p, chain_map(p, g, c))) && (∀ p : Num, ∀ q : Num, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, standard_simplex(q)), c) → simplicial_chain((p + 1, standard_simplex(q)), h(p, c))) && (∀ p : Num, ∀ q : Num, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, standard_simplex(q)), c) → frag_add(chain_boundary(p + 1, h(p, c)), h(p - 1, chain_boundary(p, c))) == frag_sub(simplicial_subdivision(p, c), c))"), t2670))
+  thm_store.set("CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∃ h : (Num, Frag[((Num) -> Real, Num) -> Real]) -> Frag[((Num) -> Real, Num) -> Real], (∀ p : Num, h(p, frag_0) == frag_0) && (∀ p : Num, ∀ c1 : Frag[((Num) -> Real, Num) -> Real], ∀ c2 : Frag[((Num) -> Real, Num) -> Real], h(p, frag_sub(c1, c2)) == frag_sub(h(p, c1), h(p, c2))) && (∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ g : ((Num) -> Real, Num) -> Real, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, standard_simplex(q)), c) && simplicial_simplex((q, standard_simplex(r)), g) → chain_map(p + 1, g, h(p, c)) == h(p, chain_map(p, g, c))) && (∀ p : Num, ∀ q : Num, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, standard_simplex(q)), c) → simplicial_chain((p + 1, standard_simplex(q)), h(p, c))) && (∀ p : Num, ∀ q : Num, ∀ c : Frag[((Num) -> Real, Num) -> Real], simplicial_chain((p, standard_simplex(q)), c) → frag_add(chain_boundary(p + 1, h(p, c)), h(p - 1, chain_boundary(p, c))) == frag_sub(simplicial_subdivision(p, c), c))"), t2670))
 }
-
-///|
-let chain_homotopic_simplicial_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION")
 
 ///|
 /// `CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION`
 pub fn chain_homotopic_simplicial_subdivision() -> @kernel.Thm {
-  chain_homotopic_simplicial_subdivision_c.get()
+  thm_store.get("CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION")
 }
 
 ///|
@@ -5994,16 +5505,13 @@ fn step_165() -> Unit raise {
   let t2672 = @tactics.exists_tac(@term_syntax.parse_term("(k : (Num, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> A])"))
   let t2671 = @simp.abbrev_tac(@term_syntax.parse_term("(k : (Num, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> A]) == ((p : Num) => frag_extend((f : ((Num) -> Real) -> A) => chain_map(p + 1, f, (h : (Num, Frag[((Num) -> Real, Num) -> Real]) -> Frag[((Num) -> Real, Num) -> Real])(p, frag_of(RESTRICTION(standard_simplex(p), I))))))"))
   let t2850 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.x_choose_then(@term_syntax.parse_term("(h : (Num, Frag[((Num) -> Real, Num) -> Real]) -> Frag[((Num) -> Real, Num) -> Real])"))(@tactics.strip_assume_tac)(chain_homotopic_simplicial_subdivision()), t2671), t2672), t2676), t2678), t2682), t2685), t2686), t2688), t2689), t2690), t2691), t2692), t2693), t2694), @tactics.conj_tac), t2695), @tactics.conj_tac), t2701), t2702), t2703), @tactics.conj_tac), t2710), t2713), t2727), @tactics.ants_tac), t2734), t2735), t2749), t2758), t2759), t2763), t2764), t2765), t2766), t2767), @tactics.conj_tac), t2771), t2772), @tactics.ap_term_tac), t2773), t2774), t2775), t2776), t2777), t2778), t2779), t2781), @tactics.conj_tac), t2831), t2849)
-  chain_homotopic_singular_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∃ h : (Num, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> A], (∀ p : Num, h(p, frag_0) == frag_0) && (∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], h(p, frag_sub(c1, c2)) == frag_sub(h(p, c1), h(p, c2))) && (∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → singular_chain((p + 1, top), h(p, c))) && (∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → frag_add(chain_boundary(p + 1, h(p, c)), h(p - 1, chain_boundary(p, c))) == frag_sub(singular_subdivision(p, c), c))"), t2850))
+  thm_store.set("CHAIN_HOMOTOPIC_SINGULAR_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∃ h : (Num, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> A], (∀ p : Num, h(p, frag_0) == frag_0) && (∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], h(p, frag_sub(c1, c2)) == frag_sub(h(p, c1), h(p, c2))) && (∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → singular_chain((p + 1, top), h(p, c))) && (∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → frag_add(chain_boundary(p + 1, h(p, c)), h(p - 1, chain_boundary(p, c))) == frag_sub(singular_subdivision(p, c), c))"), t2850))
 }
-
-///|
-let chain_homotopic_singular_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_HOMOTOPIC_SINGULAR_SUBDIVISION")
 
 ///|
 /// `CHAIN_HOMOTOPIC_SINGULAR_SUBDIVISION`
 pub fn chain_homotopic_singular_subdivision() -> @kernel.Thm {
-  chain_homotopic_singular_subdivision_c.get()
+  thm_store.get("CHAIN_HOMOTOPIC_SINGULAR_SUBDIVISION")
 }
 
 ///|
@@ -6018,16 +5526,13 @@ fn step_166() -> Unit raise {
   let t2852 = @list.List([@meson.asm_meson_tac(@list.List([singular_relcycle(), singular_subdivision_zero(), homologous_rel_refl()])), @tactics.all_tac])
   let t2851 = @class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 0"))
   let t2859 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.replicate_tac(3, @tactics.gen_tac), t2851), t2852), t2853), t2854), t2855), t2856), t2857), t2858)
-  homologous_rel_singular_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : Topology[A], ∀ t : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, s, t), c) → homologous_rel((p, s, t), singular_subdivision(p, c), c)"), t2859))
+  thm_store.set("HOMOLOGOUS_REL_SINGULAR_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : Topology[A], ∀ t : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], singular_relcycle((p, s, t), c) → homologous_rel((p, s, t), singular_subdivision(p, c), c)"), t2859))
 }
-
-///|
-let homologous_rel_singular_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_SINGULAR_SUBDIVISION")
 
 ///|
 /// `HOMOLOGOUS_REL_SINGULAR_SUBDIVISION`
 pub fn homologous_rel_singular_subdivision() -> @kernel.Thm {
-  homologous_rel_singular_subdivision_c.get()
+  thm_store.get("HOMOLOGOUS_REL_SINGULAR_SUBDIVISION")
 }
 
 ///|
@@ -6129,16 +5634,13 @@ fn step_167() -> Unit raise {
   let t2861 = @tactics.match_mp_tac(@nums.num_induction())
   let t2860 = @tactics.conv_tac(@equal.once_depth_conv(@equal.sym_conv))
   let t2937 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t2860), t2861), t2862), @tactics.conj_tac), t2863), t2864), t2865), t2866), t2868), t2869), t2880), t2881), t2885), @tactics.disch_tac), t2886), t2893), t2894), t2899), t2902), t2915), t2916), @tactics.ants_tac), t2927), @tactics.ap_term_tac), t2928), t2929), t2930), t2931), t2933), @nums.induct_tac), t2934), t2935), t2936)
-  iterated_singular_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : Topology[A], ∀ n : Num, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, s), c) → ITER(n, singular_subdivision(p), c) == frag_extend((f : ((Num) -> Real) -> A) => chain_map(p, f, ITER(n, simplicial_subdivision(p), frag_of(RESTRICTION(standard_simplex(p), I)))), c)"), t2937))
+  thm_store.set("ITERATED_SINGULAR_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ s : Topology[A], ∀ n : Num, ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, s), c) → ITER(n, singular_subdivision(p), c) == frag_extend((f : ((Num) -> Real) -> A) => chain_map(p, f, ITER(n, simplicial_subdivision(p), frag_of(RESTRICTION(standard_simplex(p), I)))), c)"), t2937))
 }
-
-///|
-let iterated_singular_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITERATED_SINGULAR_SUBDIVISION")
 
 ///|
 /// `ITERATED_SINGULAR_SUBDIVISION`
 pub fn iterated_singular_subdivision() -> @kernel.Thm {
-  iterated_singular_subdivision_c.get()
+  thm_store.get("ITERATED_SINGULAR_SUBDIVISION")
 }
 
 ///|
@@ -6253,16 +5755,13 @@ fn step_168() -> Unit raise {
   let t2938 = @simp.rewrite_tac(@list.List([singular_chain_0(), chain_boundary_0()]))
   let t2941 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(p : Num) => (x : Frag[((Num) -> Real) -> A]) => (frag_0 : Frag[((Num) -> Real) -> A])")), t2938), t2939), t2940), @tactics.all_tac])
   let t3016 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@iter.iter()]))), t2941), t2942), t2943), t2944), t2945), @tactics.conj_tac), t2948), @tactics.conj_tac), t2951), t2952), t2955), t2956), @tactics.disch_tac), t2957), t2971), t2972), t2977), t2978), t2993), t2994), t2999), t3003), t3006), t3007), t3009), t3010), t3012), t3013), t3014), t3015)
-  chain_homotopic_iterated_singular_subdivision_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∃ h : (Num, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> A], (∀ p : Num, h(p, frag_0) == frag_0) && (∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], h(p, frag_sub(c1, c2)) == frag_sub(h(p, c1), h(p, c2))) && (∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → singular_chain((p + 1, top), h(p, c))) && (∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → frag_add(chain_boundary(p + 1, h(p, c)), h(p - 1, chain_boundary(p, c))) == frag_sub(ITER(n, singular_subdivision(p), c), c))"), t3016))
+  thm_store.set("CHAIN_HOMOTOPIC_ITERATED_SINGULAR_SUBDIVISION", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∃ h : (Num, Frag[((Num) -> Real) -> A]) -> Frag[((Num) -> Real) -> A], (∀ p : Num, h(p, frag_0) == frag_0) && (∀ p : Num, ∀ c1 : Frag[((Num) -> Real) -> A], ∀ c2 : Frag[((Num) -> Real) -> A], h(p, frag_sub(c1, c2)) == frag_sub(h(p, c1), h(p, c2))) && (∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → singular_chain((p + 1, top), h(p, c))) && (∀ p : Num, ∀ top : Topology[A], ∀ c : Frag[((Num) -> Real) -> A], singular_chain((p, top), c) → frag_add(chain_boundary(p + 1, h(p, c)), h(p - 1, chain_boundary(p, c))) == frag_sub(ITER(n, singular_subdivision(p), c), c))"), t3016))
 }
-
-///|
-let chain_homotopic_iterated_singular_subdivision_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_HOMOTOPIC_ITERATED_SINGULAR_SUBDIVISION")
 
 ///|
 /// `CHAIN_HOMOTOPIC_ITERATED_SINGULAR_SUBDIVISION`
 pub fn chain_homotopic_iterated_singular_subdivision() -> @kernel.Thm {
-  chain_homotopic_iterated_singular_subdivision_c.get()
+  thm_store.get("CHAIN_HOMOTOPIC_ITERATED_SINGULAR_SUBDIVISION")
 }
 
 ///|
@@ -6898,16 +6397,13 @@ fn step_169() -> Unit raise {
       })(x3424))
     })(x3425)(x3425)
   }), t3426), t3427), t3428), t3429), t3430), t3431), t3436), t3437), t3438), t3439), t3440), t3441), t3445), t3463), t3470), t3471), t3475), t3482), t3483), t3487), t3488), t3490), t3491), t3492), t3493), t3495), t3496), t3498), t3499), t3500), t3501), @calc_rat.real_arith_tac)
-  sufficient_iterated_singular_subdivision_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ u : ((A) -> Bool) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], (∀ v : (A) -> Bool, IN(v, u) → open_in(top, v)) && SUBSET(topspace(top), UNIONS(u)) && singular_chain((p, top), c) → (∃ n : Num, ∀ m : Num, ∀ f : ((Num) -> Real) -> A, n <= m && IN(f, frag_support(ITER(m, singular_subdivision(p), c))) → (∃ v : (A) -> Bool, IN(v, u) && SUBSET(IMAGE(f, standard_simplex(p)), v)))"), t3502))
+  thm_store.set("SUFFICIENT_ITERATED_SINGULAR_SUBDIVISION_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ u : ((A) -> Bool) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], (∀ v : (A) -> Bool, IN(v, u) → open_in(top, v)) && SUBSET(topspace(top), UNIONS(u)) && singular_chain((p, top), c) → (∃ n : Num, ∀ m : Num, ∀ f : ((Num) -> Real) -> A, n <= m && IN(f, frag_support(ITER(m, singular_subdivision(p), c))) → (∃ v : (A) -> Bool, IN(v, u) && SUBSET(IMAGE(f, standard_simplex(p)), v)))"), t3502))
 }
-
-///|
-let sufficient_iterated_singular_subdivision_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUFFICIENT_ITERATED_SINGULAR_SUBDIVISION_EXISTS")
 
 ///|
 /// `SUFFICIENT_ITERATED_SINGULAR_SUBDIVISION_EXISTS`
 pub fn sufficient_iterated_singular_subdivision_exists() -> @kernel.Thm {
-  sufficient_iterated_singular_subdivision_exists_c.get()
+  thm_store.get("SUFFICIENT_ITERATED_SINGULAR_SUBDIVISION_EXISTS")
 }
 
 ///|
@@ -6956,16 +6452,13 @@ fn step_170() -> Unit raise {
     })(t3507(x3508))
   })
   let t3538 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3509), t3513), t3514), t3521), t3522), t3523), @tactics.disch_tac), t3524), t3525), t3526), @tactics.conj_tac), t3527), t3528), t3530), @nums.induct_tac), t3531), t3534), t3535), t3536), t3537)
-  small_homologous_rel_relcycle_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ u : ((A) -> Bool) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], (∀ v : (A) -> Bool, IN(v, u) → open_in(top, v)) && SUBSET(topspace(top), UNIONS(u)) && singular_relcycle((p, top, s), c) → (∃ c' : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c') && homologous_rel((p, top, s), c, c') && (∀ f : ((Num) -> Real) -> A, IN(f, frag_support(c')) → (∃ v : (A) -> Bool, IN(v, u) && SUBSET(IMAGE(f, standard_simplex(p)), v))))"), t3538))
+  thm_store.set("SMALL_HOMOLOGOUS_REL_RELCYCLE_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ u : ((A) -> Bool) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], (∀ v : (A) -> Bool, IN(v, u) → open_in(top, v)) && SUBSET(topspace(top), UNIONS(u)) && singular_relcycle((p, top, s), c) → (∃ c' : Frag[((Num) -> Real) -> A], singular_relcycle((p, top, s), c') && homologous_rel((p, top, s), c, c') && (∀ f : ((Num) -> Real) -> A, IN(f, frag_support(c')) → (∃ v : (A) -> Bool, IN(v, u) && SUBSET(IMAGE(f, standard_simplex(p)), v))))"), t3538))
 }
-
-///|
-let small_homologous_rel_relcycle_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SMALL_HOMOLOGOUS_REL_RELCYCLE_EXISTS")
 
 ///|
 /// `SMALL_HOMOLOGOUS_REL_RELCYCLE_EXISTS`
 pub fn small_homologous_rel_relcycle_exists() -> @kernel.Thm {
-  small_homologous_rel_relcycle_exists_c.get()
+  thm_store.get("SMALL_HOMOLOGOUS_REL_RELCYCLE_EXISTS")
 }
 
 ///|
@@ -7069,16 +6562,13 @@ fn step_171() -> Unit raise {
       s3540(x3541)
     }
   }), t3561), t3565), t3566), @tactics.ants_tac), t3572), t3579), t3580), t3581), t3582), @tactics.disch_tac), t3583), t3584), t3585), t3586), t3587), @tactics.disch_tac), t3589), t3596), t3602), t3621)
-  excised_chain_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ u : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], SUBSET(closure_of(top, u), interior_of(top, t)) && SUBSET(t, s) && singular_chain((p, subtopology(top, s)), c) → (∃ n : Num, ∃ d : Frag[((Num) -> Real) -> A], ∃ e : Frag[((Num) -> Real) -> A], singular_chain((p, subtopology(top, DIFF(s, u))), d) && singular_chain((p, subtopology(top, t)), e) && ITER(n, singular_subdivision(p), c) == frag_add(d, e))"), t3622))
+  thm_store.set("EXCISED_CHAIN_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ u : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], SUBSET(closure_of(top, u), interior_of(top, t)) && SUBSET(t, s) && singular_chain((p, subtopology(top, s)), c) → (∃ n : Num, ∃ d : Frag[((Num) -> Real) -> A], ∃ e : Frag[((Num) -> Real) -> A], singular_chain((p, subtopology(top, DIFF(s, u))), d) && singular_chain((p, subtopology(top, t)), e) && ITER(n, singular_subdivision(p), c) == frag_add(d, e))"), t3622))
 }
-
-///|
-let excised_chain_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXCISED_CHAIN_EXISTS")
 
 ///|
 /// `EXCISED_CHAIN_EXISTS`
 pub fn excised_chain_exists() -> @kernel.Thm {
-  excised_chain_exists_c.get()
+  thm_store.get("EXCISED_CHAIN_EXISTS")
 }
 
 ///|
@@ -7181,16 +6671,13 @@ fn step_172() -> Unit raise {
   let t3624 = @simp.simp_tac(@list.List([@metric.subtopology_subtopology(), @sets.set_rule(@term_syntax.parse_term("SUBSET((t : (_) -> Bool), (s : (_) -> Bool)) → INTER(s, t) == t && INTER(DIFF(s, (u : (_) -> Bool)), DIFF(t, u)) == DIFF(t, u)"))]))
   let t3623 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @frag.frag_module(@term_syntax.parse_term("frag_sub((x : Frag[_]), frag_0) == x"))]))
   let t3702 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([singular_relcycle(), @int.cong(), mod_subset()])), t3623), t3624), t3625), t3631), t3632), t3635), @tactics.strip_tac), t3636), t3637), @tactics.conj_tac), t3701)
-  excised_relcycle_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ u : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], SUBSET(closure_of(top, u), interior_of(top, t)) && SUBSET(t, s) && singular_relcycle((p, subtopology(top, s), t), c) → (∃ c' : Frag[((Num) -> Real) -> A], singular_relcycle((p, subtopology(top, DIFF(s, u)), DIFF(t, u)), c') && homologous_rel((p, subtopology(top, s), t), c, c'))"), t3702))
+  thm_store.set("EXCISED_RELCYCLE_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ u : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], SUBSET(closure_of(top, u), interior_of(top, t)) && SUBSET(t, s) && singular_relcycle((p, subtopology(top, s), t), c) → (∃ c' : Frag[((Num) -> Real) -> A], singular_relcycle((p, subtopology(top, DIFF(s, u)), DIFF(t, u)), c') && homologous_rel((p, subtopology(top, s), t), c, c'))"), t3702))
 }
-
-///|
-let excised_relcycle_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXCISED_RELCYCLE_EXISTS")
 
 ///|
 /// `EXCISED_RELCYCLE_EXISTS`
 pub fn excised_relcycle_exists() -> @kernel.Thm {
-  excised_relcycle_exists_c.get()
+  thm_store.get("EXCISED_RELCYCLE_EXISTS")
 }
 
 ///|
@@ -8331,31 +7818,25 @@ fn step_173() -> Unit raise {
       })(x4192))
     })(x4193)(x4193)
   }), @tactics.ants_tac), t4201), @tactics.binop_tac), t4572)
-  homotopic_imp_homologous_rel_chain_maps_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (A) -> B, ∀ g : (A) -> B, ∀ s : Topology[A], ∀ t : (A) -> Bool, ∀ u : Topology[B], ∀ v : (B) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], homotopic_with((h : (A) -> B) => SUBSET(IMAGE(h, t), v), (s, u), f, g) && singular_relcycle((p, s, t), c) → homologous_rel((p, u, v), chain_map(p, f, c), chain_map(p, g, c))"), t4573))
+  thm_store.set("HOMOTOPIC_IMP_HOMOLOGOUS_REL_CHAIN_MAPS", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (A) -> B, ∀ g : (A) -> B, ∀ s : Topology[A], ∀ t : (A) -> Bool, ∀ u : Topology[B], ∀ v : (B) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], homotopic_with((h : (A) -> B) => SUBSET(IMAGE(h, t), v), (s, u), f, g) && singular_relcycle((p, s, t), c) → homologous_rel((p, u, v), chain_map(p, f, c), chain_map(p, g, c))"), t4573))
 }
-
-///|
-let homotopic_imp_homologous_rel_chain_maps_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOTOPIC_IMP_HOMOLOGOUS_REL_CHAIN_MAPS")
 
 ///|
 /// `HOMOTOPIC_IMP_HOMOLOGOUS_REL_CHAIN_MAPS`
 pub fn homotopic_imp_homologous_rel_chain_maps() -> @kernel.Thm {
-  homotopic_imp_homologous_rel_chain_maps_c.get()
+  thm_store.get("HOMOTOPIC_IMP_HOMOLOGOUS_REL_CHAIN_MAPS")
 }
 
 ///|
 /// chain_group
 fn step_174() -> Unit raise {
-  chain_group_c.set(@pair.new_definition(@term_syntax.parse_term("(chain_group : ((Num, Topology[A])) -> Group[Frag[((Num) -> Real) -> A]])(((p : Num), (top : Topology[A]))) == free_abelian_group(singular_simplex((p, top)))")))
+  thm_store.set("chain_group", @pair.new_definition(@term_syntax.parse_term("(chain_group : ((Num, Topology[A])) -> Group[Frag[((Num) -> Real) -> A]])(((p : Num), (top : Topology[A]))) == free_abelian_group(singular_simplex((p, top)))")))
 }
-
-///|
-let chain_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("chain_group")
 
 ///|
 /// `chain_group`
 pub fn chain_group() -> @kernel.Thm {
-  chain_group_c.get()
+  thm_store.get("chain_group")
 }
 
 ///|
@@ -8364,32 +7845,26 @@ fn step_175() -> Unit raise {
   let t4575 = @simp.rewrite_tac(@list.List([@sets.in_(), singular_chain()]))
   let t4574 = @simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_elim_thm()]))
   let t4576 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([chain_group(), @grouptheory.free_abelian_group_v1()])), t4574), t4575)
-  chain_group_v1_c.set(@tactics.prove(@term_syntax.parse_term("(∀ p : Num, ∀ top : Topology[A], group_carrier(chain_group((p, top))) == singular_chain((p, top))) && (∀ p : Num, ∀ top : Topology[A], group_id(chain_group((p, top))) == frag_0) && (∀ p : Num, ∀ top : Topology[A], group_inv(chain_group((p, top))) == frag_neg) && (∀ p : Num, ∀ top : Topology[A], group_mul(chain_group((p, top))) == frag_add)"), t4576))
+  thm_store.set("CHAIN_GROUP", @tactics.prove(@term_syntax.parse_term("(∀ p : Num, ∀ top : Topology[A], group_carrier(chain_group((p, top))) == singular_chain((p, top))) && (∀ p : Num, ∀ top : Topology[A], group_id(chain_group((p, top))) == frag_0) && (∀ p : Num, ∀ top : Topology[A], group_inv(chain_group((p, top))) == frag_neg) && (∀ p : Num, ∀ top : Topology[A], group_mul(chain_group((p, top))) == frag_add)"), t4576))
 }
-
-///|
-let chain_group_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_GROUP")
 
 ///|
 /// `CHAIN_GROUP`
 pub fn chain_group_v1() -> @kernel.Thm {
-  chain_group_v1_c.get()
+  thm_store.get("CHAIN_GROUP")
 }
 
 ///|
 /// ABELIAN_CHAIN_GROUP
 fn step_176() -> Unit raise {
   let t4577 = @simp.rewrite_tac(@list.List([chain_group(), @grouptheory.abelian_free_abelian_group()]))
-  abelian_chain_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], abelian_group(chain_group((p, top)))"), t4577))
+  thm_store.set("ABELIAN_CHAIN_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], abelian_group(chain_group((p, top)))"), t4577))
 }
-
-///|
-let abelian_chain_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABELIAN_CHAIN_GROUP")
 
 ///|
 /// `ABELIAN_CHAIN_GROUP`
 pub fn abelian_chain_group() -> @kernel.Thm {
-  abelian_chain_group_c.get()
+  thm_store.get("ABELIAN_CHAIN_GROUP")
 }
 
 ///|
@@ -8400,31 +7875,25 @@ fn step_177() -> Unit raise {
   let t4579 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_(), singular_relcycle_0()]))
   let t4578 = @simp.rewrite_tac(@list.List([@grouptheory.subgroup_of(), chain_group_v1()]))
   let t4582 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4578), t4579), t4580), t4581)
-  subgroup_singular_relcycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, subgroup_of(singular_relcycle((p, top, s)), chain_group((p, top)))"), t4582))
+  thm_store.set("SUBGROUP_SINGULAR_RELCYCLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, subgroup_of(singular_relcycle((p, top, s)), chain_group((p, top)))"), t4582))
 }
-
-///|
-let subgroup_singular_relcycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBGROUP_SINGULAR_RELCYCLE")
 
 ///|
 /// `SUBGROUP_SINGULAR_RELCYCLE`
 pub fn subgroup_singular_relcycle() -> @kernel.Thm {
-  subgroup_singular_relcycle_c.get()
+  thm_store.get("SUBGROUP_SINGULAR_RELCYCLE")
 }
 
 ///|
 /// relcycle_group
 fn step_178() -> Unit raise {
-  relcycle_group_c.set(@pair.new_definition(@term_syntax.parse_term("(relcycle_group : ((Num, Topology[A], (A) -> Bool)) -> Group[Frag[((Num) -> Real) -> A]])(((p : Num), (top : Topology[A]), (s : (A) -> Bool))) == subgroup_generated(chain_group((p, top)), singular_relcycle((p, top, s)))")))
+  thm_store.set("relcycle_group", @pair.new_definition(@term_syntax.parse_term("(relcycle_group : ((Num, Topology[A], (A) -> Bool)) -> Group[Frag[((Num) -> Real) -> A]])(((p : Num), (top : Topology[A]), (s : (A) -> Bool))) == subgroup_generated(chain_group((p, top)), singular_relcycle((p, top, s)))")))
 }
-
-///|
-let relcycle_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("relcycle_group")
 
 ///|
 /// `relcycle_group`
 pub fn relcycle_group() -> @kernel.Thm {
-  relcycle_group_c.get()
+  thm_store.get("relcycle_group")
 }
 
 ///|
@@ -8432,78 +7901,63 @@ pub fn relcycle_group() -> @kernel.Thm {
 fn step_179() -> Unit raise {
   let t4583 = @simp.rewrite_tac(@list.List([@grouptheory.subgroup_generated_v1(), chain_group_v1()]))
   let t4584 = @tactics.then_tac(@simp.simp_tac(@list.List([relcycle_group(), @grouptheory.carrier_subgroup_generated_subgroup(), subgroup_singular_relcycle()])), t4583)
-  relcycle_group_v1_c.set(@tactics.prove(@term_syntax.parse_term("(∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_carrier(relcycle_group((p, top, s))) == singular_relcycle((p, top, s))) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_id(relcycle_group((p, top, s))) == frag_0) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_inv(relcycle_group((p, top, s))) == frag_neg) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_mul(relcycle_group((p, top, s))) == frag_add)"), t4584))
+  thm_store.set("RELCYCLE_GROUP", @tactics.prove(@term_syntax.parse_term("(∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_carrier(relcycle_group((p, top, s))) == singular_relcycle((p, top, s))) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_id(relcycle_group((p, top, s))) == frag_0) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_inv(relcycle_group((p, top, s))) == frag_neg) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_mul(relcycle_group((p, top, s))) == frag_add)"), t4584))
 }
-
-///|
-let relcycle_group_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELCYCLE_GROUP")
 
 ///|
 /// `RELCYCLE_GROUP`
 pub fn relcycle_group_v1() -> @kernel.Thm {
-  relcycle_group_v1_c.get()
+  thm_store.get("RELCYCLE_GROUP")
 }
 
 ///|
 /// ABELIAN_RELCYCLE_GROUP
 fn step_180() -> Unit raise {
   let t4585 = @simp.simp_tac(@list.List([relcycle_group(), @grouptheory.abelian_subgroup_generated(), abelian_chain_group()]))
-  abelian_relcycle_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, abelian_group(relcycle_group((p, top, s)))"), t4585))
+  thm_store.set("ABELIAN_RELCYCLE_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, abelian_group(relcycle_group((p, top, s)))"), t4585))
 }
-
-///|
-let abelian_relcycle_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABELIAN_RELCYCLE_GROUP")
 
 ///|
 /// `ABELIAN_RELCYCLE_GROUP`
 pub fn abelian_relcycle_group() -> @kernel.Thm {
-  abelian_relcycle_group_c.get()
+  thm_store.get("ABELIAN_RELCYCLE_GROUP")
 }
 
 ///|
 /// RELCYCLE_GROUP_RESTRICT
 fn step_181() -> Unit raise {
   let t4586 = @simp.rewrite_tac(@list.List([relcycle_group(), @equal.gsym(singular_relcycle_restrict())]))
-  relcycle_group_restrict_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, relcycle_group((p, top, s)) == relcycle_group((p, top, INTER(topspace(top), s)))"), t4586))
+  thm_store.set("RELCYCLE_GROUP_RESTRICT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, relcycle_group((p, top, s)) == relcycle_group((p, top, INTER(topspace(top), s)))"), t4586))
 }
-
-///|
-let relcycle_group_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELCYCLE_GROUP_RESTRICT")
 
 ///|
 /// `RELCYCLE_GROUP_RESTRICT`
 pub fn relcycle_group_restrict() -> @kernel.Thm {
-  relcycle_group_restrict_c.get()
+  thm_store.get("RELCYCLE_GROUP_RESTRICT")
 }
 
 ///|
 /// relative_homology_group
 fn step_182() -> Unit raise {
-  relative_homology_group_c.set(@pair.new_definition(@term_syntax.parse_term("(relative_homology_group : ((Int, Topology[A], (A) -> Bool)) -> Group[(Frag[((Num) -> Real) -> A]) -> Bool])(((p : Int), (top : Topology[A]), (s : (A) -> Bool))) == (if p < int_of_num(0) { singleton_group(ARB) } else { quotient_group(relcycle_group((num_of_int(p), top, s)), singular_relboundary((num_of_int(p), top, s))) })")))
+  thm_store.set("relative_homology_group", @pair.new_definition(@term_syntax.parse_term("(relative_homology_group : ((Int, Topology[A], (A) -> Bool)) -> Group[(Frag[((Num) -> Real) -> A]) -> Bool])(((p : Int), (top : Topology[A]), (s : (A) -> Bool))) == (if p < int_of_num(0) { singleton_group(ARB) } else { quotient_group(relcycle_group((num_of_int(p), top, s)), singular_relboundary((num_of_int(p), top, s))) })")))
 }
-
-///|
-let relative_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("relative_homology_group")
 
 ///|
 /// `relative_homology_group`
 pub fn relative_homology_group() -> @kernel.Thm {
-  relative_homology_group_c.get()
+  thm_store.get("relative_homology_group")
 }
 
 ///|
 /// homology_group
 fn step_183() -> Unit raise {
-  homology_group_c.set(@pair.new_definition(@term_syntax.parse_term("(homology_group : ((Int, Topology[A])) -> Group[(Frag[((Num) -> Real) -> A]) -> Bool])(((p : Int), (top : Topology[A]))) == relative_homology_group((p, top, {}))")))
+  thm_store.set("homology_group", @pair.new_definition(@term_syntax.parse_term("(homology_group : ((Int, Topology[A])) -> Group[(Frag[((Num) -> Real) -> A]) -> Bool])(((p : Int), (top : Topology[A]))) == relative_homology_group((p, top, {}))")))
 }
-
-///|
-let homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("homology_group")
 
 ///|
 /// `homology_group`
 pub fn homology_group() -> @kernel.Thm {
-  homology_group_c.get()
+  thm_store.get("homology_group")
 }
 
 ///|
@@ -8514,16 +7968,13 @@ fn step_184() -> Unit raise {
   let t4588 = @simp.asm_rewrite_tac(@list.List([relcycle_group()]))
   let t4587 = @simp.rewrite_tac(@list.List([relative_homology_group()]))
   let t4591 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4587), @class.cond_cases_tac), t4588), t4590)
-  relative_homology_group_restrict_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, relative_homology_group((p, top, s)) == relative_homology_group((p, top, INTER(topspace(top), s)))"), t4591))
+  thm_store.set("RELATIVE_HOMOLOGY_GROUP_RESTRICT", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, relative_homology_group((p, top, s)) == relative_homology_group((p, top, INTER(topspace(top), s)))"), t4591))
 }
-
-///|
-let relative_homology_group_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_HOMOLOGY_GROUP_RESTRICT")
 
 ///|
 /// `RELATIVE_HOMOLOGY_GROUP_RESTRICT`
 pub fn relative_homology_group_restrict() -> @kernel.Thm {
-  relative_homology_group_restrict_c.get()
+  thm_store.get("RELATIVE_HOMOLOGY_GROUP_RESTRICT")
 }
 
 ///|
@@ -8531,32 +7982,26 @@ pub fn relative_homology_group_restrict() -> @kernel.Thm {
 fn step_185() -> Unit raise {
   let t4592 = @simp.rewrite_tac(@list.List([@int.num_of_int_of_num()]))
   let t4593 = @tactics.then_tac(@simp.rewrite_tac(@list.List([relative_homology_group(), @int.int_arith(@term_syntax.parse_term("!(int_of_num((p : Num)) < int_of_num(0))"))])), t4592)
-  nontrivial_relative_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, relative_homology_group((int_of_num(p), top, s)) == quotient_group(relcycle_group((p, top, s)), singular_relboundary((p, top, s)))"), t4593))
+  thm_store.set("NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, relative_homology_group((int_of_num(p), top, s)) == quotient_group(relcycle_group((p, top, s)), singular_relboundary((p, top, s)))"), t4593))
 }
-
-///|
-let nontrivial_relative_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP")
 
 ///|
 /// `NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP`
 pub fn nontrivial_relative_homology_group() -> @kernel.Thm {
-  nontrivial_relative_homology_group_c.get()
+  thm_store.get("NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP")
 }
 
 ///|
 /// TRIVIAL_RELATIVE_HOMOLOGY_GROUP
 fn step_186() -> Unit raise {
   let t4594 = @simp.simp_tac(@list.List([relative_homology_group(), @grouptheory.trivial_group_singleton_group()]))
-  trivial_relative_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, p < int_of_num(0) → trivial_group(relative_homology_group((p, top, s)))"), t4594))
+  thm_store.set("TRIVIAL_RELATIVE_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, p < int_of_num(0) → trivial_group(relative_homology_group((p, top, s)))"), t4594))
 }
-
-///|
-let trivial_relative_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_RELATIVE_HOMOLOGY_GROUP")
 
 ///|
 /// `TRIVIAL_RELATIVE_HOMOLOGY_GROUP`
 pub fn trivial_relative_homology_group() -> @kernel.Thm {
-  trivial_relative_homology_group_c.get()
+  thm_store.get("TRIVIAL_RELATIVE_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -8567,16 +8012,13 @@ fn step_187() -> Unit raise {
   let t4596 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_(), singular_relboundary_0()]))
   let t4595 = @simp.rewrite_tac(@list.List([@grouptheory.subgroup_of(), chain_group_v1()]))
   let t4599 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4595), t4596), t4597), t4598)
-  subgroup_singular_relboundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, subgroup_of(singular_relboundary((p, top, s)), chain_group((p, top)))"), t4599))
+  thm_store.set("SUBGROUP_SINGULAR_RELBOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, subgroup_of(singular_relboundary((p, top, s)), chain_group((p, top)))"), t4599))
 }
-
-///|
-let subgroup_singular_relboundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBGROUP_SINGULAR_RELBOUNDARY")
 
 ///|
 /// `SUBGROUP_SINGULAR_RELBOUNDARY`
 pub fn subgroup_singular_relboundary() -> @kernel.Thm {
-  subgroup_singular_relboundary_c.get()
+  thm_store.get("SUBGROUP_SINGULAR_RELBOUNDARY")
 }
 
 ///|
@@ -8587,32 +8029,26 @@ fn step_188() -> Unit raise {
   let t4601 = @tactics.match_mp_tac(@grouptheory.subgroup_of_subgroup_generated())
   let t4600 = @simp.rewrite_tac(@list.List([relcycle_group()]))
   let t4604 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4600), t4601), t4602), t4603)
-  subgroup_singular_relboundary_relcycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, subgroup_of(singular_relboundary((p, top, s)), relcycle_group((p, top, s)))"), t4604))
+  thm_store.set("SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, subgroup_of(singular_relboundary((p, top, s)), relcycle_group((p, top, s)))"), t4604))
 }
-
-///|
-let subgroup_singular_relboundary_relcycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE")
 
 ///|
 /// `SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE`
 pub fn subgroup_singular_relboundary_relcycle() -> @kernel.Thm {
-  subgroup_singular_relboundary_relcycle_c.get()
+  thm_store.get("SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE")
 }
 
 ///|
 /// NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE
 fn step_189() -> Unit raise {
   let t4605 = @simp.simp_tac(@list.List([@grouptheory.abelian_group_normal_subgroup(), abelian_relcycle_group(), subgroup_singular_relboundary_relcycle()]))
-  normal_subgroup_singular_relboundary_relcycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, normal_subgroup_of(singular_relboundary((p, top, s)), relcycle_group((p, top, s)))"), t4605))
+  thm_store.set("NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, normal_subgroup_of(singular_relboundary((p, top, s)), relcycle_group((p, top, s)))"), t4605))
 }
-
-///|
-let normal_subgroup_singular_relboundary_relcycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE")
 
 ///|
 /// `NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE`
 pub fn normal_subgroup_singular_relboundary_relcycle() -> @kernel.Thm {
-  normal_subgroup_singular_relboundary_relcycle_c.get()
+  thm_store.get("NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE")
 }
 
 ///|
@@ -8632,16 +8068,13 @@ fn step_190() -> Unit raise {
   let t4608 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(c1 : Frag[((Num) -> Real) -> A])"), t4607]))
   let t4606 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
   let t4617 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4606), t4608), t4612), t4613), t4614), t4615), t4616)
-  right_coset_singular_relboundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, right_coset(relcycle_group((p, top, s)), singular_relboundary((p, top, s))) == homologous_rel((p, top, s))"), t4617))
+  thm_store.set("RIGHT_COSET_SINGULAR_RELBOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, right_coset(relcycle_group((p, top, s)), singular_relboundary((p, top, s))) == homologous_rel((p, top, s))"), t4617))
 }
-
-///|
-let right_coset_singular_relboundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RIGHT_COSET_SINGULAR_RELBOUNDARY")
 
 ///|
 /// `RIGHT_COSET_SINGULAR_RELBOUNDARY`
 pub fn right_coset_singular_relboundary() -> @kernel.Thm {
-  right_coset_singular_relboundary_c.get()
+  thm_store.get("RIGHT_COSET_SINGULAR_RELBOUNDARY")
 }
 
 ///|
@@ -8653,16 +8086,13 @@ fn step_191() -> Unit raise {
   let t4619 = @simp.rewrite_tac(@list.List([nontrivial_relative_homology_group()]))
   let t4618 = @tactics.repeat_tac(@tactics.gen_tac)
   let t4623 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.and_forall_thm()])), t4618), t4619), t4620), @tactics.conj_tac), t4621), t4622)
-  relative_homology_group_v1_c.set(@tactics.prove(@term_syntax.parse_term("(∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_carrier(relative_homology_group((int_of_num(p), top, s))) == {homologous_rel((p, top, s), c) | c : Frag[((Num) -> Real) -> A] | singular_relcycle((p, top, s), c)}) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_id(relative_homology_group((int_of_num(p), top, s))) == singular_relboundary((p, top, s))) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_inv(relative_homology_group((int_of_num(p), top, s))) == ((r : (Frag[((Num) -> Real) -> A]) -> Bool) => {frag_neg((c : Frag[((Num) -> Real) -> A])) | IN(c, r)})) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_mul(relative_homology_group((int_of_num(p), top, s))) == ((r1 : (Frag[((Num) -> Real) -> A]) -> Bool) => (r2 : (Frag[((Num) -> Real) -> A]) -> Bool) => {frag_add((c1 : Frag[((Num) -> Real) -> A]), (c2 : Frag[((Num) -> Real) -> A])) | IN(c1, r1) && IN(c2, r2)}))"), t4623))
+  thm_store.set("RELATIVE_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("(∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_carrier(relative_homology_group((int_of_num(p), top, s))) == {homologous_rel((p, top, s), c) | c : Frag[((Num) -> Real) -> A] | singular_relcycle((p, top, s), c)}) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_id(relative_homology_group((int_of_num(p), top, s))) == singular_relboundary((p, top, s))) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_inv(relative_homology_group((int_of_num(p), top, s))) == ((r : (Frag[((Num) -> Real) -> A]) -> Bool) => {frag_neg((c : Frag[((Num) -> Real) -> A])) | IN(c, r)})) && (∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_mul(relative_homology_group((int_of_num(p), top, s))) == ((r1 : (Frag[((Num) -> Real) -> A]) -> Bool) => (r2 : (Frag[((Num) -> Real) -> A]) -> Bool) => {frag_add((c1 : Frag[((Num) -> Real) -> A]), (c2 : Frag[((Num) -> Real) -> A])) | IN(c1, r1) && IN(c2, r2)}))"), t4623))
 }
-
-///|
-let relative_homology_group_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_HOMOLOGY_GROUP")
 
 ///|
 /// `RELATIVE_HOMOLOGY_GROUP`
 pub fn relative_homology_group_v1() -> @kernel.Thm {
-  relative_homology_group_v1_c.get()
+  thm_store.get("RELATIVE_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -8672,16 +8102,13 @@ fn step_192() -> Unit raise {
   let t4626 = @meson.meson_tac(@list.List([singular_relboundary_sub(), singular_relboundary_0(), @frag.frag_module(@term_syntax.parse_term("frag_sub((c : Frag[((Num) -> Real) -> A]), c) == frag_0")), t4625]))
   let t4624 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), homologous_rel()]))
   let t4627 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4624), t4626)
-  homologous_rel_eq_relboundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], (homologous_rel((p, top, s), c) == singular_relboundary((p, top, s))) == singular_relboundary((p, top, s), c)"), t4627))
+  thm_store.set("HOMOLOGOUS_REL_EQ_RELBOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : Frag[((Num) -> Real) -> A], (homologous_rel((p, top, s), c) == singular_relboundary((p, top, s))) == singular_relboundary((p, top, s), c)"), t4627))
 }
-
-///|
-let homologous_rel_eq_relboundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGOUS_REL_EQ_RELBOUNDARY")
 
 ///|
 /// `HOMOLOGOUS_REL_EQ_RELBOUNDARY`
 pub fn homologous_rel_eq_relboundary() -> @kernel.Thm {
-  homologous_rel_eq_relboundary_c.get()
+  thm_store.get("HOMOLOGOUS_REL_EQ_RELBOUNDARY")
 }
 
 ///|
@@ -8705,70 +8132,49 @@ fn step_193() -> Unit raise {
   let t4629 = @simp.rewrite_tac(@list.List([chain_boundary_neg(), chain_boundary_add(), @sets.forall_in_image()]))
   let t4628 = @simp.rewrite_tac(@list.List([@grouptheory.group_homomorphism(), relcycle_group_v1(), chain_boundary_0(), @sets.subset()]))
   let t4641 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4628), t4629), t4630), t4631), t4632), t4639), t4640)
-  group_homomorphism_chain_boundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_homomorphism((relcycle_group((p, top, s)), relcycle_group((p - 1, subtopology(top, s), {}))), chain_boundary(p))"), t4641))
+  thm_store.set("GROUP_HOMOMORPHISM_CHAIN_BOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_homomorphism((relcycle_group((p, top, s)), relcycle_group((p - 1, subtopology(top, s), {}))), chain_boundary(p))"), t4641))
 }
-
-///|
-let group_homomorphism_chain_boundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_HOMOMORPHISM_CHAIN_BOUNDARY")
 
 ///|
 /// `GROUP_HOMOMORPHISM_CHAIN_BOUNDARY`
 pub fn group_homomorphism_chain_boundary() -> @kernel.Thm {
-  group_homomorphism_chain_boundary_c.get()
+  thm_store.get("GROUP_HOMOMORPHISM_CHAIN_BOUNDARY")
 }
-
-///|
-let hom_boundary_default_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_BOUNDARY_DEFAULT")
 
 ///|
 /// `HOM_BOUNDARY_DEFAULT`
 pub fn hom_boundary_default() -> @kernel.Thm {
-  hom_boundary_default_c.get()
+  thm_store.get("HOM_BOUNDARY_DEFAULT")
 }
-
-///|
-let group_homomorphism_hom_boundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_HOMOMORPHISM_HOM_BOUNDARY")
 
 ///|
 /// `GROUP_HOMOMORPHISM_HOM_BOUNDARY`
 pub fn group_homomorphism_hom_boundary() -> @kernel.Thm {
-  group_homomorphism_hom_boundary_c.get()
+  thm_store.get("GROUP_HOMOMORPHISM_HOM_BOUNDARY")
 }
-
-///|
-let hom_boundary_chain_boundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_BOUNDARY_CHAIN_BOUNDARY")
 
 ///|
 /// `HOM_BOUNDARY_CHAIN_BOUNDARY`
 pub fn hom_boundary_chain_boundary() -> @kernel.Thm {
-  hom_boundary_chain_boundary_c.get()
+  thm_store.get("HOM_BOUNDARY_CHAIN_BOUNDARY")
 }
-
-///|
-let hom_boundary_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_BOUNDARY_RESTRICT")
 
 ///|
 /// `HOM_BOUNDARY_RESTRICT`
 pub fn hom_boundary_restrict() -> @kernel.Thm {
-  hom_boundary_restrict_c.get()
+  thm_store.get("HOM_BOUNDARY_RESTRICT")
 }
-
-///|
-let hom_boundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_BOUNDARY")
 
 ///|
 /// `HOM_BOUNDARY`
 pub fn hom_boundary() -> @kernel.Thm {
-  hom_boundary_c.get()
+  thm_store.get("HOM_BOUNDARY")
 }
-
-///|
-let hom_boundary_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_BOUNDARY_TRIVIAL")
 
 ///|
 /// `HOM_BOUNDARY_TRIVIAL`
 pub fn hom_boundary_trivial() -> @kernel.Thm {
-  hom_boundary_trivial_c.get()
+  thm_store.get("HOM_BOUNDARY_TRIVIAL")
 }
 
 ///|
@@ -8950,12 +8356,12 @@ fn step_194() -> Unit raise {
   let dth = @nums.new_specification(@list.List(["hom_boundary"]))(fth)
   match @bool.conjuncts_rule(dth) {
     More(hom_boundary_default, tail=More(group_homomorphism_hom_boundary, tail=More(hom_boundary_chain_boundary, tail=More(hom_boundary_restrict, tail=More(hom_boundary, tail=More(hom_boundary_trivial, tail=Empty)))))) => {
-      hom_boundary_default_c.set(hom_boundary_default)
-      group_homomorphism_hom_boundary_c.set(group_homomorphism_hom_boundary)
-      hom_boundary_chain_boundary_c.set(hom_boundary_chain_boundary)
-      hom_boundary_restrict_c.set(hom_boundary_restrict)
-      hom_boundary_c.set(hom_boundary)
-      hom_boundary_trivial_c.set(hom_boundary_trivial)
+      thm_store.set("HOM_BOUNDARY_DEFAULT", hom_boundary_default)
+      thm_store.set("GROUP_HOMOMORPHISM_HOM_BOUNDARY", group_homomorphism_hom_boundary)
+      thm_store.set("HOM_BOUNDARY_CHAIN_BOUNDARY", hom_boundary_chain_boundary)
+      thm_store.set("HOM_BOUNDARY_RESTRICT", hom_boundary_restrict)
+      thm_store.set("HOM_BOUNDARY", hom_boundary)
+      thm_store.set("HOM_BOUNDARY_TRIVIAL", hom_boundary_trivial)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:4141:4")
@@ -8970,70 +8376,49 @@ fn step_195() -> Unit raise {
   let t4791 = @simp.rewrite_tac(@list.List([chain_map_0(), chain_map_neg(), chain_map_add()]))
   let t4790 = @simp.rewrite_tac(@list.List([@grouptheory.group_homomorphism(), relcycle_group_v1()]))
   let t4794 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4790), t4791), t4792), t4793)
-  group_homomorphism_chain_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ f : (A) -> B, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) → group_homomorphism((relcycle_group((p, top, s)), relcycle_group((p, top', t))), chain_map(p, f))"), t4794))
+  thm_store.set("GROUP_HOMOMORPHISM_CHAIN_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ f : (A) -> B, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) → group_homomorphism((relcycle_group((p, top, s)), relcycle_group((p, top', t))), chain_map(p, f))"), t4794))
 }
-
-///|
-let group_homomorphism_chain_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_HOMOMORPHISM_CHAIN_MAP")
 
 ///|
 /// `GROUP_HOMOMORPHISM_CHAIN_MAP`
 pub fn group_homomorphism_chain_map() -> @kernel.Thm {
-  group_homomorphism_chain_map_c.get()
+  thm_store.get("GROUP_HOMOMORPHISM_CHAIN_MAP")
 }
-
-///|
-let hom_induced_default_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_DEFAULT")
 
 ///|
 /// `HOM_INDUCED_DEFAULT`
 pub fn hom_induced_default() -> @kernel.Thm {
-  hom_induced_default_c.get()
+  thm_store.get("HOM_INDUCED_DEFAULT")
 }
-
-///|
-let group_homomorphism_hom_induced_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_HOMOMORPHISM_HOM_INDUCED")
 
 ///|
 /// `GROUP_HOMOMORPHISM_HOM_INDUCED`
 pub fn group_homomorphism_hom_induced() -> @kernel.Thm {
-  group_homomorphism_hom_induced_c.get()
+  thm_store.get("GROUP_HOMOMORPHISM_HOM_INDUCED")
 }
-
-///|
-let hom_induced_chain_map_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_CHAIN_MAP_GEN")
 
 ///|
 /// `HOM_INDUCED_CHAIN_MAP_GEN`
 pub fn hom_induced_chain_map_gen() -> @kernel.Thm {
-  hom_induced_chain_map_gen_c.get()
+  thm_store.get("HOM_INDUCED_CHAIN_MAP_GEN")
 }
-
-///|
-let hom_induced_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_RESTRICT")
 
 ///|
 /// `HOM_INDUCED_RESTRICT`
 pub fn hom_induced_restrict() -> @kernel.Thm {
-  hom_induced_restrict_c.get()
+  thm_store.get("HOM_INDUCED_RESTRICT")
 }
-
-///|
-let hom_induced_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED")
 
 ///|
 /// `HOM_INDUCED`
 pub fn hom_induced() -> @kernel.Thm {
-  hom_induced_c.get()
+  thm_store.get("HOM_INDUCED")
 }
-
-///|
-let hom_induced_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_TRIVIAL")
 
 ///|
 /// `HOM_INDUCED_TRIVIAL`
 pub fn hom_induced_trivial() -> @kernel.Thm {
-  hom_induced_trivial_c.get()
+  thm_store.get("HOM_INDUCED_TRIVIAL")
 }
 
 ///|
@@ -9220,12 +8605,12 @@ fn step_196() -> Unit raise {
   let dth = @nums.new_specification(@list.List(["hom_induced"]))(fth)
   match @bool.conjuncts_rule(dth) {
     More(hom_induced_default, tail=More(group_homomorphism_hom_induced, tail=More(hom_induced_chain_map_gen, tail=More(hom_induced_restrict, tail=More(hom_induced, tail=More(hom_induced_trivial, tail=Empty)))))) => {
-      hom_induced_default_c.set(hom_induced_default)
-      group_homomorphism_hom_induced_c.set(group_homomorphism_hom_induced)
-      hom_induced_chain_map_gen_c.set(hom_induced_chain_map_gen)
-      hom_induced_restrict_c.set(hom_induced_restrict)
-      hom_induced_c.set(hom_induced)
-      hom_induced_trivial_c.set(hom_induced_trivial)
+      thm_store.set("HOM_INDUCED_DEFAULT", hom_induced_default)
+      thm_store.set("GROUP_HOMOMORPHISM_HOM_INDUCED", group_homomorphism_hom_induced)
+      thm_store.set("HOM_INDUCED_CHAIN_MAP_GEN", hom_induced_chain_map_gen)
+      thm_store.set("HOM_INDUCED_RESTRICT", hom_induced_restrict)
+      thm_store.set("HOM_INDUCED", hom_induced)
+      thm_store.set("HOM_INDUCED_TRIVIAL", hom_induced_trivial)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:4306:4")
@@ -9238,16 +8623,13 @@ fn step_197() -> Unit raise {
   let t4954 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t4953 = @tactics.match_mp_tac(hom_induced_chain_map_gen())
   let t4955 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4953), t4954)
-  hom_induced_chain_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) && singular_relcycle((p, top, s), c) → hom_induced(int_of_num(p), (top, s), (top', t), f, homologous_rel((p, top, s), c)) == homologous_rel((p, top', t), chain_map(p, f, c))"), t4955))
+  thm_store.set("HOM_INDUCED_CHAIN_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ c : Frag[((Num) -> Real) -> A], continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) && singular_relcycle((p, top, s), c) → hom_induced(int_of_num(p), (top, s), (top', t), f, homologous_rel((p, top, s), c)) == homologous_rel((p, top', t), chain_map(p, f, c))"), t4955))
 }
-
-///|
-let hom_induced_chain_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_CHAIN_MAP")
 
 ///|
 /// `HOM_INDUCED_CHAIN_MAP`
 pub fn hom_induced_chain_map() -> @kernel.Thm {
-  hom_induced_chain_map_c.get()
+  thm_store.get("HOM_INDUCED_CHAIN_MAP")
 }
 
 ///|
@@ -9333,16 +8715,13 @@ fn step_198() -> Unit raise {
       })(x5001))
     })(x5002)(x5002)
   }), t5003), @tactics.ants_tac), t5009), @tactics.ap_term_tac), t5010), t5011)
-  hom_induced_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (A) -> B, (∀ x : A, IN(x, topspace(top)) → f(x) == g(x)) → hom_induced(p, (top, s), (top', t), f) == hom_induced(p, (top, s), (top', t), g)"), t5012))
+  thm_store.set("HOM_INDUCED_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (A) -> B, (∀ x : A, IN(x, topspace(top)) → f(x) == g(x)) → hom_induced(p, (top, s), (top', t), f) == hom_induced(p, (top, s), (top', t), g)"), t5012))
 }
-
-///|
-let hom_induced_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_EQ")
 
 ///|
 /// `HOM_INDUCED_EQ`
 pub fn hom_induced_eq() -> @kernel.Thm {
-  hom_induced_eq_c.get()
+  thm_store.get("HOM_INDUCED_EQ")
 }
 
 ///|
@@ -9352,16 +8731,13 @@ fn step_199() -> Unit raise {
   let t5014 = @simp.asm_rewrite_tac(@list.List([@grouptheory.abelian_singleton_group()]))
   let t5013 = @simp.rewrite_tac(@list.List([relative_homology_group()]))
   let t5016 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5013), @class.cond_cases_tac), t5014), t5015)
-  abelian_relative_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, abelian_group(relative_homology_group((p, top, s)))"), t5016))
+  thm_store.set("ABELIAN_RELATIVE_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, abelian_group(relative_homology_group((p, top, s)))"), t5016))
 }
-
-///|
-let abelian_relative_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABELIAN_RELATIVE_HOMOLOGY_GROUP")
 
 ///|
 /// `ABELIAN_RELATIVE_HOMOLOGY_GROUP`
 pub fn abelian_relative_homology_group() -> @kernel.Thm {
-  abelian_relative_homology_group_c.get()
+  thm_store.get("ABELIAN_RELATIVE_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -9401,16 +8777,13 @@ fn step_200() -> Unit raise {
       })(x5031))
     })(x5032)(x5032)
   }), @tactics.ants_tac), t5037), @tactics.ap_term_tac), t5038), t5039)
-  hom_induced_id_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ f : (A) -> A, ∀ s : (A) -> Bool, ∀ c : (Frag[((Num) -> Real) -> A]) -> Bool, continuous_map((top, top), f) && (∀ x : A, IN(x, topspace(top)) → f(x) == x) && IN(c, group_carrier(relative_homology_group((p, top, s)))) → hom_induced(p, (top, s), (top, s), f, c) == c"), t5040))
+  thm_store.set("HOM_INDUCED_ID_GEN", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ f : (A) -> A, ∀ s : (A) -> Bool, ∀ c : (Frag[((Num) -> Real) -> A]) -> Bool, continuous_map((top, top), f) && (∀ x : A, IN(x, topspace(top)) → f(x) == x) && IN(c, group_carrier(relative_homology_group((p, top, s)))) → hom_induced(p, (top, s), (top, s), f, c) == c"), t5040))
 }
-
-///|
-let hom_induced_id_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_ID_GEN")
 
 ///|
 /// `HOM_INDUCED_ID_GEN`
 pub fn hom_induced_id_gen() -> @kernel.Thm {
-  hom_induced_id_gen_c.get()
+  thm_store.get("HOM_INDUCED_ID_GEN")
 }
 
 ///|
@@ -9419,16 +8792,13 @@ fn step_201() -> Unit raise {
   let t5042 = @simp.asm_simp_tac(@list.List([@metric.continuous_map_id()]))
   let t5041 = @tactics.match_mp_tac(hom_induced_id_gen())
   let t5043 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5041), t5042)
-  hom_induced_id_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : (Frag[((Num) -> Real) -> A]) -> Bool, IN(c, group_carrier(relative_homology_group((p, top, s)))) → hom_induced(p, (top, s), (top, s), (x : A) => x, c) == c"), t5043))
+  thm_store.set("HOM_INDUCED_ID", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ c : (Frag[((Num) -> Real) -> A]) -> Bool, IN(c, group_carrier(relative_homology_group((p, top, s)))) → hom_induced(p, (top, s), (top, s), (x : A) => x, c) == c"), t5043))
 }
-
-///|
-let hom_induced_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_ID")
 
 ///|
 /// `HOM_INDUCED_ID`
 pub fn hom_induced_id() -> @kernel.Thm {
-  hom_induced_id_c.get()
+  thm_store.get("HOM_INDUCED_ID")
 }
 
 ///|
@@ -9500,16 +8870,13 @@ fn step_202() -> Unit raise {
       })(x5078))
     })(x5079)(x5079)
   }), t5080), @tactics.ants_tac), t5087)
-  hom_induced_compose_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ top'' : Topology[C], ∀ u : (C) -> Bool, ∀ f : (A) -> B, ∀ g : (B) -> C, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) && continuous_map((top', top''), g) && SUBSET(IMAGE(g, t), u) → hom_induced(p, (top, s), (top'', u), o(g, f)) == o(hom_induced(p, (top', t), (top'', u), g), hom_induced(p, (top, s), (top', t), f))"), t5088))
+  thm_store.set("HOM_INDUCED_COMPOSE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ top'' : Topology[C], ∀ u : (C) -> Bool, ∀ f : (A) -> B, ∀ g : (B) -> C, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) && continuous_map((top', top''), g) && SUBSET(IMAGE(g, t), u) → hom_induced(p, (top, s), (top'', u), o(g, f)) == o(hom_induced(p, (top', t), (top'', u), g), hom_induced(p, (top, s), (top', t), f))"), t5088))
 }
-
-///|
-let hom_induced_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_COMPOSE")
 
 ///|
 /// `HOM_INDUCED_COMPOSE`
 pub fn hom_induced_compose() -> @kernel.Thm {
-  hom_induced_compose_c.get()
+  thm_store.get("HOM_INDUCED_COMPOSE")
 }
 
 ///|
@@ -9615,16 +8982,13 @@ fn step_203() -> Unit raise {
       })(x5146))
     })(x5147)(x5147)
   }), t5148), @tactics.ants_tac), t5156), @tactics.ap_term_tac), t5157), t5158)
-  naturality_hom_induced_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ f : (A) -> B, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) → o(hom_boundary(p, (top', t)), hom_induced(p, (top, s), (top', t), f)) == o(hom_induced(p - int_of_num(1), (subtopology(top, s), {}), (subtopology(top', t), {}), f), hom_boundary(p, (top, s)))"), t5159))
+  thm_store.set("NATURALITY_HOM_INDUCED", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ f : (A) -> B, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) → o(hom_boundary(p, (top', t)), hom_induced(p, (top, s), (top', t), f)) == o(hom_induced(p - int_of_num(1), (subtopology(top, s), {}), (subtopology(top', t), {}), f), hom_boundary(p, (top, s)))"), t5159))
 }
-
-///|
-let naturality_hom_induced_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NATURALITY_HOM_INDUCED")
 
 ///|
 /// `NATURALITY_HOM_INDUCED`
 pub fn naturality_hom_induced() -> @kernel.Thm {
-  naturality_hom_induced_c.get()
+  thm_store.get("NATURALITY_HOM_INDUCED")
 }
 
 ///|
@@ -9727,16 +9091,13 @@ fn step_204() -> Unit raise {
   let t5161 = @simp.rewrite_tac(@list.List([@grouptheory.group_image(), @grouptheory.group_kernel()]))
   let t5160 = @simp.simp_tac(@list.List([homology_group(), group_homomorphism_hom_induced(), @metric.continuous_map_id(), @sets.image_clauses(), @sets.empty_subset()]))
   let t5248 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@grouptheory.group_exactness(), group_homomorphism_hom_boundary()])), t5160), t5161), t5162), @tactics.conj_tac), t5164), t5165), @tactics.conj_tac), t5192), t5193), t5195), t5196), t5198), t5199), t5200), t5201), t5203), @tactics.conj_tac), t5208), t5210), @tactics.conj_tac), t5220), t5221), t5222), @tactics.conj_tac), t5223), @tactics.strip_tac), t5247)
-  homology_exactness_axiom_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_exactness((homology_group((p, top)), relative_homology_group((p, top, s)), homology_group((p - int_of_num(1), subtopology(top, s)))), (hom_induced(p, (top, {}), (top, s), (x : A) => x), hom_boundary(p, (top, s))))"), t5248))
+  thm_store.set("HOMOLOGY_EXACTNESS_AXIOM_1", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_exactness((homology_group((p, top)), relative_homology_group((p, top, s)), homology_group((p - int_of_num(1), subtopology(top, s)))), (hom_induced(p, (top, {}), (top, s), (x : A) => x), hom_boundary(p, (top, s))))"), t5248))
 }
-
-///|
-let homology_exactness_axiom_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_EXACTNESS_AXIOM_1")
 
 ///|
 /// `HOMOLOGY_EXACTNESS_AXIOM_1`
 pub fn homology_exactness_axiom_1() -> @kernel.Thm {
-  homology_exactness_axiom_1_c.get()
+  thm_store.get("HOMOLOGY_EXACTNESS_AXIOM_1")
 }
 
 ///|
@@ -9811,16 +9172,13 @@ fn step_205() -> Unit raise {
   let t5250 = @simp.rewrite_tac(@list.List([@grouptheory.group_image(), @grouptheory.group_kernel()]))
   let t5249 = @simp.simp_tac(@list.List([homology_group(), group_homomorphism_hom_induced(), @metric.continuous_map_from_subtopology(), group_homomorphism_hom_boundary(), @metric.continuous_map_id(), @sets.image_clauses(), @sets.empty_subset()]))
   let t5309 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@grouptheory.group_exactness(), group_homomorphism_hom_boundary()])), t5249), t5250), t5251), t5252), t5268), t5269), t5271), t5273), t5275), t5276), t5277), t5278), t5279), t5280), t5282), @tactics.conj_tac), t5286), t5288), @tactics.conj_tac), t5295), t5296), t5297), t5298), t5299), t5300), t5301), @tactics.disch_tac), t5307), t5308)
-  homology_exactness_axiom_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_exactness((relative_homology_group((p, top, s)), homology_group((p - int_of_num(1), subtopology(top, s))), homology_group((p - int_of_num(1), top))), (hom_boundary(p, (top, s)), hom_induced(p - int_of_num(1), (subtopology(top, s), {}), (top, {}), (x : A) => x)))"), t5309))
+  thm_store.set("HOMOLOGY_EXACTNESS_AXIOM_2", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_exactness((relative_homology_group((p, top, s)), homology_group((p - int_of_num(1), subtopology(top, s))), homology_group((p - int_of_num(1), top))), (hom_boundary(p, (top, s)), hom_induced(p - int_of_num(1), (subtopology(top, s), {}), (top, {}), (x : A) => x)))"), t5309))
 }
-
-///|
-let homology_exactness_axiom_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_EXACTNESS_AXIOM_2")
 
 ///|
 /// `HOMOLOGY_EXACTNESS_AXIOM_2`
 pub fn homology_exactness_axiom_2() -> @kernel.Thm {
-  homology_exactness_axiom_2_c.get()
+  thm_store.get("HOMOLOGY_EXACTNESS_AXIOM_2")
 }
 
 ///|
@@ -9908,16 +9266,13 @@ fn step_206() -> Unit raise {
   let t5310 = @sets.set_tac(@list.List([]))
   let t5311 = @list.List([@tactics.then_tac(@simp.simp_tac(@list.List([@grouptheory.group_exactness(), homology_group(), relative_homology_group(), hom_induced_trivial(), @grouptheory.group_image(), @grouptheory.group_kernel(), @grouptheory.group_homomorphism(), @grouptheory.singleton_group_v1()])), t5310), @tactics.all_tac])
   let t5379 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@meson.meson(@list.List([@int.int_of_num_of_int(), @int.int_not_lt()]), @term_syntax.parse_term("(∀ x : Int, x < int_of_num(0) → (P : (Int) -> Bool)(x)) && (∀ p : Num, P(int_of_num(p))) → (∀ x : Int, P(x))"))), @tactics.conj_tac), t5311), t5312), t5313), t5314), t5315), t5316), t5317), t5319), @tactics.conj_tac), t5324), t5326), @tactics.conj_tac), t5336), t5337), t5338), @tactics.conj_tac), t5339), @tactics.strip_tac), t5378)
-  homology_exactness_axiom_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_exactness((homology_group((p, subtopology(top, s))), homology_group((p, top)), relative_homology_group((p, top, s))), (hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x), hom_induced(p, (top, {}), (top, s), (x : A) => x)))"), t5379))
+  thm_store.set("HOMOLOGY_EXACTNESS_AXIOM_3", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_exactness((homology_group((p, subtopology(top, s))), homology_group((p, top)), relative_homology_group((p, top, s))), (hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x), hom_induced(p, (top, {}), (top, s), (x : A) => x)))"), t5379))
 }
-
-///|
-let homology_exactness_axiom_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_EXACTNESS_AXIOM_3")
 
 ///|
 /// `HOMOLOGY_EXACTNESS_AXIOM_3`
 pub fn homology_exactness_axiom_3() -> @kernel.Thm {
-  homology_exactness_axiom_3_c.get()
+  thm_store.get("HOMOLOGY_EXACTNESS_AXIOM_3")
 }
 
 ///|
@@ -9932,16 +9287,13 @@ fn step_207() -> Unit raise {
   let t5381 = @tactics.repeat_tac(@tactics.strip_tac)
   let t5380 = @simp.simp_tac(@list.List([homology_group(), @int.int_of_num_eq(), trivial_relative_homology_group()]))
   let t5388 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@meson.meson(@list.List([@int.int_of_num_of_int(), @int.int_not_lt()]), @term_syntax.parse_term("(∀ x : Int, x < int_of_num(0) → (P : (Int) -> Bool)(x)) && (∀ p : Num, P(int_of_num(p))) → (∀ x : Int, P(x))"))), t5380), t5381), t5382), t5383), t5384), t5385), t5386), t5387)
-  homology_dimension_axiom_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ a : A, topspace(top) == {a} && !(p == int_of_num(0)) → trivial_group(homology_group((p, top)))"), t5388))
+  thm_store.set("HOMOLOGY_DIMENSION_AXIOM", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ a : A, topspace(top) == {a} && !(p == int_of_num(0)) → trivial_group(homology_group((p, top)))"), t5388))
 }
-
-///|
-let homology_dimension_axiom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_DIMENSION_AXIOM")
 
 ///|
 /// `HOMOLOGY_DIMENSION_AXIOM`
 pub fn homology_dimension_axiom() -> @kernel.Thm {
-  homology_dimension_axiom_c.get()
+  thm_store.get("HOMOLOGY_DIMENSION_AXIOM")
 }
 
 ///|
@@ -9977,16 +9329,13 @@ fn step_208() -> Unit raise {
   let t5390 = @tactics.repeat_tac(@tactics.strip_tac)
   let t5389 = @simp.simp_tac(@list.List([hom_induced_trivial()]))
   let t5413 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@meson.meson(@list.List([@int.int_of_num_of_int(), @int.int_not_lt()]), @term_syntax.parse_term("(∀ x : Int, x < int_of_num(0) → (P : (Int) -> Bool)(x)) && (∀ p : Num, P(int_of_num(p))) → (∀ x : Int, P(x))"))), t5389), t5390), t5392), t5393), t5394), t5395), t5396), t5397), t5403), t5404), @tactics.strip_tac), t5407), t5408), t5409), t5410), t5411), t5412)
-  homology_homotopy_axiom_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (A) -> B, homotopic_with((h : (A) -> B) => SUBSET(IMAGE(h, s), t), (top, top'), f, g) → hom_induced(p, (top, s), (top', t), f) == hom_induced(p, (top, s), (top', t), g)"), t5413))
+  thm_store.set("HOMOLOGY_HOMOTOPY_AXIOM", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ top' : Topology[B], ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (A) -> B, homotopic_with((h : (A) -> B) => SUBSET(IMAGE(h, s), t), (top, top'), f, g) → hom_induced(p, (top, s), (top', t), f) == hom_induced(p, (top, s), (top', t), g)"), t5413))
 }
-
-///|
-let homology_homotopy_axiom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_HOMOTOPY_AXIOM")
 
 ///|
 /// `HOMOLOGY_HOMOTOPY_AXIOM`
 pub fn homology_homotopy_axiom() -> @kernel.Thm {
-  homology_homotopy_axiom_c.get()
+  thm_store.get("HOMOLOGY_HOMOTOPY_AXIOM")
 }
 
 ///|
@@ -10205,16 +9554,13 @@ fn step_209() -> Unit raise {
   let t5414 = @simp.rewrite_tac(@list.List([@grouptheory.group_isomorphism_v1(), @grouptheory.group_homomorphism(), @grouptheory.singleton_group_v1()]))
   let t5416 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([relative_homology_group(), hom_induced_trivial()])), t5414), t5415), @tactics.all_tac])
   let t5588 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@meson.meson(@list.List([@int.int_of_num_of_int(), @int.int_not_lt()]), @term_syntax.parse_term("(∀ x : Int, x < int_of_num(0) → (P : (Int) -> Bool)(x)) && (∀ p : Num, P(int_of_num(p))) → (∀ x : Int, P(x))"))), @tactics.conj_tac), t5416), t5417), t5418), t5419), t5420), t5421), t5424), t5425), @tactics.conj_tac), t5587)
-  homology_excision_axiom_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ u : (A) -> Bool, SUBSET(closure_of(top, u), interior_of(top, t)) && SUBSET(t, s) → group_isomorphism((relative_homology_group((p, subtopology(top, DIFF(s, u)), DIFF(t, u))), relative_homology_group((p, subtopology(top, s), t))), hom_induced(p, (subtopology(top, DIFF(s, u)), DIFF(t, u)), (subtopology(top, s), t), (x : A) => x))"), t5588))
+  thm_store.set("HOMOLOGY_EXCISION_AXIOM", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ u : (A) -> Bool, SUBSET(closure_of(top, u), interior_of(top, t)) && SUBSET(t, s) → group_isomorphism((relative_homology_group((p, subtopology(top, DIFF(s, u)), DIFF(t, u))), relative_homology_group((p, subtopology(top, s), t))), hom_induced(p, (subtopology(top, DIFF(s, u)), DIFF(t, u)), (subtopology(top, s), t), (x : A) => x))"), t5588))
 }
-
-///|
-let homology_excision_axiom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_EXCISION_AXIOM")
 
 ///|
 /// `HOMOLOGY_EXCISION_AXIOM`
 pub fn homology_excision_axiom() -> @kernel.Thm {
-  homology_excision_axiom_c.get()
+  thm_store.get("HOMOLOGY_EXCISION_AXIOM")
 }
 
 ///|
@@ -10324,16 +9670,13 @@ fn step_210() -> Unit raise {
       })(x5600))
     })(x5601)(x5601)
   }), @tactics.ants_tac), t5662)
-  group_isomorphism_chain_group_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ u : ((A) -> Bool) -> Bool, pairwise(DISJOINT, u) && UNIONS(u) == topspace(top) && (∀ c : (A) -> Bool, ∀ t : (A) -> Bool, compact_in(top, c) && path_connected_in(top, c) && IN(t, u) && !DISJOINT(c, t) → SUBSET(c, t)) → group_isomorphism((sum_group(u, (s : (A) -> Bool) => chain_group((p, subtopology(top, s)))), chain_group((p, top))), iterate(frag_add, u))"), t5663))
+  thm_store.set("GROUP_ISOMORPHISM_CHAIN_GROUP_SUM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ u : ((A) -> Bool) -> Bool, pairwise(DISJOINT, u) && UNIONS(u) == topspace(top) && (∀ c : (A) -> Bool, ∀ t : (A) -> Bool, compact_in(top, c) && path_connected_in(top, c) && IN(t, u) && !DISJOINT(c, t) → SUBSET(c, t)) → group_isomorphism((sum_group(u, (s : (A) -> Bool) => chain_group((p, subtopology(top, s)))), chain_group((p, top))), iterate(frag_add, u))"), t5663))
 }
-
-///|
-let group_isomorphism_chain_group_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_CHAIN_GROUP_SUM")
 
 ///|
 /// `GROUP_ISOMORPHISM_CHAIN_GROUP_SUM`
 pub fn group_isomorphism_chain_group_sum() -> @kernel.Thm {
-  group_isomorphism_chain_group_sum_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_CHAIN_GROUP_SUM")
 }
 
 ///|
@@ -10451,16 +9794,13 @@ fn step_211() -> Unit raise {
   }), t5671), @tactics.all_tac])
   let t5664 = @class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 0"))
   let t5755 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5664), t5672), t5673), t5674), t5682), t5683), t5684), t5685), @tactics.conj_tac), t5688), @tactics.gen_tac), t5689), t5690), @tactics.conj_tac), t5693), t5694), t5696), t5697), @tactics.strip_tac), t5698), t5699), t5700), t5701), @tactics.conj_tac), t5705), t5708), t5709), t5715), t5716), t5724), t5725), t5726), @tactics.ants_tac), t5754)
-  group_isomorphism_cycle_group_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ u : ((A) -> Bool) -> Bool, pairwise(DISJOINT, u) && UNIONS(u) == topspace(top) && (∀ c : (A) -> Bool, ∀ t : (A) -> Bool, compact_in(top, c) && path_connected_in(top, c) && IN(t, u) && !DISJOINT(c, t) → SUBSET(c, t)) → group_isomorphism((sum_group(u, (t : (A) -> Bool) => relcycle_group((p, subtopology(top, t), {}))), relcycle_group((p, top, {}))), iterate(frag_add, u))"), t5755))
+  thm_store.set("GROUP_ISOMORPHISM_CYCLE_GROUP_SUM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ u : ((A) -> Bool) -> Bool, pairwise(DISJOINT, u) && UNIONS(u) == topspace(top) && (∀ c : (A) -> Bool, ∀ t : (A) -> Bool, compact_in(top, c) && path_connected_in(top, c) && IN(t, u) && !DISJOINT(c, t) → SUBSET(c, t)) → group_isomorphism((sum_group(u, (t : (A) -> Bool) => relcycle_group((p, subtopology(top, t), {}))), relcycle_group((p, top, {}))), iterate(frag_add, u))"), t5755))
 }
-
-///|
-let group_isomorphism_cycle_group_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_CYCLE_GROUP_SUM")
 
 ///|
 /// `GROUP_ISOMORPHISM_CYCLE_GROUP_SUM`
 pub fn group_isomorphism_cycle_group_sum() -> @kernel.Thm {
-  group_isomorphism_cycle_group_sum_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_CYCLE_GROUP_SUM")
 }
 
 ///|
@@ -10837,16 +10177,13 @@ fn step_212() -> Unit raise {
   let t5756 = @simp.asm_simp_tac(@list.List([hom_induced_trivial()]))
   let t5767 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([homology_group(), relative_homology_group()])), t5756), t5757), t5758), t5759), t5760), t5761), t5762), t5763), t5764), t5765), t5766])
   let t6052 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@meson.meson(@list.List([@int.int_of_num_of_int(), @int.int_not_lt()]), @term_syntax.parse_term("(∀ x : Int, x < int_of_num(0) → (P : (Int) -> Bool)(x)) && (∀ p : Num, P(int_of_num(p))) → (∀ x : Int, P(x))"))), @tactics.conj_tac), t5767), t5768), t5769), @tactics.conj_tac), t5778), t5779), t5783), t5838), t5839), t5840), t5841), t5844), t5934), t5935), @tactics.conj_tac), t5951), t5952), t5953), t5954), t5955), t5956), @tactics.strip_tac), t5957), t5960), t5961), @tactics.strip_tac), t5972), t5976), t5983), t5984), t5985), t5986), t5987), t5992), t5995), t5996), t5997), t6007), t6008), t6009), t6010), @tactics.ants_tac), t6019), t6020), t6027), t6033), t6041), t6042), t6043), t6045), @tactics.conj_tac), t6051)
-  homology_additivity_axiom_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ u : ((A) -> Bool) -> Bool, pairwise(DISJOINT, u) && UNIONS(u) == topspace(top) && (∀ c : (A) -> Bool, ∀ t : (A) -> Bool, compact_in(top, c) && path_connected_in(top, c) && IN(t, u) && !DISJOINT(c, t) → SUBSET(c, t)) → group_isomorphism((sum_group(u, (s : (A) -> Bool) => homology_group((p, subtopology(top, s)))), homology_group((p, top))), (x : ((A) -> Bool, Frag[((Num) -> Real) -> A]) -> Bool) => iterate(group_add(homology_group((p, top))), u, (v : (A) -> Bool) => hom_induced(p, (subtopology(top, v), {}), (top, {}), (z : A) => z, x(v))))"), t6052))
+  thm_store.set("HOMOLOGY_ADDITIVITY_AXIOM_GEN", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ u : ((A) -> Bool) -> Bool, pairwise(DISJOINT, u) && UNIONS(u) == topspace(top) && (∀ c : (A) -> Bool, ∀ t : (A) -> Bool, compact_in(top, c) && path_connected_in(top, c) && IN(t, u) && !DISJOINT(c, t) → SUBSET(c, t)) → group_isomorphism((sum_group(u, (s : (A) -> Bool) => homology_group((p, subtopology(top, s)))), homology_group((p, top))), (x : ((A) -> Bool, Frag[((Num) -> Real) -> A]) -> Bool) => iterate(group_add(homology_group((p, top))), u, (v : (A) -> Bool) => hom_induced(p, (subtopology(top, v), {}), (top, {}), (z : A) => z, x(v))))"), t6052))
 }
-
-///|
-let homology_additivity_axiom_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_ADDITIVITY_AXIOM_GEN")
 
 ///|
 /// `HOMOLOGY_ADDITIVITY_AXIOM_GEN`
 pub fn homology_additivity_axiom_gen() -> @kernel.Thm {
-  homology_additivity_axiom_gen_c.get()
+  thm_store.get("HOMOLOGY_ADDITIVITY_AXIOM_GEN")
 }
 
 ///|
@@ -10878,16 +10215,13 @@ fn step_213() -> Unit raise {
   let t6054 = @simp.asm_rewrite_tac(@list.List([]))
   let t6053 = @tactics.match_mp_tac(homology_additivity_axiom_gen())
   let t6073 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6053), t6054), t6056), @tactics.strip_tac), t6062), t6063), t6064), @tactics.strip_tac), t6069), t6070), t6071), t6072)
-  homology_additivity_axiom_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ u : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, u) → open_in(top, v)) && pairwise(DISJOINT, u) && UNIONS(u) == topspace(top) → group_isomorphism((sum_group(u, (s : (A) -> Bool) => homology_group((p, subtopology(top, s)))), homology_group((p, top))), (x : ((A) -> Bool, Frag[((Num) -> Real) -> A]) -> Bool) => iterate(group_add(homology_group((p, top))), u, (v : (A) -> Bool) => hom_induced(p, (subtopology(top, v), {}), (top, {}), (z : A) => z, x(v))))"), t6073))
+  thm_store.set("HOMOLOGY_ADDITIVITY_AXIOM", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ u : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, u) → open_in(top, v)) && pairwise(DISJOINT, u) && UNIONS(u) == topspace(top) → group_isomorphism((sum_group(u, (s : (A) -> Bool) => homology_group((p, subtopology(top, s)))), homology_group((p, top))), (x : ((A) -> Bool, Frag[((Num) -> Real) -> A]) -> Bool) => iterate(group_add(homology_group((p, top))), u, (v : (A) -> Bool) => hom_induced(p, (subtopology(top, v), {}), (top, {}), (z : A) => z, x(v))))"), t6073))
 }
-
-///|
-let homology_additivity_axiom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_ADDITIVITY_AXIOM")
 
 ///|
 /// `HOMOLOGY_ADDITIVITY_AXIOM`
 pub fn homology_additivity_axiom() -> @kernel.Thm {
-  homology_additivity_axiom_c.get()
+  thm_store.get("HOMOLOGY_ADDITIVITY_AXIOM")
 }
 
 ///|
@@ -11074,16 +10408,13 @@ fn step_214() -> Unit raise {
     }
   })
   let t6229 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6146), t6148), t6149), t6153), t6159), t6160), t6161), t6165), t6174), t6175), t6176), t6177), t6178), @tactics.conj_tac), t6228)
-  group_isomorphism_integer_zeroth_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ f : ((Num) -> Real) -> A, path_connected_space(top) && singular_simplex((0, top), f) → group_isomorphism((integer_group, homology_group((int_of_num(0), top))), group_zpow(homology_group((int_of_num(0), top)), homologous_rel((0, top, {}), frag_of(f))))"), t6229))
+  thm_store.set("GROUP_ISOMORPHISM_INTEGER_ZEROTH_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ f : ((Num) -> Real) -> A, path_connected_space(top) && singular_simplex((0, top), f) → group_isomorphism((integer_group, homology_group((int_of_num(0), top))), group_zpow(homology_group((int_of_num(0), top)), homologous_rel((0, top, {}), frag_of(f))))"), t6229))
 }
-
-///|
-let group_isomorphism_integer_zeroth_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_INTEGER_ZEROTH_HOMOLOGY_GROUP")
 
 ///|
 /// `GROUP_ISOMORPHISM_INTEGER_ZEROTH_HOMOLOGY_GROUP`
 pub fn group_isomorphism_integer_zeroth_homology_group() -> @kernel.Thm {
-  group_isomorphism_integer_zeroth_homology_group_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_INTEGER_ZEROTH_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -11110,16 +10441,13 @@ fn step_215() -> Unit raise {
   }), t6239), t6240), t6241), t6242), t6245])
   let t6230 = @tactics.subgoal_then(@term_syntax.parse_term("∃ f : ((Num) -> Real) -> A, singular_simplex((0, (top : Topology[A])), f)"), @tactics.strip_assume_tac)
   let t6247 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6230), t6246)
-  isomorphic_group_integer_zeroth_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], path_connected_space(top) && !(topspace(top) == {}) → isomorphic_group(homology_group((int_of_num(0), top)), integer_group)"), t6247))
+  thm_store.set("ISOMORPHIC_GROUP_INTEGER_ZEROTH_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], path_connected_space(top) && !(topspace(top) == {}) → isomorphic_group(homology_group((int_of_num(0), top)), integer_group)"), t6247))
 }
-
-///|
-let isomorphic_group_integer_zeroth_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_INTEGER_ZEROTH_HOMOLOGY_GROUP")
 
 ///|
 /// `ISOMORPHIC_GROUP_INTEGER_ZEROTH_HOMOLOGY_GROUP`
 pub fn isomorphic_group_integer_zeroth_homology_group() -> @kernel.Thm {
-  isomorphic_group_integer_zeroth_homology_group_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_INTEGER_ZEROTH_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -11129,16 +10457,13 @@ fn step_216() -> Unit raise {
   let t6249 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@metric.path_connected_in_topspace()), @sets.not_insert_empty()]))
   let t6248 = @tactics.match_mp_tac(isomorphic_group_integer_zeroth_homology_group())
   let t6251 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6248), t6249), t6250)
-  homology_coefficients_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ a : A, topspace(top) == {a} → isomorphic_group(homology_group((int_of_num(0), top)), integer_group)"), t6251))
+  thm_store.set("HOMOLOGY_COEFFICIENTS", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ a : A, topspace(top) == {a} → isomorphic_group(homology_group((int_of_num(0), top)), integer_group)"), t6251))
 }
-
-///|
-let homology_coefficients_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_COEFFICIENTS")
 
 ///|
 /// `HOMOLOGY_COEFFICIENTS`
 pub fn homology_coefficients() -> @kernel.Thm {
-  homology_coefficients_c.get()
+  thm_store.get("HOMOLOGY_COEFFICIENTS")
 }
 
 ///|
@@ -11167,16 +10492,13 @@ fn step_217() -> Unit raise {
   let t6273 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@grouptheory.isomorphic_group_sym()])), t6255), t6256), @tactics.ants_tac), t6257), t6258), t6259), t6260), t6261), t6262), t6263), t6272])
   let t6252 = @term_syntax.parse_term("sum_group(path_components_of((top : Topology[A])), (s : (A) -> Bool) => homology_group((int_of_num(0), subtopology(top, s))))")
   let t6274 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.trans_tac(@grouptheory.isomorphic_group_trans())(t6252)), @tactics.conj_tac), t6273)
-  zeroth_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], isomorphic_group(homology_group((int_of_num(0), top)), free_abelian_group(path_components_of(top)))"), t6274))
+  thm_store.set("ZEROTH_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], isomorphic_group(homology_group((int_of_num(0), top)), free_abelian_group(path_components_of(top)))"), t6274))
 }
-
-///|
-let zeroth_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZEROTH_HOMOLOGY_GROUP")
 
 ///|
 /// `ZEROTH_HOMOLOGY_GROUP`
 pub fn zeroth_homology_group() -> @kernel.Thm {
-  zeroth_homology_group_c.get()
+  thm_store.get("ZEROTH_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -11197,16 +10519,13 @@ fn step_218() -> Unit raise {
   let t6277 = @tactics.trans_tac(@grouptheory.isomorphic_group_trans())(t6276)
   let t6275 = @simp.rewrite_tac(@list.List([@equal.gsym(@grouptheory.isomorphic_free_abelian_groups())]))
   let t6287 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6275), t6277), t6278), t6280), t6282), t6283), t6285), t6286)
-  isomorphic_homology_imp_path_components_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ top' : Topology[B], isomorphic_group(homology_group((int_of_num(0), top)), homology_group((int_of_num(0), top'))) → op_eq_us_c(path_components_of(top), path_components_of(top'))"), t6287))
+  thm_store.set("ISOMORPHIC_HOMOLOGY_IMP_PATH_COMPONENTS", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ top' : Topology[B], isomorphic_group(homology_group((int_of_num(0), top)), homology_group((int_of_num(0), top'))) → op_eq_us_c(path_components_of(top), path_components_of(top'))"), t6287))
 }
-
-///|
-let isomorphic_homology_imp_path_components_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_HOMOLOGY_IMP_PATH_COMPONENTS")
 
 ///|
 /// `ISOMORPHIC_HOMOLOGY_IMP_PATH_COMPONENTS`
 pub fn isomorphic_homology_imp_path_components() -> @kernel.Thm {
-  isomorphic_homology_imp_path_components_c.get()
+  thm_store.get("ISOMORPHIC_HOMOLOGY_IMP_PATH_COMPONENTS")
 }
 
 ///|
@@ -11219,64 +10538,52 @@ fn step_219() -> Unit raise {
   let t6289 = @simp.rewrite_tac(@list.List([@equal.gsym(@card.card_le_sing())]))
   let t6288 = @simp.rewrite_tac(@list.List([@metric.path_connected_space_iff_components_subset_sing()]))
   let t6294 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6288), t6289), t6290), t6291), t6292), t6293)
-  isomorphic_homology_imp_path_connectedness_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ top' : Topology[B], isomorphic_group(homology_group((int_of_num(0), top)), homology_group((int_of_num(0), top'))) → path_connected_space(top) == path_connected_space(top')"), t6294))
+  thm_store.set("ISOMORPHIC_HOMOLOGY_IMP_PATH_CONNECTEDNESS", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ top' : Topology[B], isomorphic_group(homology_group((int_of_num(0), top)), homology_group((int_of_num(0), top'))) → path_connected_space(top) == path_connected_space(top')"), t6294))
 }
-
-///|
-let isomorphic_homology_imp_path_connectedness_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_HOMOLOGY_IMP_PATH_CONNECTEDNESS")
 
 ///|
 /// `ISOMORPHIC_HOMOLOGY_IMP_PATH_CONNECTEDNESS`
 pub fn isomorphic_homology_imp_path_connectedness() -> @kernel.Thm {
-  isomorphic_homology_imp_path_connectedness_c.get()
+  thm_store.get("ISOMORPHIC_HOMOLOGY_IMP_PATH_CONNECTEDNESS")
 }
 
 ///|
 /// TRIVIAL_HOMOLOGY_GROUP
 fn step_220() -> Unit raise {
   let t6295 = @simp.rewrite_tac(@list.List([trivial_relative_homology_group(), homology_group()]))
-  trivial_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], p < int_of_num(0) → trivial_group(homology_group((p, top)))"), t6295))
+  thm_store.set("TRIVIAL_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], p < int_of_num(0) → trivial_group(homology_group((p, top)))"), t6295))
 }
-
-///|
-let trivial_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_HOMOLOGY_GROUP")
 
 ///|
 /// `TRIVIAL_HOMOLOGY_GROUP`
 pub fn trivial_homology_group() -> @kernel.Thm {
-  trivial_homology_group_c.get()
+  thm_store.get("TRIVIAL_HOMOLOGY_GROUP")
 }
 
 ///|
 /// ABELIAN_HOMOLOGY_GROUP
 fn step_221() -> Unit raise {
   let t6296 = @simp.rewrite_tac(@list.List([homology_group(), abelian_relative_homology_group()]))
-  abelian_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], abelian_group(homology_group((p, top)))"), t6296))
+  thm_store.set("ABELIAN_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], abelian_group(homology_group((p, top)))"), t6296))
 }
-
-///|
-let abelian_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABELIAN_HOMOLOGY_GROUP")
 
 ///|
 /// `ABELIAN_HOMOLOGY_GROUP`
 pub fn abelian_homology_group() -> @kernel.Thm {
-  abelian_homology_group_c.get()
+  thm_store.get("ABELIAN_HOMOLOGY_GROUP")
 }
 
 ///|
 /// GROUP_HOMOMORPHISM_HOM_INDUCED_EMPTY
 fn step_222() -> Unit raise {
   let t6297 = @simp.rewrite_tac(@list.List([group_homomorphism_hom_induced(), homology_group()]))
-  group_homomorphism_hom_induced_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, group_homomorphism((homology_group((p, top)), homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t6297))
+  thm_store.set("GROUP_HOMOMORPHISM_HOM_INDUCED_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, group_homomorphism((homology_group((p, top)), homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t6297))
 }
-
-///|
-let group_homomorphism_hom_induced_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_HOMOMORPHISM_HOM_INDUCED_EMPTY")
 
 ///|
 /// `GROUP_HOMOMORPHISM_HOM_INDUCED_EMPTY`
 pub fn group_homomorphism_hom_induced_empty() -> @kernel.Thm {
-  group_homomorphism_hom_induced_empty_c.get()
+  thm_store.get("GROUP_HOMOMORPHISM_HOM_INDUCED_EMPTY")
 }
 
 ///|
@@ -11286,16 +10593,13 @@ fn step_223() -> Unit raise {
   let t6299 = @tactics.match_mp_tac(hom_induced_compose())
   let t6298 = @tactics.repeat_tac(@tactics.strip_tac)
   let t6301 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([homology_group()])), t6298), t6299), t6300)
-  hom_induced_compose_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ top'' : Topology[C], ∀ f : (A) -> B, ∀ g : (B) -> C, continuous_map((top, top'), f) && continuous_map((top', top''), g) → hom_induced(p, (top, {}), (top'', {}), o(g, f)) == o(hom_induced(p, (top', {}), (top'', {}), g), hom_induced(p, (top, {}), (top', {}), f))"), t6301))
+  thm_store.set("HOM_INDUCED_COMPOSE_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ top'' : Topology[C], ∀ f : (A) -> B, ∀ g : (B) -> C, continuous_map((top, top'), f) && continuous_map((top', top''), g) → hom_induced(p, (top, {}), (top'', {}), o(g, f)) == o(hom_induced(p, (top', {}), (top'', {}), g), hom_induced(p, (top, {}), (top', {}), f))"), t6301))
 }
-
-///|
-let hom_induced_compose_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_COMPOSE_EMPTY")
 
 ///|
 /// `HOM_INDUCED_COMPOSE_EMPTY`
 pub fn hom_induced_compose_empty() -> @kernel.Thm {
-  hom_induced_compose_empty_c.get()
+  thm_store.get("HOM_INDUCED_COMPOSE_EMPTY")
 }
 
 ///|
@@ -11304,16 +10608,13 @@ fn step_224() -> Unit raise {
   let t6303 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(homology_group()), @sets.image_clauses(), @sets.empty_subset()]))
   let t6302 = @tactics.match_mp_tac(homology_homotopy_axiom())
   let t6304 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6302), t6303)
-  homology_homotopy_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, ∀ g : (A) -> B, homotopic_with((h : (A) -> B) => true, (top, top'), f, g) → hom_induced(p, (top, {}), (top', {}), f) == hom_induced(p, (top, {}), (top', {}), g)"), t6304))
+  thm_store.set("HOMOLOGY_HOMOTOPY_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, ∀ g : (A) -> B, homotopic_with((h : (A) -> B) => true, (top, top'), f, g) → hom_induced(p, (top, {}), (top', {}), f) == hom_induced(p, (top, {}), (top', {}), g)"), t6304))
 }
-
-///|
-let homology_homotopy_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_HOMOTOPY_EMPTY")
 
 ///|
 /// `HOMOLOGY_HOMOTOPY_EMPTY`
 pub fn homology_homotopy_empty() -> @kernel.Thm {
-  homology_homotopy_empty_c.get()
+  thm_store.get("HOMOLOGY_HOMOTOPY_EMPTY")
 }
 
 ///|
@@ -11369,16 +10670,13 @@ fn step_225() -> Unit raise {
     }
   })))
   let t6342 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6311), @tactics.disch_tac), t6312), t6313), t6322), t6323), t6324), @tactics.conj_tac), t6328), t6329), @tactics.gen_tac), t6332), t6333), t6334), @tactics.binop_tac), t6335), t6339), @tactics.ap_thm_tac), t6340), t6341)
-  homotopy_equivalence_relative_homology_group_isomorphisms_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) && continuous_map((top', top), g) && SUBSET(IMAGE(g, t), s) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, s), s), (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => SUBSET(IMAGE(k, t), t), (top', top'), o(f, g), I) → group_isomorphisms((relative_homology_group((p, top, s)), relative_homology_group((p, top', t))), (hom_induced(p, (top, s), (top', t), f), hom_induced(p, (top', t), (top, s), g)))"), t6342))
+  thm_store.set("HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) && continuous_map((top', top), g) && SUBSET(IMAGE(g, t), s) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, s), s), (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => SUBSET(IMAGE(k, t), t), (top', top'), o(f, g), I) → group_isomorphisms((relative_homology_group((p, top, s)), relative_homology_group((p, top', t))), (hom_induced(p, (top, s), (top', t), f), hom_induced(p, (top', t), (top, s), g)))"), t6342))
 }
-
-///|
-let homotopy_equivalence_relative_homology_group_isomorphisms_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS")
 
 ///|
 /// `HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS`
 pub fn homotopy_equivalence_relative_homology_group_isomorphisms() -> @kernel.Thm {
-  homotopy_equivalence_relative_homology_group_isomorphisms_c.get()
+  thm_store.get("HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS")
 }
 
 ///|
@@ -11396,16 +10694,13 @@ fn step_226() -> Unit raise {
     })(t6346(x6347))
   })
   let t6351 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6348), t6349), t6350)
-  homotopy_equivalence_relative_homology_group_isomorphism_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) && continuous_map((top', top), g) && SUBSET(IMAGE(g, t), s) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, s), s), (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => SUBSET(IMAGE(k, t), t), (top', top'), o(f, g), I) → group_isomorphism((relative_homology_group((p, top, s)), relative_homology_group((p, top', t))), hom_induced(p, (top, s), (top', t), f))"), t6351))
+  thm_store.set("HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) && continuous_map((top', top), g) && SUBSET(IMAGE(g, t), s) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, s), s), (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => SUBSET(IMAGE(k, t), t), (top', top'), o(f, g), I) → group_isomorphism((relative_homology_group((p, top, s)), relative_homology_group((p, top', t))), hom_induced(p, (top, s), (top', t), f))"), t6351))
 }
-
-///|
-let homotopy_equivalence_relative_homology_group_isomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM")
 
 ///|
 /// `HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM`
 pub fn homotopy_equivalence_relative_homology_group_isomorphism() -> @kernel.Thm {
-  homotopy_equivalence_relative_homology_group_isomorphism_c.get()
+  thm_store.get("HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM")
 }
 
 ///|
@@ -11416,16 +10711,13 @@ fn step_227() -> Unit raise {
   let t6353 = @tactics.match_mp_tac(homotopy_equivalence_relative_homology_group_isomorphism())
   let t6352 = @simp.rewrite_tac(@list.List([homology_group()]))
   let t6356 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6352), t6353), t6354), t6355)
-  homotopy_equivalence_homology_group_isomorphism_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && continuous_map((top', top), g) && homotopic_with((h : (A) -> A) => true, (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => true, (top', top'), o(f, g), I) → group_isomorphism((homology_group((p, top)), homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t6356))
+  thm_store.set("HOMOTOPY_EQUIVALENCE_HOMOLOGY_GROUP_ISOMORPHISM", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && continuous_map((top', top), g) && homotopic_with((h : (A) -> A) => true, (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => true, (top', top'), o(f, g), I) → group_isomorphism((homology_group((p, top)), homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t6356))
 }
-
-///|
-let homotopy_equivalence_homology_group_isomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOTOPY_EQUIVALENCE_HOMOLOGY_GROUP_ISOMORPHISM")
 
 ///|
 /// `HOMOTOPY_EQUIVALENCE_HOMOLOGY_GROUP_ISOMORPHISM`
 pub fn homotopy_equivalence_homology_group_isomorphism() -> @kernel.Thm {
-  homotopy_equivalence_homology_group_isomorphism_c.get()
+  thm_store.get("HOMOTOPY_EQUIVALENCE_HOMOLOGY_GROUP_ISOMORPHISM")
 }
 
 ///|
@@ -11443,16 +10735,13 @@ fn step_228() -> Unit raise {
     })(t6360(x6361))
   })
   let t6365 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6362), t6363), t6364)
-  homotopy_equivalent_space_imp_isomorphic_relative_homology_groups_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) && continuous_map((top', top), g) && SUBSET(IMAGE(g, t), s) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, s), s), (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => SUBSET(IMAGE(k, t), t), (top', top'), o(f, g), I) → isomorphic_group(relative_homology_group((p, top, s)), relative_homology_group((p, top', t)))"), t6365))
+  thm_store.set("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), t) && continuous_map((top', top), g) && SUBSET(IMAGE(g, t), s) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, s), s), (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => SUBSET(IMAGE(k, t), t), (top', top'), o(f, g), I) → isomorphic_group(relative_homology_group((p, top, s)), relative_homology_group((p, top', t)))"), t6365))
 }
-
-///|
-let homotopy_equivalent_space_imp_isomorphic_relative_homology_groups_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS")
 
 ///|
 /// `HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS`
 pub fn homotopy_equivalent_space_imp_isomorphic_relative_homology_groups() -> @kernel.Thm {
-  homotopy_equivalent_space_imp_isomorphic_relative_homology_groups_c.get()
+  thm_store.get("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS")
 }
 
 ///|
@@ -11464,32 +10753,26 @@ fn step_229() -> Unit raise {
   let t6367 = @simp.rewrite_tac(@list.List([homology_group()]))
   let t6366 = @tactics.repeat_tac(@tactics.strip_tac)
   let t6371 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@metric.homotopy_equivalent_space()])), t6366), t6367), t6368), t6369), t6370)
-  homotopy_equivalent_space_imp_isomorphic_homology_groups_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], homotopy_equivalent_space(top, top') → isomorphic_group(homology_group((p, top)), homology_group((p, top')))"), t6371))
+  thm_store.set("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], homotopy_equivalent_space(top, top') → isomorphic_group(homology_group((p, top)), homology_group((p, top')))"), t6371))
 }
-
-///|
-let homotopy_equivalent_space_imp_isomorphic_homology_groups_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS")
 
 ///|
 /// `HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS`
 pub fn homotopy_equivalent_space_imp_isomorphic_homology_groups() -> @kernel.Thm {
-  homotopy_equivalent_space_imp_isomorphic_homology_groups_c.get()
+  thm_store.get("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS")
 }
 
 ///|
 /// HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS
 fn step_230() -> Unit raise {
   let t6372 = @simp.simp_tac(@list.List([homotopy_equivalent_space_imp_isomorphic_homology_groups(), @metric.homeomorphic_imp_homotopy_equivalent_space()]))
-  homeomorphic_space_imp_isomorphic_homology_groups_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], homeomorphic_space(top, top') → isomorphic_group(homology_group((p, top)), homology_group((p, top')))"), t6372))
+  thm_store.set("HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], homeomorphic_space(top, top') → isomorphic_group(homology_group((p, top)), homology_group((p, top')))"), t6372))
 }
-
-///|
-let homeomorphic_space_imp_isomorphic_homology_groups_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS")
 
 ///|
 /// `HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS`
 pub fn homeomorphic_space_imp_isomorphic_homology_groups() -> @kernel.Thm {
-  homeomorphic_space_imp_isomorphic_homology_groups_c.get()
+  thm_store.get("HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS")
 }
 
 ///|
@@ -11513,16 +10796,13 @@ fn step_231() -> Unit raise {
   let t6380 = @term_syntax.parse_term("hom_induced((p : Int), ((top : Topology[A]), {}), (top, (s : (A) -> Bool)), (x : A) => x)")
   let t6381 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("hom_induced((p : Int), (subtopology((top : Topology[A]), (s : (A) -> Bool)), {}), (top, {}), (x : A) => x)"), t6380, t6379, t6378, t6377, t6376, t6375, t6374, t6373]), @grouptheory.group_exactness_imp_triviality()))
   let t6390 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6381), t6382), t6383), t6384), @tactics.conj_tac), t6385), t6386), t6387), t6388), t6389)
-  trivial_relative_homology_group_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : (A) -> A, continuous_map((top, subtopology(top, s)), f) && homotopic_with((h : (A) -> A) => true, (subtopology(top, s), subtopology(top, s)), f, I) && homotopic_with((k : (A) -> A) => true, (top, top), f, I) → trivial_group(relative_homology_group((p, top, s)))"), t6390))
+  thm_store.set("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_GEN", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : (A) -> A, continuous_map((top, subtopology(top, s)), f) && homotopic_with((h : (A) -> A) => true, (subtopology(top, s), subtopology(top, s)), f, I) && homotopic_with((k : (A) -> A) => true, (top, top), f, I) → trivial_group(relative_homology_group((p, top, s)))"), t6390))
 }
-
-///|
-let trivial_relative_homology_group_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_GEN")
 
 ///|
 /// `TRIVIAL_RELATIVE_HOMOLOGY_GROUP_GEN`
 pub fn trivial_relative_homology_group_gen() -> @kernel.Thm {
-  trivial_relative_homology_group_gen_c.get()
+  thm_store.get("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_GEN")
 }
 
 ///|
@@ -11533,16 +10813,13 @@ fn step_232() -> Unit raise {
   let t6392 = @tactics.exists_tac(@term_syntax.parse_term("(x : A) => x"))
   let t6391 = @tactics.match_mp_tac(trivial_relative_homology_group_gen())
   let t6395 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6391), t6392), t6393), t6394)
-  trivial_relative_homology_group_topspace_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], trivial_group(relative_homology_group((p, top, topspace(top))))"), t6395))
+  thm_store.set("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_TOPSPACE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], trivial_group(relative_homology_group((p, top, topspace(top))))"), t6395))
 }
-
-///|
-let trivial_relative_homology_group_topspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_TOPSPACE")
 
 ///|
 /// `TRIVIAL_RELATIVE_HOMOLOGY_GROUP_TOPSPACE`
 pub fn trivial_relative_homology_group_topspace() -> @kernel.Thm {
-  trivial_relative_homology_group_topspace_c.get()
+  thm_store.get("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_TOPSPACE")
 }
 
 ///|
@@ -11551,32 +10828,26 @@ fn step_233() -> Unit raise {
   let t6397 = @meson.meson_tac(@list.List([trivial_relative_homology_group_topspace()]))
   let t6396 = @simp.simp_tac(@list.List([@sets.inter_empty()]))
   let t6398 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([relative_homology_group_restrict()])), t6396), t6397)
-  trivial_relative_homology_group_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, topspace(top) == {} → trivial_group(relative_homology_group((p, top, s)))"), t6398))
+  thm_store.set("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, topspace(top) == {} → trivial_group(relative_homology_group((p, top, s)))"), t6398))
 }
-
-///|
-let trivial_relative_homology_group_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_EMPTY")
 
 ///|
 /// `TRIVIAL_RELATIVE_HOMOLOGY_GROUP_EMPTY`
 pub fn trivial_relative_homology_group_empty() -> @kernel.Thm {
-  trivial_relative_homology_group_empty_c.get()
+  thm_store.get("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_EMPTY")
 }
 
 ///|
 /// TRIVIAL_HOMOLOGY_GROUP_EMPTY
 fn step_234() -> Unit raise {
   let t6399 = @simp.rewrite_tac(@list.List([homology_group(), trivial_relative_homology_group_empty()]))
-  trivial_homology_group_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], topspace(top) == {} → trivial_group(homology_group((p, top)))"), t6399))
+  thm_store.set("TRIVIAL_HOMOLOGY_GROUP_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], topspace(top) == {} → trivial_group(homology_group((p, top)))"), t6399))
 }
-
-///|
-let trivial_homology_group_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_HOMOLOGY_GROUP_EMPTY")
 
 ///|
 /// `TRIVIAL_HOMOLOGY_GROUP_EMPTY`
 pub fn trivial_homology_group_empty() -> @kernel.Thm {
-  trivial_homology_group_empty_c.get()
+  thm_store.get("TRIVIAL_HOMOLOGY_GROUP_EMPTY")
 }
 
 ///|
@@ -11622,16 +10893,13 @@ fn step_235() -> Unit raise {
     }
   }))
   let t6429 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6406), t6407), t6411), t6412), t6413), t6424), t6425), t6426), t6427), t6428)
-  trivial_homology_group_contractible_space_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], contractible_space(top) && !(p == int_of_num(0)) → trivial_group(homology_group((p, top)))"), t6429))
+  thm_store.set("TRIVIAL_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], contractible_space(top) && !(p == int_of_num(0)) → trivial_group(homology_group((p, top)))"), t6429))
 }
-
-///|
-let trivial_homology_group_contractible_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE")
 
 ///|
 /// `TRIVIAL_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE`
 pub fn trivial_homology_group_contractible_space() -> @kernel.Thm {
-  trivial_homology_group_contractible_space_c.get()
+  thm_store.get("TRIVIAL_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE")
 }
 
 ///|
@@ -11648,16 +10916,13 @@ fn step_236() -> Unit raise {
   let t6431 = @tactics.repeat_tac(@tactics.strip_tac)
   let t6430 = @simp.rewrite_tac(@list.List([@metric.homeomorphic_maps()]))
   let t6440 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([hom_induced_restrict(), relative_homology_group_restrict()])), t6430), t6431), t6432), t6433), t6434), @tactics.conj_tac), t6439)
-  homeomorphic_maps_relative_homology_group_isomorphisms_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (B) -> A, homeomorphic_maps((top, top'), (f, g)) && SUBSET(IMAGE(f, s), t) && SUBSET(IMAGE(g, t), s) → group_isomorphisms((relative_homology_group((p, top, s)), relative_homology_group((p, top', t))), (hom_induced(p, (top, s), (top', t), f), hom_induced(p, (top', t), (top, s), g)))"), t6440))
+  thm_store.set("HOMEOMORPHIC_MAPS_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> B, ∀ g : (B) -> A, homeomorphic_maps((top, top'), (f, g)) && SUBSET(IMAGE(f, s), t) && SUBSET(IMAGE(g, t), s) → group_isomorphisms((relative_homology_group((p, top, s)), relative_homology_group((p, top', t))), (hom_induced(p, (top, s), (top', t), f), hom_induced(p, (top', t), (top, s), g)))"), t6440))
 }
-
-///|
-let homeomorphic_maps_relative_homology_group_isomorphisms_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMEOMORPHIC_MAPS_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS")
 
 ///|
 /// `HOMEOMORPHIC_MAPS_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS`
 pub fn homeomorphic_maps_relative_homology_group_isomorphisms() -> @kernel.Thm {
-  homeomorphic_maps_relative_homology_group_isomorphisms_c.get()
+  thm_store.get("HOMEOMORPHIC_MAPS_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS")
 }
 
 ///|
@@ -11683,16 +10948,13 @@ fn step_237() -> Unit raise {
     })(t6445(x6446))
   })
   let t6457 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6447), t6450), t6451), t6452), t6453), t6454), t6455), t6456)
-  homeomorphic_map_relative_homology_group_isomorphism_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> B, homeomorphic_map((top, top'), f) && SUBSET(s, topspace(top)) && IMAGE(f, s) == t → group_isomorphism((relative_homology_group((p, top, s)), relative_homology_group((p, top', t))), hom_induced(p, (top, s), (top', t), f))"), t6457))
+  thm_store.set("HOMEOMORPHIC_MAP_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ f : (A) -> B, homeomorphic_map((top, top'), f) && SUBSET(s, topspace(top)) && IMAGE(f, s) == t → group_isomorphism((relative_homology_group((p, top, s)), relative_homology_group((p, top', t))), hom_induced(p, (top, s), (top', t), f))"), t6457))
 }
-
-///|
-let homeomorphic_map_relative_homology_group_isomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMEOMORPHIC_MAP_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM")
 
 ///|
 /// `HOMEOMORPHIC_MAP_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM`
 pub fn homeomorphic_map_relative_homology_group_isomorphism() -> @kernel.Thm {
-  homeomorphic_map_relative_homology_group_isomorphism_c.get()
+  thm_store.get("HOMEOMORPHIC_MAP_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM")
 }
 
 ///|
@@ -11725,16 +10987,13 @@ fn step_238() -> Unit raise {
   let t6459 = @tactics.x_gen_tac(@term_syntax.parse_term("(g : (B) -> A)"))
   let t6458 = @simp.rewrite_tac(@list.List([@metric.section_map(), @metric.retraction_maps(), @theorems.left_imp_exists_thm()]))
   let t6481 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6458), t6459), @tactics.strip_tac), t6460), t6461), t6462), t6468), t6469), t6473), t6474), t6476), t6477), t6478), t6479), t6480)
-  group_monomorphism_hom_induced_section_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, section_map((top, top'), f) → group_monomorphism((homology_group((p, top)), homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t6481))
+  thm_store.set("GROUP_MONOMORPHISM_HOM_INDUCED_SECTION_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, section_map((top, top'), f) → group_monomorphism((homology_group((p, top)), homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t6481))
 }
-
-///|
-let group_monomorphism_hom_induced_section_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_MONOMORPHISM_HOM_INDUCED_SECTION_MAP")
 
 ///|
 /// `GROUP_MONOMORPHISM_HOM_INDUCED_SECTION_MAP`
 pub fn group_monomorphism_hom_induced_section_map() -> @kernel.Thm {
-  group_monomorphism_hom_induced_section_map_c.get()
+  thm_store.get("GROUP_MONOMORPHISM_HOM_INDUCED_SECTION_MAP")
 }
 
 ///|
@@ -11767,16 +11026,13 @@ fn step_239() -> Unit raise {
   let t6483 = @tactics.x_gen_tac(@term_syntax.parse_term("(g : (B) -> A)"))
   let t6482 = @simp.rewrite_tac(@list.List([@metric.retraction_map(), @metric.retraction_maps(), @theorems.left_imp_exists_thm()]))
   let t6505 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6482), t6483), @tactics.strip_tac), t6484), t6485), t6486), t6492), t6493), t6497), t6498), t6500), t6501), t6502), t6503), t6504)
-  group_epimorphism_hom_induced_retraction_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, retraction_map((top, top'), f) → group_epimorphism((homology_group((p, top)), homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t6505))
+  thm_store.set("GROUP_EPIMORPHISM_HOM_INDUCED_RETRACTION_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, retraction_map((top, top'), f) → group_epimorphism((homology_group((p, top)), homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t6505))
 }
-
-///|
-let group_epimorphism_hom_induced_retraction_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_EPIMORPHISM_HOM_INDUCED_RETRACTION_MAP")
 
 ///|
 /// `GROUP_EPIMORPHISM_HOM_INDUCED_RETRACTION_MAP`
 pub fn group_epimorphism_hom_induced_retraction_map() -> @kernel.Thm {
-  group_epimorphism_hom_induced_retraction_map_c.get()
+  thm_store.get("GROUP_EPIMORPHISM_HOM_INDUCED_RETRACTION_MAP")
 }
 
 ///|
@@ -11786,16 +11042,13 @@ fn step_240() -> Unit raise {
   let t6507 = @tactics.repeat_tac(@tactics.strip_tac)
   let t6506 = @simp.rewrite_tac(@list.List([@equal.gsym(@grouptheory.group_monomorphism_epimorphism())]))
   let t6509 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@metric.section_and_retraction_eq_homeomorphic_map())])), t6506), t6507), t6508)
-  homeomorphic_map_homology_group_isomorphism_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, homeomorphic_map((top, top'), f) → group_isomorphism((homology_group((p, top)), homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t6509))
+  thm_store.set("HOMEOMORPHIC_MAP_HOMOLOGY_GROUP_ISOMORPHISM", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, homeomorphic_map((top, top'), f) → group_isomorphism((homology_group((p, top)), homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t6509))
 }
-
-///|
-let homeomorphic_map_homology_group_isomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMEOMORPHIC_MAP_HOMOLOGY_GROUP_ISOMORPHISM")
 
 ///|
 /// `HOMEOMORPHIC_MAP_HOMOLOGY_GROUP_ISOMORPHISM`
 pub fn homeomorphic_map_homology_group_isomorphism() -> @kernel.Thm {
-  homeomorphic_map_homology_group_isomorphism_c.get()
+  thm_store.get("HOMEOMORPHIC_MAP_HOMOLOGY_GROUP_ISOMORPHISM")
 }
 
 ///|
@@ -11824,16 +11077,13 @@ fn step_241() -> Unit raise {
   }, t6520), t6521), t6523])
   let t6510 = @tactics.repeat_tac(@tactics.strip_tac)
   let t6525 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@metric.retract_of_space_section_map()])), t6510), t6524)
-  group_monomorphism_hom_induced_inclusion_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → group_monomorphism((homology_group((p, subtopology(top, s))), homology_group((p, top))), hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x))"), t6525))
+  thm_store.set("GROUP_MONOMORPHISM_HOM_INDUCED_INCLUSION", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → group_monomorphism((homology_group((p, subtopology(top, s))), homology_group((p, top))), hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x))"), t6525))
 }
-
-///|
-let group_monomorphism_hom_induced_inclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_MONOMORPHISM_HOM_INDUCED_INCLUSION")
 
 ///|
 /// `GROUP_MONOMORPHISM_HOM_INDUCED_INCLUSION`
 pub fn group_monomorphism_hom_induced_inclusion() -> @kernel.Thm {
-  group_monomorphism_hom_induced_inclusion_c.get()
+  thm_store.get("GROUP_MONOMORPHISM_HOM_INDUCED_INCLUSION")
 }
 
 ///|
@@ -11865,16 +11115,13 @@ fn step_242() -> Unit raise {
   let t6526 = @bool.spec(@term_syntax.parse_term("(p : Int)"), homology_exactness_axiom_2())
   let t6527 = @tactics.mp_tac(@bool.conj(@bool.spec(@term_syntax.parse_term("(p : Int)"), homology_exactness_axiom_1()), t6526))
   let t6545 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6527), t6528), t6536), t6543), t6544)
-  trivial_homomorphism_hom_boundary_inclusion_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → trivial_homomorphism((relative_homology_group((p, top, s)), homology_group((p - int_of_num(1), subtopology(top, s)))), hom_boundary(p, (top, s)))"), t6545))
+  thm_store.set("TRIVIAL_HOMOMORPHISM_HOM_BOUNDARY_INCLUSION", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → trivial_homomorphism((relative_homology_group((p, top, s)), homology_group((p - int_of_num(1), subtopology(top, s)))), hom_boundary(p, (top, s)))"), t6545))
 }
-
-///|
-let trivial_homomorphism_hom_boundary_inclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_HOMOMORPHISM_HOM_BOUNDARY_INCLUSION")
 
 ///|
 /// `TRIVIAL_HOMOMORPHISM_HOM_BOUNDARY_INCLUSION`
 pub fn trivial_homomorphism_hom_boundary_inclusion() -> @kernel.Thm {
-  trivial_homomorphism_hom_boundary_inclusion_c.get()
+  thm_store.get("TRIVIAL_HOMOMORPHISM_HOM_BOUNDARY_INCLUSION")
 }
 
 ///|
@@ -11904,16 +11151,13 @@ fn step_243() -> Unit raise {
   let t6546 = @bool.spec(@term_syntax.parse_term("(p : Int)"), homology_exactness_axiom_2())
   let t6547 = @tactics.mp_tac(@bool.conj(@bool.spec(@term_syntax.parse_term("(p : Int)"), homology_exactness_axiom_1()), t6546))
   let t6564 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6547), t6548), t6556), t6562), t6563)
-  group_epimorphism_hom_induced_relativization_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → group_epimorphism((homology_group((p, top)), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x))"), t6564))
+  thm_store.set("GROUP_EPIMORPHISM_HOM_INDUCED_RELATIVIZATION", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → group_epimorphism((homology_group((p, top)), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x))"), t6564))
 }
-
-///|
-let group_epimorphism_hom_induced_relativization_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_EPIMORPHISM_HOM_INDUCED_RELATIVIZATION")
 
 ///|
 /// `GROUP_EPIMORPHISM_HOM_INDUCED_RELATIVIZATION`
 pub fn group_epimorphism_hom_induced_relativization() -> @kernel.Thm {
-  group_epimorphism_hom_induced_relativization_c.get()
+  thm_store.get("GROUP_EPIMORPHISM_HOM_INDUCED_RELATIVIZATION")
 }
 
 ///|
@@ -11922,16 +11166,13 @@ fn step_244() -> Unit raise {
   let t6566 = @simp.rewrite_tac(@list.List([group_epimorphism_hom_induced_relativization()]))
   let t6565 = @simp.simp_tac(@list.List([group_monomorphism_hom_induced_inclusion()]))
   let t6567 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@grouptheory.short_exact_sequence(), homology_exactness_axiom_3()])), t6565), t6566)
-  short_exact_sequence_hom_induced_inclusion_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → short_exact_sequence((homology_group((p, subtopology(top, s))), homology_group((p, top)), relative_homology_group((p, top, s))), (hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x), hom_induced(p, (top, {}), (top, s), (x : A) => x)))"), t6567))
+  thm_store.set("SHORT_EXACT_SEQUENCE_HOM_INDUCED_INCLUSION", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → short_exact_sequence((homology_group((p, subtopology(top, s))), homology_group((p, top)), relative_homology_group((p, top, s))), (hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x), hom_induced(p, (top, {}), (top, s), (x : A) => x)))"), t6567))
 }
-
-///|
-let short_exact_sequence_hom_induced_inclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SHORT_EXACT_SEQUENCE_HOM_INDUCED_INCLUSION")
 
 ///|
 /// `SHORT_EXACT_SEQUENCE_HOM_INDUCED_INCLUSION`
 pub fn short_exact_sequence_hom_induced_inclusion() -> @kernel.Thm {
-  short_exact_sequence_hom_induced_inclusion_c.get()
+  thm_store.get("SHORT_EXACT_SEQUENCE_HOM_INDUCED_INCLUSION")
 }
 
 ///|
@@ -12043,16 +11284,13 @@ fn step_245() -> Unit raise {
     })(t6574(x6575))
   })
   let t6643 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t6576), t6582), t6583), @tactics.ants_tac), t6642)
-  group_isomorphisms_homology_group_prod_retract_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → (∃ h : ((Frag[((Num) -> Real) -> A]) -> Bool) -> Bool, ∃ k : ((Frag[((Num) -> Real) -> A]) -> Bool) -> Bool, subgroup_of(h, homology_group((p, top))) && subgroup_of(k, homology_group((p, top))) && group_isomorphism((prod_group(subgroup_generated(homology_group((p, top)), h), subgroup_generated(homology_group((p, top)), k)), homology_group((p, top))), GABS((f : (((Frag[((Num) -> Real) -> A]) -> Bool, (Frag[((Num) -> Real) -> A]) -> Bool), Frag[((Num) -> Real) -> A]) -> Bool) => ∀ x : (Frag[((Num) -> Real) -> A]) -> Bool, ∀ y : (Frag[((Num) -> Real) -> A]) -> Bool, GEQ(f((x, y)), group_mul(homology_group((p, top)), x, y)))) && group_isomorphism((homology_group((p, subtopology(top, s))), subgroup_generated(homology_group((p, top)), h)), hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x)) && group_isomorphism((subgroup_generated(homology_group((p, top)), k), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x)))"), t6643))
+  thm_store.set("GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_RETRACT", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → (∃ h : ((Frag[((Num) -> Real) -> A]) -> Bool) -> Bool, ∃ k : ((Frag[((Num) -> Real) -> A]) -> Bool) -> Bool, subgroup_of(h, homology_group((p, top))) && subgroup_of(k, homology_group((p, top))) && group_isomorphism((prod_group(subgroup_generated(homology_group((p, top)), h), subgroup_generated(homology_group((p, top)), k)), homology_group((p, top))), GABS((f : (((Frag[((Num) -> Real) -> A]) -> Bool, (Frag[((Num) -> Real) -> A]) -> Bool), Frag[((Num) -> Real) -> A]) -> Bool) => ∀ x : (Frag[((Num) -> Real) -> A]) -> Bool, ∀ y : (Frag[((Num) -> Real) -> A]) -> Bool, GEQ(f((x, y)), group_mul(homology_group((p, top)), x, y)))) && group_isomorphism((homology_group((p, subtopology(top, s))), subgroup_generated(homology_group((p, top)), h)), hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x)) && group_isomorphism((subgroup_generated(homology_group((p, top)), k), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x)))"), t6643))
 }
-
-///|
-let group_isomorphisms_homology_group_prod_retract_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_RETRACT")
 
 ///|
 /// `GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_RETRACT`
 pub fn group_isomorphisms_homology_group_prod_retract() -> @kernel.Thm {
-  group_isomorphisms_homology_group_prod_retract_c.get()
+  thm_store.get("GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_RETRACT")
 }
 
 ///|
@@ -12088,16 +11326,13 @@ fn step_246() -> Unit raise {
     })(t6650(x6651))
   })
   let t6668 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t6652), t6653), t6655), @tactics.strip_tac), t6657), @tactics.conj_tac), t6667)
-  isomorphic_group_homology_group_prod_retract_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → isomorphic_group(homology_group((p, top)), prod_group(homology_group((p, subtopology(top, s))), relative_homology_group((p, top, s))))"), t6668))
+  thm_store.set("ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_RETRACT", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, s == {} || retract_of_space(s, top) → isomorphic_group(homology_group((p, top)), prod_group(homology_group((p, subtopology(top, s))), relative_homology_group((p, top, s))))"), t6668))
 }
-
-///|
-let isomorphic_group_homology_group_prod_retract_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_RETRACT")
 
 ///|
 /// `ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_RETRACT`
 pub fn isomorphic_group_homology_group_prod_retract() -> @kernel.Thm {
-  isomorphic_group_homology_group_prod_retract_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_RETRACT")
 }
 
 ///|
@@ -12149,31 +11384,25 @@ fn step_247() -> Unit raise {
   let t6674 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.asm_simp_tac(@list.List([@metric.closed_in(), @metric.open_in_subset()])), @tactics.conj_tac), t6671), t6672), @tactics.ap_term_tac), t6673), @tactics.all_tac])
   let t6669 = @tactics.subgoal_then(@term_syntax.parse_term("closed_in((top : Topology[A]), (s : (A) -> Bool)) && closed_in(top, (t : (A) -> Bool))"), @tactics.strip_assume_tac)
   let t6711 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6669), t6674), t6685), @tactics.ants_tac), t6686), t6687), t6689), @tactics.conj_tac), t6710)
-  homology_additivity_explicit_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, open_in(top, s) && open_in(top, t) && DISJOINT(s, t) && UNION(s, t) == topspace(top) → group_isomorphism((prod_group(homology_group((p, subtopology(top, s))), homology_group((p, subtopology(top, t)))), homology_group((p, top))), GABS((f : (((Frag[((Num) -> Real) -> A]) -> Bool, (Frag[((Num) -> Real) -> A]) -> Bool), Frag[((Num) -> Real) -> A]) -> Bool) => ∀ a : (Frag[((Num) -> Real) -> A]) -> Bool, ∀ b : (Frag[((Num) -> Real) -> A]) -> Bool, GEQ(f((a, b)), group_mul(homology_group((p, top)), hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x, a), hom_induced(p, (subtopology(top, t), {}), (top, {}), (x : A) => x, b)))))"), t6711))
+  thm_store.set("HOMOLOGY_ADDITIVITY_EXPLICIT", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, open_in(top, s) && open_in(top, t) && DISJOINT(s, t) && UNION(s, t) == topspace(top) → group_isomorphism((prod_group(homology_group((p, subtopology(top, s))), homology_group((p, subtopology(top, t)))), homology_group((p, top))), GABS((f : (((Frag[((Num) -> Real) -> A]) -> Bool, (Frag[((Num) -> Real) -> A]) -> Bool), Frag[((Num) -> Real) -> A]) -> Bool) => ∀ a : (Frag[((Num) -> Real) -> A]) -> Bool, ∀ b : (Frag[((Num) -> Real) -> A]) -> Bool, GEQ(f((a, b)), group_mul(homology_group((p, top)), hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x, a), hom_induced(p, (subtopology(top, t), {}), (top, {}), (x : A) => x, b)))))"), t6711))
 }
-
-///|
-let homology_additivity_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_ADDITIVITY_EXPLICIT")
 
 ///|
 /// `HOMOLOGY_ADDITIVITY_EXPLICIT`
 pub fn homology_additivity_explicit() -> @kernel.Thm {
-  homology_additivity_explicit_c.get()
+  thm_store.get("HOMOLOGY_ADDITIVITY_EXPLICIT")
 }
 
 ///|
 /// hom_relboundary
 fn step_248() -> Unit raise {
-  hom_relboundary_c.set(@pair.new_definition(@term_syntax.parse_term("(hom_relboundary : (Int, (Topology[A], (A) -> Bool, (A) -> Bool), (Frag[((Num) -> Real) -> A]) -> Bool, Frag[((Num) -> Real) -> A]) -> Bool)((p : Int), ((top : Topology[A]), (s : (A) -> Bool), (t : (A) -> Bool))) == o(hom_induced(p - int_of_num(1), (subtopology(top, s), {}), (subtopology(top, s), t), (x : A) => x), hom_boundary(p, (top, s)))")))
+  thm_store.set("hom_relboundary", @pair.new_definition(@term_syntax.parse_term("(hom_relboundary : (Int, (Topology[A], (A) -> Bool, (A) -> Bool), (Frag[((Num) -> Real) -> A]) -> Bool, Frag[((Num) -> Real) -> A]) -> Bool)((p : Int), ((top : Topology[A]), (s : (A) -> Bool), (t : (A) -> Bool))) == o(hom_induced(p - int_of_num(1), (subtopology(top, s), {}), (subtopology(top, s), t), (x : A) => x), hom_boundary(p, (top, s)))")))
 }
-
-///|
-let hom_relboundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hom_relboundary")
 
 ///|
 /// `hom_relboundary`
 pub fn hom_relboundary() -> @kernel.Thm {
-  hom_relboundary_c.get()
+  thm_store.get("hom_relboundary")
 }
 
 ///|
@@ -12184,48 +11413,39 @@ fn step_249() -> Unit raise {
   let t6713 = @tactics.match_mp_tac(@grouptheory.group_homomorphism_compose())
   let t6712 = @simp.rewrite_tac(@list.List([hom_relboundary()]))
   let t6716 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6712), t6713), t6714), t6715)
-  group_homomorphism_hom_relboundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, group_homomorphism((relative_homology_group((p, top, s)), relative_homology_group((p - int_of_num(1), subtopology(top, s), t))), hom_relboundary(p, (top, s, t)))"), t6716))
+  thm_store.set("GROUP_HOMOMORPHISM_HOM_RELBOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, group_homomorphism((relative_homology_group((p, top, s)), relative_homology_group((p - int_of_num(1), subtopology(top, s), t))), hom_relboundary(p, (top, s, t)))"), t6716))
 }
-
-///|
-let group_homomorphism_hom_relboundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_HOMOMORPHISM_HOM_RELBOUNDARY")
 
 ///|
 /// `GROUP_HOMOMORPHISM_HOM_RELBOUNDARY`
 pub fn group_homomorphism_hom_relboundary() -> @kernel.Thm {
-  group_homomorphism_hom_relboundary_c.get()
+  thm_store.get("GROUP_HOMOMORPHISM_HOM_RELBOUNDARY")
 }
 
 ///|
 /// HOM_RELBOUNDARY
 fn step_250() -> Unit raise {
   let t6717 = @simp.rewrite_tac(@list.List([hom_relboundary(), @trivia.o_thm(), hom_induced()]))
-  hom_relboundary_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[_], ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ c : (Frag[((Num) -> Real) -> _]) -> Bool, IN(hom_relboundary(p, (top, s, t), c), group_carrier(relative_homology_group((p - int_of_num(1), subtopology(top, s), t))))"), t6717))
+  thm_store.set("HOM_RELBOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[_], ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ c : (Frag[((Num) -> Real) -> _]) -> Bool, IN(hom_relboundary(p, (top, s, t), c), group_carrier(relative_homology_group((p - int_of_num(1), subtopology(top, s), t))))"), t6717))
 }
-
-///|
-let hom_relboundary_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_RELBOUNDARY")
 
 ///|
 /// `HOM_RELBOUNDARY`
 pub fn hom_relboundary_v1() -> @kernel.Thm {
-  hom_relboundary_v1_c.get()
+  thm_store.get("HOM_RELBOUNDARY")
 }
 
 ///|
 /// HOM_RELBOUNDARY_EMPTY
 fn step_251() -> Unit raise {
   let t6718 = @simp.simp_tac(@list.List([hom_relboundary(), @trivia.o_def(), hom_induced_id(), hom_boundary(), @equal.gsym(homology_group()), @class.eta_ax()]))
-  hom_relboundary_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, hom_relboundary(p, (top, s, {})) == hom_boundary(p, (top, s))"), t6718))
+  thm_store.set("HOM_RELBOUNDARY_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, hom_relboundary(p, (top, s, {})) == hom_boundary(p, (top, s))"), t6718))
 }
-
-///|
-let hom_relboundary_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_RELBOUNDARY_EMPTY")
 
 ///|
 /// `HOM_RELBOUNDARY_EMPTY`
 pub fn hom_relboundary_empty() -> @kernel.Thm {
-  hom_relboundary_empty_c.get()
+  thm_store.get("HOM_RELBOUNDARY_EMPTY")
 }
 
 ///|
@@ -12282,16 +11502,13 @@ fn step_252() -> Unit raise {
       })(x6740))
     })(x6741)(x6741)
   }), t6742), t6747), t6748)
-  naturality_hom_induced_relboundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ top' : Topology[B], ∀ u : (B) -> Bool, ∀ v : (B) -> Bool, ∀ f : (A) -> B, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), u) && SUBSET(IMAGE(f, t), v) → o(hom_relboundary(p, (top', u, v)), hom_induced(p, (top, s), (top', u), f)) == o(hom_induced(p - int_of_num(1), (subtopology(top, s), t), (subtopology(top', u), v), f), hom_relboundary(p, (top, s, t)))"), t6749))
+  thm_store.set("NATURALITY_HOM_INDUCED_RELBOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ top' : Topology[B], ∀ u : (B) -> Bool, ∀ v : (B) -> Bool, ∀ f : (A) -> B, continuous_map((top, top'), f) && SUBSET(IMAGE(f, s), u) && SUBSET(IMAGE(f, t), v) → o(hom_relboundary(p, (top', u, v)), hom_induced(p, (top, s), (top', u), f)) == o(hom_induced(p - int_of_num(1), (subtopology(top, s), t), (subtopology(top', u), v), f), hom_relboundary(p, (top, s, t)))"), t6749))
 }
-
-///|
-let naturality_hom_induced_relboundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NATURALITY_HOM_INDUCED_RELBOUNDARY")
 
 ///|
 /// `NATURALITY_HOM_INDUCED_RELBOUNDARY`
 pub fn naturality_hom_induced_relboundary() -> @kernel.Thm {
-  naturality_hom_induced_relboundary_c.get()
+  thm_store.get("NATURALITY_HOM_INDUCED_RELBOUNDARY")
 }
 
 ///|
@@ -12559,16 +11776,13 @@ fn step_253() -> Unit raise {
       })(x6930))
     })(x6931)(x6931)
   }), t6932), t6933), @tactics.ants_tac), t6939), t6940)
-  homology_exactness_triple_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(t, s) → group_exactness((relative_homology_group((p, top, t)), relative_homology_group((p, top, s)), relative_homology_group((p - int_of_num(1), subtopology(top, s), t))), (hom_induced(p, (top, t), (top, s), (x : A) => x), hom_relboundary(p, (top, s, t))))"), t6941))
+  thm_store.set("HOMOLOGY_EXACTNESS_TRIPLE_1", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(t, s) → group_exactness((relative_homology_group((p, top, t)), relative_homology_group((p, top, s)), relative_homology_group((p - int_of_num(1), subtopology(top, s), t))), (hom_induced(p, (top, t), (top, s), (x : A) => x), hom_relboundary(p, (top, s, t))))"), t6941))
 }
-
-///|
-let homology_exactness_triple_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_EXACTNESS_TRIPLE_1")
 
 ///|
 /// `HOMOLOGY_EXACTNESS_TRIPLE_1`
 pub fn homology_exactness_triple_1() -> @kernel.Thm {
-  homology_exactness_triple_1_c.get()
+  thm_store.get("HOMOLOGY_EXACTNESS_TRIPLE_1")
 }
 
 ///|
@@ -12897,16 +12111,13 @@ fn step_254() -> Unit raise {
       })(x7154))
     })(x7155)(x7155)
   }), t7156), t7157), @tactics.ants_tac), t7163), t7164), t7165), t7166), @tactics.strip_tac), t7167), t7169), t7170), t7173), t7174), t7175), t7176), t7177), t7178)
-  homology_exactness_triple_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(t, s) → group_exactness((relative_homology_group((p, top, s)), relative_homology_group((p - int_of_num(1), subtopology(top, s), t)), relative_homology_group((p - int_of_num(1), top, t))), (hom_relboundary(p, (top, s, t)), hom_induced(p - int_of_num(1), (subtopology(top, s), t), (top, t), (x : A) => x)))"), t7179))
+  thm_store.set("HOMOLOGY_EXACTNESS_TRIPLE_2", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(t, s) → group_exactness((relative_homology_group((p, top, s)), relative_homology_group((p - int_of_num(1), subtopology(top, s), t)), relative_homology_group((p - int_of_num(1), top, t))), (hom_relboundary(p, (top, s, t)), hom_induced(p - int_of_num(1), (subtopology(top, s), t), (top, t), (x : A) => x)))"), t7179))
 }
-
-///|
-let homology_exactness_triple_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_EXACTNESS_TRIPLE_2")
 
 ///|
 /// `HOMOLOGY_EXACTNESS_TRIPLE_2`
 pub fn homology_exactness_triple_2() -> @kernel.Thm {
-  homology_exactness_triple_2_c.get()
+  thm_store.get("HOMOLOGY_EXACTNESS_TRIPLE_2")
 }
 
 ///|
@@ -13156,63 +12367,51 @@ fn step_255() -> Unit raise {
   let t7181 = @simp.rewrite_tac(@list.List([@grouptheory.group_image(), @grouptheory.group_kernel()]))
   let t7180 = @simp.rewrite_tac(@list.List([@grouptheory.group_exactness(), group_homomorphism_hom_relboundary(), group_homomorphism_hom_induced()]))
   let t7365 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7180), t7181), t7182), t7186), t7187), t7188), t7189), t7190), @tactics.conj_tac), t7209), t7210), @tactics.strip_tac), t7211), t7215), t7217), t7223), t7224), t7233), t7234), t7239), t7242), t7243), t7252), t7259), t7260), t7261), t7263), t7264), t7268), t7271), t7274), t7275), t7284), t7291), t7298), t7299), @tactics.ants_tac), t7314), t7317), t7318), t7327), t7334), t7341), t7342), @tactics.ants_tac), t7364)
-  homology_exactness_triple_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(t, s) → group_exactness((relative_homology_group((p, subtopology(top, s), t)), relative_homology_group((p, top, t)), relative_homology_group((p, top, s))), (hom_induced(p, (subtopology(top, s), t), (top, t), (x : A) => x), hom_induced(p, (top, t), (top, s), (x : A) => x)))"), t7365))
+  thm_store.set("HOMOLOGY_EXACTNESS_TRIPLE_3", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(t, s) → group_exactness((relative_homology_group((p, subtopology(top, s), t)), relative_homology_group((p, top, t)), relative_homology_group((p, top, s))), (hom_induced(p, (subtopology(top, s), t), (top, t), (x : A) => x), hom_induced(p, (top, t), (top, s), (x : A) => x)))"), t7365))
 }
-
-///|
-let homology_exactness_triple_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_EXACTNESS_TRIPLE_3")
 
 ///|
 /// `HOMOLOGY_EXACTNESS_TRIPLE_3`
 pub fn homology_exactness_triple_3() -> @kernel.Thm {
-  homology_exactness_triple_3_c.get()
+  thm_store.get("HOMOLOGY_EXACTNESS_TRIPLE_3")
 }
 
 ///|
 /// reduced_homology_group
 fn step_256() -> Unit raise {
-  reduced_homology_group_c.set(@pair.new_definition(@term_syntax.parse_term("(reduced_homology_group : ((Int, Topology[A])) -> Group[(Frag[((Num) -> Real) -> A]) -> Bool])(((p : Int), (top : Topology[A]))) == subgroup_generated(homology_group((p, top)), group_kernel((homology_group((p, top)), homology_group((p, discrete_topology({one})))), hom_induced(p, (top, {}), (discrete_topology({one}), {}), (x : A) => one)))")))
+  thm_store.set("reduced_homology_group", @pair.new_definition(@term_syntax.parse_term("(reduced_homology_group : ((Int, Topology[A])) -> Group[(Frag[((Num) -> Real) -> A]) -> Bool])(((p : Int), (top : Topology[A]))) == subgroup_generated(homology_group((p, top)), group_kernel((homology_group((p, top)), homology_group((p, discrete_topology({one})))), hom_induced(p, (top, {}), (discrete_topology({one}), {}), (x : A) => one)))")))
 }
-
-///|
-let reduced_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reduced_homology_group")
 
 ///|
 /// `reduced_homology_group`
 pub fn reduced_homology_group() -> @kernel.Thm {
-  reduced_homology_group_c.get()
+  thm_store.get("reduced_homology_group")
 }
 
 ///|
 /// GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP
 fn step_257() -> Unit raise {
   let t7366 = @simp.simp_tac(@list.List([reduced_homology_group(), @grouptheory.carrier_subgroup_generated_subgroup(), @grouptheory.subgroup_group_kernel(), group_homomorphism_hom_induced_empty(), @metric.continuous_map_const(), @metric.topspace_discrete_topology(), @sets.in_sing()]))
-  group_carrier_reduced_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], group_carrier(reduced_homology_group((p, top))) == group_kernel((homology_group((p, top)), homology_group((p, discrete_topology({one})))), hom_induced(p, (top, {}), (discrete_topology({one}), {}), (x : A) => one))"), t7366))
+  thm_store.set("GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], group_carrier(reduced_homology_group((p, top))) == group_kernel((homology_group((p, top)), homology_group((p, discrete_topology({one})))), hom_induced(p, (top, {}), (discrete_topology({one}), {}), (x : A) => one))"), t7366))
 }
-
-///|
-let group_carrier_reduced_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP")
 
 ///|
 /// `GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP`
 pub fn group_carrier_reduced_homology_group() -> @kernel.Thm {
-  group_carrier_reduced_homology_group_c.get()
+  thm_store.get("GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP")
 }
 
 ///|
 /// GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP_SUBSET
 fn step_258() -> Unit raise {
   let t7367 = @simp.rewrite_tac(@list.List([@grouptheory.group_carrier_subgroup_generated_subset(), reduced_homology_group()]))
-  group_carrier_reduced_homology_group_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], SUBSET(group_carrier(reduced_homology_group((p, top))), group_carrier(homology_group((p, top))))"), t7367))
+  thm_store.set("GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], SUBSET(group_carrier(reduced_homology_group((p, top))), group_carrier(homology_group((p, top))))"), t7367))
 }
-
-///|
-let group_carrier_reduced_homology_group_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP_SUBSET")
 
 ///|
 /// `GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP_SUBSET`
 pub fn group_carrier_reduced_homology_group_subset() -> @kernel.Thm {
-  group_carrier_reduced_homology_group_subset_c.get()
+  thm_store.get("GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP_SUBSET")
 }
 
 ///|
@@ -13226,16 +12425,13 @@ fn step_259() -> Unit raise {
   let t7369 = @tactics.match_mp_tac(@meson.meson(@list.List([@grouptheory.subgroup_generated_group_carrier()]), @term_syntax.parse_term("(s : (_) -> Bool) == group_carrier((G : Group[_])) → subgroup_generated(G, s) == G")))
   let t7368 = @simp.rewrite_tac(@list.List([reduced_homology_group()]))
   let t7375 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7368), t7369), t7370), t7371), t7372), t7373), t7374)
-  un_reduced_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], !(p == int_of_num(0)) → reduced_homology_group((p, top)) == homology_group((p, top))"), t7375))
+  thm_store.set("UN_REDUCED_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], !(p == int_of_num(0)) → reduced_homology_group((p, top)) == homology_group((p, top))"), t7375))
 }
-
-///|
-let un_reduced_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UN_REDUCED_HOMOLOGY_GROUP")
 
 ///|
 /// `UN_REDUCED_HOMOLOGY_GROUP`
 pub fn un_reduced_homology_group() -> @kernel.Thm {
-  un_reduced_homology_group_c.get()
+  thm_store.get("UN_REDUCED_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -13243,16 +12439,13 @@ pub fn un_reduced_homology_group() -> @kernel.Thm {
 fn step_260() -> Unit raise {
   let t7376 = @simp.rewrite_tac(@list.List([trivial_homology_group()]))
   let t7377 = @tactics.then_tac(@simp.simp_tac(@list.List([un_reduced_homology_group(), @int.int_lt_imp_ne()])), t7376)
-  trivial_reduced_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], p < int_of_num(0) → trivial_group(reduced_homology_group((p, top)))"), t7377))
+  thm_store.set("TRIVIAL_REDUCED_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], p < int_of_num(0) → trivial_group(reduced_homology_group((p, top)))"), t7377))
 }
-
-///|
-let trivial_reduced_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_REDUCED_HOMOLOGY_GROUP")
 
 ///|
 /// `TRIVIAL_REDUCED_HOMOLOGY_GROUP`
 pub fn trivial_reduced_homology_group() -> @kernel.Thm {
-  trivial_reduced_homology_group_c.get()
+  thm_store.get("TRIVIAL_REDUCED_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -13284,32 +12477,26 @@ fn step_261() -> Unit raise {
   }), t7382), t7383), t7384), t7385)])
   let t7378 = @class.asm_cases_tac(@term_syntax.parse_term("continuous_map(((top : Topology[A]), (top' : Topology[B])), (f : (A) -> B))"))
   let t7399 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7378), t7386), t7387), t7388), t7389), t7390), t7391), t7392), t7396), t7397), t7398)
-  group_homomorphism_hom_induced_reduced_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, group_homomorphism((reduced_homology_group((p, top)), reduced_homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t7399))
+  thm_store.set("GROUP_HOMOMORPHISM_HOM_INDUCED_REDUCED", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, group_homomorphism((reduced_homology_group((p, top)), reduced_homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t7399))
 }
-
-///|
-let group_homomorphism_hom_induced_reduced_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_HOMOMORPHISM_HOM_INDUCED_REDUCED")
 
 ///|
 /// `GROUP_HOMOMORPHISM_HOM_INDUCED_REDUCED`
 pub fn group_homomorphism_hom_induced_reduced() -> @kernel.Thm {
-  group_homomorphism_hom_induced_reduced_c.get()
+  thm_store.get("GROUP_HOMOMORPHISM_HOM_INDUCED_REDUCED")
 }
 
 ///|
 /// HOM_INDUCED_REDUCED
 fn step_262() -> Unit raise {
   let t7400 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@grouptheory.group_homomorphism(), @sets.subset(), @sets.forall_in_image()]))(group_homomorphism_hom_induced_reduced())]))
-  hom_induced_reduced_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[_], ∀ top' : Topology[_], ∀ f : (_) -> _, ∀ c : (Frag[((Num) -> Real) -> _]) -> Bool, IN(c, group_carrier(reduced_homology_group((p, top)))) → IN(hom_induced(p, (top, {}), (top', {}), f, c), group_carrier(reduced_homology_group((p, top'))))"), t7400))
+  thm_store.set("HOM_INDUCED_REDUCED", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[_], ∀ top' : Topology[_], ∀ f : (_) -> _, ∀ c : (Frag[((Num) -> Real) -> _]) -> Bool, IN(c, group_carrier(reduced_homology_group((p, top)))) → IN(hom_induced(p, (top, {}), (top', {}), f, c), group_carrier(reduced_homology_group((p, top'))))"), t7400))
 }
-
-///|
-let hom_induced_reduced_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOM_INDUCED_REDUCED")
 
 ///|
 /// `HOM_INDUCED_REDUCED`
 pub fn hom_induced_reduced() -> @kernel.Thm {
-  hom_induced_reduced_c.get()
+  thm_store.get("HOM_INDUCED_REDUCED")
 }
 
 ///|
@@ -13360,16 +12547,13 @@ fn step_263() -> Unit raise {
   let t7402 = @tactics.match_mp_tac(@grouptheory.group_homomorphism_into_subgroup())
   let t7401 = @simp.rewrite_tac(@list.List([reduced_homology_group()]))
   let t7439 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7401), t7402), t7403), t7404), t7405), @tactics.disch_tac), t7406), t7410), t7416), t7417), t7418), @tactics.ants_tac), t7424), t7427), t7430), t7431), t7434), @tactics.ants_tac), t7438)
-  group_homomorphism_hom_boundary_reduced_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_homomorphism((relative_homology_group((p, top, s)), reduced_homology_group((p - int_of_num(1), subtopology(top, s)))), hom_boundary(p, (top, s)))"), t7439))
+  thm_store.set("GROUP_HOMOMORPHISM_HOM_BOUNDARY_REDUCED", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_homomorphism((relative_homology_group((p, top, s)), reduced_homology_group((p - int_of_num(1), subtopology(top, s)))), hom_boundary(p, (top, s)))"), t7439))
 }
-
-///|
-let group_homomorphism_hom_boundary_reduced_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_HOMOMORPHISM_HOM_BOUNDARY_REDUCED")
 
 ///|
 /// `GROUP_HOMOMORPHISM_HOM_BOUNDARY_REDUCED`
 pub fn group_homomorphism_hom_boundary_reduced() -> @kernel.Thm {
-  group_homomorphism_hom_boundary_reduced_c.get()
+  thm_store.get("GROUP_HOMOMORPHISM_HOM_BOUNDARY_REDUCED")
 }
 
 ///|
@@ -13425,16 +12609,13 @@ fn step_264() -> Unit raise {
     }
   })))
   let t7477 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7446), @tactics.disch_tac), t7447), t7448), t7457), t7458), t7459), @tactics.conj_tac), t7463), t7464), @tactics.gen_tac), t7467), t7468), t7469), @tactics.binop_tac), t7470), t7474), @tactics.ap_thm_tac), t7475), t7476)
-  homotopy_equivalence_reduced_homology_group_isomorphisms_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && continuous_map((top', top), g) && homotopic_with((h : (A) -> A) => true, (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => true, (top', top'), o(f, g), I) → group_isomorphisms((reduced_homology_group((p, top)), reduced_homology_group((p, top'))), (hom_induced(p, (top, {}), (top', {}), f), hom_induced(p, (top', {}), (top, {}), g)))"), t7477))
+  thm_store.set("HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISMS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && continuous_map((top', top), g) && homotopic_with((h : (A) -> A) => true, (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => true, (top', top'), o(f, g), I) → group_isomorphisms((reduced_homology_group((p, top)), reduced_homology_group((p, top'))), (hom_induced(p, (top, {}), (top', {}), f), hom_induced(p, (top', {}), (top, {}), g)))"), t7477))
 }
-
-///|
-let homotopy_equivalence_reduced_homology_group_isomorphisms_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISMS")
 
 ///|
 /// `HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISMS`
 pub fn homotopy_equivalence_reduced_homology_group_isomorphisms() -> @kernel.Thm {
-  homotopy_equivalence_reduced_homology_group_isomorphisms_c.get()
+  thm_store.get("HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISMS")
 }
 
 ///|
@@ -13444,16 +12625,13 @@ fn step_265() -> Unit raise {
   let t7479 = @tactics.exists_tac(@term_syntax.parse_term("hom_induced((p : Int), ((top' : Topology[B]), {}), ((top : Topology[A]), {}), (g : (B) -> A))"))
   let t7478 = @simp.rewrite_tac(@list.List([@grouptheory.group_isomorphism()]))
   let t7481 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7478), t7479), t7480)
-  homotopy_equivalence_reduced_homology_group_isomorphism_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && continuous_map((top', top), g) && homotopic_with((h : (A) -> A) => true, (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => true, (top', top'), o(f, g), I) → group_isomorphism((reduced_homology_group((p, top)), reduced_homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t7481))
+  thm_store.set("HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISM", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, ∀ g : (B) -> A, continuous_map((top, top'), f) && continuous_map((top', top), g) && homotopic_with((h : (A) -> A) => true, (top, top), o(g, f), I) && homotopic_with((k : (B) -> B) => true, (top', top'), o(f, g), I) → group_isomorphism((reduced_homology_group((p, top)), reduced_homology_group((p, top'))), hom_induced(p, (top, {}), (top', {}), f))"), t7481))
 }
-
-///|
-let homotopy_equivalence_reduced_homology_group_isomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISM")
 
 ///|
 /// `HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISM`
 pub fn homotopy_equivalence_reduced_homology_group_isomorphism() -> @kernel.Thm {
-  homotopy_equivalence_reduced_homology_group_isomorphism_c.get()
+  thm_store.get("HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISM")
 }
 
 ///|
@@ -13467,48 +12645,39 @@ fn step_266() -> Unit raise {
   let t7484 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t7483]))
   let t7482 = @simp.rewrite_tac(@list.List([@metric.homotopy_equivalent_space(), @theorems.left_imp_exists_thm()]))
   let t7489 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7482), t7484), @tactics.strip_tac), t7485), t7486), t7487), t7488)
-  homotopy_equivalent_space_imp_isomorphic_reduced_homology_groups_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], homotopy_equivalent_space(top, top') → isomorphic_group(reduced_homology_group((p, top)), reduced_homology_group((p, top')))"), t7489))
+  thm_store.set("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], homotopy_equivalent_space(top, top') → isomorphic_group(reduced_homology_group((p, top)), reduced_homology_group((p, top')))"), t7489))
 }
-
-///|
-let homotopy_equivalent_space_imp_isomorphic_reduced_homology_groups_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS")
 
 ///|
 /// `HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS`
 pub fn homotopy_equivalent_space_imp_isomorphic_reduced_homology_groups() -> @kernel.Thm {
-  homotopy_equivalent_space_imp_isomorphic_reduced_homology_groups_c.get()
+  thm_store.get("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS")
 }
 
 ///|
 /// HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS
 fn step_267() -> Unit raise {
   let t7490 = @simp.simp_tac(@list.List([homotopy_equivalent_space_imp_isomorphic_reduced_homology_groups(), @metric.homeomorphic_imp_homotopy_equivalent_space()]))
-  homeomorphic_space_imp_isomorphic_reduced_homology_groups_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], homeomorphic_space(top, top') → isomorphic_group(reduced_homology_group((p, top)), reduced_homology_group((p, top')))"), t7490))
+  thm_store.set("HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], homeomorphic_space(top, top') → isomorphic_group(reduced_homology_group((p, top)), reduced_homology_group((p, top')))"), t7490))
 }
-
-///|
-let homeomorphic_space_imp_isomorphic_reduced_homology_groups_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS")
 
 ///|
 /// `HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS`
 pub fn homeomorphic_space_imp_isomorphic_reduced_homology_groups() -> @kernel.Thm {
-  homeomorphic_space_imp_isomorphic_reduced_homology_groups_c.get()
+  thm_store.get("HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS")
 }
 
 ///|
 /// TRIVIAL_REDUCED_HOMOLOGY_GROUP_EMPTY
 fn step_268() -> Unit raise {
   let t7491 = @simp.simp_tac(@list.List([reduced_homology_group(), @grouptheory.trivial_group_subgroup_generated(), trivial_homology_group_empty()]))
-  trivial_reduced_homology_group_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], topspace(top) == {} → trivial_group(reduced_homology_group((p, top)))"), t7491))
+  thm_store.set("TRIVIAL_REDUCED_HOMOLOGY_GROUP_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], topspace(top) == {} → trivial_group(reduced_homology_group((p, top)))"), t7491))
 }
-
-///|
-let trivial_reduced_homology_group_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_REDUCED_HOMOLOGY_GROUP_EMPTY")
 
 ///|
 /// `TRIVIAL_REDUCED_HOMOLOGY_GROUP_EMPTY`
 pub fn trivial_reduced_homology_group_empty() -> @kernel.Thm {
-  trivial_reduced_homology_group_empty_c.get()
+  thm_store.get("TRIVIAL_REDUCED_HOMOLOGY_GROUP_EMPTY")
 }
 
 ///|
@@ -13523,16 +12692,13 @@ fn step_269() -> Unit raise {
   let t7493 = @tactics.match_mp_tac(@grouptheory.trivial_group_subgroup_generated_trivial())
   let t7492 = @simp.rewrite_tac(@list.List([reduced_homology_group()]))
   let t7500 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7492), t7493), t7494), t7495), t7496), t7497), t7498), t7499)
-  homology_dimension_reduced_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ a : A, topspace(top) == {a} → trivial_group(reduced_homology_group((p, top)))"), t7500))
+  thm_store.set("HOMOLOGY_DIMENSION_REDUCED", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ a : A, topspace(top) == {a} → trivial_group(reduced_homology_group((p, top)))"), t7500))
 }
-
-///|
-let homology_dimension_reduced_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_DIMENSION_REDUCED")
 
 ///|
 /// `HOMOLOGY_DIMENSION_REDUCED`
 pub fn homology_dimension_reduced() -> @kernel.Thm {
-  homology_dimension_reduced_c.get()
+  thm_store.get("HOMOLOGY_DIMENSION_REDUCED")
 }
 
 ///|
@@ -13567,16 +12733,13 @@ fn step_270() -> Unit raise {
   }))
   let t7501 = @simp.rewrite_tac(@list.List([@metric.contractible_eq_homotopy_equivalent_singleton_subtopology()]))
   let t7523 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7501), t7505), t7506), t7507), t7518), t7519), t7520), t7521), t7522)
-  trivial_reduced_homology_group_contractible_space_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], contractible_space(top) → trivial_group(reduced_homology_group((p, top)))"), t7523))
+  thm_store.set("TRIVIAL_REDUCED_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], contractible_space(top) → trivial_group(reduced_homology_group((p, top)))"), t7523))
 }
-
-///|
-let trivial_reduced_homology_group_contractible_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_REDUCED_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE")
 
 ///|
 /// `TRIVIAL_REDUCED_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE`
 pub fn trivial_reduced_homology_group_contractible_space() -> @kernel.Thm {
-  trivial_reduced_homology_group_contractible_space_c.get()
+  thm_store.get("TRIVIAL_REDUCED_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE")
 }
 
 ///|
@@ -13776,16 +12939,13 @@ fn step_271() -> Unit raise {
   let t7526 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("(INTER((s : (_) -> Bool), (t : (_) -> Bool)) == s) == SUBSET(s, t)"))]))
   let t7525 = @simp.simp_tac(@list.List([reduced_homology_group(), @grouptheory.group_image_from_subgroup_generated(), @grouptheory.subgroup_group_kernel(), group_homomorphism_hom_induced_empty(), @metric.continuous_map_const(), @metric.topspace_discrete_topology(), @sets.in_sing()]))
   let t7673 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7525), t7526), t7527), t7528), t7535), t7536), t7537), @tactics.disch_tac), t7538), @tactics.disch_tac), t7539), t7543), t7547), t7553), t7559), t7565), t7571), t7572), t7573), t7574), t7575), t7576), t7577), t7578), t7672)
-  group_image_reduced_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, !(INTER(topspace(top), s) == {}) → group_image((reduced_homology_group((p, top)), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x)) == group_image((homology_group((p, top)), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x))"), t7673))
+  thm_store.set("GROUP_IMAGE_REDUCED_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, !(INTER(topspace(top), s) == {}) → group_image((reduced_homology_group((p, top)), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x)) == group_image((homology_group((p, top)), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x))"), t7673))
 }
-
-///|
-let group_image_reduced_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_IMAGE_REDUCED_HOMOLOGY_GROUP")
 
 ///|
 /// `GROUP_IMAGE_REDUCED_HOMOLOGY_GROUP`
 pub fn group_image_reduced_homology_group() -> @kernel.Thm {
-  group_image_reduced_homology_group_c.get()
+  thm_store.get("GROUP_IMAGE_REDUCED_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -13816,16 +12976,13 @@ fn step_272() -> Unit raise {
   let t7677 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([reduced_homology_group()])), t7675), t7676), @tactics.all_tac])
   let t7674 = @tactics.repeat_tac(@tactics.strip_tac)
   let t7693 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@grouptheory.group_exactness(), group_homomorphism_hom_boundary_reduced()])), t7674), t7677), t7678), t7679), t7682), t7683), t7690), t7691), t7692)
-  homology_exactness_reduced_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, !(INTER(topspace(top), s) == {}) → group_exactness((reduced_homology_group((p, top)), relative_homology_group((p, top, s)), reduced_homology_group((p - int_of_num(1), subtopology(top, s)))), (hom_induced(p, (top, {}), (top, s), (x : A) => x), hom_boundary(p, (top, s))))"), t7693))
+  thm_store.set("HOMOLOGY_EXACTNESS_REDUCED_1", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, !(INTER(topspace(top), s) == {}) → group_exactness((reduced_homology_group((p, top)), relative_homology_group((p, top, s)), reduced_homology_group((p - int_of_num(1), subtopology(top, s)))), (hom_induced(p, (top, {}), (top, s), (x : A) => x), hom_boundary(p, (top, s))))"), t7693))
 }
-
-///|
-let homology_exactness_reduced_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_EXACTNESS_REDUCED_1")
 
 ///|
 /// `HOMOLOGY_EXACTNESS_REDUCED_1`
 pub fn homology_exactness_reduced_1() -> @kernel.Thm {
-  homology_exactness_reduced_1_c.get()
+  thm_store.get("HOMOLOGY_EXACTNESS_REDUCED_1")
 }
 
 ///|
@@ -13873,16 +13030,13 @@ fn step_273() -> Unit raise {
   let t7695 = @simp.rewrite_tac(@list.List([group_homomorphism_hom_induced_reduced()]))
   let t7694 = @tactics.repeat_tac(@tactics.gen_tac)
   let t7725 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@grouptheory.group_exactness(), group_homomorphism_hom_boundary_reduced()])), t7694), t7695), t7696), t7697), t7700), t7701), t7708), t7709), t7713), t7714), t7717), t7718), t7723), t7724)
-  homology_exactness_reduced_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_exactness((relative_homology_group((p, top, s)), reduced_homology_group((p - int_of_num(1), subtopology(top, s))), reduced_homology_group((p - int_of_num(1), top))), (hom_boundary(p, (top, s)), hom_induced(p - int_of_num(1), (subtopology(top, s), {}), (top, {}), (x : A) => x)))"), t7725))
+  thm_store.set("HOMOLOGY_EXACTNESS_REDUCED_2", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_exactness((relative_homology_group((p, top, s)), reduced_homology_group((p - int_of_num(1), subtopology(top, s))), reduced_homology_group((p - int_of_num(1), top))), (hom_boundary(p, (top, s)), hom_induced(p - int_of_num(1), (subtopology(top, s), {}), (top, {}), (x : A) => x)))"), t7725))
 }
-
-///|
-let homology_exactness_reduced_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_EXACTNESS_REDUCED_2")
 
 ///|
 /// `HOMOLOGY_EXACTNESS_REDUCED_2`
 pub fn homology_exactness_reduced_2() -> @kernel.Thm {
-  homology_exactness_reduced_2_c.get()
+  thm_store.get("HOMOLOGY_EXACTNESS_REDUCED_2")
 }
 
 ///|
@@ -13977,16 +13131,13 @@ fn step_274() -> Unit raise {
       })(x7785))
     })(x7786)(x7786)
   }), t7787), t7788), t7789), t7790)
-  homology_exactness_reduced_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_exactness((reduced_homology_group((p, subtopology(top, s))), reduced_homology_group((p, top)), relative_homology_group((p, top, s))), (hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x), hom_induced(p, (top, {}), (top, s), (x : A) => x)))"), t7791))
+  thm_store.set("HOMOLOGY_EXACTNESS_REDUCED_3", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, group_exactness((reduced_homology_group((p, subtopology(top, s))), reduced_homology_group((p, top)), relative_homology_group((p, top, s))), (hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x), hom_induced(p, (top, {}), (top, s), (x : A) => x)))"), t7791))
 }
-
-///|
-let homology_exactness_reduced_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOLOGY_EXACTNESS_REDUCED_3")
 
 ///|
 /// `HOMOLOGY_EXACTNESS_REDUCED_3`
 pub fn homology_exactness_reduced_3() -> @kernel.Thm {
-  homology_exactness_reduced_3_c.get()
+  thm_store.get("HOMOLOGY_EXACTNESS_REDUCED_3")
 }
 
 ///|
@@ -14004,16 +13155,13 @@ fn step_275() -> Unit raise {
   let t7797 = @term_syntax.parse_term("hom_boundary((p : Int), ((top : Topology[A]), (s : (A) -> Bool)))")
   let t7798 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("hom_induced((p : Int), ((top : Topology[A]), {}), (top, (s : (A) -> Bool)), (x : A) => x)"), t7797, t7796, t7795, t7794, t7793, t7792]), @grouptheory.very_short_exact_sequence()))
   let t7803 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7798), t7799), t7800), t7801), t7802)
-  group_isomorphism_relative_homology_of_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(top) && !(INTER(topspace(top), s) == {}) → group_isomorphism((relative_homology_group((p, top, s)), reduced_homology_group((p - int_of_num(1), subtopology(top, s)))), hom_boundary(p, (top, s)))"), t7803))
+  thm_store.set("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(top) && !(INTER(topspace(top), s) == {}) → group_isomorphism((relative_homology_group((p, top, s)), reduced_homology_group((p - int_of_num(1), subtopology(top, s)))), hom_boundary(p, (top, s)))"), t7803))
 }
-
-///|
-let group_isomorphism_relative_homology_of_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE")
 
 ///|
 /// `GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE`
 pub fn group_isomorphism_relative_homology_of_contractible() -> @kernel.Thm {
-  group_isomorphism_relative_homology_of_contractible_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE")
 }
 
 ///|
@@ -14034,16 +13182,13 @@ fn step_276() -> Unit raise {
     })(t7810(x7811))
   })
   let t7815 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7812), t7813), t7814)
-  isomorphic_group_relative_homology_of_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(top) && !(INTER(topspace(top), s) == {}) → isomorphic_group(relative_homology_group((p, top, s)), reduced_homology_group((p - int_of_num(1), subtopology(top, s))))"), t7815))
+  thm_store.set("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(top) && !(INTER(topspace(top), s) == {}) → isomorphic_group(relative_homology_group((p, top, s)), reduced_homology_group((p - int_of_num(1), subtopology(top, s))))"), t7815))
 }
-
-///|
-let isomorphic_group_relative_homology_of_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE")
 
 ///|
 /// `ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE`
 pub fn isomorphic_group_relative_homology_of_contractible() -> @kernel.Thm {
-  isomorphic_group_relative_homology_of_contractible_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE")
 }
 
 ///|
@@ -14064,16 +13209,13 @@ fn step_277() -> Unit raise {
   })
   let t7816 = @simp.once_rewrite_tac(@list.List([@grouptheory.isomorphic_group_sym()]))
   let t7827 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7816), t7825), t7826)
-  isomorphic_group_reduced_homology_of_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(top) && !(INTER(topspace(top), s) == {}) → isomorphic_group(reduced_homology_group((p, subtopology(top, s))), relative_homology_group((p + int_of_num(1), top, s)))"), t7827))
+  thm_store.set("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_OF_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(top) && !(INTER(topspace(top), s) == {}) → isomorphic_group(reduced_homology_group((p, subtopology(top, s))), relative_homology_group((p + int_of_num(1), top, s)))"), t7827))
 }
-
-///|
-let isomorphic_group_reduced_homology_of_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_OF_CONTRACTIBLE")
 
 ///|
 /// `ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_OF_CONTRACTIBLE`
 pub fn isomorphic_group_reduced_homology_of_contractible() -> @kernel.Thm {
-  isomorphic_group_reduced_homology_of_contractible_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_OF_CONTRACTIBLE")
 }
 
 ///|
@@ -14091,16 +13233,13 @@ fn step_278() -> Unit raise {
   let t7833 = @term_syntax.parse_term("hom_induced((p : Int), ((top : Topology[A]), {}), (top, (s : (A) -> Bool)), (x : A) => x)")
   let t7834 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("hom_induced((p : Int), (subtopology((top : Topology[A]), (s : (A) -> Bool)), {}), (top, {}), (x : A) => x)"), t7833, t7832, t7831, t7830, t7829, t7828]), @grouptheory.very_short_exact_sequence()))
   let t7839 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7834), t7835), t7836), t7837), t7838)
-  group_isomorphism_reduced_homology_by_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(subtopology(top, s)) && !(INTER(topspace(top), s) == {}) → group_isomorphism((reduced_homology_group((p, top)), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x))"), t7839))
+  thm_store.set("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_BY_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(subtopology(top, s)) && !(INTER(topspace(top), s) == {}) → group_isomorphism((reduced_homology_group((p, top)), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x))"), t7839))
 }
-
-///|
-let group_isomorphism_reduced_homology_by_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_BY_CONTRACTIBLE")
 
 ///|
 /// `GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_BY_CONTRACTIBLE`
 pub fn group_isomorphism_reduced_homology_by_contractible() -> @kernel.Thm {
-  group_isomorphism_reduced_homology_by_contractible_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_BY_CONTRACTIBLE")
 }
 
 ///|
@@ -14121,16 +13260,13 @@ fn step_279() -> Unit raise {
     })(t7846(x7847))
   })
   let t7851 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7848), t7849), t7850)
-  isomorphic_group_reduced_homology_by_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(subtopology(top, s)) && !(INTER(topspace(top), s) == {}) → isomorphic_group(reduced_homology_group((p, top)), relative_homology_group((p, top, s)))"), t7851))
+  thm_store.set("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(subtopology(top, s)) && !(INTER(topspace(top), s) == {}) → isomorphic_group(reduced_homology_group((p, top)), relative_homology_group((p, top, s)))"), t7851))
 }
-
-///|
-let isomorphic_group_reduced_homology_by_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_CONTRACTIBLE")
 
 ///|
 /// `ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_CONTRACTIBLE`
 pub fn isomorphic_group_reduced_homology_by_contractible() -> @kernel.Thm {
-  isomorphic_group_reduced_homology_by_contractible_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_CONTRACTIBLE")
 }
 
 ///|
@@ -14138,16 +13274,13 @@ pub fn isomorphic_group_reduced_homology_by_contractible() -> @kernel.Thm {
 fn step_280() -> Unit raise {
   let t7852 = @simp.rewrite_tac(@list.List([isomorphic_group_reduced_homology_by_contractible()]))
   let t7853 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@grouptheory.isomorphic_group_sym()])), t7852)
-  isomorphic_group_relative_homology_by_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(subtopology(top, s)) && !(INTER(topspace(top), s) == {}) → isomorphic_group(relative_homology_group((p, top, s)), reduced_homology_group((p, top)))"), t7853))
+  thm_store.set("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(subtopology(top, s)) && !(INTER(topspace(top), s) == {}) → isomorphic_group(relative_homology_group((p, top, s)), reduced_homology_group((p, top)))"), t7853))
 }
-
-///|
-let isomorphic_group_relative_homology_by_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_CONTRACTIBLE")
 
 ///|
 /// `ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_CONTRACTIBLE`
 pub fn isomorphic_group_relative_homology_by_contractible() -> @kernel.Thm {
-  isomorphic_group_relative_homology_by_contractible_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_CONTRACTIBLE")
 }
 
 ///|
@@ -14157,16 +13290,13 @@ fn step_281() -> Unit raise {
   let t7855 = @simp.rewrite_tac(@list.List([@metric.contractible_space_subtopology_sing()]))
   let t7854 = @tactics.match_mp_tac(isomorphic_group_reduced_homology_by_contractible())
   let t7857 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7854), t7855), t7856)
-  isomorphic_group_reduced_homology_by_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ a : A, IN(a, topspace(top)) → isomorphic_group(reduced_homology_group((p, top)), relative_homology_group((p, top, {a})))"), t7857))
+  thm_store.set("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_SING", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ a : A, IN(a, topspace(top)) → isomorphic_group(reduced_homology_group((p, top)), relative_homology_group((p, top, {a})))"), t7857))
 }
-
-///|
-let isomorphic_group_reduced_homology_by_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_SING")
 
 ///|
 /// `ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_SING`
 pub fn isomorphic_group_reduced_homology_by_sing() -> @kernel.Thm {
-  isomorphic_group_reduced_homology_by_sing_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_SING")
 }
 
 ///|
@@ -14174,16 +13304,13 @@ pub fn isomorphic_group_reduced_homology_by_sing() -> @kernel.Thm {
 fn step_282() -> Unit raise {
   let t7858 = @simp.rewrite_tac(@list.List([isomorphic_group_reduced_homology_by_sing()]))
   let t7859 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@grouptheory.isomorphic_group_sym()])), t7858)
-  isomorphic_group_relative_homology_by_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ a : A, IN(a, topspace(top)) → isomorphic_group(relative_homology_group((p, top, {a})), reduced_homology_group((p, top)))"), t7859))
+  thm_store.set("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_SING", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ a : A, IN(a, topspace(top)) → isomorphic_group(relative_homology_group((p, top, {a})), reduced_homology_group((p, top)))"), t7859))
 }
-
-///|
-let isomorphic_group_relative_homology_by_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_SING")
 
 ///|
 /// `ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_SING`
 pub fn isomorphic_group_relative_homology_by_sing() -> @kernel.Thm {
-  isomorphic_group_relative_homology_by_sing_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_SING")
 }
 
 ///|
@@ -14208,16 +13335,13 @@ fn step_283() -> Unit raise {
   let t7860 = @term_syntax.parse_term("relative_homology_group(((p : Int), subtopology((top : Topology[A]), {(a : A), (b : A)}), {b}))")
   let t7861 = @tactics.trans_tac(@grouptheory.isomorphic_group_trans())(t7860)
   let t7878 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7861), @tactics.conj_tac), t7877)
-  reduced_homology_group_pair_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ a : A, ∀ b : A, t1_space(top) && IN(a, topspace(top)) && IN(b, topspace(top)) && !(a == b) → isomorphic_group(reduced_homology_group((p, subtopology(top, {a, b}))), homology_group((p, subtopology(top, {a}))))"), t7878))
+  thm_store.set("REDUCED_HOMOLOGY_GROUP_PAIR", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ a : A, ∀ b : A, t1_space(top) && IN(a, topspace(top)) && IN(b, topspace(top)) && !(a == b) → isomorphic_group(reduced_homology_group((p, subtopology(top, {a, b}))), homology_group((p, subtopology(top, {a}))))"), t7878))
 }
-
-///|
-let reduced_homology_group_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REDUCED_HOMOLOGY_GROUP_PAIR")
 
 ///|
 /// `REDUCED_HOMOLOGY_GROUP_PAIR`
 pub fn reduced_homology_group_pair() -> @kernel.Thm {
-  reduced_homology_group_pair_c.get()
+  thm_store.get("REDUCED_HOMOLOGY_GROUP_PAIR")
 }
 
 ///|
@@ -14231,16 +13355,13 @@ fn step_284() -> Unit raise {
   let t7880 = @tactics.match_mp_tac(homotopy_equivalence_relative_homology_group_isomorphisms())
   let t7879 = @tactics.repeat_tac(@tactics.strip_tac)
   let t7886 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@metric.retraction_maps()])), t7879), t7880), t7881), t7882), t7883), @tactics.conj_tac), t7885)
-  deformation_retraction_relative_homology_group_isomorphisms_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ u : (A) -> Bool, ∀ v : (B) -> Bool, ∀ r : (A) -> B, ∀ s : (B) -> A, retraction_maps((top, top'), (r, s)) && SUBSET(IMAGE(r, u), v) && SUBSET(IMAGE(s, v), u) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), o(s, r), I) → group_isomorphisms((relative_homology_group((p, top, u)), relative_homology_group((p, top', v))), (hom_induced(p, (top, u), (top', v), r), hom_induced(p, (top', v), (top, u), s)))"), t7886))
+  thm_store.set("DEFORMATION_RETRACTION_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ u : (A) -> Bool, ∀ v : (B) -> Bool, ∀ r : (A) -> B, ∀ s : (B) -> A, retraction_maps((top, top'), (r, s)) && SUBSET(IMAGE(r, u), v) && SUBSET(IMAGE(s, v), u) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), o(s, r), I) → group_isomorphisms((relative_homology_group((p, top, u)), relative_homology_group((p, top', v))), (hom_induced(p, (top, u), (top', v), r), hom_induced(p, (top', v), (top, u), s)))"), t7886))
 }
-
-///|
-let deformation_retraction_relative_homology_group_isomorphisms_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFORMATION_RETRACTION_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS")
 
 ///|
 /// `DEFORMATION_RETRACTION_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS`
 pub fn deformation_retraction_relative_homology_group_isomorphisms() -> @kernel.Thm {
-  deformation_retraction_relative_homology_group_isomorphisms_c.get()
+  thm_store.get("DEFORMATION_RETRACTION_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS")
 }
 
 ///|
@@ -14250,16 +13371,13 @@ fn step_285() -> Unit raise {
   let t7888 = @tactics.match_mp_tac(deformation_retraction_relative_homology_group_isomorphisms())
   let t7887 = @simp.rewrite_tac(@list.List([@equal.gsym(@trivia.i_def())]))
   let t7890 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7887), t7888), t7889)
-  deformation_retract_relative_homology_group_isomorphisms_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[A], ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ r : (A) -> A, retraction_maps((top, top'), (r, I)) && SUBSET(v, u) && SUBSET(IMAGE(r, u), v) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), r, I) → group_isomorphisms((relative_homology_group((p, top, u)), relative_homology_group((p, top', v))), (hom_induced(p, (top, u), (top', v), r), hom_induced(p, (top', v), (top, u), (x : A) => x)))"), t7890))
+  thm_store.set("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[A], ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ r : (A) -> A, retraction_maps((top, top'), (r, I)) && SUBSET(v, u) && SUBSET(IMAGE(r, u), v) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), r, I) → group_isomorphisms((relative_homology_group((p, top, u)), relative_homology_group((p, top', v))), (hom_induced(p, (top, u), (top', v), r), hom_induced(p, (top', v), (top, u), (x : A) => x)))"), t7890))
 }
-
-///|
-let deformation_retract_relative_homology_group_isomorphisms_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS")
 
 ///|
 /// `DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS`
 pub fn deformation_retract_relative_homology_group_isomorphisms() -> @kernel.Thm {
-  deformation_retract_relative_homology_group_isomorphisms_c.get()
+  thm_store.get("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS")
 }
 
 ///|
@@ -14279,16 +13397,13 @@ fn step_286() -> Unit raise {
     })(t7897(x7898))
   })
   let t7901 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7899), t7900)
-  deformation_retract_relative_homology_group_isomorphism_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[A], ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ r : (A) -> A, retraction_maps((top, top'), (r, I)) && SUBSET(v, u) && SUBSET(IMAGE(r, u), v) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), r, I) → group_isomorphism((relative_homology_group((p, top, u)), relative_homology_group((p, top', v))), hom_induced(p, (top, u), (top', v), r))"), t7901))
+  thm_store.set("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[A], ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ r : (A) -> A, retraction_maps((top, top'), (r, I)) && SUBSET(v, u) && SUBSET(IMAGE(r, u), v) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), r, I) → group_isomorphism((relative_homology_group((p, top, u)), relative_homology_group((p, top', v))), hom_induced(p, (top, u), (top', v), r))"), t7901))
 }
-
-///|
-let deformation_retract_relative_homology_group_isomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM")
 
 ///|
 /// `DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM`
 pub fn deformation_retract_relative_homology_group_isomorphism() -> @kernel.Thm {
-  deformation_retract_relative_homology_group_isomorphism_c.get()
+  thm_store.get("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM")
 }
 
 ///|
@@ -14308,16 +13423,13 @@ fn step_287() -> Unit raise {
     })(t7908(x7909))
   })
   let t7912 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7910), t7911)
-  deformation_retract_relative_homology_group_isomorphism_id_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[A], ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ r : (A) -> A, retraction_maps((top, top'), (r, I)) && SUBSET(v, u) && SUBSET(IMAGE(r, u), v) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), r, I) → group_isomorphism((relative_homology_group((p, top', v)), relative_homology_group((p, top, u))), hom_induced(p, (top', v), (top, u), (x : A) => x))"), t7912))
+  thm_store.set("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM_ID", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[A], ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ r : (A) -> A, retraction_maps((top, top'), (r, I)) && SUBSET(v, u) && SUBSET(IMAGE(r, u), v) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), r, I) → group_isomorphism((relative_homology_group((p, top', v)), relative_homology_group((p, top, u))), hom_induced(p, (top', v), (top, u), (x : A) => x))"), t7912))
 }
-
-///|
-let deformation_retract_relative_homology_group_isomorphism_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM_ID")
 
 ///|
 /// `DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM_ID`
 pub fn deformation_retract_relative_homology_group_isomorphism_id() -> @kernel.Thm {
-  deformation_retract_relative_homology_group_isomorphism_id_c.get()
+  thm_store.get("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM_ID")
 }
 
 ///|
@@ -14338,16 +13450,13 @@ fn step_288() -> Unit raise {
     })(t7919(x7920))
   })
   let t7924 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7921), t7922), t7923)
-  deformation_retraction_imp_isomorphic_relative_homology_groups_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ u : (A) -> Bool, ∀ v : (B) -> Bool, ∀ r : (A) -> B, ∀ s : (B) -> A, retraction_maps((top, top'), (r, s)) && SUBSET(IMAGE(r, u), v) && SUBSET(IMAGE(s, v), u) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), o(s, r), I) → isomorphic_group(relative_homology_group((p, top, u)), relative_homology_group((p, top', v)))"), t7924))
+  thm_store.set("DEFORMATION_RETRACTION_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ u : (A) -> Bool, ∀ v : (B) -> Bool, ∀ r : (A) -> B, ∀ s : (B) -> A, retraction_maps((top, top'), (r, s)) && SUBSET(IMAGE(r, u), v) && SUBSET(IMAGE(s, v), u) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), o(s, r), I) → isomorphic_group(relative_homology_group((p, top, u)), relative_homology_group((p, top', v)))"), t7924))
 }
-
-///|
-let deformation_retraction_imp_isomorphic_relative_homology_groups_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFORMATION_RETRACTION_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS")
 
 ///|
 /// `DEFORMATION_RETRACTION_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS`
 pub fn deformation_retraction_imp_isomorphic_relative_homology_groups() -> @kernel.Thm {
-  deformation_retraction_imp_isomorphic_relative_homology_groups_c.get()
+  thm_store.get("DEFORMATION_RETRACTION_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS")
 }
 
 ///|
@@ -14358,16 +13467,13 @@ fn step_289() -> Unit raise {
   let t7926 = @tactics.match_mp_tac(deformation_retraction_imp_isomorphic_relative_homology_groups())
   let t7925 = @simp.rewrite_tac(@list.List([homology_group()]))
   let t7929 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7925), t7926), t7927), t7928)
-  deformation_retraction_imp_isomorphic_homology_groups_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ r : (A) -> B, ∀ s : (B) -> A, retraction_maps((top, top'), (r, s)) && homotopic_with((h : (A) -> A) => true, (top, top), o(s, r), I) → isomorphic_group(homology_group((p, top)), homology_group((p, top')))"), t7929))
+  thm_store.set("DEFORMATION_RETRACTION_IMP_ISOMORPHIC_HOMOLOGY_GROUPS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[B], ∀ r : (A) -> B, ∀ s : (B) -> A, retraction_maps((top, top'), (r, s)) && homotopic_with((h : (A) -> A) => true, (top, top), o(s, r), I) → isomorphic_group(homology_group((p, top)), homology_group((p, top')))"), t7929))
 }
-
-///|
-let deformation_retraction_imp_isomorphic_homology_groups_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFORMATION_RETRACTION_IMP_ISOMORPHIC_HOMOLOGY_GROUPS")
 
 ///|
 /// `DEFORMATION_RETRACTION_IMP_ISOMORPHIC_HOMOLOGY_GROUPS`
 pub fn deformation_retraction_imp_isomorphic_homology_groups() -> @kernel.Thm {
-  deformation_retraction_imp_isomorphic_homology_groups_c.get()
+  thm_store.get("DEFORMATION_RETRACTION_IMP_ISOMORPHIC_HOMOLOGY_GROUPS")
 }
 
 ///|
@@ -14388,16 +13494,13 @@ fn step_290() -> Unit raise {
     })(t7936(x7937))
   })
   let t7941 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7938), t7939), t7940)
-  deformation_retract_imp_isomorphic_relative_homology_groups_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[A], ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ r : (A) -> A, retraction_maps((top, top'), (r, I)) && SUBSET(v, u) && SUBSET(IMAGE(r, u), v) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), r, I) → isomorphic_group(relative_homology_group((p, top, u)), relative_homology_group((p, top', v)))"), t7941))
+  thm_store.set("DEFORMATION_RETRACT_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[A], ∀ u : (A) -> Bool, ∀ v : (A) -> Bool, ∀ r : (A) -> A, retraction_maps((top, top'), (r, I)) && SUBSET(v, u) && SUBSET(IMAGE(r, u), v) && homotopic_with((h : (A) -> A) => SUBSET(IMAGE(h, u), u), (top, top), r, I) → isomorphic_group(relative_homology_group((p, top, u)), relative_homology_group((p, top', v)))"), t7941))
 }
-
-///|
-let deformation_retract_imp_isomorphic_relative_homology_groups_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFORMATION_RETRACT_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS")
 
 ///|
 /// `DEFORMATION_RETRACT_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS`
 pub fn deformation_retract_imp_isomorphic_relative_homology_groups() -> @kernel.Thm {
-  deformation_retract_imp_isomorphic_relative_homology_groups_c.get()
+  thm_store.get("DEFORMATION_RETRACT_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS")
 }
 
 ///|
@@ -14408,16 +13511,13 @@ fn step_291() -> Unit raise {
   let t7943 = @tactics.match_mp_tac(deformation_retract_imp_isomorphic_relative_homology_groups())
   let t7942 = @simp.rewrite_tac(@list.List([homology_group()]))
   let t7946 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7942), t7943), t7944), t7945)
-  deformation_retract_imp_isomorphic_homology_groups_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[A], ∀ r : (A) -> A, retraction_maps((top, top'), (r, I)) && homotopic_with((h : (A) -> A) => true, (top, top), r, I) → isomorphic_group(homology_group((p, top)), homology_group((p, top')))"), t7946))
+  thm_store.set("DEFORMATION_RETRACT_IMP_ISOMORPHIC_HOMOLOGY_GROUPS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ top' : Topology[A], ∀ r : (A) -> A, retraction_maps((top, top'), (r, I)) && homotopic_with((h : (A) -> A) => true, (top, top), r, I) → isomorphic_group(homology_group((p, top)), homology_group((p, top')))"), t7946))
 }
-
-///|
-let deformation_retract_imp_isomorphic_homology_groups_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFORMATION_RETRACT_IMP_ISOMORPHIC_HOMOLOGY_GROUPS")
 
 ///|
 /// `DEFORMATION_RETRACT_IMP_ISOMORPHIC_HOMOLOGY_GROUPS`
 pub fn deformation_retract_imp_isomorphic_homology_groups() -> @kernel.Thm {
-  deformation_retract_imp_isomorphic_homology_groups_c.get()
+  thm_store.get("DEFORMATION_RETRACT_IMP_ISOMORPHIC_HOMOLOGY_GROUPS")
 }
 
 ///|
@@ -14437,16 +13537,13 @@ fn step_292() -> Unit raise {
   let t7948 = @term_syntax.parse_term("(top : Topology[A])")
   let t7959 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("int_of_num(0)"), t7948, t7947]), isomorphic_group_homology_group_prod_retract())), t7949), t7950), t7951), t7952), t7953), t7954), t7955), t7958])
   let t7960 = @tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t7959)
-  isomorphic_group_homology_by_sing_c.set(@tactics.prove(@term_syntax.parse_term("(∀ top : Topology[A], ∀ a : A, IN(a, topspace(top)) → isomorphic_group(homology_group((int_of_num(0), top)), prod_group(integer_group, relative_homology_group((int_of_num(0), top, {a}))))) && (∀ p : Int, ∀ top : Topology[A], ∀ a : A, IN(a, topspace(top)) && !(p == int_of_num(0)) → isomorphic_group(homology_group((p, top)), relative_homology_group((p, top, {a}))))"), t7960))
+  thm_store.set("ISOMORPHIC_GROUP_HOMOLOGY_BY_SING", @tactics.prove(@term_syntax.parse_term("(∀ top : Topology[A], ∀ a : A, IN(a, topspace(top)) → isomorphic_group(homology_group((int_of_num(0), top)), prod_group(integer_group, relative_homology_group((int_of_num(0), top, {a}))))) && (∀ p : Int, ∀ top : Topology[A], ∀ a : A, IN(a, topspace(top)) && !(p == int_of_num(0)) → isomorphic_group(homology_group((p, top)), relative_homology_group((p, top, {a}))))"), t7960))
 }
-
-///|
-let isomorphic_group_homology_by_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_HOMOLOGY_BY_SING")
 
 ///|
 /// `ISOMORPHIC_GROUP_HOMOLOGY_BY_SING`
 pub fn isomorphic_group_homology_by_sing() -> @kernel.Thm {
-  isomorphic_group_homology_by_sing_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_HOMOLOGY_BY_SING")
 }
 
 ///|
@@ -14480,16 +13577,13 @@ fn step_293() -> Unit raise {
     @tactics.strip_assume_tac(t7961(x7962))
   })
   let t7982 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7963), t7964), t7965), t7966), @tactics.gen_tac), @tactics.disch_tac), t7970), t7971), t7977), @tactics.ap_thm_tac), t7978), t7979), t7980), t7981)
-  group_epimorphism_hom_induced_inclusion_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → group_epimorphism((homology_group((p, subtopology(top, s))), homology_group((p, top))), hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x))"), t7982))
+  thm_store.set("GROUP_EPIMORPHISM_HOM_INDUCED_INCLUSION", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → group_epimorphism((homology_group((p, subtopology(top, s))), homology_group((p, top))), hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x))"), t7982))
 }
-
-///|
-let group_epimorphism_hom_induced_inclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_EPIMORPHISM_HOM_INDUCED_INCLUSION")
 
 ///|
 /// `GROUP_EPIMORPHISM_HOM_INDUCED_INCLUSION`
 pub fn group_epimorphism_hom_induced_inclusion() -> @kernel.Thm {
-  group_epimorphism_hom_induced_inclusion_c.get()
+  thm_store.get("GROUP_EPIMORPHISM_HOM_INDUCED_INCLUSION")
 }
 
 ///|
@@ -14524,16 +13618,13 @@ fn step_294() -> Unit raise {
     })(t7989(x7990))
   })
   let t8005 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7991), t7997), t8003), t8004)
-  trivial_homomorphism_hom_induced_relativization_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → trivial_homomorphism((homology_group((p, top)), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x))"), t8005))
+  thm_store.set("TRIVIAL_HOMOMORPHISM_HOM_INDUCED_RELATIVIZATION", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → trivial_homomorphism((homology_group((p, top)), relative_homology_group((p, top, s))), hom_induced(p, (top, {}), (top, s), (x : A) => x))"), t8005))
 }
-
-///|
-let trivial_homomorphism_hom_induced_relativization_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_HOMOMORPHISM_HOM_INDUCED_RELATIVIZATION")
 
 ///|
 /// `TRIVIAL_HOMOMORPHISM_HOM_INDUCED_RELATIVIZATION`
 pub fn trivial_homomorphism_hom_induced_relativization() -> @kernel.Thm {
-  trivial_homomorphism_hom_induced_relativization_c.get()
+  thm_store.get("TRIVIAL_HOMOMORPHISM_HOM_INDUCED_RELATIVIZATION")
 }
 
 ///|
@@ -14569,16 +13660,13 @@ fn step_295() -> Unit raise {
     })(t8012(x8013))
   })
   let t8029 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8014), t8020), t8021), t8027), t8028)
-  group_monomorphism_hom_boundary_inclusion_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → group_monomorphism((relative_homology_group((p, top, s)), homology_group((p - int_of_num(1), subtopology(top, s)))), hom_boundary(p, (top, s)))"), t8029))
+  thm_store.set("GROUP_MONOMORPHISM_HOM_BOUNDARY_INCLUSION", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → group_monomorphism((relative_homology_group((p, top, s)), homology_group((p - int_of_num(1), subtopology(top, s)))), hom_boundary(p, (top, s)))"), t8029))
 }
-
-///|
-let group_monomorphism_hom_boundary_inclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_MONOMORPHISM_HOM_BOUNDARY_INCLUSION")
 
 ///|
 /// `GROUP_MONOMORPHISM_HOM_BOUNDARY_INCLUSION`
 pub fn group_monomorphism_hom_boundary_inclusion() -> @kernel.Thm {
-  group_monomorphism_hom_boundary_inclusion_c.get()
+  thm_store.get("GROUP_MONOMORPHISM_HOM_BOUNDARY_INCLUSION")
 }
 
 ///|
@@ -14587,16 +13675,13 @@ fn step_296() -> Unit raise {
   let t8031 = @simp.simp_tac(@list.List([group_monomorphism_hom_boundary_inclusion()]))
   let t8030 = @simp.simp_tac(@list.List([group_epimorphism_hom_induced_inclusion()]))
   let t8032 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@grouptheory.short_exact_sequence(), homology_exactness_axiom_2()])), t8030), t8031)
-  short_exact_sequence_hom_induced_relativization_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → short_exact_sequence((relative_homology_group((p, top, s)), homology_group((p - int_of_num(1), subtopology(top, s))), homology_group((p - int_of_num(1), top))), (hom_boundary(p, (top, s)), hom_induced(p - int_of_num(1), (subtopology(top, s), {}), (top, {}), (x : A) => x)))"), t8032))
+  thm_store.set("SHORT_EXACT_SEQUENCE_HOM_INDUCED_RELATIVIZATION", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → short_exact_sequence((relative_homology_group((p, top, s)), homology_group((p - int_of_num(1), subtopology(top, s))), homology_group((p - int_of_num(1), top))), (hom_boundary(p, (top, s)), hom_induced(p - int_of_num(1), (subtopology(top, s), {}), (top, {}), (x : A) => x)))"), t8032))
 }
-
-///|
-let short_exact_sequence_hom_induced_relativization_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SHORT_EXACT_SEQUENCE_HOM_INDUCED_RELATIVIZATION")
 
 ///|
 /// `SHORT_EXACT_SEQUENCE_HOM_INDUCED_RELATIVIZATION`
 pub fn short_exact_sequence_hom_induced_relativization() -> @kernel.Thm {
-  short_exact_sequence_hom_induced_relativization_c.get()
+  thm_store.get("SHORT_EXACT_SEQUENCE_HOM_INDUCED_RELATIVIZATION")
 }
 
 ///|
@@ -14664,16 +13749,13 @@ fn step_297() -> Unit raise {
     })(t8039(x8040))
   })
   let t8080 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t8041), t8042), t8048), t8049), t8056), t8057), @tactics.ants_tac), t8079)
-  group_isomorphisms_homology_group_prod_deformation_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → (∃ h : ((Frag[((Num) -> Real) -> A]) -> Bool) -> Bool, ∃ k : ((Frag[((Num) -> Real) -> A]) -> Bool) -> Bool, subgroup_of(h, homology_group((p, subtopology(top, s)))) && subgroup_of(k, homology_group((p, subtopology(top, s)))) && group_isomorphism((prod_group(subgroup_generated(homology_group((p, subtopology(top, s))), h), subgroup_generated(homology_group((p, subtopology(top, s))), k)), homology_group((p, subtopology(top, s)))), GABS((f : (((Frag[((Num) -> Real) -> A]) -> Bool, (Frag[((Num) -> Real) -> A]) -> Bool), Frag[((Num) -> Real) -> A]) -> Bool) => ∀ x : (Frag[((Num) -> Real) -> A]) -> Bool, ∀ y : (Frag[((Num) -> Real) -> A]) -> Bool, GEQ(f((x, y)), group_mul(homology_group((p, subtopology(top, s))), x, y)))) && group_isomorphism((relative_homology_group((p + int_of_num(1), top, s)), subgroup_generated(homology_group((p, subtopology(top, s))), h)), hom_boundary(p + int_of_num(1), (top, s))) && group_isomorphism((subgroup_generated(homology_group((p, subtopology(top, s))), k), homology_group((p, top))), hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x)))"), t8080))
+  thm_store.set("GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_DEFORMATION", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → (∃ h : ((Frag[((Num) -> Real) -> A]) -> Bool) -> Bool, ∃ k : ((Frag[((Num) -> Real) -> A]) -> Bool) -> Bool, subgroup_of(h, homology_group((p, subtopology(top, s)))) && subgroup_of(k, homology_group((p, subtopology(top, s)))) && group_isomorphism((prod_group(subgroup_generated(homology_group((p, subtopology(top, s))), h), subgroup_generated(homology_group((p, subtopology(top, s))), k)), homology_group((p, subtopology(top, s)))), GABS((f : (((Frag[((Num) -> Real) -> A]) -> Bool, (Frag[((Num) -> Real) -> A]) -> Bool), Frag[((Num) -> Real) -> A]) -> Bool) => ∀ x : (Frag[((Num) -> Real) -> A]) -> Bool, ∀ y : (Frag[((Num) -> Real) -> A]) -> Bool, GEQ(f((x, y)), group_mul(homology_group((p, subtopology(top, s))), x, y)))) && group_isomorphism((relative_homology_group((p + int_of_num(1), top, s)), subgroup_generated(homology_group((p, subtopology(top, s))), h)), hom_boundary(p + int_of_num(1), (top, s))) && group_isomorphism((subgroup_generated(homology_group((p, subtopology(top, s))), k), homology_group((p, top))), hom_induced(p, (subtopology(top, s), {}), (top, {}), (x : A) => x)))"), t8080))
 }
-
-///|
-let group_isomorphisms_homology_group_prod_deformation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_DEFORMATION")
 
 ///|
 /// `GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_DEFORMATION`
 pub fn group_isomorphisms_homology_group_prod_deformation() -> @kernel.Thm {
-  group_isomorphisms_homology_group_prod_deformation_c.get()
+  thm_store.get("GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_DEFORMATION")
 }
 
 ///|
@@ -14710,16 +13792,13 @@ fn step_298() -> Unit raise {
   })
   let t8081 = @simp.once_rewrite_tac(@list.List([@grouptheory.isomorphic_group_prod_group_swap_right()]))
   let t8106 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8081), @tactics.disch_tac), t8090), t8091), t8093), @tactics.strip_tac), t8095), @tactics.conj_tac), t8105)
-  isomorphic_group_homology_group_prod_deformation_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → isomorphic_group(homology_group((p, subtopology(top, s))), prod_group(homology_group((p, top)), relative_homology_group((p + int_of_num(1), top, s))))"), t8106))
+  thm_store.set("ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_DEFORMATION", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, (∃ f : (A) -> A, homotopic_with((x : (A) -> A) => true, (top, top), I, f) && SUBSET(IMAGE(f, topspace(top)), s)) → isomorphic_group(homology_group((p, subtopology(top, s))), prod_group(homology_group((p, top)), relative_homology_group((p + int_of_num(1), top, s))))"), t8106))
 }
-
-///|
-let isomorphic_group_homology_group_prod_deformation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_DEFORMATION")
 
 ///|
 /// `ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_DEFORMATION`
 pub fn isomorphic_group_homology_group_prod_deformation() -> @kernel.Thm {
-  isomorphic_group_homology_group_prod_deformation_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_DEFORMATION")
 }
 
 ///|
@@ -14754,16 +13833,13 @@ fn step_299() -> Unit raise {
   let t8108 = @tactics.repeat_tac(@tactics.strip_tac)
   let t8107 = @sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), (u : (_) -> Bool)) → INTER(u, s) == s"))
   let t8132 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@equal.gsym(un_reduced_homology_group()), isomorphic_group_reduced_homology_of_contractible(), t8107])), t8108), t8111), t8112), @tactics.ants_tac), t8131)
-  isomorphic_group_homology_contractible_space_subtopology_c.set(@tactics.prove(@term_syntax.parse_term("(∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(top) && SUBSET(s, topspace(top)) && !(s == {}) → isomorphic_group(homology_group((int_of_num(0), subtopology(top, s))), prod_group(integer_group, relative_homology_group((int_of_num(1), top, s))))) && (∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, !(p == int_of_num(0)) && contractible_space(top) && SUBSET(s, topspace(top)) && !(s == {}) → isomorphic_group(homology_group((p, subtopology(top, s))), relative_homology_group((p + int_of_num(1), top, s))))"), t8132))
+  thm_store.set("ISOMORPHIC_GROUP_HOMOLOGY_CONTRACTIBLE_SPACE_SUBTOPOLOGY", @tactics.prove(@term_syntax.parse_term("(∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(top) && SUBSET(s, topspace(top)) && !(s == {}) → isomorphic_group(homology_group((int_of_num(0), subtopology(top, s))), prod_group(integer_group, relative_homology_group((int_of_num(1), top, s))))) && (∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, !(p == int_of_num(0)) && contractible_space(top) && SUBSET(s, topspace(top)) && !(s == {}) → isomorphic_group(homology_group((p, subtopology(top, s))), relative_homology_group((p + int_of_num(1), top, s))))"), t8132))
 }
-
-///|
-let isomorphic_group_homology_contractible_space_subtopology_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_GROUP_HOMOLOGY_CONTRACTIBLE_SPACE_SUBTOPOLOGY")
 
 ///|
 /// `ISOMORPHIC_GROUP_HOMOLOGY_CONTRACTIBLE_SPACE_SUBTOPOLOGY`
 pub fn isomorphic_group_homology_contractible_space_subtopology() -> @kernel.Thm {
-  isomorphic_group_homology_contractible_space_subtopology_c.get()
+  thm_store.get("ISOMORPHIC_GROUP_HOMOLOGY_CONTRACTIBLE_SPACE_SUBTOPOLOGY")
 }
 
 ///|
@@ -14786,16 +13862,13 @@ fn step_300() -> Unit raise {
   let t8134 = @term_syntax.parse_term("(top : Topology[A])")
   let t8135 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Int)"), t8134, t8133]), isomorphic_group_reduced_homology_by_contractible()))
   let t8145 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8135), t8136), t8143), t8144)
-  trivial_relative_homology_group_contractible_spaces_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(top) && contractible_space(subtopology(top, s)) && !(INTER(topspace(top), s) == {}) → trivial_group(relative_homology_group((p, top, s)))"), t8145))
+  thm_store.set("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_CONTRACTIBLE_SPACES", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, contractible_space(top) && contractible_space(subtopology(top, s)) && !(INTER(topspace(top), s) == {}) → trivial_group(relative_homology_group((p, top, s)))"), t8145))
 }
-
-///|
-let trivial_relative_homology_group_contractible_spaces_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_CONTRACTIBLE_SPACES")
 
 ///|
 /// `TRIVIAL_RELATIVE_HOMOLOGY_GROUP_CONTRACTIBLE_SPACES`
 pub fn trivial_relative_homology_group_contractible_spaces() -> @kernel.Thm {
-  trivial_relative_homology_group_contractible_spaces_c.get()
+  thm_store.get("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_CONTRACTIBLE_SPACES")
 }
 
 ///|
@@ -14822,16 +13895,13 @@ fn step_301() -> Unit raise {
   let t8147 = @tactics.exists_tac(@term_syntax.parse_term("(f : (A) -> A)"))
   let t8146 = @tactics.match_mp_tac(trivial_relative_homology_group_gen())
   let t8162 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8146), t8147), t8148), @tactics.conj_tac), t8155), t8156), t8157), t8158), t8159), t8160), t8161)
-  trivial_relative_homology_group_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : (A) -> A, continuous_map((top, subtopology(top, s)), f) && homotopic_with((k : (A) -> A) => SUBSET(IMAGE(k, s), s), (top, top), f, I) → trivial_group(relative_homology_group((p, top, s)))"), t8162))
+  thm_store.set("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_ALT", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : (A) -> A, continuous_map((top, subtopology(top, s)), f) && homotopic_with((k : (A) -> A) => SUBSET(IMAGE(k, s), s), (top, top), f, I) → trivial_group(relative_homology_group((p, top, s)))"), t8162))
 }
-
-///|
-let trivial_relative_homology_group_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_ALT")
 
 ///|
 /// `TRIVIAL_RELATIVE_HOMOLOGY_GROUP_ALT`
 pub fn trivial_relative_homology_group_alt() -> @kernel.Thm {
-  trivial_relative_homology_group_alt_c.get()
+  thm_store.get("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_ALT")
 }
 
 ///|
@@ -14850,16 +13920,13 @@ fn step_302() -> Unit raise {
   let t8168 = @term_syntax.parse_term("hom_induced((p : Int), ((top : Topology[A]), (t : (A) -> Bool)), (top, (s : (A) -> Bool)), (x : A) => x)")
   let t8169 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("hom_induced((p : Int), (subtopology((top : Topology[A]), (s : (A) -> Bool)), (t : (A) -> Bool)), (top, t), (x : A) => x)"), t8168, t8167, t8166, t8165, t8164, t8163]), @grouptheory.very_short_exact_sequence()))
   let t8175 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8169), t8170), t8171), @tactics.conj_tac), t8172), t8174)
-  group_isomorphism_hom_induced_relativization_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(subtopology(top, s)) && contractible_space(subtopology(top, t)) && SUBSET(t, s) && !(INTER(topspace(top), t) == {}) → group_isomorphism((relative_homology_group((p, top, t)), relative_homology_group((p, top, s))), hom_induced(p, (top, t), (top, s), (x : A) => x))"), t8175))
+  thm_store.set("GROUP_ISOMORPHISM_HOM_INDUCED_RELATIVIZATION_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(subtopology(top, s)) && contractible_space(subtopology(top, t)) && SUBSET(t, s) && !(INTER(topspace(top), t) == {}) → group_isomorphism((relative_homology_group((p, top, t)), relative_homology_group((p, top, s))), hom_induced(p, (top, t), (top, s), (x : A) => x))"), t8175))
 }
-
-///|
-let group_isomorphism_hom_induced_relativization_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_HOM_INDUCED_RELATIVIZATION_CONTRACTIBLE")
 
 ///|
 /// `GROUP_ISOMORPHISM_HOM_INDUCED_RELATIVIZATION_CONTRACTIBLE`
 pub fn group_isomorphism_hom_induced_relativization_contractible() -> @kernel.Thm {
-  group_isomorphism_hom_induced_relativization_contractible_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_HOM_INDUCED_RELATIVIZATION_CONTRACTIBLE")
 }
 
 ///|
@@ -14879,16 +13946,13 @@ fn step_303() -> Unit raise {
     })(t8182(x8183))
   })
   let t8186 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8184), t8185)
-  isomorphic_relative_homology_groups_relativization_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(subtopology(top, s)) && contractible_space(subtopology(top, t)) && SUBSET(t, s) && !(INTER(topspace(top), t) == {}) → isomorphic_group(relative_homology_group((p, top, t)), relative_homology_group((p, top, s)))"), t8186))
+  thm_store.set("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELATIVIZATION_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(subtopology(top, s)) && contractible_space(subtopology(top, t)) && SUBSET(t, s) && !(INTER(topspace(top), t) == {}) → isomorphic_group(relative_homology_group((p, top, t)), relative_homology_group((p, top, s)))"), t8186))
 }
-
-///|
-let isomorphic_relative_homology_groups_relativization_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELATIVIZATION_CONTRACTIBLE")
 
 ///|
 /// `ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELATIVIZATION_CONTRACTIBLE`
 pub fn isomorphic_relative_homology_groups_relativization_contractible() -> @kernel.Thm {
-  isomorphic_relative_homology_groups_relativization_contractible_c.get()
+  thm_store.get("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELATIVIZATION_CONTRACTIBLE")
 }
 
 ///|
@@ -14914,16 +13978,13 @@ fn step_304() -> Unit raise {
   let t8192 = @term_syntax.parse_term("hom_induced((p : Int), (subtopology((top : Topology[A]), (s : (A) -> Bool)), (t : (A) -> Bool)), (top, t), (x : A) => x)")
   let t8193 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("hom_relboundary((p : Int) + int_of_num(1), ((top : Topology[A]), (s : (A) -> Bool), (t : (A) -> Bool)))"), t8192, t8191, t8190, t8189, t8188, t8187]), @grouptheory.very_short_exact_sequence()))
   let t8204 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8193), t8194), t8195), @tactics.conj_tac), t8203)
-  group_isomorphism_hom_induced_inclusion_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(top) && contractible_space(subtopology(top, s)) && SUBSET(t, s) && !(INTER(topspace(top), s) == {}) → group_isomorphism((relative_homology_group((p, subtopology(top, s), t)), relative_homology_group((p, top, t))), hom_induced(p, (subtopology(top, s), t), (top, t), (x : A) => x))"), t8204))
+  thm_store.set("GROUP_ISOMORPHISM_HOM_INDUCED_INCLUSION_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(top) && contractible_space(subtopology(top, s)) && SUBSET(t, s) && !(INTER(topspace(top), s) == {}) → group_isomorphism((relative_homology_group((p, subtopology(top, s), t)), relative_homology_group((p, top, t))), hom_induced(p, (subtopology(top, s), t), (top, t), (x : A) => x))"), t8204))
 }
-
-///|
-let group_isomorphism_hom_induced_inclusion_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_HOM_INDUCED_INCLUSION_CONTRACTIBLE")
 
 ///|
 /// `GROUP_ISOMORPHISM_HOM_INDUCED_INCLUSION_CONTRACTIBLE`
 pub fn group_isomorphism_hom_induced_inclusion_contractible() -> @kernel.Thm {
-  group_isomorphism_hom_induced_inclusion_contractible_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_HOM_INDUCED_INCLUSION_CONTRACTIBLE")
 }
 
 ///|
@@ -14943,16 +14004,13 @@ fn step_305() -> Unit raise {
     })(t8211(x8212))
   })
   let t8215 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8213), t8214)
-  isomorphic_relative_homology_groups_inclusion_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(top) && contractible_space(subtopology(top, s)) && SUBSET(t, s) && !(INTER(topspace(top), s) == {}) → isomorphic_group(relative_homology_group((p, subtopology(top, s), t)), relative_homology_group((p, top, t)))"), t8215))
+  thm_store.set("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_INCLUSION_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(top) && contractible_space(subtopology(top, s)) && SUBSET(t, s) && !(INTER(topspace(top), s) == {}) → isomorphic_group(relative_homology_group((p, subtopology(top, s), t)), relative_homology_group((p, top, t)))"), t8215))
 }
-
-///|
-let isomorphic_relative_homology_groups_inclusion_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_INCLUSION_CONTRACTIBLE")
 
 ///|
 /// `ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_INCLUSION_CONTRACTIBLE`
 pub fn isomorphic_relative_homology_groups_inclusion_contractible() -> @kernel.Thm {
-  isomorphic_relative_homology_groups_inclusion_contractible_c.get()
+  thm_store.get("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_INCLUSION_CONTRACTIBLE")
 }
 
 ///|
@@ -14970,16 +14028,13 @@ fn step_306() -> Unit raise {
   let t8221 = @term_syntax.parse_term("hom_relboundary((p : Int), ((top : Topology[A]), (s : (A) -> Bool), (t : (A) -> Bool)))")
   let t8222 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("hom_induced((p : Int), ((top : Topology[A]), (t : (A) -> Bool)), (top, (s : (A) -> Bool)), (x : A) => x)"), t8221, t8220, t8219, t8218, t8217, t8216]), @grouptheory.very_short_exact_sequence()))
   let t8227 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8222), t8223), t8224), @tactics.conj_tac), t8225), t8226)
-  group_isomorphism_hom_relboundary_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(top) && contractible_space(subtopology(top, t)) && SUBSET(t, s) && !(INTER(topspace(top), t) == {}) → group_isomorphism((relative_homology_group((p, top, s)), relative_homology_group((p - int_of_num(1), subtopology(top, s), t))), hom_relboundary(p, (top, s, t)))"), t8227))
+  thm_store.set("GROUP_ISOMORPHISM_HOM_RELBOUNDARY_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(top) && contractible_space(subtopology(top, t)) && SUBSET(t, s) && !(INTER(topspace(top), t) == {}) → group_isomorphism((relative_homology_group((p, top, s)), relative_homology_group((p - int_of_num(1), subtopology(top, s), t))), hom_relboundary(p, (top, s, t)))"), t8227))
 }
-
-///|
-let group_isomorphism_hom_relboundary_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_HOM_RELBOUNDARY_CONTRACTIBLE")
 
 ///|
 /// `GROUP_ISOMORPHISM_HOM_RELBOUNDARY_CONTRACTIBLE`
 pub fn group_isomorphism_hom_relboundary_contractible() -> @kernel.Thm {
-  group_isomorphism_hom_relboundary_contractible_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_HOM_RELBOUNDARY_CONTRACTIBLE")
 }
 
 ///|
@@ -14999,16 +14054,13 @@ fn step_307() -> Unit raise {
     })(t8234(x8235))
   })
   let t8238 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8236), t8237)
-  isomorphic_relative_homology_groups_relboundary_contractible_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(top) && contractible_space(subtopology(top, t)) && SUBSET(t, s) && !(INTER(topspace(top), t) == {}) → isomorphic_group(relative_homology_group((p, top, s)), relative_homology_group((p - int_of_num(1), subtopology(top, s), t)))"), t8238))
+  thm_store.set("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELBOUNDARY_CONTRACTIBLE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, contractible_space(top) && contractible_space(subtopology(top, t)) && SUBSET(t, s) && !(INTER(topspace(top), t) == {}) → isomorphic_group(relative_homology_group((p, top, s)), relative_homology_group((p - int_of_num(1), subtopology(top, s), t)))"), t8238))
 }
-
-///|
-let isomorphic_relative_homology_groups_relboundary_contractible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELBOUNDARY_CONTRACTIBLE")
 
 ///|
 /// `ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELBOUNDARY_CONTRACTIBLE`
 pub fn isomorphic_relative_homology_groups_relboundary_contractible() -> @kernel.Thm {
-  isomorphic_relative_homology_groups_relboundary_contractible_c.get()
+  thm_store.get("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELBOUNDARY_CONTRACTIBLE")
 }
 
 ///|
@@ -15033,16 +14085,13 @@ fn step_308() -> Unit raise {
   let t8245 = @simp.asm_simp_tac(@list.List([trivial_homology_group_empty(), @metric.topspace_subtopology(), @sets.inter_empty(), @grouptheory.isomorphic_to_trivial_group()]))
   let t8244 = @class.asm_cases_tac(@term_syntax.parse_term("(t : (B) -> Bool) == {}"))
   let t8254 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8244), t8245), t8246), t8247), t8253)
-  isomorphic_relative_contractible_space_imp_homology_groups_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, contractible_space(top) && contractible_space(top') && SUBSET(s, topspace(top)) && SUBSET(t, topspace(top')) && (s == {}) == (t == {}) && (∀ p : Int, isomorphic_group(relative_homology_group((p, top, s)), relative_homology_group((p, top', t)))) → (∀ p : Int, isomorphic_group(homology_group((p, subtopology(top, s))), homology_group((p, subtopology(top', t)))))"), t8254))
+  thm_store.set("ISOMORPHIC_RELATIVE_CONTRACTIBLE_SPACE_IMP_HOMOLOGY_GROUPS", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ top' : Topology[B], ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, contractible_space(top) && contractible_space(top') && SUBSET(s, topspace(top)) && SUBSET(t, topspace(top')) && (s == {}) == (t == {}) && (∀ p : Int, isomorphic_group(relative_homology_group((p, top, s)), relative_homology_group((p, top', t)))) → (∀ p : Int, isomorphic_group(homology_group((p, subtopology(top, s))), homology_group((p, subtopology(top', t)))))"), t8254))
 }
-
-///|
-let isomorphic_relative_contractible_space_imp_homology_groups_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_RELATIVE_CONTRACTIBLE_SPACE_IMP_HOMOLOGY_GROUPS")
 
 ///|
 /// `ISOMORPHIC_RELATIVE_CONTRACTIBLE_SPACE_IMP_HOMOLOGY_GROUPS`
 pub fn isomorphic_relative_contractible_space_imp_homology_groups() -> @kernel.Thm {
-  isomorphic_relative_contractible_space_imp_homology_groups_c.get()
+  thm_store.get("ISOMORPHIC_RELATIVE_CONTRACTIBLE_SPACE_IMP_HOMOLOGY_GROUPS")
 }
 
 ///|
@@ -15060,16 +14109,13 @@ fn step_309() -> Unit raise {
   let t8256 = @simp.asm_simp_tac(@list.List([@metric.contractible_space_lower_hemisphere(), @equal.gsym(@sets.member_not_empty())]))
   let t8255 = @tactics.match_mp_tac(group_isomorphism_reduced_homology_by_contractible())
   let t8266 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8255), t8256), t8257), t8258), t8259), t8260), t8261), @tactics.conj_tac), t8262), t8263), t8264), t8265)
-  group_isomorphism_reduced_homology_group_lower_hemisphere_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ k : Num, IN(k, op_dot_dot(1, n + 1)) → group_isomorphism((reduced_homology_group((p, nsphere(n))), relative_homology_group((p, nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}))), hom_induced(p, (nsphere(n), {}), (nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}), (x : (Num) -> Real) => x))"), t8266))
+  thm_store.set("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_LOWER_HEMISPHERE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ k : Num, IN(k, op_dot_dot(1, n + 1)) → group_isomorphism((reduced_homology_group((p, nsphere(n))), relative_homology_group((p, nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}))), hom_induced(p, (nsphere(n), {}), (nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}), (x : (Num) -> Real) => x))"), t8266))
 }
-
-///|
-let group_isomorphism_reduced_homology_group_lower_hemisphere_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_LOWER_HEMISPHERE")
 
 ///|
 /// `GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_LOWER_HEMISPHERE`
 pub fn group_isomorphism_reduced_homology_group_lower_hemisphere() -> @kernel.Thm {
-  group_isomorphism_reduced_homology_group_lower_hemisphere_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_LOWER_HEMISPHERE")
 }
 
 ///|
@@ -15472,16 +14518,13 @@ fn step_310() -> Unit raise {
   let t8270 = @term_syntax.parse_term("nsphere((n : Num))")
   let t8271 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Int)"), t8270, t8269, t8268, t8267]), homology_excision_axiom()))
   let t8606 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8271), t8272), t8273), t8274), @tactics.ants_tac), t8296), t8301), t8303), t8304), @tactics.ants_tac), t8326), t8327), t8331), t8364), t8368), t8508), t8509), t8510), t8511), t8568), t8569), t8570), t8605)
-  group_isomorphism_relative_homology_group_upper_hemisphere_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ k : Num, group_isomorphism((relative_homology_group((p, subtopology(nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}), {(x : (Num) -> Real) | x(k) == real_of_num(0)})), relative_homology_group((p, nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}))), hom_induced(p, (subtopology(nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}), {(x : (Num) -> Real) | x(k) == real_of_num(0)}), (nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}), (x : (Num) -> Real) => x))"), t8606))
+  thm_store.set("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_UPPER_HEMISPHERE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ k : Num, group_isomorphism((relative_homology_group((p, subtopology(nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}), {(x : (Num) -> Real) | x(k) == real_of_num(0)})), relative_homology_group((p, nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}))), hom_induced(p, (subtopology(nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}), {(x : (Num) -> Real) | x(k) == real_of_num(0)}), (nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}), (x : (Num) -> Real) => x))"), t8606))
 }
-
-///|
-let group_isomorphism_relative_homology_group_upper_hemisphere_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_UPPER_HEMISPHERE")
 
 ///|
 /// `GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_UPPER_HEMISPHERE`
 pub fn group_isomorphism_relative_homology_group_upper_hemisphere() -> @kernel.Thm {
-  group_isomorphism_relative_homology_group_upper_hemisphere_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_UPPER_HEMISPHERE")
 }
 
 ///|
@@ -15524,16 +14567,13 @@ fn step_311() -> Unit raise {
     }
   })
   let t8637 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8610), t8616), t8617), t8621), t8622), t8623), @tactics.conj_tac), t8636)
-  group_isomorphism_upper_hemisphere_reduced_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, group_isomorphism((relative_homology_group((p + int_of_num(1), subtopology(nsphere(n + 1), {(x : (Num) -> Real) | x(n + 2) >= real_of_num(0)}), {(x : (Num) -> Real) | x(n + 2) == real_of_num(0)})), reduced_homology_group((p, nsphere(n)))), hom_boundary(p + int_of_num(1), (subtopology(nsphere(n + 1), {(x : (Num) -> Real) | x(n + 2) >= real_of_num(0)}), {(x : (Num) -> Real) | x(n + 2) == real_of_num(0)})))"), t8637))
+  thm_store.set("GROUP_ISOMORPHISM_UPPER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, group_isomorphism((relative_homology_group((p + int_of_num(1), subtopology(nsphere(n + 1), {(x : (Num) -> Real) | x(n + 2) >= real_of_num(0)}), {(x : (Num) -> Real) | x(n + 2) == real_of_num(0)})), reduced_homology_group((p, nsphere(n)))), hom_boundary(p + int_of_num(1), (subtopology(nsphere(n + 1), {(x : (Num) -> Real) | x(n + 2) >= real_of_num(0)}), {(x : (Num) -> Real) | x(n + 2) == real_of_num(0)})))"), t8637))
 }
-
-///|
-let group_isomorphism_upper_hemisphere_reduced_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_UPPER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP")
 
 ///|
 /// `GROUP_ISOMORPHISM_UPPER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP`
 pub fn group_isomorphism_upper_hemisphere_reduced_homology_group() -> @kernel.Thm {
-  group_isomorphism_upper_hemisphere_reduced_homology_group_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_UPPER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -15551,16 +14591,13 @@ fn step_312() -> Unit raise {
   let t8639 = @simp.asm_simp_tac(@list.List([@metric.contractible_space_upper_hemisphere(), @equal.gsym(@sets.member_not_empty())]))
   let t8638 = @tactics.match_mp_tac(group_isomorphism_reduced_homology_by_contractible())
   let t8649 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8638), t8639), t8640), t8641), t8642), t8643), t8644), @tactics.conj_tac), t8645), t8646), t8647), t8648)
-  group_isomorphism_reduced_homology_group_upper_hemisphere_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ k : Num, IN(k, op_dot_dot(1, n + 1)) → group_isomorphism((reduced_homology_group((p, nsphere(n))), relative_homology_group((p, nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}))), hom_induced(p, (nsphere(n), {}), (nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}), (x : (Num) -> Real) => x))"), t8649))
+  thm_store.set("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_UPPER_HEMISPHERE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ k : Num, IN(k, op_dot_dot(1, n + 1)) → group_isomorphism((reduced_homology_group((p, nsphere(n))), relative_homology_group((p, nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}))), hom_induced(p, (nsphere(n), {}), (nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}), (x : (Num) -> Real) => x))"), t8649))
 }
-
-///|
-let group_isomorphism_reduced_homology_group_upper_hemisphere_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_UPPER_HEMISPHERE")
 
 ///|
 /// `GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_UPPER_HEMISPHERE`
 pub fn group_isomorphism_reduced_homology_group_upper_hemisphere() -> @kernel.Thm {
-  group_isomorphism_reduced_homology_group_upper_hemisphere_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_UPPER_HEMISPHERE")
 }
 
 ///|
@@ -15669,16 +14706,13 @@ fn step_313() -> Unit raise {
   let t8651 = @tactics.match_mp_tac(@meson.meson(@list.List([@grouptheory.group_isomorphism_compose()]), @term_syntax.parse_term("∀ f : (_) -> _, ∀ h : (_) -> _, group_isomorphism(((G' : Group[_]), (G : Group[_])), f) && group_isomorphism(((H : Group[_]), (H' : Group[_])), h) && o(h, o((g : (_) -> _), f)) == (k : (_) -> _) → group_isomorphism((G, H), g) → group_isomorphism((G', H'), k)")))
   let t8650 = @tactics.mp_tac(@bool.spec_all(group_isomorphism_relative_homology_group_upper_hemisphere()))
   let t8721 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8650), t8651), t8652), t8654), t8655), @tactics.disch_tac), t8659), t8662), t8667), t8668), @tactics.conj_tac), t8707), t8708), t8709), t8710), t8717), t8718), t8719), t8720), @calc_rat.real_arith_tac)
-  group_isomorphism_relative_homology_group_lower_hemisphere_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ k : Num, group_isomorphism((relative_homology_group((p, subtopology(nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}), {(x : (Num) -> Real) | x(k) == real_of_num(0)})), relative_homology_group((p, nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}))), hom_induced(p, (subtopology(nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}), {(x : (Num) -> Real) | x(k) == real_of_num(0)}), (nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}), (x : (Num) -> Real) => x))"), t8721))
+  thm_store.set("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_LOWER_HEMISPHERE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ k : Num, group_isomorphism((relative_homology_group((p, subtopology(nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}), {(x : (Num) -> Real) | x(k) == real_of_num(0)})), relative_homology_group((p, nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}))), hom_induced(p, (subtopology(nsphere(n), {(x : (Num) -> Real) | x(k) <= real_of_num(0)}), {(x : (Num) -> Real) | x(k) == real_of_num(0)}), (nsphere(n), {(x : (Num) -> Real) | x(k) >= real_of_num(0)}), (x : (Num) -> Real) => x))"), t8721))
 }
-
-///|
-let group_isomorphism_relative_homology_group_lower_hemisphere_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_LOWER_HEMISPHERE")
 
 ///|
 /// `GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_LOWER_HEMISPHERE`
 pub fn group_isomorphism_relative_homology_group_lower_hemisphere() -> @kernel.Thm {
-  group_isomorphism_relative_homology_group_lower_hemisphere_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_LOWER_HEMISPHERE")
 }
 
 ///|
@@ -15729,16 +14763,13 @@ fn step_314() -> Unit raise {
     }
   })
   let t8761 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8725), t8740), t8741), t8745), t8746), t8747), @tactics.conj_tac), t8760)
-  group_isomorphism_lower_hemisphere_reduced_homology_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, group_isomorphism((relative_homology_group((p + int_of_num(1), subtopology(nsphere(n + 1), {(x : (Num) -> Real) | x(n + 2) <= real_of_num(0)}), {(x : (Num) -> Real) | x(n + 2) == real_of_num(0)})), reduced_homology_group((p, nsphere(n)))), hom_boundary(p + int_of_num(1), (subtopology(nsphere(n + 1), {(x : (Num) -> Real) | x(n + 2) <= real_of_num(0)}), {(x : (Num) -> Real) | x(n + 2) == real_of_num(0)})))"), t8761))
+  thm_store.set("GROUP_ISOMORPHISM_LOWER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, group_isomorphism((relative_homology_group((p + int_of_num(1), subtopology(nsphere(n + 1), {(x : (Num) -> Real) | x(n + 2) <= real_of_num(0)}), {(x : (Num) -> Real) | x(n + 2) == real_of_num(0)})), reduced_homology_group((p, nsphere(n)))), hom_boundary(p + int_of_num(1), (subtopology(nsphere(n + 1), {(x : (Num) -> Real) | x(n + 2) <= real_of_num(0)}), {(x : (Num) -> Real) | x(n + 2) == real_of_num(0)})))"), t8761))
 }
-
-///|
-let group_isomorphism_lower_hemisphere_reduced_homology_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISM_LOWER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP")
 
 ///|
 /// `GROUP_ISOMORPHISM_LOWER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP`
 pub fn group_isomorphism_lower_hemisphere_reduced_homology_group() -> @kernel.Thm {
-  group_isomorphism_lower_hemisphere_reduced_homology_group_c.get()
+  thm_store.get("GROUP_ISOMORPHISM_LOWER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP")
 }
 
 ///|
@@ -15961,16 +14992,13 @@ fn step_315() -> Unit raise {
   })
   let t8780 = @simp.abbrev_tac(@term_syntax.parse_term("(r : ((Num) -> Real, Num) -> Real) == ((x : (Num) -> Real) => (i : Num) => if i == 1 { -x(i) } else { x(i) })"))
   let t8914 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8780), t8784), t8786), t8787), t8792), @tactics.conj_tac), t8824), t8825), t8830), @tactics.conj_tac), t8913)
-  reduced_homology_group_nsphere_step_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∃ f : ((Frag[((Num) -> Real, Num) -> Real]) -> Bool, Frag[((Num) -> Real, Num) -> Real]) -> Bool, group_isomorphism((reduced_homology_group((p, nsphere(n))), reduced_homology_group((p + int_of_num(1), nsphere(n + 1)))), f) && (∀ c : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, IN(c, group_carrier(reduced_homology_group((p, nsphere(n))))) → hom_induced(p + int_of_num(1), (nsphere(n + 1), {}), (nsphere(n + 1), {}), (x : (Num) -> Real) => (i : Num) => if i == 1 { -x(i) } else { x(i) }, f(c)) == f(hom_induced(p, (nsphere(n), {}), (nsphere(n), {}), (x : (Num) -> Real) => (i : Num) => if i == 1 { -x(i) } else { x(i) }, c)))"), t8914))
+  thm_store.set("REDUCED_HOMOLOGY_GROUP_NSPHERE_STEP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∃ f : ((Frag[((Num) -> Real, Num) -> Real]) -> Bool, Frag[((Num) -> Real, Num) -> Real]) -> Bool, group_isomorphism((reduced_homology_group((p, nsphere(n))), reduced_homology_group((p + int_of_num(1), nsphere(n + 1)))), f) && (∀ c : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, IN(c, group_carrier(reduced_homology_group((p, nsphere(n))))) → hom_induced(p + int_of_num(1), (nsphere(n + 1), {}), (nsphere(n + 1), {}), (x : (Num) -> Real) => (i : Num) => if i == 1 { -x(i) } else { x(i) }, f(c)) == f(hom_induced(p, (nsphere(n), {}), (nsphere(n), {}), (x : (Num) -> Real) => (i : Num) => if i == 1 { -x(i) } else { x(i) }, c)))"), t8914))
 }
-
-///|
-let reduced_homology_group_nsphere_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REDUCED_HOMOLOGY_GROUP_NSPHERE_STEP")
 
 ///|
 /// `REDUCED_HOMOLOGY_GROUP_NSPHERE_STEP`
 pub fn reduced_homology_group_nsphere_step() -> @kernel.Thm {
-  reduced_homology_group_nsphere_step_c.get()
+  thm_store.get("REDUCED_HOMOLOGY_GROUP_NSPHERE_STEP")
 }
 
 ///|
@@ -16072,48 +15100,39 @@ fn step_316() -> Unit raise {
   let t8962 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(p : Int)")), t8919), t8925), t8929), t8930), t8931), t8932), @tactics.ants_tac), t8942), t8943), t8944), t8945), t8950), t8951), t8952), t8953), t8954), t8960), t8961), @tactics.all_tac])
   let t8915 = @tactics.match_mp_tac(@nums.num_induction())
   let t8996 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@meson.meson(@list.List([]), @term_syntax.parse_term("((∀ n : Num, (P : (Int, Num) -> Bool)(int_of_num(n), n)) && (∀ n : Num, ∀ p : Int, !(p == int_of_num(n)) → (Q : (Int, Num) -> Bool)(p, n))) == (∀ n : Num, ∀ p : Int, (p == int_of_num(n) → P(p, n)) && (!(p == int_of_num(n)) → Q(p, n)))"))])), t8915), @tactics.conj_tac), t8962), t8963), @tactics.disch_tac), t8964), t8965), t8972), t8973), t8974), t8976), t8977), t8978), t8982), t8995)
-  reduced_homology_group_nsphere_c.set(@tactics.prove(@term_syntax.parse_term("(∀ n : Num, isomorphic_group(reduced_homology_group((int_of_num(n), nsphere(n))), integer_group)) && (∀ n : Num, ∀ p : Int, !(p == int_of_num(n)) → trivial_group(reduced_homology_group((p, nsphere(n)))))"), t8996))
+  thm_store.set("REDUCED_HOMOLOGY_GROUP_NSPHERE", @tactics.prove(@term_syntax.parse_term("(∀ n : Num, isomorphic_group(reduced_homology_group((int_of_num(n), nsphere(n))), integer_group)) && (∀ n : Num, ∀ p : Int, !(p == int_of_num(n)) → trivial_group(reduced_homology_group((p, nsphere(n)))))"), t8996))
 }
-
-///|
-let reduced_homology_group_nsphere_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REDUCED_HOMOLOGY_GROUP_NSPHERE")
 
 ///|
 /// `REDUCED_HOMOLOGY_GROUP_NSPHERE`
 pub fn reduced_homology_group_nsphere() -> @kernel.Thm {
-  reduced_homology_group_nsphere_c.get()
+  thm_store.get("REDUCED_HOMOLOGY_GROUP_NSPHERE")
 }
 
 ///|
 /// CYCLIC_REDUCED_HOMOLOGY_GROUP_NSPHERE
 fn step_317() -> Unit raise {
   let t8997 = @meson.asm_meson_tac(@list.List([reduced_homology_group_nsphere(), @grouptheory.trivial_imp_cyclic_group(), @grouptheory.isomorphic_group_cyclicity(), @grouptheory.cyclic_integer_group()]))
-  cyclic_reduced_homology_group_nsphere_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, cyclic_group(reduced_homology_group((p, nsphere(n))))"), t8997))
+  thm_store.set("CYCLIC_REDUCED_HOMOLOGY_GROUP_NSPHERE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, cyclic_group(reduced_homology_group((p, nsphere(n))))"), t8997))
 }
-
-///|
-let cyclic_reduced_homology_group_nsphere_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CYCLIC_REDUCED_HOMOLOGY_GROUP_NSPHERE")
 
 ///|
 /// `CYCLIC_REDUCED_HOMOLOGY_GROUP_NSPHERE`
 pub fn cyclic_reduced_homology_group_nsphere() -> @kernel.Thm {
-  cyclic_reduced_homology_group_nsphere_c.get()
+  thm_store.get("CYCLIC_REDUCED_HOMOLOGY_GROUP_NSPHERE")
 }
 
 ///|
 /// TRIVIAL_REDUCED_HOMOLOGY_GROUP_NSPHERE
 fn step_318() -> Unit raise {
   let t8998 = @meson.meson_tac(@list.List([@grouptheory.non_trivial_integer_group(), reduced_homology_group_nsphere(), @grouptheory.isomorphic_group_triviality()]))
-  trivial_reduced_homology_group_nsphere_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, trivial_group(reduced_homology_group((p, nsphere(n)))) == !(p == int_of_num(n))"), t8998))
+  thm_store.set("TRIVIAL_REDUCED_HOMOLOGY_GROUP_NSPHERE", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, trivial_group(reduced_homology_group((p, nsphere(n)))) == !(p == int_of_num(n))"), t8998))
 }
-
-///|
-let trivial_reduced_homology_group_nsphere_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIVIAL_REDUCED_HOMOLOGY_GROUP_NSPHERE")
 
 ///|
 /// `TRIVIAL_REDUCED_HOMOLOGY_GROUP_NSPHERE`
 pub fn trivial_reduced_homology_group_nsphere() -> @kernel.Thm {
-  trivial_reduced_homology_group_nsphere_c.get()
+  thm_store.get("TRIVIAL_REDUCED_HOMOLOGY_GROUP_NSPHERE")
 }
 
 ///|
@@ -16142,31 +15161,25 @@ fn step_319() -> Unit raise {
   let t9000 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(a : (Num) -> Real)"))(@tactics.strip_assume_tac))
   let t8999 = @simp.rewrite_tac(@list.List([@metric.nonempty_nsphere()]))
   let t9017 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@metric.contractible_eq_homotopy_equivalent_singleton_subtopology()])), @tactics.gen_tac), t8999), t9000), t9011), t9012), t9013), t9014), t9015), t9016)
-  non_contractible_space_nsphere_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !contractible_space(nsphere(n))"), t9017))
+  thm_store.set("NON_CONTRACTIBLE_SPACE_NSPHERE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !contractible_space(nsphere(n))"), t9017))
 }
-
-///|
-let non_contractible_space_nsphere_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NON_CONTRACTIBLE_SPACE_NSPHERE")
 
 ///|
 /// `NON_CONTRACTIBLE_SPACE_NSPHERE`
 pub fn non_contractible_space_nsphere() -> @kernel.Thm {
-  non_contractible_space_nsphere_c.get()
+  thm_store.get("NON_CONTRACTIBLE_SPACE_NSPHERE")
 }
 
 ///|
 /// brouwer_degree2
 fn step_320() -> Unit raise {
-  brouwer_degree2_c.set(@pair.new_definition(@term_syntax.parse_term("(brouwer_degree2 : (Num, ((Num) -> Real, Num) -> Real) -> Int)((p : Num), (f : ((Num) -> Real, Num) -> Real)) == select((d : Int) => ∀ x : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, IN(x, group_carrier(reduced_homology_group((int_of_num(p), nsphere(p))))) → hom_induced(int_of_num(p), (nsphere(p), {}), (nsphere(p), {}), f, x) == group_zpow(reduced_homology_group((int_of_num(p), nsphere(p))), x, d))")))
+  thm_store.set("brouwer_degree2", @pair.new_definition(@term_syntax.parse_term("(brouwer_degree2 : (Num, ((Num) -> Real, Num) -> Real) -> Int)((p : Num), (f : ((Num) -> Real, Num) -> Real)) == select((d : Int) => ∀ x : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, IN(x, group_carrier(reduced_homology_group((int_of_num(p), nsphere(p))))) → hom_induced(int_of_num(p), (nsphere(p), {}), (nsphere(p), {}), f, x) == group_zpow(reduced_homology_group((int_of_num(p), nsphere(p))), x, d))")))
 }
-
-///|
-let brouwer_degree2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("brouwer_degree2")
 
 ///|
 /// `brouwer_degree2`
 pub fn brouwer_degree2() -> @kernel.Thm {
-  brouwer_degree2_c.get()
+  thm_store.get("brouwer_degree2")
 }
 
 ///|
@@ -16183,16 +15196,13 @@ fn step_321() -> Unit raise {
     })(t9021(x9022))
   })
   let t9025 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9023), t9024)
-  brouwer_degree2_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ g : ((Num) -> Real, Num) -> Real, (∀ x : (Num) -> Real, IN(x, topspace(nsphere(p))) → f(x) == g(x)) → brouwer_degree2(p, f) == brouwer_degree2(p, g)"), t9025))
+  thm_store.set("BROUWER_DEGREE2_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ g : ((Num) -> Real, Num) -> Real, (∀ x : (Num) -> Real, IN(x, topspace(nsphere(p))) → f(x) == g(x)) → brouwer_degree2(p, f) == brouwer_degree2(p, g)"), t9025))
 }
-
-///|
-let brouwer_degree2_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_EQ")
 
 ///|
 /// `BROUWER_DEGREE2_EQ`
 pub fn brouwer_degree2_eq() -> @kernel.Thm {
-  brouwer_degree2_eq_c.get()
+  thm_store.get("BROUWER_DEGREE2_EQ")
 }
 
 ///|
@@ -16288,16 +15298,13 @@ fn step_322() -> Unit raise {
   let t9027 = @tactics.conv_tac(@class.select_conv)
   let t9026 = @simp.rewrite_tac(@list.List([brouwer_degree2()]))
   let t9091 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t9026), t9027), t9028), t9031), t9033), t9034), t9035), @tactics.strip_tac), t9041), t9042), t9047), t9056), t9057), t9058), t9059), @tactics.strip_tac), t9073), t9074), t9075), t9076), t9077), t9078), t9088), t9089), t9090)
-  brouwer_degree2_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ x : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, IN(x, group_carrier(reduced_homology_group((int_of_num(p), nsphere(p))))) → hom_induced(int_of_num(p), (nsphere(p), {}), (nsphere(p), {}), f, x) == group_zpow(reduced_homology_group((int_of_num(p), nsphere(p))), x, brouwer_degree2(p, f))"), t9091))
+  thm_store.set("BROUWER_DEGREE2", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ x : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, IN(x, group_carrier(reduced_homology_group((int_of_num(p), nsphere(p))))) → hom_induced(int_of_num(p), (nsphere(p), {}), (nsphere(p), {}), f, x) == group_zpow(reduced_homology_group((int_of_num(p), nsphere(p))), x, brouwer_degree2(p, f))"), t9091))
 }
-
-///|
-let brouwer_degree2_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2")
 
 ///|
 /// `BROUWER_DEGREE2`
 pub fn brouwer_degree2_v1() -> @kernel.Thm {
-  brouwer_degree2_v1_c.get()
+  thm_store.get("BROUWER_DEGREE2")
 }
 
 ///|
@@ -16343,16 +15350,13 @@ fn step_323() -> Unit raise {
   let t9094 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("int_of_num((p : Num))"), t9093]), cyclic_reduced_homology_group_nsphere()))
   let t9092 = @tactics.repeat_tac(@tactics.gen_tac)
   let t9123 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()])), t9092), @tactics.disch_tac), t9094), t9095), t9096), @tactics.strip_tac), t9111), t9112), t9113), t9114), t9115), t9116), t9117), t9118), t9119), t9120), t9121), t9122)
-  brouwer_degree2_iff_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ x : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, ∀ d : Int, continuous_map((nsphere(p), nsphere(p)), f) && IN(x, group_carrier(reduced_homology_group((int_of_num(p), nsphere(p))))) → (hom_induced(int_of_num(p), (nsphere(p), {}), (nsphere(p), {}), f, x) == group_zpow(reduced_homology_group((int_of_num(p), nsphere(p))), x, d)) == (x == group_id(reduced_homology_group((int_of_num(p), nsphere(p)))) || brouwer_degree2(p, f) == d)"), t9123))
+  thm_store.set("BROUWER_DEGREE2_IFF", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ x : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, ∀ d : Int, continuous_map((nsphere(p), nsphere(p)), f) && IN(x, group_carrier(reduced_homology_group((int_of_num(p), nsphere(p))))) → (hom_induced(int_of_num(p), (nsphere(p), {}), (nsphere(p), {}), f, x) == group_zpow(reduced_homology_group((int_of_num(p), nsphere(p))), x, d)) == (x == group_id(reduced_homology_group((int_of_num(p), nsphere(p)))) || brouwer_degree2(p, f) == d)"), t9123))
 }
-
-///|
-let brouwer_degree2_iff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_IFF")
 
 ///|
 /// `BROUWER_DEGREE2_IFF`
 pub fn brouwer_degree2_iff() -> @kernel.Thm {
-  brouwer_degree2_iff_c.get()
+  thm_store.get("BROUWER_DEGREE2_IFF")
 }
 
 ///|
@@ -16380,16 +15384,13 @@ fn step_324() -> Unit raise {
   let t9124 = @term_syntax.parse_term("(p : Num)")
   let t9125 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("int_of_num((p : Num))"), t9124]), cyclic_reduced_homology_group_nsphere()))
   let t9143 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9125), t9126), t9127), @tactics.strip_tac), t9134), t9135), t9136), t9137), t9138), t9139), t9140), t9141), t9142)
-  brouwer_degree2_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ d : Int, continuous_map((nsphere(p), nsphere(p)), f) && (∀ x : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, IN(x, group_carrier(reduced_homology_group((int_of_num(p), nsphere(p))))) → hom_induced(int_of_num(p), (nsphere(p), {}), (nsphere(p), {}), f, x) == group_zpow(reduced_homology_group((int_of_num(p), nsphere(p))), x, d)) → brouwer_degree2(p, f) == d"), t9143))
+  thm_store.set("BROUWER_DEGREE2_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ d : Int, continuous_map((nsphere(p), nsphere(p)), f) && (∀ x : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, IN(x, group_carrier(reduced_homology_group((int_of_num(p), nsphere(p))))) → hom_induced(int_of_num(p), (nsphere(p), {}), (nsphere(p), {}), f, x) == group_zpow(reduced_homology_group((int_of_num(p), nsphere(p))), x, d)) → brouwer_degree2(p, f) == d"), t9143))
 }
-
-///|
-let brouwer_degree2_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_UNIQUE")
 
 ///|
 /// `BROUWER_DEGREE2_UNIQUE`
 pub fn brouwer_degree2_unique() -> @kernel.Thm {
-  brouwer_degree2_unique_c.get()
+  thm_store.get("BROUWER_DEGREE2_UNIQUE")
 }
 
 ///|
@@ -16429,16 +15430,13 @@ fn step_325() -> Unit raise {
     }
   })))
   let t9170 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9150), t9151), t9169)
-  brouwer_degree2_unique_generator_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ d : Int, ∀ a : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, continuous_map((nsphere(p), nsphere(p)), f) && subgroup_generated(reduced_homology_group((int_of_num(p), nsphere(p))), {a}) == reduced_homology_group((int_of_num(p), nsphere(p))) && hom_induced(int_of_num(p), (nsphere(p), {}), (nsphere(p), {}), f, a) == group_zpow(reduced_homology_group((int_of_num(p), nsphere(p))), a, d) → brouwer_degree2(p, f) == d"), t9170))
+  thm_store.set("BROUWER_DEGREE2_UNIQUE_GENERATOR", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ d : Int, ∀ a : (Frag[((Num) -> Real, Num) -> Real]) -> Bool, continuous_map((nsphere(p), nsphere(p)), f) && subgroup_generated(reduced_homology_group((int_of_num(p), nsphere(p))), {a}) == reduced_homology_group((int_of_num(p), nsphere(p))) && hom_induced(int_of_num(p), (nsphere(p), {}), (nsphere(p), {}), f, a) == group_zpow(reduced_homology_group((int_of_num(p), nsphere(p))), a, d) → brouwer_degree2(p, f) == d"), t9170))
 }
-
-///|
-let brouwer_degree2_unique_generator_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_UNIQUE_GENERATOR")
 
 ///|
 /// `BROUWER_DEGREE2_UNIQUE_GENERATOR`
 pub fn brouwer_degree2_unique_generator() -> @kernel.Thm {
-  brouwer_degree2_unique_generator_c.get()
+  thm_store.get("BROUWER_DEGREE2_UNIQUE_GENERATOR")
 }
 
 ///|
@@ -16462,16 +15460,13 @@ fn step_326() -> Unit raise {
     @tactics.strip_assume_tac(t9171(x9172))
   })
   let t9184 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9173), t9179), t9180), t9181), t9182), t9183)
-  brouwer_degree2_homotopic_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ g : ((Num) -> Real, Num) -> Real, homotopic_with((x : ((Num) -> Real, Num) -> Real) => true, (nsphere(p), nsphere(p)), f, g) → brouwer_degree2(p, f) == brouwer_degree2(p, g)"), t9184))
+  thm_store.set("BROUWER_DEGREE2_HOMOTOPIC", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ g : ((Num) -> Real, Num) -> Real, homotopic_with((x : ((Num) -> Real, Num) -> Real) => true, (nsphere(p), nsphere(p)), f, g) → brouwer_degree2(p, f) == brouwer_degree2(p, g)"), t9184))
 }
-
-///|
-let brouwer_degree2_homotopic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_HOMOTOPIC")
 
 ///|
 /// `BROUWER_DEGREE2_HOMOTOPIC`
 pub fn brouwer_degree2_homotopic() -> @kernel.Thm {
-  brouwer_degree2_homotopic_c.get()
+  thm_store.get("BROUWER_DEGREE2_HOMOTOPIC")
 }
 
 ///|
@@ -16480,16 +15475,13 @@ fn step_327() -> Unit raise {
   let t9186 = @simp.simp_tac(@list.List([@int.int_mul_lid(), hom_induced_id(), @grouptheory.group_zpow_1(), @simp.rewrite_rule(@list.List([@sets.subset(), homology_group()]))(group_carrier_reduced_homology_group_subset())]))
   let t9185 = @simp.rewrite_tac(@list.List([@metric.continuous_map_id()]))
   let t9187 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(brouwer_degree2_unique())), t9185), t9186)
-  brouwer_degree2_id_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, brouwer_degree2(p, (x : (Num) -> Real) => x) == int_of_num(1)"), t9187))
+  thm_store.set("BROUWER_DEGREE2_ID", @tactics.prove(@term_syntax.parse_term("∀ p : Num, brouwer_degree2(p, (x : (Num) -> Real) => x) == int_of_num(1)"), t9187))
 }
-
-///|
-let brouwer_degree2_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_ID")
 
 ///|
 /// `BROUWER_DEGREE2_ID`
 pub fn brouwer_degree2_id() -> @kernel.Thm {
-  brouwer_degree2_id_c.get()
+  thm_store.get("BROUWER_DEGREE2_ID")
 }
 
 ///|
@@ -16509,16 +15501,13 @@ fn step_328() -> Unit raise {
   let t9189 = @list.List([@meson.asm_meson_tac(@list.List([@metric.continuous_map_compose()])), @tactics.all_tac])
   let t9188 = @tactics.match_mp_tac(brouwer_degree2_unique())
   let t9199 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9188), @tactics.conj_tac), t9189), t9190), t9191), t9192), t9196), @tactics.ap_thm_tac), t9197), t9198)
-  brouwer_degree2_compose_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ g : ((Num) -> Real, Num) -> Real, continuous_map((nsphere(p), nsphere(p)), f) && continuous_map((nsphere(p), nsphere(p)), g) → brouwer_degree2(p, o(g, f)) == brouwer_degree2(p, g) * brouwer_degree2(p, f)"), t9199))
+  thm_store.set("BROUWER_DEGREE2_COMPOSE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ g : ((Num) -> Real, Num) -> Real, continuous_map((nsphere(p), nsphere(p)), f) && continuous_map((nsphere(p), nsphere(p)), g) → brouwer_degree2(p, o(g, f)) == brouwer_degree2(p, g) * brouwer_degree2(p, f)"), t9199))
 }
-
-///|
-let brouwer_degree2_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_COMPOSE")
 
 ///|
 /// `BROUWER_DEGREE2_COMPOSE`
 pub fn brouwer_degree2_compose() -> @kernel.Thm {
-  brouwer_degree2_compose_c.get()
+  thm_store.get("BROUWER_DEGREE2_COMPOSE")
 }
 
 ///|
@@ -16536,16 +15525,13 @@ fn step_329() -> Unit raise {
     })(t9203(x9204))
   })
   let t9208 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t9205), t9206), t9207), @int.int_arith_tac)
-  brouwer_degree2_homotopy_equivalence_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ g : ((Num) -> Real, Num) -> Real, continuous_map((nsphere(p), nsphere(p)), f) && continuous_map((nsphere(p), nsphere(p)), g) && homotopic_with((x : ((Num) -> Real, Num) -> Real) => true, (nsphere(p), nsphere(p)), o(f, g), I) → abs(brouwer_degree2(p, f)) == int_of_num(1) && abs(brouwer_degree2(p, g)) == int_of_num(1) && brouwer_degree2(p, g) == brouwer_degree2(p, f)"), t9208))
+  thm_store.set("BROUWER_DEGREE2_HOMOTOPY_EQUIVALENCE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ g : ((Num) -> Real, Num) -> Real, continuous_map((nsphere(p), nsphere(p)), f) && continuous_map((nsphere(p), nsphere(p)), g) && homotopic_with((x : ((Num) -> Real, Num) -> Real) => true, (nsphere(p), nsphere(p)), o(f, g), I) → abs(brouwer_degree2(p, f)) == int_of_num(1) && abs(brouwer_degree2(p, g)) == int_of_num(1) && brouwer_degree2(p, g) == brouwer_degree2(p, f)"), t9208))
 }
-
-///|
-let brouwer_degree2_homotopy_equivalence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_HOMOTOPY_EQUIVALENCE")
 
 ///|
 /// `BROUWER_DEGREE2_HOMOTOPY_EQUIVALENCE`
 pub fn brouwer_degree2_homotopy_equivalence() -> @kernel.Thm {
-  brouwer_degree2_homotopy_equivalence_c.get()
+  thm_store.get("BROUWER_DEGREE2_HOMOTOPY_EQUIVALENCE")
 }
 
 ///|
@@ -16558,16 +15544,13 @@ fn step_330() -> Unit raise {
   let t9210 = @tactics.match_mp_tac(brouwer_degree2_homotopy_equivalence())
   let t9209 = @simp.rewrite_tac(@list.List([@metric.homeomorphic_maps()]))
   let t9215 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9209), @tactics.strip_tac), t9210), t9211), t9212), t9213), t9214)
-  brouwer_degree2_homeomorphic_maps_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ g : ((Num) -> Real, Num) -> Real, homeomorphic_maps((nsphere(p), nsphere(p)), (f, g)) → abs(brouwer_degree2(p, f)) == int_of_num(1) && abs(brouwer_degree2(p, g)) == int_of_num(1) && brouwer_degree2(p, g) == brouwer_degree2(p, f)"), t9215))
+  thm_store.set("BROUWER_DEGREE2_HOMEOMORPHIC_MAPS", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ g : ((Num) -> Real, Num) -> Real, homeomorphic_maps((nsphere(p), nsphere(p)), (f, g)) → abs(brouwer_degree2(p, f)) == int_of_num(1) && abs(brouwer_degree2(p, g)) == int_of_num(1) && brouwer_degree2(p, g) == brouwer_degree2(p, f)"), t9215))
 }
-
-///|
-let brouwer_degree2_homeomorphic_maps_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_HOMEOMORPHIC_MAPS")
 
 ///|
 /// `BROUWER_DEGREE2_HOMEOMORPHIC_MAPS`
 pub fn brouwer_degree2_homeomorphic_maps() -> @kernel.Thm {
-  brouwer_degree2_homeomorphic_maps_c.get()
+  thm_store.get("BROUWER_DEGREE2_HOMEOMORPHIC_MAPS")
 }
 
 ///|
@@ -16584,16 +15567,13 @@ fn step_331() -> Unit raise {
   let t9217 = @tactics.x_gen_tac(@term_syntax.parse_term("(g : ((Num) -> Real, Num) -> Real)"))
   let t9216 = @simp.rewrite_tac(@list.List([@metric.retraction_map(), @theorems.left_imp_exists_thm()]))
   let t9226 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9216), t9217), t9218), @tactics.strip_tac), t9221), @tactics.ants_tac), t9222), t9223), t9224), t9225)
-  brouwer_degree2_retraction_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, retraction_map((nsphere(p), nsphere(p)), f) → abs(brouwer_degree2(p, f)) == int_of_num(1)"), t9226))
+  thm_store.set("BROUWER_DEGREE2_RETRACTION_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, retraction_map((nsphere(p), nsphere(p)), f) → abs(brouwer_degree2(p, f)) == int_of_num(1)"), t9226))
 }
-
-///|
-let brouwer_degree2_retraction_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_RETRACTION_MAP")
 
 ///|
 /// `BROUWER_DEGREE2_RETRACTION_MAP`
 pub fn brouwer_degree2_retraction_map() -> @kernel.Thm {
-  brouwer_degree2_retraction_map_c.get()
+  thm_store.get("BROUWER_DEGREE2_RETRACTION_MAP")
 }
 
 ///|
@@ -16610,32 +15590,26 @@ fn step_332() -> Unit raise {
   let t9228 = @tactics.x_gen_tac(@term_syntax.parse_term("(g : ((Num) -> Real, Num) -> Real)"))
   let t9227 = @simp.rewrite_tac(@list.List([@metric.section_map(), @theorems.left_imp_exists_thm()]))
   let t9237 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9227), t9228), t9229), @tactics.strip_tac), t9232), @tactics.ants_tac), t9233), t9234), t9235), t9236)
-  brouwer_degree2_section_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, section_map((nsphere(p), nsphere(p)), f) → abs(brouwer_degree2(p, f)) == int_of_num(1)"), t9237))
+  thm_store.set("BROUWER_DEGREE2_SECTION_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, section_map((nsphere(p), nsphere(p)), f) → abs(brouwer_degree2(p, f)) == int_of_num(1)"), t9237))
 }
-
-///|
-let brouwer_degree2_section_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_SECTION_MAP")
 
 ///|
 /// `BROUWER_DEGREE2_SECTION_MAP`
 pub fn brouwer_degree2_section_map() -> @kernel.Thm {
-  brouwer_degree2_section_map_c.get()
+  thm_store.get("BROUWER_DEGREE2_SECTION_MAP")
 }
 
 ///|
 /// BROUWER_DEGREE2_HOMEOMORPHIC_MAP
 fn step_333() -> Unit raise {
   let t9238 = @simp.simp_tac(@list.List([@equal.gsym(@metric.section_and_retraction_eq_homeomorphic_map()), brouwer_degree2_section_map()]))
-  brouwer_degree2_homeomorphic_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, homeomorphic_map((nsphere(p), nsphere(p)), f) → abs(brouwer_degree2(p, f)) == int_of_num(1)"), t9238))
+  thm_store.set("BROUWER_DEGREE2_HOMEOMORPHIC_MAP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, homeomorphic_map((nsphere(p), nsphere(p)), f) → abs(brouwer_degree2(p, f)) == int_of_num(1)"), t9238))
 }
-
-///|
-let brouwer_degree2_homeomorphic_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_HOMEOMORPHIC_MAP")
 
 ///|
 /// `BROUWER_DEGREE2_HOMEOMORPHIC_MAP`
 pub fn brouwer_degree2_homeomorphic_map() -> @kernel.Thm {
-  brouwer_degree2_homeomorphic_map_c.get()
+  thm_store.get("BROUWER_DEGREE2_HOMEOMORPHIC_MAP")
 }
 
 ///|
@@ -16704,16 +15678,13 @@ fn step_334() -> Unit raise {
     })(t9242(x9243))
   })
   let t9284 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9244), t9247), t9248), t9249), t9250), @tactics.disch_tac), t9254), t9283)
-  brouwer_degree2_nullhomotopic_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ a : (Num) -> Real, homotopic_with((x : ((Num) -> Real, Num) -> Real) => true, (nsphere(p), nsphere(p)), f, (x : (Num) -> Real) => a) → brouwer_degree2(p, f) == int_of_num(0)"), t9284))
+  thm_store.set("BROUWER_DEGREE2_NULLHOMOTOPIC", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, ∀ a : (Num) -> Real, homotopic_with((x : ((Num) -> Real, Num) -> Real) => true, (nsphere(p), nsphere(p)), f, (x : (Num) -> Real) => a) → brouwer_degree2(p, f) == int_of_num(0)"), t9284))
 }
-
-///|
-let brouwer_degree2_nullhomotopic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_NULLHOMOTOPIC")
 
 ///|
 /// `BROUWER_DEGREE2_NULLHOMOTOPIC`
 pub fn brouwer_degree2_nullhomotopic() -> @kernel.Thm {
-  brouwer_degree2_nullhomotopic_c.get()
+  thm_store.get("BROUWER_DEGREE2_NULLHOMOTOPIC")
 }
 
 ///|
@@ -16771,16 +15742,13 @@ fn step_335() -> Unit raise {
   let t9288 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(brouwer_degree2_nullhomotopic()), t9286), t9287), @tactics.all_tac])
   let t9285 = @class.asm_cases_tac(@term_syntax.parse_term("continuous_map((nsphere((p : Num)), nsphere(p)), (x : (Num) -> Real) => (a : (Num) -> Real))"))
   let t9327 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9285), t9288), t9289), t9297), t9301), t9304), t9305), t9306), @tactics.eq_tac), t9307), t9309), t9310), t9311), @tactics.strip_tac), t9318), t9319), t9320), t9321), t9322), t9323), t9324), t9325), t9326)
-  brouwer_degree2_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : (Num) -> Real, brouwer_degree2(p, (x : (Num) -> Real) => a) == int_of_num(0)"), t9327))
+  thm_store.set("BROUWER_DEGREE2_CONST", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : (Num) -> Real, brouwer_degree2(p, (x : (Num) -> Real) => a) == int_of_num(0)"), t9327))
 }
-
-///|
-let brouwer_degree2_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_CONST")
 
 ///|
 /// `BROUWER_DEGREE2_CONST`
 pub fn brouwer_degree2_const() -> @kernel.Thm {
-  brouwer_degree2_const_c.get()
+  thm_store.get("BROUWER_DEGREE2_CONST")
 }
 
 ///|
@@ -16790,16 +15758,13 @@ fn step_336() -> Unit raise {
   let t9329 = @tactics.match_mp_tac(@metric.nullhomotopic_nonsurjective_sphere_map())
   let t9328 = @tactics.match_mp_tac(brouwer_degree2_nullhomotopic())
   let t9331 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9328), t9329), t9330)
-  brouwer_degree2_nonsurjective_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, continuous_map((nsphere(p), nsphere(p)), f) && !(IMAGE(f, topspace(nsphere(p))) == topspace(nsphere(p))) → brouwer_degree2(p, f) == int_of_num(0)"), t9331))
+  thm_store.set("BROUWER_DEGREE2_NONSURJECTIVE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : ((Num) -> Real, Num) -> Real, continuous_map((nsphere(p), nsphere(p)), f) && !(IMAGE(f, topspace(nsphere(p))) == topspace(nsphere(p))) → brouwer_degree2(p, f) == int_of_num(0)"), t9331))
 }
-
-///|
-let brouwer_degree2_nonsurjective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_NONSURJECTIVE")
 
 ///|
 /// `BROUWER_DEGREE2_NONSURJECTIVE`
 pub fn brouwer_degree2_nonsurjective() -> @kernel.Thm {
-  brouwer_degree2_nonsurjective_c.get()
+  thm_store.get("BROUWER_DEGREE2_NONSURJECTIVE")
 }
 
 ///|
@@ -17409,16 +16374,13 @@ fn step_337() -> Unit raise {
   let t9333 = @bool.specl(@list.List([@term_syntax.parse_term("(p : Num)"), t9332]), @metric.continuous_map_nsphere_reflection())
   let t9334 = @tactics.mp_tac(@bool.gen(@term_syntax.parse_term("(p : Num)"), t9333))
   let t9748 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.abbrev_tac(@term_syntax.parse_term("(r : ((Num) -> Real, Num) -> Real) == ((x : (Num) -> Real) => (i : Num) => if i == 1 { -x(i) } else { x(i) })")), t9334), t9335), @tactics.disch_tac), t9336), @tactics.conj_tac), t9368), t9372), t9376), t9377), t9378), t9379), @tactics.strip_tac), t9381), t9385), t9398), t9402), t9416), t9417), t9422), t9426), t9429), t9430), t9747)
-  brouwer_degree2_reflection_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, brouwer_degree2(p, (x : (Num) -> Real) => (i : Num) => if i == 1 { -x(i) } else { x(i) }) == -int_of_num(1)"), t9748))
+  thm_store.set("BROUWER_DEGREE2_REFLECTION", @tactics.prove(@term_syntax.parse_term("∀ p : Num, brouwer_degree2(p, (x : (Num) -> Real) => (i : Num) => if i == 1 { -x(i) } else { x(i) }) == -int_of_num(1)"), t9748))
 }
-
-///|
-let brouwer_degree2_reflection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BROUWER_DEGREE2_REFLECTION")
 
 ///|
 /// `BROUWER_DEGREE2_REFLECTION`
 pub fn brouwer_degree2_reflection() -> @kernel.Thm {
-  brouwer_degree2_reflection_c.get()
+  thm_store.get("BROUWER_DEGREE2_REFLECTION")
 }
 
 ///|
@@ -18738,16 +17700,13 @@ fn step_338() -> Unit raise {
       })(x10654))
     })(x10655)(x10655)
   }), @tactics.ants_tac), t10660), t10662), @tactics.conj_tac), t10699), t10703), t10704), t10705), t10706)
-  borsuk_odd_mapping_degree_step_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((Num) -> Real, Num) -> Real, ∀ n : Num, continuous_map((nsphere(n), nsphere(n)), f) && (∀ x : (Num) -> Real, IN(x, topspace(nsphere(n))) → o(f, (x : (Num) -> Real) => (i : Num) => -x(i), x) == o((x : (Num) -> Real) => (i : Num) => -x(i), f, x)) && SUBSET(IMAGE(f, topspace(nsphere(n - 1))), topspace(nsphere(n - 1))) → op_eq_eq(brouwer_degree2(n, f), brouwer_degree2(n - 1, f), mod(int_of_num(2)))"), t10707))
+  thm_store.set("BORSUK_ODD_MAPPING_DEGREE_STEP", @tactics.prove(@term_syntax.parse_term("∀ f : ((Num) -> Real, Num) -> Real, ∀ n : Num, continuous_map((nsphere(n), nsphere(n)), f) && (∀ x : (Num) -> Real, IN(x, topspace(nsphere(n))) → o(f, (x : (Num) -> Real) => (i : Num) => -x(i), x) == o((x : (Num) -> Real) => (i : Num) => -x(i), f, x)) && SUBSET(IMAGE(f, topspace(nsphere(n - 1))), topspace(nsphere(n - 1))) → op_eq_eq(brouwer_degree2(n, f), brouwer_degree2(n - 1, f), mod(int_of_num(2)))"), t10707))
 }
-
-///|
-let borsuk_odd_mapping_degree_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BORSUK_ODD_MAPPING_DEGREE_STEP")
 
 ///|
 /// `BORSUK_ODD_MAPPING_DEGREE_STEP`
 pub fn borsuk_odd_mapping_degree_step() -> @kernel.Thm {
-  borsuk_odd_mapping_degree_step_c.get()
+  thm_store.get("BORSUK_ODD_MAPPING_DEGREE_STEP")
 }
 
 ///|
@@ -19468,16 +18427,13 @@ fn step_339() -> Unit raise {
       s10709(x10710)
     }
   }), t10831), t10832), t10834), t10838), t10848), t10852), t10862), t10863), t10867), t10873), t10874), t10878), t10883), t10887), t10912), t10916), t10976), t10980), t11068), t11070), @tactics.conj_tac), t11170), t11172), @tactics.conj_tac), t11183), t11185), @tactics.conj_tac), t11273), t11274), t11275), t11279), t11280), t11281), t11282), t11283), @tactics.conj_tac), t11332)
-  relative_homology_group_euclidean_complement_step_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ k : Num, ∀ s : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) → isomorphic_group(relative_homology_group((p, euclidean_space(n), DIFF(topspace(euclidean_space(n)), s))), relative_homology_group((p + int_of_num(k), euclidean_space(n + k), DIFF(topspace(euclidean_space(n + k)), s))))"), t11333))
+  thm_store.set("RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ k : Num, ∀ s : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) → isomorphic_group(relative_homology_group((p, euclidean_space(n), DIFF(topspace(euclidean_space(n)), s))), relative_homology_group((p + int_of_num(k), euclidean_space(n + k), DIFF(topspace(euclidean_space(n + k)), s))))"), t11333))
 }
-
-///|
-let relative_homology_group_euclidean_complement_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP")
 
 ///|
 /// `RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP`
 pub fn relative_homology_group_euclidean_complement_step() -> @kernel.Thm {
-  relative_homology_group_euclidean_complement_step_c.get()
+  thm_store.get("RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP")
 }
 
 ///|
@@ -19861,16 +18817,13 @@ fn step_340() -> Unit raise {
   let t11478 = @term_syntax.parse_term("(n : Num)")
   let t11479 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(p : Int)"), t11478, t11477, t11476]), relative_homology_group_euclidean_complement_step()))
   let t11640 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t11479), t11480), t11481), t11482), t11486), t11487), t11488), t11489), t11490), t11497), t11498), t11503), t11504), t11505), @tactics.strip_tac), t11507), t11511), t11537), t11538), t11539), t11540), t11541), t11542), t11543), @tactics.conj_tac), t11639)
-  isomorphic_relative_homology_groups_euclidean_complements_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → isomorphic_group(relative_homology_group((p, euclidean_space(n), DIFF(topspace(euclidean_space(n)), s))), relative_homology_group((p, euclidean_space(n), DIFF(topspace(euclidean_space(n)), t))))"), t11640))
+  thm_store.set("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → isomorphic_group(relative_homology_group((p, euclidean_space(n), DIFF(topspace(euclidean_space(n)), s))), relative_homology_group((p, euclidean_space(n), DIFF(topspace(euclidean_space(n)), t))))"), t11640))
 }
-
-///|
-let isomorphic_relative_homology_groups_euclidean_complements_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS")
 
 ///|
 /// `ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS`
 pub fn isomorphic_relative_homology_groups_euclidean_complements() -> @kernel.Thm {
-  isomorphic_relative_homology_groups_euclidean_complements_c.get()
+  thm_store.get("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS")
 }
 
 ///|
@@ -20122,16 +19075,13 @@ fn step_341() -> Unit raise {
   })
   let t11685 = @simp.simp_tac(@list.List([@metric.subtopology_topspace(), @metric.homeomorphic_space_refl()]))
   let t11849 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t11685), @tactics.disch_tac), t11691), t11692), t11693), t11694), @tactics.strip_tac), t11698), t11702), t11706), t11711), t11715), t11716), t11718), t11719), t11720), t11848)
-  invariance_of_dimension_closed_in_euclidean_space_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) → homeomorphic_space(subtopology(euclidean_space(n), s), euclidean_space(n)) == (s == topspace(euclidean_space(n)))"), t11849))
+  thm_store.set("INVARIANCE_OF_DIMENSION_CLOSED_IN_EUCLIDEAN_SPACE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) → homeomorphic_space(subtopology(euclidean_space(n), s), euclidean_space(n)) == (s == topspace(euclidean_space(n)))"), t11849))
 }
-
-///|
-let invariance_of_dimension_closed_in_euclidean_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVARIANCE_OF_DIMENSION_CLOSED_IN_EUCLIDEAN_SPACE")
 
 ///|
 /// `INVARIANCE_OF_DIMENSION_CLOSED_IN_EUCLIDEAN_SPACE`
 pub fn invariance_of_dimension_closed_in_euclidean_space() -> @kernel.Thm {
-  invariance_of_dimension_closed_in_euclidean_space_c.get()
+  thm_store.get("INVARIANCE_OF_DIMENSION_CLOSED_IN_EUCLIDEAN_SPACE")
 }
 
 ///|
@@ -20147,16 +19097,13 @@ fn step_342() -> Unit raise {
   let t11851 = @simp.asm_simp_tac(@list.List([isomorphic_relative_homology_groups_euclidean_complements()]))
   let t11850 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.right_imp_forall_thm()]))(isomorphic_relative_contractible_space_imp_homology_groups()))
   let t11859 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t11850), t11851), t11852), t11853), t11854), @tactics.eq_tac), t11855), t11856), t11857), t11858)
-  isomorphic_homology_groups_euclidean_complements_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → isomorphic_group(homology_group((p, subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), s)))), homology_group((p, subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), t)))))"), t11859))
+  thm_store.set("ISOMORPHIC_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Int, ∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → isomorphic_group(homology_group((p, subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), s)))), homology_group((p, subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), t)))))"), t11859))
 }
-
-///|
-let isomorphic_homology_groups_euclidean_complements_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS")
 
 ///|
 /// `ISOMORPHIC_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS`
 pub fn isomorphic_homology_groups_euclidean_complements() -> @kernel.Thm {
-  isomorphic_homology_groups_euclidean_complements_c.get()
+  thm_store.get("ISOMORPHIC_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS")
 }
 
 ///|
@@ -20165,16 +19112,13 @@ fn step_343() -> Unit raise {
   let t11861 = @simp.asm_simp_tac(@list.List([isomorphic_homology_groups_euclidean_complements()]))
   let t11860 = @tactics.match_mp_tac(isomorphic_homology_imp_path_components())
   let t11862 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t11860), t11861)
-  card_eq_path_components_euclidean_complements_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → op_eq_us_c(path_components_of(subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), s))), path_components_of(subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), t))))"), t11862))
+  thm_store.set("CARD_EQ_PATH_COMPONENTS_EUCLIDEAN_COMPLEMENTS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → op_eq_us_c(path_components_of(subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), s))), path_components_of(subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), t))))"), t11862))
 }
-
-///|
-let card_eq_path_components_euclidean_complements_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_EQ_PATH_COMPONENTS_EUCLIDEAN_COMPLEMENTS")
 
 ///|
 /// `CARD_EQ_PATH_COMPONENTS_EUCLIDEAN_COMPLEMENTS`
 pub fn card_eq_path_components_euclidean_complements() -> @kernel.Thm {
-  card_eq_path_components_euclidean_complements_c.get()
+  thm_store.get("CARD_EQ_PATH_COMPONENTS_EUCLIDEAN_COMPLEMENTS")
 }
 
 ///|
@@ -20184,16 +19128,13 @@ fn step_344() -> Unit raise {
   let t11864 = @tactics.match_mp_tac(isomorphic_homology_imp_path_connectedness())
   let t11863 = @simp.rewrite_tac(@list.List([@metric.path_connected_in(), @sets.subset_diff()]))
   let t11866 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t11863), t11864), t11865)
-  path_connected_in_euclidean_complements_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → path_connected_in(euclidean_space(n), DIFF(topspace(euclidean_space(n)), s)) == path_connected_in(euclidean_space(n), DIFF(topspace(euclidean_space(n)), t))"), t11866))
+  thm_store.set("PATH_CONNECTED_IN_EUCLIDEAN_COMPLEMENTS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → path_connected_in(euclidean_space(n), DIFF(topspace(euclidean_space(n)), s)) == path_connected_in(euclidean_space(n), DIFF(topspace(euclidean_space(n)), t))"), t11866))
 }
-
-///|
-let path_connected_in_euclidean_complements_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_CONNECTED_IN_EUCLIDEAN_COMPLEMENTS")
 
 ///|
 /// `PATH_CONNECTED_IN_EUCLIDEAN_COMPLEMENTS`
 pub fn path_connected_in_euclidean_complements() -> @kernel.Thm {
-  path_connected_in_euclidean_complements_c.get()
+  thm_store.get("PATH_CONNECTED_IN_EUCLIDEAN_COMPLEMENTS")
 }
 
 ///|
@@ -20214,16 +19155,13 @@ fn step_345() -> Unit raise {
     })(t11870(x11871))
   })
   let t11878 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t11872), t11873), @tactics.binop_tac), t11874), t11875), t11876), t11877)
-  card_eq_connected_components_euclidean_complements_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → op_eq_us_c(connected_components_of(subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), s))), connected_components_of(subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), t))))"), t11878))
+  thm_store.set("CARD_EQ_CONNECTED_COMPONENTS_EUCLIDEAN_COMPLEMENTS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → op_eq_us_c(connected_components_of(subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), s))), connected_components_of(subtopology(euclidean_space(n), DIFF(topspace(euclidean_space(n)), t))))"), t11878))
 }
-
-///|
-let card_eq_connected_components_euclidean_complements_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_EQ_CONNECTED_COMPONENTS_EUCLIDEAN_COMPLEMENTS")
 
 ///|
 /// `CARD_EQ_CONNECTED_COMPONENTS_EUCLIDEAN_COMPLEMENTS`
 pub fn card_eq_connected_components_euclidean_complements() -> @kernel.Thm {
-  card_eq_connected_components_euclidean_complements_c.get()
+  thm_store.get("CARD_EQ_CONNECTED_COMPONENTS_EUCLIDEAN_COMPLEMENTS")
 }
 
 ///|
@@ -20237,16 +19175,13 @@ fn step_346() -> Unit raise {
   let t11880 = @simp.rewrite_tac(@list.List([@metric.connected_space_iff_components_subset_sing()]))
   let t11879 = @simp.rewrite_tac(@list.List([@metric.connected_in(), @sets.subset_diff()]))
   let t11886 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t11879), t11880), t11881), t11882), t11883), t11884), t11885)
-  connected_in_euclidean_complements_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → connected_in(euclidean_space(n), DIFF(topspace(euclidean_space(n)), s)) == connected_in(euclidean_space(n), DIFF(topspace(euclidean_space(n)), t))"), t11886))
+  thm_store.set("CONNECTED_IN_EUCLIDEAN_COMPLEMENTS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : ((Num) -> Real) -> Bool, ∀ t : ((Num) -> Real) -> Bool, closed_in(euclidean_space(n), s) && closed_in(euclidean_space(n), t) && homeomorphic_space(subtopology(euclidean_space(n), s), subtopology(euclidean_space(n), t)) → connected_in(euclidean_space(n), DIFF(topspace(euclidean_space(n)), s)) == connected_in(euclidean_space(n), DIFF(topspace(euclidean_space(n)), t))"), t11886))
 }
-
-///|
-let connected_in_euclidean_complements_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONNECTED_IN_EUCLIDEAN_COMPLEMENTS")
 
 ///|
 /// `CONNECTED_IN_EUCLIDEAN_COMPLEMENTS`
 pub fn connected_in_euclidean_complements() -> @kernel.Thm {
-  connected_in_euclidean_complements_c.get()
+  thm_store.get("CONNECTED_IN_EUCLIDEAN_COMPLEMENTS")
 }
 
 ///|
@@ -20299,16 +19234,13 @@ fn step_347() -> Unit raise {
       })(x11909))
     })(x11910)(x11910)
   }), @tactics.ants_tac), t11920)
-  invariance_of_dimension_euclidean_space_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, homeomorphic_space(euclidean_space(m), euclidean_space(n)) == (m == n)"), t11921))
+  thm_store.set("INVARIANCE_OF_DIMENSION_EUCLIDEAN_SPACE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, homeomorphic_space(euclidean_space(m), euclidean_space(n)) == (m == n)"), t11921))
 }
-
-///|
-let invariance_of_dimension_euclidean_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVARIANCE_OF_DIMENSION_EUCLIDEAN_SPACE")
 
 ///|
 /// `INVARIANCE_OF_DIMENSION_EUCLIDEAN_SPACE`
 pub fn invariance_of_dimension_euclidean_space() -> @kernel.Thm {
-  invariance_of_dimension_euclidean_space_c.get()
+  thm_store.get("INVARIANCE_OF_DIMENSION_EUCLIDEAN_SPACE")
 }
 
 ///|
@@ -21664,16 +20596,13 @@ fn step_348() -> Unit raise {
   })
   let t12094 = @list.List([@tactics.thenl(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t12085), t12093), @tactics.all_tac])
   let t13030 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))), t12094), t12095), t12096), t12100), t12102), t12106), t12112), t12116), t12123), t12127), t12131), t12135), t12144), t12147), t12148), t12158), t12162), t12336), t12339), t12489), t12490), t12501), t12502), t12532), t12534), t12535), @tactics.strip_tac), t12539), t12553), t12554), t12555), t12556), t12557), t12558), t12559), t12563), t12579), t12583), t12910), t12911), t13029)
-  invariance_of_domain_euclidean_space_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ u : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, open_in(euclidean_space(n), u) && continuous_map((subtopology(euclidean_space(n), u), euclidean_space(n)), f) && (∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(x, u) && IN(y, u) && f(x) == f(y) → x == y) → open_in(euclidean_space(n), IMAGE(f, u))"), t13030))
+  thm_store.set("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ u : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, open_in(euclidean_space(n), u) && continuous_map((subtopology(euclidean_space(n), u), euclidean_space(n)), f) && (∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(x, u) && IN(y, u) && f(x) == f(y) → x == y) → open_in(euclidean_space(n), IMAGE(f, u))"), t13030))
 }
-
-///|
-let invariance_of_domain_euclidean_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE")
 
 ///|
 /// `INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE`
 pub fn invariance_of_domain_euclidean_space() -> @kernel.Thm {
-  invariance_of_domain_euclidean_space_c.get()
+  thm_store.get("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE")
 }
 
 ///|
@@ -21689,16 +20618,13 @@ fn step_349() -> Unit raise {
   let t13032 = @tactics.match_mp_tac(@metric.injective_open_imp_embedding_map())
   let t13031 = @tactics.repeat_tac(@tactics.strip_tac)
   let t13040 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.injective_on_alt()])), t13031), t13032), t13033), t13034), t13035), @tactics.disch_tac), t13036), t13037), t13038), t13039)
-  invariance_of_domain_euclidean_space_embedding_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ u : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, open_in(euclidean_space(n), u) && continuous_map((subtopology(euclidean_space(n), u), euclidean_space(n)), f) && (∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(x, u) && IN(y, u) && f(x) == f(y) → x == y) → embedding_map((subtopology(euclidean_space(n), u), euclidean_space(n)), f)"), t13040))
+  thm_store.set("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ u : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, open_in(euclidean_space(n), u) && continuous_map((subtopology(euclidean_space(n), u), euclidean_space(n)), f) && (∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(x, u) && IN(y, u) && f(x) == f(y) → x == y) → embedding_map((subtopology(euclidean_space(n), u), euclidean_space(n)), f)"), t13040))
 }
-
-///|
-let invariance_of_domain_euclidean_space_embedding_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP")
 
 ///|
 /// `INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP`
 pub fn invariance_of_domain_euclidean_space_embedding_map() -> @kernel.Thm {
-  invariance_of_domain_euclidean_space_embedding_map_c.get()
+  thm_store.get("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP")
 }
 
 ///|
@@ -21732,16 +20658,13 @@ fn step_350() -> Unit raise {
     }
   }))
   let t13062 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t13047), t13051), t13061)
-  invariance_of_domain_euclidean_space_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ u : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, n <= m && open_in(euclidean_space(m), u) && continuous_map((subtopology(euclidean_space(m), u), euclidean_space(n)), f) && (∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(x, u) && IN(y, u) && f(x) == f(y) → x == y) → open_in(euclidean_space(n), IMAGE(f, u))"), t13062))
+  thm_store.set("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_GEN", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ u : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, n <= m && open_in(euclidean_space(m), u) && continuous_map((subtopology(euclidean_space(m), u), euclidean_space(n)), f) && (∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(x, u) && IN(y, u) && f(x) == f(y) → x == y) → open_in(euclidean_space(n), IMAGE(f, u))"), t13062))
 }
-
-///|
-let invariance_of_domain_euclidean_space_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_GEN")
 
 ///|
 /// `INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_GEN`
 pub fn invariance_of_domain_euclidean_space_gen() -> @kernel.Thm {
-  invariance_of_domain_euclidean_space_gen_c.get()
+  thm_store.get("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_GEN")
 }
 
 ///|
@@ -21758,16 +20681,13 @@ fn step_351() -> Unit raise {
   let t13064 = @tactics.match_mp_tac(@metric.injective_open_imp_embedding_map())
   let t13063 = @tactics.repeat_tac(@tactics.strip_tac)
   let t13073 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.injective_on_alt()])), t13063), t13064), t13065), t13066), t13067), @tactics.disch_tac), t13068), t13069), t13070), t13071), t13072)
-  invariance_of_domain_euclidean_space_embedding_map_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ u : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, n <= m && open_in(euclidean_space(m), u) && continuous_map((subtopology(euclidean_space(m), u), euclidean_space(n)), f) && (∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(x, u) && IN(y, u) && f(x) == f(y) → x == y) → embedding_map((subtopology(euclidean_space(m), u), euclidean_space(n)), f)"), t13073))
+  thm_store.set("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP_GEN", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ u : ((Num) -> Real) -> Bool, ∀ f : ((Num) -> Real, Num) -> Real, n <= m && open_in(euclidean_space(m), u) && continuous_map((subtopology(euclidean_space(m), u), euclidean_space(n)), f) && (∀ x : (Num) -> Real, ∀ y : (Num) -> Real, IN(x, u) && IN(y, u) && f(x) == f(y) → x == y) → embedding_map((subtopology(euclidean_space(m), u), euclidean_space(n)), f)"), t13073))
 }
-
-///|
-let invariance_of_domain_euclidean_space_embedding_map_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP_GEN")
 
 ///|
 /// `INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP_GEN`
 pub fn invariance_of_domain_euclidean_space_embedding_map_gen() -> @kernel.Thm {
-  invariance_of_domain_euclidean_space_embedding_map_gen_c.get()
+  thm_store.get("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP_GEN")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream 100/chords.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/chords")
+
+///|
 /// 100/chords.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -13,31 +16,25 @@ fn step_2() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@convex.convex_hull_2_alt(), @sets.in_elim_thm()]))
   let t1 = @simp.once_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("INSERT((a : _), INSERT((b : _), EMPTY)) == INSERT(b, INSERT(a, EMPTY))"))]))
   let t4 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@convex.between_in_convex_hull()])), t1), t2), @tactics.ap_term_tac), @tactics.abs_tac), t3), @tactics.ap_term_tac), @vectors.vector_arith_tac)
-  between_thm_c.set(@tactics.prove(@term_syntax.parse_term("between((x : Cart[Real, _]), ((a : Cart[Real, _]), (b : Cart[Real, _]))) == (∃ u : Real, real_of_num(0) <= u && u <= real_of_num(1) && x == op_pct(u, a) + op_pct(real_of_num(1) - u, b))"), t4))
+  thm_store.set("BETWEEN_THM", @tactics.prove(@term_syntax.parse_term("between((x : Cart[Real, _]), ((a : Cart[Real, _]), (b : Cart[Real, _]))) == (∃ u : Real, real_of_num(0) <= u && u <= real_of_num(1) && x == op_pct(u, a) + op_pct(real_of_num(1) - u, b))"), t4))
 }
-
-///|
-let between_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BETWEEN_THM")
 
 ///|
 /// `BETWEEN_THM`
 pub fn between_thm() -> @kernel.Thm {
-  between_thm_c.get()
+  thm_store.get("BETWEEN_THM")
 }
 
 ///|
 /// length
 fn step_3() -> Unit raise {
-  length_c.set(@pair.new_definition(@term_syntax.parse_term("(length : ((Cart[Real, 2], Cart[Real, 2])) -> Real)(((A : Cart[Real, 2]), (B : Cart[Real, 2]))) == norm(B - A)")))
+  thm_store.set("length", @pair.new_definition(@term_syntax.parse_term("(length : ((Cart[Real, 2], Cart[Real, 2])) -> Real)(((A : Cart[Real, 2]), (B : Cart[Real, 2]))) == norm(B - A)")))
 }
-
-///|
-let length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("length")
 
 ///|
 /// `length`
 pub fn length() -> @kernel.Thm {
-  length_c.get()
+  thm_store.get("length")
 }
 
 ///|
@@ -54,16 +51,13 @@ fn step_4() -> Unit raise {
   })(t10)
   let t5 = @simp.simp_tac(@list.List([@realarith.real_pow_2()]))
   let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t5), t11), t12)
-  lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, real_of_num(0) <= x && real_of_num(0) <= y → (pow(x, 2) == pow(y, 2)) == (x == y)"), t13))
+  thm_store.set("lemma", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, real_of_num(0) <= x && real_of_num(0) <= y → (pow(x, 2) == pow(y, 2)) == (x == y)"), t13))
 }
-
-///|
-let lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lemma")
 
 ///|
 /// `lemma`
 pub fn lemma() -> @kernel.Thm {
-  lemma_c.get()
+  thm_store.get("lemma")
 }
 
 ///|
@@ -73,16 +67,13 @@ fn step_5() -> Unit raise {
   let t15 = @tactics.match_mp_tac(@equal.gsym(lemma()))
   let t14 = @equal.gsym(@real.real_pow_mul())
   let t17 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@vectors.norm_pow_2()), t14])), t15), t16)
-  norm_cross_c.set(@tactics.prove(@term_syntax.parse_term("(norm((a : Cart[Real, _])) * norm((b : Cart[Real, _])) == norm((c : Cart[Real, _])) * norm((d : Cart[Real, _]))) == (dot(a, a) * dot(b, b) == dot(c, c) * dot(d, d))"), t17))
+  thm_store.set("NORM_CROSS", @tactics.prove(@term_syntax.parse_term("(norm((a : Cart[Real, _])) * norm((b : Cart[Real, _])) == norm((c : Cart[Real, _])) * norm((d : Cart[Real, _]))) == (dot(a, a) * dot(b, b) == dot(c, c) * dot(d, d))"), t17))
 }
-
-///|
-let norm_cross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_CROSS")
 
 ///|
 /// `NORM_CROSS`
 pub fn norm_cross() -> @kernel.Thm {
-  norm_cross_c.get()
+  thm_store.get("NORM_CROSS")
 }
 
 ///|
@@ -132,16 +123,13 @@ fn step_6() -> Unit raise {
   }))
   let t18 = @simp.rewrite_tac(@list.List([length(), norm_cross(), between_thm()]))
   let t49 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t18), t22), t26), t30), t37), t42), t43), t44), t46), t47), t48)
-  segment_chords_c.set(@tactics.prove(@term_syntax.parse_term("∀ centre : Cart[Real, 2], ∀ radius : Real, ∀ q : Cart[Real, 2], ∀ r : Cart[Real, 2], ∀ s : Cart[Real, 2], ∀ t : Cart[Real, 2], ∀ b : Cart[Real, 2], between(b, (q, r)) && between(b, (s, t)) && length((q, centre)) == radius && length((r, centre)) == radius && length((s, centre)) == radius && length((t, centre)) == radius → length((q, b)) * length((b, r)) == length((s, b)) * length((b, t))"), t49))
+  thm_store.set("SEGMENT_CHORDS", @tactics.prove(@term_syntax.parse_term("∀ centre : Cart[Real, 2], ∀ radius : Real, ∀ q : Cart[Real, 2], ∀ r : Cart[Real, 2], ∀ s : Cart[Real, 2], ∀ t : Cart[Real, 2], ∀ b : Cart[Real, 2], between(b, (q, r)) && between(b, (s, t)) && length((q, centre)) == radius && length((r, centre)) == radius && length((s, centre)) == radius && length((t, centre)) == radius → length((q, b)) * length((b, r)) == length((s, b)) * length((b, t))"), t49))
 }
-
-///|
-let segment_chords_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEGMENT_CHORDS")
 
 ///|
 /// `SEGMENT_CHORDS`
 pub fn segment_chords() -> @kernel.Thm {
-  segment_chords_c.get()
+  thm_store.get("SEGMENT_CHORDS")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream 100/arithmetic_geometric_mean.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/arithmetic_geometric_mean")
+
+///|
 /// 100/arithmetic_geometric_mean.ml:6
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -17,16 +20,13 @@ fn step_2() -> Unit raise {
   let t2 = @list.List([@calc_rat.real_arith_tac, @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))"))]))])
   let t1 = @simp.rewrite_tac(@list.List([@iterate.sum_clauses_numseg(), @calc_num.arith_eq(), @arith.add_clauses()]))
   let t8 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.conv_tac(@equal.once_depth_conv(@equal.sym_conv)), @tactics.gen_tac), @nums.induct_tac), t1), t2), t3), t4), t5), t6), t7), @calc_rat.real_arith_tac)
-  lemma_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, pow(x, n + 1) - (real_of_num(n) + real_of_num(1)) * x + real_of_num(n) == pow(x - real_of_num(1), 2) * sum(op_dot_dot(1, n), (k : Num) => real_of_num(k) * pow(x, n - k))"), t8))
+  thm_store.set("LEMMA_1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, pow(x, n + 1) - (real_of_num(n) + real_of_num(1)) * x + real_of_num(n) == pow(x - real_of_num(1), 2) * sum(op_dot_dot(1, n), (k : Num) => real_of_num(k) * pow(x, n - k))"), t8))
 }
-
-///|
-let lemma_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEMMA_1")
 
 ///|
 /// `LEMMA_1`
 pub fn lemma_1() -> @kernel.Thm {
-  lemma_1_c.get()
+  thm_store.get("LEMMA_1")
 }
 
 ///|
@@ -38,16 +38,13 @@ fn step_3() -> Unit raise {
   let t10 = @tactics.match_mp_tac(@analysis.real_le_mul())
   let t9 = @simp.rewrite_tac(@list.List([lemma_1()]))
   let t14 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9), t10), t11), t12), t13)
-  lemma_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, real_of_num(0) <= x → real_of_num(0) <= pow(x, n + 1) - (real_of_num(n) + real_of_num(1)) * x + real_of_num(n)"), t14))
+  thm_store.set("LEMMA_2", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, real_of_num(0) <= x → real_of_num(0) <= pow(x, n + 1) - (real_of_num(n) + real_of_num(1)) * x + real_of_num(n)"), t14))
 }
-
-///|
-let lemma_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEMMA_2")
 
 ///|
 /// `LEMMA_2`
 pub fn lemma_2() -> @kernel.Thm {
-  lemma_2_c.get()
+  thm_store.get("LEMMA_2")
 }
 
 ///|
@@ -87,16 +84,13 @@ fn step_4() -> Unit raise {
   let t16 = @simp.abbrev_tac(@term_syntax.parse_term("(b : Real) == sum(op_dot_dot(1, (n : Num)), (x : (Num) -> Real)) / real_of_num(n)"))
   let t15 = @simp.abbrev_tac(@term_syntax.parse_term("(a : Real) == sum(op_dot_dot(1, (n : Num) + 1), (x : (Num) -> Real)) / (real_of_num(n) + real_of_num(1))"))
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t15), t16), t20), t23), t24), t28), t29), t30), t32), t33), t34), t38), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t39), t40), @tactics.ap_thm_tac), @tactics.ap_term_tac), t41), t42), t43)
-  lemma_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : (Num) -> Real, 1 <= n && (∀ i : Num, 1 <= i && i <= n + 1 → real_of_num(0) <= x(i)) → x(n + 1) * pow(sum(op_dot_dot(1, n), x) / real_of_num(n), n) <= pow(sum(op_dot_dot(1, n + 1), x) / (real_of_num(n) + real_of_num(1)), n + 1)"), t44))
+  thm_store.set("LEMMA_3", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : (Num) -> Real, 1 <= n && (∀ i : Num, 1 <= i && i <= n + 1 → real_of_num(0) <= x(i)) → x(n + 1) * pow(sum(op_dot_dot(1, n), x) / real_of_num(n), n) <= pow(sum(op_dot_dot(1, n + 1), x) / (real_of_num(n) + real_of_num(1)), n + 1)"), t44))
 }
-
-///|
-let lemma_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEMMA_3")
 
 ///|
 /// `LEMMA_3`
 pub fn lemma_3() -> @kernel.Thm {
-  lemma_3_c.get()
+  thm_store.get("LEMMA_3")
 }
 
 ///|
@@ -120,16 +114,13 @@ fn step_5() -> Unit raise {
   let t46 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : (Num) -> Real)"))
   let t45 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))"))]))
   let t60 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@calc_num.arith(), @products.product_clauses_numseg()]))), t45), t46), t47), t59)
-  agm_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : (Num) -> Real, 1 <= n && (∀ i : Num, 1 <= i && i <= n → real_of_num(0) <= a(i)) → product(op_dot_dot(1, n), a) <= pow(sum(op_dot_dot(1, n), a) / real_of_num(n), n)"), t60))
+  thm_store.set("AGM", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : (Num) -> Real, 1 <= n && (∀ i : Num, 1 <= i && i <= n → real_of_num(0) <= a(i)) → product(op_dot_dot(1, n), a) <= pow(sum(op_dot_dot(1, n), a) / real_of_num(n), n)"), t60))
 }
-
-///|
-let agm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AGM")
 
 ///|
 /// `AGM`
 pub fn agm() -> @kernel.Thm {
-  agm_c.get()
+  thm_store.get("AGM")
 }
 
 ///|
@@ -146,16 +137,13 @@ fn step_6() -> Unit raise {
   let t62 = @tactics.match_mp_tac(@analysis.real_le_trans())
   let t61 = @tactics.repeat_tac(@tactics.strip_tac)
   let t71 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@calc_num.arith(), @int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))"))]))), t61), t62), t63), @tactics.conj_tac), t70)
-  agm_root_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : (Num) -> Real, 1 <= n && (∀ i : Num, 1 <= i && i <= n → real_of_num(0) <= a(i)) → root(n, product(op_dot_dot(1, n), a)) <= sum(op_dot_dot(1, n), a) / real_of_num(n)"), t71))
+  thm_store.set("AGM_ROOT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : (Num) -> Real, 1 <= n && (∀ i : Num, 1 <= i && i <= n → real_of_num(0) <= a(i)) → root(n, product(op_dot_dot(1, n), a)) <= sum(op_dot_dot(1, n), a) / real_of_num(n)"), t71))
 }
-
-///|
-let agm_root_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AGM_ROOT")
 
 ///|
 /// `AGM_ROOT`
 pub fn agm_root() -> @kernel.Thm {
-  agm_root_c.get()
+  thm_store.get("AGM_ROOT")
 }
 
 ///|

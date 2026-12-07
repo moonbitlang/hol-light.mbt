@@ -1,65 +1,56 @@
 // Translated from upstream Model/semantics.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Model/semantics")
+
+///|
 /// typeset
 fn step_1() -> Unit raise {
   let t1 = @term_syntax.parse_term("(typeset : ((List[Char]) -> V, Type) -> V)((tau : (List[Char]) -> V), Tyvar((s : List[Char]))) == tau(s) && typeset(tau, Bool) == boolset && typeset(tau, Ind) == indset && typeset(tau, Fun((a : Type), (b : Type))) == funspace(typeset(tau, a), typeset(tau, b))")
-  typeset_c.set(@recursion.new_recursive_definition(@syntax.type_recursion())(t1))
+  thm_store.set("typeset", @recursion.new_recursive_definition(@syntax.type_recursion())(t1))
 }
-
-///|
-let typeset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("typeset")
 
 ///|
 /// `typeset`
 pub fn typeset() -> @kernel.Thm {
-  typeset_c.get()
+  thm_store.get("typeset")
 }
 
 ///|
 /// semantics
 fn step_2() -> Unit raise {
   let t2 = @term_syntax.parse_term("(semantics : (((List[Char], Type)) -> V, (List[Char]) -> V, Term) -> V)((sigma : ((List[Char], Type)) -> V), (tau : (List[Char]) -> V), Var((n : List[Char]), (ty : Type))) == sigma((n, ty)) && semantics(sigma, tau, Equal(ty)) == abstract_(typeset(tau, ty), typeset(tau, Fun(ty, Bool)), (x : V) => abstract_(typeset(tau, ty), typeset(tau, Bool), (y : V) => boolean(x == y))) && semantics(sigma, tau, Select(ty)) == abstract_(typeset(tau, Fun(ty, Bool)), typeset(tau, ty), (s : V) => if (∃ x : V, op_lt_colon(x, suchthat(typeset(tau, ty), holds(s)))) { ch(suchthat(typeset(tau, ty), holds(s))) } else { ch(typeset(tau, ty)) }) && semantics(sigma, tau, Comb((s : Term), (t : Term))) == apply(semantics(sigma, tau, s), semantics(sigma, tau, t)) && semantics(sigma, tau, Abs(n, ty, t)) == abstract_(typeset(tau, ty), typeset(tau, typeof_(t)), (x : V) => semantics(op_bar_minus_gt((n, ty), x, sigma), tau, t))")
-  semantics_c.set(@recursion.new_recursive_definition(@syntax.term_recursion())(t2))
+  thm_store.set("semantics", @recursion.new_recursive_definition(@syntax.term_recursion())(t2))
 }
-
-///|
-let semantics_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("semantics")
 
 ///|
 /// `semantics`
 pub fn semantics() -> @kernel.Thm {
-  semantics_c.get()
+  thm_store.get("semantics")
 }
 
 ///|
 /// type_valuation
 fn step_3() -> Unit raise {
-  type_valuation_c.set(@pair.new_definition(@term_syntax.parse_term("(type_valuation : ((_) -> V) -> Bool)((tau : (_) -> V)) == (∀ x : _, ∃ y : V, op_lt_colon(y, tau(x)))")))
+  thm_store.set("type_valuation", @pair.new_definition(@term_syntax.parse_term("(type_valuation : ((_) -> V) -> Bool)((tau : (_) -> V)) == (∀ x : _, ∃ y : V, op_lt_colon(y, tau(x)))")))
 }
-
-///|
-let type_valuation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("type_valuation")
 
 ///|
 /// `type_valuation`
 pub fn type_valuation() -> @kernel.Thm {
-  type_valuation_c.get()
+  thm_store.get("type_valuation")
 }
 
 ///|
 /// term_valuation
 fn step_4() -> Unit raise {
-  term_valuation_c.set(@pair.new_definition(@term_syntax.parse_term("(term_valuation : ((List[Char]) -> V, ((_, Type)) -> V) -> Bool)((tau : (List[Char]) -> V), (sigma : ((_, Type)) -> V)) == (∀ n : _, ∀ ty : Type, op_lt_colon(sigma((n, ty)), typeset(tau, ty)))")))
+  thm_store.set("term_valuation", @pair.new_definition(@term_syntax.parse_term("(term_valuation : ((List[Char]) -> V, ((_, Type)) -> V) -> Bool)((tau : (List[Char]) -> V), (sigma : ((_, Type)) -> V)) == (∀ n : _, ∀ ty : Type, op_lt_colon(sigma((n, ty)), typeset(tau, ty)))")))
 }
-
-///|
-let term_valuation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("term_valuation")
 
 ///|
 /// `term_valuation`
 pub fn term_valuation() -> @kernel.Thm {
-  term_valuation_c.get()
+  thm_store.get("term_valuation")
 }
 
 ///|
@@ -67,16 +58,13 @@ pub fn term_valuation() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t3 = @meson.meson_tac(@list.List([]))
   let t4 = @tactics.then_tac(@simp.rewrite_tac(@list.List([term_valuation(), @modelset.valmod(), @pair.pair_eq()])), t3)
-  term_valuation_valmod_c.set(@tactics.prove(@term_syntax.parse_term("∀ sigma : ((_, Type)) -> V, ∀ taut : _, ∀ n : _, ∀ ty : Type, ∀ x : V, term_valuation((tau : (List[Char]) -> V), sigma) && op_lt_colon(x, typeset(tau, ty)) → term_valuation(tau, op_bar_minus_gt((n, ty), x, sigma))"), t4))
+  thm_store.set("TERM_VALUATION_VALMOD", @tactics.prove(@term_syntax.parse_term("∀ sigma : ((_, Type)) -> V, ∀ taut : _, ∀ n : _, ∀ ty : Type, ∀ x : V, term_valuation((tau : (List[Char]) -> V), sigma) && op_lt_colon(x, typeset(tau, ty)) → term_valuation(tau, op_bar_minus_gt((n, ty), x, sigma))"), t4))
 }
-
-///|
-let term_valuation_valmod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TERM_VALUATION_VALMOD")
 
 ///|
 /// `TERM_VALUATION_VALMOD`
 pub fn term_valuation_valmod() -> @kernel.Thm {
-  term_valuation_valmod_c.get()
+  thm_store.get("TERM_VALUATION_VALMOD")
 }
 
 ///|
@@ -87,16 +75,13 @@ fn step_6() -> Unit raise {
   let t6 = @simp.rewrite_tac(@list.List([typeset()]))
   let t5 = @tactics.match_mp_tac(@syntax.type_induct())
   let t9 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])), @tactics.gen_tac), @tactics.disch_tac), t5), t6), @tactics.conj_tac), t8)
-  typeset_inhabited_c.set(@tactics.prove(@term_syntax.parse_term("∀ tau : (List[Char]) -> V, ∀ ty : Type, type_valuation(tau) → (∃ x : V, op_lt_colon(x, typeset(tau, ty)))"), t9))
+  thm_store.set("TYPESET_INHABITED", @tactics.prove(@term_syntax.parse_term("∀ tau : (List[Char]) -> V, ∀ ty : Type, type_valuation(tau) → (∃ x : V, op_lt_colon(x, typeset(tau, ty)))"), t9))
 }
-
-///|
-let typeset_inhabited_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TYPESET_INHABITED")
 
 ///|
 /// `TYPESET_INHABITED`
 pub fn typeset_inhabited() -> @kernel.Thm {
-  typeset_inhabited_c.get()
+  thm_store.get("TYPESET_INHABITED")
 }
 
 ///|
@@ -130,32 +115,26 @@ fn step_7() -> Unit raise {
   let t11 = @list.List([@meson.meson_tac(@list.List([term_valuation()])), @tactics.all_tac])
   let t10 = @simp.asm_simp_tac(@list.List([semantics(), typeset(), @syntax.has_type_rules()]))
   let t34 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@syntax.has_type_induct()), t10), @tactics.conj_tac), t11), t12), t13), t33)
-  semantics_typeset_induct_c.set(@tactics.prove(@term_syntax.parse_term("∀ tm : Term, ∀ ty : Type, has_type(tm, ty) → has_type(tm, ty) && (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) → op_lt_colon(semantics(sigma, tau, tm), typeset(tau, ty)))"), t34))
+  thm_store.set("SEMANTICS_TYPESET_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ tm : Term, ∀ ty : Type, has_type(tm, ty) → has_type(tm, ty) && (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) → op_lt_colon(semantics(sigma, tau, tm), typeset(tau, ty)))"), t34))
 }
-
-///|
-let semantics_typeset_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMANTICS_TYPESET_INDUCT")
 
 ///|
 /// `SEMANTICS_TYPESET_INDUCT`
 pub fn semantics_typeset_induct() -> @kernel.Thm {
-  semantics_typeset_induct_c.get()
+  thm_store.get("SEMANTICS_TYPESET_INDUCT")
 }
 
 ///|
 /// SEMANTICS_TYPESET
 fn step_8() -> Unit raise {
   let t35 = @meson.meson_tac(@list.List([semantics_typeset_induct()]))
-  semantics_typeset_c.set(@tactics.prove(@term_syntax.parse_term("∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, ∀ tm : Term, ∀ ty : Type, type_valuation(tau) && term_valuation(tau, sigma) && has_type(tm, ty) → op_lt_colon(semantics(sigma, tau, tm), typeset(tau, ty))"), t35))
+  thm_store.set("SEMANTICS_TYPESET", @tactics.prove(@term_syntax.parse_term("∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, ∀ tm : Term, ∀ ty : Type, type_valuation(tau) && term_valuation(tau, sigma) && has_type(tm, ty) → op_lt_colon(semantics(sigma, tau, tm), typeset(tau, ty))"), t35))
 }
-
-///|
-let semantics_typeset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMANTICS_TYPESET")
 
 ///|
 /// `SEMANTICS_TYPESET`
 pub fn semantics_typeset() -> @kernel.Thm {
-  semantics_typeset_c.get()
+  thm_store.get("SEMANTICS_TYPESET")
 }
 
 ///|
@@ -164,16 +143,13 @@ fn step_9() -> Unit raise {
   let t37 = @simp.asm_simp_tac(@list.List([@modelset.apply_abstract(), typeset(), semantics_typeset(), @modelset.abstract_in_funspace(), @modelset.boolean_in_boolset()]))
   let t36 = @simp.rewrite_tac(@list.List([@syntax.equation(), semantics()]))
   let t38 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t36), t37)
-  semantics_equation_c.set(@tactics.prove(@term_syntax.parse_term("∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, ∀ s : Term, ∀ t : Term, has_type(s, typeof_(s)) && has_type(t, typeof_(s)) && type_valuation(tau) && term_valuation(tau, sigma) → semantics(sigma, tau, op_eq_eq_eq(s, t)) == boolean(semantics(sigma, tau, s) == semantics(sigma, tau, t))"), t38))
+  thm_store.set("SEMANTICS_EQUATION", @tactics.prove(@term_syntax.parse_term("∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, ∀ s : Term, ∀ t : Term, has_type(s, typeof_(s)) && has_type(t, typeof_(s)) && type_valuation(tau) && term_valuation(tau, sigma) → semantics(sigma, tau, op_eq_eq_eq(s, t)) == boolean(semantics(sigma, tau, s) == semantics(sigma, tau, t))"), t38))
 }
-
-///|
-let semantics_equation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMANTICS_EQUATION")
 
 ///|
 /// `SEMANTICS_EQUATION`
 pub fn semantics_equation() -> @kernel.Thm {
-  semantics_equation_c.get()
+  thm_store.get("SEMANTICS_EQUATION")
 }
 
 ///|
@@ -191,16 +167,13 @@ fn step_10() -> Unit raise {
   let t40 = @simp.asm_rewrite_tac(@list.List([]))
   let t39 = @tactics.match_mp_tac(semantics_equation())
   let t48 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t39), t40), t44), t45), t46), t47)
-  semantics_equation_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, ∀ s : Term, ∀ t : Term, has_type(op_eq_eq_eq(s, t), Bool) && type_valuation(tau) && term_valuation(tau, sigma) → semantics(sigma, tau, op_eq_eq_eq(s, t)) == boolean(semantics(sigma, tau, s) == semantics(sigma, tau, t))"), t48))
+  thm_store.set("SEMANTICS_EQUATION_ALT", @tactics.prove(@term_syntax.parse_term("∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, ∀ s : Term, ∀ t : Term, has_type(op_eq_eq_eq(s, t), Bool) && type_valuation(tau) && term_valuation(tau, sigma) → semantics(sigma, tau, op_eq_eq_eq(s, t)) == boolean(semantics(sigma, tau, s) == semantics(sigma, tau, t))"), t48))
 }
-
-///|
-let semantics_equation_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMANTICS_EQUATION_ALT")
 
 ///|
 /// `SEMANTICS_EQUATION_ALT`
 pub fn semantics_equation_alt() -> @kernel.Thm {
-  semantics_equation_alt_c.get()
+  thm_store.get("SEMANTICS_EQUATION_ALT")
 }
 
 ///|
@@ -231,16 +204,13 @@ fn step_11() -> Unit raise {
       }, @modelset.apply_abstract())(t_1))
     })(x55)(x55)
   }), @tactics.ants_tac), t58), t62), t63)
-  semantics_select_c.set(@tactics.prove(@term_syntax.parse_term("has_type((p : Term), Fun((ty : Type), Bool)) && type_valuation((tau : (List[Char]) -> V)) && term_valuation(tau, (sigma : ((List[Char], Type)) -> V)) → semantics(sigma, tau, Comb(Select(ty), p)) == (if (∃ x : V, op_lt_colon(x, suchthat(typeset(tau, ty), holds(semantics(sigma, tau, p))))) { ch(suchthat(typeset(tau, ty), holds(semantics(sigma, tau, p)))) } else { ch(typeset(tau, ty)) })"), t64))
+  thm_store.set("SEMANTICS_SELECT", @tactics.prove(@term_syntax.parse_term("has_type((p : Term), Fun((ty : Type), Bool)) && type_valuation((tau : (List[Char]) -> V)) && term_valuation(tau, (sigma : ((List[Char], Type)) -> V)) → semantics(sigma, tau, Comb(Select(ty), p)) == (if (∃ x : V, op_lt_colon(x, suchthat(typeset(tau, ty), holds(semantics(sigma, tau, p))))) { ch(suchthat(typeset(tau, ty), holds(semantics(sigma, tau, p)))) } else { ch(typeset(tau, ty)) })"), t64))
 }
-
-///|
-let semantics_select_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMANTICS_SELECT")
 
 ///|
 /// `SEMANTICS_SELECT`
 pub fn semantics_select() -> @kernel.Thm {
-  semantics_select_c.get()
+  thm_store.get("SEMANTICS_SELECT")
 }
 
 ///|
@@ -252,16 +222,13 @@ fn step_12() -> Unit {
 ///|
 /// sequent
 fn step_13() -> Unit raise {
-  sequent_c.set(@pair.new_definition(@term_syntax.parse_term("(op_bar_eq : (List[Term], Term) -> Bool)((asms : List[Term]), (p : Term)) == (ALL((a : Term) => has_type(a, Bool), CONS(p, asms)) && (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) && ALL((a : Term) => semantics(sigma, tau, a) == True, asms) → semantics(sigma, tau, p) == True))")))
+  thm_store.set("sequent", @pair.new_definition(@term_syntax.parse_term("(op_bar_eq : (List[Term], Term) -> Bool)((asms : List[Term]), (p : Term)) == (ALL((a : Term) => has_type(a, Bool), CONS(p, asms)) && (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) && ALL((a : Term) => semantics(sigma, tau, a) == True, asms) → semantics(sigma, tau, p) == True))")))
 }
-
-///|
-let sequent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sequent")
 
 ///|
 /// `sequent`
 pub fn sequent() -> @kernel.Thm {
-  sequent_c.get()
+  thm_store.get("sequent")
 }
 
 ///|
@@ -297,16 +264,13 @@ fn step_14() -> Unit raise {
   let t66 = @simp.rewrite_tac(@list.List([semantics(), @syntax.welltyped_clauses()]))
   let t65 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm()]))
   let t91 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@syntax.raconv_induct()), t65), t66), t67), t69), t73), t74), t75), t76), @tactics.disch_tac), t77), t81), t82), t85), t86), t87), t88), t89), t90)
-  semantics_raconv_c.set(@tactics.prove(@term_syntax.parse_term("∀ env : List[(Term, Term)], ∀ tp : (Term, Term), RACONV(env, tp) → (∀ sigma1 : ((List[Char], Type)) -> V, ∀ sigma2 : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma1) && term_valuation(tau, sigma2) && (∀ x1 : List[Char], ∀ ty1 : Type, ∀ x2 : List[Char], ∀ ty2 : Type, ALPHAVARS(env, (Var(x1, ty1), Var(x2, ty2))) → semantics(sigma1, tau, Var(x1, ty1)) == semantics(sigma2, tau, Var(x2, ty2))) → welltyped(FST(tp)) && welltyped(SND(tp)) → semantics(sigma1, tau, FST(tp)) == semantics(sigma2, tau, SND(tp)))"), t91))
+  thm_store.set("SEMANTICS_RACONV", @tactics.prove(@term_syntax.parse_term("∀ env : List[(Term, Term)], ∀ tp : (Term, Term), RACONV(env, tp) → (∀ sigma1 : ((List[Char], Type)) -> V, ∀ sigma2 : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma1) && term_valuation(tau, sigma2) && (∀ x1 : List[Char], ∀ ty1 : Type, ∀ x2 : List[Char], ∀ ty2 : Type, ALPHAVARS(env, (Var(x1, ty1), Var(x2, ty2))) → semantics(sigma1, tau, Var(x1, ty1)) == semantics(sigma2, tau, Var(x2, ty2))) → welltyped(FST(tp)) && welltyped(SND(tp)) → semantics(sigma1, tau, FST(tp)) == semantics(sigma2, tau, SND(tp)))"), t91))
 }
-
-///|
-let semantics_raconv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMANTICS_RACONV")
 
 ///|
 /// `SEMANTICS_RACONV`
 pub fn semantics_raconv() -> @kernel.Thm {
-  semantics_raconv_c.get()
+  thm_store.get("SEMANTICS_RACONV")
 }
 
 ///|
@@ -317,16 +281,13 @@ fn step_15() -> Unit raise {
   let t93 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.imp_imp(), @theorems.right_imp_forall_thm(), @pair.forall_pair_thm()]))(semantics_raconv()))
   let t92 = @tactics.repeat_tac(@tactics.strip_tac)
   let t96 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@syntax.aconv()])), t92), t93), t94), t95)
-  semantics_aconv_c.set(@tactics.prove(@term_syntax.parse_term("∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, ∀ s : Term, ∀ t : Term, type_valuation(tau) && term_valuation(tau, sigma) && welltyped(s) && welltyped(t) && ACONV(s, t) → semantics(sigma, tau, s) == semantics(sigma, tau, t)"), t96))
+  thm_store.set("SEMANTICS_ACONV", @tactics.prove(@term_syntax.parse_term("∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, ∀ s : Term, ∀ t : Term, type_valuation(tau) && term_valuation(tau, sigma) && welltyped(s) && welltyped(t) && ACONV(s, t) → semantics(sigma, tau, s) == semantics(sigma, tau, t)"), t96))
 }
-
-///|
-let semantics_aconv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMANTICS_ACONV")
 
 ///|
 /// `SEMANTICS_ACONV`
 pub fn semantics_aconv() -> @kernel.Thm {
-  semantics_aconv_c.get()
+  thm_store.get("SEMANTICS_ACONV")
 }
 
 ///|
@@ -395,16 +356,13 @@ fn step_16() -> Unit raise {
   let t98 = @tactics.repeat_tac(@tactics.strip_tac)
   let t97 = @simp.asm_simp_tac(@list.List([@syntax.all_bool_term_union()]))
   let t146 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([sequent(), @lists.all()])), @tactics.strip_tac), @tactics.strip_tac), t97), t98), t107), t108), t112), t113), @tactics.conj_tac), t114), t115), t116), t117), t124), t125), @tactics.strip_tac), @tactics.strip_tac), t129), t132), t133), t136), t143), t144), t145)
-  binary_inference_rule_c.set(@tactics.prove(@term_syntax.parse_term("(has_type((p1 : Term), Bool) && has_type((p2 : Term), Bool) → has_type((q : Term), Bool) && (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) && semantics(sigma, tau, p1) == True && semantics(sigma, tau, p2) == True → semantics(sigma, tau, q) == True)) → op_bar_eq((asl1 : List[Term]), p1) && op_bar_eq((asl2 : List[Term]), p2) → op_bar_eq(TERM_UNION(asl1, asl2), q)"), t146))
+  thm_store.set("BINARY_INFERENCE_RULE", @tactics.prove(@term_syntax.parse_term("(has_type((p1 : Term), Bool) && has_type((p2 : Term), Bool) → has_type((q : Term), Bool) && (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) && semantics(sigma, tau, p1) == True && semantics(sigma, tau, p2) == True → semantics(sigma, tau, q) == True)) → op_bar_eq((asl1 : List[Term]), p1) && op_bar_eq((asl2 : List[Term]), p2) → op_bar_eq(TERM_UNION(asl1, asl2), q)"), t146))
 }
-
-///|
-let binary_inference_rule_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINARY_INFERENCE_RULE")
 
 ///|
 /// `BINARY_INFERENCE_RULE`
 pub fn binary_inference_rule() -> @kernel.Thm {
-  binary_inference_rule_c.get()
+  thm_store.get("BINARY_INFERENCE_RULE")
 }
 
 ///|
@@ -435,32 +393,26 @@ fn step_17() -> Unit raise {
       s148(x149)
     }
   }, @list.List([@theorems.swap_forall_thm()]))), t151), t152), t153), t154), t156), t157), t158), t159), @tactics.disch_tac), t160), t161), t162), @tactics.conj_tac), t163), t165), @tactics.disch_tac), t166), t167)
-  term_valuation_vfree_in_c.set(@tactics.prove(@term_syntax.parse_term("∀ tau : (List[Char]) -> V, ∀ sigma1 : ((List[Char], Type)) -> V, ∀ sigma2 : ((List[Char], Type)) -> V, ∀ t : Term, type_valuation(tau) && term_valuation(tau, sigma1) && term_valuation(tau, sigma2) && welltyped(t) && (∀ x : List[Char], ∀ ty : Type, VFREE_IN(Var(x, ty), t) → sigma1((x, ty)) == sigma2((x, ty))) → semantics(sigma1, tau, t) == semantics(sigma2, tau, t)"), t168))
+  thm_store.set("TERM_VALUATION_VFREE_IN", @tactics.prove(@term_syntax.parse_term("∀ tau : (List[Char]) -> V, ∀ sigma1 : ((List[Char], Type)) -> V, ∀ sigma2 : ((List[Char], Type)) -> V, ∀ t : Term, type_valuation(tau) && term_valuation(tau, sigma1) && term_valuation(tau, sigma2) && welltyped(t) && (∀ x : List[Char], ∀ ty : Type, VFREE_IN(Var(x, ty), t) → sigma1((x, ty)) == sigma2((x, ty))) → semantics(sigma1, tau, t) == semantics(sigma2, tau, t)"), t168))
 }
-
-///|
-let term_valuation_vfree_in_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TERM_VALUATION_VFREE_IN")
 
 ///|
 /// `TERM_VALUATION_VFREE_IN`
 pub fn term_valuation_vfree_in() -> @kernel.Thm {
-  term_valuation_vfree_in_c.get()
+  thm_store.get("TERM_VALUATION_VFREE_IN")
 }
 
 ///|
 /// ASSUME_correct
 fn step_18() -> Unit raise {
   let t169 = @simp.simp_tac(@list.List([sequent(), @lists.all()]))
-  assume_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Term, has_type(p, Bool) → op_bar_eq([p], p)"), t169))
+  thm_store.set("ASSUME_correct", @tactics.prove(@term_syntax.parse_term("∀ p : Term, has_type(p, Bool) → op_bar_eq([p], p)"), t169))
 }
-
-///|
-let assume_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ASSUME_correct")
 
 ///|
 /// `ASSUME_correct`
 pub fn assume_correct() -> @kernel.Thm {
-  assume_correct_c.get()
+  thm_store.get("ASSUME_correct")
 }
 
 ///|
@@ -469,16 +421,13 @@ fn step_19() -> Unit raise {
   let t171 = @meson.meson_tac(@list.List([@syntax.has_type_rules()]))
   let t170 = @simp.rewrite_tac(@list.List([@modelset.boolean(), @syntax.equation()]))
   let t172 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([sequent(), semantics_equation(), @lists.all(), @syntax.welltyped_v1()])), t170), t171)
-  refl_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : Term, welltyped(t) → op_bar_eq(NIL, op_eq_eq_eq(t, t))"), t172))
+  thm_store.set("REFL_correct", @tactics.prove(@term_syntax.parse_term("∀ t : Term, welltyped(t) → op_bar_eq(NIL, op_eq_eq_eq(t, t))"), t172))
 }
-
-///|
-let refl_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFL_correct")
 
 ///|
 /// `REFL_correct`
 pub fn refl_correct() -> @kernel.Thm {
-  refl_correct_c.get()
+  thm_store.get("REFL_correct")
 }
 
 ///|
@@ -502,16 +451,13 @@ fn step_20() -> Unit raise {
   }))
   let t173 = @simp.rewrite_tac(@list.List([@theorems.conj_assoc()]))
   let t186 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t173), t180), t181), @tactics.strip_tac), t182), @tactics.conj_tac), t185)
-  trans_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ asl1 : List[Term], ∀ asl2 : List[Term], ∀ l : Term, ∀ m1 : Term, ∀ m2 : Term, ∀ r : Term, op_bar_eq(asl1, op_eq_eq_eq(l, m1)) && op_bar_eq(asl2, op_eq_eq_eq(m2, r)) && ACONV(m1, m2) → op_bar_eq(TERM_UNION(asl1, asl2), op_eq_eq_eq(l, r))"), t186))
+  thm_store.set("TRANS_correct", @tactics.prove(@term_syntax.parse_term("∀ asl1 : List[Term], ∀ asl2 : List[Term], ∀ l : Term, ∀ m1 : Term, ∀ m2 : Term, ∀ r : Term, op_bar_eq(asl1, op_eq_eq_eq(l, m1)) && op_bar_eq(asl2, op_eq_eq_eq(m2, r)) && ACONV(m1, m2) → op_bar_eq(TERM_UNION(asl1, asl2), op_eq_eq_eq(l, r))"), t186))
 }
-
-///|
-let trans_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRANS_correct")
 
 ///|
 /// `TRANS_correct`
 pub fn trans_correct() -> @kernel.Thm {
-  trans_correct_c.get()
+  thm_store.get("TRANS_correct")
 }
 
 ///|
@@ -545,16 +491,13 @@ fn step_21() -> Unit raise {
   }))
   let t187 = @simp.rewrite_tac(@list.List([@theorems.conj_assoc()]))
   let t208 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t187), t194), t195), @tactics.strip_tac), t196), @tactics.conj_tac), t207)
-  mk_comb_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ asl1 : List[Term], ∀ l1 : Term, ∀ r1 : Term, ∀ asl2 : List[Term], ∀ l2 : Term, ∀ r2 : Term, op_bar_eq(asl1, op_eq_eq_eq(l1, r1)) && op_bar_eq(asl2, op_eq_eq_eq(l2, r2)) && (∃ rty : Type, typeof_(l1) == Fun(typeof_(l2), rty)) → op_bar_eq(TERM_UNION(asl1, asl2), op_eq_eq_eq(Comb(l1, l2), Comb(r1, r2)))"), t208))
+  thm_store.set("MK_COMB_correct", @tactics.prove(@term_syntax.parse_term("∀ asl1 : List[Term], ∀ l1 : Term, ∀ r1 : Term, ∀ asl2 : List[Term], ∀ l2 : Term, ∀ r2 : Term, op_bar_eq(asl1, op_eq_eq_eq(l1, r1)) && op_bar_eq(asl2, op_eq_eq_eq(l2, r2)) && (∃ rty : Type, typeof_(l1) == Fun(typeof_(l2), rty)) → op_bar_eq(TERM_UNION(asl1, asl2), op_eq_eq_eq(Comb(l1, l2), Comb(r1, r2)))"), t208))
 }
-
-///|
-let mk_comb_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_COMB_correct")
 
 ///|
 /// `MK_COMB_correct`
 pub fn mk_comb_correct() -> @kernel.Thm {
-  mk_comb_correct_c.get()
+  thm_store.get("MK_COMB_correct")
 }
 
 ///|
@@ -578,16 +521,13 @@ fn step_22() -> Unit raise {
   }))
   let t209 = @simp.rewrite_tac(@list.List([@theorems.conj_assoc()]))
   let t222 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t209), t216), t217), @tactics.strip_tac), t218), @tactics.conj_tac), t221)
-  eq_mp_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ asl1 : List[Term], ∀ asl2 : List[Term], ∀ p : Term, ∀ q : Term, ∀ p' : Term, op_bar_eq(asl1, op_eq_eq_eq(p, q)) && op_bar_eq(asl2, p') && ACONV(p, p') → op_bar_eq(TERM_UNION(asl1, asl2), q)"), t222))
+  thm_store.set("EQ_MP_correct", @tactics.prove(@term_syntax.parse_term("∀ asl1 : List[Term], ∀ asl2 : List[Term], ∀ p : Term, ∀ q : Term, ∀ p' : Term, op_bar_eq(asl1, op_eq_eq_eq(p, q)) && op_bar_eq(asl2, p') && ACONV(p, p') → op_bar_eq(TERM_UNION(asl1, asl2), q)"), t222))
 }
-
-///|
-let eq_mp_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_MP_correct")
 
 ///|
 /// `EQ_MP_correct`
 pub fn eq_mp_correct() -> @kernel.Thm {
-  eq_mp_correct_c.get()
+  thm_store.get("EQ_MP_correct")
 }
 
 ///|
@@ -607,16 +547,13 @@ fn step_23() -> Unit raise {
   let t224 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(a : Bool) && (a → (b : Bool)) → a && b")))
   let t223 = @simp.rewrite_tac(@list.List([sequent(), @lists.all()]))
   let t236 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t223), t224), @tactics.conj_tac), t227), t228), @tactics.disch_tac), t229), @tactics.strip_tac), t230), t231), t232), @tactics.conj_tac), t233), t234), t235)
-  beta_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : List[Char], ∀ ty : Type, ∀ t : Term, welltyped(t) → op_bar_eq(NIL, op_eq_eq_eq(Comb(Abs(x, ty, t), Var(x, ty)), t))"), t236))
+  thm_store.set("BETA_correct", @tactics.prove(@term_syntax.parse_term("∀ x : List[Char], ∀ ty : Type, ∀ t : Term, welltyped(t) → op_bar_eq(NIL, op_eq_eq_eq(Comb(Abs(x, ty, t), Var(x, ty)), t))"), t236))
 }
-
-///|
-let beta_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BETA_correct")
 
 ///|
 /// `BETA_correct`
 pub fn beta_correct() -> @kernel.Thm {
-  beta_correct_c.get()
+  thm_store.get("BETA_correct")
 }
 
 ///|
@@ -700,16 +637,13 @@ fn step_24() -> Unit raise {
   let t238 = @simp.asm_rewrite_tac(@list.List([]))
   let t237 = @simp.rewrite_tac(@list.List([sequent(), @lists.all()]))
   let t296 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t237), @tactics.strip_tac), t238), t239), @tactics.conj_tac), t241), @tactics.disch_tac), t242), t243), t244), t248), t249), t250), t251), t252), @tactics.disch_tac), t253), t262), t263), t264), t265), t269), t270), t271), t272), t273), @tactics.disch_tac), t274), t281), t289), t290), t291), @tactics.conj_tac), t292), t293), t294), t295)
-  abs_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ asl : List[Term], ∀ x : List[Char], ∀ ty : Type, ∀ l : Term, ∀ r : Term, !EX(VFREE_IN(Var(x, ty)), asl) && op_bar_eq(asl, op_eq_eq_eq(l, r)) → op_bar_eq(asl, op_eq_eq_eq(Abs(x, ty, l), Abs(x, ty, r)))"), t296))
+  thm_store.set("ABS_correct", @tactics.prove(@term_syntax.parse_term("∀ asl : List[Term], ∀ x : List[Char], ∀ ty : Type, ∀ l : Term, ∀ r : Term, !EX(VFREE_IN(Var(x, ty)), asl) && op_bar_eq(asl, op_eq_eq_eq(l, r)) → op_bar_eq(asl, op_eq_eq_eq(Abs(x, ty, l), Abs(x, ty, r)))"), t296))
 }
-
-///|
-let abs_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABS_correct")
 
 ///|
 /// `ABS_correct`
 pub fn abs_correct() -> @kernel.Thm {
-  abs_correct_c.get()
+  thm_store.get("ABS_correct")
 }
 
 ///|
@@ -757,32 +691,26 @@ fn step_25() -> Unit raise {
   let t298 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((a1 : Bool) && (b1 : Bool) → (c1 : Bool)) && (a1 && b1 && c1 → (a2 : Bool) && (b2 : Bool) → (c2 : Bool)) → a1 && a2 && b1 && b2 → c1 && c2")))
   let t297 = @simp.rewrite_tac(@list.List([sequent(), @trivia.o_def(), @pair.let_def(), @pair.let_end_def(), @equal.gsym(@theorems.conj_assoc())]))
   let t332 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t297), t298), @tactics.conj_tac), t302), t303), t304), @tactics.strip_tac), t305), t308), t309), t310), t311), t312), @tactics.eq_tac), @tactics.disch_tac), t313), t314), @tactics.disch_tac), t318), t331)
-  deduct_antisym_rule_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ asl1 : List[Term], ∀ asl2 : List[Term], ∀ p : _, ∀ q : _, op_bar_eq(asl1, (c1 : Term)) && op_bar_eq(asl2, (c2 : Term)) → LET((asl1' : List[Term]) => (asl2' : List[Term]) => LET_END(op_bar_eq(TERM_UNION(asl1', asl2'), op_eq_eq_eq(c1, c2))), FILTER(o(op_tilde, ACONV(c2)), asl1), FILTER(o(op_tilde, ACONV(c1)), asl2))"), t332))
+  thm_store.set("DEDUCT_ANTISYM_RULE_correct", @tactics.prove(@term_syntax.parse_term("∀ asl1 : List[Term], ∀ asl2 : List[Term], ∀ p : _, ∀ q : _, op_bar_eq(asl1, (c1 : Term)) && op_bar_eq(asl2, (c2 : Term)) → LET((asl1' : List[Term]) => (asl2' : List[Term]) => LET_END(op_bar_eq(TERM_UNION(asl1', asl2'), op_eq_eq_eq(c1, c2))), FILTER(o(op_tilde, ACONV(c2)), asl1), FILTER(o(op_tilde, ACONV(c1)), asl2))"), t332))
 }
-
-///|
-let deduct_antisym_rule_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEDUCT_ANTISYM_RULE_correct")
 
 ///|
 /// `DEDUCT_ANTISYM_RULE_correct`
 pub fn deduct_antisym_rule_correct() -> @kernel.Thm {
-  deduct_antisym_rule_correct_c.get()
+  thm_store.get("DEDUCT_ANTISYM_RULE_correct")
 }
 
 ///|
 /// DEST_VAR
 fn step_26() -> Unit raise {
   let t333 = @term_syntax.parse_term("(DEST_VAR : (Term) -> (List[Char], Type))(Var((x : List[Char]), (ty : Type))) == (x, ty)")
-  dest_var_c.set(@recursion.new_recursive_definition(@syntax.term_recursion())(t333))
+  thm_store.set("DEST_VAR", @recursion.new_recursive_definition(@syntax.term_recursion())(t333))
 }
-
-///|
-let dest_var_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_VAR")
 
 ///|
 /// `DEST_VAR`
 pub fn dest_var() -> @kernel.Thm {
-  dest_var_c.get()
+  thm_store.get("DEST_VAR")
 }
 
 ///|
@@ -798,16 +726,13 @@ fn step_27() -> Unit raise {
   let t335 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), @lists.mem(), @pair.pair_eq()]))
   let t334 = @simp.simp_tac(@list.List([@lists.itlist()]))
   let t343 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@ind_types.list_induct()), t334), t335), t336), t337), t338), t339), t340), t341), t342)
-  term_valuation_itlist_c.set(@tactics.prove(@term_syntax.parse_term("∀ ilist : List[(Term, Term)], ∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) && (∀ s : Term, ∀ s' : Term, MEM((s', s), ilist) → (∃ x : List[Char], ∃ ty : Type, s == Var(x, ty) && has_type(s', ty))) → term_valuation(tau, ITLIST(GABS((f : ((Term, Term), ((List[Char], Type)) -> V, (List[Char], Type)) -> V) => ∀ t : Term, ∀ x : Term, GEQ(f((t, x)), op_bar_minus_gt(DEST_VAR(x), semantics(sigma, tau, t)))), ilist, sigma))"), t343))
+  thm_store.set("TERM_VALUATION_ITLIST", @tactics.prove(@term_syntax.parse_term("∀ ilist : List[(Term, Term)], ∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) && (∀ s : Term, ∀ s' : Term, MEM((s', s), ilist) → (∃ x : List[Char], ∃ ty : Type, s == Var(x, ty) && has_type(s', ty))) → term_valuation(tau, ITLIST(GABS((f : ((Term, Term), ((List[Char], Type)) -> V, (List[Char], Type)) -> V) => ∀ t : Term, ∀ x : Term, GEQ(f((t, x)), op_bar_minus_gt(DEST_VAR(x), semantics(sigma, tau, t)))), ilist, sigma))"), t343))
 }
-
-///|
-let term_valuation_itlist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TERM_VALUATION_ITLIST")
 
 ///|
 /// `TERM_VALUATION_ITLIST`
 pub fn term_valuation_itlist() -> @kernel.Thm {
-  term_valuation_itlist_c.get()
+  thm_store.get("TERM_VALUATION_ITLIST")
 }
 
 ///|
@@ -905,16 +830,13 @@ fn step_28() -> Unit raise {
   let t345 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm()]))
   let t344 = @simp.rewrite_tac(@list.List([@lists.filter(), @lists.itlist(), @class.cond_id()]))
   let t408 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@ind_types.list_induct()), t344), t345), t346), t347), t348), t349), t352), @tactics.disch_tac), t353), t360), t364), t368), t375), t383), t391), t392), t393), t394), t402), t403), t404), t405), t406), @class.cond_cases_tac), t407)
-  itlist_valmod_filter_c.set(@tactics.prove(@term_syntax.parse_term("∀ ilist : List[(Term, Term)], ∀ sigma : ((List[Char], Type)) -> _, ∀ sem : (Term, Term) -> _, ∀ x : List[Char], ∀ ty : Type, ∀ y : List[Char], ∀ yty : Type, (∀ s : Term, ∀ s' : Term, MEM((s', s), ilist) → (∃ x : List[Char], ∃ ty : Type, s == Var(x, ty) && has_type(s', ty))) → ITLIST(GABS((f : ((Term, Term), ((List[Char], Type)) -> _, (List[Char], Type)) -> _) => ∀ t : Term, ∀ x : Term, GEQ(f((t, x)), op_bar_minus_gt(DEST_VAR(x), sem(x, t)))), FILTER(GABS((f : ((Term, Term)) -> Bool) => ∀ s' : Term, ∀ s : Term, GEQ(f((s', s)), !(s == Var(x, ty)))), ilist), sigma, (y, yty)) == (if y == x && yty == ty { sigma((y, yty)) } else { ITLIST(GABS((f : ((Term, Term), ((List[Char], Type)) -> _, (List[Char], Type)) -> _) => ∀ t : Term, ∀ x : Term, GEQ(f((t, x)), op_bar_minus_gt(DEST_VAR(x), sem(x, t)))), ilist, sigma, (y, yty)) })"), t408))
+  thm_store.set("ITLIST_VALMOD_FILTER", @tactics.prove(@term_syntax.parse_term("∀ ilist : List[(Term, Term)], ∀ sigma : ((List[Char], Type)) -> _, ∀ sem : (Term, Term) -> _, ∀ x : List[Char], ∀ ty : Type, ∀ y : List[Char], ∀ yty : Type, (∀ s : Term, ∀ s' : Term, MEM((s', s), ilist) → (∃ x : List[Char], ∃ ty : Type, s == Var(x, ty) && has_type(s', ty))) → ITLIST(GABS((f : ((Term, Term), ((List[Char], Type)) -> _, (List[Char], Type)) -> _) => ∀ t : Term, ∀ x : Term, GEQ(f((t, x)), op_bar_minus_gt(DEST_VAR(x), sem(x, t)))), FILTER(GABS((f : ((Term, Term)) -> Bool) => ∀ s' : Term, ∀ s : Term, GEQ(f((s', s)), !(s == Var(x, ty)))), ilist), sigma, (y, yty)) == (if y == x && yty == ty { sigma((y, yty)) } else { ITLIST(GABS((f : ((Term, Term), ((List[Char], Type)) -> _, (List[Char], Type)) -> _) => ∀ t : Term, ∀ x : Term, GEQ(f((t, x)), op_bar_minus_gt(DEST_VAR(x), sem(x, t)))), ilist, sigma, (y, yty)) })"), t408))
 }
-
-///|
-let itlist_valmod_filter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITLIST_VALMOD_FILTER")
 
 ///|
 /// `ITLIST_VALMOD_FILTER`
 pub fn itlist_valmod_filter() -> @kernel.Thm {
-  itlist_valmod_filter_c.get()
+  thm_store.get("ITLIST_VALMOD_FILTER")
 }
 
 ///|
@@ -925,16 +847,13 @@ fn step_29() -> Unit raise {
   let t410 = @tactics.conv_tac(@equal.once_depth_conv(@pair.gen_beta_conv))
   let t409 = @simp.simp_tac(@list.List([@lists.mem(), @lists.itlist(), @pair.forall_pair_thm()]))
   let t413 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@ind_types.list_induct()), t409), t410), t411), t412)
-  itlist_valmod_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[(_, _)], (∀ t : _, ∀ x : _, MEM((t, x), l) && (f : (_) -> _)(x) == (a : _) → (g : (_, _) -> _)(x, t) == (h : (_, _) -> _)(x, t)) && (i : (_) -> _)(a) == (j : (_) -> _)(a) → ITLIST(fn { (t, x) => op_bar_minus_gt(f(x), g(x, t)) }, l, i, a) == ITLIST(fn { (t, x) => op_bar_minus_gt(f(x), h(x, t)) }, l, j, a)"), t413))
+  thm_store.set("ITLIST_VALMOD_EQ", @tactics.prove(@term_syntax.parse_term("∀ l : List[(_, _)], (∀ t : _, ∀ x : _, MEM((t, x), l) && (f : (_) -> _)(x) == (a : _) → (g : (_, _) -> _)(x, t) == (h : (_, _) -> _)(x, t)) && (i : (_) -> _)(a) == (j : (_) -> _)(a) → ITLIST(fn { (t, x) => op_bar_minus_gt(f(x), g(x, t)) }, l, i, a) == ITLIST(fn { (t, x) => op_bar_minus_gt(f(x), h(x, t)) }, l, j, a)"), t413))
 }
-
-///|
-let itlist_valmod_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITLIST_VALMOD_EQ")
 
 ///|
 /// `ITLIST_VALMOD_EQ`
 pub fn itlist_valmod_eq() -> @kernel.Thm {
-  itlist_valmod_eq_c.get()
+  thm_store.get("ITLIST_VALMOD_EQ")
 }
 
 ///|
@@ -1216,16 +1135,13 @@ fn step_30() -> Unit raise {
   let t450 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(x : List[Char])"), t415])), t416), t417), t420), t421), t422), t423), t430), t431), t435), t439), t446), t447), t448), t449), @tactics.all_tac])
   let t414 = @simp.rewrite_tac(@list.List([@syntax.vsubst(), semantics()]))
   let t635 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@syntax.term_induct()), t414), @tactics.conj_tac), t450), @tactics.conj_tac), t453), t456), t457), t458), t459), t460), @pair.let_tac), @pair.let_tac), t464), t466), @class.cond_cases_tac), t474), t475), t476), t477), t478), @tactics.disch_tac), t479), t480), t481), t482), t483), t484), t485), t487), @tactics.disch_tac), t492), t493), t494), t495), t562), t565), t566), t567), t568), t569), t577), t578), t582), t585), t586), t588), t589), t590), t591), t592), t593), t594), t595), t596), t597), t600), t607), t611), t615), t622), t623), t627), t628), @class.cond_cases_tac), t629), t630), t631), t632), t633), t634)
-  semantics_vsubst_c.set(@tactics.prove(@term_syntax.parse_term("∀ tm : Term, ∀ sigma : _, ∀ tau : _, ∀ ilist : List[(Term, Term)], welltyped(tm) && (∀ s : Term, ∀ s' : Term, MEM((s', s), ilist) → (∃ x : List[Char], ∃ ty : Type, s == Var(x, ty) && has_type(s', ty))) → (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) → semantics(sigma, tau, VSUBST(ilist, tm)) == semantics(ITLIST(GABS((f : ((Term, Term), ((List[Char], Type)) -> V, (List[Char], Type)) -> V) => ∀ t : Term, ∀ x : Term, GEQ(f((t, x)), op_bar_minus_gt(DEST_VAR(x), semantics(sigma, tau, t)))), ilist, sigma), tau, tm))"), t635))
+  thm_store.set("SEMANTICS_VSUBST", @tactics.prove(@term_syntax.parse_term("∀ tm : Term, ∀ sigma : _, ∀ tau : _, ∀ ilist : List[(Term, Term)], welltyped(tm) && (∀ s : Term, ∀ s' : Term, MEM((s', s), ilist) → (∃ x : List[Char], ∃ ty : Type, s == Var(x, ty) && has_type(s', ty))) → (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) → semantics(sigma, tau, VSUBST(ilist, tm)) == semantics(ITLIST(GABS((f : ((Term, Term), ((List[Char], Type)) -> V, (List[Char], Type)) -> V) => ∀ t : Term, ∀ x : Term, GEQ(f((t, x)), op_bar_minus_gt(DEST_VAR(x), semantics(sigma, tau, t)))), ilist, sigma), tau, tm))"), t635))
 }
-
-///|
-let semantics_vsubst_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMANTICS_VSUBST")
 
 ///|
 /// `SEMANTICS_VSUBST`
 pub fn semantics_vsubst() -> @kernel.Thm {
-  semantics_vsubst_c.get()
+  thm_store.get("SEMANTICS_VSUBST")
 }
 
 ///|
@@ -1271,16 +1187,13 @@ fn step_31() -> Unit raise {
   let t643 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("ALL((a : Term) => has_type(a, Bool), CONS((p : Term), (asl : List[Term])))")), t637), t638), @tactics.conj_tac), t640), @tactics.disch_tac), t641), t642), @tactics.all_tac])
   let t636 = @tactics.repeat_tac(@tactics.strip_tac)
   let t667 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([sequent()])), t636), t643), t647), t648), t649), t650), t651), t658), t659), t660), @tactics.disch_tac), t664), t665), t666)
-  inst_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ ilist : List[(Term, Term)], ∀ asl : List[Term], ∀ p : Term, (∀ s : Term, ∀ s' : Term, MEM((s', s), ilist) → (∃ x : List[Char], ∃ ty : Type, s == Var(x, ty) && has_type(s', ty))) → op_bar_eq(asl, p) → op_bar_eq(MAP(VSUBST(ilist), asl), VSUBST(ilist, p))"), t667))
+  thm_store.set("INST_correct", @tactics.prove(@term_syntax.parse_term("∀ ilist : List[(Term, Term)], ∀ asl : List[Term], ∀ p : Term, (∀ s : Term, ∀ s' : Term, MEM((s', s), ilist) → (∃ x : List[Char], ∃ ty : Type, s == Var(x, ty) && has_type(s', ty))) → op_bar_eq(asl, p) → op_bar_eq(MAP(VSUBST(ilist), asl), VSUBST(ilist, p))"), t667))
 }
-
-///|
-let inst_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INST_correct")
 
 ///|
 /// `INST_correct`
 pub fn inst_correct() -> @kernel.Thm {
-  inst_correct_c.get()
+  thm_store.get("INST_correct")
 }
 
 ///|
@@ -1288,16 +1201,13 @@ pub fn inst_correct() -> @kernel.Thm {
 fn step_32() -> Unit raise {
   let t668 = @simp.simp_tac(@list.List([typeset(), @syntax.type_subst()]))
   let t669 = @tactics.then_tac(@tactics.match_mp_tac(@syntax.type_induct()), t668)
-  typeset_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ ty : Type, ∀ tau : (List[Char]) -> V, ∀ tyin : List[(Type, Type)], typeset((s : List[Char]) => typeset(tau, REV_ASSOCD(Tyvar(s), tyin, Tyvar(s))), ty) == typeset(tau, TYPE_SUBST(tyin, ty))"), t669))
+  thm_store.set("TYPESET_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ ty : Type, ∀ tau : (List[Char]) -> V, ∀ tyin : List[(Type, Type)], typeset((s : List[Char]) => typeset(tau, REV_ASSOCD(Tyvar(s), tyin, Tyvar(s))), ty) == typeset(tau, TYPE_SUBST(tyin, ty))"), t669))
 }
-
-///|
-let typeset_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TYPESET_LEMMA")
 
 ///|
 /// `TYPESET_LEMMA`
 pub fn typeset_lemma() -> @kernel.Thm {
-  typeset_lemma_c.get()
+  thm_store.get("TYPESET_LEMMA")
 }
 
 ///|
@@ -2042,16 +1952,13 @@ fn step_33() -> Unit raise {
       })
     })(x1220)(x1220)
   }), t1221), @tactics.disch_tac), t1222), t1223), t1224), t1232), @tactics.ants_tac), t1244), t1248), t1249), t1250), @tactics.conj_tac), t1252), t1253), t1254), t1255), t1256), @tactics.conj_tac), t1267), t1269), @tactics.disch_tac), t1270), t1271), t1272), t1273), t1274)
-  semantics_inst_core_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ tm : Term, ∀ env : List[(Term, Term)], ∀ tyin : List[(Type, Type)], welltyped(tm) && sizeof(tm) == n && (∀ s : Term, ∀ s' : Term, MEM((s, s'), env) → (∃ x : List[Char], ∃ ty : Type, s == Var(x, ty) && s' == Var(x, TYPE_SUBST(tyin, ty)))) → (∃ x : List[Char], ∃ ty : Type, INST_CORE(env, tyin, tm) == Clash(Var(x, TYPE_SUBST(tyin, ty))) && VFREE_IN(Var(x, ty), tm) && !(REV_ASSOCD(Var(x, TYPE_SUBST(tyin, ty)), env, Var(x, ty)) == Var(x, ty))) || (∀ x : List[Char], ∀ ty : Type, VFREE_IN(Var(x, ty), tm) → REV_ASSOCD(Var(x, TYPE_SUBST(tyin, ty)), env, Var(x, ty)) == Var(x, ty)) && (∃ tm' : Term, INST_CORE(env, tyin, tm) == Result(tm') && has_type(tm', TYPE_SUBST(tyin, typeof_(tm))) && (∀ u : List[Char], ∀ uty : Type, VFREE_IN(Var(u, uty), tm') == (∃ oty : Type, VFREE_IN(Var(u, oty), tm) && uty == TYPE_SUBST(tyin, oty))) && (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) → semantics(sigma, tau, tm') == semantics(GABS((f : ((List[Char], Type)) -> V) => ∀ x : List[Char], ∀ ty : Type, GEQ(f((x, ty)), sigma((x, TYPE_SUBST(tyin, ty))))), (s : List[Char]) => typeset(tau, TYPE_SUBST(tyin, Tyvar(s))), tm)))"), t1275))
+  thm_store.set("SEMANTICS_INST_CORE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ tm : Term, ∀ env : List[(Term, Term)], ∀ tyin : List[(Type, Type)], welltyped(tm) && sizeof(tm) == n && (∀ s : Term, ∀ s' : Term, MEM((s, s'), env) → (∃ x : List[Char], ∃ ty : Type, s == Var(x, ty) && s' == Var(x, TYPE_SUBST(tyin, ty)))) → (∃ x : List[Char], ∃ ty : Type, INST_CORE(env, tyin, tm) == Clash(Var(x, TYPE_SUBST(tyin, ty))) && VFREE_IN(Var(x, ty), tm) && !(REV_ASSOCD(Var(x, TYPE_SUBST(tyin, ty)), env, Var(x, ty)) == Var(x, ty))) || (∀ x : List[Char], ∀ ty : Type, VFREE_IN(Var(x, ty), tm) → REV_ASSOCD(Var(x, TYPE_SUBST(tyin, ty)), env, Var(x, ty)) == Var(x, ty)) && (∃ tm' : Term, INST_CORE(env, tyin, tm) == Result(tm') && has_type(tm', TYPE_SUBST(tyin, typeof_(tm))) && (∀ u : List[Char], ∀ uty : Type, VFREE_IN(Var(u, uty), tm') == (∃ oty : Type, VFREE_IN(Var(u, oty), tm) && uty == TYPE_SUBST(tyin, oty))) && (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) → semantics(sigma, tau, tm') == semantics(GABS((f : ((List[Char], Type)) -> V) => ∀ x : List[Char], ∀ ty : Type, GEQ(f((x, ty)), sigma((x, TYPE_SUBST(tyin, ty))))), (s : List[Char]) => typeset(tau, TYPE_SUBST(tyin, Tyvar(s))), tm)))"), t1275))
 }
-
-///|
-let semantics_inst_core_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMANTICS_INST_CORE")
 
 ///|
 /// `SEMANTICS_INST_CORE`
 pub fn semantics_inst_core() -> @kernel.Thm {
-  semantics_inst_core_c.get()
+  thm_store.get("SEMANTICS_INST_CORE")
 }
 
 ///|
@@ -2064,16 +1971,13 @@ fn step_34() -> Unit raise {
   let t1278 = @term_syntax.parse_term("(tm : Term)")
   let t1279 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("sizeof((tm : Term))"), t1278, t1277, t1276]), semantics_inst_core()))
   let t1282 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1279), t1280), t1281)
-  semantics_inst_c.set(@tactics.prove(@term_syntax.parse_term("∀ tyin : List[(Type, Type)], ∀ tm : Term, welltyped(tm) → has_type(INST(tyin, tm), TYPE_SUBST(tyin, typeof_(tm))) && (∀ u : List[Char], ∀ uty : Type, VFREE_IN(Var(u, uty), INST(tyin, tm)) == (∃ oty : Type, VFREE_IN(Var(u, oty), tm) && uty == TYPE_SUBST(tyin, oty))) && (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) → semantics(sigma, tau, INST(tyin, tm)) == semantics(GABS((f : ((List[Char], Type)) -> V) => ∀ x : List[Char], ∀ ty : Type, GEQ(f((x, ty)), sigma((x, TYPE_SUBST(tyin, ty))))), (s : List[Char]) => typeset(tau, TYPE_SUBST(tyin, Tyvar(s))), tm))"), t1282))
+  thm_store.set("SEMANTICS_INST", @tactics.prove(@term_syntax.parse_term("∀ tyin : List[(Type, Type)], ∀ tm : Term, welltyped(tm) → has_type(INST(tyin, tm), TYPE_SUBST(tyin, typeof_(tm))) && (∀ u : List[Char], ∀ uty : Type, VFREE_IN(Var(u, uty), INST(tyin, tm)) == (∃ oty : Type, VFREE_IN(Var(u, oty), tm) && uty == TYPE_SUBST(tyin, oty))) && (∀ sigma : ((List[Char], Type)) -> V, ∀ tau : (List[Char]) -> V, type_valuation(tau) && term_valuation(tau, sigma) → semantics(sigma, tau, INST(tyin, tm)) == semantics(GABS((f : ((List[Char], Type)) -> V) => ∀ x : List[Char], ∀ ty : Type, GEQ(f((x, ty)), sigma((x, TYPE_SUBST(tyin, ty))))), (s : List[Char]) => typeset(tau, TYPE_SUBST(tyin, Tyvar(s))), tm))"), t1282))
 }
-
-///|
-let semantics_inst_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMANTICS_INST")
 
 ///|
 /// `SEMANTICS_INST`
 pub fn semantics_inst() -> @kernel.Thm {
-  semantics_inst_c.get()
+  thm_store.get("SEMANTICS_INST")
 }
 
 ///|
@@ -2122,16 +2026,13 @@ fn step_35() -> Unit raise {
   let t1289 = @list.List([@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("ALL((a : Term) => has_type(a, Bool), CONS((p : Term), (asl : List[Term])))")), t1284), t1285), @tactics.conj_tac), t1287), t1288), @tactics.all_tac])
   let t1283 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1317 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([sequent()])), t1283), t1289), t1293), t1294), t1295), t1296), @tactics.conj_tac), t1298), @tactics.conj_tac), t1301), t1308), t1309), t1310), @tactics.disch_tac), t1314), t1315), t1316)
-  inst_type_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ tyin : List[(Type, Type)], ∀ asl : List[Term], ∀ p : Term, op_bar_eq(asl, p) → op_bar_eq(MAP(INST(tyin), asl), INST(tyin, p))"), t1317))
+  thm_store.set("INST_TYPE_correct", @tactics.prove(@term_syntax.parse_term("∀ tyin : List[(Type, Type)], ∀ asl : List[Term], ∀ p : Term, op_bar_eq(asl, p) → op_bar_eq(MAP(INST(tyin), asl), INST(tyin, p))"), t1317))
 }
-
-///|
-let inst_type_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INST_TYPE_correct")
 
 ///|
 /// `INST_TYPE_correct`
 pub fn inst_type_correct() -> @kernel.Thm {
-  inst_type_correct_c.get()
+  thm_store.get("INST_TYPE_correct")
 }
 
 ///|
@@ -2143,16 +2044,13 @@ fn step_36() -> Unit raise {
   let t1318 = @simp.rewrite_rule(@list.List([@theorems.imp_imp()]))(inst_correct())
   let t1319 = @simp.rewrite_tac(@list.List([refl_correct(), trans_correct(), abs_correct(), beta_correct(), assume_correct(), eq_mp_correct(), inst_type_correct(), @simp.rewrite_rule(@list.List([@pair.let_def(), @pair.let_end_def()]))(deduct_antisym_rule_correct()), t1318]))
   let t1323 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@syntax.proves_induct()), t1319), t1320), t1321), t1322)
-  hol_is_sound_c.set(@tactics.prove(@term_syntax.parse_term("∀ asl : List[Term], ∀ p : Term, op_bar_minus(asl, p) → op_bar_eq(asl, p)"), t1323))
+  thm_store.set("HOL_IS_SOUND", @tactics.prove(@term_syntax.parse_term("∀ asl : List[Term], ∀ p : Term, op_bar_minus(asl, p) → op_bar_eq(asl, p)"), t1323))
 }
-
-///|
-let hol_is_sound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOL_IS_SOUND")
 
 ///|
 /// `HOL_IS_SOUND`
 pub fn hol_is_sound() -> @kernel.Thm {
-  hol_is_sound_c.get()
+  thm_store.get("HOL_IS_SOUND")
 }
 
 ///|
@@ -2181,16 +2079,13 @@ fn step_37() -> Unit raise {
     let th = x1324
     @meson.meson_tac(@list.List([th, hol_is_sound()]))
   }), t1326), t1327), t1330), t1331), t1332), @tactics.disch_tac), t1333), t1334), t1335), @tactics.conj_tac), t1336), t1337), t1338), t1339), t1340), t1341), t1342), t1343), t1344)
-  hol_is_consistent_c.set(@tactics.prove(@term_syntax.parse_term("∃ p : Term, has_type(p, Bool) && !op_bar_minus(NIL, p)"), t1345))
+  thm_store.set("HOL_IS_CONSISTENT", @tactics.prove(@term_syntax.parse_term("∃ p : Term, has_type(p, Bool) && !op_bar_minus(NIL, p)"), t1345))
 }
-
-///|
-let hol_is_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOL_IS_CONSISTENT")
 
 ///|
 /// `HOL_IS_CONSISTENT`
 pub fn hol_is_consistent() -> @kernel.Thm {
-  hol_is_consistent_c.get()
+  thm_store.get("HOL_IS_CONSISTENT")
 }
 
 ///|

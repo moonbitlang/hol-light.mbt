@@ -1,139 +1,115 @@
 // Translated from upstream Examples/reduct.ml; edit this file directly.
 
 ///|
-/// fld
-fn step_1() -> Unit raise {
-  fld_c.set(@pair.new_definition(@term_syntax.parse_term("(fld : ((_, _) -> Bool, _) -> Bool)((R : (_, _) -> Bool)) == {(x : _) | ∃ y : _, R(x, y) || R(y, x)}")))
-}
+let thm_store : @theory.Store = @theory.store("Examples/reduct")
 
 ///|
-let fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fld")
+/// fld
+fn step_1() -> Unit raise {
+  thm_store.set("fld", @pair.new_definition(@term_syntax.parse_term("(fld : ((_, _) -> Bool, _) -> Bool)((R : (_, _) -> Bool)) == {(x : _) | ∃ y : _, R(x, y) || R(y, x)}")))
+}
 
 ///|
 /// `fld`
 pub fn fld() -> @kernel.Thm {
-  fld_c.get()
+  thm_store.get("fld")
 }
 
 ///|
 /// NORMAL
 fn step_2() -> Unit raise {
-  normal_c.set(@pair.new_definition(@term_syntax.parse_term("(NORMAL : ((A, A) -> Bool, A) -> Bool)((R : (A, A) -> Bool), (x : A)) == !(∃ y : A, R(x, y))")))
+  thm_store.set("NORMAL", @pair.new_definition(@term_syntax.parse_term("(NORMAL : ((A, A) -> Bool, A) -> Bool)((R : (A, A) -> Bool), (x : A)) == !(∃ y : A, R(x, y))")))
 }
-
-///|
-let normal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMAL")
 
 ///|
 /// `NORMAL`
 pub fn normal() -> @kernel.Thm {
-  normal_c.get()
+  thm_store.get("NORMAL")
 }
 
 ///|
 /// CR
 fn step_3() -> Unit raise {
-  cr_c.set(@pair.new_definition(@term_syntax.parse_term("(CR : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == (∀ x : A, ∀ y1 : A, ∀ y2 : A, R(x, y1) && R(x, y2) → (∃ z : A, R(y1, z) && R(y2, z)))")))
+  thm_store.set("CR", @pair.new_definition(@term_syntax.parse_term("(CR : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == (∀ x : A, ∀ y1 : A, ∀ y2 : A, R(x, y1) && R(x, y2) → (∃ z : A, R(y1, z) && R(y2, z)))")))
 }
-
-///|
-let cr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CR")
 
 ///|
 /// `CR`
 pub fn cr() -> @kernel.Thm {
-  cr_c.get()
+  thm_store.get("CR")
 }
 
 ///|
 /// WCR
 fn step_4() -> Unit raise {
-  wcr_c.set(@pair.new_definition(@term_syntax.parse_term("(WCR : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == (∀ x : A, ∀ y1 : A, ∀ y2 : A, R(x, y1) && R(x, y2) → (∃ z : A, RTC(R, y1, z) && RTC(R, y2, z)))")))
+  thm_store.set("WCR", @pair.new_definition(@term_syntax.parse_term("(WCR : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == (∀ x : A, ∀ y1 : A, ∀ y2 : A, R(x, y1) && R(x, y2) → (∃ z : A, RTC(R, y1, z) && RTC(R, y2, z)))")))
 }
-
-///|
-let wcr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WCR")
 
 ///|
 /// `WCR`
 pub fn wcr() -> @kernel.Thm {
-  wcr_c.get()
+  thm_store.get("WCR")
 }
 
 ///|
 /// WN
 fn step_5() -> Unit raise {
-  wn_c.set(@pair.new_definition(@term_syntax.parse_term("(WN : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == (∀ x : A, ∃ y : A, RTC(R, x, y) && NORMAL(R, y))")))
+  thm_store.set("WN", @pair.new_definition(@term_syntax.parse_term("(WN : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == (∀ x : A, ∃ y : A, RTC(R, x, y) && NORMAL(R, y))")))
 }
-
-///|
-let wn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WN")
 
 ///|
 /// `WN`
 pub fn wn() -> @kernel.Thm {
-  wn_c.get()
+  thm_store.get("WN")
 }
 
 ///|
 /// SN
 fn step_6() -> Unit raise {
-  sn_c.set(@pair.new_definition(@term_syntax.parse_term("(SN : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == !(∃ seq : (Num) -> A, ∀ n : Num, R(seq(n), seq(SUC(n))))")))
+  thm_store.set("SN", @pair.new_definition(@term_syntax.parse_term("(SN : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == !(∃ seq : (Num) -> A, ∀ n : Num, R(seq(n), seq(SUC(n))))")))
 }
-
-///|
-let sn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SN")
 
 ///|
 /// `SN`
 pub fn sn() -> @kernel.Thm {
-  sn_c.get()
+  thm_store.get("SN")
 }
 
 ///|
 /// TREE
 fn step_7() -> Unit raise {
-  tree_c.set(@pair.new_definition(@term_syntax.parse_term("(TREE : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == ((∀ y : A, !TC(R, y, y)) && (∃ a : A, IN(a, fld(R)) && (∀ y : A, IN(y, fld(R)) → y == a || TC(R, a, y) && existsunique((x : A) => R(x, y)))))")))
+  thm_store.set("TREE", @pair.new_definition(@term_syntax.parse_term("(TREE : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == ((∀ y : A, !TC(R, y, y)) && (∃ a : A, IN(a, fld(R)) && (∀ y : A, IN(y, fld(R)) → y == a || TC(R, a, y) && existsunique((x : A) => R(x, y)))))")))
 }
-
-///|
-let tree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TREE")
 
 ///|
 /// `TREE`
 pub fn tree() -> @kernel.Thm {
-  tree_c.get()
+  thm_store.get("TREE")
 }
 
 ///|
 /// LF
 fn step_8() -> Unit raise {
-  lf_c.set(@pair.new_definition(@term_syntax.parse_term("(LF : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == (∀ x : A, FINITE({(y : A) | R(x, y)}))")))
+  thm_store.set("LF", @pair.new_definition(@term_syntax.parse_term("(LF : ((A, A) -> Bool) -> Bool)((R : (A, A) -> Bool)) == (∀ x : A, FINITE({(y : A) | R(x, y)}))")))
 }
-
-///|
-let lf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LF")
 
 ///|
 /// `LF`
 pub fn lf() -> @kernel.Thm {
-  lf_c.get()
+  thm_store.get("LF")
 }
 
 ///|
 /// SN_WF
 fn step_9() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([sn(), @wf.wf_dchain(), @rstc.inv()]))
-  sn_wf_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) == WF(INV(R))"), t1))
+  thm_store.set("SN_WF", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) == WF(INV(R))"), t1))
 }
-
-///|
-let sn_wf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SN_WF")
 
 ///|
 /// `SN_WF`
 pub fn sn_wf() -> @kernel.Thm {
-  sn_wf_c.get()
+  thm_store.get("SN_WF")
 }
 
 ///|
@@ -141,32 +117,26 @@ pub fn sn_wf() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t2 = @meson.meson_tac(@list.List([]))
   let t3 = @tactics.then_tac(@simp.rewrite_tac(@list.List([sn_wf(), @wf.wf(), @rstc.inv()])), t2)
-  sn_preserve_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) == (∀ P : (A) -> Bool, (∀ x : A, P(x) → (∃ y : A, P(y) && R(x, y))) → !(∃ x : A, P(x)))"), t3))
+  thm_store.set("SN_PRESERVE", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) == (∀ P : (A) -> Bool, (∀ x : A, P(x) → (∃ y : A, P(y) && R(x, y))) → !(∃ x : A, P(x)))"), t3))
 }
-
-///|
-let sn_preserve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SN_PRESERVE")
 
 ///|
 /// `SN_PRESERVE`
 pub fn sn_preserve() -> @kernel.Thm {
-  sn_preserve_c.get()
+  thm_store.get("SN_PRESERVE")
 }
 
 ///|
 /// SN_NOETHERIAN
 fn step_11() -> Unit raise {
   let t4 = @simp.rewrite_tac(@list.List([@wf.wf_ind(), sn_wf(), @rstc.inv()]))
-  sn_noetherian_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) == (∀ P : (A) -> Bool, (∀ x : A, (∀ y : A, R(x, y) → P(y)) → P(x)) → (∀ x : A, P(x)))"), t4))
+  thm_store.set("SN_NOETHERIAN", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) == (∀ P : (A) -> Bool, (∀ x : A, (∀ y : A, R(x, y) → P(y)) → P(x)) → (∀ x : A, P(x)))"), t4))
 }
-
-///|
-let sn_noetherian_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SN_NOETHERIAN")
 
 ///|
 /// `SN_NOETHERIAN`
 pub fn sn_noetherian() -> @kernel.Thm {
-  sn_noetherian_c.get()
+  thm_store.get("SN_NOETHERIAN")
 }
 
 ///|
@@ -174,16 +144,13 @@ pub fn sn_noetherian() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t5 = @meson.meson_tac(@list.List([@rstc.tc_cases_r(), @rstc.tc_inc()]))
   let t6 = @tactics.then_tac(@simp.rewrite_tac(@list.List([normal()])), t5)
-  normal_tc_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, NORMAL(TC(R), (x : A)) == NORMAL(R, x)"), t6))
+  thm_store.set("NORMAL_TC", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, NORMAL(TC(R), (x : A)) == NORMAL(R, x)"), t6))
 }
-
-///|
-let normal_tc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMAL_TC")
 
 ///|
 /// `NORMAL_TC`
 pub fn normal_tc() -> @kernel.Thm {
-  normal_tc_c.get()
+  thm_store.get("NORMAL_TC")
 }
 
 ///|
@@ -192,48 +159,39 @@ fn step_13() -> Unit raise {
   let t8 = @meson.meson_tac(@list.List([]))
   let t7 = @simp.rewrite_tac(@list.List([normal(), @rstc.rtc(), @rstc.rc_explicit()]))
   let t9 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(normal_tc())])), t7), t8)
-  normal_rtc_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, NORMAL(R, (x : A)) → (∀ y : A, RTC(R, x, y) == (x == y))"), t9))
+  thm_store.set("NORMAL_RTC", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, NORMAL(R, (x : A)) → (∀ y : A, RTC(R, x, y) == (x == y))"), t9))
 }
-
-///|
-let normal_rtc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMAL_RTC")
 
 ///|
 /// `NORMAL_RTC`
 pub fn normal_rtc() -> @kernel.Thm {
-  normal_rtc_c.get()
+  thm_store.get("NORMAL_RTC")
 }
 
 ///|
 /// WN_TC
 fn step_14() -> Unit raise {
   let t10 = @simp.rewrite_tac(@list.List([wn(), normal_tc(), @rstc.rtc(), @rstc.tc_idemp()]))
-  wn_tc_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, WN(TC(R)) == WN(R)"), t10))
+  thm_store.set("WN_TC", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, WN(TC(R)) == WN(R)"), t10))
 }
-
-///|
-let wn_tc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WN_TC")
 
 ///|
 /// `WN_TC`
 pub fn wn_tc() -> @kernel.Thm {
-  wn_tc_c.get()
+  thm_store.get("WN_TC")
 }
 
 ///|
 /// SN_TC
 fn step_15() -> Unit raise {
   let t11 = @tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([sn_wf(), @equal.gsym(@rstc.tc_inv()), @rstc.wf_tc()])))
-  sn_tc_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(TC(R)) == SN(R)"), t11))
+  thm_store.set("SN_TC", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(TC(R)) == SN(R)"), t11))
 }
-
-///|
-let sn_tc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SN_TC")
 
 ///|
 /// `SN_TC`
 pub fn sn_tc() -> @kernel.Thm {
-  sn_tc_c.get()
+  thm_store.get("SN_TC")
 }
 
 ///|
@@ -252,16 +210,13 @@ fn step_16() -> Unit raise {
   })
   let t12 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : A)"))
   let t22 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([sn_wf(), @wf.wf(), wn()]))), @tactics.disch_tac), t12), t19), t20), t21)
-  sn_wn_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) → WN(R)"), t22))
+  thm_store.set("SN_WN", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) → WN(R)"), t22))
 }
-
-///|
-let sn_wn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SN_WN")
 
 ///|
 /// `SN_WN`
 pub fn sn_wn() -> @kernel.Thm {
-  sn_wn_c.get()
+  thm_store.get("SN_WN")
 }
 
 ///|
@@ -269,16 +224,13 @@ pub fn sn_wn() -> @kernel.Thm {
 fn step_17() -> Unit raise {
   let t23 = @meson.meson_tac(@list.List([]))
   let t24 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cr(), @rstc.rc_explicit()])), t23)
-  rc_cr_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, CR(R) → CR(RC(R))"), t24))
+  thm_store.set("RC_CR", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, CR(R) → CR(RC(R))"), t24))
 }
-
-///|
-let rc_cr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RC_CR")
 
 ///|
 /// `RC_CR`
 pub fn rc_cr() -> @kernel.Thm {
-  rc_cr_c.get()
+  thm_store.get("RC_CR")
 }
 
 ///|
@@ -289,16 +241,13 @@ fn step_18() -> Unit raise {
   let t26 = @simp.rewrite_tac(@list.List([@equal.gsym(@theorems.right_imp_forall_thm())]))
   let t25 = @simp.rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) → (c : Bool)) == (a → b → c)"))]))
   let t29 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t25), t26), t27), t28)
-  strip_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, (∀ x : A, ∀ y1 : A, ∀ y2 : A, R(x, y1) && S(x, y2) → (∃ z : A, S(y1, z) && R(y2, z))) → (∀ x : A, ∀ y1 : A, ∀ y2 : A, TC(R, x, y1) && S(x, y2) → (∃ z : A, S(y1, z) && TC(R, y2, z)))"), t29))
+  thm_store.set("STRIP_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, (∀ x : A, ∀ y1 : A, ∀ y2 : A, R(x, y1) && S(x, y2) → (∃ z : A, S(y1, z) && R(y2, z))) → (∀ x : A, ∀ y1 : A, ∀ y2 : A, TC(R, x, y1) && S(x, y2) → (∃ z : A, S(y1, z) && TC(R, y2, z)))"), t29))
 }
-
-///|
-let strip_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STRIP_LEMMA")
 
 ///|
 /// `STRIP_LEMMA`
 pub fn strip_lemma() -> @kernel.Thm {
-  strip_lemma_c.get()
+  thm_store.get("STRIP_LEMMA")
 }
 
 ///|
@@ -310,16 +259,13 @@ fn step_19() -> Unit raise {
   let t31 = @tactics.repeat_tac(@tactics.gen_tac)
   let t30 = @tactics.match_mp_tac(strip_lemma())
   let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([cr()]))), @tactics.disch_tac), t30), t31), t32), t33), t34)
-  tc_cr_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, CR(R) → CR(TC(R))"), t35))
+  thm_store.set("TC_CR", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, CR(R) → CR(TC(R))"), t35))
 }
-
-///|
-let tc_cr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TC_CR")
 
 ///|
 /// `TC_CR`
 pub fn tc_cr() -> @kernel.Thm {
-  tc_cr_c.get()
+  thm_store.get("TC_CR")
 }
 
 ///|
@@ -327,16 +273,13 @@ pub fn tc_cr() -> @kernel.Thm {
 fn step_20() -> Unit raise {
   let t36 = @meson.meson_tac(@list.List([rc_cr(), tc_cr()]))
   let t37 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@rstc.rtc()])), t36)
-  rtc_cr_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, CR(R) → CR(RTC(R))"), t37))
+  thm_store.set("RTC_CR", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, CR(R) → CR(RTC(R))"), t37))
 }
-
-///|
-let rtc_cr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RTC_CR")
 
 ///|
 /// `RTC_CR`
 pub fn rtc_cr() -> @kernel.Thm {
-  rtc_cr_c.get()
+  thm_store.get("RTC_CR")
 }
 
 ///|
@@ -346,16 +289,13 @@ fn step_21() -> Unit raise {
   let t38 = @meson.asm_meson_tac(@list.List([@rstc.rtc_refl(), @rstc.rtc_inc(), @rstc.rtc_trans()]))
   let t40 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.match_mp_tac(@rstc.rstc_induct())), t38), t39])
   let t41 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([cr()]))), @tactics.eq_tac), t40)
-  stc_cr_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, CR(RTC(R)) == (∀ x : A, ∀ y : A, RSTC(R, x, y) → (∃ z : A, RTC(R, x, z) && RTC(R, y, z)))"), t41))
+  thm_store.set("STC_CR", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, CR(RTC(R)) == (∀ x : A, ∀ y : A, RSTC(R, x, y) → (∃ z : A, RTC(R, x, z) && RTC(R, y, z)))"), t41))
 }
-
-///|
-let stc_cr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STC_CR")
 
 ///|
 /// `STC_CR`
 pub fn stc_cr() -> @kernel.Thm {
-  stc_cr_c.get()
+  thm_store.get("STC_CR")
 }
 
 ///|
@@ -364,16 +304,13 @@ fn step_22() -> Unit raise {
   let t42 = @meson.asm_meson_tac(@list.List([@rstc.rtc_trans()]))
   let t43 = @list.List([@meson.meson_tac(@list.List([normal_rtc()])), t42])
   let t44 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([cr(), wn()]))), @tactics.disch_tac), @tactics.eq_tac), t43)
-  norm_cr_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, WN(R) → CR(RTC(R)) == (∀ x : A, ∀ y1 : A, ∀ y2 : A, RTC(R, x, y1) && NORMAL(R, y1) && RTC(R, x, y2) && NORMAL(R, y2) → y1 == y2)"), t44))
+  thm_store.set("NORM_CR", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, WN(R) → CR(RTC(R)) == (∀ x : A, ∀ y1 : A, ∀ y2 : A, RTC(R, x, y1) && NORMAL(R, y1) && RTC(R, x, y2) && NORMAL(R, y2) → y1 == y2)"), t44))
 }
-
-///|
-let norm_cr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_CR")
 
 ///|
 /// `NORM_CR`
 pub fn norm_cr() -> @kernel.Thm {
-  norm_cr_c.get()
+  thm_store.get("NORM_CR")
 }
 
 ///|
@@ -387,16 +324,13 @@ fn step_23() -> Unit raise {
   let t46 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((a : Bool) → (b : Bool) == (c : Bool)) → (a && b) == (a && c)")))
   let t45 = @simp.rewrite_tac(@list.List([@theorems.forall_and_thm(), @equal.gsym(wn())]))
   let t51 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@theorems.exists_unique_thm()]))), t45), t46), t49), t50)
-  cr_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, (WN(R) && CR(RTC(R))) == (∀ x : A, existsunique((y : A) => RTC(R, x, y) && NORMAL(R, y)))"), t51))
+  thm_store.set("CR_NORM", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, (WN(R) && CR(RTC(R))) == (∀ x : A, existsunique((y : A) => RTC(R, x, y) && NORMAL(R, y)))"), t51))
 }
-
-///|
-let cr_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CR_NORM")
 
 ///|
 /// `CR_NORM`
 pub fn cr_norm() -> @kernel.Thm {
-  cr_norm_c.get()
+  thm_store.get("CR_NORM")
 }
 
 ///|
@@ -465,16 +399,13 @@ fn step_24() -> Unit raise {
     })(t55(x56))
   })
   let t100 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t57), t61), t64), t67), t68), t69), t70), t75), t76), t82), t88), t91), t98), t99)
-  newman_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) && WCR(R) → CR(RTC(R))"), t100))
+  thm_store.set("NEWMAN_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) && WCR(R) → CR(RTC(R))"), t100))
 }
-
-///|
-let newman_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEWMAN_LEMMA")
 
 ///|
 /// `NEWMAN_LEMMA`
 pub fn newman_lemma() -> @kernel.Thm {
-  newman_lemma_c.get()
+  thm_store.get("NEWMAN_LEMMA")
 }
 
 ///|
@@ -522,16 +453,13 @@ fn step_25() -> Unit raise {
     @tactics.match_mp_tac(t101(x102))
   })
   let t133 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([lf()]))), @tactics.strip_tac), t103), @tactics.gen_tac), @tactics.disch_tac), t107), t116), t117), @tactics.conj_tac), t132)
-  lf_tc_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, LF(R) && SN(R) → (∀ x : A, FINITE({(y : A) | TC(R, x, y)}))"), t133))
+  thm_store.set("LF_TC_FINITE", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, LF(R) && SN(R) → (∀ x : A, FINITE({(y : A) | TC(R, x, y)}))"), t133))
 }
-
-///|
-let lf_tc_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LF_TC_FINITE")
 
 ///|
 /// `LF_TC_FINITE`
 pub fn lf_tc_finite() -> @kernel.Thm {
-  lf_tc_finite_c.get()
+  thm_store.get("LF_TC_FINITE")
 }
 
 ///|
@@ -556,16 +484,13 @@ fn step_26() -> Unit raise {
   let t134 = @term_syntax.parse_term("(R : (A, A) -> Bool)")
   let t135 = @tactics.spec_tac(@term_syntax.parse_term("TC((R : (A, A) -> Bool))"), t134)
   let t149 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@equal.gsym(sn_tc())]))), t135), @tactics.gen_tac), t136), t139), t146), t147), t148)
-  sn_noloop_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) → (∀ z : A, !TC(R, z, z))"), t149))
+  thm_store.set("SN_NOLOOP", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SN(R) → (∀ z : A, !TC(R, z, z))"), t149))
 }
-
-///|
-let sn_noloop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SN_NOLOOP")
 
 ///|
 /// `SN_NOLOOP`
 pub fn sn_noloop() -> @kernel.Thm {
-  sn_noloop_c.get()
+  thm_store.get("SN_NOLOOP")
 }
 
 ///|
@@ -574,16 +499,13 @@ fn step_27() -> Unit raise {
   let t151 = @meson.asm_meson_tac(@list.List([@rstc.rtc_refl(), @rstc.rtc_trans_l()]))
   let t150 = @simp.rewrite_tac(@list.List([@rstc.relpow()]))
   let t152 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t150), t151)
-  relpow_rtc_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ n : Num, ∀ x : A, ∀ y : A, RELPOW(n, R, x, y) → RTC(R, x, y)"), t152))
+  thm_store.set("RELPOW_RTC", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ n : Num, ∀ x : A, ∀ y : A, RELPOW(n, R, x, y) → RTC(R, x, y)"), t152))
 }
-
-///|
-let relpow_rtc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELPOW_RTC")
 
 ///|
 /// `RELPOW_RTC`
 pub fn relpow_rtc() -> @kernel.Thm {
-  relpow_rtc_c.get()
+  thm_store.get("RELPOW_RTC")
 }
 
 ///|
@@ -591,16 +513,13 @@ pub fn relpow_rtc() -> @kernel.Thm {
 fn step_28() -> Unit raise {
   let t153 = @simp.rewrite_tac(@list.List([@rstc.rtc(), @rstc.rc_explicit(), @theorems.disj_aci(), @theorems.eq_sym_eq()]))
   let t154 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_elim_thm(), @sets.in_insert()])), t153)
-  rtc_tc_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, {(y : A) | RTC(R, x, y)} == INSERT(x, {(y : A) | TC(R, x, y)})"), t154))
+  thm_store.set("RTC_TC_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, {(y : A) | RTC(R, x, y)} == INSERT(x, {(y : A) | TC(R, x, y)})"), t154))
 }
-
-///|
-let rtc_tc_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RTC_TC_LEMMA")
 
 ///|
 /// `RTC_TC_LEMMA`
 pub fn rtc_tc_lemma() -> @kernel.Thm {
-  rtc_tc_lemma_c.get()
+  thm_store.get("RTC_TC_LEMMA")
 }
 
 ///|
@@ -608,16 +527,13 @@ pub fn rtc_tc_lemma() -> @kernel.Thm {
 fn step_29() -> Unit raise {
   let t155 = @meson.meson_tac(@list.List([@sets.card_subset()]))
   let t156 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.has_size()])), t155)
-  has_size_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) && SUBSET(s, t) → m <= n"), t156))
+  thm_store.set("HAS_SIZE_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) && SUBSET(s, t) → m <= n"), t156))
 }
-
-///|
-let has_size_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_SUBSET")
 
 ///|
 /// `HAS_SIZE_SUBSET`
 pub fn has_size_subset() -> @kernel.Thm {
-  has_size_subset_c.get()
+  thm_store.get("HAS_SIZE_SUBSET")
 }
 
 ///|
@@ -719,16 +635,13 @@ fn step_30() -> Unit raise {
     t158(t157(x159))
   })
   let t234 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t160), t164), t167), t171), t173), t177), t181), @nums.induct_tac), @tactics.disch_tac), t182), t186), t189), t190), t194), t196), t197), @tactics.strip_tac), t200), @class.cond_cases_tac), t201), t202), t203), @tactics.disch_tac), t204), t205), t212), t215), t216), t217), t218), t222), t224), @nums.induct_tac), t233)
-  fc_finite_bound_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ z : A, !TC(R, z, z)) → (∀ n : Num, HAS_SIZE({(y : A) | RTC(R, (x : A), y)}, n) → (∀ m : Num, ∀ y : A, RELPOW(m, R, x, y) → m <= n))"), t234))
+  thm_store.set("FC_FINITE_BOUND_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ z : A, !TC(R, z, z)) → (∀ n : Num, HAS_SIZE({(y : A) | RTC(R, (x : A), y)}, n) → (∀ m : Num, ∀ y : A, RELPOW(m, R, x, y) → m <= n))"), t234))
 }
-
-///|
-let fc_finite_bound_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FC_FINITE_BOUND_LEMMA")
 
 ///|
 /// `FC_FINITE_BOUND_LEMMA`
 pub fn fc_finite_bound_lemma() -> @kernel.Thm {
-  fc_finite_bound_lemma_c.get()
+  thm_store.get("FC_FINITE_BOUND_LEMMA")
 }
 
 ///|
@@ -752,16 +665,13 @@ fn step_31() -> Unit raise {
     }
   }))
   let t247 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t241), @tactics.disch_tac), t242), t245), t246)
-  fc_finite_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, FINITE({(y : A) | RTC(R, x, y)}) && (∀ z : A, !TC(R, z, z)) → (∃ N : Num, ∀ n : Num, ∀ y : A, RELPOW(n, R, x, y) → n <= N)"), t247))
+  thm_store.set("FC_FINITE_BOUND", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, FINITE({(y : A) | RTC(R, x, y)}) && (∀ z : A, !TC(R, z, z)) → (∃ N : Num, ∀ n : Num, ∀ y : A, RELPOW(n, R, x, y) → n <= N)"), t247))
 }
-
-///|
-let fc_finite_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FC_FINITE_BOUND")
 
 ///|
 /// `FC_FINITE_BOUND`
 pub fn fc_finite_bound() -> @kernel.Thm {
-  fc_finite_bound_c.get()
+  thm_store.get("FC_FINITE_BOUND")
 }
 
 ///|
@@ -797,16 +707,13 @@ fn step_32() -> Unit raise {
   let t251 = @tactics.disch_then((x250 : @kernel.Thm) => @tactics.x_choose_tac(t249, x250))
   let t248 = @simp.rewrite_tac(@list.List([sn_wf(), @wf.wf_dchain(), @rstc.inv()]))
   let t273 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t248), t251), t258), t266), t267), t270), @nums.induct_tac), t271), t272)
-  bound_sn_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ x : A, ∃ N : Num, ∀ n : Num, ∀ y : A, RELPOW(n, R, x, y) → n <= N) → SN(R)"), t273))
+  thm_store.set("BOUND_SN", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ x : A, ∃ N : Num, ∀ n : Num, ∀ y : A, RELPOW(n, R, x, y) → n <= N) → SN(R)"), t273))
 }
-
-///|
-let bound_sn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUND_SN")
 
 ///|
 /// `BOUND_SN`
 pub fn bound_sn() -> @kernel.Thm {
-  bound_sn_c.get()
+  thm_store.get("BOUND_SN")
 }
 
 ///|
@@ -822,16 +729,13 @@ fn step_33() -> Unit raise {
   let t275 = @tactics.match_mp_tac(fc_finite_bound())
   let t274 = @simp.rewrite_tac(@list.List([bound_sn()]))
   let t283 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), @tactics.eq_tac), t274), @tactics.disch_tac), @tactics.gen_tac), t275), @tactics.conj_tac), t282)
-  lf_sn_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, LF(R) → SN(R) == (∀ x : A, ∃ N : Num, ∀ n : Num, ∀ y : A, RELPOW(n, R, x, y) → n <= N)"), t283))
+  thm_store.set("LF_SN_BOUND", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, LF(R) → SN(R) == (∀ x : A, ∃ N : Num, ∀ n : Num, ∀ y : A, RELPOW(n, R, x, y) → n <= N)"), t283))
 }
-
-///|
-let lf_sn_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LF_SN_BOUND")
 
 ///|
 /// `LF_SN_BOUND`
 pub fn lf_sn_bound() -> @kernel.Thm {
-  lf_sn_bound_c.get()
+  thm_store.get("LF_SN_BOUND")
 }
 
 ///|
@@ -864,16 +768,13 @@ fn step_34() -> Unit raise {
     }
   }, @tactics.x_choose_then(@term_syntax.parse_term("(a : A)"))(@tactics.strip_assume_tac)))
   let t304 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([tree()]))), t287), t288), t289), t290), @tactics.eq_tac), t303)
-  tree_fld_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, TREE(R) → (∃ a : A, fld(R) == {(y : A) | RTC(R, a, y)})"), t304))
+  thm_store.set("TREE_FLD", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, TREE(R) → (∃ a : A, fld(R) == {(y : A) | RTC(R, a, y)})"), t304))
 }
-
-///|
-let tree_fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TREE_FLD")
 
 ///|
 /// `TREE_FLD`
 pub fn tree_fld() -> @kernel.Thm {
-  tree_fld_c.get()
+  thm_store.get("TREE_FLD")
 }
 
 ///|
@@ -900,31 +801,25 @@ fn step_35() -> Unit raise {
       s306(x307)
     }
   }, @tactics.strip_assume_tac))), t314), t315), t317), t318), t319)
-  koenig_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, TREE(R) && LF(R) && SN(R) → FINITE(fld(R))"), t320))
+  thm_store.set("KOENIG_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, TREE(R) && LF(R) && SN(R) → FINITE(fld(R))"), t320))
 }
-
-///|
-let koenig_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("KOENIG_LEMMA")
 
 ///|
 /// `KOENIG_LEMMA`
 pub fn koenig_lemma() -> @kernel.Thm {
-  koenig_lemma_c.get()
+  thm_store.get("KOENIG_LEMMA")
 }
 
 ///|
 /// JOINABLE
 fn step_36() -> Unit raise {
-  joinable_c.set(@pair.new_definition(@term_syntax.parse_term("(JOINABLE : ((_, _) -> Bool, _, _) -> Bool)((R : (_, _) -> Bool), (s : _), (t : _)) == (∃ u : _, RTC(R, s, u) && RTC(R, t, u))")))
+  thm_store.set("JOINABLE", @pair.new_definition(@term_syntax.parse_term("(JOINABLE : ((_, _) -> Bool, _, _) -> Bool)((R : (_, _) -> Bool), (s : _), (t : _)) == (∃ u : _, RTC(R, s, u) && RTC(R, t, u))")))
 }
-
-///|
-let joinable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JOINABLE")
 
 ///|
 /// `JOINABLE`
 pub fn joinable() -> @kernel.Thm {
-  joinable_c.get()
+  thm_store.get("JOINABLE")
 }
 
 ///|
@@ -932,16 +827,13 @@ pub fn joinable() -> @kernel.Thm {
 fn step_37() -> Unit raise {
   let t321 = @meson.meson_tac(@list.List([@rstc.rtc_cases()]))
   let t322 = @tactics.then_tac(@simp.rewrite_tac(@list.List([joinable()])), t321)
-  joinable_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (_, _) -> Bool, ∀ t : _, JOINABLE(R, t, t)"), t322))
+  thm_store.set("JOINABLE_REFL", @tactics.prove(@term_syntax.parse_term("∀ R : (_, _) -> Bool, ∀ t : _, JOINABLE(R, t, t)"), t322))
 }
-
-///|
-let joinable_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JOINABLE_REFL")
 
 ///|
 /// `JOINABLE_REFL`
 pub fn joinable_refl() -> @kernel.Thm {
-  joinable_refl_c.get()
+  thm_store.get("JOINABLE_REFL")
 }
 
 ///|
@@ -949,16 +841,13 @@ pub fn joinable_refl() -> @kernel.Thm {
 fn step_38() -> Unit raise {
   let t323 = @meson.meson_tac(@list.List([]))
   let t324 = @tactics.then_tac(@simp.rewrite_tac(@list.List([joinable()])), t323)
-  joinable_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (_, _) -> Bool, ∀ s : _, ∀ t : _, JOINABLE(R, s, t) == JOINABLE(R, t, s)"), t324))
+  thm_store.set("JOINABLE_SYM", @tactics.prove(@term_syntax.parse_term("∀ R : (_, _) -> Bool, ∀ s : _, ∀ t : _, JOINABLE(R, s, t) == JOINABLE(R, t, s)"), t324))
 }
-
-///|
-let joinable_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JOINABLE_SYM")
 
 ///|
 /// `JOINABLE_SYM`
 pub fn joinable_sym() -> @kernel.Thm {
-  joinable_sym_c.get()
+  thm_store.get("JOINABLE_SYM")
 }
 
 ///|
@@ -966,16 +855,13 @@ pub fn joinable_sym() -> @kernel.Thm {
 fn step_39() -> Unit raise {
   let t325 = @meson.meson_tac(@list.List([@rstc.rtc_cases_r()]))
   let t326 = @tactics.then_tac(@simp.rewrite_tac(@list.List([joinable()])), t325)
-  joinable_trans_r_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (_, _) -> Bool, ∀ s : _, ∀ t : _, ∀ u : _, R(s, t) && JOINABLE(R, t, u) → JOINABLE(R, s, u)"), t326))
+  thm_store.set("JOINABLE_TRANS_R", @tactics.prove(@term_syntax.parse_term("∀ R : (_, _) -> Bool, ∀ s : _, ∀ t : _, ∀ u : _, R(s, t) && JOINABLE(R, t, u) → JOINABLE(R, s, u)"), t326))
 }
-
-///|
-let joinable_trans_r_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JOINABLE_TRANS_R")
 
 ///|
 /// `JOINABLE_TRANS_R`
 pub fn joinable_trans_r() -> @kernel.Thm {
-  joinable_trans_r_c.get()
+  thm_store.get("JOINABLE_TRANS_R")
 }
 
 ///|
@@ -983,16 +869,13 @@ pub fn joinable_trans_r() -> @kernel.Thm {
 fn step_40() -> Unit raise {
   let t327 = @meson.asm_meson_tac(@list.List([@rstc.rstc_trans(), @rstc.rstc_sym(), @rstc.rstc_inc_rtc()]))
   let t328 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([stc_cr(), joinable()]))), t327)
-  cr_rstc_joinable_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, CR(RTC(R)) → (∀ x : A, ∀ y : A, RSTC(R, x, y) == JOINABLE(R, x, y))"), t328))
+  thm_store.set("CR_RSTC_JOINABLE", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, CR(RTC(R)) → (∀ x : A, ∀ y : A, RSTC(R, x, y) == JOINABLE(R, x, y))"), t328))
 }
-
-///|
-let cr_rstc_joinable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CR_RSTC_JOINABLE")
 
 ///|
 /// `CR_RSTC_JOINABLE`
 pub fn cr_rstc_joinable() -> @kernel.Thm {
-  cr_rstc_joinable_c.get()
+  thm_store.get("CR_RSTC_JOINABLE")
 }
 
 ///|
@@ -1000,16 +883,13 @@ pub fn cr_rstc_joinable() -> @kernel.Thm {
 fn step_41() -> Unit raise {
   let t329 = @meson.meson_tac(@list.List([@rstc.rtc_refl(), @rstc.rtc_trans(), @rstc.rtc_sym()]))
   let t330 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cr(), joinable()])), t329)
-  joinable_trans_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (_, _) -> Bool, CR(RTC(R)) == (∀ x : _, ∀ y : _, ∀ z : _, JOINABLE(R, x, y) && JOINABLE(R, y, z) → JOINABLE(R, x, z))"), t330))
+  thm_store.set("JOINABLE_TRANS", @tactics.prove(@term_syntax.parse_term("∀ R : (_, _) -> Bool, CR(RTC(R)) == (∀ x : _, ∀ y : _, ∀ z : _, JOINABLE(R, x, y) && JOINABLE(R, y, z) → JOINABLE(R, x, z))"), t330))
 }
-
-///|
-let joinable_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JOINABLE_TRANS")
 
 ///|
 /// `JOINABLE_TRANS`
 pub fn joinable_trans() -> @kernel.Thm {
-  joinable_trans_c.get()
+  thm_store.get("JOINABLE_TRANS")
 }
 
 ///|

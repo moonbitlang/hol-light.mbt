@@ -1,39 +1,33 @@
 // Translated from upstream Logic/trs.ml; edit this file directly.
 
 ///|
-let trs_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRS_RULES")
+let thm_store : @theory.Store = @theory.store("Logic/trs")
 
 ///|
 /// `TRS_RULES`
 pub fn trs_rules() -> @kernel.Thm {
-  trs_rules_c.get()
+  thm_store.get("TRS_RULES")
 }
-
-///|
-let trs_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRS_INDUCT")
 
 ///|
 /// `TRS_INDUCT`
 pub fn trs_induct() -> @kernel.Thm {
-  trs_induct_c.get()
+  thm_store.get("TRS_INDUCT")
 }
-
-///|
-let trs_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRS_CASES")
 
 ///|
 /// `TRS_CASES`
 pub fn trs_cases() -> @kernel.Thm {
-  trs_cases_c.get()
+  thm_store.get("TRS_CASES")
 }
 
 ///|
 /// TRS_RULES, TRS_INDUCT, TRS_CASES
 fn step_1() -> Unit raise {
   let (trs_rules, trs_induct, trs_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ i : (Num) -> Term, ∀ l : Term, ∀ r : Term, IN((l, r), (rws : ((Term, Term)) -> Bool)) → (TRS : (((Term, Term)) -> Bool, Term, Term) -> Bool)(rws, termsubst(i, l), termsubst(i, r))) && (∀ s : Term, ∀ t : Term, ∀ f : Num, ∀ largs : List[Term], ∀ rargs : List[Term], TRS(rws, s, t) → TRS(rws, Fn(f, APPEND(largs, CONS(s, rargs))), Fn(f, APPEND(largs, CONS(t, rargs)))))"))
-  trs_rules_c.set(trs_rules)
-  trs_induct_c.set(trs_induct)
-  trs_cases_c.set(trs_cases)
+  thm_store.set("TRS_RULES", trs_rules)
+  thm_store.set("TRS_INDUCT", trs_induct)
+  thm_store.set("TRS_CASES", trs_cases)
 }
 
 ///|
@@ -121,16 +115,13 @@ fn step_2() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@reduct.sn_noetherian()]))
   let t1 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@reduct.sn_tc())]))
   let t65 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1), t2), @tactics.strip_tac), @tactics.gen_tac), t3), @tactics.disch_tac), t4), t5), @tactics.disch_tac), t9), t16), t17), t18), t19), t27), t28), t31), t39), t40), @tactics.disch_tac), t47), t56), t57), @tactics.ants_tac), t58), t59), t63), t64)
-  convergent_modify_lemma_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, S(x, y) → TC(R, x, y)) && (∀ x : A, ∀ y : A, R(x, y) → (∃ y' : A, S(x, y'))) → (∀ y : A, NORMAL(R, y) → (∀ x : A, RTC(R, x, y) → RTC(S, x, y)))"), t65))
+  thm_store.set("CONVERGENT_MODIFY_LEMMA#v1", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, S(x, y) → TC(R, x, y)) && (∀ x : A, ∀ y : A, R(x, y) → (∃ y' : A, S(x, y'))) → (∀ y : A, NORMAL(R, y) → (∀ x : A, RTC(R, x, y) → RTC(S, x, y)))"), t65))
 }
-
-///|
-let convergent_modify_lemma_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVERGENT_MODIFY_LEMMA")
 
 ///|
 /// `CONVERGENT_MODIFY_LEMMA`
 pub fn convergent_modify_lemma_v1() -> @kernel.Thm {
-  convergent_modify_lemma_v1_c.get()
+  thm_store.get("CONVERGENT_MODIFY_LEMMA#v1")
 }
 
 ///|
@@ -190,16 +181,13 @@ fn step_3() -> Unit raise {
   let t72 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@reduct.sn_wf()])), t67), t68), t69), t70), t71), @tactics.all_tac])
   let t66 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(a : Bool) && (a → (b : Bool)) → a && b")))
   let t111 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t66), @tactics.conj_tac), t72), @tactics.disch_tac), t73), t74), t77), @tactics.strip_tac), t84), t93), @tactics.ants_tac), t94), t95), t97), t98), t105), t106), t108), t109), t110)
-  convergent_modify_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, S(x, y) → TC(R, x, y)) && (∀ x : A, ∀ y : A, R(x, y) → (∃ y' : A, S(x, y'))) → SN(S) && CR(RTC(S))"), t111))
+  thm_store.set("CONVERGENT_MODIFY", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, S(x, y) → TC(R, x, y)) && (∀ x : A, ∀ y : A, R(x, y) → (∃ y' : A, S(x, y'))) → SN(S) && CR(RTC(S))"), t111))
 }
-
-///|
-let convergent_modify_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVERGENT_MODIFY")
 
 ///|
 /// `CONVERGENT_MODIFY`
 pub fn convergent_modify() -> @kernel.Thm {
-  convergent_modify_c.get()
+  thm_store.get("CONVERGENT_MODIFY")
 }
 
 ///|
@@ -273,16 +261,13 @@ fn step_4() -> Unit raise {
   let t113 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(z : A)"))(@tactics.strip_assume_tac))
   let t112 = @simp.rewrite_tac(@list.List([@reduct.joinable()]))
   let t163 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t112), @tactics.eq_tac), t113), t162)
-  equivalent_joinable_modify_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, S(x, y) → TC(R, x, y)) && (∀ x : A, ∀ y : A, R(x, y) → (∃ y' : A, S(x, y'))) → (∀ x : A, ∀ y : A, JOINABLE(S, x, y) == JOINABLE(R, x, y))"), t163))
+  thm_store.set("EQUIVALENT_JOINABLE_MODIFY", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, S(x, y) → TC(R, x, y)) && (∀ x : A, ∀ y : A, R(x, y) → (∃ y' : A, S(x, y'))) → (∀ x : A, ∀ y : A, JOINABLE(S, x, y) == JOINABLE(R, x, y))"), t163))
 }
-
-///|
-let equivalent_joinable_modify_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQUIVALENT_JOINABLE_MODIFY")
 
 ///|
 /// `EQUIVALENT_JOINABLE_MODIFY`
 pub fn equivalent_joinable_modify() -> @kernel.Thm {
-  equivalent_joinable_modify_c.get()
+  thm_store.get("EQUIVALENT_JOINABLE_MODIFY")
 }
 
 ///|
@@ -297,16 +282,13 @@ fn step_5() -> Unit raise {
   let t164 = @term_syntax.parse_term("(S : (A, A) -> Bool)")
   let t165 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(R : (A, A) -> Bool)"), t164]), convergent_modify()))
   let t172 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t165), t166), t168), t169), t170), t171)
-  equivalent_rstc_modify_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, S(x, y) → TC(R, x, y)) && (∀ x : A, ∀ y : A, R(x, y) → (∃ y' : A, S(x, y'))) → (∀ x : A, ∀ y : A, RSTC(S, x, y) == RSTC(R, x, y))"), t172))
+  thm_store.set("EQUIVALENT_RSTC_MODIFY", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, S(x, y) → TC(R, x, y)) && (∀ x : A, ∀ y : A, R(x, y) → (∃ y' : A, S(x, y'))) → (∀ x : A, ∀ y : A, RSTC(S, x, y) == RSTC(R, x, y))"), t172))
 }
-
-///|
-let equivalent_rstc_modify_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQUIVALENT_RSTC_MODIFY")
 
 ///|
 /// `EQUIVALENT_RSTC_MODIFY`
 pub fn equivalent_rstc_modify() -> @kernel.Thm {
-  equivalent_rstc_modify_c.get()
+  thm_store.get("EQUIVALENT_RSTC_MODIFY")
 }
 
 ///|
@@ -318,16 +300,13 @@ fn step_6() -> Unit raise {
   let t176 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(convergent_modify()), t174), t175])
   let t173 = @simp.rewrite_tac(@list.List([@theorems.conj_assoc()]))
   let t178 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t173), @tactics.conj_tac), t176), t177)
-  equivalent_modify_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, S(x, y) → TC(R, x, y)) && (∀ x : A, ∀ y : A, R(x, y) → (∃ y' : A, S(x, y'))) → SN(S) && CR(RTC(S)) && (∀ x : A, ∀ y : A, RSTC(S, x, y) == RSTC(R, x, y))"), t178))
+  thm_store.set("EQUIVALENT_MODIFY", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, S(x, y) → TC(R, x, y)) && (∀ x : A, ∀ y : A, R(x, y) → (∃ y' : A, S(x, y'))) → SN(S) && CR(RTC(S)) && (∀ x : A, ∀ y : A, RSTC(S, x, y) == RSTC(R, x, y))"), t178))
 }
-
-///|
-let equivalent_modify_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQUIVALENT_MODIFY")
 
 ///|
 /// `EQUIVALENT_MODIFY`
 pub fn equivalent_modify() -> @kernel.Thm {
-  equivalent_modify_c.get()
+  thm_store.get("EQUIVALENT_MODIFY")
 }
 
 ///|
@@ -359,16 +338,13 @@ fn step_7() -> Unit raise {
   let t180 = @simp.asm_rewrite_tac(@list.List([]))
   let t179 = @tactics.match_mp_tac(equivalent_modify())
   let t199 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t179), t180), @tactics.conj_tac), t182), @tactics.strip_tac), t198)
-  equivalent_modify_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, ∀ S' : (A, A) -> Bool, SN((x : A) => (y : A) => R(x, y) || S(x, y)) && CR(RTC((x : A) => (y : A) => R(x, y) || S(x, y))) && (∀ s : A, ∀ t : A, S(s, t) → (∃ t' : A, S'(s, t'))) && (∀ s : A, ∀ t : A, S'(s, t) → (∃ u : A, S(s, u) && RTC((x : A) => (y : A) => R(x, y) || S(x, y), u, t))) → SN((x : A) => (y : A) => R(x, y) || S'(x, y)) && CR(RTC((x : A) => (y : A) => R(x, y) || S'(x, y))) && (∀ x : A, ∀ y : A, RSTC((x : A) => (y : A) => R(x, y) || S'(x, y), x, y) == RSTC((x : A) => (y : A) => R(x, y) || S(x, y), x, y))"), t199))
+  thm_store.set("EQUIVALENT_MODIFY_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, ∀ S' : (A, A) -> Bool, SN((x : A) => (y : A) => R(x, y) || S(x, y)) && CR(RTC((x : A) => (y : A) => R(x, y) || S(x, y))) && (∀ s : A, ∀ t : A, S(s, t) → (∃ t' : A, S'(s, t'))) && (∀ s : A, ∀ t : A, S'(s, t) → (∃ u : A, S(s, u) && RTC((x : A) => (y : A) => R(x, y) || S(x, y), u, t))) → SN((x : A) => (y : A) => R(x, y) || S'(x, y)) && CR(RTC((x : A) => (y : A) => R(x, y) || S'(x, y))) && (∀ x : A, ∀ y : A, RSTC((x : A) => (y : A) => R(x, y) || S'(x, y), x, y) == RSTC((x : A) => (y : A) => R(x, y) || S(x, y), x, y))"), t199))
 }
-
-///|
-let equivalent_modify_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQUIVALENT_MODIFY_RIGHT")
 
 ///|
 /// `EQUIVALENT_MODIFY_RIGHT`
 pub fn equivalent_modify_right() -> @kernel.Thm {
-  equivalent_modify_right_c.get()
+  thm_store.get("EQUIVALENT_MODIFY_RIGHT")
 }
 
 ///|
@@ -381,16 +357,13 @@ fn step_8() -> Unit raise {
   let t201 = @simp.asm_rewrite_tac(@list.List([]))
   let t200 = @tactics.match_mp_tac(equivalent_modify())
   let t206 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t200), t201), @tactics.conj_tac), t203), @tactics.disch_tac), t204), t205)
-  convergent_delete_left_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN((x : A) => (y : A) => R(x, y) || S(x, y)) && CR(RTC((x : A) => (y : A) => R(x, y) || S(x, y))) && (∀ x : A, ∀ y : A, S(x, y) → (∃ z : A, R(x, z))) → SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, RSTC(R, x, y) == RSTC((x : A) => (y : A) => R(x, y) || S(x, y), x, y))"), t206))
+  thm_store.set("CONVERGENT_DELETE_LEFT", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, SN((x : A) => (y : A) => R(x, y) || S(x, y)) && CR(RTC((x : A) => (y : A) => R(x, y) || S(x, y))) && (∀ x : A, ∀ y : A, S(x, y) → (∃ z : A, R(x, z))) → SN(R) && CR(RTC(R)) && (∀ x : A, ∀ y : A, RSTC(R, x, y) == RSTC((x : A) => (y : A) => R(x, y) || S(x, y), x, y))"), t206))
 }
-
-///|
-let convergent_delete_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVERGENT_DELETE_LEFT")
 
 ///|
 /// `CONVERGENT_DELETE_LEFT`
 pub fn convergent_delete_left() -> @kernel.Thm {
-  convergent_delete_left_c.get()
+  thm_store.get("CONVERGENT_DELETE_LEFT")
 }
 
 ///|
@@ -669,16 +642,13 @@ fn step_9() -> Unit raise {
   let t208 = @simp.rewrite_tac(@list.List([@reduct.sn_noetherian()]))
   let t207 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@reduct.sn_tc())]))
   let t428 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t207), t208), @tactics.strip_tac), t209), t210), @tactics.disch_tac), t214), t221), t222), t223), t232), t240), t241), t242), t244), @tactics.strip_tac), t322), t323), t356), t363), @tactics.ants_tac), t372), t379), t388), @tactics.ants_tac), t398), t399), t403), t416), t417), @tactics.disch_tac), t418), @tactics.disj2_tac), t419), t420), t421), t425), t426), t427)
-  convergent_modify_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, ∀ S' : (A, A) -> Bool, ∀ t : A, SN((x : A) => (y : A) => R(x, y) || S(x, y) || S'(x, y)) && CR(RTC((x : A) => (y : A) => R(x, y) || S(x, y))) && (∀ s : A, ∀ t : A, S(s, t) → (∃ s' : A, ∃ t' : A, RTC(R, s, s') && RTC(R, t, t') && (S'(s', t') || S'(t', s')))) && NORMAL((x : A) => (y : A) => R(x, y) || S(x, y), t) → (∀ s : A, RTC((x : A) => (y : A) => R(x, y) || S(x, y), s, t) → RTC((x : A) => (y : A) => R(x, y) || S'(x, y), s, t))"), t428))
+  thm_store.set("CONVERGENT_MODIFY_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, ∀ S' : (A, A) -> Bool, ∀ t : A, SN((x : A) => (y : A) => R(x, y) || S(x, y) || S'(x, y)) && CR(RTC((x : A) => (y : A) => R(x, y) || S(x, y))) && (∀ s : A, ∀ t : A, S(s, t) → (∃ s' : A, ∃ t' : A, RTC(R, s, s') && RTC(R, t, t') && (S'(s', t') || S'(t', s')))) && NORMAL((x : A) => (y : A) => R(x, y) || S(x, y), t) → (∀ s : A, RTC((x : A) => (y : A) => R(x, y) || S(x, y), s, t) → RTC((x : A) => (y : A) => R(x, y) || S'(x, y), s, t))"), t428))
 }
-
-///|
-let convergent_modify_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVERGENT_MODIFY_LEMMA")
 
 ///|
 /// `CONVERGENT_MODIFY_LEMMA`
 pub fn convergent_modify_lemma() -> @kernel.Thm {
-  convergent_modify_lemma_c.get()
+  thm_store.get("CONVERGENT_MODIFY_LEMMA")
 }
 
 ///|

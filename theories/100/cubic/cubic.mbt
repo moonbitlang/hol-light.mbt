@@ -1,6 +1,9 @@
 // Translated from upstream 100/cubic.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/cubic")
+
+///|
 /// 100/cubic.ml:7
 fn step_1() -> Unit raise {
   @complexnumbers.prioritize_complex(())
@@ -9,16 +12,13 @@ fn step_1() -> Unit raise {
 ///|
 /// ccbrt
 fn step_2() -> Unit raise {
-  ccbrt_c.set(@pair.new_definition(@term_syntax.parse_term("(ccbrt : (Complex) -> Complex)((z : Complex)) == (if z == Cx(real_of_num(0)) { Cx(real_of_num(0)) } else { cexp(clog(z) / Cx(real_of_num(3))) })")))
+  thm_store.set("ccbrt", @pair.new_definition(@term_syntax.parse_term("(ccbrt : (Complex) -> Complex)((z : Complex)) == (if z == Cx(real_of_num(0)) { Cx(real_of_num(0)) } else { cexp(clog(z) / Cx(real_of_num(3))) })")))
 }
-
-///|
-let ccbrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ccbrt")
 
 ///|
 /// `ccbrt`
 pub fn ccbrt() -> @kernel.Thm {
-  ccbrt_c.get()
+  thm_store.get("ccbrt")
 }
 
 ///|
@@ -31,46 +31,37 @@ fn step_3() -> Unit raise {
   let t2 = @list.List([@tactics.conv_tac(@complexnumbers.complex_ring), @tactics.all_tac])
   let t1 = @simp.asm_rewrite_tac(@list.List([]))
   let t7 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([ccbrt()]))), @class.cond_cases_tac), t1), t2), t4), t5), t6)
-  ccbrt_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Complex, pow(ccbrt(z), 3) == z"), t7))
+  thm_store.set("CCBRT", @tactics.prove(@term_syntax.parse_term("∀ z : Complex, pow(ccbrt(z), 3) == z"), t7))
 }
-
-///|
-let ccbrt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CCBRT")
 
 ///|
 /// `CCBRT`
 pub fn ccbrt_v1() -> @kernel.Thm {
-  ccbrt_v1_c.get()
+  thm_store.get("CCBRT")
 }
 
 ///|
 /// CUBIC_REDUCTION
 fn step_4() -> Unit raise {
-  cubic_reduction_c.set(@complexnumbers.complex_field(@term_syntax.parse_term("!((a : Complex) == Cx(real_of_num(0))) && (x : Complex) == (y : Complex) - (b : Complex) / (Cx(real_of_num(3)) * a) && (p : Complex) == (Cx(real_of_num(3)) * (a * (c : Complex)) - pow(b, 2)) / (Cx(real_of_num(9)) * pow(a, 2)) && (q : Complex) == (Cx(real_of_num(9)) * (a * (b * c)) - Cx(real_of_num(2)) * pow(b, 3) - Cx(real_of_num(27)) * (pow(a, 2) * (d : Complex))) / (Cx(real_of_num(54)) * pow(a, 3)) → (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d)) == Cx(real_of_num(0))) == (pow(y, 3) + (Cx(real_of_num(3)) * (p * y) - Cx(real_of_num(2)) * q) == Cx(real_of_num(0)))")))
+  thm_store.set("CUBIC_REDUCTION", @complexnumbers.complex_field(@term_syntax.parse_term("!((a : Complex) == Cx(real_of_num(0))) && (x : Complex) == (y : Complex) - (b : Complex) / (Cx(real_of_num(3)) * a) && (p : Complex) == (Cx(real_of_num(3)) * (a * (c : Complex)) - pow(b, 2)) / (Cx(real_of_num(9)) * pow(a, 2)) && (q : Complex) == (Cx(real_of_num(9)) * (a * (b * c)) - Cx(real_of_num(2)) * pow(b, 3) - Cx(real_of_num(27)) * (pow(a, 2) * (d : Complex))) / (Cx(real_of_num(54)) * pow(a, 3)) → (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d)) == Cx(real_of_num(0))) == (pow(y, 3) + (Cx(real_of_num(3)) * (p * y) - Cx(real_of_num(2)) * q) == Cx(real_of_num(0)))")))
 }
-
-///|
-let cubic_reduction_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBIC_REDUCTION")
 
 ///|
 /// `CUBIC_REDUCTION`
 pub fn cubic_reduction() -> @kernel.Thm {
-  cubic_reduction_c.get()
+  thm_store.get("CUBIC_REDUCTION")
 }
 
 ///|
 /// CUBIC_BASIC
 fn step_5() -> Unit raise {
-  cubic_basic_c.set(@complexnumbers.complex_field(@term_syntax.parse_term("∀ i : Complex, ∀ t : Complex, ∀ s : Complex, pow(s, 2) == pow((q : Complex), 2) + pow((p : Complex), 3) && pow((s1 : Complex), 3) == (if p == Cx(real_of_num(0)) { Cx(real_of_num(2)) * q } else { q + s }) && (s2 : Complex) == -s1 * ((Cx(real_of_num(1)) + i * t) / Cx(real_of_num(2))) && (s3 : Complex) == -s1 * ((Cx(real_of_num(1)) - i * t) / Cx(real_of_num(2))) && pow(i, 2) + Cx(real_of_num(1)) == Cx(real_of_num(0)) && pow(t, 2) == Cx(real_of_num(3)) → (if p == Cx(real_of_num(0)) { (pow((y : Complex), 3) + (Cx(real_of_num(3)) * (p * y) - Cx(real_of_num(2)) * q) == Cx(real_of_num(0))) == (y == s1 || y == s2 || y == s3) } else { !(s1 == Cx(real_of_num(0))) && (pow(y, 3) + (Cx(real_of_num(3)) * (p * y) - Cx(real_of_num(2)) * q) == Cx(real_of_num(0))) == (y == s1 - p / s1 || y == s2 - p / s2 || y == s3 - p / s3) })")))
+  thm_store.set("CUBIC_BASIC", @complexnumbers.complex_field(@term_syntax.parse_term("∀ i : Complex, ∀ t : Complex, ∀ s : Complex, pow(s, 2) == pow((q : Complex), 2) + pow((p : Complex), 3) && pow((s1 : Complex), 3) == (if p == Cx(real_of_num(0)) { Cx(real_of_num(2)) * q } else { q + s }) && (s2 : Complex) == -s1 * ((Cx(real_of_num(1)) + i * t) / Cx(real_of_num(2))) && (s3 : Complex) == -s1 * ((Cx(real_of_num(1)) - i * t) / Cx(real_of_num(2))) && pow(i, 2) + Cx(real_of_num(1)) == Cx(real_of_num(0)) && pow(t, 2) == Cx(real_of_num(3)) → (if p == Cx(real_of_num(0)) { (pow((y : Complex), 3) + (Cx(real_of_num(3)) * (p * y) - Cx(real_of_num(2)) * q) == Cx(real_of_num(0))) == (y == s1 || y == s2 || y == s3) } else { !(s1 == Cx(real_of_num(0))) && (pow(y, 3) + (Cx(real_of_num(3)) * (p * y) - Cx(real_of_num(2)) * q) == Cx(real_of_num(0))) == (y == s1 - p / s1 || y == s2 - p / s2 || y == s3 - p / s3) })")))
 }
-
-///|
-let cubic_basic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBIC_BASIC")
 
 ///|
 /// `CUBIC_BASIC`
 pub fn cubic_basic() -> @kernel.Thm {
-  cubic_basic_c.get()
+  thm_store.get("CUBIC_BASIC")
 }
 
 ///|
@@ -106,16 +97,13 @@ fn step_6() -> Unit raise {
   })
   let t8 = @simp.abbrev_tac(@term_syntax.parse_term("(y : Complex) == (x : Complex) + (b : Complex) / (Cx(real_of_num(3)) * (a : Complex))"))
   let t33 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.repeat_tac(@pair.let_tac)), t8), t12), t16), t17), t18), t19), t25), t26), t27), t32)
-  cubic_c.set(@tactics.prove(@term_syntax.parse_term("!((a : Complex) == Cx(real_of_num(0))) → LET((p : Complex) => (q : Complex) => LET_END(LET((s : Complex) => LET_END(LET((s1 : Complex) => LET_END(LET((s2 : Complex) => (s3 : Complex) => LET_END(if p == Cx(real_of_num(0)) { (a * pow((x : Complex), 3) + ((b : Complex) * pow(x, 2) + ((c : Complex) * x + (d : Complex))) == Cx(real_of_num(0))) == (x == s1 - b / (Cx(real_of_num(3)) * a) || x == s2 - b / (Cx(real_of_num(3)) * a) || x == s3 - b / (Cx(real_of_num(3)) * a)) } else { !(s1 == Cx(real_of_num(0))) && (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d)) == Cx(real_of_num(0))) == (x == s1 - p / s1 - b / (Cx(real_of_num(3)) * a) || x == s2 - p / s2 - b / (Cx(real_of_num(3)) * a) || x == s3 - p / s3 - b / (Cx(real_of_num(3)) * a)) }), -s1 * ((Cx(real_of_num(1)) + ii * csqrt(Cx(real_of_num(3)))) / Cx(real_of_num(2))), -s1 * ((Cx(real_of_num(1)) - ii * csqrt(Cx(real_of_num(3)))) / Cx(real_of_num(2))))), if p == Cx(real_of_num(0)) { ccbrt(Cx(real_of_num(2)) * q) } else { ccbrt(q + s) })), csqrt(pow(q, 2) + pow(p, 3)))), (Cx(real_of_num(3)) * (a * c) - pow(b, 2)) / (Cx(real_of_num(9)) * pow(a, 2)), (Cx(real_of_num(9)) * (a * (b * c)) - Cx(real_of_num(2)) * pow(b, 3) - Cx(real_of_num(27)) * (pow(a, 2) * d)) / (Cx(real_of_num(54)) * pow(a, 3)))"), t33))
+  thm_store.set("CUBIC", @tactics.prove(@term_syntax.parse_term("!((a : Complex) == Cx(real_of_num(0))) → LET((p : Complex) => (q : Complex) => LET_END(LET((s : Complex) => LET_END(LET((s1 : Complex) => LET_END(LET((s2 : Complex) => (s3 : Complex) => LET_END(if p == Cx(real_of_num(0)) { (a * pow((x : Complex), 3) + ((b : Complex) * pow(x, 2) + ((c : Complex) * x + (d : Complex))) == Cx(real_of_num(0))) == (x == s1 - b / (Cx(real_of_num(3)) * a) || x == s2 - b / (Cx(real_of_num(3)) * a) || x == s3 - b / (Cx(real_of_num(3)) * a)) } else { !(s1 == Cx(real_of_num(0))) && (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d)) == Cx(real_of_num(0))) == (x == s1 - p / s1 - b / (Cx(real_of_num(3)) * a) || x == s2 - p / s2 - b / (Cx(real_of_num(3)) * a) || x == s3 - p / s3 - b / (Cx(real_of_num(3)) * a)) }), -s1 * ((Cx(real_of_num(1)) + ii * csqrt(Cx(real_of_num(3)))) / Cx(real_of_num(2))), -s1 * ((Cx(real_of_num(1)) - ii * csqrt(Cx(real_of_num(3)))) / Cx(real_of_num(2))))), if p == Cx(real_of_num(0)) { ccbrt(Cx(real_of_num(2)) * q) } else { ccbrt(q + s) })), csqrt(pow(q, 2) + pow(p, 3)))), (Cx(real_of_num(3)) * (a * c) - pow(b, 2)) / (Cx(real_of_num(9)) * pow(a, 2)), (Cx(real_of_num(9)) * (a * (b * c)) - Cx(real_of_num(2)) * pow(b, 3) - Cx(real_of_num(27)) * (pow(a, 2) * d)) / (Cx(real_of_num(54)) * pow(a, 3)))"), t33))
 }
-
-///|
-let cubic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBIC")
 
 ///|
 /// `CUBIC`
 pub fn cubic() -> @kernel.Thm {
-  cubic_c.get()
+  thm_store.get("CUBIC")
 }
 
 ///|

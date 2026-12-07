@@ -1,111 +1,90 @@
 // Translated from upstream EC/weierstrass.ml; edit this file directly.
 
 ///|
-/// weierstrass_point
-fn step_1() -> Unit raise {
-  weierstrass_point_c.set(@define.define_(@term_syntax.parse_term("(weierstrass_point : (Ring[A], Option[(A, A)]) -> Bool)((f : Ring[A]), NONE) == true && weierstrass_point(f, SOME(((x : A), (y : A)))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)))")))
-}
+let thm_store : @theory.Store = @theory.store("EC/weierstrass")
 
 ///|
-let weierstrass_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weierstrass_point")
+/// weierstrass_point
+fn step_1() -> Unit raise {
+  thm_store.set("weierstrass_point", @define.define_(@term_syntax.parse_term("(weierstrass_point : (Ring[A], Option[(A, A)]) -> Bool)((f : Ring[A]), NONE) == true && weierstrass_point(f, SOME(((x : A), (y : A)))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)))")))
+}
 
 ///|
 /// `weierstrass_point`
 pub fn weierstrass_point() -> @kernel.Thm {
-  weierstrass_point_c.get()
+  thm_store.get("weierstrass_point")
 }
 
 ///|
 /// weierstrass_curve
 fn step_2() -> Unit raise {
-  weierstrass_curve_c.set(@define.define_(@term_syntax.parse_term("(weierstrass_curve : ((Ring[A], A, A), Option[(A, A)]) -> Bool)(((f : Ring[A]), (a : A), (b : A)), NONE) == true && weierstrass_curve((f, a, b), SOME(((x : A), (y : A)))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && ring_pow(f, y, 2) == ring_add(f, ring_pow(f, x, 3), ring_add(f, ring_mul(f, a, x), b)))")))
+  thm_store.set("weierstrass_curve", @define.define_(@term_syntax.parse_term("(weierstrass_curve : ((Ring[A], A, A), Option[(A, A)]) -> Bool)(((f : Ring[A]), (a : A), (b : A)), NONE) == true && weierstrass_curve((f, a, b), SOME(((x : A), (y : A)))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && ring_pow(f, y, 2) == ring_add(f, ring_pow(f, x, 3), ring_add(f, ring_mul(f, a, x), b)))")))
 }
-
-///|
-let weierstrass_curve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weierstrass_curve")
 
 ///|
 /// `weierstrass_curve`
 pub fn weierstrass_curve() -> @kernel.Thm {
-  weierstrass_curve_c.get()
+  thm_store.get("weierstrass_curve")
 }
 
 ///|
 /// weierstrass_neg
 fn step_3() -> Unit raise {
-  weierstrass_neg_c.set(@define.define_(@term_syntax.parse_term("(weierstrass_neg : ((Ring[A], A, A), Option[(A, A)]) -> Option[(A, A)])(((f : Ring[A]), (a : A), (b : A)), NONE) == NONE && weierstrass_neg((f, a, b), SOME(((x : A), (y : A)))) == SOME((x, ring_neg(f, y)))")))
+  thm_store.set("weierstrass_neg", @define.define_(@term_syntax.parse_term("(weierstrass_neg : ((Ring[A], A, A), Option[(A, A)]) -> Option[(A, A)])(((f : Ring[A]), (a : A), (b : A)), NONE) == NONE && weierstrass_neg((f, a, b), SOME(((x : A), (y : A)))) == SOME((x, ring_neg(f, y)))")))
 }
-
-///|
-let weierstrass_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weierstrass_neg")
 
 ///|
 /// `weierstrass_neg`
 pub fn weierstrass_neg() -> @kernel.Thm {
-  weierstrass_neg_c.get()
+  thm_store.get("weierstrass_neg")
 }
 
 ///|
 /// weierstrass_add
 fn step_4() -> Unit raise {
-  weierstrass_add_c.set(@define.define_(@term_syntax.parse_term("(∀ y : Option[(A, A)], (weierstrass_add : ((Ring[A], A, A), Option[(A, A)], Option[(A, A)]) -> Option[(A, A)])(((f : Ring[A]), (a : A), (b : A)), NONE, y) == y) && (∀ x : Option[(A, A)], weierstrass_add((f, a, b), x, NONE) == x) && (∀ x1 : A, ∀ y1 : A, ∀ x2 : A, ∀ y2 : A, weierstrass_add((f, a, b), SOME((x1, y1)), SOME((x2, y2))) == (if x1 == x2 { if y1 == y2 && !(y1 == ring_0(f)) { LET((m : A) => LET_END(LET((x3 : A) => LET_END(LET((y3 : A) => LET_END(SOME((x3, y3))), ring_sub(f, ring_mul(f, m, ring_sub(f, x1, x3)), y1))), ring_sub(f, ring_pow(f, m, 2), ring_mul(f, ring_of_num(f, 2), x1)))), ring_div(f, ring_add(f, ring_mul(f, ring_of_num(f, 3), ring_pow(f, x1, 2)), a), ring_mul(f, ring_of_num(f, 2), y1))) } else { NONE } } else { LET((m : A) => LET_END(LET((x3 : A) => LET_END(LET((y3 : A) => LET_END(SOME((x3, y3))), ring_sub(f, ring_mul(f, m, ring_sub(f, x1, x3)), y1))), ring_sub(f, ring_pow(f, m, 2), ring_add(f, x1, x2)))), ring_div(f, ring_sub(f, y2, y1), ring_sub(f, x2, x1))) }))")))
+  thm_store.set("weierstrass_add", @define.define_(@term_syntax.parse_term("(∀ y : Option[(A, A)], (weierstrass_add : ((Ring[A], A, A), Option[(A, A)], Option[(A, A)]) -> Option[(A, A)])(((f : Ring[A]), (a : A), (b : A)), NONE, y) == y) && (∀ x : Option[(A, A)], weierstrass_add((f, a, b), x, NONE) == x) && (∀ x1 : A, ∀ y1 : A, ∀ x2 : A, ∀ y2 : A, weierstrass_add((f, a, b), SOME((x1, y1)), SOME((x2, y2))) == (if x1 == x2 { if y1 == y2 && !(y1 == ring_0(f)) { LET((m : A) => LET_END(LET((x3 : A) => LET_END(LET((y3 : A) => LET_END(SOME((x3, y3))), ring_sub(f, ring_mul(f, m, ring_sub(f, x1, x3)), y1))), ring_sub(f, ring_pow(f, m, 2), ring_mul(f, ring_of_num(f, 2), x1)))), ring_div(f, ring_add(f, ring_mul(f, ring_of_num(f, 3), ring_pow(f, x1, 2)), a), ring_mul(f, ring_of_num(f, 2), y1))) } else { NONE } } else { LET((m : A) => LET_END(LET((x3 : A) => LET_END(LET((y3 : A) => LET_END(SOME((x3, y3))), ring_sub(f, ring_mul(f, m, ring_sub(f, x1, x3)), y1))), ring_sub(f, ring_pow(f, m, 2), ring_add(f, x1, x2)))), ring_div(f, ring_sub(f, y2, y1), ring_sub(f, x2, x1))) }))")))
 }
-
-///|
-let weierstrass_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weierstrass_add")
 
 ///|
 /// `weierstrass_add`
 pub fn weierstrass_add() -> @kernel.Thm {
-  weierstrass_add_c.get()
+  thm_store.get("weierstrass_add")
 }
 
 ///|
 /// weierstrass_nonsingular
 fn step_5() -> Unit raise {
-  weierstrass_nonsingular_c.set(@define.define_(@term_syntax.parse_term("(weierstrass_nonsingular : ((Ring[A], A, A)) -> Bool)(((f : Ring[A]), (a : A), (b : A))) == !(ring_add(f, ring_mul(f, ring_of_num(f, 4), ring_pow(f, a, 3)), ring_mul(f, ring_of_num(f, 27), ring_pow(f, b, 2))) == ring_0(f))")))
+  thm_store.set("weierstrass_nonsingular", @define.define_(@term_syntax.parse_term("(weierstrass_nonsingular : ((Ring[A], A, A)) -> Bool)(((f : Ring[A]), (a : A), (b : A))) == !(ring_add(f, ring_mul(f, ring_of_num(f, 4), ring_pow(f, a, 3)), ring_mul(f, ring_of_num(f, 27), ring_pow(f, b, 2))) == ring_0(f))")))
 }
-
-///|
-let weierstrass_nonsingular_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weierstrass_nonsingular")
 
 ///|
 /// `weierstrass_nonsingular`
 pub fn weierstrass_nonsingular() -> @kernel.Thm {
-  weierstrass_nonsingular_c.get()
+  thm_store.get("weierstrass_nonsingular")
 }
 
 ///|
 /// weierstrass_group
 fn step_6() -> Unit raise {
-  weierstrass_group_c.set(@define.define_(@term_syntax.parse_term("(weierstrass_group : ((Ring[A], A, A)) -> Group[Option[(A, A)]])(((f : Ring[A]), (a : A), (b : A))) == group((weierstrass_curve((f, a, b)), NONE, weierstrass_neg((f, a, b)), weierstrass_add((f, a, b))))")))
+  thm_store.set("weierstrass_group", @define.define_(@term_syntax.parse_term("(weierstrass_group : ((Ring[A], A, A)) -> Group[Option[(A, A)]])(((f : Ring[A]), (a : A), (b : A))) == group((weierstrass_curve((f, a, b)), NONE, weierstrass_neg((f, a, b)), weierstrass_add((f, a, b))))")))
 }
-
-///|
-let weierstrass_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weierstrass_group")
 
 ///|
 /// `weierstrass_group`
 pub fn weierstrass_group() -> @kernel.Thm {
-  weierstrass_group_c.get()
+  thm_store.get("weierstrass_group")
 }
-
-///|
-let finite_weierstrass_curve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_WEIERSTRASS_CURVE")
 
 ///|
 /// `FINITE_WEIERSTRASS_CURVE`
 pub fn finite_weierstrass_curve() -> @kernel.Thm {
-  finite_weierstrass_curve_c.get()
+  thm_store.get("FINITE_WEIERSTRASS_CURVE")
 }
-
-///|
-let card_bound_weierstrass_curve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_BOUND_WEIERSTRASS_CURVE")
 
 ///|
 /// `CARD_BOUND_WEIERSTRASS_CURVE`
 pub fn card_bound_weierstrass_curve() -> @kernel.Thm {
-  card_bound_weierstrass_curve_c.get()
+  thm_store.get("CARD_BOUND_WEIERSTRASS_CURVE")
 }
 
 ///|
@@ -130,8 +109,8 @@ fn step_7() -> Unit raise {
   let (finite_weierstrass_curve, card_bound_weierstrass_curve) = @bool.conj_pair((fn(x1 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1.0, x1.1)
   })(t17))
-  finite_weierstrass_curve_c.set(finite_weierstrass_curve)
-  card_bound_weierstrass_curve_c.set(card_bound_weierstrass_curve)
+  thm_store.set("FINITE_WEIERSTRASS_CURVE", finite_weierstrass_curve)
+  thm_store.set("CARD_BOUND_WEIERSTRASS_CURVE", card_bound_weierstrass_curve)
 }
 
 ///|
@@ -139,16 +118,13 @@ fn step_7() -> Unit raise {
 fn step_8() -> Unit raise {
   let t18 = @simp.simp_tac(@list.List([weierstrass_curve(), weierstrass_point()]))
   let t19 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm()])), t18)
-  weierstrass_curve_imp_point_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ b : _, ∀ p : Option[(_, _)], weierstrass_curve((f, a, b), p) → weierstrass_point(f, p)"), t19))
+  thm_store.set("WEIERSTRASS_CURVE_IMP_POINT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ b : _, ∀ p : Option[(_, _)], weierstrass_curve((f, a, b), p) → weierstrass_point(f, p)"), t19))
 }
-
-///|
-let weierstrass_curve_imp_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_CURVE_IMP_POINT")
 
 ///|
 /// `WEIERSTRASS_CURVE_IMP_POINT`
 pub fn weierstrass_curve_imp_point() -> @kernel.Thm {
-  weierstrass_curve_imp_point_c.get()
+  thm_store.get("WEIERSTRASS_CURVE_IMP_POINT")
 }
 
 ///|
@@ -156,16 +132,13 @@ pub fn weierstrass_curve_imp_point() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t20 = @simp.simp_tac(@list.List([weierstrass_neg(), weierstrass_point(), @ringtheory.ring_neg_v1()]))
   let t21 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm()])), t20)
-  weierstrass_point_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], weierstrass_point(f, p) → weierstrass_point(f, weierstrass_neg((f, a, b), p))"), t21))
+  thm_store.set("WEIERSTRASS_POINT_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], weierstrass_point(f, p) → weierstrass_point(f, weierstrass_neg((f, a, b), p))"), t21))
 }
-
-///|
-let weierstrass_point_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_POINT_NEG")
 
 ///|
 /// `WEIERSTRASS_POINT_NEG`
 pub fn weierstrass_point_neg() -> @kernel.Thm {
-  weierstrass_point_neg_c.get()
+  thm_store.get("WEIERSTRASS_POINT_NEG")
 }
 
 ///|
@@ -176,32 +149,26 @@ fn step_10() -> Unit raise {
   let t23 = @tactics.repeat_tac(@tactics.strip_tac)
   let t22 = @simp.simp_tac(@list.List([weierstrass_add(), weierstrass_point(), @pair.let_def(), @pair.let_end_def()]))
   let t26 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm()])), t22), t23), t24), t25), @ringtheory.ring_carrier_tac)
-  weierstrass_point_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) && weierstrass_point(f, q) → weierstrass_point(f, weierstrass_add((f, a, b), p, q))"), t26))
+  thm_store.set("WEIERSTRASS_POINT_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) && weierstrass_point(f, q) → weierstrass_point(f, weierstrass_add((f, a, b), p, q))"), t26))
 }
-
-///|
-let weierstrass_point_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_POINT_ADD")
 
 ///|
 /// `WEIERSTRASS_POINT_ADD`
 pub fn weierstrass_point_add() -> @kernel.Thm {
-  weierstrass_point_add_c.get()
+  thm_store.get("WEIERSTRASS_POINT_ADD")
 }
 
 ///|
 /// WEIERSTRASS_CURVE_0
 fn step_11() -> Unit raise {
   let t27 = @simp.rewrite_tac(@list.List([weierstrass_curve()]))
-  weierstrass_curve_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, weierstrass_curve((f, a, b), NONE)"), t27))
+  thm_store.set("WEIERSTRASS_CURVE_0", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, weierstrass_curve((f, a, b), NONE)"), t27))
 }
-
-///|
-let weierstrass_curve_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_CURVE_0")
 
 ///|
 /// `WEIERSTRASS_CURVE_0`
 pub fn weierstrass_curve_0() -> @kernel.Thm {
-  weierstrass_curve_0_c.get()
+  thm_store.get("WEIERSTRASS_CURVE_0")
 }
 
 ///|
@@ -210,16 +177,13 @@ fn step_12() -> Unit raise {
   let t29 = @tactics.conv_tac(@ringtheory.integral_domain_rule)
   let t28 = @tactics.repeat_tac(@tactics.gen_tac)
   let t30 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), @ringtheory.ring_neg_v1(), weierstrass_curve(), weierstrass_neg()])), t28), t29)
-  weierstrass_curve_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], integral_domain(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) → weierstrass_curve((f, a, b), weierstrass_neg((f, a, b), p))"), t30))
+  thm_store.set("WEIERSTRASS_CURVE_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], integral_domain(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) → weierstrass_curve((f, a, b), weierstrass_neg((f, a, b), p))"), t30))
 }
-
-///|
-let weierstrass_curve_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_CURVE_NEG")
 
 ///|
 /// `WEIERSTRASS_CURVE_NEG`
 pub fn weierstrass_curve_neg() -> @kernel.Thm {
-  weierstrass_curve_neg_c.get()
+  thm_store.get("WEIERSTRASS_CURVE_NEG")
 }
 
 ///|
@@ -269,16 +233,13 @@ fn step_13() -> Unit raise {
   let t32 = @simp.simp_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), @ringtheory.ring_add_v1(), weierstrass_curve(), weierstrass_add()]))
   let t31 = @tactics.replicate_tac(3, @tactics.gen_tac)
   let t65 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t31), t32), t36), t37), t38), t42), t46), t50), t60), t61), t62), t63), t64), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  weierstrass_curve_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) && weierstrass_curve((f, a, b), q) → weierstrass_curve((f, a, b), weierstrass_add((f, a, b), p, q))"), t65))
+  thm_store.set("WEIERSTRASS_CURVE_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) && weierstrass_curve((f, a, b), q) → weierstrass_curve((f, a, b), weierstrass_add((f, a, b), p, q))"), t65))
 }
-
-///|
-let weierstrass_curve_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_CURVE_ADD")
 
 ///|
 /// `WEIERSTRASS_CURVE_ADD`
 pub fn weierstrass_curve_add() -> @kernel.Thm {
-  weierstrass_curve_add_c.get()
+  thm_store.get("WEIERSTRASS_CURVE_ADD")
 }
 
 ///|
@@ -307,16 +268,13 @@ fn step_14() -> Unit raise {
   let t67 = @simp.simp_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), @ringtheory.ring_add_v1(), weierstrass_curve(), weierstrass_neg(), weierstrass_add()]))
   let t66 = @tactics.replicate_tac(3, @tactics.gen_tac)
   let t84 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t66), t67), t69), t70), t71), t75), t79), t80), t81), t82), t83), @ringtheory.field_tac)
-  weierstrass_add_lneg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) → weierstrass_add((f, a, b), weierstrass_neg((f, a, b), p), p) == NONE"), t84))
+  thm_store.set("WEIERSTRASS_ADD_LNEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) → weierstrass_add((f, a, b), weierstrass_neg((f, a, b), p), p) == NONE"), t84))
 }
-
-///|
-let weierstrass_add_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_ADD_LNEG")
 
 ///|
 /// `WEIERSTRASS_ADD_LNEG`
 pub fn weierstrass_add_lneg() -> @kernel.Thm {
-  weierstrass_add_lneg_c.get()
+  thm_store.get("WEIERSTRASS_ADD_LNEG")
 }
 
 ///|
@@ -352,16 +310,13 @@ fn step_15() -> Unit raise {
   let t89 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(x1 : A)"), t88, t87, t86]))
   let t85 = @simp.simp_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), @ringtheory.ring_add_v1(), weierstrass_curve(), weierstrass_add()]))
   let t108 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(3, @tactics.gen_tac), t85), t89), t90), t91), t95), t99), t103), t104), t105), t106), t107), @ringtheory.field_tac)
-  weierstrass_add_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) && weierstrass_curve((f, a, b), q) → weierstrass_add((f, a, b), p, q) == weierstrass_add((f, a, b), q, p)"), t108))
+  thm_store.set("WEIERSTRASS_ADD_SYM", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) && weierstrass_curve((f, a, b), q) → weierstrass_add((f, a, b), p, q) == weierstrass_add((f, a, b), q, p)"), t108))
 }
-
-///|
-let weierstrass_add_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_ADD_SYM")
 
 ///|
 /// `WEIERSTRASS_ADD_SYM`
 pub fn weierstrass_add_sym() -> @kernel.Thm {
-  weierstrass_add_sym_c.get()
+  thm_store.get("WEIERSTRASS_ADD_SYM")
 }
 
 ///|
@@ -442,16 +397,13 @@ fn step_16() -> Unit raise {
   let t111 = @tactics.x_gen_tac(@term_syntax.parse_term("(f : Ring[A])"))
   let t110 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
   let t173 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not23()])), t110), t111), t112), t114), t115), t116), t117), t122), t123), t126), t127), @tactics.conj_tac), t128), t146), t147), t148), t149), t150), t151), t152), t153), t154), t155), t156), t157), t158), t162), t170), t171), t172), @misc.not_ring_char_divides_tac)
-  weierstrass_add_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], ∀ r : Option[(A, A)], field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && weierstrass_nonsingular((f, a, b)) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) && weierstrass_curve((f, a, b), q) && weierstrass_curve((f, a, b), r) → weierstrass_add((f, a, b), p, weierstrass_add((f, a, b), q, r)) == weierstrass_add((f, a, b), weierstrass_add((f, a, b), p, q), r)"), t173))
+  thm_store.set("WEIERSTRASS_ADD_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], ∀ r : Option[(A, A)], field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && weierstrass_nonsingular((f, a, b)) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) && weierstrass_curve((f, a, b), q) && weierstrass_curve((f, a, b), r) → weierstrass_add((f, a, b), p, weierstrass_add((f, a, b), q, r)) == weierstrass_add((f, a, b), weierstrass_add((f, a, b), p, q), r)"), t173))
 }
-
-///|
-let weierstrass_add_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_ADD_ASSOC")
 
 ///|
 /// `WEIERSTRASS_ADD_ASSOC`
 pub fn weierstrass_add_assoc() -> @kernel.Thm {
-  weierstrass_add_assoc_c.get()
+  thm_store.get("WEIERSTRASS_ADD_ASSOC")
 }
 
 ///|
@@ -474,31 +426,25 @@ fn step_17() -> Unit raise {
   let t175 = @simp.rewrite_tac(@list.List([weierstrass_group(), @equal.gsym(@bool.conjunct2(@grouptheory.group_tybij()))]))
   let t174 = @simp.rewrite_tac(@list.List([@grouptheory.group_carrier(), @grouptheory.group_id(), @grouptheory.group_inv(), @grouptheory.group_mul(), @equal.gsym(@pair.pair_eq())]))
   let t190 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t174), t175), t176), t189)
-  weierstrass_group_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_nonsingular((f, a, b)) → group_carrier(weierstrass_group((f, a, b))) == weierstrass_curve((f, a, b)) && group_id(weierstrass_group((f, a, b))) == NONE && group_inv(weierstrass_group((f, a, b))) == weierstrass_neg((f, a, b)) && group_mul(weierstrass_group((f, a, b))) == weierstrass_add((f, a, b))"), t190))
+  thm_store.set("WEIERSTRASS_GROUP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_nonsingular((f, a, b)) → group_carrier(weierstrass_group((f, a, b))) == weierstrass_curve((f, a, b)) && group_id(weierstrass_group((f, a, b))) == NONE && group_inv(weierstrass_group((f, a, b))) == weierstrass_neg((f, a, b)) && group_mul(weierstrass_group((f, a, b))) == weierstrass_add((f, a, b))"), t190))
 }
-
-///|
-let weierstrass_group_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEIERSTRASS_GROUP")
 
 ///|
 /// `WEIERSTRASS_GROUP`
 pub fn weierstrass_group_v1() -> @kernel.Thm {
-  weierstrass_group_v1_c.get()
+  thm_store.get("WEIERSTRASS_GROUP")
 }
 
 ///|
 /// weierstrass_triplex
 fn step_18() -> Unit raise {
-  weierstrass_triplex_c.set(@define.define_(@term_syntax.parse_term("(weierstrass_triplex : (Ring[A], A, Option[(A, A)]) -> Option[(A, A)])((f : Ring[A]), (c : A), NONE) == NONE && weierstrass_triplex(f, c, SOME(((x : A), (y : A)))) == SOME((ring_mul(f, c, x), y))")))
+  thm_store.set("weierstrass_triplex", @define.define_(@term_syntax.parse_term("(weierstrass_triplex : (Ring[A], A, Option[(A, A)]) -> Option[(A, A)])((f : Ring[A]), (c : A), NONE) == NONE && weierstrass_triplex(f, c, SOME(((x : A), (y : A)))) == SOME((ring_mul(f, c, x), y))")))
 }
-
-///|
-let weierstrass_triplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weierstrass_triplex")
 
 ///|
 /// `weierstrass_triplex`
 pub fn weierstrass_triplex() -> @kernel.Thm {
-  weierstrass_triplex_c.get()
+  thm_store.get("weierstrass_triplex")
 }
 
 ///|
@@ -521,31 +467,25 @@ fn step_19() -> Unit raise {
   let t192 = @simp.asm_simp_tac(@list.List([@grouptheory.group_endomorphism(), @grouptheory.group_homomorphism_v1()]))
   let t191 = @class.asm_cases_tac(@term_syntax.parse_term("(a : A) == ring_0((f : Ring[A]))"))
   let t206 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t191), t192), t193), t195), t196), @tactics.strip_tac), t197), t198), t199), t200), t201), t202), t203), t204), t205), @ringtheory.field_tac)
-  group_endomorphism_triplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_nonsingular((f, a, b)) && IN(c, ring_carrier(f)) && ring_pow(f, c, 3) == ring_1(f) && a == ring_0(f) → group_endomorphism(weierstrass_group((f, a, b)), weierstrass_triplex(f, c))"), t206))
+  thm_store.set("GROUP_ENDOMORPHISM_TRIPLEX", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_nonsingular((f, a, b)) && IN(c, ring_carrier(f)) && ring_pow(f, c, 3) == ring_1(f) && a == ring_0(f) → group_endomorphism(weierstrass_group((f, a, b)), weierstrass_triplex(f, c))"), t206))
 }
-
-///|
-let group_endomorphism_triplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ENDOMORPHISM_TRIPLEX")
 
 ///|
 /// `GROUP_ENDOMORPHISM_TRIPLEX`
 pub fn group_endomorphism_triplex() -> @kernel.Thm {
-  group_endomorphism_triplex_c.get()
+  thm_store.get("GROUP_ENDOMORPHISM_TRIPLEX")
 }
 
 ///|
 /// weierstrass_quady
 fn step_20() -> Unit raise {
-  weierstrass_quady_c.set(@define.define_(@term_syntax.parse_term("(weierstrass_quady : (Ring[A], A, Option[(A, A)]) -> Option[(A, A)])((f : Ring[A]), (c : A), NONE) == NONE && weierstrass_quady(f, c, SOME(((x : A), (y : A)))) == SOME((ring_neg(f, x), ring_mul(f, c, y)))")))
+  thm_store.set("weierstrass_quady", @define.define_(@term_syntax.parse_term("(weierstrass_quady : (Ring[A], A, Option[(A, A)]) -> Option[(A, A)])((f : Ring[A]), (c : A), NONE) == NONE && weierstrass_quady(f, c, SOME(((x : A), (y : A)))) == SOME((ring_neg(f, x), ring_mul(f, c, y)))")))
 }
-
-///|
-let weierstrass_quady_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weierstrass_quady")
 
 ///|
 /// `weierstrass_quady`
 pub fn weierstrass_quady() -> @kernel.Thm {
-  weierstrass_quady_c.get()
+  thm_store.get("weierstrass_quady")
 }
 
 ///|
@@ -568,16 +508,13 @@ fn step_21() -> Unit raise {
   let t208 = @simp.asm_simp_tac(@list.List([@grouptheory.group_endomorphism(), @grouptheory.group_homomorphism_v1()]))
   let t207 = @class.asm_cases_tac(@term_syntax.parse_term("(b : A) == ring_0((f : Ring[A]))"))
   let t222 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t207), t208), t209), t211), t212), @tactics.strip_tac), t213), t214), t215), t216), t217), t218), t219), t220), t221), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  group_endomorphism_quady_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_nonsingular((f, a, b)) && IN(c, ring_carrier(f)) && b == ring_0(f) && ring_pow(f, c, 4) == ring_1(f) && !(ring_pow(f, c, 2) == ring_1(f)) → group_endomorphism(weierstrass_group((f, a, b)), weierstrass_quady(f, c))"), t222))
+  thm_store.set("GROUP_ENDOMORPHISM_QUADY", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_nonsingular((f, a, b)) && IN(c, ring_carrier(f)) && b == ring_0(f) && ring_pow(f, c, 4) == ring_1(f) && !(ring_pow(f, c, 2) == ring_1(f)) → group_endomorphism(weierstrass_group((f, a, b)), weierstrass_quady(f, c))"), t222))
 }
-
-///|
-let group_endomorphism_quady_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ENDOMORPHISM_QUADY")
 
 ///|
 /// `GROUP_ENDOMORPHISM_QUADY`
 pub fn group_endomorphism_quady() -> @kernel.Thm {
-  group_endomorphism_quady_c.get()
+  thm_store.get("GROUP_ENDOMORPHISM_QUADY")
 }
 
 ///|

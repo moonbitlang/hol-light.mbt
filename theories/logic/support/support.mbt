@@ -1,22 +1,22 @@
 // Translated from upstream Logic/support.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Logic/support")
+
+///|
 /// NEGATE_LITERAL
 fn step_1() -> Unit raise {
   let t3 = @meson.asm_meson_tac(@list.List([@resolution.atom_v1(), @resolution.negate_atom(), @resolution.negate_neg()]))
   let t2 = @simp.asm_simp_tac(@list.List([]))
   let t1 = @tactics.repeat_tac(@tactics.strip_tac)
   let t4 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@resolution.literal(), @resolution.atom_v1()])), t1), t2), t3)
-  negate_literal_c.set(@tactics.prove(@term_syntax.parse_term("∀ q : Form, literal(q) → literal(op_tilde_tilde(q))"), t4))
+  thm_store.set("NEGATE_LITERAL", @tactics.prove(@term_syntax.parse_term("∀ q : Form, literal(q) → literal(op_tilde_tilde(q))"), t4))
 }
-
-///|
-let negate_literal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEGATE_LITERAL")
 
 ///|
 /// `NEGATE_LITERAL`
 pub fn negate_literal() -> @kernel.Thm {
-  negate_literal_c.get()
+  thm_store.get("NEGATE_LITERAL")
 }
 
 ///|
@@ -24,16 +24,13 @@ pub fn negate_literal() -> @kernel.Thm {
 fn step_2() -> Unit raise {
   let t5 = @meson.meson_tac(@list.List([@sets.delete_subset(), @sets.finite_subset()]))
   let t6 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@resolution.clause(), @resolution.resolve(), @sets.finite_union(), @sets.in_union(), @sets.in_delete()])), t5)
-  resolve_clause_c.set(@tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, clause(c1) && clause(c2) → clause(resolve(p, c1, c2))"), t6))
+  thm_store.set("RESOLVE_CLAUSE", @tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, clause(c1) && clause(c2) → clause(resolve(p, c1, c2))"), t6))
 }
-
-///|
-let resolve_clause_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESOLVE_CLAUSE")
 
 ///|
 /// `RESOLVE_CLAUSE`
 pub fn resolve_clause() -> @kernel.Thm {
-  resolve_clause_c.get()
+  thm_store.get("RESOLVE_CLAUSE")
 }
 
 ///|
@@ -43,16 +40,13 @@ fn step_3() -> Unit raise {
   let t8 = @tactics.match_mp_tac(@resolution.presproof_induct())
   let t7 = @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))
   let t10 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj()])), @tactics.gen_tac), t7), @tactics.disch_tac), t8), t9)
-  presproof_clause_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) && presproof(hyps, cl) → clause(cl)"), t10))
+  thm_store.set("PRESPROOF_CLAUSE", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) && presproof(hyps, cl) → clause(cl)"), t10))
 }
-
-///|
-let presproof_clause_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRESPROOF_CLAUSE")
 
 ///|
 /// `PRESPROOF_CLAUSE`
 pub fn presproof_clause() -> @kernel.Thm {
-  presproof_clause_c.get()
+  thm_store.get("PRESPROOF_CLAUSE")
 }
 
 ///|
@@ -60,32 +54,26 @@ pub fn presproof_clause() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   let t11 = @meson.meson_tac(@list.List([]))
   let t12 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset(), @resolution.resolve(), @sets.in_union(), @sets.in_delete()])), t11)
-  resolve_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ c1' : (Form) -> Bool, ∀ c2' : (Form) -> Bool, ∀ p : Form, SUBSET(c1, c1') && SUBSET(c2, c2') → SUBSET(resolve(p, c1, c2), resolve(p, c1', c2'))"), t12))
+  thm_store.set("RESOLVE_MONO", @tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ c1' : (Form) -> Bool, ∀ c2' : (Form) -> Bool, ∀ p : Form, SUBSET(c1, c1') && SUBSET(c2, c2') → SUBSET(resolve(p, c1, c2), resolve(p, c1', c2'))"), t12))
 }
-
-///|
-let resolve_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESOLVE_MONO")
 
 ///|
 /// `RESOLVE_MONO`
 pub fn resolve_mono() -> @kernel.Thm {
-  resolve_mono_c.get()
+  thm_store.get("RESOLVE_MONO")
 }
 
 ///|
 /// RESOLVE_SYM
 fn step_5() -> Unit raise {
   let t13 = @simp.simp_tac(@list.List([@resolution.resolve(), @resolution.negate_negate(), @sets.union_aci()]))
-  resolve_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, literal(p) → resolve(op_tilde_tilde(p), c1, c2) == resolve(p, c2, c1)"), t13))
+  thm_store.set("RESOLVE_SYM", @tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, literal(p) → resolve(op_tilde_tilde(p), c1, c2) == resolve(p, c2, c1)"), t13))
 }
-
-///|
-let resolve_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESOLVE_SYM")
 
 ///|
 /// `RESOLVE_SYM`
 pub fn resolve_sym() -> @kernel.Thm {
-  resolve_sym_c.get()
+  thm_store.get("RESOLVE_SYM")
 }
 
 ///|
@@ -113,16 +101,13 @@ fn step_6() -> Unit raise {
   }))
   let t14 = @tactics.repeat_tac(@tactics.gen_tac)
   let t29 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@given.tautologous(), @sets.subset(), @resolution.resolve(), @sets.in_delete(), @sets.in_union(), @resolution.clause()])), t14), t21), t22), t23), t27), t28)
-  resolve_taut_l_c.set(@tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, clause(c1) && tautologous(c1) → tautologous(resolve(p, c1, c2)) || SUBSET(c2, resolve(p, c1, c2))"), t29))
+  thm_store.set("RESOLVE_TAUT_L", @tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, clause(c1) && tautologous(c1) → tautologous(resolve(p, c1, c2)) || SUBSET(c2, resolve(p, c1, c2))"), t29))
 }
-
-///|
-let resolve_taut_l_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESOLVE_TAUT_L")
 
 ///|
 /// `RESOLVE_TAUT_L`
 pub fn resolve_taut_l() -> @kernel.Thm {
-  resolve_taut_l_c.get()
+  thm_store.get("RESOLVE_TAUT_L")
 }
 
 ///|
@@ -161,16 +146,13 @@ fn step_7() -> Unit raise {
   }))
   let t30 = @tactics.repeat_tac(@tactics.gen_tac)
   let t52 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@given.tautologous(), @sets.subset(), @resolution.resolve(), @sets.in_delete(), @sets.in_union(), @resolution.clause()])), t30), t37), t44), t45), t46), t50), t51)
-  resolve_taut_r_c.set(@tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, clause(c2) && tautologous(c2) && literal(p) → tautologous(resolve(p, c1, c2)) || SUBSET(c1, resolve(p, c1, c2))"), t52))
+  thm_store.set("RESOLVE_TAUT_R", @tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, clause(c2) && tautologous(c2) && literal(p) → tautologous(resolve(p, c1, c2)) || SUBSET(c1, resolve(p, c1, c2))"), t52))
 }
-
-///|
-let resolve_taut_r_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESOLVE_TAUT_R")
 
 ///|
 /// `RESOLVE_TAUT_R`
 pub fn resolve_taut_r() -> @kernel.Thm {
-  resolve_taut_r_c.get()
+  thm_store.get("RESOLVE_TAUT_R")
 }
 
 ///|
@@ -178,52 +160,40 @@ pub fn resolve_taut_r() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t53 = @meson.meson_tac(@list.List([]))
   let t54 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@given.tautologous(), @sets.subset()])), t53)
-  subset_taut_c.set(@tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, tautologous(c1) && SUBSET(c1, c2) → tautologous(c2)"), t54))
+  thm_store.set("SUBSET_TAUT", @tactics.prove(@term_syntax.parse_term("∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, tautologous(c1) && SUBSET(c1, c2) → tautologous(c2)"), t54))
 }
-
-///|
-let subset_taut_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_TAUT")
 
 ///|
 /// `SUBSET_TAUT`
 pub fn subset_taut() -> @kernel.Thm {
-  subset_taut_c.get()
+  thm_store.get("SUBSET_TAUT")
 }
-
-///|
-let npresproof_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("npresproof_RULES")
 
 ///|
 /// `npresproof_RULES`
 pub fn npresproof_rules() -> @kernel.Thm {
-  npresproof_rules_c.get()
+  thm_store.get("npresproof_RULES")
 }
-
-///|
-let npresproof_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("npresproof_INDUCT")
 
 ///|
 /// `npresproof_INDUCT`
 pub fn npresproof_induct() -> @kernel.Thm {
-  npresproof_induct_c.get()
+  thm_store.get("npresproof_INDUCT")
 }
-
-///|
-let npresproof_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("npresproof_CASES")
 
 ///|
 /// `npresproof_CASES`
 pub fn npresproof_cases() -> @kernel.Thm {
-  npresproof_cases_c.get()
+  thm_store.get("npresproof_CASES")
 }
 
 ///|
 /// npresproof_RULES, npresproof_INDUCT, npresproof_CASES
 fn step_9() -> Unit raise {
   let (npresproof_rules, npresproof_induct, npresproof_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (hyps : ((Form) -> Bool) -> Bool)) → (npresproof : (((Form) -> Bool) -> Bool, (Form) -> Bool, Num) -> Bool)(hyps, cl, 1)) && (∀ p : Form, ∀ n1 : Num, ∀ n2 : Num, ∀ cl1 : (Form) -> Bool, ∀ cl2 : (Form) -> Bool, npresproof(hyps, cl1, n1) && npresproof(hyps, cl2, n2) && IN(p, cl1) && IN(op_tilde_tilde(p), cl2) → npresproof(hyps, resolve(p, cl1, cl2), n1 + (n2 + 1)))"))
-  npresproof_rules_c.set(npresproof_rules)
-  npresproof_induct_c.set(npresproof_induct)
-  npresproof_cases_c.set(npresproof_cases)
+  thm_store.set("npresproof_RULES", npresproof_rules)
+  thm_store.set("npresproof_INDUCT", npresproof_induct)
+  thm_store.set("npresproof_CASES", npresproof_cases)
 }
 
 ///|
@@ -235,68 +205,53 @@ fn step_10() -> Unit raise {
   let t59 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@resolution.presproof_induct()), t56), t58])
   let t55 = @simp.rewrite_tac(@list.List([@theorems.forall_and_thm(), @theorems.left_imp_exists_thm()]))
   let t60 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) == (b : Bool)) == ((a → b) && (b → a))"))]))), t55), @tactics.conj_tac), t59)
-  npresproof_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, presproof(hyps, cl) == (∃ n : Num, npresproof(hyps, cl, n))"), t60))
+  thm_store.set("NPRESPROOF", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, presproof(hyps, cl) == (∃ n : Num, npresproof(hyps, cl, n))"), t60))
 }
-
-///|
-let npresproof_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRESPROOF")
 
 ///|
 /// `NPRESPROOF`
 pub fn npresproof() -> @kernel.Thm {
-  npresproof_c.get()
+  thm_store.get("NPRESPROOF")
 }
 
 ///|
 /// NPRESPROOF_CLAUSE
 fn step_11() -> Unit raise {
   let t61 = @meson.meson_tac(@list.List([npresproof(), presproof_clause()]))
-  npresproof_clause_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, ∀ n : Num, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) && npresproof(hyps, cl, n) → clause(cl)"), t61))
+  thm_store.set("NPRESPROOF_CLAUSE", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, ∀ n : Num, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) && npresproof(hyps, cl, n) → clause(cl)"), t61))
 }
-
-///|
-let npresproof_clause_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRESPROOF_CLAUSE")
 
 ///|
 /// `NPRESPROOF_CLAUSE`
 pub fn npresproof_clause() -> @kernel.Thm {
-  npresproof_clause_c.get()
+  thm_store.get("NPRESPROOF_CLAUSE")
 }
-
-///|
-let psresproof_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("psresproof_RULES")
 
 ///|
 /// `psresproof_RULES`
 pub fn psresproof_rules() -> @kernel.Thm {
-  psresproof_rules_c.get()
+  thm_store.get("psresproof_RULES")
 }
-
-///|
-let psresproof_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("psresproof_INDUCT")
 
 ///|
 /// `psresproof_INDUCT`
 pub fn psresproof_induct() -> @kernel.Thm {
-  psresproof_induct_c.get()
+  thm_store.get("psresproof_INDUCT")
 }
-
-///|
-let psresproof_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("psresproof_CASES")
 
 ///|
 /// `psresproof_CASES`
 pub fn psresproof_cases() -> @kernel.Thm {
-  psresproof_cases_c.get()
+  thm_store.get("psresproof_CASES")
 }
 
 ///|
 /// psresproof_RULES, psresproof_INDUCT, psresproof_CASES
 fn step_12() -> Unit raise {
   let (psresproof_rules, psresproof_induct, psresproof_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ c : (Form) -> Bool, IN(c, (hyps : ((Form) -> Bool) -> Bool)) && !tautologous(c) → (psresproof : (((Form) -> Bool) -> Bool, ((Form) -> Bool) -> Bool, Bool, (Form) -> Bool) -> Bool)(hyps, (sos : ((Form) -> Bool) -> Bool), IN(c, sos), c)) && (∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ s1 : Bool, ∀ s2 : Bool, ∀ p : Form, psresproof(hyps, sos, s1, c1) && psresproof(hyps, sos, s2, c2) && IN(p, c1) && IN(op_tilde_tilde(p), c2) && (s1 || s2) && !tautologous(resolve(p, c1, c2)) → psresproof(hyps, sos, true, resolve(p, c1, c2)))"))
-  psresproof_rules_c.set(psresproof_rules)
-  psresproof_induct_c.set(psresproof_induct)
-  psresproof_cases_c.set(psresproof_cases)
+  thm_store.set("psresproof_RULES", psresproof_rules)
+  thm_store.set("psresproof_INDUCT", psresproof_induct)
+  thm_store.set("psresproof_CASES", psresproof_cases)
 }
 
 ///|
@@ -305,16 +260,13 @@ fn step_13() -> Unit raise {
   let t63 = @simp.asm_simp_tac(@list.List([resolve_clause()]))
   let t62 = @tactics.match_mp_tac(psresproof_induct())
   let t64 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t62), t63)
-  psresproof_clause_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) → (∀ s : Bool, ∀ cl : (Form) -> Bool, psresproof(hyps, sos, s, cl) → clause(cl))"), t64))
+  thm_store.set("PSRESPROOF_CLAUSE", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) → (∀ s : Bool, ∀ cl : (Form) -> Bool, psresproof(hyps, sos, s, cl) → clause(cl))"), t64))
 }
-
-///|
-let psresproof_clause_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSRESPROOF_CLAUSE")
 
 ///|
 /// `PSRESPROOF_CLAUSE`
 pub fn psresproof_clause() -> @kernel.Thm {
-  psresproof_clause_c.get()
+  thm_store.get("PSRESPROOF_CLAUSE")
 }
 
 ///|
@@ -735,16 +687,13 @@ fn step_14() -> Unit raise {
   let t66 = @list.List([@meson.asm_meson_tac(@list.List([psresproof_clause(), npresproof_clause(), @sets.in_diff()])), @tactics.all_tac])
   let t65 = @tactics.subgoal_then(@term_syntax.parse_term("clause((A : (Form) -> Bool)) && clause((B : (Form) -> Bool)) && clause((C : (Form) -> Bool))"), @tactics.strip_assume_tac)
   let t388 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t65), t66), t67), t68), t69), t70), t71), t101), t105), t115), t119), t129), t133), t145), t146), t151), t152), t192), t199), t200), t209), t210), t215), t216), t226), t230), t284), @tactics.disch_tac), t291), t300), t301), @tactics.ants_tac), t302), t306), t313), t339), t340), t341), t351), t358), t359), t368), t375), t376), t385), t386), t387)
-  support_asymmetric_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, ∀ A : (Form) -> Bool, ∀ B : (Form) -> Bool, ∀ C : (Form) -> Bool, ∀ p : Form, ∀ q : Form, ∀ nb : Num, ∀ nc : Num, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) && !tautologous(resolve(p, A, resolve(q, B, C))) && psresproof(hyps, sos, true, A) && npresproof(DIFF(hyps, sos), B, nb) && npresproof(DIFF(hyps, sos), C, nc) && IN(p, A) && IN(op_tilde_tilde(p), resolve(q, B, C)) && IN(q, B) && IN(op_tilde_tilde(q), C) && IN(op_tilde_tilde(p), B) && !(q == op_tilde_tilde(p)) && (∀ m : Num, m < nb + (nc + 1) → (∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, psresproof(hyps, sos, true, c1) && npresproof(DIFF(hyps, sos), c2, m) && IN(p, c1) && IN(op_tilde_tilde(p), c2) && !tautologous(resolve(p, c1, c2)) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, c1, c2)) && (psresproof(hyps, sos, true, cl') || (∃ m' : Num, m' < m && npresproof(DIFF(hyps, sos), cl', m')))))) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, A, resolve(q, B, C))) && (psresproof(hyps, sos, true, cl') || (∃ m : Num, m < nb + (nc + 1) && npresproof(DIFF(hyps, sos), cl', m))))"), t388))
+  thm_store.set("SUPPORT_ASYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, ∀ A : (Form) -> Bool, ∀ B : (Form) -> Bool, ∀ C : (Form) -> Bool, ∀ p : Form, ∀ q : Form, ∀ nb : Num, ∀ nc : Num, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) && !tautologous(resolve(p, A, resolve(q, B, C))) && psresproof(hyps, sos, true, A) && npresproof(DIFF(hyps, sos), B, nb) && npresproof(DIFF(hyps, sos), C, nc) && IN(p, A) && IN(op_tilde_tilde(p), resolve(q, B, C)) && IN(q, B) && IN(op_tilde_tilde(q), C) && IN(op_tilde_tilde(p), B) && !(q == op_tilde_tilde(p)) && (∀ m : Num, m < nb + (nc + 1) → (∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, psresproof(hyps, sos, true, c1) && npresproof(DIFF(hyps, sos), c2, m) && IN(p, c1) && IN(op_tilde_tilde(p), c2) && !tautologous(resolve(p, c1, c2)) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, c1, c2)) && (psresproof(hyps, sos, true, cl') || (∃ m' : Num, m' < m && npresproof(DIFF(hyps, sos), cl', m')))))) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, A, resolve(q, B, C))) && (psresproof(hyps, sos, true, cl') || (∃ m : Num, m < nb + (nc + 1) && npresproof(DIFF(hyps, sos), cl', m))))"), t388))
 }
-
-///|
-let support_asymmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT_ASYMMETRIC")
 
 ///|
 /// `SUPPORT_ASYMMETRIC`
 pub fn support_asymmetric() -> @kernel.Thm {
-  support_asymmetric_c.get()
+  thm_store.get("SUPPORT_ASYMMETRIC")
 }
 
 ///|
@@ -804,16 +753,13 @@ fn step_15() -> Unit raise {
   })
   let t389 = @tactics.mp_tac(@kernel.assume_rule(@term_syntax.parse_term("IN(op_tilde_tilde((p : Form)), resolve((q : Form), (B : (Form) -> Bool), (C : (Form) -> Bool)))")))
   let t432 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t389), t395), @tactics.strip_tac), t431)
-  support_symmetric_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, ∀ A : (Form) -> Bool, ∀ B : (Form) -> Bool, ∀ C : (Form) -> Bool, ∀ p : Form, ∀ q : Form, ∀ nb : Num, ∀ nc : Num, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) && !tautologous(resolve(p, A, resolve(q, B, C))) && psresproof(hyps, sos, true, A) && npresproof(DIFF(hyps, sos), B, nb) && npresproof(DIFF(hyps, sos), C, nc) && IN(p, A) && IN(op_tilde_tilde(p), resolve(q, B, C)) && IN(q, B) && IN(op_tilde_tilde(q), C) && (∀ m : Num, m < nb + (nc + 1) → (∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, psresproof(hyps, sos, true, c1) && npresproof(DIFF(hyps, sos), c2, m) && IN(p, c1) && IN(op_tilde_tilde(p), c2) && !tautologous(resolve(p, c1, c2)) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, c1, c2)) && (psresproof(hyps, sos, true, cl') || (∃ m' : Num, m' < m && npresproof(DIFF(hyps, sos), cl', m')))))) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, A, resolve(q, B, C))) && (psresproof(hyps, sos, true, cl') || (∃ m : Num, m < nb + (nc + 1) && npresproof(DIFF(hyps, sos), cl', m))))"), t432))
+  thm_store.set("SUPPORT_SYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, ∀ A : (Form) -> Bool, ∀ B : (Form) -> Bool, ∀ C : (Form) -> Bool, ∀ p : Form, ∀ q : Form, ∀ nb : Num, ∀ nc : Num, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) && !tautologous(resolve(p, A, resolve(q, B, C))) && psresproof(hyps, sos, true, A) && npresproof(DIFF(hyps, sos), B, nb) && npresproof(DIFF(hyps, sos), C, nc) && IN(p, A) && IN(op_tilde_tilde(p), resolve(q, B, C)) && IN(q, B) && IN(op_tilde_tilde(q), C) && (∀ m : Num, m < nb + (nc + 1) → (∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, psresproof(hyps, sos, true, c1) && npresproof(DIFF(hyps, sos), c2, m) && IN(p, c1) && IN(op_tilde_tilde(p), c2) && !tautologous(resolve(p, c1, c2)) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, c1, c2)) && (psresproof(hyps, sos, true, cl') || (∃ m' : Num, m' < m && npresproof(DIFF(hyps, sos), cl', m')))))) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, A, resolve(q, B, C))) && (psresproof(hyps, sos, true, cl') || (∃ m : Num, m < nb + (nc + 1) && npresproof(DIFF(hyps, sos), cl', m))))"), t432))
 }
-
-///|
-let support_symmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT_SYMMETRIC")
 
 ///|
 /// `SUPPORT_SYMMETRIC`
 pub fn support_symmetric() -> @kernel.Thm {
-  support_symmetric_c.get()
+  thm_store.get("SUPPORT_SYMMETRIC")
 }
 
 ///|
@@ -913,16 +859,13 @@ fn step_16() -> Unit raise {
   let t434 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t433 = @tactics.match_mp_tac(@arith.num_wf())
   let t505 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t433), t434), @tactics.strip_tac), t437), @tactics.strip_tac), t438), t442), t446), t474), t475), t480), t487), t494), @tactics.strip_tac), t503), t504)
-  support_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) → (∀ n : Num, ∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, psresproof(hyps, sos, true, c1) && npresproof(DIFF(hyps, sos), c2, n) && IN(p, c1) && IN(op_tilde_tilde(p), c2) && !tautologous(resolve(p, c1, c2)) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, c1, c2)) && (psresproof(hyps, sos, true, cl') || (∃ m : Num, m < n && npresproof(DIFF(hyps, sos), cl', m)))))"), t505))
+  thm_store.set("SUPPORT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) → (∀ n : Num, ∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, psresproof(hyps, sos, true, c1) && npresproof(DIFF(hyps, sos), c2, n) && IN(p, c1) && IN(op_tilde_tilde(p), c2) && !tautologous(resolve(p, c1, c2)) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, c1, c2)) && (psresproof(hyps, sos, true, cl') || (∃ m : Num, m < n && npresproof(DIFF(hyps, sos), cl', m)))))"), t505))
 }
-
-///|
-let support_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT_LEMMA")
 
 ///|
 /// `SUPPORT_LEMMA`
 pub fn support_lemma() -> @kernel.Thm {
-  support_lemma_c.get()
+  thm_store.get("SUPPORT_LEMMA")
 }
 
 ///|
@@ -959,16 +902,13 @@ fn step_17() -> Unit raise {
   let t506 = @term_syntax.parse_term("(sos : ((Form) -> Bool) -> Bool)")
   let t507 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(hyps : ((Form) -> Bool) -> Bool)"), t506]), support_lemma()))
   let t531 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t507), t508), t515), t518), t528), t529), t530)
-  support_induct_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, ∀ p : Form, ∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) && psresproof(hyps, sos, true, c1) && presproof(DIFF(hyps, sos), c2) && IN(p, c1) && IN(op_tilde_tilde(p), c2) && !tautologous(resolve(p, c1, c2)) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, c1, c2)) && (presproof(DIFF(hyps, sos), cl') || psresproof(hyps, sos, true, cl')))"), t531))
+  thm_store.set("SUPPORT_INDUCT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, ∀ p : Form, ∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) && psresproof(hyps, sos, true, c1) && presproof(DIFF(hyps, sos), c2) && IN(p, c1) && IN(op_tilde_tilde(p), c2) && !tautologous(resolve(p, c1, c2)) → (∃ cl' : (Form) -> Bool, SUBSET(cl', resolve(p, c1, c2)) && (presproof(DIFF(hyps, sos), cl') || psresproof(hyps, sos, true, cl')))"), t531))
 }
-
-///|
-let support_induct_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT_INDUCT_LEMMA")
 
 ///|
 /// `SUPPORT_INDUCT_LEMMA`
 pub fn support_induct_lemma() -> @kernel.Thm {
-  support_induct_lemma_c.get()
+  thm_store.get("SUPPORT_INDUCT_LEMMA")
 }
 
 ///|
@@ -1088,16 +1028,13 @@ fn step_18() -> Unit raise {
   let t550 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(cl : (Form) -> Bool)")), t533), t534), t535), t536), t537), t538), @tactics.disj2_tac), t540), t548), t549), @tactics.all_tac])
   let t532 = @tactics.match_mp_tac(@resolution.presproof_induct())
   let t626 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t532), @tactics.conj_tac), t550), t553), t557), t558), @tactics.disch_tac), t559), t565), t566), t567), t574), t581), t586), t591), t592), t596), t597), t601), t602), t603), t625)
-  support_induct_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) → (∀ cl : (Form) -> Bool, presproof(hyps, cl) → clause(cl) && (!tautologous(cl) → (∃ cl' : (Form) -> Bool, SUBSET(cl', cl) && (presproof(DIFF(hyps, sos), cl') || psresproof(hyps, sos, true, cl')))))"), t626))
+  thm_store.set("SUPPORT_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) → (∀ cl : (Form) -> Bool, presproof(hyps, cl) → clause(cl) && (!tautologous(cl) → (∃ cl' : (Form) -> Bool, SUBSET(cl', cl) && (presproof(DIFF(hyps, sos), cl') || psresproof(hyps, sos, true, cl')))))"), t626))
 }
-
-///|
-let support_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT_INDUCT")
 
 ///|
 /// `SUPPORT_INDUCT`
 pub fn support_induct() -> @kernel.Thm {
-  support_induct_c.get()
+  thm_store.get("SUPPORT_INDUCT")
 }
 
 ///|
@@ -1108,52 +1045,40 @@ fn step_19() -> Unit raise {
   let t627 = @term_syntax.parse_term("(sos : ((Form) -> Bool) -> Bool)")
   let t628 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(hyps : ((Form) -> Bool) -> Bool)"), t627]), support_induct()))
   let t631 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t628), t629), t630)
-  support_c.set(@tactics.prove(@term_syntax.parse_term("∀ sos : ((Form) -> Bool) -> Bool, ∀ hyps : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) && presproof(hyps, cl) && !tautologous(cl) → (∃ cl' : (Form) -> Bool, SUBSET(cl', cl) && (presproof(DIFF(hyps, sos), cl') || psresproof(hyps, sos, true, cl')))"), t631))
+  thm_store.set("SUPPORT", @tactics.prove(@term_syntax.parse_term("∀ sos : ((Form) -> Bool) -> Bool, ∀ hyps : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) && presproof(hyps, cl) && !tautologous(cl) → (∃ cl' : (Form) -> Bool, SUBSET(cl', cl) && (presproof(DIFF(hyps, sos), cl') || psresproof(hyps, sos, true, cl')))"), t631))
 }
-
-///|
-let support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT")
 
 ///|
 /// `SUPPORT`
 pub fn support() -> @kernel.Thm {
-  support_c.get()
+  thm_store.get("SUPPORT")
 }
-
-///|
-let spresproof_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("spresproof_RULES")
 
 ///|
 /// `spresproof_RULES`
 pub fn spresproof_rules() -> @kernel.Thm {
-  spresproof_rules_c.get()
+  thm_store.get("spresproof_RULES")
 }
-
-///|
-let spresproof_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("spresproof_INDUCT")
 
 ///|
 /// `spresproof_INDUCT`
 pub fn spresproof_induct() -> @kernel.Thm {
-  spresproof_induct_c.get()
+  thm_store.get("spresproof_INDUCT")
 }
-
-///|
-let spresproof_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("spresproof_CASES")
 
 ///|
 /// `spresproof_CASES`
 pub fn spresproof_cases() -> @kernel.Thm {
-  spresproof_cases_c.get()
+  thm_store.get("spresproof_CASES")
 }
 
 ///|
 /// spresproof_RULES, spresproof_INDUCT, spresproof_CASES
 fn step_20() -> Unit raise {
   let (spresproof_rules, spresproof_induct, spresproof_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ c : (Form) -> Bool, IN(c, (hyps : ((Form) -> Bool) -> Bool)) && IN(c, (sos : ((Form) -> Bool) -> Bool)) && !tautologous(c) → (spresproof : (((Form) -> Bool) -> Bool, ((Form) -> Bool) -> Bool, (Form) -> Bool) -> Bool)(hyps, sos, c)) && (∀ c1 : (Form) -> Bool, ∀ c2 : (Form) -> Bool, ∀ p : Form, spresproof(hyps, sos, c1) && (spresproof(hyps, sos, c2) || IN(c2, hyps)) && IN(p, c1) && IN(op_tilde_tilde(p), c2) && !tautologous(resolve(p, c1, c2)) → spresproof(hyps, sos, resolve(p, c1, c2)))"))
-  spresproof_rules_c.set(spresproof_rules)
-  spresproof_induct_c.set(spresproof_induct)
-  spresproof_cases_c.set(spresproof_cases)
+  thm_store.set("spresproof_RULES", spresproof_rules)
+  thm_store.set("spresproof_INDUCT", spresproof_induct)
+  thm_store.set("spresproof_CASES", spresproof_cases)
 }
 
 ///|
@@ -1232,16 +1157,13 @@ fn step_21() -> Unit raise {
   let t633 = @simp.rewrite_tac(@list.List([@theorems.forall_and_thm()]))
   let t632 = @simp.rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) == (b : Bool)) == ((a → b) && (b → a))"))]))
   let t692 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.disch_tac), t632), t633), @tactics.conj_tac), t658), t662), t663), @tactics.conj_tac), t665), t666), t670), t671), t677), t679), t680), t682), t683), t687), t688), t689), t690), t691)
-  spresproof_psresproof_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) → (∀ cl : (Form) -> Bool, spresproof(hyps, sos, cl) == psresproof(hyps, sos, true, cl))"), t692))
+  thm_store.set("SPRESPROOF_PSRESPROOF", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) → (∀ cl : (Form) -> Bool, spresproof(hyps, sos, cl) == psresproof(hyps, sos, true, cl))"), t692))
 }
-
-///|
-let spresproof_psresproof_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SPRESPROOF_PSRESPROOF")
 
 ///|
 /// `SPRESPROOF_PSRESPROOF`
 pub fn spresproof_psresproof() -> @kernel.Thm {
-  spresproof_psresproof_c.get()
+  thm_store.get("SPRESPROOF_PSRESPROOF")
 }
 
 ///|
@@ -1251,16 +1173,13 @@ fn step_22() -> Unit raise {
   let t694 = @simp.asm_simp_tac(@list.List([resolve_clause(), @sets.in_diff()]))
   let t693 = @tactics.match_mp_tac(spresproof_induct())
   let t696 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t693), t694), t695)
-  spresproof_clause_nontaut_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) → (∀ c : (Form) -> Bool, spresproof(hyps, sos, c) → clause(c) && !tautologous(c))"), t696))
+  thm_store.set("SPRESPROOF_CLAUSE_NONTAUT", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c) && !tautologous(c)) → (∀ c : (Form) -> Bool, spresproof(hyps, sos, c) → clause(c) && !tautologous(c))"), t696))
 }
-
-///|
-let spresproof_clause_nontaut_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SPRESPROOF_CLAUSE_NONTAUT")
 
 ///|
 /// `SPRESPROOF_CLAUSE_NONTAUT`
 pub fn spresproof_clause_nontaut() -> @kernel.Thm {
-  spresproof_clause_nontaut_c.get()
+  thm_store.get("SPRESPROOF_CLAUSE_NONTAUT")
 }
 
 ///|
@@ -1270,16 +1189,13 @@ fn step_23() -> Unit raise {
   let t698 = @simp.asm_simp_tac(@list.List([resolve_clause(), @sets.in_diff()]))
   let t697 = @tactics.match_mp_tac(spresproof_induct())
   let t700 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t697), t698), t699)
-  spresproof_clause_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) → (∀ c : (Form) -> Bool, spresproof(hyps, sos, c) → clause(c))"), t700))
+  thm_store.set("SPRESPROOF_CLAUSE", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) → (∀ c : (Form) -> Bool, spresproof(hyps, sos, c) → clause(c))"), t700))
 }
-
-///|
-let spresproof_clause_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SPRESPROOF_CLAUSE")
 
 ///|
 /// `SPRESPROOF_CLAUSE`
 pub fn spresproof_clause() -> @kernel.Thm {
-  spresproof_clause_c.get()
+  thm_store.get("SPRESPROOF_CLAUSE")
 }
 
 ///|
@@ -1290,16 +1206,13 @@ fn step_24() -> Unit raise {
   let t702 = @simp.rewrite_tac(@list.List([@sets.subset(), @theorems.right_forall_imp_thm()]))
   let t701 = @simp.once_rewrite_tac(@list.List([@theorems.imp_conj_alt()]))
   let t705 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), t701), t702), @tactics.disch_tac), t703), t704)
-  spresproof_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps1 : ((Form) -> Bool) -> Bool, ∀ hyps2 : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, spresproof(hyps1, sos, cl) && SUBSET(hyps1, hyps2) → spresproof(hyps2, sos, cl)"), t705))
+  thm_store.set("SPRESPROOF_MONO", @tactics.prove(@term_syntax.parse_term("∀ hyps1 : ((Form) -> Bool) -> Bool, ∀ hyps2 : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, spresproof(hyps1, sos, cl) && SUBSET(hyps1, hyps2) → spresproof(hyps2, sos, cl)"), t705))
 }
-
-///|
-let spresproof_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SPRESPROOF_MONO")
 
 ///|
 /// `SPRESPROOF_MONO`
 pub fn spresproof_mono() -> @kernel.Thm {
-  spresproof_mono_c.get()
+  thm_store.get("SPRESPROOF_MONO")
 }
 
 ///|
@@ -1310,16 +1223,13 @@ fn step_25() -> Unit raise {
   let t707 = @tactics.repeat_tac(@tactics.gen_tac)
   let t706 = @simp.rewrite_tac(@list.List([@sets.subset(), @theorems.right_forall_imp_thm()]))
   let t710 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) && (c : Bool) → (d : Bool)) == (b && c → a → d)"))])), t706), t707), @tactics.strip_tac), t708), t709)
-  spresproof_mono_sos_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps1 : ((Form) -> Bool) -> Bool, ∀ hyps2 : ((Form) -> Bool) -> Bool, ∀ sos1 : ((Form) -> Bool) -> Bool, ∀ sos2 : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, spresproof(hyps1, sos1, cl) && SUBSET(hyps1, hyps2) && SUBSET(sos1, sos2) → spresproof(hyps2, sos2, cl)"), t710))
+  thm_store.set("SPRESPROOF_MONO_SOS", @tactics.prove(@term_syntax.parse_term("∀ hyps1 : ((Form) -> Bool) -> Bool, ∀ hyps2 : ((Form) -> Bool) -> Bool, ∀ sos1 : ((Form) -> Bool) -> Bool, ∀ sos2 : ((Form) -> Bool) -> Bool, ∀ cl : (Form) -> Bool, spresproof(hyps1, sos1, cl) && SUBSET(hyps1, hyps2) && SUBSET(sos1, sos2) → spresproof(hyps2, sos2, cl)"), t710))
 }
-
-///|
-let spresproof_mono_sos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SPRESPROOF_MONO_SOS")
 
 ///|
 /// `SPRESPROOF_MONO_SOS`
 pub fn spresproof_mono_sos() -> @kernel.Thm {
-  spresproof_mono_sos_c.get()
+  thm_store.get("SPRESPROOF_MONO_SOS")
 }
 
 ///|
@@ -1327,32 +1237,26 @@ pub fn spresproof_mono_sos() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t711 = @meson.meson_tac(@list.List([@resolution.pholds_negate()]))
   let t712 = @tactics.then_tac(@simp.simp_tac(@list.List([@resolution.clause(), @given.tautologous(), @resolution.pholds_interp()])), t711)
-  tautologous_satisfied_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : (Form) -> Bool, ∀ d : (Form) -> Bool, clause(c) && tautologous(c) → pholds(d, interp(c))"), t712))
+  thm_store.set("TAUTOLOGOUS_SATISFIED", @tactics.prove(@term_syntax.parse_term("∀ c : (Form) -> Bool, ∀ d : (Form) -> Bool, clause(c) && tautologous(c) → pholds(d, interp(c))"), t712))
 }
-
-///|
-let tautologous_satisfied_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TAUTOLOGOUS_SATISFIED")
 
 ///|
 /// `TAUTOLOGOUS_SATISFIED`
 pub fn tautologous_satisfied() -> @kernel.Thm {
-  tautologous_satisfied_c.get()
+  thm_store.get("TAUTOLOGOUS_SATISFIED")
 }
 
 ///|
 /// PRESPROOF_SOUND
 fn step_27() -> Unit raise {
   let t713 = @meson.meson_tac(@list.List([@fol_prop.psatisfiable_mono(), @linear.ppresproof_sound(), @sets.image_subset(), @linear.ppresproof()]))
-  presproof_sound_c.set(@tactics.prove(@term_syntax.parse_term("∀ asm : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, asm) → clause(c)) && presproof(asm, {}) → !psatisfiable(IMAGE(interp, asm))"), t713))
+  thm_store.set("PRESPROOF_SOUND", @tactics.prove(@term_syntax.parse_term("∀ asm : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, asm) → clause(c)) && presproof(asm, {}) → !psatisfiable(IMAGE(interp, asm))"), t713))
 }
-
-///|
-let presproof_sound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRESPROOF_SOUND")
 
 ///|
 /// `PRESPROOF_SOUND`
 pub fn presproof_sound() -> @kernel.Thm {
-  presproof_sound_c.get()
+  thm_store.get("PRESPROOF_SOUND")
 }
 
 ///|
@@ -1409,52 +1313,40 @@ fn step_28() -> Unit raise {
   let t715 = @term_syntax.parse_term("{(c : (Form) -> Bool) | IN(c, (hyps : ((Form) -> Bool) -> Bool)) && !tautologous(c)}")
   let t716 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(sos : ((Form) -> Bool) -> Bool)"), t715, t714]), support()))
   let t759 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t716), @tactics.ants_tac), t733), t734), @tactics.strip_tac), t746), t750), t756), t757), t758)
-  spresproof_refutation_complete_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) && !psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, hyps)}) && psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, DIFF(hyps, sos))}) → spresproof(hyps, sos, {})"), t759))
+  thm_store.set("SPRESPROOF_REFUTATION_COMPLETE", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) && !psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, hyps)}) && psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, DIFF(hyps, sos))}) → spresproof(hyps, sos, {})"), t759))
 }
-
-///|
-let spresproof_refutation_complete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SPRESPROOF_REFUTATION_COMPLETE")
 
 ///|
 /// `SPRESPROOF_REFUTATION_COMPLETE`
 pub fn spresproof_refutation_complete() -> @kernel.Thm {
-  spresproof_refutation_complete_c.get()
+  thm_store.get("SPRESPROOF_REFUTATION_COMPLETE")
 }
-
-///|
-let sresproof_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sresproof_RULES")
 
 ///|
 /// `sresproof_RULES`
 pub fn sresproof_rules() -> @kernel.Thm {
-  sresproof_rules_c.get()
+  thm_store.get("sresproof_RULES")
 }
-
-///|
-let sresproof_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sresproof_INDUCT")
 
 ///|
 /// `sresproof_INDUCT`
 pub fn sresproof_induct() -> @kernel.Thm {
-  sresproof_induct_c.get()
+  thm_store.get("sresproof_INDUCT")
 }
-
-///|
-let sresproof_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sresproof_CASES")
 
 ///|
 /// `sresproof_CASES`
 pub fn sresproof_cases() -> @kernel.Thm {
-  sresproof_cases_c.get()
+  thm_store.get("sresproof_CASES")
 }
 
 ///|
 /// sresproof_RULES, sresproof_INDUCT, sresproof_CASES
 fn step_29() -> Unit raise {
   let (sresproof_rules, sresproof_induct, sresproof_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ c : (Form) -> Bool, IN(c, (hyps : ((Form) -> Bool) -> Bool)) && IN(c, (sos : ((Form) -> Bool) -> Bool)) && !tautologous(c) → (sresproof : (((Form) -> Bool) -> Bool, ((Form) -> Bool) -> Bool, (Form) -> Bool) -> Bool)(hyps, sos, c)) && (∀ cl1 : (Form) -> Bool, ∀ cl2 : (Form) -> Bool, ∀ cl2' : (Form) -> Bool, ∀ ps1 : (Form) -> Bool, ∀ ps2 : (Form) -> Bool, ∀ i : (Num) -> Term, sresproof(hyps, sos, cl1) && (sresproof(hyps, sos, cl2) || IN(cl2, hyps)) && IMAGE(formsubst(rename(cl2, FVS(cl1))), cl2) == cl2' && SUBSET(ps1, cl1) && SUBSET(ps2, cl2') && !(ps1 == {}) && !(ps2 == {}) && (∃ i : (Num) -> Term, Unifies(i, UNION(ps1, {op_tilde_tilde((p : Form)) | IN(p, ps2)}))) && mgu(UNION(ps1, {op_tilde_tilde((p : Form)) | IN(p, ps2)})) == i && !tautologous(IMAGE(formsubst(i), UNION(DIFF(cl1, ps1), DIFF(cl2', ps2)))) → sresproof(hyps, sos, IMAGE(formsubst(i), UNION(DIFF(cl1, ps1), DIFF(cl2', ps2)))))"))
-  sresproof_rules_c.set(sresproof_rules)
-  sresproof_induct_c.set(sresproof_induct)
-  sresproof_cases_c.set(sresproof_cases)
+  thm_store.set("sresproof_RULES", sresproof_rules)
+  thm_store.set("sresproof_INDUCT", sresproof_induct)
+  thm_store.set("sresproof_CASES", sresproof_cases)
 }
 
 ///|
@@ -1463,16 +1355,13 @@ fn step_30() -> Unit raise {
   let t761 = @meson.asm_meson_tac(@list.List([@given.clause_union(), @given.clause_diff(), @resolution.image_formsubst_clause()]))
   let t760 = @tactics.match_mp_tac(sresproof_induct())
   let t762 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t760), t761)
-  sresproof_clause_c.set(@tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) → (∀ c : (Form) -> Bool, sresproof(hyps, sos, c) → clause(c))"), t762))
+  thm_store.set("SRESPROOF_CLAUSE", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ sos : ((Form) -> Bool) -> Bool, (∀ c : (Form) -> Bool, IN(c, hyps) → clause(c)) → (∀ c : (Form) -> Bool, sresproof(hyps, sos, c) → clause(c))"), t762))
 }
-
-///|
-let sresproof_clause_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SRESPROOF_CLAUSE")
 
 ///|
 /// `SRESPROOF_CLAUSE`
 pub fn sresproof_clause() -> @kernel.Thm {
-  sresproof_clause_c.get()
+  thm_store.get("SRESPROOF_CLAUSE")
 }
 
 ///|
@@ -1482,16 +1371,13 @@ fn step_31() -> Unit raise {
   let t764 = @simp.asm_rewrite_tac(@list.List([]))
   let t763 = @tactics.repeat_tac(@tactics.strip_tac)
   let t766 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @simp.rewrite_tac(@list.List([@fol_prop.psatisfies(), @sets.in_elim_thm()]))), @tactics.gen_tac), @tactics.eq_tac), t763), t764), t765)
-  psatisfies_image_lemma_c.set(@tactics.prove(@term_syntax.parse_term("(∀ c : (Form) -> Bool, IN(c, (s : ((Form) -> Bool) -> Bool)) → clause(c)) → (∀ d : (Form) -> Bool, psatisfies(d, {formsubst((v : (Num) -> Term), (p : Form)) | (prop : ((Num) -> Term) -> Bool)(v) && IN(p, IMAGE(interp, s))}) == psatisfies(d, {interp((cl : (Form) -> Bool)) | IN(cl, {IMAGE(formsubst((v : (Num) -> Term)), (c : (Form) -> Bool)) | prop(v) && IN(c, s)})}))"), t766))
+  thm_store.set("PSATISFIES_IMAGE_LEMMA", @tactics.prove(@term_syntax.parse_term("(∀ c : (Form) -> Bool, IN(c, (s : ((Form) -> Bool) -> Bool)) → clause(c)) → (∀ d : (Form) -> Bool, psatisfies(d, {formsubst((v : (Num) -> Term), (p : Form)) | (prop : ((Num) -> Term) -> Bool)(v) && IN(p, IMAGE(interp, s))}) == psatisfies(d, {interp((cl : (Form) -> Bool)) | IN(cl, {IMAGE(formsubst((v : (Num) -> Term)), (c : (Form) -> Bool)) | prop(v) && IN(c, s)})}))"), t766))
 }
-
-///|
-let psatisfies_image_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSATISFIES_IMAGE_LEMMA")
 
 ///|
 /// `PSATISFIES_IMAGE_LEMMA`
 pub fn psatisfies_image_lemma() -> @kernel.Thm {
-  psatisfies_image_lemma_c.get()
+  thm_store.get("PSATISFIES_IMAGE_LEMMA")
 }
 
 ///|
@@ -1821,16 +1707,13 @@ fn step_32() -> Unit raise {
   let t768 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("IMAGE(interp, (hyps : ((Form) -> Bool) -> Bool))"), @herbrand.herbrand_theorem()))
   let t767 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1020 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset()])), t767), t768), t769), @tactics.ants_tac), t771), t775), t823), t824), t826), @tactics.disch_tac), @tactics.disch_tac), t830), t850), t854), t863), t864), @tactics.conj_tac), t866), t869), t873), t877), t878), t886), t887), t891), t892), t893), t894), t898), t904), t905), t907), @tactics.ants_tac), t908), t909), t916), t924), t929), @tactics.ants_tac), t930), t957), t962), t969), t976), t977), @tactics.ants_tac), t990), t994), t995), t996), t997), t998), t1004), t1011), t1012), t1013), @tactics.gen_tac), t1018), t1019)
-  sos_resolution_complete_c.set(@tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (hyps : ((Form) -> Bool) -> Bool)) → clause(cl)) && SUBSET((sos : ((Form) -> Bool) -> Bool), hyps) && !(∃ M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), interpretation(language(IMAGE(interp, hyps)), M) && !(Dom(M) == {}) && satisfies(M, IMAGE(interp, hyps))) && (∃ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), interpretation(language(IMAGE(interp, hyps)), M) && !(Dom(M) == {}) && satisfies(M, IMAGE(interp, DIFF(hyps, sos)))) → sresproof(hyps, sos, {})"), t1020))
+  thm_store.set("SOS_RESOLUTION_COMPLETE", @tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (hyps : ((Form) -> Bool) -> Bool)) → clause(cl)) && SUBSET((sos : ((Form) -> Bool) -> Bool), hyps) && !(∃ M : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), interpretation(language(IMAGE(interp, hyps)), M) && !(Dom(M) == {}) && satisfies(M, IMAGE(interp, hyps))) && (∃ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), interpretation(language(IMAGE(interp, hyps)), M) && !(Dom(M) == {}) && satisfies(M, IMAGE(interp, DIFF(hyps, sos)))) → sresproof(hyps, sos, {})"), t1020))
 }
-
-///|
-let sos_resolution_complete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SOS_RESOLUTION_COMPLETE")
 
 ///|
 /// `SOS_RESOLUTION_COMPLETE`
 pub fn sos_resolution_complete() -> @kernel.Thm {
-  sos_resolution_complete_c.get()
+  thm_store.get("SOS_RESOLUTION_COMPLETE")
 }
 
 ///|
@@ -2076,16 +1959,13 @@ fn step_33() -> Unit raise {
   let t1022 = @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))
   let t1021 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) && (c : Bool) → (d : Bool)) == (a && b → c → d)"))]))
   let t1212 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t1021), t1022), @tactics.disch_tac), t1023), @tactics.conj_tac), t1034), t1040), t1049), t1053), t1057), t1075), t1078), t1082), t1090), t1091), t1094), t1098), t1099), t1100), @tactics.conj_tac), t1101), @tactics.disch_tac), @tactics.strip_tac), t1151), t1156), @tactics.ants_tac), t1168), t1175), t1176), t1183), t1184), t1185), t1186), t1195), t1196), t1203), @tactics.ants_tac), t1210), t1211)
-  sos_given_general_c.set(@tactics.prove(@term_syntax.parse_term("∀ used : List[(Form) -> Bool], ∀ unused : List[(Form) -> Bool], ∀ cl : (Form) -> Bool, (∀ c : (Form) -> Bool, MEM(c, used) → clause(c)) && (∀ c : (Form) -> Bool, MEM(c, unused) → clause(c)) && sresproof(UNION(set_of_list(used), set_of_list(unused)), set_of_list(unused), cl) → clause(cl) && (∃ n : Num, ∃ cl' : (Form) -> Bool, subsumes(cl', cl) && IN(cl', level((used, unused), n)))"), t1212))
+  thm_store.set("SOS_GIVEN_GENERAL", @tactics.prove(@term_syntax.parse_term("∀ used : List[(Form) -> Bool], ∀ unused : List[(Form) -> Bool], ∀ cl : (Form) -> Bool, (∀ c : (Form) -> Bool, MEM(c, used) → clause(c)) && (∀ c : (Form) -> Bool, MEM(c, unused) → clause(c)) && sresproof(UNION(set_of_list(used), set_of_list(unused)), set_of_list(unused), cl) → clause(cl) && (∃ n : Num, ∃ cl' : (Form) -> Bool, subsumes(cl', cl) && IN(cl', level((used, unused), n)))"), t1212))
 }
-
-///|
-let sos_given_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SOS_GIVEN_GENERAL")
 
 ///|
 /// `SOS_GIVEN_GENERAL`
 pub fn sos_given_general() -> @kernel.Thm {
-  sos_given_general_c.get()
+  thm_store.get("SOS_GIVEN_GENERAL")
 }
 
 ///|
@@ -2093,16 +1973,13 @@ pub fn sos_given_general() -> @kernel.Thm {
 fn step_34() -> Unit raise {
   let t1213 = @meson.meson_tac(@list.List([]))
   let t1214 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@given.subsumes(), @sets.in_image(), @sets.not_in_empty(), @sets.extension(), @sets.subset()])), t1213)
-  subsumes_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : (Form) -> Bool, subsumes(c, {}) == (c == {})"), t1214))
+  thm_store.set("SUBSUMES_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ c : (Form) -> Bool, subsumes(c, {}) == (c == {})"), t1214))
 }
-
-///|
-let subsumes_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSUMES_EMPTY")
 
 ///|
 /// `SUBSUMES_EMPTY`
 pub fn subsumes_empty() -> @kernel.Thm {
-  subsumes_empty_c.get()
+  thm_store.get("SUBSUMES_EMPTY")
 }
 
 ///|
@@ -2119,16 +1996,13 @@ fn step_35() -> Unit raise {
     })(t1218(x1219))
   })
   let t1222 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1220), t1221)
-  sos_given_c.set(@tactics.prove(@term_syntax.parse_term("∀ used : List[(Form) -> Bool], ∀ unused : List[(Form) -> Bool], (∀ c : (Form) -> Bool, MEM(c, used) → clause(c)) && (∀ c : (Form) -> Bool, MEM(c, unused) → clause(c)) && sresproof(UNION(set_of_list(used), set_of_list(unused)), set_of_list(unused), {}) → (∃ n : Num, IN({}, level((used, unused), n)))"), t1222))
+  thm_store.set("SOS_GIVEN", @tactics.prove(@term_syntax.parse_term("∀ used : List[(Form) -> Bool], ∀ unused : List[(Form) -> Bool], (∀ c : (Form) -> Bool, MEM(c, used) → clause(c)) && (∀ c : (Form) -> Bool, MEM(c, unused) → clause(c)) && sresproof(UNION(set_of_list(used), set_of_list(unused)), set_of_list(unused), {}) → (∃ n : Num, IN({}, level((used, unused), n)))"), t1222))
 }
-
-///|
-let sos_given_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SOS_GIVEN")
 
 ///|
 /// `SOS_GIVEN`
 pub fn sos_given() -> @kernel.Thm {
-  sos_given_c.get()
+  thm_store.get("SOS_GIVEN")
 }
 
 ///|

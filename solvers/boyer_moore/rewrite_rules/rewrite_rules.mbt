@@ -1,6 +1,9 @@
 // Translated from upstream Boyer_Moore/rewrite_rules.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Boyer_Moore/rewrite_rules")
+
+///|
 /// `is_permutative`
 pub fn is_permutative(x1 : @kernel.Term) -> Bool raise {
   let tm = x1
@@ -213,16 +216,13 @@ fn step_1() -> Unit raise {
   let t35 = @class.bool_cases_tac(@term_syntax.parse_term("(y' : Bool)"))
   let t34 = @class.bool_cases_tac(@term_syntax.parse_term("(y : Bool)"))
   let t37 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t34), t35), t36)
-  not_imp_eq_eq_eq_or_c.set(@tactics.prove(@term_syntax.parse_term("(!(x : Bool) → (y : Bool) == (y' : Bool)) == ((y || x) == (y' || x))"), t37))
+  thm_store.set("NOT_IMP_EQ_EQ_EQ_OR", @tactics.prove(@term_syntax.parse_term("(!(x : Bool) → (y : Bool) == (y' : Bool)) == ((y || x) == (y' || x))"), t37))
 }
-
-///|
-let not_imp_eq_eq_eq_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_IMP_EQ_EQ_EQ_OR")
 
 ///|
 /// `NOT_IMP_EQ_EQ_EQ_OR`
 pub fn not_imp_eq_eq_eq_or() -> @kernel.Thm {
-  not_imp_eq_eq_eq_or_c.get()
+  thm_store.get("NOT_IMP_EQ_EQ_EQ_OR")
 }
 
 ///|
@@ -232,16 +232,13 @@ fn step_2() -> Unit raise {
   let t39 = @class.bool_cases_tac(@term_syntax.parse_term("(y' : Bool)"))
   let t38 = @class.bool_cases_tac(@term_syntax.parse_term("(y : Bool)"))
   let t41 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t38), t39), t40)
-  imp_eq_eq_eq_or_not_c.set(@tactics.prove(@term_syntax.parse_term("((x : Bool) → (y : Bool) == (y' : Bool)) == ((y || !x) == (y' || !x))"), t41))
+  thm_store.set("IMP_EQ_EQ_EQ_OR_NOT", @tactics.prove(@term_syntax.parse_term("((x : Bool) → (y : Bool) == (y' : Bool)) == ((y || !x) == (y' || !x))"), t41))
 }
-
-///|
-let imp_eq_eq_eq_or_not_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_EQ_EQ_EQ_OR_NOT")
 
 ///|
 /// `IMP_EQ_EQ_EQ_OR_NOT`
 pub fn imp_eq_eq_eq_or_not() -> @kernel.Thm {
-  imp_eq_eq_eq_or_not_c.get()
+  thm_store.get("IMP_EQ_EQ_EQ_OR_NOT")
 }
 
 ///|
@@ -252,16 +249,13 @@ fn step_3() -> Unit raise {
   let t43 = @class.bool_cases_tac(@term_syntax.parse_term("(y' : Bool)"))
   let t42 = @class.bool_cases_tac(@term_syntax.parse_term("(y : Bool)"))
   let t46 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t42), t43), t44), t45)
-  not_imp_eq_or_eq_eq_or_or_c.set(@tactics.prove(@term_syntax.parse_term("(!(x : Bool) → ((y : Bool) || (t : Bool)) == ((y' : Bool) || t)) == ((y || x || t) == (y' || x || t))"), t46))
+  thm_store.set("NOT_IMP_EQ_OR_EQ_EQ_OR_OR", @tactics.prove(@term_syntax.parse_term("(!(x : Bool) → ((y : Bool) || (t : Bool)) == ((y' : Bool) || t)) == ((y || x || t) == (y' || x || t))"), t46))
 }
-
-///|
-let not_imp_eq_or_eq_eq_or_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_IMP_EQ_OR_EQ_EQ_OR_OR")
 
 ///|
 /// `NOT_IMP_EQ_OR_EQ_EQ_OR_OR`
 pub fn not_imp_eq_or_eq_eq_or_or() -> @kernel.Thm {
-  not_imp_eq_or_eq_eq_or_or_c.get()
+  thm_store.get("NOT_IMP_EQ_OR_EQ_EQ_OR_OR")
 }
 
 ///|
@@ -272,16 +266,13 @@ fn step_4() -> Unit raise {
   let t48 = @class.bool_cases_tac(@term_syntax.parse_term("(y' : Bool)"))
   let t47 = @class.bool_cases_tac(@term_syntax.parse_term("(y : Bool)"))
   let t51 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t47), t48), t49), t50)
-  imp_eq_or_eq_eq_or_not_or_c.set(@tactics.prove(@term_syntax.parse_term("((x : Bool) → ((y : Bool) || (t : Bool)) == ((y' : Bool) || t)) == ((y || !x || t) == (y' || !x || t))"), t51))
+  thm_store.set("IMP_EQ_OR_EQ_EQ_OR_NOT_OR", @tactics.prove(@term_syntax.parse_term("((x : Bool) → ((y : Bool) || (t : Bool)) == ((y' : Bool) || t)) == ((y || !x || t) == (y' || !x || t))"), t51))
 }
-
-///|
-let imp_eq_or_eq_eq_or_not_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_EQ_OR_EQ_EQ_OR_NOT_OR")
 
 ///|
 /// `IMP_EQ_OR_EQ_EQ_OR_NOT_OR`
 pub fn imp_eq_or_eq_eq_or_not_or() -> @kernel.Thm {
-  imp_eq_or_eq_eq_or_not_or_c.get()
+  thm_store.get("IMP_EQ_OR_EQ_EQ_OR_NOT_OR")
 }
 
 ///|
@@ -291,16 +282,13 @@ fn step_5() -> Unit raise {
   let t53 = @class.bool_cases_tac(@term_syntax.parse_term("(t' : Bool)"))
   let t52 = @class.bool_cases_tac(@term_syntax.parse_term("(t : Bool)"))
   let t55 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t52), t53), t54)
-  imp_eq_eq_eq_not_or_c.set(@tactics.prove(@term_syntax.parse_term("((x : Bool) → (t : Bool) == (t' : Bool)) == ((!x || t) == (!x || t'))"), t55))
+  thm_store.set("IMP_EQ_EQ_EQ_NOT_OR", @tactics.prove(@term_syntax.parse_term("((x : Bool) → (t : Bool) == (t' : Bool)) == ((!x || t) == (!x || t'))"), t55))
 }
-
-///|
-let imp_eq_eq_eq_not_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_EQ_EQ_EQ_NOT_OR")
 
 ///|
 /// `IMP_EQ_EQ_EQ_NOT_OR`
 pub fn imp_eq_eq_eq_not_or() -> @kernel.Thm {
-  imp_eq_eq_eq_not_or_c.get()
+  thm_store.get("IMP_EQ_EQ_EQ_NOT_OR")
 }
 
 ///|
@@ -310,52 +298,37 @@ fn step_6() -> Unit raise {
   let t57 = @class.bool_cases_tac(@term_syntax.parse_term("(t' : Bool)"))
   let t56 = @class.bool_cases_tac(@term_syntax.parse_term("(t : Bool)"))
   let t59 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t56), t57), t58)
-  imp_not_eq_eq_eq_or_c.set(@tactics.prove(@term_syntax.parse_term("(!(x : Bool) → (t : Bool) == (t' : Bool)) == ((x || t) == (x || t'))"), t59))
+  thm_store.set("IMP_NOT_EQ_EQ_EQ_OR", @tactics.prove(@term_syntax.parse_term("(!(x : Bool) → (t : Bool) == (t' : Bool)) == ((x || t) == (x || t'))"), t59))
 }
-
-///|
-let imp_not_eq_eq_eq_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_NOT_EQ_EQ_EQ_OR")
 
 ///|
 /// `IMP_NOT_EQ_EQ_EQ_OR`
 pub fn imp_not_eq_eq_eq_or() -> @kernel.Thm {
-  imp_not_eq_eq_eq_or_c.get()
+  thm_store.get("IMP_NOT_EQ_EQ_EQ_OR")
 }
-
-///|
-let t_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("T_OR")
 
 ///|
 /// `T_OR`
 pub fn t_or() -> @kernel.Thm {
-  t_or_c.get()
+  thm_store.get("T_OR")
 }
-
-///|
-let or_t_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OR_T")
 
 ///|
 /// `OR_T`
 pub fn or_t() -> @kernel.Thm {
-  or_t_c.get()
+  thm_store.get("OR_T")
 }
-
-///|
-let f_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("F_OR")
 
 ///|
 /// `F_OR`
 pub fn f_or() -> @kernel.Thm {
-  f_or_c.get()
+  thm_store.get("F_OR")
 }
-
-///|
-let or_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OR_F")
 
 ///|
 /// `OR_F`
 pub fn or_f() -> @kernel.Thm {
-  or_f_c.get()
+  thm_store.get("OR_F")
 }
 
 ///|
@@ -363,10 +336,10 @@ pub fn or_f() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   match @bool.conjuncts_rule(@bool.spec_all(@theorems.or_clauses())) {
     More(t_or, tail=More(or_t, tail=More(f_or, tail=More(or_f, tail=More(_, tail=Empty))))) => {
-      t_or_c.set(t_or)
-      or_t_c.set(or_t)
-      f_or_c.set(f_or)
-      or_f_c.set(or_f)
+      thm_store.set("T_OR", t_or)
+      thm_store.set("OR_T", or_t)
+      thm_store.set("F_OR", f_or)
+      thm_store.set("OR_F", or_f)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:266:4")

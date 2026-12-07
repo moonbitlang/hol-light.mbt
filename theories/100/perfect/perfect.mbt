@@ -1,6 +1,9 @@
 // Translated from upstream 100/perfect.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/perfect")
+
+///|
 /// 100/perfect.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -9,31 +12,25 @@ fn step_1() -> Unit raise {
 ///|
 /// sigma
 fn step_2() -> Unit raise {
-  sigma_c.set(@pair.new_definition(@term_syntax.parse_term("(sigma : (Num) -> Num)((n : Num)) == (if n == 0 { 0 } else { nsum({(d : Num) | divides(d, n)}, (i : Num) => i) })")))
+  thm_store.set("sigma", @pair.new_definition(@term_syntax.parse_term("(sigma : (Num) -> Num)((n : Num)) == (if n == 0 { 0 } else { nsum({(d : Num) | divides(d, n)}, (i : Num) => i) })")))
 }
-
-///|
-let sigma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sigma")
 
 ///|
 /// `sigma`
 pub fn sigma() -> @kernel.Thm {
-  sigma_c.get()
+  thm_store.get("sigma")
 }
 
 ///|
 /// perfect
 fn step_3() -> Unit raise {
-  perfect_c.set(@pair.new_definition(@term_syntax.parse_term("(perfect : (Num) -> Bool)((n : Num)) == (!(n == 0) && sigma(n) == 2 * n)")))
+  thm_store.set("perfect", @pair.new_definition(@term_syntax.parse_term("(perfect : (Num) -> Bool)((n : Num)) == (!(n == 0) && sigma(n) == 2 * n)")))
 }
-
-///|
-let perfect_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("perfect")
 
 ///|
 /// `perfect`
 pub fn perfect() -> @kernel.Thm {
-  perfect_c.get()
+  thm_store.get("perfect")
 }
 
 ///|
@@ -49,16 +46,13 @@ fn step_4() -> Unit raise {
     }
   })
   let t8 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4), t7)
-  odd_pow2_minus1_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, !(k == 0) → ODD(EXP(2, k) - 1)"), t8))
+  thm_store.set("ODD_POW2_MINUS1", @tactics.prove(@term_syntax.parse_term("∀ k : Num, !(k == 0) → ODD(EXP(2, k) - 1)"), t8))
 }
-
-///|
-let odd_pow2_minus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_POW2_MINUS1")
 
 ///|
 /// `ODD_POW2_MINUS1`
 pub fn odd_pow2_minus1() -> @kernel.Thm {
-  odd_pow2_minus1_c.get()
+  thm_store.get("ODD_POW2_MINUS1")
 }
 
 ///|
@@ -99,16 +93,13 @@ fn step_5() -> Unit raise {
   let t10 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), @arith.even_or_odd()))
   let t9 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t39 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@arith.num_wf()), t9), t10), t11), t15), t38)
-  even_odd_decomp_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → (∃ r : Num, ∃ s : Num, ODD(s) && n == EXP(2, r) * s)"), t39))
+  thm_store.set("EVEN_ODD_DECOMP", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → (∃ r : Num, ∃ s : Num, ODD(s) && n == EXP(2, r) * s)"), t39))
 }
-
-///|
-let even_odd_decomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVEN_ODD_DECOMP")
 
 ///|
 /// `EVEN_ODD_DECOMP`
 pub fn even_odd_decomp() -> @kernel.Thm {
-  even_odd_decomp_c.get()
+  thm_store.get("EVEN_ODD_DECOMP")
 }
 
 ///|
@@ -120,16 +111,13 @@ fn step_6() -> Unit raise {
   let t41 = @tactics.exists_tac(@term_syntax.parse_term("{(d : Num) | d <= (n : Num)}"))
   let t40 = @tactics.match_mp_tac(@sets.finite_subset())
   let t45 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t40), t41), t42), t43), t44)
-  finite_divisors_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → FINITE({(d : Num) | divides(d, n)})"), t45))
+  thm_store.set("FINITE_DIVISORS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → FINITE({(d : Num) | divides(d, n)})"), t45))
 }
-
-///|
-let finite_divisors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_DIVISORS")
 
 ///|
 /// `FINITE_DIVISORS`
 pub fn finite_divisors() -> @kernel.Thm {
-  finite_divisors_c.get()
+  thm_store.get("FINITE_DIVISORS")
 }
 
 ///|
@@ -149,16 +137,13 @@ fn step_7() -> Unit raise {
   let t47 = @term_syntax.parse_term("(x : Num)")
   let t48 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(a : Num)"), t47, t46]), @prime.coprime_divprod()))
   let t59 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t48), t51), t53), t54), t55), t56), t57), t58)
-  mult_eq_coprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ x : Num, ∀ y : Num, a * b == x * y && coprime((a, x)) → (∃ d : Num, y == a * d && b == x * d)"), t59))
+  thm_store.set("MULT_EQ_COPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ x : Num, ∀ y : Num, a * b == x * y && coprime((a, x)) → (∃ d : Num, y == a * d && b == x * d)"), t59))
 }
-
-///|
-let mult_eq_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULT_EQ_COPRIME")
 
 ///|
 /// `MULT_EQ_COPRIME`
 pub fn mult_eq_coprime() -> @kernel.Thm {
-  mult_eq_coprime_c.get()
+  thm_store.get("MULT_EQ_COPRIME")
 }
 
 ///|
@@ -170,48 +155,39 @@ fn step_8() -> Unit raise {
   let t61 = @tactics.repeat_tac(@tactics.strip_tac)
   let t60 = @simp.rewrite_tac(@list.List([@int.divides()]))
   let t65 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@int.coprime(), @prime.prime_2(), @prime.divides_primepow()])), t60), t61), t62), t63), t64)
-  coprime_odd_pow2_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ n : Num, ODD(n) → coprime((EXP(2, k), n))"), t65))
+  thm_store.set("COPRIME_ODD_POW2", @tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ n : Num, ODD(n) → coprime((EXP(2, k), n))"), t65))
 }
-
-///|
-let coprime_odd_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_ODD_POW2")
 
 ///|
 /// `COPRIME_ODD_POW2`
 pub fn coprime_odd_pow2() -> @kernel.Thm {
-  coprime_odd_pow2_c.get()
+  thm_store.get("COPRIME_ODD_POW2")
 }
 
 ///|
 /// MULT_NSUM
 fn step_9() -> Unit raise {
   let t66 = @simp.simp_tac(@list.List([@equal.gsym(@iterate.nsum_nsum_product()), @iterate.nsum_lmul(), @iterate.nsum_rmul()]))
-  mult_nsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) → nsum(s, (f : (A) -> Num)) * nsum(t, (g : (B) -> Num)) == nsum({((x : A), (y : B)) | IN(x, s) && IN(y, t)}, fn { (x, y) => f(x) * g(y) })"), t66))
+  thm_store.set("MULT_NSUM", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) → nsum(s, (f : (A) -> Num)) * nsum(t, (g : (B) -> Num)) == nsum({((x : A), (y : B)) | IN(x, s) && IN(y, t)}, fn { (x, y) => f(x) * g(y) })"), t66))
 }
-
-///|
-let mult_nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULT_NSUM")
 
 ///|
 /// `MULT_NSUM`
 pub fn mult_nsum() -> @kernel.Thm {
-  mult_nsum_c.get()
+  thm_store.get("MULT_NSUM")
 }
 
 ///|
 /// SIGMA_0
 fn step_10() -> Unit raise {
   let t67 = @simp.rewrite_tac(@list.List([sigma()]))
-  sigma_0_c.set(@tactics.prove(@term_syntax.parse_term("sigma(0) == 0"), t67))
+  thm_store.set("SIGMA_0", @tactics.prove(@term_syntax.parse_term("sigma(0) == 0"), t67))
 }
-
-///|
-let sigma_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_0")
 
 ///|
 /// `SIGMA_0`
 pub fn sigma_0() -> @kernel.Thm {
-  sigma_0_c.get()
+  thm_store.get("SIGMA_0")
 }
 
 ///|
@@ -219,16 +195,13 @@ pub fn sigma_0() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t68 = @simp.rewrite_tac(@list.List([@calc_num.arith(), @iterate.nsum_sing()]))
   let t69 = @tactics.then_tac(@simp.rewrite_tac(@list.List([sigma(), @int.divides_one(), @sets.set_rule(@term_syntax.parse_term("{(d : Num) | d == 1} == {1}"))])), t68)
-  sigma_1_c.set(@tactics.prove(@term_syntax.parse_term("sigma(1) == 1"), t69))
+  thm_store.set("SIGMA_1", @tactics.prove(@term_syntax.parse_term("sigma(1) == 1"), t69))
 }
-
-///|
-let sigma_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_1")
 
 ///|
 /// `SIGMA_1`
 pub fn sigma_1() -> @kernel.Thm {
-  sigma_1_c.get()
+  thm_store.get("SIGMA_1")
 }
 
 ///|
@@ -252,16 +225,13 @@ fn step_12() -> Unit raise {
     })(t73(x74))
   })
   let t84 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t75), t76), t77), t78), @tactics.conj_tac), t83)
-  sigma_lbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, 1 < n → n + 1 <= sigma(n)"), t84))
+  thm_store.set("SIGMA_LBOUND", @tactics.prove(@term_syntax.parse_term("∀ n : Num, 1 < n → n + 1 <= sigma(n)"), t84))
 }
-
-///|
-let sigma_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_LBOUND")
 
 ///|
 /// `SIGMA_LBOUND`
 pub fn sigma_lbound() -> @kernel.Thm {
-  sigma_lbound_c.get()
+  thm_store.get("SIGMA_LBOUND")
 }
 
 ///|
@@ -289,16 +259,13 @@ fn step_13() -> Unit raise {
     })(t88(x89))
   })
   let t103 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t90), t91), t92), t93), @tactics.conj_tac), t102)
-  sigma_mult_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, 1 < a && 1 < b → 1 + (b + a * b) <= sigma(a * b)"), t103))
+  thm_store.set("SIGMA_MULT", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, 1 < a && 1 < b → 1 + (b + a * b) <= sigma(a * b)"), t103))
 }
-
-///|
-let sigma_mult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_MULT")
 
 ///|
 /// `SIGMA_MULT`
 pub fn sigma_mult() -> @kernel.Thm {
-  sigma_mult_c.get()
+  thm_store.get("SIGMA_MULT")
 }
 
 ///|
@@ -315,16 +282,13 @@ fn step_14() -> Unit raise {
   let t105 = @class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 1"))
   let t104 = @simp.asm_rewrite_tac(@list.List([@prime.prime_0(), sigma_0(), @calc_num.arith()]))
   let t114 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 0"))), t104), t105), t106), @tactics.disch_tac), t107), t108), t109), @tactics.conj_tac), t113)
-  sigma_prime_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → sigma(p) == p + 1"), t114))
+  thm_store.set("SIGMA_PRIME", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → sigma(p) == p + 1"), t114))
 }
-
-///|
-let sigma_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_PRIME")
 
 ///|
 /// `SIGMA_PRIME`
 pub fn sigma_prime() -> @kernel.Thm {
-  sigma_prime_c.get()
+  thm_store.get("SIGMA_PRIME")
 }
 
 ///|
@@ -370,16 +334,13 @@ fn step_15() -> Unit raise {
   let t116 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@class.contrapos_thm())]))
   let t115 = @simp.rewrite_tac(@list.List([sigma_prime()]))
   let t146 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t115), t116), t117), t118), t119), t120), t128), t132), t134), t135), t136), t137), t138), t142), t143), t144), t145), @int.arith_tac)
-  sigma_prime_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) == (sigma(p) == p + 1)"), t146))
+  thm_store.set("SIGMA_PRIME_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) == (sigma(p) == p + 1)"), t146))
 }
-
-///|
-let sigma_prime_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_PRIME_EQ")
 
 ///|
 /// `SIGMA_PRIME_EQ`
 pub fn sigma_prime_eq() -> @kernel.Thm {
-  sigma_prime_eq_c.get()
+  thm_store.get("SIGMA_PRIME_EQ")
 }
 
 ///|
@@ -410,16 +371,13 @@ fn step_16() -> Unit raise {
   let t148 = @tactics.exists_tac(@term_syntax.parse_term("nsum({EXP(2, (i : Num)) | i <= (k : Num)}, (i : Num) => i)"))
   let t147 = @tactics.match_mp_tac(@theorems.eq_trans())
   let t169 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([sigma(), @arith.exp_eq_0(), @calc_num.arith()]))), t147), t148), @tactics.conj_tac), t150), t151), t153), @nums.induct_tac), t154), t156), t157), t161), t162), t163), t164), t165), t166), @tactics.disch_tac), t167), t168), @int.arith_tac)
-  sigma_pow2_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, sigma(EXP(2, k)) == EXP(2, k + 1) - 1"), t169))
+  thm_store.set("SIGMA_POW2", @tactics.prove(@term_syntax.parse_term("∀ k : Num, sigma(EXP(2, k)) == EXP(2, k + 1) - 1"), t169))
 }
-
-///|
-let sigma_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_POW2")
 
 ///|
 /// `SIGMA_POW2`
 pub fn sigma_pow2() -> @kernel.Thm {
-  sigma_pow2_c.get()
+  thm_store.get("SIGMA_POW2")
 }
 
 ///|
@@ -482,16 +440,13 @@ fn step_17() -> Unit raise {
       }, @iterate.nsum_image())(t193))
     })(x194)(x194)
   }), t195), t196), t197), t201), t202), @tactics.strip_tac), t213), t214), t215)
-  sigma_multiplicative_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) → sigma(a * b) == sigma(a) * sigma(b)"), t216))
+  thm_store.set("SIGMA_MULTIPLICATIVE", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) → sigma(a * b) == sigma(a) * sigma(b)"), t216))
 }
-
-///|
-let sigma_multiplicative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA_MULTIPLICATIVE")
 
 ///|
 /// `SIGMA_MULTIPLICATIVE`
 pub fn sigma_multiplicative() -> @kernel.Thm {
-  sigma_multiplicative_c.get()
+  thm_store.get("SIGMA_MULTIPLICATIVE")
 }
 
 ///|
@@ -519,16 +474,13 @@ fn step_18() -> Unit raise {
   })
   let t217 = @simp.asm_rewrite_tac(@list.List([@calc_num.arith(), @prime.prime_0()]))
   let t234 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(k : Num) == 0"))), t217), @tactics.disch_tac), t221), t223), t224), t225), @tactics.conj_tac), t226), t227), t231), @tactics.ap_term_tac), t232), @tactics.ap_term_tac), t233), @int.arith_tac)
-  perfect_euclid_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, prime(EXP(2, k) - 1) → perfect(EXP(2, k - 1) * (EXP(2, k) - 1))"), t234))
+  thm_store.set("PERFECT_EUCLID", @tactics.prove(@term_syntax.parse_term("∀ k : Num, prime(EXP(2, k) - 1) → perfect(EXP(2, k - 1) * (EXP(2, k) - 1))"), t234))
 }
-
-///|
-let perfect_euclid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERFECT_EUCLID")
 
 ///|
 /// `PERFECT_EUCLID`
 pub fn perfect_euclid() -> @kernel.Thm {
-  perfect_euclid_c.get()
+  thm_store.get("PERFECT_EUCLID")
 }
 
 ///|
@@ -660,16 +612,13 @@ fn step_19() -> Unit raise {
   let t237 = @list.List([@simp.asm_rewrite_tac(@list.List([perfect()])), t236])
   let t235 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t330 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), even_odd_decomp()))), t235), t237), t238), t240), t247), t248), t255), t256), t257), @tactics.disch_tac), t258), t259), t260), t269), t270), t276), @tactics.ants_tac), t279), t283), t284), t285), t286), t287), t300), t308), t310), t311), t312), t313), t329)
-  perfect_euler_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, EVEN(n) && perfect(n) → (∃ k : Num, prime(EXP(2, k) - 1) && n == EXP(2, k - 1) * (EXP(2, k) - 1))"), t330))
+  thm_store.set("PERFECT_EULER", @tactics.prove(@term_syntax.parse_term("∀ n : Num, EVEN(n) && perfect(n) → (∃ k : Num, prime(EXP(2, k) - 1) && n == EXP(2, k - 1) * (EXP(2, k) - 1))"), t330))
 }
-
-///|
-let perfect_euler_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERFECT_EULER")
 
 ///|
 /// `PERFECT_EULER`
 pub fn perfect_euler() -> @kernel.Thm {
-  perfect_euler_c.get()
+  thm_store.get("PERFECT_EULER")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Examples/harmonicsum.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/harmonicsum")
+
+///|
 /// NUMSEG_MAXIMAL_INDEX_2
 fn step_1() -> Unit raise {
   let t57 = @simp.asm_rewrite_tac(@list.List([]))
@@ -71,16 +74,13 @@ fn step_1() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@sets.forall_in_image(), @sets.exists_in_image(), @iterate.in_numseg()]))
   let t1 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(x : Num) => IN(x, IMAGE(index(2), op_dot_dot((m : Num), (n : Num))))"), @arith.num_max()))
   let t58 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1), t2), t3), t4), @tactics.conj_tac), t5), t6), t7), @tactics.strip_tac), t8), t9), @tactics.strip_tac), t11), t13), t14), t15), t16), t17), t18), t19), @tactics.strip_tac), t20), @tactics.strip_tac), t24), t25), t26), t30), t34), t35), @tactics.disch_tac), t49), t50), t51), t52), t53), t55), t56), t57), @int.asm_arith_tac)
-  numseg_maximal_index_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 1 <= m && m <= n → (∃ k : Num, IN(k, op_dot_dot(m, n)) && (∀ l : Num, IN(l, op_dot_dot(m, n)) && !(l == k) → index(2, l) < index(2, k)))"), t58))
+  thm_store.set("NUMSEG_MAXIMAL_INDEX_2", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 1 <= m && m <= n → (∃ k : Num, IN(k, op_dot_dot(m, n)) && (∀ l : Num, IN(l, op_dot_dot(m, n)) && !(l == k) → index(2, l) < index(2, k)))"), t58))
 }
-
-///|
-let numseg_maximal_index_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_MAXIMAL_INDEX_2")
 
 ///|
 /// `NUMSEG_MAXIMAL_INDEX_2`
 pub fn numseg_maximal_index_2() -> @kernel.Thm {
-  numseg_maximal_index_2_c.get()
+  thm_store.get("NUMSEG_MAXIMAL_INDEX_2")
 }
 
 ///|
@@ -202,16 +202,13 @@ fn step_2() -> Unit raise {
   let t73 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@iterate.sum_sing_numseg()])), t72), @int.asm_arith_tac), @tactics.all_tac])
   let t71 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == (m : Num)"))
   let t156 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t71), t73), t74), t76), t77), @tactics.conj_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t79), t80), t81), t84), t85), t90), t91), t94), t95), t96), t99), t100), t101), t155)
-  noninteger_harmonic_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 1 <= m && 1 < n && m <= n → !integer(sum(op_dot_dot(m, n), (k : Num) => inv(real_of_num(k))))"), t156))
+  thm_store.set("NONINTEGER_HARMONIC", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 1 <= m && 1 < n && m <= n → !integer(sum(op_dot_dot(m, n), (k : Num) => inv(real_of_num(k))))"), t156))
 }
-
-///|
-let noninteger_harmonic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NONINTEGER_HARMONIC")
 
 ///|
 /// `NONINTEGER_HARMONIC`
 pub fn noninteger_harmonic() -> @kernel.Thm {
-  noninteger_harmonic_c.get()
+  thm_store.get("NONINTEGER_HARMONIC")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Arithmetic/definability.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Arithmetic/definability")
+
+///|
 /// Arithmetic/definability.ml:5
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -9,32 +12,26 @@ fn step_1() -> Unit raise {
 ///|
 /// NPAIR
 fn step_2() -> Unit raise {
-  npair_c.set(@pair.new_definition(@term_syntax.parse_term("(NPAIR : (Num, Num) -> Num)((x : Num), (y : Num)) == EXP(x + y, 2) + (x + 1)")))
+  thm_store.set("NPAIR", @pair.new_definition(@term_syntax.parse_term("(NPAIR : (Num, Num) -> Num)((x : Num), (y : Num)) == EXP(x + y, 2) + (x + 1)")))
 }
-
-///|
-let npair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPAIR")
 
 ///|
 /// `NPAIR`
 pub fn npair() -> @kernel.Thm {
-  npair_c.get()
+  thm_store.get("NPAIR")
 }
 
 ///|
 /// NPAIR_NONZERO
 fn step_3() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([npair(), @arith.add_eq_0(), @calc_num.arith()]))
-  npair_nonzero_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ y : Num, !(NPAIR(x, y) == 0)"), t1))
+  thm_store.set("NPAIR_NONZERO", @tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ y : Num, !(NPAIR(x, y) == 0)"), t1))
 }
-
-///|
-let npair_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPAIR_NONZERO")
 
 ///|
 /// `NPAIR_NONZERO`
 pub fn npair_nonzero() -> @kernel.Thm {
-  npair_nonzero_c.get()
+  thm_store.get("NPAIR_NONZERO")
 }
 
 ///|
@@ -45,16 +42,13 @@ fn step_4() -> Unit raise {
   let t3 = @tactics.match_mp_tac(@arith.lte_trans())
   let t2 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((x : Num) + ((y : Num) + 1) < (u : Num) + ((v : Num) + 1)) == (x + y < u + v)"))]))
   let t6 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @simp.rewrite_tac(@list.List([npair(), @arith.exp_2()]))), t2), t3), t4), @tactics.conj_tac), t5)
-  npair_inj_lemma_c.set(@tactics.prove(@term_syntax.parse_term("(x1 : Num) + (y1 : Num) < (x2 : Num) + (y2 : Num) → NPAIR(x1, y1) < NPAIR(x2, y2)"), t6))
+  thm_store.set("NPAIR_INJ_LEMMA", @tactics.prove(@term_syntax.parse_term("(x1 : Num) + (y1 : Num) < (x2 : Num) + (y2 : Num) → NPAIR(x1, y1) < NPAIR(x2, y2)"), t6))
 }
-
-///|
-let npair_inj_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPAIR_INJ_LEMMA")
 
 ///|
 /// `NPAIR_INJ_LEMMA`
 pub fn npair_inj_lemma() -> @kernel.Thm {
-  npair_inj_lemma_c.get()
+  thm_store.get("NPAIR_INJ_LEMMA")
 }
 
 ///|
@@ -72,16 +66,13 @@ fn step_5() -> Unit raise {
   })
   let t7 = @simp.asm_rewrite_tac(@list.List([]))
   let t16 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.eq_tac, @tactics.strip_tac), t7), t11), t15)
-  npair_inj_c.set(@tactics.prove(@term_syntax.parse_term("(NPAIR((x : Num), (y : Num)) == NPAIR((x' : Num), (y' : Num))) == (x == x' && y == y')"), t16))
+  thm_store.set("NPAIR_INJ", @tactics.prove(@term_syntax.parse_term("(NPAIR((x : Num), (y : Num)) == NPAIR((x' : Num), (y' : Num))) == (x == x' && y == y')"), t16))
 }
-
-///|
-let npair_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPAIR_INJ")
 
 ///|
 /// `NPAIR_INJ`
 pub fn npair_inj() -> @kernel.Thm {
-  npair_inj_c.get()
+  thm_store.get("NPAIR_INJ")
 }
 
 ///|
@@ -93,31 +84,25 @@ fn step_6() -> Unit raise {
   let t18 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(x : Num) < (a : Num) + (x + 1)"))]))
   let t17 = @simp.rewrite_tac(@list.List([npair()]))
   let t22 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t17), t18), t19), t20), t21), @int.arith_tac)
-  npair_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ y : Num, x < NPAIR(x, y) && y < NPAIR(x, y)"), t22))
+  thm_store.set("NPAIR_LT", @tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ y : Num, x < NPAIR(x, y) && y < NPAIR(x, y)"), t22))
 }
-
-///|
-let npair_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPAIR_LT")
 
 ///|
 /// `NPAIR_LT`
 pub fn npair_lt() -> @kernel.Thm {
-  npair_lt_c.get()
+  thm_store.get("NPAIR_LT")
 }
 
 ///|
 /// primepow
 fn step_7() -> Unit raise {
-  primepow_c.set(@pair.new_definition(@term_syntax.parse_term("(primepow : (Num, Num) -> Bool)((p : Num), (x : Num)) == (prime(p) && (∃ n : Num, x == EXP(p, n)))")))
+  thm_store.set("primepow", @pair.new_definition(@term_syntax.parse_term("(primepow : (Num, Num) -> Bool)((p : Num), (x : Num)) == (prime(p) && (∃ n : Num, x == EXP(p, n)))")))
 }
-
-///|
-let primepow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("primepow")
 
 ///|
 /// `primepow`
 pub fn primepow() -> @kernel.Thm {
-  primepow_c.get()
+  thm_store.get("primepow")
 }
 
 ///|
@@ -139,16 +124,13 @@ fn step_8() -> Unit raise {
   let t25 = @list.List([@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@arith.mult_clauses()])), t24), @tactics.all_tac])
   let t23 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Num) == 0"))
   let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.divides()])), t23), t25), @tactics.ap_term_tac), @tactics.abs_tac), @tactics.eq_tac), t26), t32), t33), t34)
-  divides_delta_c.set(@tactics.prove(@term_syntax.parse_term("divides((m : Num), (n : Num)) == (∃ x : Num, x <= n && n == m * x)"), t35))
+  thm_store.set("divides_DELTA", @tactics.prove(@term_syntax.parse_term("divides((m : Num), (n : Num)) == (∃ x : Num, x <= n && n == m * x)"), t35))
 }
-
-///|
-let divides_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divides_DELTA")
 
 ///|
 /// `divides_DELTA`
 pub fn divides_delta() -> @kernel.Thm {
-  divides_delta_c.get()
+  thm_store.get("divides_DELTA")
 }
 
 ///|
@@ -160,16 +142,13 @@ fn step_9() -> Unit raise {
   let t37 = @class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 1"))
   let t36 = @simp.asm_rewrite_tac(@list.List([@calc_num.arith(), @prime.prime_0()]))
   let t41 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 0")), t36), t37), t38), @tactics.eq_tac), t40)
-  prime_delta_c.set(@tactics.prove(@term_syntax.parse_term("prime((p : Num)) == (2 <= p && (∀ n : Num, n < p → divides(n, p) → n == 1))"), t41))
+  thm_store.set("prime_DELTA", @tactics.prove(@term_syntax.parse_term("prime((p : Num)) == (2 <= p && (∀ n : Num, n < p → divides(n, p) → n == 1))"), t41))
 }
-
-///|
-let prime_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prime_DELTA")
 
 ///|
 /// `prime_DELTA`
 pub fn prime_delta() -> @kernel.Thm {
-  prime_delta_c.get()
+  thm_store.get("prime_DELTA")
 }
 
 ///|
@@ -183,32 +162,26 @@ fn step_10() -> Unit raise {
   let t43 = @simp.asm_rewrite_tac(@list.List([]))
   let t42 = @class.asm_cases_tac(@term_syntax.parse_term("prime((p : Num))"))
   let t49 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([primepow()])), t42), t43), t44), t45), t48)
-  primepow_delta_c.set(@tactics.prove(@term_syntax.parse_term("primepow((p : Num), (x : Num)) == (prime(p) && !(x == 0) && (∀ z : Num, z <= x → divides(z, x) → z == 1 || divides(p, z)))"), t49))
+  thm_store.set("primepow_DELTA", @tactics.prove(@term_syntax.parse_term("primepow((p : Num), (x : Num)) == (prime(p) && !(x == 0) && (∀ z : Num, z <= x → divides(z, x) → z == 1 || divides(p, z)))"), t49))
 }
-
-///|
-let primepow_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("primepow_DELTA")
 
 ///|
 /// `primepow_DELTA`
 pub fn primepow_delta() -> @kernel.Thm {
-  primepow_delta_c.get()
+  thm_store.get("primepow_DELTA")
 }
 
 ///|
 /// PSEQ
 fn step_11() -> Unit raise {
   let t50 = @term_syntax.parse_term("(PSEQ : (Num, (Num) -> Num, Num, Num) -> Num)((p : Num), (f : (Num) -> Num), (m : Num), 0) == 0 && PSEQ(p, f, m, SUC((n : Num))) == f(m) + p * PSEQ(p, f, SUC(m), n)")
-  pseq_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(t50))
+  thm_store.set("PSEQ", @recursion.new_recursive_definition(@nums.num_recursion())(t50))
 }
-
-///|
-let pseq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSEQ")
 
 ///|
 /// `PSEQ`
 pub fn pseq() -> @kernel.Thm {
-  pseq_c.get()
+  thm_store.get("PSEQ")
 }
 
 ///|
@@ -218,32 +191,26 @@ fn step_12() -> Unit raise {
   let t52 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@arith.add_assoc()), @arith.eq_add_lcancel()]))
   let t51 = @simp.rewrite_tac(@list.List([@arith.add_clauses(), @arith.exp(), @arith.mult_clauses(), pseq()]))
   let t54 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t51), t52), t53)
-  pseq_split_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Num, ∀ p : Num, ∀ n : Num, ∀ m : Num, ∀ r : Num, PSEQ(p, f, m, n + r) == PSEQ(p, f, m, n) + EXP(p, n) * PSEQ(p, f, m + n, r)"), t54))
+  thm_store.set("PSEQ_SPLIT", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Num, ∀ p : Num, ∀ n : Num, ∀ m : Num, ∀ r : Num, PSEQ(p, f, m, n + r) == PSEQ(p, f, m, n) + EXP(p, n) * PSEQ(p, f, m + n, r)"), t54))
 }
-
-///|
-let pseq_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSEQ_SPLIT")
 
 ///|
 /// `PSEQ_SPLIT`
 pub fn pseq_split() -> @kernel.Thm {
-  pseq_split_c.get()
+  thm_store.get("PSEQ_SPLIT")
 }
 
 ///|
 /// PSEQ_1
 fn step_13() -> Unit raise {
   let t55 = @simp.rewrite_tac(@list.List([@calc_num.num_conv(@term_syntax.parse_term("1")), @arith.add_clauses(), @arith.mult_clauses(), pseq()]))
-  pseq_1_c.set(@tactics.prove(@term_syntax.parse_term("PSEQ((p : Num), (f : (Num) -> Num), (m : Num), 1) == f(m)"), t55))
+  thm_store.set("PSEQ_1", @tactics.prove(@term_syntax.parse_term("PSEQ((p : Num), (f : (Num) -> Num), (m : Num), 1) == f(m)"), t55))
 }
-
-///|
-let pseq_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSEQ_1")
 
 ///|
 /// `PSEQ_1`
 pub fn pseq_1() -> @kernel.Thm {
-  pseq_1_c.get()
+  thm_store.get("PSEQ_1")
 }
 
 ///|
@@ -266,16 +233,13 @@ fn step_14() -> Unit raise {
   let t57 = @list.List([@simp.rewrite_tac(@list.List([pseq(), @arith.exp(), @calc_num.arith()])), @tactics.all_tac])
   let t56 = @simp.asm_rewrite_tac(@list.List([]))
   let t72 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 0")), t56), @nums.induct_tac), t57), @tactics.disch_tac), t62), t63), t64), t65), t66), t67), t68), t69), t70), t71)
-  pseq_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !((p : Num) == 0) && (∀ i : Num, i < n → (f : (Num) -> Num)(i) < p) → PSEQ(p, f, 0, n) < EXP(p, n)"), t72))
+  thm_store.set("PSEQ_BOUND", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !((p : Num) == 0) && (∀ i : Num, i < n → (f : (Num) -> Num)(i) < p) → PSEQ(p, f, 0, n) < EXP(p, n)"), t72))
 }
-
-///|
-let pseq_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSEQ_BOUND")
 
 ///|
 /// `PSEQ_BOUND`
 pub fn pseq_bound() -> @kernel.Thm {
-  pseq_bound_c.get()
+  thm_store.get("PSEQ_BOUND")
 }
 
 ///|
@@ -406,16 +370,13 @@ fn step_15() -> Unit raise {
     }
   })
   let t183 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t76), t96), t97), t98), t99), t100), @tactics.conj_tac), t102), t106), t107), @tactics.conj_tac), t111), t115), t116), t117), @tactics.conj_tac), t119), @tactics.conj_tac), t120), @tactics.conj_tac), t121), t122), t134), t135), t136), @tactics.gen_tac), t137), t139), t140), @tactics.strip_tac), t145), t146), t148), t149), t150), t151), @tactics.conj_tac), t152), t157), t158), t160), t161), t162), t163), t168), t169), t171), t172), t173), t174), t175), t176), t177), t178), t179), t180), t181), @tactics.disj1_tac), t182)
-  relpow_lemma_1_c.set(@tactics.prove(@term_syntax.parse_term("(f : (Num) -> Num)(0) == (x : Num) && f((n : Num)) == (y : Num) && (∀ i : Num, i < n → (R : (Num, Num) -> Bool)(f(i), f(SUC(i)))) → (∃ p : Num, (∃ i : Num, i <= n && p <= SUC(FACT(f(i)))) && prime(p) && (∃ m : Num, m < EXP(p, SUC(n)) && x < p && y < p && (∃ qx : Num, m == x + p * qx) && (∃ ry : Num, ry < EXP(p, n) && m == ry + EXP(p, n) * y) && (∀ q : Num, q < EXP(p, n) → primepow(p, q) → (∃ r : Num, r < q && (∃ a : Num, a < p && (∃ b : Num, b < p && R(a, b) && (∃ s : Num, s <= m && m == r + q * (a + p * (b + p * s)))))))))"), t183))
+  thm_store.set("RELPOW_LEMMA_1", @tactics.prove(@term_syntax.parse_term("(f : (Num) -> Num)(0) == (x : Num) && f((n : Num)) == (y : Num) && (∀ i : Num, i < n → (R : (Num, Num) -> Bool)(f(i), f(SUC(i)))) → (∃ p : Num, (∃ i : Num, i <= n && p <= SUC(FACT(f(i)))) && prime(p) && (∃ m : Num, m < EXP(p, SUC(n)) && x < p && y < p && (∃ qx : Num, m == x + p * qx) && (∃ ry : Num, ry < EXP(p, n) && m == ry + EXP(p, n) * y) && (∀ q : Num, q < EXP(p, n) → primepow(p, q) → (∃ r : Num, r < q && (∃ a : Num, a < p && (∃ b : Num, b < p && R(a, b) && (∃ s : Num, s <= m && m == r + q * (a + p * (b + p * s)))))))))"), t183))
 }
-
-///|
-let relpow_lemma_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELPOW_LEMMA_1")
 
 ///|
 /// `RELPOW_LEMMA_1`
 pub fn relpow_lemma_1() -> @kernel.Thm {
-  relpow_lemma_1_c.get()
+  thm_store.get("RELPOW_LEMMA_1")
 }
 
 ///|
@@ -509,16 +470,13 @@ fn step_16() -> Unit raise {
       })(x222))
     })(x223)(x223)
   }), t224), t228), t232), t233), t234), @tactics.binop_tac), t254)
-  relpow_lemma_2_c.set(@tactics.prove(@term_syntax.parse_term("prime((p : Num)) && (x : Num) < p && (y : Num) < p && (∃ qx : Num, (m : Num) == x + p * qx) && (∃ ry : Num, ry < EXP(p, (n : Num)) && m == ry + EXP(p, n) * y) && (∀ q : Num, q < EXP(p, n) → primepow(p, q) → (∃ r : Num, ∃ a : Num, ∃ b : Num, ∃ s : Num, m == r + q * (a + p * (b + p * s)) && r < q && a < p && b < p && (R : (Num, Num) -> Bool)(a, b))) → RELPOW(n, R, x, y)"), t255))
+  thm_store.set("RELPOW_LEMMA_2", @tactics.prove(@term_syntax.parse_term("prime((p : Num)) && (x : Num) < p && (y : Num) < p && (∃ qx : Num, (m : Num) == x + p * qx) && (∃ ry : Num, ry < EXP(p, (n : Num)) && m == ry + EXP(p, n) * y) && (∀ q : Num, q < EXP(p, n) → primepow(p, q) → (∃ r : Num, ∃ a : Num, ∃ b : Num, ∃ s : Num, m == r + q * (a + p * (b + p * s)) && r < q && a < p && b < p && (R : (Num, Num) -> Bool)(a, b))) → RELPOW(n, R, x, y)"), t255))
 }
-
-///|
-let relpow_lemma_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELPOW_LEMMA_2")
 
 ///|
 /// `RELPOW_LEMMA_2`
 pub fn relpow_lemma_2() -> @kernel.Thm {
-  relpow_lemma_2_c.get()
+  thm_store.get("RELPOW_LEMMA_2")
 }
 
 ///|
@@ -548,16 +506,13 @@ fn step_17() -> Unit raise {
   }))
   let t256 = @simp.rewrite_tac(@list.List([@rstc.relpow_sequence()]))
   let t273 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.eq_tac, @list.List([@tactics.all_tac, @simp.rewrite_tac(@list.List([relpow_lemma_2(), @theorems.left_imp_exists_thm()]))])), t256), t263), t264), t268), t269), @tactics.gen_tac), t270), t271), t272)
-  relpow_lemma_c.set(@tactics.prove(@term_syntax.parse_term("RELPOW((n : Num), (R : (Num, Num) -> Bool), (x : Num), (y : Num)) == (∃ m : Num, ∃ p : Num, prime(p) && x < p && y < p && (∃ qx : Num, m == x + p * qx) && (∃ ry : Num, ry < EXP(p, n) && m == ry + EXP(p, n) * y) && (∀ q : Num, q < EXP(p, n) → primepow(p, q) → (∃ r : Num, ∃ a : Num, ∃ b : Num, ∃ s : Num, m == r + q * (a + p * (b + p * s)) && r < q && a < p && b < p && R(a, b))))"), t273))
+  thm_store.set("RELPOW_LEMMA", @tactics.prove(@term_syntax.parse_term("RELPOW((n : Num), (R : (Num, Num) -> Bool), (x : Num), (y : Num)) == (∃ m : Num, ∃ p : Num, prime(p) && x < p && y < p && (∃ qx : Num, m == x + p * qx) && (∃ ry : Num, ry < EXP(p, n) && m == ry + EXP(p, n) * y) && (∀ q : Num, q < EXP(p, n) → primepow(p, q) → (∃ r : Num, ∃ a : Num, ∃ b : Num, ∃ s : Num, m == r + q * (a + p * (b + p * s)) && r < q && a < p && b < p && R(a, b))))"), t273))
 }
-
-///|
-let relpow_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELPOW_LEMMA")
 
 ///|
 /// `RELPOW_LEMMA`
 pub fn relpow_lemma() -> @kernel.Thm {
-  relpow_lemma_c.get()
+  thm_store.get("RELPOW_LEMMA")
 }
 
 ///|
@@ -633,47 +588,38 @@ fn step_18() -> Unit raise {
     }
   })), t277), t278), @tactics.gen_tac), t279), @tactics.gen_tac), @tactics.disch_tac), t280), t281), t282), t320])
   let t322 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@rstc.rtc_relpow()])), @tactics.eq_tac), t321)
-  rtc_sigma_c.set(@tactics.prove(@term_syntax.parse_term("RTC((R : (Num, Num) -> Bool), (x : Num), (y : Num)) == (∃ m : Num, ∃ p : Num, ∃ Q : Num, primepow(p, Q) && x < p && y < p && (∃ s : Num, m == x + p * s) && (∃ r : Num, r < Q && m == r + Q * y) && (∀ q : Num, q < Q → primepow(p, q) → (∃ r : Num, ∃ a : Num, ∃ b : Num, ∃ s : Num, m == r + q * (a + p * (b + p * s)) && r < q && a < p && b < p && R(a, b))))"), t322))
+  thm_store.set("RTC_SIGMA", @tactics.prove(@term_syntax.parse_term("RTC((R : (Num, Num) -> Bool), (x : Num), (y : Num)) == (∃ m : Num, ∃ p : Num, ∃ Q : Num, primepow(p, Q) && x < p && y < p && (∃ s : Num, m == x + p * s) && (∃ r : Num, r < Q && m == r + Q * y) && (∀ q : Num, q < Q → primepow(p, q) → (∃ r : Num, ∃ a : Num, ∃ b : Num, ∃ s : Num, m == r + q * (a + p * (b + p * s)) && r < q && a < p && b < p && R(a, b))))"), t322))
 }
-
-///|
-let rtc_sigma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RTC_SIGMA")
 
 ///|
 /// `RTC_SIGMA`
 pub fn rtc_sigma() -> @kernel.Thm {
-  rtc_sigma_c.get()
+  thm_store.get("RTC_SIGMA")
 }
 
 ///|
 /// arith_pair
 fn step_19() -> Unit raise {
-  arith_pair_c.set(@pair.new_definition(@term_syntax.parse_term("(arith_pair : (Term, Term) -> Term)((s : Term), (t : Term)) == op_plus_plus(op_star_star(op_plus_plus(s, t), op_plus_plus(s, t)), op_plus_plus(s, Suc(Z)))")))
+  thm_store.set("arith_pair", @pair.new_definition(@term_syntax.parse_term("(arith_pair : (Term, Term) -> Term)((s : Term), (t : Term)) == op_plus_plus(op_star_star(op_plus_plus(s, t), op_plus_plus(s, t)), op_plus_plus(s, Suc(Z)))")))
 }
-
-///|
-let arith_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("arith_pair")
 
 ///|
 /// `arith_pair`
 pub fn arith_pair() -> @kernel.Thm {
-  arith_pair_c.get()
+  thm_store.get("arith_pair")
 }
 
 ///|
 /// ARITH_PAIR
 fn step_20() -> Unit raise {
   let t323 = @simp.rewrite_tac(@list.List([@fol.termval(), arith_pair(), npair(), @arith.exp_2(), @calc_num.arith_suc()]))
-  arith_pair_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, ∀ v : (Num) -> Num, termval(v, arith_pair(s, t)) == NPAIR(termval(v, s), termval(v, t))"), t323))
+  thm_store.set("ARITH_PAIR", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, ∀ v : (Num) -> Num, termval(v, arith_pair(s, t)) == NPAIR(termval(v, s), termval(v, t))"), t323))
 }
-
-///|
-let arith_pair_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_PAIR")
 
 ///|
 /// `ARITH_PAIR`
 pub fn arith_pair_v1() -> @kernel.Thm {
-  arith_pair_v1_c.get()
+  thm_store.get("ARITH_PAIR")
 }
 
 ///|
@@ -681,16 +627,13 @@ pub fn arith_pair_v1() -> @kernel.Thm {
 fn step_21() -> Unit raise {
   let t324 = @sets.set_tac(@list.List([]))
   let t325 = @tactics.then_tac(@simp.rewrite_tac(@list.List([arith_pair(), @fol.fvt()])), t324)
-  fvt_pair_c.set(@tactics.prove(@term_syntax.parse_term("FVT(arith_pair((s : Term), (t : Term))) == UNION(FVT(s), FVT(t))"), t325))
+  thm_store.set("FVT_PAIR", @tactics.prove(@term_syntax.parse_term("FVT(arith_pair((s : Term), (t : Term))) == UNION(FVT(s), FVT(t))"), t325))
 }
-
-///|
-let fvt_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FVT_PAIR")
 
 ///|
 /// `FVT_PAIR`
 pub fn fvt_pair() -> @kernel.Thm {
-  fvt_pair_c.get()
+  thm_store.get("FVT_PAIR")
 }
 
 ///|
@@ -1013,171 +956,135 @@ pub fn fv_tac(x416 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
 }
 
 ///|
-let arith_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("arith_divides")
-
-///|
 /// `arith_divides`
 pub fn arith_divides() -> @kernel.Thm {
-  arith_divides_c.get()
+  thm_store.get("arith_divides")
 }
-
-///|
-let arith_divides_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_DIVIDES")
 
 ///|
 /// `ARITH_DIVIDES`
 pub fn arith_divides_v1() -> @kernel.Thm {
-  arith_divides_v1_c.get()
+  thm_store.get("ARITH_DIVIDES")
 }
 
 ///|
 /// arith_divides, ARITH_DIVIDES
 fn step_23() -> Unit raise {
   let (arith_divides, arith_divides_1) = objectify(@list.List([]))("arith_divides")(divides_delta())
-  arith_divides_c.set(arith_divides)
-  arith_divides_v1_c.set(arith_divides_1)
+  thm_store.set("arith_divides", arith_divides)
+  thm_store.set("ARITH_DIVIDES", arith_divides_1)
 }
 
 ///|
 /// FV_DIVIDES
 fn step_24() -> Unit raise {
   let t425 = fv_tac(@list.List([arith_divides()]))
-  fv_divides_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, FV(arith_divides(s, t)) == UNION(FVT(s), FVT(t))"), t425))
+  thm_store.set("FV_DIVIDES", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, FV(arith_divides(s, t)) == UNION(FVT(s), FVT(t))"), t425))
 }
-
-///|
-let fv_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FV_DIVIDES")
 
 ///|
 /// `FV_DIVIDES`
 pub fn fv_divides() -> @kernel.Thm {
-  fv_divides_c.get()
+  thm_store.get("FV_DIVIDES")
 }
-
-///|
-let arith_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("arith_prime")
 
 ///|
 /// `arith_prime`
 pub fn arith_prime() -> @kernel.Thm {
-  arith_prime_c.get()
+  thm_store.get("arith_prime")
 }
-
-///|
-let arith_prime_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_PRIME")
 
 ///|
 /// `ARITH_PRIME`
 pub fn arith_prime_v1() -> @kernel.Thm {
-  arith_prime_v1_c.get()
+  thm_store.get("ARITH_PRIME")
 }
 
 ///|
 /// arith_prime, ARITH_PRIME
 fn step_25() -> Unit raise {
   let (arith_prime, arith_prime_1) = objectify(@list.List([arith_divides_v1()]))("arith_prime")(prime_delta())
-  arith_prime_c.set(arith_prime)
-  arith_prime_v1_c.set(arith_prime_1)
+  thm_store.set("arith_prime", arith_prime)
+  thm_store.set("ARITH_PRIME", arith_prime_1)
 }
 
 ///|
 /// FV_PRIME
 fn step_26() -> Unit raise {
   let t426 = fv_tac(@list.List([arith_prime(), @fol.fvt_numeral(), fv_divides()]))
-  fv_prime_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : Term, FV(arith_prime(t)) == FVT(t)"), t426))
+  thm_store.set("FV_PRIME", @tactics.prove(@term_syntax.parse_term("∀ t : Term, FV(arith_prime(t)) == FVT(t)"), t426))
 }
-
-///|
-let fv_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FV_PRIME")
 
 ///|
 /// `FV_PRIME`
 pub fn fv_prime() -> @kernel.Thm {
-  fv_prime_c.get()
+  thm_store.get("FV_PRIME")
 }
-
-///|
-let arith_primepow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("arith_primepow")
 
 ///|
 /// `arith_primepow`
 pub fn arith_primepow() -> @kernel.Thm {
-  arith_primepow_c.get()
+  thm_store.get("arith_primepow")
 }
-
-///|
-let arith_primepow_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_PRIMEPOW")
 
 ///|
 /// `ARITH_PRIMEPOW`
 pub fn arith_primepow_v1() -> @kernel.Thm {
-  arith_primepow_v1_c.get()
+  thm_store.get("ARITH_PRIMEPOW")
 }
 
 ///|
 /// arith_primepow, ARITH_PRIMEPOW
 fn step_27() -> Unit raise {
   let (arith_primepow, arith_primepow_1) = objectify(@list.List([arith_prime_v1(), arith_divides_v1()]))("arith_primepow")(primepow_delta())
-  arith_primepow_c.set(arith_primepow)
-  arith_primepow_v1_c.set(arith_primepow_1)
+  thm_store.set("arith_primepow", arith_primepow)
+  thm_store.set("ARITH_PRIMEPOW", arith_primepow_1)
 }
 
 ///|
 /// FV_PRIMEPOW
 fn step_28() -> Unit raise {
   let t427 = fv_tac(@list.List([arith_primepow(), @fol.fvt_numeral(), fv_divides(), fv_prime()]))
-  fv_primepow_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, FV(arith_primepow(s, t)) == UNION(FVT(s), FVT(t))"), t427))
+  thm_store.set("FV_PRIMEPOW", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, FV(arith_primepow(s, t)) == UNION(FVT(s), FVT(t))"), t427))
 }
-
-///|
-let fv_primepow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FV_PRIMEPOW")
 
 ///|
 /// `FV_PRIMEPOW`
 pub fn fv_primepow() -> @kernel.Thm {
-  fv_primepow_c.get()
+  thm_store.get("FV_PRIMEPOW")
 }
-
-///|
-let arith_rtc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("arith_rtc")
 
 ///|
 /// `arith_rtc`
 pub fn arith_rtc() -> @kernel.Thm {
-  arith_rtc_c.get()
+  thm_store.get("arith_rtc")
 }
-
-///|
-let arith_rtc_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_RTC")
 
 ///|
 /// `ARITH_RTC`
 pub fn arith_rtc_v1() -> @kernel.Thm {
-  arith_rtc_v1_c.get()
+  thm_store.get("ARITH_RTC")
 }
 
 ///|
 /// arith_rtc, ARITH_RTC
 fn step_29() -> Unit raise {
   let (arith_rtc, arith_rtc_1) = objectify(@list.List([arith_primepow_v1(), @kernel.assume_rule(@term_syntax.parse_term("∀ v : (Num) -> Num, ∀ s : Term, ∀ t : Term, holds(v, (R : (Term, Term) -> Form)(s, t)) == (r : (Num, Num) -> Bool)(termval(v, s), termval(v, t))"))]))("arith_rtc")(rtc_sigma())
-  arith_rtc_c.set(arith_rtc)
-  arith_rtc_v1_c.set(arith_rtc_1)
+  thm_store.set("arith_rtc", arith_rtc)
+  thm_store.set("ARITH_RTC", arith_rtc_1)
 }
 
 ///|
 /// FV_RTC
 fn step_30() -> Unit raise {
   let t428 = fv_tac(@list.List([arith_rtc(), fv_primepow()]))
-  fv_rtc_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (Term, Term) -> Form, (∀ s : Term, ∀ t : Term, FV(R(s, t)) == UNION(FVT(s), FVT(t))) → (∀ s : Term, ∀ t : Term, FV(arith_rtc(R, s, t)) == UNION(FVT(s), FVT(t)))"), t428))
+  thm_store.set("FV_RTC", @tactics.prove(@term_syntax.parse_term("∀ R : (Term, Term) -> Form, (∀ s : Term, ∀ t : Term, FV(R(s, t)) == UNION(FVT(s), FVT(t))) → (∀ s : Term, ∀ t : Term, FV(arith_rtc(R, s, t)) == UNION(FVT(s), FVT(t)))"), t428))
 }
-
-///|
-let fv_rtc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FV_RTC")
 
 ///|
 /// `FV_RTC`
 pub fn fv_rtc() -> @kernel.Thm {
-  fv_rtc_c.get()
+  thm_store.get("FV_RTC")
 }
 
 ///|
@@ -1224,16 +1131,13 @@ pub fn objectify_rtc(x : @kernel.Thm) -> ((String) -> ((@kernel.Thm) -> (@kernel
 ///|
 /// RTCP
 fn step_32() -> Unit raise {
-  rtcp_c.set(@pair.new_definition(@term_syntax.parse_term("(RTCP : ((_, _, _) -> Bool, _, _, _) -> Bool)((R : (_, _, _) -> Bool), (m : _), (x : _), (y : _)) == RTC(R(m), x, y)")))
+  thm_store.set("RTCP", @pair.new_definition(@term_syntax.parse_term("(RTCP : ((_, _, _) -> Bool, _, _, _) -> Bool)((R : (_, _, _) -> Bool), (m : _), (x : _), (y : _)) == RTC(R(m), x, y)")))
 }
-
-///|
-let rtcp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RTCP")
 
 ///|
 /// `RTCP`
 pub fn rtcp() -> @kernel.Thm {
-  rtcp_c.get()
+  thm_store.get("RTCP")
 }
 
 ///|
@@ -1241,73 +1145,58 @@ pub fn rtcp() -> @kernel.Thm {
 fn step_33() -> Unit raise {
   let t441 = @term_syntax.parse_term("(R : (Num, Num) -> Bool)")
   let t442 = @kernel.inst_rule(@list.List([(@term_syntax.parse_term("(R : (Num, Num, Num) -> Bool)((m : Num))"), t441)]), rtc_sigma())
-  rtcp_sigma_c.set(@simp.rewrite_rule(@list.List([@equal.gsym(rtcp())]))(t442))
+  thm_store.set("RTCP_SIGMA", @simp.rewrite_rule(@list.List([@equal.gsym(rtcp())]))(t442))
 }
-
-///|
-let rtcp_sigma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RTCP_SIGMA")
 
 ///|
 /// `RTCP_SIGMA`
 pub fn rtcp_sigma() -> @kernel.Thm {
-  rtcp_sigma_c.get()
+  thm_store.get("RTCP_SIGMA")
 }
-
-///|
-let arith_rtcp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("arith_rtcp")
 
 ///|
 /// `arith_rtcp`
 pub fn arith_rtcp() -> @kernel.Thm {
-  arith_rtcp_c.get()
+  thm_store.get("arith_rtcp")
 }
-
-///|
-let arith_rtcp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_RTCP")
 
 ///|
 /// `ARITH_RTCP`
 pub fn arith_rtcp_v1() -> @kernel.Thm {
-  arith_rtcp_v1_c.get()
+  thm_store.get("ARITH_RTCP")
 }
 
 ///|
 /// arith_rtcp, ARITH_RTCP
 fn step_34() -> Unit raise {
   let (arith_rtcp, arith_rtcp_1) = objectify(@list.List([arith_primepow_v1(), @kernel.assume_rule(@term_syntax.parse_term("∀ v : (Num) -> Num, ∀ m : Term, ∀ s : Term, ∀ t : Term, holds(v, (R : (Term, Term, Term) -> Form)(m, s, t)) == (r : (Num, Num, Num) -> Bool)(termval(v, m), termval(v, s), termval(v, t))"))]))("arith_rtcp")(rtcp_sigma())
-  arith_rtcp_c.set(arith_rtcp)
-  arith_rtcp_v1_c.set(arith_rtcp_1)
+  thm_store.set("arith_rtcp", arith_rtcp)
+  thm_store.set("ARITH_RTCP", arith_rtcp_1)
 }
 
 ///|
 /// ARITH_RTC_PARAMETRIZED
 fn step_35() -> Unit raise {
-  arith_rtc_parametrized_c.set(@simp.rewrite_rule(@list.List([rtcp()]))(arith_rtcp_v1()))
+  thm_store.set("ARITH_RTC_PARAMETRIZED", @simp.rewrite_rule(@list.List([rtcp()]))(arith_rtcp_v1()))
 }
-
-///|
-let arith_rtc_parametrized_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_RTC_PARAMETRIZED")
 
 ///|
 /// `ARITH_RTC_PARAMETRIZED`
 pub fn arith_rtc_parametrized() -> @kernel.Thm {
-  arith_rtc_parametrized_c.get()
+  thm_store.get("ARITH_RTC_PARAMETRIZED")
 }
 
 ///|
 /// FV_RTCP
 fn step_36() -> Unit raise {
   let t443 = fv_tac(@list.List([arith_rtcp(), fv_primepow()]))
-  fv_rtcp_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (Term, Term, Term) -> Form, (∀ s : Term, ∀ t : Term, ∀ u : Term, FV(R(s, t, u)) == UNION(FVT(s), UNION(FVT(t), FVT(u)))) → (∀ s : Term, ∀ t : Term, ∀ u : Term, FV(arith_rtcp(R, s, t, u)) == UNION(FVT(s), UNION(FVT(t), FVT(u))))"), t443))
+  thm_store.set("FV_RTCP", @tactics.prove(@term_syntax.parse_term("∀ R : (Term, Term, Term) -> Form, (∀ s : Term, ∀ t : Term, ∀ u : Term, FV(R(s, t, u)) == UNION(FVT(s), UNION(FVT(t), FVT(u)))) → (∀ s : Term, ∀ t : Term, ∀ u : Term, FV(arith_rtcp(R, s, t, u)) == UNION(FVT(s), UNION(FVT(t), FVT(u))))"), t443))
 }
-
-///|
-let fv_rtcp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FV_RTCP")
 
 ///|
 /// `FV_RTCP`
 pub fn fv_rtcp() -> @kernel.Thm {
-  fv_rtcp_c.get()
+  thm_store.get("FV_RTCP")
 }
 
 ///|
@@ -1375,31 +1264,25 @@ fn step_38() -> Unit raise {
   let t457 = @simp.asm_rewrite_tac(@list.List([npair_inj(), @nums.not_suc()]))
   let t456 = @simp.once_rewrite_tac(@list.List([@rstc.rtc_cases_l()]))
   let t471 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @nums.induct_tac), t456), t457), t458), @tactics.gen_tac), t459), t467), t468), t469), t470)
-  primrec_sigma_c.set(@tactics.prove(@term_syntax.parse_term("(fn_ : (Num) -> Num)(0) == (e : Num) && (∀ n : Num, fn_(SUC(n)) == (f : (Num, Num) -> Num)(fn_(n), n)) → (∀ x : Num, ∀ y : Num, RTC((x : Num) => (y : Num) => ∃ n : Num, ∃ r : Num, x == NPAIR(n, r) && y == NPAIR(SUC(n), f(r, n)), NPAIR(0, e), NPAIR(x, y)) == (fn_(x) == y))"), t471))
+  thm_store.set("PRIMREC_SIGMA", @tactics.prove(@term_syntax.parse_term("(fn_ : (Num) -> Num)(0) == (e : Num) && (∀ n : Num, fn_(SUC(n)) == (f : (Num, Num) -> Num)(fn_(n), n)) → (∀ x : Num, ∀ y : Num, RTC((x : Num) => (y : Num) => ∃ n : Num, ∃ r : Num, x == NPAIR(n, r) && y == NPAIR(SUC(n), f(r, n)), NPAIR(0, e), NPAIR(x, y)) == (fn_(x) == y))"), t471))
 }
-
-///|
-let primrec_sigma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIMREC_SIGMA")
 
 ///|
 /// `PRIMREC_SIGMA`
 pub fn primrec_sigma() -> @kernel.Thm {
-  primrec_sigma_c.get()
+  thm_store.get("PRIMREC_SIGMA")
 }
 
 ///|
 /// arith_primrecstep
 fn step_39() -> Unit raise {
-  arith_primrecstep_c.set(@pair.new_definition(@term_syntax.parse_term("(arith_primrecstep : ((Term, Term, Term) -> Form, Term, Term) -> Form)((R : (Term, Term, Term) -> Form), (s : Term), (t : Term)) == formsubst(op_bar_minus_gt(0, s, op_bar_minus_gt(1, t, V)), op_q_q(2, op_q_q(3, op_q_q(4, op_amp_amp(op_eq_eq_eq(V(0), arith_pair(V(2), V(3))), op_amp_amp(op_eq_eq_eq(V(1), arith_pair(Suc(V(2)), V(4))), R(V(3), V(2), V(4))))))))")))
+  thm_store.set("arith_primrecstep", @pair.new_definition(@term_syntax.parse_term("(arith_primrecstep : ((Term, Term, Term) -> Form, Term, Term) -> Form)((R : (Term, Term, Term) -> Form), (s : Term), (t : Term)) == formsubst(op_bar_minus_gt(0, s, op_bar_minus_gt(1, t, V)), op_q_q(2, op_q_q(3, op_q_q(4, op_amp_amp(op_eq_eq_eq(V(0), arith_pair(V(2), V(3))), op_amp_amp(op_eq_eq_eq(V(1), arith_pair(Suc(V(2)), V(4))), R(V(3), V(2), V(4))))))))")))
 }
-
-///|
-let arith_primrecstep_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("arith_primrecstep")
 
 ///|
 /// `arith_primrecstep`
 pub fn arith_primrecstep() -> @kernel.Thm {
-  arith_primrecstep_c.get()
+  thm_store.get("arith_primrecstep")
 }
 
 ///|
@@ -1408,16 +1291,13 @@ fn step_40() -> Unit raise {
   let t473 = @meson.meson_tac(@list.List([]))
   let t472 = @simp.asm_rewrite_tac(@list.List([@fol.termval(), @fol.valmod(), @trivia.o_def(), @calc_num.arith_eq(), arith_pair_v1()]))
   let t474 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @simp.asm_rewrite_tac(@list.List([arith_primrecstep(), @fol.holds(), @fol.holds_formsubst()]))), t472), t473)
-  arith_primrecstep_v1_c.set(@tactics.prove(@term_syntax.parse_term("(∀ v : (Num) -> Num, ∀ x : Term, ∀ y : Term, ∀ z : Term, holds(v, (R : (Term, Term, Term) -> Form)(x, y, z)) == ((f : (Num, Num) -> Num)(termval(v, x), termval(v, y)) == termval(v, z))) → (∀ v : (Num) -> Num, ∀ s : Term, ∀ t : Term, holds(v, arith_primrecstep(R, s, t)) == (∃ n : Num, ∃ r : Num, termval(v, s) == NPAIR(n, r) && termval(v, t) == NPAIR(SUC(n), f(r, n))))"), t474))
+  thm_store.set("ARITH_PRIMRECSTEP", @tactics.prove(@term_syntax.parse_term("(∀ v : (Num) -> Num, ∀ x : Term, ∀ y : Term, ∀ z : Term, holds(v, (R : (Term, Term, Term) -> Form)(x, y, z)) == ((f : (Num, Num) -> Num)(termval(v, x), termval(v, y)) == termval(v, z))) → (∀ v : (Num) -> Num, ∀ s : Term, ∀ t : Term, holds(v, arith_primrecstep(R, s, t)) == (∃ n : Num, ∃ r : Num, termval(v, s) == NPAIR(n, r) && termval(v, t) == NPAIR(SUC(n), f(r, n))))"), t474))
 }
-
-///|
-let arith_primrecstep_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_PRIMRECSTEP")
 
 ///|
 /// `ARITH_PRIMRECSTEP`
 pub fn arith_primrecstep_v1() -> @kernel.Thm {
-  arith_primrecstep_v1_c.get()
+  thm_store.get("ARITH_PRIMRECSTEP")
 }
 
 ///|
@@ -1438,31 +1318,25 @@ fn step_41() -> Unit raise {
   let t476 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("!(a : Bool) → (a || (b : Bool)) == b")))
   let t475 = fv_tac(@list.List([arith_primrecstep(), fvt_pair()]))
   let t485 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_union()])), t475), @tactics.gen_tac), t476), t483), t484)
-  fv_primrecstep_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (Term, Term, Term) -> Form, (∀ s : Term, ∀ t : Term, ∀ u : Term, SUBSET(FV(R(s, t, u)), UNION(FVT(s), UNION(FVT(t), FVT(u))))) → (∀ s : Term, ∀ t : Term, FV(arith_primrecstep(R, s, t)) == UNION(FVT(s), FVT(t)))"), t485))
+  thm_store.set("FV_PRIMRECSTEP", @tactics.prove(@term_syntax.parse_term("∀ R : (Term, Term, Term) -> Form, (∀ s : Term, ∀ t : Term, ∀ u : Term, SUBSET(FV(R(s, t, u)), UNION(FVT(s), UNION(FVT(t), FVT(u))))) → (∀ s : Term, ∀ t : Term, FV(arith_primrecstep(R, s, t)) == UNION(FVT(s), FVT(t)))"), t485))
 }
-
-///|
-let fv_primrecstep_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FV_PRIMRECSTEP")
 
 ///|
 /// `FV_PRIMRECSTEP`
 pub fn fv_primrecstep() -> @kernel.Thm {
-  fv_primrecstep_c.get()
+  thm_store.get("FV_PRIMRECSTEP")
 }
 
 ///|
 /// arith_primrec
 fn step_42() -> Unit raise {
-  arith_primrec_c.set(@pair.new_definition(@term_syntax.parse_term("(arith_primrec : ((Term, Term, Term) -> Form, Term, Term, Term) -> Form)((R : (Term, Term, Term) -> Form), (c : Term), (s : Term), (t : Term)) == arith_rtc(arith_primrecstep(R), arith_pair(Z, c), arith_pair(s, t))")))
+  thm_store.set("arith_primrec", @pair.new_definition(@term_syntax.parse_term("(arith_primrec : ((Term, Term, Term) -> Form, Term, Term, Term) -> Form)((R : (Term, Term, Term) -> Form), (c : Term), (s : Term), (t : Term)) == arith_rtc(arith_primrecstep(R), arith_pair(Z, c), arith_pair(s, t))")))
 }
-
-///|
-let arith_primrec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("arith_primrec")
 
 ///|
 /// `arith_primrec`
 pub fn arith_primrec() -> @kernel.Thm {
-  arith_primrec_c.get()
+  thm_store.get("arith_primrec")
 }
 
 ///|
@@ -1490,16 +1364,13 @@ fn step_43() -> Unit raise {
     })(t489(x490))
   })
   let t501 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t491), t497), t498), t499), t500)
-  arith_primrec_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ fn_ : (Num) -> Num, ∀ e : Num, ∀ f : (Num, Num) -> Num, ∀ R : (Term, Term, Term) -> Form, ∀ c : Term, fn_(0) == e && (∀ n : Num, fn_(SUC(n)) == f(fn_(n), n)) && (∀ v : (Num) -> Num, termval(v, c) == e) && (∀ v : (Num) -> Num, ∀ x : Term, ∀ y : Term, ∀ z : Term, holds(v, R(x, y, z)) == (f(termval(v, x), termval(v, y)) == termval(v, z))) → (∀ v : (Num) -> Num, ∀ s : Term, ∀ t : Term, holds(v, arith_primrec(R, c, s, t)) == (fn_(termval(v, s)) == termval(v, t)))"), t501))
+  thm_store.set("ARITH_PRIMREC", @tactics.prove(@term_syntax.parse_term("∀ fn_ : (Num) -> Num, ∀ e : Num, ∀ f : (Num, Num) -> Num, ∀ R : (Term, Term, Term) -> Form, ∀ c : Term, fn_(0) == e && (∀ n : Num, fn_(SUC(n)) == f(fn_(n), n)) && (∀ v : (Num) -> Num, termval(v, c) == e) && (∀ v : (Num) -> Num, ∀ x : Term, ∀ y : Term, ∀ z : Term, holds(v, R(x, y, z)) == (f(termval(v, x), termval(v, y)) == termval(v, z))) → (∀ v : (Num) -> Num, ∀ s : Term, ∀ t : Term, holds(v, arith_primrec(R, c, s, t)) == (fn_(termval(v, s)) == termval(v, t)))"), t501))
 }
-
-///|
-let arith_primrec_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_PRIMREC")
 
 ///|
 /// `ARITH_PRIMREC`
 pub fn arith_primrec_v1() -> @kernel.Thm {
-  arith_primrec_v1_c.get()
+  thm_store.get("ARITH_PRIMREC")
 }
 
 ///|
@@ -1508,16 +1379,13 @@ fn step_44() -> Unit raise {
   let t503 = @simp.asm_simp_tac(@list.List([fv_rtc(), fvt_pair(), fv_primrecstep(), @sets.union_empty(), @sets.union_aci(), @fol.fvt()]))
   let t502 = @simp.rewrite_tac(@list.List([arith_primrec()]))
   let t504 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t502), t503)
-  fv_primrec_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (Term, Term, Term) -> Form, ∀ c : Term, FVT(c) == {} && (∀ s : Term, ∀ t : Term, ∀ u : Term, SUBSET(FV(R(s, t, u)), UNION(FVT(s), UNION(FVT(t), FVT(u))))) → (∀ s : Term, ∀ t : Term, FV(arith_primrec(R, c, s, t)) == UNION(FVT(s), FVT(t)))"), t504))
+  thm_store.set("FV_PRIMREC", @tactics.prove(@term_syntax.parse_term("∀ R : (Term, Term, Term) -> Form, ∀ c : Term, FVT(c) == {} && (∀ s : Term, ∀ t : Term, ∀ u : Term, SUBSET(FV(R(s, t, u)), UNION(FVT(s), UNION(FVT(t), FVT(u))))) → (∀ s : Term, ∀ t : Term, FV(arith_primrec(R, c, s, t)) == UNION(FVT(s), FVT(t)))"), t504))
 }
-
-///|
-let fv_primrec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FV_PRIMREC")
 
 ///|
 /// `FV_PRIMREC`
 pub fn fv_primrec() -> @kernel.Thm {
-  fv_primrec_c.get()
+  thm_store.get("FV_PRIMREC")
 }
 
 ///|

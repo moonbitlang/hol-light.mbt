@@ -1,20 +1,20 @@
 // Translated from upstream calc_rat.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("calc_rat")
+
+///|
 /// DECIMAL
 fn step_1() -> Unit raise {
-  decimal_c.set(
+  thm_store.set("DECIMAL",
     @pair.new_definition(@term_syntax.parse_term("(DECIMAL : (Num, Num) -> Real)((x : Num), (y : Num)) == real_of_num(x) / real_of_num(y)")),
   )
 }
 
 ///|
-let decimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DECIMAL")
-
-///|
 /// `DECIMAL`
 pub fn decimal() -> @kernel.Thm {
-  decimal_c.get()
+  thm_store.get("DECIMAL")
 }
 
 ///|
@@ -93,7 +93,7 @@ fn step_2() -> Unit raise {
     ),
     t13,
   )
-  rat_lemma1_c.set(
+  thm_store.set("RAT_LEMMA1",
     @tactics.prove(
       @term_syntax.parse_term("!((y1 : Real) == real_of_num(0)) && !((y2 : Real) == real_of_num(0)) → (x1 : Real) / y1 + (x2 : Real) / y2 == (x1 * y2 + x2 * y1) * (inv(y1) * inv(y2))"),
       t14,
@@ -102,12 +102,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let rat_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RAT_LEMMA1")
-
-///|
 /// `RAT_LEMMA1`
 pub fn rat_lemma1() -> @kernel.Thm {
-  rat_lemma1_c.get()
+  thm_store.get("RAT_LEMMA1")
 }
 
 ///|
@@ -183,7 +180,7 @@ fn step_3() -> Unit raise {
     ),
     t21,
   )
-  rat_lemma2_c.set(
+  thm_store.set("RAT_LEMMA2",
     @tactics.prove(
       @term_syntax.parse_term("real_of_num(0) < (y1 : Real) && real_of_num(0) < (y2 : Real) → (x1 : Real) / y1 + (x2 : Real) / y2 == (x1 * y2 + x2 * y1) * (inv(y1) * inv(y2))"),
       t22,
@@ -192,12 +189,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let rat_lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RAT_LEMMA2")
-
-///|
 /// `RAT_LEMMA2`
 pub fn rat_lemma2() -> @kernel.Thm {
-  rat_lemma2_c.get()
+  thm_store.get("RAT_LEMMA2")
 }
 
 ///|
@@ -307,7 +301,7 @@ fn step_4() -> Unit raise {
     ),
     t30,
   )
-  rat_lemma3_c.set(
+  thm_store.set("RAT_LEMMA3",
     @tactics.prove(
       @term_syntax.parse_term("real_of_num(0) < (y1 : Real) && real_of_num(0) < (y2 : Real) → (x1 : Real) / y1 - (x2 : Real) / y2 == (x1 * y2 - x2 * y1) * (inv(y1) * inv(y2))"),
       t31,
@@ -316,12 +310,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let rat_lemma3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RAT_LEMMA3")
-
-///|
 /// `RAT_LEMMA3`
 pub fn rat_lemma3() -> @kernel.Thm {
-  rat_lemma3_c.get()
+  thm_store.get("RAT_LEMMA3")
 }
 
 ///|
@@ -527,7 +518,7 @@ fn step_5() -> Unit raise {
     ),
     t61,
   )
-  rat_lemma4_c.set(
+  thm_store.set("RAT_LEMMA4",
     @tactics.prove(
       @term_syntax.parse_term("real_of_num(0) < (y1 : Real) && real_of_num(0) < (y2 : Real) → ((x1 : Real) / y1 <= (x2 : Real) / y2) == (x1 * y2 <= x2 * y1)"),
       t62,
@@ -536,12 +527,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let rat_lemma4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RAT_LEMMA4")
-
-///|
 /// `RAT_LEMMA4`
 pub fn rat_lemma4() -> @kernel.Thm {
-  rat_lemma4_c.get()
+  thm_store.get("RAT_LEMMA4")
 }
 
 ///|
@@ -570,7 +558,7 @@ fn step_6() -> Unit raise {
     ),
     t66,
   )
-  rat_lemma5_c.set(
+  thm_store.set("RAT_LEMMA5",
     @tactics.prove(
       @term_syntax.parse_term("real_of_num(0) < (y1 : Real) && real_of_num(0) < (y2 : Real) → ((x1 : Real) / y1 == (x2 : Real) / y2) == (x1 * y2 == x2 * y1)"),
       t67,
@@ -579,12 +567,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let rat_lemma5_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RAT_LEMMA5")
-
-///|
 /// `RAT_LEMMA5`
 pub fn rat_lemma5() -> @kernel.Thm {
-  rat_lemma5_c.get()
+  thm_store.get("RAT_LEMMA5")
 }
 
 ///|
@@ -2743,7 +2728,7 @@ fn step_36() -> Unit raise {
   let t307 = @meson.meson_tac(
     @list.List([@realax.real_le_trans(), @realax.real_le_refl()]),
   )
-  real_le_trans_le_c.set(
+  thm_store.set("REAL_LE_TRANS_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x <= y) == (∀ z : Real, y <= z → x <= z)"),
       t307,
@@ -2752,14 +2737,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let real_le_trans_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_LE_TRANS_LE",
-)
-
-///|
 /// `REAL_LE_TRANS_LE`
 pub fn real_le_trans_le() -> @kernel.Thm {
-  real_le_trans_le_c.get()
+  thm_store.get("REAL_LE_TRANS_LE")
 }
 
 ///|
@@ -2847,7 +2827,7 @@ fn step_37() -> Unit raise {
     ),
     real_arith_tac,
   )
-  real_le_trans_lte_c.set(
+  thm_store.set("REAL_LE_TRANS_LTE",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x <= y) == (∀ z : Real, y < z → x <= z)"),
       t315,
@@ -2856,14 +2836,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let real_le_trans_lte_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_LE_TRANS_LTE",
-)
-
-///|
 /// `REAL_LE_TRANS_LTE`
 pub fn real_le_trans_lte() -> @kernel.Thm {
-  real_le_trans_lte_c.get()
+  thm_store.get("REAL_LE_TRANS_LTE")
 }
 
 ///|
@@ -2951,7 +2926,7 @@ fn step_38() -> Unit raise {
     ),
     real_arith_tac,
   )
-  real_le_trans_lt_c.set(
+  thm_store.set("REAL_LE_TRANS_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x <= y) == (∀ z : Real, y < z → x < z)"),
       t323,
@@ -2960,14 +2935,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let real_le_trans_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_LE_TRANS_LT",
-)
-
-///|
 /// `REAL_LE_TRANS_LT`
 pub fn real_le_trans_lt() -> @kernel.Thm {
-  real_le_trans_lt_c.get()
+  thm_store.get("REAL_LE_TRANS_LT")
 }
 
 ///|
@@ -3200,20 +3170,15 @@ fn step_40() -> Unit raise {
     ),
     real_arith_tac,
   )
-  real_shrink_range_c.set(
+  thm_store.set("REAL_SHRINK_RANGE",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x / (real_of_num(1) + abs(x))) < real_of_num(1)"), t363),
   )
 }
 
 ///|
-let real_shrink_range_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_SHRINK_RANGE",
-)
-
-///|
 /// `REAL_SHRINK_RANGE`
 pub fn real_shrink_range() -> @kernel.Thm {
-  real_shrink_range_c.get()
+  thm_store.get("REAL_SHRINK_RANGE")
 }
 
 ///|
@@ -3320,7 +3285,7 @@ fn step_41() -> Unit raise {
     ),
     real_arith_tac,
   )
-  real_shrink_lt_c.set(
+  thm_store.set("REAL_SHRINK_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x / (real_of_num(1) + abs(x)) < y / (real_of_num(1) + abs(y))) == (x < y)"),
       t376,
@@ -3329,12 +3294,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let real_shrink_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_SHRINK_LT")
-
-///|
 /// `REAL_SHRINK_LT`
 pub fn real_shrink_lt() -> @kernel.Thm {
-  real_shrink_lt_c.get()
+  thm_store.get("REAL_SHRINK_LT")
 }
 
 ///|
@@ -3343,7 +3305,7 @@ fn step_42() -> Unit raise {
   let t377 = @simp.rewrite_tac(
     @list.List([@equal.gsym(@realarith.real_not_lt()), real_shrink_lt()]),
   )
-  real_shrink_le_c.set(
+  thm_store.set("REAL_SHRINK_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x / (real_of_num(1) + abs(x)) <= y / (real_of_num(1) + abs(y))) == (x <= y)"),
       t377,
@@ -3352,12 +3314,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let real_shrink_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_SHRINK_LE")
-
-///|
 /// `REAL_SHRINK_LE`
 pub fn real_shrink_le() -> @kernel.Thm {
-  real_shrink_le_c.get()
+  thm_store.get("REAL_SHRINK_LE")
 }
 
 ///|
@@ -3366,7 +3325,7 @@ fn step_43() -> Unit raise {
   let t378 = @simp.rewrite_tac(
     @list.List([@equal.gsym(@realax.real_le_antisym()), real_shrink_le()]),
   )
-  real_shrink_eq_c.set(
+  thm_store.set("REAL_SHRINK_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x / (real_of_num(1) + abs(x)) == y / (real_of_num(1) + abs(y))) == (x == y)"),
       t378,
@@ -3375,12 +3334,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let real_shrink_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_SHRINK_EQ")
-
-///|
 /// `REAL_SHRINK_EQ`
 pub fn real_shrink_eq() -> @kernel.Thm {
-  real_shrink_eq_c.get()
+  thm_store.get("REAL_SHRINK_EQ")
 }
 
 ///|
@@ -3553,7 +3509,7 @@ fn step_44() -> Unit raise {
     ),
     t393,
   )
-  real_shrink_galois_c.set(
+  thm_store.set("REAL_SHRINK_GALOIS",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x / (real_of_num(1) + abs(x)) == y) == (abs(y) < real_of_num(1) && y / (real_of_num(1) - abs(y)) == x)"),
       t394,
@@ -3562,14 +3518,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let real_shrink_galois_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_SHRINK_GALOIS",
-)
-
-///|
 /// `REAL_SHRINK_GALOIS`
 pub fn real_shrink_galois() -> @kernel.Thm {
-  real_shrink_galois_c.get()
+  thm_store.get("REAL_SHRINK_GALOIS")
 }
 
 ///|
@@ -3578,7 +3529,7 @@ fn step_45() -> Unit raise {
   let t395 = @meson.meson_tac(
     @list.List([real_shrink_galois(), real_shrink_range()]),
   )
-  real_grow_shrink_c.set(
+  thm_store.set("REAL_GROW_SHRINK",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, x / (real_of_num(1) + abs(x)) / (real_of_num(1) - abs(x / (real_of_num(1) + abs(x)))) == x"),
       t395,
@@ -3587,14 +3538,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let real_grow_shrink_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_GROW_SHRINK",
-)
-
-///|
 /// `REAL_GROW_SHRINK`
 pub fn real_grow_shrink() -> @kernel.Thm {
-  real_grow_shrink_c.get()
+  thm_store.get("REAL_GROW_SHRINK")
 }
 
 ///|
@@ -3603,7 +3549,7 @@ fn step_46() -> Unit raise {
   let t396 = @meson.meson_tac(
     @list.List([real_shrink_galois(), real_shrink_range()]),
   )
-  real_shrink_grow_eq_c.set(
+  thm_store.set("REAL_SHRINK_GROW_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, (x / (real_of_num(1) - abs(x)) / (real_of_num(1) + abs(x / (real_of_num(1) - abs(x)))) == x) == (abs(x) < real_of_num(1))"),
       t396,
@@ -3612,21 +3558,16 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let real_shrink_grow_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_SHRINK_GROW_EQ",
-)
-
-///|
 /// `REAL_SHRINK_GROW_EQ`
 pub fn real_shrink_grow_eq() -> @kernel.Thm {
-  real_shrink_grow_eq_c.get()
+  thm_store.get("REAL_SHRINK_GROW_EQ")
 }
 
 ///|
 /// REAL_SHRINK_GROW
 fn step_47() -> Unit raise {
   let t397 = @simp.rewrite_tac(@list.List([real_shrink_grow_eq()]))
-  real_shrink_grow_c.set(
+  thm_store.set("REAL_SHRINK_GROW",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → x / (real_of_num(1) - abs(x)) / (real_of_num(1) + abs(x / (real_of_num(1) - abs(x)))) == x"),
       t397,
@@ -3635,14 +3576,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let real_shrink_grow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_SHRINK_GROW",
-)
-
-///|
 /// `REAL_SHRINK_GROW`
 pub fn real_shrink_grow() -> @kernel.Thm {
-  real_shrink_grow_c.get()
+  thm_store.get("REAL_SHRINK_GROW")
 }
 
 ///|

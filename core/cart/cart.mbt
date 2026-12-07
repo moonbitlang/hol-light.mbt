@@ -1,9 +1,12 @@
 // Translated from upstream cart.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("cart")
+
+///|
 /// dimindex
 fn step_1() -> Unit raise {
-  dimindex_c.set(
+  thm_store.set("dimindex",
     @pair.new_definition(
       @term_syntax.parse_term("(dimindex : ((A) -> Bool) -> Num)((s : (A) -> Bool)) == (if (FINITE : ((A) -> Bool) -> Bool)((UNIV : (A) -> Bool)) { (CARD : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) } else { 1 })"),
     ),
@@ -11,12 +14,9 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let dimindex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("dimindex")
-
-///|
 /// `dimindex`
 pub fn dimindex() -> @kernel.Thm {
-  dimindex_c.get()
+  thm_store.get("dimindex")
 }
 
 ///|
@@ -39,20 +39,15 @@ fn step_2() -> Unit raise {
     ),
     t2,
   )
-  dimindex_nonzero_c.set(
+  thm_store.set("DIMINDEX_NONZERO",
     @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, !(dimindex(s) == 0)"), t3),
   )
 }
 
 ///|
-let dimindex_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_NONZERO",
-)
-
-///|
 /// `DIMINDEX_NONZERO`
 pub fn dimindex_nonzero() -> @kernel.Thm {
-  dimindex_nonzero_c.get()
+  thm_store.get("DIMINDEX_NONZERO")
 }
 
 ///|
@@ -64,25 +59,22 @@ fn step_3() -> Unit raise {
       dimindex_nonzero(),
     ]),
   )
-  dimindex_ge_1_c.set(
+  thm_store.set("DIMINDEX_GE_1",
     @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, 1 <= dimindex(s)"), t4),
   )
 }
 
 ///|
-let dimindex_ge_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_GE_1")
-
-///|
 /// `DIMINDEX_GE_1`
 pub fn dimindex_ge_1() -> @kernel.Thm {
-  dimindex_ge_1_c.get()
+  thm_store.get("DIMINDEX_GE_1")
 }
 
 ///|
 /// DIMINDEX_UNIV
 fn step_4() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([dimindex()]))
-  dimindex_univ_c.set(
+  thm_store.set("DIMINDEX_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, (dimindex : ((A) -> Bool) -> Num)(s) == (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool))"),
       t5,
@@ -91,19 +83,16 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let dimindex_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_UNIV")
-
-///|
 /// `DIMINDEX_UNIV`
 pub fn dimindex_univ() -> @kernel.Thm {
-  dimindex_univ_c.get()
+  thm_store.get("DIMINDEX_UNIV")
 }
 
 ///|
 /// DIMINDEX_UNIQUE
 fn step_5() -> Unit raise {
   let t6 = @meson.meson_tac(@list.List([dimindex(), @sets.has_size()]))
-  dimindex_unique_c.set(
+  thm_store.set("DIMINDEX_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("(HAS_SIZE : ((A) -> Bool, Num) -> Bool)((UNIV : (A) -> Bool), (n : Num)) → (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) == n"),
       t6,
@@ -112,21 +101,16 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let dimindex_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_UNIQUE",
-)
-
-///|
 /// `DIMINDEX_UNIQUE`
 pub fn dimindex_unique() -> @kernel.Thm {
-  dimindex_unique_c.get()
+  thm_store.get("DIMINDEX_UNIQUE")
 }
 
 ///|
 /// UNIV_HAS_SIZE_DIMINDEX
 fn step_6() -> Unit raise {
   let t7 = @meson.meson_tac(@list.List([@sets.has_size(), dimindex()]))
-  univ_has_size_dimindex_c.set(
+  thm_store.set("UNIV_HAS_SIZE_DIMINDEX",
     @tactics.prove(
       @term_syntax.parse_term("(HAS_SIZE : ((N) -> Bool, Num) -> Bool)((UNIV : (N) -> Bool), (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) == (FINITE : ((N) -> Bool) -> Bool)((UNIV : (N) -> Bool))"),
       t7,
@@ -135,14 +119,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let univ_has_size_dimindex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "UNIV_HAS_SIZE_DIMINDEX",
-)
-
-///|
 /// `UNIV_HAS_SIZE_DIMINDEX`
 pub fn univ_has_size_dimindex() -> @kernel.Thm {
-  univ_has_size_dimindex_c.get()
+  thm_store.get("UNIV_HAS_SIZE_DIMINDEX")
 }
 
 ///|
@@ -216,16 +195,13 @@ fn step_7() -> Unit raise {
     }),
     t13,
   )
-  has_size_1_c.set(@tactics.prove(@term_syntax.parse_term("(HAS_SIZE : ((Unit) -> Bool, Num) -> Bool)((UNIV : (Unit) -> Bool), 1)"), t14))
+  thm_store.set("HAS_SIZE_1", @tactics.prove(@term_syntax.parse_term("(HAS_SIZE : ((Unit) -> Bool, Num) -> Bool)((UNIV : (Unit) -> Bool), 1)"), t14))
 }
-
-///|
-let has_size_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_1")
 
 ///|
 /// `HAS_SIZE_1`
 pub fn has_size_1() -> @kernel.Thm {
-  has_size_1_c.get()
+  thm_store.get("HAS_SIZE_1")
 }
 
 ///|
@@ -234,7 +210,7 @@ fn step_8() -> Unit raise {
   let t15 = @simp.rewrite_tac(
     @list.List([@iterate.numseg_lt(), dimindex_nonzero()]),
   )
-  numseg_lt_dimindex_c.set(
+  thm_store.set("NUMSEG_LT_DIMINDEX",
     @tactics.prove(
       @term_syntax.parse_term("{(i : Num) | i < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))} == op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) - 1)"),
       t15,
@@ -243,29 +219,21 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let numseg_lt_dimindex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NUMSEG_LT_DIMINDEX",
-)
-
-///|
 /// `NUMSEG_LT_DIMINDEX`
 pub fn numseg_lt_dimindex() -> @kernel.Thm {
-  numseg_lt_dimindex_c.get()
+  thm_store.get("NUMSEG_LT_DIMINDEX")
 }
 
 ///|
 /// DIMINDEX_1
 fn step_9() -> Unit raise {
-  dimindex_1_c.set(@drule.match_mp(dimindex_unique())(has_size_1()))
+  thm_store.set("DIMINDEX_1", @drule.match_mp(dimindex_unique())(has_size_1()))
 }
-
-///|
-let dimindex_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_1")
 
 ///|
 /// `DIMINDEX_1`
 pub fn dimindex_1() -> @kernel.Thm {
-  dimindex_1_c.get()
+  thm_store.get("DIMINDEX_1")
 }
 
 ///|
@@ -275,7 +243,7 @@ fn step_10() -> Unit raise {
     @list.List([@iterate.in_numseg(), @arith.le_refl(), dimindex_ge_1()]),
   )
   let t17 = @tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("1")), t16)
-  finite_image_tybij_c.set(
+  thm_store.set("finite_image_tybij",
     @class.new_type_definition(
       "finite_image",
       ("finite_index", "dest_finite_image"),
@@ -285,14 +253,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let finite_image_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "finite_image_tybij",
-)
-
-///|
 /// `finite_image_tybij`
 pub fn finite_image_tybij() -> @kernel.Thm {
-  finite_image_tybij_c.get()
+  thm_store.get("finite_image_tybij")
 }
 
 ///|
@@ -305,7 +268,7 @@ fn step_11() -> Unit raise {
     ),
     t18,
   )
-  finite_image_image_c.set(
+  thm_store.set("FINITE_IMAGE_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("(UNIV : (Finite_image[A]) -> Bool) == (IMAGE : ((Num) -> Finite_image[A], (Num) -> Bool, Finite_image[A]) -> Bool)((finite_index : (Num) -> Finite_image[A]), op_dot_dot(1, (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool))))"),
       t19,
@@ -314,14 +277,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let finite_image_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_IMAGE_IMAGE",
-)
-
-///|
 /// `FINITE_IMAGE_IMAGE`
 pub fn finite_image_image() -> @kernel.Thm {
-  finite_image_image_c.get()
+  thm_store.get("FINITE_IMAGE_IMAGE")
 }
 
 ///|
@@ -347,7 +305,7 @@ fn step_12() -> Unit raise {
     ),
     t23,
   )
-  has_size_finite_image_c.set(
+  thm_store.set("HAS_SIZE_FINITE_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, (HAS_SIZE : ((Finite_image[A]) -> Bool, Num) -> Bool)((UNIV : (Finite_image[A]) -> Bool), (dimindex : ((A) -> Bool) -> Num)(s))"),
       t24,
@@ -356,14 +314,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let has_size_finite_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_FINITE_IMAGE",
-)
-
-///|
 /// `HAS_SIZE_FINITE_IMAGE`
 pub fn has_size_finite_image() -> @kernel.Thm {
-  has_size_finite_image_c.get()
+  thm_store.get("HAS_SIZE_FINITE_IMAGE")
 }
 
 ///|
@@ -372,7 +325,7 @@ fn step_13() -> Unit raise {
   let t25 = @meson.meson_tac(
     @list.List([has_size_finite_image(), @sets.has_size()]),
   )
-  card_finite_image_c.set(
+  thm_store.set("CARD_FINITE_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, (CARD : ((Finite_image[A]) -> Bool) -> Num)((UNIV : (Finite_image[A]) -> Bool)) == (dimindex : ((A) -> Bool) -> Num)(s)"),
       t25,
@@ -381,14 +334,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let card_finite_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARD_FINITE_IMAGE",
-)
-
-///|
 /// `CARD_FINITE_IMAGE`
 pub fn card_finite_image() -> @kernel.Thm {
-  card_finite_image_c.get()
+  thm_store.get("CARD_FINITE_IMAGE")
 }
 
 ///|
@@ -397,7 +345,7 @@ fn step_14() -> Unit raise {
   let t26 = @meson.meson_tac(
     @list.List([has_size_finite_image(), @sets.has_size()]),
   )
-  finite_finite_image_c.set(
+  thm_store.set("FINITE_FINITE_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("(FINITE : ((Finite_image[A]) -> Bool) -> Bool)((UNIV : (Finite_image[A]) -> Bool))"),
       t26,
@@ -406,14 +354,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let finite_finite_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_FINITE_IMAGE",
-)
-
-///|
 /// `FINITE_FINITE_IMAGE`
 pub fn finite_finite_image() -> @kernel.Thm {
-  finite_finite_image_c.get()
+  thm_store.get("FINITE_FINITE_IMAGE")
 }
 
 ///|
@@ -441,7 +384,7 @@ fn step_15() -> Unit raise {
     ),
     t32,
   )
-  dimindex_finite_image_c.set(
+  thm_store.set("DIMINDEX_FINITE_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Finite_image[A]) -> Bool, ∀ t : (A) -> Bool, dimindex(s) == dimindex(t)"),
       t33,
@@ -450,14 +393,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let dimindex_finite_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_FINITE_IMAGE",
-)
-
-///|
 /// `DIMINDEX_FINITE_IMAGE`
 pub fn dimindex_finite_image() -> @kernel.Thm {
-  dimindex_finite_image_c.get()
+  thm_store.get("DIMINDEX_FINITE_IMAGE")
 }
 
 ///|
@@ -470,7 +408,7 @@ fn step_16() -> Unit raise {
     ),
     t34,
   )
-  finite_index_works_c.set(
+  thm_store.set("FINITE_INDEX_WORKS",
     @tactics.prove(
       @term_syntax.parse_term("∀ i : Finite_image[A], (existsunique : ((Num) -> Bool) -> Bool)((n : Num) => 1 <= n && n <= (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) && (finite_index : (Num) -> Finite_image[A])(n) == i)"),
       t35,
@@ -479,21 +417,16 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let finite_index_works_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_INDEX_WORKS",
-)
-
-///|
 /// `FINITE_INDEX_WORKS`
 pub fn finite_index_works() -> @kernel.Thm {
-  finite_index_works_c.get()
+  thm_store.get("FINITE_INDEX_WORKS")
 }
 
 ///|
 /// FINITE_INDEX_INJ
 fn step_17() -> Unit raise {
   let t36 = @meson.meson_tac(@list.List([finite_index_works()]))
-  finite_index_inj_c.set(
+  thm_store.set("FINITE_INDEX_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) && 1 <= j && j <= (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) → ((finite_index : (Num) -> Finite_image[A])(i) == (finite_index : (Num) -> Finite_image[A])(j)) == (i == j)"),
       t36,
@@ -502,21 +435,16 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let finite_index_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_INDEX_INJ",
-)
-
-///|
 /// `FINITE_INDEX_INJ`
 pub fn finite_index_inj() -> @kernel.Thm {
-  finite_index_inj_c.get()
+  thm_store.get("FINITE_INDEX_INJ")
 }
 
 ///|
 /// FORALL_FINITE_INDEX
 fn step_18() -> Unit raise {
   let t37 = @meson.meson_tac(@list.List([finite_index_works()]))
-  forall_finite_index_c.set(
+  thm_store.set("FORALL_FINITE_INDEX",
     @tactics.prove(
       @term_syntax.parse_term("(∀ k : Finite_image[N], (P : (Finite_image[N]) -> Bool)(k)) == (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → P((finite_index : (Num) -> Finite_image[N])(i)))"),
       t37,
@@ -525,21 +453,16 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let forall_finite_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FORALL_FINITE_INDEX",
-)
-
-///|
 /// `FORALL_FINITE_INDEX`
 pub fn forall_finite_index() -> @kernel.Thm {
-  forall_finite_index_c.get()
+  thm_store.get("FORALL_FINITE_INDEX")
 }
 
 ///|
 /// cart_tybij
 fn step_19() -> Unit raise {
   let t38 = @simp.rewrite_tac(@list.List([]))
-  cart_tybij_c.set(
+  thm_store.set("cart_tybij",
     @class.new_type_definition(
       "cart",
       ("mk_cart", "dest_cart"),
@@ -549,12 +472,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let cart_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cart_tybij")
-
-///|
 /// `cart_tybij`
 pub fn cart_tybij() -> @kernel.Thm {
-  cart_tybij_c.get()
+  thm_store.get("cart_tybij")
 }
 
 ///|
@@ -566,7 +486,7 @@ fn step_20() -> Unit {
 ///|
 /// finite_index
 fn step_21() -> Unit raise {
-  finite_index_c.set(
+  thm_store.set("finite_index",
     @pair.new_definition(
       @term_syntax.parse_term("(op_dollar : (Cart[A, N], Num) -> A)((x : Cart[A, N]), (i : Num)) == dest_cart(x, finite_index(i))"),
     ),
@@ -574,12 +494,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let finite_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("finite_index")
-
-///|
 /// `finite_index`
 pub fn finite_index() -> @kernel.Thm {
-  finite_index_c.get()
+  thm_store.get("finite_index")
 }
 
 ///|
@@ -599,7 +516,7 @@ fn step_22() -> Unit raise {
     ),
     t41,
   )
-  cart_eq_c.set(
+  thm_store.set("CART_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Cart[A, B], ∀ y : Cart[A, B], (x == y) == (∀ i : Num, 1 <= i && i <= (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool)) → (op_dollar : (Cart[A, B], Num) -> A)(x, i) == (op_dollar : (Cart[A, B], Num) -> A)(y, i))"),
       t42,
@@ -608,12 +525,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let cart_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CART_EQ")
-
-///|
 /// `CART_EQ`
 pub fn cart_eq() -> @kernel.Thm {
-  cart_eq_c.get()
+  thm_store.get("CART_EQ")
 }
 
 ///|
@@ -625,7 +539,7 @@ fn step_23() -> Unit {
 ///|
 /// lambda
 fn step_24() -> Unit raise {
-  lambda_c.set(
+  thm_store.set("lambda",
     @pair.new_definition(
       @term_syntax.parse_term("(lambda : ((Num) -> A) -> Cart[A, B])((g : (Num) -> A)) == (select : ((Cart[A, B]) -> Bool) -> Cart[A, B])((f : Cart[A, B]) => ∀ i : Num, 1 <= i && i <= (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool)) → (op_dollar : (Cart[A, B], Num) -> A)(f, i) == g(i))"),
     ),
@@ -633,12 +547,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let lambda_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lambda")
-
-///|
 /// `lambda`
 pub fn lambda() -> @kernel.Thm {
-  lambda_c.get()
+  thm_store.get("lambda")
 }
 
 ///|
@@ -685,7 +596,7 @@ fn step_25() -> Unit raise {
     ),
     t49,
   )
-  lambda_beta_c.set(
+  thm_store.set("LAMBDA_BETA",
     @tactics.prove(
       @term_syntax.parse_term("∀ i : Num, 1 <= i && i <= (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool)) → (op_dollar : (Cart[A, B], Num) -> A)((lambda : ((Num) -> A) -> Cart[A, B])((g : (Num) -> A)), i) == g(i)"),
       t50,
@@ -694,12 +605,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let lambda_beta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAMBDA_BETA")
-
-///|
 /// `LAMBDA_BETA`
 pub fn lambda_beta() -> @kernel.Thm {
-  lambda_beta_c.get()
+  thm_store.get("LAMBDA_BETA")
 }
 
 ///|
@@ -710,7 +618,7 @@ fn step_26() -> Unit raise {
     @simp.simp_tac(@list.List([cart_eq(), lambda_beta()])),
     t51,
   )
-  lambda_unique_c.set(
+  thm_store.set("LAMBDA_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : Cart[A, B], ∀ g : (Num) -> A, (∀ i : Num, 1 <= i && i <= (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool)) → (op_dollar : (Cart[A, B], Num) -> A)(f, i) == g(i)) == ((lambda : ((Num) -> A) -> Cart[A, B])(g) == f)"),
       t52,
@@ -719,30 +627,24 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let lambda_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAMBDA_UNIQUE")
-
-///|
 /// `LAMBDA_UNIQUE`
 pub fn lambda_unique() -> @kernel.Thm {
-  lambda_unique_c.get()
+  thm_store.get("LAMBDA_UNIQUE")
 }
 
 ///|
 /// LAMBDA_ETA
 fn step_27() -> Unit raise {
   let t53 = @simp.rewrite_tac(@list.List([cart_eq(), lambda_beta()]))
-  lambda_eta_c.set(
+  thm_store.set("LAMBDA_ETA",
     @tactics.prove(@term_syntax.parse_term("∀ g : Cart[A, B], lambda((i : Num) => op_dollar(g, i)) == g"), t53),
   )
 }
 
 ///|
-let lambda_eta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAMBDA_ETA")
-
-///|
 /// `LAMBDA_ETA`
 pub fn lambda_eta() -> @kernel.Thm {
-  lambda_eta_c.get()
+  thm_store.get("LAMBDA_ETA")
 }
 
 ///|
@@ -753,7 +655,7 @@ fn step_28() -> Unit raise {
     @simp.rewrite_tac(@list.List([finite_index()])),
     t54,
   )
-  finite_index_inrange_c.set(
+  thm_store.set("FINITE_INDEX_INRANGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ i : Num, ∃ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (∀ x : Cart[A, N], (op_dollar : (Cart[A, N], Num) -> A)(x, i) == (op_dollar : (Cart[A, N], Num) -> A)(x, k))"),
       t55,
@@ -762,14 +664,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let finite_index_inrange_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_INDEX_INRANGE",
-)
-
-///|
 /// `FINITE_INDEX_INRANGE`
 pub fn finite_index_inrange() -> @kernel.Thm {
-  finite_index_inrange_c.get()
+  thm_store.get("FINITE_INDEX_INRANGE")
 }
 
 ///|
@@ -780,7 +677,7 @@ fn step_29() -> Unit raise {
     @simp.rewrite_tac(@list.List([finite_index()])),
     t56,
   )
-  finite_index_inrange_2_c.set(
+  thm_store.set("FINITE_INDEX_INRANGE_2",
     @tactics.prove(
       @term_syntax.parse_term("∀ i : Num, ∃ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (∀ x : Cart[A, N], (op_dollar : (Cart[A, N], Num) -> A)(x, i) == (op_dollar : (Cart[A, N], Num) -> A)(x, k)) && (∀ y : Cart[B, N], (op_dollar : (Cart[B, N], Num) -> B)(y, i) == (op_dollar : (Cart[B, N], Num) -> B)(y, k))"),
       t57,
@@ -789,14 +686,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let finite_index_inrange_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_INDEX_INRANGE_2",
-)
-
-///|
 /// `FINITE_INDEX_INRANGE_2`
 pub fn finite_index_inrange_2() -> @kernel.Thm {
-  finite_index_inrange_2_c.get()
+  thm_store.get("FINITE_INDEX_INRANGE_2")
 }
 
 ///|
@@ -811,18 +703,15 @@ fn step_30() -> Unit raise {
     ),
     t59,
   )
-  cart_eq_full_c.set(
+  thm_store.set("CART_EQ_FULL",
     @tactics.prove(@term_syntax.parse_term("∀ x : Cart[A, N], ∀ y : Cart[A, N], (x == y) == (∀ i : Num, op_dollar(x, i) == op_dollar(y, i))"), t60),
   )
 }
 
 ///|
-let cart_eq_full_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CART_EQ_FULL")
-
-///|
 /// `CART_EQ_FULL`
 pub fn cart_eq_full() -> @kernel.Thm {
-  cart_eq_full_c.get()
+  thm_store.get("CART_EQ_FULL")
 }
 
 ///|
@@ -841,7 +730,7 @@ fn step_31() -> Unit raise {
     @term_syntax.parse_term("∃ x : Num, IN(x, op_dot_dot(1, (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) + (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool))))"),
     t62,
   )
-  finite_sum_tybij_c.set(
+  thm_store.set("finite_sum_tybij",
     @class.new_type_definition(
       "finite_sum",
       ("mk_finite_sum", "dest_finite_sum"),
@@ -851,20 +740,15 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let finite_sum_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "finite_sum_tybij",
-)
-
-///|
 /// `finite_sum_tybij`
 pub fn finite_sum_tybij() -> @kernel.Thm {
-  finite_sum_tybij_c.get()
+  thm_store.get("finite_sum_tybij")
 }
 
 ///|
 /// pastecart
 fn step_32() -> Unit raise {
-  pastecart_c.set(
+  thm_store.set("pastecart",
     @pair.new_definition(
       @term_syntax.parse_term("(pastecart : (Cart[A, M], Cart[A, N]) -> Cart[A, Finite_sum[M, N]])((f : Cart[A, M]), (g : Cart[A, N])) == (lambda : ((Num) -> A) -> Cart[A, Finite_sum[M, N]])((i : Num) => if i <= (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) { (op_dollar : (Cart[A, M], Num) -> A)(f, i) } else { (op_dollar : (Cart[A, N], Num) -> A)(g, i - (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool))) })"),
     ),
@@ -872,18 +756,15 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let pastecart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pastecart")
-
-///|
 /// `pastecart`
 pub fn pastecart() -> @kernel.Thm {
-  pastecart_c.get()
+  thm_store.get("pastecart")
 }
 
 ///|
 /// fstcart
 fn step_33() -> Unit raise {
-  fstcart_c.set(
+  thm_store.set("fstcart",
     @pair.new_definition(
       @term_syntax.parse_term("(fstcart : (Cart[A, Finite_sum[M, N]]) -> Cart[A, M])((f : Cart[A, Finite_sum[M, N]])) == lambda((i : Num) => op_dollar(f, i))"),
     ),
@@ -891,18 +772,15 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let fstcart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fstcart")
-
-///|
 /// `fstcart`
 pub fn fstcart() -> @kernel.Thm {
-  fstcart_c.get()
+  thm_store.get("fstcart")
 }
 
 ///|
 /// sndcart
 fn step_34() -> Unit raise {
-  sndcart_c.set(
+  thm_store.set("sndcart",
     @pair.new_definition(
       @term_syntax.parse_term("(sndcart : (Cart[A, Finite_sum[M, N]]) -> Cart[A, N])((f : Cart[A, Finite_sum[M, N]])) == (lambda : ((Num) -> A) -> Cart[A, N])((i : Num) => (op_dollar : (Cart[A, Finite_sum[M, N]], Num) -> A)(f, i + (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool))))"),
     ),
@@ -910,12 +788,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let sndcart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sndcart")
-
-///|
 /// `sndcart`
 pub fn sndcart() -> @kernel.Thm {
-  sndcart_c.get()
+  thm_store.get("sndcart")
 }
 
 ///|
@@ -928,7 +803,7 @@ fn step_35() -> Unit raise {
     ),
     t63,
   )
-  finite_sum_image_c.set(
+  thm_store.set("FINITE_SUM_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("(UNIV : (Finite_sum[A, B]) -> Bool) == (IMAGE : ((Num) -> Finite_sum[A, B], (Num) -> Bool, Finite_sum[A, B]) -> Bool)((mk_finite_sum : (Num) -> Finite_sum[A, B]), op_dot_dot(1, (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) + (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool))))"),
       t64,
@@ -937,14 +812,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let finite_sum_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_SUM_IMAGE",
-)
-
-///|
 /// `FINITE_SUM_IMAGE`
 pub fn finite_sum_image() -> @kernel.Thm {
-  finite_sum_image_c.get()
+  thm_store.get("FINITE_SUM_IMAGE")
 }
 
 ///|
@@ -964,7 +834,7 @@ fn step_36() -> Unit raise {
     ),
     t68,
   )
-  dimindex_has_size_finite_sum_c.set(
+  thm_store.set("DIMINDEX_HAS_SIZE_FINITE_SUM",
     @tactics.prove(
       @term_syntax.parse_term("(HAS_SIZE : ((Finite_sum[M, N]) -> Bool, Num) -> Bool)((UNIV : (Finite_sum[M, N]) -> Bool), (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) + (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"),
       t69,
@@ -973,14 +843,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let dimindex_has_size_finite_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_HAS_SIZE_FINITE_SUM",
-)
-
-///|
 /// `DIMINDEX_HAS_SIZE_FINITE_SUM`
 pub fn dimindex_has_size_finite_sum() -> @kernel.Thm {
-  dimindex_has_size_finite_sum_c.get()
+  thm_store.get("DIMINDEX_HAS_SIZE_FINITE_SUM")
 }
 
 ///|
@@ -1005,7 +870,7 @@ fn step_37() -> Unit raise {
     ),
     t73,
   )
-  dimindex_finite_sum_c.set(
+  thm_store.set("DIMINDEX_FINITE_SUM",
     @tactics.prove(
       @term_syntax.parse_term("(dimindex : ((Finite_sum[M, N]) -> Bool) -> Num)((UNIV : (Finite_sum[M, N]) -> Bool)) == (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) + (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))"),
       t74,
@@ -1014,14 +879,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let dimindex_finite_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_FINITE_SUM",
-)
-
-///|
 /// `DIMINDEX_FINITE_SUM`
 pub fn dimindex_finite_sum() -> @kernel.Thm {
-  dimindex_finite_sum_c.get()
+  thm_store.get("DIMINDEX_FINITE_SUM")
 }
 
 ///|
@@ -1037,7 +897,7 @@ fn step_38() -> Unit raise {
       @int.arith_rule(@term_syntax.parse_term("(a : Num) <= (b : Num) → a <= b + (c : Num)")),
     ]),
   )
-  fstcart_pastecart_c.set(
+  thm_store.set("FSTCART_PASTECART",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Cart[A, M], ∀ y : Cart[A, N], fstcart(pastecart(x, y)) == x"),
       t75,
@@ -1046,14 +906,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let fstcart_pastecart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FSTCART_PASTECART",
-)
-
-///|
 /// `FSTCART_PASTECART`
 pub fn fstcart_pastecart() -> @kernel.Thm {
-  fstcart_pastecart_c.get()
+  thm_store.get("FSTCART_PASTECART")
 }
 
 ///|
@@ -1203,7 +1058,7 @@ fn step_39() -> Unit raise {
     ),
     t90,
   )
-  sndcart_pastecart_c.set(
+  thm_store.set("SNDCART_PASTECART",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Cart[A, M], ∀ y : Cart[A, N], sndcart(pastecart(x, y)) == y"),
       t91,
@@ -1212,14 +1067,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let sndcart_pastecart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SNDCART_PASTECART",
-)
-
-///|
 /// `SNDCART_PASTECART`
 pub fn sndcart_pastecart() -> @kernel.Thm {
-  sndcart_pastecart_c.get()
+  thm_store.get("SNDCART_PASTECART")
 }
 
 ///|
@@ -1261,7 +1111,7 @@ fn step_40() -> Unit raise {
     ),
     t96,
   )
-  pastecart_fst_snd_c.set(
+  thm_store.set("PASTECART_FST_SND",
     @tactics.prove(
       @term_syntax.parse_term("∀ z : Cart[A, Finite_sum[M, N]], pastecart(fstcart(z), sndcart(z)) == z"),
       t97,
@@ -1270,21 +1120,16 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let pastecart_fst_snd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PASTECART_FST_SND",
-)
-
-///|
 /// `PASTECART_FST_SND`
 pub fn pastecart_fst_snd() -> @kernel.Thm {
-  pastecart_fst_snd_c.get()
+  thm_store.get("PASTECART_FST_SND")
 }
 
 ///|
 /// PASTECART_EQ
 fn step_41() -> Unit raise {
   let t98 = @meson.meson_tac(@list.List([pastecart_fst_snd()]))
-  pastecart_eq_c.set(
+  thm_store.set("PASTECART_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Cart[A, Finite_sum[M, N]], ∀ y : Cart[A, Finite_sum[M, N]], (x == y) == (fstcart(x) == fstcart(y) && sndcart(x) == sndcart(y))"),
       t98,
@@ -1293,12 +1138,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let pastecart_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PASTECART_EQ")
-
-///|
 /// `PASTECART_EQ`
 pub fn pastecart_eq() -> @kernel.Thm {
-  pastecart_eq_c.get()
+  thm_store.get("PASTECART_EQ")
 }
 
 ///|
@@ -1307,7 +1149,7 @@ fn step_42() -> Unit raise {
   let t99 = @meson.meson_tac(
     @list.List([pastecart_fst_snd(), fstcart_pastecart(), sndcart_pastecart()]),
   )
-  forall_pastecart_c.set(
+  thm_store.set("FORALL_PASTECART",
     @tactics.prove(
       @term_syntax.parse_term("(∀ p : Cart[A, Finite_sum[M, N]], (P : (Cart[A, Finite_sum[M, N]]) -> Bool)(p)) == (∀ x : Cart[A, M], ∀ y : Cart[A, N], P(pastecart(x, y)))"),
       t99,
@@ -1316,14 +1158,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let forall_pastecart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FORALL_PASTECART",
-)
-
-///|
 /// `FORALL_PASTECART`
 pub fn forall_pastecart() -> @kernel.Thm {
-  forall_pastecart_c.get()
+  thm_store.get("FORALL_PASTECART")
 }
 
 ///|
@@ -1332,7 +1169,7 @@ fn step_43() -> Unit raise {
   let t100 = @meson.meson_tac(
     @list.List([pastecart_fst_snd(), fstcart_pastecart(), sndcart_pastecart()]),
   )
-  exists_pastecart_c.set(
+  thm_store.set("EXISTS_PASTECART",
     @tactics.prove(
       @term_syntax.parse_term("(∃ p : Cart[A, Finite_sum[M, N]], (P : (Cart[A, Finite_sum[M, N]]) -> Bool)(p)) == (∃ x : Cart[A, M], ∃ y : Cart[A, N], P(pastecart(x, y)))"),
       t100,
@@ -1341,14 +1178,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let exists_pastecart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EXISTS_PASTECART",
-)
-
-///|
 /// `EXISTS_PASTECART`
 pub fn exists_pastecart() -> @kernel.Thm {
-  exists_pastecart_c.get()
+  thm_store.get("EXISTS_PASTECART")
 }
 
 ///|
@@ -1357,7 +1189,7 @@ fn step_44() -> Unit raise {
   let t101 = @simp.rewrite_tac(
     @list.List([pastecart_eq(), fstcart_pastecart(), sndcart_pastecart()]),
   )
-  pastecart_inj_c.set(
+  thm_store.set("PASTECART_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Cart[A, M], ∀ y : Cart[A, N], ∀ w : Cart[A, M], ∀ z : Cart[A, N], (pastecart(x, y) == pastecart(w, z)) == (x == w && y == z)"),
       t101,
@@ -1366,19 +1198,16 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let pastecart_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PASTECART_INJ")
-
-///|
 /// `PASTECART_INJ`
 pub fn pastecart_inj() -> @kernel.Thm {
-  pastecart_inj_c.get()
+  thm_store.get("PASTECART_INJ")
 }
 
 ///|
 /// FSTCART_COMPONENT
 fn step_45() -> Unit raise {
   let t102 = @simp.simp_tac(@list.List([fstcart(), lambda_beta()]))
-  fstcart_component_c.set(
+  thm_store.set("FSTCART_COMPONENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Cart[A, Finite_sum[M, N]], ∀ i : Num, 1 <= i && i <= (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) → (op_dollar : (Cart[A, M], Num) -> A)((fstcart : (Cart[A, Finite_sum[M, N]]) -> Cart[A, M])(x), i) == (op_dollar : (Cart[A, Finite_sum[M, N]], Num) -> A)(x, i)"),
       t102,
@@ -1387,21 +1216,16 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let fstcart_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FSTCART_COMPONENT",
-)
-
-///|
 /// `FSTCART_COMPONENT`
 pub fn fstcart_component() -> @kernel.Thm {
-  fstcart_component_c.get()
+  thm_store.get("FSTCART_COMPONENT")
 }
 
 ///|
 /// SNDCART_COMPONENT
 fn step_46() -> Unit raise {
   let t103 = @simp.simp_tac(@list.List([sndcart(), lambda_beta()]))
-  sndcart_component_c.set(
+  thm_store.set("SNDCART_COMPONENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Cart[A, Finite_sum[M, N]], ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[A, N], Num) -> A)((sndcart : (Cart[A, Finite_sum[M, N]]) -> Cart[A, N])(x), i) == (op_dollar : (Cart[A, Finite_sum[M, N]], Num) -> A)(x, i + (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)))"),
       t103,
@@ -1410,14 +1234,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let sndcart_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SNDCART_COMPONENT",
-)
-
-///|
 /// `SNDCART_COMPONENT`
 pub fn sndcart_component() -> @kernel.Thm {
-  sndcart_component_c.get()
+  thm_store.get("SNDCART_COMPONENT")
 }
 
 ///|
@@ -1493,7 +1312,7 @@ fn step_47() -> Unit raise {
     ),
     t110,
   )
-  pastecart_component_c.set(
+  thm_store.set("PASTECART_COMPONENT",
     @tactics.prove(
       @term_syntax.parse_term("(∀ u : Cart[A, M], ∀ v : Cart[A, N], ∀ i : Num, 1 <= i && i <= (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) → (op_dollar : (Cart[A, Finite_sum[M, N]], Num) -> A)((pastecart : (Cart[A, M], Cart[A, N]) -> Cart[A, Finite_sum[M, N]])(u, v), i) == (op_dollar : (Cart[A, M], Num) -> A)(u, i)) && (∀ u : Cart[A, M], ∀ v : Cart[A, N], ∀ i : Num, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) + 1 <= i && i <= (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) + (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[A, Finite_sum[M, N]], Num) -> A)((pastecart : (Cart[A, M], Cart[A, N]) -> Cart[A, Finite_sum[M, N]])(u, v), i) == (op_dollar : (Cart[A, N], Num) -> A)(v, i - (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool))))"),
       t111,
@@ -1502,14 +1321,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let pastecart_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PASTECART_COMPONENT",
-)
-
-///|
 /// `PASTECART_COMPONENT`
 pub fn pastecart_component() -> @kernel.Thm {
-  pastecart_component_c.get()
+  thm_store.get("PASTECART_COMPONENT")
 }
 
 ///|
@@ -1524,7 +1338,7 @@ fn step_48() -> Unit raise {
     @term_syntax.parse_term("∃ x : Num, IN(x, op_dot_dot(1, if (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool)) < (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) { (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) - (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool)) } else { 1 }))"),
     t113,
   )
-  finite_diff_tybij_c.set(
+  thm_store.set("finite_diff_tybij",
     @class.new_type_definition(
       "finite_diff",
       ("mk_finite_diff", "dest_finite_diff"),
@@ -1534,14 +1348,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let finite_diff_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "finite_diff_tybij",
-)
-
-///|
 /// `finite_diff_tybij`
 pub fn finite_diff_tybij() -> @kernel.Thm {
-  finite_diff_tybij_c.get()
+  thm_store.get("finite_diff_tybij")
 }
 
 ///|
@@ -1554,7 +1363,7 @@ fn step_49() -> Unit raise {
     ),
     t114,
   )
-  finite_diff_image_c.set(
+  thm_store.set("FINITE_DIFF_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("(UNIV : (Finite_diff[A, B]) -> Bool) == (IMAGE : ((Num) -> Finite_diff[A, B], (Num) -> Bool, Finite_diff[A, B]) -> Bool)((mk_finite_diff : (Num) -> Finite_diff[A, B]), op_dot_dot(1, if (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool)) < (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) { (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) - (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool)) } else { 1 }))"),
       t115,
@@ -1563,14 +1372,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let finite_diff_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_DIFF_IMAGE",
-)
-
-///|
 /// `FINITE_DIFF_IMAGE`
 pub fn finite_diff_image() -> @kernel.Thm {
-  finite_diff_image_c.get()
+  thm_store.get("FINITE_DIFF_IMAGE")
 }
 
 ///|
@@ -1593,7 +1397,7 @@ fn step_50() -> Unit raise {
     ),
     t119,
   )
-  dimindex_has_size_finite_diff_c.set(
+  thm_store.set("DIMINDEX_HAS_SIZE_FINITE_DIFF",
     @tactics.prove(
       @term_syntax.parse_term("(HAS_SIZE : ((Finite_diff[M, N]) -> Bool, Num) -> Bool)((UNIV : (Finite_diff[M, N]) -> Bool), if (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) < (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) { (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) - (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) } else { 1 })"),
       t120,
@@ -1602,14 +1406,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let dimindex_has_size_finite_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_HAS_SIZE_FINITE_DIFF",
-)
-
-///|
 /// `DIMINDEX_HAS_SIZE_FINITE_DIFF`
 pub fn dimindex_has_size_finite_diff() -> @kernel.Thm {
-  dimindex_has_size_finite_diff_c.get()
+  thm_store.get("DIMINDEX_HAS_SIZE_FINITE_DIFF")
 }
 
 ///|
@@ -1634,7 +1433,7 @@ fn step_51() -> Unit raise {
     ),
     t124,
   )
-  dimindex_finite_diff_c.set(
+  thm_store.set("DIMINDEX_FINITE_DIFF",
     @tactics.prove(
       @term_syntax.parse_term("(dimindex : ((Finite_diff[M, N]) -> Bool) -> Num)((UNIV : (Finite_diff[M, N]) -> Bool)) == (if (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) < (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) { (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) - (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) } else { 1 })"),
       t125,
@@ -1643,14 +1442,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let dimindex_finite_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_FINITE_DIFF",
-)
-
-///|
 /// `DIMINDEX_FINITE_DIFF`
 pub fn dimindex_finite_diff() -> @kernel.Thm {
-  dimindex_finite_diff_c.get()
+  thm_store.get("DIMINDEX_FINITE_DIFF")
 }
 
 ///|
@@ -1670,7 +1464,7 @@ fn step_52() -> Unit raise {
     @term_syntax.parse_term("∃ x : Num, IN(x, op_dot_dot(1, (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) * (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool))))"),
     t128,
   )
-  finite_prod_tybij_c.set(
+  thm_store.set("finite_prod_tybij",
     @class.new_type_definition(
       "finite_prod",
       ("mk_finite_prod", "dest_finite_prod"),
@@ -1680,14 +1474,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let finite_prod_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "finite_prod_tybij",
-)
-
-///|
 /// `finite_prod_tybij`
 pub fn finite_prod_tybij() -> @kernel.Thm {
-  finite_prod_tybij_c.get()
+  thm_store.get("finite_prod_tybij")
 }
 
 ///|
@@ -1700,7 +1489,7 @@ fn step_53() -> Unit raise {
     ),
     t129,
   )
-  finite_prod_image_c.set(
+  thm_store.set("FINITE_PROD_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("(UNIV : (Finite_prod[A, B]) -> Bool) == (IMAGE : ((Num) -> Finite_prod[A, B], (Num) -> Bool, Finite_prod[A, B]) -> Bool)((mk_finite_prod : (Num) -> Finite_prod[A, B]), op_dot_dot(1, (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) * (dimindex : ((B) -> Bool) -> Num)((UNIV : (B) -> Bool))))"),
       t130,
@@ -1709,14 +1498,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let finite_prod_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_PROD_IMAGE",
-)
-
-///|
 /// `FINITE_PROD_IMAGE`
 pub fn finite_prod_image() -> @kernel.Thm {
-  finite_prod_image_c.get()
+  thm_store.get("FINITE_PROD_IMAGE")
 }
 
 ///|
@@ -1739,7 +1523,7 @@ fn step_54() -> Unit raise {
     ),
     t134,
   )
-  dimindex_has_size_finite_prod_c.set(
+  thm_store.set("DIMINDEX_HAS_SIZE_FINITE_PROD",
     @tactics.prove(
       @term_syntax.parse_term("(HAS_SIZE : ((Finite_prod[M, N]) -> Bool, Num) -> Bool)((UNIV : (Finite_prod[M, N]) -> Bool), (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) * (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"),
       t135,
@@ -1748,14 +1532,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let dimindex_has_size_finite_prod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_HAS_SIZE_FINITE_PROD",
-)
-
-///|
 /// `DIMINDEX_HAS_SIZE_FINITE_PROD`
 pub fn dimindex_has_size_finite_prod() -> @kernel.Thm {
-  dimindex_has_size_finite_prod_c.get()
+  thm_store.get("DIMINDEX_HAS_SIZE_FINITE_PROD")
 }
 
 ///|
@@ -1780,7 +1559,7 @@ fn step_55() -> Unit raise {
     ),
     t139,
   )
-  dimindex_finite_prod_c.set(
+  thm_store.set("DIMINDEX_FINITE_PROD",
     @tactics.prove(
       @term_syntax.parse_term("(dimindex : ((Finite_prod[M, N]) -> Bool) -> Num)((UNIV : (Finite_prod[M, N]) -> Bool)) == (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) * (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))"),
       t140,
@@ -1789,34 +1568,21 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let dimindex_finite_prod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_FINITE_PROD",
-)
-
-///|
 /// `DIMINDEX_FINITE_PROD`
 pub fn dimindex_finite_prod() -> @kernel.Thm {
-  dimindex_finite_prod_c.get()
+  thm_store.get("DIMINDEX_FINITE_PROD")
 }
-
-///|
-let tybit0_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("tybit0_INDUCT")
 
 ///|
 /// `tybit0_INDUCT`
 pub fn tybit0_induct() -> @kernel.Thm {
-  tybit0_induct_c.get()
+  thm_store.get("tybit0_INDUCT")
 }
-
-///|
-let tybit0_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "tybit0_RECURSION",
-)
 
 ///|
 /// `tybit0_RECURSION`
 pub fn tybit0_recursion() -> @kernel.Thm {
-  tybit0_recursion_c.get()
+  thm_store.get("tybit0_RECURSION")
 }
 
 ///|
@@ -1825,28 +1591,20 @@ fn step_56() -> Unit raise {
   let (tybit0_induct, tybit0_recursion) = @ind_types.define_type(
     "enum Tybit0 { mktybit0(Finite_sum[A, A]) }",
   )
-  tybit0_induct_c.set(tybit0_induct)
-  tybit0_recursion_c.set(tybit0_recursion)
+  thm_store.set("tybit0_INDUCT", tybit0_induct)
+  thm_store.set("tybit0_RECURSION", tybit0_recursion)
 }
-
-///|
-let tybit1_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("tybit1_INDUCT")
 
 ///|
 /// `tybit1_INDUCT`
 pub fn tybit1_induct() -> @kernel.Thm {
-  tybit1_induct_c.get()
+  thm_store.get("tybit1_INDUCT")
 }
-
-///|
-let tybit1_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "tybit1_RECURSION",
-)
 
 ///|
 /// `tybit1_RECURSION`
 pub fn tybit1_recursion() -> @kernel.Thm {
-  tybit1_recursion_c.get()
+  thm_store.get("tybit1_RECURSION")
 }
 
 ///|
@@ -1855,8 +1613,8 @@ fn step_57() -> Unit raise {
   let (tybit1_induct, tybit1_recursion) = @ind_types.define_type(
     "enum Tybit1 { mktybit1(Finite_sum[Finite_sum[A, A], 1]) }",
   )
-  tybit1_induct_c.set(tybit1_induct)
-  tybit1_recursion_c.set(tybit1_recursion)
+  thm_store.set("tybit1_INDUCT", tybit1_induct)
+  thm_store.set("tybit1_RECURSION", tybit1_recursion)
 }
 
 ///|
@@ -2080,7 +1838,7 @@ fn step_58() -> Unit raise {
     ),
     t159,
   )
-  has_size_tybit0_c.set(
+  thm_store.set("HAS_SIZE_TYBIT0",
     @tactics.prove(
       @term_syntax.parse_term("(HAS_SIZE : ((Tybit0[A]) -> Bool, Num) -> Bool)((UNIV : (Tybit0[A]) -> Bool), 2 * (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)))"),
       t160,
@@ -2089,14 +1847,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let has_size_tybit0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_TYBIT0",
-)
-
-///|
 /// `HAS_SIZE_TYBIT0`
 pub fn has_size_tybit0() -> @kernel.Thm {
-  has_size_tybit0_c.get()
+  thm_store.get("HAS_SIZE_TYBIT0")
 }
 
 ///|
@@ -2324,7 +2077,7 @@ fn step_59() -> Unit raise {
     ),
     t179,
   )
-  has_size_tybit1_c.set(
+  thm_store.set("HAS_SIZE_TYBIT1",
     @tactics.prove(
       @term_syntax.parse_term("(HAS_SIZE : ((Tybit1[A]) -> Bool, Num) -> Bool)((UNIV : (Tybit1[A]) -> Bool), 2 * (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) + 1)"),
       t180,
@@ -2333,14 +2086,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let has_size_tybit1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_TYBIT1",
-)
-
-///|
 /// `HAS_SIZE_TYBIT1`
 pub fn has_size_tybit1() -> @kernel.Thm {
-  has_size_tybit1_c.get()
+  thm_store.get("HAS_SIZE_TYBIT1")
 }
 
 ///|
@@ -2348,7 +2096,7 @@ pub fn has_size_tybit1() -> @kernel.Thm {
 fn step_60() -> Unit raise {
   let t181 = @tactics.match_accept_tac(has_size_tybit0())
   let t182 = @tactics.then_tac(@tactics.match_mp_tac(dimindex_unique()), t181)
-  dimindex_tybit0_c.set(
+  thm_store.set("DIMINDEX_TYBIT0",
     @tactics.prove(
       @term_syntax.parse_term("(dimindex : ((Tybit0[A]) -> Bool) -> Num)((UNIV : (Tybit0[A]) -> Bool)) == 2 * (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool))"),
       t182,
@@ -2357,14 +2105,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let dimindex_tybit0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_TYBIT0",
-)
-
-///|
 /// `DIMINDEX_TYBIT0`
 pub fn dimindex_tybit0() -> @kernel.Thm {
-  dimindex_tybit0_c.get()
+  thm_store.get("DIMINDEX_TYBIT0")
 }
 
 ///|
@@ -2372,7 +2115,7 @@ pub fn dimindex_tybit0() -> @kernel.Thm {
 fn step_61() -> Unit raise {
   let t183 = @tactics.match_accept_tac(has_size_tybit1())
   let t184 = @tactics.then_tac(@tactics.match_mp_tac(dimindex_unique()), t183)
-  dimindex_tybit1_c.set(
+  thm_store.set("DIMINDEX_TYBIT1",
     @tactics.prove(
       @term_syntax.parse_term("(dimindex : ((Tybit1[A]) -> Bool) -> Num)((UNIV : (Tybit1[A]) -> Bool)) == 2 * (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) + 1"),
       t184,
@@ -2381,14 +2124,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let dimindex_tybit1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_TYBIT1",
-)
-
-///|
 /// `DIMINDEX_TYBIT1`
 pub fn dimindex_tybit1() -> @kernel.Thm {
-  dimindex_tybit1_c.get()
+  thm_store.get("DIMINDEX_TYBIT1")
 }
 
 ///|
@@ -2408,7 +2146,7 @@ fn step_62() -> Unit raise {
     ),
     t186,
   )
-  dimindex_clauses_c.set(
+  thm_store.set("DIMINDEX_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(dimindex : ((Unit) -> Bool) -> Num)((UNIV : (Unit) -> Bool)) == 1 && (dimindex : ((Tybit0[A]) -> Bool) -> Num)((UNIV : (Tybit0[A]) -> Bool)) == 2 * (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) && (dimindex : ((Tybit1[A]) -> Bool) -> Num)((UNIV : (Tybit1[A]) -> Bool)) == 2 * (dimindex : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)) + 1"),
       t187,
@@ -2417,66 +2155,52 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let dimindex_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIMINDEX_CLAUSES",
-)
-
-///|
 /// `DIMINDEX_CLAUSES`
 pub fn dimindex_clauses() -> @kernel.Thm {
-  dimindex_clauses_c.get()
+  thm_store.get("DIMINDEX_CLAUSES")
 }
 
 ///|
 /// FINITE_1
 fn step_63() -> Unit raise {
   let t188 = @meson.meson_tac(@list.List([has_size_1(), @sets.has_size()]))
-  finite_1_c.set(@tactics.prove(@term_syntax.parse_term("(FINITE : ((Unit) -> Bool) -> Bool)((UNIV : (Unit) -> Bool))"), t188))
+  thm_store.set("FINITE_1", @tactics.prove(@term_syntax.parse_term("(FINITE : ((Unit) -> Bool) -> Bool)((UNIV : (Unit) -> Bool))"), t188))
 }
-
-///|
-let finite_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_1")
 
 ///|
 /// `FINITE_1`
 pub fn finite_1() -> @kernel.Thm {
-  finite_1_c.get()
+  thm_store.get("FINITE_1")
 }
 
 ///|
 /// FINITE_TYBIT0
 fn step_64() -> Unit raise {
   let t189 = @meson.meson_tac(@list.List([has_size_tybit0(), @sets.has_size()]))
-  finite_tybit0_c.set(
+  thm_store.set("FINITE_TYBIT0",
     @tactics.prove(@term_syntax.parse_term("(FINITE : ((Tybit0[A]) -> Bool) -> Bool)((UNIV : (Tybit0[A]) -> Bool))"), t189),
   )
 }
 
 ///|
-let finite_tybit0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_TYBIT0")
-
-///|
 /// `FINITE_TYBIT0`
 pub fn finite_tybit0() -> @kernel.Thm {
-  finite_tybit0_c.get()
+  thm_store.get("FINITE_TYBIT0")
 }
 
 ///|
 /// FINITE_TYBIT1
 fn step_65() -> Unit raise {
   let t190 = @meson.meson_tac(@list.List([has_size_tybit1(), @sets.has_size()]))
-  finite_tybit1_c.set(
+  thm_store.set("FINITE_TYBIT1",
     @tactics.prove(@term_syntax.parse_term("(FINITE : ((Tybit1[A]) -> Bool) -> Bool)((UNIV : (Tybit1[A]) -> Bool))"), t190),
   )
 }
 
 ///|
-let finite_tybit1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_TYBIT1")
-
-///|
 /// `FINITE_TYBIT1`
 pub fn finite_tybit1() -> @kernel.Thm {
-  finite_tybit1_c.get()
+  thm_store.get("FINITE_TYBIT1")
 }
 
 ///|
@@ -2485,7 +2209,7 @@ fn step_66() -> Unit raise {
   let t191 = @simp.rewrite_tac(
     @list.List([finite_1(), finite_tybit0(), finite_tybit1()]),
   )
-  finite_clauses_c.set(
+  thm_store.set("FINITE_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(FINITE : ((Unit) -> Bool) -> Bool)((UNIV : (Unit) -> Bool)) && (FINITE : ((Tybit0[A]) -> Bool) -> Bool)((UNIV : (Tybit0[A]) -> Bool)) && (FINITE : ((Tybit1[A]) -> Bool) -> Bool)((UNIV : (Tybit1[A]) -> Bool))"),
       t191,
@@ -2494,12 +2218,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let finite_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_CLAUSES")
-
-///|
 /// `FINITE_CLAUSES`
 pub fn finite_clauses() -> @kernel.Thm {
-  finite_clauses_c.get()
+  thm_store.get("FINITE_CLAUSES")
 }
 
 ///|
@@ -2708,99 +2429,81 @@ pub fn dimindex_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// DIMINDEX_2
 fn step_70() -> Unit raise {
   let t208 = @tactics.then_tac(dimindex_tac, @tactics.refl_tac)
-  dimindex_2_c.set(
+  thm_store.set("DIMINDEX_2",
     @tactics.prove(@term_syntax.parse_term("(dimindex : ((2) -> Bool) -> Num)((UNIV : (2) -> Bool)) == 2"), t208),
   )
 }
 
 ///|
-let dimindex_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_2")
-
-///|
 /// `DIMINDEX_2`
 pub fn dimindex_2() -> @kernel.Thm {
-  dimindex_2_c.get()
+  thm_store.get("DIMINDEX_2")
 }
 
 ///|
 /// DIMINDEX_3
 fn step_71() -> Unit raise {
   let t209 = @tactics.then_tac(dimindex_tac, @tactics.refl_tac)
-  dimindex_3_c.set(
+  thm_store.set("DIMINDEX_3",
     @tactics.prove(@term_syntax.parse_term("(dimindex : ((3) -> Bool) -> Num)((UNIV : (3) -> Bool)) == 3"), t209),
   )
 }
 
 ///|
-let dimindex_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_3")
-
-///|
 /// `DIMINDEX_3`
 pub fn dimindex_3() -> @kernel.Thm {
-  dimindex_3_c.get()
+  thm_store.get("DIMINDEX_3")
 }
 
 ///|
 /// DIMINDEX_4
 fn step_72() -> Unit raise {
   let t210 = @tactics.then_tac(dimindex_tac, @tactics.refl_tac)
-  dimindex_4_c.set(
+  thm_store.set("DIMINDEX_4",
     @tactics.prove(@term_syntax.parse_term("(dimindex : ((4) -> Bool) -> Num)((UNIV : (4) -> Bool)) == 4"), t210),
   )
 }
 
 ///|
-let dimindex_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_4")
-
-///|
 /// `DIMINDEX_4`
 pub fn dimindex_4() -> @kernel.Thm {
-  dimindex_4_c.get()
+  thm_store.get("DIMINDEX_4")
 }
 
 ///|
 /// HAS_SIZE_2
 fn step_73() -> Unit raise {
-  has_size_2_c.set(has_size_dimindex_rule(@term_syntax.parse_type("2")))
+  thm_store.set("HAS_SIZE_2", has_size_dimindex_rule(@term_syntax.parse_type("2")))
 }
-
-///|
-let has_size_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_2")
 
 ///|
 /// `HAS_SIZE_2`
 pub fn has_size_2() -> @kernel.Thm {
-  has_size_2_c.get()
+  thm_store.get("HAS_SIZE_2")
 }
 
 ///|
 /// HAS_SIZE_3
 fn step_74() -> Unit raise {
-  has_size_3_c.set(has_size_dimindex_rule(@term_syntax.parse_type("3")))
+  thm_store.set("HAS_SIZE_3", has_size_dimindex_rule(@term_syntax.parse_type("3")))
 }
-
-///|
-let has_size_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_3")
 
 ///|
 /// `HAS_SIZE_3`
 pub fn has_size_3() -> @kernel.Thm {
-  has_size_3_c.get()
+  thm_store.get("HAS_SIZE_3")
 }
 
 ///|
 /// HAS_SIZE_4
 fn step_75() -> Unit raise {
-  has_size_4_c.set(has_size_dimindex_rule(@term_syntax.parse_type("4")))
+  thm_store.set("HAS_SIZE_4", has_size_dimindex_rule(@term_syntax.parse_type("4")))
 }
-
-///|
-let has_size_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_4")
 
 ///|
 /// `HAS_SIZE_4`
 pub fn has_size_4() -> @kernel.Thm {
-  has_size_4_c.get()
+  thm_store.get("HAS_SIZE_4")
 }
 
 ///|
@@ -3044,7 +2747,7 @@ fn step_76() -> Unit raise {
     ),
     t237,
   )
-  finite_cart_c.set(
+  thm_store.set("FINITE_CART",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num, A) -> Bool, (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (FINITE : ((A) -> Bool) -> Bool)({(x : A) | P(i, x)})) → (FINITE : ((Cart[A, N]) -> Bool) -> Bool)({(v : Cart[A, N]) | ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → P(i, (op_dollar : (Cart[A, N], Num) -> A)(v, i))})"),
       t238,
@@ -3053,12 +2756,9 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let finite_cart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_CART")
-
-///|
 /// `FINITE_CART`
 pub fn finite_cart() -> @kernel.Thm {
-  finite_cart_c.get()
+  thm_store.get("FINITE_CART")
 }
 
 ///|
@@ -3262,7 +2962,7 @@ fn step_77() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t242),
     t258,
   )
-  has_size_cart_univ_c.set(
+  thm_store.set("HAS_SIZE_CART_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, (HAS_SIZE : ((A) -> Bool, Num) -> Bool)((UNIV : (A) -> Bool), m) → (HAS_SIZE : ((Cart[A, N]) -> Bool, Num) -> Bool)((UNIV : (Cart[A, N]) -> Bool), EXP(m, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"),
       t259,
@@ -3271,14 +2971,9 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-let has_size_cart_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_CART_UNIV",
-)
-
-///|
 /// `HAS_SIZE_CART_UNIV`
 pub fn has_size_cart_univ() -> @kernel.Thm {
-  has_size_cart_univ_c.get()
+  thm_store.get("HAS_SIZE_CART_UNIV")
 }
 
 ///|
@@ -3287,7 +2982,7 @@ fn step_78() -> Unit raise {
   let t260 = @meson.meson_tac(
     @list.List([has_size_cart_univ(), @sets.has_size()]),
   )
-  card_cart_univ_c.set(
+  thm_store.set("CARD_CART_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("(FINITE : ((A) -> Bool) -> Bool)((UNIV : (A) -> Bool)) → (CARD : ((Cart[A, N]) -> Bool) -> Num)((UNIV : (Cart[A, N]) -> Bool)) == EXP((CARD : ((A) -> Bool) -> Num)((UNIV : (A) -> Bool)), (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"),
       t260,
@@ -3296,12 +2991,9 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-let card_cart_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_CART_UNIV")
-
-///|
 /// `CARD_CART_UNIV`
 pub fn card_cart_univ() -> @kernel.Thm {
-  card_cart_univ_c.get()
+  thm_store.get("CARD_CART_UNIV")
 }
 
 ///|
@@ -3310,26 +3002,21 @@ fn step_79() -> Unit raise {
   let t261 = @meson.meson_tac(
     @list.List([has_size_cart_univ(), @sets.has_size()]),
   )
-  finite_cart_univ_c.set(
+  thm_store.set("FINITE_CART_UNIV",
     @tactics.prove(@term_syntax.parse_term("(FINITE : ((A) -> Bool) -> Bool)((UNIV : (A) -> Bool)) → (FINITE : ((Cart[A, N]) -> Bool) -> Bool)((UNIV : (Cart[A, N]) -> Bool))"), t261),
   )
 }
 
 ///|
-let finite_cart_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_CART_UNIV",
-)
-
-///|
 /// `FINITE_CART_UNIV`
 pub fn finite_cart_univ() -> @kernel.Thm {
-  finite_cart_univ_c.get()
+  thm_store.get("FINITE_CART_UNIV")
 }
 
 ///|
 /// vector
 fn step_80() -> Unit raise {
-  vector_c.set(
+  thm_store.set("vector",
     @pair.new_definition(
       @term_syntax.parse_term("(vector : (List[A]) -> Cart[A, N])((l : List[A])) == lambda((i : Num) => EL(i - 1, l))"),
     ),
@@ -3337,12 +3024,9 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-let vector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("vector")
-
-///|
 /// `vector`
 pub fn vector() -> @kernel.Thm {
-  vector_c.get()
+  thm_store.get("vector")
 }
 
 ///|
@@ -3360,7 +3044,7 @@ fn step_81() -> Unit raise {
     ),
     t262,
   )
-  in_elim_pastecart_thm_c.set(
+  thm_store.set("IN_ELIM_PASTECART_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Cart[A, M], Cart[A, N]) -> Bool, ∀ a : Cart[A, M], ∀ b : Cart[A, N], IN(pastecart(a, b), {pastecart((x : Cart[A, M]), (y : Cart[A, N])) | P(x, y)}) == P(a, b)"),
       t263,
@@ -3369,14 +3053,9 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-let in_elim_pastecart_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_ELIM_PASTECART_THM",
-)
-
-///|
 /// `IN_ELIM_PASTECART_THM`
 pub fn in_elim_pastecart_thm() -> @kernel.Thm {
-  in_elim_pastecart_thm_c.get()
+  thm_store.get("IN_ELIM_PASTECART_THM")
 }
 
 ///|
@@ -3388,7 +3067,7 @@ fn step_82() -> Unit {
 ///|
 /// PCROSS
 fn step_83() -> Unit raise {
-  pcross_c.set(
+  thm_store.set("PCROSS",
     @pair.new_definition(
       @term_syntax.parse_term("(PCROSS : ((Cart[A, M]) -> Bool, (Cart[A, N]) -> Bool, Cart[A, Finite_sum[M, N]]) -> Bool)((s : (Cart[A, M]) -> Bool), (t : (Cart[A, N]) -> Bool)) == {pastecart((x : Cart[A, M]), (y : Cart[A, N])) | IN(x, s) && IN(y, t)}"),
     ),
@@ -3396,19 +3075,16 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-let pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PCROSS")
-
-///|
 /// `PCROSS`
 pub fn pcross() -> @kernel.Thm {
-  pcross_c.get()
+  thm_store.get("PCROSS")
 }
 
 ///|
 /// FORALL_IN_PCROSS
 fn step_84() -> Unit raise {
   let t264 = @simp.rewrite_tac(@list.List([pcross(), @sets.forall_in_gspec()]))
-  forall_in_pcross_c.set(
+  thm_store.set("FORALL_IN_PCROSS",
     @tactics.prove(
       @term_syntax.parse_term("(∀ z : Cart[A, Finite_sum[M, N]], IN(z, PCROSS((s : (Cart[A, M]) -> Bool), (t : (Cart[A, N]) -> Bool))) → (P : (Cart[A, Finite_sum[M, N]]) -> Bool)(z)) == (∀ x : Cart[A, M], ∀ y : Cart[A, N], IN(x, s) && IN(y, t) → P(pastecart(x, y)))"),
       t264,
@@ -3417,14 +3093,9 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-let forall_in_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FORALL_IN_PCROSS",
-)
-
-///|
 /// `FORALL_IN_PCROSS`
 pub fn forall_in_pcross() -> @kernel.Thm {
-  forall_in_pcross_c.get()
+  thm_store.get("FORALL_IN_PCROSS")
 }
 
 ///|
@@ -3433,7 +3104,7 @@ fn step_85() -> Unit raise {
   let t265 = @simp.rewrite_tac(
     @list.List([pcross(), @sets.exists_in_gspec(), @theorems.conj_assoc()]),
   )
-  exists_in_pcross_c.set(
+  thm_store.set("EXISTS_IN_PCROSS",
     @tactics.prove(
       @term_syntax.parse_term("(∃ z : Cart[A, Finite_sum[M, N]], IN(z, PCROSS((s : (Cart[A, M]) -> Bool), (t : (Cart[A, N]) -> Bool))) && (P : (Cart[A, Finite_sum[M, N]]) -> Bool)(z)) == (∃ x : Cart[A, M], ∃ y : Cart[A, N], IN(x, s) && IN(y, t) && P(pastecart(x, y)))"),
       t265,
@@ -3442,21 +3113,16 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let exists_in_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EXISTS_IN_PCROSS",
-)
-
-///|
 /// `EXISTS_IN_PCROSS`
 pub fn exists_in_pcross() -> @kernel.Thm {
-  exists_in_pcross_c.get()
+  thm_store.get("EXISTS_IN_PCROSS")
 }
 
 ///|
 /// PASTECART_IN_PCROSS
 fn step_86() -> Unit raise {
   let t266 = @simp.rewrite_tac(@list.List([pcross(), in_elim_pastecart_thm()]))
-  pastecart_in_pcross_c.set(
+  thm_store.set("PASTECART_IN_PCROSS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, ∀ x : Cart[A, M], ∀ y : Cart[A, N], IN(pastecart(x, y), PCROSS(s, t)) == (IN(x, s) && IN(y, t))"),
       t266,
@@ -3465,14 +3131,9 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-let pastecart_in_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PASTECART_IN_PCROSS",
-)
-
-///|
 /// `PASTECART_IN_PCROSS`
 pub fn pastecart_in_pcross() -> @kernel.Thm {
-  pastecart_in_pcross_c.get()
+  thm_store.get("PASTECART_IN_PCROSS")
 }
 
 ///|
@@ -3480,7 +3141,7 @@ pub fn pastecart_in_pcross() -> @kernel.Thm {
 fn step_87() -> Unit raise {
   let t267 = @sets.set_tac(@list.List([]))
   let t268 = @tactics.then_tac(@simp.rewrite_tac(@list.List([pcross()])), t267)
-  pcross_eq_empty_c.set(
+  thm_store.set("PCROSS_EQ_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, (PCROSS(s, t) == {}) == (s == {} || t == {})"),
       t268,
@@ -3489,21 +3150,16 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-let pcross_eq_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PCROSS_EQ_EMPTY",
-)
-
-///|
 /// `PCROSS_EQ_EMPTY`
 pub fn pcross_eq_empty() -> @kernel.Thm {
-  pcross_eq_empty_c.get()
+  thm_store.get("PCROSS_EQ_EMPTY")
 }
 
 ///|
 /// PCROSS_EMPTY
 fn step_88() -> Unit raise {
   let t269 = @simp.rewrite_tac(@list.List([pcross_eq_empty()]))
-  pcross_empty_c.set(
+  thm_store.set("PCROSS_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("(∀ s : (Cart[A, M]) -> Bool, (PCROSS : ((Cart[A, M]) -> Bool, (Cart[A, N]) -> Bool, Cart[A, Finite_sum[M, N]]) -> Bool)(s, ({} : (Cart[A, N]) -> Bool)) == ({} : (Cart[A, Finite_sum[M, N]]) -> Bool)) && (∀ t : (Cart[A, N]) -> Bool, (PCROSS : ((Cart[A, M]) -> Bool, (Cart[A, N]) -> Bool, Cart[A, Finite_sum[M, N]]) -> Bool)(({} : (Cart[A, M]) -> Bool), t) == ({} : (Cart[A, Finite_sum[M, N]]) -> Bool))"),
       t269,
@@ -3512,12 +3168,9 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-let pcross_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PCROSS_EMPTY")
-
-///|
 /// `PCROSS_EMPTY`
 pub fn pcross_empty() -> @kernel.Thm {
-  pcross_empty_c.get()
+  thm_store.get("PCROSS_EMPTY")
 }
 
 ///|
@@ -3532,7 +3185,7 @@ fn step_89() -> Unit raise {
       pastecart_inj(),
     ]),
   )
-  pcross_sing_c.set(
+  thm_store.set("PCROSS_SING",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Cart[A, M], ∀ y : Cart[A, N], PCROSS({x}, {y}) == {pastecart(x, y)}"),
       t270,
@@ -3541,12 +3194,9 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let pcross_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PCROSS_SING")
-
-///|
 /// `PCROSS_SING`
 pub fn pcross_sing() -> @kernel.Thm {
-  pcross_sing_c.get()
+  thm_store.get("PCROSS_SING")
 }
 
 ///|
@@ -3567,7 +3217,7 @@ fn step_90() -> Unit raise {
     ),
     t271,
   )
-  subset_pcross_c.set(
+  thm_store.set("SUBSET_PCROSS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, ∀ s' : (Cart[A, M]) -> Bool, ∀ t' : (Cart[A, N]) -> Bool, SUBSET(PCROSS(s, t), PCROSS(s', t')) == (s == {} || t == {} || SUBSET(s, s') && SUBSET(t, t'))"),
       t272,
@@ -3576,19 +3226,16 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-let subset_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_PCROSS")
-
-///|
 /// `SUBSET_PCROSS`
 pub fn subset_pcross() -> @kernel.Thm {
-  subset_pcross_c.get()
+  thm_store.get("SUBSET_PCROSS")
 }
 
 ///|
 /// PCROSS_MONO
 fn step_91() -> Unit raise {
   let t273 = @simp.simp_tac(@list.List([subset_pcross()]))
-  pcross_mono_c.set(
+  thm_store.set("PCROSS_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, ∀ s' : (Cart[A, M]) -> Bool, ∀ t' : (Cart[A, N]) -> Bool, SUBSET(s, s') && SUBSET(t, t') → SUBSET(PCROSS(s, t), PCROSS(s', t'))"),
       t273,
@@ -3597,12 +3244,9 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-let pcross_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PCROSS_MONO")
-
-///|
 /// `PCROSS_MONO`
 pub fn pcross_mono() -> @kernel.Thm {
-  pcross_mono_c.get()
+  thm_store.get("PCROSS_MONO")
 }
 
 ///|
@@ -3615,7 +3259,7 @@ fn step_92() -> Unit raise {
     ),
     t274,
   )
-  pcross_eq_c.set(
+  thm_store.set("PCROSS_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ s' : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ t' : (Cart[Real, N]) -> Bool, (PCROSS(s, t) == PCROSS(s', t')) == ((s == {} || t == {}) && (s' == {} || t' == {}) || s == s' && t == t')"),
       t275,
@@ -3624,12 +3268,9 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-let pcross_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PCROSS_EQ")
-
-///|
 /// `PCROSS_EQ`
 pub fn pcross_eq() -> @kernel.Thm {
-  pcross_eq_c.get()
+  thm_store.get("PCROSS_EQ")
 }
 
 ///|
@@ -3643,7 +3284,7 @@ fn step_93() -> Unit raise {
       @sets.in_univ(),
     ]),
   )
-  univ_pcross_univ_c.set(
+  thm_store.set("UNIV_PCROSS_UNIV",
     @tactics.prove(
       @term_syntax.parse_term("(PCROSS : ((Cart[A, M]) -> Bool, (Cart[A, N]) -> Bool, Cart[A, Finite_sum[M, N]]) -> Bool)((UNIV : (Cart[A, M]) -> Bool), (UNIV : (Cart[A, N]) -> Bool)) == (UNIV : (Cart[A, Finite_sum[M, N]]) -> Bool)"),
       t276,
@@ -3652,14 +3293,9 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let univ_pcross_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "UNIV_PCROSS_UNIV",
-)
-
-///|
 /// `UNIV_PCROSS_UNIV`
 pub fn univ_pcross_univ() -> @kernel.Thm {
-  univ_pcross_univ_c.get()
+  thm_store.get("UNIV_PCROSS_UNIV")
 }
 
 ///|
@@ -3784,7 +3420,7 @@ fn step_94() -> Unit raise {
     ),
     t291,
   )
-  has_size_pcross_c.set(
+  thm_store.set("HAS_SIZE_PCROSS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE(PCROSS(s, t), m * n)"),
       t292,
@@ -3793,14 +3429,9 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-let has_size_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_PCROSS",
-)
-
-///|
 /// `HAS_SIZE_PCROSS`
 pub fn has_size_pcross() -> @kernel.Thm {
-  has_size_pcross_c.get()
+  thm_store.get("HAS_SIZE_PCROSS")
 }
 
 ///|
@@ -3811,7 +3442,7 @@ fn step_95() -> Unit raise {
       @simp.rewrite_rule(@list.List([@sets.has_size()]))(has_size_pcross()),
     ]),
   )
-  finite_pcross_c.set(
+  thm_store.set("FINITE_PCROSS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, FINITE(s) && FINITE(t) → FINITE(PCROSS(s, t))"),
       t293,
@@ -3820,12 +3451,9 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-let finite_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PCROSS")
-
-///|
 /// `FINITE_PCROSS`
 pub fn finite_pcross() -> @kernel.Thm {
-  finite_pcross_c.get()
+  thm_store.get("FINITE_PCROSS")
 }
 
 ///|
@@ -3894,7 +3522,7 @@ fn step_96() -> Unit raise {
     ),
     t304,
   )
-  finite_pcross_eq_c.set(
+  thm_store.set("FINITE_PCROSS_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, FINITE(PCROSS(s, t)) == (s == {} || t == {} || FINITE(s) && FINITE(t))"),
       t305,
@@ -3903,14 +3531,9 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-let finite_pcross_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_PCROSS_EQ",
-)
-
-///|
 /// `FINITE_PCROSS_EQ`
 pub fn finite_pcross_eq() -> @kernel.Thm {
-  finite_pcross_eq_c.get()
+  thm_store.get("FINITE_PCROSS_EQ")
 }
 
 ///|
@@ -3946,7 +3569,7 @@ fn step_97() -> Unit raise {
     ),
     t310,
   )
-  image_fstcart_pcross_c.set(
+  thm_store.set("IMAGE_FSTCART_PCROSS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, IMAGE(fstcart, PCROSS(s, t)) == (if t == {} { {} } else { s })"),
       t311,
@@ -3955,14 +3578,9 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-let image_fstcart_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IMAGE_FSTCART_PCROSS",
-)
-
-///|
 /// `IMAGE_FSTCART_PCROSS`
 pub fn image_fstcart_pcross() -> @kernel.Thm {
-  image_fstcart_pcross_c.get()
+  thm_store.get("IMAGE_FSTCART_PCROSS")
 }
 
 ///|
@@ -3998,7 +3616,7 @@ fn step_98() -> Unit raise {
     ),
     t316,
   )
-  image_sndcart_pcross_c.set(
+  thm_store.set("IMAGE_SNDCART_PCROSS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, IMAGE(sndcart, PCROSS(s, t)) == (if s == {} { {} } else { t })"),
       t317,
@@ -4007,14 +3625,9 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-let image_sndcart_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IMAGE_SNDCART_PCROSS",
-)
-
-///|
 /// `IMAGE_SNDCART_PCROSS`
 pub fn image_sndcart_pcross() -> @kernel.Thm {
-  image_sndcart_pcross_c.get()
+  thm_store.get("IMAGE_SNDCART_PCROSS")
 }
 
 ///|
@@ -4036,7 +3649,7 @@ fn step_99() -> Unit raise {
     ),
     t319,
   )
-  pcross_inter_c.set(
+  thm_store.set("PCROSS_INTER",
     @tactics.prove(
       @term_syntax.parse_term("(∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, ∀ u : (Cart[A, N]) -> Bool, PCROSS(s, INTER(t, u)) == INTER(PCROSS(s, t), PCROSS(s, u))) && (∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, M]) -> Bool, ∀ u : (Cart[A, N]) -> Bool, PCROSS(INTER(s, t), u) == INTER(PCROSS(s, u), PCROSS(t, u)))"),
       t320,
@@ -4045,12 +3658,9 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-let pcross_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PCROSS_INTER")
-
-///|
 /// `PCROSS_INTER`
 pub fn pcross_inter() -> @kernel.Thm {
-  pcross_inter_c.get()
+  thm_store.get("PCROSS_INTER")
 }
 
 ///|
@@ -4072,7 +3682,7 @@ fn step_100() -> Unit raise {
     ),
     t322,
   )
-  pcross_union_c.set(
+  thm_store.set("PCROSS_UNION",
     @tactics.prove(
       @term_syntax.parse_term("(∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, ∀ u : (Cart[A, N]) -> Bool, PCROSS(s, UNION(t, u)) == UNION(PCROSS(s, t), PCROSS(s, u))) && (∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, M]) -> Bool, ∀ u : (Cart[A, N]) -> Bool, PCROSS(UNION(s, t), u) == UNION(PCROSS(s, u), PCROSS(t, u)))"),
       t323,
@@ -4081,12 +3691,9 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-let pcross_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PCROSS_UNION")
-
-///|
 /// `PCROSS_UNION`
 pub fn pcross_union() -> @kernel.Thm {
-  pcross_union_c.get()
+  thm_store.get("PCROSS_UNION")
 }
 
 ///|
@@ -4108,7 +3715,7 @@ fn step_101() -> Unit raise {
     ),
     t325,
   )
-  pcross_diff_c.set(
+  thm_store.set("PCROSS_DIFF",
     @tactics.prove(
       @term_syntax.parse_term("(∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, ∀ u : (Cart[A, N]) -> Bool, PCROSS(s, DIFF(t, u)) == DIFF(PCROSS(s, t), PCROSS(s, u))) && (∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, M]) -> Bool, ∀ u : (Cart[A, N]) -> Bool, PCROSS(DIFF(s, t), u) == DIFF(PCROSS(s, u), PCROSS(t, u)))"),
       t326,
@@ -4117,12 +3724,9 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-let pcross_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PCROSS_DIFF")
-
-///|
 /// `PCROSS_DIFF`
 pub fn pcross_diff() -> @kernel.Thm {
-  pcross_diff_c.get()
+  thm_store.get("PCROSS_DIFF")
 }
 
 ///|
@@ -4140,7 +3744,7 @@ fn step_102() -> Unit raise {
     ),
     t327,
   )
-  inter_pcross_c.set(
+  thm_store.set("INTER_PCROSS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[A, M]) -> Bool, ∀ s' : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, ∀ t' : (Cart[A, N]) -> Bool, INTER(PCROSS(s, t), PCROSS(s', t')) == PCROSS(INTER(s, s'), INTER(t, t'))"),
       t328,
@@ -4149,32 +3753,21 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-let inter_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTER_PCROSS")
-
-///|
 /// `INTER_PCROSS`
 pub fn inter_pcross() -> @kernel.Thm {
-  inter_pcross_c.get()
+  thm_store.get("INTER_PCROSS")
 }
-
-///|
-let pcross_unions_unions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PCROSS_UNIONS_UNIONS",
-)
 
 ///|
 /// `PCROSS_UNIONS_UNIONS`
 pub fn pcross_unions_unions() -> @kernel.Thm {
-  pcross_unions_unions_c.get()
+  thm_store.get("PCROSS_UNIONS_UNIONS")
 }
-
-///|
-let pcross_unions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PCROSS_UNIONS")
 
 ///|
 /// `PCROSS_UNIONS`
 pub fn pcross_unions() -> @kernel.Thm {
-  pcross_unions_c.get()
+  thm_store.get("PCROSS_UNIONS")
 }
 
 ///|
@@ -4225,28 +3818,20 @@ fn step_103() -> Unit raise {
       @tactics.prove(x329.0, x329.1)
     })(t332),
   )
-  pcross_unions_unions_c.set(pcross_unions_unions)
-  pcross_unions_c.set(pcross_unions)
+  thm_store.set("PCROSS_UNIONS_UNIONS", pcross_unions_unions)
+  thm_store.set("PCROSS_UNIONS", pcross_unions)
 }
-
-///|
-let pcross_inters_inters_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PCROSS_INTERS_INTERS",
-)
 
 ///|
 /// `PCROSS_INTERS_INTERS`
 pub fn pcross_inters_inters() -> @kernel.Thm {
-  pcross_inters_inters_c.get()
+  thm_store.get("PCROSS_INTERS_INTERS")
 }
-
-///|
-let pcross_inters_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PCROSS_INTERS")
 
 ///|
 /// `PCROSS_INTERS`
 pub fn pcross_inters() -> @kernel.Thm {
-  pcross_inters_c.get()
+  thm_store.get("PCROSS_INTERS")
 }
 
 ///|
@@ -4305,8 +3890,8 @@ fn step_104() -> Unit raise {
       @tactics.prove(x333.0, x333.1)
     })(t338),
   )
-  pcross_inters_inters_c.set(pcross_inters_inters)
-  pcross_inters_c.set(pcross_inters)
+  thm_store.set("PCROSS_INTERS_INTERS", pcross_inters_inters)
+  thm_store.set("PCROSS_INTERS", pcross_inters)
 }
 
 ///|
@@ -4315,7 +3900,7 @@ fn step_105() -> Unit raise {
   let t339 = @simp.rewrite_tac(
     @list.List([@sets.disjoint(), inter_pcross(), pcross_eq_empty()]),
   )
-  disjoint_pcross_c.set(
+  thm_store.set("DISJOINT_PCROSS",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Cart[A, M]) -> Bool, ∀ t : (Cart[A, N]) -> Bool, ∀ s' : (Cart[A, M]) -> Bool, ∀ t' : (Cart[A, N]) -> Bool, DISJOINT(PCROSS(s, t), PCROSS(s', t')) == (DISJOINT(s, s') || DISJOINT(t, t'))"),
       t339,
@@ -4324,14 +3909,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-let disjoint_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DISJOINT_PCROSS",
-)
-
-///|
 /// `DISJOINT_PCROSS`
 pub fn disjoint_pcross() -> @kernel.Thm {
-  disjoint_pcross_c.get()
+  thm_store.get("DISJOINT_PCROSS")
 }
 
 ///|

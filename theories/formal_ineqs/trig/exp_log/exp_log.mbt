@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/trig/exp_log.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/trig/exp_log")
+
+///|
 /// Formal_ineqs/trig/exp_log.hl:19
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -41,16 +44,13 @@ fn step_2() -> Unit raise {
   let t4 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("0"), t3, t2]), @series.real_infsum_offset()))
   let t1 = @simp.rewrite_tac(@list.List([@equal.gsym(@series.exp_infsum())]))
   let t29 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1), t4), t6), t7), @tactics.disch_tac), t8), t11), t13), t14), t19), t20), @tactics.conj_tac), t23), t24), t25), t26), t27), t28)
-  exp_pos_poly_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x → sum(op_dot_dot(0, n), (k : Num) => inv(real_of_num(FACT(k))) * pow(x, k)) <= exp(x)"), t29))
+  thm_store.set("exp_pos_poly_lower_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x → sum(op_dot_dot(0, n), (k : Num) => inv(real_of_num(FACT(k))) * pow(x, k)) <= exp(x)"), t29))
 }
-
-///|
-let exp_pos_poly_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_pos_poly_lower_bound")
 
 ///|
 /// `Exp_log.exp_pos_poly_lower_bound`
 pub fn exp_pos_poly_lower_bound() -> @kernel.Thm {
-  exp_pos_poly_lower_bound_c.get()
+  thm_store.get("exp_pos_poly_lower_bound")
 }
 
 ///|
@@ -60,16 +60,13 @@ fn step_3() -> Unit raise {
   let t30 = @term_syntax.parse_term("0")
   let t31 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(x : Real)"), t30]), exp_pos_poly_lower_bound()))
   let t33 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t31), t32)
-  exp_ge1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x → real_of_num(1) <= exp(x)"), t33))
+  thm_store.set("exp_ge1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x → real_of_num(1) <= exp(x)"), t33))
 }
-
-///|
-let exp_ge1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_ge1")
 
 ///|
 /// `Exp_log.exp_ge1`
 pub fn exp_ge1() -> @kernel.Thm {
-  exp_ge1_c.get()
+  thm_store.get("exp_ge1")
 }
 
 ///|
@@ -79,16 +76,13 @@ fn step_4() -> Unit raise {
   let t35 = @tactics.match_mp_tac(@real.real_inv_le_1())
   let t34 = @simp.rewrite_tac(@list.List([@transcendentals.real_exp_neg()]))
   let t37 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t34), t35), t36)
-  neg_exp_le1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x → exp(-x) <= real_of_num(1)"), t37))
+  thm_store.set("neg_exp_le1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x → exp(-x) <= real_of_num(1)"), t37))
 }
-
-///|
-let neg_exp_le1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("neg_exp_le1")
 
 ///|
 /// `Exp_log.neg_exp_le1`
 pub fn neg_exp_le1() -> @kernel.Thm {
-  neg_exp_le1_c.get()
+  thm_store.get("neg_exp_le1")
 }
 
 ///|
@@ -104,16 +98,13 @@ fn step_5() -> Unit raise {
     }
   })
   let t45 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("-(x : Real)"), @series.exp_series()))), t41), t43), t44)
-  neg_exp_series_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_sums((k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k), exp(-x), from(0))"), t45))
+  thm_store.set("neg_exp_series", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_sums((k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k), exp(-x), from(0))"), t45))
 }
-
-///|
-let neg_exp_series_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("neg_exp_series")
 
 ///|
 /// `Exp_log.neg_exp_series`
 pub fn neg_exp_series() -> @kernel.Thm {
-  neg_exp_series_c.get()
+  thm_store.get("neg_exp_series")
 }
 
 ///|
@@ -122,16 +113,13 @@ fn step_6() -> Unit raise {
   let t47 = @simp.rewrite_tac(@list.List([]))
   let t46 = @bool.spec_all(neg_exp_series())
   let t48 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@drule.match_mp(@realanalysis.real_infsum_unique())(t46))), t47)
-  neg_exp_infsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_infsum(from(0), (k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k)) == exp(-x)"), t48))
+  thm_store.set("neg_exp_infsum", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_infsum(from(0), (k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k)) == exp(-x)"), t48))
 }
-
-///|
-let neg_exp_infsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("neg_exp_infsum")
 
 ///|
 /// `Exp_log.neg_exp_infsum`
 pub fn neg_exp_infsum() -> @kernel.Thm {
-  neg_exp_infsum_c.get()
+  thm_store.get("neg_exp_infsum")
 }
 
 ///|
@@ -141,16 +129,13 @@ fn step_7() -> Unit raise {
   let t50 = @tactics.match_mp_tac(@arith.le_mult2())
   let t49 = @simp.once_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((a : Num) <= (b : Num)) == (a * 1 <= b)"))]))
   let t52 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.fact(), @calc_num.arith_le()]))), t49), t50), t51)
-  n_le_fact_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, n <= FACT(n)"), t52))
+  thm_store.set("n_le_fact", @tactics.prove(@term_syntax.parse_term("∀ n : Num, n <= FACT(n)"), t52))
 }
-
-///|
-let n_le_fact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("n_le_fact")
 
 ///|
 /// `Exp_log.n_le_fact`
 pub fn n_le_fact() -> @kernel.Thm {
-  n_le_fact_c.get()
+  thm_store.get("n_le_fact")
 }
 
 ///|
@@ -193,16 +178,13 @@ fn step_8() -> Unit raise {
   let t53 = @tactics.match_mp_tac(@real.real_le_mul2())
   let t88 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@real.real_abs_mul()])), t53), t54), @tactics.conj_tac), t60), t61), t62), @int.asm_arith_tac), t87, t86])
   let t89 = @tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t88)
-  exp_alt_sign_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x && x <= real_of_num(1) → (∀ k : Num, abs(pow(-real_of_num(1), k + 1) / real_of_num(FACT(k + 1)) * pow(x, k + 1)) <= abs(pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k)) && pow(-real_of_num(1), k + 1) / real_of_num(FACT(k + 1)) * pow(x, k + 1) * (pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k)) <= real_of_num(0)) && op_minus_minus_minus_gt((k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k), real_of_num(0), sequentially)"), t89))
+  thm_store.set("exp_alt_sign_lemma", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x && x <= real_of_num(1) → (∀ k : Num, abs(pow(-real_of_num(1), k + 1) / real_of_num(FACT(k + 1)) * pow(x, k + 1)) <= abs(pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k)) && pow(-real_of_num(1), k + 1) / real_of_num(FACT(k + 1)) * pow(x, k + 1) * (pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k)) <= real_of_num(0)) && op_minus_minus_minus_gt((k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k), real_of_num(0), sequentially)"), t89))
 }
-
-///|
-let exp_alt_sign_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_alt_sign_lemma")
 
 ///|
 /// `Exp_log.exp_alt_sign_lemma`
 pub fn exp_alt_sign_lemma() -> @kernel.Thm {
-  exp_alt_sign_lemma_c.get()
+  thm_store.get("exp_alt_sign_lemma")
 }
 
 ///|
@@ -253,16 +235,13 @@ fn step_9() -> Unit raise {
   let t91 = @simp.abbrev_tac(@term_syntax.parse_term("(f : (Num) -> Real) == ((k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow((x : Real), k))"))
   let t90 = @tactics.repeat_tac(@tactics.strip_tac)
   let t127 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.even_exists()])), t90), t91), t92), t98), t101), @tactics.ants_tac), t104), t105), t106), t110), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t114), t115), t116), t120), t125), t126), @calc_rat.real_arith_tac)
-  exp_neg_poly_upper_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && x <= real_of_num(1) && EVEN(n) → exp(-x) <= sum(op_dot_dot(0, n), (k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k))"), t127))
+  thm_store.set("exp_neg_poly_upper_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && x <= real_of_num(1) && EVEN(n) → exp(-x) <= sum(op_dot_dot(0, n), (k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k))"), t127))
 }
-
-///|
-let exp_neg_poly_upper_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_neg_poly_upper_bound")
 
 ///|
 /// `Exp_log.exp_neg_poly_upper_bound`
 pub fn exp_neg_poly_upper_bound() -> @kernel.Thm {
-  exp_neg_poly_upper_bound_c.get()
+  thm_store.get("exp_neg_poly_upper_bound")
 }
 
 ///|
@@ -291,16 +270,13 @@ fn step_10() -> Unit raise {
   let t129 = @simp.abbrev_tac(@term_syntax.parse_term("(f : (Num) -> Real) == ((k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow((x : Real), k))"))
   let t128 = @tactics.repeat_tac(@tactics.strip_tac)
   let t148 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.odd_exists()])), t128), t129), t132), @tactics.ants_tac), t134), t135), t136), t137), t141), t146), t147), @calc_rat.real_arith_tac)
-  exp_neg_poly_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && x <= real_of_num(1) && ODD(n) → sum(op_dot_dot(0, n), (k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k)) <= exp(-x)"), t148))
+  thm_store.set("exp_neg_poly_lower_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && x <= real_of_num(1) && ODD(n) → sum(op_dot_dot(0, n), (k : Num) => pow(-real_of_num(1), k) / real_of_num(FACT(k)) * pow(x, k)) <= exp(-x)"), t148))
 }
-
-///|
-let exp_neg_poly_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_neg_poly_lower_bound")
 
 ///|
 /// `Exp_log.exp_neg_poly_lower_bound`
 pub fn exp_neg_poly_lower_bound() -> @kernel.Thm {
-  exp_neg_poly_lower_bound_c.get()
+  thm_store.get("exp_neg_poly_lower_bound")
 }
 
 ///|
@@ -317,16 +293,13 @@ fn step_11() -> Unit raise {
   let t149 = @calc_rat.real_arith(@term_syntax.parse_term("(a : Real) * ((b : Real) / a) == b * (a / a)"))
   let t150 = @simp.rewrite_tac(@list.List([@equal.gsym(@transcendentals.real_exp_n()), t149]))
   let t157 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t150), t154), t155), t156)
-  exp_reduce_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ k : Num, 0 < k → pow(exp(x / real_of_num(k)), k) == exp(x)"), t157))
+  thm_store.set("exp_reduce", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ k : Num, 0 < k → pow(exp(x / real_of_num(k)), k) == exp(x)"), t157))
 }
-
-///|
-let exp_reduce_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_reduce")
 
 ///|
 /// `Exp_log.exp_reduce`
 pub fn exp_reduce() -> @kernel.Thm {
-  exp_reduce_c.get()
+  thm_store.get("exp_reduce")
 }
 
 ///|
@@ -335,16 +308,13 @@ fn step_12() -> Unit raise {
   let t159 = @simp.rewrite_tac(@list.List([@equal.gsym(@transcendentals.real_exp_neg()), @calc_int.real_neg_neg()]))
   let t158 = @simp.asm_simp_tac(@list.List([exp_reduce()]))
   let t160 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t158), t159)
-  exp_full_reduce_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ k : Num, 0 < k → inv(pow(exp(-x / real_of_num(k)), k)) == exp(x)"), t160))
+  thm_store.set("exp_full_reduce", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ k : Num, 0 < k → inv(pow(exp(-x / real_of_num(k)), k)) == exp(x)"), t160))
 }
-
-///|
-let exp_full_reduce_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_full_reduce")
 
 ///|
 /// `Exp_log.exp_full_reduce`
 pub fn exp_full_reduce() -> @kernel.Thm {
-  exp_full_reduce_c.get()
+  thm_store.get("exp_full_reduce")
 }
 
 ///|
@@ -388,16 +358,13 @@ fn step_13() -> Unit raise {
   let t162 = @tactics.repeat_tac(@tactics.strip_tac)
   let t161 = @tactics.conv_tac(@pair.let_conv)
   let t198 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t161), t162), t197)
-  log_alt_sign_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x && x <= real_of_num(1) → LET((f : (Num) -> Real) => LET_END((∀ k : Num, abs(f(k + 1)) <= abs(f(k)) && f(k + 1) * f(k) <= real_of_num(0)) && op_minus_minus_minus_gt(f, real_of_num(0), sequentially)), (k : Num) => pow(-real_of_num(1), k) / real_of_num(k + 1) * pow(x, k + 1))"), t198))
+  thm_store.set("log_alt_sign_lemma", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x && x <= real_of_num(1) → LET((f : (Num) -> Real) => LET_END((∀ k : Num, abs(f(k + 1)) <= abs(f(k)) && f(k + 1) * f(k) <= real_of_num(0)) && op_minus_minus_minus_gt(f, real_of_num(0), sequentially)), (k : Num) => pow(-real_of_num(1), k) / real_of_num(k + 1) * pow(x, k + 1))"), t198))
 }
-
-///|
-let log_alt_sign_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("log_alt_sign_lemma")
 
 ///|
 /// `Exp_log.log_alt_sign_lemma`
 pub fn log_alt_sign_lemma() -> @kernel.Thm {
-  log_alt_sign_lemma_c.get()
+  thm_store.get("log_alt_sign_lemma")
 }
 
 ///|
@@ -458,16 +425,13 @@ fn step_14() -> Unit raise {
   let t200 = @simp.abbrev_tac(@term_syntax.parse_term("(f : (Num) -> Real) == ((k : Num) => pow(-real_of_num(1), k) / real_of_num(k + 1) * pow((x : Real), k + 1))"))
   let t199 = @tactics.repeat_tac(@tactics.strip_tac)
   let t245 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.even_exists()])), t199), t200), t204), t209), t210), t213), @tactics.ants_tac), t218), t221), t223), t227), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t231), t232), t233), t236), t237), t238), t239), t240), @tactics.conj_tac), t244)
-  log_poly_upper_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && x < real_of_num(1) && EVEN(n) && 0 < n → log(real_of_num(1) + x) <= x * sum(op_dot_dot(0, n), (k : Num) => pow(-real_of_num(1), k) / real_of_num(k + 1) * pow(x, k))"), t245))
+  thm_store.set("log_poly_upper_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && x < real_of_num(1) && EVEN(n) && 0 < n → log(real_of_num(1) + x) <= x * sum(op_dot_dot(0, n), (k : Num) => pow(-real_of_num(1), k) / real_of_num(k + 1) * pow(x, k))"), t245))
 }
-
-///|
-let log_poly_upper_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("log_poly_upper_bound")
 
 ///|
 /// `Exp_log.log_poly_upper_bound`
 pub fn log_poly_upper_bound() -> @kernel.Thm {
-  log_poly_upper_bound_c.get()
+  thm_store.get("log_poly_upper_bound")
 }
 
 ///|
@@ -516,16 +480,13 @@ fn step_15() -> Unit raise {
   let t247 = @simp.abbrev_tac(@term_syntax.parse_term("(f : (Num) -> Real) == ((k : Num) => pow(-real_of_num(1), k) / real_of_num(k + 1) * pow((x : Real), k + 1))"))
   let t246 = @tactics.repeat_tac(@tactics.strip_tac)
   let t284 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.odd_exists()])), t246), t247), t251), t256), t257), t260), @tactics.ants_tac), t265), t268), t270), t271), t274), t283), @calc_rat.real_arith_tac)
-  log_poly_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && x < real_of_num(1) && ODD(n) → x * sum(op_dot_dot(0, n), (k : Num) => pow(-real_of_num(1), k) / real_of_num(k + 1) * pow(x, k)) <= log(real_of_num(1) + x)"), t284))
+  thm_store.set("log_poly_lower_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, real_of_num(0) <= x && x < real_of_num(1) && ODD(n) → x * sum(op_dot_dot(0, n), (k : Num) => pow(-real_of_num(1), k) / real_of_num(k + 1) * pow(x, k)) <= log(real_of_num(1) + x)"), t284))
 }
-
-///|
-let log_poly_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("log_poly_lower_bound")
 
 ///|
 /// `Exp_log.log_poly_lower_bound`
 pub fn log_poly_lower_bound() -> @kernel.Thm {
-  log_poly_lower_bound_c.get()
+  thm_store.get("log_poly_lower_bound")
 }
 
 ///|
@@ -534,16 +495,13 @@ fn step_16() -> Unit raise {
   let t286 = @simp.asm_simp_tac(@list.List([@transcendentals.log_pow(), @calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) < real_of_num(2)"))]))
   let t285 = @simp.asm_simp_tac(@list.List([@transcendentals.log_mul(), @real.real_lt_pow2()]))
   let t287 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t285), t286)
-  log_reduce_pos_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ y : Real, real_of_num(0) < y → log(pow(real_of_num(2), k) * y) == real_of_num(k) * log(real_of_num(2)) + log(y)"), t287))
+  thm_store.set("log_reduce_pos_pow", @tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ y : Real, real_of_num(0) < y → log(pow(real_of_num(2), k) * y) == real_of_num(k) * log(real_of_num(2)) + log(y)"), t287))
 }
-
-///|
-let log_reduce_pos_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("log_reduce_pos_pow")
 
 ///|
 /// `Exp_log.log_reduce_pos_pow`
 pub fn log_reduce_pos_pow() -> @kernel.Thm {
-  log_reduce_pos_pow_c.get()
+  thm_store.get("log_reduce_pos_pow")
 }
 
 ///|
@@ -552,16 +510,13 @@ fn step_17() -> Unit raise {
   let t289 = @simp.asm_simp_tac(@list.List([@transcendentals.log_pow(), @calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) < real_of_num(2)"))]))
   let t288 = @simp.asm_simp_tac(@list.List([@transcendentals.log_div(), @real.real_lt_pow2()]))
   let t290 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t288), t289)
-  log_reduce_neg_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ y : Real, real_of_num(0) < y → log(y / pow(real_of_num(2), k)) == log(y) - real_of_num(k) * log(real_of_num(2))"), t290))
+  thm_store.set("log_reduce_neg_pow", @tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ y : Real, real_of_num(0) < y → log(y / pow(real_of_num(2), k)) == log(y) - real_of_num(k) * log(real_of_num(2))"), t290))
 }
-
-///|
-let log_reduce_neg_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("log_reduce_neg_pow")
 
 ///|
 /// `Exp_log.log_reduce_neg_pow`
 pub fn log_reduce_neg_pow() -> @kernel.Thm {
-  log_reduce_neg_pow_c.get()
+  thm_store.get("log_reduce_neg_pow")
 }
 
 ///|

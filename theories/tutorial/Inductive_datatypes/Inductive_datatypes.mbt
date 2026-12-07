@@ -1,55 +1,46 @@
 // Translated from upstream Tutorial/Inductive_datatypes.ml; edit this file directly.
 
 ///|
-let line_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("line_INDUCT")
+let thm_store : @theory.Store = @theory.store("Tutorial/Inductive_datatypes")
 
 ///|
 /// `line_INDUCT`
 pub fn line_induct() -> @kernel.Thm {
-  line_induct_c.get()
+  thm_store.get("line_INDUCT")
 }
-
-///|
-let line_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("line_RECURSION")
 
 ///|
 /// `line_RECURSION`
 pub fn line_recursion() -> @kernel.Thm {
-  line_recursion_c.get()
+  thm_store.get("line_RECURSION")
 }
 
 ///|
 /// line_INDUCT, line_RECURSION
 fn step_1() -> Unit raise {
   let (line_induct, line_recursion) = @ind_types.define_type("enum Line { Line_1; Line_2; Line_3; Line_4; Line_5; Line_6; Line_7 }")
-  line_induct_c.set(line_induct)
-  line_recursion_c.set(line_recursion)
+  thm_store.set("line_INDUCT", line_induct)
+  thm_store.set("line_RECURSION", line_recursion)
 }
-
-///|
-let point_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("point_INDUCT")
 
 ///|
 /// `point_INDUCT`
 pub fn point_induct() -> @kernel.Thm {
-  point_induct_c.get()
+  thm_store.get("point_INDUCT")
 }
-
-///|
-let point_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("point_RECURSION")
 
 ///|
 /// `point_RECURSION`
 pub fn point_recursion() -> @kernel.Thm {
-  point_recursion_c.get()
+  thm_store.get("point_RECURSION")
 }
 
 ///|
 /// point_INDUCT, point_RECURSION
 fn step_2() -> Unit raise {
   let (point_induct, point_recursion) = @ind_types.define_type("enum Point { Point_1; Point_2; Point_3; Point_4; Point_5; Point_6; Point_7 }")
-  point_induct_c.set(point_induct)
-  point_recursion_c.set(point_recursion)
+  thm_store.set("point_INDUCT", point_induct)
+  thm_store.set("point_RECURSION", point_recursion)
 }
 
 ///|
@@ -131,16 +122,13 @@ fn step_7() -> Unit raise {
   let t7 = @bool.list_mk_disj(@lib.map(fn(x6 : (Int64, Int64)) -> @kernel.Term raise {
     fano_clause(x6.0, x6.1)
   }, fano_incidence()))
-  on_c.set(@pair.new_definition(@basics.mk_eq(@term_syntax.parse_term("(ON : (Point, Line) -> Bool)((p : Point), (l : Line))"), t7)))
+  thm_store.set("ON", @pair.new_definition(@basics.mk_eq(@term_syntax.parse_term("(ON : (Point, Line) -> Bool)((p : Point), (l : Line))"), t7)))
 }
-
-///|
-let on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ON")
 
 ///|
 /// `ON`
 pub fn on() -> @kernel.Thm {
-  on_c.get()
+  thm_store.get("ON")
 }
 
 ///|
@@ -149,7 +137,7 @@ fn step_8() -> Unit raise {
   let t14 = @ind_types.distinctness("point")
   let t15 = @simp.rewrite_tac(@list.List([on(), @ind_types.distinctness("line"), t14]))
   let t13 = @lib.range(1L, 7L)
-  on_clauses_c.set(@tactics.prove(@bool.list_mk_conj(@lib.allpairs(fn(x8 : Int64, x9 : Int64) -> @kernel.Term raise {
+  thm_store.set("ON_CLAUSES", @tactics.prove(@bool.list_mk_conj(@lib.allpairs(fn(x8 : Int64, x9 : Int64) -> @kernel.Term raise {
     let i = x8
     let j = x9
     let t12 = if @lib.mem((i, j), fano_incidence()) {
@@ -164,12 +152,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let on_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ON_CLAUSES")
-
-///|
 /// `ON_CLAUSES`
 pub fn on_clauses() -> @kernel.Thm {
-  on_clauses_c.get()
+  thm_store.get("ON_CLAUSES")
 }
 
 ///|
@@ -177,16 +162,13 @@ pub fn on_clauses() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t16 = @simp.rewrite_tac(@list.List([point_induct()]))
   let t17 = @tactics.thenl(@tactics.eq_tac, @list.List([@simp.simp_tac(@list.List([])), t16]))
-  forall_point_c.set(@tactics.prove(@term_syntax.parse_term("(∀ p : Point, (P : (Point) -> Bool)(p)) == (P(Point_1) && P(Point_2) && P(Point_3) && P(Point_4) && P(Point_5) && P(Point_6) && P(Point_7))"), t17))
+  thm_store.set("FORALL_POINT", @tactics.prove(@term_syntax.parse_term("(∀ p : Point, (P : (Point) -> Bool)(p)) == (P(Point_1) && P(Point_2) && P(Point_3) && P(Point_4) && P(Point_5) && P(Point_6) && P(Point_7))"), t17))
 }
-
-///|
-let forall_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_POINT")
 
 ///|
 /// `FORALL_POINT`
 pub fn forall_point() -> @kernel.Thm {
-  forall_point_c.get()
+  thm_store.get("FORALL_POINT")
 }
 
 ///|
@@ -194,16 +176,13 @@ pub fn forall_point() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t18 = @simp.rewrite_tac(@list.List([line_induct()]))
   let t19 = @tactics.thenl(@tactics.eq_tac, @list.List([@simp.simp_tac(@list.List([])), t18]))
-  forall_line_c.set(@tactics.prove(@term_syntax.parse_term("(∀ p : Line, (P : (Line) -> Bool)(p)) == (P(Line_1) && P(Line_2) && P(Line_3) && P(Line_4) && P(Line_5) && P(Line_6) && P(Line_7))"), t19))
+  thm_store.set("FORALL_LINE", @tactics.prove(@term_syntax.parse_term("(∀ p : Line, (P : (Line) -> Bool)(p)) == (P(Line_1) && P(Line_2) && P(Line_3) && P(Line_4) && P(Line_5) && P(Line_6) && P(Line_7))"), t19))
 }
-
-///|
-let forall_line_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_LINE")
 
 ///|
 /// `FORALL_LINE`
 pub fn forall_line() -> @kernel.Thm {
-  forall_line_c.get()
+  thm_store.get("FORALL_LINE")
 }
 
 ///|
@@ -211,16 +190,13 @@ pub fn forall_line() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t20 = @simp.rewrite_tac(@list.List([@class.de_morgan_thm(), @class.not_exists_thm(), forall_point()]))
   let t21 = @tactics.then_tac(@tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("!(p : Bool) == !(q : Bool) → p == q"))), t20)
-  exists_point_c.set(@tactics.prove(@term_syntax.parse_term("(∃ p : Point, (P : (Point) -> Bool)(p)) == (P(Point_1) || P(Point_2) || P(Point_3) || P(Point_4) || P(Point_5) || P(Point_6) || P(Point_7))"), t21))
+  thm_store.set("EXISTS_POINT", @tactics.prove(@term_syntax.parse_term("(∃ p : Point, (P : (Point) -> Bool)(p)) == (P(Point_1) || P(Point_2) || P(Point_3) || P(Point_4) || P(Point_5) || P(Point_6) || P(Point_7))"), t21))
 }
-
-///|
-let exists_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_POINT")
 
 ///|
 /// `EXISTS_POINT`
 pub fn exists_point() -> @kernel.Thm {
-  exists_point_c.get()
+  thm_store.get("EXISTS_POINT")
 }
 
 ///|
@@ -228,16 +204,13 @@ pub fn exists_point() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t22 = @simp.rewrite_tac(@list.List([@class.de_morgan_thm(), @class.not_exists_thm(), forall_line()]))
   let t23 = @tactics.then_tac(@tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("!(p : Bool) == !(q : Bool) → p == q"))), t22)
-  exists_line_c.set(@tactics.prove(@term_syntax.parse_term("(∃ p : Line, (P : (Line) -> Bool)(p)) == (P(Line_1) || P(Line_2) || P(Line_3) || P(Line_4) || P(Line_5) || P(Line_6) || P(Line_7))"), t23))
+  thm_store.set("EXISTS_LINE", @tactics.prove(@term_syntax.parse_term("(∃ p : Line, (P : (Line) -> Bool)(p)) == (P(Line_1) || P(Line_2) || P(Line_3) || P(Line_4) || P(Line_5) || P(Line_6) || P(Line_7))"), t23))
 }
-
-///|
-let exists_line_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_LINE")
 
 ///|
 /// `EXISTS_LINE`
 pub fn exists_line() -> @kernel.Thm {
-  exists_line_c.get()
+  thm_store.get("EXISTS_LINE")
 }
 
 ///|
@@ -278,61 +251,49 @@ pub fn fano_rule(x33 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// AXIOM_1
 fn step_14() -> Unit raise {
-  axiom_1_c.set(fano_rule(@term_syntax.parse_term("∀ p : Point, ∀ p' : Point, !(p == p') → (∃ l : Line, ON(p, l) && ON(p', l) && (∀ l' : Line, ON(p, l') && ON(p', l') → l' == l))")))
+  thm_store.set("AXIOM_1", fano_rule(@term_syntax.parse_term("∀ p : Point, ∀ p' : Point, !(p == p') → (∃ l : Line, ON(p, l) && ON(p', l) && (∀ l' : Line, ON(p, l') && ON(p', l') → l' == l))")))
 }
-
-///|
-let axiom_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AXIOM_1")
 
 ///|
 /// `AXIOM_1`
 pub fn axiom_1() -> @kernel.Thm {
-  axiom_1_c.get()
+  thm_store.get("AXIOM_1")
 }
 
 ///|
 /// AXIOM_2
 fn step_15() -> Unit raise {
-  axiom_2_c.set(fano_rule(@term_syntax.parse_term("∀ l : Line, ∀ l' : Line, ∃ p : Point, ON(p, l) && ON(p, l')")))
+  thm_store.set("AXIOM_2", fano_rule(@term_syntax.parse_term("∀ l : Line, ∀ l' : Line, ∃ p : Point, ON(p, l) && ON(p, l')")))
 }
-
-///|
-let axiom_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AXIOM_2")
 
 ///|
 /// `AXIOM_2`
 pub fn axiom_2() -> @kernel.Thm {
-  axiom_2_c.get()
+  thm_store.get("AXIOM_2")
 }
 
 ///|
 /// AXIOM_3
 fn step_16() -> Unit raise {
-  axiom_3_c.set(fano_rule(@term_syntax.parse_term("∃ p : Point, ∃ p' : Point, ∃ p'' : Point, !(p == p') && !(p' == p'') && !(p == p'') && !(∃ l : Line, ON(p, l) && ON(p', l) && ON(p'', l))")))
+  thm_store.set("AXIOM_3", fano_rule(@term_syntax.parse_term("∃ p : Point, ∃ p' : Point, ∃ p'' : Point, !(p == p') && !(p' == p'') && !(p == p'') && !(∃ l : Line, ON(p, l) && ON(p', l) && ON(p'', l))")))
 }
-
-///|
-let axiom_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AXIOM_3")
 
 ///|
 /// `AXIOM_3`
 pub fn axiom_3() -> @kernel.Thm {
-  axiom_3_c.get()
+  thm_store.get("AXIOM_3")
 }
 
 ///|
 /// AXIOM_4
 fn step_17() -> Unit raise {
-  axiom_4_c.set(fano_rule(@term_syntax.parse_term("∀ l : Line, ∃ p : Point, ∃ p' : Point, ∃ p'' : Point, !(p == p') && !(p' == p'') && !(p == p'') && ON(p, l) && ON(p', l) && ON(p'', l)")))
+  thm_store.set("AXIOM_4", fano_rule(@term_syntax.parse_term("∀ l : Line, ∃ p : Point, ∃ p' : Point, ∃ p'' : Point, !(p == p') && !(p' == p'') && !(p == p'') && ON(p, l) && ON(p', l) && ON(p'', l)")))
 }
-
-///|
-let axiom_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AXIOM_4")
 
 ///|
 /// `AXIOM_4`
 pub fn axiom_4() -> @kernel.Thm {
-  axiom_4_c.get()
+  thm_store.get("AXIOM_4")
 }
 
 ///|

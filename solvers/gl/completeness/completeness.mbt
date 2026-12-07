@@ -1,19 +1,19 @@
 // Translated from upstream GL/completeness.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("GL/completeness")
+
+///|
 /// CONJLIST
 fn step_1() -> Unit raise {
   let t1 = @term_syntax.parse_term("(CONJLIST : (List[Form]) -> Form)(NIL) == True && (∀ p : Form, ∀ X : List[Form], CONJLIST(CONS(p, X)) == (if X == NIL { p } else { op_amp_amp(p, CONJLIST(X)) }))")
-  conjlist_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t1))
+  thm_store.set("CONJLIST", @recursion.new_recursive_definition(@ind_types.list_recursion())(t1))
 }
-
-///|
-let conjlist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJLIST")
 
 ///|
 /// `CONJLIST`
 pub fn conjlist() -> @kernel.Thm {
-  conjlist_c.get()
+  thm_store.get("CONJLIST")
 }
 
 ///|
@@ -35,16 +35,13 @@ fn step_2() -> Unit raise {
   }), @class.cond_cases_tac), t7), t12])
   let t2 = @simp.rewrite_tac(@list.List([@lists.mem(), conjlist()]))
   let t14 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t2), @tactics.strip_tac), t13)
-  conjlist_imp_mem_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], MEM(p, X) → op_bar_minus_minus(op_minus_minus_gt(CONJLIST(X), p))"), t14))
+  thm_store.set("CONJLIST_IMP_MEM", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], MEM(p, X) → op_bar_minus_minus(op_minus_minus_gt(CONJLIST(X), p))"), t14))
 }
-
-///|
-let conjlist_imp_mem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJLIST_IMP_MEM")
 
 ///|
 /// `CONJLIST_IMP_MEM`
 pub fn conjlist_imp_mem() -> @kernel.Thm {
-  conjlist_imp_mem_c.get()
+  thm_store.get("CONJLIST_IMP_MEM")
 }
 
 ///|
@@ -60,16 +57,13 @@ fn step_3() -> Unit raise {
   let t16 = @list.List([@meson.meson_tac(@list.List([@gl.gl_add_assum(), @gl.gl_truth_th()])), @tactics.all_tac])
   let t15 = @simp.rewrite_tac(@list.List([@lists.mem(), conjlist()]))
   let t24 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t15), t16), @class.cond_cases_tac), t19), @tactics.disch_tac), t20), @tactics.conj_tac), t23)
-  conjlist_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], (∀ p : Form, MEM(p, Y) → MEM(p, X)) → op_bar_minus_minus(op_minus_minus_gt(CONJLIST(X), CONJLIST(Y)))"), t24))
+  thm_store.set("CONJLIST_MONO", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], (∀ p : Form, MEM(p, Y) → MEM(p, X)) → op_bar_minus_minus(op_minus_minus_gt(CONJLIST(X), CONJLIST(Y)))"), t24))
 }
-
-///|
-let conjlist_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJLIST_MONO")
 
 ///|
 /// `CONJLIST_MONO`
 pub fn conjlist_mono() -> @kernel.Thm {
-  conjlist_mono_c.get()
+  thm_store.get("CONJLIST_MONO")
 }
 
 ///|
@@ -87,16 +81,13 @@ fn step_4() -> Unit raise {
   let t26 = @simp.rewrite_tac(@list.List([@gl.gl_iff_refl_th()]))
   let t25 = @simp.rewrite_tac(@list.List([conjlist()]))
   let t34 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t25), @class.cond_cases_tac), t26), t30), t31), t32), t33)
-  conjlist_cons_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], op_bar_minus_minus(op_lt_minus_gt(CONJLIST(CONS(p, X)), op_amp_amp(p, CONJLIST(X))))"), t34))
+  thm_store.set("CONJLIST_CONS", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], op_bar_minus_minus(op_lt_minus_gt(CONJLIST(CONS(p, X)), op_amp_amp(p, CONJLIST(X))))"), t34))
 }
-
-///|
-let conjlist_cons_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJLIST_CONS")
 
 ///|
 /// `CONJLIST_CONS`
 pub fn conjlist_cons() -> @kernel.Thm {
-  conjlist_cons_c.get()
+  thm_store.get("CONJLIST_CONS")
 }
 
 ///|
@@ -106,16 +97,13 @@ fn step_5() -> Unit raise {
   let t37 = @list.List([@simp.asm_rewrite_tac(@list.List([@gl.gl_imp_refl_th()])), t36])
   let t35 = @simp.rewrite_tac(@list.List([conjlist()]))
   let t38 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t35), @class.cond_cases_tac), t37)
-  conjlist_imp_head_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], op_bar_minus_minus(op_minus_minus_gt(CONJLIST(CONS(p, X)), p))"), t38))
+  thm_store.set("CONJLIST_IMP_HEAD", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], op_bar_minus_minus(op_minus_minus_gt(CONJLIST(CONS(p, X)), p))"), t38))
 }
-
-///|
-let conjlist_imp_head_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJLIST_IMP_HEAD")
 
 ///|
 /// `CONJLIST_IMP_HEAD`
 pub fn conjlist_imp_head() -> @kernel.Thm {
-  conjlist_imp_head_c.get()
+  thm_store.get("CONJLIST_IMP_HEAD")
 }
 
 ///|
@@ -125,16 +113,13 @@ fn step_6() -> Unit raise {
   let t41 = @list.List([@simp.asm_rewrite_tac(@list.List([conjlist(), @gl.gl_imp_clauses()])), t40])
   let t39 = @simp.rewrite_tac(@list.List([conjlist()]))
   let t42 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t39), @class.cond_cases_tac), t41)
-  conjlist_imp_tail_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], op_bar_minus_minus(op_minus_minus_gt(CONJLIST(CONS(p, X)), CONJLIST(X)))"), t42))
+  thm_store.set("CONJLIST_IMP_TAIL", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], op_bar_minus_minus(op_minus_minus_gt(CONJLIST(CONS(p, X)), CONJLIST(X)))"), t42))
 }
-
-///|
-let conjlist_imp_tail_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJLIST_IMP_TAIL")
 
 ///|
 /// `CONJLIST_IMP_TAIL`
 pub fn conjlist_imp_tail() -> @kernel.Thm {
-  conjlist_imp_tail_c.get()
+  thm_store.get("CONJLIST_IMP_TAIL")
 }
 
 ///|
@@ -144,16 +129,13 @@ fn step_7() -> Unit raise {
   let t45 = @list.List([@simp.asm_rewrite_tac(@list.List([])), t44])
   let t43 = @simp.rewrite_tac(@list.List([conjlist()]))
   let t46 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@theorems.intro_tac("forall p h t; ph pt"), t43), @class.cond_cases_tac), t45)
-  head_tail_imp_conjlist_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ h : Form, ∀ t : List[Form], op_bar_minus_minus(op_minus_minus_gt(p, h)) && op_bar_minus_minus(op_minus_minus_gt(p, CONJLIST(t))) → op_bar_minus_minus(op_minus_minus_gt(p, CONJLIST(CONS(h, t))))"), t46))
+  thm_store.set("HEAD_TAIL_IMP_CONJLIST", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ h : Form, ∀ t : List[Form], op_bar_minus_minus(op_minus_minus_gt(p, h)) && op_bar_minus_minus(op_minus_minus_gt(p, CONJLIST(t))) → op_bar_minus_minus(op_minus_minus_gt(p, CONJLIST(CONS(h, t))))"), t46))
 }
-
-///|
-let head_tail_imp_conjlist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HEAD_TAIL_IMP_CONJLIST")
 
 ///|
 /// `HEAD_TAIL_IMP_CONJLIST`
 pub fn head_tail_imp_conjlist() -> @kernel.Thm {
-  head_tail_imp_conjlist_c.get()
+  thm_store.get("HEAD_TAIL_IMP_CONJLIST")
 }
 
 ///|
@@ -171,16 +153,13 @@ fn step_8() -> Unit raise {
     let th = x47
     @meson.meson_tac(@list.List([th]))
   })), @tactics.conj_tac), t52), @lists.list_induct_tac), t53), t54), @tactics.disch_tac), t55), t56)
-  imp_conjlist_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], op_bar_minus_minus(op_minus_minus_gt(p, CONJLIST(X))) == (∀ q : Form, MEM(q, X) → op_bar_minus_minus(op_minus_minus_gt(p, q)))"), t57))
+  thm_store.set("IMP_CONJLIST", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], op_bar_minus_minus(op_minus_minus_gt(p, CONJLIST(X))) == (∀ q : Form, MEM(q, X) → op_bar_minus_minus(op_minus_minus_gt(p, q)))"), t57))
 }
-
-///|
-let imp_conjlist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_CONJLIST")
 
 ///|
 /// `IMP_CONJLIST`
 pub fn imp_conjlist() -> @kernel.Thm {
-  imp_conjlist_c.get()
+  thm_store.get("IMP_CONJLIST")
 }
 
 ///|
@@ -188,16 +167,13 @@ pub fn imp_conjlist() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t58 = @meson.meson_tac(@list.List([conjlist_imp_mem()]))
   let t59 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.sublist(), imp_conjlist()])), t58)
-  conjlist_imp_sublist_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], SUBLIST(Y, X) → op_bar_minus_minus(op_minus_minus_gt(CONJLIST(X), CONJLIST(Y)))"), t59))
+  thm_store.set("CONJLIST_IMP_SUBLIST", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], SUBLIST(Y, X) → op_bar_minus_minus(op_minus_minus_gt(CONJLIST(X), CONJLIST(Y)))"), t59))
 }
-
-///|
-let conjlist_imp_sublist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJLIST_IMP_SUBLIST")
 
 ///|
 /// `CONJLIST_IMP_SUBLIST`
 pub fn conjlist_imp_sublist() -> @kernel.Thm {
-  conjlist_imp_sublist_c.get()
+  thm_store.get("CONJLIST_IMP_SUBLIST")
 }
 
 ///|
@@ -226,16 +202,13 @@ fn step_10() -> Unit raise {
   let t61 = @theorems.intro_tac("hp")
   let t60 = @list.List([@simp.rewrite_tac(@list.List([conjlist(), @gl.gl_imp_clauses()])), @tactics.all_tac])
   let t81 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t60), t61), t62), t63), @tactics.conj_tac), t79), t80)
-  conjlist_imp_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[Form], ∀ m : List[Form], (∀ p : Form, MEM(p, m) → (∃ q : Form, MEM(q, l) && op_bar_minus_minus(op_minus_minus_gt(q, p)))) → op_bar_minus_minus(op_minus_minus_gt(CONJLIST(l), CONJLIST(m)))"), t81))
+  thm_store.set("CONJLIST_IMP", @tactics.prove(@term_syntax.parse_term("∀ l : List[Form], ∀ m : List[Form], (∀ p : Form, MEM(p, m) → (∃ q : Form, MEM(q, l) && op_bar_minus_minus(op_minus_minus_gt(q, p)))) → op_bar_minus_minus(op_minus_minus_gt(CONJLIST(l), CONJLIST(m)))"), t81))
 }
-
-///|
-let conjlist_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJLIST_IMP")
 
 ///|
 /// `CONJLIST_IMP`
 pub fn conjlist_imp() -> @kernel.Thm {
-  conjlist_imp_c.get()
+  thm_store.get("CONJLIST_IMP")
 }
 
 ///|
@@ -260,16 +233,13 @@ fn step_11() -> Unit raise {
   let t85 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([conjlist()])), t83), t84), @tactics.all_tac])
   let t82 = @simp.rewrite_tac(@list.List([@lists.append()]))
   let t100 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@theorems.fix_tac("m"), @lists.list_induct_tac), t82), t85), t86), t87), t88), t89), t90), @tactics.conj_tac), t92), t93), t94), @tactics.conj_tac), t95), t96), t97), t98), t99)
-  conjlist_append_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[Form], ∀ m : List[Form], op_bar_minus_minus(op_lt_minus_gt(CONJLIST(APPEND(l, m)), op_amp_amp(CONJLIST(l), CONJLIST(m))))"), t100))
+  thm_store.set("CONJLIST_APPEND", @tactics.prove(@term_syntax.parse_term("∀ l : List[Form], ∀ m : List[Form], op_bar_minus_minus(op_lt_minus_gt(CONJLIST(APPEND(l, m)), op_amp_amp(CONJLIST(l), CONJLIST(m))))"), t100))
 }
-
-///|
-let conjlist_append_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJLIST_APPEND")
 
 ///|
 /// `CONJLIST_APPEND`
 pub fn conjlist_append() -> @kernel.Thm {
-  conjlist_append_c.get()
+  thm_store.get("CONJLIST_APPEND")
 }
 
 ///|
@@ -284,16 +254,13 @@ fn step_12() -> Unit raise {
   let t102 = @tactics.match_mp_tac(conjlist_imp_mem())
   let t101 = @simp.rewrite_tac(@list.List([@gl.gl_not_def()]))
   let t107 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@theorems.intro_tac("forall X; X"), t101), t102), t106)
-  false_not_conjlist_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], MEM(False, X) → op_bar_minus_minus(Not(CONJLIST(X)))"), t107))
+  thm_store.set("FALSE_NOT_CONJLIST", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], MEM(False, X) → op_bar_minus_minus(Not(CONJLIST(X)))"), t107))
 }
-
-///|
-let false_not_conjlist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FALSE_NOT_CONJLIST")
 
 ///|
 /// `FALSE_NOT_CONJLIST`
 pub fn false_not_conjlist() -> @kernel.Thm {
-  false_not_conjlist_c.get()
+  thm_store.get("FALSE_NOT_CONJLIST")
 }
 
 ///|
@@ -318,47 +285,38 @@ fn step_13() -> Unit raise {
   let t109 = @simp.simp_tac(@list.List([@gl.gl_add_assum(), @gl.gl_truth_th(), @gl.gl_necessitation()]))
   let t108 = @tactics.match_mp_tac(@gl.gl_imp_antisym())
   let t126 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@lists.list_induct_tac, @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([conjlist(), @lists.map(), @gl.gl_iff_refl_th()])), t108), t109), @tactics.all_tac])), t110), t111), t112), @tactics.conj_tac), t113), t114), t115), @tactics.conj_tac), t118), t119), t120), @tactics.conj_tac), t121), t122), t123), t124), t125)
-  conjlist_map_box_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[Form], op_bar_minus_minus(op_lt_minus_gt(CONJLIST(MAP(Box, l)), Box(CONJLIST(l))))"), t126))
+  thm_store.set("CONJLIST_MAP_BOX", @tactics.prove(@term_syntax.parse_term("∀ l : List[Form], op_bar_minus_minus(op_lt_minus_gt(CONJLIST(MAP(Box, l)), Box(CONJLIST(l))))"), t126))
 }
-
-///|
-let conjlist_map_box_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJLIST_MAP_BOX")
 
 ///|
 /// `CONJLIST_MAP_BOX`
 pub fn conjlist_map_box() -> @kernel.Thm {
-  conjlist_map_box_c.get()
+  thm_store.get("CONJLIST_MAP_BOX")
 }
 
 ///|
 /// CONSISTENT
 fn step_14() -> Unit raise {
-  consistent_c.set(@pair.new_definition(@term_syntax.parse_term("(CONSISTENT : (List[Form]) -> Bool)((l : List[Form])) == !op_bar_minus_minus(Not(CONJLIST(l)))")))
+  thm_store.set("CONSISTENT", @pair.new_definition(@term_syntax.parse_term("(CONSISTENT : (List[Form]) -> Bool)((l : List[Form])) == !op_bar_minus_minus(Not(CONJLIST(l)))")))
 }
-
-///|
-let consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSISTENT")
 
 ///|
 /// `CONSISTENT`
 pub fn consistent() -> @kernel.Thm {
-  consistent_c.get()
+  thm_store.get("CONSISTENT")
 }
 
 ///|
 /// CONSISTENT_SING
 fn step_15() -> Unit raise {
   let t127 = @simp.rewrite_tac(@list.List([consistent(), conjlist()]))
-  consistent_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, CONSISTENT([p]) == !op_bar_minus_minus(Not(p))"), t127))
+  thm_store.set("CONSISTENT_SING", @tactics.prove(@term_syntax.parse_term("∀ p : Form, CONSISTENT([p]) == !op_bar_minus_minus(Not(p))"), t127))
 }
-
-///|
-let consistent_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSISTENT_SING")
 
 ///|
 /// `CONSISTENT_SING`
 pub fn consistent_sing() -> @kernel.Thm {
-  consistent_sing_c.get()
+  thm_store.get("CONSISTENT_SING")
 }
 
 ///|
@@ -371,16 +329,13 @@ fn step_16() -> Unit raise {
   let t129 = @tactics.match_mp_tac(@gl.gl_imp_trans())
   let t128 = @simp.rewrite_tac(@list.List([@gl.gl_not_def()]))
   let t134 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t128), t129), t130), @tactics.conj_tac), t133)
-  consistent_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ p : Form, MEM(p, X) && MEM(Not(p), X) → op_bar_minus_minus(Not(CONJLIST(X)))"), t134))
+  thm_store.set("CONSISTENT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ p : Form, MEM(p, X) && MEM(Not(p), X) → op_bar_minus_minus(Not(CONJLIST(X)))"), t134))
 }
-
-///|
-let consistent_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSISTENT_LEMMA")
 
 ///|
 /// `CONSISTENT_LEMMA`
 pub fn consistent_lemma() -> @kernel.Thm {
-  consistent_lemma_c.get()
+  thm_store.get("CONSISTENT_LEMMA")
 }
 
 ///|
@@ -397,16 +352,13 @@ fn step_17() -> Unit raise {
   })
   let t135 = @simp.rewrite_tac(@list.List([consistent()]))
   let t144 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t135), t138), t139), t140), t141), t142), t143)
-  consistent_sublist_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], CONSISTENT(X) && SUBLIST(Y, X) → CONSISTENT(Y)"), t144))
+  thm_store.set("CONSISTENT_SUBLIST", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], CONSISTENT(X) && SUBLIST(Y, X) → CONSISTENT(Y)"), t144))
 }
-
-///|
-let consistent_sublist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSISTENT_SUBLIST")
 
 ///|
 /// `CONSISTENT_SUBLIST`
 pub fn consistent_sublist() -> @kernel.Thm {
-  consistent_sublist_c.get()
+  thm_store.get("CONSISTENT_SUBLIST")
 }
 
 ///|
@@ -420,16 +372,13 @@ fn step_18() -> Unit raise {
   let t146 = @tactics.match_mp_tac(@gl.gl_iff())
   let t145 = @simp.rewrite_tac(@list.List([consistent()]))
   let t152 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t145), @tactics.ap_term_tac), t146), t147), t148), @tactics.conj_tac), t151)
-  consistent_cons_c.set(@tactics.prove(@term_syntax.parse_term("∀ h : Form, ∀ t : List[Form], CONSISTENT(CONS(h, t)) == !op_bar_minus_minus(op_bar_bar(Not(h), Not(CONJLIST(t))))"), t152))
+  thm_store.set("CONSISTENT_CONS", @tactics.prove(@term_syntax.parse_term("∀ h : Form, ∀ t : List[Form], CONSISTENT(CONS(h, t)) == !op_bar_minus_minus(op_bar_bar(Not(h), Not(CONJLIST(t))))"), t152))
 }
-
-///|
-let consistent_cons_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSISTENT_CONS")
 
 ///|
 /// `CONSISTENT_CONS`
 pub fn consistent_cons() -> @kernel.Thm {
-  consistent_cons_c.get()
+  thm_store.get("CONSISTENT_CONS")
 }
 
 ///|
@@ -442,16 +391,13 @@ fn step_19() -> Unit raise {
   let t154 = @tactics.match_mp_tac(@gl.gl_imp_trans())
   let t153 = @simp.rewrite_tac(@list.List([consistent(), @gl.gl_not_def()]))
   let t159 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@theorems.intro_tac("forall X p; p np"), t153), t154), t155), t156), t157), t158)
-  consistent_nc_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ p : Form, MEM(p, X) && MEM(Not(p), X) → !CONSISTENT(X)"), t159))
+  thm_store.set("CONSISTENT_NC", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ p : Form, MEM(p, X) && MEM(Not(p), X) → !CONSISTENT(X)"), t159))
 }
-
-///|
-let consistent_nc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSISTENT_NC")
 
 ///|
 /// `CONSISTENT_NC`
 pub fn consistent_nc() -> @kernel.Thm {
-  consistent_nc_c.get()
+  thm_store.get("CONSISTENT_NC")
 }
 
 ///|
@@ -480,47 +426,38 @@ fn step_20() -> Unit raise {
   let t161 = @simp.rewrite_tac(@list.List([consistent()]))
   let t160 = @simp.rewrite_tac(@list.List([consistent_cons()]))
   let t181 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t160), t161), t164), t165), @tactics.conj_tac), t180)
-  consistent_em_c.set(@tactics.prove(@term_syntax.parse_term("∀ h : Form, ∀ t : List[Form], CONSISTENT(t) → CONSISTENT(CONS(h, t)) || CONSISTENT(CONS(Not(h), t))"), t181))
+  thm_store.set("CONSISTENT_EM", @tactics.prove(@term_syntax.parse_term("∀ h : Form, ∀ t : List[Form], CONSISTENT(t) → CONSISTENT(CONS(h, t)) || CONSISTENT(CONS(Not(h), t))"), t181))
 }
-
-///|
-let consistent_em_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSISTENT_EM")
 
 ///|
 /// `CONSISTENT_EM`
 pub fn consistent_em() -> @kernel.Thm {
-  consistent_em_c.get()
+  thm_store.get("CONSISTENT_EM")
 }
 
 ///|
 /// FALSE_IMP_NOT_CONSISTENT
 fn step_21() -> Unit raise {
   let t182 = @simp.simp_tac(@list.List([consistent(), false_not_conjlist()]))
-  false_imp_not_consistent_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], MEM(False, X) → !CONSISTENT(X)"), t182))
+  thm_store.set("FALSE_IMP_NOT_CONSISTENT", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], MEM(False, X) → !CONSISTENT(X)"), t182))
 }
-
-///|
-let false_imp_not_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FALSE_IMP_NOT_CONSISTENT")
 
 ///|
 /// `FALSE_IMP_NOT_CONSISTENT`
 pub fn false_imp_not_consistent() -> @kernel.Thm {
-  false_imp_not_consistent_c.get()
+  thm_store.get("FALSE_IMP_NOT_CONSISTENT")
 }
 
 ///|
 /// MAXIMAL_CONSISTENT
 fn step_22() -> Unit raise {
-  maximal_consistent_c.set(@pair.new_definition(@term_syntax.parse_term("(MAXIMAL_CONSISTENT : (Form, List[Form]) -> Bool)((p : Form), (X : List[Form])) == (CONSISTENT(X) && NOREPETITION(X) && (∀ q : Form, SUBFORMULA(q, p) → MEM(q, X) || MEM(Not(q), X)))")))
+  thm_store.set("MAXIMAL_CONSISTENT", @pair.new_definition(@term_syntax.parse_term("(MAXIMAL_CONSISTENT : (Form, List[Form]) -> Bool)((p : Form), (X : List[Form])) == (CONSISTENT(X) && NOREPETITION(X) && (∀ q : Form, SUBFORMULA(q, p) → MEM(q, X) || MEM(Not(q), X)))")))
 }
-
-///|
-let maximal_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXIMAL_CONSISTENT")
 
 ///|
 /// `MAXIMAL_CONSISTENT`
 pub fn maximal_consistent() -> @kernel.Thm {
-  maximal_consistent_c.get()
+  thm_store.get("MAXIMAL_CONSISTENT")
 }
 
 ///|
@@ -546,16 +483,13 @@ fn step_23() -> Unit raise {
     }
   })
   let t199 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@theorems.intro_tac("forall p X A b; mconst subl b Ab"), t186), t187), t188), t189), t192), t193), t194), t197), t198)
-  maximal_consistent_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], ∀ A : List[Form], ∀ b : Form, MAXIMAL_CONSISTENT(p, X) && (∀ q : Form, MEM(q, A) → MEM(q, X)) && SUBFORMULA(b, p) && op_bar_minus_minus(op_minus_minus_gt(CONJLIST(A), b)) → MEM(b, X)"), t199))
+  thm_store.set("MAXIMAL_CONSISTENT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], ∀ A : List[Form], ∀ b : Form, MAXIMAL_CONSISTENT(p, X) && (∀ q : Form, MEM(q, A) → MEM(q, X)) && SUBFORMULA(b, p) && op_bar_minus_minus(op_minus_minus_gt(CONJLIST(A), b)) → MEM(b, X)"), t199))
 }
-
-///|
-let maximal_consistent_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXIMAL_CONSISTENT_LEMMA")
 
 ///|
 /// `MAXIMAL_CONSISTENT_LEMMA`
 pub fn maximal_consistent_lemma() -> @kernel.Thm {
-  maximal_consistent_lemma_c.get()
+  thm_store.get("MAXIMAL_CONSISTENT_LEMMA")
 }
 
 ///|
@@ -563,16 +497,13 @@ pub fn maximal_consistent_lemma() -> @kernel.Thm {
 fn step_24() -> Unit raise {
   let t200 = @meson.meson_tac(@list.List([consistent_nc()]))
   let t201 = @tactics.then_tac(@simp.rewrite_tac(@list.List([maximal_consistent()])), t200)
-  maximal_consistent_mem_not_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ p : Form, ∀ q : Form, MAXIMAL_CONSISTENT(p, X) && SUBFORMULA(q, p) → MEM(Not(q), X) == !MEM(q, X)"), t201))
+  thm_store.set("MAXIMAL_CONSISTENT_MEM_NOT", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ p : Form, ∀ q : Form, MAXIMAL_CONSISTENT(p, X) && SUBFORMULA(q, p) → MEM(Not(q), X) == !MEM(q, X)"), t201))
 }
-
-///|
-let maximal_consistent_mem_not_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXIMAL_CONSISTENT_MEM_NOT")
 
 ///|
 /// `MAXIMAL_CONSISTENT_MEM_NOT`
 pub fn maximal_consistent_mem_not() -> @kernel.Thm {
-  maximal_consistent_mem_not_c.get()
+  thm_store.get("MAXIMAL_CONSISTENT_MEM_NOT")
 }
 
 ///|
@@ -580,16 +511,13 @@ pub fn maximal_consistent_mem_not() -> @kernel.Thm {
 fn step_25() -> Unit raise {
   let t202 = @meson.meson_tac(@list.List([consistent_nc()]))
   let t203 = @tactics.then_tac(@simp.rewrite_tac(@list.List([maximal_consistent()])), t202)
-  maximal_consistent_mem_cases_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ p : Form, ∀ q : Form, MAXIMAL_CONSISTENT(p, X) && SUBFORMULA(q, p) → MEM(q, X) || MEM(Not(q), X)"), t203))
+  thm_store.set("MAXIMAL_CONSISTENT_MEM_CASES", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ p : Form, ∀ q : Form, MAXIMAL_CONSISTENT(p, X) && SUBFORMULA(q, p) → MEM(q, X) || MEM(Not(q), X)"), t203))
 }
-
-///|
-let maximal_consistent_mem_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXIMAL_CONSISTENT_MEM_CASES")
 
 ///|
 /// `MAXIMAL_CONSISTENT_MEM_CASES`
 pub fn maximal_consistent_mem_cases() -> @kernel.Thm {
-  maximal_consistent_mem_cases_c.get()
+  thm_store.get("MAXIMAL_CONSISTENT_MEM_CASES")
 }
 
 ///|
@@ -612,16 +540,13 @@ fn step_26() -> Unit raise {
   let t205 = @theorems.intro_tac("(w em) sub")
   let t204 = @simp.rewrite_tac(@list.List([maximal_consistent(), consistent()]))
   let t219 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t204), t205), t206), t207), t208), t210), t213), t214), t215), t216), t217), t218)
-  maximal_consistent_subformula_mem_eq_derivable_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ w : List[Form], ∀ q : Form, MAXIMAL_CONSISTENT(p, w) && SUBFORMULA(q, p) → MEM(q, w) == op_bar_minus_minus(op_minus_minus_gt(CONJLIST(w), q))"), t219))
+  thm_store.set("MAXIMAL_CONSISTENT_SUBFORMULA_MEM_EQ_DERIVABLE", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ w : List[Form], ∀ q : Form, MAXIMAL_CONSISTENT(p, w) && SUBFORMULA(q, p) → MEM(q, w) == op_bar_minus_minus(op_minus_minus_gt(CONJLIST(w), q))"), t219))
 }
-
-///|
-let maximal_consistent_subformula_mem_eq_derivable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXIMAL_CONSISTENT_SUBFORMULA_MEM_EQ_DERIVABLE")
 
 ///|
 /// `MAXIMAL_CONSISTENT_SUBFORMULA_MEM_EQ_DERIVABLE`
 pub fn maximal_consistent_subformula_mem_eq_derivable() -> @kernel.Thm {
-  maximal_consistent_subformula_mem_eq_derivable_c.get()
+  thm_store.get("MAXIMAL_CONSISTENT_SUBFORMULA_MEM_EQ_DERIVABLE")
 }
 
 ///|
@@ -644,16 +569,13 @@ fn step_27() -> Unit raise {
   let t221 = @theorems.intro_tac("(w em) sub")
   let t220 = @simp.rewrite_tac(@list.List([maximal_consistent(), consistent()]))
   let t235 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t220), t221), t222), t223), t224), t226), t229), t230), t231), t232), t233), t234)
-  maximal_consistent_subformula_mem_neg_eq_derivable_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ w : List[Form], ∀ q : Form, MAXIMAL_CONSISTENT(p, w) && SUBFORMULA(q, p) → MEM(Not(q), w) == op_bar_minus_minus(op_minus_minus_gt(CONJLIST(w), Not(q)))"), t235))
+  thm_store.set("MAXIMAL_CONSISTENT_SUBFORMULA_MEM_NEG_EQ_DERIVABLE", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ w : List[Form], ∀ q : Form, MAXIMAL_CONSISTENT(p, w) && SUBFORMULA(q, p) → MEM(Not(q), w) == op_bar_minus_minus(op_minus_minus_gt(CONJLIST(w), Not(q)))"), t235))
 }
-
-///|
-let maximal_consistent_subformula_mem_neg_eq_derivable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXIMAL_CONSISTENT_SUBFORMULA_MEM_NEG_EQ_DERIVABLE")
 
 ///|
 /// `MAXIMAL_CONSISTENT_SUBFORMULA_MEM_NEG_EQ_DERIVABLE`
 pub fn maximal_consistent_subformula_mem_neg_eq_derivable() -> @kernel.Thm {
-  maximal_consistent_subformula_mem_neg_eq_derivable_c.get()
+  thm_store.get("MAXIMAL_CONSISTENT_SUBFORMULA_MEM_NEG_EQ_DERIVABLE")
 }
 
 ///|
@@ -663,101 +585,80 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let subsentence_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSENTENCE_RULES")
-
-///|
 /// `SUBSENTENCE_RULES`
 pub fn subsentence_rules() -> @kernel.Thm {
-  subsentence_rules_c.get()
+  thm_store.get("SUBSENTENCE_RULES")
 }
-
-///|
-let subsentence_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSENTENCE_INDUCT")
 
 ///|
 /// `SUBSENTENCE_INDUCT`
 pub fn subsentence_induct() -> @kernel.Thm {
-  subsentence_induct_c.get()
+  thm_store.get("SUBSENTENCE_INDUCT")
 }
-
-///|
-let subsentence_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSENTENCE_CASES")
 
 ///|
 /// `SUBSENTENCE_CASES`
 pub fn subsentence_cases() -> @kernel.Thm {
-  subsentence_cases_c.get()
+  thm_store.get("SUBSENTENCE_CASES")
 }
 
 ///|
 /// SUBSENTENCE_RULES, SUBSENTENCE_INDUCT, SUBSENTENCE_CASES
 fn step_29() -> Unit raise {
   let (subsentence_rules, subsentence_induct, subsentence_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ p : Form, ∀ q : Form, SUBFORMULA(p, q) → (SUBSENTENCE : (Form, Form) -> Bool)(p, q)) && (∀ p : Form, ∀ q : Form, SUBFORMULA(p, q) → SUBSENTENCE(Not(p), q))"))
-  subsentence_rules_c.set(subsentence_rules)
-  subsentence_induct_c.set(subsentence_induct)
-  subsentence_cases_c.set(subsentence_cases)
+  thm_store.set("SUBSENTENCE_RULES", subsentence_rules)
+  thm_store.set("SUBSENTENCE_INDUCT", subsentence_induct)
+  thm_store.set("SUBSENTENCE_CASES", subsentence_cases)
 }
 
 ///|
 /// GL_STANDARD_FRAME
 fn step_30() -> Unit raise {
-  gl_standard_frame_c.set(@pair.new_definition(@term_syntax.parse_term("(GL_STANDARD_FRAME : (Form, ((List[Form]) -> Bool, (List[Form], List[Form]) -> Bool)) -> Bool)((p : Form), ((W : (List[Form]) -> Bool), (R : (List[Form], List[Form]) -> Bool))) == (W == {(w : List[Form]) | MAXIMAL_CONSISTENT(p, w) && (∀ q : Form, MEM(q, w) → SUBSENTENCE(q, p))} && ITF((W, R)) && (∀ q : Form, ∀ w : List[Form], SUBFORMULA(Box(q), p) && IN(w, W) → MEM(Box(q), w) == (∀ x : List[Form], R(w, x) → MEM(q, x))))")))
+  thm_store.set("GL_STANDARD_FRAME", @pair.new_definition(@term_syntax.parse_term("(GL_STANDARD_FRAME : (Form, ((List[Form]) -> Bool, (List[Form], List[Form]) -> Bool)) -> Bool)((p : Form), ((W : (List[Form]) -> Bool), (R : (List[Form], List[Form]) -> Bool))) == (W == {(w : List[Form]) | MAXIMAL_CONSISTENT(p, w) && (∀ q : Form, MEM(q, w) → SUBSENTENCE(q, p))} && ITF((W, R)) && (∀ q : Form, ∀ w : List[Form], SUBFORMULA(Box(q), p) && IN(w, W) → MEM(Box(q), w) == (∀ x : List[Form], R(w, x) → MEM(q, x))))")))
 }
-
-///|
-let gl_standard_frame_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_STANDARD_FRAME")
 
 ///|
 /// `GL_STANDARD_FRAME`
 pub fn gl_standard_frame() -> @kernel.Thm {
-  gl_standard_frame_c.get()
+  thm_store.get("GL_STANDARD_FRAME")
 }
 
 ///|
 /// SUBFORMULA_IMP_SUBSENTENCE
 fn step_31() -> Unit raise {
   let t236 = @simp.rewrite_tac(@list.List([subsentence_rules()]))
-  subformula_imp_subsentence_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ q : Form, SUBFORMULA(p, q) → SUBSENTENCE(p, q)"), t236))
+  thm_store.set("SUBFORMULA_IMP_SUBSENTENCE", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ q : Form, SUBFORMULA(p, q) → SUBSENTENCE(p, q)"), t236))
 }
-
-///|
-let subformula_imp_subsentence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBFORMULA_IMP_SUBSENTENCE")
 
 ///|
 /// `SUBFORMULA_IMP_SUBSENTENCE`
 pub fn subformula_imp_subsentence() -> @kernel.Thm {
-  subformula_imp_subsentence_c.get()
+  thm_store.get("SUBFORMULA_IMP_SUBSENTENCE")
 }
 
 ///|
 /// SUBFORMULA_IMP_NEG_SUBSENTENCE
 fn step_32() -> Unit raise {
   let t237 = @simp.rewrite_tac(@list.List([subsentence_rules()]))
-  subformula_imp_neg_subsentence_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ q : Form, SUBFORMULA(p, q) → SUBSENTENCE(Not(p), q)"), t237))
+  thm_store.set("SUBFORMULA_IMP_NEG_SUBSENTENCE", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ q : Form, SUBFORMULA(p, q) → SUBSENTENCE(Not(p), q)"), t237))
 }
-
-///|
-let subformula_imp_neg_subsentence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBFORMULA_IMP_NEG_SUBSENTENCE")
 
 ///|
 /// `SUBFORMULA_IMP_NEG_SUBSENTENCE`
 pub fn subformula_imp_neg_subsentence() -> @kernel.Thm {
-  subformula_imp_neg_subsentence_c.get()
+  thm_store.get("SUBFORMULA_IMP_NEG_SUBSENTENCE")
 }
 
 ///|
 /// GL_STANDARD_MODEL
 fn step_33() -> Unit raise {
-  gl_standard_model_c.set(@pair.new_definition(@term_syntax.parse_term("(GL_STANDARD_MODEL : (Form, ((List[Form]) -> Bool, (List[Form], List[Form]) -> Bool), (List[Char], List[Form]) -> Bool) -> Bool)((p : Form), ((W : (List[Form]) -> Bool), (R : (List[Form], List[Form]) -> Bool)), (V : (List[Char], List[Form]) -> Bool)) == (GL_STANDARD_FRAME(p, (W, R)) && (∀ a : List[Char], ∀ w : List[Form], IN(w, W) → V(a, w) == (MEM(Atom(a), w) && SUBFORMULA(Atom(a), p))))")))
+  thm_store.set("GL_STANDARD_MODEL", @pair.new_definition(@term_syntax.parse_term("(GL_STANDARD_MODEL : (Form, ((List[Form]) -> Bool, (List[Form], List[Form]) -> Bool), (List[Char], List[Form]) -> Bool) -> Bool)((p : Form), ((W : (List[Form]) -> Bool), (R : (List[Form], List[Form]) -> Bool)), (V : (List[Char], List[Form]) -> Bool)) == (GL_STANDARD_FRAME(p, (W, R)) && (∀ a : List[Char], ∀ w : List[Form], IN(w, W) → V(a, w) == (MEM(Atom(a), w) && SUBFORMULA(Atom(a), p))))")))
 }
-
-///|
-let gl_standard_model_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_STANDARD_MODEL")
 
 ///|
 /// `GL_STANDARD_MODEL`
 pub fn gl_standard_model() -> @kernel.Thm {
-  gl_standard_model_c.get()
+  thm_store.get("GL_STANDARD_MODEL")
 }
 
 ///|
@@ -1032,16 +933,13 @@ fn step_34() -> Unit raise {
   let t239 = @theorems.intro_tac("np ((W itf 1) val) q")
   let t238 = @simp.rewrite_tac(@list.List([gl_standard_model(), gl_standard_frame(), subsentence_cases()]))
   let t464 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t238), t239), t240), t241), t245), t246), t247), t249), t250), t251), @tactics.conj_tac), t254), @tactics.conj_tac), t273), @tactics.conj_tac), t274), @tactics.conj_tac), t292), t293), t335), t463)
-  gl_truth_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ W : (List[Form]) -> Bool, ∀ R : (List[Form], List[Form]) -> Bool, ∀ p : Form, ∀ V : (List[Char], List[Form]) -> Bool, ∀ q : Form, !op_bar_minus_minus(p) && GL_STANDARD_MODEL(p, (W, R), V) && SUBFORMULA(q, p) → (∀ w : List[Form], IN(w, W) → MEM(q, w) == holds((W, R), V, q, w))"), t464))
+  thm_store.set("GL_truth_lemma", @tactics.prove(@term_syntax.parse_term("∀ W : (List[Form]) -> Bool, ∀ R : (List[Form], List[Form]) -> Bool, ∀ p : Form, ∀ V : (List[Char], List[Form]) -> Bool, ∀ q : Form, !op_bar_minus_minus(p) && GL_STANDARD_MODEL(p, (W, R), V) && SUBFORMULA(q, p) → (∀ w : List[Form], IN(w, W) → MEM(q, w) == holds((W, R), V, q, w))"), t464))
 }
-
-///|
-let gl_truth_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_truth_lemma")
 
 ///|
 /// `GL_truth_lemma`
 pub fn gl_truth_lemma() -> @kernel.Thm {
-  gl_truth_lemma_c.get()
+  thm_store.get("GL_truth_lemma")
 }
 
 ///|
@@ -1151,16 +1049,13 @@ fn step_35() -> Unit raise {
       s467(x468)
     }
   })), t485), @lists.list_induct_tac), t489), t494), t495), t496), t497), t505), t506), t514), t515), t534), t541), @tactics.ants_tac), t545), t546), t547), t548), t552), t553), t554)
-  extend_maximal_consistent_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], CONSISTENT(X) && (∀ q : Form, MEM(q, X) → SUBSENTENCE(q, p)) → (∃ M : List[Form], MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p)) && SUBLIST(X, M))"), t555))
+  thm_store.set("EXTEND_MAXIMAL_CONSISTENT", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], CONSISTENT(X) && (∀ q : Form, MEM(q, X) → SUBSENTENCE(q, p)) → (∃ M : List[Form], MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p)) && SUBLIST(X, M))"), t555))
 }
-
-///|
-let extend_maximal_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTEND_MAXIMAL_CONSISTENT")
 
 ///|
 /// `EXTEND_MAXIMAL_CONSISTENT`
 pub fn extend_maximal_consistent() -> @kernel.Thm {
-  extend_maximal_consistent_c.get()
+  thm_store.get("EXTEND_MAXIMAL_CONSISTENT")
 }
 
 ///|
@@ -1178,31 +1073,25 @@ fn step_36() -> Unit raise {
   let t556 = @term_syntax.parse_term("[Not((p : Form))]")
   let t557 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(p : Form)"), t556]), extend_maximal_consistent()))
   let t567 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@theorems.intro_tac("forall p; p"), t557), @tactics.ants_tac), t563), @tactics.strip_tac), t564), t565), t566)
-  nonempty_maximal_consistent_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, !op_bar_minus_minus(p) → (∃ M : List[Form], MAXIMAL_CONSISTENT(p, M) && MEM(Not(p), M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p)))"), t567))
+  thm_store.set("NONEMPTY_MAXIMAL_CONSISTENT", @tactics.prove(@term_syntax.parse_term("∀ p : Form, !op_bar_minus_minus(p) → (∃ M : List[Form], MAXIMAL_CONSISTENT(p, M) && MEM(Not(p), M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p)))"), t567))
 }
-
-///|
-let nonempty_maximal_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NONEMPTY_MAXIMAL_CONSISTENT")
 
 ///|
 /// `NONEMPTY_MAXIMAL_CONSISTENT`
 pub fn nonempty_maximal_consistent() -> @kernel.Thm {
-  nonempty_maximal_consistent_c.get()
+  thm_store.get("NONEMPTY_MAXIMAL_CONSISTENT")
 }
 
 ///|
 /// GL_STANDARD_REL
 fn step_37() -> Unit raise {
-  gl_standard_rel_c.set(@pair.new_definition(@term_syntax.parse_term("(GL_STANDARD_REL : (Form, List[Form], List[Form]) -> Bool)((p : Form), (w : List[Form]), (x : List[Form])) == (MAXIMAL_CONSISTENT(p, w) && (∀ q : Form, MEM(q, w) → SUBSENTENCE(q, p)) && MAXIMAL_CONSISTENT(p, x) && (∀ q : Form, MEM(q, x) → SUBSENTENCE(q, p)) && (∀ B : Form, MEM(Box(B), w) → MEM(Box(B), x) && MEM(B, x)) && (∃ E : Form, MEM(Box(E), x) && MEM(Not(Box(E)), w)))")))
+  thm_store.set("GL_STANDARD_REL", @pair.new_definition(@term_syntax.parse_term("(GL_STANDARD_REL : (Form, List[Form], List[Form]) -> Bool)((p : Form), (w : List[Form]), (x : List[Form])) == (MAXIMAL_CONSISTENT(p, w) && (∀ q : Form, MEM(q, w) → SUBSENTENCE(q, p)) && MAXIMAL_CONSISTENT(p, x) && (∀ q : Form, MEM(q, x) → SUBSENTENCE(q, p)) && (∀ B : Form, MEM(Box(B), w) → MEM(Box(B), x) && MEM(B, x)) && (∃ E : Form, MEM(Box(E), x) && MEM(Not(Box(E)), w)))")))
 }
-
-///|
-let gl_standard_rel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_STANDARD_REL")
 
 ///|
 /// `GL_STANDARD_REL`
 pub fn gl_standard_rel() -> @kernel.Thm {
-  gl_standard_rel_c.get()
+  thm_store.get("GL_STANDARD_REL")
 }
 
 ///|
@@ -1257,16 +1146,13 @@ fn step_38() -> Unit raise {
   let t570 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@sets.member_not_empty()), @sets.in_elim_thm()])), t569), @tactics.all_tac])
   let t568 = @simp.rewrite_tac(@list.List([@gl.itf()]))
   let t610 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@theorems.intro_tac("forall p; p"), t568), @tactics.conj_tac), t570), @tactics.conj_tac), t572), @tactics.conj_tac), t596), @tactics.conj_tac), t605), t606), t607), t608), t609)
-  itf_maximal_consistent_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, !op_bar_minus_minus(p) → ITF(({(M : List[Form]) | MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p))}, GL_STANDARD_REL(p)))"), t610))
+  thm_store.set("ITF_MAXIMAL_CONSISTENT", @tactics.prove(@term_syntax.parse_term("∀ p : Form, !op_bar_minus_minus(p) → ITF(({(M : List[Form]) | MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p))}, GL_STANDARD_REL(p)))"), t610))
 }
-
-///|
-let itf_maximal_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITF_MAXIMAL_CONSISTENT")
 
 ///|
 /// `ITF_MAXIMAL_CONSISTENT`
 pub fn itf_maximal_consistent() -> @kernel.Thm {
-  itf_maximal_consistent_c.get()
+  thm_store.get("ITF_MAXIMAL_CONSISTENT")
 }
 
 ///|
@@ -1461,16 +1347,13 @@ fn step_39() -> Unit raise {
   })
   let t655 = @theorems.intro_tac("p maxM subM maxw subw notp boxq rrr")
   let t778 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t655), t660), t664), t665), t666), t710), t712), @tactics.ants_tac), t744), t745), t746), t747), @tactics.conj_tac), t764), t769), t770), t771), t772), t773), t774), t775), t776), t777)
-  accessibility_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ M : List[Form], ∀ w : List[Form], ∀ q : Form, !op_bar_minus_minus(p) && MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p)) && MAXIMAL_CONSISTENT(p, w) && (∀ q : Form, MEM(q, w) → SUBSENTENCE(q, p)) && MEM(Not(p), M) && SUBFORMULA(Box(q), p) && (∀ x : List[Form], GL_STANDARD_REL(p, w, x) → MEM(q, x)) → MEM(Box(q), w)"), t778))
+  thm_store.set("ACCESSIBILITY_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ M : List[Form], ∀ w : List[Form], ∀ q : Form, !op_bar_minus_minus(p) && MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p)) && MAXIMAL_CONSISTENT(p, w) && (∀ q : Form, MEM(q, w) → SUBSENTENCE(q, p)) && MEM(Not(p), M) && SUBFORMULA(Box(q), p) && (∀ x : List[Form], GL_STANDARD_REL(p, w, x) → MEM(q, x)) → MEM(Box(q), w)"), t778))
 }
-
-///|
-let accessibility_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ACCESSIBILITY_LEMMA")
 
 ///|
 /// `ACCESSIBILITY_LEMMA`
 pub fn accessibility_lemma() -> @kernel.Thm {
-  accessibility_lemma_c.get()
+  thm_store.get("ACCESSIBILITY_LEMMA")
 }
 
 ///|
@@ -1518,16 +1401,13 @@ fn step_40() -> Unit raise {
   let t782 = @term_syntax.parse_term("GL_STANDARD_REL((p : Form))")
   let t783 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(M : List[Form]) | MAXIMAL_CONSISTENT((p : Form), M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p))}"), t782, t781, t780, t779]), gl_truth_lemma()))
   let t813 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t783), @tactics.ants_tac), t798), t805), @tactics.ants_tac), t806), t811), t812)
-  gl_countermodel_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : List[Form], ∀ p : Form, !op_bar_minus_minus(p) && MAXIMAL_CONSISTENT(p, M) && MEM(Not(p), M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p)) → !holds(({(M : List[Form]) | MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p))}, GL_STANDARD_REL(p)), (a : List[Char]) => (w : List[Form]) => SUBFORMULA(Atom(a), p) && MEM(Atom(a), w), p, M)"), t813))
+  thm_store.set("GL_COUNTERMODEL", @tactics.prove(@term_syntax.parse_term("∀ M : List[Form], ∀ p : Form, !op_bar_minus_minus(p) && MAXIMAL_CONSISTENT(p, M) && MEM(Not(p), M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p)) → !holds(({(M : List[Form]) | MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p))}, GL_STANDARD_REL(p)), (a : List[Char]) => (w : List[Form]) => SUBFORMULA(Atom(a), p) && MEM(Atom(a), w), p, M)"), t813))
 }
-
-///|
-let gl_countermodel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_COUNTERMODEL")
 
 ///|
 /// `GL_COUNTERMODEL`
 pub fn gl_countermodel() -> @kernel.Thm {
-  gl_countermodel_c.get()
+  thm_store.get("GL_COUNTERMODEL")
 }
 
 ///|
@@ -1543,16 +1423,13 @@ fn step_41() -> Unit raise {
   let t815 = @tactics.exists_tac(@term_syntax.parse_term("(a : List[Char]) => (w : List[Form]) => SUBFORMULA(Atom(a), (p : Form)) && MEM(Atom(a), w)"))
   let t814 = @simp.rewrite_tac(@list.List([@modal.holds_in(), @class.not_forall_thm(), @class.not_imp(), @sets.in_elim_thm()]))
   let t823 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@theorems.intro_tac("forall p; p"), t814), t815), t818), t819), t820), t821), t822)
-  gl_countermodel_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, !op_bar_minus_minus(p) → !holds_in(({(M : List[Form]) | MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p))}, GL_STANDARD_REL(p)), p)"), t823))
+  thm_store.set("GL_COUNTERMODEL_ALT", @tactics.prove(@term_syntax.parse_term("∀ p : Form, !op_bar_minus_minus(p) → !holds_in(({(M : List[Form]) | MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p))}, GL_STANDARD_REL(p)), p)"), t823))
 }
-
-///|
-let gl_countermodel_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_COUNTERMODEL_ALT")
 
 ///|
 /// `GL_COUNTERMODEL_ALT`
 pub fn gl_countermodel_alt() -> @kernel.Thm {
-  gl_countermodel_alt_c.get()
+  thm_store.get("GL_COUNTERMODEL_ALT")
 }
 
 ///|
@@ -1569,16 +1446,13 @@ fn step_42() -> Unit raise {
   let t833 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.gen_rewrite_tac(fn(x824 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x824
   }, @list.List([@equal.gsym(@class.contrapos_thm())]))), t825), t826), t827), t828), @tactics.conj_tac), t830), t831), t832)
-  completeness_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, (op_bar_eq : ((((List[Form]) -> Bool, (List[Form], List[Form]) -> Bool)) -> Bool, Form) -> Bool)((ITF : (((List[Form]) -> Bool, (List[Form], List[Form]) -> Bool)) -> Bool), p) → op_bar_minus_minus(p)"), t833))
+  thm_store.set("COMPLETENESS_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ p : Form, (op_bar_eq : ((((List[Form]) -> Bool, (List[Form], List[Form]) -> Bool)) -> Bool, Form) -> Bool)((ITF : (((List[Form]) -> Bool, (List[Form], List[Form]) -> Bool)) -> Bool), p) → op_bar_minus_minus(p)"), t833))
 }
-
-///|
-let completeness_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLETENESS_THEOREM")
 
 ///|
 /// `COMPLETENESS_THEOREM`
 pub fn completeness_theorem() -> @kernel.Thm {
-  completeness_theorem_c.get()
+  thm_store.get("COMPLETENESS_THEOREM")
 }
 
 ///|
@@ -1638,16 +1512,13 @@ fn step_43() -> Unit raise {
     let th = x834
     @meson.meson_tac(@list.List([th, completeness_theorem()]))
   }), t836), t837), t838), t839), t840), t850), t857), @tactics.conj_tac), t867), t868), t869), t870), t872), t873), @tactics.strip_tac), t874), t875), @tactics.conj_tac), t876), @tactics.conj_tac), t879), t880)
-  completeness_theorem_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, (INFINITE : ((A) -> Bool) -> Bool)((UNIV : (A) -> Bool)) && (op_bar_eq : ((((A) -> Bool, (A, A) -> Bool)) -> Bool, Form) -> Bool)((ITF : (((A) -> Bool, (A, A) -> Bool)) -> Bool), p) → op_bar_minus_minus(p)"), t881))
+  thm_store.set("COMPLETENESS_THEOREM_GEN", @tactics.prove(@term_syntax.parse_term("∀ p : Form, (INFINITE : ((A) -> Bool) -> Bool)((UNIV : (A) -> Bool)) && (op_bar_eq : ((((A) -> Bool, (A, A) -> Bool)) -> Bool, Form) -> Bool)((ITF : (((A) -> Bool, (A, A) -> Bool)) -> Bool), p) → op_bar_minus_minus(p)"), t881))
 }
-
-///|
-let completeness_theorem_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLETENESS_THEOREM_GEN")
 
 ///|
 /// `COMPLETENESS_THEOREM_GEN`
 pub fn completeness_theorem_gen() -> @kernel.Thm {
-  completeness_theorem_gen_c.get()
+  thm_store.get("COMPLETENESS_THEOREM_GEN")
 }
 
 ///|
@@ -1704,16 +1575,13 @@ fn step_49() -> Unit raise {
   let t886 = @meson.meson_tac(@list.List([]))
   let t885 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.in_set_of_list())]))
   let t887 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t885), t886)
-  set_of_list_eq_imp_mem_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ m : List[A], ∀ x : A, set_of_list(l) == set_of_list(m) && MEM(x, l) → MEM(x, m)"), t887))
+  thm_store.set("SET_OF_LIST_EQ_IMP_MEM", @tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ m : List[A], ∀ x : A, set_of_list(l) == set_of_list(m) && MEM(x, l) → MEM(x, m)"), t887))
 }
-
-///|
-let set_of_list_eq_imp_mem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SET_OF_LIST_EQ_IMP_MEM")
 
 ///|
 /// `SET_OF_LIST_EQ_IMP_MEM`
 pub fn set_of_list_eq_imp_mem() -> @kernel.Thm {
-  set_of_list_eq_imp_mem_c.get()
+  thm_store.get("SET_OF_LIST_EQ_IMP_MEM")
 }
 
 ///|
@@ -1725,16 +1593,13 @@ fn step_50() -> Unit raise {
   let t889 = @theorems.intro_tac("forall p; p")
   let t888 = @tactics.match_mp_tac(conjlist_imp())
   let t893 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t888), t889), t890), t891), t892)
-  set_of_list_eq_conjlist_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], set_of_list(X) == set_of_list(Y) → op_bar_minus_minus(op_minus_minus_gt(CONJLIST(X), CONJLIST(Y)))"), t893))
+  thm_store.set("SET_OF_LIST_EQ_CONJLIST", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], set_of_list(X) == set_of_list(Y) → op_bar_minus_minus(op_minus_minus_gt(CONJLIST(X), CONJLIST(Y)))"), t893))
 }
-
-///|
-let set_of_list_eq_conjlist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SET_OF_LIST_EQ_CONJLIST")
 
 ///|
 /// `SET_OF_LIST_EQ_CONJLIST`
 pub fn set_of_list_eq_conjlist() -> @kernel.Thm {
-  set_of_list_eq_conjlist_c.get()
+  thm_store.get("SET_OF_LIST_EQ_CONJLIST")
 }
 
 ///|
@@ -1742,16 +1607,13 @@ pub fn set_of_list_eq_conjlist() -> @kernel.Thm {
 fn step_51() -> Unit raise {
   let t894 = @meson.meson_tac(@list.List([set_of_list_eq_conjlist()]))
   let t895 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@gl.gl_iff_def()])), t894)
-  set_of_list_eq_conjlist_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], set_of_list(X) == set_of_list(Y) → op_bar_minus_minus(op_lt_minus_gt(CONJLIST(X), CONJLIST(Y)))"), t895))
+  thm_store.set("SET_OF_LIST_EQ_CONJLIST_EQ", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], set_of_list(X) == set_of_list(Y) → op_bar_minus_minus(op_lt_minus_gt(CONJLIST(X), CONJLIST(Y)))"), t895))
 }
-
-///|
-let set_of_list_eq_conjlist_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SET_OF_LIST_EQ_CONJLIST_EQ")
 
 ///|
 /// `SET_OF_LIST_EQ_CONJLIST_EQ`
 pub fn set_of_list_eq_conjlist_eq() -> @kernel.Thm {
-  set_of_list_eq_conjlist_eq_c.get()
+  thm_store.get("SET_OF_LIST_EQ_CONJLIST_EQ")
 }
 
 ///|
@@ -1772,16 +1634,13 @@ fn step_52() -> Unit raise {
   })
   let t896 = @theorems.intro_tac("forall X Y; eq hp; p")
   let t908 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([consistent()])), t896), t900), t901), t902), t903), t904), t905), t906), t907)
-  set_of_list_eq_consistent_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], set_of_list(X) == set_of_list(Y) && CONSISTENT(X) → CONSISTENT(Y)"), t908))
+  thm_store.set("SET_OF_LIST_EQ_CONSISTENT", @tactics.prove(@term_syntax.parse_term("∀ X : List[Form], ∀ Y : List[Form], set_of_list(X) == set_of_list(Y) && CONSISTENT(X) → CONSISTENT(Y)"), t908))
 }
-
-///|
-let set_of_list_eq_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SET_OF_LIST_EQ_CONSISTENT")
 
 ///|
 /// `SET_OF_LIST_EQ_CONSISTENT`
 pub fn set_of_list_eq_consistent() -> @kernel.Thm {
-  set_of_list_eq_consistent_c.get()
+  thm_store.get("SET_OF_LIST_EQ_CONSISTENT")
 }
 
 ///|
@@ -1792,16 +1651,13 @@ fn step_53() -> Unit raise {
   let t912 = @list.List([@meson.asm_meson_tac(@list.List([set_of_list_eq_consistent()])), t911, t910])
   let t909 = @tactics.repeat_tac(@tactics.strip_tac)
   let t913 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([maximal_consistent()])), t909), t912)
-  set_of_list_eq_maximal_consistent_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], ∀ Y : List[Form], set_of_list(X) == set_of_list(Y) && NOREPETITION(Y) && MAXIMAL_CONSISTENT(p, X) → MAXIMAL_CONSISTENT(p, Y)"), t913))
+  thm_store.set("SET_OF_LIST_EQ_MAXIMAL_CONSISTENT", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ X : List[Form], ∀ Y : List[Form], set_of_list(X) == set_of_list(Y) && NOREPETITION(Y) && MAXIMAL_CONSISTENT(p, X) → MAXIMAL_CONSISTENT(p, Y)"), t913))
 }
-
-///|
-let set_of_list_eq_maximal_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SET_OF_LIST_EQ_MAXIMAL_CONSISTENT")
 
 ///|
 /// `SET_OF_LIST_EQ_MAXIMAL_CONSISTENT`
 pub fn set_of_list_eq_maximal_consistent() -> @kernel.Thm {
-  set_of_list_eq_maximal_consistent_c.get()
+  thm_store.get("SET_OF_LIST_EQ_MAXIMAL_CONSISTENT")
 }
 
 ///|
@@ -1815,88 +1671,67 @@ fn step_54() -> Unit raise {
   let t916 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(set_of_list_eq_maximal_consistent()), t915), @tactics.all_tac])
   let t914 = @simp.rewrite_tac(@list.List([gl_standard_rel()]))
   let t921 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t914), @tactics.strip_tac), @tactics.conj_tac), t916), @tactics.conj_tac), t917), @tactics.conj_tac), t919), t920)
-  set_of_list_eq_gl_standard_rel_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ u1 : List[Form], ∀ u2 : List[Form], ∀ w1 : List[Form], ∀ w2 : List[Form], set_of_list(u1) == set_of_list(w1) && NOREPETITION(w1) && set_of_list(u2) == set_of_list(w2) && NOREPETITION(w2) && GL_STANDARD_REL(p, u1, u2) → GL_STANDARD_REL(p, w1, w2)"), t921))
+  thm_store.set("SET_OF_LIST_EQ_GL_STANDARD_REL", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ u1 : List[Form], ∀ u2 : List[Form], ∀ w1 : List[Form], ∀ w2 : List[Form], set_of_list(u1) == set_of_list(w1) && NOREPETITION(w1) && set_of_list(u2) == set_of_list(w2) && NOREPETITION(w2) && GL_STANDARD_REL(p, u1, u2) → GL_STANDARD_REL(p, w1, w2)"), t921))
 }
-
-///|
-let set_of_list_eq_gl_standard_rel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SET_OF_LIST_EQ_GL_STANDARD_REL")
 
 ///|
 /// `SET_OF_LIST_EQ_GL_STANDARD_REL`
 pub fn set_of_list_eq_gl_standard_rel() -> @kernel.Thm {
-  set_of_list_eq_gl_standard_rel_c.get()
+  thm_store.get("SET_OF_LIST_EQ_GL_STANDARD_REL")
 }
-
-///|
-let gl_stdworlds_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_STDWORLDS_RULES")
 
 ///|
 /// `GL_STDWORLDS_RULES`
 pub fn gl_stdworlds_rules() -> @kernel.Thm {
-  gl_stdworlds_rules_c.get()
+  thm_store.get("GL_STDWORLDS_RULES")
 }
-
-///|
-let gl_stdworlds_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_STDWORLDS_INDUCT")
 
 ///|
 /// `GL_STDWORLDS_INDUCT`
 pub fn gl_stdworlds_induct() -> @kernel.Thm {
-  gl_stdworlds_induct_c.get()
+  thm_store.get("GL_STDWORLDS_INDUCT")
 }
-
-///|
-let gl_stdworlds_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_STDWORLDS_CASES")
 
 ///|
 /// `GL_STDWORLDS_CASES`
 pub fn gl_stdworlds_cases() -> @kernel.Thm {
-  gl_stdworlds_cases_c.get()
+  thm_store.get("GL_STDWORLDS_CASES")
 }
 
 ///|
 /// GL_STDWORLDS_RULES, GL_STDWORLDS_INDUCT, GL_STDWORLDS_CASES
 fn step_55() -> Unit raise {
   let (gl_stdworlds_rules, gl_stdworlds_induct, gl_stdworlds_cases) = @sets.new_inductive_set(@term_syntax.parse_term("∀ M : List[Form], MAXIMAL_CONSISTENT((p : Form), M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p)) → IN(set_of_list(M), (GL_STDWORLDS : (Form, (Form) -> Bool) -> Bool)(p))"))
-  gl_stdworlds_rules_c.set(gl_stdworlds_rules)
-  gl_stdworlds_induct_c.set(gl_stdworlds_induct)
-  gl_stdworlds_cases_c.set(gl_stdworlds_cases)
+  thm_store.set("GL_STDWORLDS_RULES", gl_stdworlds_rules)
+  thm_store.set("GL_STDWORLDS_INDUCT", gl_stdworlds_induct)
+  thm_store.set("GL_STDWORLDS_CASES", gl_stdworlds_cases)
 }
-
-///|
-let gl_stdrel_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_STDREL_RULES")
 
 ///|
 /// `GL_STDREL_RULES`
 pub fn gl_stdrel_rules() -> @kernel.Thm {
-  gl_stdrel_rules_c.get()
+  thm_store.get("GL_STDREL_RULES")
 }
-
-///|
-let gl_stdrel_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_STDREL_INDUCT")
 
 ///|
 /// `GL_STDREL_INDUCT`
 pub fn gl_stdrel_induct() -> @kernel.Thm {
-  gl_stdrel_induct_c.get()
+  thm_store.get("GL_STDREL_INDUCT")
 }
-
-///|
-let gl_stdrel_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_STDREL_CASES")
 
 ///|
 /// `GL_STDREL_CASES`
 pub fn gl_stdrel_cases() -> @kernel.Thm {
-  gl_stdrel_cases_c.get()
+  thm_store.get("GL_STDREL_CASES")
 }
 
 ///|
 /// GL_STDREL_RULES, GL_STDREL_INDUCT, GL_STDREL_CASES
 fn step_56() -> Unit raise {
   let (gl_stdrel_rules, gl_stdrel_induct, gl_stdrel_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("∀ w1 : List[Form], ∀ w2 : List[Form], GL_STANDARD_REL((p : Form), w1, w2) → (GL_STDREL : (Form, (Form) -> Bool, (Form) -> Bool) -> Bool)(p, set_of_list(w1), set_of_list(w2))"))
-  gl_stdrel_rules_c.set(gl_stdrel_rules)
-  gl_stdrel_induct_c.set(gl_stdrel_induct)
-  gl_stdrel_cases_c.set(gl_stdrel_cases)
+  thm_store.set("GL_STDREL_RULES", gl_stdrel_rules)
+  thm_store.set("GL_STDREL_INDUCT", gl_stdrel_induct)
+  thm_store.set("GL_STDREL_CASES", gl_stdrel_cases)
 }
 
 ///|
@@ -1907,16 +1742,13 @@ fn step_57() -> Unit raise {
   let t923 = @tactics.repeat_tac(@tactics.strip_tac)
   let t922 = @simp.rewrite_tac(@list.List([gl_standard_rel()]))
   let t926 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(gl_stdrel_induct())), t922), t923), t924), t925)
-  gl_stdrel_imp_gl_stdworlds_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ w1 : (Form) -> Bool, ∀ w2 : (Form) -> Bool, GL_STDREL(p, w1, w2) → IN(w1, GL_STDWORLDS(p)) && IN(w2, GL_STDWORLDS(p))"), t926))
+  thm_store.set("GL_STDREL_IMP_GL_STDWORLDS", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ w1 : (Form) -> Bool, ∀ w2 : (Form) -> Bool, GL_STDREL(p, w1, w2) → IN(w1, GL_STDWORLDS(p)) && IN(w2, GL_STDWORLDS(p))"), t926))
 }
-
-///|
-let gl_stdrel_imp_gl_stdworlds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_STDREL_IMP_GL_STDWORLDS")
 
 ///|
 /// `GL_STDREL_IMP_GL_STDWORLDS`
 pub fn gl_stdrel_imp_gl_stdworlds() -> @kernel.Thm {
-  gl_stdrel_imp_gl_stdworlds_c.get()
+  thm_store.get("GL_STDREL_IMP_GL_STDWORLDS")
 }
 
 ///|
@@ -1960,16 +1792,13 @@ fn step_58() -> Unit raise {
   let t928 = @simp.asm_rewrite_tac(@list.List([@sets.in_elim_thm()]))
   let t927 = @tactics.repeat_tac(@tactics.gen_tac)
   let t964 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@modal.bisimimulation()]))), t927), @tactics.strip_tac), t928), @tactics.conj_tac), t930), @tactics.conj_tac), t941), t942), t943), t944), t945), t946), t947), t948), @tactics.conj_tac), t950), @tactics.conj_tac), t957), @tactics.conj_tac), t958), t959), t960), t961), t962), t963)
-  bisimimulation_set_of_list_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, BISIMIMULATION(({(M : List[Form]) | MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p))}, GL_STANDARD_REL(p), (a : List[Char]) => (w : List[Form]) => SUBFORMULA(Atom(a), p) && MEM(Atom(a), w)), (GL_STDWORLDS(p), GL_STDREL(p), (a : List[Char]) => (w : (Form) -> Bool) => SUBFORMULA(Atom(a), p) && IN(Atom(a), w)), (w1 : List[Form]) => (w2 : (Form) -> Bool) => MAXIMAL_CONSISTENT(p, w1) && (∀ q : Form, MEM(q, w1) → SUBSENTENCE(q, p)) && IN(w2, GL_STDWORLDS(p)) && set_of_list(w1) == w2)"), t964))
+  thm_store.set("BISIMIMULATION_SET_OF_LIST", @tactics.prove(@term_syntax.parse_term("∀ p : Form, BISIMIMULATION(({(M : List[Form]) | MAXIMAL_CONSISTENT(p, M) && (∀ q : Form, MEM(q, M) → SUBSENTENCE(q, p))}, GL_STANDARD_REL(p), (a : List[Char]) => (w : List[Form]) => SUBFORMULA(Atom(a), p) && MEM(Atom(a), w)), (GL_STDWORLDS(p), GL_STDREL(p), (a : List[Char]) => (w : (Form) -> Bool) => SUBFORMULA(Atom(a), p) && IN(Atom(a), w)), (w1 : List[Form]) => (w2 : (Form) -> Bool) => MAXIMAL_CONSISTENT(p, w1) && (∀ q : Form, MEM(q, w1) → SUBSENTENCE(q, p)) && IN(w2, GL_STDWORLDS(p)) && set_of_list(w1) == w2)"), t964))
 }
-
-///|
-let bisimimulation_set_of_list_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BISIMIMULATION_SET_OF_LIST")
 
 ///|
 /// `BISIMIMULATION_SET_OF_LIST`
 pub fn bisimimulation_set_of_list() -> @kernel.Thm {
-  bisimimulation_set_of_list_c.get()
+  thm_store.get("BISIMIMULATION_SET_OF_LIST")
 }
 
 ///|
@@ -2011,16 +1840,13 @@ fn step_59() -> Unit raise {
   let t966 = @drule.match_mp(nonempty_maximal_consistent())(t965)
   let t967 = @theorems.destruct_tac("@M. max mem subf")(t966)
   let t994 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@theorems.intro_tac("forall p; p"), t967), t968), t979), t980), t981), @tactics.conj_tac), t983), t987), t988), t989), t990), t991), t992), t993)
-  gl_countermodel_finite_sets_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, !op_bar_minus_minus(p) → !holds_in((GL_STDWORLDS(p), GL_STDREL(p)), p)"), t994))
+  thm_store.set("GL_COUNTERMODEL_FINITE_SETS", @tactics.prove(@term_syntax.parse_term("∀ p : Form, !op_bar_minus_minus(p) → !holds_in((GL_STDWORLDS(p), GL_STDREL(p)), p)"), t994))
 }
-
-///|
-let gl_countermodel_finite_sets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GL_COUNTERMODEL_FINITE_SETS")
 
 ///|
 /// `GL_COUNTERMODEL_FINITE_SETS`
 pub fn gl_countermodel_finite_sets() -> @kernel.Thm {
-  gl_countermodel_finite_sets_c.get()
+  thm_store.get("GL_COUNTERMODEL_FINITE_SETS")
 }
 
 ///|

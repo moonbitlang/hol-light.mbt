@@ -1,6 +1,9 @@
 // Translated from upstream Examples/gcdrecurrence.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/gcdrecurrence")
+
+///|
 /// Examples/gcdrecurrence.ml:8
 fn step_1() -> Unit raise {
   @int.prioritize_int(())
@@ -36,16 +39,13 @@ fn step_2() -> Unit raise {
   let t2 = @wf.wf_induct_tac(@term_syntax.parse_term("(m : Num) + (n : Num)"))
   let t1 = @tactics.repeat_tac(@tactics.gen_tac)
   let t23 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t1), t2), t3), t4), t5), t6), t11), t12), t13), t17), t20), t21), t22), @int.asm_arith_tac)
-  induct_special_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Num, Num) -> Bool, (∀ n : Num, P(0, n)) && (∀ m : Num, ∀ n : Num, P(m, n) == P(n, m)) && (∀ m : Num, ∀ n : Num, P(m, n) → P(n, m + n)) → (∀ m : Num, ∀ n : Num, P(m, n))"), t23))
+  thm_store.set("INDUCT_SPECIAL", @tactics.prove(@term_syntax.parse_term("∀ P : (Num, Num) -> Bool, (∀ n : Num, P(0, n)) && (∀ m : Num, ∀ n : Num, P(m, n) == P(n, m)) && (∀ m : Num, ∀ n : Num, P(m, n) → P(n, m + n)) → (∀ m : Num, ∀ n : Num, P(m, n))"), t23))
 }
-
-///|
-let induct_special_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDUCT_SPECIAL")
 
 ///|
 /// `INDUCT_SPECIAL`
 pub fn induct_special() -> @kernel.Thm {
-  induct_special_c.get()
+  thm_store.get("INDUCT_SPECIAL")
 }
 
 ///|
@@ -120,16 +120,13 @@ fn step_3() -> Unit raise {
     }
   })
   let t78 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t27), t32), t36), t49), t53), t61), t65), t72), @tactics.gen_tac), t73), t74), t76), t77)
-  int_divisors_recurrence_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : (Num) -> Int, ∀ a : Int, ∀ b : Int, G(0) == int_of_num(0) && G(1) == int_of_num(1) && coprime((a, b)) && (∀ n : Num, G(n + 2) == a * G(n + 1) + b * G(n)) → (∀ d : Int, ∀ m : Num, ∀ n : Num, (divides(d, G(m)) && divides(d, G(n))) == divides(d, G(gcd((m, n)))))"), t78))
+  thm_store.set("INT_DIVISORS_RECURRENCE", @tactics.prove(@term_syntax.parse_term("∀ G : (Num) -> Int, ∀ a : Int, ∀ b : Int, G(0) == int_of_num(0) && G(1) == int_of_num(1) && coprime((a, b)) && (∀ n : Num, G(n + 2) == a * G(n + 1) + b * G(n)) → (∀ d : Int, ∀ m : Num, ∀ n : Num, (divides(d, G(m)) && divides(d, G(n))) == divides(d, G(gcd((m, n)))))"), t78))
 }
-
-///|
-let int_divisors_recurrence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_DIVISORS_RECURRENCE")
 
 ///|
 /// `INT_DIVISORS_RECURRENCE`
 pub fn int_divisors_recurrence() -> @kernel.Thm {
-  int_divisors_recurrence_c.get()
+  thm_store.get("INT_DIVISORS_RECURRENCE")
 }
 
 ///|
@@ -139,16 +136,13 @@ fn step_4() -> Unit raise {
   let t80 = @simp.rewrite_tac(@list.List([@integer.int_divides_antisym_divisors(), @integer.int_divides_gcd()]))
   let t79 = @simp.asm_simp_tac(@list.List([@equal.gsym(@integer.int_divides_antisym_pos()), @integer.int_gcd_pos()]))
   let t82 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t79), t80), t81)
-  int_gcd_recurrence_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : (Num) -> Int, ∀ a : Int, ∀ b : Int, G(0) == int_of_num(0) && G(1) == int_of_num(1) && coprime((a, b)) && (∀ n : Num, G(n + 2) == a * G(n + 1) + b * G(n)) && (∀ n : Num, int_of_num(0) <= G(n)) → (∀ m : Num, ∀ n : Num, gcd((G(m), G(n))) == G(gcd((m, n))))"), t82))
+  thm_store.set("INT_GCD_RECURRENCE", @tactics.prove(@term_syntax.parse_term("∀ G : (Num) -> Int, ∀ a : Int, ∀ b : Int, G(0) == int_of_num(0) && G(1) == int_of_num(1) && coprime((a, b)) && (∀ n : Num, G(n + 2) == a * G(n + 1) + b * G(n)) && (∀ n : Num, int_of_num(0) <= G(n)) → (∀ m : Num, ∀ n : Num, gcd((G(m), G(n))) == G(gcd((m, n))))"), t82))
 }
-
-///|
-let int_gcd_recurrence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_GCD_RECURRENCE")
 
 ///|
 /// `INT_GCD_RECURRENCE`
 pub fn int_gcd_recurrence() -> @kernel.Thm {
-  int_gcd_recurrence_c.get()
+  thm_store.get("INT_GCD_RECURRENCE")
 }
 
 ///|
@@ -162,16 +156,13 @@ fn step_5() -> Unit raise {
   let t84 = @term_syntax.parse_term("int_of_num((a : Num))")
   let t85 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("o(int_of_num, (G : (Num) -> Num))"), t84, t83]), int_gcd_recurrence()))
   let t90 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t85), t87), t89)
-  gcd_recurrence_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : (Num) -> Num, ∀ a : Num, ∀ b : Num, G(0) == 0 && G(1) == 1 && coprime((a, b)) && (∀ n : Num, G(n + 2) == a * G(n + 1) + b * G(n)) → (∀ m : Num, ∀ n : Num, gcd((G(m), G(n))) == G(gcd((m, n))))"), t90))
+  thm_store.set("GCD_RECURRENCE", @tactics.prove(@term_syntax.parse_term("∀ G : (Num) -> Num, ∀ a : Num, ∀ b : Num, G(0) == 0 && G(1) == 1 && coprime((a, b)) && (∀ n : Num, G(n + 2) == a * G(n + 1) + b * G(n)) → (∀ m : Num, ∀ n : Num, gcd((G(m), G(n))) == G(gcd((m, n))))"), t90))
 }
-
-///|
-let gcd_recurrence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_RECURRENCE")
 
 ///|
 /// `GCD_RECURRENCE`
 pub fn gcd_recurrence() -> @kernel.Thm {
-  gcd_recurrence_c.get()
+  thm_store.get("GCD_RECURRENCE")
 }
 
 ///|
@@ -179,16 +170,13 @@ pub fn gcd_recurrence() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t91 = @meson.meson_tac(@list.List([@prime.divisors_eq(), gcd_recurrence()]))
   let t92 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@prime.divides_gcd())])), t91)
-  divisors_recurrence_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : (Num) -> Num, ∀ a : Num, ∀ b : Num, G(0) == 0 && G(1) == 1 && coprime((a, b)) && (∀ n : Num, G(n + 2) == a * G(n + 1) + b * G(n)) → (∀ d : Num, ∀ m : Num, ∀ n : Num, (divides(d, G(m)) && divides(d, G(n))) == divides(d, G(gcd((m, n)))))"), t92))
+  thm_store.set("DIVISORS_RECURRENCE", @tactics.prove(@term_syntax.parse_term("∀ G : (Num) -> Num, ∀ a : Num, ∀ b : Num, G(0) == 0 && G(1) == 1 && coprime((a, b)) && (∀ n : Num, G(n + 2) == a * G(n + 1) + b * G(n)) → (∀ d : Num, ∀ m : Num, ∀ n : Num, (divides(d, G(m)) && divides(d, G(n))) == divides(d, G(gcd((m, n)))))"), t92))
 }
-
-///|
-let divisors_recurrence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVISORS_RECURRENCE")
 
 ///|
 /// `DIVISORS_RECURRENCE`
 pub fn divisors_recurrence() -> @kernel.Thm {
-  divisors_recurrence_c.get()
+  thm_store.get("DIVISORS_RECURRENCE")
 }
 
 ///|
@@ -213,16 +201,13 @@ fn step_7() -> Unit raise {
   let t94 = @equal.gsym(@int.int_of_num_pow())
   let t95 = @equal.gsym(@int.int_of_num_sub())
   let t109 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@equal.gsym(@int.int_of_num_eq()), @int.num_gcd_v1(), t95, t94, @arith.exp_lt_0(), @calc_num.arith(), t93])), t96), t101), t102), t103), t104), t108)
-  gcd_mersenne_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, gcd((EXP(2, m) - 1, EXP(2, n) - 1)) == EXP(2, gcd((m, n))) - 1"), t109))
+  thm_store.set("GCD_MERSENNE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, gcd((EXP(2, m) - 1, EXP(2, n) - 1)) == EXP(2, gcd((m, n))) - 1"), t109))
 }
-
-///|
-let gcd_mersenne_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_MERSENNE")
 
 ///|
 /// `GCD_MERSENNE`
 pub fn gcd_mersenne() -> @kernel.Thm {
-  gcd_mersenne_c.get()
+  thm_store.get("GCD_MERSENNE")
 }
 
 ///|
@@ -231,31 +216,25 @@ fn step_8() -> Unit raise {
   let t111 = @simp.simp_tac(@list.List([@arith.exp_eq_0(), @arith.eq_exp(), @calc_num.arith_eq(), @int.arith_rule(@term_syntax.parse_term("!((x : Num) == 0) && !((y : Num) == 0) → (x - 1 == y - 1) == (x == y)"))]))
   let t110 = @simp.rewrite_tac(@list.List([@prime.divides_gcd_left(), gcd_mersenne()]))
   let t112 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t110), t111)
-  divides_mersenne_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(EXP(2, m) - 1, EXP(2, n) - 1) == divides(m, n)"), t112))
+  thm_store.set("DIVIDES_MERSENNE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(EXP(2, m) - 1, EXP(2, n) - 1) == divides(m, n)"), t112))
 }
-
-///|
-let divides_mersenne_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_MERSENNE")
 
 ///|
 /// `DIVIDES_MERSENNE`
 pub fn divides_mersenne() -> @kernel.Thm {
-  divides_mersenne_c.get()
+  thm_store.get("DIVIDES_MERSENNE")
 }
 
 ///|
 /// fib
 fn step_9() -> Unit raise {
-  fib_c.set(@define.define_(@term_syntax.parse_term("(fib : (Num) -> Num)(0) == 0 && fib(1) == 1 && (∀ n : Num, fib(n + 2) == fib(n + 1) + fib(n))")))
+  thm_store.set("fib", @define.define_(@term_syntax.parse_term("(fib : (Num) -> Num)(0) == 0 && fib(1) == 1 && (∀ n : Num, fib(n + 2) == fib(n + 1) + fib(n))")))
 }
-
-///|
-let fib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fib")
 
 ///|
 /// `fib`
 pub fn fib() -> @kernel.Thm {
-  fib_c.get()
+  thm_store.get("fib")
 }
 
 ///|
@@ -264,16 +243,13 @@ fn step_10() -> Unit raise {
   let t114 = @simp.rewrite_tac(@list.List([fib(), @prime.coprime_1()]))
   let t113 = @tactics.repeat_tac(@tactics.exists_tac(@term_syntax.parse_term("1")))
   let t115 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(gcd_recurrence()), t113), t114), @int.arith_tac)
-  gcd_fib_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, gcd((fib(m), fib(n))) == fib(gcd((m, n)))"), t115))
+  thm_store.set("GCD_FIB", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, gcd((fib(m), fib(n))) == fib(gcd((m, n)))"), t115))
 }
-
-///|
-let gcd_fib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_FIB")
 
 ///|
 /// `GCD_FIB`
 pub fn gcd_fib() -> @kernel.Thm {
-  gcd_fib_c.get()
+  thm_store.get("GCD_FIB")
 }
 
 ///|
@@ -286,16 +262,13 @@ fn step_11() -> Unit raise {
   let t117 = @tactics.match_mp_tac(@nums.num_induction())
   let t116 = @simp.rewrite_tac(@list.List([fib()]))
   let t122 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@nums.num_induction()), t116), t117), t118), t119), t120), t121)
-  fib_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, (fib(n) == 0) == (n == 0)"), t122))
+  thm_store.set("FIB_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ n : Num, (fib(n) == 0) == (n == 0)"), t122))
 }
-
-///|
-let fib_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FIB_EQ_0")
 
 ///|
 /// `FIB_EQ_0`
 pub fn fib_eq_0() -> @kernel.Thm {
-  fib_eq_0_c.get()
+  thm_store.get("FIB_EQ_0")
 }
 
 ///|
@@ -306,16 +279,13 @@ fn step_12() -> Unit raise {
   let t124 = @tactics.match_mp_tac(@nums.num_induction())
   let t123 = @simp.rewrite_tac(@list.List([@arith.le_refl(), @arith.le_trans()]))
   let t127 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@arith.transitive_stepwise_le()), t123), t124), t125), t126), @int.arith_tac)
-  fib_increases_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → fib(m) <= fib(n)"), t127))
+  thm_store.set("FIB_INCREASES_LE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → fib(m) <= fib(n)"), t127))
 }
-
-///|
-let fib_increases_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FIB_INCREASES_LE")
 
 ///|
 /// `FIB_INCREASES_LE`
 pub fn fib_increases_le() -> @kernel.Thm {
-  fib_increases_le_c.get()
+  thm_store.get("FIB_INCREASES_LE")
 }
 
 ///|
@@ -327,16 +297,13 @@ fn step_13() -> Unit raise {
   let t130 = @tactics.trans_tac(@arith.lte_trans())(t129)
   let t128 = @tactics.repeat_tac(@tactics.strip_tac)
   let t133 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@calc_num.arith()]))), t128), t130), t131), t132), @int.asm_arith_tac)
-  fib_increases_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 2 <= m && m < n → fib(m) < fib(n)"), t133))
+  thm_store.set("FIB_INCREASES_LT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 2 <= m && m < n → fib(m) < fib(n)"), t133))
 }
-
-///|
-let fib_increases_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FIB_INCREASES_LT")
 
 ///|
 /// `FIB_INCREASES_LT`
 pub fn fib_increases_lt() -> @kernel.Thm {
-  fib_increases_lt_c.get()
+  thm_store.get("FIB_INCREASES_LT")
 }
 
 ///|
@@ -348,16 +315,13 @@ fn step_14() -> Unit raise {
   let t135 = @tactics.match_mp_tac(@nums.num_induction())
   let t134 = @simp.rewrite_tac(@list.List([fib(), @calc_num.arith()]))
   let t139 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@nums.num_induction()), t134), t135), t136), t137), t138), @int.arith_tac)
-  fib_eq_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, (fib(n) == 1) == (n == 1 || n == 2)"), t139))
+  thm_store.set("FIB_EQ_1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, (fib(n) == 1) == (n == 1 || n == 2)"), t139))
 }
-
-///|
-let fib_eq_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FIB_EQ_1")
 
 ///|
 /// `FIB_EQ_1`
 pub fn fib_eq_1() -> @kernel.Thm {
-  fib_eq_1_c.get()
+  thm_store.get("FIB_EQ_1")
 }
 
 ///|
@@ -385,46 +349,37 @@ fn step_15() -> Unit raise {
   let t142 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("gcd(((m : Num), (n : Num)))"), t141]), @int.divides_le()))
   let t140 = @simp.rewrite_tac(@list.List([@prime.divides_gcd_left(), gcd_fib()]))
   let t161 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t140), t142), t143), t144), t145), t146), t147), t148), t149), t150), t151), t152), t153), t154), t160)
-  divides_fib_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(fib(m), fib(n)) == (divides(m, n) || n == 0 || m == 2)"), t161))
+  thm_store.set("DIVIDES_FIB", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(fib(m), fib(n)) == (divides(m, n) || n == 0 || m == 2)"), t161))
 }
-
-///|
-let divides_fib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_FIB")
 
 ///|
 /// `DIVIDES_FIB`
 pub fn divides_fib() -> @kernel.Thm {
-  divides_fib_c.get()
+  thm_store.get("DIVIDES_FIB")
 }
 
 ///|
 /// pellx
 fn step_16() -> Unit raise {
-  pellx_c.set(@define.define_(@term_syntax.parse_term("(∀ a : Num, (pellx : (Num, Num) -> Num)(a, 0) == 1) && (∀ a : Num, pellx(a, 1) == a) && (∀ a : Num, ∀ n : Num, pellx(a, n + 2) == 2 * (a * pellx(a, n + 1)) - pellx(a, n))")))
+  thm_store.set("pellx", @define.define_(@term_syntax.parse_term("(∀ a : Num, (pellx : (Num, Num) -> Num)(a, 0) == 1) && (∀ a : Num, pellx(a, 1) == a) && (∀ a : Num, ∀ n : Num, pellx(a, n + 2) == 2 * (a * pellx(a, n + 1)) - pellx(a, n))")))
 }
-
-///|
-let pellx_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pellx")
 
 ///|
 /// `pellx`
 pub fn pellx() -> @kernel.Thm {
-  pellx_c.get()
+  thm_store.get("pellx")
 }
 
 ///|
 /// pelly
 fn step_17() -> Unit raise {
-  pelly_c.set(@define.define_(@term_syntax.parse_term("(∀ a : Num, (pelly : (Num, Num) -> Num)(a, 0) == 0) && (∀ a : Num, pelly(a, 1) == 1) && (∀ a : Num, ∀ n : Num, pelly(a, n + 2) == 2 * (a * pelly(a, n + 1)) - pelly(a, n))")))
+  thm_store.set("pelly", @define.define_(@term_syntax.parse_term("(∀ a : Num, (pelly : (Num, Num) -> Num)(a, 0) == 0) && (∀ a : Num, pelly(a, 1) == 1) && (∀ a : Num, ∀ n : Num, pelly(a, n + 2) == 2 * (a * pelly(a, n + 1)) - pelly(a, n))")))
 }
-
-///|
-let pelly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pelly")
 
 ///|
 /// `pelly`
 pub fn pelly() -> @kernel.Thm {
-  pelly_c.get()
+  thm_store.get("pelly")
 }
 
 ///|
@@ -436,16 +391,13 @@ fn step_18() -> Unit raise {
   let t164 = @tactics.trans_tac(@arith.le_trans())(t163)
   let t162 = @simp.asm_simp_tac(@list.List([pelly(), @calc_num.arith(), @arith.le_1(), @arith.add1(), @int.arith_rule(@term_syntax.parse_term("(n : Num) + 1 + 1 == n + 2"))]))
   let t167 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))), @tactics.disch_tac), @nums.induct_tac), t162), t164), @tactics.conj_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t165), t166), @int.asm_arith_tac)
-  pelly_increases_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, !(a == 0) → pelly(a, n) <= pelly(a, n + 1)"), t167))
+  thm_store.set("PELLY_INCREASES", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, !(a == 0) → pelly(a, n) <= pelly(a, n + 1)"), t167))
 }
-
-///|
-let pelly_increases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PELLY_INCREASES")
 
 ///|
 /// `PELLY_INCREASES`
 pub fn pelly_increases() -> @kernel.Thm {
-  pelly_increases_c.get()
+  thm_store.get("PELLY_INCREASES")
 }
 
 ///|
@@ -469,16 +421,13 @@ fn step_19() -> Unit raise {
   let t169 = @tactics.match_mp_tac(int_gcd_recurrence())
   let t168 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_of_num_eq()), @int.num_gcd_v1()]))
   let t183 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))), @tactics.disch_tac), t168), t169), t174), t175), @tactics.gen_tac), t176), t177), t178), t180), t181), t182), @int.asm_arith_tac)
-  gcd_pelly_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ m : Num, ∀ n : Num, !(a == 0) → gcd((pelly(a, m), pelly(a, n))) == pelly(a, gcd((m, n)))"), t183))
+  thm_store.set("GCD_PELLY", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ m : Num, ∀ n : Num, !(a == 0) → gcd((pelly(a, m), pelly(a, n))) == pelly(a, gcd((m, n)))"), t183))
 }
-
-///|
-let gcd_pelly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_PELLY")
 
 ///|
 /// `GCD_PELLY`
 pub fn gcd_pelly() -> @kernel.Thm {
-  gcd_pelly_c.get()
+  thm_store.get("GCD_PELLY")
 }
 
 ///|

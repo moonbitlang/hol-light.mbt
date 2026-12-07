@@ -1,48 +1,42 @@
 // Translated from upstream Functionspaces/utils.ml; edit this file directly.
 
 ///|
-/// EQ_TO_IMP
-fn step_1() -> Unit raise {
-  eq_to_imp_c.set(@class.taut(@term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, (P == Q) == ((P → Q) && (Q → P))")))
-}
+let thm_store : @theory.Store = @theory.store("Functionspaces/utils")
 
 ///|
-let eq_to_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_TO_IMP")
+/// EQ_TO_IMP
+fn step_1() -> Unit raise {
+  thm_store.set("EQ_TO_IMP", @class.taut(@term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, (P == Q) == ((P → Q) && (Q → P))")))
+}
 
 ///|
 /// `EQ_TO_IMP`
 pub fn eq_to_imp() -> @kernel.Thm {
-  eq_to_imp_c.get()
+  thm_store.get("EQ_TO_IMP")
 }
 
 ///|
 /// EQ_NOT
 fn step_2() -> Unit raise {
-  eq_not_c.set(@class.taut(@term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, (!P == !Q) == (P == Q)")))
+  thm_store.set("EQ_NOT", @class.taut(@term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, (!P == !Q) == (P == Q)")))
 }
-
-///|
-let eq_not_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_NOT")
 
 ///|
 /// `EQ_NOT`
 pub fn eq_not() -> @kernel.Thm {
-  eq_not_c.get()
+  thm_store.get("EQ_NOT")
 }
 
 ///|
 /// LET_DEFS
 fn step_3() -> Unit raise {
-  let_defs_c.set(@bool.conj(@pair.let_def(), @pair.let_end_def()))
+  thm_store.set("LET_DEFS", @bool.conj(@pair.let_def(), @pair.let_end_def()))
 }
-
-///|
-let let_defs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LET_DEFS")
 
 ///|
 /// `LET_DEFS`
 pub fn let_defs() -> @kernel.Thm {
-  let_defs_c.get()
+  thm_store.get("LET_DEFS")
 }
 
 ///|

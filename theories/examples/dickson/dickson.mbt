@@ -1,6 +1,9 @@
 // Translated from upstream Examples/dickson.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/dickson")
+
+///|
 /// DICKSON
 fn step_1() -> Unit raise {
   let t85 = @meson.asm_meson_tac(@list.List([@arith.lt_trans(), @int.arith_rule(@term_syntax.parse_term("((a : Num) < (i : Num) && !((b : Num) < i) && i < (j : Num) → a < j + (b - i)) && (!(a < i) && a < b && i < j → j + (a - i) < j + (b - i))"))]))
@@ -110,16 +113,13 @@ fn step_1() -> Unit raise {
     }
   })
   let t88 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.abbrev_tac(@term_syntax.parse_term("(bad : (Num, (Num, Num) -> Num) -> Bool) == ((n : Num) => (x : (Num, Num) -> Num) => ∀ i : Num, ∀ j : Num, i < j → (∃ k : Num, k < n && x(j, k) < x(i, k)))")), t4), t6), @nums.induct_tac), t8), t9), @tactics.disch_tac), t10), t87)
-  dickson_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : (Num, Num) -> Num, ∃ i : Num, ∃ j : Num, i < j && (∀ k : Num, k < n → x(i, k) <= x(j, k))"), t88))
+  thm_store.set("DICKSON", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : (Num, Num) -> Num, ∃ i : Num, ∃ j : Num, i < j && (∀ k : Num, k < n → x(i, k) <= x(j, k))"), t88))
 }
-
-///|
-let dickson_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DICKSON")
 
 ///|
 /// `DICKSON`
 pub fn dickson() -> @kernel.Thm {
-  dickson_c.get()
+  thm_store.get("DICKSON")
 }
 
 ///|

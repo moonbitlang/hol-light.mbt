@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/trig/exp_eval.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/trig/exp_eval")
+
+///|
 /// Formal_ineqs/trig/exp_eval.hl:39
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -53,34 +56,28 @@ fn step_4() -> Unit raise {
   let t5 = @tactics.repeat_tac(@tactics.strip_tac)
   let t12 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), t5), t11)
   let t13 = (@term_syntax.parse_term("interval_arith((x : Real), ((a : Real), (b : Real))) && (lo : Real) <= exp(a) && exp(b) <= (hi : Real) → interval_arith(exp(x), (lo, hi))"), t12)
-  exp_interval_c.set(th_rule((fn(x4 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("exp_interval", th_rule((fn(x4 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x4.0, x4.1)
   })(t13)))
 }
 
 ///|
-let exp_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_interval")
-
-///|
 /// `exp_interval` (not in the signature of its module)
 pub fn exp_interval() -> @kernel.Thm {
-  exp_interval_c.get()
+  thm_store.get("exp_interval")
 }
 
 ///|
 /// bound_pos_low_trans
 fn step_5() -> Unit raise {
   let t14 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), @calc_rat.real_arith_tac)
-  bound_pos_low_trans_c.set(@tactics.prove(@term_syntax.parse_term("(a : Real) <= (e : Real) → interval_arith((r : Real), (real_of_num(0), a)) → r <= e"), t14))
+  thm_store.set("bound_pos_low_trans", @tactics.prove(@term_syntax.parse_term("(a : Real) <= (e : Real) → interval_arith((r : Real), (real_of_num(0), a)) → r <= e"), t14))
 }
-
-///|
-let bound_pos_low_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bound_pos_low_trans")
 
 ///|
 /// `bound_pos_low_trans` (not in the signature of its module)
 pub fn bound_pos_low_trans() -> @kernel.Thm {
-  bound_pos_low_trans_c.get()
+  thm_store.get("bound_pos_low_trans")
 }
 
 ///|
@@ -102,16 +99,13 @@ fn step_6() -> Unit raise {
   let t16 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t15 = @tactics.repeat_tac(@tactics.strip_tac)
   let t30 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), t15), t16), t17), t18), t19), t20), t21), t22), t23), t24), t25), t26), t27), t28), t29)
-  bound_neg_low_trans_c.set(@tactics.prove(@term_syntax.parse_term("(p1 : Real) - (x : Real) * (p2 : Real) <= (e : Real) → interval_arith((a : Real), (real_of_num(0), p1)) && interval_arith(p2, (real_of_num(0), (b : Real))) && real_of_num(0) <= x && x * b <= (n : Real) && (r : Real) <= a - n → r <= e"), t30))
+  thm_store.set("bound_neg_low_trans", @tactics.prove(@term_syntax.parse_term("(p1 : Real) - (x : Real) * (p2 : Real) <= (e : Real) → interval_arith((a : Real), (real_of_num(0), p1)) && interval_arith(p2, (real_of_num(0), (b : Real))) && real_of_num(0) <= x && x * b <= (n : Real) && (r : Real) <= a - n → r <= e"), t30))
 }
-
-///|
-let bound_neg_low_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bound_neg_low_trans")
 
 ///|
 /// `bound_neg_low_trans` (not in the signature of its module)
 pub fn bound_neg_low_trans() -> @kernel.Thm {
-  bound_neg_low_trans_c.get()
+  thm_store.get("bound_neg_low_trans")
 }
 
 ///|
@@ -133,16 +127,13 @@ fn step_7() -> Unit raise {
   let t32 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t31 = @tactics.repeat_tac(@tactics.strip_tac)
   let t46 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), t31), t32), t33), t34), t35), t36), t37), t38), t39), t40), t41), t42), t43), t44), t45)
-  bound_neg_high_trans_c.set(@tactics.prove(@term_syntax.parse_term("(e : Real) <= (p1 : Real) - (x : Real) * (p2 : Real) → interval_arith(p1, (real_of_num(0), (a : Real))) && interval_arith((b : Real), (real_of_num(0), p2)) && real_of_num(0) <= x && (n : Real) <= x * b && a - n <= (r : Real) → e <= r"), t46))
+  thm_store.set("bound_neg_high_trans", @tactics.prove(@term_syntax.parse_term("(e : Real) <= (p1 : Real) - (x : Real) * (p2 : Real) → interval_arith(p1, (real_of_num(0), (a : Real))) && interval_arith((b : Real), (real_of_num(0), p2)) && real_of_num(0) <= x && (n : Real) <= x * b && a - n <= (r : Real) → e <= r"), t46))
 }
-
-///|
-let bound_neg_high_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bound_neg_high_trans")
 
 ///|
 /// `bound_neg_high_trans` (not in the signature of its module)
 pub fn bound_neg_high_trans() -> @kernel.Thm {
-  bound_neg_high_trans_c.get()
+  thm_store.get("bound_neg_high_trans")
 }
 
 ///|
@@ -150,18 +141,15 @@ pub fn bound_neg_high_trans() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t48 = @simp.rewrite_tac(@list.List([@float_theory.float_neg()]))
   let t49 = (@term_syntax.parse_term("(r : Real) <= exp(-float_num(false, (n : Num), (e : Num))) → r <= exp(float_num(true, n, e))"), t48)
-  exp_neg_low_c.set(th_rule((fn(x47 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("exp_neg_low", th_rule((fn(x47 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x47.0, x47.1)
   })(t49)))
 }
 
 ///|
-let exp_neg_low_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_neg_low")
-
-///|
 /// `exp_neg_low` (not in the signature of its module)
 pub fn exp_neg_low() -> @kernel.Thm {
-  exp_neg_low_c.get()
+  thm_store.get("exp_neg_low")
 }
 
 ///|
@@ -169,18 +157,15 @@ pub fn exp_neg_low() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t51 = @simp.rewrite_tac(@list.List([@float_theory.float_neg()]))
   let t52 = (@term_syntax.parse_term("exp(-float_num(false, (n : Num), (e : Num))) <= (r : Real) → exp(float_num(true, n, e)) <= r"), t51)
-  exp_neg_high_c.set(th_rule((fn(x50 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("exp_neg_high", th_rule((fn(x50 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x50.0, x50.1)
   })(t52)))
 }
 
 ///|
-let exp_neg_high_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_neg_high")
-
-///|
 /// `exp_neg_high` (not in the signature of its module)
 pub fn exp_neg_high() -> @kernel.Thm {
-  exp_neg_high_c.get()
+  thm_store.get("exp_neg_high")
 }
 
 ///|
@@ -207,18 +192,15 @@ fn step_10() -> Unit raise {
   let t54 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t68 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t54), t55), t56), t64), t65), t66), t67)
   let t69 = (@term_syntax.parse_term("real_of_num(0) < (t : Real) && t <= exp(-(x : Real)) && inv(t) <= (r : Real) → exp(x) <= r"), t68)
-  exp_pos_high_c.set(th_rule((fn(x53 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("exp_pos_high", th_rule((fn(x53 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x53.0, x53.1)
   })(t69)))
 }
 
 ///|
-let exp_pos_high_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_pos_high")
-
-///|
 /// `exp_pos_high` (not in the signature of its module)
 pub fn exp_pos_high() -> @kernel.Thm {
-  exp_pos_high_c.get()
+  thm_store.get("exp_pos_high")
 }
 
 ///|
@@ -254,18 +236,15 @@ fn step_11() -> Unit raise {
   let t71 = @tactics.undisch_tac(@term_syntax.parse_term("(t : Real) == real_of_num((k : Num))"))
   let t94 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t71), t76), t77), t78), t79), t80), t81), @tactics.conj_tac), t93)
   let t95 = (@term_syntax.parse_term("real_of_num(0) < (t : Real) && t == real_of_num((k : Num)) && (y : Real) <= (x : Real) / t && (lo : Real) <= exp(y) && (low : Real) <= pow(lo, k) && real_of_num(0) <= lo → low <= exp(x)"), t94)
-  exp_reduce_low_c.set(th_rule((fn(x70 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("exp_reduce_low", th_rule((fn(x70 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x70.0, x70.1)
   })(t95)))
 }
 
 ///|
-let exp_reduce_low_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_reduce_low")
-
-///|
 /// `exp_reduce_low` (not in the signature of its module)
 pub fn exp_reduce_low() -> @kernel.Thm {
-  exp_reduce_low_c.get()
+  thm_store.get("exp_reduce_low")
 }
 
 ///|
@@ -301,18 +280,15 @@ fn step_12() -> Unit raise {
   let t97 = @tactics.undisch_tac(@term_syntax.parse_term("(t : Real) == real_of_num((k : Num))"))
   let t120 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t97), t102), t103), t104), t105), t106), t107), @tactics.conj_tac), t119)
   let t121 = (@term_syntax.parse_term("real_of_num(0) < (t : Real) && t == real_of_num((k : Num)) && (x : Real) / t <= (y : Real) && exp(y) <= (hi : Real) && pow(hi, k) <= (high : Real) → exp(x) <= high"), t120)
-  exp_reduce_high_c.set(th_rule((fn(x96 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("exp_reduce_high", th_rule((fn(x96 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x96.0, x96.1)
   })(t121)))
 }
 
 ///|
-let exp_reduce_high_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_reduce_high")
-
-///|
 /// `exp_reduce_high` (not in the signature of its module)
 pub fn exp_reduce_high() -> @kernel.Thm {
-  exp_reduce_high_c.get()
+  thm_store.get("exp_reduce_high")
 }
 
 ///|

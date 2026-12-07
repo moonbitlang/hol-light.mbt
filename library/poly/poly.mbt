@@ -1,6 +1,9 @@
 // Translated from upstream Library/poly.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/poly")
+
+///|
 /// Library/poly.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -75,18 +78,15 @@ fn step_8() -> Unit raise {
 /// poly
 fn step_9() -> Unit raise {
   let t7 = @term_syntax.parse_term("(poly : (List[Real], Real) -> Real)(NIL, (x : Real)) == real_of_num(0) && poly(CONS((h : Real), (t : List[Real])), x) == h + x * poly(t, x)")
-  poly_c.set(
+  thm_store.set("poly",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t7),
   )
 }
 
 ///|
-let poly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly")
-
-///|
 /// `poly`
 pub fn poly() -> @kernel.Thm {
-  poly_c.get()
+  thm_store.get("poly")
 }
 
 ///|
@@ -96,18 +96,15 @@ fn step_10() -> Unit raise {
     @simp.rewrite_tac(@list.List([poly()])),
     @calc_rat.real_arith_tac,
   )
-  poly_const_c.set(
+  thm_store.set("POLY_CONST",
     @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, poly([c], x) == c"), t8),
   )
 }
 
 ///|
-let poly_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_CONST")
-
-///|
 /// `POLY_CONST`
 pub fn poly_const() -> @kernel.Thm {
-  poly_const_c.get()
+  thm_store.get("POLY_CONST")
 }
 
 ///|
@@ -117,131 +114,110 @@ fn step_11() -> Unit raise {
     @simp.rewrite_tac(@list.List([poly()])),
     @calc_rat.real_arith_tac,
   )
-  poly_x_c.set(
+  thm_store.set("POLY_X",
     @tactics.prove(@term_syntax.parse_term("∀ c : _, ∀ x : Real, poly([real_of_num(0), real_of_num(1)], x) == x"), t9),
   )
 }
 
 ///|
-let poly_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_X")
-
-///|
 /// `POLY_X`
 pub fn poly_x() -> @kernel.Thm {
-  poly_x_c.get()
+  thm_store.get("POLY_X")
 }
 
 ///|
 /// poly_add
 fn step_12() -> Unit raise {
   let t10 = @term_syntax.parse_term("(poly_add : (List[Real], List[Real]) -> List[Real])(NIL, (l2 : List[Real])) == l2 && poly_add(CONS((h : Real), (t : List[Real])), l2) == (if l2 == NIL { CONS(h, t) } else { CONS(h + HD(l2), poly_add(t, TL(l2))) })")
-  poly_add_c.set(
+  thm_store.set("poly_add",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t10),
   )
 }
 
 ///|
-let poly_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_add")
-
-///|
 /// `poly_add`
 pub fn poly_add() -> @kernel.Thm {
-  poly_add_c.get()
+  thm_store.get("poly_add")
 }
 
 ///|
 /// poly_cmul
 fn step_13() -> Unit raise {
   let t11 = @term_syntax.parse_term("(poly_cmul : (Real, List[Real]) -> List[Real])((c : Real), NIL) == NIL && poly_cmul(c, CONS((h : Real), (t : List[Real]))) == CONS(c * h, poly_cmul(c, t))")
-  poly_cmul_c.set(
+  thm_store.set("poly_cmul",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t11),
   )
 }
 
 ///|
-let poly_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_cmul")
-
-///|
 /// `poly_cmul`
 pub fn poly_cmul() -> @kernel.Thm {
-  poly_cmul_c.get()
+  thm_store.get("poly_cmul")
 }
 
 ///|
 /// poly_neg
 fn step_14() -> Unit raise {
-  poly_neg_c.set(
+  thm_store.set("poly_neg",
     @pair.new_definition(@term_syntax.parse_term("(poly_neg : (List[Real]) -> List[Real]) == poly_cmul(-real_of_num(1))")),
   )
 }
 
 ///|
-let poly_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_neg")
-
-///|
 /// `poly_neg`
 pub fn poly_neg() -> @kernel.Thm {
-  poly_neg_c.get()
+  thm_store.get("poly_neg")
 }
 
 ///|
 /// poly_mul
 fn step_15() -> Unit raise {
   let t12 = @term_syntax.parse_term("(poly_mul : (List[Real], List[Real]) -> List[Real])(NIL, (l2 : List[Real])) == NIL && poly_mul(CONS((h : Real), (t : List[Real])), l2) == (if t == NIL { poly_cmul(h, l2) } else { poly_add(poly_cmul(h, l2), CONS(real_of_num(0), poly_mul(t, l2))) })")
-  poly_mul_c.set(
+  thm_store.set("poly_mul",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t12),
   )
 }
 
 ///|
-let poly_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_mul")
-
-///|
 /// `poly_mul`
 pub fn poly_mul() -> @kernel.Thm {
-  poly_mul_c.get()
+  thm_store.get("poly_mul")
 }
 
 ///|
 /// poly_exp
 fn step_16() -> Unit raise {
   let t13 = @term_syntax.parse_term("(poly_exp : (List[Real], Num) -> List[Real])((p : List[Real]), 0) == [real_of_num(1)] && poly_exp(p, SUC((n : Num))) == poly_mul(p, poly_exp(p, n))")
-  poly_exp_c.set(
+  thm_store.set("poly_exp",
     @recursion.new_recursive_definition(@nums.num_recursion())(t13),
   )
 }
 
 ///|
-let poly_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_exp")
-
-///|
 /// `poly_exp`
 pub fn poly_exp() -> @kernel.Thm {
-  poly_exp_c.get()
+  thm_store.get("poly_exp")
 }
 
 ///|
 /// poly_diff_aux
 fn step_17() -> Unit raise {
   let t14 = @term_syntax.parse_term("(poly_diff_aux : (Num, List[Real]) -> List[Real])((n : Num), NIL) == NIL && poly_diff_aux(n, CONS((h : Real), (t : List[Real]))) == CONS(real_of_num(n) * h, poly_diff_aux(SUC(n), t))")
-  poly_diff_aux_c.set(
+  thm_store.set("poly_diff_aux",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t14),
   )
 }
 
 ///|
-let poly_diff_aux_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_diff_aux")
-
-///|
 /// `poly_diff_aux`
 pub fn poly_diff_aux() -> @kernel.Thm {
-  poly_diff_aux_c.get()
+  thm_store.get("poly_diff_aux")
 }
 
 ///|
 /// poly_diff
 fn step_18() -> Unit raise {
-  poly_diff_c.set(
+  thm_store.set("poly_diff",
     @pair.new_definition(
       @term_syntax.parse_term("(poly_diff : (List[Real]) -> List[Real])((l : List[Real])) == (if l == NIL { NIL } else { poly_diff_aux(1, TL(l)) })"),
     ),
@@ -249,12 +225,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let poly_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poly_diff")
-
-///|
 /// `poly_diff`
 pub fn poly_diff() -> @kernel.Thm {
-  poly_diff_c.get()
+  thm_store.get("poly_diff")
 }
 
 ///|
@@ -264,7 +237,7 @@ fn step_19() -> Unit raise {
     @lists.list_induct_tac,
     @simp.asm_rewrite_tac(@list.List([@lists.length(), poly_diff_aux()])),
   )
-  length_poly_diff_aux_c.set(
+  thm_store.set("LENGTH_POLY_DIFF_AUX",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[Real], ∀ n : Num, LENGTH(poly_diff_aux(n, l)) == LENGTH(l)"),
       t15,
@@ -273,14 +246,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let length_poly_diff_aux_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LENGTH_POLY_DIFF_AUX",
-)
-
-///|
 /// `LENGTH_POLY_DIFF_AUX`
 pub fn length_poly_diff_aux() -> @kernel.Thm {
-  length_poly_diff_aux_c.get()
+  thm_store.get("LENGTH_POLY_DIFF_AUX")
 }
 
 ///|
@@ -299,7 +267,7 @@ fn step_20() -> Unit raise {
       ]),
     ),
   )
-  length_poly_diff_c.set(
+  thm_store.set("LENGTH_POLY_DIFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[Real], LENGTH(poly_diff(l)) == PRE(LENGTH(l))"),
       t16,
@@ -308,14 +276,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let length_poly_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LENGTH_POLY_DIFF",
-)
-
-///|
 /// `LENGTH_POLY_DIFF`
 pub fn length_poly_diff() -> @kernel.Thm {
-  length_poly_diff_c.get()
+  thm_store.get("LENGTH_POLY_DIFF")
 }
 
 ///|
@@ -341,7 +304,7 @@ fn step_21() -> Unit raise {
     ),
     t19,
   )
-  poly_add_clauses_c.set(
+  thm_store.set("POLY_ADD_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("poly_add(NIL, (p2 : List[Real])) == p2 && poly_add((p1 : List[Real]), NIL) == p1 && poly_add(CONS((h1 : Real), (t1 : List[Real])), CONS((h2 : Real), (t2 : List[Real]))) == CONS(h1 + h2, poly_add(t1, t2))"),
       t20,
@@ -350,21 +313,16 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let poly_add_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ADD_CLAUSES",
-)
-
-///|
 /// `POLY_ADD_CLAUSES`
 pub fn poly_add_clauses() -> @kernel.Thm {
-  poly_add_clauses_c.get()
+  thm_store.get("POLY_ADD_CLAUSES")
 }
 
 ///|
 /// POLY_CMUL_CLAUSES
 fn step_22() -> Unit raise {
   let t21 = @simp.rewrite_tac(@list.List([poly_cmul()]))
-  poly_cmul_clauses_c.set(
+  thm_store.set("POLY_CMUL_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("poly_cmul((c : Real), NIL) == NIL && poly_cmul(c, CONS((h : Real), (t : List[Real]))) == CONS(c * h, poly_cmul(c, t))"),
       t21,
@@ -373,14 +331,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let poly_cmul_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_CMUL_CLAUSES",
-)
-
-///|
 /// `POLY_CMUL_CLAUSES`
 pub fn poly_cmul_clauses() -> @kernel.Thm {
-  poly_cmul_clauses_c.get()
+  thm_store.get("POLY_CMUL_CLAUSES")
 }
 
 ///|
@@ -394,7 +347,7 @@ fn step_23() -> Unit raise {
       @realax.real_mul_lid(),
     ]),
   )
-  poly_neg_clauses_c.set(
+  thm_store.set("POLY_NEG_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("poly_neg(NIL) == NIL && poly_neg(CONS((h : Real), (t : List[Real]))) == CONS(-h, poly_neg(t))"),
       t22,
@@ -403,21 +356,16 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let poly_neg_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_NEG_CLAUSES",
-)
-
-///|
 /// `POLY_NEG_CLAUSES`
 pub fn poly_neg_clauses() -> @kernel.Thm {
-  poly_neg_clauses_c.get()
+  thm_store.get("POLY_NEG_CLAUSES")
 }
 
 ///|
 /// POLY_MUL_CLAUSES
 fn step_24() -> Unit raise {
   let t23 = @simp.rewrite_tac(@list.List([poly_mul(), @lists.not_cons_nil()]))
-  poly_mul_clauses_c.set(
+  thm_store.set("POLY_MUL_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("poly_mul(NIL, (p2 : List[Real])) == NIL && poly_mul([(h1 : Real)], p2) == poly_cmul(h1, p2) && poly_mul(CONS(h1, CONS((k1 : Real), (t1 : List[Real]))), p2) == poly_add(poly_cmul(h1, p2), CONS(real_of_num(0), poly_mul(CONS(k1, t1), p2)))"),
       t23,
@@ -426,14 +374,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let poly_mul_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_MUL_CLAUSES",
-)
-
-///|
 /// `POLY_MUL_CLAUSES`
 pub fn poly_mul_clauses() -> @kernel.Thm {
-  poly_mul_clauses_c.get()
+  thm_store.get("POLY_MUL_CLAUSES")
 }
 
 ///|
@@ -448,7 +391,7 @@ fn step_25() -> Unit raise {
       poly_diff_aux(),
     ]),
   )
-  poly_diff_clauses_c.set(
+  thm_store.set("POLY_DIFF_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("poly_diff(NIL) == NIL && poly_diff([(c : Real)]) == NIL && poly_diff(CONS((h : Real), (t : List[Real]))) == poly_diff_aux(1, t)"),
       t24,
@@ -457,14 +400,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let poly_diff_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_CLAUSES",
-)
-
-///|
 /// `POLY_DIFF_CLAUSES`
 pub fn poly_diff_clauses() -> @kernel.Thm {
-  poly_diff_clauses_c.get()
+  thm_store.get("POLY_DIFF_CLAUSES")
 }
 
 ///|
@@ -494,7 +432,7 @@ fn step_26() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_add_v1_c.set(
+  thm_store.set("POLY_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p1 : List[Real], ∀ p2 : List[Real], ∀ x : Real, poly(poly_add(p1, p2), x) == poly(p1, x) + poly(p2, x)"),
       t26,
@@ -503,12 +441,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let poly_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ADD")
-
-///|
 /// `POLY_ADD`
 pub fn poly_add_v1() -> @kernel.Thm {
-  poly_add_v1_c.get()
+  thm_store.get("POLY_ADD")
 }
 
 ///|
@@ -521,7 +456,7 @@ fn step_27() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_cmul_v1_c.set(
+  thm_store.set("POLY_CMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ c : Real, ∀ x : Real, poly(poly_cmul(c, p), x) == c * poly(p, x)"),
       t27,
@@ -530,12 +465,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let poly_cmul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_CMUL")
-
-///|
 /// `POLY_CMUL`
 pub fn poly_cmul_v1() -> @kernel.Thm {
-  poly_cmul_v1_c.get()
+  thm_store.get("POLY_CMUL")
 }
 
 ///|
@@ -545,7 +477,7 @@ fn step_28() -> Unit raise {
     @simp.rewrite_tac(@list.List([poly_neg(), poly_cmul_v1()])),
     @calc_rat.real_arith_tac,
   )
-  poly_neg_v1_c.set(
+  thm_store.set("POLY_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ x : Real, poly(poly_neg(p), x) == -poly(p, x)"),
       t28,
@@ -554,12 +486,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let poly_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_NEG")
-
-///|
 /// `POLY_NEG`
 pub fn poly_neg_v1() -> @kernel.Thm {
-  poly_neg_v1_c.get()
+  thm_store.get("POLY_NEG")
 }
 
 ///|
@@ -615,7 +544,7 @@ fn step_29() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_mul_v1_c.set(
+  thm_store.set("POLY_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ p1 : List[Real], ∀ p2 : List[Real], poly(poly_mul(p1, p2), x) == poly(p1, x) * poly(p2, x)"),
       t36,
@@ -624,12 +553,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let poly_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MUL")
-
-///|
 /// `POLY_MUL`
 pub fn poly_mul_v1() -> @kernel.Thm {
-  poly_mul_v1_c.get()
+  thm_store.get("POLY_MUL")
 }
 
 ///|
@@ -649,7 +575,7 @@ fn step_30() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_exp_v1_c.set(
+  thm_store.set("POLY_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ n : Num, ∀ x : Real, poly(poly_exp(p, n), x) == pow(poly(p, x), n)"),
       t39,
@@ -658,12 +584,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let poly_exp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_EXP")
-
-///|
 /// `POLY_EXP`
 pub fn poly_exp_v1() -> @kernel.Thm {
-  poly_exp_v1_c.get()
+  thm_store.get("POLY_EXP")
 }
 
 ///|
@@ -1057,7 +980,7 @@ fn step_31() -> Unit raise {
     ),
     t79,
   )
-  poly_diff_lemma_c.set(
+  thm_store.set("POLY_DIFF_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[Real], ∀ n : Num, ∀ x : Real, diffl((x : Real) => pow(x, SUC(n)) * poly(l, x), pow(x, n) * poly(poly_diff_aux(SUC(n), l), x), x)"),
       t80,
@@ -1066,14 +989,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let poly_diff_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_LEMMA",
-)
-
-///|
 /// `POLY_DIFF_LEMMA`
 pub fn poly_diff_lemma() -> @kernel.Thm {
-  poly_diff_lemma_c.get()
+  thm_store.get("POLY_DIFF_LEMMA")
 }
 
 ///|
@@ -1284,7 +1202,7 @@ fn step_32() -> Unit raise {
     ),
     t104,
   )
-  poly_diff_v1_c.set(
+  thm_store.set("POLY_DIFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[Real], ∀ x : Real, diffl((x : Real) => poly(l, x), poly(poly_diff(l), x), x)"),
       t105,
@@ -1293,12 +1211,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let poly_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIFF")
-
-///|
 /// `POLY_DIFF`
 pub fn poly_diff_v1() -> @kernel.Thm {
-  poly_diff_v1_c.get()
+  thm_store.get("POLY_DIFF")
 }
 
 ///|
@@ -1314,7 +1229,7 @@ fn step_33() -> Unit raise {
     ),
     t108,
   )
-  poly_differentiable_c.set(
+  thm_store.set("POLY_DIFFERENTIABLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[Real], ∀ x : Real, differentiable((x : Real) => poly(l, x), x)"),
       t109,
@@ -1323,14 +1238,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let poly_differentiable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFFERENTIABLE",
-)
-
-///|
 /// `POLY_DIFFERENTIABLE`
 pub fn poly_differentiable() -> @kernel.Thm {
-  poly_differentiable_c.get()
+  thm_store.get("POLY_DIFFERENTIABLE")
 }
 
 ///|
@@ -1346,18 +1256,15 @@ fn step_34() -> Unit raise {
     ),
     t112,
   )
-  poly_cont_c.set(
+  thm_store.set("POLY_CONT",
     @tactics.prove(@term_syntax.parse_term("∀ l : List[Real], ∀ x : Real, contl((x : Real) => poly(l, x), x)"), t113),
   )
 }
 
 ///|
-let poly_cont_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_CONT")
-
-///|
 /// `POLY_CONT`
 pub fn poly_cont() -> @kernel.Thm {
-  poly_cont_c.get()
+  thm_store.get("POLY_CONT")
 }
 
 ///|
@@ -1585,7 +1492,7 @@ fn step_35() -> Unit raise {
     ),
     t138,
   )
-  poly_ivt_pos_c.set(
+  thm_store.set("POLY_IVT_POS",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, ∀ b : Real, a < b && poly(p, a) < real_of_num(0) && poly(p, b) > real_of_num(0) → (∃ x : Real, a < x && x < b && poly(p, x) == real_of_num(0))"),
       t139,
@@ -1594,12 +1501,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let poly_ivt_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_IVT_POS")
-
-///|
 /// `POLY_IVT_POS`
 pub fn poly_ivt_pos() -> @kernel.Thm {
-  poly_ivt_pos_c.get()
+  thm_store.get("POLY_IVT_POS")
 }
 
 ///|
@@ -1701,7 +1605,7 @@ fn step_36() -> Unit raise {
     ),
     t150,
   )
-  poly_ivt_neg_c.set(
+  thm_store.set("POLY_IVT_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, ∀ b : Real, a < b && poly(p, a) > real_of_num(0) && poly(p, b) < real_of_num(0) → (∃ x : Real, a < x && x < b && poly(p, x) == real_of_num(0))"),
       t151,
@@ -1710,12 +1614,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let poly_ivt_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_IVT_NEG")
-
-///|
 /// `POLY_IVT_NEG`
 pub fn poly_ivt_neg() -> @kernel.Thm {
-  poly_ivt_neg_c.get()
+  thm_store.get("POLY_IVT_NEG")
 }
 
 ///|
@@ -1834,7 +1735,7 @@ fn step_37() -> Unit raise {
     ),
     t170,
   )
-  poly_mvt_c.set(
+  thm_store.set("POLY_MVT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, ∀ b : Real, a < b → (∃ x : Real, a < x && x < b && poly(p, b) - poly(p, a) == (b - a) * poly(poly_diff(p), x))"),
       t171,
@@ -1843,12 +1744,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let poly_mvt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MVT")
-
-///|
 /// `POLY_MVT`
 pub fn poly_mvt() -> @kernel.Thm {
-  poly_mvt_c.get()
+  thm_store.get("POLY_MVT")
 }
 
 ///|
@@ -2230,7 +2128,7 @@ fn step_38() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t176),
     t214,
   )
-  poly_mvt_add_c.set(
+  thm_store.set("POLY_MVT_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, ∀ x : Real, ∃ y : Real, abs(y) <= abs(x) && poly(p, a + x) == poly(p, a) + x * poly(poly_diff(p), a + y)"),
       t215,
@@ -2239,12 +2137,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let poly_mvt_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MVT_ADD")
-
-///|
 /// `POLY_MVT_ADD`
 pub fn poly_mvt_add() -> @kernel.Thm {
-  poly_mvt_add_c.get()
+  thm_store.get("POLY_MVT_ADD")
 }
 
 ///|
@@ -2258,18 +2153,15 @@ fn step_39() -> Unit raise {
       @calc_int.real_add_rid(),
     ]),
   )
-  poly_add_rzero_c.set(
+  thm_store.set("POLY_ADD_RZERO",
     @tactics.prove(@term_syntax.parse_term("∀ p : List[Real], poly(poly_add(p, NIL)) == poly(p)"), t216),
   )
 }
 
 ///|
-let poly_add_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ADD_RZERO")
-
-///|
 /// `POLY_ADD_RZERO`
 pub fn poly_add_rzero() -> @kernel.Thm {
-  poly_add_rzero_c.get()
+  thm_store.get("POLY_ADD_RZERO")
 }
 
 ///|
@@ -2278,7 +2170,7 @@ fn step_40() -> Unit raise {
   let t217 = @simp.rewrite_tac(
     @list.List([@class.fun_eq_thm(), poly_mul_v1(), @realax.real_mul_assoc()]),
   )
-  poly_mul_assoc_c.set(
+  thm_store.set("POLY_MUL_ASSOC",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], ∀ r : List[Real], poly(poly_mul(p, poly_mul(q, r))) == poly(poly_mul(poly_mul(p, q), r))"),
       t217,
@@ -2287,12 +2179,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let poly_mul_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MUL_ASSOC")
-
-///|
 /// `POLY_MUL_ASSOC`
 pub fn poly_mul_assoc() -> @kernel.Thm {
-  poly_mul_assoc_c.get()
+  thm_store.get("POLY_MUL_ASSOC")
 }
 
 ///|
@@ -2311,7 +2200,7 @@ fn step_41() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_exp_add_c.set(
+  thm_store.set("POLY_EXP_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ n : Num, ∀ p : List[Real], poly(poly_exp(p, n + d)) == poly(poly_mul(poly_exp(p, n), poly_exp(p, d)))"),
       t219,
@@ -2320,12 +2209,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let poly_exp_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_EXP_ADD")
-
-///|
 /// `POLY_EXP_ADD`
 pub fn poly_exp_add() -> @kernel.Thm {
-  poly_exp_add_c.get()
+  thm_store.get("POLY_EXP_ADD")
 }
 
 ///|
@@ -2353,7 +2239,7 @@ fn step_42() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_diff_aux_add_c.set(
+  thm_store.set("POLY_DIFF_AUX_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p1 : List[Real], ∀ p2 : List[Real], ∀ n : Num, poly(poly_diff_aux(n, poly_add(p1, p2))) == poly(poly_add(poly_diff_aux(n, p1), poly_diff_aux(n, p2)))"),
       t221,
@@ -2362,14 +2248,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let poly_diff_aux_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_AUX_ADD",
-)
-
-///|
 /// `POLY_DIFF_AUX_ADD`
 pub fn poly_diff_aux_add() -> @kernel.Thm {
-  poly_diff_aux_add_c.get()
+  thm_store.get("POLY_DIFF_AUX_ADD")
 }
 
 ///|
@@ -2387,7 +2268,7 @@ fn step_43() -> Unit raise {
       ]),
     ),
   )
-  poly_diff_aux_cmul_c.set(
+  thm_store.set("POLY_DIFF_AUX_CMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ c : Real, ∀ n : Num, poly(poly_diff_aux(n, poly_cmul(c, p))) == poly(poly_cmul(c, poly_diff_aux(n, p)))"),
       t222,
@@ -2396,21 +2277,16 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let poly_diff_aux_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_AUX_CMUL",
-)
-
-///|
 /// `POLY_DIFF_AUX_CMUL`
 pub fn poly_diff_aux_cmul() -> @kernel.Thm {
-  poly_diff_aux_cmul_c.get()
+  thm_store.get("POLY_DIFF_AUX_CMUL")
 }
 
 ///|
 /// POLY_DIFF_AUX_NEG
 fn step_44() -> Unit raise {
   let t223 = @simp.rewrite_tac(@list.List([poly_neg(), poly_diff_aux_cmul()]))
-  poly_diff_aux_neg_c.set(
+  thm_store.set("POLY_DIFF_AUX_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ n : Num, poly(poly_diff_aux(n, poly_neg(p))) == poly(poly_neg(poly_diff_aux(n, p)))"),
       t223,
@@ -2419,14 +2295,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let poly_diff_aux_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_AUX_NEG",
-)
-
-///|
 /// `POLY_DIFF_AUX_NEG`
 pub fn poly_diff_aux_neg() -> @kernel.Thm {
-  poly_diff_aux_neg_c.get()
+  thm_store.get("POLY_DIFF_AUX_NEG")
 }
 
 ///|
@@ -2454,7 +2325,7 @@ fn step_45() -> Unit raise {
     ),
     t225,
   )
-  poly_diff_aux_mul_lemma_c.set(
+  thm_store.set("POLY_DIFF_AUX_MUL_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ n : Num, poly(poly_diff_aux(SUC(n), p)) == poly(poly_add(poly_diff_aux(n, p), p))"),
       t226,
@@ -2463,14 +2334,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let poly_diff_aux_mul_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_AUX_MUL_LEMMA",
-)
-
-///|
 /// `POLY_DIFF_AUX_MUL_LEMMA`
 pub fn poly_diff_aux_mul_lemma() -> @kernel.Thm {
-  poly_diff_aux_mul_lemma_c.get()
+  thm_store.get("POLY_DIFF_AUX_MUL_LEMMA")
 }
 
 ///|
@@ -2491,7 +2357,7 @@ fn step_46() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@lists.list_induct_tac), t227),
     t228,
   )
-  poly_diff_add_c.set(
+  thm_store.set("POLY_DIFF_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p1 : List[Real], ∀ p2 : List[Real], poly(poly_diff(poly_add(p1, p2))) == poly(poly_add(poly_diff(p1), poly_diff(p2)))"),
       t229,
@@ -2500,12 +2366,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let poly_diff_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIFF_ADD")
-
-///|
 /// `POLY_DIFF_ADD`
 pub fn poly_diff_add() -> @kernel.Thm {
-  poly_diff_add_c.get()
+  thm_store.get("POLY_DIFF_ADD")
 }
 
 ///|
@@ -2526,7 +2389,7 @@ fn step_47() -> Unit raise {
     ),
     t230,
   )
-  poly_diff_cmul_c.set(
+  thm_store.set("POLY_DIFF_CMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ c : Real, poly(poly_diff(poly_cmul(c, p))) == poly(poly_cmul(c, poly_diff(p)))"),
       t231,
@@ -2535,19 +2398,16 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let poly_diff_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIFF_CMUL")
-
-///|
 /// `POLY_DIFF_CMUL`
 pub fn poly_diff_cmul() -> @kernel.Thm {
-  poly_diff_cmul_c.get()
+  thm_store.get("POLY_DIFF_CMUL")
 }
 
 ///|
 /// POLY_DIFF_NEG
 fn step_48() -> Unit raise {
   let t232 = @simp.rewrite_tac(@list.List([poly_neg(), poly_diff_cmul()]))
-  poly_diff_neg_c.set(
+  thm_store.set("POLY_DIFF_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], poly(poly_diff(poly_neg(p))) == poly(poly_neg(poly_diff(p)))"),
       t232,
@@ -2556,12 +2416,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let poly_diff_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIFF_NEG")
-
-///|
 /// `POLY_DIFF_NEG`
 pub fn poly_diff_neg() -> @kernel.Thm {
-  poly_diff_neg_c.get()
+  thm_store.get("POLY_DIFF_NEG")
 }
 
 ///|
@@ -2608,7 +2465,7 @@ fn step_49() -> Unit raise {
     ),
     t235,
   )
-  poly_diff_mul_lemma_c.set(
+  thm_store.set("POLY_DIFF_MUL_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ t : List[Real], ∀ h : Real, poly(poly_diff(CONS(h, t))) == poly(poly_add(CONS(real_of_num(0), poly_diff(t)), t))"),
       t236,
@@ -2617,14 +2474,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let poly_diff_mul_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_MUL_LEMMA",
-)
-
-///|
 /// `POLY_DIFF_MUL_LEMMA`
 pub fn poly_diff_mul_lemma() -> @kernel.Thm {
-  poly_diff_mul_lemma_c.get()
+  thm_store.get("POLY_DIFF_MUL_LEMMA")
 }
 
 ///|
@@ -2685,7 +2537,7 @@ fn step_50() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_diff_mul_c.set(
+  thm_store.set("POLY_DIFF_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p1 : List[Real], ∀ p2 : List[Real], poly(poly_diff(poly_mul(p1, p2))) == poly(poly_add(poly_mul(p1, poly_diff(p2)), poly_mul(poly_diff(p1), p2)))"),
       t244,
@@ -2694,12 +2546,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let poly_diff_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIFF_MUL")
-
-///|
 /// `POLY_DIFF_MUL`
 pub fn poly_diff_mul() -> @kernel.Thm {
-  poly_diff_mul_c.get()
+  thm_store.get("POLY_DIFF_MUL")
 }
 
 ///|
@@ -2767,7 +2616,7 @@ fn step_51() -> Unit raise {
     ),
     t252,
   )
-  poly_diff_exp_c.set(
+  thm_store.set("POLY_DIFF_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ n : Num, poly(poly_diff(poly_exp(p, SUC(n)))) == poly(poly_mul(poly_cmul(real_of_num(SUC(n)), poly_exp(p, n)), poly_diff(p)))"),
       t253,
@@ -2776,12 +2625,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let poly_diff_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIFF_EXP")
-
-///|
 /// `POLY_DIFF_EXP`
 pub fn poly_diff_exp() -> @kernel.Thm {
-  poly_diff_exp_c.get()
+  thm_store.get("POLY_DIFF_EXP")
 }
 
 ///|
@@ -2811,7 +2657,7 @@ fn step_52() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_diff_exp_prime_c.set(
+  thm_store.set("POLY_DIFF_EXP_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Real, poly(poly_diff(poly_exp([-a, real_of_num(1)], SUC(n)))) == poly(poly_cmul(real_of_num(SUC(n)), poly_exp([-a, real_of_num(1)], n)))"),
       t258,
@@ -2820,14 +2666,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let poly_diff_exp_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_EXP_PRIME",
-)
-
-///|
 /// `POLY_DIFF_EXP_PRIME`
 pub fn poly_diff_exp_prime() -> @kernel.Thm {
-  poly_diff_exp_prime_c.get()
+  thm_store.get("POLY_DIFF_EXP_PRIME")
 }
 
 ///|
@@ -2938,7 +2779,7 @@ fn step_53() -> Unit raise {
     @tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([]))),
     t276,
   )
-  poly_linear_rem_c.set(
+  thm_store.set("POLY_LINEAR_REM",
     @tactics.prove(
       @term_syntax.parse_term("∀ t : List[Real], ∀ h : Real, ∃ q : List[Real], ∃ r : Real, CONS(h, t) == poly_add([r], poly_mul([-(a : Real), real_of_num(1)], q))"),
       t277,
@@ -2947,14 +2788,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let poly_linear_rem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_LINEAR_REM",
-)
-
-///|
 /// `POLY_LINEAR_REM`
 pub fn poly_linear_rem() -> @kernel.Thm {
-  poly_linear_rem_c.get()
+  thm_store.get("POLY_LINEAR_REM")
 }
 
 ///|
@@ -3145,7 +2981,7 @@ fn step_54() -> Unit raise {
     ),
     t304,
   )
-  poly_linear_divides_c.set(
+  thm_store.set("POLY_LINEAR_DIVIDES",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Real, ∀ p : List[Real], (poly(p, a) == real_of_num(0)) == (p == NIL || (∃ q : List[Real], p == poly_mul([-a, real_of_num(1)], q)))"),
       t305,
@@ -3154,14 +2990,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let poly_linear_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_LINEAR_DIVIDES",
-)
-
-///|
 /// `POLY_LINEAR_DIVIDES`
 pub fn poly_linear_divides() -> @kernel.Thm {
-  poly_linear_divides_c.get()
+  thm_store.get("POLY_LINEAR_DIVIDES")
 }
 
 ///|
@@ -3180,7 +3011,7 @@ fn step_55() -> Unit raise {
   let t307 = @simp.rewrite_tac(
     @list.List([poly_mul(), @lists.not_cons_nil(), lemma]),
   )
-  poly_length_mul_c.set(
+  thm_store.set("POLY_LENGTH_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ q : List[Real], LENGTH(poly_mul([-(a : Real), real_of_num(1)], q)) == SUC(LENGTH(q))"),
       t307,
@@ -3189,14 +3020,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let poly_length_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_LENGTH_MUL",
-)
-
-///|
 /// `POLY_LENGTH_MUL`
 pub fn poly_length_mul() -> @kernel.Thm {
-  poly_length_mul_c.get()
+  thm_store.get("POLY_LENGTH_MUL")
 }
 
 ///|
@@ -3889,7 +3715,7 @@ fn step_56() -> Unit raise {
       t383,
     ]),
   )
-  poly_roots_index_lemma_c.set(
+  thm_store.set("POLY_ROOTS_INDEX_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : List[Real], !(poly(p) == poly(NIL)) && LENGTH(p) == n → (∃ i : (Num) -> Real, ∀ x : Real, poly(p, x) == real_of_num(0) → (∃ m : Num, m <= n && x == i(m)))"),
       t384,
@@ -3898,21 +3724,16 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let poly_roots_index_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ROOTS_INDEX_LEMMA",
-)
-
-///|
 /// `POLY_ROOTS_INDEX_LEMMA`
 pub fn poly_roots_index_lemma() -> @kernel.Thm {
-  poly_roots_index_lemma_c.get()
+  thm_store.get("POLY_ROOTS_INDEX_LEMMA")
 }
 
 ///|
 /// POLY_ROOTS_INDEX_LENGTH
 fn step_57() -> Unit raise {
   let t385 = @meson.meson_tac(@list.List([poly_roots_index_lemma()]))
-  poly_roots_index_length_c.set(
+  thm_store.set("POLY_ROOTS_INDEX_LENGTH",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], !(poly(p) == poly(NIL)) → (∃ i : (Num) -> Real, ∀ x : Real, poly(p, x) == real_of_num(0) → (∃ n : Num, n <= LENGTH(p) && x == i(n)))"),
       t385,
@@ -3921,14 +3742,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let poly_roots_index_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ROOTS_INDEX_LENGTH",
-)
-
-///|
 /// `POLY_ROOTS_INDEX_LENGTH`
 pub fn poly_roots_index_length() -> @kernel.Thm {
-  poly_roots_index_length_c.get()
+  thm_store.get("POLY_ROOTS_INDEX_LENGTH")
 }
 
 ///|
@@ -3937,7 +3753,7 @@ fn step_58() -> Unit raise {
   let t386 = @meson.meson_tac(
     @list.List([poly_roots_index_length(), @arith.lt_suc_le()]),
   )
-  poly_roots_finite_lemma_c.set(
+  thm_store.set("POLY_ROOTS_FINITE_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], !(poly(p) == poly(NIL)) → (∃ N : Num, ∃ i : (Num) -> Real, ∀ x : Real, poly(p, x) == real_of_num(0) → (∃ n : Num, n < N && x == i(n)))"),
       t386,
@@ -3946,14 +3762,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let poly_roots_finite_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ROOTS_FINITE_LEMMA",
-)
-
-///|
 /// `POLY_ROOTS_FINITE_LEMMA`
 pub fn poly_roots_finite_lemma() -> @kernel.Thm {
-  poly_roots_finite_lemma_c.get()
+  thm_store.get("POLY_ROOTS_FINITE_LEMMA")
 }
 
 ///|
@@ -4136,7 +3947,7 @@ fn step_59() -> Unit raise {
     ),
     t408,
   )
-  finite_lemma_c.set(
+  thm_store.set("FINITE_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ i : (Num) -> Real, ∀ N : Num, ∀ P : (Real) -> Bool, (∀ x : Real, P(x) → (∃ n : Num, n < N && x == i(n))) → (∃ a : Real, ∀ x : Real, P(x) → x < a)"),
       t409,
@@ -4145,12 +3956,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let finite_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_LEMMA")
-
-///|
 /// `FINITE_LEMMA`
 pub fn finite_lemma() -> @kernel.Thm {
-  finite_lemma_c.get()
+  thm_store.get("FINITE_LEMMA")
 }
 
 ///|
@@ -4193,7 +4001,7 @@ fn step_60() -> Unit raise {
     ),
     t418,
   )
-  poly_roots_finite_c.set(
+  thm_store.set("POLY_ROOTS_FINITE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], !(poly(p) == poly(NIL)) == (∃ N : Num, ∃ i : (Num) -> Real, ∀ x : Real, poly(p, x) == real_of_num(0) → (∃ n : Num, n < N && x == i(n)))"),
       t419,
@@ -4202,14 +4010,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let poly_roots_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ROOTS_FINITE",
-)
-
-///|
 /// `POLY_ROOTS_FINITE`
 pub fn poly_roots_finite() -> @kernel.Thm {
-  poly_roots_finite_c.get()
+  thm_store.get("POLY_ROOTS_FINITE")
 }
 
 ///|
@@ -4422,7 +4225,7 @@ fn step_61() -> Unit raise {
     ),
     t447,
   )
-  poly_entire_lemma_c.set(
+  thm_store.set("POLY_ENTIRE_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], !(poly(p) == poly(NIL)) && !(poly(q) == poly(NIL)) → !(poly(poly_mul(p, q)) == poly(NIL))"),
       t448,
@@ -4431,14 +4234,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let poly_entire_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ENTIRE_LEMMA",
-)
-
-///|
 /// `POLY_ENTIRE_LEMMA`
 pub fn poly_entire_lemma() -> @kernel.Thm {
-  poly_entire_lemma_c.get()
+  thm_store.get("POLY_ENTIRE_LEMMA")
 }
 
 ///|
@@ -4462,7 +4260,7 @@ fn step_62() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac),
     t451,
   )
-  poly_entire_c.set(
+  thm_store.set("POLY_ENTIRE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], (poly(poly_mul(p, q)) == poly(NIL)) == (poly(p) == poly(NIL) || poly(q) == poly(NIL))"),
       t452,
@@ -4471,12 +4269,9 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let poly_entire_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ENTIRE")
-
-///|
 /// `POLY_ENTIRE`
 pub fn poly_entire() -> @kernel.Thm {
-  poly_entire_c.get()
+  thm_store.get("POLY_ENTIRE")
 }
 
 ///|
@@ -4521,7 +4316,7 @@ fn step_63() -> Unit raise {
     ),
     t457,
   )
-  poly_mul_lcancel_c.set(
+  thm_store.set("POLY_MUL_LCANCEL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], ∀ r : List[Real], (poly(poly_mul(p, q)) == poly(poly_mul(p, r))) == (poly(p) == poly(NIL) || poly(q) == poly(r))"),
       t458,
@@ -4530,14 +4325,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-let poly_mul_lcancel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_MUL_LCANCEL",
-)
-
-///|
 /// `POLY_MUL_LCANCEL`
 pub fn poly_mul_lcancel() -> @kernel.Thm {
-  poly_mul_lcancel_c.get()
+  thm_store.get("POLY_MUL_LCANCEL")
 }
 
 ///|
@@ -4587,7 +4377,7 @@ fn step_64() -> Unit raise {
     ),
     t465,
   )
-  poly_exp_eq_0_c.set(
+  thm_store.set("POLY_EXP_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ n : Num, (poly(poly_exp(p, n)) == poly(NIL)) == (poly(p) == poly(NIL) && !(n == 0))"),
       t466,
@@ -4596,12 +4386,9 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let poly_exp_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_EXP_EQ_0")
-
-///|
 /// `POLY_EXP_EQ_0`
 pub fn poly_exp_eq_0() -> @kernel.Thm {
-  poly_exp_eq_0_c.get()
+  thm_store.get("POLY_EXP_EQ_0")
 }
 
 ///|
@@ -4686,27 +4473,22 @@ fn step_65() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_prime_eq_0_c.set(
+  thm_store.set("POLY_PRIME_EQ_0",
     @tactics.prove(@term_syntax.parse_term("∀ a : Real, !(poly([a, real_of_num(1)]) == poly(NIL))"), t474),
   )
 }
 
 ///|
-let poly_prime_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_PRIME_EQ_0",
-)
-
-///|
 /// `POLY_PRIME_EQ_0`
 pub fn poly_prime_eq_0() -> @kernel.Thm {
-  poly_prime_eq_0_c.get()
+  thm_store.get("POLY_PRIME_EQ_0")
 }
 
 ///|
 /// POLY_EXP_PRIME_EQ_0
 fn step_66() -> Unit raise {
   let t475 = @meson.meson_tac(@list.List([poly_exp_eq_0(), poly_prime_eq_0()]))
-  poly_exp_prime_eq_0_c.set(
+  thm_store.set("POLY_EXP_PRIME_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Real, ∀ n : Num, !(poly(poly_exp([a, real_of_num(1)], n)) == poly(NIL))"),
       t475,
@@ -4715,14 +4497,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let poly_exp_prime_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_EXP_PRIME_EQ_0",
-)
-
-///|
 /// `POLY_EXP_PRIME_EQ_0`
 pub fn poly_exp_prime_eq_0() -> @kernel.Thm {
-  poly_exp_prime_eq_0_c.get()
+  thm_store.get("POLY_EXP_PRIME_EQ_0")
 }
 
 ///|
@@ -5140,7 +4917,7 @@ fn step_67() -> Unit raise {
     ),
     t521,
   )
-  poly_zero_lemma_c.set(
+  thm_store.set("POLY_ZERO_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : Real, ∀ t : List[Real], poly(CONS(h, t)) == poly(NIL) → h == real_of_num(0) && poly(t) == poly(NIL)"),
       t522,
@@ -5149,14 +4926,9 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let poly_zero_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ZERO_LEMMA",
-)
-
-///|
 /// `POLY_ZERO_LEMMA`
 pub fn poly_zero_lemma() -> @kernel.Thm {
-  poly_zero_lemma_c.get()
+  thm_store.get("POLY_ZERO_LEMMA")
 }
 
 ///|
@@ -5326,7 +5098,7 @@ fn step_68() -> Unit raise {
     ),
     t535,
   )
-  poly_zero_c.set(
+  thm_store.set("POLY_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], (poly(p) == poly(NIL)) == ALL((c : Real) => c == real_of_num(0), p)"),
       t536,
@@ -5335,12 +5107,9 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-let poly_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ZERO")
-
-///|
 /// `POLY_ZERO`
 pub fn poly_zero() -> @kernel.Thm {
-  poly_zero_c.get()
+  thm_store.get("POLY_ZERO")
 }
 
 ///|
@@ -5358,7 +5127,7 @@ fn step_69() -> Unit raise {
       ]),
     ),
   )
-  poly_diff_aux_iszero_c.set(
+  thm_store.set("POLY_DIFF_AUX_ISZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ n : Num, ALL((c : Real) => c == real_of_num(0), poly_diff_aux(SUC(n), p)) == ALL((c : Real) => c == real_of_num(0), p)"),
       t537,
@@ -5367,14 +5136,9 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-let poly_diff_aux_iszero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_AUX_ISZERO",
-)
-
-///|
 /// `POLY_DIFF_AUX_ISZERO`
 pub fn poly_diff_aux_iszero() -> @kernel.Thm {
-  poly_diff_aux_iszero_c.get()
+  thm_store.get("POLY_DIFF_AUX_ISZERO")
 }
 
 ///|
@@ -5422,7 +5186,7 @@ fn step_70() -> Unit raise {
     ),
     t544,
   )
-  poly_diff_iszero_c.set(
+  thm_store.set("POLY_DIFF_ISZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], poly(poly_diff(p)) == poly(NIL) → (∃ h : Real, poly(p) == poly([h]))"),
       t545,
@@ -5431,14 +5195,9 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-let poly_diff_iszero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_ISZERO",
-)
-
-///|
 /// `POLY_DIFF_ISZERO`
 pub fn poly_diff_iszero() -> @kernel.Thm {
-  poly_diff_iszero_c.get()
+  thm_store.get("POLY_DIFF_ISZERO")
 }
 
 ///|
@@ -5614,7 +5373,7 @@ fn step_71() -> Unit raise {
     ),
     t565,
   )
-  poly_diff_zero_c.set(
+  thm_store.set("POLY_DIFF_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], poly(p) == poly(NIL) → poly(poly_diff(p)) == poly(NIL)"),
       t566,
@@ -5623,12 +5382,9 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-let poly_diff_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_DIFF_ZERO")
-
-///|
 /// `POLY_DIFF_ZERO`
 pub fn poly_diff_zero() -> @kernel.Thm {
-  poly_diff_zero_c.get()
+  thm_store.get("POLY_DIFF_ZERO")
 }
 
 ///|
@@ -5667,7 +5423,7 @@ fn step_72() -> Unit raise {
     ),
     t570,
   )
-  poly_diff_welldef_c.set(
+  thm_store.set("POLY_DIFF_WELLDEF",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], poly(p) == poly(q) → poly(poly_diff(p)) == poly(poly_diff(q))"),
       t571,
@@ -5676,20 +5432,15 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-let poly_diff_welldef_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_WELLDEF",
-)
-
-///|
 /// `POLY_DIFF_WELLDEF`
 pub fn poly_diff_welldef() -> @kernel.Thm {
-  poly_diff_welldef_c.get()
+  thm_store.get("POLY_DIFF_WELLDEF")
 }
 
 ///|
 /// divides
 fn step_73() -> Unit raise {
-  divides_c.set(
+  thm_store.set("divides",
     @pair.new_definition(
       @term_syntax.parse_term("(poly_divides : (List[Real], List[Real]) -> Bool)((p1 : List[Real]), (p2 : List[Real])) == (∃ q : List[Real], poly(p2) == poly(poly_mul(p1, q)))"),
     ),
@@ -5697,12 +5448,9 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-let divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divides")
-
-///|
 /// `divides`
 pub fn divides() -> @kernel.Thm {
-  divides_c.get()
+  thm_store.get("divides")
 }
 
 ///|
@@ -6047,7 +5795,7 @@ fn step_74() -> Unit raise {
     ),
     t607,
   )
-  poly_primes_c.set(
+  thm_store.set("POLY_PRIMES",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Real, ∀ p : List[Real], ∀ q : List[Real], poly_divides([a, real_of_num(1)], poly_mul(p, q)) == (poly_divides([a, real_of_num(1)], p) || poly_divides([a, real_of_num(1)], q))"),
       t608,
@@ -6056,12 +5804,9 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-let poly_primes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_PRIMES")
-
-///|
 /// `POLY_PRIMES`
 pub fn poly_primes() -> @kernel.Thm {
-  poly_primes_c.get()
+  thm_store.get("POLY_PRIMES")
 }
 
 ///|
@@ -6084,20 +5829,15 @@ fn step_75() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_divides_refl_c.set(
+  thm_store.set("POLY_DIVIDES_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ p : List[Real], poly_divides(p, p)"), t611),
   )
 }
 
 ///|
-let poly_divides_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIVIDES_REFL",
-)
-
-///|
 /// `POLY_DIVIDES_REFL`
 pub fn poly_divides_refl() -> @kernel.Thm {
-  poly_divides_refl_c.get()
+  thm_store.get("POLY_DIVIDES_REFL")
 }
 
 ///|
@@ -6268,7 +6008,7 @@ fn step_76() -> Unit raise {
     ),
     t626,
   )
-  poly_divides_trans_c.set(
+  thm_store.set("POLY_DIVIDES_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], ∀ r : List[Real], poly_divides(p, q) && poly_divides(q, r) → poly_divides(p, r)"),
       t627,
@@ -6277,14 +6017,9 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let poly_divides_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIVIDES_TRANS",
-)
-
-///|
 /// `POLY_DIVIDES_TRANS`
 pub fn poly_divides_trans() -> @kernel.Thm {
-  poly_divides_trans_c.get()
+  thm_store.get("POLY_DIVIDES_TRANS")
 }
 
 ///|
@@ -6389,7 +6124,7 @@ fn step_77() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_divides_exp_c.set(
+  thm_store.set("POLY_DIVIDES_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ m : Num, ∀ n : Num, m <= n → poly_divides(poly_exp(p, m), poly_exp(p, n))"),
       t642,
@@ -6398,14 +6133,9 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-let poly_divides_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIVIDES_EXP",
-)
-
-///|
 /// `POLY_DIVIDES_EXP`
 pub fn poly_divides_exp() -> @kernel.Thm {
-  poly_divides_exp_c.get()
+  thm_store.get("POLY_DIVIDES_EXP")
 }
 
 ///|
@@ -6414,7 +6144,7 @@ fn step_78() -> Unit raise {
   let t643 = @meson.meson_tac(
     @list.List([poly_divides_trans(), poly_divides_exp()]),
   )
-  poly_exp_divides_c.set(
+  thm_store.set("POLY_EXP_DIVIDES",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], ∀ m : Num, ∀ n : Num, poly_divides(poly_exp(p, n), q) && m <= n → poly_divides(poly_exp(p, m), q)"),
       t643,
@@ -6423,14 +6153,9 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-let poly_exp_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_EXP_DIVIDES",
-)
-
-///|
 /// `POLY_EXP_DIVIDES`
 pub fn poly_exp_divides() -> @kernel.Thm {
-  poly_exp_divides_c.get()
+  thm_store.get("POLY_EXP_DIVIDES")
 }
 
 ///|
@@ -6604,7 +6329,7 @@ fn step_79() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_divides_add_c.set(
+  thm_store.set("POLY_DIVIDES_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], ∀ r : List[Real], poly_divides(p, q) && poly_divides(p, r) → poly_divides(p, poly_add(q, r))"),
       t659,
@@ -6613,14 +6338,9 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-let poly_divides_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIVIDES_ADD",
-)
-
-///|
 /// `POLY_DIVIDES_ADD`
 pub fn poly_divides_add() -> @kernel.Thm {
-  poly_divides_add_c.get()
+  thm_store.get("POLY_DIVIDES_ADD")
 }
 
 ///|
@@ -6913,7 +6633,7 @@ fn step_80() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_divides_sub_c.set(
+  thm_store.set("POLY_DIVIDES_SUB",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], ∀ r : List[Real], poly_divides(p, q) && poly_divides(p, poly_add(q, r)) → poly_divides(p, r)"),
       t685,
@@ -6922,14 +6642,9 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-let poly_divides_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIVIDES_SUB",
-)
-
-///|
 /// `POLY_DIVIDES_SUB`
 pub fn poly_divides_sub() -> @kernel.Thm {
-  poly_divides_sub_c.get()
+  thm_store.get("POLY_DIVIDES_SUB")
 }
 
 ///|
@@ -7048,7 +6763,7 @@ fn step_81() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  poly_divides_sub2_c.set(
+  thm_store.set("POLY_DIVIDES_SUB2",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], ∀ r : List[Real], poly_divides(p, r) && poly_divides(p, poly_add(q, r)) → poly_divides(p, q)"),
       t703,
@@ -7057,14 +6772,9 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-let poly_divides_sub2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIVIDES_SUB2",
-)
-
-///|
 /// `POLY_DIVIDES_SUB2`
 pub fn poly_divides_sub2() -> @kernel.Thm {
-  poly_divides_sub2_c.get()
+  thm_store.get("POLY_DIVIDES_SUB2")
 }
 
 ///|
@@ -7093,7 +6803,7 @@ fn step_82() -> Unit raise {
     ),
     t706,
   )
-  poly_divides_zero_c.set(
+  thm_store.set("POLY_DIVIDES_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], poly(p) == poly(NIL) → poly_divides(q, p)"),
       t707,
@@ -7102,14 +6812,9 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-let poly_divides_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIVIDES_ZERO",
-)
-
-///|
 /// `POLY_DIVIDES_ZERO`
 pub fn poly_divides_zero() -> @kernel.Thm {
-  poly_divides_zero_c.get()
+  thm_store.get("POLY_DIVIDES_ZERO")
 }
 
 ///|
@@ -7904,7 +7609,7 @@ fn step_83() -> Unit raise {
     ),
     t799,
   )
-  poly_order_exists_c.set(
+  thm_store.set("POLY_ORDER_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Real, ∀ d : Num, ∀ p : List[Real], LENGTH(p) == d && !(poly(p) == poly(NIL)) → (∃ n : Num, poly_divides(poly_exp([-a, real_of_num(1)], n), p) && !poly_divides(poly_exp([-a, real_of_num(1)], SUC(n)), p))"),
       t800,
@@ -7913,14 +7618,9 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-let poly_order_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ORDER_EXISTS",
-)
-
-///|
 /// `POLY_ORDER_EXISTS`
 pub fn poly_order_exists() -> @kernel.Thm {
-  poly_order_exists_c.get()
+  thm_store.get("POLY_ORDER_EXISTS")
 }
 
 ///|
@@ -7934,7 +7634,7 @@ fn step_84() -> Unit raise {
       @arith.lt_cases(),
     ]),
   )
-  poly_order_c.set(
+  thm_store.set("POLY_ORDER",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, !(poly(p) == poly(NIL)) → existsunique((n : Num) => poly_divides(poly_exp([-a, real_of_num(1)], n), p) && !poly_divides(poly_exp([-a, real_of_num(1)], SUC(n)), p))"),
       t801,
@@ -7943,18 +7643,15 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-let poly_order_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ORDER")
-
-///|
 /// `POLY_ORDER`
 pub fn poly_order() -> @kernel.Thm {
-  poly_order_c.get()
+  thm_store.get("POLY_ORDER")
 }
 
 ///|
 /// order
 fn step_85() -> Unit raise {
-  order_c.set(
+  thm_store.set("order",
     @pair.new_definition(
       @term_syntax.parse_term("(order : (Real, List[Real]) -> Num)((a : Real), (p : List[Real])) == select((n : Num) => poly_divides(poly_exp([-a, real_of_num(1)], n), p) && !poly_divides(poly_exp([-a, real_of_num(1)], SUC(n)), p))"),
     ),
@@ -7962,12 +7659,9 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let order_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("order")
-
-///|
 /// `order`
 pub fn order() -> @kernel.Thm {
-  order_c.get()
+  thm_store.get("order")
 }
 
 ///|
@@ -8234,7 +7928,7 @@ fn step_86() -> Unit raise {
     ),
     t830,
   )
-  order_v1_c.set(
+  thm_store.set("ORDER",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, ∀ n : Num, (poly_divides(poly_exp([-a, real_of_num(1)], n), p) && !poly_divides(poly_exp([-a, real_of_num(1)], SUC(n)), p)) == (n == order(a, p) && !(poly(p) == poly(NIL)))"),
       t831,
@@ -8243,19 +7937,16 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-let order_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER")
-
-///|
 /// `ORDER`
 pub fn order_v1() -> @kernel.Thm {
-  order_v1_c.get()
+  thm_store.get("ORDER")
 }
 
 ///|
 /// ORDER_THM
 fn step_87() -> Unit raise {
   let t832 = @meson.meson_tac(@list.List([order_v1()]))
-  order_thm_c.set(
+  thm_store.set("ORDER_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, !(poly(p) == poly(NIL)) → poly_divides(poly_exp([-a, real_of_num(1)], order(a, p)), p) && !poly_divides(poly_exp([-a, real_of_num(1)], SUC(order(a, p))), p)"),
       t832,
@@ -8264,19 +7955,16 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-let order_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_THM")
-
-///|
 /// `ORDER_THM`
 pub fn order_thm() -> @kernel.Thm {
-  order_thm_c.get()
+  thm_store.get("ORDER_THM")
 }
 
 ///|
 /// ORDER_UNIQUE
 fn step_88() -> Unit raise {
   let t833 = @meson.meson_tac(@list.List([order_v1()]))
-  order_unique_c.set(
+  thm_store.set("ORDER_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, ∀ n : Num, !(poly(p) == poly(NIL)) && poly_divides(poly_exp([-a, real_of_num(1)], n), p) && !poly_divides(poly_exp([-a, real_of_num(1)], SUC(n)), p) → n == order(a, p)"),
       t833,
@@ -8285,12 +7973,9 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-let order_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_UNIQUE")
-
-///|
 /// `ORDER_UNIQUE`
 pub fn order_unique() -> @kernel.Thm {
-  order_unique_c.get()
+  thm_store.get("ORDER_UNIQUE")
 }
 
 ///|
@@ -8300,7 +7985,7 @@ fn step_89() -> Unit raise {
     @list.List([order(), divides(), @class.fun_eq_thm(), poly_mul_v1()]),
   )
   let t835 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t834)
-  order_poly_c.set(
+  thm_store.set("ORDER_POLY",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], ∀ a : Real, poly(p) == poly(q) → order(a, p) == order(a, q)"),
       t835,
@@ -8309,12 +7994,9 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let order_poly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_POLY")
-
-///|
 /// `ORDER_POLY`
 pub fn order_poly() -> @kernel.Thm {
-  order_poly_c.get()
+  thm_store.get("ORDER_POLY")
 }
 
 ///|
@@ -8890,7 +8572,7 @@ fn step_90() -> Unit raise {
     ),
     t887,
   )
-  order_root_c.set(
+  thm_store.set("ORDER_ROOT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, (poly(p, a) == real_of_num(0)) == (poly(p) == poly(NIL) || !(order(a, p) == 0))"),
       t888,
@@ -8899,12 +8581,9 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-let order_root_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_ROOT")
-
-///|
 /// `ORDER_ROOT`
 pub fn order_root() -> @kernel.Thm {
-  order_root_c.get()
+  thm_store.get("ORDER_ROOT")
 }
 
 ///|
@@ -8943,7 +8622,7 @@ fn step_91() -> Unit raise {
     ),
     t894,
   )
-  order_divides_c.set(
+  thm_store.set("ORDER_DIVIDES",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, ∀ n : Num, poly_divides(poly_exp([-a, real_of_num(1)], n), p) == (poly(p) == poly(NIL) || n <= order(a, p))"),
       t895,
@@ -8952,12 +8631,9 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-let order_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_DIVIDES")
-
-///|
 /// `ORDER_DIVIDES`
 pub fn order_divides() -> @kernel.Thm {
-  order_divides_c.get()
+  thm_store.get("ORDER_DIVIDES")
 }
 
 ///|
@@ -9248,7 +8924,7 @@ fn step_92() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  order_decomp_c.set(
+  thm_store.set("ORDER_DECOMP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, !(poly(p) == poly(NIL)) → (∃ q : List[Real], poly(p) == poly(poly_mul(poly_exp([-a, real_of_num(1)], order(a, p)), q)) && !poly_divides([-a, real_of_num(1)], q))"),
       t930,
@@ -9257,12 +8933,9 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-let order_decomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_DECOMP")
-
-///|
 /// `ORDER_DECOMP`
 pub fn order_decomp() -> @kernel.Thm {
-  order_decomp_c.get()
+  thm_store.get("ORDER_DECOMP")
 }
 
 ///|
@@ -9792,7 +9465,7 @@ fn step_93() -> Unit raise {
     ),
     t998,
   )
-  order_mul_c.set(
+  thm_store.set("ORDER_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Real, ∀ p : List[Real], ∀ q : List[Real], !(poly(poly_mul(p, q)) == poly(NIL)) → order(a, poly_mul(p, q)) == order(a, p) + order(a, q)"),
       t999,
@@ -9801,12 +9474,9 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let order_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_MUL")
-
-///|
 /// `ORDER_MUL`
 pub fn order_mul() -> @kernel.Thm {
-  order_mul_c.get()
+  thm_store.get("ORDER_MUL")
 }
 
 ///|
@@ -10543,7 +10213,7 @@ fn step_94() -> Unit raise {
     ),
     t1083,
   )
-  order_diff_c.set(
+  thm_store.set("ORDER_DIFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, !(poly(poly_diff(p)) == poly(NIL)) && !(order(a, p) == 0) → order(a, p) == SUC(order(a, poly_diff(p)))"),
       t1084,
@@ -10552,12 +10222,9 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-let order_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDER_DIFF")
-
-///|
 /// `ORDER_DIFF`
 pub fn order_diff() -> @kernel.Thm {
-  order_diff_c.get()
+  thm_store.get("ORDER_DIFF")
 }
 
 ///|
@@ -11341,7 +11008,7 @@ fn step_95() -> Unit raise {
     ),
     t1166,
   )
-  poly_squarefree_decomp_order_c.set(
+  thm_store.set("POLY_SQUAREFREE_DECOMP_ORDER",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], ∀ d : List[Real], ∀ e : List[Real], ∀ r : List[Real], ∀ s : List[Real], !(poly(poly_diff(p)) == poly(NIL)) && poly(p) == poly(poly_mul(q, d)) && poly(poly_diff(p)) == poly(poly_mul(e, d)) && poly(d) == poly(poly_add(poly_mul(r, p), poly_mul(s, poly_diff(p)))) → (∀ a : Real, order(a, q) == (if order(a, p) == 0 { 0 } else { 1 }))"),
       t1167,
@@ -11350,20 +11017,15 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-let poly_squarefree_decomp_order_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_SQUAREFREE_DECOMP_ORDER",
-)
-
-///|
 /// `POLY_SQUAREFREE_DECOMP_ORDER`
 pub fn poly_squarefree_decomp_order() -> @kernel.Thm {
-  poly_squarefree_decomp_order_c.get()
+  thm_store.get("POLY_SQUAREFREE_DECOMP_ORDER")
 }
 
 ///|
 /// rsquarefree
 fn step_96() -> Unit raise {
-  rsquarefree_c.set(
+  thm_store.set("rsquarefree",
     @pair.new_definition(
       @term_syntax.parse_term("(rsquarefree : (List[Real]) -> Bool)((p : List[Real])) == (!(poly(p) == poly(NIL)) && (∀ a : Real, order(a, p) == 0 || order(a, p) == 1))"),
     ),
@@ -11371,12 +11033,9 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-let rsquarefree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rsquarefree")
-
-///|
 /// `rsquarefree`
 pub fn rsquarefree() -> @kernel.Thm {
-  rsquarefree_c.get()
+  thm_store.get("rsquarefree")
 }
 
 ///|
@@ -11680,7 +11339,7 @@ fn step_97() -> Unit raise {
     ),
     t1202,
   )
-  rsquarefree_roots_c.set(
+  thm_store.set("RSQUAREFREE_ROOTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], rsquarefree(p) == (∀ a : Real, !(poly(p, a) == real_of_num(0) && poly(poly_diff(p), a) == real_of_num(0)))"),
       t1203,
@@ -11689,14 +11348,9 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-let rsquarefree_roots_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RSQUAREFREE_ROOTS",
-)
-
-///|
 /// `RSQUAREFREE_ROOTS`
 pub fn rsquarefree_roots() -> @kernel.Thm {
-  rsquarefree_roots_c.get()
+  thm_store.get("RSQUAREFREE_ROOTS")
 }
 
 ///|
@@ -12192,7 +11846,7 @@ fn step_98() -> Unit raise {
     ),
     t1267,
   )
-  rsquarefree_decomp_c.set(
+  thm_store.set("RSQUAREFREE_DECOMP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ a : Real, rsquarefree(p) && poly(p, a) == real_of_num(0) → (∃ q : List[Real], poly(p) == poly(poly_mul([-a, real_of_num(1)], q)) && !(poly(q, a) == real_of_num(0)))"),
       t1268,
@@ -12201,14 +11855,9 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-let rsquarefree_decomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RSQUAREFREE_DECOMP",
-)
-
-///|
 /// `RSQUAREFREE_DECOMP`
 pub fn rsquarefree_decomp() -> @kernel.Thm {
-  rsquarefree_decomp_c.get()
+  thm_store.get("RSQUAREFREE_DECOMP")
 }
 
 ///|
@@ -12636,7 +12285,7 @@ fn step_99() -> Unit raise {
     ),
     t1308,
   )
-  poly_squarefree_decomp_c.set(
+  thm_store.set("POLY_SQUAREFREE_DECOMP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], ∀ d : List[Real], ∀ e : List[Real], ∀ r : List[Real], ∀ s : List[Real], !(poly(poly_diff(p)) == poly(NIL)) && poly(p) == poly(poly_mul(q, d)) && poly(poly_diff(p)) == poly(poly_mul(e, d)) && poly(d) == poly(poly_add(poly_mul(r, p), poly_mul(s, poly_diff(p)))) → rsquarefree(q) && (∀ a : Real, (poly(q, a) == real_of_num(0)) == (poly(p, a) == real_of_num(0)))"),
       t1309,
@@ -12645,32 +12294,24 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-let poly_squarefree_decomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_SQUAREFREE_DECOMP",
-)
-
-///|
 /// `POLY_SQUAREFREE_DECOMP`
 pub fn poly_squarefree_decomp() -> @kernel.Thm {
-  poly_squarefree_decomp_c.get()
+  thm_store.get("POLY_SQUAREFREE_DECOMP")
 }
 
 ///|
 /// normalize
 fn step_100() -> Unit raise {
   let t1310 = @term_syntax.parse_term("(normalize : (List[Real]) -> List[Real])(NIL) == NIL && normalize(CONS((h : Real), (t : List[Real]))) == (if normalize(t) == NIL { if h == real_of_num(0) { NIL } else { [h] } } else { CONS(h, normalize(t)) })")
-  normalize_c.set(
+  thm_store.set("normalize",
     @recursion.new_recursive_definition(@ind_types.list_recursion())(t1310),
   )
 }
 
 ///|
-let normalize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("normalize")
-
-///|
 /// `normalize`
 pub fn normalize() -> @kernel.Thm {
-  normalize_c.get()
+  thm_store.get("normalize")
 }
 
 ///|
@@ -12782,24 +12423,21 @@ fn step_101() -> Unit raise {
     ),
     t1321,
   )
-  poly_normalize_c.set(
+  thm_store.set("POLY_NORMALIZE",
     @tactics.prove(@term_syntax.parse_term("∀ p : List[Real], poly(normalize(p)) == poly(p)"), t1322),
   )
 }
 
 ///|
-let poly_normalize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_NORMALIZE")
-
-///|
 /// `POLY_NORMALIZE`
 pub fn poly_normalize() -> @kernel.Thm {
-  poly_normalize_c.get()
+  thm_store.get("POLY_NORMALIZE")
 }
 
 ///|
 /// degree
 fn step_102() -> Unit raise {
-  degree_c.set(
+  thm_store.set("degree",
     @pair.new_definition(
       @term_syntax.parse_term("(degree : (List[Real]) -> Num)((p : List[Real])) == PRE(LENGTH(normalize(p)))"),
     ),
@@ -12807,12 +12445,9 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-let degree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("degree")
-
-///|
 /// `degree`
 pub fn degree() -> @kernel.Thm {
-  degree_c.get()
+  thm_store.get("degree")
 }
 
 ///|
@@ -12987,7 +12622,7 @@ fn step_103() -> Unit raise {
     ),
     t1342,
   )
-  degree_zero_c.set(
+  thm_store.set("DEGREE_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], poly(p) == poly(NIL) → degree(p) == 0"),
       t1343,
@@ -12996,12 +12631,9 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-let degree_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEGREE_ZERO")
-
-///|
 /// `DEGREE_ZERO`
 pub fn degree_zero() -> @kernel.Thm {
-  degree_zero_c.get()
+  thm_store.get("DEGREE_ZERO")
 }
 
 ///|
@@ -13282,7 +12914,7 @@ fn step_104() -> Unit raise {
     ),
     t1370,
   )
-  poly_roots_finite_set_c.set(
+  thm_store.set("POLY_ROOTS_FINITE_SET",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], !(poly(p) == poly(NIL)) → FINITE({(x : Real) | poly(p, x) == real_of_num(0)})"),
       t1371,
@@ -13291,14 +12923,9 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-let poly_roots_finite_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ROOTS_FINITE_SET",
-)
-
-///|
 /// `POLY_ROOTS_FINITE_SET`
 pub fn poly_roots_finite_set() -> @kernel.Thm {
-  poly_roots_finite_set_c.get()
+  thm_store.get("POLY_ROOTS_FINITE_SET")
 }
 
 ///|
@@ -13354,7 +12981,7 @@ fn step_105() -> Unit raise {
     ),
     t1379,
   )
-  poly_mono_c.set(
+  thm_store.set("POLY_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ k : Real, ∀ p : List[Real], abs(x) <= k → abs(poly(p, x)) <= poly(MAP(abs, p), k)"),
       t1380,
@@ -13363,12 +12990,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-let poly_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MONO")
-
-///|
 /// `POLY_MONO`
 pub fn poly_mono() -> @kernel.Thm {
-  poly_mono_c.get()
+  thm_store.get("POLY_MONO")
 }
 
 ///|
@@ -13652,7 +13276,7 @@ fn step_111() -> Unit raise {
     @tactics.then_tac(@tactics.strip_tac, @lists.list_induct_tac),
     t1410,
   )
-  not_poly_cmul_nil_c.set(
+  thm_store.set("NOT_POLY_CMUL_NIL",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : Real, ∀ p : List[Real], !(p == NIL) → !(poly_cmul(h, p) == NIL)"),
       t1411,
@@ -13661,14 +13285,9 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-let not_poly_cmul_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NOT_POLY_CMUL_NIL",
-)
-
-///|
 /// `NOT_POLY_CMUL_NIL`
 pub fn not_poly_cmul_nil() -> @kernel.Thm {
-  not_poly_cmul_nil_c.get()
+  thm_store.get("NOT_POLY_CMUL_NIL")
 }
 
 ///|
@@ -13701,7 +13320,7 @@ fn step_112() -> Unit raise {
     @lists.list_induct_tac,
     @list.List([@simp.simp_tac(@list.List([])), t1417]),
   )
-  not_poly_mul_nil_c.set(
+  thm_store.set("NOT_POLY_MUL_NIL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p1 : List[Real], ∀ p2 : List[Real], !(p1 == NIL) && !(p2 == NIL) → !(poly_mul(p1, p2) == NIL)"),
       t1418,
@@ -13710,14 +13329,9 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-let not_poly_mul_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NOT_POLY_MUL_NIL",
-)
-
-///|
 /// `NOT_POLY_MUL_NIL`
 pub fn not_poly_mul_nil() -> @kernel.Thm {
-  not_poly_mul_nil_c.get()
+  thm_store.get("NOT_POLY_MUL_NIL")
 }
 
 ///|
@@ -13742,7 +13356,7 @@ fn step_113() -> Unit raise {
       t1421,
     ]),
   )
-  not_poly_exp_nil_c.set(
+  thm_store.set("NOT_POLY_EXP_NIL",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : List[Real], !(p == NIL) → !(poly_exp(p, n) == NIL)"),
       t1422,
@@ -13751,14 +13365,9 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-let not_poly_exp_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NOT_POLY_EXP_NIL",
-)
-
-///|
 /// `NOT_POLY_EXP_NIL`
 pub fn not_poly_exp_nil() -> @kernel.Thm {
-  not_poly_exp_nil_c.get()
+  thm_store.get("NOT_POLY_EXP_NIL")
 }
 
 ///|
@@ -13776,7 +13385,7 @@ fn step_114() -> Unit raise {
       t1424,
     ]),
   )
-  not_poly_exp_x_nil_c.set(
+  thm_store.set("NOT_POLY_EXP_X_NIL",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(poly_exp([real_of_num(0), real_of_num(1)], n) == NIL)"),
       t1425,
@@ -13785,14 +13394,9 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-let not_poly_exp_x_nil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NOT_POLY_EXP_X_NIL",
-)
-
-///|
 /// `NOT_POLY_EXP_X_NIL`
 pub fn not_poly_exp_x_nil() -> @kernel.Thm {
-  not_poly_exp_x_nil_c.get()
+  thm_store.get("NOT_POLY_EXP_X_NIL")
 }
 
 ///|
@@ -13809,18 +13413,15 @@ fn step_115() -> Unit raise {
     @lists.list_induct_tac,
     @list.List([@simp.simp_tac(@list.List([poly_cmul()])), t1427]),
   )
-  poly_cmul_lid_c.set(
+  thm_store.set("POLY_CMUL_LID",
     @tactics.prove(@term_syntax.parse_term("∀ p : List[Real], poly_cmul(real_of_num(1), p) == p"), t1428),
   )
 }
 
 ///|
-let poly_cmul_lid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_CMUL_LID")
-
-///|
 /// `POLY_CMUL_LID`
 pub fn poly_cmul_lid() -> @kernel.Thm {
-  poly_cmul_lid_c.get()
+  thm_store.get("POLY_CMUL_LID")
 }
 
 ///|
@@ -13835,18 +13436,15 @@ fn step_116() -> Unit raise {
     @lists.list_induct_tac,
     @list.List([@simp.simp_tac(@list.List([poly_mul(), poly_cmul()])), t1430]),
   )
-  poly_mul_lid_c.set(
+  thm_store.set("POLY_MUL_LID",
     @tactics.prove(@term_syntax.parse_term("∀ p : List[Real], poly_mul([real_of_num(1)], p) == p"), t1431),
   )
 }
 
 ///|
-let poly_mul_lid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MUL_LID")
-
-///|
 /// `POLY_MUL_LID`
 pub fn poly_mul_lid() -> @kernel.Thm {
-  poly_mul_lid_c.get()
+  thm_store.get("POLY_MUL_LID")
 }
 
 ///|
@@ -13875,18 +13473,15 @@ fn step_117() -> Unit raise {
     @lists.list_induct_tac,
     @list.List([@simp.simp_tac(@list.List([poly_mul()])), t1434]),
   )
-  poly_mul_rid_c.set(
+  thm_store.set("POLY_MUL_RID",
     @tactics.prove(@term_syntax.parse_term("∀ p : List[Real], poly_mul(p, [real_of_num(1)]) == p"), t1435),
   )
 }
 
 ///|
-let poly_mul_rid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_MUL_RID")
-
-///|
 /// `POLY_MUL_RID`
 pub fn poly_mul_rid() -> @kernel.Thm {
-  poly_mul_rid_c.get()
+  thm_store.get("POLY_MUL_RID")
 }
 
 ///|
@@ -13923,18 +13518,15 @@ fn step_118() -> Unit raise {
       t1441,
     ]),
   )
-  poly_add_sym_c.set(
+  thm_store.set("POLY_ADD_SYM",
     @tactics.prove(@term_syntax.parse_term("∀ x : List[Real], ∀ y : List[Real], poly_add(x, y) == poly_add(y, x)"), t1442),
   )
 }
 
 ///|
-let poly_add_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ADD_SYM")
-
-///|
 /// `POLY_ADD_SYM`
 pub fn poly_add_sym() -> @kernel.Thm {
-  poly_add_sym_c.get()
+  thm_store.get("POLY_ADD_SYM")
 }
 
 ///|
@@ -13966,7 +13558,7 @@ fn step_119() -> Unit raise {
     @lists.list_induct_tac,
     @list.List([@simp.simp_tac(@list.List([poly_add_clauses()])), t1448]),
   )
-  poly_add_assoc_c.set(
+  thm_store.set("POLY_ADD_ASSOC",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : List[Real], ∀ y : List[Real], ∀ z : List[Real], poly_add(x, poly_add(y, z)) == poly_add(poly_add(x, y), z)"),
       t1449,
@@ -13975,12 +13567,9 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-let poly_add_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ADD_ASSOC")
-
-///|
 /// `POLY_ADD_ASSOC`
 pub fn poly_add_assoc() -> @kernel.Thm {
-  poly_add_assoc_c.get()
+  thm_store.get("POLY_ADD_ASSOC")
 }
 
 ///|
@@ -14053,18 +13642,15 @@ fn step_120() -> Unit raise {
       t1462,
     ]),
   )
-  tl_poly_mul_x_c.set(
+  thm_store.set("TL_POLY_MUL_X",
     @tactics.prove(@term_syntax.parse_term("∀ p : List[Real], TL(poly_mul([real_of_num(0), real_of_num(1)], p)) == p"), t1463),
   )
 }
 
 ///|
-let tl_poly_mul_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TL_POLY_MUL_X")
-
-///|
 /// `TL_POLY_MUL_X`
 pub fn tl_poly_mul_x() -> @kernel.Thm {
-  tl_poly_mul_x_c.get()
+  thm_store.get("TL_POLY_MUL_X")
 }
 
 ///|
@@ -14083,25 +13669,22 @@ fn step_121() -> Unit raise {
       ]),
     ),
   )
-  hd_poly_mul_x_c.set(
+  thm_store.set("HD_POLY_MUL_X",
     @tactics.prove(@term_syntax.parse_term("∀ p : List[Real], HD(poly_mul([real_of_num(0), real_of_num(1)], p)) == real_of_num(0)"), t1464),
   )
 }
 
 ///|
-let hd_poly_mul_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HD_POLY_MUL_X")
-
-///|
 /// `HD_POLY_MUL_X`
 pub fn hd_poly_mul_x() -> @kernel.Thm {
-  hd_poly_mul_x_c.get()
+  thm_store.get("HD_POLY_MUL_X")
 }
 
 ///|
 /// TL_POLY_EXP_X_SUC
 fn step_122() -> Unit raise {
   let t1465 = @simp.simp_tac(@list.List([poly_exp(), tl_poly_mul_x()]))
-  tl_poly_exp_x_suc_c.set(
+  thm_store.set("TL_POLY_EXP_X_SUC",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, TL(poly_exp([real_of_num(0), real_of_num(1)], SUC(n))) == poly_exp([real_of_num(0), real_of_num(1)], n)"),
       t1465,
@@ -14110,14 +13693,9 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-let tl_poly_exp_x_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TL_POLY_EXP_X_SUC",
-)
-
-///|
 /// `TL_POLY_EXP_X_SUC`
 pub fn tl_poly_exp_x_suc() -> @kernel.Thm {
-  tl_poly_exp_x_suc_c.get()
+  thm_store.get("TL_POLY_EXP_X_SUC")
 }
 
 ///|
@@ -14142,7 +13720,7 @@ fn step_123() -> Unit raise {
       t1466,
     ]),
   )
-  hd_poly_exp_x_suc_c.set(
+  thm_store.set("HD_POLY_EXP_X_SUC",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, HD(poly_exp([real_of_num(0), real_of_num(1)], SUC(n))) == real_of_num(0)"),
       t1467,
@@ -14151,14 +13729,9 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-let hd_poly_exp_x_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HD_POLY_EXP_X_SUC",
-)
-
-///|
 /// `HD_POLY_EXP_X_SUC`
 pub fn hd_poly_exp_x_suc() -> @kernel.Thm {
-  hd_poly_exp_x_suc_c.get()
+  thm_store.get("HD_POLY_EXP_X_SUC")
 }
 
 ///|
@@ -14189,7 +13762,7 @@ fn step_124() -> Unit raise {
     @lists.list_induct_tac,
     @list.List([@simp.simp_tac(@list.List([])), t1472]),
   )
-  hd_poly_add_c.set(
+  thm_store.set("HD_POLY_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p1 : List[Real], ∀ p2 : List[Real], !(p1 == NIL) && !(p2 == NIL) → HD(poly_add(p1, p2)) == HD(p1) + HD(p2)"),
       t1473,
@@ -14198,12 +13771,9 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-let hd_poly_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HD_POLY_ADD")
-
-///|
 /// `HD_POLY_ADD`
 pub fn hd_poly_add() -> @kernel.Thm {
-  hd_poly_add_c.get()
+  thm_store.get("HD_POLY_ADD")
 }
 
 ///|
@@ -14217,7 +13787,7 @@ fn step_125() -> Unit raise {
     @tactics.then_tac(@tactics.strip_tac, @lists.list_induct_tac),
     t1475,
   )
-  hd_poly_cmul_c.set(
+  thm_store.set("HD_POLY_CMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ p : List[Real], !(p == NIL) → HD(poly_cmul(x, p)) == x * HD(p)"),
       t1476,
@@ -14226,12 +13796,9 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-let hd_poly_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HD_POLY_CMUL")
-
-///|
 /// `HD_POLY_CMUL`
 pub fn hd_poly_cmul() -> @kernel.Thm {
-  hd_poly_cmul_c.get()
+  thm_store.get("HD_POLY_CMUL")
 }
 
 ///|
@@ -14245,7 +13812,7 @@ fn step_126() -> Unit raise {
     @tactics.then_tac(@tactics.strip_tac, @lists.list_induct_tac),
     t1478,
   )
-  tl_poly_cmul_c.set(
+  thm_store.set("TL_POLY_CMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ p : List[Real], !(p == NIL) → TL(poly_cmul(x, p)) == poly_cmul(x, TL(p))"),
       t1479,
@@ -14254,12 +13821,9 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-let tl_poly_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TL_POLY_CMUL")
-
-///|
 /// `TL_POLY_CMUL`
 pub fn tl_poly_cmul() -> @kernel.Thm {
-  tl_poly_cmul_c.get()
+  thm_store.get("TL_POLY_CMUL")
 }
 
 ///|
@@ -14291,7 +13855,7 @@ fn step_127() -> Unit raise {
     @lists.list_induct_tac,
     @list.List([@simp.simp_tac(@list.List([])), t1484]),
   )
-  hd_poly_mul_c.set(
+  thm_store.set("HD_POLY_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p1 : List[Real], ∀ p2 : List[Real], !(p1 == NIL) && !(p2 == NIL) → HD(poly_mul(p1, p2)) == HD(p1) * HD(p2)"),
       t1485,
@@ -14300,12 +13864,9 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-let hd_poly_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HD_POLY_MUL")
-
-///|
 /// `HD_POLY_MUL`
 pub fn hd_poly_mul() -> @kernel.Thm {
-  hd_poly_mul_c.get()
+  thm_store.get("HD_POLY_MUL")
 }
 
 ///|
@@ -14376,7 +13937,7 @@ fn step_128() -> Unit raise {
       t1493,
     ]),
   )
-  hd_poly_exp_c.set(
+  thm_store.set("HD_POLY_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : List[Real], !(p == NIL) → HD(poly_exp(p, n)) == pow(HD(p), n)"),
       t1494,
@@ -14385,12 +13946,9 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-let hd_poly_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HD_POLY_EXP")
-
-///|
 /// `HD_POLY_EXP`
 pub fn hd_poly_exp() -> @kernel.Thm {
-  hd_poly_exp_c.get()
+  thm_store.get("HD_POLY_EXP")
 }
 
 ///|
@@ -14419,38 +13977,30 @@ fn step_129() -> Unit raise {
     ),
     t1496,
   )
-  poly_add_ident_c.set(
+  thm_store.set("POLY_ADD_IDENT",
     @tactics.prove(@term_syntax.parse_term("neutral(poly_add) == NIL"), t1497),
   )
 }
 
 ///|
-let poly_add_ident_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_ADD_IDENT")
-
-///|
 /// `POLY_ADD_IDENT`
 pub fn poly_add_ident() -> @kernel.Thm {
-  poly_add_ident_c.get()
+  thm_store.get("POLY_ADD_IDENT")
 }
 
 ///|
 /// POLY_ADD_NEUTRAL
 fn step_130() -> Unit raise {
   let t1498 = @simp.simp_tac(@list.List([poly_add_ident(), poly_add_clauses()]))
-  poly_add_neutral_c.set(
+  thm_store.set("POLY_ADD_NEUTRAL",
     @tactics.prove(@term_syntax.parse_term("∀ x : List[Real], poly_add(neutral(poly_add), x) == x"), t1498),
   )
 }
 
 ///|
-let poly_add_neutral_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ADD_NEUTRAL",
-)
-
-///|
 /// `POLY_ADD_NEUTRAL`
 pub fn poly_add_neutral() -> @kernel.Thm {
-  poly_add_neutral_c.get()
+  thm_store.get("POLY_ADD_NEUTRAL")
 }
 
 ///|
@@ -14465,20 +14015,15 @@ fn step_131() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@iterate.monoidal()])),
     t1499,
   )
-  monoidal_poly_add_c.set(
+  thm_store.set("MONOIDAL_POLY_ADD",
     @tactics.prove(@term_syntax.parse_term("monoidal(poly_add)"), t1500),
   )
 }
 
 ///|
-let monoidal_poly_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MONOIDAL_POLY_ADD",
-)
-
-///|
 /// `MONOIDAL_POLY_ADD`
 pub fn monoidal_poly_add() -> @kernel.Thm {
-  monoidal_poly_add_c.get()
+  thm_store.get("MONOIDAL_POLY_ADD")
 }
 
 ///|
@@ -14523,7 +14068,7 @@ fn step_132() -> Unit raise {
     ),
     t1506,
   )
-  poly_diff_aux_add_lemma_c.set(
+  thm_store.set("POLY_DIFF_AUX_ADD_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ t1 : List[Real], ∀ t2 : List[Real], ∀ n : Num, poly_diff_aux(n, poly_add(t1, t2)) == poly_add(poly_diff_aux(n, t1), poly_diff_aux(n, t2))"),
       t1507,
@@ -14532,14 +14077,9 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-let poly_diff_aux_add_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_AUX_ADD_LEMMA",
-)
-
-///|
 /// `POLY_DIFF_AUX_ADD_LEMMA`
 pub fn poly_diff_aux_add_lemma() -> @kernel.Thm {
-  poly_diff_aux_add_lemma_c.get()
+  thm_store.get("POLY_DIFF_AUX_ADD_LEMMA")
 }
 
 ///|
@@ -14587,7 +14127,7 @@ fn step_133() -> Unit raise {
     t1516,
   ])
   let t1520 = @tactics.thenl(@tactics.repeat_tac(@lists.list_induct_tac), t1519)
-  polydiff_add_c.set(
+  thm_store.set("POLYDIFF_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p1 : List[Real], ∀ p2 : List[Real], poly_diff(poly_add(p1, p2)) == poly_add(poly_diff(p1), poly_diff(p2))"),
       t1520,
@@ -14596,12 +14136,9 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-let polydiff_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYDIFF_ADD")
-
-///|
 /// `POLYDIFF_ADD`
 pub fn polydiff_add() -> @kernel.Thm {
-  polydiff_add_c.get()
+  thm_store.get("POLYDIFF_ADD")
 }
 
 ///|
@@ -14630,7 +14167,7 @@ fn step_134() -> Unit raise {
     ),
     t1522,
   )
-  poly_diff_aux_poly_cmul_c.set(
+  thm_store.set("POLY_DIFF_AUX_POLY_CMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ c : Real, ∀ n : Num, poly_diff_aux(n, poly_cmul(c, p)) == poly_cmul(c, poly_diff_aux(n, p))"),
       t1523,
@@ -14639,14 +14176,9 @@ fn step_134() -> Unit raise {
 }
 
 ///|
-let poly_diff_aux_poly_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_DIFF_AUX_POLY_CMUL",
-)
-
-///|
 /// `POLY_DIFF_AUX_POLY_CMUL`
 pub fn poly_diff_aux_poly_cmul() -> @kernel.Thm {
-  poly_diff_aux_poly_cmul_c.get()
+  thm_store.get("POLY_DIFF_AUX_POLY_CMUL")
 }
 
 ///|
@@ -14664,7 +14196,7 @@ fn step_135() -> Unit raise {
       ]),
     ),
   )
-  poly_cmul_poly_diff_c.set(
+  thm_store.set("POLY_CMUL_POLY_DIFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ c : Real, poly_diff(poly_cmul(c, p)) == poly_cmul(c, poly_diff(p))"),
       t1524,
@@ -14673,14 +14205,9 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-let poly_cmul_poly_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_CMUL_POLY_DIFF",
-)
-
-///|
 /// `POLY_CMUL_POLY_DIFF`
 pub fn poly_cmul_poly_diff() -> @kernel.Thm {
-  poly_cmul_poly_diff_c.get()
+  thm_store.get("POLY_CMUL_POLY_DIFF")
 }
 
 ///|
@@ -14696,7 +14223,7 @@ fn step_136() -> Unit raise {
     @tactics.then_tac(@tactics.strip_tac, @lists.list_induct_tac),
     t1527,
   )
-  poly_cmul_length_c.set(
+  thm_store.set("POLY_CMUL_LENGTH",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Real, ∀ p : List[Real], LENGTH(poly_cmul(c, p)) == LENGTH(p)"),
       t1528,
@@ -14705,14 +14232,9 @@ fn step_136() -> Unit raise {
 }
 
 ///|
-let poly_cmul_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_CMUL_LENGTH",
-)
-
-///|
 /// `POLY_CMUL_LENGTH`
 pub fn poly_cmul_length() -> @kernel.Thm {
-  poly_cmul_length_c.get()
+  thm_store.get("POLY_CMUL_LENGTH")
 }
 
 ///|
@@ -14783,7 +14305,7 @@ fn step_137() -> Unit raise {
       t1537,
     ]),
   )
-  poly_add_length_c.set(
+  thm_store.set("POLY_ADD_LENGTH",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ q : List[Real], LENGTH(poly_add(p, q)) == MAX(LENGTH(p), LENGTH(q))"),
       t1538,
@@ -14792,14 +14314,9 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-let poly_add_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_ADD_LENGTH",
-)
-
-///|
 /// `POLY_ADD_LENGTH`
 pub fn poly_add_length() -> @kernel.Thm {
-  poly_add_length_c.get()
+  thm_store.get("POLY_ADD_LENGTH")
 }
 
 ///|
@@ -14863,7 +14380,7 @@ fn step_138() -> Unit raise {
       t1546,
     ]),
   )
-  poly_mul_length_c.set(
+  thm_store.set("POLY_MUL_LENGTH",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ h : Real, ∀ t : List[Real], LENGTH(poly_mul(p, CONS(h, t))) >= LENGTH(p)"),
       t1547,
@@ -14872,14 +14389,9 @@ fn step_138() -> Unit raise {
 }
 
 ///|
-let poly_mul_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_MUL_LENGTH",
-)
-
-///|
 /// `POLY_MUL_LENGTH`
 pub fn poly_mul_length() -> @kernel.Thm {
-  poly_mul_length_c.get()
+  thm_store.get("POLY_MUL_LENGTH")
 }
 
 ///|
@@ -14891,7 +14403,7 @@ fn step_139() -> Unit raise {
     @list.List([hd_poly_exp_x_suc(), tl_poly_exp_x_suc()]),
   )(lem01)
   let t1549 = @tactics.accept_tac(@bool.gen_all(lem02))
-  poly_exp_x_rec_c.set(
+  thm_store.set("POLY_EXP_X_REC",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, poly_exp([real_of_num(0), real_of_num(1)], SUC(n)) == CONS(real_of_num(0), poly_exp([real_of_num(0), real_of_num(1)], n))"),
       t1549,
@@ -14900,12 +14412,9 @@ fn step_139() -> Unit raise {
 }
 
 ///|
-let poly_exp_x_rec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_EXP_X_REC")
-
-///|
 /// `POLY_EXP_X_REC`
 pub fn poly_exp_x_rec() -> @kernel.Thm {
-  poly_exp_x_rec_c.get()
+  thm_store.get("POLY_EXP_X_REC")
 }
 
 ///|
@@ -14915,7 +14424,7 @@ fn step_140() -> Unit raise {
     @lists.list_induct_tac,
     @simp.simp_tac(@list.List([@lists.not_cons_nil(), poly_mul_length()])),
   )
-  poly_mul_length2_c.set(
+  thm_store.set("POLY_MUL_LENGTH2",
     @tactics.prove(
       @term_syntax.parse_term("∀ q : List[Real], ∀ p : List[Real], !(q == NIL) → LENGTH(poly_mul(p, q)) >= LENGTH(p)"),
       t1550,
@@ -14924,14 +14433,9 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-let poly_mul_length2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_MUL_LENGTH2",
-)
-
-///|
 /// `POLY_MUL_LENGTH2`
 pub fn poly_mul_length2() -> @kernel.Thm {
-  poly_mul_length2_c.get()
+  thm_store.get("POLY_MUL_LENGTH2")
 }
 
 ///|
@@ -14948,7 +14452,7 @@ fn step_141() -> Unit raise {
       ]),
     ),
   )
-  poly_exp_x_length_c.set(
+  thm_store.set("POLY_EXP_X_LENGTH",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, LENGTH(poly_exp([real_of_num(0), real_of_num(1)], n)) == SUC(n)"),
       t1551,
@@ -14957,14 +14461,9 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-let poly_exp_x_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_EXP_X_LENGTH",
-)
-
-///|
 /// `POLY_EXP_X_LENGTH`
 pub fn poly_exp_x_length() -> @kernel.Thm {
-  poly_exp_x_length_c.get()
+  thm_store.get("POLY_EXP_X_LENGTH")
 }
 
 ///|
@@ -15130,7 +14629,7 @@ fn step_142() -> Unit raise {
     @lists.list_induct_tac,
     @list.List([@simp.simp_tac(@list.List([@lists.not_cons_nil()])), t1581]),
   )
-  poly_sum_equiv_c.set(
+  thm_store.set("POLY_SUM_EQUIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : List[Real], ∀ x : Real, !(p == NIL) → poly(p, x) == sum(op_dot_dot(0, PRE(LENGTH(p))), (i : Num) => EL(i, p) * pow(x, i))"),
       t1582,
@@ -15139,12 +14638,9 @@ fn step_142() -> Unit raise {
 }
 
 ///|
-let poly_sum_equiv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLY_SUM_EQUIV")
-
-///|
 /// `POLY_SUM_EQUIV`
 pub fn poly_sum_equiv() -> @kernel.Thm {
-  poly_sum_equiv_c.get()
+  thm_store.get("POLY_SUM_EQUIV")
 }
 
 ///|
@@ -15162,7 +14658,7 @@ fn step_143() -> Unit raise {
       ]),
     ),
   )
-  iterate_radd_polyadd_c.set(
+  thm_store.set("ITERATE_RADD_POLYADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ x : Real, ∀ f : (Num) -> List[Real], iterate(op_plus, op_dot_dot(0, n), (i : Num) => poly(f(i), x)) == poly(iterate(poly_add, op_dot_dot(0, n), f), x)"),
       t1583,
@@ -15171,14 +14667,9 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-let iterate_radd_polyadd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_RADD_POLYADD",
-)
-
-///|
 /// `ITERATE_RADD_POLYADD`
 pub fn iterate_radd_polyadd() -> @kernel.Thm {
-  iterate_radd_polyadd_c.get()
+  thm_store.get("ITERATE_RADD_POLYADD")
 }
 
 ///|

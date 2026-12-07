@@ -1,6 +1,9 @@
 // Translated from upstream 100/ratcountable.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/ratcountable")
+
+///|
 /// 100/ratcountable.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,31 +12,25 @@ fn step_1() -> Unit raise {
 ///|
 /// rational
 fn step_2() -> Unit raise {
-  rational_c.set(@pair.new_definition(@term_syntax.parse_term("(rational : (Real) -> Bool)((r : Real)) == (∃ p : Num, ∃ q : Num, !(q == 0) && abs(r) == real_of_num(p) / real_of_num(q))")))
+  thm_store.set("rational", @pair.new_definition(@term_syntax.parse_term("(rational : (Real) -> Bool)((r : Real)) == (∃ p : Num, ∃ q : Num, !(q == 0) && abs(r) == real_of_num(p) / real_of_num(q))")))
 }
-
-///|
-let rational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rational")
 
 ///|
 /// `rational`
 pub fn rational() -> @kernel.Thm {
-  rational_c.get()
+  thm_store.get("rational")
 }
 
 ///|
 /// countable
 fn step_3() -> Unit raise {
-  countable_c.set(@pair.new_definition(@term_syntax.parse_term("(countable : ((_) -> Bool) -> Bool)((s : (_) -> Bool)) == (op_lt_eq_us_c : ((_) -> Bool, (Num) -> Bool) -> Bool)(s, UNIV)")))
+  thm_store.set("countable", @pair.new_definition(@term_syntax.parse_term("(countable : ((_) -> Bool) -> Bool)((s : (_) -> Bool)) == (op_lt_eq_us_c : ((_) -> Bool, (Num) -> Bool) -> Bool)(s, UNIV)")))
 }
-
-///|
-let countable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("countable")
 
 ///|
 /// `countable`
 pub fn countable() -> @kernel.Thm {
-  countable_c.get()
+  thm_store.get("countable")
 }
 
 ///|
@@ -57,31 +54,25 @@ fn step_4() -> Unit raise {
   let t1 = @term_syntax.parse_term("(op_star_us_c : ((Real) -> Bool, (Num) -> Bool, (Real, Num)) -> Bool)({(x : Real) | ∃ p : Num, ∃ q : Num, x == real_of_num(p) / real_of_num(q)}, (UNIV : (Num) -> Bool))")
   let t2 = @tactics.trans_tac(@card.card_le_trans())(t1)
   let t18 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([countable()])), t2), @tactics.conj_tac), t7), t8), t9), t11), @tactics.conj_tac), t17)
-  countable_rationals_c.set(@tactics.prove(@term_syntax.parse_term("countable({(x : Real) | rational(x)})"), t18))
+  thm_store.set("COUNTABLE_RATIONALS", @tactics.prove(@term_syntax.parse_term("countable({(x : Real) | rational(x)})"), t18))
 }
-
-///|
-let countable_rationals_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNTABLE_RATIONALS")
 
 ///|
 /// `COUNTABLE_RATIONALS`
 pub fn countable_rationals() -> @kernel.Thm {
-  countable_rationals_c.get()
+  thm_store.get("COUNTABLE_RATIONALS")
 }
 
 ///|
 /// denumerable
 fn step_5() -> Unit raise {
-  denumerable_c.set(@pair.new_definition(@term_syntax.parse_term("(denumerable : ((_) -> Bool) -> Bool)((s : (_) -> Bool)) == (op_eq_us_c : ((_) -> Bool, (Num) -> Bool) -> Bool)(s, UNIV)")))
+  thm_store.set("denumerable", @pair.new_definition(@term_syntax.parse_term("(denumerable : ((_) -> Bool) -> Bool)((s : (_) -> Bool)) == (op_eq_us_c : ((_) -> Bool, (Num) -> Bool) -> Bool)(s, UNIV)")))
 }
-
-///|
-let denumerable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("denumerable")
 
 ///|
 /// `denumerable`
 pub fn denumerable() -> @kernel.Thm {
-  denumerable_c.get()
+  thm_store.get("denumerable")
 }
 
 ///|
@@ -101,16 +92,13 @@ fn step_6() -> Unit raise {
   let t20 = @simp.rewrite_tac(@list.List([@sets.le_c()]))
   let t19 = @simp.rewrite_tac(@list.List([@equal.gsym(countable()), countable_rationals()]))
   let t30 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([denumerable(), @equal.gsym(@card.card_le_antisym())])), t19), t20), t21), t22), t23), t28), t29)
-  denumerable_rationals_c.set(@tactics.prove(@term_syntax.parse_term("denumerable({(x : Real) | rational(x)})"), t30))
+  thm_store.set("DENUMERABLE_RATIONALS", @tactics.prove(@term_syntax.parse_term("denumerable({(x : Real) | rational(x)})"), t30))
 }
-
-///|
-let denumerable_rationals_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DENUMERABLE_RATIONALS")
 
 ///|
 /// `DENUMERABLE_RATIONALS`
 pub fn denumerable_rationals() -> @kernel.Thm {
-  denumerable_rationals_c.get()
+  thm_store.get("DENUMERABLE_RATIONALS")
 }
 
 ///|
@@ -123,16 +111,13 @@ fn step_7() -> Unit raise {
   let t32 = @simp.once_rewrite_tac(@list.List([@card.card_eq_sym()]))
   let t31 = @simp.rewrite_tac(@list.List([denumerable()]))
   let t37 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(denumerable_rationals()), t31), t32), t33), t34), t35), t36)
-  denumerable_rationals_expand_c.set(@tactics.prove(@term_syntax.parse_term("∃ rat : (Num) -> Real, (∀ n : Num, rational(rat(n))) && (∀ x : Real, rational(x) → existsunique((n : Num) => x == rat(n)))"), t37))
+  thm_store.set("DENUMERABLE_RATIONALS_EXPAND", @tactics.prove(@term_syntax.parse_term("∃ rat : (Num) -> Real, (∀ n : Num, rational(rat(n))) && (∀ x : Real, rational(x) → existsunique((n : Num) => x == rat(n)))"), t37))
 }
-
-///|
-let denumerable_rationals_expand_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DENUMERABLE_RATIONALS_EXPAND")
 
 ///|
 /// `DENUMERABLE_RATIONALS_EXPAND`
 pub fn denumerable_rationals_expand() -> @kernel.Thm {
-  denumerable_rationals_expand_c.get()
+  thm_store.get("DENUMERABLE_RATIONALS_EXPAND")
 }
 
 ///|

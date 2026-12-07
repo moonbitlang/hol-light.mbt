@@ -1,6 +1,9 @@
 // Translated from upstream Examples/bondy.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/bondy")
+
+///|
 /// BONDY
 fn step_1() -> Unit raise {
   let t87 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -108,16 +111,13 @@ fn step_1() -> Unit raise {
     })(((x5 : @kernel.Thm) => @bool.spec(t4, x5))(x6))
   })
   let t92 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7), t8), t91)
-  bondy_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : (A) -> Bool, ∀ f : ((A) -> Bool) -> Bool, ∀ n : Num, 1 <= n && HAS_SIZE(X, n) && HAS_SIZE(f, n) && (∀ s : (A) -> Bool, IN(s, f) → SUBSET(s, X)) → (∃ x : A, IN(x, X) && HAS_SIZE({DIFF((s : (A) -> Bool), {x}) | IN(s, f)}, n))"), t92))
+  thm_store.set("BONDY", @tactics.prove(@term_syntax.parse_term("∀ X : (A) -> Bool, ∀ f : ((A) -> Bool) -> Bool, ∀ n : Num, 1 <= n && HAS_SIZE(X, n) && HAS_SIZE(f, n) && (∀ s : (A) -> Bool, IN(s, f) → SUBSET(s, X)) → (∃ x : A, IN(x, X) && HAS_SIZE({DIFF((s : (A) -> Bool), {x}) | IN(s, f)}, n))"), t92))
 }
-
-///|
-let bondy_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BONDY")
 
 ///|
 /// `BONDY`
 pub fn bondy() -> @kernel.Thm {
-  bondy_c.get()
+  thm_store.get("BONDY")
 }
 
 ///|

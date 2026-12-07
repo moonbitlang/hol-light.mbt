@@ -1,18 +1,18 @@
 // Translated from upstream Multivariate/paracompact.ml; edit this file directly.
 
 ///|
-/// countably_paracompact_space
-fn step_1() -> Unit raise {
-  countably_paracompact_space_c.set(@pair.new_definition(@term_syntax.parse_term("(countably_paracompact_space : (Topology[A]) -> Bool)((top : Topology[A])) == (∀ U : ((A) -> Bool) -> Bool, COUNTABLE(U) && (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → open_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && locally_finite_in(top, V)))")))
-}
+let thm_store : @theory.Store = @theory.store("Multivariate/paracompact")
 
 ///|
-let countably_paracompact_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("countably_paracompact_space")
+/// countably_paracompact_space
+fn step_1() -> Unit raise {
+  thm_store.set("countably_paracompact_space", @pair.new_definition(@term_syntax.parse_term("(countably_paracompact_space : (Topology[A]) -> Bool)((top : Topology[A])) == (∀ U : ((A) -> Bool) -> Bool, COUNTABLE(U) && (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → open_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && locally_finite_in(top, V)))")))
+}
 
 ///|
 /// `countably_paracompact_space`
 pub fn countably_paracompact_space() -> @kernel.Thm {
-  countably_paracompact_space_c.get()
+  thm_store.get("countably_paracompact_space")
 }
 
 ///|
@@ -28,16 +28,13 @@ fn step_2() -> Unit raise {
   }, @tactics.strip_assume_tac))
   let t1 = @tactics.x_gen_tac(@term_syntax.parse_term("(U : ((A) -> Bool) -> Bool)"))
   let t8 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@metric.paracompact_space(), countably_paracompact_space()]))), @tactics.disch_tac), t1), t5), t6), t7)
-  paracompact_imp_countably_paracompact_space_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], paracompact_space(top) → countably_paracompact_space(top)"), t8))
+  thm_store.set("PARACOMPACT_IMP_COUNTABLY_PARACOMPACT_SPACE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], paracompact_space(top) → countably_paracompact_space(top)"), t8))
 }
-
-///|
-let paracompact_imp_countably_paracompact_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PARACOMPACT_IMP_COUNTABLY_PARACOMPACT_SPACE")
 
 ///|
 /// `PARACOMPACT_IMP_COUNTABLY_PARACOMPACT_SPACE`
 pub fn paracompact_imp_countably_paracompact_space() -> @kernel.Thm {
-  paracompact_imp_countably_paracompact_space_c.get()
+  thm_store.get("PARACOMPACT_IMP_COUNTABLY_PARACOMPACT_SPACE")
 }
 
 ///|
@@ -47,16 +44,13 @@ fn step_3() -> Unit raise {
   let t10 = @tactics.match_mp_tac(@metric.metrizable_imp_paracompact_space())
   let t9 = @tactics.match_mp_tac(paracompact_imp_countably_paracompact_space())
   let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t9), t10), t11)
-  metrizable_imp_countably_paracompact_space_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], metrizable_space(top) → countably_paracompact_space(top)"), t12))
+  thm_store.set("METRIZABLE_IMP_COUNTABLY_PARACOMPACT_SPACE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], metrizable_space(top) → countably_paracompact_space(top)"), t12))
 }
-
-///|
-let metrizable_imp_countably_paracompact_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("METRIZABLE_IMP_COUNTABLY_PARACOMPACT_SPACE")
 
 ///|
 /// `METRIZABLE_IMP_COUNTABLY_PARACOMPACT_SPACE`
 pub fn metrizable_imp_countably_paracompact_space() -> @kernel.Thm {
-  metrizable_imp_countably_paracompact_space_c.get()
+  thm_store.get("METRIZABLE_IMP_COUNTABLY_PARACOMPACT_SPACE")
 }
 
 ///|
@@ -370,16 +364,13 @@ fn step_4() -> Unit raise {
   })
   let t23 = @tactics.x_gen_tac(@term_syntax.parse_term("(f : (Num, A) -> Bool)"))
   let t264 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([countably_paracompact_space()]))), @tactics.disch_tac), t23), @tactics.strip_tac), t27), t30), t37), @tactics.ants_tac), t62), t65), t80), t81), t82), t84), @tactics.conj_tac), t89), @tactics.conj_tac), t118), t122), t238), t239), t240), t241), @tactics.disch_tac), t248), t251), t258), @tactics.ants_tac), t263)
-  countably_paracompact_imp_dowker_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], countably_paracompact_space(top) → (∀ f : (Num, A) -> Bool, (∀ n : Num, closed_in(top, f(n))) && (∀ n : Num, SUBSET(f(SUC(n)), f(n))) && INTERS({f((n : Num)) | IN(n, UNIV)}) == {} → (∃ g : (Num, A) -> Bool, (∀ n : Num, open_in(top, g(n))) && (∀ n : Num, SUBSET(f(n), g(n))) && INTERS({g((n : Num)) | IN(n, UNIV)}) == {}))"), t264))
+  thm_store.set("COUNTABLY_PARACOMPACT_IMP_DOWKER", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], countably_paracompact_space(top) → (∀ f : (Num, A) -> Bool, (∀ n : Num, closed_in(top, f(n))) && (∀ n : Num, SUBSET(f(SUC(n)), f(n))) && INTERS({f((n : Num)) | IN(n, UNIV)}) == {} → (∃ g : (Num, A) -> Bool, (∀ n : Num, open_in(top, g(n))) && (∀ n : Num, SUBSET(f(n), g(n))) && INTERS({g((n : Num)) | IN(n, UNIV)}) == {}))"), t264))
 }
-
-///|
-let countably_paracompact_imp_dowker_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNTABLY_PARACOMPACT_IMP_DOWKER")
 
 ///|
 /// `COUNTABLY_PARACOMPACT_IMP_DOWKER`
 pub fn countably_paracompact_imp_dowker() -> @kernel.Thm {
-  countably_paracompact_imp_dowker_c.get()
+  thm_store.get("COUNTABLY_PARACOMPACT_IMP_DOWKER")
 }
 
 ///|
@@ -691,16 +682,13 @@ fn step_5() -> Unit raise {
       s270(x271)
     }
   }))), t272), t273), @tactics.strip_tac), t274), t284), t290), t291), t295), t296), t298), t305), @tactics.beta_tac), @tactics.ants_tac), t328), t331), t347), t348), t349), @tactics.conj_tac), t364), @tactics.conj_tac), t429), @tactics.conj_tac), t434), t435), @tactics.conj_tac), t440), t441), @tactics.disch_tac), t444), t454), t455), t456), t506)
-  dowker_backward_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], normal_space(top) && (∀ f : (Num, A) -> Bool, (∀ n : Num, closed_in(top, f(n))) && (∀ n : Num, SUBSET(f(SUC(n)), f(n))) && INTERS({f((n : Num)) | IN(n, UNIV)}) == {} → (∃ g : (Num, A) -> Bool, (∀ n : Num, open_in(top, g(n))) && (∀ n : Num, SUBSET(f(n), g(n))) && INTERS({g((n : Num)) | IN(n, UNIV)}) == {})) → countably_paracompact_space(top)"), t507))
+  thm_store.set("DOWKER_BACKWARD", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], normal_space(top) && (∀ f : (Num, A) -> Bool, (∀ n : Num, closed_in(top, f(n))) && (∀ n : Num, SUBSET(f(SUC(n)), f(n))) && INTERS({f((n : Num)) | IN(n, UNIV)}) == {} → (∃ g : (Num, A) -> Bool, (∀ n : Num, open_in(top, g(n))) && (∀ n : Num, SUBSET(f(n), g(n))) && INTERS({g((n : Num)) | IN(n, UNIV)}) == {})) → countably_paracompact_space(top)"), t507))
 }
-
-///|
-let dowker_backward_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOWKER_BACKWARD")
 
 ///|
 /// `DOWKER_BACKWARD`
 pub fn dowker_backward() -> @kernel.Thm {
-  dowker_backward_c.get()
+  thm_store.get("DOWKER_BACKWARD")
 }
 
 ///|
@@ -710,16 +698,13 @@ fn step_6() -> Unit raise {
   let t509 = @tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.match_mp_tac(dowker_backward())), t508)
   let t510 = @list.List([@tactics.match_accept_tac(countably_paracompact_imp_dowker()), t509])
   let t511 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), @tactics.eq_tac), t510)
-  normal_countably_paracompact_characterization_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], normal_space(top) → countably_paracompact_space(top) == (∀ f : (Num, A) -> Bool, (∀ n : Num, closed_in(top, f(n))) && (∀ n : Num, SUBSET(f(SUC(n)), f(n))) && INTERS({f((n : Num)) | IN(n, UNIV)}) == {} → (∃ g : (Num, A) -> Bool, (∀ n : Num, open_in(top, g(n))) && (∀ n : Num, SUBSET(f(n), g(n))) && INTERS({g((n : Num)) | IN(n, UNIV)}) == {}))"), t511))
+  thm_store.set("NORMAL_COUNTABLY_PARACOMPACT_CHARACTERIZATION", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], normal_space(top) → countably_paracompact_space(top) == (∀ f : (Num, A) -> Bool, (∀ n : Num, closed_in(top, f(n))) && (∀ n : Num, SUBSET(f(SUC(n)), f(n))) && INTERS({f((n : Num)) | IN(n, UNIV)}) == {} → (∃ g : (Num, A) -> Bool, (∀ n : Num, open_in(top, g(n))) && (∀ n : Num, SUBSET(f(n), g(n))) && INTERS({g((n : Num)) | IN(n, UNIV)}) == {}))"), t511))
 }
-
-///|
-let normal_countably_paracompact_characterization_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMAL_COUNTABLY_PARACOMPACT_CHARACTERIZATION")
 
 ///|
 /// `NORMAL_COUNTABLY_PARACOMPACT_CHARACTERIZATION`
 pub fn normal_countably_paracompact_characterization() -> @kernel.Thm {
-  normal_countably_paracompact_characterization_c.get()
+  thm_store.get("NORMAL_COUNTABLY_PARACOMPACT_CHARACTERIZATION")
 }
 
 ///|
@@ -970,16 +955,13 @@ fn step_7() -> Unit raise {
   let t513 = @simp.asm_simp_tac(@list.List([@metric.topspace_subtopology_subset(), @metric.closed_in_subset()]))
   let t512 = @simp.rewrite_tac(@list.List([countably_paracompact_space()]))
   let t710 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t512), @tactics.strip_tac), t513), t514), @tactics.strip_tac), t517), t532), t539), @tactics.ants_tac), t609), t611), t612), t613), t709)
-  countably_paracompact_space_closed_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ s : (A) -> Bool, countably_paracompact_space(top) && closed_in(top, s) → countably_paracompact_space(subtopology(top, s))"), t710))
+  thm_store.set("COUNTABLY_PARACOMPACT_SPACE_CLOSED_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ s : (A) -> Bool, countably_paracompact_space(top) && closed_in(top, s) → countably_paracompact_space(subtopology(top, s))"), t710))
 }
-
-///|
-let countably_paracompact_space_closed_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNTABLY_PARACOMPACT_SPACE_CLOSED_SUBSET")
 
 ///|
 /// `COUNTABLY_PARACOMPACT_SPACE_CLOSED_SUBSET`
 pub fn countably_paracompact_space_closed_subset() -> @kernel.Thm {
-  countably_paracompact_space_closed_subset_c.get()
+  thm_store.get("COUNTABLY_PARACOMPACT_SPACE_CLOSED_SUBSET")
 }
 
 ///|
@@ -1359,16 +1341,13 @@ fn step_8() -> Unit raise {
   let t712 = @tactics.x_gen_tac(@term_syntax.parse_term("(U : (((A, B)) -> Bool) -> Bool)"))
   let t711 = @simp.rewrite_tac(@list.List([countably_paracompact_space(), @metric.topspace_prod_topology()]))
   let t1009 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t711), t712), @tactics.strip_tac), t716), t739), t746), t750), t751), t752), t753), t757), t795), t799), t817), t819), t826), t833), @tactics.ants_tac), t899), t900), t901), t931), t932), t933), t1008)
-  countably_paracompact_space_product_compact_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ top' : Topology[B], countably_paracompact_space(top) && compact_space(top') → countably_paracompact_space(prod_topology(top, top'))"), t1009))
+  thm_store.set("COUNTABLY_PARACOMPACT_SPACE_PRODUCT_COMPACT", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ top' : Topology[B], countably_paracompact_space(top) && compact_space(top') → countably_paracompact_space(prod_topology(top, top'))"), t1009))
 }
-
-///|
-let countably_paracompact_space_product_compact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COUNTABLY_PARACOMPACT_SPACE_PRODUCT_COMPACT")
 
 ///|
 /// `COUNTABLY_PARACOMPACT_SPACE_PRODUCT_COMPACT`
 pub fn countably_paracompact_space_product_compact() -> @kernel.Thm {
-  countably_paracompact_space_product_compact_c.get()
+  thm_store.get("COUNTABLY_PARACOMPACT_SPACE_PRODUCT_COMPACT")
 }
 
 ///|
@@ -1577,16 +1556,13 @@ fn step_9() -> Unit raise {
     })(t1014(x1015))
   })
   let t1173 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1016), t1017), t1018), @tactics.conj_tac), t1019), t1020), t1024), t1032), t1036), t1043), t1047), t1105), t1106), t1107), t1108), t1109), t1172)
-  closed_g_delta_in_sigma_locally_finite_base_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ C : (A) -> Bool, ∀ B : ((A) -> Bool) -> Bool, regular_space(top) && closed_in(top, C) && (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B) → gdelta_in(top, C)"), t1173))
+  thm_store.set("CLOSED_G_DELTA_IN_SIGMA_LOCALLY_FINITE_BASE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ C : (A) -> Bool, ∀ B : ((A) -> Bool) -> Bool, regular_space(top) && closed_in(top, C) && (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B) → gdelta_in(top, C)"), t1173))
 }
-
-///|
-let closed_g_delta_in_sigma_locally_finite_base_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_G_DELTA_IN_SIGMA_LOCALLY_FINITE_BASE")
 
 ///|
 /// `CLOSED_G_DELTA_IN_SIGMA_LOCALLY_FINITE_BASE`
 pub fn closed_g_delta_in_sigma_locally_finite_base() -> @kernel.Thm {
-  closed_g_delta_in_sigma_locally_finite_base_c.get()
+  thm_store.get("CLOSED_G_DELTA_IN_SIGMA_LOCALLY_FINITE_BASE")
 }
 
 ///|
@@ -2091,16 +2067,13 @@ fn step_10() -> Unit raise {
   let t1175 = @simp.rewrite_tac(@list.List([@metric.gdelta_in_alt(), @sets.intersection_of()]))
   let t1174 = @tactics.undisch_tac(@term_syntax.parse_term("gdelta_in((top : Topology[A]), (A : (A) -> Bool))"))
   let t1585 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1174), t1175), t1179), t1180), @tactics.ants_tac), t1185), t1189), t1205), t1209), t1221), t1225), t1233), t1237), t1254), t1255), t1271), t1275), t1280), t1283), t1284), t1285), @tactics.disch_tac), t1287), t1584)
-  urysohn_function_g_delta_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ A : (A) -> Bool, normal_space(top) && closed_in(top, A) && gdelta_in(top, A) → (∃ f : (A) -> Real, continuous_map((top, euclideanreal), f) && (∀ x : A, IN(x, topspace(top)) → real_of_num(0) <= f(x) && f(x) <= real_of_num(1)) && (∀ x : A, IN(x, topspace(top)) → (f(x) == real_of_num(0)) == IN(x, A)))"), t1585))
+  thm_store.set("URYSOHN_FUNCTION_G_DELTA", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ A : (A) -> Bool, normal_space(top) && closed_in(top, A) && gdelta_in(top, A) → (∃ f : (A) -> Real, continuous_map((top, euclideanreal), f) && (∀ x : A, IN(x, topspace(top)) → real_of_num(0) <= f(x) && f(x) <= real_of_num(1)) && (∀ x : A, IN(x, topspace(top)) → (f(x) == real_of_num(0)) == IN(x, A)))"), t1585))
 }
-
-///|
-let urysohn_function_g_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("URYSOHN_FUNCTION_G_DELTA")
 
 ///|
 /// `URYSOHN_FUNCTION_G_DELTA`
 pub fn urysohn_function_g_delta() -> @kernel.Thm {
-  urysohn_function_g_delta_c.get()
+  thm_store.get("URYSOHN_FUNCTION_G_DELTA")
 }
 
 ///|
@@ -2217,16 +2190,13 @@ fn step_11() -> Unit raise {
     })(t1590(x1591))
   })
   let t1679 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1592), t1593), t1597), t1604), t1605), t1609), t1612), t1613), t1614), t1678)
-  open_sigma_lf_closure_cover_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ B : ((A) -> Bool) -> Bool, ∀ W : (A) -> Bool, regular_space(top) && open_in(top, W) && (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B) → (∃ En : (Num, A) -> Bool, (∀ n : Num, open_in(top, En(n))) && (∀ n : Num, SUBSET(closure_of(top, En(n)), W)) && SUBSET(W, UNIONS({En((n : Num)) | IN(n, UNIV)})))"), t1679))
+  thm_store.set("OPEN_SIGMA_LF_CLOSURE_COVER", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ B : ((A) -> Bool) -> Bool, ∀ W : (A) -> Bool, regular_space(top) && open_in(top, W) && (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B) → (∃ En : (Num, A) -> Bool, (∀ n : Num, open_in(top, En(n))) && (∀ n : Num, SUBSET(closure_of(top, En(n)), W)) && SUBSET(W, UNIONS({En((n : Num)) | IN(n, UNIV)})))"), t1679))
 }
-
-///|
-let open_sigma_lf_closure_cover_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPEN_SIGMA_LF_CLOSURE_COVER")
 
 ///|
 /// `OPEN_SIGMA_LF_CLOSURE_COVER`
 pub fn open_sigma_lf_closure_cover() -> @kernel.Thm {
-  open_sigma_lf_closure_cover_c.get()
+  thm_store.get("OPEN_SIGMA_LF_CLOSURE_COVER")
 }
 
 ///|
@@ -2576,16 +2546,13 @@ fn step_12() -> Unit raise {
   let t1682 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t1681]))
   let t1680 = @simp.rewrite_tac(@list.List([@metric.normal_space()]))
   let t1959 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1680), t1682), @tactics.strip_tac), t1685), @tactics.ants_tac), t1687), t1688), t1691), @tactics.ants_tac), t1693), t1694), t1695), t1696), t1697), t1698), t1702), t1708), t1712), t1718), t1719), t1958)
-  normal_space_sigma_locally_finite_base_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ B : ((A) -> Bool) -> Bool, regular_space(top) && (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B) → normal_space(top)"), t1959))
+  thm_store.set("NORMAL_SPACE_SIGMA_LOCALLY_FINITE_BASE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ B : ((A) -> Bool) -> Bool, regular_space(top) && (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B) → normal_space(top)"), t1959))
 }
-
-///|
-let normal_space_sigma_locally_finite_base_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORMAL_SPACE_SIGMA_LOCALLY_FINITE_BASE")
 
 ///|
 /// `NORMAL_SPACE_SIGMA_LOCALLY_FINITE_BASE`
 pub fn normal_space_sigma_locally_finite_base() -> @kernel.Thm {
-  normal_space_sigma_locally_finite_base_c.get()
+  thm_store.get("NORMAL_SPACE_SIGMA_LOCALLY_FINITE_BASE")
 }
 
 ///|
@@ -2666,16 +2633,13 @@ fn step_13() -> Unit raise {
   let t1961 = @term_syntax.parse_term("(B : ((A) -> Bool) -> Bool)")
   let t1962 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(top : Topology[A])"), t1961, t1960]), open_sigma_lf_closure_cover()))
   let t2021 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1962), t1963), t1964), t1968), t2013), t2014), t2015), t2016), t2017), t2018), t2019), t2020)
-  closed_gdelta_in_sigma_lf_base_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ B : ((A) -> Bool) -> Bool, ∀ s : (A) -> Bool, regular_space(top) && (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B) && closed_in(top, s) → gdelta_in(top, s)"), t2021))
+  thm_store.set("CLOSED_GDELTA_IN_SIGMA_LF_BASE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ B : ((A) -> Bool) -> Bool, ∀ s : (A) -> Bool, regular_space(top) && (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B) && closed_in(top, s) → gdelta_in(top, s)"), t2021))
 }
-
-///|
-let closed_gdelta_in_sigma_lf_base_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_GDELTA_IN_SIGMA_LF_BASE")
 
 ///|
 /// `CLOSED_GDELTA_IN_SIGMA_LF_BASE`
 pub fn closed_gdelta_in_sigma_lf_base() -> @kernel.Thm {
-  closed_gdelta_in_sigma_lf_base_c.get()
+  thm_store.get("CLOSED_GDELTA_IN_SIGMA_LF_BASE")
 }
 
 ///|
@@ -3143,16 +3107,13 @@ fn step_14() -> Unit raise {
     })(t2026(x2027))
   })
   let t2401 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2028), t2029), t2033), t2034), t2038), t2045), t2046), t2088), t2091), t2092), @tactics.ants_tac), t2176), t2177), t2178), t2179), t2180), @tactics.conj_tac), t2275), @tactics.conj_tac), t2400)
-  urysohn_function_closed_gdelta_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ s : (A) -> Bool, normal_space(top) && closed_in(top, s) && gdelta_in(top, s) → (∃ f : (A) -> Real, continuous_map((top, euclideanreal), f) && (∀ x : A, IN(x, topspace(top)) → real_of_num(0) <= f(x) && f(x) <= real_of_num(1)) && (∀ x : A, IN(x, s) → f(x) == real_of_num(0)) && (∀ x : A, IN(x, DIFF(topspace(top), s)) → real_of_num(0) < f(x)))"), t2401))
+  thm_store.set("URYSOHN_FUNCTION_CLOSED_GDELTA", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ s : (A) -> Bool, normal_space(top) && closed_in(top, s) && gdelta_in(top, s) → (∃ f : (A) -> Real, continuous_map((top, euclideanreal), f) && (∀ x : A, IN(x, topspace(top)) → real_of_num(0) <= f(x) && f(x) <= real_of_num(1)) && (∀ x : A, IN(x, s) → f(x) == real_of_num(0)) && (∀ x : A, IN(x, DIFF(topspace(top), s)) → real_of_num(0) < f(x)))"), t2401))
 }
-
-///|
-let urysohn_function_closed_gdelta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("URYSOHN_FUNCTION_CLOSED_GDELTA")
 
 ///|
 /// `URYSOHN_FUNCTION_CLOSED_GDELTA`
 pub fn urysohn_function_closed_gdelta() -> @kernel.Thm {
-  urysohn_function_closed_gdelta_c.get()
+  thm_store.get("URYSOHN_FUNCTION_CLOSED_GDELTA")
 }
 
 ///|
@@ -5437,16 +5398,13 @@ fn step_15() -> Unit raise {
   }), t2410), @tactics.gen_tac), @tactics.eq_tac), t2422), @tactics.all_tac])
   let t2407 = @class.asm_cases_tac(@term_syntax.parse_term("topspace((top : Topology[A])) == {}"))
   let t4156 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t2407), t2423), t2430), t2431), t2435), t2438), t2442), t2449), t2453), t2461), t2465), t2498), t2499), t2500), t2504), t2529), t2530), t2534), t2556), t2559), t2562), t2566), t2572), t2576), t2589), t2593), t2627), t2631), t2731), t2735), t3179), t3184), t3188), t3193), t3197), t3202), t3206), t3210), t3214), t3896), t3897), t3898), @tactics.eq_tac), t4155)
-  nagata_smirnov_metrization_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], regular_space(top) && hausdorff_space(top) && (∃ B : ((A) -> Bool) -> Bool, (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B)) → metrizable_space(top)"), t4156))
+  thm_store.set("NAGATA_SMIRNOV_METRIZATION", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], regular_space(top) && hausdorff_space(top) && (∃ B : ((A) -> Bool) -> Bool, (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B)) → metrizable_space(top)"), t4156))
 }
-
-///|
-let nagata_smirnov_metrization_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NAGATA_SMIRNOV_METRIZATION")
 
 ///|
 /// `NAGATA_SMIRNOV_METRIZATION`
 pub fn nagata_smirnov_metrization() -> @kernel.Thm {
-  nagata_smirnov_metrization_c.get()
+  thm_store.get("NAGATA_SMIRNOV_METRIZATION")
 }
 
 ///|
@@ -5965,31 +5923,25 @@ fn step_16() -> Unit raise {
     })(t4161(x4162))
   })
   let t4559 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t4163), t4170), @tactics.ants_tac), t4176), t4177), t4181), t4203), t4204), t4206), t4210), t4230), t4234), t4325), t4326), t4329), t4330), t4331), t4558)
-  paracompact_locally_metrizable_sigma_lf_base_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], paracompact_space(top) && hausdorff_space(top) && (∀ x : A, IN(x, topspace(top)) → (∃ u : (A) -> Bool, open_in(top, u) && IN(x, u) && metrizable_space(subtopology(top, u)))) → (∃ B : ((A) -> Bool) -> Bool, (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B))"), t4559))
+  thm_store.set("PARACOMPACT_LOCALLY_METRIZABLE_SIGMA_LF_BASE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], paracompact_space(top) && hausdorff_space(top) && (∀ x : A, IN(x, topspace(top)) → (∃ u : (A) -> Bool, open_in(top, u) && IN(x, u) && metrizable_space(subtopology(top, u)))) → (∃ B : ((A) -> Bool) -> Bool, (∀ b : (A) -> Bool, IN(b, B) → open_in(top, b)) && (∀ x : A, ∀ u : (A) -> Bool, open_in(top, u) && IN(x, u) → (∃ b : (A) -> Bool, IN(b, B) && IN(x, b) && SUBSET(b, u))) && sigma_locally_finite_in(top, B))"), t4559))
 }
-
-///|
-let paracompact_locally_metrizable_sigma_lf_base_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PARACOMPACT_LOCALLY_METRIZABLE_SIGMA_LF_BASE")
 
 ///|
 /// `PARACOMPACT_LOCALLY_METRIZABLE_SIGMA_LF_BASE`
 pub fn paracompact_locally_metrizable_sigma_lf_base() -> @kernel.Thm {
-  paracompact_locally_metrizable_sigma_lf_base_c.get()
+  thm_store.get("PARACOMPACT_LOCALLY_METRIZABLE_SIGMA_LF_BASE")
 }
 
 ///|
 /// collectionwise_normal_space
 fn step_17() -> Unit raise {
-  collectionwise_normal_space_c.set(@pair.new_definition(@term_syntax.parse_term("(collectionwise_normal_space : (Topology[A]) -> Bool)((top : Topology[A])) == (∀ F : ((A) -> Bool) -> Bool, (∀ c : (A) -> Bool, IN(c, F) → closed_in(top, c)) && pairwise(DISJOINT, F) && locally_finite_in(top, F) → (∃ G : ((A) -> Bool, A) -> Bool, (∀ c : (A) -> Bool, IN(c, F) → open_in(top, G(c)) && SUBSET(c, G(c))) && pairwise((c : (A) -> Bool) => (d : (A) -> Bool) => DISJOINT(G(c), G(d)), F)))")))
+  thm_store.set("collectionwise_normal_space", @pair.new_definition(@term_syntax.parse_term("(collectionwise_normal_space : (Topology[A]) -> Bool)((top : Topology[A])) == (∀ F : ((A) -> Bool) -> Bool, (∀ c : (A) -> Bool, IN(c, F) → closed_in(top, c)) && pairwise(DISJOINT, F) && locally_finite_in(top, F) → (∃ G : ((A) -> Bool, A) -> Bool, (∀ c : (A) -> Bool, IN(c, F) → open_in(top, G(c)) && SUBSET(c, G(c))) && pairwise((c : (A) -> Bool) => (d : (A) -> Bool) => DISJOINT(G(c), G(d)), F)))")))
 }
-
-///|
-let collectionwise_normal_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("collectionwise_normal_space")
 
 ///|
 /// `collectionwise_normal_space`
 pub fn collectionwise_normal_space() -> @kernel.Thm {
-  collectionwise_normal_space_c.get()
+  thm_store.get("collectionwise_normal_space")
 }
 
 ///|
@@ -6438,16 +6390,13 @@ fn step_18() -> Unit raise {
   let t4562 = @tactics.x_gen_tac(@term_syntax.parse_term("(fam : ((A) -> Bool) -> Bool)"))
   let t4561 = @simp.rewrite_tac(@list.List([collectionwise_normal_space()]))
   let t4916 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t4561), t4562), t4572), t4576), t4578), t4582), t4589), t4593), t4595), t4599), t4619), t4626), t4633), @tactics.ants_tac), t4658), t4659), t4663), t4704), t4708), t4733), t4736), t4737), t4741), t4747), t4751), t4762), t4766), t4856), t4860), t4867), t4868), t4869), @tactics.conj_tac), t4915)
-  paracompact_hausdorff_imp_collectionwise_normal_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], paracompact_space(top) && hausdorff_space(top) → collectionwise_normal_space(top)"), t4916))
+  thm_store.set("PARACOMPACT_HAUSDORFF_IMP_COLLECTIONWISE_NORMAL", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], paracompact_space(top) && hausdorff_space(top) → collectionwise_normal_space(top)"), t4916))
 }
-
-///|
-let paracompact_hausdorff_imp_collectionwise_normal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PARACOMPACT_HAUSDORFF_IMP_COLLECTIONWISE_NORMAL")
 
 ///|
 /// `PARACOMPACT_HAUSDORFF_IMP_COLLECTIONWISE_NORMAL`
 pub fn paracompact_hausdorff_imp_collectionwise_normal() -> @kernel.Thm {
-  paracompact_hausdorff_imp_collectionwise_normal_c.get()
+  thm_store.get("PARACOMPACT_HAUSDORFF_IMP_COLLECTIONWISE_NORMAL")
 }
 
 ///|
@@ -6498,16 +6447,13 @@ fn step_19() -> Unit raise {
   let t4918 = @theorems.intro_tac("cn t1")
   let t4917 = @simp.rewrite_tac(@list.List([collectionwise_normal_space(), @metric.normal_space()]))
   let t4955 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4917), t4918), t4920), t4921), t4922), t4923), t4930), t4931), t4932), t4935), t4937), t4940), t4944), t4945), t4950), t4951), t4952), t4953), t4954)
-  collectionwise_normal_imp_normal_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], collectionwise_normal_space(top) && t1_space(top) → normal_space(top)"), t4955))
+  thm_store.set("COLLECTIONWISE_NORMAL_IMP_NORMAL", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], collectionwise_normal_space(top) && t1_space(top) → normal_space(top)"), t4955))
 }
-
-///|
-let collectionwise_normal_imp_normal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COLLECTIONWISE_NORMAL_IMP_NORMAL")
 
 ///|
 /// `COLLECTIONWISE_NORMAL_IMP_NORMAL`
 pub fn collectionwise_normal_imp_normal() -> @kernel.Thm {
-  collectionwise_normal_imp_normal_c.get()
+  thm_store.get("COLLECTIONWISE_NORMAL_IMP_NORMAL")
 }
 
 ///|
@@ -6516,16 +6462,13 @@ fn step_20() -> Unit raise {
   let t4957 = @simp.asm_simp_tac(@list.List([@metric.metrizable_imp_paracompact_space(), @metric.metrizable_imp_hausdorff_space()]))
   let t4956 = @tactics.match_mp_tac(paracompact_hausdorff_imp_collectionwise_normal())
   let t4958 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t4956), t4957)
-  metrizable_imp_collectionwise_normal_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], metrizable_space(top) → collectionwise_normal_space(top)"), t4958))
+  thm_store.set("METRIZABLE_IMP_COLLECTIONWISE_NORMAL", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], metrizable_space(top) → collectionwise_normal_space(top)"), t4958))
 }
-
-///|
-let metrizable_imp_collectionwise_normal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("METRIZABLE_IMP_COLLECTIONWISE_NORMAL")
 
 ///|
 /// `METRIZABLE_IMP_COLLECTIONWISE_NORMAL`
 pub fn metrizable_imp_collectionwise_normal() -> @kernel.Thm {
-  metrizable_imp_collectionwise_normal_c.get()
+  thm_store.get("METRIZABLE_IMP_COLLECTIONWISE_NORMAL")
 }
 
 ///|
@@ -6623,16 +6566,13 @@ fn step_21() -> Unit raise {
   let t4960 = @theorems.intro_tac("cn cs")
   let t4959 = @simp.rewrite_tac(@list.List([collectionwise_normal_space()]))
   let t5034 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4959), t4960), t4961), t4962), t4966), t4976), t4980), t4986), t4993), @tactics.ants_tac), t4994), t4995), t4996), t4997), @tactics.conj_tac), t5033)
-  collectionwise_normal_space_closed_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ s : (A) -> Bool, collectionwise_normal_space(top) && closed_in(top, s) → collectionwise_normal_space(subtopology(top, s))"), t5034))
+  thm_store.set("COLLECTIONWISE_NORMAL_SPACE_CLOSED_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ s : (A) -> Bool, collectionwise_normal_space(top) && closed_in(top, s) → collectionwise_normal_space(subtopology(top, s))"), t5034))
 }
-
-///|
-let collectionwise_normal_space_closed_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COLLECTIONWISE_NORMAL_SPACE_CLOSED_SUBSET")
 
 ///|
 /// `COLLECTIONWISE_NORMAL_SPACE_CLOSED_SUBSET`
 pub fn collectionwise_normal_space_closed_subset() -> @kernel.Thm {
-  collectionwise_normal_space_closed_subset_c.get()
+  thm_store.get("COLLECTIONWISE_NORMAL_SPACE_CLOSED_SUBSET")
 }
 
 ///|
@@ -6648,46 +6588,37 @@ fn step_22() -> Unit raise {
   let t5036 = @simp.asm_rewrite_tac(@list.List([]))
   let t5035 = @tactics.match_mp_tac(nagata_smirnov_metrization())
   let t5044 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t5035), t5036), @tactics.conj_tac), t5043)
-  paracompact_locally_metrizable_imp_metrizable_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], paracompact_space(top) && hausdorff_space(top) && (∀ x : A, IN(x, topspace(top)) → (∃ u : (A) -> Bool, open_in(top, u) && IN(x, u) && metrizable_space(subtopology(top, u)))) → metrizable_space(top)"), t5044))
+  thm_store.set("PARACOMPACT_LOCALLY_METRIZABLE_IMP_METRIZABLE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], paracompact_space(top) && hausdorff_space(top) && (∀ x : A, IN(x, topspace(top)) → (∃ u : (A) -> Bool, open_in(top, u) && IN(x, u) && metrizable_space(subtopology(top, u)))) → metrizable_space(top)"), t5044))
 }
-
-///|
-let paracompact_locally_metrizable_imp_metrizable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PARACOMPACT_LOCALLY_METRIZABLE_IMP_METRIZABLE")
 
 ///|
 /// `PARACOMPACT_LOCALLY_METRIZABLE_IMP_METRIZABLE`
 pub fn paracompact_locally_metrizable_imp_metrizable() -> @kernel.Thm {
-  paracompact_locally_metrizable_imp_metrizable_c.get()
+  thm_store.get("PARACOMPACT_LOCALLY_METRIZABLE_IMP_METRIZABLE")
 }
 
 ///|
 /// realcompact_space
 fn step_23() -> Unit raise {
-  realcompact_space_c.set(@pair.new_definition(@term_syntax.parse_term("(realcompact_space : (Topology[A]) -> Bool)((top : Topology[A])) == (completely_regular_space(top) && (∃ f : (A, A) -> Real, embedding_map((top, product_topology(topspace(top), (i : A) => euclideanreal)), f) && closed_in(product_topology(topspace(top), (i : A) => euclideanreal), IMAGE(f, topspace(top)))))")))
+  thm_store.set("realcompact_space", @pair.new_definition(@term_syntax.parse_term("(realcompact_space : (Topology[A]) -> Bool)((top : Topology[A])) == (completely_regular_space(top) && (∃ f : (A, A) -> Real, embedding_map((top, product_topology(topspace(top), (i : A) => euclideanreal)), f) && closed_in(product_topology(topspace(top), (i : A) => euclideanreal), IMAGE(f, topspace(top)))))")))
 }
-
-///|
-let realcompact_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("realcompact_space")
 
 ///|
 /// `realcompact_space`
 pub fn realcompact_space() -> @kernel.Thm {
-  realcompact_space_c.get()
+  thm_store.get("realcompact_space")
 }
 
 ///|
 /// locally_metrizable_space
 fn step_24() -> Unit raise {
-  locally_metrizable_space_c.set(@pair.new_definition(@term_syntax.parse_term("(locally_metrizable_space : (Topology[A]) -> Bool)((top : Topology[A])) == (∀ x : A, IN(x, topspace(top)) → (∃ U : (A) -> Bool, open_in(top, U) && IN(x, U) && metrizable_space(subtopology(top, U))))")))
+  thm_store.set("locally_metrizable_space", @pair.new_definition(@term_syntax.parse_term("(locally_metrizable_space : (Topology[A]) -> Bool)((top : Topology[A])) == (∀ x : A, IN(x, topspace(top)) → (∃ U : (A) -> Bool, open_in(top, U) && IN(x, U) && metrizable_space(subtopology(top, U))))")))
 }
-
-///|
-let locally_metrizable_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("locally_metrizable_space")
 
 ///|
 /// `locally_metrizable_space`
 pub fn locally_metrizable_space() -> @kernel.Thm {
-  locally_metrizable_space_c.get()
+  thm_store.get("locally_metrizable_space")
 }
 
 ///|
@@ -6704,32 +6635,26 @@ fn step_25() -> Unit raise {
   let t5050 = @list.List([@simp.asm_simp_tac(@list.List([@metric.metrizable_imp_paracompact_space()])), t5049, t5048])
   let t5054 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.disch_tac, @tactics.repeat_tac(@tactics.conj_tac)), t5050), t5053])
   let t5055 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t5054)
-  smirnov_metrization_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], metrizable_space(top) == (paracompact_space(top) && hausdorff_space(top) && locally_metrizable_space(top))"), t5055))
+  thm_store.set("SMIRNOV_METRIZATION", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], metrizable_space(top) == (paracompact_space(top) && hausdorff_space(top) && locally_metrizable_space(top))"), t5055))
 }
-
-///|
-let smirnov_metrization_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SMIRNOV_METRIZATION")
 
 ///|
 /// `SMIRNOV_METRIZATION`
 pub fn smirnov_metrization() -> @kernel.Thm {
-  smirnov_metrization_c.get()
+  thm_store.get("SMIRNOV_METRIZATION")
 }
 
 ///|
 /// SMIRNOV_METRIZATION_SECOND_COUNTABLE
 fn step_26() -> Unit raise {
   let t5056 = @meson.meson_tac(@list.List([smirnov_metrization()]))
-  smirnov_metrization_second_countable_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], paracompact_space(top) && hausdorff_space(top) && locally_metrizable_space(top) && second_countable(top) → metrizable_space(top)"), t5056))
+  thm_store.set("SMIRNOV_METRIZATION_SECOND_COUNTABLE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], paracompact_space(top) && hausdorff_space(top) && locally_metrizable_space(top) && second_countable(top) → metrizable_space(top)"), t5056))
 }
-
-///|
-let smirnov_metrization_second_countable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SMIRNOV_METRIZATION_SECOND_COUNTABLE")
 
 ///|
 /// `SMIRNOV_METRIZATION_SECOND_COUNTABLE`
 pub fn smirnov_metrization_second_countable() -> @kernel.Thm {
-  smirnov_metrization_second_countable_c.get()
+  thm_store.get("SMIRNOV_METRIZATION_SECOND_COUNTABLE")
 }
 
 ///|
@@ -6741,16 +6666,13 @@ fn step_27() -> Unit raise {
   let t5058 = @simp.rewrite_tac(@list.List([@sets.unions_gspec(), @sets.subset(), @sets.in_elim_thm()]))
   let t5057 = @tactics.match_mp_tac(@sets.set_rule(@term_syntax.parse_term("SUBSET((s : (A) -> Bool), (t : (A) -> Bool)) → INTER(s, DIFF((u : (A) -> Bool), t)) == {}")))
   let t5062 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5057), t5058), t5059), @tactics.disch_tac), t5060), t5061)
-  shrink_disjoint_later_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num, A) -> Bool, ∀ m : Num, ∀ n : Num, m < n → INTER(f(m), DIFF(f(n), UNIONS({f((k : Num)) | k < n}))) == {}"), t5062))
+  thm_store.set("SHRINK_DISJOINT_LATER", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, A) -> Bool, ∀ m : Num, ∀ n : Num, m < n → INTER(f(m), DIFF(f(n), UNIONS({f((k : Num)) | k < n}))) == {}"), t5062))
 }
-
-///|
-let shrink_disjoint_later_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SHRINK_DISJOINT_LATER")
 
 ///|
 /// `SHRINK_DISJOINT_LATER`
 pub fn shrink_disjoint_later() -> @kernel.Thm {
-  shrink_disjoint_later_c.get()
+  thm_store.get("SHRINK_DISJOINT_LATER")
 }
 
 ///|
@@ -6842,16 +6764,13 @@ fn step_28() -> Unit raise {
   let t5079 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_elim_thm(), @sets.in_univ()])), @tactics.gen_tac), t5067), t5068), t5069), t5070), t5077), t5078), @tactics.all_tac])
   let t5063 = @simp.rewrite_tac(@list.List([@metric.locally_finite_in()]))
   let t5132 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t5063), @tactics.conj_tac), t5079), t5080), @tactics.disch_tac), t5081), t5095), t5096), @tactics.conj_tac), t5097), @tactics.conj_tac), t5098), t5099), t5100), @tactics.conj_tac), t5131)
-  shrink_sequence_locally_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ f : (Num, A) -> Bool, (∀ n : Num, open_in(top, f(n))) && UNIONS({f((n : Num)) | IN(n, UNIV)}) == topspace(top) → locally_finite_in(top, {DIFF(f((n : Num)), UNIONS({f((k : Num)) | k < n})) | IN(n, UNIV)})"), t5132))
+  thm_store.set("SHRINK_SEQUENCE_LOCALLY_FINITE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ f : (Num, A) -> Bool, (∀ n : Num, open_in(top, f(n))) && UNIONS({f((n : Num)) | IN(n, UNIV)}) == topspace(top) → locally_finite_in(top, {DIFF(f((n : Num)), UNIONS({f((k : Num)) | k < n})) | IN(n, UNIV)})"), t5132))
 }
-
-///|
-let shrink_sequence_locally_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SHRINK_SEQUENCE_LOCALLY_FINITE")
 
 ///|
 /// `SHRINK_SEQUENCE_LOCALLY_FINITE`
 pub fn shrink_sequence_locally_finite() -> @kernel.Thm {
-  shrink_sequence_locally_finite_c.get()
+  thm_store.get("SHRINK_SEQUENCE_LOCALLY_FINITE")
 }
 
 ///|
@@ -6925,16 +6844,13 @@ fn step_29() -> Unit raise {
     }
   })
   let t5187 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5137), t5138), t5139), t5140), @tactics.eq_tac), t5186)
-  shrink_sequence_covers_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ f : (Num, A) -> Bool, UNIONS({f((n : Num)) | IN(n, UNIV)}) == topspace(top) → UNIONS({DIFF(f((n : Num)), UNIONS({f((k : Num)) | k < n})) | IN(n, UNIV)}) == topspace(top)"), t5187))
+  thm_store.set("SHRINK_SEQUENCE_COVERS", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ f : (Num, A) -> Bool, UNIONS({f((n : Num)) | IN(n, UNIV)}) == topspace(top) → UNIONS({DIFF(f((n : Num)), UNIONS({f((k : Num)) | k < n})) | IN(n, UNIV)}) == topspace(top)"), t5187))
 }
-
-///|
-let shrink_sequence_covers_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SHRINK_SEQUENCE_COVERS")
 
 ///|
 /// `SHRINK_SEQUENCE_COVERS`
 pub fn shrink_sequence_covers() -> @kernel.Thm {
-  shrink_sequence_covers_c.get()
+  thm_store.get("SHRINK_SEQUENCE_COVERS")
 }
 
 ///|
@@ -7163,16 +7079,13 @@ fn step_30() -> Unit raise {
     }
   }))))
   let t5373 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5204), t5209), t5215), t5216), t5219), t5221), @tactics.conj_tac), t5226), t5227), @tactics.disch_tac), t5234), t5241), t5242), t5243), t5244), t5248), t5274), t5278), t5290), t5291), t5295), t5296), @tactics.strip_tac), t5297), t5325), t5326), t5327), t5335), t5336), t5337), @tactics.conj_tac), t5339), t5340), t5341), t5347), t5348), t5352), t5364), t5365), t5369), t5371), t5372)
-  locally_finite_level_union_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ A : (Num, A) -> Bool, ∀ f : (Num, (A) -> Bool) -> Bool, locally_finite_in(top, {A((n : Num)) | IN(n, UNIV)}) && (∀ n : Num, locally_finite_in(top, f(n))) && (∀ n : Num, ∀ s : (A) -> Bool, IN(s, f(n)) → SUBSET(s, A(n))) && (∀ m : Num, ∀ n : Num, !(m == n) → INTER(A(m), A(n)) == {}) → locally_finite_in(top, UNIONS({f((n : Num)) | IN(n, UNIV)}))"), t5373))
+  thm_store.set("LOCALLY_FINITE_LEVEL_UNION_GEN", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ A : (Num, A) -> Bool, ∀ f : (Num, (A) -> Bool) -> Bool, locally_finite_in(top, {A((n : Num)) | IN(n, UNIV)}) && (∀ n : Num, locally_finite_in(top, f(n))) && (∀ n : Num, ∀ s : (A) -> Bool, IN(s, f(n)) → SUBSET(s, A(n))) && (∀ m : Num, ∀ n : Num, !(m == n) → INTER(A(m), A(n)) == {}) → locally_finite_in(top, UNIONS({f((n : Num)) | IN(n, UNIV)}))"), t5373))
 }
-
-///|
-let locally_finite_level_union_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOCALLY_FINITE_LEVEL_UNION_GEN")
 
 ///|
 /// `LOCALLY_FINITE_LEVEL_UNION_GEN`
 pub fn locally_finite_level_union_gen() -> @kernel.Thm {
-  locally_finite_level_union_gen_c.get()
+  thm_store.get("LOCALLY_FINITE_LEVEL_UNION_GEN")
 }
 
 ///|
@@ -7185,16 +7098,13 @@ fn step_31() -> Unit raise {
   let t5375 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
   let t5374 = @tactics.exists_tac(@term_syntax.parse_term("{(b : (A) -> Bool) | open_in((top : Topology[A]), b) && (∃ u : (A) -> Bool, IN(u, (U : ((A) -> Bool) -> Bool)) && SUBSET(closure_of(top, b), u))}"))
   let t5380 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5374), t5375), @tactics.conj_tac), t5376), @tactics.conj_tac), t5379)
-  regular_open_cover_closure_shrink_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ U : ((A) -> Bool) -> Bool, regular_space(top) && (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ W : ((A) -> Bool) -> Bool, (∀ w : (A) -> Bool, IN(w, W) → open_in(top, w)) && UNIONS(W) == topspace(top) && (∀ w : (A) -> Bool, IN(w, W) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(closure_of(top, w), u))))"), t5380))
+  thm_store.set("REGULAR_OPEN_COVER_CLOSURE_SHRINK", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ U : ((A) -> Bool) -> Bool, regular_space(top) && (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ W : ((A) -> Bool) -> Bool, (∀ w : (A) -> Bool, IN(w, W) → open_in(top, w)) && UNIONS(W) == topspace(top) && (∀ w : (A) -> Bool, IN(w, W) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(closure_of(top, w), u))))"), t5380))
 }
-
-///|
-let regular_open_cover_closure_shrink_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REGULAR_OPEN_COVER_CLOSURE_SHRINK")
 
 ///|
 /// `REGULAR_OPEN_COVER_CLOSURE_SHRINK`
 pub fn regular_open_cover_closure_shrink() -> @kernel.Thm {
-  regular_open_cover_closure_shrink_c.get()
+  thm_store.get("REGULAR_OPEN_COVER_CLOSURE_SHRINK")
 }
 
 ///|
@@ -7292,16 +7202,13 @@ fn step_32() -> Unit raise {
   let t5383 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(v : (A) -> Bool)")), @tactics.disch_tac), t5382), @tactics.all_tac])
   let t5381 = @simp.rewrite_tac(@list.List([@metric.locally_finite_in()]))
   let t5456 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5381), @tactics.conj_tac), t5383), t5384), @tactics.disch_tac), t5385), t5389), t5393), t5397), t5400), t5404), t5405), t5412), t5420), t5421), t5422), t5423), t5424), t5425), t5426), @tactics.conj_tac), t5428), t5429), t5430), @tactics.strip_tac), t5431), t5435), t5437), t5438), t5439), t5443), t5448), t5449), t5450), t5451), t5452), t5453), t5454), t5455)
-  point_finite_cp_closed_imp_locally_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ V : ((A) -> Bool) -> Bool, regular_space(top) && (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ W : ((A) -> Bool) -> Bool, SUBSET(W, V) → closed_in(top, UNIONS(W))) && (∀ x : A, IN(x, topspace(top)) → FINITE({(v : (A) -> Bool) | IN(v, V) && IN(x, v)})) → locally_finite_in(top, V)"), t5456))
+  thm_store.set("POINT_FINITE_CP_CLOSED_IMP_LOCALLY_FINITE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ V : ((A) -> Bool) -> Bool, regular_space(top) && (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ W : ((A) -> Bool) -> Bool, SUBSET(W, V) → closed_in(top, UNIONS(W))) && (∀ x : A, IN(x, topspace(top)) → FINITE({(v : (A) -> Bool) | IN(v, V) && IN(x, v)})) → locally_finite_in(top, V)"), t5456))
 }
-
-///|
-let point_finite_cp_closed_imp_locally_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POINT_FINITE_CP_CLOSED_IMP_LOCALLY_FINITE")
 
 ///|
 /// `POINT_FINITE_CP_CLOSED_IMP_LOCALLY_FINITE`
 pub fn point_finite_cp_closed_imp_locally_finite() -> @kernel.Thm {
-  point_finite_cp_closed_imp_locally_finite_c.get()
+  thm_store.get("POINT_FINITE_CP_CLOSED_IMP_LOCALLY_FINITE")
 }
 
 ///|
@@ -7728,16 +7635,13 @@ fn step_33() -> Unit raise {
     })(t5461(x5462))
   })
   let t5805 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t5463), t5473), t5478), t5483), t5484), t5489), t5492), t5497), t5523), t5524), t5529), t5532), t5537), t5540), t5545), t5568), t5569), t5574), t5635), t5640), t5644), t5649), t5653), t5654), @tactics.conj_tac), t5656), @tactics.conj_tac), t5739), @tactics.conj_tac), t5804)
-  clf_open_closure_imp_lf_closed_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ U : ((A) -> Bool) -> Bool, ∀ R : ((A) -> Bool) -> Bool, (∀ r : (A) -> Bool, IN(r, R) → open_in(top, r)) && UNIONS(R) == topspace(top) && (∀ r : (A) -> Bool, IN(r, R) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(closure_of(top, r), u))) && sigma_locally_finite_in(top, R) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && locally_finite_in(top, V))"), t5805))
+  thm_store.set("CLF_OPEN_CLOSURE_IMP_LF_CLOSED", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ U : ((A) -> Bool) -> Bool, ∀ R : ((A) -> Bool) -> Bool, (∀ r : (A) -> Bool, IN(r, R) → open_in(top, r)) && UNIONS(R) == topspace(top) && (∀ r : (A) -> Bool, IN(r, R) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(closure_of(top, r), u))) && sigma_locally_finite_in(top, R) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && locally_finite_in(top, V))"), t5805))
 }
-
-///|
-let clf_open_closure_imp_lf_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLF_OPEN_CLOSURE_IMP_LF_CLOSED")
 
 ///|
 /// `CLF_OPEN_CLOSURE_IMP_LF_CLOSED`
 pub fn clf_open_closure_imp_lf_closed() -> @kernel.Thm {
-  clf_open_closure_imp_lf_closed_c.get()
+  thm_store.get("CLF_OPEN_CLOSURE_IMP_LF_CLOSED")
 }
 
 ///|
@@ -7874,16 +7778,13 @@ fn step_34() -> Unit raise {
     }
   }, @tactics.strip_assume_tac))
   let t5915 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5810), t5817), @tactics.ants_tac), t5818), t5836), t5842), t5844), t5845), t5846), t5847), t5914)
-  cp_indexed_closed_cover_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ U : ((A) -> Bool) -> Bool, (∀ U' : ((A) -> Bool) -> Bool, (∀ u : (A) -> Bool, IN(u, U') → open_in(top, u)) && UNIONS(U') == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U') && SUBSET(v, u))) && (∀ W : ((A) -> Bool) -> Bool, SUBSET(W, V) → closed_in(top, UNIONS(W))))) && (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ c : ((A) -> Bool, A) -> Bool, (∀ u : (A) -> Bool, IN(u, U) → closed_in(top, c(u))) && (∀ u : (A) -> Bool, IN(u, U) → SUBSET(c(u), u)) && UNIONS({c((u : (A) -> Bool)) | IN(u, U)}) == topspace(top) && (∀ S : ((A) -> Bool) -> Bool, SUBSET(S, U) → closed_in(top, UNIONS({c((u : (A) -> Bool)) | IN(u, S)}))))"), t5915))
+  thm_store.set("CP_INDEXED_CLOSED_COVER", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ U : ((A) -> Bool) -> Bool, (∀ U' : ((A) -> Bool) -> Bool, (∀ u : (A) -> Bool, IN(u, U') → open_in(top, u)) && UNIONS(U') == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U') && SUBSET(v, u))) && (∀ W : ((A) -> Bool) -> Bool, SUBSET(W, V) → closed_in(top, UNIONS(W))))) && (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ c : ((A) -> Bool, A) -> Bool, (∀ u : (A) -> Bool, IN(u, U) → closed_in(top, c(u))) && (∀ u : (A) -> Bool, IN(u, U) → SUBSET(c(u), u)) && UNIONS({c((u : (A) -> Bool)) | IN(u, U)}) == topspace(top) && (∀ S : ((A) -> Bool) -> Bool, SUBSET(S, U) → closed_in(top, UNIONS({c((u : (A) -> Bool)) | IN(u, S)}))))"), t5915))
 }
-
-///|
-let cp_indexed_closed_cover_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CP_INDEXED_CLOSED_COVER")
 
 ///|
 /// `CP_INDEXED_CLOSED_COVER`
 pub fn cp_indexed_closed_cover() -> @kernel.Thm {
-  cp_indexed_closed_cover_c.get()
+  thm_store.get("CP_INDEXED_CLOSED_COVER")
 }
 
 ///|
@@ -8099,16 +8000,13 @@ fn step_35() -> Unit raise {
       s5918(x5919)
     }
   })), t5920), t5922), t5933), t5934), t5935), t5942), @tactics.ants_tac), t6079)
-  cp_implies_normal_space_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], (∀ U : ((A) -> Bool) -> Bool, (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && (∀ W : ((A) -> Bool) -> Bool, SUBSET(W, V) → closed_in(top, UNIONS(W))))) → normal_space(top)"), t6080))
+  thm_store.set("CP_IMPLIES_NORMAL_SPACE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], (∀ U : ((A) -> Bool) -> Bool, (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && (∀ W : ((A) -> Bool) -> Bool, SUBSET(W, V) → closed_in(top, UNIONS(W))))) → normal_space(top)"), t6080))
 }
-
-///|
-let cp_implies_normal_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CP_IMPLIES_NORMAL_SPACE")
 
 ///|
 /// `CP_IMPLIES_NORMAL_SPACE`
 pub fn cp_implies_normal_space() -> @kernel.Thm {
-  cp_implies_normal_space_c.get()
+  thm_store.get("CP_IMPLIES_NORMAL_SPACE")
 }
 
 ///|
@@ -8365,16 +8263,13 @@ fn step_36() -> Unit raise {
   })
   let t6098 = @simp.abbrev_tac(@term_syntax.parse_term("(S' : (A) -> Bool) == {(x : A) | ∃ v : (A) -> Bool, open_in((top : Topology[A]), v) && IN(x, v) && (∀ k1 : K, ∀ k2 : K, IN(k1, (s : (K) -> Bool)) && IN(k2, s) && !(INTER(v, (f : (K, A) -> Bool)(k1)) == {}) && !(INTER(v, f(k2)) == {}) → k1 == k2)}"))
   let t6296 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t6098), t6103), t6116), t6121), t6152), t6154), t6199), t6200), t6201), t6202), t6295)
-  dowker_discrete_expansion_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ s : (K) -> Bool, ∀ f : (K, A) -> Bool, ∀ d : (K, A) -> Bool, normal_space(top) && (∀ k : K, IN(k, s) → open_in(top, f(k))) && pairwise((a : K) => (b : K) => DISJOINT(f(a), f(b)), s) && (∀ k : K, IN(k, s) → SUBSET(d(k), f(k))) && closed_in(top, UNIONS({d((k : K)) | IN(k, s)})) → (∃ w : (K, A) -> Bool, (∀ k : K, IN(k, s) → open_in(top, w(k))) && (∀ k : K, IN(k, s) → SUBSET(d(k), w(k))) && (∀ k : K, IN(k, s) → SUBSET(w(k), f(k))) && locally_finite_in(top, {w((k : K)) | IN(k, s)}))"), t6296))
+  thm_store.set("DOWKER_DISCRETE_EXPANSION", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ s : (K) -> Bool, ∀ f : (K, A) -> Bool, ∀ d : (K, A) -> Bool, normal_space(top) && (∀ k : K, IN(k, s) → open_in(top, f(k))) && pairwise((a : K) => (b : K) => DISJOINT(f(a), f(b)), s) && (∀ k : K, IN(k, s) → SUBSET(d(k), f(k))) && closed_in(top, UNIONS({d((k : K)) | IN(k, s)})) → (∃ w : (K, A) -> Bool, (∀ k : K, IN(k, s) → open_in(top, w(k))) && (∀ k : K, IN(k, s) → SUBSET(d(k), w(k))) && (∀ k : K, IN(k, s) → SUBSET(w(k), f(k))) && locally_finite_in(top, {w((k : K)) | IN(k, s)}))"), t6296))
 }
-
-///|
-let dowker_discrete_expansion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOWKER_DISCRETE_EXPANSION")
 
 ///|
 /// `DOWKER_DISCRETE_EXPANSION`
 pub fn dowker_discrete_expansion() -> @kernel.Thm {
-  dowker_discrete_expansion_c.get()
+  thm_store.get("DOWKER_DISCRETE_EXPANSION")
 }
 
 ///|
@@ -8412,16 +8307,13 @@ fn step_37() -> Unit raise {
   let t6298 = @tactics.x_gen_tac(@term_syntax.parse_term("(U : ((A) -> Bool) -> Bool)"))
   let t6297 = @simp.rewrite_tac(@list.List([@metric.paracompact_space()]))
   let t6324 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t6297), t6298), @tactics.strip_tac), t6299), @tactics.ants_tac), t6323)
-  closed_refinement_imp_paracompact_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], regular_space(top) && (∀ U : ((A) -> Bool) -> Bool, (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && locally_finite_in(top, V))) → paracompact_space(top)"), t6324))
+  thm_store.set("CLOSED_REFINEMENT_IMP_PARACOMPACT", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], regular_space(top) && (∀ U : ((A) -> Bool) -> Bool, (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && locally_finite_in(top, V))) → paracompact_space(top)"), t6324))
 }
-
-///|
-let closed_refinement_imp_paracompact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_REFINEMENT_IMP_PARACOMPACT")
 
 ///|
 /// `CLOSED_REFINEMENT_IMP_PARACOMPACT`
 pub fn closed_refinement_imp_paracompact() -> @kernel.Thm {
-  closed_refinement_imp_paracompact_c.get()
+  thm_store.get("CLOSED_REFINEMENT_IMP_PARACOMPACT")
 }
 
 ///|
@@ -10159,16 +10051,13 @@ fn step_38() -> Unit raise {
       s6331(x6332)
     }
   }))), t6333), t6334), t6335), @tactics.strip_tac), t6337), @tactics.ants_tac), t6340), t6341), t6342), t7694)
-  michael_paracompact_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], regular_space(top) && (∀ U : ((A) -> Bool) -> Bool, (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && (∀ W : ((A) -> Bool) -> Bool, SUBSET(W, V) → closed_in(top, UNIONS(W))))) → paracompact_space(top)"), t7695))
+  thm_store.set("MICHAEL_PARACOMPACT", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], regular_space(top) && (∀ U : ((A) -> Bool) -> Bool, (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && (∀ W : ((A) -> Bool) -> Bool, SUBSET(W, V) → closed_in(top, UNIONS(W))))) → paracompact_space(top)"), t7695))
 }
-
-///|
-let michael_paracompact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MICHAEL_PARACOMPACT")
 
 ///|
 /// `MICHAEL_PARACOMPACT`
 pub fn michael_paracompact() -> @kernel.Thm {
-  michael_paracompact_c.get()
+  thm_store.get("MICHAEL_PARACOMPACT")
 }
 
 ///|
@@ -10207,16 +10096,13 @@ fn step_39() -> Unit raise {
   })
   let t7722 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.x_gen_tac(@term_syntax.parse_term("(U : ((A) -> Bool) -> Bool)"))), @tactics.strip_tac), t7701), t7702), t7709), t7710), t7711), t7712), t7713), t7714), @tactics.disch_tac), t7715), @tactics.conj_tac), t7716), t7717), t7718), t7719), t7721])
   let t7723 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), @tactics.eq_tac), t7722)
-  michael_paracompact_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], regular_space(top) → paracompact_space(top) == (∀ U : ((A) -> Bool) -> Bool, (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && (∀ W : ((A) -> Bool) -> Bool, SUBSET(W, V) → closed_in(top, UNIONS(W)))))"), t7723))
+  thm_store.set("MICHAEL_PARACOMPACT_EQ", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], regular_space(top) → paracompact_space(top) == (∀ U : ((A) -> Bool) -> Bool, (∀ u : (A) -> Bool, IN(u, U) → open_in(top, u)) && UNIONS(U) == topspace(top) → (∃ V : ((A) -> Bool) -> Bool, (∀ v : (A) -> Bool, IN(v, V) → closed_in(top, v)) && UNIONS(V) == topspace(top) && (∀ v : (A) -> Bool, IN(v, V) → (∃ u : (A) -> Bool, IN(u, U) && SUBSET(v, u))) && (∀ W : ((A) -> Bool) -> Bool, SUBSET(W, V) → closed_in(top, UNIONS(W)))))"), t7723))
 }
-
-///|
-let michael_paracompact_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MICHAEL_PARACOMPACT_EQ")
 
 ///|
 /// `MICHAEL_PARACOMPACT_EQ`
 pub fn michael_paracompact_eq() -> @kernel.Thm {
-  michael_paracompact_eq_c.get()
+  thm_store.get("MICHAEL_PARACOMPACT_EQ")
 }
 
 ///|
@@ -10568,16 +10454,13 @@ fn step_40() -> Unit raise {
     }
   })
   let t7998 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t7727), t7728), t7733), t7966), t7970), t7975), t7979), t7986), t7990), t7991), t7992), @tactics.conj_tac), t7997)
-  paracompact_space_closed_map_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, paracompact_space(top) && hausdorff_space(top) && continuous_map((top, top'), f) && closed_map((top, top'), f) && IMAGE(f, topspace(top)) == topspace(top') → paracompact_space(top')"), t7998))
+  thm_store.set("PARACOMPACT_SPACE_CLOSED_MAP_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ top : Topology[A], ∀ top' : Topology[B], ∀ f : (A) -> B, paracompact_space(top) && hausdorff_space(top) && continuous_map((top, top'), f) && closed_map((top, top'), f) && IMAGE(f, topspace(top)) == topspace(top') → paracompact_space(top')"), t7998))
 }
-
-///|
-let paracompact_space_closed_map_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PARACOMPACT_SPACE_CLOSED_MAP_IMAGE")
 
 ///|
 /// `PARACOMPACT_SPACE_CLOSED_MAP_IMAGE`
 pub fn paracompact_space_closed_map_image() -> @kernel.Thm {
-  paracompact_space_closed_map_image_c.get()
+  thm_store.get("PARACOMPACT_SPACE_CLOSED_MAP_IMAGE")
 }
 
 ///|

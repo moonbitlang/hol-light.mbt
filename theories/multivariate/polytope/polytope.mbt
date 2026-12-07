@@ -1,6 +1,9 @@
 // Translated from upstream Multivariate/polytope.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Multivariate/polytope")
+
+///|
 /// Multivariate/polytope.ml:11
 fn step_1() -> Unit {
   @printer.parse_as_infix("face_of", (12L, "right"))
@@ -9,32 +12,26 @@ fn step_1() -> Unit {
 ///|
 /// face_of
 fn step_2() -> Unit raise {
-  face_of_c.set(@pair.new_definition(@term_syntax.parse_term("(face_of : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((t : (Cart[Real, _]) -> Bool), (s : (Cart[Real, _]) -> Bool)) == (SUBSET(t, s) && convex(t) && (∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ x : Cart[Real, _], IN(a, s) && IN(b, s) && IN(x, t) && IN(x, segment((a, b))) → IN(a, t) && IN(b, t)))")))
+  thm_store.set("face_of", @pair.new_definition(@term_syntax.parse_term("(face_of : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((t : (Cart[Real, _]) -> Bool), (s : (Cart[Real, _]) -> Bool)) == (SUBSET(t, s) && convex(t) && (∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ x : Cart[Real, _], IN(a, s) && IN(b, s) && IN(x, t) && IN(x, segment((a, b))) → IN(a, t) && IN(b, t)))")))
 }
-
-///|
-let face_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("face_of")
 
 ///|
 /// `face_of`
 pub fn face_of() -> @kernel.Thm {
-  face_of_c.get()
+  thm_store.get("face_of")
 }
 
 ///|
 /// FACE_OF_TRANSLATION_EQ
 fn step_3() -> Unit raise {
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([face_of()])), (x1 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x1))
-  face_of_translation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, face_of(IMAGE((x : Cart[Real, N]) => a + x, f), IMAGE((x : Cart[Real, N]) => a + x, s)) == face_of(f, s)"), t2))
+  thm_store.set("FACE_OF_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, face_of(IMAGE((x : Cart[Real, N]) => a + x, f), IMAGE((x : Cart[Real, N]) => a + x, s)) == face_of(f, s)"), t2))
 }
-
-///|
-let face_of_translation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_TRANSLATION_EQ")
 
 ///|
 /// `FACE_OF_TRANSLATION_EQ`
 pub fn face_of_translation_eq() -> @kernel.Thm {
-  face_of_translation_eq_c.get()
+  thm_store.get("FACE_OF_TRANSLATION_EQ")
 }
 
 ///|
@@ -53,16 +50,13 @@ fn step_5() -> Unit raise {
   let t7 = @tactics.mp_tac(@lib.end_itlist(@bool.conj, @lib.mapfilter((x5 : @kernel.Thm) => @bool.ispec(t4, x5), t6)))
   let t3 = @tactics.repeat_tac(@tactics.strip_tac)
   let t10 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([face_of(), @theorems.imp_conj(), @theorems.right_forall_imp_thm(), @sets.forall_in_image()])), t3), t7), t8), @tactics.disch_tac), t9)
-  face_of_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ c : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → face_of(IMAGE(f, c), IMAGE(f, s)) == face_of(c, s)"), t10))
+  thm_store.set("FACE_OF_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ c : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → face_of(IMAGE(f, c), IMAGE(f, s)) == face_of(c, s)"), t10))
 }
-
-///|
-let face_of_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_LINEAR_IMAGE")
 
 ///|
 /// `FACE_OF_LINEAR_IMAGE`
 pub fn face_of_linear_image() -> @kernel.Thm {
-  face_of_linear_image_c.get()
+  thm_store.get("FACE_OF_LINEAR_IMAGE")
 }
 
 ///|
@@ -76,16 +70,13 @@ fn step_6() -> Unit raise {
 fn step_7() -> Unit raise {
   let t11 = @sets.set_tac(@list.List([]))
   let t12 = @tactics.then_tac(@simp.simp_tac(@list.List([face_of()])), t11)
-  face_of_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, convex(s) → face_of(s, s)"), t12))
+  thm_store.set("FACE_OF_REFL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, convex(s) → face_of(s, s)"), t12))
 }
-
-///|
-let face_of_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_REFL")
 
 ///|
 /// `FACE_OF_REFL`
 pub fn face_of_refl() -> @kernel.Thm {
-  face_of_refl_c.get()
+  thm_store.get("FACE_OF_REFL")
 }
 
 ///|
@@ -93,16 +84,13 @@ pub fn face_of_refl() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t13 = @sets.set_tac(@list.List([]))
   let t14 = @tactics.then_tac(@simp.simp_tac(@list.List([face_of()])), t13)
-  face_of_refl_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, face_of(s, s) == convex(s)"), t14))
+  thm_store.set("FACE_OF_REFL_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, face_of(s, s) == convex(s)"), t14))
 }
-
-///|
-let face_of_refl_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_REFL_EQ")
 
 ///|
 /// `FACE_OF_REFL_EQ`
 pub fn face_of_refl_eq() -> @kernel.Thm {
-  face_of_refl_eq_c.get()
+  thm_store.get("FACE_OF_REFL_EQ")
 }
 
 ///|
@@ -110,16 +98,13 @@ pub fn face_of_refl_eq() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t15 = @sets.set_tac(@list.List([]))
   let t16 = @tactics.then_tac(@simp.rewrite_tac(@list.List([face_of(), @convex.convex_empty()])), t15)
-  empty_face_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, face_of({}, s)"), t16))
+  thm_store.set("EMPTY_FACE_OF", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, face_of({}, s)"), t16))
 }
-
-///|
-let empty_face_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EMPTY_FACE_OF")
 
 ///|
 /// `EMPTY_FACE_OF`
 pub fn empty_face_of() -> @kernel.Thm {
-  empty_face_of_c.get()
+  thm_store.get("EMPTY_FACE_OF")
 }
 
 ///|
@@ -127,16 +112,13 @@ pub fn empty_face_of() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t17 = @meson.meson_tac(@list.List([@convex.convex_empty()]))
   let t18 = @tactics.then_tac(@simp.rewrite_tac(@list.List([face_of(), @sets.subset_empty(), @sets.not_in_empty()])), t17)
-  face_of_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, face_of(s, {}) == (s == {})"), t18))
+  thm_store.set("FACE_OF_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, face_of(s, {}) == (s == {})"), t18))
 }
-
-///|
-let face_of_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_EMPTY")
 
 ///|
 /// `FACE_OF_EMPTY`
 pub fn face_of_empty() -> @kernel.Thm {
-  face_of_empty_c.get()
+  thm_store.get("FACE_OF_EMPTY")
 }
 
 ///|
@@ -144,16 +126,13 @@ pub fn face_of_empty() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t19 = @sets.set_tac(@list.List([]))
   let t20 = @tactics.then_tac(@simp.rewrite_tac(@list.List([face_of()])), t19)
-  face_of_trans_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, ∀ u : (Cart[Real, _]) -> Bool, face_of(s, t) && face_of(t, u) → face_of(s, u)"), t20))
+  thm_store.set("FACE_OF_TRANS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, ∀ u : (Cart[Real, _]) -> Bool, face_of(s, t) && face_of(t, u) → face_of(s, u)"), t20))
 }
-
-///|
-let face_of_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_TRANS")
 
 ///|
 /// `FACE_OF_TRANS`
 pub fn face_of_trans() -> @kernel.Thm {
-  face_of_trans_c.get()
+  thm_store.get("FACE_OF_TRANS")
 }
 
 ///|
@@ -161,16 +140,13 @@ pub fn face_of_trans() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t21 = @sets.set_tac(@list.List([]))
   let t22 = @tactics.then_tac(@simp.rewrite_tac(@list.List([face_of()])), t21)
-  face_of_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, face_of(t, s) → face_of(f, t) == (face_of(f, s) && SUBSET(f, t))"), t22))
+  thm_store.set("FACE_OF_FACE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, face_of(t, s) → face_of(f, t) == (face_of(f, s) && SUBSET(f, t))"), t22))
 }
-
-///|
-let face_of_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_FACE")
 
 ///|
 /// `FACE_OF_FACE`
 pub fn face_of_face() -> @kernel.Thm {
-  face_of_face_c.get()
+  thm_store.get("FACE_OF_FACE")
 }
 
 ///|
@@ -178,16 +154,13 @@ pub fn face_of_face() -> @kernel.Thm {
 fn step_13() -> Unit raise {
   let t23 = @sets.set_tac(@list.List([]))
   let t24 = @tactics.then_tac(@simp.rewrite_tac(@list.List([face_of()])), t23)
-  face_of_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, face_of(f, s) && SUBSET(f, t) && SUBSET(t, s) → face_of(f, t)"), t24))
+  thm_store.set("FACE_OF_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, face_of(f, s) && SUBSET(f, t) && SUBSET(t, s) → face_of(f, t)"), t24))
 }
-
-///|
-let face_of_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_SUBSET")
 
 ///|
 /// `FACE_OF_SUBSET`
 pub fn face_of_subset() -> @kernel.Thm {
-  face_of_subset_c.get()
+  thm_store.get("FACE_OF_SUBSET")
 }
 
 ///|
@@ -199,16 +172,13 @@ fn step_14() -> Unit raise {
   let t26 = @tactics.repeat_tac(@tactics.conj_tac)
   let t25 = @simp.rewrite_tac(@list.List([face_of(), @sets.in_inter()]))
   let t30 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t25), @tactics.strip_tac), t26), t29)
-  face_of_slice_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, face_of(f, s) && convex(t) → face_of(INTER(f, t), INTER(s, t))"), t30))
+  thm_store.set("FACE_OF_SLICE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, face_of(f, s) && convex(t) → face_of(INTER(f, t), INTER(s, t))"), t30))
 }
-
-///|
-let face_of_slice_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_SLICE")
 
 ///|
 /// `FACE_OF_SLICE`
 pub fn face_of_slice() -> @kernel.Thm {
-  face_of_slice_c.get()
+  thm_store.get("FACE_OF_SLICE")
 }
 
 ///|
@@ -216,16 +186,13 @@ pub fn face_of_slice() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t31 = @sets.set_tac(@list.List([]))
   let t32 = @tactics.then_tac(@simp.simp_tac(@list.List([face_of(), @convex.convex_inter()])), t31)
-  face_of_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t1 : (Cart[Real, _]) -> Bool, ∀ t2 : (Cart[Real, _]) -> Bool, face_of(t1, s) && face_of(t2, s) → face_of(INTER(t1, t2), s)"), t32))
+  thm_store.set("FACE_OF_INTER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t1 : (Cart[Real, _]) -> Bool, ∀ t2 : (Cart[Real, _]) -> Bool, face_of(t1, s) && face_of(t2, s) → face_of(INTER(t1, t2), s)"), t32))
 }
-
-///|
-let face_of_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_INTER")
 
 ///|
 /// `FACE_OF_INTER`
 pub fn face_of_inter() -> @kernel.Thm {
-  face_of_inter_c.get()
+  thm_store.get("FACE_OF_INTER")
 }
 
 ///|
@@ -237,16 +204,13 @@ fn step_16() -> Unit raise {
   let t37 = @list.List([@tactics.asm_tac(@sets.set_tac)(@list.List([])), t36, t35, t34])
   let t33 = @tactics.repeat_tac(@tactics.strip_tac)
   let t38 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([face_of()])), t33), t37)
-  face_of_inters_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : ((Cart[Real, _]) -> Bool) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, !(P == {}) && (∀ t : (Cart[Real, _]) -> Bool, IN(t, P) → face_of(t, s)) → face_of(INTERS(P), s)"), t38))
+  thm_store.set("FACE_OF_INTERS", @tactics.prove(@term_syntax.parse_term("∀ P : ((Cart[Real, _]) -> Bool) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, !(P == {}) && (∀ t : (Cart[Real, _]) -> Bool, IN(t, P) → face_of(t, s)) → face_of(INTERS(P), s)"), t38))
 }
-
-///|
-let face_of_inters_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_INTERS")
 
 ///|
 /// `FACE_OF_INTERS`
 pub fn face_of_inters() -> @kernel.Thm {
-  face_of_inters_c.get()
+  thm_store.get("FACE_OF_INTERS")
 }
 
 ///|
@@ -254,16 +218,13 @@ pub fn face_of_inters() -> @kernel.Thm {
 fn step_17() -> Unit raise {
   let t39 = @meson.meson_tac(@list.List([@convex.convex_inter()]))
   let t40 = @tactics.then_tac(@simp.rewrite_tac(@list.List([face_of(), @sets.subset(), @sets.in_inter()])), t39)
-  face_of_inter_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, ∀ f' : (Cart[Real, _]) -> Bool, ∀ t' : (Cart[Real, _]) -> Bool, face_of(f, t) && face_of(f', t') → face_of(INTER(f, f'), INTER(t, t'))"), t40))
+  thm_store.set("FACE_OF_INTER_INTER", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, ∀ f' : (Cart[Real, _]) -> Bool, ∀ t' : (Cart[Real, _]) -> Bool, face_of(f, t) && face_of(f', t') → face_of(INTER(f, f'), INTER(t, t'))"), t40))
 }
-
-///|
-let face_of_inter_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_INTER_INTER")
 
 ///|
 /// `FACE_OF_INTER_INTER`
 pub fn face_of_inter_inter() -> @kernel.Thm {
-  face_of_inter_inter_c.get()
+  thm_store.get("FACE_OF_INTER_INTER")
 }
 
 ///|
@@ -407,16 +368,13 @@ fn step_18() -> Unit raise {
   let t42 = @class.asm_cases_tac(@term_syntax.parse_term("SUBSET((t : (Cart[Real, N]) -> Bool), (s : (Cart[Real, N]) -> Bool))"))
   let t41 = @simp.rewrite_tac(@list.List([face_of()]))
   let t161 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t41), t42), t43), @tactics.eq_tac), @tactics.strip_tac), t160)
-  face_of_stillconvex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) → face_of(t, s) == (SUBSET(t, s) && convex(DIFF(s, t)) && t == INTER(hull(affine, t), s))"), t161))
+  thm_store.set("FACE_OF_STILLCONVEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) → face_of(t, s) == (SUBSET(t, s) && convex(DIFF(s, t)) && t == INTER(hull(affine, t), s))"), t161))
 }
-
-///|
-let face_of_stillconvex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_STILLCONVEX")
 
 ///|
 /// `FACE_OF_STILLCONVEX`
 pub fn face_of_stillconvex() -> @kernel.Thm {
-  face_of_stillconvex_c.get()
+  thm_store.get("FACE_OF_STILLCONVEX")
 }
 
 ///|
@@ -445,16 +403,13 @@ fn step_19() -> Unit raise {
   let t162 = @term_syntax.parse_term("(d : Real)")
   let t163 = @term_syntax.parse_term("(c : Cart[Real, N])")
   let t184 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t163, t162])), t164), @tactics.strip_tac), t165), t168), @tactics.strip_tac), t169), t170), t171), t172), t173), t174), t175), t176), @tactics.conj_tac), @tactics.disch_tac), t177), t178), t179), t180), t182), t183)
-  face_of_inter_supporting_hyperplane_le_strong_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b})) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) <= b) → face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t184))
+  thm_store.set("FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE_STRONG", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b})) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) <= b) → face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t184))
 }
-
-///|
-let face_of_inter_supporting_hyperplane_le_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE_STRONG")
 
 ///|
 /// `FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE_STRONG`
 pub fn face_of_inter_supporting_hyperplane_le_strong() -> @kernel.Thm {
-  face_of_inter_supporting_hyperplane_le_strong_c.get()
+  thm_store.get("FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE_STRONG")
 }
 
 ///|
@@ -466,80 +421,65 @@ fn step_20() -> Unit raise {
   let t188 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t187, t186]), face_of_inter_supporting_hyperplane_le_strong()))
   let t185 = @tactics.repeat_tac(@tactics.strip_tac)
   let t190 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_ge()])), t185), t188), t189)
-  face_of_inter_supporting_hyperplane_ge_strong_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b})) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) >= b) → face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t190))
+  thm_store.set("FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE_STRONG", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b})) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) >= b) → face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t190))
 }
-
-///|
-let face_of_inter_supporting_hyperplane_ge_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE_STRONG")
 
 ///|
 /// `FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE_STRONG`
 pub fn face_of_inter_supporting_hyperplane_ge_strong() -> @kernel.Thm {
-  face_of_inter_supporting_hyperplane_ge_strong_c.get()
+  thm_store.get("FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE_STRONG")
 }
 
 ///|
 /// FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE
 fn step_21() -> Unit raise {
   let t191 = @simp.simp_tac(@list.List([face_of_inter_supporting_hyperplane_le_strong(), @convex.convex_inter(), @convex.convex_hyperplane()]))
-  face_of_inter_supporting_hyperplane_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(s) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) <= b) → face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t191))
+  thm_store.set("FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(s) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) <= b) → face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t191))
 }
-
-///|
-let face_of_inter_supporting_hyperplane_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE")
 
 ///|
 /// `FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE`
 pub fn face_of_inter_supporting_hyperplane_le() -> @kernel.Thm {
-  face_of_inter_supporting_hyperplane_le_c.get()
+  thm_store.get("FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE")
 }
 
 ///|
 /// FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE
 fn step_22() -> Unit raise {
   let t192 = @simp.simp_tac(@list.List([face_of_inter_supporting_hyperplane_ge_strong(), @convex.convex_inter(), @convex.convex_hyperplane()]))
-  face_of_inter_supporting_hyperplane_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(s) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) >= b) → face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t192))
+  thm_store.set("FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(s) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) >= b) → face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t192))
 }
-
-///|
-let face_of_inter_supporting_hyperplane_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE")
 
 ///|
 /// `FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE`
 pub fn face_of_inter_supporting_hyperplane_ge() -> @kernel.Thm {
-  face_of_inter_supporting_hyperplane_ge_c.get()
+  thm_store.get("FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE")
 }
 
 ///|
 /// FACE_OF_IMP_SUBSET
 fn step_23() -> Unit raise {
   let t193 = @simp.simp_tac(@list.List([face_of()]))
-  face_of_imp_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, face_of(t, s) → SUBSET(t, s)"), t193))
+  thm_store.set("FACE_OF_IMP_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, face_of(t, s) → SUBSET(t, s)"), t193))
 }
-
-///|
-let face_of_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_IMP_SUBSET")
 
 ///|
 /// `FACE_OF_IMP_SUBSET`
 pub fn face_of_imp_subset() -> @kernel.Thm {
-  face_of_imp_subset_c.get()
+  thm_store.get("FACE_OF_IMP_SUBSET")
 }
 
 ///|
 /// FACE_OF_IMP_CONVEX
 fn step_24() -> Unit raise {
   let t194 = @simp.simp_tac(@list.List([face_of()]))
-  face_of_imp_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, face_of(t, s) → convex(t)"), t194))
+  thm_store.set("FACE_OF_IMP_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, face_of(t, s) → convex(t)"), t194))
 }
-
-///|
-let face_of_imp_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_IMP_CONVEX")
 
 ///|
 /// `FACE_OF_IMP_CONVEX`
 pub fn face_of_imp_convex() -> @kernel.Thm {
-  face_of_imp_convex_c.get()
+  thm_store.get("FACE_OF_IMP_CONVEX")
 }
 
 ///|
@@ -560,16 +500,13 @@ fn step_25() -> Unit raise {
     }
   })))
   let t205 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t201), t202), @tactics.strip_tac), t203), t204)
-  face_of_imp_closed_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, convex(s) && closed(s) && face_of(t, s) → closed(t)"), t205))
+  thm_store.set("FACE_OF_IMP_CLOSED", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, convex(s) && closed(s) && face_of(t, s) → closed(t)"), t205))
 }
-
-///|
-let face_of_imp_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_IMP_CLOSED")
 
 ///|
 /// `FACE_OF_IMP_CLOSED`
 pub fn face_of_imp_closed() -> @kernel.Thm {
-  face_of_imp_closed_c.get()
+  thm_store.get("FACE_OF_IMP_CLOSED")
 }
 
 ///|
@@ -577,16 +514,13 @@ pub fn face_of_imp_closed() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t206 = @meson.asm_meson_tac(@list.List([@topology.bounded_subset(), face_of_imp_subset(), face_of_imp_closed()]))
   let t207 = @tactics.then_tac(@simp.simp_tac(@list.List([@topology.compact_eq_bounded_closed()])), t206)
-  face_of_imp_compact_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, convex(s) && compact(s) && face_of(t, s) → compact(t)"), t207))
+  thm_store.set("FACE_OF_IMP_COMPACT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, convex(s) && compact(s) && face_of(t, s) → compact(t)"), t207))
 }
-
-///|
-let face_of_imp_compact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_IMP_COMPACT")
 
 ///|
 /// `FACE_OF_IMP_COMPACT`
 pub fn face_of_imp_compact() -> @kernel.Thm {
-  face_of_imp_compact_c.get()
+  thm_store.get("FACE_OF_IMP_COMPACT")
 }
 
 ///|
@@ -600,16 +534,13 @@ fn step_27() -> Unit raise {
   let t210 = @list.List([@tactics.exists_tac(@term_syntax.parse_term("(c1 : (Cart[Real, N]) -> Bool)")), t209])
   let t208 = @tactics.match_mp_tac(face_of_subset())
   let t215 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t208), t210), t211), t213), t214)
-  face_of_inter_subface_c.set(@tactics.prove(@term_syntax.parse_term("∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, ∀ d1 : (Cart[Real, N]) -> Bool, ∀ d2 : (Cart[Real, N]) -> Bool, face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2) && face_of(d1, c1) && face_of(d2, c2) → face_of(INTER(d1, d2), d1) && face_of(INTER(d1, d2), d2)"), t215))
+  thm_store.set("FACE_OF_INTER_SUBFACE", @tactics.prove(@term_syntax.parse_term("∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, ∀ d1 : (Cart[Real, N]) -> Bool, ∀ d2 : (Cart[Real, N]) -> Bool, face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2) && face_of(d1, c1) && face_of(d2, c2) → face_of(INTER(d1, d2), d1) && face_of(INTER(d1, d2), d2)"), t215))
 }
-
-///|
-let face_of_inter_subface_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_INTER_SUBFACE")
 
 ///|
 /// `FACE_OF_INTER_SUBFACE`
 pub fn face_of_inter_subface() -> @kernel.Thm {
-  face_of_inter_subface_c.get()
+  thm_store.get("FACE_OF_INTER_SUBFACE")
 }
 
 ///|
@@ -715,16 +646,13 @@ fn step_28() -> Unit raise {
   let t217 = @simp.rewrite_tac(@list.List([@sets.subset()]))
   let t216 = @tactics.repeat_tac(@tactics.strip_tac)
   let t294 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.disjoint()])), t216), t217), t218), @tactics.disch_tac), t225), t226), t227), t228), t235), t239), t246), t247), t248), t249), t250), t257), @tactics.ants_tac), t293)
-  subset_of_face_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, face_of(t, s) && SUBSET(u, s) && !DISJOINT(t, relative_interior(u)) → SUBSET(u, t)"), t294))
+  thm_store.set("SUBSET_OF_FACE_OF", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, face_of(t, s) && SUBSET(u, s) && !DISJOINT(t, relative_interior(u)) → SUBSET(u, t)"), t294))
 }
-
-///|
-let subset_of_face_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_OF_FACE_OF")
 
 ///|
 /// `SUBSET_OF_FACE_OF`
 pub fn subset_of_face_of() -> @kernel.Thm {
-  subset_of_face_of_c.get()
+  thm_store.get("SUBSET_OF_FACE_OF")
 }
 
 ///|
@@ -738,16 +666,13 @@ fn step_29() -> Unit raise {
   let t296 = @tactics.match_mp_tac(subset_of_face_of())
   let t295 = @tactics.match_mp_tac(@sets.subset_antisym())
   let t302 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t295), @tactics.conj_tac), t296), t297), t298), t300), t301)
-  face_of_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, face_of(t, s) && face_of(u, s) && !DISJOINT(relative_interior(t), relative_interior(u)) → t == u"), t302))
+  thm_store.set("FACE_OF_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, face_of(t, s) && face_of(u, s) && !DISJOINT(relative_interior(t), relative_interior(u)) → t == u"), t302))
 }
-
-///|
-let face_of_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_EQ")
 
 ///|
 /// `FACE_OF_EQ`
 pub fn face_of_eq() -> @kernel.Thm {
-  face_of_eq_c.get()
+  thm_store.get("FACE_OF_EQ")
 }
 
 ///|
@@ -767,16 +692,13 @@ fn step_30() -> Unit raise {
   let t304 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Bool)")
   let t305 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t304, t303]), subset_of_face_of()))
   let t313 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t305), t311), t312)
-  face_of_disjoint_relative_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) → INTER(f, relative_interior(s)) == {}"), t313))
+  thm_store.set("FACE_OF_DISJOINT_RELATIVE_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) → INTER(f, relative_interior(s)) == {}"), t313))
 }
-
-///|
-let face_of_disjoint_relative_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_DISJOINT_RELATIVE_INTERIOR")
 
 ///|
 /// `FACE_OF_DISJOINT_RELATIVE_INTERIOR`
 pub fn face_of_disjoint_relative_interior() -> @kernel.Thm {
-  face_of_disjoint_relative_interior_c.get()
+  thm_store.get("FACE_OF_DISJOINT_RELATIVE_INTERIOR")
 }
 
 ///|
@@ -794,16 +716,13 @@ fn step_31() -> Unit raise {
     })(t317(x318))
   })
   let t322 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t319), t320), t321)
-  face_of_disjoint_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) → INTER(f, interior(s)) == {}"), t322))
+  thm_store.set("FACE_OF_DISJOINT_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) → INTER(f, interior(s)) == {}"), t322))
 }
-
-///|
-let face_of_disjoint_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_DISJOINT_INTERIOR")
 
 ///|
 /// `FACE_OF_DISJOINT_INTERIOR`
 pub fn face_of_disjoint_interior() -> @kernel.Thm {
-  face_of_disjoint_interior_c.get()
+  thm_store.get("FACE_OF_DISJOINT_INTERIOR")
 }
 
 ///|
@@ -818,16 +737,13 @@ fn step_32() -> Unit raise {
   let t324 = @tactics.exists_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"))
   let t323 = @tactics.match_mp_tac(subset_of_face_of())
   let t331 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t323), t324), t325), t327), t328), t329), t330)
-  subset_of_face_of_affine_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, face_of(t, s) && convex(s) && SUBSET(u, s) && !DISJOINT(hull(affine, t), relative_interior(u)) → SUBSET(u, t)"), t331))
+  thm_store.set("SUBSET_OF_FACE_OF_AFFINE_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, face_of(t, s) && convex(s) && SUBSET(u, s) && !DISJOINT(hull(affine, t), relative_interior(u)) → SUBSET(u, t)"), t331))
 }
-
-///|
-let subset_of_face_of_affine_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_OF_FACE_OF_AFFINE_HULL")
 
 ///|
 /// `SUBSET_OF_FACE_OF_AFFINE_HULL`
 pub fn subset_of_face_of_affine_hull() -> @kernel.Thm {
-  subset_of_face_of_affine_hull_c.get()
+  thm_store.get("SUBSET_OF_FACE_OF_AFFINE_HULL")
 }
 
 ///|
@@ -847,32 +763,26 @@ fn step_33() -> Unit raise {
   let t333 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Bool)")
   let t334 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t333, t332]), subset_of_face_of_affine_hull()))
   let t342 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t334), t340), t341)
-  affine_hull_face_of_disjoint_relative_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, convex(s) && face_of(f, s) && !(f == s) → INTER(hull(affine, f), relative_interior(s)) == {}"), t342))
+  thm_store.set("AFFINE_HULL_FACE_OF_DISJOINT_RELATIVE_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, convex(s) && face_of(f, s) && !(f == s) → INTER(hull(affine, f), relative_interior(s)) == {}"), t342))
 }
-
-///|
-let affine_hull_face_of_disjoint_relative_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFINE_HULL_FACE_OF_DISJOINT_RELATIVE_INTERIOR")
 
 ///|
 /// `AFFINE_HULL_FACE_OF_DISJOINT_RELATIVE_INTERIOR`
 pub fn affine_hull_face_of_disjoint_relative_interior() -> @kernel.Thm {
-  affine_hull_face_of_disjoint_relative_interior_c.get()
+  thm_store.get("AFFINE_HULL_FACE_OF_DISJOINT_RELATIVE_INTERIOR")
 }
 
 ///|
 /// FACE_OF_SUBSET_RELATIVE_BOUNDARY
 fn step_34() -> Unit raise {
   let t343 = @simp.asm_simp_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), DIFF((u : (_) -> Bool), (t : (_) -> Bool))) == (SUBSET(s, u) && INTER(s, t) == {})")), face_of_disjoint_relative_interior(), face_of_imp_subset()]))
-  face_of_subset_relative_boundary_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) → SUBSET(f, DIFF(s, relative_interior(s)))"), t343))
+  thm_store.set("FACE_OF_SUBSET_RELATIVE_BOUNDARY", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) → SUBSET(f, DIFF(s, relative_interior(s)))"), t343))
 }
-
-///|
-let face_of_subset_relative_boundary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_SUBSET_RELATIVE_BOUNDARY")
 
 ///|
 /// `FACE_OF_SUBSET_RELATIVE_BOUNDARY`
 pub fn face_of_subset_relative_boundary() -> @kernel.Thm {
-  face_of_subset_relative_boundary_c.get()
+  thm_store.get("FACE_OF_SUBSET_RELATIVE_BOUNDARY")
 }
 
 ///|
@@ -891,32 +801,26 @@ fn step_35() -> Unit raise {
     })(t347(x348))
   })
   let t353 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t349), t350), t351), t352)
-  face_of_subset_relative_frontier_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) → SUBSET(f, relative_frontier(s))"), t353))
+  thm_store.set("FACE_OF_SUBSET_RELATIVE_FRONTIER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) → SUBSET(f, relative_frontier(s))"), t353))
 }
-
-///|
-let face_of_subset_relative_frontier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_SUBSET_RELATIVE_FRONTIER")
 
 ///|
 /// `FACE_OF_SUBSET_RELATIVE_FRONTIER`
 pub fn face_of_subset_relative_frontier() -> @kernel.Thm {
-  face_of_subset_relative_frontier_c.get()
+  thm_store.get("FACE_OF_SUBSET_RELATIVE_FRONTIER")
 }
 
 ///|
 /// FACE_OF_SUBSET_RELATIVE_FRONTIER_AFF_DIM
 fn step_36() -> Unit raise {
   let t354 = @meson.meson_tac(@list.List([face_of_subset_relative_frontier(), @int.int_lt_refl()]))
-  face_of_subset_relative_frontier_aff_dim_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, face_of(f, s) && aff_dim(f) < aff_dim(s) → SUBSET(f, relative_frontier(s))"), t354))
+  thm_store.set("FACE_OF_SUBSET_RELATIVE_FRONTIER_AFF_DIM", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, face_of(f, s) && aff_dim(f) < aff_dim(s) → SUBSET(f, relative_frontier(s))"), t354))
 }
-
-///|
-let face_of_subset_relative_frontier_aff_dim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_SUBSET_RELATIVE_FRONTIER_AFF_DIM")
 
 ///|
 /// `FACE_OF_SUBSET_RELATIVE_FRONTIER_AFF_DIM`
 pub fn face_of_subset_relative_frontier_aff_dim() -> @kernel.Thm {
-  face_of_subset_relative_frontier_aff_dim_c.get()
+  thm_store.get("FACE_OF_SUBSET_RELATIVE_FRONTIER_AFF_DIM")
 }
 
 ///|
@@ -930,16 +834,13 @@ fn step_37() -> Unit raise {
   let t361 = @list.List([@tactics.then_tac(@simp.asm_simp_tac(@list.List([@topology.frontier(), @sets.diff_empty()])), t356), t360])
   let t355 = @class.asm_cases_tac(@term_syntax.parse_term("interior((s : (Cart[Real, N]) -> Bool)) == {}"))
   let t362 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t355), t361)
-  face_of_subset_frontier_aff_dim_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, s) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) < int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, (frontier : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(s))"), t362))
+  thm_store.set("FACE_OF_SUBSET_FRONTIER_AFF_DIM", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, s) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) < int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, (frontier : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(s))"), t362))
 }
-
-///|
-let face_of_subset_frontier_aff_dim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_SUBSET_FRONTIER_AFF_DIM")
 
 ///|
 /// `FACE_OF_SUBSET_FRONTIER_AFF_DIM`
 pub fn face_of_subset_frontier_aff_dim() -> @kernel.Thm {
-  face_of_subset_frontier_aff_dim_c.get()
+  thm_store.get("FACE_OF_SUBSET_FRONTIER_AFF_DIM")
 }
 
 ///|
@@ -968,16 +869,13 @@ fn step_38() -> Unit raise {
   let t364 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @class.contrapos_thm()]))
   let t363 = @simp.simp_tac(@list.List([@int.int_lt_le(), face_of_imp_subset(), @convex.aff_dim_subset()]))
   let t382 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t363), t364), t365), t381)
-  face_of_aff_dim_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, convex(s) && face_of(f, s) && !(f == s) → aff_dim(f) < aff_dim(s)"), t382))
+  thm_store.set("FACE_OF_AFF_DIM_LT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, convex(s) && face_of(f, s) && !(f == s) → aff_dim(f) < aff_dim(s)"), t382))
 }
-
-///|
-let face_of_aff_dim_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_AFF_DIM_LT")
 
 ///|
 /// `FACE_OF_AFF_DIM_LT`
 pub fn face_of_aff_dim_lt() -> @kernel.Thm {
-  face_of_aff_dim_lt_c.get()
+  thm_store.get("FACE_OF_AFF_DIM_LT")
 }
 
 ///|
@@ -1218,16 +1116,13 @@ fn step_39() -> Unit raise {
   })
   let t395 = @simp.rewrite_tac(@list.List([face_of()]))
   let t565 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t395), t399), t400), t407), t408), t411), @tactics.strip_tac), t418), t422), t426), t427), t432), t433), t434), t435), t436), t440), t446), t447), t468), t469), t473), t477), t478), t516), t523), t524), t525), @tactics.conj_tac), t540), t541), t542), t546), t547), t548), t549), t550), t551), t555), t556), t557), t561), t564), @calc_rat.real_arith_tac)
-  face_of_convex_hulls_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, FINITE(s) && SUBSET(f, s) && DISJOINT(hull(affine, f), hull(convex, DIFF(s, f))) → face_of(hull(convex, f), hull(convex, s))"), t565))
+  thm_store.set("FACE_OF_CONVEX_HULLS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, FINITE(s) && SUBSET(f, s) && DISJOINT(hull(affine, f), hull(convex, DIFF(s, f))) → face_of(hull(convex, f), hull(convex, s))"), t565))
 }
-
-///|
-let face_of_convex_hulls_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_CONVEX_HULLS")
 
 ///|
 /// `FACE_OF_CONVEX_HULLS`
 pub fn face_of_convex_hulls() -> @kernel.Thm {
-  face_of_convex_hulls_c.get()
+  thm_store.get("FACE_OF_CONVEX_HULLS")
 }
 
 ///|
@@ -1246,16 +1141,13 @@ fn step_40() -> Unit raise {
   let t567 = @tactics.exists_tac(@term_syntax.parse_term("hull(convex, (s : (Cart[Real, N]) -> Bool))"))
   let t566 = @tactics.match_mp_tac(face_of_trans())
   let t577 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t566), t567), t568), t569), t570), t573), t574), t575), t576)
-  face_of_convex_hull_insert_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], FINITE(s) && !IN(a, hull(affine, s)) && face_of(f, hull(convex, s)) → face_of(f, hull(convex, INSERT(a, s)))"), t577))
+  thm_store.set("FACE_OF_CONVEX_HULL_INSERT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], FINITE(s) && !IN(a, hull(affine, s)) && face_of(f, hull(convex, s)) → face_of(f, hull(convex, INSERT(a, s)))"), t577))
 }
-
-///|
-let face_of_convex_hull_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_CONVEX_HULL_INSERT")
 
 ///|
 /// `FACE_OF_CONVEX_HULL_INSERT`
 pub fn face_of_convex_hull_insert() -> @kernel.Thm {
-  face_of_convex_hull_insert_c.get()
+  thm_store.get("FACE_OF_CONVEX_HULL_INSERT")
 }
 
 ///|
@@ -1331,32 +1223,26 @@ fn step_41() -> Unit raise {
   let t579 = @simp.asm_rewrite_tac(@list.List([]))
   let t578 = @class.asm_cases_tac(@term_syntax.parse_term("(f : (Cart[Real, N]) -> Bool) == {}"))
   let t631 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t578), t579), t586), t589), t595), t596), t597), t598), t599), @tactics.disch_tac), t600), t601), t608), t619), t623), t624), t625), @tactics.conj_tac), t630)
-  face_of_affine_trivial_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, affine(s) && face_of(f, s) → f == {} || f == s"), t631))
+  thm_store.set("FACE_OF_AFFINE_TRIVIAL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, affine(s) && face_of(f, s) → f == {} || f == s"), t631))
 }
-
-///|
-let face_of_affine_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_AFFINE_TRIVIAL")
 
 ///|
 /// `FACE_OF_AFFINE_TRIVIAL`
 pub fn face_of_affine_trivial() -> @kernel.Thm {
-  face_of_affine_trivial_c.get()
+  thm_store.get("FACE_OF_AFFINE_TRIVIAL")
 }
 
 ///|
 /// FACE_OF_AFFINE_EQ
 fn step_42() -> Unit raise {
   let t632 = @meson.meson_tac(@list.List([face_of_affine_trivial(), empty_face_of(), face_of_refl(), @convex.affine_imp_convex()]))
-  face_of_affine_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, affine(s) → face_of(f, s) == (f == {} || f == s)"), t632))
+  thm_store.set("FACE_OF_AFFINE_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, affine(s) → face_of(f, s) == (f == {} || f == s)"), t632))
 }
-
-///|
-let face_of_affine_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_AFFINE_EQ")
 
 ///|
 /// `FACE_OF_AFFINE_EQ`
 pub fn face_of_affine_eq() -> @kernel.Thm {
-  face_of_affine_eq_c.get()
+  thm_store.get("FACE_OF_AFFINE_EQ")
 }
 
 ///|
@@ -1655,16 +1541,13 @@ fn step_43() -> Unit raise {
       s634(x635)
     }
   }), t697), t698), t699), t717), t726), t727), t728), @tactics.disch_tac), t730), t734), t736), t740), t762), t766), t784), t786), t790), t850), t857), t858), t859), t860), t862), t863)
-  inters_faces_finite_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, (convex : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (∀ c : (Cart[Real, N]) -> Bool, (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(c, f) → (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(c, s)) → (∃ f' : ((Cart[Real, N]) -> Bool) -> Bool, (FINITE : (((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(f') && (SUBSET : (((Cart[Real, N]) -> Bool) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(f', f) && (CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)(f') <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) + 1 && (INTERS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(f') == (INTERS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(f))"), t864))
+  thm_store.set("INTERS_FACES_FINITE_BOUND", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, (convex : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (∀ c : (Cart[Real, N]) -> Bool, (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(c, f) → (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(c, s)) → (∃ f' : ((Cart[Real, N]) -> Bool) -> Bool, (FINITE : (((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(f') && (SUBSET : (((Cart[Real, N]) -> Bool) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(f', f) && (CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)(f') <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) + 1 && (INTERS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(f') == (INTERS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(f))"), t864))
 }
-
-///|
-let inters_faces_finite_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERS_FACES_FINITE_BOUND")
 
 ///|
 /// `INTERS_FACES_FINITE_BOUND`
 pub fn inters_faces_finite_bound() -> @kernel.Thm {
-  inters_faces_finite_bound_c.get()
+  thm_store.get("INTERS_FACES_FINITE_BOUND")
 }
 
 ///|
@@ -1833,16 +1716,13 @@ fn step_44() -> Unit raise {
   }), t872), @tactics.gen_tac), t873), t880), t881), t882)])
   let t865 = @class.asm_cases_tac(@term_syntax.parse_term("∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, (FINITE : (((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(f') && (SUBSET : (((Cart[Real, N]) -> Bool) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(f', (f : ((Cart[Real, N]) -> Bool) -> Bool)) && (CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)(f') <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) + 2 → (∃ c : (Cart[Real, N]) -> Bool, (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(c, f) && (PSUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((INTER : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(c, (INTERS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(f')), (INTERS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(f')))"))
   let t992 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t865), t883), t892), t893), t894), @tactics.disch_tac), t896), t900), t902), t906), t928), t932), t950), t952), t956), t978), t985), t986), t987), t988), t990), t991)
-  inters_faces_finite_altbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, (∀ c : (Cart[Real, N]) -> Bool, (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(c, f) → (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(c, s)) → (∃ f' : ((Cart[Real, N]) -> Bool) -> Bool, (FINITE : (((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(f') && (SUBSET : (((Cart[Real, N]) -> Bool) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(f', f) && (CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)(f') <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) + 2 && (INTERS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(f') == (INTERS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(f))"), t992))
+  thm_store.set("INTERS_FACES_FINITE_ALTBOUND", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, (∀ c : (Cart[Real, N]) -> Bool, (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(c, f) → (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(c, s)) → (∃ f' : ((Cart[Real, N]) -> Bool) -> Bool, (FINITE : (((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(f') && (SUBSET : (((Cart[Real, N]) -> Bool) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(f', f) && (CARD : (((Cart[Real, N]) -> Bool) -> Bool) -> Num)(f') <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) + 2 && (INTERS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(f') == (INTERS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(f))"), t992))
 }
-
-///|
-let inters_faces_finite_altbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERS_FACES_FINITE_ALTBOUND")
 
 ///|
 /// `INTERS_FACES_FINITE_ALTBOUND`
 pub fn inters_faces_finite_altbound() -> @kernel.Thm {
-  inters_faces_finite_altbound_c.get()
+  thm_store.get("INTERS_FACES_FINITE_ALTBOUND")
 }
 
 ///|
@@ -1856,16 +1736,13 @@ fn step_45() -> Unit raise {
   let t994 = @tactics.match_mp_tac(@sets.surjective_image_eq())
   let t993 = @tactics.conv_tac(@equal.sym_conv)
   let t1000 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t993), t994), t995), t996), t997), t998), t999)
-  faces_of_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], {(f : (Cart[Real, N]) -> Bool) | face_of(f, IMAGE((x : Cart[Real, N]) => a + x, s))} == IMAGE(IMAGE((x : Cart[Real, N]) => a + x), {(f : (Cart[Real, N]) -> Bool) | face_of(f, s)})"), t1000))
+  thm_store.set("FACES_OF_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], {(f : (Cart[Real, N]) -> Bool) | face_of(f, IMAGE((x : Cart[Real, N]) => a + x, s))} == IMAGE(IMAGE((x : Cart[Real, N]) => a + x), {(f : (Cart[Real, N]) -> Bool) | face_of(f, s)})"), t1000))
 }
-
-///|
-let faces_of_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACES_OF_TRANSLATION")
 
 ///|
 /// `FACES_OF_TRANSLATION`
 pub fn faces_of_translation() -> @kernel.Thm {
-  faces_of_translation_c.get()
+  thm_store.get("FACES_OF_TRANSLATION")
 }
 
 ///|
@@ -1882,16 +1759,13 @@ fn step_46() -> Unit raise {
   let t1002 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("IMAGE((f : (_) -> _), {(x : _) | (P : (_) -> Bool)(x)}) == {f((x : _)) | P(x)}"))]))
   let t1001 = @simp.rewrite_tac(@list.List([face_of(), @sets.subset_image(), @sets.set_rule(@term_syntax.parse_term("{(y : _) | (∃ x : _, (P : (_) -> Bool)(x) && y == (f : (_) -> _)(x)) && (Q : (_) -> Bool)(y)} == {f(x) | x : _ | P(x) && Q(f(x))}"))]))
   let t1010 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t1001), t1002), t1003), t1009)
-  faces_of_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → {(t : (Cart[Real, N]) -> Bool) | face_of(t, IMAGE(f, s))} == IMAGE(IMAGE(f), {(t : (Cart[Real, M]) -> Bool) | face_of(t, s)})"), t1010))
+  thm_store.set("FACES_OF_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → {(t : (Cart[Real, N]) -> Bool) | face_of(t, IMAGE(f, s))} == IMAGE(IMAGE(f), {(t : (Cart[Real, M]) -> Bool) | face_of(t, s)})"), t1010))
 }
-
-///|
-let faces_of_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACES_OF_LINEAR_IMAGE")
 
 ///|
 /// `FACES_OF_LINEAR_IMAGE`
 pub fn faces_of_linear_image() -> @kernel.Thm {
-  faces_of_linear_image_c.get()
+  thm_store.get("FACES_OF_LINEAR_IMAGE")
 }
 
 ///|
@@ -1965,16 +1839,13 @@ fn step_47() -> Unit raise {
   let t1013 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1012]))
   let t1011 = @simp.rewrite_tac(@list.List([face_of(), @convex.conic()]))
   let t1065 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1011), @tactics.strip_tac), t1013), @tactics.strip_tac), t1014), t1015), t1016), t1017), t1021), t1064)
-  face_of_conic_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, conic(s) && face_of(f, s) → conic(f)"), t1065))
+  thm_store.set("FACE_OF_CONIC", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, conic(s) && face_of(f, s) → conic(f)"), t1065))
 }
-
-///|
-let face_of_conic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_CONIC")
 
 ///|
 /// `FACE_OF_CONIC`
 pub fn face_of_conic() -> @kernel.Thm {
-  face_of_conic_c.get()
+  thm_store.get("FACE_OF_CONIC")
 }
 
 ///|
@@ -1995,16 +1866,13 @@ fn step_48() -> Unit raise {
   let t1067 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
   let t1066 = @simp.simp_tac(@list.List([face_of(), @convex.convex_pcross(), @cart.pcross_mono()]))
   let t1080 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1066), t1067), t1068), t1069), t1070), t1071), t1075), t1077), t1078), t1079)
-  face_of_pcross_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, ∀ f' : (Cart[Real, N]) -> Bool, ∀ s' : (Cart[Real, N]) -> Bool, face_of(f, s) && face_of(f', s') → face_of(PCROSS(f, f'), PCROSS(s, s'))"), t1080))
+  thm_store.set("FACE_OF_PCROSS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, ∀ f' : (Cart[Real, N]) -> Bool, ∀ s' : (Cart[Real, N]) -> Bool, face_of(f, s) && face_of(f', s') → face_of(PCROSS(f, f'), PCROSS(s, s'))"), t1080))
 }
-
-///|
-let face_of_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_PCROSS")
 
 ///|
 /// `FACE_OF_PCROSS`
 pub fn face_of_pcross() -> @kernel.Thm {
-  face_of_pcross_c.get()
+  thm_store.get("FACE_OF_PCROSS")
 }
 
 ///|
@@ -2186,16 +2054,13 @@ fn step_49() -> Unit raise {
   let t1082 = @class.asm_cases_tac(@term_syntax.parse_term("(c : (Cart[Real, Finite_sum[M, N]]) -> Bool) == {}"))
   let t1081 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.strip_tac, @simp.asm_simp_tac(@list.List([face_of_pcross()])))])
   let t1222 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t1081), t1082), t1083), t1089), t1094), t1095), @tactics.conj_tac), t1104), t1108), t1109), t1110), t1119), t1128), t1129), t1135), t1136), @tactics.conj_tac), t1208), t1209), @tactics.strip_tac), t1210), t1217), t1218), t1220), t1221)
-  face_of_pcross_decomp_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ s' : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, Finite_sum[M, N]]) -> Bool, face_of(c, PCROSS(s, s')) == (∃ f : (Cart[Real, M]) -> Bool, ∃ f' : (Cart[Real, N]) -> Bool, face_of(f, s) && face_of(f', s') && c == PCROSS(f, f'))"), t1222))
+  thm_store.set("FACE_OF_PCROSS_DECOMP", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ s' : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, Finite_sum[M, N]]) -> Bool, face_of(c, PCROSS(s, s')) == (∃ f : (Cart[Real, M]) -> Bool, ∃ f' : (Cart[Real, N]) -> Bool, face_of(f, s) && face_of(f', s') && c == PCROSS(f, f'))"), t1222))
 }
-
-///|
-let face_of_pcross_decomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_PCROSS_DECOMP")
 
 ///|
 /// `FACE_OF_PCROSS_DECOMP`
 pub fn face_of_pcross_decomp() -> @kernel.Thm {
-  face_of_pcross_decomp_c.get()
+  thm_store.get("FACE_OF_PCROSS_DECOMP")
 }
 
 ///|
@@ -2207,16 +2072,13 @@ fn step_50() -> Unit raise {
   let t1223 = @term_syntax.parse_term("(f' : (Cart[Real, N]) -> Bool) == {}")
   let t1224 = @tactics.map_every(@class.asm_cases_tac, @list.List([@term_syntax.parse_term("(f : (Cart[Real, M]) -> Bool) == {}"), t1223]))
   let t1228 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1224), t1225), t1226), t1227)
-  face_of_pcross_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, ∀ f' : (Cart[Real, N]) -> Bool, ∀ s' : (Cart[Real, N]) -> Bool, face_of(PCROSS(f, f'), PCROSS(s, s')) == (f == {} || f' == {} || face_of(f, s) && face_of(f', s'))"), t1228))
+  thm_store.set("FACE_OF_PCROSS_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, ∀ f' : (Cart[Real, N]) -> Bool, ∀ s' : (Cart[Real, N]) -> Bool, face_of(PCROSS(f, f'), PCROSS(s, s')) == (f == {} || f' == {} || face_of(f, s) && face_of(f', s'))"), t1228))
 }
-
-///|
-let face_of_pcross_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_PCROSS_EQ")
 
 ///|
 /// `FACE_OF_PCROSS_EQ`
 pub fn face_of_pcross_eq() -> @kernel.Thm {
-  face_of_pcross_eq_c.get()
+  thm_store.get("FACE_OF_PCROSS_EQ")
 }
 
 ///|
@@ -2227,16 +2089,13 @@ fn step_51() -> Unit raise {
   let t1230 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : _) | (P : (_) -> Bool)(x) && (Q : (_) -> Bool)(x)} == INTER({(x : _) | P(x)}, {(x : _) | Q(x)})"))]))
   let t1229 = @simp.once_rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((a : Real) == (b : Real)) == (a <= b && a == b)"))]))
   let t1233 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1229), t1230), t1231), t1232)
-  hyperplane_face_of_halfspace_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, face_of({(x : Cart[Real, N]) | dot(a, x) == b}, {(x : Cart[Real, N]) | dot(a, x) <= b})"), t1233))
+  thm_store.set("HYPERPLANE_FACE_OF_HALFSPACE_LE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, face_of({(x : Cart[Real, N]) | dot(a, x) == b}, {(x : Cart[Real, N]) | dot(a, x) <= b})"), t1233))
 }
-
-///|
-let hyperplane_face_of_halfspace_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_FACE_OF_HALFSPACE_LE")
 
 ///|
 /// `HYPERPLANE_FACE_OF_HALFSPACE_LE`
 pub fn hyperplane_face_of_halfspace_le() -> @kernel.Thm {
-  hyperplane_face_of_halfspace_le_c.get()
+  thm_store.get("HYPERPLANE_FACE_OF_HALFSPACE_LE")
 }
 
 ///|
@@ -2247,16 +2106,13 @@ fn step_52() -> Unit raise {
   let t1235 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : _) | (P : (_) -> Bool)(x) && (Q : (_) -> Bool)(x)} == INTER({(x : _) | P(x)}, {(x : _) | Q(x)})"))]))
   let t1234 = @simp.once_rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((a : Real) == (b : Real)) == (a >= b && a == b)"))]))
   let t1238 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1234), t1235), t1236), t1237)
-  hyperplane_face_of_halfspace_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, face_of({(x : Cart[Real, N]) | dot(a, x) == b}, {(x : Cart[Real, N]) | dot(a, x) >= b})"), t1238))
+  thm_store.set("HYPERPLANE_FACE_OF_HALFSPACE_GE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, face_of({(x : Cart[Real, N]) | dot(a, x) == b}, {(x : Cart[Real, N]) | dot(a, x) >= b})"), t1238))
 }
-
-///|
-let hyperplane_face_of_halfspace_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_FACE_OF_HALFSPACE_GE")
 
 ///|
 /// `HYPERPLANE_FACE_OF_HALFSPACE_GE`
 pub fn hyperplane_face_of_halfspace_ge() -> @kernel.Thm {
-  hyperplane_face_of_halfspace_ge_c.get()
+  thm_store.get("HYPERPLANE_FACE_OF_HALFSPACE_GE")
 }
 
 ///|
@@ -2284,16 +2140,13 @@ fn step_53() -> Unit raise {
   let t1242 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_simp_tac(@list.List([@vectors.dot_lzero(), @sets.set_rule(@term_syntax.parse_term("{(x : _) | (p : Bool)} == (if p { UNIV } else { {} })"))])), t1240), t1241), @calc_rat.asm_real_arith_tac), @tactics.all_tac])
   let t1239 = @class.asm_cases_tac(@term_syntax.parse_term("(a : Cart[Real, N]) == vec(0)"))
   let t1258 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1239), t1242), @tactics.eq_tac), @tactics.strip_tac), t1243), t1244), @tactics.disch_tac), t1248), t1257)
-  face_of_halfspace_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, face_of(f, {(x : Cart[Real, N]) | dot(a, x) <= b}) == (f == {} || f == {(x : Cart[Real, N]) | dot(a, x) == b} || f == {(x : Cart[Real, N]) | dot(a, x) <= b})"), t1258))
+  thm_store.set("FACE_OF_HALFSPACE_LE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, face_of(f, {(x : Cart[Real, N]) | dot(a, x) <= b}) == (f == {} || f == {(x : Cart[Real, N]) | dot(a, x) == b} || f == {(x : Cart[Real, N]) | dot(a, x) <= b})"), t1258))
 }
-
-///|
-let face_of_halfspace_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_HALFSPACE_LE")
 
 ///|
 /// `FACE_OF_HALFSPACE_LE`
 pub fn face_of_halfspace_le() -> @kernel.Thm {
-  face_of_halfspace_le_c.get()
+  thm_store.get("FACE_OF_HALFSPACE_LE")
 }
 
 ///|
@@ -2304,16 +2157,13 @@ fn step_54() -> Unit raise {
   let t1260 = @term_syntax.parse_term("-(a : Cart[Real, N])")
   let t1261 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Cart[Real, N]) -> Bool)"), t1260, t1259]), face_of_halfspace_le()))
   let t1263 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1261), t1262)
-  face_of_halfspace_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, face_of(f, {(x : Cart[Real, N]) | dot(a, x) >= b}) == (f == {} || f == {(x : Cart[Real, N]) | dot(a, x) == b} || f == {(x : Cart[Real, N]) | dot(a, x) >= b})"), t1263))
+  thm_store.set("FACE_OF_HALFSPACE_GE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, face_of(f, {(x : Cart[Real, N]) | dot(a, x) >= b}) == (f == {} || f == {(x : Cart[Real, N]) | dot(a, x) == b} || f == {(x : Cart[Real, N]) | dot(a, x) >= b})"), t1263))
 }
-
-///|
-let face_of_halfspace_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_HALFSPACE_GE")
 
 ///|
 /// `FACE_OF_HALFSPACE_GE`
 pub fn face_of_halfspace_ge() -> @kernel.Thm {
-  face_of_halfspace_ge_c.get()
+  thm_store.get("FACE_OF_HALFSPACE_GE")
 }
 
 ///|
@@ -2340,16 +2190,13 @@ fn step_55() -> Unit raise {
   let t1264 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t1265 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t1264]), @convex.supporting_hyperplane_relative_frontier()))
   let t1282 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1265), t1266), t1267), t1268), t1269), @tactics.conj_tac), t1281)
-  relative_boundary_point_in_proper_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && IN(x, s) && !IN(x, relative_interior(s)) → (∃ f : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) && IN(x, f))"), t1282))
+  thm_store.set("RELATIVE_BOUNDARY_POINT_IN_PROPER_FACE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && IN(x, s) && !IN(x, relative_interior(s)) → (∃ f : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) && IN(x, f))"), t1282))
 }
-
-///|
-let relative_boundary_point_in_proper_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_BOUNDARY_POINT_IN_PROPER_FACE")
 
 ///|
 /// `RELATIVE_BOUNDARY_POINT_IN_PROPER_FACE`
 pub fn relative_boundary_point_in_proper_face() -> @kernel.Thm {
-  relative_boundary_point_in_proper_face_c.get()
+  thm_store.get("RELATIVE_BOUNDARY_POINT_IN_PROPER_FACE")
 }
 
 ///|
@@ -2381,16 +2228,13 @@ fn step_56() -> Unit raise {
   let t1284 = @simp.asm_simp_tac(@list.List([@convex.relative_frontier(), @sets.unions_gspec(), @sets.in_elim_thm(), @topology.closure_closed(), @sets.in_diff()]))
   let t1283 = @simp.once_rewrite_tac(@list.List([@sets.extension()]))
   let t1301 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1283), t1284), t1285), @tactics.eq_tac), t1286), t1293), t1299), t1300)
-  relative_frontier_of_convex_closed_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) && closed(s) → relative_frontier(s) == UNIONS({(f : (Cart[Real, N]) -> Bool) | face_of(f, s) && !(f == s)})"), t1301))
+  thm_store.set("RELATIVE_FRONTIER_OF_CONVEX_CLOSED", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) && closed(s) → relative_frontier(s) == UNIONS({(f : (Cart[Real, N]) -> Bool) | face_of(f, s) && !(f == s)})"), t1301))
 }
-
-///|
-let relative_frontier_of_convex_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_FRONTIER_OF_CONVEX_CLOSED")
 
 ///|
 /// `RELATIVE_FRONTIER_OF_CONVEX_CLOSED`
 pub fn relative_frontier_of_convex_closed() -> @kernel.Thm {
-  relative_frontier_of_convex_closed_c.get()
+  thm_store.get("RELATIVE_FRONTIER_OF_CONVEX_CLOSED")
 }
 
 ///|
@@ -2425,16 +2269,13 @@ fn step_57() -> Unit raise {
   let t1303 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(p : Bool) && (p → (q : Bool)) → p && q")))
   let t1302 = @tactics.exists_tac(@term_syntax.parse_term("INTERS({(f : (Cart[Real, N]) -> Bool) | face_of(f, (s : (Cart[Real, N]) -> Bool)) && IN((x : Cart[Real, N]), f)})"))
   let t1326 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1302), t1303), @tactics.conj_tac), t1307), t1308), @tactics.conj_tac), t1309), t1315), t1316), @tactics.conj_tac), t1317), t1318), t1321), t1322), t1323), t1324), t1325)
-  in_relative_interior_of_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && IN(x, s) → (∃ f : (Cart[Real, N]) -> Bool, face_of(f, s) && IN(x, relative_interior(f)))"), t1326))
+  thm_store.set("IN_RELATIVE_INTERIOR_OF_FACE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && IN(x, s) → (∃ f : (Cart[Real, N]) -> Bool, face_of(f, s) && IN(x, relative_interior(f)))"), t1326))
 }
-
-///|
-let in_relative_interior_of_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_RELATIVE_INTERIOR_OF_FACE")
 
 ///|
 /// `IN_RELATIVE_INTERIOR_OF_FACE`
 pub fn in_relative_interior_of_face() -> @kernel.Thm {
-  in_relative_interior_of_face_c.get()
+  thm_store.get("IN_RELATIVE_INTERIOR_OF_FACE")
 }
 
 ///|
@@ -2443,16 +2284,13 @@ fn step_58() -> Unit raise {
   let t1328 = @meson.asm_meson_tac(@list.List([in_relative_interior_of_face(), face_of_imp_subset(), @sets.subset(), @convex.relative_interior_subset()]))
   let t1327 = @simp.rewrite_tac(@list.List([@sets.unions_gspec(), @sets.extension(), @sets.in_elim_thm()]))
   let t1329 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1327), t1328)
-  convex_facial_partition_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) → UNIONS({relative_interior((f : (Cart[Real, N]) -> Bool)) | face_of(f, s)}) == s"), t1329))
+  thm_store.set("CONVEX_FACIAL_PARTITION", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) → UNIONS({relative_interior((f : (Cart[Real, N]) -> Bool)) | face_of(f, s)}) == s"), t1329))
 }
-
-///|
-let convex_facial_partition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_FACIAL_PARTITION")
 
 ///|
 /// `CONVEX_FACIAL_PARTITION`
 pub fn convex_facial_partition() -> @kernel.Thm {
-  convex_facial_partition_c.get()
+  thm_store.get("CONVEX_FACIAL_PARTITION")
 }
 
 ///|
@@ -2465,16 +2303,13 @@ fn step_59() -> Unit raise {
   let t1331 = @simp.asm_simp_tac(@list.List([in_relative_interior_of_face()]))
   let t1330 = @simp.rewrite_tac(@list.List([@bool.exists_unique_def()]))
   let t1336 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1330), t1331), t1332), t1333), t1334), t1335)
-  in_relative_interior_of_unique_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && IN(x, s) → existsunique((f : (Cart[Real, N]) -> Bool) => face_of(f, s) && IN(x, relative_interior(f)))"), t1336))
+  thm_store.set("IN_RELATIVE_INTERIOR_OF_UNIQUE_FACE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && IN(x, s) → existsunique((f : (Cart[Real, N]) -> Bool) => face_of(f, s) && IN(x, relative_interior(f)))"), t1336))
 }
-
-///|
-let in_relative_interior_of_unique_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_RELATIVE_INTERIOR_OF_UNIQUE_FACE")
 
 ///|
 /// `IN_RELATIVE_INTERIOR_OF_UNIQUE_FACE`
 pub fn in_relative_interior_of_unique_face() -> @kernel.Thm {
-  in_relative_interior_of_unique_face_c.get()
+  thm_store.get("IN_RELATIVE_INTERIOR_OF_UNIQUE_FACE")
 }
 
 ///|
@@ -2503,16 +2338,13 @@ fn step_60() -> Unit raise {
     }
   })))
   let t1355 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1343), t1344), t1345), t1346), @tactics.strip_tac), t1348), @tactics.ants_tac), t1349), t1350), @tactics.gen_tac), @tactics.strip_tac), t1351), t1352), t1353), t1354)
-  relative_interior_subset_of_proper_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) && SUBSET(t, s) && !(DIFF(relative_interior(t), relative_interior(s)) == {}) → (∃ f : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) && SUBSET(t, f))"), t1355))
+  thm_store.set("RELATIVE_INTERIOR_SUBSET_OF_PROPER_FACE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) && SUBSET(t, s) && !(DIFF(relative_interior(t), relative_interior(s)) == {}) → (∃ f : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) && SUBSET(t, f))"), t1355))
 }
-
-///|
-let relative_interior_subset_of_proper_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_INTERIOR_SUBSET_OF_PROPER_FACE")
 
 ///|
 /// `RELATIVE_INTERIOR_SUBSET_OF_PROPER_FACE`
 pub fn relative_interior_subset_of_proper_face() -> @kernel.Thm {
-  relative_interior_subset_of_proper_face_c.get()
+  thm_store.get("RELATIVE_INTERIOR_SUBSET_OF_PROPER_FACE")
 }
 
 ///|
@@ -2526,16 +2358,13 @@ fn step_61() -> Unit raise {
   let t1362 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("({} : (Cart[Real, N]) -> Bool)")), t1357), t1361])
   let t1356 = @class.asm_cases_tac(@term_syntax.parse_term("(t : (Cart[Real, N]) -> Bool) == {}"))
   let t1363 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1356), t1362)
-  convex_relative_boundary_subset_of_proper_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) && !(s == {}) && convex(t) && SUBSET(t, DIFF(s, relative_interior(s))) → (∃ f : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) && SUBSET(t, f))"), t1363))
+  thm_store.set("CONVEX_RELATIVE_BOUNDARY_SUBSET_OF_PROPER_FACE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) && !(s == {}) && convex(t) && SUBSET(t, DIFF(s, relative_interior(s))) → (∃ f : (Cart[Real, N]) -> Bool, face_of(f, s) && !(f == s) && SUBSET(t, f))"), t1363))
 }
-
-///|
-let convex_relative_boundary_subset_of_proper_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_RELATIVE_BOUNDARY_SUBSET_OF_PROPER_FACE")
 
 ///|
 /// `CONVEX_RELATIVE_BOUNDARY_SUBSET_OF_PROPER_FACE`
 pub fn convex_relative_boundary_subset_of_proper_face() -> @kernel.Thm {
-  convex_relative_boundary_subset_of_proper_face_c.get()
+  thm_store.get("CONVEX_RELATIVE_BOUNDARY_SUBSET_OF_PROPER_FACE")
 }
 
 ///|
@@ -2565,16 +2394,13 @@ fn step_62() -> Unit raise {
   })
   let t1364 = @simp.asm_simp_tac(@list.List([@convex.relative_frontier(), @topology.closure_closed()]))
   let t1381 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1364), t1374), t1375), @tactics.conj_tac), t1380)
-  relative_frontier_facial_partition_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) && closed(s) → UNIONS({relative_interior((f : (Cart[Real, N]) -> Bool)) | face_of(f, s) && !(f == s)}) == relative_frontier(s)"), t1381))
+  thm_store.set("RELATIVE_FRONTIER_FACIAL_PARTITION_ALT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) && closed(s) → UNIONS({relative_interior((f : (Cart[Real, N]) -> Bool)) | face_of(f, s) && !(f == s)}) == relative_frontier(s)"), t1381))
 }
-
-///|
-let relative_frontier_facial_partition_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_FRONTIER_FACIAL_PARTITION_ALT")
 
 ///|
 /// `RELATIVE_FRONTIER_FACIAL_PARTITION_ALT`
 pub fn relative_frontier_facial_partition_alt() -> @kernel.Thm {
-  relative_frontier_facial_partition_alt_c.get()
+  thm_store.get("RELATIVE_FRONTIER_FACIAL_PARTITION_ALT")
 }
 
 ///|
@@ -2584,16 +2410,13 @@ fn step_63() -> Unit raise {
   let t1383 = @tactics.match_mp_tac(@sets.set_rule(@term_syntax.parse_term("(∀ x : _, (P : (_) -> Bool)(x) → (Q : (_) -> Bool)(x) == (R : (_) -> Bool)(x)) → {(f : (_) -> _)((x : _)) | P(x) && Q(x)} == {f((x : _)) | P(x) && R(x)}")))
   let t1382 = @simp.asm_simp_tac(@list.List([@equal.gsym(relative_frontier_facial_partition_alt())]))
   let t1385 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1382), @tactics.ap_term_tac), t1383), t1384)
-  relative_frontier_facial_partition_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) && closed(s) → UNIONS({relative_interior((f : (Cart[Real, N]) -> Bool)) | face_of(f, s) && aff_dim(f) < aff_dim(s)}) == relative_frontier(s)"), t1385))
+  thm_store.set("RELATIVE_FRONTIER_FACIAL_PARTITION", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) && closed(s) → UNIONS({relative_interior((f : (Cart[Real, N]) -> Bool)) | face_of(f, s) && aff_dim(f) < aff_dim(s)}) == relative_frontier(s)"), t1385))
 }
-
-///|
-let relative_frontier_facial_partition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_FRONTIER_FACIAL_PARTITION")
 
 ///|
 /// `RELATIVE_FRONTIER_FACIAL_PARTITION`
 pub fn relative_frontier_facial_partition() -> @kernel.Thm {
-  relative_frontier_facial_partition_c.get()
+  thm_store.get("RELATIVE_FRONTIER_FACIAL_PARTITION")
 }
 
 ///|
@@ -2644,16 +2467,13 @@ fn step_64() -> Unit raise {
   let t1387 = @simp.rewrite_tac(@list.List([@sets.unions_subset(), @sets.forall_in_gspec()]))
   let t1386 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.subset_antisym_eq())]))
   let t1420 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1386), t1387), @tactics.conj_tac), t1388), t1389), t1399), t1400), t1401), t1405), t1406), t1407), @tactics.conj_tac), t1408), t1409), @tactics.disch_tac), t1410), t1411), t1415), t1417), t1418), t1419)
-  frontier_of_convex_closed_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (convex : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (closed : ((Cart[Real, N]) -> Bool) -> Bool)(s) → (frontier : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(s) == (UNIONS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)({(f : (Cart[Real, N]) -> Bool) | (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, s) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) < int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))})"), t1420))
+  thm_store.set("FRONTIER_OF_CONVEX_CLOSED", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (convex : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (closed : ((Cart[Real, N]) -> Bool) -> Bool)(s) → (frontier : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(s) == (UNIONS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)({(f : (Cart[Real, N]) -> Bool) | (face_of : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(f, s) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(f) < int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))})"), t1420))
 }
-
-///|
-let frontier_of_convex_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRONTIER_OF_CONVEX_CLOSED")
 
 ///|
 /// `FRONTIER_OF_CONVEX_CLOSED`
 pub fn frontier_of_convex_closed() -> @kernel.Thm {
-  frontier_of_convex_closed_c.get()
+  thm_store.get("FRONTIER_OF_CONVEX_CLOSED")
 }
 
 ///|
@@ -2731,16 +2551,13 @@ fn step_65() -> Unit raise {
   let t1426 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.exists_tac(@term_syntax.parse_term("({} : (Cart[Real, N]) -> Bool)"))), t1422), t1423), t1424), t1425), @tactics.all_tac])
   let t1421 = @class.asm_cases_tac(@term_syntax.parse_term("relative_interior((f : (Cart[Real, N]) -> Bool)) == {}"))
   let t1477 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1421), t1426), t1433), t1434), t1443), t1444), t1451), t1452), t1453), t1462), t1463), t1464), t1465), t1466), t1467), t1468), @tactics.strip_tac), t1469), t1470), t1471), t1472), t1474), @tactics.ants_tac), t1476)
-  face_of_inter_as_inter_of_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, convex(s) && convex(t) && face_of(f, INTER(s, t)) → (∃ k : (Cart[Real, N]) -> Bool, ∃ l : (Cart[Real, N]) -> Bool, face_of(k, s) && face_of(l, t) && INTER(k, l) == f)"), t1477))
+  thm_store.set("FACE_OF_INTER_AS_INTER_OF_FACE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, convex(s) && convex(t) && face_of(f, INTER(s, t)) → (∃ k : (Cart[Real, N]) -> Bool, ∃ l : (Cart[Real, N]) -> Bool, face_of(k, s) && face_of(l, t) && INTER(k, l) == f)"), t1477))
 }
-
-///|
-let face_of_inter_as_inter_of_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_INTER_AS_INTER_OF_FACE")
 
 ///|
 /// `FACE_OF_INTER_AS_INTER_OF_FACE`
 pub fn face_of_inter_as_inter_of_face() -> @kernel.Thm {
-  face_of_inter_as_inter_of_face_c.get()
+  thm_store.get("FACE_OF_INTER_AS_INTER_OF_FACE")
 }
 
 ///|
@@ -2752,32 +2569,26 @@ fn step_66() -> Unit {
 ///|
 /// exposed_face_of
 fn step_67() -> Unit raise {
-  exposed_face_of_c.set(@pair.new_definition(@term_syntax.parse_term("(exposed_face_of : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((t : (Cart[Real, _]) -> Bool), (s : (Cart[Real, _]) -> Bool)) == (face_of(t, s) && (∃ a : Cart[Real, _], ∃ b : Real, SUBSET(s, {(x : Cart[Real, _]) | dot(a, x) <= b}) && t == INTER(s, {(x : Cart[Real, _]) | dot(a, x) == b})))")))
+  thm_store.set("exposed_face_of", @pair.new_definition(@term_syntax.parse_term("(exposed_face_of : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((t : (Cart[Real, _]) -> Bool), (s : (Cart[Real, _]) -> Bool)) == (face_of(t, s) && (∃ a : Cart[Real, _], ∃ b : Real, SUBSET(s, {(x : Cart[Real, _]) | dot(a, x) <= b}) && t == INTER(s, {(x : Cart[Real, _]) | dot(a, x) == b})))")))
 }
-
-///|
-let exposed_face_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exposed_face_of")
 
 ///|
 /// `exposed_face_of`
 pub fn exposed_face_of() -> @kernel.Thm {
-  exposed_face_of_c.get()
+  thm_store.get("exposed_face_of")
 }
 
 ///|
 /// EXPOSED_FACE_OF_IMP_FACE_OF
 fn step_68() -> Unit raise {
   let t1478 = @simp.simp_tac(@list.List([exposed_face_of()]))
-  exposed_face_of_imp_face_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, exposed_face_of(t, s) → face_of(t, s)"), t1478))
+  thm_store.set("EXPOSED_FACE_OF_IMP_FACE_OF", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, exposed_face_of(t, s) → face_of(t, s)"), t1478))
 }
-
-///|
-let exposed_face_of_imp_face_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_IMP_FACE_OF")
 
 ///|
 /// `EXPOSED_FACE_OF_IMP_FACE_OF`
 pub fn exposed_face_of_imp_face_of() -> @kernel.Thm {
-  exposed_face_of_imp_face_of_c.get()
+  thm_store.get("EXPOSED_FACE_OF_IMP_FACE_OF")
 }
 
 ///|
@@ -2794,16 +2605,13 @@ fn step_69() -> Unit raise {
     }
   }, @list.List([@term_syntax.parse_term("(vec : (Num) -> Cart[Real, N])(0)"), t1482]))
   let t1487 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([exposed_face_of(), empty_face_of()]))), t1483), t1484), t1485), t1486)
-  empty_exposed_face_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, exposed_face_of({}, s)"), t1487))
+  thm_store.set("EMPTY_EXPOSED_FACE_OF", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, exposed_face_of({}, s)"), t1487))
 }
-
-///|
-let empty_exposed_face_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EMPTY_EXPOSED_FACE_OF")
 
 ///|
 /// `EMPTY_EXPOSED_FACE_OF`
 pub fn empty_exposed_face_of() -> @kernel.Thm {
-  empty_exposed_face_of_c.get()
+  thm_store.get("EMPTY_EXPOSED_FACE_OF")
 }
 
 ///|
@@ -2822,32 +2630,26 @@ fn step_70() -> Unit raise {
   let t1489 = @simp.asm_rewrite_tac(@list.List([]))
   let t1488 = @class.asm_cases_tac(@term_syntax.parse_term("convex((s : (Cart[Real, N]) -> Bool))"))
   let t1498 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([exposed_face_of(), face_of_refl_eq()]))), t1488), t1489), t1494), t1495), t1496), t1497)
-  exposed_face_of_refl_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, exposed_face_of(s, s) == convex(s)"), t1498))
+  thm_store.set("EXPOSED_FACE_OF_REFL_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, exposed_face_of(s, s) == convex(s)"), t1498))
 }
-
-///|
-let exposed_face_of_refl_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_REFL_EQ")
 
 ///|
 /// `EXPOSED_FACE_OF_REFL_EQ`
 pub fn exposed_face_of_refl_eq() -> @kernel.Thm {
-  exposed_face_of_refl_eq_c.get()
+  thm_store.get("EXPOSED_FACE_OF_REFL_EQ")
 }
 
 ///|
 /// EXPOSED_FACE_OF_REFL
 fn step_71() -> Unit raise {
   let t1499 = @simp.rewrite_tac(@list.List([exposed_face_of_refl_eq()]))
-  exposed_face_of_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) → exposed_face_of(s, s)"), t1499))
+  thm_store.set("EXPOSED_FACE_OF_REFL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) → exposed_face_of(s, s)"), t1499))
 }
-
-///|
-let exposed_face_of_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_REFL")
 
 ///|
 /// `EXPOSED_FACE_OF_REFL`
 pub fn exposed_face_of_refl() -> @kernel.Thm {
-  exposed_face_of_refl_c.get()
+  thm_store.get("EXPOSED_FACE_OF_REFL")
 }
 
 ///|
@@ -2887,16 +2689,13 @@ fn step_72() -> Unit raise {
   let t1501 = @simp.asm_rewrite_tac(@list.List([empty_exposed_face_of(), empty_face_of()]))
   let t1500 = @class.asm_cases_tac(@term_syntax.parse_term("(t : (Cart[Real, N]) -> Bool) == {}"))
   let t1527 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1500), t1501), t1502), t1503), t1504), @tactics.ap_term_tac), @tactics.eq_tac), t1506), t1508), @tactics.strip_tac), t1509), t1514), t1515), t1516), t1520), t1524), t1525), t1526)
-  exposed_face_of_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, exposed_face_of(t, s) == (face_of(t, s) && (t == {} || t == s || (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && SUBSET(s, {(x : Cart[Real, N]) | dot(a, x) <= b}) && t == INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}))))"), t1527))
+  thm_store.set("EXPOSED_FACE_OF", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, exposed_face_of(t, s) == (face_of(t, s) && (t == {} || t == s || (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && SUBSET(s, {(x : Cart[Real, N]) | dot(a, x) <= b}) && t == INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}))))"), t1527))
 }
-
-///|
-let exposed_face_of_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF")
 
 ///|
 /// `EXPOSED_FACE_OF`
 pub fn exposed_face_of_v1() -> @kernel.Thm {
-  exposed_face_of_v1_c.get()
+  thm_store.get("EXPOSED_FACE_OF")
 }
 
 ///|
@@ -2937,16 +2736,13 @@ fn step_73() -> Unit raise {
   let t1529 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(x : Cart[Real, N]) => (a : Cart[Real, N]) + x"), @vectors.quantify_surjection_thm()))
   let t1528 = @simp.rewrite_tac(@list.List([exposed_face_of(), face_of_translation_eq()]))
   let t1555 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1528), t1529), t1530), @tactics.ants_tac), t1531), t1541), t1542), t1543), t1544), t1546), @tactics.ap_term_tac), @tactics.ap_term_tac), t1548), t1549), t1550), @tactics.eq_tac), t1551), t1553), t1554)
-  exposed_face_of_translation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, exposed_face_of(IMAGE((x : Cart[Real, N]) => a + x, f), IMAGE((x : Cart[Real, N]) => a + x, s)) == exposed_face_of(f, s)"), t1555))
+  thm_store.set("EXPOSED_FACE_OF_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, exposed_face_of(IMAGE((x : Cart[Real, N]) => a + x, f), IMAGE((x : Cart[Real, N]) => a + x, s)) == exposed_face_of(f, s)"), t1555))
 }
-
-///|
-let exposed_face_of_translation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_TRANSLATION_EQ")
 
 ///|
 /// `EXPOSED_FACE_OF_TRANSLATION_EQ`
 pub fn exposed_face_of_translation_eq() -> @kernel.Thm {
-  exposed_face_of_translation_eq_c.get()
+  thm_store.get("EXPOSED_FACE_OF_TRANSLATION_EQ")
 }
 
 ///|
@@ -2997,16 +2793,13 @@ fn step_75() -> Unit raise {
   let t1557 = @list.List([@meson.asm_meson_tac(@list.List([face_of_linear_image()])), @tactics.all_tac])
   let t1556 = @simp.rewrite_tac(@list.List([exposed_face_of()]))
   let t1589 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1556), @tactics.binop_tac), t1557), t1558), t1559), t1569), t1570), t1571), t1575), t1576), @tactics.disch_tac), t1577), t1578), @tactics.ap_term_tac), @tactics.abs_tac), @tactics.eq_tac), t1588)
-  exposed_face_of_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ c : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, M], f(x) == y) → exposed_face_of(IMAGE(f, c), IMAGE(f, s)) == exposed_face_of(c, s)"), t1589))
+  thm_store.set("EXPOSED_FACE_OF_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ c : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, M], f(x) == y) → exposed_face_of(IMAGE(f, c), IMAGE(f, s)) == exposed_face_of(c, s)"), t1589))
 }
-
-///|
-let exposed_face_of_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_LINEAR_IMAGE")
 
 ///|
 /// `EXPOSED_FACE_OF_LINEAR_IMAGE`
 pub fn exposed_face_of_linear_image() -> @kernel.Thm {
-  exposed_face_of_linear_image_c.get()
+  thm_store.get("EXPOSED_FACE_OF_LINEAR_IMAGE")
 }
 
 ///|
@@ -3014,16 +2807,13 @@ pub fn exposed_face_of_linear_image() -> @kernel.Thm {
 fn step_76() -> Unit raise {
   let t1590 = @sets.set_tac(@list.List([]))
   let t1591 = @tactics.then_tac(@simp.simp_tac(@list.List([face_of_inter_supporting_hyperplane_le(), exposed_face_of()])), t1590)
-  exposed_face_of_inter_supporting_hyperplane_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(s) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) <= b) → exposed_face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t1591))
+  thm_store.set("EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(s) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) <= b) → exposed_face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t1591))
 }
-
-///|
-let exposed_face_of_inter_supporting_hyperplane_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE")
 
 ///|
 /// `EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE`
 pub fn exposed_face_of_inter_supporting_hyperplane_le() -> @kernel.Thm {
-  exposed_face_of_inter_supporting_hyperplane_le_c.get()
+  thm_store.get("EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE")
 }
 
 ///|
@@ -3035,16 +2825,13 @@ fn step_77() -> Unit raise {
   let t1595 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t1594, t1593]), exposed_face_of_inter_supporting_hyperplane_le()))
   let t1592 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1597 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_ge()])), t1592), t1595), t1596)
-  exposed_face_of_inter_supporting_hyperplane_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(s) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) >= b) → exposed_face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t1597))
+  thm_store.set("EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, convex(s) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) >= b) → exposed_face_of(INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}), s)"), t1597))
 }
-
-///|
-let exposed_face_of_inter_supporting_hyperplane_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE")
 
 ///|
 /// `EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE`
 pub fn exposed_face_of_inter_supporting_hyperplane_ge() -> @kernel.Thm {
-  exposed_face_of_inter_supporting_hyperplane_ge_c.get()
+  thm_store.get("EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE")
 }
 
 ///|
@@ -3080,16 +2867,13 @@ fn step_78() -> Unit raise {
   let t1599 = @simp.rewrite_tac(@list.List([@theorems.right_and_exists_thm()]))
   let t1598 = @simp.simp_tac(@list.List([exposed_face_of(), face_of_inter()]))
   let t1623 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1598), t1599), t1600), t1604), t1605), @tactics.strip_tac), t1606), t1611), t1612), t1613), t1614), @tactics.disch_tac), t1621), t1622), @calc_rat.real_arith_tac)
-  exposed_face_of_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, exposed_face_of(t, s) && exposed_face_of(u, s) → exposed_face_of(INTER(t, u), s)"), t1623))
+  thm_store.set("EXPOSED_FACE_OF_INTER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, exposed_face_of(t, s) && exposed_face_of(u, s) → exposed_face_of(INTER(t, u), s)"), t1623))
 }
-
-///|
-let exposed_face_of_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_INTER")
 
 ///|
 /// `EXPOSED_FACE_OF_INTER`
 pub fn exposed_face_of_inter() -> @kernel.Thm {
-  exposed_face_of_inter_c.get()
+  thm_store.get("EXPOSED_FACE_OF_INTER")
 }
 
 ///|
@@ -3168,16 +2952,13 @@ fn step_79() -> Unit raise {
   let t1624 = @term_syntax.parse_term("(P : ((Cart[Real, N]) -> Bool) -> Bool)")
   let t1625 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t1624]), inters_faces_finite_altbound()))
   let t1678 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1625), @tactics.ants_tac), t1626), t1627), t1632), t1633), t1677)
-  exposed_face_of_inters_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : ((Cart[Real, N]) -> Bool) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, !(P == {}) && (∀ t : (Cart[Real, N]) -> Bool, IN(t, P) → exposed_face_of(t, s)) → exposed_face_of(INTERS(P), s)"), t1678))
+  thm_store.set("EXPOSED_FACE_OF_INTERS", @tactics.prove(@term_syntax.parse_term("∀ P : ((Cart[Real, N]) -> Bool) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, !(P == {}) && (∀ t : (Cart[Real, N]) -> Bool, IN(t, P) → exposed_face_of(t, s)) → exposed_face_of(INTERS(P), s)"), t1678))
 }
-
-///|
-let exposed_face_of_inters_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_INTERS")
 
 ///|
 /// `EXPOSED_FACE_OF_INTERS`
 pub fn exposed_face_of_inters() -> @kernel.Thm {
-  exposed_face_of_inters_c.get()
+  thm_store.get("EXPOSED_FACE_OF_INTERS")
 }
 
 ///|
@@ -3331,16 +3112,13 @@ fn step_80() -> Unit raise {
     })(t1683(x1684))
   })
   let t1793 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1685), t1692), t1693), t1696), t1697), t1703), t1704), t1706), t1707), t1714), t1718), t1719), t1726), t1727), t1728), t1730), @tactics.strip_tac), t1735), t1736), t1737), t1738), t1762), t1763), @tactics.conj_tac), t1764), t1766), t1768), @tactics.disch_tac), @tactics.disch_tac), t1769), @tactics.disch_tac), t1774), t1775), t1783), t1791), t1792), @calc_rat.asm_real_arith_tac)
-  exposed_face_of_sums_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, convex(s) && convex(t) && exposed_face_of(f, {(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, s) && IN(y, t)}) → (∃ k : (Cart[Real, N]) -> Bool, ∃ l : (Cart[Real, N]) -> Bool, exposed_face_of(k, s) && exposed_face_of(l, t) && f == {(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, k) && IN(y, l)})"), t1793))
+  thm_store.set("EXPOSED_FACE_OF_SUMS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, convex(s) && convex(t) && exposed_face_of(f, {(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, s) && IN(y, t)}) → (∃ k : (Cart[Real, N]) -> Bool, ∃ l : (Cart[Real, N]) -> Bool, exposed_face_of(k, s) && exposed_face_of(l, t) && f == {(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, k) && IN(y, l)})"), t1793))
 }
-
-///|
-let exposed_face_of_sums_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_SUMS")
 
 ///|
 /// `EXPOSED_FACE_OF_SUMS`
 pub fn exposed_face_of_sums() -> @kernel.Thm {
-  exposed_face_of_sums_c.get()
+  thm_store.get("EXPOSED_FACE_OF_SUMS")
 }
 
 ///|
@@ -3445,16 +3223,13 @@ fn step_81() -> Unit raise {
   let t1797 = @list.List([@simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()])), t1796])
   let t1794 = @simp.rewrite_tac(@list.List([exposed_face_of()]))
   let t1874 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1794), @tactics.ap_term_tac), @tactics.eq_tac), t1797), t1799), @tactics.strip_tac), t1802), t1803), t1807), t1873)
-  exposed_face_of_parallel_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, exposed_face_of(t, s) == (face_of(t, s) && (∃ a : Cart[Real, N], ∃ b : Real, SUBSET(s, {(x : Cart[Real, N]) | dot(a, x) <= b}) && t == INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}) && (!(t == {}) && !(t == s) → !(a == vec(0))) && (∀ w : Cart[Real, N], IN(w, hull(affine, s)) && !(t == s) → IN(w + a, hull(affine, s)))))"), t1874))
+  thm_store.set("EXPOSED_FACE_OF_PARALLEL", @tactics.prove(@term_syntax.parse_term("∀ t : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, exposed_face_of(t, s) == (face_of(t, s) && (∃ a : Cart[Real, N], ∃ b : Real, SUBSET(s, {(x : Cart[Real, N]) | dot(a, x) <= b}) && t == INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}) && (!(t == {}) && !(t == s) → !(a == vec(0))) && (∀ w : Cart[Real, N], IN(w, hull(affine, s)) && !(t == s) → IN(w + a, hull(affine, s)))))"), t1874))
 }
-
-///|
-let exposed_face_of_parallel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_PARALLEL")
 
 ///|
 /// `EXPOSED_FACE_OF_PARALLEL`
 pub fn exposed_face_of_parallel() -> @kernel.Thm {
-  exposed_face_of_parallel_c.get()
+  thm_store.get("EXPOSED_FACE_OF_PARALLEL")
 }
 
 ///|
@@ -3482,16 +3257,13 @@ fn step_82() -> Unit raise {
   let t1875 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t1876 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t1875]), @convex.supporting_hyperplane_relative_boundary()))
   let t1894 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1876), t1877), t1878), t1879), t1880), @tactics.conj_tac), t1893)
-  relative_boundary_point_in_exposed_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && IN(x, s) && !IN(x, relative_interior(s)) → (∃ f : (Cart[Real, N]) -> Bool, exposed_face_of(f, s) && !(f == s) && IN(x, f))"), t1894))
+  thm_store.set("RELATIVE_BOUNDARY_POINT_IN_EXPOSED_FACE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && IN(x, s) && !IN(x, relative_interior(s)) → (∃ f : (Cart[Real, N]) -> Bool, exposed_face_of(f, s) && !(f == s) && IN(x, f))"), t1894))
 }
-
-///|
-let relative_boundary_point_in_exposed_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_BOUNDARY_POINT_IN_EXPOSED_FACE")
 
 ///|
 /// `RELATIVE_BOUNDARY_POINT_IN_EXPOSED_FACE`
 pub fn relative_boundary_point_in_exposed_face() -> @kernel.Thm {
-  relative_boundary_point_in_exposed_face_c.get()
+  thm_store.get("RELATIVE_BOUNDARY_POINT_IN_EXPOSED_FACE")
 }
 
 ///|
@@ -3503,16 +3275,13 @@ fn step_83() -> Unit {
 ///|
 /// extreme_point_of
 fn step_84() -> Unit raise {
-  extreme_point_of_c.set(@pair.new_definition(@term_syntax.parse_term("(extreme_point_of : (Cart[Real, _], (Cart[Real, _]) -> Bool) -> Bool)((x : Cart[Real, _]), (s : (Cart[Real, _]) -> Bool)) == (IN(x, s) && (∀ a : Cart[Real, _], ∀ b : Cart[Real, _], IN(a, s) && IN(b, s) → !IN(x, segment((a, b)))))")))
+  thm_store.set("extreme_point_of", @pair.new_definition(@term_syntax.parse_term("(extreme_point_of : (Cart[Real, _], (Cart[Real, _]) -> Bool) -> Bool)((x : Cart[Real, _]), (s : (Cart[Real, _]) -> Bool)) == (IN(x, s) && (∀ a : Cart[Real, _], ∀ b : Cart[Real, _], IN(a, s) && IN(b, s) → !IN(x, segment((a, b)))))")))
 }
-
-///|
-let extreme_point_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("extreme_point_of")
 
 ///|
 /// `extreme_point_of`
 pub fn extreme_point_of() -> @kernel.Thm {
-  extreme_point_of_c.get()
+  thm_store.get("extreme_point_of")
 }
 
 ///|
@@ -3535,16 +3304,13 @@ fn step_85() -> Unit raise {
   let t1896 = @simp.asm_rewrite_tac(@list.List([extreme_point_of()]))
   let t1895 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1909 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_diff()])), t1895), t1896), t1898), @tactics.strip_tac), t1906), t1907), t1908)
-  extreme_point_relative_frontier_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && IN(x, DIFF(s, relative_interior(s))) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], SUBSET({a, b}, DIFF(s, relative_interior(s))) → !IN(x, segment((a, b)))) → extreme_point_of(x, s)"), t1909))
+  thm_store.set("EXTREME_POINT_RELATIVE_FRONTIER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && IN(x, DIFF(s, relative_interior(s))) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], SUBSET({a, b}, DIFF(s, relative_interior(s))) → !IN(x, segment((a, b)))) → extreme_point_of(x, s)"), t1909))
 }
-
-///|
-let extreme_point_relative_frontier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_RELATIVE_FRONTIER")
 
 ///|
 /// `EXTREME_POINT_RELATIVE_FRONTIER`
 pub fn extreme_point_relative_frontier() -> @kernel.Thm {
-  extreme_point_relative_frontier_c.get()
+  thm_store.get("EXTREME_POINT_RELATIVE_FRONTIER")
 }
 
 ///|
@@ -3553,16 +3319,13 @@ fn step_86() -> Unit raise {
   let t1911 = @sets.set_tac(@list.List([]))
   let t1910 = @simp.rewrite_tac(@list.List([@sets.in_diff(), @sets.in_delete(), @sets.in_insert(), @sets.not_in_empty(), @sets.subset_delete()]))
   let t1912 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@convex.convex_contains_segment(), extreme_point_of(), @topology.open_segment()])), t1910), t1911)
-  extreme_point_of_stillconvex_imp_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], IN(x, s) && convex(DELETE(s, x)) → extreme_point_of(x, s)"), t1912))
+  thm_store.set("EXTREME_POINT_OF_STILLCONVEX_IMP", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], IN(x, s) && convex(DELETE(s, x)) → extreme_point_of(x, s)"), t1912))
 }
-
-///|
-let extreme_point_of_stillconvex_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_STILLCONVEX_IMP")
 
 ///|
 /// `EXTREME_POINT_OF_STILLCONVEX_IMP`
 pub fn extreme_point_of_stillconvex_imp() -> @kernel.Thm {
-  extreme_point_of_stillconvex_imp_c.get()
+  thm_store.get("EXTREME_POINT_OF_STILLCONVEX_IMP")
 }
 
 ///|
@@ -3570,16 +3333,13 @@ pub fn extreme_point_of_stillconvex_imp() -> @kernel.Thm {
 fn step_87() -> Unit raise {
   let t1913 = @sets.set_tac(@list.List([]))
   let t1914 = @tactics.then_tac(@simp.rewrite_tac(@list.List([extreme_point_of(), @topology.open_segment(), @convex.convex_contains_segment()])), t1913)
-  extreme_points_of_stillconvex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) && SUBSET(t, {(x : Cart[Real, N]) | extreme_point_of(x, s)}) → convex(DIFF(s, t))"), t1914))
+  thm_store.set("EXTREME_POINTS_OF_STILLCONVEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) && SUBSET(t, {(x : Cart[Real, N]) | extreme_point_of(x, s)}) → convex(DIFF(s, t))"), t1914))
 }
-
-///|
-let extreme_points_of_stillconvex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINTS_OF_STILLCONVEX")
 
 ///|
 /// `EXTREME_POINTS_OF_STILLCONVEX`
 pub fn extreme_points_of_stillconvex() -> @kernel.Thm {
-  extreme_points_of_stillconvex_c.get()
+  thm_store.get("EXTREME_POINTS_OF_STILLCONVEX")
 }
 
 ///|
@@ -3588,16 +3348,13 @@ fn step_88() -> Unit raise {
   let t1916 = @sets.set_tac(@list.List([]))
   let t1915 = @simp.rewrite_tac(@list.List([@sets.in_diff(), @sets.in_delete(), @sets.in_insert(), @sets.not_in_empty(), @sets.subset_delete()]))
   let t1917 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@convex.convex_contains_segment(), extreme_point_of(), @topology.open_segment()])), t1915), t1916)
-  extreme_point_of_stillconvex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) → extreme_point_of(x, s) == (IN(x, s) && convex(DELETE(s, x)))"), t1917))
+  thm_store.set("EXTREME_POINT_OF_STILLCONVEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) → extreme_point_of(x, s) == (IN(x, s) && convex(DELETE(s, x)))"), t1917))
 }
-
-///|
-let extreme_point_of_stillconvex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_STILLCONVEX")
 
 ///|
 /// `EXTREME_POINT_OF_STILLCONVEX`
 pub fn extreme_point_of_stillconvex() -> @kernel.Thm {
-  extreme_point_of_stillconvex_c.get()
+  thm_store.get("EXTREME_POINT_OF_STILLCONVEX")
 }
 
 ///|
@@ -3605,16 +3362,13 @@ pub fn extreme_point_of_stillconvex() -> @kernel.Thm {
 fn step_89() -> Unit raise {
   let t1918 = @meson.meson_tac(@list.List([@topology.segment_refl(), @sets.not_in_empty()]))
   let t1919 = @tactics.then_tac(@simp.simp_tac(@list.List([face_of(), extreme_point_of(), @sets.sing_subset(), @convex.convex_sing(), @sets.in_sing()])), t1918)
-  face_of_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, face_of({x}, s) == extreme_point_of(x, s)"), t1919))
+  thm_store.set("FACE_OF_SING", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, face_of({x}, s) == extreme_point_of(x, s)"), t1919))
 }
-
-///|
-let face_of_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_SING")
 
 ///|
 /// `FACE_OF_SING`
 pub fn face_of_sing() -> @kernel.Thm {
-  face_of_sing_c.get()
+  thm_store.get("FACE_OF_SING")
 }
 
 ///|
@@ -3623,16 +3377,13 @@ fn step_90() -> Unit raise {
   let t1921 = @meson.meson_tac(@list.List([face_of_sing()]))
   let t1920 = @simp.rewrite_tac(@list.List([@convex.aff_dim_eq_0()]))
   let t1922 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1920), t1921)
-  face_of_aff_dim_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, (face_of(f, s) && aff_dim(f) == int_of_num(0)) == (∃ a : Cart[Real, N], extreme_point_of(a, s) && f == {a})"), t1922))
+  thm_store.set("FACE_OF_AFF_DIM_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, (face_of(f, s) && aff_dim(f) == int_of_num(0)) == (∃ a : Cart[Real, N], extreme_point_of(a, s) && f == {a})"), t1922))
 }
-
-///|
-let face_of_aff_dim_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_AFF_DIM_0")
 
 ///|
 /// `FACE_OF_AFF_DIM_0`
 pub fn face_of_aff_dim_0() -> @kernel.Thm {
-  face_of_aff_dim_0_c.get()
+  thm_store.get("FACE_OF_AFF_DIM_0")
 }
 
 ///|
@@ -3651,16 +3402,13 @@ fn step_91() -> Unit raise {
   let t1924 = @simp.rewrite_tac(@list.List([@equal.gsym(face_of_sing())]))
   let t1923 = @tactics.conv_tac(@equal.once_depth_conv(@equal.sym_conv))
   let t1932 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1923), t1924), t1930), t1931)
-  extreme_point_not_in_relative_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], extreme_point_of(x, s) && !(s == {x}) → !IN(x, relative_interior(s))"), t1932))
+  thm_store.set("EXTREME_POINT_NOT_IN_RELATIVE_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], extreme_point_of(x, s) && !(s == {x}) → !IN(x, relative_interior(s))"), t1932))
 }
-
-///|
-let extreme_point_not_in_relative_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_NOT_IN_RELATIVE_INTERIOR")
 
 ///|
 /// `EXTREME_POINT_NOT_IN_RELATIVE_INTERIOR`
 pub fn extreme_point_not_in_relative_interior() -> @kernel.Thm {
-  extreme_point_not_in_relative_interior_c.get()
+  thm_store.get("EXTREME_POINT_NOT_IN_RELATIVE_INTERIOR")
 }
 
 ///|
@@ -3679,16 +3427,13 @@ fn step_92() -> Unit raise {
   let t1934 = @simp.asm_simp_tac(@list.List([@topology.empty_interior_finite(), @sets.finite_sing(), @sets.not_in_empty()]))
   let t1933 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {(x : Cart[Real, N])}"))
   let t1942 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t1933), t1934), t1940), t1941)
-  extreme_point_not_in_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], extreme_point_of(x, s) → !IN(x, interior(s))"), t1942))
+  thm_store.set("EXTREME_POINT_NOT_IN_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], extreme_point_of(x, s) → !IN(x, interior(s))"), t1942))
 }
-
-///|
-let extreme_point_not_in_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_NOT_IN_INTERIOR")
 
 ///|
 /// `EXTREME_POINT_NOT_IN_INTERIOR`
 pub fn extreme_point_not_in_interior() -> @kernel.Thm {
-  extreme_point_not_in_interior_c.get()
+  thm_store.get("EXTREME_POINT_NOT_IN_INTERIOR")
 }
 
 ///|
@@ -3696,16 +3441,13 @@ pub fn extreme_point_not_in_interior() -> @kernel.Thm {
 fn step_93() -> Unit raise {
   let t1943 = @simp.simp_tac(@list.List([extreme_point_of(), @simp.rewrite_rule(@list.List([@sets.subset()]))(@topology.closure_subset())]))
   let t1944 = @tactics.then_tac(@simp.simp_tac(@list.List([extreme_point_not_in_relative_interior(), @convex.relative_frontier(), @sets.in_diff()])), t1943)
-  extreme_point_in_relative_frontier_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], extreme_point_of(x, s) && !(s == {x}) → IN(x, relative_frontier(s))"), t1944))
+  thm_store.set("EXTREME_POINT_IN_RELATIVE_FRONTIER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], extreme_point_of(x, s) && !(s == {x}) → IN(x, relative_frontier(s))"), t1944))
 }
-
-///|
-let extreme_point_in_relative_frontier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_IN_RELATIVE_FRONTIER")
 
 ///|
 /// `EXTREME_POINT_IN_RELATIVE_FRONTIER`
 pub fn extreme_point_in_relative_frontier() -> @kernel.Thm {
-  extreme_point_in_relative_frontier_c.get()
+  thm_store.get("EXTREME_POINT_IN_RELATIVE_FRONTIER")
 }
 
 ///|
@@ -3713,16 +3455,13 @@ pub fn extreme_point_in_relative_frontier() -> @kernel.Thm {
 fn step_94() -> Unit raise {
   let t1945 = @simp.simp_tac(@list.List([extreme_point_of(), @topology.closure_inc()]))
   let t1946 = @tactics.then_tac(@simp.simp_tac(@list.List([@topology.frontier(), @sets.in_diff(), extreme_point_not_in_interior()])), t1945)
-  extreme_point_in_frontier_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], extreme_point_of(x, s) → IN(x, frontier(s))"), t1946))
+  thm_store.set("EXTREME_POINT_IN_FRONTIER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], extreme_point_of(x, s) → IN(x, frontier(s))"), t1946))
 }
-
-///|
-let extreme_point_in_frontier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_IN_FRONTIER")
 
 ///|
 /// `EXTREME_POINT_IN_FRONTIER`
 pub fn extreme_point_in_frontier() -> @kernel.Thm {
-  extreme_point_in_frontier_c.get()
+  thm_store.get("EXTREME_POINT_IN_FRONTIER")
 }
 
 ///|
@@ -3730,16 +3469,13 @@ pub fn extreme_point_in_frontier() -> @kernel.Thm {
 fn step_95() -> Unit raise {
   let t1947 = @equal.gsym(@sets.sing_subset())
   let t1948 = @simp.rewrite_tac(@list.List([@equal.gsym(face_of_sing()), t1947, face_of_face()]))
-  extreme_point_of_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ v : Cart[Real, _], face_of(f, s) → extreme_point_of(v, f) == (extreme_point_of(v, s) && IN(v, f))"), t1948))
+  thm_store.set("EXTREME_POINT_OF_FACE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, ∀ v : Cart[Real, _], face_of(f, s) → extreme_point_of(v, f) == (extreme_point_of(v, s) && IN(v, f))"), t1948))
 }
-
-///|
-let extreme_point_of_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_FACE")
 
 ///|
 /// `EXTREME_POINT_OF_FACE`
 pub fn extreme_point_of_face() -> @kernel.Thm {
-  extreme_point_of_face_c.get()
+  thm_store.get("EXTREME_POINT_OF_FACE")
 }
 
 ///|
@@ -3812,16 +3548,13 @@ fn step_96() -> Unit raise {
   let t1951 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(a : Cart[Real, N])"), t1950]))
   let t1949 = @simp.rewrite_tac(@list.List([extreme_point_of()]))
   let t2001 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1949), @tactics.ap_term_tac), @tactics.eq_tac), @tactics.disch_tac), t1951), @tactics.disch_tac), t1960), t1961), t1965), t1966), t1974), t1975), t1976), t2000)
-  extreme_point_of_midpoint_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) → extreme_point_of(x, s) == (IN(x, s) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], IN(a, s) && IN(b, s) && x == midpoint((a, b)) → x == a && x == b))"), t2001))
+  thm_store.set("EXTREME_POINT_OF_MIDPOINT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) → extreme_point_of(x, s) == (IN(x, s) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], IN(a, s) && IN(b, s) && x == midpoint((a, b)) → x == a && x == b))"), t2001))
 }
-
-///|
-let extreme_point_of_midpoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_MIDPOINT")
 
 ///|
 /// `EXTREME_POINT_OF_MIDPOINT`
 pub fn extreme_point_of_midpoint() -> @kernel.Thm {
-  extreme_point_of_midpoint_c.get()
+  thm_store.get("EXTREME_POINT_OF_MIDPOINT")
 }
 
 ///|
@@ -3835,48 +3568,39 @@ fn step_97() -> Unit raise {
   let t2005 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(convex : ((Cart[Real, N]) -> Bool) -> Bool)"), t2004, t2003]), @misc.hull_minimal()))
   let t2002 = @simp.simp_tac(@list.List([extreme_point_of_stillconvex(), @convex.convex_convex_hull()]))
   let t2009 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2002), t2005), t2007), t2008)
-  extreme_point_of_convex_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, extreme_point_of(x, hull(convex, s)) → IN(x, s)"), t2009))
+  thm_store.set("EXTREME_POINT_OF_CONVEX_HULL", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, extreme_point_of(x, hull(convex, s)) → IN(x, s)"), t2009))
 }
-
-///|
-let extreme_point_of_convex_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_CONVEX_HULL")
 
 ///|
 /// `EXTREME_POINT_OF_CONVEX_HULL`
 pub fn extreme_point_of_convex_hull() -> @kernel.Thm {
-  extreme_point_of_convex_hull_c.get()
+  thm_store.get("EXTREME_POINT_OF_CONVEX_HULL")
 }
 
 ///|
 /// EXTREME_POINTS_OF_CONVEX_HULL
 fn step_98() -> Unit raise {
   let t2010 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_elim_thm(), extreme_point_of_convex_hull()]))
-  extreme_points_of_convex_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, SUBSET({(x : Cart[Real, _]) | extreme_point_of(x, hull(convex, s))}, s)"), t2010))
+  thm_store.set("EXTREME_POINTS_OF_CONVEX_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, SUBSET({(x : Cart[Real, _]) | extreme_point_of(x, hull(convex, s))}, s)"), t2010))
 }
-
-///|
-let extreme_points_of_convex_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINTS_OF_CONVEX_HULL")
 
 ///|
 /// `EXTREME_POINTS_OF_CONVEX_HULL`
 pub fn extreme_points_of_convex_hull() -> @kernel.Thm {
-  extreme_points_of_convex_hull_c.get()
+  thm_store.get("EXTREME_POINTS_OF_CONVEX_HULL")
 }
 
 ///|
 /// EXTREME_POINT_OF_EMPTY
 fn step_99() -> Unit raise {
   let t2011 = @simp.rewrite_tac(@list.List([extreme_point_of(), @sets.not_in_empty()]))
-  extreme_point_of_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, _], !extreme_point_of(x, {})"), t2011))
+  thm_store.set("EXTREME_POINT_OF_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, _], !extreme_point_of(x, {})"), t2011))
 }
-
-///|
-let extreme_point_of_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_EMPTY")
 
 ///|
 /// `EXTREME_POINT_OF_EMPTY`
 pub fn extreme_point_of_empty() -> @kernel.Thm {
-  extreme_point_of_empty_c.get()
+  thm_store.get("EXTREME_POINT_OF_EMPTY")
 }
 
 ///|
@@ -3884,32 +3608,26 @@ pub fn extreme_point_of_empty() -> @kernel.Thm {
 fn step_100() -> Unit raise {
   let t2012 = @meson.meson_tac(@list.List([@topology.segment_refl(), @sets.not_in_empty()]))
   let t2013 = @tactics.then_tac(@simp.rewrite_tac(@list.List([extreme_point_of(), @sets.in_sing()])), t2012)
-  extreme_point_of_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ x : Cart[Real, _], extreme_point_of(x, {a}) == (x == a)"), t2013))
+  thm_store.set("EXTREME_POINT_OF_SING", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ x : Cart[Real, _], extreme_point_of(x, {a}) == (x == a)"), t2013))
 }
-
-///|
-let extreme_point_of_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_SING")
 
 ///|
 /// `EXTREME_POINT_OF_SING`
 pub fn extreme_point_of_sing() -> @kernel.Thm {
-  extreme_point_of_sing_c.get()
+  thm_store.get("EXTREME_POINT_OF_SING")
 }
 
 ///|
 /// EXTREME_POINT_OF_TRANSLATION_EQ
 fn step_101() -> Unit raise {
   let t2015 = @tactics.then_tac(@simp.rewrite_tac(@list.List([extreme_point_of()])), (x2014 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x2014))
-  extreme_point_of_translation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ x : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, extreme_point_of(a + x, IMAGE((x : Cart[Real, N]) => a + x, s)) == extreme_point_of(x, s)"), t2015))
+  thm_store.set("EXTREME_POINT_OF_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ x : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, extreme_point_of(a + x, IMAGE((x : Cart[Real, N]) => a + x, s)) == extreme_point_of(x, s)"), t2015))
 }
-
-///|
-let extreme_point_of_translation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_TRANSLATION_EQ")
 
 ///|
 /// `EXTREME_POINT_OF_TRANSLATION_EQ`
 pub fn extreme_point_of_translation_eq() -> @kernel.Thm {
-  extreme_point_of_translation_eq_c.get()
+  thm_store.get("EXTREME_POINT_OF_TRANSLATION_EQ")
 }
 
 ///|
@@ -3923,16 +3641,13 @@ fn step_102() -> Unit {
 fn step_103() -> Unit raise {
   let t2016 = @determinants.geom_transform_tac(@list.List([]))
   let t2017 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(face_of_sing())])), t2016)
-  extreme_point_of_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → extreme_point_of(f((x : Cart[Real, M])), IMAGE(f, (s : (Cart[Real, M]) -> Bool))) == extreme_point_of(x, s)"), t2017))
+  thm_store.set("EXTREME_POINT_OF_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → extreme_point_of(f((x : Cart[Real, M])), IMAGE(f, (s : (Cart[Real, M]) -> Bool))) == extreme_point_of(x, s)"), t2017))
 }
-
-///|
-let extreme_point_of_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_LINEAR_IMAGE")
 
 ///|
 /// `EXTREME_POINT_OF_LINEAR_IMAGE`
 pub fn extreme_point_of_linear_image() -> @kernel.Thm {
-  extreme_point_of_linear_image_c.get()
+  thm_store.get("EXTREME_POINT_OF_LINEAR_IMAGE")
 }
 
 ///|
@@ -3949,16 +3664,13 @@ fn step_105() -> Unit raise {
   let t2019 = @tactics.match_mp_tac(@sets.surjective_image_eq())
   let t2018 = @tactics.conv_tac(@equal.sym_conv)
   let t2022 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2018), t2019), t2020), t2021)
-  extreme_points_of_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, {(x : Cart[Real, N]) | extreme_point_of(x, IMAGE((x : Cart[Real, N]) => a + x, s))} == IMAGE((x : Cart[Real, N]) => a + x, {(x : Cart[Real, N]) | extreme_point_of(x, s)})"), t2022))
+  thm_store.set("EXTREME_POINTS_OF_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, {(x : Cart[Real, N]) | extreme_point_of(x, IMAGE((x : Cart[Real, N]) => a + x, s))} == IMAGE((x : Cart[Real, N]) => a + x, {(x : Cart[Real, N]) | extreme_point_of(x, s)})"), t2022))
 }
-
-///|
-let extreme_points_of_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINTS_OF_TRANSLATION")
 
 ///|
 /// `EXTREME_POINTS_OF_TRANSLATION`
 pub fn extreme_points_of_translation() -> @kernel.Thm {
-  extreme_points_of_translation_c.get()
+  thm_store.get("EXTREME_POINTS_OF_TRANSLATION")
 }
 
 ///|
@@ -3966,16 +3678,13 @@ pub fn extreme_points_of_translation() -> @kernel.Thm {
 fn step_106() -> Unit raise {
   let t2023 = @meson.meson_tac(@list.List([]))
   let t2024 = @tactics.then_tac(@simp.rewrite_tac(@list.List([extreme_point_of(), @sets.in_inter()])), t2023)
-  extreme_point_of_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, extreme_point_of(x, s) && extreme_point_of(x, t) → extreme_point_of(x, INTER(s, t))"), t2024))
+  thm_store.set("EXTREME_POINT_OF_INTER", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, extreme_point_of(x, s) && extreme_point_of(x, t) → extreme_point_of(x, INTER(s, t))"), t2024))
 }
-
-///|
-let extreme_point_of_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_INTER")
 
 ///|
 /// `EXTREME_POINT_OF_INTER`
 pub fn extreme_point_of_inter() -> @kernel.Thm {
-  extreme_point_of_inter_c.get()
+  thm_store.get("EXTREME_POINT_OF_INTER")
 }
 
 ///|
@@ -3983,16 +3692,13 @@ pub fn extreme_point_of_inter() -> @kernel.Thm {
 fn step_107() -> Unit raise {
   let t2025 = @meson.meson_tac(@list.List([]))
   let t2026 = @tactics.then_tac(@simp.rewrite_tac(@list.List([extreme_point_of(), @sets.in_inter()])), t2025)
-  extreme_point_of_inter_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, (extreme_point_of(x, s) || extreme_point_of(x, t)) && IN(x, INTER(s, t)) → extreme_point_of(x, INTER(s, t))"), t2026))
+  thm_store.set("EXTREME_POINT_OF_INTER_GEN", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, (extreme_point_of(x, s) || extreme_point_of(x, t)) && IN(x, INTER(s, t)) → extreme_point_of(x, INTER(s, t))"), t2026))
 }
-
-///|
-let extreme_point_of_inter_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_INTER_GEN")
 
 ///|
 /// `EXTREME_POINT_OF_INTER_GEN`
 pub fn extreme_point_of_inter_gen() -> @kernel.Thm {
-  extreme_point_of_inter_gen_c.get()
+  thm_store.get("EXTREME_POINT_OF_INTER_GEN")
 }
 
 ///|
@@ -4012,16 +3718,13 @@ fn step_108() -> Unit raise {
     })(t2030(x2031))
   })
   let t2037 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t2032), t2033), t2034), t2035), t2036)
-  extreme_points_of_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → {(y : Cart[Real, N]) | extreme_point_of(y, IMAGE(f, (s : (Cart[Real, M]) -> Bool)))} == IMAGE(f, {(x : Cart[Real, M]) | extreme_point_of(x, s)})"), t2037))
+  thm_store.set("EXTREME_POINTS_OF_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → {(y : Cart[Real, N]) | extreme_point_of(y, IMAGE(f, (s : (Cart[Real, M]) -> Bool)))} == IMAGE(f, {(x : Cart[Real, M]) | extreme_point_of(x, s)})"), t2037))
 }
-
-///|
-let extreme_points_of_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINTS_OF_LINEAR_IMAGE")
 
 ///|
 /// `EXTREME_POINTS_OF_LINEAR_IMAGE`
 pub fn extreme_points_of_linear_image() -> @kernel.Thm {
-  extreme_points_of_linear_image_c.get()
+  thm_store.get("EXTREME_POINTS_OF_LINEAR_IMAGE")
 }
 
 ///|
@@ -4039,16 +3742,13 @@ fn step_109() -> Unit raise {
   })
   let t2038 = @simp.rewrite_tac(@list.List([@equal.gsym(face_of_sing())]))
   let t2046 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2038), t2043), t2044), t2045)
-  extreme_point_of_inter_supporting_hyperplane_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ a : Cart[Real, _], ∀ b : Real, ∀ c : Cart[Real, _], (∀ x : Cart[Real, _], IN(x, s) → dot(a, x) <= b) && INTER(s, {(x : Cart[Real, _]) | dot(a, x) == b}) == {c} → extreme_point_of(c, s)"), t2046))
+  thm_store.set("EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ a : Cart[Real, _], ∀ b : Real, ∀ c : Cart[Real, _], (∀ x : Cart[Real, _], IN(x, s) → dot(a, x) <= b) && INTER(s, {(x : Cart[Real, _]) | dot(a, x) == b}) == {c} → extreme_point_of(c, s)"), t2046))
 }
-
-///|
-let extreme_point_of_inter_supporting_hyperplane_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE")
 
 ///|
 /// `EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE`
 pub fn extreme_point_of_inter_supporting_hyperplane_le() -> @kernel.Thm {
-  extreme_point_of_inter_supporting_hyperplane_le_c.get()
+  thm_store.get("EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE")
 }
 
 ///|
@@ -4066,16 +3766,13 @@ fn step_110() -> Unit raise {
   })
   let t2047 = @simp.rewrite_tac(@list.List([@equal.gsym(face_of_sing())]))
   let t2055 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2047), t2052), t2053), t2054)
-  extreme_point_of_inter_supporting_hyperplane_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ a : Cart[Real, _], ∀ b : Real, ∀ c : Cart[Real, _], (∀ x : Cart[Real, _], IN(x, s) → dot(a, x) >= b) && INTER(s, {(x : Cart[Real, _]) | dot(a, x) == b}) == {c} → extreme_point_of(c, s)"), t2055))
+  thm_store.set("EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ a : Cart[Real, _], ∀ b : Real, ∀ c : Cart[Real, _], (∀ x : Cart[Real, _], IN(x, s) → dot(a, x) >= b) && INTER(s, {(x : Cart[Real, _]) | dot(a, x) == b}) == {c} → extreme_point_of(c, s)"), t2055))
 }
-
-///|
-let extreme_point_of_inter_supporting_hyperplane_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE")
 
 ///|
 /// `EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE`
 pub fn extreme_point_of_inter_supporting_hyperplane_ge() -> @kernel.Thm {
-  extreme_point_of_inter_supporting_hyperplane_ge_c.get()
+  thm_store.get("EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE")
 }
 
 ///|
@@ -4093,16 +3790,13 @@ fn step_111() -> Unit raise {
   let t2058 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([face_of_sing()])), t2057), @tactics.all_tac])
   let t2056 = @simp.rewrite_tac(@list.List([exposed_face_of()]))
   let t2065 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2056), @tactics.conj_tac), t2058), t2063), t2064)
-  exposed_point_of_inter_supporting_hyperplane_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, ∀ c : Cart[Real, N], (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) <= b) && INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}) == {c} → exposed_face_of({c}, s)"), t2065))
+  thm_store.set("EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, ∀ c : Cart[Real, N], (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) <= b) && INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}) == {c} → exposed_face_of({c}, s)"), t2065))
 }
-
-///|
-let exposed_point_of_inter_supporting_hyperplane_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE")
 
 ///|
 /// `EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE`
 pub fn exposed_point_of_inter_supporting_hyperplane_le() -> @kernel.Thm {
-  exposed_point_of_inter_supporting_hyperplane_le_c.get()
+  thm_store.get("EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE")
 }
 
 ///|
@@ -4115,16 +3809,13 @@ fn step_112() -> Unit raise {
   let t2070 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t2069, t2068, t2067]), exposed_point_of_inter_supporting_hyperplane_le()))
   let t2066 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2072 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_ge()])), t2066), t2070), t2071)
-  exposed_point_of_inter_supporting_hyperplane_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, ∀ c : Cart[Real, N], (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) >= b) && INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}) == {c} → exposed_face_of({c}, s)"), t2072))
+  thm_store.set("EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, ∀ c : Cart[Real, N], (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) >= b) && INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}) == {c} → exposed_face_of({c}, s)"), t2072))
 }
-
-///|
-let exposed_point_of_inter_supporting_hyperplane_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE")
 
 ///|
 /// `EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE`
 pub fn exposed_point_of_inter_supporting_hyperplane_ge() -> @kernel.Thm {
-  exposed_point_of_inter_supporting_hyperplane_ge_c.get()
+  thm_store.get("EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE")
 }
 
 ///|
@@ -4163,16 +3854,13 @@ fn step_113() -> Unit raise {
   let t2074 = @simp.rewrite_tac(@list.List([@vectors.dist_0(), @vectors.norm_le()]))
   let t2073 = @determinants.geom_origin_tac(@term_syntax.parse_term("(a : Cart[Real, N])"))
   let t2101 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2073), t2074), t2075), t2076), t2081), @tactics.conj_tac), t2098), t2099), t2100), @calc_rat.real_arith_tac)
-  exposed_point_of_furthest_point_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], IN(b, s) && (∀ x : Cart[Real, N], IN(x, s) → distance((a, x)) <= distance((a, b))) → exposed_face_of({b}, s)"), t2101))
+  thm_store.set("EXPOSED_POINT_OF_FURTHEST_POINT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], IN(b, s) && (∀ x : Cart[Real, N], IN(x, s) → distance((a, x)) <= distance((a, b))) → exposed_face_of({b}, s)"), t2101))
 }
-
-///|
-let exposed_point_of_furthest_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_POINT_OF_FURTHEST_POINT")
 
 ///|
 /// `EXPOSED_POINT_OF_FURTHEST_POINT`
 pub fn exposed_point_of_furthest_point() -> @kernel.Thm {
-  exposed_point_of_furthest_point_c.get()
+  thm_store.get("EXPOSED_POINT_OF_FURTHEST_POINT")
 }
 
 ///|
@@ -4221,16 +3909,13 @@ fn step_114() -> Unit raise {
   let t2103 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(2 < (n : Num)) == (3 <= n)"))]))
   let t2102 = @class.taut(@term_syntax.parse_term("((a : Bool) && !(b : Bool)) == !(a → b)"))
   let t2137 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_lt()), t2102])), t2103), t2104), t2110), t2111), t2112), t2113), t2117), t2118), t2122), t2123), t2124), t2125), t2126), t2130), t2136)
-  collinear_extreme_points_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, collinear(s) → FINITE({(x : Cart[Real, N]) | extreme_point_of(x, s)}) && CARD({(x : Cart[Real, N]) | extreme_point_of(x, s)}) <= 2"), t2137))
+  thm_store.set("COLLINEAR_EXTREME_POINTS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, collinear(s) → FINITE({(x : Cart[Real, N]) | extreme_point_of(x, s)}) && CARD({(x : Cart[Real, N]) | extreme_point_of(x, s)}) <= 2"), t2137))
 }
-
-///|
-let collinear_extreme_points_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COLLINEAR_EXTREME_POINTS")
 
 ///|
 /// `COLLINEAR_EXTREME_POINTS`
 pub fn collinear_extreme_points() -> @kernel.Thm {
-  collinear_extreme_points_c.get()
+  thm_store.get("COLLINEAR_EXTREME_POINTS")
 }
 
 ///|
@@ -4249,16 +3934,13 @@ fn step_115() -> Unit raise {
   })
   let t2138 = @simp.rewrite_tac(@list.List([@equal.gsym(face_of_sing())]))
   let t2147 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2138), t2144), t2145), t2146)
-  extreme_point_of_conic_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], conic(s) && extreme_point_of(x, s) → x == vec(0)"), t2147))
+  thm_store.set("EXTREME_POINT_OF_CONIC", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], conic(s) && extreme_point_of(x, s) → x == vec(0)"), t2147))
 }
-
-///|
-let extreme_point_of_conic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_CONIC")
 
 ///|
 /// `EXTREME_POINT_OF_CONIC`
 pub fn extreme_point_of_conic() -> @kernel.Thm {
-  extreme_point_of_conic_c.get()
+  thm_store.get("EXTREME_POINT_OF_CONIC")
 }
 
 ///|
@@ -4274,16 +3956,13 @@ fn step_116() -> Unit raise {
   let t2149 = @simp.asm_simp_tac(@list.List([@misc.hull_inc()]))
   let t2148 = @class.asm_cases_tac(@term_syntax.parse_term("IN((a : Cart[Real, N]), (s : (Cart[Real, N]) -> Bool))"))
   let t2157 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2148), t2149), @tactics.strip_tac), t2151), t2152), t2153), t2154), t2155), t2156)
-  extreme_point_of_convex_hull_insert_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], FINITE(s) && !IN(a, hull(convex, s)) → extreme_point_of(a, hull(convex, INSERT(a, s)))"), t2157))
+  thm_store.set("EXTREME_POINT_OF_CONVEX_HULL_INSERT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], FINITE(s) && !IN(a, hull(convex, s)) → extreme_point_of(a, hull(convex, INSERT(a, s)))"), t2157))
 }
-
-///|
-let extreme_point_of_convex_hull_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_CONVEX_HULL_INSERT")
 
 ///|
 /// `EXTREME_POINT_OF_CONVEX_HULL_INSERT`
 pub fn extreme_point_of_convex_hull_insert() -> @kernel.Thm {
-  extreme_point_of_convex_hull_insert_c.get()
+  thm_store.get("EXTREME_POINT_OF_CONVEX_HULL_INSERT")
 }
 
 ///|
@@ -4462,16 +4141,13 @@ fn step_117() -> Unit raise {
   let t2159 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @convex.conic_hull_explicit()]))
   let t2158 = @simp.simp_tac(@list.List([face_of(), @misc.hull_mono(), @convex.convex_conic_hull()]))
   let t2296 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2158), @tactics.strip_tac), t2159), t2160), t2162), @tactics.strip_tac), t2164), @tactics.strip_tac), t2166), @tactics.strip_tac), t2167), t2219), t2220), t2246), t2247), t2271), @tactics.disch_tac), t2277), t2278), @tactics.ants_tac), t2295)
-  face_of_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, face_of(f, s) && !IN(vec(0), hull(affine, s)) → face_of(hull(conic, f), hull(conic, s))"), t2296))
+  thm_store.set("FACE_OF_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, face_of(f, s) && !IN(vec(0), hull(affine, s)) → face_of(hull(conic, f), hull(conic, s))"), t2296))
 }
-
-///|
-let face_of_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_CONIC_HULL")
 
 ///|
 /// `FACE_OF_CONIC_HULL`
 pub fn face_of_conic_hull() -> @kernel.Thm {
-  face_of_conic_hull_c.get()
+  thm_store.get("FACE_OF_CONIC_HULL")
 }
 
 ///|
@@ -4556,16 +4232,13 @@ fn step_118() -> Unit raise {
   let t2298 = @simp.asm_rewrite_tac(@list.List([]))
   let t2297 = @class.asm_cases_tac(@term_syntax.parse_term("(f : (Cart[Real, N]) -> Bool) == {vec(0)}"))
   let t2360 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2297), t2298), t2299), @tactics.conj_tac), t2359)
-  face_of_conic_hull_rev_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, face_of(f, hull(conic, s)) && !IN(vec(0), hull(affine, s)) → f == {vec(0)} || (∃ f' : (Cart[Real, N]) -> Bool, face_of(f', s) && hull(conic, f') == f)"), t2360))
+  thm_store.set("FACE_OF_CONIC_HULL_REV", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, face_of(f, hull(conic, s)) && !IN(vec(0), hull(affine, s)) → f == {vec(0)} || (∃ f' : (Cart[Real, N]) -> Bool, face_of(f', s) && hull(conic, f') == f)"), t2360))
 }
-
-///|
-let face_of_conic_hull_rev_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_CONIC_HULL_REV")
 
 ///|
 /// `FACE_OF_CONIC_HULL_REV`
 pub fn face_of_conic_hull_rev() -> @kernel.Thm {
-  face_of_conic_hull_rev_c.get()
+  thm_store.get("FACE_OF_CONIC_HULL_REV")
 }
 
 ///|
@@ -4663,16 +4336,13 @@ fn step_119() -> Unit raise {
     })(t2365(x2366))
   })), t2372), t2380), t2381), t2387), t2388), t2389), t2390), t2391), t2392), t2428])
   let t2430 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t2429)
-  extreme_point_of_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], !IN(vec(0), hull(affine, s)) → extreme_point_of(x, hull(conic, s)) == (x == vec(0) && !(s == {}))"), t2430))
+  thm_store.set("EXTREME_POINT_OF_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], !IN(vec(0), hull(affine, s)) → extreme_point_of(x, hull(conic, s)) == (x == vec(0) && !(s == {}))"), t2430))
 }
-
-///|
-let extreme_point_of_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_CONIC_HULL")
 
 ///|
 /// `EXTREME_POINT_OF_CONIC_HULL`
 pub fn extreme_point_of_conic_hull() -> @kernel.Thm {
-  extreme_point_of_conic_hull_c.get()
+  thm_store.get("EXTREME_POINT_OF_CONIC_HULL")
 }
 
 ///|
@@ -4695,16 +4365,13 @@ fn step_120() -> Unit raise {
   let t2440 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t2431), t2437), t2438), t2439])
   let t2443 = @list.List([@tactics.thenl(@class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}")), t2440), t2442, t2441])
   let t2444 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), @tactics.strip_tac), t2443)
-  face_of_conic_hull_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, s)) → face_of(f, hull(conic, s)) == (f == {vec(0)} && !(s == {}) || (∃ f' : (Cart[Real, N]) -> Bool, face_of(f', s) && hull(conic, f') == f))"), t2444))
+  thm_store.set("FACE_OF_CONIC_HULL_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, s)) → face_of(f, hull(conic, s)) == (f == {vec(0)} && !(s == {}) || (∃ f' : (Cart[Real, N]) -> Bool, face_of(f', s) && hull(conic, f') == f))"), t2444))
 }
-
-///|
-let face_of_conic_hull_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_CONIC_HULL_EQ")
 
 ///|
 /// `FACE_OF_CONIC_HULL_EQ`
 pub fn face_of_conic_hull_eq() -> @kernel.Thm {
-  face_of_conic_hull_eq_c.get()
+  thm_store.get("FACE_OF_CONIC_HULL_EQ")
 }
 
 ///|
@@ -4721,16 +4388,13 @@ fn step_121() -> Unit raise {
   let t2453 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@determinants.geom_origin_tac(@term_syntax.parse_term("(a : Cart[Real, N])")), t2445), t2446), t2447), t2448), @tactics.strip_tac), t2449), t2450), t2451), t2452)
   let t2454 = @list.List([@meson.meson_tac(@list.List([extreme_point_in_frontier(), @topology.frontier_cball()])), t2453])
   let t2455 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t2454)
-  extreme_point_of_cball_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ r : Real, ∀ x : Cart[Real, N], extreme_point_of(x, cball((a, r))) == IN(x, sphere((a, r)))"), t2455))
+  thm_store.set("EXTREME_POINT_OF_CBALL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ r : Real, ∀ x : Cart[Real, N], extreme_point_of(x, cball((a, r))) == IN(x, sphere((a, r)))"), t2455))
 }
-
-///|
-let extreme_point_of_cball_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_CBALL")
 
 ///|
 /// `EXTREME_POINT_OF_CBALL`
 pub fn extreme_point_of_cball() -> @kernel.Thm {
-  extreme_point_of_cball_c.get()
+  thm_store.get("EXTREME_POINT_OF_CBALL")
 }
 
 ///|
@@ -4794,16 +4458,13 @@ fn step_122() -> Unit raise {
   let t2459 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(z : Cart[Real, Finite_sum[Unit, N]]) => op_pct(drop(fstcart(z)), sndcart(z))"), t2458, t2457]), @topology.proper_map()))
   let t2456 = @simp.rewrite_tac(@list.List([@convex.conic_hull_as_image()]))
   let t2506 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2456), t2459), t2460), t2466), @tactics.ants_tac), t2467), t2468), t2469), @tactics.strip_tac), t2470), @tactics.conj_tac), t2474), t2476), t2477), t2478), t2479), t2480), t2481), t2482), t2483), t2484), t2486), @tactics.strip_tac), t2490), t2491), t2492), t2499), t2500), t2501), t2502), t2503), t2504), t2505)
-  closed_in_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, compact(t) && !IN(vec(0), t) && SUBSET(t, s) → closed_in(subtopology(euclidean, hull(conic, s)), hull(conic, t))"), t2506))
+  thm_store.set("CLOSED_IN_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, compact(t) && !IN(vec(0), t) && SUBSET(t, s) → closed_in(subtopology(euclidean, hull(conic, s)), hull(conic, t))"), t2506))
 }
-
-///|
-let closed_in_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_IN_CONIC_HULL")
 
 ///|
 /// `CLOSED_IN_CONIC_HULL`
 pub fn closed_in_conic_hull() -> @kernel.Thm {
-  closed_in_conic_hull_c.get()
+  thm_store.get("CLOSED_IN_CONIC_HULL")
 }
 
 ///|
@@ -4815,16 +4476,13 @@ fn step_123() -> Unit raise {
   let t2509 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(UNIV : (Cart[Real, N]) -> Bool)"), t2508]), closed_in_conic_hull()))
   let t2507 = @simp.asm_simp_tac(@list.List([@convex.conic_hull_eq_affine_hull(), @convex.closed_affine_hull()]))
   let t2512 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2507), t2509), t2510), t2511)
-  closed_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, IN(vec(0), relative_interior(s)) || compact(s) && !IN(vec(0), s) → closed(hull(conic, s))"), t2512))
+  thm_store.set("CLOSED_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, IN(vec(0), relative_interior(s)) || compact(s) && !IN(vec(0), s) → closed(hull(conic, s))"), t2512))
 }
-
-///|
-let closed_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_CONIC_HULL")
 
 ///|
 /// `CLOSED_CONIC_HULL`
 pub fn closed_conic_hull() -> @kernel.Thm {
-  closed_conic_hull_c.get()
+  thm_store.get("CLOSED_CONIC_HULL")
 }
 
 ///|
@@ -4842,16 +4500,13 @@ fn step_124() -> Unit raise {
   let t2513 = @term_syntax.parse_term("(c : Real)")
   let t2514 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t2513]))
   let t2523 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@convex.conic(), @topology.closure_sequential()])), @tactics.gen_tac), @tactics.disch_tac), t2514), t2520), t2521), t2522)
-  conic_closure_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, conic(s) → conic(closure(s))"), t2523))
+  thm_store.set("CONIC_CLOSURE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, conic(s) → conic(closure(s))"), t2523))
 }
-
-///|
-let conic_closure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_CLOSURE")
 
 ///|
 /// `CONIC_CLOSURE`
 pub fn conic_closure() -> @kernel.Thm {
-  conic_closure_c.get()
+  thm_store.get("CONIC_CLOSURE")
 }
 
 ///|
@@ -4878,16 +4533,13 @@ fn step_125() -> Unit raise {
   let t2524 = @tactics.conv_tac(@equal.sym_conv)
   let t2541 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_simp_tac(@list.List([@convex.conic_hull_eq_affine_hull(), @convex.closed_affine_hull(), @topology.closure_closed()])), t2524), t2528), t2529), t2530), t2531), t2540])
   let t2542 = @tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t2541)
-  closure_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, IN(vec(0), relative_interior(s)) || bounded(s) && !IN(vec(0), closure(s)) → closure(hull(conic, s)) == hull(conic, closure(s))"), t2542))
+  thm_store.set("CLOSURE_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, IN(vec(0), relative_interior(s)) || bounded(s) && !IN(vec(0), closure(s)) → closure(hull(conic, s)) == hull(conic, closure(s))"), t2542))
 }
-
-///|
-let closure_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSURE_CONIC_HULL")
 
 ///|
 /// `CLOSURE_CONIC_HULL`
 pub fn closure_conic_hull() -> @kernel.Thm {
-  closure_conic_hull_c.get()
+  thm_store.get("CLOSURE_CONIC_HULL")
 }
 
 ///|
@@ -4924,16 +4576,13 @@ fn step_126() -> Unit raise {
     }
   })
   let t2568 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2546), t2549), t2550), t2551), t2552), t2553), @tactics.disch_tac), t2556), t2557), t2558), t2559), t2565), t2566), t2567)
-  open_in_same_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ u : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, conic(u) && open_in(subtopology(euclidean, u), s) → open_in(subtopology(euclidean, u), DELETE(hull(conic, s), vec(0)))"), t2568))
+  thm_store.set("OPEN_IN_SAME_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ u : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, conic(u) && open_in(subtopology(euclidean, u), s) → open_in(subtopology(euclidean, u), DELETE(hull(conic, s), vec(0)))"), t2568))
 }
-
-///|
-let open_in_same_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPEN_IN_SAME_CONIC_HULL")
 
 ///|
 /// `OPEN_IN_SAME_CONIC_HULL`
 pub fn open_in_same_conic_hull() -> @kernel.Thm {
-  open_in_same_conic_hull_c.get()
+  thm_store.get("OPEN_IN_SAME_CONIC_HULL")
 }
 
 ///|
@@ -4943,16 +4592,13 @@ fn step_127() -> Unit raise {
   let t2569 = @term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)")
   let t2570 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(UNIV : (Cart[Real, N]) -> Bool)"), t2569]), open_in_same_conic_hull()))
   let t2572 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2570), t2571)
-  open_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, open(s) → open(DELETE(hull(conic, s), vec(0)))"), t2572))
+  thm_store.set("OPEN_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, open(s) → open(DELETE(hull(conic, s), vec(0)))"), t2572))
 }
-
-///|
-let open_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPEN_CONIC_HULL")
 
 ///|
 /// `OPEN_CONIC_HULL`
 pub fn open_conic_hull() -> @kernel.Thm {
-  open_conic_hull_c.get()
+  thm_store.get("OPEN_CONIC_HULL")
 }
 
 ///|
@@ -5197,16 +4843,13 @@ fn step_128() -> Unit raise {
   let t2574 = @simp.asm_rewrite_tac(@list.List([@convex.conic_hull_empty(), @sets.empty_delete(), @metric.open_in_empty()]))
   let t2573 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t2762 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2573), t2574), t2575), t2576), t2577), t2578), t2761)
-  open_in_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ u : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, open_in(subtopology(euclidean, hull(affine, u)), s) → open_in(subtopology(euclidean, hull(affine, hull(conic, u))), DELETE(hull(conic, s), vec(0)))"), t2762))
+  thm_store.set("OPEN_IN_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ u : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, open_in(subtopology(euclidean, hull(affine, u)), s) → open_in(subtopology(euclidean, hull(affine, hull(conic, u))), DELETE(hull(conic, s), vec(0)))"), t2762))
 }
-
-///|
-let open_in_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPEN_IN_CONIC_HULL")
 
 ///|
 /// `OPEN_IN_CONIC_HULL`
 pub fn open_in_conic_hull() -> @kernel.Thm {
-  open_in_conic_hull_c.get()
+  thm_store.get("OPEN_IN_CONIC_HULL")
 }
 
 ///|
@@ -5250,32 +4893,26 @@ fn step_129() -> Unit raise {
   let t2765 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t2764]))
   let t2763 = @tactics.repeat_tac(@tactics.gen_tac)
   let t2796 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@convex.conic(), @topology.in_interior(), @sets.subset(), @topology.in_ball(), @vectors.dist(), @sets.in_insert()])), t2763), @tactics.strip_tac), t2765), t2766), t2767), t2768), t2769), t2770), t2774), t2775), t2776), t2777), @tactics.disch_tac), t2785), t2786), t2787), t2788), t2789), t2790), t2791), @tactics.conj_tac), t2792), t2793), t2794), t2795)
-  conic_interior_insert_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, conic(s) → conic(INSERT(vec(0), interior(s)))"), t2796))
+  thm_store.set("CONIC_INTERIOR_INSERT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, conic(s) → conic(INSERT(vec(0), interior(s)))"), t2796))
 }
-
-///|
-let conic_interior_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_INTERIOR_INSERT")
 
 ///|
 /// `CONIC_INTERIOR_INSERT`
 pub fn conic_interior_insert() -> @kernel.Thm {
-  conic_interior_insert_c.get()
+  thm_store.get("CONIC_INTERIOR_INSERT")
 }
 
 ///|
 /// CONIC_INTERIOR
 fn step_130() -> Unit raise {
   let t2797 = @meson.meson_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("IN((a : _), (s : (_) -> Bool)) → INSERT(a, s) == s")), conic_interior_insert()]))
-  conic_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, conic(s) && IN(vec(0), interior(s)) → conic(interior(s))"), t2797))
+  thm_store.set("CONIC_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, conic(s) && IN(vec(0), interior(s)) → conic(interior(s))"), t2797))
 }
-
-///|
-let conic_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_INTERIOR")
 
 ///|
 /// `CONIC_INTERIOR`
 pub fn conic_interior() -> @kernel.Thm {
-  conic_interior_c.get()
+  thm_store.get("CONIC_INTERIOR")
 }
 
 ///|
@@ -5337,32 +4974,26 @@ fn step_131() -> Unit raise {
   let t2800 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t2799]))
   let t2798 = @tactics.repeat_tac(@tactics.gen_tac)
   let t2845 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@convex.conic(), @convex.in_relative_interior(), @sets.subset(), @sets.in_inter(), @topology.in_ball(), @vectors.dist(), @sets.in_insert()])), t2798), @tactics.strip_tac), t2800), t2801), t2802), t2803), t2804), t2805), t2812), t2813), t2814), t2815), @tactics.disch_tac), t2823), t2824), @tactics.ants_tac), t2825), t2833), t2834), t2835), t2836), t2837), @tactics.conj_tac), t2838), t2839), t2840), @tactics.conj_tac), t2841), t2842), t2843), t2844)
-  conic_relative_interior_insert_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, conic(s) → conic(INSERT(vec(0), relative_interior(s)))"), t2845))
+  thm_store.set("CONIC_RELATIVE_INTERIOR_INSERT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, conic(s) → conic(INSERT(vec(0), relative_interior(s)))"), t2845))
 }
-
-///|
-let conic_relative_interior_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_RELATIVE_INTERIOR_INSERT")
 
 ///|
 /// `CONIC_RELATIVE_INTERIOR_INSERT`
 pub fn conic_relative_interior_insert() -> @kernel.Thm {
-  conic_relative_interior_insert_c.get()
+  thm_store.get("CONIC_RELATIVE_INTERIOR_INSERT")
 }
 
 ///|
 /// CONIC_RELATIVE_INTERIOR
 fn step_132() -> Unit raise {
   let t2846 = @meson.meson_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("IN((a : _), (s : (_) -> Bool)) → INSERT(a, s) == s")), conic_relative_interior_insert()]))
-  conic_relative_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, conic(s) && IN(vec(0), relative_interior(s)) → conic(relative_interior(s))"), t2846))
+  thm_store.set("CONIC_RELATIVE_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, conic(s) && IN(vec(0), relative_interior(s)) → conic(relative_interior(s))"), t2846))
 }
-
-///|
-let conic_relative_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_RELATIVE_INTERIOR")
 
 ///|
 /// `CONIC_RELATIVE_INTERIOR`
 pub fn conic_relative_interior() -> @kernel.Thm {
-  conic_relative_interior_c.get()
+  thm_store.get("CONIC_RELATIVE_INTERIOR")
 }
 
 ///|
@@ -5375,16 +5006,13 @@ fn step_133() -> Unit raise {
   let t2852 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), (t : (_) -> Bool)) → SUBSET(DELETE(s, (a : _)), t)"))), t2848), t2849), t2851])
   let t2847 = @tactics.match_mp_tac(@convex.relative_interior_maximal())
   let t2853 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2847), @tactics.conj_tac), t2852)
-  conic_hull_relative_interior_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, SUBSET(DELETE(hull(conic, relative_interior(s)), vec(0)), relative_interior(hull(conic, s)))"), t2853))
+  thm_store.set("CONIC_HULL_RELATIVE_INTERIOR_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, SUBSET(DELETE(hull(conic, relative_interior(s)), vec(0)), relative_interior(hull(conic, s)))"), t2853))
 }
-
-///|
-let conic_hull_relative_interior_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_HULL_RELATIVE_INTERIOR_SUBSET")
 
 ///|
 /// `CONIC_HULL_RELATIVE_INTERIOR_SUBSET`
 pub fn conic_hull_relative_interior_subset() -> @kernel.Thm {
-  conic_hull_relative_interior_subset_c.get()
+  thm_store.get("CONIC_HULL_RELATIVE_INTERIOR_SUBSET")
 }
 
 ///|
@@ -5454,16 +5082,13 @@ fn step_134() -> Unit raise {
   let t2855 = @simp.asm_simp_tac(@list.List([@misc.hull_minimal(), @sets.inter_subset()]))
   let t2854 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.subset_antisym_eq())]))
   let t2907 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2854), t2855), t2858), t2859), t2861), t2862), t2906)
-  conic_subset_as_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, conic(c) && !(c == {vec(0)}) && SUBSET(c, hull(conic, s)) → hull(conic, INTER(s, c)) == c"), t2907))
+  thm_store.set("CONIC_SUBSET_AS_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, conic(c) && !(c == {vec(0)}) && SUBSET(c, hull(conic, s)) → hull(conic, INTER(s, c)) == c"), t2907))
 }
-
-///|
-let conic_subset_as_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_SUBSET_AS_CONIC_HULL")
 
 ///|
 /// `CONIC_SUBSET_AS_CONIC_HULL`
 pub fn conic_subset_as_conic_hull() -> @kernel.Thm {
-  conic_subset_as_conic_hull_c.get()
+  thm_store.get("CONIC_SUBSET_AS_CONIC_HULL")
 }
 
 ///|
@@ -5526,16 +5151,13 @@ fn step_135() -> Unit raise {
   let t2909 = @simp.rewrite_tac(@list.List([conic_hull_relative_interior_subset()]))
   let t2908 = @tactics.match_mp_tac(@sets.subset_antisym())
   let t2959 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2908), t2909), t2910), t2911), t2912), t2913), t2917), t2920), t2921), t2922), t2924), @tactics.conj_tac), t2958)
-  relative_interior_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, s)) → relative_interior(hull(conic, s)) == DELETE(hull(conic, relative_interior(s)), vec(0))"), t2959))
+  thm_store.set("RELATIVE_INTERIOR_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, s)) → relative_interior(hull(conic, s)) == DELETE(hull(conic, relative_interior(s)), vec(0))"), t2959))
 }
-
-///|
-let relative_interior_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_INTERIOR_CONIC_HULL")
 
 ///|
 /// `RELATIVE_INTERIOR_CONIC_HULL`
 pub fn relative_interior_conic_hull() -> @kernel.Thm {
-  relative_interior_conic_hull_c.get()
+  thm_store.get("RELATIVE_INTERIOR_CONIC_HULL")
 }
 
 ///|
@@ -5546,16 +5168,13 @@ fn step_136() -> Unit raise {
   let t2961 = @simp.asm_simp_tac(@list.List([relative_interior_conic_hull()]))
   let t2960 = @simp.asm_rewrite_tac(@list.List([@convex.relative_interior_empty(), @convex.conic_hull_empty()]))
   let t2964 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @class.cond_cases_tac), t2960), t2961), t2962), t2963)
-  conic_hull_relative_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, s)) → hull(conic, relative_interior(s)) == (if relative_interior(s) == {} { {} } else { INSERT(vec(0), relative_interior(hull(conic, s))) })"), t2964))
+  thm_store.set("CONIC_HULL_RELATIVE_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, s)) → hull(conic, relative_interior(s)) == (if relative_interior(s) == {} { {} } else { INSERT(vec(0), relative_interior(hull(conic, s))) })"), t2964))
 }
-
-///|
-let conic_hull_relative_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_HULL_RELATIVE_INTERIOR")
 
 ///|
 /// `CONIC_HULL_RELATIVE_INTERIOR`
 pub fn conic_hull_relative_interior() -> @kernel.Thm {
-  conic_hull_relative_interior_c.get()
+  thm_store.get("CONIC_HULL_RELATIVE_INTERIOR")
 }
 
 ///|
@@ -5605,16 +5224,13 @@ fn step_137() -> Unit raise {
   let t2966 = @simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_diff(), @sets.in_delete(), @convex.conic_hull_explicit(), @sets.in_elim_thm()]))
   let t2965 = @simp.asm_rewrite_tac(@list.List([@sets.diff_eq_empty(), @convex.conic_hull_empty()]))
   let t3003 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @class.cond_cases_tac), t2965), t2966), t2967), t2968), t2969), t2973), @tactics.eq_tac), t2975), t2977), @tactics.strip_tac), @tactics.conj_tac), t2979), t2981), t2982), @tactics.strip_tac), t2986), t3002)
-  conic_hull_diff_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, s)) && SUBSET(t, s) → hull(conic, DIFF(s, t)) == (if t == s { {} } else { DIFF(hull(conic, s), DELETE(hull(conic, t), vec(0))) })"), t3003))
+  thm_store.set("CONIC_HULL_DIFF", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, s)) && SUBSET(t, s) → hull(conic, DIFF(s, t)) == (if t == s { {} } else { DIFF(hull(conic, s), DELETE(hull(conic, t), vec(0))) })"), t3003))
 }
-
-///|
-let conic_hull_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_HULL_DIFF")
 
 ///|
 /// `CONIC_HULL_DIFF`
 pub fn conic_hull_diff() -> @kernel.Thm {
-  conic_hull_diff_c.get()
+  thm_store.get("CONIC_HULL_DIFF")
 }
 
 ///|
@@ -5669,16 +5285,13 @@ fn step_138() -> Unit raise {
   let t3005 = @simp.asm_rewrite_tac(@list.List([@convex.conic_hull_empty()]))
   let t3004 = @class.asm_cases_tac(@term_syntax.parse_term("INTER((s : (Cart[Real, N]) -> Bool), (t : (Cart[Real, N]) -> Bool)) == {}"))
   let t3045 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3004), t3005), t3006), t3007), t3008), @tactics.eq_tac), t3009), t3010), t3012), t3013), t3015), t3016), t3017), t3020), t3021), t3026), t3030), t3044)
-  conic_hull_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, UNION(s, t))) → hull(conic, INTER(s, t)) == (if INTER(s, t) == {} { {} } else { INTER(hull(conic, s), hull(conic, t)) })"), t3045))
+  thm_store.set("CONIC_HULL_INTER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, UNION(s, t))) → hull(conic, INTER(s, t)) == (if INTER(s, t) == {} { {} } else { INTER(hull(conic, s), hull(conic, t)) })"), t3045))
 }
-
-///|
-let conic_hull_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_HULL_INTER")
 
 ///|
 /// `CONIC_HULL_INTER`
 pub fn conic_hull_inter() -> @kernel.Thm {
-  conic_hull_inter_c.get()
+  thm_store.get("CONIC_HULL_INTER")
 }
 
 ///|
@@ -5805,16 +5418,13 @@ fn step_139() -> Unit raise {
   let t3047 = @simp.asm_rewrite_tac(@list.List([@convex.conic_hull_empty(), @sets.inter_empty()]))
   let t3046 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t3151 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3046), t3047), t3048), t3049), t3050), @tactics.conj_tac), t3053), t3054), @tactics.conj_tac), t3055), t3057), @tactics.conj_tac), t3059), t3060), t3061), t3062), t3063), t3064), t3066), t3067), t3069), t3070), t3071), t3074), t3075), t3080), t3086), t3095), t3096), t3097), @tactics.conj_tac), t3110), t3113), t3114), t3115), @tactics.conj_tac), t3118), t3125), t3126), t3127), t3131), t3135), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t3136), t3137), t3138), @tactics.conj_tac), t3139), t3140), t3147), t3148), t3149), t3150)
-  inter_conic_hull_subsets_convex_relative_frontier_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, convex(u) && IN(vec(0), relative_interior(u)) && SUBSET(UNION(s, t), relative_frontier(u)) → INTER(hull(conic, s), hull(conic, t)) == (if s == {} || t == {} { {} } else { if INTER(s, t) == {} { {vec(0)} } else { hull(conic, INTER(s, t)) } })"), t3151))
+  thm_store.set("INTER_CONIC_HULL_SUBSETS_CONVEX_RELATIVE_FRONTIER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, convex(u) && IN(vec(0), relative_interior(u)) && SUBSET(UNION(s, t), relative_frontier(u)) → INTER(hull(conic, s), hull(conic, t)) == (if s == {} || t == {} { {} } else { if INTER(s, t) == {} { {vec(0)} } else { hull(conic, INTER(s, t)) } })"), t3151))
 }
-
-///|
-let inter_conic_hull_subsets_convex_relative_frontier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTER_CONIC_HULL_SUBSETS_CONVEX_RELATIVE_FRONTIER")
 
 ///|
 /// `INTER_CONIC_HULL_SUBSETS_CONVEX_RELATIVE_FRONTIER`
 pub fn inter_conic_hull_subsets_convex_relative_frontier() -> @kernel.Thm {
-  inter_conic_hull_subsets_convex_relative_frontier_c.get()
+  thm_store.get("INTER_CONIC_HULL_SUBSETS_CONVEX_RELATIVE_FRONTIER")
 }
 
 ///|
@@ -5888,16 +5498,13 @@ fn step_140() -> Unit raise {
     }
   })
   let t3200 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3155), t3157), t3158), t3159), t3160), t3161), t3199)
-  relative_frontier_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, bounded(s) && !IN(vec(0), hull(affine, s)) → relative_frontier(hull(conic, s)) == (if (∃ a : Cart[Real, N], s == {a}) { {vec(0)} } else { hull(conic, relative_frontier(s)) })"), t3200))
+  thm_store.set("RELATIVE_FRONTIER_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, bounded(s) && !IN(vec(0), hull(affine, s)) → relative_frontier(hull(conic, s)) == (if (∃ a : Cart[Real, N], s == {a}) { {vec(0)} } else { hull(conic, relative_frontier(s)) })"), t3200))
 }
-
-///|
-let relative_frontier_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_FRONTIER_CONIC_HULL")
 
 ///|
 /// `RELATIVE_FRONTIER_CONIC_HULL`
 pub fn relative_frontier_conic_hull() -> @kernel.Thm {
-  relative_frontier_conic_hull_c.get()
+  thm_store.get("RELATIVE_FRONTIER_CONIC_HULL")
 }
 
 ///|
@@ -5912,16 +5519,13 @@ fn step_141() -> Unit raise {
   }))
   let t3201 = @simp.asm_simp_tac(@list.List([relative_frontier_conic_hull()]))
   let t3207 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @class.cond_cases_tac), t3201), t3205), t3206)
-  conic_hull_relative_frontier_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, bounded(s) && !IN(vec(0), hull(affine, s)) → hull(conic, relative_frontier(s)) == (if (∃ a : Cart[Real, N], s == {a}) { {} } else { relative_frontier(hull(conic, s)) })"), t3207))
+  thm_store.set("CONIC_HULL_RELATIVE_FRONTIER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, bounded(s) && !IN(vec(0), hull(affine, s)) → hull(conic, relative_frontier(s)) == (if (∃ a : Cart[Real, N], s == {a}) { {} } else { relative_frontier(hull(conic, s)) })"), t3207))
 }
-
-///|
-let conic_hull_relative_frontier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONIC_HULL_RELATIVE_FRONTIER")
 
 ///|
 /// `CONIC_HULL_RELATIVE_FRONTIER`
 pub fn conic_hull_relative_frontier() -> @kernel.Thm {
-  conic_hull_relative_frontier_c.get()
+  thm_store.get("CONIC_HULL_RELATIVE_FRONTIER")
 }
 
 ///|
@@ -5964,16 +5568,13 @@ fn step_142() -> Unit raise {
   let t3208 = @term_syntax.parse_term("hull(affine, UNION((s : (Cart[Real, N]) -> Bool), (t : (Cart[Real, N]) -> Bool)))")
   let t3209 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(vec : (Num) -> Cart[Real, N])(0)}"), t3208]), @convex.separating_hyperplane_affine_affine()))
   let t3239 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3209), t3210), t3211), t3212), t3213), t3214), t3215), t3218), t3219), t3220), @tactics.strip_tac), t3221), t3222), t3223), t3227), t3228), t3229), t3235), t3236), t3237), t3238)
-  inter_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, UNION(s, t))) → INTER(hull(conic, s), hull(conic, t)) == (if s == {} || t == {} { {} } else { if INTER(s, t) == {} { {vec(0)} } else { hull(conic, INTER(s, t)) } })"), t3239))
+  thm_store.set("INTER_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !IN(vec(0), hull(affine, UNION(s, t))) → INTER(hull(conic, s), hull(conic, t)) == (if s == {} || t == {} { {} } else { if INTER(s, t) == {} { {vec(0)} } else { hull(conic, INTER(s, t)) } })"), t3239))
 }
-
-///|
-let inter_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTER_CONIC_HULL")
 
 ///|
 /// `INTER_CONIC_HULL`
 pub fn inter_conic_hull() -> @kernel.Thm {
-  inter_conic_hull_c.get()
+  thm_store.get("INTER_CONIC_HULL")
 }
 
 ///|
@@ -6011,16 +5612,13 @@ fn step_143() -> Unit raise {
   let t3241 = @simp.asm_rewrite_tac(@list.List([@convex.conic_hull_empty(), @convex.relative_interior_empty(), @sets.not_in_empty()]))
   let t3240 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t3269 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3240), t3241), t3242), t3244), t3245), t3246), t3247), t3248), t3249), @tactics.strip_tac), t3253), t3254), t3255), t3256), t3257), t3258), t3259), @tactics.strip_tac), t3260), t3261), @tactics.conj_tac), t3268)
-  relative_interior_conic_hull_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) → IN(vec(0), relative_interior(hull(conic, s))) == IN(vec(0), relative_interior(s))"), t3269))
+  thm_store.set("RELATIVE_INTERIOR_CONIC_HULL_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) → IN(vec(0), relative_interior(hull(conic, s))) == IN(vec(0), relative_interior(s))"), t3269))
 }
-
-///|
-let relative_interior_conic_hull_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_INTERIOR_CONIC_HULL_0")
 
 ///|
 /// `RELATIVE_INTERIOR_CONIC_HULL_0`
 pub fn relative_interior_conic_hull_0() -> @kernel.Thm {
-  relative_interior_conic_hull_0_c.get()
+  thm_store.get("RELATIVE_INTERIOR_CONIC_HULL_0")
 }
 
 ///|
@@ -6032,16 +5630,13 @@ fn step_144() -> Unit {
 ///|
 /// facet_of
 fn step_145() -> Unit raise {
-  facet_of_c.set(@pair.new_definition(@term_syntax.parse_term("(facet_of : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((f : (Cart[Real, _]) -> Bool), (s : (Cart[Real, _]) -> Bool)) == (face_of(f, s) && !(f == {}) && aff_dim(f) == aff_dim(s) - int_of_num(1))")))
+  thm_store.set("facet_of", @pair.new_definition(@term_syntax.parse_term("(facet_of : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((f : (Cart[Real, _]) -> Bool), (s : (Cart[Real, _]) -> Bool)) == (face_of(f, s) && !(f == {}) && aff_dim(f) == aff_dim(s) - int_of_num(1))")))
 }
-
-///|
-let facet_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("facet_of")
 
 ///|
 /// `facet_of`
 pub fn facet_of() -> @kernel.Thm {
-  facet_of_c.get()
+  thm_store.get("facet_of")
 }
 
 ///|
@@ -6049,64 +5644,52 @@ pub fn facet_of() -> @kernel.Thm {
 fn step_146() -> Unit raise {
   let t3270 = @tactics.conv_tac(@class.taut)
   let t3271 = @tactics.then_tac(@simp.rewrite_tac(@list.List([facet_of(), face_of_empty()])), t3270)
-  facet_of_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, !facet_of(s, {})"), t3271))
+  thm_store.set("FACET_OF_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, !facet_of(s, {})"), t3271))
 }
-
-///|
-let facet_of_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_EMPTY")
 
 ///|
 /// `FACET_OF_EMPTY`
 pub fn facet_of_empty() -> @kernel.Thm {
-  facet_of_empty_c.get()
+  thm_store.get("FACET_OF_EMPTY")
 }
 
 ///|
 /// FACET_OF_REFL
 fn step_147() -> Unit raise {
   let t3272 = @simp.rewrite_tac(@list.List([facet_of(), @int.int_arith(@term_syntax.parse_term("!((x : Int) == x - int_of_num(1))"))]))
-  facet_of_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, !facet_of(s, s)"), t3272))
+  thm_store.set("FACET_OF_REFL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, !facet_of(s, s)"), t3272))
 }
-
-///|
-let facet_of_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_REFL")
 
 ///|
 /// `FACET_OF_REFL`
 pub fn facet_of_refl() -> @kernel.Thm {
-  facet_of_refl_c.get()
+  thm_store.get("FACET_OF_REFL")
 }
 
 ///|
 /// FACET_OF_IMP_FACE_OF
 fn step_148() -> Unit raise {
   let t3273 = @simp.simp_tac(@list.List([facet_of()]))
-  facet_of_imp_face_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, facet_of(f, s) → face_of(f, s)"), t3273))
+  thm_store.set("FACET_OF_IMP_FACE_OF", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, facet_of(f, s) → face_of(f, s)"), t3273))
 }
-
-///|
-let facet_of_imp_face_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_IMP_FACE_OF")
 
 ///|
 /// `FACET_OF_IMP_FACE_OF`
 pub fn facet_of_imp_face_of() -> @kernel.Thm {
-  facet_of_imp_face_of_c.get()
+  thm_store.get("FACET_OF_IMP_FACE_OF")
 }
 
 ///|
 /// FACET_OF_IMP_SUBSET
 fn step_149() -> Unit raise {
   let t3274 = @simp.simp_tac(@list.List([facet_of_imp_face_of(), face_of_imp_subset()]))
-  facet_of_imp_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, facet_of(f, s) → SUBSET(f, s)"), t3274))
+  thm_store.set("FACET_OF_IMP_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, facet_of(f, s) → SUBSET(f, s)"), t3274))
 }
-
-///|
-let facet_of_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_IMP_SUBSET")
 
 ///|
 /// `FACET_OF_IMP_SUBSET`
 pub fn facet_of_imp_subset() -> @kernel.Thm {
-  facet_of_imp_subset_c.get()
+  thm_store.get("FACET_OF_IMP_SUBSET")
 }
 
 ///|
@@ -6114,32 +5697,26 @@ pub fn facet_of_imp_subset() -> @kernel.Thm {
 fn step_150() -> Unit raise {
   let t3275 = @meson.meson_tac(@list.List([@int.int_arith(@term_syntax.parse_term("!((x : Int) - int_of_num(1) == x)"))]))
   let t3276 = @tactics.then_tac(@simp.rewrite_tac(@list.List([facet_of()])), t3275)
-  facet_of_imp_proper_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, facet_of(f, s) → !(f == {}) && !(f == s)"), t3276))
+  thm_store.set("FACET_OF_IMP_PROPER", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, facet_of(f, s) → !(f == {}) && !(f == s)"), t3276))
 }
-
-///|
-let facet_of_imp_proper_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_IMP_PROPER")
 
 ///|
 /// `FACET_OF_IMP_PROPER`
 pub fn facet_of_imp_proper() -> @kernel.Thm {
-  facet_of_imp_proper_c.get()
+  thm_store.get("FACET_OF_IMP_PROPER")
 }
 
 ///|
 /// FACET_OF_TRANSLATION_EQ
 fn step_151() -> Unit raise {
   let t3278 = @tactics.then_tac(@simp.rewrite_tac(@list.List([facet_of()])), (x3277 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x3277))
-  facet_of_translation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, facet_of(IMAGE((x : Cart[Real, N]) => a + x, f), IMAGE((x : Cart[Real, N]) => a + x, s)) == facet_of(f, s)"), t3278))
+  thm_store.set("FACET_OF_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, facet_of(IMAGE((x : Cart[Real, N]) => a + x, f), IMAGE((x : Cart[Real, N]) => a + x, s)) == facet_of(f, s)"), t3278))
 }
-
-///|
-let facet_of_translation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_TRANSLATION_EQ")
 
 ///|
 /// `FACET_OF_TRANSLATION_EQ`
 pub fn facet_of_translation_eq() -> @kernel.Thm {
-  facet_of_translation_eq_c.get()
+  thm_store.get("FACET_OF_TRANSLATION_EQ")
 }
 
 ///|
@@ -6153,16 +5730,13 @@ fn step_152() -> Unit {
 fn step_153() -> Unit raise {
   let t3279 = @determinants.geom_transform_tac(@list.List([]))
   let t3280 = @tactics.then_tac(@simp.rewrite_tac(@list.List([facet_of()])), t3279)
-  facet_of_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ c : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → facet_of(IMAGE(f, c), IMAGE(f, s)) == facet_of(c, s)"), t3280))
+  thm_store.set("FACET_OF_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ c : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → facet_of(IMAGE(f, c), IMAGE(f, s)) == facet_of(c, s)"), t3280))
 }
-
-///|
-let facet_of_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_LINEAR_IMAGE")
 
 ///|
 /// `FACET_OF_LINEAR_IMAGE`
 pub fn facet_of_linear_image() -> @kernel.Thm {
-  facet_of_linear_image_c.get()
+  thm_store.get("FACET_OF_LINEAR_IMAGE")
 }
 
 ///|
@@ -6175,32 +5749,26 @@ fn step_154() -> Unit raise {
 /// HYPERPLANE_FACET_OF_HALFSPACE_LE
 fn step_155() -> Unit raise {
   let t3281 = @simp.simp_tac(@list.List([facet_of(), hyperplane_face_of_halfspace_le(), @vectors.hyperplane_eq_empty(), @convex.aff_dim_hyperplane(), @convex.aff_dim_halfspace_le()]))
-  hyperplane_facet_of_halfspace_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, !(a == vec(0)) → facet_of({(x : Cart[Real, N]) | dot(a, x) == b}, {(x : Cart[Real, N]) | dot(a, x) <= b})"), t3281))
+  thm_store.set("HYPERPLANE_FACET_OF_HALFSPACE_LE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, !(a == vec(0)) → facet_of({(x : Cart[Real, N]) | dot(a, x) == b}, {(x : Cart[Real, N]) | dot(a, x) <= b})"), t3281))
 }
-
-///|
-let hyperplane_facet_of_halfspace_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_FACET_OF_HALFSPACE_LE")
 
 ///|
 /// `HYPERPLANE_FACET_OF_HALFSPACE_LE`
 pub fn hyperplane_facet_of_halfspace_le() -> @kernel.Thm {
-  hyperplane_facet_of_halfspace_le_c.get()
+  thm_store.get("HYPERPLANE_FACET_OF_HALFSPACE_LE")
 }
 
 ///|
 /// HYPERPLANE_FACET_OF_HALFSPACE_GE
 fn step_156() -> Unit raise {
   let t3282 = @simp.simp_tac(@list.List([facet_of(), hyperplane_face_of_halfspace_ge(), @vectors.hyperplane_eq_empty(), @convex.aff_dim_hyperplane(), @convex.aff_dim_halfspace_ge()]))
-  hyperplane_facet_of_halfspace_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, !(a == vec(0)) → facet_of({(x : Cart[Real, N]) | dot(a, x) == b}, {(x : Cart[Real, N]) | dot(a, x) >= b})"), t3282))
+  thm_store.set("HYPERPLANE_FACET_OF_HALFSPACE_GE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, !(a == vec(0)) → facet_of({(x : Cart[Real, N]) | dot(a, x) == b}, {(x : Cart[Real, N]) | dot(a, x) >= b})"), t3282))
 }
-
-///|
-let hyperplane_facet_of_halfspace_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPERPLANE_FACET_OF_HALFSPACE_GE")
 
 ///|
 /// `HYPERPLANE_FACET_OF_HALFSPACE_GE`
 pub fn hyperplane_facet_of_halfspace_ge() -> @kernel.Thm {
-  hyperplane_facet_of_halfspace_ge_c.get()
+  thm_store.get("HYPERPLANE_FACET_OF_HALFSPACE_GE")
 }
 
 ///|
@@ -6230,16 +5798,13 @@ fn step_157() -> Unit raise {
   let t3284 = @simp.simp_tac(@list.List([@convex.aff_dim_halfspace_le(), facet_of(), face_of_halfspace_le()]))
   let t3283 = @simp.asm_simp_tac(@list.List([hyperplane_facet_of_halfspace_le()]))
   let t3302 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t3283), t3284), t3285), t3286), t3301)
-  facet_of_halfspace_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, facet_of(f, {(x : Cart[Real, N]) | dot(a, x) <= b}) == (!(a == vec(0)) && f == {(x : Cart[Real, N]) | dot(a, x) == b})"), t3302))
+  thm_store.set("FACET_OF_HALFSPACE_LE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, facet_of(f, {(x : Cart[Real, N]) | dot(a, x) <= b}) == (!(a == vec(0)) && f == {(x : Cart[Real, N]) | dot(a, x) == b})"), t3302))
 }
-
-///|
-let facet_of_halfspace_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_HALFSPACE_LE")
 
 ///|
 /// `FACET_OF_HALFSPACE_LE`
 pub fn facet_of_halfspace_le() -> @kernel.Thm {
-  facet_of_halfspace_le_c.get()
+  thm_store.get("FACET_OF_HALFSPACE_LE")
 }
 
 ///|
@@ -6250,16 +5815,13 @@ fn step_158() -> Unit raise {
   let t3304 = @term_syntax.parse_term("-(a : Cart[Real, N])")
   let t3305 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Cart[Real, N]) -> Bool)"), t3304, t3303]), facet_of_halfspace_le()))
   let t3307 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3305), t3306)
-  facet_of_halfspace_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, facet_of(f, {(x : Cart[Real, N]) | dot(a, x) >= b}) == (!(a == vec(0)) && f == {(x : Cart[Real, N]) | dot(a, x) == b})"), t3307))
+  thm_store.set("FACET_OF_HALFSPACE_GE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Real, facet_of(f, {(x : Cart[Real, N]) | dot(a, x) >= b}) == (!(a == vec(0)) && f == {(x : Cart[Real, N]) | dot(a, x) == b})"), t3307))
 }
-
-///|
-let facet_of_halfspace_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_HALFSPACE_GE")
 
 ///|
 /// `FACET_OF_HALFSPACE_GE`
 pub fn facet_of_halfspace_ge() -> @kernel.Thm {
-  facet_of_halfspace_ge_c.get()
+  thm_store.get("FACET_OF_HALFSPACE_GE")
 }
 
 ///|
@@ -6317,16 +5879,13 @@ fn step_159() -> Unit raise {
   })
   let t3308 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3352 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([facet_of()])), t3308), t3312), t3314), t3315), @tactics.disch_tac), t3317), t3318), @tactics.ants_tac), t3323), t3326), @tactics.ants_tac), t3328), t3329), t3330), t3336), t3337), t3344), t3345), @tactics.conj_tac), t3346), t3347), @tactics.conj_tac), t3348), t3349), t3350), t3351)
-  exposed_facet_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) && facet_of(t, s) → exposed_face_of(t, s)"), t3352))
+  thm_store.set("EXPOSED_FACET_OF", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) && facet_of(t, s) → exposed_face_of(t, s)"), t3352))
 }
-
-///|
-let exposed_facet_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACET_OF")
 
 ///|
 /// `EXPOSED_FACET_OF`
 pub fn exposed_facet_of() -> @kernel.Thm {
-  exposed_facet_of_c.get()
+  thm_store.get("EXPOSED_FACET_OF")
 }
 
 ///|
@@ -6382,16 +5941,13 @@ fn step_160() -> Unit raise {
   let t3358 = @list.List([@meson.asm_meson_tac(@list.List([@convex.relative_interior_eq_empty(), facet_of_empty()])), t3357])
   let t3353 = @class.asm_cases_tac(@term_syntax.parse_term("relative_interior((s : (Cart[Real, N]) -> Bool)) == {}"))
   let t3396 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3353), t3358), t3359), t3360), t3361), t3362), t3364), t3365), @tactics.ants_tac), t3370), t3374), t3379), @class.cond_cases_tac), t3380), t3381), t3382), t3383), t3384), t3385), t3386), t3387), t3388), t3389), @tactics.ap_thm_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t3390), @class.cond_cases_tac), t3391), t3392), t3393), t3394), @tactics.conj_tac), @list.List([@tactics.all_tac, @int.int_arith_tac])), t3395)
-  open_in_relative_frontier_interior_facet_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, convex(s) && facet_of(f, s) → open_in(subtopology(euclidean, relative_frontier(s)), relative_interior(f))"), t3396))
+  thm_store.set("OPEN_IN_RELATIVE_FRONTIER_INTERIOR_FACET", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, convex(s) && facet_of(f, s) → open_in(subtopology(euclidean, relative_frontier(s)), relative_interior(f))"), t3396))
 }
-
-///|
-let open_in_relative_frontier_interior_facet_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPEN_IN_RELATIVE_FRONTIER_INTERIOR_FACET")
 
 ///|
 /// `OPEN_IN_RELATIVE_FRONTIER_INTERIOR_FACET`
 pub fn open_in_relative_frontier_interior_facet() -> @kernel.Thm {
-  open_in_relative_frontier_interior_facet_c.get()
+  thm_store.get("OPEN_IN_RELATIVE_FRONTIER_INTERIOR_FACET")
 }
 
 ///|
@@ -6459,16 +6015,13 @@ fn step_161() -> Unit raise {
     })(t3400(x3401))
   })
   let t3448 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3402), t3403), @tactics.strip_tac), t3404), t3409), t3413), t3447)
-  closed_extreme_points_2d_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, closed(s) && convex(s) && aff_dim(s) <= int_of_num(2) → closed({(x : Cart[Real, N]) | extreme_point_of(x, s)})"), t3448))
+  thm_store.set("CLOSED_EXTREME_POINTS_2D", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, closed(s) && convex(s) && aff_dim(s) <= int_of_num(2) → closed({(x : Cart[Real, N]) | extreme_point_of(x, s)})"), t3448))
 }
-
-///|
-let closed_extreme_points_2d_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_EXTREME_POINTS_2D")
 
 ///|
 /// `CLOSED_EXTREME_POINTS_2D`
 pub fn closed_extreme_points_2d() -> @kernel.Thm {
-  closed_extreme_points_2d_c.get()
+  thm_store.get("CLOSED_EXTREME_POINTS_2D")
 }
 
 ///|
@@ -6480,32 +6033,26 @@ fn step_162() -> Unit {
 ///|
 /// edge_of
 fn step_163() -> Unit raise {
-  edge_of_c.set(@pair.new_definition(@term_syntax.parse_term("(edge_of : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((e : (Cart[Real, _]) -> Bool), (s : (Cart[Real, _]) -> Bool)) == (face_of(e, s) && aff_dim(e) == int_of_num(1))")))
+  thm_store.set("edge_of", @pair.new_definition(@term_syntax.parse_term("(edge_of : ((Cart[Real, _]) -> Bool, (Cart[Real, _]) -> Bool) -> Bool)((e : (Cart[Real, _]) -> Bool), (s : (Cart[Real, _]) -> Bool)) == (face_of(e, s) && aff_dim(e) == int_of_num(1))")))
 }
-
-///|
-let edge_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edge_of")
 
 ///|
 /// `edge_of`
 pub fn edge_of() -> @kernel.Thm {
-  edge_of_c.get()
+  thm_store.get("edge_of")
 }
 
 ///|
 /// EDGE_OF_TRANSLATION_EQ
 fn step_164() -> Unit raise {
   let t3450 = @tactics.then_tac(@simp.rewrite_tac(@list.List([edge_of()])), (x3449 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x3449))
-  edge_of_translation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, edge_of(IMAGE((x : Cart[Real, N]) => a + x, f), IMAGE((x : Cart[Real, N]) => a + x, s)) == edge_of(f, s)"), t3450))
+  thm_store.set("EDGE_OF_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, edge_of(IMAGE((x : Cart[Real, N]) => a + x, f), IMAGE((x : Cart[Real, N]) => a + x, s)) == edge_of(f, s)"), t3450))
 }
-
-///|
-let edge_of_translation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDGE_OF_TRANSLATION_EQ")
 
 ///|
 /// `EDGE_OF_TRANSLATION_EQ`
 pub fn edge_of_translation_eq() -> @kernel.Thm {
-  edge_of_translation_eq_c.get()
+  thm_store.get("EDGE_OF_TRANSLATION_EQ")
 }
 
 ///|
@@ -6519,16 +6066,13 @@ fn step_165() -> Unit {
 fn step_166() -> Unit raise {
   let t3451 = @determinants.geom_transform_tac(@list.List([]))
   let t3452 = @tactics.then_tac(@simp.rewrite_tac(@list.List([edge_of()])), t3451)
-  edge_of_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ c : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → edge_of(IMAGE(f, c), IMAGE(f, s)) == edge_of(c, s)"), t3452))
+  thm_store.set("EDGE_OF_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ c : (Cart[Real, M]) -> Bool, ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → edge_of(IMAGE(f, c), IMAGE(f, s)) == edge_of(c, s)"), t3452))
 }
-
-///|
-let edge_of_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDGE_OF_LINEAR_IMAGE")
 
 ///|
 /// `EDGE_OF_LINEAR_IMAGE`
 pub fn edge_of_linear_image() -> @kernel.Thm {
-  edge_of_linear_image_c.get()
+  thm_store.get("EDGE_OF_LINEAR_IMAGE")
 }
 
 ///|
@@ -6541,16 +6085,13 @@ fn step_167() -> Unit raise {
 /// EDGE_OF_IMP_SUBSET
 fn step_168() -> Unit raise {
   let t3453 = @simp.simp_tac(@list.List([edge_of(), face_of()]))
-  edge_of_imp_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, edge_of(s, t) → SUBSET(s, t)"), t3453))
+  thm_store.set("EDGE_OF_IMP_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, edge_of(s, t) → SUBSET(s, t)"), t3453))
 }
-
-///|
-let edge_of_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDGE_OF_IMP_SUBSET")
 
 ///|
 /// `EDGE_OF_IMP_SUBSET`
 pub fn edge_of_imp_subset() -> @kernel.Thm {
-  edge_of_imp_subset_c.get()
+  thm_store.get("EDGE_OF_IMP_SUBSET")
 }
 
 ///|
@@ -6600,16 +6141,13 @@ fn step_169() -> Unit raise {
   let t3454 = @term_syntax.parse_term("(vec : (Num) -> Cart[Real, N])(0)")
   let t3455 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t3454]), @topology.distance_attains_sup()))
   let t3491 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3455), t3456), t3457), t3458), @tactics.strip_tac), t3459), t3461), t3462), t3465), t3466), t3467), t3468), t3469), t3470), t3471), t3472), t3473), @tactics.conj_tac), @tactics.disch_tac), t3483), t3484), t3485), t3486), t3487), t3489), t3490)
-  extreme_point_exists_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, compact(s) && convex(s) && !(s == {}) → (∃ x : Cart[Real, N], extreme_point_of(x, s))"), t3491))
+  thm_store.set("EXTREME_POINT_EXISTS_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, compact(s) && convex(s) && !(s == {}) → (∃ x : Cart[Real, N], extreme_point_of(x, s))"), t3491))
 }
-
-///|
-let extreme_point_exists_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_EXISTS_CONVEX")
 
 ///|
 /// `EXTREME_POINT_EXISTS_CONVEX`
 pub fn extreme_point_exists_convex() -> @kernel.Thm {
-  extreme_point_exists_convex_c.get()
+  thm_store.get("EXTREME_POINT_EXISTS_CONVEX")
 }
 
 ///|
@@ -6680,16 +6218,13 @@ fn step_170() -> Unit raise {
   let t3492 = @simp.rewrite_tac(@list.List([@convex.convex_hull_empty(), @topology.closure_empty()]))
   let t3493 = @list.List([@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([extreme_point_of(), @sets.not_in_empty(), @sets.empty_gspec()])), t3492), @tactics.all_tac])
   let t3553 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))), t3493), @tactics.strip_tac), t3494), @tactics.conj_tac), t3498), t3499), t3500), @tactics.disch_tac), t3501), @tactics.disch_tac), t3503), t3504), t3505), t3507), t3508), t3510), t3511), t3512), t3513), t3516), t3522), t3526), t3552)
-  krein_milman_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) && compact(s) → s == closure(hull(convex, {(x : Cart[Real, N]) | extreme_point_of(x, s)}))"), t3553))
+  thm_store.set("KREIN_MILMAN", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) && compact(s) → s == closure(hull(convex, {(x : Cart[Real, N]) | extreme_point_of(x, s)}))"), t3553))
 }
-
-///|
-let krein_milman_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("KREIN_MILMAN")
 
 ///|
 /// `KREIN_MILMAN`
 pub fn krein_milman() -> @kernel.Thm {
-  krein_milman_c.get()
+  thm_store.get("KREIN_MILMAN")
 }
 
 ///|
@@ -6809,16 +6344,13 @@ fn step_171() -> Unit raise {
       s3555(x3556)
     }
   }), t3625), t3626), t3627), @tactics.conj_tac), t3644)
-  krein_milman_minkowski_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) && compact(s) → s == hull(convex, {(x : Cart[Real, N]) | extreme_point_of(x, s)})"), t3645))
+  thm_store.set("KREIN_MILMAN_MINKOWSKI", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, convex(s) && compact(s) → s == hull(convex, {(x : Cart[Real, N]) | extreme_point_of(x, s)})"), t3645))
 }
-
-///|
-let krein_milman_minkowski_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("KREIN_MILMAN_MINKOWSKI")
 
 ///|
 /// `KREIN_MILMAN_MINKOWSKI`
 pub fn krein_milman_minkowski() -> @kernel.Thm {
-  krein_milman_minkowski_c.get()
+  thm_store.get("KREIN_MILMAN_MINKOWSKI")
 }
 
 ///|
@@ -6834,32 +6366,26 @@ fn step_172() -> Unit raise {
   let t3646 = @simp.rewrite_tac(@list.List([@misc.hull_subset(), extreme_points_of_convex_hull()]))
   let t3654 = @list.List([@tactics.then_tac(@simp.expand_tac("s"), t3646), t3653])
   let t3655 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), @tactics.strip_tac), t3654)
-  krein_milman_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ e : (Cart[Real, N]) -> Bool, compact(s) && convex(s) → (hull(convex, e) == s) == (SUBSET(e, s) && SUBSET({(x : Cart[Real, N]) | extreme_point_of(x, s)}, e))"), t3655))
+  thm_store.set("KREIN_MILMAN_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ e : (Cart[Real, N]) -> Bool, compact(s) && convex(s) → (hull(convex, e) == s) == (SUBSET(e, s) && SUBSET({(x : Cart[Real, N]) | extreme_point_of(x, s)}, e))"), t3655))
 }
-
-///|
-let krein_milman_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("KREIN_MILMAN_EQ")
 
 ///|
 /// `KREIN_MILMAN_EQ`
 pub fn krein_milman_eq() -> @kernel.Thm {
-  krein_milman_eq_c.get()
+  thm_store.get("KREIN_MILMAN_EQ")
 }
 
 ///|
 /// KREIN_MILMAN_POLYTOPE
 fn step_173() -> Unit raise {
   let t3656 = @simp.simp_tac(@list.List([krein_milman_minkowski(), @convex.convex_convex_hull(), @convex.compact_convex_hull(), @topology.finite_imp_compact()]))
-  krein_milman_polytope_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, FINITE(s) → hull(convex, s) == hull(convex, {(x : Cart[Real, _]) | extreme_point_of(x, hull(convex, s))})"), t3656))
+  thm_store.set("KREIN_MILMAN_POLYTOPE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, FINITE(s) → hull(convex, s) == hull(convex, {(x : Cart[Real, _]) | extreme_point_of(x, hull(convex, s))})"), t3656))
 }
-
-///|
-let krein_milman_polytope_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("KREIN_MILMAN_POLYTOPE")
 
 ///|
 /// `KREIN_MILMAN_POLYTOPE`
 pub fn krein_milman_polytope() -> @kernel.Thm {
-  krein_milman_polytope_c.get()
+  thm_store.get("KREIN_MILMAN_POLYTOPE")
 }
 
 ///|
@@ -6880,16 +6406,13 @@ fn step_174() -> Unit raise {
     })(((x3661 : @kernel.Thm) => @bool.spec(t3660, x3661))(x3662))
   })
   let t3669 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3663), t3664), t3665), t3666), t3667), t3668)
-  extreme_points_of_convex_hull_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, compact(s) && (∀ t : (Cart[Real, N]) -> Bool, PSUBSET(t, s) → !(hull(convex, t) == hull(convex, s))) → {(x : Cart[Real, N]) | extreme_point_of(x, hull(convex, s))} == s"), t3669))
+  thm_store.set("EXTREME_POINTS_OF_CONVEX_HULL_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, compact(s) && (∀ t : (Cart[Real, N]) -> Bool, PSUBSET(t, s) → !(hull(convex, t) == hull(convex, s))) → {(x : Cart[Real, N]) | extreme_point_of(x, hull(convex, s))} == s"), t3669))
 }
-
-///|
-let extreme_points_of_convex_hull_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINTS_OF_CONVEX_HULL_EQ")
 
 ///|
 /// `EXTREME_POINTS_OF_CONVEX_HULL_EQ`
 pub fn extreme_points_of_convex_hull_eq() -> @kernel.Thm {
-  extreme_points_of_convex_hull_eq_c.get()
+  thm_store.get("EXTREME_POINTS_OF_CONVEX_HULL_EQ")
 }
 
 ///|
@@ -6906,16 +6429,13 @@ fn step_175() -> Unit raise {
     })(t3673(x3674))
   })
   let t3677 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3675), t3676)
-  extreme_point_of_convex_hull_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], compact(s) && (∀ t : (Cart[Real, N]) -> Bool, PSUBSET(t, s) → !(hull(convex, t) == hull(convex, s))) → extreme_point_of(x, hull(convex, s)) == IN(x, s)"), t3677))
+  thm_store.set("EXTREME_POINT_OF_CONVEX_HULL_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], compact(s) && (∀ t : (Cart[Real, N]) -> Bool, PSUBSET(t, s) → !(hull(convex, t) == hull(convex, s))) → extreme_point_of(x, hull(convex, s)) == IN(x, s)"), t3677))
 }
-
-///|
-let extreme_point_of_convex_hull_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_CONVEX_HULL_EQ")
 
 ///|
 /// `EXTREME_POINT_OF_CONVEX_HULL_EQ`
 pub fn extreme_point_of_convex_hull_eq() -> @kernel.Thm {
-  extreme_point_of_convex_hull_eq_c.get()
+  thm_store.get("EXTREME_POINT_OF_CONVEX_HULL_EQ")
 }
 
 ///|
@@ -6954,16 +6474,13 @@ fn step_176() -> Unit raise {
   let t3679 = @simp.asm_rewrite_tac(@list.List([@sets.psubset_alt()]))
   let t3678 = @tactics.match_mp_tac(extreme_point_of_convex_hull_eq())
   let t3705 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3678), t3679), t3680), t3686), @tactics.disch_tac), t3693), t3694), t3698), t3699), t3700), t3701), @tactics.conj_tac), t3704)
-  extreme_point_of_convex_hull_convex_independent_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], compact(s) && (∀ a : Cart[Real, N], IN(a, s) → !IN(a, hull(convex, DELETE(s, a)))) → extreme_point_of(x, hull(convex, s)) == IN(x, s)"), t3705))
+  thm_store.set("EXTREME_POINT_OF_CONVEX_HULL_CONVEX_INDEPENDENT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], compact(s) && (∀ a : Cart[Real, N], IN(a, s) → !IN(a, hull(convex, DELETE(s, a)))) → extreme_point_of(x, hull(convex, s)) == IN(x, s)"), t3705))
 }
-
-///|
-let extreme_point_of_convex_hull_convex_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_CONVEX_HULL_CONVEX_INDEPENDENT")
 
 ///|
 /// `EXTREME_POINT_OF_CONVEX_HULL_CONVEX_INDEPENDENT`
 pub fn extreme_point_of_convex_hull_convex_independent() -> @kernel.Thm {
-  extreme_point_of_convex_hull_convex_independent_c.get()
+  thm_store.get("EXTREME_POINT_OF_CONVEX_HULL_CONVEX_INDEPENDENT")
 }
 
 ///|
@@ -6987,32 +6504,26 @@ fn step_177() -> Unit raise {
   let t3707 = @simp.asm_simp_tac(@list.List([@convex.affine_independent_imp_finite(), @topology.finite_imp_compact()]))
   let t3706 = @tactics.match_mp_tac(extreme_point_of_convex_hull_convex_independent())
   let t3718 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3706), t3707), t3716), t3717)
-  extreme_point_of_convex_hull_affine_independent_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ x : Cart[Real, _], !affine_dependent(s) → extreme_point_of(x, hull(convex, s)) == IN(x, s)"), t3718))
+  thm_store.set("EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ x : Cart[Real, _], !affine_dependent(s) → extreme_point_of(x, hull(convex, s)) == IN(x, s)"), t3718))
 }
-
-///|
-let extreme_point_of_convex_hull_affine_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT")
 
 ///|
 /// `EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT`
 pub fn extreme_point_of_convex_hull_affine_independent() -> @kernel.Thm {
-  extreme_point_of_convex_hull_affine_independent_c.get()
+  thm_store.get("EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT")
 }
 
 ///|
 /// EXTREME_POINTS_OF_CONVEX_HULL_AFFINE_INDEPENDENT
 fn step_178() -> Unit raise {
   let t3719 = @simp.simp_tac(@list.List([@sets.extension(), @sets.in_elim_thm(), extreme_point_of_convex_hull_affine_independent()]))
-  extreme_points_of_convex_hull_affine_independent_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, !affine_dependent(s) → {(x : Cart[Real, N]) | extreme_point_of(x, hull(convex, s))} == s"), t3719))
+  thm_store.set("EXTREME_POINTS_OF_CONVEX_HULL_AFFINE_INDEPENDENT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, !affine_dependent(s) → {(x : Cart[Real, N]) | extreme_point_of(x, hull(convex, s))} == s"), t3719))
 }
-
-///|
-let extreme_points_of_convex_hull_affine_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINTS_OF_CONVEX_HULL_AFFINE_INDEPENDENT")
 
 ///|
 /// `EXTREME_POINTS_OF_CONVEX_HULL_AFFINE_INDEPENDENT`
 pub fn extreme_points_of_convex_hull_affine_independent() -> @kernel.Thm {
-  extreme_points_of_convex_hull_affine_independent_c.get()
+  thm_store.get("EXTREME_POINTS_OF_CONVEX_HULL_AFFINE_INDEPENDENT")
 }
 
 ///|
@@ -7021,16 +6532,13 @@ fn step_179() -> Unit raise {
   let t3721 = @meson.asm_meson_tac(@list.List([extreme_point_of_convex_hull_affine_independent()]))
   let t3720 = @simp.rewrite_tac(@list.List([@sets.extension()]))
   let t3722 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3720), t3721)
-  simplex_vertices_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !affine_dependent(s) && !affine_dependent(t) && hull(convex, s) == hull(convex, t) → s == t"), t3722))
+  thm_store.set("SIMPLEX_VERTICES_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !affine_dependent(s) && !affine_dependent(t) && hull(convex, s) == hull(convex, t) → s == t"), t3722))
 }
-
-///|
-let simplex_vertices_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_VERTICES_UNIQUE")
 
 ///|
 /// `SIMPLEX_VERTICES_UNIQUE`
 pub fn simplex_vertices_unique() -> @kernel.Thm {
-  simplex_vertices_unique_c.get()
+  thm_store.get("SIMPLEX_VERTICES_UNIQUE")
 }
 
 ///|
@@ -7038,32 +6546,26 @@ pub fn simplex_vertices_unique() -> @kernel.Thm {
 fn step_180() -> Unit raise {
   let t3723 = @simp.simp_tac(@list.List([extreme_point_of_convex_hull_affine_independent(), @convex.affine_independent_2()]))
   let t3724 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("((x : _) == (a : _) || x == (b : _)) == IN(x, {a, b})"))])), t3723)
-  extreme_point_of_convex_hull_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ x : Cart[Real, _], extreme_point_of(x, hull(convex, {a, b})) == (x == a || x == b)"), t3724))
+  thm_store.set("EXTREME_POINT_OF_CONVEX_HULL_2", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ x : Cart[Real, _], extreme_point_of(x, hull(convex, {a, b})) == (x == a || x == b)"), t3724))
 }
-
-///|
-let extreme_point_of_convex_hull_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_CONVEX_HULL_2")
 
 ///|
 /// `EXTREME_POINT_OF_CONVEX_HULL_2`
 pub fn extreme_point_of_convex_hull_2() -> @kernel.Thm {
-  extreme_point_of_convex_hull_2_c.get()
+  thm_store.get("EXTREME_POINT_OF_CONVEX_HULL_2")
 }
 
 ///|
 /// EXTREME_POINT_OF_SEGMENT
 fn step_181() -> Unit raise {
   let t3725 = @simp.rewrite_tac(@list.List([@convex.segment_convex_hull(), extreme_point_of_convex_hull_2()]))
-  extreme_point_of_segment_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ x : Cart[Real, N], extreme_point_of(x, segment([(a, b)])) == (x == a || x == b)"), t3725))
+  thm_store.set("EXTREME_POINT_OF_SEGMENT", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ x : Cart[Real, N], extreme_point_of(x, segment([(a, b)])) == (x == a || x == b)"), t3725))
 }
-
-///|
-let extreme_point_of_segment_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_SEGMENT")
 
 ///|
 /// `EXTREME_POINT_OF_SEGMENT`
 pub fn extreme_point_of_segment() -> @kernel.Thm {
-  extreme_point_of_segment_c.get()
+  thm_store.get("EXTREME_POINT_OF_SEGMENT")
 }
 
 ///|
@@ -7077,16 +6579,13 @@ fn step_182() -> Unit raise {
   let t3727 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_elim_thm()]))
   let t3726 = @tactics.exists_tac(@term_syntax.parse_term("{(x : Cart[Real, N]) | extreme_point_of(x, (t : (Cart[Real, N]) -> Bool))}"))
   let t3733 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3726), t3727), @tactics.conj_tac), t3732)
-  face_of_convex_hull_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, compact(s) && face_of(t, hull(convex, s)) → (∃ s' : (Cart[Real, N]) -> Bool, SUBSET(s', s) && t == hull(convex, s'))"), t3733))
+  thm_store.set("FACE_OF_CONVEX_HULL_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, compact(s) && face_of(t, hull(convex, s)) → (∃ s' : (Cart[Real, N]) -> Bool, SUBSET(s', s) && t == hull(convex, s'))"), t3733))
 }
-
-///|
-let face_of_convex_hull_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_CONVEX_HULL_SUBSET")
 
 ///|
 /// `FACE_OF_CONVEX_HULL_SUBSET`
 pub fn face_of_convex_hull_subset() -> @kernel.Thm {
-  face_of_convex_hull_subset_c.get()
+  thm_store.get("FACE_OF_CONVEX_HULL_SUBSET")
 }
 
 ///|
@@ -7103,16 +6602,13 @@ fn step_183() -> Unit raise {
   let t3742 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @simp.asm_rewrite_tac(@list.List([]))), t3734), t3735), t3736), t3737), t3738), t3739), t3740), t3741)
   let t3743 = @list.List([@meson.asm_meson_tac(@list.List([@convex.affine_independent_imp_finite(), @topology.finite_imp_compact(), face_of_convex_hull_subset()])), t3742])
   let t3744 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t3743)
-  face_of_convex_hull_affine_independent_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !affine_dependent(s) → face_of(t, hull(convex, s)) == (∃ c : (Cart[Real, N]) -> Bool, SUBSET(c, s) && t == hull(convex, c))"), t3744))
+  thm_store.set("FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !affine_dependent(s) → face_of(t, hull(convex, s)) == (∃ c : (Cart[Real, N]) -> Bool, SUBSET(c, s) && t == hull(convex, c))"), t3744))
 }
-
-///|
-let face_of_convex_hull_affine_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT")
 
 ///|
 /// `FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT`
 pub fn face_of_convex_hull_affine_independent() -> @kernel.Thm {
-  face_of_convex_hull_affine_independent_c.get()
+  thm_store.get("FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT")
 }
 
 ///|
@@ -7232,16 +6728,13 @@ fn step_184() -> Unit raise {
   let t3746 = @simp.rewrite_tac(@list.List([@convex.aff_dim_convex_hull()]))
   let t3745 = @simp.asm_simp_tac(@list.List([facet_of(), face_of_convex_hull_affine_independent()]))
   let t3828 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3745), t3746), @tactics.eq_tac), t3827)
-  facet_of_convex_hull_affine_independent_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !affine_dependent(s) → facet_of(t, hull(convex, s)) == (!(t == {}) && (∃ u : Cart[Real, N], IN(u, s) && t == hull(convex, DELETE(s, u))))"), t3828))
+  thm_store.set("FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !affine_dependent(s) → facet_of(t, hull(convex, s)) == (!(t == {}) && (∃ u : Cart[Real, N], IN(u, s) && t == hull(convex, DELETE(s, u))))"), t3828))
 }
-
-///|
-let facet_of_convex_hull_affine_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT")
 
 ///|
 /// `FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT`
 pub fn facet_of_convex_hull_affine_independent() -> @kernel.Thm {
-  facet_of_convex_hull_affine_independent_c.get()
+  thm_store.get("FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT")
 }
 
 ///|
@@ -7270,16 +6763,13 @@ fn step_185() -> Unit raise {
   let t3830 = @simp.rewrite_tac(@list.List([@theorems.right_and_exists_thm()]))
   let t3829 = @simp.asm_simp_tac(@list.List([facet_of_convex_hull_affine_independent()]))
   let t3848 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3829), t3830), @tactics.ap_term_tac), t3832), t3833), t3834), t3835), t3836), t3837), t3841), t3847)
-  facet_of_convex_hull_affine_independent_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !affine_dependent(s) → facet_of(t, hull(convex, s)) == (2 <= CARD(s) && (∃ u : Cart[Real, N], IN(u, s) && t == hull(convex, DELETE(s, u))))"), t3848))
+  thm_store.set("FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT_ALT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, !affine_dependent(s) → facet_of(t, hull(convex, s)) == (2 <= CARD(s) && (∃ u : Cart[Real, N], IN(u, s) && t == hull(convex, DELETE(s, u))))"), t3848))
 }
-
-///|
-let facet_of_convex_hull_affine_independent_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT_ALT")
 
 ///|
 /// `FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT_ALT`
 pub fn facet_of_convex_hull_affine_independent_alt() -> @kernel.Thm {
-  facet_of_convex_hull_affine_independent_alt_c.get()
+  thm_store.get("FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT_ALT")
 }
 
 ///|
@@ -7291,16 +6781,13 @@ fn step_186() -> Unit raise {
   let t3850 = @tactics.match_mp_tac(face_of_trans())
   let t3849 = @simp.rewrite_tac(@list.List([@equal.gsym(face_of_sing())]))
   let t3854 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3849), t3850), t3851), t3852), t3853)
-  segment_face_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], face_of(segment([(a, b)]), s) → extreme_point_of(a, s) && extreme_point_of(b, s)"), t3854))
+  thm_store.set("SEGMENT_FACE_OF", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], face_of(segment([(a, b)]), s) → extreme_point_of(a, s) && extreme_point_of(b, s)"), t3854))
 }
-
-///|
-let segment_face_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEGMENT_FACE_OF")
 
 ///|
 /// `SEGMENT_FACE_OF`
 pub fn segment_face_of() -> @kernel.Thm {
-  segment_face_of_c.get()
+  thm_store.get("SEGMENT_FACE_OF")
 }
 
 ///|
@@ -7316,16 +6803,13 @@ fn step_187() -> Unit raise {
   })
   let t3855 = @list.List([@tactics.all_tac, @meson.asm_meson_tac(@list.List([edge_of(), segment_face_of()]))])
   let t3862 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), @tactics.conj_tac), t3855), t3859), t3860), t3861), @int.int_arith_tac)
-  segment_edge_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], edge_of(segment([(a, b)]), s) → !(a == b) && extreme_point_of(a, s) && extreme_point_of(b, s)"), t3862))
+  thm_store.set("SEGMENT_EDGE_OF", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], edge_of(segment([(a, b)]), s) → !(a == b) && extreme_point_of(a, s) && extreme_point_of(b, s)"), t3862))
 }
-
-///|
-let segment_edge_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEGMENT_EDGE_OF")
 
 ///|
 /// `SEGMENT_EDGE_OF`
 pub fn segment_edge_of() -> @kernel.Thm {
-  segment_edge_of_c.get()
+  thm_store.get("SEGMENT_EDGE_OF")
 }
 
 ///|
@@ -7408,16 +6892,13 @@ fn step_188() -> Unit raise {
   let t3864 = @simp.once_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("INSERT((a : _), (s : (_) -> Bool)) == UNION({a}, s)"))]))
   let t3863 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@convex.affine_hull_convex_hull())]))
   let t3921 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3863), @tactics.strip_tac), t3864), t3865), t3866), @tactics.ants_tac), t3867), t3873), t3880), t3881), t3882), @tactics.disch_tac), t3886), t3899), t3900), t3901), @tactics.strip_tac), t3902), t3903), @tactics.eq_tac), t3920)
-  extreme_point_of_convex_hull_insert_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ x : Cart[Real, N], FINITE(s) && !IN(a, hull(affine, s)) → extreme_point_of(x, hull(convex, INSERT(a, s))) == (x == a || extreme_point_of(x, hull(convex, s)))"), t3921))
+  thm_store.set("EXTREME_POINT_OF_CONVEX_HULL_INSERT_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ x : Cart[Real, N], FINITE(s) && !IN(a, hull(affine, s)) → extreme_point_of(x, hull(convex, INSERT(a, s))) == (x == a || extreme_point_of(x, hull(convex, s)))"), t3921))
 }
-
-///|
-let extreme_point_of_convex_hull_insert_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTREME_POINT_OF_CONVEX_HULL_INSERT_EQ")
 
 ///|
 /// `EXTREME_POINT_OF_CONVEX_HULL_INSERT_EQ`
 pub fn extreme_point_of_convex_hull_insert_eq() -> @kernel.Thm {
-  extreme_point_of_convex_hull_insert_eq_c.get()
+  thm_store.get("EXTREME_POINT_OF_CONVEX_HULL_INSERT_EQ")
 }
 
 ///|
@@ -7785,16 +7266,13 @@ fn step_189() -> Unit raise {
     })(t3953(x3954))
   })), t3955), t3956), t3960), t3961), t3966), @tactics.disj2_tac), t3967), @tactics.conj_tac), t3986), @tactics.all_tac])
   let t4211 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t3987), t3991), t3997), t4004), t4006), t4007), t4008), t4011), t4012), t4016), t4017), @tactics.conj_tac), t4023), t4024), t4025), t4026), t4027), @tactics.strip_tac), t4028), @tactics.strip_tac), t4029), @tactics.strip_tac), t4030), @tactics.strip_tac), t4031), @tactics.strip_tac), t4032), @tactics.strip_tac), t4036), t4040), t4041), t4048), t4055), t4062), t4063), t4064), t4210)
-  face_of_convex_hull_insert_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], FINITE(s) && !IN(a, hull(affine, s)) → face_of(f, hull(convex, INSERT(a, s))) == (face_of(f, hull(convex, s)) || (∃ f' : (Cart[Real, N]) -> Bool, face_of(f', hull(convex, s)) && f == hull(convex, INSERT(a, f'))))"), t4211))
+  thm_store.set("FACE_OF_CONVEX_HULL_INSERT_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], FINITE(s) && !IN(a, hull(affine, s)) → face_of(f, hull(convex, INSERT(a, s))) == (face_of(f, hull(convex, s)) || (∃ f' : (Cart[Real, N]) -> Bool, face_of(f', hull(convex, s)) && f == hull(convex, INSERT(a, f'))))"), t4211))
 }
-
-///|
-let face_of_convex_hull_insert_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_CONVEX_HULL_INSERT_EQ")
 
 ///|
 /// `FACE_OF_CONVEX_HULL_INSERT_EQ`
 pub fn face_of_convex_hull_insert_eq() -> @kernel.Thm {
-  face_of_convex_hull_insert_eq_c.get()
+  thm_store.get("FACE_OF_CONVEX_HULL_INSERT_EQ")
 }
 
 ///|
@@ -7830,16 +7308,13 @@ fn step_190() -> Unit raise {
   let t4213 = @simp.asm_simp_tac(@list.List([@misc.hull_mono()]))
   let t4212 = @tactics.match_mp_tac(@sets.subset_antisym())
   let t4237 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4212), t4213), t4214), t4215), t4216), t4222), t4236)
-  convex_hull_redundant_subset_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, compact(s) && SUBSET(t, s) && DISJOINT(DIFF(s, t), {(x : Cart[Real, N]) | extreme_point_of(x, hull(convex, s))}) → hull(convex, s) == hull(convex, t)"), t4237))
+  thm_store.set("CONVEX_HULL_REDUNDANT_SUBSET_GEN", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, compact(s) && SUBSET(t, s) && DISJOINT(DIFF(s, t), {(x : Cart[Real, N]) | extreme_point_of(x, hull(convex, s))}) → hull(convex, s) == hull(convex, t)"), t4237))
 }
-
-///|
-let convex_hull_redundant_subset_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HULL_REDUNDANT_SUBSET_GEN")
 
 ///|
 /// `CONVEX_HULL_REDUNDANT_SUBSET_GEN`
 pub fn convex_hull_redundant_subset_gen() -> @kernel.Thm {
-  convex_hull_redundant_subset_gen_c.get()
+  thm_store.get("CONVEX_HULL_REDUNDANT_SUBSET_GEN")
 }
 
 ///|
@@ -7850,16 +7325,13 @@ fn step_191() -> Unit raise {
   let t4239 = @simp.asm_rewrite_tac(@list.List([]))
   let t4238 = @tactics.match_mp_tac(convex_hull_redundant_subset_gen())
   let t4242 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4238), t4239), t4240), t4241)
-  convex_hull_redundant_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, compact(s) && SUBSET(t, s) && SUBSET(DIFF(s, t), interior(hull(convex, s))) → hull(convex, s) == hull(convex, t)"), t4242))
+  thm_store.set("CONVEX_HULL_REDUNDANT_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, compact(s) && SUBSET(t, s) && SUBSET(DIFF(s, t), interior(hull(convex, s))) → hull(convex, s) == hull(convex, t)"), t4242))
 }
-
-///|
-let convex_hull_redundant_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HULL_REDUNDANT_SUBSET")
 
 ///|
 /// `CONVEX_HULL_REDUNDANT_SUBSET`
 pub fn convex_hull_redundant_subset() -> @kernel.Thm {
-  convex_hull_redundant_subset_c.get()
+  thm_store.get("CONVEX_HULL_REDUNDANT_SUBSET")
 }
 
 ///|
@@ -7876,16 +7348,13 @@ fn step_192() -> Unit raise {
   })
   let t4243 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(t : (Cart[Real, N]) -> Bool)"), extreme_points_of_convex_hull()))
   let t4250 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4243), t4248), t4249)
-  convex_hull_redundant_subset_rev_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, hull(convex, s) == hull(convex, t) → DISJOINT(DIFF(s, t), {(x : Cart[Real, N]) | extreme_point_of(x, hull(convex, s))})"), t4250))
+  thm_store.set("CONVEX_HULL_REDUNDANT_SUBSET_REV", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, hull(convex, s) == hull(convex, t) → DISJOINT(DIFF(s, t), {(x : Cart[Real, N]) | extreme_point_of(x, hull(convex, s))})"), t4250))
 }
-
-///|
-let convex_hull_redundant_subset_rev_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HULL_REDUNDANT_SUBSET_REV")
 
 ///|
 /// `CONVEX_HULL_REDUNDANT_SUBSET_REV`
 pub fn convex_hull_redundant_subset_rev() -> @kernel.Thm {
-  convex_hull_redundant_subset_rev_c.get()
+  thm_store.get("CONVEX_HULL_REDUNDANT_SUBSET_REV")
 }
 
 ///|
@@ -7968,16 +7437,13 @@ fn step_193() -> Unit raise {
   let t4253 = @list.List([@tactics.then_tac(@simp.asm_simp_tac(@list.List([@convex.convex_hull_sing(), @sets.in_sing()])), t4252), @tactics.disch_tac])
   let t4251 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t4313 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4251), t4253), t4254), t4255), t4256), t4257), t4266), t4267), t4268), t4269), t4271), t4272), t4274), t4275), t4276), @tactics.disch_tac), @tactics.disch_tac), t4277), t4281), t4299), t4303), t4306), t4307), t4309), t4310), t4311), t4312)
-  convex_hull_insert_redundant_point_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], IN(a, hull(convex, INSERT(c, s))) && IN(b, hull(convex, INSERT(c, s))) && IN(c, segment((a, b))) → hull(convex, INSERT(c, s)) == hull(convex, s)"), t4313))
+  thm_store.set("CONVEX_HULL_INSERT_REDUNDANT_POINT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], IN(a, hull(convex, INSERT(c, s))) && IN(b, hull(convex, INSERT(c, s))) && IN(c, segment((a, b))) → hull(convex, INSERT(c, s)) == hull(convex, s)"), t4313))
 }
-
-///|
-let convex_hull_insert_redundant_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HULL_INSERT_REDUNDANT_POINT")
 
 ///|
 /// `CONVEX_HULL_INSERT_REDUNDANT_POINT`
 pub fn convex_hull_insert_redundant_point() -> @kernel.Thm {
-  convex_hull_insert_redundant_point_c.get()
+  thm_store.get("CONVEX_HULL_INSERT_REDUNDANT_POINT")
 }
 
 ///|
@@ -8016,16 +7482,13 @@ fn step_194() -> Unit raise {
     })(@equal.sym(x4317))
   }), t4323), t4324), t4336])
   let t4338 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t4337)
-  convex_hull_redundant_point_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], (hull(convex, DELETE(s, a)) == hull(convex, s)) == !extreme_point_of(a, hull(convex, s))"), t4338))
+  thm_store.set("CONVEX_HULL_REDUNDANT_POINT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], (hull(convex, DELETE(s, a)) == hull(convex, s)) == !extreme_point_of(a, hull(convex, s))"), t4338))
 }
-
-///|
-let convex_hull_redundant_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_HULL_REDUNDANT_POINT")
 
 ///|
 /// `CONVEX_HULL_REDUNDANT_POINT`
 pub fn convex_hull_redundant_point() -> @kernel.Thm {
-  convex_hull_redundant_point_c.get()
+  thm_store.get("CONVEX_HULL_REDUNDANT_POINT")
 }
 
 ///|
@@ -8156,16 +7619,13 @@ fn step_195() -> Unit raise {
   let t4340 = @simp.asm_rewrite_tac(@list.List([@topology.hausdist_empty(), @realax.real_le_refl()]))
   let t4339 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t4453 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4339), t4340), t4341), t4342), t4343), t4344), t4349), t4351), t4355), t4366), t4367), @tactics.conj_tac), t4370), t4371), t4372), t4373), t4374), t4375), t4376), t4379), t4380), @tactics.strip_tac), t4381), t4396), t4452)
-  hausdist_frontiers_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) && convex(t) && bounded(s) && bounded(t) → hausdist((frontier(s), frontier(t))) == hausdist((s, t))"), t4453))
+  thm_store.set("HAUSDIST_FRONTIERS_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, convex(s) && convex(t) && bounded(s) && bounded(t) → hausdist((frontier(s), frontier(t))) == hausdist((s, t))"), t4453))
 }
-
-///|
-let hausdist_frontiers_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAUSDIST_FRONTIERS_CONVEX")
 
 ///|
 /// `HAUSDIST_FRONTIERS_CONVEX`
 pub fn hausdist_frontiers_convex() -> @kernel.Thm {
-  hausdist_frontiers_convex_c.get()
+  thm_store.get("HAUSDIST_FRONTIERS_CONVEX")
 }
 
 ///|
@@ -8192,16 +7652,13 @@ fn step_196() -> Unit raise {
   let t4455 = @simp.asm_rewrite_tac(@list.List([@topology.hausdist_empty(), @topology.setdist_empty(), @realarith.real_lt_refl()]))
   let t4454 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t4470 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4454), t4455), t4456), t4457), t4464), t4465), t4466), @tactics.strip_tac), t4467), t4468), t4469)
-  hausdist_still_outside_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], bounded(s) && bounded(t) && hausdist((s, t)) < setdist(({x}, s)) → !IN(x, t)"), t4470))
+  thm_store.set("HAUSDIST_STILL_OUTSIDE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], bounded(s) && bounded(t) && hausdist((s, t)) < setdist(({x}, s)) → !IN(x, t)"), t4470))
 }
-
-///|
-let hausdist_still_outside_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAUSDIST_STILL_OUTSIDE")
 
 ///|
 /// `HAUSDIST_STILL_OUTSIDE`
 pub fn hausdist_still_outside() -> @kernel.Thm {
-  hausdist_still_outside_c.get()
+  thm_store.get("HAUSDIST_STILL_OUTSIDE")
 }
 
 ///|
@@ -8220,16 +7677,13 @@ fn step_197() -> Unit raise {
   let t4475 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(t : (Cart[Real, N]) -> Bool)"), t4474, t4473, t4472]), @convex.hausdist_complements_convex_explicit()))
   let t4471 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(!(p : Bool) → false) → p")))
   let t4483 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4471), @tactics.disch_tac), t4475), t4476), @tactics.conj_tac), t4477), t4478), t4479), t4480), t4481), t4482)
-  hausdist_still_inside_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], bounded(s) && bounded(t) && convex(s) && convex(t) && !(t == {}) && hausdist((s, t)) < setdist(({x}, DIFF(UNIV, s))) → IN(x, t)"), t4483))
+  thm_store.set("HAUSDIST_STILL_INSIDE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], bounded(s) && bounded(t) && convex(s) && convex(t) && !(t == {}) && hausdist((s, t)) < setdist(({x}, DIFF(UNIV, s))) → IN(x, t)"), t4483))
 }
-
-///|
-let hausdist_still_inside_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAUSDIST_STILL_INSIDE")
 
 ///|
 /// `HAUSDIST_STILL_INSIDE`
 pub fn hausdist_still_inside() -> @kernel.Thm {
-  hausdist_still_inside_c.get()
+  thm_store.get("HAUSDIST_STILL_INSIDE")
 }
 
 ///|
@@ -8249,16 +7703,13 @@ fn step_198() -> Unit raise {
   let t4485 = @tactics.exists_tac(@term_syntax.parse_term("setdist(({(x : Cart[Real, N])}, DIFF(UNIV, (s : (Cart[Real, N]) -> Bool)))) - hausdist((s, (t : (Cart[Real, N]) -> Bool)))"))
   let t4484 = @simp.rewrite_tac(@list.List([@topology.in_interior()]))
   let t4496 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4484), t4485), t4486), t4487), t4488), @tactics.disch_tac), t4489), t4490), t4491), t4494), t4495)
-  hausdist_still_inside_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], bounded(s) && bounded(t) && convex(s) && convex(t) && !(t == {}) && hausdist((s, t)) < setdist(({x}, DIFF(UNIV, s))) → IN(x, interior(t))"), t4496))
+  thm_store.set("HAUSDIST_STILL_INSIDE_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], bounded(s) && bounded(t) && convex(s) && convex(t) && !(t == {}) && hausdist((s, t)) < setdist(({x}, DIFF(UNIV, s))) → IN(x, interior(t))"), t4496))
 }
-
-///|
-let hausdist_still_inside_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAUSDIST_STILL_INSIDE_INTERIOR")
 
 ///|
 /// `HAUSDIST_STILL_INSIDE_INTERIOR`
 pub fn hausdist_still_inside_interior() -> @kernel.Thm {
-  hausdist_still_inside_interior_c.get()
+  thm_store.get("HAUSDIST_STILL_INSIDE_INTERIOR")
 }
 
 ///|
@@ -8304,16 +7755,13 @@ fn step_199() -> Unit raise {
     })(t4501(x4502))
   })
   let t4529 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t4503), t4504), t4508), t4509), t4510), @tactics.strip_tac), t4511), t4512), @tactics.strip_tac), t4513), t4514), t4515), t4516), t4517), t4520), t4521), t4522), t4523), t4524), t4526), t4527), t4528)
-  hausdist_still_nonempty_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, bounded(s) && convex(s) && !(interior(s) == {}) → (∃ e : Real, real_of_num(0) < e && (∀ s' : (Cart[Real, N]) -> Bool, bounded(s') && convex(s') && !(s' == {}) && hausdist((s, s')) < e → !(interior(s') == {})))"), t4529))
+  thm_store.set("HAUSDIST_STILL_NONEMPTY_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, bounded(s) && convex(s) && !(interior(s) == {}) → (∃ e : Real, real_of_num(0) < e && (∀ s' : (Cart[Real, N]) -> Bool, bounded(s') && convex(s') && !(s' == {}) && hausdist((s, s')) < e → !(interior(s') == {})))"), t4529))
 }
-
-///|
-let hausdist_still_nonempty_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAUSDIST_STILL_NONEMPTY_INTERIOR")
 
 ///|
 /// `HAUSDIST_STILL_NONEMPTY_INTERIOR`
 pub fn hausdist_still_nonempty_interior() -> @kernel.Thm {
-  hausdist_still_nonempty_interior_c.get()
+  thm_store.get("HAUSDIST_STILL_NONEMPTY_INTERIOR")
 }
 
 ///|
@@ -8403,16 +7851,13 @@ fn step_200() -> Unit raise {
     }
   })
   let t4596 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t4533), t4535), t4548), t4549), @tactics.strip_tac), t4595)
-  hausdist_still_same_place_strong_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], bounded(s) && bounded(t) && convex(s) && convex(t) && !(t == {}) && hausdist((s, t)) < setdist(({x}, frontier(s))) → !IN(x, frontier(s)) && !IN(x, frontier(t)) && IN(x, t) == IN(x, s)"), t4596))
+  thm_store.set("HAUSDIST_STILL_SAME_PLACE_STRONG", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], bounded(s) && bounded(t) && convex(s) && convex(t) && !(t == {}) && hausdist((s, t)) < setdist(({x}, frontier(s))) → !IN(x, frontier(s)) && !IN(x, frontier(t)) && IN(x, t) == IN(x, s)"), t4596))
 }
-
-///|
-let hausdist_still_same_place_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAUSDIST_STILL_SAME_PLACE_STRONG")
 
 ///|
 /// `HAUSDIST_STILL_SAME_PLACE_STRONG`
 pub fn hausdist_still_same_place_strong() -> @kernel.Thm {
-  hausdist_still_same_place_strong_c.get()
+  thm_store.get("HAUSDIST_STILL_SAME_PLACE_STRONG")
 }
 
 ///|
@@ -8429,16 +7874,13 @@ fn step_201() -> Unit raise {
     })(t4600(x4601))
   })
   let t4604 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4602), t4603)
-  hausdist_still_same_place_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], bounded(s) && bounded(t) && convex(s) && convex(t) && !(t == {}) && hausdist((s, t)) < setdist(({x}, frontier(s))) → IN(x, t) == IN(x, s)"), t4604))
+  thm_store.set("HAUSDIST_STILL_SAME_PLACE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], bounded(s) && bounded(t) && convex(s) && convex(t) && !(t == {}) && hausdist((s, t)) < setdist(({x}, frontier(s))) → IN(x, t) == IN(x, s)"), t4604))
 }
-
-///|
-let hausdist_still_same_place_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAUSDIST_STILL_SAME_PLACE")
 
 ///|
 /// `HAUSDIST_STILL_SAME_PLACE`
 pub fn hausdist_still_same_place() -> @kernel.Thm {
-  hausdist_still_same_place_c.get()
+  thm_store.get("HAUSDIST_STILL_SAME_PLACE")
 }
 
 ///|
@@ -8639,16 +8081,13 @@ fn step_202() -> Unit raise {
     }
   })
   let t4764 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4690), t4692), t4693), t4702), t4703), t4704), @tactics.conj_tac), t4710), t4711), @tactics.strip_tac), t4714), t4715), @tactics.ants_tac), t4743), t4745), t4746), t4748), t4755), t4758), t4759), @tactics.ants_tac), t4760), t4761), t4762), t4763)
-  hausdist_still_same_place_conic_hull_strong_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && bounded(s) && !(s == {}) && !IN(vec(0), closure(s)) && !(x == vec(0)) && !IN(x, frontier(hull(conic, s))) → (∃ e : Real, real_of_num(0) < e && (∀ s' : (Cart[Real, N]) -> Bool, convex(s') && bounded(s') && !(s' == {}) && hausdist((s, s')) < e → !IN(x, frontier(hull(conic, s'))) && IN(x, hull(conic, s')) == IN(x, hull(conic, s))))"), t4764))
+  thm_store.set("HAUSDIST_STILL_SAME_PLACE_CONIC_HULL_STRONG", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && bounded(s) && !(s == {}) && !IN(vec(0), closure(s)) && !(x == vec(0)) && !IN(x, frontier(hull(conic, s))) → (∃ e : Real, real_of_num(0) < e && (∀ s' : (Cart[Real, N]) -> Bool, convex(s') && bounded(s') && !(s' == {}) && hausdist((s, s')) < e → !IN(x, frontier(hull(conic, s'))) && IN(x, hull(conic, s')) == IN(x, hull(conic, s))))"), t4764))
 }
-
-///|
-let hausdist_still_same_place_conic_hull_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAUSDIST_STILL_SAME_PLACE_CONIC_HULL_STRONG")
 
 ///|
 /// `HAUSDIST_STILL_SAME_PLACE_CONIC_HULL_STRONG`
 pub fn hausdist_still_same_place_conic_hull_strong() -> @kernel.Thm {
-  hausdist_still_same_place_conic_hull_strong_c.get()
+  thm_store.get("HAUSDIST_STILL_SAME_PLACE_CONIC_HULL_STRONG")
 }
 
 ///|
@@ -8671,16 +8110,13 @@ fn step_203() -> Unit raise {
   let t4766 = @simp.asm_simp_tac(@list.List([@convex.conic_hull_contains_0()]))
   let t4765 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Cart[Real, N]) == vec(0)"))
   let t4779 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4765), t4766), t4767), t4771), t4778)
-  hausdist_still_same_place_conic_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && bounded(s) && !(s == {}) && !IN(vec(0), closure(s)) && !IN(x, frontier(hull(conic, s))) → (∃ e : Real, real_of_num(0) < e && (∀ s' : (Cart[Real, N]) -> Bool, convex(s') && bounded(s') && !(s' == {}) && hausdist((s, s')) < e → IN(x, hull(conic, s')) == IN(x, hull(conic, s))))"), t4779))
+  thm_store.set("HAUSDIST_STILL_SAME_PLACE_CONIC_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], convex(s) && bounded(s) && !(s == {}) && !IN(vec(0), closure(s)) && !IN(x, frontier(hull(conic, s))) → (∃ e : Real, real_of_num(0) < e && (∀ s' : (Cart[Real, N]) -> Bool, convex(s') && bounded(s') && !(s' == {}) && hausdist((s, s')) < e → IN(x, hull(conic, s')) == IN(x, hull(conic, s))))"), t4779))
 }
-
-///|
-let hausdist_still_same_place_conic_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAUSDIST_STILL_SAME_PLACE_CONIC_HULL")
 
 ///|
 /// `HAUSDIST_STILL_SAME_PLACE_CONIC_HULL`
 pub fn hausdist_still_same_place_conic_hull() -> @kernel.Thm {
-  hausdist_still_same_place_conic_hull_c.get()
+  thm_store.get("HAUSDIST_STILL_SAME_PLACE_CONIC_HULL")
 }
 
 ///|
@@ -8734,47 +8170,38 @@ fn step_204() -> Unit raise {
   let t4781 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : Cart[Real, N])"))
   let t4780 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_elim_thm()]))
   let t4819 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4780), t4781), t4784), t4785), t4789), t4790), t4791), @tactics.conj_tac), t4792), t4801), t4802), t4809), t4810), @tactics.ants_tac), t4811), t4812), t4813), t4814), @tactics.strip_tac), t4815), t4816), t4817), t4818)
-  convex_symdiff_close_to_frontier_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ e : Real, bounded(s) && convex(s) && !(s == {}) && bounded(t) && convex(t) && !(t == {}) && hausdist((s, t)) < e → SUBSET(UNION(DIFF(s, t), DIFF(t, s)), {(u : Cart[Real, N]) + (v : Cart[Real, N]) | IN(u, frontier(s)) && IN(v, ball((vec(0), e)))})"), t4819))
+  thm_store.set("CONVEX_SYMDIFF_CLOSE_TO_FRONTIER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ e : Real, bounded(s) && convex(s) && !(s == {}) && bounded(t) && convex(t) && !(t == {}) && hausdist((s, t)) < e → SUBSET(UNION(DIFF(s, t), DIFF(t, s)), {(u : Cart[Real, N]) + (v : Cart[Real, N]) | IN(u, frontier(s)) && IN(v, ball((vec(0), e)))})"), t4819))
 }
-
-///|
-let convex_symdiff_close_to_frontier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_SYMDIFF_CLOSE_TO_FRONTIER")
 
 ///|
 /// `CONVEX_SYMDIFF_CLOSE_TO_FRONTIER`
 pub fn convex_symdiff_close_to_frontier() -> @kernel.Thm {
-  convex_symdiff_close_to_frontier_c.get()
+  thm_store.get("CONVEX_SYMDIFF_CLOSE_TO_FRONTIER")
 }
 
 ///|
 /// polytope
 fn step_205() -> Unit raise {
-  polytope_c.set(@pair.new_definition(@term_syntax.parse_term("(polytope : ((Cart[Real, _]) -> Bool) -> Bool)((s : (Cart[Real, _]) -> Bool)) == (∃ v : (Cart[Real, _]) -> Bool, FINITE(v) && s == hull(convex, v))")))
+  thm_store.set("polytope", @pair.new_definition(@term_syntax.parse_term("(polytope : ((Cart[Real, _]) -> Bool) -> Bool)((s : (Cart[Real, _]) -> Bool)) == (∃ v : (Cart[Real, _]) -> Bool, FINITE(v) && s == hull(convex, v))")))
 }
-
-///|
-let polytope_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("polytope")
 
 ///|
 /// `polytope`
 pub fn polytope() -> @kernel.Thm {
-  polytope_c.get()
+  thm_store.get("polytope")
 }
 
 ///|
 /// POLYTOPE_TRANSLATION_EQ
 fn step_206() -> Unit raise {
   let t4821 = @tactics.then_tac(@simp.rewrite_tac(@list.List([polytope()])), (x4820 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x4820))
-  polytope_translation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, polytope(IMAGE((x : Cart[Real, N]) => a + x, s)) == polytope(s)"), t4821))
+  thm_store.set("POLYTOPE_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, polytope(IMAGE((x : Cart[Real, N]) => a + x, s)) == polytope(s)"), t4821))
 }
-
-///|
-let polytope_translation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_TRANSLATION_EQ")
 
 ///|
 /// `POLYTOPE_TRANSLATION_EQ`
 pub fn polytope_translation_eq() -> @kernel.Thm {
-  polytope_translation_eq_c.get()
+  thm_store.get("POLYTOPE_TRANSLATION_EQ")
 }
 
 ///|
@@ -8802,16 +8229,13 @@ fn step_208() -> Unit raise {
     }
   }))
   let t4833 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4828), t4829), t4830), t4831), t4832)
-  polytope_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ p : (Cart[Real, M]) -> Bool, linear(f) && polytope(p) → polytope(IMAGE(f, p))"), t4833))
+  thm_store.set("POLYTOPE_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ p : (Cart[Real, M]) -> Bool, linear(f) && polytope(p) → polytope(IMAGE(f, p))"), t4833))
 }
-
-///|
-let polytope_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_LINEAR_IMAGE")
 
 ///|
 /// `POLYTOPE_LINEAR_IMAGE`
 pub fn polytope_linear_image() -> @kernel.Thm {
-  polytope_linear_image_c.get()
+  thm_store.get("POLYTOPE_LINEAR_IMAGE")
 }
 
 ///|
@@ -8842,16 +8266,13 @@ fn step_209() -> Unit raise {
   let t4835 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(f : (Cart[Real, M]) -> Cart[Real, N])"), @vectors.quantify_surjection_thm()))
   let t4834 = @simp.rewrite_tac(@list.List([polytope()]))
   let t4853 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4834), t4835), t4836), t4846), t4850), t4851), @tactics.disch_tac), t4852)
-  polytope_linear_image_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, M], f(x) == y) → polytope(IMAGE(f, s)) == polytope(s)"), t4853))
+  thm_store.set("POLYTOPE_LINEAR_IMAGE_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, M], f(x) == y) → polytope(IMAGE(f, s)) == polytope(s)"), t4853))
 }
-
-///|
-let polytope_linear_image_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_LINEAR_IMAGE_EQ")
 
 ///|
 /// `POLYTOPE_LINEAR_IMAGE_EQ`
 pub fn polytope_linear_image_eq() -> @kernel.Thm {
-  polytope_linear_image_eq_c.get()
+  thm_store.get("POLYTOPE_LINEAR_IMAGE_EQ")
 }
 
 ///|
@@ -8859,32 +8280,26 @@ pub fn polytope_linear_image_eq() -> @kernel.Thm {
 fn step_210() -> Unit raise {
   let t4854 = @meson.meson_tac(@list.List([@sets.finite_empty(), @convex.convex_hull_empty()]))
   let t4855 = @tactics.then_tac(@simp.rewrite_tac(@list.List([polytope()])), t4854)
-  polytope_empty_c.set(@tactics.prove(@term_syntax.parse_term("(polytope : ((Cart[Real, _]) -> Bool) -> Bool)(({} : (Cart[Real, _]) -> Bool))"), t4855))
+  thm_store.set("POLYTOPE_EMPTY", @tactics.prove(@term_syntax.parse_term("(polytope : ((Cart[Real, _]) -> Bool) -> Bool)(({} : (Cart[Real, _]) -> Bool))"), t4855))
 }
-
-///|
-let polytope_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_EMPTY")
 
 ///|
 /// `POLYTOPE_EMPTY`
 pub fn polytope_empty() -> @kernel.Thm {
-  polytope_empty_c.get()
+  thm_store.get("POLYTOPE_EMPTY")
 }
 
 ///|
 /// POLYTOPE_NEGATIONS
 fn step_211() -> Unit raise {
   let t4856 = @simp.simp_tac(@list.List([polytope_linear_image(), @vectors.linear_negation()]))
-  polytope_negations_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) → polytope(IMAGE(op_minus_minus, s))"), t4856))
+  thm_store.set("POLYTOPE_NEGATIONS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) → polytope(IMAGE(op_minus_minus, s))"), t4856))
 }
-
-///|
-let polytope_negations_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_NEGATIONS")
 
 ///|
 /// `POLYTOPE_NEGATIONS`
 pub fn polytope_negations() -> @kernel.Thm {
-  polytope_negations_c.get()
+  thm_store.get("POLYTOPE_NEGATIONS")
 }
 
 ///|
@@ -8892,16 +8307,13 @@ pub fn polytope_negations() -> @kernel.Thm {
 fn step_212() -> Unit raise {
   let t4857 = @meson.meson_tac(@list.List([]))
   let t4858 = @tactics.then_tac(@simp.rewrite_tac(@list.List([polytope()])), t4857)
-  polytope_convex_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, FINITE(s) → polytope(hull(convex, s))"), t4858))
+  thm_store.set("POLYTOPE_CONVEX_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, FINITE(s) → polytope(hull(convex, s))"), t4858))
 }
-
-///|
-let polytope_convex_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_CONVEX_HULL")
 
 ///|
 /// `POLYTOPE_CONVEX_HULL`
 pub fn polytope_convex_hull() -> @kernel.Thm {
-  polytope_convex_hull_c.get()
+  thm_store.get("POLYTOPE_CONVEX_HULL")
 }
 
 ///|
@@ -8911,16 +8323,13 @@ fn step_213() -> Unit raise {
   let t4860 = @tactics.exists_tac(@term_syntax.parse_term("{(a : Cart[Real, N]), (b : Cart[Real, N])}"))
   let t4859 = @simp.rewrite_tac(@list.List([polytope()]))
   let t4862 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4859), t4860), t4861)
-  polytope_segment_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], polytope(segment([(a, b)]))"), t4862))
+  thm_store.set("POLYTOPE_SEGMENT", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], polytope(segment([(a, b)]))"), t4862))
 }
-
-///|
-let polytope_segment_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_SEGMENT")
 
 ///|
 /// `POLYTOPE_SEGMENT`
 pub fn polytope_segment() -> @kernel.Thm {
-  polytope_segment_c.get()
+  thm_store.get("POLYTOPE_SEGMENT")
 }
 
 ///|
@@ -8929,16 +8338,13 @@ fn step_214() -> Unit raise {
   let t4864 = @meson.meson_tac(@list.List([@convex.convex_hull_pcross(), @cart.finite_pcross()]))
   let t4863 = @simp.rewrite_tac(@list.List([polytope()]))
   let t4865 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4863), t4864)
-  polytope_pcross_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polytope(s) && polytope(t) → polytope(PCROSS(s, t))"), t4865))
+  thm_store.set("POLYTOPE_PCROSS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polytope(s) && polytope(t) → polytope(PCROSS(s, t))"), t4865))
 }
-
-///|
-let polytope_pcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_PCROSS")
 
 ///|
 /// `POLYTOPE_PCROSS`
 pub fn polytope_pcross() -> @kernel.Thm {
-  polytope_pcross_c.get()
+  thm_store.get("POLYTOPE_PCROSS")
 }
 
 ///|
@@ -8960,16 +8366,13 @@ fn step_215() -> Unit raise {
   let t4867 = @simp.asm_rewrite_tac(@list.List([@cart.pcross_empty(), polytope_empty()]))
   let t4866 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, M]) -> Bool) == {}"))
   let t4881 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4866), t4867), t4868), t4869), @tactics.eq_tac), t4870), t4871), t4877), t4878), @tactics.ap_term_tac), t4879), t4880)
-  polytope_pcross_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polytope(PCROSS(s, t)) == (s == {} || t == {} || polytope(s) && polytope(t))"), t4881))
+  thm_store.set("POLYTOPE_PCROSS_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polytope(PCROSS(s, t)) == (s == {} || t == {} || polytope(s) && polytope(t))"), t4881))
 }
-
-///|
-let polytope_pcross_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_PCROSS_EQ")
 
 ///|
 /// `POLYTOPE_PCROSS_EQ`
 pub fn polytope_pcross_eq() -> @kernel.Thm {
-  polytope_pcross_eq_c.get()
+  thm_store.get("POLYTOPE_PCROSS_EQ")
 }
 
 ///|
@@ -8977,16 +8380,13 @@ pub fn polytope_pcross_eq() -> @kernel.Thm {
 fn step_216() -> Unit raise {
   let t4882 = @meson.meson_tac(@list.List([@sets.finite_subset(), face_of_convex_hull_subset(), @topology.finite_imp_compact()]))
   let t4883 = @tactics.then_tac(@simp.rewrite_tac(@list.List([polytope()])), t4882)
-  face_of_polytope_polytope_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, polytope(s) && face_of(f, s) → polytope(f)"), t4883))
+  thm_store.set("FACE_OF_POLYTOPE_POLYTOPE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, polytope(s) && face_of(f, s) → polytope(f)"), t4883))
 }
-
-///|
-let face_of_polytope_polytope_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_POLYTOPE_POLYTOPE")
 
 ///|
 /// `FACE_OF_POLYTOPE_POLYTOPE`
 pub fn face_of_polytope_polytope() -> @kernel.Thm {
-  face_of_polytope_polytope_c.get()
+  thm_store.get("FACE_OF_POLYTOPE_POLYTOPE")
 }
 
 ///|
@@ -9003,16 +8403,13 @@ fn step_217() -> Unit raise {
   let t4885 = @simp.asm_rewrite_tac(@list.List([]))
   let t4884 = @tactics.x_gen_tac(@term_syntax.parse_term("(v : (Cart[Real, N]) -> Bool)"))
   let t4893 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([polytope(), @theorems.left_imp_exists_thm()]))), t4884), @tactics.strip_tac), t4885), t4886), t4887), t4888), t4890), t4891), t4892)
-  finite_polytope_faces_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) → FINITE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s)})"), t4893))
+  thm_store.set("FINITE_POLYTOPE_FACES", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) → FINITE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s)})"), t4893))
 }
-
-///|
-let finite_polytope_faces_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_POLYTOPE_FACES")
 
 ///|
 /// `FINITE_POLYTOPE_FACES`
 pub fn finite_polytope_faces() -> @kernel.Thm {
-  finite_polytope_faces_c.get()
+  thm_store.get("FINITE_POLYTOPE_FACES")
 }
 
 ///|
@@ -9021,16 +8418,13 @@ fn step_218() -> Unit raise {
   let t4895 = @simp.simp_tac(@list.List([@sets.finite_restrict(), finite_polytope_faces()]))
   let t4894 = @simp.once_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : _) | (P : (_) -> Bool)(x) && (Q : (_) -> Bool)(x)} == {(x : _) | IN(x, {(x : _) | P(x)}) && Q(x)}"))]))
   let t4896 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([facet_of()])), t4894), t4895)
-  finite_polytope_facets_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) → FINITE({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s)})"), t4896))
+  thm_store.set("FINITE_POLYTOPE_FACETS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) → FINITE({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s)})"), t4896))
 }
-
-///|
-let finite_polytope_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_POLYTOPE_FACETS")
 
 ///|
 /// `FINITE_POLYTOPE_FACETS`
 pub fn finite_polytope_facets() -> @kernel.Thm {
-  finite_polytope_facets_c.get()
+  thm_store.get("FINITE_POLYTOPE_FACETS")
 }
 
 ///|
@@ -9038,32 +8432,26 @@ pub fn finite_polytope_facets() -> @kernel.Thm {
 fn step_219() -> Unit raise {
   let t4897 = @meson.meson_tac(@list.List([@convex.closed_interval_as_convex_hull()]))
   let t4898 = @tactics.then_tac(@simp.rewrite_tac(@list.List([polytope()])), t4897)
-  polytope_interval_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], polytope(interval([(a, b)]))"), t4898))
+  thm_store.set("POLYTOPE_INTERVAL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], polytope(interval([(a, b)]))"), t4898))
 }
-
-///|
-let polytope_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_INTERVAL")
 
 ///|
 /// `POLYTOPE_INTERVAL`
 pub fn polytope_interval() -> @kernel.Thm {
-  polytope_interval_c.get()
+  thm_store.get("POLYTOPE_INTERVAL")
 }
 
 ///|
 /// POLYTOPE_SING
 fn step_220() -> Unit raise {
   let t4899 = @meson.meson_tac(@list.List([polytope_interval(), @vectors.interval_sing()]))
-  polytope_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], polytope({a})"), t4899))
+  thm_store.set("POLYTOPE_SING", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], polytope({a})"), t4899))
 }
-
-///|
-let polytope_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_SING")
 
 ///|
 /// `POLYTOPE_SING`
 pub fn polytope_sing() -> @kernel.Thm {
-  polytope_sing_c.get()
+  thm_store.get("POLYTOPE_SING")
 }
 
 ///|
@@ -9074,16 +8462,13 @@ fn step_221() -> Unit raise {
   let t4901 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(u : (Cart[Real, N]) -> Bool)"))(@tactics.strip_assume_tac))
   let t4900 = @simp.rewrite_tac(@list.List([polytope()]))
   let t4904 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4900), t4901), t4902), t4903)
-  polytope_scaling_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ s : (Cart[Real, N]) -> Bool, polytope(s) → polytope(IMAGE((x : Cart[Real, N]) => op_pct(c, x), s))"), t4904))
+  thm_store.set("POLYTOPE_SCALING", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ s : (Cart[Real, N]) -> Bool, polytope(s) → polytope(IMAGE((x : Cart[Real, N]) => op_pct(c, x), s))"), t4904))
 }
-
-///|
-let polytope_scaling_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_SCALING")
 
 ///|
 /// `POLYTOPE_SCALING`
 pub fn polytope_scaling() -> @kernel.Thm {
-  polytope_scaling_c.get()
+  thm_store.get("POLYTOPE_SCALING")
 }
 
 ///|
@@ -9109,48 +8494,39 @@ fn step_222() -> Unit raise {
   let t4906 = @simp.asm_rewrite_tac(@list.List([]))
   let t4905 = @class.asm_cases_tac(@term_syntax.parse_term("(c : Real) == real_of_num(0)"))
   let t4921 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4905), t4906), t4920)
-  polytope_scaling_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : Real, polytope(IMAGE((x : Cart[Real, N]) => op_pct(c, x), s)) == (c == real_of_num(0) || polytope(s))"), t4921))
+  thm_store.set("POLYTOPE_SCALING_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : Real, polytope(IMAGE((x : Cart[Real, N]) => op_pct(c, x), s)) == (c == real_of_num(0) || polytope(s))"), t4921))
 }
-
-///|
-let polytope_scaling_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_SCALING_EQ")
 
 ///|
 /// `POLYTOPE_SCALING_EQ`
 pub fn polytope_scaling_eq() -> @kernel.Thm {
-  polytope_scaling_eq_c.get()
+  thm_store.get("POLYTOPE_SCALING_EQ")
 }
 
 ///|
 /// POLYTOPE_AFFINITY_EQ
 fn step_223() -> Unit raise {
   let t4922 = @simp.rewrite_tac(@list.List([@vectors.affinity_scaling_translation(), polytope_translation_eq(), polytope_scaling_eq(), @sets.image_o()]))
-  polytope_affinity_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ m : Real, ∀ c : Cart[Real, N], polytope(IMAGE((x : Cart[Real, N]) => op_pct(m, x) + c, s)) == (m == real_of_num(0) || polytope(s))"), t4922))
+  thm_store.set("POLYTOPE_AFFINITY_EQ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ m : Real, ∀ c : Cart[Real, N], polytope(IMAGE((x : Cart[Real, N]) => op_pct(m, x) + c, s)) == (m == real_of_num(0) || polytope(s))"), t4922))
 }
-
-///|
-let polytope_affinity_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_AFFINITY_EQ")
 
 ///|
 /// `POLYTOPE_AFFINITY_EQ`
 pub fn polytope_affinity_eq() -> @kernel.Thm {
-  polytope_affinity_eq_c.get()
+  thm_store.get("POLYTOPE_AFFINITY_EQ")
 }
 
 ///|
 /// POLYTOPE_AFFINITY
 fn step_224() -> Unit raise {
   let t4923 = @simp.simp_tac(@list.List([polytope_affinity_eq()]))
-  polytope_affinity_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ m : Real, ∀ c : Cart[Real, N], polytope(s) → polytope(IMAGE((x : Cart[Real, N]) => op_pct(m, x) + c, s))"), t4923))
+  thm_store.set("POLYTOPE_AFFINITY", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ m : Real, ∀ c : Cart[Real, N], polytope(s) → polytope(IMAGE((x : Cart[Real, N]) => op_pct(m, x) + c, s))"), t4923))
 }
-
-///|
-let polytope_affinity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_AFFINITY")
 
 ///|
 /// `POLYTOPE_AFFINITY`
 pub fn polytope_affinity() -> @kernel.Thm {
-  polytope_affinity_c.get()
+  thm_store.get("POLYTOPE_AFFINITY")
 }
 
 ///|
@@ -9162,96 +8538,78 @@ fn step_225() -> Unit raise {
   let t4926 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.x_choose_then(@term_syntax.parse_term("(u : (Cart[Real, N]) -> Bool)"))(@tactics.strip_assume_tac), t4925))
   let t4924 = @simp.rewrite_tac(@list.List([polytope()]))
   let t4929 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4924), t4926), t4927), t4928)
-  polytope_sums_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polytope(s) && polytope(t) → polytope({(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, s) && IN(y, t)})"), t4929))
+  thm_store.set("POLYTOPE_SUMS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polytope(s) && polytope(t) → polytope({(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, s) && IN(y, t)})"), t4929))
 }
-
-///|
-let polytope_sums_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_SUMS")
 
 ///|
 /// `POLYTOPE_SUMS`
 pub fn polytope_sums() -> @kernel.Thm {
-  polytope_sums_c.get()
+  thm_store.get("POLYTOPE_SUMS")
 }
 
 ///|
 /// POLYTOPE_IMP_COMPACT
 fn step_226() -> Unit raise {
   let t4930 = @simp.simp_tac(@list.List([polytope(), @theorems.left_imp_exists_thm(), @convex.compact_convex_hull(), @topology.finite_imp_compact(), @sets.finite_insert(), @sets.finite_empty()]))
-  polytope_imp_compact_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, polytope(s) → compact(s)"), t4930))
+  thm_store.set("POLYTOPE_IMP_COMPACT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, polytope(s) → compact(s)"), t4930))
 }
-
-///|
-let polytope_imp_compact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_IMP_COMPACT")
 
 ///|
 /// `POLYTOPE_IMP_COMPACT`
 pub fn polytope_imp_compact() -> @kernel.Thm {
-  polytope_imp_compact_c.get()
+  thm_store.get("POLYTOPE_IMP_COMPACT")
 }
 
 ///|
 /// POLYTOPE_IMP_CONVEX
 fn step_227() -> Unit raise {
   let t4931 = @simp.simp_tac(@list.List([polytope(), @theorems.left_imp_exists_thm(), @convex.convex_convex_hull()]))
-  polytope_imp_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, polytope(s) → convex(s)"), t4931))
+  thm_store.set("POLYTOPE_IMP_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, polytope(s) → convex(s)"), t4931))
 }
-
-///|
-let polytope_imp_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_IMP_CONVEX")
 
 ///|
 /// `POLYTOPE_IMP_CONVEX`
 pub fn polytope_imp_convex() -> @kernel.Thm {
-  polytope_imp_convex_c.get()
+  thm_store.get("POLYTOPE_IMP_CONVEX")
 }
 
 ///|
 /// POLYTOPE_IMP_CLOSED
 fn step_228() -> Unit raise {
   let t4932 = @simp.simp_tac(@list.List([polytope_imp_compact(), @topology.compact_imp_closed()]))
-  polytope_imp_closed_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, polytope(s) → closed(s)"), t4932))
+  thm_store.set("POLYTOPE_IMP_CLOSED", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, polytope(s) → closed(s)"), t4932))
 }
-
-///|
-let polytope_imp_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_IMP_CLOSED")
 
 ///|
 /// `POLYTOPE_IMP_CLOSED`
 pub fn polytope_imp_closed() -> @kernel.Thm {
-  polytope_imp_closed_c.get()
+  thm_store.get("POLYTOPE_IMP_CLOSED")
 }
 
 ///|
 /// POLYTOPE_IMP_BOUNDED
 fn step_229() -> Unit raise {
   let t4933 = @simp.simp_tac(@list.List([polytope_imp_compact(), @topology.compact_imp_bounded()]))
-  polytope_imp_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, polytope(s) → bounded(s)"), t4933))
+  thm_store.set("POLYTOPE_IMP_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, polytope(s) → bounded(s)"), t4933))
 }
-
-///|
-let polytope_imp_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_IMP_BOUNDED")
 
 ///|
 /// `POLYTOPE_IMP_BOUNDED`
 pub fn polytope_imp_bounded() -> @kernel.Thm {
-  polytope_imp_bounded_c.get()
+  thm_store.get("POLYTOPE_IMP_BOUNDED")
 }
 
 ///|
 /// POLYTOPE_1
 fn step_230() -> Unit raise {
   let t4934 = @meson.meson_tac(@list.List([@topology.is_interval_compact(), polytope_imp_compact(), polytope_imp_convex(), @convex.is_interval_convex_1(), polytope_interval()]))
-  polytope_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, Unit]) -> Bool, polytope(s) == (∃ a : Cart[Real, Unit], ∃ b : Cart[Real, Unit], s == interval([(a, b)]))"), t4934))
+  thm_store.set("POLYTOPE_1", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, Unit]) -> Bool, polytope(s) == (∃ a : Cart[Real, Unit], ∃ b : Cart[Real, Unit], s == interval([(a, b)]))"), t4934))
 }
-
-///|
-let polytope_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_1")
 
 ///|
 /// `POLYTOPE_1`
 pub fn polytope_1() -> @kernel.Thm {
-  polytope_1_c.get()
+  thm_store.get("POLYTOPE_1")
 }
 
 ///|
@@ -9274,16 +8632,13 @@ fn step_231() -> Unit raise {
   let t4936 = @simp.asm_rewrite_tac(@list.List([polytope_segment(), @convex.aff_dim_segment()]))
   let t4935 = @tactics.repeat_tac(@tactics.strip_tac)
   let t4951 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t4935), t4936), t4937), t4938), t4939), t4940), t4941), t4942), t4943), @tactics.disch_tac), t4944), t4945), t4946), t4947), t4948), t4949), t4950)
-  polytope_aff_dim_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, (polytope(p) && aff_dim(p) == int_of_num(1)) == (∃ a : Cart[Real, N], ∃ b : Cart[Real, N], !(a == b) && p == segment([(a, b)]))"), t4951))
+  thm_store.set("POLYTOPE_AFF_DIM_1", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, (polytope(p) && aff_dim(p) == int_of_num(1)) == (∃ a : Cart[Real, N], ∃ b : Cart[Real, N], !(a == b) && p == segment([(a, b)]))"), t4951))
 }
-
-///|
-let polytope_aff_dim_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_AFF_DIM_1")
 
 ///|
 /// `POLYTOPE_AFF_DIM_1`
 pub fn polytope_aff_dim_1() -> @kernel.Thm {
-  polytope_aff_dim_1_c.get()
+  thm_store.get("POLYTOPE_AFF_DIM_1")
 }
 
 ///|
@@ -9300,16 +8655,13 @@ fn step_232() -> Unit raise {
   let t4953 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(c : (Cart[Real, N]) -> Bool)"))(@tactics.strip_assume_tac))
   let t4952 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), polytope()]))
   let t4962 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4952), t4953), t4954), @tactics.disch_tac), t4955), t4956), t4957), t4960), t4961)
-  face_of_polytope_insert_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], polytope(s) && !IN(a, hull(affine, s)) → face_of(f, hull(convex, INSERT(a, s))) == (face_of(f, s) || (∃ f' : (Cart[Real, N]) -> Bool, face_of(f', s) && f == hull(convex, INSERT(a, f'))))"), t4962))
+  thm_store.set("FACE_OF_POLYTOPE_INSERT_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], polytope(s) && !IN(a, hull(affine, s)) → face_of(f, hull(convex, INSERT(a, s))) == (face_of(f, s) || (∃ f' : (Cart[Real, N]) -> Bool, face_of(f', s) && f == hull(convex, INSERT(a, f'))))"), t4962))
 }
-
-///|
-let face_of_polytope_insert_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_POLYTOPE_INSERT_EQ")
 
 ///|
 /// `FACE_OF_POLYTOPE_INSERT_EQ`
 pub fn face_of_polytope_insert_eq() -> @kernel.Thm {
-  face_of_polytope_insert_eq_c.get()
+  thm_store.get("FACE_OF_POLYTOPE_INSERT_EQ")
 }
 
 ///|
@@ -9381,16 +8733,13 @@ fn step_233() -> Unit raise {
   let t4965 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("({} : (Cart[Real, N]) -> Bool)")), t4964), @tactics.all_tac])
   let t4963 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t5021 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4963), t4965), t4966), t4967), t4974), t4975), @tactics.ants_tac), t4987), t4988), t4989), t4990), t4991), @tactics.strip_tac), t4992), t4993), @tactics.conj_tac), t4994), t4997), t4998), t4999), @tactics.conj_tac), t5001), t5002), @tactics.disch_tac), t5003), t5004), t5011), t5012), t5013), t5014), t5015), t5017), t5018), t5019), t5020)
-  convex_inner_approximation_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ e : Real, bounded(s) && convex(s) && real_of_num(0) < e → (∃ k : (Cart[Real, N]) -> Bool, FINITE(k) && SUBSET(hull(convex, k), s) && hausdist((hull(convex, k), s)) < e && (k == {} → s == {}))"), t5021))
+  thm_store.set("CONVEX_INNER_APPROXIMATION", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ e : Real, bounded(s) && convex(s) && real_of_num(0) < e → (∃ k : (Cart[Real, N]) -> Bool, FINITE(k) && SUBSET(hull(convex, k), s) && hausdist((hull(convex, k), s)) < e && (k == {} → s == {}))"), t5021))
 }
-
-///|
-let convex_inner_approximation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_INNER_APPROXIMATION")
 
 ///|
 /// `CONVEX_INNER_APPROXIMATION`
 pub fn convex_inner_approximation() -> @kernel.Thm {
-  convex_inner_approximation_c.get()
+  thm_store.get("CONVEX_INNER_APPROXIMATION")
 }
 
 ///|
@@ -9526,16 +8875,13 @@ fn step_234() -> Unit raise {
   let t5024 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("({} : (Cart[Real, N]) -> Bool)")), t5023), @tactics.all_tac])
   let t5022 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t5132 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5022), t5024), t5026), t5027), t5029), t5030), t5031), @tactics.strip_tac), t5032), t5039), t5040), t5041), t5043), t5044), @tactics.ants_tac), t5049), @tactics.ants_tac), t5056), @tactics.conj_tac), t5131)
-  convex_outer_approximation_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ e : Real, bounded(s) && convex(s) && real_of_num(0) < e → (∃ k : (Cart[Real, N]) -> Bool, FINITE(k) && SUBSET(s, hull(convex, k)) && hausdist((hull(convex, k), s)) < e)"), t5132))
+  thm_store.set("CONVEX_OUTER_APPROXIMATION", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ e : Real, bounded(s) && convex(s) && real_of_num(0) < e → (∃ k : (Cart[Real, N]) -> Bool, FINITE(k) && SUBSET(s, hull(convex, k)) && hausdist((hull(convex, k), s)) < e)"), t5132))
 }
-
-///|
-let convex_outer_approximation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_OUTER_APPROXIMATION")
 
 ///|
 /// `CONVEX_OUTER_APPROXIMATION`
 pub fn convex_outer_approximation() -> @kernel.Thm {
-  convex_outer_approximation_c.get()
+  thm_store.get("CONVEX_OUTER_APPROXIMATION")
 }
 
 ///|
@@ -9549,16 +8895,13 @@ fn step_235() -> Unit raise {
     t5134(t5133(x5135))
   })
   let t5139 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t5136), t5137), t5138)
-  convex_inner_polytope_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ e : Real, bounded(s) && convex(s) && real_of_num(0) < e → (∃ p : (Cart[Real, N]) -> Bool, polytope(p) && SUBSET(p, s) && hausdist((p, s)) < e && (p == {} → s == {}))"), t5139))
+  thm_store.set("CONVEX_INNER_POLYTOPE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ e : Real, bounded(s) && convex(s) && real_of_num(0) < e → (∃ p : (Cart[Real, N]) -> Bool, polytope(p) && SUBSET(p, s) && hausdist((p, s)) < e && (p == {} → s == {}))"), t5139))
 }
-
-///|
-let convex_inner_polytope_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_INNER_POLYTOPE")
 
 ///|
 /// `CONVEX_INNER_POLYTOPE`
 pub fn convex_inner_polytope() -> @kernel.Thm {
-  convex_inner_polytope_c.get()
+  thm_store.get("CONVEX_INNER_POLYTOPE")
 }
 
 ///|
@@ -9572,31 +8915,25 @@ fn step_236() -> Unit raise {
     t5141(t5140(x5142))
   })
   let t5146 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t5143), t5144), t5145)
-  convex_outer_polytope_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ e : Real, bounded(s) && convex(s) && real_of_num(0) < e → (∃ p : (Cart[Real, N]) -> Bool, polytope(p) && SUBSET(s, p) && hausdist((p, s)) < e)"), t5146))
+  thm_store.set("CONVEX_OUTER_POLYTOPE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ e : Real, bounded(s) && convex(s) && real_of_num(0) < e → (∃ p : (Cart[Real, N]) -> Bool, polytope(p) && SUBSET(s, p) && hausdist((p, s)) < e)"), t5146))
 }
-
-///|
-let convex_outer_polytope_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_OUTER_POLYTOPE")
 
 ///|
 /// `CONVEX_OUTER_POLYTOPE`
 pub fn convex_outer_polytope() -> @kernel.Thm {
-  convex_outer_polytope_c.get()
+  thm_store.get("CONVEX_OUTER_POLYTOPE")
 }
 
 ///|
 /// polyhedron
 fn step_237() -> Unit raise {
-  polyhedron_c.set(@pair.new_definition(@term_syntax.parse_term("(polyhedron : ((Cart[Real, _]) -> Bool) -> Bool)((s : (Cart[Real, _]) -> Bool)) == (∃ f : ((Cart[Real, _]) -> Bool) -> Bool, FINITE(f) && s == INTERS(f) && (∀ h : (Cart[Real, _]) -> Bool, IN(h, f) → (∃ a : Cart[Real, _], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, _]) | dot(a, x) <= b})))")))
+  thm_store.set("polyhedron", @pair.new_definition(@term_syntax.parse_term("(polyhedron : ((Cart[Real, _]) -> Bool) -> Bool)((s : (Cart[Real, _]) -> Bool)) == (∃ f : ((Cart[Real, _]) -> Bool) -> Bool, FINITE(f) && s == INTERS(f) && (∀ h : (Cart[Real, _]) -> Bool, IN(h, f) → (∃ a : Cart[Real, _], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, _]) | dot(a, x) <= b})))")))
 }
-
-///|
-let polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("polyhedron")
 
 ///|
 /// `polyhedron`
 pub fn polyhedron() -> @kernel.Thm {
-  polyhedron_c.get()
+  thm_store.get("polyhedron")
 }
 
 ///|
@@ -9612,16 +8949,13 @@ fn step_238() -> Unit raise {
   let t5152 = @tactics.disch_then(@tactics.conjuncts_then2((x5149 : @kernel.Thm) => @tactics.x_choose_tac(t5148, x5149), (x5151 : @kernel.Thm) => @tactics.x_choose_tac(t5150, x5151)))
   let t5147 = @simp.rewrite_tac(@list.List([polyhedron()]))
   let t5158 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5147), t5152), t5153), t5154), t5155), t5156), t5157)
-  polyhedron_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polyhedron(s) && polyhedron(t) → polyhedron(INTER(s, t))"), t5158))
+  thm_store.set("POLYHEDRON_INTER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polyhedron(s) && polyhedron(t) → polyhedron(INTER(s, t))"), t5158))
 }
-
-///|
-let polyhedron_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_INTER")
 
 ///|
 /// `POLYHEDRON_INTER`
 pub fn polyhedron_inter() -> @kernel.Thm {
-  polyhedron_inter_c.get()
+  thm_store.get("POLYHEDRON_INTER")
 }
 
 ///|
@@ -9630,16 +8964,13 @@ fn step_239() -> Unit raise {
   let t5160 = @simp.rewrite_tac(@list.List([@sets.inters_0(), @sets.not_in_empty(), @sets.finite_rules()]))
   let t5159 = @tactics.exists_tac(@term_syntax.parse_term("({} : ((Cart[Real, N]) -> Bool) -> Bool)"))
   let t5161 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([polyhedron()])), t5159), t5160)
-  polyhedron_univ_c.set(@tactics.prove(@term_syntax.parse_term("(polyhedron : ((Cart[Real, N]) -> Bool) -> Bool)((UNIV : (Cart[Real, N]) -> Bool))"), t5161))
+  thm_store.set("POLYHEDRON_UNIV", @tactics.prove(@term_syntax.parse_term("(polyhedron : ((Cart[Real, N]) -> Bool) -> Bool)((UNIV : (Cart[Real, N]) -> Bool))"), t5161))
 }
-
-///|
-let polyhedron_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_UNIV")
 
 ///|
 /// `POLYHEDRON_UNIV`
 pub fn polyhedron_univ() -> @kernel.Thm {
-  polyhedron_univ_c.get()
+  thm_store.get("POLYHEDRON_UNIV")
 }
 
 ///|
@@ -9664,16 +8995,13 @@ fn step_240() -> Unit raise {
   let t5163 = @simp.simp_tac(@list.List([@sets.finite_image(), @iterate.finite_numseg(), @sets.forall_in_image()]))
   let t5162 = @tactics.exists_tac(@term_syntax.parse_term("(IMAGE : ((Num, Cart[Real, N]) -> Bool, (Num) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((i : Num) => {(x : Cart[Real, N]) | real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)}, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"))
   let t5177 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([polyhedron()])), t5162), t5163), @tactics.conj_tac), t5176)
-  polyhedron_positive_orthant_c.set(@tactics.prove(@term_syntax.parse_term("(polyhedron : ((Cart[Real, N]) -> Bool) -> Bool)({(x : Cart[Real, N]) | ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)})"), t5177))
+  thm_store.set("POLYHEDRON_POSITIVE_ORTHANT", @tactics.prove(@term_syntax.parse_term("(polyhedron : ((Cart[Real, N]) -> Bool) -> Bool)({(x : Cart[Real, N]) | ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)(x, i)})"), t5177))
 }
-
-///|
-let polyhedron_positive_orthant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_POSITIVE_ORTHANT")
 
 ///|
 /// `POLYHEDRON_POSITIVE_ORTHANT`
 pub fn polyhedron_positive_orthant() -> @kernel.Thm {
-  polyhedron_positive_orthant_c.get()
+  thm_store.get("POLYHEDRON_POSITIVE_ORTHANT")
 }
 
 ///|
@@ -9683,16 +9011,13 @@ fn step_241() -> Unit raise {
   let t5179 = @simp.rewrite_tac(@list.List([@sets.not_in_empty(), @sets.inters_0(), polyhedron_univ()]))
   let t5178 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t5181 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj()])), t5178), t5179), t5180)
-  polyhedron_inters_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && (∀ s : (Cart[Real, N]) -> Bool, IN(s, f) → polyhedron(s)) → polyhedron(INTERS(f))"), t5181))
+  thm_store.set("POLYHEDRON_INTERS", @tactics.prove(@term_syntax.parse_term("∀ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && (∀ s : (Cart[Real, N]) -> Bool, IN(s, f) → polyhedron(s)) → polyhedron(INTERS(f))"), t5181))
 }
-
-///|
-let polyhedron_inters_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_INTERS")
 
 ///|
 /// `POLYHEDRON_INTERS`
 pub fn polyhedron_inters() -> @kernel.Thm {
-  polyhedron_inters_c.get()
+  thm_store.get("POLYHEDRON_INTERS")
 }
 
 ///|
@@ -9718,16 +9043,13 @@ fn step_242() -> Unit raise {
   let t5183 = @simp.rewrite_tac(@list.List([@sets.finite_insert(), @sets.finite_empty(), @sets.inters_2(), @sets.forall_in_insert()]))
   let t5182 = @tactics.exists_tac(@term_syntax.parse_term("{{(x : Cart[Real, N]) | dot(basis(1), x) <= -real_of_num(1)}, {(x : Cart[Real, N]) | dot(-basis(1), x) <= -real_of_num(1)}}"))
   let t5197 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([polyhedron()])), t5182), t5183), t5184), t5185), @tactics.conj_tac), t5195), t5196)
-  polyhedron_empty_c.set(@tactics.prove(@term_syntax.parse_term("(polyhedron : ((Cart[Real, N]) -> Bool) -> Bool)(({} : (Cart[Real, N]) -> Bool))"), t5197))
+  thm_store.set("POLYHEDRON_EMPTY", @tactics.prove(@term_syntax.parse_term("(polyhedron : ((Cart[Real, N]) -> Bool) -> Bool)(({} : (Cart[Real, N]) -> Bool))"), t5197))
 }
-
-///|
-let polyhedron_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_EMPTY")
 
 ///|
 /// `POLYHEDRON_EMPTY`
 pub fn polyhedron_empty() -> @kernel.Thm {
-  polyhedron_empty_c.get()
+  thm_store.get("POLYHEDRON_EMPTY")
 }
 
 ///|
@@ -9748,16 +9070,13 @@ fn step_243() -> Unit raise {
   let t5209 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.asm_simp_tac(@list.List([@vectors.dot_lzero(), @sets.set_rule(@term_syntax.parse_term("{(x : _) | (p : Bool)} == (if p { UNIV } else { {} })"))])), @class.cond_cases_tac), t5199), t5208])
   let t5198 = @class.asm_cases_tac(@term_syntax.parse_term("(a : Cart[Real, N]) == vec(0)"))
   let t5210 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5198), t5209)
-  polyhedron_halfspace_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, polyhedron({(x : Cart[Real, N]) | dot(a, x) <= b})"), t5210))
+  thm_store.set("POLYHEDRON_HALFSPACE_LE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, polyhedron({(x : Cart[Real, N]) | dot(a, x) <= b})"), t5210))
 }
-
-///|
-let polyhedron_halfspace_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_HALFSPACE_LE")
 
 ///|
 /// `POLYHEDRON_HALFSPACE_LE`
 pub fn polyhedron_halfspace_le() -> @kernel.Thm {
-  polyhedron_halfspace_le_c.get()
+  thm_store.get("POLYHEDRON_HALFSPACE_LE")
 }
 
 ///|
@@ -9765,16 +9084,13 @@ pub fn polyhedron_halfspace_le() -> @kernel.Thm {
 fn step_244() -> Unit raise {
   let t5211 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.dot_lneg()), polyhedron_halfspace_le()]))
   let t5212 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((a : Real) >= (b : Real)) == (-a <= -b)"))])), t5211)
-  polyhedron_halfspace_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, polyhedron({(x : Cart[Real, N]) | dot(a, x) >= b})"), t5212))
+  thm_store.set("POLYHEDRON_HALFSPACE_GE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, polyhedron({(x : Cart[Real, N]) | dot(a, x) >= b})"), t5212))
 }
-
-///|
-let polyhedron_halfspace_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_HALFSPACE_GE")
 
 ///|
 /// `POLYHEDRON_HALFSPACE_GE`
 pub fn polyhedron_halfspace_ge() -> @kernel.Thm {
-  polyhedron_halfspace_ge_c.get()
+  thm_store.get("POLYHEDRON_HALFSPACE_GE")
 }
 
 ///|
@@ -9783,16 +9099,13 @@ fn step_245() -> Unit raise {
   let t5214 = @simp.simp_tac(@list.List([polyhedron_inter(), polyhedron_halfspace_le(), polyhedron_halfspace_ge()]))
   let t5213 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : _) | (P : (_) -> Bool)(x) && (Q : (_) -> Bool)(x)} == INTER({(x : _) | P(x)}, {(x : _) | Q(x)})"))]))
   let t5215 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((x : Real) == (b : Real)) == (x <= b && x >= b)"))])), t5213), t5214)
-  polyhedron_hyperplane_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, polyhedron({(x : Cart[Real, N]) | dot(a, x) == b})"), t5215))
+  thm_store.set("POLYHEDRON_HYPERPLANE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, polyhedron({(x : Cart[Real, N]) | dot(a, x) == b})"), t5215))
 }
-
-///|
-let polyhedron_hyperplane_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_HYPERPLANE")
 
 ///|
 /// `POLYHEDRON_HYPERPLANE`
 pub fn polyhedron_hyperplane() -> @kernel.Thm {
-  polyhedron_hyperplane_c.get()
+  thm_store.get("POLYHEDRON_HYPERPLANE")
 }
 
 ///|
@@ -9824,16 +9137,13 @@ fn step_246() -> Unit raise {
   let t5217 = @simp.asm_simp_tac(@list.List([@misc.hull_p(), @class.right_imp_exists_thm(), @class.skolem_thm()]))
   let t5216 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), @convex.affine_hull_finite_intersection_hyperplanes()))
   let t5236 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5216), t5217), @tactics.strip_tac), t5218), t5219), t5220), t5221), @tactics.disch_tac), t5228), t5229), t5234), t5235)
-  affine_imp_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, affine(s) → polyhedron(s)"), t5236))
+  thm_store.set("AFFINE_IMP_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, affine(s) → polyhedron(s)"), t5236))
 }
-
-///|
-let affine_imp_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFFINE_IMP_POLYHEDRON")
 
 ///|
 /// `AFFINE_IMP_POLYHEDRON`
 pub fn affine_imp_polyhedron() -> @kernel.Thm {
-  affine_imp_polyhedron_c.get()
+  thm_store.get("AFFINE_IMP_POLYHEDRON")
 }
 
 ///|
@@ -9863,16 +9173,13 @@ fn step_247() -> Unit raise {
   let t5238 = @simp.asm_rewrite_tac(@list.List([]))
   let t5237 = @tactics.repeat_tac(@tactics.strip_tac)
   let t5255 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([polyhedron(), @class.right_imp_exists_thm(), @class.skolem_thm()])), t5237), t5238), t5239), t5240), @tactics.disch_tac), t5247), t5248), t5253), t5254)
-  polyhedron_imp_closed_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → closed(s)"), t5255))
+  thm_store.set("POLYHEDRON_IMP_CLOSED", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → closed(s)"), t5255))
 }
-
-///|
-let polyhedron_imp_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_IMP_CLOSED")
 
 ///|
 /// `POLYHEDRON_IMP_CLOSED`
 pub fn polyhedron_imp_closed() -> @kernel.Thm {
-  polyhedron_imp_closed_c.get()
+  thm_store.get("POLYHEDRON_IMP_CLOSED")
 }
 
 ///|
@@ -9902,32 +9209,26 @@ fn step_248() -> Unit raise {
   let t5257 = @simp.asm_rewrite_tac(@list.List([]))
   let t5256 = @tactics.repeat_tac(@tactics.strip_tac)
   let t5274 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([polyhedron(), @class.right_imp_exists_thm(), @class.skolem_thm()])), t5256), t5257), t5258), t5259), @tactics.disch_tac), t5266), t5267), t5272), t5273)
-  polyhedron_imp_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → convex(s)"), t5274))
+  thm_store.set("POLYHEDRON_IMP_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → convex(s)"), t5274))
 }
-
-///|
-let polyhedron_imp_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_IMP_CONVEX")
 
 ///|
 /// `POLYHEDRON_IMP_CONVEX`
 pub fn polyhedron_imp_convex() -> @kernel.Thm {
-  polyhedron_imp_convex_c.get()
+  thm_store.get("POLYHEDRON_IMP_CONVEX")
 }
 
 ///|
 /// POLYHEDRON_AFFINE_HULL
 fn step_249() -> Unit raise {
   let t5275 = @simp.simp_tac(@list.List([affine_imp_polyhedron(), @convex.affine_affine_hull()]))
-  polyhedron_affine_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, polyhedron(hull(affine, s))"), t5275))
+  thm_store.set("POLYHEDRON_AFFINE_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, polyhedron(hull(affine, s))"), t5275))
 }
-
-///|
-let polyhedron_affine_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_AFFINE_HULL")
 
 ///|
 /// `POLYHEDRON_AFFINE_HULL`
 pub fn polyhedron_affine_hull() -> @kernel.Thm {
-  polyhedron_affine_hull_c.get()
+  thm_store.get("POLYHEDRON_AFFINE_HULL")
 }
 
 ///|
@@ -9952,16 +9253,13 @@ fn step_250() -> Unit raise {
   let t5276 = @tactics.match_mp_tac(@theorems.mono_exists())
   let t5291 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([polyhedron()])), t5276), @tactics.gen_tac), @tactics.strip_tac), t5277), t5281), t5282), t5283), t5284), t5290])
   let t5292 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t5291)
-  polyhedron_inter_affine_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, N]) | dot(a, x) <= b})))"), t5292))
+  thm_store.set("POLYHEDRON_INTER_AFFINE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, N]) | dot(a, x) <= b})))"), t5292))
 }
-
-///|
-let polyhedron_inter_affine_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_INTER_AFFINE")
 
 ///|
 /// `POLYHEDRON_INTER_AFFINE`
 pub fn polyhedron_inter_affine() -> @kernel.Thm {
-  polyhedron_inter_affine_c.get()
+  thm_store.get("POLYHEDRON_INTER_AFFINE")
 }
 
 ///|
@@ -10129,16 +9427,13 @@ fn step_251() -> Unit raise {
   let t5293 = @meson.meson_tac(@list.List([]))
   let t5294 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_exists()), t5293)])
   let t5413 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([polyhedron_inter_affine()]))), @tactics.eq_tac), t5294), t5298), t5299), t5303), t5304), t5313), t5321), t5329), t5330), t5332), t5337), t5341), t5373), t5381), t5382), t5387), t5389), @tactics.disch_tac), t5390), t5391), t5392), @tactics.conj_tac), t5399), t5405), t5407), t5408), t5409), t5410), t5411), @tactics.ap_term_tac), @tactics.abs_tac), t5412)
-  polyhedron_inter_affine_parallel_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, N]) | dot(a, x) <= b} && (∀ x : Cart[Real, N], IN(x, hull(affine, s)) → IN(x + a, hull(affine, s))))))"), t5413))
+  thm_store.set("POLYHEDRON_INTER_AFFINE_PARALLEL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, N]) | dot(a, x) <= b} && (∀ x : Cart[Real, N], IN(x, hull(affine, s)) → IN(x + a, hull(affine, s))))))"), t5413))
 }
-
-///|
-let polyhedron_inter_affine_parallel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_INTER_AFFINE_PARALLEL")
 
 ///|
 /// `POLYHEDRON_INTER_AFFINE_PARALLEL`
 pub fn polyhedron_inter_affine_parallel() -> @kernel.Thm {
-  polyhedron_inter_affine_parallel_c.get()
+  thm_store.get("POLYHEDRON_INTER_AFFINE_PARALLEL")
 }
 
 ///|
@@ -10218,16 +9513,13 @@ fn step_252() -> Unit raise {
   let t5414 = @meson.meson_tac(@list.List([]))
   let t5415 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_exists()), t5414)])
   let t5470 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([polyhedron_inter_affine_parallel()]))), @tactics.eq_tac), t5415), t5419), t5423), t5431), t5432), t5433), t5434), @tactics.strip_tac), t5435), @tactics.conj_tac), t5439), t5440), @tactics.disch_tac), t5447), @tactics.ants_tac), t5448), t5449), t5456), t5457), @tactics.conj_tac), t5458), @tactics.conj_tac), t5469)
-  polyhedron_inter_affine_parallel_minimal_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, N]) | dot(a, x) <= b} && (∀ x : Cart[Real, N], IN(x, hull(affine, s)) → IN(x + a, hull(affine, s))))) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))))"), t5470))
+  thm_store.set("POLYHEDRON_INTER_AFFINE_PARALLEL_MINIMAL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, N]) | dot(a, x) <= b} && (∀ x : Cart[Real, N], IN(x, hull(affine, s)) → IN(x + a, hull(affine, s))))) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))))"), t5470))
 }
-
-///|
-let polyhedron_inter_affine_parallel_minimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_INTER_AFFINE_PARALLEL_MINIMAL")
 
 ///|
 /// `POLYHEDRON_INTER_AFFINE_PARALLEL_MINIMAL`
 pub fn polyhedron_inter_affine_parallel_minimal() -> @kernel.Thm {
-  polyhedron_inter_affine_parallel_minimal_c.get()
+  thm_store.get("POLYHEDRON_INTER_AFFINE_PARALLEL_MINIMAL")
 }
 
 ///|
@@ -10239,16 +9531,13 @@ fn step_253() -> Unit raise {
   let t5471 = @simp.rewrite_tac(@list.List([polyhedron_inter_affine()]))
   let t5472 = @list.List([@simp.rewrite_tac(@list.List([polyhedron_inter_affine_parallel_minimal()])), t5471])
   let t5476 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t5472), t5473), t5474), t5475)
-  polyhedron_inter_affine_minimal_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, N]) | dot(a, x) <= b})) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))))"), t5476))
+  thm_store.set("POLYHEDRON_INTER_AFFINE_MINIMAL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, N]) | dot(a, x) <= b})) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))))"), t5476))
 }
-
-///|
-let polyhedron_inter_affine_minimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_INTER_AFFINE_MINIMAL")
 
 ///|
 /// `POLYHEDRON_INTER_AFFINE_MINIMAL`
 pub fn polyhedron_inter_affine_minimal() -> @kernel.Thm {
-  polyhedron_inter_affine_minimal_c.get()
+  thm_store.get("POLYHEDRON_INTER_AFFINE_MINIMAL")
 }
 
 ///|
@@ -10414,16 +9703,13 @@ fn step_254() -> Unit raise {
     }
   }))
   let t5600 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5483), t5488), t5490), t5491), t5492), @tactics.eq_tac), t5519), @tactics.disch_tac), t5526), @tactics.disch_tac), t5527), t5528), @tactics.disch_tac), t5535), @tactics.ants_tac), t5537), t5544), t5545), t5549), t5558), t5562), t5563), t5564), t5588), t5589), t5590), t5591), t5592), t5593), t5594), t5595), t5596), t5598), t5599)
-  relative_interior_polyhedron_explicit_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : ((Cart[Real, N]) -> Bool) -> Cart[Real, N], ∀ b : ((Cart[Real, N]) -> Bool) -> Real, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → !(a(h) == vec(0)) && h == {(x : Cart[Real, N]) | dot(a(h), x) <= b(h)}) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) → relative_interior(s) == {(x : Cart[Real, N]) | IN(x, s) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → dot(a(h), x) < b(h))}"), t5600))
+  thm_store.set("RELATIVE_INTERIOR_POLYHEDRON_EXPLICIT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : ((Cart[Real, N]) -> Bool) -> Cart[Real, N], ∀ b : ((Cart[Real, N]) -> Bool) -> Real, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → !(a(h) == vec(0)) && h == {(x : Cart[Real, N]) | dot(a(h), x) <= b(h)}) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) → relative_interior(s) == {(x : Cart[Real, N]) | IN(x, s) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → dot(a(h), x) < b(h))}"), t5600))
 }
-
-///|
-let relative_interior_polyhedron_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_INTERIOR_POLYHEDRON_EXPLICIT")
 
 ///|
 /// `RELATIVE_INTERIOR_POLYHEDRON_EXPLICIT`
 pub fn relative_interior_polyhedron_explicit() -> @kernel.Thm {
-  relative_interior_polyhedron_explicit_c.get()
+  thm_store.get("RELATIVE_INTERIOR_POLYHEDRON_EXPLICIT")
 }
 
 ///|
@@ -11022,16 +10308,13 @@ fn step_255() -> Unit raise {
   let t5624 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@sets.inter_empty(), @convex.affine_hull_empty(), @sets.set_rule(@term_syntax.parse_term("!PSUBSET((s : (_) -> Bool), s)")), facet_of_empty()])), t5602), t5603), t5610), t5613), t5622), t5623), @tactics.strip_tac])
   let t5601 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t6066 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5601), t5624), t5628), t5631), t5637), t5642), t5927), t5928), @tactics.eq_tac), t5929), t5930), @tactics.strip_tac), t5936), t5940), t5941), t5942), t5945), t5949), t5950), @tactics.ants_tac), t5954), t5958), t5965), t5966), t5970), t5971), t5975), t5981), t5985), t5991), t5992), t5996), t6006), t6007), @tactics.strip_tac), t6008), t6009), t6010), t6011), @tactics.strip_tac), t6012), t6016), t6035), t6039), t6047), t6051), t6056), t6057), @tactics.disch_tac), t6061), t6065)
-  facet_of_polyhedron_explicit_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : ((Cart[Real, N]) -> Bool) -> Cart[Real, N], ∀ b : ((Cart[Real, N]) -> Bool) -> Real, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → !(a(h) == vec(0)) && h == {(x : Cart[Real, N]) | dot(a(h), x) <= b(h)}) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) → (∀ c : (Cart[Real, N]) -> Bool, facet_of(c, s) == (∃ h : (Cart[Real, N]) -> Bool, IN(h, f) && c == INTER(s, {(x : Cart[Real, N]) | dot(a(h), x) == b(h)})))"), t6066))
+  thm_store.set("FACET_OF_POLYHEDRON_EXPLICIT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : ((Cart[Real, N]) -> Bool) -> Cart[Real, N], ∀ b : ((Cart[Real, N]) -> Bool) -> Real, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → !(a(h) == vec(0)) && h == {(x : Cart[Real, N]) | dot(a(h), x) <= b(h)}) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) → (∀ c : (Cart[Real, N]) -> Bool, facet_of(c, s) == (∃ h : (Cart[Real, N]) -> Bool, IN(h, f) && c == INTER(s, {(x : Cart[Real, N]) | dot(a(h), x) == b(h)})))"), t6066))
 }
-
-///|
-let facet_of_polyhedron_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_POLYHEDRON_EXPLICIT")
 
 ///|
 /// `FACET_OF_POLYHEDRON_EXPLICIT`
 pub fn facet_of_polyhedron_explicit() -> @kernel.Thm {
-  facet_of_polyhedron_explicit_c.get()
+  thm_store.get("FACET_OF_POLYHEDRON_EXPLICIT")
 }
 
 ///|
@@ -11278,16 +10561,13 @@ fn step_256() -> Unit raise {
   }), t6074), t6075), @tactics.all_tac])
   let t6067 = @class.asm_cases_tac(@term_syntax.parse_term("(f : ((Cart[Real, N]) -> Bool) -> Bool) == {}"))
   let t6249 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6067), t6076), t6080), t6086), t6087), t6093), t6099), t6103), t6106), t6112), t6116), t6146), t6150), t6151), t6152), t6155), t6159), t6160), @tactics.ants_tac), t6164), t6168), t6175), t6176), t6180), t6186), t6190), t6196), t6197), t6201), t6211), t6212), @tactics.strip_tac), t6213), t6214), t6215), t6216), @tactics.strip_tac), t6217), t6221), t6240), t6241), t6242), t6243), t6244), t6245), t6246), t6247), t6248)
-  face_of_polyhedron_subset_explicit_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : ((Cart[Real, N]) -> Bool) -> Cart[Real, N], ∀ b : ((Cart[Real, N]) -> Bool) -> Real, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → !(a(h) == vec(0)) && h == {(x : Cart[Real, N]) | dot(a(h), x) <= b(h)}) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) → (∀ c : (Cart[Real, N]) -> Bool, face_of(c, s) && !(c == {}) && !(c == s) → (∃ h : (Cart[Real, N]) -> Bool, IN(h, f) && SUBSET(c, INTER(s, {(x : Cart[Real, N]) | dot(a(h), x) == b(h)}))))"), t6249))
+  thm_store.set("FACE_OF_POLYHEDRON_SUBSET_EXPLICIT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : ((Cart[Real, N]) -> Bool) -> Cart[Real, N], ∀ b : ((Cart[Real, N]) -> Bool) -> Real, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → !(a(h) == vec(0)) && h == {(x : Cart[Real, N]) | dot(a(h), x) <= b(h)}) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) → (∀ c : (Cart[Real, N]) -> Bool, face_of(c, s) && !(c == {}) && !(c == s) → (∃ h : (Cart[Real, N]) -> Bool, IN(h, f) && SUBSET(c, INTER(s, {(x : Cart[Real, N]) | dot(a(h), x) == b(h)}))))"), t6249))
 }
-
-///|
-let face_of_polyhedron_subset_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_POLYHEDRON_SUBSET_EXPLICIT")
 
 ///|
 /// `FACE_OF_POLYHEDRON_SUBSET_EXPLICIT`
 pub fn face_of_polyhedron_subset_explicit() -> @kernel.Thm {
-  face_of_polyhedron_subset_explicit_c.get()
+  thm_store.get("FACE_OF_POLYHEDRON_SUBSET_EXPLICIT")
 }
 
 ///|
@@ -11523,16 +10803,13 @@ fn step_257() -> Unit raise {
     @tactics.then_tac(@tactics.strip_assume_tac(th), t6255)
   })
   let t6433 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6256), t6262), t6263), t6269), t6275), t6279), t6282), t6288), t6292), t6322), t6326), t6327), t6328), t6329), @tactics.disch_tac), t6333), t6338), t6339), t6340), t6341), @tactics.conj_tac), t6357), t6361), t6373), t6374), t6375), t6376), t6385), t6391), t6392), t6393), t6394), t6395), t6396), t6397), @tactics.strip_tac), t6407), t6408), t6409), t6419), t6420), t6421), @tactics.disch_tac), t6425), t6427), @tactics.strip_tac), t6428), t6429), t6430), t6431), t6432)
-  face_of_polyhedron_explicit_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : ((Cart[Real, N]) -> Bool) -> Cart[Real, N], ∀ b : ((Cart[Real, N]) -> Bool) -> Real, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → !(a(h) == vec(0)) && h == {(x : Cart[Real, N]) | dot(a(h), x) <= b(h)}) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) → (∀ c : (Cart[Real, N]) -> Bool, face_of(c, s) && !(c == {}) && !(c == s) → c == INTERS({INTER(s, {(x : Cart[Real, N]) | dot(a(h), x) == b(h)}) | h : (Cart[Real, N]) -> Bool | IN(h, f) && SUBSET(c, INTER(s, {(x : Cart[Real, N]) | dot(a(h), x) == b(h)}))}))"), t6433))
+  thm_store.set("FACE_OF_POLYHEDRON_EXPLICIT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : ((Cart[Real, N]) -> Bool) -> Cart[Real, N], ∀ b : ((Cart[Real, N]) -> Bool) -> Real, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → !(a(h) == vec(0)) && h == {(x : Cart[Real, N]) | dot(a(h), x) <= b(h)}) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) → (∀ c : (Cart[Real, N]) -> Bool, face_of(c, s) && !(c == {}) && !(c == s) → c == INTERS({INTER(s, {(x : Cart[Real, N]) | dot(a(h), x) == b(h)}) | h : (Cart[Real, N]) -> Bool | IN(h, f) && SUBSET(c, INTER(s, {(x : Cart[Real, N]) | dot(a(h), x) == b(h)}))}))"), t6433))
 }
-
-///|
-let face_of_polyhedron_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_POLYHEDRON_EXPLICIT")
 
 ///|
 /// `FACE_OF_POLYHEDRON_EXPLICIT`
 pub fn face_of_polyhedron_explicit() -> @kernel.Thm {
-  face_of_polyhedron_explicit_c.get()
+  thm_store.get("FACE_OF_POLYHEDRON_EXPLICIT")
 }
 
 ///|
@@ -11599,16 +10876,13 @@ fn step_258() -> Unit raise {
     })(t6438(x6439))
   })
   let t6480 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6440), t6448), t6449), t6452), @tactics.strip_tac), t6456), @tactics.ants_tac), t6458), t6465), t6466), t6467), t6468), t6469), t6470), t6476), t6477), t6478), t6479)
-  facet_of_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, polyhedron(s) && facet_of(c, s) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && SUBSET(s, {(x : Cart[Real, N]) | dot(a, x) <= b}) && c == INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}))"), t6480))
+  thm_store.set("FACET_OF_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, polyhedron(s) && facet_of(c, s) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && SUBSET(s, {(x : Cart[Real, N]) | dot(a, x) <= b}) && c == INTER(s, {(x : Cart[Real, N]) | dot(a, x) == b}))"), t6480))
 }
-
-///|
-let facet_of_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACET_OF_POLYHEDRON")
 
 ///|
 /// `FACET_OF_POLYHEDRON`
 pub fn facet_of_polyhedron() -> @kernel.Thm {
-  facet_of_polyhedron_c.get()
+  thm_store.get("FACET_OF_POLYHEDRON")
 }
 
 ///|
@@ -11672,16 +10946,13 @@ fn step_259() -> Unit raise {
     })(t6485(x6486))
   })
   let t6527 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6487), t6488), t6489), t6492), @tactics.strip_tac), t6496), @tactics.ants_tac), t6498), t6501), t6505), @tactics.ants_tac), t6507), t6514), t6515), t6521), @tactics.ap_term_tac), t6523), t6524), t6525), t6526)
-  face_of_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, polyhedron(s) && face_of(c, s) && !(c == {}) && !(c == s) → c == INTERS({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s) && SUBSET(c, f)})"), t6527))
+  thm_store.set("FACE_OF_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, polyhedron(s) && face_of(c, s) && !(c == {}) && !(c == s) → c == INTERS({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s) && SUBSET(c, f)})"), t6527))
 }
-
-///|
-let face_of_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_POLYHEDRON")
 
 ///|
 /// `FACE_OF_POLYHEDRON`
 pub fn face_of_polyhedron() -> @kernel.Thm {
-  face_of_polyhedron_c.get()
+  thm_store.get("FACE_OF_POLYHEDRON")
 }
 
 ///|
@@ -11701,16 +10972,13 @@ fn step_260() -> Unit raise {
     })(t6531(x6532))
   })
   let t6538 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6533), t6535), t6536), t6537)
-  face_of_polyhedron_subset_facet_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, polyhedron(s) && face_of(c, s) && !(c == {}) && !(c == s) → (∃ f : (Cart[Real, N]) -> Bool, facet_of(f, s) && SUBSET(c, f))"), t6538))
+  thm_store.set("FACE_OF_POLYHEDRON_SUBSET_FACET", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, polyhedron(s) && face_of(c, s) && !(c == {}) && !(c == s) → (∃ f : (Cart[Real, N]) -> Bool, facet_of(f, s) && SUBSET(c, f))"), t6538))
 }
-
-///|
-let face_of_polyhedron_subset_facet_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_POLYHEDRON_SUBSET_FACET")
 
 ///|
 /// `FACE_OF_POLYHEDRON_SUBSET_FACET`
 pub fn face_of_polyhedron_subset_facet() -> @kernel.Thm {
-  face_of_polyhedron_subset_facet_c.get()
+  thm_store.get("FACE_OF_POLYHEDRON_SUBSET_FACET")
 }
 
 ///|
@@ -11726,16 +10994,13 @@ fn step_261() -> Unit raise {
   let t6539 = @term_syntax.parse_term("(c : (Cart[Real, N]) -> Bool)")
   let t6540 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t6539]), face_of_polyhedron_subset_facet()))
   let t6548 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6540), t6541), t6542), t6543), t6544), t6545), t6546), t6547)
-  face_of_polyhedron_face_of_facet_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, polyhedron(s) && face_of(c, s) && !(c == {}) && !(c == s) → (∃ f : (Cart[Real, N]) -> Bool, face_of(c, f) && facet_of(f, s))"), t6548))
+  thm_store.set("FACE_OF_POLYHEDRON_FACE_OF_FACET", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, polyhedron(s) && face_of(c, s) && !(c == {}) && !(c == s) → (∃ f : (Cart[Real, N]) -> Bool, face_of(c, f) && facet_of(f, s))"), t6548))
 }
-
-///|
-let face_of_polyhedron_face_of_facet_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_POLYHEDRON_FACE_OF_FACET")
 
 ///|
 /// `FACE_OF_POLYHEDRON_FACE_OF_FACET`
 pub fn face_of_polyhedron_face_of_facet() -> @kernel.Thm {
-  face_of_polyhedron_face_of_facet_c.get()
+  thm_store.get("FACE_OF_POLYHEDRON_FACE_OF_FACET")
 }
 
 ///|
@@ -11761,16 +11026,13 @@ fn step_262() -> Unit raise {
   let t6550 = @class.asm_cases_tac(@term_syntax.parse_term("(f : (Cart[Real, N]) -> Bool) == {}"))
   let t6549 = @list.List([@simp.simp_tac(@list.List([exposed_face_of()])), @tactics.all_tac])
   let t6566 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t6549), @tactics.disch_tac), t6550), t6551), t6552), t6553), t6555), t6556), t6560), t6561), t6562), t6563), t6564), t6565)
-  exposed_face_of_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, polyhedron(s) → exposed_face_of(f, s) == face_of(f, s)"), t6566))
+  thm_store.set("EXPOSED_FACE_OF_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, polyhedron(s) → exposed_face_of(f, s) == face_of(f, s)"), t6566))
 }
-
-///|
-let exposed_face_of_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPOSED_FACE_OF_POLYHEDRON")
 
 ///|
 /// `EXPOSED_FACE_OF_POLYHEDRON`
 pub fn exposed_face_of_polyhedron() -> @kernel.Thm {
-  exposed_face_of_polyhedron_c.get()
+  thm_store.get("EXPOSED_FACE_OF_POLYHEDRON")
 }
 
 ///|
@@ -11827,16 +11089,13 @@ fn step_263() -> Unit raise {
     })(t6571(x6572))
   })
   let t6609 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6573), t6574), t6575), t6578), @tactics.strip_tac), t6582), @tactics.ants_tac), t6584), t6591), t6592), t6593), t6594), t6595), t6596), t6600), t6601), t6602), t6603), t6604), t6605), t6606), t6607), t6608)
-  face_of_polyhedron_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, polyhedron(s) && face_of(c, s) → polyhedron(c)"), t6609))
+  thm_store.set("FACE_OF_POLYHEDRON_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, polyhedron(s) && face_of(c, s) → polyhedron(c)"), t6609))
 }
-
-///|
-let face_of_polyhedron_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_POLYHEDRON_POLYHEDRON")
 
 ///|
 /// `FACE_OF_POLYHEDRON_POLYHEDRON`
 pub fn face_of_polyhedron_polyhedron() -> @kernel.Thm {
-  face_of_polyhedron_polyhedron_c.get()
+  thm_store.get("FACE_OF_POLYHEDRON_POLYHEDRON")
 }
 
 ///|
@@ -11909,32 +11168,26 @@ fn step_264() -> Unit raise {
     })(t6614(x6615))
   })
   let t6661 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6616), t6617), t6618), t6621), @tactics.strip_tac), t6622), t6627), t6628), t6629), t6637), t6638), t6640), t6641), t6645), @tactics.ants_tac), t6647), t6648), t6649), t6652), t6653), @tactics.disch_tac), t6654), @tactics.conj_tac), t6655), t6656), t6660)
-  finite_polyhedron_faces_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → FINITE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s)})"), t6661))
+  thm_store.set("FINITE_POLYHEDRON_FACES", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → FINITE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s)})"), t6661))
 }
-
-///|
-let finite_polyhedron_faces_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_POLYHEDRON_FACES")
 
 ///|
 /// `FINITE_POLYHEDRON_FACES`
 pub fn finite_polyhedron_faces() -> @kernel.Thm {
-  finite_polyhedron_faces_c.get()
+  thm_store.get("FINITE_POLYHEDRON_FACES")
 }
 
 ///|
 /// FINITE_POLYHEDRON_EXPOSED_FACES
 fn step_265() -> Unit raise {
   let t6662 = @simp.simp_tac(@list.List([exposed_face_of_polyhedron(), finite_polyhedron_faces()]))
-  finite_polyhedron_exposed_faces_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → FINITE({(f : (Cart[Real, N]) -> Bool) | exposed_face_of(f, s)})"), t6662))
+  thm_store.set("FINITE_POLYHEDRON_EXPOSED_FACES", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → FINITE({(f : (Cart[Real, N]) -> Bool) | exposed_face_of(f, s)})"), t6662))
 }
-
-///|
-let finite_polyhedron_exposed_faces_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_POLYHEDRON_EXPOSED_FACES")
 
 ///|
 /// `FINITE_POLYHEDRON_EXPOSED_FACES`
 pub fn finite_polyhedron_exposed_faces() -> @kernel.Thm {
-  finite_polyhedron_exposed_faces_c.get()
+  thm_store.get("FINITE_POLYHEDRON_EXPOSED_FACES")
 }
 
 ///|
@@ -11969,16 +11222,13 @@ fn step_266() -> Unit raise {
   let t6664 = @simp.once_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("face_of({(v : Cart[Real, _])}, (s : (Cart[Real, _]) -> Bool)) == IN({v}, {(f : (Cart[Real, _]) -> Bool) | face_of(f, s)})"))]))
   let t6663 = @simp.rewrite_tac(@list.List([@equal.gsym(face_of_sing())]))
   let t6684 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6663), t6664), t6665), t6666), t6667), @tactics.disch_tac), t6668), t6669), t6676), t6677), @tactics.gen_tac), t6682), t6683)
-  finite_polyhedron_extreme_points_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → FINITE({(v : Cart[Real, N]) | extreme_point_of(v, s)})"), t6684))
+  thm_store.set("FINITE_POLYHEDRON_EXTREME_POINTS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → FINITE({(v : Cart[Real, N]) | extreme_point_of(v, s)})"), t6684))
 }
-
-///|
-let finite_polyhedron_extreme_points_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_POLYHEDRON_EXTREME_POINTS")
 
 ///|
 /// `FINITE_POLYHEDRON_EXTREME_POINTS`
 pub fn finite_polyhedron_extreme_points() -> @kernel.Thm {
-  finite_polyhedron_extreme_points_c.get()
+  thm_store.get("FINITE_POLYHEDRON_EXTREME_POINTS")
 }
 
 ///|
@@ -11987,16 +11237,13 @@ fn step_267() -> Unit raise {
   let t6686 = @simp.simp_tac(@list.List([@sets.finite_restrict(), finite_polyhedron_faces()]))
   let t6685 = @simp.once_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : _) | (P : (_) -> Bool)(x) && (Q : (_) -> Bool)(x)} == {(x : _) | IN(x, {(x : _) | P(x)}) && Q(x)}"))]))
   let t6687 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([facet_of()])), t6685), t6686)
-  finite_polyhedron_facets_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → FINITE({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s)})"), t6687))
+  thm_store.set("FINITE_POLYHEDRON_FACETS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → FINITE({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s)})"), t6687))
 }
-
-///|
-let finite_polyhedron_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_POLYHEDRON_FACETS")
 
 ///|
 /// `FINITE_POLYHEDRON_FACETS`
 pub fn finite_polyhedron_facets() -> @kernel.Thm {
-  finite_polyhedron_facets_c.get()
+  thm_store.get("FINITE_POLYHEDRON_FACETS")
 }
 
 ///|
@@ -12091,16 +11338,13 @@ fn step_268() -> Unit raise {
     })(t6692(x6693))
   })
   let t6759 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6694), t6702), t6703), t6706), @tactics.strip_tac), t6710), t6714), t6715), @tactics.ants_tac), t6720), @tactics.ants_tac), t6721), t6722), t6723), t6724), t6725), @tactics.conj_tac), t6758)
-  relative_interior_of_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → relative_interior(s) == DIFF(s, UNIONS({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s)}))"), t6759))
+  thm_store.set("RELATIVE_INTERIOR_OF_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → relative_interior(s) == DIFF(s, UNIONS({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s)}))"), t6759))
 }
-
-///|
-let relative_interior_of_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_INTERIOR_OF_POLYHEDRON")
 
 ///|
 /// `RELATIVE_INTERIOR_OF_POLYHEDRON`
 pub fn relative_interior_of_polyhedron() -> @kernel.Thm {
-  relative_interior_of_polyhedron_c.get()
+  thm_store.get("RELATIVE_INTERIOR_OF_POLYHEDRON")
 }
 
 ///|
@@ -12111,16 +11355,13 @@ fn step_269() -> Unit raise {
   let t6761 = @tactics.match_mp_tac(@sets.set_rule(@term_syntax.parse_term("SUBSET((f : (_) -> Bool), (s : (_) -> Bool)) → DIFF(s, DIFF(s, f)) == f")))
   let t6760 = @simp.asm_simp_tac(@list.List([relative_interior_of_polyhedron()]))
   let t6764 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6760), t6761), t6762), t6763)
-  relative_boundary_of_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → DIFF(s, relative_interior(s)) == UNIONS({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s)})"), t6764))
+  thm_store.set("RELATIVE_BOUNDARY_OF_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → DIFF(s, relative_interior(s)) == UNIONS({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s)})"), t6764))
 }
-
-///|
-let relative_boundary_of_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_BOUNDARY_OF_POLYHEDRON")
 
 ///|
 /// `RELATIVE_BOUNDARY_OF_POLYHEDRON`
 pub fn relative_boundary_of_polyhedron() -> @kernel.Thm {
-  relative_boundary_of_polyhedron_c.get()
+  thm_store.get("RELATIVE_BOUNDARY_OF_POLYHEDRON")
 }
 
 ///|
@@ -12128,32 +11369,26 @@ pub fn relative_boundary_of_polyhedron() -> @kernel.Thm {
 fn step_270() -> Unit raise {
   let t6765 = @simp.rewrite_tac(@list.List([relative_boundary_of_polyhedron()]))
   let t6766 = @tactics.then_tac(@simp.simp_tac(@list.List([@convex.relative_frontier(), polyhedron_imp_closed(), @topology.closure_closed()])), t6765)
-  relative_frontier_of_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → relative_frontier(s) == UNIONS({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s)})"), t6766))
+  thm_store.set("RELATIVE_FRONTIER_OF_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → relative_frontier(s) == UNIONS({(f : (Cart[Real, N]) -> Bool) | facet_of(f, s)})"), t6766))
 }
-
-///|
-let relative_frontier_of_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_FRONTIER_OF_POLYHEDRON")
 
 ///|
 /// `RELATIVE_FRONTIER_OF_POLYHEDRON`
 pub fn relative_frontier_of_polyhedron() -> @kernel.Thm {
-  relative_frontier_of_polyhedron_c.get()
+  thm_store.get("RELATIVE_FRONTIER_OF_POLYHEDRON")
 }
 
 ///|
 /// RELATIVE_FRONTIER_OF_POLYHEDRON_ALT
 fn step_271() -> Unit raise {
   let t6767 = @simp.asm_simp_tac(@list.List([relative_frontier_of_convex_closed(), polyhedron_imp_closed(), polyhedron_imp_convex()]))
-  relative_frontier_of_polyhedron_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → relative_frontier(s) == UNIONS({(f : (Cart[Real, N]) -> Bool) | face_of(f, s) && !(f == s)})"), t6767))
+  thm_store.set("RELATIVE_FRONTIER_OF_POLYHEDRON_ALT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → relative_frontier(s) == UNIONS({(f : (Cart[Real, N]) -> Bool) | face_of(f, s) && !(f == s)})"), t6767))
 }
-
-///|
-let relative_frontier_of_polyhedron_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_FRONTIER_OF_POLYHEDRON_ALT")
 
 ///|
 /// `RELATIVE_FRONTIER_OF_POLYHEDRON_ALT`
 pub fn relative_frontier_of_polyhedron_alt() -> @kernel.Thm {
-  relative_frontier_of_polyhedron_alt_c.get()
+  thm_store.get("RELATIVE_FRONTIER_OF_POLYHEDRON_ALT")
 }
 
 ///|
@@ -12298,16 +11533,13 @@ fn step_272() -> Unit raise {
   let t6772 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@convex.affine_hull_empty(), @sets.inter_empty(), @sets.psubset_irrefl()])), t6769), t6770), t6771), @tactics.strip_tac])
   let t6768 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t6883 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6768), t6772), t6776), t6779), t6783), t6789), t6793), t6797), @tactics.ants_tac), t6803), t6804), t6805), t6806), @tactics.disch_tac), t6813), @tactics.ants_tac), t6815), t6822), t6823), @tactics.strip_tac), t6825), t6826), @tactics.ants_tac), t6833), t6834), t6835), t6836), t6843), t6847), t6848), t6852), @tactics.ants_tac), t6857), t6858), t6859), t6860), t6861), t6868), t6869), t6871), t6875), t6878), t6879), t6880), t6881), t6882)
-  facets_of_polyhedron_explicit_distinct_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : ((Cart[Real, N]) -> Bool) -> Cart[Real, N], ∀ b : ((Cart[Real, N]) -> Bool) -> Real, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → !(a(h) == vec(0)) && h == {(x : Cart[Real, N]) | dot(a(h), x) <= b(h)}) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) → (∀ h1 : (Cart[Real, N]) -> Bool, ∀ h2 : (Cart[Real, N]) -> Bool, IN(h1, f) && IN(h2, f) && INTER(s, {(x : Cart[Real, N]) | dot(a(h1), x) == b(h1)}) == INTER(s, {(x : Cart[Real, N]) | dot(a(h2), x) == b(h2)}) → h1 == h2)"), t6883))
+  thm_store.set("FACETS_OF_POLYHEDRON_EXPLICIT_DISTINCT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : ((Cart[Real, N]) -> Bool) -> Cart[Real, N], ∀ b : ((Cart[Real, N]) -> Bool) -> Real, FINITE(f) && s == INTER(hull(affine, s), INTERS(f)) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → !(a(h) == vec(0)) && h == {(x : Cart[Real, N]) | dot(a(h), x) <= b(h)}) && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) → (∀ h1 : (Cart[Real, N]) -> Bool, ∀ h2 : (Cart[Real, N]) -> Bool, IN(h1, f) && IN(h2, f) && INTER(s, {(x : Cart[Real, N]) | dot(a(h1), x) == b(h1)}) == INTER(s, {(x : Cart[Real, N]) | dot(a(h2), x) == b(h2)}) → h1 == h2)"), t6883))
 }
-
-///|
-let facets_of_polyhedron_explicit_distinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACETS_OF_POLYHEDRON_EXPLICIT_DISTINCT")
 
 ///|
 /// `FACETS_OF_POLYHEDRON_EXPLICIT_DISTINCT`
 pub fn facets_of_polyhedron_explicit_distinct() -> @kernel.Thm {
-  facets_of_polyhedron_explicit_distinct_c.get()
+  thm_store.get("FACETS_OF_POLYHEDRON_EXPLICIT_DISTINCT")
 }
 
 ///|
@@ -12350,16 +11582,13 @@ fn step_273() -> Unit raise {
   let t6885 = @class.asm_cases_tac(@term_syntax.parse_term("∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', (f : ((Cart[Real, N]) -> Bool) -> Bool)) → PSUBSET((s : (Cart[Real, N]) -> Bool), INTER(hull(affine, s), INTERS(f')))"))
   let t6884 = @wf.wf_induct_tac(@term_syntax.parse_term("CARD((f : ((Cart[Real, N]) -> Bool) -> Bool))"))
   let t6914 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6884), @tactics.strip_tac), t6885), t6886), t6893), t6894), t6895), @tactics.strip_tac), t6902), t6903), @tactics.ants_tac), t6913)
-  polyhedron_minimal_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, FINITE(f) && INTER(hull(affine, s), INTERS(f)) == s → (∃ f' : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f') && SUBSET(f', f) && INTER(hull(affine, s), INTERS(f')) == s && (∀ f'' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f'', f') → PSUBSET(s, INTER(hull(affine, s), INTERS(f'')))))"), t6914))
+  thm_store.set("POLYHEDRON_MINIMAL_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ f : ((Cart[Real, N]) -> Bool) -> Bool, ∀ s : (Cart[Real, N]) -> Bool, FINITE(f) && INTER(hull(affine, s), INTERS(f)) == s → (∃ f' : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f') && SUBSET(f', f) && INTER(hull(affine, s), INTERS(f')) == s && (∀ f'' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f'', f') → PSUBSET(s, INTER(hull(affine, s), INTERS(f'')))))"), t6914))
 }
-
-///|
-let polyhedron_minimal_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_MINIMAL_LEMMA")
 
 ///|
 /// `POLYHEDRON_MINIMAL_LEMMA`
 pub fn polyhedron_minimal_lemma() -> @kernel.Thm {
-  polyhedron_minimal_lemma_c.get()
+  thm_store.get("POLYHEDRON_MINIMAL_LEMMA")
 }
 
 ///|
@@ -12388,16 +11617,13 @@ fn step_274() -> Unit raise {
   let t6916 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : ((Cart[Real, N]) -> Bool) -> Bool)"), t6915]), polyhedron_minimal_lemma()))
   let t6934 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(f : ((Cart[Real, N]) -> Bool) -> Bool)"))(@tactics.strip_assume_tac)), t6916), @tactics.ants_tac), t6926), t6933])
   let t6935 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([polyhedron()]))), @tactics.eq_tac), t6934)
-  polyhedron_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && INTER(hull(affine, s), INTERS(f)) == s && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, N]) | dot(a, x) <= b})))"), t6935))
+  thm_store.set("POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && INTER(hull(affine, s), INTERS(f)) == s && (∀ f' : ((Cart[Real, N]) -> Bool) -> Bool, PSUBSET(f', f) → PSUBSET(s, INTER(hull(affine, s), INTERS(f')))) && (∀ h : (Cart[Real, N]) -> Bool, IN(h, f) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && h == {(x : Cart[Real, N]) | dot(a, x) <= b})))"), t6935))
 }
-
-///|
-let polyhedron_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON")
 
 ///|
 /// `POLYHEDRON`
 pub fn polyhedron_v1() -> @kernel.Thm {
-  polyhedron_v1_c.get()
+  thm_store.get("POLYHEDRON")
 }
 
 ///|
@@ -12602,16 +11828,13 @@ fn step_275() -> Unit raise {
   let t6937 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t6936 = @simp.asm_simp_tac(@list.List([polyhedron_imp_closed(), polyhedron_imp_convex(), finite_polyhedron_exposed_faces()]))
   let t7102 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), @tactics.strip_tac), t6936), t6937), t6938), t6939), t6943), t6946), t6950), t6953), t6954), t6961), t6965), t6966), t6970), t6975), t6976), t6977), t6978), t6979), t6980), t6981), @tactics.disch_tac), t6982), @tactics.disch_tac), t6986), t6994), t6998), t7042), t7043), t7044), t7065), t7069), t7073), t7074), t7085), t7086), t7092), t7093), t7097), t7100), t7101)
-  polyhedron_eq_finite_exposed_faces_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (closed(s) && convex(s) && FINITE({(f : (Cart[Real, N]) -> Bool) | exposed_face_of(f, s)}))"), t7102))
+  thm_store.set("POLYHEDRON_EQ_FINITE_EXPOSED_FACES", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (closed(s) && convex(s) && FINITE({(f : (Cart[Real, N]) -> Bool) | exposed_face_of(f, s)}))"), t7102))
 }
-
-///|
-let polyhedron_eq_finite_exposed_faces_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_EQ_FINITE_EXPOSED_FACES")
 
 ///|
 /// `POLYHEDRON_EQ_FINITE_EXPOSED_FACES`
 pub fn polyhedron_eq_finite_exposed_faces() -> @kernel.Thm {
-  polyhedron_eq_finite_exposed_faces_c.get()
+  thm_store.get("POLYHEDRON_EQ_FINITE_EXPOSED_FACES")
 }
 
 ///|
@@ -12625,16 +11848,13 @@ fn step_276() -> Unit raise {
   let t7104 = @simp.rewrite_tac(@list.List([polyhedron_eq_finite_exposed_faces()]))
   let t7103 = @simp.asm_simp_tac(@list.List([polyhedron_imp_closed(), polyhedron_imp_convex(), finite_polyhedron_faces()]))
   let t7110 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), @tactics.strip_tac), t7103), t7104), t7105), t7106), t7107), t7108), t7109)
-  polyhedron_eq_finite_faces_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (closed(s) && convex(s) && FINITE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s)}))"), t7110))
+  thm_store.set("POLYHEDRON_EQ_FINITE_FACES", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (closed(s) && convex(s) && FINITE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s)}))"), t7110))
 }
-
-///|
-let polyhedron_eq_finite_faces_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_EQ_FINITE_FACES")
 
 ///|
 /// `POLYHEDRON_EQ_FINITE_FACES`
 pub fn polyhedron_eq_finite_faces() -> @kernel.Thm {
-  polyhedron_eq_finite_faces_c.get()
+  thm_store.get("POLYHEDRON_EQ_FINITE_FACES")
 }
 
 ///|
@@ -12666,16 +11886,13 @@ fn step_277() -> Unit raise {
   let t7112 = @simp.rewrite_tac(@list.List([@topology.closed_translation_eq()]))
   let t7111 = @simp.rewrite_tac(@list.List([polyhedron_eq_finite_faces()]))
   let t7130 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7111), t7112), @tactics.ap_term_tac), t7113), @tactics.ap_term_tac), t7114), t7115), t7125), t7126), t7127), t7128), t7129), @vectors.vector_arith_tac)
-  polyhedron_translation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, polyhedron(IMAGE((x : Cart[Real, N]) => a + x, s)) == polyhedron(s)"), t7130))
+  thm_store.set("POLYHEDRON_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, polyhedron(IMAGE((x : Cart[Real, N]) => a + x, s)) == polyhedron(s)"), t7130))
 }
-
-///|
-let polyhedron_translation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_TRANSLATION_EQ")
 
 ///|
 /// `POLYHEDRON_TRANSLATION_EQ`
 pub fn polyhedron_translation_eq() -> @kernel.Thm {
-  polyhedron_translation_eq_c.get()
+  thm_store.get("POLYHEDRON_TRANSLATION_EQ")
 }
 
 ///|
@@ -12725,16 +11942,13 @@ fn step_279() -> Unit raise {
   let t7132 = @list.List([@meson.asm_meson_tac(@list.List([@topology.closed_injective_linear_image_eq()])), @tactics.all_tac])
   let t7131 = @simp.rewrite_tac(@list.List([polyhedron_eq_finite_faces()]))
   let t7158 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7131), @tactics.binop_tac), t7132), @tactics.binop_tac), t7133), t7134), t7135), t7145), t7146), t7147), @tactics.disch_tac), t7148), t7149), t7156), t7157)
-  polyhedron_linear_image_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, M], f(x) == y) → polyhedron(IMAGE(f, s)) == polyhedron(s)"), t7158))
+  thm_store.set("POLYHEDRON_LINEAR_IMAGE_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, M], f(x) == y) → polyhedron(IMAGE(f, s)) == polyhedron(s)"), t7158))
 }
-
-///|
-let polyhedron_linear_image_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_LINEAR_IMAGE_EQ")
 
 ///|
 /// `POLYHEDRON_LINEAR_IMAGE_EQ`
 pub fn polyhedron_linear_image_eq() -> @kernel.Thm {
-  polyhedron_linear_image_eq_c.get()
+  thm_store.get("POLYHEDRON_LINEAR_IMAGE_EQ")
 }
 
 ///|
@@ -12751,16 +11965,13 @@ fn step_281() -> Unit raise {
   let t7160 = @tactics.match_mp_tac(polyhedron_linear_image_eq())
   let t7159 = @tactics.conv_tac(@equal.sym_conv)
   let t7163 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@theorems.eq_imp())), t7159), t7160), t7161), t7162), @vectors.vector_arith_tac)
-  polyhedron_negations_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → polyhedron(IMAGE(op_minus_minus, s))"), t7163))
+  thm_store.set("POLYHEDRON_NEGATIONS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → polyhedron(IMAGE(op_minus_minus, s))"), t7163))
 }
-
-///|
-let polyhedron_negations_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_NEGATIONS")
 
 ///|
 /// `POLYHEDRON_NEGATIONS`
 pub fn polyhedron_negations() -> @kernel.Thm {
-  polyhedron_negations_c.get()
+  thm_store.get("POLYHEDRON_NEGATIONS")
 }
 
 ///|
@@ -12809,16 +12020,13 @@ fn step_282() -> Unit raise {
     })(x7172))
   }, @list.List([polyhedron()]))
   let t7195 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7173), @tactics.strip_tac), t7177), t7178), t7179), t7180), t7181), @tactics.disch_tac), t7188), t7189), @tactics.strip_tac), t7190), t7193), t7194)
-  polyhedron_linear_preimage_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, linear(f) && polyhedron(s) → polyhedron({(x : Cart[Real, M]) | IN(f(x), s)})"), t7195))
+  thm_store.set("POLYHEDRON_LINEAR_PREIMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, linear(f) && polyhedron(s) → polyhedron({(x : Cart[Real, M]) | IN(f(x), s)})"), t7195))
 }
-
-///|
-let polyhedron_linear_preimage_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_LINEAR_PREIMAGE")
 
 ///|
 /// `POLYHEDRON_LINEAR_PREIMAGE`
 pub fn polyhedron_linear_preimage() -> @kernel.Thm {
-  polyhedron_linear_preimage_c.get()
+  thm_store.get("POLYHEDRON_LINEAR_PREIMAGE")
 }
 
 ///|
@@ -12831,32 +12039,26 @@ fn step_283() -> Unit raise {
   let t7200 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @simp.rewrite_tac(@list.List([polytope()]))), t7196), t7197), t7198), t7199)
   let t7201 = @list.List([@simp.simp_tac(@list.List([finite_polytope_faces(), polyhedron_eq_finite_faces(), polytope_imp_closed(), polytope_imp_convex(), polytope_imp_bounded()])), t7200])
   let t7202 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t7201)
-  polytope_eq_bounded_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) == (polyhedron(s) && bounded(s))"), t7202))
+  thm_store.set("POLYTOPE_EQ_BOUNDED_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) == (polyhedron(s) && bounded(s))"), t7202))
 }
-
-///|
-let polytope_eq_bounded_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_EQ_BOUNDED_POLYHEDRON")
 
 ///|
 /// `POLYTOPE_EQ_BOUNDED_POLYHEDRON`
 pub fn polytope_eq_bounded_polyhedron() -> @kernel.Thm {
-  polytope_eq_bounded_polyhedron_c.get()
+  thm_store.get("POLYTOPE_EQ_BOUNDED_POLYHEDRON")
 }
 
 ///|
 /// POLYTOPE_INTER
 fn step_284() -> Unit raise {
   let t7203 = @simp.simp_tac(@list.List([polytope_eq_bounded_polyhedron(), polyhedron_inter(), @topology.bounded_inter()]))
-  polytope_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, polytope(s) && polytope(t) → polytope(INTER(s, t))"), t7203))
+  thm_store.set("POLYTOPE_INTER", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, polytope(s) && polytope(t) → polytope(INTER(s, t))"), t7203))
 }
-
-///|
-let polytope_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_INTER")
 
 ///|
 /// `POLYTOPE_INTER`
 pub fn polytope_inter() -> @kernel.Thm {
-  polytope_inter_c.get()
+  thm_store.get("POLYTOPE_INTER")
 }
 
 ///|
@@ -12864,16 +12066,13 @@ pub fn polytope_inter() -> @kernel.Thm {
 fn step_285() -> Unit raise {
   let t7204 = @meson.meson_tac(@list.List([@topology.bounded_subset(), @sets.inter_subset()]))
   let t7205 = @tactics.then_tac(@simp.simp_tac(@list.List([polytope_eq_bounded_polyhedron(), polyhedron_inter()])), t7204)
-  polytope_inter_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polytope(s) && polyhedron(t) → polytope(INTER(s, t))"), t7205))
+  thm_store.set("POLYTOPE_INTER_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polytope(s) && polyhedron(t) → polytope(INTER(s, t))"), t7205))
 }
-
-///|
-let polytope_inter_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_INTER_POLYHEDRON")
 
 ///|
 /// `POLYTOPE_INTER_POLYHEDRON`
 pub fn polytope_inter_polyhedron() -> @kernel.Thm {
-  polytope_inter_polyhedron_c.get()
+  thm_store.get("POLYTOPE_INTER_POLYHEDRON")
 }
 
 ///|
@@ -12881,32 +12080,26 @@ pub fn polytope_inter_polyhedron() -> @kernel.Thm {
 fn step_286() -> Unit raise {
   let t7206 = @meson.meson_tac(@list.List([@topology.bounded_subset(), @sets.inter_subset()]))
   let t7207 = @tactics.then_tac(@simp.simp_tac(@list.List([polytope_eq_bounded_polyhedron(), polyhedron_inter()])), t7206)
-  polyhedron_inter_polytope_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polyhedron(s) && polytope(t) → polytope(INTER(s, t))"), t7207))
+  thm_store.set("POLYHEDRON_INTER_POLYTOPE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polyhedron(s) && polytope(t) → polytope(INTER(s, t))"), t7207))
 }
-
-///|
-let polyhedron_inter_polytope_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_INTER_POLYTOPE")
 
 ///|
 /// `POLYHEDRON_INTER_POLYTOPE`
 pub fn polyhedron_inter_polytope() -> @kernel.Thm {
-  polyhedron_inter_polytope_c.get()
+  thm_store.get("POLYHEDRON_INTER_POLYTOPE")
 }
 
 ///|
 /// POLYTOPE_IMP_POLYHEDRON
 fn step_287() -> Unit raise {
   let t7208 = @simp.simp_tac(@list.List([polytope_eq_bounded_polyhedron()]))
-  polytope_imp_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, _]) -> Bool, polytope(p) → polyhedron(p)"), t7208))
+  thm_store.set("POLYTOPE_IMP_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, _]) -> Bool, polytope(p) → polyhedron(p)"), t7208))
 }
-
-///|
-let polytope_imp_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_IMP_POLYHEDRON")
 
 ///|
 /// `POLYTOPE_IMP_POLYHEDRON`
 pub fn polytope_imp_polyhedron() -> @kernel.Thm {
-  polytope_imp_polyhedron_c.get()
+  thm_store.get("POLYTOPE_IMP_POLYHEDRON")
 }
 
 ///|
@@ -12924,48 +12117,39 @@ fn step_288() -> Unit raise {
   let t7210 = @tactics.conv_tac(@int.int_reduce_conv)
   let t7209 = @simp.asm_rewrite_tac(@list.List([@convex.aff_dim_empty()]))
   let t7221 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(p : (Cart[Real, N]) -> Bool) == {}"))), t7209), t7210), @tactics.strip_tac), t7211), t7212), t7215), t7217), @tactics.ants_tac), t7218), t7219), t7220)
-  polytope_facet_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, polytope(p) && int_of_num(0) < aff_dim(p) → (∃ f : (Cart[Real, N]) -> Bool, facet_of(f, p))"), t7221))
+  thm_store.set("POLYTOPE_FACET_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, polytope(p) && int_of_num(0) < aff_dim(p) → (∃ f : (Cart[Real, N]) -> Bool, facet_of(f, p))"), t7221))
 }
-
-///|
-let polytope_facet_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_FACET_EXISTS")
 
 ///|
 /// `POLYTOPE_FACET_EXISTS`
 pub fn polytope_facet_exists() -> @kernel.Thm {
-  polytope_facet_exists_c.get()
+  thm_store.get("POLYTOPE_FACET_EXISTS")
 }
 
 ///|
 /// POLYHEDRON_INTERVAL
 fn step_289() -> Unit raise {
   let t7222 = @meson.meson_tac(@list.List([polytope_imp_polyhedron(), polytope_interval()]))
-  polyhedron_interval_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], polyhedron(interval([(a, b)]))"), t7222))
+  thm_store.set("POLYHEDRON_INTERVAL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], polyhedron(interval([(a, b)]))"), t7222))
 }
-
-///|
-let polyhedron_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_INTERVAL")
 
 ///|
 /// `POLYHEDRON_INTERVAL`
 pub fn polyhedron_interval() -> @kernel.Thm {
-  polyhedron_interval_c.get()
+  thm_store.get("POLYHEDRON_INTERVAL")
 }
 
 ///|
 /// POLYHEDRON_CONVEX_HULL
 fn step_290() -> Unit raise {
   let t7223 = @simp.simp_tac(@list.List([polytope_convex_hull(), polytope_imp_polyhedron()]))
-  polyhedron_convex_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, FINITE(s) → polyhedron(hull(convex, s))"), t7223))
+  thm_store.set("POLYHEDRON_CONVEX_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, FINITE(s) → polyhedron(hull(convex, s))"), t7223))
 }
-
-///|
-let polyhedron_convex_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_CONVEX_HULL")
 
 ///|
 /// `POLYHEDRON_CONVEX_HULL`
 pub fn polyhedron_convex_hull() -> @kernel.Thm {
-  polyhedron_convex_hull_c.get()
+  thm_store.get("POLYHEDRON_CONVEX_HULL")
 }
 
 ///|
@@ -13207,16 +12391,13 @@ fn step_291() -> Unit raise {
   let t7225 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : Cart[Real, N])"))
   let t7224 = @simp.rewrite_tac(@list.List([]))
   let t7414 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@sets.set_prove_cases()), t7224), t7225), t7226), t7227), t7228), t7229), t7231), t7232), t7234), t7235), @tactics.disch_tac), t7236), @tactics.strip_tac), t7240), t7241), @tactics.conj_tac), t7256), t7257), t7258), @tactics.disch_tac), t7259), t7264), t7265), t7283), t7287), t7288), t7290), @tactics.ants_tac), t7308), t7312), t7315), t7321), t7322), t7331), t7332), t7333), @tactics.conj_tac), t7346), t7350), t7364), t7365), t7373), t7374), t7375), t7379), t7384), t7391), t7392), t7393), t7394), t7395), t7413)
-  polytope_union_convex_hull_facets_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ p : (Cart[Real, N]) -> Bool, polytope(p) && int_of_num(0) < aff_dim(p) && !(s == {}) && SUBSET(s, p) → p == UNIONS({hull(convex, UNION(s, (f : (Cart[Real, N]) -> Bool))) | facet_of(f, p)})"), t7414))
+  thm_store.set("POLYTOPE_UNION_CONVEX_HULL_FACETS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ p : (Cart[Real, N]) -> Bool, polytope(p) && int_of_num(0) < aff_dim(p) && !(s == {}) && SUBSET(s, p) → p == UNIONS({hull(convex, UNION(s, (f : (Cart[Real, N]) -> Bool))) | facet_of(f, p)})"), t7414))
 }
-
-///|
-let polytope_union_convex_hull_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_UNION_CONVEX_HULL_FACETS")
 
 ///|
 /// `POLYTOPE_UNION_CONVEX_HULL_FACETS`
 pub fn polytope_union_convex_hull_facets() -> @kernel.Thm {
-  polytope_union_convex_hull_facets_c.get()
+  thm_store.get("POLYTOPE_UNION_CONVEX_HULL_FACETS")
 }
 
 ///|
@@ -13486,32 +12667,26 @@ fn step_292() -> Unit raise {
   let t7415 = @simp.asm_simp_tac(@list.List([polytope_imp_polyhedron(), polytope_sing()]))
   let t7416 = @list.List([@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@convex.convex_cone_hull_empty()])), t7415), @tactics.all_tac])
   let t7623 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))), @tactics.disch_tac), t7416), t7420), t7433), t7437), t7458), t7459), t7460), @tactics.conj_tac), t7476), t7477), @tactics.conj_tac), t7501), t7502), t7503), @tactics.disch_tac), t7507), t7571), t7572), t7573), @tactics.disch_tac), t7577), t7587), t7588), t7589), t7590), t7591), @tactics.conj_tac), t7622)
-  polyhedron_convex_cone_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, FINITE(s) → polyhedron(hull(convex_cone, s))"), t7623))
+  thm_store.set("POLYHEDRON_CONVEX_CONE_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, FINITE(s) → polyhedron(hull(convex_cone, s))"), t7623))
 }
-
-///|
-let polyhedron_convex_cone_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_CONVEX_CONE_HULL")
 
 ///|
 /// `POLYHEDRON_CONVEX_CONE_HULL`
 pub fn polyhedron_convex_cone_hull() -> @kernel.Thm {
-  polyhedron_convex_cone_hull_c.get()
+  thm_store.get("POLYHEDRON_CONVEX_CONE_HULL")
 }
 
 ///|
 /// CLOSED_CONVEX_CONE_HULL
 fn step_293() -> Unit raise {
   let t7624 = @meson.meson_tac(@list.List([polyhedron_imp_closed(), polyhedron_convex_cone_hull()]))
-  closed_convex_cone_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, FINITE(s) → closed(hull(convex_cone, s))"), t7624))
+  thm_store.set("CLOSED_CONVEX_CONE_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, FINITE(s) → closed(hull(convex_cone, s))"), t7624))
 }
-
-///|
-let closed_convex_cone_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_CONVEX_CONE_HULL")
 
 ///|
 /// `CLOSED_CONVEX_CONE_HULL`
 pub fn closed_convex_cone_hull() -> @kernel.Thm {
-  closed_convex_cone_hull_c.get()
+  thm_store.get("CLOSED_CONVEX_CONE_HULL")
 }
 
 ///|
@@ -13524,16 +12699,13 @@ fn step_294() -> Unit raise {
   let t7626 = @class.asm_cases_tac(@term_syntax.parse_term("(c : (Cart[Real, N]) -> Bool) == {}"))
   let t7625 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (Cart[Real, N]) -> Bool)"))
   let t7631 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([polytope(), @theorems.left_imp_exists_thm()]))), t7625), @tactics.strip_tac), t7626), t7627), t7628), t7629), t7630)
-  polyhedron_convex_cone_hull_polytope_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) → polyhedron(hull(convex_cone, s))"), t7631))
+  thm_store.set("POLYHEDRON_CONVEX_CONE_HULL_POLYTOPE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) → polyhedron(hull(convex_cone, s))"), t7631))
 }
-
-///|
-let polyhedron_convex_cone_hull_polytope_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_CONVEX_CONE_HULL_POLYTOPE")
 
 ///|
 /// `POLYHEDRON_CONVEX_CONE_HULL_POLYTOPE`
 pub fn polyhedron_convex_cone_hull_polytope() -> @kernel.Thm {
-  polyhedron_convex_cone_hull_polytope_c.get()
+  thm_store.get("POLYHEDRON_CONVEX_CONE_HULL_POLYTOPE")
 }
 
 ///|
@@ -13545,16 +12717,13 @@ fn step_295() -> Unit raise {
   let t7633 = @class.asm_cases_tac(@term_syntax.parse_term("(c : (Cart[Real, N]) -> Bool) == {}"))
   let t7632 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (Cart[Real, N]) -> Bool)"))
   let t7637 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([polytope(), @theorems.left_imp_exists_thm()]))), t7632), @tactics.strip_tac), t7633), t7634), t7635), t7636)
-  polyhedron_conic_hull_polytope_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) → polyhedron(hull(conic, s))"), t7637))
+  thm_store.set("POLYHEDRON_CONIC_HULL_POLYTOPE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polytope(s) → polyhedron(hull(conic, s))"), t7637))
 }
-
-///|
-let polyhedron_conic_hull_polytope_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_CONIC_HULL_POLYTOPE")
 
 ///|
 /// `POLYHEDRON_CONIC_HULL_POLYTOPE`
 pub fn polyhedron_conic_hull_polytope() -> @kernel.Thm {
-  polyhedron_conic_hull_polytope_c.get()
+  thm_store.get("POLYHEDRON_CONIC_HULL_POLYTOPE")
 }
 
 ///|
@@ -13564,16 +12733,13 @@ fn step_296() -> Unit raise {
   let t7639 = @tactics.match_mp_tac(polyhedron_imp_closed())
   let t7638 = @simp.asm_simp_tac(@list.List([closed_conic_hull()]))
   let t7641 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7638), t7639), t7640)
-  closed_conic_hull_strong_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, IN(vec(0), relative_interior(s)) || polytope(s) || compact(s) && !IN(vec(0), s) → closed(hull(conic, s))"), t7641))
+  thm_store.set("CLOSED_CONIC_HULL_STRONG", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, IN(vec(0), relative_interior(s)) || polytope(s) || compact(s) && !IN(vec(0), s) → closed(hull(conic, s))"), t7641))
 }
-
-///|
-let closed_conic_hull_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_CONIC_HULL_STRONG")
 
 ///|
 /// `CLOSED_CONIC_HULL_STRONG`
 pub fn closed_conic_hull_strong() -> @kernel.Thm {
-  closed_conic_hull_strong_c.get()
+  thm_store.get("CLOSED_CONIC_HULL_STRONG")
 }
 
 ///|
@@ -13596,16 +12762,13 @@ fn step_297() -> Unit raise {
   let t7643 = @simp.asm_rewrite_tac(@list.List([@convex.convex_cone_hull_empty(), @topology.closed_sing()]))
   let t7642 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool) == {}"))
   let t7655 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7642), t7643), t7647), t7648), t7649), t7653), t7654)
-  closed_convex_cone_hull_strong_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, FINITE(s) || polytope(s) || IN(vec(0), relative_interior(hull(convex, s))) || compact(s) && !IN(vec(0), hull(convex, s)) → closed(hull(convex_cone, s))"), t7655))
+  thm_store.set("CLOSED_CONVEX_CONE_HULL_STRONG", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, FINITE(s) || polytope(s) || IN(vec(0), relative_interior(hull(convex, s))) || compact(s) && !IN(vec(0), hull(convex, s)) → closed(hull(convex_cone, s))"), t7655))
 }
-
-///|
-let closed_convex_cone_hull_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_CONVEX_CONE_HULL_STRONG")
 
 ///|
 /// `CLOSED_CONVEX_CONE_HULL_STRONG`
 pub fn closed_convex_cone_hull_strong() -> @kernel.Thm {
-  closed_convex_cone_hull_strong_c.get()
+  thm_store.get("CLOSED_CONVEX_CONE_HULL_STRONG")
 }
 
 ///|
@@ -13689,16 +12852,13 @@ fn step_298() -> Unit raise {
   let t7660 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(-(vec : (Num) -> Cart[Real, N])(1), (vec : (Num) -> Cart[Real, N])(1))])")), t7657), t7658), t7659), @tactics.all_tac])
   let t7656 = @tactics.subgoal_then(@term_syntax.parse_term("∃ p : (Cart[Real, N]) -> Bool, polytope(p) && IN(vec(0), interior(p))"), @tactics.strip_assume_tac)
   let t7720 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7656), t7660), t7664), t7669), t7670), @tactics.strip_tac), t7671), t7672), @tactics.conj_tac), t7677), t7678), t7679), @tactics.disch_tac), t7680), t7698), t7702), t7703), t7704), t7705), t7706), t7707), t7708), t7713), t7714), t7718), t7719)
-  finitely_generated_conic_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) && conic(s) && !(s == {}) → (∃ c : (Cart[Real, N]) -> Bool, FINITE(c) && s == hull(convex_cone, c))"), t7720))
+  thm_store.set("FINITELY_GENERATED_CONIC_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) && conic(s) && !(s == {}) → (∃ c : (Cart[Real, N]) -> Bool, FINITE(c) && s == hull(convex_cone, c))"), t7720))
 }
-
-///|
-let finitely_generated_conic_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITELY_GENERATED_CONIC_POLYHEDRON")
 
 ///|
 /// `FINITELY_GENERATED_CONIC_POLYHEDRON`
 pub fn finitely_generated_conic_polyhedron() -> @kernel.Thm {
-  finitely_generated_conic_polyhedron_c.get()
+  thm_store.get("FINITELY_GENERATED_CONIC_POLYHEDRON")
 }
 
 ///|
@@ -13720,16 +12880,13 @@ fn step_299() -> Unit raise {
   let t7722 = @tactics.repeat_tac(@tactics.conj_tac)
   let t7721 = @simp.rewrite_tac(@list.List([polyhedron_eq_finite_exposed_faces()]))
   let t7736 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7721), t7722), t7735)
-  polyhedron_polytope_sums_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polyhedron(s) && polytope(t) → polyhedron({(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, s) && IN(y, t)})"), t7736))
+  thm_store.set("POLYHEDRON_POLYTOPE_SUMS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polyhedron(s) && polytope(t) → polyhedron({(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, s) && IN(y, t)})"), t7736))
 }
-
-///|
-let polyhedron_polytope_sums_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_POLYTOPE_SUMS")
 
 ///|
 /// `POLYHEDRON_POLYTOPE_SUMS`
 pub fn polyhedron_polytope_sums() -> @kernel.Thm {
-  polyhedron_polytope_sums_c.get()
+  thm_store.get("POLYHEDRON_POLYTOPE_SUMS")
 }
 
 ///|
@@ -13975,16 +13132,13 @@ fn step_300() -> Unit raise {
   let t7739 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @simp.asm_rewrite_tac(@list.List([]))), t7737), t7738)
   let t7740 = @list.List([@simp.rewrite_tac(@list.List([polyhedron(), @theorems.left_imp_exists_thm()])), t7739])
   let t7934 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t7740), t7741), t7742), t7749), t7757), t7765), t7766), t7768), t7769), @tactics.disch_tac), t7770), t7771), t7933)
-  polyhedron_as_cone_plus_conv_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ t : (Cart[Real, N]) -> Bool, ∃ u : (Cart[Real, N]) -> Bool, FINITE(t) && FINITE(u) && s == {(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, hull(convex_cone, t)) && IN(y, hull(convex, u))})"), t7934))
+  thm_store.set("POLYHEDRON_AS_CONE_PLUS_CONV", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) == (∃ t : (Cart[Real, N]) -> Bool, ∃ u : (Cart[Real, N]) -> Bool, FINITE(t) && FINITE(u) && s == {(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, hull(convex_cone, t)) && IN(y, hull(convex, u))})"), t7934))
 }
-
-///|
-let polyhedron_as_cone_plus_conv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_AS_CONE_PLUS_CONV")
 
 ///|
 /// `POLYHEDRON_AS_CONE_PLUS_CONV`
 pub fn polyhedron_as_cone_plus_conv() -> @kernel.Thm {
-  polyhedron_as_cone_plus_conv_c.get()
+  thm_store.get("POLYHEDRON_AS_CONE_PLUS_CONV")
 }
 
 ///|
@@ -14020,16 +13174,13 @@ fn step_301() -> Unit raise {
     }
   }))
   let t7957 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7941), t7942), t7944), @tactics.strip_tac), t7945), t7946), t7947), t7948), t7949), t7955), t7956)
-  polyhedron_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, linear(f) && polyhedron(s) → polyhedron(IMAGE(f, s))"), t7957))
+  thm_store.set("POLYHEDRON_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, linear(f) && polyhedron(s) → polyhedron(IMAGE(f, s))"), t7957))
 }
-
-///|
-let polyhedron_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_LINEAR_IMAGE")
 
 ///|
 /// `POLYHEDRON_LINEAR_IMAGE`
 pub fn polyhedron_linear_image() -> @kernel.Thm {
-  polyhedron_linear_image_c.get()
+  thm_store.get("POLYHEDRON_LINEAR_IMAGE")
 }
 
 ///|
@@ -14051,16 +13202,13 @@ fn step_302() -> Unit raise {
   let t7959 = @simp.rewrite_tac(@list.List([@theorems.left_and_exists_thm(), @theorems.left_imp_exists_thm()]))
   let t7958 = @simp.rewrite_tac(@list.List([polyhedron_as_cone_plus_conv()]))
   let t7973 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7958), t7959), t7960), t7964), @tactics.strip_tac), t7965), t7966), t7967), t7968), t7969), t7970), t7971), t7972)
-  polyhedron_sums_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polyhedron(s) && polyhedron(t) → polyhedron({(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, s) && IN(y, t)})"), t7973))
+  thm_store.set("POLYHEDRON_SUMS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polyhedron(s) && polyhedron(t) → polyhedron({(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, s) && IN(y, t)})"), t7973))
 }
-
-///|
-let polyhedron_sums_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_SUMS")
 
 ///|
 /// `POLYHEDRON_SUMS`
 pub fn polyhedron_sums() -> @kernel.Thm {
-  polyhedron_sums_c.get()
+  thm_store.get("POLYHEDRON_SUMS")
 }
 
 ///|
@@ -14179,16 +13327,13 @@ fn step_303() -> Unit raise {
   })
   let t7974 = @list.List([@tactics.all_tac, @meson.meson_tac(@list.List([polyhedron_convex_cone_hull(), @convex.convex_cone_convex_cone_hull()]))])
   let t8065 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t7974), @tactics.strip_tac), t7981), t7982), t7984), t7985), t7990), t7991), t7992), t7993), @tactics.conj_tac), t8003), t8004), t8005), @tactics.conj_tac), t8006), @tactics.disch_tac), t8014), t8020), t8026), t8030), t8037), t8040), t8041), t8042), @tactics.disch_tac), t8043), @tactics.conj_tac), t8064)
-  polyhedral_convex_cone_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (polyhedron(s) && convex_cone(s)) == (∃ k : (Cart[Real, N]) -> Bool, FINITE(k) && s == hull(convex_cone, k))"), t8065))
+  thm_store.set("POLYHEDRAL_CONVEX_CONE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (polyhedron(s) && convex_cone(s)) == (∃ k : (Cart[Real, N]) -> Bool, FINITE(k) && s == hull(convex_cone, k))"), t8065))
 }
-
-///|
-let polyhedral_convex_cone_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRAL_CONVEX_CONE")
 
 ///|
 /// `POLYHEDRAL_CONVEX_CONE`
 pub fn polyhedral_convex_cone() -> @kernel.Thm {
-  polyhedral_convex_cone_c.get()
+  thm_store.get("POLYHEDRAL_CONVEX_CONE")
 }
 
 ///|
@@ -14259,16 +13404,13 @@ fn step_304() -> Unit raise {
   let t8122 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8070), t8071), t8072), t8073), t8076), t8077), t8078), t8079), t8080), t8121])
   let t8066 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((q : Bool) → !(p : Bool)) && (!p → q) → p == !q")))
   let t8123 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8066), @tactics.conj_tac), t8122)
-  farkas_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ b : Cart[Real, M], (∃ x : Cart[Real, N], (matrix_vector_mul : (Cart[Cart[Real, N], M], Cart[Real, N]) -> Cart[Real, M])(A, x) == b && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)(x, i))) == !(∃ y : Cart[Real, M], (dot : (Cart[Real, M], Cart[Real, M]) -> Real)(b, y) < real_of_num(0) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)((matrix_vector_mul : (Cart[Cart[Real, M], N], Cart[Real, M]) -> Cart[Real, N])((transp : (Cart[Cart[Real, N], M]) -> Cart[Cart[Real, M], N])(A), y), i)))"), t8123))
+  thm_store.set("FARKAS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ b : Cart[Real, M], (∃ x : Cart[Real, N], (matrix_vector_mul : (Cart[Cart[Real, N], M], Cart[Real, N]) -> Cart[Real, M])(A, x) == b && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)(x, i))) == !(∃ y : Cart[Real, M], (dot : (Cart[Real, M], Cart[Real, M]) -> Real)(b, y) < real_of_num(0) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)((matrix_vector_mul : (Cart[Cart[Real, M], N], Cart[Real, M]) -> Cart[Real, N])((transp : (Cart[Cart[Real, N], M]) -> Cart[Cart[Real, M], N])(A), y), i)))"), t8123))
 }
-
-///|
-let farkas_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FARKAS_LEMMA")
 
 ///|
 /// `FARKAS_LEMMA`
 pub fn farkas_lemma() -> @kernel.Thm {
-  farkas_lemma_c.get()
+  thm_store.get("FARKAS_LEMMA")
 }
 
 ///|
@@ -14368,16 +13510,13 @@ fn step_305() -> Unit raise {
   let t8125 = @tactics.repeat_tac(@tactics.strip_tac)
   let t8124 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("!((p : Bool) && (q : Bool)) && (!p → q) → p == !q")))
   let t8205 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8124), t8125), t8204)
-  farkas_lemma_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ b : Cart[Real, M], (∃ x : Cart[Real, N], ∀ i : Num, 1 <= i && i <= (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) → (op_dollar : (Cart[Real, M], Num) -> Real)((matrix_vector_mul : (Cart[Cart[Real, N], M], Cart[Real, N]) -> Cart[Real, M])(A, x), i) <= (op_dollar : (Cart[Real, M], Num) -> Real)(b, i)) == !(∃ y : Cart[Real, M], (∀ i : Num, 1 <= i && i <= (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, M], Num) -> Real)(y, i)) && (vector_matrix_mul : (Cart[Real, M], Cart[Cart[Real, N], M]) -> Cart[Real, N])(y, A) == (vec : (Num) -> Cart[Real, N])(0) && (dot : (Cart[Real, M], Cart[Real, M]) -> Real)(b, y) < real_of_num(0))"), t8205))
+  thm_store.set("FARKAS_LEMMA_ALT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ b : Cart[Real, M], (∃ x : Cart[Real, N], ∀ i : Num, 1 <= i && i <= (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) → (op_dollar : (Cart[Real, M], Num) -> Real)((matrix_vector_mul : (Cart[Cart[Real, N], M], Cart[Real, N]) -> Cart[Real, M])(A, x), i) <= (op_dollar : (Cart[Real, M], Num) -> Real)(b, i)) == !(∃ y : Cart[Real, M], (∀ i : Num, 1 <= i && i <= (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, M], Num) -> Real)(y, i)) && (vector_matrix_mul : (Cart[Real, M], Cart[Cart[Real, N], M]) -> Cart[Real, N])(y, A) == (vec : (Num) -> Cart[Real, N])(0) && (dot : (Cart[Real, M], Cart[Real, M]) -> Real)(b, y) < real_of_num(0))"), t8205))
 }
-
-///|
-let farkas_lemma_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FARKAS_LEMMA_ALT")
 
 ///|
 /// `FARKAS_LEMMA_ALT`
 pub fn farkas_lemma_alt() -> @kernel.Thm {
-  farkas_lemma_alt_c.get()
+  thm_store.get("FARKAS_LEMMA_ALT")
 }
 
 ///|
@@ -14470,16 +13609,13 @@ fn step_306() -> Unit raise {
   let t8285 = @list.List([@tactics.thenl(@tactics.then_tac(@simp.asm_simp_tac(@list.List([@convex.convex_sums(), @convex.convex_negations(), polyhedron_imp_convex()])), @tactics.conj_tac), t8216), t8284])
   let t8206 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("{(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, (s : (Cart[Real, N]) -> Bool)) && IN(y, IMAGE(op_minus_minus, (t : (Cart[Real, N]) -> Bool)))}"), @convex.separating_hyperplane_closed_0()))
   let t8286 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8206), @tactics.ants_tac), t8285)
-  separating_hyperplane_polyhedra_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polyhedron(s) && polyhedron(t) && !(s == {}) && !(t == {}) && DISJOINT(s, t) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) < b) && (∀ x : Cart[Real, N], IN(x, t) → dot(a, x) > b))"), t8286))
+  thm_store.set("SEPARATING_HYPERPLANE_POLYHEDRA", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, polyhedron(s) && polyhedron(t) && !(s == {}) && !(t == {}) && DISJOINT(s, t) → (∃ a : Cart[Real, N], ∃ b : Real, !(a == vec(0)) && (∀ x : Cart[Real, N], IN(x, s) → dot(a, x) < b) && (∀ x : Cart[Real, N], IN(x, t) → dot(a, x) > b))"), t8286))
 }
-
-///|
-let separating_hyperplane_polyhedra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEPARATING_HYPERPLANE_POLYHEDRA")
 
 ///|
 /// `SEPARATING_HYPERPLANE_POLYHEDRA`
 pub fn separating_hyperplane_polyhedra() -> @kernel.Thm {
-  separating_hyperplane_polyhedra_c.get()
+  thm_store.get("SEPARATING_HYPERPLANE_POLYHEDRA")
 }
 
 ///|
@@ -14516,16 +13652,13 @@ fn step_307() -> Unit raise {
     })(t8290(x8291))
   })
   let t8312 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8292), t8297), t8311)
-  relative_boundary_of_convex_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, !affine_dependent(s) → DIFF(hull(convex, s), relative_interior(hull(convex, s))) == UNIONS({hull(convex, DELETE(s, a)) | a : Cart[Real, N] | IN(a, s)})"), t8312))
+  thm_store.set("RELATIVE_BOUNDARY_OF_CONVEX_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, !affine_dependent(s) → DIFF(hull(convex, s), relative_interior(hull(convex, s))) == UNIONS({hull(convex, DELETE(s, a)) | a : Cart[Real, N] | IN(a, s)})"), t8312))
 }
-
-///|
-let relative_boundary_of_convex_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_BOUNDARY_OF_CONVEX_HULL")
 
 ///|
 /// `RELATIVE_BOUNDARY_OF_CONVEX_HULL`
 pub fn relative_boundary_of_convex_hull() -> @kernel.Thm {
-  relative_boundary_of_convex_hull_c.get()
+  thm_store.get("RELATIVE_BOUNDARY_OF_CONVEX_HULL")
 }
 
 ///|
@@ -14634,16 +13767,13 @@ fn step_308() -> Unit raise {
   let t8314 = @class.asm_cases_tac(@term_syntax.parse_term("affine_dependent((s : (Cart[Real, N]) -> Bool))"))
   let t8313 = @tactics.repeat_tac(@tactics.strip_tac)
   let t8400 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.has_size()])), t8313), t8314), t8399)
-  frontier_of_convex_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (HAS_SIZE : ((Cart[Real, N]) -> Bool, Num) -> Bool)(s, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) + 1) → (frontier : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((hull : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((convex : ((Cart[Real, N]) -> Bool) -> Bool), s)) == (UNIONS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)({(hull : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((convex : ((Cart[Real, N]) -> Bool) -> Bool), (DELETE : ((Cart[Real, N]) -> Bool, Cart[Real, N], Cart[Real, N]) -> Bool)(s, a)) | a : Cart[Real, N] | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(a, s)})"), t8400))
+  thm_store.set("FRONTIER_OF_CONVEX_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (HAS_SIZE : ((Cart[Real, N]) -> Bool, Num) -> Bool)(s, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) + 1) → (frontier : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((hull : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((convex : ((Cart[Real, N]) -> Bool) -> Bool), s)) == (UNIONS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)({(hull : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((convex : ((Cart[Real, N]) -> Bool) -> Bool), (DELETE : ((Cart[Real, N]) -> Bool, Cart[Real, N], Cart[Real, N]) -> Bool)(s, a)) | a : Cart[Real, N] | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(a, s)})"), t8400))
 }
-
-///|
-let frontier_of_convex_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRONTIER_OF_CONVEX_HULL")
 
 ///|
 /// `FRONTIER_OF_CONVEX_HULL`
 pub fn frontier_of_convex_hull() -> @kernel.Thm {
-  frontier_of_convex_hull_c.get()
+  thm_store.get("FRONTIER_OF_CONVEX_HULL")
 }
 
 ///|
@@ -14672,16 +13802,13 @@ fn step_309() -> Unit raise {
   })
   let t8401 = @simp.once_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("UNION((s : (_) -> Bool), UNION((t : (_) -> Bool), (u : (_) -> Bool))) == UNION(t, UNION(u, s))"))]))
   let t8418 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8401), t8410), t8411), @tactics.strip_tac), t8412), t8413), t8414), t8415), t8416), t8417)
-  relative_boundary_of_triangle_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], !collinear({a, b, c}) → DIFF(hull(convex, {a, b, c}), relative_interior(hull(convex, {a, b, c}))) == UNION(segment([(a, b)]), UNION(segment([(b, c)]), segment([(c, a)])))"), t8418))
+  thm_store.set("RELATIVE_BOUNDARY_OF_TRIANGLE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], !collinear({a, b, c}) → DIFF(hull(convex, {a, b, c}), relative_interior(hull(convex, {a, b, c}))) == UNION(segment([(a, b)]), UNION(segment([(b, c)]), segment([(c, a)])))"), t8418))
 }
-
-///|
-let relative_boundary_of_triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_BOUNDARY_OF_TRIANGLE")
 
 ///|
 /// `RELATIVE_BOUNDARY_OF_TRIANGLE`
 pub fn relative_boundary_of_triangle() -> @kernel.Thm {
-  relative_boundary_of_triangle_c.get()
+  thm_store.get("RELATIVE_BOUNDARY_OF_TRIANGLE")
 }
 
 ///|
@@ -14691,16 +13818,13 @@ fn step_310() -> Unit raise {
   let t8420 = @tactics.match_mp_tac(@topology.closure_closed())
   let t8419 = @simp.asm_simp_tac(@list.List([@equal.gsym(relative_boundary_of_triangle()), @convex.relative_frontier()]))
   let t8422 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8419), @tactics.ap_thm_tac), @tactics.ap_term_tac), t8420), t8421)
-  relative_frontier_of_triangle_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], !collinear({a, b, c}) → relative_frontier(hull(convex, {a, b, c})) == UNION(segment([(a, b)]), UNION(segment([(b, c)]), segment([(c, a)])))"), t8422))
+  thm_store.set("RELATIVE_FRONTIER_OF_TRIANGLE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], !collinear({a, b, c}) → relative_frontier(hull(convex, {a, b, c})) == UNION(segment([(a, b)]), UNION(segment([(b, c)]), segment([(c, a)])))"), t8422))
 }
-
-///|
-let relative_frontier_of_triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RELATIVE_FRONTIER_OF_TRIANGLE")
 
 ///|
 /// `RELATIVE_FRONTIER_OF_TRIANGLE`
 pub fn relative_frontier_of_triangle() -> @kernel.Thm {
-  relative_frontier_of_triangle_c.get()
+  thm_store.get("RELATIVE_FRONTIER_OF_TRIANGLE")
 }
 
 ///|
@@ -14736,16 +13860,13 @@ fn step_311() -> Unit raise {
   let t8424 = @simp.once_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("UNION((s : (_) -> Bool), UNION((t : (_) -> Bool), (u : (_) -> Bool))) == UNION(t, UNION(u, s))"))]))
   let t8423 = @simp.rewrite_tac(@list.List([@convex.segment_convex_hull()]))
   let t8449 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8423), t8424), t8435), t8439), t8448)
-  frontier_of_triangle_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], frontier(hull(convex, {a, b, c})) == UNION(segment([(a, b)]), UNION(segment([(b, c)]), segment([(c, a)])))"), t8449))
+  thm_store.set("FRONTIER_OF_TRIANGLE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], frontier(hull(convex, {a, b, c})) == UNION(segment([(a, b)]), UNION(segment([(b, c)]), segment([(c, a)])))"), t8449))
 }
-
-///|
-let frontier_of_triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRONTIER_OF_TRIANGLE")
 
 ///|
 /// `FRONTIER_OF_TRIANGLE`
 pub fn frontier_of_triangle() -> @kernel.Thm {
-  frontier_of_triangle_c.get()
+  thm_store.get("FRONTIER_OF_TRIANGLE")
 }
 
 ///|
@@ -14758,16 +13879,13 @@ fn step_312() -> Unit raise {
   let t8451 = @tactics.match_mp_tac(@paths.inside_frontier_eq_interior())
   let t8450 = @simp.rewrite_tac(@list.List([@equal.gsym(frontier_of_triangle())]))
   let t8456 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8450), t8451), t8452), t8453), t8454), t8455)
-  inside_of_triangle_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], inside(UNION(segment([(a, b)]), UNION(segment([(b, c)]), segment([(c, a)])))) == interior(hull(convex, {a, b, c}))"), t8456))
+  thm_store.set("INSIDE_OF_TRIANGLE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], inside(UNION(segment([(a, b)]), UNION(segment([(b, c)]), segment([(c, a)])))) == interior(hull(convex, {a, b, c}))"), t8456))
 }
-
-///|
-let inside_of_triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSIDE_OF_TRIANGLE")
 
 ///|
 /// `INSIDE_OF_TRIANGLE`
 pub fn inside_of_triangle() -> @kernel.Thm {
-  inside_of_triangle_c.get()
+  thm_store.get("INSIDE_OF_TRIANGLE")
 }
 
 ///|
@@ -14779,16 +13897,13 @@ fn step_313() -> Unit raise {
   let t8458 = @tactics.match_mp_tac(@sets.set_rule(@term_syntax.parse_term("SUBSET((i : (_) -> Bool), (s : (_) -> Bool)) && (c : (_) -> Bool) == s → i == DIFF(s, DIFF(c, i))")))
   let t8457 = @simp.rewrite_tac(@list.List([@equal.gsym(frontier_of_triangle()), @topology.frontier()]))
   let t8462 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8457), t8458), t8459), t8460), t8461)
-  interior_of_triangle_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], interior(hull(convex, {a, b, c})) == DIFF(hull(convex, {a, b, c}), UNION(segment([(a, b)]), UNION(segment([(b, c)]), segment([(c, a)]))))"), t8462))
+  thm_store.set("INTERIOR_OF_TRIANGLE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], interior(hull(convex, {a, b, c})) == DIFF(hull(convex, {a, b, c}), UNION(segment([(a, b)]), UNION(segment([(b, c)]), segment([(c, a)]))))"), t8462))
 }
-
-///|
-let interior_of_triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERIOR_OF_TRIANGLE")
 
 ///|
 /// `INTERIOR_OF_TRIANGLE`
 pub fn interior_of_triangle() -> @kernel.Thm {
-  interior_of_triangle_c.get()
+  thm_store.get("INTERIOR_OF_TRIANGLE")
 }
 
 ///|
@@ -15436,16 +14551,13 @@ fn step_314() -> Unit raise {
       }, @lib.subtract(fv, av).concat(av))
     })(x8911)(x8911)
   }), t8912), t8913), @tactics.conj_tac), t8919), t8920), t8923), t8924), t8925), t8926), t8938), t8939), t8951), @tactics.strip_tac), t8952), t8972)
-  polyhedron_ridge_two_facets_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, ∀ r : (Cart[Real, N]) -> Bool, polyhedron(p) && face_of(r, p) && !(r == {}) && aff_dim(r) == aff_dim(p) - int_of_num(2) → (∃ f1 : (Cart[Real, N]) -> Bool, ∃ f2 : (Cart[Real, N]) -> Bool, face_of(f1, p) && aff_dim(f1) == aff_dim(p) - int_of_num(1) && face_of(f2, p) && aff_dim(f2) == aff_dim(p) - int_of_num(1) && !(f1 == f2) && SUBSET(r, f1) && SUBSET(r, f2) && INTER(f1, f2) == r && (∀ f : (Cart[Real, N]) -> Bool, face_of(f, p) && aff_dim(f) == aff_dim(p) - int_of_num(1) && SUBSET(r, f) → f == f1 || f == f2))"), t8973))
+  thm_store.set("POLYHEDRON_RIDGE_TWO_FACETS", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, ∀ r : (Cart[Real, N]) -> Bool, polyhedron(p) && face_of(r, p) && !(r == {}) && aff_dim(r) == aff_dim(p) - int_of_num(2) → (∃ f1 : (Cart[Real, N]) -> Bool, ∃ f2 : (Cart[Real, N]) -> Bool, face_of(f1, p) && aff_dim(f1) == aff_dim(p) - int_of_num(1) && face_of(f2, p) && aff_dim(f2) == aff_dim(p) - int_of_num(1) && !(f1 == f2) && SUBSET(r, f1) && SUBSET(r, f2) && INTER(f1, f2) == r && (∀ f : (Cart[Real, N]) -> Bool, face_of(f, p) && aff_dim(f) == aff_dim(p) - int_of_num(1) && SUBSET(r, f) → f == f1 || f == f2))"), t8973))
 }
-
-///|
-let polyhedron_ridge_two_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYHEDRON_RIDGE_TWO_FACETS")
 
 ///|
 /// `POLYHEDRON_RIDGE_TWO_FACETS`
 pub fn polyhedron_ridge_two_facets() -> @kernel.Thm {
-  polyhedron_ridge_two_facets_c.get()
+  thm_store.get("POLYHEDRON_RIDGE_TWO_FACETS")
 }
 
 ///|
@@ -15459,16 +14571,13 @@ fn step_315() -> Unit raise {
   let t8975 = @tactics.exists_tac(@term_syntax.parse_term("aff_dim(hull(convex, {(v : Cart[Real, N]) | extreme_point_of(v, (p : (Cart[Real, N]) -> Bool))})) + int_of_num(1)"))
   let t8974 = @tactics.match_mp_tac(@int.int_le_trans())
   let t8981 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8974), t8975), @tactics.conj_tac), t8980)
-  polytope_vertex_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, polytope(p) → aff_dim(p) + int_of_num(1) <= int_of_num(CARD({(v : Cart[Real, N]) | extreme_point_of(v, p)}))"), t8981))
+  thm_store.set("POLYTOPE_VERTEX_LOWER_BOUND", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, polytope(p) → aff_dim(p) + int_of_num(1) <= int_of_num(CARD({(v : Cart[Real, N]) | extreme_point_of(v, p)}))"), t8981))
 }
-
-///|
-let polytope_vertex_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_VERTEX_LOWER_BOUND")
 
 ///|
 /// `POLYTOPE_VERTEX_LOWER_BOUND`
 pub fn polytope_vertex_lower_bound() -> @kernel.Thm {
-  polytope_vertex_lower_bound_c.get()
+  thm_store.get("POLYTOPE_VERTEX_LOWER_BOUND")
 }
 
 ///|
@@ -15777,16 +14886,13 @@ fn step_316() -> Unit raise {
   let t8983 = @tactics.conv_tac(@int.int_reduce_conv)
   let t8982 = @simp.asm_simp_tac(@list.List([@convex.aff_dim_empty(), facet_of_empty(), @sets.empty_gspec(), @sets.card_clauses()]))
   let t9222 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(p : (Cart[Real, N]) -> Bool) == {}"))), t8982), t8983), @tactics.strip_tac), t8986), t8993), t8997), t9005), t9006), t9007), t9008), t9009), t9010), t9011), t9012), t9013), @tactics.disch_tac), t9014), t9015), t9016), t9017), t9018), t9021), t9022), t9023), t9024), @tactics.strip_tac), t9028), t9029), t9031), t9035), t9066), t9067), t9068), @tactics.conj_tac), t9221)
-  polytope_facet_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, polytope(p) && !(aff_dim(p) == int_of_num(0)) → aff_dim(p) + int_of_num(1) <= int_of_num(CARD({(f : (Cart[Real, N]) -> Bool) | facet_of(f, p)}))"), t9222))
+  thm_store.set("POLYTOPE_FACET_LOWER_BOUND", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, polytope(p) && !(aff_dim(p) == int_of_num(0)) → aff_dim(p) + int_of_num(1) <= int_of_num(CARD({(f : (Cart[Real, N]) -> Bool) | facet_of(f, p)}))"), t9222))
 }
-
-///|
-let polytope_facet_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_FACET_LOWER_BOUND")
 
 ///|
 /// `POLYTOPE_FACET_LOWER_BOUND`
 pub fn polytope_facet_lower_bound() -> @kernel.Thm {
-  polytope_facet_lower_bound_c.get()
+  thm_store.get("POLYTOPE_FACET_LOWER_BOUND")
 }
 
 ///|
@@ -15798,16 +14904,13 @@ fn step_317() -> Unit {
 ///|
 /// simplex
 fn step_318() -> Unit raise {
-  simplex_c.set(@pair.new_definition(@term_syntax.parse_term("(simplex : (Int, (Cart[Real, _]) -> Bool) -> Bool)((n : Int), (s : (Cart[Real, _]) -> Bool)) == (∃ c : (Cart[Real, _]) -> Bool, !affine_dependent(c) && int_of_num(CARD(c)) == n + int_of_num(1) && s == hull(convex, c))")))
+  thm_store.set("simplex", @pair.new_definition(@term_syntax.parse_term("(simplex : (Int, (Cart[Real, _]) -> Bool) -> Bool)((n : Int), (s : (Cart[Real, _]) -> Bool)) == (∃ c : (Cart[Real, _]) -> Bool, !affine_dependent(c) && int_of_num(CARD(c)) == n + int_of_num(1) && s == hull(convex, c))")))
 }
-
-///|
-let simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simplex")
 
 ///|
 /// `simplex`
 pub fn simplex() -> @kernel.Thm {
-  simplex_c.get()
+  thm_store.get("simplex")
 }
 
 ///|
@@ -15815,16 +14918,13 @@ pub fn simplex() -> @kernel.Thm {
 fn step_319() -> Unit raise {
   let t9223 = @simp.once_rewrite_tac(@list.List([@meson.meson(@list.List([@sets.has_size(), @convex.affine_independent_imp_finite()]), @term_syntax.parse_term("(!affine_dependent((c : (Cart[Real, _]) -> Bool)) && (P : (Num) -> Bool)(CARD(c))) == (!affine_dependent(c) && (∃ n : Num, HAS_SIZE(c, n) && P(n)))"))]))
   let t9225 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([simplex()])), t9223), (x9224 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x9224))
-  simplex_translation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, simplex(n, IMAGE((x : Cart[Real, N]) => a + x, s)) == simplex(n, s)"), t9225))
+  thm_store.set("SIMPLEX_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, simplex(n, IMAGE((x : Cart[Real, N]) => a + x, s)) == simplex(n, s)"), t9225))
 }
-
-///|
-let simplex_translation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_TRANSLATION_EQ")
 
 ///|
 /// `SIMPLEX_TRANSLATION_EQ`
 pub fn simplex_translation_eq() -> @kernel.Thm {
-  simplex_translation_eq_c.get()
+  thm_store.get("SIMPLEX_TRANSLATION_EQ")
 }
 
 ///|
@@ -15865,16 +14965,13 @@ fn step_321() -> Unit raise {
   let t9227 = @simp.once_rewrite_tac(@list.List([@meson.meson(@list.List([@sets.has_size(), @convex.affine_independent_imp_finite()]), @term_syntax.parse_term("(!affine_dependent((c : (Cart[Real, _]) -> Bool)) && (P : (Num) -> Bool)(CARD(c))) == (!affine_dependent(c) && (∃ n : Num, HAS_SIZE(c, n) && P(n)))"))]))
   let t9226 = @simp.rewrite_tac(@list.List([simplex()]))
   let t9249 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t9226), t9227), t9228), t9229), @tactics.conj_tac), t9248)
-  simplex_linear_image_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ n : Int, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → simplex(n, IMAGE(f, s)) == simplex(n, s)"), t9249))
+  thm_store.set("SIMPLEX_LINEAR_IMAGE_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ n : Int, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → simplex(n, IMAGE(f, s)) == simplex(n, s)"), t9249))
 }
-
-///|
-let simplex_linear_image_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_LINEAR_IMAGE_EQ")
 
 ///|
 /// `SIMPLEX_LINEAR_IMAGE_EQ`
 pub fn simplex_linear_image_eq() -> @kernel.Thm {
-  simplex_linear_image_eq_c.get()
+  thm_store.get("SIMPLEX_LINEAR_IMAGE_EQ")
 }
 
 ///|
@@ -15888,16 +14985,13 @@ fn step_322() -> Unit raise {
 fn step_323() -> Unit raise {
   let t9250 = @meson.meson_tac(@list.List([@convex.affine_independent_imp_finite()]))
   let t9251 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplex()])), t9250)
-  simplex_v1_c.set(@tactics.prove(@term_syntax.parse_term("simplex((n : Int), (s : (Cart[Real, _]) -> Bool)) == (∃ c : (Cart[Real, _]) -> Bool, FINITE(c) && !affine_dependent(c) && int_of_num(CARD(c)) == n + int_of_num(1) && s == hull(convex, c))"), t9251))
+  thm_store.set("SIMPLEX", @tactics.prove(@term_syntax.parse_term("simplex((n : Int), (s : (Cart[Real, _]) -> Bool)) == (∃ c : (Cart[Real, _]) -> Bool, FINITE(c) && !affine_dependent(c) && int_of_num(CARD(c)) == n + int_of_num(1) && s == hull(convex, c))"), t9251))
 }
-
-///|
-let simplex_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX")
 
 ///|
 /// `SIMPLEX`
 pub fn simplex_v1() -> @kernel.Thm {
-  simplex_v1_c.get()
+  thm_store.get("SIMPLEX")
 }
 
 ///|
@@ -15905,16 +14999,13 @@ pub fn simplex_v1() -> @kernel.Thm {
 fn step_324() -> Unit raise {
   let t9252 = @meson.meson_tac(@list.List([]))
   let t9253 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplex()])), t9252)
-  simplex_convex_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : (Cart[Real, N]) -> Bool, ∀ n : Int, !affine_dependent(c) && int_of_num(CARD(c)) == n + int_of_num(1) → simplex(n, hull(convex, c))"), t9253))
+  thm_store.set("SIMPLEX_CONVEX_HULL", @tactics.prove(@term_syntax.parse_term("∀ c : (Cart[Real, N]) -> Bool, ∀ n : Int, !affine_dependent(c) && int_of_num(CARD(c)) == n + int_of_num(1) → simplex(n, hull(convex, c))"), t9253))
 }
-
-///|
-let simplex_convex_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_CONVEX_HULL")
 
 ///|
 /// `SIMPLEX_CONVEX_HULL`
 pub fn simplex_convex_hull() -> @kernel.Thm {
-  simplex_convex_hull_c.get()
+  thm_store.get("SIMPLEX_CONVEX_HULL")
 }
 
 ///|
@@ -15922,96 +15013,78 @@ pub fn simplex_convex_hull() -> @kernel.Thm {
 fn step_325() -> Unit raise {
   let t9254 = @meson.meson_tac(@list.List([@convex.affine_independent_imp_finite()]))
   let t9255 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplex(), polytope()])), t9254)
-  simplex_imp_polytope_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, _]) -> Bool, simplex(n, s) → polytope(s)"), t9255))
+  thm_store.set("SIMPLEX_IMP_POLYTOPE", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, _]) -> Bool, simplex(n, s) → polytope(s)"), t9255))
 }
-
-///|
-let simplex_imp_polytope_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_IMP_POLYTOPE")
 
 ///|
 /// `SIMPLEX_IMP_POLYTOPE`
 pub fn simplex_imp_polytope() -> @kernel.Thm {
-  simplex_imp_polytope_c.get()
+  thm_store.get("SIMPLEX_IMP_POLYTOPE")
 }
 
 ///|
 /// SIMPLEX_IMP_POLYHEDRON
 fn step_326() -> Unit raise {
   let t9256 = @meson.meson_tac(@list.List([simplex_imp_polytope(), polytope_imp_polyhedron()]))
-  simplex_imp_polyhedron_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ n : Int, simplex(n, s) → polyhedron(s)"), t9256))
+  thm_store.set("SIMPLEX_IMP_POLYHEDRON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ n : Int, simplex(n, s) → polyhedron(s)"), t9256))
 }
-
-///|
-let simplex_imp_polyhedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_IMP_POLYHEDRON")
 
 ///|
 /// `SIMPLEX_IMP_POLYHEDRON`
 pub fn simplex_imp_polyhedron() -> @kernel.Thm {
-  simplex_imp_polyhedron_c.get()
+  thm_store.get("SIMPLEX_IMP_POLYHEDRON")
 }
 
 ///|
 /// SIMPLEX_IMP_CONVEX
 fn step_327() -> Unit raise {
   let t9257 = @meson.meson_tac(@list.List([simplex_imp_polytope(), polytope_imp_convex()]))
-  simplex_imp_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, simplex(n, s) → convex(s)"), t9257))
+  thm_store.set("SIMPLEX_IMP_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, simplex(n, s) → convex(s)"), t9257))
 }
-
-///|
-let simplex_imp_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_IMP_CONVEX")
 
 ///|
 /// `SIMPLEX_IMP_CONVEX`
 pub fn simplex_imp_convex() -> @kernel.Thm {
-  simplex_imp_convex_c.get()
+  thm_store.get("SIMPLEX_IMP_CONVEX")
 }
 
 ///|
 /// SIMPLEX_IMP_COMPACT
 fn step_328() -> Unit raise {
   let t9258 = @meson.meson_tac(@list.List([simplex_imp_polytope(), polytope_imp_compact()]))
-  simplex_imp_compact_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, simplex(n, s) → compact(s)"), t9258))
+  thm_store.set("SIMPLEX_IMP_COMPACT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, simplex(n, s) → compact(s)"), t9258))
 }
-
-///|
-let simplex_imp_compact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_IMP_COMPACT")
 
 ///|
 /// `SIMPLEX_IMP_COMPACT`
 pub fn simplex_imp_compact() -> @kernel.Thm {
-  simplex_imp_compact_c.get()
+  thm_store.get("SIMPLEX_IMP_COMPACT")
 }
 
 ///|
 /// SIMPLEX_IMP_CLOSED
 fn step_329() -> Unit raise {
   let t9259 = @meson.meson_tac(@list.List([simplex_imp_polytope(), polytope_imp_closed()]))
-  simplex_imp_closed_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, simplex(n, s) → closed(s)"), t9259))
+  thm_store.set("SIMPLEX_IMP_CLOSED", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, simplex(n, s) → closed(s)"), t9259))
 }
-
-///|
-let simplex_imp_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_IMP_CLOSED")
 
 ///|
 /// `SIMPLEX_IMP_CLOSED`
 pub fn simplex_imp_closed() -> @kernel.Thm {
-  simplex_imp_closed_c.get()
+  thm_store.get("SIMPLEX_IMP_CLOSED")
 }
 
 ///|
 /// SIMPLEX_DIM_GE
 fn step_330() -> Unit raise {
   let t9260 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplex()])), @int.int_arith_tac)
-  simplex_dim_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, _]) -> Bool, simplex(n, s) → -int_of_num(1) <= n"), t9260))
+  thm_store.set("SIMPLEX_DIM_GE", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, _]) -> Bool, simplex(n, s) → -int_of_num(1) <= n"), t9260))
 }
-
-///|
-let simplex_dim_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_DIM_GE")
 
 ///|
 /// `SIMPLEX_DIM_GE`
 pub fn simplex_dim_ge() -> @kernel.Thm {
-  simplex_dim_ge_c.get()
+  thm_store.get("SIMPLEX_DIM_GE")
 }
 
 ///|
@@ -16035,16 +15108,13 @@ fn step_331() -> Unit raise {
     })(x9267))
   }, @list.List([@theorems.eq_sym_eq()]))
   let t9273 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([simplex_v1()]))), t9268), t9269), t9270), t9271), t9272), @int.int_arith_tac)
-  simplex_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, (simplex : (Int, (Cart[Real, _]) -> Bool) -> Bool)(n, ({} : (Cart[Real, _]) -> Bool)) == (n == -int_of_num(1))"), t9273))
+  thm_store.set("SIMPLEX_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ n : Int, (simplex : (Int, (Cart[Real, _]) -> Bool) -> Bool)(n, ({} : (Cart[Real, _]) -> Bool)) == (n == -int_of_num(1))"), t9273))
 }
-
-///|
-let simplex_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_EMPTY")
 
 ///|
 /// `SIMPLEX_EMPTY`
 pub fn simplex_empty() -> @kernel.Thm {
-  simplex_empty_c.get()
+  thm_store.get("SIMPLEX_EMPTY")
 }
 
 ///|
@@ -16057,16 +15127,13 @@ fn step_332() -> Unit raise {
   let t9275 = @simp.simp_tac(@list.List([@sets.card_eq_0()]))
   let t9274 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool)) == !(a → !b)"))]))
   let t9280 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([simplex_v1(), @int.int_add_linv(), @int.int_of_num_eq()]))), t9274), t9275), t9276), t9277), t9278), t9279)
-  simplex_minus_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, simplex(-int_of_num(1), s) == (s == {})"), t9280))
+  thm_store.set("SIMPLEX_MINUS_1", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, simplex(-int_of_num(1), s) == (s == {})"), t9280))
 }
-
-///|
-let simplex_minus_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_MINUS_1")
 
 ///|
 /// `SIMPLEX_MINUS_1`
 pub fn simplex_minus_1() -> @kernel.Thm {
-  simplex_minus_1_c.get()
+  thm_store.get("SIMPLEX_MINUS_1")
 }
 
 ///|
@@ -16075,16 +15142,13 @@ fn step_333() -> Unit raise {
   let t9282 = @simp.asm_simp_tac(@list.List([@convex.aff_dim_convex_hull(), @convex.aff_dim_affine_independent()]))
   let t9281 = @tactics.repeat_tac(@tactics.strip_tac)
   let t9283 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([simplex(), @int.int_arith(@term_syntax.parse_term("((x : Int) == (n : Int) + int_of_num(1)) == (n == x - int_of_num(1))"))])), t9281), t9282)
-  aff_dim_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ n : Int, simplex(n, s) → aff_dim(s) == n"), t9283))
+  thm_store.set("AFF_DIM_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ n : Int, simplex(n, s) → aff_dim(s) == n"), t9283))
 }
-
-///|
-let aff_dim_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFF_DIM_SIMPLEX")
 
 ///|
 /// `AFF_DIM_SIMPLEX`
 pub fn aff_dim_simplex() -> @kernel.Thm {
-  aff_dim_simplex_c.get()
+  thm_store.get("AFF_DIM_SIMPLEX")
 }
 
 ///|
@@ -16186,16 +15250,13 @@ fn step_334() -> Unit raise {
   let t9285 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (Cart[Real, N]) -> Bool)"))
   let t9284 = @simp.rewrite_tac(@list.List([simplex_v1(), @theorems.left_imp_exists_thm()]))
   let t9352 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9284), t9285), t9287), t9290), t9295), t9296), t9297), t9298), @tactics.disch_tac), t9302), t9351)
-  simplex_extreme_points_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, N]) -> Bool, simplex(n, s) → FINITE({(v : Cart[Real, N]) | extreme_point_of(v, s)}) && !affine_dependent({(v : Cart[Real, N]) | extreme_point_of(v, s)}) && int_of_num(CARD({(v : Cart[Real, N]) | extreme_point_of(v, s)})) == n + int_of_num(1) && s == hull(convex, {(v : Cart[Real, N]) | extreme_point_of(v, s)})"), t9352))
+  thm_store.set("SIMPLEX_EXTREME_POINTS", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, N]) -> Bool, simplex(n, s) → FINITE({(v : Cart[Real, N]) | extreme_point_of(v, s)}) && !affine_dependent({(v : Cart[Real, N]) | extreme_point_of(v, s)}) && int_of_num(CARD({(v : Cart[Real, N]) | extreme_point_of(v, s)})) == n + int_of_num(1) && s == hull(convex, {(v : Cart[Real, N]) | extreme_point_of(v, s)})"), t9352))
 }
-
-///|
-let simplex_extreme_points_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_EXTREME_POINTS")
 
 ///|
 /// `SIMPLEX_EXTREME_POINTS`
 pub fn simplex_extreme_points() -> @kernel.Thm {
-  simplex_extreme_points_c.get()
+  thm_store.get("SIMPLEX_EXTREME_POINTS")
 }
 
 ///|
@@ -16239,16 +15300,13 @@ fn step_335() -> Unit raise {
     })(t9357(x9358))
   })
   let t9381 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9359), t9360), t9361), @tactics.strip_tac), t9365), t9366), t9367), t9368), t9369), @tactics.conj_tac), t9380)
-  simplex_face_of_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, simplex(n, s) && face_of(f, s) → (∃ m : Int, m <= n && simplex(m, f))"), t9381))
+  thm_store.set("SIMPLEX_FACE_OF_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, simplex(n, s) && face_of(f, s) → (∃ m : Int, m <= n && simplex(m, f))"), t9381))
 }
-
-///|
-let simplex_face_of_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_FACE_OF_SIMPLEX")
 
 ///|
 /// `SIMPLEX_FACE_OF_SIMPLEX`
 pub fn simplex_face_of_simplex() -> @kernel.Thm {
-  simplex_face_of_simplex_c.get()
+  thm_store.get("SIMPLEX_FACE_OF_SIMPLEX")
 }
 
 ///|
@@ -16284,16 +15342,13 @@ fn step_336() -> Unit raise {
     })(t9385(x9386))
   })
   let t9402 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9387), t9388), t9395), t9399), t9400), t9401)
-  face_of_simplex_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, simplex(n, s) && face_of(f, s) → (∃ c : (Cart[Real, N]) -> Bool, SUBSET(c, {(x : Cart[Real, N]) | extreme_point_of(x, s)}) && f == hull(convex, c))"), t9402))
+  thm_store.set("FACE_OF_SIMPLEX_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Bool, simplex(n, s) && face_of(f, s) → (∃ c : (Cart[Real, N]) -> Bool, SUBSET(c, {(x : Cart[Real, N]) | extreme_point_of(x, s)}) && f == hull(convex, c))"), t9402))
 }
-
-///|
-let face_of_simplex_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACE_OF_SIMPLEX_SUBSET")
 
 ///|
 /// `FACE_OF_SIMPLEX_SUBSET`
 pub fn face_of_simplex_subset() -> @kernel.Thm {
-  face_of_simplex_subset_c.get()
+  thm_store.get("FACE_OF_SIMPLEX_SUBSET")
 }
 
 ///|
@@ -16331,16 +15386,13 @@ fn step_337() -> Unit raise {
     })(t9406(x9407))
   })
   let t9427 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9408), t9409), t9413), t9417), t9418), t9419), t9420), t9421), t9422), t9423), t9424), t9425), t9426)
-  subset_face_of_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, ∀ c : (Cart[Real, N]) -> Bool, simplex(n, s) && SUBSET(c, {(x : Cart[Real, N]) | extreme_point_of(x, s)}) → face_of(hull(convex, c), s)"), t9427))
+  thm_store.set("SUBSET_FACE_OF_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, ∀ c : (Cart[Real, N]) -> Bool, simplex(n, s) && SUBSET(c, {(x : Cart[Real, N]) | extreme_point_of(x, s)}) → face_of(hull(convex, c), s)"), t9427))
 }
-
-///|
-let subset_face_of_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_FACE_OF_SIMPLEX")
 
 ///|
 /// `SUBSET_FACE_OF_SIMPLEX`
 pub fn subset_face_of_simplex() -> @kernel.Thm {
-  subset_face_of_simplex_c.get()
+  thm_store.get("SUBSET_FACE_OF_SIMPLEX")
 }
 
 ///|
@@ -16352,16 +15404,13 @@ fn step_338() -> Unit raise {
     x9428
   }, @list.List([@sets.extension()]))
   let t9432 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9429), t9430), t9431)
-  faces_of_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, _]) -> Bool, simplex(n, s) → {(f : (Cart[Real, _]) -> Bool) | face_of(f, s)} == {hull(convex, (c : (Cart[Real, _]) -> Bool)) | SUBSET(c, {(v : Cart[Real, _]) | extreme_point_of(v, s)})}"), t9432))
+  thm_store.set("FACES_OF_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, _]) -> Bool, simplex(n, s) → {(f : (Cart[Real, _]) -> Bool) | face_of(f, s)} == {hull(convex, (c : (Cart[Real, _]) -> Bool)) | SUBSET(c, {(v : Cart[Real, _]) | extreme_point_of(v, s)})}"), t9432))
 }
-
-///|
-let faces_of_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACES_OF_SIMPLEX")
 
 ///|
 /// `FACES_OF_SIMPLEX`
 pub fn faces_of_simplex() -> @kernel.Thm {
-  faces_of_simplex_c.get()
+  thm_store.get("FACES_OF_SIMPLEX")
 }
 
 ///|
@@ -16435,16 +15484,13 @@ fn step_339() -> Unit raise {
     })(t9436(x9437))
   })
   let t9485 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t9438), t9442), t9443), t9444), t9445), @tactics.conj_tac), t9448), t9451), t9452), t9453), t9454), @tactics.disch_tac), t9463), t9464), t9471), t9472), @tactics.disch_tac), t9473), @tactics.conj_tac), t9474), t9475), t9481), t9482), t9483), t9484)
-  has_size_faces_of_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, N]) -> Bool, simplex(n, s) → HAS_SIZE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s)}, EXP(2, num_of_int(n + int_of_num(1))))"), t9485))
+  thm_store.set("HAS_SIZE_FACES_OF_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, N]) -> Bool, simplex(n, s) → HAS_SIZE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s)}, EXP(2, num_of_int(n + int_of_num(1))))"), t9485))
 }
-
-///|
-let has_size_faces_of_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_FACES_OF_SIMPLEX")
 
 ///|
 /// `HAS_SIZE_FACES_OF_SIMPLEX`
 pub fn has_size_faces_of_simplex() -> @kernel.Thm {
-  has_size_faces_of_simplex_c.get()
+  thm_store.get("HAS_SIZE_FACES_OF_SIMPLEX")
 }
 
 ///|
@@ -16461,16 +15507,13 @@ fn step_340() -> Unit raise {
     })(t9489(x9490))
   })
   let t9493 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9491), t9492)
-  finite_faces_of_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, _]) -> Bool, simplex(n, s) → FINITE({(f : (Cart[Real, _]) -> Bool) | face_of(f, s)})"), t9493))
+  thm_store.set("FINITE_FACES_OF_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, _]) -> Bool, simplex(n, s) → FINITE({(f : (Cart[Real, _]) -> Bool) | face_of(f, s)})"), t9493))
 }
-
-///|
-let finite_faces_of_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_FACES_OF_SIMPLEX")
 
 ///|
 /// `FINITE_FACES_OF_SIMPLEX`
 pub fn finite_faces_of_simplex() -> @kernel.Thm {
-  finite_faces_of_simplex_c.get()
+  thm_store.get("FINITE_FACES_OF_SIMPLEX")
 }
 
 ///|
@@ -16487,16 +15530,13 @@ fn step_341() -> Unit raise {
     })(t9497(x9498))
   })
   let t9501 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9499), t9500)
-  card_faces_of_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, _]) -> Bool, simplex(n, s) → CARD({(f : (Cart[Real, _]) -> Bool) | face_of(f, s)}) == EXP(2, num_of_int(n + int_of_num(1)))"), t9501))
+  thm_store.set("CARD_FACES_OF_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, _]) -> Bool, simplex(n, s) → CARD({(f : (Cart[Real, _]) -> Bool) | face_of(f, s)}) == EXP(2, num_of_int(n + int_of_num(1)))"), t9501))
 }
-
-///|
-let card_faces_of_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_FACES_OF_SIMPLEX")
 
 ///|
 /// `CARD_FACES_OF_SIMPLEX`
 pub fn card_faces_of_simplex() -> @kernel.Thm {
-  card_faces_of_simplex_c.get()
+  thm_store.get("CARD_FACES_OF_SIMPLEX")
 }
 
 ///|
@@ -16566,16 +15606,13 @@ fn step_342() -> Unit raise {
   }))
   let t9502 = @simp.rewrite_tac(@list.List([@int.int_arith(@term_syntax.parse_term("(-int_of_num(1) <= (n : Int)) == (n == -int_of_num(1) || int_of_num(0) <= n)"))]))
   let t9548 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(d : Int)")), t9502), t9506), t9507), t9514), t9518), t9519), @tactics.disch_tac), t9525), t9526), t9527), t9528), t9529), @tactics.strip_tac), t9530), t9531), t9532), t9538), t9544), t9545), t9546), t9547)
-  choose_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, -int_of_num(1) <= n && n <= int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → (∃ s : (Cart[Real, N]) -> Bool, (simplex : (Int, (Cart[Real, N]) -> Bool) -> Bool)(n, s))"), t9548))
+  thm_store.set("CHOOSE_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ n : Int, -int_of_num(1) <= n && n <= int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → (∃ s : (Cart[Real, N]) -> Bool, (simplex : (Int, (Cart[Real, N]) -> Bool) -> Bool)(n, s))"), t9548))
 }
-
-///|
-let choose_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHOOSE_SIMPLEX")
 
 ///|
 /// `CHOOSE_SIMPLEX`
 pub fn choose_simplex() -> @kernel.Thm {
-  choose_simplex_c.get()
+  thm_store.get("CHOOSE_SIMPLEX")
 }
 
 ///|
@@ -16619,16 +15656,13 @@ fn step_343() -> Unit raise {
   let t9552 = @tactics.disch_then((x9551 : @kernel.Thm) => @tactics.x_choose_tac(t9550, x9551))
   let t9549 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(n : Int)"), choose_simplex()))
   let t9579 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9549), @tactics.ants_tac), @list.List([@int.asm_int_arith_tac, @tactics.all_tac])), t9552), t9556), t9578)
-  choose_surrounding_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ n : Int, int_of_num(0) <= n && n <= int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → (∃ s : (Cart[Real, N]) -> Bool, (simplex : (Int, (Cart[Real, N]) -> Bool) -> Bool)(n, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(a, (relative_interior : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(s)))"), t9579))
+  thm_store.set("CHOOSE_SURROUNDING_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ n : Int, int_of_num(0) <= n && n <= int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → (∃ s : (Cart[Real, N]) -> Bool, (simplex : (Int, (Cart[Real, N]) -> Bool) -> Bool)(n, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(a, (relative_interior : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(s)))"), t9579))
 }
-
-///|
-let choose_surrounding_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHOOSE_SURROUNDING_SIMPLEX")
 
 ///|
 /// `CHOOSE_SURROUNDING_SIMPLEX`
 pub fn choose_surrounding_simplex() -> @kernel.Thm {
-  choose_surrounding_simplex_c.get()
+  thm_store.get("CHOOSE_SURROUNDING_SIMPLEX")
 }
 
 ///|
@@ -16639,32 +15673,26 @@ fn step_344() -> Unit raise {
   let t9581 = @simp.rewrite_tac(@list.List([@int.int_pos(), @int.int_le_refl()]))
   let t9580 = @term_syntax.parse_term("int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))")
   let t9584 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(a : Cart[Real, N])"), t9580]), choose_surrounding_simplex()))), t9581), t9582), t9583)
-  choose_surrounding_simplex_full_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∃ s : (Cart[Real, N]) -> Bool, (simplex : (Int, (Cart[Real, N]) -> Bool) -> Bool)(int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(a, (interior : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(s))"), t9584))
+  thm_store.set("CHOOSE_SURROUNDING_SIMPLEX_FULL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∃ s : (Cart[Real, N]) -> Bool, (simplex : (Int, (Cart[Real, N]) -> Bool) -> Bool)(int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(a, (interior : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(s))"), t9584))
 }
-
-///|
-let choose_surrounding_simplex_full_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHOOSE_SURROUNDING_SIMPLEX_FULL")
 
 ///|
 /// `CHOOSE_SURROUNDING_SIMPLEX_FULL`
 pub fn choose_surrounding_simplex_full() -> @kernel.Thm {
-  choose_surrounding_simplex_full_c.get()
+  thm_store.get("CHOOSE_SURROUNDING_SIMPLEX_FULL")
 }
 
 ///|
 /// CHOOSE_POLYTOPE
 fn step_345() -> Unit raise {
   let t9585 = @meson.meson_tac(@list.List([choose_simplex(), simplex_imp_polytope(), aff_dim_simplex()]))
-  choose_polytope_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, -int_of_num(1) <= n && n <= int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → (∃ s : (Cart[Real, N]) -> Bool, (polytope : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(s) == n)"), t9585))
+  thm_store.set("CHOOSE_POLYTOPE", @tactics.prove(@term_syntax.parse_term("∀ n : Int, -int_of_num(1) <= n && n <= int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → (∃ s : (Cart[Real, N]) -> Bool, (polytope : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (aff_dim : ((Cart[Real, N]) -> Bool) -> Int)(s) == n)"), t9585))
 }
-
-///|
-let choose_polytope_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHOOSE_POLYTOPE")
 
 ///|
 /// `CHOOSE_POLYTOPE`
 pub fn choose_polytope() -> @kernel.Thm {
-  choose_polytope_c.get()
+  thm_store.get("CHOOSE_POLYTOPE")
 }
 
 ///|
@@ -16691,16 +15719,13 @@ fn step_346() -> Unit raise {
     })(t9589(x9590))
   }), t9591), t9599])
   let t9601 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t9600)
-  simplex_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ a : Cart[Real, N], simplex(n, {a}) == (n == int_of_num(0))"), t9601))
+  thm_store.set("SIMPLEX_SING", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ a : Cart[Real, N], simplex(n, {a}) == (n == int_of_num(0))"), t9601))
 }
-
-///|
-let simplex_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_SING")
 
 ///|
 /// `SIMPLEX_SING`
 pub fn simplex_sing() -> @kernel.Thm {
-  simplex_sing_c.get()
+  thm_store.get("SIMPLEX_SING")
 }
 
 ///|
@@ -16714,16 +15739,13 @@ fn step_347() -> Unit raise {
   let t9603 = @simp.rewrite_tac(@list.List([simplex(), @int.int_add_lid(), @int.int_of_num_eq()]))
   let t9602 = @list.List([@tactics.all_tac, @meson.meson_tac(@list.List([simplex_sing()]))])
   let t9609 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t9602), t9603), t9604), t9605), t9606), @tactics.strip_tac), t9607), t9608)
-  simplex_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, simplex(int_of_num(0), s) == (∃ a : Cart[Real, N], s == {a})"), t9609))
+  thm_store.set("SIMPLEX_ZERO", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, simplex(int_of_num(0), s) == (∃ a : Cart[Real, N], s == {a})"), t9609))
 }
-
-///|
-let simplex_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_ZERO")
 
 ///|
 /// `SIMPLEX_ZERO`
 pub fn simplex_zero() -> @kernel.Thm {
-  simplex_zero_c.get()
+  thm_store.get("SIMPLEX_ZERO")
 }
 
 ///|
@@ -16736,32 +15758,26 @@ fn step_348() -> Unit raise {
   let t9611 = @simp.rewrite_tac(@list.List([simplex()]))
   let t9610 = @simp.asm_rewrite_tac(@list.List([@topology.segment_refl(), simplex_sing()]))
   let t9616 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @class.cond_cases_tac), t9610), t9611), t9612), t9613), t9614), t9615), @int.int_arith_tac)
-  simplex_segment_cases_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], simplex(if a == b { int_of_num(0) } else { int_of_num(1) }, segment([(a, b)]))"), t9616))
+  thm_store.set("SIMPLEX_SEGMENT_CASES", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], simplex(if a == b { int_of_num(0) } else { int_of_num(1) }, segment([(a, b)]))"), t9616))
 }
-
-///|
-let simplex_segment_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_SEGMENT_CASES")
 
 ///|
 /// `SIMPLEX_SEGMENT_CASES`
 pub fn simplex_segment_cases() -> @kernel.Thm {
-  simplex_segment_cases_c.get()
+  thm_store.get("SIMPLEX_SEGMENT_CASES")
 }
 
 ///|
 /// SIMPLEX_SEGMENT
 fn step_349() -> Unit raise {
   let t9617 = @meson.meson_tac(@list.List([simplex_segment_cases()]))
-  simplex_segment_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∃ n : Int, simplex(n, segment([(a, b)]))"), t9617))
+  thm_store.set("SIMPLEX_SEGMENT", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∃ n : Int, simplex(n, segment([(a, b)]))"), t9617))
 }
-
-///|
-let simplex_segment_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_SEGMENT")
 
 ///|
 /// `SIMPLEX_SEGMENT`
 pub fn simplex_segment() -> @kernel.Thm {
-  simplex_segment_c.get()
+  thm_store.get("SIMPLEX_SEGMENT")
 }
 
 ///|
@@ -16772,16 +15788,13 @@ fn step_350() -> Unit raise {
   let t9619 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(p : (Cart[Real, N]) -> Bool)"), @convex.compact_convex_collinear_segment()))
   let t9618 = @simp.asm_rewrite_tac(@list.List([simplex_empty(), @theorems.exists_refl(), @equal.gsym(@convex.collinear_aff_dim())]))
   let t9622 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(p : (Cart[Real, N]) -> Bool) == {}"))), t9618), @tactics.strip_tac), t9619), t9620), t9621)
-  polytope_lowdim_imp_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, polytope(p) && aff_dim(p) <= int_of_num(1) → (∃ n : Int, simplex(n, p))"), t9622))
+  thm_store.set("POLYTOPE_LOWDIM_IMP_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, N]) -> Bool, polytope(p) && aff_dim(p) <= int_of_num(1) → (∃ n : Int, simplex(n, p))"), t9622))
 }
-
-///|
-let polytope_lowdim_imp_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_LOWDIM_IMP_SIMPLEX")
 
 ///|
 /// `POLYTOPE_LOWDIM_IMP_SIMPLEX`
 pub fn polytope_lowdim_imp_simplex() -> @kernel.Thm {
-  polytope_lowdim_imp_simplex_c.get()
+  thm_store.get("POLYTOPE_LOWDIM_IMP_SIMPLEX")
 }
 
 ///|
@@ -16810,32 +15823,26 @@ fn step_351() -> Unit raise {
     })(t9627(x9628))
   })
   let t9641 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9629), t9630), t9631), t9632), t9633), t9634), t9635), t9636), t9637), @tactics.disch_tac), t9638), t9639), t9640)
-  simplex_insert_dimplus1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], simplex(n, s) && !IN(a, hull(affine, s)) → simplex(n + int_of_num(1), hull(convex, INSERT(a, s)))"), t9641))
+  thm_store.set("SIMPLEX_INSERT_DIMPLUS1", @tactics.prove(@term_syntax.parse_term("∀ n : Int, ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], simplex(n, s) && !IN(a, hull(affine, s)) → simplex(n + int_of_num(1), hull(convex, INSERT(a, s)))"), t9641))
 }
-
-///|
-let simplex_insert_dimplus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_INSERT_DIMPLUS1")
 
 ///|
 /// `SIMPLEX_INSERT_DIMPLUS1`
 pub fn simplex_insert_dimplus1() -> @kernel.Thm {
-  simplex_insert_dimplus1_c.get()
+  thm_store.get("SIMPLEX_INSERT_DIMPLUS1")
 }
 
 ///|
 /// SIMPLEX_INSERT
 fn step_352() -> Unit raise {
   let t9642 = @meson.meson_tac(@list.List([simplex_insert_dimplus1()]))
-  simplex_insert_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], (∃ n : Int, simplex(n, s)) && !IN(a, hull(affine, s)) → (∃ n : Int, simplex(n, hull(convex, INSERT(a, s))))"), t9642))
+  thm_store.set("SIMPLEX_INSERT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], (∃ n : Int, simplex(n, s)) && !IN(a, hull(affine, s)) → (∃ n : Int, simplex(n, hull(convex, INSERT(a, s))))"), t9642))
 }
-
-///|
-let simplex_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_INSERT")
 
 ///|
 /// `SIMPLEX_INSERT`
 pub fn simplex_insert() -> @kernel.Thm {
-  simplex_insert_c.get()
+  thm_store.get("SIMPLEX_INSERT")
 }
 
 ///|
@@ -16846,16 +15853,13 @@ fn step_353() -> Unit raise {
   let t9645 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @simp.rewrite_tac(@list.List([simplex()]))), t9643), t9644)
   let t9646 = @list.List([@meson.meson_tac(@list.List([simplex_extreme_points(), simplex_imp_convex(), simplex_imp_compact()])), t9645])
   let t9647 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t9646)
-  simplex_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ i : Int, simplex(i, s) == (convex(s) && compact(s) && FINITE({(v : Cart[Real, N]) | extreme_point_of(v, s)}) && int_of_num(CARD({(v : Cart[Real, N]) | extreme_point_of(v, s)})) == i + int_of_num(1) && !affine_dependent({(v : Cart[Real, N]) | extreme_point_of(v, s)}))"), t9647))
+  thm_store.set("SIMPLEX_ALT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ i : Int, simplex(i, s) == (convex(s) && compact(s) && FINITE({(v : Cart[Real, N]) | extreme_point_of(v, s)}) && int_of_num(CARD({(v : Cart[Real, N]) | extreme_point_of(v, s)})) == i + int_of_num(1) && !affine_dependent({(v : Cart[Real, N]) | extreme_point_of(v, s)}))"), t9647))
 }
-
-///|
-let simplex_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_ALT")
 
 ///|
 /// `SIMPLEX_ALT`
 pub fn simplex_alt() -> @kernel.Thm {
-  simplex_alt_c.get()
+  thm_store.get("SIMPLEX_ALT")
 }
 
 ///|
@@ -16863,16 +15867,13 @@ pub fn simplex_alt() -> @kernel.Thm {
 fn step_354() -> Unit raise {
   let t9648 = @tactics.conv_tac(@class.taut)
   let t9649 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplex_alt(), @int.int_sub_add(), @int.int_of_num_eq(), @sets.has_size()])), t9648)
-  simplex_alt1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, simplex(int_of_num((n : Num)) - int_of_num(1), s) == (convex(s) && compact(s) && HAS_SIZE({(v : Cart[Real, N]) | extreme_point_of(v, s)}, n) && !affine_dependent({(v : Cart[Real, N]) | extreme_point_of(v, s)}))"), t9649))
+  thm_store.set("SIMPLEX_ALT1", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, simplex(int_of_num((n : Num)) - int_of_num(1), s) == (convex(s) && compact(s) && HAS_SIZE({(v : Cart[Real, N]) | extreme_point_of(v, s)}, n) && !affine_dependent({(v : Cart[Real, N]) | extreme_point_of(v, s)}))"), t9649))
 }
-
-///|
-let simplex_alt1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_ALT1")
 
 ///|
 /// `SIMPLEX_ALT1`
 pub fn simplex_alt1() -> @kernel.Thm {
-  simplex_alt1_c.get()
+  thm_store.get("SIMPLEX_ALT1")
 }
 
 ///|
@@ -16881,16 +15882,13 @@ fn step_355() -> Unit raise {
   let t9651 = @meson.meson_tac(@list.List([@convex.affine_hull_convex_hull()]))
   let t9650 = @simp.rewrite_tac(@list.List([@vectors.independent(), @convex.dependent_affine_dependent_cases(), simplex_alt1()]))
   let t9652 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), krein_milman_minkowski()))), t9650), t9651)
-  simplex_0_not_in_affine_hull_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (simplex(int_of_num((n : Num)) - int_of_num(1), s) && !IN(vec(0), hull(affine, s))) == (convex(s) && compact(s) && HAS_SIZE({(v : Cart[Real, N]) | extreme_point_of(v, s)}, n) && independent({(v : Cart[Real, N]) | extreme_point_of(v, s)}))"), t9652))
+  thm_store.set("SIMPLEX_0_NOT_IN_AFFINE_HULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (simplex(int_of_num((n : Num)) - int_of_num(1), s) && !IN(vec(0), hull(affine, s))) == (convex(s) && compact(s) && HAS_SIZE({(v : Cart[Real, N]) | extreme_point_of(v, s)}, n) && independent({(v : Cart[Real, N]) | extreme_point_of(v, s)}))"), t9652))
 }
-
-///|
-let simplex_0_not_in_affine_hull_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_0_NOT_IN_AFFINE_HULL")
 
 ///|
 /// `SIMPLEX_0_NOT_IN_AFFINE_HULL`
 pub fn simplex_0_not_in_affine_hull() -> @kernel.Thm {
-  simplex_0_not_in_affine_hull_c.get()
+  thm_store.get("SIMPLEX_0_NOT_IN_AFFINE_HULL")
 }
 
 ///|
@@ -16921,62 +15919,50 @@ fn step_356() -> Unit raise {
   let t9654 = @tactics.match_mp_tac(extreme_point_exists_convex())
   let t9653 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.member_not_empty()), @sets.in_elim_thm()]))
   let t9671 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t9653), t9654), t9655), t9670)
-  simplex_extreme_points_nonempty_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : (Cart[Real, _]) -> Bool, simplex(int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) - int_of_num(1), c) → !({(v : Cart[Real, _]) | extreme_point_of(v, c)} == {})"), t9671))
+  thm_store.set("SIMPLEX_EXTREME_POINTS_NONEMPTY", @tactics.prove(@term_syntax.parse_term("∀ c : (Cart[Real, _]) -> Bool, simplex(int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) - int_of_num(1), c) → !({(v : Cart[Real, _]) | extreme_point_of(v, c)} == {})"), t9671))
 }
-
-///|
-let simplex_extreme_points_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLEX_EXTREME_POINTS_NONEMPTY")
 
 ///|
 /// `SIMPLEX_EXTREME_POINTS_NONEMPTY`
 pub fn simplex_extreme_points_nonempty() -> @kernel.Thm {
-  simplex_extreme_points_nonempty_c.get()
+  thm_store.get("SIMPLEX_EXTREME_POINTS_NONEMPTY")
 }
 
 ///|
 /// simplicial_complex
 fn step_357() -> Unit raise {
-  simplicial_complex_c.set(@pair.new_definition(@term_syntax.parse_term("(simplicial_complex : (((Cart[Real, _]) -> Bool) -> Bool) -> Bool)((c : ((Cart[Real, _]) -> Bool) -> Bool)) == (FINITE(c) && (∀ s : (Cart[Real, _]) -> Bool, IN(s, c) → (∃ n : Int, simplex(n, s))) && (∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, IN(s, c) && face_of(f, s) → IN(f, c)) && (∀ s : (Cart[Real, _]) -> Bool, ∀ s' : (Cart[Real, _]) -> Bool, IN(s, c) && IN(s', c) → face_of(INTER(s, s'), s) && face_of(INTER(s, s'), s')))")))
+  thm_store.set("simplicial_complex", @pair.new_definition(@term_syntax.parse_term("(simplicial_complex : (((Cart[Real, _]) -> Bool) -> Bool) -> Bool)((c : ((Cart[Real, _]) -> Bool) -> Bool)) == (FINITE(c) && (∀ s : (Cart[Real, _]) -> Bool, IN(s, c) → (∃ n : Int, simplex(n, s))) && (∀ f : (Cart[Real, _]) -> Bool, ∀ s : (Cart[Real, _]) -> Bool, IN(s, c) && face_of(f, s) → IN(f, c)) && (∀ s : (Cart[Real, _]) -> Bool, ∀ s' : (Cart[Real, _]) -> Bool, IN(s, c) && IN(s', c) → face_of(INTER(s, s'), s) && face_of(INTER(s, s'), s')))")))
 }
-
-///|
-let simplicial_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("simplicial_complex")
 
 ///|
 /// `simplicial_complex`
 pub fn simplicial_complex() -> @kernel.Thm {
-  simplicial_complex_c.get()
+  thm_store.get("simplicial_complex")
 }
 
 ///|
 /// triangulation
 fn step_358() -> Unit raise {
-  triangulation_c.set(@pair.new_definition(@term_syntax.parse_term("(triangulation : (((Cart[Real, N]) -> Bool) -> Bool) -> Bool)((tr : ((Cart[Real, N]) -> Bool) -> Bool)) == (FINITE(tr) && (∀ t : (Cart[Real, N]) -> Bool, IN(t, tr) → (∃ n : Int, simplex(n, t))) && (∀ t : (Cart[Real, N]) -> Bool, ∀ t' : (Cart[Real, N]) -> Bool, IN(t, tr) && IN(t', tr) → face_of(INTER(t, t'), t) && face_of(INTER(t, t'), t')))")))
+  thm_store.set("triangulation", @pair.new_definition(@term_syntax.parse_term("(triangulation : (((Cart[Real, N]) -> Bool) -> Bool) -> Bool)((tr : ((Cart[Real, N]) -> Bool) -> Bool)) == (FINITE(tr) && (∀ t : (Cart[Real, N]) -> Bool, IN(t, tr) → (∃ n : Int, simplex(n, t))) && (∀ t : (Cart[Real, N]) -> Bool, ∀ t' : (Cart[Real, N]) -> Bool, IN(t, tr) && IN(t', tr) → face_of(INTER(t, t'), t) && face_of(INTER(t, t'), t')))")))
 }
-
-///|
-let triangulation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("triangulation")
 
 ///|
 /// `triangulation`
 pub fn triangulation() -> @kernel.Thm {
-  triangulation_c.get()
+  thm_store.get("triangulation")
 }
 
 ///|
 /// SIMPLICIAL_COMPLEX_TRANSLATION
 fn step_359() -> Unit raise {
   let t9673 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplicial_complex()])), (x9672 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x9672))
-  simplicial_complex_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, simplicial_complex(IMAGE(IMAGE((x : Cart[Real, N]) => a + x), tr)) == simplicial_complex(tr)"), t9673))
+  thm_store.set("SIMPLICIAL_COMPLEX_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, simplicial_complex(IMAGE(IMAGE((x : Cart[Real, N]) => a + x), tr)) == simplicial_complex(tr)"), t9673))
 }
-
-///|
-let simplicial_complex_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_COMPLEX_TRANSLATION")
 
 ///|
 /// `SIMPLICIAL_COMPLEX_TRANSLATION`
 pub fn simplicial_complex_translation() -> @kernel.Thm {
-  simplicial_complex_translation_c.get()
+  thm_store.get("SIMPLICIAL_COMPLEX_TRANSLATION")
 }
 
 ///|
@@ -16990,16 +15976,13 @@ fn step_360() -> Unit {
 fn step_361() -> Unit raise {
   let t9674 = @determinants.geom_transform_tac(@list.List([]))
   let t9675 = @tactics.then_tac(@simp.rewrite_tac(@list.List([simplicial_complex()])), t9674)
-  simplicial_complex_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ tr : ((Cart[Real, M]) -> Bool) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, M], f(x) == y) → simplicial_complex(IMAGE(IMAGE(f), tr)) == simplicial_complex(tr)"), t9675))
+  thm_store.set("SIMPLICIAL_COMPLEX_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ tr : ((Cart[Real, M]) -> Bool) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, M], f(x) == y) → simplicial_complex(IMAGE(IMAGE(f), tr)) == simplicial_complex(tr)"), t9675))
 }
-
-///|
-let simplicial_complex_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_COMPLEX_LINEAR_IMAGE")
 
 ///|
 /// `SIMPLICIAL_COMPLEX_LINEAR_IMAGE`
 pub fn simplicial_complex_linear_image() -> @kernel.Thm {
-  simplicial_complex_linear_image_c.get()
+  thm_store.get("SIMPLICIAL_COMPLEX_LINEAR_IMAGE")
 }
 
 ///|
@@ -17012,16 +15995,13 @@ fn step_362() -> Unit raise {
 /// TRIANGULATION_TRANSLATION
 fn step_363() -> Unit raise {
   let t9677 = @tactics.then_tac(@simp.rewrite_tac(@list.List([triangulation()])), (x9676 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x9676))
-  triangulation_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(IMAGE(IMAGE((x : Cart[Real, N]) => a + x), tr)) == triangulation(tr)"), t9677))
+  thm_store.set("TRIANGULATION_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(IMAGE(IMAGE((x : Cart[Real, N]) => a + x), tr)) == triangulation(tr)"), t9677))
 }
-
-///|
-let triangulation_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULATION_TRANSLATION")
 
 ///|
 /// `TRIANGULATION_TRANSLATION`
 pub fn triangulation_translation() -> @kernel.Thm {
-  triangulation_translation_c.get()
+  thm_store.get("TRIANGULATION_TRANSLATION")
 }
 
 ///|
@@ -17035,16 +16015,13 @@ fn step_364() -> Unit {
 fn step_365() -> Unit raise {
   let t9678 = @determinants.geom_transform_tac(@list.List([]))
   let t9679 = @tactics.then_tac(@simp.rewrite_tac(@list.List([triangulation()])), t9678)
-  triangulation_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ tr : ((Cart[Real, M]) -> Bool) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, M], f(x) == y) → triangulation(IMAGE(IMAGE(f), tr)) == triangulation(tr)"), t9679))
+  thm_store.set("TRIANGULATION_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ tr : ((Cart[Real, M]) -> Bool) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, M], f(x) == y) → triangulation(IMAGE(IMAGE(f), tr)) == triangulation(tr)"), t9679))
 }
-
-///|
-let triangulation_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULATION_LINEAR_IMAGE")
 
 ///|
 /// `TRIANGULATION_LINEAR_IMAGE`
 pub fn triangulation_linear_image() -> @kernel.Thm {
-  triangulation_linear_image_c.get()
+  thm_store.get("TRIANGULATION_LINEAR_IMAGE")
 }
 
 ///|
@@ -17058,16 +16035,13 @@ fn step_366() -> Unit raise {
 fn step_367() -> Unit raise {
   let t9680 = @meson.meson_tac(@list.List([]))
   let t9681 = @tactics.then_tac(@simp.rewrite_tac(@list.List([triangulation(), simplicial_complex()])), t9680)
-  simplicial_complex_imp_triangulation_c.set(@tactics.prove(@term_syntax.parse_term("∀ tr : ((Cart[Real, _]) -> Bool) -> Bool, simplicial_complex(tr) → triangulation(tr)"), t9681))
+  thm_store.set("SIMPLICIAL_COMPLEX_IMP_TRIANGULATION", @tactics.prove(@term_syntax.parse_term("∀ tr : ((Cart[Real, _]) -> Bool) -> Bool, simplicial_complex(tr) → triangulation(tr)"), t9681))
 }
-
-///|
-let simplicial_complex_imp_triangulation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_COMPLEX_IMP_TRIANGULATION")
 
 ///|
 /// `SIMPLICIAL_COMPLEX_IMP_TRIANGULATION`
 pub fn simplicial_complex_imp_triangulation() -> @kernel.Thm {
-  simplicial_complex_imp_triangulation_c.get()
+  thm_store.get("SIMPLICIAL_COMPLEX_IMP_TRIANGULATION")
 }
 
 ///|
@@ -17075,16 +16049,13 @@ pub fn simplicial_complex_imp_triangulation() -> @kernel.Thm {
 fn step_368() -> Unit raise {
   let t9682 = @meson.meson_tac(@list.List([@sets.subset(), @sets.finite_subset()]))
   let t9683 = @tactics.then_tac(@simp.rewrite_tac(@list.List([triangulation()])), t9682)
-  triangulation_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, ∀ tr' : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(tr) && SUBSET(tr', tr) → triangulation(tr')"), t9683))
+  thm_store.set("TRIANGULATION_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, ∀ tr' : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(tr) && SUBSET(tr', tr) → triangulation(tr')"), t9683))
 }
-
-///|
-let triangulation_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULATION_SUBSET")
 
 ///|
 /// `TRIANGULATION_SUBSET`
 pub fn triangulation_subset() -> @kernel.Thm {
-  triangulation_subset_c.get()
+  thm_store.get("TRIANGULATION_SUBSET")
 }
 
 ///|
@@ -17092,16 +16063,13 @@ pub fn triangulation_subset() -> @kernel.Thm {
 fn step_369() -> Unit raise {
   let t9684 = @meson.meson_tac(@list.List([@sets.inter_comm()]))
   let t9685 = @tactics.then_tac(@simp.rewrite_tac(@list.List([triangulation(), @sets.finite_union(), @sets.in_union()])), t9684)
-  triangulation_union_c.set(@tactics.prove(@term_syntax.parse_term("∀ tr1 : ((Cart[Real, _]) -> Bool) -> Bool, ∀ tr2 : ((Cart[Real, _]) -> Bool) -> Bool, triangulation(UNION(tr1, tr2)) == (triangulation(tr1) && triangulation(tr2) && (∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, IN(s, tr1) && IN(t, tr2) → face_of(INTER(s, t), s) && face_of(INTER(s, t), t)))"), t9685))
+  thm_store.set("TRIANGULATION_UNION", @tactics.prove(@term_syntax.parse_term("∀ tr1 : ((Cart[Real, _]) -> Bool) -> Bool, ∀ tr2 : ((Cart[Real, _]) -> Bool) -> Bool, triangulation(UNION(tr1, tr2)) == (triangulation(tr1) && triangulation(tr2) && (∀ s : (Cart[Real, _]) -> Bool, ∀ t : (Cart[Real, _]) -> Bool, IN(s, tr1) && IN(t, tr2) → face_of(INTER(s, t), s) && face_of(INTER(s, t), t)))"), t9685))
 }
-
-///|
-let triangulation_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULATION_UNION")
 
 ///|
 /// `TRIANGULATION_UNION`
 pub fn triangulation_union() -> @kernel.Thm {
-  triangulation_union_c.get()
+  thm_store.get("TRIANGULATION_UNION")
 }
 
 ///|
@@ -17178,16 +16146,13 @@ fn step_370() -> Unit raise {
   })
   let t9686 = @tactics.repeat_tac(@tactics.strip_tac)
   let t9742 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([triangulation()])), t9686), t9694), t9695), @tactics.strip_tac), t9706), t9707), t9708), @tactics.disch_tac), t9709), @tactics.disch_tac), t9712), t9715), t9716), t9718), t9720), t9721), @tactics.conj_tac), t9724), t9725), t9726), @tactics.conj_tac), t9741)
-  triangulation_inter_simplex_c.set(@tactics.prove(@term_syntax.parse_term("∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ t' : (Cart[Real, N]) -> Bool, triangulation(tr) && IN(t, tr) && IN(t', tr) → INTER(t, t') == hull(convex, INTER({(x : Cart[Real, N]) | extreme_point_of(x, t)}, {(x : Cart[Real, N]) | extreme_point_of(x, t')}))"), t9742))
+  thm_store.set("TRIANGULATION_INTER_SIMPLEX", @tactics.prove(@term_syntax.parse_term("∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, ∀ t' : (Cart[Real, N]) -> Bool, triangulation(tr) && IN(t, tr) && IN(t', tr) → INTER(t, t') == hull(convex, INTER({(x : Cart[Real, N]) | extreme_point_of(x, t)}, {(x : Cart[Real, N]) | extreme_point_of(x, t')}))"), t9742))
 }
-
-///|
-let triangulation_inter_simplex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULATION_INTER_SIMPLEX")
 
 ///|
 /// `TRIANGULATION_INTER_SIMPLEX`
 pub fn triangulation_inter_simplex() -> @kernel.Thm {
-  triangulation_inter_simplex_c.get()
+  thm_store.get("TRIANGULATION_INTER_SIMPLEX")
 }
 
 ///|
@@ -17213,16 +16178,13 @@ fn step_371() -> Unit raise {
   let t9749 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
   let t9748 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm(), @sets.forall_in_gspec()]))
   let t9760 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([triangulation(), simplicial_complex()])), t9748), t9749), @tactics.gen_tac), t9750), t9751), @tactics.strip_tac), t9752), t9759)
-  triangulation_simplicial_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(tr) → simplicial_complex({(f : (Cart[Real, N]) -> Bool) | ∃ t : (Cart[Real, N]) -> Bool, IN(t, tr) && face_of(f, t)})"), t9760))
+  thm_store.set("TRIANGULATION_SIMPLICIAL_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(tr) → simplicial_complex({(f : (Cart[Real, N]) -> Bool) | ∃ t : (Cart[Real, N]) -> Bool, IN(t, tr) && face_of(f, t)})"), t9760))
 }
-
-///|
-let triangulation_simplicial_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULATION_SIMPLICIAL_COMPLEX")
 
 ///|
 /// `TRIANGULATION_SIMPLICIAL_COMPLEX`
 pub fn triangulation_simplicial_complex() -> @kernel.Thm {
-  triangulation_simplicial_complex_c.get()
+  thm_store.get("TRIANGULATION_SIMPLICIAL_COMPLEX")
 }
 
 ///|
@@ -17241,16 +16203,13 @@ fn step_372() -> Unit raise {
   let t9762 = @tactics.repeat_tac(@tactics.conj_tac)
   let t9761 = @simp.rewrite_tac(@list.List([triangulation(), @sets.in_elim_thm()]))
   let t9773 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9761), @tactics.strip_tac), t9762), t9772)
-  triangulation_simplex_faces_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, ∀ d : Int, simplex(n, s) → triangulation({(c : (Cart[Real, N]) -> Bool) | face_of(c, s) && aff_dim(c) == d})"), t9773))
+  thm_store.set("TRIANGULATION_SIMPLEX_FACES", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, ∀ d : Int, simplex(n, s) → triangulation({(c : (Cart[Real, N]) -> Bool) | face_of(c, s) && aff_dim(c) == d})"), t9773))
 }
-
-///|
-let triangulation_simplex_faces_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULATION_SIMPLEX_FACES")
 
 ///|
 /// `TRIANGULATION_SIMPLEX_FACES`
 pub fn triangulation_simplex_faces() -> @kernel.Thm {
-  triangulation_simplex_faces_c.get()
+  thm_store.get("TRIANGULATION_SIMPLEX_FACES")
 }
 
 ///|
@@ -17263,16 +16222,13 @@ fn step_373() -> Unit raise {
   let t9775 = @tactics.match_mp_tac(triangulation_subset())
   let t9774 = @simp.rewrite_tac(@list.List([facet_of()]))
   let t9780 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9774), t9775), t9776), @tactics.conj_tac), t9777), t9778), t9779)
-  triangulation_simplex_facets_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, simplex(n, s) → triangulation({(c : (Cart[Real, N]) -> Bool) | facet_of(c, s)})"), t9780))
+  thm_store.set("TRIANGULATION_SIMPLEX_FACETS", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ n : Int, simplex(n, s) → triangulation({(c : (Cart[Real, N]) -> Bool) | facet_of(c, s)})"), t9780))
 }
-
-///|
-let triangulation_simplex_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULATION_SIMPLEX_FACETS")
 
 ///|
 /// `TRIANGULATION_SIMPLEX_FACETS`
 pub fn triangulation_simplex_facets() -> @kernel.Thm {
-  triangulation_simplex_facets_c.get()
+  thm_store.get("TRIANGULATION_SIMPLEX_FACETS")
 }
 
 ///|
@@ -17302,16 +16258,13 @@ fn step_374() -> Unit raise {
   })
   let t9781 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("INTER((c : (Cart[Real, N]) -> Bool), (d : (Cart[Real, N]) -> Bool))"), face_of_disjoint_relative_interior()))
   let t9797 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9781), t9785), t9786), t9795), t9796)
-  cell_complex_disjoint_relative_interiors_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : (Cart[Real, N]) -> Bool, ∀ d : (Cart[Real, N]) -> Bool, face_of(INTER(c, d), c) && face_of(INTER(c, d), d) && !(c == d) → INTER(relative_interior(c), relative_interior(d)) == {}"), t9797))
+  thm_store.set("CELL_COMPLEX_DISJOINT_RELATIVE_INTERIORS", @tactics.prove(@term_syntax.parse_term("∀ c : (Cart[Real, N]) -> Bool, ∀ d : (Cart[Real, N]) -> Bool, face_of(INTER(c, d), c) && face_of(INTER(c, d), d) && !(c == d) → INTER(relative_interior(c), relative_interior(d)) == {}"), t9797))
 }
-
-///|
-let cell_complex_disjoint_relative_interiors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_COMPLEX_DISJOINT_RELATIVE_INTERIORS")
 
 ///|
 /// `CELL_COMPLEX_DISJOINT_RELATIVE_INTERIORS`
 pub fn cell_complex_disjoint_relative_interiors() -> @kernel.Thm {
-  cell_complex_disjoint_relative_interiors_c.get()
+  thm_store.get("CELL_COMPLEX_DISJOINT_RELATIVE_INTERIORS")
 }
 
 ///|
@@ -17319,32 +16272,26 @@ pub fn cell_complex_disjoint_relative_interiors() -> @kernel.Thm {
 fn step_375() -> Unit raise {
   let t9798 = @meson.meson_tac(@list.List([cell_complex_disjoint_relative_interiors()]))
   let t9799 = @tactics.then_tac(@simp.rewrite_tac(@list.List([triangulation()])), t9798)
-  triangulation_disjoint_relative_interiors_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : ((Cart[Real, N]) -> Bool) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, ∀ d : (Cart[Real, N]) -> Bool, triangulation(t) && IN(c, t) && IN(d, t) && !(c == d) → INTER(relative_interior(c), relative_interior(d)) == {}"), t9799))
+  thm_store.set("TRIANGULATION_DISJOINT_RELATIVE_INTERIORS", @tactics.prove(@term_syntax.parse_term("∀ t : ((Cart[Real, N]) -> Bool) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, ∀ d : (Cart[Real, N]) -> Bool, triangulation(t) && IN(c, t) && IN(d, t) && !(c == d) → INTER(relative_interior(c), relative_interior(d)) == {}"), t9799))
 }
-
-///|
-let triangulation_disjoint_relative_interiors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULATION_DISJOINT_RELATIVE_INTERIORS")
 
 ///|
 /// `TRIANGULATION_DISJOINT_RELATIVE_INTERIORS`
 pub fn triangulation_disjoint_relative_interiors() -> @kernel.Thm {
-  triangulation_disjoint_relative_interiors_c.get()
+  thm_store.get("TRIANGULATION_DISJOINT_RELATIVE_INTERIORS")
 }
 
 ///|
 /// SIMPLICIAL_COMPLEX_DISJOINT_RELATIVE_INTERIORS
 fn step_376() -> Unit raise {
   let t9800 = @meson.meson_tac(@list.List([triangulation_disjoint_relative_interiors(), simplicial_complex_imp_triangulation()]))
-  simplicial_complex_disjoint_relative_interiors_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : ((Cart[Real, N]) -> Bool) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, ∀ d : (Cart[Real, N]) -> Bool, simplicial_complex(t) && IN(c, t) && IN(d, t) && !(c == d) → INTER(relative_interior(c), relative_interior(d)) == {}"), t9800))
+  thm_store.set("SIMPLICIAL_COMPLEX_DISJOINT_RELATIVE_INTERIORS", @tactics.prove(@term_syntax.parse_term("∀ t : ((Cart[Real, N]) -> Bool) -> Bool, ∀ c : (Cart[Real, N]) -> Bool, ∀ d : (Cart[Real, N]) -> Bool, simplicial_complex(t) && IN(c, t) && IN(d, t) && !(c == d) → INTER(relative_interior(c), relative_interior(d)) == {}"), t9800))
 }
-
-///|
-let simplicial_complex_disjoint_relative_interiors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_COMPLEX_DISJOINT_RELATIVE_INTERIORS")
 
 ///|
 /// `SIMPLICIAL_COMPLEX_DISJOINT_RELATIVE_INTERIORS`
 pub fn simplicial_complex_disjoint_relative_interiors() -> @kernel.Thm {
-  simplicial_complex_disjoint_relative_interiors_c.get()
+  thm_store.get("SIMPLICIAL_COMPLEX_DISJOINT_RELATIVE_INTERIORS")
 }
 
 ///|
@@ -17370,16 +16317,13 @@ fn step_377() -> Unit raise {
   let t9802 = @tactics.repeat_tac(@tactics.strip_tac)
   let t9801 = @determinants.geom_origin_tac(@term_syntax.parse_term("(z : Cart[Real, N])"))
   let t9820 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9801), t9802), t9804), t9805), t9806), t9807), t9812), t9814), t9815), t9816), t9817), t9818), t9819)
-  not_in_affine_hull_surface_triangulation_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : ((Cart[Real, N]) -> Bool) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, ∀ z : Cart[Real, N], convex(u) && bounded(u) && IN(z, interior(u)) && triangulation(t) && SUBSET(UNIONS(t), frontier(u)) → (∀ c : (Cart[Real, N]) -> Bool, IN(c, t) → !IN(z, hull(affine, c)))"), t9820))
+  thm_store.set("NOT_IN_AFFINE_HULL_SURFACE_TRIANGULATION", @tactics.prove(@term_syntax.parse_term("∀ t : ((Cart[Real, N]) -> Bool) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, ∀ z : Cart[Real, N], convex(u) && bounded(u) && IN(z, interior(u)) && triangulation(t) && SUBSET(UNIONS(t), frontier(u)) → (∀ c : (Cart[Real, N]) -> Bool, IN(c, t) → !IN(z, hull(affine, c)))"), t9820))
 }
-
-///|
-let not_in_affine_hull_surface_triangulation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_IN_AFFINE_HULL_SURFACE_TRIANGULATION")
 
 ///|
 /// `NOT_IN_AFFINE_HULL_SURFACE_TRIANGULATION`
 pub fn not_in_affine_hull_surface_triangulation() -> @kernel.Thm {
-  not_in_affine_hull_surface_triangulation_c.get()
+  thm_store.get("NOT_IN_AFFINE_HULL_SURFACE_TRIANGULATION")
 }
 
 ///|
@@ -17397,16 +16341,13 @@ fn step_378() -> Unit raise {
   let t9822 = @tactics.repeat_tac(@tactics.conj_tac)
   let t9821 = @simp.rewrite_tac(@list.List([triangulation()]))
   let t9832 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9821), @tactics.strip_tac), t9822), t9831)
-  triangulation_subfaces_c.set(@tactics.prove(@term_syntax.parse_term("∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, ∀ tr' : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(tr) && (∀ c' : (Cart[Real, N]) -> Bool, IN(c', tr') → (∃ c : (Cart[Real, N]) -> Bool, IN(c, tr) && face_of(c', c))) → triangulation(tr')"), t9832))
+  thm_store.set("TRIANGULATION_SUBFACES", @tactics.prove(@term_syntax.parse_term("∀ tr : ((Cart[Real, N]) -> Bool) -> Bool, ∀ tr' : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(tr) && (∀ c' : (Cart[Real, N]) -> Bool, IN(c', tr') → (∃ c : (Cart[Real, N]) -> Bool, IN(c, tr) && face_of(c', c))) → triangulation(tr')"), t9832))
 }
-
-///|
-let triangulation_subfaces_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULATION_SUBFACES")
 
 ///|
 /// `TRIANGULATION_SUBFACES`
 pub fn triangulation_subfaces() -> @kernel.Thm {
-  triangulation_subfaces_c.get()
+  thm_store.get("TRIANGULATION_SUBFACES")
 }
 
 ///|
@@ -17642,16 +16583,13 @@ fn step_379() -> Unit raise {
       })(x10012))
     })(x10013)(x10013)
   }), t10014), t10015), t10016), t10017), t10018)
-  cell_complex_subdivision_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, ∀ d : Int, ∀ e : Real, real_of_num(0) < e && FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → aff_dim(c) <= d) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ m' : ((Cart[Real, N]) -> Bool) -> Bool, (∀ c : (Cart[Real, N]) -> Bool, IN(c, m') → diameter(c) < e) && UNIONS(m') == UNIONS(m) && FINITE(m') && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m') → (∃ d : (Cart[Real, N]) -> Bool, IN(d, m) && SUBSET(c, d))) && (∀ c : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], IN(c, m) && IN(x, c) → (∃ d : (Cart[Real, N]) -> Bool, IN(d, m') && IN(x, d) && SUBSET(d, c))) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m') → polytope(c)) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m') → aff_dim(c) <= d) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m') && IN(c2, m') → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)))"), t10019))
+  thm_store.set("CELL_COMPLEX_SUBDIVISION_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, ∀ d : Int, ∀ e : Real, real_of_num(0) < e && FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → aff_dim(c) <= d) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ m' : ((Cart[Real, N]) -> Bool) -> Bool, (∀ c : (Cart[Real, N]) -> Bool, IN(c, m') → diameter(c) < e) && UNIONS(m') == UNIONS(m) && FINITE(m') && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m') → (∃ d : (Cart[Real, N]) -> Bool, IN(d, m) && SUBSET(c, d))) && (∀ c : (Cart[Real, N]) -> Bool, ∀ x : Cart[Real, N], IN(c, m) && IN(x, c) → (∃ d : (Cart[Real, N]) -> Bool, IN(d, m') && IN(x, d) && SUBSET(d, c))) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m') → polytope(c)) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m') → aff_dim(c) <= d) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m') && IN(c2, m') → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)))"), t10019))
 }
-
-///|
-let cell_complex_subdivision_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CELL_COMPLEX_SUBDIVISION_EXISTS")
 
 ///|
 /// `CELL_COMPLEX_SUBDIVISION_EXISTS`
 pub fn cell_complex_subdivision_exists() -> @kernel.Thm {
-  cell_complex_subdivision_exists_c.get()
+  thm_store.get("CELL_COMPLEX_SUBDIVISION_EXISTS")
 }
 
 ///|
@@ -18602,16 +17540,13 @@ fn step_380() -> Unit raise {
   }), t10782), @tactics.strip_tac), t10784), t10785), @tactics.ants_tac), t10786), @tactics.ants_tac), t10787), @tactics.ants_tac), t10788), @tactics.ants_tac), t10789), @tactics.ants_tac), t10791), @tactics.ants_tac), t10792), t10793), t10794), t10795), t10796), t10797), @tactics.strip_tac), t10798), t10799), @tactics.conj_tac), t10800), @tactics.conj_tac), t10802), t10811])
   let t10772 = @class.asm_cases_tac(@term_syntax.parse_term("int_of_num(0) <= (d : Int)"))
   let t10813 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t10772), t10812)
-  simplicial_subdivision_of_cell_complex_lowdim_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, ∀ d : Int, FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → aff_dim(c) <= d) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ t : ((Cart[Real, N]) -> Bool) -> Bool, simplicial_complex(t) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → aff_dim(k) <= d) && UNIONS(t) == UNIONS(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && SUBSET(f, t) && c == UNIONS(f))) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → (∃ c : (Cart[Real, N]) -> Bool, IN(c, m) && SUBSET(k, c))))"), t10813))
+  thm_store.set("SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM", @tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, ∀ d : Int, FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → aff_dim(c) <= d) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ t : ((Cart[Real, N]) -> Bool) -> Bool, simplicial_complex(t) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → aff_dim(k) <= d) && UNIONS(t) == UNIONS(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && SUBSET(f, t) && c == UNIONS(f))) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → (∃ c : (Cart[Real, N]) -> Bool, IN(c, m) && SUBSET(k, c))))"), t10813))
 }
-
-///|
-let simplicial_subdivision_of_cell_complex_lowdim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM")
 
 ///|
 /// `SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM`
 pub fn simplicial_subdivision_of_cell_complex_lowdim() -> @kernel.Thm {
-  simplicial_subdivision_of_cell_complex_lowdim_c.get()
+  thm_store.get("SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM")
 }
 
 ///|
@@ -18621,16 +17556,13 @@ fn step_381() -> Unit raise {
   let t10814 = @term_syntax.parse_term("int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))")
   let t10815 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(m : ((Cart[Real, N]) -> Bool) -> Bool)"), t10814]), simplicial_subdivision_of_cell_complex_lowdim()))
   let t10817 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t10815), t10816)
-  simplicial_subdivision_of_cell_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ t : ((Cart[Real, N]) -> Bool) -> Bool, simplicial_complex(t) && UNIONS(t) == UNIONS(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && SUBSET(f, t) && c == UNIONS(f))) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → (∃ c : (Cart[Real, N]) -> Bool, IN(c, m) && SUBSET(k, c))))"), t10817))
+  thm_store.set("SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ t : ((Cart[Real, N]) -> Bool) -> Bool, simplicial_complex(t) && UNIONS(t) == UNIONS(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && SUBSET(f, t) && c == UNIONS(f))) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → (∃ c : (Cart[Real, N]) -> Bool, IN(c, m) && SUBSET(k, c))))"), t10817))
 }
-
-///|
-let simplicial_subdivision_of_cell_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX")
 
 ///|
 /// `SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX`
 pub fn simplicial_subdivision_of_cell_complex() -> @kernel.Thm {
-  simplicial_subdivision_of_cell_complex_c.get()
+  thm_store.get("SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX")
 }
 
 ///|
@@ -18675,16 +17607,13 @@ fn step_382() -> Unit raise {
   let t10819 = @term_syntax.parse_term("int_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))")
   let t10820 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(m : ((Cart[Real, N]) -> Bool) -> Bool)"), t10819, t10818]), cell_complex_subdivision_exists()))
   let t10854 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t10820), t10821), t10822), t10823), t10824), t10825), t10826), @tactics.strip_tac), t10827), t10828), t10830), t10831), @tactics.disch_tac), t10832), t10833), t10834), t10835), t10836), t10837), @tactics.conj_tac), t10839), t10840), t10841), @tactics.strip_tac), t10842), t10843), t10844), t10845), t10849), t10851), t10852), t10853)
-  fine_simplicial_subdivision_of_cell_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, ∀ e : Real, real_of_num(0) < e && FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ t : ((Cart[Real, N]) -> Bool) -> Bool, simplicial_complex(t) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → diameter(k) < e) && UNIONS(t) == UNIONS(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && SUBSET(f, t) && c == UNIONS(f))) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → (∃ c : (Cart[Real, N]) -> Bool, IN(c, m) && SUBSET(k, c))))"), t10854))
+  thm_store.set("FINE_SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, ∀ e : Real, real_of_num(0) < e && FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ t : ((Cart[Real, N]) -> Bool) -> Bool, simplicial_complex(t) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → diameter(k) < e) && UNIONS(t) == UNIONS(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && SUBSET(f, t) && c == UNIONS(f))) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → (∃ c : (Cart[Real, N]) -> Bool, IN(c, m) && SUBSET(k, c))))"), t10854))
 }
-
-///|
-let fine_simplicial_subdivision_of_cell_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINE_SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX")
 
 ///|
 /// `FINE_SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX`
 pub fn fine_simplicial_subdivision_of_cell_complex() -> @kernel.Thm {
-  fine_simplicial_subdivision_of_cell_complex_c.get()
+  thm_store.get("FINE_SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX")
 }
 
 ///|
@@ -18719,16 +17648,13 @@ fn step_383() -> Unit raise {
     }
   })
   let t10880 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t10864), t10867), t10868), t10869), t10871), t10872), t10879)
-  regular_closed_unions_fat_cells_univ_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : ((Cart[Real, N]) -> Bool) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, closure(interior(u)) == u && FINITE(s) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, s) → closed(c) && convex(c)) && UNIONS(s) == u → UNIONS({(c : (Cart[Real, N]) -> Bool) | IN(c, s) && !(interior(c) == {})}) == u"), t10880))
+  thm_store.set("REGULAR_CLOSED_UNIONS_FAT_CELLS_UNIV", @tactics.prove(@term_syntax.parse_term("∀ s : ((Cart[Real, N]) -> Bool) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, closure(interior(u)) == u && FINITE(s) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, s) → closed(c) && convex(c)) && UNIONS(s) == u → UNIONS({(c : (Cart[Real, N]) -> Bool) | IN(c, s) && !(interior(c) == {})}) == u"), t10880))
 }
-
-///|
-let regular_closed_unions_fat_cells_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REGULAR_CLOSED_UNIONS_FAT_CELLS_UNIV")
 
 ///|
 /// `REGULAR_CLOSED_UNIONS_FAT_CELLS_UNIV`
 pub fn regular_closed_unions_fat_cells_univ() -> @kernel.Thm {
-  regular_closed_unions_fat_cells_univ_c.get()
+  thm_store.get("REGULAR_CLOSED_UNIONS_FAT_CELLS_UNIV")
 }
 
 ///|
@@ -18818,16 +17744,13 @@ fn step_384() -> Unit raise {
     }
   })
   let t10950 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t10884), t10885), t10886), @tactics.conj_tac), t10887), t10888), t10889), t10890), t10891), t10893), @tactics.conj_tac), t10949)
-  convex_unions_fulldim_cells_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : ((Cart[Real, N]) -> Bool) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, FINITE(s) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, s) → closed(c) && convex(c)) && UNIONS(s) == u && convex(u) → UNIONS({(c : (Cart[Real, N]) -> Bool) | IN(c, s) && aff_dim(c) == aff_dim(u)}) == u"), t10950))
+  thm_store.set("CONVEX_UNIONS_FULLDIM_CELLS", @tactics.prove(@term_syntax.parse_term("∀ s : ((Cart[Real, N]) -> Bool) -> Bool, ∀ u : (Cart[Real, N]) -> Bool, FINITE(s) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, s) → closed(c) && convex(c)) && UNIONS(s) == u && convex(u) → UNIONS({(c : (Cart[Real, N]) -> Bool) | IN(c, s) && aff_dim(c) == aff_dim(u)}) == u"), t10950))
 }
-
-///|
-let convex_unions_fulldim_cells_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVEX_UNIONS_FULLDIM_CELLS")
 
 ///|
 /// `CONVEX_UNIONS_FULLDIM_CELLS`
 pub fn convex_unions_fulldim_cells() -> @kernel.Thm {
-  convex_unions_fulldim_cells_c.get()
+  thm_store.get("CONVEX_UNIONS_FULLDIM_CELLS")
 }
 
 ///|
@@ -18869,16 +17792,13 @@ fn step_385() -> Unit raise {
   let t10952 = @simp.asm_rewrite_tac(@list.List([simplicial_complex(), triangulation()]))
   let t10951 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(m : ((Cart[Real, N]) -> Bool) -> Bool)"), simplicial_subdivision_of_cell_complex()))
   let t10981 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t10951), t10952), t10953), t10954), t10955), t10956), @tactics.conj_tac), t10957), t10958), @tactics.disch_tac), t10965), t10966), t10968), t10969), t10970), @tactics.conj_tac), t10972), t10976), t10978), t10979), t10980)
-  triangular_subdivision_of_cell_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, ∀ d : Int, FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → aff_dim(c) == d) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ t : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(t) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → aff_dim(k) == d) && UNIONS(t) == UNIONS(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && SUBSET(f, t) && c == UNIONS(f))) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → (∃ c : (Cart[Real, N]) -> Bool, IN(c, m) && SUBSET(k, c))))"), t10981))
+  thm_store.set("TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, ∀ d : Int, FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → aff_dim(c) == d) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ t : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(t) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → aff_dim(k) == d) && UNIONS(t) == UNIONS(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && SUBSET(f, t) && c == UNIONS(f))) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → (∃ c : (Cart[Real, N]) -> Bool, IN(c, m) && SUBSET(k, c))))"), t10981))
 }
-
-///|
-let triangular_subdivision_of_cell_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX")
 
 ///|
 /// `TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX`
 pub fn triangular_subdivision_of_cell_complex() -> @kernel.Thm {
-  triangular_subdivision_of_cell_complex_c.get()
+  thm_store.get("TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX")
 }
 
 ///|
@@ -18921,16 +17841,13 @@ fn step_386() -> Unit raise {
   let t10982 = @term_syntax.parse_term("(e : Real)")
   let t10983 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(m : ((Cart[Real, N]) -> Bool) -> Bool)"), t10982]), fine_simplicial_subdivision_of_cell_complex()))
   let t11013 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t10983), t10984), t10985), t10986), t10987), t10988), @tactics.conj_tac), t10989), t10990), @tactics.disch_tac), t10997), t10998), t11000), t11001), t11002), @tactics.conj_tac), t11004), t11008), t11010), t11011), t11012)
-  fine_triangular_subdivision_of_cell_complex_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, ∀ d : Int, ∀ e : Real, real_of_num(0) < e && FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → aff_dim(c) == d) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ t : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(t) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → diameter(k) < e) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → aff_dim(k) == d) && UNIONS(t) == UNIONS(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && SUBSET(f, t) && c == UNIONS(f))) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → (∃ c : (Cart[Real, N]) -> Bool, IN(c, m) && SUBSET(k, c))))"), t11013))
+  thm_store.set("FINE_TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ m : ((Cart[Real, N]) -> Bool) -> Bool, ∀ d : Int, ∀ e : Real, real_of_num(0) < e && FINITE(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → polytope(c)) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → aff_dim(c) == d) && (∀ c1 : (Cart[Real, N]) -> Bool, ∀ c2 : (Cart[Real, N]) -> Bool, IN(c1, m) && IN(c2, m) → face_of(INTER(c1, c2), c1) && face_of(INTER(c1, c2), c2)) → (∃ t : ((Cart[Real, N]) -> Bool) -> Bool, triangulation(t) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → diameter(k) < e) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → aff_dim(k) == d) && UNIONS(t) == UNIONS(m) && (∀ c : (Cart[Real, N]) -> Bool, IN(c, m) → (∃ f : ((Cart[Real, N]) -> Bool) -> Bool, FINITE(f) && SUBSET(f, t) && c == UNIONS(f))) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, t) → (∃ c : (Cart[Real, N]) -> Bool, IN(c, m) && SUBSET(k, c))))"), t11013))
 }
-
-///|
-let fine_triangular_subdivision_of_cell_complex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINE_TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX")
 
 ///|
 /// `FINE_TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX`
 pub fn fine_triangular_subdivision_of_cell_complex() -> @kernel.Thm {
-  fine_triangular_subdivision_of_cell_complex_c.get()
+  thm_store.get("FINE_TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX")
 }
 
 ///|

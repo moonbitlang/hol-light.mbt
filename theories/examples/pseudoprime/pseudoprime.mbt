@@ -1,6 +1,9 @@
 // Translated from upstream Examples/pseudoprime.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/pseudoprime")
+
+///|
 /// CARD_SUBSET_HALF_LEMMA
 fn step_1() -> Unit raise {
   let t12 = @meson.asm_meson_tac(@list.List([@sets.finite_subset()]))
@@ -21,64 +24,49 @@ fn step_1() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("(f : (A) -> A)"), t5]))
   let t1 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("∀ f : (A) -> A, ∀ t : (A) -> Bool, CARD(t) <= (n : Num) && CARD(IMAGE(f, (s : (A) -> Bool))) <= CARD(DIFF(t, s)) && CARD(DIFF(t, s)) + CARD(s) == CARD(t) && CARD(IMAGE(f, s)) == CARD(s) → 2 * CARD(s) <= n")))
   let t16 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1), t6), t7), t8), t15)
-  card_subset_half_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ n : Num, FINITE(t) && CARD(t) <= n && SUBSET(s, t) && SUBSET(IMAGE(f, s), DIFF(t, s)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) → 2 * CARD(s) <= n"), t16))
+  thm_store.set("CARD_SUBSET_HALF_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ n : Num, FINITE(t) && CARD(t) <= n && SUBSET(s, t) && SUBSET(IMAGE(f, s), DIFF(t, s)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) → 2 * CARD(s) <= n"), t16))
 }
-
-///|
-let card_subset_half_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_SUBSET_HALF_LEMMA")
 
 ///|
 /// `CARD_SUBSET_HALF_LEMMA`
 pub fn card_subset_half_lemma() -> @kernel.Thm {
-  card_subset_half_lemma_c.get()
+  thm_store.get("CARD_SUBSET_HALF_LEMMA")
 }
 
 ///|
 /// fermat_pseudoprime
 fn step_2() -> Unit raise {
-  fermat_pseudoprime_c.set(@pair.new_definition(@term_syntax.parse_term("(fermat_pseudoprime : (Num, Num) -> Bool)((a : Num), (n : Num)) == op_eq_eq(EXP(a, n - 1), 1, mod(n))")))
+  thm_store.set("fermat_pseudoprime", @pair.new_definition(@term_syntax.parse_term("(fermat_pseudoprime : (Num, Num) -> Bool)((a : Num), (n : Num)) == op_eq_eq(EXP(a, n - 1), 1, mod(n))")))
 }
-
-///|
-let fermat_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fermat_pseudoprime")
 
 ///|
 /// `fermat_pseudoprime`
 pub fn fermat_pseudoprime() -> @kernel.Thm {
-  fermat_pseudoprime_c.get()
+  thm_store.get("fermat_pseudoprime")
 }
 
 ///|
 /// carmichael_number
 fn step_3() -> Unit raise {
-  carmichael_number_c.set(@pair.new_definition(@term_syntax.parse_term("(carmichael_number : (Num) -> Bool)((n : Num)) == (2 <= n && !prime(n) && (∀ a : Num, coprime((a, n)) → fermat_pseudoprime(a, n)))")))
+  thm_store.set("carmichael_number", @pair.new_definition(@term_syntax.parse_term("(carmichael_number : (Num) -> Bool)((n : Num)) == (2 <= n && !prime(n) && (∀ a : Num, coprime((a, n)) → fermat_pseudoprime(a, n)))")))
 }
-
-///|
-let carmichael_number_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("carmichael_number")
 
 ///|
 /// `carmichael_number`
 pub fn carmichael_number() -> @kernel.Thm {
-  carmichael_number_c.get()
+  thm_store.get("carmichael_number")
 }
-
-///|
-let carmichael_number_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARMICHAEL_NUMBER")
 
 ///|
 /// `CARMICHAEL_NUMBER`
 pub fn carmichael_number_v1() -> @kernel.Thm {
-  carmichael_number_v1_c.get()
+  thm_store.get("CARMICHAEL_NUMBER")
 }
-
-///|
-let carmichael_number_korselt_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARMICHAEL_NUMBER_KORSELT_ALT")
 
 ///|
 /// `CARMICHAEL_NUMBER_KORSELT_ALT`
 pub fn carmichael_number_korselt_alt() -> @kernel.Thm {
-  carmichael_number_korselt_alt_c.get()
+  thm_store.get("CARMICHAEL_NUMBER_KORSELT_ALT")
 }
 
 ///|
@@ -361,8 +349,8 @@ fn step_4() -> Unit raise {
   let (carmichael_number_1, carmichael_number_korselt_alt) = @bool.conj_pair((fn(x17 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x17.0, x17.1)
   })(t238))
-  carmichael_number_v1_c.set(carmichael_number_1)
-  carmichael_number_korselt_alt_c.set(carmichael_number_korselt_alt)
+  thm_store.set("CARMICHAEL_NUMBER", carmichael_number_1)
+  thm_store.set("CARMICHAEL_NUMBER_KORSELT_ALT", carmichael_number_korselt_alt)
 }
 
 ///|
@@ -370,64 +358,52 @@ fn step_4() -> Unit raise {
 fn step_5() -> Unit raise {
   let t239 = @meson.meson_tac(@list.List([]))
   let t240 = @tactics.then_tac(@simp.rewrite_tac(@list.List([carmichael_number_korselt_alt(), @pocklington.squarefree_prime_divisor()])), t239)
-  carmichael_number_korselt_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, carmichael_number(n) == (2 <= n && !prime(n) && ODD(n) && squarefree(n) && (∀ p : Num, prime(p) && divides(p, n) → divides(p - 1, n - 1)))"), t240))
+  thm_store.set("CARMICHAEL_NUMBER_KORSELT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, carmichael_number(n) == (2 <= n && !prime(n) && ODD(n) && squarefree(n) && (∀ p : Num, prime(p) && divides(p, n) → divides(p - 1, n - 1)))"), t240))
 }
-
-///|
-let carmichael_number_korselt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARMICHAEL_NUMBER_KORSELT")
 
 ///|
 /// `CARMICHAEL_NUMBER_KORSELT`
 pub fn carmichael_number_korselt() -> @kernel.Thm {
-  carmichael_number_korselt_c.get()
+  thm_store.get("CARMICHAEL_NUMBER_KORSELT")
 }
 
 ///|
 /// CARMICHAEL_NUMBER_IMP_ODD
 fn step_6() -> Unit raise {
   let t241 = @simp.simp_tac(@list.List([carmichael_number_korselt()]))
-  carmichael_number_imp_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, carmichael_number(n) → ODD(n)"), t241))
+  thm_store.set("CARMICHAEL_NUMBER_IMP_ODD", @tactics.prove(@term_syntax.parse_term("∀ n : Num, carmichael_number(n) → ODD(n)"), t241))
 }
-
-///|
-let carmichael_number_imp_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARMICHAEL_NUMBER_IMP_ODD")
 
 ///|
 /// `CARMICHAEL_NUMBER_IMP_ODD`
 pub fn carmichael_number_imp_odd() -> @kernel.Thm {
-  carmichael_number_imp_odd_c.get()
+  thm_store.get("CARMICHAEL_NUMBER_IMP_ODD")
 }
 
 ///|
 /// CARMICHAEL_NUMBER_IMP_SQUAREFREE
 fn step_7() -> Unit raise {
   let t242 = @simp.simp_tac(@list.List([carmichael_number_korselt()]))
-  carmichael_number_imp_squarefree_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, carmichael_number(n) → squarefree(n)"), t242))
+  thm_store.set("CARMICHAEL_NUMBER_IMP_SQUAREFREE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, carmichael_number(n) → squarefree(n)"), t242))
 }
-
-///|
-let carmichael_number_imp_squarefree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARMICHAEL_NUMBER_IMP_SQUAREFREE")
 
 ///|
 /// `CARMICHAEL_NUMBER_IMP_SQUAREFREE`
 pub fn carmichael_number_imp_squarefree() -> @kernel.Thm {
-  carmichael_number_imp_squarefree_c.get()
+  thm_store.get("CARMICHAEL_NUMBER_IMP_SQUAREFREE")
 }
 
 ///|
 /// CARMICHAEL_NUMBER_IMP_NZ
 fn step_8() -> Unit raise {
   let t243 = @meson.meson_tac(@list.List([carmichael_number_imp_odd(), @arith.odd()]))
-  carmichael_number_imp_nz_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, carmichael_number(n) → !(n == 0)"), t243))
+  thm_store.set("CARMICHAEL_NUMBER_IMP_NZ", @tactics.prove(@term_syntax.parse_term("∀ n : Num, carmichael_number(n) → !(n == 0)"), t243))
 }
-
-///|
-let carmichael_number_imp_nz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARMICHAEL_NUMBER_IMP_NZ")
 
 ///|
 /// `CARMICHAEL_NUMBER_IMP_NZ`
 pub fn carmichael_number_imp_nz() -> @kernel.Thm {
-  carmichael_number_imp_nz_c.get()
+  thm_store.get("CARMICHAEL_NUMBER_IMP_NZ")
 }
 
 ///|
@@ -556,16 +532,13 @@ fn step_9() -> Unit raise {
   let t245 = @simp.asm_simp_tac(@list.List([@meson.meson(@list.List([@sets.has_size()]), @term_syntax.parse_term("FINITE((s : (_) -> Bool)) → (CARD(s) == (n : Num)) == HAS_SIZE(s, n)")), @prime.finite_special_divisors(), carmichael_number_imp_nz()]))
   let t244 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((n : Num) >= 3) == (!(n == 0) && !(n == 1) && !(n == 2))"))]))
   let t335 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t244), t245), t246), t247), t248), t251), @tactics.strip_tac), t257), t258), t281), t285), t286), t287), @tactics.conj_tac), t289), t291), @tactics.strip_tac), t292), t293), t300), @tactics.ants_tac), t306), t310), t334)
-  carmichael_number_imp_triplet_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, carmichael_number(n) → CARD({(p : Num) | prime(p) && divides(p, n)}) >= 3"), t335))
+  thm_store.set("CARMICHAEL_NUMBER_IMP_TRIPLET", @tactics.prove(@term_syntax.parse_term("∀ n : Num, carmichael_number(n) → CARD({(p : Num) | prime(p) && divides(p, n)}) >= 3"), t335))
 }
-
-///|
-let carmichael_number_imp_triplet_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARMICHAEL_NUMBER_IMP_TRIPLET")
 
 ///|
 /// `CARMICHAEL_NUMBER_IMP_TRIPLET`
 pub fn carmichael_number_imp_triplet() -> @kernel.Thm {
-  carmichael_number_imp_triplet_c.get()
+  thm_store.get("CARMICHAEL_NUMBER_IMP_TRIPLET")
 }
 
 ///|
@@ -611,16 +584,13 @@ fn step_10() -> Unit raise {
     @tactics.strip_assume_tac(t337(x338))
   })
   let t365 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t339), t346), t347), t353), t354), t355), t361), t362), t363), t364)
-  carmichael_number_prime_factor_cong_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ q : Num, carmichael_number(n) && prime(p) && divides(p, n) && prime(q) && divides(q, n) → !op_eq_eq(q, 1, mod(p))"), t365))
+  thm_store.set("CARMICHAEL_NUMBER_PRIME_FACTOR_CONG_1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ q : Num, carmichael_number(n) && prime(p) && divides(p, n) && prime(q) && divides(q, n) → !op_eq_eq(q, 1, mod(p))"), t365))
 }
-
-///|
-let carmichael_number_prime_factor_cong_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARMICHAEL_NUMBER_PRIME_FACTOR_CONG_1")
 
 ///|
 /// `CARMICHAEL_NUMBER_PRIME_FACTOR_CONG_1`
 pub fn carmichael_number_prime_factor_cong_1() -> @kernel.Thm {
-  carmichael_number_prime_factor_cong_1_c.get()
+  thm_store.get("CARMICHAEL_NUMBER_PRIME_FACTOR_CONG_1")
 }
 
 ///|
@@ -643,16 +613,13 @@ fn step_11() -> Unit raise {
   let t367 = @simp.rewrite_tac(@list.List([]))
   let t366 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t379 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t366), t367), t368), t369), t370), t376), t377), @tactics.strip_tac), t378), @int.asm_arith_tac)
-  fermat_pseudoprime_imp_coprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, fermat_pseudoprime(a, n) → n == 0 || coprime((a, n))"), t379))
+  thm_store.set("FERMAT_PSEUDOPRIME_IMP_COPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, fermat_pseudoprime(a, n) → n == 0 || coprime((a, n))"), t379))
 }
-
-///|
-let fermat_pseudoprime_imp_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FERMAT_PSEUDOPRIME_IMP_COPRIME")
 
 ///|
 /// `FERMAT_PSEUDOPRIME_IMP_COPRIME`
 pub fn fermat_pseudoprime_imp_coprime() -> @kernel.Thm {
-  fermat_pseudoprime_imp_coprime_c.get()
+  thm_store.get("FERMAT_PSEUDOPRIME_IMP_COPRIME")
 }
 
 ///|
@@ -662,16 +629,13 @@ fn step_12() -> Unit raise {
   let t381 = @tactics.match_mp_tac(@pocklington.fermat_little_prime())
   let t380 = @simp.rewrite_tac(@list.List([fermat_pseudoprime()]))
   let t383 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t380), t381), t382)
-  prime_imp_fermat_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) && !divides(p, a) → fermat_pseudoprime(a, p)"), t383))
+  thm_store.set("PRIME_IMP_FERMAT_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) && !divides(p, a) → fermat_pseudoprime(a, p)"), t383))
 }
-
-///|
-let prime_imp_fermat_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_IMP_FERMAT_PSEUDOPRIME")
 
 ///|
 /// `PRIME_IMP_FERMAT_PSEUDOPRIME`
 pub fn prime_imp_fermat_pseudoprime() -> @kernel.Thm {
-  prime_imp_fermat_pseudoprime_c.get()
+  thm_store.get("PRIME_IMP_FERMAT_PSEUDOPRIME")
 }
 
 ///|
@@ -710,16 +674,13 @@ fn step_13() -> Unit raise {
   let t385 = @simp.asm_simp_tac(@list.List([@prime.prime_ge_2()]))
   let t384 = @tactics.repeat_tac(@tactics.strip_tac)
   let t410 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t384), t385), t409)
-  prime_eq_fermat_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) == (2 <= p && (∀ a : Num, 0 < a && a < p → fermat_pseudoprime(a, p)))"), t410))
+  thm_store.set("PRIME_EQ_FERMAT_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) == (2 <= p && (∀ a : Num, 0 < a && a < p → fermat_pseudoprime(a, p)))"), t410))
 }
-
-///|
-let prime_eq_fermat_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_EQ_FERMAT_PSEUDOPRIME")
 
 ///|
 /// `PRIME_EQ_FERMAT_PSEUDOPRIME`
 pub fn prime_eq_fermat_pseudoprime() -> @kernel.Thm {
-  prime_eq_fermat_pseudoprime_c.get()
+  thm_store.get("PRIME_EQ_FERMAT_PSEUDOPRIME")
 }
 
 ///|
@@ -734,16 +695,13 @@ fn step_14() -> Unit raise {
   let t411 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t412 = @list.List([@tactics.then_tac(@simp.asm_simp_tac(@list.List([fermat_pseudoprime(), @prime.coprime_0(), @pocklington.cong_mod_0()])), t411), @tactics.all_tac])
   let t419 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))), t412), t413), t414), t415), t416), t417), t418)
-  absolute_fermat_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, (∀ a : Num, coprime((a, n)) → fermat_pseudoprime(a, n)) == (n == 0 || n == 1 || prime(n) || carmichael_number(n))"), t419))
+  thm_store.set("ABSOLUTE_FERMAT_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ n : Num, (∀ a : Num, coprime((a, n)) → fermat_pseudoprime(a, n)) == (n == 0 || n == 1 || prime(n) || carmichael_number(n))"), t419))
 }
-
-///|
-let absolute_fermat_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABSOLUTE_FERMAT_PSEUDOPRIME")
 
 ///|
 /// `ABSOLUTE_FERMAT_PSEUDOPRIME`
 pub fn absolute_fermat_pseudoprime() -> @kernel.Thm {
-  absolute_fermat_pseudoprime_c.get()
+  thm_store.get("ABSOLUTE_FERMAT_PSEUDOPRIME")
 }
 
 ///|
@@ -807,16 +765,13 @@ fn step_15() -> Unit raise {
   })))
   let t420 = @simp.asm_rewrite_tac(@list.List([@arith.lt(), @sets.empty_gspec(), @sets.card_clauses(), @arith.mult_clauses(), @arith.le_0()]))
   let t467 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))), t420), t427), t428), t429), @tactics.strip_tac), t430), t431), t432), t433), t434), t435), t445), t446), t447), t448), @tactics.strip_tac), t454), t455), @tactics.strip_tac), t456), t457), t458), t459), t465), t466)
-  fermat_pseudoprime_bound_phi_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 1) && !prime(n) && !carmichael_number(n) → 2 * CARD({(a : Num) | a < n && fermat_pseudoprime(a, n)}) <= phi(n)"), t467))
+  thm_store.set("FERMAT_PSEUDOPRIME_BOUND_PHI_ALT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 1) && !prime(n) && !carmichael_number(n) → 2 * CARD({(a : Num) | a < n && fermat_pseudoprime(a, n)}) <= phi(n)"), t467))
 }
-
-///|
-let fermat_pseudoprime_bound_phi_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FERMAT_PSEUDOPRIME_BOUND_PHI_ALT")
 
 ///|
 /// `FERMAT_PSEUDOPRIME_BOUND_PHI_ALT`
 pub fn fermat_pseudoprime_bound_phi_alt() -> @kernel.Thm {
-  fermat_pseudoprime_bound_phi_alt_c.get()
+  thm_store.get("FERMAT_PSEUDOPRIME_BOUND_PHI_ALT")
 }
 
 ///|
@@ -824,16 +779,13 @@ pub fn fermat_pseudoprime_bound_phi_alt() -> @kernel.Thm {
 fn step_16() -> Unit raise {
   let t468 = @simp.rewrite_tac(@list.List([fermat_pseudoprime_bound_phi_alt()]))
   let t469 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((a : Num) <= DIV((b : Num), 2)) == (2 * a <= b)"))])), t468)
-  fermat_pseudoprime_bound_phi_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 1) && !prime(n) && !carmichael_number(n) → CARD({(a : Num) | a < n && fermat_pseudoprime(a, n)}) <= DIV(phi(n), 2)"), t469))
+  thm_store.set("FERMAT_PSEUDOPRIME_BOUND_PHI", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 1) && !prime(n) && !carmichael_number(n) → CARD({(a : Num) | a < n && fermat_pseudoprime(a, n)}) <= DIV(phi(n), 2)"), t469))
 }
-
-///|
-let fermat_pseudoprime_bound_phi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FERMAT_PSEUDOPRIME_BOUND_PHI")
 
 ///|
 /// `FERMAT_PSEUDOPRIME_BOUND_PHI`
 pub fn fermat_pseudoprime_bound_phi() -> @kernel.Thm {
-  fermat_pseudoprime_bound_phi_c.get()
+  thm_store.get("FERMAT_PSEUDOPRIME_BOUND_PHI")
 }
 
 ///|
@@ -845,16 +797,13 @@ fn step_17() -> Unit raise {
   let t471 = @simp.asm_rewrite_tac(@list.List([]))
   let t470 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), fermat_pseudoprime_bound_phi_alt()))
   let t475 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t470), t471), t472), t473), t474)
-  fermat_pseudoprime_bound_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) && !(n == 1) && !prime(n) && !carmichael_number(n) → CARD({(a : Num) | a < n && fermat_pseudoprime(a, n)}) < DIV(n, 2)"), t475))
+  thm_store.set("FERMAT_PSEUDOPRIME_BOUND_LT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) && !(n == 1) && !prime(n) && !carmichael_number(n) → CARD({(a : Num) | a < n && fermat_pseudoprime(a, n)}) < DIV(n, 2)"), t475))
 }
-
-///|
-let fermat_pseudoprime_bound_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FERMAT_PSEUDOPRIME_BOUND_LT")
 
 ///|
 /// `FERMAT_PSEUDOPRIME_BOUND_LT`
 pub fn fermat_pseudoprime_bound_lt() -> @kernel.Thm {
-  fermat_pseudoprime_bound_lt_c.get()
+  thm_store.get("FERMAT_PSEUDOPRIME_BOUND_LT")
 }
 
 ///|
@@ -862,16 +811,13 @@ pub fn fermat_pseudoprime_bound_lt() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t476 = @simp.rewrite_tac(@list.List([@miller_rabin.miller_rabin_imp_fermat_pseudoprime_explicit()]))
   let t477 = @tactics.then_tac(@simp.rewrite_tac(@list.List([fermat_pseudoprime()])), t476)
-  miller_rabin_imp_fermat_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ q : Num, miller_rabin_pseudoprime(a, q) && !(q == 2) → fermat_pseudoprime(a, q)"), t477))
+  thm_store.set("MILLER_RABIN_IMP_FERMAT_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ q : Num, miller_rabin_pseudoprime(a, q) && !(q == 2) → fermat_pseudoprime(a, q)"), t477))
 }
-
-///|
-let miller_rabin_imp_fermat_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MILLER_RABIN_IMP_FERMAT_PSEUDOPRIME")
 
 ///|
 /// `MILLER_RABIN_IMP_FERMAT_PSEUDOPRIME`
 pub fn miller_rabin_imp_fermat_pseudoprime() -> @kernel.Thm {
-  miller_rabin_imp_fermat_pseudoprime_c.get()
+  thm_store.get("MILLER_RABIN_IMP_FERMAT_PSEUDOPRIME")
 }
 
 ///|
@@ -879,31 +825,25 @@ pub fn miller_rabin_imp_fermat_pseudoprime() -> @kernel.Thm {
 fn step_19() -> Unit raise {
   let t478 = @simp.rewrite_tac(@list.List([@miller_rabin.miller_rabin_eq_fermat_pseudoprime_explicit()]))
   let t479 = @tactics.then_tac(@simp.rewrite_tac(@list.List([fermat_pseudoprime()])), t478)
-  miller_rabin_eq_fermat_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ q : Num, (∃ p : Num, ∃ k : Num, prime(p) && ODD(p) && EXP(p, k) == q) → miller_rabin_pseudoprime(a, q) == fermat_pseudoprime(a, q)"), t479))
+  thm_store.set("MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ q : Num, (∃ p : Num, ∃ k : Num, prime(p) && ODD(p) && EXP(p, k) == q) → miller_rabin_pseudoprime(a, q) == fermat_pseudoprime(a, q)"), t479))
 }
-
-///|
-let miller_rabin_eq_fermat_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME")
 
 ///|
 /// `MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME`
 pub fn miller_rabin_eq_fermat_pseudoprime() -> @kernel.Thm {
-  miller_rabin_eq_fermat_pseudoprime_c.get()
+  thm_store.get("MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME")
 }
 
 ///|
 /// weak_euler_pseudoprime
 fn step_20() -> Unit raise {
-  weak_euler_pseudoprime_c.set(@pair.new_definition(@term_syntax.parse_term("(weak_euler_pseudoprime : (Num, Num) -> Bool)((a : Num), (n : Num)) == (ODD(n) && (op_eq_eq(pow(int_of_num(a), DIV(n - 1, 2)), int_of_num(1), mod(int_of_num(n))) || op_eq_eq(pow(int_of_num(a), DIV(n - 1, 2)), -int_of_num(1), mod(int_of_num(n)))))")))
+  thm_store.set("weak_euler_pseudoprime", @pair.new_definition(@term_syntax.parse_term("(weak_euler_pseudoprime : (Num, Num) -> Bool)((a : Num), (n : Num)) == (ODD(n) && (op_eq_eq(pow(int_of_num(a), DIV(n - 1, 2)), int_of_num(1), mod(int_of_num(n))) || op_eq_eq(pow(int_of_num(a), DIV(n - 1, 2)), -int_of_num(1), mod(int_of_num(n)))))")))
 }
-
-///|
-let weak_euler_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("weak_euler_pseudoprime")
 
 ///|
 /// `weak_euler_pseudoprime`
 pub fn weak_euler_pseudoprime() -> @kernel.Thm {
-  weak_euler_pseudoprime_c.get()
+  thm_store.get("weak_euler_pseudoprime")
 }
 
 ///|
@@ -934,48 +874,39 @@ fn step_21() -> Unit raise {
   })
   let t480 = @tactics.repeat_tac(@tactics.strip_tac)
   let t498 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([fermat_pseudoprime(), weak_euler_pseudoprime()])), t480), t486), t487), t488), t489), @tactics.ap_term_tac), t496), t497), @int.arith_tac)
-  weak_euler_imp_fermat_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, weak_euler_pseudoprime(a, n) → fermat_pseudoprime(a, n)"), t498))
+  thm_store.set("WEAK_EULER_IMP_FERMAT_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, weak_euler_pseudoprime(a, n) → fermat_pseudoprime(a, n)"), t498))
 }
-
-///|
-let weak_euler_imp_fermat_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEAK_EULER_IMP_FERMAT_PSEUDOPRIME")
 
 ///|
 /// `WEAK_EULER_IMP_FERMAT_PSEUDOPRIME`
 pub fn weak_euler_imp_fermat_pseudoprime() -> @kernel.Thm {
-  weak_euler_imp_fermat_pseudoprime_c.get()
+  thm_store.get("WEAK_EULER_IMP_FERMAT_PSEUDOPRIME")
 }
 
 ///|
 /// WEAK_EULER_PSEUDOPRIME_IMP_ODD
 fn step_22() -> Unit raise {
   let t499 = @simp.simp_tac(@list.List([weak_euler_pseudoprime()]))
-  weak_euler_pseudoprime_imp_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, weak_euler_pseudoprime(a, n) → ODD(n)"), t499))
+  thm_store.set("WEAK_EULER_PSEUDOPRIME_IMP_ODD", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, weak_euler_pseudoprime(a, n) → ODD(n)"), t499))
 }
-
-///|
-let weak_euler_pseudoprime_imp_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEAK_EULER_PSEUDOPRIME_IMP_ODD")
 
 ///|
 /// `WEAK_EULER_PSEUDOPRIME_IMP_ODD`
 pub fn weak_euler_pseudoprime_imp_odd() -> @kernel.Thm {
-  weak_euler_pseudoprime_imp_odd_c.get()
+  thm_store.get("WEAK_EULER_PSEUDOPRIME_IMP_ODD")
 }
 
 ///|
 /// WEAK_EULER_PSEUDOPRIME_IMP_COPRIME
 fn step_23() -> Unit raise {
   let t500 = @meson.meson_tac(@list.List([weak_euler_imp_fermat_pseudoprime(), fermat_pseudoprime_imp_coprime(), @arith.odd(), weak_euler_pseudoprime()]))
-  weak_euler_pseudoprime_imp_coprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, weak_euler_pseudoprime(a, n) → coprime((a, n))"), t500))
+  thm_store.set("WEAK_EULER_PSEUDOPRIME_IMP_COPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, weak_euler_pseudoprime(a, n) → coprime((a, n))"), t500))
 }
-
-///|
-let weak_euler_pseudoprime_imp_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEAK_EULER_PSEUDOPRIME_IMP_COPRIME")
 
 ///|
 /// `WEAK_EULER_PSEUDOPRIME_IMP_COPRIME`
 pub fn weak_euler_pseudoprime_imp_coprime() -> @kernel.Thm {
-  weak_euler_pseudoprime_imp_coprime_c.get()
+  thm_store.get("WEAK_EULER_PSEUDOPRIME_IMP_COPRIME")
 }
 
 ///|
@@ -993,16 +924,13 @@ fn step_24() -> Unit raise {
   let t503 = @list.List([@meson.asm_meson_tac(@list.List([@prime.prime_odd()])), t502])
   let t501 = @simp.rewrite_tac(@list.List([weak_euler_pseudoprime()]))
   let t512 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t501), @tactics.conj_tac), t503), t505), t507), t508), t509), t510), t511)
-  prime_imp_weak_euler_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) && !(p == 2) && !divides(p, a) → weak_euler_pseudoprime(a, p)"), t512))
+  thm_store.set("PRIME_IMP_WEAK_EULER_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) && !(p == 2) && !divides(p, a) → weak_euler_pseudoprime(a, p)"), t512))
 }
-
-///|
-let prime_imp_weak_euler_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_IMP_WEAK_EULER_PSEUDOPRIME")
 
 ///|
 /// `PRIME_IMP_WEAK_EULER_PSEUDOPRIME`
 pub fn prime_imp_weak_euler_pseudoprime() -> @kernel.Thm {
-  prime_imp_weak_euler_pseudoprime_c.get()
+  thm_store.get("PRIME_IMP_WEAK_EULER_PSEUDOPRIME")
 }
 
 ///|
@@ -1024,16 +952,13 @@ fn step_25() -> Unit raise {
   let t524 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@prime.prime_ge_2()])), t514), t515), t516), t522), @int.asm_arith_tac), t523])
   let t513 = @simp.asm_rewrite_tac(@list.List([@prime.prime_2()]))
   let t525 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 2"))), t513), @tactics.eq_tac), t524)
-  prime_eq_weak_euler_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) == (p == 2 || 2 <= p && (∀ a : Num, 0 < a && a < p → weak_euler_pseudoprime(a, p)))"), t525))
+  thm_store.set("PRIME_EQ_WEAK_EULER_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) == (p == 2 || 2 <= p && (∀ a : Num, 0 < a && a < p → weak_euler_pseudoprime(a, p)))"), t525))
 }
-
-///|
-let prime_eq_weak_euler_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_EQ_WEAK_EULER_PSEUDOPRIME")
 
 ///|
 /// `PRIME_EQ_WEAK_EULER_PSEUDOPRIME`
 pub fn prime_eq_weak_euler_pseudoprime() -> @kernel.Thm {
-  prime_eq_weak_euler_pseudoprime_c.get()
+  thm_store.get("PRIME_EQ_WEAK_EULER_PSEUDOPRIME")
 }
 
 ///|
@@ -1134,16 +1059,13 @@ fn step_26() -> Unit raise {
   let t527 = @simp.rewrite_tac(@list.List([@miller_rabin.miller_rabin_pseudoprime(), weak_euler_pseudoprime()]))
   let t526 = @term_syntax.parse_term("(n : Num)")
   let t602 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(a : Num)"), t526])), t527), t528), t529), t530), t531), t532), t533), t534), t535), t536), t538), t539), t540), t541), t542), @tactics.strip_tac), t543), t544), t545), t552), t556), t565), t572), t576), t582), t583), t584), t588), t589), t598), t599), t600), t601)
-  miller_rabin_imp_weak_euler_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ q : Num, miller_rabin_pseudoprime(a, q) && !(q == 2) → weak_euler_pseudoprime(a, q)"), t602))
+  thm_store.set("MILLER_RABIN_IMP_WEAK_EULER_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ q : Num, miller_rabin_pseudoprime(a, q) && !(q == 2) → weak_euler_pseudoprime(a, q)"), t602))
 }
-
-///|
-let miller_rabin_imp_weak_euler_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MILLER_RABIN_IMP_WEAK_EULER_PSEUDOPRIME")
 
 ///|
 /// `MILLER_RABIN_IMP_WEAK_EULER_PSEUDOPRIME`
 pub fn miller_rabin_imp_weak_euler_pseudoprime() -> @kernel.Thm {
-  miller_rabin_imp_weak_euler_pseudoprime_c.get()
+  thm_store.get("MILLER_RABIN_IMP_WEAK_EULER_PSEUDOPRIME")
 }
 
 ///|
@@ -1195,34 +1117,25 @@ fn step_27() -> Unit raise {
   let t604 = @simp.asm_rewrite_tac(@list.List([]))
   let t603 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 2"))
   let t641 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t603), t604), t606), t613), t640)
-  miller_rabin_eq_weak_euler_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, !(n == 2) && (∃ p : Num, ∃ k : Num, prime(p) && ODD(p) && EXP(p, k) == n) || op_eq_eq(n, 3, mod(4)) → miller_rabin_pseudoprime(a, n) == weak_euler_pseudoprime(a, n)"), t641))
+  thm_store.set("MILLER_RABIN_EQ_WEAK_EULER_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, !(n == 2) && (∃ p : Num, ∃ k : Num, prime(p) && ODD(p) && EXP(p, k) == n) || op_eq_eq(n, 3, mod(4)) → miller_rabin_pseudoprime(a, n) == weak_euler_pseudoprime(a, n)"), t641))
 }
-
-///|
-let miller_rabin_eq_weak_euler_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MILLER_RABIN_EQ_WEAK_EULER_PSEUDOPRIME")
 
 ///|
 /// `MILLER_RABIN_EQ_WEAK_EULER_PSEUDOPRIME`
 pub fn miller_rabin_eq_weak_euler_pseudoprime() -> @kernel.Thm {
-  miller_rabin_eq_weak_euler_pseudoprime_c.get()
+  thm_store.get("MILLER_RABIN_EQ_WEAK_EULER_PSEUDOPRIME")
 }
-
-///|
-let absolute_weak_euler_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABSOLUTE_WEAK_EULER_PSEUDOPRIME")
 
 ///|
 /// `ABSOLUTE_WEAK_EULER_PSEUDOPRIME`
 pub fn absolute_weak_euler_pseudoprime() -> @kernel.Thm {
-  absolute_weak_euler_pseudoprime_c.get()
+  thm_store.get("ABSOLUTE_WEAK_EULER_PSEUDOPRIME")
 }
-
-///|
-let absolute_weak_euler_pseudoprime_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABSOLUTE_WEAK_EULER_PSEUDOPRIME_ALT")
 
 ///|
 /// `ABSOLUTE_WEAK_EULER_PSEUDOPRIME_ALT`
 pub fn absolute_weak_euler_pseudoprime_alt() -> @kernel.Thm {
-  absolute_weak_euler_pseudoprime_alt_c.get()
+  thm_store.get("ABSOLUTE_WEAK_EULER_PSEUDOPRIME_ALT")
 }
 
 ///|
@@ -1488,8 +1401,8 @@ fn step_28() -> Unit raise {
   let (absolute_weak_euler_pseudoprime, absolute_weak_euler_pseudoprime_alt) = @bool.conj_pair((fn(x642 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x642.0, x642.1)
   })(t843))
-  absolute_weak_euler_pseudoprime_c.set(absolute_weak_euler_pseudoprime)
-  absolute_weak_euler_pseudoprime_alt_c.set(absolute_weak_euler_pseudoprime_alt)
+  thm_store.set("ABSOLUTE_WEAK_EULER_PSEUDOPRIME", absolute_weak_euler_pseudoprime)
+  thm_store.set("ABSOLUTE_WEAK_EULER_PSEUDOPRIME_ALT", absolute_weak_euler_pseudoprime_alt)
 }
 
 ///|
@@ -1564,16 +1477,13 @@ fn step_29() -> Unit raise {
   let t845 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), absolute_weak_euler_pseudoprime()))
   let t844 = @simp.asm_rewrite_tac(@list.List([@arith.lt(), @sets.empty_gspec(), @sets.card_clauses(), @arith.mult_clauses(), @arith.le_0()]))
   let t900 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))), t844), @tactics.strip_tac), t845), t846), t847), @tactics.strip_tac), t848), t849), t850), t851), t852), t853), t863), t864), t865), t866), @tactics.strip_tac), t872), t873), @tactics.strip_tac), t874), t876), t877), t884), t893), t894), t895), t899)
-  weak_euler_pseudoprime_bound_phi_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !prime(n) && !(squarefree(n) && (∀ p : Num, prime(p) && divides(p, n) → divides(p - 1, DIV(n - 1, 2)))) → 2 * CARD({(a : Num) | a < n && weak_euler_pseudoprime(a, n)}) <= phi(n)"), t900))
+  thm_store.set("WEAK_EULER_PSEUDOPRIME_BOUND_PHI_ALT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !prime(n) && !(squarefree(n) && (∀ p : Num, prime(p) && divides(p, n) → divides(p - 1, DIV(n - 1, 2)))) → 2 * CARD({(a : Num) | a < n && weak_euler_pseudoprime(a, n)}) <= phi(n)"), t900))
 }
-
-///|
-let weak_euler_pseudoprime_bound_phi_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEAK_EULER_PSEUDOPRIME_BOUND_PHI_ALT")
 
 ///|
 /// `WEAK_EULER_PSEUDOPRIME_BOUND_PHI_ALT`
 pub fn weak_euler_pseudoprime_bound_phi_alt() -> @kernel.Thm {
-  weak_euler_pseudoprime_bound_phi_alt_c.get()
+  thm_store.get("WEAK_EULER_PSEUDOPRIME_BOUND_PHI_ALT")
 }
 
 ///|
@@ -1581,16 +1491,13 @@ pub fn weak_euler_pseudoprime_bound_phi_alt() -> @kernel.Thm {
 fn step_30() -> Unit raise {
   let t901 = @simp.rewrite_tac(@list.List([weak_euler_pseudoprime_bound_phi_alt()]))
   let t902 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((a : Num) <= DIV((b : Num), 2)) == (2 * a <= b)"))])), t901)
-  weak_euler_pseudoprime_bound_phi_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !prime(n) && !(squarefree(n) && (∀ p : Num, prime(p) && divides(p, n) → divides(p - 1, DIV(n - 1, 2)))) → CARD({(a : Num) | a < n && weak_euler_pseudoprime(a, n)}) <= DIV(phi(n), 2)"), t902))
+  thm_store.set("WEAK_EULER_PSEUDOPRIME_BOUND_PHI", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !prime(n) && !(squarefree(n) && (∀ p : Num, prime(p) && divides(p, n) → divides(p - 1, DIV(n - 1, 2)))) → CARD({(a : Num) | a < n && weak_euler_pseudoprime(a, n)}) <= DIV(phi(n), 2)"), t902))
 }
-
-///|
-let weak_euler_pseudoprime_bound_phi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEAK_EULER_PSEUDOPRIME_BOUND_PHI")
 
 ///|
 /// `WEAK_EULER_PSEUDOPRIME_BOUND_PHI`
 pub fn weak_euler_pseudoprime_bound_phi() -> @kernel.Thm {
-  weak_euler_pseudoprime_bound_phi_c.get()
+  thm_store.get("WEAK_EULER_PSEUDOPRIME_BOUND_PHI")
 }
 
 ///|
@@ -1602,63 +1509,51 @@ fn step_31() -> Unit raise {
   let t904 = @simp.asm_rewrite_tac(@list.List([]))
   let t903 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), weak_euler_pseudoprime_bound_phi_alt()))
   let t908 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t903), t904), t905), t906), t907)
-  weak_euler_pseudoprime_bound_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) && !(n == 1) && !prime(n) && !(squarefree(n) && (∀ p : Num, prime(p) && divides(p, n) → divides(p - 1, DIV(n - 1, 2)))) → CARD({(a : Num) | a < n && weak_euler_pseudoprime(a, n)}) < DIV(n, 2)"), t908))
+  thm_store.set("WEAK_EULER_PSEUDOPRIME_BOUND_LT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) && !(n == 1) && !prime(n) && !(squarefree(n) && (∀ p : Num, prime(p) && divides(p, n) → divides(p - 1, DIV(n - 1, 2)))) → CARD({(a : Num) | a < n && weak_euler_pseudoprime(a, n)}) < DIV(n, 2)"), t908))
 }
-
-///|
-let weak_euler_pseudoprime_bound_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WEAK_EULER_PSEUDOPRIME_BOUND_LT")
 
 ///|
 /// `WEAK_EULER_PSEUDOPRIME_BOUND_LT`
 pub fn weak_euler_pseudoprime_bound_lt() -> @kernel.Thm {
-  weak_euler_pseudoprime_bound_lt_c.get()
+  thm_store.get("WEAK_EULER_PSEUDOPRIME_BOUND_LT")
 }
 
 ///|
 /// euler_jacobi_pseudoprime
 fn step_32() -> Unit raise {
-  euler_jacobi_pseudoprime_c.set(@pair.new_definition(@term_syntax.parse_term("(euler_jacobi_pseudoprime : (Num, Num) -> Bool)((a : Num), (n : Num)) == (ODD(n) && coprime((a, n)) && op_eq_eq(jacobi((a, n)), pow(int_of_num(a), DIV(n - 1, 2)), mod(int_of_num(n))))")))
+  thm_store.set("euler_jacobi_pseudoprime", @pair.new_definition(@term_syntax.parse_term("(euler_jacobi_pseudoprime : (Num, Num) -> Bool)((a : Num), (n : Num)) == (ODD(n) && coprime((a, n)) && op_eq_eq(jacobi((a, n)), pow(int_of_num(a), DIV(n - 1, 2)), mod(int_of_num(n))))")))
 }
-
-///|
-let euler_jacobi_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("euler_jacobi_pseudoprime")
 
 ///|
 /// `euler_jacobi_pseudoprime`
 pub fn euler_jacobi_pseudoprime() -> @kernel.Thm {
-  euler_jacobi_pseudoprime_c.get()
+  thm_store.get("euler_jacobi_pseudoprime")
 }
 
 ///|
 /// EULER_JACOBI_PSEUDOPRIME_IMP_COPRIME
 fn step_33() -> Unit raise {
   let t909 = @simp.simp_tac(@list.List([euler_jacobi_pseudoprime()]))
-  euler_jacobi_pseudoprime_imp_coprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, euler_jacobi_pseudoprime(a, n) → coprime((a, n))"), t909))
+  thm_store.set("EULER_JACOBI_PSEUDOPRIME_IMP_COPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, euler_jacobi_pseudoprime(a, n) → coprime((a, n))"), t909))
 }
-
-///|
-let euler_jacobi_pseudoprime_imp_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_JACOBI_PSEUDOPRIME_IMP_COPRIME")
 
 ///|
 /// `EULER_JACOBI_PSEUDOPRIME_IMP_COPRIME`
 pub fn euler_jacobi_pseudoprime_imp_coprime() -> @kernel.Thm {
-  euler_jacobi_pseudoprime_imp_coprime_c.get()
+  thm_store.get("EULER_JACOBI_PSEUDOPRIME_IMP_COPRIME")
 }
 
 ///|
 /// EULER_JACOBI_PSEUDOPRIME_IMP_ODD
 fn step_34() -> Unit raise {
   let t910 = @simp.simp_tac(@list.List([euler_jacobi_pseudoprime()]))
-  euler_jacobi_pseudoprime_imp_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, euler_jacobi_pseudoprime(a, n) → ODD(n)"), t910))
+  thm_store.set("EULER_JACOBI_PSEUDOPRIME_IMP_ODD", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, euler_jacobi_pseudoprime(a, n) → ODD(n)"), t910))
 }
-
-///|
-let euler_jacobi_pseudoprime_imp_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_JACOBI_PSEUDOPRIME_IMP_ODD")
 
 ///|
 /// `EULER_JACOBI_PSEUDOPRIME_IMP_ODD`
 pub fn euler_jacobi_pseudoprime_imp_odd() -> @kernel.Thm {
-  euler_jacobi_pseudoprime_imp_odd_c.get()
+  thm_store.get("EULER_JACOBI_PSEUDOPRIME_IMP_ODD")
 }
 
 ///|
@@ -1670,32 +1565,26 @@ fn step_35() -> Unit raise {
   let t913 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(a : Num)"), t912]), @jacobi.jacobi_cases()))
   let t911 = @simp.simp_tac(@list.List([weak_euler_pseudoprime(), euler_jacobi_pseudoprime()]))
   let t916 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t911), t913), t914), @tactics.strip_tac), t915)
-  euler_jacobi_imp_weak_euler_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, euler_jacobi_pseudoprime(a, n) → weak_euler_pseudoprime(a, n)"), t916))
+  thm_store.set("EULER_JACOBI_IMP_WEAK_EULER_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, euler_jacobi_pseudoprime(a, n) → weak_euler_pseudoprime(a, n)"), t916))
 }
-
-///|
-let euler_jacobi_imp_weak_euler_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_JACOBI_IMP_WEAK_EULER_PSEUDOPRIME")
 
 ///|
 /// `EULER_JACOBI_IMP_WEAK_EULER_PSEUDOPRIME`
 pub fn euler_jacobi_imp_weak_euler_pseudoprime() -> @kernel.Thm {
-  euler_jacobi_imp_weak_euler_pseudoprime_c.get()
+  thm_store.get("EULER_JACOBI_IMP_WEAK_EULER_PSEUDOPRIME")
 }
 
 ///|
 /// EULER_JACOBI_IMP_FERMAT_PSEUDOPRIME
 fn step_36() -> Unit raise {
   let t917 = @meson.meson_tac(@list.List([euler_jacobi_imp_weak_euler_pseudoprime(), weak_euler_imp_fermat_pseudoprime()]))
-  euler_jacobi_imp_fermat_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, euler_jacobi_pseudoprime(a, n) → fermat_pseudoprime(a, n)"), t917))
+  thm_store.set("EULER_JACOBI_IMP_FERMAT_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, euler_jacobi_pseudoprime(a, n) → fermat_pseudoprime(a, n)"), t917))
 }
-
-///|
-let euler_jacobi_imp_fermat_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_JACOBI_IMP_FERMAT_PSEUDOPRIME")
 
 ///|
 /// `EULER_JACOBI_IMP_FERMAT_PSEUDOPRIME`
 pub fn euler_jacobi_imp_fermat_pseudoprime() -> @kernel.Thm {
-  euler_jacobi_imp_fermat_pseudoprime_c.get()
+  thm_store.get("EULER_JACOBI_IMP_FERMAT_PSEUDOPRIME")
 }
 
 ///|
@@ -1703,16 +1592,13 @@ pub fn euler_jacobi_imp_fermat_pseudoprime() -> @kernel.Thm {
 fn step_37() -> Unit raise {
   let t918 = @meson.asm_meson_tac(@list.List([@prime.prime_coprime_eq(), @prime.coprime_sym(), @prime.prime_odd()]))
   let t919 = @tactics.then_tac(@simp.simp_tac(@list.List([euler_jacobi_pseudoprime(), @jacobi.jacobi_euler()])), t918)
-  prime_imp_euler_jacobi_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) && !(p == 2) && !divides(p, a) → euler_jacobi_pseudoprime(a, p)"), t919))
+  thm_store.set("PRIME_IMP_EULER_JACOBI_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) && !(p == 2) && !divides(p, a) → euler_jacobi_pseudoprime(a, p)"), t919))
 }
-
-///|
-let prime_imp_euler_jacobi_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_IMP_EULER_JACOBI_PSEUDOPRIME")
 
 ///|
 /// `PRIME_IMP_EULER_JACOBI_PSEUDOPRIME`
 pub fn prime_imp_euler_jacobi_pseudoprime() -> @kernel.Thm {
-  prime_imp_euler_jacobi_pseudoprime_c.get()
+  thm_store.get("PRIME_IMP_EULER_JACOBI_PSEUDOPRIME")
 }
 
 ///|
@@ -1734,16 +1620,13 @@ fn step_38() -> Unit raise {
   let t931 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@prime.prime_ge_2()])), t921), t922), t923), t929), @int.asm_arith_tac), t930])
   let t920 = @simp.asm_rewrite_tac(@list.List([@prime.prime_2()]))
   let t932 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 2"))), t920), @tactics.eq_tac), t931)
-  prime_eq_euler_jacobi_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) == (p == 2 || 2 <= p && (∀ a : Num, 0 < a && a < p → euler_jacobi_pseudoprime(a, p)))"), t932))
+  thm_store.set("PRIME_EQ_EULER_JACOBI_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) == (p == 2 || 2 <= p && (∀ a : Num, 0 < a && a < p → euler_jacobi_pseudoprime(a, p)))"), t932))
 }
-
-///|
-let prime_eq_euler_jacobi_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_EQ_EULER_JACOBI_PSEUDOPRIME")
 
 ///|
 /// `PRIME_EQ_EULER_JACOBI_PSEUDOPRIME`
 pub fn prime_eq_euler_jacobi_pseudoprime() -> @kernel.Thm {
-  prime_eq_euler_jacobi_pseudoprime_c.get()
+  thm_store.get("PRIME_EQ_EULER_JACOBI_PSEUDOPRIME")
 }
 
 ///|
@@ -1901,16 +1784,13 @@ fn step_39() -> Unit raise {
   let t933 = @simp.rewrite_tac(@list.List([@integer.int_cong_mod_1(), @prime.coprime_1(), @calc_num.arith()]))
   let t934 = @list.List([@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([euler_jacobi_pseudoprime(), @jacobi.jacobi_1()])), t933), @tactics.all_tac])
   let t1051 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 1"))), t934), t935), t936), t941), t942), t944), t945), t956), t957), t958), t959), @tactics.strip_tac), t966), t971), t972), t973), t974), t975), t981), t982), t990), t991), @tactics.disch_tac), t992), @tactics.ants_tac), t994), t998), t999), t1000), t1001), @tactics.strip_tac), t1002), t1003), t1004), @tactics.conj_tac), t1005), t1006), t1012), t1013), t1014), t1018), t1019), t1020), t1026), t1027), t1028), @class.cond_cases_tac), t1031), @class.cond_cases_tac), t1032), t1038), t1039), t1041), t1042), t1048), t1049), t1050)
-  absolute_euler_jacobi_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, (∀ a : Num, coprime((a, n)) → euler_jacobi_pseudoprime(a, n)) == (n == 1 || ODD(n) && prime(n))"), t1051))
+  thm_store.set("ABSOLUTE_EULER_JACOBI_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ n : Num, (∀ a : Num, coprime((a, n)) → euler_jacobi_pseudoprime(a, n)) == (n == 1 || ODD(n) && prime(n))"), t1051))
 }
-
-///|
-let absolute_euler_jacobi_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABSOLUTE_EULER_JACOBI_PSEUDOPRIME")
 
 ///|
 /// `ABSOLUTE_EULER_JACOBI_PSEUDOPRIME`
 pub fn absolute_euler_jacobi_pseudoprime() -> @kernel.Thm {
-  absolute_euler_jacobi_pseudoprime_c.get()
+  thm_store.get("ABSOLUTE_EULER_JACOBI_PSEUDOPRIME")
 }
 
 ///|
@@ -1972,16 +1852,13 @@ fn step_40() -> Unit raise {
   let t1053 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), absolute_euler_jacobi_pseudoprime()))
   let t1052 = @simp.asm_rewrite_tac(@list.List([@arith.lt(), @sets.empty_gspec(), @sets.card_clauses(), @arith.mult_clauses(), @arith.le_0()]))
   let t1098 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))), t1052), @tactics.strip_tac), t1053), t1054), t1055), t1056), t1057), t1058), t1059), t1060), t1061), t1071), t1072), @tactics.strip_tac), t1078), t1079), @tactics.strip_tac), t1080), t1085), t1086), t1087), t1088), t1094), t1095), t1096), t1097)
-  euler_jacobi_pseudoprime_bound_phi_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 1) && !prime(n) → 2 * CARD({(a : Num) | a < n && euler_jacobi_pseudoprime(a, n)}) <= phi(n)"), t1098))
+  thm_store.set("EULER_JACOBI_PSEUDOPRIME_BOUND_PHI_ALT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 1) && !prime(n) → 2 * CARD({(a : Num) | a < n && euler_jacobi_pseudoprime(a, n)}) <= phi(n)"), t1098))
 }
-
-///|
-let euler_jacobi_pseudoprime_bound_phi_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_JACOBI_PSEUDOPRIME_BOUND_PHI_ALT")
 
 ///|
 /// `EULER_JACOBI_PSEUDOPRIME_BOUND_PHI_ALT`
 pub fn euler_jacobi_pseudoprime_bound_phi_alt() -> @kernel.Thm {
-  euler_jacobi_pseudoprime_bound_phi_alt_c.get()
+  thm_store.get("EULER_JACOBI_PSEUDOPRIME_BOUND_PHI_ALT")
 }
 
 ///|
@@ -1989,16 +1866,13 @@ pub fn euler_jacobi_pseudoprime_bound_phi_alt() -> @kernel.Thm {
 fn step_41() -> Unit raise {
   let t1099 = @simp.rewrite_tac(@list.List([euler_jacobi_pseudoprime_bound_phi_alt()]))
   let t1100 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((a : Num) <= DIV((b : Num), 2)) == (2 * a <= b)"))])), t1099)
-  euler_jacobi_pseudoprime_bound_phi_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 1) && !prime(n) → CARD({(a : Num) | a < n && euler_jacobi_pseudoprime(a, n)}) <= DIV(phi(n), 2)"), t1100))
+  thm_store.set("EULER_JACOBI_PSEUDOPRIME_BOUND_PHI", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 1) && !prime(n) → CARD({(a : Num) | a < n && euler_jacobi_pseudoprime(a, n)}) <= DIV(phi(n), 2)"), t1100))
 }
-
-///|
-let euler_jacobi_pseudoprime_bound_phi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_JACOBI_PSEUDOPRIME_BOUND_PHI")
 
 ///|
 /// `EULER_JACOBI_PSEUDOPRIME_BOUND_PHI`
 pub fn euler_jacobi_pseudoprime_bound_phi() -> @kernel.Thm {
-  euler_jacobi_pseudoprime_bound_phi_c.get()
+  thm_store.get("EULER_JACOBI_PSEUDOPRIME_BOUND_PHI")
 }
 
 ///|
@@ -2010,16 +1884,13 @@ fn step_42() -> Unit raise {
   let t1102 = @simp.asm_rewrite_tac(@list.List([]))
   let t1101 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), euler_jacobi_pseudoprime_bound_phi_alt()))
   let t1106 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1101), t1102), t1103), t1104), t1105)
-  euler_jacobi_pseudoprime_bound_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) && !(n == 1) && !prime(n) → CARD({(a : Num) | a < n && euler_jacobi_pseudoprime(a, n)}) < DIV(n, 2)"), t1106))
+  thm_store.set("EULER_JACOBI_PSEUDOPRIME_BOUND_LT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) && !(n == 1) && !prime(n) → CARD({(a : Num) | a < n && euler_jacobi_pseudoprime(a, n)}) < DIV(n, 2)"), t1106))
 }
-
-///|
-let euler_jacobi_pseudoprime_bound_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_JACOBI_PSEUDOPRIME_BOUND_LT")
 
 ///|
 /// `EULER_JACOBI_PSEUDOPRIME_BOUND_LT`
 pub fn euler_jacobi_pseudoprime_bound_lt() -> @kernel.Thm {
-  euler_jacobi_pseudoprime_bound_lt_c.get()
+  thm_store.get("EULER_JACOBI_PSEUDOPRIME_BOUND_LT")
 }
 
 ///|
@@ -2476,16 +2347,13 @@ fn step_43() -> Unit raise {
   let t1147 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 2"))
   let t1146 = @term_syntax.parse_term("(n : Num)")
   let t1459 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(a : Num)"), t1146])), t1147), t1148), t1149), t1150), t1151), t1152), t1153), t1154), t1155), t1162), t1163), t1164), t1165), t1167), t1168), t1169), t1170), t1171), @tactics.strip_tac), t1172), t1173), t1174), t1178), t1181), t1185), t1190), t1197), t1240), t1241), t1245), t1387), t1388), t1389), t1390), @tactics.strip_tac), t1394), t1411), t1429), t1430), t1431), t1432), t1433), t1439), t1440), t1446), t1452), t1453), t1454), t1455), t1456), t1457), t1458)
-  miller_rabin_imp_euler_jacobi_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ q : Num, miller_rabin_pseudoprime(a, q) && !(q == 2) → euler_jacobi_pseudoprime(a, q)"), t1459))
+  thm_store.set("MILLER_RABIN_IMP_EULER_JACOBI_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ q : Num, miller_rabin_pseudoprime(a, q) && !(q == 2) → euler_jacobi_pseudoprime(a, q)"), t1459))
 }
-
-///|
-let miller_rabin_imp_euler_jacobi_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MILLER_RABIN_IMP_EULER_JACOBI_PSEUDOPRIME")
 
 ///|
 /// `MILLER_RABIN_IMP_EULER_JACOBI_PSEUDOPRIME`
 pub fn miller_rabin_imp_euler_jacobi_pseudoprime() -> @kernel.Thm {
-  miller_rabin_imp_euler_jacobi_pseudoprime_c.get()
+  thm_store.get("MILLER_RABIN_IMP_EULER_JACOBI_PSEUDOPRIME")
 }
 
 ///|
@@ -2502,16 +2370,13 @@ fn step_44() -> Unit raise {
   let t1461 = @simp.asm_rewrite_tac(@list.List([]))
   let t1460 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 2"))
   let t1470 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1460), t1461), t1463), t1465), t1466), t1467), t1468), t1469)
-  miller_rabin_eq_euler_jacobi_pseudoprime_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, !(n == 2) && (∃ p : Num, ∃ k : Num, prime(p) && ODD(p) && EXP(p, k) == n) || op_eq_eq(n, 3, mod(4)) → miller_rabin_pseudoprime(a, n) == euler_jacobi_pseudoprime(a, n)"), t1470))
+  thm_store.set("MILLER_RABIN_EQ_EULER_JACOBI_PSEUDOPRIME", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, !(n == 2) && (∃ p : Num, ∃ k : Num, prime(p) && ODD(p) && EXP(p, k) == n) || op_eq_eq(n, 3, mod(4)) → miller_rabin_pseudoprime(a, n) == euler_jacobi_pseudoprime(a, n)"), t1470))
 }
-
-///|
-let miller_rabin_eq_euler_jacobi_pseudoprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MILLER_RABIN_EQ_EULER_JACOBI_PSEUDOPRIME")
 
 ///|
 /// `MILLER_RABIN_EQ_EULER_JACOBI_PSEUDOPRIME`
 pub fn miller_rabin_eq_euler_jacobi_pseudoprime() -> @kernel.Thm {
-  miller_rabin_eq_euler_jacobi_pseudoprime_c.get()
+  thm_store.get("MILLER_RABIN_EQ_EULER_JACOBI_PSEUDOPRIME")
 }
 
 ///|

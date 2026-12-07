@@ -1,6 +1,9 @@
 // Translated from upstream Examples/forster.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/forster")
+
+///|
 /// Examples/forster.ml:1
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -48,16 +51,13 @@ fn step_2() -> Unit raise {
     }
   })
   let t29 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.gt(), @equal.gsym(@arith.add1())])), @tactics.strip_tac), t4), t6), t10), t11), t15), t16), t20), t22), t26), t27), t28)
-  forster_puzzle_v1_c.set(@tactics.prove(@term_syntax.parse_term("(∀ n : Num, (f : (Num) -> Num)(n + 1) > f(f(n))) → (∀ n : Num, f(n) == n)"), t29))
+  thm_store.set("FORSTER_PUZZLE#v1", @tactics.prove(@term_syntax.parse_term("(∀ n : Num, (f : (Num) -> Num)(n + 1) > f(f(n))) → (∀ n : Num, f(n) == n)"), t29))
 }
-
-///|
-let forster_puzzle_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORSTER_PUZZLE")
 
 ///|
 /// `FORSTER_PUZZLE`
 pub fn forster_puzzle_v1() -> @kernel.Thm {
-  forster_puzzle_v1_c.get()
+  thm_store.get("FORSTER_PUZZLE#v1")
 }
 
 ///|
@@ -95,16 +95,13 @@ fn step_3() -> Unit raise {
     }
   })
   let t53 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.gt(), @equal.gsym(@arith.add1())])), @tactics.strip_tac), t33), t35), t39), t40), t44), t45), t49), t51), t52)
-  forster_puzzle_v2_c.set(@tactics.prove(@term_syntax.parse_term("(∀ n : Num, (f : (Num) -> Num)(n + 1) > f(f(n))) → (∀ n : Num, f(n) == n)"), t53))
+  thm_store.set("FORSTER_PUZZLE#v2", @tactics.prove(@term_syntax.parse_term("(∀ n : Num, (f : (Num) -> Num)(n + 1) > f(f(n))) → (∀ n : Num, f(n) == n)"), t53))
 }
-
-///|
-let forster_puzzle_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORSTER_PUZZLE")
 
 ///|
 /// `FORSTER_PUZZLE`
 pub fn forster_puzzle_v2() -> @kernel.Thm {
-  forster_puzzle_v2_c.get()
+  thm_store.get("FORSTER_PUZZLE#v2")
 }
 
 ///|
@@ -136,16 +133,13 @@ fn step_4() -> Unit raise {
     }
   })
   let t73 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.gt(), @equal.gsym(@arith.add1())])), @tactics.strip_tac), t57), t59), t63), t64), t68), t70), t71), t72)
-  forster_puzzle_v3_c.set(@tactics.prove(@term_syntax.parse_term("(∀ n : Num, (f : (Num) -> Num)(n + 1) > f(f(n))) → (∀ n : Num, f(n) == n)"), t73))
+  thm_store.set("FORSTER_PUZZLE#v3", @tactics.prove(@term_syntax.parse_term("(∀ n : Num, (f : (Num) -> Num)(n + 1) > f(f(n))) → (∀ n : Num, f(n) == n)"), t73))
 }
-
-///|
-let forster_puzzle_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORSTER_PUZZLE")
 
 ///|
 /// `FORSTER_PUZZLE`
 pub fn forster_puzzle_v3() -> @kernel.Thm {
-  forster_puzzle_v3_c.get()
+  thm_store.get("FORSTER_PUZZLE#v3")
 }
 
 ///|
@@ -178,16 +172,13 @@ fn step_5() -> Unit raise {
     }
   })
   let t94 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.gt(), @equal.gsym(@arith.add1())])), @tactics.strip_tac), t77), t80), t84), t85), t89), t91), t92), t93)
-  forster_puzzle_v4_c.set(@tactics.prove(@term_syntax.parse_term("(∀ n : Num, (f : (Num) -> Num)(n + 1) > f(f(n))) → (∀ n : Num, f(n) == n)"), t94))
+  thm_store.set("FORSTER_PUZZLE#v4", @tactics.prove(@term_syntax.parse_term("(∀ n : Num, (f : (Num) -> Num)(n + 1) > f(f(n))) → (∀ n : Num, f(n) == n)"), t94))
 }
-
-///|
-let forster_puzzle_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORSTER_PUZZLE")
 
 ///|
 /// `FORSTER_PUZZLE`
 pub fn forster_puzzle_v4() -> @kernel.Thm {
-  forster_puzzle_v4_c.get()
+  thm_store.get("FORSTER_PUZZLE#v4")
 }
 
 ///|
@@ -217,16 +208,13 @@ fn step_6() -> Unit raise {
     }
   })
   let t112 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.gt(), @equal.gsym(@arith.add1())])), @tactics.strip_tac), t98), t100), t104), t105), t109), t110), t111)
-  forster_puzzle_c.set(@tactics.prove(@term_syntax.parse_term("(∀ n : Num, (f : (Num) -> Num)(n + 1) > f(f(n))) → (∀ n : Num, f(n) == n)"), t112))
+  thm_store.set("FORSTER_PUZZLE", @tactics.prove(@term_syntax.parse_term("(∀ n : Num, (f : (Num) -> Num)(n + 1) > f(f(n))) → (∀ n : Num, f(n) == n)"), t112))
 }
-
-///|
-let forster_puzzle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORSTER_PUZZLE")
 
 ///|
 /// `FORSTER_PUZZLE`
 pub fn forster_puzzle() -> @kernel.Thm {
-  forster_puzzle_c.get()
+  thm_store.get("FORSTER_PUZZLE")
 }
 
 ///|

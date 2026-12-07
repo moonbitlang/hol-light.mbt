@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/arith/num_exp_theory.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/arith/num_exp_theory")
+
+///|
 /// base_const
 fn step_1() -> Unit raise {
   base_const_c.set(@nums.mk_small_numeral(@arith_num.arith_base()))
@@ -37,16 +40,13 @@ pub fn num_exp_tm() -> @kernel.Term {
 ///|
 /// num_exp
 fn step_3() -> Unit raise {
-  num_exp_c.set(@pair.new_definition(num_exp_tm()))
+  thm_store.set("num_exp", @pair.new_definition(num_exp_tm()))
 }
-
-///|
-let num_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_exp")
 
 ///|
 /// `Num_exp_theory.num_exp`
 pub fn num_exp() -> @kernel.Thm {
-  num_exp_c.get()
+  thm_store.get("num_exp")
 }
 
 ///|
@@ -54,16 +54,13 @@ pub fn num_exp() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([num_exp(), @arith.exp_add()]))
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5), @int.arith_tac)
-  num_exp_exp_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, num_exp(num_exp(n, e1), e2) == num_exp(n, e1 + e2)"), t6))
+  thm_store.set("NUM_EXP_EXP", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, num_exp(num_exp(n, e1), e2) == num_exp(n, e1 + e2)"), t6))
 }
-
-///|
-let num_exp_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_EXP")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_EXP`
 pub fn num_exp_exp() -> @kernel.Thm {
-  num_exp_exp_c.get()
+  thm_store.get("NUM_EXP_EXP")
 }
 
 ///|
@@ -71,16 +68,13 @@ pub fn num_exp_exp() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t7 = @simp.rewrite_tac(@list.List([num_exp(), @arith.exp_add()]))
   let t8 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7), @int.arith_tac)
-  num_exp_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, num_exp(n, e1 + e2) == num_exp(n, e1) * num_exp(1, e2)"), t8))
+  thm_store.set("NUM_EXP_SUM", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, num_exp(n, e1 + e2) == num_exp(n, e1) * num_exp(1, e2)"), t8))
 }
-
-///|
-let num_exp_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_SUM")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_SUM`
 pub fn num_exp_sum() -> @kernel.Thm {
-  num_exp_sum_c.get()
+  thm_store.get("NUM_EXP_SUM")
 }
 
 ///|
@@ -88,64 +82,52 @@ pub fn num_exp_sum() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t9 = @simp.rewrite_tac(@list.List([num_exp(), @arith.exp_add()]))
   let t10 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9), @int.arith_tac)
-  num_exp_sum1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, num_exp(n, e1 + e2) == num_exp(1, e1) * num_exp(n, e2)"), t10))
+  thm_store.set("NUM_EXP_SUM1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, num_exp(n, e1 + e2) == num_exp(1, e1) * num_exp(n, e2)"), t10))
 }
-
-///|
-let num_exp_sum1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_SUM1")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_SUM1`
 pub fn num_exp_sum1() -> @kernel.Thm {
-  num_exp_sum1_c.get()
+  thm_store.get("NUM_EXP_SUM1")
 }
 
 ///|
 /// NUM_EXP_0
 fn step_7() -> Unit raise {
   let t11 = @tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([num_exp(), @arith.exp(), @arith.mult_clauses()])))
-  num_exp_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, n == num_exp(n, 0)"), t11))
+  thm_store.set("NUM_EXP_0", @tactics.prove(@term_syntax.parse_term("∀ n : Num, n == num_exp(n, 0)"), t11))
 }
-
-///|
-let num_exp_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_0")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_0`
 pub fn num_exp_0() -> @kernel.Thm {
-  num_exp_0_c.get()
+  thm_store.get("NUM_EXP_0")
 }
 
 ///|
 /// NUM_EXP_LE
 fn step_8() -> Unit raise {
   let t12 = @simp.simp_tac(@list.List([num_exp(), @arith.le_mult_rcancel()]))
-  num_exp_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ e : Num, m <= n → num_exp(m, e) <= num_exp(n, e)"), t12))
+  thm_store.set("NUM_EXP_LE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ e : Num, m <= n → num_exp(m, e) <= num_exp(n, e)"), t12))
 }
-
-///|
-let num_exp_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LE")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_LE`
 pub fn num_exp_le() -> @kernel.Thm {
-  num_exp_le_c.get()
+  thm_store.get("NUM_EXP_LE")
 }
 
 ///|
 /// NUM_EXP_LT
 fn step_9() -> Unit raise {
   let t13 = @tactics.then_tac(@simp.simp_tac(@list.List([num_exp(), @arith.lt_mult_rcancel(), @arith.exp_eq_0()])), @int.arith_tac)
-  num_exp_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ e : Num, m < n → num_exp(m, e) < num_exp(n, e)"), t13))
+  thm_store.set("NUM_EXP_LT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ e : Num, m < n → num_exp(m, e) < num_exp(n, e)"), t13))
 }
-
-///|
-let num_exp_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LT")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_LT`
 pub fn num_exp_lt() -> @kernel.Thm {
-  num_exp_lt_c.get()
+  thm_store.get("NUM_EXP_LT")
 }
 
 ///|
@@ -153,32 +135,26 @@ pub fn num_exp_lt() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t14 = @simp.asm_rewrite_tac(@list.List([num_exp(), @arith.mult_eq_0(), @arith.exp_eq_0()]))
   let t15 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t14), @int.arith_tac)
-  num_exp_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e : Num, (num_exp(n, e) == 0) == (n == 0)"), t15))
+  thm_store.set("NUM_EXP_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e : Num, (num_exp(n, e) == 0) == (n == 0)"), t15))
 }
-
-///|
-let num_exp_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_EQ_0")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_EQ_0`
 pub fn num_exp_eq_0() -> @kernel.Thm {
-  num_exp_eq_0_c.get()
+  thm_store.get("NUM_EXP_EQ_0")
 }
 
 ///|
 /// NUM_EXP_MUL
 fn step_11() -> Unit raise {
   let t16 = @tactics.then_tac(@simp.rewrite_tac(@list.List([num_exp(), @arith.exp_add()])), @int.arith_tac)
-  num_exp_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, num_exp(n1, e1) * num_exp(n2, e2) == num_exp(n1 * n2, e1 + e2)"), t16))
+  thm_store.set("NUM_EXP_MUL", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, num_exp(n1, e1) * num_exp(n2, e2) == num_exp(n1 * n2, e1 + e2)"), t16))
 }
-
-///|
-let num_exp_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_MUL")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_MUL`
 pub fn num_exp_mul() -> @kernel.Thm {
-  num_exp_mul_c.get()
+  thm_store.get("NUM_EXP_MUL")
 }
 
 ///|
@@ -189,16 +165,13 @@ fn step_12() -> Unit raise {
   let t18 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((a : Num) + (b : Num) * (c : Num)) * (d : Num) == a * d + b * (c * d)"))]))
   let t17 = @simp.rewrite_tac(@list.List([num_exp()]))
   let t21 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t17), t18), t19), t20)
-  num_exp_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, e1 <= e2 → num_exp(n1, e1) + num_exp(n2, e2) == num_exp(n1 + num_exp(n2, e2 - e1), e1)"), t21))
+  thm_store.set("NUM_EXP_ADD", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, e1 <= e2 → num_exp(n1, e1) + num_exp(n2, e2) == num_exp(n1 + num_exp(n2, e2 - e1), e1)"), t21))
 }
-
-///|
-let num_exp_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_ADD")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_ADD`
 pub fn num_exp_add() -> @kernel.Thm {
-  num_exp_add_c.get()
+  thm_store.get("NUM_EXP_ADD")
 }
 
 ///|
@@ -230,16 +203,13 @@ fn step_13() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.sym(th)]))
   })
   let t40 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t24), t25), t26), t27), t37), t38), t39)
-  num_exp_sub2_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e1 <= e2 && e2 - e1 == r → num_exp(n1, e1) - num_exp(n2, e2) == num_exp(n1 - num_exp(n2, r), e1)"), t40))
+  thm_store.set("NUM_EXP_SUB2", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e1 <= e2 && e2 - e1 == r → num_exp(n1, e1) - num_exp(n2, e2) == num_exp(n1 - num_exp(n2, r), e1)"), t40))
 }
-
-///|
-let num_exp_sub2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_SUB2")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_SUB2`
 pub fn num_exp_sub2() -> @kernel.Thm {
-  num_exp_sub2_c.get()
+  thm_store.get("NUM_EXP_SUB2")
 }
 
 ///|
@@ -271,16 +241,13 @@ fn step_14() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.sym(th)]))
   })
   let t59 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t43), t44), t45), t46), t56), t57), t58)
-  num_exp_sub1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e2 <= e1 && e1 - e2 == r → num_exp(n1, e1) - num_exp(n2, e2) == num_exp(num_exp(n1, r) - n2, e2)"), t59))
+  thm_store.set("NUM_EXP_SUB1", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e2 <= e1 && e1 - e2 == r → num_exp(n1, e1) - num_exp(n2, e2) == num_exp(num_exp(n1, r) - n2, e2)"), t59))
 }
-
-///|
-let num_exp_sub1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_SUB1")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_SUB1`
 pub fn num_exp_sub1() -> @kernel.Thm {
-  num_exp_sub1_c.get()
+  thm_store.get("NUM_EXP_SUB1")
 }
 
 ///|
@@ -306,16 +273,13 @@ fn step_15() -> Unit raise {
   })
   let t60 = @simp.rewrite_tac(@list.List([num_exp()]))
   let t75 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t60), @tactics.strip_tac), t64), t67), @tactics.disch_tac), t68), t69), t72), t73), t74)
-  num_exp_le1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e2 <= e1 && e1 - e2 == r && n2 <= num_exp(n1, r) → num_exp(n2, e2) <= num_exp(n1, e1)"), t75))
+  thm_store.set("NUM_EXP_LE1", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e2 <= e1 && e1 - e2 == r && n2 <= num_exp(n1, r) → num_exp(n2, e2) <= num_exp(n1, e1)"), t75))
 }
-
-///|
-let num_exp_le1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LE1")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_LE1`
 pub fn num_exp_le1() -> @kernel.Thm {
-  num_exp_le1_c.get()
+  thm_store.get("NUM_EXP_LE1")
 }
 
 ///|
@@ -341,16 +305,13 @@ fn step_16() -> Unit raise {
   })
   let t76 = @simp.rewrite_tac(@list.List([num_exp()]))
   let t91 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t76), @tactics.strip_tac), t80), t83), @tactics.disch_tac), t84), t85), t88), t89), t90)
-  num_exp_le2_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) <= n1 → num_exp(n2, e2) <= num_exp(n1, e1)"), t91))
+  thm_store.set("NUM_EXP_LE2", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) <= n1 → num_exp(n2, e2) <= num_exp(n1, e1)"), t91))
 }
-
-///|
-let num_exp_le2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LE2")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_LE2`
 pub fn num_exp_le2() -> @kernel.Thm {
-  num_exp_le2_c.get()
+  thm_store.get("NUM_EXP_LE2")
 }
 
 ///|
@@ -382,16 +343,13 @@ fn step_17() -> Unit raise {
   }))
   let t92 = @simp.rewrite_tac(@list.List([num_exp()]))
   let t110 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t92), @tactics.strip_tac), t95), t96), t97), t107), t108), t109)
-  num_exp_le1_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e2 <= e1 && e1 - e2 == r && num_exp(n1, r) == x → (num_exp(n1, e1) <= num_exp(n2, e2)) == (x <= n2)"), t110))
+  thm_store.set("NUM_EXP_LE1_EQ", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e2 <= e1 && e1 - e2 == r && num_exp(n1, r) == x → (num_exp(n1, e1) <= num_exp(n2, e2)) == (x <= n2)"), t110))
 }
-
-///|
-let num_exp_le1_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LE1_EQ")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_LE1_EQ`
 pub fn num_exp_le1_eq() -> @kernel.Thm {
-  num_exp_le1_eq_c.get()
+  thm_store.get("NUM_EXP_LE1_EQ")
 }
 
 ///|
@@ -423,16 +381,13 @@ fn step_18() -> Unit raise {
   }))
   let t111 = @simp.rewrite_tac(@list.List([num_exp()]))
   let t129 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t111), @tactics.strip_tac), t114), t115), t116), t126), t127), t128)
-  num_exp_le2_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) == x → (num_exp(n1, e1) <= num_exp(n2, e2)) == (n1 <= x)"), t129))
+  thm_store.set("NUM_EXP_LE2_EQ", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) == x → (num_exp(n1, e1) <= num_exp(n2, e2)) == (n1 <= x)"), t129))
 }
-
-///|
-let num_exp_le2_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LE2_EQ")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_LE2_EQ`
 pub fn num_exp_le2_eq() -> @kernel.Thm {
-  num_exp_le2_eq_c.get()
+  thm_store.get("NUM_EXP_LE2_EQ")
 }
 
 ///|
@@ -458,16 +413,13 @@ fn step_19() -> Unit raise {
   })
   let t130 = @simp.rewrite_tac(@list.List([num_exp()]))
   let t145 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t130), @tactics.strip_tac), t134), t137), @tactics.disch_tac), t138), t139), t142), t143), t144)
-  num_exp_lt1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e2 <= e1 && e1 - e2 == r && n2 < num_exp(n1, r) → num_exp(n2, e2) < num_exp(n1, e1)"), t145))
+  thm_store.set("NUM_EXP_LT1", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e2 <= e1 && e1 - e2 == r && n2 < num_exp(n1, r) → num_exp(n2, e2) < num_exp(n1, e1)"), t145))
 }
-
-///|
-let num_exp_lt1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LT1")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_LT1`
 pub fn num_exp_lt1() -> @kernel.Thm {
-  num_exp_lt1_c.get()
+  thm_store.get("NUM_EXP_LT1")
 }
 
 ///|
@@ -493,16 +445,13 @@ fn step_20() -> Unit raise {
   })
   let t146 = @simp.rewrite_tac(@list.List([num_exp()]))
   let t161 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t146), @tactics.strip_tac), t150), t153), @tactics.disch_tac), t154), t155), t158), t159), t160)
-  num_exp_lt2_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) < n1 → num_exp(n2, e2) < num_exp(n1, e1)"), t161))
+  thm_store.set("NUM_EXP_LT2", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) < n1 → num_exp(n2, e2) < num_exp(n1, e1)"), t161))
 }
-
-///|
-let num_exp_lt2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LT2")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_LT2`
 pub fn num_exp_lt2() -> @kernel.Thm {
-  num_exp_lt2_c.get()
+  thm_store.get("NUM_EXP_LT2")
 }
 
 ///|
@@ -534,16 +483,13 @@ fn step_21() -> Unit raise {
   }))
   let t162 = @simp.rewrite_tac(@list.List([num_exp()]))
   let t180 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t162), @tactics.strip_tac), t165), t166), t167), t177), t178), t179)
-  num_exp_lt1_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e2 <= e1 && e1 - e2 == r && num_exp(n1, r) == x → (num_exp(n1, e1) < num_exp(n2, e2)) == (x < n2)"), t180))
+  thm_store.set("NUM_EXP_LT1_EQ", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e2 <= e1 && e1 - e2 == r && num_exp(n1, r) == x → (num_exp(n1, e1) < num_exp(n2, e2)) == (x < n2)"), t180))
 }
-
-///|
-let num_exp_lt1_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LT1_EQ")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_LT1_EQ`
 pub fn num_exp_lt1_eq() -> @kernel.Thm {
-  num_exp_lt1_eq_c.get()
+  thm_store.get("NUM_EXP_LT1_EQ")
 }
 
 ///|
@@ -575,16 +521,13 @@ fn step_22() -> Unit raise {
   }))
   let t181 = @simp.rewrite_tac(@list.List([num_exp()]))
   let t199 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t181), @tactics.strip_tac), t184), t185), t186), t196), t197), t198)
-  num_exp_lt2_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) == x → (num_exp(n1, e1) < num_exp(n2, e2)) == (n1 < x)"), t199))
+  thm_store.set("NUM_EXP_LT2_EQ", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) == x → (num_exp(n1, e1) < num_exp(n2, e2)) == (n1 < x)"), t199))
 }
-
-///|
-let num_exp_lt2_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_LT2_EQ")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_LT2_EQ`
 pub fn num_exp_lt2_eq() -> @kernel.Thm {
-  num_exp_lt2_eq_c.get()
+  thm_store.get("NUM_EXP_LT2_EQ")
 }
 
 ///|
@@ -638,16 +581,13 @@ fn step_24() -> Unit raise {
       s204(x205)
     }
   })), t209), t212), t219), t220), t223), t224), t225), @int.arith_tac)
-  num_exp_div1_c.set(@tactics.prove(@term_syntax.parse_term("!((n2 : Num) == 0) && (e2 : Num) <= (e1 : Num) → DIV(num_exp((n1 : Num), e1), num_exp(n2, e2)) == DIV(num_exp(n1, e1 - e2), n2)"), t226))
+  thm_store.set("NUM_EXP_DIV1", @tactics.prove(@term_syntax.parse_term("!((n2 : Num) == 0) && (e2 : Num) <= (e1 : Num) → DIV(num_exp((n1 : Num), e1), num_exp(n2, e2)) == DIV(num_exp(n1, e1 - e2), n2)"), t226))
 }
-
-///|
-let num_exp_div1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_DIV1")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_DIV1`
 pub fn num_exp_div1() -> @kernel.Thm {
-  num_exp_div1_c.get()
+  thm_store.get("NUM_EXP_DIV1")
 }
 
 ///|
@@ -686,16 +626,13 @@ fn step_25() -> Unit raise {
       s231(x232)
     }
   })), t236), t239), t246), t247), t250), t251), t252), @int.arith_tac)
-  num_exp_div2_c.set(@tactics.prove(@term_syntax.parse_term("!((n2 : Num) == 0) && (e1 : Num) <= (e2 : Num) → DIV(num_exp((n1 : Num), e1), num_exp(n2, e2)) == DIV(n1, num_exp(n2, e2 - e1))"), t253))
+  thm_store.set("NUM_EXP_DIV2", @tactics.prove(@term_syntax.parse_term("!((n2 : Num) == 0) && (e1 : Num) <= (e2 : Num) → DIV(num_exp((n1 : Num), e1), num_exp(n2, e2)) == DIV(n1, num_exp(n2, e2 - e1))"), t253))
 }
-
-///|
-let num_exp_div2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_DIV2")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_DIV2`
 pub fn num_exp_div2() -> @kernel.Thm {
-  num_exp_div2_c.get()
+  thm_store.get("NUM_EXP_DIV2")
 }
 
 ///|
@@ -707,16 +644,13 @@ fn step_26() -> Unit raise {
   let t257 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("real_of_num((n : Num))"), t256, t255]), @real.real_pow_sub()))
   let t254 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_int.real_of_num_pow())]))
   let t259 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t254), t257), t258)
-  exp_inv_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, !(n == 0) && e2 <= e1 → real_of_num(EXP(n, e1 - e2)) == real_of_num(EXP(n, e1)) * inv(real_of_num(EXP(n, e2)))"), t259))
+  thm_store.set("EXP_INV_lemma", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, !(n == 0) && e2 <= e1 → real_of_num(EXP(n, e1 - e2)) == real_of_num(EXP(n, e1)) * inv(real_of_num(EXP(n, e2)))"), t259))
 }
-
-///|
-let exp_inv_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXP_INV_lemma")
 
 ///|
 /// `Num_exp_theory.EXP_INV_lemma`
 pub fn exp_inv_lemma() -> @kernel.Thm {
-  exp_inv_lemma_c.get()
+  thm_store.get("EXP_INV_lemma")
 }
 
 ///|
@@ -732,16 +666,13 @@ fn step_27() -> Unit raise {
   let t261 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_mul())]))
   let t260 = @simp.rewrite_tac(@list.List([num_exp()]))
   let t268 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t260), t261), t263), @tactics.ants_tac), t264), t267), @calc_rat.real_arith_tac)
-  num_exp_sub_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, e2 <= e1 → real_of_num(num_exp(n, e1 - e2)) == real_of_num(num_exp(n, e1)) * inv(real_of_num(num_exp(1, e2)))"), t268))
+  thm_store.set("NUM_EXP_SUB_lemma", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, e2 <= e1 → real_of_num(num_exp(n, e1 - e2)) == real_of_num(num_exp(n, e1)) * inv(real_of_num(num_exp(1, e2)))"), t268))
 }
-
-///|
-let num_exp_sub_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_EXP_SUB_lemma")
 
 ///|
 /// `Num_exp_theory.NUM_EXP_SUB_lemma`
 pub fn num_exp_sub_lemma() -> @kernel.Thm {
-  num_exp_sub_lemma_c.get()
+  thm_store.get("NUM_EXP_SUB_lemma")
 }
 
 ///|

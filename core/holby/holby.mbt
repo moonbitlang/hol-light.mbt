@@ -1,6 +1,9 @@
 // Translated from upstream Examples/holby.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/holby")
+
+///|
 /// `matching_enter`
 pub fn[TA] matching_enter(x1 : @kernel.Term, x2 : TA, x3 : @nets.Net[((@kernel.Term) -> Bool raise, TA)]) -> @nets.Net[((@kernel.Term) -> Bool raise, TA)] {
   let tm = x1
@@ -1651,256 +1654,205 @@ pub fn hol_rule(x423 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// prop_1
 fn step_9() -> Unit raise {
-  prop_1_c.set(@lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) → (q : Bool)) == (!q → !p)")))
+  thm_store.set("prop_1", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) → (q : Bool)) == (!q → !p)")))
 }
-
-///|
-let prop_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_1")
 
 ///|
 /// `prop_1`
 pub fn prop_1() -> @kernel.Thm {
-  prop_1_c.get()
+  thm_store.get("prop_1")
 }
 
 ///|
 /// prop_2
 fn step_10() -> Unit raise {
-  prop_2_c.set(@lib.time(hol_rule, @term_syntax.parse_term("!!(p : Bool) == p")))
+  thm_store.set("prop_2", @lib.time(hol_rule, @term_syntax.parse_term("!!(p : Bool) == p")))
 }
-
-///|
-let prop_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_2")
 
 ///|
 /// `prop_2`
 pub fn prop_2() -> @kernel.Thm {
-  prop_2_c.get()
+  thm_store.get("prop_2")
 }
 
 ///|
 /// prop_3
 fn step_11() -> Unit raise {
-  prop_3_c.set(@lib.time(hol_rule, @term_syntax.parse_term("!((p : Bool) → (q : Bool)) → q → p")))
+  thm_store.set("prop_3", @lib.time(hol_rule, @term_syntax.parse_term("!((p : Bool) → (q : Bool)) → q → p")))
 }
-
-///|
-let prop_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_3")
 
 ///|
 /// `prop_3`
 pub fn prop_3() -> @kernel.Thm {
-  prop_3_c.get()
+  thm_store.get("prop_3")
 }
 
 ///|
 /// prop_4
 fn step_12() -> Unit raise {
-  prop_4_c.set(@lib.time(hol_rule, @term_syntax.parse_term("(!(p : Bool) → (q : Bool)) == (!q → p)")))
+  thm_store.set("prop_4", @lib.time(hol_rule, @term_syntax.parse_term("(!(p : Bool) → (q : Bool)) == (!q → p)")))
 }
-
-///|
-let prop_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_4")
 
 ///|
 /// `prop_4`
 pub fn prop_4() -> @kernel.Thm {
-  prop_4_c.get()
+  thm_store.get("prop_4")
 }
 
 ///|
 /// prop_5
 fn step_13() -> Unit raise {
-  prop_5_c.set(@lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) || (q : Bool) → p || (r : Bool)) → p || (q → r)")))
+  thm_store.set("prop_5", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) || (q : Bool) → p || (r : Bool)) → p || (q → r)")))
 }
-
-///|
-let prop_5_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_5")
 
 ///|
 /// `prop_5`
 pub fn prop_5() -> @kernel.Thm {
-  prop_5_c.get()
+  thm_store.get("prop_5")
 }
 
 ///|
 /// prop_6
 fn step_14() -> Unit raise {
-  prop_6_c.set(@lib.time(hol_rule, @term_syntax.parse_term("(p : Bool) || !p")))
+  thm_store.set("prop_6", @lib.time(hol_rule, @term_syntax.parse_term("(p : Bool) || !p")))
 }
-
-///|
-let prop_6_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_6")
 
 ///|
 /// `prop_6`
 pub fn prop_6() -> @kernel.Thm {
-  prop_6_c.get()
+  thm_store.get("prop_6")
 }
 
 ///|
 /// prop_7
 fn step_15() -> Unit raise {
-  prop_7_c.set(@lib.time(hol_rule, @term_syntax.parse_term("(p : Bool) || !!!p")))
+  thm_store.set("prop_7", @lib.time(hol_rule, @term_syntax.parse_term("(p : Bool) || !!!p")))
 }
-
-///|
-let prop_7_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_7")
 
 ///|
 /// `prop_7`
 pub fn prop_7() -> @kernel.Thm {
-  prop_7_c.get()
+  thm_store.get("prop_7")
 }
 
 ///|
 /// prop_8
 fn step_16() -> Unit raise {
-  prop_8_c.set(@lib.time(hol_rule, @term_syntax.parse_term("(((p : Bool) → (q : Bool)) → p) → p")))
+  thm_store.set("prop_8", @lib.time(hol_rule, @term_syntax.parse_term("(((p : Bool) → (q : Bool)) → p) → p")))
 }
-
-///|
-let prop_8_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_8")
 
 ///|
 /// `prop_8`
 pub fn prop_8() -> @kernel.Thm {
-  prop_8_c.get()
+  thm_store.get("prop_8")
 }
 
 ///|
 /// prop_9
 fn step_17() -> Unit raise {
-  prop_9_c.set(@lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) || (q : Bool)) && (!p || q) && (p || !q) → !(!q || !q)")))
+  thm_store.set("prop_9", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) || (q : Bool)) && (!p || q) && (p || !q) → !(!q || !q)")))
 }
-
-///|
-let prop_9_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_9")
 
 ///|
 /// `prop_9`
 pub fn prop_9() -> @kernel.Thm {
-  prop_9_c.get()
+  thm_store.get("prop_9")
 }
 
 ///|
 /// prop_10
 fn step_18() -> Unit raise {
-  prop_10_c.set(@lib.time(hol_rule, @term_syntax.parse_term("((q : Bool) → (r : Bool)) && (r → (p : Bool) && q) && (p → q && r) → p == q")))
+  thm_store.set("prop_10", @lib.time(hol_rule, @term_syntax.parse_term("((q : Bool) → (r : Bool)) && (r → (p : Bool) && q) && (p → q && r) → p == q")))
 }
-
-///|
-let prop_10_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_10")
 
 ///|
 /// `prop_10`
 pub fn prop_10() -> @kernel.Thm {
-  prop_10_c.get()
+  thm_store.get("prop_10")
 }
 
 ///|
 /// prop_11
 fn step_19() -> Unit raise {
-  prop_11_c.set(@lib.time(hol_rule, @term_syntax.parse_term("(p : Bool) == p")))
+  thm_store.set("prop_11", @lib.time(hol_rule, @term_syntax.parse_term("(p : Bool) == p")))
 }
-
-///|
-let prop_11_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_11")
 
 ///|
 /// `prop_11`
 pub fn prop_11() -> @kernel.Thm {
-  prop_11_c.get()
+  thm_store.get("prop_11")
 }
 
 ///|
 /// prop_12
 fn step_20() -> Unit raise {
-  prop_12_c.set(@lib.time(hol_rule, @term_syntax.parse_term("(((p : Bool) == (q : Bool)) == (r : Bool)) == (p == (q == r))")))
+  thm_store.set("prop_12", @lib.time(hol_rule, @term_syntax.parse_term("(((p : Bool) == (q : Bool)) == (r : Bool)) == (p == (q == r))")))
 }
-
-///|
-let prop_12_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_12")
 
 ///|
 /// `prop_12`
 pub fn prop_12() -> @kernel.Thm {
-  prop_12_c.get()
+  thm_store.get("prop_12")
 }
 
 ///|
 /// prop_13
 fn step_21() -> Unit raise {
-  prop_13_c.set(@lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) || (q : Bool) && (r : Bool)) == ((p || q) && (p || r))")))
+  thm_store.set("prop_13", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) || (q : Bool) && (r : Bool)) == ((p || q) && (p || r))")))
 }
-
-///|
-let prop_13_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_13")
 
 ///|
 /// `prop_13`
 pub fn prop_13() -> @kernel.Thm {
-  prop_13_c.get()
+  thm_store.get("prop_13")
 }
 
 ///|
 /// prop_14
 fn step_22() -> Unit raise {
-  prop_14_c.set(@lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) == (q : Bool)) == ((q || !p) && (!q || p))")))
+  thm_store.set("prop_14", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) == (q : Bool)) == ((q || !p) && (!q || p))")))
 }
-
-///|
-let prop_14_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_14")
 
 ///|
 /// `prop_14`
 pub fn prop_14() -> @kernel.Thm {
-  prop_14_c.get()
+  thm_store.get("prop_14")
 }
 
 ///|
 /// prop_15
 fn step_23() -> Unit raise {
-  prop_15_c.set(@lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) → (q : Bool)) == (!p || q)")))
+  thm_store.set("prop_15", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) → (q : Bool)) == (!p || q)")))
 }
-
-///|
-let prop_15_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_15")
 
 ///|
 /// `prop_15`
 pub fn prop_15() -> @kernel.Thm {
-  prop_15_c.get()
+  thm_store.get("prop_15")
 }
 
 ///|
 /// prop_16
 fn step_24() -> Unit raise {
-  prop_16_c.set(@lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) → (q : Bool)) || (q → p)")))
+  thm_store.set("prop_16", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) → (q : Bool)) || (q → p)")))
 }
-
-///|
-let prop_16_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_16")
 
 ///|
 /// `prop_16`
 pub fn prop_16() -> @kernel.Thm {
-  prop_16_c.get()
+  thm_store.get("prop_16")
 }
 
 ///|
 /// prop_17
 fn step_25() -> Unit raise {
-  prop_17_c.set(@lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) && ((q : Bool) → (r : Bool)) → (s : Bool)) == ((!p || q || s) && (!p || !r || s))")))
+  thm_store.set("prop_17", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) && ((q : Bool) → (r : Bool)) → (s : Bool)) == ((!p || q || s) && (!p || !r || s))")))
 }
-
-///|
-let prop_17_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prop_17")
 
 ///|
 /// `prop_17`
 pub fn prop_17() -> @kernel.Thm {
-  prop_17_c.get()
+  thm_store.get("prop_17")
 }
 
 ///|

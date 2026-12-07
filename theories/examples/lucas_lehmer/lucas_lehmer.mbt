@@ -1,35 +1,32 @@
 // Translated from upstream Examples/lucas_lehmer.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/lucas_lehmer")
+
+///|
 /// REAL_POW_ITER
 fn step_1() -> Unit raise {
   let t1 = @simp.asm_rewrite_tac(@list.List([@iter.iter(), @realax.real_pow()]))
   let t2 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t1)
-  real_pow_iter_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, pow(x, n) == ITER(n, (y : Real) => x * y, real_of_num(1))"), t2))
+  thm_store.set("REAL_POW_ITER", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, pow(x, n) == ITER(n, (y : Real) => x * y, real_of_num(1))"), t2))
 }
-
-///|
-let real_pow_iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_POW_ITER")
 
 ///|
 /// `REAL_POW_ITER`
 pub fn real_pow_iter() -> @kernel.Thm {
-  real_pow_iter_c.get()
+  thm_store.get("REAL_POW_ITER")
 }
 
 ///|
 /// llseq
 fn step_2() -> Unit raise {
-  llseq_c.set(@define.define_(@term_syntax.parse_term("(llseq : (Num, Num) -> Num)((p : Num), 0) == MOD(4, p) && llseq(p, SUC((n : Num))) == MOD(EXP(llseq(p, n), 2) + (p - 2), p)")))
+  thm_store.set("llseq", @define.define_(@term_syntax.parse_term("(llseq : (Num, Num) -> Num)((p : Num), 0) == MOD(4, p) && llseq(p, SUC((n : Num))) == MOD(EXP(llseq(p, n), 2) + (p - 2), p)")))
 }
-
-///|
-let llseq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("llseq")
 
 ///|
 /// `llseq`
 pub fn llseq() -> @kernel.Thm {
-  llseq_c.get()
+  thm_store.get("llseq")
 }
 
 ///|
@@ -79,16 +76,13 @@ fn step_3() -> Unit raise {
   let t3 = @simp.rewrite_tac(@list.List([llseq(), @arith.exp()]))
   let t4 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("4")), t3), @calc_rat.real_arith_tac), @tactics.all_tac])
   let t44 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])), @tactics.gen_tac), @tactics.disch_tac), @nums.induct_tac), t4), t5), t6), t7), t11), t25), @tactics.conj_tac), t43)
-  llseq_closedform_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ n : Num, !(p == 0) → (∃ x : Num, llseq(p, n) == MOD(x, p) && real_of_num(x) == pow(real_of_num(2) + sqrt(real_of_num(3)), EXP(2, n)) + pow(real_of_num(2) - sqrt(real_of_num(3)), EXP(2, n)))"), t44))
+  thm_store.set("LLSEQ_CLOSEDFORM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ n : Num, !(p == 0) → (∃ x : Num, llseq(p, n) == MOD(x, p) && real_of_num(x) == pow(real_of_num(2) + sqrt(real_of_num(3)), EXP(2, n)) + pow(real_of_num(2) - sqrt(real_of_num(3)), EXP(2, n)))"), t44))
 }
-
-///|
-let llseq_closedform_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LLSEQ_CLOSEDFORM")
 
 ///|
 /// `LLSEQ_CLOSEDFORM`
 pub fn llseq_closedform() -> @kernel.Thm {
-  llseq_closedform_c.get()
+  thm_store.get("LLSEQ_CLOSEDFORM")
 }
 
 ///|
@@ -526,16 +520,13 @@ fn step_4() -> Unit raise {
   })
   let t45 = @simp.once_rewrite_tac(@list.List([@pocklington.prime_prime_factor_sqrt()]))
   let t387 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t45), t49), t51), t52), t53), t59), t65), t66), t70), t74), t78), t82), t86), t89), t90), t115), t119), t163), t167), t216), t220), t245), t246), t386)
-  lucas_lehmer_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, 2 <= p && llseq(EXP(2, p) - 1, p - 2) == 0 → prime(EXP(2, p) - 1)"), t387))
+  thm_store.set("LUCAS_LEHMER", @tactics.prove(@term_syntax.parse_term("∀ p : Num, 2 <= p && llseq(EXP(2, p) - 1, p - 2) == 0 → prime(EXP(2, p) - 1)"), t387))
 }
-
-///|
-let lucas_lehmer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LUCAS_LEHMER")
 
 ///|
 /// `LUCAS_LEHMER`
 pub fn lucas_lehmer() -> @kernel.Thm {
-  lucas_lehmer_c.get()
+  thm_store.get("LUCAS_LEHMER")
 }
 
 ///|

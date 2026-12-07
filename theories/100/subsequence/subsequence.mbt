@@ -1,6 +1,9 @@
 // Translated from upstream 100/subsequence.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/subsequence")
+
+///|
 /// lemma
 fn step_1() -> Unit raise {
   let t10 = @sets.set_tac(@list.List([]))
@@ -17,16 +20,13 @@ fn step_1() -> Unit raise {
     x1
   }, @list.List([@sets.extension()]))
   let t11 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2), @tactics.gen_tac), t3), t4), t8), t9), t10)
-  lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ s : (_) -> Bool, s == UNIONS(IMAGE((a : _) => {(x : _) | IN(x, s) && f(x) == a}, IMAGE(f, s)))"), t11))
+  thm_store.set("lemma", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ s : (_) -> Bool, s == UNIONS(IMAGE((a : _) => {(x : _) | IN(x, s) && f(x) == a}, IMAGE(f, s)))"), t11))
 }
-
-///|
-let lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lemma")
 
 ///|
 /// `lemma`
 pub fn lemma() -> @kernel.Thm {
-  lemma_c.get()
+  thm_store.get("lemma")
 }
 
 ///|
@@ -108,31 +108,25 @@ fn step_2() -> Unit raise {
     }
   }))
   let t69 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t18), t20), t31), t32), t33), @tactics.strip_tac), t37), t38), t39), t40), t41), @tactics.disch_tac), t42), @tactics.conj_tac), t45), @tactics.disch_tac), t46), @tactics.disch_tac), t55), t56), t57), t58), t65), t66), t67), t68)
-  pigeonhole_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ n : Num, FINITE(s) && (n - 1) * CARD(IMAGE(f, s)) < CARD(s) → (∃ t : (A) -> Bool, ∃ a : B, SUBSET(t, s) && HAS_SIZE(t, n) && (∀ x : A, IN(x, t) → f(x) == a))"), t69))
+  thm_store.set("PIGEONHOLE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> B, ∀ s : (A) -> Bool, ∀ n : Num, FINITE(s) && (n - 1) * CARD(IMAGE(f, s)) < CARD(s) → (∃ t : (A) -> Bool, ∃ a : B, SUBSET(t, s) && HAS_SIZE(t, n) && (∀ x : A, IN(x, t) → f(x) == a))"), t69))
 }
-
-///|
-let pigeonhole_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PIGEONHOLE_LEMMA")
 
 ///|
 /// `PIGEONHOLE_LEMMA`
 pub fn pigeonhole_lemma() -> @kernel.Thm {
-  pigeonhole_lemma_c.get()
+  thm_store.get("PIGEONHOLE_LEMMA")
 }
 
 ///|
 /// mono_on
 fn step_3() -> Unit raise {
-  mono_on_c.set(@define.define_(@term_syntax.parse_term("(mono_on : ((Num) -> Real, (Real, Real) -> Bool, (Num) -> Bool) -> Bool)((f : (Num) -> Real), (r : (Real, Real) -> Bool), (s : (Num) -> Bool)) == (∀ i : Num, ∀ j : Num, IN(i, s) && IN(j, s) && i <= j → r(f(i), f(j)))")))
+  thm_store.set("mono_on", @define.define_(@term_syntax.parse_term("(mono_on : ((Num) -> Real, (Real, Real) -> Bool, (Num) -> Bool) -> Bool)((f : (Num) -> Real), (r : (Real, Real) -> Bool), (s : (Num) -> Bool)) == (∀ i : Num, ∀ j : Num, IN(i, s) && IN(j, s) && i <= j → r(f(i), f(j)))")))
 }
-
-///|
-let mono_on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mono_on")
 
 ///|
 /// `mono_on`
 pub fn mono_on() -> @kernel.Thm {
-  mono_on_c.get()
+  thm_store.get("mono_on")
 }
 
 ///|
@@ -140,16 +134,13 @@ pub fn mono_on() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   let t70 = @meson.meson_tac(@list.List([]))
   let t71 = @tactics.then_tac(@simp.rewrite_tac(@list.List([mono_on(), @sets.subset()])), t70)
-  mono_on_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(t, s) && mono_on((f : (Num) -> Real), (r : (Real, Real) -> Bool), s) → mono_on(f, r, t)"), t71))
+  thm_store.set("MONO_ON_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(t, s) && mono_on((f : (Num) -> Real), (r : (Real, Real) -> Bool), s) → mono_on(f, r, t)"), t71))
 }
-
-///|
-let mono_on_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONO_ON_SUBSET")
 
 ///|
 /// `MONO_ON_SUBSET`
 pub fn mono_on_subset() -> @kernel.Thm {
-  mono_on_subset_c.get()
+  thm_store.get("MONO_ON_SUBSET")
 }
 
 ///|
@@ -294,16 +285,13 @@ fn step_5() -> Unit raise {
     }
   })
   let t188 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t75), t93), t94), t108), t112), t135), @tactics.disj2_tac), t139), t149), t150), t151), t152), t153), t155), t156), @tactics.strip_tac), t157), t161), @tactics.ants_tac), t162), t165), @tactics.ants_tac), t166), t174), t176), t177), @tactics.disch_tac), t178), t179), t184), t185), t186), t187)
-  erdos_szekeres_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∃ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, m * n + 1)) && HAS_SIZE(s, m + 1) && mono_on(f, op_lt_eq, s)) || (∃ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, m * n + 1)) && HAS_SIZE(s, n + 1) && mono_on(f, op_gt_eq, s))"), t188))
+  thm_store.set("ERDOS_SZEKERES", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∃ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, m * n + 1)) && HAS_SIZE(s, m + 1) && mono_on(f, op_lt_eq, s)) || (∃ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, m * n + 1)) && HAS_SIZE(s, n + 1) && mono_on(f, op_gt_eq, s))"), t188))
 }
-
-///|
-let erdos_szekeres_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERDOS_SZEKERES")
 
 ///|
 /// `ERDOS_SZEKERES`
 pub fn erdos_szekeres() -> @kernel.Thm {
-  erdos_szekeres_c.get()
+  thm_store.get("ERDOS_SZEKERES")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Multivariate/clifford.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Multivariate/clifford")
+
+///|
 /// Multivariate/clifford.ml:10
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -10,16 +13,13 @@ fn step_1() -> Unit raise {
 /// CARD_UNION_LEMMA
 fn step_2() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([@sets.card_union()]))
-  card_union_lemma_c.set(@tactics.prove(@term_syntax.parse_term("FINITE((s : (_) -> Bool)) && FINITE((t : (_) -> Bool)) && FINITE((u : (_) -> Bool)) && FINITE((v : (_) -> Bool)) && INTER(s, t) == {} && INTER(u, v) == {} && UNION(s, t) == UNION(u, v) → CARD(s) + CARD(t) == CARD(u) + CARD(v)"), t1))
+  thm_store.set("CARD_UNION_LEMMA", @tactics.prove(@term_syntax.parse_term("FINITE((s : (_) -> Bool)) && FINITE((t : (_) -> Bool)) && FINITE((u : (_) -> Bool)) && FINITE((v : (_) -> Bool)) && INTER(s, t) == {} && INTER(u, v) == {} && UNION(s, t) == UNION(u, v) → CARD(s) + CARD(t) == CARD(u) + CARD(v)"), t1))
 }
-
-///|
-let card_union_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_UNION_LEMMA")
 
 ///|
 /// `CARD_UNION_LEMMA`
 pub fn card_union_lemma() -> @kernel.Thm {
-  card_union_lemma_c.get()
+  thm_store.get("CARD_UNION_LEMMA")
 }
 
 ///|
@@ -30,16 +30,13 @@ fn step_3() -> Unit raise {
   let t3 = @tactics.match_mp_tac(@sets.card_union_eq())
   let t2 = @tactics.conv_tac(@equal.sym_conv)
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2), t3), t4), t5)
-  card_diff_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, FINITE(s) → CARD(s) == CARD(DIFF(s, t)) + CARD(INTER(s, t))"), t6))
+  thm_store.set("CARD_DIFF_INTER", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, FINITE(s) → CARD(s) == CARD(DIFF(s, t)) + CARD(INTER(s, t))"), t6))
 }
-
-///|
-let card_diff_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_DIFF_INTER")
 
 ///|
 /// `CARD_DIFF_INTER`
 pub fn card_diff_inter() -> @kernel.Thm {
-  card_diff_inter_c.get()
+  thm_store.get("CARD_DIFF_INTER")
 }
 
 ///|
@@ -57,16 +54,13 @@ fn step_4() -> Unit raise {
   let t8 = @drule.match_mp(card_diff_inter())(t7)
   let t9 = @tactics.subst1_tac(@bool.spec(@term_syntax.parse_term("(t : (A) -> Bool)"), t8))
   let t18 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9), t12), t13), t14), t15), t16), t17)
-  card_add_symdiff_inter_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && FINITE(t) → CARD(s) + CARD(t) == CARD(UNION(DIFF(s, t), DIFF(t, s))) + 2 * CARD(INTER(s, t))"), t18))
+  thm_store.set("CARD_ADD_SYMDIFF_INTER", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, FINITE(s) && FINITE(t) → CARD(s) + CARD(t) == CARD(UNION(DIFF(s, t), DIFF(t, s))) + 2 * CARD(INTER(s, t))"), t18))
 }
-
-///|
-let card_add_symdiff_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_ADD_SYMDIFF_INTER")
 
 ///|
 /// `CARD_ADD_SYMDIFF_INTER`
 pub fn card_add_symdiff_inter() -> @kernel.Thm {
-  card_add_symdiff_inter_c.get()
+  thm_store.get("CARD_ADD_SYMDIFF_INTER")
 }
 
 ///|
@@ -75,16 +69,13 @@ fn step_5() -> Unit raise {
   let t20 = @simp.rewrite_tac(@list.List([@arith.even_add(), @arith.even_mult(), @calc_num.arith()]))
   let t19 = @simp.simp_tac(@list.List([card_add_symdiff_inter()]))
   let t21 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@arith.even_add())])), t19), t20)
-  symdiff_parity_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ u : (_) -> Bool, FINITE(s) && FINITE(t) && UNION(DIFF(s, t), DIFF(t, s)) == u → EVEN(CARD(u)) == (EVEN(CARD(s)) == EVEN(CARD(t)))"), t21))
+  thm_store.set("SYMDIFF_PARITY_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ u : (_) -> Bool, FINITE(s) && FINITE(t) && UNION(DIFF(s, t), DIFF(t, s)) == u → EVEN(CARD(u)) == (EVEN(CARD(s)) == EVEN(CARD(t)))"), t21))
 }
-
-///|
-let symdiff_parity_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYMDIFF_PARITY_LEMMA")
 
 ///|
 /// `SYMDIFF_PARITY_LEMMA`
 pub fn symdiff_parity_lemma() -> @kernel.Thm {
-  symdiff_parity_lemma_c.get()
+  thm_store.get("SYMDIFF_PARITY_LEMMA")
 }
 
 ///|
@@ -95,47 +86,38 @@ fn step_6() -> Unit raise {
   let t23 = @tactics.exists_tac(@term_syntax.parse_term("{((i : Num), (j : Num)) | IN(i, op_dot_dot(1, (m : Num))) && IN(j, op_dot_dot(1, (n : Num)))}"))
   let t22 = @tactics.match_mp_tac(@sets.finite_subset())
   let t26 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t22), t23), t24), t25)
-  finite_cart_subset_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Num, Num) -> Bool, ∀ m : Num, ∀ n : Num, FINITE({((i : Num), (j : Num)) | IN(i, op_dot_dot(1, m)) && IN(j, op_dot_dot(1, n)) && P(i, j)})"), t26))
+  thm_store.set("FINITE_CART_SUBSET_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ P : (Num, Num) -> Bool, ∀ m : Num, ∀ n : Num, FINITE({((i : Num), (j : Num)) | IN(i, op_dot_dot(1, m)) && IN(j, op_dot_dot(1, n)) && P(i, j)})"), t26))
 }
-
-///|
-let finite_cart_subset_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_CART_SUBSET_LEMMA")
 
 ///|
 /// `FINITE_CART_SUBSET_LEMMA`
 pub fn finite_cart_subset_lemma() -> @kernel.Thm {
-  finite_cart_subset_lemma_c.get()
+  thm_store.get("FINITE_CART_SUBSET_LEMMA")
 }
 
 ///|
 /// multivector_tybij_th
 fn step_7() -> Unit raise {
   let t27 = @meson.meson_tac(@list.List([@sets.empty_subset()]))
-  multivector_tybij_th_c.set(@tactics.prove(@term_syntax.parse_term("∃ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"), t27))
+  thm_store.set("multivector_tybij_th", @tactics.prove(@term_syntax.parse_term("∃ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"), t27))
 }
-
-///|
-let multivector_tybij_th_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("multivector_tybij_th")
 
 ///|
 /// `multivector_tybij_th`
 pub fn multivector_tybij_th() -> @kernel.Thm {
-  multivector_tybij_th_c.get()
+  thm_store.get("multivector_tybij_th")
 }
 
 ///|
 /// multivector_tybij
 fn step_8() -> Unit raise {
-  multivector_tybij_c.set(@class.new_type_definition("multivector", ("mk_multivector", "dest_multivector"), multivector_tybij_th()))
+  thm_store.set("multivector_tybij", @class.new_type_definition("multivector", ("mk_multivector", "dest_multivector"), multivector_tybij_th()))
 }
-
-///|
-let multivector_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("multivector_tybij")
 
 ///|
 /// `multivector_tybij`
 pub fn multivector_tybij() -> @kernel.Thm {
-  multivector_tybij_c.get()
+  thm_store.get("multivector_tybij")
 }
 
 ///|
@@ -143,16 +125,13 @@ pub fn multivector_tybij() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t28 = @meson.meson_tac(@list.List([multivector_tybij()]))
   let t29 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_univ(), @sets.in_image(), @sets.in_elim_thm()])), t28)
-  multivector_image_c.set(@tactics.prove(@term_syntax.parse_term("(UNIV : (Multivector[N]) -> Bool) == (IMAGE : (((Num) -> Bool) -> Multivector[N], ((Num) -> Bool) -> Bool, Multivector[N]) -> Bool)((mk_multivector : ((Num) -> Bool) -> Multivector[N]), {(s : (Num) -> Bool) | SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))})"), t29))
+  thm_store.set("MULTIVECTOR_IMAGE", @tactics.prove(@term_syntax.parse_term("(UNIV : (Multivector[N]) -> Bool) == (IMAGE : (((Num) -> Bool) -> Multivector[N], ((Num) -> Bool) -> Bool, Multivector[N]) -> Bool)((mk_multivector : ((Num) -> Bool) -> Multivector[N]), {(s : (Num) -> Bool) | SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))})"), t29))
 }
-
-///|
-let multivector_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_IMAGE")
 
 ///|
 /// `MULTIVECTOR_IMAGE`
 pub fn multivector_image() -> @kernel.Thm {
-  multivector_image_c.get()
+  thm_store.get("MULTIVECTOR_IMAGE")
 }
 
 ///|
@@ -162,48 +141,39 @@ fn step_10() -> Unit raise {
   let t31 = @simp.simp_tac(@list.List([@sets.has_size_powerset(), @iterate.has_size_numseg_1(), @sets.in_elim_thm()]))
   let t30 = @tactics.match_mp_tac(@sets.has_size_image_inj())
   let t33 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([multivector_image()])), t30), t31), t32)
-  has_size_multivector_c.set(@tactics.prove(@term_syntax.parse_term("(HAS_SIZE : ((Multivector[N]) -> Bool, Num) -> Bool)((UNIV : (Multivector[N]) -> Bool), EXP(2, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"), t33))
+  thm_store.set("HAS_SIZE_MULTIVECTOR", @tactics.prove(@term_syntax.parse_term("(HAS_SIZE : ((Multivector[N]) -> Bool, Num) -> Bool)((UNIV : (Multivector[N]) -> Bool), EXP(2, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"), t33))
 }
-
-///|
-let has_size_multivector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_MULTIVECTOR")
 
 ///|
 /// `HAS_SIZE_MULTIVECTOR`
 pub fn has_size_multivector() -> @kernel.Thm {
-  has_size_multivector_c.get()
+  thm_store.get("HAS_SIZE_MULTIVECTOR")
 }
 
 ///|
 /// FINITE_MULTIVECTOR
 fn step_11() -> Unit raise {
   let t34 = @meson.meson_tac(@list.List([@sets.has_size(), has_size_multivector()]))
-  finite_multivector_c.set(@tactics.prove(@term_syntax.parse_term("(FINITE : ((Multivector[N]) -> Bool) -> Bool)((UNIV : (Multivector[N]) -> Bool))"), t34))
+  thm_store.set("FINITE_MULTIVECTOR", @tactics.prove(@term_syntax.parse_term("(FINITE : ((Multivector[N]) -> Bool) -> Bool)((UNIV : (Multivector[N]) -> Bool))"), t34))
 }
-
-///|
-let finite_multivector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_MULTIVECTOR")
 
 ///|
 /// `FINITE_MULTIVECTOR`
 pub fn finite_multivector() -> @kernel.Thm {
-  finite_multivector_c.get()
+  thm_store.get("FINITE_MULTIVECTOR")
 }
 
 ///|
 /// DIMINDEX_MULTIVECTOR
 fn step_12() -> Unit raise {
   let t35 = @meson.meson_tac(@list.List([@cart.dimindex_unique(), has_size_multivector()]))
-  dimindex_multivector_c.set(@tactics.prove(@term_syntax.parse_term("(dimindex : ((Multivector[N]) -> Bool) -> Num)((UNIV : (Multivector[N]) -> Bool)) == EXP(2, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"), t35))
+  thm_store.set("DIMINDEX_MULTIVECTOR", @tactics.prove(@term_syntax.parse_term("(dimindex : ((Multivector[N]) -> Bool) -> Num)((UNIV : (Multivector[N]) -> Bool)) == EXP(2, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"), t35))
 }
-
-///|
-let dimindex_multivector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIMINDEX_MULTIVECTOR")
 
 ///|
 /// `DIMINDEX_MULTIVECTOR`
 pub fn dimindex_multivector() -> @kernel.Thm {
-  dimindex_multivector_c.get()
+  thm_store.get("DIMINDEX_MULTIVECTOR")
 }
 
 ///|
@@ -214,16 +184,13 @@ fn step_13() -> Unit raise {
     x36
   }, @list.List([@equal.gsym(multivector_tybij())]))
   let t39 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t37), t38)
-  dest_mk_multivector_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (dest_multivector : (Multivector[N], Num) -> Bool)((mk_multivector : ((Num) -> Bool) -> Multivector[N])(s)) == s"), t39))
+  thm_store.set("DEST_MK_MULTIVECTOR", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (dest_multivector : (Multivector[N], Num) -> Bool)((mk_multivector : ((Num) -> Bool) -> Multivector[N])(s)) == s"), t39))
 }
-
-///|
-let dest_mk_multivector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_MK_MULTIVECTOR")
 
 ///|
 /// `DEST_MK_MULTIVECTOR`
 pub fn dest_mk_multivector() -> @kernel.Thm {
-  dest_mk_multivector_c.get()
+  thm_store.get("DEST_MK_MULTIVECTOR")
 }
 
 ///|
@@ -234,46 +201,37 @@ fn step_14() -> Unit raise {
   let t40 = @simp.rewrite_rule(@list.List([@sets.extension()]))(multivector_image())
   let t41 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(m : Multivector[N])"), t40))
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.eq_tac, @list.List([@tactics.all_tac, @simp.simp_tac(@list.List([]))])), @tactics.disch_tac), @tactics.gen_tac), t41), t42), t43)
-  forall_multivector_c.set(@tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (P : (Multivector[N]) -> Bool)((mk_multivector : ((Num) -> Bool) -> Multivector[N])(s))) == (∀ m : Multivector[N], P(m))"), t44))
+  thm_store.set("FORALL_MULTIVECTOR", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (P : (Multivector[N]) -> Bool)((mk_multivector : ((Num) -> Bool) -> Multivector[N])(s))) == (∀ m : Multivector[N], P(m))"), t44))
 }
-
-///|
-let forall_multivector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_MULTIVECTOR")
 
 ///|
 /// `FORALL_MULTIVECTOR`
 pub fn forall_multivector() -> @kernel.Thm {
-  forall_multivector_c.get()
+  thm_store.get("FORALL_MULTIVECTOR")
 }
 
 ///|
 /// setcode
 fn step_15() -> Unit raise {
-  setcode_c.set(@pair.new_definition(@term_syntax.parse_term("(setcode : ((Num) -> Bool) -> Num)((s : (Num) -> Bool)) == 1 + binarysum(IMAGE(PRE, s))")))
+  thm_store.set("setcode", @pair.new_definition(@term_syntax.parse_term("(setcode : ((Num) -> Bool) -> Num)((s : (Num) -> Bool)) == 1 + binarysum(IMAGE(PRE, s))")))
 }
-
-///|
-let setcode_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("setcode")
 
 ///|
 /// `setcode`
 pub fn setcode() -> @kernel.Thm {
-  setcode_c.get()
+  thm_store.get("setcode")
 }
 
 ///|
 /// codeset
 fn step_16() -> Unit raise {
-  codeset_c.set(@pair.new_definition(@term_syntax.parse_term("(codeset : (Num, Num) -> Bool)((n : Num)) == IMAGE(SUC, bitset(n - 1))")))
+  thm_store.set("codeset", @pair.new_definition(@term_syntax.parse_term("(codeset : (Num, Num) -> Bool)((n : Num)) == IMAGE(SUC, bitset(n - 1))")))
 }
-
-///|
-let codeset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("codeset")
 
 ///|
 /// `codeset`
 pub fn codeset() -> @kernel.Thm {
-  codeset_c.get()
+  thm_store.get("codeset")
 }
 
 ///|
@@ -326,48 +284,39 @@ fn step_17() -> Unit raise {
   let t55 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset(), @sets.forall_in_image(), @iterate.in_numseg()])), t46), t47), t53), t54), @tactics.all_tac])
   let t45 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("IMAGE((x : _) => x, (s : (_) -> Bool)) == s"))]))
   let t83 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([codeset(), setcode(), @arith.add_sub2(), @equal.gsym(@sets.image_o()), @trivia.o_def(), @arith.pre()])), t45), @tactics.conj_tac), @tactics.gen_tac), t55), @tactics.disch_tac), t64), t65), @tactics.disch_tac), @tactics.conj_tac), t76), t77), t78), @tactics.conj_tac), t79), t80), t81), t82)
-  codeset_setcode_bijections_c.set(@tactics.prove(@term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, EXP(2, (n : Num)))) → SUBSET(codeset(i), op_dot_dot(1, n)) && setcode(codeset(i)) == i) && (∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, n)) → IN(setcode(s), op_dot_dot(1, EXP(2, n))) && codeset(setcode(s)) == s)"), t83))
+  thm_store.set("CODESET_SETCODE_BIJECTIONS", @tactics.prove(@term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot(1, EXP(2, (n : Num)))) → SUBSET(codeset(i), op_dot_dot(1, n)) && setcode(codeset(i)) == i) && (∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, n)) → IN(setcode(s), op_dot_dot(1, EXP(2, n))) && codeset(setcode(s)) == s)"), t83))
 }
-
-///|
-let codeset_setcode_bijections_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CODESET_SETCODE_BIJECTIONS")
 
 ///|
 /// `CODESET_SETCODE_BIJECTIONS`
 pub fn codeset_setcode_bijections() -> @kernel.Thm {
-  codeset_setcode_bijections_c.get()
+  thm_store.get("CODESET_SETCODE_BIJECTIONS")
 }
 
 ///|
 /// FORALL_SETCODE
 fn step_18() -> Unit raise {
   let t84 = @meson.meson_tac(@list.List([codeset_setcode_bijections(), @sets.subset()]))
-  forall_setcode_c.set(@tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (n : Num))) → (P : (Num) -> Bool)(setcode(s))) == (∀ i : Num, IN(i, op_dot_dot(1, EXP(2, n))) → P(i))"), t84))
+  thm_store.set("FORALL_SETCODE", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (n : Num))) → (P : (Num) -> Bool)(setcode(s))) == (∀ i : Num, IN(i, op_dot_dot(1, EXP(2, n))) → P(i))"), t84))
 }
-
-///|
-let forall_setcode_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_SETCODE")
 
 ///|
 /// `FORALL_SETCODE`
 pub fn forall_setcode() -> @kernel.Thm {
-  forall_setcode_c.get()
+  thm_store.get("FORALL_SETCODE")
 }
 
 ///|
 /// SETCODE_BOUNDS
 fn step_19() -> Unit raise {
   let t85 = @meson.meson_tac(@list.List([codeset_setcode_bijections()]))
-  setcode_bounds_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ n : Num, SUBSET(s, op_dot_dot(1, n)) → IN(setcode(s), op_dot_dot(1, EXP(2, n)))"), t85))
+  thm_store.set("SETCODE_BOUNDS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ n : Num, SUBSET(s, op_dot_dot(1, n)) → IN(setcode(s), op_dot_dot(1, EXP(2, n)))"), t85))
 }
-
-///|
-let setcode_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SETCODE_BOUNDS")
 
 ///|
 /// `SETCODE_BOUNDS`
 pub fn setcode_bounds() -> @kernel.Thm {
-  setcode_bounds_c.get()
+  thm_store.get("SETCODE_BOUNDS")
 }
 
 ///|
@@ -379,16 +328,13 @@ fn step_20() -> Unit {
 ///|
 /// sindex
 fn step_21() -> Unit raise {
-  sindex_c.set(@pair.new_definition(@term_syntax.parse_term("(op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((x : Cart[Real, Multivector[N]]), (s : (Num) -> Bool)) == op_dollar(x, setcode(s))")))
+  thm_store.set("sindex", @pair.new_definition(@term_syntax.parse_term("(op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((x : Cart[Real, Multivector[N]]), (s : (Num) -> Bool)) == op_dollar(x, setcode(s))")))
 }
-
-///|
-let sindex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sindex")
 
 ///|
 /// `sindex`
 pub fn sindex() -> @kernel.Thm {
-  sindex_c.get()
+  thm_store.get("sindex")
 }
 
 ///|
@@ -400,32 +346,26 @@ fn step_22() -> Unit {
 ///|
 /// lambdas
 fn step_23() -> Unit raise {
-  lambdas_c.set(@pair.new_definition(@term_syntax.parse_term("(lambdas : (((Num) -> Bool) -> Real) -> Cart[Real, Multivector[N]])((g : ((Num) -> Bool) -> Real)) == lambda((i : Num) => g(codeset(i)))")))
+  thm_store.set("lambdas", @pair.new_definition(@term_syntax.parse_term("(lambdas : (((Num) -> Bool) -> Real) -> Cart[Real, Multivector[N]])((g : ((Num) -> Bool) -> Real)) == lambda((i : Num) => g(codeset(i)))")))
 }
-
-///|
-let lambdas_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lambdas")
 
 ///|
 /// `lambdas`
 pub fn lambdas() -> @kernel.Thm {
-  lambdas_c.get()
+  thm_store.get("lambdas")
 }
 
 ///|
 /// MULTIVECTOR_EQ
 fn step_24() -> Unit raise {
   let t86 = @simp.simp_tac(@list.List([@cart.cart_eq(), sindex(), forall_setcode(), @equal.gsym(@iterate.in_numseg()), dimindex_multivector()]))
-  multivector_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], (x == y) == (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s) == (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(y, s))"), t86))
+  thm_store.set("MULTIVECTOR_EQ", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], (x == y) == (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s) == (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(y, s))"), t86))
 }
-
-///|
-let multivector_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_EQ")
 
 ///|
 /// `MULTIVECTOR_EQ`
 pub fn multivector_eq() -> @kernel.Thm {
-  multivector_eq_c.get()
+  thm_store.get("MULTIVECTOR_EQ")
 }
 
 ///|
@@ -433,16 +373,13 @@ pub fn multivector_eq() -> @kernel.Thm {
 fn step_25() -> Unit raise {
   let t87 = @meson.meson_tac(@list.List([codeset_setcode_bijections()]))
   let t88 = @tactics.then_tac(@simp.simp_tac(@list.List([sindex(), lambdas(), @cart.lambda_beta(), setcode_bounds(), dimindex_multivector(), @equal.gsym(@iterate.in_numseg())])), t87)
-  multivector_beta_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((lambdas : (((Num) -> Bool) -> Real) -> Cart[Real, Multivector[N]])((g : ((Num) -> Bool) -> Real)), s) == g(s)"), t88))
+  thm_store.set("MULTIVECTOR_BETA", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((lambdas : (((Num) -> Bool) -> Real) -> Cart[Real, Multivector[N]])((g : ((Num) -> Bool) -> Real)), s) == g(s)"), t88))
 }
-
-///|
-let multivector_beta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_BETA")
 
 ///|
 /// `MULTIVECTOR_BETA`
 pub fn multivector_beta() -> @kernel.Thm {
-  multivector_beta_c.get()
+  thm_store.get("MULTIVECTOR_BETA")
 }
 
 ///|
@@ -450,127 +387,103 @@ pub fn multivector_beta() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t89 = @meson.meson_tac(@list.List([]))
   let t90 = @tactics.then_tac(@simp.simp_tac(@list.List([multivector_eq(), multivector_beta()])), t89)
-  multivector_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Cart[Real, Multivector[N]], ∀ g : ((Num) -> Bool) -> Real, (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(m, s) == g(s)) → (lambdas : (((Num) -> Bool) -> Real) -> Cart[Real, Multivector[N]])(g) == m"), t90))
+  thm_store.set("MULTIVECTOR_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ m : Cart[Real, Multivector[N]], ∀ g : ((Num) -> Bool) -> Real, (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(m, s) == g(s)) → (lambdas : (((Num) -> Bool) -> Real) -> Cart[Real, Multivector[N]])(g) == m"), t90))
 }
-
-///|
-let multivector_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_UNIQUE")
 
 ///|
 /// `MULTIVECTOR_UNIQUE`
 pub fn multivector_unique() -> @kernel.Thm {
-  multivector_unique_c.get()
+  thm_store.get("MULTIVECTOR_UNIQUE")
 }
 
 ///|
 /// MULTIVECTOR_ETA
 fn step_27() -> Unit raise {
   let t91 = @simp.simp_tac(@list.List([multivector_eq(), multivector_beta()]))
-  multivector_eta_c.set(@tactics.prove(@term_syntax.parse_term("lambdas((s : (Num) -> Bool) => op_dollar_dollar((m : Cart[Real, Multivector[_]]), s)) == m"), t91))
+  thm_store.set("MULTIVECTOR_ETA", @tactics.prove(@term_syntax.parse_term("lambdas((s : (Num) -> Bool) => op_dollar_dollar((m : Cart[Real, Multivector[_]]), s)) == m"), t91))
 }
-
-///|
-let multivector_eta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_ETA")
 
 ///|
 /// `MULTIVECTOR_ETA`
 pub fn multivector_eta() -> @kernel.Thm {
-  multivector_eta_c.get()
+  thm_store.get("MULTIVECTOR_ETA")
 }
 
 ///|
 /// MULTIVECTOR_ADD_COMPONENT
 fn step_28() -> Unit raise {
   let t92 = @simp.simp_tac(@list.List([sindex(), setcode_bounds(), dimindex_multivector(), @equal.gsym(@iterate.in_numseg()), @vectors.vector_add_component()]))
-  multivector_add_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x + y, s) == (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s) + (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(y, s)"), t92))
+  thm_store.set("MULTIVECTOR_ADD_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x + y, s) == (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s) + (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(y, s)"), t92))
 }
-
-///|
-let multivector_add_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_ADD_COMPONENT")
 
 ///|
 /// `MULTIVECTOR_ADD_COMPONENT`
 pub fn multivector_add_component() -> @kernel.Thm {
-  multivector_add_component_c.get()
+  thm_store.get("MULTIVECTOR_ADD_COMPONENT")
 }
 
 ///|
 /// MULTIVECTOR_MUL_COMPONENT
 fn step_29() -> Unit raise {
   let t93 = @simp.simp_tac(@list.List([sindex(), setcode_bounds(), dimindex_multivector(), @equal.gsym(@iterate.in_numseg()), @vectors.vector_mul_component()]))
-  multivector_mul_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Cart[Real, Multivector[N]], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(c, x), s) == c * (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s)"), t93))
+  thm_store.set("MULTIVECTOR_MUL_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Cart[Real, Multivector[N]], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(c, x), s) == c * (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s)"), t93))
 }
-
-///|
-let multivector_mul_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_MUL_COMPONENT")
 
 ///|
 /// `MULTIVECTOR_MUL_COMPONENT`
 pub fn multivector_mul_component() -> @kernel.Thm {
-  multivector_mul_component_c.get()
+  thm_store.get("MULTIVECTOR_MUL_COMPONENT")
 }
 
 ///|
 /// MULTIVECTOR_VEC_COMPONENT
 fn step_30() -> Unit raise {
   let t94 = @simp.simp_tac(@list.List([sindex(), setcode_bounds(), dimindex_multivector(), @equal.gsym(@iterate.in_numseg()), @vectors.vec_component()]))
-  multivector_vec_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((vec : (Num) -> Cart[Real, Multivector[N]])(k), s) == real_of_num(k)"), t94))
+  thm_store.set("MULTIVECTOR_VEC_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((vec : (Num) -> Cart[Real, Multivector[N]])(k), s) == real_of_num(k)"), t94))
 }
-
-///|
-let multivector_vec_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_VEC_COMPONENT")
 
 ///|
 /// `MULTIVECTOR_VEC_COMPONENT`
 pub fn multivector_vec_component() -> @kernel.Thm {
-  multivector_vec_component_c.get()
+  thm_store.get("MULTIVECTOR_VEC_COMPONENT")
 }
 
 ///|
 /// MULTIVECTOR_VSUM_COMPONENT
 fn step_31() -> Unit raise {
   let t95 = @simp.simp_tac(@list.List([@vectors.vsum(), sindex(), @cart.lambda_beta(), setcode_bounds(), @equal.gsym(@iterate.in_numseg()), dimindex_multivector()]))
-  multivector_vsum_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, Multivector[N]], ∀ t : (A) -> Bool, ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((vsum : ((A) -> Bool, (A) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(t, f), s) == (sum : ((A) -> Bool, (A) -> Real) -> Real)(t, (x : A) => (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(f(x), s))"), t95))
+  thm_store.set("MULTIVECTOR_VSUM_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, Multivector[N]], ∀ t : (A) -> Bool, ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((vsum : ((A) -> Bool, (A) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(t, f), s) == (sum : ((A) -> Bool, (A) -> Real) -> Real)(t, (x : A) => (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(f(x), s))"), t95))
 }
-
-///|
-let multivector_vsum_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_VSUM_COMPONENT")
 
 ///|
 /// `MULTIVECTOR_VSUM_COMPONENT`
 pub fn multivector_vsum_component() -> @kernel.Thm {
-  multivector_vsum_component_c.get()
+  thm_store.get("MULTIVECTOR_VSUM_COMPONENT")
 }
 
 ///|
 /// MULTIVECTOR_VSUM
 fn step_32() -> Unit raise {
   let t96 = @simp.simp_tac(@list.List([multivector_eq(), multivector_beta(), multivector_vsum_component()]))
-  multivector_vsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : (_) -> Bool, ∀ f : (_) -> Cart[Real, Multivector[_]], vsum(t, f) == lambdas((s : (Num) -> Bool) => sum(t, (x : _) => op_dollar_dollar(f(x), s)))"), t96))
+  thm_store.set("MULTIVECTOR_VSUM", @tactics.prove(@term_syntax.parse_term("∀ t : (_) -> Bool, ∀ f : (_) -> Cart[Real, Multivector[_]], vsum(t, f) == lambdas((s : (Num) -> Bool) => sum(t, (x : _) => op_dollar_dollar(f(x), s)))"), t96))
 }
-
-///|
-let multivector_vsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_VSUM")
 
 ///|
 /// `MULTIVECTOR_VSUM`
 pub fn multivector_vsum() -> @kernel.Thm {
-  multivector_vsum_c.get()
+  thm_store.get("MULTIVECTOR_VSUM")
 }
 
 ///|
 /// mbasis
 fn step_33() -> Unit raise {
-  mbasis_c.set(@pair.new_definition(@term_syntax.parse_term("(mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])((i : (Num) -> Bool)) == lambdas((s : (Num) -> Bool) => if i == s { real_of_num(1) } else { real_of_num(0) })")))
+  thm_store.set("mbasis", @pair.new_definition(@term_syntax.parse_term("(mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])((i : (Num) -> Bool)) == lambdas((s : (Num) -> Bool) => if i == s { real_of_num(1) } else { real_of_num(0) })")))
 }
-
-///|
-let mbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mbasis")
 
 ///|
 /// `mbasis`
 pub fn mbasis() -> @kernel.Thm {
-  mbasis_c.get()
+  thm_store.get("mbasis")
 }
 
 ///|
@@ -578,16 +491,13 @@ pub fn mbasis() -> @kernel.Thm {
 fn step_34() -> Unit raise {
   let t97 = @meson.meson_tac(@list.List([]))
   let t98 = @tactics.then_tac(@simp.simp_tac(@list.List([mbasis(), @sets.in_elim_thm(), multivector_beta()])), t97)
-  mbasis_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t), s) == (if s == t { real_of_num(1) } else { real_of_num(0) })"), t98))
+  thm_store.set("MBASIS_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t), s) == (if s == t { real_of_num(1) } else { real_of_num(0) })"), t98))
 }
-
-///|
-let mbasis_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MBASIS_COMPONENT")
 
 ///|
 /// `MBASIS_COMPONENT`
 pub fn mbasis_component() -> @kernel.Thm {
-  mbasis_component_c.get()
+  thm_store.get("MBASIS_COMPONENT")
 }
 
 ///|
@@ -595,32 +505,26 @@ pub fn mbasis_component() -> @kernel.Thm {
 fn step_35() -> Unit raise {
   let t99 = @meson.meson_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("!(real_of_num(1) == real_of_num(0))"))]))
   let t100 = @tactics.then_tac(@simp.simp_tac(@list.List([multivector_eq(), mbasis_component(), multivector_vec_component()])), t99)
-  mbasis_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s) == (vec : (Num) -> Cart[Real, Multivector[N]])(0)) == !SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"), t100))
+  thm_store.set("MBASIS_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s) == (vec : (Num) -> Cart[Real, Multivector[N]])(0)) == !SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"), t100))
 }
-
-///|
-let mbasis_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MBASIS_EQ_0")
 
 ///|
 /// `MBASIS_EQ_0`
 pub fn mbasis_eq_0() -> @kernel.Thm {
-  mbasis_eq_0_c.get()
+  thm_store.get("MBASIS_EQ_0")
 }
 
 ///|
 /// MBASIS_NONZERO
 fn step_36() -> Unit raise {
   let t101 = @simp.rewrite_tac(@list.List([mbasis_eq_0()]))
-  mbasis_nonzero_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s) == (vec : (Num) -> Cart[Real, Multivector[N]])(0))"), t101))
+  thm_store.set("MBASIS_NONZERO", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → !((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s) == (vec : (Num) -> Cart[Real, Multivector[N]])(0))"), t101))
 }
-
-///|
-let mbasis_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MBASIS_NONZERO")
 
 ///|
 /// `MBASIS_NONZERO`
 pub fn mbasis_nonzero() -> @kernel.Thm {
-  mbasis_nonzero_c.get()
+  thm_store.get("MBASIS_NONZERO")
 }
 
 ///|
@@ -642,16 +546,13 @@ fn step_37() -> Unit raise {
   }, @list.List([@theorems.eq_sym_eq()]))
   let t102 = @tactics.repeat_tac(@tactics.strip_tac)
   let t112 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([multivector_eq(), multivector_vsum_component(), multivector_mul_component(), mbasis_component()])), t102), t110), t111)
-  mbasis_expansion_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}, (s : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s))) == x"), t112))
+  thm_store.set("MBASIS_EXPANSION", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}, (s : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s))) == x"), t112))
 }
-
-///|
-let mbasis_expansion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MBASIS_EXPANSION")
 
 ///|
 /// `MBASIS_EXPANSION`
 pub fn mbasis_expansion() -> @kernel.Thm {
-  mbasis_expansion_c.get()
+  thm_store.get("MBASIS_EXPANSION")
 }
 
 ///|
@@ -672,16 +573,13 @@ fn step_38() -> Unit raise {
   }, @list.List([@equal.gsym(mbasis_expansion())]))
   let t113 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : Cart[Real, Multivector[N]])"))
   let t125 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_univ()])), t113), t117), t118), t119), t120), t121), t122), t123), t124)
-  span_mbasis_c.set(@tactics.prove(@term_syntax.parse_term("(span : ((Cart[Real, Multivector[N]]) -> Bool, Cart[Real, Multivector[N]]) -> Bool)({(mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])((s : (Num) -> Bool)) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}) == (UNIV : (Cart[Real, Multivector[N]]) -> Bool)"), t125))
+  thm_store.set("SPAN_MBASIS", @tactics.prove(@term_syntax.parse_term("(span : ((Cart[Real, Multivector[N]]) -> Bool, Cart[Real, Multivector[N]]) -> Bool)({(mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])((s : (Num) -> Bool)) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}) == (UNIV : (Cart[Real, Multivector[N]]) -> Bool)"), t125))
 }
-
-///|
-let span_mbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SPAN_MBASIS")
 
 ///|
 /// `SPAN_MBASIS`
 pub fn span_mbasis() -> @kernel.Thm {
-  span_mbasis_c.get()
+  thm_store.get("SPAN_MBASIS")
 }
 
 ///|
@@ -697,16 +595,13 @@ fn step_39() -> Unit raise {
     @tactics.then_tac(@tactics.mp_tac(th), t128)
   })
   let t134 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t129), t130), t131), t132), t133)
-  linear_eq_mbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Multivector[M]]) -> Cart[Real, N], ∀ g : (Cart[Real, Multivector[M]]) -> Cart[Real, N], ∀ s : _, (linear : ((Cart[Real, Multivector[M]]) -> Cart[Real, N]) -> Bool)(f) && (linear : ((Cart[Real, Multivector[M]]) -> Cart[Real, N]) -> Bool)(g) && (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)))) → f((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[M]])(s)) == g((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[M]])(s))) → f == g"), t134))
+  thm_store.set("LINEAR_EQ_MBASIS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Multivector[M]]) -> Cart[Real, N], ∀ g : (Cart[Real, Multivector[M]]) -> Cart[Real, N], ∀ s : _, (linear : ((Cart[Real, Multivector[M]]) -> Cart[Real, N]) -> Bool)(f) && (linear : ((Cart[Real, Multivector[M]]) -> Cart[Real, N]) -> Bool)(g) && (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)))) → f((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[M]])(s)) == g((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[M]])(s))) → f == g"), t134))
 }
-
-///|
-let linear_eq_mbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINEAR_EQ_MBASIS")
 
 ///|
 /// `LINEAR_EQ_MBASIS`
 pub fn linear_eq_mbasis() -> @kernel.Thm {
-  linear_eq_mbasis_c.get()
+  thm_store.get("LINEAR_EQ_MBASIS")
 }
 
 ///|
@@ -723,16 +618,13 @@ fn step_40() -> Unit raise {
     @tactics.then_tac(@tactics.mp_tac(th), t137)
   })
   let t144 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t138), t139), t140), t141), t142), t143)
-  bilinear_eq_mbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Multivector[M]], Cart[Real, Multivector[N]]) -> Cart[Real, P], ∀ g : (Cart[Real, Multivector[M]], Cart[Real, Multivector[N]]) -> Cart[Real, P], ∀ s : _, (bilinear : ((Cart[Real, Multivector[M]], Cart[Real, Multivector[N]]) -> Cart[Real, P]) -> Bool)(f) && (bilinear : ((Cart[Real, Multivector[M]], Cart[Real, Multivector[N]]) -> Cart[Real, P]) -> Bool)(g) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)))) && (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → f((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[M]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t)) == g((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[M]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t))) → f == g"), t144))
+  thm_store.set("BILINEAR_EQ_MBASIS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, Multivector[M]], Cart[Real, Multivector[N]]) -> Cart[Real, P], ∀ g : (Cart[Real, Multivector[M]], Cart[Real, Multivector[N]]) -> Cart[Real, P], ∀ s : _, (bilinear : ((Cart[Real, Multivector[M]], Cart[Real, Multivector[N]]) -> Cart[Real, P]) -> Bool)(f) && (bilinear : ((Cart[Real, Multivector[M]], Cart[Real, Multivector[N]]) -> Cart[Real, P]) -> Bool)(g) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)))) && (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → f((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[M]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t)) == g((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[M]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t))) → f == g"), t144))
 }
-
-///|
-let bilinear_eq_mbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_EQ_MBASIS")
 
 ///|
 /// `BILINEAR_EQ_MBASIS`
 pub fn bilinear_eq_mbasis() -> @kernel.Thm {
-  bilinear_eq_mbasis_c.get()
+  thm_store.get("BILINEAR_EQ_MBASIS")
 }
 
 ///|
@@ -742,16 +634,13 @@ fn step_41() -> Unit raise {
   let t146 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t145 = @simp.once_rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t148 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), @tactics.gen_tac), t145), t146), t147)
-  linear_property_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Cart[Real, _]) -> Bool, P(vec(0)) && (∀ x : Cart[Real, _], ∀ y : Cart[Real, _], P(x) && P(y) → P(x + y)) → (∀ f : (_) -> Cart[Real, _], ∀ s : (_) -> Bool, FINITE(s) && (∀ i : _, IN(i, s) → P(f(i))) → P(vsum(s, f)))"), t148))
+  thm_store.set("LINEAR_PROPERTY", @tactics.prove(@term_syntax.parse_term("∀ P : (Cart[Real, _]) -> Bool, P(vec(0)) && (∀ x : Cart[Real, _], ∀ y : Cart[Real, _], P(x) && P(y) → P(x + y)) → (∀ f : (_) -> Cart[Real, _], ∀ s : (_) -> Bool, FINITE(s) && (∀ i : _, IN(i, s) → P(f(i))) → P(vsum(s, f)))"), t148))
 }
-
-///|
-let linear_property_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINEAR_PROPERTY")
 
 ///|
 /// `LINEAR_PROPERTY`
 pub fn linear_property() -> @kernel.Thm {
-  linear_property_c.get()
+  thm_store.get("LINEAR_PROPERTY")
 }
 
 ///|
@@ -767,31 +656,25 @@ fn step_42() -> Unit raise {
     }
   }, @list.List([@equal.gsym(mbasis_expansion())]))
   let t156 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t152), t153), t154), t155)
-  mbasis_extension_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Cart[Real, Multivector[N]]) -> Bool, (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → P((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s))) && (∀ c : Real, ∀ x : Cart[Real, Multivector[N]], P(x) → P((op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(c, x))) && (∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], P(x) && P(y) → P(x + y)) → (∀ x : Cart[Real, Multivector[N]], P(x))"), t156))
+  thm_store.set("MBASIS_EXTENSION", @tactics.prove(@term_syntax.parse_term("∀ P : (Cart[Real, Multivector[N]]) -> Bool, (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → P((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s))) && (∀ c : Real, ∀ x : Cart[Real, Multivector[N]], P(x) → P((op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(c, x))) && (∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], P(x) && P(y) → P(x + y)) → (∀ x : Cart[Real, Multivector[N]], P(x))"), t156))
 }
-
-///|
-let mbasis_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MBASIS_EXTENSION")
 
 ///|
 /// `MBASIS_EXTENSION`
 pub fn mbasis_extension() -> @kernel.Thm {
-  mbasis_extension_c.get()
+  thm_store.get("MBASIS_EXTENSION")
 }
 
 ///|
 /// multivec
 fn step_43() -> Unit raise {
-  multivec_c.set(@pair.new_definition(@term_syntax.parse_term("(multivec : (Cart[Real, N]) -> Cart[Real, Multivector[N]])((x : Cart[Real, N])) == (vsum : ((Num) -> Bool, (Num) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((op_dollar : (Cart[Real, N], Num) -> Real)(x, i), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i})))")))
+  thm_store.set("multivec", @pair.new_definition(@term_syntax.parse_term("(multivec : (Cart[Real, N]) -> Cart[Real, Multivector[N]])((x : Cart[Real, N])) == (vsum : ((Num) -> Bool, (Num) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((op_dollar : (Cart[Real, N], Num) -> Real)(x, i), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i})))")))
 }
-
-///|
-let multivec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("multivec")
 
 ///|
 /// `multivec`
 pub fn multivec() -> @kernel.Thm {
-  multivec_c.get()
+  thm_store.get("multivec")
 }
 
 ///|
@@ -803,16 +686,13 @@ fn step_44() -> Unit {
 ///|
 /// multivector
 fn step_45() -> Unit raise {
-  multivector_c.set(@pair.new_definition(@term_syntax.parse_term("(multivector : (Num, Cart[Real, Multivector[N]]) -> Bool)((k : Num), (p : Cart[Real, Multivector[N]])) == (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && !((op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(p, s) == real_of_num(0)) → (HAS_SIZE : ((Num) -> Bool, Num) -> Bool)(s, k))")))
+  thm_store.set("multivector", @pair.new_definition(@term_syntax.parse_term("(multivector : (Num, Cart[Real, Multivector[N]]) -> Bool)((k : Num), (p : Cart[Real, Multivector[N]])) == (∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && !((op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(p, s) == real_of_num(0)) → (HAS_SIZE : ((Num) -> Bool, Num) -> Bool)(s, k))")))
 }
-
-///|
-let multivector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("multivector")
 
 ///|
 /// `multivector`
 pub fn multivector() -> @kernel.Thm {
-  multivector_c.get()
+  thm_store.get("multivector")
 }
 
 ///|
@@ -824,16 +704,13 @@ fn step_46() -> Unit {
 ///|
 /// grade
 fn step_47() -> Unit raise {
-  grade_c.set(@pair.new_definition(@term_syntax.parse_term("(grade : (Num, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((k : Num), (p : Cart[Real, Multivector[N]])) == lambdas((s : (Num) -> Bool) => if HAS_SIZE(s, k) { op_dollar_dollar(p, s) } else { real_of_num(0) })")))
+  thm_store.set("grade", @pair.new_definition(@term_syntax.parse_term("(grade : (Num, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((k : Num), (p : Cart[Real, Multivector[N]])) == lambdas((s : (Num) -> Bool) => if HAS_SIZE(s, k) { op_dollar_dollar(p, s) } else { real_of_num(0) })")))
 }
-
-///|
-let grade_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("grade")
 
 ///|
 /// `grade`
 pub fn grade() -> @kernel.Thm {
-  grade_c.get()
+  thm_store.get("grade")
 }
 
 ///|
@@ -841,63 +718,51 @@ pub fn grade() -> @kernel.Thm {
 fn step_48() -> Unit raise {
   let t157 = @meson.meson_tac(@list.List([]))
   let t158 = @tactics.then_tac(@simp.simp_tac(@list.List([multivector(), grade(), multivector_beta(), @theorems.imp_conj()])), t157)
-  multivector_grade_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ x : Cart[Real, Multivector[_]], multivector(k, grade(k, x))"), t158))
+  thm_store.set("MULTIVECTOR_GRADE", @tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ x : Cart[Real, Multivector[_]], multivector(k, grade(k, x))"), t158))
 }
-
-///|
-let multivector_grade_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIVECTOR_GRADE")
 
 ///|
 /// `MULTIVECTOR_GRADE`
 pub fn multivector_grade() -> @kernel.Thm {
-  multivector_grade_c.get()
+  thm_store.get("MULTIVECTOR_GRADE")
 }
 
 ///|
 /// GRADE_ADD
 fn step_49() -> Unit raise {
   let t159 = @tactics.then_tac(@simp.simp_tac(@list.List([grade(), multivector_eq(), multivector_add_component(), multivector_beta(), @vectors.cond_component()])), @calc_rat.real_arith_tac)
-  grade_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[_]], ∀ y : Cart[Real, Multivector[_]], ∀ k : Num, grade(k, x + y) == grade(k, x) + grade(k, y)"), t159))
+  thm_store.set("GRADE_ADD", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[_]], ∀ y : Cart[Real, Multivector[_]], ∀ k : Num, grade(k, x + y) == grade(k, x) + grade(k, y)"), t159))
 }
-
-///|
-let grade_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GRADE_ADD")
 
 ///|
 /// `GRADE_ADD`
 pub fn grade_add() -> @kernel.Thm {
-  grade_add_c.get()
+  thm_store.get("GRADE_ADD")
 }
 
 ///|
 /// GRADE_CMUL
 fn step_50() -> Unit raise {
   let t160 = @tactics.then_tac(@simp.simp_tac(@list.List([grade(), multivector_eq(), multivector_mul_component(), multivector_beta(), @vectors.cond_component()])), @calc_rat.real_arith_tac)
-  grade_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Cart[Real, Multivector[_]], ∀ k : Num, grade(k, op_pct(c, x)) == op_pct(c, grade(k, x))"), t160))
+  thm_store.set("GRADE_CMUL", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Cart[Real, Multivector[_]], ∀ k : Num, grade(k, op_pct(c, x)) == op_pct(c, grade(k, x))"), t160))
 }
-
-///|
-let grade_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GRADE_CMUL")
 
 ///|
 /// `GRADE_CMUL`
 pub fn grade_cmul() -> @kernel.Thm {
-  grade_cmul_c.get()
+  thm_store.get("GRADE_CMUL")
 }
 
 ///|
 /// Product_DEF
 fn step_51() -> Unit raise {
-  product_def_c.set(@pair.new_definition(@term_syntax.parse_term("(Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mult : ((Num) -> Bool, (Num) -> Bool) -> Real), (op : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool), (x : Cart[Real, Multivector[N]]), (y : Cart[Real, Multivector[N]])) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}, (s : (Num) -> Bool) => (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}, (t : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s) * ((op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(y, t) * mult(s, t)), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(op(s, t)))))")))
+  thm_store.set("Product_DEF", @pair.new_definition(@term_syntax.parse_term("(Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mult : ((Num) -> Bool, (Num) -> Bool) -> Real), (op : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool), (x : Cart[Real, Multivector[N]]), (y : Cart[Real, Multivector[N]])) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}, (s : (Num) -> Bool) => (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}, (t : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s) * ((op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(y, t) * mult(s, t)), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(op(s, t)))))")))
 }
-
-///|
-let product_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Product_DEF")
 
 ///|
 /// `Product_DEF`
 pub fn product_def() -> @kernel.Thm {
-  product_def_c.get()
+  thm_store.get("Product_DEF")
 }
 
 ///|
@@ -913,144 +778,117 @@ fn step_52() -> Unit raise {
   let t162 = @simp.rewrite_tac(@list.List([@vectors.vector_mul_assoc(), @real.real_mul_ac()]))
   let t161 = @simp.simp_tac(@list.List([@equal.gsym(@vectors.vsum_lmul()), multivector_mul_component()]))
   let t170 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.bilinear(), @vectors.linear(), product_def()])), t161), t162), t163), t164), t165), t168), t169), @vectors.vector_arith_tac)
-  bilinear_product_c.set(@tactics.prove(@term_syntax.parse_term("∀ mult : ((Num) -> Bool, (Num) -> Bool) -> Real, ∀ op : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, (bilinear : ((Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]) -> Bool)((Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])(mult, op))"), t170))
+  thm_store.set("BILINEAR_PRODUCT", @tactics.prove(@term_syntax.parse_term("∀ mult : ((Num) -> Bool, (Num) -> Bool) -> Real, ∀ op : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, (bilinear : ((Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]) -> Bool)((Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])(mult, op))"), t170))
 }
-
-///|
-let bilinear_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_PRODUCT")
 
 ///|
 /// `BILINEAR_PRODUCT`
 pub fn bilinear_product() -> @kernel.Thm {
-  bilinear_product_c.get()
+  thm_store.get("BILINEAR_PRODUCT")
 }
 
 ///|
 /// PRODUCT_LADD
 fn step_53() -> Unit raise {
   let t171 = @drule.match_mp(@vectors.bilinear_ladd())
-  product_ladd_c.set(t171(@bool.spec_all(bilinear_product())))
+  thm_store.set("PRODUCT_LADD", t171(@bool.spec_all(bilinear_product())))
 }
-
-///|
-let product_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_LADD")
 
 ///|
 /// `PRODUCT_LADD`
 pub fn product_ladd() -> @kernel.Thm {
-  product_ladd_c.get()
+  thm_store.get("PRODUCT_LADD")
 }
 
 ///|
 /// PRODUCT_RADD
 fn step_54() -> Unit raise {
   let t172 = @drule.match_mp(@vectors.bilinear_radd())
-  product_radd_c.set(t172(@bool.spec_all(bilinear_product())))
+  thm_store.set("PRODUCT_RADD", t172(@bool.spec_all(bilinear_product())))
 }
-
-///|
-let product_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_RADD")
 
 ///|
 /// `PRODUCT_RADD`
 pub fn product_radd() -> @kernel.Thm {
-  product_radd_c.get()
+  thm_store.get("PRODUCT_RADD")
 }
 
 ///|
 /// PRODUCT_LMUL
 fn step_55() -> Unit raise {
   let t173 = @drule.match_mp(@vectors.bilinear_lmul())
-  product_lmul_c.set(t173(@bool.spec_all(bilinear_product())))
+  thm_store.set("PRODUCT_LMUL", t173(@bool.spec_all(bilinear_product())))
 }
-
-///|
-let product_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_LMUL")
 
 ///|
 /// `PRODUCT_LMUL`
 pub fn product_lmul() -> @kernel.Thm {
-  product_lmul_c.get()
+  thm_store.get("PRODUCT_LMUL")
 }
 
 ///|
 /// PRODUCT_RMUL
 fn step_56() -> Unit raise {
   let t174 = @drule.match_mp(@vectors.bilinear_rmul())
-  product_rmul_c.set(t174(@bool.spec_all(bilinear_product())))
+  thm_store.set("PRODUCT_RMUL", t174(@bool.spec_all(bilinear_product())))
 }
-
-///|
-let product_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_RMUL")
 
 ///|
 /// `PRODUCT_RMUL`
 pub fn product_rmul() -> @kernel.Thm {
-  product_rmul_c.get()
+  thm_store.get("PRODUCT_RMUL")
 }
 
 ///|
 /// PRODUCT_LNEG
 fn step_57() -> Unit raise {
   let t175 = @drule.match_mp(@vectors.bilinear_lneg())
-  product_lneg_c.set(t175(@bool.spec_all(bilinear_product())))
+  thm_store.set("PRODUCT_LNEG", t175(@bool.spec_all(bilinear_product())))
 }
-
-///|
-let product_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_LNEG")
 
 ///|
 /// `PRODUCT_LNEG`
 pub fn product_lneg() -> @kernel.Thm {
-  product_lneg_c.get()
+  thm_store.get("PRODUCT_LNEG")
 }
 
 ///|
 /// PRODUCT_RNEG
 fn step_58() -> Unit raise {
   let t176 = @drule.match_mp(@vectors.bilinear_rneg())
-  product_rneg_c.set(t176(@bool.spec_all(bilinear_product())))
+  thm_store.set("PRODUCT_RNEG", t176(@bool.spec_all(bilinear_product())))
 }
-
-///|
-let product_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_RNEG")
 
 ///|
 /// `PRODUCT_RNEG`
 pub fn product_rneg() -> @kernel.Thm {
-  product_rneg_c.get()
+  thm_store.get("PRODUCT_RNEG")
 }
 
 ///|
 /// PRODUCT_LZERO
 fn step_59() -> Unit raise {
   let t177 = @drule.match_mp(@vectors.bilinear_lzero())
-  product_lzero_c.set(t177(@bool.spec_all(bilinear_product())))
+  thm_store.set("PRODUCT_LZERO", t177(@bool.spec_all(bilinear_product())))
 }
-
-///|
-let product_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_LZERO")
 
 ///|
 /// `PRODUCT_LZERO`
 pub fn product_lzero() -> @kernel.Thm {
-  product_lzero_c.get()
+  thm_store.get("PRODUCT_LZERO")
 }
 
 ///|
 /// PRODUCT_RZERO
 fn step_60() -> Unit raise {
   let t178 = @drule.match_mp(@vectors.bilinear_rzero())
-  product_rzero_c.set(t178(@bool.spec_all(bilinear_product())))
+  thm_store.set("PRODUCT_RZERO", t178(@bool.spec_all(bilinear_product())))
 }
-
-///|
-let product_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_RZERO")
 
 ///|
 /// `PRODUCT_RZERO`
 pub fn product_rzero() -> @kernel.Thm {
-  product_rzero_c.get()
+  thm_store.get("PRODUCT_RZERO")
 }
 
 ///|
@@ -1136,16 +974,13 @@ fn step_61() -> Unit raise {
   let t201 = @simp.simp_tac(@list.List([multivector_eq(), multivector_vsum_component(), mbasis_component(), multivector_mul_component()]))
   let t200 = @tactics.repeat_tac(@tactics.strip_tac)
   let t236 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([product_def()])), t200), t201), t203), t204), @tactics.strip_tac), t209), t213), t218), t222), t227), t230), t231), t232), @class.cond_cases_tac), t233), t234), t235)
-  product_associative_c.set(@tactics.prove(@term_syntax.parse_term("∀ op : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, ∀ mult : ((Num) -> Bool, (Num) -> Bool) -> Real, (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(op(s, t), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, op(s, op(t, u)) == op(op(s, t), u)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, mult(t, u) * mult(s, op(t, u)) == mult(s, t) * mult(op(s, t), u)) → (∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], ∀ z : Cart[Real, Multivector[N]], (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult, op, x, (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult, op, y, z)) == (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult, op, (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult, op, x, y), z))"), t236))
+  thm_store.set("PRODUCT_ASSOCIATIVE", @tactics.prove(@term_syntax.parse_term("∀ op : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, ∀ mult : ((Num) -> Bool, (Num) -> Bool) -> Real, (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(t, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(op(s, t), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, op(s, op(t, u)) == op(op(s, t), u)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ u : (Num) -> Bool, mult(t, u) * mult(s, op(t, u)) == mult(s, t) * mult(op(s, t), u)) → (∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], ∀ z : Cart[Real, Multivector[N]], (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult, op, x, (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult, op, y, z)) == (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult, op, (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult, op, x, y), z))"), t236))
 }
-
-///|
-let product_associative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_ASSOCIATIVE")
 
 ///|
 /// `PRODUCT_ASSOCIATIVE`
 pub fn product_associative() -> @kernel.Thm {
-  product_associative_c.get()
+  thm_store.get("PRODUCT_ASSOCIATIVE")
 }
 
 ///|
@@ -1157,16 +992,13 @@ fn step_62() -> Unit raise {
 ///|
 /// geom_mul
 fn step_63() -> Unit raise {
-  geom_mul_c.set(@pair.new_definition(@term_syntax.parse_term("(geom_mul : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((x : Cart[Real, Multivector[N]]), (y : Cart[Real, Multivector[N]])) == (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})), (s : (Num) -> Bool) => (t : (Num) -> Bool) => (UNION : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t), (DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(t, s)), x, y)")))
+  thm_store.set("geom_mul", @pair.new_definition(@term_syntax.parse_term("(geom_mul : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((x : Cart[Real, Multivector[N]]), (y : Cart[Real, Multivector[N]])) == (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})), (s : (Num) -> Bool) => (t : (Num) -> Bool) => (UNION : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t), (DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(t, s)), x, y)")))
 }
-
-///|
-let geom_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("geom_mul")
 
 ///|
 /// `geom_mul`
 pub fn geom_mul() -> @kernel.Thm {
-  geom_mul_c.get()
+  thm_store.get("geom_mul")
 }
 
 ///|
@@ -1174,144 +1006,117 @@ pub fn geom_mul() -> @kernel.Thm {
 fn step_64() -> Unit raise {
   let t237 = @tactics.match_accept_tac(bilinear_product())
   let t238 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@equal.gsym(@class.fun_eq_thm()), @class.eta_ax()]))(geom_mul())])), t237)
-  bilinear_geom_c.set(@tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]) -> Bool)((geom_mul : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]))"), t238))
+  thm_store.set("BILINEAR_GEOM", @tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]) -> Bool)((geom_mul : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]))"), t238))
 }
-
-///|
-let bilinear_geom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_GEOM")
 
 ///|
 /// `BILINEAR_GEOM`
 pub fn bilinear_geom() -> @kernel.Thm {
-  bilinear_geom_c.get()
+  thm_store.get("BILINEAR_GEOM")
 }
 
 ///|
 /// GEOM_LADD
 fn step_65() -> Unit raise {
   let t239 = @drule.match_mp(@vectors.bilinear_ladd())
-  geom_ladd_c.set(t239(@bool.spec_all(bilinear_geom())))
+  thm_store.set("GEOM_LADD", t239(@bool.spec_all(bilinear_geom())))
 }
-
-///|
-let geom_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_LADD")
 
 ///|
 /// `GEOM_LADD`
 pub fn geom_ladd() -> @kernel.Thm {
-  geom_ladd_c.get()
+  thm_store.get("GEOM_LADD")
 }
 
 ///|
 /// GEOM_RADD
 fn step_66() -> Unit raise {
   let t240 = @drule.match_mp(@vectors.bilinear_radd())
-  geom_radd_c.set(t240(@bool.spec_all(bilinear_geom())))
+  thm_store.set("GEOM_RADD", t240(@bool.spec_all(bilinear_geom())))
 }
-
-///|
-let geom_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_RADD")
 
 ///|
 /// `GEOM_RADD`
 pub fn geom_radd() -> @kernel.Thm {
-  geom_radd_c.get()
+  thm_store.get("GEOM_RADD")
 }
 
 ///|
 /// GEOM_LMUL
 fn step_67() -> Unit raise {
   let t241 = @drule.match_mp(@vectors.bilinear_lmul())
-  geom_lmul_c.set(t241(@bool.spec_all(bilinear_geom())))
+  thm_store.set("GEOM_LMUL", t241(@bool.spec_all(bilinear_geom())))
 }
-
-///|
-let geom_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_LMUL")
 
 ///|
 /// `GEOM_LMUL`
 pub fn geom_lmul() -> @kernel.Thm {
-  geom_lmul_c.get()
+  thm_store.get("GEOM_LMUL")
 }
 
 ///|
 /// GEOM_RMUL
 fn step_68() -> Unit raise {
   let t242 = @drule.match_mp(@vectors.bilinear_rmul())
-  geom_rmul_c.set(t242(@bool.spec_all(bilinear_geom())))
+  thm_store.set("GEOM_RMUL", t242(@bool.spec_all(bilinear_geom())))
 }
-
-///|
-let geom_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_RMUL")
 
 ///|
 /// `GEOM_RMUL`
 pub fn geom_rmul() -> @kernel.Thm {
-  geom_rmul_c.get()
+  thm_store.get("GEOM_RMUL")
 }
 
 ///|
 /// GEOM_LNEG
 fn step_69() -> Unit raise {
   let t243 = @drule.match_mp(@vectors.bilinear_lneg())
-  geom_lneg_c.set(t243(@bool.spec_all(bilinear_geom())))
+  thm_store.set("GEOM_LNEG", t243(@bool.spec_all(bilinear_geom())))
 }
-
-///|
-let geom_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_LNEG")
 
 ///|
 /// `GEOM_LNEG`
 pub fn geom_lneg() -> @kernel.Thm {
-  geom_lneg_c.get()
+  thm_store.get("GEOM_LNEG")
 }
 
 ///|
 /// GEOM_RNEG
 fn step_70() -> Unit raise {
   let t244 = @drule.match_mp(@vectors.bilinear_rneg())
-  geom_rneg_c.set(t244(@bool.spec_all(bilinear_geom())))
+  thm_store.set("GEOM_RNEG", t244(@bool.spec_all(bilinear_geom())))
 }
-
-///|
-let geom_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_RNEG")
 
 ///|
 /// `GEOM_RNEG`
 pub fn geom_rneg() -> @kernel.Thm {
-  geom_rneg_c.get()
+  thm_store.get("GEOM_RNEG")
 }
 
 ///|
 /// GEOM_LZERO
 fn step_71() -> Unit raise {
   let t245 = @drule.match_mp(@vectors.bilinear_lzero())
-  geom_lzero_c.set(t245(@bool.spec_all(bilinear_geom())))
+  thm_store.set("GEOM_LZERO", t245(@bool.spec_all(bilinear_geom())))
 }
-
-///|
-let geom_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_LZERO")
 
 ///|
 /// `GEOM_LZERO`
 pub fn geom_lzero() -> @kernel.Thm {
-  geom_lzero_c.get()
+  thm_store.get("GEOM_LZERO")
 }
 
 ///|
 /// GEOM_RZERO
 fn step_72() -> Unit raise {
   let t246 = @drule.match_mp(@vectors.bilinear_rzero())
-  geom_rzero_c.set(t246(@bool.spec_all(bilinear_geom())))
+  thm_store.set("GEOM_RZERO", t246(@bool.spec_all(bilinear_geom())))
 }
-
-///|
-let geom_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_RZERO")
 
 ///|
 /// `GEOM_RZERO`
 pub fn geom_rzero() -> @kernel.Thm {
-  geom_rzero_c.get()
+  thm_store.get("GEOM_RZERO")
 }
 
 ///|
@@ -1343,16 +1148,13 @@ fn step_73() -> Unit raise {
       @tactics.then_tac(@tactics.match_mp_tac(@theorems.eq_trans()), t260)
     })(x261)(x261)
   }), @tactics.conj_tac), t263), t264), t265), t266), t267)
-  geom_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], ∀ z : Cart[Real, Multivector[N]], geom_mul(x, geom_mul(y, z)) == geom_mul(geom_mul(x, y), z)"), t268))
+  thm_store.set("GEOM_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], ∀ z : Cart[Real, Multivector[N]], geom_mul(x, geom_mul(y, z)) == geom_mul(geom_mul(x, y), z)"), t268))
 }
-
-///|
-let geom_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_ASSOC")
 
 ///|
 /// `GEOM_ASSOC`
 pub fn geom_assoc() -> @kernel.Thm {
-  geom_assoc_c.get()
+  thm_store.get("GEOM_ASSOC")
 }
 
 ///|
@@ -1364,16 +1166,13 @@ fn step_74() -> Unit {
 ///|
 /// outer
 fn step_75() -> Unit raise {
-  outer_c.set(@pair.new_definition(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], (outer : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(x, y) == (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if !((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t) == ({} : (Num) -> Bool)) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) }, (s : (Num) -> Bool) => (t : (Num) -> Bool) => (UNION : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t), (DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(t, s)), x, y)")))
+  thm_store.set("outer", @pair.new_definition(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], (outer : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(x, y) == (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if !((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t) == ({} : (Num) -> Bool)) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) }, (s : (Num) -> Bool) => (t : (Num) -> Bool) => (UNION : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t), (DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(t, s)), x, y)")))
 }
-
-///|
-let outer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("outer")
 
 ///|
 /// `outer`
 pub fn outer() -> @kernel.Thm {
-  outer_c.get()
+  thm_store.get("outer")
 }
 
 ///|
@@ -1385,16 +1184,13 @@ fn step_76() -> Unit raise {
   let t270 = @tactics.repeat_tac(@tactics.then_tac(@tactics.ap_term_tac, @tactics.abs_tac))
   let t269 = @simp.rewrite_tac(@list.List([outer(), product_def()]))
   let t274 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t269), t270), t271), t272), t273)
-  outer_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], (outer : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(x, y) == (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if !((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t) == ({} : (Num) -> Bool)) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) }, (UNION : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool), x, y)"), t274))
+  thm_store.set("OUTER", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], (outer : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(x, y) == (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if !((INTER : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t) == ({} : (Num) -> Bool)) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) }, (UNION : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool), x, y)"), t274))
 }
-
-///|
-let outer_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER")
 
 ///|
 /// `OUTER`
 pub fn outer_v1() -> @kernel.Thm {
-  outer_v1_c.get()
+  thm_store.get("OUTER")
 }
 
 ///|
@@ -1402,144 +1198,117 @@ pub fn outer_v1() -> @kernel.Thm {
 fn step_77() -> Unit raise {
   let t275 = @tactics.match_accept_tac(bilinear_product())
   let t276 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@equal.gsym(@class.fun_eq_thm()), @class.eta_ax()]))(outer())])), t275)
-  bilinear_outer_c.set(@tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]) -> Bool)((outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]))"), t276))
+  thm_store.set("BILINEAR_OUTER", @tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]) -> Bool)((outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]))"), t276))
 }
-
-///|
-let bilinear_outer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_OUTER")
 
 ///|
 /// `BILINEAR_OUTER`
 pub fn bilinear_outer() -> @kernel.Thm {
-  bilinear_outer_c.get()
+  thm_store.get("BILINEAR_OUTER")
 }
 
 ///|
 /// OUTER_LADD
 fn step_78() -> Unit raise {
   let t277 = @drule.match_mp(@vectors.bilinear_ladd())
-  outer_ladd_c.set(t277(@bool.spec_all(bilinear_outer())))
+  thm_store.set("OUTER_LADD", t277(@bool.spec_all(bilinear_outer())))
 }
-
-///|
-let outer_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_LADD")
 
 ///|
 /// `OUTER_LADD`
 pub fn outer_ladd() -> @kernel.Thm {
-  outer_ladd_c.get()
+  thm_store.get("OUTER_LADD")
 }
 
 ///|
 /// OUTER_RADD
 fn step_79() -> Unit raise {
   let t278 = @drule.match_mp(@vectors.bilinear_radd())
-  outer_radd_c.set(t278(@bool.spec_all(bilinear_outer())))
+  thm_store.set("OUTER_RADD", t278(@bool.spec_all(bilinear_outer())))
 }
-
-///|
-let outer_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_RADD")
 
 ///|
 /// `OUTER_RADD`
 pub fn outer_radd() -> @kernel.Thm {
-  outer_radd_c.get()
+  thm_store.get("OUTER_RADD")
 }
 
 ///|
 /// OUTER_LMUL
 fn step_80() -> Unit raise {
   let t279 = @drule.match_mp(@vectors.bilinear_lmul())
-  outer_lmul_c.set(t279(@bool.spec_all(bilinear_outer())))
+  thm_store.set("OUTER_LMUL", t279(@bool.spec_all(bilinear_outer())))
 }
-
-///|
-let outer_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_LMUL")
 
 ///|
 /// `OUTER_LMUL`
 pub fn outer_lmul() -> @kernel.Thm {
-  outer_lmul_c.get()
+  thm_store.get("OUTER_LMUL")
 }
 
 ///|
 /// OUTER_RMUL
 fn step_81() -> Unit raise {
   let t280 = @drule.match_mp(@vectors.bilinear_rmul())
-  outer_rmul_c.set(t280(@bool.spec_all(bilinear_outer())))
+  thm_store.set("OUTER_RMUL", t280(@bool.spec_all(bilinear_outer())))
 }
-
-///|
-let outer_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_RMUL")
 
 ///|
 /// `OUTER_RMUL`
 pub fn outer_rmul() -> @kernel.Thm {
-  outer_rmul_c.get()
+  thm_store.get("OUTER_RMUL")
 }
 
 ///|
 /// OUTER_LNEG
 fn step_82() -> Unit raise {
   let t281 = @drule.match_mp(@vectors.bilinear_lneg())
-  outer_lneg_c.set(t281(@bool.spec_all(bilinear_outer())))
+  thm_store.set("OUTER_LNEG", t281(@bool.spec_all(bilinear_outer())))
 }
-
-///|
-let outer_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_LNEG")
 
 ///|
 /// `OUTER_LNEG`
 pub fn outer_lneg() -> @kernel.Thm {
-  outer_lneg_c.get()
+  thm_store.get("OUTER_LNEG")
 }
 
 ///|
 /// OUTER_RNEG
 fn step_83() -> Unit raise {
   let t282 = @drule.match_mp(@vectors.bilinear_rneg())
-  outer_rneg_c.set(t282(@bool.spec_all(bilinear_outer())))
+  thm_store.set("OUTER_RNEG", t282(@bool.spec_all(bilinear_outer())))
 }
-
-///|
-let outer_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_RNEG")
 
 ///|
 /// `OUTER_RNEG`
 pub fn outer_rneg() -> @kernel.Thm {
-  outer_rneg_c.get()
+  thm_store.get("OUTER_RNEG")
 }
 
 ///|
 /// OUTER_LZERO
 fn step_84() -> Unit raise {
   let t283 = @drule.match_mp(@vectors.bilinear_lzero())
-  outer_lzero_c.set(t283(@bool.spec_all(bilinear_outer())))
+  thm_store.set("OUTER_LZERO", t283(@bool.spec_all(bilinear_outer())))
 }
-
-///|
-let outer_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_LZERO")
 
 ///|
 /// `OUTER_LZERO`
 pub fn outer_lzero() -> @kernel.Thm {
-  outer_lzero_c.get()
+  thm_store.get("OUTER_LZERO")
 }
 
 ///|
 /// OUTER_RZERO
 fn step_85() -> Unit raise {
   let t284 = @drule.match_mp(@vectors.bilinear_rzero())
-  outer_rzero_c.set(t284(@bool.spec_all(bilinear_outer())))
+  thm_store.set("OUTER_RZERO", t284(@bool.spec_all(bilinear_outer())))
 }
-
-///|
-let outer_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_RZERO")
 
 ///|
 /// `OUTER_RZERO`
 pub fn outer_rzero() -> @kernel.Thm {
-  outer_rzero_c.get()
+  thm_store.get("OUTER_RZERO")
 }
 
 ///|
@@ -1561,16 +1330,13 @@ fn step_86() -> Unit raise {
   let t287 = @simp.simp_tac(@list.List([@sets.union_subset(), @sets.union_assoc(), @sets.set_rule(@term_syntax.parse_term("INTER((s : (_) -> Bool), UNION((t : (_) -> Bool), (u : (_) -> Bool))) == UNION(INTER(s, t), INTER(s, u))")), t286]))
   let t285 = @tactics.match_mp_tac(product_associative())
   let t300 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([outer_v1()])), t285), t287), t288), t289), t292), t293), t294), @tactics.ap_term_tac), t295), t296), t297), t298), t299)
-  outer_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], ∀ z : Cart[Real, Multivector[N]], outer(x, outer(y, z)) == outer(outer(x, y), z)"), t300))
+  thm_store.set("OUTER_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], ∀ z : Cart[Real, Multivector[N]], outer(x, outer(y, z)) == outer(outer(x, y), z)"), t300))
 }
-
-///|
-let outer_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_ASSOC")
 
 ///|
 /// `OUTER_ASSOC`
 pub fn outer_assoc() -> @kernel.Thm {
-  outer_assoc_c.get()
+  thm_store.get("OUTER_ASSOC")
 }
 
 ///|
@@ -1582,16 +1348,13 @@ fn step_87() -> Unit {
 ///|
 /// inner
 fn step_88() -> Unit raise {
-  inner_c.set(@pair.new_definition(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], (inner : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(x, y) == (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if s == ({} : (Num) -> Bool) || t == ({} : (Num) -> Bool) || !((DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t) == ({} : (Num) -> Bool) && !((DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(t, s) == ({} : (Num) -> Bool))) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) }, (s : (Num) -> Bool) => (t : (Num) -> Bool) => (UNION : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t), (DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(t, s)), x, y)")))
+  thm_store.set("inner", @pair.new_definition(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[N]], ∀ y : Cart[Real, Multivector[N]], (inner : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(x, y) == (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((s : (Num) -> Bool) => (t : (Num) -> Bool) => if s == ({} : (Num) -> Bool) || t == ({} : (Num) -> Bool) || !((DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t) == ({} : (Num) -> Bool) && !((DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(t, s) == ({} : (Num) -> Bool))) { real_of_num(0) } else { pow(-real_of_num(1), (CARD : (((Num, Num)) -> Bool) -> Num)({((i : Num), (j : Num)) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (IN : (Num, (Num) -> Bool) -> Bool)(i, s) && (IN : (Num, (Num) -> Bool) -> Bool)(j, t) && i > j})) }, (s : (Num) -> Bool) => (t : (Num) -> Bool) => (UNION : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)((DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(s, t), (DIFF : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool)(t, s)), x, y)")))
 }
-
-///|
-let inner_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inner")
 
 ///|
 /// `inner`
 pub fn inner() -> @kernel.Thm {
-  inner_c.get()
+  thm_store.get("inner")
 }
 
 ///|
@@ -1599,144 +1362,117 @@ pub fn inner() -> @kernel.Thm {
 fn step_89() -> Unit raise {
   let t301 = @tactics.match_accept_tac(bilinear_product())
   let t302 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@equal.gsym(@class.fun_eq_thm()), @class.eta_ax()]))(inner())])), t301)
-  bilinear_inner_c.set(@tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]) -> Bool)((inner : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]))"), t302))
+  thm_store.set("BILINEAR_INNER", @tactics.prove(@term_syntax.parse_term("(bilinear : ((Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]) -> Bool)((inner : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]))"), t302))
 }
-
-///|
-let bilinear_inner_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BILINEAR_INNER")
 
 ///|
 /// `BILINEAR_INNER`
 pub fn bilinear_inner() -> @kernel.Thm {
-  bilinear_inner_c.get()
+  thm_store.get("BILINEAR_INNER")
 }
 
 ///|
 /// INNER_LADD
 fn step_90() -> Unit raise {
   let t303 = @drule.match_mp(@vectors.bilinear_ladd())
-  inner_ladd_c.set(t303(@bool.spec_all(bilinear_inner())))
+  thm_store.set("INNER_LADD", t303(@bool.spec_all(bilinear_inner())))
 }
-
-///|
-let inner_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_LADD")
 
 ///|
 /// `INNER_LADD`
 pub fn inner_ladd() -> @kernel.Thm {
-  inner_ladd_c.get()
+  thm_store.get("INNER_LADD")
 }
 
 ///|
 /// INNER_RADD
 fn step_91() -> Unit raise {
   let t304 = @drule.match_mp(@vectors.bilinear_radd())
-  inner_radd_c.set(t304(@bool.spec_all(bilinear_inner())))
+  thm_store.set("INNER_RADD", t304(@bool.spec_all(bilinear_inner())))
 }
-
-///|
-let inner_radd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_RADD")
 
 ///|
 /// `INNER_RADD`
 pub fn inner_radd() -> @kernel.Thm {
-  inner_radd_c.get()
+  thm_store.get("INNER_RADD")
 }
 
 ///|
 /// INNER_LMUL
 fn step_92() -> Unit raise {
   let t305 = @drule.match_mp(@vectors.bilinear_lmul())
-  inner_lmul_c.set(t305(@bool.spec_all(bilinear_inner())))
+  thm_store.set("INNER_LMUL", t305(@bool.spec_all(bilinear_inner())))
 }
-
-///|
-let inner_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_LMUL")
 
 ///|
 /// `INNER_LMUL`
 pub fn inner_lmul() -> @kernel.Thm {
-  inner_lmul_c.get()
+  thm_store.get("INNER_LMUL")
 }
 
 ///|
 /// INNER_RMUL
 fn step_93() -> Unit raise {
   let t306 = @drule.match_mp(@vectors.bilinear_rmul())
-  inner_rmul_c.set(t306(@bool.spec_all(bilinear_inner())))
+  thm_store.set("INNER_RMUL", t306(@bool.spec_all(bilinear_inner())))
 }
-
-///|
-let inner_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_RMUL")
 
 ///|
 /// `INNER_RMUL`
 pub fn inner_rmul() -> @kernel.Thm {
-  inner_rmul_c.get()
+  thm_store.get("INNER_RMUL")
 }
 
 ///|
 /// INNER_LNEG
 fn step_94() -> Unit raise {
   let t307 = @drule.match_mp(@vectors.bilinear_lneg())
-  inner_lneg_c.set(t307(@bool.spec_all(bilinear_inner())))
+  thm_store.set("INNER_LNEG", t307(@bool.spec_all(bilinear_inner())))
 }
-
-///|
-let inner_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_LNEG")
 
 ///|
 /// `INNER_LNEG`
 pub fn inner_lneg() -> @kernel.Thm {
-  inner_lneg_c.get()
+  thm_store.get("INNER_LNEG")
 }
 
 ///|
 /// INNER_RNEG
 fn step_95() -> Unit raise {
   let t308 = @drule.match_mp(@vectors.bilinear_rneg())
-  inner_rneg_c.set(t308(@bool.spec_all(bilinear_inner())))
+  thm_store.set("INNER_RNEG", t308(@bool.spec_all(bilinear_inner())))
 }
-
-///|
-let inner_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_RNEG")
 
 ///|
 /// `INNER_RNEG`
 pub fn inner_rneg() -> @kernel.Thm {
-  inner_rneg_c.get()
+  thm_store.get("INNER_RNEG")
 }
 
 ///|
 /// INNER_LZERO
 fn step_96() -> Unit raise {
   let t309 = @drule.match_mp(@vectors.bilinear_lzero())
-  inner_lzero_c.set(t309(@bool.spec_all(bilinear_inner())))
+  thm_store.set("INNER_LZERO", t309(@bool.spec_all(bilinear_inner())))
 }
-
-///|
-let inner_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_LZERO")
 
 ///|
 /// `INNER_LZERO`
 pub fn inner_lzero() -> @kernel.Thm {
-  inner_lzero_c.get()
+  thm_store.get("INNER_LZERO")
 }
 
 ///|
 /// INNER_RZERO
 fn step_97() -> Unit raise {
   let t310 = @drule.match_mp(@vectors.bilinear_rzero())
-  inner_rzero_c.set(t310(@bool.spec_all(bilinear_inner())))
+  thm_store.set("INNER_RZERO", t310(@bool.spec_all(bilinear_inner())))
 }
-
-///|
-let inner_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INNER_RZERO")
 
 ///|
 /// `INNER_RZERO`
 pub fn inner_rzero() -> @kernel.Thm {
-  inner_rzero_c.get()
+  thm_store.get("INNER_RZERO")
 }
 
 ///|
@@ -1775,32 +1511,26 @@ fn step_98() -> Unit raise {
   let t312 = @simp.simp_tac(@list.List([multivector_mul_component(), mbasis_component()]))
   let t311 = @simp.rewrite_tac(@list.List([product_def()]))
   let t333 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t311), t312), t313), t332)
-  product_mbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mult : ((Num) -> Bool, (Num) -> Bool) -> Real), (op : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t)) == (if SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && SUBSET(t, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) { (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult(s, t), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(op(s, t))) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t333))
+  thm_store.set("PRODUCT_MBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mult : ((Num) -> Bool, (Num) -> Bool) -> Real), (op : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t)) == (if SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && SUBSET(t, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) { (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult(s, t), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(op(s, t))) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t333))
 }
-
-///|
-let product_mbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_MBASIS")
 
 ///|
 /// `PRODUCT_MBASIS`
 pub fn product_mbasis() -> @kernel.Thm {
-  product_mbasis_c.get()
+  thm_store.get("PRODUCT_MBASIS")
 }
 
 ///|
 /// PRODUCT_MBASIS_SING
 fn step_99() -> Unit raise {
   let t334 = @simp.rewrite_tac(@list.List([product_mbasis(), @sets.set_rule(@term_syntax.parse_term("SUBSET({(x : _)}, (s : (_) -> Bool)) == IN(x, s)"))]))
-  product_mbasis_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mult : ((Num) -> Bool, (Num) -> Bool) -> Real), (op : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({j})) == (if IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && IN(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) { (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult({i}, {j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(op({i}, {j}))) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t334))
+  thm_store.set("PRODUCT_MBASIS_SING", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (Product : (((Num) -> Bool, (Num) -> Bool) -> Real, ((Num) -> Bool, (Num) -> Bool, Num) -> Bool, Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mult : ((Num) -> Bool, (Num) -> Bool) -> Real), (op : ((Num) -> Bool, (Num) -> Bool, Num) -> Bool), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({j})) == (if IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && IN(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) { (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(mult({i}, {j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(op({i}, {j}))) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t334))
 }
-
-///|
-let product_mbasis_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_MBASIS_SING")
 
 ///|
 /// `PRODUCT_MBASIS_SING`
 pub fn product_mbasis_sing() -> @kernel.Thm {
-  product_mbasis_sing_c.get()
+  thm_store.get("PRODUCT_MBASIS_SING")
 }
 
 ///|
@@ -1811,16 +1541,13 @@ fn step_100() -> Unit raise {
   let t336 = @simp.asm_rewrite_tac(@list.List([]))
   let t335 = @simp.rewrite_tac(@list.List([geom_mul(), product_mbasis()]))
   let t339 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t335), @class.cond_cases_tac), t336), @tactics.ap_thm_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t337), t338)
-  geom_mbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (geom_mul : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t)) == (if SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && SUBSET(t, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) { (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(pow(-real_of_num(1), CARD({((i : Num), (j : Num)) | IN(i, s) && IN(j, t) && i > j})), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(UNION(DIFF(s, t), DIFF(t, s)))) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t339))
+  thm_store.set("GEOM_MBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (geom_mul : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t)) == (if SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && SUBSET(t, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) { (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(pow(-real_of_num(1), CARD({((i : Num), (j : Num)) | IN(i, s) && IN(j, t) && i > j})), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(UNION(DIFF(s, t), DIFF(t, s)))) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t339))
 }
-
-///|
-let geom_mbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MBASIS")
 
 ///|
 /// `GEOM_MBASIS`
 pub fn geom_mbasis() -> @kernel.Thm {
-  geom_mbasis_c.get()
+  thm_store.get("GEOM_MBASIS")
 }
 
 ///|
@@ -1854,16 +1581,13 @@ fn step_101() -> Unit raise {
   let t341 = @simp.asm_rewrite_tac(@list.List([@sets.in_sing()]))
   let t340 = @simp.rewrite_tac(@list.List([geom_mul(), product_mbasis_sing()]))
   let t362 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t340), @class.cond_cases_tac), t341), t345), t348), t349), t350), t352), t353), t359), t360), t361), @vectors.vector_arith_tac)
-  geom_mbasis_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (geom_mul : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({j})) == (if IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && IN(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) { if i == j { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({}) } else { if i < j { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i, j}) } else { -(mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i, j}) } } } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t362))
+  thm_store.set("GEOM_MBASIS_SING", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (geom_mul : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({j})) == (if IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && IN(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) { if i == j { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({}) } else { if i < j { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i, j}) } else { -(mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i, j}) } } } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t362))
 }
-
-///|
-let geom_mbasis_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOM_MBASIS_SING")
 
 ///|
 /// `GEOM_MBASIS_SING`
 pub fn geom_mbasis_sing() -> @kernel.Thm {
-  geom_mbasis_sing_c.get()
+  thm_store.get("GEOM_MBASIS_SING")
 }
 
 ///|
@@ -1876,16 +1600,13 @@ fn step_102() -> Unit raise {
   let t364 = @class.asm_cases_tac(@term_syntax.parse_term("INTER((s : (Num) -> Bool), (t : (Num) -> Bool)) == {}"))
   let t363 = @simp.rewrite_tac(@list.List([outer_v1(), product_mbasis()]))
   let t369 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t363), t364), t365), @class.cond_cases_tac), t366), @tactics.ap_thm_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t367), t368)
-  outer_mbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (outer : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t)) == (if SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && SUBSET(t, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && INTER(s, t) == {} { (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(pow(-real_of_num(1), CARD({((i : Num), (j : Num)) | IN(i, s) && IN(j, t) && i > j})), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(UNION(s, t))) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t369))
+  thm_store.set("OUTER_MBASIS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (outer : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(s), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(t)) == (if SUBSET(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && SUBSET(t, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && INTER(s, t) == {} { (op_pct : (Real, Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])(pow(-real_of_num(1), CARD({((i : Num), (j : Num)) | IN(i, s) && IN(j, t) && i > j})), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])(UNION(s, t))) } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t369))
 }
-
-///|
-let outer_mbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MBASIS")
 
 ///|
 /// `OUTER_MBASIS`
 pub fn outer_mbasis() -> @kernel.Thm {
-  outer_mbasis_c.get()
+  thm_store.get("OUTER_MBASIS")
 }
 
 ///|
@@ -1918,16 +1639,13 @@ fn step_103() -> Unit raise {
   let t371 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("(INTER({(i : _)}, {(j : _)}) == {}) == !(i == j)"))]))
   let t370 = @simp.rewrite_tac(@list.List([outer_v1(), product_mbasis_sing()]))
   let t391 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t370), t371), t372), t373), @class.cond_cases_tac), t374), t378), t381), t382), t388), t389), t390), @vectors.vector_arith_tac)
-  outer_mbasis_sing_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (outer : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({j})) == (if IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && IN(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && !(i == j) { if i < j { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i, j}) } else { -(mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i, j}) } } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t391))
+  thm_store.set("OUTER_MBASIS_SING", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (outer : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({j})) == (if IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && IN(j, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && !(i == j) { if i < j { (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i, j}) } else { -(mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[N]])({i, j}) } } else { (vec : (Num) -> Cart[Real, Multivector[N]])(0) })"), t391))
 }
-
-///|
-let outer_mbasis_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MBASIS_SING")
 
 ///|
 /// `OUTER_MBASIS_SING`
 pub fn outer_mbasis_sing() -> @kernel.Thm {
-  outer_mbasis_sing_c.get()
+  thm_store.get("OUTER_MBASIS_SING")
 }
 
 ///|
@@ -1945,16 +1663,13 @@ fn step_104() -> Unit raise {
   let t393 = @class.asm_cases_tac(@term_syntax.parse_term("(i : Num) == (j : Num)"))
   let t392 = @simp.rewrite_tac(@list.List([outer_mbasis_sing()]))
   let t402 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t392), t393), t394), t397), t398), @class.cond_cases_tac), t399), t400), t401)
-  outer_mbasis_skewsym_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j})) == -(outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}))"), t402))
+  thm_store.set("OUTER_MBASIS_SKEWSYM", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j})) == -(outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}))"), t402))
 }
-
-///|
-let outer_mbasis_skewsym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MBASIS_SKEWSYM")
 
 ///|
 /// `OUTER_MBASIS_SKEWSYM`
 pub fn outer_mbasis_skewsym() -> @kernel.Thm {
-  outer_mbasis_skewsym_c.get()
+  thm_store.get("OUTER_MBASIS_SKEWSYM")
 }
 
 ///|
@@ -1962,16 +1677,13 @@ pub fn outer_mbasis_skewsym() -> @kernel.Thm {
 fn step_105() -> Unit raise {
   let t403 = @tactics.match_accept_tac(outer_mbasis_skewsym())
   let t404 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@vectors.vector_arith(@term_syntax.parse_term("∀ x : Cart[Real, N], x == -x → x == vec(0)")))), t403)
-  outer_mbasis_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i})) == (vec : (Num) -> Cart[Real, Multivector[_]])(0)"), t404))
+  thm_store.set("OUTER_MBASIS_REFL", @tactics.prove(@term_syntax.parse_term("∀ i : Num, (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i})) == (vec : (Num) -> Cart[Real, Multivector[_]])(0)"), t404))
 }
-
-///|
-let outer_mbasis_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MBASIS_REFL")
 
 ///|
 /// `OUTER_MBASIS_REFL`
 pub fn outer_mbasis_refl() -> @kernel.Thm {
-  outer_mbasis_refl_c.get()
+  thm_store.get("OUTER_MBASIS_REFL")
 }
 
 ///|
@@ -1982,16 +1694,13 @@ fn step_106() -> Unit raise {
   let t406 = @simp.simp_tac(@list.List([outer_mbasis(), @sets.empty_subset(), @sets.inter_empty(), @sets.union_empty()]))
   let t405 = @simp.simp_tac(@list.List([outer_rmul(), outer_radd()]))
   let t409 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(mbasis_extension()), t405), t406), t407), t408)
-  outer_mbasis_lscalar_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[_]], outer(mbasis({}), x) == x"), t409))
+  thm_store.set("OUTER_MBASIS_LSCALAR", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[_]], outer(mbasis({}), x) == x"), t409))
 }
-
-///|
-let outer_mbasis_lscalar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MBASIS_LSCALAR")
 
 ///|
 /// `OUTER_MBASIS_LSCALAR`
 pub fn outer_mbasis_lscalar() -> @kernel.Thm {
-  outer_mbasis_lscalar_c.get()
+  thm_store.get("OUTER_MBASIS_LSCALAR")
 }
 
 ///|
@@ -2002,16 +1711,13 @@ fn step_107() -> Unit raise {
   let t411 = @simp.simp_tac(@list.List([outer_mbasis(), @sets.empty_subset(), @sets.inter_empty(), @sets.union_empty()]))
   let t410 = @simp.simp_tac(@list.List([outer_lmul(), outer_ladd()]))
   let t414 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(mbasis_extension()), t410), t411), t412), t413)
-  outer_mbasis_rscalar_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[_]], outer(x, mbasis({})) == x"), t414))
+  thm_store.set("OUTER_MBASIS_RSCALAR", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, Multivector[_]], outer(x, mbasis({})) == x"), t414))
 }
-
-///|
-let outer_mbasis_rscalar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_MBASIS_RSCALAR")
 
 ///|
 /// `OUTER_MBASIS_RSCALAR`
 pub fn outer_mbasis_rscalar() -> @kernel.Thm {
-  outer_mbasis_rscalar_c.get()
+  thm_store.get("OUTER_MBASIS_RSCALAR")
 }
 
 ///|
@@ -2035,16 +1741,13 @@ fn step_108() -> Unit raise {
   })
   let t415 = @simp.rewrite_tac(@list.List([outer_mbasis()]))
   let t429 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t415), t419), t420), t421), @class.cond_cases_tac), t422), t423), t426), t427), t428)
-  mbasis_split_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ s : (Num) -> Bool, (∀ x : Num, IN(x, s) → a < x) → (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])(INSERT(a, s)) == (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({a}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])(s))"), t429))
+  thm_store.set("MBASIS_SPLIT", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ s : (Num) -> Bool, (∀ x : Num, IN(x, s) → a < x) → (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])(INSERT(a, s)) == (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({a}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])(s))"), t429))
 }
-
-///|
-let mbasis_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MBASIS_SPLIT")
 
 ///|
 /// `MBASIS_SPLIT`
 pub fn mbasis_split() -> @kernel.Thm {
-  mbasis_split_c.get()
+  thm_store.get("MBASIS_SPLIT")
 }
 
 ///|
@@ -2169,16 +1872,13 @@ fn step_111() -> Unit raise {
   let t452 = @simp.rewrite_tac(@list.List([outer_mbasis_lscalar(), outer_mbasis_rscalar()]))
   let t451 = @simp.rewrite_tac(@list.List([outer_mbasis_refl(), outer_lzero()]))
   let t456 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([outer_assoc(), outer_lzero(), outer_rzero(), outer_ladd(), outer_radd(), outer_lmul(), outer_rmul(), outer_lzero(), outer_rzero()])), t451), t452), t454), t455)
-  outer_aci_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, Multivector[_]], ∀ y : Cart[Real, Multivector[_]], ∀ z : Cart[Real, Multivector[_]], outer(outer(x, y), z) == outer(x, outer(y, z))) && (∀ i : Num, ∀ j : Num, i > j → (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j})) == (op_pct : (Real, Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])(-real_of_num(1), (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i})))) && (∀ i : Num, ∀ j : Num, ∀ x : Cart[Real, Multivector[_]], i > j → outer(mbasis({i}), outer(mbasis({j}), x)) == op_pct(-real_of_num(1), outer(mbasis({j}), outer(mbasis({i}), x)))) && (∀ i : Num, (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i})) == (vec : (Num) -> Cart[Real, Multivector[_]])(0)) && (∀ i : Num, ∀ x : Cart[Real, Multivector[_]], outer(mbasis({i}), outer(mbasis({i}), x)) == vec(0)) && (∀ x : Cart[Real, Multivector[_]], outer(mbasis({}), x) == x) && (∀ x : Cart[Real, Multivector[_]], outer(x, mbasis({})) == x)"), t456))
+  thm_store.set("OUTER_ACI", @tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, Multivector[_]], ∀ y : Cart[Real, Multivector[_]], ∀ z : Cart[Real, Multivector[_]], outer(outer(x, y), z) == outer(x, outer(y, z))) && (∀ i : Num, ∀ j : Num, i > j → (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j})) == (op_pct : (Real, Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])(-real_of_num(1), (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({j}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i})))) && (∀ i : Num, ∀ j : Num, ∀ x : Cart[Real, Multivector[_]], i > j → outer(mbasis({i}), outer(mbasis({j}), x)) == op_pct(-real_of_num(1), outer(mbasis({j}), outer(mbasis({i}), x)))) && (∀ i : Num, (outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i}), (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({i})) == (vec : (Num) -> Cart[Real, Multivector[_]])(0)) && (∀ i : Num, ∀ x : Cart[Real, Multivector[_]], outer(mbasis({i}), outer(mbasis({i}), x)) == vec(0)) && (∀ x : Cart[Real, Multivector[_]], outer(mbasis({}), x) == x) && (∀ x : Cart[Real, Multivector[_]], outer(x, mbasis({})) == x)"), t456))
 }
-
-///|
-let outer_aci_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTER_ACI")
 
 ///|
 /// `OUTER_ACI`
 pub fn outer_aci() -> @kernel.Thm {
-  outer_aci_c.get()
+  thm_store.get("OUTER_ACI")
 }
 
 ///|
@@ -2294,16 +1994,13 @@ fn step_113() -> Unit raise {
   let t498 = @tactics.match_mp_tac(@drule.match_mp(@wf.wf_rec())(t497))
   let t496 = @simp.rewrite_tac(@list.List([@sets.infinite()]))
   let t516 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t496), t498), t499), @class.cond_cases_tac), t500), @pair.let_tac), t501), @class.cond_cases_tac), t502), @tactics.ap_term_tac), t503), t504), t505), t509), t510), t514), t515)
-  seqiterate_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ op : (_, _) -> _, ∀ f : (Num) -> _, ∃ h : ((Num) -> Bool) -> _, ∀ s : (Num) -> Bool, h(s) == (if INFINITE(s) || s == {} { neutral(op) } else { LET((i : Num) => LET_END(if s == {i} { f(i) } else { op(f(i), h(DELETE(s, i))) }), minimal((x : Num) => IN(x, s))) })"), t516))
+  thm_store.set("seqiterate_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ op : (_, _) -> _, ∀ f : (Num) -> _, ∃ h : ((Num) -> Bool) -> _, ∀ s : (Num) -> Bool, h(s) == (if INFINITE(s) || s == {} { neutral(op) } else { LET((i : Num) => LET_END(if s == {i} { f(i) } else { op(f(i), h(DELETE(s, i))) }), minimal((x : Num) => IN(x, s))) })"), t516))
 }
-
-///|
-let seqiterate_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("seqiterate_EXISTS")
 
 ///|
 /// `seqiterate_EXISTS`
 pub fn seqiterate_exists() -> @kernel.Thm {
-  seqiterate_exists_c.get()
+  thm_store.get("seqiterate_EXISTS")
 }
 
 ///|
@@ -2314,16 +2011,13 @@ fn step_114() -> Unit raise {
   let t520 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(a : A) => (b : B) => (f : (B, A) -> C)(b, a)")), t518), t519])
   let t517 = @tactics.disch_then(@tactics.choose_tac)
   let t521 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t517), t520)
-  exists_swap_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : ((B, A) -> C) -> Bool, (∃ f : (B, A) -> C, P(f)) == (∃ f : (A, B) -> C, P((b : B) => (a : A) => f(a, b)))"), t521))
+  thm_store.set("EXISTS_SWAP", @tactics.prove(@term_syntax.parse_term("∀ P : ((B, A) -> C) -> Bool, (∃ f : (B, A) -> C, P(f)) == (∃ f : (A, B) -> C, P((b : B) => (a : A) => f(a, b)))"), t521))
 }
-
-///|
-let exists_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_SWAP")
 
 ///|
 /// `EXISTS_SWAP`
 pub fn exists_swap() -> @kernel.Thm {
-  exists_swap_c.get()
+  thm_store.get("EXISTS_SWAP")
 }
 
 ///|
@@ -2332,16 +2026,13 @@ fn step_115() -> Unit raise {
   let t522 = @simp.once_rewrite_rule(@list.List([@class.skolem_thm()]))(seqiterate_exists())
   let t523 = @simp.once_rewrite_rule(@list.List([exists_swap()]))(t522)
   let t524 = @simp.rewrite_rule(@list.List([@class.skolem_thm()]))(t523)
-  seqiterate_c.set(@nums.new_specification(@list.List(["seqiterate"]))(t524))
+  thm_store.set("seqiterate", @nums.new_specification(@list.List(["seqiterate"]))(t524))
 }
-
-///|
-let seqiterate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("seqiterate")
 
 ///|
 /// `seqiterate`
 pub fn seqiterate() -> @kernel.Thm {
-  seqiterate_c.get()
+  thm_store.get("seqiterate")
 }
 
 ///|
@@ -2352,16 +2043,13 @@ fn step_116() -> Unit raise {
   let t526 = @tactics.match_mp_tac(@class.select_unique())
   let t525 = @simp.rewrite_tac(@list.List([@arith.minimal()]))
   let t529 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t525), t526), t527), t528)
-  minimal_in_insert_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ i : Num, (∀ j : Num, IN(j, s) → i < j) → minimal((j : Num) => IN(j, INSERT(i, s))) == i"), t529))
+  thm_store.set("MINIMAL_IN_INSERT", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ i : Num, (∀ j : Num, IN(j, s) → i < j) → minimal((j : Num) => IN(j, INSERT(i, s))) == i"), t529))
 }
-
-///|
-let minimal_in_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_IN_INSERT")
 
 ///|
 /// `MINIMAL_IN_INSERT`
 pub fn minimal_in_insert() -> @kernel.Thm {
-  minimal_in_insert_c.get()
+  thm_store.get("MINIMAL_IN_INSERT")
 }
 
 ///|
@@ -2384,16 +2072,13 @@ fn step_117() -> Unit raise {
     }
   }, @list.List([seqiterate()]))
   let t542 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t533), t534), t535), t539), t540), t541)
-  seqiterate_clauses_c.set(@tactics.prove(@term_syntax.parse_term("(∀ op : (_, _) -> _, ∀ f : (Num) -> _, seqiterate(op, {}, f) == neutral(op)) && (∀ op : (_, _) -> _, ∀ f : (Num) -> _, ∀ i : Num, seqiterate(op, {i}, f) == f(i)) && (∀ op : (_, _) -> _, ∀ f : (Num) -> _, ∀ i : Num, ∀ s : (Num) -> Bool, FINITE(s) && !(s == {}) && (∀ j : Num, IN(j, s) → i < j) → seqiterate(op, INSERT(i, s), f) == op(f(i), seqiterate(op, s, f)))"), t542))
+  thm_store.set("SEQITERATE_CLAUSES", @tactics.prove(@term_syntax.parse_term("(∀ op : (_, _) -> _, ∀ f : (Num) -> _, seqiterate(op, {}, f) == neutral(op)) && (∀ op : (_, _) -> _, ∀ f : (Num) -> _, ∀ i : Num, seqiterate(op, {i}, f) == f(i)) && (∀ op : (_, _) -> _, ∀ f : (Num) -> _, ∀ i : Num, ∀ s : (Num) -> Bool, FINITE(s) && !(s == {}) && (∀ j : Num, IN(j, s) → i < j) → seqiterate(op, INSERT(i, s), f) == op(f(i), seqiterate(op, s, f)))"), t542))
 }
-
-///|
-let seqiterate_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_CLAUSES")
 
 ///|
 /// `SEQITERATE_CLAUSES`
 pub fn seqiterate_clauses() -> @kernel.Thm {
-  seqiterate_clauses_c.get()
+  thm_store.get("SEQITERATE_CLAUSES")
 }
 
 ///|
@@ -2446,31 +2131,25 @@ fn step_118() -> Unit raise {
   let t544 = @simp.asm_simp_tac(@list.List([seqiterate_clauses(), @iterate.iterate_clauses()]))
   let t543 = @tactics.match_mp_tac(@sets.finite_induct_delete())
   let t577 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()])), @tactics.gen_tac), @tactics.disch_tac), @tactics.gen_tac), t543), t544), @tactics.gen_tac), @tactics.strip_tac), t551), t555), t556), t557), @tactics.strip_tac), t558), @tactics.disch_tac), t564), t565), t566), t567), t573), t574), t575), t576)
-  seqiterate_iterate_c.set(@tactics.prove(@term_syntax.parse_term("∀ op : (_, _) -> _, ∀ f : (Num) -> _, ∀ s : (Num) -> Bool, monoidal(op) && FINITE(s) → seqiterate(op, s, f) == iterate(op, s, f)"), t577))
+  thm_store.set("SEQITERATE_ITERATE", @tactics.prove(@term_syntax.parse_term("∀ op : (_, _) -> _, ∀ f : (Num) -> _, ∀ s : (Num) -> Bool, monoidal(op) && FINITE(s) → seqiterate(op, s, f) == iterate(op, s, f)"), t577))
 }
-
-///|
-let seqiterate_iterate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQITERATE_ITERATE")
 
 ///|
 /// `SEQITERATE_ITERATE`
 pub fn seqiterate_iterate() -> @kernel.Thm {
-  seqiterate_iterate_c.get()
+  thm_store.get("SEQITERATE_ITERATE")
 }
 
 ///|
 /// outermorphism
 fn step_119() -> Unit raise {
-  outermorphism_c.set(@pair.new_definition(@term_syntax.parse_term("(outermorphism : ((Cart[Real, N]) -> Cart[Real, P], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[P]])((f : (Cart[Real, N]) -> Cart[Real, P]), (x : Cart[Real, Multivector[N]])) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Multivector[P]]) -> Cart[Real, Multivector[P]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}, (s : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Multivector[P]]) -> Cart[Real, Multivector[P]])((op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s), (seqiterate : ((Cart[Real, Multivector[P]], Cart[Real, Multivector[P]]) -> Cart[Real, Multivector[P]], (Num) -> Bool, (Num) -> Cart[Real, Multivector[P]]) -> Cart[Real, Multivector[P]])((outer : (Cart[Real, Multivector[P]], Cart[Real, Multivector[P]]) -> Cart[Real, Multivector[P]]), s, (o : ((Cart[Real, P]) -> Cart[Real, Multivector[P]], (Num) -> Cart[Real, P], Num) -> Cart[Real, Multivector[P]])((multivec : (Cart[Real, P]) -> Cart[Real, Multivector[P]]), (o : ((Cart[Real, N]) -> Cart[Real, P], (Num) -> Cart[Real, N], Num) -> Cart[Real, P])(f, (basis : (Num) -> Cart[Real, N]))))))")))
+  thm_store.set("outermorphism", @pair.new_definition(@term_syntax.parse_term("(outermorphism : ((Cart[Real, N]) -> Cart[Real, P], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[P]])((f : (Cart[Real, N]) -> Cart[Real, P]), (x : Cart[Real, Multivector[N]])) == (vsum : (((Num) -> Bool) -> Bool, ((Num) -> Bool) -> Cart[Real, Multivector[P]]) -> Cart[Real, Multivector[P]])({(s : (Num) -> Bool) | (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}, (s : (Num) -> Bool) => (op_pct : (Real, Cart[Real, Multivector[P]]) -> Cart[Real, Multivector[P]])((op_dollar_dollar : (Cart[Real, Multivector[N]], (Num) -> Bool) -> Real)(x, s), (seqiterate : ((Cart[Real, Multivector[P]], Cart[Real, Multivector[P]]) -> Cart[Real, Multivector[P]], (Num) -> Bool, (Num) -> Cart[Real, Multivector[P]]) -> Cart[Real, Multivector[P]])((outer : (Cart[Real, Multivector[P]], Cart[Real, Multivector[P]]) -> Cart[Real, Multivector[P]]), s, (o : ((Cart[Real, P]) -> Cart[Real, Multivector[P]], (Num) -> Cart[Real, P], Num) -> Cart[Real, Multivector[P]])((multivec : (Cart[Real, P]) -> Cart[Real, Multivector[P]]), (o : ((Cart[Real, N]) -> Cart[Real, P], (Num) -> Cart[Real, N], Num) -> Cart[Real, P])(f, (basis : (Num) -> Cart[Real, N]))))))")))
 }
-
-///|
-let outermorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("outermorphism")
 
 ///|
 /// `outermorphism`
 pub fn outermorphism() -> @kernel.Thm {
-  outermorphism_c.get()
+  thm_store.get("outermorphism")
 }
 
 ///|
@@ -2479,16 +2158,13 @@ fn step_120() -> Unit raise {
   let t579 = @meson.meson_tac(@list.List([outer_mbasis_lscalar(), outer_mbasis_rscalar()]))
   let t578 = @tactics.match_mp_tac(@class.select_unique())
   let t580 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.neutral()])), t578), t579)
-  neutral_outer_c.set(@tactics.prove(@term_syntax.parse_term("(neutral : ((Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])) == (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({})"), t580))
+  thm_store.set("NEUTRAL_OUTER", @tactics.prove(@term_syntax.parse_term("(neutral : ((Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])((outer : (Cart[Real, Multivector[_]], Cart[Real, Multivector[_]]) -> Cart[Real, Multivector[_]])) == (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[_]])({})"), t580))
 }
-
-///|
-let neutral_outer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEUTRAL_OUTER")
 
 ///|
 /// `NEUTRAL_OUTER`
 pub fn neutral_outer() -> @kernel.Thm {
-  neutral_outer_c.get()
+  thm_store.get("NEUTRAL_OUTER")
 }
 
 ///|
@@ -2499,16 +2175,13 @@ fn step_121() -> Unit raise {
   let t582 = @simp.once_rewrite_tac(@list.List([@class.cond_rand()]))
   let t581 = @simp.simp_tac(@list.List([mbasis_component()]))
   let t585 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([outermorphism()])), t581), t582), t583), t584)
-  outermorphism_mbasis_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)))) → (outermorphism : ((Cart[Real, M]) -> Cart[Real, N], Cart[Real, Multivector[M]]) -> Cart[Real, Multivector[N]])(f, (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[M]])(s)) == (seqiterate : ((Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]], (Num) -> Bool, (Num) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((outer : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]]), s, (o : ((Cart[Real, N]) -> Cart[Real, Multivector[N]], (Num) -> Cart[Real, N], Num) -> Cart[Real, Multivector[N]])((multivec : (Cart[Real, N]) -> Cart[Real, Multivector[N]]), (o : ((Cart[Real, M]) -> Cart[Real, N], (Num) -> Cart[Real, M], Num) -> Cart[Real, N])(f, (basis : (Num) -> Cart[Real, M]))))"), t585))
+  thm_store.set("OUTERMORPHISM_MBASIS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Num) -> Bool, (SUBSET : ((Num) -> Bool, (Num) -> Bool) -> Bool)(s, op_dot_dot(1, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)))) → (outermorphism : ((Cart[Real, M]) -> Cart[Real, N], Cart[Real, Multivector[M]]) -> Cart[Real, Multivector[N]])(f, (mbasis : ((Num) -> Bool) -> Cart[Real, Multivector[M]])(s)) == (seqiterate : ((Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]], (Num) -> Bool, (Num) -> Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((outer : (Cart[Real, Multivector[N]], Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]]), s, (o : ((Cart[Real, N]) -> Cart[Real, Multivector[N]], (Num) -> Cart[Real, N], Num) -> Cart[Real, Multivector[N]])((multivec : (Cart[Real, N]) -> Cart[Real, Multivector[N]]), (o : ((Cart[Real, M]) -> Cart[Real, N], (Num) -> Cart[Real, M], Num) -> Cart[Real, N])(f, (basis : (Num) -> Cart[Real, M]))))"), t585))
 }
-
-///|
-let outermorphism_mbasis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERMORPHISM_MBASIS")
 
 ///|
 /// `OUTERMORPHISM_MBASIS`
 pub fn outermorphism_mbasis() -> @kernel.Thm {
-  outermorphism_mbasis_c.get()
+  thm_store.get("OUTERMORPHISM_MBASIS")
 }
 
 ///|
@@ -2516,31 +2189,25 @@ pub fn outermorphism_mbasis() -> @kernel.Thm {
 fn step_122() -> Unit raise {
   let t586 = @simp.rewrite_tac(@list.List([neutral_outer()]))
   let t587 = @tactics.then_tac(@simp.simp_tac(@list.List([outermorphism_mbasis(), @sets.empty_subset(), seqiterate_clauses()])), t586)
-  outermorphism_mbasis_empty_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], outermorphism(f, mbasis({})) == mbasis({})"), t587))
+  thm_store.set("OUTERMORPHISM_MBASIS_EMPTY", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], outermorphism(f, mbasis({})) == mbasis({})"), t587))
 }
-
-///|
-let outermorphism_mbasis_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTERMORPHISM_MBASIS_EMPTY")
 
 ///|
 /// `OUTERMORPHISM_MBASIS_EMPTY`
 pub fn outermorphism_mbasis_empty() -> @kernel.Thm {
-  outermorphism_mbasis_empty_c.get()
+  thm_store.get("OUTERMORPHISM_MBASIS_EMPTY")
 }
 
 ///|
 /// reversion
 fn step_123() -> Unit raise {
-  reversion_c.set(@pair.new_definition(@term_syntax.parse_term("(reversion : (Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((x : Cart[Real, Multivector[N]])) == lambdas((s : (Num) -> Bool) => pow(-real_of_num(1), DIV(CARD(s) * (CARD(s) - 1), 2)) * op_dollar_dollar(x, s))")))
+  thm_store.set("reversion", @pair.new_definition(@term_syntax.parse_term("(reversion : (Cart[Real, Multivector[N]]) -> Cart[Real, Multivector[N]])((x : Cart[Real, Multivector[N]])) == lambdas((s : (Num) -> Bool) => pow(-real_of_num(1), DIV(CARD(s) * (CARD(s) - 1), 2)) * op_dollar_dollar(x, s))")))
 }
-
-///|
-let reversion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reversion")
 
 ///|
 /// `reversion`
 pub fn reversion() -> @kernel.Thm {
-  reversion_c.get()
+  thm_store.get("reversion")
 }
 
 ///|

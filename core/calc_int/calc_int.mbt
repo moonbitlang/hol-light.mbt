@@ -1,6 +1,9 @@
 // Translated from upstream calc_int.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("calc_int")
+
+///|
 /// `is_realintconst`
 pub fn is_realintconst(x1 : @kernel.Term) -> Bool raise {
   let tm = x1
@@ -149,7 +152,7 @@ fn step_3() -> Unit raise {
   let t9 = @meson.meson_tac(
     @list.List([@realax.real_add_assoc(), @realax.real_add_sym()]),
   )
-  real_add_ac_c.set(
+  thm_store.set("REAL_ADD_AC",
     @tactics.prove(
       @term_syntax.parse_term("(m : Real) + (n : Real) == n + m && m + n + (p : Real) == m + (n + p) && m + (n + p) == n + (m + p)"),
       t9,
@@ -158,12 +161,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let real_add_ac_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_ADD_AC")
-
-///|
 /// `REAL_ADD_AC`
 pub fn real_add_ac() -> @kernel.Thm {
-  real_add_ac_c.get()
+  thm_store.get("REAL_ADD_AC")
 }
 
 ///|
@@ -172,18 +172,15 @@ fn step_4() -> Unit raise {
   let t10 = @meson.meson_tac(
     @list.List([@realax.real_add_sym(), @realax.real_add_linv()]),
   )
-  real_add_rinv_c.set(
+  thm_store.set("REAL_ADD_RINV",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, x + -x == real_of_num(0)"), t10),
   )
 }
 
 ///|
-let real_add_rinv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_ADD_RINV")
-
-///|
 /// `REAL_ADD_RINV`
 pub fn real_add_rinv() -> @kernel.Thm {
-  real_add_rinv_c.get()
+  thm_store.get("REAL_ADD_RINV")
 }
 
 ///|
@@ -282,7 +279,7 @@ fn step_5() -> Unit raise {
     ),
     t19,
   )
-  real_eq_add_lcancel_c.set(
+  thm_store.set("REAL_EQ_ADD_LCANCEL",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, (x + y == x + z) == (y == z)"),
       t20,
@@ -291,14 +288,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let real_eq_add_lcancel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_EQ_ADD_LCANCEL",
-)
-
-///|
 /// `REAL_EQ_ADD_LCANCEL`
 pub fn real_eq_add_lcancel() -> @kernel.Thm {
-  real_eq_add_lcancel_c.get()
+  thm_store.get("REAL_EQ_ADD_LCANCEL")
 }
 
 ///|
@@ -307,7 +299,7 @@ fn step_6() -> Unit raise {
   let t21 = @meson.meson_tac(
     @list.List([@realax.real_add_sym(), real_eq_add_lcancel()]),
   )
-  real_eq_add_rcancel_c.set(
+  thm_store.set("REAL_EQ_ADD_RCANCEL",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, (x + z == y + z) == (x == y)"),
       t21,
@@ -316,14 +308,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let real_eq_add_rcancel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_EQ_ADD_RCANCEL",
-)
-
-///|
 /// `REAL_EQ_ADD_RCANCEL`
 pub fn real_eq_add_rcancel() -> @kernel.Thm {
-  real_eq_add_rcancel_c.get()
+  thm_store.get("REAL_EQ_ADD_RCANCEL")
 }
 
 ///|
@@ -336,18 +323,15 @@ fn step_7() -> Unit raise {
       @realax.real_add_lid(),
     ]),
   )
-  real_mul_rzero_c.set(
+  thm_store.set("REAL_MUL_RZERO",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, x * real_of_num(0) == real_of_num(0)"), t22),
   )
 }
 
 ///|
-let real_mul_rzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MUL_RZERO")
-
-///|
 /// `REAL_MUL_RZERO`
 pub fn real_mul_rzero() -> @kernel.Thm {
-  real_mul_rzero_c.get()
+  thm_store.get("REAL_MUL_RZERO")
 }
 
 ///|
@@ -356,18 +340,15 @@ fn step_8() -> Unit raise {
   let t23 = @meson.meson_tac(
     @list.List([@realax.real_mul_sym(), real_mul_rzero()]),
   )
-  real_mul_lzero_c.set(
+  thm_store.set("REAL_MUL_LZERO",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) * x == real_of_num(0)"), t23),
   )
 }
 
 ///|
-let real_mul_lzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MUL_LZERO")
-
-///|
 /// `REAL_MUL_LZERO`
 pub fn real_mul_lzero() -> @kernel.Thm {
-  real_mul_lzero_c.get()
+  thm_store.get("REAL_MUL_LZERO")
 }
 
 ///|
@@ -381,16 +362,13 @@ fn step_9() -> Unit raise {
       @realax.real_add_linv(),
     ]),
   )
-  real_neg_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, --x == x"), t24))
+  thm_store.set("REAL_NEG_NEG", @tactics.prove(@term_syntax.parse_term("∀ x : Real, --x == x"), t24))
 }
-
-///|
-let real_neg_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_NEG_NEG")
 
 ///|
 /// `REAL_NEG_NEG`
 pub fn real_neg_neg() -> @kernel.Thm {
-  real_neg_neg_c.get()
+  thm_store.get("REAL_NEG_NEG")
 }
 
 ///|
@@ -404,18 +382,15 @@ fn step_10() -> Unit raise {
       real_mul_rzero(),
     ]),
   )
-  real_mul_rneg_c.set(
+  thm_store.set("REAL_MUL_RNEG",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x * -y == -(x * y)"), t25),
   )
 }
 
 ///|
-let real_mul_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MUL_RNEG")
-
-///|
 /// `REAL_MUL_RNEG`
 pub fn real_mul_rneg() -> @kernel.Thm {
-  real_mul_rneg_c.get()
+  thm_store.get("REAL_MUL_RNEG")
 }
 
 ///|
@@ -424,18 +399,15 @@ fn step_11() -> Unit raise {
   let t26 = @meson.meson_tac(
     @list.List([@realax.real_mul_sym(), real_mul_rneg()]),
   )
-  real_mul_lneg_c.set(
+  thm_store.set("REAL_MUL_LNEG",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, -x * y == -(x * y)"), t26),
   )
 }
 
 ///|
-let real_mul_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MUL_LNEG")
-
-///|
 /// `REAL_MUL_LNEG`
 pub fn real_mul_lneg() -> @kernel.Thm {
-  real_mul_lneg_c.get()
+  thm_store.get("REAL_MUL_LNEG")
 }
 
 ///|
@@ -466,18 +438,15 @@ fn step_12() -> Unit raise {
     ),
     t32,
   )
-  real_neg_add_c.set(
+  thm_store.set("REAL_NEG_ADD",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, -(x + y) == -x + -y"), t33),
   )
 }
 
 ///|
-let real_neg_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_NEG_ADD")
-
-///|
 /// `REAL_NEG_ADD`
 pub fn real_neg_add() -> @kernel.Thm {
-  real_neg_add_c.get()
+  thm_store.get("REAL_NEG_ADD")
 }
 
 ///|
@@ -486,16 +455,13 @@ fn step_13() -> Unit raise {
   let t34 = @meson.meson_tac(
     @list.List([@realax.real_add_sym(), @realax.real_add_lid()]),
   )
-  real_add_rid_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, x + real_of_num(0) == x"), t34))
+  thm_store.set("REAL_ADD_RID", @tactics.prove(@term_syntax.parse_term("∀ x : Real, x + real_of_num(0) == x"), t34))
 }
-
-///|
-let real_add_rid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_ADD_RID")
 
 ///|
 /// `REAL_ADD_RID`
 pub fn real_add_rid() -> @kernel.Thm {
-  real_add_rid_c.get()
+  thm_store.get("REAL_ADD_RID")
 }
 
 ///|
@@ -504,16 +470,13 @@ fn step_14() -> Unit raise {
   let t35 = @meson.meson_tac(
     @list.List([@realax.real_add_linv(), real_add_rid()]),
   )
-  real_neg_0_c.set(@tactics.prove(@term_syntax.parse_term("-real_of_num(0) == real_of_num(0)"), t35))
+  thm_store.set("REAL_NEG_0", @tactics.prove(@term_syntax.parse_term("-real_of_num(0) == real_of_num(0)"), t35))
 }
-
-///|
-let real_neg_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_NEG_0")
 
 ///|
 /// `REAL_NEG_0`
 pub fn real_neg_0() -> @kernel.Thm {
-  real_neg_0_c.get()
+  thm_store.get("REAL_NEG_0")
 }
 
 ///|
@@ -759,18 +722,15 @@ fn step_15() -> Unit raise {
     ),
     t57,
   )
-  real_le_lneg_c.set(
+  thm_store.set("REAL_LE_LNEG",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, (-x <= y) == (real_of_num(0) <= x + y)"), t58),
   )
 }
 
 ///|
-let real_le_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LE_LNEG")
-
-///|
 /// `REAL_LE_LNEG`
 pub fn real_le_lneg() -> @kernel.Thm {
-  real_le_lneg_c.get()
+  thm_store.get("REAL_LE_LNEG")
 }
 
 ///|
@@ -808,18 +768,15 @@ fn step_16() -> Unit raise {
     ),
     t68,
   )
-  real_le_neg2_c.set(
+  thm_store.set("REAL_LE_NEG2",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, (-x <= -y) == (y <= x)"), t69),
   )
 }
 
 ///|
-let real_le_neg2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LE_NEG2")
-
-///|
 /// `REAL_LE_NEG2`
 pub fn real_le_neg2() -> @kernel.Thm {
-  real_le_neg2_c.get()
+  thm_store.get("REAL_LE_NEG2")
 }
 
 ///|
@@ -884,18 +841,15 @@ fn step_17() -> Unit raise {
     ),
     t85,
   )
-  real_le_rneg_c.set(
+  thm_store.set("REAL_LE_RNEG",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x <= -y) == (x + y <= real_of_num(0))"), t86),
   )
 }
 
 ///|
-let real_le_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LE_RNEG")
-
-///|
 /// `REAL_LE_RNEG`
 pub fn real_le_rneg() -> @kernel.Thm {
-  real_le_rneg_c.get()
+  thm_store.get("REAL_LE_RNEG")
 }
 
 ///|
@@ -908,20 +862,15 @@ fn step_18() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
     t87,
   )
-  real_of_num_pow_c.set(
+  thm_store.set("REAL_OF_NUM_POW",
     @tactics.prove(@term_syntax.parse_term("∀ x : Num, ∀ n : Num, pow(real_of_num(x), n) == real_of_num(EXP(x, n))"), t88),
   )
 }
 
 ///|
-let real_of_num_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_OF_NUM_POW",
-)
-
-///|
 /// `REAL_OF_NUM_POW`
 pub fn real_of_num_pow() -> @kernel.Thm {
-  real_of_num_pow_c.get()
+  thm_store.get("REAL_OF_NUM_POW")
 }
 
 ///|
@@ -944,7 +893,7 @@ fn step_19() -> Unit raise {
     ),
     t91,
   )
-  real_pow_neg_c.set(
+  thm_store.set("REAL_POW_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ n : Num, pow(-x, n) == (if EVEN(n) { pow(x, n) } else { -pow(x, n) })"),
       t92,
@@ -953,12 +902,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let real_pow_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_POW_NEG")
-
-///|
 /// `REAL_POW_NEG`
 pub fn real_pow_neg() -> @kernel.Thm {
-  real_pow_neg_c.get()
+  thm_store.get("REAL_POW_NEG")
 }
 
 ///|
@@ -967,18 +913,15 @@ fn step_20() -> Unit raise {
   let t93 = @simp.rewrite_tac(
     @list.List([@realax.real_abs(), @realax.real_of_num_le(), @arith.le_0()]),
   )
-  real_abs_num_c.set(
+  thm_store.set("REAL_ABS_NUM",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, abs(real_of_num(n)) == real_of_num(n)"), t93),
   )
 }
 
 ///|
-let real_abs_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_ABS_NUM")
-
-///|
 /// `REAL_ABS_NUM`
 pub fn real_abs_num() -> @kernel.Thm {
-  real_abs_num_c.get()
+  thm_store.get("REAL_ABS_NUM")
 }
 
 ///|
@@ -1002,18 +945,15 @@ fn step_21() -> Unit raise {
     ),
     t94,
   )
-  real_abs_neg_c.set(
+  thm_store.set("REAL_ABS_NEG",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(-x) == abs(x)"), t95),
   )
 }
 
 ///|
-let real_abs_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_ABS_NEG")
-
-///|
 /// `REAL_ABS_NEG`
 pub fn real_abs_neg() -> @kernel.Thm {
-  real_abs_neg_c.get()
+  thm_store.get("REAL_ABS_NEG")
 }
 
 ///|

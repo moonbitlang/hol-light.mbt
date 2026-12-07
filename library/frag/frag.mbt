@@ -1,6 +1,9 @@
 // Translated from upstream Library/frag.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/frag")
+
+///|
 /// frag_tybij
 fn step_1() -> Unit raise {
   let t1 = @simp.rewrite_tac(
@@ -14,24 +17,21 @@ fn step_1() -> Unit raise {
     @term_syntax.parse_term("∃ f : (A) -> Int, FINITE({(x : A) | !(f(x) == int_of_num(0))})"),
     t2,
   )
-  frag_tybij_c.set(
+  thm_store.set("frag_tybij",
     @class.new_type_definition("frag", ("mk_frag", "dest_frag"), th),
   )
 }
 
 ///|
-let frag_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frag_tybij")
-
-///|
 /// `frag_tybij`
 pub fn frag_tybij() -> @kernel.Thm {
-  frag_tybij_c.get()
+  thm_store.get("frag_tybij")
 }
 
 ///|
 /// frag_support
 fn step_2() -> Unit raise {
-  frag_support_c.set(
+  thm_store.set("frag_support",
     @pair.new_definition(
       @term_syntax.parse_term("(frag_support : (Frag[A], A) -> Bool)((x : Frag[A])) == {(a : A) | !(dest_frag(x, a) == int_of_num(0))}"),
     ),
@@ -39,18 +39,15 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let frag_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frag_support")
-
-///|
 /// `frag_support`
 pub fn frag_support() -> @kernel.Thm {
-  frag_support_c.get()
+  thm_store.get("frag_support")
 }
 
 ///|
 /// frag_0
 fn step_3() -> Unit raise {
-  frag_0_c.set(
+  thm_store.set("frag_0",
     @pair.new_definition(
       @term_syntax.parse_term("(frag_0 : Frag[A]) == mk_frag((x : A) => int_of_num(0))"),
     ),
@@ -58,18 +55,15 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let frag_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frag_0")
-
-///|
 /// `frag_0`
 pub fn frag_0() -> @kernel.Thm {
-  frag_0_c.get()
+  thm_store.get("frag_0")
 }
 
 ///|
 /// frag_of
 fn step_4() -> Unit raise {
-  frag_of_c.set(
+  thm_store.set("frag_of",
     @pair.new_definition(
       @term_syntax.parse_term("(frag_of : (A) -> Frag[A])((c : A)) == mk_frag((a : A) => if a == c { int_of_num(1) } else { int_of_num(0) })"),
     ),
@@ -77,18 +71,15 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let frag_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frag_of")
-
-///|
 /// `frag_of`
 pub fn frag_of() -> @kernel.Thm {
-  frag_of_c.get()
+  thm_store.get("frag_of")
 }
 
 ///|
 /// frag_neg
 fn step_5() -> Unit raise {
-  frag_neg_c.set(
+  thm_store.set("frag_neg",
     @pair.new_definition(
       @term_syntax.parse_term("(frag_neg : (Frag[A]) -> Frag[A])((x : Frag[A])) == mk_frag((a : A) => -dest_frag(x, a))"),
     ),
@@ -96,18 +87,15 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let frag_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frag_neg")
-
-///|
 /// `frag_neg`
 pub fn frag_neg() -> @kernel.Thm {
-  frag_neg_c.get()
+  thm_store.get("frag_neg")
 }
 
 ///|
 /// frag_cmul
 fn step_6() -> Unit raise {
-  frag_cmul_c.set(
+  thm_store.set("frag_cmul",
     @pair.new_definition(
       @term_syntax.parse_term("(frag_cmul : (Int, Frag[A]) -> Frag[A])((c : Int), (x : Frag[A])) == mk_frag((a : A) => c * dest_frag(x, a))"),
     ),
@@ -115,18 +103,15 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let frag_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frag_cmul")
-
-///|
 /// `frag_cmul`
 pub fn frag_cmul() -> @kernel.Thm {
-  frag_cmul_c.get()
+  thm_store.get("frag_cmul")
 }
 
 ///|
 /// frag_add
 fn step_7() -> Unit raise {
-  frag_add_c.set(
+  thm_store.set("frag_add",
     @pair.new_definition(
       @term_syntax.parse_term("(frag_add : (Frag[A], Frag[A]) -> Frag[A])((x : Frag[A]), (y : Frag[A])) == mk_frag((a : A) => dest_frag(x, a) + dest_frag(y, a))"),
     ),
@@ -134,18 +119,15 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let frag_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frag_add")
-
-///|
 /// `frag_add`
 pub fn frag_add() -> @kernel.Thm {
-  frag_add_c.get()
+  thm_store.get("frag_add")
 }
 
 ///|
 /// frag_sub
 fn step_8() -> Unit raise {
-  frag_sub_c.set(
+  thm_store.set("frag_sub",
     @pair.new_definition(
       @term_syntax.parse_term("(frag_sub : (Frag[A], Frag[A]) -> Frag[A])((x : Frag[A]), (y : Frag[A])) == mk_frag((a : A) => dest_frag(x, a) - dest_frag(y, a))"),
     ),
@@ -153,19 +135,16 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let frag_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frag_sub")
-
-///|
 /// `frag_sub`
 pub fn frag_sub() -> @kernel.Thm {
-  frag_sub_c.get()
+  thm_store.get("frag_sub")
 }
 
 ///|
 /// FRAG_EQ
 fn step_9() -> Unit raise {
   let t3 = @meson.meson_tac(@list.List([frag_tybij()]))
-  frag_eq_c.set(
+  thm_store.set("FRAG_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ c1 : Frag[A], ∀ c2 : Frag[A], (c1 == c2) == (dest_frag(c1) == dest_frag(c2))"),
       t3,
@@ -174,12 +153,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let frag_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_EQ")
-
-///|
 /// `FRAG_EQ`
 pub fn frag_eq() -> @kernel.Thm {
-  frag_eq_c.get()
+  thm_store.get("FRAG_EQ")
 }
 
 ///|
@@ -194,18 +170,15 @@ fn step_10() -> Unit raise {
     ),
     t4,
   )
-  dest_frag_0_c.set(
+  thm_store.set("DEST_FRAG_0",
     @tactics.prove(@term_syntax.parse_term("dest_frag(frag_0) == ((x : A) => int_of_num(0))"), t5),
   )
 }
 
 ///|
-let dest_frag_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_FRAG_0")
-
-///|
 /// `DEST_FRAG_0`
 pub fn dest_frag_0() -> @kernel.Thm {
-  dest_frag_0_c.get()
+  thm_store.get("DEST_FRAG_0")
 }
 
 ///|
@@ -243,7 +216,7 @@ fn step_11() -> Unit raise {
     ),
     t10,
   )
-  dest_frag_of_c.set(
+  thm_store.set("DEST_FRAG_OF",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : A, dest_frag(frag_of(c)) == ((a : A) => if a == c { int_of_num(1) } else { int_of_num(0) })"),
       t11,
@@ -252,12 +225,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let dest_frag_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_FRAG_OF")
-
-///|
 /// `DEST_FRAG_OF`
 pub fn dest_frag_of() -> @kernel.Thm {
-  dest_frag_of_c.get()
+  thm_store.get("DEST_FRAG_OF")
 }
 
 ///|
@@ -274,7 +244,7 @@ fn step_12() -> Unit raise {
     ),
     t13,
   )
-  dest_frag_neg_c.set(
+  thm_store.set("DEST_FRAG_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Frag[A], dest_frag(frag_neg(x)) == ((a : A) => -dest_frag(x, a))"),
       t14,
@@ -283,12 +253,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let dest_frag_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_FRAG_NEG")
-
-///|
 /// `DEST_FRAG_NEG`
 pub fn dest_frag_neg() -> @kernel.Thm {
-  dest_frag_neg_c.get()
+  thm_store.get("DEST_FRAG_NEG")
 }
 
 ///|
@@ -323,7 +290,7 @@ fn step_13() -> Unit raise {
     ),
     t19,
   )
-  dest_frag_cmul_c.set(
+  thm_store.set("DEST_FRAG_CMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Int, ∀ x : Frag[A], dest_frag(frag_cmul(c, x)) == ((a : A) => c * dest_frag(x, a))"),
       t20,
@@ -332,12 +299,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let dest_frag_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_FRAG_CMUL")
-
-///|
 /// `DEST_FRAG_CMUL`
 pub fn dest_frag_cmul() -> @kernel.Thm {
-  dest_frag_cmul_c.get()
+  thm_store.get("DEST_FRAG_CMUL")
 }
 
 ///|
@@ -379,7 +343,7 @@ fn step_14() -> Unit raise {
     ),
     t26,
   )
-  dest_frag_add_c.set(
+  thm_store.set("DEST_FRAG_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Frag[A], ∀ y : Frag[A], dest_frag(frag_add(x, y)) == ((a : A) => dest_frag(x, a) + dest_frag(y, a))"),
       t27,
@@ -388,12 +352,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let dest_frag_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_FRAG_ADD")
-
-///|
 /// `DEST_FRAG_ADD`
 pub fn dest_frag_add() -> @kernel.Thm {
-  dest_frag_add_c.get()
+  thm_store.get("DEST_FRAG_ADD")
 }
 
 ///|
@@ -435,7 +396,7 @@ fn step_15() -> Unit raise {
     ),
     t33,
   )
-  dest_frag_sub_c.set(
+  thm_store.set("DEST_FRAG_SUB",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Frag[A], ∀ y : Frag[A], dest_frag(frag_sub(x, y)) == ((a : A) => dest_frag(x, a) - dest_frag(y, a))"),
       t34,
@@ -444,12 +405,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let dest_frag_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_FRAG_SUB")
-
-///|
 /// `DEST_FRAG_SUB`
 pub fn dest_frag_sub() -> @kernel.Thm {
-  dest_frag_sub_c.get()
+  thm_store.get("DEST_FRAG_SUB")
 }
 
 ///|
@@ -563,20 +521,15 @@ fn step_16() -> Unit raise {
     ),
     t44,
   )
-  frag_of_nonzero_c.set(
+  thm_store.set("FRAG_OF_NONZERO",
     @tactics.prove(@term_syntax.parse_term("∀ a : A, !(frag_of(a) == frag_0)"), t45),
   )
 }
 
 ///|
-let frag_of_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_OF_NONZERO",
-)
-
-///|
 /// `FRAG_OF_NONZERO`
 pub fn frag_of_nonzero() -> @kernel.Thm {
-  frag_of_nonzero_c.get()
+  thm_store.get("FRAG_OF_NONZERO")
 }
 
 ///|
@@ -696,7 +649,7 @@ fn step_18() -> Unit raise {
   let t63 = @simp.rewrite_tac(
     @list.List([frag_support(), frag_tybij(), @class.eta_ax()]),
   )
-  finite_frag_support_c.set(
+  thm_store.set("FINITE_FRAG_SUPPORT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Frag[A], FINITE(frag_support(x))"),
       t63,
@@ -705,14 +658,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let finite_frag_support_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_FRAG_SUPPORT",
-)
-
-///|
 /// `FINITE_FRAG_SUPPORT`
 pub fn finite_frag_support() -> @kernel.Thm {
-  finite_frag_support_c.get()
+  thm_store.get("FINITE_FRAG_SUPPORT")
 }
 
 ///|
@@ -721,18 +669,15 @@ fn step_19() -> Unit raise {
   let t64 = @simp.rewrite_tac(
     @list.List([frag_support(), dest_frag_0(), @sets.empty_gspec()]),
   )
-  frag_support_0_c.set(
+  thm_store.set("FRAG_SUPPORT_0",
     @tactics.prove(@term_syntax.parse_term("(frag_support : (Frag[_], _) -> Bool)((frag_0 : Frag[_])) == ({} : (_) -> Bool)"), t64),
   )
 }
 
 ///|
-let frag_support_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_SUPPORT_0")
-
-///|
 /// `FRAG_SUPPORT_0`
 pub fn frag_support_0() -> @kernel.Thm {
-  frag_support_0_c.get()
+  thm_store.get("FRAG_SUPPORT_0")
 }
 
 ///|
@@ -766,7 +711,7 @@ fn step_20() -> Unit raise {
     ),
     t69,
   )
-  frag_support_of_c.set(
+  thm_store.set("FRAG_SUPPORT_OF",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, frag_support(frag_of(a)) == {a}"),
       t70,
@@ -775,14 +720,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let frag_support_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_SUPPORT_OF",
-)
-
-///|
 /// `FRAG_SUPPORT_OF`
 pub fn frag_support_of() -> @kernel.Thm {
-  frag_support_of_c.get()
+  thm_store.get("FRAG_SUPPORT_OF")
 }
 
 ///|
@@ -791,7 +731,7 @@ fn step_21() -> Unit raise {
   let t71 = @simp.rewrite_tac(
     @list.List([frag_support(), dest_frag_neg(), @int.int_neg_eq_0()]),
   )
-  frag_support_neg_c.set(
+  thm_store.set("FRAG_SUPPORT_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Frag[A], frag_support(frag_neg(x)) == frag_support(x)"),
       t71,
@@ -800,14 +740,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let frag_support_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_SUPPORT_NEG",
-)
-
-///|
 /// `FRAG_SUPPORT_NEG`
 pub fn frag_support_neg() -> @kernel.Thm {
-  frag_support_neg_c.get()
+  thm_store.get("FRAG_SUPPORT_NEG")
 }
 
 ///|
@@ -829,7 +764,7 @@ fn step_22() -> Unit raise {
     ),
     t73,
   )
-  frag_support_cmul_c.set(
+  thm_store.set("FRAG_SUPPORT_CMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ x : Frag[A], SUBSET(frag_support(frag_cmul(a, x)), frag_support(x))"),
       t74,
@@ -838,14 +773,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let frag_support_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_SUPPORT_CMUL",
-)
-
-///|
 /// `FRAG_SUPPORT_CMUL`
 pub fn frag_support_cmul() -> @kernel.Thm {
-  frag_support_cmul_c.get()
+  thm_store.get("FRAG_SUPPORT_CMUL")
 }
 
 ///|
@@ -868,7 +798,7 @@ fn step_23() -> Unit raise {
     ),
     t76,
   )
-  frag_support_add_c.set(
+  thm_store.set("FRAG_SUPPORT_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Frag[A], ∀ y : Frag[A], SUBSET(frag_support(frag_add(x, y)), UNION(frag_support(x), frag_support(y)))"),
       t77,
@@ -877,14 +807,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let frag_support_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_SUPPORT_ADD",
-)
-
-///|
 /// `FRAG_SUPPORT_ADD`
 pub fn frag_support_add() -> @kernel.Thm {
-  frag_support_add_c.get()
+  thm_store.get("FRAG_SUPPORT_ADD")
 }
 
 ///|
@@ -907,7 +832,7 @@ fn step_24() -> Unit raise {
     ),
     t79,
   )
-  frag_support_sub_c.set(
+  thm_store.set("FRAG_SUPPORT_SUB",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Frag[A], ∀ y : Frag[A], SUBSET(frag_support(frag_sub(x, y)), UNION(frag_support(x), frag_support(y)))"),
       t80,
@@ -916,14 +841,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let frag_support_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_SUPPORT_SUB",
-)
-
-///|
 /// `FRAG_SUPPORT_SUB`
 pub fn frag_support_sub() -> @kernel.Thm {
-  frag_support_sub_c.get()
+  thm_store.get("FRAG_SUPPORT_SUB")
 }
 
 ///|
@@ -952,7 +872,7 @@ fn step_25() -> Unit raise {
     ),
     t82,
   )
-  frag_support_eq_empty_c.set(
+  thm_store.set("FRAG_SUPPORT_EQ_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Frag[A], (frag_support(c) == {}) == (c == frag_0)"),
       t83,
@@ -961,14 +881,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let frag_support_eq_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_SUPPORT_EQ_EMPTY",
-)
-
-///|
 /// `FRAG_SUPPORT_EQ_EMPTY`
 pub fn frag_support_eq_empty() -> @kernel.Thm {
-  frag_support_eq_empty_c.get()
+  thm_store.get("FRAG_SUPPORT_EQ_EMPTY")
 }
 
 ///|
@@ -980,7 +895,7 @@ fn step_26() -> Unit raise {
       @sets.set_rule(@term_syntax.parse_term("({(x : _)} == {(y : _)}) == (x == y)")),
     ]),
   )
-  frag_of_eq_c.set(
+  thm_store.set("FRAG_OF_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : A, ∀ y : A, (frag_of(x) == frag_of(y)) == (x == y)"),
       t84,
@@ -989,12 +904,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let frag_of_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_OF_EQ")
-
-///|
 /// `FRAG_OF_EQ`
 pub fn frag_of_eq() -> @kernel.Thm {
-  frag_of_eq_c.get()
+  thm_store.get("FRAG_OF_EQ")
 }
 
 ///|
@@ -1131,7 +1043,7 @@ fn step_27() -> Unit raise {
     ),
     t96,
   )
-  frag_add_eq_0_c.set(
+  thm_store.set("FRAG_ADD_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ c1 : Frag[A], ∀ c2 : Frag[A], DISJOINT(frag_support(c1), frag_support(c2)) && frag_add(c1, c2) == frag_0 → c1 == frag_0 && c2 == frag_0"),
       t97,
@@ -1140,12 +1052,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let frag_add_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_ADD_EQ_0")
-
-///|
 /// `FRAG_ADD_EQ_0`
 pub fn frag_add_eq_0() -> @kernel.Thm {
-  frag_add_eq_0_c.get()
+  thm_store.get("FRAG_ADD_EQ_0")
 }
 
 ///|
@@ -1159,20 +1068,15 @@ fn step_28() -> Unit raise {
       ),
     ]),
   )
-  neutral_frag_add_c.set(
+  thm_store.set("NEUTRAL_FRAG_ADD",
     @tactics.prove(@term_syntax.parse_term("(neutral : ((Frag[A], Frag[A]) -> Frag[A]) -> Frag[A])((frag_add : (Frag[A], Frag[A]) -> Frag[A])) == (frag_0 : Frag[A])"), t98),
   )
 }
 
 ///|
-let neutral_frag_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NEUTRAL_FRAG_ADD",
-)
-
-///|
 /// `NEUTRAL_FRAG_ADD`
 pub fn neutral_frag_add() -> @kernel.Thm {
-  neutral_frag_add_c.get()
+  thm_store.get("NEUTRAL_FRAG_ADD")
 }
 
 ///|
@@ -1183,20 +1087,15 @@ fn step_29() -> Unit raise {
     @simp.rewrite_tac(@list.List([@iterate.monoidal(), neutral_frag_add()])),
     t99,
   )
-  monoidal_frag_add_c.set(
+  thm_store.set("MONOIDAL_FRAG_ADD",
     @tactics.prove(@term_syntax.parse_term("(monoidal : ((Frag[_], Frag[_]) -> Frag[_]) -> Bool)((frag_add : (Frag[_], Frag[_]) -> Frag[_]))"), t100),
   )
 }
 
 ///|
-let monoidal_frag_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MONOIDAL_FRAG_ADD",
-)
-
-///|
 /// `MONOIDAL_FRAG_ADD`
 pub fn monoidal_frag_add() -> @kernel.Thm {
-  monoidal_frag_add_c.get()
+  thm_store.get("MONOIDAL_FRAG_ADD")
 }
 
 ///|
@@ -1291,7 +1190,7 @@ fn step_30() -> Unit raise {
     ),
     t114,
   )
-  frag_cmul_sum_c.set(
+  thm_store.set("FRAG_CMUL_SUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (B) -> Frag[A], ∀ k : (B) -> Bool, ∀ a : Int, frag_cmul(a, iterate(frag_add, k, f)) == iterate(frag_add, k, (b : B) => frag_cmul(a, f(b)))"),
       t115,
@@ -1300,12 +1199,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let frag_cmul_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_CMUL_SUM")
-
-///|
 /// `FRAG_CMUL_SUM`
 pub fn frag_cmul_sum() -> @kernel.Thm {
-  frag_cmul_sum_c.get()
+  thm_store.get("FRAG_CMUL_SUM")
 }
 
 ///|
@@ -1588,7 +1484,7 @@ fn step_31() -> Unit raise {
     ),
     t144,
   )
-  frag_support_sum_c.set(
+  thm_store.set("FRAG_SUPPORT_SUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (B) -> Frag[A], ∀ k : (B) -> Bool, SUBSET(frag_support(iterate(frag_add, k, f)), UNIONS({frag_support(f((i : B))) | IN(i, k)}))"),
       t145,
@@ -1597,20 +1493,15 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let frag_support_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_SUPPORT_SUM",
-)
-
-///|
 /// `FRAG_SUPPORT_SUM`
 pub fn frag_support_sum() -> @kernel.Thm {
-  frag_support_sum_c.get()
+  thm_store.get("FRAG_SUPPORT_SUM")
 }
 
 ///|
 /// frag_extend
 fn step_32() -> Unit raise {
-  frag_extend_c.set(
+  thm_store.set("frag_extend",
     @pair.new_definition(
       @term_syntax.parse_term("(frag_extend : ((A) -> Frag[B], Frag[A]) -> Frag[B])((f : (A) -> Frag[B]), (x : Frag[A])) == iterate(frag_add, frag_support(x), (a : A) => frag_cmul(dest_frag(x, a), f(a)))"),
     ),
@@ -1618,12 +1509,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let frag_extend_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("frag_extend")
-
-///|
 /// `frag_extend`
 pub fn frag_extend() -> @kernel.Thm {
-  frag_extend_c.get()
+  thm_store.get("frag_extend")
 }
 
 ///|
@@ -1662,7 +1550,7 @@ fn step_33() -> Unit raise {
     ),
     t151,
   )
-  frag_extend_v1_c.set(
+  thm_store.set("FRAG_EXTEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Frag[B], ∀ x : Frag[A], frag_extend(f, x) == iterate(frag_add, UNIV, (a : A) => frag_cmul(dest_frag(x, a), f(a)))"),
       t152,
@@ -1671,12 +1559,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let frag_extend_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_EXTEND")
-
-///|
 /// `FRAG_EXTEND`
 pub fn frag_extend_v1() -> @kernel.Thm {
-  frag_extend_v1_c.get()
+  thm_store.get("FRAG_EXTEND")
 }
 
 ///|
@@ -1695,7 +1580,7 @@ fn step_34() -> Unit raise {
     ),
     t154,
   )
-  frag_extend_0_c.set(
+  thm_store.set("FRAG_EXTEND_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Frag[B], frag_extend(f, frag_0) == frag_0"),
       t155,
@@ -1704,12 +1589,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let frag_extend_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_EXTEND_0")
-
-///|
 /// `FRAG_EXTEND_0`
 pub fn frag_extend_0() -> @kernel.Thm {
-  frag_extend_0_c.get()
+  thm_store.get("FRAG_EXTEND_0")
 }
 
 ///|
@@ -1735,7 +1617,7 @@ fn step_35() -> Unit raise {
     ),
     t158,
   )
-  frag_extend_of_c.set(
+  thm_store.set("FRAG_EXTEND_OF",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Frag[B], ∀ a : A, frag_extend(f, frag_of(a)) == f(a)"),
       t159,
@@ -1744,12 +1626,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let frag_extend_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_EXTEND_OF")
-
-///|
 /// `FRAG_EXTEND_OF`
 pub fn frag_extend_of() -> @kernel.Thm {
-  frag_extend_of_c.get()
+  thm_store.get("FRAG_EXTEND_OF")
 }
 
 ///|
@@ -1784,7 +1663,7 @@ fn step_36() -> Unit raise {
     ),
     t163,
   )
-  frag_extend_cmul_c.set(
+  thm_store.set("FRAG_EXTEND_CMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Frag[B], ∀ c : Int, ∀ x : Frag[A], frag_extend(f, frag_cmul(c, x)) == frag_cmul(c, frag_extend(f, x))"),
       t164,
@@ -1793,14 +1672,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let frag_extend_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_EXTEND_CMUL",
-)
-
-///|
 /// `FRAG_EXTEND_CMUL`
 pub fn frag_extend_cmul() -> @kernel.Thm {
-  frag_extend_cmul_c.get()
+  thm_store.get("FRAG_EXTEND_CMUL")
 }
 
 ///|
@@ -1815,7 +1689,7 @@ fn step_37() -> Unit raise {
     ),
     t165,
   )
-  frag_extend_neg_c.set(
+  thm_store.set("FRAG_EXTEND_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Frag[B], ∀ x : Frag[A], frag_extend(f, frag_neg(x)) == frag_neg(frag_extend(f, x))"),
       t166,
@@ -1824,14 +1698,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let frag_extend_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_EXTEND_NEG",
-)
-
-///|
 /// `FRAG_EXTEND_NEG`
 pub fn frag_extend_neg() -> @kernel.Thm {
-  frag_extend_neg_c.get()
+  thm_store.get("FRAG_EXTEND_NEG")
 }
 
 ///|
@@ -2131,7 +2000,7 @@ fn step_38() -> Unit raise {
     ),
     t194,
   )
-  frag_extend_add_c.set(
+  thm_store.set("FRAG_EXTEND_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Frag[B], ∀ x : Frag[A], ∀ y : Frag[A], frag_extend(f, frag_add(x, y)) == frag_add(frag_extend(f, x), frag_extend(f, y))"),
       t195,
@@ -2140,14 +2009,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let frag_extend_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_EXTEND_ADD",
-)
-
-///|
 /// `FRAG_EXTEND_ADD`
 pub fn frag_extend_add() -> @kernel.Thm {
-  frag_extend_add_c.get()
+  thm_store.get("FRAG_EXTEND_ADD")
 }
 
 ///|
@@ -2166,7 +2030,7 @@ fn step_39() -> Unit raise {
     ),
     t196,
   )
-  frag_extend_sub_c.set(
+  thm_store.set("FRAG_EXTEND_SUB",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Frag[B], ∀ x : Frag[A], ∀ y : Frag[A], frag_extend(f, frag_sub(x, y)) == frag_sub(frag_extend(f, x), frag_extend(f, y))"),
       t197,
@@ -2175,14 +2039,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let frag_extend_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_EXTEND_SUB",
-)
-
-///|
 /// `FRAG_EXTEND_SUB`
 pub fn frag_extend_sub() -> @kernel.Thm {
-  frag_extend_sub_c.get()
+  thm_store.get("FRAG_EXTEND_SUB")
 }
 
 ///|
@@ -2216,7 +2075,7 @@ fn step_40() -> Unit raise {
     ),
     t201,
   )
-  frag_extend_sum_c.set(
+  thm_store.set("FRAG_EXTEND_SUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Frag[B], ∀ g : (C) -> Frag[A], ∀ k : (C) -> Bool, FINITE(k) → frag_extend(f, iterate(frag_add, k, g)) == iterate(frag_add, k, o(frag_extend(f), g))"),
       t202,
@@ -2225,14 +2084,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let frag_extend_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_EXTEND_SUM",
-)
-
-///|
 /// `FRAG_EXTEND_SUM`
 pub fn frag_extend_sum() -> @kernel.Thm {
-  frag_extend_sum_c.get()
+  thm_store.get("FRAG_EXTEND_SUM")
 }
 
 ///|
@@ -2250,7 +2104,7 @@ fn step_41() -> Unit raise {
     ),
     t205,
   )
-  frag_extend_eq_c.set(
+  thm_store.set("FRAG_EXTEND_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ g : (A) -> Frag[B], ∀ h : (A) -> Frag[B], ∀ c : Frag[A], (∀ f : A, IN(f, frag_support(c)) → g(f) == h(f)) → frag_extend(g, c) == frag_extend(h, c)"),
       t206,
@@ -2259,12 +2113,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let frag_extend_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_EXTEND_EQ")
-
-///|
 /// `FRAG_EXTEND_EQ`
 pub fn frag_extend_eq() -> @kernel.Thm {
-  frag_extend_eq_c.get()
+  thm_store.get("FRAG_EXTEND_EQ")
 }
 
 ///|
@@ -2294,7 +2145,7 @@ fn step_42() -> Unit raise {
     ),
     t212,
   )
-  frag_extend_eq_0_c.set(
+  thm_store.set("FRAG_EXTEND_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Frag[B], ∀ c : Frag[A], (∀ a : A, IN(a, frag_support(c)) → f(a) == frag_0) → frag_extend(f, c) == frag_0"),
       t213,
@@ -2303,14 +2154,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let frag_extend_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_EXTEND_EQ_0",
-)
-
-///|
 /// `FRAG_EXTEND_EQ_0`
 pub fn frag_extend_eq_0() -> @kernel.Thm {
-  frag_extend_eq_0_c.get()
+  thm_store.get("FRAG_EXTEND_EQ_0")
 }
 
 ///|
@@ -2487,7 +2333,7 @@ fn step_43() -> Unit raise {
     ),
     t227,
   )
-  frag_support_frag_extend_c.set(
+  thm_store.set("FRAG_SUPPORT_FRAG_EXTEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Frag[B], ∀ c : Frag[A], SUBSET(frag_support(frag_extend(f, c)), UNIONS({frag_support(f((a : A))) | IN(a, frag_support(c))}))"),
       t228,
@@ -2496,14 +2342,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let frag_support_frag_extend_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_SUPPORT_FRAG_EXTEND",
-)
-
-///|
 /// `FRAG_SUPPORT_FRAG_EXTEND`
 pub fn frag_support_frag_extend() -> @kernel.Thm {
-  frag_support_frag_extend_c.get()
+  thm_store.get("FRAG_SUPPORT_FRAG_EXTEND")
 }
 
 ///|
@@ -2613,7 +2454,7 @@ fn step_44() -> Unit raise {
     ),
     t244,
   )
-  frag_expansion_c.set(
+  thm_store.set("FRAG_EXPANSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Frag[A], x == frag_extend(frag_of, x)"),
       t245,
@@ -2622,12 +2463,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let frag_expansion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_EXPANSION")
-
-///|
 /// `FRAG_EXPANSION`
 pub fn frag_expansion() -> @kernel.Thm {
-  frag_expansion_c.get()
+  thm_store.get("FRAG_EXPANSION")
 }
 
 ///|
@@ -2778,7 +2616,7 @@ fn step_45() -> Unit raise {
     ),
     t265,
   )
-  frag_closure_sub_cmul_c.set(
+  thm_store.set("FRAG_CLOSURE_SUB_CMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Frag[A]) -> Bool, P(frag_0) && (∀ c1 : Frag[A], ∀ c2 : Frag[A], P(c1) && P(c2) → P(frag_sub(c1, c2))) → (∀ a : Int, ∀ c : Frag[A], P(c) → P(frag_cmul(a, c)))"),
       t266,
@@ -2787,14 +2625,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let frag_closure_sub_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_CLOSURE_SUB_CMUL",
-)
-
-///|
 /// `FRAG_CLOSURE_SUB_CMUL`
 pub fn frag_closure_sub_cmul() -> @kernel.Thm {
-  frag_closure_sub_cmul_c.get()
+  thm_store.get("FRAG_CLOSURE_SUB_CMUL")
 }
 
 ///|
@@ -2926,7 +2759,7 @@ fn step_46() -> Unit raise {
     ),
     t294,
   )
-  frag_induction_c.set(
+  thm_store.set("FRAG_INDUCTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Frag[A]) -> Bool, ∀ s : (A) -> Bool, P(frag_0) && (∀ a : A, IN(a, s) → P(frag_of(a))) && (∀ c1 : Frag[A], ∀ c2 : Frag[A], P(c1) && P(c2) → P(frag_sub(c1, c2))) → (∀ c : Frag[A], SUBSET(frag_support(c), s) → P(c))"),
       t295,
@@ -2935,12 +2768,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let frag_induction_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_INDUCTION")
-
-///|
 /// `FRAG_INDUCTION`
 pub fn frag_induction() -> @kernel.Thm {
-  frag_induction_c.get()
+  thm_store.get("FRAG_INDUCTION")
 }
 
 ///|
@@ -2971,7 +2801,7 @@ fn step_47() -> Unit raise {
     ),
     t298,
   )
-  frag_extend_compose_c.set(
+  thm_store.set("FRAG_EXTEND_COMPOSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (B) -> Frag[C], ∀ g : (A) -> B, ∀ c : Frag[A], frag_extend(f, frag_extend(o(frag_of, g), c)) == frag_extend(o(f, g), c)"),
       t299,
@@ -2980,14 +2810,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let frag_extend_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FRAG_EXTEND_COMPOSE",
-)
-
-///|
 /// `FRAG_EXTEND_COMPOSE`
 pub fn frag_extend_compose() -> @kernel.Thm {
-  frag_extend_compose_c.get()
+  thm_store.get("FRAG_EXTEND_COMPOSE")
 }
 
 ///|
@@ -3346,7 +3171,7 @@ fn step_48() -> Unit raise {
     ),
     t333,
   )
-  frag_split_c.set(
+  thm_store.set("FRAG_SPLIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Frag[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(frag_support(c), UNION(s, t)) → (∃ d : Frag[A], ∃ e : Frag[A], SUBSET(frag_support(d), s) && SUBSET(frag_support(e), t) && frag_add(d, e) == c)"),
       t334,
@@ -3355,12 +3180,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let frag_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRAG_SPLIT")
-
-///|
 /// `FRAG_SPLIT`
 pub fn frag_split() -> @kernel.Thm {
-  frag_split_c.get()
+  thm_store.get("FRAG_SPLIT")
 }
 
 ///|
