@@ -24,6 +24,8 @@ pub fn real_differentiable_tac((@list.List[(String, @hol_light_kernel.Thm)], @ho
 
 pub fn real_differentiation_theorems() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
