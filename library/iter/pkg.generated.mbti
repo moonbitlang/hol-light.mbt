@@ -10,6 +10,8 @@ pub fn load() -> Unit
 
 pub fn skip_load() -> Unit
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

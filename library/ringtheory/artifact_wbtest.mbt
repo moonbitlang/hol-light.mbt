@@ -1,9 +1,6 @@
 ///|
 test "Library/ringtheory fast_load restores theorems and ring_rule" {
-  let has_rt = (@theory.lookup_artifact("Library/ringtheory") catch {
-      _ => None
-    })
-    is Some(_)
+  let has_rt = @theory.has_interface("Library/ringtheory")
   @theory.fast_load.val = true
   load()
   let trusted = @kernel.trusted_theories()

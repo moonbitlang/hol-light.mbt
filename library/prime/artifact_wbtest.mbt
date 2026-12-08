@@ -1,7 +1,6 @@
 ///|
 test "Library/prime fast_load restores theorems and conversions" {
-  let has_prime = (@theory.lookup_artifact("Library/prime") catch { _ => None })
-    is Some(_)
+  let has_prime = @theory.has_interface("Library/prime")
   @theory.fast_load.val = true
   load()
   assert_eq(

@@ -15,6 +15,8 @@ pub fn load() -> Unit
 
 pub fn skip_load() -> Unit
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn thm_list(String) -> @list.List[@hol_light_kernel.Thm]

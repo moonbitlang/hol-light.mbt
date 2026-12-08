@@ -8027,7 +8027,10 @@ fn step_57() -> Unit raise {
     @kernel.Thm,
   ) raise {
     let nty = x1104
-    let id_1 = @kernel.dest_var(@basics.genvar(@kernel.bool_ty)).0
+    let id_1 = match @theory.fresh_internal_name() {
+      Some(s) => s
+      None => @kernel.dest_var(@basics.genvar(@kernel.bool_ty)).0
+    }
     let (tycon_2, _) = @kernel.dest_type(nty)
     let (k_1, ith_1, rth) = @lib.assoc(
       tycon_2,
@@ -8542,7 +8545,10 @@ fn step_57() -> Unit raise {
         let (vs_2, bod_2) = @basics.strip_forall(tm_5)
         let rdeb = @kernel.rand(@equal.lhs(bod_2))
         let rdef = @basics.list_mk_abs(vs_2, rdeb)
-        let newname = @kernel.dest_var(@basics.genvar(@kernel.bool_ty)).0
+        let newname = match @theory.fresh_internal_name() {
+          Some(s) => s
+          None => @kernel.dest_var(@basics.genvar(@kernel.bool_ty)).0
+        }
         let def_2 = @basics.mk_eq(
           @kernel.mk_var(newname, @kernel.type_of(rdef)),
           rdef,
@@ -8722,7 +8728,10 @@ pub fn define_type_raw(
 ///|
 fn[TB] add_id_l(x1066 : TB) -> String raise {
   let _ = x1066
-  @kernel.dest_var(@basics.genvar(@kernel.bool_ty)).0
+  match @theory.fresh_internal_name() {
+    Some(s) => s
+    None => @kernel.dest_var(@basics.genvar(@kernel.bool_ty)).0
+  }
 }
 
 ///|

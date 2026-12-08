@@ -12,29 +12,27 @@ pub fn all_stores() -> Iter[(String, Store)]
 
 pub fn begin_theory(String) -> Unit
 
-pub let cache_dir : @ref.Ref[String]
-
-pub fn cache_filename(String) -> String
-
 pub fn clear_force_prove() -> Unit
 
-pub fn decode_base64(String) -> Bytes raise
-
 pub let distinctness_store : @ref.Ref[@list.List[(String, @hol_light_kernel.Thm)]]
-
-pub fn encode_base64(Bytes) -> String
 
 pub fn end_theory() -> Unit
 
 pub let export_on_load : @ref.Ref[Bool]
 
-pub fn export_theory(String) -> Bytes
+pub fn export_theory_interface(String) -> String
 
 pub let fast_load : @ref.Ref[Bool]
 
 pub fn force_prove(String) -> Unit
 
+pub fn fresh_internal_name() -> String?
+
 pub fn get_store(String) -> Store?
+
+pub fn has_interface(String) -> Bool
+
+pub fn import_interface_text(String, String, Store) -> Unit raise
 
 pub let inductive_type_store : @ref.Ref[@list.List[(String, (Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm))]]
 
@@ -42,11 +40,11 @@ pub let injectivity_store : @ref.Ref[@list.List[(String, @hol_light_kernel.Thm)]
 
 pub fn is_loading(String) -> Bool
 
-pub fn lookup_artifact(String) -> Bytes? raise
+pub fn lookup_interface(String) -> String?
 
 pub let monotonicity_theorems : @ref.Ref[@list.List[@hol_light_kernel.Thm]]
 
-pub let on_export : @ref.Ref[(String, Bytes) -> Unit]
+pub let on_export : @ref.Ref[(String, String) -> Unit]
 
 pub let on_rectype_thm : @ref.Ref[((@hol_light_kernel.Thm) -> Unit raise)?]
 
@@ -54,7 +52,7 @@ pub let quotation_trace : @ref.Ref[Array[String]?]
 
 pub fn record_quotation(String) -> Unit
 
-pub fn register_artifact(String, () -> Bytes raise) -> Unit
+pub fn register_interface(String, String) -> Unit
 
 pub fn store(String) -> Store
 
@@ -78,7 +76,7 @@ pub fn theory_trace(String) -> Array[String]
 pub struct Store {
   // private fields
 }
-pub fn Store::export_artifact(Self) -> Bytes
+pub fn Store::export_interface(Self) -> String
 pub fn Store::get(Self, String) -> @hol_light_kernel.Thm
 pub fn Store::get_list(Self, String) -> @list.List[@hol_light_kernel.Thm]
 pub fn Store::get_list_opt(Self, String) -> @list.List[@hol_light_kernel.Thm]?

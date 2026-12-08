@@ -68,6 +68,8 @@ pub fn setify_num(@list.List[@num.Num]) -> @list.List[@num.Num] raise
 
 pub fn split_factors(@num.Num, @list.List[@num.Num], @list.List[@num.Num], @num.Num) -> (@list.List[@num.Num], @list.List[@num.Num]) raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn uniq_num(@list.List[@num.Num]) -> @list.List[@num.Num] raise

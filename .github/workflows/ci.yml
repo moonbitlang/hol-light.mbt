@@ -48,14 +48,17 @@ jobs:
       - name: Check every package
         run: moon check --deny-warn -j 4
 
+      - name: Kernel encapsulation probes
+        run: sh tools/check_kernel_encapsulation.sh
+
       - name: Core tier
         run: |
           python3 tools/test_hol_notation.py
           python3 tools/test_runner_test.py
           python3 tools/test.py core --build-jobs 4 -j 4
 
-  theory-cache:
-    name: theory cache (.holthm, wasm-gc & native)
+  theory-interfaces:
+    name: theory interfaces (checked-in interface.mbt, wasm & native)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -67,25 +70,13 @@ jobs:
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- latest
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
-      - name: Restore _build/hol_cache
-        id: hol-cache
-        uses: actions/cache@v4
-        with:
-          path: _build/hol_cache
-          key: holthm-v4-${{ hashFiles('kernel/**', 'core/**', 'library/**', 'tools/gen_artifact.py') }}
-
-      - name: Build missing .holthm artifacts into _build/hol_cache
+      - name: Verify fast_load from checked-in interface.mbt on native
         run: |
-          python3 tools/gen_artifact.py --build library/prime library/grouptheory library/ringtheory
-          ls -lh _build/hol_cache/
-
-      - name: Verify fast_load on native (direct _build/hol_cache/*.holthm read)
-        run: |
+          moon test --target native library/iter/interface_wbtest.mbt -j 4
           moon test --target native library/prime/artifact_wbtest.mbt -j 4
           moon test --target native library/grouptheory/artifact_wbtest.mbt -j 4
           moon test --target native library/ringtheory/artifact_wbtest.mbt -j 4
 
-      - name: Verify fast_load on wasm-gc (gitignored build-time embed from _build/hol_cache)
+      - name: Verify from-scratch and fast_load on wasm
         run: |
-          python3 tools/gen_artifact.py --embed
-          python3 tools/test.py library/prime/artifact_wbtest.mbt library/grouptheory/artifact_wbtest.mbt library/ringtheory/artifact_wbtest.mbt --target wasm-gc --build-jobs 4 -j 3
+          python3 tools/test.py library/iter --target wasm --build-jobs 4 -j 2
