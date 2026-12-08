@@ -116,9 +116,9 @@ def run_export(
     env["PATH"] = moon_bin + ":" + env.get("PATH", "")
     try:
         t0 = time.monotonic()
-        if target == "wasm":
+        if target in ("wasm", "wasm-gc"):
             subprocess.run(
-                [moon, "test", "--target", "wasm", "--build-only", "-j", "1", pkg],
+                [moon, "test", "--target", target, "--build-only", "-j", "1", pkg],
                 cwd=ROOT,
                 env=env,
                 check=True,
@@ -129,7 +129,7 @@ def run_export(
             members = t.workspace_members()
             out_dir = Path(
                 t.artifact_dir(
-                    str(ROOT / "_build" / "wasm" / "debug" / "test"), pkg, members
+                    str(ROOT / "_build" / target / "debug" / "test"), pkg, members
                 )
             )
             wasms = list(out_dir.glob("*.whitebox_test.wasm"))
@@ -191,11 +191,12 @@ def migrate_ref_test(pkg_dir: Path) -> tuple[Path, bool]:
     pkg_name = pkg_dir.name
     theory_name = theory_name_of(pkg_dir)
     ref_file = pkg_dir / f"{pkg_name}_ref_test.mbt"
-    if ref_file.exists():
-        old_txt = ref_file.read_text()
-        m = re.search(r"// BEGIN EXTRA\n(.*?)// END EXTRA", old_txt, re.S)
-        if m and m.group(1).strip():
-            return ref_file, False
+    if not ref_file.exists():
+        return ref_file, False
+    old_txt = ref_file.read_text()
+    m = re.search(r"// BEGIN EXTRA\n(.*?)// END EXTRA", old_txt, re.S)
+    if m and m.group(1).strip():
+        return ref_file, False
     lines = [
         f"// Kernel-safety and interface-verification test for {theory_name}.",
         "",
@@ -224,7 +225,7 @@ def main():
     ap.add_argument(
         "--target",
         default="native",
-        choices=["native", "wasm"],
+        choices=["native", "wasm", "wasm-gc"],
         help="Target used to run the proof export (default: native)",
     )
     ap.add_argument(

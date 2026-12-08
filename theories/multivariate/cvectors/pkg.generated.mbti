@@ -41,6 +41,8 @@ pub fn rewrite_tacs(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String,
 
 pub fn[TA, TB] single((@list.List[TB]) -> TA raise, TB) -> TA raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn vector_map_property(@hol_light_kernel.Term, @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
