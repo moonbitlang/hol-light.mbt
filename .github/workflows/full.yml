@@ -78,7 +78,7 @@ jobs:
             while read -r id sha; do
               [ -n "$id" ] || continue
               passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?per_page=100" \
-                --jq 'any(.jobs[]; .name == "shard 1" and .conclusion == "success")') || return 1
+                --jq 'any(.jobs[]; (.name == "shard 1" or (.name | startswith("shard 1 ("))) and .conclusion == "success")') || return 1
               if [ "$passed" = true ]; then
                 echo "$sha"
                 return 0
