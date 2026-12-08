@@ -90,6 +90,8 @@ pub fn string_of_bitmatch(@hol_light_kernel.Term) -> String raise
 
 pub fn string_of_bitpat(@hol_light_kernel.Term) -> String raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn triv_choose(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise

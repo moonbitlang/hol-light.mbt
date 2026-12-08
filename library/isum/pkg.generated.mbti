@@ -12,6 +12,8 @@ pub fn int_of_real_thm(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn load() -> Unit
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
