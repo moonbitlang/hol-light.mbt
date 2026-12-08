@@ -49,8 +49,6 @@ pub fn dest_vartype(HolType) -> String raise
 
 pub fn eq_mp(Thm, Thm) -> Thm raise
 
-pub fn export_theory(String, TheoryMark, ArrayView[(String, Thm)]) -> Bytes
-
 pub fn frees(Term) -> @list.List[Term]
 
 pub fn freesin(@list.List[Term], Term) -> Bool
@@ -62,8 +60,6 @@ pub fn get_const_type(String) -> HolType raise
 pub fn get_type_arity(String) -> Int64 raise
 
 pub fn hyp(Thm) -> @list.List[Term]
-
-pub fn import_theory(Bytes) -> Map[String, Thm] raise
 
 pub fn inst(@list.List[(HolType, HolType)], Term) -> Term
 
@@ -82,8 +78,6 @@ pub fn is_type(HolType) -> Bool
 pub fn is_var(Term) -> Bool
 
 pub fn is_vartype(HolType) -> Bool
-
-pub fn mark_theory() -> TheoryMark
 
 pub fn mk_abs(Term, Term) -> Term raise
 
@@ -135,6 +129,8 @@ pub fn vfree_in(Term, Term) -> Bool
 
 pub fn vsubst(@list.List[(Term, Term)], Term) -> Term raise
 
+pub fn[T] with_trusted_import(String, (TrustedImporter) -> T raise) -> T raise
+
 // Errors
 
 // Types and methods
@@ -158,16 +154,19 @@ pub impl Compare for Term
 pub impl Eq for Term
 pub impl Hash for Term
 
-pub struct TheoryMark {
-  // private fields
-}
-
 #derive(Eq, @debug.Debug)
 pub struct Thm {
   // private fields
 }
 pub impl Compare for Thm
 pub impl Hash for Thm
+
+pub struct TrustedImporter {
+  // private fields
+}
+pub fn TrustedImporter::add_axiom(Self, Term) -> Unit raise
+pub fn TrustedImporter::add_definition(Self, Term) -> Unit raise
+pub fn TrustedImporter::mk_thm(Self, ArrayView[Term], Term) -> Thm raise
 
 // Type aliases
 

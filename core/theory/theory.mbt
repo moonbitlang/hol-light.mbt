@@ -81,6 +81,39 @@ pub fn theory_trace(name : String) -> Array[String] {
 }
 
 ///|
+let internal_name_counters : Map[String, Int32] = Map([])
+
+///|
+fn theory_slug(name : String) -> String {
+  let out = StringBuilder(capacity=name.length())
+  for c in name {
+    if c is ('a'..<='z') || c is ('A'..<='Z') || c is ('0'..<='9') || c == '_' {
+      out.write_char(c)
+    } else {
+      out.write_char('_')
+    }
+  }
+  out.to_string()
+}
+
+///|
+/// Return a deterministic, theory-scoped internal name (`_g_<theory>_<seq>`)
+/// while loading a non-core theory, or `None` for core theories / outside any
+/// theory load (so core reference tests keep their original `genvar` sequence).
+pub fn fresh_internal_name() -> String? {
+  if loading_theories.is_empty() {
+    return None
+  }
+  let name = loading_theories[loading_theories.length() - 1].0
+  if !name.contains("/") {
+    return None
+  }
+  let seq = internal_name_counters.get(name).unwrap_or(0) + 1
+  internal_name_counters[name] = seq
+  Some("_g_" + theory_slug(name) + "_" + seq.to_string())
+}
+
+///|
 /// Record `s` in the quotation traces: each front end of terms calls it
 /// with what it reads (types prefixed with `:`).
 pub fn record_quotation(s : String) -> Unit {

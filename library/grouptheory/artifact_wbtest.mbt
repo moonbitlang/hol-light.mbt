@@ -1,11 +1,7 @@
 ///|
 test "Library/grouptheory fast_load restores theorems, lists, and tactics" {
-  let has_gt = (@theory.lookup_artifact("Library/grouptheory") catch {
-      _ => None
-    })
-    is Some(_)
-  let has_prime = (@theory.lookup_artifact("Library/prime") catch { _ => None })
-    is Some(_)
+  let has_gt = @theory.has_interface("Library/grouptheory")
+  let has_prime = @theory.has_interface("Library/prime")
   @theory.fast_load.val = true
   load()
   let trusted = @kernel.trusted_theories()

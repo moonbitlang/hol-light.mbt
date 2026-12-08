@@ -49,5 +49,6 @@ run_probe "construct HolType" 'pub fn f() -> @kernel.HolType { @kernel.Tyvar("A"
 run_probe "construct Thm" 'pub fn f(t : @kernel.Term) -> @kernel.Thm { { hyps: @list.empty(), concl: t } }' 4036,4033
 run_probe "update Thm" 'pub fn f(th : @kernel.Thm, t : @kernel.Term) -> @kernel.Thm { { ..th, concl: t } }' 4036,4033
 run_probe "read private field" 'pub fn f(th : @kernel.Thm) -> @kernel.Term { th.concl }' 4091
+run_probe "construct TrustedImporter" 'pub fn f() -> @kernel.TrustedImporter { { active: true } }' 4036,4033
 rm -rf "$probe_dir"
 exit $status
