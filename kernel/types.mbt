@@ -9,22 +9,49 @@
 ///|
 /// HOL types. Read-only outside this package: they can be inspected by
 /// pattern matching but only constructed through `mk_type`/`mk_vartype`.
-#derive(Eq, Debug)
+#derive(Debug)
 pub enum HolType {
   Tyvar(String)
   Tyapp(String, @list.List[HolType])
 }
 
 ///|
+/// Structural equality, with a fast path for physically equal values (as
+/// OCaml's `compare` has): types and terms share most of their subterms.
+pub impl Eq for HolType with fn equal(self, other) {
+  if physical_equal(self, other) {
+    return true
+  }
+  match (self, other) {
+    (Tyvar(s), Tyvar(t)) => s == t
+    (Tyapp(s, l), Tyapp(t, m)) => s == t && l == m
+    _ => false
+  }
+}
+
+///|
 /// HOL terms. Read-only outside this package: they can be inspected by
 /// pattern matching but only constructed through the `mk_*` functions,
 /// which guarantee well-typedness.
-#derive(Eq, Debug)
+#derive(Debug)
 pub enum Term {
   Var(String, HolType)
   Const(String, HolType)
   Comb(Term, Term)
   Abs(Term, Term)
+}
+
+///|
+/// Structural equality, with a fast path for physically equal terms.
+pub impl Eq for Term with fn equal(self, other) {
+  if physical_equal(self, other) {
+    return true
+  }
+  match (self, other) {
+    (Var(x, a), Var(y, b)) | (Const(x, a), Const(y, b)) => x == y && a == b
+    (Comb(f, x), Comb(g, y)) | (Abs(f, x), Abs(g, y)) => f == g && x == y
+    _ => false
+  }
 }
 
 ///|
