@@ -14,6 +14,12 @@ on:
       shards:
         description: "Machines to split it over"
         default: "20"
+      target:
+        description: "Target backend (wasm, wasm-gc, native, or empty for default)"
+        default: ""
+      moonbits:
+        description: "Comma-separated MoonBit toolchains (e.g. latest or latest,pre-release)"
+        default: "latest,pre-release"
 
   schedule:
     # 18:00 UTC
@@ -31,6 +37,8 @@ jobs:
       shards: ${{ steps.plan.outputs.shards }}
       count: ${{ steps.plan.outputs.count }}
       tiers: ${{ steps.plan.outputs.tiers }}
+      target: ${{ steps.plan.outputs.target }}
+      moonbits: ${{ steps.plan.outputs.moonbits }}
     steps:
       - name: Checkout this repo
         uses: actions/checkout@v7
@@ -42,11 +50,16 @@ jobs:
           EVENT: ${{ github.event_name }}
           TIERS: ${{ inputs.tiers }}
           SHARDS: ${{ inputs.shards }}
+          TARGET: ${{ inputs.target }}
+          MOONBITS: ${{ inputs.moonbits }}
         run: |
           count=${SHARDS:-20}
+          moonbits_raw=${MOONBITS:-latest,pre-release}
           echo "count=$count" >> "$GITHUB_OUTPUT"
           echo "tiers=${TIERS:-all}" >> "$GITHUB_OUTPUT"
+          echo "target=${TARGET}" >> "$GITHUB_OUTPUT"
           echo "shards=$(python3 -c "import json,sys; print(json.dumps(list(range(1, int(sys.argv[1]) + 1))))" "$count")" >> "$GITHUB_OUTPUT"
+          echo "moonbits=$(python3 -c "import json,sys; print(json.dumps([s.strip() for s in sys.argv[1].split(',') if s.strip()]))" "$moonbits_raw")" >> "$GITHUB_OUTPUT"
           # a scheduled run only when main changed in the last 25 hours
           age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
           if [ "$EVENT" = schedule ] && [ "$age" -gt 90000 ]; then
@@ -84,7 +97,7 @@ jobs:
           fi
 
   test:
-    name: shard ${{ matrix.shard }}
+    name: shard ${{ matrix.shard }} (${{ matrix.moonbit }}, ${{ needs.plan.outputs.target || 'default' }})
     needs: [plan]
     if: needs.plan.outputs.run == 'true'
     runs-on: ubuntu-latest
@@ -92,7 +105,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        moonbit: [latest, pre-release]
+        moonbit: ${{ fromJSON(needs.plan.outputs.moonbits) }}
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
 
     steps:
@@ -122,19 +135,25 @@ jobs:
         env:
           TIERS: ${{ needs.plan.outputs.tiers }}
           SHARD: ${{ matrix.shard }}/${{ needs.plan.outputs.count }}
+          TARGET: ${{ needs.plan.outputs.target }}
         # one compiler process at a time: with two, the machine ran out of
         # memory while linking and was shut down (17 of 20 shards of the
         # first run). Three tests at once (a test takes up to 4 GB); the
         # seconds each package took are recorded
-        run: python3 tools/test.py $TIERS --shard "$SHARD" --build-jobs 1 -j 3 --max-rss-gb 12 --times
+        run: |
+          if [ -n "$TARGET" ]; then
+            python3 tools/test.py $TIERS --target "$TARGET" --shard "$SHARD" --build-jobs 1 -j 3 --max-rss-gb 12 --times
+          else
+            python3 tools/test.py $TIERS --shard "$SHARD" --build-jobs 1 -j 3 --max-rss-gb 12 --times
+          fi
 
       - name: Keep the times and the log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: shard-${{ matrix.shard }}-${{ matrix.moonbit }}
+          name: shard-${{ matrix.shard }}-${{ matrix.moonbit }}-${{ needs.plan.outputs.target || 'default' }}
           path: |
             tools/test_times.tsv
-            _build/test_wasm-gc.log
+            _build/test_*.log
             _build/test_*_timings.json
           if-no-files-found: ignore
