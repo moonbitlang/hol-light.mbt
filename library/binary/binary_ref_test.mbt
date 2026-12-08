@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/binary matches Library/binary.ml" {
+  @testkit.force_prove("Library/binary")
   @binary.load()
   let log = @testkit.Log::new()
   log.capture_reports()

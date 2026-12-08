@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/pratt matches Library/pratt.ml" {
+  @testkit.force_prove("Library/pratt")
   @pratt.load()
   let log = @testkit.Log::new()
   log.capture_reports()

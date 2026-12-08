@@ -5,6 +5,7 @@
 ///|
 test "Model/modelset matches Model/modelset.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Model/modelset")
   @modelset.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Real_analysis matches Tutorial/Real_analysis.ml" {
+  @testkit.force_prove("Tutorial/Real_analysis")
   @Real_analysis.load()
   let log = @testkit.Log::new()
   log.capture_reports()

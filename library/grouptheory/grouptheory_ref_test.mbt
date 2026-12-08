@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/grouptheory matches Library/grouptheory.ml" {
+  @testkit.force_prove("Library/grouptheory")
   @grouptheory.load()
   let log = @testkit.Log::new()
   log.capture_reports()

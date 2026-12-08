@@ -20,7 +20,9 @@ pub fn load() -> Unit {
   if @theory.fast_load.val {
     let hit = thm_store.try_fast_load(load_hooks) catch {
       e =>
-        abort("HOL Light: fast-loading Library/prime failed: " + e.to_string())
+        abort(
+          "HOL Light: fast-loading Library/prime failed: " + e.to_string(),
+        )
     }
     if hit {
       return
@@ -32,6 +34,7 @@ pub fn load() -> Unit {
     e => abort("HOL Light: loading Library/prime.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|

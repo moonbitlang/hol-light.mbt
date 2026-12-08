@@ -5,6 +5,7 @@
 ///|
 test "Probability/expectation matches Probability/expectation.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Probability/expectation")
   @expectation.load()
   let log = @testkit.Log::new()
   log.capture_reports()

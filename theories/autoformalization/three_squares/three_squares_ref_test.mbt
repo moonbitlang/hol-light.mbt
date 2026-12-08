@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Autoformalization/three_squares matches Autoformalization/three_squares.ml" {
+  @testkit.force_prove("Autoformalization/three_squares")
   @three_squares.load()
   let log = @testkit.Log::new()
   log.capture_reports()

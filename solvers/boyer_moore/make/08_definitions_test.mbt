@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/definitions matches Boyer_Moore/definitions.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/definitions")
   @definitions.load()
   let log = @testkit.Log::new()
   log.capture_reports()

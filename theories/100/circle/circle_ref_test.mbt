@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/circle matches 100/circle.ml" {
+  @testkit.force_prove("100/circle")
   @circle.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/platonic matches 100/platonic.ml" {
+  @testkit.force_prove("100/platonic")
   @platonic.load()
   let log = @testkit.Log::new()
   log.capture_reports()

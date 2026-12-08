@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/generalize matches Boyer_Moore/generalize.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/generalize")
   @generalize.load()
   let log = @testkit.Log::new()
   log.capture_reports()

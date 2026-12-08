@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/inverse_bug_puzzle_tac matches Examples/inverse_bug_puzzle_tac.ml" {
+  @testkit.force_prove("Examples/inverse_bug_puzzle_tac")
   @inverse_bug_puzzle_tac.load()
   let log = @testkit.Log::new()
   log.capture_reports()

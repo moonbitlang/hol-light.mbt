@@ -5,6 +5,7 @@
 ///|
 test "Minisat/sat_common_tools matches Minisat/sat_common_tools.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Minisat/sat_common_tools")
   @sat_common_tools.load()
   let log = @testkit.Log::new()
   log.capture_reports()

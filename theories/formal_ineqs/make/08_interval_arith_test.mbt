@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/arith/interval_arith matches Formal_ineqs/arith/interval_arith.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/arith/interval_arith")
   @interval_arith.load()
   let log = @testkit.Log::new()
   log.capture_reports()

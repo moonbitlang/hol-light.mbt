@@ -5,6 +5,7 @@
 ///|
 test "Rqe/signs matches Rqe/signs.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/signs")
   @signs.load()
   let log = @testkit.Log::new()
   log.capture_reports()

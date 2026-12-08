@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Permutation/nummax matches Permutation/nummax.ml" {
+  @testkit.force_prove("Permutation/nummax")
   @nummax.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -3,6 +3,7 @@
 
 ///|
 test "Examples/bdd_examples matches Examples/bdd_examples.ml" {
+  @testkit.force_prove("Examples/bdd_examples")
   @bdd_examples.load()
   let log = @testkit.Log::new()
   log.capture_reports()

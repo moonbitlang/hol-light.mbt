@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/bondy matches Examples/bondy.ml" {
+  @testkit.force_prove("Examples/bondy")
   @bondy.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "RichterHilbertAxiomGeometry/Topology matches RichterHilbertAxiomGeometry/Topology.ml" {
+  @testkit.force_prove("RichterHilbertAxiomGeometry/Topology")
   @Topology.load()
   let log = @testkit.Log::new()
   log.capture_reports()

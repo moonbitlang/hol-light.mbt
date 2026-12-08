@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/equalities matches Boyer_Moore/equalities.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/equalities")
   @equalities.load()
   let log = @testkit.Log::new()
   log.capture_reports()

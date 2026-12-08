@@ -5,6 +5,7 @@
 ///|
 test "Rqe/num_calc_simp matches Rqe/num_calc_simp.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/num_calc_simp")
   @num_calc_simp.load()
   let log = @testkit.Log::new()
   log.capture_reports()

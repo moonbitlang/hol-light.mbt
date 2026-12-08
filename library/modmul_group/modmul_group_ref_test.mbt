@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/modmul_group matches Library/modmul_group.ml" {
+  @testkit.force_prove("Library/modmul_group")
   @modmul_group.load()
   let log = @testkit.Log::new()
   log.capture_reports()

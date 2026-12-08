@@ -5,6 +5,7 @@
 ///|
 test "Logic/birkhoff matches Logic/birkhoff.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/birkhoff")
   @birkhoff.load()
   let log = @testkit.Log::new()
   log.capture_reports()

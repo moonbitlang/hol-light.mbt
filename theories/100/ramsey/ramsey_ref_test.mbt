@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/ramsey matches 100/ramsey.ml" {
+  @testkit.force_prove("100/ramsey")
   @ramsey.load()
   let log = @testkit.Log::new()
   log.capture_reports()

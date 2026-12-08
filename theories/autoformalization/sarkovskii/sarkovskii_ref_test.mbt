@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Autoformalization/sarkovskii matches Autoformalization/sarkovskii.ml" {
+  @testkit.force_prove("Autoformalization/sarkovskii")
   @sarkovskii.load()
   let log = @testkit.Log::new()
   log.capture_reports()

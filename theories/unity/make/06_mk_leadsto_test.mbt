@@ -5,6 +5,7 @@
 ///|
 test "Unity/mk_leadsto matches Unity/mk_leadsto.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Unity/mk_leadsto")
   @mk_leadsto.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Logic/resolution matches Logic/resolution.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/resolution")
   @resolution.load()
   let log = @testkit.Log::new()
   log.capture_reports()

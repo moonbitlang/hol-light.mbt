@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/lagrange matches 100/lagrange.ml" {
+  @testkit.force_prove("100/lagrange")
   @lagrange.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -3,6 +3,7 @@
 
 ///|
 test "LP_arith/lp_arith matches LP_arith/lp_arith.ml" {
+  @testkit.force_prove("LP_arith/lp_arith")
   @lp_arith.load()
   let log = @testkit.Log::new()
   log.capture_reports()

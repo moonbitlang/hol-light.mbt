@@ -5,6 +5,7 @@
 ///|
 test "Permutation/permutation matches Permutation/permutation.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Permutation/permutation")
   @permutation.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Logic/herbrand matches Logic/herbrand.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/herbrand")
   @herbrand.load()
   let log = @testkit.Log::new()
   log.capture_reports()

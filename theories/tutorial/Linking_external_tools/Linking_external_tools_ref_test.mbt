@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Linking_external_tools matches Tutorial/Linking_external_tools.ml" {
+  @testkit.force_prove("Tutorial/Linking_external_tools")
   @Linking_external_tools.load()
   let log = @testkit.Log::new()
   log.capture_reports()

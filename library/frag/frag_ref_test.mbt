@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/frag matches Library/frag.ml" {
+  @testkit.force_prove("Library/frag")
   @frag.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -621,20 +621,15 @@ fn step_16() -> Unit raise {
 ///|
 /// the_type_definitions
 fn step_17() -> Unit {
-  the_type_definitions_c.set(Ref::{ val: @list.List([]), })
+  @theory.the_type_definitions.val = @list.List([])
 }
-
-///|
-let the_type_definitions_c : @lib.Cell[
-  Ref[@list.List[((String, String, String), (@kernel.Thm, @kernel.Thm))]],
-] = @lib.Cell::new("the_type_definitions")
 
 ///|
 /// `the_type_definitions`
 pub fn the_type_definitions() -> Ref[
   @list.List[((String, String, String), (@kernel.Thm, @kernel.Thm))],
 ] {
-  the_type_definitions_c.get()
+  @theory.the_type_definitions
 }
 
 ///|
@@ -2978,22 +2973,17 @@ fn step_65() -> Unit raise {
 ///|
 /// inductive_type_store
 fn step_66() -> Unit {
-  inductive_type_store_c.set(Ref::{
-    val: @list.List([("bool", (2L, thm_store.get("bool_INDUCT"), thm_store.get("bool_RECURSION")))]),
-  })
+  @theory.inductive_type_store.val = @list.List([
+    ("bool", (2L, thm_store.get("bool_INDUCT"), thm_store.get("bool_RECURSION"))),
+  ])
 }
-
-///|
-let inductive_type_store_c : @lib.Cell[
-  Ref[@list.List[(String, (Int64, @kernel.Thm, @kernel.Thm))]],
-] = @lib.Cell::new("inductive_type_store")
 
 ///|
 /// `inductive_type_store`
 pub fn inductive_type_store() -> Ref[
   @list.List[(String, (Int64, @kernel.Thm, @kernel.Thm))],
 ] {
-  inductive_type_store_c.get()
+  @theory.inductive_type_store
 }
 
 ///|

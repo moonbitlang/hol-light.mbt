@@ -5,6 +5,7 @@
 ///|
 test "Jordan/parse_ext_override_interface matches Jordan/parse_ext_override_interface.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/parse_ext_override_interface")
   @parse_ext_override_interface.load()
   let log = @testkit.Log::new()
   log.capture_reports()

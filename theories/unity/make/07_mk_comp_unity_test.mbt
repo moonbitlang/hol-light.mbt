@@ -5,6 +5,7 @@
 ///|
 test "Unity/mk_comp_unity matches Unity/mk_comp_unity.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Unity/mk_comp_unity")
   @mk_comp_unity.load()
   let log = @testkit.Log::new()
   log.capture_reports()

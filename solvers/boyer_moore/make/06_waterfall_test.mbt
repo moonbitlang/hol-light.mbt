@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/waterfall matches Boyer_Moore/waterfall.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/waterfall")
   @waterfall.load()
   let log = @testkit.Log::new()
   log.capture_reports()

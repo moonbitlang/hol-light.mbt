@@ -5,6 +5,7 @@
 ///|
 test "Rqe/defs matches Rqe/defs.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/defs")
   @defs.load()
   let log = @testkit.Log::new()
   log.capture_reports()

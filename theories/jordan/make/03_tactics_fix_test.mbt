@@ -5,6 +5,7 @@
 ///|
 test "Jordan/tactics_fix matches Jordan/tactics_fix.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/tactics_fix")
   @tactics_fix.load()
   let log = @testkit.Log::new()
   log.capture_reports()

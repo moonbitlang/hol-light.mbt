@@ -5,6 +5,7 @@
 ///|
 test "Complex/quelim matches Complex/quelim.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Complex/quelim")
   @quelim.load()
   let log = @testkit.Log::new()
   log.capture_reports()

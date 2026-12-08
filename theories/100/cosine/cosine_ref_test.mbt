@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/cosine matches 100/cosine.ml" {
+  @testkit.force_prove("100/cosine")
   @cosine.load()
   let log = @testkit.Log::new()
   log.capture_reports()

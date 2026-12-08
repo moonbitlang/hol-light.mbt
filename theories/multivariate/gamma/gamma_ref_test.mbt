@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/gamma matches Multivariate/gamma.ml" {
+  @testkit.force_prove("Multivariate/gamma")
   @gamma.load()
   let log = @testkit.Log::new()
   log.capture_reports()

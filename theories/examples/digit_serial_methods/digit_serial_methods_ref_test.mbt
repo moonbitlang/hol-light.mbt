@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/digit_serial_methods matches Examples/digit_serial_methods.ml" {
+  @testkit.force_prove("Examples/digit_serial_methods")
   @digit_serial_methods.load()
   let log = @testkit.Log::new()
   log.capture_reports()

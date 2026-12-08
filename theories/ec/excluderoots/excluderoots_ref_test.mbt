@@ -3,6 +3,7 @@
 
 ///|
 test "EC/excluderoots matches EC/excluderoots.ml" {
+  @testkit.force_prove("EC/excluderoots")
   @excluderoots.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -3,6 +3,7 @@
 
 ///|
 test "Tutorial/HOL_basics matches Tutorial/HOL_basics.ml" {
+  @testkit.force_prove("Tutorial/HOL_basics")
   @HOL_basics.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/integer matches Library/integer.ml" {
+  @testkit.force_prove("Library/integer")
   @integer.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Cadical/ldrup matches Cadical/ldrup.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Cadical/ldrup")
   @ldrup.load()
   let log = @testkit.Log::new()
   log.capture_reports()

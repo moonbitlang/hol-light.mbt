@@ -5,6 +5,7 @@
 ///|
 test "Divstep/hull_light matches Divstep/hull_light.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Divstep/hull_light")
   @hull_light.load()
   let log = @testkit.Log::new()
   log.capture_reports()

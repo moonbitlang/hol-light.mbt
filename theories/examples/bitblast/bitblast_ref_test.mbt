@@ -3,6 +3,7 @@
 
 ///|
 test "Examples/bitblast matches Examples/bitblast.ml" {
+  @testkit.force_prove("Examples/bitblast")
   @bitblast.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/taylor/theory/taylor_interval-compiled matches Formal_ineqs/taylor/theory/taylor_interval-compiled.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/taylor/theory/taylor_interval-compiled")
   @taylor_interval_compiled.load()
   let log = @testkit.Log::new()
   log.capture_reports()

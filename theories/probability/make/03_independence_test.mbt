@@ -5,6 +5,7 @@
 ///|
 test "Probability/independence matches Probability/independence.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Probability/independence")
   @independence.load()
   let log = @testkit.Log::new()
   log.capture_reports()

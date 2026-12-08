@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Sets_and_functions matches Tutorial/Sets_and_functions.ml" {
+  @testkit.force_prove("Tutorial/Sets_and_functions")
   @Sets_and_functions.load()
   let log = @testkit.Log::new()
   log.capture_reports()

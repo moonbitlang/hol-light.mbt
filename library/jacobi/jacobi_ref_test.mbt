@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/jacobi matches Library/jacobi.ml" {
+  @testkit.force_prove("Library/jacobi")
   @jacobi.load()
   let log = @testkit.Log::new()
   log.capture_reports()

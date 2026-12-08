@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "RichterHilbertAxiomGeometry/UniversalPropCartProd matches RichterHilbertAxiomGeometry/UniversalPropCartProd.ml" {
+  @testkit.force_prove("RichterHilbertAxiomGeometry/UniversalPropCartProd")
   @UniversalPropCartProd.load()
   let log = @testkit.Log::new()
   log.capture_reports()

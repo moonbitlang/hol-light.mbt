@@ -5,6 +5,7 @@
 ///|
 test "GL/decid matches GL/decid.ml" {
   @testkit.release_output()
+  @testkit.force_prove("GL/decid")
   @decid.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Unity/mk_gen_induct matches Unity/mk_gen_induct.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Unity/mk_gen_induct")
   @mk_gen_induct.load()
   let log = @testkit.Log::new()
   log.capture_reports()

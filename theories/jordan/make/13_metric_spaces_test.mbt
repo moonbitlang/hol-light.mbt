@@ -5,6 +5,7 @@
 ///|
 test "Jordan/metric_spaces matches Jordan/metric_spaces.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/metric_spaces")
   @metric_spaces.load()
   let log = @testkit.Log::new()
   log.capture_reports()

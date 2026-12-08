@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/cvectors matches Multivariate/cvectors.ml" {
+  @testkit.force_prove("Multivariate/cvectors")
   @cvectors.load()
   let log = @testkit.Log::new()
   log.capture_reports()

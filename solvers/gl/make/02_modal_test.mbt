@@ -5,6 +5,7 @@
 ///|
 test "GL/modal matches GL/modal.ml" {
   @testkit.release_output()
+  @testkit.force_prove("GL/modal")
   @modal.load()
   let log = @testkit.Log::new()
   log.capture_reports()

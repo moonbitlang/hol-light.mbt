@@ -12,10 +12,31 @@ pub fn load() -> Unit {
   loaded.val = true
   @prime.load()
   @analysis.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading 100/four_squares failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("100/four_squares")
   load_steps() catch {
     e =>
       abort("HOL Light: loading 100/four_squares.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_1()
+  step_33()
+  step_43()
+  step_45()
 }

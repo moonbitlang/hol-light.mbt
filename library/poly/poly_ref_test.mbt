@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/poly matches Library/poly.ml" {
+  @testkit.force_prove("Library/poly")
   @poly.load()
   let log = @testkit.Log::new()
   log.capture_reports()

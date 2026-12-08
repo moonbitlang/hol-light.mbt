@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/chords matches 100/chords.ml" {
+  @testkit.force_prove("100/chords")
   @chords.load()
   let log = @testkit.Log::new()
   log.capture_reports()

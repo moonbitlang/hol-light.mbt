@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/list/list_float matches Formal_ineqs/list/list_float.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/list/list_float")
   @list_float.load()
   let log = @testkit.Log::new()
   log.capture_reports()

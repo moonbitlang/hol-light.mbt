@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/canal matches Multivariate/canal.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/canal")
   @canal.load()
   let log = @testkit.Log::new()
   log.capture_reports()

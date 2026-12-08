@@ -5,6 +5,7 @@
 ///|
 test "Rqe/rqe_tactics_ext matches Rqe/rqe_tactics_ext.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/rqe_tactics_ext")
   @rqe_tactics_ext.load()
   let log = @testkit.Log::new()
   log.capture_reports()

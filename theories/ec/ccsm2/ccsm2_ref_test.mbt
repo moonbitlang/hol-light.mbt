@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "EC/ccsm2 matches EC/ccsm2.ml" {
+  @testkit.force_prove("EC/ccsm2")
   @ccsm2.load()
   let log = @testkit.Log::new()
   log.capture_reports()

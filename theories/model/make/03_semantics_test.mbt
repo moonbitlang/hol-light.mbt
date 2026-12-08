@@ -5,6 +5,7 @@
 ///|
 test "Model/semantics matches Model/semantics.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Model/semantics")
   @semantics.load()
   let log = @testkit.Log::new()
   log.capture_reports()

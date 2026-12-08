@@ -5,6 +5,7 @@
 ///|
 test "Minisat/minisat_parse matches Minisat/minisat_parse.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Minisat/minisat_parse")
   @minisat_parse.load()
   let log = @testkit.Log::new()
   log.capture_reports()

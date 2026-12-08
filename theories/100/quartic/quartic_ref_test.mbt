@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/quartic matches 100/quartic.ml" {
+  @testkit.force_prove("100/quartic")
   @quartic.load()
   let log = @testkit.Log::new()
   log.capture_reports()

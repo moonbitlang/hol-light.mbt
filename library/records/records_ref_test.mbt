@@ -3,6 +3,7 @@
 
 ///|
 test "Library/records matches Library/records.ml" {
+  @testkit.force_prove("Library/records")
   @records.load()
   let log = @testkit.Log::new()
   log.capture_reports()

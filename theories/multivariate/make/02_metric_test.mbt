@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/metric matches Multivariate/metric.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/metric")
   @metric.load()
   let log = @testkit.Log::new()
   log.capture_reports()

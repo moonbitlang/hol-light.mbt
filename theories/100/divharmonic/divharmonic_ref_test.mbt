@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/divharmonic matches 100/divharmonic.ml" {
+  @testkit.force_prove("100/divharmonic")
   @divharmonic.load()
   let log = @testkit.Log::new()
   log.capture_reports()

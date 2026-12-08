@@ -5,6 +5,7 @@
 ///|
 test "Arithmetic/definability matches Arithmetic/definability.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Arithmetic/definability")
   @definability.load()
   let log = @testkit.Log::new()
   log.capture_reports()

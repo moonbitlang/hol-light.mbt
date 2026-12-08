@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Autoformalization/fifteen_theorem matches Autoformalization/fifteen_theorem.ml" {
+  @testkit.force_prove("Autoformalization/fifteen_theorem")
   @fifteen_theorem.load()
   let log = @testkit.Log::new()
   log.capture_reports()

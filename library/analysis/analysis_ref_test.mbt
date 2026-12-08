@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/analysis matches Library/analysis.ml" {
+  @testkit.force_prove("Library/analysis")
   @analysis.load()
   let log = @testkit.Log::new()
   log.capture_reports()

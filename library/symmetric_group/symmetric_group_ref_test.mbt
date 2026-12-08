@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/symmetric_group matches Library/symmetric_group.ml" {
+  @testkit.force_prove("Library/symmetric_group")
   @symmetric_group.load()
   let log = @testkit.Log::new()
   log.capture_reports()

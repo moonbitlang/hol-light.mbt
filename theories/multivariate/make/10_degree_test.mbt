@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/degree matches Multivariate/degree.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/degree")
   @degree.load()
   let log = @testkit.Log::new()
   log.capture_reports()

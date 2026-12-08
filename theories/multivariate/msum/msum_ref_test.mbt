@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/msum matches Multivariate/msum.ml" {
+  @testkit.force_prove("Multivariate/msum")
   @msum.load()
   let log = @testkit.Log::new()
   log.capture_reports()

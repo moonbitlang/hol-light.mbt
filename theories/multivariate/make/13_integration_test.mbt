@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/integration matches Multivariate/integration.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/integration")
   @integration.load()
   let log = @testkit.Log::new()
   log.capture_reports()

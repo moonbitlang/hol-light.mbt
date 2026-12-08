@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/ballot matches 100/ballot.ml" {
+  @testkit.force_prove("100/ballot")
   @ballot.load()
   let log = @testkit.Log::new()
   log.capture_reports()

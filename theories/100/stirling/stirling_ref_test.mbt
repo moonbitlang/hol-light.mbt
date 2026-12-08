@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/stirling matches 100/stirling.ml" {
+  @testkit.force_prove("100/stirling")
   @stirling.load()
   let log = @testkit.Log::new()
   log.capture_reports()

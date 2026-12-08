@@ -5,6 +5,7 @@
 ///|
 test "Rqe/asym matches Rqe/asym.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/asym")
   @asym.load()
   let log = @testkit.Log::new()
   log.capture_reports()

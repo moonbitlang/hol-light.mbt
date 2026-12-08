@@ -5,6 +5,7 @@
 ///|
 test "Logic/support matches Logic/support.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/support")
   @support.load()
   let log = @testkit.Log::new()
   log.capture_reports()

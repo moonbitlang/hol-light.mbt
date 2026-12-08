@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/realanalysis matches Multivariate/realanalysis.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/realanalysis")
   @realanalysis.load()
   let log = @testkit.Log::new()
   log.capture_reports()

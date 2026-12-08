@@ -5,6 +5,7 @@
 ///|
 test "Complex/grobner_examples matches Complex/grobner_examples.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Complex/grobner_examples")
   @grobner_examples.load()
   let log = @testkit.Log::new()
   log.capture_reports()

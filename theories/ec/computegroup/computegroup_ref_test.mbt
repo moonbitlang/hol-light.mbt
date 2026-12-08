@@ -3,6 +3,7 @@
 
 ///|
 test "EC/computegroup matches EC/computegroup.ml" {
+  @testkit.force_prove("EC/computegroup")
   @computegroup.load()
   let log = @testkit.Log::new()
   log.capture_reports()

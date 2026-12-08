@@ -5,6 +5,7 @@
 ///|
 test "Functionspaces/L2 matches Functionspaces/L2.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Functionspaces/L2")
   @L2.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Logic/trs matches Logic/trs.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/trs")
   @trs.load()
   let log = @testkit.Log::new()
   log.capture_reports()

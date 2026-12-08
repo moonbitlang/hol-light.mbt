@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/ringtheory matches Library/ringtheory.ml" {
+  @testkit.force_prove("Library/ringtheory")
   @ringtheory.load()
   let log = @testkit.Log::new()
   log.capture_reports()

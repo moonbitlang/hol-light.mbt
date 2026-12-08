@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Embedding_of_logics_deep matches Tutorial/Embedding_of_logics_deep.ml" {
+  @testkit.force_prove("Tutorial/Embedding_of_logics_deep")
   @Embedding_of_logics_deep.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -21,10 +21,39 @@ pub fn load() -> Unit {
   @vectors.load()
   @sos.load()
   @rqe_make.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Examples/solovay failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Examples/solovay")
   load_steps() catch {
     e =>
       abort("HOL Light: loading Examples/solovay.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_3()
+  step_4()
+  step_5()
+  step_16()
+  step_17()
+  step_18()
+  step_24()
+  step_25()
+  step_26()
+  step_27()
+  step_28()
+  step_29()
 }

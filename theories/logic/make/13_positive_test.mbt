@@ -5,6 +5,7 @@
 ///|
 test "Logic/positive matches Logic/positive.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/positive")
   @positive.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Ntrie/ntrie matches Ntrie/ntrie.ml" {
+  @testkit.force_prove("Ntrie/ntrie")
   @ntrie.load()
   let log = @testkit.Log::new()
   log.capture_reports()

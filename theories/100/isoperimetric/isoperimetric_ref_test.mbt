@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/isoperimetric matches 100/isoperimetric.ml" {
+  @testkit.force_prove("100/isoperimetric")
   @isoperimetric.load()
   let log = @testkit.Log::new()
   log.capture_reports()

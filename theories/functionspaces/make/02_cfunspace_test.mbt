@@ -5,6 +5,7 @@
 ///|
 test "Functionspaces/cfunspace matches Functionspaces/cfunspace.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Functionspaces/cfunspace")
   @cfunspace.load()
   let log = @testkit.Log::new()
   log.capture_reports()

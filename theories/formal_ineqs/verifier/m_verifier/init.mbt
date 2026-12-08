@@ -16,6 +16,18 @@ pub fn load() -> Unit {
   @misc_vars.load()
   @verifier_options.load()
   @m_verifier_build.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Formal_ineqs/verifier/m_verifier failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/verifier/m_verifier")
   load_steps() catch {
     e =>
@@ -25,6 +37,7 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -40,6 +53,18 @@ pub fn load_alone() -> Unit {
   @misc_vars.load()
   @verifier_options.load()
   @m_verifier_build.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Formal_ineqs/verifier/m_verifier failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/verifier/m_verifier")
   load_steps() catch {
     e =>
@@ -49,4 +74,20 @@ pub fn load_alone() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_3()
+  step_4()
+  step_6()
+  step_9()
+  step_10()
+  step_27()
+  step_48()
+  step_49()
+  step_50()
+  step_51()
+  step_52()
 }

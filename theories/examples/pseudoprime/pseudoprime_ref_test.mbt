@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/pseudoprime matches Examples/pseudoprime.ml" {
+  @testkit.force_prove("Examples/pseudoprime")
   @pseudoprime.load()
   let log = @testkit.Log::new()
   log.capture_reports()

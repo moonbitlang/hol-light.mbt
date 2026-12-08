@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/div3 matches 100/div3.ml" {
+  @testkit.force_prove("100/div3")
   @div3.load()
   let log = @testkit.Log::new()
   log.capture_reports()

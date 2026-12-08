@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/trig/matan_eval matches Formal_ineqs/trig/matan_eval.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/trig/matan_eval")
   @matan_eval.load()
   let log = @testkit.Log::new()
   log.capture_reports()

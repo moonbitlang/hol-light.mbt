@@ -72,7 +72,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: _build/hol_cache
-          key: holthm-v2-${{ hashFiles('kernel/**', 'core/theory/artifact.mbt', 'core/theory/store.mbt', 'library/prime/prime.mbt', 'library/grouptheory/grouptheory.mbt', 'library/ringtheory/ringtheory.mbt') }}
+          key: holthm-v4-${{ hashFiles('kernel/**', 'core/**', 'library/**', 'tools/gen_artifact.py') }}
 
       - name: Build missing .holthm artifacts into _build/hol_cache
         run: |

@@ -5,6 +5,7 @@
 ///|
 test "Jordan/misc_defs_and_lemmas matches Jordan/misc_defs_and_lemmas.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/misc_defs_and_lemmas")
   @misc_defs_and_lemmas.load()
   let log = @testkit.Log::new()
   log.capture_reports()

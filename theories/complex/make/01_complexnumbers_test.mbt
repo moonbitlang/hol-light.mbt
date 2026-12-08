@@ -5,6 +5,7 @@
 ///|
 test "Complex/complexnumbers matches Complex/complexnumbers.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Complex/complexnumbers")
   @complexnumbers.load()
   let log = @testkit.Log::new()
   log.capture_reports()

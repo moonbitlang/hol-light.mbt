@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Minisat/minisat_prove matches Minisat/minisat_prove.ml" {
+  @testkit.force_prove("Minisat/minisat_prove")
   @minisat_prove.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/informal/informal_asn_acs matches Formal_ineqs/informal/informal_asn_acs.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/informal/informal_asn_acs")
   @informal_asn_acs.load()
   let log = @testkit.Log::new()
   log.capture_reports()

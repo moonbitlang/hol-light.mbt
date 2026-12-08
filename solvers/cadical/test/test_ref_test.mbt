@@ -3,6 +3,7 @@
 
 ///|
 test "Cadical/test matches Cadical/test.ml" {
+  @testkit.force_prove("Cadical/test")
   @test.load()
   let log = @testkit.Log::new()
   log.capture_reports()

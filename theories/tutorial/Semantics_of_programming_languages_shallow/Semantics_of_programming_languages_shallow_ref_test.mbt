@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Semantics_of_programming_languages_shallow matches Tutorial/Semantics_of_programming_languages_shallow.ml" {
+  @testkit.force_prove("Tutorial/Semantics_of_programming_languages_shallow")
   @Semantics_of_programming_languages_shallow.load()
   let log = @testkit.Log::new()
   log.capture_reports()

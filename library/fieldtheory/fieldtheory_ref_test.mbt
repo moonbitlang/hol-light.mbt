@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/fieldtheory matches Library/fieldtheory.ml" {
+  @testkit.force_prove("Library/fieldtheory")
   @fieldtheory.load()
   let log = @testkit.Log::new()
   log.capture_reports()

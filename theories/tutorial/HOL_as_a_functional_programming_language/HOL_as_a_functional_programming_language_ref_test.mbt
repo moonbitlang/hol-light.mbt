@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/HOL_as_a_functional_programming_language matches Tutorial/HOL_as_a_functional_programming_language.ml" {
+  @testkit.force_prove("Tutorial/HOL_as_a_functional_programming_language")
   @HOL_as_a_functional_programming_language.load()
   let log = @testkit.Log::new()
   log.capture_reports()

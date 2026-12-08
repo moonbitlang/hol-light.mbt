@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "EC/jacobian matches EC/jacobian.ml" {
+  @testkit.force_prove("EC/jacobian")
   @jacobian.load()
   let log = @testkit.Log::new()
   log.capture_reports()

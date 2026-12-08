@@ -5,6 +5,7 @@
 ///|
 test "GL/gl matches GL/gl.ml" {
   @testkit.release_output()
+  @testkit.force_prove("GL/gl")
   @gl.load()
   let log = @testkit.Log::new()
   log.capture_reports()

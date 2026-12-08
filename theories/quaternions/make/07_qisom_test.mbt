@@ -5,6 +5,7 @@
 ///|
 test "Quaternions/qisom matches Quaternions/qisom.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Quaternions/qisom")
   @qisom.load()
   let log = @testkit.Log::new()
   log.capture_reports()

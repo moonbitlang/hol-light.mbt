@@ -3,6 +3,7 @@
 
 ///|
 test "Examples/kb matches Examples/kb.ml" {
+  @testkit.force_prove("Examples/kb")
   @kb.load()
   let log = @testkit.Log::new()
   log.capture_reports()

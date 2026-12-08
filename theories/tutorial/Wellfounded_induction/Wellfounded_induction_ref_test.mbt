@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Wellfounded_induction matches Tutorial/Wellfounded_induction.ml" {
+  @testkit.force_prove("Tutorial/Wellfounded_induction")
   @Wellfounded_induction.load()
   let log = @testkit.Log::new()
   log.capture_reports()

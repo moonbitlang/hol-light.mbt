@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/rewrite_rules matches Boyer_Moore/rewrite_rules.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/rewrite_rules")
   @rewrite_rules.load()
   let log = @testkit.Log::new()
   log.capture_reports()

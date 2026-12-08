@@ -5,6 +5,7 @@
 ///|
 test "Minisat/sat_script matches Minisat/sat_script.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Minisat/sat_script")
   @sat_script.load()
   let log = @testkit.Log::new()
   log.capture_reports()

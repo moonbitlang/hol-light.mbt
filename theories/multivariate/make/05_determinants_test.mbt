@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/determinants matches Multivariate/determinants.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/determinants")
   @determinants.load()
   let log = @testkit.Log::new()
   log.capture_reports()

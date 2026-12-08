@@ -5,6 +5,7 @@
 ///|
 test "Jordan/real_ext matches Jordan/real_ext.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/real_ext")
   @real_ext.load()
   let log = @testkit.Log::new()
   log.capture_reports()

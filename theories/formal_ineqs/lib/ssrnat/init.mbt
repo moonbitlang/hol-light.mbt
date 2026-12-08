@@ -12,6 +12,18 @@ pub fn load() -> Unit {
   loaded.val = true
   @ssrbool.load()
   @ssrbool.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Formal_ineqs/lib/ssrnat failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/lib/ssrnat")
   load_steps() catch {
     e =>
@@ -20,6 +32,7 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -31,6 +44,18 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @ssrbool.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Formal_ineqs/lib/ssrnat failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/lib/ssrnat")
   load_steps() catch {
     e =>
@@ -39,4 +64,17 @@ pub fn load_alone() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_1()
+  step_2()
+  step_148()
+  step_149()
+  step_150()
+  step_161()
+  step_203()
+  step_204()
 }

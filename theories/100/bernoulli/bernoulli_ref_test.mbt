@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/bernoulli matches 100/bernoulli.ml" {
+  @testkit.force_prove("100/bernoulli")
   @bernoulli.load()
   let log = @testkit.Log::new()
   log.capture_reports()

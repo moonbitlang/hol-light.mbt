@@ -5,6 +5,7 @@
 ///|
 test "WZ/maxima matches WZ/maxima.ml" {
   @testkit.release_output()
+  @testkit.force_prove("WZ/maxima")
   @maxima.load()
   let log = @testkit.Log::new()
   log.capture_reports()

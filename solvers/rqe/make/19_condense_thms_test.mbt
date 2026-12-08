@@ -5,6 +5,7 @@
 ///|
 test "Rqe/condense_thms matches Rqe/condense_thms.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/condense_thms")
   @condense_thms.load()
   let log = @testkit.Log::new()
   log.capture_reports()

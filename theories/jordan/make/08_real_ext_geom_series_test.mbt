@@ -5,6 +5,7 @@
 ///|
 test "Jordan/real_ext_geom_series matches Jordan/real_ext_geom_series.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/real_ext_geom_series")
   @real_ext_geom_series.load()
   let log = @testkit.Log::new()
   log.capture_reports()

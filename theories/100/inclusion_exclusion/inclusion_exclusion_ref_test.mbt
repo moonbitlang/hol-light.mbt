@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/inclusion_exclusion matches 100/inclusion_exclusion.ml" {
+  @testkit.force_prove("100/inclusion_exclusion")
   @inclusion_exclusion.load()
   let log = @testkit.Log::new()
   log.capture_reports()

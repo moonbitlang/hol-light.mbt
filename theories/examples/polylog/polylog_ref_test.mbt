@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/polylog matches Examples/polylog.ml" {
+  @testkit.force_prove("Examples/polylog")
   @polylog.load()
   let log = @testkit.Log::new()
   log.capture_reports()

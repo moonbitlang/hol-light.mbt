@@ -15,11 +15,24 @@ pub fn load() -> Unit {
   @floor.load()
   @iter.load()
   @integer.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Divstep/divstep failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Divstep/divstep")
   load_steps() catch {
     e => abort("HOL Light: loading Divstep/divstep.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -32,9 +45,22 @@ pub fn load_alone() -> Unit {
   loaded.val = true
   @iter.load()
   @integer.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Divstep/divstep failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Divstep/divstep")
   load_steps() catch {
     e => abort("HOL Light: loading Divstep/divstep.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }

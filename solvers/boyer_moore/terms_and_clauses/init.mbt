@@ -11,6 +11,18 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @definitions.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Boyer_Moore/terms_and_clauses failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Boyer_Moore/terms_and_clauses")
   load_steps() catch {
     e =>
@@ -20,6 +32,7 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -30,6 +43,18 @@ pub fn load_alone() -> Unit {
     return
   }
   loaded.val = true
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Boyer_Moore/terms_and_clauses failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Boyer_Moore/terms_and_clauses")
   load_steps() catch {
     e =>
@@ -39,4 +64,10 @@ pub fn load_alone() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_1()
 }

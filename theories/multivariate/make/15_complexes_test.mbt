@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/complexes matches Multivariate/complexes.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/complexes")
   @complexes.load()
   let log = @testkit.Log::new()
   log.capture_reports()

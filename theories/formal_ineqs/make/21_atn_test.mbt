@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/trig/atn matches Formal_ineqs/trig/atn.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/trig/atn")
   @atn.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/lib/ssrfun matches Formal_ineqs/lib/ssrfun.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/lib/ssrfun")
   @ssrfun.load()
   let log = @testkit.Log::new()
   log.capture_reports()

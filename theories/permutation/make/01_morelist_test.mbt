@@ -5,6 +5,7 @@
 ///|
 test "Permutation/morelist matches Permutation/morelist.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Permutation/morelist")
   @morelist.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/informal/informal_sin_cos matches Formal_ineqs/informal/informal_sin_cos.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/informal/informal_sin_cos")
   @informal_sin_cos.load()
   let log = @testkit.Log::new()
   log.capture_reports()

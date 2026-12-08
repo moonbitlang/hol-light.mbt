@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Inductive_datatypes matches Tutorial/Inductive_datatypes.ml" {
+  @testkit.force_prove("Tutorial/Inductive_datatypes")
   @Inductive_datatypes.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Geometric_Algebra/quaternions matches Geometric_Algebra/quaternions.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Geometric_Algebra/quaternions")
   @quaternions.load()
   let log = @testkit.Log::new()
   log.capture_reports()

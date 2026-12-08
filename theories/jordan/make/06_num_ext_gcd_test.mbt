@@ -5,6 +5,7 @@
 ///|
 test "Jordan/num_ext_gcd matches Jordan/num_ext_gcd.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/num_ext_gcd")
   @num_ext_gcd.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/pascal matches 100/pascal.ml" {
+  @testkit.force_prove("100/pascal")
   @pascal.load()
   let log = @testkit.Log::new()
   log.capture_reports()

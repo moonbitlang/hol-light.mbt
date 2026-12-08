@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/cantor matches 100/cantor.ml" {
+  @testkit.force_prove("100/cantor")
   @cantor.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Rqe/poly_ext matches Rqe/poly_ext.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/poly_ext")
   @poly_ext.load()
   let log = @testkit.Log::new()
   log.capture_reports()

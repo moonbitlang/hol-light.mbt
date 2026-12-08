@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/arith/arith_cache matches Formal_ineqs/arith/arith_cache.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/arith/arith_cache")
   @arith_cache.load()
   let log = @testkit.Log::new()
   log.capture_reports()

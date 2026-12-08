@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "EC/nistp192 matches EC/nistp192.ml" {
+  @testkit.force_prove("EC/nistp192")
   @nistp192.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Complex/cpoly matches Complex/cpoly.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Complex/cpoly")
   @cpoly.load()
   let log = @testkit.Log::new()
   log.capture_reports()

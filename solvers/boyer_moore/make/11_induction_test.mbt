@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/induction matches Boyer_Moore/induction.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/induction")
   @induction.load()
   let log = @testkit.Log::new()
   log.capture_reports()

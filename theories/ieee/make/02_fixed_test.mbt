@@ -5,6 +5,7 @@
 ///|
 test "IEEE/fixed matches IEEE/fixed.ml" {
   @testkit.release_output()
+  @testkit.force_prove("IEEE/fixed")
   @fixed.load()
   let log = @testkit.Log::new()
   log.capture_reports()

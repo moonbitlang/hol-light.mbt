@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/fta matches 100/fta.ml" {
+  @testkit.force_prove("100/fta")
   @fta.load()
   let log = @testkit.Log::new()
   log.capture_reports()

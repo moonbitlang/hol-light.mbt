@@ -5,6 +5,7 @@
 ///|
 test "WZ/wz matches WZ/wz.ml" {
   @testkit.release_output()
+  @testkit.force_prove("WZ/wz")
   @wz.load()
   let log = @testkit.Log::new()
   log.capture_reports()

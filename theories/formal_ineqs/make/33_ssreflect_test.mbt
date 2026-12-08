@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/lib/ssreflect/ssreflect matches Formal_ineqs/lib/ssreflect/ssreflect.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/lib/ssreflect/ssreflect")
   @ssreflect.load()
   let log = @testkit.Log::new()
   log.capture_reports()

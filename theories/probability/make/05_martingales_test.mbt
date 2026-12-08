@@ -5,6 +5,7 @@
 ///|
 test "Probability/martingales matches Probability/martingales.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Probability/martingales")
   @martingales.load()
   let log = @testkit.Log::new()
   log.capture_reports()

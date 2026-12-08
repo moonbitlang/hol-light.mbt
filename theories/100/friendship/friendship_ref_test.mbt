@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/friendship matches 100/friendship.ml" {
+  @testkit.force_prove("100/friendship")
   @friendship.load()
   let log = @testkit.Log::new()
   log.capture_reports()

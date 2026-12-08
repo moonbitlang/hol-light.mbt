@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Changing_proof_style matches Tutorial/Changing_proof_style.ml" {
+  @testkit.force_prove("Tutorial/Changing_proof_style")
   @Changing_proof_style.load()
   let log = @testkit.Log::new()
   log.capture_reports()

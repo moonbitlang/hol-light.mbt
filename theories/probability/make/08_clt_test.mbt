@@ -5,6 +5,7 @@
 ///|
 test "Probability/clt matches Probability/clt.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Probability/clt")
   @clt.load()
   let log = @testkit.Log::new()
   log.capture_reports()

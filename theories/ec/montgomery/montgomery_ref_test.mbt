@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "EC/montgomery matches EC/montgomery.ml" {
+  @testkit.force_prove("EC/montgomery")
   @montgomery.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "EC/exprojective matches EC/exprojective.ml" {
+  @testkit.force_prove("EC/exprojective")
   @exprojective.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/division_algebras matches Examples/division_algebras.ml" {
+  @testkit.force_prove("Examples/division_algebras")
   @division_algebras.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/lagrange_lemma matches Examples/lagrange_lemma.ml" {
+  @testkit.force_prove("Examples/lagrange_lemma")
   @lagrange_lemma.load()
   let log = @testkit.Log::new()
   log.capture_reports()

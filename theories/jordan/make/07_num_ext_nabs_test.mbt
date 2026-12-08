@@ -5,6 +5,7 @@
 ///|
 test "Jordan/num_ext_nabs matches Jordan/num_ext_nabs.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/num_ext_nabs")
   @num_ext_nabs.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -83,9 +83,60 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
+  cache:
+    name: cache (${{ matrix.group }})
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: multivariate
+            pkgs: theories/multivariate/cauchy theories/multivariate/lpspaces theories/multivariate/cross
+          - group: ec-algebra
+            pkgs: library/fieldtheory theories/ec/weierstrass theories/ec/montgomery theories/ec/computegroup
+          - group: complex-jordan
+            pkgs: theories/complex/grobner_examples theories/jordan/jordan_curve_theorem
+
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@v7
+
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- latest
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: More swap
+        run: |
+          sudo fallocate -l 16G /mnt/hol-swap
+          sudo chmod 600 /mnt/hol-swap
+          sudo mkswap /mnt/hol-swap
+          sudo swapon /mnt/hol-swap
+
+      - name: Restore _build/hol_cache (${{ matrix.group }})
+        uses: actions/cache@v4
+        with:
+          path: _build/hol_cache
+          key: holthm-full-v2-${{ matrix.group }}-${{ hashFiles('kernel/**', 'core/**', 'library/**', 'solvers/rqe/**', 'theories/examples/polylog/**', 'theories/multivariate/**', 'theories/ec/**', 'theories/complex/**', 'theories/jordan/**', 'tools/gen_artifact.py') }}
+
+      - name: Build missing .holthm artifacts for ${{ matrix.group }}
+        run: |
+          python3 tools/gen_artifact.py --build-chain ${{ matrix.pkgs }}
+          ls -lh _build/hol_cache/
+
+      - name: Share _build/hol_cache with test shards
+        uses: actions/upload-artifact@v4
+        with:
+          name: hol-cache-${{ matrix.group }}
+          path: _build/hol_cache/*.holthm
+          retention-days: 1
+
   test:
     name: shard ${{ matrix.shard }}
-    needs: plan
+    needs: [plan, cache]
     if: needs.plan.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -106,6 +157,20 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "${{ matrix.moonbit }}"
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: Download .holthm cache artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: hol-cache-*
+          path: _build/hol_cache_dl
+
+      - name: Merge and embed cached .holthm artifacts per package
+        run: |
+          mkdir -p _build/hol_cache
+          cp _build/hol_cache_dl/hol-cache-complex-jordan/*.holthm _build/hol_cache/
+          cp _build/hol_cache_dl/hol-cache-ec-algebra/*.holthm _build/hol_cache/
+          cp _build/hol_cache_dl/hol-cache-multivariate/*.holthm _build/hol_cache/
+          python3 tools/gen_artifact.py --embed
 
       - name: More swap
         # linking the test of a long chain takes about 14 GB; the machine

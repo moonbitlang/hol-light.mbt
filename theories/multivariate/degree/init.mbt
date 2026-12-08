@@ -13,6 +13,18 @@ pub fn load() -> Unit {
   @polytope.load()
   @homology.load()
   @polytope.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Multivariate/degree failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Multivariate/degree")
   load_steps() catch {
     e =>
@@ -21,4 +33,18 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_28()
+  step_41()
+  step_44()
+  step_122()
+  step_124()
+  step_137()
+  step_139()
+  step_146()
+  step_148()
 }

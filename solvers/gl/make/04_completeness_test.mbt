@@ -5,6 +5,7 @@
 ///|
 test "GL/completeness matches GL/completeness.ml" {
   @testkit.release_output()
+  @testkit.force_prove("GL/completeness")
   @completeness.load()
   let log = @testkit.Log::new()
   log.capture_reports()

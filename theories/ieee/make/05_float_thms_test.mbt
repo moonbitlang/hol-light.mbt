@@ -5,6 +5,7 @@
 ///|
 test "IEEE/float_thms matches IEEE/float_thms.ml" {
   @testkit.release_output()
+  @testkit.force_prove("IEEE/float_thms")
   @float_thms.load()
   let log = @testkit.Log::new()
   log.capture_reports()

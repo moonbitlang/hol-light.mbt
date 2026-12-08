@@ -5,6 +5,7 @@
 ///|
 test "Cadical/cadical matches Cadical/cadical.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Cadical/cadical")
   @cadical.load()
   let log = @testkit.Log::new()
   log.capture_reports()

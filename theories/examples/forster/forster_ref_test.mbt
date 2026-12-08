@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/forster matches Examples/forster.ml" {
+  @testkit.force_prove("Examples/forster")
   @forster.load()
   let log = @testkit.Log::new()
   log.capture_reports()

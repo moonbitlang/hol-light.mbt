@@ -5,6 +5,7 @@
 ///|
 test "Geometric_Algebra/geometricalgebra matches Geometric_Algebra/geometricalgebra.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Geometric_Algebra/geometricalgebra")
   @geometricalgebra.load()
   let log = @testkit.Log::new()
   log.capture_reports()

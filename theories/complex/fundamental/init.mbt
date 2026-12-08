@@ -13,6 +13,18 @@ pub fn load() -> Unit {
   @cpoly.load()
   @complex_transc.load()
   @cpoly.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Complex/fundamental failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Complex/fundamental")
   load_steps() catch {
     e =>
@@ -21,6 +33,7 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -33,6 +46,18 @@ pub fn load_alone() -> Unit {
   loaded.val = true
   @complex_transc.load()
   @cpoly.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Complex/fundamental failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Complex/fundamental")
   load_steps() catch {
     e =>
@@ -41,4 +66,10 @@ pub fn load_alone() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_1()
 }

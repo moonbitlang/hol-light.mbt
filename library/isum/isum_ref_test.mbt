@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/isum matches Library/isum.ml" {
+  @testkit.force_prove("Library/isum")
   @isum.load()
   let log = @testkit.Log::new()
   log.capture_reports()

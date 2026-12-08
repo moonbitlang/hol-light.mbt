@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/homology matches Multivariate/homology.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/homology")
   @homology.load()
   let log = @testkit.Log::new()
   log.capture_reports()
