@@ -50,6 +50,8 @@ pub fn renamepair(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> (@hol_light_k
 
 pub fn[TA : Compare, TB] status((@list.List[TA], @list.List[TB]), @list.List[TA]) -> Unit raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn thm_list(String) -> @list.List[@hol_light_kernel.Thm]

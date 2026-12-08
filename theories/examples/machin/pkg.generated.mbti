@@ -44,6 +44,8 @@ pub fn pi_approx_rule_v1(Int64) -> @hol_light_kernel.Thm raise
 
 pub fn poly(@list.List[@num.Num], @num.Num) -> @num.Num raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
