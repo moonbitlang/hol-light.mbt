@@ -138,15 +138,16 @@ pub fn vsubst(@list.List[(Term, Term)], Term) -> Term raise
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(@debug.Debug)
 pub enum HolType {
   Tyvar(String)
   Tyapp(String, @list.List[HolType])
 }
 pub impl Compare for HolType
+pub impl Eq for HolType
 pub impl Hash for HolType
 
-#derive(Eq, @debug.Debug)
+#derive(@debug.Debug)
 pub enum Term {
   Var(String, HolType)
   Const(String, HolType)
@@ -154,6 +155,7 @@ pub enum Term {
   Abs(Term, Term)
 }
 pub impl Compare for Term
+pub impl Eq for Term
 pub impl Hash for Term
 
 pub struct TheoryMark {
