@@ -7,4 +7,3 @@ target/
 .port/
 
 __pycache__/
-**/cache_embed.generated.mbt

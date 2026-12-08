@@ -73,9 +73,9 @@ jobs:
       - name: Verify fast_load from checked-in interface.mbt on native
         run: |
           moon test --target native library/iter/interface_wbtest.mbt -j 4
-          moon test --target native library/prime/artifact_wbtest.mbt -j 4
-          moon test --target native library/grouptheory/artifact_wbtest.mbt -j 4
-          moon test --target native library/ringtheory/artifact_wbtest.mbt -j 4
+          moon test --target native library/prime/interface_wbtest.mbt -j 4
+          moon test --target native library/grouptheory/interface_wbtest.mbt -j 4
+          moon test --target native library/ringtheory/interface_wbtest.mbt -j 4
 
       - name: Verify from-scratch and fast_load on wasm
         run: |

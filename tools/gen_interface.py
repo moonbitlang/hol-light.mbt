@@ -187,16 +187,15 @@ def run_export(
             tmp_test.unlink()
 
 
-def migrate_ref_test(pkg_dir: Path) -> Path:
+def migrate_ref_test(pkg_dir: Path) -> tuple[Path, bool]:
     pkg_name = pkg_dir.name
     theory_name = theory_name_of(pkg_dir)
     ref_file = pkg_dir / f"{pkg_name}_ref_test.mbt"
-    extra_block = ""
     if ref_file.exists():
         old_txt = ref_file.read_text()
         m = re.search(r"// BEGIN EXTRA\n(.*?)// END EXTRA", old_txt, re.S)
         if m and m.group(1).strip():
-            extra_block = m.group(1)
+            return ref_file, False
     lines = [
         f"// Kernel-safety and interface-verification test for {theory_name}.",
         "",
@@ -210,15 +209,11 @@ def migrate_ref_test(pkg_dir: Path) -> Path:
         f'    @theory.export_theory_interface("{theory_name}"),',
         f"    @{pkg_name}.theory_interface,",
         "  )",
+        "}",
+        "",
     ]
-    if extra_block:
-        lines.append("  // BEGIN EXTRA")
-        lines.append(extra_block.rstrip("\n"))
-        lines.append("  // END EXTRA")
-    lines.append("}")
-    lines.append("")
     ref_file.write_text("\n".join(lines))
-    return ref_file
+    return ref_file, True
 
 
 def main():
@@ -265,6 +260,7 @@ def main():
             chain=args.chain,
             fast_deps=not args.no_fast_deps,
         )
+        written_dirs: list[Path] = []
         for th_name, text in exported.items():
             target_dir = t2p.get(th_name)
             if target_dir is None:
@@ -274,14 +270,22 @@ def main():
             if out_file.exists() and not args.force and target_dir != pkg_dir:
                 continue
             write_interface_mbt(target_dir, th_name, text)
+            written_dirs.append(target_dir)
             print(
                 f"  Wrote {out_file.relative_to(ROOT)} "
                 f"({len(text):,} bytes, {text.count(chr(10)) + 1} lines)"
             )
         print(f"  Done in {dt:.2f}s ({len(exported)} theory/theories exported)")
         if args.migrate_ref:
-            ref_file = migrate_ref_test(pkg_dir)
-            print(f"  Migrated {ref_file.relative_to(ROOT)}")
+            for d in written_dirs:
+                ref_file, migrated = migrate_ref_test(d)
+                if migrated:
+                    print(f"  Migrated {ref_file.relative_to(ROOT)}")
+                else:
+                    print(
+                        f"  Skipped migrating {ref_file.relative_to(ROOT)} "
+                        "(has custom // BEGIN EXTRA checks — convert manually)"
+                    )
 
 
 if __name__ == "__main__":

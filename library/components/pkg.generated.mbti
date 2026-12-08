@@ -32,6 +32,8 @@ pub fn load() -> Unit
 
 pub fn strongly_valid_component_thms() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn valid_component_thms() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
