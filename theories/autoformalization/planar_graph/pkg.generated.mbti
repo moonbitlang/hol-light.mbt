@@ -29,6 +29,8 @@ pub fn graph_rotation_suppress_transport_tac((@list.List[(String, @hol_light_ker
 
 pub fn load() -> Unit
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
