@@ -83,13 +83,24 @@ pub fn[A, B] map(
   f : (A) -> B raise?,
   l : @list.List[A],
 ) -> @list.List[B] raise? {
-  let out = []
-  let mut cur = l
-  while cur is More(x, tail=rest) {
-    out.push(f(x))
-    cur = rest
+  match l {
+    Empty => Default::default()
+    More(x, tail=Empty) => @list.singleton(f(x))
+    More(x1, tail=More(x2, tail=Empty)) => {
+      let y1 = f(x1)
+      let y2 = f(x2)
+      @list.cons(y1, @list.singleton(y2))
+    }
+    _ => {
+      let out = []
+      let mut cur = l
+      while cur is More(x, tail=rest) {
+        out.push(f(x))
+        cur = rest
+      }
+      prepend_array(out, Default::default())
+    }
   }
-  prepend_array(out, Default::default())
 }
 
 ///|
@@ -225,12 +236,19 @@ pub fn[A, B] itlist(
   l : @list.List[A],
   b : B,
 ) -> B raise? {
-  let arr = l.to_array()
-  let mut acc = b
-  for i = arr.length() - 1; i >= 0; i = i - 1 {
-    acc = f(arr[i], acc)
+  match l {
+    Empty => b
+    More(x, tail=Empty) => f(x, b)
+    More(x1, tail=More(x2, tail=Empty)) => f(x1, f(x2, b))
+    _ => {
+      let arr = l.to_array()
+      let mut acc = b
+      for i = arr.length() - 1; i >= 0; i = i - 1 {
+        acc = f(arr[i], acc)
+      }
+      acc
+    }
   }
-  acc
 }
 
 ///|
@@ -252,15 +270,19 @@ pub fn[A, B] rev_itlist(
 ///|
 /// `end_itlist f [x1; ...; xn] = f x1 (f x2 (... xn))`.
 pub fn[A] end_itlist(f : (A, A) -> A raise?, l : @list.List[A]) -> A raise {
-  let arr = l.to_array()
-  if arr.is_empty() {
-    failwith("end_itlist")
+  match l {
+    Empty => failwith("end_itlist")
+    More(x, tail=Empty) => x
+    More(x1, tail=More(x2, tail=Empty)) => f(x1, x2)
+    _ => {
+      let arr = l.to_array()
+      let mut acc = arr[arr.length() - 1]
+      for i = arr.length() - 2; i >= 0; i = i - 1 {
+        acc = f(arr[i], acc)
+      }
+      acc
+    }
   }
-  let mut acc = arr[arr.length() - 1]
-  for i = arr.length() - 2; i >= 0; i = i - 1 {
-    acc = f(arr[i], acc)
-  }
-  acc
 }
 
 ///|
@@ -271,16 +293,24 @@ pub fn[A, B, C] itlist2(
   l2 : @list.List[B],
   b : C,
 ) -> C raise {
-  let a1 = l1.to_array()
-  let a2 = l2.to_array()
-  if a1.length() != a2.length() {
-    failwith("itlist2")
+  match (l1, l2) {
+    (Empty, Empty) => b
+    (More(x, tail=Empty), More(y, tail=Empty)) => f(x, y, b)
+    (More(x1, tail=More(x2, tail=Empty)), More(y1, tail=More(y2, tail=Empty))) =>
+      f(x1, y1, f(x2, y2, b))
+    _ => {
+      let a1 = l1.to_array()
+      let a2 = l2.to_array()
+      if a1.length() != a2.length() {
+        failwith("itlist2")
+      }
+      let mut acc = b
+      for i = a1.length() - 1; i >= 0; i = i - 1 {
+        acc = f(a1[i], a2[i], acc)
+      }
+      acc
+    }
   }
-  let mut acc = b
-  for i = a1.length() - 1; i >= 0; i = i - 1 {
-    acc = f(a1[i], a2[i], acc)
-  }
-  acc
 }
 
 ///|
@@ -319,8 +349,12 @@ pub fn[A, B] splitlist(
   dest : (A) -> (B, A) raise,
   x : A,
 ) -> (@list.List[B], A) raise {
-  let ls = []
-  let mut x = x
+  let (l0, r0) = dest(x) catch {
+    Failure(_) => return (Default::default(), x)
+    e => raise e
+  }
+  let ls = [l0]
+  let mut x = r0
   while true {
     let (l, r) = dest(x) catch {
       Failure(_) => break
@@ -495,26 +529,43 @@ pub fn[A] filter(
   p : (A) -> Bool raise?,
   l : @list.List[A],
 ) -> @list.List[A] raise? {
-  let suf = suffixes(l)
-  let n = suf.length() - 1
-  let elems = l.to_array()
-  let keep = Array::make(n, false)
-  for i = n - 1; i >= 0; i = i - 1 {
-    keep[i] = p(elems[i])
-  }
-  let mut last_removed = -1
-  for i in 0..<n {
-    if !keep[i] {
-      last_removed = i
+  match l {
+    Empty => l
+    More(x, tail=Empty) => if p(x) { l } else { Default::default() }
+    More(x1, tail=More(x2, tail=Empty) as t1) => {
+      let k2 = p(x2)
+      let k1 = p(x1)
+      if k2 {
+        if k1 { l } else { t1 }
+      } else if k1 {
+        @list.singleton(x1)
+      } else {
+        Default::default()
+      }
+    }
+    _ => {
+      let suf = suffixes(l)
+      let n = suf.length() - 1
+      let elems = l.to_array()
+      let keep = Array::make(n, false)
+      for i = n - 1; i >= 0; i = i - 1 {
+        keep[i] = p(elems[i])
+      }
+      let mut last_removed = -1
+      for i in 0..<n {
+        if !keep[i] {
+          last_removed = i
+        }
+      }
+      let mut acc = suf[last_removed + 1]
+      for i = last_removed - 1; i >= 0; i = i - 1 {
+        if keep[i] {
+          acc = @list.cons(elems[i], acc)
+        }
+      }
+      acc
     }
   }
-  let mut acc = suf[last_removed + 1]
-  for i = last_removed - 1; i >= 0; i = i - 1 {
-    if keep[i] {
-      acc = acc.prepend(elems[i])
-    }
-  }
-  acc
 }
 
 ///|
@@ -524,28 +575,35 @@ pub fn[A] partition(
   p : (A) -> Bool raise?,
   l : @list.List[A],
 ) -> (@list.List[A], @list.List[A]) raise? {
-  let suf = suffixes(l)
-  let elems = l.to_array()
-  let mut yes = Default::default()
-  let mut no = Default::default()
-  for i = elems.length() - 1; i >= 0; i = i - 1 {
-    let h = elems[i]
-    let t = suf[i + 1]
-    if p(h) {
-      if physical_equal(yes, t) {
-        yes = suf[i]
-        no = Default::default()
-      } else {
-        yes = yes.prepend(h)
+  match l {
+    Empty => (Default::default(), Default::default())
+    More(x, tail=Empty) =>
+      if p(x) { (l, Default::default()) } else { (Default::default(), l) }
+    _ => {
+      let suf = suffixes(l)
+      let elems = l.to_array()
+      let mut yes = Default::default()
+      let mut no = Default::default()
+      for i = elems.length() - 1; i >= 0; i = i - 1 {
+        let h = elems[i]
+        let t = suf[i + 1]
+        if p(h) {
+          if physical_equal(yes, t) {
+            yes = suf[i]
+            no = Default::default()
+          } else {
+            yes = @list.cons(h, yes)
+          }
+        } else if physical_equal(no, t) {
+          yes = Default::default()
+          no = suf[i]
+        } else {
+          no = @list.cons(h, no)
+        }
       }
-    } else if physical_equal(no, t) {
-      yes = Default::default()
-      no = suf[i]
-    } else {
-      no = no.prepend(h)
+      (yes, no)
     }
   }
-  (yes, no)
 }
 
 ///|
@@ -555,16 +613,44 @@ pub fn[A, B] mapfilter(
   f : (A) -> B raise,
   l : @list.List[A],
 ) -> @list.List[B] raise {
-  let elems = l.to_array()
-  let mut acc = Default::default()
-  for i = elems.length() - 1; i >= 0; i = i - 1 {
-    let y = f(elems[i]) catch {
-      Failure(_) => continue
-      e => raise e
+  match l {
+    Empty => Default::default()
+    More(x, tail=Empty) => {
+      let y = f(x) catch {
+        Failure(_) => return Default::default()
+        e => raise e
+      }
+      @list.singleton(y)
     }
-    acc = @list.cons(y, acc)
+    More(x1, tail=More(x2, tail=Empty)) => {
+      let mut acc = Default::default()
+      try f(x2) catch {
+        Failure(_) => ()
+        e => raise e
+      } noraise {
+        y2 => acc = @list.singleton(y2)
+      }
+      try f(x1) catch {
+        Failure(_) => ()
+        e => raise e
+      } noraise {
+        y1 => acc = @list.cons(y1, acc)
+      }
+      acc
+    }
+    _ => {
+      let elems = l.to_array()
+      let mut acc = Default::default()
+      for i = elems.length() - 1; i >= 0; i = i - 1 {
+        let y = f(elems[i]) catch {
+          Failure(_) => continue
+          e => raise e
+        }
+        acc = @list.cons(y, acc)
+      }
+      acc
+    }
   }
-  acc
 }
 
 ///|
@@ -599,12 +685,19 @@ pub fn[A, B] tryfind(f : (A) -> B raise, l : @list.List[A]) -> B raise {
 
 ///|
 pub fn[A] flat(l : @list.List[@list.List[A]]) -> @list.List[A] {
-  let arr = l.to_array()
-  let mut acc = Default::default()
-  for i = arr.length() - 1; i >= 0; i = i - 1 {
-    acc = arr[i].concat(acc)
+  match l {
+    Empty => Default::default()
+    More(x, tail=Empty) => x
+    More(x1, tail=More(x2, tail=Empty)) => x1.concat(x2)
+    _ => {
+      let arr = l.to_array()
+      let mut acc = Default::default()
+      for i = arr.length() - 1; i >= 0; i = i - 1 {
+        acc = arr[i].concat(acc)
+      }
+      acc
+    }
   }
-  acc
 }
 
 ///|
@@ -786,28 +879,42 @@ pub fn[A, B] zip(
   l1 : @list.List[A],
   l2 : @list.List[B],
 ) -> @list.List[(A, B)] raise {
-  let a1 = l1.to_array()
-  let a2 = l2.to_array()
-  if a1.length() != a2.length() {
-    failwith("zip")
+  match (l1, l2) {
+    (Empty, Empty) => Default::default()
+    (More(x, tail=Empty), More(y, tail=Empty)) => @list.singleton((x, y))
+    (More(x1, tail=More(x2, tail=Empty)), More(y1, tail=More(y2, tail=Empty))) =>
+      @list.cons((x1, y1), @list.singleton((x2, y2)))
+    _ => {
+      let a1 = l1.to_array()
+      let a2 = l2.to_array()
+      if a1.length() != a2.length() {
+        failwith("zip")
+      }
+      let mut acc = Default::default()
+      for i = a1.length() - 1; i >= 0; i = i - 1 {
+        acc = @list.cons((a1[i], a2[i]), acc)
+      }
+      acc
+    }
   }
-  let mut acc = Default::default()
-  for i = a1.length() - 1; i >= 0; i = i - 1 {
-    acc = @list.cons((a1[i], a2[i]), acc)
-  }
-  acc
 }
 
 ///|
 pub fn[A, B] unzip(l : @list.List[(A, B)]) -> (@list.List[A], @list.List[B]) {
-  let arr = l.to_array()
-  let mut xs = Default::default()
-  let mut ys = Default::default()
-  for i = arr.length() - 1; i >= 0; i = i - 1 {
-    xs = @list.cons(arr[i].0, xs)
-    ys = @list.cons(arr[i].1, ys)
+  match l {
+    Empty => (Default::default(), Default::default())
+    More(p, tail=Empty) => (@list.singleton(p.0), @list.singleton(p.1))
+    _ => {
+      let arr = l.to_array()
+      let mut xs = Default::default()
+      let mut ys = Default::default()
+      for i = arr.length() - 1; i >= 0; i = i - 1 {
+        xs = @list.cons(arr[i].0, xs)
+        ys = @list.cons(arr[i].1, ys)
+      }
+      (xs, ys)
+    }
   }
-  (xs, ys)
 }
 
 ///|
@@ -877,12 +984,13 @@ pub fn[A] sort(
 ///|
 /// Remove adjacent (NB!) equal elements, sharing unchanged suffixes.
 pub fn[A : Eq] uniq(l : @list.List[A]) -> @list.List[A] {
+  match l {
+    Empty | More(_, tail=Empty) => return l
+    _ => ()
+  }
   let suf = suffixes(l)
   let elems = l.to_array()
   let n = elems.length()
-  if n < 2 {
-    return l
-  }
   // acc = uniq of the suffix starting at i, processed from the end.
   let mut acc = suf[n - 1]
   for i = n - 2; i >= 0; i = i - 1 {
@@ -1119,6 +1227,25 @@ pub fn[A, B] time(f : (A) -> B raise, x : A) -> B raise {
 /// element and returns `l` itself if nothing changed. `f` is applied from
 /// the head of the list.
 pub fn[A] qmap(f : (A) -> A raise?, l : @list.List[A]) -> @list.List[A] raise? {
+  match l {
+    Empty => return l
+    More(x, tail=Empty) => {
+      let y = f(x)
+      return if physical_equal(x, y) { l } else { @list.singleton(y) }
+    }
+    More(x1, tail=More(x2, tail=Empty) as t1) => {
+      let y1 = f(x1)
+      let y2 = f(x2)
+      return if !physical_equal(x2, y2) {
+        @list.cons(y1, @list.singleton(y2))
+      } else if !physical_equal(x1, y1) {
+        @list.cons(y1, t1)
+      } else {
+        l
+      }
+    }
+    _ => ()
+  }
   let mut prefix : Array[A]? = None
   // The original cells after the last change are still shareable. Copy them
   // into the buffer only if a later change makes them part of the prefix.

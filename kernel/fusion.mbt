@@ -21,15 +21,21 @@ fn[A : Eq] mem(x : A, l : @list.List[A]) -> Bool {
 /// `l2` (and not repeated later in `l1`) are put in front of `l2`, keeping
 /// their order.
 fn[A : Eq] union(l1 : @list.List[A], l2 : @list.List[A]) -> @list.List[A] {
-  let mut acc = l2
-  let mut cur = l1.rev()
-  while cur is More(x, tail=rest) {
-    if !mem(x, acc) {
-      acc = @list.cons(x, acc)
+  match l1 {
+    Empty => l2
+    More(x, tail=Empty) => if mem(x, l2) { l2 } else { @list.cons(x, l2) }
+    _ => {
+      let mut acc = l2
+      let mut cur = l1.rev()
+      while cur is More(x, tail=rest) {
+        if !mem(x, acc) {
+          acc = @list.cons(x, acc)
+        }
+        cur = rest
+      }
+      acc
     }
-    cur = rest
   }
-  acc
 }
 
 ///|
@@ -63,11 +69,6 @@ fn[A] filter_share(p : (A) -> Bool, l : @list.List[A]) -> @list.List[A] {
 }
 
 ///|
-fn[A : Eq] subtract(l1 : @list.List[A], l2 : @list.List[A]) -> @list.List[A] {
-  filter_share(x => !mem(x, l2), l1)
-}
-
-///|
 fn[A : Eq] subset(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
   l1.all(x => mem(x, l2))
 }
@@ -90,27 +91,47 @@ fn[A, B : Eq] rev_assocd(a : B, l : @list.List[(A, B)], d : A) -> A {
 /// (physically) changed element, and returns `l` itself if nothing changed.
 /// `f` is applied from the head of the list, as in OCaml.
 fn[A] qmap(f : (A) -> A raise?, l : @list.List[A]) -> @list.List[A] raise? {
-  let suf = suffixes(l)
-  let n = suf.length() - 1
-  let images = Array(capacity=n)
-  let mut last_changed = -1
-  for i in 0..<n {
-    match suf[i] {
-      More(x, tail=_) => {
-        let y = f(x)
-        if !physical_equal(x, y) {
-          last_changed = i
-        }
-        images.push(y)
+  match l {
+    Empty => l
+    More(x, tail=Empty) => {
+      let y = f(x)
+      if physical_equal(x, y) { l } else { @list.singleton(y) }
+    }
+    More(x1, tail=More(x2, tail=Empty) as t1) => {
+      let y1 = f(x1)
+      let y2 = f(x2)
+      if !physical_equal(x2, y2) {
+        @list.cons(y1, @list.singleton(y2))
+      } else if !physical_equal(x1, y1) {
+        @list.cons(y1, t1)
+      } else {
+        l
       }
-      Empty => ()
+    }
+    _ => {
+      let suf = suffixes(l)
+      let n = suf.length() - 1
+      let images = Array(capacity=n)
+      let mut last_changed = -1
+      for i in 0..<n {
+        match suf[i] {
+          More(x, tail=_) => {
+            let y = f(x)
+            if !physical_equal(x, y) {
+              last_changed = i
+            }
+            images.push(y)
+          }
+          Empty => ()
+        }
+      }
+      let mut acc = suf[last_changed + 1]
+      for i = last_changed; i >= 0; i = i - 1 {
+        acc = @list.cons(images[i], acc)
+      }
+      acc
     }
   }
-  let mut acc = suf[last_changed + 1]
-  for i = last_changed; i >= 0; i = i - 1 {
-    acc = @list.cons(images[i], acc)
-  }
-  acc
 }
 
 // ---------------------------------------------------------------------------
@@ -215,9 +236,30 @@ pub fn tyvars(ty : HolType) -> @list.List[HolType] {
 /// Substitute types for type variables. Non-variables in the substitution
 /// list are ignored, and for repeated variables the first entry wins.
 pub fn type_subst(i : @list.List[(HolType, HolType)], ty : HolType) -> HolType {
+  if i is Empty {
+    return ty
+  }
   match ty {
     Tyapp(tycon, args) => {
-      let args1 = qmap(a => type_subst(i, a), args)
+      let args1 = match args {
+        Empty => args
+        More(a, tail=Empty) => {
+          let a1 = type_subst(i, a)
+          if physical_equal(a1, a) { args } else { @list.singleton(a1) }
+        }
+        More(a, tail=More(b, tail=Empty) as t1) => {
+          let a1 = type_subst(i, a)
+          let b1 = type_subst(i, b)
+          if !physical_equal(b1, b) {
+            @list.cons(a1, @list.singleton(b1))
+          } else if !physical_equal(a1, a) {
+            @list.cons(a1, t1)
+          } else {
+            args
+          }
+        }
+        _ => qmap(a => type_subst(i, a), args)
+      }
       if physical_equal(args1, args) {
         ty
       } else {
@@ -383,13 +425,50 @@ pub fn dest_abs(tm : Term) -> (Term, Term) raise {
   }
 }
 
+fn[A : Eq] remove_one(x : A, l : @list.List[A]) -> @list.List[A] {
+  match l {
+    Empty => l
+    More(h, tail=t) =>
+      if h == x {
+        t
+      } else {
+        let mut cur = t
+        let mut found = false
+        while cur is More(y, tail=rest) {
+          if y == x {
+            found = true
+            break
+          }
+          cur = rest
+        }
+        if !found {
+          return l
+        }
+        let prefix = [h]
+        let mut rest = t
+        while rest is More(y, tail=ys) {
+          if y == x {
+            let mut acc = ys
+            for i = prefix.length() - 1; i >= 0; i = i - 1 {
+              acc = @list.cons(prefix[i], acc)
+            }
+            return acc
+          }
+          prefix.push(y)
+          rest = ys
+        }
+        l
+      }
+  }
+}
+
 ///|
 /// Free variables of a term, in OCaml HOL Light's order.
 pub fn frees(tm : Term) -> @list.List[Term] {
   match tm {
     Var(_) => @list.singleton(tm)
     Const(_) => Default::default()
-    Abs(bv, bod) => subtract(frees(bod), @list.singleton(bv))
+    Abs(bv, bod) => remove_one(bv, frees(bod))
     Comb(s, t) => union(frees(s), frees(t))
   }
 }
@@ -740,11 +819,18 @@ fn term_union(l1 : @list.List[Term], l2 : @list.List[Term]) -> @list.List[Term] 
 ///|
 /// Remove the element alpha-equivalent to `t` (if any) from a sorted list.
 fn term_remove(t : Term, l : @list.List[Term]) -> @list.List[Term] {
-  let prefix = []
-  let mut rest = l
-  while true {
-    match rest {
-      More(s, tail=ss) => {
+  match l {
+    Empty => l
+    More(s0, tail=ss0) => {
+      let c0 = alphaorder(t, s0)
+      if c0 == 0 {
+        return ss0
+      } else if c0 < 0 {
+        return l
+      }
+      let prefix = [s0]
+      let mut rest = ss0
+      while rest is More(s, tail=ss) {
         let c = alphaorder(t, s)
         if c > 0 {
           prefix.push(s)
@@ -752,17 +838,16 @@ fn term_remove(t : Term, l : @list.List[Term]) -> @list.List[Term] {
         } else if c == 0 {
           let mut acc = ss
           for i = prefix.length() - 1; i >= 0; i = i - 1 {
-            acc = acc.prepend(prefix[i])
+            acc = @list.cons(prefix[i], acc)
           }
           return acc
         } else {
           return l
         }
       }
-      Empty => return l
+      l
     }
   }
-  l
 }
 
 ///|
@@ -772,32 +857,41 @@ fn term_image(
   f : (Term) -> Term raise?,
   l : @list.List[Term],
 ) -> @list.List[Term] raise? {
-  // OCaml: `let h' = f h and t' = term_image f t in ...`, evaluated
-  // left to right, so `f` is applied from the head of the list.
-  let suf = suffixes(l)
-  let n = suf.length() - 1
-  let heads = Array(capacity=n)
-  let images = Array(capacity=n)
-  for i in 0..<n {
-    match suf[i] {
-      More(x, tail=_) => {
-        heads.push(x)
-        images.push(f(x))
+  match l {
+    Empty => l
+    More(x, tail=Empty) => {
+      let y = f(x)
+      if physical_equal(y, x) { l } else { @list.singleton(y) }
+    }
+    _ => {
+      // OCaml: `let h' = f h and t' = term_image f t in ...`, evaluated
+      // left to right, so `f` is applied from the head of the list.
+      let suf = suffixes(l)
+      let n = suf.length() - 1
+      let heads = Array(capacity=n)
+      let images = Array(capacity=n)
+      for i in 0..<n {
+        match suf[i] {
+          More(x, tail=_) => {
+            heads.push(x)
+            images.push(f(x))
+          }
+          Empty => ()
+        }
       }
-      Empty => ()
+      let mut acc = suf[n]
+      let mut same = true
+      for i = n - 1; i >= 0; i = i - 1 {
+        if same && physical_equal(images[i], heads[i]) {
+          acc = suf[i]
+        } else {
+          same = false
+          acc = term_union(@list.singleton(images[i]), acc)
+        }
+      }
+      acc
     }
   }
-  let mut acc = suf[n]
-  let mut same = true
-  for i = n - 1; i >= 0; i = i - 1 {
-    if same && physical_equal(images[i], heads[i]) {
-      acc = suf[i]
-    } else {
-      same = false
-      acc = term_union(@list.singleton(images[i]), acc)
-    }
-  }
-  acc
 }
 
 // ---------------------------------------------------------------------------
