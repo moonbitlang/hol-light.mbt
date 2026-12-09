@@ -213,6 +213,29 @@ pub fn mk_local_interface(x27 : String) -> @list.List[Unit] raise {
 }
 
 ///|
+/// Replay the non-kernel side effects (`local_defs`, `upstream_names`, and
+/// `add_interface`) for kernel constants introduced via
+/// `local_definition(package_name, ...)` when a theory is fast-loaded from its
+/// checked-in interface.
+pub fn replay_local_definitions(package_name : String) -> Unit raise {
+  let prefix = package_name + "_"
+  let prefix_len = prefix.length()
+  let consts = @kernel.constants().to_array()
+  for i = consts.length() - 1; i >= 0; i = i - 1 {
+    let (cname_p, ty) = consts[i]
+    if cname_p.has_prefix(prefix) && !upstream_names.contains(cname_p) {
+      let cname = cname_p[prefix_len:].to_owned()
+      let lv_p = @kernel.mk_var(cname_p, ty)
+      local_defs().val = (local_defs().val).prepend(
+        (package_name, (cname, lv_p)),
+      )
+      upstream_names[cname_p] = package_name + "'" + cname
+      add_interface(cname, lv_p)
+    }
+  }
+}
+
+///|
 fn load_steps() -> Unit {
   step_1()
   step_2()

@@ -101,9 +101,11 @@ fn load_hooks() -> Unit raise {
   step_176()
   step_177()
   step_178()
+  @lib_ext.replay_local_definitions("euclid")
   step_191()
   step_192()
   step_195()
+  @lib_ext.replay_local_definitions("trig")
   step_204()
   step_205()
 }

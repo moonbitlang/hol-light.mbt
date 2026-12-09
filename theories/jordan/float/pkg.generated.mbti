@@ -127,6 +127,8 @@ pub fn test_(Unit) -> Unit raise
 
 pub fn test__v1(Unit) -> Unit raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

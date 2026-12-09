@@ -12,7 +12,6 @@ import {
 }
 
 import {
-  "moonbitlang/hol_light/term_syntax",
   "moonbitlang/hol_light/testkit",
 } for "test"
 

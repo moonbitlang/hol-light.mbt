@@ -5,8 +5,7 @@ import {
 warnings = "-text_segment_excceed"
 
 import {
-  "moonbitlang/hol_light/term_syntax",
-  "moonbitlang/hol_light/kernel",
+  "moonbitlang/hol_light/theory",
   "moonbitlang/hol_light_theories/probability/probability_measure",
   "moonbitlang/hol_light_theories/probability/random_variables",
   "moonbitlang/hol_light_theories/probability/independence",

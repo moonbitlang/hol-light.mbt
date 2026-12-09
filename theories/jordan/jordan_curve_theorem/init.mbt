@@ -100,4 +100,5 @@ fn load_hooks() -> Unit raise {
   step_1449()
   step_1480()
   step_1482()
+  @lib_ext.replay_local_definitions("jordan")
 }
