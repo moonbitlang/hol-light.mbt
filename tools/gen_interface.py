@@ -134,11 +134,12 @@ def run_export(
             )
             wasms = list(out_dir.glob("*.whitebox_test.wasm"))
             assert len(wasms) == 1, f"Expected 1 whitebox_test.wasm in {out_dir}, got {wasms}"
+            stack_kb = t.stack_limit_kb(60000)
             r = subprocess.run(
                 [
                     "sh",
                     "-c",
-                    'ulimit -s 65532 2>/dev/null; exec moonrun --stack-size 60000 --test-args "_interface_export_wbtest.mbt:0-1" "$1" --',
+                    f'ulimit -s {stack_kb} 2>/dev/null; exec moonrun --stack-size 60000 --test-args "_interface_export_wbtest.mbt:0-1" "$1" --',
                     "sh",
                     str(wasms[0]),
                 ],

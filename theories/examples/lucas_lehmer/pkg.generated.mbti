@@ -13,6 +13,8 @@ pub fn load() -> Unit
 
 pub fn lucas_lehmer_rule(Int64) -> @hol_light_kernel.Thm raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
