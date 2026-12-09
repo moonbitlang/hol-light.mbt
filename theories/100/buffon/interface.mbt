@@ -1,0 +1,51 @@
+// Checked-in human-readable theory interface for 100/buffon.
+// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/100/buffon`.
+
+///|
+pub let theory_interface : String =
+  #|theory "100/buffon"
+  #|
+  #|const uniform_rv : prob_space('A) -> ('A -> real) -> real -> real -> bool
+  #|
+  #|def uniform_rv['A] = (λ _v1 : prob_space('A), λ _v2 : 'A -> real, λ _v3 _v4 : real, random_variable _v1 _v2 ∧ real_lt _v3 _v4 ∧ (∀ t : real, distribution_fn _v1 _v2 t = COND (real_lt t _v3) (real_of_num 0) (COND (real_le _v4 t) (real_of_num 1) (real_div (real_sub t _v3) (real_sub _v4 _v3)))))
+  #|
+  #|thm uniform_rv = |- ∀ p : prob_space('A), ∀ X : 'A -> real, ∀ b a : real, uniform_rv p X a b <=> random_variable p X ∧ real_lt a b ∧ (∀ t : real, distribution_fn p X t = COND (real_lt t a) (real_of_num 0) (COND (real_le b t) (real_of_num 1) (real_div (real_sub t a) (real_sub b a))))
+  #|thm UNIFORM_RV_IMP_RV = |- ∀ p : prob_space('A), ∀ X : 'A -> real, ∀ a b : real, uniform_rv p X a b ==> random_variable p X
+  #|thm UNIFORM_RV_BOUNDS = |- ∀ p : prob_space('A), ∀ X : 'A -> real, ∀ a b : real, uniform_rv p X a b ==> real_lt a b
+  #|thm UNIFORM_RV_CDF_MID = |- ∀ p : prob_space('A), ∀ X : 'A -> real, ∀ a b t : real, uniform_rv p X a b ∧ real_le a t ∧ real_lt t b ==> distribution_fn p X t = real_div (real_sub t a) (real_sub b a)
+  #|thm UNIFORM_RV_CDF_HIGH = |- ∀ p : prob_space('A), ∀ X : 'A -> real, ∀ a b t : real, uniform_rv p X a b ∧ real_le b t ==> distribution_fn p X t = real_of_num 1
+  #|thm UNIFORM_RV_CDF_LOW = |- ∀ p : prob_space('A), ∀ X : 'A -> real, ∀ a b t : real, uniform_rv p X a b ∧ real_lt t a ==> distribution_fn p X t = real_of_num 0
+  #|thm UNIFORM_RV_CDF_ZERO = |- ∀ p : prob_space('A), ∀ X : 'A -> real, ∀ b t : real, uniform_rv p X (real_of_num 0) b ∧ real_le (real_of_num 0) t ∧ real_lt t b ==> distribution_fn p X t = real_div t b
+  #|thm UNIFORM_ZERO_CDF_RANGE = |- ∀ p : prob_space('A), ∀ X : 'A -> real, ∀ b c : real, uniform_rv p X (real_of_num 0) b ∧ real_le (real_of_num 0) c ∧ real_le c b ==> distribution_fn p X c = real_div c b
+  #|thm HAS_REAL_INTEGRAL_SIN_0_PI = |- has_real_integral sin (real_of_num 2) (closed_real_interval (CONS (real_of_num 0, pi) NIL[prod(real, real)]))
+  #|thm HAS_REAL_INTEGRAL_CMUL_SIN_0_PI = |- ∀ c : real, has_real_integral (λ t : real, real_mul c (sin t)) (real_mul (real_of_num 2) c) (closed_real_interval (CONS (real_of_num 0, pi) NIL[prod(real, real)]))
+  #|thm SIN_LIPSCHITZ = |- ∀ a b : real, real_le (real_abs (real_sub (sin b) (sin a))) (real_abs (real_sub b a))
+  #|thm REAL_EQ_EPSILON = |- ∀ x y : real, (∀ e : real, real_lt (real_of_num 0) e ==> real_lt (real_abs (real_sub x y)) e) ==> x = y
+  #|thm SANDWICH_ABS_BOUND = |- ∀ a b l r : real, real_le l a ∧ real_le a r ∧ real_le l b ∧ real_le b r ==> real_le (real_abs (real_sub a b)) (real_sub r l)
+  #|thm INDEP_JOINT_CDF = |- ∀ p : prob_space('A), ∀ X Y : 'A -> real, ∀ a b : real, indep_rv p X Y ==> prob p (GSPEC (λ `GEN%PVAR%1` : 'A, ∃ x : 'A, SETSPEC `GEN%PVAR%1` (IN x (prob_carrier p) ∧ real_le (X x) a ∧ real_le (Y x) b) x)) = real_mul (distribution_fn p X a) (distribution_fn p Y b)
+  #|thm PROB_SUBSET_DIFF = |- ∀ p : prob_space('A), ∀ a b : 'A -> bool, IN a (prob_events p) ∧ IN b (prob_events p) ∧ SUBSET b a ==> prob p (DIFF a b) = real_sub (prob p a) (prob p b)
+  #|thm INDEP_RECT_PROB = |- ∀ p : prob_space('A), ∀ X Theta : 'A -> real, ∀ c a' b' : real, indep_rv p X Theta ∧ real_le a' b' ==> prob p (GSPEC (λ `GEN%PVAR%1` : 'A, ∃ x : 'A, SETSPEC `GEN%PVAR%1` (IN x (prob_carrier p) ∧ real_le (X x) c ∧ real_lt a' (Theta x) ∧ real_le (Theta x) b') x)) = real_mul (distribution_fn p X c) (real_sub (distribution_fn p Theta b') (distribution_fn p Theta a'))
+  #|thm UNIFORM_RECT_PROB = |- ∀ p : prob_space('A), ∀ X Theta : 'A -> real, ∀ d c a' b' : real, uniform_rv p X (real_of_num 0) (real_div d (real_of_num 2)) ∧ uniform_rv p Theta (real_of_num 0) pi ∧ indep_rv p X Theta ∧ real_le (real_of_num 0) c ∧ real_le c (real_div d (real_of_num 2)) ∧ real_le (real_of_num 0) a' ∧ real_le a' b' ∧ real_le b' pi ==> prob p (GSPEC (λ `GEN%PVAR%1` : 'A, ∃ x : 'A, SETSPEC `GEN%PVAR%1` (IN x (prob_carrier p) ∧ real_le (X x) c ∧ real_lt a' (Theta x) ∧ real_le (Theta x) b') x)) = real_mul (real_div c (real_div d (real_of_num 2))) (real_div (real_sub b' a') pi)
+  #|thm PROB_FINITE_ADDITIVE = |- ∀ p : prob_space('A), ∀ A : num -> 'A -> bool, ∀ n : num, (∀ k : num, k <= n ==> IN (A k) (prob_events p)) ∧ (∀ i j : num, i <= n ∧ j <= n ∧ ¬(i = j) ==> DISJOINT (A i) (A j)) ==> prob p (UNIONS (IMAGE A (`..` 0 n))) = sum (`..` 0 n) (λ k : num, prob p (A k))
+  #|thm SKOLEM_PAIR = [P : 'A -> 'B -> 'C -> bool] |- (∀ x : 'A, ∃ a : 'B, ∃ b : 'C, P x a b) <=> (∃ f : 'A -> 'B, ∃ g : 'A -> 'C, ∀ x : 'A, P x (f x) (g x))
+  #|thm MIN_CONTRACTION = |- ∀ c x y : real, real_le x y ==> real_le (real_sub (real_min c y) (real_min c x)) (real_sub y x)
+  #|thm MIN_ABS_LIPSCHITZ = |- ∀ c x y : real, real_le (real_abs (real_sub (real_min c x) (real_min c y))) (real_abs (real_sub x y))
+  #|thm MIN_SIN_OSCILLATION = |- ∀ l d a b : real, real_lt (real_of_num 0) l ∧ real_lt (real_of_num 0) d ∧ real_le a b ∧ real_le (real_of_num 0) a ∧ real_le b pi ==> (∃ m M : real, (∀ t : real, IN t (closed_real_interval (CONS (a, b) NIL[prod(real, real)])) ==> real_le m (real_min (real_div d (real_of_num 2)) (real_mul (real_div l (real_of_num 2)) (sin t))) ∧ real_le (real_min (real_div d (real_of_num 2)) (real_mul (real_div l (real_of_num 2)) (sin t))) M) ∧ real_le (real_sub M m) (real_mul (real_div l (real_of_num 2)) (real_sub b a)) ∧ real_le (real_of_num 0) m ∧ real_le m (real_div d (real_of_num 2)) ∧ real_le M (real_div d (real_of_num 2)))
+  #|thm BUFFON_GENERAL_CORE_BOUND = |- ∀ p : prob_space('A), ∀ X Theta : 'A -> real, ∀ l d : real, real_lt (real_of_num 0) l ∧ real_lt (real_of_num 0) d ∧ uniform_rv p X (real_of_num 0) (real_div d (real_of_num 2)) ∧ uniform_rv p Theta (real_of_num 0) pi ∧ indep_rv p X Theta ==> (∀ N : num, 1 <= N ==> real_le (real_abs (real_sub (prob p (GSPEC (λ `GEN%PVAR%1` : 'A, ∃ x : 'A, SETSPEC `GEN%PVAR%1` (IN x (prob_carrier p) ∧ real_le (X x) (real_mul (real_div l (real_of_num 2)) (sin (Theta x)))) x))) (real_mul (real_div (real_of_num 2) (real_mul d pi)) (real_integral (closed_real_interval (CONS (real_of_num 0, pi) NIL[prod(real, real)])) (λ t : real, real_min (real_div d (real_of_num 2)) (real_mul (real_div l (real_of_num 2)) (sin t))))))) (real_mul l (real_div pi (real_mul d (real_of_num N)))))
+  #|thm BUFFON_GENERAL_BRIDGE = |- ∀ p : prob_space('A), ∀ X Theta : 'A -> real, ∀ l d : real, real_lt (real_of_num 0) l ∧ real_lt (real_of_num 0) d ∧ uniform_rv p X (real_of_num 0) (real_div d (real_of_num 2)) ∧ uniform_rv p Theta (real_of_num 0) pi ∧ indep_rv p X Theta ==> prob p (GSPEC (λ `GEN%PVAR%1` : 'A, ∃ x : 'A, SETSPEC `GEN%PVAR%1` (IN x (prob_carrier p) ∧ real_le (X x) (real_mul (real_div l (real_of_num 2)) (sin (Theta x)))) x)) = real_mul (real_div (real_of_num 2) (real_mul d pi)) (real_integral (closed_real_interval (CONS (real_of_num 0, pi) NIL[prod(real, real)])) (λ t : real, real_min (real_div d (real_of_num 2)) (real_mul (real_div l (real_of_num 2)) (sin t))))
+  #|thm BUFFON_GENERAL = |- ∀ p : prob_space('A), ∀ X Theta : 'A -> real, ∀ l d : real, real_lt (real_of_num 0) l ∧ real_lt (real_of_num 0) d ∧ uniform_rv p X (real_of_num 0) (real_div d (real_of_num 2)) ∧ uniform_rv p Theta (real_of_num 0) pi ∧ indep_rv p X Theta ==> prob p (GSPEC (λ `GEN%PVAR%1` : 'A, ∃ x : 'A, SETSPEC `GEN%PVAR%1` (IN x (prob_carrier p) ∧ real_le (X x) (real_mul (real_div l (real_of_num 2)) (sin (Theta x)))) x)) = real_mul (real_div (real_of_num 2) (real_mul pi d)) (real_integral (closed_real_interval (CONS (real_of_num 0, pi) NIL[prod(real, real)])) (λ t : real, real_min (real_div d (real_of_num 2)) (real_mul (real_div l (real_of_num 2)) (sin t))))
+  #|thm MIN_SIN_INTEGRAL_SHORT = |- ∀ l d : real, real_lt (real_of_num 0) l ∧ real_lt (real_of_num 0) d ∧ real_le l d ==> real_integral (closed_real_interval (CONS (real_of_num 0, pi) NIL[prod(real, real)])) (λ t : real, real_min (real_div d (real_of_num 2)) (real_mul (real_div l (real_of_num 2)) (sin t))) = l
+  #|thm BUFFON_SHORT = |- ∀ p : prob_space('A), ∀ X Theta : 'A -> real, ∀ l d : real, real_lt (real_of_num 0) l ∧ real_le l d ∧ real_lt (real_of_num 0) d ∧ uniform_rv p X (real_of_num 0) (real_div d (real_of_num 2)) ∧ uniform_rv p Theta (real_of_num 0) pi ∧ indep_rv p X Theta ==> prob p (GSPEC (λ `GEN%PVAR%1` : 'A, ∃ x : 'A, SETSPEC `GEN%PVAR%1` (IN x (prob_carrier p) ∧ real_le (X x) (real_mul (real_div l (real_of_num 2)) (sin (Theta x)))) x)) = real_div (real_mul (real_of_num 2) l) (real_mul pi d)
+  #|thm SIN_PI_SUB = |- ∀ x : real, sin (real_sub pi x) = sin x
+  #|thm COS_PI_SUB = |- ∀ x : real, cos (real_sub pi x) = real_neg (cos x)
+  #|thm HAS_REAL_INTEGRAL_SIN = |- ∀ a b : real, real_le a b ==> has_real_integral sin (real_sub (cos a) (cos b)) (closed_real_interval (CONS (a, b) NIL[prod(real, real)]))
+  #|thm HAS_REAL_INTEGRAL_CMUL_SIN = |- ∀ c a b : real, real_le a b ==> has_real_integral (λ t : real, real_mul c (sin t)) (real_mul c (real_sub (cos a) (cos b))) (closed_real_interval (CONS (a, b) NIL[prod(real, real)]))
+  #|thm MIN_SIN_INTEGRAL_LONG = |- ∀ l d : real, real_lt (real_of_num 0) l ∧ real_lt (real_of_num 0) d ∧ real_le d l ==> real_integral (closed_real_interval (CONS (real_of_num 0, pi) NIL[prod(real, real)])) (λ t : real, real_min (real_div d (real_of_num 2)) (real_mul (real_div l (real_of_num 2)) (sin t))) = real_add (real_sub l (sqrt (real_sub (real_pow l 2) (real_pow d 2)))) (real_mul d (acs (real_div d l)))
+  #|thm BUFFON_LONG = |- ∀ p : prob_space('A), ∀ X Theta : 'A -> real, ∀ l d : real, real_lt (real_of_num 0) l ∧ real_lt (real_of_num 0) d ∧ real_le d l ∧ uniform_rv p X (real_of_num 0) (real_div d (real_of_num 2)) ∧ uniform_rv p Theta (real_of_num 0) pi ∧ indep_rv p X Theta ==> prob p (GSPEC (λ `GEN%PVAR%1` : 'A, ∃ x : 'A, SETSPEC `GEN%PVAR%1` (IN x (prob_carrier p) ∧ real_le (X x) (real_mul (real_div l (real_of_num 2)) (sin (Theta x)))) x)) = real_mul (real_div (real_of_num 2) (real_mul pi d)) (real_add (real_sub l (sqrt (real_sub (real_pow l 2) (real_pow d 2)))) (real_mul d (acs (real_div d l))))
+  #|
+  #|state pair_def uniform_rv
+
+///|
+fn init {
+  @theory.register_interface("100/buffon", theory_interface)
+}

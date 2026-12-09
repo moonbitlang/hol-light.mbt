@@ -11,6 +11,8 @@ pub fn cyclic_perm_subgoal_then(@hol_light_kernel.Term) -> (((@hol_light_kernel.
 
 pub fn load() -> Unit
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
