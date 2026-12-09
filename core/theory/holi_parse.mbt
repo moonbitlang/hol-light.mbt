@@ -1210,9 +1210,13 @@ fn types_are_variants(t1 : @kernel.HolType, t2 : @kernel.HolType) -> Bool {
 }
 
 ///|
-fn bound_index(env : Array[String], name : String) -> Int {
+fn bound_index(
+  env : Array[(String, @kernel.HolType)],
+  name : String,
+  ty : @kernel.HolType,
+) -> Int {
   for i = env.length() - 1; i >= 0; i = i - 1 {
-    if env[i] == name {
+    if env[i].0 == name && env[i].1 == ty {
       return env.length() - 1 - i
     }
   }
@@ -1225,8 +1229,8 @@ fn match_tm_variant(
   tm2 : @kernel.Term,
   fwd : Map[String, String],
   rev : Map[String, String],
-  env1 : Array[String],
-  env2 : Array[String],
+  env1 : Array[(String, @kernel.HolType)],
+  env2 : Array[(String, @kernel.HolType)],
 ) -> Bool {
   if @kernel.is_var(tm1) && @kernel.is_var(tm2) {
     let (n1, ty1) = @kernel.dest_var(tm1) catch { _ => return false }
@@ -1234,8 +1238,8 @@ fn match_tm_variant(
     if !match_ty_variant(ty1, ty2, fwd, rev) {
       return false
     }
-    let idx1 = bound_index(env1, n1)
-    let idx2 = bound_index(env2, n2)
+    let idx1 = bound_index(env1, n1, ty1)
+    let idx2 = bound_index(env2, n2, ty2)
     if idx1 >= 0 || idx2 >= 0 {
       idx1 == idx2
     } else {
@@ -1258,8 +1262,8 @@ fn match_tm_variant(
     if !match_ty_variant(ty1, ty2, fwd, rev) {
       return false
     }
-    env1.push(n1)
-    env2.push(n2)
+    env1.push((n1, ty1))
+    env2.push((n2, ty2))
     let ok = match_tm_variant(b1, b2, fwd, rev, env1, env2)
     ignore(env1.pop())
     ignore(env2.pop())
