@@ -14,6 +14,7 @@ pub fn load() -> Unit {
   @misc_functions.load()
   @misc_vars.load()
   @arith_options.load()
+  guard_default_base()
   if @theory.fast_load.val {
     let hit = thm_store.try_fast_load(load_hooks) catch {
       e =>
@@ -49,6 +50,7 @@ pub fn load_alone() -> Unit {
   @misc_functions.load()
   @misc_vars.load()
   @arith_options.load()
+  guard_default_base()
   if @theory.fast_load.val {
     let hit = thm_store.try_fast_load(load_hooks) catch {
       e =>
@@ -74,6 +76,63 @@ pub fn load_alone() -> Unit {
 }
 
 ///|
+/// The checked-in interfaces for `arith_num` and its base-dependent downstream
+/// theories were generated for the default `@arith_options.base().val == 200L`.
+/// When a caller configures a different base, force from-scratch proofs across
+/// the affected chain instead of fast-loading base-200 snapshots.
+fn guard_default_base() -> Unit {
+  if @arith_options.base().val != 200L {
+    let dependent = [
+      "Formal_ineqs/arith/arith_num",
+      "Formal_ineqs/arith/num_exp_theory",
+      "Formal_ineqs/arith/float_theory",
+      "Formal_ineqs/arith/arith_float",
+      "Formal_ineqs/arith/more_float",
+      "Formal_ineqs/arith/float_pow",
+      "Formal_ineqs/list/list_float",
+      "Formal_ineqs/trig/exp_eval",
+      "Formal_ineqs/trig/log_eval",
+      "Formal_ineqs/trig/atn_eval",
+      "Formal_ineqs/trig/asn_acs_eval",
+      "Formal_ineqs/trig/cos_bounds_eval",
+      "Formal_ineqs/trig/cos_eval",
+      "Formal_ineqs/trig/sin_eval",
+      "Formal_ineqs/trig/matan_eval",
+      "Formal_ineqs/taylor/m_taylor",
+      "Formal_ineqs/taylor/m_taylor_arith",
+      "Formal_ineqs/verifier/m_verifier",
+    ]
+    for th in dependent {
+      @theory.force_prove(th)
+    }
+  }
+}
+
+///|
+fn load_def_basic_array() -> Unit raise {
+  let by_name : Map[String, @kernel.Thm] = Map([])
+  for d in @kernel.definitions() {
+    match (try Some(@kernel.dest_eq(@kernel.concl(d))) catch { _ => None }) {
+      Some((lhs, _)) =>
+        match (try Some(@kernel.dest_const(lhs)) catch { _ => None }) {
+          Some((cn, _)) => by_name[cn] = d
+          None => ()
+        }
+      None => ()
+    }
+  }
+  def_basic_array_c.set(
+    @lib.array_init(maximum(), i => {
+      let name = @lib.array_get(names_array(), @lib.int64_to_int(i))
+      match by_name.get(name) {
+        Some(th) => th
+        None => raise Failure("arith_num fast-load: missing definition " + name)
+      }
+    }),
+  )
+}
+
+///|
 fn load_hooks() -> Unit raise {
   step_1()
   step_2()
@@ -84,7 +143,7 @@ fn load_hooks() -> Unit raise {
   step_7()
   step_8()
   step_10()
-  step_13()
+  load_def_basic_array()
   step_14()
   step_15()
   step_16()
@@ -105,7 +164,6 @@ fn load_hooks() -> Unit raise {
   step_37()
   step_38()
   step_39()
-  step_40()
   step_44()
   step_45()
   step_48()
@@ -135,8 +193,6 @@ fn load_hooks() -> Unit raise {
   step_95()
   step_96()
   step_97()
-  step_101()
-  step_102()
   step_104()
   step_105()
   step_106()
@@ -149,7 +205,6 @@ fn load_hooks() -> Unit raise {
   step_124()
   step_125()
   step_126()
-  step_127()
   step_129()
   step_130()
   step_132()

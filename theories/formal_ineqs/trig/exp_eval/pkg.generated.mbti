@@ -50,6 +50,8 @@ pub fn reduce_float(@hol_light_kernel.Term) -> (Bool, Int64, @hol_light_kernel.T
 
 pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn x_pow_over_fact(Double, Int64) -> Double raise

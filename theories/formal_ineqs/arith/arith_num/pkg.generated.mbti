@@ -239,6 +239,8 @@ pub fn th_suc_array() -> FixedArray[@hol_light_kernel.Thm]
 
 pub fn th_suc_table() -> Map[String, @hol_light_kernel.Thm]
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

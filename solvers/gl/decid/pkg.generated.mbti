@@ -70,6 +70,8 @@ pub fn strip_holds_tcl((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_li
 
 pub fn the_gl_countermodel() -> @ref.Ref[@hol_light_kernel.Term]
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

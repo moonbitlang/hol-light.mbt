@@ -105,6 +105,8 @@ pub fn sub_ineq_hi_v1(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @h
 
 pub fn sub_ineq_lo_v1(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn two_float() -> @hol_light_kernel.Term

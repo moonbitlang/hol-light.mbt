@@ -111,6 +111,8 @@ pub fn split_domain(Int64, Int64, Int64, @hol_light_kernel.Thm) -> (@hol_light_k
 
 pub fn subset_interval_thms_array() -> FixedArray[@hol_light_kernel.Thm]
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

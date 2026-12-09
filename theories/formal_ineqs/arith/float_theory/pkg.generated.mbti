@@ -18,6 +18,8 @@ pub fn min_exp_const() -> @hol_light_kernel.Term
 
 pub fn min_exp_num_const() -> @hol_light_kernel.Term
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

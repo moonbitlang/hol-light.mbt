@@ -28,6 +28,8 @@ pub fn n_of_p_cos(Double, Int64, (Int64) -> Bool raise) -> Int64 raise
 
 pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn x_pow_over_fact(Double, Int64) -> Double raise

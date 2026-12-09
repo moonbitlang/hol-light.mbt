@@ -28,6 +28,8 @@ pub fn my_rule_float(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn rewrite_lhs(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn w_var_list() -> @hol_light_kernel.Term
