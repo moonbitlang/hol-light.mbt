@@ -161,15 +161,24 @@ fn[A] net_update(
           { ..net, vnet: Some(upd(child0)), }
         }
         Cnet(s, n) => {
-          let child0 = net.cnets.get((s, n)).unwrap_or(empty_net())
+          let child0 = match net.cnets.get((s, n)) {
+            Some(c) => c
+            None => empty_net()
+          }
           { ..net, cnets: net.cnets.insert((s, n), upd(child0)), }
         }
         Lcnet(s, n) => {
-          let child0 = net.lcnets.get((s, n)).unwrap_or(empty_net())
+          let child0 = match net.lcnets.get((s, n)) {
+            Some(c) => c
+            None => empty_net()
+          }
           { ..net, lcnets: net.lcnets.insert((s, n), upd(child0)), }
         }
         Lnet(n) => {
-          let child0 = net.lnets.get(n).unwrap_or(empty_net())
+          let child0 = match net.lnets.get(n) {
+            Some(c) => c
+            None => empty_net()
+          }
           { ..net, lnets: net.lnets.insert(n, upd(child0)), }
         }
       }
@@ -219,35 +228,44 @@ pub fn[A] enter_fn(
 }
 
 ///|
-fn label_for_lookup(tm : Term) -> (Label, List[Term]) {
-  let (op, args) = @basics.strip_comb(tm)
-  match op {
-    Const(name, _) => (Cnet(name, args.length()), args)
-    Abs(_, bod) => (Lnet(args.length()), args.prepend(bod))
-    Var(name, _) => (Lcnet(name, args.length()), args)
-    Comb(_) => abort("nets: strip_comb returned a combination")
-  }
-}
-
-///|
 fn[A] follow(tms : List[Term], net : Net[A]) -> List[A] {
   match tms {
     Empty => net.tips
     More(tm, tail=rtms) => {
-      let (label, ntms) = label_for_lookup(tm)
-      let child = match label {
-        Cnet(s, n) => net.cnets.get((s, n))
-        Lcnet(s, n) => net.lcnets.get((s, n))
-        Lnet(n) => net.lnets.get(n)
-        Vnet => None
+      let mut head = tm
+      let mut arity = 0
+      while head is Comb(f, _) {
+        head = f
+        arity += 1
+      }
+      let child = match head {
+        Const(s, _) => net.cnets.get((s, arity))
+        Var(s, _) => net.lcnets.get((s, arity))
+        Abs(_, _) => net.lnets.get(arity)
+        Comb(_) => None
       }
       let collection = match child {
-        Some(c) => follow(ntms.concat(rtms), c)
-        None => @list.List([])
+        Some(c) => {
+          let mut next_tms = rtms
+          let mut cur = tm
+          while cur is Comb(f, x) {
+            next_tms = @list.cons(x, next_tms)
+            cur = f
+          }
+          if cur is Abs(_, bod) {
+            next_tms = @list.cons(bod, next_tms)
+          }
+          follow(next_tms, c)
+        }
+        None => Default::default()
       }
       match net.vnet {
         None => collection
-        Some(vchild) => collection.concat(follow(rtms, vchild))
+        Some(vchild) =>
+          match collection {
+            Empty => follow(rtms, vchild)
+            _ => collection.concat(follow(rtms, vchild))
+          }
       }
     }
   }
