@@ -1160,6 +1160,123 @@ fn ParsedState::apply(self : ParsedState) -> Unit raise {
 }
 
 ///|
+/// Check whether two `HolType`s are structural variants under a bijective
+/// renaming of type variables (`fwd : tv1 -> tv2`, `rev : tv2 -> tv1`).
+fn match_ty_variant(
+  t1 : @kernel.HolType,
+  t2 : @kernel.HolType,
+  fwd : Map[String, String],
+  rev : Map[String, String],
+) -> Bool {
+  if @kernel.is_vartype(t1) && @kernel.is_vartype(t2) {
+    let a = @kernel.dest_vartype(t1) catch { _ => return false }
+    let b = @kernel.dest_vartype(t2) catch { _ => return false }
+    match (fwd.get(a), rev.get(b)) {
+      (Some(b2), Some(a2)) => b2 == b && a2 == a
+      (None, None) => {
+        fwd[a] = b
+        rev[b] = a
+        true
+      }
+      _ => false
+    }
+  } else if @kernel.is_type(t1) && @kernel.is_type(t2) {
+    let (n1, args1) = @kernel.dest_type(t1) catch { _ => return false }
+    let (n2, args2) = @kernel.dest_type(t2) catch { _ => return false }
+    if n1 != n2 {
+      return false
+    }
+    let a1 = args1.to_array()
+    let a2 = args2.to_array()
+    if a1.length() != a2.length() {
+      return false
+    }
+    for i = 0; i < a1.length(); i = i + 1 {
+      if !match_ty_variant(a1[i], a2[i], fwd, rev) {
+        return false
+      }
+    }
+    true
+  } else {
+    false
+  }
+}
+
+///|
+fn types_are_variants(t1 : @kernel.HolType, t2 : @kernel.HolType) -> Bool {
+  let fwd : Map[String, String] = Map([])
+  let rev : Map[String, String] = Map([])
+  match_ty_variant(t1, t2, fwd, rev)
+}
+
+///|
+fn bound_index(env : Array[String], name : String) -> Int {
+  for i = env.length() - 1; i >= 0; i = i - 1 {
+    if env[i] == name {
+      return env.length() - 1 - i
+    }
+  }
+  -1
+}
+
+///|
+fn match_tm_variant(
+  tm1 : @kernel.Term,
+  tm2 : @kernel.Term,
+  fwd : Map[String, String],
+  rev : Map[String, String],
+  env1 : Array[String],
+  env2 : Array[String],
+) -> Bool {
+  if @kernel.is_var(tm1) && @kernel.is_var(tm2) {
+    let (n1, ty1) = @kernel.dest_var(tm1) catch { _ => return false }
+    let (n2, ty2) = @kernel.dest_var(tm2) catch { _ => return false }
+    if !match_ty_variant(ty1, ty2, fwd, rev) {
+      return false
+    }
+    let idx1 = bound_index(env1, n1)
+    let idx2 = bound_index(env2, n2)
+    if idx1 >= 0 || idx2 >= 0 {
+      idx1 == idx2
+    } else {
+      n1 == n2
+    }
+  } else if @kernel.is_const(tm1) && @kernel.is_const(tm2) {
+    let (n1, ty1) = @kernel.dest_const(tm1) catch { _ => return false }
+    let (n2, ty2) = @kernel.dest_const(tm2) catch { _ => return false }
+    n1 == n2 && match_ty_variant(ty1, ty2, fwd, rev)
+  } else if @kernel.is_comb(tm1) && @kernel.is_comb(tm2) {
+    let (f1, a1) = @kernel.dest_comb(tm1) catch { _ => return false }
+    let (f2, a2) = @kernel.dest_comb(tm2) catch { _ => return false }
+    match_tm_variant(f1, f2, fwd, rev, env1, env2) &&
+    match_tm_variant(a1, a2, fwd, rev, env1, env2)
+  } else if @kernel.is_abs(tm1) && @kernel.is_abs(tm2) {
+    let (v1, b1) = @kernel.dest_abs(tm1) catch { _ => return false }
+    let (v2, b2) = @kernel.dest_abs(tm2) catch { _ => return false }
+    let (n1, ty1) = @kernel.dest_var(v1) catch { _ => return false }
+    let (n2, ty2) = @kernel.dest_var(v2) catch { _ => return false }
+    if !match_ty_variant(ty1, ty2, fwd, rev) {
+      return false
+    }
+    env1.push(n1)
+    env2.push(n2)
+    let ok = match_tm_variant(b1, b2, fwd, rev, env1, env2)
+    ignore(env1.pop())
+    ignore(env2.pop())
+    ok
+  } else {
+    false
+  }
+}
+
+///|
+fn terms_are_variants(tm1 : @kernel.Term, tm2 : @kernel.Term) -> Bool {
+  let fwd : Map[String, String] = Map([])
+  let rev : Map[String, String] = Map([])
+  match_tm_variant(tm1, tm2, fwd, rev, [], [])
+}
+
+///|
 /// Parse and atomically import a `.holi` theory interface string, populating
 /// `store` (named theorems + theorem lists) and restoring derived HOL Light
 /// state stores.
@@ -1186,6 +1303,7 @@ pub fn import_interface_text(
     let thm_order : Array[(String, @kernel.Thm)] = []
     let thm_lists : Array[(String, @list.List[@kernel.Thm])] = []
     let state = ParsedState::new()
+    let reused_consts : Map[String, Bool] = Map([])
     while p.peek().kind != Eof {
       match p.peek().kind {
         Ident("type") => {
@@ -1193,19 +1311,67 @@ pub fn import_interface_text(
           let tname = p.parse_name()
           p.expect(Slash, "'/' in type declaration")
           let arity = p.parse_int64()
-          @kernel.new_type(tname, arity)
+          match (try Some(@kernel.get_type_arity(tname)) catch { _ => None }) {
+            Some(existing) =>
+              if existing != arity {
+                p.err(
+                  "conflicting redeclaration of type '" +
+                  tname +
+                  "': expected arity " +
+                  existing.to_string() +
+                  ", got " +
+                  arity.to_string(),
+                )
+              }
+            None => @kernel.new_type(tname, arity)
+          }
         }
         Ident("const") => {
           ignore(p.advance())
           let cname = p.parse_name()
           p.expect(Colon, "':' in const declaration")
           let cty = p.parse_type()
-          @kernel.new_constant(cname, cty)
+          match (try Some(@kernel.get_const_type(cname)) catch { _ => None }) {
+            Some(existing_ty) =>
+              if types_are_variants(existing_ty, cty) {
+                reused_consts[cname] = true
+              } else {
+                p.err(
+                  "conflicting redeclaration of constant '" + cname + "'",
+                )
+              }
+            None => @kernel.new_constant(cname, cty)
+          }
         }
         Ident("def") => {
           ignore(p.advance())
           let concl = p.parse_open_term()
-          imp.add_definition(concl)
+          let lhs_name : String? = try {
+            let (lhs, _) = @kernel.dest_eq(concl)
+            let (cn, _) = @kernel.dest_const(lhs)
+            Some(cn)
+          } catch {
+            _ => None
+          }
+          match lhs_name {
+            Some(cn) if reused_consts.contains(cn) => {
+              let mut matched = false
+              for d in @kernel.definitions() {
+                if terms_are_variants(@kernel.concl(d), concl) {
+                  matched = true
+                  break
+                }
+              }
+              if !matched {
+                p.err(
+                  "conflicting redefinition of already-declared constant '" +
+                  cn +
+                  "'",
+                )
+              }
+            }
+            _ => imp.add_definition(concl)
+          }
         }
         Ident("axiom") => {
           ignore(p.advance())

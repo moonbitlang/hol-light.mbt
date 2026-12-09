@@ -1,107 +1,13 @@
-// Permutation/morelist.ml in its directory's load order: the test block of
-// permutation/morelist/morelist_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Permutation_morelist_ref.expected).
+// Kernel-safety and interface-verification test for Permutation/morelist.
 
 ///|
-test "Permutation/morelist matches Permutation/morelist.ml" {
-  @testkit.release_output()
+test "Permutation/morelist verifies checked-in interface" {
+  @theory.fast_load.val = true
   @testkit.force_prove("Permutation/morelist")
   @morelist.load()
-  let log = @testkit.Log::new()
-  log.capture_reports()
-  log.capture_stdout()
-  // BEGIN generated theorem list
-  log.attempt("NULL_EQ_NIL", () => sthm(@morelist.thm("NULL_EQ_NIL")))
-  log.attempt("NULL_LENGTH", () => sthm(@morelist.thm("NULL_LENGTH")))
-  log.attempt("LENGTH_FILTER_LE", () => sthm(@morelist.thm("LENGTH_FILTER_LE")))
-  log.attempt("list_WF", () => sthm(@morelist.thm("list_WF")))
-  log.attempt("DELETE1", () => sthm(@morelist.thm("DELETE1")))
-  log.attempt("DELETE1_ID", () => sthm(@morelist.thm("DELETE1_ID")))
-  log.attempt("DELETE1_APPEND", () => sthm(@morelist.thm("DELETE1_APPEND")))
-  log.attempt("FILTER_DELETE1", () => sthm(@morelist.thm("FILTER_DELETE1")))
-  log.attempt("LENGTH_DELETE1", () => sthm(@morelist.thm("LENGTH_DELETE1")))
-  log.attempt("MEM_DELETE1_MEM_IMP", () => sthm(@morelist.thm("MEM_DELETE1_MEM_IMP")))
-  log.attempt("NOT_MEM_DELETE1", () => sthm(@morelist.thm("NOT_MEM_DELETE1")))
-  log.attempt("MEM_DELETE1", () => sthm(@morelist.thm("MEM_DELETE1")))
-  log.attempt("ALL_DELETE1_ALL_IMP", () => sthm(@morelist.thm("ALL_DELETE1_ALL_IMP")))
-  log.attempt("COUNT", () => sthm(@morelist.thm("COUNT")))
-  log.attempt("COUNT_LENGTH_FILTER", () => sthm(@morelist.thm("COUNT_LENGTH_FILTER")))
-  log.attempt("COUNT_FILTER", () => sthm(@morelist.thm("COUNT_FILTER")))
-  log.attempt("COUNT_APPEND", () => sthm(@morelist.thm("COUNT_APPEND")))
-  log.attempt("COUNT_LE_LENGTH", () => sthm(@morelist.thm("COUNT_LE_LENGTH")))
-  log.attempt("COUNT_ZERO", () => sthm(@morelist.thm("COUNT_ZERO")))
-  log.attempt("MEM_COUNT", () => sthm(@morelist.thm("MEM_COUNT")))
-  log.attempt("COUNT_DELETE1", () => sthm(@morelist.thm("COUNT_DELETE1")))
-  log.attempt("LIST_UNIQ_RULES", () => sthm(@morelist.thm("LIST_UNIQ_RULES")))
-  log.attempt("LIST_UNIQ_INDUCT", () => sthm(@morelist.thm("LIST_UNIQ_INDUCT")))
-  log.attempt("LIST_UNIQ_CASES", () => sthm(@morelist.thm("LIST_UNIQ_CASES")))
-  log.attempt("LIST_UNIQ", () => sthm(@morelist.thm("LIST_UNIQ")))
-  log.attempt("LIST_UNIQ_EQ_PAIRWISE_DISTINCT", () => {
-    sthm(@morelist.thm("LIST_UNIQ_EQ_PAIRWISE_DISTINCT"))
-  })
-  log.attempt("LIST_UNIQ_COUNT", () => sthm(@morelist.thm("LIST_UNIQ_COUNT")))
-  log.attempt("LIST_UNIQ_DELETE1", () => sthm(@morelist.thm("LIST_UNIQ_DELETE1")))
-  log.attempt("DELETE1_LIST_UNIQ", () => sthm(@morelist.thm("DELETE1_LIST_UNIQ")))
-  log.attempt("LIST_UNIQ_APPEND", () => sthm(@morelist.thm("LIST_UNIQ_APPEND")))
-  log.attempt("CARD_LENGTH", () => sthm(@morelist.thm("CARD_LENGTH")))
-  log.attempt("LIST_UNIQ_CARD_LENGTH", () => {
-    sthm(@morelist.thm("LIST_UNIQ_CARD_LENGTH"))
-  })
-  log.attempt("LIST_UNIQ_LIST_OF_SET", () => {
-    sthm(@morelist.thm("LIST_UNIQ_LIST_OF_SET"))
-  })
-  // END generated theorem list
-  let _ = @term_syntax.parse_term
-  log.attempt("types", () => {
-    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
-  })
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
-  log.attempt("definitions", () => @kernel.definitions().length().to_string())
-  // BEGIN EXTRA
-  // END EXTRA
   @testkit.check_axioms()
-  inspect(
-    @testkit.normalize_times(log.contents_theory()),
-    content=(
-      #|NULL_EQ_NIL =  |- (#forall:fun(fun(list('?1),bool),bool) (\l:list('?1). ((#=:fun(bool,fun(bool,bool)) (#NULL:fun(list('?1),bool) l:list('?1))) ((#=:fun(list('?1),fun(list('?1),bool)) l:list('?1)) #NIL:list('?1)))))
-      #|NULL_LENGTH =  |- (#forall:fun(fun(list('?2),bool),bool) (\l:list('?2). ((#=:fun(bool,fun(bool,bool)) (#NULL:fun(list('?2),bool) l:list('?2))) ((#=:fun(num,fun(num,bool)) (#LENGTH:fun(list('?2),num) l:list('?2))) (#NUMERAL:fun(num,num) #_0:num)))))
-      #|LENGTH_FILTER_LE =  |- (#forall:fun(fun(fun('A,bool),bool),bool) (\f:fun('A,bool). (#forall:fun(fun(list('A),bool),bool) (\l:list('A). ((#<=:fun(num,fun(num,bool)) (#LENGTH:fun(list('A),num) ((#FILTER:fun(fun('A,bool),fun(list('A),list('A))) f:fun('A,bool)) l:list('A)))) (#LENGTH:fun(list('A),num) l:list('A)))))))
-      #|list_WF =  |- (#forall:fun(fun(fun(list('A),bool),bool),bool) (\P:fun(list('A),bool). ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(list('A),bool),bool) (\l:list('A). ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(list('A),bool),bool) (\l':list('A). ((#==>:fun(bool,fun(bool,bool)) ((#<:fun(num,fun(num,bool)) (#LENGTH:fun(list('A),num) l':list('A))) (#LENGTH:fun(list('A),num) l:list('A)))) (P:fun(list('A),bool) l':list('A)))))) (P:fun(list('A),bool) l:list('A)))))) (#forall:fun(fun(list('A),bool),bool) (\l:list('A). (P:fun(list('A),bool) l:list('A)))))))
-      #|DELETE1 =  |- ((#/\:fun(bool,fun(bool,bool)) (#forall:fun(fun('?3,bool),bool) (\x:'?3. ((#=:fun(list('?3),fun(list('?3),bool)) ((#DELETE1:fun('?3,fun(list('?3),list('?3))) x:'?3) #NIL:list('?3))) #NIL:list('?3))))) (#forall:fun(fun('?3,bool),bool) (\x:'?3. (#forall:fun(fun('?3,bool),bool) (\h:'?3. (#forall:fun(fun(list('?3),bool),bool) (\t:list('?3). ((#=:fun(list('?3),fun(list('?3),bool)) ((#DELETE1:fun('?3,fun(list('?3),list('?3))) x:'?3) ((#CONS:fun('?3,fun(list('?3),list('?3))) h:'?3) t:list('?3)))) (((#COND:fun(bool,fun(list('?3),fun(list('?3),list('?3)))) ((#=:fun('?3,fun('?3,bool)) x:'?3) h:'?3)) t:list('?3)) ((#CONS:fun('?3,fun(list('?3),list('?3))) h:'?3) ((#DELETE1:fun('?3,fun(list('?3),list('?3))) x:'?3) t:list('?3))))))))))))
-      #|DELETE1_ID =  |- (#forall:fun(fun('?4,bool),bool) (\x:'?4. (#forall:fun(fun(list('?4),bool),bool) (\l:list('?4). ((#==>:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#MEM:fun('?4,fun(list('?4),bool)) x:'?4) l:list('?4)))) ((#=:fun(list('?4),fun(list('?4),bool)) ((#DELETE1:fun('?4,fun(list('?4),list('?4))) x:'?4) l:list('?4))) l:list('?4)))))))
-      #|DELETE1_APPEND =  |- (#forall:fun(fun('?5,bool),bool) (\x:'?5. (#forall:fun(fun(list('?5),bool),bool) (\l1:list('?5). (#forall:fun(fun(list('?5),bool),bool) (\l2:list('?5). ((#=:fun(list('?5),fun(list('?5),bool)) ((#DELETE1:fun('?5,fun(list('?5),list('?5))) x:'?5) ((#APPEND:fun(list('?5),fun(list('?5),list('?5))) l1:list('?5)) l2:list('?5)))) (((#COND:fun(bool,fun(list('?5),fun(list('?5),list('?5)))) ((#MEM:fun('?5,fun(list('?5),bool)) x:'?5) l1:list('?5))) ((#APPEND:fun(list('?5),fun(list('?5),list('?5))) ((#DELETE1:fun('?5,fun(list('?5),list('?5))) x:'?5) l1:list('?5))) l2:list('?5))) ((#APPEND:fun(list('?5),fun(list('?5),list('?5))) l1:list('?5)) ((#DELETE1:fun('?5,fun(list('?5),list('?5))) x:'?5) l2:list('?5)))))))))))
-      #|FILTER_DELETE1 =  |- (#forall:fun(fun(fun('?6,bool),bool),bool) (\P:fun('?6,bool). (#forall:fun(fun('?6,bool),bool) (\x:'?6. (#forall:fun(fun(list('?6),bool),bool) (\l:list('?6). ((#=:fun(list('?6),fun(list('?6),bool)) ((#FILTER:fun(fun('?6,bool),fun(list('?6),list('?6))) P:fun('?6,bool)) ((#DELETE1:fun('?6,fun(list('?6),list('?6))) x:'?6) l:list('?6)))) (((#COND:fun(bool,fun(list('?6),fun(list('?6),list('?6)))) (P:fun('?6,bool) x:'?6)) ((#DELETE1:fun('?6,fun(list('?6),list('?6))) x:'?6) ((#FILTER:fun(fun('?6,bool),fun(list('?6),list('?6))) P:fun('?6,bool)) l:list('?6)))) ((#FILTER:fun(fun('?6,bool),fun(list('?6),list('?6))) P:fun('?6,bool)) l:list('?6))))))))))
-      #|LENGTH_DELETE1 =  |- (#forall:fun(fun(list('A),bool),bool) (\l:list('A). (#forall:fun(fun('A,bool),bool) (\x:'A. ((#=:fun(num,fun(num,bool)) (#LENGTH:fun(list('A),num) ((#DELETE1:fun('A,fun(list('A),list('A))) x:'A) l:list('A)))) (((#COND:fun(bool,fun(num,fun(num,num))) ((#MEM:fun('A,fun(list('A),bool)) x:'A) l:list('A))) (#PRE:fun(num,num) (#LENGTH:fun(list('A),num) l:list('A)))) (#LENGTH:fun(list('A),num) l:list('A))))))))
-      #|MEM_DELETE1_MEM_IMP =  |- (#forall:fun(fun('?7,bool),bool) (\h:'?7. (#forall:fun(fun(list('?7),bool),bool) (\t:list('?7). (#forall:fun(fun('?7,bool),bool) (\x:'?7. ((#==>:fun(bool,fun(bool,bool)) ((#MEM:fun('?7,fun(list('?7),bool)) x:'?7) ((#DELETE1:fun('?7,fun(list('?7),list('?7))) h:'?7) t:list('?7)))) ((#MEM:fun('?7,fun(list('?7),bool)) x:'?7) t:list('?7)))))))))
-      #|NOT_MEM_DELETE1 =  |- (#forall:fun(fun(list('?8),bool),bool) (\t:list('?8). (#forall:fun(fun('?8,bool),bool) (\h:'?8. (#forall:fun(fun('?8,bool),bool) (\x:'?8. ((#==>:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#MEM:fun('?8,fun(list('?8),bool)) x:'?8) t:list('?8)))) (#~:fun(bool,bool) ((#MEM:fun('?8,fun(list('?8),bool)) x:'?8) ((#DELETE1:fun('?8,fun(list('?8),list('?8))) h:'?8) t:list('?8)))))))))))
-      #|MEM_DELETE1 =  |- (#forall:fun(fun(list('A),bool),bool) (\l:list('A). (#forall:fun(fun('A,bool),bool) (\x:'A. (#forall:fun(fun('A,bool),bool) (\y:'A. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#MEM:fun('A,fun(list('A),bool)) x:'A) l:list('A))) (#~:fun(bool,bool) ((#=:fun('A,fun('A,bool)) x:'A) y:'A)))) ((#MEM:fun('A,fun(list('A),bool)) x:'A) ((#DELETE1:fun('A,fun(list('A),list('A))) y:'A) l:list('A))))))))))
-      #|ALL_DELETE1_ALL_IMP =  |- (#forall:fun(fun(fun('?9,bool),bool),bool) (\P:fun('?9,bool). (#forall:fun(fun('?9,bool),bool) (\x:'?9. (#forall:fun(fun(list('?9),bool),bool) (\l:list('?9). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('?9,bool) x:'?9)) ((#ALL:fun(fun('?9,bool),fun(list('?9),bool)) P:fun('?9,bool)) ((#DELETE1:fun('?9,fun(list('?9),list('?9))) x:'?9) l:list('?9))))) ((#ALL:fun(fun('?9,bool),fun(list('?9),bool)) P:fun('?9,bool)) l:list('?9)))))))))
-      #|COUNT =  |- ((#/\:fun(bool,fun(bool,bool)) (#forall:fun(fun('?10,bool),bool) (\x:'?10. ((#=:fun(num,fun(num,bool)) ((#COUNT:fun('?10,fun(list('?10),num)) x:'?10) #NIL:list('?10))) (#NUMERAL:fun(num,num) #_0:num))))) (#forall:fun(fun('?10,bool),bool) (\x:'?10. (#forall:fun(fun('?10,bool),bool) (\h:'?10. (#forall:fun(fun(list('?10),bool),bool) (\t:list('?10). ((#=:fun(num,fun(num,bool)) ((#COUNT:fun('?10,fun(list('?10),num)) x:'?10) ((#CONS:fun('?10,fun(list('?10),list('?10))) h:'?10) t:list('?10)))) (((#COND:fun(bool,fun(num,fun(num,num))) ((#=:fun('?10,fun('?10,bool)) x:'?10) h:'?10)) (#SUC:fun(num,num) ((#COUNT:fun('?10,fun(list('?10),num)) x:'?10) t:list('?10)))) ((#COUNT:fun('?10,fun(list('?10),num)) x:'?10) t:list('?10)))))))))))
-      #|COUNT_LENGTH_FILTER =  |- (#forall:fun(fun('?11,bool),bool) (\x:'?11. (#forall:fun(fun(list('?11),bool),bool) (\l:list('?11). ((#=:fun(num,fun(num,bool)) ((#COUNT:fun('?11,fun(list('?11),num)) x:'?11) l:list('?11))) (#LENGTH:fun(list('?11),num) ((#FILTER:fun(fun('?11,bool),fun(list('?11),list('?11))) (#=:fun('?11,fun('?11,bool)) x:'?11)) l:list('?11))))))))
-      #|COUNT_FILTER =  |- (#forall:fun(fun(fun('?12,bool),bool),bool) (\P:fun('?12,bool). (#forall:fun(fun('?12,bool),bool) (\x:'?12. (#forall:fun(fun(list('?12),bool),bool) (\l:list('?12). ((#=:fun(num,fun(num,bool)) ((#COUNT:fun('?12,fun(list('?12),num)) x:'?12) ((#FILTER:fun(fun('?12,bool),fun(list('?12),list('?12))) P:fun('?12,bool)) l:list('?12)))) (((#COND:fun(bool,fun(num,fun(num,num))) (P:fun('?12,bool) x:'?12)) ((#COUNT:fun('?12,fun(list('?12),num)) x:'?12) l:list('?12))) (#NUMERAL:fun(num,num) #_0:num)))))))))
-      #|COUNT_APPEND =  |- (#forall:fun(fun('?13,bool),bool) (\x:'?13. (#forall:fun(fun(list('?13),bool),bool) (\l1:list('?13). (#forall:fun(fun(list('?13),bool),bool) (\l2:list('?13). ((#=:fun(num,fun(num,bool)) ((#COUNT:fun('?13,fun(list('?13),num)) x:'?13) ((#APPEND:fun(list('?13),fun(list('?13),list('?13))) l1:list('?13)) l2:list('?13)))) ((#+:fun(num,fun(num,num)) ((#COUNT:fun('?13,fun(list('?13),num)) x:'?13) l1:list('?13))) ((#COUNT:fun('?13,fun(list('?13),num)) x:'?13) l2:list('?13))))))))))
-      #|COUNT_LE_LENGTH =  |- (#forall:fun(fun('?14,bool),bool) (\x:'?14. (#forall:fun(fun(list('?14),bool),bool) (\l:list('?14). ((#<=:fun(num,fun(num,bool)) ((#COUNT:fun('?14,fun(list('?14),num)) x:'?14) l:list('?14))) (#LENGTH:fun(list('?14),num) l:list('?14)))))))
-      #|COUNT_ZERO =  |- (#forall:fun(fun('?15,bool),bool) (\x:'?15. (#forall:fun(fun(list('?15),bool),bool) (\l:list('?15). ((#=:fun(bool,fun(bool,bool)) ((#=:fun(num,fun(num,bool)) ((#COUNT:fun('?15,fun(list('?15),num)) x:'?15) l:list('?15))) (#NUMERAL:fun(num,num) #_0:num))) (#~:fun(bool,bool) ((#MEM:fun('?15,fun(list('?15),bool)) x:'?15) l:list('?15))))))))
-      #|MEM_COUNT =  |- (#forall:fun(fun('?16,bool),bool) (\x:'?16. (#forall:fun(fun(list('?16),bool),bool) (\l:list('?16). ((#=:fun(bool,fun(bool,bool)) ((#MEM:fun('?16,fun(list('?16),bool)) x:'?16) l:list('?16))) (#~:fun(bool,bool) ((#=:fun(num,fun(num,bool)) ((#COUNT:fun('?16,fun(list('?16),num)) x:'?16) l:list('?16))) (#NUMERAL:fun(num,num) #_0:num))))))))
-      #|COUNT_DELETE1 =  |- (#forall:fun(fun('A,bool),bool) (\y:'A. (#forall:fun(fun('A,bool),bool) (\x:'A. (#forall:fun(fun(list('A),bool),bool) (\l:list('A). ((#=:fun(num,fun(num,bool)) ((#COUNT:fun('A,fun(list('A),num)) y:'A) ((#DELETE1:fun('A,fun(list('A),list('A))) x:'A) l:list('A)))) (((#COND:fun(bool,fun(num,fun(num,num))) ((#/\:fun(bool,fun(bool,bool)) ((#=:fun('A,fun('A,bool)) y:'A) x:'A)) ((#MEM:fun('A,fun(list('A),bool)) x:'A) l:list('A)))) (#PRE:fun(num,num) ((#COUNT:fun('A,fun(list('A),num)) y:'A) l:list('A)))) ((#COUNT:fun('A,fun(list('A),num)) y:'A) l:list('A))))))))))
-      #|LIST_UNIQ_RULES =  |- ((#/\:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?17),bool) #NIL:list('?17))) (#forall:fun(fun('?17,bool),bool) (\x:'?17. (#forall:fun(fun(list('?17),bool),bool) (\xs:list('?17). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?17),bool) xs:list('?17))) (#~:fun(bool,bool) ((#MEM:fun('?17,fun(list('?17),bool)) x:'?17) xs:list('?17))))) (#LIST_UNIQ:fun(list('?17),bool) ((#CONS:fun('?17,fun(list('?17),list('?17))) x:'?17) xs:list('?17)))))))))
-      #|LIST_UNIQ_INDUCT =  |- (#forall:fun(fun(fun(list('?17),bool),bool),bool) (\LIST_UNIQ':fun(list('?17),bool). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (LIST_UNIQ':fun(list('?17),bool) #NIL:list('?17))) (#forall:fun(fun('?17,bool),bool) (\x:'?17. (#forall:fun(fun(list('?17),bool),bool) (\xs:list('?17). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (LIST_UNIQ':fun(list('?17),bool) xs:list('?17))) (#~:fun(bool,bool) ((#MEM:fun('?17,fun(list('?17),bool)) x:'?17) xs:list('?17))))) (LIST_UNIQ':fun(list('?17),bool) ((#CONS:fun('?17,fun(list('?17),list('?17))) x:'?17) xs:list('?17)))))))))) (#forall:fun(fun(list('?17),bool),bool) (\a:list('?17). ((#==>:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?17),bool) a:list('?17))) (LIST_UNIQ':fun(list('?17),bool) a:list('?17))))))))
-      #|LIST_UNIQ_CASES =  |- (#forall:fun(fun(list('?17),bool),bool) (\a:list('?17). ((#=:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?17),bool) a:list('?17))) ((#\/:fun(bool,fun(bool,bool)) ((#=:fun(list('?17),fun(list('?17),bool)) a:list('?17)) #NIL:list('?17))) (#?:fun(fun('?17,bool),bool) (\x:'?17. (#?:fun(fun(list('?17),bool),bool) (\xs:list('?17). ((#/\:fun(bool,fun(bool,bool)) ((#=:fun(list('?17),fun(list('?17),bool)) a:list('?17)) ((#CONS:fun('?17,fun(list('?17),list('?17))) x:'?17) xs:list('?17)))) ((#/\:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?17),bool) xs:list('?17))) (#~:fun(bool,bool) ((#MEM:fun('?17,fun(list('?17),bool)) x:'?17) xs:list('?17)))))))))))))
-      #|LIST_UNIQ =  |- ((#/\:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?18),bool) #NIL:list('?18))) ((#/\:fun(bool,fun(bool,bool)) (#forall:fun(fun('?19,bool),bool) (\x:'?19. (#LIST_UNIQ:fun(list('?19),bool) ((#CONS:fun('?19,fun(list('?19),list('?19))) x:'?19) #NIL:list('?19)))))) (#forall:fun(fun('?20,bool),bool) (\x:'?20. (#forall:fun(fun(list('?20),bool),bool) (\xs:list('?20). ((#=:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?20),bool) ((#CONS:fun('?20,fun(list('?20),list('?20))) x:'?20) xs:list('?20)))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#MEM:fun('?20,fun(list('?20),bool)) x:'?20) xs:list('?20)))) (#LIST_UNIQ:fun(list('?20),bool) xs:list('?20))))))))))
-      #|LIST_UNIQ_EQ_PAIRWISE_DISTINCT =  |- ((#=:fun(fun(list('?21),bool),fun(fun(list('?21),bool),bool)) #LIST_UNIQ:fun(list('?21),bool)) (#PAIRWISE:fun(fun('?21,fun('?21,bool)),fun(list('?21),bool)) (\x:'?21. (\y:'?21. (#~:fun(bool,bool) ((#=:fun('?21,fun('?21,bool)) x:'?21) y:'?21))))))
-      #|LIST_UNIQ_COUNT =  |- (#forall:fun(fun(list('A),bool),bool) (\l:list('A). ((#=:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('A),bool) l:list('A))) (#forall:fun(fun('A,bool),bool) (\x:'A. ((#=:fun(num,fun(num,bool)) ((#COUNT:fun('A,fun(list('A),num)) x:'A) l:list('A))) (((#COND:fun(bool,fun(num,fun(num,num))) ((#MEM:fun('A,fun(list('A),bool)) x:'A) l:list('A))) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))) (#NUMERAL:fun(num,num) #_0:num))))))))
-      #|LIST_UNIQ_DELETE1 =  |- (#forall:fun(fun(list('?22),bool),bool) (\l:list('?22). (#forall:fun(fun('?22,bool),bool) (\x:'?22. ((#==>:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?22),bool) l:list('?22))) (#LIST_UNIQ:fun(list('?22),bool) ((#DELETE1:fun('?22,fun(list('?22),list('?22))) x:'?22) l:list('?22))))))))
-      #|DELETE1_LIST_UNIQ =  |- (#forall:fun(fun(list('A),bool),bool) (\l:list('A). (#forall:fun(fun('A,bool),bool) (\x:'A. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#MEM:fun('A,fun(list('A),bool)) x:'A) ((#DELETE1:fun('A,fun(list('A),list('A))) x:'A) l:list('A))))) (#LIST_UNIQ:fun(list('A),bool) ((#DELETE1:fun('A,fun(list('A),list('A))) x:'A) l:list('A))))) (#LIST_UNIQ:fun(list('A),bool) l:list('A)))))))
-      #|LIST_UNIQ_APPEND =  |- (#forall:fun(fun(list('?23),bool),bool) (\l:list('?23). (#forall:fun(fun(list('?23),bool),bool) (\m:list('?23). ((#=:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?23),bool) ((#APPEND:fun(list('?23),fun(list('?23),list('?23))) l:list('?23)) m:list('?23)))) ((#/\:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?23),bool) l:list('?23))) ((#/\:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('?23),bool) m:list('?23))) (#forall:fun(fun('?23,bool),bool) (\x:'?23. (#~:fun(bool,bool) ((#/\:fun(bool,fun(bool,bool)) ((#MEM:fun('?23,fun(list('?23),bool)) x:'?23) l:list('?23))) ((#MEM:fun('?23,fun(list('?23),bool)) x:'?23) m:list('?23)))))))))))))
-      #|CARD_LENGTH =  |- (#forall:fun(fun(list('A),bool),bool) (\l:list('A). ((#<=:fun(num,fun(num,bool)) (#CARD:fun(fun('A,bool),num) (#set_of_list:fun(list('A),fun('A,bool)) l:list('A)))) (#LENGTH:fun(list('A),num) l:list('A)))))
-      #|LIST_UNIQ_CARD_LENGTH =  |- (#forall:fun(fun(list('A),bool),bool) (\l:list('A). ((#=:fun(bool,fun(bool,bool)) (#LIST_UNIQ:fun(list('A),bool) l:list('A))) ((#=:fun(num,fun(num,bool)) (#CARD:fun(fun('A,bool),num) (#set_of_list:fun(list('A),fun('A,bool)) l:list('A)))) (#LENGTH:fun(list('A),num) l:list('A))))))
-      #|LIST_UNIQ_LIST_OF_SET =  |- (#forall:fun(fun(fun('?24,bool),bool),bool) (\s:fun('?24,bool). ((#==>:fun(bool,fun(bool,bool)) (#FINITE:fun(fun('?24,bool),bool) s:fun('?24,bool))) (#LIST_UNIQ:fun(list('?24),bool) (#list_of_set:fun(fun('?24,bool),list('?24)) s:fun('?24,bool))))))
-      #|types = tybit1/1 tybit0/1 finite_prod/2 finite_diff/2 finite_sum/2 cart/2 finite_image/1 int/0 real/0 hreal/0 nadd/0 char/0 list/1 option/1 sum/2 recspace/1 num/0 ind/0 prod/2 1/0 bool/0 fun/2
-      #|constants = LIST_UNIQ COUNT DELETE1 superadmissible tailadmissible admissible CASEWISE PCROSS vector mktybit1 _g1 _dest_tybit1 _mk_tybit1 mktybit0 _g2 _dest_tybit0 _mk_tybit0 dest_finite_prod mk_finite_prod dest_finite_diff mk_finite_diff sndcart fstcart pastecart dest_finite_sum mk_finite_sum lambda $ dest_cart mk_cart dest_finite_image finite_index dimindex polynomial_function sum nsum isum product iproduct nproduct iterato iterate support monoidal neutral .. has_sup has_inf inf sup COUNTABLE >_c >=_c =_c <_c <=_c ARBITRARY INTERSECTION_OF UNION_OF pairwise list_of_set set_of_list disjoint_union product_map cartesian_product RESTRICTION EXTENSIONAL ARB CROSS HAS_SIZE CARD ITSET FINREC REST CHOICE BIJ SURJ INJ IMAGE INFINITE FINITE SING DISJOINT PSUBSET SUBSET DELETE DIFF INTERS INTER UNIONS UNION UNIV INSERT EMPTY SETSPEC GSPEC IN real_zpow prime num_lcm num_gcd num_coprime num_mod num_divides num_of_int int_lcm int_gcd int_coprime int_mod int_divides real_mod == rem div int_pow int_min int_max int_sgn int_abs int_mul int_sub int_add int_neg int_of_num int_gt int_ge int_lt int_le real_of_int int_of_real integer DECIMAL sqrt real_sgn real_min real_max real_div real_pow real_abs real_gt real_ge real_lt real_sub real_inv real_le real_mul real_add real_neg real_of_num dest_real mk_real treal_eq treal_inv treal_le treal_mul treal_add treal_neg treal_of_num hreal_inv hreal_le hreal_mul hreal_add hreal_of_num dest_hreal mk_hreal nadd_inv nadd_rinv nadd_mul nadd_add nadd_le nadd_of_num nadd_eq dest_nadd mk_nadd is_nadd dist ASCII _g3 _dest_char _mk_char list_of_seq PAIRWISE ALLPAIRS ZIP ITLIST2 ASSOC FILTER EL MAP2 ALL2 MEM ITLIST EX ALL NULL REPLICATE BUTLAST LAST MAP LENGTH REVERSE APPEND TL HD ISO CONS NIL _dest_list _mk_list SOME NONE _dest_option _mk_option OUTR OUTL INR INL _dest_sum _mk_sum FNIL FCONS CONSTR BOTTOM _dest_rec _mk_rec ZRECSPACE ZBOT ZCONSTR INJP INJF INJA INJN NUMRIGHT NUMLEFT NUMSUM NUMSND NUMFST NUMPAIR MEASURE WF minimal MOD DIV FACT - ODD EVEN MIN MAX > >= < <= EXP * + PRE BIT1 BIT0 NUMERAL SUC _0 dest_num mk_num NUM_REP IND_0 IND_SUC ONTO ONE_ONE PASSOC UNCURRY CURRY SND FST , REP_prod ABS_prod mk_pair _FUNCTION _MATCH _GUARDED_PATTERN _UNGUARDED_PATTERN _SEQPATTERN GEQ GABS LET_END LET hashek one one_REP one_ABS I o COND @ _FALSITY_ ?! ~ F \/ ? forall ==> /\ T =
-      #|definitions = 266
-      #|
-    ),
+  assert_eq(
+    @theory.export_theory_interface("Permutation/morelist"),
+    @morelist.theory_interface,
   )
 }

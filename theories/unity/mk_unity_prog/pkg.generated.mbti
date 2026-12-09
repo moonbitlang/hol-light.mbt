@@ -81,6 +81,8 @@ pub fn summa0_term() -> @hol_light_kernel.Term
 
 pub fn t() -> @hol_light_kernel.HolType
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn triple_term() -> @hol_light_kernel.Term
