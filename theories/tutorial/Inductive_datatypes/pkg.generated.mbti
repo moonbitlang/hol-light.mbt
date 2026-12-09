@@ -25,6 +25,8 @@ pub fn load() -> Unit
 
 pub fn p() -> @hol_light_kernel.Term
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
