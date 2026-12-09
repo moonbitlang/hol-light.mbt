@@ -24,11 +24,13 @@ the theory tiers run on wasm-gc, where the same tests take a fifth of the
 time. `--target wasm` (or native) runs the selection there instead: do it
 for the whole suite before a release.
 
-On the wasm targets `moon test --build-only` builds the test executables
-and this script runs them with `moonrun --stack-size` (60 MB by default):
-`moon test` runs them with moonrun's default stack, which upstream's
-recursive list functions overflow on long lists (the Grobner bases of
-Complex/grobner_examples.ml), and one at a time unless given `-j`.
+On the wasm, wasm-gc, and native targets `moon test --build-only` builds the
+test executables and this script runs them in parallel (`moonrun --stack-size`,
+or directly for native, with `ulimit -s` at 60 MB by default): `moon test` runs
+them with moonrun's default stack, which upstream's recursive list functions
+overflow on long lists (the Grobner bases of Complex/grobner_examples.ml), and
+one at a time unless given `-j` (native in particular otherwise runs with
+`--build-jobs` = 1 in CI).
 The build runs `--build-jobs` compiler processes at once (4, or
 $HOL_MOON_JOBS): linking a test executable that holds a long chain takes
 about 14 GB, and moon's default of one per core exhausted the machine.
@@ -40,7 +42,7 @@ executable above `--max-rss-gb` (16) is killed and reported.
 machines in parallel; the parts are balanced with the recorded times
 (tools/test_times.tsv, seconds on wasm-gc; `--list` shows them). Within
 each shard, the longest estimated test executables start first. Test order
-inside an executable is unchanged. Wasm runs record build-lock wait, build,
+inside an executable is unchanged. Parallel runs record build-lock wait, build,
 and test-execution wall times in _build/test_<target>_timings.json.
 """
 import argparse
@@ -246,8 +248,29 @@ def describe(message):
     return message[:600]
 
 
-def run_wasm(target, ps, a):
-    """Build the test executables, then run each with moonrun."""
+def find_test_executables(pkg_out, target, kind):
+    """Locate compiled test executable(s) for `kind` in `pkg_out`."""
+    if target in ("wasm", "wasm-gc"):
+        return glob.glob(os.path.join(pkg_out, f"*.{kind}_test.wasm"))
+    exe = glob.glob(os.path.join(pkg_out, f"*.{kind}_test.exe"))
+    if not exe:
+        exe = [p for p in glob.glob(os.path.join(pkg_out, f"*.{kind}_test"))
+               if os.path.isfile(p)]
+    return exe
+
+
+def diagnostic_lines(err, out=""):
+    """Extract non-protocol diagnostic lines for a crashed/aborted test run."""
+    markers = {"----- BEGIN MOON TEST RESULT -----", "----- END MOON TEST RESULT -----"}
+    lines = [l for l in err.strip().splitlines()
+             if l.strip() and l not in markers and not l.startswith('{"type":')]
+    if lines:
+        return lines
+    return [l for l in (err + "\n" + out).strip().splitlines() if l.strip()]
+
+
+def run_executables(target, ps, a):
+    """Build test executables with `--build-only`, then run them in parallel."""
     logf = build_log(target)
     waiting = time.monotonic()
     with build_lock():
@@ -269,7 +292,7 @@ def run_wasm(target, ps, a):
         return False
     out = os.path.join(ROOT, "_build", target, "debug", "test")
     members = workspace_members()
-    jobs = []  # (package, kind, executable, test-args)
+    jobs = []  # (package, kind, executable, test-args, count)
     for p in ps:
         pkg_out = artifact_dir(out, p, members)
         for info in sorted(glob.glob(os.path.join(pkg_out, "__*_test_info.json"))):
@@ -287,7 +310,7 @@ def run_wasm(target, ps, a):
                       if p not in ONLY or f in ONLY[p]]
             if not ranges:
                 continue
-            exe = glob.glob(os.path.join(pkg_out, f"*.{kind}_test.wasm"))
+            exe = find_test_executables(pkg_out, target, kind)
             if len(exe) != 1:
                 print(f"   {p}: no {kind} test executable")
                 return False
@@ -303,9 +326,14 @@ def run_wasm(target, ps, a):
     def run(job):
         p, kind, exe, args, n = job
         t = time.monotonic()
-        proc = subprocess.Popen(["sh", "-c", f'ulimit -s {stack_limit_kb(int(a.stack_size))} 2>/dev/null; exec "$@"', "sh",
-                                 "moonrun", "--stack-size", a.stack_size, "--test-args", args, exe, "--"],
-                                cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        if target in ("wasm", "wasm-gc"):
+            exec_cmd = ["moonrun", "--stack-size", a.stack_size, "--test-args", args, exe, "--"]
+        else:
+            exec_cmd = [exe, args]
+        proc = subprocess.Popen(
+            ["sh", "-c", f'ulimit -s {stack_limit_kb(int(a.stack_size))} 2>/dev/null; exec "$@"', "sh",
+             *exec_cmd],
+            cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         # watch its memory: a test that runs away is killed, not left to
         # take the machine with it
         peak, killed, done = [0.0], [False], threading.Event()
@@ -323,7 +351,9 @@ def run_wasm(target, ps, a):
         w.start()
         out, err = proc.communicate()
         done.set()
-        res = [json.loads(l) for l in out.splitlines() if l.startswith('{"type":"result"')]
+        # moonrun prints test result JSON to stdout; native test binaries print to stderr.
+        result_stream = err if target == "native" else out
+        res = [json.loads(l) for l in result_stream.splitlines() if l.startswith('{"type":"result"')]
         bad = [x for x in res if x.get("message")]
         lines = [f"   FAILED {p} ({kind}) {x['file']} #{x['index']}: {describe(x['message'])}" for x in bad]
         if killed[0]:
@@ -331,7 +361,7 @@ def run_wasm(target, ps, a):
                          f"{len(res)} of {n} tests ran")
         elif proc.returncode != 0 or len(res) != n:
             # a trap (stack overflow, abort) ends the executable
-            tail = [l for l in err.strip().splitlines() if l.strip()][:6]
+            tail = diagnostic_lines(err, out)[:6]
             lines.append(f"   FAILED {p} ({kind}): exit {proc.returncode}, {len(res)} of {n} tests ran\n     " +
                          "\n     ".join(l[:300] for l in tail))
         if lines:
@@ -360,6 +390,9 @@ def run_wasm(target, ps, a):
             secs[p] = secs.get(p, 0) + dt
         record_times(secs)
     return all(r[4] for r in results)
+
+
+run_wasm = run_executables
 
 
 def record_phases(target, phases):
@@ -461,7 +494,8 @@ def main():
     for target, ps in runs:
         print(f"== {target}: {len(ps)} packages", flush=True)
         t = time.time()
-        ok = run_wasm(target, ps, a) if target in ("wasm", "wasm-gc") else run_moon(target, ps, a)
+        ok = (run_executables(target, ps, a)
+              if target in ("wasm", "wasm-gc", "native") else run_moon(target, ps, a))
         print(f"== {target}: {'ok' if ok else 'FAILED'} in {time.time() - t:.0f}s", flush=True)
         status = status or (0 if ok else 1)
     sys.exit(status)
