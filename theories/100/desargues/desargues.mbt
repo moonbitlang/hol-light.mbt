@@ -176,7 +176,10 @@ fn step_15() -> Unit raise {
 ///|
 /// line_tybij
 fn step_16() -> Unit raise {
-  line_tybij_c.set(@quot.define_quotient_type("line", ("mk_line", "dest_line"), @term_syntax.parse_term("op_bar_bar")))
+  let tb = @quot.define_quotient_type("line", ("mk_line", "dest_line"), @term_syntax.parse_term("op_bar_bar"))
+  thm_store.set("line_tybij_1", tb.0)
+  thm_store.set("line_tybij_2", tb.1)
+  line_tybij_c.set(tb)
 }
 
 ///|

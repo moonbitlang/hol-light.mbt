@@ -35,7 +35,9 @@ pub fn load() -> Unit {
 fn load_hooks() -> Unit raise {
   step_3()
   step_4()
-  step_16()
+  line_tybij_c.set(
+    (thm_store.get("line_tybij_1"), thm_store.get("line_tybij_2")),
+  )
   step_19()
   step_25()
 }

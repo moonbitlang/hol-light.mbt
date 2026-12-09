@@ -53,6 +53,8 @@ pub fn real_rat5_sub_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn real_rat_of_rat5_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn three_adjacent_points(@list.List[@hol_light_kernel.Term]) -> (@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term) raise

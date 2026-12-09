@@ -1,60 +1,13 @@
-// Load-fidelity test for 100/fta.ml: replays tools/ocaml_ref/100_fta_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Kernel-safety and interface-verification test for 100/fta.
 
 ///|
-using @testkit {sthm}
-
-///|
-test "100/fta matches 100/fta.ml" {
+test "100/fta verifies checked-in interface" {
+  @theory.fast_load.val = true
   @testkit.force_prove("100/fta")
   @fta.load()
-  let log = @testkit.Log::new()
-  log.capture_reports()
-  log.capture_stdout()
-  // BEGIN generated theorem list
-  log.attempt("nproduct", () => sthm(@fta.thm("nproduct")))
-  log.attempt("NPRODUCT_CLAUSES", () => sthm(@fta.thm("NPRODUCT_CLAUSES")))
-  log.attempt("NPRODUCT_EQ_1_EQ", () => sthm(@fta.thm("NPRODUCT_EQ_1_EQ")))
-  log.attempt("NPRODUCT_SPLITOFF", () => sthm(@fta.thm("NPRODUCT_SPLITOFF")))
-  log.attempt("NPRODUCT_SPLITOFF_HACK", () => {
-    sthm(@fta.thm("NPRODUCT_SPLITOFF_HACK"))
-  })
-  log.attempt("NPRODUCT_EQ", () => sthm(@fta.thm("NPRODUCT_EQ")))
-  log.attempt("NPRODUCT_EQ_GEN", () => sthm(@fta.thm("NPRODUCT_EQ_GEN")))
-  log.attempt("PRIME_DIVIDES_NPRODUCT", () => {
-    sthm(@fta.thm("PRIME_DIVIDES_NPRODUCT"))
-  })
-  log.attempt("NPRODUCT_CANCEL_PRIME", () => sthm(@fta.thm("NPRODUCT_CANCEL_PRIME")))
-  log.attempt("FTA", () => sthm(@fta.thm("FTA")))
-  // END generated theorem list
-  let _ = @term_syntax.parse_term
-  log.attempt("types", () => {
-    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
-  })
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
-  log.attempt("definitions", () => @kernel.definitions().length().to_string())
-  // BEGIN EXTRA
-  // END EXTRA
   @testkit.check_axioms()
-  inspect(
-    @testkit.normalize_times(log.contents_theory()),
-    content=(
-      #|nproduct =  |- ((#=:fun(fun(fun('?1,bool),fun(fun('?1,num),num)),fun(fun(fun('?1,bool),fun(fun('?1,num),num)),bool)) #nproduct:fun(fun('?1,bool),fun(fun('?1,num),num))) (#iterate:fun(fun(num,fun(num,num)),fun(fun('?1,bool),fun(fun('?1,num),num))) #*:fun(num,fun(num,num))))
-      #|NPRODUCT_CLAUSES =  |- ((#/\:fun(bool,fun(bool,bool)) (#forall:fun(fun(fun('?2,num),bool),bool) (\f:fun('?2,num). ((#=:fun(num,fun(num,bool)) ((#nproduct:fun(fun('?2,bool),fun(fun('?2,num),num)) #EMPTY:fun('?2,bool)) f:fun('?2,num))) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))))) (#forall:fun(fun('?3,bool),bool) (\x:'?3. (#forall:fun(fun(fun('?3,num),bool),bool) (\f:fun('?3,num). (#forall:fun(fun(fun('?3,bool),bool),bool) (\s:fun('?3,bool). ((#==>:fun(bool,fun(bool,bool)) (#FINITE:fun(fun('?3,bool),bool) s:fun('?3,bool))) ((#=:fun(num,fun(num,bool)) ((#nproduct:fun(fun('?3,bool),fun(fun('?3,num),num)) ((#INSERT:fun('?3,fun(fun('?3,bool),fun('?3,bool))) x:'?3) s:fun('?3,bool))) f:fun('?3,num))) (((#COND:fun(bool,fun(num,fun(num,num))) ((#IN:fun('?3,fun(fun('?3,bool),bool)) x:'?3) s:fun('?3,bool))) ((#nproduct:fun(fun('?3,bool),fun(fun('?3,num),num)) s:fun('?3,bool)) f:fun('?3,num))) ((#*:fun(num,fun(num,num)) (f:fun('?3,num) x:'?3)) ((#nproduct:fun(fun('?3,bool),fun(fun('?3,num),num)) s:fun('?3,bool)) f:fun('?3,num)))))))))))))
-      #|NPRODUCT_EQ_1_EQ =  |- (#forall:fun(fun(fun('?4,bool),bool),bool) (\s:fun('?4,bool). (#forall:fun(fun(fun('?4,num),bool),bool) (\f:fun('?4,num). ((#==>:fun(bool,fun(bool,bool)) (#FINITE:fun(fun('?4,bool),bool) s:fun('?4,bool))) ((#=:fun(bool,fun(bool,bool)) ((#=:fun(num,fun(num,bool)) ((#nproduct:fun(fun('?4,bool),fun(fun('?4,num),num)) s:fun('?4,bool)) f:fun('?4,num))) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) (#forall:fun(fun('?4,bool),bool) (\x:'?4. ((#==>:fun(bool,fun(bool,bool)) ((#IN:fun('?4,fun(fun('?4,bool),bool)) x:'?4) s:fun('?4,bool))) ((#=:fun(num,fun(num,bool)) (f:fun('?4,num) x:'?4)) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))))))))))))
-      #|NPRODUCT_SPLITOFF =  |- (#forall:fun(fun('A,bool),bool) (\x:'A. (#forall:fun(fun(fun('A,num),bool),bool) (\f:fun('A,num). (#forall:fun(fun(fun('A,bool),bool),bool) (\s:fun('A,bool). ((#==>:fun(bool,fun(bool,bool)) (#FINITE:fun(fun('A,bool),bool) s:fun('A,bool))) ((#=:fun(num,fun(num,bool)) ((#nproduct:fun(fun('A,bool),fun(fun('A,num),num)) s:fun('A,bool)) f:fun('A,num))) ((#*:fun(num,fun(num,num)) (((#COND:fun(bool,fun(num,fun(num,num))) ((#IN:fun('A,fun(fun('A,bool),bool)) x:'A) s:fun('A,bool))) (f:fun('A,num) x:'A)) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) ((#nproduct:fun(fun('A,bool),fun(fun('A,num),num)) ((#DELETE:fun(fun('A,bool),fun('A,fun('A,bool))) s:fun('A,bool)) x:'A)) f:fun('A,num)))))))))))
-      #|NPRODUCT_SPLITOFF_HACK =  |- (#forall:fun(fun('A,bool),bool) (\x:'A. (#forall:fun(fun(fun('A,num),bool),bool) (\f:fun('A,num). (#forall:fun(fun(fun('A,bool),bool),bool) (\s:fun('A,bool). ((#=:fun(num,fun(num,bool)) ((#nproduct:fun(fun('A,bool),fun(fun('A,num),num)) s:fun('A,bool)) f:fun('A,num))) (((#COND:fun(bool,fun(num,fun(num,num))) (#FINITE:fun(fun('A,bool),bool) s:fun('A,bool))) ((#*:fun(num,fun(num,num)) (((#COND:fun(bool,fun(num,fun(num,num))) ((#IN:fun('A,fun(fun('A,bool),bool)) x:'A) s:fun('A,bool))) (f:fun('A,num) x:'A)) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) ((#nproduct:fun(fun('A,bool),fun(fun('A,num),num)) ((#DELETE:fun(fun('A,bool),fun('A,fun('A,bool))) s:fun('A,bool)) x:'A)) f:fun('A,num)))) ((#nproduct:fun(fun('A,bool),fun(fun('A,num),num)) s:fun('A,bool)) f:fun('A,num))))))))))
-      #|NPRODUCT_EQ =  |- (#forall:fun(fun(fun('?5,num),bool),bool) (\f:fun('?5,num). (#forall:fun(fun(fun('?5,num),bool),bool) (\g:fun('?5,num). (#forall:fun(fun(fun('?5,bool),bool),bool) (\s:fun('?5,bool). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (#FINITE:fun(fun('?5,bool),bool) s:fun('?5,bool))) (#forall:fun(fun('?5,bool),bool) (\x:'?5. ((#==>:fun(bool,fun(bool,bool)) ((#IN:fun('?5,fun(fun('?5,bool),bool)) x:'?5) s:fun('?5,bool))) ((#=:fun(num,fun(num,bool)) (f:fun('?5,num) x:'?5)) (g:fun('?5,num) x:'?5))))))) ((#=:fun(num,fun(num,bool)) ((#nproduct:fun(fun('?5,bool),fun(fun('?5,num),num)) s:fun('?5,bool)) f:fun('?5,num))) ((#nproduct:fun(fun('?5,bool),fun(fun('?5,num),num)) s:fun('?5,bool)) g:fun('?5,num))))))))))
-      #|NPRODUCT_EQ_GEN =  |- (#forall:fun(fun(fun('?6,num),bool),bool) (\f:fun('?6,num). (#forall:fun(fun(fun('?6,num),bool),bool) (\g:fun('?6,num). (#forall:fun(fun(fun('?6,bool),bool),bool) (\s:fun('?6,bool). (#forall:fun(fun(fun('?6,bool),bool),bool) (\t:fun('?6,bool). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (#FINITE:fun(fun('?6,bool),bool) s:fun('?6,bool))) ((#/\:fun(bool,fun(bool,bool)) ((#=:fun(fun('?6,bool),fun(fun('?6,bool),bool)) s:fun('?6,bool)) t:fun('?6,bool))) (#forall:fun(fun('?6,bool),bool) (\x:'?6. ((#==>:fun(bool,fun(bool,bool)) ((#IN:fun('?6,fun(fun('?6,bool),bool)) x:'?6) s:fun('?6,bool))) ((#=:fun(num,fun(num,bool)) (f:fun('?6,num) x:'?6)) (g:fun('?6,num) x:'?6)))))))) ((#=:fun(num,fun(num,bool)) ((#nproduct:fun(fun('?6,bool),fun(fun('?6,num),num)) s:fun('?6,bool)) f:fun('?6,num))) ((#nproduct:fun(fun('?6,bool),fun(fun('?6,num),num)) t:fun('?6,bool)) g:fun('?6,num))))))))))))
-      #|PRIME_DIVIDES_NPRODUCT =  |- (#forall:fun(fun(num,bool),bool) (\p:num. (#forall:fun(fun(fun('?7,bool),bool),bool) (\s:fun('?7,bool). (#forall:fun(fun(fun('?7,num),bool),bool) (\f:fun('?7,num). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (#prime:fun(num,bool) p:num)) ((#/\:fun(bool,fun(bool,bool)) (#FINITE:fun(fun('?7,bool),bool) s:fun('?7,bool))) ((#num_divides:fun(num,fun(num,bool)) p:num) ((#nproduct:fun(fun('?7,bool),fun(fun('?7,num),num)) s:fun('?7,bool)) f:fun('?7,num)))))) (#?:fun(fun('?7,bool),bool) (\x:'?7. ((#/\:fun(bool,fun(bool,bool)) ((#IN:fun('?7,fun(fun('?7,bool),bool)) x:'?7) s:fun('?7,bool))) ((#num_divides:fun(num,fun(num,bool)) p:num) (f:fun('?7,num) x:'?7))))))))))))
-      #|NPRODUCT_CANCEL_PRIME =  |- (#forall:fun(fun(fun(num,bool),bool),bool) (\s:fun(num,bool). (#forall:fun(fun(num,bool),bool) (\p:num. (#forall:fun(fun(num,bool),bool) (\m:num. (#forall:fun(fun(fun(num,num),bool),bool) (\f:fun(num,num). (#forall:fun(fun(num,bool),bool) (\j:num. ((#==>:fun(bool,fun(bool,bool)) ((#=:fun(num,fun(num,bool)) ((#*:fun(num,fun(num,num)) ((#EXP:fun(num,fun(num,num)) p:num) j:num)) ((#nproduct:fun(fun(num,bool),fun(fun(num,num),num)) ((#DELETE:fun(fun(num,bool),fun(num,fun(num,bool))) s:fun(num,bool)) p:num)) (\p:num. ((#EXP:fun(num,fun(num,num)) p:num) (f:fun(num,num) p:num)))))) ((#*:fun(num,fun(num,num)) p:num) m:num))) ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (#prime:fun(num,bool) p:num)) ((#/\:fun(bool,fun(bool,bool)) (#FINITE:fun(fun(num,bool),bool) s:fun(num,bool))) (#forall:fun(fun(num,bool),bool) (\x:num. ((#==>:fun(bool,fun(bool,bool)) ((#IN:fun(num,fun(fun(num,bool),bool)) x:num) s:fun(num,bool))) (#prime:fun(num,bool) x:num))))))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun(num,fun(num,bool)) j:num) (#NUMERAL:fun(num,num) #_0:num)))) ((#=:fun(num,fun(num,bool)) ((#*:fun(num,fun(num,num)) ((#EXP:fun(num,fun(num,num)) p:num) ((#-:fun(num,fun(num,num)) j:num) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))))) ((#nproduct:fun(fun(num,bool),fun(fun(num,num),num)) ((#DELETE:fun(fun(num,bool),fun(num,fun(num,bool))) s:fun(num,bool)) p:num)) (\p:num. ((#EXP:fun(num,fun(num,num)) p:num) (f:fun(num,num) p:num)))))) m:num))))))))))))))
-      #|FTA =  |- (#forall:fun(fun(num,bool),bool) (\n:num. ((#==>:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun(num,fun(num,bool)) n:num) (#NUMERAL:fun(num,num) #_0:num)))) (#?!:fun(fun(fun(num,num),bool),bool) (\i:fun(num,num). ((#/\:fun(bool,fun(bool,bool)) (#FINITE:fun(fun(num,bool),bool) (#GSPEC:fun(fun(num,bool),fun(num,bool)) (\GEN%PVAR%1:num. (#?:fun(fun(num,bool),bool) (\p:num. (((#SETSPEC:fun(num,fun(bool,fun(num,bool))) GEN%PVAR%1:num) (#~:fun(bool,bool) ((#=:fun(num,fun(num,bool)) (i:fun(num,num) p:num)) (#NUMERAL:fun(num,num) #_0:num)))) p:num))))))) ((#/\:fun(bool,fun(bool,bool)) (#forall:fun(fun(num,bool),bool) (\p:num. ((#==>:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun(num,fun(num,bool)) (i:fun(num,num) p:num)) (#NUMERAL:fun(num,num) #_0:num)))) (#prime:fun(num,bool) p:num))))) ((#=:fun(num,fun(num,bool)) n:num) ((#nproduct:fun(fun(num,bool),fun(fun(num,num),num)) (#GSPEC:fun(fun(num,bool),fun(num,bool)) (\GEN%PVAR%2:num. (#?:fun(fun(num,bool),bool) (\p:num. (((#SETSPEC:fun(num,fun(bool,fun(num,bool))) GEN%PVAR%2:num) (#~:fun(bool,bool) ((#=:fun(num,fun(num,bool)) (i:fun(num,num) p:num)) (#NUMERAL:fun(num,num) #_0:num)))) p:num)))))) (\p:num. ((#EXP:fun(num,fun(num,num)) p:num) (i:fun(num,num) p:num))))))))))))
-      #|types = tybit1/1 tybit0/1 finite_prod/2 finite_diff/2 finite_sum/2 cart/2 finite_image/1 int/0 real/0 hreal/0 nadd/0 char/0 list/1 option/1 sum/2 recspace/1 num/0 ind/0 prod/2 1/0 bool/0 fun/2
-      #|constants = index superadmissible tailadmissible admissible CASEWISE PCROSS vector mktybit1 _g1 _dest_tybit1 _mk_tybit1 mktybit0 _g2 _dest_tybit0 _mk_tybit0 dest_finite_prod mk_finite_prod dest_finite_diff mk_finite_diff sndcart fstcart pastecart dest_finite_sum mk_finite_sum lambda $ dest_cart mk_cart dest_finite_image finite_index dimindex polynomial_function sum nsum isum product iproduct nproduct iterato iterate support monoidal neutral .. has_sup has_inf inf sup COUNTABLE >_c >=_c =_c <_c <=_c ARBITRARY INTERSECTION_OF UNION_OF pairwise list_of_set set_of_list disjoint_union product_map cartesian_product RESTRICTION EXTENSIONAL ARB CROSS HAS_SIZE CARD ITSET FINREC REST CHOICE BIJ SURJ INJ IMAGE INFINITE FINITE SING DISJOINT PSUBSET SUBSET DELETE DIFF INTERS INTER UNIONS UNION UNIV INSERT EMPTY SETSPEC GSPEC IN real_zpow prime num_lcm num_gcd num_coprime num_mod num_divides num_of_int int_lcm int_gcd int_coprime int_mod int_divides real_mod == rem div int_pow int_min int_max int_sgn int_abs int_mul int_sub int_add int_neg int_of_num int_gt int_ge int_lt int_le real_of_int int_of_real integer DECIMAL sqrt real_sgn real_min real_max real_div real_pow real_abs real_gt real_ge real_lt real_sub real_inv real_le real_mul real_add real_neg real_of_num dest_real mk_real treal_eq treal_inv treal_le treal_mul treal_add treal_neg treal_of_num hreal_inv hreal_le hreal_mul hreal_add hreal_of_num dest_hreal mk_hreal nadd_inv nadd_rinv nadd_mul nadd_add nadd_le nadd_of_num nadd_eq dest_nadd mk_nadd is_nadd dist ASCII _g3 _dest_char _mk_char list_of_seq PAIRWISE ALLPAIRS ZIP ITLIST2 ASSOC FILTER EL MAP2 ALL2 MEM ITLIST EX ALL NULL REPLICATE BUTLAST LAST MAP LENGTH REVERSE APPEND TL HD ISO CONS NIL _dest_list _mk_list SOME NONE _dest_option _mk_option OUTR OUTL INR INL _dest_sum _mk_sum FNIL FCONS CONSTR BOTTOM _dest_rec _mk_rec ZRECSPACE ZBOT ZCONSTR INJP INJF INJA INJN NUMRIGHT NUMLEFT NUMSUM NUMSND NUMFST NUMPAIR MEASURE WF minimal MOD DIV FACT - ODD EVEN MIN MAX > >= < <= EXP * + PRE BIT1 BIT0 NUMERAL SUC _0 dest_num mk_num NUM_REP IND_0 IND_SUC ONTO ONE_ONE PASSOC UNCURRY CURRY SND FST , REP_prod ABS_prod mk_pair _FUNCTION _MATCH _GUARDED_PATTERN _UNGUARDED_PATTERN _SEQPATTERN GEQ GABS LET_END LET hashek one one_REP one_ABS I o COND @ _FALSITY_ ?! ~ F \/ ? forall ==> /\ T =
-      #|definitions = 264
-      #|
-    ),
+  assert_eq(
+    @theory.export_theory_interface("100/fta"),
+    @fta.theory_interface,
   )
 }
