@@ -132,15 +132,36 @@ pub fn list_mk_abs(vs : List[Term], bod : Term) -> Term raise {
 
 ///|
 pub fn strip_comb(tm : Term) -> (Term, List[Term]) {
-  @lib.rev_splitlist(@kernel.dest_comb, tm) catch {
-    _ => abort("strip_comb: dest_comb raised a non-Failure error")
+  let mut args : List[Term] = Default::default()
+  let mut cur = tm
+  while cur is Comb(f, x) {
+    args = @list.cons(x, args)
+    cur = f
   }
+  (cur, args)
 }
 
 ///|
 pub fn strip_abs(tm : Term) -> (List[Term], Term) {
-  @lib.splitlist(@kernel.dest_abs, tm) catch {
-    _ => abort("strip_abs: dest_abs raised a non-Failure error")
+  match tm {
+    Abs(v, b) =>
+      match b {
+        Abs(v2, b2) => {
+          let mut cur = b2
+          let vs = [v, v2]
+          while cur is Abs(vi, bi) {
+            vs.push(vi)
+            cur = bi
+          }
+          let mut acc : List[Term] = Default::default()
+          for i = vs.length() - 1; i >= 0; i = i - 1 {
+            acc = @list.cons(vs[i], acc)
+          }
+          (acc, cur)
+        }
+        _ => (@list.singleton(v), b)
+      }
+    _ => (Default::default(), tm)
   }
 }
 
