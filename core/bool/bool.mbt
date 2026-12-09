@@ -165,10 +165,7 @@ let conj_q : Cell[Term] = tm_cell("CONJ")
 /// `CONJ`: from `|- p` and `|- q` derive `|- p /\ q`.
 pub fn conj(th1 : Thm, th2 : Thm) -> Thm raise {
   let th = @kernel.inst_rule(
-    @list.List([
-      (@kernel.concl(th1), conj_p.get()),
-      (@kernel.concl(th2), conj_q.get()),
-    ]),
+    @list.cons((@kernel.concl(th1), conj_p.get()), @list.singleton((@kernel.concl(th2), conj_q.get()))),
     thm_store.get("CONJ"),
   )
   @kernel.eq_mp(@kernel.eq_mp(@kernel.deduct_antisym_rule(th1, th), th1), th2)
@@ -189,7 +186,7 @@ pub fn conjunct1(th : Thm) -> Thm raise {
       @kernel.deduct_antisym_rule(
         th,
         @kernel.inst_rule(
-          @list.List([(l, conjunct1_p.get()), (r, conjunct1_q.get())]),
+          @list.cons((l, conjunct1_p.get()), @list.singleton((r, conjunct1_q.get()))),
           thm_store.get("CONJUNCT1"),
         ),
       ),
@@ -217,7 +214,7 @@ pub fn conjunct2(th : Thm) -> Thm raise {
       @kernel.deduct_antisym_rule(
         th,
         @kernel.inst_rule(
-          @list.List([(l, conjunct2_p.get()), (r, conjunct2_q.get())]),
+          @list.cons((l, conjunct2_p.get()), @list.singleton((r, conjunct2_q.get()))),
           thm_store.get("CONJUNCT2"),
         ),
       ),
@@ -275,7 +272,7 @@ pub fn mp(ith : Thm, th : Thm) -> Thm raise {
         @kernel.deduct_antisym_rule(
           th,
           @kernel.inst_rule(
-            @list.List([(ant, mp_p.get()), (con, mp_q.get())]),
+            @list.cons((ant, mp_p.get()), @list.singleton((con, mp_q.get()))),
             thm_store.get("MP"),
           ),
         ),
@@ -301,7 +298,7 @@ pub fn disch(a : Term, th : Thm) -> Thm raise {
   let th2 = conjunct1(@kernel.assume_rule(@kernel.concl(th1)))
   let th3 = @kernel.deduct_antisym_rule(th1, th2)
   let th4 = @kernel.inst_rule(
-    @list.List([(a, disch_p.get()), (@kernel.concl(th), disch_q.get())]),
+    @list.cons((a, disch_p.get()), @list.singleton((@kernel.concl(th), disch_q.get()))),
     thm_store.get("DISCH"),
   )
   @kernel.eq_mp(th4, th3)
@@ -352,7 +349,7 @@ pub fn imp_antisym_rule(th1 : Thm, th2 : Thm) -> Thm raise {
   let (p1, q1) = @basics.dest_imp(@kernel.concl(th1))
   @kernel.eq_mp(
     @kernel.inst_rule(
-      @list.List([(p1, imp_antisym_p.get()), (q1, imp_antisym_q.get())]),
+      @list.cons((p1, imp_antisym_p.get()), @list.singleton((q1, imp_antisym_q.get()))),
       thm_store.get("IMP_ANTISYM_RULE"),
     ),
     conj(th1, th2),
@@ -377,7 +374,7 @@ let eq_imp_q : Cell[Term] = tm_cell("EQ_IMP_RULE")
 /// `EQ_IMP_RULE`: from `|- p <=> q` derive `|- p ==> q` and `|- q ==> p`.
 pub fn eq_imp_rule(th : Thm) -> (Thm, Thm) raise {
   let (l, r) = dest_iff(@kernel.concl(th))
-  let theta = @list.List([(l, eq_imp_p.get()), (r, eq_imp_q.get())])
+  let theta = @list.cons((l, eq_imp_p.get()), @list.singleton((r, eq_imp_q.get())))
   // The pair is evaluated right to left.
   let second = mp(@kernel.inst_rule(theta, thm_store.get("eq_imp_pth2")), th)
   (mp(@kernel.inst_rule(theta, thm_store.get("eq_imp_pth1")), th), second)
@@ -403,11 +400,7 @@ pub fn imp_trans(th1 : Thm, th2 : Thm) -> Thm raise {
   mp(
     mp(
       @kernel.inst_rule(
-        @list.List([
-          (x, imp_trans_p.get()),
-          (y, imp_trans_q.get()),
-          (z, imp_trans_r.get()),
-        ]),
+        @list.cons((x, imp_trans_p.get()), @list.cons((y, imp_trans_q.get()), @list.singleton((z, imp_trans_r.get())))),
         thm_store.get("IMP_TRANS"),
       ),
       th1,
@@ -448,7 +441,7 @@ pub fn spec(tm : Term, th : Thm) -> Thm raise {
           @list.singleton(
             (@kernel.dest_var(@basics.bndvar(abs)).1, @kernel.aty),
           ),
-          @list.List([(abs, spec_p.get()), (tm, spec_x.get())]),
+          @list.cons((abs, spec_p.get()), @list.singleton((tm, spec_x.get()))),
           thm_store.get("SPEC"),
         ),
         th,
@@ -501,7 +494,7 @@ pub fn ispec(t : Term, th : Thm) -> Thm raise {
   let tyins = @basics.type_match(
     @kernel.dest_var(x).1,
     @kernel.type_of(t),
-    @list.List([]),
+    Default::default(),
   ) catch {
     Failure(_) => raise Failure("ISPEC can't type-instantiate input theorem")
     e => raise e
@@ -531,7 +524,7 @@ pub fn ispecl(tms : List[Term], th : Thm) -> Thm raise {
         (a, b, acc) => @basics.type_match(a, b, acc),
         vtys,
         tys,
-        @list.List([]),
+        Default::default(),
       )
       specl(tms, @kernel.inst_type(tyins, th))
     }
@@ -599,7 +592,7 @@ pub fn exists_rule(etm : Term, stm : Term, th : Thm) -> Thm raise {
     let bth = @equal.beta_conv(@kernel.mk_comb(abs, stm))
     let cth = pinst(
       @list.singleton((@kernel.type_of(stm), @kernel.aty)),
-      @list.List([(abs, exists_p.get()), (stm, exists_x.get())]),
+      @list.cons((abs, exists_p.get()), @list.singleton((stm, exists_x.get()))),
       thm_store.get("EXISTS"),
     )
     prove_hyp(@kernel.eq_mp(@equal.sym(bth), th), cth)
@@ -634,7 +627,7 @@ pub fn choose_rule(v : Term, th1 : Thm, th2 : Thm) -> Thm raise {
     let th4 = gen(v, disch(cmb, mp(disch(pat, th2), th3)))
     let th5 = pinst(
       @list.singleton((@kernel.dest_var(v).1, @kernel.aty)),
-      @list.List([(abs, choose_p.get()), (@kernel.concl(th2), choose_q.get())]),
+      @list.cons((abs, choose_p.get()), @list.singleton((@kernel.concl(th2), choose_q.get()))),
       thm_store.get("CHOOSE"),
     )
     mp(mp(th5, th4), th1)
@@ -682,7 +675,7 @@ pub fn disj1(th : Thm, tm : Term) -> Thm raise {
     @kernel.deduct_antisym_rule(
       th,
       @kernel.inst_rule(
-        @list.List([(@kernel.concl(th), disj1_p.get()), (tm, disj1_q.get())]),
+        @list.cons((@kernel.concl(th), disj1_p.get()), @list.singleton((tm, disj1_q.get()))),
         thm_store.get("DISJ1"),
       ),
     ),
@@ -706,7 +699,7 @@ pub fn disj2(tm : Term, th : Thm) -> Thm raise {
     @kernel.deduct_antisym_rule(
       th,
       @kernel.inst_rule(
-        @list.List([(tm, disj2_p.get()), (@kernel.concl(th), disj2_q.get())]),
+        @list.cons((tm, disj2_p.get()), @list.singleton((@kernel.concl(th), disj2_q.get()))),
         thm_store.get("DISJ2"),
       ),
     ),
@@ -737,11 +730,7 @@ pub fn disj_cases(th0 : Thm, th1 : Thm, th2 : Thm) -> Thm raise {
     }
     let (l, r) = @basics.dest_disj(@kernel.concl(th0))
     let th = @kernel.inst_rule(
-      @list.List([
-        (l, disj_cases_p.get()),
-        (r, disj_cases_q.get()),
-        (c1, disj_cases_r.get()),
-      ]),
+      @list.cons((l, disj_cases_p.get()), @list.cons((r, disj_cases_q.get()), @list.singleton((c1, disj_cases_r.get())))),
       thm_store.get("DISJ_CASES"),
     )
     // `PROVE_HYP (DISCH r th2) (PROVE_HYP (DISCH l th1) (EQ_MP ...))`:
@@ -1146,7 +1135,7 @@ fn load_steps() -> Unit raise {
     let r = @kernel.rand(qr)
     let pth = @lib.itlist(
       disch,
-      @list.List([pq, qr, p]),
+      @list.cons(pq, @list.cons(qr, @list.singleton(p))),
       mp(
         @kernel.assume_rule(qr),
         mp(@kernel.assume_rule(pq), @kernel.assume_rule(p)),

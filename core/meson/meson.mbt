@@ -208,7 +208,7 @@ fn[TA] qpartition(
               let (yes, no) = qpartition_1(t)
               (yes.prepend(h), no)
             } catch {
-              @lib.Unchanged => (@list.List([h]), t)
+              @lib.Unchanged => (@list.singleton(h), t)
               e => raise e
             }
           } else {
@@ -221,7 +221,7 @@ fn[TA] qpartition(
   fn(x7 : @list.List[TA]) -> (@list.List[TA], @list.List[TA]) raise {
     let l_1 = x7
     qpartition_1(l_1) catch {
-      @lib.Unchanged => (@list.List([]), l_1)
+      @lib.Unchanged => (Default::default(), l_1)
       e => raise e
     }
   }
@@ -263,8 +263,8 @@ fn hol_of_var(x : Int64) -> @kernel.Term raise {
 ///|
 /// reset_vars, fol_of_var, hol_of_var
 fn step_10() -> Unit {
-  let vstore = Ref::{ val: @list.List([]), }
-  let gstore = Ref::{ val: @list.List([]), }
+  let vstore = Ref::{ val: Default::default(), }
+  let gstore = Ref::{ val: Default::default(), }
   let vcounter = Ref::{ val: 0L, }
   let inc_vcounter : (Unit) -> Int64 raise = fn(x8 : Unit) -> Int64 raise {
     let _ = x8
@@ -283,11 +283,11 @@ fn step_10() -> Unit {
   let reset_vars : (Unit) -> Unit raise = fn(x9 : Unit) -> Unit {
     let _ = x9
     {
-      vstore.val = @list.List([])
+      vstore.val = Default::default()
       ()
     }
     {
-      gstore.val = @list.List([])
+      gstore.val = Default::default()
       ()
     }
     vcounter.val = 0L
@@ -382,12 +382,12 @@ pub fn hol_of_const(x : Int64) -> @kernel.Term raise {
 /// reset_consts, fol_of_const, hol_of_const
 fn step_11() -> Unit raise {
   let false_tm = @term_syntax.parse_term("false")
-  let cstore = Ref::{ val: @list.List([]), }
+  let cstore = Ref::{ val: Default::default(), }
   let ccounter = Ref::{ val: 2L, }
   let reset_consts : (Unit) -> Unit raise = fn(x13 : Unit) -> Unit {
     let _ = x13
     {
-      cstore.val = @list.List([(false_tm, 1L)])
+      cstore.val = @list.singleton((false_tm, 1L))
       ()
     }
     ccounter.val = 2L
@@ -508,7 +508,7 @@ pub fn fol_of_form(
     let fv = fol_of_var(v)
     let fbod = fol_of_form(
       env.prepend(v),
-      @lib.subtract(consts, @list.List([v])),
+      @lib.subtract(consts, @list.singleton(v)),
       bod,
     )
     FolForm::Forallq(fv, fbod)
@@ -749,7 +749,7 @@ fn fol_unify(
         fol_unify(offset, tm1_p, tm2, sofar)
       } catch {
         Failure("find") => {
-          let tm2_p_1 = fol_subst_bump(offset, @list.List([]), tm2)
+          let tm2_p_1 = fol_subst_bump(offset, Default::default(), tm2)
           if istriv(sofar, x_1, tm2_p_1) {
             sofar
           } else {
@@ -837,7 +837,7 @@ pub fn[
   x75 : ((TB, (TC, TD, TE))) -> TA raise,
 ) -> (((TB, (TC, TD, TE))) -> TA raise) {
   let f = x75
-  let memory = Ref::{ val: @list.List([]), }
+  let memory = Ref::{ val: Default::default(), }
   fn(x77 : (TB, (TC, TD, TE))) -> TA raise {
     let (_, (insts, _, size)) as input = x77
     if @lib.exists(
@@ -930,7 +930,7 @@ fn[TA] insertan(
     },
     ancestors,
   ) catch {
-    Failure(_) => ((p_p, @list.List([])), ancestors)
+    Failure(_) => ((p_p, Default::default()), ancestors)
     e => raise e
   }
   let ouranc = ourancp.1
@@ -949,7 +949,7 @@ fn[TA] insertan(
     raise Failure("insertan: loop")
   } else {
     otheranc.prepend(
-      (p_p, ouranc.prepend(((@list.List([]), t_p), (0L, @bool.thm("TRUTH"))))),
+      (p_p, ouranc.prepend(((Default::default(), t_p), (0L, @bool.thm("TRUTH"))))),
     )
   }
 }
@@ -1308,7 +1308,7 @@ fn[TA, TB] expand_goal(
           let cont_2 = x142
           ((x119, x120, x121) => expand_goal_1_l(rules, x119, x120, x121))(
             maxdep,
-            (g_3, (@list.List([]), (2L * offinc()), maxinf)),
+            (g_3, (Default::default(), (2L * offinc()), maxinf)),
             cont_2,
           )
         }
@@ -1446,7 +1446,7 @@ fn[TB, TC] expand_goal_1_l(
           let (gs, (newinsts, newoffset, newsize)) = x124
           let (locin, globin) = separate_insts(offset, pinsts, newinsts)
           let g_p = FolGoal::Subgoal(g, gs, apprule, offset, locin)
-          if globin == insts && gs == @list.List([]) {
+          if globin == insts && gs == Default::default() {
             cont((g_p, (globin, newoffset, size))) catch {
               Failure(_) => raise Cut::Cut
               e => raise e
@@ -1557,13 +1557,13 @@ fn[TB, TC] expand_goals_l(
   let (gl, (insts_1, offset_1, size_1) as tup) = x127
   let cont_1 = x128
   match gl {
-    Empty => cont_1((@list.List([]), tup))
+    Empty => cont_1((Default::default(), tup))
     More(g_1, tail=Empty) =>
       expand_goal_1(depth_1, (g_1, tup), fn(
         x129 : (FolGoal, (@list.List[(FolTerm, Int64)], Int64, Int64)),
       ) -> TC raise {
         let (g_p_1, stup) = x129
-        cont_1((@list.List([g_p_1]), stup))
+        cont_1((@list.singleton(g_p_1), stup))
       })
     gl_1 =>
       if size_1 >= meson_dcutin().val {
@@ -1763,7 +1763,7 @@ fn[TA] solve_goal(
     x154 : (Int64, @list.List[FolTerm]),
   ) -> (FolGoal, (@list.List[(FolTerm, Int64)], Int64, Int64)) raise {
     let g_1 = x154
-    solve(min, (g_1, @list.List([])))
+    solve(min, (g_1, Default::default()))
   }
 }
 
@@ -1788,10 +1788,10 @@ fn step_12() -> Unit {
     let tm = @kernel.concl(th_1)
     let hlits = @basics.disjuncts(tm)
     let flits = @lib.map(
-      (x164 : @kernel.Term) => fol_of_literal(@list.List([]), lconsts, x164),
+      (x164 : @kernel.Term) => fol_of_literal(Default::default(), lconsts, x164),
       hlits,
     )
-    let basics = mk_contraposes_l(0L, th_1, @list.List([]), flits, @list.List([]))
+    let basics = mk_contraposes_l(0L, th_1, Default::default(), flits, Default::default())
     if @lib.forall(
         fn(x165 : (Int64, @list.List[FolTerm])) -> Bool {
           let (p, _) = x165
@@ -1810,7 +1810,7 @@ fn step_12() -> Unit {
               },
               flits,
             ),
-            (1L, @list.List([])),
+            (1L, Default::default()),
           ),
           (-1L, th_1),
         ),
@@ -1929,7 +1929,7 @@ fn step_12() -> Unit {
         })(fol_of_hol_clause(x172))(x173)
       },
       thms,
-      @list.List([]),
+      Default::default(),
     )
     let prs = @lib.setify(
       @lib.map(
@@ -2166,7 +2166,7 @@ fn[TC, TD] mk_contraposes_l(
       mk_contraposes_l(
         (n + 1L),
         th,
-        used.concat(@list.List([h])),
+        used.concat(@list.singleton(h)),
         t,
         sofar.prepend(nw),
       )
@@ -2340,10 +2340,7 @@ fn step_14() -> Unit raise {
       let s197 = @equal.top_sweep_conv(x196)
       fn(x198 : @kernel.Term) -> @kernel.Thm raise { s197(x198) }
     },
-    @list.List([
-      @class.taut(@term_syntax.parse_term("!((a : Bool) || (b : Bool)) == (!a && !b)")),
-      t199,
-    ]),
+    @list.cons(@class.taut(@term_syntax.parse_term("!((a : Bool) || (b : Bool)) == (!a && !b)")), @list.singleton(t199)),
   )
   let pull_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(
     fn(
@@ -2352,17 +2349,17 @@ fn step_14() -> Unit raise {
       let s201 = @equal.depth_conv(x200)
       fn(x202 : @kernel.Term) -> @kernel.Thm raise { s201(x202) }
     },
-    @list.List([@class.taut(@term_syntax.parse_term("(!(a : Bool) || !(b : Bool)) == !(a && b)"))]),
+    @list.singleton(@class.taut(@term_syntax.parse_term("(!(a : Bool) || !(b : Bool)) == !(a && b)"))),
   )
   let imf_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(
     @class.taut(@term_syntax.parse_term("!(p : Bool) == (p → false)")),
   )
-  let memory = Ref::{ val: @list.List([]), }
+  let memory = Ref::{ val: Default::default(), }
   let clear_contrapos_cache : (Unit) -> Unit raise = fn(
     x203 : Unit,
   ) -> Unit {
     let _ = x203
-    memory.val = @list.List([])
+    memory.val = Default::default()
     ()
   }
   let make_hol_contrapos : ((Int64, @kernel.Thm)) -> @kernel.Thm raise = fn(
@@ -2420,7 +2417,7 @@ fn step_15() -> Unit raise {
       ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         x206
       },
-      @list.List([@class.taut(@term_syntax.parse_term("(!(p : Bool) → p) == p")), t207]),
+      @list.cons(@class.taut(@term_syntax.parse_term("(!(p : Bool) → p) == p")), @list.singleton(t207)),
     ),
   )
 }
@@ -2486,7 +2483,7 @@ fn step_16() -> Unit {
           @kernel.assume_rule(hol_g)
         } else {
           let cth = make_hol_contrapos((n, th))
-          if ths == @list.List([]) {
+          if ths == Default::default() {
             cth
           } else {
             let t217 = @lib.end_itlist(@bool.conj, ths)
@@ -2525,11 +2522,11 @@ fn meson_to_hol(
 /// create_equality_axioms
 fn step_17() -> Unit raise {
   let t224 = @tactics.conv_tac(@class.taut)
-  let t223 = @simp.asm_rewrite_tac(@list.List([]))
+  let t223 = @simp.asm_rewrite_tac(Default::default())
   let t222 = @class.asm_cases_tac(@term_syntax.parse_term("(x : A) == (y : A)"))
   let t225 = @tactics.then_tac(
     @tactics.then_tac(
-      @tactics.then_tac(@simp.rewrite_tac(@list.List([])), t222),
+      @tactics.then_tac(@simp.rewrite_tac(Default::default()), t222),
       t223,
     ),
     t224,
@@ -2580,7 +2577,7 @@ fn step_17() -> Unit raise {
     let tm = x232
     let acc = x233
     let (fn_, args) = @basics.strip_comb(tm)
-    if args == @list.List([]) {
+    if args == Default::default() {
       acc
     } else {
       @lib.itlist(
@@ -2630,7 +2627,7 @@ fn step_17() -> Unit raise {
                             } catch {
                               Failure(_) => {
                                 let (pred, args_1) = @basics.strip_comb(tm_1)
-                                if args_1 == @list.List([]) {
+                                if args_1 == Default::default() {
                                   acc_1
                                 } else {
                                   let t236 = @lib.itlist(
@@ -2742,7 +2739,7 @@ fn step_17() -> Unit raise {
     let (preds_1, funs_1) = @lib.itlist(
       fm_consts,
       tms,
-      (@list.List([]), @list.List([])),
+      (Default::default(), Default::default()),
     )
     let (eqs0, noneqs) = @lib.partition(
       fn(x256 : (@kernel.Term, Int64)) -> Bool raise {
@@ -2751,8 +2748,8 @@ fn step_17() -> Unit raise {
       },
       preds_1,
     )
-    if eqs0 == @list.List([]) {
-      @list.List([])
+    if eqs0 == Default::default() {
+      Default::default()
     } else {
       let pcongs = @lib.map(create_congruence_axiom(true), noneqs)
       let fcongs = @lib.map(create_congruence_axiom(false), funs_1)
@@ -2762,7 +2759,7 @@ fn step_17() -> Unit raise {
           fn(x257 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x257) },
           pcongs.concat(fcongs),
         ),
-        (@list.List([]), @list.List([])),
+        (Default::default(), Default::default()),
       )
       let eqs1 = @lib.filter(
         fn(x258 : (@kernel.Term, Int64)) -> Bool raise {
@@ -2802,7 +2799,7 @@ fn step_17() -> Unit raise {
           )(x267)
         },
         eqs,
-        @list.List([]),
+        Default::default(),
       )
       equivs.concat(pcongs.concat(fcongs))
     }
@@ -2831,7 +2828,7 @@ fn[TA] create_equivalence_axioms_l(
 ) -> @list.List[@kernel.Thm] raise {
   let (eq, _) = (x227, x228)
   let t229 = @kernel.type_of(eq)
-  let tyins = @basics.type_match(@kernel.type_of(veq_tm), t229, @list.List([]))
+  let tyins = @basics.type_match(@kernel.type_of(veq_tm), t229, Default::default())
   @lib.map(
     fn(x231 : @kernel.Thm) -> @kernel.Thm {
       ((x230 : @kernel.Thm) => @kernel.inst_type(tyins, x230))(x231)
@@ -2865,7 +2862,7 @@ fn step_18() -> Unit raise {
   ) -> @kernel.Thm raise {
     let tms = x280
     let th = x281
-    if tms == @list.List([]) {
+    if tms == Default::default() {
       th
     } else {
       let tm_2 = @lib.hd(tms)
@@ -2874,11 +2871,11 @@ fn step_18() -> Unit raise {
       let th_p = clausify(
         @bool.disch(
           eq,
-          @equal.subs(@list.List([@equal.sym(@kernel.assume_rule(eq))]), th),
+          @equal.subs(@list.singleton(@equal.sym(@kernel.assume_rule(eq))), th),
         ),
       )
       let tms_p = @lib.map(
-        (x282 : @kernel.Term) => @basics.subst(@list.List([(gv, tm_2)]), x282),
+        (x282 : @kernel.Term) => @basics.subst(@list.singleton((gv, tm_2)), x282),
         @lib.tl(tms),
       )
       brand(tms_p, th_p)
@@ -2915,7 +2912,7 @@ fn step_18() -> Unit raise {
         subterms_irrefl(lconsts_2, x286, x287)
       },
       noneqs,
-      @list.List([]),
+      Default::default(),
     )
     let uts = @lib.itlist(
       fn(
@@ -3034,9 +3031,9 @@ fn step_18() -> Unit raise {
       Failure(_) =>
         if @basics.is_eq(tm_4) {
           let t316 = brande(@equal.sym(th_4))
-          @list.List([brande(th_4), t316])
+          @list.cons(brande(th_4), @list.singleton(t316))
         } else {
-          @list.List([th_4])
+          @list.singleton(th_4)
         }
       e => raise e
     }
@@ -3083,7 +3080,7 @@ fn step_18() -> Unit raise {
         )(x325)
       },
       ths,
-      @list.List([]),
+      Default::default(),
     )
     let tys = @lib.map(
       fn(x331 : @kernel.Term) -> @kernel.HolType raise {
@@ -3175,7 +3172,7 @@ fn step_18() -> Unit raise {
           })(brand_trans(x347))(x348)
         },
         ths_p,
-        @list.List([]),
+        Default::default(),
       )
       reflexate(ths_p_p)
     } else {
@@ -3297,7 +3294,7 @@ fn step_19() -> Unit {
     let (s1, ty1) = @kernel.dest_const(tm1)
     let (s2, ty2) = @kernel.dest_const(tm2)
     if s1 == s2 {
-      @basics.type_match(ty1, ty2, @list.List([]))
+      @basics.type_match(ty1, ty2, Default::default())
     } else {
       raise Failure("match_consts")
     }
@@ -3322,10 +3319,10 @@ fn step_19() -> Unit {
         @kernel.type_vars_in_term(@kernel.concl(th)),
         t365,
       )
-      if tvs == @list.List([]) {
-        @list.List([th])
+      if tvs == Default::default() {
+        @list.singleton(th)
       } else {
-        let pconsts = grab_constants(@kernel.concl(th), @list.List([]))
+        let pconsts = grab_constants(@kernel.concl(th), Default::default())
         let tyins = @lib.mapfilter(
           match_consts,
           @lib.allpairs(
@@ -3370,9 +3367,9 @@ fn step_19() -> Unit {
             tyins,
           ),
         )
-        if ths_p == @list.List([]) {
+        if ths_p == Default::default() {
           @lib.warn(true, "No useful-looking instantiations of lemma")
-          @list.List([th])
+          @list.singleton(th)
         } else {
           ths_p
         }
@@ -3387,7 +3384,7 @@ fn step_19() -> Unit {
     let mconsts_1 = x376
     let ths = x377
     let acc_1 = x378
-    if ths == @list.List([]) {
+    if ths == Default::default() {
       acc_1
     } else {
       let t379 = @lib.hd(ths)
@@ -3482,9 +3479,9 @@ fn step_19() -> Unit {
           )(x392)
         },
         asl,
-        @list.List([]),
+        Default::default(),
       )
-      let ths_p_2 = polymorph_all(mconsts_2, ths_1, @list.List([]))
+      let ths_p_2 = polymorph_all(mconsts_2, ths_1, Default::default())
       @tactics.map_every(
         fn(
           x393 : @kernel.Thm,
@@ -3639,7 +3636,7 @@ fn simple_meson_refute(
     min,
     max,
     inc,
-  )((1L, @list.List([])))
+  )((1L, Default::default()))
   {
     meson_dcutin().val = old_dcutin
     ()
@@ -4810,9 +4807,9 @@ pub fn meson(
 ) -> @kernel.Thm raise {
   let ths = x491
   let tm = x492
-  let th = @tactics.tac_proof((@list.List([]), tm), meson_tac(ths))
+  let th = @tactics.tac_proof((Default::default(), tm), meson_tac(ths))
   let (asl, tm_p) = @kernel.dest_thm(th)
-  if asl != @list.List([]) &&
+  if asl != Default::default() &&
     !@lib.subset(
       asl,
       @lib.unions(

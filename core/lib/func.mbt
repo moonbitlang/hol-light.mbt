@@ -39,9 +39,9 @@ pub fn[K, V, W] mapf(g : (V) -> W raise?, t : Func[K, V]) -> Func[K, W] raise? {
     Empty => Empty
     Leaf(h, l) => {
       let arr = l.to_array()
-      let mut acc = @list.List([])
+      let mut acc = Default::default()
       for i = arr.length() - 1; i >= 0; i = i - 1 {
-        acc = acc.prepend((arr[i].0, g(arr[i].1)))
+        acc = @list.cons((arr[i].0, g(arr[i].1)), acc)
       }
       Leaf(h, acc)
     }
@@ -99,19 +99,19 @@ pub fn[K, V, A] foldr(
 ///|
 /// The graph as a sorted list of pairs.
 pub fn[K : Compare, V : Compare] graph(f : Func[K, V]) -> @list.List[(K, V)] {
-  setify(foldl((a, x, y) => a.prepend((x, y)), @list.List([]), f))
+  setify(foldl((a, x, y) => a.prepend((x, y)), Default::default(), f))
 }
 
 ///|
 /// The domain as a sorted list.
 pub fn[K : Compare, V] dom(f : Func[K, V]) -> @list.List[K] {
-  setify(foldl((a, x, _) => a.prepend(x), @list.List([]), f))
+  setify(foldl((a, x, _) => a.prepend(x), Default::default(), f))
 }
 
 ///|
 /// The range as a sorted list.
 pub fn[K, V : Compare] ran(f : Func[K, V]) -> @list.List[V] {
-  setify(foldl((a, _, y) => a.prepend(y), @list.List([]), f))
+  setify(foldl((a, _, y) => a.prepend(y), Default::default(), f))
 }
 
 ///|

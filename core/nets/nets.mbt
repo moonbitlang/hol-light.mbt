@@ -79,7 +79,7 @@ pub fn[A] empty_net() -> Net[A] {
     cnets: @hashmap.HashMap::empty(),
     lcnets: @hashmap.HashMap::empty(),
     lnets: @hashmap.HashMap::empty(),
-    tips: @list.List([]),
+    tips: Default::default(),
   }
 }
 
@@ -109,7 +109,7 @@ fn label_to_store(lconsts : List[Term], tm : Term) -> (Label, List[Term]) {
       (Lnet(args.length()), args.prepend(bod1))
     }
     Var(name, _) if @lib.mem(op, lconsts) => (Lcnet(name, args.length()), args)
-    _ => (Vnet, @list.List([]))
+    _ => (Vnet, Default::default())
   }
 }
 
