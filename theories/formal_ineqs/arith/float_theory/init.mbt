@@ -14,6 +14,7 @@ pub fn load() -> Unit {
   @arith_nat.load()
   @num_exp_theory.load()
   @interval_arith.load()
+  guard_default_float_options()
   if @theory.fast_load.val {
     let hit = thm_store.try_fast_load(load_hooks) catch {
       e =>
@@ -49,6 +50,7 @@ pub fn load_alone() -> Unit {
   @arith_nat.load()
   @num_exp_theory.load()
   @interval_arith.load()
+  guard_default_float_options()
   if @theory.fast_load.val {
     let hit = thm_store.try_fast_load(load_hooks) catch {
       e =>
@@ -71,6 +73,37 @@ pub fn load_alone() -> Unit {
   }
   @theory.end_theory()
   thm_store.mark_proof_end()
+}
+
+///|
+/// The checked-in interfaces for `float_theory` and downstream float/eval
+/// theories bake in default `@arith_options.base() == 200L` and
+/// `@arith_options.min_exp() == 50L`. Fall back to proving from scratch when
+/// either option differs from the snapshot defaults.
+fn guard_default_float_options() -> Unit {
+  if @arith_options.base().val != 200L || @arith_options.min_exp().val != 50L {
+    let dependent = [
+      "Formal_ineqs/arith/float_theory",
+      "Formal_ineqs/arith/arith_float",
+      "Formal_ineqs/arith/more_float",
+      "Formal_ineqs/arith/float_pow",
+      "Formal_ineqs/list/list_float",
+      "Formal_ineqs/trig/exp_eval",
+      "Formal_ineqs/trig/log_eval",
+      "Formal_ineqs/trig/atn_eval",
+      "Formal_ineqs/trig/asn_acs_eval",
+      "Formal_ineqs/trig/cos_bounds_eval",
+      "Formal_ineqs/trig/cos_eval",
+      "Formal_ineqs/trig/sin_eval",
+      "Formal_ineqs/trig/matan_eval",
+      "Formal_ineqs/taylor/m_taylor",
+      "Formal_ineqs/taylor/m_taylor_arith",
+      "Formal_ineqs/verifier/m_verifier",
+    ]
+    for th in dependent {
+      @theory.force_prove(th)
+    }
+  }
 }
 
 ///|
