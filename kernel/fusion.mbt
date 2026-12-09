@@ -6,10 +6,12 @@
 
 ///|
 fn[A : Eq] mem(x : A, l : @list.List[A]) -> Bool {
-  for y in l {
+  let mut cur = l
+  while cur is More(y, tail=rest) {
     if x == y {
       return true
     }
+    cur = rest
   }
   false
 }
@@ -20,10 +22,12 @@ fn[A : Eq] mem(x : A, l : @list.List[A]) -> Bool {
 /// their order.
 fn[A : Eq] union(l1 : @list.List[A], l2 : @list.List[A]) -> @list.List[A] {
   let mut acc = l2
-  for x in l1.rev() {
+  let mut cur = l1.rev()
+  while cur is More(x, tail=rest) {
     if !mem(x, acc) {
       acc = acc.prepend(x)
     }
+    cur = rest
   }
   acc
 }
@@ -71,10 +75,12 @@ fn[A : Eq] subset(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
 ///|
 /// `rev_assocd a l d`: the first `x` with `(x, a)` in `l`, or `d`.
 fn[A, B : Eq] rev_assocd(a : B, l : @list.List[(A, B)], d : A) -> A {
-  for pair in l {
+  let mut cur = l
+  while cur is More(pair, tail=rest) {
     if pair.1 == a {
       return pair.0
     }
+    cur = rest
   }
   d
 }
@@ -126,10 +132,12 @@ pub fn types() -> @list.List[(String, Int64)] {
 ///|
 /// Arity of a type constant.
 pub fn get_type_arity(s : String) -> Int64 raise {
-  for entry in the_type_constants.val {
+  let mut cur = the_type_constants.val
+  while cur is More(entry, tail=rest) {
     if entry.0 == s {
       return entry.1
     }
+    cur = rest
   }
   failwith("find")
 }
@@ -250,10 +258,12 @@ pub fn constants() -> @list.List[(String, HolType)] {
 ///|
 /// Generic type of a constant.
 pub fn get_const_type(s : String) -> HolType raise {
-  for entry in the_term_constants.val {
+  let mut cur = the_term_constants.val
+  while cur is More(entry, tail=rest) {
     if entry.0 == s {
       return entry.1
     }
+    cur = rest
   }
   failwith("find")
 }
@@ -623,21 +633,34 @@ pub fn dest_eq(tm : Term) -> (Term, Term) raise {
 
 ///|
 fn ordav(env : @list.List[(Term, Term)], x1 : Term, x2 : Term) -> Int32 {
-  for pair in env {
+  let mut cur = env
+  while cur is More(pair, tail=rest) {
     let (t1, t2) = pair
     if x1 == t1 {
       return if x2 == t2 { 0 } else { -1 }
     } else if x2 == t2 {
       return 1
     }
+    cur = rest
   }
   Compare::compare(x1, x2)
 }
 
 ///|
 fn orda(env : @list.List[(Term, Term)], tm1 : Term, tm2 : Term) -> Int32 {
-  if physical_equal(tm1, tm2) && env.all(p => p.0 == p.1) {
-    return 0
+  if physical_equal(tm1, tm2) {
+    let mut all_eq = true
+    let mut cur = env
+    while cur is More(p, tail=rest) {
+      if p.0 != p.1 {
+        all_eq = false
+        break
+      }
+      cur = rest
+    }
+    if all_eq {
+      return 0
+    }
   }
   match (tm1, tm2) {
     (Var(_), Var(_)) => ordav(env, tm1, tm2)

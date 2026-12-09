@@ -64,8 +64,10 @@ pub fn[K, V, A] foldl(
     Empty => a
     Leaf(_, l) => {
       let mut acc = a
-      for p in l {
+      let mut cur = l
+      while cur is More(p, tail=rest) {
         acc = g(acc, p.0, p.1)
+        cur = rest
       }
       acc
     }
@@ -127,13 +129,15 @@ fn[K : Compare + Hash, V] lookup(f : Func[K, V], x : K) -> V? {
   while true {
     match t {
       Leaf(h, l) if h == k => {
-        for p in l {
+        let mut cur = l
+        while cur is More(p, tail=rest) {
           let c = Compare::compare(x, p.0)
           if c == 0 {
             return Some(p.1)
           } else if c < 0 {
             return None
           }
+          cur = rest
         }
         return None
       }
@@ -160,12 +164,18 @@ pub fn[K : Compare + Hash, V] applyd(
 
 ///|
 pub fn[K : Compare + Hash, V] apply(f : Func[K, V], x : K) -> V raise {
-  applyd(f, _ => raise Failure("apply"), x)
+  match lookup(f, x) {
+    Some(v) => v
+    None => raise Failure("apply")
+  }
 }
 
 ///|
 pub fn[K : Compare + Hash, V] tryapplyd(f : Func[K, V], a : K, d : V) -> V {
-  applyd(f, _ => d, a)
+  match lookup(f, a) {
+    Some(v) => v
+    None => d
+  }
 }
 
 ///|

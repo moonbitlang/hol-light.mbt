@@ -364,10 +364,12 @@ pub fn instantiate_all(i : Instantiation, th : Thm) -> Thm raise {
 ///|
 /// `rev_assoc` that distinguishes "not found" (OCaml's `Failure "find"`).
 fn[A, B : Eq] rev_assoc_opt(x : B, l : List[(A, B)]) -> A? {
-  for p in l {
+  let mut cur = l
+  while cur is More(p, tail=rest) {
     if p.1 == x {
       return Some(p.0)
     }
+    cur = rest
   }
   None
 }
