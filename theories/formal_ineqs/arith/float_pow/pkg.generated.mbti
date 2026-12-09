@@ -42,6 +42,8 @@ pub fn rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

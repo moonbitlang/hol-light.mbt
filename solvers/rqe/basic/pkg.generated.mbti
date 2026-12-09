@@ -25,6 +25,8 @@ pub fn nqt() -> @hol_light_kernel.Term
 
 pub fn t_tm() -> @hol_light_kernel.Term
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

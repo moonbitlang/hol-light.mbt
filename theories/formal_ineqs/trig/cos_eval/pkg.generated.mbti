@@ -57,6 +57,8 @@ pub fn reduction_zero(@hol_light_kernel.Term, @hol_light_kernel.Term) -> (@hol_l
 
 pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn two_pi_array() -> FixedArray[(@hol_light_kernel.Thm, @hol_light_kernel.Thm, (@hol_light_kernel.Term, @hol_light_kernel.Term))]

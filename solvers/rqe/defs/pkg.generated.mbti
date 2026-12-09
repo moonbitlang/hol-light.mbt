@@ -63,6 +63,8 @@ pub fn sunk_tm() -> @hol_light_kernel.Term
 
 pub fn szero_tm() -> @hol_light_kernel.Term
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

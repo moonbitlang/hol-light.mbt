@@ -1,64 +1,13 @@
-// Rqe/dedmatrix_thms.ml in its directory's load order: the test block of
-// rqe/dedmatrix_thms/dedmatrix_thms_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_dedmatrix_thms_ref.expected).
+// Kernel-safety and interface-verification test for Rqe/dedmatrix_thms.
 
 ///|
-test "Rqe/dedmatrix_thms matches Rqe/dedmatrix_thms.ml" {
-  @testkit.release_output()
+test "Rqe/dedmatrix_thms verifies checked-in interface" {
+  @theory.fast_load.val = true
   @testkit.force_prove("Rqe/dedmatrix_thms")
   @dedmatrix_thms.load()
-  let log = @testkit.Log::new()
-  log.capture_reports()
-  log.capture_stdout()
-  // BEGIN generated theorem list
-  log.attempt("le_lem", () => sthm(@dedmatrix_thms.thm("le_lem")))
-  log.attempt("lt_int_lem", () => sthm(@dedmatrix_thms.thm("lt_int_lem")))
-  log.attempt("ge_lem", () => sthm(@dedmatrix_thms.thm("ge_lem")))
-  log.attempt("gt_int_lem", () => sthm(@dedmatrix_thms.thm("gt_int_lem")))
-  log.attempt("rest_lt_lem", () => sthm(@dedmatrix_thms.thm("rest_lt_lem")))
-  log.attempt("rest_gt_lem", () => sthm(@dedmatrix_thms.thm("rest_gt_lem")))
-  log.attempt("rest_eq_lt_lem", () => sthm(@dedmatrix_thms.thm("rest_eq_lt_lem")))
-  log.attempt("rest_eq_gt_lem", () => sthm(@dedmatrix_thms.thm("rest_eq_gt_lem")))
-  log.attempt("rest_int_lt_lem", () => sthm(@dedmatrix_thms.thm("rest_int_lt_lem")))
-  log.attempt("rest_int_gt_lem", () => sthm(@dedmatrix_thms.thm("rest_int_gt_lem")))
-  log.attempt("INTERPSIGN_SUBSET", () => {
-    sthm(@dedmatrix_thms.thm("INTERPSIGN_SUBSET"))
-  })
-  log.attempt("INTERPSIGNS_SUBSET", () => {
-    sthm(@dedmatrix_thms.thm("INTERPSIGNS_SUBSET"))
-  })
-  log.attempt("NOPOINT_LEM", () => sthm(@dedmatrix_thms.thm("NOPOINT_LEM")))
-  // END generated theorem list
-  log.attempt("types", () => {
-    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
-  })
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
-  log.attempt("definitions", () => @kernel.definitions().length().to_string())
-  // BEGIN EXTRA
-  // END EXTRA
   @testkit.check_axioms()
-  inspect(
-    @testkit.normalize_times(log.contents_theory()),
-    content=(
-      #|le_lem =  |- ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) y:real) Y:real)) (P:fun(real,bool) y:real))))) ((#/\:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) y:real) Y:real)) (P:fun(real,bool) y:real))))) (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#=:fun(real,fun(real,bool)) y:real) Y:real)) (P:fun(real,bool) y:real))))))
-      #|lt_int_lem =  |- ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) y:real) Y:real)) (P:fun(real,bool) y:real))))) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) X:real) Y:real)) (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) X:real) y:real)) ((#real_lt:fun(real,fun(real,bool)) y:real) Y:real))) (P:fun(real,bool) y:real))))))
-      #|ge_lem =  |- ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) Y:real) y:real)) (P:fun(real,bool) y:real))))) ((#/\:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) Y:real) y:real)) (P:fun(real,bool) y:real))))) (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#=:fun(real,fun(real,bool)) y:real) Y:real)) (P:fun(real,bool) y:real))))))
-      #|gt_int_lem =  |- ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) Y:real) y:real)) (P:fun(real,bool) y:real))))) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) Y:real) X:real)) (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) Y:real) y:real)) ((#real_lt:fun(real,fun(real,bool)) y:real) X:real))) (P:fun(real,bool) y:real))))))
-      #|rest_lt_lem =  |- ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) Y:real) X:real)) ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) x:real) X:real)) (P:fun(real,bool) x:real))))) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) x:real) Y:real)) (P:fun(real,bool) x:real))))))
-      #|rest_gt_lem =  |- ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) X:real) Y:real)) ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) X:real) x:real)) (P:fun(real,bool) x:real))))) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) Y:real) x:real)) (P:fun(real,bool) x:real))))))
-      #|rest_eq_lt_lem =  |- ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) Y:real) X:real)) ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) x:real) X:real)) (P:fun(real,bool) x:real))))) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#=:fun(real,fun(real,bool)) x:real) Y:real)) (P:fun(real,bool) x:real))))))
-      #|rest_eq_gt_lem =  |- ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) X:real) Y:real)) ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) X:real) x:real)) (P:fun(real,bool) x:real))))) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#=:fun(real,fun(real,bool)) x:real) Y:real)) (P:fun(real,bool) x:real))))))
-      #|rest_int_lt_lem =  |- ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) Y:real) X:real)) ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) x:real) X:real)) (P:fun(real,bool) x:real))))) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) Y:real) x:real)) ((#real_lt:fun(real,fun(real,bool)) x:real) X:real))) (P:fun(real,bool) x:real))))))
-      #|rest_int_gt_lem =  |- ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) X:real) Y:real)) ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) X:real) x:real)) (P:fun(real,bool) x:real))))) (#forall:fun(fun(real,bool),bool) (\x:real. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) X:real) x:real)) ((#real_lt:fun(real,fun(real,bool)) x:real) Y:real))) (P:fun(real,bool) x:real))))))
-      #|INTERPSIGN_SUBSET =  |- (#forall:fun(fun(fun(real,bool),bool),bool) (\P:fun(real,bool). (#forall:fun(fun(fun(real,bool),bool),bool) (\Q:fun(real,bool). (#forall:fun(fun(fun(real,real),bool),bool) (\p:fun(real,real). (#forall:fun(fun(sign,bool),bool) (\s:sign. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (((#interpsign:fun(fun(real,bool),fun(fun(real,real),fun(sign,bool))) P:fun(real,bool)) p:fun(real,real)) s:sign)) ((#SUBSET:fun(fun(real,bool),fun(fun(real,bool),bool)) Q:fun(real,bool)) P:fun(real,bool)))) (((#interpsign:fun(fun(real,bool),fun(fun(real,real),fun(sign,bool))) Q:fun(real,bool)) p:fun(real,real)) s:sign))))))))))
-      #|INTERPSIGNS_SUBSET =  |- (#forall:fun(fun(fun(real,bool),bool),bool) (\P:fun(real,bool). (#forall:fun(fun(fun(real,bool),bool),bool) (\Q:fun(real,bool). (#forall:fun(fun(list(fun(real,real)),bool),bool) (\ps:list(fun(real,real)). (#forall:fun(fun(list(sign),bool),bool) (\ss:list(sign). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (((#interpsigns:fun(list(fun(real,real)),fun(fun(real,bool),fun(list(sign),bool))) ps:list(fun(real,real))) P:fun(real,bool)) ss:list(sign))) ((#SUBSET:fun(fun(real,bool),fun(fun(real,bool),bool)) Q:fun(real,bool)) P:fun(real,bool)))) (((#interpsigns:fun(list(fun(real,real)),fun(fun(real,bool),fun(list(sign),bool))) ps:list(fun(real,real))) Q:fun(real,bool)) ss:list(sign)))))))))))
-      #|NOPOINT_LEM =  |- (#forall:fun(fun(list(fun(real,real)),bool),bool) (\pl:list(fun(real,real)). (#forall:fun(fun(list(sign),bool),bool) (\sl:list(sign). ((#==>:fun(bool,fun(bool,bool)) (((#interpsigns:fun(list(fun(real,real)),fun(fun(real,bool),fun(list(sign),bool))) pl:list(fun(real,real))) (\x:real. #T:bool)) sl:list(sign))) ((#/\:fun(bool,fun(bool,bool)) (((#interpsigns:fun(list(fun(real,real)),fun(fun(real,bool),fun(list(sign),bool))) pl:list(fun(real,real))) (\x:real. ((#real_lt:fun(real,fun(real,bool)) x:real) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))))) sl:list(sign))) ((#/\:fun(bool,fun(bool,bool)) (((#interpsigns:fun(list(fun(real,real)),fun(fun(real,bool),fun(list(sign),bool))) pl:list(fun(real,real))) (\x:real. ((#=:fun(real,fun(real,bool)) x:real) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))))) sl:list(sign))) (((#interpsigns:fun(list(fun(real,real)),fun(fun(real,bool),fun(list(sign),bool))) pl:list(fun(real,real))) (\x:real. ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) x:real))) sl:list(sign)))))))))
-      #|types = sign/0 metric/1 topology/1 tybit1/1 tybit0/1 finite_prod/2 finite_diff/2 finite_sum/2 cart/2 finite_image/1 int/0 real/0 hreal/0 nadd/0 char/0 list/1 option/1 sum/2 recspace/1 num/0 ind/0 prod/2 1/0 bool/0 fun/2
-      #|constants = interpmat partition_line interpsigns interpsign Unknown Nonzero Neg Pos Zero _g1 _g2 _g3 _g4 _g5 _dest_sign _mk_sign real_ordered_list pneg pneg_aux mono_unbounded nonconstant normal mono_unbounded_below mono_unbounded_above mono_dec mono_inc CHOP_LIST REMOVE nmax <> degree normalize rsquarefree order poly_divides poly_diff poly_diff_aux poly_exp poly_mul poly_neg poly_cmul poly_add poly differentiable contl diffl tends_real_real suminf summable sums mono subseq lim cauchy convergent tends_num_real tendsto bounded tends dorder mr1 ball mtop mdist metric ismet limpt closed neigh open topology istopology re_compl re_subset re_universe re_null re_intersect re_union re_Union psum superadmissible tailadmissible admissible CASEWISE PCROSS vector mktybit1 _g6 _dest_tybit1 _mk_tybit1 mktybit0 _g7 _dest_tybit0 _mk_tybit0 dest_finite_prod mk_finite_prod dest_finite_diff mk_finite_diff sndcart fstcart pastecart dest_finite_sum mk_finite_sum lambda $ dest_cart mk_cart dest_finite_image finite_index dimindex polynomial_function sum nsum isum product iproduct nproduct iterato iterate support monoidal neutral .. has_sup has_inf inf sup COUNTABLE >_c >=_c =_c <_c <=_c ARBITRARY INTERSECTION_OF UNION_OF pairwise list_of_set set_of_list disjoint_union product_map cartesian_product RESTRICTION EXTENSIONAL ARB CROSS HAS_SIZE CARD ITSET FINREC REST CHOICE BIJ SURJ INJ IMAGE INFINITE FINITE SING DISJOINT PSUBSET SUBSET DELETE DIFF INTERS INTER UNIONS UNION UNIV INSERT EMPTY SETSPEC GSPEC IN real_zpow prime num_lcm num_gcd num_coprime num_mod num_divides num_of_int int_lcm int_gcd int_coprime int_mod int_divides real_mod == rem div int_pow int_min int_max int_sgn int_abs int_mul int_sub int_add int_neg int_of_num int_gt int_ge int_lt int_le real_of_int int_of_real integer DECIMAL sqrt real_sgn real_min real_max real_div real_pow real_abs real_gt real_ge real_lt real_sub real_inv real_le real_mul real_add real_neg real_of_num dest_real mk_real treal_eq treal_inv treal_le treal_mul treal_add treal_neg treal_of_num hreal_inv hreal_le hreal_mul hreal_add hreal_of_num dest_hreal mk_hreal nadd_inv nadd_rinv nadd_mul nadd_add nadd_le nadd_of_num nadd_eq dest_nadd mk_nadd is_nadd dist ASCII _g8 _dest_char _mk_char list_of_seq PAIRWISE ALLPAIRS ZIP ITLIST2 ASSOC FILTER EL MAP2 ALL2 MEM ITLIST EX ALL NULL REPLICATE BUTLAST LAST MAP LENGTH REVERSE APPEND TL HD ISO CONS NIL _dest_list _mk_list SOME NONE _dest_option _mk_option OUTR OUTL INR INL _dest_sum _mk_sum FNIL FCONS CONSTR BOTTOM _dest_rec _mk_rec ZRECSPACE ZBOT ZCONSTR INJP INJF INJA INJN NUMRIGHT NUMLEFT NUMSUM NUMSND NUMFST NUMPAIR MEASURE WF minimal MOD DIV FACT - ODD EVEN MIN MAX > >= < <= EXP * + PRE BIT1 BIT0 NUMERAL SUC _0 dest_num mk_num NUM_REP IND_0 IND_SUC ONTO ONE_ONE PASSOC UNCURRY CURRY SND FST , REP_prod ABS_prod mk_pair _FUNCTION _MATCH _GUARDED_PATTERN _UNGUARDED_PATTERN _SEQPATTERN GEQ GABS LET_END LET hashek one one_REP one_ABS I o COND @ _FALSITY_ ?! ~ F \/ ? forall ==> /\ T =
-      #|definitions = 337
-      #|
-    ),
+  assert_eq(
+    @theory.export_theory_interface("Rqe/dedmatrix_thms"),
+    @dedmatrix_thms.theory_interface,
   )
 }

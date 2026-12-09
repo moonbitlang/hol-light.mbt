@@ -16,6 +16,8 @@ pub fn mul_op_num() -> @hol_light_kernel.Term
 
 pub fn num_exp_tm() -> @hol_light_kernel.Term
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

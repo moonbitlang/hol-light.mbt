@@ -149,6 +149,8 @@ pub fn n_type_array() -> FixedArray[@hol_light_kernel.HolType]
 
 pub fn n_vector_type_array() -> FixedArray[@hol_light_kernel.HolType]
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn w_var_names() -> FixedArray[String]
