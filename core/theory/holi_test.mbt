@@ -217,4 +217,94 @@ test "holi round-trip: types, terms, numerals, shadowing, polymorphism, and stat
   assert_eq(@kernel.types().length(), types_before)
   assert_eq(@kernel.constants().length(), consts_before)
   assert_eq(@kernel.trusted_theories().length(), trusted_before)
+
+  // Benign redefinition (same type/const/def up to type-variable renaming)
+  let defs_before = @kernel.definitions().length()
+  let benign_a =
+    #|theory "Test/holi_benign_a"
+    #|
+    #|const dup_id : 'A -> 'A
+    #|
+    #|def dup_id['A] = (λ x : 'A, x)
+    #|
+    #|thm DUP_A = |- ∀ x : 'A, dup_id x = x
+  let benign_b =
+    #|theory "Test/holi_benign_b"
+    #|
+    #|const dup_id : '?1 -> '?1
+    #|
+    #|def dup_id['?1] = (λ y : '?1, y)
+    #|
+    #|thm DUP_B = |- ∀ y : '?1, dup_id y = y
+  let sa = @theory.store("Test/holi_benign_a")
+  @theory.register_interface("Test/holi_benign_a", benign_a)
+  assert_eq(sa.try_fast_load(() => ()), true)
+  assert_eq(@kernel.definitions().length(), defs_before + 1)
+
+  let sb = @theory.store("Test/holi_benign_b")
+  @theory.register_interface("Test/holi_benign_b", benign_b)
+  assert_eq(sb.try_fast_load(() => ()), true)
+  // Benign redefinition reuses the existing definition without duplicating it.
+  assert_eq(@kernel.definitions().length(), defs_before + 1)
+
+  // Conflicting redefinition of an already-declared constant must fail atomically
+  let conflict_src =
+    #|theory "Test/holi_conflict"
+    #|
+    #|const dup_id : '?1 -> '?1
+    #|
+    #|def dup_id['?1] = (λ y : '?1, dup_id y)
+  let sc = @theory.store("Test/holi_conflict")
+  @theory.register_interface("Test/holi_conflict", conflict_src)
+  let conflict_failed = try {
+    ignore(sc.try_fast_load(() => ()))
+    false
+  } catch {
+    _ => true
+  }
+  assert_eq(conflict_failed, true)
+  assert_eq(@kernel.definitions().length(), defs_before + 1)
+
+  // Shadowed same-name binders at different types: alpha-equivalent must match,
+  // while distinct-binder definitions must be rejected.
+  let shadow_a =
+    #|theory "Test/holi_shadow_a"
+    #|
+    #|const shadow_k : 'A -> 'B -> 'A
+    #|const shadow_pick : 'A -> 'A -> 'B -> 'A
+    #|
+    #|def shadow_k['A, 'B] = (λ x : 'A, λ x : 'B, var(x : 'A))
+    #|def shadow_pick['A, 'B] = (λ x : 'A, λ z : 'A, λ x : 'B, var(x : 'A))
+  let shadow_b =
+    #|theory "Test/holi_shadow_b"
+    #|
+    #|const shadow_k : '?1 -> '?2 -> '?1
+    #|
+    #|def shadow_k['?1, '?2] = (λ y : '?1, λ z : '?2, y)
+  let shadow_bad =
+    #|theory "Test/holi_shadow_bad"
+    #|
+    #|const shadow_pick : '?1 -> '?1 -> '?2 -> '?1
+    #|
+    #|def shadow_pick['?1, '?2] = (λ y : '?1, λ x : '?1, λ x : '?2, var(x : '?1))
+  let ssa = @theory.store("Test/holi_shadow_a")
+  @theory.register_interface("Test/holi_shadow_a", shadow_a)
+  assert_eq(ssa.try_fast_load(() => ()), true)
+  assert_eq(@kernel.definitions().length(), defs_before + 3)
+
+  let ssb = @theory.store("Test/holi_shadow_b")
+  @theory.register_interface("Test/holi_shadow_b", shadow_b)
+  assert_eq(ssb.try_fast_load(() => ()), true)
+  assert_eq(@kernel.definitions().length(), defs_before + 3)
+
+  let ssbad = @theory.store("Test/holi_shadow_bad")
+  @theory.register_interface("Test/holi_shadow_bad", shadow_bad)
+  let shadow_bad_failed = try {
+    ignore(ssbad.try_fast_load(() => ()))
+    false
+  } catch {
+    _ => true
+  }
+  assert_eq(shadow_bad_failed, true)
+  assert_eq(@kernel.definitions().length(), defs_before + 3)
 }

@@ -3,8 +3,7 @@ import {
 }
 
 import {
-  "moonbitlang/hol_light/term_syntax",
-  "moonbitlang/hol_light/kernel",
+  "moonbitlang/hol_light/theory",
   "moonbitlang/hol_light_theories/model/syntax",
   "moonbitlang/hol_light_theories/model/modelset",
   "moonbitlang/hol_light/testkit",

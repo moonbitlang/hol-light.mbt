@@ -1,95 +1,13 @@
-// IEEE/common.hl in its directory's load order: the test block of
-// ieee/common/common_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/IEEE_common_ref.expected).
+// Kernel-safety and interface-verification test for IEEE/common.
 
 ///|
-test "IEEE/common matches IEEE/common.ml" {
-  @testkit.release_output()
+test "IEEE/common verifies checked-in interface" {
+  @theory.fast_load.val = true
   @testkit.force_prove("IEEE/common")
   @common.load()
-  let log = @testkit.Log::new()
-  log.capture_reports()
-  log.capture_stdout()
-  // BEGIN generated theorem list
-  log.attempt("ipow", () => sthm(@common.thm("ipow")))
-  log.attempt("IPOW_LT_0", () => sthm(@common.thm("IPOW_LT_0")))
-  log.attempt("IPOW_INV_NEG", () => sthm(@common.thm("IPOW_INV_NEG")))
-  log.attempt("IPOW_ADD_EXP", () => sthm(@common.thm("IPOW_ADD_EXP")))
-  log.attempt("IPOW_EQ_EXP", () => sthm(@common.thm("IPOW_EQ_EXP")))
-  log.attempt("IPOW_EQ_EXP_P", () => sthm(@common.thm("IPOW_EQ_EXP_P")))
-  log.attempt("IPOW_BETWEEN", () => sthm(@common.thm("IPOW_BETWEEN")))
-  log.attempt("IPOW_TO_1", () => sthm(@common.thm("IPOW_TO_1")))
-  log.attempt("IPOW_TO_0", () => sthm(@common.thm("IPOW_TO_0")))
-  log.attempt("IPOW_LE_1", () => sthm(@common.thm("IPOW_LE_1")))
-  log.attempt("IPOW_LT_1", () => sthm(@common.thm("IPOW_LT_1")))
-  log.attempt("IPOW_LE_NUM", () => sthm(@common.thm("IPOW_LE_NUM")))
-  log.attempt("IPOW_LE_REAL", () => sthm(@common.thm("IPOW_LE_REAL")))
-  log.attempt("IPOW_LE_REAL_2", () => sthm(@common.thm("IPOW_LE_REAL_2")))
-  log.attempt("IPOW_MONOTONE", () => sthm(@common.thm("IPOW_MONOTONE")))
-  log.attempt("IPOW_MONOTONE_2", () => sthm(@common.thm("IPOW_MONOTONE_2")))
-  log.attempt("IPOW_MUL_INV_EQ_1", () => sthm(@common.thm("IPOW_MUL_INV_EQ_1")))
-  log.attempt("rerror", () => sthm(@common.thm("rerror")))
-  log.attempt("closer", () => sthm(@common.thm("closer")))
-  log.attempt("DOUBLE_NOT_ODD", () => sthm(@common.thm("DOUBLE_NOT_ODD")))
-  log.attempt("DOUBLE_NEG_1_ODD", () => sthm(@common.thm("DOUBLE_NEG_1_ODD")))
-  log.attempt("REAL_MULT_NOT_0", () => sthm(@common.thm("REAL_MULT_NOT_0")))
-  log.attempt("EXP_LE_1", () => sthm(@common.thm("EXP_LE_1")))
-  log.attempt("NUM_LE_MUL_1", () => sthm(@common.thm("NUM_LE_MUL_1")))
-  log.attempt("is_sup_num", () => sthm(@common.thm("is_sup_num")))
-  log.attempt("is_sup_int", () => sthm(@common.thm("is_sup_int")))
-  log.attempt("sup_num", () => sthm(@common.thm("sup_num")))
-  log.attempt("sup_int", () => sthm(@common.thm("sup_int")))
-  log.attempt("SUP_NUM_BOUNDED", () => sthm(@common.thm("SUP_NUM_BOUNDED")))
-  log.attempt("SUP_INT_BOUNDED", () => sthm(@common.thm("SUP_INT_BOUNDED")))
-  // END generated theorem list
-  let _ = @term_syntax.parse_term
-  log.attempt("types", () => {
-    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
-  })
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
-  log.attempt("definitions", () => @kernel.definitions().length().to_string())
-  // BEGIN EXTRA
-  // END EXTRA
   @testkit.check_axioms()
-  inspect(
-    @testkit.normalize_times(log.contents_theory()),
-    content=(
-      #|ipow =  |- ((#=:fun(real,fun(real,bool)) ((#ipow:fun(real,fun(int,real)) x:real) e:int)) (((#COND:fun(bool,fun(real,fun(real,real))) ((#int_le:fun(int,fun(int,bool)) (#int_of_num:fun(num,int) (#NUMERAL:fun(num,num) #_0:num))) e:int)) ((#real_pow:fun(real,fun(num,real)) x:real) (#num_of_int:fun(int,num) e:int))) (#real_inv:fun(real,real) ((#real_pow:fun(real,fun(num,real)) x:real) (#num_of_int:fun(int,num) (#int_neg:fun(int,int) e:int))))))
-      #|IPOW_LT_0 =  |- (#forall:fun(fun(real,bool),bool) (\r:real. (#forall:fun(fun(int,bool),bool) (\i:int. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) r:real)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) ((#ipow:fun(real,fun(int,real)) r:real) i:int)))))))
-      #|IPOW_INV_NEG =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(int,bool),bool) (\i:int. ((#==>:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun(real,fun(real,bool)) x:real) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))))) ((#=:fun(real,fun(real,bool)) ((#ipow:fun(real,fun(int,real)) x:real) i:int)) (#real_inv:fun(real,real) ((#ipow:fun(real,fun(int,real)) x:real) (#int_neg:fun(int,int) i:int)))))))))
-      #|IPOW_ADD_EXP =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(int,bool),bool) (\u:int. (#forall:fun(fun(int,bool),bool) (\v:int. ((#==>:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun(real,fun(real,bool)) x:real) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))))) ((#=:fun(real,fun(real,bool)) ((#real_mul:fun(real,fun(real,real)) ((#ipow:fun(real,fun(int,real)) x:real) u:int)) ((#ipow:fun(real,fun(int,real)) x:real) v:int))) ((#ipow:fun(real,fun(int,real)) x:real) ((#int_add:fun(int,fun(int,int)) u:int) v:int))))))))))
-      #|IPOW_EQ_EXP =  |- (#forall:fun(fun(num,bool),bool) (\r:num. (#forall:fun(fun(int,bool),bool) (\i:int. ((#==>:fun(bool,fun(bool,bool)) ((#int_le:fun(int,fun(int,bool)) (#int_of_num:fun(num,int) (#NUMERAL:fun(num,num) #_0:num))) i:int)) (#?:fun(fun(num,bool),bool) (\m:num. ((#/\:fun(bool,fun(bool,bool)) ((#=:fun(num,fun(num,bool)) m:num) (#num_of_int:fun(int,num) i:int))) ((#=:fun(real,fun(real,bool)) ((#ipow:fun(real,fun(int,real)) (#real_of_num:fun(num,real) r:num)) i:int)) (#real_of_num:fun(num,real) ((#EXP:fun(num,fun(num,num)) r:num) m:num)))))))))))
-      #|IPOW_EQ_EXP_P =  |- (#forall:fun(fun(num,bool),bool) (\r:num. (#forall:fun(fun(num,bool),bool) (\p:num. ((#==>:fun(bool,fun(bool,bool)) ((#<:fun(num,fun(num,bool)) (#NUMERAL:fun(num,num) #_0:num)) p:num)) ((#=:fun(real,fun(real,bool)) ((#ipow:fun(real,fun(int,real)) (#real_of_num:fun(num,real) r:num)) ((#int_sub:fun(int,fun(int,int)) (#int_of_num:fun(num,int) p:num)) (#int_of_num:fun(num,int) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))))) (#real_of_num:fun(num,real) ((#EXP:fun(num,fun(num,num)) r:num) ((#-:fun(num,fun(num,num)) p:num) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))))))))))
-      #|IPOW_BETWEEN =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(num,bool),bool) (\y:num. (#forall:fun(fun(num,bool),bool) (\z:num. (#forall:fun(fun(int,bool),bool) (\e:int. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) x:real)) ((#/\:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) ((#real_mul:fun(real,fun(real,real)) (#real_of_num:fun(num,real) y:num)) ((#ipow:fun(real,fun(int,real)) x:real) e:int))) ((#real_mul:fun(real,fun(real,real)) (#real_of_num:fun(num,real) z:num)) ((#ipow:fun(real,fun(int,real)) x:real) e:int)))) ((#real_le:fun(real,fun(real,bool)) ((#real_mul:fun(real,fun(real,real)) (#real_of_num:fun(num,real) z:num)) ((#ipow:fun(real,fun(int,real)) x:real) e:int))) ((#real_mul:fun(real,fun(real,real)) ((#real_add:fun(real,fun(real,real)) (#real_of_num:fun(num,real) y:num)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))))) ((#ipow:fun(real,fun(int,real)) x:real) e:int)))))) ((#\/:fun(bool,fun(bool,bool)) ((#=:fun(num,fun(num,bool)) z:num) y:num)) ((#=:fun(num,fun(num,bool)) z:num) ((#+:fun(num,fun(num,num)) y:num) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))))))))))))))
-      #|IPOW_TO_1 =  |- (#forall:fun(fun(real,bool),bool) (\x:real. ((#=:fun(real,fun(real,bool)) ((#ipow:fun(real,fun(int,real)) x:real) (#int_of_num:fun(num,int) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))))) x:real)))
-      #|IPOW_TO_0 =  |- (#forall:fun(fun(real,bool),bool) (\x:real. ((#=:fun(real,fun(real,bool)) ((#ipow:fun(real,fun(int,real)) x:real) (#int_of_num:fun(num,int) (#NUMERAL:fun(num,num) #_0:num)))) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))))))
-      #|IPOW_LE_1 =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(int,bool),bool) (\e:int. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) x:real)) ((#int_le:fun(int,fun(int,bool)) (#int_of_num:fun(num,int) (#NUMERAL:fun(num,num) #_0:num))) e:int))) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) ((#ipow:fun(real,fun(int,real)) x:real) e:int)))))))
-      #|IPOW_LT_1 =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(int,bool),bool) (\e:int. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) x:real)) ((#int_lt:fun(int,fun(int,bool)) (#int_of_num:fun(num,int) (#NUMERAL:fun(num,num) #_0:num))) e:int))) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) ((#ipow:fun(real,fun(int,real)) x:real) e:int)))))))
-      #|IPOW_LE_NUM =  |- (#forall:fun(fun(num,bool),bool) (\r:num. (#forall:fun(fun(num,bool),bool) (\n:num. ((#==>:fun(bool,fun(bool,bool)) ((#<=:fun(num,fun(num,bool)) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) r:num)) (#?:fun(fun(int,bool),bool) (\e:int. ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) n:num)) ((#ipow:fun(real,fun(int,real)) (#real_of_num:fun(num,real) r:num)) e:int)))))))))
-      #|IPOW_LE_REAL =  |- (#forall:fun(fun(num,bool),bool) (\r:num. (#forall:fun(fun(real,bool),bool) (\z:real. ((#==>:fun(bool,fun(bool,bool)) ((#<=:fun(num,fun(num,bool)) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) r:num)) (#?:fun(fun(int,bool),bool) (\e:int. ((#real_le:fun(real,fun(real,bool)) z:real) ((#ipow:fun(real,fun(int,real)) (#real_of_num:fun(num,real) r:num)) e:int)))))))))
-      #|IPOW_LE_REAL_2 =  |- (#forall:fun(fun(num,bool),bool) (\r:num. (#forall:fun(fun(real,bool),bool) (\z:real. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) z:real)) ((#<=:fun(num,fun(num,bool)) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) r:num))) (#?:fun(fun(int,bool),bool) (\e:int. ((#real_le:fun(real,fun(real,bool)) ((#ipow:fun(real,fun(int,real)) (#real_of_num:fun(num,real) r:num)) e:int)) z:real))))))))
-      #|IPOW_MONOTONE =  |- (#forall:fun(fun(num,bool),bool) (\x:num. (#forall:fun(fun(int,bool),bool) (\e1:int. (#forall:fun(fun(int,bool),bool) (\e2:int. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#<=:fun(num,fun(num,bool)) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) x:num)) ((#real_le:fun(real,fun(real,bool)) ((#ipow:fun(real,fun(int,real)) (#real_of_num:fun(num,real) x:num)) e1:int)) ((#ipow:fun(real,fun(int,real)) (#real_of_num:fun(num,real) x:num)) e2:int)))) ((#int_le:fun(int,fun(int,bool)) e1:int) e2:int))))))))
-      #|IPOW_MONOTONE_2 =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(int,bool),bool) (\e1:int. (#forall:fun(fun(int,bool),bool) (\e2:int. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) x:real)) ((#int_le:fun(int,fun(int,bool)) e1:int) e2:int))) ((#real_le:fun(real,fun(real,bool)) ((#ipow:fun(real,fun(int,real)) x:real) e1:int)) ((#ipow:fun(real,fun(int,real)) x:real) e2:int)))))))))
-      #|IPOW_MUL_INV_EQ_1 =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(int,bool),bool) (\i:int. ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) x:real)) ((#=:fun(real,fun(real,bool)) ((#real_mul:fun(real,fun(real,real)) ((#ipow:fun(real,fun(int,real)) x:real) i:int)) ((#ipow:fun(real,fun(int,real)) x:real) (#int_neg:fun(int,int) i:int)))) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))))))))
-      #|rerror =  |- ((#=:fun(real,fun(real,bool)) ((#rerror:fun(real,fun(real,real)) a:real) b:real)) (#real_abs:fun(real,real) ((#real_div:fun(real,fun(real,real)) ((#real_sub:fun(real,fun(real,real)) b:real) a:real)) a:real)))
-      #|closer =  |- ((#=:fun(bool,fun(bool,bool)) (((#closer:fun(real,fun(real,fun(real,bool))) x:real) y:real) z:real)) ((#real_lt:fun(real,fun(real,bool)) (#real_abs:fun(real,real) ((#real_sub:fun(real,fun(real,real)) x:real) z:real))) (#real_abs:fun(real,real) ((#real_sub:fun(real,fun(real,real)) y:real) z:real))))
-      #|DOUBLE_NOT_ODD =  |- (#forall:fun(fun(num,bool),bool) (\n:num. ((#=:fun(bool,fun(bool,bool)) (#ODD:fun(num,bool) ((#*:fun(num,fun(num,num)) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) n:num))) #F:bool)))
-      #|DOUBLE_NEG_1_ODD =  |- (#forall:fun(fun(num,bool),bool) (\f:num. ((#==>:fun(bool,fun(bool,bool)) ((#<:fun(num,fun(num,bool)) (#NUMERAL:fun(num,num) #_0:num)) f:num)) (#ODD:fun(num,bool) ((#-:fun(num,fun(num,num)) ((#*:fun(num,fun(num,num)) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num)))) f:num)) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num)))))))
-      #|REAL_MULT_NOT_0 =  |- ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#=:fun(real,fun(real,bool)) z:real) ((#real_mul:fun(real,fun(real,real)) x:real) y:real))) (#~:fun(bool,bool) ((#=:fun(real,fun(real,bool)) z:real) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num)))))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun(real,fun(real,bool)) x:real) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))))) (#~:fun(bool,bool) ((#=:fun(real,fun(real,bool)) y:real) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))))))
-      #|EXP_LE_1 =  |- (#forall:fun(fun(num,bool),bool) (\x:num. (#forall:fun(fun(num,bool),bool) (\n:num. ((#==>:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun(num,fun(num,bool)) x:num) (#NUMERAL:fun(num,num) #_0:num)))) ((#<=:fun(num,fun(num,bool)) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))) ((#EXP:fun(num,fun(num,num)) x:num) n:num)))))))
-      #|NUM_LE_MUL_1 =  |- (#forall:fun(fun(num,bool),bool) (\a:num. (#forall:fun(fun(num,bool),bool) (\b:num. ((#==>:fun(bool,fun(bool,bool)) ((#<=:fun(num,fun(num,bool)) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))) ((#*:fun(num,fun(num,num)) a:num) b:num))) ((#<=:fun(num,fun(num,bool)) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))) a:num))))))
-      #|is_sup_num =  |- ((#=:fun(bool,fun(bool,bool)) ((#is_sup_num:fun(fun(num,bool),fun(num,bool)) s:fun(num,bool)) n:num)) ((#/\:fun(bool,fun(bool,bool)) ((#IN:fun(num,fun(fun(num,bool),bool)) n:num) s:fun(num,bool))) (#forall:fun(fun(num,bool),bool) (\n':num. ((#==>:fun(bool,fun(bool,bool)) ((#IN:fun(num,fun(fun(num,bool),bool)) n':num) s:fun(num,bool))) ((#<=:fun(num,fun(num,bool)) n':num) n:num))))))
-      #|is_sup_int =  |- ((#=:fun(bool,fun(bool,bool)) ((#is_sup_int:fun(fun(int,bool),fun(int,bool)) s:fun(int,bool)) e:int)) ((#/\:fun(bool,fun(bool,bool)) ((#IN:fun(int,fun(fun(int,bool),bool)) e:int) s:fun(int,bool))) (#forall:fun(fun(int,bool),bool) (\e':int. ((#==>:fun(bool,fun(bool,bool)) ((#IN:fun(int,fun(fun(int,bool),bool)) e':int) s:fun(int,bool))) ((#int_le:fun(int,fun(int,bool)) e':int) e:int))))))
-      #|sup_num =  |- ((#=:fun(num,fun(num,bool)) (#sup_num:fun(fun(num,bool),num) s:fun(num,bool))) (#@:fun(fun(num,bool),num) (\n:num. ((#is_sup_num:fun(fun(num,bool),fun(num,bool)) s:fun(num,bool)) n:num))))
-      #|sup_int =  |- ((#=:fun(int,fun(int,bool)) (#sup_int:fun(fun(int,bool),int) s:fun(int,bool))) (#@:fun(fun(int,bool),int) (\e:int. ((#is_sup_int:fun(fun(int,bool),fun(int,bool)) s:fun(int,bool)) e:int))))
-      #|SUP_NUM_BOUNDED =  |- (#forall:fun(fun(fun(num,bool),bool),bool) (\s:fun(num,bool). (#forall:fun(fun(num,bool),bool) (\b:num. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun(fun(num,bool),fun(fun(num,bool),bool)) s:fun(num,bool)) #EMPTY:fun(num,bool)))) (#forall:fun(fun(num,bool),bool) (\n:num. ((#==>:fun(bool,fun(bool,bool)) ((#IN:fun(num,fun(fun(num,bool),bool)) n:num) s:fun(num,bool))) ((#<=:fun(num,fun(num,bool)) n:num) b:num)))))) (#?:fun(fun(num,bool),bool) (\n':num. ((#/\:fun(bool,fun(bool,bool)) ((#=:fun(num,fun(num,bool)) (#sup_num:fun(fun(num,bool),num) s:fun(num,bool))) n':num)) ((#is_sup_num:fun(fun(num,bool),fun(num,bool)) s:fun(num,bool)) n':num)))))))))
-      #|SUP_INT_BOUNDED =  |- (#forall:fun(fun(fun(int,bool),bool),bool) (\s:fun(int,bool). (#forall:fun(fun(int,bool),bool) (\b:int. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun(fun(int,bool),fun(fun(int,bool),bool)) s:fun(int,bool)) #EMPTY:fun(int,bool)))) (#forall:fun(fun(int,bool),bool) (\e:int. ((#==>:fun(bool,fun(bool,bool)) ((#IN:fun(int,fun(fun(int,bool),bool)) e:int) s:fun(int,bool))) ((#int_le:fun(int,fun(int,bool)) e:int) b:int)))))) (#?:fun(fun(int,bool),bool) (\e':int. ((#/\:fun(bool,fun(bool,bool)) ((#=:fun(int,fun(int,bool)) (#sup_int:fun(fun(int,bool),int) s:fun(int,bool))) e':int)) ((#is_sup_int:fun(fun(int,bool),fun(int,bool)) s:fun(int,bool)) e':int)))))))))
-      #|types = tybit1/1 tybit0/1 finite_prod/2 finite_diff/2 finite_sum/2 cart/2 finite_image/1 int/0 real/0 hreal/0 nadd/0 char/0 list/1 option/1 sum/2 recspace/1 num/0 ind/0 prod/2 1/0 bool/0 fun/2
-      #|constants = sup_int sup_num is_sup_int is_sup_num closer rerror ipow superadmissible tailadmissible admissible CASEWISE PCROSS vector mktybit1 _g1 _dest_tybit1 _mk_tybit1 mktybit0 _g2 _dest_tybit0 _mk_tybit0 dest_finite_prod mk_finite_prod dest_finite_diff mk_finite_diff sndcart fstcart pastecart dest_finite_sum mk_finite_sum lambda $ dest_cart mk_cart dest_finite_image finite_index dimindex polynomial_function sum nsum isum product iproduct nproduct iterato iterate support monoidal neutral .. has_sup has_inf inf sup COUNTABLE >_c >=_c =_c <_c <=_c ARBITRARY INTERSECTION_OF UNION_OF pairwise list_of_set set_of_list disjoint_union product_map cartesian_product RESTRICTION EXTENSIONAL ARB CROSS HAS_SIZE CARD ITSET FINREC REST CHOICE BIJ SURJ INJ IMAGE INFINITE FINITE SING DISJOINT PSUBSET SUBSET DELETE DIFF INTERS INTER UNIONS UNION UNIV INSERT EMPTY SETSPEC GSPEC IN real_zpow prime num_lcm num_gcd num_coprime num_mod num_divides num_of_int int_lcm int_gcd int_coprime int_mod int_divides real_mod == rem div int_pow int_min int_max int_sgn int_abs int_mul int_sub int_add int_neg int_of_num int_gt int_ge int_lt int_le real_of_int int_of_real integer DECIMAL sqrt real_sgn real_min real_max real_div real_pow real_abs real_gt real_ge real_lt real_sub real_inv real_le real_mul real_add real_neg real_of_num dest_real mk_real treal_eq treal_inv treal_le treal_mul treal_add treal_neg treal_of_num hreal_inv hreal_le hreal_mul hreal_add hreal_of_num dest_hreal mk_hreal nadd_inv nadd_rinv nadd_mul nadd_add nadd_le nadd_of_num nadd_eq dest_nadd mk_nadd is_nadd dist ASCII _g3 _dest_char _mk_char list_of_seq PAIRWISE ALLPAIRS ZIP ITLIST2 ASSOC FILTER EL MAP2 ALL2 MEM ITLIST EX ALL NULL REPLICATE BUTLAST LAST MAP LENGTH REVERSE APPEND TL HD ISO CONS NIL _dest_list _mk_list SOME NONE _dest_option _mk_option OUTR OUTL INR INL _dest_sum _mk_sum FNIL FCONS CONSTR BOTTOM _dest_rec _mk_rec ZRECSPACE ZBOT ZCONSTR INJP INJF INJA INJN NUMRIGHT NUMLEFT NUMSUM NUMSND NUMFST NUMPAIR MEASURE WF minimal MOD DIV FACT - ODD EVEN MIN MAX > >= < <= EXP * + PRE BIT1 BIT0 NUMERAL SUC _0 dest_num mk_num NUM_REP IND_0 IND_SUC ONTO ONE_ONE PASSOC UNCURRY CURRY SND FST , REP_prod ABS_prod mk_pair _FUNCTION _MATCH _GUARDED_PATTERN _UNGUARDED_PATTERN _SEQPATTERN GEQ GABS LET_END LET hashek one one_REP one_ABS I o COND @ _FALSITY_ ?! ~ F \/ ? forall ==> /\ T =
-      #|definitions = 270
-      #|
-    ),
+  assert_eq(
+    @theory.export_theory_interface("IEEE/common"),
+    @common.theory_interface,
   )
 }

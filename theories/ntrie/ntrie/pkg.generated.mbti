@@ -159,6 +159,8 @@ pub fn svar1() -> @hol_light_kernel.Term
 
 pub fn svar2() -> @hol_light_kernel.Term
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn tvar() -> @hol_light_kernel.Term

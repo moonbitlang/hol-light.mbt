@@ -22,6 +22,8 @@ pub fn r() -> @hol_light_kernel.Term
 
 pub fn s() -> @hol_light_kernel.Term
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
