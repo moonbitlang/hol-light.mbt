@@ -417,7 +417,7 @@ pub fn normalize_genvars(s : String) -> String {
           out.write_char(' ')
         }
         let cs = tok.to_array()
-        // Case 1: standalone `_<5+ digits>`
+        // Case 1: standalone `_<5+ digits>` or theory-scoped `_g_<slug>_<digits>`
         if cs.length() >= 6 &&
           cs[0] == '_' &&
           is_genvar_digits(cs, 1, cs.length()) {
@@ -425,7 +425,17 @@ pub fn normalize_genvars(s : String) -> String {
           out.write_string("_g" + id_for(num_s))
           continue
         }
-        // Case 2: `<ty>_<5+ digits>/<arity>` on `types =`
+        if tok.has_prefix("_g_") && cs.length() >= 5 {
+          let mut us = cs.length() - 1
+          while us > 2 && cs[us] is ('0'..='9') {
+            us -= 1
+          }
+          if cs[us] == '_' && us < cs.length() - 1 {
+            out.write_string("_g" + id_for(tok))
+            continue
+          }
+        }
+        // Case 2: `<ty>_<5+ digits>/<arity>` or `<ty>_g_<slug>_<digits>/<arity>` on `types =`
         if sep == "types = " {
           let mut slash = -1
           for i in 0..<cs.length() {
@@ -446,9 +456,20 @@ pub fn normalize_genvars(s : String) -> String {
               out.write_string(String::from_array(cs[slash:cs.length()]))
               continue
             }
+            let head = String::from_array(cs[0:slash])
+            match head.find("_g_") {
+              Some(gp) if gp > 0 && cs[us] == '_' && us < slash - 1 => {
+                let suf = String::from_array(cs[gp:slash])
+                out.write_string(String::from_array(cs[0:gp]))
+                out.write_string("_g" + id_for(suf))
+                out.write_string(String::from_array(cs[slash:cs.length()]))
+                continue
+              }
+              _ => ()
+            }
           }
         }
-        // Case 3: `_mk_<ty>_<5+ digits>` or `_dest_<ty>_<5+ digits>` on `constants =`
+        // Case 3: `_mk_<ty>_<5+ digits>` / `_dest_<ty>_<5+ digits>` or `_g_<slug>_<digits>` on `constants =`
         if sep == "constants = " &&
           (tok.has_prefix("_mk_") || tok.has_prefix("_dest_")) {
           let mut us = cs.length() - 1
@@ -461,16 +482,41 @@ pub fn normalize_genvars(s : String) -> String {
             out.write_string("_g" + id_for(num_s))
             continue
           }
+          match tok.find("_g_") {
+            Some(gp) if gp > 0 && cs[us] == '_' && us < cs.length() - 1 => {
+              let suf = String::from_array(cs[gp:cs.length()])
+              out.write_string(String::from_array(cs[0:gp]))
+              out.write_string("_g" + id_for(suf))
+              continue
+            }
+            _ => ()
+          }
         }
         out.write_string(tok)
       }
       continue
     }
-    // On theorem / other lines: normalize standalone `_<5+ digits>` (not preceded by ident char)
+    // On theorem / other lines: normalize standalone `_<5+ digits>` or `_g_<slug>_<digits>`
     let cs = line.to_array()
     let mut i = 0
     while i < cs.length() {
       if cs[i] == '_' && (i == 0 || !is_ident_char(cs[i - 1])) {
+        if i + 3 < cs.length() && cs[i + 1] == 'g' && cs[i + 2] == '_' {
+          let mut j = i + 3
+          while j < cs.length() && is_ident_char(cs[j]) {
+            j += 1
+          }
+          let mut us = j - 1
+          while us > i + 2 && cs[us] is ('0'..='9') {
+            us -= 1
+          }
+          if cs[us] == '_' && us < j - 1 {
+            let tok_s = String::from_array(cs[i:j])
+            out.write_string("_g" + id_for(tok_s))
+            i = j
+            continue
+          }
+        }
         let mut j = i + 1
         while j < cs.length() && cs[j] is ('0'..='9') {
           j += 1

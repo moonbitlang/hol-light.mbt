@@ -9,8 +9,10 @@
 
 ///|
 /// When `true`, theories with a registered `.holi` interface fast-load from
-/// it instead of running proof tactics from scratch. Defaults to `false`.
-pub let fast_load : Ref[Bool] = Ref::{ val: false, }
+/// it instead of running proof tactics from scratch. Defaults to `true`
+/// (each package's own test calls `force_prove` to prove itself from scratch
+/// while fast-loading upstream dependencies).
+pub let fast_load : Ref[Bool] = Ref::{ val: true, }
 
 ///|
 /// When `true`, `Store::mark_proof_end()` exports each proved theory's `.holi`
