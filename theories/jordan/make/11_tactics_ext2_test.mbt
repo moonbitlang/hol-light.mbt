@@ -1,85 +1,13 @@
-// Jordan/tactics_ext2.ml in its directory's load order: the test block of
-// jordan/tactics_ext2/tactics_ext2_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Jordan_tactics_ext2_ref.expected).
+// Kernel-safety and interface-verification test for Jordan/tactics_ext2.
 
 ///|
-test "Jordan/tactics_ext2 matches Jordan/tactics_ext2.ml" {
-  @testkit.release_output()
+test "Jordan/tactics_ext2 verifies checked-in interface" {
+  @theory.fast_load.val = true
   @testkit.force_prove("Jordan/tactics_ext2")
   @tactics_ext2.load()
-  let log = @testkit.Log::new()
-  log.capture_reports()
-  log.capture_stdout()
-  // BEGIN generated theorem list
-  log.attempt("pthm", () => sthm(@tactics_ext2.thm("pthm")))
-  log.attempt("SELECT_EXIST", () => sthm(@tactics_ext2.thm("SELECT_EXIST")))
-  log.attempt("SELECT_THM", () => sthm(@tactics_ext2.thm("SELECT_THM")))
-  log.attempt("test_real_poly_tac", () => {
-    sthm(@tactics_ext2.thm("test_real_poly_tac"))
-  })
-  log.attempt("strict_lemma", () => sthm(@tactics_ext2.thm("strict_lemma")))
-  log.attempt("weak_lemma", () => sthm(@tactics_ext2.thm("weak_lemma")))
-  log.attempt("strip_lt_lemma", () => sthm(@tactics_ext2.thm("strip_lt_lemma")))
-  log.attempt("strip_le_lemma", () => sthm(@tactics_ext2.thm("strip_le_lemma")))
-  log.attempt("switch_lemma_le", () => sthm(@tactics_ext2.thm("switch_lemma_le")))
-  log.attempt("switch_lemma_let", () => sthm(@tactics_ext2.thm("switch_lemma_let")))
-  log.attempt("switch_lemma_lt", () => sthm(@tactics_ext2.thm("switch_lemma_lt")))
-  log.attempt("expand_prod_lt", () => sthm(@tactics_ext2.thm("expand_prod_lt")))
-  log.attempt("expand_prod_le", () => sthm(@tactics_ext2.thm("expand_prod_le")))
-  log.attempt("test_ineq_tac", () => sthm(@tactics_ext2.thm("test_ineq_tac")))
-  log.attempt("tagb", () => sthm(@tactics_ext2.thm("tagb")))
-  log.attempt("mark_term", () => sthm(@tactics_ext2.thm("mark_term")))
-  log.attempt("REAL_POW_2_LE", () => sthm(@tactics_ext2.thm("REAL_POW_2_LE")))
-  log.attempt("REAL_POW_2_LT", () => sthm(@tactics_ext2.thm("REAL_POW_2_LT")))
-  log.attempt("unify_exists_tac_example", () => {
-    sthm(@tactics_ext2.thm("unify_exists_tac_example"))
-  })
-  log.attempt("unify_exists_example", () => {
-    sthm(@tactics_ext2.thm("unify_exists_example"))
-  })
-  log.attempt("drop_ant_tac_example", () => {
-    sthm(@tactics_ext2.thm("drop_ant_tac_example"))
-  })
-  // END generated theorem list
-  let _ = @term_syntax.parse_term
-  log.attempt("types", () => {
-    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
-  })
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
-  log.attempt("definitions", () => @kernel.definitions().length().to_string())
-  // BEGIN EXTRA
-  // END EXTRA
   @testkit.check_axioms()
-  inspect(
-    @testkit.normalize_times(log.contents_theory()),
-    content=(
-      #|pthm =  |- ((\x:'A. #T:bool) (#@:fun(fun('A,bool),'A) (\x:'A. #T:bool)))
-      #|SELECT_EXIST =  |- (#forall:fun(fun(fun('A,bool),bool),bool) (\P:fun('A,bool). (#forall:fun(fun(fun('A,bool),bool),bool) (\Q:fun('A,bool). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (#?:fun(fun('A,bool),bool) (\y:'A. (P:fun('A,bool) y:'A)))) (#forall:fun(fun('A,bool),bool) (\t:'A. ((#==>:fun(bool,fun(bool,bool)) (P:fun('A,bool) t:'A)) (Q:fun('A,bool) t:'A)))))) (Q:fun('A,bool) (#@:fun(fun('A,bool),'A) P:fun('A,bool))))))))
-      #|SELECT_THM =  |- (#forall:fun(fun(fun('A,bool),bool),bool) (\P:fun('A,bool). (#forall:fun(fun(fun('A,bool),bool),bool) (\Q:fun('A,bool). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) (#?:fun(fun('A,bool),bool) (\y:'A. (P:fun('A,bool) y:'A)))) (#forall:fun(fun('A,bool),bool) (\t:'A. ((#==>:fun(bool,fun(bool,bool)) (P:fun('A,bool) t:'A)) (Q:fun('A,bool) t:'A)))))) ((#==>:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) (#?:fun(fun('A,bool),bool) (\y:'A. (P:fun('A,bool) y:'A))))) (#forall:fun(fun('A,bool),bool) (\t:'A. (Q:fun('A,bool) t:'A)))))) (Q:fun('A,bool) (#@:fun(fun('A,bool),'A) P:fun('A,bool))))))))
-      #|test_real_poly_tac =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(real,bool),bool) (\y:real. ((#=:fun(real,fun(real,bool)) ((#real_mul:fun(real,fun(real,real)) ((#real_add:fun(real,fun(real,real)) x:real) ((#real_mul:fun(real,fun(real,real)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num))))) y:real))) ((#real_sub:fun(real,fun(real,real)) x:real) ((#real_mul:fun(real,fun(real,real)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num))))) y:real)))) ((#real_sub:fun(real,fun(real,real)) ((#real_mul:fun(real,fun(real,real)) x:real) x:real)) ((#real_mul:fun(real,fun(real,real)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num)))))) ((#real_mul:fun(real,fun(real,real)) y:real) y:real))))))))
-      #|strict_lemma =  |- (#forall:fun(fun(real,bool),bool) (\A:real. (#forall:fun(fun(real,bool),bool) (\B:real. (#forall:fun(fun(real,bool),bool) (\C:real. ((#==>:fun(bool,fun(bool,bool)) ((#=:fun(real,fun(real,bool)) ((#real_add:fun(real,fun(real,real)) A:real) B:real)) C:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B:real)) ((#real_lt:fun(real,fun(real,bool)) A:real) C:real)))))))))
-      #|weak_lemma =  |- (#forall:fun(fun(real,bool),bool) (\A:real. (#forall:fun(fun(real,bool),bool) (\B:real. (#forall:fun(fun(real,bool),bool) (\C:real. ((#==>:fun(bool,fun(bool,bool)) ((#=:fun(real,fun(real,bool)) ((#real_add:fun(real,fun(real,real)) A:real) B:real)) C:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B:real)) ((#real_le:fun(real,fun(real,bool)) A:real) C:real)))))))))
-      #|strip_lt_lemma =  |- (#forall:fun(fun(real,bool),bool) (\B1:real. (#forall:fun(fun(real,bool),bool) (\B2:real. (#forall:fun(fun(bool,bool),bool) (\C:bool. ((#==>:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) ((#real_add:fun(real,fun(real,real)) B1:real) B2:real))) C:bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B2:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B1:real)) C:bool)))))))))
-      #|strip_le_lemma =  |- (#forall:fun(fun(real,bool),bool) (\B1:real. (#forall:fun(fun(real,bool),bool) (\B2:real. (#forall:fun(fun(bool,bool),bool) (\C:bool. ((#==>:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) ((#real_add:fun(real,fun(real,real)) B1:real) B2:real))) C:bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B2:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B1:real)) C:bool)))))))))
-      #|switch_lemma_le =  |- (#forall:fun(fun(real,bool),bool) (\A:real. (#forall:fun(fun(real,bool),bool) (\B:real. (#forall:fun(fun(bool,bool),bool) (\C:bool. ((#=:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) A:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B:real)) C:bool))) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) A:real)) C:bool)))))))))
-      #|switch_lemma_let =  |- (#forall:fun(fun(real,bool),bool) (\A:real. (#forall:fun(fun(real,bool),bool) (\B:real. (#forall:fun(fun(bool,bool),bool) (\C:bool. ((#=:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) A:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B:real)) C:bool))) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) A:real)) C:bool)))))))))
-      #|switch_lemma_lt =  |- (#forall:fun(fun(real,bool),bool) (\A:real. (#forall:fun(fun(real,bool),bool) (\B:real. (#forall:fun(fun(bool,bool),bool) (\C:bool. ((#=:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) A:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B:real)) C:bool))) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) A:real)) C:bool)))))))))
-      #|expand_prod_lt =  |- (#forall:fun(fun(real,bool),bool) (\B1:real. (#forall:fun(fun(real,bool),bool) (\B2:real. (#forall:fun(fun(bool,bool),bool) (\C:bool. ((#==>:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) ((#real_mul:fun(real,fun(real,real)) B1:real) B2:real))) C:bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B1:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B2:real)) C:bool)))))))))
-      #|expand_prod_le =  |- (#forall:fun(fun(real,bool),bool) (\B1:real. (#forall:fun(fun(real,bool),bool) (\B2:real. (#forall:fun(fun(bool,bool),bool) (\C:bool. ((#==>:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) ((#real_mul:fun(real,fun(real,real)) B1:real) B2:real))) C:bool)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B1:real)) ((#==>:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) B2:real)) C:bool)))))))))
-      #|test_ineq_tac =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(real,bool),bool) (\y:real. (#forall:fun(fun(real,bool),bool) (\z:real. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) ((#real_mul:fun(real,fun(real,real)) x:real) y:real))) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) z:real))) ((#real_lt:fun(real,fun(real,bool)) ((#real_mul:fun(real,fun(real,real)) x:real) y:real)) ((#real_add:fun(real,fun(real,real)) ((#real_mul:fun(real,fun(real,real)) x:real) x:real)) ((#real_add:fun(real,fun(real,real)) ((#real_mul:fun(real,fun(real,real)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) (#BIT1:fun(num,num) #_0:num))))) ((#real_mul:fun(real,fun(real,real)) x:real) y:real))) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num)))))))))))))))
-      #|tagb =  |- (#forall:fun(fun(bool,bool),bool) (\x:bool. ((#=:fun(bool,fun(bool,bool)) (#TAGB:fun(bool,bool) x:bool)) x:bool)))
-      #|mark_term =  |- (#forall:fun(fun('A,bool),bool) (\u:'A. ((#=:fun('A,fun('A,bool)) (#mark_term:fun('A,'A) u:'A)) u:'A)))
-      #|REAL_POW_2_LE =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) x:real)) ((#/\:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) y:real)) ((#real_le:fun(real,fun(real,bool)) ((#real_pow:fun(real,fun(num,real)) x:real) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num))))) ((#real_pow:fun(real,fun(num,real)) y:real) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num)))))))) ((#real_le:fun(real,fun(real,bool)) x:real) y:real))))))
-      #|REAL_POW_2_LT =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(real,bool),bool) (\y:real. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) x:real)) ((#/\:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) (#NUMERAL:fun(num,num) #_0:num))) y:real)) ((#real_lt:fun(real,fun(real,bool)) ((#real_pow:fun(real,fun(num,real)) x:real) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num))))) ((#real_pow:fun(real,fun(num,real)) y:real) (#NUMERAL:fun(num,num) (#BIT0:fun(num,num) (#BIT1:fun(num,num) #_0:num)))))))) ((#real_lt:fun(real,fun(real,bool)) x:real) y:real))))))
-      #|unify_exists_tac_example =  |- ((#=:fun(bool,fun(bool,bool)) #T:bool) #T:bool)
-      #|unify_exists_example =  |- (#?:fun(fun(num,bool),bool) (\x:num. (#?:fun(fun(num,bool),bool) (\y:num. ((#=:fun(num,fun(num,bool)) x:num) y:num)))))
-      #|drop_ant_tac_example =  |- (#forall:fun(fun(bool,bool),bool) (\A:bool. (#forall:fun(fun(bool,bool),bool) (\B:bool. (#forall:fun(fun(bool,bool),bool) (\C:bool. (#forall:fun(fun(bool,bool),bool) (\D:bool. (#forall:fun(fun(bool,bool),bool) (\E:bool. ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) A:bool) ((#/\:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) A:bool) B:bool)) ((#/\:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) C:bool) D:bool)) C:bool)))) ((#\/:fun(bool,fun(bool,bool)) E:bool) ((#\/:fun(bool,fun(bool,bool)) C:bool) B:bool)))))))))))))
-      #|types = metric/1 topology/1 tybit1/1 tybit0/1 finite_prod/2 finite_diff/2 finite_sum/2 cart/2 finite_image/1 int/0 real/0 hreal/0 nadd/0 char/0 list/1 option/1 sum/2 recspace/1 num/0 ind/0 prod/2 1/0 bool/0 fun/2
-      #|constants = mark_term TAGB ssqrt interval float twopow nabs GCD DIVIDE integral integrable defint rsum fine gauge tdiv dsize division atn acs asn tan pi root ln cos sin exp diffs differentiable contl diffl tends_real_real suminf summable sums mono subseq lim cauchy convergent tends_num_real tendsto bounded tends dorder mr1 ball mtop mdist metric ismet limpt closed neigh open topology istopology re_compl re_subset re_universe re_null re_intersect re_union re_Union psum superadmissible tailadmissible admissible CASEWISE PCROSS vector mktybit1 _g1 _dest_tybit1 _mk_tybit1 mktybit0 _g2 _dest_tybit0 _mk_tybit0 dest_finite_prod mk_finite_prod dest_finite_diff mk_finite_diff sndcart fstcart pastecart dest_finite_sum mk_finite_sum lambda $ dest_cart mk_cart dest_finite_image finite_index dimindex polynomial_function sum nsum isum product iproduct nproduct iterato iterate support monoidal neutral .. has_sup has_inf inf sup COUNTABLE >_c >=_c =_c <_c <=_c ARBITRARY INTERSECTION_OF UNION_OF pairwise list_of_set set_of_list disjoint_union product_map cartesian_product RESTRICTION EXTENSIONAL ARB CROSS HAS_SIZE CARD ITSET FINREC REST CHOICE BIJ SURJ INJ IMAGE INFINITE FINITE SING DISJOINT PSUBSET SUBSET DELETE DIFF INTERS INTER UNIONS UNION UNIV INSERT EMPTY SETSPEC GSPEC IN real_zpow prime num_lcm num_gcd num_coprime num_mod num_divides num_of_int int_lcm int_gcd int_coprime int_mod int_divides real_mod == rem div int_pow int_min int_max int_sgn int_abs int_mul int_sub int_add int_neg int_of_num int_gt int_ge int_lt int_le real_of_int int_of_real integer DECIMAL sqrt real_sgn real_min real_max real_div real_pow real_abs real_gt real_ge real_lt real_sub real_inv real_le real_mul real_add real_neg real_of_num dest_real mk_real treal_eq treal_inv treal_le treal_mul treal_add treal_neg treal_of_num hreal_inv hreal_le hreal_mul hreal_add hreal_of_num dest_hreal mk_hreal nadd_inv nadd_rinv nadd_mul nadd_add nadd_le nadd_of_num nadd_eq dest_nadd mk_nadd is_nadd dist ASCII _g3 _dest_char _mk_char list_of_seq PAIRWISE ALLPAIRS ZIP ITLIST2 ASSOC FILTER EL MAP2 ALL2 MEM ITLIST EX ALL NULL REPLICATE BUTLAST LAST MAP LENGTH REVERSE APPEND TL HD ISO CONS NIL _dest_list _mk_list SOME NONE _dest_option _mk_option OUTR OUTL INR INL _dest_sum _mk_sum FNIL FCONS CONSTR BOTTOM _dest_rec _mk_rec ZRECSPACE ZBOT ZCONSTR INJP INJF INJA INJN NUMRIGHT NUMLEFT NUMSUM NUMSND NUMFST NUMPAIR MEASURE WF minimal MOD DIV FACT - ODD EVEN MIN MAX > >= < <= EXP * + PRE BIT1 BIT0 NUMERAL SUC _0 dest_num mk_num NUM_REP IND_0 IND_SUC ONTO ONE_ONE PASSOC UNCURRY CURRY SND FST , REP_prod ABS_prod mk_pair _FUNCTION _MATCH _GUARDED_PATTERN _UNGUARDED_PATTERN _SEQPATTERN GEQ GABS LET_END LET hashek one one_REP one_ABS I o COND @ _FALSITY_ ?! ~ F \/ ? forall ==> /\ T =
-      #|definitions = 325
-      #|
-    ),
+  assert_eq(
+    @theory.export_theory_interface("Jordan/tactics_ext2"),
+    @tactics_ext2.theory_interface,
   )
 }

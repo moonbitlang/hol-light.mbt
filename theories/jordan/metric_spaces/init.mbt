@@ -12,7 +12,9 @@ pub fn load() -> Unit {
   loaded.val = true
   @misc_defs_and_lemmas.load()
   if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(() => ()) catch {
+    let hit = thm_store.try_fast_load(() => {
+      @lib_ext.replay_local_definitions("euclid")
+    }) catch {
       e =>
         abort(
           "HOL Light: fast-loading Jordan/metric_spaces failed: " + e.to_string(),
@@ -43,7 +45,9 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(() => ()) catch {
+    let hit = thm_store.try_fast_load(() => {
+      @lib_ext.replay_local_definitions("euclid")
+    }) catch {
       e =>
         abort(
           "HOL Light: fast-loading Jordan/metric_spaces failed: " + e.to_string(),

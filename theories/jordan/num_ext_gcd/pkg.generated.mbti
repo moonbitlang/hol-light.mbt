@@ -30,6 +30,8 @@ pub fn test_num_ext_gcd(Int64, Int64) -> Unit raise
 
 pub fn test_suite_num_ext_gcd() -> Unit
 
+pub let theory_interface : String
+
 pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors

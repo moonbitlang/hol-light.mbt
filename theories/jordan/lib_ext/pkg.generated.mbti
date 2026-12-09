@@ -30,6 +30,8 @@ pub fn new_test_suite(Unit) -> (((String, Bool)) -> Unit raise, (Unit) -> Unit r
 
 pub fn reduce_local_interface(String) -> @list.List[Unit] raise
 
+pub fn replay_local_definitions(String) -> Unit raise
+
 pub fn[TA] take(Int64, Int64, @list.List[TA]) -> @list.List[TA] raise
 
 pub fn test_(Unit) -> Unit raise

@@ -5,8 +5,7 @@ import {
 warnings = "-text_segment_excceed"
 
 import {
-  "moonbitlang/hol_light/term_syntax",
-  "moonbitlang/hol_light/kernel",
+  "moonbitlang/hol_light/theory",
   "moonbitlang/hol_light_theories/quaternions/quaternions_misc",
   "moonbitlang/hol_light_theories/quaternions/quaternion",
   "moonbitlang/hol_light_theories/quaternions/qcalc",
