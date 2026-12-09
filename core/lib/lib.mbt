@@ -84,8 +84,10 @@ pub fn[A, B] map(
   l : @list.List[A],
 ) -> @list.List[B] raise? {
   let out = []
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     out.push(f(x))
+    cur = rest
   }
   prepend_array(out, @list.List([]))
 }
@@ -239,8 +241,10 @@ pub fn[A, B] rev_itlist(
   b : B,
 ) -> B raise? {
   let mut acc = b
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     acc = f(x, acc)
+    cur = rest
   }
   acc
 }
@@ -376,10 +380,12 @@ pub fn[A, B, C] nsplit(
 ) -> (@list.List[B], A) raise? {
   let out = []
   let mut x = x
-  for _ in clist {
+  let mut cur = clist
+  while cur is More(_, tail=rest) {
     let (l, r) = dest(x)
     out.push(l)
     x = r
+    cur = rest
   }
   (prepend_array(out, @list.List([])), x)
 }
@@ -418,10 +424,12 @@ pub fn range(m : Int64, n : Int64) -> @list.List[Int64] {
 
 ///|
 pub fn[A] forall(p : (A) -> Bool raise?, l : @list.List[A]) -> Bool raise? {
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     if !p(x) {
       return false
     }
+    cur = rest
   }
   true
 }
@@ -452,10 +460,12 @@ pub fn[A, B] forall2(
 
 ///|
 pub fn[A] exists(p : (A) -> Bool raise?, l : @list.List[A]) -> Bool raise? {
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     if p(x) {
       return true
     }
+    cur = rest
   }
   false
 }
@@ -559,10 +569,12 @@ pub fn[A, B] mapfilter(
 
 ///|
 pub fn[A] find(p : (A) -> Bool raise?, l : @list.List[A]) -> A raise {
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     if p(x) {
       return x
     }
+    cur = rest
   }
   failwith("find")
 }
@@ -570,9 +582,13 @@ pub fn[A] find(p : (A) -> Bool raise?, l : @list.List[A]) -> A raise {
 ///|
 /// The first successful result of `f` on the elements of `l`.
 pub fn[A, B] tryfind(f : (A) -> B raise, l : @list.List[A]) -> B raise {
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     try f(x) catch {
-      Failure(_) => continue
+      Failure(_) => {
+        cur = rest
+        continue
+      }
       e => raise e
     } noraise {
       y => return y
@@ -636,11 +652,13 @@ pub fn[A] chop_list(
 ///|
 pub fn[A : Eq] index(x : A, l : @list.List[A]) -> Int32 raise {
   let mut i = 0
-  for y in l {
+  let mut cur = l
+  while cur is More(y, tail=rest) {
     if x == y {
       return i
     }
     i += 1
+    cur = rest
   }
   failwith("index")
 }
@@ -651,10 +669,12 @@ pub fn[A : Eq] index(x : A, l : @list.List[A]) -> Int32 raise {
 
 ///|
 pub fn[A : Eq] mem(x : A, l : @list.List[A]) -> Bool {
-  for h in l {
+  let mut cur = l
+  while cur is More(h, tail=rest) {
     if x == h {
       return true
     }
+    cur = rest
   }
   false
 }
@@ -711,40 +731,48 @@ pub fn[A : Eq] set_eq(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
 
 ///|
 pub fn[A : Eq, B] assoc(a : A, l : @list.List[(A, B)]) -> B raise {
-  for p in l {
+  let mut cur = l
+  while cur is More(p, tail=rest) {
     if p.0 == a {
       return p.1
     }
+    cur = rest
   }
   failwith("find")
 }
 
 ///|
 pub fn[A, B : Eq] rev_assoc(a : B, l : @list.List[(A, B)]) -> A raise {
-  for p in l {
+  let mut cur = l
+  while cur is More(p, tail=rest) {
     if p.1 == a {
       return p.0
     }
+    cur = rest
   }
   failwith("find")
 }
 
 ///|
 pub fn[A : Eq, B] assocd(a : A, l : @list.List[(A, B)], d : B) -> B {
-  for p in l {
+  let mut cur = l
+  while cur is More(p, tail=rest) {
     if p.0 == a {
       return p.1
     }
+    cur = rest
   }
   d
 }
 
 ///|
 pub fn[A, B : Eq] rev_assocd(a : B, l : @list.List[(A, B)], d : A) -> A {
-  for p in l {
+  let mut cur = l
+  while cur is More(p, tail=rest) {
     if p.1 == a {
       return p.0
     }
+    cur = rest
   }
   d
 }
@@ -790,18 +818,22 @@ pub fn[A, B] shareout(
 ) -> @list.List[@list.List[B]] raise {
   let out = []
   let mut rest = all
-  for p in pat {
+  let mut cur = pat
+  while cur is More(p, tail=t) {
     let (l, r) = chop_list(p.length(), rest)
     out.push(l)
     rest = r
+    cur = t
   }
   prepend_array(out, @list.List([]))
 }
 
 ///|
 pub fn[A] do_list(f : (A) -> Unit raise?, l : @list.List[A]) -> Unit raise? {
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     f(x)
+    cur = rest
   }
 }
 
@@ -947,8 +979,10 @@ pub fn[A, B : Compare] increasing(
 ///|
 pub fn implode(l : @list.List[String]) -> String {
   let buf = StringBuilder()
-  for s in l {
+  let mut cur = l
+  while cur is More(s, tail=rest) {
     buf.write_string(s)
+    cur = rest
   }
   buf.to_string()
 }
@@ -1127,10 +1161,12 @@ fn[A] mem_eq(
   x : A,
   l : @list.List[A],
 ) -> Bool raise? {
-  for h in l {
+  let mut cur = l
+  while cur is More(h, tail=rest) {
     if eq(x, h) {
       return true
     }
+    cur = rest
   }
   false
 }
@@ -1404,8 +1440,10 @@ pub fn[A, B] fold_left(
 /// `List.rev_append l1 l2`
 pub fn[A] rev_append(l1 : @list.List[A], l2 : @list.List[A]) -> @list.List[A] {
   let mut acc = l2
-  for x in l1 {
+  let mut cur = l1
+  while cur is More(x, tail=rest) {
     acc = acc.prepend(x)
+    cur = rest
   }
   acc
 }
@@ -1575,8 +1613,10 @@ pub fn[A, B] list_rev_map(
   l : @list.List[A],
 ) -> @list.List[B] raise? {
   let mut acc = @list.List([])
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     acc = acc.prepend(f(x))
+    cur = rest
   }
   acc
 }
@@ -1613,9 +1653,11 @@ pub fn[A, B] list_mapi(
 ) -> @list.List[B] raise? {
   let out = []
   let mut i = 0
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     out.push(f(i, x))
     i += 1
+    cur = rest
   }
   @list.List(out)
 }
@@ -1627,19 +1669,23 @@ pub fn[A] list_iteri(
   l : @list.List[A],
 ) -> Unit raise? {
   let mut i = 0
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     f(i, x)
     i += 1
+    cur = rest
   }
 }
 
 ///|
 /// `List.find p l`: raises `Not_found`.
 pub fn[A] list_find(p : (A) -> Bool raise?, l : @list.List[A]) -> A raise {
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     if p(x) {
       return x
     }
+    cur = rest
   }
   raise NotFound
 }
@@ -1647,7 +1693,14 @@ pub fn[A] list_find(p : (A) -> Bool raise?, l : @list.List[A]) -> A raise {
 ///|
 /// `List.mem_assoc a l`
 pub fn[A : Eq, B] list_mem_assoc(a : A, l : @list.List[(A, B)]) -> Bool {
-  l.iter().any(p => p.0 == a)
+  let mut cur = l
+  while cur is More(p, tail=rest) {
+    if p.0 == a {
+      return true
+    }
+    cur = rest
+  }
+  false
 }
 
 ///|
@@ -1713,10 +1766,12 @@ pub fn[A] list_filter(
   l : @list.List[A],
 ) -> @list.List[A] raise? {
   let acc = []
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     if p(x) {
       acc.push(x)
     }
+    cur = rest
   }
   @list.List(acc)
 }
@@ -1729,12 +1784,14 @@ pub fn[A] list_partition(
 ) -> (@list.List[A], @list.List[A]) raise? {
   let yes = []
   let no = []
-  for x in l {
+  let mut cur = l
+  while cur is More(x, tail=rest) {
     if p(x) {
       yes.push(x)
     } else {
       no.push(x)
     }
+    cur = rest
   }
   (@list.List(yes), @list.List(no))
 }

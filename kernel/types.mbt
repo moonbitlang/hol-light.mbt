@@ -228,13 +228,15 @@ fn hash_holtype(ty : HolType, budget : Int32, h : Hasher) -> Int32 {
     Tyapp(s, args) => {
       h.combine_int(1)
       h.combine_string(s)
-      for a in args {
+      let mut cur = args
+      while cur is More(a, tail=rest) {
         if rem <= 0 {
           break
         }
         let share = (rem + 1) / 2
         let unused = hash_holtype(a, share, h)
         rem = rem - share + unused
+        cur = rest
       }
     }
   }
@@ -286,13 +288,15 @@ pub impl Hash for Term with fn hash_combine(self, hasher) {
 ///|
 pub impl Hash for Thm with fn hash_combine(self, hasher) {
   let mut rem = hash_term(self.concl, 24, hasher) + 8
-  for hyp in self.hyps {
+  let mut cur = self.hyps
+  while cur is More(hyp, tail=rest) {
     if rem <= 0 {
       break
     }
     let share = (rem + 1) / 2
     let unused = hash_term(hyp, share, hasher)
     rem = rem - share + unused
+    cur = rest
   }
 }
 

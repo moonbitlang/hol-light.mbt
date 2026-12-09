@@ -178,10 +178,12 @@ pub fn mk_binary(s : String, l : Term, r : Term) -> Term raise {
 pub fn variants(av : List[Term], vs : List[Term]) -> List[Term] raise {
   let out = []
   let mut av = av
-  for v in vs {
+  let mut cur = vs
+  while cur is More(v, tail=rest) {
     let vh = @kernel.variant(av, v)
     out.push(vh)
     av = av.prepend(vh)
+    cur = rest
   }
   @list.List(out)
 }
@@ -827,11 +829,13 @@ pub fn make_args(
   let out = []
   let mut avoid = avoid
   let mut n = 0
-  for ty in tys {
+  let mut cur = tys
+  while cur is More(ty, tail=rest) {
     let v = @kernel.variant(avoid, @kernel.mk_var(s + n.to_string(), ty))
     out.push(v)
     avoid = avoid.prepend(v)
     n += 1
+    cur = rest
   }
   @list.List(out)
 }
