@@ -54,6 +54,8 @@ pub let theory_interface : String =
   #|thm DIRECTION_AXIOM_4_WEAK = |- ∀ l : direction, ∃ p p' : direction, ¬`||` p p' ∧ `_|_` p l ∧ `_|_` p' l
   #|thm ORTHOGONAL_COMBINE = |- ∀ x a b : direction, `_|_` a x ∧ `_|_` b x ∧ ¬`||` a b ==> (∃ c : direction, `_|_` c x ∧ ¬`||` a c ∧ ¬`||` b c)
   #|thm DIRECTION_AXIOM_4 = |- ∀ l : direction, ∃ p p' p'' : direction, ¬`||` p p' ∧ ¬`||` p' p'' ∧ ¬`||` p p'' ∧ `_|_` p l ∧ `_|_` p' l ∧ `_|_` p'' l
+  #|thm line_tybij_1 = [a : line] |- mk_line (dest_line a) = a
+  #|thm line_tybij_2 = [r : direction -> bool] |- (∃ x : direction, r = `||` x) <=> dest_line (mk_line r) = r
   #|thm PERPDIR_WELLDEF = |- ∀ x y x' y' : direction, `||` x x' ∧ `||` y y' ==> (`_|_` x y <=> `_|_` x' y')
   #|thm perpl = [x : line, y : line] |- perpl x y <=> `@` (λ u : bool, ∃ x y : direction, (`_|_` x y <=> u) ∧ dest_line var(x : line) x ∧ dest_line var(y : line) y)
   #|thm perpl_th = [x : direction, y : direction] |- `_|_` x y <=> perpl (mk_line (`||` x)) (mk_line (`||` y))
