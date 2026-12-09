@@ -264,4 +264,47 @@ test "holi round-trip: types, terms, numerals, shadowing, polymorphism, and stat
   }
   assert_eq(conflict_failed, true)
   assert_eq(@kernel.definitions().length(), defs_before + 1)
+
+  // Shadowed same-name binders at different types: alpha-equivalent must match,
+  // while distinct-binder definitions must be rejected.
+  let shadow_a =
+    #|theory "Test/holi_shadow_a"
+    #|
+    #|const shadow_k : 'A -> 'B -> 'A
+    #|const shadow_pick : 'A -> 'A -> 'B -> 'A
+    #|
+    #|def shadow_k['A, 'B] = (λ x : 'A, λ x : 'B, var(x : 'A))
+    #|def shadow_pick['A, 'B] = (λ x : 'A, λ z : 'A, λ x : 'B, var(x : 'A))
+  let shadow_b =
+    #|theory "Test/holi_shadow_b"
+    #|
+    #|const shadow_k : '?1 -> '?2 -> '?1
+    #|
+    #|def shadow_k['?1, '?2] = (λ y : '?1, λ z : '?2, y)
+  let shadow_bad =
+    #|theory "Test/holi_shadow_bad"
+    #|
+    #|const shadow_pick : '?1 -> '?1 -> '?2 -> '?1
+    #|
+    #|def shadow_pick['?1, '?2] = (λ y : '?1, λ x : '?1, λ x : '?2, var(x : '?1))
+  let ssa = @theory.store("Test/holi_shadow_a")
+  @theory.register_interface("Test/holi_shadow_a", shadow_a)
+  assert_eq(ssa.try_fast_load(() => ()), true)
+  assert_eq(@kernel.definitions().length(), defs_before + 3)
+
+  let ssb = @theory.store("Test/holi_shadow_b")
+  @theory.register_interface("Test/holi_shadow_b", shadow_b)
+  assert_eq(ssb.try_fast_load(() => ()), true)
+  assert_eq(@kernel.definitions().length(), defs_before + 3)
+
+  let ssbad = @theory.store("Test/holi_shadow_bad")
+  @theory.register_interface("Test/holi_shadow_bad", shadow_bad)
+  let shadow_bad_failed = try {
+    ignore(ssbad.try_fast_load(() => ()))
+    false
+  } catch {
+    _ => true
+  }
+  assert_eq(shadow_bad_failed, true)
+  assert_eq(@kernel.definitions().length(), defs_before + 3)
 }
