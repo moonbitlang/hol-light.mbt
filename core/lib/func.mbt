@@ -38,10 +38,17 @@ pub fn[K, V, W] mapf(g : (V) -> W raise?, t : Func[K, V]) -> Func[K, W] raise? {
   match t {
     Empty => Empty
     Leaf(h, l) => {
-      let arr = l.to_array()
-      let mut acc = Default::default()
-      for i = arr.length() - 1; i >= 0; i = i - 1 {
-        acc = @list.cons((arr[i].0, g(arr[i].1)), acc)
+      let acc = match l {
+        Empty => Default::default()
+        More(p, tail=Empty) => @list.singleton((p.0, g(p.1)))
+        _ => {
+          let arr = l.to_array()
+          let mut acc = Default::default()
+          for i = arr.length() - 1; i >= 0; i = i - 1 {
+            acc = @list.cons((arr[i].0, g(arr[i].1)), acc)
+          }
+          acc
+        }
       }
       Leaf(h, acc)
     }
@@ -84,14 +91,19 @@ pub fn[K, V, A] foldr(
 ) -> A raise? {
   match t {
     Empty => a
-    Leaf(_, l) => {
-      let arr = l.to_array()
-      let mut acc = a
-      for i = arr.length() - 1; i >= 0; i = i - 1 {
-        acc = g(arr[i].0, arr[i].1, acc)
+    Leaf(_, l) =>
+      match l {
+        Empty => a
+        More(p, tail=Empty) => g(p.0, p.1, a)
+        _ => {
+          let arr = l.to_array()
+          let mut acc = a
+          for i = arr.length() - 1; i >= 0; i = i - 1 {
+            acc = g(arr[i].0, arr[i].1, acc)
+          }
+          acc
+        }
       }
-      acc
-    }
     Branch(_, _, l, r) => foldr(g, l, foldr(g, r, a))
   }
 }
