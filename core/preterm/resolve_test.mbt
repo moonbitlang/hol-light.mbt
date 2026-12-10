@@ -6,7 +6,7 @@
 /// `(... = ...) = (... = ...)`, a balanced tree with 2^depth leaves
 /// `x : bool`. Its types are fixed, so the type-variable chains unification
 /// follows stay short; only the term is large.
-fn balanced(depth : Int) -> @preterm.Preterm {
+fn balanced(depth : Int32) -> @preterm.Preterm {
   if depth == 0 {
     Typing(Varp("x", @preterm.dpty), Ptycon("bool", @list.List([])))
   } else {

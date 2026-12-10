@@ -160,7 +160,10 @@ pub fn net_of_thm(rep : Bool, th : Thm, net : Net[Gconv]) -> Net[Gconv] raise {
       let conv : Conv = tm => {
         match tm {
           Abs(y, Comb(t, y1)) if y == y1 && !@basics.free_in(y, t) =>
-            @drule.instantiate_rule(@drule.term_match(Default::default(), v, t), th)
+            @drule.instantiate_rule(
+              @drule.term_match(Default::default(), v, t),
+              th,
+            )
           _ => raise Failure("REWR_CONV (ETA_AX special case)")
         }
       }

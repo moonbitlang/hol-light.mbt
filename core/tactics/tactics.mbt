@@ -1997,7 +1997,10 @@ fn load_steps() -> Unit raise {
     ),
   )
   // `let pth = ... and qth = ASSUME `_FALSITY_``: left to right.
-  thm_store.set("mk_fthm_pth", @bool.undisch(@bool.eq_imp_rule(thm_store.get("_FALSITY_")).0))
+  thm_store.set(
+    "mk_fthm_pth",
+    @bool.undisch(@bool.eq_imp_rule(thm_store.get("_FALSITY_")).0),
+  )
   thm_store.set(
     "mk_fthm_qth",
     @kernel.assume_rule(@term_syntax.parse_term("_FALSITY_")),

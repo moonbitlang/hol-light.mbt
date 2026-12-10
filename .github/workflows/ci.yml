@@ -48,6 +48,11 @@ jobs:
       - name: Check every package
         run: moon check --deny-warn -j 4
 
+      - name: Check formatting (kernel/ and core/)
+        if: matrix.moonbit == 'latest'
+        run: |
+          find kernel core \( -name moon.pkg -o -name moon.pkg.json \) -exec dirname {} \; | sort | xargs moon fmt --check
+
       - name: Kernel encapsulation probes
         run: sh tools/check_kernel_encapsulation.sh
 

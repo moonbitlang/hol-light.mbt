@@ -1027,4 +1027,3 @@ pub fn[T] print_to_string(
 pub fn pp_print_colored_resword(fmt : Formatter, s : String) -> Unit {
   colored_resword(fmt, s)
 }
-

@@ -95,7 +95,11 @@ fn[A] qmap(f : (A) -> A raise?, l : @list.List[A]) -> @list.List[A] raise? {
     Empty => l
     More(x, tail=Empty) => {
       let y = f(x)
-      if physical_equal(x, y) { l } else { @list.singleton(y) }
+      if physical_equal(x, y) {
+        l
+      } else {
+        @list.singleton(y)
+      }
     }
     More(x1, tail=More(x2, tail=Empty) as t1) => {
       let y1 = f(x1)
@@ -245,7 +249,11 @@ pub fn type_subst(i : @list.List[(HolType, HolType)], ty : HolType) -> HolType {
         Empty => args
         More(a, tail=Empty) => {
           let a1 = type_subst(i, a)
-          if physical_equal(a1, a) { args } else { @list.singleton(a1) }
+          if physical_equal(a1, a) {
+            args
+          } else {
+            @list.singleton(a1)
+          }
         }
         More(a, tail=More(b, tail=Empty) as t1) => {
           let a1 = type_subst(i, a)
@@ -425,6 +433,7 @@ pub fn dest_abs(tm : Term) -> (Term, Term) raise {
   }
 }
 
+///|
 fn[A : Eq] remove_one(x : A, l : @list.List[A]) -> @list.List[A] {
   match l {
     Empty => l
@@ -633,7 +642,10 @@ fn inst_rec(
           if w1 != y1 {
             raise Clash(w1)
           }
-          let ifrees = qmap(u => inst_rec(Default::default(), tyin, u), frees(t))
+          let ifrees = qmap(
+            u => inst_rec(Default::default(), tyin, u),
+            frees(t),
+          )
           let y2 = variant(ifrees, y1) catch {
             _ => abort("inst: variant of a non-variable")
           }
@@ -861,7 +873,11 @@ fn term_image(
     Empty => l
     More(x, tail=Empty) => {
       let y = f(x)
-      if physical_equal(y, x) { l } else { @list.singleton(y) }
+      if physical_equal(y, x) {
+        l
+      } else {
+        @list.singleton(y)
+      }
     }
     _ => {
       // OCaml: `let h' = f h and t' = term_image f t in ...`, evaluated

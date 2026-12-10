@@ -56,11 +56,21 @@ test "pair matches pair.ml" {
   log.attempt("FORALL_CURRY", () => sthm(@pair.thm("FORALL_CURRY")))
   log.attempt("FORALL_UNPAIR_THM", () => sthm(@pair.thm("FORALL_UNPAIR_THM")))
   log.attempt("EXISTS_UNPAIR_THM", () => sthm(@pair.thm("EXISTS_UNPAIR_THM")))
-  log.attempt("FORALL_PAIR_FUN_THM", () => sthm(@pair.thm("FORALL_PAIR_FUN_THM")))
-  log.attempt("EXISTS_PAIR_FUN_THM", () => sthm(@pair.thm("EXISTS_PAIR_FUN_THM")))
-  log.attempt("FORALL_UNPAIR_FUN_THM", () => sthm(@pair.thm("FORALL_UNPAIR_FUN_THM")))
-  log.attempt("EXISTS_UNPAIR_FUN_THM", () => sthm(@pair.thm("EXISTS_UNPAIR_FUN_THM")))
-  log.attempt("EXISTS_SWAP_FUN_THM", () => sthm(@pair.thm("EXISTS_SWAP_FUN_THM")))
+  log.attempt("FORALL_PAIR_FUN_THM", () => {
+    sthm(@pair.thm("FORALL_PAIR_FUN_THM"))
+  })
+  log.attempt("EXISTS_PAIR_FUN_THM", () => {
+    sthm(@pair.thm("EXISTS_PAIR_FUN_THM"))
+  })
+  log.attempt("FORALL_UNPAIR_FUN_THM", () => {
+    sthm(@pair.thm("FORALL_UNPAIR_FUN_THM"))
+  })
+  log.attempt("EXISTS_UNPAIR_FUN_THM", () => {
+    sthm(@pair.thm("EXISTS_UNPAIR_FUN_THM"))
+  })
+  log.attempt("EXISTS_SWAP_FUN_THM", () => {
+    sthm(@pair.thm("EXISTS_SWAP_FUN_THM"))
+  })
   log.attempt("FORALL_PAIRED_THM", () => sthm(@pair.thm("FORALL_PAIRED_THM")))
   log.attempt("EXISTS_PAIRED_THM", () => sthm(@pair.thm("EXISTS_PAIRED_THM")))
   log.attempt("FORALL_TRIPLED_THM", () => sthm(@pair.thm("FORALL_TRIPLED_THM")))

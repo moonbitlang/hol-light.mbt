@@ -1214,7 +1214,7 @@ fn bound_index(
   env : Array[(String, @kernel.HolType)],
   name : String,
   ty : @kernel.HolType,
-) -> Int {
+) -> Int32 {
   for i = env.length() - 1; i >= 0; i = i - 1 {
     if env[i].0 == name && env[i].1 == ty {
       return env.length() - 1 - i
@@ -1315,7 +1315,7 @@ pub fn import_interface_text(
           let tname = p.parse_name()
           p.expect(Slash, "'/' in type declaration")
           let arity = p.parse_int64()
-          match (try Some(@kernel.get_type_arity(tname)) catch { _ => None }) {
+          match (Some(@kernel.get_type_arity(tname)) catch { _ => None }) {
             Some(existing) =>
               if existing != arity {
                 p.err(
@@ -1335,14 +1335,12 @@ pub fn import_interface_text(
           let cname = p.parse_name()
           p.expect(Colon, "':' in const declaration")
           let cty = p.parse_type()
-          match (try Some(@kernel.get_const_type(cname)) catch { _ => None }) {
+          match (Some(@kernel.get_const_type(cname)) catch { _ => None }) {
             Some(existing_ty) =>
               if types_are_variants(existing_ty, cty) {
                 reused_consts[cname] = true
               } else {
-                p.err(
-                  "conflicting redeclaration of constant '" + cname + "'",
-                )
+                p.err("conflicting redeclaration of constant '" + cname + "'")
               }
             None => @kernel.new_constant(cname, cty)
           }

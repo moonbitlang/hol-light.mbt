@@ -199,9 +199,7 @@ let unspaced_binops : Ref[List[String]] = Ref::{
 
 ///|
 /// Binary operators to print at the start of a line when breaking.
-let prebroken_binops : Ref[List[String]] = Ref::{
-  val: @list.singleton("==>"),
-}
+let prebroken_binops : Ref[List[String]] = Ref::{ val: @list.singleton("==>"), }
 
 ///|
 /// Force explicit indication of bound variables in set abstractions.
@@ -471,4 +469,3 @@ fn init {
     @pp.std_formatter.print_newline()
   }
 }
-

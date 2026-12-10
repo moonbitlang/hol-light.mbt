@@ -22,8 +22,12 @@ test "calc_int matches calc_int.ml" {
   // BEGIN generated theorem list
   log.attempt("REAL_ADD_AC", () => sthm(@calc_int.thm("REAL_ADD_AC")))
   log.attempt("REAL_ADD_RINV", () => sthm(@calc_int.thm("REAL_ADD_RINV")))
-  log.attempt("REAL_EQ_ADD_LCANCEL", () => sthm(@calc_int.thm("REAL_EQ_ADD_LCANCEL")))
-  log.attempt("REAL_EQ_ADD_RCANCEL", () => sthm(@calc_int.thm("REAL_EQ_ADD_RCANCEL")))
+  log.attempt("REAL_EQ_ADD_LCANCEL", () => {
+    sthm(@calc_int.thm("REAL_EQ_ADD_LCANCEL"))
+  })
+  log.attempt("REAL_EQ_ADD_RCANCEL", () => {
+    sthm(@calc_int.thm("REAL_EQ_ADD_RCANCEL"))
+  })
   log.attempt("REAL_MUL_RZERO", () => sthm(@calc_int.thm("REAL_MUL_RZERO")))
   log.attempt("REAL_MUL_LZERO", () => sthm(@calc_int.thm("REAL_MUL_LZERO")))
   log.attempt("REAL_NEG_NEG", () => sthm(@calc_int.thm("REAL_NEG_NEG")))

@@ -27,15 +27,23 @@ test "calc_rat matches calc_rat.ml" {
   log.attempt("RAT_LEMMA4", () => sthm(@calc_rat.thm("RAT_LEMMA4")))
   log.attempt("RAT_LEMMA5", () => sthm(@calc_rat.thm("RAT_LEMMA5")))
   log.attempt("REAL_LE_TRANS_LE", () => sthm(@calc_rat.thm("REAL_LE_TRANS_LE")))
-  log.attempt("REAL_LE_TRANS_LTE", () => sthm(@calc_rat.thm("REAL_LE_TRANS_LTE")))
+  log.attempt("REAL_LE_TRANS_LTE", () => {
+    sthm(@calc_rat.thm("REAL_LE_TRANS_LTE"))
+  })
   log.attempt("REAL_LE_TRANS_LT", () => sthm(@calc_rat.thm("REAL_LE_TRANS_LT")))
-  log.attempt("REAL_SHRINK_RANGE", () => sthm(@calc_rat.thm("REAL_SHRINK_RANGE")))
+  log.attempt("REAL_SHRINK_RANGE", () => {
+    sthm(@calc_rat.thm("REAL_SHRINK_RANGE"))
+  })
   log.attempt("REAL_SHRINK_LT", () => sthm(@calc_rat.thm("REAL_SHRINK_LT")))
   log.attempt("REAL_SHRINK_LE", () => sthm(@calc_rat.thm("REAL_SHRINK_LE")))
   log.attempt("REAL_SHRINK_EQ", () => sthm(@calc_rat.thm("REAL_SHRINK_EQ")))
-  log.attempt("REAL_SHRINK_GALOIS", () => sthm(@calc_rat.thm("REAL_SHRINK_GALOIS")))
+  log.attempt("REAL_SHRINK_GALOIS", () => {
+    sthm(@calc_rat.thm("REAL_SHRINK_GALOIS"))
+  })
   log.attempt("REAL_GROW_SHRINK", () => sthm(@calc_rat.thm("REAL_GROW_SHRINK")))
-  log.attempt("REAL_SHRINK_GROW_EQ", () => sthm(@calc_rat.thm("REAL_SHRINK_GROW_EQ")))
+  log.attempt("REAL_SHRINK_GROW_EQ", () => {
+    sthm(@calc_rat.thm("REAL_SHRINK_GROW_EQ"))
+  })
   log.attempt("REAL_SHRINK_GROW", () => sthm(@calc_rat.thm("REAL_SHRINK_GROW")))
   // END generated theorem list
   let tm = @term_syntax.parse_term

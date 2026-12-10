@@ -44,7 +44,9 @@ test "realarith matches realarith.ml" {
   log.attempt("REAL_LE_SQUARE", () => sthm(@realarith.thm("REAL_LE_SQUARE")))
   log.attempt("REAL_MUL_RID", () => sthm(@realarith.thm("REAL_MUL_RID")))
   log.attempt("REAL_POW_2", () => sthm(@realarith.thm("REAL_POW_2")))
-  log.attempt("REAL_POLY_CLAUSES", () => sthm(@realarith.thm("REAL_POLY_CLAUSES")))
+  log.attempt("REAL_POLY_CLAUSES", () => {
+    sthm(@realarith.thm("REAL_POLY_CLAUSES"))
+  })
   log.attempt("REAL_POLY_NEG_CLAUSES", () => {
     sthm(@realarith.thm("REAL_POLY_NEG_CLAUSES"))
   })

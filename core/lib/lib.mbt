@@ -536,7 +536,11 @@ pub fn[A] filter(
       let k2 = p(x2)
       let k1 = p(x1)
       if k2 {
-        if k1 { l } else { t1 }
+        if k1 {
+          l
+        } else {
+          t1
+        }
       } else if k1 {
         @list.singleton(x1)
       } else {
@@ -578,7 +582,11 @@ pub fn[A] partition(
   match l {
     Empty => (Default::default(), Default::default())
     More(x, tail=Empty) =>
-      if p(x) { (l, Default::default()) } else { (Default::default(), l) }
+      if p(x) {
+        (l, Default::default())
+      } else {
+        (Default::default(), l)
+      }
     _ => {
       let suf = suffixes(l)
       let elems = l.to_array()

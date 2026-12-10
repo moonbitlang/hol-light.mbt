@@ -101,9 +101,13 @@ test "int matches int.ml" {
   log.attempt("INT_DIFFSQ", () => sthm(@int.thm("INT_DIFFSQ")))
   log.attempt("INT_ENTIRE", () => sthm(@int.thm("INT_ENTIRE")))
   log.attempt("INT_EQ_ADD_LCANCEL", () => sthm(@int.thm("INT_EQ_ADD_LCANCEL")))
-  log.attempt("INT_EQ_ADD_LCANCEL_0", () => sthm(@int.thm("INT_EQ_ADD_LCANCEL_0")))
+  log.attempt("INT_EQ_ADD_LCANCEL_0", () => {
+    sthm(@int.thm("INT_EQ_ADD_LCANCEL_0"))
+  })
   log.attempt("INT_EQ_ADD_RCANCEL", () => sthm(@int.thm("INT_EQ_ADD_RCANCEL")))
-  log.attempt("INT_EQ_ADD_RCANCEL_0", () => sthm(@int.thm("INT_EQ_ADD_RCANCEL_0")))
+  log.attempt("INT_EQ_ADD_RCANCEL_0", () => {
+    sthm(@int.thm("INT_EQ_ADD_RCANCEL_0"))
+  })
   log.attempt("INT_EQ_IMP_LE", () => sthm(@int.thm("INT_EQ_IMP_LE")))
   log.attempt("INT_EQ_LCANCEL_IMP", () => sthm(@int.thm("INT_EQ_LCANCEL_IMP")))
   log.attempt("INT_EQ_MUL_LCANCEL", () => sthm(@int.thm("INT_EQ_MUL_LCANCEL")))
@@ -260,7 +264,9 @@ test "int matches int.ml" {
   log.attempt("INT_OF_NUM_MUL", () => sthm(@int.thm("INT_OF_NUM_MUL")))
   log.attempt("INT_OF_NUM_POW", () => sthm(@int.thm("INT_OF_NUM_POW")))
   log.attempt("INT_OF_NUM_SUB", () => sthm(@int.thm("INT_OF_NUM_SUB")))
-  log.attempt("INT_OF_NUM_SUB_CASES", () => sthm(@int.thm("INT_OF_NUM_SUB_CASES")))
+  log.attempt("INT_OF_NUM_SUB_CASES", () => {
+    sthm(@int.thm("INT_OF_NUM_SUB_CASES"))
+  })
   log.attempt("INT_OF_NUM_SUC", () => sthm(@int.thm("INT_OF_NUM_SUC")))
   log.attempt("INT_POS", () => sthm(@int.thm("INT_POS")))
   log.attempt("INT_POS_EQ_SQUARE", () => sthm(@int.thm("INT_POS_EQ_SQUARE")))
@@ -394,7 +400,9 @@ test "int matches int.ml" {
   log.attempt("INT_CONG_RREM", () => sthm(@int.thm("INT_CONG_RREM")))
   log.attempt("INT_REM_MOD_SELF", () => sthm(@int.thm("INT_REM_MOD_SELF")))
   log.attempt("INT_REM_REM_MUL", () => sthm(@int.thm("INT_REM_REM_MUL")))
-  log.attempt("INT_CONG_SOLVE_BOUNDS", () => sthm(@int.thm("INT_CONG_SOLVE_BOUNDS")))
+  log.attempt("INT_CONG_SOLVE_BOUNDS", () => {
+    sthm(@int.thm("INT_CONG_SOLVE_BOUNDS"))
+  })
   log.attempt("INT_NEG_REM", () => sthm(@int.thm("INT_NEG_REM")))
   log.attempt("INT_ADD_REM", () => sthm(@int.thm("INT_ADD_REM")))
   log.attempt("INT_SUB_REM", () => sthm(@int.thm("INT_SUB_REM")))
@@ -436,7 +444,9 @@ test "int matches int.ml" {
   log.attempt("INT_REM_2_DIVIDES", () => sthm(@int.thm("INT_REM_2_DIVIDES")))
   log.attempt("INT_REM_2_EXPAND", () => sthm(@int.thm("INT_REM_2_EXPAND")))
   log.attempt("INT_REM_2_NEG", () => sthm(@int.thm("INT_REM_2_NEG")))
-  log.attempt("INT_DIVIDES_DIV_SELF", () => sthm(@int.thm("INT_DIVIDES_DIV_SELF")))
+  log.attempt("INT_DIVIDES_DIV_SELF", () => {
+    sthm(@int.thm("INT_DIVIDES_DIV_SELF"))
+  })
   log.attempt("INT_DIV_BY_DIV", () => sthm(@int.thm("INT_DIV_BY_DIV")))
   log.attempt("INT_DIVIDES_DIV_DIVIDES", () => {
     sthm(@int.thm("INT_DIVIDES_DIV_DIVIDES"))

@@ -27,14 +27,22 @@ test "real matches real.ml" {
   log.attempt("REAL_OF_NUM_MIN", () => sthm(@real.thm("REAL_OF_NUM_MIN")))
   log.attempt("REAL_OF_NUM_SUC", () => sthm(@real.thm("REAL_OF_NUM_SUC")))
   log.attempt("REAL_OF_NUM_SUB", () => sthm(@real.thm("REAL_OF_NUM_SUB")))
-  log.attempt("REAL_OF_NUM_SUB_CASES", () => sthm(@real.thm("REAL_OF_NUM_SUB_CASES")))
-  log.attempt("REAL_OF_NUM_CLAUSES", () => sthm(@real.thm("REAL_OF_NUM_CLAUSES")))
+  log.attempt("REAL_OF_NUM_SUB_CASES", () => {
+    sthm(@real.thm("REAL_OF_NUM_SUB_CASES"))
+  })
+  log.attempt("REAL_OF_NUM_CLAUSES", () => {
+    sthm(@real.thm("REAL_OF_NUM_CLAUSES"))
+  })
   log.attempt("REAL_MUL_AC", () => sthm(@real.thm("REAL_MUL_AC")))
   log.attempt("REAL_ADD_RDISTRIB", () => sthm(@real.thm("REAL_ADD_RDISTRIB")))
   log.attempt("REAL_LT_LADD_IMP", () => sthm(@real.thm("REAL_LT_LADD_IMP")))
   log.attempt("REAL_LT_MUL", () => sthm(@real.thm("REAL_LT_MUL")))
-  log.attempt("REAL_EQ_ADD_LCANCEL_0", () => sthm(@real.thm("REAL_EQ_ADD_LCANCEL_0")))
-  log.attempt("REAL_EQ_ADD_RCANCEL_0", () => sthm(@real.thm("REAL_EQ_ADD_RCANCEL_0")))
+  log.attempt("REAL_EQ_ADD_LCANCEL_0", () => {
+    sthm(@real.thm("REAL_EQ_ADD_LCANCEL_0"))
+  })
+  log.attempt("REAL_EQ_ADD_RCANCEL_0", () => {
+    sthm(@real.thm("REAL_EQ_ADD_RCANCEL_0"))
+  })
   log.attempt("REAL_LNEG_UNIQ", () => sthm(@real.thm("REAL_LNEG_UNIQ")))
   log.attempt("REAL_RNEG_UNIQ", () => sthm(@real.thm("REAL_RNEG_UNIQ")))
   log.attempt("REAL_NEG_LMUL", () => sthm(@real.thm("REAL_NEG_LMUL")))
@@ -109,8 +117,12 @@ test "real matches real.ml" {
   log.attempt("REAL_ABS_0", () => sthm(@real.thm("REAL_ABS_0")))
   log.attempt("REAL_ABS_1", () => sthm(@real.thm("REAL_ABS_1")))
   log.attempt("REAL_ABS_TRIANGLE", () => sthm(@real.thm("REAL_ABS_TRIANGLE")))
-  log.attempt("REAL_ABS_TRIANGLE_LE", () => sthm(@real.thm("REAL_ABS_TRIANGLE_LE")))
-  log.attempt("REAL_ABS_TRIANGLE_LT", () => sthm(@real.thm("REAL_ABS_TRIANGLE_LT")))
+  log.attempt("REAL_ABS_TRIANGLE_LE", () => {
+    sthm(@real.thm("REAL_ABS_TRIANGLE_LE"))
+  })
+  log.attempt("REAL_ABS_TRIANGLE_LT", () => {
+    sthm(@real.thm("REAL_ABS_TRIANGLE_LT"))
+  })
   log.attempt("REAL_ABS_POS", () => sthm(@real.thm("REAL_ABS_POS")))
   log.attempt("REAL_ABS_SUB", () => sthm(@real.thm("REAL_ABS_SUB")))
   log.attempt("REAL_ABS_NZ", () => sthm(@real.thm("REAL_ABS_NZ")))
@@ -157,8 +169,12 @@ test "real matches real.ml" {
   log.attempt("REAL_LE_RMUL", () => sthm(@real.thm("REAL_LE_RMUL")))
   log.attempt("REAL_LT_LMUL", () => sthm(@real.thm("REAL_LT_LMUL")))
   log.attempt("REAL_LT_RMUL", () => sthm(@real.thm("REAL_LT_RMUL")))
-  log.attempt("REAL_EQ_MUL_LCANCEL", () => sthm(@real.thm("REAL_EQ_MUL_LCANCEL")))
-  log.attempt("REAL_EQ_MUL_RCANCEL", () => sthm(@real.thm("REAL_EQ_MUL_RCANCEL")))
+  log.attempt("REAL_EQ_MUL_LCANCEL", () => {
+    sthm(@real.thm("REAL_EQ_MUL_LCANCEL"))
+  })
+  log.attempt("REAL_EQ_MUL_RCANCEL", () => {
+    sthm(@real.thm("REAL_EQ_MUL_RCANCEL"))
+  })
   log.attempt("REAL_MUL_LINV_UNIQ", () => sthm(@real.thm("REAL_MUL_LINV_UNIQ")))
   log.attempt("REAL_MUL_RINV_UNIQ", () => sthm(@real.thm("REAL_MUL_RINV_UNIQ")))
   log.attempt("REAL_INV_INV", () => sthm(@real.thm("REAL_INV_INV")))
@@ -189,10 +205,18 @@ test "real matches real.ml" {
   log.attempt("REAL_POW_ADD", () => sthm(@real.thm("REAL_POW_ADD")))
   log.attempt("REAL_POW_NZ", () => sthm(@real.thm("REAL_POW_NZ")))
   log.attempt("REAL_POW_SUB", () => sthm(@real.thm("REAL_POW_SUB")))
-  log.attempt("REAL_LT_LCANCEL_IMP", () => sthm(@real.thm("REAL_LT_LCANCEL_IMP")))
-  log.attempt("REAL_LT_RCANCEL_IMP", () => sthm(@real.thm("REAL_LT_RCANCEL_IMP")))
-  log.attempt("REAL_LE_LCANCEL_IMP", () => sthm(@real.thm("REAL_LE_LCANCEL_IMP")))
-  log.attempt("REAL_LE_RCANCEL_IMP", () => sthm(@real.thm("REAL_LE_RCANCEL_IMP")))
+  log.attempt("REAL_LT_LCANCEL_IMP", () => {
+    sthm(@real.thm("REAL_LT_LCANCEL_IMP"))
+  })
+  log.attempt("REAL_LT_RCANCEL_IMP", () => {
+    sthm(@real.thm("REAL_LT_RCANCEL_IMP"))
+  })
+  log.attempt("REAL_LE_LCANCEL_IMP", () => {
+    sthm(@real.thm("REAL_LE_LCANCEL_IMP"))
+  })
+  log.attempt("REAL_LE_RCANCEL_IMP", () => {
+    sthm(@real.thm("REAL_LE_RCANCEL_IMP"))
+  })
   log.attempt("REAL_LE_RMUL_EQ", () => sthm(@real.thm("REAL_LE_RMUL_EQ")))
   log.attempt("REAL_LE_LMUL_EQ", () => sthm(@real.thm("REAL_LE_LMUL_EQ")))
   log.attempt("REAL_LT_RMUL_EQ", () => sthm(@real.thm("REAL_LT_RMUL_EQ")))
@@ -238,8 +262,12 @@ test "real matches real.ml" {
   log.attempt("REAL_POW_1_LT", () => sthm(@real.thm("REAL_POW_1_LT")))
   log.attempt("REAL_POW_MONO_LT", () => sthm(@real.thm("REAL_POW_MONO_LT")))
   log.attempt("REAL_POW_POW", () => sthm(@real.thm("REAL_POW_POW")))
-  log.attempt("REAL_EQ_RCANCEL_IMP", () => sthm(@real.thm("REAL_EQ_RCANCEL_IMP")))
-  log.attempt("REAL_EQ_LCANCEL_IMP", () => sthm(@real.thm("REAL_EQ_LCANCEL_IMP")))
+  log.attempt("REAL_EQ_RCANCEL_IMP", () => {
+    sthm(@real.thm("REAL_EQ_RCANCEL_IMP"))
+  })
+  log.attempt("REAL_EQ_LCANCEL_IMP", () => {
+    sthm(@real.thm("REAL_EQ_LCANCEL_IMP"))
+  })
   log.attempt("REAL_LT_DIV", () => sthm(@real.thm("REAL_LT_DIV")))
   log.attempt("REAL_LE_DIV", () => sthm(@real.thm("REAL_LE_DIV")))
   log.attempt("REAL_DIV_POW2", () => sthm(@real.thm("REAL_DIV_POW2")))
@@ -263,22 +291,42 @@ test "real matches real.ml" {
   log.attempt("REAL_POW_EQ_1", () => sthm(@real.thm("REAL_POW_EQ_1")))
   log.attempt("REAL_POW_LT2_ODD", () => sthm(@real.thm("REAL_POW_LT2_ODD")))
   log.attempt("REAL_POW_LE2_ODD", () => sthm(@real.thm("REAL_POW_LE2_ODD")))
-  log.attempt("REAL_POW_LT2_ODD_EQ", () => sthm(@real.thm("REAL_POW_LT2_ODD_EQ")))
-  log.attempt("REAL_POW_LE2_ODD_EQ", () => sthm(@real.thm("REAL_POW_LE2_ODD_EQ")))
+  log.attempt("REAL_POW_LT2_ODD_EQ", () => {
+    sthm(@real.thm("REAL_POW_LT2_ODD_EQ"))
+  })
+  log.attempt("REAL_POW_LE2_ODD_EQ", () => {
+    sthm(@real.thm("REAL_POW_LE2_ODD_EQ"))
+  })
   log.attempt("REAL_POW_EQ_ODD_EQ", () => sthm(@real.thm("REAL_POW_EQ_ODD_EQ")))
   log.attempt("REAL_POW_EQ_ODD", () => sthm(@real.thm("REAL_POW_EQ_ODD")))
   log.attempt("REAL_POW_EQ_EQ", () => sthm(@real.thm("REAL_POW_EQ_EQ")))
   log.attempt("REAL_EVENPOW_ABS", () => sthm(@real.thm("REAL_EVENPOW_ABS")))
   log.attempt("REAL_OF_NUM_MOD", () => sthm(@real.thm("REAL_OF_NUM_MOD")))
   log.attempt("REAL_OF_NUM_DIV", () => sthm(@real.thm("REAL_OF_NUM_DIV")))
-  log.attempt("REAL_CONVEX_BOUND2_LT", () => sthm(@real.thm("REAL_CONVEX_BOUND2_LT")))
-  log.attempt("REAL_CONVEX_BOUND2_LE", () => sthm(@real.thm("REAL_CONVEX_BOUND2_LE")))
-  log.attempt("REAL_CONVEX_BOUND_LT", () => sthm(@real.thm("REAL_CONVEX_BOUND_LT")))
-  log.attempt("REAL_CONVEX_BOUND_LE", () => sthm(@real.thm("REAL_CONVEX_BOUND_LE")))
-  log.attempt("REAL_CONVEX_BOUND_GT", () => sthm(@real.thm("REAL_CONVEX_BOUND_GT")))
-  log.attempt("REAL_CONVEX_BOUND_GE", () => sthm(@real.thm("REAL_CONVEX_BOUND_GE")))
-  log.attempt("REAL_CONVEX_BOUNDS_LE", () => sthm(@real.thm("REAL_CONVEX_BOUNDS_LE")))
-  log.attempt("REAL_CONVEX_BOUNDS_LT", () => sthm(@real.thm("REAL_CONVEX_BOUNDS_LT")))
+  log.attempt("REAL_CONVEX_BOUND2_LT", () => {
+    sthm(@real.thm("REAL_CONVEX_BOUND2_LT"))
+  })
+  log.attempt("REAL_CONVEX_BOUND2_LE", () => {
+    sthm(@real.thm("REAL_CONVEX_BOUND2_LE"))
+  })
+  log.attempt("REAL_CONVEX_BOUND_LT", () => {
+    sthm(@real.thm("REAL_CONVEX_BOUND_LT"))
+  })
+  log.attempt("REAL_CONVEX_BOUND_LE", () => {
+    sthm(@real.thm("REAL_CONVEX_BOUND_LE"))
+  })
+  log.attempt("REAL_CONVEX_BOUND_GT", () => {
+    sthm(@real.thm("REAL_CONVEX_BOUND_GT"))
+  })
+  log.attempt("REAL_CONVEX_BOUND_GE", () => {
+    sthm(@real.thm("REAL_CONVEX_BOUND_GE"))
+  })
+  log.attempt("REAL_CONVEX_BOUNDS_LE", () => {
+    sthm(@real.thm("REAL_CONVEX_BOUNDS_LE"))
+  })
+  log.attempt("REAL_CONVEX_BOUNDS_LT", () => {
+    sthm(@real.thm("REAL_CONVEX_BOUNDS_LT"))
+  })
   log.attempt("REAL_ARCH_SIMPLE", () => sthm(@real.thm("REAL_ARCH_SIMPLE")))
   log.attempt("REAL_ARCH_LT", () => sthm(@real.thm("REAL_ARCH_LT")))
   log.attempt("REAL_ARCH", () => sthm(@real.thm("REAL_ARCH")))
@@ -349,7 +397,9 @@ test "real matches real.ml" {
   log.attempt("REAL_RSQRT_LE", () => sthm(@real.thm("REAL_RSQRT_LE")))
   log.attempt("REAL_LSQRT_LE", () => sthm(@real.thm("REAL_LSQRT_LE")))
   log.attempt("REAL_SQRT_POW_2", () => sthm(@real.thm("REAL_SQRT_POW_2")))
-  log.attempt("REAL_ABS_LE_SQRT_POS", () => sthm(@real.thm("REAL_ABS_LE_SQRT_POS")))
+  log.attempt("REAL_ABS_LE_SQRT_POS", () => {
+    sthm(@real.thm("REAL_ABS_LE_SQRT_POS"))
+  })
   log.attempt("REAL_ABS_LE_SQRT", () => sthm(@real.thm("REAL_ABS_LE_SQRT")))
   // END generated theorem list
   let tm = @term_syntax.parse_term

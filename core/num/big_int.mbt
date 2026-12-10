@@ -92,4 +92,3 @@ pub fn power_int_positive_int(a : Int64, n : Int64) -> @bigint.BigInt raise {
   }
   r
 }
-

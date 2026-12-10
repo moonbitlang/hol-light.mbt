@@ -165,7 +165,10 @@ let conj_q : Cell[Term] = tm_cell("CONJ")
 /// `CONJ`: from `|- p` and `|- q` derive `|- p /\ q`.
 pub fn conj(th1 : Thm, th2 : Thm) -> Thm raise {
   let th = @kernel.inst_rule(
-    @list.cons((@kernel.concl(th1), conj_p.get()), @list.singleton((@kernel.concl(th2), conj_q.get()))),
+    @list.cons(
+      (@kernel.concl(th1), conj_p.get()),
+      @list.singleton((@kernel.concl(th2), conj_q.get())),
+    ),
     thm_store.get("CONJ"),
   )
   @kernel.eq_mp(@kernel.eq_mp(@kernel.deduct_antisym_rule(th1, th), th1), th2)
@@ -186,7 +189,10 @@ pub fn conjunct1(th : Thm) -> Thm raise {
       @kernel.deduct_antisym_rule(
         th,
         @kernel.inst_rule(
-          @list.cons((l, conjunct1_p.get()), @list.singleton((r, conjunct1_q.get()))),
+          @list.cons(
+            (l, conjunct1_p.get()),
+            @list.singleton((r, conjunct1_q.get())),
+          ),
           thm_store.get("CONJUNCT1"),
         ),
       ),
@@ -214,7 +220,10 @@ pub fn conjunct2(th : Thm) -> Thm raise {
       @kernel.deduct_antisym_rule(
         th,
         @kernel.inst_rule(
-          @list.cons((l, conjunct2_p.get()), @list.singleton((r, conjunct2_q.get()))),
+          @list.cons(
+            (l, conjunct2_p.get()),
+            @list.singleton((r, conjunct2_q.get())),
+          ),
           thm_store.get("CONJUNCT2"),
         ),
       ),
@@ -298,7 +307,10 @@ pub fn disch(a : Term, th : Thm) -> Thm raise {
   let th2 = conjunct1(@kernel.assume_rule(@kernel.concl(th1)))
   let th3 = @kernel.deduct_antisym_rule(th1, th2)
   let th4 = @kernel.inst_rule(
-    @list.cons((a, disch_p.get()), @list.singleton((@kernel.concl(th), disch_q.get()))),
+    @list.cons(
+      (a, disch_p.get()),
+      @list.singleton((@kernel.concl(th), disch_q.get())),
+    ),
     thm_store.get("DISCH"),
   )
   @kernel.eq_mp(th4, th3)
@@ -349,7 +361,10 @@ pub fn imp_antisym_rule(th1 : Thm, th2 : Thm) -> Thm raise {
   let (p1, q1) = @basics.dest_imp(@kernel.concl(th1))
   @kernel.eq_mp(
     @kernel.inst_rule(
-      @list.cons((p1, imp_antisym_p.get()), @list.singleton((q1, imp_antisym_q.get()))),
+      @list.cons(
+        (p1, imp_antisym_p.get()),
+        @list.singleton((q1, imp_antisym_q.get())),
+      ),
       thm_store.get("IMP_ANTISYM_RULE"),
     ),
     conj(th1, th2),
@@ -374,7 +389,10 @@ let eq_imp_q : Cell[Term] = tm_cell("EQ_IMP_RULE")
 /// `EQ_IMP_RULE`: from `|- p <=> q` derive `|- p ==> q` and `|- q ==> p`.
 pub fn eq_imp_rule(th : Thm) -> (Thm, Thm) raise {
   let (l, r) = dest_iff(@kernel.concl(th))
-  let theta = @list.cons((l, eq_imp_p.get()), @list.singleton((r, eq_imp_q.get())))
+  let theta = @list.cons(
+    (l, eq_imp_p.get()),
+    @list.singleton((r, eq_imp_q.get())),
+  )
   // The pair is evaluated right to left.
   let second = mp(@kernel.inst_rule(theta, thm_store.get("eq_imp_pth2")), th)
   (mp(@kernel.inst_rule(theta, thm_store.get("eq_imp_pth1")), th), second)
@@ -400,7 +418,13 @@ pub fn imp_trans(th1 : Thm, th2 : Thm) -> Thm raise {
   mp(
     mp(
       @kernel.inst_rule(
-        @list.cons((x, imp_trans_p.get()), @list.cons((y, imp_trans_q.get()), @list.singleton((z, imp_trans_r.get())))),
+        @list.cons(
+          (x, imp_trans_p.get()),
+          @list.cons(
+            (y, imp_trans_q.get()),
+            @list.singleton((z, imp_trans_r.get())),
+          ),
+        ),
         thm_store.get("IMP_TRANS"),
       ),
       th1,
@@ -627,7 +651,10 @@ pub fn choose_rule(v : Term, th1 : Thm, th2 : Thm) -> Thm raise {
     let th4 = gen(v, disch(cmb, mp(disch(pat, th2), th3)))
     let th5 = pinst(
       @list.singleton((@kernel.dest_var(v).1, @kernel.aty)),
-      @list.cons((abs, choose_p.get()), @list.singleton((@kernel.concl(th2), choose_q.get()))),
+      @list.cons(
+        (abs, choose_p.get()),
+        @list.singleton((@kernel.concl(th2), choose_q.get())),
+      ),
       thm_store.get("CHOOSE"),
     )
     mp(mp(th5, th4), th1)
@@ -675,7 +702,10 @@ pub fn disj1(th : Thm, tm : Term) -> Thm raise {
     @kernel.deduct_antisym_rule(
       th,
       @kernel.inst_rule(
-        @list.cons((@kernel.concl(th), disj1_p.get()), @list.singleton((tm, disj1_q.get()))),
+        @list.cons(
+          (@kernel.concl(th), disj1_p.get()),
+          @list.singleton((tm, disj1_q.get())),
+        ),
         thm_store.get("DISJ1"),
       ),
     ),
@@ -699,7 +729,10 @@ pub fn disj2(tm : Term, th : Thm) -> Thm raise {
     @kernel.deduct_antisym_rule(
       th,
       @kernel.inst_rule(
-        @list.cons((tm, disj2_p.get()), @list.singleton((@kernel.concl(th), disj2_q.get()))),
+        @list.cons(
+          (tm, disj2_p.get()),
+          @list.singleton((@kernel.concl(th), disj2_q.get())),
+        ),
         thm_store.get("DISJ2"),
       ),
     ),
@@ -730,7 +763,13 @@ pub fn disj_cases(th0 : Thm, th1 : Thm, th2 : Thm) -> Thm raise {
     }
     let (l, r) = @basics.dest_disj(@kernel.concl(th0))
     let th = @kernel.inst_rule(
-      @list.cons((l, disj_cases_p.get()), @list.cons((r, disj_cases_q.get()), @list.singleton((c1, disj_cases_r.get())))),
+      @list.cons(
+        (l, disj_cases_p.get()),
+        @list.cons(
+          (r, disj_cases_q.get()),
+          @list.singleton((c1, disj_cases_r.get())),
+        ),
+      ),
       thm_store.get("DISJ_CASES"),
     )
     // `PROVE_HYP (DISCH r th2) (PROVE_HYP (DISCH l th1) (EQ_MP ...))`:
@@ -974,11 +1013,17 @@ fn load_steps() -> Unit raise {
   )
   // `EQ_MP (SYM T_DEF) (REFL `\p:bool. p`)`: arguments right to left.
   let refl_id = @kernel.refl(@term_syntax.parse_term("(p : Bool) => p"))
-  thm_store.set("TRUTH", @kernel.eq_mp(@equal.sym(thm_store.get("T_DEF")), refl_id))
+  thm_store.set(
+    "TRUTH",
+    @kernel.eq_mp(@equal.sym(thm_store.get("T_DEF")), refl_id),
+  )
   let t = @term_syntax.parse_term("(t : Bool)")
   eqt_intro_t.set(t)
   {
-    let th1 = @kernel.deduct_antisym_rule(@kernel.assume_rule(t), thm_store.get("TRUTH"))
+    let th1 = @kernel.deduct_antisym_rule(
+      @kernel.assume_rule(t),
+      thm_store.get("TRUTH"),
+    )
     let th2 = eqt_elim(@kernel.assume_rule(@kernel.concl(th1)))
     thm_store.set("EQT_INTRO", @kernel.deduct_antisym_rule(th2, th1))
   }
@@ -1014,7 +1059,9 @@ fn load_steps() -> Unit raise {
       let r = eqt_intro(qth)
       let th1 = @kernel.mk_comb_rule(@equal.ap_term(f, eqt_intro(pth)), r)
       let th2 = @kernel.abs_rule(f, th1)
-      let th3 = @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(thm_store.get("AND_DEF"), p), qv))
+      let th3 = @equal.beta_rule(
+        @equal.ap_thm(@equal.ap_thm(thm_store.get("AND_DEF"), p), qv),
+      )
       @kernel.eq_mp(@equal.sym(th3), th2)
     }
     conj_p.set(p)
@@ -1056,13 +1103,17 @@ fn load_steps() -> Unit raise {
     let p = @term_syntax.parse_term("(p : Bool)")
     let qv = @term_syntax.parse_term("(q : Bool)")
     let pth = {
-      let th1 = @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(thm_store.get("IMP_DEF"), p), qv))
+      let th1 = @equal.beta_rule(
+        @equal.ap_thm(@equal.ap_thm(thm_store.get("IMP_DEF"), p), qv),
+      )
       let th2 = conj(@kernel.assume_rule(p), @kernel.assume_rule(qv))
       let th3 = conjunct1(@kernel.assume_rule(mk_conj(p, qv)))
       @kernel.eq_mp(@equal.sym(th1), @kernel.deduct_antisym_rule(th2, th3))
     }
     let qth = {
-      let th1 = @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(thm_store.get("IMP_DEF"), p), qv))
+      let th1 = @equal.beta_rule(
+        @equal.ap_thm(@equal.ap_thm(thm_store.get("IMP_DEF"), p), qv),
+      )
       let th2 = @kernel.eq_mp(th1, @kernel.assume_rule(mk_imp(p, qv)))
       conjunct2(@kernel.eq_mp(@equal.sym(th2), @kernel.assume_rule(p)))
     }
@@ -1078,7 +1129,9 @@ fn load_steps() -> Unit raise {
     thm_store.set(
       "DISCH",
       @equal.sym(
-        @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(thm_store.get("IMP_DEF"), p), qv)),
+        @equal.beta_rule(
+          @equal.ap_thm(@equal.ap_thm(thm_store.get("IMP_DEF"), p), qv),
+        ),
       ),
     )
   }
@@ -1163,7 +1216,10 @@ fn load_steps() -> Unit raise {
       @term_syntax.parse_term("forall((P : (A) -> Bool))"),
     )
     let th1 = @kernel.eq_mp(
-      @equal.ap_thm(thm_store.get("FORALL_DEF"), @term_syntax.parse_term("(P : (A) -> Bool)")),
+      @equal.ap_thm(
+        thm_store.get("FORALL_DEF"),
+        @term_syntax.parse_term("(P : (A) -> Bool)"),
+      ),
       a,
     )
     let xv = @term_syntax.parse_term("(x : A)")
@@ -1244,7 +1300,10 @@ fn load_steps() -> Unit raise {
     let p = @term_syntax.parse_term("(P : Bool)")
     let qv = @term_syntax.parse_term("(Q : Bool)")
     let th1 = rand_beta(
-      @equal.ap_thm(thm_store.get("OR_DEF"), @term_syntax.parse_term("(P : Bool)")),
+      @equal.ap_thm(
+        thm_store.get("OR_DEF"),
+        @term_syntax.parse_term("(P : Bool)"),
+      ),
     )
     let th2 = rand_beta(
       @equal.ap_thm(th1, @term_syntax.parse_term("(Q : Bool)")),
@@ -1285,7 +1344,10 @@ fn load_steps() -> Unit raise {
     let qv = @term_syntax.parse_term("(Q : Bool)")
     let r = @term_syntax.parse_term("(R : Bool)")
     let th1 = rand_beta(
-      @equal.ap_thm(thm_store.get("OR_DEF"), @term_syntax.parse_term("(P : Bool)")),
+      @equal.ap_thm(
+        thm_store.get("OR_DEF"),
+        @term_syntax.parse_term("(P : Bool)"),
+      ),
     )
     let th2 = rand_beta(
       @equal.ap_thm(th1, @term_syntax.parse_term("(Q : Bool)")),
@@ -1317,7 +1379,10 @@ fn load_steps() -> Unit raise {
   {
     let p = @term_syntax.parse_term("(P : Bool)")
     not_elim_p.set(p)
-    thm_store.set("NOT_ELIM", rand_beta(@equal.ap_thm(thm_store.get("NOT_DEF"), p)))
+    thm_store.set(
+      "NOT_ELIM",
+      rand_beta(@equal.ap_thm(thm_store.get("NOT_DEF"), p)),
+    )
   }
   {
     let p = @term_syntax.parse_term("(P : Bool)")

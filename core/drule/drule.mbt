@@ -734,7 +734,11 @@ pub fn term_unify(
   tm1 : Term,
   tm2 : Term,
 ) -> Instantiation raise {
-  (Default::default(), tu_unify(vars, tm1, tm2, Default::default()), Default::default())
+  (
+    Default::default(),
+    tu_unify(vars, tm1, tm2, Default::default()),
+    Default::default(),
+  )
 }
 
 // ---------------------------------------------------------------------------
