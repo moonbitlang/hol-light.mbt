@@ -149,6 +149,19 @@ let the_type_constants : Ref[@list.List[(String, Int64)]] = Ref::{
 }
 
 ///|
+let the_type_constants_map : Map[String, Int64] = { "bool": 0L, "fun": 2L }
+
+///|
+fn rebuild_type_constants_map() -> Unit {
+  the_type_constants_map.clear()
+  let mut cur = the_type_constants.val
+  while cur is More((k, v), tail=rest) {
+    the_type_constants_map[k] = v
+    cur = rest
+  }
+}
+
+///|
 /// All type constants with their arities (OCaml ints), most recent first.
 pub fn types() -> @list.List[(String, Int64)] {
   the_type_constants.val
@@ -157,19 +170,15 @@ pub fn types() -> @list.List[(String, Int64)] {
 ///|
 /// Arity of a type constant.
 pub fn get_type_arity(s : String) -> Int64 raise {
-  let mut cur = the_type_constants.val
-  while cur is More(entry, tail=rest) {
-    if entry.0 == s {
-      return entry.1
-    }
-    cur = rest
+  match the_type_constants_map.get(s) {
+    Some(arity) => arity
+    None => failwith("find")
   }
-  failwith("find")
 }
 
 ///|
 fn check_new_type(name : String) -> Unit raise {
-  if the_type_constants.val.any(entry => entry.0 == name) {
+  if the_type_constants_map.contains(name) {
     failwith("new_type: type " + name + " has already been declared")
   }
 }
@@ -179,6 +188,7 @@ fn check_new_type(name : String) -> Unit raise {
 pub fn new_type(name : String, arity : Int64) -> Unit raise {
   check_new_type(name)
   the_type_constants.val = the_type_constants.val.prepend((name, arity))
+  the_type_constants_map[name] = arity
 }
 
 ///|
@@ -300,6 +310,21 @@ let the_term_constants : Ref[@list.List[(String, HolType)]] = Ref::{
 }
 
 ///|
+let the_term_constants_map : Map[String, HolType] = {
+  "=": fun_ty(aty, fun_ty(aty, bool_ty)),
+}
+
+///|
+fn rebuild_term_constants_map() -> Unit {
+  the_term_constants_map.clear()
+  let mut cur = the_term_constants.val
+  while cur is More((k, v), tail=rest) {
+    the_term_constants_map[k] = v
+    cur = rest
+  }
+}
+
+///|
 /// All constants with their generic types, most recent first.
 pub fn constants() -> @list.List[(String, HolType)] {
   the_term_constants.val
@@ -308,19 +333,15 @@ pub fn constants() -> @list.List[(String, HolType)] {
 ///|
 /// Generic type of a constant.
 pub fn get_const_type(s : String) -> HolType raise {
-  let mut cur = the_term_constants.val
-  while cur is More(entry, tail=rest) {
-    if entry.0 == s {
-      return entry.1
-    }
-    cur = rest
+  match the_term_constants_map.get(s) {
+    Some(ty) => ty
+    None => failwith("find")
   }
-  failwith("find")
 }
 
 ///|
 fn check_new_constant(name : String) -> Unit raise {
-  if the_term_constants.val.any(entry => entry.0 == name) {
+  if the_term_constants_map.contains(name) {
     failwith("new_constant: constant " + name + " has already been declared")
   }
 }
@@ -330,6 +351,7 @@ fn check_new_constant(name : String) -> Unit raise {
 pub fn new_constant(name : String, ty : HolType) -> Unit raise {
   check_new_constant(name)
   the_term_constants.val = the_term_constants.val.prepend((name, ty))
+  the_term_constants_map[name] = ty
 }
 
 ///|
@@ -704,9 +726,24 @@ pub fn rand(tm : Term) -> Term raise {
 }
 
 ///|
+let eq_bool_tm : Term = Const("=", fun_ty(bool_ty, fun_ty(bool_ty, bool_ty)))
+
+///|
+fn safe_mk_eq_ty(ty : HolType, l : Term, r : Term) -> Term {
+  if physical_equal(ty, bool_ty) ||
+    (match ty {
+      Tyapp("bool", Empty) => true
+      _ => false
+    }) {
+    Comb(Comb(eq_bool_tm, l), r)
+  } else {
+    Comb(Comb(Const("=", fun_ty(ty, fun_ty(ty, bool_ty))), l), r)
+  }
+}
+
+///|
 fn safe_mk_eq(l : Term, r : Term) -> Term {
-  let ty = type_of(l)
-  Comb(Comb(Const("=", fun_ty(ty, fun_ty(ty, bool_ty))), l), r)
+  safe_mk_eq_ty(type_of(l), l, r)
 }
 
 ///|
@@ -958,10 +995,10 @@ pub fn mk_comb_rule(th1 : Thm, th2 : Thm) -> Thm raise {
   match (th1.concl, th2.concl) {
     (Comb(Comb(Const("=", _), l1), r1), Comb(Comb(Const("=", _), l2), r2)) =>
       match type_of(r1) {
-        Tyapp("fun", More(ty, tail=More(_, tail=Empty))) if ty == type_of(r2) =>
+        Tyapp("fun", More(ty, tail=More(rty, tail=Empty))) if ty == type_of(r2) =>
           {
             hyps: term_union(th1.hyps, th2.hyps),
-            concl: safe_mk_eq(Comb(l1, l2), Comb(r1, r2)),
+            concl: safe_mk_eq_ty(rty, Comb(l1, l2), Comb(r1, r2)),
           }
         _ => failwith("MK_COMB: types do not agree")
       }
@@ -973,9 +1010,16 @@ pub fn mk_comb_rule(th1 : Thm, th2 : Thm) -> Thm raise {
 /// `ABS`: `A |- l = r` gives `A |- (\v. l) = (\v. r)` if `v` is not free in `A`.
 pub fn abs_rule(v : Term, th : Thm) -> Thm raise {
   match (v, th.concl) {
-    (Var(_), Comb(Comb(Const("=", _), l), r)) if !th.hyps.any(h => {
-        vfree_in(v, h)
-      }) => { hyps: th.hyps, concl: safe_mk_eq(Abs(v, l), Abs(v, r)), }
+    (Var(_), Comb(Comb(Const("=", _), l), r)) => {
+      let mut cur = th.hyps
+      while cur is More(h, tail=rest) {
+        if vfree_in(v, h) {
+          failwith("ABS")
+        }
+        cur = rest
+      }
+      { hyps: th.hyps, concl: safe_mk_eq(Abs(v, l), Abs(v, r)), }
+    }
     _ => failwith("ABS")
   }
 }
@@ -1015,22 +1059,37 @@ pub fn eq_mp(th1 : Thm, th2 : Thm) -> Thm raise {
 pub fn deduct_antisym_rule(th1 : Thm, th2 : Thm) -> Thm {
   let asl1 = term_remove(th2.concl, th1.hyps)
   let asl2 = term_remove(th1.concl, th2.hyps)
-  { hyps: term_union(asl1, asl2), concl: safe_mk_eq(th1.concl, th2.concl), }
+  {
+    hyps: term_union(asl1, asl2),
+    concl: Comb(Comb(eq_bool_tm, th1.concl), th2.concl),
+  }
 }
 
 ///|
 /// `INST_TYPE`: Instantiate type variables throughout a theorem.
 pub fn inst_type(theta : @list.List[(HolType, HolType)], th : Thm) -> Thm {
-  {
-    hyps: term_image(t => inst(theta, t), th.hyps),
-    concl: inst(theta, th.concl),
+  if theta is Empty {
+    return th
   }
+  let hyps = if th.hyps is Empty {
+    th.hyps
+  } else {
+    term_image(t => inst(theta, t), th.hyps)
+  }
+  { hyps, concl: inst(theta, th.concl), }
 }
 
 ///|
 /// `INST`: Instantiate free variables throughout a theorem.
 pub fn inst_rule(theta : @list.List[(Term, Term)], th : Thm) -> Thm raise {
-  let hyps = term_image(t => vsubst(theta, t), th.hyps)
+  if theta is Empty {
+    return th
+  }
+  let hyps = if th.hyps is Empty {
+    th.hyps
+  } else {
+    term_image(t => vsubst(theta, t), th.hyps)
+  }
   { hyps, concl: vsubst(theta, th.concl), }
 }
 
@@ -1095,6 +1154,7 @@ pub fn new_basic_definition(tm : Term) -> Thm raise {
       let dth = { hyps: Default::default(), concl: safe_mk_eq(c, r), }
       // Publish only after every check has passed and the theorem exists.
       the_term_constants.val = the_term_constants.val.prepend((cname, ty))
+      the_term_constants_map[cname] = ty
       the_definitions.val = the_definitions.val.prepend(dth)
       dth
     }
@@ -1129,8 +1189,8 @@ pub fn new_basic_type_definition(
   repname : String,
   th : Thm,
 ) -> (Thm, Thm) raise {
-  let in_use = name => the_term_constants.val.any(e => e.0 == name)
-  if in_use(absname) || in_use(repname) {
+  if the_term_constants_map.contains(absname) ||
+    the_term_constants_map.contains(repname) {
     failwith("new_basic_type_definition: Constant(s) already in use")
   }
   if !th.hyps.is_empty() {
@@ -1170,11 +1230,13 @@ pub fn new_basic_type_definition(
     concl: safe_mk_eq(Comb(p, r), safe_mk_eq(Comb(rep, Comb(abs, r)), r)),
   }
   // Publish only after every check has passed and both theorems exist.
-  the_type_constants.val = the_type_constants.val.prepend(
-    (tyname, tyvars.length().to_int64()),
-  )
+  let ty_arity = tyvars.length().to_int64()
+  the_type_constants.val = the_type_constants.val.prepend((tyname, ty_arity))
+  the_type_constants_map[tyname] = ty_arity
   the_term_constants.val = the_term_constants.val
     .prepend((absname, absty))
     .prepend((repname, repty))
+  the_term_constants_map[absname] = absty
+  the_term_constants_map[repname] = repty
   (th1, th2)
 }
