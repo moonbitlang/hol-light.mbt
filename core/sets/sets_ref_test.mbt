@@ -92,8 +92,12 @@ test "sets matches sets.ml" {
   log.attempt("SING_SUBSET", () => sthm(@sets.thm("SING_SUBSET")))
   log.attempt("SUBSET_RESTRICT", () => sthm(@sets.thm("SUBSET_RESTRICT")))
   log.attempt("PSUBSET_TRANS", () => sthm(@sets.thm("PSUBSET_TRANS")))
-  log.attempt("PSUBSET_SUBSET_TRANS", () => sthm(@sets.thm("PSUBSET_SUBSET_TRANS")))
-  log.attempt("SUBSET_PSUBSET_TRANS", () => sthm(@sets.thm("SUBSET_PSUBSET_TRANS")))
+  log.attempt("PSUBSET_SUBSET_TRANS", () => {
+    sthm(@sets.thm("PSUBSET_SUBSET_TRANS"))
+  })
+  log.attempt("SUBSET_PSUBSET_TRANS", () => {
+    sthm(@sets.thm("SUBSET_PSUBSET_TRANS"))
+  })
   log.attempt("PSUBSET_IRREFL", () => sthm(@sets.thm("PSUBSET_IRREFL")))
   log.attempt("NOT_PSUBSET_EMPTY", () => sthm(@sets.thm("NOT_PSUBSET_EMPTY")))
   log.attempt("NOT_UNIV_PSUBSET", () => sthm(@sets.thm("NOT_UNIV_PSUBSET")))
@@ -111,10 +115,18 @@ test "sets matches sets.ml" {
   log.attempt("EMPTY_UNION", () => sthm(@sets.thm("EMPTY_UNION")))
   log.attempt("UNION_SUBSET", () => sthm(@sets.thm("UNION_SUBSET")))
   log.attempt("UNION_RESTRICT", () => sthm(@sets.thm("UNION_RESTRICT")))
-  log.attempt("FORALL_SUBSET_UNION", () => sthm(@sets.thm("FORALL_SUBSET_UNION")))
-  log.attempt("EXISTS_SUBSET_UNION", () => sthm(@sets.thm("EXISTS_SUBSET_UNION")))
-  log.attempt("FORALL_SUBSET_INSERT", () => sthm(@sets.thm("FORALL_SUBSET_INSERT")))
-  log.attempt("EXISTS_SUBSET_INSERT", () => sthm(@sets.thm("EXISTS_SUBSET_INSERT")))
+  log.attempt("FORALL_SUBSET_UNION", () => {
+    sthm(@sets.thm("FORALL_SUBSET_UNION"))
+  })
+  log.attempt("EXISTS_SUBSET_UNION", () => {
+    sthm(@sets.thm("EXISTS_SUBSET_UNION"))
+  })
+  log.attempt("FORALL_SUBSET_INSERT", () => {
+    sthm(@sets.thm("FORALL_SUBSET_INSERT"))
+  })
+  log.attempt("EXISTS_SUBSET_INSERT", () => {
+    sthm(@sets.thm("EXISTS_SUBSET_INSERT"))
+  })
   log.attempt("INTER_ASSOC", () => sthm(@sets.thm("INTER_ASSOC")))
   log.attempt("INTER_IDEMPOT", () => sthm(@sets.thm("INTER_IDEMPOT")))
   log.attempt("INTER_COMM", () => sthm(@sets.thm("INTER_COMM")))
@@ -131,7 +143,9 @@ test "sets matches sets.ml" {
   log.attempt("IN_DISJOINT", () => sthm(@sets.thm("IN_DISJOINT")))
   log.attempt("DISJOINT_SYM", () => sthm(@sets.thm("DISJOINT_SYM")))
   log.attempt("DISJOINT_EMPTY", () => sthm(@sets.thm("DISJOINT_EMPTY")))
-  log.attempt("DISJOINT_EMPTY_REFL", () => sthm(@sets.thm("DISJOINT_EMPTY_REFL")))
+  log.attempt("DISJOINT_EMPTY_REFL", () => {
+    sthm(@sets.thm("DISJOINT_EMPTY_REFL"))
+  })
   log.attempt("DISJOINT_UNION", () => sthm(@sets.thm("DISJOINT_UNION")))
   log.attempt("DISJOINT_SING", () => sthm(@sets.thm("DISJOINT_SING")))
   log.attempt("DIFF_EMPTY", () => sthm(@sets.thm("DIFF_EMPTY")))
@@ -168,13 +182,19 @@ test "sets matches sets.ml" {
   log.attempt("DELETE_COMM", () => sthm(@sets.thm("DELETE_COMM")))
   log.attempt("DELETE_SUBSET", () => sthm(@sets.thm("DELETE_SUBSET")))
   log.attempt("SUBSET_DELETE", () => sthm(@sets.thm("SUBSET_DELETE")))
-  log.attempt("SUBSET_INSERT_DELETE", () => sthm(@sets.thm("SUBSET_INSERT_DELETE")))
+  log.attempt("SUBSET_INSERT_DELETE", () => {
+    sthm(@sets.thm("SUBSET_INSERT_DELETE"))
+  })
   log.attempt("DIFF_INSERT", () => sthm(@sets.thm("DIFF_INSERT")))
-  log.attempt("PSUBSET_INSERT_SUBSET", () => sthm(@sets.thm("PSUBSET_INSERT_SUBSET")))
+  log.attempt("PSUBSET_INSERT_SUBSET", () => {
+    sthm(@sets.thm("PSUBSET_INSERT_SUBSET"))
+  })
   log.attempt("DELETE_INSERT", () => sthm(@sets.thm("DELETE_INSERT")))
   log.attempt("INSERT_DELETE", () => sthm(@sets.thm("INSERT_DELETE")))
   log.attempt("DELETE_INTER", () => sthm(@sets.thm("DELETE_INTER")))
-  log.attempt("DISJOINT_DELETE_SYM", () => sthm(@sets.thm("DISJOINT_DELETE_SYM")))
+  log.attempt("DISJOINT_DELETE_SYM", () => {
+    sthm(@sets.thm("DISJOINT_DELETE_SYM"))
+  })
   log.attempt("UNIONS_0", () => sthm(@sets.thm("UNIONS_0")))
   log.attempt("UNIONS_1", () => sthm(@sets.thm("UNIONS_1")))
   log.attempt("UNIONS_2", () => sthm(@sets.thm("UNIONS_2")))
@@ -190,18 +210,26 @@ test "sets matches sets.ml" {
   log.attempt("UNIONS_MONO", () => sthm(@sets.thm("UNIONS_MONO")))
   log.attempt("UNIONS_MONO_IMAGE", () => sthm(@sets.thm("UNIONS_MONO_IMAGE")))
   log.attempt("UNIONS_UNIV", () => sthm(@sets.thm("UNIONS_UNIV")))
-  log.attempt("UNIONS_INSERT_EMPTY", () => sthm(@sets.thm("UNIONS_INSERT_EMPTY")))
-  log.attempt("UNIONS_DELETE_EMPTY", () => sthm(@sets.thm("UNIONS_DELETE_EMPTY")))
+  log.attempt("UNIONS_INSERT_EMPTY", () => {
+    sthm(@sets.thm("UNIONS_INSERT_EMPTY"))
+  })
+  log.attempt("UNIONS_DELETE_EMPTY", () => {
+    sthm(@sets.thm("UNIONS_DELETE_EMPTY"))
+  })
   log.attempt("INTERS_0", () => sthm(@sets.thm("INTERS_0")))
   log.attempt("INTERS_1", () => sthm(@sets.thm("INTERS_1")))
   log.attempt("INTERS_2", () => sthm(@sets.thm("INTERS_2")))
   log.attempt("INTERS_INSERT", () => sthm(@sets.thm("INTERS_INSERT")))
   log.attempt("SUBSET_INTERS", () => sthm(@sets.thm("SUBSET_INTERS")))
   log.attempt("INTERS_SUBSET", () => sthm(@sets.thm("INTERS_SUBSET")))
-  log.attempt("INTERS_SUBSET_STRONG", () => sthm(@sets.thm("INTERS_SUBSET_STRONG")))
+  log.attempt("INTERS_SUBSET_STRONG", () => {
+    sthm(@sets.thm("INTERS_SUBSET_STRONG"))
+  })
   log.attempt("INTERS_ANTIMONO", () => sthm(@sets.thm("INTERS_ANTIMONO")))
   log.attempt("INTERS_EQ_UNIV", () => sthm(@sets.thm("INTERS_EQ_UNIV")))
-  log.attempt("INTERS_ANTIMONO_GEN", () => sthm(@sets.thm("INTERS_ANTIMONO_GEN")))
+  log.attempt("INTERS_ANTIMONO_GEN", () => {
+    sthm(@sets.thm("INTERS_ANTIMONO_GEN"))
+  })
   log.attempt("IMAGE_CLAUSES", () => sthm(@sets.thm("IMAGE_CLAUSES")))
   log.attempt("IMAGE_UNION", () => sthm(@sets.thm("IMAGE_UNION")))
   log.attempt("IMAGE_ID", () => sthm(@sets.thm("IMAGE_ID")))
@@ -212,7 +240,9 @@ test "sets matches sets.ml" {
   log.attempt("IMAGE_DIFF_INJ", () => sthm(@sets.thm("IMAGE_DIFF_INJ")))
   log.attempt("IMAGE_DIFF_INJ_ALT", () => sthm(@sets.thm("IMAGE_DIFF_INJ_ALT")))
   log.attempt("IMAGE_DELETE_INJ", () => sthm(@sets.thm("IMAGE_DELETE_INJ")))
-  log.attempt("IMAGE_DELETE_INJ_ALT", () => sthm(@sets.thm("IMAGE_DELETE_INJ_ALT")))
+  log.attempt("IMAGE_DELETE_INJ_ALT", () => {
+    sthm(@sets.thm("IMAGE_DELETE_INJ_ALT"))
+  })
   log.attempt("IMAGE_EQ_EMPTY", () => sthm(@sets.thm("IMAGE_EQ_EMPTY")))
   log.attempt("FORALL_IN_IMAGE_2", () => sthm(@sets.thm("FORALL_IN_IMAGE_2")))
   log.attempt("IMAGE_CONST", () => sthm(@sets.thm("IMAGE_CONST")))
@@ -220,7 +250,9 @@ test "sets matches sets.ml" {
   log.attempt("SIMPLE_IMAGE_GEN", () => sthm(@sets.thm("SIMPLE_IMAGE_GEN")))
   log.attempt("IMAGE_UNIONS", () => sthm(@sets.thm("IMAGE_UNIONS")))
   log.attempt("FUN_IN_IMAGE", () => sthm(@sets.thm("FUN_IN_IMAGE")))
-  log.attempt("SURJECTIVE_IMAGE_EQ", () => sthm(@sets.thm("SURJECTIVE_IMAGE_EQ")))
+  log.attempt("SURJECTIVE_IMAGE_EQ", () => {
+    sthm(@sets.thm("SURJECTIVE_IMAGE_EQ"))
+  })
   log.attempt("IMAGE_EQ", () => sthm(@sets.thm("IMAGE_EQ")))
   log.attempt("EMPTY_GSPEC", () => sthm(@sets.thm("EMPTY_GSPEC")))
   log.attempt("UNIV_GSPEC", () => sthm(@sets.thm("UNIV_GSPEC")))
@@ -240,7 +272,9 @@ test "sets matches sets.ml" {
   log.attempt("UNIONS_INTERS", () => sthm(@sets.thm("UNIONS_INTERS")))
   log.attempt("UNIONS_DIFF", () => sthm(@sets.thm("UNIONS_DIFF")))
   log.attempt("DIFF_UNIONS", () => sthm(@sets.thm("DIFF_UNIONS")))
-  log.attempt("DIFF_UNIONS_NONEMPTY", () => sthm(@sets.thm("DIFF_UNIONS_NONEMPTY")))
+  log.attempt("DIFF_UNIONS_NONEMPTY", () => {
+    sthm(@sets.thm("DIFF_UNIONS_NONEMPTY"))
+  })
   log.attempt("INTERS_OVER_UNIONS", () => sthm(@sets.thm("INTERS_OVER_UNIONS")))
   log.attempt("INTER_INTERS", () => sthm(@sets.thm("INTER_INTERS")))
   log.attempt("UNIONS_OVER_INTERS", () => sthm(@sets.thm("UNIONS_OVER_INTERS")))
@@ -248,7 +282,9 @@ test "sets matches sets.ml" {
   log.attempt("EXISTS_UNIQUE_UNIONS_INTERS", () => {
     sthm(@sets.thm("EXISTS_UNIQUE_UNIONS_INTERS"))
   })
-  log.attempt("IMAGE_INTERS_SUBSET", () => sthm(@sets.thm("IMAGE_INTERS_SUBSET")))
+  log.attempt("IMAGE_INTERS_SUBSET", () => {
+    sthm(@sets.thm("IMAGE_INTERS_SUBSET"))
+  })
   log.attempt("IMAGE_INTER_SUBSET", () => sthm(@sets.thm("IMAGE_INTER_SUBSET")))
   log.attempt("IMAGE_INTER_SATURATED_GEN", () => {
     sthm(@sets.thm("IMAGE_INTER_SATURATED_GEN"))
@@ -256,11 +292,15 @@ test "sets matches sets.ml" {
   log.attempt("IMAGE_INTERS_SATURATED_GEN", () => {
     sthm(@sets.thm("IMAGE_INTERS_SATURATED_GEN"))
   })
-  log.attempt("IMAGE_INTER_SATURATED", () => sthm(@sets.thm("IMAGE_INTER_SATURATED")))
+  log.attempt("IMAGE_INTER_SATURATED", () => {
+    sthm(@sets.thm("IMAGE_INTER_SATURATED"))
+  })
   log.attempt("IMAGE_INTERS_SATURATED", () => {
     sthm(@sets.thm("IMAGE_INTERS_SATURATED"))
   })
-  log.attempt("FINITE_INDUCT_STRONG", () => sthm(@sets.thm("FINITE_INDUCT_STRONG")))
+  log.attempt("FINITE_INDUCT_STRONG", () => {
+    sthm(@sets.thm("FINITE_INDUCT_STRONG"))
+  })
   log.attempt("INJECTIVE_ON_ALT", () => sthm(@sets.thm("INJECTIVE_ON_ALT")))
   log.attempt("INJECTIVE_ALT", () => sthm(@sets.thm("INJECTIVE_ALT")))
   log.attempt("SURJECTIVE_ON_RIGHT_INVERSE", () => {
@@ -284,16 +324,24 @@ test "sets matches sets.ml" {
   log.attempt("FUNCTION_FACTORS_LEFT_GEN", () => {
     sthm(@sets.thm("FUNCTION_FACTORS_LEFT_GEN"))
   })
-  log.attempt("FUNCTION_FACTORS_LEFT", () => sthm(@sets.thm("FUNCTION_FACTORS_LEFT")))
+  log.attempt("FUNCTION_FACTORS_LEFT", () => {
+    sthm(@sets.thm("FUNCTION_FACTORS_LEFT"))
+  })
   log.attempt("FUNCTION_FACTORS_RIGHT_GEN", () => {
     sthm(@sets.thm("FUNCTION_FACTORS_RIGHT_GEN"))
   })
   log.attempt("FUNCTION_FACTORS_RIGHT", () => {
     sthm(@sets.thm("FUNCTION_FACTORS_RIGHT"))
   })
-  log.attempt("SURJECTIVE_FORALL_THM", () => sthm(@sets.thm("SURJECTIVE_FORALL_THM")))
-  log.attempt("SURJECTIVE_EXISTS_THM", () => sthm(@sets.thm("SURJECTIVE_EXISTS_THM")))
-  log.attempt("SURJECTIVE_IMAGE_THM", () => sthm(@sets.thm("SURJECTIVE_IMAGE_THM")))
+  log.attempt("SURJECTIVE_FORALL_THM", () => {
+    sthm(@sets.thm("SURJECTIVE_FORALL_THM"))
+  })
+  log.attempt("SURJECTIVE_EXISTS_THM", () => {
+    sthm(@sets.thm("SURJECTIVE_EXISTS_THM"))
+  })
+  log.attempt("SURJECTIVE_IMAGE_THM", () => {
+    sthm(@sets.thm("SURJECTIVE_IMAGE_THM"))
+  })
   log.attempt("IMAGE_INJECTIVE_IMAGE_OF_SUBSET", () => {
     sthm(@sets.thm("IMAGE_INJECTIVE_IMAGE_OF_SUBSET"))
   })
@@ -307,8 +355,12 @@ test "sets matches sets.ml" {
   log.attempt("FINITE_SING", () => sthm(@sets.thm("FINITE_SING")))
   log.attempt("FINITE_DELETE_IMP", () => sthm(@sets.thm("FINITE_DELETE_IMP")))
   log.attempt("FINITE_DELETE", () => sthm(@sets.thm("FINITE_DELETE")))
-  log.attempt("FINITE_FINITE_UNIONS", () => sthm(@sets.thm("FINITE_FINITE_UNIONS")))
-  log.attempt("FINITE_IMAGE_EXPAND", () => sthm(@sets.thm("FINITE_IMAGE_EXPAND")))
+  log.attempt("FINITE_FINITE_UNIONS", () => {
+    sthm(@sets.thm("FINITE_FINITE_UNIONS"))
+  })
+  log.attempt("FINITE_IMAGE_EXPAND", () => {
+    sthm(@sets.thm("FINITE_IMAGE_EXPAND"))
+  })
   log.attempt("FINITE_IMAGE", () => sthm(@sets.thm("FINITE_IMAGE")))
   log.attempt("FINITE_IMAGE_INJ_GENERAL", () => {
     sthm(@sets.thm("FINITE_IMAGE_INJ_GENERAL"))
@@ -319,17 +371,25 @@ test "sets matches sets.ml" {
   log.attempt("FINITE_FINITE_PREIMAGE", () => {
     sthm(@sets.thm("FINITE_FINITE_PREIMAGE"))
   })
-  log.attempt("FINITE_IMAGE_INJ_EQ", () => sthm(@sets.thm("FINITE_IMAGE_INJ_EQ")))
+  log.attempt("FINITE_IMAGE_INJ_EQ", () => {
+    sthm(@sets.thm("FINITE_IMAGE_INJ_EQ"))
+  })
   log.attempt("FINITE_IMAGE_INJ", () => sthm(@sets.thm("FINITE_IMAGE_INJ")))
   log.attempt("FINITE_IMAGE_GEN", () => sthm(@sets.thm("FINITE_IMAGE_GEN")))
   log.attempt("INFINITE_IMAGE", () => sthm(@sets.thm("INFINITE_IMAGE")))
   log.attempt("INFINITE_IMAGE_INJ", () => sthm(@sets.thm("INFINITE_IMAGE_INJ")))
   log.attempt("INFINITE_NONEMPTY", () => sthm(@sets.thm("INFINITE_NONEMPTY")))
-  log.attempt("INFINITE_DIFF_FINITE", () => sthm(@sets.thm("INFINITE_DIFF_FINITE")))
+  log.attempt("INFINITE_DIFF_FINITE", () => {
+    sthm(@sets.thm("INFINITE_DIFF_FINITE"))
+  })
   log.attempt("SUBSET_IMAGE_INJ", () => sthm(@sets.thm("SUBSET_IMAGE_INJ")))
   log.attempt("SUBSET_IMAGE", () => sthm(@sets.thm("SUBSET_IMAGE")))
-  log.attempt("EXISTS_SUBSET_IMAGE", () => sthm(@sets.thm("EXISTS_SUBSET_IMAGE")))
-  log.attempt("FORALL_SUBSET_IMAGE", () => sthm(@sets.thm("FORALL_SUBSET_IMAGE")))
+  log.attempt("EXISTS_SUBSET_IMAGE", () => {
+    sthm(@sets.thm("EXISTS_SUBSET_IMAGE"))
+  })
+  log.attempt("FORALL_SUBSET_IMAGE", () => {
+    sthm(@sets.thm("FORALL_SUBSET_IMAGE"))
+  })
   log.attempt("EXISTS_SUBSET_IMAGE_INJ", () => {
     sthm(@sets.thm("EXISTS_SUBSET_IMAGE_INJ"))
   })
@@ -348,19 +408,27 @@ test "sets matches sets.ml" {
   log.attempt("FORALL_FINITE_SUBSET_IMAGE", () => {
     sthm(@sets.thm("FORALL_FINITE_SUBSET_IMAGE"))
   })
-  log.attempt("FINITE_SUBSET_IMAGE", () => sthm(@sets.thm("FINITE_SUBSET_IMAGE")))
+  log.attempt("FINITE_SUBSET_IMAGE", () => {
+    sthm(@sets.thm("FINITE_SUBSET_IMAGE"))
+  })
   log.attempt("FINITE_SUBSET_IMAGE_IMP", () => {
     sthm(@sets.thm("FINITE_SUBSET_IMAGE_IMP"))
   })
   log.attempt("FINITE_IMAGE_EQ", () => sthm(@sets.thm("FINITE_IMAGE_EQ")))
-  log.attempt("FINITE_IMAGE_EQ_INJ", () => sthm(@sets.thm("FINITE_IMAGE_EQ_INJ")))
+  log.attempt("FINITE_IMAGE_EQ_INJ", () => {
+    sthm(@sets.thm("FINITE_IMAGE_EQ_INJ"))
+  })
   log.attempt("FINITE_DIFF", () => sthm(@sets.thm("FINITE_DIFF")))
   log.attempt("INFINITE_SUPERSET", () => sthm(@sets.thm("INFINITE_SUPERSET")))
   log.attempt("FINITE_TRANSITIVITY_CHAIN", () => {
     sthm(@sets.thm("FINITE_TRANSITIVITY_CHAIN"))
   })
-  log.attempt("UNIONS_MAXIMAL_SETS", () => sthm(@sets.thm("UNIONS_MAXIMAL_SETS")))
-  log.attempt("FINITE_SUBSET_UNIONS", () => sthm(@sets.thm("FINITE_SUBSET_UNIONS")))
+  log.attempt("UNIONS_MAXIMAL_SETS", () => {
+    sthm(@sets.thm("UNIONS_MAXIMAL_SETS"))
+  })
+  log.attempt("FINITE_SUBSET_UNIONS", () => {
+    sthm(@sets.thm("FINITE_SUBSET_UNIONS"))
+  })
   log.attempt("UNIONS_IN_CHAIN", () => sthm(@sets.thm("UNIONS_IN_CHAIN")))
   log.attempt("INTERS_IN_CHAIN", () => sthm(@sets.thm("INTERS_IN_CHAIN")))
   log.attempt("FINITE_SUBSET_UNIONS_DIRECTED_EQ", () => {
@@ -375,11 +443,17 @@ test "sets matches sets.ml" {
   log.attempt("FINREC", () => sthm(@sets.thm("FINREC")))
   log.attempt("FINREC_1_LEMMA", () => sthm(@sets.thm("FINREC_1_LEMMA")))
   log.attempt("FINREC_SUC_LEMMA", () => sthm(@sets.thm("FINREC_SUC_LEMMA")))
-  log.attempt("FINREC_UNIQUE_LEMMA", () => sthm(@sets.thm("FINREC_UNIQUE_LEMMA")))
-  log.attempt("FINREC_EXISTS_LEMMA", () => sthm(@sets.thm("FINREC_EXISTS_LEMMA")))
+  log.attempt("FINREC_UNIQUE_LEMMA", () => {
+    sthm(@sets.thm("FINREC_UNIQUE_LEMMA"))
+  })
+  log.attempt("FINREC_EXISTS_LEMMA", () => {
+    sthm(@sets.thm("FINREC_EXISTS_LEMMA"))
+  })
   log.attempt("FINREC_FUN_LEMMA", () => sthm(@sets.thm("FINREC_FUN_LEMMA")))
   log.attempt("FINREC_FUN", () => sthm(@sets.thm("FINREC_FUN")))
-  log.attempt("SET_RECURSION_LEMMA", () => sthm(@sets.thm("SET_RECURSION_LEMMA")))
+  log.attempt("SET_RECURSION_LEMMA", () => {
+    sthm(@sets.thm("SET_RECURSION_LEMMA"))
+  })
   log.attempt("ITSET", () => sthm(@sets.thm("ITSET")))
   log.attempt("FINITE_RECURSION", () => sthm(@sets.thm("FINITE_RECURSION")))
   log.attempt("FINITE_RECURSION_DELETE", () => {
@@ -397,7 +471,9 @@ test "sets matches sets.ml" {
   log.attempt("CARD_LE_2", () => sthm(@sets.thm("CARD_LE_2")))
   log.attempt("CARD_LE_3", () => sthm(@sets.thm("CARD_LE_3")))
   log.attempt("CARD_LE_4", () => sthm(@sets.thm("CARD_LE_4")))
-  log.attempt("FINITE_INDUCT_DELETE", () => sthm(@sets.thm("FINITE_INDUCT_DELETE")))
+  log.attempt("FINITE_INDUCT_DELETE", () => {
+    sthm(@sets.thm("FINITE_INDUCT_DELETE"))
+  })
   log.attempt("HAS_SIZE", () => sthm(@sets.thm("HAS_SIZE")))
   log.attempt("HAS_SIZE_CARD", () => sthm(@sets.thm("HAS_SIZE_CARD")))
   log.attempt("HAS_SIZE_0", () => sthm(@sets.thm("HAS_SIZE_0")))
@@ -411,23 +487,33 @@ test "sets matches sets.ml" {
   log.attempt("CARD_SUBSET", () => sthm(@sets.thm("CARD_SUBSET")))
   log.attempt("CARD_SUBSET_LE", () => sthm(@sets.thm("CARD_SUBSET_LE")))
   log.attempt("SUBSET_CARD_EQ", () => sthm(@sets.thm("SUBSET_CARD_EQ")))
-  log.attempt("FINITE_CARD_LE_SUBSET", () => sthm(@sets.thm("FINITE_CARD_LE_SUBSET")))
+  log.attempt("FINITE_CARD_LE_SUBSET", () => {
+    sthm(@sets.thm("FINITE_CARD_LE_SUBSET"))
+  })
   log.attempt("CARD_PSUBSET", () => sthm(@sets.thm("CARD_PSUBSET")))
   log.attempt("CARD_PSUBSET_IMP", () => sthm(@sets.thm("CARD_PSUBSET_IMP")))
   log.attempt("CARD_PSUBSET_EQ", () => sthm(@sets.thm("CARD_PSUBSET_EQ")))
   log.attempt("CARD_UNION_LE", () => sthm(@sets.thm("CARD_UNION_LE")))
-  log.attempt("FINITE_CARD_LE_UNION", () => sthm(@sets.thm("FINITE_CARD_LE_UNION")))
+  log.attempt("FINITE_CARD_LE_UNION", () => {
+    sthm(@sets.thm("FINITE_CARD_LE_UNION"))
+  })
   log.attempt("CARD_UNIONS_LE", () => sthm(@sets.thm("CARD_UNIONS_LE")))
   log.attempt("CARD_UNION_GEN", () => sthm(@sets.thm("CARD_UNION_GEN")))
-  log.attempt("CARD_UNION_OVERLAP_EQ", () => sthm(@sets.thm("CARD_UNION_OVERLAP_EQ")))
+  log.attempt("CARD_UNION_OVERLAP_EQ", () => {
+    sthm(@sets.thm("CARD_UNION_OVERLAP_EQ"))
+  })
   log.attempt("CARD_UNION_OVERLAP", () => sthm(@sets.thm("CARD_UNION_OVERLAP")))
   log.attempt("CARD_IMAGE_INJ", () => sthm(@sets.thm("CARD_IMAGE_INJ")))
   log.attempt("HAS_SIZE_IMAGE_INJ", () => sthm(@sets.thm("HAS_SIZE_IMAGE_INJ")))
   log.attempt("CARD_IMAGE_LE", () => sthm(@sets.thm("CARD_IMAGE_LE")))
-  log.attempt("FINITE_CARD_LE_IMAGE", () => sthm(@sets.thm("FINITE_CARD_LE_IMAGE")))
+  log.attempt("FINITE_CARD_LE_IMAGE", () => {
+    sthm(@sets.thm("FINITE_CARD_LE_IMAGE"))
+  })
   log.attempt("CARD_IMAGE_INJ_EQ", () => sthm(@sets.thm("CARD_IMAGE_INJ_EQ")))
   log.attempt("CARD_SUBSET_IMAGE", () => sthm(@sets.thm("CARD_SUBSET_IMAGE")))
-  log.attempt("HAS_SIZE_IMAGE_INJ_EQ", () => sthm(@sets.thm("HAS_SIZE_IMAGE_INJ_EQ")))
+  log.attempt("HAS_SIZE_IMAGE_INJ_EQ", () => {
+    sthm(@sets.thm("HAS_SIZE_IMAGE_INJ_EQ"))
+  })
   log.attempt("CARD_IMAGE_EQ_INJ", () => sthm(@sets.thm("CARD_IMAGE_EQ_INJ")))
   log.attempt("EXISTS_SMALL_SUBSET_IMAGE_INJ", () => {
     sthm(@sets.thm("EXISTS_SMALL_SUBSET_IMAGE_INJ"))
@@ -443,11 +529,17 @@ test "sets matches sets.ml" {
   })
   log.attempt("CARD_IMAGE_LE2", () => sthm(@sets.thm("CARD_IMAGE_LE2")))
   log.attempt("CARD_IMAGE_LT2", () => sthm(@sets.thm("CARD_IMAGE_LT2")))
-  log.attempt("CHOOSE_SUBSET_STRONG", () => sthm(@sets.thm("CHOOSE_SUBSET_STRONG")))
+  log.attempt("CHOOSE_SUBSET_STRONG", () => {
+    sthm(@sets.thm("CHOOSE_SUBSET_STRONG"))
+  })
   log.attempt("CHOOSE_SUBSET_EQ", () => sthm(@sets.thm("CHOOSE_SUBSET_EQ")))
   log.attempt("CHOOSE_SUBSET", () => sthm(@sets.thm("CHOOSE_SUBSET")))
-  log.attempt("CHOOSE_SUBSET_BETWEEN", () => sthm(@sets.thm("CHOOSE_SUBSET_BETWEEN")))
-  log.attempt("CARD_LE_UNIONS_CHAIN", () => sthm(@sets.thm("CARD_LE_UNIONS_CHAIN")))
+  log.attempt("CHOOSE_SUBSET_BETWEEN", () => {
+    sthm(@sets.thm("CHOOSE_SUBSET_BETWEEN"))
+  })
+  log.attempt("CARD_LE_UNIONS_CHAIN", () => {
+    sthm(@sets.thm("CARD_LE_UNIONS_CHAIN"))
+  })
   log.attempt("CARD_LE_1", () => sthm(@sets.thm("CARD_LE_1")))
   log.attempt("INVOLUTION_EVEN_NOFIXPOINTS", () => {
     sthm(@sets.thm("INVOLUTION_EVEN_NOFIXPOINTS"))
@@ -476,7 +568,9 @@ test "sets matches sets.ml" {
   log.attempt("FINITE_CROSS_EQ", () => sthm(@sets.thm("FINITE_CROSS_EQ")))
   log.attempt("INFINITE_CROSS_EQ", () => sthm(@sets.thm("INFINITE_CROSS_EQ")))
   log.attempt("FINITE_CROSS_UNIV", () => sthm(@sets.thm("FINITE_CROSS_UNIV")))
-  log.attempt("INFINITE_CROSS_UNIV", () => sthm(@sets.thm("INFINITE_CROSS_UNIV")))
+  log.attempt("INFINITE_CROSS_UNIV", () => {
+    sthm(@sets.thm("INFINITE_CROSS_UNIV"))
+  })
   log.attempt("FINITE_UNIV_PAIR", () => sthm(@sets.thm("FINITE_UNIV_PAIR")))
   log.attempt("INFINITE_UNIV_PAIR", () => sthm(@sets.thm("INFINITE_UNIV_PAIR")))
   log.attempt("FORALL_IN_CROSS", () => sthm(@sets.thm("FORALL_IN_CROSS")))
@@ -491,9 +585,13 @@ test "sets matches sets.ml" {
   log.attempt("CROSS_UNION", () => sthm(@sets.thm("CROSS_UNION")))
   log.attempt("CROSS_DIFF", () => sthm(@sets.thm("CROSS_DIFF")))
   log.attempt("INTER_CROSS", () => sthm(@sets.thm("INTER_CROSS")))
-  log.attempt("CROSS_UNIONS_UNIONS", () => sthm(@sets.thm("CROSS_UNIONS_UNIONS")))
+  log.attempt("CROSS_UNIONS_UNIONS", () => {
+    sthm(@sets.thm("CROSS_UNIONS_UNIONS"))
+  })
   log.attempt("CROSS_UNIONS", () => sthm(@sets.thm("CROSS_UNIONS")))
-  log.attempt("CROSS_INTERS_INTERS", () => sthm(@sets.thm("CROSS_INTERS_INTERS")))
+  log.attempt("CROSS_INTERS_INTERS", () => {
+    sthm(@sets.thm("CROSS_INTERS_INTERS"))
+  })
   log.attempt("CROSS_INTERS", () => sthm(@sets.thm("CROSS_INTERS")))
   log.attempt("DISJOINT_CROSS", () => sthm(@sets.thm("DISJOINT_CROSS")))
   log.attempt("ARB", () => sthm(@sets.thm("ARB")))
@@ -507,14 +605,22 @@ test "sets matches sets.ml" {
   log.attempt("EXTENSIONAL_EQ", () => sthm(@sets.thm("EXTENSIONAL_EQ")))
   log.attempt("RESTRICTION", () => sthm(@sets.thm("RESTRICTION")))
   log.attempt("RESTRICTION_THM", () => sthm(@sets.thm("RESTRICTION_THM")))
-  log.attempt("RESTRICTION_DEFINED", () => sthm(@sets.thm("RESTRICTION_DEFINED")))
-  log.attempt("RESTRICTION_UNDEFINED", () => sthm(@sets.thm("RESTRICTION_UNDEFINED")))
+  log.attempt("RESTRICTION_DEFINED", () => {
+    sthm(@sets.thm("RESTRICTION_DEFINED"))
+  })
+  log.attempt("RESTRICTION_UNDEFINED", () => {
+    sthm(@sets.thm("RESTRICTION_UNDEFINED"))
+  })
   log.attempt("RESTRICTION_EQ", () => sthm(@sets.thm("RESTRICTION_EQ")))
   log.attempt("RESTRICTION_IN_EXTENSIONAL", () => {
     sthm(@sets.thm("RESTRICTION_IN_EXTENSIONAL"))
   })
-  log.attempt("RESTRICTION_EXTENSION", () => sthm(@sets.thm("RESTRICTION_EXTENSION")))
-  log.attempt("RESTRICTION_FIXPOINT", () => sthm(@sets.thm("RESTRICTION_FIXPOINT")))
+  log.attempt("RESTRICTION_EXTENSION", () => {
+    sthm(@sets.thm("RESTRICTION_EXTENSION"))
+  })
+  log.attempt("RESTRICTION_FIXPOINT", () => {
+    sthm(@sets.thm("RESTRICTION_FIXPOINT"))
+  })
   log.attempt("RESTRICTION_UNIV", () => sthm(@sets.thm("RESTRICTION_UNIV")))
   log.attempt("RESTRICTION_RESTRICTION", () => {
     sthm(@sets.thm("RESTRICTION_RESTRICTION"))
@@ -527,13 +633,17 @@ test "sets matches sets.ml" {
   log.attempt("RESTRICTION_COMPOSE_LEFT", () => {
     sthm(@sets.thm("RESTRICTION_COMPOSE_LEFT"))
   })
-  log.attempt("RESTRICTION_COMPOSE", () => sthm(@sets.thm("RESTRICTION_COMPOSE")))
+  log.attempt("RESTRICTION_COMPOSE", () => {
+    sthm(@sets.thm("RESTRICTION_COMPOSE"))
+  })
   log.attempt("RESTRICTION_UNIQUE", () => sthm(@sets.thm("RESTRICTION_UNIQUE")))
   log.attempt("RESTRICTION_UNIQUE_ALT", () => {
     sthm(@sets.thm("RESTRICTION_UNIQUE_ALT"))
   })
   log.attempt("cartesian_product", () => sthm(@sets.thm("cartesian_product")))
-  log.attempt("IN_CARTESIAN_PRODUCT", () => sthm(@sets.thm("IN_CARTESIAN_PRODUCT")))
+  log.attempt("IN_CARTESIAN_PRODUCT", () => {
+    sthm(@sets.thm("IN_CARTESIAN_PRODUCT"))
+  })
   log.attempt("CARTESIAN_PRODUCT", () => sthm(@sets.thm("CARTESIAN_PRODUCT")))
   log.attempt("RESTRICTION_IN_CARTESIAN_PRODUCT", () => {
     sthm(@sets.thm("RESTRICTION_IN_CARTESIAN_PRODUCT"))
@@ -556,7 +666,9 @@ test "sets matches sets.ml" {
   log.attempt("SUBSET_CARTESIAN_PRODUCT", () => {
     sthm(@sets.thm("SUBSET_CARTESIAN_PRODUCT"))
   })
-  log.attempt("CARTESIAN_PRODUCT_EQ", () => sthm(@sets.thm("CARTESIAN_PRODUCT_EQ")))
+  log.attempt("CARTESIAN_PRODUCT_EQ", () => {
+    sthm(@sets.thm("CARTESIAN_PRODUCT_EQ"))
+  })
   log.attempt("INTER_CARTESIAN_PRODUCT", () => {
     sthm(@sets.thm("INTER_CARTESIAN_PRODUCT"))
   })
@@ -587,13 +699,19 @@ test "sets matches sets.ml" {
   })
   log.attempt("IMAGE_PRODUCT_MAP", () => sthm(@sets.thm("IMAGE_PRODUCT_MAP")))
   log.attempt("disjoint_union", () => sthm(@sets.thm("disjoint_union")))
-  log.attempt("SUBSET_DISJOINT_UNION", () => sthm(@sets.thm("SUBSET_DISJOINT_UNION")))
+  log.attempt("SUBSET_DISJOINT_UNION", () => {
+    sthm(@sets.thm("SUBSET_DISJOINT_UNION"))
+  })
   log.attempt("DISJOINT_UNION_EQ", () => sthm(@sets.thm("DISJOINT_UNION_EQ")))
   log.attempt("SUBSET_DISJOINT_UNION_EXISTS", () => {
     sthm(@sets.thm("SUBSET_DISJOINT_UNION_EXISTS"))
   })
-  log.attempt("INTER_DISJOINT_UNION", () => sthm(@sets.thm("INTER_DISJOINT_UNION")))
-  log.attempt("UNION_DISJOINT_UNION", () => sthm(@sets.thm("UNION_DISJOINT_UNION")))
+  log.attempt("INTER_DISJOINT_UNION", () => {
+    sthm(@sets.thm("INTER_DISJOINT_UNION"))
+  })
+  log.attempt("UNION_DISJOINT_UNION", () => {
+    sthm(@sets.thm("UNION_DISJOINT_UNION"))
+  })
   log.attempt("DISJOINT_UNION_EQ_EMPTY", () => {
     sthm(@sets.thm("DISJOINT_UNION_EQ_EMPTY"))
   })
@@ -607,7 +725,9 @@ test "sets matches sets.ml" {
     sthm(@sets.thm("HAS_SIZE_FUNSPACE_UNIV"))
   })
   log.attempt("CARD_FUNSPACE_UNIV", () => sthm(@sets.thm("CARD_FUNSPACE_UNIV")))
-  log.attempt("FINITE_FUNSPACE_UNIV", () => sthm(@sets.thm("FINITE_FUNSPACE_UNIV")))
+  log.attempt("FINITE_FUNSPACE_UNIV", () => {
+    sthm(@sets.thm("FINITE_FUNSPACE_UNIV"))
+  })
   log.attempt("HAS_SIZE_BOOL", () => sthm(@sets.thm("HAS_SIZE_BOOL")))
   log.attempt("CARD_BOOL", () => sthm(@sets.thm("CARD_BOOL")))
   log.attempt("FINITE_BOOL", () => sthm(@sets.thm("FINITE_BOOL")))
@@ -619,9 +739,13 @@ test "sets matches sets.ml" {
     sthm(@sets.thm("FINITE_RESTRICTED_SUBSETS"))
   })
   log.attempt("FINITE_UNIONS", () => sthm(@sets.thm("FINITE_UNIONS")))
-  log.attempt("FINITE_CARD_LE_UNIONS", () => sthm(@sets.thm("FINITE_CARD_LE_UNIONS")))
+  log.attempt("FINITE_CARD_LE_UNIONS", () => {
+    sthm(@sets.thm("FINITE_CARD_LE_UNIONS"))
+  })
   log.attempt("POWERSET_CLAUSES", () => sthm(@sets.thm("POWERSET_CLAUSES")))
-  log.attempt("FINITE_IMAGE_INFINITE", () => sthm(@sets.thm("FINITE_IMAGE_INFINITE")))
+  log.attempt("FINITE_IMAGE_INFINITE", () => {
+    sthm(@sets.thm("FINITE_IMAGE_INFINITE"))
+  })
   log.attempt("FINITE_RESTRICTED_POWERSET", () => {
     sthm(@sets.thm("FINITE_RESTRICTED_POWERSET"))
   })
@@ -641,11 +765,15 @@ test "sets matches sets.ml" {
   log.attempt("num_INFINITE_EQ", () => sthm(@sets.thm("num_INFINITE_EQ")))
   log.attempt("num_INFINITE", () => sthm(@sets.thm("num_INFINITE")))
   log.attempt("string_INFINITE", () => sthm(@sets.thm("string_INFINITE")))
-  log.attempt("FINITE_REAL_INTERVAL", () => sthm(@sets.thm("FINITE_REAL_INTERVAL")))
+  log.attempt("FINITE_REAL_INTERVAL", () => {
+    sthm(@sets.thm("FINITE_REAL_INTERVAL"))
+  })
   log.attempt("real_INFINITE", () => sthm(@sets.thm("real_INFINITE")))
   log.attempt("HAS_SIZE_INDEX", () => sthm(@sets.thm("HAS_SIZE_INDEX")))
   log.attempt("INFINITE_ENUMERATE", () => sthm(@sets.thm("INFINITE_ENUMERATE")))
-  log.attempt("INFINITE_ENUMERATE_EQ", () => sthm(@sets.thm("INFINITE_ENUMERATE_EQ")))
+  log.attempt("INFINITE_ENUMERATE_EQ", () => {
+    sthm(@sets.thm("INFINITE_ENUMERATE_EQ"))
+  })
   log.attempt("INFINITE_ENUMERATE_SUBSET", () => {
     sthm(@sets.thm("INFINITE_ENUMERATE_SUBSET"))
   })
@@ -661,7 +789,9 @@ test "sets matches sets.ml" {
   log.attempt("IN_SET_OF_LIST", () => sthm(@sets.thm("IN_SET_OF_LIST")))
   log.attempt("SET_OF_LIST_APPEND", () => sthm(@sets.thm("SET_OF_LIST_APPEND")))
   log.attempt("SET_OF_LIST_MAP", () => sthm(@sets.thm("SET_OF_LIST_MAP")))
-  log.attempt("SET_OF_LIST_EQ_EMPTY", () => sthm(@sets.thm("SET_OF_LIST_EQ_EMPTY")))
+  log.attempt("SET_OF_LIST_EQ_EMPTY", () => {
+    sthm(@sets.thm("SET_OF_LIST_EQ_EMPTY"))
+  })
   log.attempt("LIST_OF_SET_EMPTY", () => sthm(@sets.thm("LIST_OF_SET_EMPTY")))
   log.attempt("LIST_OF_SET_SING", () => sthm(@sets.thm("LIST_OF_SET_SING")))
   log.attempt("pairwise", () => sthm(@sets.thm("pairwise")))
@@ -676,7 +806,9 @@ test "sets matches sets.ml" {
   })
   log.attempt("PAIRWISE_IMAGE", () => sthm(@sets.thm("PAIRWISE_IMAGE")))
   log.attempt("PAIRWISE_UNION", () => sthm(@sets.thm("PAIRWISE_UNION")))
-  log.attempt("PAIRWISE_CHAIN_UNIONS", () => sthm(@sets.thm("PAIRWISE_CHAIN_UNIONS")))
+  log.attempt("PAIRWISE_CHAIN_UNIONS", () => {
+    sthm(@sets.thm("PAIRWISE_CHAIN_UNIONS"))
+  })
   log.attempt("DIFF_UNIONS_PAIRWISE_DISJOINT", () => {
     sthm(@sets.thm("DIFF_UNIONS_PAIRWISE_DISJOINT"))
   })
@@ -689,15 +821,21 @@ test "sets matches sets.ml" {
   log.attempt("UNION_OF", () => sthm(@sets.thm("UNION_OF")))
   log.attempt("INTERSECTION_OF", () => sthm(@sets.thm("INTERSECTION_OF")))
   log.attempt("UNION_OF_INC", () => sthm(@sets.thm("UNION_OF_INC")))
-  log.attempt("INTERSECTION_OF_INC", () => sthm(@sets.thm("INTERSECTION_OF_INC")))
+  log.attempt("INTERSECTION_OF_INC", () => {
+    sthm(@sets.thm("INTERSECTION_OF_INC"))
+  })
   log.attempt("UNION_OF_MONO", () => sthm(@sets.thm("UNION_OF_MONO")))
-  log.attempt("INTERSECTION_OF_MONO", () => sthm(@sets.thm("INTERSECTION_OF_MONO")))
+  log.attempt("INTERSECTION_OF_MONO", () => {
+    sthm(@sets.thm("INTERSECTION_OF_MONO"))
+  })
   log.attempt("FORALL_UNION_OF", () => sthm(@sets.thm("FORALL_UNION_OF")))
   log.attempt("FORALL_INTERSECTION_OF", () => {
     sthm(@sets.thm("FORALL_INTERSECTION_OF"))
   })
   log.attempt("UNION_OF_EMPTY", () => sthm(@sets.thm("UNION_OF_EMPTY")))
-  log.attempt("INTERSECTION_OF_EMPTY", () => sthm(@sets.thm("INTERSECTION_OF_EMPTY")))
+  log.attempt("INTERSECTION_OF_EMPTY", () => {
+    sthm(@sets.thm("INTERSECTION_OF_EMPTY"))
+  })
   log.attempt("ARBITRARY", () => sthm(@sets.thm("ARBITRARY")))
   log.attempt("ARBITRARY_UNION_OF_ALT", () => {
     sthm(@sets.thm("ARBITRARY_UNION_OF_ALT"))
@@ -750,11 +888,15 @@ test "sets matches sets.ml" {
   log.attempt("ARBITRARY_INTERSECTION_OF_UNION", () => {
     sthm(@sets.thm("ARBITRARY_INTERSECTION_OF_UNION"))
   })
-  log.attempt("FINITE_UNION_OF_EMPTY", () => sthm(@sets.thm("FINITE_UNION_OF_EMPTY")))
+  log.attempt("FINITE_UNION_OF_EMPTY", () => {
+    sthm(@sets.thm("FINITE_UNION_OF_EMPTY"))
+  })
   log.attempt("FINITE_INTERSECTION_OF_EMPTY", () => {
     sthm(@sets.thm("FINITE_INTERSECTION_OF_EMPTY"))
   })
-  log.attempt("FINITE_UNION_OF_INC", () => sthm(@sets.thm("FINITE_UNION_OF_INC")))
+  log.attempt("FINITE_UNION_OF_INC", () => {
+    sthm(@sets.thm("FINITE_UNION_OF_INC"))
+  })
   log.attempt("FINITE_INTERSECTION_OF_INC", () => {
     sthm(@sets.thm("FINITE_INTERSECTION_OF_INC"))
   })
@@ -773,7 +915,9 @@ test "sets matches sets.ml" {
   log.attempt("FINITE_UNION_OF_UNIONS", () => {
     sthm(@sets.thm("FINITE_UNION_OF_UNIONS"))
   })
-  log.attempt("FINITE_UNION_OF_UNION", () => sthm(@sets.thm("FINITE_UNION_OF_UNION")))
+  log.attempt("FINITE_UNION_OF_UNION", () => {
+    sthm(@sets.thm("FINITE_UNION_OF_UNION"))
+  })
   log.attempt("FINITE_INTERSECTION_OF_INTERS", () => {
     sthm(@sets.thm("FINITE_INTERSECTION_OF_INTERS"))
   })
@@ -783,15 +927,21 @@ test "sets matches sets.ml" {
   log.attempt("FINITE_UNION_OF_INTER_EQ", () => {
     sthm(@sets.thm("FINITE_UNION_OF_INTER_EQ"))
   })
-  log.attempt("FINITE_UNION_OF_INTER", () => sthm(@sets.thm("FINITE_UNION_OF_INTER")))
+  log.attempt("FINITE_UNION_OF_INTER", () => {
+    sthm(@sets.thm("FINITE_UNION_OF_INTER"))
+  })
   log.attempt("FINITE_INTERSECTION_OF_UNION_EQ", () => {
     sthm(@sets.thm("FINITE_INTERSECTION_OF_UNION_EQ"))
   })
   log.attempt("FINITE_INTERSECTION_OF_UNION", () => {
     sthm(@sets.thm("FINITE_INTERSECTION_OF_UNION"))
   })
-  log.attempt("CARD_SET_OF_LIST_LE", () => sthm(@sets.thm("CARD_SET_OF_LIST_LE")))
-  log.attempt("HAS_SIZE_SET_OF_LIST", () => sthm(@sets.thm("HAS_SIZE_SET_OF_LIST")))
+  log.attempt("CARD_SET_OF_LIST_LE", () => {
+    sthm(@sets.thm("CARD_SET_OF_LIST_LE"))
+  })
+  log.attempt("HAS_SIZE_SET_OF_LIST", () => {
+    sthm(@sets.thm("HAS_SIZE_SET_OF_LIST"))
+  })
   log.attempt("SURJECTIVE_IFF_INJECTIVE_GEN", () => {
     sthm(@sets.thm("SURJECTIVE_IFF_INJECTIVE_GEN"))
   })
@@ -801,7 +951,9 @@ test "sets matches sets.ml" {
   log.attempt("IMAGE_IMP_INJECTIVE_GEN", () => {
     sthm(@sets.thm("IMAGE_IMP_INJECTIVE_GEN"))
   })
-  log.attempt("IMAGE_IMP_INJECTIVE", () => sthm(@sets.thm("IMAGE_IMP_INJECTIVE")))
+  log.attempt("IMAGE_IMP_INJECTIVE", () => {
+    sthm(@sets.thm("IMAGE_IMP_INJECTIVE"))
+  })
   log.attempt("HAS_SIZE_IMAGE_INJ_RESTRICT", () => {
     sthm(@sets.thm("HAS_SIZE_IMAGE_INJ_RESTRICT"))
   })
@@ -810,20 +962,28 @@ test "sets matches sets.ml" {
   log.attempt("EXISTS_IN_CLAUSES", () => sthm(@sets.thm("EXISTS_IN_CLAUSES")))
   log.attempt("INJECTIVE_ON_IMAGE", () => sthm(@sets.thm("INJECTIVE_ON_IMAGE")))
   log.attempt("INJECTIVE_IMAGE", () => sthm(@sets.thm("INJECTIVE_IMAGE")))
-  log.attempt("SURJECTIVE_ON_IMAGE", () => sthm(@sets.thm("SURJECTIVE_ON_IMAGE")))
+  log.attempt("SURJECTIVE_ON_IMAGE", () => {
+    sthm(@sets.thm("SURJECTIVE_ON_IMAGE"))
+  })
   log.attempt("SURJECTIVE_IMAGE", () => sthm(@sets.thm("SURJECTIVE_IMAGE")))
-  log.attempt("INJECTIVE_ON_PREIMAGE", () => sthm(@sets.thm("INJECTIVE_ON_PREIMAGE")))
+  log.attempt("INJECTIVE_ON_PREIMAGE", () => {
+    sthm(@sets.thm("INJECTIVE_ON_PREIMAGE"))
+  })
   log.attempt("SURJECTIVE_ON_PREIMAGE", () => {
     sthm(@sets.thm("SURJECTIVE_ON_PREIMAGE"))
   })
   log.attempt("INJECTIVE_PREIMAGE", () => sthm(@sets.thm("INJECTIVE_PREIMAGE")))
-  log.attempt("SURJECTIVE_PREIMAGE", () => sthm(@sets.thm("SURJECTIVE_PREIMAGE")))
+  log.attempt("SURJECTIVE_PREIMAGE", () => {
+    sthm(@sets.thm("SURJECTIVE_PREIMAGE"))
+  })
   log.attempt("CARD_EQ_BIJECTION", () => sthm(@sets.thm("CARD_EQ_BIJECTION")))
   log.attempt("CARD_EQ_BIJECTIONS", () => sthm(@sets.thm("CARD_EQ_BIJECTIONS")))
   log.attempt("CARD_EQ_BIJECTIONS_SPECIAL", () => {
     sthm(@sets.thm("CARD_EQ_BIJECTIONS_SPECIAL"))
   })
-  log.attempt("BIJECTIONS_HAS_SIZE", () => sthm(@sets.thm("BIJECTIONS_HAS_SIZE")))
+  log.attempt("BIJECTIONS_HAS_SIZE", () => {
+    sthm(@sets.thm("BIJECTIONS_HAS_SIZE"))
+  })
   log.attempt("BIJECTIONS_HAS_SIZE_EQ", () => {
     sthm(@sets.thm("BIJECTIONS_HAS_SIZE_EQ"))
   })

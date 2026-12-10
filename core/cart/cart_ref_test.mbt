@@ -33,13 +33,21 @@ test "cart matches cart.ml" {
   log.attempt("DIMINDEX_1", () => sthm(@cart.thm("DIMINDEX_1")))
   log.attempt("finite_image_tybij", () => sthm(@cart.thm("finite_image_tybij")))
   log.attempt("FINITE_IMAGE_IMAGE", () => sthm(@cart.thm("FINITE_IMAGE_IMAGE")))
-  log.attempt("HAS_SIZE_FINITE_IMAGE", () => sthm(@cart.thm("HAS_SIZE_FINITE_IMAGE")))
+  log.attempt("HAS_SIZE_FINITE_IMAGE", () => {
+    sthm(@cart.thm("HAS_SIZE_FINITE_IMAGE"))
+  })
   log.attempt("CARD_FINITE_IMAGE", () => sthm(@cart.thm("CARD_FINITE_IMAGE")))
-  log.attempt("FINITE_FINITE_IMAGE", () => sthm(@cart.thm("FINITE_FINITE_IMAGE")))
-  log.attempt("DIMINDEX_FINITE_IMAGE", () => sthm(@cart.thm("DIMINDEX_FINITE_IMAGE")))
+  log.attempt("FINITE_FINITE_IMAGE", () => {
+    sthm(@cart.thm("FINITE_FINITE_IMAGE"))
+  })
+  log.attempt("DIMINDEX_FINITE_IMAGE", () => {
+    sthm(@cart.thm("DIMINDEX_FINITE_IMAGE"))
+  })
   log.attempt("FINITE_INDEX_WORKS", () => sthm(@cart.thm("FINITE_INDEX_WORKS")))
   log.attempt("FINITE_INDEX_INJ", () => sthm(@cart.thm("FINITE_INDEX_INJ")))
-  log.attempt("FORALL_FINITE_INDEX", () => sthm(@cart.thm("FORALL_FINITE_INDEX")))
+  log.attempt("FORALL_FINITE_INDEX", () => {
+    sthm(@cart.thm("FORALL_FINITE_INDEX"))
+  })
   log.attempt("cart_tybij", () => sthm(@cart.thm("cart_tybij")))
   log.attempt("finite_index", () => sthm(@cart.thm("finite_index")))
   log.attempt("CART_EQ", () => sthm(@cart.thm("CART_EQ")))
@@ -47,7 +55,9 @@ test "cart matches cart.ml" {
   log.attempt("LAMBDA_BETA", () => sthm(@cart.thm("LAMBDA_BETA")))
   log.attempt("LAMBDA_UNIQUE", () => sthm(@cart.thm("LAMBDA_UNIQUE")))
   log.attempt("LAMBDA_ETA", () => sthm(@cart.thm("LAMBDA_ETA")))
-  log.attempt("FINITE_INDEX_INRANGE", () => sthm(@cart.thm("FINITE_INDEX_INRANGE")))
+  log.attempt("FINITE_INDEX_INRANGE", () => {
+    sthm(@cart.thm("FINITE_INDEX_INRANGE"))
+  })
   log.attempt("FINITE_INDEX_INRANGE_2", () => {
     sthm(@cart.thm("FINITE_INDEX_INRANGE_2"))
   })
@@ -60,7 +70,9 @@ test "cart matches cart.ml" {
   log.attempt("DIMINDEX_HAS_SIZE_FINITE_SUM", () => {
     sthm(@cart.thm("DIMINDEX_HAS_SIZE_FINITE_SUM"))
   })
-  log.attempt("DIMINDEX_FINITE_SUM", () => sthm(@cart.thm("DIMINDEX_FINITE_SUM")))
+  log.attempt("DIMINDEX_FINITE_SUM", () => {
+    sthm(@cart.thm("DIMINDEX_FINITE_SUM"))
+  })
   log.attempt("FSTCART_PASTECART", () => sthm(@cart.thm("FSTCART_PASTECART")))
   log.attempt("SNDCART_PASTECART", () => sthm(@cart.thm("SNDCART_PASTECART")))
   log.attempt("PASTECART_FST_SND", () => sthm(@cart.thm("PASTECART_FST_SND")))
@@ -70,19 +82,25 @@ test "cart matches cart.ml" {
   log.attempt("PASTECART_INJ", () => sthm(@cart.thm("PASTECART_INJ")))
   log.attempt("FSTCART_COMPONENT", () => sthm(@cart.thm("FSTCART_COMPONENT")))
   log.attempt("SNDCART_COMPONENT", () => sthm(@cart.thm("SNDCART_COMPONENT")))
-  log.attempt("PASTECART_COMPONENT", () => sthm(@cart.thm("PASTECART_COMPONENT")))
+  log.attempt("PASTECART_COMPONENT", () => {
+    sthm(@cart.thm("PASTECART_COMPONENT"))
+  })
   log.attempt("finite_diff_tybij", () => sthm(@cart.thm("finite_diff_tybij")))
   log.attempt("FINITE_DIFF_IMAGE", () => sthm(@cart.thm("FINITE_DIFF_IMAGE")))
   log.attempt("DIMINDEX_HAS_SIZE_FINITE_DIFF", () => {
     sthm(@cart.thm("DIMINDEX_HAS_SIZE_FINITE_DIFF"))
   })
-  log.attempt("DIMINDEX_FINITE_DIFF", () => sthm(@cart.thm("DIMINDEX_FINITE_DIFF")))
+  log.attempt("DIMINDEX_FINITE_DIFF", () => {
+    sthm(@cart.thm("DIMINDEX_FINITE_DIFF"))
+  })
   log.attempt("finite_prod_tybij", () => sthm(@cart.thm("finite_prod_tybij")))
   log.attempt("FINITE_PROD_IMAGE", () => sthm(@cart.thm("FINITE_PROD_IMAGE")))
   log.attempt("DIMINDEX_HAS_SIZE_FINITE_PROD", () => {
     sthm(@cart.thm("DIMINDEX_HAS_SIZE_FINITE_PROD"))
   })
-  log.attempt("DIMINDEX_FINITE_PROD", () => sthm(@cart.thm("DIMINDEX_FINITE_PROD")))
+  log.attempt("DIMINDEX_FINITE_PROD", () => {
+    sthm(@cart.thm("DIMINDEX_FINITE_PROD"))
+  })
   log.attempt("tybit0_INDUCT", () => sthm(@cart.thm("tybit0_INDUCT")))
   log.attempt("tybit0_RECURSION", () => sthm(@cart.thm("tybit0_RECURSION")))
   log.attempt("tybit1_INDUCT", () => sthm(@cart.thm("tybit1_INDUCT")))
@@ -107,11 +125,15 @@ test "cart matches cart.ml" {
   log.attempt("CARD_CART_UNIV", () => sthm(@cart.thm("CARD_CART_UNIV")))
   log.attempt("FINITE_CART_UNIV", () => sthm(@cart.thm("FINITE_CART_UNIV")))
   log.attempt("vector", () => sthm(@cart.thm("vector")))
-  log.attempt("IN_ELIM_PASTECART_THM", () => sthm(@cart.thm("IN_ELIM_PASTECART_THM")))
+  log.attempt("IN_ELIM_PASTECART_THM", () => {
+    sthm(@cart.thm("IN_ELIM_PASTECART_THM"))
+  })
   log.attempt("PCROSS", () => sthm(@cart.thm("PCROSS")))
   log.attempt("FORALL_IN_PCROSS", () => sthm(@cart.thm("FORALL_IN_PCROSS")))
   log.attempt("EXISTS_IN_PCROSS", () => sthm(@cart.thm("EXISTS_IN_PCROSS")))
-  log.attempt("PASTECART_IN_PCROSS", () => sthm(@cart.thm("PASTECART_IN_PCROSS")))
+  log.attempt("PASTECART_IN_PCROSS", () => {
+    sthm(@cart.thm("PASTECART_IN_PCROSS"))
+  })
   log.attempt("PCROSS_EQ_EMPTY", () => sthm(@cart.thm("PCROSS_EQ_EMPTY")))
   log.attempt("PCROSS_EMPTY", () => sthm(@cart.thm("PCROSS_EMPTY")))
   log.attempt("PCROSS_SING", () => sthm(@cart.thm("PCROSS_SING")))
@@ -122,15 +144,23 @@ test "cart matches cart.ml" {
   log.attempt("HAS_SIZE_PCROSS", () => sthm(@cart.thm("HAS_SIZE_PCROSS")))
   log.attempt("FINITE_PCROSS", () => sthm(@cart.thm("FINITE_PCROSS")))
   log.attempt("FINITE_PCROSS_EQ", () => sthm(@cart.thm("FINITE_PCROSS_EQ")))
-  log.attempt("IMAGE_FSTCART_PCROSS", () => sthm(@cart.thm("IMAGE_FSTCART_PCROSS")))
-  log.attempt("IMAGE_SNDCART_PCROSS", () => sthm(@cart.thm("IMAGE_SNDCART_PCROSS")))
+  log.attempt("IMAGE_FSTCART_PCROSS", () => {
+    sthm(@cart.thm("IMAGE_FSTCART_PCROSS"))
+  })
+  log.attempt("IMAGE_SNDCART_PCROSS", () => {
+    sthm(@cart.thm("IMAGE_SNDCART_PCROSS"))
+  })
   log.attempt("PCROSS_INTER", () => sthm(@cart.thm("PCROSS_INTER")))
   log.attempt("PCROSS_UNION", () => sthm(@cart.thm("PCROSS_UNION")))
   log.attempt("PCROSS_DIFF", () => sthm(@cart.thm("PCROSS_DIFF")))
   log.attempt("INTER_PCROSS", () => sthm(@cart.thm("INTER_PCROSS")))
-  log.attempt("PCROSS_UNIONS_UNIONS", () => sthm(@cart.thm("PCROSS_UNIONS_UNIONS")))
+  log.attempt("PCROSS_UNIONS_UNIONS", () => {
+    sthm(@cart.thm("PCROSS_UNIONS_UNIONS"))
+  })
   log.attempt("PCROSS_UNIONS", () => sthm(@cart.thm("PCROSS_UNIONS")))
-  log.attempt("PCROSS_INTERS_INTERS", () => sthm(@cart.thm("PCROSS_INTERS_INTERS")))
+  log.attempt("PCROSS_INTERS_INTERS", () => {
+    sthm(@cart.thm("PCROSS_INTERS_INTERS"))
+  })
   log.attempt("PCROSS_INTERS", () => sthm(@cart.thm("PCROSS_INTERS")))
   log.attempt("DISJOINT_PCROSS", () => sthm(@cart.thm("DISJOINT_PCROSS")))
   // END generated theorem list

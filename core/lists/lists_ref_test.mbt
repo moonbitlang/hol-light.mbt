@@ -120,7 +120,9 @@ test "lists matches lists.ml" {
   log.attempt("MAP_I", () => sthm(@lists.thm("MAP_I")))
   log.attempt("BUTLAST_CLAUSES", () => sthm(@lists.thm("BUTLAST_CLAUSES")))
   log.attempt("BUTLAST_APPEND", () => sthm(@lists.thm("BUTLAST_APPEND")))
-  log.attempt("APPEND_BUTLAST_LAST", () => sthm(@lists.thm("APPEND_BUTLAST_LAST")))
+  log.attempt("APPEND_BUTLAST_LAST", () => {
+    sthm(@lists.thm("APPEND_BUTLAST_LAST"))
+  })
   log.attempt("LAST_APPEND", () => sthm(@lists.thm("LAST_APPEND")))
   log.attempt("LENGTH_TL", () => sthm(@lists.thm("LENGTH_TL")))
   log.attempt("LAST_REVERSE", () => sthm(@lists.thm("LAST_REVERSE")))
@@ -138,15 +140,21 @@ test "lists matches lists.ml" {
   log.attempt("MEM_APPEND_DECOMPOSE_LEFT", () => {
     sthm(@lists.thm("MEM_APPEND_DECOMPOSE_LEFT"))
   })
-  log.attempt("MEM_APPEND_DECOMPOSE", () => sthm(@lists.thm("MEM_APPEND_DECOMPOSE")))
+  log.attempt("MEM_APPEND_DECOMPOSE", () => {
+    sthm(@lists.thm("MEM_APPEND_DECOMPOSE"))
+  })
   log.attempt("PAIRWISE_APPEND", () => sthm(@lists.thm("PAIRWISE_APPEND")))
   log.attempt("PAIRWISE_MAP", () => sthm(@lists.thm("PAIRWISE_MAP")))
   log.attempt("PAIRWISE_IMPLIES", () => sthm(@lists.thm("PAIRWISE_IMPLIES")))
-  log.attempt("PAIRWISE_TRANSITIVE", () => sthm(@lists.thm("PAIRWISE_TRANSITIVE")))
+  log.attempt("PAIRWISE_TRANSITIVE", () => {
+    sthm(@lists.thm("PAIRWISE_TRANSITIVE"))
+  })
   log.attempt("LENGTH_LIST_OF_SEQ", () => sthm(@lists.thm("LENGTH_LIST_OF_SEQ")))
   log.attempt("EL_LIST_OF_SEQ", () => sthm(@lists.thm("EL_LIST_OF_SEQ")))
   log.attempt("LIST_OF_SEQ_EQ_NIL", () => sthm(@lists.thm("LIST_OF_SEQ_EQ_NIL")))
-  log.attempt("LIST_OF_SEQ_EQ_SELF", () => sthm(@lists.thm("LIST_OF_SEQ_EQ_SELF")))
+  log.attempt("LIST_OF_SEQ_EQ_SELF", () => {
+    sthm(@lists.thm("LIST_OF_SEQ_EQ_SELF"))
+  })
   log.attempt("LENGTH_EQ_LIST_OF_SEQ", () => {
     sthm(@lists.thm("LENGTH_EQ_LIST_OF_SEQ"))
   })

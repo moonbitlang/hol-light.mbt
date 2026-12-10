@@ -41,14 +41,18 @@ test "iterate matches iterate.ml" {
   log.attempt("CARD_NUMSEG_1", () => sthm(@iterate.thm("CARD_NUMSEG_1")))
   log.attempt("HAS_SIZE_NUMSEG_1", () => sthm(@iterate.thm("HAS_SIZE_NUMSEG_1")))
   log.attempt("NUMSEG_CLAUSES", () => sthm(@iterate.thm("NUMSEG_CLAUSES")))
-  log.attempt("FINITE_INDEX_NUMSEG", () => sthm(@iterate.thm("FINITE_INDEX_NUMSEG")))
+  log.attempt("FINITE_INDEX_NUMSEG", () => {
+    sthm(@iterate.thm("FINITE_INDEX_NUMSEG"))
+  })
   log.attempt("FINITE_INDEX_NUMBERS", () => {
     sthm(@iterate.thm("FINITE_INDEX_NUMBERS"))
   })
   log.attempt("INTER_NUMSEG", () => sthm(@iterate.thm("INTER_NUMSEG")))
   log.attempt("DISJOINT_NUMSEG", () => sthm(@iterate.thm("DISJOINT_NUMSEG")))
   log.attempt("NUMSEG_ADD_SPLIT", () => sthm(@iterate.thm("NUMSEG_ADD_SPLIT")))
-  log.attempt("NUMSEG_OFFSET_IMAGE", () => sthm(@iterate.thm("NUMSEG_OFFSET_IMAGE")))
+  log.attempt("NUMSEG_OFFSET_IMAGE", () => {
+    sthm(@iterate.thm("NUMSEG_OFFSET_IMAGE"))
+  })
   log.attempt("SUBSET_NUMSEG", () => sthm(@iterate.thm("SUBSET_NUMSEG")))
   log.attempt("NUMSEG_LE", () => sthm(@iterate.thm("NUMSEG_LE")))
   log.attempt("NUMSEG_LT", () => sthm(@iterate.thm("NUMSEG_LT")))
@@ -73,7 +77,9 @@ test "iterate matches iterate.ml" {
   log.attempt("ITERATE_EXPAND_CASES", () => {
     sthm(@iterate.thm("ITERATE_EXPAND_CASES"))
   })
-  log.attempt("ITERATE_CLAUSES_GEN", () => sthm(@iterate.thm("ITERATE_CLAUSES_GEN")))
+  log.attempt("ITERATE_CLAUSES_GEN", () => {
+    sthm(@iterate.thm("ITERATE_CLAUSES_GEN"))
+  })
   log.attempt("ITERATE_CLAUSES", () => sthm(@iterate.thm("ITERATE_CLAUSES")))
   log.attempt("ITERATE_UNION", () => sthm(@iterate.thm("ITERATE_UNION")))
   log.attempt("ITERATE_UNION_GEN", () => sthm(@iterate.thm("ITERATE_UNION_GEN")))
@@ -82,7 +88,9 @@ test "iterate matches iterate.ml" {
   log.attempt("ITERATE_INCL_EXCL", () => sthm(@iterate.thm("ITERATE_INCL_EXCL")))
   log.attempt("ITERATE_CLOSED", () => sthm(@iterate.thm("ITERATE_CLOSED")))
   log.attempt("ITERATE_RELATED", () => sthm(@iterate.thm("ITERATE_RELATED")))
-  log.attempt("ITERATE_EQ_NEUTRAL", () => sthm(@iterate.thm("ITERATE_EQ_NEUTRAL")))
+  log.attempt("ITERATE_EQ_NEUTRAL", () => {
+    sthm(@iterate.thm("ITERATE_EQ_NEUTRAL"))
+  })
   log.attempt("ITERATE_SING", () => sthm(@iterate.thm("ITERATE_SING")))
   log.attempt("ITERATE_CLOSED_NONEMPTY", () => {
     sthm(@iterate.thm("ITERATE_CLOSED_NONEMPTY"))
@@ -101,7 +109,9 @@ test "iterate matches iterate.ml" {
   log.attempt("ITERATE_RESTRICT_SET", () => {
     sthm(@iterate.thm("ITERATE_RESTRICT_SET"))
   })
-  log.attempt("ITERATE_EQ_GENERAL", () => sthm(@iterate.thm("ITERATE_EQ_GENERAL")))
+  log.attempt("ITERATE_EQ_GENERAL", () => {
+    sthm(@iterate.thm("ITERATE_EQ_GENERAL"))
+  })
   log.attempt("ITERATE_EQ_GENERAL_INVERSES", () => {
     sthm(@iterate.thm("ITERATE_EQ_GENERAL_INVERSES"))
   })
@@ -135,7 +145,9 @@ test "iterate matches iterate.ml" {
   log.attempt("ITERATO_EXPAND_CASES", () => {
     sthm(@iterate.thm("ITERATO_EXPAND_CASES"))
   })
-  log.attempt("ITERATO_CLAUSES_GEN", () => sthm(@iterate.thm("ITERATO_CLAUSES_GEN")))
+  log.attempt("ITERATO_CLAUSES_GEN", () => {
+    sthm(@iterate.thm("ITERATO_CLAUSES_GEN"))
+  })
   log.attempt("ITERATO_CLAUSES", () => sthm(@iterate.thm("ITERATO_CLAUSES")))
   log.attempt("ITERATO_CLAUSES_EXISTS", () => {
     sthm(@iterate.thm("ITERATO_CLAUSES_EXISTS"))
@@ -205,18 +217,28 @@ test "iterate matches iterate.ml" {
   log.attempt("NSUM_UNION_EQ", () => sthm(@iterate.thm("NSUM_UNION_EQ")))
   log.attempt("NSUM_EQ_SUPERSET", () => sthm(@iterate.thm("NSUM_EQ_SUPERSET")))
   log.attempt("NSUM_RESTRICT_SET", () => sthm(@iterate.thm("NSUM_RESTRICT_SET")))
-  log.attempt("NSUM_NSUM_RESTRICT", () => sthm(@iterate.thm("NSUM_NSUM_RESTRICT")))
+  log.attempt("NSUM_NSUM_RESTRICT", () => {
+    sthm(@iterate.thm("NSUM_NSUM_RESTRICT"))
+  })
   log.attempt("CARD_EQ_NSUM", () => sthm(@iterate.thm("CARD_EQ_NSUM")))
-  log.attempt("NSUM_MULTICOUNT_GEN", () => sthm(@iterate.thm("NSUM_MULTICOUNT_GEN")))
+  log.attempt("NSUM_MULTICOUNT_GEN", () => {
+    sthm(@iterate.thm("NSUM_MULTICOUNT_GEN"))
+  })
   log.attempt("NSUM_MULTICOUNT", () => sthm(@iterate.thm("NSUM_MULTICOUNT")))
   log.attempt("NSUM_IMAGE_GEN", () => sthm(@iterate.thm("NSUM_IMAGE_GEN")))
   log.attempt("NSUM_GROUP", () => sthm(@iterate.thm("NSUM_GROUP")))
-  log.attempt("NSUM_GROUP_RELATION", () => sthm(@iterate.thm("NSUM_GROUP_RELATION")))
+  log.attempt("NSUM_GROUP_RELATION", () => {
+    sthm(@iterate.thm("NSUM_GROUP_RELATION"))
+  })
   log.attempt("NSUM_SUBSET", () => sthm(@iterate.thm("NSUM_SUBSET")))
-  log.attempt("NSUM_SUBSET_SIMPLE", () => sthm(@iterate.thm("NSUM_SUBSET_SIMPLE")))
+  log.attempt("NSUM_SUBSET_SIMPLE", () => {
+    sthm(@iterate.thm("NSUM_SUBSET_SIMPLE"))
+  })
   log.attempt("NSUM_LE_GEN", () => sthm(@iterate.thm("NSUM_LE_GEN")))
   log.attempt("NSUM_MUL_BOUND", () => sthm(@iterate.thm("NSUM_MUL_BOUND")))
-  log.attempt("NSUM_IMAGE_NONZERO", () => sthm(@iterate.thm("NSUM_IMAGE_NONZERO")))
+  log.attempt("NSUM_IMAGE_NONZERO", () => {
+    sthm(@iterate.thm("NSUM_IMAGE_NONZERO"))
+  })
   log.attempt("NSUM_BIJECTION", () => sthm(@iterate.thm("NSUM_BIJECTION")))
   log.attempt("NSUM_NSUM_PRODUCT", () => sthm(@iterate.thm("NSUM_NSUM_PRODUCT")))
   log.attempt("NSUM_EQ_GENERAL", () => sthm(@iterate.thm("NSUM_EQ_GENERAL")))
@@ -224,8 +246,12 @@ test "iterate matches iterate.ml" {
     sthm(@iterate.thm("NSUM_EQ_GENERAL_INVERSES"))
   })
   log.attempt("NSUM_INJECTION", () => sthm(@iterate.thm("NSUM_INJECTION")))
-  log.attempt("NSUM_UNION_NONZERO", () => sthm(@iterate.thm("NSUM_UNION_NONZERO")))
-  log.attempt("NSUM_UNIONS_NONZERO", () => sthm(@iterate.thm("NSUM_UNIONS_NONZERO")))
+  log.attempt("NSUM_UNION_NONZERO", () => {
+    sthm(@iterate.thm("NSUM_UNION_NONZERO"))
+  })
+  log.attempt("NSUM_UNIONS_NONZERO", () => {
+    sthm(@iterate.thm("NSUM_UNIONS_NONZERO"))
+  })
   log.attempt("NSUM_CASES", () => sthm(@iterate.thm("NSUM_CASES")))
   log.attempt("NSUM_CLOSED", () => sthm(@iterate.thm("NSUM_CLOSED")))
   log.attempt("NSUM_RELATED", () => sthm(@iterate.thm("NSUM_RELATED")))
@@ -245,7 +271,9 @@ test "iterate matches iterate.ml" {
   })
   log.attempt("NSUM_TRIV_NUMSEG", () => sthm(@iterate.thm("NSUM_TRIV_NUMSEG")))
   log.attempt("NSUM_SING_NUMSEG", () => sthm(@iterate.thm("NSUM_SING_NUMSEG")))
-  log.attempt("NSUM_CLAUSES_NUMSEG", () => sthm(@iterate.thm("NSUM_CLAUSES_NUMSEG")))
+  log.attempt("NSUM_CLAUSES_NUMSEG", () => {
+    sthm(@iterate.thm("NSUM_CLAUSES_NUMSEG"))
+  })
   log.attempt("NSUM_CLAUSES_NUMSEG_LT", () => {
     sthm(@iterate.thm("NSUM_CLAUSES_NUMSEG_LT"))
   })
@@ -257,11 +285,15 @@ test "iterate matches iterate.ml" {
   log.attempt("NSUM_OFFSET", () => sthm(@iterate.thm("NSUM_OFFSET")))
   log.attempt("NSUM_OFFSET_0", () => sthm(@iterate.thm("NSUM_OFFSET_0")))
   log.attempt("NSUM_CLAUSES_LEFT", () => sthm(@iterate.thm("NSUM_CLAUSES_LEFT")))
-  log.attempt("NSUM_CLAUSES_RIGHT", () => sthm(@iterate.thm("NSUM_CLAUSES_RIGHT")))
+  log.attempt("NSUM_CLAUSES_RIGHT", () => {
+    sthm(@iterate.thm("NSUM_CLAUSES_RIGHT"))
+  })
   log.attempt("NSUM_PAIR", () => sthm(@iterate.thm("NSUM_PAIR")))
   log.attempt("NSUM_REFLECT", () => sthm(@iterate.thm("NSUM_REFLECT")))
   log.attempt("MOD_NSUM_MOD", () => sthm(@iterate.thm("MOD_NSUM_MOD")))
-  log.attempt("MOD_NSUM_MOD_NUMSEG", () => sthm(@iterate.thm("MOD_NSUM_MOD_NUMSEG")))
+  log.attempt("MOD_NSUM_MOD_NUMSEG", () => {
+    sthm(@iterate.thm("MOD_NSUM_MOD_NUMSEG"))
+  })
   log.attempt("CONG_NSUM", () => sthm(@iterate.thm("CONG_NSUM")))
   log.attempt("CARD_UNIONS_IMAGE", () => sthm(@iterate.thm("CARD_UNIONS_IMAGE")))
   log.attempt("CARD_UNIONS", () => sthm(@iterate.thm("CARD_UNIONS")))
@@ -317,11 +349,15 @@ test "iterate matches iterate.ml" {
   log.attempt("SUM_RESTRICT_SET", () => sthm(@iterate.thm("SUM_RESTRICT_SET")))
   log.attempt("SUM_SUM_RESTRICT", () => sthm(@iterate.thm("SUM_SUM_RESTRICT")))
   log.attempt("CARD_EQ_SUM", () => sthm(@iterate.thm("CARD_EQ_SUM")))
-  log.attempt("SUM_MULTICOUNT_GEN", () => sthm(@iterate.thm("SUM_MULTICOUNT_GEN")))
+  log.attempt("SUM_MULTICOUNT_GEN", () => {
+    sthm(@iterate.thm("SUM_MULTICOUNT_GEN"))
+  })
   log.attempt("SUM_MULTICOUNT", () => sthm(@iterate.thm("SUM_MULTICOUNT")))
   log.attempt("SUM_IMAGE_GEN", () => sthm(@iterate.thm("SUM_IMAGE_GEN")))
   log.attempt("SUM_GROUP", () => sthm(@iterate.thm("SUM_GROUP")))
-  log.attempt("SUM_GROUP_RELATION", () => sthm(@iterate.thm("SUM_GROUP_RELATION")))
+  log.attempt("SUM_GROUP_RELATION", () => {
+    sthm(@iterate.thm("SUM_GROUP_RELATION"))
+  })
   log.attempt("REAL_OF_NUM_SUM", () => sthm(@iterate.thm("REAL_OF_NUM_SUM")))
   log.attempt("SUM_SUBSET", () => sthm(@iterate.thm("SUM_SUBSET")))
   log.attempt("SUM_SUBSET_SIMPLE", () => sthm(@iterate.thm("SUM_SUBSET_SIMPLE")))
@@ -335,18 +371,24 @@ test "iterate matches iterate.ml" {
   })
   log.attempt("SUM_INJECTION", () => sthm(@iterate.thm("SUM_INJECTION")))
   log.attempt("SUM_UNION_NONZERO", () => sthm(@iterate.thm("SUM_UNION_NONZERO")))
-  log.attempt("SUM_UNIONS_NONZERO", () => sthm(@iterate.thm("SUM_UNIONS_NONZERO")))
+  log.attempt("SUM_UNIONS_NONZERO", () => {
+    sthm(@iterate.thm("SUM_UNIONS_NONZERO"))
+  })
   log.attempt("SUM_CASES", () => sthm(@iterate.thm("SUM_CASES")))
   log.attempt("SUM_CASES_1", () => sthm(@iterate.thm("SUM_CASES_1")))
   log.attempt("SUM_LE_INCLUDED", () => sthm(@iterate.thm("SUM_LE_INCLUDED")))
   log.attempt("SUM_IMAGE_LE", () => sthm(@iterate.thm("SUM_IMAGE_LE")))
   log.attempt("SUM_CLOSED", () => sthm(@iterate.thm("SUM_CLOSED")))
   log.attempt("SUM_RELATED", () => sthm(@iterate.thm("SUM_RELATED")))
-  log.attempt("SUM_CLOSED_NONEMPTY", () => sthm(@iterate.thm("SUM_CLOSED_NONEMPTY")))
+  log.attempt("SUM_CLOSED_NONEMPTY", () => {
+    sthm(@iterate.thm("SUM_CLOSED_NONEMPTY"))
+  })
   log.attempt("SUM_RELATED_NONEMPTY", () => {
     sthm(@iterate.thm("SUM_RELATED_NONEMPTY"))
   })
-  log.attempt("REAL_OF_NUM_SUM_GEN", () => sthm(@iterate.thm("REAL_OF_NUM_SUM_GEN")))
+  log.attempt("REAL_OF_NUM_SUM_GEN", () => {
+    sthm(@iterate.thm("REAL_OF_NUM_SUM_GEN"))
+  })
   log.attempt("SUM_ADD_NUMSEG", () => sthm(@iterate.thm("SUM_ADD_NUMSEG")))
   log.attempt("SUM_SUB_NUMSEG", () => sthm(@iterate.thm("SUM_SUB_NUMSEG")))
   log.attempt("SUM_LE_NUMSEG", () => sthm(@iterate.thm("SUM_LE_NUMSEG")))
@@ -356,9 +398,13 @@ test "iterate matches iterate.ml" {
   log.attempt("SUM_EQ_0_NUMSEG", () => sthm(@iterate.thm("SUM_EQ_0_NUMSEG")))
   log.attempt("SUM_TRIV_NUMSEG", () => sthm(@iterate.thm("SUM_TRIV_NUMSEG")))
   log.attempt("SUM_POS_LE_NUMSEG", () => sthm(@iterate.thm("SUM_POS_LE_NUMSEG")))
-  log.attempt("SUM_POS_EQ_0_NUMSEG", () => sthm(@iterate.thm("SUM_POS_EQ_0_NUMSEG")))
+  log.attempt("SUM_POS_EQ_0_NUMSEG", () => {
+    sthm(@iterate.thm("SUM_POS_EQ_0_NUMSEG"))
+  })
   log.attempt("SUM_SING_NUMSEG", () => sthm(@iterate.thm("SUM_SING_NUMSEG")))
-  log.attempt("SUM_CLAUSES_NUMSEG", () => sthm(@iterate.thm("SUM_CLAUSES_NUMSEG")))
+  log.attempt("SUM_CLAUSES_NUMSEG", () => {
+    sthm(@iterate.thm("SUM_CLAUSES_NUMSEG"))
+  })
   log.attempt("SUM_CLAUSES_NUMSEG_LT", () => {
     sthm(@iterate.thm("SUM_CLAUSES_NUMSEG_LT"))
   })
@@ -399,7 +445,9 @@ test "iterate matches iterate.ml" {
   log.attempt("REAL_POLYFUN_EQ_CONST", () => {
     sthm(@iterate.thm("REAL_POLYFUN_EQ_CONST"))
   })
-  log.attempt("polynomial_function", () => sthm(@iterate.thm("polynomial_function")))
+  log.attempt("polynomial_function", () => {
+    sthm(@iterate.thm("polynomial_function"))
+  })
   log.attempt("POLYNOMIAL_FUNCTION_CONST", () => {
     sthm(@iterate.thm("POLYNOMIAL_FUNCTION_CONST"))
   })

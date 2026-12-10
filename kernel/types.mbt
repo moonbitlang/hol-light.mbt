@@ -299,4 +299,3 @@ pub impl Hash for Thm with fn hash_combine(self, hasher) {
     cur = rest
   }
 }
-

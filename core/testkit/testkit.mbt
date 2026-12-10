@@ -359,7 +359,7 @@ pub fn force_prove(theory : String) -> Unit {
 
 ///|
 /// Check whether `s` at `[pos, end)` is a 5+ digit decimal number.
-fn is_genvar_digits(cs : Array[Char], pos : Int, end : Int) -> Bool {
+fn is_genvar_digits(cs : Array[Char], pos : Int32, end : Int32) -> Bool {
   if end - pos < 5 {
     return false
   }
@@ -373,7 +373,7 @@ fn is_genvar_digits(cs : Array[Char], pos : Int, end : Int) -> Bool {
 
 ///|
 fn is_ident_char(c : Char) -> Bool {
-  c is ('a'..='z') || c is ('A'..='Z') || c is ('0'..='9') || c == '_'
+  c is ('a'..<='z') || c is ('A'..<='Z') || c is ('0'..<='9') || c == '_'
 }
 
 ///|
@@ -382,7 +382,7 @@ fn is_ident_char(c : Char) -> Bool {
 /// and `constants =` lines) by order of first appearance.
 pub fn normalize_genvars(s : String) -> String {
   let out = StringBuilder(capacity=s.length())
-  let seen : Map[String, Int] = Map([])
+  let seen : Map[String, Int32] = Map([])
   let mut next_id = 1
   fn id_for(num_str : String) -> String {
     match seen.get(num_str) {
@@ -427,7 +427,7 @@ pub fn normalize_genvars(s : String) -> String {
         }
         if tok.has_prefix("_g_") && cs.length() >= 5 {
           let mut us = cs.length() - 1
-          while us > 2 && cs[us] is ('0'..='9') {
+          while us > 2 && cs[us] is ('0'..<='9') {
             us -= 1
           }
           if cs[us] == '_' && us < cs.length() - 1 {
@@ -446,7 +446,7 @@ pub fn normalize_genvars(s : String) -> String {
           }
           if slash > 6 {
             let mut us = slash - 1
-            while us > 0 && cs[us] is ('0'..='9') {
+            while us > 0 && cs[us] is ('0'..<='9') {
               us -= 1
             }
             if cs[us] == '_' && is_genvar_digits(cs, us + 1, slash) {
@@ -473,7 +473,7 @@ pub fn normalize_genvars(s : String) -> String {
         if sep == "constants = " &&
           (tok.has_prefix("_mk_") || tok.has_prefix("_dest_")) {
           let mut us = cs.length() - 1
-          while us > 0 && cs[us] is ('0'..='9') {
+          while us > 0 && cs[us] is ('0'..<='9') {
             us -= 1
           }
           if cs[us] == '_' && is_genvar_digits(cs, us + 1, cs.length()) {
@@ -507,7 +507,7 @@ pub fn normalize_genvars(s : String) -> String {
             j += 1
           }
           let mut us = j - 1
-          while us > i + 2 && cs[us] is ('0'..='9') {
+          while us > i + 2 && cs[us] is ('0'..<='9') {
             us -= 1
           }
           if cs[us] == '_' && us < j - 1 {
@@ -518,7 +518,7 @@ pub fn normalize_genvars(s : String) -> String {
           }
         }
         let mut j = i + 1
-        while j < cs.length() && cs[j] is ('0'..='9') {
+        while j < cs.length() && cs[j] is ('0'..<='9') {
           j += 1
         }
         if j - (i + 1) >= 5 && (j == cs.length() || !is_ident_char(cs[j])) {

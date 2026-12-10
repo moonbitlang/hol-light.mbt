@@ -44,10 +44,16 @@ let right_imp_forall_conv_c : @lib.Cell[@equal.Conv] = @lib.Cell::new(
 fn destruct_setup() -> Unit raise {
   swap_forall_conv_c.set(@simp.rewr_conv(thm_store.get("SWAP_FORALL_THM")))
   and_forall_conv_c.set(
-    @simp.gen_rewrite_conv(c => c, @list.singleton(thm_store.get("AND_FORALL_THM"))),
+    @simp.gen_rewrite_conv(
+      c => c,
+      @list.singleton(thm_store.get("AND_FORALL_THM")),
+    ),
   )
   right_imp_forall_conv_c.set(
-    @simp.gen_rewrite_conv(c => c, @list.singleton(thm_store.get("RIGHT_IMP_FORALL_THM"))),
+    @simp.gen_rewrite_conv(
+      c => c,
+      @list.singleton(thm_store.get("RIGHT_IMP_FORALL_THM")),
+    ),
   )
 }
 

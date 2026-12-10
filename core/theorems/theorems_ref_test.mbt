@@ -47,47 +47,81 @@ test "theorems matches theorems.ml" {
   log.attempt("AND_CLAUSES", () => sthm(@theorems.thm("AND_CLAUSES")))
   log.attempt("OR_CLAUSES", () => sthm(@theorems.thm("OR_CLAUSES")))
   log.attempt("IMP_CLAUSES", () => sthm(@theorems.thm("IMP_CLAUSES")))
-  log.attempt("EXISTS_UNIQUE_THM", () => sthm(@theorems.thm("EXISTS_UNIQUE_THM")))
+  log.attempt("EXISTS_UNIQUE_THM", () => {
+    sthm(@theorems.thm("EXISTS_UNIQUE_THM"))
+  })
   log.attempt("EXISTS_REFL", () => sthm(@theorems.thm("EXISTS_REFL")))
-  log.attempt("EXISTS_UNIQUE_REFL", () => sthm(@theorems.thm("EXISTS_UNIQUE_REFL")))
+  log.attempt("EXISTS_UNIQUE_REFL", () => {
+    sthm(@theorems.thm("EXISTS_UNIQUE_REFL"))
+  })
   log.attempt("UNWIND_THM1", () => sthm(@theorems.thm("UNWIND_THM1")))
   log.attempt("UNWIND_THM2", () => sthm(@theorems.thm("UNWIND_THM2")))
-  log.attempt("FORALL_UNWIND_THM2", () => sthm(@theorems.thm("FORALL_UNWIND_THM2")))
-  log.attempt("FORALL_UNWIND_THM1", () => sthm(@theorems.thm("FORALL_UNWIND_THM1")))
+  log.attempt("FORALL_UNWIND_THM2", () => {
+    sthm(@theorems.thm("FORALL_UNWIND_THM2"))
+  })
+  log.attempt("FORALL_UNWIND_THM1", () => {
+    sthm(@theorems.thm("FORALL_UNWIND_THM1"))
+  })
   log.attempt("SWAP_FORALL_THM", () => sthm(@theorems.thm("SWAP_FORALL_THM")))
   log.attempt("SWAP_EXISTS_THM", () => sthm(@theorems.thm("SWAP_EXISTS_THM")))
   log.attempt("FORALL_AND_THM", () => sthm(@theorems.thm("FORALL_AND_THM")))
   log.attempt("AND_FORALL_THM", () => sthm(@theorems.thm("AND_FORALL_THM")))
-  log.attempt("LEFT_AND_FORALL_THM", () => sthm(@theorems.thm("LEFT_AND_FORALL_THM")))
+  log.attempt("LEFT_AND_FORALL_THM", () => {
+    sthm(@theorems.thm("LEFT_AND_FORALL_THM"))
+  })
   log.attempt("RIGHT_AND_FORALL_THM", () => {
     sthm(@theorems.thm("RIGHT_AND_FORALL_THM"))
   })
   log.attempt("EXISTS_OR_THM", () => sthm(@theorems.thm("EXISTS_OR_THM")))
   log.attempt("OR_EXISTS_THM", () => sthm(@theorems.thm("OR_EXISTS_THM")))
-  log.attempt("LEFT_OR_EXISTS_THM", () => sthm(@theorems.thm("LEFT_OR_EXISTS_THM")))
-  log.attempt("RIGHT_OR_EXISTS_THM", () => sthm(@theorems.thm("RIGHT_OR_EXISTS_THM")))
-  log.attempt("LEFT_EXISTS_AND_THM", () => sthm(@theorems.thm("LEFT_EXISTS_AND_THM")))
+  log.attempt("LEFT_OR_EXISTS_THM", () => {
+    sthm(@theorems.thm("LEFT_OR_EXISTS_THM"))
+  })
+  log.attempt("RIGHT_OR_EXISTS_THM", () => {
+    sthm(@theorems.thm("RIGHT_OR_EXISTS_THM"))
+  })
+  log.attempt("LEFT_EXISTS_AND_THM", () => {
+    sthm(@theorems.thm("LEFT_EXISTS_AND_THM"))
+  })
   log.attempt("RIGHT_EXISTS_AND_THM", () => {
     sthm(@theorems.thm("RIGHT_EXISTS_AND_THM"))
   })
-  log.attempt("TRIV_EXISTS_AND_THM", () => sthm(@theorems.thm("TRIV_EXISTS_AND_THM")))
-  log.attempt("LEFT_AND_EXISTS_THM", () => sthm(@theorems.thm("LEFT_AND_EXISTS_THM")))
+  log.attempt("TRIV_EXISTS_AND_THM", () => {
+    sthm(@theorems.thm("TRIV_EXISTS_AND_THM"))
+  })
+  log.attempt("LEFT_AND_EXISTS_THM", () => {
+    sthm(@theorems.thm("LEFT_AND_EXISTS_THM"))
+  })
   log.attempt("RIGHT_AND_EXISTS_THM", () => {
     sthm(@theorems.thm("RIGHT_AND_EXISTS_THM"))
   })
-  log.attempt("TRIV_AND_EXISTS_THM", () => sthm(@theorems.thm("TRIV_AND_EXISTS_THM")))
-  log.attempt("TRIV_FORALL_OR_THM", () => sthm(@theorems.thm("TRIV_FORALL_OR_THM")))
-  log.attempt("TRIV_OR_FORALL_THM", () => sthm(@theorems.thm("TRIV_OR_FORALL_THM")))
+  log.attempt("TRIV_AND_EXISTS_THM", () => {
+    sthm(@theorems.thm("TRIV_AND_EXISTS_THM"))
+  })
+  log.attempt("TRIV_FORALL_OR_THM", () => {
+    sthm(@theorems.thm("TRIV_FORALL_OR_THM"))
+  })
+  log.attempt("TRIV_OR_FORALL_THM", () => {
+    sthm(@theorems.thm("TRIV_OR_FORALL_THM"))
+  })
   log.attempt("RIGHT_IMP_FORALL_THM", () => {
     sthm(@theorems.thm("RIGHT_IMP_FORALL_THM"))
   })
   log.attempt("RIGHT_FORALL_IMP_THM", () => {
     sthm(@theorems.thm("RIGHT_FORALL_IMP_THM"))
   })
-  log.attempt("LEFT_IMP_EXISTS_THM", () => sthm(@theorems.thm("LEFT_IMP_EXISTS_THM")))
-  log.attempt("LEFT_FORALL_IMP_THM", () => sthm(@theorems.thm("LEFT_FORALL_IMP_THM")))
-  log.attempt("TRIV_FORALL_IMP_THM", () => sthm(@theorems.thm("TRIV_FORALL_IMP_THM")))
-  log.attempt("TRIV_EXISTS_IMP_THM", () => sthm(@theorems.thm("TRIV_EXISTS_IMP_THM")))
+  log.attempt("LEFT_IMP_EXISTS_THM", () => {
+    sthm(@theorems.thm("LEFT_IMP_EXISTS_THM"))
+  })
+  log.attempt("LEFT_FORALL_IMP_THM", () => {
+    sthm(@theorems.thm("LEFT_FORALL_IMP_THM"))
+  })
+  log.attempt("TRIV_FORALL_IMP_THM", () => {
+    sthm(@theorems.thm("TRIV_FORALL_IMP_THM"))
+  })
+  log.attempt("TRIV_EXISTS_IMP_THM", () => {
+    sthm(@theorems.thm("TRIV_EXISTS_IMP_THM"))
+  })
   log.attempt("MONO_AND", () => sthm(@theorems.thm("MONO_AND")))
   log.attempt("MONO_OR", () => sthm(@theorems.thm("MONO_OR")))
   log.attempt("MONO_IMP", () => sthm(@theorems.thm("MONO_IMP")))
@@ -95,7 +129,9 @@ test "theorems matches theorems.ml" {
   log.attempt("MONO_FORALL", () => sthm(@theorems.thm("MONO_FORALL")))
   log.attempt("MONO_EXISTS", () => sthm(@theorems.thm("MONO_EXISTS")))
   log.attempt("WLOG_RELATION", () => sthm(@theorems.thm("WLOG_RELATION")))
-  log.attempt("EXISTS_UNIQUE_ALT", () => sthm(@theorems.thm("EXISTS_UNIQUE_ALT")))
+  log.attempt("EXISTS_UNIQUE_ALT", () => {
+    sthm(@theorems.thm("EXISTS_UNIQUE_ALT"))
+  })
   log.attempt("EXISTS_UNIQUE", () => sthm(@theorems.thm("EXISTS_UNIQUE")))
   // END generated theorem list
   log.attempt("basic_rewrites", () => {

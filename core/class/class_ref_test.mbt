@@ -42,13 +42,25 @@ test "class matches class.ml" {
   log.attempt("FORALL_BOOL_THM", () => sthm(@class.thm("FORALL_BOOL_THM")))
   log.attempt("EXISTS_BOOL_THM", () => sthm(@class.thm("EXISTS_BOOL_THM")))
   log.attempt("LEFT_FORALL_OR_THM", () => sthm(@class.thm("LEFT_FORALL_OR_THM")))
-  log.attempt("RIGHT_FORALL_OR_THM", () => sthm(@class.thm("RIGHT_FORALL_OR_THM")))
+  log.attempt("RIGHT_FORALL_OR_THM", () => {
+    sthm(@class.thm("RIGHT_FORALL_OR_THM"))
+  })
   log.attempt("LEFT_OR_FORALL_THM", () => sthm(@class.thm("LEFT_OR_FORALL_THM")))
-  log.attempt("RIGHT_OR_FORALL_THM", () => sthm(@class.thm("RIGHT_OR_FORALL_THM")))
-  log.attempt("LEFT_IMP_FORALL_THM", () => sthm(@class.thm("LEFT_IMP_FORALL_THM")))
-  log.attempt("LEFT_EXISTS_IMP_THM", () => sthm(@class.thm("LEFT_EXISTS_IMP_THM")))
-  log.attempt("RIGHT_IMP_EXISTS_THM", () => sthm(@class.thm("RIGHT_IMP_EXISTS_THM")))
-  log.attempt("RIGHT_EXISTS_IMP_THM", () => sthm(@class.thm("RIGHT_EXISTS_IMP_THM")))
+  log.attempt("RIGHT_OR_FORALL_THM", () => {
+    sthm(@class.thm("RIGHT_OR_FORALL_THM"))
+  })
+  log.attempt("LEFT_IMP_FORALL_THM", () => {
+    sthm(@class.thm("LEFT_IMP_FORALL_THM"))
+  })
+  log.attempt("LEFT_EXISTS_IMP_THM", () => {
+    sthm(@class.thm("LEFT_EXISTS_IMP_THM"))
+  })
+  log.attempt("RIGHT_IMP_EXISTS_THM", () => {
+    sthm(@class.thm("RIGHT_IMP_EXISTS_THM"))
+  })
+  log.attempt("RIGHT_EXISTS_IMP_THM", () => {
+    sthm(@class.thm("RIGHT_EXISTS_IMP_THM"))
+  })
   log.attempt("COND_DEF", () => sthm(@class.thm("COND_DEF")))
   log.attempt("COND_CLAUSES", () => sthm(@class.thm("COND_CLAUSES")))
   log.attempt("COND_EXPAND", () => sthm(@class.thm("COND_EXPAND")))

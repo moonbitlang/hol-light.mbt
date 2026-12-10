@@ -45,7 +45,9 @@ test "wf matches wf.ml" {
   log.attempt("WF_ANTISYM", () => sthm(@wf.thm("WF_ANTISYM")))
   log.attempt("WF_REFL", () => sthm(@wf.thm("WF_REFL")))
   log.attempt("WF_FALSE", () => sthm(@wf.thm("WF_FALSE")))
-  log.attempt("MINIMAL_BAD_SEQUENCE", () => sthm(@wf.thm("MINIMAL_BAD_SEQUENCE")))
+  log.attempt("MINIMAL_BAD_SEQUENCE", () => {
+    sthm(@wf.thm("MINIMAL_BAD_SEQUENCE"))
+  })
   log.attempt("WF_REC_TAIL", () => sthm(@wf.thm("WF_REC_TAIL")))
   log.attempt("WF_REC_TAIL_GENERAL", () => sthm(@wf.thm("WF_REC_TAIL_GENERAL")))
   // END generated theorem list

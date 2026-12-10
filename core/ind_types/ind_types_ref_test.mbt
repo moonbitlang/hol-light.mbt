@@ -21,7 +21,9 @@ test "ind_types matches ind_types.ml" {
   // BEGIN generated theorem list
   log.attempt("INJ_INVERSE2", () => sthm(@ind_types.thm("INJ_INVERSE2")))
   log.attempt("NUMPAIR", () => sthm(@ind_types.thm("NUMPAIR")))
-  log.attempt("NUMPAIR_INJ_LEMMA", () => sthm(@ind_types.thm("NUMPAIR_INJ_LEMMA")))
+  log.attempt("NUMPAIR_INJ_LEMMA", () => {
+    sthm(@ind_types.thm("NUMPAIR_INJ_LEMMA"))
+  })
   log.attempt("NUMPAIR_INJ", () => sthm(@ind_types.thm("NUMPAIR_INJ")))
   log.attempt("NUMPAIR_DEST", () => sthm(@ind_types.thm("NUMPAIR_DEST")))
   log.attempt("NUMSUM", () => sthm(@ind_types.thm("NUMSUM")))
@@ -60,8 +62,12 @@ test "ind_types matches ind_types.ml" {
   log.attempt("option_RECURSION", () => sthm(@ind_types.thm("option_RECURSION")))
   log.attempt("list_INDUCT", () => sthm(@ind_types.thm("list_INDUCT")))
   log.attempt("list_RECURSION", () => sthm(@ind_types.thm("list_RECURSION")))
-  log.attempt("FORALL_OPTION_THM", () => sthm(@ind_types.thm("FORALL_OPTION_THM")))
-  log.attempt("EXISTS_OPTION_THM", () => sthm(@ind_types.thm("EXISTS_OPTION_THM")))
+  log.attempt("FORALL_OPTION_THM", () => {
+    sthm(@ind_types.thm("FORALL_OPTION_THM"))
+  })
+  log.attempt("EXISTS_OPTION_THM", () => {
+    sthm(@ind_types.thm("EXISTS_OPTION_THM"))
+  })
   log.attempt("option_DISTINCT", () => sthm(@ind_types.thm("option_DISTINCT")))
   log.attempt("option_INJ", () => sthm(@ind_types.thm("option_INJ")))
   log.attempt("ISO", () => sthm(@ind_types.thm("ISO")))

@@ -58,8 +58,12 @@ test "define matches define.ml" {
   log.attempt("SUPERADMISSIBLE_CONST", () => {
     sthm(@define.thm("SUPERADMISSIBLE_CONST"))
   })
-  log.attempt("SUPERADMISSIBLE_TAIL", () => sthm(@define.thm("SUPERADMISSIBLE_TAIL")))
-  log.attempt("SUPERADMISSIBLE_COND", () => sthm(@define.thm("SUPERADMISSIBLE_COND")))
+  log.attempt("SUPERADMISSIBLE_TAIL", () => {
+    sthm(@define.thm("SUPERADMISSIBLE_TAIL"))
+  })
+  log.attempt("SUPERADMISSIBLE_COND", () => {
+    sthm(@define.thm("SUPERADMISSIBLE_COND"))
+  })
   log.attempt("SUPERADMISSIBLE_MATCH_SEQPATTERN", () => {
     sthm(@define.thm("SUPERADMISSIBLE_MATCH_SEQPATTERN"))
   })
@@ -74,7 +78,9 @@ test "define matches define.ml" {
   })
   log.attempt("WF_REC_CASES", () => sthm(@define.thm("WF_REC_CASES")))
   log.attempt("WF_REC_CASES'", () => sthm(@define.thm("WF_REC_CASES'")))
-  log.attempt("RECURSION_CASEWISE", () => sthm(@define.thm("RECURSION_CASEWISE")))
+  log.attempt("RECURSION_CASEWISE", () => {
+    sthm(@define.thm("RECURSION_CASEWISE"))
+  })
   log.attempt("RECURSION_CASEWISE_PAIRWISE", () => {
     sthm(@define.thm("RECURSION_CASEWISE_PAIRWISE"))
   })

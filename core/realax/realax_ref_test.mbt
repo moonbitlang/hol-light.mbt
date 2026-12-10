@@ -50,7 +50,9 @@ test "realax matches realax.ml" {
   log.attempt("nadd_rep", () => sthm(@realax.thm("nadd_rep")))
   log.attempt("NADD_CAUCHY", () => sthm(@realax.thm("NADD_CAUCHY")))
   log.attempt("NADD_BOUND", () => sthm(@realax.thm("NADD_BOUND")))
-  log.attempt("NADD_MULTIPLICATIVE", () => sthm(@realax.thm("NADD_MULTIPLICATIVE")))
+  log.attempt("NADD_MULTIPLICATIVE", () => {
+    sthm(@realax.thm("NADD_MULTIPLICATIVE"))
+  })
   log.attempt("NADD_ADDITIVE", () => sthm(@realax.thm("NADD_ADDITIVE")))
   log.attempt("NADD_SUC", () => sthm(@realax.thm("NADD_SUC")))
   log.attempt("NADD_DIST_LEMMA", () => sthm(@realax.thm("NADD_DIST_LEMMA")))
@@ -62,7 +64,9 @@ test "realax matches realax.ml" {
   log.attempt("NADD_EQ_TRANS", () => sthm(@realax.thm("NADD_EQ_TRANS")))
   log.attempt("nadd_of_num", () => sthm(@realax.thm("nadd_of_num")))
   log.attempt("NADD_OF_NUM", () => sthm(@realax.thm("NADD_OF_NUM")))
-  log.attempt("NADD_OF_NUM_WELLDEF", () => sthm(@realax.thm("NADD_OF_NUM_WELLDEF")))
+  log.attempt("NADD_OF_NUM_WELLDEF", () => {
+    sthm(@realax.thm("NADD_OF_NUM_WELLDEF"))
+  })
   log.attempt("NADD_OF_NUM_EQ", () => sthm(@realax.thm("NADD_OF_NUM_EQ")))
   log.attempt("nadd_le", () => sthm(@realax.thm("nadd_le")))
   log.attempt("NADD_LE_WELLDEF_LEMMA", () => {
@@ -72,7 +76,9 @@ test "realax matches realax.ml" {
   log.attempt("NADD_LE_REFL", () => sthm(@realax.thm("NADD_LE_REFL")))
   log.attempt("NADD_LE_TRANS", () => sthm(@realax.thm("NADD_LE_TRANS")))
   log.attempt("NADD_LE_ANTISYM", () => sthm(@realax.thm("NADD_LE_ANTISYM")))
-  log.attempt("NADD_LE_TOTAL_LEMMA", () => sthm(@realax.thm("NADD_LE_TOTAL_LEMMA")))
+  log.attempt("NADD_LE_TOTAL_LEMMA", () => {
+    sthm(@realax.thm("NADD_LE_TOTAL_LEMMA"))
+  })
   log.attempt("NADD_LE_TOTAL", () => sthm(@realax.thm("NADD_LE_TOTAL")))
   log.attempt("NADD_ARCH", () => sthm(@realax.thm("NADD_ARCH")))
   log.attempt("NADD_OF_NUM_LE", () => sthm(@realax.thm("NADD_OF_NUM_LE")))
@@ -112,18 +118,36 @@ test "realax matches realax.ml" {
   log.attempt("NADD_NONZERO", () => sthm(@realax.thm("NADD_NONZERO")))
   log.attempt("NADD_LBOUND", () => sthm(@realax.thm("NADD_LBOUND")))
   log.attempt("nadd_rinv", () => sthm(@realax.thm("nadd_rinv")))
-  log.attempt("NADD_MUL_LINV_LEMMA0", () => sthm(@realax.thm("NADD_MUL_LINV_LEMMA0")))
-  log.attempt("NADD_MUL_LINV_LEMMA1", () => sthm(@realax.thm("NADD_MUL_LINV_LEMMA1")))
-  log.attempt("NADD_MUL_LINV_LEMMA2", () => sthm(@realax.thm("NADD_MUL_LINV_LEMMA2")))
-  log.attempt("NADD_MUL_LINV_LEMMA3", () => sthm(@realax.thm("NADD_MUL_LINV_LEMMA3")))
-  log.attempt("NADD_MUL_LINV_LEMMA4", () => sthm(@realax.thm("NADD_MUL_LINV_LEMMA4")))
-  log.attempt("NADD_MUL_LINV_LEMMA5", () => sthm(@realax.thm("NADD_MUL_LINV_LEMMA5")))
-  log.attempt("NADD_MUL_LINV_LEMMA6", () => sthm(@realax.thm("NADD_MUL_LINV_LEMMA6")))
-  log.attempt("NADD_MUL_LINV_LEMMA7", () => sthm(@realax.thm("NADD_MUL_LINV_LEMMA7")))
+  log.attempt("NADD_MUL_LINV_LEMMA0", () => {
+    sthm(@realax.thm("NADD_MUL_LINV_LEMMA0"))
+  })
+  log.attempt("NADD_MUL_LINV_LEMMA1", () => {
+    sthm(@realax.thm("NADD_MUL_LINV_LEMMA1"))
+  })
+  log.attempt("NADD_MUL_LINV_LEMMA2", () => {
+    sthm(@realax.thm("NADD_MUL_LINV_LEMMA2"))
+  })
+  log.attempt("NADD_MUL_LINV_LEMMA3", () => {
+    sthm(@realax.thm("NADD_MUL_LINV_LEMMA3"))
+  })
+  log.attempt("NADD_MUL_LINV_LEMMA4", () => {
+    sthm(@realax.thm("NADD_MUL_LINV_LEMMA4"))
+  })
+  log.attempt("NADD_MUL_LINV_LEMMA5", () => {
+    sthm(@realax.thm("NADD_MUL_LINV_LEMMA5"))
+  })
+  log.attempt("NADD_MUL_LINV_LEMMA6", () => {
+    sthm(@realax.thm("NADD_MUL_LINV_LEMMA6"))
+  })
+  log.attempt("NADD_MUL_LINV_LEMMA7", () => {
+    sthm(@realax.thm("NADD_MUL_LINV_LEMMA7"))
+  })
   log.attempt("NADD_MUL_LINV_LEMMA7a", () => {
     sthm(@realax.thm("NADD_MUL_LINV_LEMMA7a"))
   })
-  log.attempt("NADD_MUL_LINV_LEMMA8", () => sthm(@realax.thm("NADD_MUL_LINV_LEMMA8")))
+  log.attempt("NADD_MUL_LINV_LEMMA8", () => {
+    sthm(@realax.thm("NADD_MUL_LINV_LEMMA8"))
+  })
   log.attempt("nadd_inv", () => sthm(@realax.thm("nadd_inv")))
   log.attempt("NADD_INV", () => sthm(@realax.thm("NADD_INV")))
   log.attempt("NADD_MUL_LINV", () => sthm(@realax.thm("NADD_MUL_LINV")))
@@ -158,16 +182,30 @@ test "realax matches realax.ml" {
   log.attempt("HREAL_MUL_SYM", () => sthm(@realax.thm("HREAL_MUL_SYM")))
   log.attempt("HREAL_MUL_ASSOC", () => sthm(@realax.thm("HREAL_MUL_ASSOC")))
   log.attempt("HREAL_MUL_LID", () => sthm(@realax.thm("HREAL_MUL_LID")))
-  log.attempt("HREAL_ADD_LDISTRIB", () => sthm(@realax.thm("HREAL_ADD_LDISTRIB")))
+  log.attempt("HREAL_ADD_LDISTRIB", () => {
+    sthm(@realax.thm("HREAL_ADD_LDISTRIB"))
+  })
   log.attempt("HREAL_MUL_LINV", () => sthm(@realax.thm("HREAL_MUL_LINV")))
   log.attempt("HREAL_INV_0", () => sthm(@realax.thm("HREAL_INV_0")))
-  log.attempt("HREAL_LE_EXISTS_DEF", () => sthm(@realax.thm("HREAL_LE_EXISTS_DEF")))
-  log.attempt("HREAL_EQ_ADD_LCANCEL", () => sthm(@realax.thm("HREAL_EQ_ADD_LCANCEL")))
-  log.attempt("HREAL_EQ_ADD_RCANCEL", () => sthm(@realax.thm("HREAL_EQ_ADD_RCANCEL")))
-  log.attempt("HREAL_LE_ADD_LCANCEL", () => sthm(@realax.thm("HREAL_LE_ADD_LCANCEL")))
-  log.attempt("HREAL_LE_ADD_RCANCEL", () => sthm(@realax.thm("HREAL_LE_ADD_RCANCEL")))
+  log.attempt("HREAL_LE_EXISTS_DEF", () => {
+    sthm(@realax.thm("HREAL_LE_EXISTS_DEF"))
+  })
+  log.attempt("HREAL_EQ_ADD_LCANCEL", () => {
+    sthm(@realax.thm("HREAL_EQ_ADD_LCANCEL"))
+  })
+  log.attempt("HREAL_EQ_ADD_RCANCEL", () => {
+    sthm(@realax.thm("HREAL_EQ_ADD_RCANCEL"))
+  })
+  log.attempt("HREAL_LE_ADD_LCANCEL", () => {
+    sthm(@realax.thm("HREAL_LE_ADD_LCANCEL"))
+  })
+  log.attempt("HREAL_LE_ADD_RCANCEL", () => {
+    sthm(@realax.thm("HREAL_LE_ADD_RCANCEL"))
+  })
   log.attempt("HREAL_ADD_RID", () => sthm(@realax.thm("HREAL_ADD_RID")))
-  log.attempt("HREAL_ADD_RDISTRIB", () => sthm(@realax.thm("HREAL_ADD_RDISTRIB")))
+  log.attempt("HREAL_ADD_RDISTRIB", () => {
+    sthm(@realax.thm("HREAL_ADD_RDISTRIB"))
+  })
   log.attempt("HREAL_MUL_LZERO", () => sthm(@realax.thm("HREAL_MUL_LZERO")))
   log.attempt("HREAL_MUL_RZERO", () => sthm(@realax.thm("HREAL_MUL_RZERO")))
   log.attempt("HREAL_ADD_AC", () => sthm(@realax.thm("HREAL_ADD_AC")))
@@ -199,7 +237,9 @@ test "realax matches realax.ml" {
   log.attempt("TREAL_MUL_SYM", () => sthm(@realax.thm("TREAL_MUL_SYM")))
   log.attempt("TREAL_MUL_ASSOC", () => sthm(@realax.thm("TREAL_MUL_ASSOC")))
   log.attempt("TREAL_MUL_LID", () => sthm(@realax.thm("TREAL_MUL_LID")))
-  log.attempt("TREAL_ADD_LDISTRIB", () => sthm(@realax.thm("TREAL_ADD_LDISTRIB")))
+  log.attempt("TREAL_ADD_LDISTRIB", () => {
+    sthm(@realax.thm("TREAL_ADD_LDISTRIB"))
+  })
   log.attempt("TREAL_LE_REFL", () => sthm(@realax.thm("TREAL_LE_REFL")))
   log.attempt("TREAL_LE_ANTISYM", () => sthm(@realax.thm("TREAL_LE_ANTISYM")))
   log.attempt("TREAL_LE_TRANS", () => sthm(@realax.thm("TREAL_LE_TRANS")))
@@ -208,11 +248,17 @@ test "realax matches realax.ml" {
   log.attempt("TREAL_LE_MUL", () => sthm(@realax.thm("TREAL_LE_MUL")))
   log.attempt("TREAL_INV_0", () => sthm(@realax.thm("TREAL_INV_0")))
   log.attempt("TREAL_MUL_LINV", () => sthm(@realax.thm("TREAL_MUL_LINV")))
-  log.attempt("TREAL_OF_NUM_WELLDEF", () => sthm(@realax.thm("TREAL_OF_NUM_WELLDEF")))
+  log.attempt("TREAL_OF_NUM_WELLDEF", () => {
+    sthm(@realax.thm("TREAL_OF_NUM_WELLDEF"))
+  })
   log.attempt("TREAL_NEG_WELLDEF", () => sthm(@realax.thm("TREAL_NEG_WELLDEF")))
-  log.attempt("TREAL_ADD_WELLDEFR", () => sthm(@realax.thm("TREAL_ADD_WELLDEFR")))
+  log.attempt("TREAL_ADD_WELLDEFR", () => {
+    sthm(@realax.thm("TREAL_ADD_WELLDEFR"))
+  })
   log.attempt("TREAL_ADD_WELLDEF", () => sthm(@realax.thm("TREAL_ADD_WELLDEF")))
-  log.attempt("TREAL_MUL_WELLDEFR", () => sthm(@realax.thm("TREAL_MUL_WELLDEFR")))
+  log.attempt("TREAL_MUL_WELLDEFR", () => {
+    sthm(@realax.thm("TREAL_MUL_WELLDEFR"))
+  })
   log.attempt("TREAL_MUL_WELLDEF", () => sthm(@realax.thm("TREAL_MUL_WELLDEF")))
   log.attempt("TREAL_EQ_IMP_LE", () => sthm(@realax.thm("TREAL_EQ_IMP_LE")))
   log.attempt("TREAL_LE_WELLDEF", () => sthm(@realax.thm("TREAL_LE_WELLDEF")))
