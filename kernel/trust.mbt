@@ -111,7 +111,9 @@ pub fn[T] with_trusted_import(
   }
   errdefer {
     the_type_constants.val = saved_types
+    rebuild_type_constants_map()
     the_term_constants.val = saved_consts
+    rebuild_term_constants_map()
     the_definitions.val = saved_defs
     the_axioms.val = saved_axioms
     the_trusted_theories.val = saved_trusted
