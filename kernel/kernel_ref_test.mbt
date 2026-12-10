@@ -35,6 +35,11 @@ fn[A] slist(f : (A) -> String, l : @list.List[A]) -> String {
 }
 
 ///|
+fn[A] sarr(f : (A) -> String, a : ReadOnlyArray[A]) -> String {
+  "[" + a.map(f).join("; ") + "]"
+}
+
+///|
 priv struct Log {
   buf : StringBuilder
 }
@@ -262,7 +267,7 @@ test "kernel matches upstream fusion.ml" {
   })
   log.attempt("new_axiom_bad", () => sthm(@kernel.new_axiom(x)))
   log.attempt("new_axiom", () => sthm(@kernel.new_axiom(eq(p, p))))
-  log.attempt("axioms", () => slist(sthm, @kernel.axioms()))
+  log.attempt("axioms", () => sarr(sthm, @kernel.axioms()))
   log.attempt("def_not_closed", () => {
     sthm(@kernel.new_basic_definition(eq(@kernel.mk_var("c", a), app(g, x))))
   })
@@ -297,7 +302,7 @@ test "kernel matches upstream fusion.ml" {
       ),
     )
   })
-  log.attempt("definitions", () => slist(sthm, @kernel.definitions()))
+  log.attempt("definitions", () => sarr(sthm, @kernel.definitions()))
   let sym = th => {
     let (l, _) = @kernel.dest_eq(@kernel.concl(th))
     let eqc = @kernel.rator(@kernel.rator(@kernel.concl(th)))
@@ -341,15 +346,15 @@ test "kernel matches upstream fusion.ml" {
     sthm(th1) + " ;; " + sthm(th2)
   })
   log.attempt("types", () => {
-    slist((e : (String, Int64)) => e.0 + "/" + e.1.to_string(), @kernel.types())
+    sarr((e : (String, Int64)) => e.0 + "/" + e.1.to_string(), @kernel.types())
   })
   log.attempt("constants", () => {
-    slist(
+    sarr(
       (e : (String, @kernel.HolType)) => e.0 + ":" + sty(e.1),
       @kernel.constants(),
     )
   })
-  log.attempt("definitions", () => slist(sthm, @kernel.definitions()))
+  log.attempt("definitions", () => sarr(sthm, @kernel.definitions()))
   inspect(
     log.buf.to_string(),
     content=(

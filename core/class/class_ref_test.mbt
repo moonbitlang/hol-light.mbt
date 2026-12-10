@@ -194,13 +194,11 @@ test "class matches class.ml" {
     @class.inductive_type_store().val.map(p => p.0).to_array().join(" ")
   })
   log.attempt("types", () => {
-    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
+    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).join(" ")
   })
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
+  log.attempt("constants", () => @kernel.constants().map(c => c.0).join(" "))
   log.attempt("definitions", () => @kernel.definitions().length().to_string())
-  log.attempt("axioms", () => @kernel.axioms().map(sthm).to_array().join(" ;; "))
+  log.attempt("axioms", () => @kernel.axioms().map(sthm).join(" ;; "))
   log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
   log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   inspect(

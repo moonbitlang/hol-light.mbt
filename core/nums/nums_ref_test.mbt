@@ -41,11 +41,9 @@ test "nums matches nums.ml" {
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {
-    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
+    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).join(" ")
   })
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
+  log.attempt("constants", () => @kernel.constants().map(c => c.0).join(" "))
   log.attempt("definitions", () => @kernel.definitions().length().to_string())
   log.attempt("mk_numeral", () => stm(@nums.mk_numeral(@num.num_of_int(12345))))
   log.attempt("mk_big", () => {

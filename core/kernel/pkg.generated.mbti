@@ -15,7 +15,7 @@ pub fn assume_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub let aty : @hol_light_kernel.HolType
 
-pub fn axioms() -> @list.List[@hol_light_kernel.Thm]
+pub fn axioms() -> ReadOnlyArray[@hol_light_kernel.Thm]
 
 pub fn beta(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -25,11 +25,11 @@ pub fn compare_string(String, String) -> Int32
 
 pub fn concl(@hol_light_kernel.Thm) -> @hol_light_kernel.Term
 
-pub fn constants() -> @list.List[(String, @hol_light_kernel.HolType)]
+pub fn constants() -> ReadOnlyArray[(String, @hol_light_kernel.HolType)]
 
 pub fn deduct_antisym_rule(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm
 
-pub fn definitions() -> @list.List[@hol_light_kernel.Thm]
+pub fn definitions() -> ReadOnlyArray[@hol_light_kernel.Thm]
 
 pub fn dest_abs(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
 
@@ -111,7 +111,7 @@ pub fn refl(@hol_light_kernel.Term) -> @hol_light_kernel.Thm
 
 pub fn trans(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn trusted_theories() -> @list.List[String]
+pub fn trusted_theories() -> ReadOnlyArray[String]
 
 pub fn type_of(@hol_light_kernel.Term) -> @hol_light_kernel.HolType
 
@@ -119,7 +119,7 @@ pub fn type_subst(@list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolTy
 
 pub fn type_vars_in_term(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.HolType]
 
-pub fn types() -> @list.List[(String, Int64)]
+pub fn types() -> ReadOnlyArray[(String, Int64)]
 
 pub fn tyvars(@hol_light_kernel.HolType) -> @list.List[@hol_light_kernel.HolType]
 

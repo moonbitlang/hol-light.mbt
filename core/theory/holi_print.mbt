@@ -1163,7 +1163,7 @@ fn export_interface_text(
   buf.write_char('\n')
 
   // 1. Kernel type declarations delta (oldest-first)
-  let new_types = list_delta(@kernel.types(), kmark.types_len)
+  let new_types = readonly_delta(@kernel.types(), kmark.types_len)
   if !new_types.is_empty() {
     buf.write_char('\n')
     for entry in new_types {
@@ -1176,7 +1176,7 @@ fn export_interface_text(
   }
 
   // 2. Kernel constant declarations delta (oldest-first)
-  let new_consts = list_delta(@kernel.constants(), kmark.consts_len)
+  let new_consts = readonly_delta(@kernel.constants(), kmark.consts_len)
   if !new_consts.is_empty() {
     buf.write_char('\n')
     for entry in new_consts {
@@ -1189,7 +1189,7 @@ fn export_interface_text(
   }
 
   // 3. Kernel definitions delta (oldest-first)
-  let new_defs = list_delta(@kernel.definitions(), kmark.defs_len)
+  let new_defs = readonly_delta(@kernel.definitions(), kmark.defs_len)
   if !new_defs.is_empty() {
     buf.write_char('\n')
     for dth in new_defs {
@@ -1201,7 +1201,7 @@ fn export_interface_text(
   }
 
   // 4. Kernel axioms delta (oldest-first)
-  let new_axioms = list_delta(@kernel.axioms(), kmark.axioms_len)
+  let new_axioms = readonly_delta(@kernel.axioms(), kmark.axioms_len)
   if !new_axioms.is_empty() {
     buf.write_char('\n')
     for ath in new_axioms {

@@ -794,10 +794,8 @@ test "tactics matches tactics.ml" {
     let gs = @tactics.mk_goalstate((@list.List([]), w))
     sgls(@tactics.by(all_tac)(@tactics.by(accept_tac(truth))(gs)))
   })
-  log.attempt("axioms", () => @kernel.axioms().map(sthm).to_array().join(" ;; "))
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
+  log.attempt("axioms", () => @kernel.axioms().map(sthm).join(" ;; "))
+  log.attempt("constants", () => @kernel.constants().map(c => c.0).join(" "))
   log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
   log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   inspect(

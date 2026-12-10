@@ -1,10 +1,14 @@
 ///|
 test "with_trusted_import validates, rolls back on error, and prevents escape" {
   let escaped : Ref[TrustedImporter?] = Ref::{ val: None, }
-  let types_before = types().length()
-  let consts_before = constants().length()
+  let types_snap = types()
+  let consts_snap = constants()
+  let types_before = types_snap.length()
+  let consts_before = consts_snap.length()
   let defs_before = definitions().length()
   let axioms_before = axioms().length()
+  @test.assert_eq(physical_equal(types(), types_snap), true)
+  @test.assert_eq(physical_equal(constants(), consts_snap), true)
 
   // 1. Failing import must roll back types, constants, defs, axioms, and trusted_theories.
   let failed = try {
@@ -23,6 +27,22 @@ test "with_trusted_import validates, rolls back on error, and prevents escape" {
   @test.assert_eq(failed, true)
   @test.assert_eq(types().length(), types_before)
   @test.assert_eq(constants().length(), consts_before)
+  @test.assert_eq(physical_equal(types(), types_snap), true)
+  @test.assert_eq(physical_equal(constants(), consts_snap), true)
+  let tmp_ty_gone = try {
+    ignore(get_type_arity("_tmp_ty"))
+    false
+  } catch {
+    _ => true
+  }
+  let tmp_c_gone = try {
+    ignore(get_const_type("_tmp_c"))
+    false
+  } catch {
+    _ => true
+  }
+  @test.assert_eq(tmp_ty_gone, true)
+  @test.assert_eq(tmp_c_gone, true)
   @test.assert_eq(definitions().length(), defs_before)
   @test.assert_eq(axioms().length(), axioms_before)
   @test.assert_eq(trusted_theories().is_empty(), true)
@@ -42,9 +62,18 @@ test "with_trusted_import validates, rolls back on error, and prevents escape" {
     let th2 = imp.mk_thm([p, p], p)
     (th1, th2)
   })
-  @test.assert_eq(trusted_theories(), @list.singleton("good_theory"))
-  @test.assert_eq(types().length(), types_before + 1)
-  @test.assert_eq(constants().length(), consts_before + 1)
+  @test.assert_eq(
+    trusted_theories(),
+    ReadOnlyArray::from_array(["good_theory"]),
+  )
+  let types_after = types()
+  let consts_after = constants()
+  @test.assert_eq(types_after.length(), types_before + 1)
+  @test.assert_eq(consts_after.length(), consts_before + 1)
+  @test.assert_eq(types_after.get(0), Some(("_good_ty", 0L)))
+  @test.assert_eq(consts_after.get(0).map(p => p.0), Some("_good_c"))
+  @test.assert_eq(physical_equal(types(), types_after), true)
+  @test.assert_eq(physical_equal(constants(), consts_after), true)
   @test.assert_eq(definitions().length(), defs_before + 1)
   @test.assert_eq(hyp(th_refl).is_empty(), true)
   @test.assert_eq(hyp(th_hyp).length(), 1)

@@ -111,12 +111,8 @@ test "ind_defs matches ind_defs.ml" {
   log.attempt("monotonicity_theorems", () => {
     @ind_defs.monotonicity_theorems().val.length().to_string()
   })
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
-  log.attempt("definitions", () => {
-    @kernel.definitions().map(sthm).to_array().join(" ;; ")
-  })
+  log.attempt("constants", () => @kernel.constants().map(c => c.0).join(" "))
+  log.attempt("definitions", () => @kernel.definitions().map(sthm).join(" ;; "))
   log.attempt("axioms", () => @kernel.axioms().length().to_string())
   log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
   log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))

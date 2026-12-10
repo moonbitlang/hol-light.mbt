@@ -13,10 +13,10 @@ test "Cadical/cadical matches Cadical/cadical.ml" {
   // BEGIN generated theorem list
   // END generated theorem list
   log.attempt("types", () => {
-    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
+    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).join(" ")
   })
   log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
+    @kernel.constants().map(c => c.0).join(" ")
   })
   log.attempt("definitions", () => @kernel.definitions().length().to_string())
   // BEGIN EXTRA

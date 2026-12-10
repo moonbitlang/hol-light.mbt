@@ -65,10 +65,8 @@ test "quot matches quot.ml" {
     )
     sthm(q2.0)
   })
-  log.attempt("types", () => @kernel.types().map(p => p.0).to_array().join(" "))
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
+  log.attempt("types", () => @kernel.types().map(p => p.0).join(" "))
+  log.attempt("constants", () => @kernel.constants().map(c => c.0).join(" "))
   log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
   log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   inspect(

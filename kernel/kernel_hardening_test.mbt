@@ -5,9 +5,9 @@
 fn snapshot() -> String {
   let tys = @kernel.types().map(e => e.0 + "/" + e.1.to_string())
   let cs = @kernel.constants().map(e => e.0)
-  tys.to_array().join(",") +
+  tys.join(",") +
   " | " +
-  cs.to_array().join(",") +
+  cs.join(",") +
   " | " +
   @kernel.axioms().length().to_string() +
   " | " +
@@ -110,9 +110,7 @@ test "failed extensions leave the kernel state unchanged" {
     true,
   )
   @test.assert_eq(@kernel.get_type_arity("hard_t"), 1)
-  @test.assert_eq(@kernel.constants().take(2).map(e => e.0).to_array(), [
-    "hd2", "hd1",
-  ])
+  @test.assert_eq(@kernel.constants()[:2].map(e => e.0), ["hd2", "hd1"])
 }
 
 // ---------------------------------------------------------------------------

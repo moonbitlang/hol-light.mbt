@@ -128,31 +128,15 @@ fn[A] qmap(f : (A) -> A raise?, l : @list.List[A]) -> @list.List[A] raise? {
 // ---------------------------------------------------------------------------
 
 ///|
-let the_type_constants : Ref[@list.List[(String, Int64)]] = Ref::{
-  val: @list.cons(("bool", 0L), @list.singleton(("fun", 2L))),
-}
-
-///|
-let the_type_constants_map : Map[String, Int64] = { "bool": 0L, "fun": 2L }
-
-///|
-fn rebuild_type_constants_map() -> Unit {
-  the_type_constants_map.clear()
-  for cur = the_type_constants.val; cur is More((k, v), tail=rest); cur = rest {
-    the_type_constants_map[k] = v
-  }
-}
-
-///|
 /// All type constants with their arities (OCaml ints), most recent first.
-pub fn types() -> @list.List[(String, Int64)] {
-  the_type_constants.val
+pub fn types() -> ReadOnlyArray[(String, Int64)] {
+  kernel_state.types()
 }
 
 ///|
 /// Arity of a type constant.
 pub fn get_type_arity(s : String) -> Int64 raise {
-  match the_type_constants_map.get(s) {
+  match kernel_state.type_constants.get(s) {
     Some(arity) => arity
     None => failwith("find")
   }
@@ -160,7 +144,7 @@ pub fn get_type_arity(s : String) -> Int64 raise {
 
 ///|
 fn check_new_type(name : String) -> Unit raise {
-  if the_type_constants_map.contains(name) {
+  if kernel_state.type_constants.contains(name) {
     failwith("new_type: type " + name + " has already been declared")
   }
 }
@@ -169,8 +153,7 @@ fn check_new_type(name : String) -> Unit raise {
 /// Declare a new type constant.
 pub fn new_type(name : String, arity : Int64) -> Unit raise {
   check_new_type(name)
-  the_type_constants.val = the_type_constants.val.prepend((name, arity))
-  the_type_constants_map[name] = arity
+  kernel_state.add_type(name, arity)
 }
 
 ///|
@@ -287,33 +270,15 @@ fn fun_ty(a : HolType, b : HolType) -> HolType {
 // ---------------------------------------------------------------------------
 
 ///|
-let the_term_constants : Ref[@list.List[(String, HolType)]] = Ref::{
-  val: @list.singleton(("=", fun_ty(aty, fun_ty(aty, bool_ty)))),
-}
-
-///|
-let the_term_constants_map : Map[String, HolType] = {
-  "=": fun_ty(aty, fun_ty(aty, bool_ty)),
-}
-
-///|
-fn rebuild_term_constants_map() -> Unit {
-  the_term_constants_map.clear()
-  for cur = the_term_constants.val; cur is More((k, v), tail=rest); cur = rest {
-    the_term_constants_map[k] = v
-  }
-}
-
-///|
 /// All constants with their generic types, most recent first.
-pub fn constants() -> @list.List[(String, HolType)] {
-  the_term_constants.val
+pub fn constants() -> ReadOnlyArray[(String, HolType)] {
+  kernel_state.constants()
 }
 
 ///|
 /// Generic type of a constant.
 pub fn get_const_type(s : String) -> HolType raise {
-  match the_term_constants_map.get(s) {
+  match kernel_state.term_constants.get(s) {
     Some(ty) => ty
     None => failwith("find")
   }
@@ -321,7 +286,7 @@ pub fn get_const_type(s : String) -> HolType raise {
 
 ///|
 fn check_new_constant(name : String) -> Unit raise {
-  if the_term_constants_map.contains(name) {
+  if kernel_state.term_constants.contains(name) {
     failwith("new_constant: constant " + name + " has already been declared")
   }
 }
@@ -330,8 +295,7 @@ fn check_new_constant(name : String) -> Unit raise {
 /// Declare a new constant.
 pub fn new_constant(name : String, ty : HolType) -> Unit raise {
   check_new_constant(name)
-  the_term_constants.val = the_term_constants.val.prepend((name, ty))
-  the_term_constants_map[name] = ty
+  kernel_state.add_constant(name, ty)
 }
 
 ///|
@@ -1055,18 +1019,15 @@ pub fn inst_rule(theta : @list.List[(Term, Term)], th : Thm) -> Thm raise {
 // ---------------------------------------------------------------------------
 
 ///|
-let the_axioms : Ref[@list.List[Thm]] = Ref::{ val: Default::default(), }
-
-///|
-pub fn axioms() -> @list.List[Thm] {
-  the_axioms.val
+pub fn axioms() -> ReadOnlyArray[Thm] {
+  kernel_state.axioms()
 }
 
 ///|
 pub fn new_axiom(tm : Term) -> Thm raise {
   if type_of(tm) == bool_ty {
     let th = { hyps: Default::default(), concl: tm, }
-    the_axioms.val = the_axioms.val.prepend(th)
+    kernel_state.add_axiom(th)
     th
   } else {
     failwith("new_axiom: Not a proposition")
@@ -1078,11 +1039,8 @@ pub fn new_axiom(tm : Term) -> Thm raise {
 // ---------------------------------------------------------------------------
 
 ///|
-let the_definitions : Ref[@list.List[Thm]] = Ref::{ val: Default::default(), }
-
-///|
-pub fn definitions() -> @list.List[Thm] {
-  the_definitions.val
+pub fn definitions() -> ReadOnlyArray[Thm] {
+  kernel_state.definitions()
 }
 
 ///|
@@ -1110,9 +1068,8 @@ pub fn new_basic_definition(tm : Term) -> Thm raise {
       let c = Const(cname, ty)
       let dth = { hyps: Default::default(), concl: safe_mk_eq(c, r), }
       // Publish only after every check has passed and the theorem exists.
-      the_term_constants.val = the_term_constants.val.prepend((cname, ty))
-      the_term_constants_map[cname] = ty
-      the_definitions.val = the_definitions.val.prepend(dth)
+      kernel_state.add_constant(cname, ty)
+      kernel_state.add_definition(dth)
       dth
     }
     Comb(Comb(Const("=", _), Const(cname, _)), _) =>
@@ -1146,8 +1103,8 @@ pub fn new_basic_type_definition(
   repname : String,
   th : Thm,
 ) -> (Thm, Thm) raise {
-  if the_term_constants_map.contains(absname) ||
-    the_term_constants_map.contains(repname) {
+  if kernel_state.term_constants.contains(absname) ||
+    kernel_state.term_constants.contains(repname) {
     failwith("new_basic_type_definition: Constant(s) already in use")
   }
   if !th.hyps.is_empty() {
@@ -1187,13 +1144,8 @@ pub fn new_basic_type_definition(
     concl: safe_mk_eq(Comb(p, r), safe_mk_eq(Comb(rep, Comb(abs, r)), r)),
   }
   // Publish only after every check has passed and both theorems exist.
-  let ty_arity = tyvars.length().to_int64()
-  the_type_constants.val = the_type_constants.val.prepend((tyname, ty_arity))
-  the_type_constants_map[tyname] = ty_arity
-  the_term_constants.val = the_term_constants.val
-    .prepend((absname, absty))
-    .prepend((repname, repty))
-  the_term_constants_map[absname] = absty
-  the_term_constants_map[repname] = repty
+  kernel_state.add_type(tyname, tyvars.length().to_int64())
+  kernel_state.add_constant(absname, absty)
+  kernel_state.add_constant(repname, repty)
   (th1, th2)
 }
