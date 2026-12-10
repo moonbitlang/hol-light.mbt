@@ -54,11 +54,19 @@ pub impl[A : NetCompare, B : NetCompare] NetCompare for (A, B) with fn net_compa
 }
 
 ///|
+#valtype
+#derive(Eq, Hash)
+priv struct NetKey {
+  name : String
+  arity : Int32
+}
+
+///|
 /// A persistent term net.
 pub struct Net[A] {
   priv vnet : Net[A]?
-  priv cnets : @hashmap.HashMap[(String, Int32), Net[A]]
-  priv lcnets : @hashmap.HashMap[(String, Int32), Net[A]]
+  priv cnets : @hashmap.HashMap[NetKey, Net[A]]
+  priv lcnets : @hashmap.HashMap[NetKey, Net[A]]
   priv lnets : @hashmap.HashMap[Int32, Net[A]]
   priv tips : List[A]
 }
@@ -161,18 +169,20 @@ fn[A] net_update(
           { ..net, vnet: Some(upd(child0)), }
         }
         Cnet(s, n) => {
-          let child0 = match net.cnets.get((s, n)) {
+          let key : NetKey = { name: s, arity: n, }
+          let child0 = match net.cnets.get(key) {
             Some(c) => c
             None => empty_net()
           }
-          { ..net, cnets: net.cnets.insert((s, n), upd(child0)), }
+          { ..net, cnets: net.cnets.insert(key, upd(child0)), }
         }
         Lcnet(s, n) => {
-          let child0 = match net.lcnets.get((s, n)) {
+          let key : NetKey = { name: s, arity: n, }
+          let child0 = match net.lcnets.get(key) {
             Some(c) => c
             None => empty_net()
           }
-          { ..net, lcnets: net.lcnets.insert((s, n), upd(child0)), }
+          { ..net, lcnets: net.lcnets.insert(key, upd(child0)), }
         }
         Lnet(n) => {
           let child0 = match net.lnets.get(n) {
@@ -228,49 +238,60 @@ pub fn[A] enter_fn(
 }
 
 ///|
+fn[A] follow_one(tm : Term, rtms : List[Term], net : Net[A]) -> List[A] {
+  let (head, arity) = for head = tm, arity = 0; head is Comb(f, _); {
+    continue f, arity + 1
+  } nobreak {
+    (head, arity)
+  }
+  let child = match head {
+    Const(s, _) => net.cnets.get({ name: s, arity, })
+    Var(s, _) => net.lcnets.get({ name: s, arity, })
+    Abs(_, _) => net.lnets.get(arity)
+    Comb(_) => None
+  }
+  let collection = match child {
+    Some(c) =>
+      if arity == 0 {
+        match head {
+          Abs(_, bod) => follow_one(bod, rtms, c)
+          _ => follow(rtms, c)
+        }
+      } else {
+        for cur = tm, next_tms = rtms; cur is Comb(f, x); {
+          continue f, @list.cons(x, next_tms)
+        } nobreak {
+          if cur is Abs(_, bod) {
+            follow(@list.cons(bod, next_tms), c)
+          } else {
+            follow(next_tms, c)
+          }
+        }
+      }
+    None => Default::default()
+  }
+  match net.vnet {
+    None => collection
+    Some(vchild) =>
+      match collection {
+        Empty => follow(rtms, vchild)
+        _ => collection.concat(follow(rtms, vchild))
+      }
+  }
+}
+
+///|
 fn[A] follow(tms : List[Term], net : Net[A]) -> List[A] {
   match tms {
     Empty => net.tips
-    More(tm, tail=rtms) => {
-      let child = for head = tm, arity = 0; head is Comb(f, _); {
-        continue f, arity + 1
-      } nobreak {
-        match head {
-          Const(s, _) => net.cnets.get((s, arity))
-          Var(s, _) => net.lcnets.get((s, arity))
-          Abs(_, _) => net.lnets.get(arity)
-          Comb(_) => None
-        }
-      }
-      let collection = match child {
-        Some(c) =>
-          for cur = tm, next_tms = rtms; cur is Comb(f, x); {
-            continue f, @list.cons(x, next_tms)
-          } nobreak {
-            if cur is Abs(_, bod) {
-              follow(@list.cons(bod, next_tms), c)
-            } else {
-              follow(next_tms, c)
-            }
-          }
-        None => Default::default()
-      }
-      match net.vnet {
-        None => collection
-        Some(vchild) =>
-          match collection {
-            Empty => follow(rtms, vchild)
-            _ => collection.concat(follow(rtms, vchild))
-          }
-      }
-    }
+    More(tm, tail=rtms) => follow_one(tm, rtms, net)
   }
 }
 
 ///|
 /// The values whose patterns might match `tm`.
 pub fn[A] lookup(tm : Term, net : Net[A]) -> List[A] {
-  follow(@list.singleton(tm), net)
+  follow_one(tm, Default::default(), net)
 }
 
 ///|

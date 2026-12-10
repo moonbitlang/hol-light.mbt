@@ -677,6 +677,20 @@ fn fol_inst_bump(
 }
 
 ///|
+fn fol_rev_assoc_opt(
+  v : Int64,
+  l : @list.List[(FolTerm, Int64)],
+) -> FolTerm? {
+  for cur = l; cur is More(p, tail=rest); cur = rest {
+    if p.1 == v {
+      break Some(p.0)
+    }
+  } nobreak {
+    None
+  }
+}
+
+///|
 /// `istriv`
 fn istriv(
   x54 : @list.List[(FolTerm, Int64)],
@@ -688,17 +702,22 @@ fn istriv(
   let t = x56
   match t {
     FolTerm::Fvar(y) =>
-      y == x ||
-      (try {
-        let t_p = @lib.rev_assoc(y, env)
-        istriv(env, x, t_p)
-      } catch {
-        Failure("find") => false
-        e => raise e
-      })
+      if y == x {
+        true
+      } else {
+        match fol_rev_assoc_opt(y, env) {
+          Some(t_p) => istriv(env, x, t_p)
+          None => false
+        }
+      }
     FolTerm::Fnapp(_, args) =>
-      @lib.exists((x57 : FolTerm) => istriv(env, x, x57), args) &&
-      @lib.raise_error(Failure("cyclic"))
+      for cur = args; cur is More(arg, tail=rest); cur = rest {
+        if istriv(env, x, arg) {
+          raise Failure("cyclic")
+        }
+      } nobreak {
+        false
+      }
   }
 }
 
@@ -730,25 +749,20 @@ fn fol_unify(
       }
     (_, FolTerm::Fvar(x)) => {
       let x_p = (x + offset)
-      try {
-        let tm2_p = @lib.rev_assoc(x_p, sofar)
-        fol_unify(0L, tm1, tm2_p, sofar)
-      } catch {
-        Failure("find") =>
+      match fol_rev_assoc_opt(x_p, sofar) {
+        Some(tm2_p) => fol_unify(0L, tm1, tm2_p, sofar)
+        None =>
           if istriv(sofar, x_p, tm1) {
             sofar
           } else {
             sofar.prepend((tm1, x_p))
           }
-        e => raise e
       }
     }
     (FolTerm::Fvar(x_1), _) =>
-      try {
-        let tm1_p = @lib.rev_assoc(x_1, sofar)
-        fol_unify(offset, tm1_p, tm2, sofar)
-      } catch {
-        Failure("find") => {
+      match fol_rev_assoc_opt(x_1, sofar) {
+        Some(tm1_p) => fol_unify(offset, tm1_p, tm2, sofar)
+        None => {
           let tm2_p_1 = fol_subst_bump(offset, Default::default(), tm2)
           if istriv(sofar, x_1, tm2_p_1) {
             sofar
@@ -756,8 +770,27 @@ fn fol_unify(
             sofar.prepend((tm2_p_1, x_1))
           }
         }
-        e => raise e
       }
+  }
+}
+
+///|
+fn fol_eq_list(
+  insts : @list.List[(FolTerm, Int64)],
+  l1 : @list.List[FolTerm],
+  l2 : @list.List[FolTerm],
+) -> Bool raise {
+  for a = l1, b = l2 {
+    match (a, b) {
+      (Empty, Empty) => break true
+      (More(h1, tail=t1), More(h2, tail=t2)) =>
+        if !fol_eq(insts, h1, h2) {
+          break false
+        } else {
+          continue t1, t2
+        }
+      _ => break false
+    }
   }
 }
 
@@ -774,35 +807,24 @@ fn fol_eq(
   physical_equal(tm1, tm2) ||
   (match (tm1, tm2) {
     (FolTerm::Fnapp(f, fargs), FolTerm::Fnapp(g, gargs)) =>
-      f == g &&
-      @lib.forall2(
-        (x68 : FolTerm, x69 : FolTerm) => fol_eq(insts, x68, x69),
-        fargs,
-        gargs,
-      )
+      f == g && fol_eq_list(insts, fargs, gargs)
     (_, FolTerm::Fvar(x)) =>
-      try {
-        let tm2_p = @lib.rev_assoc(x, insts)
-        fol_eq(insts, tm1, tm2_p)
-      } catch {
-        Failure("find") =>
+      match fol_rev_assoc_opt(x, insts) {
+        Some(tm2_p) => fol_eq(insts, tm1, tm2_p)
+        None =>
           istriv(insts, x, tm1) catch {
             Failure(_) => false
             e => raise e
           }
-        e => raise e
       }
     (FolTerm::Fvar(x_1), _) =>
-      try {
-        let tm1_p = @lib.rev_assoc(x_1, insts)
-        fol_eq(insts, tm1_p, tm2)
-      } catch {
-        Failure("find") =>
+      match fol_rev_assoc_opt(x_1, insts) {
+        Some(tm1_p) => fol_eq(insts, tm1_p, tm2)
+        None =>
           istriv(insts, x_1, tm2) catch {
             Failure(_) => false
             e => raise e
           }
-        e => raise e
       }
   })
 }
@@ -817,12 +839,7 @@ fn[TA : Compare] fol_atom_eq(
   let insts = x70
   let (p1, args1) = x71
   let (p2, args2) = x72
-  p1 == p2 &&
-  @lib.forall2(
-    (x73 : FolTerm, x74 : FolTerm) => fol_eq(insts, x73, x74),
-    args1,
-    args2,
-  )
+  p1 == p2 && fol_eq_list(insts, args1, args2)
 }
 
 ///|
@@ -955,6 +972,23 @@ fn[TA] insertan(
 }
 
 ///|
+fn fol_subst_partial_list(
+  insts : @list.List[(FolTerm, Int64)],
+  args : @list.List[FolTerm],
+) -> @list.List[FolTerm] raise {
+  match args {
+    Empty => args
+    More(a, tail=Empty) => @list.singleton(fol_subst_partial(insts, a))
+    More(a1, tail=More(a2, tail=Empty)) => {
+      let b1 = fol_subst_partial(insts, a1)
+      let b2 = fol_subst_partial(insts, a2)
+      @list.cons(b1, @list.singleton(b2))
+    }
+    _ => @lib.map((x90 : FolTerm) => fol_subst_partial(insts, x90), args)
+  }
+}
+
+///|
 /// `fol_subst_partial`
 fn fol_subst_partial(
   x88 : @list.List[(FolTerm, Int64)],
@@ -964,18 +998,16 @@ fn fol_subst_partial(
   let tm = x89
   match tm {
     FolTerm::Fvar(v) =>
-      try {
-        let t = @lib.rev_assoc(v, insts)
-        fol_subst_partial(insts, t)
-      } catch {
-        Failure("find") => tm
-        e => raise e
+      match fol_rev_assoc_opt(v, insts) {
+        Some(t) => fol_subst_partial(insts, t)
+        None => tm
       }
     FolTerm::Fnapp(f, args) =>
-      FolTerm::Fnapp(
-        f,
-        @lib.map((x90 : FolTerm) => fol_subst_partial(insts, x90), args),
-      )
+      if args is Empty {
+        tm
+      } else {
+        FolTerm::Fnapp(f, fol_subst_partial_list(insts, args))
+      }
   }
 }
 
