@@ -1,6 +1,6 @@
 # package	seconds: each package's tests on wasm-gc (debug build), as the hosted
 # machines of the Full suite workflow took them (three tests at once; run
-# 38866567399, 2026-10-16). tools/test.py balances shards with these.
+# 38866567399, 2026-10-16). tools/test.mbtx balances shards with these.
 # Legacy standalone Multivariate entries retain their earlier measurements;
 # the full suite now measures their combined make package.
 theories/100/arithmetic	25

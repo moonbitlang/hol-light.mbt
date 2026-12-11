@@ -1,0 +1,673 @@
+----
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+}
+----
+
+// Generate checked-in human-readable `<pkg>/interface.mbt` theory interfaces
+// and migrate non-core `*_ref_test.mbt` files off S-expression snapshots.
+//
+// Usage:
+//   moon run tools/gen_interface.mbtx -- library/iter
+//   moon run tools/gen_interface.mbtx -- --chain library/ringtheory
+//   moon run tools/gen_interface.mbtx -- --migrate-ref library/iter library/ringtheory
+
+///|
+struct CliArgs {
+  pkgs : Array[String]
+  target : String
+  chain : Bool
+  no_fast_deps : Bool
+  force : Bool
+  migrate_ref : Bool
+}
+
+///|
+fn join_path(a : String, b : String) -> String {
+  if a.is_empty() || a == "." {
+    b
+  } else if b.is_empty() || b == "." {
+    a
+  } else if a.has_suffix("/") {
+    a + b
+  } else {
+    a + "/" + b
+  }
+}
+
+///|
+fn strip_trailing_slash(s : String) -> String {
+  let mut cur = s
+  while cur.length() > 1 && cur.has_suffix("/") {
+    cur = cur[:cur.length() - 1].to_owned()
+  }
+  cur
+}
+
+///|
+fn dirname(path : String) -> String {
+  match path.rev_find("/") {
+    None => "."
+    Some(0) => "/"
+    Some(idx) => path[:idx].to_owned()
+  }
+}
+
+///|
+fn basename(path : String) -> String {
+  match path.rev_find("/") {
+    None => path
+    Some(idx) => path[idx + 1:].to_owned()
+  }
+}
+
+///|
+fn norm_member(raw : String) -> String {
+  let mut s = raw
+  while s.has_prefix("./") {
+    s = s[2:].to_owned()
+  }
+  strip_trailing_slash(s)
+}
+
+///|
+fn extract_quoted_strings(text : String) -> Array[String] {
+  let out : Array[String] = []
+  let chars = text.to_array()
+  let n = chars.length()
+  let mut i = 0
+  while i < n {
+    if chars[i] == '"' {
+      let sb = StringBuilder()
+      i += 1
+      while i < n && chars[i] != '"' {
+        if chars[i] == '\\' && i + 1 < n {
+          i += 1
+        }
+        sb.write_char(chars[i])
+        i += 1
+      }
+      if i < n && chars[i] == '"' {
+        i += 1
+      }
+      out.push(sb.to_string())
+    } else {
+      i += 1
+    }
+  }
+  out
+}
+
+///|
+fn extract_mod_name(text : String) -> String? {
+  for line_v in text.split("\n") {
+    let line = line_v.trim().to_owned()
+    if line.has_prefix("name") {
+      match line.find("=") {
+        Some(eq_idx) =>
+          if line[:eq_idx].trim().to_owned() == "name" {
+            let qs = extract_quoted_strings(line[eq_idx + 1:].to_owned())
+            if !qs.is_empty() {
+              return Some(qs[0])
+            }
+          }
+        None => ()
+      }
+    }
+  }
+  None
+}
+
+///|
+fn extract_begin_theory(text : String) -> String? {
+  let marker = "@theory.begin_theory("
+  match text.find(marker) {
+    None => None
+    Some(idx) => {
+      let after = text[idx + marker.length():].to_owned()
+      match after.find(")") {
+        None => None
+        Some(close_idx) => {
+          let qs = extract_quoted_strings(after[:close_idx].to_owned())
+          if qs.length() == 1 {
+            Some(qs[0])
+          } else {
+            None
+          }
+        }
+      }
+    }
+  }
+}
+
+///|
+async fn find_root() -> String {
+  let mut cur = @env.current_dir().unwrap_or(".")
+  for _ in 0..<8 {
+    if @fs.exists(join_path(cur, "moon.work")) {
+      return cur
+    }
+    let parent = dirname(cur)
+    if parent == cur {
+      break
+    }
+    cur = parent
+  }
+  @env.current_dir().unwrap_or(".")
+}
+
+///|
+async fn find_moon() -> String {
+  match @env.get_env_var("HOME") {
+    Some(home) => {
+      let candidate = join_path(home, ".moon/bin/moon")
+      if @fs.exists(candidate) {
+        return candidate
+      }
+    }
+    None => ()
+  }
+  "moon"
+}
+
+///|
+async fn workspace_members(root : String) -> Map[String, String] {
+  let out : Map[String, String] = Map([])
+  let work = join_path(root, "moon.work")
+  if !@fs.exists(work) {
+    return out
+  }
+  for raw in extract_quoted_strings(@fs.read_text(work)) {
+    let mod_dir = norm_member(raw)
+    let mod_file = join_path(join_path(root, mod_dir), "moon.mod")
+    if @fs.exists(mod_file) {
+      match extract_mod_name(@fs.read_text(mod_file)) {
+        Some(name) => out[mod_dir] = name
+        None => ()
+      }
+    }
+  }
+  out
+}
+
+///|
+fn artifact_dir(
+  out_base : String,
+  pkg : String,
+  members : Map[String, String],
+) -> String {
+  for mod_dir, mod_name in members {
+    if pkg == mod_dir {
+      return join_path(out_base, mod_name)
+    }
+    let prefix = mod_dir + "/"
+    if pkg.has_prefix(prefix) {
+      return join_path(
+        join_path(out_base, mod_name),
+        pkg[prefix.length():].to_owned(),
+      )
+    }
+  }
+  join_path(out_base, pkg)
+}
+
+///|
+async fn walk_inits(
+  root : String,
+  rel : String,
+  out : Map[String, String],
+) -> Unit {
+  let dir = if rel == "." { root } else { join_path(root, rel) }
+  let entries = @fs.readdir(dir, sort=true)
+  for name in entries {
+    if name.has_prefix(".") {
+      continue
+    }
+    if rel == "." && (name == "_build" || name == "tools" || name == "target") {
+      continue
+    }
+    let full = join_path(dir, name)
+    let k = @fs.kind(full) catch { _ => continue }
+    match k {
+      Directory => {
+        let next_rel = if rel == "." { name } else { rel + "/" + name }
+        walk_inits(root, next_rel, out)
+      }
+      Regular if name == "init.mbt" => {
+        let txt = @fs.read_text(full) catch { _ => continue }
+        match extract_begin_theory(txt) {
+          Some(th) => out[th] = rel
+          None => ()
+        }
+      }
+      _ => ()
+    }
+  }
+}
+
+///|
+async fn theory_to_pkg_map(root : String) -> Map[String, String] {
+  let out : Map[String, String] = Map([])
+  walk_inits(root, ".", out)
+  out
+}
+
+///|
+async fn theory_name_of(pkg_dir : String) -> String {
+  let init_file = join_path(pkg_dir, "init.mbt")
+  match extract_begin_theory(@fs.read_text(init_file)) {
+    Some(name) => name
+    None => {
+      println("Could not find @theory.begin_theory in \{init_file}")
+      @env.exit(1)
+    }
+  }
+}
+
+///|
+fn format_interface_mbt(
+  rel_pkg : String,
+  theory_name : String,
+  text : String,
+) -> String {
+  let lines : Array[String] = [
+    "// Checked-in human-readable theory interface for \{theory_name}.",
+    "// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- \{rel_pkg}`.",
+    "",
+    "///|",
+    "pub let theory_interface : String =",
+  ]
+  for line_v in text.split("\n") {
+    lines.push("  #|\{line_v.to_owned()}")
+  }
+  lines.push("")
+  lines.push("///|")
+  lines.push("fn init {")
+  lines.push(
+    "  @theory.register_interface(\"\{theory_name}\", theory_interface)",
+  )
+  lines.push("}")
+  lines.push("")
+  lines.join("\n")
+}
+
+///|
+fn parse_exported_interfaces(out : String) -> Map[String, String] {
+  let exported : Map[String, String] = Map([])
+  let begin_marker = "HOLI_EXPORT_BEGIN:"
+  let end_marker = "\nHOLI_EXPORT_END"
+  let mut rest : StringView = out
+  while true {
+    match rest.find(begin_marker) {
+      None => break
+      Some(b_idx) => {
+        let after_begin = rest[b_idx + begin_marker.length():]
+        match after_begin.find("\n") {
+          None => break
+          Some(nl_idx) => {
+            let name = after_begin[:nl_idx].trim().to_owned()
+            let body_start = after_begin[nl_idx + 1:]
+            match body_start.find(end_marker) {
+              None => break
+              Some(e_idx) => {
+                exported[name] = body_start[:e_idx].to_owned()
+                rest = body_start[e_idx + end_marker.length():]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  exported
+}
+
+///|
+async fn compute_stack_limit_kb(kb : Int32) -> Int32 {
+  let want = kb + 2048
+  let res = @process.run(
+    "sh",
+    ["-c", "ulimit -Hs"],
+    stdout=Collect,
+    stderr=Discard,
+  ) catch {
+    _ => return want
+  }
+  let raw = (res.stdout_text() catch { _ => "" }).trim().to_owned()
+  if raw == "unlimited" || raw.is_empty() {
+    return want
+  }
+  let hard = @string.parse_int(raw) catch { _ => return want }
+  if want < hard {
+    want
+  } else {
+    hard
+  }
+}
+
+///|
+fn format_fixed2(v : Double) -> String {
+  let hundredths = (v * 100.0 + 0.5).to_int64()
+  let whole = hundredths / 100L
+  let frac = hundredths % 100L
+  let frac_s = if frac < 10L { "0\{frac}" } else { "\{frac}" }
+  "\{whole}.\{frac_s}"
+}
+
+///|
+async fn run_export(
+  root : String,
+  pkg : String,
+  pkg_dir : String,
+  target : String,
+  chain : Bool,
+  fast_deps : Bool,
+) -> (Map[String, String], Double) {
+  let theory_name = theory_name_of(pkg_dir)
+  let tmp_test = join_path(pkg_dir, "_interface_export_wbtest.mbt")
+  let fast_str = if fast_deps { "true" } else { "false" }
+  let test_src = if chain {
+    "///|\n" +
+    "test \"export holi interface chain\" {\n" +
+    "  @theory.fast_load.val = \{fast_str}\n" +
+    "  @theory.export_on_load.val = true\n" +
+    "  @theory.on_export.val = fn(name, text) {\n" +
+    "    println(\"HOLI_EXPORT_BEGIN:\" + name)\n" +
+    "    println(text)\n" +
+    "    println(\"HOLI_EXPORT_END\")\n" +
+    "  }\n" +
+    "  load()\n" +
+    "}\n"
+  } else {
+    "///|\n" +
+    "test \"export holi interface\" {\n" +
+    "  @theory.fast_load.val = \{fast_str}\n" +
+    "  @theory.force_prove(\"\{theory_name}\")\n" +
+    "  load()\n" +
+    "  let text = thm_store.export_interface()\n" +
+    "  println(\"HOLI_EXPORT_BEGIN:\" + thm_store.theory())\n" +
+    "  println(text)\n" +
+    "  println(\"HOLI_EXPORT_END\")\n" +
+    "}\n"
+  }
+  @fs.write_text(tmp_test, test_src, create_mode=CreateOrTruncate)
+  defer @fs.remove(tmp_test, allow_missing=true)
+  let moon = find_moon()
+  let moon_dir = dirname(moon)
+  let moonrun = if moon_dir != "." && @fs.exists(join_path(moon_dir, "moonrun")) {
+    join_path(moon_dir, "moonrun")
+  } else {
+    "moonrun"
+  }
+  let t0 = @async.now()
+  let mut run_rc = 0
+  let mut out = ""
+  if target == "wasm" || target == "wasm-gc" {
+    let build_res = @process.run(
+      moon,
+      ["test", "--target", target, "--build-only", "-j", "1", pkg],
+      cwd=root,
+      stdout=Inherit,
+      stderr=Inherit,
+      accepted_exit_code=fn(_) { true },
+    )
+    if build_res.exit_code != 0 {
+      fail("Build failed for \{pkg} (exit \{build_res.exit_code})")
+    }
+    let members = workspace_members(root)
+    let out_dir = artifact_dir(
+      join_path(root, "_build/\{target}/debug/test"),
+      pkg,
+      members,
+    )
+    let entries = @fs.readdir(out_dir, sort=true)
+    let wasms = entries
+      .filter(fn(n) { n.has_suffix(".whitebox_test.wasm") })
+      .map(fn(n) { join_path(out_dir, n) })
+    if wasms.length() != 1 {
+      fail("Expected 1 whitebox_test.wasm in \{out_dir}, got \{wasms.length()}")
+    }
+    let stack_kb = compute_stack_limit_kb(60000)
+    let r = @process.run(
+      "sh",
+      [
+        "-c",
+        "ulimit -s \{stack_kb} 2>/dev/null; exec \"$1\" --stack-size 60000 --test-args \"_interface_export_wbtest.mbt:0-1\" \"$2\" --",
+        "sh",
+        moonrun,
+        wasms[0],
+      ],
+      cwd=root,
+      stdout=Collect,
+      stderr=Collect,
+      accepted_exit_code=fn(_) { true },
+    )
+    run_rc = r.exit_code
+    out = @utf8.decode_lossy(r.stdout_binary()) +
+      "\n" +
+      @utf8.decode_lossy(r.stderr_binary())
+  } else {
+    let rel_tmp = join_path(pkg, "_interface_export_wbtest.mbt")
+    let r = @process.run(
+      moon,
+      ["test", "--target", "native", "-j", "4", rel_tmp],
+      cwd=root,
+      stdout=Collect,
+      stderr=Collect,
+      accepted_exit_code=fn(_) { true },
+    )
+    run_rc = r.exit_code
+    out = @utf8.decode_lossy(r.stdout_binary()) +
+      "\n" +
+      @utf8.decode_lossy(r.stderr_binary())
+  }
+  let dt = (@async.now() - t0).to_double() / 1000.0
+  if run_rc != 0 {
+    let tail = if out.length() > 4000 {
+      out[out.length() - 4000:].to_owned()
+    } else {
+      out
+    }
+    fail("Export test failed for \{pkg} (exit \{run_rc}):\n\{tail}")
+  }
+  let exported = parse_exported_interfaces(out)
+  if exported.is_empty() {
+    let tail = if out.length() > 2000 {
+      out[out.length() - 2000:].to_owned()
+    } else {
+      out
+    }
+    fail(
+      "No HOLI_EXPORT_BEGIN marker captured for \{pkg}.\nOutput tail:\n\{tail}",
+    )
+  }
+  (exported, dt)
+}
+
+///|
+fn has_nonempty_extra(old_txt : String) -> Bool {
+  let b = "// BEGIN EXTRA\n"
+  let e = "// END EXTRA"
+  match old_txt.find(b) {
+    None => false
+    Some(b_idx) => {
+      let after = old_txt[b_idx + b.length():]
+      match after.find(e) {
+        None => false
+        Some(e_idx) => !after[:e_idx].trim().is_empty()
+      }
+    }
+  }
+}
+
+///|
+async fn migrate_ref_test(pkg_dir : String) -> (String, Bool) {
+  let pkg_name = basename(pkg_dir)
+  let theory_name = theory_name_of(pkg_dir)
+  let ref_file = join_path(pkg_dir, "\{pkg_name}_ref_test.mbt")
+  if !@fs.exists(ref_file) {
+    return (ref_file, false)
+  }
+  let old_txt = @fs.read_text(ref_file)
+  if has_nonempty_extra(old_txt) {
+    return (ref_file, false)
+  }
+  let lines : Array[String] = [
+    "// Kernel-safety and interface-verification test for \{theory_name}.",
+    "",
+    "///|",
+    "test \"\{theory_name} verifies checked-in interface\" {",
+    "  @theory.fast_load.val = true",
+    "  @testkit.force_prove(\"\{theory_name}\")",
+    "  @\{pkg_name}.load()",
+    "  @testkit.check_axioms()",
+    "  assert_eq(",
+    "    @theory.export_theory_interface(\"\{theory_name}\"),",
+    "    @\{pkg_name}.theory_interface,",
+    "  )",
+    "}",
+    "",
+  ]
+  @fs.write_text(ref_file, lines.join("\n"), create_mode=CreateOrTruncate)
+  (ref_file, true)
+}
+
+///|
+fn parse_cli(argv : Array[String]) -> CliArgs {
+  let pkgs : Array[String] = []
+  let mut target = "native"
+  let mut chain = false
+  let mut no_fast_deps = false
+  let mut force = false
+  let mut migrate_ref = false
+  let mut i = 1
+  while i < argv.length() {
+    let arg = argv[i]
+    if arg == "--help" || arg == "-h" {
+      println(
+        "usage: moon run tools/gen_interface.mbtx -- [--target native|wasm|wasm-gc] [--chain] [--no-fast-deps] [--force] [--migrate-ref] <pkg>...",
+      )
+      @env.exit(0)
+    } else if arg == "--target" && i + 1 < argv.length() {
+      target = argv[i + 1]
+      if target != "native" && target != "wasm" && target != "wasm-gc" {
+        println("invalid --target: \{target}")
+        @env.exit(2)
+      }
+      i += 2
+    } else if arg == "--chain" {
+      chain = true
+      i += 1
+    } else if arg == "--no-fast-deps" {
+      no_fast_deps = true
+      i += 1
+    } else if arg == "--force" {
+      force = true
+      i += 1
+    } else if arg == "--migrate-ref" {
+      migrate_ref = true
+      i += 1
+    } else if arg.has_prefix("-") {
+      println("unknown option: \{arg}")
+      @env.exit(2)
+    } else {
+      pkgs.push(strip_trailing_slash(arg))
+      i += 1
+    }
+  }
+  if pkgs.is_empty() {
+    println("error: at least one package directory is required")
+    @env.exit(2)
+  }
+  { pkgs, target, chain, no_fast_deps, force, migrate_ref, }
+}
+
+///|
+async fn main {
+  let root = find_root()
+  let args = parse_cli(@env.args())
+  let t2p = theory_to_pkg_map(root)
+  for pkg in args.pkgs {
+    let pkg_dir = join_path(root, pkg)
+    println(
+      "Exporting interface for \{pkg} (target=\{args.target}, chain=\{args.chain}) ...",
+    )
+    let (exported, dt) = run_export(
+      root,
+      pkg,
+      pkg_dir,
+      args.target,
+      args.chain,
+      !args.no_fast_deps,
+    )
+    let written_dirs : Array[String] = []
+    for th_name, text in exported {
+      match t2p.get(th_name) {
+        None =>
+          println(
+            "  Warning: unknown package for theory '\{th_name}', skipping",
+          )
+        Some(rel_dir) => {
+          let target_dir = join_path(root, rel_dir)
+          let out_file = join_path(target_dir, "interface.mbt")
+          if @fs.exists(out_file) && !args.force && rel_dir != pkg {
+            continue
+          }
+          @fs.write_text(
+            out_file,
+            format_interface_mbt(rel_dir, th_name, text),
+            create_mode=CreateOrTruncate,
+          )
+          written_dirs.push(rel_dir)
+          let line_count = text.split("\n").count()
+          println(
+            "  Wrote \{rel_dir}/interface.mbt (\{text.length()} chars, \{line_count} lines)",
+          )
+        }
+      }
+    }
+    println(
+      "  Done in \{format_fixed2(dt)}s (\{exported.length()} theory/theories exported)",
+    )
+    if args.migrate_ref {
+      for rel_dir in written_dirs {
+        let (_, migrated) = migrate_ref_test(join_path(root, rel_dir))
+        let pkg_name = basename(rel_dir)
+        let ref_rel = "\{rel_dir}/\{pkg_name}_ref_test.mbt"
+        if migrated {
+          println("  Migrated \{ref_rel}")
+        } else {
+          println(
+            "  Skipped migrating \{ref_rel} (has custom // BEGIN EXTRA checks — convert manually)",
+          )
+        }
+      }
+    }
+  }
+}
+
+///|
+test "extract_begin_theory and parse_exported_interfaces" {
+  assert_eq(
+    extract_begin_theory(
+      "let thm_store = @theory.begin_theory(\"Library/iter.ml\")",
+    ),
+    Some("Library/iter.ml"),
+  )
+  let sample = "noise\nHOLI_EXPORT_BEGIN:Library/iter.ml\nline1\nline2\nHOLI_EXPORT_END\ntail"
+  let parsed = parse_exported_interfaces(sample)
+  assert_eq(parsed.get("Library/iter.ml"), Some("line1\nline2"))
+}
+
+///|
+test "has_nonempty_extra detects custom ref test blocks" {
+  assert_false(has_nonempty_extra("// BEGIN EXTRA\n\n// END EXTRA"))
+  assert_true(
+    has_nonempty_extra("// BEGIN EXTRA\nassert_eq(1, 1)\n// END EXTRA"),
+  )
+}

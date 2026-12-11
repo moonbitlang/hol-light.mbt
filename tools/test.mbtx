@@ -1,0 +1,1611 @@
+----
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+}
+----
+
+// Run the HOL Light test suite a tier (and a shard) at a time.
+//
+// Usage:
+//   moon run tools/test.mbtx -- [tier ...] [--target T] [--shard I/N]
+//     [-j JOBS] [--build-jobs N] [--stack-size KB] [--max-rss-gb GB]
+//     [--times] [--list]
+
+///|
+let quick_pkgs : Array[String] = [
+  "kernel", "core/lib", "core/num", "core/pp", "core/basics", "core/nets", "core/printer",
+  "core/preterm", "core/lexer", "core/parserutil", "core/equal", "core/bool", "core/drule",
+  "core/tactics", "core/itab", "core/simp", "core/testkit", "core/tests/forall",
+]
+
+///|
+let core_test_pkgs : Array[String] = ["core/tests/hol_printer"]
+
+///|
+let wasm_external_solver_skip : Array[String] = [
+  "solvers/cadical/test", "solvers/minisat/minisat_prove", "theories/100/ceva", "theories/100/thales",
+  "theories/examples/solovay", "theories/tutorial/Custom_tactics", "theories/tutorial/Defining_new_types",
+  "theories/tutorial/Vectors",
+]
+
+///|
+struct Args {
+  tiers : Array[String]
+  target : String?
+  shard : String?
+  jobs : Int32
+  build_jobs : String
+  stack_size : Int32
+  max_rss_gb : Double
+  times : Bool
+  list : Bool
+}
+
+///|
+struct TestJob {
+  pkg : String
+  kind : String
+  exe : String
+  args : String
+  count : Int32
+}
+
+///|
+struct JobResult {
+  pkg : String
+  seconds : Double
+  total : Int32
+  passed : Int32
+  ok : Bool
+  peak_gb : Double
+}
+
+///|
+struct Phases {
+  target : String
+  build_wait_seconds : Double
+  build_seconds : Double
+  mut execution_seconds : Double?
+}
+
+///|
+struct ParsedResult {
+  file : String
+  index : Int32
+  message : String
+}
+
+///|
+fn contains_str(arr : Array[String], target : String) -> Bool {
+  arr.iter().any(fn(x) { x == target })
+}
+
+///|
+fn join_path(a : String, b : String) -> String {
+  if a.is_empty() || a == "." {
+    b
+  } else if b.is_empty() || b == "." {
+    a
+  } else if a.has_suffix("/") {
+    a + b
+  } else {
+    a + "/" + b
+  }
+}
+
+///|
+fn strip_trailing_slash(s : String) -> String {
+  let mut cur = s
+  while cur.length() > 1 && cur.has_suffix("/") {
+    cur = cur[:cur.length() - 1].to_owned()
+  }
+  cur
+}
+
+///|
+fn dirname(path : String) -> String {
+  match path.rev_find("/") {
+    None => "."
+    Some(0) => "/"
+    Some(idx) => path[:idx].to_owned()
+  }
+}
+
+///|
+fn basename(path : String) -> String {
+  match path.rev_find("/") {
+    None => path
+    Some(idx) => path[idx + 1:].to_owned()
+  }
+}
+
+///|
+fn norm_member(raw : String) -> String {
+  let mut s = raw
+  while s.has_prefix("./") {
+    s = s[2:].to_owned()
+  }
+  strip_trailing_slash(s)
+}
+
+///|
+fn first_segment(pkg : String) -> String {
+  match pkg.find("/") {
+    None => pkg
+    Some(idx) => pkg[:idx].to_owned()
+  }
+}
+
+///|
+fn is_numbered_chain_file(name : String) -> Bool {
+  if name.length() < 3 {
+    return false
+  }
+  let cs = name.to_array()
+  cs[0] >= '0' && cs[0] <= '9' && cs[1] >= '0' && cs[1] <= '9' && cs[2] == '_'
+}
+
+///|
+fn format_fixed1(v : Double) -> String {
+  let neg = v < 0.0
+  let abs_v = if neg { -v } else { v }
+  let tenths = (abs_v * 10.0 + 0.5).to_int64()
+  let whole = tenths / 10L
+  let frac = tenths % 10L
+  let sign = if neg { "-" } else { "" }
+  "\{sign}\{whole}.\{frac}"
+}
+
+///|
+fn format_rounded_int(v : Double) -> Int32 {
+  (v + 0.5).to_int()
+}
+
+///|
+fn pad_left(s : String, width : Int32) -> String {
+  if s.length() >= width {
+    return s
+  }
+  let sb = StringBuilder()
+  for _ in 0..<(width - s.length()) {
+    sb.write_char(' ')
+  }
+  sb.write_string(s)
+  sb.to_string()
+}
+
+///|
+fn extract_quoted_strings(text : String) -> Array[String] {
+  let out : Array[String] = []
+  let chars = text.to_array()
+  let n = chars.length()
+  let mut i = 0
+  while i < n {
+    if chars[i] == '"' {
+      let sb = StringBuilder()
+      i += 1
+      while i < n && chars[i] != '"' {
+        if chars[i] == '\\' && i + 1 < n {
+          i += 1
+        }
+        sb.write_char(chars[i])
+        i += 1
+      }
+      if i < n && chars[i] == '"' {
+        i += 1
+      }
+      out.push(sb.to_string())
+    } else {
+      i += 1
+    }
+  }
+  out
+}
+
+///|
+fn extract_mod_name(text : String) -> String? {
+  for line_v in text.split("\n") {
+    let line = line_v.trim().to_owned()
+    if line.has_prefix("name") {
+      match line.find("=") {
+        Some(eq_idx) => {
+          let lhs = line[:eq_idx].trim().to_owned()
+          if lhs == "name" {
+            let rhs = line[eq_idx + 1:].trim().to_owned()
+            let qs = extract_quoted_strings(rhs)
+            if qs.length() > 0 {
+              return Some(qs[0])
+            }
+          }
+        }
+        None => ()
+      }
+    }
+  }
+  None
+}
+
+///|
+async fn workspace_members(root : String) -> Map[String, String] {
+  let out : Map[String, String] = Map([])
+  let work = join_path(root, "moon.work")
+  if !@fs.exists(work) {
+    return out
+  }
+  let work_txt = @fs.read_text(work)
+  for raw in extract_quoted_strings(work_txt) {
+    let mod_dir = norm_member(raw)
+    let mod_file = join_path(join_path(root, mod_dir), "moon.mod")
+    if @fs.exists(mod_file) {
+      match extract_mod_name(@fs.read_text(mod_file)) {
+        Some(name) => out[mod_dir] = name
+        None => ()
+      }
+    }
+  }
+  out
+}
+
+///|
+fn artifact_dir(
+  out_base : String,
+  pkg : String,
+  members : Map[String, String],
+) -> String {
+  for mod_dir, mod_name in members {
+    if pkg == mod_dir {
+      return join_path(out_base, mod_name)
+    }
+    let prefix = mod_dir + "/"
+    if pkg.has_prefix(prefix) {
+      return join_path(
+        join_path(out_base, mod_name),
+        pkg[prefix.length():].to_owned(),
+      )
+    }
+  }
+  join_path(out_base, pkg)
+}
+
+///|
+async fn walk_packages(
+  root : String,
+  rel : String,
+  out : Array[String],
+) -> Unit {
+  let dir = if rel == "." { root } else { join_path(root, rel) }
+  let entries = @fs.readdir(dir, sort=true)
+  let mut has_pkg = false
+  let mut has_test = false
+  let subdirs : Array[String] = []
+  for name in entries {
+    if name.has_prefix(".") {
+      continue
+    }
+    if rel == "." && (name == "tools" || name == "_build" || name == "target") {
+      continue
+    }
+    let full = join_path(dir, name)
+    let k = @fs.kind(full) catch { _ => continue }
+    match k {
+      Directory => subdirs.push(name)
+      Regular => {
+        if name == "moon.pkg" {
+          has_pkg = true
+        }
+        if name.has_suffix("_test.mbt") || name.has_suffix("_wbtest.mbt") {
+          has_test = true
+        }
+      }
+      _ => ()
+    }
+  }
+  if has_pkg && has_test {
+    out.push(rel)
+  }
+  for sub in subdirs {
+    let next_rel = if rel == "." { sub } else { rel + "/" + sub }
+    walk_packages(root, next_rel, out)
+  }
+}
+
+///|
+async fn discover_packages(root : String) -> Array[String] {
+  let out : Array[String] = []
+  walk_packages(root, ".", out)
+  out
+}
+
+///|
+fn tier_of(pkg : String) -> String {
+  if contains_str(quick_pkgs, pkg) {
+    return "quick"
+  }
+  if pkg == "kernel" ||
+    pkg.has_prefix("core/") ||
+    contains_str(core_test_pkgs, pkg) {
+    return "core"
+  }
+  let parts = pkg.split("/").map(fn(v) { v.to_owned() }).collect()
+  if parts.length() >= 2 && (parts[0] == "solvers" || parts[0] == "theories") {
+    return parts[1]
+  }
+  parts[0]
+}
+
+///|
+async fn select_packages(
+  root : String,
+  names : Array[String],
+  pkgs : Array[String],
+  only : Map[String, Array[String]],
+) -> Array[String] {
+  let out : Array[String] = []
+  for raw_n in names {
+    let n = strip_trailing_slash(raw_n)
+    let sel : Array[String] = []
+    let full = join_path(root, n)
+    if n.has_suffix(".mbt") &&
+      @fs.exists(full) &&
+      contains_str(pkgs, dirname(n)) {
+      let d = dirname(n)
+      let f = basename(n)
+      match only.get(d) {
+        Some(arr) => if !contains_str(arr, f) { arr.push(f) }
+        None => only[d] = [f]
+      }
+      sel.push(d)
+    } else if n == "all" {
+      for p in pkgs {
+        sel.push(p)
+      }
+    } else if n == "core" {
+      for p in pkgs {
+        if p == "kernel" || p.has_prefix("core/") {
+          sel.push(p)
+        }
+      }
+    } else if contains_str(pkgs, n) {
+      sel.push(n)
+    } else if pkgs.iter().any(fn(p) { p.has_prefix(n + "/") }) {
+      for p in pkgs {
+        if p.has_prefix(n + "/") {
+          sel.push(p)
+        }
+      }
+    } else {
+      for p in pkgs {
+        if tier_of(p) == n {
+          sel.push(p)
+        }
+      }
+    }
+    if sel.is_empty() {
+      let tier_set : Array[String] = []
+      for p in pkgs {
+        let t = tier_of(p)
+        if !contains_str(tier_set, t) {
+          tier_set.push(t)
+        }
+        if p.contains("/") {
+          let seg = first_segment(p)
+          if !contains_str(tier_set, seg) {
+            tier_set.push(seg)
+          }
+        }
+      }
+      tier_set.sort()
+      let msg = "no tier or package '\{n}'; tiers: " +
+        tier_set.join(" ") +
+        " all"
+      println(msg)
+      @env.exit(1)
+    }
+    for p in sel {
+      if !contains_str(out, p) {
+        out.push(p)
+      }
+    }
+  }
+  out
+}
+
+///|
+fn parse_weights_text(
+  text : String,
+  pkgs : Array[String],
+) -> Map[String, Double] {
+  let known : Map[String, Double] = Map([])
+  for line_v in text.split("\n") {
+    let line = line_v.trim().to_owned()
+    if line.is_empty() || line.has_prefix("#") {
+      continue
+    }
+    let parts = line.split("\t").map(fn(v) { v.to_owned() }).collect()
+    if parts.length() >= 2 {
+      let sec = @string.parse_double(parts[1]) catch { _ => 60.0 }
+      known[parts[0]] = sec
+    }
+  }
+  let out : Map[String, Double] = Map([])
+  for p in pkgs {
+    match known.get(p) {
+      Some(v) => out[p] = v
+      None => {
+        let mut sum = 0.0
+        let mut cnt = 0
+        let tp = tier_of(p)
+        for q, v in known {
+          if tier_of(q) == tp {
+            sum += v
+            cnt += 1
+          }
+        }
+        out[p] = if cnt > 0 { sum / cnt.to_double() } else { 60.0 }
+      }
+    }
+  }
+  out
+}
+
+///|
+async fn load_weights(
+  root : String,
+  pkgs : Array[String],
+) -> Map[String, Double] {
+  let times_path = join_path(root, "tools/test_times.tsv")
+  let text = if @fs.exists(times_path) { @fs.read_text(times_path) } else { "" }
+  parse_weights_text(text, pkgs)
+}
+
+///|
+fn shard_packages(
+  pkgs : Array[String],
+  w : Map[String, Double],
+  i : Int32,
+  n : Int32,
+) -> Array[String] {
+  let parts : Array[Array[String]] = []
+  let loads : Array[Double] = []
+  for _ in 0..<n {
+    parts.push([])
+    loads.push(0.0)
+  }
+  let sorted = pkgs.copy()
+  sorted.sort_by(fn(a, b) {
+    let wa = w.get(a).unwrap_or(60.0)
+    let wb = w.get(b).unwrap_or(60.0)
+    if wb > wa {
+      1
+    } else if wb < wa {
+      -1
+    } else {
+      a.compare(b)
+    }
+  })
+  for p in sorted {
+    let mut best = 0
+    for k = 1; k < n; k = k + 1 {
+      if loads[k] < loads[best] {
+        best = k
+      }
+    }
+    parts[best].push(p)
+    loads[best] = loads[best] + w.get(p).unwrap_or(60.0)
+  }
+  let idx_map : Map[String, Int32] = Map([])
+  for idx, p in pkgs {
+    idx_map[p] = idx
+  }
+  let chosen = parts[i - 1]
+  chosen.sort_by(fn(a, b) {
+    idx_map.get(a).unwrap_or(0).compare(idx_map.get(b).unwrap_or(0))
+  })
+  chosen
+}
+
+///|
+fn describe_failure(message : String) -> String {
+  let prefix = "@EXPECT_FAILED "
+  if message.has_prefix(prefix) {
+    let raw = message[prefix.length():].to_owned()
+    let parsed : Json? = Some(@json.parse(raw)) catch { _ => None }
+    match parsed {
+      Some(Object(obj)) => {
+        let expect_s = match obj.get("expect") {
+          Some(String(s)) => s
+          Some(other) => other.stringify()
+          None => ""
+        }
+        let actual_s = match obj.get("actual") {
+          Some(String(s)) => s
+          Some(other) => other.stringify()
+          None => ""
+        }
+        let want = expect_s.split("\n").map(fn(v) { v.to_owned() }).collect()
+        let got = actual_s.split("\n").map(fn(v) { v.to_owned() }).collect()
+        let min_len = if want.length() < got.length() {
+          want.length()
+        } else {
+          got.length()
+        }
+        let mut diff_i = min_len
+        for k = 0; k < min_len; k = k + 1 {
+          if want[k] != got[k] {
+            diff_i = k
+            break
+          }
+        }
+        let (filename, start_line) = match obj.get("loc") {
+          Some(Object(loc)) => {
+            let f = match loc.get("filename") {
+              Some(String(s)) => s
+              _ => "?"
+            }
+            let l = match loc.get("start_line") {
+              Some(Number(num, ..)) => num.to_int().to_string()
+              Some(String(s)) => s
+              _ => "?"
+            }
+            (f, l)
+          }
+          _ => ("?", "?")
+        }
+        let w_line = if diff_i < want.length() { want[diff_i] } else { "<end>" }
+        let g_line = if diff_i < got.length() { got[diff_i] } else { "<end>" }
+        let w_trunc = if w_line.length() > 300 {
+          w_line[:300].to_owned()
+        } else {
+          w_line
+        }
+        let g_trunc = if g_line.length() > 300 {
+          g_line[:300].to_owned()
+        } else {
+          g_line
+        }
+        return "expect test at \{filename}:\{start_line} differs from line \{diff_i + 1} (\{want.length()} lines expected, \{got.length()} actual)\n     - \{w_trunc}\n     + \{g_trunc}"
+      }
+      _ => ()
+    }
+  }
+  if message.length() > 600 {
+    message[:600].to_owned()
+  } else {
+    message
+  }
+}
+
+///|
+fn diagnostic_lines(err : String, out : String) -> Array[String] {
+  let primary : Array[String] = []
+  for l_v in err.trim().split("\n") {
+    let l = l_v.to_owned()
+    if l.trim().is_empty() ||
+      l == "----- BEGIN MOON TEST RESULT -----" ||
+      l == "----- END MOON TEST RESULT -----" ||
+      l.has_prefix("{\"type\":") {
+      continue
+    }
+    primary.push(l)
+  }
+  if !primary.is_empty() {
+    return primary
+  }
+  let combined = err + "\n" + out
+  let fallback : Array[String] = []
+  for l_v in combined.trim().split("\n") {
+    let l = l_v.to_owned()
+    if !l.trim().is_empty() {
+      fallback.push(l)
+    }
+  }
+  fallback
+}
+
+///|
+fn parse_result_stream(stream : String) -> Array[ParsedResult] {
+  let out : Array[ParsedResult] = []
+  for l_v in stream.split("\n") {
+    let l = l_v.to_owned()
+    if !l.has_prefix("{\"type\":\"result\"") {
+      continue
+    }
+    let j : Json? = Some(@json.parse(l)) catch { _ => None }
+    match j {
+      Some(Object(obj)) => {
+        let file = match obj.get("file") {
+          Some(String(s)) => s
+          _ => ""
+        }
+        let index = match obj.get("index") {
+          Some(Number(n, ..)) => n.to_int()
+          _ => 0
+        }
+        let message = match obj.get("message") {
+          Some(String(s)) => s
+          _ => ""
+        }
+        out.push({ file, index, message, })
+      }
+      _ => ()
+    }
+  }
+  out
+}
+
+///|
+async fn find_test_executables(
+  pkg_out : String,
+  target : String,
+  kind : String,
+) -> Array[String] {
+  let out : Array[String] = []
+  if !@fs.exists(pkg_out) {
+    return out
+  }
+  let entries = @fs.readdir(pkg_out, sort=true)
+  if target == "wasm" || target == "wasm-gc" {
+    let suffix = ".\{kind}_test.wasm"
+    for name in entries {
+      if name.has_suffix(suffix) {
+        out.push(join_path(pkg_out, name))
+      }
+    }
+    return out
+  }
+  let exe_suffix = ".\{kind}_test.exe"
+  for name in entries {
+    if name.has_suffix(exe_suffix) {
+      out.push(join_path(pkg_out, name))
+    }
+  }
+  if !out.is_empty() {
+    return out
+  }
+  let bare_suffix = ".\{kind}_test"
+  for name in entries {
+    if name.has_suffix(bare_suffix) {
+      let full = join_path(pkg_out, name)
+      let k = @fs.kind(full) catch { _ => continue }
+      if k is Regular {
+        out.push(full)
+      }
+    }
+  }
+  out
+}
+
+///|
+async fn collect_jobs(
+  root : String,
+  target : String,
+  ps : Array[String],
+  only : Map[String, Array[String]],
+  estimates : Map[String, Double],
+) -> Array[TestJob]? {
+  let out_base = join_path(root, "_build/\{target}/debug/test")
+  let members = workspace_members(root)
+  let jobs : Array[TestJob] = []
+  for p in ps {
+    let pkg_out = artifact_dir(out_base, p, members)
+    if !@fs.exists(pkg_out) {
+      continue
+    }
+    let entries = @fs.readdir(pkg_out, sort=true)
+    for name in entries {
+      if !name.has_prefix("__") ||
+        !name.has_suffix("_test_info.json") ||
+        name.length() <= 17 {
+        continue
+      }
+      let kind = name[2:name.length() - 15].to_owned()
+      let info_txt = @fs.read_text(join_path(pkg_out, name))
+      let j = @json.parse(info_txt) catch { _ => continue }
+      let files : Array[(String, Int32)] = []
+      match j {
+        Object(top) =>
+          match top.get("tests") {
+            Some(Object(tests_obj)) =>
+              for fname, val in tests_obj {
+                match val {
+                  Array(arr) if !arr.is_empty() =>
+                    files.push((fname, arr.length()))
+                  _ => ()
+                }
+              }
+            _ => ()
+          }
+        _ => ()
+      }
+      if !files.is_empty() &&
+        files.iter().all(fn(pair) { is_numbered_chain_file(pair.0) }) {
+        files.sort_by(fn(a, b) { a.0.compare(b.0) })
+      }
+      let filtered : Array[(String, Int32)] = []
+      for pair in files {
+        let keep = match only.get(p) {
+          None => true
+          Some(allowed) => contains_str(allowed, pair.0)
+        }
+        if keep {
+          filtered.push(pair)
+        }
+      }
+      if filtered.is_empty() {
+        continue
+      }
+      let exes = find_test_executables(pkg_out, target, kind)
+      if exes.length() != 1 {
+        println("   \{p}: no \{kind} test executable")
+        return None
+      }
+      let arg_parts : Array[String] = []
+      let mut total_count = 0
+      for pair in filtered {
+        arg_parts.push("\{pair.0}:0-\{pair.1}")
+        total_count += pair.1
+      }
+      jobs.push({
+        pkg: p,
+        kind,
+        exe: exes[0],
+        args: arg_parts.join("/"),
+        count: total_count,
+      })
+    }
+  }
+  jobs.sort_by(fn(a, b) {
+    let wa = estimates.get(a.pkg).unwrap_or(60.0)
+    let wb = estimates.get(b.pkg).unwrap_or(60.0)
+    if wb > wa {
+      1
+    } else if wb < wa {
+      -1
+    } else {
+      let c = a.pkg.compare(b.pkg)
+      if c != 0 {
+        c
+      } else {
+        a.kind.compare(b.kind)
+      }
+    }
+  })
+  Some(jobs)
+}
+
+///|
+async fn record_phases(root : String, target : String, phases : Phases) -> Unit {
+  let build_dir = join_path(root, "_build")
+  @fs.mkdir(build_dir, recursive=true, allow_existing=true)
+  let obj : Map[String, Json] = Map([])
+  obj["target"] = Json::string(phases.target)
+  obj["build_wait_seconds"] = Json::number(phases.build_wait_seconds)
+  obj["build_seconds"] = Json::number(phases.build_seconds)
+  obj["execution_seconds"] = match phases.execution_seconds {
+    Some(s) => Json::number(s)
+    None => Json::null()
+  }
+  let path = join_path(build_dir, "test_\{target}_timings.json")
+  @fs.write_text(
+    path,
+    Json::object(obj).stringify(indent=2) + "\n",
+    create_mode=CreateOrTruncate,
+  )
+}
+
+///|
+async fn record_times(root : String, secs : Map[String, Double]) -> Unit {
+  let path = join_path(root, "tools/test_times.tsv")
+  let head : Array[String] = []
+  let known : Map[String, String] = Map([])
+  if @fs.exists(path) {
+    for line_v in @fs.read_text(path).split("\n") {
+      let line = line_v.to_owned()
+      if line.has_prefix("#") {
+        head.push(line)
+      } else if !line.trim().is_empty() {
+        let parts = line.split("\t").map(fn(v) { v.to_owned() }).collect()
+        if parts.length() >= 2 {
+          known[parts[0]] = parts[1].trim().to_owned()
+        }
+      }
+    }
+  }
+  for p, s in secs {
+    let rounded = format_rounded_int(s)
+    let clamped = if rounded < 1 { 1 } else { rounded }
+    known[p] = clamped.to_string()
+  }
+  let keys : Array[String] = []
+  for k, _ in known {
+    keys.push(k)
+  }
+  keys.sort()
+  let sb = StringBuilder()
+  for h in head {
+    sb.write_string(h)
+    sb.write_char('\n')
+  }
+  for k in keys {
+    sb.write_string("\{k}\t\{known[k]}\n")
+  }
+  @fs.write_text(path, sb.to_string(), create_mode=CreateOrTruncate)
+}
+
+///|
+async fn compute_stack_limit_kb(kb : Int32) -> Int32 {
+  let want = kb + 2048
+  let res = @process.run(
+    "sh",
+    ["-c", "ulimit -Hs"],
+    stdout=Collect,
+    stderr=Discard,
+  ) catch {
+    _ => return want
+  }
+  let raw = (res.stdout_text() catch { _ => "" }).trim().to_owned()
+  if raw == "unlimited" || raw.is_empty() {
+    return want
+  }
+  let hard = @string.parse_int(raw) catch { _ => return want }
+  if want < hard {
+    want
+  } else {
+    hard
+  }
+}
+
+///|
+async fn detect_default_jobs() -> Int32 {
+  let res = @process.run(
+    "sh",
+    ["-c", "nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4"],
+    stdout=Collect,
+    stderr=Discard,
+  ) catch {
+    _ => return 4
+  }
+  let raw = (res.stdout_text() catch { _ => "4" }).trim().to_owned()
+  let cpus = @string.parse_int(raw) catch { _ => 4 }
+  let half = cpus / 2
+  if half < 1 {
+    1
+  } else if half > 8 {
+    8
+  } else {
+    half
+  }
+}
+
+///|
+async fn append_log_line(
+  log_mu : @async.Mutex,
+  logf : String,
+  line : String,
+) -> Unit {
+  log_mu.acquire()
+  defer log_mu.release()
+  @fs.write_text(logf, line, append=true, create_mode=OpenOrCreate) catch {
+    _ => ()
+  }
+}
+
+///|
+async fn run_locked_build(
+  root : String,
+  lock_path : String,
+  build_args : Array[String],
+) -> (Int64, Int64, @process.ProcessResult) {
+  let waiting = @async.now()
+  let lock_file = @fs.open(lock_path, mode=WriteOnly, create_mode=OpenOrCreate)
+  defer lock_file.close()
+  lock_file.lock(Exclusive)
+  defer lock_file.unlock()
+  let started = @async.now()
+  let build_res = @process.run(
+    "moon",
+    build_args,
+    cwd=root,
+    stdout=Collect,
+    stderr=Collect,
+    accepted_exit_code=fn(_) { true },
+  )
+  let build_ms = @async.now() - started
+  (started - waiting, build_ms, build_res)
+}
+
+///|
+async fn run_one_job(
+  root : String,
+  target : String,
+  job : TestJob,
+  stack_size : Int32,
+  stack_ulimit_kb : Int32,
+  max_rss_gb : Double,
+  logf : String,
+  log_mu : @async.Mutex,
+) -> JobResult {
+  let t0 = @async.now()
+  let sh_args : Array[String] = [
+    "-c",
+    "ulimit -s \{stack_ulimit_kb} 2>/dev/null; exec \"$@\"",
+    "sh",
+  ]
+  if target == "wasm" || target == "wasm-gc" {
+    sh_args.push("moonrun")
+    sh_args.push("--stack-size")
+    sh_args.push(stack_size.to_string())
+    sh_args.push("--test-args")
+    sh_args.push(job.args)
+    sh_args.push(job.exe)
+    sh_args.push("--")
+  } else {
+    sh_args.push(job.exe)
+    sh_args.push(job.args)
+  }
+  let mut stdout_str = ""
+  let mut stderr_str = ""
+  let mut exit_code = 0
+  let mut peak_gb = 0.0
+  let mut killed = false
+  @async.with_task_group(group => {
+    let proc = @process.spawn(
+      group,
+      "sh",
+      sh_args,
+      cwd=root,
+      stdout=Collect,
+      stderr=Collect,
+      cancel_handler=@process.hard_cancel(),
+      accepted_exit_code=fn(_) { true },
+    )
+    defer proc.stdout.close()
+    defer proc.stderr.close()
+    let pid = proc.pid
+    let done = Ref(false)
+    let out_task = group.spawn(allow_failure=true, () => {
+      @utf8.decode_lossy(proc.stdout.read_all())
+    })
+    let err_task = group.spawn(allow_failure=true, () => {
+      @utf8.decode_lossy(proc.stderr.read_all())
+    })
+    group.spawn_bg(no_wait=true, allow_failure=true, () => {
+      while !done.val {
+        @async.sleep(5000)
+        if done.val {
+          break
+        }
+        let ps_res = @process.run(
+          "ps",
+          ["-o", "rss=", "-p", pid.to_string()],
+          stdout=Collect,
+          stderr=Discard,
+          accepted_exit_code=fn(_) { true },
+        ) catch {
+          _ => continue
+        }
+        let raw = @utf8.decode_lossy(ps_res.stdout_binary()).trim().to_owned()
+        let rss_kb = @string.parse_double(raw) catch { _ => 0.0 }
+        let gb = rss_kb / 1048576.0
+        if gb > peak_gb {
+          peak_gb = gb
+        }
+        if gb > max_rss_gb {
+          killed = true
+          proc.cancel()
+          break
+        }
+      }
+    })
+    exit_code = proc.wait()
+    done.val = true
+    stdout_str = out_task.wait() catch { _ => "" }
+    stderr_str = err_task.wait() catch { _ => "" }
+  })
+  let dt = (@async.now() - t0).to_double() / 1000.0
+  let result_stream = if target == "native" { stderr_str } else { stdout_str }
+  let res = parse_result_stream(result_stream)
+  let bad = res.filter(fn(x) { !x.message.is_empty() })
+  let lines : Array[String] = []
+  for x in bad {
+    lines.push(
+      "   FAILED \{job.pkg} (\{job.kind}) \{x.file} #\{x.index}: \{describe_failure(x.message)}",
+    )
+  }
+  if killed {
+    lines.push(
+      "   FAILED \{job.pkg} (\{job.kind}): killed above \{max_rss_gb} GB of memory (--max-rss-gb), \{res.length()} of \{job.count} tests ran",
+    )
+  } else if exit_code != 0 || res.length() != job.count {
+    let diag = diagnostic_lines(stderr_str, stdout_str)
+    let tail : Array[String] = []
+    let limit = if diag.length() < 6 { diag.length() } else { 6 }
+    for k = 0; k < limit; k = k + 1 {
+      let l = diag[k]
+      tail.push(if l.length() > 300 { l[:300].to_owned() } else { l })
+    }
+    lines.push(
+      "   FAILED \{job.pkg} (\{job.kind}): exit \{exit_code}, \{res.length()} of \{job.count} tests ran\n     " +
+      tail.join("\n     "),
+    )
+  }
+  if !lines.is_empty() {
+    let bad_json : Array[Json] = bad.map(fn(x) {
+      let m : Map[String, Json] = Map([])
+      m["type"] = Json::string("result")
+      m["file"] = Json::string(x.file)
+      m["index"] = Json::number(x.index.to_double())
+      m["message"] = Json::string(x.message)
+      Json::object(m)
+    })
+    let entry : Map[String, Json] = Map([])
+    entry["package"] = Json::string(job.pkg)
+    entry["kind"] = Json::string(job.kind)
+    entry["failures"] = Json::array(bad_json)
+    entry["stderr"] = Json::string(stderr_str)
+    append_log_line(log_mu, logf, Json::object(entry).stringify() + "\n")
+  }
+  for l in lines {
+    println(l)
+  }
+  {
+    pkg: job.pkg,
+    seconds: dt,
+    total: job.count,
+    passed: res.length() - bad.length(),
+    ok: lines.is_empty(),
+    peak_gb,
+  }
+}
+
+///|
+async fn run_executables(
+  root : String,
+  target : String,
+  ps : Array[String],
+  only : Map[String, Array[String]],
+  a : Args,
+) -> Bool {
+  let build_dir = join_path(root, "_build")
+  @fs.mkdir(build_dir, recursive=true, allow_existing=true)
+  let logf = join_path(build_dir, "test_\{target}.log")
+  let tmp_dir = @env.get_env_var("TMPDIR").unwrap_or("/tmp")
+  let lock_path = join_path(tmp_dir, "hol-light-mbt-build.lock")
+  let build_args : Array[String] = [
+    "test",
+    "--target",
+    target,
+    "--build-only",
+    "-j",
+    a.build_jobs,
+  ]
+  for p in ps {
+    build_args.push(p)
+  }
+  let (wait_ms, build_ms, build_res) = run_locked_build(
+    root, lock_path, build_args,
+  )
+  let phases : Phases = {
+    target,
+    build_wait_seconds: wait_ms.to_double() / 1000.0,
+    build_seconds: build_ms.to_double() / 1000.0,
+    execution_seconds: None,
+  }
+  record_phases(root, target, phases)
+  println(
+    "   build: \{format_fixed1(phases.build_seconds)}s (lock wait: \{format_fixed1(phases.build_wait_seconds)}s)",
+  )
+  let b_out = @utf8.decode_lossy(build_res.stdout_binary()) +
+    @utf8.decode_lossy(build_res.stderr_binary())
+  @fs.write_text(logf, b_out, create_mode=CreateOrTruncate)
+  if build_res.exit_code != 0 {
+    let errs : Array[String] = []
+    for l_v in b_out.split("\n") {
+      let l = l_v.to_owned()
+      if l.has_prefix("Error") || l.has_prefix("error") {
+        errs.push(l)
+        if errs.length() >= 20 {
+          break
+        }
+      }
+    }
+    if !errs.is_empty() {
+      println(errs.join("\n"))
+    } else if b_out.length() > 2000 {
+      println(b_out[b_out.length() - 2000:].to_owned())
+    } else {
+      println(b_out)
+    }
+    println("   build failed: _build/test_\{target}.log")
+    return false
+  }
+  let estimates = load_weights(root, ps)
+  let jobs = match collect_jobs(root, target, ps, only, estimates) {
+    Some(js) => js
+    None => return false
+  }
+  let stack_ulimit_kb = compute_stack_limit_kb(a.stack_size)
+  let log_mu = @async.Mutex()
+  let executing = @async.now()
+  let tasks : Array[async () -> JobResult] = jobs.map(fn(job) {
+    async fn() {
+      run_one_job(
+        root,
+        target,
+        job,
+        a.stack_size,
+        stack_ulimit_kb,
+        a.max_rss_gb,
+        logf,
+        log_mu,
+      )
+    }
+  })
+  let results = @async.all(tasks, max_concurrency=a.jobs)
+  let exec_s = (@async.now() - executing).to_double() / 1000.0
+  phases.execution_seconds = Some(exec_s)
+  record_phases(root, target, phases)
+  println("   test execution: \{format_fixed1(exec_s)}s")
+  let mut total = 0
+  let mut passed = 0
+  let mut all_ok = true
+  for r in results {
+    total += r.total
+    passed += r.passed
+    if !r.ok {
+      all_ok = false
+    }
+  }
+  println(
+    "Total tests: \{total}, passed: \{passed}, failed: \{total - passed}.",
+  )
+  let by_mem = results.copy()
+  by_mem.sort_by(fn(x, y) {
+    if y.peak_gb > x.peak_gb {
+      1
+    } else if y.peak_gb < x.peak_gb {
+      -1
+    } else {
+      0
+    }
+  })
+  let top_parts : Array[String] = []
+  let top_n = if by_mem.length() < 3 { by_mem.length() } else { 3 }
+  for k = 0; k < top_n; k = k + 1 {
+    top_parts.push("\{by_mem[k].pkg} \{format_fixed1(by_mem[k].peak_gb)} GB")
+  }
+  println("   most memory: " + top_parts.join(", "))
+  if a.times {
+    let secs : Map[String, Double] = Map([])
+    for r in results {
+      secs[r.pkg] = secs.get(r.pkg).unwrap_or(0.0) + r.seconds
+    }
+    record_times(root, secs)
+  }
+  all_ok
+}
+
+///|
+async fn run_moon(
+  root : String,
+  target : String,
+  ps : Array[String],
+  a : Args,
+) -> Bool {
+  let build_dir = join_path(root, "_build")
+  @fs.mkdir(build_dir, recursive=true, allow_existing=true)
+  let logf = join_path(build_dir, "test_\{target}.log")
+  let cmd_args : Array[String] = [
+    "test",
+    "--target",
+    target,
+    "-j",
+    a.build_jobs,
+  ]
+  for p in ps {
+    cmd_args.push(p)
+  }
+  let res = @process.run(
+    "moon",
+    cmd_args,
+    cwd=root,
+    stdout=Collect,
+    stderr=DuplicateStdout,
+    accepted_exit_code=fn(_) { true },
+  )
+  let full = @utf8.decode_lossy(res.stdout_binary())
+  @fs.write_text(logf, full, create_mode=CreateOrTruncate)
+  let mut show = 0
+  for l_v in full.split("\n") {
+    let line = l_v.to_owned()
+    if line.has_prefix("Error") ||
+      line.has_prefix("error") ||
+      line.has_prefix("Total tests") ||
+      line.has_prefix("Diff:") ||
+      line.contains(" failed") ||
+      line.contains("FAILED") ||
+      line.to_lower().contains("panic") {
+      show = if line.has_prefix("Diff:") { 12 } else { 1 }
+    }
+    if show > 0 {
+      let trunc = if line.length() > 400 { line[:400].to_owned() } else { line }
+      println(trunc)
+      show -= 1
+    }
+  }
+  println("   log: _build/test_\{target}.log")
+  res.exit_code == 0
+}
+
+///|
+async fn find_root() -> String {
+  let mut cur = @env.current_dir().unwrap_or(".")
+  for _ in 0..<8 {
+    if @fs.exists(join_path(cur, "moon.work")) {
+      return cur
+    }
+    let parent = dirname(cur)
+    if parent == cur {
+      break
+    }
+    cur = parent
+  }
+  @env.current_dir().unwrap_or(".")
+}
+
+///|
+fn parse_positive_int(flag : String, raw : String) -> Int32 {
+  let v = @string.parse_int(raw) catch {
+    _ => {
+      println("invalid value for \{flag}: '\{raw}' (expected positive integer)")
+      @env.exit(2)
+    }
+  }
+  if v <= 0 {
+    println("invalid value for \{flag}: '\{raw}' (must be >= 1)")
+    @env.exit(2)
+  }
+  v
+}
+
+///|
+fn parse_positive_double(flag : String, raw : String) -> Double {
+  let v = @string.parse_double(raw) catch {
+    _ => {
+      println("invalid value for \{flag}: '\{raw}' (expected positive number)")
+      @env.exit(2)
+    }
+  }
+  if !(v > 0.0) {
+    println("invalid value for \{flag}: '\{raw}' (must be > 0)")
+    @env.exit(2)
+  }
+  v
+}
+
+///|
+fn split_flag_eq(arg : String) -> (String, String?) {
+  if !arg.has_prefix("--") {
+    return (arg, None)
+  }
+  match arg.find("=") {
+    None => (arg, None)
+    Some(idx) => (arg[:idx].to_owned(), Some(arg[idx + 1:].to_owned()))
+  }
+}
+
+///|
+async fn parse_args(argv : Array[String]) -> Args {
+  let tiers : Array[String] = []
+  let mut target : String? = None
+  let mut shard : String? = None
+  let mut jobs = detect_default_jobs()
+  let mut build_jobs = @env.get_env_var("HOL_MOON_JOBS").unwrap_or("4")
+  let mut stack_size = 60000
+  let mut max_rss_gb = 16.0
+  let mut times = false
+  let mut list = false
+  let mut i = 1
+  while i < argv.length() {
+    let raw_arg = argv[i]
+    let (arg, inline_val) = split_flag_eq(raw_arg)
+    let take_val = fn() -> String {
+      match inline_val {
+        Some(v) => {
+          i += 1
+          v
+        }
+        None => {
+          if i + 1 >= argv.length() {
+            println("missing value for \{arg}")
+            @env.exit(2)
+          }
+          let v = argv[i + 1]
+          i += 2
+          v
+        }
+      }
+    }
+    if arg == "--help" || arg == "-h" {
+      println(
+        "usage: moon run tools/test.mbtx -- [tier ...] [--target T] [--shard I/N] [-j JOBS] [--build-jobs N] [--stack-size KB] [--max-rss-gb GB] [--times] [--list]",
+      )
+      @env.exit(0)
+    } else if arg == "--target" {
+      target = Some(take_val())
+    } else if arg == "--shard" {
+      shard = Some(take_val())
+    } else if arg == "-j" || arg == "--jobs" {
+      jobs = parse_positive_int(arg, take_val())
+    } else if arg == "--build-jobs" {
+      let bj = parse_positive_int(arg, take_val())
+      build_jobs = bj.to_string()
+    } else if arg == "--stack-size" {
+      stack_size = parse_positive_int(arg, take_val())
+    } else if arg == "--max-rss-gb" {
+      max_rss_gb = parse_positive_double(arg, take_val())
+    } else if arg == "--times" && inline_val is None {
+      times = true
+      i += 1
+    } else if arg == "--list" && inline_val is None {
+      list = true
+      i += 1
+    } else if raw_arg.has_prefix("-") {
+      println("unknown option: \{raw_arg}")
+      @env.exit(2)
+    } else {
+      tiers.push(raw_arg)
+      i += 1
+    }
+  }
+  if tiers.is_empty() {
+    tiers.push("quick")
+  }
+  {
+    tiers,
+    target,
+    shard,
+    jobs,
+    build_jobs,
+    stack_size,
+    max_rss_gb,
+    times,
+    list,
+  }
+}
+
+///|
+async fn main {
+  let root = find_root()
+  let a = parse_args(@env.args())
+  let pkgs = discover_packages(root)
+  let only : Map[String, Array[String]] = Map([])
+  let mut sel = select_packages(root, a.tiers, pkgs, only)
+  let w = load_weights(root, sel)
+  match a.shard {
+    Some(spec) => {
+      let parts = spec.split("/").map(fn(v) { v.to_owned() }).collect()
+      if parts.length() != 2 {
+        println("--shard I/N: 1 <= I <= N")
+        @env.exit(1)
+      }
+      let idx = @string.parse_int(parts[0]) catch { _ => 0 }
+      let total = @string.parse_int(parts[1]) catch { _ => 0 }
+      if idx < 1 || idx > total {
+        println("--shard I/N: 1 <= I <= N")
+        @env.exit(1)
+      }
+      sel = shard_packages(sel, w, idx, total)
+    }
+    None => ()
+  }
+  let runs : Array[(String, Array[String])] = []
+  match a.target {
+    Some(t) => runs.push((t, sel))
+    None => {
+      let quick = sel.filter(fn(p) { tier_of(p) == "quick" })
+      if !quick.is_empty() {
+        runs.push(("wasm", quick))
+      }
+      runs.push(("wasm-gc", sel))
+    }
+  }
+  let explicit_pkgs = a.tiers.map(strip_trailing_slash)
+  let filtered_runs : Array[(String, Array[String])] = []
+  for pair in runs {
+    let (target, ps) = pair
+    if target == "wasm" || target == "wasm-gc" {
+      let skipped = ps.filter(fn(p) {
+        contains_str(wasm_external_solver_skip, p) &&
+        !contains_str(explicit_pkgs, p)
+      })
+      if !skipped.is_empty() {
+        println(
+          "   skipping \{skipped.length()} external-solver package(s) on \{target}: " +
+          skipped.join(", "),
+        )
+      }
+      let kept = ps.filter(fn(p) { !contains_str(skipped, p) })
+      if !kept.is_empty() {
+        filtered_runs.push((target, kept))
+      }
+    } else if !ps.is_empty() {
+      filtered_runs.push((target, ps))
+    }
+  }
+  if a.list {
+    for pair in filtered_runs {
+      let (target, ps) = pair
+      let mut sum_w = 0.0
+      let mut max_w = 0.0
+      for p in ps {
+        let wp = w.get(p).unwrap_or(60.0)
+        sum_w += wp
+        if wp > max_w {
+          max_w = wp
+        }
+      }
+      println(
+        "\{target}: \{ps.length()} packages, \{format_rounded_int(sum_w)}s of tests (longest \{format_rounded_int(max_w)}s)",
+      )
+      for p in ps {
+        let wp = format_rounded_int(w.get(p).unwrap_or(60.0)).to_string()
+        println("  \{pad_left(wp, 7)}s  \{p}")
+      }
+    }
+    return
+  }
+  let mut status = 0
+  for pair in filtered_runs {
+    let (target, ps) = pair
+    println("== \{target}: \{ps.length()} packages")
+    let t0 = @async.now()
+    let ok = if target == "wasm" || target == "wasm-gc" || target == "native" {
+      run_executables(root, target, ps, only, a)
+    } else {
+      run_moon(root, target, ps, a)
+    }
+    let dt = format_rounded_int((@async.now() - t0).to_double() / 1000.0)
+    let label = if ok { "ok" } else { "FAILED" }
+    println("== \{target}: \{label} in \{dt}s")
+    if !ok {
+      status = 1
+    }
+  }
+  if status != 0 {
+    @env.exit(status)
+  }
+}
+
+///|
+test "artifact_dir maps workspace members and fallback paths" {
+  let members : Map[String, String] = {
+    "kernel": "moonbitlang/hol_light_kernel",
+    "core": "moonbitlang/hol_light",
+  }
+  assert_eq(
+    artifact_dir("_build/wasm/debug/test", "kernel", members),
+    "_build/wasm/debug/test/moonbitlang/hol_light_kernel",
+  )
+  assert_eq(
+    artifact_dir("_build/wasm/debug/test", "core/lib", members),
+    "_build/wasm/debug/test/moonbitlang/hol_light/lib",
+  )
+  assert_eq(
+    artifact_dir("_build/wasm/debug/test", "other/pkg", members),
+    "_build/wasm/debug/test/other/pkg",
+  )
+}
+
+///|
+test "shard_packages balances heaviest first preserving package order" {
+  let pkgs = ["a", "b", "c", "d"]
+  let w : Map[String, Double] = { "a": 10.0, "b": 100.0, "c": 90.0, "d": 20.0 }
+  assert_eq(shard_packages(pkgs, w, 1, 2), ["a", "b"])
+  assert_eq(shard_packages(pkgs, w, 2, 2), ["c", "d"])
+}
+
+///|
+test "diagnostic_lines filters protocol markers on crash" {
+  let stderr = [
+    "----- BEGIN MOON TEST RESULT -----", "{\"type\":\"start\",\"file\":\"a_test.mbt\",\"index\":0,\"typed_results\":true}",
+    "----- END MOON TEST RESULT -----", "fatal: stack overflow in prover",
+  ].join("\n")
+  let diag = diagnostic_lines(stderr, "")
+  assert_eq(diag, ["fatal: stack overflow in prover"])
+}
+
+///|
+test "describe_failure formats first differing line of expect failure" {
+  let msg = "@EXPECT_FAILED {\"expect\":\"a\\nb\\nc\",\"actual\":\"a\\nX\\nc\",\"loc\":{\"filename\":\"foo_test.mbt\",\"start_line\":12}}"
+  let d = describe_failure(msg)
+  assert_true(d.contains("foo_test.mbt:12 differs from line 2"))
+  assert_true(d.contains("- b"))
+  assert_true(d.contains("+ X"))
+}
+
+///|
+test "parse_result_stream parses native stderr result json lines" {
+  let stream = [
+    "----- BEGIN MOON TEST RESULT -----", "{\"type\":\"result\",\"file\":\"01_first_test.mbt\",\"index\":0,\"message\":\"\"}",
+    "----- END MOON TEST RESULT -----", "{\"type\":\"result\",\"file\":\"02_second_test.mbt\",\"index\":1,\"message\":\"boom\"}",
+  ].join("\n")
+  let parsed = parse_result_stream(stream)
+  assert_eq(parsed.length(), 2)
+  assert_eq(parsed[0].file, "01_first_test.mbt")
+  assert_eq(parsed[0].message, "")
+  assert_eq(parsed[1].file, "02_second_test.mbt")
+  assert_eq(parsed[1].index, 1)
+  assert_eq(parsed[1].message, "boom")
+}
+
+///|
+async test "collect_jobs sorts long jobs first and preserves chain vs non-chain order" {
+  let tmp = @fs.tmpdir(prefix="hol-test-runner-")
+  for
+    spec in [
+      ("light", "{\"tests\":{\"z_test.mbt\":[{}],\"a_test.mbt\":[{},{}]}}"),
+      (
+        "heavy", "{\"tests\":{\"02_second_test.mbt\":[{},{}],\"01_first_test.mbt\":[{}]}}",
+      ),
+      ("medium", "{\"tests\":{\"test.mbt\":[{}]}}"),
+    ] {
+    let dir = join_path(tmp, "_build/wasm-gc/debug/test/" + spec.0)
+    @fs.mkdir(dir, recursive=true, allow_existing=true)
+    @fs.write_text(
+      join_path(dir, "__blackbox_test_info.json"),
+      spec.1,
+      create_mode=CreateOrTruncate,
+    )
+    @fs.write_text(
+      join_path(dir, "\{spec.0}.blackbox_test.wasm"),
+      "",
+      create_mode=CreateOrTruncate,
+    )
+  }
+  let estimates : Map[String, Double] = {
+    "light": 1.0,
+    "medium": 10.0,
+    "heavy": 100.0,
+  }
+  let jobs = collect_jobs(
+    tmp,
+    "wasm-gc",
+    ["light", "heavy", "medium"],
+    Map([]),
+    estimates,
+  ).unwrap()
+  assert_eq(jobs.map(fn(j) { j.pkg }), ["heavy", "medium", "light"])
+  assert_eq(jobs[0].args, "01_first_test.mbt:0-1/02_second_test.mbt:0-2")
+  assert_eq(jobs[0].count, 3)
+  assert_eq(jobs[2].args, "z_test.mbt:0-1/a_test.mbt:0-2")
+  assert_eq(jobs[2].count, 3)
+  @fs.remove(tmp, recursive=true, allow_missing=true)
+}
+
+///|
+async test "record_phases writes null execution_seconds on build failure" {
+  let tmp = @fs.tmpdir(prefix="hol-test-phases-")
+  record_phases(tmp, "wasm-gc", {
+    target: "wasm-gc",
+    build_wait_seconds: 2.0,
+    build_seconds: 5.0,
+    execution_seconds: None,
+  })
+  let raw = @fs.read_text(join_path(tmp, "_build/test_wasm-gc_timings.json"))
+  let j = @json.parse(raw)
+  match j {
+    Object(obj) => {
+      assert_eq(obj.get("target"), Some(Json::string("wasm-gc")))
+      assert_eq(obj.get("execution_seconds"), Some(Json::null()))
+    }
+    _ => fail("expected JSON object")
+  }
+  @fs.remove(tmp, recursive=true, allow_missing=true)
+}

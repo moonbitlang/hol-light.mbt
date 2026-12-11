@@ -51,8 +51,7 @@ polymorphic compare and hashing, evaluation order, Hashtbl/Map/Random). The
 translator has been retired: the `.mbt` files are now the source and are
 edited directly. Each translated file is still checked against upstream:
 loading it must give the same theorems, constants and name counters as HOL
-Light itself (`*_ref_test.mbt`, golden outputs from `tools/ocaml_ref`;
-`tools/ocaml_ref/refresh_ref.py` reruns one reference).
+Light itself (`*_ref_test.mbt`, golden outputs from `tools/ocaml_ref`).
 
 ## Use
 
@@ -82,24 +81,23 @@ quantification uses `forall x. P x`, including `(forall)` when the quantifier
 is passed as a function. The old `!x. P x` and `(!)` spellings are rejected. Existential `?` and unique-existence `?!` notation are unchanged.
 The internal logical constant is also named `forall`; printer and
 term constructors use the same name without an alias.
-`tools/hol_notation.py` migrated the HOL-input literals of the translated
+`tools/hol_notation.mbtx` migrated the HOL-input literals of the translated
 files; it is not a runtime compatibility parser.
 
 ## Develop
 
 ```
-python3 tools/test.py                      # hand-ported core, wasm and wasm-gc (10 s)
-python3 tools/test.py core                 # everything hol.ml loads (20 s)
-python3 tools/test.py library              # or multivariate, 100, a package directory
-python3 tools/test.py all                  # the whole suite on wasm-gc
-python3 tools/test.py all --target wasm    # on the primary target (hours): before a release
-python3 tools/ocaml_ref/refresh_ref.py 100_x_ref.ml    # rerun one OCaml reference
+moon run tools/test.mbtx                          # hand-ported core, wasm and wasm-gc (10 s)
+moon run tools/test.mbtx -- core                  # everything hol.ml loads (20 s)
+moon run tools/test.mbtx -- library               # or multivariate, 100, a package directory
+moon run tools/test.mbtx -- all                   # the whole suite on wasm-gc
+moon run tools/test.mbtx -- all --target wasm     # on the primary target (hours): before a release
 ```
 
 A file's test loads everything before it in a fresh process and compares
 what HOL Light itself gives. The files of a directory with a load order
 (its make.ml) are the test blocks of one package, `<dir>/make`, which
-loads the chain once; `tools/test.py complex/make/05_quelim_test.mbt` runs
+loads the chain once; `moon run tools/test.mbtx -- complex/make/05_quelim_test.mbt` runs
 one member alone. Files outside such an order (100/, most of Library/)
 have a test each. Run the tier you touch; `--shard I/N` splits a selection
 across machines. Builds run 4 compiler processes at once (`--build-jobs`,
