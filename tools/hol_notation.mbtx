@@ -1,0 +1,885 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+}
+----
+
+// Source migration for HOL's universal-quantifier spelling.
+//
+// This is build-time tooling, not an alternative parser accepting legacy input.
+// The scanner follows HOL's maximal symbolic/alphanumeric tokens, including
+// underscore tails. Quoted HOL strings and line comments are copied verbatim.
+
+///|
+fn is_alnum(c : Char) -> Bool {
+  (c >= 'a' && c <= 'z') ||
+  (c >= 'A' && c <= 'Z') ||
+  (c >= '0' && c <= '9') ||
+  c == '_' ||
+  c == '\''
+}
+
+///|
+fn is_alnum_no_underscore(c : Char) -> Bool {
+  (c >= 'a' && c <= 'z') ||
+  (c >= 'A' && c <= 'Z') ||
+  (c >= '0' && c <= '9') ||
+  c == '\''
+}
+
+///|
+fn is_symbol(c : Char) -> Bool {
+  match c {
+    '\\'
+    | '!'
+    | '@'
+    | '#'
+    | '$'
+    | '%'
+    | '^'
+    | '&'
+    | '*'
+    | '-'
+    | '+'
+    | '|'
+    | '<'
+    | '='
+    | '>'
+    | '/'
+    | '?'
+    | '~'
+    | '.'
+    | ':' => true
+    _ => false
+  }
+}
+
+///|
+fn match_ident(chars : Array[Char], start : Int32) -> Int32 {
+  let n = chars.length()
+  if start >= n {
+    return start
+  }
+  let mut i = start
+  let c0 = chars[i]
+  if c0 == '_' {
+    while i < n && chars[i] == '_' {
+      i += 1
+    }
+    if i < n && is_alnum_no_underscore(chars[i]) {
+      while i < n && is_alnum_no_underscore(chars[i]) {
+        i += 1
+      }
+    } else if i < n && is_symbol(chars[i]) {
+      while i < n && is_symbol(chars[i]) {
+        i += 1
+      }
+    }
+  } else if is_alnum_no_underscore(c0) {
+    while i < n && is_alnum_no_underscore(chars[i]) {
+      i += 1
+    }
+  } else if is_symbol(c0) {
+    while i < n && is_symbol(chars[i]) {
+      i += 1
+    }
+  } else {
+    return start
+  }
+  while i < n && chars[i] == '_' {
+    while i < n && chars[i] == '_' {
+      i += 1
+    }
+    if i < n && is_alnum_no_underscore(chars[i]) {
+      while i < n && is_alnum_no_underscore(chars[i]) {
+        i += 1
+      }
+    } else if i < n && is_symbol(chars[i]) {
+      while i < n && is_symbol(chars[i]) {
+        i += 1
+      }
+    }
+  }
+  i
+}
+
+///|
+fn chars_slice(chars : Array[Char], start : Int32, end : Int32) -> String {
+  let sb = StringBuilder()
+  for k = start; k < end; k = k + 1 {
+    sb.write_char(chars[k])
+  }
+  sb.to_string()
+}
+
+///|
+fn notation(text : String, old : String, new_tok : String) -> String {
+  let chars = text.to_array()
+  let n = chars.length()
+  let new_chars = new_tok.to_array()
+  let out = StringBuilder()
+  let mut i = 0
+  while i < n {
+    let start = i
+    if i + 1 < n && chars[i] == '∃' && chars[i + 1] == '!' {
+      out.write_string("∃!")
+      i += 2
+      continue
+    }
+    if chars[i] == '"' {
+      i += 1
+      while i < n {
+        if chars[i] == '\\' {
+          i += 2
+        } else if chars[i] == '"' {
+          i += 1
+          break
+        } else {
+          i += 1
+        }
+      }
+      let end = if i > n { n } else { i }
+      out.write_string(chars_slice(chars, start, end))
+      continue
+    }
+    let end = match_ident(chars, i)
+    if end > i {
+      let word = chars_slice(chars, start, end)
+      i = end
+      if word == "//" {
+        while i < n && chars[i] != '\n' {
+          i += 1
+        }
+        out.write_string(chars_slice(chars, start, i))
+      } else if word == old {
+        if new_chars.length() > 0 &&
+          is_alnum(new_chars[0]) &&
+          start > 0 &&
+          is_alnum(chars[start - 1]) {
+          out.write_char(' ')
+        }
+        out.write_string(new_tok)
+        if new_chars.length() > 0 &&
+          is_alnum(new_chars[new_chars.length() - 1]) &&
+          i < n &&
+          is_alnum(chars[i]) {
+          out.write_char(' ')
+        }
+      } else {
+        out.write_string(word)
+      }
+    } else {
+      out.write_char(chars[i])
+      i += 1
+    }
+  }
+  out.to_string()
+}
+
+///|
+fn forall_notation(text : String) -> String {
+  notation(text, "!", "forall")
+}
+
+///|
+fn upstream_notation(text : String) -> String {
+  notation(text, "forall", "!")
+}
+
+///|
+fn is_hol_input(name : String) -> Bool {
+  match name {
+    "@parser.parse_term"
+    | "@parser.parse_type"
+    | "@lexer.lex"
+    | "@theorems.intro_tac"
+    | "@readable.parse_qproof"
+    | "@miz3.parse_qproof"
+    | "parse_qproof"
+    | "parse_term_v1"
+    | "inner_space_prove"
+    | "full_inner_space_prove"
+    | "@miz2a.have"
+    | "@miz2a.theorem"
+    | "@miz2a.otherwise"
+    | "@miz2a.from"
+    | "@q.subgoal_then" => true
+    _ => false
+  }
+}
+
+///|
+fn is_constant_name(name : String) -> Bool {
+  match name {
+    "@kernel.mk_const"
+    | "@kernel.mk_mconst"
+    | "@kernel.new_constant"
+    | "@kernel.Const"
+    | "@kernel.Term::Const"
+    | "@basics.mk_mconst"
+    | "@basics.mk_binder"
+    | "@basics.is_binder"
+    | "@basics.dest_binder"
+    | "universalname_c.set"
+    | "exclude_list_c.set" => true
+    _ => false
+  }
+}
+
+///|
+fn is_binder_fn(name : String) -> Bool {
+  match name {
+    "@printer.parse_as_binder"
+    | "@printer.unparse_as_binder"
+    | "@lexer.Ident"
+    | "@lexer.Lexcode::Ident" => true
+    _ => false
+  }
+}
+
+///|
+fn decode_json_string(token : String) -> String? {
+  let j = @json.parse(token) catch { _ => return None }
+  match j {
+    String(s) => Some(s)
+    _ => None
+  }
+}
+
+///|
+fn encode_json_string(s : String) -> String {
+  Json::string(s).stringify()
+}
+
+///|
+fn is_word_char(c : Char) -> Bool {
+  (c >= 'a' && c <= 'z') ||
+  (c >= 'A' && c <= 'Z') ||
+  (c >= '0' && c <= '9') ||
+  c == '_'
+}
+
+///|
+fn is_ident_cont(c : Char) -> Bool {
+  is_word_char(c) || c == '.' || c == ':'
+}
+
+///|
+fn is_ws(c : Char) -> Bool {
+  c == ' ' || c == '\t' || c == '\n' || c == '\r'
+}
+
+///|
+fn rewrite_embedded_terms(text : String) -> String {
+  let chars = text.to_array()
+  let n = chars.length()
+  let out = StringBuilder()
+  let mut i = 0
+  while i < n {
+    let is_boundary = i == 0 || !is_word_char(chars[i - 1])
+    if is_boundary &&
+      i + 10 <= n &&
+      chars_slice(chars, i, i + 10) == "parse_term" {
+      let mut j = i + 10
+      let ws_start = j
+      while j < n && is_ws(chars[j]) {
+        j += 1
+      }
+      if j > ws_start && j < n && chars[j] == '"' {
+        let str_start = j
+        j += 1
+        while j < n {
+          if chars[j] == '\\' {
+            j += 2
+          } else if chars[j] == '"' {
+            j += 1
+            break
+          } else {
+            j += 1
+          }
+        }
+        let str_end = if j > n { n } else { j }
+        let lit = chars_slice(chars, str_start, str_end)
+        match decode_json_string(lit) {
+          Some(val) => {
+            out.write_string(chars_slice(chars, i, str_start))
+            out.write_string(encode_json_string(forall_notation(val)))
+            i = str_end
+            continue
+          }
+          None => ()
+        }
+      }
+    }
+    out.write_char(chars[i])
+    i += 1
+  }
+  out.to_string()
+}
+
+///|
+fn matches_forall_ctximp(chars : Array[Char], pos : Int32) -> Bool {
+  let n = chars.length()
+  let mut i = pos
+  while i < n && is_ws(chars[i]) {
+    i += 1
+  }
+  if i + 2 > n || chars[i] != '=' || chars[i + 1] != '>' {
+    return false
+  }
+  i += 2
+  while i < n && is_ws(chars[i]) {
+    i += 1
+  }
+  let target1 = "forall_ctximpconv"
+  let target2 = "forall_ctximpmconv"
+  for target in [target2, target1] {
+    let tlen = target.length()
+    if i + tlen <= n &&
+      chars_slice(chars, i, i + tlen) == target &&
+      (i + tlen == n || !is_word_char(chars[i + tlen])) {
+      return true
+    }
+  }
+  false
+}
+
+///|
+fn rewrite_suppress(source : String) -> String {
+  let marker = "suppress().val = @list.List(["
+  let mlen = marker.length()
+  let out = StringBuilder()
+  let mut rest : StringView = source
+  while true {
+    match rest.find(marker) {
+      None => {
+        out.write_string(rest.to_owned())
+        break
+      }
+      Some(idx) => {
+        out.write_string(rest[:idx + mlen].to_owned())
+        let after = rest[idx + mlen:]
+        match after.find("])") {
+          None => {
+            out.write_string(after.to_owned())
+            break
+          }
+          Some(close_idx) => {
+            let inner = after[:close_idx].to_owned()
+            out.write_string(inner.replace_all(old="\"!\"", new="\"forall\""))
+            out.write_string("])")
+            rest = after[close_idx + 2:]
+          }
+        }
+      }
+    }
+  }
+  out.to_string()
+}
+
+///|
+fn rewrite_jordan_hash(source : String) -> String {
+  let lines = source.split("\n").map(fn(v) { v.to_owned() }).collect()
+  let out : Array[String] = []
+  let mut i = 0
+  while i < lines.length() {
+    if i + 2 < lines.length() {
+      let l0 = lines[i]
+      let l1 = lines[i + 1]
+      let l2 = lines[i + 2]
+      let pat_prefix = "@kernel.Term::Const("
+      match l0.find(pat_prefix) {
+        Some(p_idx) if l0.has_suffix(") => {") => {
+          let after_p = l0[p_idx + pat_prefix.length():l0.length() - 6].to_owned()
+          let parts = after_p.split(", ").map(fn(v) { v.to_owned() }).collect()
+          if parts.length() == 2 {
+            let name_var = parts[0]
+            let ty_var = parts[1]
+            let expected_l1_suffix = " = hash_of_type(\{ty_var})"
+            let expected_memhash = "memhash_of_string(\{name_var})"
+            if l1.has_prefix("        let ") &&
+              l1.has_suffix(expected_l1_suffix) &&
+              l2.has_prefix("        @lib.mod_int64(((") &&
+              l2.contains(expected_memhash) {
+              out.push(l0)
+              out.push(l1)
+              out.push(
+                "        // Stable symbol code used by existing Jordan proof labels.",
+              )
+              out.push(
+                "        let symbol_hash = if \{name_var} == \"forall\" { 33L } else { memhash_of_string(\{name_var}) }",
+              )
+              out.push(l2.replace(old=expected_memhash, new="symbol_hash"))
+              i += 3
+              continue
+            }
+          }
+        }
+        _ => ()
+      }
+    }
+    out.push(lines[i])
+    i += 1
+  }
+  out.join("\n")
+}
+
+///|
+fn rewrite_moonbit(source : String) -> String {
+  let chars = source.to_array()
+  let n = chars.length()
+  let stack : Array[String] = []
+  let mut previous = ""
+  let mut end = 0
+  let out = StringBuilder()
+  let mut i = 0
+  while i < n {
+    let at_line_start = i == 0 || chars[i - 1] == '\n'
+    // Line comments //[^\n]*
+    if i + 1 < n && chars[i] == '/' && chars[i + 1] == '/' {
+      let mut j = i + 2
+      while j < n && chars[j] != '\n' {
+        j += 1
+      }
+      i = j
+      continue
+    }
+    // Multiline string lines ^[ \t]*[#\$]\|[^\n]*
+    if at_line_start {
+      let mut j = i
+      while j < n && (chars[j] == ' ' || chars[j] == '\t') {
+        j += 1
+      }
+      if j + 1 < n &&
+        (chars[j] == '#' || chars[j] == '$') &&
+        chars[j + 1] == '|' {
+        while j < n && chars[j] != '\n' {
+          j += 1
+        }
+        i = j
+        continue
+      }
+    }
+    // String literal "(?:\\.|[^"\\])*"
+    if chars[i] == '"' {
+      let tok_start = i
+      let mut j = i + 1
+      while j < n {
+        if chars[j] == '\\' {
+          j += 2
+        } else if chars[j] == '"' {
+          j += 1
+          break
+        } else {
+          j += 1
+        }
+      }
+      let tok_end = if j > n { n } else { j }
+      let token = chars_slice(chars, tok_start, tok_end)
+      let mut replacement = token
+      if token.contains("!") {
+        match decode_json_string(token) {
+          Some(text) => {
+            let mut migrated = text
+            let has_hol_input = stack.iter().any(is_hol_input)
+            let has_parse_qproof = stack
+              .iter()
+              .any(fn(name) { name.contains("parse_qproof") })
+            let has_const_name = stack.iter().any(is_constant_name)
+            let top = if stack.length() > 0 {
+              stack[stack.length() - 1]
+            } else {
+              ""
+            }
+            if has_hol_input {
+              migrated = forall_notation(text)
+              if has_parse_qproof {
+                migrated = rewrite_embedded_terms(migrated)
+              }
+            } else if top == "@lib.register_phrase" {
+              migrated = rewrite_embedded_terms(text)
+            } else if text == "!" &&
+              (has_const_name || matches_forall_ctximp(chars, tok_end)) {
+              migrated = "forall"
+            } else if text == "!" && is_binder_fn(top) {
+              migrated = "forall"
+            } else if text == "move: not (!) or (==>)" {
+              migrated = "move: not (forall) or (==>)"
+            }
+            if text != migrated {
+              replacement = encode_json_string(migrated)
+            }
+          }
+          None => ()
+        }
+      }
+      out.write_string(chars_slice(chars, end, tok_start))
+      out.write_string(replacement)
+      end = tok_end
+      previous = token
+      i = tok_end
+      continue
+    }
+    // Delimiters ()[]{}
+    let c = chars[i]
+    if c == '(' || c == '[' || c == '{' || c == ')' || c == ']' || c == '}' {
+      let tok_start = i
+      let tok_end = i + 1
+      let token = c.to_string()
+      if c == '(' {
+        stack.push(previous)
+      } else if c == '[' || c == '{' {
+        stack.push("")
+      } else if stack.length() > 0 {
+        let callee = stack.pop().unwrap()
+        if c == ')' {
+          previous = callee
+          out.write_string(chars_slice(chars, end, tok_start))
+          out.write_string(token)
+          end = tok_end
+          i = tok_end
+          continue
+        }
+      }
+      out.write_string(chars_slice(chars, end, tok_start))
+      out.write_string(token)
+      end = tok_end
+      previous = token
+      i = tok_end
+      continue
+    }
+    // Identifier @?[A-Za-z_][\w.:]*
+    let is_ident_start = (
+        c == '@' &&
+        i + 1 < n &&
+        is_word_char(chars[i + 1]) &&
+        !(chars[i + 1] >= '0' && chars[i + 1] <= '9')
+      ) ||
+      (is_word_char(c) && !(c >= '0' && c <= '9'))
+    if is_ident_start {
+      let tok_start = i
+      let mut j = if c == '@' { i + 2 } else { i + 1 }
+      while j < n && is_ident_cont(chars[j]) {
+        j += 1
+      }
+      let token = chars_slice(chars, tok_start, j)
+      out.write_string(chars_slice(chars, end, tok_start))
+      out.write_string(token)
+      end = j
+      previous = token
+      i = j
+      continue
+    }
+    i += 1
+  }
+  out.write_string(chars_slice(chars, end, n))
+  let migrated = rewrite_suppress(out.to_string())
+  rewrite_jordan_hash(migrated)
+}
+
+///|
+fn is_ascii_digit(c : Char) -> Bool {
+  c >= '0' && c <= '9'
+}
+
+///|
+fn escaped_notation(text : String) -> String {
+  // Unescape OCaml String.escaped decimal byte escapes into raw UTF-8 bytes,
+  // decode UTF-8, apply forall_notation, and re-escape non-ASCII bytes.
+  let chars = text.to_array()
+  let n = chars.length()
+  let raw_bytes : Array[Byte] = []
+  let mut i = 0
+  while i < n {
+    if chars[i] == '\\' && i + 1 < n {
+      if i + 3 < n &&
+        is_ascii_digit(chars[i + 1]) &&
+        is_ascii_digit(chars[i + 2]) &&
+        is_ascii_digit(chars[i + 3]) {
+        let code = (chars[i + 1].to_int() - '0'.to_int()) * 100 +
+          (chars[i + 2].to_int() - '0'.to_int()) * 10 +
+          (chars[i + 3].to_int() - '0'.to_int())
+        raw_bytes.push(code.to_byte())
+        i += 4
+        continue
+      }
+      let esc = match chars[i + 1] {
+        'n' => '\n'.to_int()
+        'r' => '\r'.to_int()
+        't' => '\t'.to_int()
+        'b' => 8
+        '\\' => '\\'.to_int()
+        '"' => '"'.to_int()
+        other => other.to_int()
+      }
+      raw_bytes.push(esc.to_byte())
+      i += 2
+    } else {
+      raw_bytes.push(chars[i].to_int().to_byte())
+      i += 1
+    }
+  }
+  let decoded = @utf8.decode_lossy(Bytes::from_array(raw_bytes))
+  let converted = forall_notation(decoded)
+  if converted == decoded {
+    return text
+  }
+  let encoded = @utf8.encode(converted)
+  let out = StringBuilder()
+  for b in encoded {
+    let v = b.to_int()
+    match v {
+      10 => out.write_string("\\n")
+      13 => out.write_string("\\r")
+      9 => out.write_string("\\t")
+      8 => out.write_string("\\b")
+      92 => out.write_string("\\\\")
+      34 => out.write_string("\\\"")
+      _ if v >= 32 && v <= 126 => out.write_char(v.unsafe_to_char())
+      _ => {
+        let d2 = v / 100
+        let d1 = v / 10 % 10
+        let d0 = v % 10
+        out.write_string("\\\{d2}\{d1}\{d0}")
+      }
+    }
+  }
+  out.to_string()
+}
+
+///|
+fn is_quotations_header(line : String) -> Bool {
+  let trimmed = if line.has_suffix("\n") {
+    line[:line.length() - 1].to_owned()
+  } else {
+    line
+  }
+  match trimmed.find(" quotations (") {
+    None => false
+    Some(idx) => {
+      let rest = trimmed[idx + 13:].to_owned()
+      if !rest.has_suffix("):") {
+        return false
+      }
+      let num_str = rest[:rest.length() - 2].to_owned()
+      if num_str.is_empty() {
+        return false
+      }
+      num_str.to_array().iter().all(is_ascii_digit)
+    }
+  }
+}
+
+///|
+fn adapt_output(
+  lines : Array[String],
+  labels~ : Array[(String, String)] = [],
+) -> Array[String] {
+  let out : Array[String] = []
+  let mut trace = false
+  for orig in lines {
+    let mut line = orig
+    if is_quotations_header(line) {
+      trace = true
+    } else if trace && line.has_prefix("  ") {
+      let body = if line.has_suffix("\n") {
+        line[2:line.length() - 1].to_owned()
+      } else {
+        line[2:].to_owned()
+      }
+      line = "  " + escaped_notation(body) + "\n"
+    } else {
+      trace = false
+    }
+    if line.has_prefix("binders = ") {
+      let words = line[10:]
+        .trim()
+        .split(" ")
+        .filter(fn(w) { !w.is_empty() })
+        .map(fn(w) { w.to_owned() })
+        .collect()
+      let has_bang = words.iter().any(fn(w) { w == "!" })
+      let next = if has_bang {
+        words
+        .filter(fn(w) { w != "forall" })
+        .map(fn(w) { if w == "!" { "forall" } else { w } })
+      } else {
+        words
+      }
+      line = "binders = " + next.join(" ") + "\n"
+    } else if line.has_prefix("constants = ") {
+      let words = line[12:]
+        .trim()
+        .split(" ")
+        .filter(fn(w) { !w.is_empty() })
+        .map(fn(w) {
+          let s = w.to_owned()
+          if s == "!" {
+            "forall"
+          } else {
+            s
+          }
+        })
+        .collect()
+      line = "constants = " + words.join(" ") + "\n"
+    } else if line.has_prefix("T: ") || line.has_prefix("Y: ") {
+      for pair in labels {
+        let (old_lbl, new_lbl) = pair
+        if line.has_prefix(old_lbl + " ") {
+          line = new_lbl + line[old_lbl.length():].to_owned()
+          break
+        }
+      }
+    }
+    out.push(line)
+  }
+  out
+}
+
+///|
+async fn main {
+  let args = @env.args()
+  for k = 1; k < args.length(); k = k + 1 {
+    let path = args[k]
+    let source = @fs.read_text(path)
+    let mut migrated = rewrite_moonbit(source)
+    if path == "readable.mbt" || path.has_suffix("/readable.mbt") {
+      migrated = migrated.replace_all(
+        old="(\"∀\", \"!\")",
+        new="(\"∀\", \"forall \")",
+      )
+    }
+    if migrated != source {
+      @fs.write_text(path, migrated, create_mode=CreateOrTruncate)
+    }
+  }
+}
+
+///|
+test "only complete tokens" {
+  assert_eq(
+    forall_notation("!x. ?!y. !! x !* y !_x x_! ∃!z. P x y"),
+    "forall x. ?!y. !! x !* y !_x x_! ∃!z. P x y",
+  )
+  assert_eq(forall_notation("(!) ! x. P x"), "(forall) forall x. P x")
+}
+
+///|
+test "strings and comments" {
+  let text = "!x. \"!y. \\\"quoted\\\"\" // !z. comment\n!y. P"
+  assert_eq(
+    forall_notation(text),
+    "forall x. \"!y. \\\"quoted\\\"\" // !z. comment\nforall y. P",
+  )
+  assert_eq(forall_notation("\"unterminated !x."), "\"unterminated !x.")
+}
+
+///|
+test "round trip to oracle" {
+  let text = "forall x. (forall) P /\\ ?!y. \"forall\" = y"
+  assert_eq(forall_notation(upstream_notation(text)), text)
+}
+
+///|
+test "emitted literals and curried proof inputs" {
+  let source =
+    #|@parser.parse_term("!x. P x")
+    #|@parser.parse_term(("!x. " + p))
+    #|@theorems.intro_tac("![x]; !y")
+    #|@miz2a.from(@miz2a.st(proof))("!x. P x")
+    #|@kernel.mk_const("!", [])
+    #|raise Failure("bad!")
+    #|let bytes = "!x. unclassified string data"
+    #|// @parser.parse_term("!x. comment")
+    #|
+  let expected = source
+    .replace_all(old="\"!x. P x\"", new="\"forall x. P x\"")
+    .replace_all(old="\"!x. \"", new="\"forall x. \"")
+    .replace_all(old="\"![x]; !y\"", new="\"forall[x]; forall y\"")
+    .replace_all(
+      old="@kernel.mk_const(\"!\",",
+      new="@kernel.mk_const(\"forall\",",
+    )
+  assert_eq(rewrite_moonbit(source), expected)
+  assert_eq(rewrite_moonbit(expected), expected)
+}
+
+///|
+test "literal strings and internal names" {
+  let source = "@parser.parse_term(\"\\\\\\\"!x. P x\\\\\\\"\")"
+  assert_eq(rewrite_moonbit(source), source)
+  assert_eq(rewrite_moonbit("@lexer.Ident(\"!\")"), "@lexer.Ident(\"forall\")")
+  assert_eq(
+    rewrite_moonbit("@kernel.Term::Const(\"!\", ty)"),
+    "@kernel.Term::Const(\"forall\", ty)",
+  )
+  assert_eq(
+    rewrite_moonbit("@tactics.label_tac(\"!\", th)"),
+    "@tactics.label_tac(\"!\", th)",
+  )
+}
+
+///|
+test "generated constant name tables" {
+  for
+    source in [
+      "\"!\" => forall_ctximpconv", "\"!\" => forall_ctximpmconv", "universalname_c.set(fromstring(\"!\"))",
+      "exclude_list_c.set(Ref::{ val: @list.List([\"!\", \"?!\"]) })", "suppress().val = @list.List([\"!\", \"?!\"])",
+    ] {
+    assert_eq(
+      rewrite_moonbit(source),
+      source.replace_all(old="\"!\"", new="\"forall\""),
+    )
+  }
+}
+
+///|
+test "jordan persistent hash labels" {
+  let source =
+    #|      @kernel.Term::Const(name, ty) => {
+    #|        let type_hash = hash_of_type(ty)
+    #|        @lib.mod_int64(((prime220 * memhash_of_string(name)) + type_hash), prime1220)
+    #|      }
+  let migrated = rewrite_moonbit(source)
+  assert_true(migrated.contains("if name == \"forall\" { 33L }"))
+  assert_true(migrated.contains("else { memhash_of_string(name) }"))
+  assert_eq(rewrite_moonbit(migrated), migrated)
+  let variable = source.replace_all(old="Term::Const", new="Term::Var")
+  assert_eq(rewrite_moonbit(variable), variable)
+}
+
+///|
+test "embedded exec key" {
+  let source = "@lib.register_phrase(\"parse_term \\\"!x. P x\\\"\", fn() { () })"
+  assert_eq(
+    rewrite_moonbit(source),
+    source.replace_all(old="!x.", new="forall x."),
+  )
+}
+
+///|
+test "reference terms not rewritten" {
+  let lines = [
+    "foo quotations (1):\n", "  !x. P x\n", "th = (#!:fun(A,bool) x:A)\n", "bad ! error\n",
+    "binders = \\ ! ? ?! forall exists\n",
+  ]
+  assert_eq(adapt_output(lines), [
+    lines[0],
+    "  forall x. P x\n",
+    lines[2],
+    lines[3],
+    "binders = \\ forall ? ?! exists\n",
+  ])
+}
+
+///|
+test "reference escaped utf8" {
+  assert_eq(
+    escaped_notation("!x. \\226\\136\\131!y. P x y"),
+    "forall x. \\226\\136\\131!y. P x y",
+  )
+}

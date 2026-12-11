@@ -1,7 +1,7 @@
 # As upstream HOL Light's CI, which builds the system and loads hol.ml: the
 # core tier (the hand-ported core on wasm and wasm-gc, every file hol.ml
 # loads on wasm-gc). The theory directories are hours of CPU and are not
-# run here: `python3 tools/test.py all` by hand, as upstream's holtest.
+# run here: `moon run tools/test.mbtx -- all` by hand, as upstream's holtest.
 name: CI
 
 on:
@@ -48,19 +48,27 @@ jobs:
       - name: Check every package
         run: moon check --deny-warn -j 4
 
-      - name: Check formatting (kernel/ and core/)
+      - name: Check formatting (kernel/, core/, and tools/*.mbtx)
         if: matrix.moonbit == 'latest'
         run: |
           find kernel core \( -name moon.pkg -o -name moon.pkg.json \) -exec dirname {} \; | sort | xargs moon fmt --check
+          moon fmt --check tools/test.mbtx tools/hol_notation.mbtx tools/gen_interface.mbtx
 
       - name: Kernel encapsulation probes
         run: sh tools/check_kernel_encapsulation.sh
 
+      - name: Tools self-tests
+        run: |
+          moon check --deny-warn tools/test.mbtx
+          moon check --deny-warn tools/hol_notation.mbtx
+          moon check --deny-warn tools/gen_interface.mbtx
+          moon test --target native tools/hol_notation.mbtx
+          moon test --target native tools/test.mbtx
+          moon test --target native tools/gen_interface.mbtx
+
       - name: Core tier
         run: |
-          python3 tools/test_hol_notation.py
-          python3 tools/test_runner_test.py
-          python3 tools/test.py core --build-jobs 4 -j 4
+          moon run tools/test.mbtx -- core --build-jobs 4 -j 4
 
   theory-interfaces:
     name: theory interfaces (checked-in interface.mbt, wasm & native)
@@ -84,4 +92,4 @@ jobs:
 
       - name: Verify from-scratch and fast_load on wasm
         run: |
-          python3 tools/test.py library/iter --target wasm --build-jobs 4 -j 2
+          moon run tools/test.mbtx -- library/iter --target wasm --build-jobs 4 -j 2

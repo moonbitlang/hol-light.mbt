@@ -13,8 +13,8 @@ what to do next.
 - The directories README.md lists, each in its make.ml's order.
 - Each translated file loads identically to upstream (theorem statements,
   constants, counters) and asserts no axiom but upstream's three
-  (`@testkit.check_axioms`): `tools/test.py all` (wasm-gc, 25 min on 24
-  cores; `--target wasm` takes hours). Tiers: `tools/test.py` (hand-ported
+  (`@testkit.check_axioms`): `moon run tools/test.mbtx -- all` (wasm-gc, 25 min on 24
+  cores; `--target wasm` takes hours). Tiers: `moon run tools/test.mbtx` (hand-ported
   core, 10 s), `core`, `library`, `multivariate`, `100`.
 - OCaml `int` is exact 63-bit `Int64`; native (debug) passes too.
 

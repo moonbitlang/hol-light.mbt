@@ -2,14 +2,14 @@
 # upstream's holtest: not on every push, but each night that follows a
 # change to main, and by hand (Actions > Full suite > Run workflow, or
 # `gh workflow run "Full suite"`). It is split over machines with
-# `tools/test.py --shard I/N`.
+# `moon run tools/test.mbtx -- --shard I/N`.
 name: Full suite
 
 on:
   workflow_dispatch:
     inputs:
       tiers:
-        description: "What to run: tiers or package directories (tools/test.py)"
+        description: "What to run: tiers or package directories (tools/test.mbtx)"
         default: "all"
       shards:
         description: "Machines to split it over"
@@ -58,8 +58,8 @@ jobs:
           echo "count=$count" >> "$GITHUB_OUTPUT"
           echo "tiers=${TIERS:-all}" >> "$GITHUB_OUTPUT"
           echo "target=${TARGET}" >> "$GITHUB_OUTPUT"
-          echo "shards=$(python3 -c "import json,sys; print(json.dumps(list(range(1, int(sys.argv[1]) + 1))))" "$count")" >> "$GITHUB_OUTPUT"
-          echo "moonbits=$(python3 -c "import json,sys; print(json.dumps([s.strip() for s in sys.argv[1].split(',') if s.strip()]))" "$moonbits_raw")" >> "$GITHUB_OUTPUT"
+          echo "shards=$(jq -nc --argjson n "$count" '[range(1; $n + 1)]')" >> "$GITHUB_OUTPUT"
+          echo "moonbits=$(jq -nc --arg s "$moonbits_raw" '$s | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
           # a scheduled run only when main changed in the last 25 hours
           age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
           if [ "$EVENT" = schedule ] && [ "$age" -gt 90000 ]; then
@@ -142,9 +142,9 @@ jobs:
         # seconds each package took are recorded
         run: |
           if [ -n "$TARGET" ]; then
-            python3 tools/test.py $TIERS --target "$TARGET" --shard "$SHARD" --build-jobs 1 -j 3 --max-rss-gb 12 --times
+            moon run tools/test.mbtx -- $TIERS --target "$TARGET" --shard "$SHARD" --build-jobs 1 -j 3 --max-rss-gb 12 --times
           else
-            python3 tools/test.py $TIERS --shard "$SHARD" --build-jobs 1 -j 3 --max-rss-gb 12 --times
+            moon run tools/test.mbtx -- $TIERS --shard "$SHARD" --build-jobs 1 -j 3 --max-rss-gb 12 --times
           fi
 
       - name: Keep the times and the log
