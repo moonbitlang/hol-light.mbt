@@ -3,6 +3,7 @@ import {
   "moonbitlang/core/async",
   "moonbitlang/core/async/fs",
   "moonbitlang/core/async/process",
+  "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/env",
   "moonbitlang/core/json",
   "moonbitlang/core/string",
@@ -698,7 +699,9 @@ async fn collect_jobs(
     }
     let entries = @fs.readdir(pkg_out, sort=true)
     for name in entries {
-      if !name.has_prefix("__") || !name.has_suffix("_test_info.json") {
+      if !name.has_prefix("__") ||
+        !name.has_suffix("_test_info.json") ||
+        name.length() <= 17 {
         continue
       }
       let kind = name[2:name.length() - 15].to_owned()
@@ -881,6 +884,43 @@ async fn detect_default_jobs() -> Int32 {
 }
 
 ///|
+async fn append_log_line(
+  log_mu : @async.Mutex,
+  logf : String,
+  line : String,
+) -> Unit {
+  log_mu.acquire()
+  defer log_mu.release()
+  @fs.write_text(logf, line, append=true, create_mode=OpenOrCreate) catch {
+    _ => ()
+  }
+}
+
+///|
+async fn run_locked_build(
+  root : String,
+  lock_path : String,
+  build_args : Array[String],
+) -> (Int64, Int64, @process.ProcessResult) {
+  let waiting = @async.now()
+  let lock_file = @fs.open(lock_path, mode=WriteOnly, create_mode=OpenOrCreate)
+  defer lock_file.close()
+  lock_file.lock(Exclusive)
+  defer lock_file.unlock()
+  let started = @async.now()
+  let build_res = @process.run(
+    "moon",
+    build_args,
+    cwd=root,
+    stdout=Collect,
+    stderr=Collect,
+    accepted_exit_code=fn(_) { true },
+  )
+  let build_ms = @async.now() - started
+  (started - waiting, build_ms, build_res)
+}
+
+///|
 async fn run_one_job(
   root : String,
   target : String,
@@ -925,10 +965,16 @@ async fn run_one_job(
       cancel_handler=@process.hard_cancel(),
       accepted_exit_code=fn(_) { true },
     )
+    defer proc.stdout.close()
+    defer proc.stderr.close()
     let pid = proc.pid
     let done = Ref(false)
-    let out_task = group.spawn(() => proc.stdout.text.read_all())
-    let err_task = group.spawn(() => proc.stderr.text.read_all())
+    let out_task = group.spawn(allow_failure=true, () => {
+      @utf8.decode_lossy(proc.stdout.read_all())
+    })
+    let err_task = group.spawn(allow_failure=true, () => {
+      @utf8.decode_lossy(proc.stderr.read_all())
+    })
     group.spawn_bg(no_wait=true, allow_failure=true, () => {
       while !done.val {
         @async.sleep(5000)
@@ -944,7 +990,7 @@ async fn run_one_job(
         ) catch {
           _ => continue
         }
-        let raw = (ps_res.stdout_text() catch { _ => "" }).trim().to_owned()
+        let raw = @utf8.decode_lossy(ps_res.stdout_binary()).trim().to_owned()
         let rss_kb = @string.parse_double(raw) catch { _ => 0.0 }
         let gb = rss_kb / 1048576.0
         if gb > peak_gb {
@@ -1003,16 +1049,7 @@ async fn run_one_job(
     entry["kind"] = Json::string(job.kind)
     entry["failures"] = Json::array(bad_json)
     entry["stderr"] = Json::string(stderr_str)
-    log_mu.acquire()
-    @fs.write_text(
-      logf,
-      Json::object(entry).stringify() + "\n",
-      append=true,
-      create_mode=OpenOrCreate,
-    ) catch {
-      _ => ()
-    }
-    log_mu.release()
+    append_log_line(log_mu, logf, Json::object(entry).stringify() + "\n")
   }
   for l in lines {
     println(l)
@@ -1040,10 +1077,6 @@ async fn run_executables(
   let logf = join_path(build_dir, "test_\{target}.log")
   let tmp_dir = @env.get_env_var("TMPDIR").unwrap_or("/tmp")
   let lock_path = join_path(tmp_dir, "hol-light-mbt-build.lock")
-  let waiting = @async.now()
-  let lock_file = @fs.open(lock_path, mode=WriteOnly, create_mode=OpenOrCreate)
-  lock_file.lock(Exclusive)
-  let started = @async.now()
   let build_args : Array[String] = [
     "test",
     "--target",
@@ -1055,20 +1088,12 @@ async fn run_executables(
   for p in ps {
     build_args.push(p)
   }
-  let build_res = @process.run(
-    "moon",
-    build_args,
-    cwd=root,
-    stdout=Collect,
-    stderr=Collect,
-    accepted_exit_code=fn(_) { true },
+  let (wait_ms, build_ms, build_res) = run_locked_build(
+    root, lock_path, build_args,
   )
-  let build_ms = @async.now() - started
-  lock_file.unlock()
-  lock_file.close()
   let phases : Phases = {
     target,
-    build_wait_seconds: (started - waiting).to_double() / 1000.0,
+    build_wait_seconds: wait_ms.to_double() / 1000.0,
     build_seconds: build_ms.to_double() / 1000.0,
     execution_seconds: None,
   }
@@ -1076,8 +1101,8 @@ async fn run_executables(
   println(
     "   build: \{format_fixed1(phases.build_seconds)}s (lock wait: \{format_fixed1(phases.build_wait_seconds)}s)",
   )
-  let b_out = (build_res.stdout_text() catch { _ => "" }) +
-    (build_res.stderr_text() catch { _ => "" })
+  let b_out = @utf8.decode_lossy(build_res.stdout_binary()) +
+    @utf8.decode_lossy(build_res.stderr_binary())
   @fs.write_text(logf, b_out, create_mode=CreateOrTruncate)
   if build_res.exit_code != 0 {
     let errs : Array[String] = []
@@ -1194,7 +1219,7 @@ async fn run_moon(
     stderr=DuplicateStdout,
     accepted_exit_code=fn(_) { true },
   )
-  let full = res.stdout_text() catch { _ => "" }
+  let full = @utf8.decode_lossy(res.stdout_binary())
   @fs.write_text(logf, full, create_mode=CreateOrTruncate)
   let mut show = 0
   for l_v in full.split("\n") {
@@ -1235,6 +1260,47 @@ async fn find_root() -> String {
 }
 
 ///|
+fn parse_positive_int(flag : String, raw : String) -> Int32 {
+  let v = @string.parse_int(raw) catch {
+    _ => {
+      println("invalid value for \{flag}: '\{raw}' (expected positive integer)")
+      @env.exit(2)
+    }
+  }
+  if v <= 0 {
+    println("invalid value for \{flag}: '\{raw}' (must be >= 1)")
+    @env.exit(2)
+  }
+  v
+}
+
+///|
+fn parse_positive_double(flag : String, raw : String) -> Double {
+  let v = @string.parse_double(raw) catch {
+    _ => {
+      println("invalid value for \{flag}: '\{raw}' (expected positive number)")
+      @env.exit(2)
+    }
+  }
+  if !(v > 0.0) {
+    println("invalid value for \{flag}: '\{raw}' (must be > 0)")
+    @env.exit(2)
+  }
+  v
+}
+
+///|
+fn split_flag_eq(arg : String) -> (String, String?) {
+  if !arg.has_prefix("--") {
+    return (arg, None)
+  }
+  match arg.find("=") {
+    None => (arg, None)
+    Some(idx) => (arg[:idx].to_owned(), Some(arg[idx + 1:].to_owned()))
+  }
+}
+
+///|
 async fn parse_args(argv : Array[String]) -> Args {
   let tiers : Array[String] = []
   let mut target : String? = None
@@ -1247,41 +1313,54 @@ async fn parse_args(argv : Array[String]) -> Args {
   let mut list = false
   let mut i = 1
   while i < argv.length() {
-    let arg = argv[i]
+    let raw_arg = argv[i]
+    let (arg, inline_val) = split_flag_eq(raw_arg)
+    let take_val = fn() -> String {
+      match inline_val {
+        Some(v) => {
+          i += 1
+          v
+        }
+        None => {
+          if i + 1 >= argv.length() {
+            println("missing value for \{arg}")
+            @env.exit(2)
+          }
+          let v = argv[i + 1]
+          i += 2
+          v
+        }
+      }
+    }
     if arg == "--help" || arg == "-h" {
       println(
         "usage: moon run tools/test.mbtx -- [tier ...] [--target T] [--shard I/N] [-j JOBS] [--build-jobs N] [--stack-size KB] [--max-rss-gb GB] [--times] [--list]",
       )
       @env.exit(0)
-    } else if arg == "--target" && i + 1 < argv.length() {
-      target = Some(argv[i + 1])
-      i += 2
-    } else if arg == "--shard" && i + 1 < argv.length() {
-      shard = Some(argv[i + 1])
-      i += 2
-    } else if (arg == "-j" || arg == "--jobs") && i + 1 < argv.length() {
-      jobs = @string.parse_int(argv[i + 1]) catch { _ => jobs }
-      i += 2
-    } else if arg == "--build-jobs" && i + 1 < argv.length() {
-      build_jobs = argv[i + 1]
-      i += 2
-    } else if arg == "--stack-size" && i + 1 < argv.length() {
-      stack_size = @string.parse_int(argv[i + 1]) catch { _ => stack_size }
-      i += 2
-    } else if arg == "--max-rss-gb" && i + 1 < argv.length() {
-      max_rss_gb = @string.parse_double(argv[i + 1]) catch { _ => max_rss_gb }
-      i += 2
-    } else if arg == "--times" {
+    } else if arg == "--target" {
+      target = Some(take_val())
+    } else if arg == "--shard" {
+      shard = Some(take_val())
+    } else if arg == "-j" || arg == "--jobs" {
+      jobs = parse_positive_int(arg, take_val())
+    } else if arg == "--build-jobs" {
+      let bj = parse_positive_int(arg, take_val())
+      build_jobs = bj.to_string()
+    } else if arg == "--stack-size" {
+      stack_size = parse_positive_int(arg, take_val())
+    } else if arg == "--max-rss-gb" {
+      max_rss_gb = parse_positive_double(arg, take_val())
+    } else if arg == "--times" && inline_val is None {
       times = true
       i += 1
-    } else if arg == "--list" {
+    } else if arg == "--list" && inline_val is None {
       list = true
       i += 1
-    } else if arg.has_prefix("-") {
-      println("unknown option: \{arg}")
+    } else if raw_arg.has_prefix("-") {
+      println("unknown option: \{raw_arg}")
       @env.exit(2)
     } else {
-      tiers.push(arg)
+      tiers.push(raw_arg)
       i += 1
     }
   }

@@ -51,8 +51,7 @@ polymorphic compare and hashing, evaluation order, Hashtbl/Map/Random). The
 translator has been retired: the `.mbt` files are now the source and are
 edited directly. Each translated file is still checked against upstream:
 loading it must give the same theorems, constants and name counters as HOL
-Light itself (`*_ref_test.mbt`, golden outputs from `tools/ocaml_ref`;
-`tools/ocaml_ref/refresh_ref.py` reruns one reference).
+Light itself (`*_ref_test.mbt`, golden outputs from `tools/ocaml_ref`).
 
 ## Use
 

@@ -3,6 +3,7 @@ import {
   "moonbitlang/core/async",
   "moonbitlang/core/async/fs",
   "moonbitlang/core/async/process",
+  "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/env",
   "moonbitlang/core/string",
 }
@@ -397,6 +398,12 @@ async fn run_export(
   @fs.write_text(tmp_test, test_src, create_mode=CreateOrTruncate)
   defer @fs.remove(tmp_test, allow_missing=true)
   let moon = find_moon()
+  let moon_dir = dirname(moon)
+  let moonrun = if moon_dir != "." && @fs.exists(join_path(moon_dir, "moonrun")) {
+    join_path(moon_dir, "moonrun")
+  } else {
+    "moonrun"
+  }
   let t0 = @async.now()
   let mut run_rc = 0
   let mut out = ""
@@ -410,9 +417,7 @@ async fn run_export(
       accepted_exit_code=fn(_) { true },
     )
     if build_res.exit_code != 0 {
-      @fs.remove(tmp_test, allow_missing=true)
-      println("Build failed for \{pkg} (exit \{build_res.exit_code})")
-      @env.exit(1)
+      fail("Build failed for \{pkg} (exit \{build_res.exit_code})")
     }
     let members = workspace_members(root)
     let out_dir = artifact_dir(
@@ -425,19 +430,16 @@ async fn run_export(
       .filter(fn(n) { n.has_suffix(".whitebox_test.wasm") })
       .map(fn(n) { join_path(out_dir, n) })
     if wasms.length() != 1 {
-      @fs.remove(tmp_test, allow_missing=true)
-      println(
-        "Expected 1 whitebox_test.wasm in \{out_dir}, got \{wasms.length()}",
-      )
-      @env.exit(1)
+      fail("Expected 1 whitebox_test.wasm in \{out_dir}, got \{wasms.length()}")
     }
     let stack_kb = compute_stack_limit_kb(60000)
     let r = @process.run(
       "sh",
       [
         "-c",
-        "ulimit -s \{stack_kb} 2>/dev/null; exec moonrun --stack-size 60000 --test-args \"_interface_export_wbtest.mbt:0-1\" \"$1\" --",
+        "ulimit -s \{stack_kb} 2>/dev/null; exec \"$1\" --stack-size 60000 --test-args \"_interface_export_wbtest.mbt:0-1\" \"$2\" --",
         "sh",
+        moonrun,
         wasms[0],
       ],
       cwd=root,
@@ -446,9 +448,9 @@ async fn run_export(
       accepted_exit_code=fn(_) { true },
     )
     run_rc = r.exit_code
-    out = (r.stdout_text() catch { _ => "" }) +
+    out = @utf8.decode_lossy(r.stdout_binary()) +
       "\n" +
-      (r.stderr_text() catch { _ => "" })
+      @utf8.decode_lossy(r.stderr_binary())
   } else {
     let rel_tmp = join_path(pkg, "_interface_export_wbtest.mbt")
     let r = @process.run(
@@ -460,9 +462,9 @@ async fn run_export(
       accepted_exit_code=fn(_) { true },
     )
     run_rc = r.exit_code
-    out = (r.stdout_text() catch { _ => "" }) +
+    out = @utf8.decode_lossy(r.stdout_binary()) +
       "\n" +
-      (r.stderr_text() catch { _ => "" })
+      @utf8.decode_lossy(r.stderr_binary())
   }
   let dt = (@async.now() - t0).to_double() / 1000.0
   if run_rc != 0 {
@@ -471,8 +473,7 @@ async fn run_export(
     } else {
       out
     }
-    println("Export test failed for \{pkg} (exit \{run_rc}):\n\{tail}")
-    @env.exit(1)
+    fail("Export test failed for \{pkg} (exit \{run_rc}):\n\{tail}")
   }
   let exported = parse_exported_interfaces(out)
   if exported.is_empty() {
@@ -481,10 +482,9 @@ async fn run_export(
     } else {
       out
     }
-    println(
+    fail(
       "No HOLI_EXPORT_BEGIN marker captured for \{pkg}.\nOutput tail:\n\{tail}",
     )
-    @env.exit(1)
   }
   (exported, dt)
 }

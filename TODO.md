@@ -25,8 +25,6 @@ The translator (tools/translator and its drivers) was retired in October
 ported stays unported unless done by hand: files that need a program that
 is not here (QBF: squolem; zChaff's half of Minisat/test.ml), the theorem
 search databases, the Proofrecording kernel, loaders and test scripts.
-`tools/ocaml_ref/refresh_ref.py <name>_ref.ml` reruns one upstream
-reference and re-embeds its golden.
 
 ## Fixed syntax (issue #140)
 
