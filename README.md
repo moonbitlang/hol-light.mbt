@@ -93,7 +93,6 @@ moon run tools/test.mbtx -- core                  # everything hol.ml loads (20 
 moon run tools/test.mbtx -- library               # or multivariate, 100, a package directory
 moon run tools/test.mbtx -- all                   # the whole suite on wasm-gc
 moon run tools/test.mbtx -- all --target wasm     # on the primary target (hours): before a release
-python3 tools/ocaml_ref/refresh_ref.py 100_x_ref.ml    # rerun one OCaml reference
 ```
 
 A file's test loads everything before it in a fresh process and compares
