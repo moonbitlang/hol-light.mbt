@@ -41,12 +41,12 @@ fn join_path(a : String, b : String) -> String {
 }
 
 ///|
-fn strip_trailing_slash(s : String) -> String {
-  let mut cur = s
-  while cur.length() > 1 && cur.has_suffix("/") {
-    cur = cur[:cur.length() - 1].to_owned()
+fn strip_trailing_slash(s : StringView) -> String {
+  for path = s; path.length() > 1 && path.strip_suffix("/") is Some(rest); {
+    continue rest
+  } nobreak {
+    path.to_owned()
   }
-  cur
 }
 
 ///|
@@ -68,37 +68,28 @@ fn basename(path : String) -> String {
 
 ///|
 fn norm_member(raw : String) -> String {
-  let mut s = raw
-  while s.has_prefix("./") {
-    s = s[2:].to_owned()
+  for path = raw[:]; path.strip_prefix("./") is Some(rest); {
+    continue rest
+  } nobreak {
+    strip_trailing_slash(path)
   }
-  strip_trailing_slash(s)
 }
 
 ///|
 fn extract_quoted_strings(text : String) -> Array[String] {
   let out : Array[String] = []
-  let chars = text.to_array()
-  let n = chars.length()
-  let mut i = 0
-  while i < n {
-    if chars[i] == '"' {
-      let sb = StringBuilder()
-      i += 1
-      while i < n && chars[i] != '"' {
-        if chars[i] == '\\' && i + 1 < n {
-          i += 1
-        }
-        sb.write_char(chars[i])
-        i += 1
+  let chars = text.iter()
+  for c in chars {
+    guard c == '"' else { continue }
+    let sb = StringBuilder()
+    for ch in chars {
+      match ch {
+        '"' => break
+        '\\' => sb.write_char(chars.next().unwrap_or('\\'))
+        _ => sb.write_char(ch)
       }
-      if i < n && chars[i] == '"' {
-        i += 1
-      }
-      out.push(sb.to_string())
-    } else {
-      i += 1
     }
+    out.push(sb.to_string())
   }
   out
 }
@@ -301,28 +292,11 @@ fn parse_exported_interfaces(out : String) -> Map[String, String] {
   let exported : Map[String, String] = Map([])
   let begin_marker = "HOLI_EXPORT_BEGIN:"
   let end_marker = "\nHOLI_EXPORT_END"
-  let mut rest : StringView = out
-  while true {
-    match rest.find(begin_marker) {
-      None => break
-      Some(b_idx) => {
-        let after_begin = rest[b_idx + begin_marker.length():]
-        match after_begin.find("\n") {
-          None => break
-          Some(nl_idx) => {
-            let name = after_begin[:nl_idx].trim().to_owned()
-            let body_start = after_begin[nl_idx + 1:]
-            match body_start.find(end_marker) {
-              None => break
-              Some(e_idx) => {
-                exported[name] = body_start[:e_idx].to_owned()
-                rest = body_start[e_idx + end_marker.length():]
-              }
-            }
-          }
-        }
-      }
-    }
+  for rest = out[:]; rest.split_once(begin_marker) is Some((_, header)); {
+    guard header.split_once("\n") is Some((name, body)) else { break }
+    guard body.split_once(end_marker) is Some((content, tail)) else { break }
+    exported[name.trim().to_owned()] = content.to_owned()
+    continue tail
   }
   exported
 }
@@ -545,39 +519,32 @@ fn parse_cli(argv : Array[String]) -> CliArgs {
   let mut no_fast_deps = false
   let mut force = false
   let mut migrate_ref = false
-  let mut i = 1
-  while i < argv.length() {
-    let arg = argv[i]
+  let args = argv.iter().drop(1)
+  for arg in args {
     if arg == "--help" || arg == "-h" {
       println(
         "usage: moon run tools/gen_interface.mbtx -- [--target native|wasm|wasm-gc] [--chain] [--no-fast-deps] [--force] [--migrate-ref] <pkg>...",
       )
       @env.exit(0)
-    } else if arg == "--target" && i + 1 < argv.length() {
-      target = argv[i + 1]
+    } else if arg == "--target" && args.next() is Some(value) {
+      target = value
       if target != "native" && target != "wasm" && target != "wasm-gc" {
         println("invalid --target: \{target}")
         @env.exit(2)
       }
-      i += 2
     } else if arg == "--chain" {
       chain = true
-      i += 1
     } else if arg == "--no-fast-deps" {
       no_fast_deps = true
-      i += 1
     } else if arg == "--force" {
       force = true
-      i += 1
     } else if arg == "--migrate-ref" {
       migrate_ref = true
-      i += 1
     } else if arg.has_prefix("-") {
       println("unknown option: \{arg}")
       @env.exit(2)
     } else {
       pkgs.push(strip_trailing_slash(arg))
-      i += 1
     }
   }
   if pkgs.is_empty() {
@@ -652,6 +619,25 @@ async fn main {
 }
 
 ///|
+test "workspace members preserve root and escaped characters" {
+  let paths = extract_quoted_strings(
+    "members = [\"././one///\", \"two\\\"3\", \"///\"]",
+  )
+  assert_eq(paths.map(norm_member), ["one", "two\"3", "/"])
+  assert_eq(extract_quoted_strings("\"\" \"tail\\"), ["", "tail\\"])
+}
+
+///|
+test "target consumes one argument between packages" {
+  let args = parse_cli([
+    "gen_interface", "library/iter/", "--target", "wasm-gc", "--chain", "library/prime",
+  ])
+  assert_eq(args.pkgs, ["library/iter", "library/prime"])
+  assert_eq(args.target, "wasm-gc")
+  assert_true(args.chain)
+}
+
+///|
 test "extract_begin_theory and parse_exported_interfaces" {
   assert_eq(
     extract_begin_theory(
@@ -660,8 +646,13 @@ test "extract_begin_theory and parse_exported_interfaces" {
     Some("Library/iter.ml"),
   )
   let sample = "noise\nHOLI_EXPORT_BEGIN:Library/iter.ml\nline1\nline2\nHOLI_EXPORT_END\ntail"
-  let parsed = parse_exported_interfaces(sample)
+  let parsed = parse_exported_interfaces(
+    sample +
+    "\nHOLI_EXPORT_BEGIN: second \nx\nHOLI_EXPORT_END\nHOLI_EXPORT_BEGIN:partial\ny",
+  )
   assert_eq(parsed.get("Library/iter.ml"), Some("line1\nline2"))
+  assert_eq(parsed.get("second"), Some("x"))
+  assert_eq(parsed.get("partial"), None)
 }
 
 ///|
