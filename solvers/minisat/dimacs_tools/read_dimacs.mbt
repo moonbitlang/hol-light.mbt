@@ -20,64 +20,55 @@ pub fn read_dimacs(filename : String) -> @kernel.Term raise {
   @lib.close_in(ic)
   let n = chars.length()
   // stripPreamble: lines starting with `c` or `p`
-  let mut i = 0
-  while i < n && (chars[i] == 'c' || chars[i] == 'p') {
-    while i < n && chars[i] != '\n' {
-      i += 1
-    }
-    if i >= n {
+  let start = for i = 0; i < n && (chars[i] == 'c' || chars[i] == 'p'); {
+    let end = for j in i..<n {
+      if chars[j] == '\n' {
+        break j
+      }
+    } nobreak {
       raise Read_dimacs_error
     }
-    i += 1
-  }
-  if i >= n {
-    raise Read_dimacs_error
+    continue end + 1
+  } nobreak {
+    i
   }
   // the numbers, clause by clause (each clause's numbers last first)
-  let mut term : @kernel.Term? = None
-  let mut clause : @list.List[Int64] = @list.List([])
-  fn add(ns : @list.List[Int64]) -> Unit raise {
+  fn add(term : @kernel.Term?, ns : @list.List[Int64]) -> @kernel.Term raise {
     let c = buildclause(ns)
-    term = match term {
-      None => Some(c)
-      Some(t) => Some(@bool.mk_conj(c, t))
+    match term {
+      None => c
+      Some(t) => @bool.mk_conj(c, t)
     }
   }
 
-  while i < n {
+  let empty : @list.List[Int64] = Default::default()
+  for i = start, clause = empty, term = None; i < n; {
     let c = chars[i]
     if c == ' ' || c == '\n' || c == '\t' || c == '\r' || c == '\u{0c}' {
-      i += 1
-      continue
+      continue i + 1, clause, term
     }
     let neg = c == '-'
-    if neg {
-      i += 1
-    }
-    let start = i
-    let mut v = 0L
-    while i < n && chars[i] >= '0' && chars[i] <= '9' {
-      v = v * 10L + (chars[i].to_int() - '0'.to_int()).to_int64()
-      i += 1
-    }
-    if i == start {
-      raise Read_dimacs_error
-    }
-    if neg {
-      v = -v
+    let first = if neg { i + 1 } else { i }
+    let (next, v) = for j = first, v = 0L; j < n && chars[j] is ('0'..<='9'); {
+      let digit = (chars[j].to_int() - '0'.to_int()).to_int64()
+      continue j + 1, v * 10L + digit
+    } nobreak {
+      if j == first {
+        raise Read_dimacs_error
+      }
+      (j, if neg { -v } else { v })
     }
     if v == 0L {
-      add(clause)
-      clause = @list.List([])
-    } else {
-      clause = clause.prepend(v)
+      continue next, empty, Some(add(term, clause))
     }
-  }
-  if !clause.is_empty() {
-    add(clause)
-  }
-  match term {
-    Some(t) => t
-    None => raise Read_dimacs_error
+    continue next, clause.prepend(v), term
+  } nobreak {
+    if !clause.is_empty() {
+      add(term, clause)
+    } else if term is Some(t) {
+      t
+    } else {
+      raise Read_dimacs_error
+    }
   }
 }

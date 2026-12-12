@@ -84,10 +84,8 @@ fn int_to_hex(n : Int32) -> String {
   }
   let digits = "0123456789abcdef".to_array()
   let rev : Array[Char] = []
-  let mut x = n
-  while x > 0 {
+  for x = n; x > 0; x = x >> 4 {
     rev.push(digits[x & 0xF])
-    x = x >> 4
   }
   rev.rev_in_place()
   String::from_array(rev)
@@ -310,14 +308,15 @@ fn canonicalize_pvars_tm(
               next_pv.val = id + 1
               "GEN%PVAR%" + id.to_string()
             } else {
-              let mut cand = "_v" + next_gv.val.to_string()
-              next_gv.val = next_gv.val + 1
-              while used.contains(cand) {
-                cand = "_v" + next_gv.val.to_string()
-                next_gv.val = next_gv.val + 1
+              for id = next_gv.val {
+                let cand = "_v" + id.to_string()
+                if used.contains(cand) {
+                  continue id + 1
+                }
+                next_gv.val = id + 1
+                used[cand] = true
+                break cand
               }
-              used[cand] = true
-              cand
             }
             let prev = env.get(s)
             env[s] = new_s
@@ -475,22 +474,18 @@ fn holi_match_type(
           if s1 != s2 {
             return false
           }
-          let mut a = args1
-          let mut b = args2
-          while true {
+          for a = args1, b = args2 {
             match (a, b) {
-              (Empty, Empty) => return true
+              (Empty, Empty) => break true
               (More(x, tail=xs), More(y, tail=ys)) => {
                 if !holi_match_type(x, y, env) {
-                  return false
+                  break false
                 }
-                a = xs
-                b = ys
+                continue xs, ys
               }
-              _ => return false
+              _ => break false
             }
           }
-          true
         }
         Tyvar(_) => false
       }
@@ -519,14 +514,11 @@ fn all_tyvars_in_domains(
     }
   }
 
-  let mut cur = gen_ty
-  let mut i = 0
-  while i < argc {
+  for _ in 0..<argc; cur = gen_ty {
     match cur {
       Tyapp("fun", More(dom, tail=More(cod, tail=Empty))) => {
         mark(dom)
-        cur = cod
-        i = i + 1
+        continue cod
       }
       _ => break
     }
@@ -551,25 +543,21 @@ fn bits_to_decimal(bits : Array[Int32]) -> String {
   }
   // Store base-10 digits LSB-first, processing input bits MSB-first.
   let dec : Array[Int32] = [0]
-  let mut i = bits.length() - 1
-  while i >= 0 {
-    let mut carry = bits[i]
-    for j in 0..<dec.length() {
+  for i in (bits.length() - 1)>=..0 {
+    for j in 0..<dec.length(); carry = bits[i] {
       let v = dec[j] * 2 + carry
       dec[j] = v % 10
-      carry = v / 10
+      continue v / 10
+    } nobreak {
+      // Doubling a decimal digit and adding one bit carries at most one.
+      if carry > 0 {
+        dec.push(carry)
+      }
     }
-    while carry > 0 {
-      dec.push(carry % 10)
-      carry = carry / 10
-    }
-    i = i - 1
   }
   let out = StringBuilder(capacity=dec.length())
-  let mut j = dec.length() - 1
-  while j >= 0 {
+  for j in (dec.length() - 1)>=..0 {
     out.write_char(('0'.to_int() + dec[j]).unsafe_to_char())
-    j = j - 1
   }
   out.to_string()
 }
@@ -604,17 +592,16 @@ fn try_canonical_numeral(tm : @kernel.Term, num_ready : Bool) -> String? {
   match tm {
     Comb(Const("NUMERAL", _), inner) => {
       let bits : Array[Int32] = []
-      let mut cur = inner
-      while true {
+      for cur = inner {
         match cur {
           Const("_0", _) => break
           Comb(Const("BIT0", _), rest) => {
             bits.push(0)
-            cur = rest
+            continue rest
           }
           Comb(Const("BIT1", _), rest) => {
             bits.push(1)
-            cur = rest
+            continue rest
           }
           _ => return None
         }
@@ -796,18 +783,11 @@ fn PrintCtx::write_term(
   if self.is_pair(tm) {
     buf.write_char('(')
     let elems : Array[@kernel.Term] = []
-    let mut cur = tm
-    while true {
-      match cur {
-        Comb(Comb(Const(",", _), a), b) if !self.is_shadowed(",") => {
-          elems.push(a)
-          cur = b
-        }
-        _ => {
-          elems.push(cur)
-          break
-        }
-      }
+    for cur = tm; cur is Comb(Comb(Const(",", _), a), b); {
+      elems.push(a)
+      continue b
+    } nobreak {
+      elems.push(cur)
     }
     for i, el in elems {
       if i > 0 {
@@ -827,33 +807,23 @@ fn PrintCtx::write_term(
         buf.write_char('(')
       }
       // Group consecutive identical-kind, identical-type binders iteratively.
-      let groups : Array[(String, Array[String], @kernel.HolType)] = []
-      let saved : Array[(String, @kernel.HolType?)] = []
-      let mut cur_sym = sym
-      let mut cur_ty = first_ty
-      let mut cur_vars : Array[String] = [first_v]
-      saved.push((first_v, self.env.get(first_v)))
+      let groups = [(sym, [first_v], first_ty)]
+      let saved = [(first_v, self.env.get(first_v))]
       self.env[first_v] = first_ty
-      let mut body = first_body
-      while true {
-        match self.match_binder(body) {
-          Some((nsym, nv, nty, nbody)) => {
-            if nsym == cur_sym && nty == cur_ty {
-              cur_vars.push(nv)
-            } else {
-              groups.push((cur_sym, cur_vars, cur_ty))
-              cur_sym = nsym
-              cur_ty = nty
-              cur_vars = [nv]
-            }
-            saved.push((nv, self.env.get(nv)))
-            self.env[nv] = nty
-            body = nbody
-          }
-          None => break
+      let body = for body = first_body {
+        guard self.match_binder(body) is Some((nsym, nv, nty, nbody)) else {
+          break body
         }
+        let (cur_sym, vars, cur_ty) = groups[groups.length() - 1]
+        if nsym == cur_sym && nty == cur_ty {
+          vars.push(nv)
+        } else {
+          groups.push((nsym, [nv], nty))
+        }
+        saved.push((nv, self.env.get(nv)))
+        self.env[nv] = nty
+        continue nbody
       }
-      groups.push((cur_sym, cur_vars, cur_ty))
       for gi, grp in groups {
         if gi > 0 {
           buf.write_char(' ')
@@ -870,14 +840,12 @@ fn PrintCtx::write_term(
       buf.write_char(' ')
       self.write_term(buf, body, 0)
       // Restore lexical env in reverse order.
-      let mut k = saved.length() - 1
-      while k >= 0 {
+      for k in (saved.length() - 1)>=..0 {
         let (vname, prev) = saved[k]
         match prev {
           Some(t) => self.env[vname] = t
           None => self.env.remove(vname)
         }
-        k = k - 1
       }
       if need_paren {
         buf.write_char(')')
@@ -897,19 +865,15 @@ fn PrintCtx::write_term(
       if is_right {
         // Iteratively unroll right-associative chains (e.g. `∧`, `∨`, `==>`, `<=>`)
         let items : Array[@kernel.Term] = [lhs]
-        let mut cur = rhs
-        while true {
-          match self.match_infix(cur) {
-            Some((op2, prec2, true, false, l2, r2)) if op2 == op &&
-              prec2 == prec => {
-              items.push(l2)
-              cur = r2
-            }
-            _ => {
-              items.push(cur)
-              break
-            }
+        for cur = rhs {
+          guard self.match_infix(cur) is Some((op2, prec2, true, false, l2, r2)) &&
+            op2 == op &&
+            prec2 == prec else {
+            items.push(cur)
+            break
           }
+          items.push(l2)
+          continue r2
         }
         for i in 0..<items.length() {
           if i > 0 {
@@ -924,19 +888,16 @@ fn PrintCtx::write_term(
         // Iteratively unroll left-associative chains (e.g. `+`, `-`, `*`)
         let items : Array[@kernel.Term] = []
         let ops : Array[String] = []
-        let mut cur = tm
-        while true {
-          match self.match_infix(cur) {
-            Some((op2, prec2, false, false, l2, r2)) if prec2 == prec => {
-              ops.push(op2)
-              items.push(r2)
-              cur = l2
-            }
-            _ => {
-              items.push(cur)
-              break
-            }
+        for cur = tm {
+          guard self.match_infix(cur)
+            is Some((op2, prec2, false, false, l2, r2)) &&
+            prec2 == prec else {
+            items.push(cur)
+            break
           }
+          ops.push(op2)
+          items.push(r2)
+          continue l2
         }
         items.rev_in_place()
         ops.rev_in_place()
@@ -1000,25 +961,18 @@ fn PrintCtx::write_term(
         buf.write_char('(')
       }
       let args : Array[@kernel.Term] = []
-      let mut head = tm
-      while true {
-        match head {
-          Comb(f, x) => {
-            if self.match_binder(head) is Some(_) ||
-              self.match_infix(head) is Some(_) ||
-              self.is_pair(head) ||
-              try_canonical_numeral(head, self.num_ready) is Some(_) {
-              break
-            }
-            match head {
-              Comb(Const("~", _), _) if !self.is_shadowed("~") => break
-              _ => ()
-            }
-            args.push(x)
-            head = f
-          }
-          _ => break
+      let head = for head = tm; head is Comb(f, x); {
+        if self.match_binder(head) is Some(_) ||
+          self.match_infix(head) is Some(_) ||
+          self.is_pair(head) ||
+          try_canonical_numeral(head, self.num_ready) is Some(_) ||
+          (f is Const("~", _) && !self.is_shadowed("~")) {
+          break head
         }
+        args.push(x)
+        continue f
+      } nobreak {
+        head
       }
       args.rev_in_place()
       match head {

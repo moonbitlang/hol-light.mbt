@@ -81,17 +81,15 @@ fn aright(s : String) -> Bool raise {
 
 ///|
 fn powerof10(n : @num.Num) -> Bool raise {
-  let mut n = n
   let ten = @num.num_of_int(10)
-  while true {
-    if @num.abs_num(n) < @num.num_1 {
-      return false
-    } else if n == @num.num_1 {
-      return true
+  for n = n; @num.abs_num(n) >= @num.num_1; {
+    if n == @num.num_1 {
+      break true
     }
-    n = @num.div_num(n, ten)
+    continue @num.div_num(n, ten)
+  } nobreak {
+    false
   }
-  false
 }
 
 ///|
@@ -734,8 +732,7 @@ fn Ctx::print_term_sequence(
   prec : Int32,
   tms : List[Term],
 ) -> Unit raise {
-  let mut rest = tms
-  while rest is More(t, tail=ttms) {
+  for rest = tms; rest is More(t, tail=ttms); rest = ttms {
     self.print_term(prec, t)
     if ttms.is_empty() {
       break
@@ -744,7 +741,6 @@ fn Ctx::print_term_sequence(
     if brk {
       self.fmt.print_space()
     }
-    rest = ttms
   }
 }
 
@@ -760,44 +756,27 @@ fn Ctx::print_binder(self : Ctx, prec : Int32, tm : Term) -> Unit raise {
   }
   // collectvs: the bound variables (flagged when generalized) and body.
   let vs = []
-  let mut t = tm
-  while true {
-    if absf {
-      match t {
-        Abs(v, b) => {
-          vs.push((false, v))
-          t = b
-        }
-        _ =>
-          if @basics.is_gabs(t) {
-            let (v, b) = @basics.dest_gabs(t)
-            vs.push((true, v))
-            t = b
-          } else {
-            break
-          }
-      }
+  let bod = for t = tm {
+    let binder = if absf {
+      t
     } else if @kernel.is_comb(t) && name_of(@kernel.rator(t)) == s {
-      let r = @kernel.rand(t)
-      match r {
-        Abs(v, b) => {
-          vs.push((false, v))
-          t = b
-        }
-        _ =>
-          if @basics.is_gabs(r) {
-            let (v, b) = @basics.dest_gabs(r)
-            vs.push((true, v))
-            t = b
-          } else {
-            break
-          }
-      }
+      @kernel.rand(t)
     } else {
-      break
+      break t
+    }
+    match binder {
+      Abs(v, b) => {
+        vs.push((false, v))
+        continue b
+      }
+      _ if @basics.is_gabs(binder) => {
+        let (v, b) = @basics.dest_gabs(binder)
+        vs.push((true, v))
+        continue b
+      }
+      _ => break t
     }
   }
-  let bod = t
   let vs = @list.List(vs)
   let fmt = self.fmt
   if prec == 0 {
@@ -840,15 +819,13 @@ fn Ctx::print_binder(self : Ctx, prec : Int32, tm : Term) -> Unit raise {
 
 ///|
 fn Ctx::print_clauses(self : Ctx, cls : List[List[Term]]) -> Unit raise {
-  let mut rest = cls
-  while rest is More(c, tail=cs) {
+  for rest = cls; rest is More(c, tail=cs); rest = cs {
     self.print_clause(c)
     if cs.is_empty() {
       break
     }
     self.fmt.print_break(1, 0)
     self.fmt.print_string("| ")
-    rest = cs
   }
 }
 

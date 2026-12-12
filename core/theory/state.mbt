@@ -112,23 +112,18 @@ fn[T] list_delta(all : @list.List[T], prev_len : Int32) -> Array[T] {
 
 ///|
 fn parse_int64_str(s : String) -> Int64 {
-  let mut neg = false
-  let mut i = 0
-  if s.length() > 0 && s[0].to_int() == '-'.to_int() {
-    neg = true
-    i = 1
-  }
-  let mut acc : Int64 = 0L
-  while i < s.length() {
+  let neg = s.has_prefix("-")
+  let start = if neg { 1 } else { 0 }
+  for i in start..<s.length(); acc = 0L {
     let d = s[i].to_int() - '0'.to_int()
     if d >= 0 && d <= 9 {
-      acc = acc * 10L + Int32::to_int64(d)
+      continue acc * 10L + d.to_int64()
     }
-    i = i + 1
-  }
-  if neg {
-    -acc
-  } else {
-    acc
+  } nobreak {
+    if neg {
+      -acc
+    } else {
+      acc
+    }
   }
 }

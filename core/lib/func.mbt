@@ -69,15 +69,12 @@ pub fn[K, V, A] foldl(
 ) -> A raise? {
   match t {
     Empty => a
-    Leaf(_, l) => {
-      let mut acc = a
-      let mut cur = l
-      while cur is More(p, tail=rest) {
-        acc = g(acc, p.0, p.1)
-        cur = rest
+    Leaf(_, l) =>
+      for cur = l, acc = a; cur is More(p, tail=rest); {
+        continue rest, g(acc, p.0, p.1)
+      } nobreak {
+        acc
       }
-      acc
-    }
     Branch(_, _, l, r) => foldl(g, foldl(g, a, l), r)
   }
 }
@@ -137,28 +134,24 @@ pub fn[K : Compare + Hash, V] apply_opt(f : Func[K, V], x : K) -> V? {
 /// The value of `f` at `x`, if defined.
 fn[K : Compare + Hash, V] lookup(f : Func[K, V], x : K) -> V? {
   let k = hash(x)
-  let mut t = f
-  while true {
+  for t = f {
     match t {
       Leaf(h, l) if h == k => {
-        let mut cur = l
-        while cur is More(p, tail=rest) {
+        for cur = l; cur is More(p, tail=rest); cur = rest {
           let c = Compare::compare(x, p.0)
           if c == 0 {
             return Some(p.1)
           } else if c < 0 {
             return None
           }
-          cur = rest
         }
-        return None
+        break None
       }
       Branch(p, b, l, r) if ((k ^ p) & (b - 1)) == 0 =>
-        t = if (k & b) == 0 { l } else { r }
-      _ => return None
+        continue if (k & b) == 0 { l } else { r }
+      _ => break None
     }
   }
-  None
 }
 
 ///|
@@ -202,8 +195,7 @@ fn[K : Compare, V] undefine_list(
   l : @list.List[(K, V)],
 ) -> @list.List[(K, V)] {
   let prefix = []
-  let mut rest = l
-  while rest is More(ab, tail=t) {
+  for rest = l; rest is More(ab, tail=t); rest = t {
     let c = x.compare(ab.0)
     if c == 0 {
       return prepend_array(prefix, t)
@@ -211,7 +203,6 @@ fn[K : Compare, V] undefine_list(
       return l
     }
     prefix.push(ab)
-    rest = t
   }
   l
 }
@@ -284,8 +275,7 @@ fn[K : Compare, V] define_list(
   l : @list.List[(K, V)],
 ) -> @list.List[(K, V)] {
   let prefix = []
-  let mut rest = l
-  while rest is More(ab, tail=t) {
+  for rest = l; rest is More(ab, tail=t); rest = t {
     let c = xy.0.compare(ab.0)
     if c == 0 {
       return prepend_array(prefix, t.prepend(xy))
@@ -293,7 +283,6 @@ fn[K : Compare, V] define_list(
       return prepend_array(prefix, rest.prepend(xy))
     }
     prefix.push(ab)
-    rest = t
   }
   prepend_array(prefix, @list.singleton(xy))
 }
@@ -468,13 +457,11 @@ pub fn[K : Compare, V] combine(
 ///|
 /// An arbitrary element of the graph.
 pub fn[K, V] choose(t : Func[K, V]) -> (K, V) raise {
-  let mut t = t
-  while true {
+  for t = t {
     match t {
       Empty => raise Failure("choose: completely undefined function")
-      Leaf(_, l) => return hd(l)
-      Branch(_, _, t1, _) => t = t1
+      Leaf(_, l) => break hd(l)
+      Branch(_, _, t1, _) => continue t1
     }
   }
-  raise Failure("choose: completely undefined function")
 }

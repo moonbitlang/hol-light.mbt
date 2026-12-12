@@ -64,9 +64,8 @@ fn parse_hex_escape(
     raise Failure("holi lex (\{line}:\{col}): expected '{' after \\u")
   }
   pos.val = pos.val + 1
-  let mut code = 0
-  let mut digits = 0
-  while pos.val < cs.length() && cs[pos.val] != '}' {
+  let start = pos.val
+  for code = 0; pos.val < cs.length() && cs[pos.val] != '}'; {
     let c = cs[pos.val]
     let d = if c is ('0'..<='9') {
       c.to_int() - '0'.to_int()
@@ -77,15 +76,15 @@ fn parse_hex_escape(
     } else {
       raise Failure("holi lex (\{line}:\{col}): invalid hex digit")
     }
-    code = (code << 4) | d
-    digits = digits + 1
+    pos.val += 1
+    continue (code << 4) | d
+  } nobreak {
+    if pos.val == start || pos.val >= cs.length() {
+      raise Failure("holi lex (\{line}:\{col}): unterminated \\u{...}")
+    }
     pos.val = pos.val + 1
+    code.unsafe_to_char()
   }
-  if digits == 0 || pos.val >= cs.length() || cs[pos.val] != '}' {
-    raise Failure("holi lex (\{line}:\{col}): unterminated \\u{...}")
-  }
-  pos.val = pos.val + 1
-  code.unsafe_to_char()
 }
 
 ///|
@@ -406,31 +405,24 @@ fn tokenize_holi(src : String) -> Array[Tok] raise {
 
 ///|
 fn decimal_to_bits(s : String) -> Array[Int32] {
-  // Strip leading zeros
-  let cs = s.to_array()
-  let mut start = 0
-  while start < cs.length() && cs[start] == '0' {
-    start = start + 1
-  }
-  if start == cs.length() {
-    return []
-  }
-  let digits : Array[Int32] = Array(capacity=cs.length() - start)
-  for i in start..<cs.length() {
-    digits.push(cs[i].to_int() - '0'.to_int())
+  let digits : Array[Int32] = []
+  for c in s {
+    if !digits.is_empty() || c != '0' {
+      digits.push(c.to_int() - '0'.to_int())
+    }
   }
   let bits : Array[Int32] = []
-  let mut head = 0
-  while head < digits.length() {
-    let mut rem = 0
-    for i in head..<digits.length() {
+  for head = 0; head < digits.length(); {
+    if digits[head] == 0 {
+      continue head + 1
+    }
+    // Divide the remaining digits by two. The remainder is the next bit.
+    for i in head..<digits.length(); rem = 0 {
       let cur = rem * 10 + digits[i]
       digits[i] = cur / 2
-      rem = cur % 2
-    }
-    bits.push(rem)
-    while head < digits.length() && digits[head] == 0 {
-      head = head + 1
+      continue cur % 2
+    } nobreak {
+      bits.push(rem)
     }
   }
   bits
@@ -441,14 +433,13 @@ fn build_numeral_term(s : String) -> @kernel.Term raise {
   let c_numeral = @kernel.mk_const("NUMERAL", @list.List([]))
   let c_bit0 = @kernel.mk_const("BIT0", @list.List([]))
   let c_bit1 = @kernel.mk_const("BIT1", @list.List([]))
-  let mut acc = @kernel.mk_const("_0", @list.List([]))
+  let zero = @kernel.mk_const("_0", @list.List([]))
   let bits = decimal_to_bits(s)
-  let mut i = bits.length() - 1
-  while i >= 0 {
-    acc = @kernel.mk_comb(if bits[i] == 1 { c_bit1 } else { c_bit0 }, acc)
-    i = i - 1
+  for i in (bits.length() - 1)>=..0; acc = zero {
+    continue @kernel.mk_comb(if bits[i] == 1 { c_bit1 } else { c_bit0 }, acc)
+  } nobreak {
+    @kernel.mk_comb(c_numeral, acc)
   }
-  @kernel.mk_comb(c_numeral, acc)
 }
 
 // ---------------------------------------------------------------------------
@@ -587,13 +578,12 @@ fn Parser::parse_type(self : Parser) -> @kernel.HolType raise {
     ignore(self.advance())
     parts.push(self.parse_type_atom())
   }
-  let mut acc = parts[parts.length() - 1]
-  let mut i = parts.length() - 2
-  while i >= 0 {
-    acc = @kernel.mk_type("fun", @list.List([parts[i], acc]))
-    i = i - 1
+  let last = parts.length() - 1
+  for i in (last - 1)>=..0; acc = parts[last] {
+    continue @kernel.mk_type("fun", @list.List([parts[i], acc]))
+  } nobreak {
+    acc
   }
-  acc
 }
 
 ///|
@@ -666,12 +656,10 @@ fn Parser::apply_const_to_args(
     @kernel.mk_const(cname, @list.List([]))
   } else {
     let ty_env : Map[String, @kernel.HolType] = Map([])
-    let mut cur = gen_ty
-    let mut i = 0
-    while i < args.length() {
+    for i, arg in args; cur = gen_ty {
       match cur {
         Tyapp("fun", More(dom, tail=More(cod, tail=Empty))) => {
-          if !holi_match_type(dom, @kernel.type_of(args[i]), ty_env) {
+          if !holi_match_type(dom, @kernel.type_of(arg), ty_env) {
             self.err(
               "type mismatch applying constant '" +
               cname +
@@ -679,8 +667,7 @@ fn Parser::apply_const_to_args(
               i.to_string(),
             )
           }
-          cur = cod
-          i = i + 1
+          continue cod
         }
         _ => break
       }
@@ -772,15 +759,10 @@ fn Parser::parse_atom(self : Parser) -> @kernel.Term raise {
         elems.push(self.parse_term())
       }
       self.expect(RParen, "')'")
-      if elems.length() == 1 {
-        elems[0]
-      } else {
-        let mut acc = elems[elems.length() - 1]
-        let mut i = elems.length() - 2
-        while i >= 0 {
-          acc = self.apply_const_to_args(",", [elems[i], acc])
-          i = i - 1
-        }
+      let last = elems.length() - 1
+      for i in (last - 1)>=..0; acc = elems[last] {
+        continue self.apply_const_to_args(",", [elems[i], acc])
+      } nobreak {
         acc
       }
     }
@@ -872,14 +854,12 @@ fn Parser::parse_app(self : Parser) -> @kernel.Term raise {
       }
       self.apply_const_to_args(cname, args)
     }
-    None => {
-      let mut acc = self.parse_atom()
-      while self.can_start_atom() {
-        let arg = self.parse_atom()
-        acc = @kernel.mk_comb(acc, arg)
+    None =>
+      for acc = self.parse_atom(); self.can_start_atom(); {
+        continue @kernel.mk_comb(acc, self.parse_atom())
+      } nobreak {
+        acc
       }
-      acc
-    }
   }
 }
 
@@ -912,43 +892,35 @@ fn Parser::parse_prefix(self : Parser) -> @kernel.Term raise {
           _ => break
         }
       }
-      let mut body = self.parse_term()
-      // Restore lexical env in reverse order
-      let mut k = saved.length() - 1
-      while k >= 0 {
-        let (vname, prev) = saved[k]
-        match prev {
-          Some(t) => self.env[vname] = t
-          None => self.env.remove(vname)
-        }
-        k = k - 1
-      }
+      let body = self.parse_term()
+      self.restore_env(saved)
       // Build Abs / quantifier applications from innermost out
-      let mut i = binders.length() - 1
-      while i >= 0 {
+      for i in (binders.length() - 1)>=..0; body = body {
         let (bkind, vname, ty) = binders[i]
         let abs = @kernel.mk_abs(@kernel.mk_var(vname, ty), body)
-        body = match bkind {
+        let next = match bkind {
           Lambda => abs
           Forall => self.apply_const_to_args("forall", [abs])
           Exists => self.apply_const_to_args("?", [abs])
           ExistsUnique => self.apply_const_to_args("?!", [abs])
           _ => abs
         }
-        i = i - 1
+        continue next
+      } nobreak {
+        return body
       }
-      return body
     }
     _ => ()
   }
 
   // Handle unary `¬` chains iteratively
-  let mut negs = 0
-  while self.peek().kind == Not {
+  let negs = for n = 0; self.peek().kind == Not; {
     ignore(self.advance())
-    negs = negs + 1
+    continue n + 1
+  } nobreak {
+    n
   }
-  let mut tm = if negs > 0 {
+  let tm = if negs > 0 {
     match self.peek().kind {
       Forall | Exists | ExistsUnique | Lambda => self.parse_prefix()
       _ => self.parse_app()
@@ -956,10 +928,11 @@ fn Parser::parse_prefix(self : Parser) -> @kernel.Term raise {
   } else {
     self.parse_app()
   }
-  for _ in 0..<negs {
-    tm = self.apply_const_to_args("~", [tm])
+  for _ in 0..<negs; tm = tm {
+    continue self.apply_const_to_args("~", [tm])
+  } nobreak {
+    tm
   }
-  tm
 }
 
 ///|
@@ -1033,14 +1006,12 @@ fn Parser::restore_env(
   self : Parser,
   saved : Array[(String, @kernel.HolType?)],
 ) -> Unit {
-  let mut i = saved.length() - 1
-  while i >= 0 {
+  for i in (saved.length() - 1)>=..0 {
     let (vname, prev) = saved[i]
     match prev {
       Some(t) => self.env[vname] = t
       None => self.env.remove(vname)
     }
-    i = i - 1
   }
 }
 

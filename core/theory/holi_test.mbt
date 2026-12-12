@@ -45,19 +45,16 @@ test "holi round-trip: types, terms, numerals, shadowing, polymorphism, and stat
     let c_num = @kernel.mk_const("NUMERAL", @list.List([]))
     let c_b0 = @kernel.mk_const("BIT0", @list.List([]))
     let c_b1 = @kernel.mk_const("BIT1", @list.List([]))
-    let mut acc = @kernel.mk_const("_0", @list.List([]))
+    let zero = @kernel.mk_const("_0", @list.List([]))
     let bits : Array[Int32] = []
-    let mut x = n
-    while x > 0 {
+    for x = n; x > 0; x = x >> 1 {
       bits.push(x & 1)
-      x = x >> 1
     }
-    let mut i = bits.length() - 1
-    while i >= 0 {
-      acc = @kernel.mk_comb(if bits[i] == 1 { c_b1 } else { c_b0 }, acc)
-      i = i - 1
+    for i in (bits.length() - 1)>=..0; acc = zero {
+      continue @kernel.mk_comb(if bits[i] == 1 { c_b1 } else { c_b0 }, acc)
+    } nobreak {
+      @kernel.mk_comb(c_num, acc)
     }
-    @kernel.mk_comb(c_num, acc)
   }
 
   // 1. Numeral + arithmetic + quantifier + invented tyvar '?99999

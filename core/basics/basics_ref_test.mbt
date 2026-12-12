@@ -275,10 +275,8 @@ test "basics matches basics.ml" {
   })
   let num_tm = (k : Int32) => {
     let bits = []
-    let mut k = k
-    while k != 0 {
+    for k = k; k != 0; k = k / 2 {
       bits.push(k % 2)
-      k = k / 2
     }
     let mut t = mk_const("_0")
     for i = bits.length() - 1; i >= 0; i = i - 1 {

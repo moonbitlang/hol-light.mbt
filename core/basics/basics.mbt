@@ -132,13 +132,11 @@ pub fn list_mk_abs(vs : List[Term], bod : Term) -> Term raise {
 
 ///|
 pub fn strip_comb(tm : Term) -> (Term, List[Term]) {
-  let mut args : List[Term] = Default::default()
-  let mut cur = tm
-  while cur is Comb(f, x) {
-    args = @list.cons(x, args)
-    cur = f
+  for cur = tm, args = Default::default(); cur is Comb(f, x); {
+    continue f, @list.cons(x, args)
+  } nobreak {
+    (cur, args)
   }
-  (cur, args)
 }
 
 ///|
@@ -147,17 +145,12 @@ pub fn strip_abs(tm : Term) -> (List[Term], Term) {
     Abs(v, b) =>
       match b {
         Abs(v2, b2) => {
-          let mut cur = b2
           let vs = [v, v2]
-          while cur is Abs(vi, bi) {
+          for cur = b2; cur is Abs(vi, bi); cur = bi {
             vs.push(vi)
-            cur = bi
+          } nobreak {
+            (@list.List(vs), cur)
           }
-          let mut acc : List[Term] = Default::default()
-          for i = vs.length() - 1; i >= 0; i = i - 1 {
-            acc = @list.cons(vs[i], acc)
-          }
-          (acc, cur)
         }
         _ => (@list.singleton(v), b)
       }
@@ -198,13 +191,10 @@ pub fn mk_binary(s : String, l : Term, r : Term) -> Term raise {
 /// A sequence of variants, each avoiding the previous ones.
 pub fn variants(av : List[Term], vs : List[Term]) -> List[Term] raise {
   let out = []
-  let mut av = av
-  let mut cur = vs
-  while cur is More(v, tail=rest) {
+  for cur = vs, av = av; cur is More(v, tail=rest); {
     let vh = @kernel.variant(av, v)
     out.push(vh)
-    av = av.prepend(vh)
-    cur = rest
+    continue rest, av.prepend(vh)
   }
   @list.List(out)
 }
@@ -642,29 +632,28 @@ pub fn is_list(tm : Term) -> Bool {
 pub fn dest_numeral(tm : Term) -> @num.Num raise {
   // Collect the bits from the outside in, then evaluate from the inside.
   let bits = []
-  let mut t = match tm {
-    Comb(Const("NUMERAL", _), r) => r
-    _ => raise Failure("dest_numeral")
+  guard tm is Comb(Const("NUMERAL", _), body) else {
+    raise Failure("dest_numeral")
   }
-  while true {
+  for t = body {
     match t {
       Const("_0", _) => break
       Comb(Const("BIT0", _), r) => {
         bits.push(0)
-        t = r
+        continue r
       }
       Comb(Const("BIT1", _), r) => {
         bits.push(1)
-        t = r
+        continue r
       }
       _ => raise Failure("dest_numeral")
     }
   }
-  let mut n = @num.num_0
-  for i = bits.length() - 1; i >= 0; i = i - 1 {
-    n = @num.num_2 * n + @num.num_of_int(bits[i])
+  for i in (bits.length() - 1)>=..0; n = @num.num_0 {
+    continue @num.num_2 * n + @num.num_of_int(bits[i])
+  } nobreak {
+    n
   }
-  n
 }
 
 // ---------------------------------------------------------------------------
@@ -848,15 +837,13 @@ pub fn make_args(
     )
   }
   let out = []
-  let mut avoid = avoid
-  let mut n = 0
-  let mut cur = tys
-  while cur is More(ty, tail=rest) {
-    let v = @kernel.variant(avoid, @kernel.mk_var(s + n.to_string(), ty))
+  for cur = tys, avoid = avoid; cur is More(ty, tail=rest); {
+    let v = @kernel.variant(
+      avoid,
+      @kernel.mk_var(s + out.length().to_string(), ty),
+    )
     out.push(v)
-    avoid = avoid.prepend(v)
-    n += 1
-    cur = rest
+    continue rest, avoid.prepend(v)
   }
   @list.List(out)
 }

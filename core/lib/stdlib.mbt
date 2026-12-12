@@ -29,24 +29,23 @@ pub fn float_ldexp(x : Double, n : Int64) -> Double {
     ((k + 1023L).reinterpret_as_uint64() << 52).reinterpret_as_double()
   }
 
-  let mut r = x
-  let mut k = n
-  while k > 1000L && r != 0.0 && r == r {
-    r = r * pow2(1000L)
-    k = k - 1000L
-    if r == 1.0 / 0.0 || r == -1.0 / 0.0 {
-      return r
+  for r = x, k = n {
+    if k >= -1000L && k <= 1000L {
+      break r * pow2(k)
     }
+    // Zero and NaN are unchanged by any further scaling.
+    if r == 0.0 || r != r {
+      break r
+    }
+    if k < -1000L {
+      continue r * pow2(-1000L), k + 1000L
+    }
+    let next = r * pow2(1000L)
+    if next == 1.0 / 0.0 || next == -1.0 / 0.0 {
+      break next
+    }
+    continue next, k - 1000L
   }
-  while k < -1000L && r != 0.0 && r == r {
-    r = r * pow2(-1000L)
-    k = k + 1000L
-  }
-  if k > 1000L || k < -1000L {
-    // zero or NaN: unchanged by any scaling
-    return r
-  }
-  r * pow2(k)
 }
 
 ///|
@@ -160,21 +159,13 @@ pub fn[A, B, C] list_fold_left2(
   l1 : @list.List[B],
   l2 : @list.List[C],
 ) -> A raise {
-  let mut acc = acc
-  let mut a = l1
-  let mut b = l2
-  while true {
+  for a = l1, b = l2, acc = acc {
     match (a, b) {
-      (Empty, Empty) => return acc
-      (More(x, tail=xs), More(y, tail=ys)) => {
-        acc = f(acc, x, y)
-        a = xs
-        b = ys
-      }
+      (Empty, Empty) => break acc
+      (More(x, tail=xs), More(y, tail=ys)) => continue xs, ys, f(acc, x, y)
       _ => raise @num.InvalidArgument("List.fold_left2")
     }
   }
-  acc
 }
 
 ///|

@@ -34,6 +34,13 @@ test "md5 and Random match OCaml 4.14" {
 }
 
 ///|
+test "range includes the minimum Int64 without wrapping" {
+  let low = -9223372036854775808L
+  assert_eq(range(low, low + 1L).to_array(), [low, low + 1L])
+  assert_true(range(low + 1L, low).is_empty())
+}
+
+///|
 /// OCaml 4.14's List.sort calls `cmp 1 2` first on [1; 2].
 test "list_sort compares like OCaml" {
   let calls = []

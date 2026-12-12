@@ -122,8 +122,7 @@ pub fn normalize_counters(s : String) -> String {
       trace = false
     }
     let cs = line.to_array()
-    let mut i = 0
-    while i < cs.length() {
+    for i = 0; i < cs.length(); {
       let prefix_len = if cs[i] == '?' {
         1
       } else if i + pvar.length() <= cs.length() &&
@@ -135,10 +134,7 @@ pub fn normalize_counters(s : String) -> String {
       let j = i + prefix_len
       if prefix_len > 0 && j < cs.length() && cs[j] is ('0'..<='9') {
         let prefix = String::from_array(cs[i:j])
-        let mut k = j
-        while k < cs.length() && cs[k] is ('0'..<='9') {
-          k += 1
-        }
+        let k = digits_end(cs, j)
         let name = String::from_array(cs[i:k])
         let n = match seen.get(name) {
           Some(n) => n
@@ -150,10 +146,10 @@ pub fn normalize_counters(s : String) -> String {
           }
         }
         out.write_string(prefix + n.to_string())
-        i = k
+        continue k
       } else {
         out.write_char(cs[i])
-        i += 1
+        continue i + 1
       }
     }
   }
@@ -282,11 +278,11 @@ pub fn Log::show_trace(self : Log, name : String) -> Unit {
 /// shown once, with the count (Autoformalization/fifteen_theorem.ml parses
 /// `F` 2.4 million times), as tools/ocaml_ref/prelude.ml's `show_trace`.
 fn Log::out_quotations(self : Log, t : Array[String]) -> Unit {
-  let mut i = 0
-  while i < t.length() {
-    let mut j = i + 1
-    while j < t.length() && t[j] == t[i] {
-      j += 1
+  for i = 0; i < t.length(); {
+    let j = for j = i + 1; j < t.length() && t[j] == t[i]; {
+      continue j + 1
+    } nobreak {
+      j
     }
     let n = j - i
     if n >= 10000 {
@@ -297,7 +293,7 @@ fn Log::out_quotations(self : Log, t : Array[String]) -> Unit {
         self.out("  " + ocaml_escaped(t[i]))
       }
     }
-    i = j
+    continue j
   }
 }
 
@@ -355,6 +351,25 @@ let approved_axioms : Array[String] = [
 /// while allowing all of its cached dependencies to fast-load.
 pub fn force_prove(theory : String) -> Unit {
   @theory.force_prove(theory)
+}
+
+///|
+fn digits_end(cs : Array[Char], start : Int32) -> Int32 {
+  for i = start; i < cs.length() && cs[i] is ('0'..<='9'); {
+    continue i + 1
+  } nobreak {
+    i
+  }
+}
+
+///|
+/// Index just before the trailing decimal digits of a potential genvar name.
+fn before_digits(cs : Array[Char], end : Int32) -> Int32 {
+  for i = end - 1; i > 0 && cs[i] is ('0'..<='9'); {
+    continue i - 1
+  } nobreak {
+    i
+  }
 }
 
 ///|
@@ -426,10 +441,7 @@ pub fn normalize_genvars(s : String) -> String {
           continue
         }
         if tok.has_prefix("_g_") && cs.length() >= 5 {
-          let mut us = cs.length() - 1
-          while us > 2 && cs[us] is ('0'..<='9') {
-            us -= 1
-          }
+          let us = before_digits(cs, cs.length())
           if cs[us] == '_' && us < cs.length() - 1 {
             out.write_string("_g" + id_for(tok))
             continue
@@ -437,18 +449,8 @@ pub fn normalize_genvars(s : String) -> String {
         }
         // Case 2: `<ty>_<5+ digits>/<arity>` or `<ty>_g_<slug>_<digits>/<arity>` on `types =`
         if sep == "types = " {
-          let mut slash = -1
-          for i in 0..<cs.length() {
-            if cs[i] == '/' {
-              slash = i
-              break
-            }
-          }
-          if slash > 6 {
-            let mut us = slash - 1
-            while us > 0 && cs[us] is ('0'..<='9') {
-              us -= 1
-            }
+          if cs.search('/') is Some(slash) && slash > 6 {
+            let us = before_digits(cs, slash)
             if cs[us] == '_' && is_genvar_digits(cs, us + 1, slash) {
               let num_s = String::from_array(cs[us + 1:slash])
               out.write_string(String::from_array(cs[0:us]))
@@ -472,10 +474,7 @@ pub fn normalize_genvars(s : String) -> String {
         // Case 3: `_mk_<ty>_<5+ digits>` / `_dest_<ty>_<5+ digits>` or `_g_<slug>_<digits>` on `constants =`
         if sep == "constants = " &&
           (tok.has_prefix("_mk_") || tok.has_prefix("_dest_")) {
-          let mut us = cs.length() - 1
-          while us > 0 && cs[us] is ('0'..<='9') {
-            us -= 1
-          }
+          let us = before_digits(cs, cs.length())
           if cs[us] == '_' && is_genvar_digits(cs, us + 1, cs.length()) {
             let num_s = String::from_array(cs[us + 1:cs.length()])
             out.write_string(String::from_array(cs[0:us]))
@@ -498,38 +497,30 @@ pub fn normalize_genvars(s : String) -> String {
     }
     // On theorem / other lines: normalize standalone `_<5+ digits>` or `_g_<slug>_<digits>`
     let cs = line.to_array()
-    let mut i = 0
-    while i < cs.length() {
+    for i = 0; i < cs.length(); {
       if cs[i] == '_' && (i == 0 || !is_ident_char(cs[i - 1])) {
         if i + 3 < cs.length() && cs[i + 1] == 'g' && cs[i + 2] == '_' {
-          let mut j = i + 3
-          while j < cs.length() && is_ident_char(cs[j]) {
-            j += 1
+          let j = for j = i + 3; j < cs.length() && is_ident_char(cs[j]); {
+            continue j + 1
+          } nobreak {
+            j
           }
-          let mut us = j - 1
-          while us > i + 2 && cs[us] is ('0'..<='9') {
-            us -= 1
-          }
+          let us = before_digits(cs, j)
           if cs[us] == '_' && us < j - 1 {
             let tok_s = String::from_array(cs[i:j])
             out.write_string("_g" + id_for(tok_s))
-            i = j
-            continue
+            continue j
           }
         }
-        let mut j = i + 1
-        while j < cs.length() && cs[j] is ('0'..<='9') {
-          j += 1
-        }
+        let j = digits_end(cs, i + 1)
         if j - (i + 1) >= 5 && (j == cs.length() || !is_ident_char(cs[j])) {
           let num_s = String::from_array(cs[i + 1:j])
           out.write_string("_g" + id_for(num_s))
-          i = j
-          continue
+          continue j
         }
       }
       out.write_char(cs[i])
-      i += 1
+      continue i + 1
     }
   }
   out.to_string()
