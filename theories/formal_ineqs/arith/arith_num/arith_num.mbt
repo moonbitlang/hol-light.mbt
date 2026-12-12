@@ -245,23 +245,12 @@ pub fn def_basic_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:120
 fn step_17() -> Unit raise {
-  let i5 = Ref::{ val: 0L }
-  let n6 = (maximum() - 1L)
-  while true {
-    if (i5.val <= n6) {
-      ()
-    } else {
-      break
-    }
-    let i = i5.val
+  for i in 0L..<maximum() {
     let t7 = @lib.array_get(def_array(), @lib.int64_to_int(i))
     let _ = def_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t7)
     let t8 = @lib.array_get(def_basic_array(), @lib.int64_to_int(i))
     def_basic_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t8)
-    i5.val = (i5.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -429,21 +418,10 @@ pub fn mk_table() -> Map[@num.Num, @kernel.Term] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:175
 fn step_30() -> Unit raise {
-  let i30 = Ref::{ val: 0L }
-  let n31 = (maximum() - 1L)
-  while true {
-    if (i30.val <= n31) {
-      ()
-    } else {
-      break
-    }
-    let i = i30.val
+  for i in 0L..<maximum() {
     let t32 = @lib.array_get(const_array(), @lib.int64_to_int(i))
     mk_table().set(@num.num_of_int64(i), t32)
-    i30.val = (i30.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -576,21 +554,10 @@ pub fn dest_table_num() -> Map[String, @num.Num] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:217
 fn step_36() -> Unit raise {
-  let i39 = Ref::{ val: 0L }
-  let n40 = (maximum() - 1L)
-  while true {
-    if (i39.val <= n40) {
-      ()
-    } else {
-      break
-    }
-    let i = i39.val
+  for i in 0L..<maximum() {
     let t41 = @num.num_of_int64(i)
     dest_table_num().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t41)
-    i39.val = (i39.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -877,21 +844,10 @@ pub fn th_suc_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:331
 fn step_50() -> Unit raise {
-  let i70 = Ref::{ val: 0L }
-  let n71 = (maximum() - 1L)
-  while true {
-    if (i70.val <= n71) {
-      ()
-    } else {
-      break
-    }
-    let i = i70.val
+  for i in 0L..<maximum() {
     let t72 = @lib.array_get(th_suc_array(), @lib.int64_to_int(i))
     th_suc_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t72)
-    i70.val = (i70.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -1031,21 +987,10 @@ pub fn th_eq0_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:383
 fn step_59() -> Unit raise {
-  let i85 = Ref::{ val: 0L }
-  let n86 = (maximum() - 1L)
-  while true {
-    if (i85.val <= n86) {
-      ()
-    } else {
-      break
-    }
-    let i = i85.val
+  for i in 0L..<maximum() {
     let t87 = @lib.array_get(th_eq0_array(), @lib.int64_to_int(i))
     th_eq0_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t87)
-    i85.val = (i85.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -1204,21 +1149,10 @@ pub fn th_pre_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:448
 fn step_68() -> Unit raise {
-  let i123 = Ref::{ val: 0L }
-  let n124 = (maximum() - 1L)
-  while true {
-    if (i123.val <= n124) {
-      ()
-    } else {
-      break
-    }
-    let i = i123.val
+  for i in 0L..<maximum() {
     let t125 = @lib.array_get(th_pre_array(), @lib.int64_to_int(i))
     th_pre_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t125)
-    i123.val = (i123.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -1356,21 +1290,10 @@ pub fn gt0_th(x139 : Int64) -> @kernel.Thm raise {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:509
 fn step_75() -> Unit raise {
-  let i142 = Ref::{ val: 1L }
-  let n143 = (maximum() - 1L)
-  while true {
-    if (i142.val <= n143) {
-      ()
-    } else {
-      break
-    }
-    let i = i142.val
+  for i in 1L..<maximum() {
     let t144 = gt0_th(i)
     gt0_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t144)
-    i142.val = (i142.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -1556,62 +1479,33 @@ pub fn th_eq_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:583
 fn step_80() -> Unit raise {
-  let i206 = Ref::{ val: 0L }
-  let n207 = (maximum() - 1L)
-  while true {
-    if (i206.val <= n207) {
-      ()
-    } else {
-      break
-    }
-    let i = i206.val
+  for i in 0L..<maximum() {
     let t209 = @equal.land_conv(@equal.sym_conv)
     let sym : (@kernel.Thm) -> @kernel.Thm raise = fn(x211 : @kernel.Thm) -> @kernel.Thm raise {
       ((x208 : @kernel.Thm) => @kernel.inst_rule(@list.List([(@misc_vars.n_var_num(), @misc_vars.m_var_num()), (@misc_vars.m_var_num(), @misc_vars.n_var_num())]), x208))(((x210 : @kernel.Thm) => @equal.conv_rule(t209, x210))(x211))
     }
-    let th = Ref::{ val: gen_bi_eq_bj(0L)(i) }
+    let first = gen_bi_eq_bj(0L)(i)
     let name_left = @lib.array_get(names_array(), 0)
     let name_right = @lib.array_get(names_array(), @lib.int64_to_int(i))
-    let t212 = th.val
-    let _ = th_eq_table().set((name_left + name_right), t212)
-    let _ = if (i > 0L) {
-      let t213 = sym(th.val)
+    th_eq_table().set(name_left + name_right, first)
+    if i > 0L {
+      let t213 = sym(first)
       th_eq_table().set((name_right + name_left), t213)
-    } else {
-      ()
     }
-    let i214 = Ref::{ val: 1L }
-    let n215 = ((maximum() - i) - 1L)
-    while true {
-      if (i214.val <= n215) {
-        ()
-      } else {
-        break
-      }
-      let k = i214.val
+    for k in 1L..<(maximum() - i); prev = first {
       let x = k
       let y = (i + k)
       let name_left_1 = @lib.array_get(names_array(), @lib.int64_to_int(x))
       let name_right_1 = @lib.array_get(names_array(), @lib.int64_to_int(y))
-      let _ = {
-        th.val = gen_next_eq_thm(th.val)
-        ()
-      }
-      let t216 = th.val
-      let _ = th_eq_table().set((name_left_1 + name_right_1), t216)
-      if (y > x) {
-        let t217 = sym(th.val)
+      let th = gen_next_eq_thm(prev)
+      th_eq_table().set(name_left_1 + name_right_1, th)
+      if y > x {
+        let t217 = sym(th)
         th_eq_table().set((name_right_1 + name_left_1), t217)
-      } else {
-        ()
       }
-      i214.val = (i214.val + 1L)
-      ()
+      continue th
     }
-    i206.val = (i206.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -1781,22 +1675,11 @@ pub fn th_lt0_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:677
 fn step_89() -> Unit raise {
-  let i260 = Ref::{ val: 0L }
-  let n261 = (maximum() - 1L)
-  while true {
-    if (i260.val <= n261) {
-      ()
-    } else {
-      break
-    }
-    let i = i260.val
+  for i in 0L..<maximum() {
     let th = gen_0_lt_bi(i)
     let name = @lib.array_get(names_array(), @lib.int64_to_int(i))
     th_lt0_table().set(name, th)
-    i260.val = (i260.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -1852,91 +1735,41 @@ pub fn th_lt_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:709
 fn step_91() -> Unit raise {
-  let i269 = Ref::{ val: 0L }
-  let n270 = (maximum() - 1L)
-  while true {
-    if (i269.val <= n270) {
-      ()
-    } else {
-      break
-    }
-    let i = i269.val
-    let th = Ref::{ val: gen_bi_lt_bj(0L, i) }
+  for i in 0L..<maximum() {
+    let first = gen_bi_lt_bj(0L, i)
     let name_left = @lib.array_get(names_array(), 0)
     let name_right = @lib.array_get(names_array(), @lib.int64_to_int(i))
-    let t271 = th.val
-    let _ = th_lt_table().set((name_left + name_right), t271)
-    let i272 = Ref::{ val: 1L }
-    let n273 = ((maximum() - i) - 1L)
-    while true {
-      if (i272.val <= n273) {
-        ()
-      } else {
-        break
-      }
-      let k = i272.val
+    th_lt_table().set(name_left + name_right, first)
+    for k in 1L..<(maximum() - i); prev = first {
       let x = k
       let y = (i + k)
       let name_left_1 = @lib.array_get(names_array(), @lib.int64_to_int(x))
       let name_right_1 = @lib.array_get(names_array(), @lib.int64_to_int(y))
-      {
-        th.val = gen_next_lt_thm(th.val)
-        ()
-      }
-      let t274 = th.val
-      th_lt_table().set((name_left_1 + name_right_1), t274)
-      i272.val = (i272.val + 1L)
-      ()
+      let th = gen_next_lt_thm(prev)
+      th_lt_table().set(name_left_1 + name_right_1, th)
+      continue th
     }
-    i269.val = (i269.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
 /// Formal_ineqs/arith/arith_num.hl:724
 fn step_92() -> Unit raise {
-  let i275 = Ref::{ val: 1L }
-  let n276 = (maximum() - 1L)
-  while true {
-    if (i275.val <= n276) {
-      ()
-    } else {
-      break
-    }
-    let i = i275.val
-    let th = Ref::{ val: gen_bi_lt_bj(i, 0L) }
+  for i in 1L..<maximum() {
+    let first = gen_bi_lt_bj(i, 0L)
     let name_left = @lib.array_get(names_array(), @lib.int64_to_int(i))
     let name_right = @lib.array_get(names_array(), 0)
-    let t277 = th.val
-    let _ = th_lt_table().set((name_left + name_right), t277)
-    let i278 = Ref::{ val: 1L }
-    let n279 = ((maximum() - i) - 1L)
-    while true {
-      if (i278.val <= n279) {
-        ()
-      } else {
-        break
-      }
-      let k = i278.val
+    th_lt_table().set(name_left + name_right, first)
+    for k in 1L..<(maximum() - i); prev = first {
       let x = (i + k)
       let y = k
       let name_left_1 = @lib.array_get(names_array(), @lib.int64_to_int(x))
       let name_right_1 = @lib.array_get(names_array(), @lib.int64_to_int(y))
-      {
-        th.val = gen_next_lt_thm(th.val)
-        ()
-      }
-      let t280 = th.val
-      th_lt_table().set((name_left_1 + name_right_1), t280)
-      i278.val = (i278.val + 1L)
-      ()
+      let th = gen_next_lt_thm(prev)
+      th_lt_table().set(name_left_1 + name_right_1, th)
+      continue th
     }
-    i275.val = (i275.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -1980,22 +1813,11 @@ pub fn th_le0_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:751
 fn step_94() -> Unit raise {
-  let i290 = Ref::{ val: 0L }
-  let n291 = (maximum() - 1L)
-  while true {
-    if (i290.val <= n291) {
-      ()
-    } else {
-      break
-    }
-    let i = i290.val
+  for i in 0L..<maximum() {
     let th = gen_bi_le_0(i)
     let name = @lib.array_get(names_array(), @lib.int64_to_int(i))
     th_le0_table().set(name, th)
-    i290.val = (i290.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -2051,91 +1873,41 @@ pub fn th_le_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:783
 fn step_96() -> Unit raise {
-  let i299 = Ref::{ val: 0L }
-  let n300 = (maximum() - 1L)
-  while true {
-    if (i299.val <= n300) {
-      ()
-    } else {
-      break
-    }
-    let i = i299.val
-    let th = Ref::{ val: gen_bi_le_bj(0L, i) }
+  for i in 0L..<maximum() {
+    let first = gen_bi_le_bj(0L, i)
     let name_left = @lib.array_get(names_array(), 0)
     let name_right = @lib.array_get(names_array(), @lib.int64_to_int(i))
-    let t301 = th.val
-    let _ = th_le_table().set((name_left + name_right), t301)
-    let i302 = Ref::{ val: 1L }
-    let n303 = ((maximum() - i) - 1L)
-    while true {
-      if (i302.val <= n303) {
-        ()
-      } else {
-        break
-      }
-      let k = i302.val
+    th_le_table().set(name_left + name_right, first)
+    for k in 1L..<(maximum() - i); prev = first {
       let x = k
       let y = (i + k)
       let name_left_1 = @lib.array_get(names_array(), @lib.int64_to_int(x))
       let name_right_1 = @lib.array_get(names_array(), @lib.int64_to_int(y))
-      {
-        th.val = gen_next_le_thm(th.val)
-        ()
-      }
-      let t304 = th.val
-      th_le_table().set((name_left_1 + name_right_1), t304)
-      i302.val = (i302.val + 1L)
-      ()
+      let th = gen_next_le_thm(prev)
+      th_le_table().set(name_left_1 + name_right_1, th)
+      continue th
     }
-    i299.val = (i299.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
 /// Formal_ineqs/arith/arith_num.hl:798
 fn step_97() -> Unit raise {
-  let i305 = Ref::{ val: 1L }
-  let n306 = (maximum() - 1L)
-  while true {
-    if (i305.val <= n306) {
-      ()
-    } else {
-      break
-    }
-    let i = i305.val
-    let th = Ref::{ val: gen_bi_le_bj(i, 0L) }
+  for i in 1L..<maximum() {
+    let first = gen_bi_le_bj(i, 0L)
     let name_left = @lib.array_get(names_array(), @lib.int64_to_int(i))
     let name_right = @lib.array_get(names_array(), 0)
-    let t307 = th.val
-    let _ = th_le_table().set((name_left + name_right), t307)
-    let i308 = Ref::{ val: 1L }
-    let n309 = ((maximum() - i) - 1L)
-    while true {
-      if (i308.val <= n309) {
-        ()
-      } else {
-        break
-      }
-      let k = i308.val
+    th_le_table().set(name_left + name_right, first)
+    for k in 1L..<(maximum() - i); prev = first {
       let x = (i + k)
       let y = k
       let name_left_1 = @lib.array_get(names_array(), @lib.int64_to_int(x))
       let name_right_1 = @lib.array_get(names_array(), @lib.int64_to_int(y))
-      {
-        th.val = gen_next_le_thm(th.val)
-        ()
-      }
-      let t310 = th.val
-      th_le_table().set((name_left_1 + name_right_1), t310)
-      i308.val = (i308.val + 1L)
-      ()
+      let th = gen_next_le_thm(prev)
+      th_le_table().set(name_left_1 + name_right_1, th)
+      continue th
     }
-    i305.val = (i305.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -2361,15 +2133,7 @@ pub fn th_add_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:935
 fn step_105() -> Unit raise {
-  let i348 = Ref::{ val: 0L }
-  let n349 = (maximum() - 1L)
-  while true {
-    if (i348.val <= n349) {
-      ()
-    } else {
-      break
-    }
-    let i = i348.val
+  for i in 0L..<maximum() {
     let th0 = if (i == 0L) {
       thm_store.get("B0_ADD")
     } else {
@@ -2377,24 +2141,11 @@ fn step_105() -> Unit raise {
       @kernel.inst_rule(@list.List([(@misc_vars.n_var_num(), @misc_vars.m_var_num()), (@misc_vars.m_var_num(), @misc_vars.n_var_num())]), @simp.once_rewrite_rule(@list.List([@arith.thm("ADD_AC")]))(t350))
     }
     let _ = @lib.array_set(th_add_array(), @lib.int64_to_int((i * maximum())), th0)
-    let i351 = Ref::{ val: 1L }
-    let n352 = (maximum() - 1L)
-    while true {
-      if (i351.val <= n352) {
-        ()
-      } else {
-        break
-      }
-      let j = i351.val
+    for j in 1L..<maximum() {
       let t353 = th_add_right_next(@lib.array_get(th_add_array(), @lib.int64_to_int((((i * maximum()) + j) - 1L))))
       @lib.array_set(th_add_array(), @lib.int64_to_int(((i * maximum()) + j)), t353)
-      i351.val = (i351.val + 1L)
-      ()
     }
-    i348.val = (i348.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -2431,33 +2182,12 @@ pub fn th_cadd_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:961
 fn step_107() -> Unit raise {
-  let i357 = Ref::{ val: 0L }
-  let n358 = (maximum() - 1L)
-  while true {
-    if (i357.val <= n358) {
-      ()
-    } else {
-      break
-    }
-    let i = i357.val
-    let i359 = Ref::{ val: 0L }
-    let n360 = (maximum() - 1L)
-    while true {
-      if (i359.val <= n360) {
-        ()
-      } else {
-        break
-      }
-      let j = i359.val
+  for i in 0L..<maximum() {
+    for j in 0L..<maximum() {
       let t361 = th_cadd(i, j)
       @lib.array_set(th_cadd_array(), @lib.int64_to_int(((i * maximum()) + j)), t361)
-      i359.val = (i359.val + 1L)
-      ()
     }
-    i357.val = (i357.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -2478,36 +2208,15 @@ pub fn th_add_table() -> Map[String, (@kernel.Thm, Bool)] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:969
 fn step_109() -> Unit raise {
-  let i362 = Ref::{ val: 0L }
-  let n363 = (maximum() - 1L)
-  while true {
-    if (i362.val <= n363) {
-      ()
-    } else {
-      break
-    }
-    let i = i362.val
-    let i364 = Ref::{ val: 0L }
-    let n365 = (maximum() - 1L)
-    while true {
-      if (i364.val <= n365) {
-        ()
-      } else {
-        break
-      }
-      let j = i364.val
+  for i in 0L..<maximum() {
+    for j in 0L..<maximum() {
       let t366 = @lib.array_get(names_array(), @lib.int64_to_int(j))
       let name = (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t366)
       let th = @lib.array_get(th_add_array(), @lib.int64_to_int(((i * maximum()) + j)))
       let cflag = ((i + j) >= maximum())
       th_add_table().set(name, (th, cflag))
-      i364.val = (i364.val + 1L)
-      ()
     }
-    i362.val = (i362.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -2528,36 +2237,15 @@ pub fn th_cadd_table() -> Map[String, (@kernel.Thm, Bool)] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:980
 fn step_111() -> Unit raise {
-  let i367 = Ref::{ val: 0L }
-  let n368 = (maximum() - 1L)
-  while true {
-    if (i367.val <= n368) {
-      ()
-    } else {
-      break
-    }
-    let i = i367.val
-    let i369 = Ref::{ val: 0L }
-    let n370 = (maximum() - 1L)
-    while true {
-      if (i369.val <= n370) {
-        ()
-      } else {
-        break
-      }
-      let j = i369.val
+  for i in 0L..<maximum() {
+    for j in 0L..<maximum() {
       let t371 = @lib.array_get(names_array(), @lib.int64_to_int(j))
       let name = (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t371)
       let th = @lib.array_get(th_cadd_array(), @lib.int64_to_int(((i * maximum()) + j)))
       let cflag = (((i + j) + 1L) >= maximum())
       th_cadd_table().set(name, (th, cflag))
-      i369.val = (i369.val + 1L)
-      ()
     }
-    i367.val = (i367.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -2822,35 +2510,14 @@ pub fn mul_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:1133
 fn step_124() -> Unit raise {
-  let i409 = Ref::{ val: 1L }
-  let n410 = (maximum() - 1L)
-  while true {
-    if (i409.val <= n410) {
-      ()
-    } else {
-      break
-    }
-    let i = i409.val
+  for i in 1L..<maximum() {
     let th1 = @kernel.inst_rule(@list.List([(@kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int(i)), @misc_vars.zero_const()), @misc_vars.n_var_num())]), thm_store.get("MUL_n_1"))
     let _ = @lib.array_set(mul_array(), @lib.int64_to_int(((i * maximum()) + 1L)), th1)
-    let i411 = Ref::{ val: 2L }
-    let n412 = (maximum() - 1L)
-    while true {
-      if (i411.val <= n412) {
-        ()
-      } else {
-        break
-      }
-      let j = i411.val
+    for j in 2L..<maximum() {
       let t413 = mul_th_next_right(@lib.array_get(mul_array(), @lib.int64_to_int((((i * maximum()) + j) - 1L))))
       @lib.array_set(mul_array(), @lib.int64_to_int(((i * maximum()) + j)), t413)
-      i411.val = (i411.val + 1L)
-      ()
     }
-    i409.val = (i409.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -2871,34 +2538,13 @@ pub fn mul_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:1143
 fn step_126() -> Unit raise {
-  let i414 = Ref::{ val: 1L }
-  let n415 = (maximum() - 1L)
-  while true {
-    if (i414.val <= n415) {
-      ()
-    } else {
-      break
-    }
-    let i = i414.val
-    let i416 = Ref::{ val: 1L }
-    let n417 = (maximum() - 1L)
-    while true {
-      if (i416.val <= n417) {
-        ()
-      } else {
-        break
-      }
-      let j = i416.val
+  for i in 1L..<maximum() {
+    for j in 1L..<maximum() {
       let t419 = @lib.array_get(mul_array(), @lib.int64_to_int(((i * maximum()) + j)))
       let t418 = @lib.array_get(names_array(), @lib.int64_to_int(j))
       mul_table().set((@lib.array_get(names_array(), @lib.int64_to_int(i)) + t418), t419)
-      i416.val = (i416.val + 1L)
-      ()
     }
-    i414.val = (i414.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -2997,34 +2643,13 @@ pub fn gen_mul_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:1209
 fn step_130() -> Unit raise {
-  let i434 = Ref::{ val: 1L }
-  let n435 = (maximum() - 1L)
-  while true {
-    if (i434.val <= n435) {
-      ()
-    } else {
-      break
-    }
-    let i = i434.val
-    let i436 = Ref::{ val: 1L }
-    let n437 = (maximum() - 1L)
-    while true {
-      if (i436.val <= n437) {
-        ()
-      } else {
-        break
-      }
-      let j = i436.val
+  for i in 1L..<maximum() {
+    for j in 1L..<maximum() {
       let t438 = @lib.array_get(names_array(), @lib.int64_to_int(j))
       let name = (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t438)
       gen_mul_table().set(name, gen_mul_thm(i, j))
-      i436.val = (i436.val + 1L)
-      ()
     }
-    i434.val = (i434.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -3113,24 +2738,8 @@ pub fn mul1_left_th_table() -> Map[String, (Bool, @kernel.Thm)] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:1259
 fn step_134() -> Unit raise {
-  let i443 = Ref::{ val: 1L }
-  let n444 = (maximum() - 1L)
-  while true {
-    if (i443.val <= n444) {
-      ()
-    } else {
-      break
-    }
-    let i = i443.val
-    let i445 = Ref::{ val: 1L }
-    let n446 = (maximum() - 1L)
-    while true {
-      if (i445.val <= n446) {
-        ()
-      } else {
-        break
-      }
-      let j = i445.val
+  for i in 1L..<maximum() {
+    for j in 1L..<maximum() {
       let t447 = @lib.array_get(names_array(), @lib.int64_to_int(j))
       let name_right = (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t447)
       let t448 = @lib.array_get(names_array(), @lib.int64_to_int(i))
@@ -3139,13 +2748,8 @@ fn step_134() -> Unit raise {
       let add_flag = ((i * j) >= maximum())
       let _ = mul1_right_th_table().set(name_right, (add_flag, th))
       mul1_left_th_table().set(name_left, (add_flag, mul1_left_th(th)))
-      i445.val = (i445.val + 1L)
-      ()
     }
-    i443.val = (i443.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -3566,22 +3170,11 @@ fn step_151() -> Unit raise {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:1493
 fn step_152() -> Unit raise {
-  let i497 = Ref::{ val: 1L }
-  let n498 = (maximum() - 1L)
-  while true {
-    if (i497.val <= n498) {
-      ()
-    } else {
-      break
-    }
-    let i = i497.val
+  for i in 1L..<maximum() {
     let th0 = next_even_th((match even_thm_table().get(@lib.array_get(names_array(), @lib.int64_to_int((i - 1L)))) { Some(v) => v
  None => raise @lib.NotFound }))
     even_thm_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), th0)
-    i497.val = (i497.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -3608,22 +3201,11 @@ fn step_154() -> Unit raise {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:1501
 fn step_155() -> Unit raise {
-  let i499 = Ref::{ val: 1L }
-  let n500 = (maximum() - 1L)
-  while true {
-    if (i499.val <= n500) {
-      ()
-    } else {
-      break
-    }
-    let i = i499.val
+  for i in 1L..<maximum() {
     let th0 = next_odd_th((match odd_thm_table().get(@lib.array_get(names_array(), @lib.int64_to_int((i - 1L)))) { Some(v) => v
  None => raise @lib.NotFound }))
     odd_thm_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), th0)
-    i499.val = (i499.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
