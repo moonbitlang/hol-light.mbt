@@ -48,17 +48,19 @@ fn is_ident_char(c : Char) -> Bool {
 /// Whether `name` between backticks lexes as a verbatim name (`'a`, `num`).
 fn lexes_verbatim(name : String) -> Bool {
   let cs = name.to_array()
-  let mut i = if cs is ['\'', ..] { 1 } else { 0 }
+  let i = if cs is ['\'', ..] { 1 } else { 0 }
   guard i < cs.length() && cs[i] is ('a'..<='z' | 'A'..<='Z') else {
     return false
   }
-  while i < cs.length() && is_ident_char(cs[i]) {
-    i += 1
+  for c in cs[i + 1:]; primes = false {
+    if c == '\'' {
+      continue true
+    }
+    if primes || !is_ident_char(c) {
+      return false
+    }
   }
-  while i < cs.length() && cs[i] == '\'' {
-    i += 1
-  }
-  i == cs.length()
+  true
 }
 
 ///|
@@ -66,9 +68,10 @@ fn lexes_verbatim(name : String) -> Bool {
 /// that is not a keyword.
 fn is_ident(name : String) -> Bool {
   let cs = name.to_array()
-  let mut n = cs.length()
-  while n > 0 && cs[n - 1] == '\'' {
-    n -= 1
+  let n = for n = cs.length(); n > 0 && cs[n - 1] == '\''; {
+    continue n - 1
+  } nobreak {
+    n
   }
   if n == 0 || name == "_" || is_keyword(name) {
     return false
@@ -143,13 +146,13 @@ fn type_name(name : String) -> String raise Unprintable {
 ///|
 fn flatten(ty : @kernel.HolType, op : String) -> Array[@kernel.HolType] {
   let out = []
-  let mut t = ty
-  while t is Tyapp(o, More(a, tail=More(b, tail=Empty))) && o == op {
+  for t = ty; t is Tyapp(o, More(a, tail=More(b, tail=Empty))) && o == op; {
     out.push(a)
-    t = b
+    continue b
+  } nobreak {
+    out.push(t)
+    out
   }
-  out.push(t)
-  out
 }
 
 ///|
@@ -529,22 +532,28 @@ fn Printer::bind(
   let keyword = is_keyword_name(name)
   let writable = is_ident(name) || is_raw_name(name) || keyword
   let plain = writable && (truth || !is_constant_name(name))
-  let mut printed = if plain {
+  let printed = if plain {
     name
   } else if is_ident(name) || keyword {
     name + "'"
   } else {
     "v"
   }
-  if clash || !plain {
-    // a symbolic name takes no primes: a fresh identifier instead
-    if !is_ident(printed) && !is_keyword_name(printed) {
-      printed = "v"
+  let printed = if clash || !plain {
+    // A symbolic name takes no primes, so start with a fresh identifier.
+    let base = if is_ident(printed) || is_keyword_name(printed) {
+      printed
+    } else {
+      "v"
     }
-    while self.names.contains(printed) || is_constant_name(printed) {
-      printed = printed + "'"
+    for name = base; self.names.contains(name) || is_constant_name(name); {
+      continue name + "'"
+    } nobreak {
+      self.names.push(name)
+      name
     }
-    self.names.push(printed)
+  } else {
+    printed
   }
   let s = self.name(printed) + " : " + print_type_in_term(ty)
   (s, bound.prepend((v, printed)))
@@ -643,12 +652,12 @@ fn Printer::comb(
     }
     (Const(",", _), [_, _]) => {
       let elems = []
-      let mut r = t
-      while r is Comb(Comb(Const(",", _), a), b) {
+      for r = t; r is Comb(Comb(Const(",", _), a), b); {
         elems.push(self.term(a, EXPR, bound))
-        r = b
+        continue b
+      } nobreak {
+        elems.push(self.term(r, EXPR, bound))
       }
-      elems.push(self.term(r, EXPR, bound))
       "(" + elems.join(", ") + ")"
     }
     (Const("INSERT", _), [_, _]) if set_elements(t) is Some(items) =>
@@ -713,10 +722,11 @@ fn dest_pattern_abs(
 ) -> (@kernel.Term, Array[@kernel.Term], @kernel.Term)? {
   guard gabs is Abs(f, b) else { return None }
   let vs = []
-  let mut b = b
-  while b is Comb(Const("forall", _), Abs(v, inner)) {
+  let b = for b = b; b is Comb(Const("forall", _), Abs(v, inner)); {
     vs.push(v)
-    b = inner
+    continue inner
+  } nobreak {
+    b
   }
   guard b is Comb(Comb(Const("GEQ", _), Comb(g, pat)), body) && g == f else {
     return None
@@ -736,10 +746,11 @@ fn clause(
 ) -> (@kernel.Term, Array[@kernel.Term], @kernel.Term?, @kernel.Term)? {
   guard c is Abs(x, Abs(y, b)) else { return None }
   let vs = []
-  let mut b = b
-  while b is Comb(Const("?", _), Abs(v, inner)) {
+  let b = for b = b; b is Comb(Const("?", _), Abs(v, inner)); {
     vs.push(v)
-    b = inner
+    continue inner
+  } nobreak {
+    b
   }
   match b {
     Comb(
@@ -763,11 +774,12 @@ fn clauses(
   t : @kernel.Term,
 ) -> Array[(@kernel.Term, Array[@kernel.Term], @kernel.Term?, @kernel.Term)]? {
   let arms = []
-  let mut t = t
-  while t is Comb(Comb(Const("_SEQPATTERN", _), a), rest) {
+  let t = for t = t; t is Comb(Comb(Const("_SEQPATTERN", _), a), rest); {
     guard clause(a) is Some(arm) else { return None }
     arms.push(arm)
-    t = rest
+    continue rest
+  } nobreak {
+    t
   }
   guard clause(t) is Some(arm) else { return None }
   arms.push(arm)
@@ -928,28 +940,29 @@ fn Printer::arms(
 /// quotations may use.
 fn canonical_numeral(t : @kernel.Term) -> Bool {
   guard t is Comb(Const("NUMERAL", _), bits) else { return false }
-  let mut b = bits
-  let mut innermost = ""
-  while b is Comb(Const("BIT0" | "BIT1" as bit, _), rest) {
-    innermost = bit
-    b = rest
+  for b = bits, leading_zero = false {
+    match b {
+      Comb(Const("BIT0", _), rest) => continue rest, true
+      Comb(Const("BIT1", _), rest) => continue rest, false
+      Const("_0", _) => break !leading_zero
+      _ => break false
+    }
   }
-  b is Const("_0", _) && (innermost == "" || innermost == "BIT1")
 }
 
 ///|
 /// The elements of `{a, b, ...}`: INSERT a (INSERT b ... EMPTY).
 fn set_elements(t : @kernel.Term) -> Array[@kernel.Term]? {
   let items = []
-  let mut r = t
-  while r is Comb(Comb(Const("INSERT", _), a), rest) {
+  for r = t; r is Comb(Comb(Const("INSERT", _), a), rest); {
     items.push(a)
-    r = rest
-  }
-  if r is Const("EMPTY", _) {
-    Some(items)
-  } else {
-    None
+    continue rest
+  } nobreak {
+    if r is Const("EMPTY", _) {
+      Some(items)
+    } else {
+      None
+    }
   }
 }
 
@@ -961,10 +974,11 @@ fn comprehension(
   body : @kernel.Term,
 ) -> (Array[(@kernel.Term, @kernel.Term)], @kernel.Term, @kernel.Term)? {
   let xs = []
-  let mut b = body
-  while b is Comb(Const("?", _), Abs(x, inner)) {
+  let b = for b = body; b is Comb(Const("?", _), Abs(x, inner)); {
     xs.push((x, inner))
-    b = inner
+    continue inner
+  } nobreak {
+    b
   }
   guard b is Comb(Comb(Comb(Const("SETSPEC", _), g2), p), e) && g2 == g else {
     return None

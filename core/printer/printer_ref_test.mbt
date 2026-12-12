@@ -136,10 +136,8 @@ test "printer matches printer.ml" {
   let neg = t => @kernel.mk_comb(c0("~"), t)
   let numeral = (k : Int32) => {
     let bits = []
-    let mut k = k
-    while k != 0 {
+    for k = k; k != 0; k = k / 2 {
       bits.push(k % 2)
-      k = k / 2
     }
     let mut t = c0("_0")
     for i = bits.length() - 1; i >= 0; i = i - 1 {

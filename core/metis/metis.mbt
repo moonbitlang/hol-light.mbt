@@ -18766,23 +18766,21 @@ fn[K : Compare, A, B, C] smap_merge(
 ) -> @sorted_map.SortedMap[K, C] raise {
   let it1 = m1.iter()
   let it2 = m2.iter()
-  let mut cur1 = it1.next()
-  let mut cur2 = it2.next()
   let out : Array[(K, C)] = []
-  while true {
+  for cur1 = it1.next(), cur2 = it2.next() {
     match (cur1, cur2) {
       (None, None) => break
       (Some((k1, v1)), None) => {
         if f(k1)(Some(v1))(None) is Some(v) {
           out.push((k1, v))
         }
-        cur1 = it1.next()
+        continue it1.next(), cur2
       }
       (None, Some((k2, v2))) => {
         if f(k2)(None)(Some(v2)) is Some(v) {
           out.push((k2, v))
         }
-        cur2 = it2.next()
+        continue cur1, it2.next()
       }
       (Some((k1, v1)), Some((k2, v2))) => {
         let c = k1.compare(k2)
@@ -18790,18 +18788,17 @@ fn[K : Compare, A, B, C] smap_merge(
           if f(k1)(Some(v1))(None) is Some(v) {
             out.push((k1, v))
           }
-          cur1 = it1.next()
+          continue it1.next(), cur2
         } else if c > 0 {
           if f(k2)(None)(Some(v2)) is Some(v) {
             out.push((k2, v))
           }
-          cur2 = it2.next()
+          continue cur1, it2.next()
         } else {
           if f(k1)(Some(v1))(Some(v2)) is Some(v) {
             out.push((k1, v))
           }
-          cur1 = it1.next()
-          cur2 = it2.next()
+          continue it1.next(), it2.next()
         }
       }
     }

@@ -264,18 +264,17 @@ fn pmk_numeral(n : @num.Num) -> Preterm raise {
   let bit1 = Constp("BIT1", fun_pty)
   let t_0 = Constp("_0", num_pty)
   let ops = []
-  let mut n = n
-  while n != @num.num_0 {
+  for n = n; n != @num.num_0; {
     let m = @num.quo_num(n, @num.num_2)
     let b = @num.mod_num(n, @num.num_2)
     ops.push(if b == @num.num_0 { bit0 } else { bit1 })
-    n = m
+    continue m
   }
-  let mut t = t_0
-  for i = ops.length() - 1; i >= 0; i = i - 1 {
-    t = Combp(ops[i], t)
+  for i in (ops.length() - 1)>=..0; t = t_0 {
+    continue Combp(ops[i], t)
+  } nobreak {
+    Combp(numeral, t)
   }
-  Combp(numeral, t)
 }
 
 ///|
@@ -452,33 +451,31 @@ fn unify(ptm : Preterm?, env : Env, ty1 : Pretype, ty2 : Pretype) -> Env raise {
     None => None
     Some(t) => Some((t, ty1, ty2))
   }
-  let mut env = env
-  let mut work : List[(Pretype, Pretype, TyError)] = @list.singleton(
-    (ty1, ty2, err),
-  )
-  while work is More(item, tail=oth) {
+  let work = @list.singleton((ty1, ty2, err))
+  for work = work, env = env; work is More(item, tail=oth); {
     match item {
-      (t1, t2, _) if t1 == t2 => work = oth
+      (t1, t2, _) if t1 == t2 => continue oth, env
       (Ptycon(f, fargs), Ptycon(g, gargs), e) =>
         if f == g && fargs.length() == gargs.length() {
-          work = @lib.map2((x, y) => (x, y, e), fargs, gargs).concat(oth)
+          let args = @lib.map2((x, y) => (x, y, e), fargs, gargs)
+          continue args.concat(oth), env
         } else {
           raise Failure(string_of_ty_error(env, e))
         }
       (Stv(x), t, e) =>
         if @lib.defined(env, x) {
-          work = oth.prepend((@lib.apply(env, x), t, e))
+          continue oth.prepend((@lib.apply(env, x), t, e)), env
+        } else if istrivial(e, env, x, t) {
+          continue oth, env
         } else {
-          if !istrivial(e, env, x, t) {
-            env = @lib.update(x, t, env)
-          }
-          work = oth
+          continue oth, @lib.update(x, t, env)
         }
-      (t, Stv(x), e) => work = oth.prepend((Stv(x), t, e))
+      (t, Stv(x), e) => continue oth.prepend((Stv(x), t, e)), env
       (_, _, e) => raise Failure(string_of_ty_error(env, e))
     }
+  } nobreak {
+    env
   }
-  env
 }
 
 ///|
@@ -566,9 +563,9 @@ fn resolve_interface(ptm : Preterm, env : Env) -> Env raise {
   // the overloaded names, with the meanings to try for each; the walk
   // stops at a `Typing` node, which the search reports once it gets there
   let points : Array[(Preterm, Pretype, List[(String, (String, HolType))])] = []
-  let mut typing = false
   let todo = [ptm]
-  while todo.pop() is Some(t) {
+  let typing = for ;; {
+    guard todo.pop() is Some(t) else { break false }
     match t {
       Combp(f, x) => {
         todo.push(x)
@@ -588,23 +585,19 @@ fn resolve_interface(ptm : Preterm, env : Env) -> Env raise {
           points.push((t, ty, maps))
         }
       }
-      Typing(_) => {
-        typing = true
-        break
-      }
+      Typing(_) => break true
     }
   }
   // depth-first search: envs[i] is the environment before name i, and
   // left[i] the meanings of name i not tried yet
   let envs = [env]
   let left : Array[List[(String, (String, HolType))]] = []
-  let mut i = 0
-  while true {
+  for i = 0 {
     if i == points.length() {
       if typing {
         raise @lib.MatchFailure("preterm.ml: resolve_interface")
       }
-      return envs[i]
+      break envs[i]
     }
     if left.length() == i {
       left.push(points[i].2)
@@ -622,7 +615,7 @@ fn resolve_interface(ptm : Preterm, env : Env) -> Env raise {
         }
         if next is Some(e) {
           envs.push(e)
-          i = i + 1
+          continue i + 1
         }
       }
       Empty => {
@@ -632,11 +625,10 @@ fn resolve_interface(ptm : Preterm, env : Env) -> Env raise {
         }
         ignore(left.pop())
         ignore(envs.pop())
-        i = i - 1
+        continue i - 1
       }
     }
   }
-  envs[i]
 }
 
 ///|

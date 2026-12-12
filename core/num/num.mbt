@@ -70,14 +70,11 @@ fn big_abs(a : @bigint.BigInt) -> @bigint.BigInt {
 ///|
 /// Greatest common divisor of two big integers (always nonnegative).
 fn big_gcd(a : @bigint.BigInt, b : @bigint.BigInt) -> @bigint.BigInt {
-  let mut x = big_abs(a)
-  let mut y = big_abs(b)
-  while !y.is_zero() {
-    let r = x % y
-    x = y
-    y = r
+  for x = big_abs(a), y = big_abs(b); !y.is_zero(); {
+    continue y, x % y
+  } nobreak {
+    x
   }
-  x
 }
 
 ///|
@@ -481,17 +478,14 @@ pub fn int64_of_num(a : Num) -> Int64 raise {
 /// `x * 2^e`, scaling in steps so intermediate results neither overflow
 /// nor underflow before the final multiplication.
 fn ldexp(x : Double, e : Int32) -> Double {
-  let mut x = x
-  let mut e = e
-  while e > 1000 {
-    x = x * @math.pow(2.0, 1000.0)
-    e = e - 1000
+  for x = x, e = e {
+    if e > 1000 {
+      continue x * @math.pow(2.0, 1000.0), e - 1000
+    } else if e < -1000 {
+      continue x * @math.pow(2.0, -1000.0), e + 1000
+    }
+    break x * @math.pow(2.0, e.to_double())
   }
-  while e < -1000 {
-    x = x * @math.pow(2.0, -1000.0)
-    e = e + 1000
-  }
-  x * @math.pow(2.0, e.to_double())
 }
 
 ///|
@@ -559,17 +553,17 @@ pub fn string_of_num_nary(b : Int32, n : Num) -> String raise {
   let base = num_of_int(b)
   // lib.ml: d0 = el (int_of_num (n mod base)) digits; recursion on quotient.
   let out = []
-  let mut n = n
-  while true {
+  for n = n {
     let d = int_of_num(mod_num(n, base))
     if d < 0 || d >= digits.length() {
       raise Failure("el")
     }
     out.push(digits[d:d + 1].to_owned())
-    n = quo_num(n, base)
-    if n == num_0 {
+    let q = quo_num(n, base)
+    if q == num_0 {
       break
     }
+    continue q
   }
   out.rev().join("")
 }

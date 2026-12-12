@@ -117,24 +117,24 @@ fn label_to_store(lconsts : List[Term], tm : Term) -> (Label, List[Term]) {
 /// Insert into a sorted tip list; equal elements are not duplicated.
 fn[A] set_insert(cmp : (A, A) -> Int32?, x : A, l : List[A]) -> List[A] {
   let prefix = []
-  let mut rest = l
-  while rest is More(h, tail=t) {
+  let rest = for rest = l; rest is More(h, tail=t); rest = t {
     match cmp(h, x) {
       Some(0) => return l
       _ => ()
     }
     match cmp(x, h) {
-      Some(c) if c < 0 => break
+      Some(c) if c < 0 => break rest
       _ => ()
     }
     prefix.push(h)
-    rest = t
+  } nobreak {
+    rest
   }
-  let mut acc = rest.prepend(x)
-  for i = prefix.length() - 1; i >= 0; i = i - 1 {
-    acc = acc.prepend(prefix[i])
+  for i in (prefix.length() - 1)>=..0; acc = rest.prepend(x) {
+    continue acc.prepend(prefix[i])
+  } nobreak {
+    acc
   }
-  acc
 }
 
 ///|
@@ -232,31 +232,27 @@ fn[A] follow(tms : List[Term], net : Net[A]) -> List[A] {
   match tms {
     Empty => net.tips
     More(tm, tail=rtms) => {
-      let mut head = tm
-      let mut arity = 0
-      while head is Comb(f, _) {
-        head = f
-        arity += 1
-      }
-      let child = match head {
-        Const(s, _) => net.cnets.get((s, arity))
-        Var(s, _) => net.lcnets.get((s, arity))
-        Abs(_, _) => net.lnets.get(arity)
-        Comb(_) => None
+      let child = for head = tm, arity = 0; head is Comb(f, _); {
+        continue f, arity + 1
+      } nobreak {
+        match head {
+          Const(s, _) => net.cnets.get((s, arity))
+          Var(s, _) => net.lcnets.get((s, arity))
+          Abs(_, _) => net.lnets.get(arity)
+          Comb(_) => None
+        }
       }
       let collection = match child {
-        Some(c) => {
-          let mut next_tms = rtms
-          let mut cur = tm
-          while cur is Comb(f, x) {
-            next_tms = @list.cons(x, next_tms)
-            cur = f
+        Some(c) =>
+          for cur = tm, next_tms = rtms; cur is Comb(f, x); {
+            continue f, @list.cons(x, next_tms)
+          } nobreak {
+            if cur is Abs(_, bod) {
+              follow(@list.cons(bod, next_tms), c)
+            } else {
+              follow(next_tms, c)
+            }
           }
-          if cur is Abs(_, bod) {
-            next_tms = @list.cons(bod, next_tms)
-          }
-          follow(next_tms, c)
-        }
         None => Default::default()
       }
       match net.vnet {
@@ -280,36 +276,31 @@ pub fn[A] lookup(tm : Term, net : Net[A]) -> List[A] {
 ///|
 fn[A] set_merge(cmp : (A, A) -> Int32?, l1 : List[A], l2 : List[A]) -> List[A] {
   let out = []
-  let mut a = l1
-  let mut b = l2
-  while true {
+  let rest = for a = l1, b = l2 {
     match (a, b) {
-      (Empty, rest) | (rest, Empty) => {
-        let mut acc = rest
-        for i = out.length() - 1; i >= 0; i = i - 1 {
-          acc = acc.prepend(out[i])
-        }
-        return acc
-      }
+      (Empty, rest) | (rest, Empty) => break rest
       (More(h1, tail=t1), More(h2, tail=t2)) =>
         match cmp(h1, h2) {
           Some(0) => {
             out.push(h1)
-            a = t1
-            b = t2
+            continue t1, t2
           }
           Some(c) if c < 0 => {
             out.push(h1)
-            a = t1
+            continue t1, b
           }
           _ => {
             out.push(h2)
-            b = t2
+            continue a, t2
           }
         }
     }
   }
-  l1
+  for i in (out.length() - 1)>=..0; acc = rest {
+    continue acc.prepend(out[i])
+  } nobreak {
+    acc
+  }
 }
 
 ///|

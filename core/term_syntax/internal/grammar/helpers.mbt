@@ -417,13 +417,13 @@ fn quantify_pattern(
 /// Reject a lambda's or quantifier's pattern that is a constant alone
 /// (`true`, `0`, any annotated): it would bind nothing.
 fn check_binds(pat : @preterm.Preterm) -> Unit {
-  let mut bare = pat
-  while bare is Typing(x, _) {
-    bare = x
-  }
-  if bare is Varp(n, _) &&
-    (n.has_prefix(generated_mark) || n.iter().all(c => c is ('0'..<='9'))) {
-    reject("a lambda or quantifier over a constant alone binds no variable")
+  for bare = pat; bare is Typing(x, _); {
+    continue x
+  } nobreak {
+    if bare is Varp(n, _) &&
+      (n.has_prefix(generated_mark) || n.iter().all(c => c is ('0'..<='9'))) {
+      reject("a lambda or quantifier over a constant alone binds no variable")
+    }
   }
 }
 

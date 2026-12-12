@@ -105,16 +105,15 @@ fn pgen_cost(t : @preterm.Preterm) -> Int32 {
       2 + pgen_cost(pat) + pgen_cost(when_) + pgen_cost(body)
     Combp(Combp(Varp(m, _), e), p) if m == @grammar.set_abs_mark =>
       2 * pgen_cost(e) + pgen_cost(p) + 1
-    Combp(Varp(m, _), binders) if m == @grammar.set_compr_mark => {
-      let mut b = binders
-      while b is Absp(_, body) {
-        b = body
+    Combp(Varp(m, _), binders) if m == @grammar.set_compr_mark =>
+      for b = binders; b is Absp(_, body); {
+        continue body
+      } nobreak {
+        match b {
+          Combp(Combp(Varp(_, _), e), p) => 3 * pgen_cost(e) + pgen_cost(p) + 1
+          _ => 0
+        }
       }
-      match b {
-        Combp(Combp(Varp(_, _), e), p) => 3 * pgen_cost(e) + pgen_cost(p) + 1
-        _ => 0
-      }
-    }
     Combp(f, x) => pgen_cost(f) + pgen_cost(x)
     Absp(v, b) => pgen_cost(v) + pgen_cost(b)
     Typing(x, _) => pgen_cost(x)
@@ -203,24 +202,22 @@ fn resolve_names(
     }
     Combp(Varp(m, _), binders) if m == @grammar.set_compr_mark => {
       let vs = []
-      let mut b = binders
-      let mut bound = bound
-      while b is Absp(v, body) {
+      for b = binders, bound = bound; b is Absp(v, body); {
         let n = binder_name(v)
         let renamed = binder_rename(n)
         vs.push(rename_binder(v, renamed))
-        bound = bound.prepend((n, renamed))
-        b = body
+        continue body, bound.prepend((n, renamed))
+      } nobreak {
+        guard b is Combp(Combp(Varp(_, _), e), p) else {
+          raise Failure("term syntax: malformed set comprehension")
+        }
+        @preterm.skip_pgenvars(2 * pgen_cost(e))
+        @preterm.pmk_setcompr(
+          resolve_names(e, bound),
+          @list.List(vs),
+          resolve_names(p, bound),
+        )
       }
-      guard b is Combp(Combp(Varp(_, _), e), p) else {
-        raise Failure("term syntax: malformed set comprehension")
-      }
-      @preterm.skip_pgenvars(2 * pgen_cost(e))
-      @preterm.pmk_setcompr(
-        resolve_names(e, bound),
-        @list.List(vs),
-        resolve_names(p, bound),
-      )
     }
     // a pattern-match arm is HOL's clause (pmk_pattern), which needs the
     // names resolved: the pattern, its guard and its body, in the order

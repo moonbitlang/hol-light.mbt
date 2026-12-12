@@ -65,13 +65,11 @@ pub fn sqrt_big_int(a : @bigint.BigInt) -> @bigint.BigInt raise {
     return big_zero
   }
   // Newton's iteration from above
-  let mut x = a
-  let mut y = (x + 1N) / 2N
-  while y < x {
-    x = y
-    y = (x + a / x) / 2N
+  for x = a, y = (a + 1N) / 2N; y < x; {
+    continue y, (y + a / y) / 2N
+  } nobreak {
+    x
   }
-  x
 }
 
 ///|
@@ -80,15 +78,10 @@ pub fn power_int_positive_int(a : Int64, n : Int64) -> @bigint.BigInt raise {
   if n < 0L {
     raise InvalidArgument("power_int_positive_int")
   }
-  let mut r = 1N
-  let mut b = @bigint.BigInt::from_int64(a)
-  let mut e = n
-  while e > 0L {
-    if e % 2L == 1L {
-      r = r * b
-    }
-    b = b * b
-    e = e / 2L
+  for e = n, b = @bigint.BigInt::from_int64(a), r = 1N; e > 0L; {
+    let r = if e % 2L == 1L { r * b } else { r }
+    continue e / 2L, b * b, r
+  } nobreak {
+    r
   }
-  r
 }

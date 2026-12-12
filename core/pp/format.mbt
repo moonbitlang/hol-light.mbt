@@ -80,24 +80,21 @@ let max_int = 2147483647
 /// Length of a string in bytes, as OCaml's `String.length` on its UTF-8
 /// encoding.
 fn byte_length(s : String) -> Int32 {
-  let mut n = 0
   let len = s.length()
-  let mut i = 0
-  while i < len {
+  for i = 0, n = 0; i < len; {
     let u = s.code_unit_at(i).to_int()
     if u < 0x80 {
-      n += 1
+      continue i + 1, n + 1
     } else if u < 0x800 {
-      n += 2
+      continue i + 1, n + 2
     } else if u >= 0xD800 && u < 0xDC00 && i + 1 < len {
-      n += 4
-      i += 1
+      continue i + 2, n + 4
     } else {
-      n += 3
+      continue i + 1, n + 3
     }
-    i += 1
+  } nobreak {
+    n
   }
-  n
 }
 
 ///|

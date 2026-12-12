@@ -319,15 +319,13 @@ pub fn disch(a : Term, th : Thm) -> Thm raise {
 ///|
 /// `DISCH_ALL`: discharge all assumptions.
 pub fn disch_all(th : Thm) -> Thm raise {
-  let mut th = th
-  while true {
+  for th = th {
     let next = disch(@lib.hd(@kernel.hyp(th)), th) catch {
-      Failure(_) => return th
+      Failure(_) => break th
       e => raise e
     }
-    th = next
+    continue next
   }
-  th
 }
 
 ///|
@@ -342,11 +340,11 @@ pub fn undisch(th : Thm) -> Thm raise {
 ///|
 /// `UNDISCH_ALL`
 pub fn undisch_all(th : Thm) -> Thm raise {
-  let mut th = th
-  while @basics.is_imp(@kernel.concl(th)) {
-    th = undisch(th)
+  for th = th; @basics.is_imp(@kernel.concl(th)); {
+    continue undisch(th)
+  } nobreak {
+    th
   }
-  th
 }
 
 ///|
@@ -500,11 +498,11 @@ pub fn spec_var(th : Thm) -> (Term, Thm) raise {
 ///|
 /// `SPEC_ALL`
 pub fn spec_all(th : Thm) -> Thm raise {
-  let mut th = th
-  while @basics.is_forall(@kernel.concl(th)) {
-    th = spec_var(th).1
+  for th = th; @basics.is_forall(@kernel.concl(th)); {
+    continue spec_var(th).1
+  } nobreak {
+    th
   }
-  th
 }
 
 ///|

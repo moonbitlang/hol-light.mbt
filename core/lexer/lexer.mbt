@@ -60,11 +60,11 @@ fn run_of(chars : Array[Char], i : Int32, f : (Char) -> Bool) -> Int32? {
   if i >= chars.length() || !f(chars[i]) {
     return None
   }
-  let mut j = i + 1
-  while j < chars.length() && f(chars[j]) {
-    j += 1
+  for j = i + 1; j < chars.length() && f(chars[j]); {
+    continue j + 1
+  } nobreak {
+    Some(j)
   }
-  Some(j)
 }
 
 ///|
@@ -96,13 +96,12 @@ fn ident(chars : Array[Char], i : Int32) -> Int32? {
   }
   match first {
     None => None
-    Some(j) => {
-      let mut j = j
-      while undertail(chars, j) is Some(k) {
-        j = k
+    Some(j) =>
+      for j = j; undertail(chars, j) is Some(k); {
+        continue k
+      } nobreak {
+        Some(j)
       }
-      Some(j)
-    }
   }
 }
 
@@ -133,8 +132,7 @@ fn hex_value(h : Char, l : Char) -> Int32 raise {
 fn string_literal(chars : Array[Char], i : Int32) -> (String, Int32)? raise {
   let buf = StringBuilder()
   let n = chars.length()
-  let mut j = i + 1
-  while j < n {
+  for j = i + 1; j < n; {
     let c = chars[j]
     if c == '"' {
       return Some(("\"" + buf.to_string() + "\"", j + 1))
@@ -162,10 +160,10 @@ fn string_literal(chars : Array[Char], i : Int32) -> (String, Int32)? raise {
         _ => raise Failure("lex:unrecognized OCaml-style escape in string")
       }
       buf.write_string(s)
-      j += 1 + used
+      continue j + 1 + used
     } else {
       buf.write_char(c)
-      j += 1
+      continue j + 1
     }
   }
   None
@@ -213,11 +211,11 @@ fn reserve(tok : Lexcode) -> Lexcode {
 
 ///|
 fn skip_spaces(chars : Array[Char], i : Int32) -> Int32 {
-  let mut j = i
-  while j < chars.length() && is_class(@printer.isspace, chars[j]) {
-    j += 1
+  for j = i; j < chars.length() && is_class(@printer.isspace, chars[j]); {
+    continue j + 1
+  } nobreak {
+    j
   }
-  j
 }
 
 ///|
@@ -229,29 +227,28 @@ pub fn lex(s : String) -> Array[Lexcode] raise {
     for b in @utf8.encode(s) => b.to_int().unsafe_to_char()
   ]
   let toks = []
-  let mut i = 0
-  while true {
+  for i = 0 {
     let j = skip_spaces(chars, i)
     let (tok, k) = match raw_token(chars, j) {
       Some((tok, k)) => (reserve(tok), k)
-      None => break
+      None if j == chars.length() => break toks
+      None => raise Failure("Unparsed input")
     }
     if tok is Resword("//") {
-      let mut m = k
-      while m < chars.length() && chars[m] != '\n' {
-        m += 1
+      let end = for m in k..<chars.length() {
+        if chars[m] == '\n' {
+          break m
+        }
+      } nobreak {
+        chars.length()
       }
-      i = m
+      continue end
     } else {
       if tok is (Ident("!") | Resword("!")) {
         raise Failure("'!' notation has been removed; use 'forall'")
       }
       toks.push(tok)
-      i = k
+      continue k
     }
   }
-  if skip_spaces(chars, i) < chars.length() {
-    raise Failure("Unparsed input")
-  }
-  toks
 }

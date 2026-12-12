@@ -6,12 +6,10 @@
 
 ///|
 fn[A : Eq] mem(x : A, l : @list.List[A]) -> Bool {
-  let mut cur = l
-  while cur is More(y, tail=rest) {
+  for cur = l; cur is More(y, tail=rest); cur = rest {
     if x == y {
       return true
     }
-    cur = rest
   }
   false
 }
@@ -24,17 +22,12 @@ fn[A : Eq] union(l1 : @list.List[A], l2 : @list.List[A]) -> @list.List[A] {
   match l1 {
     Empty => l2
     More(x, tail=Empty) => if mem(x, l2) { l2 } else { @list.cons(x, l2) }
-    _ => {
-      let mut acc = l2
-      let mut cur = l1.rev()
-      while cur is More(x, tail=rest) {
-        if !mem(x, acc) {
-          acc = @list.cons(x, acc)
-        }
-        cur = rest
+    _ =>
+      for cur = l1.rev(), acc = l2; cur is More(x, tail=rest); {
+        continue rest, if mem(x, acc) { acc } else { @list.cons(x, acc) }
+      } nobreak {
+        acc
       }
-      acc
-    }
   }
 }
 
@@ -43,15 +36,8 @@ fn[A : Eq] union(l1 : @list.List[A], l2 : @list.List[A]) -> @list.List[A] {
 /// dropped (physically the same cells), for `i` in `0..=length`.
 fn[A] suffixes(l : @list.List[A]) -> Array[@list.List[A]] {
   let out = [l]
-  let mut rest = l
-  while true {
-    match rest {
-      More(_, tail=t) => {
-        out.push(t)
-        rest = t
-      }
-      Empty => break
-    }
+  for rest = l; rest is More(_, tail=t); rest = t {
+    out.push(t)
   }
   out
 }
@@ -76,12 +62,10 @@ fn[A : Eq] subset(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
 ///|
 /// `rev_assocd a l d`: the first `x` with `(x, a)` in `l`, or `d`.
 fn[A, B : Eq] rev_assocd(a : B, l : @list.List[(A, B)], d : A) -> A {
-  let mut cur = l
-  while cur is More(pair, tail=rest) {
+  for cur = l; cur is More(pair, tail=rest); cur = rest {
     if pair.1 == a {
       return pair.0
     }
-    cur = rest
   }
   d
 }
@@ -154,10 +138,8 @@ let the_type_constants_map : Map[String, Int64] = { "bool": 0L, "fun": 2L }
 ///|
 fn rebuild_type_constants_map() -> Unit {
   the_type_constants_map.clear()
-  let mut cur = the_type_constants.val
-  while cur is More((k, v), tail=rest) {
+  for cur = the_type_constants.val; cur is More((k, v), tail=rest); cur = rest {
     the_type_constants_map[k] = v
-    cur = rest
   }
 }
 
@@ -317,10 +299,8 @@ let the_term_constants_map : Map[String, HolType] = {
 ///|
 fn rebuild_term_constants_map() -> Unit {
   the_term_constants_map.clear()
-  let mut cur = the_term_constants.val
-  while cur is More((k, v), tail=rest) {
+  for cur = the_term_constants.val; cur is More((k, v), tail=rest); cur = rest {
     the_term_constants_map[k] = v
-    cur = rest
   }
 }
 
@@ -463,21 +443,15 @@ fn[A : Eq] remove_one(x : A, l : @list.List[A]) -> @list.List[A] {
       if h == x {
         t
       } else {
-        let mut cur = t
-        let mut found = false
-        while cur is More(y, tail=rest) {
+        for cur = t; cur is More(y, tail=rest); cur = rest {
           if y == x {
-            found = true
             break
           }
-          cur = rest
-        }
-        if !found {
+        } nobreak {
           return l
         }
         let prefix = [h]
-        let mut rest = t
-        while rest is More(y, tail=ys) {
+        for rest = t; rest is More(y, tail=ys); rest = ys {
           if y == x {
             let mut acc = ys
             for i = prefix.length() - 1; i >= 0; i = i - 1 {
@@ -486,7 +460,6 @@ fn[A : Eq] remove_one(x : A, l : @list.List[A]) -> @list.List[A] {
             return acc
           }
           prefix.push(y)
-          rest = ys
         }
         l
       }
@@ -545,14 +518,14 @@ pub fn type_vars_in_term(tm : Term) -> @list.List[HolType] {
 ///|
 /// Rename variable `v` by priming it until it is not free in `avoid`.
 pub fn variant(avoid : @list.List[Term], v : Term) -> Term raise {
-  let mut v = v
-  while avoid.any(t => vfree_in(v, t)) {
+  for v = v; avoid.any(t => vfree_in(v, t)); {
     match v {
-      Var(s, ty) => v = Var(s + "'", ty)
+      Var(s, ty) => continue Var(s + "'", ty)
       _ => failwith("variant: not a variable")
     }
+  } nobreak {
+    v
   }
-  v
 }
 
 // ---------------------------------------------------------------------------
@@ -761,15 +734,13 @@ pub fn dest_eq(tm : Term) -> (Term, Term) raise {
 
 ///|
 fn ordav(env : @list.List[(Term, Term)], x1 : Term, x2 : Term) -> Int32 {
-  let mut cur = env
-  while cur is More(pair, tail=rest) {
+  for cur = env; cur is More(pair, tail=rest); cur = rest {
     let (t1, t2) = pair
     if x1 == t1 {
       return if x2 == t2 { 0 } else { -1 }
     } else if x2 == t2 {
       return 1
     }
-    cur = rest
   }
   Compare::compare(x1, x2)
 }
@@ -777,16 +748,11 @@ fn ordav(env : @list.List[(Term, Term)], x1 : Term, x2 : Term) -> Int32 {
 ///|
 fn orda(env : @list.List[(Term, Term)], tm1 : Term, tm2 : Term) -> Int32 {
   if physical_equal(tm1, tm2) {
-    let mut all_eq = true
-    let mut cur = env
-    while cur is More(p, tail=rest) {
+    for cur = env; cur is More(p, tail=rest); cur = rest {
       if p.0 != p.1 {
-        all_eq = false
         break
       }
-      cur = rest
-    }
-    if all_eq {
+    } nobreak {
       return 0
     }
   }
@@ -835,34 +801,29 @@ fn term_union(l1 : @list.List[Term], l2 : @list.List[Term]) -> @list.List[Term] 
     return l1
   }
   let out = []
-  let mut a = l1
-  let mut b = l2
-  while true {
+  let rest = for a = l1, b = l2 {
     match (a, b) {
-      (Empty, rest) | (rest, Empty) => {
-        let mut acc = rest
-        for i = out.length() - 1; i >= 0; i = i - 1 {
-          acc = acc.prepend(out[i])
-        }
-        return acc
-      }
+      (Empty, rest) | (rest, Empty) => break rest
       (More(h1, tail=t1), More(h2, tail=t2)) => {
         let c = alphaorder(h1, h2)
         if c == 0 {
           out.push(h1)
-          a = t1
-          b = t2
+          continue t1, t2
         } else if c < 0 {
           out.push(h1)
-          a = t1
+          continue t1, b
         } else {
           out.push(h2)
-          b = t2
+          continue a, t2
         }
       }
     }
   }
-  l1
+  for i in (out.length() - 1)>=..0; acc = rest {
+    continue acc.prepend(out[i])
+  } nobreak {
+    acc
+  }
 }
 
 ///|
@@ -878,12 +839,10 @@ fn term_remove(t : Term, l : @list.List[Term]) -> @list.List[Term] {
         return l
       }
       let prefix = [s0]
-      let mut rest = ss0
-      while rest is More(s, tail=ss) {
+      for rest = ss0; rest is More(s, tail=ss); rest = ss {
         let c = alphaorder(t, s)
         if c > 0 {
           prefix.push(s)
-          rest = ss
         } else if c == 0 {
           let mut acc = ss
           for i = prefix.length() - 1; i >= 0; i = i - 1 {
@@ -1011,12 +970,10 @@ pub fn mk_comb_rule(th1 : Thm, th2 : Thm) -> Thm raise {
 pub fn abs_rule(v : Term, th : Thm) -> Thm raise {
   match (v, th.concl) {
     (Var(_), Comb(Comb(Const("=", _), l), r)) => {
-      let mut cur = th.hyps
-      while cur is More(h, tail=rest) {
+      for cur = th.hyps; cur is More(h, tail=rest); cur = rest {
         if vfree_in(v, h) {
           failwith("ABS")
         }
-        cur = rest
       }
       { hyps: th.hyps, concl: safe_mk_eq(Abs(v, l), Abs(v, r)), }
     }

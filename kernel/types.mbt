@@ -94,24 +94,20 @@ fn[A] compare_list(
   b : @list.List[A],
   cmp : (A, A) -> Int32,
 ) -> Int32 {
-  let mut a = a
-  let mut b = b
-  while true {
+  for a = a, b = b {
     match (a, b) {
-      (Empty, Empty) => return 0
-      (Empty, More(_)) => return -1
-      (More(_), Empty) => return 1
+      (Empty, Empty) => break 0
+      (Empty, More(_)) => break -1
+      (More(_), Empty) => break 1
       (More(x, tail=xs), More(y, tail=ys)) => {
         let c = cmp(x, y)
         if c != 0 {
-          return c
+          break c
         }
-        a = xs
-        b = ys
+        continue xs, ys
       }
     }
   }
-  0
 }
 
 ///|
@@ -219,28 +215,25 @@ fn hash_holtype(ty : HolType, budget : Int32, h : Hasher) -> Int32 {
   if budget <= 0 {
     return 0
   }
-  let mut rem = budget - 1
+  let rem = budget - 1
   match ty {
     Tyvar(s) => {
       h.combine_int(0)
       h.combine_string(s)
+      rem
     }
     Tyapp(s, args) => {
       h.combine_int(1)
       h.combine_string(s)
-      let mut cur = args
-      while cur is More(a, tail=rest) {
-        if rem <= 0 {
-          break
-        }
+      for cur = args, rem = rem; rem > 0 && cur is More(a, tail=rest); {
         let share = (rem + 1) / 2
         let unused = hash_holtype(a, share, h)
-        rem = rem - share + unused
-        cur = rest
+        continue rest, rem - share + unused
+      } nobreak {
+        rem
       }
     }
   }
-  rem
 }
 
 ///|
@@ -287,15 +280,10 @@ pub impl Hash for Term with fn hash_combine(self, hasher) {
 
 ///|
 pub impl Hash for Thm with fn hash_combine(self, hasher) {
-  let mut rem = hash_term(self.concl, 24, hasher) + 8
-  let mut cur = self.hyps
-  while cur is More(hyp, tail=rest) {
-    if rem <= 0 {
-      break
-    }
+  let budget = hash_term(self.concl, 24, hasher) + 8
+  for cur = self.hyps, rem = budget; rem > 0 && cur is More(hyp, tail=rest); {
     let share = (rem + 1) / 2
     let unused = hash_term(hyp, share, hasher)
-    rem = rem - share + unused
-    cur = rest
+    continue rest, rem - share + unused
   }
 }

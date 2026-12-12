@@ -198,11 +198,10 @@ fn gp_factorint_command(cmd : String) -> (@bigint.BigInt, String)? {
   let prefix = "echo 'print(factorint("
   guard cmd.has_prefix(prefix) else { return None }
   let rest = cmd[prefix.length():].to_owned()
-  let digits = StringBuilder()
-  let mut i = 0
-  while i < rest.length() && rest[i] >= '0' && rest[i] <= '9' {
-    digits.write_char(rest[i].unsafe_to_char())
-    i += 1
+  let i = for i = 0; i < rest.length() && rest[i] is ('0'..<='9'); {
+    continue i + 1
+  } nobreak {
+    i
   }
   guard i > 0 && rest[i:].has_prefix("))") else { return None }
   guard rest.contains("| gp >") else { return None }
@@ -212,7 +211,7 @@ fn gp_factorint_command(cmd : String) -> (@bigint.BigInt, String)? {
     Some(j) => file[:j].to_owned()
     None => file
   }
-  Some((try! @string.parse_bigint(digits.to_string()), file))
+  Some((try! @string.parse_bigint(rest[:i]), file))
 }
 
 ///|
@@ -241,15 +240,13 @@ fn big_isqrt(n : @bigint.BigInt) -> @bigint.BigInt {
   if n < big2 {
     return n
   }
-  let mut x = big1.shl((n.bit_length() + 1) / 2)
-  while true {
+  for x = big1.shl((n.bit_length() + 1) / 2) {
     let y = (x + n / x).shr(1)
     if y >= x {
-      return x
+      break x
     }
-    x = y
+    continue y
   }
-  x
 }
 
 ///|
@@ -259,29 +256,20 @@ fn big_jacobi(a : @bigint.BigInt, n : @bigint.BigInt) -> Int32 {
   let big4 = @bigint.BigInt::from_int(4)
   let big5 = @bigint.BigInt::from_int(5)
   let big8 = @bigint.BigInt::from_int(8)
-  let mut a = big_modp(a, n)
-  let mut n = n
-  let mut t = 1
-  while !a.is_zero() {
-    while (a % big2).is_zero() {
-      a = a.shr(1)
+  for a = big_modp(a, n), n = n, t = 1; !a.is_zero(); {
+    if (a % big2).is_zero() {
       let r = n % big8
-      if r == big3 || r == big5 {
-        t = -t
-      }
+      continue a.shr(1), n, if r == big3 || r == big5 { -t } else { t }
     }
-    let tmp = a
-    a = n
-    n = tmp
-    if a % big4 == big3 && n % big4 == big3 {
-      t = -t
+    // Quadratic reciprocity for odd a and n.
+    let flip = n % big4 == big3 && a % big4 == big3
+    continue n % a, a, if flip { -t } else { t }
+  } nobreak {
+    if n == big1 {
+      t
+    } else {
+      0
     }
-    a = a % n
-  }
-  if n == big1 {
-    t
-  } else {
-    0
   }
 }
 
@@ -309,16 +297,15 @@ fn strong_fermat(n : @bigint.BigInt, a : @bigint.BigInt) -> Bool {
 /// first of 5, -7, 9, -11, ... with (D/n) = -1; P = 1, Q = (1 - D) / 4), for
 /// odd n > 47 that is not a perfect square.
 fn strong_lucas(n : @bigint.BigInt) -> Bool {
-  let mut dd = 5
-  while true {
+  let dd = for dd = 5 {
     let j = big_jacobi(@bigint.BigInt::from_int(dd), n)
     if j == -1 {
-      break
+      break dd
     }
     if j == 0 {
       return false
     }
-    dd = if dd > 0 { -(dd + 2) } else { -dd + 2 }
+    continue if dd > 0 { -(dd + 2) } else { -dd + 2 }
   }
   let d = @bigint.BigInt::from_int(dd)
   let q = big_modp(@bigint.BigInt::from_int((1 - dd) / 4), n)
@@ -387,14 +374,11 @@ fn is_probable_prime(n : @bigint.BigInt) -> Bool {
 
 ///|
 fn big_gcd_(a : @bigint.BigInt, b : @bigint.BigInt) -> @bigint.BigInt {
-  let mut a = a
-  let mut b = b
-  while !b.is_zero() {
-    let t = a % b
-    a = b
-    b = t
+  for a = a, b = b; !b.is_zero(); {
+    continue b, a % b
+  } nobreak {
+    a
   }
-  a
 }
 
 ///|
@@ -405,15 +389,13 @@ fn big_iroot(n : @bigint.BigInt, k : Int32) -> @bigint.BigInt {
   }
   let bk = @bigint.BigInt::from_int(k)
   let bk1 = @bigint.BigInt::from_int(k - 1)
-  let mut x = big1.shl(n.bit_length() / k + 1)
-  while true {
+  for x = big1.shl(n.bit_length() / k + 1) {
     let y = (bk1 * x + n / x.pow(bk1)) / bk
     if y >= x {
-      return x
+      break x
     }
-    x = y
+    continue y
   }
-  x
 }
 
 ///|
@@ -432,49 +414,56 @@ fn perfect_power(n : @bigint.BigInt) -> (@bigint.BigInt, Int32)? {
 /// A nontrivial factor of odd composite `n` that is not a perfect power
 /// (Pollard rho, Brent's variant with batched gcds).
 fn rho_factor(n : @bigint.BigInt) -> @bigint.BigInt {
-  let mut c = big1
-  while true {
+  fn attempt(c : @bigint.BigInt) -> @bigint.BigInt {
     let f = (x : @bigint.BigInt) => (x * x + c) % n
-    let mut y = big2
-    let mut x = big2
-    let mut ys = big2
-    let mut g = big1
-    let mut q = big1
-    let mut r = 1
-    let m = 128
-    while g == big1 {
-      x = y
-      for _ in 0..<r {
-        y = f(y)
+    let batch_size = 128
+    for r = 1, y = big2, q = big1 {
+      let x = y
+      let advanced = for _ in 0..<r; y = y {
+        continue f(y)
+      } nobreak {
+        y
       }
-      let mut k = 0
-      while k < r && g == big1 {
-        ys = y
-        for _ in 0..<(if m < r - k { m } else { r - k }) {
-          y = f(y)
-          let diff = if x > y { x - y } else { y - x }
-          q = q * diff % n
+      let (y, q) = for k = 0, start = advanced, q = q; k < r; {
+        let count = @cmp.minimum(batch_size, r - k)
+        let (y, q) = for _ in 0..<count; y = start, q = q {
+          let next = f(y)
+          let diff = if x > next { x - next } else { next - x }
+          continue next, q * diff % n
+        } nobreak {
+          (y, q)
         }
-        g = big_gcd_(q, n)
-        k = k + m
+        let g = big_gcd_(q, n)
+        if g == big1 {
+          continue k + count, y, q
+        }
+        if g != n {
+          return g
+        }
+        // Backtrack one step at a time from the last batch.
+        for ys = start {
+          let next = f(ys)
+          let diff = if x > next { x - next } else { next - x }
+          let g = big_gcd_(diff, n)
+          if g != big1 {
+            return g
+          }
+          continue next
+        }
+      } nobreak {
+        (start, q)
       }
-      r = r * 2
+      continue r * 2, y, q
     }
-    if g == n {
-      // backtrack one step at a time from the last batch
-      g = big1
-      while g == big1 {
-        ys = f(ys)
-        let diff = if x > ys { x - ys } else { ys - x }
-        g = big_gcd_(diff, n)
-      }
-    }
-    if g != n {
-      return g
-    }
-    c = c + big1
   }
-  n
+
+  for c = big1 {
+    let g = attempt(c)
+    if g != n {
+      break g
+    }
+    continue c + big1
+  }
 }
 
 ///|

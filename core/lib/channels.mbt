@@ -71,9 +71,12 @@ pub fn input_line(ic : InChannel) -> String raise {
     raise EndOfFile
   }
   let start = ic.pos
-  let mut i = start
-  while i < n && ic.text[i].to_int() != 10 {
-    i += 1
+  let i = for i in start..<n {
+    if ic.text[i] == '\n' {
+      break i
+    }
+  } nobreak {
+    n
   }
   ic.pos = if i < n { i + 1 } else { i }
   // input_char advances raw UTF-16 units; keep a split pair unchanged.
@@ -129,17 +132,17 @@ pub fn filename_quote(name : String) -> String {
 /// `Filename.basename`: what follows the last `/` (of a name that does not
 /// end with one).
 pub fn filename_basename(name : String) -> String {
-  let mut n = name.length()
-  while n > 1 && name[n - 1].to_int() == '/'.to_int() {
-    n -= 1
+  if name.is_empty() {
+    return "."
   }
-  let mut i = n
-  while i > 0 && name[i - 1].to_int() != '/'.to_int() {
-    i -= 1
+  let n = for n = name.length(); n > 1 && name[n - 1] == '/'; {
+    continue n - 1
+  } nobreak {
+    n
   }
-  if n == 0 {
-    "."
-  } else {
+  for i = n; i > 0 && name[i - 1] != '/'; {
+    continue i - 1
+  } nobreak {
     name[i:n].to_owned()
   }
 }

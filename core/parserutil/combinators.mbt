@@ -43,16 +43,14 @@ pub fn[X, A, Y, B, Z] seq(
 pub fn[X, A] many(p : (X) -> (A, X) raise) -> (X) -> (List[A], X) raise {
   input => {
     let results = []
-    let mut rest = input
-    while true {
+    for rest = input {
       let (r, next) = p(rest) catch {
-        Noparse => break
+        Noparse => break (@list.List(results), rest)
         e => raise e
       }
       results.push(r)
-      rest = next
+      continue next
     }
-    (@list.List(results), rest)
   }
 }
 
