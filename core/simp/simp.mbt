@@ -324,10 +324,15 @@ pub fn[B] rewrites_conv(
   net : Net[GconvOf[(Term) -> B raise]],
 ) -> (Term) -> B raise {
   tm => {
-    let pconvs = @nets.lookup(tm, net)
-    @lib.tryfind((g : GconvOf[(Term) -> B raise]) => (g.conv)(tm), pconvs) catch {
-      Failure(_) => raise Failure("REWRITES_CONV")
-      e => raise e
+    for cur = @nets.lookup(tm, net); cur is More(g, tail=rest); {
+      try (g.conv)(tm) catch {
+        Failure(_) => continue rest
+        e => raise e
+      } noraise {
+        y => break y
+      }
+    } nobreak {
+      raise Failure("REWRITES_CONV")
     }
   }
 }
