@@ -70,18 +70,8 @@ pub fn[TA, TB] test_(x10 : Int64, x11 : (TB) -> TA raise, x12 : TB) -> ((TA, Dou
     (@lib.cpu_time.val)()
   }
   let result = f(arg)
-  let i13 = Ref::{ val: 1L }
-  let n14 = (n - 1L)
-  while true {
-    if (i13.val <= n14) {
-      ()
-    } else {
-      break
-    }
-    let _ = i13.val
-    let _ = f(arg)
-    i13.val = (i13.val + 1L)
-    ()
+  for _ in 1L..<n {
+    ignore(f(arg))
   }
   (result, (({
     (@lib.cpu_time.val)()

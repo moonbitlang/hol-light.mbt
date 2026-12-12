@@ -504,21 +504,10 @@ pub fn lo_thm_table() -> Map[@kernel.Term, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_float.hl:270
 fn step_26() -> Unit raise {
-  let i86 = Ref::{ val: 0L }
-  let n87 = (@arith_num.arith_base() - 1L)
-  while true {
-    if (i86.val <= n87) {
-      ()
-    } else {
-      break
-    }
-    let i = i86.val
+  for i in 0L..<@arith_num.arith_base() {
     let t88 = @lib.array_get(lo_thm_array(), @lib.int64_to_int(i))
     lo_thm_table().set(@lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t88)
-    i86.val = (i86.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -569,21 +558,10 @@ pub fn lo_thm2_table() -> Map[@kernel.Term, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_float.hl:286
 fn step_29() -> Unit raise {
-  let i96 = Ref::{ val: 0L }
-  let n97 = (@arith_num.arith_base() - 1L)
-  while true {
-    if (i96.val <= n97) {
-      ()
-    } else {
-      break
-    }
-    let i = i96.val
+  for i in 0L..<@arith_num.arith_base() {
     let t98 = @lib.array_get(lo_thm2_array(), @lib.int64_to_int(i))
     lo_thm2_table().set(@lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t98)
-    i96.val = (i96.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|
@@ -634,21 +612,10 @@ pub fn hi_thm_table() -> Map[@kernel.Term, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_float.hl:303
 fn step_32() -> Unit raise {
-  let i106 = Ref::{ val: 0L }
-  let n107 = (@arith_num.arith_base() - 1L)
-  while true {
-    if (i106.val <= n107) {
-      ()
-    } else {
-      break
-    }
-    let i = i106.val
+  for i in 0L..<@arith_num.arith_base() {
     let t108 = @lib.array_get(hi_thm_array(), @lib.int64_to_int(i))
     hi_thm_table().set(@lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t108)
-    i106.val = (i106.val + 1L)
-    ()
   }
-  ()
 }
 
 ///|

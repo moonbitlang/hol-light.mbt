@@ -59,61 +59,53 @@ fn is_symbol(c : Char) -> Bool {
 }
 
 ///|
-fn match_ident(chars : Array[Char], start : Int32) -> Int32 {
-  let n = chars.length()
-  if start >= n {
-    return start
-  }
-  let mut i = start
-  let c0 = chars[i]
-  if c0 == '_' {
-    while i < n && chars[i] == '_' {
-      i += 1
-    }
-    if i < n && is_alnum_no_underscore(chars[i]) {
-      while i < n && is_alnum_no_underscore(chars[i]) {
-        i += 1
-      }
-    } else if i < n && is_symbol(chars[i]) {
-      while i < n && is_symbol(chars[i]) {
-        i += 1
-      }
-    }
-  } else if is_alnum_no_underscore(c0) {
-    while i < n && is_alnum_no_underscore(chars[i]) {
-      i += 1
-    }
-  } else if is_symbol(c0) {
-    while i < n && is_symbol(chars[i]) {
-      i += 1
-    }
-  } else {
-    return start
-  }
-  while i < n && chars[i] == '_' {
-    while i < n && chars[i] == '_' {
-      i += 1
-    }
-    if i < n && is_alnum_no_underscore(chars[i]) {
-      while i < n && is_alnum_no_underscore(chars[i]) {
-        i += 1
-      }
-    } else if i < n && is_symbol(chars[i]) {
-      while i < n && is_symbol(chars[i]) {
-        i += 1
-      }
+fn skip_chars(
+  chars : Array[Char],
+  start : Int32,
+  matches : (Char) -> Bool,
+) -> Int32 {
+  for i in start..<chars.length() {
+    if !matches(chars[i]) {
+      return i
     }
   }
-  i
+  chars.length()
 }
 
 ///|
-fn chars_slice(chars : Array[Char], start : Int32, end : Int32) -> String {
-  let sb = StringBuilder()
-  for k = start; k < end; k = k + 1 {
-    sb.write_char(chars[k])
+fn simple_ident_end(chars : Array[Char], start : Int32) -> Int32 {
+  if start >= chars.length() {
+    start
+  } else if is_symbol(chars[start]) {
+    skip_chars(chars, start + 1, is_symbol)
+  } else {
+    skip_chars(chars, start, is_alnum_no_underscore)
   }
-  sb.to_string()
+}
+
+///|
+fn match_ident(chars : Array[Char], start : Int32) -> Int32 {
+  // Underscores can join runs of different kinds, including an empty first run.
+  let first = simple_ident_end(chars, start)
+  for i = first; i < chars.length() && chars[i] == '_'; {
+    let next = skip_chars(chars, i + 1, c => c == '_')
+    continue simple_ident_end(chars, next)
+  } nobreak {
+    i
+  }
+}
+
+///|
+fn quoted_end(chars : Array[Char], start : Int32) -> Int32 {
+  for i = start + 1; i < chars.length(); {
+    match chars[i] {
+      '\\' => continue i + 2
+      '"' => return i + 1
+      _ => continue i + 1
+    }
+  }
+  // Keep an unterminated string, including any trailing backslash, verbatim.
+  chars.length()
 }
 
 ///|
@@ -122,60 +114,45 @@ fn notation(text : String, old : String, new_tok : String) -> String {
   let n = chars.length()
   let new_chars = new_tok.to_array()
   let out = StringBuilder()
-  let mut i = 0
-  while i < n {
-    let start = i
+  for i = 0; i < n; {
     if i + 1 < n && chars[i] == '∃' && chars[i + 1] == '!' {
       out.write_string("∃!")
-      i += 2
-      continue
+      continue i + 2
     }
     if chars[i] == '"' {
-      i += 1
-      while i < n {
-        if chars[i] == '\\' {
-          i += 2
-        } else if chars[i] == '"' {
-          i += 1
-          break
-        } else {
-          i += 1
-        }
-      }
-      let end = if i > n { n } else { i }
-      out.write_string(chars_slice(chars, start, end))
-      continue
+      let end = quoted_end(chars, i)
+      out.write_string(String::from_array(chars[i:end]))
+      continue end
     }
     let end = match_ident(chars, i)
-    if end > i {
-      let word = chars_slice(chars, start, end)
-      i = end
-      if word == "//" {
-        while i < n && chars[i] != '\n' {
-          i += 1
-        }
-        out.write_string(chars_slice(chars, start, i))
-      } else if word == old {
-        if new_chars.length() > 0 &&
-          is_alnum(new_chars[0]) &&
-          start > 0 &&
-          is_alnum(chars[start - 1]) {
-          out.write_char(' ')
-        }
-        out.write_string(new_tok)
-        if new_chars.length() > 0 &&
-          is_alnum(new_chars[new_chars.length() - 1]) &&
-          i < n &&
-          is_alnum(chars[i]) {
-          out.write_char(' ')
-        }
-      } else {
-        out.write_string(word)
+    if end == i {
+      out.write_char(chars[i])
+      continue i + 1
+    }
+    let word = String::from_array(chars[i:end])
+    if word == "//" {
+      let line_end = skip_chars(chars, end, c => c != '\n')
+      out.write_string(String::from_array(chars[i:line_end]))
+      continue line_end
+    }
+    if word == old {
+      if new_chars.length() > 0 &&
+        is_alnum(new_chars[0]) &&
+        i > 0 &&
+        is_alnum(chars[i - 1]) {
+        out.write_char(' ')
+      }
+      out.write_string(new_tok)
+      if new_chars.length() > 0 &&
+        is_alnum(new_chars[new_chars.length() - 1]) &&
+        end < n &&
+        is_alnum(chars[end]) {
+        out.write_char(' ')
       }
     } else {
-      out.write_char(chars[i])
-      i += 1
+      out.write_string(word)
     }
+    continue end
   }
   out.to_string()
 }
@@ -278,45 +255,27 @@ fn rewrite_embedded_terms(text : String) -> String {
   let chars = text.to_array()
   let n = chars.length()
   let out = StringBuilder()
-  let mut i = 0
-  while i < n {
+  for i = 0; i < n; {
     let is_boundary = i == 0 || !is_word_char(chars[i - 1])
     if is_boundary &&
       i + 10 <= n &&
-      chars_slice(chars, i, i + 10) == "parse_term" {
-      let mut j = i + 10
-      let ws_start = j
-      while j < n && is_ws(chars[j]) {
-        j += 1
-      }
-      if j > ws_start && j < n && chars[j] == '"' {
-        let str_start = j
-        j += 1
-        while j < n {
-          if chars[j] == '\\' {
-            j += 2
-          } else if chars[j] == '"' {
-            j += 1
-            break
-          } else {
-            j += 1
-          }
-        }
-        let str_end = if j > n { n } else { j }
-        let lit = chars_slice(chars, str_start, str_end)
+      String::from_array(chars[i:i + 10]) == "parse_term" {
+      let str_start = skip_chars(chars, i + 10, is_ws)
+      if str_start > i + 10 && str_start < n && chars[str_start] == '"' {
+        let str_end = quoted_end(chars, str_start)
+        let lit = String::from_array(chars[str_start:str_end])
         match decode_json_string(lit) {
           Some(val) => {
-            out.write_string(chars_slice(chars, i, str_start))
+            out.write_string(String::from_array(chars[i:str_start]))
             out.write_string(encode_json_string(forall_notation(val)))
-            i = str_end
-            continue
+            continue str_end
           }
           None => ()
         }
       }
     }
     out.write_char(chars[i])
-    i += 1
+    continue i + 1
   }
   out.to_string()
 }
@@ -324,23 +283,17 @@ fn rewrite_embedded_terms(text : String) -> String {
 ///|
 fn matches_forall_ctximp(chars : Array[Char], pos : Int32) -> Bool {
   let n = chars.length()
-  let mut i = pos
-  while i < n && is_ws(chars[i]) {
-    i += 1
-  }
-  if i + 2 > n || chars[i] != '=' || chars[i + 1] != '>' {
+  let arrow = skip_chars(chars, pos, is_ws)
+  if arrow + 2 > n || chars[arrow] != '=' || chars[arrow + 1] != '>' {
     return false
   }
-  i += 2
-  while i < n && is_ws(chars[i]) {
-    i += 1
-  }
+  let i = skip_chars(chars, arrow + 2, is_ws)
   let target1 = "forall_ctximpconv"
   let target2 = "forall_ctximpmconv"
   for target in [target2, target1] {
     let tlen = target.length()
     if i + tlen <= n &&
-      chars_slice(chars, i, i + tlen) == target &&
+      String::from_array(chars[i:i + tlen]) == target &&
       (i + tlen == n || !is_word_char(chars[i + tlen])) {
       return true
     }
@@ -351,32 +304,19 @@ fn matches_forall_ctximp(chars : Array[Char], pos : Int32) -> Bool {
 ///|
 fn rewrite_suppress(source : String) -> String {
   let marker = "suppress().val = @list.List(["
-  let mlen = marker.length()
   let out = StringBuilder()
-  let mut rest : StringView = source
-  while true {
-    match rest.find(marker) {
-      None => {
-        out.write_string(rest.to_owned())
-        break
-      }
-      Some(idx) => {
-        out.write_string(rest[:idx + mlen].to_owned())
-        let after = rest[idx + mlen:]
-        match after.find("])") {
-          None => {
-            out.write_string(after.to_owned())
-            break
-          }
-          Some(close_idx) => {
-            let inner = after[:close_idx].to_owned()
-            out.write_string(inner.replace_all(old="\"!\"", new="\"forall\""))
-            out.write_string("])")
-            rest = after[close_idx + 2:]
-          }
-        }
-      }
+  for rest = source[:]; rest.split_once(marker) is Some((before, after)); {
+    out.write_stringview(before)
+    out.write_string(marker)
+    guard after.split_once("])") is Some((inner, tail)) else {
+      out.write_stringview(after)
+      break
     }
+    out.write_stringview(inner.replace_all(old="\"!\"", new="\"forall\""))
+    out.write_string("])")
+    continue tail
+  } nobreak {
+    out.write_stringview(rest)
   }
   out.to_string()
 }
@@ -385,8 +325,7 @@ fn rewrite_suppress(source : String) -> String {
 fn rewrite_jordan_hash(source : String) -> String {
   let lines = source.split("\n").map(fn(v) { v.to_owned() }).collect()
   let out : Array[String] = []
-  let mut i = 0
-  while i < lines.length() {
+  for i = 0; i < lines.length(); {
     if i + 2 < lines.length() {
       let l0 = lines[i]
       let l1 = lines[i + 1]
@@ -414,8 +353,7 @@ fn rewrite_jordan_hash(source : String) -> String {
                 "        let symbol_hash = if \{name_var} == \"forall\" { 33L } else { memhash_of_string(\{name_var}) }",
               )
               out.push(l2.replace(old=expected_memhash, new="symbol_hash"))
-              i += 3
-              continue
+              continue i + 3
             }
           }
         }
@@ -423,7 +361,7 @@ fn rewrite_jordan_hash(source : String) -> String {
       }
     }
     out.push(lines[i])
-    i += 1
+    continue i + 1
   }
   out.join("\n")
 }
@@ -433,53 +371,31 @@ fn rewrite_moonbit(source : String) -> String {
   let chars = source.to_array()
   let n = chars.length()
   let stack : Array[String] = []
-  let mut previous = ""
-  let mut end = 0
   let out = StringBuilder()
-  let mut i = 0
-  while i < n {
+  // The output covers chars[:i]. Comments and whitespace preserve the last token.
+  for i = 0, previous = ""; i < n; {
     let at_line_start = i == 0 || chars[i - 1] == '\n'
     // Line comments //[^\n]*
     if i + 1 < n && chars[i] == '/' && chars[i + 1] == '/' {
-      let mut j = i + 2
-      while j < n && chars[j] != '\n' {
-        j += 1
-      }
-      i = j
-      continue
+      let end = skip_chars(chars, i + 2, c => c != '\n')
+      out.write_string(String::from_array(chars[i:end]))
+      continue end, previous
     }
     // Multiline string lines ^[ \t]*[#\$]\|[^\n]*
     if at_line_start {
-      let mut j = i
-      while j < n && (chars[j] == ' ' || chars[j] == '\t') {
-        j += 1
-      }
+      let j = skip_chars(chars, i, c => c == ' ' || c == '\t')
       if j + 1 < n &&
         (chars[j] == '#' || chars[j] == '$') &&
         chars[j + 1] == '|' {
-        while j < n && chars[j] != '\n' {
-          j += 1
-        }
-        i = j
-        continue
+        let end = skip_chars(chars, j + 2, c => c != '\n')
+        out.write_string(String::from_array(chars[i:end]))
+        continue end, previous
       }
     }
     // String literal "(?:\\.|[^"\\])*"
     if chars[i] == '"' {
-      let tok_start = i
-      let mut j = i + 1
-      while j < n {
-        if chars[j] == '\\' {
-          j += 2
-        } else if chars[j] == '"' {
-          j += 1
-          break
-        } else {
-          j += 1
-        }
-      }
-      let tok_end = if j > n { n } else { j }
-      let token = chars_slice(chars, tok_start, tok_end)
+      let tok_end = quoted_end(chars, i)
+      let token = String::from_array(chars[i:tok_end])
       let mut replacement = token
       if token.contains("!") {
         match decode_json_string(token) {
@@ -517,40 +433,23 @@ fn rewrite_moonbit(source : String) -> String {
           None => ()
         }
       }
-      out.write_string(chars_slice(chars, end, tok_start))
       out.write_string(replacement)
-      end = tok_end
-      previous = token
-      i = tok_end
-      continue
+      continue tok_end, token
     }
     // Delimiters ()[]{}
     let c = chars[i]
     if c == '(' || c == '[' || c == '{' || c == ')' || c == ']' || c == '}' {
-      let tok_start = i
-      let tok_end = i + 1
-      let token = c.to_string()
+      out.write_char(c)
       if c == '(' {
         stack.push(previous)
       } else if c == '[' || c == '{' {
         stack.push("")
-      } else if stack.length() > 0 {
-        let callee = stack.pop().unwrap()
+      } else if stack.pop() is Some(callee) {
         if c == ')' {
-          previous = callee
-          out.write_string(chars_slice(chars, end, tok_start))
-          out.write_string(token)
-          end = tok_end
-          i = tok_end
-          continue
+          continue i + 1, callee
         }
       }
-      out.write_string(chars_slice(chars, end, tok_start))
-      out.write_string(token)
-      end = tok_end
-      previous = token
-      i = tok_end
-      continue
+      continue i + 1, c.to_string()
     }
     // Identifier @?[A-Za-z_][\w.:]*
     let is_ident_start = (
@@ -561,22 +460,15 @@ fn rewrite_moonbit(source : String) -> String {
       ) ||
       (is_word_char(c) && !(c >= '0' && c <= '9'))
     if is_ident_start {
-      let tok_start = i
-      let mut j = if c == '@' { i + 2 } else { i + 1 }
-      while j < n && is_ident_cont(chars[j]) {
-        j += 1
-      }
-      let token = chars_slice(chars, tok_start, j)
-      out.write_string(chars_slice(chars, end, tok_start))
+      let next = if c == '@' { i + 2 } else { i + 1 }
+      let end = skip_chars(chars, next, is_ident_cont)
+      let token = String::from_array(chars[i:end])
       out.write_string(token)
-      end = j
-      previous = token
-      i = j
-      continue
+      continue end, token
     }
-    i += 1
+    out.write_char(c)
+    continue i + 1, previous
   }
-  out.write_string(chars_slice(chars, end, n))
   let migrated = rewrite_suppress(out.to_string())
   rewrite_jordan_hash(migrated)
 }
@@ -593,8 +485,7 @@ fn escaped_notation(text : String) -> String {
   let chars = text.to_array()
   let n = chars.length()
   let raw_bytes : Array[Byte] = []
-  let mut i = 0
-  while i < n {
+  for i = 0; i < n; {
     if chars[i] == '\\' && i + 1 < n {
       if i + 3 < n &&
         is_ascii_digit(chars[i + 1]) &&
@@ -604,8 +495,7 @@ fn escaped_notation(text : String) -> String {
           (chars[i + 2].to_int() - '0'.to_int()) * 10 +
           (chars[i + 3].to_int() - '0'.to_int())
         raw_bytes.push(code.to_byte())
-        i += 4
-        continue
+        continue i + 4
       }
       let esc = match chars[i + 1] {
         'n' => '\n'.to_int()
@@ -617,10 +507,10 @@ fn escaped_notation(text : String) -> String {
         other => other.to_int()
       }
       raw_bytes.push(esc.to_byte())
-      i += 2
+      continue i + 2
     } else {
       raw_bytes.push(chars[i].to_int().to_byte())
-      i += 1
+      continue i + 1
     }
   }
   let decoded = @utf8.decode_lossy(Bytes::from_array(raw_bytes))
@@ -742,9 +632,7 @@ fn adapt_output(
 
 ///|
 async fn main {
-  let args = @env.args()
-  for k = 1; k < args.length(); k = k + 1 {
-    let path = args[k]
+  for path in @env.args().iter().drop(1) {
     let source = @fs.read_text(path)
     let mut migrated = rewrite_moonbit(source)
     if path == "readable.mbt" || path.has_suffix("/readable.mbt") {
@@ -766,6 +654,10 @@ test "only complete tokens" {
     "forall x. ?!y. !! x !* y !_x x_! ∃!z. P x y",
   )
   assert_eq(forall_notation("(!) ! x. P x"), "(forall) forall x. P x")
+  assert_eq(
+    forall_notation("__!__x_! x__!__ !α !x__"),
+    "__!__x_! x__!__ forallα forall x__",
+  )
 }
 
 ///|
@@ -776,6 +668,28 @@ test "strings and comments" {
     "forall x. \"!y. \\\"quoted\\\"\" // !z. comment\nforall y. P",
   )
   assert_eq(forall_notation("\"unterminated !x."), "\"unterminated !x.")
+  assert_eq(forall_notation("!x \"!y\\"), "forall x \"!y\\")
+}
+
+///|
+test "comments and multiline strings preserve the surrounding call" {
+  let source =
+    #|  #|@parser.parse_term("!comment")
+    #|  $|@parser.parse_term("!literal")
+    #|@parser.parse_term // keep the callee
+    #|  ("!x. P x") // no final newline
+  assert_eq(rewrite_moonbit(source), source.replace(old="!x.", new="forall x."))
+}
+
+///|
+test "suppress lists stop at a missing closing delimiter" {
+  let complete = "suppress().val = @list.List([\"!\"])"
+  let partial = "suppress().val = @list.List([\"!\""
+  let migrated = complete.replace(old="!", new="forall")
+  assert_eq(
+    rewrite_suppress(complete + "\n" + complete + "\n" + partial),
+    migrated + "\n" + migrated + "\n" + partial,
+  )
 }
 
 ///|
