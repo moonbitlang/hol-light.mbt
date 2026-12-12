@@ -68,7 +68,7 @@ let fixed_cache : Ref[
     @list.List[(String, (String, @kernel.HolType))],
     @list.List[(String, (String, @kernel.HolType))],
     Array[String],
-    Ref[@list.List[(String, @kernel.HolType)]],
+    Ref[ReadOnlyArray[(String, @kernel.HolType)]],
   )?,
 ] = Ref::{ val: None, }
 

@@ -15,10 +15,10 @@ test "Formal_ineqs/verifier/m_verifier_main matches Formal_ineqs/verifier/m_veri
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {
-    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
+    @kernel.types().map(p => p.0 + "/" + p.1.to_string()).join(" ")
   })
   log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
+    @kernel.constants().map(c => c.0).join(" ")
   })
   log.attempt("definitions", () => @kernel.definitions().length().to_string())
   // BEGIN EXTRA

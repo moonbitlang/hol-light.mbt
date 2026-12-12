@@ -317,10 +317,8 @@ test "drule matches drule.ml" {
       tm("(c : Bool)"),
     )
   })
-  log.attempt("axioms", () => @kernel.axioms().map(sthm).to_array().join(" ;; "))
-  log.attempt("constants", () => {
-    @kernel.constants().map(e => e.0).to_array().join(" ")
-  })
+  log.attempt("axioms", () => @kernel.axioms().map(sthm).join(" ;; "))
+  log.attempt("constants", () => @kernel.constants().map(e => e.0).join(" "))
   log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
   log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   log.attempt("term_unify_abs_bad", () => {

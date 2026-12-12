@@ -16,14 +16,12 @@ test "bool matches bool.ml" {
     log.attempt(name, () => sthm(f()))
   }
   let tm = @term_syntax.parse_term
-  let names = (l : @list.List[(String, @kernel.HolType)]) => {
-    l.map(e => e.0).to_array().join(" ")
+  let names = (l : ReadOnlyArray[(String, @kernel.HolType)]) => {
+    l.map(e => e.0).join(" ")
   }
   log.out("constants = " + names(@kernel.constants()))
-  log.out("types = " + @kernel.types().map(e => e.0).to_array().join(" "))
-  log.out(
-    "definitions = " + @kernel.definitions().map(sthm).to_array().join(" ;; "),
-  )
+  log.out("types = " + @kernel.types().map(e => e.0).join(" "))
+  log.out("definitions = " + @kernel.definitions().map(sthm).join(" ;; "))
   log.out("axioms = " + @kernel.axioms().length().to_string())
   log.out(
     "infixes = " +

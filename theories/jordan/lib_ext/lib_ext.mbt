@@ -220,7 +220,7 @@ pub fn mk_local_interface(x27 : String) -> @list.List[Unit] raise {
 pub fn replay_local_definitions(package_name : String) -> Unit raise {
   let prefix = package_name + "_"
   let prefix_len = prefix.length()
-  let consts = @kernel.constants().to_array()
+  let consts = @kernel.constants()
   for i = consts.length() - 1; i >= 0; i = i - 1 {
     let (cname_p, ty) = consts[i]
     if cname_p.has_prefix(prefix) && !upstream_names.contains(cname_p) {

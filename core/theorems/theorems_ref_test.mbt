@@ -254,9 +254,7 @@ test "theorems matches theorems.ml" {
     let q = tm("(p : Bool) && (q : Bool)")
     (w, @theorems.claim_tac("hp hq", q))
   })
-  log.attempt("constants", () => {
-    @kernel.constants().map(c => c.0).to_array().join(" ")
-  })
+  log.attempt("constants", () => @kernel.constants().map(c => c.0).join(" "))
   log.attempt("axioms", () => @kernel.axioms().length().to_string())
   log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
   log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))

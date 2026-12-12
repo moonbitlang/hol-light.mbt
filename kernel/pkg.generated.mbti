@@ -15,7 +15,7 @@ pub fn assume_rule(Term) -> Thm raise
 
 pub let aty : HolType
 
-pub fn axioms() -> @list.List[Thm]
+pub fn axioms() -> ReadOnlyArray[Thm]
 
 pub fn beta(Term) -> Thm raise
 
@@ -25,11 +25,11 @@ pub fn compare_string(String, String) -> Int32
 
 pub fn concl(Thm) -> Term
 
-pub fn constants() -> @list.List[(String, HolType)]
+pub fn constants() -> ReadOnlyArray[(String, HolType)]
 
 pub fn deduct_antisym_rule(Thm, Thm) -> Thm
 
-pub fn definitions() -> @list.List[Thm]
+pub fn definitions() -> ReadOnlyArray[Thm]
 
 pub fn dest_abs(Term) -> (Term, Term) raise
 
@@ -111,7 +111,7 @@ pub fn refl(Term) -> Thm
 
 pub fn trans(Thm, Thm) -> Thm raise
 
-pub fn trusted_theories() -> @list.List[String]
+pub fn trusted_theories() -> ReadOnlyArray[String]
 
 pub fn type_of(Term) -> HolType
 
@@ -119,7 +119,7 @@ pub fn type_subst(@list.List[(HolType, HolType)], HolType) -> HolType
 
 pub fn type_vars_in_term(Term) -> @list.List[HolType]
 
-pub fn types() -> @list.List[(String, Int64)]
+pub fn types() -> ReadOnlyArray[(String, Int64)]
 
 pub fn tyvars(HolType) -> @list.List[HolType]
 

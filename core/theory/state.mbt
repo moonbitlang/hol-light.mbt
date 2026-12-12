@@ -111,6 +111,21 @@ fn[T] list_delta(all : @list.List[T], prev_len : Int32) -> Array[T] {
 }
 
 ///|
+/// Return the `all.length() - prev_len` newest elements of a most-recent-first
+/// `ReadOnlyArray`, ordered oldest-first.
+fn[T] readonly_delta(all : ReadOnlyArray[T], prev_len : Int32) -> Array[T] {
+  let added = all.length() - prev_len
+  if added <= 0 {
+    return []
+  }
+  let out : Array[T] = Array(capacity=added)
+  for i in (added - 1)>=..0 {
+    out.push(all[i])
+  }
+  out
+}
+
+///|
 fn parse_int64_str(s : String) -> Int64 {
   let neg = s.has_prefix("-")
   let start = if neg { 1 } else { 0 }

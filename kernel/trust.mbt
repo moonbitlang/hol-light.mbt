@@ -10,15 +10,10 @@
 // ===========================================================================
 
 ///|
-let the_trusted_theories : Ref[@list.List[String]] = Ref::{
-  val: @list.List([]),
-}
-
-///|
 /// Names of theories loaded via `with_trusted_import`, most recent first.
 /// Empty for a full from-scratch kernel proof.
-pub fn trusted_theories() -> @list.List[String] {
-  the_trusted_theories.val
+pub fn trusted_theories() -> ReadOnlyArray[String] {
+  kernel_state.trusted_theories()
 }
 
 ///|
@@ -45,10 +40,7 @@ pub fn TrustedImporter::add_definition(
   if type_of(concl) != bool_ty {
     failwith("TrustedImporter::add_definition: conclusion is not boolean")
   }
-  the_definitions.val = the_definitions.val.prepend({
-    hyps: @list.List([]),
-    concl,
-  })
+  kernel_state.add_definition({ hyps: Default::default(), concl, })
 }
 
 ///|
@@ -61,7 +53,7 @@ pub fn TrustedImporter::add_axiom(
   if type_of(concl) != bool_ty {
     failwith("TrustedImporter::add_axiom: conclusion is not boolean")
   }
-  the_axioms.val = the_axioms.val.prepend({ hyps: @list.List([]), concl, })
+  kernel_state.add_axiom({ hyps: Default::default(), concl, })
 }
 
 ///|
@@ -100,25 +92,13 @@ pub fn[T] with_trusted_import(
   name : String,
   f : (TrustedImporter) -> T raise,
 ) -> T raise {
-  let saved_types = the_type_constants.val
-  let saved_consts = the_term_constants.val
-  let saved_defs = the_definitions.val
-  let saved_axioms = the_axioms.val
-  let saved_trusted = the_trusted_theories.val
+  let saved = kernel_state.snapshot()
   let imp : TrustedImporter = { active: true, }
   defer {
     imp.active = false
   }
-  errdefer {
-    the_type_constants.val = saved_types
-    rebuild_type_constants_map()
-    the_term_constants.val = saved_consts
-    rebuild_term_constants_map()
-    the_definitions.val = saved_defs
-    the_axioms.val = saved_axioms
-    the_trusted_theories.val = saved_trusted
-  }
+  errdefer kernel_state.restore(saved)
   let res = f(imp)
-  the_trusted_theories.val = the_trusted_theories.val.prepend(name)
+  kernel_state.add_trusted_theory(name)
   res
 }

@@ -3,7 +3,11 @@
 /// and compare: every term the printer accepts must come back unchanged.
 test "core definitions and axioms round-trip" {
   ignore(@define.define_)
-  let terms = (@kernel.definitions() + @kernel.axioms()).map(@kernel.concl)
+  let terms = @kernel.definitions()
+    .iter()
+    .concat(@kernel.axioms().iter())
+    .map(@kernel.concl)
+    .collect()
   let reasons : Map[String, Int32] = Map([])
   let mut ok = 0
   let bad = []
