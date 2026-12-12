@@ -345,25 +345,6 @@ pub fn binop2_conv(conv1 : Conv, conv2 : Conv) -> Conv {
 // ---------------------------------------------------------------------------
 
 ///|
-/// `THENQC`: the outer handler covers `conv1`; the inner one covers
-/// `conv2` and the `TRANS`.
-fn thenqc(conv1 : Conv, conv2 : Conv, tm : Term) -> Thm raise {
-  try {
-    let th1 = conv1(tm)
-    try {
-      let th2 = conv2(@kernel.rand(@kernel.concl(th1)))
-      @kernel.trans(th1, th2)
-    } catch {
-      Failure(_) => th1
-      e => raise e
-    }
-  } catch {
-    Failure(_) => conv2(tm)
-    e => raise e
-  }
-}
-
-///|
 fn thencqc(conv1 : Conv, conv2 : Conv, tm : Term) -> Thm raise {
   let th1 = conv1(tm)
   try {
@@ -399,7 +380,19 @@ fn comb_qconv(conv : Conv, tm : Term) -> Thm raise {
 
 ///|
 fn repeatqc(conv : Conv, tm : Term) -> Thm raise {
-  thencqc(conv, t => repeatqc(conv, t), tm)
+  for th = conv(tm) {
+    match @kernel.concl(th) {
+      Comb(_, rhs) =>
+        try {
+          let th2 = conv(rhs)
+          continue @kernel.trans(th, th2)
+        } catch {
+          Failure(_) => break th
+          e => raise e
+        }
+      _ => break th
+    }
+  }
 }
 
 ///|
@@ -412,49 +405,103 @@ fn sub_qconv(conv : Conv, tm : Term) -> Thm raise {
 
 ///|
 fn once_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
-  orelsec(conv, t => sub_qconv(t1 => once_depth_qconv(conv, t1), t))(tm)
+  fn go(t : Term) -> Thm raise {
+    conv(t) catch {
+      Failure(_) => sub_qconv(go, t)
+      e => raise e
+    }
+  }
+  go(tm)
 }
 
 ///|
 fn depth_qconv(conv : Conv, tm : Term) -> Thm raise {
-  thenqc(
-    t => sub_qconv(t1 => depth_qconv(conv, t1), t),
-    t => repeatqc(conv, t),
-    tm,
-  )
+  fn go(t : Term) -> Thm raise {
+    try {
+      let th1 = sub_qconv(go, t)
+      try {
+        let th2 = repeatqc(conv, @kernel.rand(@kernel.concl(th1)))
+        @kernel.trans(th1, th2)
+      } catch {
+        Failure(_) => th1
+        e => raise e
+      }
+    } catch {
+      Failure(_) => repeatqc(conv, t)
+      e => raise e
+    }
+  }
+  go(tm)
 }
 
 ///|
 fn redepth_qconv(conv : Conv, tm : Term) -> Thm raise {
-  thenqc(
-    t => sub_qconv(t1 => redepth_qconv(conv, t1), t),
-    t => thencqc(conv, t1 => redepth_qconv(conv, t1), t),
-    tm,
-  )
+  fn go(t : Term) -> Thm raise {
+    try {
+      let th1 = sub_qconv(go, t)
+      try {
+        let th2 = thencqc(conv, go, @kernel.rand(@kernel.concl(th1)))
+        @kernel.trans(th1, th2)
+      } catch {
+        Failure(_) => th1
+        e => raise e
+      }
+    } catch {
+      Failure(_) => thencqc(conv, go, t)
+      e => raise e
+    }
+  }
+  go(tm)
 }
 
 ///|
 fn top_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
-  thenqc(
-    t => repeatqc(conv, t),
-    t => {
-      thencqc(
-        t1 => sub_qconv(t2 => top_depth_qconv(conv, t2), t1),
-        t1 => thencqc(conv, t2 => top_depth_qconv(conv, t2), t1),
-        t,
-      )
-    },
-    tm,
-  )
+  fn go(t : Term) -> Thm raise {
+    fn after_sub(t1 : Term) -> Thm raise {
+      let th1 = sub_qconv(go, t1)
+      try {
+        let th2 = thencqc(conv, go, @kernel.rand(@kernel.concl(th1)))
+        @kernel.trans(th1, th2)
+      } catch {
+        Failure(_) => th1
+        e => raise e
+      }
+    }
+    try {
+      let th1 = repeatqc(conv, t)
+      try {
+        let th2 = after_sub(@kernel.rand(@kernel.concl(th1)))
+        @kernel.trans(th1, th2)
+      } catch {
+        Failure(_) => th1
+        e => raise e
+      }
+    } catch {
+      Failure(_) => after_sub(t)
+      e => raise e
+    }
+  }
+  go(tm)
 }
 
 ///|
 fn top_sweep_qconv(conv : Conv, tm : Term) -> Thm raise {
-  thenqc(
-    t => repeatqc(conv, t),
-    t => sub_qconv(t1 => top_sweep_qconv(conv, t1), t),
-    tm,
-  )
+  fn go(t : Term) -> Thm raise {
+    try {
+      let th1 = repeatqc(conv, t)
+      try {
+        let th2 = sub_qconv(go, @kernel.rand(@kernel.concl(th1)))
+        @kernel.trans(th1, th2)
+      } catch {
+        Failure(_) => th1
+        e => raise e
+      }
+    } catch {
+      Failure(_) => sub_qconv(go, t)
+      e => raise e
+    }
+  }
+  go(tm)
 }
 
 ///|

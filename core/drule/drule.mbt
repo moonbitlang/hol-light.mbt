@@ -464,7 +464,11 @@ fn term_pmatch(
       term_pmatch(lconsts, env.prepend((cv, vv)), vbod, cbod, sofar1)
     }
     _ => {
-      let vhop = @lib.repeat(@kernel.rator, vtm)
+      let vhop = for vhop = vtm; vhop is Comb(f, _); {
+        continue f
+      } nobreak {
+        vhop
+      }
       if @kernel.is_var(vhop) &&
         !@lib.mem(vhop, lconsts) &&
         rev_assoc_opt(vhop, env) is None {
@@ -477,10 +481,17 @@ fn term_pmatch(
         }
         (insts1, homs.prepend((env, ctm, vtm)))
       } else {
-        let (lv, rv) = @kernel.dest_comb(vtm)
-        let (lc, rc) = @kernel.dest_comb(ctm)
-        let sofar1 = term_pmatch(lconsts, env, lv, lc, sofar)
-        term_pmatch(lconsts, env, rv, rc, sofar1)
+        match vtm {
+          Comb(lv, rv) =>
+            match ctm {
+              Comb(lc, rc) => {
+                let sofar1 = term_pmatch(lconsts, env, lv, lc, sofar)
+                term_pmatch(lconsts, env, rv, rc, sofar1)
+              }
+              _ => raise Failure("dest_comb: not a combination")
+            }
+          _ => raise Failure("dest_comb: not a combination")
+        }
       }
     }
   }
