@@ -1,7 +1,3 @@
-<!-- moonhub-migration -->
-
-> This repository is now hosted on [MoonHub](https://moonhub-dev.mooncakes.io/moonbitlang/hol-light.mbt). Please use MoonHub for development, issues, and merge requests.
-
 # hol_light.mbt
 
 A MoonBit port of [HOL Light](https://github.com/jrh13/hol-light), John Harrison's
