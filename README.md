@@ -17,23 +17,24 @@ constructs theorems only through its API.
   `itab` and `simp` are ported by hand; the theory files (`theorems` ..
   `define`) are translated.
 - **Library/**: every file but `tactician_light.ml` (`library/<name>`).
-- **Multivariate/**: all 32 theory files (`multivariate/<name>`).
-- **100/**: 66 of 67 files (`100/<name>`): `e_is_transcendental` does not
+- **Multivariate/**: all 32 theory files (`theories/multivariate/<name>`).
+- **100/**: 66 of 67 files (`theories/100/<name>`): `e_is_transcendental` does not
   load upstream.
-- **Complex/, Arithmetic/, Permutation/, Ntrie/, Model/, GL/, Divstep/, Rqe/,
+- **Complex/, Arithmetic/, Permutation/, Ntrie/, Model/, Divstep/,
   Unity/, Logic/, Jordan/** (with the Jordan curve theorem),
   **Functionspaces/, Quaternions/, Geometric_Algebra/, Probability/, IEEE/,
-  Boyer_Moore/, EC/, Autoformalization/, Cadical/,
-  Minisat/, WZ/, LP_arith/**: their theory files (`complex/<name>`, ...).
+  EC/, Autoformalization/, WZ/**: their theory files (`theories/complex/<name>`, ...).
+- **Solvers**: **Boyer_Moore/, Cadical/, GL/, LP_arith/, Minisat/, Prover9/,
+  Rqe/, SOS/** (`solvers/<name>`).
 - **Formal_ineqs/**: the 62 files its make.ml loads (the verifier of
-  nonlinear inequalities; `formal_ineqs/<dir>/<name>`).
+  nonlinear inequalities; `theories/formal_ineqs/<dir>/<name>`).
 - **Examples/**: 47 of 50. **Tutorial/**: 23 of 24.
 - **RichterHilbertAxiomGeometry/**: readable.ml and the six developments
-  in its proof format that load upstream (`richterhilbertaxiomgeometry/<name>`).
+  in its proof format that load upstream (`theories/richterhilbertaxiomgeometry/<name>`).
 - Removed: the proof-script languages miz3/ (with its samples),
   Mizarlight/, IsabelleLight/ and Examples/mizar.ml. They add no logical
   power over tactics; the MoonBit proof API (`proof`, example in
-  `examples/proof_api`) covers that style of proof.
+  `theories/examples/proof_api`) covers that style of proof.
 - Not ported: QBF/ (needs squolem, which has no build for this platform);
   see [TODO.md](TODO.md).
 
@@ -43,11 +44,15 @@ it: the program's runs are recorded when the reference output is made and
 replayed (`<pkg>/commands.mbt`); the kernel checks the proofs they lead to.
 The proofs RichterHilbertAxiomGeometry/ wrote in readable.ml's text format
 are MoonBit programs (`@readable.prove`, `steps`, `have`, `by`, ...;
-richterhilbertaxiomgeometry/readable/script.mbt) that build the same tactics.
+`theories/richterhilbertaxiomgeometry/readable/script.mbt`) that build the same tactics.
 
-The mooncakes package `bobzhang/hol_light` has the core and Library/ (the
-registry caps a module at 100 MB); Multivariate/, 100/ and the reference
-tooling are in the [GitHub repository](https://github.com/bobzhang/hol-light.mbt).
+The repository is a MoonBit workspace (`moon.work`) split into five modules under
+`moonbitlang/`: `kernel/` (`moonbitlang/hol_light_kernel`), `core/`
+(`moonbitlang/hol_light`), `library/` (`moonbitlang/hol_light_library`),
+`solvers/` (`moonbitlang/hol_light_solvers`), and `theories/`
+(`moonbitlang/hol_light_theories`). Development is hosted on
+[MoonHub](https://moonhub-dev.mooncakes.io/moonbitlang/hol-light.mbt)
+(mirror on [GitHub](https://github.com/moonbitlang/hol-light.mbt)).
 
 Most packages were machine-translated from upstream's OCaml by a
 translator that reproduced OCaml's runtime behaviour exactly (63-bit ints,
@@ -101,7 +106,7 @@ moon run tools/test.mbtx -- all --target wasm     # on the primary target (hours
 A file's test loads everything before it in a fresh process and compares
 what HOL Light itself gives. The files of a directory with a load order
 (its make.ml) are the test blocks of one package, `<dir>/make`, which
-loads the chain once; `moon run tools/test.mbtx -- complex/make/05_quelim_test.mbt` runs
+loads the chain once; `moon run tools/test.mbtx -- theories/complex/make/05_quelim_test.mbt` runs
 one member alone. Files outside such an order (100/, most of Library/)
 have a test each. Run the tier you touch; `--shard I/N` splits a selection
 across machines. Builds run 4 compiler processes at once (`--build-jobs`,
