@@ -19,8 +19,8 @@ pub fn trusted_theories() -> ReadOnlyArray[String] {
 ///|
 /// Scoped capability passed to the callback of `with_trusted_import`.
 /// Invalidated automatically when `with_trusted_import` returns or raises.
-pub struct TrustedImporter {
-  priv mut active : Bool
+struct TrustedImporter {
+  mut active : Bool
 }
 
 ///|

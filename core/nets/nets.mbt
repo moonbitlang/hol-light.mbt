@@ -63,12 +63,12 @@ priv struct NetKey {
 
 ///|
 /// A persistent term net.
-pub struct Net[A] {
-  priv vnet : Net[A]?
-  priv cnets : @hashmap.HashMap[NetKey, Net[A]]
-  priv lcnets : @hashmap.HashMap[NetKey, Net[A]]
-  priv lnets : @hashmap.HashMap[Int32, Net[A]]
-  priv tips : List[A]
+struct Net[A] {
+  vnet : Net[A]?
+  cnets : @hashmap.HashMap[NetKey, Net[A]]
+  lcnets : @hashmap.HashMap[NetKey, Net[A]]
+  lnets : @hashmap.HashMap[Int32, Net[A]]
+  tips : List[A]
 }
 
 ///|

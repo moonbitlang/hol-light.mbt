@@ -71,10 +71,6 @@ search databases, the Proofrecording kernel, loaders and test scripts.
   for what is a property of machine-made code; words the compiler
   reserves get `_` like keywords (`@define.define_`). CI is still pinned
   to moonc 0.10.14, which accepts all of it.
-- **Stale references**: tools/ocaml_ref/num_ref.expected has three lines
-  the test no longer embeds (`int_big`, `int_too_big`, `max_min`), and
-  Examples_prog_ref.expected differs from prog_ref_test.mbt since #133;
-  regenerate or delete them.
 - **cbv_conv stack depth on Wasm**: `compute.cbv_conv` grows the Wasm call
   stack on deep recursive reductions (e.g. `PTree` traversals and postorder
   transitions in downstream `wasmcert/compcert`). Because of this, downstream

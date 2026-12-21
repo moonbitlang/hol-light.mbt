@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/testkit"
 
 import {
@@ -31,9 +31,7 @@ pub fn sty(@hol_light_kernel.HolType) -> String
 // Errors
 
 // Types and methods
-pub struct Log {
-  // private fields
-}
+type Log
 pub fn Log::attempt(Self, String, () -> String raise) -> Unit
 pub fn Log::capture_reports(Self) -> Unit
 pub fn Log::capture_stdout(Self) -> Unit

@@ -46,16 +46,16 @@ are MoonBit programs (`@readable.prove`, `steps`, `have`, `by`, ...;
 richterhilbertaxiomgeometry/readable/script.mbt) that build the same tactics.
 
 The mooncakes package `bobzhang/hol_light` has the core and Library/ (the
-registry caps a module at 100 MB); Multivariate/, 100/ and the reference
-tooling are in the [GitHub repository](https://github.com/bobzhang/hol-light.mbt).
+registry caps a module at 100 MB); Multivariate/, 100/ and the rest of the
+theories are in the [GitHub repository](https://github.com/bobzhang/hol-light.mbt).
 
 Most packages were machine-translated from upstream's OCaml by a
 translator that reproduced OCaml's runtime behaviour exactly (63-bit ints,
 polymorphic compare and hashing, evaluation order, Hashtbl/Map/Random). The
 translator has been retired: the `.mbt` files are now the source and are
-edited directly. Each translated file is still checked against upstream:
-loading it must give the same theorems, constants and name counters as HOL
-Light itself (`*_ref_test.mbt`, golden outputs from `tools/ocaml_ref`).
+edited directly. Each translated file is still checked against upstream's
+results: loading it must give the same theorems, constants and types as HOL
+Light itself (`*_ref_test.mbt` and checked-in `interface.mbt` snapshots).
 
 ## Use
 
@@ -126,21 +126,6 @@ gh workflow run "Full suite" -f tiers=multivariate -f shards=8
 ```
 
 Locally, run the tier you touch.
-
-The upstream sources go in `.repos/hol-light`. The reference runs use the
-opam switch `hol-light` (or `$HOL_LIGHT_SWITCH`):
-
-```
-opam switch create hol-light ocaml-base-compiler.4.14.1 --no-switch
-opam install --switch=hol-light camlp5.8.02.01 num camlp-streams ocamlfind
-brew install pari    # upstream's PRIME_CONV calls gp (Library/pocklington.ml)
-brew install cadical # Cadical/ (also lrat-trim, github.com/arminbiere/lrat-trim)
-brew install maxima  # WZ/, Tutorial/Linking_external_tools.ml
-# on PATH too, built from source: csdp (github.com/coin-or/Csdp, for
-# Examples/sos.ml), MiniSat-p 1.14 as `minisat` (minisat.se, for Minisat/),
-# cddlib with LP_arith/cdd_cert.c as `cdd_cert` (LP_arith/), and Prover9
-# with `prooftrans` (LADR, for Examples/prover9.ml)
-```
 
 [PLAN.md](PLAN.md) has the design, decisions and known limitations;
 [TODO.md](TODO.md) the plan for what is left.

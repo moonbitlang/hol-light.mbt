@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/num"
 
 import {
@@ -126,9 +126,7 @@ pub impl Show for InvalidArgument
 
 // Types and methods
 #derive(Eq, Hash)
-pub struct Num {
-  // private fields
-}
+type Num
 pub fn Num::is_integer(Self) -> Bool
 pub fn Num::to_string(Self) -> String
 pub impl Add for Num

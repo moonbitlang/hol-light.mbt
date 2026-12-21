@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/theory"
 
 import {
@@ -73,9 +73,7 @@ pub fn theory_trace(String) -> Array[String]
 // Errors
 
 // Types and methods
-pub struct Store {
-  // private fields
-}
+type Store
 pub fn Store::export_interface(Self) -> String
 pub fn Store::get(Self, String) -> @hol_light_kernel.Thm
 pub fn Store::get_list(Self, String) -> @list.List[@hol_light_kernel.Thm]

@@ -42,13 +42,13 @@ else:
     status=1
   fi
 }
-# 4036: cannot create values of a read-only type; 4033: no such record;
-# 4091: no (visible) field.
+# 4028: abstract type (not a struct); 4033: no such record;
+# 4036: cannot create values of a read-only type; 4091: no (visible) field.
 run_probe "construct Term" 'pub fn f() -> @kernel.Term { @kernel.Var("x", @kernel.bool_ty) }' 4036
 run_probe "construct HolType" 'pub fn f() -> @kernel.HolType { @kernel.Tyvar("A") }' 4036
-run_probe "construct Thm" 'pub fn f(t : @kernel.Term) -> @kernel.Thm { { hyps: @list.empty(), concl: t } }' 4036,4033
-run_probe "update Thm" 'pub fn f(th : @kernel.Thm, t : @kernel.Term) -> @kernel.Thm { { ..th, concl: t } }' 4036,4033
-run_probe "read private field" 'pub fn f(th : @kernel.Thm) -> @kernel.Term { th.concl }' 4091
-run_probe "construct TrustedImporter" 'pub fn f() -> @kernel.TrustedImporter { { active: true } }' 4036,4033
+run_probe "construct Thm" 'pub fn f(t : @kernel.Term) -> @kernel.Thm { { hyps: @list.empty(), concl: t } }' 4028,4033,4036
+run_probe "update Thm" 'pub fn f(th : @kernel.Thm, t : @kernel.Term) -> @kernel.Thm { { ..th, concl: t } }' 4028,4033,4036
+run_probe "read private field" 'pub fn f(th : @kernel.Thm) -> @kernel.Term { th.concl }' 4028,4091
+run_probe "construct TrustedImporter" 'pub fn f() -> @kernel.TrustedImporter { { active: true } }' 4028,4033,4036
 rm -rf "$probe_dir"
 exit $status

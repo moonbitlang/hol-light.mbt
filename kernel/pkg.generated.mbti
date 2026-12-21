@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light_kernel"
 
 import {
@@ -155,15 +155,11 @@ pub impl Eq for Term
 pub impl Hash for Term
 
 #derive(Eq, @debug.Debug)
-pub struct Thm {
-  // private fields
-}
+type Thm
 pub impl Compare for Thm
 pub impl Hash for Thm
 
-pub struct TrustedImporter {
-  // private fields
-}
+type TrustedImporter
 pub fn TrustedImporter::add_axiom(Self, Term) -> Unit raise
 pub fn TrustedImporter::add_definition(Self, Term) -> Unit raise
 pub fn TrustedImporter::mk_thm(Self, ArrayView[Term], Term) -> Thm raise

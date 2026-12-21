@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/lib"
 
 import {
@@ -370,9 +370,7 @@ pub(all) suberror SysError {
 pub(all) suberror Unchanged
 
 // Types and methods
-pub struct Cell[T] {
-  // private fields
-}
+type Cell[T]
 pub fn[T] Cell::get(Self[T]) -> T
 pub fn[T] Cell::is_set(Self[T]) -> Bool
 pub fn[T] Cell::new(String) -> Self[T]

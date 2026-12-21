@@ -50,24 +50,24 @@ priv struct FormatElem {
 
 ///|
 /// A pretty-printer instance (OCaml's `formatter`).
-pub struct Formatter {
-  priv scan_stack : Array[ScanElem]
-  priv format_stack : Array[FormatElem]
-  priv mut margin : Int32
-  priv mut min_space_left : Int32
-  priv mut max_indent : Int32
-  priv mut space_left : Int32
-  priv mut current_indent : Int32
-  priv mut is_new_line : Bool
-  priv mut left_total : Int32
-  priv mut right_total : Int32
-  priv mut curr_depth : Int32
-  priv mut max_boxes : Int32
-  priv mut ellipsis : String
-  priv out_string : (String) -> Unit
-  priv out_flush : () -> Unit
-  priv queue : Array[QueueElem]
-  priv mut queue_head : Int32
+struct Formatter {
+  scan_stack : Array[ScanElem]
+  format_stack : Array[FormatElem]
+  mut margin : Int32
+  mut min_space_left : Int32
+  mut max_indent : Int32
+  mut space_left : Int32
+  mut current_indent : Int32
+  mut is_new_line : Bool
+  mut left_total : Int32
+  mut right_total : Int32
+  mut curr_depth : Int32
+  mut max_boxes : Int32
+  mut ellipsis : String
+  out_string : (String) -> Unit
+  out_flush : () -> Unit
+  queue : Array[QueueElem]
+  mut queue_head : Int32
 }
 
 ///|
