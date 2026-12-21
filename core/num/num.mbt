@@ -14,9 +14,9 @@
 ///|
 /// An exact rational number.
 #derive(Eq, Hash)
-pub struct Num {
-  priv num : @bigint.BigInt
-  priv den : @bigint.BigInt
+struct Num {
+  num : @bigint.BigInt
+  den : @bigint.BigInt
 }
 
 ///|

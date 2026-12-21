@@ -36,10 +36,10 @@ pub fn sthm(th : Thm) -> String {
 
 ///|
 /// A line-oriented log of results, as upstream's `attempt`.
-pub struct Log {
-  priv buf : StringBuilder
-  priv mut via_stdout : Bool
-  priv id : Int32
+struct Log {
+  buf : StringBuilder
+  mut via_stdout : Bool
+  id : Int32
 }
 
 ///|

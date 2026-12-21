@@ -9,9 +9,9 @@
 
 ///|
 /// A value set once when its theory is loaded.
-pub struct Cell[T] {
-  priv name : String
-  priv mut value : T?
+struct Cell[T] {
+  name : String
+  mut value : T?
 }
 
 ///|

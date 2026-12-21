@@ -7,12 +7,12 @@
 // ===========================================================================
 
 ///|
-pub struct Store {
-  priv theory : String
-  priv thms : Map[String, @kernel.Thm]
-  priv thm_lists : Map[String, @list.List[@kernel.Thm]]
-  priv mut kernel_mark : KernelMark?
-  priv mut state_mark : StateMark?
+struct Store {
+  theory : String
+  thms : Map[String, @kernel.Thm]
+  thm_lists : Map[String, @list.List[@kernel.Thm]]
+  mut kernel_mark : KernelMark?
+  mut state_mark : StateMark?
 }
 
 ///|

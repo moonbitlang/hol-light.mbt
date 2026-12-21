@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/nets"
 
 import {
@@ -22,9 +22,7 @@ pub fn[A] merge_nets_fn(Net[A], Net[A]) -> Net[A]
 // Errors
 
 // Types and methods
-pub struct Net[A] {
-  // private fields
-}
+type Net[A]
 pub fn[A] Net::tips(Self[A]) -> @list.List[A]
 
 // Type aliases
