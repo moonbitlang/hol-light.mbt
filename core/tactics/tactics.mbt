@@ -137,6 +137,17 @@ pub fn inst_goal(p : Instantiation, g : Goal) -> Goal raise {
 }
 
 ///|
+fn inst_goals(p : Instantiation, goals : List[Goal]) -> List[Goal] raise {
+  // With no term or type substitutions, share the list. Copying every
+  // remaining tail in seqapply takes quadratic space on large case splits.
+  if p is (_, Empty, Empty) {
+    goals
+  } else {
+    @lib.map(gl => inst_goal(p, gl), goals)
+  }
+}
+
+///|
 /// Sequential composition (left first) of instantiations.
 pub fn compose_insts(
   i1 : Instantiation,
@@ -261,7 +272,7 @@ fn seqapply(
       )
     (More(tac, tail=tacs), More(goal, tail=goals)) => {
       let ((mvs1, insts1), gls1, just1) = tac(goal)
-      let goals1 = @lib.map(gl => inst_goal(insts1, gl), goals)
+      let goals1 = inst_goals(insts1, goals)
       let ((mvs2, insts2), gls2, just2) = seqapply(tacs, goals1)
       let n = gls1.length()
       let just : SeqJust = (i, ths) => {
@@ -271,7 +282,7 @@ fn seqapply(
         rest.prepend(just1(compose_insts(insts2, i), ths1))
       }
       // The tuple is evaluated right to left.
-      let gls = @lib.map(gl => inst_goal(insts2, gl), gls1).concat(gls2)
+      let gls = inst_goals(insts2, gls1).concat(gls2)
       ((@lib.union(mvs1, mvs2), compose_insts(insts1, insts2)), gls, just)
     }
     _ => raise Failure("seqapply: Length mismatch")
@@ -1745,7 +1756,7 @@ pub fn by(tac : Tactic) -> Refinement {
     let n = subgls.length()
     let mvs1 = @lib.union(newmvs, mvs)
     let inst1 = compose_insts(inst, newinst)
-    let gls1 = subgls.concat(@lib.map(gl => inst_goal(newinst, gl), ogls))
+    let gls1 = subgls.concat(inst_goals(newinst, ogls))
     let just1 : Justification = (i, ths) => {
       let i1 = compose_insts(inst1, i)
       let (cths, oths) = @lib.chop_list(n, ths)
