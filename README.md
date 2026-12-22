@@ -85,8 +85,6 @@ quantification uses `forall x. P x`, including `(forall)` when the quantifier
 is passed as a function. The old `!x. P x` and `(!)` spellings are rejected. Existential `?` and unique-existence `?!` notation are unchanged.
 The internal logical constant is also named `forall`; printer and
 term constructors use the same name without an alias.
-`tools/hol_notation.mbtx` migrated the HOL-input literals of the translated
-files; it is not a runtime compatibility parser.
 
 ## Develop
 

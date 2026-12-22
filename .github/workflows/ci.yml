@@ -52,7 +52,7 @@ jobs:
         if: matrix.moonbit == 'latest'
         run: |
           find kernel core \( -name moon.pkg -o -name moon.pkg.json \) -exec dirname {} \; | sort | xargs moon fmt --check
-          moon fmt --check tools/test.mbtx tools/hol_notation.mbtx tools/gen_interface.mbtx
+          moon fmt --check tools/test.mbtx tools/gen_interface.mbtx
 
       - name: Kernel encapsulation probes
         run: sh tools/check_kernel_encapsulation.sh
@@ -60,9 +60,7 @@ jobs:
       - name: Tools self-tests
         run: |
           moon check --deny-warn tools/test.mbtx
-          moon check --deny-warn tools/hol_notation.mbtx
           moon check --deny-warn tools/gen_interface.mbtx
-          moon test --target native tools/hol_notation.mbtx
           moon test --target native tools/test.mbtx
           moon test --target native tools/gen_interface.mbtx
 
