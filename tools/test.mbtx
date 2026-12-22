@@ -28,13 +28,6 @@ let quick_pkgs : Array[String] = [
 let core_test_pkgs : Array[String] = ["core/tests/hol_printer"]
 
 ///|
-let wasm_external_solver_skip : Array[String] = [
-  "solvers/cadical/test", "solvers/minisat/minisat_prove", "theories/100/ceva", "theories/100/thales",
-  "theories/examples/solovay", "theories/tutorial/Custom_tactics", "theories/tutorial/Defining_new_types",
-  "theories/tutorial/Vectors",
-]
-
-///|
 struct Args {
   tiers : Array[String]
   target : String?
@@ -716,7 +709,9 @@ async fn collect_jobs(
       }
       if !files.is_empty() &&
         files.iter().all(fn(pair) { is_numbered_chain_file(pair.0) }) {
-        files.sort_by(fn(a, b) { a.0.compare(b.0) })
+        // The numeric prefix sets the load order. String.compare sorts by
+        // length first, which can load a dependent theory before its test.
+        files.sort_by(fn(a, b) { a.0.lexical_compare(b.0) })
       }
       let filtered : Array[(String, Int32)] = []
       for pair in files {
@@ -1385,6 +1380,9 @@ async fn main {
     }
     None => ()
   }
+  if sel.is_empty() {
+    return
+  }
   let runs : Array[(String, Array[String])] = []
   match a.target {
     Some(t) => runs.push((t, sel))
@@ -1396,31 +1394,8 @@ async fn main {
       runs.push(("wasm-gc", sel))
     }
   }
-  let explicit_pkgs = a.tiers.map(s => strip_trailing_slash(s))
-  let filtered_runs : Array[(String, Array[String])] = []
-  for pair in runs {
-    let (target, ps) = pair
-    if target == "wasm" || target == "wasm-gc" {
-      let skipped = ps.filter(fn(p) {
-        contains_str(wasm_external_solver_skip, p) &&
-        !contains_str(explicit_pkgs, p)
-      })
-      if !skipped.is_empty() {
-        println(
-          "   skipping \{skipped.length()} external-solver package(s) on \{target}: " +
-          skipped.join(", "),
-        )
-      }
-      let kept = ps.filter(fn(p) { !contains_str(skipped, p) })
-      if !kept.is_empty() {
-        filtered_runs.push((target, kept))
-      }
-    } else if !ps.is_empty() {
-      filtered_runs.push((target, ps))
-    }
-  }
   if a.list {
-    for pair in filtered_runs {
+    for pair in runs {
       let (target, ps) = pair
       let mut sum_w = 0.0
       let mut max_w = 0.0
@@ -1442,7 +1417,7 @@ async fn main {
     return
   }
   let mut status = 0
-  for pair in filtered_runs {
+  for pair in runs {
     let (target, ps) = pair
     println("== \{target}: \{ps.length()} packages")
     let t0 = @async.now()
@@ -1554,7 +1529,7 @@ async test "collect_jobs sorts long jobs first and preserves chain vs non-chain 
     spec in [
       ("light", "{\"tests\":{\"z_test.mbt\":[{}],\"a_test.mbt\":[{},{}]}}"),
       (
-        "heavy", "{\"tests\":{\"02_second_test.mbt\":[{},{}],\"01_first_test.mbt\":[{}]}}",
+        "heavy", "{\"tests\":{\"05_sat_tools_test.mbt\":[{},{}],\"04_sat_script_test.mbt\":[{}]}}",
       ),
       ("medium", "{\"tests\":{\"test.mbt\":[{}]}}"),
     ] {
@@ -1584,7 +1559,10 @@ async test "collect_jobs sorts long jobs first and preserves chain vs non-chain 
     estimates,
   ).unwrap()
   assert_eq(jobs.map(fn(j) { j.pkg }), ["heavy", "medium", "light"])
-  assert_eq(jobs[0].args, "01_first_test.mbt:0-1/02_second_test.mbt:0-2")
+  assert_eq(
+    jobs[0].args,
+    "04_sat_script_test.mbt:0-1/05_sat_tools_test.mbt:0-2",
+  )
   assert_eq(jobs[0].count, 3)
   assert_eq(jobs[2].args, "z_test.mbt:0-1/a_test.mbt:0-2")
   assert_eq(jobs[2].count, 3)

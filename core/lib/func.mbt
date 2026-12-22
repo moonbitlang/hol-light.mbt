@@ -2,9 +2,9 @@
 // Polymorphic finite partial functions via Patricia trees (lib.ml's
 // `func`, `|->`, `apply`, ...).
 //
-// The representation is canonical (equal functions have the same tree) only
-// because keys are placed by OCaml's `Hashtbl.hash`; `Hash` reproduces it,
-// so trees, folds and `choose` agree with OCaml HOL Light.
+// The fixed-seed MoonBit hash gives equal maps the same tree. Its fold
+// order and `choose` can differ from OCaml HOL Light. Solver inputs that
+// rely on OCaml's order use solvers/internal/replay_order.
 //
 // Renamings: `x |-> y` → `update(x, y, f)`, `x |=> y` → `single(x, y)`.
 // ===========================================================================

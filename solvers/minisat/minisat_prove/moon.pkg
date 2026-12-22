@@ -16,6 +16,7 @@ import {
   "moonbitlang/hol_light_solvers/minisat/sat_tools",
   "moonbitlang/hol_light_solvers/minisat/minisat_parse",
   "moonbitlang/hol_light_solvers/minisat/minisat_resolve",
+  "moonbitlang/hol_light_solvers/internal/replay_order",
   "moonbitlang/core/list",
 }
 

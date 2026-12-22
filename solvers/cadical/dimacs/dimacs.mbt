@@ -281,7 +281,7 @@ pub fn dimacs_of_hol(x62 : String, x63 : @kernel.Term) -> Unit raise {
   let fname = x62
   let tm = x63
   let m = count_conjuncts(1L, tm)
-  let ats = @basics.atoms(tm)
+  let ats = @replay_order.atoms(tm)
   let n = Int::to_int64(@lib.length(ats))
   let (_, vmap) = @lib.rev_itlist(fn(x64 : @kernel.Term, x65 : (Int64, @lib.Func[@kernel.Term, Int64])) -> (Int64, @lib.Func[@kernel.Term, Int64]) {
     let a = x64

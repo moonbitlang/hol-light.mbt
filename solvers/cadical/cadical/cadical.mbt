@@ -42,7 +42,7 @@ fn step_2() -> Unit raise {
   let false_tm = @term_syntax.parse_term("false")
   cadical_refute_c.set(fn(x3 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x3
-    let aar = FixedArray::from_array((@basics.atoms(tm).prepend(false_tm)).to_array())
+    let aar = FixedArray::from_array((@replay_order.atoms(tm).prepend(false_tm)).to_array())
     let th = cadical_refute_gen(fn(x4 : Int64) -> @kernel.Term raise {
       @lib.array_get(aar, @lib.int64_to_int(x4))
     }, tm)
@@ -121,12 +121,7 @@ fn step_3() -> Unit raise {
             let s18 = @cnf.definitionalize(x16)
             s18(x17)
           }, ths, ((-1L), @list.List([]), @lib.undefined(), @lib.undefined()))
-          let defg = @lib.foldl(fn(x19 : @list.List[(@kernel.Term, @kernel.Term)], x20 : @kernel.Term, x21 : @kernel.Term) -> @list.List[(@kernel.Term, @kernel.Term)] {
-            let a = x19
-            let t = x20
-            let nv = x21
-            a.prepend((t, nv))
-          }, @list.List([]), defs)
+          let defg = @replay_order.definitions(defs)
           let mdefs = @lib.filter(fn(x22 : (@kernel.Term, @kernel.Term)) -> Bool {
             let (r, _) = x22
             !@cnf.is_atom(r)
@@ -157,7 +152,7 @@ fn step_3() -> Unit raise {
           let ntdcnf = @bool.list_mk_conj(@lib.map(fn(x31 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
             x31.0
           }, all_clauses))
-          let expat = @lib.map((x32 : @kernel.Term) => @lib.apply(lfn, x32), @basics.atoms(ntdcnf))
+          let expat = @lib.map((x32 : @kernel.Term) => @lib.apply(lfn, x32), @replay_order.atoms(ntdcnf))
           let rar = FixedArray::from_array((expat.prepend(false_tm)).to_array())
           let cth = cadical_refute_gen(fn(x33 : Int64) -> @kernel.Term raise {
             @lib.array_get(rar, @lib.int64_to_int(x33))

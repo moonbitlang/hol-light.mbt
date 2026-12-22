@@ -1,0 +1,30 @@
+// Generated file, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/internal/replay_order"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn atoms(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn definitions(@lib.Func[@hol_light_kernel.Term, @hol_light_kernel.Term]) -> @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)]
+
+pub fn[V] monomials(@lib.Func[@lib.Func[@hol_light_kernel.Term, Int64], V]) -> @list.List[@lib.Func[@hol_light_kernel.Term, Int64]]
+
+pub fn[K : Index + Compare, V] pivot(K, @lib.Func[K, V]) -> K raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
+pub trait Index {
+  fn index_hash(Self) -> Int32
+}
+pub impl Index for (Int64, Int64)
+pub impl Index for (Int64, Int64, Int64)

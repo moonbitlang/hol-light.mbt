@@ -394,12 +394,7 @@ fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Term) 
         let s59 = definitionalize(x57)
         s59(x58)
       }, ths, ((-1L), @list.List([]), @lib.undefined(), @lib.undefined()))
-      let defg = @lib.foldl(fn(x60 : @list.List[(@kernel.Term, @kernel.Term)], x61 : @kernel.Term, x62 : @kernel.Term) -> @list.List[(@kernel.Term, @kernel.Term)] {
-        let a = x60
-        let t_1 = x61
-        let nv = x62
-        a.prepend((t_1, nv))
-      }, @list.List([]), defs)
+      let defg = @replay_order.definitions(defs)
       let mdefs = @lib.filter(fn(x63 : (@kernel.Term, @kernel.Term)) -> Bool {
         let (r, _) = x63
         !@kernel.is_var(r)
@@ -464,7 +459,7 @@ fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Term) 
         })((fn(x79 : @kernel.Term) -> Bool {
           @kernel.is_var(x79)
         })(x80))
-      }, @basics.atoms(tm_1))
+      }, @replay_order.atoms(tm_1))
       let bvs = @lib.map(fn(x83 : @kernel.Term) -> @kernel.Term {
         (fn(x81 : @kernel.HolType) -> @kernel.Term {
           @basics.genvar(x81)

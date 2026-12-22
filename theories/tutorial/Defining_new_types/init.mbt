@@ -22,7 +22,8 @@ pub fn load() -> Unit {
     let hit = thm_store.try_fast_load(load_hooks) catch {
       e =>
         abort(
-          "HOL Light: fast-loading Tutorial/Defining_new_types failed: " + e.to_string(),
+          "HOL Light: fast-loading Tutorial/Defining_new_types failed: " +
+          e.to_string(),
         )
     }
     if hit {
@@ -46,7 +47,9 @@ pub fn load() -> Unit {
 fn load_hooks() -> Unit raise {
   step_2()
   step_3()
-  step_15()
+  line_tybij_c.set(
+    (thm_store.get("line_tybij_1"), thm_store.get("line_tybij_2")),
+  )
   step_18()
   step_24()
 }

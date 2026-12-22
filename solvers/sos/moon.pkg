@@ -24,6 +24,7 @@ import {
   "moonbitlang/hol_light/calc_rat",
   "moonbitlang/hol_light/int",
   "moonbitlang/hol_light/define",
+  "moonbitlang/hol_light_solvers/internal/replay_order",
   "moonbitlang/core/list",
 }
 

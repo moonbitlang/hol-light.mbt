@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/kernel",
+  "moonbitlang/hol_light/lib",
+}

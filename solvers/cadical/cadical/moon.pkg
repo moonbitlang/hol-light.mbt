@@ -13,6 +13,7 @@ import {
   "moonbitlang/hol_light_solvers/cadical/dimacs",
   "moonbitlang/hol_light_solvers/cadical/cnf",
   "moonbitlang/hol_light_solvers/cadical/ldrup",
+  "moonbitlang/hol_light_solvers/internal/replay_order",
   "moonbitlang/core/list",
 }
 

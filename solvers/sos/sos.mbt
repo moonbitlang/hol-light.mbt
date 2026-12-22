@@ -680,16 +680,12 @@ fn multidegree(x221 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> In
 
 ///|
 /// `poly_variables`
-fn poly_variables(x226 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> @list.List[@kernel.Term] {
-  let _ as p = x226
-  @lib.foldr(fn(x227 : @lib.Func[@kernel.Term, Int64], x228 : @num.Num, x229 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
-    let m = x227
-    let _ = x228
-    let t230 = monomial_variables(m)
-    (fn(x232 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
-      ((x231 : @list.List[@kernel.Term]) => @lib.union(t230, x231))(x232)
-    })(x229)
-  }, p, @list.List([]))
+fn poly_variables(p : Poly) -> @list.List[@kernel.Term] {
+  @lib.itlist(
+    (m, vars) => @lib.union(monomial_variables(m), vars),
+    @replay_order.monomials(p),
+    @list.List([]),
+  )
 }
 
 ///|
@@ -1404,7 +1400,7 @@ fn[TA : Compare + Hash] equation_eval(x491 : @lib.Func[TA, @num.Num], x492 : @li
 
 ///|
 /// `eliminate_all_equations`
-fn[TA : Compare + Hash] eliminate_all_equations(x513 : TA) -> ((@list.List[@lib.Func[TA, @num.Num]]) -> (@list.List[TA], @lib.Func[TA, @lib.Func[TA, @num.Num]]) raise) {
+fn[TA : Compare + Hash + @replay_order.Index] eliminate_all_equations(x513 : TA) -> ((@list.List[@lib.Func[TA, @num.Num]]) -> (@list.List[TA], @lib.Func[TA, @lib.Func[TA, @num.Num]]) raise) {
   let one = x513
   fn eliminate(x516 : @lib.Func[TA, @lib.Func[TA, @num.Num]], x517 : @list.List[@lib.Func[TA, @num.Num]]) -> @lib.Func[TA, @lib.Func[TA, @num.Num]] raise {
     let dun = x516
@@ -1415,7 +1411,7 @@ fn[TA : Compare + Hash] eliminate_all_equations(x513 : TA) -> ((@list.List[@lib.
         if @lib.is_undefined(eq_1) {
           eliminate(dun, oeqs)
         } else {
-          let v_1 = ((x515) => choose_variable_l(one, x515))(eq_1)
+          let v_1 = @replay_order.pivot(one, eq_1)
           let a = @lib.apply(eq_1, v_1)
           let t518 = @lib.undefine(v_1, eq_1)
           let eq_p_1 = equation_cmul(@num.div_num(@num.num_of_int64((-1L)), a), t518)
@@ -1444,24 +1440,6 @@ fn[TA : Compare + Hash] eliminate_all_equations(x513 : TA) -> ((@list.List[@lib.
       @lib.subtract(@lib.dom(f), @list.List([one])).concat(a_1)
     }, @list.List([]), assig)
     (@lib.setify(vs), assig)
-  }
-}
-
-///|
-fn[TA : Compare + Hash, TB] choose_variable_l(one : TA, x515 : @lib.Func[TA, TB]) -> TA raise {
-  let _ = (x515 : @lib.Func[TA, TB]) => choose_variable_l(one, x515)
-  let eq = x515
-  let (v, _) = @lib.choose(eq)
-  if (v == one) {
-    let eq_p = @lib.undefine(v, eq)
-    if @lib.is_undefined(eq_p) {
-      raise Failure("choose_variable")
-    } else {
-      let (w, _) = @lib.choose(eq_p)
-      w
-    }
-  } else {
-    v
   }
 }
 
