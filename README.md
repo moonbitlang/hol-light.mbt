@@ -64,8 +64,15 @@ Library and Multivariate packages load on demand, after what they need:
 
 ```moonbit
 @prime.load()      // Library/prime.ml and its needs
-let th = @prime.prime_2()
+let th = @prime.thm("PRIME_2")
 ```
+
+By default, `load()` fast-loads the checked-in human-readable `.holi`
+interface in `<pkg>/interface.mbt` when present and records imported theory
+names in `@kernel.trusted_theories()`. Before loading, set
+`@theory.fast_load.val = false` to prove everything from scratch, or call
+`@theory.force_prove("Library/prime")` to prove only that theory while its
+dependencies fast-load.
 
 The `lexer` package owns `Lexcode`, `lex`, and the fixed reserved words
 (`is_reserved_word`); `//` starts a line comment. Loading a theory cannot
@@ -98,6 +105,13 @@ moon run tools/test.mbtx -- all                   # the whole suite on wasm-gc
 moon run tools/test.mbtx -- all --target wasm     # on the primary target (hours): before a release
 ```
 
+Each migrated theory test forces its target theory to prove from scratch,
+checks `@testkit.check_axioms()`, and compares the exported `.holi` text byte
+for byte with `<pkg>/interface.mbt` while fast-loading upstream dependencies.
+After an intentional theory change, regenerate its interface with
+`moon run tools/gen_interface.mbtx -- <pkg>` (e.g. `library/iter`) and review
+the diff.
+
 A file's test loads everything before it in a fresh process and compares
 what HOL Light itself gives. The files of a directory with a load order
 (its make.ml) are the test blocks of one package, `<dir>/make`, which
@@ -115,8 +129,9 @@ execution wall times and save them, along with time waiting for the build
 lock, in `_build/test_<target>_timings.json`. Full-suite artifacts include
 these reports so compilation cost can be distinguished from test imbalance.
 
-CI (`.github/workflows/ci.yml`) runs the core tier on every push and pull
-request, as upstream's CI builds HOL Light and loads hol.ml. The whole
+CI (`.github/workflows/ci.yml`) runs the core tier and checks `.holi` theory
+interfaces on wasm and native on every push and pull request, as upstream's
+CI builds HOL Light and loads hol.ml. The whole
 suite (`.github/workflows/full.yml`, upstream's `holtest`) runs each night
 after a change to main, split over 20 machines, and by hand:
 

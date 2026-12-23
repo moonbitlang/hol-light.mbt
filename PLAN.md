@@ -145,6 +145,25 @@ definitions register constants, quotations advance the type-variable and
 - Startup optimization (proof-DAG replay through the kernel, never raw
   theorem deserialization) comes after the eager baseline is measured.
 
+#### Checked-in theory interfaces (`.holi`)
+
+On-demand theories can now register a human-readable `.holi` string from
+`<pkg>/interface.mbt`. The context-free printer and parser in
+`core/theory/holi_print.mbt` and `core/theory/holi_parse.mbt` use fixed
+syntax independent of the current overload tables. Fast-loading trusts
+the statements. The kernel checks that hypotheses and conclusions are
+boolean. In `kernel/trust.mbt`, `with_trusted_import` rolls back kernel
+changes on error and logs successful imports in `trusted_theories()`.
+The loader restores the theorem store and the derived state in
+`core/theory/state.mbt`, then runs the package's `load_hooks()` for effects
+such as installing conversions.
+
+The old OCaml reference harness is retired. `tools/test.mbtx` runs the
+tests. Each interface verification test forces its theory to prove from
+scratch, checks the axioms and compares the export byte for byte.
+Dependencies may fast-load. Setting `@theory.fast_load.val = false` before
+loading runs all proofs and leaves `@kernel.trusted_theories()` empty.
+
 ## Proof scripts strategy
 
 1. **Engine (hand-ported, idiomatic):** every file that mostly defines ML
