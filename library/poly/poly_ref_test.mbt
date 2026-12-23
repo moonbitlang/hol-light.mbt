@@ -2,7 +2,6 @@
 
 ///|
 test "Library/poly verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/poly")
   @poly.load()
   @testkit.check_axioms()

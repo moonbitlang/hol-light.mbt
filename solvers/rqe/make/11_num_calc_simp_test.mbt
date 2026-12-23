@@ -1,6 +1,4 @@
-// Rqe/num_calc_simp.ml in its directory's load order: the test block of
-// rqe/num_calc_simp/num_calc_simp_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_num_calc_simp_ref.expected).
+// Check Rqe/num_calc_simp.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/num_calc_simp matches Rqe/num_calc_simp.ml" {

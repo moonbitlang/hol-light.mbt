@@ -2,7 +2,6 @@
 
 ///|
 test "Tutorial/Inductive_datatypes verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Tutorial/Inductive_datatypes")
   @Inductive_datatypes.load()
   @testkit.check_axioms()

@@ -1,5 +1,5 @@
-// Differential test against nets.ml: replays tools/ocaml_ref/nets_ref.ml
-// (keep in sync). Elements carry a closure, as upstream conversions do.
+// Differential test against nets.ml. Elements carry a closure, as
+// upstream conversions do.
 
 ///|
 using @kernel {type Term}

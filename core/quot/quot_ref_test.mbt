@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for quot.ml: replays
-// tools/ocaml_ref/quot_ref.ml (keep in sync).
+// Load-fidelity and behaviour test for quot.ml.
 
 ///|
 using @testkit {stm, sthm}

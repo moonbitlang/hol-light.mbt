@@ -1,6 +1,4 @@
-// Cadical/ldrup.ml in its directory's load order: the test block of
-// cadical/ldrup/ldrup_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Cadical_ldrup_ref.expected).
+// Check Cadical/ldrup.ml against the recorded output in its directory's load order.
 
 ///|
 test "Cadical/ldrup matches Cadical/ldrup.ml" {

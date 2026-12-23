@@ -1,5 +1,4 @@
-// Load-fidelity test for Examples/sos.ml: replays tools/ocaml_ref/Examples_sos_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Examples/sos.ml.
 
 ///|
 test "Examples/sos matches Examples/sos.ml" {

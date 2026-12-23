@@ -2,7 +2,6 @@
 
 ///|
 test "Examples/cong verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Examples/cong")
   @cong.load()
   @testkit.check_axioms()

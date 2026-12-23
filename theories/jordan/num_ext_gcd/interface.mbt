@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Jordan/num_ext_gcd.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/jordan/num_ext_gcd`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/jordan/num_ext_gcd`.
 
 ///|
 pub let theory_interface : String =

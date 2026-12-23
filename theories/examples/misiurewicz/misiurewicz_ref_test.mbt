@@ -2,7 +2,6 @@
 
 ///|
 test "Examples/misiurewicz verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Examples/misiurewicz")
   @misiurewicz.load()
   @testkit.check_axioms()

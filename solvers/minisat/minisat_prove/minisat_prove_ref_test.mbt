@@ -1,5 +1,4 @@
-// Load-fidelity test for Minisat/minisat_prove.ml: replays tools/ocaml_ref/Minisat_minisat_prove_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Minisat/minisat_prove.ml.
 
 ///|
 using @testkit {sthm}

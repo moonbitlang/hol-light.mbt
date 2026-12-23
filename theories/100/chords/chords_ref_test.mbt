@@ -2,7 +2,6 @@
 
 ///|
 test "100/chords verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/chords")
   @chords.load()
   @testkit.check_axioms()

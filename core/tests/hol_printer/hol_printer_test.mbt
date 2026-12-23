@@ -1,6 +1,6 @@
 // What printer.ml prints for these terms, from upstream's run of the old
-// parser's reference cases (tools/ocaml_ref/parse_cases.txt). T and F
-// print as true and false: bool gives them those interface names.
+// parser's reference cases. T and F print as true and false because bool
+// gives them those interface names.
 
 ///|
 fn hol(s : String) -> String raise {

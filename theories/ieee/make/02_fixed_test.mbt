@@ -2,7 +2,6 @@
 
 ///|
 test "IEEE/fixed verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("IEEE/fixed")
   @fixed.load()
   @testkit.check_axioms()

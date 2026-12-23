@@ -1,6 +1,4 @@
-// Minisat/minisat_resolve.ml in its directory's load order: the test block of
-// minisat/minisat_resolve/minisat_resolve_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Minisat_minisat_resolve_ref.expected).
+// Check Minisat/minisat_resolve.ml against the recorded output in its directory's load order.
 
 ///|
 test "Minisat/minisat_resolve matches Minisat/minisat_resolve.ml" {

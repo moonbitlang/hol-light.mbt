@@ -1,6 +1,4 @@
-// Minisat/dimacs_tools.ml in its directory's load order: the test block of
-// minisat/dimacs_tools/dimacs_tools_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Minisat_dimacs_tools_ref.expected).
+// Check Minisat/dimacs_tools.ml against the recorded output in its directory's load order.
 
 ///|
 test "Minisat/dimacs_tools matches Minisat/dimacs_tools.ml" {

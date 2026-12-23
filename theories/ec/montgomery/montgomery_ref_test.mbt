@@ -2,7 +2,6 @@
 
 ///|
 test "EC/montgomery verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("EC/montgomery")
   @montgomery.load()
   @testkit.check_axioms()

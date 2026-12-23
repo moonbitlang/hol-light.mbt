@@ -1,6 +1,4 @@
-// Rqe/signs.ml in its directory's load order: the test block of
-// rqe/signs/signs_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_signs_ref.expected).
+// Check Rqe/signs.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/signs matches Rqe/signs.ml" {

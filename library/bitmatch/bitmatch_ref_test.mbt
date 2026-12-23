@@ -2,7 +2,6 @@
 
 ///|
 test "Library/bitmatch verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/bitmatch")
   @bitmatch.load()
   @testkit.check_axioms()

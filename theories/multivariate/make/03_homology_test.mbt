@@ -2,7 +2,6 @@
 
 ///|
 test "Multivariate/homology verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Multivariate/homology")
   @homology.load()
   @testkit.check_axioms()

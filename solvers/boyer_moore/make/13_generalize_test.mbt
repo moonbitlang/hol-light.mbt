@@ -1,6 +1,4 @@
-// Boyer_Moore/generalize.ml in its directory's load order: the test block of
-// boyer_moore/generalize/generalize_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Boyer_Moore_generalize_ref.expected).
+// Check Boyer_Moore/generalize.ml against the recorded output in its directory's load order.
 
 ///|
 test "Boyer_Moore/generalize matches Boyer_Moore/generalize.ml" {

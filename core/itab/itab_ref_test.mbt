@@ -1,5 +1,4 @@
-// Behaviour test for itab.ml: replays tools/ocaml_ref/itab_ref.ml (keep in
-// sync).
+// Behaviour test for itab.ml.
 
 ///|
 using @testkit {stm, sthm, ocaml_escaped}

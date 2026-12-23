@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Jordan/misc_defs_and_lemmas.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/jordan/misc_defs_and_lemmas`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/jordan/misc_defs_and_lemmas`.
 
 ///|
 pub let theory_interface : String =

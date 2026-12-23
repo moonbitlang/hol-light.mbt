@@ -1,6 +1,4 @@
-// Cadical/cnf.ml in its directory's load order: the test block of
-// cadical/cnf/cnf_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Cadical_cnf_ref.expected).
+// Check Cadical/cnf.ml against the recorded output in its directory's load order.
 
 ///|
 test "Cadical/cnf matches Cadical/cnf.ml" {

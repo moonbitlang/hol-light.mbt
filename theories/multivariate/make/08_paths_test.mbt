@@ -2,7 +2,6 @@
 
 ///|
 test "Multivariate/paths verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Multivariate/paths")
   @paths.load()
   @testkit.check_axioms()

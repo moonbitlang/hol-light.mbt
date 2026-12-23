@@ -1,5 +1,4 @@
-// Load-fidelity test for realax.ml: replays tools/ocaml_ref/realax_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for realax.ml.
 
 ///|
 using @testkit {stm, sthm}

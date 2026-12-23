@@ -1,6 +1,4 @@
-// Boyer_Moore/waterfall.ml in its directory's load order: the test block of
-// boyer_moore/waterfall/waterfall_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Boyer_Moore_waterfall_ref.expected).
+// Check Boyer_Moore/waterfall.ml against the recorded output in its directory's load order.
 
 ///|
 test "Boyer_Moore/waterfall matches Boyer_Moore/waterfall.ml" {

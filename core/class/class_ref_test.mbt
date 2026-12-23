@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for class.ml: replays
-// tools/ocaml_ref/class_ref.ml (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity and behaviour test for class.ml.
 
 ///|
 using @testkit {stm, sthm, ocaml_escaped}

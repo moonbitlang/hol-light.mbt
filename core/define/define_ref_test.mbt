@@ -1,5 +1,4 @@
-// Load-fidelity test for define.ml: replays tools/ocaml_ref/define_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for define.ml.
 
 ///|
 using @testkit {stm, sthm}

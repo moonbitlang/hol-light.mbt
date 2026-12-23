@@ -2,7 +2,6 @@
 
 ///|
 test "100/arithmetic_geometric_mean verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/arithmetic_geometric_mean")
   @arithmetic_geometric_mean.load()
   @testkit.check_axioms()

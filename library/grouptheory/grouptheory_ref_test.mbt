@@ -2,7 +2,6 @@
 
 ///|
 test "Library/grouptheory verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/grouptheory")
   @grouptheory.load()
   @testkit.check_axioms()

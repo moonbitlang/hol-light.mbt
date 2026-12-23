@@ -1,6 +1,4 @@
-// Jordan/tactics_fix.ml in its directory's load order: the test block of
-// jordan/tactics_fix/tactics_fix_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Jordan_tactics_fix_ref.expected).
+// Check Jordan/tactics_fix.ml against the recorded output in its directory's load order.
 
 ///|
 test "Jordan/tactics_fix matches Jordan/tactics_fix.ml" {

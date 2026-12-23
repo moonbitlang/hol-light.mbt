@@ -2,7 +2,6 @@
 
 ///|
 test "100/stirling verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/stirling")
   @stirling.load()
   @testkit.check_axioms()

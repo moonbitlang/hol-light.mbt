@@ -2,7 +2,6 @@
 
 ///|
 test "Examples/zolotarev verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Examples/zolotarev")
   @zolotarev.load()
   @testkit.check_axioms()

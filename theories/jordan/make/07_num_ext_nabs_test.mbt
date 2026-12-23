@@ -2,7 +2,6 @@
 
 ///|
 test "Jordan/num_ext_nabs verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Jordan/num_ext_nabs")
   @num_ext_nabs.load()
   @testkit.check_axioms()

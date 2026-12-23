@@ -2,7 +2,6 @@
 
 ///|
 test "Examples/cooper verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Examples/cooper")
   @cooper.load()
   @testkit.check_axioms()

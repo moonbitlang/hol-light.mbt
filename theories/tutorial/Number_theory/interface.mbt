@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Tutorial/Number_theory.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/tutorial/Number_theory`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/tutorial/Number_theory`.
 
 ///|
 pub let theory_interface : String =

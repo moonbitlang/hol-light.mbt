@@ -1,6 +1,4 @@
-// Formal_ineqs/lib/ssreflect/sections.hl in its directory's load order: the test block of
-// formal_ineqs/lib/ssreflect/sections/sections_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Formal_ineqs_lib_ssreflect_sections_ref.expected).
+// Check Formal_ineqs/lib/ssreflect/sections.hl against the recorded output in its directory's load order.
 
 ///|
 test "Formal_ineqs/lib/ssreflect/sections matches Formal_ineqs/lib/ssreflect/sections.ml" {

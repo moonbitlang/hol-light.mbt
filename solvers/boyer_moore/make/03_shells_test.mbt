@@ -1,6 +1,4 @@
-// Boyer_Moore/shells.ml in its directory's load order: the test block of
-// boyer_moore/shells/shells_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Boyer_Moore_shells_ref.expected).
+// Check Boyer_Moore/shells.ml against the recorded output in its directory's load order.
 
 ///|
 test "Boyer_Moore/shells matches Boyer_Moore/shells.ml" {

@@ -1,5 +1,4 @@
-// Load-fidelity test for Library/bdd.ml: replays tools/ocaml_ref/Library_bdd_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Library/bdd.ml.
 
 ///|
 test "Library/bdd matches Library/bdd.ml" {

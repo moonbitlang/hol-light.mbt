@@ -1,8 +1,5 @@
-// Differential test against upstream HOL Light.
-//
-// This replays tools/ocaml_ref/kernel_ref.ml step by step; the expected
-// output was produced by running that script on the OCaml sources with
-// `tools/ocaml_ref/run.sh kernel_ref.ml`. Keep the two files in sync.
+// Differential test against upstream HOL Light. The expected output was
+// recorded from the OCaml kernel.
 
 ///|
 fn sty(ty : @kernel.HolType) -> String {

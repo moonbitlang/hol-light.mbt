@@ -2,7 +2,6 @@
 
 ///|
 test "Multivariate/cauchy verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Multivariate/cauchy")
   @cauchy.load()
   @testkit.check_axioms()

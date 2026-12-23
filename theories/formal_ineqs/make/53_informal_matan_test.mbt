@@ -1,6 +1,4 @@
-// Formal_ineqs/informal/informal_matan.hl in its directory's load order: the test block of
-// formal_ineqs/informal/informal_matan/informal_matan_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Formal_ineqs_informal_informal_matan_ref.expected).
+// Check Formal_ineqs/informal/informal_matan.hl against the recorded output in its directory's load order.
 
 ///|
 test "Formal_ineqs/informal/informal_matan matches Formal_ineqs/informal/informal_matan.ml" {

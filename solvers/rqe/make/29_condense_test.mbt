@@ -1,6 +1,4 @@
-// Rqe/condense.ml in its directory's load order: the test block of
-// rqe/condense/condense_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_condense_ref.expected).
+// Check Rqe/condense.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/condense matches Rqe/condense.ml" {

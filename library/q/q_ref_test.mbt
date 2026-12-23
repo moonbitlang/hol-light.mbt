@@ -1,5 +1,4 @@
-// Load-fidelity test for Library/q.ml: replays tools/ocaml_ref/Library_q_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Library/q.ml.
 
 ///|
 test "Library/q matches Library/q.ml" {

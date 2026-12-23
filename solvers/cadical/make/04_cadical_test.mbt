@@ -1,6 +1,4 @@
-// Cadical/cadical.ml in its directory's load order: the test block of
-// cadical/cadical/cadical_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Cadical_cadical_ref.expected).
+// Check Cadical/cadical.ml against the recorded output in its directory's load order.
 
 ///|
 test "Cadical/cadical matches Cadical/cadical.ml" {

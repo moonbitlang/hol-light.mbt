@@ -1,5 +1,4 @@
-// Load-fidelity test for Examples/bitblast_generic.ml: replays tools/ocaml_ref/Examples_bitblast_generic_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Examples/bitblast_generic.ml.
 
 ///|
 test "Examples/bitblast_generic matches Examples/bitblast_generic.ml" {

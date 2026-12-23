@@ -1,6 +1,4 @@
-// Formal_ineqs/trig/poly_eval.hl in its directory's load order: the test block of
-// formal_ineqs/trig/poly_eval/poly_eval_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Formal_ineqs_trig_poly_eval_ref.expected).
+// Check Formal_ineqs/trig/poly_eval.hl against the recorded output in its directory's load order.
 
 ///|
 test "Formal_ineqs/trig/poly_eval matches Formal_ineqs/trig/poly_eval.ml" {

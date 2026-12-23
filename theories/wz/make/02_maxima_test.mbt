@@ -1,6 +1,4 @@
-// WZ/maxima.ml in its directory's load order: the test block of
-// wz/maxima/maxima_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/WZ_maxima_ref.expected).
+// Check WZ/maxima.ml against the recorded output in its directory's load order.
 
 ///|
 test "WZ/maxima matches WZ/maxima.ml" {

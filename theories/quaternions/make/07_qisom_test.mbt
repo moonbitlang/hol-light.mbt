@@ -2,7 +2,6 @@
 
 ///|
 test "Quaternions/qisom verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Quaternions/qisom")
   @qisom.load()
   @testkit.check_axioms()

@@ -2,7 +2,6 @@
 
 ///|
 test "100/realsuncountable verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/realsuncountable")
   @realsuncountable.load()
   @testkit.check_axioms()

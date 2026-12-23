@@ -2,7 +2,6 @@
 
 ///|
 test "100/cubic verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/cubic")
   @cubic.load()
   @testkit.check_axioms()

@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for EC/secp224k1.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/ec/secp224k1`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/ec/secp224k1`.
 
 ///|
 pub let theory_interface : String =

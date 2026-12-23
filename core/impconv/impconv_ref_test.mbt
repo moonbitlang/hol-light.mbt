@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for impconv.ml: replays
-// tools/ocaml_ref/impconv_ref.ml (keep in sync).
+// Load-fidelity and behaviour test for impconv.ml.
 
 ///|
 using @testkit {stm, sthm}

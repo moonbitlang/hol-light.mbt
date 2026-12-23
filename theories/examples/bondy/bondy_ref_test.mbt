@@ -2,7 +2,6 @@
 
 ///|
 test "Examples/bondy verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Examples/bondy")
   @bondy.load()
   @testkit.check_axioms()

@@ -2,7 +2,6 @@
 
 ///|
 test "Permutation/morelist verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Permutation/morelist")
   @morelist.load()
   @testkit.check_axioms()

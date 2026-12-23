@@ -1,5 +1,4 @@
-// Load-fidelity test for int.ml: replays tools/ocaml_ref/int_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for int.ml.
 
 ///|
 using @testkit {stm, sthm}

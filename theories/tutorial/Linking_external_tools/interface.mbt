@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Tutorial/Linking_external_tools.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/tutorial/Linking_external_tools`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/tutorial/Linking_external_tools`.
 
 ///|
 pub let theory_interface : String =

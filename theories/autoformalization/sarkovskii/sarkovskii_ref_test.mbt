@@ -2,7 +2,6 @@
 
 ///|
 test "Autoformalization/sarkovskii verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Autoformalization/sarkovskii")
   @sarkovskii.load()
   @testkit.check_axioms()

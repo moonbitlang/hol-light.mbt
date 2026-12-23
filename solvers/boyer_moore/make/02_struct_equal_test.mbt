@@ -1,6 +1,4 @@
-// Boyer_Moore/struct_equal.ml in its directory's load order: the test block of
-// boyer_moore/struct_equal/struct_equal_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Boyer_Moore_struct_equal_ref.expected).
+// Check Boyer_Moore/struct_equal.ml against the recorded output in its directory's load order.
 
 ///|
 test "Boyer_Moore/struct_equal matches Boyer_Moore/struct_equal.ml" {

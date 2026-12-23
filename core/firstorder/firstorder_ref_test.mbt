@@ -1,5 +1,4 @@
-// Behaviour test for firstorder.ml: replays tools/ocaml_ref/firstorder_ref.ml
-// (keep in sync).
+// Behaviour test for firstorder.ml.
 
 ///|
 using @testkit {stm}

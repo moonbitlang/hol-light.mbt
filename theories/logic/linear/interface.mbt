@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Logic/linear.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/logic/linear`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/logic/linear`.
 
 ///|
 pub let theory_interface : String =

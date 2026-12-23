@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Boyer_Moore/terms_and_clauses.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py solvers/boyer_moore/terms_and_clauses`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- solvers/boyer_moore/terms_and_clauses`.
 
 ///|
 pub let theory_interface : String =

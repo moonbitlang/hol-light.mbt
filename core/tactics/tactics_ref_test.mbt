@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for tactics.ml: replays
-// tools/ocaml_ref/tactics_ref.ml (keep in sync). Terms are parsed with
+// Load-fidelity and behaviour test for tactics.ml. Terms are parsed with
 // explicit lets, in the script's order, before the tactics that use them.
 
 ///|

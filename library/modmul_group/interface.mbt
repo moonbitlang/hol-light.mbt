@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Library/modmul_group.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py library/modmul_group`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- library/modmul_group`.
 
 ///|
 pub let theory_interface : String =

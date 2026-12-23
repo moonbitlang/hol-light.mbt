@@ -1,5 +1,4 @@
-// Load-fidelity test for Cadical/test.ml: replays tools/ocaml_ref/Cadical_test_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Cadical/test.ml.
 
 ///|
 test "Cadical/test matches Cadical/test.ml" {

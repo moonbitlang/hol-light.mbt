@@ -2,7 +2,6 @@
 
 ///|
 test "Library/fieldtheory verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/fieldtheory")
   @fieldtheory.load()
   @testkit.check_axioms()

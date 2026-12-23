@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for GL/gl.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py solvers/gl/gl`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- solvers/gl/gl`.
 
 ///|
 pub let theory_interface : String =

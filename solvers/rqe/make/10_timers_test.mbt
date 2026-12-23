@@ -1,6 +1,4 @@
-// Rqe/timers.ml in its directory's load order: the test block of
-// rqe/timers/timers_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_timers_ref.expected).
+// Check Rqe/timers.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/timers matches Rqe/timers.ml" {

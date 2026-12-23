@@ -1,6 +1,4 @@
-// Boyer_Moore/definitions.ml in its directory's load order: the test block of
-// boyer_moore/definitions/definitions_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Boyer_Moore_definitions_ref.expected).
+// Check Boyer_Moore/definitions.ml against the recorded output in its directory's load order.
 
 ///|
 test "Boyer_Moore/definitions matches Boyer_Moore/definitions.ml" {

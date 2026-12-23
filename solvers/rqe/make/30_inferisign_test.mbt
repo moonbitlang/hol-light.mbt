@@ -1,6 +1,4 @@
-// Rqe/inferisign.ml in its directory's load order: the test block of
-// rqe/inferisign/inferisign_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_inferisign_ref.expected).
+// Check Rqe/inferisign.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/inferisign matches Rqe/inferisign.ml" {

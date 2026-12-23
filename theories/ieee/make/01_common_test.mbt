@@ -2,7 +2,6 @@
 
 ///|
 test "IEEE/common verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("IEEE/common")
   @common.load()
   @testkit.check_axioms()

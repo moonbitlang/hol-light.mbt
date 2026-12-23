@@ -2,7 +2,6 @@
 
 ///|
 test "RichterHilbertAxiomGeometry/UniversalPropCartProd verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("RichterHilbertAxiomGeometry/UniversalPropCartProd")
   @UniversalPropCartProd.load()
   @testkit.check_axioms()

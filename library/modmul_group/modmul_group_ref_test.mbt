@@ -2,7 +2,6 @@
 
 ///|
 test "Library/modmul_group verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/modmul_group")
   @modmul_group.load()
   @testkit.check_axioms()

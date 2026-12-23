@@ -2,7 +2,6 @@
 
 ///|
 test "Formal_ineqs/arith/num_exp_theory verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Formal_ineqs/arith/num_exp_theory")
   @num_exp_theory.load()
   @testkit.check_axioms()

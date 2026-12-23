@@ -1,6 +1,4 @@
-// Formal_ineqs/arith/arith_nat.hl in its directory's load order: the test block of
-// formal_ineqs/arith/arith_nat/arith_nat_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Formal_ineqs_arith_arith_nat_ref.expected).
+// Check Formal_ineqs/arith/arith_nat.hl against the recorded output in its directory's load order.
 
 ///|
 test "Formal_ineqs/arith/arith_nat matches Formal_ineqs/arith/arith_nat.ml" {

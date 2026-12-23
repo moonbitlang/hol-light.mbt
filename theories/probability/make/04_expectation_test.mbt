@@ -2,7 +2,6 @@
 
 ///|
 test "Probability/expectation verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Probability/expectation")
   @expectation.load()
   @testkit.check_axioms()

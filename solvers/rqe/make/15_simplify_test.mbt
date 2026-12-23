@@ -1,6 +1,4 @@
-// Rqe/simplify.ml in its directory's load order: the test block of
-// rqe/simplify/simplify_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_simplify_ref.expected).
+// Check Rqe/simplify.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/simplify matches Rqe/simplify.ml" {

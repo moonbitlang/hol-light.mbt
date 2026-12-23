@@ -1,6 +1,5 @@
-// Differential test against basics.ml: replays
-// tools/ocaml_ref/basics_ref.ml (keep in sync). Where OCaml evaluates a
-// list literal right to left, the effects are sequenced explicitly here.
+// Differential test against basics.ml. Where OCaml evaluates a list
+// literal right to left, the effects are sequenced explicitly here.
 
 ///|
 using @kernel {type Term, type HolType}

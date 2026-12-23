@@ -2,7 +2,6 @@
 
 ///|
 test "Tutorial/Number_theory verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Tutorial/Number_theory")
   @Number_theory.load()
   @testkit.check_axioms()

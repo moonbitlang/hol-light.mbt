@@ -1,5 +1,4 @@
-// Load-fidelity test for LP_arith/lp_arith.ml: replays tools/ocaml_ref/LP_arith_lp_arith_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for LP_arith/lp_arith.ml.
 
 ///|
 test "LP_arith/lp_arith matches LP_arith/lp_arith.ml" {

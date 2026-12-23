@@ -2,7 +2,6 @@
 
 ///|
 test "100/quartic verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/quartic")
   @quartic.load()
   @testkit.check_axioms()

@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Minisat/sat_tools.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py solvers/minisat/sat_tools`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- solvers/minisat/sat_tools`.
 
 ///|
 pub let theory_interface : String =

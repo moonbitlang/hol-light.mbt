@@ -1,5 +1,4 @@
-// Load-fidelity test for Tutorial/HOL_basics.ml: replays tools/ocaml_ref/Tutorial_HOL_basics_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Tutorial/HOL_basics.ml.
 
 ///|
 test "Tutorial/HOL_basics matches Tutorial/HOL_basics.ml" {

@@ -2,7 +2,6 @@
 
 ///|
 test "Rqe/work_thms verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Rqe/work_thms")
   @work_thms.load()
   @testkit.check_axioms()

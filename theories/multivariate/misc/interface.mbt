@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Multivariate/misc.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/multivariate/misc`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/multivariate/misc`.
 
 ///|
 pub let theory_interface : String =

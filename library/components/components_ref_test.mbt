@@ -2,7 +2,6 @@
 
 ///|
 test "Library/components verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/components")
   @components.load()
   @testkit.check_axioms()

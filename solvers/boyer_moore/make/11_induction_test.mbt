@@ -1,6 +1,4 @@
-// Boyer_Moore/induction.ml in its directory's load order: the test block of
-// boyer_moore/induction/induction_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Boyer_Moore_induction_ref.expected).
+// Check Boyer_Moore/induction.ml against the recorded output in its directory's load order.
 
 ///|
 test "Boyer_Moore/induction matches Boyer_Moore/induction.ml" {

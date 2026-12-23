@@ -1,7 +1,4 @@
 // Differential test against OCaml's Num library and HOL Light's lib.ml.
-//
-// Replays tools/ocaml_ref/num_ref.ml; the expected output comes from
-// `tools/ocaml_ref/run.sh num_ref.ml`. Keep the two files in sync.
 
 ///|
 priv struct Log {
@@ -432,7 +429,7 @@ test "int64_of_num" {
 }
 
 ///|
-/// Bit-exact `float_of_num` results from OCaml (tools/ocaml_ref/float_ref.ml).
+/// Bit-exact `float_of_num` results from OCaml.
 test "float_of_num matches OCaml bit for bit" {
   let n = @num.num_of_int
   let check = (name : String, x : @num.Num, bits : UInt64) => {

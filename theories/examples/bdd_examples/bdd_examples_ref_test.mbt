@@ -1,5 +1,4 @@
-// Load-fidelity test for Examples/bdd_examples.ml: replays tools/ocaml_ref/Examples_bdd_examples_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Examples/bdd_examples.ml.
 
 ///|
 test "Examples/bdd_examples matches Examples/bdd_examples.ml" {

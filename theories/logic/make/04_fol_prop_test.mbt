@@ -2,7 +2,6 @@
 
 ///|
 test "Logic/fol_prop verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Logic/fol_prop")
   @fol_prop.load()
   @testkit.check_axioms()

@@ -82,7 +82,7 @@ let command_replays : Map[String, Array[Replay]] = Map([])
 /// before the run (`None`: not a file then); `outputs` the files it wrote,
 /// by index; file names inside those contents are `<Fi>` too. A command
 /// is answered when its shape and inputs are the same.
-/// tools/ocaml_ref/prelude.ml records them, batch.py writes the calls.
+/// Each calling package registers its recorded runs in `commands.mbt`.
 pub fn replay_command(
   shape : String,
   inputs : Array[String?],

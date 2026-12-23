@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Jordan/float.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/jordan/float`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/jordan/float`.
 
 ///|
 pub let theory_interface : String =

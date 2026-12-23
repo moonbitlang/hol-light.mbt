@@ -2,7 +2,6 @@
 
 ///|
 test "Logic/positive verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Logic/positive")
   @positive.load()
   @testkit.check_axioms()

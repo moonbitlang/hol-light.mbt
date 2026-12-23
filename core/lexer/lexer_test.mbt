@@ -46,8 +46,7 @@ test "legacy universal notation is rejected" {
 
 ///|
 /// The tokens of `s` (bytes outside printable ASCII as \ddd), or the
-/// failure lexing it, as upstream's parser reports it (the cases are
-/// from parse_cases.txt).
+/// failure lexing it, as upstream's parser reports it.
 fn lexed(s : String) -> String {
   let show = (x : String) => {
     let b = StringBuilder()

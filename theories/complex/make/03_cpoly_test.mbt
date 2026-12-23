@@ -2,7 +2,6 @@
 
 ///|
 test "Complex/cpoly verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Complex/cpoly")
   @cpoly.load()
   @testkit.check_axioms()

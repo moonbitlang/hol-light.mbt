@@ -2,7 +2,6 @@
 
 ///|
 test "Minisat/sat_tools verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Minisat/sat_tools")
   @sat_tools.load()
   @testkit.check_axioms()

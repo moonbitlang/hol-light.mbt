@@ -2,7 +2,6 @@
 
 ///|
 test "Library/symmetric_group verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/symmetric_group")
   @symmetric_group.load()
   @testkit.check_axioms()

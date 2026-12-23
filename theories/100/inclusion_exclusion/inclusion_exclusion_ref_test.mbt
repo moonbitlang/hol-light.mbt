@@ -2,7 +2,6 @@
 
 ///|
 test "100/inclusion_exclusion verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/inclusion_exclusion")
   @inclusion_exclusion.load()
   @testkit.check_axioms()

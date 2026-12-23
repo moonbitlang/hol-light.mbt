@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Tutorial/Changing_proof_style.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/tutorial/Changing_proof_style`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/tutorial/Changing_proof_style`.
 
 ///|
 pub let theory_interface : String =

@@ -2,7 +2,6 @@
 
 ///|
 test "EC/ccsm2 verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("EC/ccsm2")
   @ccsm2.load()
   @testkit.check_axioms()

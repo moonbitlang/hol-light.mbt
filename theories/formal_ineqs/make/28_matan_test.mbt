@@ -2,7 +2,6 @@
 
 ///|
 test "Formal_ineqs/trig/matan verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Formal_ineqs/trig/matan")
   @matan.load()
   @testkit.check_axioms()

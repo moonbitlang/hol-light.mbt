@@ -2,7 +2,6 @@
 
 ///|
 test "Ntrie/ntrie verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Ntrie/ntrie")
   @ntrie.load()
   @testkit.check_axioms()

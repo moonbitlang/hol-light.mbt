@@ -1,8 +1,6 @@
-// Load-fidelity and behaviour test for bool.ml: replays
-// tools/ocaml_ref/bool_ref.ml (keep in sync). Besides theorems, it compares
-// the constants/types/definitions, the parse tables and the global counters
-// after loading, which checks that load-time effects happen in upstream's
-// order.
+// Load-fidelity and behaviour test for bool.ml. Besides theorems, it
+// compares the constants, types, definitions, parse tables and counters
+// after loading to check the order of effects.
 
 ///|
 using @testkit {sty, stm, sthm}

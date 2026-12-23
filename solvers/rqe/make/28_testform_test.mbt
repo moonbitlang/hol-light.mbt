@@ -1,6 +1,4 @@
-// Rqe/testform.ml in its directory's load order: the test block of
-// rqe/testform/testform_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_testform_ref.expected).
+// Check Rqe/testform.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/testform matches Rqe/testform.ml" {

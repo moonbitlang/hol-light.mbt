@@ -2,7 +2,6 @@
 
 ///|
 test "Multivariate/transcendentals verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Multivariate/transcendentals")
   @transcendentals.load()
   @testkit.check_axioms()

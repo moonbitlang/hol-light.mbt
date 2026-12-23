@@ -1,6 +1,4 @@
-// Cadical/dimacs.ml in its directory's load order: the test block of
-// cadical/dimacs/dimacs_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Cadical_dimacs_ref.expected).
+// Check Cadical/dimacs.ml against the recorded output in its directory's load order.
 
 ///|
 test "Cadical/dimacs matches Cadical/dimacs.ml" {

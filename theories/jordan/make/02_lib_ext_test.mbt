@@ -1,6 +1,4 @@
-// Jordan/lib_ext.ml in its directory's load order: the test block of
-// jordan/lib_ext/lib_ext_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Jordan_lib_ext_ref.expected).
+// Check Jordan/lib_ext.ml against the recorded output in its directory's load order.
 
 ///|
 test "Jordan/lib_ext matches Jordan/lib_ext.ml" {

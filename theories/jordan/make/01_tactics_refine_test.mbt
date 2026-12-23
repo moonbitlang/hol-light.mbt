@@ -1,6 +1,4 @@
-// Jordan/tactics_refine.ml in its directory's load order: the test block of
-// jordan/tactics_refine/tactics_refine_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Jordan_tactics_refine_ref.expected).
+// Check Jordan/tactics_refine.ml against the recorded output in its directory's load order.
 
 ///|
 test "Jordan/tactics_refine matches Jordan/tactics_refine.ml" {

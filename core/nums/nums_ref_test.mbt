@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for nums.ml: replays
-// tools/ocaml_ref/nums_ref.ml (keep in sync).
+// Load-fidelity and behaviour test for nums.ml.
 
 ///|
 using @testkit {stm, sthm}

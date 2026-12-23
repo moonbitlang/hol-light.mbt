@@ -2,7 +2,6 @@
 
 ///|
 test "Library/words verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/words")
   @words.load()
   @testkit.check_axioms()

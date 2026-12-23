@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Quaternions/qnormalizer.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/quaternions/qnormalizer`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/quaternions/qnormalizer`.
 
 ///|
 pub let theory_interface : String =

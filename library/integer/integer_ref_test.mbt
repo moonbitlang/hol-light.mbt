@@ -2,7 +2,6 @@
 
 ///|
 test "Library/integer verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/integer")
   @integer.load()
   @testkit.check_axioms()

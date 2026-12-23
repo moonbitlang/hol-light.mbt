@@ -2,7 +2,6 @@
 
 ///|
 test "Examples/reduct verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Examples/reduct")
   @reduct.load()
   @testkit.check_axioms()
