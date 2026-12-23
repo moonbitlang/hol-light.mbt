@@ -2,7 +2,6 @@
 
 ///|
 test "Divstep/hull_light verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Divstep/hull_light")
   @hull_light.load()
   @testkit.check_axioms()

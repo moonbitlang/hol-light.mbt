@@ -44,9 +44,7 @@ pub fn load() -> Unit {
 let skipped : Ref[Bool] = Ref::{ val: false, }
 
 ///|
-/// Leave this file's own steps out of what is loaded after this call: a
-/// file that upstream loads without it (tools/ocaml_ref/theory.py,
-/// CHAIN_SKIP).
+/// Skip this file's steps when loading a theory that upstream loads without it.
 pub fn skip_load() -> Unit {
   skipped.val = true
 }

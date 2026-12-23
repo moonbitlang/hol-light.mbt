@@ -1,6 +1,4 @@
-// Formal_ineqs/verifier/m_verifier_build.hl in its directory's load order: the test block of
-// formal_ineqs/verifier/m_verifier_build/m_verifier_build_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Formal_ineqs_verifier_m_verifier_build_ref.expected).
+// Check Formal_ineqs/verifier/m_verifier_build.hl against the recorded output in its directory's load order.
 
 ///|
 test "Formal_ineqs/verifier/m_verifier_build matches Formal_ineqs/verifier/m_verifier_build.ml" {

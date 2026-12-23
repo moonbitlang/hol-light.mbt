@@ -2,7 +2,6 @@
 
 ///|
 test "Multivariate/cross verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Multivariate/cross")
   @cross.load()
   @testkit.check_axioms()

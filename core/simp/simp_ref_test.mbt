@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for simp.ml: replays
-// tools/ocaml_ref/simp_ref.ml (keep in sync).
+// Load-fidelity and behaviour test for simp.ml.
 
 ///|
 using @testkit {stm, sthm}

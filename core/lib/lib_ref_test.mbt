@@ -1,5 +1,5 @@
 // Differential test against lib.ml, including the order in which callbacks
-// are applied. Replays tools/ocaml_ref/lib_ref.ml; keep the two in sync.
+// are applied.
 
 ///|
 priv struct Rec {

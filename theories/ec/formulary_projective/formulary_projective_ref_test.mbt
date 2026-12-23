@@ -2,7 +2,6 @@
 
 ///|
 test "EC/formulary_projective verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("EC/formulary_projective")
   @formulary_projective.load()
   @testkit.check_axioms()

@@ -2,7 +2,6 @@
 
 ///|
 test "Arithmetic/derived verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Arithmetic/derived")
   @derived.load()
   @testkit.check_axioms()

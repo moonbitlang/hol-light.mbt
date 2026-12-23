@@ -2,7 +2,6 @@
 
 ///|
 test "100/pnt verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/pnt")
   @pnt.load()
   @testkit.check_axioms()

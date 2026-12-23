@@ -2,7 +2,6 @@
 
 ///|
 test "100/feuerbach verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/feuerbach")
   @feuerbach.load()
   @testkit.check_axioms()

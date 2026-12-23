@@ -1,6 +1,4 @@
-// Complex/complex_grobner.ml in its directory's load order: the test block of
-// complex/complex_grobner/complex_grobner_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Complex_complex_grobner_ref.expected).
+// Check Complex/complex_grobner.ml against the recorded output in its directory's load order.
 
 ///|
 test "Complex/complex_grobner matches Complex/complex_grobner.ml" {

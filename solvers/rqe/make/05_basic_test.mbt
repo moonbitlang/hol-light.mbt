@@ -2,7 +2,6 @@
 
 ///|
 test "Rqe/basic verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Rqe/basic")
   @basic.load()
   @testkit.check_axioms()

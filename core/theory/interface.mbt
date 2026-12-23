@@ -116,11 +116,15 @@ pub fn export_theory_interface(theory : String) -> String {
 /// Try to fast-load this theory from its registered `.holi` interface.
 /// Returns `true` on a hit (having imported all declarations, populated
 /// `self`, restored derived HOL Light state stores, and executed `run_hooks`),
-/// or `false` on a miss (or when `force_prove` is set for this theory).
+/// or `false` if fast-loading is disabled, `force_prove` is set for this theory,
+/// or no interface is registered.
 pub fn Store::try_fast_load(
   self : Store,
   run_hooks : () -> Unit raise?,
 ) -> Bool raise {
+  if !fast_load.val {
+    return false
+  }
   if force_prove_set.contains(self.theory) {
     return false
   }

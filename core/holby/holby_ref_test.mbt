@@ -1,5 +1,4 @@
-// Load-fidelity test for Examples/holby.ml: replays tools/ocaml_ref/Examples_holby_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Examples/holby.ml.
 
 ///|
 using @testkit {stm, sthm}

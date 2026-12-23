@@ -2,7 +2,6 @@
 
 ///|
 test "Quaternions/quaternion verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Quaternions/quaternion")
   @quaternion.load()
   @testkit.check_axioms()

@@ -1,5 +1,4 @@
-// Load-fidelity test for EC/computegroup.ml: replays tools/ocaml_ref/EC_computegroup_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for EC/computegroup.ml.
 
 ///|
 test "EC/computegroup matches EC/computegroup.ml" {

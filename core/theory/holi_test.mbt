@@ -181,6 +181,8 @@ test "holi round-trip: types, terms, numerals, shadowing, polymorphism, and stat
   let s2 = @theory.store("Test/holi_dst")
   s2.mark_proof_start()
   @theory.register_interface("Test/holi_dst", import_src)
+  @theory.fast_load.val = false
+  assert_false(s2.try_fast_load(() => ()))
   @theory.fast_load.val = true
   let hit = s2.try_fast_load(() => ())
   assert_eq(hit, true)

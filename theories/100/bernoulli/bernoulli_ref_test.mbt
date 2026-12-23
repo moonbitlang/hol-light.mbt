@@ -2,7 +2,6 @@
 
 ///|
 test "100/bernoulli verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/bernoulli")
   @bernoulli.load()
   @testkit.check_axioms()

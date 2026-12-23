@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for IEEE/ieee.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/ieee/ieee`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/ieee/ieee`.
 
 ///|
 pub let theory_interface : String =

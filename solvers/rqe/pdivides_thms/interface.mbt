@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Rqe/pdivides_thms.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py solvers/rqe/pdivides_thms`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- solvers/rqe/pdivides_thms`.
 
 ///|
 pub let theory_interface : String =

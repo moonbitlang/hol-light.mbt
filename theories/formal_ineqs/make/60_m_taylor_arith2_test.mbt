@@ -1,6 +1,4 @@
-// Formal_ineqs/taylor/m_taylor_arith2.hl in its directory's load order: the test block of
-// formal_ineqs/taylor/m_taylor_arith2/m_taylor_arith2_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Formal_ineqs_taylor_m_taylor_arith2_ref.expected).
+// Check Formal_ineqs/taylor/m_taylor_arith2.hl against the recorded output in its directory's load order.
 
 ///|
 test "Formal_ineqs/taylor/m_taylor_arith2 matches Formal_ineqs/taylor/m_taylor_arith2.ml" {

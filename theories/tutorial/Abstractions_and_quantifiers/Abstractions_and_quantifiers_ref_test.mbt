@@ -2,7 +2,6 @@
 
 ///|
 test "Tutorial/Abstractions_and_quantifiers verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Tutorial/Abstractions_and_quantifiers")
   @Abstractions_and_quantifiers.load()
   @testkit.check_axioms()

@@ -2,7 +2,6 @@
 
 ///|
 test "Autoformalization/three_squares verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Autoformalization/three_squares")
   @three_squares.load()
   @testkit.check_axioms()

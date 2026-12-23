@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Library/integer.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py library/integer`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- library/integer`.
 
 ///|
 pub let theory_interface : String =

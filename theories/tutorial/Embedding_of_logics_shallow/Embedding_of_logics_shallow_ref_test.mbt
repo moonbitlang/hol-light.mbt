@@ -2,7 +2,6 @@
 
 ///|
 test "Tutorial/Embedding_of_logics_shallow verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Tutorial/Embedding_of_logics_shallow")
   @Embedding_of_logics_shallow.load()
   @testkit.check_axioms()

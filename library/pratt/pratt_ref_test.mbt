@@ -2,7 +2,6 @@
 
 ///|
 test "Library/pratt verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/pratt")
   @pratt.load()
   @testkit.check_axioms()

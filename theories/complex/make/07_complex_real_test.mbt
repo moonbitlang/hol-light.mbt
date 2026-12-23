@@ -1,6 +1,4 @@
-// Complex/complex_real.ml in its directory's load order: the test block of
-// complex/complex_real/complex_real_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Complex_complex_real_ref.expected).
+// Check Complex/complex_real.ml against the recorded output in its directory's load order.
 
 ///|
 test "Complex/complex_real matches Complex/complex_real.ml" {

@@ -1,6 +1,4 @@
-// Formal_ineqs/informal/informal_interval.hl in its directory's load order: the test block of
-// formal_ineqs/informal/informal_interval/informal_interval_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Formal_ineqs_informal_informal_interval_ref.expected).
+// Check Formal_ineqs/informal/informal_interval.hl against the recorded output in its directory's load order.
 
 ///|
 test "Formal_ineqs/informal/informal_interval matches Formal_ineqs/informal/informal_interval.ml" {

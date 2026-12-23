@@ -1,6 +1,4 @@
-// Rqe/rqe_lib.ml in its directory's load order: the test block of
-// rqe/rqe_lib/rqe_lib_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_rqe_lib_ref.expected).
+// Check Rqe/rqe_lib.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/rqe_lib matches Rqe/rqe_lib.ml" {

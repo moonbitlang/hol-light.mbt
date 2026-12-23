@@ -2,7 +2,6 @@
 
 ///|
 test "RichterHilbertAxiomGeometry/readable verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("RichterHilbertAxiomGeometry/readable")
   @readable.load()
   @testkit.check_axioms()

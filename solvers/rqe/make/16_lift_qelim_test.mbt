@@ -2,7 +2,6 @@
 
 ///|
 test "Rqe/lift_qelim verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Rqe/lift_qelim")
   @lift_qelim.load()
   @testkit.check_axioms()

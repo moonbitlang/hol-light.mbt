@@ -2,7 +2,6 @@
 
 ///|
 test "Permutation/permutation verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Permutation/permutation")
   @permutation.load()
   @testkit.check_axioms()

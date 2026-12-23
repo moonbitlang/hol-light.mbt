@@ -2,7 +2,6 @@
 
 ///|
 test "Rqe/matinsert_thms verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Rqe/matinsert_thms")
   @matinsert_thms.load()
   @testkit.check_axioms()

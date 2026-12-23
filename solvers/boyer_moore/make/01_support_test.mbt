@@ -1,6 +1,4 @@
-// Boyer_Moore/support.ml in its directory's load order: the test block of
-// boyer_moore/support/support_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Boyer_Moore_support_ref.expected).
+// Check Boyer_Moore/support.ml against the recorded output in its directory's load order.
 
 ///|
 test "Boyer_Moore/support matches Boyer_Moore/support.ml" {

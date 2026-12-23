@@ -2,7 +2,6 @@
 
 ///|
 test "EC/edwards verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("EC/edwards")
   @edwards.load()
   @testkit.check_axioms()

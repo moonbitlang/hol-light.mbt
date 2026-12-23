@@ -1,6 +1,4 @@
-// Formal_ineqs/arith_options.hl in its directory's load order: the test block of
-// formal_ineqs/arith_options/arith_options_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Formal_ineqs_arith_options_ref.expected).
+// Check Formal_ineqs/arith_options.hl against the recorded output in its directory's load order.
 
 ///|
 test "Formal_ineqs/arith_options matches Formal_ineqs/arith_options.ml" {

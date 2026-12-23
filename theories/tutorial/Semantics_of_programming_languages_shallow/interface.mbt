@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Tutorial/Semantics_of_programming_languages_shallow.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/tutorial/Semantics_of_programming_languages_shallow`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/tutorial/Semantics_of_programming_languages_shallow`.
 
 ///|
 pub let theory_interface : String =

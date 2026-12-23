@@ -1,5 +1,4 @@
-// Load-fidelity test for Tutorial/Custom_inference_rules.ml: replays tools/ocaml_ref/Tutorial_Custom_inference_rules_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Tutorial/Custom_inference_rules.ml.
 
 ///|
 test "Tutorial/Custom_inference_rules matches Tutorial/Custom_inference_rules.ml" {

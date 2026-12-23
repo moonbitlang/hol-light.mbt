@@ -2,7 +2,6 @@
 
 ///|
 test "100/friendship verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/friendship")
   @friendship.load()
   @testkit.check_axioms()

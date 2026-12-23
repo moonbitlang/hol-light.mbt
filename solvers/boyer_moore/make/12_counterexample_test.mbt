@@ -1,6 +1,4 @@
-// Boyer_Moore/counterexample.ml in its directory's load order: the test block of
-// boyer_moore/counterexample/counterexample_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Boyer_Moore_counterexample_ref.expected).
+// Check Boyer_Moore/counterexample.ml against the recorded output in its directory's load order.
 
 ///|
 test "Boyer_Moore/counterexample matches Boyer_Moore/counterexample.ml" {

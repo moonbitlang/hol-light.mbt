@@ -1,6 +1,4 @@
-// Rqe/pdivides.ml in its directory's load order: the test block of
-// rqe/pdivides/pdivides_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_pdivides_ref.expected).
+// Check Rqe/pdivides.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/pdivides matches Rqe/pdivides.ml" {

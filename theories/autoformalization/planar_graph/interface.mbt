@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Autoformalization/planar_graph.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/autoformalization/planar_graph`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/autoformalization/planar_graph`.
 
 ///|
 pub let theory_interface : String =

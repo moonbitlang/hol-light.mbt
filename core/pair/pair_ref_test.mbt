@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for pair.ml: replays
-// tools/ocaml_ref/pair_ref.ml (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity and behaviour test for pair.ml.
 
 ///|
 using @testkit {stm, sthm}

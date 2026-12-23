@@ -2,7 +2,6 @@
 
 ///|
 test "Tutorial/Sets_and_functions verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Tutorial/Sets_and_functions")
   @Sets_and_functions.load()
   @testkit.check_axioms()

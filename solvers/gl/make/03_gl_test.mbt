@@ -2,7 +2,6 @@
 
 ///|
 test "GL/gl verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("GL/gl")
   @gl.load()
   @testkit.check_axioms()
