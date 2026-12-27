@@ -139,11 +139,11 @@ fn step_6() -> Unit raise {
   let t12 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("interval_arith")])), t11), @calc_rat.real_arith_tac)
   let interval_pos = @tactics.prove(@term_syntax.parse_term("interval_arith((x : Real), (float_num(false, (n : Num), (e : Num)), (f : Real))) → x <= f && real_of_num(0) <= float_num(false, n, e)"), t12)
   let two_pi_list = @list.from_iter((two_pi_array()).iter())
-  let ths1 = @lib.map(fn(x13 : (@kernel.Thm, @kernel.Thm, (@kernel.Term, @kernel.Term))) -> @list.List[@kernel.Thm] raise {
+  let ths1 = two_pi_list.map(fn(x13 : (@kernel.Thm, @kernel.Thm, (@kernel.Term, @kernel.Term))) -> @list.List[@kernel.Thm] raise {
     let (th, _, _) = x13
     @bool.conjuncts_rule(@drule.match_mp(interval_pos)(th))
-  }, two_pi_list)
-  let (list1, list2) = @lib.unzip(@lib.map(@misc_functions.pair_of_list, ths1))
+  })
+  let (list1, list2) = @lib.unzip(ths1.map(@misc_functions.pair_of_list))
   let t14 = FixedArray::from_array((list2).to_array())
   let (two_pi_high, two_pi_low) = (FixedArray::from_array((list1).to_array()), t14)
   two_pi_high_c.set(two_pi_high)

@@ -1038,11 +1038,11 @@ fn step_41() -> Unit raise {
     (fn(x684 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       let (_, w) = x684
       let t687 = @term_syntax.parse_term("real_div")
-      @simp.rewrite_tac(@lib.map(fn(x686 : @kernel.Term) -> @kernel.Thm raise {
-        @calc_rat.real_poly_conv(@kernel.rand(x686))
-      }, @basics.find_terms(fn(x689 : @kernel.Term) -> Bool {
+      @simp.rewrite_tac(@basics.find_terms(fn(x689 : @kernel.Term) -> Bool {
         ((x688 : @kernel.Term) => @basics.is_binop(t687, x688))(x689)
-      }, w)))
+      }, w).map(fn(x686 : @kernel.Term) -> @kernel.Thm raise {
+        @calc_rat.real_poly_conv(@kernel.rand(x686))
+      }))
     })(x690)(x690)
   }), t691)
   let raw = @tactics.prove(@term_syntax.parse_term("∀ n : Num, (-real_of_num(3) * pow(real_of_num(n), 2) - real_of_num(3) * real_of_num(n) - pow(real_of_num(n), 3) - real_of_num(1)) * aa(n) + ((real_of_num(34) * pow(real_of_num(n), 3) + (real_of_num(153) * pow(real_of_num(n), 2) + (real_of_num(231) * real_of_num(n) + real_of_num(117)))) * aa(n + 1) + (pow(-real_of_num(n), 3) - real_of_num(6) * pow(real_of_num(n), 2) - real_of_num(12) * real_of_num(n) - real_of_num(8)) * aa(n + 2)) == real_of_num(0)"), t692)
@@ -2390,10 +2390,10 @@ fn step_108() -> Unit raise {
 /// `nz_for`
 pub fn nz_for(x1259 : @kernel.Term) -> @list.List[@kernel.Thm] raise {
   let t = x1259
-  @lib.map(fn(x1260 : @kernel.Term) -> @kernel.Thm raise {
+  denom_factors(t, @list.List([])).map(fn(x1260 : @kernel.Term) -> @kernel.Thm raise {
     let f = x1260
     @bool.mp(prove_factor_nz_imp(f), thm_store.get("hyp_thm"))
-  }, denom_factors(t, @list.List([])))
+  })
 }
 
 ///|
@@ -2467,7 +2467,7 @@ fn step_114() -> Unit raise {
   let t1282 = apery_lift_recurrence(@simp.rewrite_rule(thm_store.get_list("idx_norm"))(t1272))
   let t1269 = @term_syntax.parse_term("(k : Num)")
   let t1270 = @bool.specl(@list.List([@term_syntax.parse_term("(n : Num) + 2"), t1269]), thm_store.get("V_SN2"))
-  thm_store.set_list("apery_recurrences", @lib.map(@bool.undisch, @list.List([apery_lift_recurrence(@simp.rewrite_rule(thm_store.get_list("idx_norm"))(t1270)), t1282, t1281, t1280, t1279, t1278])))
+  thm_store.set_list("apery_recurrences", @list.List([apery_lift_recurrence(@simp.rewrite_rule(thm_store.get_list("idx_norm"))(t1270)), t1282, t1281, t1280, t1279, t1278]).map(@bool.undisch))
 }
 
 ///|
@@ -2635,7 +2635,7 @@ pub fn apery_vec_sub(x1300 : @list.List[@kernel.Term], x1301 : @list.List[@kerne
 /// `apery_vec_neg`
 pub fn apery_vec_neg(x1302 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
   let xs_2 = x1302
-  @lib.map(apery_neg, xs_2)
+  xs_2.map(apery_neg)
 }
 
 ///|
@@ -2643,7 +2643,7 @@ pub fn apery_vec_neg(x1302 : @list.List[@kernel.Term]) -> @list.List[@kernel.Ter
 pub fn apery_vec_scale(x1303 : @kernel.Term, x1304 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
   let c = x1303
   let xs_3 = x1304
-  @lib.map((x1305 : @kernel.Term) => apery_mul(c, x1305), xs_3)
+  xs_3.map((x1305 : @kernel.Term) => apery_mul(c, x1305))
 }
 
 ///|
@@ -2651,14 +2651,14 @@ pub fn apery_vec_scale(x1303 : @kernel.Term, x1304 : @list.List[@kernel.Term]) -
 pub fn apery_linearize(x1306 : @kernel.Term) -> @list.List[@kernel.Term] raise {
   let tm = x1306
   if @lib.mem(tm, apery_atoms()) {
-    @lib.map(fn(x1307 : @kernel.Term) -> @kernel.Term {
+    apery_atoms().map(fn(x1307 : @kernel.Term) -> @kernel.Term {
       let a = x1307
       if (tm == a) {
         apery_one()
       } else {
         apery_zero()
       }
-    }, apery_atoms()).prepend(apery_zero())
+    }).prepend(apery_zero())
   } else {
     if !apery_has_atom(tm) {
       @list.List([tm, apery_zero(), apery_zero(), apery_zero()])
@@ -2723,7 +2723,7 @@ pub fn apery_unfold_coeff(x1310 : @kernel.Term) -> @kernel.Thm raise {
 /// `apery_normalize_denoms`
 pub fn apery_normalize_denoms(x1311 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x1311
-  @simp.rewrite_conv(@lib.map(@calc_rat.real_poly_conv, denom_factors(tm, @list.List([]))))(tm)
+  @simp.rewrite_conv(denom_factors(tm, @list.List([])).map(@calc_rat.real_poly_conv))(tm)
 }
 
 ///|
@@ -2737,10 +2737,10 @@ pub fn apery_normalize_coeff(x1312 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// apery_normalized_coeffs
 fn step_121() -> Unit raise {
-  apery_normalized_coeffs_c.set(@lib.map(fn(x1313 : @kernel.Term) -> @kernel.Term raise {
+  apery_normalized_coeffs_c.set(apery_coeffs().map(fn(x1313 : @kernel.Term) -> @kernel.Term raise {
     let tm = x1313
     @equal.rhs(@kernel.concl(apery_normalize_coeff(tm)))
-  }, apery_coeffs()))
+  }))
 }
 
 ///|
@@ -2766,18 +2766,18 @@ pub fn apery_rational_summands(x1314 : @kernel.Term) -> @list.List[@kernel.Term]
     } else {
       if is_binop_op(sub_tm(), tm) {
         let (l_1, r_1) = @basics.dest_binop(sub_tm(), tm)
-        let t1316 = @lib.map(apery_neg, apery_rational_summands(r_1))
+        let t1316 = apery_rational_summands(r_1).map(apery_neg)
         apery_rational_summands(l_1).concat(t1316)
       } else {
         if (@kernel.is_comb(tm) && (@kernel.rator(tm) == neg_tm())) {
-          @lib.map(apery_neg, apery_rational_summands(@kernel.rand(tm)))
+          apery_rational_summands(@kernel.rand(tm)).map(apery_neg)
         } else {
           if is_binop_op(mul_tm(), tm) {
             let (l_2, r_2) = @basics.dest_binop(mul_tm(), tm)
-            @lib.flat(@lib.map(fn(x1317 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+            @lib.flat(apery_rational_summands(l_2).map(fn(x1317 : @kernel.Term) -> @list.List[@kernel.Term] raise {
               let x = x1317
-              @lib.map((x1318 : @kernel.Term) => apery_mul(x, x1318), apery_rational_summands(r_2))
-            }, apery_rational_summands(l_2)))
+              apery_rational_summands(r_2).map((x1318 : @kernel.Term) => apery_mul(x, x1318))
+            }))
           } else {
             @list.List([tm])
           }
@@ -2837,10 +2837,10 @@ pub fn apery_abstract_identity(x1324 : @list.List[@kernel.Term], x1325 : @kernel
     let t = x1326
     ((t != apery_zero()) && (t != apery_one()))
   }, @lib.setify(leaves))
-  let vars = @lib.map(fn(x1327 : @kernel.Term) -> @kernel.Term {
+  let vars = leaves_1.map(fn(x1327 : @kernel.Term) -> @kernel.Term {
     let t_1 = x1327
     @basics.genvar(@kernel.type_of(t_1))
-  }, leaves_1)
+  })
   let abstract_ = @lib.map2(fn(x1328 : @kernel.Term, x1329 : @kernel.Term) -> (@kernel.Term, @kernel.Term) {
     let t_2 = x1328
     let v = x1329
@@ -2859,12 +2859,12 @@ pub fn apery_abstract_identity(x1324 : @list.List[@kernel.Term], x1325 : @kernel
 /// `apery_make_raw`
 pub fn apery_make_raw(x1333 : @list.List[@kernel.Term]) -> @list.List[(@kernel.Thm, @kernel.Term, @kernel.Term)] raise {
   let terms = x1333
-  @lib.map(fn(x1334 : @kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Term) raise {
+  terms.map(fn(x1334 : @kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Term) raise {
     let tm = x1334
     let th = rationalize_conv(nz_for(tm), tm)
     let (num, den) = dest_div(@equal.rhs(@kernel.concl(th)))
     (th, num, den)
-  }, terms)
+  })
 }
 
 ///|
@@ -2894,10 +2894,10 @@ pub fn apery_prove_poly_eq(x1337 : @kernel.Term, x1338 : @kernel.Term) -> @kerne
 /// `apery_prove_nz_product`
 pub fn apery_prove_nz_product(x1340 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x1340
-  let nz = @lib.map(fn(x1341 : @kernel.Term) -> @kernel.Thm raise {
+  let nz = factor_collect(tm, @list.List([])).map(fn(x1341 : @kernel.Term) -> @kernel.Thm raise {
     let f = x1341
     @bool.mp(prove_factor_nz_imp(f), thm_store.get("hyp_thm"))
-  }, factor_collect(tm, @list.List([])))
+  })
   prove_nz(nz, tm)
 }
 
@@ -2963,12 +2963,12 @@ fn step_126() -> Unit raise {
 /// `apery_scale_fractions`
 pub fn[TA] apery_scale_fractions(x1349 : @list.List[(@kernel.Term, @kernel.Term, @kernel.Term, TA)]) -> @list.List[@kernel.Thm] raise {
   let reduced = x1349
-  @lib.map(fn(x1350 : (@kernel.Term, @kernel.Term, @kernel.Term, TA)) -> @kernel.Thm raise {
+  reduced.map(fn(x1350 : (@kernel.Term, @kernel.Term, @kernel.Term, TA)) -> @kernel.Thm raise {
     let (num, den, cofactor, _) = x1350
     let decomp = @kernel.trans(thm_store.get("apery_bigd_poly"), @equal.sym(@calc_rat.real_poly_conv(@basics.mk_binop(mul_tm(), cofactor, den))))
     let t1351 = @bool.conj(apery_prove_nz_product(den), decomp)
     @drule.match_mp(@bool.specl(@list.List([den, apery_bigd(), cofactor, num]), thm_store.get("APERY_RAT_SCALE")))(t1351)
-  }, reduced)
+  })
 }
 
 ///|
@@ -2998,10 +2998,10 @@ pub fn apery_prove_coefficient(x1355 : @kernel.Term, x1356 : @list.List[(@kernel
   let reductions = apery_reduce_fractions(apery_make_raw(summands), reduced)
   let reduced_th = @kernel.trans(collected, apery_sum_theorems(reductions))
   let t1359 = apery_scale_fractions(reduced)
-  let scaled = apery_scale_sum(@lib.map(fn(x1358 : (@kernel.Term, @kernel.Term, @kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+  let scaled = apery_scale_sum(reduced.map(fn(x1358 : (@kernel.Term, @kernel.Term, @kernel.Term, @kernel.Term)) -> @kernel.Term raise {
     let (num, den, _, _) = x1358
     @basics.mk_binop(div_tm(), num, den)
-  }, reduced), t1359)
+  }), t1359)
   let scaled_zero = @kernel.trans(scaled, @calc_rat.real_poly_conv(@equal.rhs(@kernel.concl(scaled))))
   let coeff_scaled = @equal.ap_term(@kernel.mk_comb(mul_tm(), apery_bigd()), reduced_th)
   let t1360 = @equal.sym(@bool.spec(apery_bigd(), @calc_int.thm("REAL_MUL_RZERO")))
@@ -3469,10 +3469,10 @@ fn step_146() -> Unit raise {
     let t1600 = @bool.mk_neg(@basics.mk_eq(f, @term_syntax.parse_term("real_of_num(0)")))
     @tactics.prove(@bool.mk_imp(@term_syntax.parse_term("3 <= (n : Num)"), t1600), t1601)
   }
-  let nz3 = @lib.map(fn(x1602 : @kernel.Term) -> @kernel.Thm raise {
+  let nz3 = dfs.map(fn(x1602 : @kernel.Term) -> @kernel.Thm raise {
     let f_1 = x1602
     @bool.mp(prove_nz_3(f_1), hyp3)
-  }, dfs)
+  })
   let t1603 = prove_rat_eq(nz3, @basics.mk_eq(bracket_unf, @term_syntax.parse_term("real_of_num(0)")))
   thm_store.set("QFLAT_N1_BRACKET", @bool.disch(@term_syntax.parse_term("3 <= (n : Num)"), t1603))
 }
@@ -4121,10 +4121,10 @@ fn step_188() -> Unit raise {
       @bool.mp(th, @tactics.prove(@basics.dest_imp(@kernel.concl(th)).0, @int.arith_tac))
     }
   }
-  thm_store.set_list("supp_rules", @lib.map(fn(x1651 : (Int64, Int64)) -> @kernel.Thm raise {
+  thm_store.set_list("supp_rules", @list.List([(1L, 2L), (1L, 3L), (1L, 4L), (1L, 5L), (2L, 3L), (2L, 4L), (2L, 5L), (3L, 4L), (3L, 5L), (4L, 5L)]).map(fn(x1651 : (Int64, Int64)) -> @kernel.Thm raise {
     let (i_1, t_1) = x1651
     mk_supp(i_1)(t_1)
-  }, @list.List([(1L, 2L), (1L, 3L), (1L, 4L), (1L, 5L), (2L, 3L), (2L, 4L), (2L, 5L), (3L, 4L), (3L, 5L), (4L, 5L)])))
+  }))
 }
 
 ///|
@@ -4313,7 +4313,7 @@ fn step_198() -> Unit raise {
     (fn(x1710 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       let (_, w) = x1710
       let dfs = denom_factors(w, @list.List([]))
-      let nz = @lib.map(prove_pnz, dfs)
+      let nz = dfs.map(prove_pnz)
       let t1713 = @kernel.assume_rule(@term_syntax.parse_term("1 <= (p : Num)"))
       let t1712 = prove_rat_eq(nz, w)
       @tactics.accept_tac(@bool.mp(@bool.disch(@term_syntax.parse_term("1 <= (p : Num)"), t1712), t1713))

@@ -10,8 +10,7 @@ fn step_1() -> Unit {
     fn(x2 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x2
       let rawcls = @basics.conjuncts(tm)
-      let spcls = @lib.map(
-        fn(x5 : @kernel.Term) -> @kernel.Term {
+      let spcls = rawcls.map(fn(x5 : @kernel.Term) -> @kernel.Term {
           (fn(
             x3 : (@list.List[@kernel.Term], @kernel.Term),
           ) -> @kernel.Term {
@@ -23,11 +22,8 @@ fn step_1() -> Unit {
               @basics.strip_forall(x4)
             })(x5),
           )
-        },
-        rawcls,
-      )
-      let lpats = @lib.map(
-        fn(
+        })
+      let lpats = spcls.map(fn(
           x7 : @kernel.Term,
         ) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
           (fn(
@@ -35,9 +31,7 @@ fn step_1() -> Unit {
           ) -> (@kernel.Term, @list.List[@kernel.Term]) {
             @basics.strip_comb(x6)
           })(@equal.lhand(x7))
-        },
-        spcls,
-      )
+        })
       let ufns = @lib.itlist(
         fn(
           x11 : (@kernel.Term, @list.List[@kernel.Term]),
@@ -96,13 +90,10 @@ fn step_1() -> Unit {
           })(x22),
         )
       }
-      let t26 = @lib.map(
-        fn(x25 : @kernel.Term) -> (String, @kernel.Term) raise {
+      let t26 = axcls.map(fn(x25 : @kernel.Term) -> (String, @kernel.Term) raise {
           let t = x25
           (f(t), t)
-        },
-        axcls,
-      )
+        })
       let findax : (String) -> @kernel.Term raise = fn(
         x27 : String,
       ) -> @kernel.Term raise {
@@ -114,8 +105,7 @@ fn step_1() -> Unit {
           }
         })(x27)(t26)
       }
-      let raxs = @lib.map(
-        fn(
+      let raxs = lpats.map(fn(
           x35 : (@kernel.Term, @list.List[@kernel.Term]),
         ) -> @kernel.Term raise {
           (fn(x33 : @list.List[@kernel.Term]) -> @kernel.Term raise {
@@ -137,11 +127,8 @@ fn step_1() -> Unit {
               x34.1
             })(x35),
           )
-        },
-        lpats,
-      )
-      let axfns = @lib.map(
-        fn(x41 : @kernel.Term) -> @kernel.Term raise {
+        })
+      let axfns = raxs.map(fn(x41 : @kernel.Term) -> @kernel.Term raise {
           (fn(
             x39 : (@list.List[@kernel.Term], @kernel.Term),
           ) -> @kernel.Term raise {
@@ -163,32 +150,24 @@ fn step_1() -> Unit {
               @basics.strip_forall(x40)
             })(x41),
           )
-        },
-        raxs,
-      )
-      let urfns = @lib.map(
-        fn(x42 : @kernel.Term) -> @kernel.Term raise {
+        })
+      let urfns = exvs.map(fn(x42 : @kernel.Term) -> @kernel.Term raise {
           let v = x42
           @lib.assocd(
             v,
             @lib.setify(
               @lib.zip(
                 axfns,
-                @lib.map(
-                  fn(
+                lpats.map(fn(
                     x43 : (@kernel.Term, @list.List[@kernel.Term]),
                   ) -> @kernel.Term {
                     x43.0
-                  },
-                  lpats,
-                ),
+                  }),
               ),
             ),
             v,
           )
-        },
-        exvs,
-      )
+        })
       let axtm = @bool.list_mk_exists(exvs, @bool.list_mk_conj(raxs))
       let urtm = @bool.list_mk_exists(urfns, tm)
       let insts = @drule.term_match(@list.List([]), axtm, urtm)
@@ -196,8 +175,7 @@ fn step_1() -> Unit {
       let (ixvs, ixbody) = @basics.strip_exists(@kernel.concl(ixth))
       let ixtm = @basics.subst(@lib.zip(urfns, ixvs), ixbody)
       let ixths = @bool.conjuncts_rule(@kernel.assume_rule(ixtm))
-      let rixths = @lib.map(
-        fn(x44 : @kernel.Term) -> @kernel.Thm raise {
+      let rixths = rawcls.map(fn(x44 : @kernel.Term) -> @kernel.Thm raise {
           let t_1 = x44
           @lib.find(
             fn(x48 : @kernel.Thm) -> Bool {
@@ -211,9 +189,7 @@ fn step_1() -> Unit {
             },
             ixths,
           )
-        },
-        rawcls,
-      )
+        })
       let rixth = @lib.itlist(
         @bool.simple_exists,
         ufns,
@@ -246,18 +222,15 @@ fn step_1() -> Unit {
     let ax_1 = x51
     fn(x52 : @kernel.Term) -> @kernel.Thm raise {
       let tm_1 = x52
-      let ths = @lib.map(canonize, @basics.conjuncts(tm_1))
+      let ths = @basics.conjuncts(tm_1).map(canonize)
       let atm = @bool.list_mk_conj(
-        @lib.map(
-          fn(x54 : @kernel.Thm) -> @kernel.Term raise {
+        ths.map(fn(x54 : @kernel.Thm) -> @kernel.Term raise {
             @lib.hd(
               (fn(x53 : @kernel.Thm) -> @list.List[@kernel.Term] {
                 @kernel.hyp(x53)
               })(x54),
             )
-          },
-          ths,
-        ),
+          }),
       )
       let aths = @bool.conjuncts_rule(@kernel.assume_rule(atm))
       let rth = @lib.end_itlist(
@@ -313,8 +286,7 @@ fn step_1() -> Unit {
         if args_1 == args_p {
           acc
         } else {
-          let gvs = @lib.map(
-            fn(x65 : @kernel.Term) -> @kernel.Term {
+          let gvs = args_1.map(fn(x65 : @kernel.Term) -> @kernel.Term {
               (fn(x63 : @kernel.HolType) -> @kernel.Term {
                 @basics.genvar(x63)
               })(
@@ -322,12 +294,9 @@ fn step_1() -> Unit {
                   @kernel.type_of(x64)
                 })(x65),
               )
-            },
-            args_1,
-          )
+            })
           let t68 = @lib.zip(args_1, gvs)
-          let gvs_p = @lib.map(
-            fn(x69 : @kernel.Term) -> @kernel.Term raise {
+          let gvs_p = args_p.map(fn(x69 : @kernel.Term) -> @kernel.Term raise {
               (fn(
                 x66 : @kernel.Term,
               ) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise) {
@@ -337,9 +306,7 @@ fn step_1() -> Unit {
                   @lib.assoc(x66, x67)
                 }
               })(x69)(t68)
-            },
-            args_p,
-          )
+            })
           let t79 = @kernel.type_of(fn__1)
           let lty = @lib.itlist(
             fn(
@@ -412,8 +379,7 @@ fn step_1() -> Unit {
     fn(x84 : @kernel.Term) -> @kernel.Thm raise {
       let tm_2 = x84
       let rawcls_1 = @basics.conjuncts(tm_2)
-      let spcls_1 = @lib.map(
-        fn(x87 : @kernel.Term) -> @kernel.Term {
+      let spcls_1 = rawcls_1.map(fn(x87 : @kernel.Term) -> @kernel.Term {
           (fn(
             x85 : (@list.List[@kernel.Term], @kernel.Term),
           ) -> @kernel.Term {
@@ -425,11 +391,8 @@ fn step_1() -> Unit {
               @basics.strip_forall(x86)
             })(x87),
           )
-        },
-        rawcls_1,
-      )
-      let lpats_1 = @lib.map(
-        fn(
+        })
+      let lpats_1 = spcls_1.map(fn(
           x89 : @kernel.Term,
         ) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
           (fn(
@@ -437,9 +400,7 @@ fn step_1() -> Unit {
           ) -> (@kernel.Term, @list.List[@kernel.Term]) {
             @basics.strip_comb(x88)
           })(@equal.lhand(x89))
-        },
-        spcls_1,
-      )
+        })
       let ufns_1 = @lib.itlist(
         fn(
           x93 : (@kernel.Term, @list.List[@kernel.Term]),
@@ -464,8 +425,7 @@ fn step_1() -> Unit {
         lpats_1,
         @list.List([]),
       )
-      let uxargs = @lib.map(
-        fn(x97 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+      let uxargs = ufns_1.map(fn(x97 : @kernel.Term) -> @list.List[@kernel.Term] raise {
           (fn(
             x95 : @kernel.Term,
           ) -> ((@list.List[(@kernel.Term, @list.List[@kernel.Term])]) -> @list.List[
@@ -477,9 +437,7 @@ fn step_1() -> Unit {
               @lib.assoc(x95, x96)
             }
           })(x97)(lpats_1)
-        },
-        ufns_1,
-      )
+        })
       let trths = @lib.itlist2(
         fn(
           x98 : @kernel.Term,
@@ -517,10 +475,7 @@ fn step_1() -> Unit {
           let s110 = scrub_def(x108)
           s110(x109)
         },
-        @lib.map(
-          fn(x111 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x111) },
-          trths,
-        ),
+        trths.map(fn(x111 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x111) }),
         fth,
       )
       @bool.prove_hyp(eth_1, @lib.itlist(@bool.simple_choose, evs_1, gth))
@@ -579,8 +534,7 @@ fn step_2() -> Unit {
       } catch {
         Failure(_) => {
           let rawcls = @basics.conjuncts(tm_1)
-          let spcls = @lib.map(
-            fn(x122 : @kernel.Term) -> @kernel.Term {
+          let spcls = rawcls.map(fn(x122 : @kernel.Term) -> @kernel.Term {
               (fn(
                 x120 : (@list.List[@kernel.Term], @kernel.Term),
               ) -> @kernel.Term {
@@ -592,11 +546,8 @@ fn step_2() -> Unit {
                   @basics.strip_forall(x121)
                 })(x122),
               )
-            },
-            rawcls,
-          )
-          let lpats = @lib.map(
-            fn(
+            })
+          let lpats = spcls.map(fn(
               x124 : @kernel.Term,
             ) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
               (fn(
@@ -604,9 +555,7 @@ fn step_2() -> Unit {
               ) -> (@kernel.Term, @list.List[@kernel.Term]) {
                 @basics.strip_comb(x123)
               })(@equal.lhand(x124))
-            },
-            spcls,
-          )
+            })
           let ufns = @lib.itlist(
             fn(
               x128 : (@kernel.Term, @list.List[@kernel.Term]),
@@ -631,13 +580,10 @@ fn step_2() -> Unit {
             lpats,
             @list.List([]),
           )
-          let fvs = @lib.map(
-            fn(x130 : @kernel.Term) -> @list.List[@kernel.Term] {
+          let fvs = rawcls.map(fn(x130 : @kernel.Term) -> @list.List[@kernel.Term] {
               let t = x130
               @lib.subtract(@kernel.frees(t), ufns)
-            },
-            rawcls,
-          )
+            })
           let gcls = @lib.map2(
             (x132 : @list.List[@kernel.Term], x133 : @kernel.Term) => {
               @lib.curry(
@@ -657,14 +603,11 @@ fn step_2() -> Unit {
           let eth = prove_recursive_functions_exist(ax)(t134)
           let (evs, _) = @basics.strip_exists(@kernel.concl(eth))
           let dth = @nums.new_specification(
-            @lib.map(
-              fn(x136 : @kernel.Term) -> String raise {
+            evs.map(fn(x136 : @kernel.Term) -> String raise {
                 (fn(x135 : (String, @kernel.HolType)) -> String { x135.0 })(
                   @kernel.dest_var(x136),
                 )
-              },
-              evs,
-            ),
+              }),
           )(eth)
           let dths = @lib.map2(@bool.specl, fvs, @bool.conjuncts_rule(dth))
           let th_2 = @lib.end_itlist(@bool.conj, dths)

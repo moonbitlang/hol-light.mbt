@@ -140,7 +140,7 @@ fn step_7() -> Unit raise {
 /// `interpsigns_thms`
 pub fn interpsigns_thms(x10 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let interpthm = x10
-  let ret = @lib.map(@equal.beta_rule, @bool.conjuncts_rule(@simp.pure_rewrite_rule(@list.List([thm_store.get("interpsign"), thm_store.get("interpsigns"), @lists.thm("ALL2"), thm_store.get("t0")]))(interpthm)))
+  let ret = @bool.conjuncts_rule(@simp.pure_rewrite_rule(@list.List([thm_store.get("interpsign"), thm_store.get("interpsigns"), @lists.thm("ALL2"), thm_store.get("t0")]))(interpthm)).map(@equal.beta_rule)
   ret
 }
 
@@ -201,7 +201,7 @@ fn step_10() -> Unit raise {
 /// `mk_interpsigns`
 pub fn mk_interpsigns(x16 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let thms = x16
-  let thms_p = @lib.map(@simp.pure_rewrite_rule(@list.List([thm_store.get("interp_sing")])), thms)
+  let thms_p = thms.map(@simp.pure_rewrite_rule(@list.List([thm_store.get("interp_sing")])))
   @lib.end_itlist(fn(x17 : @kernel.Thm, x18 : @kernel.Thm) -> @kernel.Thm raise {
     let t1 = x17
     let t2 = x18
@@ -233,10 +233,10 @@ fn step_12() -> Unit raise {
     let ps = x20
     match ps {
       Empty => @list.List([lxt])
-      More(h, tail=Empty) => @lib.map((x21 : @kernel.Term) => @basics.subst(@list.List([(h, htm)]), x21), @list.List([x_lt_h, x_eq_h, h_lt_x]))
+      More(h, tail=Empty) => @list.List([x_lt_h, x_eq_h, h_lt_x]).map((x21 : @kernel.Term) => @basics.subst(@list.List([(h, htm)]), x21))
       More(h1, tail=More(h2, tail=t)) => {
         let t23 = @lib.tl(make_partition_list_1(t.prepend(h2)))
-        @lib.map((x22 : @kernel.Term) => @basics.subst(@list.List([(h1, h1tm), (h2, h2tm)]), x22), @list.List([x_lt_h1, x_eq_h1, x_h1_h2])).concat(t23)
+        @list.List([x_lt_h1, x_eq_h1, x_h1_h2]).map((x22 : @kernel.Term) => @basics.subst(@list.List([(h1, h1tm), (h2, h2tm)]), x22)).concat(t23)
       }
     }
   }

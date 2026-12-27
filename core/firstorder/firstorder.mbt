@@ -188,7 +188,7 @@ pub fn[TA, TB] concat_map(
 ) -> @list.List[TA] raise {
   let f = x42
   let l = x43
-  @lib.flat(@lib.map(f, l))
+  @lib.flat(l.map(f))
 }
 
 ///|
@@ -534,7 +534,7 @@ fn fol_of_term(
       let ff = fol_of_const(f)
       @meson.FolTerm::Fnapp(
         ff,
-        @lib.map((x88 : @kernel.Term) => fol_of_term(env, consts, x88), args),
+        args.map((x88 : @kernel.Term) => fol_of_term(env, consts, x88)),
       )
     }
   }
@@ -555,7 +555,7 @@ pub fn fol_of_atom(
     raise Failure("fol_of_atom: higher order")
   } else {
     let ff = fol_of_const(f)
-    (ff, @lib.map((x92 : @kernel.Term) => fol_of_term(env, consts, x92), args))
+    (ff, args.map((x92 : @kernel.Term) => fol_of_term(env, consts, x92)))
   }
 }
 
@@ -695,10 +695,7 @@ fn step_5() -> Unit {
     let lconsts = @kernel.freesl(@kernel.hyp(th_1))
     let tm = @kernel.concl(th_1)
     let hlits = @basics.disjuncts(tm)
-    let flits = @lib.map(
-      (x115 : @kernel.Term) => fol_of_literal(@list.List([]), lconsts, x115),
-      hlits,
-    )
+    let flits = hlits.map((x115 : @kernel.Term) => fol_of_literal(@list.List([]), lconsts, x115))
     let basics = mk_contraposes_l(0L, th_1, @list.List([]), flits, @list.List([]))
     if @lib.forall(
         fn(x116 : (Int64, @list.List[@meson.FolTerm])) -> Bool {
@@ -710,14 +707,11 @@ fn step_5() -> Unit {
       basics.prepend(
         (
           (
-            @lib.map(
-              fn(
+            flits.map(fn(
                 x117 : (Int64, @list.List[@meson.FolTerm]),
               ) -> (Int64, @list.List[@meson.FolTerm]) {
                 @meson.mk_negated(x117.0, x117.1)
-              },
-              flits,
-            ),
+              }),
             (1L, @list.List([])),
           ),
           (-1L, th_1),
@@ -840,8 +834,7 @@ fn step_5() -> Unit {
       @list.List([]),
     )
     let prs = @lib.setify(
-      @lib.map(
-        fn(
+      rawrules.map(fn(
           x129 : (
             (
               @list.List[(Int64, @list.List[@meson.FolTerm])],
@@ -884,12 +877,9 @@ fn step_5() -> Unit {
               x128.0
             })(x129),
           )
-        },
-        rawrules,
-      ),
+        }),
     )
-    let prules = @lib.map(
-      fn(
+    let prules = prs.map(fn(
         x130 : Int64,
       ) -> (
         Int64,
@@ -960,9 +950,7 @@ fn step_5() -> Unit {
             rawrules,
           ),
         )
-      },
-      prs,
-    )
+      })
     let srules = @lib.sort(
       fn(
         x138 : (
@@ -1068,12 +1056,9 @@ fn[TC, TD] mk_contraposes_l(
     More(h, tail=t) => {
       let nw = (
         (
-          @lib.map(
-            fn(x113 : (Int64, TC)) -> (Int64, TC) {
+          used.concat(t).map(fn(x113 : (Int64, TC)) -> (Int64, TC) {
               @meson.mk_negated(x113.0, x113.1)
-            },
-            used.concat(t),
-          ),
+            }),
           h,
         ),
         (n, th),

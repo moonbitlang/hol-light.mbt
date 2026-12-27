@@ -1886,7 +1886,7 @@ fn step_11() -> Unit raise {
   ) -> @kernel.Thm raise {
     let tm_1 = x147
     @simp.pure_rewrite_conv(
-      @lib.map(select_elim_thm, @basics.find_terms(@class.is_select, tm_1)),
+      @basics.find_terms(@class.is_select, tm_1).map(select_elim_thm),
     )(tm_1)
   }
   let pth_1 = @bool.ispec(@term_syntax.parse_term("(P : (A) -> Bool)"), @class.thm("SELECT_AX"))
@@ -2497,7 +2497,7 @@ fn step_14() -> Unit raise {
             }
           })(x224)(x223)
         },
-        @lib.map((x225 : @kernel.Term) => fol_conv(hddata, x225), args_1),
+        args_1.map((x225 : @kernel.Term) => fol_conv(hddata, x225)),
         t226,
       )
       let tm_p_1 = @kernel.rand(@kernel.concl(th_2))
@@ -2526,10 +2526,7 @@ fn step_14() -> Unit raise {
     let (cheads_1, vheads_1) = x228
     let hddata_1 = if vheads_1 == @list.List([]) {
       let hops = @lib.setify(
-        @lib.map(
-          fn(x230 : (@kernel.Term, Int64)) -> @kernel.Term { x230.0 },
-          cheads_1,
-        ),
+        cheads_1.map(fn(x230 : (@kernel.Term, Int64)) -> @kernel.Term { x230.0 }),
       )
       let getmin : (@kernel.Term) -> (@kernel.Term, Int64) raise = fn(
         x231 : @kernel.Term,
@@ -2571,22 +2568,16 @@ fn step_14() -> Unit raise {
       }
       @lib.mapfilter(getmin, hops)
     } else {
-      @lib.map(
-        fn(x238 : @kernel.Term) -> (@kernel.Term, Int64) raise {
+      @lib.setify(
+          vheads_1.concat(cheads_1).map(fn(x239 : (@kernel.Term, Int64)) -> @kernel.Term { x239.0 }),
+        ).map(fn(x238 : @kernel.Term) -> (@kernel.Term, Int64) raise {
           let t = x238
           if @kernel.is_const(t) && @kernel.dest_const(t).0 == "=" {
             (t, 2L)
           } else {
             (t, 0L)
           }
-        },
-        @lib.setify(
-          @lib.map(
-            fn(x239 : (@kernel.Term, Int64)) -> @kernel.Term { x239.0 },
-            vheads_1.concat(cheads_1),
-          ),
-        ),
-      )
+        })
     }
     (x240 : @kernel.Term) => fol_conv(hddata_1, x240)
   }

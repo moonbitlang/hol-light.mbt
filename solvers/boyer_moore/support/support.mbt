@@ -7,30 +7,30 @@ pub fn subst(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Term, x3
   let pat = x2
   let th = x3
   let (eqs, vs) = @lib.unzip(thl)
-  let gvs = @lib.map(fn(x6 : @kernel.Term) -> @kernel.Term {
+  let gvs = vs.map(fn(x6 : @kernel.Term) -> @kernel.Term {
     (fn(x4 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x4)
     })((fn(x5 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x5)
     })(x6))
-  }, vs)
+  })
   let gpat = @basics.subst(@lib.zip(gvs, vs), pat)
-  let (ls, rs) = @lib.unzip(@lib.map(fn(x8 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
+  let (ls, rs) = @lib.unzip(eqs.map(fn(x8 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
     @kernel.dest_eq((fn(x7 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x7)
     })(x8))
-  }, eqs))
-  let ths = @lib.map(fn(x10 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
+  }))
+  let ths = @lib.zip(gvs, rs).map(fn(x10 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
     @kernel.assume_rule((fn(x9 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
       @basics.mk_eq(x9.0, x9.1)
     })(x10))
-  }, @lib.zip(gvs, rs))
+  })
   let th1 = @kernel.assume_rule(gpat)
   let th2 = @equal.subs(ths, th1)
   let t12 = @bool.disch(gpat, th2)
-  let th3 = @lib.itlist(@bool.disch, @lib.map(fn(x11 : @kernel.Thm) -> @kernel.Term {
+  let th3 = @lib.itlist(@bool.disch, ths.map(fn(x11 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x11)
-  }, ths), t12)
+  }), t12)
   let th4 = @kernel.inst_rule(@lib.zip(ls, gvs), th3)
   @bool.mp(@lib.rev_itlist(fn(x15 : @kernel.Thm, x16 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x13 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -48,13 +48,13 @@ pub fn subst_conv(x17 : @list.List[(@kernel.Thm, @kernel.Term)], x18 : @kernel.T
   let template = x18
   let tm = x19
   let (thms, vars) = @lib.unzip(thvars)
-  let gvs = @lib.map(fn(x22 : @kernel.Term) -> @kernel.Term {
+  let gvs = vars.map(fn(x22 : @kernel.Term) -> @kernel.Term {
     (fn(x20 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x20)
     })((fn(x21 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x21)
     })(x22))
-  }, vars)
+  })
   let gtemplate = @basics.subst(@lib.zip(gvs, vars), template)
   let t23 = @kernel.refl(tm)
   let t24 = @basics.mk_eq(template, gtemplate)

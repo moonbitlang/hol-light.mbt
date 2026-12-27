@@ -131,20 +131,20 @@ fn step_3() -> Unit raise {
             let (r, _) = x22
             !@cnf.is_atom(r)
           }, defg)
-          let eqs = @lib.map(fn(x23 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+          let eqs = mdefs.map(fn(x23 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
             let (r_1, l) = x23
             @bool.mk_iff(l, r_1)
-          }, mdefs)
+          })
           let clausify : (@kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) raise = fn(x24 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) {
             let eq = x24
             fn(x25 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise {
               let cls = x25
               let fvs = @kernel.frees(eq)
               let eth = @equal.thenc(@canon.nnfc_conv, @canon.cnf_conv)(eq)
-              let tth = @kernel.inst_rule(@lib.map(fn(x26 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
+              let tth = @kernel.inst_rule(fvs.map(fn(x26 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
                 let v = x26
                 (@lib.apply(lfn, v), v)
-              }, fvs), eth)
+              }), eth)
               let xth = @bool.add_assum(stm, @kernel.eq_mp(tth, @kernel.refl(@lib.apply(lfn, @equal.lhand(eq)))))
               let t27 = @bool.conjuncts_rule(xth)
               @lib.zip(@basics.conjuncts(@kernel.rand(@kernel.concl(eth))), t27).concat(cls)
@@ -154,17 +154,17 @@ fn step_3() -> Unit raise {
             let s30 = clausify(x28)
             s30(x29)
           }, eqs, tops)
-          let ntdcnf = @bool.list_mk_conj(@lib.map(fn(x31 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
+          let ntdcnf = @bool.list_mk_conj(all_clauses.map(fn(x31 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
             x31.0
-          }, all_clauses))
-          let expat = @lib.map((x32 : @kernel.Term) => @lib.apply(lfn, x32), @basics.atoms(ntdcnf))
+          }))
+          let expat = @basics.atoms(ntdcnf).map((x32 : @kernel.Term) => @lib.apply(lfn, x32))
           let rar = FixedArray::from_array((expat.prepend(false_tm)).to_array())
           let cth = cadical_refute_gen(fn(x33 : Int64) -> @kernel.Term raise {
             @lib.array_get(rar, @lib.int64_to_int(x33))
           }, ntdcnf)
-          let dth = @bool.prove_hyp(@lib.end_itlist(@bool.conj, @lib.map(fn(x34 : (@kernel.Term, @kernel.Thm)) -> @kernel.Thm {
+          let dth = @bool.prove_hyp(@lib.end_itlist(@bool.conj, all_clauses.map(fn(x34 : (@kernel.Term, @kernel.Thm)) -> @kernel.Thm {
             x34.1
-          }, all_clauses)), cth)
+          })), cth)
           let fth = main_rule(tm)(stm)(sth_1)(dth)
           if ((@kernel.concl(fth) == tm) && @list.List::is_empty(@kernel.hyp(fth))) {
             fth

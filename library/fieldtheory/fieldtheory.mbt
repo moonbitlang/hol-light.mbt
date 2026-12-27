@@ -10281,14 +10281,11 @@ fn step_120() -> Unit raise {
   let t1169 = @term_syntax.parse_term("(k : Ring[A])")
   let t1170 = @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t1169, t1168])
   match
-    @lib.map(
-      fn(x1177 : @kernel.Thm) -> @kernel.Thm raise {
+    @list.List([thr, thi, thc]).map(fn(x1177 : @kernel.Thm) -> @kernel.Thm raise {
         (fn(x1173 : @kernel.Thm) -> @kernel.Thm raise {
           ((x1171 : @kernel.Thm) => @bool.genl(t1170, x1171))(t1172(x1173))
         })(((x1176 : @kernel.Thm) => @bool.specl(t1175, x1176))(x1177))
-      },
-      @list.List([thr, thi, thc]),
-    ) {
+      }) {
     More(
       ring_span_rules,
       tail=More(ring_span_induct, tail=More(ring_span_cases, tail=Empty))

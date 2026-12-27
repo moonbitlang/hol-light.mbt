@@ -927,7 +927,7 @@ fn step_30() -> Unit {
       Failure(_) => {
         let (l_1, r_1) = @kernel.dest_eq(def)
         let (fn_, args) = @basics.strip_comb(l_1)
-        let t89 = @lib.unzip(@lib.map(depair_1, args))
+        let t89 = @lib.unzip(args.map(depair_1))
         let t90 = (fn(
           x88 : @list.List[@list.List[(@kernel.Term, @kernel.Term)]],
         ) -> @list.List[(@kernel.Term, @kernel.Term)] {
@@ -946,21 +946,15 @@ fn step_30() -> Unit {
         let th1 = @drule.new_definition(@basics.mk_eq(l_p, r_p))
         let slist = @lib.zip(args, gargs)
         let th2 = @kernel.inst_rule(slist, @bool.spec_all(th1))
-        let xreps = @lib.map(
-          fn(x93 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+        let xreps = reps.map(fn(x93 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
             ((x91 : @kernel.Term) => @basics.subst(slist, x91))(
               (fn(x92 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
                 x92.0
               })(x93),
             )
-          },
-          reps,
-        )
+          })
         let t94 = @simp.pure_rewrite_conv(@list.List([thm_store.get("FST"), thm_store.get("SND")]))
-        let threps = @lib.map(
-          fn(x95 : @kernel.Term) -> @kernel.Thm raise { @equal.sym(t94(x95)) },
-          xreps,
-        )
+        let threps = xreps.map(fn(x95 : @kernel.Term) -> @kernel.Thm raise { @equal.sym(t94(x95)) })
         let th3 = @kernel.trans(th2, @equal.sym(@equal.subs_conv(threps)(r_1)))
         let th4 = @bool.gen_all(@bool.genl(avs, th3))
         {
@@ -1120,8 +1114,7 @@ fn step_34() -> Unit raise {
         let (avs, eqn) = @basics.strip_forall(ourcj)
         let (con_p, args) = @basics.strip_comb(@kernel.rand(eqn))
         let (aargs, zargs) = @lib.chop_list(@lib.length(avs), args)
-        let gargs = @lib.map(
-          fn(x117 : @kernel.Term) -> @kernel.Term {
+        let gargs = zargs.map(fn(x117 : @kernel.Term) -> @kernel.Term {
             (fn(x115 : @kernel.HolType) -> @kernel.Term {
               @basics.genvar(x115)
             })(
@@ -1129,9 +1122,7 @@ fn step_34() -> Unit raise {
                 @kernel.type_of(x116)
               })(x117),
             )
-          },
-          zargs,
-        )
+          })
         let gcon = @basics.genvar(
           @lib.itlist(
             fn(
@@ -1211,7 +1202,7 @@ fn step_34() -> Unit raise {
           )
           @equal.sym(@bool.spec_all(@class.select_rule(th)))
         }
-        let ths = @lib.map(mk_projector, avs)
+        let ths = avs.map(mk_projector)
         {
           projection_cache.val = projection_cache.val.prepend((conname, ths))
           ()
@@ -1246,21 +1237,15 @@ fn step_34() -> Unit raise {
       let prjths = create_projections(@kernel.dest_const(con).0)
       let atm = @kernel.rand(@kernel.rand(@kernel.concl(@lib.hd(prjths))))
       let instn = @drule.term_match(@list.List([]), atm, tm)
-      let arths = @lib.map(
-        (x133 : @kernel.Thm) => @drule.instantiate_rule(instn, x133),
-        prjths,
-      )
-      let ths_1 = @lib.map(
-        fn(x134 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
+      let arths = prjths.map((x133 : @kernel.Thm) => @drule.instantiate_rule(instn, x133))
+      let ths_1 = arths.map(fn(x134 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
           let arth = x134
           let sths = create_iterated_projections(
             @equal.lhand(@kernel.concl(arth)),
           )
           let t135 = @equal.rand_conv(@equal.subs_conv(@list.List([arth])))
-          @lib.map((x136 : @kernel.Thm) => @equal.conv_rule(t135, x136), sths)
-        },
-        arths,
-      )
+          sths.map((x136 : @kernel.Thm) => @equal.conv_rule(t135, x136))
+        })
       @lib.unions_eq(
         fn(x137 : @kernel.Thm, x138 : @kernel.Thm) -> Bool {
           @basics.equals_thm(x137, x138)
@@ -2128,19 +2113,16 @@ fn step_62() -> Unit raise {
     let th1 = rewr1_conv(tm_1)
     let tm1 = @kernel.rand(@kernel.concl(th1))
     let cjs = @basics.conjuncts(tm1)
-    let vars = @lib.map(@equal.lhand, cjs)
+    let vars = cjs.map(@equal.lhand)
     let t254 = @kernel.assume_rule(tm1)
     let th2 = @kernel.eq_mp(@equal.sym(th1), t254)
     let th3 = @bool.disch_all(@lib.itlist(@bool.simple_exists, vars, th2))
     let th4 = @kernel.inst_rule(
-      @lib.map(
-        fn(x255 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
+      cjs.map(fn(x255 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
           let t = x255
           let t256 = @equal.lhand(t)
           (@kernel.rand(t), t256)
-        },
-        cjs,
-      ),
+        }),
       th3,
     )
     @bool.mp(rewr2_rule(th4), @bool.thm("TRUTH"))
@@ -2248,15 +2230,12 @@ fn step_62() -> Unit raise {
     let rename : (@kernel.Term) -> @kernel.Term raise = (x274 : @kernel.Term) => {
       @kernel.vsubst(t273, x274)
     }
-    let abbrevs_p = @lib.map(
-      fn(x275 : @kernel.Term) -> @kernel.Term raise {
+    let abbrevs_p = abbrevs.map(fn(x275 : @kernel.Term) -> @kernel.Term raise {
         let eq = x275
         let (l, r) = @kernel.dest_eq(eq)
         @basics.mk_eq(rename(l), r)
-      },
-      abbrevs,
-    )
-    let deprths = @lib.map(prove_depairing_exists, abbrevs_p)
+      })
+    let deprths = abbrevs_p.map(prove_depairing_exists)
     @tactics.then_tac(
       @tactics.map_every(
         @tactics.repeat_tcl(@tactics.choose_then)(fn(

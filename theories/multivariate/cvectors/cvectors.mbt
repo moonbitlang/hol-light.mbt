@@ -22,10 +22,10 @@ pub fn[TA, TB] single(x1 : (@list.List[TB]) -> TA raise, x2 : TB) -> TA raise {
 pub fn[TA, TB] distrib(x3 : @list.List[(TB) -> TA raise], x4 : TB) -> @list.List[TA] raise {
   let fs = x3
   let x = x4
-  @lib.map(fn(x5 : (TB) -> TA raise) -> TA raise {
+  fs.map(fn(x5 : (TB) -> TA raise) -> TA raise {
     let f = x5
     f(x)
-  }, fs)
+  })
 }
 
 ///|
@@ -55,7 +55,7 @@ pub fn rewrite_tacs(x : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
 /// `GCONJUNCTS`
 pub fn gconjuncts(x11 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let thm = x11
-  @lib.map(@bool.gen_all, @bool.conjuncts_rule(@bool.spec_all(thm)))
+  @bool.conjuncts_rule(@bool.spec_all(thm)).map(@bool.gen_all)
 }
 
 ///|
@@ -1714,9 +1714,9 @@ fn step_181() -> Unit raise {
   let t423 = @simp.simp_tac(@list.List([thm_store.get("VECTOR_MAP2_COMPONENT"), @vectors.thm("VECTOR_ADD_COMPONENT"), thm_store.get("CVECTOR_ADD_COMPONENT"), @complexes.thm("CX_ADD"), @vectors.thm("VECTOR_MUL_COMPONENT"), thm_store.get("CVECTOR_MUL_COMPONENT"), @vectors.thm("FSTCART_CMUL"), @vectors.thm("SNDCART_CMUL"), @complexes.thm("CX_MUL")]))
   let t422 = @simp.once_rewrite_tac(@list.List([@cart.thm("CART_EQ")]))
   let t421 = @tactics.assum_list(fn(x420 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    @simp.rewrite_tac(((x419 : @list.List[@kernel.Thm]) => @lib.map(@equal.gsym, x419))(x420))
+    @simp.rewrite_tac(((x419 : @list.List[@kernel.Thm]) => x419.map(@equal.gsym))(x420))
   })
-  let t418 = @simp.rewrite_tac(@lib.map(@equal.gsym, @list.List([thm_store.get("CVECTOR_RE_ADD"), thm_store.get("CVECTOR_IM_ADD"), thm_store.get("CVECTOR_RE_MUL"), thm_store.get("CVECTOR_IM_MUL")])))
+  let t418 = @simp.rewrite_tac(@list.List([thm_store.get("CVECTOR_RE_ADD"), thm_store.get("CVECTOR_IM_ADD"), thm_store.get("CVECTOR_RE_MUL"), thm_store.get("CVECTOR_IM_MUL")]).map(@equal.gsym))
   let t417 = @tactics.repeat_tac(@tactics.orelse_tac(@tactics.ap_term_tac, @tactics.mk_comb_tac))
   let t416 = @tactics.repeat_tac(@tactics.strip_tac)
   let t424 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("clinear"), @vectors.thm("linear"), thm_store.get("cvector_flatten"), thm_store.get("cvector_unflatten"), @trivia.thm("o_DEF"), @vectors.thm("FSTCART_ADD"), @vectors.thm("SNDCART_ADD"), @vectors.thm("PASTECART_ADD"), thm_store.get("complex_vector"), @equal.gsym(@vectors.thm("PASTECART_CMUL"))])), t416), t417), t418), @tactics.ap_term_tac), t421), @tactics.ap_term_tac), t422), t423), @complexes.simple_complex_arith_tac)

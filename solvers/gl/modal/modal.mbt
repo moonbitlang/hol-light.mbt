@@ -81,9 +81,9 @@ fn step_11() -> Unit raise {
   let t3 = @simp.rewrite_rule(@list.List([pth]))
   thm_store.set("holds", (fn(x7 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x6 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
-      ((x2 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x2))(((x5 : @list.List[@kernel.Thm]) => @lib.map(fn(x4 : @kernel.Thm) -> @kernel.Thm raise {
+      ((x2 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x2))(((x5 : @list.List[@kernel.Thm]) => x5.map(fn(x4 : @kernel.Thm) -> @kernel.Thm raise {
         t3(@bool.gen_all(x4))
-      }, x5))(x6))
+      }))(x6))
     })(@bool.conjuncts_rule(x7))
   })(t9(t8)))
 }

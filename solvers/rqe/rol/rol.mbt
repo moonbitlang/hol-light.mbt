@@ -477,16 +477,16 @@ pub fn rol_nonempty_thms(x179 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       @bool.conjuncts_rule(@bool.ispec(@lib.hd(pts), thm_store.get("lem1#v2")))
     } else {
       let rthms = rol_thms(rol_thm)
-      let pt_thms = @lib.map(fn(x182 : @kernel.Term) -> @kernel.Thm raise {
+      let pt_thms = pts.map(fn(x182 : @kernel.Term) -> @kernel.Thm raise {
         (fn(x180 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) {
           fn(x181 : @kernel.Thm) -> @kernel.Thm raise {
             @bool.ispec(x180, x181)
           }
         })(x182)(thm_store.get("lem#v1"))
-      }, pts)
+      })
       let left_thm = @bool.ispec(@lib.hd(pts), @rqe_real.thm("REAL_GT_EXISTS"))
       let right_thm = @bool.ispec(@lib.last(pts), @rqe_real.thm("REAL_LT_EXISTS"))
-      let int_thms = @lib.map(@drule.match_mp(@rqe_real.thm("REAL_DENSE")), rthms)
+      let int_thms = rthms.map(@drule.match_mp(@rqe_real.thm("REAL_DENSE")))
       let thms = interleave(pt_thms, int_thms)
       (thms.prepend(left_thm)).concat(@list.List([right_thm]))
     }
@@ -649,7 +649,7 @@ pub fn rol_covers(x198 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.ispec(@lib.hd(pts), thm_store.get("lem"))
   } else {
     let thms = rol_thms(rol_thm)
-    let _ = @lib.map(@drule.match_mp(thm_store.get("lem2")), thms)
+    let _ = thms.map(@drule.match_mp(thm_store.get("lem2")))
     let base = @bool.ispec(@lib.hd(pts), thm_store.get("lem"))
     @lib.itlist(fn(x199 : @kernel.Thm, x200 : @kernel.Thm) -> @kernel.Thm raise {
       let x = x199

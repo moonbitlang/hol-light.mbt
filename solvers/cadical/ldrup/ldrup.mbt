@@ -226,9 +226,9 @@ fn step_2() -> Unit raise {
                 }
                 More(ns_1, tail=clap) => {
                   let n_3 = @lib.int64_of_string(ns_1)
-                  let clans = @lib.map(fn(x65 : String) -> Int64 raise {
+                  let clans = clap.map(fn(x65 : String) -> Int64 raise {
                     @lib.int64_of_string(x65)
-                  }, clap)
+                  })
                   let i = Int::to_int64(@lib.index(0L, clans))
                   let (c_10, u) = @lib.chop_list(@lib.int64_to_int(i), clans)
                   let cls_p_1 = ((x55, x56) => lrat_add_l(amap, negate_clause, unitprop, equify, orify, dedrup_rule, x55, x56))((n_3, c_10, @lib.butlast(@lib.tl(u))), cls_2)

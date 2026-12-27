@@ -1467,11 +1467,11 @@ fn step_155() -> Unit raise {
       let t = x203
       (is_inv(t) && @basics.free_in(t, tm_1))
     }
-    let itms = @lib.setify(@lib.map(@kernel.rand, @basics.find_terms(is_freeinv, tm_1)))
-    let hyps = @lib.map(fn(x204 : @kernel.Term) -> @kernel.Thm raise {
+    let itms = @lib.setify(@basics.find_terms(is_freeinv, tm_1).map(@kernel.rand))
+    let hyps = itms.map(fn(x204 : @kernel.Term) -> @kernel.Thm raise {
       let t_1 = x204
       @equal.conv_rule(easy_nz_conv, @bool.spec(t_1, thm_store.get("COMPLEX_MUL_RINV")))
-    }, itms)
+    })
     let tm_p = @lib.itlist(fn(x205 : @kernel.Thm, x206 : @kernel.Term) -> @kernel.Term raise {
       let th = x205
       let t_2 = x206
@@ -1479,7 +1479,7 @@ fn step_155() -> Unit raise {
     }, hyps, tm_1)
     let th1 = setup_conv(tm_p)
     let cjs = @basics.conjuncts(@kernel.rand(@kernel.concl(th1)))
-    let ths = @lib.map(complex_ring, cjs)
+    let ths = cjs.map(complex_ring)
     let t207 = @lib.end_itlist(@bool.conj, ths)
     let th2 = @kernel.eq_mp(@equal.sym(th1), t207)
     @lib.rev_itlist(fn(x210 : @kernel.Thm, x211 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1496,7 +1496,7 @@ fn step_155() -> Unit raise {
     let tm0 = @kernel.rand(@kernel.concl(th0))
     let (avs, bod) = @basics.strip_forall(tm0)
     let th1_1 = setup_conv(bod)
-    let ths_1 = @lib.map(basic_complex_field, @basics.conjuncts(@kernel.rand(@kernel.concl(th1_1))))
+    let ths_1 = @basics.conjuncts(@kernel.rand(@kernel.concl(th1_1))).map(basic_complex_field)
     let t213 = @lib.end_itlist(@bool.conj, ths_1)
     let t214 = @bool.genl(avs, @kernel.eq_mp(@equal.sym(th1_1), t213))
     @kernel.eq_mp(@equal.sym(th0), t214)
@@ -3570,7 +3570,7 @@ fn step_335() -> Unit raise {
   let t1092 = @tactics.match_mp_tac(thm_store.get("CPRODUCT_EQ"))
   let t1094 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1092), t1093)
   let th = @tactics.prove(@term_syntax.parse_term("(∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], ∀ s : (_) -> Bool, (∀ x : _, IN(x, s) → f(x) == g(x)) → cproduct(s, (i : _) => f(i)) == cproduct(s, g)) && (∀ f : (Num) -> Cart[Real, 2], ∀ g : (Num) -> Cart[Real, 2], ∀ a : Num, ∀ b : Num, (∀ i : Num, a <= i && i <= b → f(i) == g(i)) → cproduct(op_dot_dot(a, b), (i : Num) => f(i)) == cproduct(op_dot_dot(a, b), g)) && (∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], ∀ p : (_) -> Bool, (∀ x : _, p(x) → f(x) == g(x)) → cproduct({(y : _) | p(y)}, (i : _) => f(i)) == cproduct({(y : _) | p(y)}, g))"), t1094)
-  @simp.extend_basic_congs(@lib.map(@bool.spec_all, @bool.conjuncts_rule(th)))
+  @simp.extend_basic_congs(@bool.conjuncts_rule(th).map(@bool.spec_all))
 }
 
 ///|

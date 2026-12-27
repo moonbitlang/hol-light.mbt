@@ -45,12 +45,12 @@ pub fn[TA] conditional_enter(x9 : (@kernel.Term, TA), x10 : @nets.Net[TA]) -> @n
 pub fn[TA] careful_lookup(x11 : @kernel.Term, x12 : @nets.Net[((@kernel.Term) -> Bool raise, TA)]) -> @list.List[TA] raise {
   let tm = x11
   let net = x12
-  @lib.map(fn(x13 : ((@kernel.Term) -> Bool raise, TA)) -> TA {
-    x13.1
-  }, @lib.filter(fn(x14 : ((@kernel.Term) -> Bool raise, TA)) -> Bool raise {
+  @lib.filter(fn(x14 : ((@kernel.Term) -> Bool raise, TA)) -> Bool raise {
     let (c, _) = x14
     c(tm)
-  }, @nets.lookup(tm, net)))
+  }, @nets.lookup(tm, net)).map(fn(x13 : ((@kernel.Term) -> Bool raise, TA)) -> TA {
+    x13.1
+  })
 }
 
 ///|
@@ -413,7 +413,7 @@ pub fn prechecker_then(x167 : (@list.List[@kernel.Thm]) -> @kernel.Thm raise) ->
       thmlist_contr_rule(ths)
     } catch {
       Failure(_) => {
-        let t170 = @lib.map(correlate_rule, ths)
+        let t170 = ths.map(correlate_rule)
         split_fol_then(prover)(t170)
       }
       e => raise e
@@ -792,7 +792,7 @@ pub fn congruence_closure(x236 : @list.List[@kernel.Term], x237 : @list.List[Laz
 pub fn ccprove(x238 : @list.List[Lazyeq], x239 : @kernel.Term) -> Lazyeq raise {
   let eqs = x238
   let eq = x239
-  let t240 = @lib.map(concl_p, eqs)
+  let t240 = eqs.map(concl_p)
   let tps = t240.prepend(@kernel.dest_eq(eq))
   let otms = @lib.itlist(fn(x241 : (@kernel.Term, @kernel.Term), x242 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
     let (x, y) = x241
@@ -810,7 +810,7 @@ pub fn congruence_closure_v1(x243 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x243
   if @basics.is_imp(tm) {
     let (eqs, eq) = @basics.dest_imp(tm)
-    @bool.disch(eqs, lazy_eval(ccprove(@lib.map(lazy_eq, @bool.conjuncts_rule(@kernel.assume_rule(eqs))), eq)))
+    @bool.disch(eqs, lazy_eval(ccprove(@bool.conjuncts_rule(@kernel.assume_rule(eqs)).map(lazy_eq), eq)))
   } else {
     lazy_eval(ccprove(@list.List([]), tm))
   }
@@ -843,25 +843,25 @@ pub fn congruence_closure_contr(x244 : @list.List[@kernel.Thm]) -> @kernel.Thm r
       @kernel.concl(x253)
     })(x254))
   }, nths)
-  let t260 = @lib.map(fn(x259 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
+  let t260 = neqs.map(fn(x259 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
     (fn(x257 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
       @kernel.dest_eq(@kernel.rand(x257))
     })((fn(x258 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x258)
     })(x259))
-  }, neqs)
-  let tps = @lib.map(fn(x256 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
+  })
+  let tps = peqs.map(fn(x256 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
     @kernel.dest_eq((fn(x255 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x255)
     })(x256))
-  }, peqs).concat(t260)
+  }).concat(t260)
   let otms = @lib.itlist(fn(x261 : (@kernel.Term, @kernel.Term), x262 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
     let (x, y) = x261
     let l = x262
     (l.prepend(y)).prepend(x)
   }, tps, @list.List([]))
   let tms = term_universe(@lib.setify(otms))
-  let eqv = congruence_closure(tms, @lib.map(lazy_eq, peqs))
+  let eqv = congruence_closure(tms, peqs.map(lazy_eq))
   let prover : (@kernel.Thm) -> @kernel.Thm raise = fn(x263 : @kernel.Thm) -> @kernel.Thm raise {
     let th = x263
     let eq = @kernel.dest_eq(@kernel.rand(@kernel.concl(th)))
@@ -1021,10 +1021,10 @@ pub fn term_equivs(x294 : Termequivalence, x295 : @kernel.Term) -> @list.List[@k
       if @kernel.is_abs(tm) {
         let (v, bod) = @kernel.dest_abs(tm)
         let gv = @basics.genvar(@kernel.type_of(v))
-        @lib.map(fn(x300 : @kernel.Term) -> @kernel.Term raise {
+        term_equivs(eqv, @kernel.vsubst(@list.List([(gv, v)]), bod)).map(fn(x300 : @kernel.Term) -> @kernel.Term raise {
           let t = x300
           @basics.alpha(v, @kernel.mk_abs(gv, t))
-        }, term_equivs(eqv, @kernel.vsubst(@list.List([(gv, v)]), bod)))
+        })
       } else {
         @list.List([tm])
       }
@@ -1130,7 +1130,7 @@ pub fn separate_insts(x310 : @list.List[(@kernel.Term, @kernel.Term)]) -> ((@lis
     let t317 = @kernel.inst(tyin, v_1)
     (@kernel.inst(tyin, c_1), t317)
   }
-  let tmin = @lib.setify(@lib.map(ifn, env))
+  let tmin = @lib.setify(env.map(ifn))
   if check_consistency(tmin) {
     (tmin, tyin)
   } else {
@@ -1258,11 +1258,11 @@ pub fn mizar_unifier(x339 : Termequivalence, x340 : @list.List[@kernel.Thm], x34
   let vtm = @kernel.concl(gth)
   let t342 = @kernel.frees(@kernel.concl(th))
   let vars = @lib.subtract(@kernel.frees(vtm), t342)
-  let ctms = @lib.map(fn(x344 : @kernel.Thm) -> @kernel.Term raise {
+  let ctms = ths.map(fn(x344 : @kernel.Thm) -> @kernel.Term raise {
     negate((fn(x343 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x343)
     })(x344))
-  }, ths)
+  })
   let allctms = @lib.itlist(fn(x348 : @kernel.Term, x349 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
     (fn(x345 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) {
       fn(x346 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
@@ -1303,14 +1303,14 @@ pub fn disequalities(x350 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] 
           let t354 = disequalities(oths)
           (t354.prepend(@equal.gsym(th))).prepend(th)
         } else {
-          let eths = @lib.map(fn(x355 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
+          let eths = zargs.map(fn(x355 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
             let (a1_1, a2_1) = x355
             if (a1_1 == a2_1) {
               @kernel.refl(a1_1)
             } else {
               @kernel.assume_rule(@basics.mk_eq(a1_1, a2_1))
             }
-          }, zargs)
+          })
           let th1 = @lib.rev_itlist(fn(x356 : @kernel.Thm, x357 : @kernel.Thm) -> @kernel.Thm raise {
             let x = x356
             let y = x357
@@ -1354,14 +1354,14 @@ pub fn atominequalities(x361 : @kernel.Thm, x362 : @kernel.Thm) -> @list.List[@k
     if (Int::to_int64(@lib.length(diffs)) != 1L) {
       @list.List([])
     } else {
-      let eths = @lib.map(fn(x365 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
+      let eths = zargs.map(fn(x365 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
         let (a1_1, a2_1) = x365
         if (a1_1 == a2_1) {
           @kernel.refl(a1_1)
         } else {
           @kernel.assume_rule(@basics.mk_eq(a1_1, a2_1))
         }
-      }, zargs)
+      })
       let th3 = @lib.rev_itlist(fn(x366 : @kernel.Thm, x367 : @kernel.Thm) -> @kernel.Thm raise {
         let x = x366
         let y = x367
@@ -1410,25 +1410,25 @@ pub fn basic_mizarby(x373 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
         @kernel.concl(x382)
       })(x383))
     }, nths)
-    let t389 = @lib.map(fn(x388 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
+    let t389 = neqs.map(fn(x388 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
       (fn(x386 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
         @kernel.dest_eq(@kernel.rand(x386))
       })((fn(x387 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x387)
       })(x388))
-    }, neqs)
-    let tps = @lib.map(fn(x385 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
+    })
+    let tps = peqs.map(fn(x385 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
       @kernel.dest_eq((fn(x384 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x384)
       })(x385))
-    }, peqs).concat(t389)
+    }).concat(t389)
     let otms = @lib.itlist(fn(x390 : (@kernel.Term, @kernel.Term), x391 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
       let (x, y) = x390
       let l = x391
       (l.prepend(y)).prepend(x)
     }, tps, @list.List([]))
     let tms = term_universe(@lib.setify(otms))
-    let eqv = congruence_closure(tms, @lib.map(lazy_eq, peqs))
+    let eqv = congruence_closure(tms, peqs.map(lazy_eq))
     let eqprover : (@kernel.Thm) -> @kernel.Thm raise = fn(x392 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x392
       let (s, t) = @kernel.dest_eq(@kernel.rand(@kernel.concl(th)))
@@ -1571,13 +1571,13 @@ fn step_8() -> Unit raise {
             Failure(_) => {
               try {
                 let (avs, bod) = @basics.strip_forall(tm_1)
-                let gvs = @lib.map(fn(x414 : @kernel.Term) -> @kernel.Term {
+                let gvs = avs.map(fn(x414 : @kernel.Term) -> @kernel.Term {
                   (fn(x412 : @kernel.HolType) -> @kernel.Term {
                     @basics.genvar(x412)
                   })((fn(x413 : @kernel.Term) -> @kernel.HolType {
                     @kernel.type_of(x413)
                   })(x414))
-                }, avs)
+                })
                 let gtm = @kernel.vsubst(@lib.zip(gvs, avs), bod)
                 let th_2 = @lib.tryfind(fn(x415 : @kernel.Thm) -> @kernel.Thm raise {
                   let th_1 = x415
@@ -1590,7 +1590,7 @@ fn step_8() -> Unit raise {
               } catch {
                 Failure(_) => {
                   try {
-                    let ths_p = @lib.map(@equal.beta_rule, ths)
+                    let ths_p = ths.map(@equal.beta_rule)
                     let th_p = @equal.top_depth_conv(@equal.beta_conv)(tm_1)
                     let tm_p = @kernel.rand(@kernel.concl(th_p))
                     try {
@@ -1608,7 +1608,7 @@ fn step_8() -> Unit raise {
                           @kernel.eq_mp(@equal.sym(th_p), t420)
                         } catch {
                           Failure(_) => {
-                            let ths_p_p = @lib.map((x421 : @kernel.Thm) => @equal.conv_rule(betaset_conv, x421), ths_p)
+                            let ths_p_p = ths_p.map((x421 : @kernel.Thm) => @equal.conv_rule(betaset_conv, x421))
                             let th_p_p = @kernel.trans(th_p, betaset_conv(tm_p))
                             let t422 = @meson.meson(ths_p_p, @kernel.rand(@kernel.concl(th_p_p)))
                             @kernel.eq_mp(@equal.sym(th_p_p), t422)

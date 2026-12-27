@@ -47,20 +47,20 @@ pub fn neg_one() -> @informal_float.Ifloat {
 pub fn cos_tables(x3 : Int64, x4 : Int64) -> ((@list.List[@informal_interval.Interval], @list.List[@informal_interval.Interval])) raise {
   let pp = x3
   let n = x4
-  let t1 = @lib.map(fn(x5 : Int64) -> @num.Num raise {
+  let t1 = @lib.range(0L, @lib.div_int64(n, 2L)).map(fn(x5 : Int64) -> @num.Num raise {
     let i = x5
     fact(@num.num_of_int64((4L * i)))
-  }, @lib.range(0L, @lib.div_int64(n, 2L)))
-  let t2 = @lib.map(fn(x6 : Int64) -> @num.Num raise {
+  })
+  let t2 = @lib.range(0L, (@lib.div_int64((n + 1L), 2L) - 1L)).map(fn(x6 : Int64) -> @num.Num raise {
     let i_1 = x6
     fact(@num.num_of_int64(((4L * i_1) + 2L)))
-  }, @lib.range(0L, (@lib.div_int64((n + 1L), 2L) - 1L)))
+  })
   let f : (@num.Num) -> @informal_interval.Interval raise = fn(x7 : @num.Num) -> @informal_interval.Interval raise {
     let n_1 = x7
     @informal_interval.inv_interval(pp, @informal_interval.mk_num_interval(n_1))
   }
-  let t8 = @lib.map(f, t2)
-  (@lib.map(f, t1), t8)
+  let t8 = t2.map(f)
+  (t1.map(f), t8)
 }
 
 ///|

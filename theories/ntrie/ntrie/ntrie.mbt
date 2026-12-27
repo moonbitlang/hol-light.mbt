@@ -211,7 +211,7 @@ fn step_19() -> Unit raise {
       @kernel.concl(x43)
     })(x44))
   }
-  match @lib.map(f, @list.List([thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")])) {
+  match @list.List([thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")]).map(f) {
     More(ntrie_tm, tail=More(nempty_tm, tail=More(nzero_tm, tail=More(nnode_tm, tail=Empty)))) => {
       ntrie_tm_c.set(ntrie_tm)
       nempty_tm_c.set(nempty_tm)
@@ -926,10 +926,10 @@ pub fn tvar2() -> @kernel.Term {
 ///|
 /// svar, svar1, svar2, tvar, tvar1, tvar2
 fn step_47() -> Unit raise {
-  match @lib.map(fn(x115 : String) -> @kernel.Term {
+  match @list.List(["s", "s1", "s2", "t", "t1", "t2"]).map(fn(x115 : String) -> @kernel.Term {
     let s = x115
     @kernel.mk_var(s, ntrie_ty())
-  }, @list.List(["s", "s1", "s2", "t", "t1", "t2"])) {
+  }) {
     More(svar, tail=More(svar1, tail=More(svar2, tail=More(tvar, tail=More(tvar1, tail=More(tvar2, tail=Empty)))))) => {
       svar_c.set(svar)
       svar1_c.set(svar1)
@@ -961,10 +961,10 @@ pub fn nvar() -> @kernel.Term {
 ///|
 /// STANDARDIZE
 fn step_49() -> Unit {
-  let ilist = @lib.map(fn(x116 : @kernel.Term) -> (@kernel.Term, @kernel.Term) {
+  let ilist = @list.List([nempty_tm(), nzero_tm(), nnode_tm(), ntrie_tm(), in_tm(), eq_tm(), subset_tm(), psubset_tm(), disjoint_tm(), insert_tm(), union_tm(), inter_tm(), delete_tm(), diff_tm(), neg_tm(), iff_tm(), conj_tm(), bit0_tm(), bit1_tm(), zero_tm(), nvar(), svar(), svar1(), svar2(), tvar(), tvar1(), tvar2()]).map(fn(x116 : @kernel.Term) -> (@kernel.Term, @kernel.Term) {
     let x = x116
     (x, x)
-  }, @list.List([nempty_tm(), nzero_tm(), nnode_tm(), ntrie_tm(), in_tm(), eq_tm(), subset_tm(), psubset_tm(), disjoint_tm(), insert_tm(), union_tm(), inter_tm(), delete_tm(), diff_tm(), neg_tm(), iff_tm(), conj_tm(), bit0_tm(), bit1_tm(), zero_tm(), nvar(), svar(), svar1(), svar2(), tvar(), tvar1(), tvar2()]))
+  })
   fn replace(x117 : @kernel.Term) -> @kernel.Term raise {
     let tm = x117
     match tm {
@@ -1093,7 +1093,7 @@ fn step_51() -> Unit raise {
     @tactics.prove(x128.0, x128.1)
   })(t130)) {
     More(zine_nth, tail=More(zinx_pth, tail=More(ine_nth, tail=More(zinn_pth, tail=More(pth4, tail=More(pth5, tail=More(pth6, tail=More(pth7, tail=Empty)))))))) => {
-      match @lib.map((x131 : @kernel.Thm) => @equal.ap_term(neg_tm(), x131), @list.List([zinn_pth, pth4, pth5])) {
+      match @list.List([zinn_pth, pth4, pth5]).map((x131 : @kernel.Thm) => @equal.ap_term(neg_tm(), x131)) {
         More(zinn_nth, tail=More(npth4, tail=More(npth5, tail=Empty))) => {
           fn ntrie_zero_in_rule(x132 : @kernel.Term) -> ((Bool, @kernel.Thm)) raise {
             match x132 {
@@ -2153,14 +2153,14 @@ pub fn ntrie_encode_conv(x : @kernel.Term) -> @kernel.Thm raise {
 pub fn ntrie_decode_conv(x261 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x261
   let l = dest_small_ntrie(tm)
-  let tm_p = mk_numset(@lib.map(@nums.mk_small_numeral, @lib.sort(fn(x264 : Int64, x265 : Int64) -> Bool raise {
+  let tm_p = mk_numset(@lib.sort(fn(x264 : Int64, x265 : Int64) -> Bool raise {
     let s266 = (fn(x262 : Int64) -> ((Int64) -> Bool raise) {
       fn(x263 : Int64) -> Bool {
         (x262 < x263)
       }
     })(x264)
     s266(x265)
-  }, l)))
+  }, l).map(@nums.mk_small_numeral))
   @equal.sym(ntrie_encode_conv(tm_p))
 }
 

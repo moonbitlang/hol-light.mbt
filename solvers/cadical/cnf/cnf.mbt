@@ -20,7 +20,7 @@ pub fn exploit_conjunctive_structure() -> Ref[Bool] {
 fn step_2() -> Unit raise {
   let t3 = @term_syntax.parse_term("(!((p : Bool) → (q : Bool)) → p) && (!(p → q) → !q) && (!(p || q) → !p) && (!(p || q) → !q) && (p && q → p) && (p && q → q) && (!!p → p)")
   gconjuncts_c.set(match (fn(x2 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-    ((x1 : @list.List[@kernel.Thm]) => @lib.map(@bool.undisch_all, x1))(@bool.conjuncts_rule(x2))
+    ((x1 : @list.List[@kernel.Thm]) => x1.map(@bool.undisch_all))(@bool.conjuncts_rule(x2))
   })(@class.taut(t3)) {
     More(pth_ni1, tail=More(pth_ni2, tail=More(pth_no1, tail=More(pth_no2, tail=More(pth_an1, tail=More(pth_an2, tail=More(pth_nn, tail=Empty))))))) => {
       let p_tm = @kernel.concl(pth_an1)

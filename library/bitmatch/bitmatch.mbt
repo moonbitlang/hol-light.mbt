@@ -3807,13 +3807,10 @@ pub fn[TA] get_dt(
 pub fn bm_cases(x440 : @kernel.Term) -> @list.List[@kernel.Thm] raise {
   let tm = x440
   let (a, tr) = bm_build_pos_tree(tm)
-  @lib.map(
-    fn(x441 : FixedArray[Bool?]) -> @kernel.Thm raise {
+  a.map(fn(x441 : FixedArray[Bool?]) -> @kernel.Thm raise {
       let cl = x441
       @lib.hd(get_dt(cl, tr).1.1)
-    },
-    a,
-  )
+    })
 }
 
 ///|

@@ -952,9 +952,9 @@ fn step_47() -> Unit raise {
   let t495 = @tactics.conv_tac(@calc_rat.real_rat_reduce_conv)
   let t494 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t493 = @simp.rewrite_tac(@list.List([@iterate.thm("SUM_CLAUSES_NUMSEG")]))
-  let t492 = @simp.rewrite_tac(@lib.map(fn(x491 : Int64) -> @kernel.Thm raise {
+  let t492 = @simp.rewrite_tac(@lib.range(1L, 5L).map(fn(x491 : Int64) -> @kernel.Thm raise {
     @calc_num.num_conv(@nums.mk_small_numeral(x491))
-  }, @lib.range(1L, 5L)))
+  }))
   let t490 = @simp.rewrite_tac(@list.List([@calc_num.thm("ARITH")]))
   let t489 = @tactics.pop_assum(fn(x486 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s487 = @tactics.mp_tac(x486)

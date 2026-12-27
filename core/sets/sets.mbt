@@ -31078,7 +31078,7 @@ fn step_684() -> Unit raise {
         )
       })(@equal.first_conv(x3654))
     })(
-      ((x3655 : @list.List[@kernel.Term]) => @lib.map(remove_in_conv, x3655))(
+      ((x3655 : @list.List[@kernel.Term]) => x3655.map(remove_in_conv))(
         x3656,
       ),
     )
@@ -31104,7 +31104,7 @@ fn step_684() -> Unit raise {
       (fn(x3660 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
         @lib.setify(x3660)
       })(
-        ((x3661 : @list.List[@kernel.Term]) => @lib.map(rule_head, x3661))(
+        ((x3661 : @list.List[@kernel.Term]) => x3661.map(rule_head))(
           x3662,
         ),
       )
@@ -31124,12 +31124,9 @@ fn step_684() -> Unit raise {
       dtm,
     )
     let insert_in_rule : (@kernel.Thm) -> @kernel.Thm raise = @simp.rewrite_rule(
-      @lib.map(
-        fn(x3668 : @kernel.Term) -> @kernel.Thm raise {
+      pvars.map(fn(x3668 : @kernel.Term) -> @kernel.Thm raise {
           mk_eqin(const_of_var(x3668))
-        },
-        pvars,
-      ),
+        }),
     )
     let t3669 = insert_in_rule(th_cases)
     let t3670 = insert_in_rule(th_induct)

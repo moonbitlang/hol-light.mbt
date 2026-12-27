@@ -20,7 +20,7 @@ fn sat_debugging() -> Ref[Bool] {
 fn step_2() -> Unit raise {
   let t3 = @term_syntax.parse_term("(!((p : Bool) → (q : Bool)) → p) && (!(p → q) → !q) && (!(p || q) → !p) && (!(p || q) → !q) && (p && q → p) && (p && q → q) && (!!p → p)")
   gconjuncts_c.set(match (fn(x2 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-    ((x1 : @list.List[@kernel.Thm]) => @lib.map(@bool.undisch_all, x1))(@bool.conjuncts_rule(x2))
+    ((x1 : @list.List[@kernel.Thm]) => x1.map(@bool.undisch_all))(@bool.conjuncts_rule(x2))
   })(@class.taut(t3)) {
     More(pth_ni1, tail=More(pth_ni2, tail=More(pth_no1, tail=More(pth_no2, tail=More(pth_an1, tail=More(pth_an2, tail=More(pth_nn, tail=Empty))))))) => {
       let p_tm = @kernel.concl(pth_an1)
@@ -404,20 +404,20 @@ fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Term) 
         let (r, _) = x63
         !@kernel.is_var(r)
       }, defg)
-      let eqs = @lib.map(fn(x64 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+      let eqs = mdefs.map(fn(x64 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
         let (r_1, l_1) = x64
         @bool.mk_iff(l_1, r_1)
-      }, mdefs)
+      })
       let clausify : (@kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) raise = fn(x65 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) {
         let eq = x65
         fn(x66 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise {
           let cls = x66
           let fvs = @kernel.frees(eq)
           let eth = @equal.thenc(@canon.nnfc_conv, @canon.cnf_conv)(eq)
-          let tth = @kernel.inst_rule(@lib.map(fn(x67 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
+          let tth = @kernel.inst_rule(fvs.map(fn(x67 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
             let v = x67
             (@lib.apply(lfn_1, v), v)
-          }, fvs), eth)
+          }), eth)
           let xth = @bool.add_assum(stm_1, @kernel.eq_mp(tth, @kernel.refl(@lib.apply(lfn_1, @equal.lhand(eq)))))
           let t68 = @bool.conjuncts_rule(xth)
           @lib.zip(@basics.conjuncts(@kernel.rand(@kernel.concl(eth))), t68).concat(cls)
@@ -433,12 +433,12 @@ fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Term) 
         m.insert(c, th_3)
       }, all_clauses, @sorted_map.SortedMap::empty())
       let vc_1 = (n + 1L)
-      let rcv_1 = FixedArray::from_array((@lib.map(fn(x74 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
+      let rcv_1 = FixedArray::from_array((all_clauses.map(fn(x74 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
         x74.0
-      }, all_clauses)).to_array())
-      let ntdcnf = @bool.list_mk_conj(@lib.map(fn(x75 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
+      })).to_array())
+      let ntdcnf = @bool.list_mk_conj(all_clauses.map(fn(x75 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
         x75.0
-      }, all_clauses))
+      }))
       let th_4 = invoke_minisat(lfn_1)(mcth_1)(stm_1)(ntdcnf)(rcv_1)(vc_1)
       if !(sat_debugging().val) {
         cleanup(@dimacs_tools.tmp_name().val, solvername)
@@ -465,13 +465,13 @@ fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Term) 
           @kernel.is_var(x79)
         })(x80))
       }, @basics.atoms(tm_1))
-      let bvs = @lib.map(fn(x83 : @kernel.Term) -> @kernel.Term {
+      let bvs = pats.map(fn(x83 : @kernel.Term) -> @kernel.Term {
         (fn(x81 : @kernel.HolType) -> @kernel.Term {
           @basics.genvar(x81)
         })((fn(x82 : @kernel.Term) -> @kernel.HolType {
           @kernel.type_of(x82)
         })(x83))
-      }, pats)
+      })
       let tm_p = @basics.subst(@lib.zip(bvs, pats), tm_1)
       try {
         let th_p = prop_prove(tm_p)

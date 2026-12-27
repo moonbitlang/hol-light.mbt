@@ -334,9 +334,9 @@ pub fn parse_expression(x57 : @list.List[String]) -> ((@kernel.Term, @list.List[
     fn(x62 : @list.List[String]) -> (@kernel.Term, @list.List[String]) raise {
       s61(x62)
     }
-  }, @lib.map(fn(x63 : (String, @kernel.Term)) -> String {
+  }, maxima_ops().map(fn(x63 : (String, @kernel.Term)) -> String {
     x63.0
-  }, maxima_ops()), parse_neg)(inp_3)
+  }), parse_neg)(inp_3)
 }
 
 ///|

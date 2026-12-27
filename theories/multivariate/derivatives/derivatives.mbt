@@ -3736,9 +3736,9 @@ fn step_137() -> Unit raise {
   let t2545 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t2544 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
   let t2541 = @kernel.assume_rule(@term_syntax.parse_term("bilinear((h : (Cart[Real, M], Cart[Real, N]) -> Cart[Real, P]))"))
-  let t2543 = @simp.rewrite_tac(@lib.map(fn(x2542 : @kernel.Thm) -> @kernel.Thm raise {
+  let t2543 = @simp.rewrite_tac(@list.List([@vectors.thm("BILINEAR_RZERO"), @vectors.thm("BILINEAR_LZERO"), @vectors.thm("BILINEAR_LADD"), @vectors.thm("BILINEAR_RADD"), @vectors.thm("BILINEAR_LMUL"), @vectors.thm("BILINEAR_RMUL"), @vectors.thm("BILINEAR_LSUB"), @vectors.thm("BILINEAR_RSUB")]).map(fn(x2542 : @kernel.Thm) -> @kernel.Thm raise {
     @drule.match_mp(x2542)(t2541)
-  }, @list.List([@vectors.thm("BILINEAR_RZERO"), @vectors.thm("BILINEAR_LZERO"), @vectors.thm("BILINEAR_LADD"), @vectors.thm("BILINEAR_RADD"), @vectors.thm("BILINEAR_LMUL"), @vectors.thm("BILINEAR_RMUL"), @vectors.thm("BILINEAR_LSUB"), @vectors.thm("BILINEAR_RSUB")])))
+  }))
   let t2538 = @drule.match_mp(@topology.thm("LIM_ADD"))
   let t2540 = @tactics.disch_then(fn(x2539 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x2535 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {

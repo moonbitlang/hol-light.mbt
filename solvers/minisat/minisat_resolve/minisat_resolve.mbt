@@ -61,10 +61,10 @@ fn step_2() -> Unit raise {
     let instantiate_all_underlying : (@kernel.Thm) -> @kernel.Thm raise = fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x13
       let fvs = @basics.thm_frees(th)
-      let tms = @lib.map(fn(x14 : @kernel.Term) -> @kernel.Term {
+      let tms = fvs.map(fn(x14 : @kernel.Term) -> @kernel.Term {
         let v = x14
         @lib.tryapplyd(lfn, v, v)
-      }, fvs)
+      })
       @kernel.inst_rule(@lib.zip(tms, fvs), th)
     }
     fn(x15 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) {

@@ -10318,25 +10318,19 @@ fn step_48() -> Unit {
       let m = @num.sub_num(n, num_1())
       let pfact = multifactor(m)
       let primes = setify_num(pfact)
-      let ms = @lib.map(
-        fn(x1088 : @num.Num) -> @num.Num raise {
+      let ms = primes.map(fn(x1088 : @num.Num) -> @num.Num raise {
           let d = x1088
           @num.div_num(m, d)
-        },
-        primes,
-      )
+        })
       let a = find_primitive_root(m)(ms)(n)
       Certificate::Primroot_and_factors(
         (
           (n, pfact),
           a,
-          @lib.map(
-            fn(x1089 : @num.Num) -> (@num.Num, Certificate) raise {
+          primes.map(fn(x1089 : @num.Num) -> (@num.Num, Certificate) raise {
               let n_1 = x1089
               (n_1, cert_prime(n_1))
-            },
-            primes,
-          ),
+            }),
         ),
       )
     }
@@ -10598,7 +10592,7 @@ fn step_51() -> Unit raise {
         lookup_under_num(n, prime_theorem_cache().val) catch {
           Failure(_) => {
             let t1123 = (@nums.mk_numeral(a), a_tm)
-            let t1124 = (@lists.mk_flist(@lib.map(@nums.mk_numeral, ps)), ps_tm)
+            let t1124 = (@lists.mk_flist(ps.map(@nums.mk_numeral)), ps_tm)
             let th1 = @kernel.inst_rule(
               @list.List([(@nums.mk_numeral(n), n_tm), t1124, t1123]),
               thm_store.get("LUCAS_PRIMEFACT"),
@@ -10611,14 +10605,11 @@ fn step_51() -> Unit raise {
               @kernel.eq_mp(th3, th2),
             )
             let ants = @basics.conjuncts(@equal.lhand(@kernel.concl(th4)))
-            let certs = @lib.map(
-              fn(x1126 : @kernel.Term) -> Certificate raise {
+            let certs = ants.map(fn(x1126 : @kernel.Term) -> Certificate raise {
                 let t = x1126
                 lookup_under_num(@basics.dest_numeral(@kernel.rand(t)), ncerts)
-              },
-              ants,
-            )
-            let ths = @lib.map(check_certificate_1, certs)
+              })
+            let ths = certs.map(check_certificate_1)
             let fth = @bool.mp(th4, @lib.end_itlist(@bool.conj, ths))
             {
               prime_theorem_cache().val = prime_theorem_cache().val.prepend(
@@ -10681,13 +10672,13 @@ fn step_53() -> Unit raise {
     let t1129 = (@nums.mk_numeral(n), n_tm)
     let th1 = @kernel.inst_rule(
       @list.List([
-        (@lists.mk_flist(@lib.map(@nums.mk_numeral, pfact)), ps_tm),
+        (@lists.mk_flist(pfact.map(@nums.mk_numeral)), ps_tm),
         t1129,
       ]),
       pth,
     )
     let th2 = @kernel.trans(th1, start_conv(@kernel.rand(@kernel.concl(th1))))
-    let ths = @lib.map(prove_prime, pfact)
+    let ths = pfact.map(prove_prime)
     let t1130 = @lib.end_itlist(@bool.conj, ths)
     @kernel.eq_mp(@equal.sym(th2), t1130)
   })
@@ -10802,14 +10793,11 @@ pub fn prime_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// Library/pratt.ml:968
 fn step_56() -> Unit raise {
   ignore(
-    @lib.map(
-      fn(x1139 : Int64) -> @kernel.Thm raise {
+    @lib.range(0L, 50L).map(fn(x1139 : Int64) -> @kernel.Thm raise {
         ((x1138 : @kernel.Term) => @lib.time(prime_test, x1138))(
           @nums.mk_small_numeral(x1139),
         )
-      },
-      @lib.range(0L, 50L),
-    ),
+      }),
   )
 }
 
@@ -10847,16 +10835,13 @@ fn step_61() -> Unit raise {
 /// Library/pratt.ml:984
 fn step_62() -> Unit raise {
   ignore(
-    @lib.map(
-      fn(x1141 : Int64) -> @kernel.Thm raise {
+    @list.List([
+        3L, 5L, 7L, 13L, 23L, 43L, 83L, 163L, 317L, 631L, 1259L, 2503L, 4001L,
+      ]).map(fn(x1141 : Int64) -> @kernel.Thm raise {
         ((x1140 : @kernel.Term) => @lib.time(prime_test, x1140))(
           @nums.mk_small_numeral(x1141),
         )
-      },
-      @list.List([
-        3L, 5L, 7L, 13L, 23L, 43L, 83L, 163L, 317L, 631L, 1259L, 2503L, 4001L,
-      ]),
-    ),
+      }),
   )
 }
 

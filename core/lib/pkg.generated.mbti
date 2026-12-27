@@ -189,8 +189,6 @@ pub fn[A, B] list_split(@list.List[(A, B)]) -> (@list.List[A], @list.List[B])
 
 pub fn lsr_int64(Int64, Int64) -> Int64
 
-pub fn[A, B] map((A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
-
 pub fn[A, B, C] map2((A, B) -> C raise?, @list.List[A], @list.List[B]) -> @list.List[C] raise
 
 pub fn[K, V, W] mapf((V) -> W raise?, Func[K, V]) -> Func[K, W] raise?

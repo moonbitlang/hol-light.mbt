@@ -17528,17 +17528,14 @@ fn step_48() -> Unit raise {
           @equal.land_conv(fn(_ : @kernel.Term) -> @kernel.Thm { tha }),
           th,
         )
-        let dths = @lib.map(
-          fn(x1909 : @kernel.Term) -> @kernel.Thm raise {
+        let dths = dhyps.map(fn(x1909 : @kernel.Term) -> @kernel.Thm raise {
             (fn(x1908 : @kernel.Term) -> @kernel.Thm raise {
               diff_conv_1(@equal.lhand(x1908))
             })(@kernel.rator(x1909))
-          },
-          dhyps,
-        )
+          })
         let t1910 = @lib.end_itlist(
           @bool.conj,
-          dths.concat(@lib.map(@kernel.assume_rule, sides)),
+          dths.concat(sides.map(@kernel.assume_rule)),
         )
         @drule.match_mp(thb)(t1910)
       }

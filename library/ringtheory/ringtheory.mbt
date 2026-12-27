@@ -34064,17 +34064,14 @@ fn step_743() -> Unit raise {
   )
   let t3884 = @simp.rewrite_rule(@list.List([@class.thm("FUN_EQ_THM")]))
   let t3886 = @simp.rewrite_tac(
-    @lib.map(
-      fn(x3885 : @kernel.Thm) -> @kernel.Thm raise { @equal.gsym(t3884(x3885)) },
-      @list.List([
+    @list.List([
         thm_store.get("ring_carrier"),
         thm_store.get("ring_0"),
         thm_store.get("ring_1"),
         thm_store.get("ring_neg"),
         thm_store.get("ring_add"),
         thm_store.get("ring_mul"),
-      ]),
-    ),
+      ]).map(fn(x3885 : @kernel.Thm) -> @kernel.Thm raise { @equal.gsym(t3884(x3885)) }),
   )
   let t3883 = @simp.rewrite_tac(
     @list.List([@equal.gsym(@bool.conjunct2(thm_store.get("ring_tybij")))]),
@@ -48953,16 +48950,13 @@ fn step_874() -> Unit raise {
         @bool.conjuncts_rule(@kernel.assume_rule(ant)),
       )
       let cth_1 = decorule(con)
-      let atms = @lib.map(
-        fn(x5565 : @kernel.Thm) -> @kernel.Term raise {
+      let atms = aths.map(fn(x5565 : @kernel.Thm) -> @kernel.Term raise {
           @equal.lhand(
             (fn(x5564 : @kernel.Thm) -> @kernel.Term {
               @kernel.concl(x5564)
             })(x5565),
           )
-        },
-        aths,
-      )
+        })
       let ctm = @equal.lhand(@kernel.rand(@kernel.concl(cth_1)))
       let ctms = ring_ring_cofactors_universal(atms)(ctm)
       let zths = @lib.map2(
@@ -49043,12 +49037,9 @@ fn step_874() -> Unit raise {
           )
         },
         @kernel.freesl(
-          @lib.map(
-            fn(x5581 : @kernel.Thm) -> @kernel.Term {
+          ths.map(fn(x5581 : @kernel.Thm) -> @kernel.Term {
               @kernel.concl(x5581)
-            },
-            ths,
-          ).prepend(tm_1),
+            }).prepend(tm_1),
         ),
       )
       if Int::to_int64(@lib.length(rtms)) != 1L {
@@ -49150,12 +49141,9 @@ fn step_874() -> Unit raise {
           let t5603 = @kernel.rand(@kernel.concl(th_p))
           @bool.mk_imp(
             @bool.list_mk_conj(
-              @lib.map(
-                fn(x5602 : @kernel.Thm) -> @kernel.Term {
+              ths_p.map(fn(x5602 : @kernel.Thm) -> @kernel.Term {
                   @kernel.concl(x5602)
-                },
-                ths_p,
-              ),
+                }),
             ),
             t5603,
           )
@@ -49169,8 +49157,7 @@ fn step_874() -> Unit raise {
           },
           utm,
         )
-        let gvs = @lib.map(
-          fn(x5607 : @kernel.Term) -> @kernel.Term {
+        let gvs = hvs.map(fn(x5607 : @kernel.Term) -> @kernel.Term {
             (fn(x5605 : @kernel.HolType) -> @kernel.Term {
               @basics.genvar(x5605)
             })(
@@ -49178,9 +49165,7 @@ fn step_874() -> Unit raise {
                 @kernel.type_of(x5606)
               })(x5607),
             )
-          },
-          hvs,
-        )
+          })
         let vtm = @basics.subst(@lib.zip(gvs, hvs), utm)
         let arty = @kernel.mk_type("ring", @list.List([@kernel.aty]))
         let t5609 = @kernel.inst(@list.List([(@kernel.aty, dty_p)]), vtm)
@@ -49371,7 +49356,7 @@ fn step_874() -> Unit raise {
       let (avs_p, bod_p) = @basics.strip_forall(tm_p_1)
       let th2_3 = @lib.end_itlist(
         @bool.conj,
-        @lib.map(ring_ring_core, @basics.conjuncts(bod_p)),
+        @basics.conjuncts(bod_p).map(ring_ring_core),
       )
       let t5643 = @bool.genl(avs_p, th2_3)
       let th3_1 = @kernel.eq_mp(@equal.sym(th1_5), t5643)
@@ -247837,14 +247822,11 @@ fn step_2153() -> Unit raise {
       },
       utm,
     )
-    let gvs = @lib.map(
-      fn(x27032 : @kernel.Term) -> @kernel.Term raise {
+    let gvs = hvs.map(fn(x27032 : @kernel.Term) -> @kernel.Term raise {
         let t_9 = x27032
         let t27033 = @kernel.type_of(t_9)
         @kernel.mk_var(@kernel.dest_var(@kernel.rand(t_9)).0, t27033)
-      },
-      hvs,
-    )
+      })
     let vtm = @basics.subst(@lib.zip(gvs, hvs), utm)
     let arty = @kernel.mk_type("ring", @list.List([@kernel.aty]))
     let t27035 = @kernel.inst(@list.List([(@kernel.aty, dty_p)]), vtm)
@@ -247938,7 +247920,7 @@ fn step_2153() -> Unit raise {
         let th_2 = x27048
         disch_ndisj_rule(@bool.disch(pst, th_2))
       },
-      @lib.map(@bool.mk_neg, psides),
+      psides.map(@bool.mk_neg),
       th1_1,
     )
     let th3_1 = @kernel.inst_rule(
@@ -248020,7 +248002,7 @@ fn step_2153() -> Unit raise {
       let (avs_p, bod_p) = @basics.strip_forall(tm_p)
       let th2_2 = @lib.end_itlist(
         @bool.conj,
-        @lib.map(integral_domain_core, @basics.conjuncts(bod_p)),
+        @basics.conjuncts(bod_p).map(integral_domain_core),
       )
       let t27063 = @bool.genl(avs_p, th2_2)
       let th3_2 = @kernel.eq_mp(@equal.sym(th1_2), t27063)
@@ -248138,8 +248120,7 @@ fn step_2154() -> Unit raise {
     ) raise) raise {
       let (asl, w) = x27069
       let t27078 = @kernel.freesl(
-        @lib.map(
-          fn(x27077 : (String, @kernel.Thm)) -> @kernel.Term {
+        asl.map(fn(x27077 : (String, @kernel.Thm)) -> @kernel.Term {
             (fn(x27075 : @kernel.Thm) -> @kernel.Term {
               @kernel.concl(x27075)
             })(
@@ -248147,9 +248128,7 @@ fn step_2154() -> Unit raise {
                 x27076.1
               })(x27077),
             )
-          },
-          asl,
-        ),
+          }),
       )
       let t27079 = @lib.union(@kernel.frees(w), t27078)
       let t27071 = @term_syntax.parse_type("A")
@@ -248163,14 +248142,11 @@ fn step_2154() -> Unit raise {
         },
         t27079,
       )
-      let cjs = @lib.map(
-        fn(x27080 : @kernel.Term) -> @kernel.Term raise {
+      let cjs = vs.map(fn(x27080 : @kernel.Term) -> @kernel.Term raise {
           let x = x27080
           let t27081 = @term_syntax.parse_term("IN((x : A), ring_carrier((f : Ring[A])))")
           @kernel.vsubst(@list.List([(x, @term_syntax.parse_term("(x : A)"))]), t27081)
-        },
-        vs,
-      )
+        })
       if cjs == @list.List([]) {
         @tactics.all_tac
       } else {
@@ -249128,21 +249104,15 @@ fn step_2158() -> Unit raise {
       )(thm_store.get("RING_PULL_DIV")),
     ),
   )
-  let simpers = @lib.map(
-    (x27165 : @kernel.Thm) => {
+  let simpers = divthms.map((x27165 : @kernel.Thm) => {
       @drule.part_match(
         fn(x27164 : @kernel.Term) -> @kernel.Term raise {
           @equal.lhand(@kernel.rand(x27164))
         },
         x27165,
       )
-    },
-    divthms,
-  )
-  let siders = @lib.map(
-    (x27166 : @kernel.Thm) => @drule.part_match(@kernel.rand, x27166),
-    sidethms,
-  )
+    })
+  let siders = sidethms.map((x27166 : @kernel.Thm) => @drule.part_match(@kernel.rand, x27166))
   ring_pull_div_conv_c.set(fn(
     x27167 : @list.List[@kernel.Thm],
   ) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -249170,7 +249140,7 @@ fn step_2158() -> Unit raise {
                   )
                   @bool.mp(
                     th,
-                    @lib.end_itlist(@bool.conj, @lib.map(sideprove, scs)),
+                    @lib.end_itlist(@bool.conj, scs.map(sideprove)),
                   )
                 },
                 siders,
@@ -249189,7 +249159,7 @@ fn step_2158() -> Unit raise {
           let scs_1 = @basics.conjuncts(@basics.dest_imp(@kernel.concl(th_1)).0)
           @bool.mp(
             th_1,
-            @lib.end_itlist(@bool.conj, @lib.map(sideprove, scs_1)),
+            @lib.end_itlist(@bool.conj, scs_1.map(sideprove)),
           )
         },
         simpers,
@@ -249221,10 +249191,7 @@ pub fn ring_pull_div_tac(
   @tactics.conv_tac(
     @equal.redepth_conv(
       ring_pull_div_conv(
-        @lib.map(
-          fn(x27176 : (String, @kernel.Thm)) -> @kernel.Thm { x27176.1 },
-          asl,
-        ),
+        asl.map(fn(x27176 : (String, @kernel.Thm)) -> @kernel.Thm { x27176.1 }),
       ),
     ),
   )((asl, w))

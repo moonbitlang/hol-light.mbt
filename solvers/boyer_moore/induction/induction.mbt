@@ -122,7 +122,7 @@ pub fn is_rec_const_app(x6 : @kernel.Term) -> Bool raise {
 pub fn possible_inductions(x20 : @kernel.Term) -> ((@list.List[@kernel.Term], @list.List[@kernel.Term])) raise {
   let tm = x20
   let apps = @support.find_bm_terms(is_rec_const_app, tm)
-  let (rec_args, other_args) = @lib.list_split(@lib.map(fn(x21 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
+  let (rec_args, other_args) = @lib.list_split(apps.map(fn(x21 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
     let app = x21
     let (f, args) = @basics.strip_comb(app)
     let name = @kernel.dest_const(f).0
@@ -130,7 +130,7 @@ pub fn possible_inductions(x20 : @kernel.Term) -> ((@list.List[@kernel.Term], @l
       x22.0
     })(@environment.get_def(name))
     @support.remove_el(n, args)
-  }, apps))
+  }))
   let vars = @lib.setify(@lib.filter(fn(x23 : @kernel.Term) -> Bool {
     @kernel.is_var(x23)
   }, rec_args))
@@ -178,8 +178,8 @@ pub fn induction_heuristic(x28 : @kernel.Term, x29 : Bool) -> ((@list.List[(@ker
       }
     }), th1)
     let new_goals = @support.conj_list(@kernel.rand(@kernel.rator(@kernel.concl(th2))))
-    let ths = @lib.map(@equal.repeatc((x31 : @kernel.Term) => depth_forall_conv(right_imp_forall_conv, x31)), new_goals)
-    let (varsl, tml) = @lib.list_split(@lib.map(fn(x35 : @kernel.Thm) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+    let ths = new_goals.map(@equal.repeatc((x31 : @kernel.Term) => depth_forall_conv(right_imp_forall_conv, x31)))
+    let (varsl, tml) = @lib.list_split(ths.map(fn(x35 : @kernel.Thm) -> (@list.List[@kernel.Term], @kernel.Term) raise {
       (fn(x33 : @kernel.Term) -> (@list.List[@kernel.Term], @kernel.Term) raise {
         (fn(x32 : @kernel.Term) -> (@list.List[@kernel.Term], @kernel.Term) {
           @basics.strip_forall(x32)
@@ -187,20 +187,20 @@ pub fn induction_heuristic(x28 : @kernel.Term, x29 : Bool) -> ((@list.List[(@ker
       })((fn(x34 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x34)
       })(x35))
-    }, ths))
+    }))
     let proof : (@list.List[@kernel.Thm]) -> @kernel.Thm raise = fn(x36 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
       let thl = x36
-      let thl_p = @lib.map((x37 : (@list.List[@kernel.Term], @kernel.Thm)) => @lib.uncurry(@bool.genl, x37), @support.lcombinep(varsl, thl))
-      let thl_p_p = @lib.map(fn(x38 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm raise {
+      let thl_p = @support.lcombinep(varsl, thl).map((x37 : (@list.List[@kernel.Term], @kernel.Thm)) => @lib.uncurry(@bool.genl, x37))
+      let thl_p_p = @support.lcombinep(ths, thl_p).map(fn(x38 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm raise {
         let (eq, th) = x38
         @kernel.eq_mp(@equal.sym(eq), th)
-      }, @support.lcombinep(ths, thl_p))
+      })
       @bool.spec(var_, @bool.mp(th2, @environment.list_conj(thl_p_p)))
     }
-    (@lib.map(fn(x39 : @kernel.Term) -> (@kernel.Term, Bool) {
+    (tml.map(fn(x39 : @kernel.Term) -> (@kernel.Term, Bool) {
       let tm_2 = x39
       (tm_2, (@basics.is_imp(tm_2) && !@basics.is_neg(tm_2)))
-    }, tml), (x40 : @list.List[@kernel.Thm]) => @waterfall.apply_fproof("induction_heuristic", proof, tml, x40))
+    }), (x40 : @list.List[@kernel.Thm]) => @waterfall.apply_fproof("induction_heuristic", proof, tml, x40))
   } catch {
     Failure(_) => raise Failure("induction_heuristic")
     e => raise e

@@ -121,10 +121,9 @@ pub fn prioritize_overload(ty : HolType) -> Unit raise {
           s1 == s &&
           @lib.mem(
             ty,
-            @lib.map(
-              (p : (HolType, HolType)) => p.0,
-              @basics.type_match(gty, t, @list.List([])),
-            ),
+            @basics.type_match(gty, t, @list.List([])).map((
+              p : (HolType, HolType),
+            ) => p.0),
           )
         },
         @printer.the_interface.val,
@@ -280,8 +279,7 @@ fn pmk_numeral(n : @num.Num) -> Preterm raise {
 ///|
 fn pretype_subst(th : List[(Pretype, Pretype)], ty : Pretype) -> Pretype raise {
   match ty {
-    Ptycon(tycon, args) =>
-      Ptycon(tycon, @lib.map(a => pretype_subst(th, a), args))
+    Ptycon(tycon, args) => Ptycon(tycon, args.map(a => pretype_subst(th, a)))
     Utv(_) => {
       for p in th {
         if p.1 == ty {
@@ -300,7 +298,7 @@ fn pretype_subst(th : List[(Pretype, Pretype)], ty : Pretype) -> Pretype raise {
 fn pretype_instance(ty : HolType) -> Pretype raise {
   let gty = pretype_of_type(ty)
   let tyvs = @kernel.tyvars(ty).map(pretype_of_type)
-  let subs = @lib.map(tv => (new_type_var(), tv), tyvs)
+  let subs = tyvs.map(tv => (new_type_var(), tv))
   pretype_subst(subs, gty)
 }
 
@@ -360,7 +358,7 @@ fn string_of_pretype(stvs : List[Int64], ty : Pretype) -> String raise {
           },
         )
       Utv(v) => @kernel.mk_vartype(v)
-      Ptycon(con, args) => @kernel.mk_type(con, @lib.map(conv, args))
+      Ptycon(con, args) => @kernel.mk_type(con, args.map(conv))
     }
   }
 
@@ -675,7 +673,7 @@ fn type_of_pretype_base(ty : Pretype) -> (HolType, Bool) raise {
     Stv(n) => (@kernel.mk_vartype("?" + n.to_string()), true)
     Utv(v) => (@kernel.mk_vartype(v), false)
     Ptycon(con, args) => {
-      let (args1, translated) = @lib.unzip(@lib.map(type_of_pretype_base, args))
+      let (args1, translated) = @lib.unzip(args.map(type_of_pretype_base))
       (@kernel.mk_type(con, args1), translated.any(b => b))
     }
   }

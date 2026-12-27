@@ -122,16 +122,16 @@ pub fn invokesat(x7 : @sat_solvers.SatSolver, x8 : String?, x9 : @kernel.Term, x
       } else {
         let model1 = parsesat((start_string, end_string), sat_res)
         let model2 = if only_true {
-          model1.concat(@lib.map(fn(x11 : Int64) -> Int64 {
+          model1.concat(@lib.subtract(@dimacs_tools.showsatvarmap(()).1.map(fn(x12 : (@kernel.Term, Int64)) -> Int64 {
+            x12.1
+          }), model1).map(fn(x11 : Int64) -> Int64 {
             let n_1 = x11
             (0L - n_1)
-          }, @lib.subtract(@lib.map(fn(x12 : (@kernel.Term, Int64)) -> Int64 {
-            x12.1
-          }, @dimacs_tools.showsatvarmap(()).1), model1)))
+          }))
         } else {
           model1
         }
-        Some(@lib.map(@dimacs_tools.inttoliteral, model2))
+        Some(model2.map(@dimacs_tools.inttoliteral))
       }
     }
   }
@@ -181,14 +181,14 @@ pub fn satcheck(x15 : @list.List[@kernel.Term], x16 : @kernel.Term) -> @kernel.T
   try {
     let mtm = @bool.list_mk_conj(model)
     let th1 = @kernel.assume_rule(mtm)
-    let thl = @lib.map(fn(x17 : @kernel.Thm) -> @kernel.Thm raise {
+    let thl = @bool.conjuncts_rule(th1).map(fn(x17 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x17
       if @basics.is_neg(@kernel.concl(th)) {
         @bool.mp(@bool.spec(@basics.dest_neg(@kernel.concl(th)), thm_store.get("EQF_Imp1")), th)
       } else {
         @bool.mp(@bool.spec(@kernel.concl(th), thm_store.get("EQT_Imp1")), th)
       }
-    }, @bool.conjuncts_rule(th1))
+    })
     let th3 = @equal.subs_conv(thl)(t)
     let th4 = @equal.conv_rule(@equal.rand_conv(@simp.rewrite_conv(@list.List([]))), th3)
     let th5 = @bool.mp(@bool.spec(t, thm_store.get("EQT_Imp2")), th4)

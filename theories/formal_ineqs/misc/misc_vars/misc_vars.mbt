@@ -1964,10 +1964,10 @@ pub fn mk_real_list(x14 : @list.List[@kernel.Term]) -> @kernel.Term raise {
 pub fn mk_names(x15 : Int64, x16 : String) -> @list.List[String] {
   let n = x15
   let prefix = x16
-  @lib.map(fn(x17 : Int64) -> String {
+  @lib.range(1L, n).map(fn(x17 : Int64) -> String {
     let i = x17
     (prefix + Int64::to_string(i))
-  }, @lib.range(1L, n))
+  })
 }
 
 ///|
@@ -1975,7 +1975,7 @@ pub fn mk_names(x15 : Int64, x16 : String) -> @list.List[String] {
 pub fn mk_real_vars(x18 : Int64, x19 : String) -> @list.List[@kernel.Term] raise {
   let n = x18
   let prefix = x19
-  @lib.map(fn(x25 : String) -> @kernel.Term raise {
+  mk_names(n, prefix).map(fn(x25 : String) -> @kernel.Term raise {
     (fn(x23 : String) -> ((@kernel.HolType) -> @kernel.Term raise) {
       fn(x24 : @kernel.HolType) -> @kernel.Term {
         ((x21 : String, x22 : @kernel.HolType) => @lib.curry(fn(x20 : (String, @kernel.HolType)) -> @kernel.Term {
@@ -1983,7 +1983,7 @@ pub fn mk_real_vars(x18 : Int64, x19 : String) -> @list.List[@kernel.Term] raise
         }, x21, x22))(x23, x24)
       }
     })(x25)(real_ty())
-  }, mk_names(n, prefix))
+  })
 }
 
 ///|

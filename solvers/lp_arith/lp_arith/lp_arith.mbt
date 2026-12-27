@@ -172,57 +172,57 @@ pub fn lp_prover(x20 : @list.List[@lib.Func[@kernel.Term, @num.Num]], x21 : @lis
   let nr = Int::to_int64(@lib.length(eq.concat(le.concat(lt))))
   let get_row : (@kernel.Term) -> @list.List[@num.Num] raise = fn(x28 : @kernel.Term) -> @list.List[@num.Num] {
     let v = x28
-    @lib.map(fn(x29 : @lib.Func[@kernel.Term, @num.Num]) -> @num.Num {
+    eq.concat(le.concat(lt)).map(fn(x29 : @lib.Func[@kernel.Term, @num.Num]) -> @num.Num {
       let x = x29
       @lib.applyd(x, fn(_ : @kernel.Term) -> @num.Num {
         @num.num_0
       }, v)
-    }, eq.concat(le.concat(lt)))
+    })
   }
   let one_at : (Int64) -> @list.List[@list.List[@num.Num]] raise = fn(x33 : Int64) -> @list.List[@list.List[@num.Num]] raise {
     let n_1 = x33
-    @lib.map(fn(x34 : Int64) -> @list.List[@num.Num] raise {
+    @lib.range(0L, (n_1 - 1L)).map(fn(x34 : Int64) -> @list.List[@num.Num] raise {
       let i = x34
       let t35 = (@list.List([@num.num_1])).concat(rep_l(((n_1 - i) - 1L), @num.num_0))
       rep_l(i, @num.num_0).concat(t35)
-    }, @lib.range(0L, (n_1 - 1L)))
+    })
   }
-  let main_rows = @lib.map(fn(x37 : @kernel.Term) -> @list.List[@num.Num] raise {
+  let main_rows = vars.map(fn(x37 : @kernel.Term) -> @list.List[@num.Num] raise {
     (fn(x36 : @list.List[@num.Num]) -> @list.List[@num.Num] {
       let l = x36
       l.prepend(@num.num_0)
     })(get_row(x37))
-  }, vars)
+  })
   let t38 = rep_l(Int::to_int64(@lib.length(lt)), @num.num_1)
   let t39 = rep_l(Int::to_int64(@lib.length(le)), @num.num_0).concat(t38)
   let t40 = rep_l(Int::to_int64(@lib.length(eq)), @num.num_0).concat(t39)
   let lt_row = (@list.List([@num.minus_num(@num.num_1)])).concat(t40)
-  let pos_rows = @lib.map(fn(x41 : @list.List[@num.Num]) -> @list.List[@num.Num] raise {
+  let pos_rows = one_at(Int::to_int64(@lib.length(le.concat(lt)))).map(fn(x41 : @list.List[@num.Num]) -> @list.List[@num.Num] raise {
     let l_1 = x41
     rep_l((Int::to_int64(@lib.length(eq)) + 1L), @num.num_0).concat(l_1)
-  }, one_at(Int::to_int64(@lib.length(le.concat(lt)))))
+  })
   let bvec = get_row(one_tm).prepend(@num.num_0)
   let mat = main_rows.concat((@list.List([lt_row])).concat(pos_rows))
   let string_of_row : (@list.List[@num.Num]) -> String raise = fn(x45 : @list.List[@num.Num]) -> String {
     (fn(x42 : @list.List[String]) -> String {
       (x42).to_array().join(" ")
-    })(((x44 : @list.List[@num.Num]) => @lib.map(fn(x43 : @num.Num) -> String {
+    })(((x44 : @list.List[@num.Num]) => x44.map(fn(x43 : @num.Num) -> String {
       @num.string_of_num(x43)
-    }, x44))(x45))
+    }))(x45))
   }
   let t49 = (@list.List(["minimize", string_of_row(bvec)])).to_array().join(" ")
-  let t50 = (@lib.map(string_of_row, mat)).to_array().join("\n")
+  let t50 = (mat.map(string_of_row)).to_array().join("\n")
   let t48 = Int64::to_string((nr + 1L))
   let t51 = (@list.List([Int64::to_string(Int::to_int64(@lib.length(mat))), t48, "rational"])).to_array().join(" ")
-  let t47 = (" " + (@lib.map(fn(x46 : Int64) -> String {
+  let t47 = (" " + (@lib.range(1L, Int::to_int64(@lib.length(main_rows))).map(fn(x46 : Int64) -> String {
     Int64::to_string(x46)
-  }, @lib.range(1L, Int::to_int64(@lib.length(main_rows))))).to_array().join(" "))
+  })).to_array().join(" "))
   let cddlp = (@list.List(["H-representation", ("linearity " + (Int64::to_string(Int::to_int64(@lib.length(main_rows))) + t47)), "begin", t51, t50, "end", t49])).to_array().join("\n")
   let outp = cdd(cddlp)
   let res = if (outp == "No Contradiction") {
     raise Failure("No contradiction")
   } else {
-    @lib.map(@num.nums_num_of_string, words(outp))
+    words(outp).map(@num.nums_num_of_string)
   }
   let t52 = take(nlt, drop_((nle + neq), res))
   let t53 = take(nle, drop_(neq, res))
@@ -295,27 +295,27 @@ fn step_3() -> Unit raise {
     let translator = x68
     fn(x69 : (@list.List[@kernel.Thm], @list.List[@kernel.Thm], @list.List[@kernel.Thm])) -> @kernel.Thm raise {
       let (eq, le, lt) = x69
-      let eq_pols = @lib.map(fn(x72 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
+      let eq_pols = eq.map(fn(x72 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
         (fn(x70 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
           lin_of_hol(@equal.lhand(x70))
         })((fn(x71 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x71)
         })(x72))
-      }, eq)
-      let le_pols = @lib.map(fn(x75 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
+      })
+      let le_pols = le.map(fn(x75 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
         (fn(x73 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
           lin_of_hol(@equal.lhand(x73))
         })((fn(x74 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x74)
         })(x75))
-      }, le)
-      let lt_pols = @lib.map(fn(x78 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
+      })
+      let lt_pols = lt.map(fn(x78 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
         (fn(x76 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
           lin_of_hol(@equal.lhand(x76))
         })((fn(x77 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x77)
         })(x78))
-      }, lt)
+      })
       let aliens = @lib.filter(is_alien, @lib.itlist(fn(x82 : @lib.Func[@kernel.Term, @num.Num], x83 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
         (fn(x79 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) {
           fn(x80 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
@@ -325,15 +325,15 @@ fn step_3() -> Unit raise {
           @lib.dom(x81)
         })(x82))(x83)
       }, eq_pols.concat(le_pols.concat(lt_pols)), @list.List([])))
-      let le_pols_p = le_pols.concat(@lib.map(fn(x84 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
+      let le_pols_p = le_pols.concat(aliens.map(fn(x84 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
         let v = x84
         @lib.single(v, @num.num_of_int64(1L))
-      }, aliens))
+      }))
       let proof = lp_prover(eq_pols, le_pols_p, lt_pols)
-      let le_p = le.concat(@lib.map(fn(x85 : @kernel.Term) -> @kernel.Thm raise {
+      let le_p = le.concat(aliens.map(fn(x85 : @kernel.Term) -> @kernel.Thm raise {
         let a = x85
         @kernel.inst_rule(@list.List([(@kernel.rand(a), n_tm)]), pth)
-      }, aliens))
+      }))
       translator((eq, le_p, lt))(proof)
     }
   })

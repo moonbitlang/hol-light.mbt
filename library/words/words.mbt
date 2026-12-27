@@ -206,14 +206,11 @@ fn step_19() -> Unit raise {
     let m = word_sizes().val
     let m2 = word_pow2sizes().val
     let t5 = @equal.rand_conv(@calc_num.num_exp_conv)
-    let l2 = @lib.map(
-      fn(x8 : @kernel.Thm) -> @kernel.Thm raise {
+    let l2 = l.map(fn(x8 : @kernel.Thm) -> @kernel.Thm raise {
         ((x6 : @kernel.Thm) => @equal.conv_rule(t5, x6))(
           ((x7 : @kernel.Thm) => @equal.ap_term(ptm, x7))(x8),
         )
-      },
-      l,
-    )
+      })
     if @lib.subset(l, m) {
       ()
     } else {
@@ -23171,21 +23168,7 @@ fn step_594() -> Unit raise {
   )
   word_simple_subword_conv_c.set(
     match
-      @lib.map(
-        (x2655 : @list.List[@kernel.Thm]) => {
-          @lib.map(
-            (x2654 : @kernel.Thm) => {
-              @drule.part_match(
-                fn(x2653 : @kernel.Term) -> @kernel.Term raise {
-                  @equal.lhand(@kernel.rand(x2653))
-                },
-                x2654,
-              )
-            },
-            x2655,
-          )
-        },
-        @list.List([
+      @list.List([
           @list.List([thm_store.get("WORD_SUBWORD_JOIN_LOWER"), thm_store.get("WORD_SUBWORD_JOIN_UPPER")]),
           @list.List([thm_store.get("WORD_SUBWORD_INSERT_OUTER"), thm_store.get("WORD_SUBWORD_INSERT_INNER")]),
           @list.List([thm_store.get("WORD_SUBWORD_ZX_TRIVIAL"), thm_store.get("WORD_SUBWORD_ZX")]),
@@ -23193,8 +23176,16 @@ fn step_594() -> Unit raise {
           @list.List([thm_store.get("WORD_SUBWORD_DUPLICATE")]),
           @list.List([thm_store.get("WORD_SUBWORD_DUPLICATE_DUPLICATE")]),
           @list.List([thm_store.get("WORD_SUBWORD_TRIVIAL")]),
-        ]),
-      ) {
+        ]).map((x2655 : @list.List[@kernel.Thm]) => {
+          x2655.map((x2654 : @kernel.Thm) => {
+              @drule.part_match(
+                fn(x2653 : @kernel.Term) -> @kernel.Term raise {
+                  @equal.lhand(@kernel.rand(x2653))
+                },
+                x2654,
+              )
+            })
+        }) {
       More(
         rules_join,
         tail=More(
@@ -43298,16 +43289,13 @@ pub fn word_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// word_compute_add_convs
 fn step_913() -> Unit {
-  let convlist = @lib.map(
-    fn(
+  let convlist = word_red_conv_list().map(fn(
       x5072 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise),
     ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x5072
       let (c, args) = @basics.strip_comb(pat)
       (c, Int::to_int64(@lib.length(args)), the_conv)
-    },
-    word_red_conv_list(),
-  )
+    })
   word_compute_add_convs_c.set(fn(x5073 : @compute.Compset) -> Unit raise {
     let _ as compset = x5073
     @lib.itlist(
@@ -45553,8 +45541,7 @@ fn step_933() -> Unit raise {
       ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         x5363
       },
-      @lib.map(
-        @simp.rewrite_conv(
+      t5371.map(@simp.rewrite_conv(
           @list.List([
             thm_store.get("relational2"),
             thm_store.get("word_ule"),
@@ -45567,9 +45554,7 @@ fn step_933() -> Unit raise {
             thm_store.get("word_ige"),
             thm_store.get("word_igt"),
           ]),
-        ),
-        t5371,
-      ),
+        )),
     ),
   )
 }
@@ -45734,7 +45719,7 @@ fn step_935() -> Unit raise {
     )
     @lib.end_itlist(
       @bool.conj,
-      @lib.map((x5392 : @kernel.Thm) => @equal.conv_rule(t5391, x5392), ths),
+      ths.map((x5392 : @kernel.Thm) => @equal.conv_rule(t5391, x5392)),
     )
   }
   let bit_tm = @term_syntax.parse_term("(bit : (Num, Word[N]) -> Bool)")
@@ -45747,13 +45732,10 @@ fn step_935() -> Unit raise {
       let ty = @kernel.type_of(tm_1)
       let n = dest_word_ty(ty)
       let btm = @kernel.inst(@list.List([(@basics.mk_finty(n), n_ty)]), bit_tm)
-      @lib.map(
-        fn(x5394 : Int64) -> @kernel.Term raise {
+      @lib.range(0L, (@num.int64_of_num(n) - 1L)).map(fn(x5394 : Int64) -> @kernel.Term raise {
           let i = x5394
           @kernel.mk_comb(@kernel.mk_comb(btm, @nums.mk_small_numeral(i)), tm_1)
-        },
-        @lib.range(0L, (@num.int64_of_num(n) - 1L)),
-      )
+        })
     } catch {
       Failure(_) => @list.List([])
       e => raise e
@@ -45763,7 +45745,7 @@ fn step_935() -> Unit raise {
     x5396 : @kernel.Term,
   ) -> @list.List[@kernel.Term] raise {
     let tm_2 = x5396
-    interleave_l(@lib.map(wordbits_var, @kernel.frees(tm_2)))
+    interleave_l(@kernel.frees(tm_2).map(wordbits_var))
   }
   bitblast_then_c.set(fn(
     x5397 : (@list.List[@kernel.Term]) -> ((
@@ -46037,7 +46019,7 @@ fn step_935() -> Unit raise {
                   )
                 })(
                   ((x5437 : @list.List[@kernel.Thm]) => {
-                    @lib.map(bitblast_equation, x5437)
+                    x5437.map(bitblast_equation)
                   })(x5438),
                 )
               })(

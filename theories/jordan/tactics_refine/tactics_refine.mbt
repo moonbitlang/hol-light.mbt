@@ -72,9 +72,9 @@ fn[TB] f_at_i_l(x6 : (TB) -> TB raise, x7 : Int64, x8 : @list.List[TB]) -> @list
 fn[TA] update_label_l(mk_label : (@list.List[String]) -> String raise, x4 : Int64, x5 : @list.List[(String, TA)]) -> @list.List[(String, TA)] raise {
   let i_1 = x4
   let asl = x5
-  let avoid_2 = @lib.map(fn(x9 : (String, TA)) -> String {
+  let avoid_2 = asl.map(fn(x9 : (String, TA)) -> String {
     x9.0
-  }, asl)
+  })
   let current = @lib.el(@lib.int64_to_int(i_1), avoid_2)
   let new_label = mk_label(avoid_2)
   if (Int::to_int64(@lib.string_length(current)) > 0L) {

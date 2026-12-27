@@ -11490,7 +11490,7 @@ fn step_202() -> Unit raise {
     @term_syntax.parse_term("(∀ f : (A) -> Num, ∀ g : (A) -> Num, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == g(x)) → nsum(s, (i : A) => f(i)) == nsum(s, g)) && (∀ f : (Num) -> Num, ∀ g : (Num) -> Num, ∀ a : Num, ∀ b : Num, (∀ i : Num, a <= i && i <= b → f(i) == g(i)) → nsum(op_dot_dot(a, b), (i : Num) => f(i)) == nsum(op_dot_dot(a, b), g)) && (∀ f : (_) -> Num, ∀ g : (_) -> Num, ∀ p : (_) -> Bool, (∀ x : _, p(x) → f(x) == g(x)) → nsum({(y : _) | p(y)}, (i : _) => f(i)) == nsum({(y : _) | p(y)}, g))"),
     t1412,
   )
-  @simp.extend_basic_congs(@lib.map(@bool.spec_all, @bool.conjuncts_rule(th)))
+  @simp.extend_basic_congs(@bool.conjuncts_rule(th).map(@bool.spec_all))
 }
 
 ///|
@@ -15618,7 +15618,7 @@ fn step_314() -> Unit raise {
     @term_syntax.parse_term("(∀ f : (A) -> Real, ∀ g : (A) -> Real, ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == g(x)) → sum(s, (i : A) => f(i)) == sum(s, g)) && (∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ a : Num, ∀ b : Num, (∀ i : Num, a <= i && i <= b → f(i) == g(i)) → sum(op_dot_dot(a, b), (i : Num) => f(i)) == sum(op_dot_dot(a, b), g)) && (∀ f : (_) -> Real, ∀ g : (_) -> Real, ∀ p : (_) -> Bool, (∀ x : _, p(x) → f(x) == g(x)) → sum({(y : _) | p(y)}, (i : _) => f(i)) == sum({(y : _) | p(y)}, g))"),
     t1907,
   )
-  @simp.extend_basic_congs(@lib.map(@bool.spec_all, @bool.conjuncts_rule(th)))
+  @simp.extend_basic_congs(@bool.conjuncts_rule(th).map(@bool.spec_all))
 }
 
 ///|

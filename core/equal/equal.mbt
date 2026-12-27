@@ -619,8 +619,8 @@ pub fn subs_conv(ths : List[Thm]) -> Conv {
       if ths.is_empty() {
         @kernel.refl(tm)
       } else {
-        let lefts = @lib.map(th => lhand(@kernel.concl(th)), ths)
-        let gvs = @lib.map(l => @basics.genvar(@kernel.type_of(l)), lefts)
+        let lefts = ths.map(th => lhand(@kernel.concl(th)))
+        let gvs = lefts.map(l => @basics.genvar(@kernel.type_of(l)))
         let pat = @basics.subst(@lib.zip(gvs, lefts), tm)
         let abs = @basics.list_mk_abs(gvs, pat)
         let th = @lib.rev_itlist(

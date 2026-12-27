@@ -366,7 +366,7 @@ fn repeat_on_conj(
       _ => th
     }
   }
-  @lib.end_itlist(@bool.conj, @lib.map(iter, body_conjuncts(thm)))
+  @lib.end_itlist(@bool.conj, body_conjuncts(thm).map(iter))
 }
 
 ///|
@@ -535,7 +535,7 @@ fn[TB] tyi_dt_l(
   match x49 {
     Dterm::Cst(c, dbsk) => Dterm::Cst(@kernel.inst(tysub, c), dbsk)
     Dterm::App(h, l) => {
-      let t50 = @lib.map(tyi_dt, l)
+      let t50 = l.map(tyi_dt)
       Dterm::App(tyi_dt(h), t50)
     }
     Dterm::Abs(v_2) => Dterm::Abs(tyi_dt(v_2))
@@ -935,18 +935,14 @@ fn from_list(x91 : @list.List[@kernel.Thm]) -> Compset raise {
 fn scrub_thms(x92 : @list.List[@kernel.Thm], x93 : Compset) -> Unit raise {
   let lthm = x92
   let rws = x93
-  let tmlist = @lib.map(
-    fn(x96 : @kernel.Thm) -> @kernel.Term raise {
+  let tmlist = lthm.map(fn(x96 : @kernel.Thm) -> @kernel.Term raise {
       (fn(x95 : @list.List[@kernel.Thm]) -> @kernel.Term raise {
         (fn(x94 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x94) })(
           @lib.hd(x95),
         )
       })(body_conjuncts(x96))
-    },
-    lthm,
-  )
-  let clist = @lib.map(
-    fn(x104 : @kernel.Term) -> @kernel.Term raise {
+    })
+  let clist = tmlist.map(fn(x104 : @kernel.Term) -> @kernel.Term raise {
       (fn(
         x102 : (@list.List[@kernel.Term], @kernel.Term),
       ) -> @kernel.Term raise {
@@ -978,9 +974,7 @@ fn scrub_thms(x92 : @list.List[@kernel.Thm], x93 : Compset) -> Unit raise {
           @basics.strip_forall(x103)
         })(x104),
       )
-    },
-    tmlist,
-  )
+    })
   @lib.do_list(scrub_const(rws), clist)
 }
 
@@ -1012,7 +1006,7 @@ pub fn rws_of(
             get_actions(tail).prepend((hcst, rws))
         }
       }
-      let actionlist = @lib.flat(@lib.map(get_actions, dblist))
+      let actionlist = @lib.flat(dblist.map(get_actions))
       let dest : (Rewrite) -> @kernel.Thm raise = fn(
         x110 : Rewrite,
       ) -> @kernel.Thm {
@@ -1020,7 +1014,7 @@ pub fn rws_of(
           Rewrite::Rw({ thm, .. }) => thm
         }
       }
-      let rwlist = @lib.map(x111 => dest_action_l(dest, x111), actionlist)
+      let rwlist = actionlist.map(x111 => dest_action_l(dest, x111))
       rwlist
     }
   }
@@ -1032,7 +1026,7 @@ fn[TA] dest_action_l(
   x111 : (TA, Action),
 ) -> (TA, @list.List[@kernel.Thm]) raise {
   match x111 {
-    (hcst_1, Action::Rewrite(rws_1)) => (hcst_1, @lib.map(dest, rws_1))
+    (hcst_1, Action::Rewrite(rws_1)) => (hcst_1, rws_1.map(dest))
     (hcst_2, Action::Conv(_)) => (hcst_2, @list.List([]))
   }
 }
@@ -1072,13 +1066,10 @@ fn deplist(
           Db::Try({ hcst: _, rws, tail }) => get_actions(tail).prepend(rws)
         }
       }
-      let actionlist = @lib.map(
-        fn(x117 : (String, Db)) -> (String, @list.List[Action]) raise {
+      let actionlist = dblist.map(fn(x117 : (String, Db)) -> (String, @list.List[Action]) raise {
           let (s_1, db_2) = x117
           (s_1, get_actions(db_2))
-        },
-        dblist,
-      )
+        })
       let dest : (Rewrite) -> @kernel.Thm raise = fn(
         x118 : Rewrite,
       ) -> @kernel.Thm {
@@ -1090,19 +1081,16 @@ fn deplist(
         x119 : Action,
       ) -> Transform raise {
         match x119 {
-          Action::Rewrite(rws_1) => Transform::Rrules(@lib.map(dest, rws_1))
+          Action::Rewrite(rws_1) => Transform::Rrules(rws_1.map(dest))
           Action::Conv(ecnv) => Transform::Conversion(ecnv)
         }
       }
-      let rwlist = @lib.map(
-        fn(
+      let rwlist = actionlist.map(fn(
           x120 : (String, @list.List[Action]),
         ) -> (String, @list.List[Transform]) raise {
           let (s_2, act) = x120
-          (s_2, @lib.map(dest_action, act))
-        },
-        actionlist,
-      )
+          (s_2, act.map(dest_action))
+        })
       rwlist
     }
   }
@@ -1981,9 +1969,7 @@ pub fn set_skip(
 ///|
 /// bool_redns
 fn step_12() -> Unit raise {
-  let t191 = @lib.map(
-    lazyfy_thm,
-    @list.List([
+  let t191 = @list.List([
       @class.thm("COND_CLAUSES"),
       @class.thm("COND_ID"),
       @class.thm("NOT_CLAUSES"),
@@ -1991,8 +1977,7 @@ fn step_12() -> Unit raise {
       @theorems.thm("OR_CLAUSES"),
       @theorems.thm("IMP_CLAUSES"),
       @theorems.thm("EQ_CLAUSES"),
-    ]),
-  )
+    ]).map(lazyfy_thm)
   thm_store.set_list("bool_redns", t191.prepend(strictify_thm(@pair.thm("LET_DEF"))))
 }
 
@@ -2011,14 +1996,11 @@ pub fn bool_compset(x192 : Unit) -> Compset raise {
 pub fn basic_compset(x193 : Unit) -> Compset raise {
   let _ = x193
   let basic_rws0 = @simp.basic_rewrites()
-  let lhs_lambda_rules = @lib.map(
-    @bool.spec_all,
-    @list.List([
+  let lhs_lambda_rules = @list.List([
       @class.thm("SELECT_REFL"),
       @theorems.thm("FORALL_SIMP"),
       @theorems.thm("EXISTS_SIMP"),
-    ]),
-  )
+    ]).map(@bool.spec_all)
   let basic_rws = @lib.list_filter(
     fn(x194 : @kernel.Thm) -> Bool {
       let th = x194
@@ -2026,7 +2008,7 @@ pub fn basic_compset(x193 : Unit) -> Compset raise {
     },
     basic_rws0,
   )
-  let cs = new_compset(@lib.map(lazyfy_thm, basic_rws))
+  let cs = new_compset(basic_rws.map(lazyfy_thm))
   @lib.do_list(
     fn(
       x195 : (String, (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)),

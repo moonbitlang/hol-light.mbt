@@ -16,13 +16,13 @@ pub fn subst_conv(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Ter
   let template = x2
   let tm = x3
   let (thms, vars) = @lib.unzip(thvars)
-  let gvs = @lib.map(fn(x6 : @kernel.Term) -> @kernel.Term {
+  let gvs = vars.map(fn(x6 : @kernel.Term) -> @kernel.Term {
     (fn(x4 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x4)
     })((fn(x5 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x5)
     })(x6))
-  }, vars)
+  })
   let gtemplate = @basics.subst(@lib.zip(gvs, vars), template)
   let t7 = @kernel.refl(tm)
   let t8 = @basics.mk_eq(template, gtemplate)
@@ -39,7 +39,7 @@ fn step_1() -> Unit raise {
   }, x10)
   let t13 = @bool.conjuncts_rule(@bool.spec(@term_syntax.parse_term("(b : Bool)"), @theorems.thm("EQ_CLAUSES")))
   let t11 = @term_syntax.parse_term("(b : Bool)")
-  let clist = @lib.map((x12 : @kernel.Thm) => @bool.gen(t11, x12), t13)
+  let clist = t13.map((x12 : @kernel.Thm) => @bool.gen(t11, x12))
   let tb = @lib.hd(clist)
   let bt = @lib.hd(@lib.tl(clist))
   let t = @term_syntax.parse_term("true")
@@ -114,9 +114,9 @@ pub fn rewrite_with_lemmas(x18 : (@list.List[@kernel.Term]) -> ((@list.List[@ker
     } else {
       try {
         let th = @rewrite_rules.inst_frees_in_hyps(assumps_1, @lib.hd(ths))
-        let hyp_ths = @lib.map(fn(x26 : @kernel.Term) -> @kernel.Thm raise {
+        let hyp_ths = @kernel.hyp(th).map(fn(x26 : @kernel.Term) -> @kernel.Thm raise {
           @bool.eqt_elim(rewrite_hyp(x26))
-        }, @kernel.hyp(th))
+        })
         @lib.itlist(@bool.prove_hyp, hyp_ths, th)
       } catch {
         Failure(_) => try_rewrites(assumps_1, @lib.tl(ths))
@@ -630,8 +630,8 @@ pub fn simplify_one_literal(x122 : Int64, x123 : @kernel.Term) -> ((@kernel.Thm,
       (overs, More(y, tail=unders)) => (overs, y, unders)
       _ => raise Failure("")
     }
-    let overs_p = @lib.map(negate, overs_1)
-    let unders_p = @lib.map(negate, unders_1)
+    let overs_p = overs_1.map(negate)
+    let unders_p = unders_1.map(negate)
     let th1 = if @basics.is_neg(y_1) {
       negate_1(rewrite_term(y_1, @list.List([]), @list.List([]), overs_p.concat(unders_p), @kernel.rand(y_1)))
     } else {
@@ -767,10 +767,10 @@ pub fn simplify_heuristic(x155 : @kernel.Term, x156 : Bool) -> ((@list.List[(@ke
       raise Failure("")
     } else {
       @waterfall.proof_print_string_l("-> Simplify Heuristic", ())
-      (@lib.map(fn(x157 : @kernel.Term) -> (@kernel.Term, Bool) {
+      (tms.map(fn(x157 : @kernel.Term) -> (@kernel.Term, Bool) {
         let tm_1 = x157
         (tm_1, ind)
-      }, tms), proof)
+      }), proof)
     }
   } catch {
     Failure(_) => raise Failure("simplify_heuristic")
@@ -789,10 +789,10 @@ pub fn hl_simplify_heuristic(x158 : @list.List[@kernel.Thm], x159 : (@kernel.Ter
       raise Failure("")
     } else {
       @waterfall.proof_print_string_l("-> HL Simplify Heuristic", ())
-      (@lib.map(fn(x160 : @kernel.Term) -> (@kernel.Term, Bool) {
+      (tms.map(fn(x160 : @kernel.Term) -> (@kernel.Term, Bool) {
         let tm_1 = x160
         (tm_1, ind)
-      }, tms), proof)
+      }), proof)
     }
   } catch {
     Failure(_) => raise Failure("HL_simplify_heuristic")

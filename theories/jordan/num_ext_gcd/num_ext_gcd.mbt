@@ -347,9 +347,9 @@ pub fn test_num_ext_gcd(x105 : Int64, x106 : Int64) -> Unit raise {
 ///|
 /// test_suite_num_ext_gcd
 fn step_15() -> Unit raise {
-  let _ = @lib.map(fn(x109 : (Int64, Int64)) -> Unit raise {
+  let _ = @list.List([(0L, 0L), (0L, 1L), (1L, 0L), (0L, 0L), (2L, 3L), (4L, 6L), (0L, 2L), (2L, 0L), (10L, 100L), (100L, 10L), (17L, 100L), (100L, 17L)]).map(fn(x109 : (Int64, Int64)) -> Unit raise {
     test_num_ext_gcd(x109.0, x109.1)
-  }, @list.List([(0L, 0L), (0L, 1L), (1L, 0L), (0L, 0L), (2L, 3L), (4L, 6L), (0L, 2L), (2L, 0L), (10L, 100L), (100L, 10L), (17L, 100L), (100L, 17L)]))
+  })
   test_suite_num_ext_gcd_c.set(@pp.std_formatter.print_string("num_ext_gcd loaded\n"))
 }
 

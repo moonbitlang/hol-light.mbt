@@ -1278,8 +1278,7 @@ fn step_6() -> Unit raise {
   let t137 = @term_syntax.parse_term("(a1 : Num)")
   let t138 = @term_syntax.parse_term("(a2 : Num)")
   let t139 = @term_syntax.parse_term("(b1 : Num)")
-  let t140 = @lib.map(
-    fn(
+  let t140 = @list.List([@term_syntax.parse_term("(b2 : Num)"), t139, t138, t137]).map(fn(
       x134 : @kernel.Term,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
@@ -1324,9 +1323,7 @@ fn step_6() -> Unit raise {
       ) raise {
         s135(x136)
       }
-    },
-    @list.List([@term_syntax.parse_term("(b2 : Num)"), t139, t138, t137]),
-  )
+    })
   let t133 = @tactics.match_mp_tac(@prime.thm("COPRIME_DIVPROD"))
   let t132 = @tactics.repeat_tac(@tactics.conj_tac)
   let t131 = @simp.rewrite_tac(
@@ -2808,8 +2805,7 @@ fn step_26() -> Unit raise {
   let t313 = @term_syntax.parse_term("(a1 : Num)")
   let t314 = @term_syntax.parse_term("(a2 : Num)")
   let t315 = @term_syntax.parse_term("(b1 : Num)")
-  let t316 = @lib.map(
-    fn(
+  let t316 = @list.List([@term_syntax.parse_term("(b2 : Num)"), t315, t314, t313]).map(fn(
       x310 : @kernel.Term,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
@@ -2854,9 +2850,7 @@ fn step_26() -> Unit raise {
       ) raise {
         s311(x312)
       }
-    },
-    @list.List([@term_syntax.parse_term("(b2 : Num)"), t315, t314, t313]),
-  )
+    })
   let t309 = @tactics.match_mp_tac(@prime.thm("COPRIME_DIVPROD"))
   let t308 = @tactics.repeat_tac(@tactics.conj_tac)
   let t307 = @simp.rewrite_tac(

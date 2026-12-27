@@ -580,23 +580,20 @@ fn term_homatch(
   // The handler below also covers the recursive call: a failure later on
   // backtracks to treating this pattern first-order.
   try {
-    let tmins = @lib.map(
-      (a : Term) => {
-        let ia = inst_fn(a)
-        let image = match rev_assoc_opt(a, env) {
-          Some(t) => t
-          None =>
-            match rev_assoc_opt(a, insts) {
-              Some(t) => t
-              None => if @lib.mem(a, lconsts) { a } else { fail_() }
-            }
-        }
-        (image, ia)
-      },
-      afvs,
-    )
-    let pats0 = @lib.map(inst_fn, vargs)
-    let pats = @lib.map(p => @kernel.vsubst(tmins, p), pats0)
+    let tmins = afvs.map((a : Term) => {
+      let ia = inst_fn(a)
+      let image = match rev_assoc_opt(a, env) {
+        Some(t) => t
+        None =>
+          match rev_assoc_opt(a, insts) {
+            Some(t) => t
+            None => if @lib.mem(a, lconsts) { a } else { fail_() }
+          }
+      }
+      (image, ia)
+    })
+    let pats0 = vargs.map(inst_fn)
+    let pats = pats0.map(p => @kernel.vsubst(tmins, p))
     let vhop1 = inst_fn(vhop)
     let ni = {
       let (chop, cargs) = @basics.strip_comb(ctm)
@@ -607,21 +604,18 @@ fn term_homatch(
           safe_inserta((chop, vhop), insts)
         }
       } else {
-        let ginsts = @lib.map(
-          (p : Term) => {
-            (
-              if @kernel.is_var(p) {
-                p
-              } else {
-                @basics.genvar(@kernel.type_of(p))
-              },
-              p,
-            )
-          },
-          pats,
-        )
+        let ginsts = pats.map((p : Term) => {
+          (
+            if @kernel.is_var(p) {
+              p
+            } else {
+              @basics.genvar(@kernel.type_of(p))
+            },
+            p,
+          )
+        })
         let ctm1 = @basics.subst(ginsts, ctm)
-        let gvs = @lib.map((g : (Term, Term)) => g.0, ginsts)
+        let gvs = ginsts.map((g : (Term, Term)) => g.0)
         let abstm = @basics.list_mk_abs(gvs, ctm1)
         let vinsts = safe_inserta((abstm, vhop), insts)
         let icpair = (ctm1, @basics.list_mk_comb(vhop1, gvs))
@@ -697,7 +691,7 @@ fn tu_augment_insts(
     raise Failure("augment_insts")
   } else {
     let p = (t1, v)
-    @lib.map(i => tu_augment1(@list.singleton(p), i), insts).prepend(p)
+    insts.map(i => tu_augment1(@list.singleton(p), i)).prepend(p)
   }
 }
 
@@ -775,7 +769,7 @@ fn ty_augment_insts(
       }
       (s1, x)
     }
-    @lib.map(augment1, insts).prepend(p)
+    insts.map(augment1).prepend(p)
   }
 }
 
@@ -823,10 +817,9 @@ fn augment_tyinsts(
   let tty = @kernel.type_of(@kernel.inst(tyinsts, t))
   let tyinsts1 = type_unify(sty, tty, Default::default())
   tyinsts1.concat(
-    @lib.map(
-      (p : (HolType, HolType)) => (@kernel.type_subst(tyinsts1, p.0), p.1),
-      tyinsts,
-    ),
+    tyinsts.map((p : (HolType, HolType)) => {
+      (@kernel.type_subst(tyinsts1, p.0), p.1)
+    }),
   )
 }
 
@@ -837,14 +830,11 @@ fn ttu_augment_insts(
 ) -> (List[(Term, Term)], List[(HolType, HolType)]) raise {
   let (t, v) = tv
   let (tminsts, tyinsts) = sofar
-  let tminsts1 = @lib.map(
-    (p : (Term, Term)) => {
-      // `inst tyinsts t, inst tyinsts v`: right to left.
-      let b = @kernel.inst(tyinsts, p.1)
-      (@kernel.inst(tyinsts, p.0), b)
-    },
-    tminsts,
-  )
+  let tminsts1 = tminsts.map((p : (Term, Term)) => {
+    // `inst tyinsts t, inst tyinsts v`: right to left.
+    let b = @kernel.inst(tyinsts, p.1)
+    (@kernel.inst(tyinsts, p.0), b)
+  })
   let t1 = @kernel.inst(tyinsts, @kernel.vsubst(tminsts1, t))
   let v1 = @kernel.inst(tyinsts, v)
   if t1 == v1 {
@@ -853,10 +843,7 @@ fn ttu_augment_insts(
     raise Failure("term_unify: augment_insts")
   } else {
     let p = (t1, v1)
-    (
-      @lib.map(i => tu_augment1(@list.singleton(p), i), tminsts1).prepend(p),
-      tyinsts,
-    )
+    (tminsts1.map(i => tu_augment1(@list.singleton(p), i)).prepend(p), tyinsts)
   }
 }
 
@@ -1167,13 +1154,13 @@ pub fn higher_rewrite_conv(ths : List[Thm]) -> ((Bool) -> Conv) raise {
       @kernel.frees(@kernel.concl(th)),
       @kernel.freesl(@kernel.hyp(th)),
     )
-    let gvs = @lib.map(v => @basics.genvar(@kernel.type_of(v)), fvs)
+    let gvs = fvs.map(v => @basics.genvar(@kernel.type_of(v)))
     @kernel.inst_rule(@lib.zip(gvs, fvs), th)
   }
-  let thl = @lib.map(th => ginst(@bool.spec_all(th)), ths)
-  let concs = @lib.map(@kernel.concl, thl)
-  let lefts = @lib.map(@equal.lhs, concs)
-  let (preds, pats) = @lib.unzip(@lib.map(@kernel.dest_comb, lefts))
+  let thl = ths.map(th => ginst(@bool.spec_all(th)))
+  let concs = thl.map(@kernel.concl)
+  let lefts = concs.map(@equal.lhs)
+  let (preds, pats) = @lib.unzip(lefts.map(@kernel.dest_comb))
   let beta_fns = @lib.map2(free_beta, preds, concs)
   let ass_list = @lib.zip(pats, @lib.zip(preds, @lib.zip(thl, beta_fns)))
   let mnet = @lib.itlist(

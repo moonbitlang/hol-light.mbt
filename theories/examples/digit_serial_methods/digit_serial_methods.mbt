@@ -1051,7 +1051,7 @@ fn step_19() -> Unit raise {
                   let tths_hi = calc(bths, (@bool.spec(@term_syntax.parse_term("real_of_num(1)"), th0), t717), n_1)
                   let t726 = @lib.range(0L, n_1)
                   let t719 = @simp.rewrite_rule(tths_lo.concat(tths_hi))
-                  let aths = @lib.map(fn(x725 : Int64) -> @kernel.Thm raise {
+                  let aths = t726.map(fn(x725 : Int64) -> @kernel.Thm raise {
                     (fn(x724 : @kernel.Term) -> @kernel.Thm raise {
                       (fn(x720 : @kernel.Thm) -> @kernel.Thm raise {
                         ((x718 : @kernel.Thm) => @equal.conv_rule(@calc_rat.real_rat_reduce_conv, x718))(t719(x720))
@@ -1063,7 +1063,7 @@ fn step_19() -> Unit raise {
                         })(x723)(bth)
                       })(x724))
                     })(@nums.mk_small_numeral(x725))
-                  }, t726)
+                  })
                   let weaken : (@kernel.Thm) -> @kernel.Thm raise = fn(x727 : @kernel.Thm) -> @kernel.Thm raise {
                     let th_1 = x727
                     let th1_2 = @drule.match_mp(pth)(th_1)
@@ -1084,7 +1084,7 @@ fn step_19() -> Unit raise {
                     let th6 = @bool.spec(@equal.lhand(@kernel.concl(th5)), th4)
                     @bool.mp(th6, @bool.eqt_elim(@calc_rat.real_rat_reduce_conv(@equal.lhand(@kernel.concl(th6)))))
                   }
-                  let ath = @lib.end_itlist(@bool.conj, @lib.map(weaken, aths))
+                  let ath = @lib.end_itlist(@bool.conj, aths.map(weaken))
                   @bool.genl(avs, @bool.disch_all(@bool.choose_rule(ev, eth, ath)))
                 }
                 _ => raise @lib.MatchFailure("tscript.ml:690")

@@ -123,9 +123,9 @@ pub fn new_def(x7 : @kernel.Thm) -> Unit raise {
       let tm_1 = @equal.lhs(@kernel.concl(th_2))
       let (f, args) = @basics.strip_comb(tm_1)
       let name = @kernel.dest_const(f).0
-      let bools = @support.number_list(@lib.map(fn(x10 : @kernel.Term) -> Bool {
+      let bools = @support.number_list(args.map(fn(x10 : @kernel.Term) -> Bool {
         @kernel.is_var(x10)
-      }, args))
+      }))
       let i_1 = @lib.itlist(fn(x11 : (Bool, Int64), x12 : Int64) -> Int64 raise {
         let (b, i) = x11
         let n = x12
@@ -148,9 +148,9 @@ pub fn new_def(x7 : @kernel.Thm) -> Unit raise {
     match @kernel.dest_thm(th) {
       (Empty, tm_2) => {
         let ths = conj_list(Int::to_int64(@lib.length(@support.conj_list(tm_2))), th)
-        let ths_p = @lib.map(@bool.spec_all, ths)
-        let eqs = @lib.map(make_into_eqn, ths_p)
-        let constructs = @lib.map(get_constructor, eqs)
+        let ths_p = ths.map(@bool.spec_all)
+        let eqs = ths_p.map(make_into_eqn)
+        let constructs = eqs.map(get_constructor)
         let (xl, yl) = @support.hashi(fn(x13 : @list.List[(String, Int64)]) -> @list.List[(String, Int64)] {
           @lib.setify(x13)
         }, @lib.list_split(constructs))
@@ -177,26 +177,26 @@ pub fn new_def(x7 : @kernel.Thm) -> Unit raise {
 /// `defs`
 pub fn defs(x15 : Unit) -> @list.List[@list.List[@kernel.Thm]] {
   let _ = x15
-  @lib.map(fn(x21 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> @list.List[@kernel.Thm] {
+  system_defs().val.map(fn(x21 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> @list.List[@kernel.Thm] {
     (fn(x19 : (Int64, @list.List[(String, @kernel.Thm)])) -> @list.List[@kernel.Thm] {
-      ((x17 : @list.List[(String, @kernel.Thm)]) => @lib.map(fn(x16 : (String, @kernel.Thm)) -> @kernel.Thm {
+      ((x17 : @list.List[(String, @kernel.Thm)]) => x17.map(fn(x16 : (String, @kernel.Thm)) -> @kernel.Thm {
         x16.1
-      }, x17))((fn(x18 : (Int64, @list.List[(String, @kernel.Thm)])) -> @list.List[(String, @kernel.Thm)] {
+      }))((fn(x18 : (Int64, @list.List[(String, @kernel.Thm)])) -> @list.List[(String, @kernel.Thm)] {
         x18.1
       })(x19))
     })((fn(x20 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> (Int64, @list.List[(String, @kernel.Thm)]) {
       x20.1
     })(x21))
-  }, system_defs().val)
+  })
 }
 
 ///|
 /// `defs_names`
 pub fn defs_names(x22 : Unit) -> @list.List[String] {
   let _ = x22
-  @lib.map(fn(x23 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> String {
+  system_defs().val.map(fn(x23 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> String {
     x23.0
-  }, system_defs().val)
+  })
 }
 
 ///|
@@ -267,7 +267,7 @@ pub fn new_rewrite_rule(x30 : @kernel.Thm) -> Unit raise {
   let th = x30
   try {
     if @basics.is_conj(@kernel.concl(th)) {
-      ignore(@lib.map(new_rewrite_rule, @bool.conjuncts_rule(th)))
+      ignore(@bool.conjuncts_rule(th).map(new_rewrite_rule))
       ()
     } else {
       match @kernel.dest_thm(th) {
@@ -307,9 +307,9 @@ pub fn new_rewrite_rule(x30 : @kernel.Thm) -> Unit raise {
 /// `rewrite_rules`
 pub fn rewrite_rules(x31 : Unit) -> @list.List[@kernel.Thm] {
   let _ = x31
-  @lib.map(fn(x32 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
+  system_rewrites().val.map(fn(x32 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
     x32.0
-  }, system_rewrites().val)
+  })
 }
 
 ///|
@@ -378,7 +378,7 @@ pub fn max_var_depth(x35 : @kernel.Term) -> Int64 raise {
               }
             })(x41)
             s43(x42)
-          }, @lib.map(max_var_depth, args), 0L)
+          }, args.map(max_var_depth), 0L)
           if (x > 0L) {
             (x + 1L)
           } else {
@@ -396,7 +396,7 @@ pub fn max_var_depth(x35 : @kernel.Term) -> Int64 raise {
               }
             })(x46)
             s48(x47)
-          }, @lib.map(max_var_depth, args), 0L)
+          }, args.map(max_var_depth), 0L)
         }
       } catch {
         Failure(_) => 0L

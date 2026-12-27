@@ -1607,8 +1607,12 @@ fn step_15() -> Unit raise {
   let t150 = @term_syntax.parse_term("(∃ p : _, (if (x : Bool) { (q : (_) -> Bool)(p) } else { (r : (_) -> Bool)(p) })) == (if x { ∃ p : _, q(p) } else { ∃ p : _, r(p) })")
   bdd_exists_c.set(
     match
-      @lib.map(
-        fn(x143 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+      @list.List([
+          @term_syntax.parse_term("(∃ p : Bool, (if p { (q : Bool) } else { (r : Bool) })) == (q || r)"),
+          t150,
+          t149,
+          t148,
+        ]).map(fn(x143 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
           let t = x143
           @simp.gen_rewrite_rule(
             fn(
@@ -1619,14 +1623,7 @@ fn step_15() -> Unit raise {
             },
             @list.List([@meson.meson(@list.List([]), t)]),
           )
-        },
-        @list.List([
-          @term_syntax.parse_term("(∃ p : Bool, (if p { (q : Bool) } else { (r : Bool) })) == (q || r)"),
-          t150,
-          t149,
-          t148,
-        ]),
-      ) {
+        }) {
       More(
         rule_e,
         tail=More(rule_d, tail=More(rule_t, tail=More(rule_f, tail=Empty)))
@@ -1914,16 +1911,13 @@ fn step_16() -> Unit {
     x182 : @kernel.Term,
   ) -> Bool raise {
     let tm_5 = x182
-    let tms_1 = @lib.map(
-      fn(x185 : @kernel.Term) -> @kernel.Term raise {
+    let tms_1 = @basics.conjuncts(tm_5).map(fn(x185 : @kernel.Term) -> @kernel.Term raise {
         (fn(x184 : @kernel.Thm) -> @kernel.Term raise {
           (fn(x183 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x183) })(
             adjust_def(x184),
           )
         })(@kernel.assume_rule(x185))
-      },
-      @basics.conjuncts(tm_5),
-    )
+      })
     @lib.forall(valid_definition, tms_1) && acyclic(@list.List([]), tms_1)
   }
   bdd_deftaut_c.set(fn(
@@ -1946,10 +1940,7 @@ fn step_16() -> Unit {
         ivars,
       )
       if @basics.is_imp(tm_6) && valid_definitions(@equal.lhand(tm_6)) {
-        let ths_1 = @lib.map(
-          adjust_def,
-          @bool.conjuncts_rule(@kernel.assume_rule(@equal.lhand(tm_6))),
-        )
+        let ths_1 = @bool.conjuncts_rule(@kernel.assume_rule(@equal.lhand(tm_6))).map(adjust_def)
         let defs_1 = bdd_of_defs(@lib.undefined(), (vt, ut, ct), ths_1)
         let b = bdd_of_term(defs_1, (vt, ut, ct), @kernel.rand(tm_6))
         let _ = bdd_stats(

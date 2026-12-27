@@ -101,9 +101,9 @@ fn step_6() -> Unit {
 ///|
 /// ON
 fn step_7() -> Unit raise {
-  let t7 = @bool.list_mk_disj(@lib.map(fn(x6 : (Int64, Int64)) -> @kernel.Term raise {
+  let t7 = @bool.list_mk_disj(fano_incidence().map(fn(x6 : (Int64, Int64)) -> @kernel.Term raise {
     fano_clause(x6.0, x6.1)
-  }, fano_incidence()))
+  }))
   thm_store.set("ON", @pair.new_definition(@basics.mk_eq(@term_syntax.parse_term("(ON : (Point, Line) -> Bool)((p : Point), (l : Line))"), t7)))
 }
 

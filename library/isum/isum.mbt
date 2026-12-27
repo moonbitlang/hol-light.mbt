@@ -230,9 +230,7 @@ fn step_3() -> Unit raise {
     t23,
   )
   let t24 = @equal.gsym(@class.thm("ETA_AX"))
-  let thlist = @lib.map(
-    @equal.gsym,
-    @list.List([
+  let thlist = @list.List([
       @int.thm("int_eq"),
       @int.thm("int_le"),
       @int.thm("int_lt"),
@@ -252,8 +250,7 @@ fn step_3() -> Unit raise {
       t24,
       compose_th,
       cond_th,
-    ]),
-  )
+    ]).map(@equal.gsym)
   let rew_rule : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(
     fn(
       x25 : (@kernel.Term) -> @kernel.Thm raise,
@@ -305,10 +302,7 @@ fn step_3() -> Unit raise {
       v
     } else {
       let ity = @lib.itlist(@basics.mk_fun_ty, tys, int_ty)
-      let vs = @lib.map(
-        fn(x31 : @kernel.HolType) -> @kernel.Term { @basics.genvar(x31) },
-        tys,
-      )
+      let vs = tys.map(fn(x31 : @kernel.HolType) -> @kernel.Term { @basics.genvar(x31) })
       @basics.list_mk_abs(
         vs,
         @kernel.mk_comb(
@@ -339,8 +333,8 @@ fn step_3() -> Unit raise {
     let newavs = @lib.subtract(@kernel.frees(@kernel.concl(th)), t34)
     let (avs, _) = @basics.strip_forall(@kernel.concl(th))
     let allavs = newavs.concat(avs)
-    let avs_p = @lib.map(int_tm_of_real_var, allavs)
-    let avs_p_p = @lib.map(int_of_real_var, avs)
+    let avs_p = allavs.map(int_tm_of_real_var)
+    let avs_p_p = avs.map(int_of_real_var)
     @bool.genl(avs_p_p, rew_rule(@bool.specl(avs_p, @bool.genl(newavs, th))))
   }
   fn int_of_real_thm_1(x35 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1359,7 +1353,7 @@ fn step_96() -> Unit raise {
     @term_syntax.parse_term("(∀ f : (_) -> Int, ∀ g : (_) -> Int, ∀ s : (_) -> Bool, (∀ x : _, IN(x, s) → f(x) == g(x)) → isum(s, (i : _) => f(i)) == isum(s, g)) && (∀ f : (Num) -> Int, ∀ g : (Num) -> Int, ∀ a : Num, ∀ b : Num, (∀ i : Num, a <= i && i <= b → f(i) == g(i)) → isum(op_dot_dot(a, b), (i : Num) => f(i)) == isum(op_dot_dot(a, b), g)) && (∀ f : (_) -> Int, ∀ g : (_) -> Int, ∀ p : (_) -> Bool, (∀ x : _, p(x) → f(x) == g(x)) → isum({(y : _) | p(y)}, (i : _) => f(i)) == isum({(y : _) | p(y)}, g))"),
     t89,
   )
-  @simp.extend_basic_congs(@lib.map(@bool.spec_all, @bool.conjuncts_rule(th)))
+  @simp.extend_basic_congs(@bool.conjuncts_rule(th).map(@bool.spec_all))
 }
 
 ///|

@@ -211,7 +211,7 @@ fn step_3() -> Unit raise {
         (mat_thm, ex_thms)
       } else {
         let sgns_p = @basics.dest_list(sgns)
-        let sgnl = @lib.map(@basics.dest_list, sgns_p)
+        let sgnl = sgns_p.map(@basics.dest_list)
         let i = @rqe_lib.get_index(fn(x11 : @list.List[@kernel.Term]) -> Bool raise {
           let x = x11
           (@lib.hd(x) == unknown)

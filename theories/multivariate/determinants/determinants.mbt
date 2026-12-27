@@ -6920,7 +6920,7 @@ pub fn scaling_theorems(x4069 : @kernel.Term) -> @kernel.Thm raise {
   let v = x4069
   let th1 = @bool.undisch(@bool.eq_imp_rule(@bool.ispec(v, @vectors.thm("NORM_POS_LT"))).1)
   let t = @kernel.rand(@kernel.concl(th1))
-  @lib.end_itlist(@bool.conj, @lib.map(fn(x4074 : @kernel.Thm) -> @kernel.Thm raise {
+  @lib.end_itlist(@bool.conj, @vectors.scaling_theorems().val.map(fn(x4074 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x4072 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x4070 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
         fn(x4071 : @kernel.Thm) -> @kernel.Thm raise {
@@ -6928,7 +6928,7 @@ pub fn scaling_theorems(x4069 : @kernel.Term) -> @kernel.Thm raise {
         }
       })(x4072)(th1)
     })(((x4073 : @kernel.Thm) => @bool.spec(t, x4073))(x4074))
-  }, @vectors.scaling_theorems().val))
+  }))
 }
 
 ///|
@@ -6948,13 +6948,13 @@ pub fn usable_conclusion(x4077 : @kernel.Term, x4078 : @list.List[@kernel.Thm], 
   let ith = @simp.pure_rewrite_rule(@list.List([@theorems.thm("RIGHT_FORALL_IMP_THM")]))(t4080)
   let bod = @kernel.concl(ith)
   let cjs = @basics.conjuncts(@basics.dest_imp(bod).0)
-  let ths_1 = @lib.map(fn(x4081 : @kernel.Term) -> @kernel.Thm raise {
+  let ths_1 = cjs.map(fn(x4081 : @kernel.Term) -> @kernel.Thm raise {
     let t = x4081
     @lib.find(fn(x4082 : @kernel.Thm) -> Bool {
       let th_1 = x4082
       @basics.aconv(@kernel.concl(th_1), t)
     }, ths)
-  }, cjs)
+  })
   @bool.gen_all(@bool.mp(ith, @lib.end_itlist(@bool.conj, ths_1)))
 }
 
@@ -7102,13 +7102,13 @@ pub fn gen_geom_origin_tac(x4126 : @kernel.Term, x4127 : @list.List[String], x41
   let avoid = x4127
   let (asl, w) as gl = x4128
   let (avs, _) = @basics.strip_forall(w)
-  let t4132 = @kernel.freesl(@lib.map(fn(x4131 : (String, @kernel.Thm)) -> @kernel.Term {
+  let t4132 = @kernel.freesl(asl.map(fn(x4131 : (String, @kernel.Thm)) -> @kernel.Term {
     (fn(x4129 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x4129)
     })((fn(x4130 : (String, @kernel.Thm)) -> @kernel.Thm {
       x4130.1
     })(x4131))
-  }, asl))
+  }))
   let avs_p = @lib.subtract(@kernel.frees(w), t4132)
   let t4137 = @tactics.conv_tac(geom_origin_conv(avoid))
   let t4136 = @tactics.spec_tac(x, x)
@@ -7162,13 +7162,13 @@ fn step_320() -> Unit {
   }
   exists_genvar_rule_c.set(fn(x4151 : @kernel.Thm) -> @kernel.Thm raise {
     let th_1 = x4151
-    rule(@lib.map(fn(x4154 : @kernel.Term) -> @kernel.Term {
+    rule(@basics.strip_exists(@kernel.concl(th_1)).0.map(fn(x4154 : @kernel.Term) -> @kernel.Term {
       (fn(x4152 : @kernel.HolType) -> @kernel.Term {
         @basics.genvar(x4152)
       })((fn(x4153 : @kernel.Term) -> @kernel.HolType {
         @kernel.type_of(x4153)
       })(x4154))
-    }, @basics.strip_exists(@kernel.concl(th_1)).0), th_1)
+    }), th_1)
   })
 }
 
@@ -7295,13 +7295,13 @@ pub fn geom_basis_multiple_tac(x4198 : Int64, x4199 : @kernel.Term, x4200 : (@li
   let l = x4199
   let (asl, w) as gl = x4200
   let (avs, _) = @basics.strip_forall(w)
-  let t4204 = @kernel.freesl(@lib.map(fn(x4203 : (String, @kernel.Thm)) -> @kernel.Term {
+  let t4204 = @kernel.freesl(asl.map(fn(x4203 : (String, @kernel.Thm)) -> @kernel.Term {
     (fn(x4201 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x4201)
     })((fn(x4202 : (String, @kernel.Thm)) -> @kernel.Thm {
       x4202.1
     })(x4203))
-  }, asl))
+  }))
   let avs_p = @lib.subtract(@kernel.frees(w), t4204)
   let t4209 = geom_basis_multiple_rule(k)
   let t4208 = @tactics.spec_tac(l, l)
@@ -7459,18 +7459,18 @@ fn step_323() -> Unit raise {
       let th1 = @simp.once_rewrite_conv(@list.List([cth]))(tm0)
       let th2 = @equal.conv_rule(@equal.rand_conv(@vectors.partial_expand_quants_conv(avoid, vth)), th1)
       let th3 = scaling_theorems(x)
-      let th3_p = @lib.end_itlist(@bool.conj, @lib.map(fn(x4288 : @kernel.Thm) -> @kernel.Thm raise {
+      let th3_p = @lib.end_itlist(@bool.conj, @bool.conjuncts_rule(th3).map(fn(x4288 : @kernel.Thm) -> @kernel.Thm raise {
         let th = x4288
         let (avs, _) = @basics.strip_forall(@kernel.concl(th))
-        let gvs = @lib.map(fn(x4291 : @kernel.Term) -> @kernel.Term {
+        let gvs = avs.map(fn(x4291 : @kernel.Term) -> @kernel.Term {
           (fn(x4289 : @kernel.HolType) -> @kernel.Term {
             @basics.genvar(x4289)
           })((fn(x4290 : @kernel.Term) -> @kernel.HolType {
             @kernel.type_of(x4290)
           })(x4291))
-        }, avs)
+        })
         @bool.genl(gvs, @bool.specl(gvs, th))
-      }, @bool.conjuncts_rule(th3)))
+      }))
       let th4 = @simp.gen_rewrite_rule(fn(x4298 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         (fn(x4292 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s4293 = @equal.rand_conv(x4292)
@@ -7506,13 +7506,13 @@ pub fn gen_geom_normalize_tac(x4300 : @kernel.Term, x4301 : @list.List[String], 
   let avoid = x4301
   let (asl, w) as gl = x4302
   let (avs, _) = @basics.strip_forall(w)
-  let t4306 = @kernel.freesl(@lib.map(fn(x4305 : (String, @kernel.Thm)) -> @kernel.Term {
+  let t4306 = @kernel.freesl(asl.map(fn(x4305 : (String, @kernel.Thm)) -> @kernel.Term {
     (fn(x4303 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x4303)
     })((fn(x4304 : (String, @kernel.Thm)) -> @kernel.Thm {
       x4304.1
     })(x4305))
-  }, asl))
+  }))
   let avs_p = @lib.subtract(@kernel.frees(w), t4306)
   let t4311 = geom_normalize_rule(avoid)
   let t4310 = @tactics.spec_tac(x, x)
@@ -7651,7 +7651,7 @@ fn step_330() -> Unit raise {
         }
       }, @list.List([th5]))(fth)
       let th7 = @bool.prove_hyp(eth, @bool.simple_choose(f, th6))
-      @bool.genl(@lib.map(newvar, @basics.strip_forall(@kernel.concl(ath)).0), th7)
+      @bool.genl(@basics.strip_forall(@kernel.concl(ath)).0.map(newvar), th7)
     }
   })
 }

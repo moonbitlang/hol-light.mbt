@@ -1237,7 +1237,7 @@ fn step_29() -> Unit raise {
   let t896 = @term_syntax.parse_term("op_eq_eq((a : Int) * (b : Int), -int_of_num(1), mod((n : Int))) → op_eq_eq(a, -int_of_num(1), mod(n)) → op_eq_eq(b, int_of_num(1), mod(n))")
   let t897 = @term_syntax.parse_term("op_eq_eq((a : Int) * (b : Int), -int_of_num(1), mod((n : Int))) → op_eq_eq(a, int_of_num(1), mod(n)) → op_eq_eq(b, -int_of_num(1), mod(n))")
   let t898 = @term_syntax.parse_term("op_eq_eq((a : Int) * (b : Int), int_of_num(1), mod((n : Int))) → op_eq_eq(a, -int_of_num(1), mod(n)) → op_eq_eq(b, -int_of_num(1), mod(n))")
-  let t899 = @meson.meson_tac(@lib.map(@int.integer_rule, @list.List([@term_syntax.parse_term("op_eq_eq((a : Int) * (b : Int), int_of_num(1), mod((n : Int))) → op_eq_eq(a, int_of_num(1), mod(n)) → op_eq_eq(b, int_of_num(1), mod(n))"), t898, t897, t896])))
+  let t899 = @meson.meson_tac(@list.List([@term_syntax.parse_term("op_eq_eq((a : Int) * (b : Int), int_of_num(1), mod((n : Int))) → op_eq_eq(a, int_of_num(1), mod(n)) → op_eq_eq(b, int_of_num(1), mod(n))"), t898, t897, t896]).map(@int.integer_rule))
   let t895 = @simp.asm_rewrite_tac(@list.List([]))
   let t894 = @class.asm_cases_tac(@term_syntax.parse_term("ODD((n : Num))"))
   let t891 = @simp.gen_rewrite_rule(fn(x888 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {

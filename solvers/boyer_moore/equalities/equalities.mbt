@@ -166,14 +166,14 @@ pub fn use_equality_heuristic(x19 : @kernel.Term, x20 : Bool) -> ((@list.List[(@
         let ass1 = @kernel.eq_mp(@equal.sym(flipth), t41)
         let ass2 = @kernel.assume_rule(sym_eq)
         let subsfun : (@kernel.Term) -> @kernel.Thm raise = (x42 : @kernel.Term) => use_equality_subst(right, cross_fert, ass2, x42)
-        let overths = @lib.map(subsfun, overs)
+        let overths = overs.map(subsfun)
         let neqth = if delete {
           let t44 = @bool.ispec(s_p, @terms_and_clauses.thm("NOT_EQ_F"))
           @kernel.trans(@equal.rand_conv(@equal.rand_conv((x43 : @kernel.Term) => subst_conv(ass2, x43)))(neq), t44)
         } else {
           @bool.add_assum(sym_eq, @kernel.refl(neq))
         }
-        let underths = @lib.map(subsfun, unders)
+        let underths = unders.map(subsfun)
         let neqth_p = @kernel.trans(flipth, neqth)
         let th1 = @lib.itlist(@bool.disj2, overs, try {
           @bool.disj1(ass1, @bool.list_mk_disj(unders))

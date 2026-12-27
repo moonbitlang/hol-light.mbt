@@ -1646,11 +1646,11 @@ pub fn gens_tac(x696 : @list.List[Int64], x697 : (@list.List[(String, @kernel.Th
   let (asl, w) = x697
   let (avs, bod) = @lib.nsplit(@basics.dest_forall, ns, w)
   let t699 = @term_syntax.parse_term("V")
-  let nvs = @lib.map(fn(x701 : Int64) -> @kernel.Term raise {
+  let nvs = ns.map(fn(x701 : Int64) -> @kernel.Term raise {
     ((x700 : @kernel.Term) => @lib.curry(fn(x698 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
       @kernel.mk_comb(x698.0, x698.1)
     }, t699, x700))(@nums.mk_small_numeral(x701))
-  }, ns)
+  })
   let bod_p = @basics.subst(@lib.zip(nvs, avs), bod)
   let t702 = @kernel.assume_rule(bod_p)
   let th = @bool.genl(avs, instantiate_rule(@lib.zip(avs, ns), t702))

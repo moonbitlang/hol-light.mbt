@@ -27,7 +27,7 @@ pub fn gen_variables(x1 : @list.List[String], x2 : @kernel.Term) -> @kernel.Term
       raise Failure("gen_variables: bool term is required")
     }
   } else {
-    let f_vars = @lib.map(@kernel.dest_var, @kernel.frees(tm))
+    let f_vars = @kernel.frees(tm).map(@kernel.dest_var)
     let find_type : (String) -> @kernel.HolType raise = fn(x3 : String) -> @kernel.HolType raise {
       let name = x3
       @lib.assoc(name, f_vars)
@@ -162,7 +162,7 @@ fn step_2() -> Unit {
       })
       (More(_ as tac, tail=tacs), More(_ as goal, tail=goals)) => {
         let ((mvs1, insts1), gls1, just1_1) = tac(goal)
-        let goals_p = @lib.map((x42 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @tactics.inst_goal(insts1, x42), goals)
+        let goals_p = goals.map((x42 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @tactics.inst_goal(insts1, x42))
         let ((mvs2, insts2), gls2, just2_1) = seqapply(tacs, goals_p)
         let t46 = Int::to_int64(@lib.length(gls1))
         let t43 = @tactics.compose_insts(insts1, insts2)
@@ -328,22 +328,22 @@ pub fn repeat_tactic(x90 : Int64, x91 : Int64, x92 : ((@list.List[(String, @kern
 pub fn get_context_vars(x98 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @list.List[(String, @kernel.Term)] raise {
   let _ as g = x98
   let (list, g_tm) = g
-  let tms = @lib.map(fn(x101 : (String, @kernel.Thm)) -> @kernel.Term {
+  let tms = list.map(fn(x101 : (String, @kernel.Thm)) -> @kernel.Term {
     (fn(x99 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x99)
     })((fn(x100 : (String, @kernel.Thm)) -> @kernel.Thm {
       x100.1
     })(x101))
-  }, list).prepend(g_tm)
-  let f_vars = @lib.setify(@lib.flat(@lib.map(fn(x102 : @kernel.Term) -> @list.List[@kernel.Term] {
+  }).prepend(g_tm)
+  let f_vars = @lib.setify(@lib.flat(tms.map(fn(x102 : @kernel.Term) -> @list.List[@kernel.Term] {
     @kernel.frees(x102)
-  }, tms)))
-  @lib.map(fn(x103 : @kernel.Term) -> (String, @kernel.Term) raise {
+  })))
+  f_vars.map(fn(x103 : @kernel.Term) -> (String, @kernel.Term) raise {
     let v = x103
     ((fn(x104 : (String, @kernel.HolType)) -> String {
       x104.0
     })(@kernel.dest_var(v)), v)
-  }, f_vars)
+  })
 }
 
 ///|
@@ -563,7 +563,7 @@ pub fn inst_context_vars(x163 : @list.List[(String, @kernel.Term)], x164 : @list
       e => raise e
     }
   }
-  let (ty_src, ty_dst) = @lib.unzip(@lib.map(find_type, tm_vars))
+  let (ty_src, ty_dst) = @lib.unzip(tm_vars.map(find_type))
   let ty_inst = @lib.itlist2(@basics.type_match, ty_src, ty_dst, @list.List([]))
   @kernel.inst(ty_inst, tm)
 }
@@ -609,13 +609,13 @@ pub fn break_conjuncts(x176 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let th1 = @bool.spec_all(th0)
   let th_list = @bool.conjuncts_rule(th1)
   if (Int::to_int64(@lib.length(th_list)) > 1L) {
-    @lib.flat(@lib.map(break_conjuncts, th_list))
+    @lib.flat(th_list.map(break_conjuncts))
   } else {
     let th_tm = @kernel.concl(th1)
     if @basics.is_imp(th_tm) {
       let a_tm = @equal.lhand(th_tm)
       let th_list_1 = break_conjuncts(@bool.undisch(th1))
-      @lib.map((x177 : @kernel.Thm) => @bool.disch(a_tm, x177), th_list_1)
+      th_list_1.map((x177 : @kernel.Thm) => @bool.disch(a_tm, x177))
     } else {
       if @basics.is_eq(th_tm) {
         @list.List([th1])
@@ -759,10 +759,10 @@ pub fn new_rewrite(x190 : @list.List[Int64], x191 : @list.List[@kernel.Term], x1
       let paths_1 = if @list.List::is_empty(occ) {
         paths
       } else {
-        @lib.map(fn(x201 : Int64) -> String raise {
+        occ.map(fn(x201 : Int64) -> String raise {
           let i = x201
           @lib.list_nth(paths, @lib.int64_to_int((i - 1L)))
-        }, occ)
+        })
       }
       let tm_frees = @kernel.frees(matched_tm)
       let mth_frees = @kernel.frees(@kernel.concl(matched_th))
@@ -891,10 +891,10 @@ pub fn rewrite(x212 : @list.List[Int64], x213 : @list.List[@kernel.Term], x214 :
     let paths_1 = if @list.List::is_empty(occ) {
       paths
     } else {
-      @lib.map(fn(x227 : Int64) -> String raise {
+      occ.map(fn(x227 : Int64) -> String raise {
         let i = x227
         @lib.list_nth(paths, @lib.int64_to_int((i - 1L)))
-      }, occ)
+      })
     }
     let tm_frees = @kernel.frees(matched_tm)
     let th_frees = @kernel.frees(@kernel.concl(th0))
@@ -1058,11 +1058,11 @@ pub fn generate_fresh_name(x250 : @list.List[String], x251 : @kernel.Term) -> St
 pub fn get_fresh_var(x257 : @kernel.Term, x258 : @list.List[@kernel.Term]) -> @kernel.Term raise {
   let var_ = x257
   let vars = x258
-  let names = @lib.map(fn(x260 : @kernel.Term) -> String raise {
+  let names = vars.map(fn(x260 : @kernel.Term) -> String raise {
     (fn(x259 : (String, @kernel.HolType)) -> String {
       x259.0
     })(@kernel.dest_var(x260))
-  }, vars)
+  })
   let t261 = @kernel.type_of(var_)
   @kernel.mk_var(generate_fresh_name(names, var_), t261)
 }
@@ -1229,10 +1229,10 @@ pub fn spec_var_th(x288 : @kernel.Thm, x289 : Int64, x290 : @kernel.Term) -> @ke
             let th1 = reconstruct_thm((list, th0))
             let th2 = @bool.ispec(tm, th1)
             let (tail, th0_1) = process_thm(@list.List([]))(th2)
-            let head1 = @lib.map(fn(x294 : (String, @kernel.Term)) -> (String, @kernel.Term) {
+            let head1 = head.map(fn(x294 : (String, @kernel.Term)) -> (String, @kernel.Term) {
               let (s, tm_1) = x294
               (s, @kernel.inst(ty_ii, tm_1))
-            }, head)
+            })
             (head1.concat(tail), th0_1)
           } else {
             let t295 = head.concat(@list.List([@lib.hd(list)]))
@@ -1276,10 +1276,10 @@ pub fn match_mp_th(x296 : @kernel.Thm, x297 : Int64, x298 : @kernel.Thm) -> @ker
               let (s, tm_1) = x302
               !(((s == "spec") && @lib.mem(tm_1, f_vars)))
             }, list0)
-            let list_1 = @lib.map(fn(x303 : (String, @kernel.Term)) -> (String, @kernel.Term) raise {
+            let list_1 = list1.map(fn(x303 : (String, @kernel.Term)) -> (String, @kernel.Term) raise {
               let (s_1, tm_2) = x303
               (s_1, @drule.instantiate(ii, tm_2))
-            }, list1)
+            })
             (list_1, th2)
           } else {
             let t304 = head.concat(@list.List([@lib.hd(list)]))
@@ -1335,10 +1335,10 @@ pub fn wlog_tac(x317 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((
   let tm = x319
   let _ as g = x320
   let tm0 = prepare_term(tm, g)
-  let vars0 = @lib.map(fn(x321 : @kernel.Term) -> @kernel.Term raise {
+  let vars0 = vars.map(fn(x321 : @kernel.Term) -> @kernel.Term raise {
     let tm_1 = x321
     inst_all_free_vars(tm_1, g)
-  }, vars)
+  })
   let g_tm = g.1
   let imp = @bool.list_mk_forall(vars0, @bool.mk_imp(tm0, g_tm))
   let t324 = @list.List([@tactics.replicate_tac(@lib.length(vars), @tactics.gen_tac), @tactics.all_tac])
@@ -1639,19 +1639,19 @@ pub fn spec0(x374 : @list.List[String], x375 : @list.List[(String, @kernel.Term)
   }
   let inst_term : (@kernel.Term) -> @kernel.Term raise = fn(x380 : @kernel.Term) -> @kernel.Term raise {
     let tm = x380
-    let (ty_src, ty_dst) = @lib.unzip(@lib.map(find_type, @kernel.frees(tm)))
+    let (ty_src, ty_dst) = @lib.unzip(@kernel.frees(tm).map(find_type))
     let ty_inst = @lib.itlist2(@basics.type_match, ty_src, ty_dst, @list.List([]))
     @kernel.inst(ty_inst, tm)
   }
-  let list = @lib.map(find, names)
-  let tm_list = @lib.map(fn(x381 : (@kernel.Term, Bool)) -> @kernel.Term raise {
+  let list = names.map(find)
+  let tm_list = list.map(fn(x381 : (@kernel.Term, Bool)) -> @kernel.Term raise {
     let (tm_1, flag_1) = x381
     if flag_1 {
       tm_1
     } else {
       inst_term(tm_1)
     }
-  }, list)
+  })
   (x382 : @kernel.Thm) => @bool.ispecl(tm_list, x382)
 }
 
@@ -1952,11 +1952,11 @@ pub fn inst_first_type_then(x434 : @kernel.HolType, x435 : (@kernel.Thm) -> (((@
 /// `transform_pattern`
 pub fn transform_pattern(x438 : @kernel.Term) -> @kernel.Term raise {
   let pat_tm = x438
-  let names = Ref::{ val: @lib.map(fn(x440 : @kernel.Term) -> String raise {
+  let names = Ref::{ val: @kernel.frees(pat_tm).map(fn(x440 : @kernel.Term) -> String raise {
     (fn(x439 : (String, @kernel.HolType)) -> String {
       x439.0
     })(@kernel.dest_var(x440))
-  }, @kernel.frees(pat_tm)) }
+  }) }
   fn transform(x441 : @kernel.Term) -> @kernel.Term raise {
     let tm = x441
     match tm {
@@ -2027,11 +2027,11 @@ pub fn congr_tac(x451 : @kernel.Term, x452 : (@list.List[(String, @kernel.Thm)],
   let (lhs, rhs) = @kernel.dest_eq(goal_tm)
   let t453 = @drule.term_match(const_pat, pattern, rhs)
   let (lm, rm) = (@drule.term_match(const_pat, pattern, lhs), t453)
-  let eq_tms = @lib.map(fn(x454 : @kernel.Term) -> @kernel.Term raise {
+  let eq_tms = wild_pat.map(fn(x454 : @kernel.Term) -> @kernel.Term raise {
     let tm = x454
     let t455 = @drule.instantiate(rm, tm)
     @basics.mk_eq(@drule.instantiate(lm, tm), t455)
-  }, wild_pat)
+  })
   let eq_tm = @lib.itlist((x457 : @kernel.Term, x458 : @kernel.Term) => @lib.curry(fn(x456 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
     @bool.mk_imp(x456.0, x456.1)
   }, x457, x458), eq_tms, goal_tm)

@@ -462,48 +462,36 @@ pub fn subst(
   let pat = x36
   let th = x37
   let (eqs, vs) = @lib.unzip(thl)
-  let gvs = @lib.map(
-    fn(x40 : @kernel.Term) -> @kernel.Term {
+  let gvs = vs.map(fn(x40 : @kernel.Term) -> @kernel.Term {
       (fn(x38 : @kernel.HolType) -> @kernel.Term { @basics.genvar(x38) })(
         (fn(x39 : @kernel.Term) -> @kernel.HolType {
           @kernel.type_of(x39)
         })(x40),
       )
-    },
-    vs,
-  )
+    })
   let gpat = @basics.subst(@lib.zip(gvs, vs), pat)
   let (ls, rs) = @lib.unzip(
-    @lib.map(
-      fn(x42 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
+    eqs.map(fn(x42 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
         @kernel.dest_eq(
           (fn(x41 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x41) })(
             x42,
           ),
         )
-      },
-      eqs,
-    ),
+      }),
   )
-  let ths = @lib.map(
-    fn(x44 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
+  let ths = @lib.zip(gvs, rs).map(fn(x44 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
       @kernel.assume_rule(
         (fn(x43 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
           @basics.mk_eq(x43.0, x43.1)
         })(x44),
       )
-    },
-    @lib.zip(gvs, rs),
-  )
+    })
   let th1 = @kernel.assume_rule(gpat)
   let th2 = @equal.subs(ths, th1)
   let t46 = @bool.disch(gpat, th2)
   let th3 = @lib.itlist(
     @bool.disch,
-    @lib.map(
-      fn(x45 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x45) },
-      ths,
-    ),
+    ths.map(fn(x45 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x45) }),
     t46,
   )
   let th4 = @kernel.inst_rule(@lib.zip(ls, gvs), th3)
@@ -1008,8 +996,7 @@ fn step_43() -> Unit {
       })(@equal.first_conv(x111))
     })(
       ((x119 : @list.List[@kernel.Thm]) => {
-        @lib.map(
-          fn(
+        x119.map(fn(
             x112 : @kernel.Thm,
           ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
             let t = x112
@@ -1024,9 +1011,7 @@ fn step_43() -> Unit {
                 })(x118),
               )
             }
-          },
-          x119,
-        )
+          })
       })(x120),
     )
   })
@@ -1050,7 +1035,7 @@ pub fn habs_conv(x121 : @kernel.Term) -> @kernel.Thm raise {
   let (v, bod) = @kernel.dest_abs(tm)
   let (hop, pl) = @basics.strip_comb(bod)
   let eql = @lib.rev(
-    @lib.map((x122 : @kernel.Term) => x_beta_conv(v, x122), pl),
+    pl.map((x122 : @kernel.Term) => x_beta_conv(v, x122)),
   )
   @kernel.abs_rule(
     v,
@@ -11748,12 +11733,9 @@ fn step_190() -> Unit raise {
               )
             })(
               ((x1375 : @list.List[(String, @kernel.Thm)]) => {
-                @lib.map(
-                  fn(x1374 : (String, @kernel.Thm)) -> @kernel.Thm {
+                x1375.map(fn(x1374 : (String, @kernel.Thm)) -> @kernel.Thm {
                     x1374.1
-                  },
-                  x1375,
-                )
+                  })
               })(x1376),
             )
           })(
@@ -15861,8 +15843,7 @@ fn step_241() -> Unit raise {
     })
   })
   let t1920 = @term_syntax.parse_term("(z : Real)")
-  let t1921 = @lib.map(
-    fn(
+  let t1921 = @list.List([@term_syntax.parse_term("(z : Real) + real_of_num(1)"), t1920]).map(fn(
       x1917 : @kernel.Term,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
@@ -15907,9 +15888,7 @@ fn step_241() -> Unit raise {
       ) raise {
         s1918(x1919)
       }
-    },
-    @list.List([@term_syntax.parse_term("(z : Real) + real_of_num(1)"), t1920]),
-  )
+    })
   let t1914 = @term_syntax.parse_term("(z : Real)")
   let t1916 = @tactics.disch_then((x1915 : @kernel.Thm) => {
     @tactics.x_choose_tac(t1914, x1915)
@@ -25364,16 +25343,13 @@ pub fn[TA] dorder_then(
   let tac = x2939
   let th = x2940
   match
-    @lib.map(
-      fn(x2943 : @kernel.Term) -> @kernel.Term raise {
+    @basics.conjuncts(@kernel.concl(th)).map(fn(x2943 : @kernel.Term) -> @kernel.Term raise {
         (fn(x2942 : @kernel.Term) -> @kernel.Term raise {
           (fn(x2941 : @kernel.Term) -> @kernel.Term raise {
             @kernel.rand(@kernel.rand(x2941))
           })(@basics.body(x2942))
         })(@kernel.rand(x2943))
-      },
-      @basics.conjuncts(@kernel.concl(th)),
-    ) {
+      }) {
     More(t1, tail=More(t2, tail=Empty)) => {
       let dog = (fn(x2946 : @kernel.Term) -> @kernel.Term raise {
         (fn(x2945 : @kernel.Term) -> @kernel.Term raise {
@@ -25382,8 +25358,7 @@ pub fn[TA] dorder_then(
           })(@kernel.rand(x2945))
         })(@kernel.rator(x2946))
       })(@basics.body(t1))
-      let thl = @lib.map(
-        fn(x2952 : @kernel.Term) -> @kernel.Thm raise {
+      let thl = @list.List([t1, t2]).map(fn(x2952 : @kernel.Term) -> @kernel.Thm raise {
           (fn(x2951 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
             ((x2947 : (@kernel.Term, @kernel.Term)) => {
               @lib.uncurry(x_beta_conv, x2947)
@@ -25401,16 +25376,14 @@ pub fn[TA] dorder_then(
               })(x2951),
             )
           })(@kernel.dest_abs(x2952))
-        },
-        @list.List([t1, t2]),
-      )
+        })
       let th1 = @equal.conv_rule(exact_conv(thl), th)
       let t2953 = @kernel.assume_rule(
         @basics.list_mk_icomb("dorder", @list.List([dog])),
       )
       let th2 = @drule.match_mp(thm_store.get("DORDER_LEMMA"))(t2953)
       let th3 = @drule.match_mp(th2)(th1)
-      let th4 = @equal.conv_rule(exact_conv(@lib.map(@equal.sym, thl)), th3)
+      let th4 = @equal.conv_rule(exact_conv(thl.map(@equal.sym)), th3)
       tac(th4)
     }
     _ => raise @lib.MatchFailure("tscript.ml:2655")
@@ -29760,7 +29733,7 @@ fn step_365() -> Unit raise {
         )
       })(
         ((x3386 : @list.List[@kernel.Thm]) => {
-          @lib.map((x3385 : @kernel.Thm) => @bool.spec(t3384, x3385), x3386)
+          x3386.map((x3385 : @kernel.Thm) => @bool.spec(t3384, x3385))
         })(x3387),
       )
     })(@bool.conjuncts_rule(x3388))
@@ -31961,7 +31934,7 @@ fn step_371() -> Unit raise {
     })(exact_conv(x3641))
   })(
     ((x3644 : @list.List[@kernel.Term]) => {
-      @lib.map((x3643 : @kernel.Term) => x_beta_conv(t3642, x3643), x3644)
+      x3644.map((x3643 : @kernel.Term) => x_beta_conv(t3642, x3643))
     })(t3646),
   )
   let t3637 = @simp.gen_rewrite_tac(
@@ -34736,7 +34709,7 @@ fn step_376() -> Unit raise {
         )
       })(
         ((x3895 : @list.List[@kernel.Thm]) => {
-          @lib.map((x3894 : @kernel.Thm) => @bool.spec(t3893, x3894), x3895)
+          x3895.map((x3894 : @kernel.Thm) => @bool.spec(t3893, x3894))
         })(x3896),
       )
     })(@bool.conjuncts_rule(x3897))
@@ -60792,7 +60765,7 @@ fn step_498() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     let thl = x6823
-    @simp.rewrite_tac(@lib.map(@equal.gsym, thl))
+    @simp.rewrite_tac(thl.map(@equal.gsym))
   })
   let t6822 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_SUB_0"), thm_store.get("REAL_SUB_RZERO")]))
   let t6821 = @simp.gen_rewrite_tac(
@@ -62558,7 +62531,7 @@ fn step_502() -> Unit raise {
   let t6973 = @term_syntax.parse_term("(h : Real)")
   let t6979 = @tactics.conv_tac(
     exact_conv(
-      @lib.map((x6974 : @kernel.Term) => x_beta_conv(t6973, x6974), t6978),
+      t6978.map((x6974 : @kernel.Term) => x_beta_conv(t6973, x6974)),
     ),
   )
   let t6972 = @tactics.match_mp_tac(thm_store.get("LIM_ADD"))
@@ -62570,7 +62543,7 @@ fn step_502() -> Unit raise {
   let t6967 = @term_syntax.parse_term("(h : Real)")
   let t6971 = @tactics.conv_tac(
     exact_conv(
-      @lib.map((x6968 : @kernel.Term) => x_beta_conv(t6967, x6968), t6970),
+      t6970.map((x6968 : @kernel.Term) => x_beta_conv(t6967, x6968)),
     ),
   )
   let t6966 = @simp.gen_rewrite_tac(
@@ -64415,7 +64388,7 @@ fn step_510() -> Unit raise {
   let t7270 = @term_syntax.parse_term("(h : Real)")
   let t7274 = @tactics.conv_tac(
     exact_conv(
-      @lib.map((x7271 : @kernel.Term) => x_beta_conv(t7270, x7271), t7273),
+      t7273.map((x7271 : @kernel.Term) => x_beta_conv(t7270, x7271)),
     ),
   )
   let t7269 = @simp.gen_rewrite_tac(
@@ -64440,7 +64413,7 @@ fn step_510() -> Unit raise {
   let t7255 = @term_syntax.parse_term("(h : Real)")
   let t7259 = @tactics.conv_tac(
     exact_conv(
-      @lib.map((x7256 : @kernel.Term) => x_beta_conv(t7255, x7256), t7258),
+      t7258.map((x7256 : @kernel.Term) => x_beta_conv(t7255, x7256)),
     ),
   )
   let t7254 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("LIM_NEG"))]))
@@ -64518,12 +64491,9 @@ fn step_510() -> Unit raise {
   let t7238 = @list.List([@term_syntax.parse_term("!((x : Real) == real_of_num(0))"), t7237])
   let t7235 = @drule.match_mp(@realax.thm("REAL_MUL_LINV"))
   let t7239 = @simp.rewrite_tac(
-    @lib.map(
-      fn(x7236 : @kernel.Term) -> @kernel.Thm raise {
+    t7238.map(fn(x7236 : @kernel.Term) -> @kernel.Thm raise {
         t7235(@kernel.assume_rule(x7236))
-      },
-      t7238,
-    ),
+      }),
   )
   let t7233 = @term_syntax.parse_term("(a : Real) * (b : Real) * ((c : Real) * (d : Real)) == c * b * (d * a)")
   let t7234 = @simp.once_rewrite_tac(

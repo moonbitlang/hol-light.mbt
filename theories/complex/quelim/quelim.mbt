@@ -1392,7 +1392,7 @@ pub fn expand_ex_beta_resolve_conv(x596 : @list.List[@kernel.Thm], x597 : @kerne
   let tm = x597
   let th1 = expand_ex_beta_conv(tm)
   let djs = @basics.disjuncts(@kernel.rand(@kernel.concl(th1)))
-  let th2 = @lib.end_itlist(@drule.mk_disj_rule, @lib.map(resolve_ne(asm_), djs))
+  let th2 = @lib.end_itlist(@drule.mk_disj_rule, djs.map(resolve_ne(asm_)))
   @kernel.trans(th1, th2)
 }
 
@@ -1909,7 +1909,7 @@ fn step_28() -> Unit raise {
       let (eqs, neqs) = @lib.partition(fn(x797 : @kernel.Term) -> Bool {
         @basics.is_eq(x797)
       }, cjs)
-      let lens = @lib.map(fn(x801 : @kernel.Term) -> Int64 raise {
+      let lens = eqs.map(fn(x801 : @kernel.Term) -> Int64 raise {
         (fn(x800 : @kernel.Term) -> Int64 raise {
           (fn(x799 : @kernel.Term) -> Int64 raise {
             (fn(x798 : @list.List[@kernel.Term]) -> Int64 {
@@ -1917,8 +1917,8 @@ fn step_28() -> Unit raise {
             })(@basics.dest_list(x799))
           })(@equal.lhand(x800))
         })(@equal.lhs(x801))
-      }, eqs)
-      let nens = @lib.map(fn(x806 : @kernel.Term) -> Int64 raise {
+      })
+      let nens = neqs.map(fn(x806 : @kernel.Term) -> Int64 raise {
         (fn(x805 : @kernel.Term) -> Int64 raise {
           (fn(x804 : @kernel.Term) -> Int64 raise {
             (fn(x803 : @kernel.Term) -> Int64 raise {
@@ -1928,7 +1928,7 @@ fn step_28() -> Unit raise {
             })(@equal.lhand(x804))
           })(@equal.lhs(x805))
         })(@kernel.rand(x806))
-      }, neqs)
+      })
       try {
         let zeq = @lib.el(@lib.index(0L, lens), eqs)
         if (cjs == @list.List([zeq])) {
@@ -1955,22 +1955,22 @@ fn step_28() -> Unit raise {
             Failure(_) => {
               try {
                 let t810 = @lib.zip(nens, neqs)
-                let ones = @lib.map(fn(x808 : (Int64, @kernel.Term)) -> @kernel.Term {
-                  x808.1
-                }, @lib.filter(fn(x809 : (Int64, @kernel.Term)) -> Bool {
+                let ones = @lib.filter(fn(x809 : (Int64, @kernel.Term)) -> Bool {
                   let (n, _) = x809
                   (n == 1L)
-                }, @lib.zip(lens, eqs).concat(t810)))
+                }, @lib.zip(lens, eqs).concat(t810)).map(fn(x808 : (Int64, @kernel.Term)) -> @kernel.Term {
+                  x808.1
+                })
                 if @list.List::is_empty(ones) {
                   raise Failure("")
                 } else {
                   let cjs_p_2 = @lib.subtract(cjs, ones)
                   if @list.List::is_empty(cjs_p_2) {
-                    let th1_3 = @drule.mk_exists_rule(ev, @equal.subs_conv(@lib.map(poly_const_conv, cjs))(bod))
+                    let th1_3 = @drule.mk_exists_rule(ev, @equal.subs_conv(cjs.map(poly_const_conv))(bod))
                     @kernel.trans(th1_3, exists_triv_conv(@kernel.rand(@kernel.concl(th1_3))))
                   } else {
                     let t811 = @bool.list_mk_conj(ones)
-                    let tha = @equal.subs_conv(@lib.map(resolve_or_const_conv(asm__1), ones))(t811)
+                    let tha = @equal.subs_conv(ones.map(resolve_or_const_conv(asm__1)))(t811)
                     let thb = @equal.conv_rule(@equal.rand_conv(and_simp_conv), tha)
                     if (@kernel.rand(@kernel.concl(thb)) == false_tm) {
                       let thc = @drule.mk_conj_rule(thb, @kernel.refl(@bool.list_mk_conj(cjs_p_2)))
@@ -2076,7 +2076,7 @@ fn step_28() -> Unit raise {
                           complex_quelim_conv_1(asm_p_1, avs, tm_1)
                         } else {
                           let eth = @kernel.assume_rule(eq)
-                          let ths = @lib.map((x841 : @kernel.Term) => poly_cancel_ene_conv(avs, n_2, nth, eth, x841), oth)
+                          let ths = oth.map((x841 : @kernel.Term) => poly_cancel_ene_conv(avs, n_2, nth, eth, x841))
                           let th1_5 = @bool.disch(eq, @lib.end_itlist(@drule.mk_conj_rule, ths))
                           let th2_3 = incorp_assum_thm(th1_5)
                           let th3_1 = @kernel.trans(conj_ac_rule(@basics.mk_eq(bod, @equal.lhand(@kernel.concl(th2_3)))), th2_3)

@@ -112,17 +112,14 @@ fn step_1() -> Unit raise {
             fn(x25 : @kernel.Term) -> Bool { @basics.is_eq(x25) },
             hyps,
           )
-          let rvs = @lib.map(@equal.lhand, rels)
-          let qvs = @lib.map(@equal.lhs, eqs)
+          let rvs = rels.map(@equal.lhand)
+          let qvs = eqs.map(@equal.lhs)
           let evs = @basics.variants(
             wfvs,
-            @lib.map(
-              fn(x26 : @kernel.Term) -> @kernel.Term raise {
+            rvs.map(fn(x26 : @kernel.Term) -> @kernel.Term raise {
                 let v = x26
                 @kernel.mk_var(@kernel.dest_var(v).0, ety)
-              },
-              rvs,
-            ),
+              }),
           )
           let mems = @lib.map2(
             fn(x27 : @kernel.Term, x28 : @kernel.Term) -> @kernel.Term raise {
@@ -147,8 +144,7 @@ fn step_1() -> Unit raise {
           } else {
             @kernel.mk_comb(mk, datm)
           }
-          let newargs = @lib.map(
-            fn(x29 : @kernel.Term) -> @kernel.Term raise {
+          let newargs = hyps.map(fn(x29 : @kernel.Term) -> @kernel.Term raise {
               let e = x29
               @equal.lhs(e) catch {
                 Failure(_) => {
@@ -157,9 +153,7 @@ fn step_1() -> Unit raise {
                 }
                 e => raise e
               }
-            },
-            hyps,
-          )
+            })
           let rdef = @basics.list_mk_abs(newargs, def)
           let ldef = @kernel.mk_var(fname, @kernel.type_of(rdef))
           let dth = @drule.new_definition(@basics.mk_eq(ldef, rdef))
@@ -173,13 +167,10 @@ fn step_1() -> Unit raise {
             newargs,
             dth,
           )
-          let targs = @lib.map(
-            fn(x34 : @kernel.Term) -> @kernel.Term raise {
+          let targs = rvs.map(fn(x34 : @kernel.Term) -> @kernel.Term raise {
               let v_2 = x34
               @kernel.mk_comb(mk, @kernel.mk_comb(eqv, v_2))
-            },
-            rvs,
-          )
+            })
           let th_1 = @kernel.inst_rule(@list.List([(eqvx, rtm)]), tybij2)
           let t35 = @kernel.refl(eqvx)
           let dme_th = @kernel.eq_mp(
@@ -188,13 +179,10 @@ fn step_1() -> Unit raise {
           )
           let ith = @kernel.inst_rule(@lib.zip(targs, evs), eth)
           let jth = @equal.subs(
-            @lib.map(
-              fn(x36 : @kernel.Term) -> @kernel.Thm raise {
+            rvs.map(fn(x36 : @kernel.Term) -> @kernel.Thm raise {
                 let v_3 = x36
                 @kernel.inst_rule(@list.List([(v_3, xtm)]), dme_th)
-              },
-              rvs,
-            ),
+              }),
             ith,
           )
           let (apop, uxtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(jth)))
@@ -205,15 +193,11 @@ fn step_1() -> Unit raise {
             th1
           } else {
             let (th2a, th2b) = @bool.conj_pair(th1)
-            let t38 = @lib.map(
-              fn(x37 : @kernel.Term) -> @kernel.Thm { @kernel.refl(x37) },
-              qvs,
-            )
+            let t38 = qvs.map(fn(x37 : @kernel.Term) -> @kernel.Thm { @kernel.refl(x37) })
             let ethlist = @bool.conjuncts_rule(th2b).concat(t38)
             let th2c = @lib.end_itlist(
               @bool.conj,
-              @lib.map(
-                fn(x39 : @kernel.Term) -> @kernel.Thm raise {
+              hyps.map(fn(x39 : @kernel.Term) -> @kernel.Thm raise {
                   let v_4 = x39
                   let t40 = @equal.lhand(v_4)
                   @lib.find(
@@ -230,9 +214,7 @@ fn step_1() -> Unit raise {
                     },
                     ethlist,
                   )
-                },
-                hyps,
-              ),
+                }),
             )
             let th2d = @drule.match_mp(wth)(th2c)
             let th2e = @kernel.trans(th2d, th2a) catch {
@@ -247,8 +229,7 @@ fn step_1() -> Unit raise {
           let th3 = @kernel.assume_rule(@kernel.concl(th2))
           let th4 = @lib.end_itlist(
             @bool.conj,
-            @lib.map(
-              fn(x48 : @kernel.Term) -> @kernel.Thm raise {
+            rvs.map(fn(x48 : @kernel.Term) -> @kernel.Thm raise {
                 (fn(
                   x46 : @kernel.Term,
                 ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -256,9 +237,7 @@ fn step_1() -> Unit raise {
                     @bool.spec(x46, x47)
                   }
                 })(x48)(refl_th)
-              },
-              rvs,
-            ).prepend(th3),
+              }).prepend(th3),
           )
           let th5 = @lib.itlist(
             @bool.simple_exists,

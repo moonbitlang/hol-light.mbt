@@ -81,9 +81,9 @@ fn[TB] f_at_i_l(x6 : (TB) -> TB raise, x7 : Int64, x8 : @list.List[TB]) -> @list
 fn[TA] update_label_l(mk_label : (@list.List[String]) -> String raise, x4 : Int64, x5 : @list.List[(String, TA)]) -> @list.List[(String, TA)] raise {
   let i_1 = x4
   let asl = x5
-  let avoid_2 = @lib.map(fn(x9 : (String, TA)) -> String {
+  let avoid_2 = asl.map(fn(x9 : (String, TA)) -> String {
     x9.0
-  }, asl)
+  })
   let current = @lib.el(@lib.int64_to_int(i_1), avoid_2)
   let new_label = mk_label(avoid_2)
   if (Int::to_int64(@lib.string_length(current)) > 0L) {
@@ -276,10 +276,10 @@ pub fn[TA] auto_type_goal(x36 : @kernel.Term, x37 : (@list.List[(TA, @kernel.Thm
   let tm = x36
   let (asl, w) = x37
   let thm_list = @lib.unzip(asl).1
-  let term_list = @lib.map(fn(x38 : @kernel.Thm) -> @kernel.Term {
+  let term_list = thm_list.map(fn(x38 : @kernel.Thm) -> @kernel.Term {
     let x = x38
     @kernel.dest_thm(x).1
-  }, thm_list)
+  })
   auto_type_list(tm, (@list.List([w])).concat(term_list))
 }
 
@@ -299,13 +299,13 @@ pub fn type_tacl(x42 : (@list.List[@kernel.Term]) -> (((@list.List[(String, @ker
   let _ as f = x42
   let tml = x43
   let (_, _) as g = x44
-  let typed_terms = @lib.map(fn(x47 : @kernel.Term) -> @kernel.Term raise {
+  let typed_terms = tml.map(fn(x47 : @kernel.Term) -> @kernel.Term raise {
     (fn(x45 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Term raise) {
       fn(x46 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Term raise {
         auto_type_goal(x45, x46)
       }
     })(x47)(g)
-  }, tml)
+  })
   f(typed_terms)(g)
 }
 
@@ -599,7 +599,7 @@ pub fn use_assum_list(x134 : @list.List[String], x135 : (@kernel.Thm) -> (((@lis
   let (asl, _) as g = x136
   try {
     let l_p = @rqe_lib.assoc_list(l, asl)
-    let l_p_p = @lib.map(ttac, l_p)
+    let l_p_p = l_p.map(ttac)
     @tactics.every(l_p_p)(g)
   } catch {
     Failure(_) => raise Failure("USE_ASSUM_LIST")

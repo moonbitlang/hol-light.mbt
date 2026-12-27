@@ -1413,9 +1413,7 @@ fn step_40() -> Unit raise {
     @term_syntax.parse_term("real_of_int(if (b : Bool) { (x : Int) } else { (y : Int) }) == (if b { real_of_int(x) } else { real_of_int(y) })"),
     t144,
   )
-  let thlist = @lib.map(
-    @equal.gsym,
-    @list.List([
+  let thlist = @list.List([
       thm_store.get("int_eq"),
       thm_store.get("int_le"),
       thm_store.get("int_lt"),
@@ -1432,8 +1430,7 @@ fn step_40() -> Unit raise {
       thm_store.get("int_min_th"),
       thm_store.get("int_pow_th"),
       cond_th,
-    ]),
-  )
+    ]).map(@equal.gsym)
   let rew_rule : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(
     fn(
       x145 : (@kernel.Term) -> @kernel.Thm raise,
@@ -1473,8 +1470,8 @@ fn step_40() -> Unit raise {
     let newavs = @lib.subtract(@kernel.frees(@kernel.concl(th)), t151)
     let (avs, _) = @basics.strip_forall(@kernel.concl(th))
     let allavs = newavs.concat(avs)
-    let avs_p = @lib.map(int_tm_of_real_var, allavs)
-    let avs_p_p = @lib.map(int_of_real_var, avs)
+    let avs_p = allavs.map(int_tm_of_real_var)
+    let avs_p_p = avs.map(int_of_real_var)
     @bool.genl(avs_p_p, rew_rule(@bool.specl(avs_p, @bool.genl(newavs, th))))
   }
   fn int_of_real_thm_1(x152 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3417,7 +3414,7 @@ fn step_323() -> Unit raise {
 /// INT_POW
 fn step_324() -> Unit raise {
   let t181 = @simp.rewrite_tac(
-    @lib.map(int_of_real_thm, @bool.conjuncts_rule(@realax.thm("real_pow"))),
+    @bool.conjuncts_rule(@realax.thm("real_pow")).map(int_of_real_thm),
   )
   thm_store.set("INT_POW",
     @tactics.prove(
@@ -6692,7 +6689,7 @@ fn step_388() -> Unit raise {
         },
         mons_1,
       )
-      let mons2 = @lib.map(scrub_var(v_7), mons1)
+      let mons2 = mons1.map(scrub_var(v_7))
       if mons2 == @list.List([]) {
         zero_tm
       } else {
@@ -6722,13 +6719,10 @@ fn step_388() -> Unit raise {
         },
         @lib.striplist(dest_add, tm_2),
       )
-      let cofactors = @lib.map(
-        fn(x530 : @kernel.Term) -> @kernel.Term raise {
+      let cofactors = vars_2.map(fn(x530 : @kernel.Term) -> @kernel.Term raise {
           let v_8 = x530
           find_multipliers(v_8)(vmons)
-        },
-        vars_2,
-      )
+        })
       let cnc = if cmons == @list.List([]) {
         zero_tm
       } else {
@@ -6814,15 +6808,12 @@ fn step_388() -> Unit raise {
       let (eq_2, cfs) = @lib.tryfind(isolate_variables(evs_1)(ps_2), eqs)
       let evs_p = @lib.subtract(
         evs_1,
-        @lib.map(
-          fn(x544 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
+        cfs.map(fn(x544 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
             x544.1
-          },
-          cfs,
-        ),
+          }),
       )
       let t545 = @lib.subtract(eqs, @list.List([eq_2]))
-      let eqs_p = @lib.map(subst_in_poly(cfs), t545)
+      let eqs_p = t545.map(subst_in_poly(cfs))
       cfs.concat(solve_idealism(evs_p, ps_2, eqs_p))
     }
   }
@@ -6907,7 +6898,7 @@ fn step_388() -> Unit raise {
     let cfs_1 = solve_idealism(
       evs_2,
       ps_3,
-      @lib.map(@equal.lhs, @basics.conjuncts(bod_2)),
+      @basics.conjuncts(bod_2).map(@equal.lhs),
     )
     let t564 = @tactics.conv_tac(int_ring)
     let t563 = @tactics.repeat_tac(
@@ -7007,13 +6998,10 @@ fn step_388() -> Unit raise {
               s557(x558)
             }
           },
-          @lib.map(
-            fn(x559 : @kernel.Term) -> @kernel.Term {
+          evs_2.map(fn(x559 : @kernel.Term) -> @kernel.Term {
               let v_10 = x559
               @lib.rev_assocd(v_10, cfs_1, zero_tm)
-            },
-            evs_2,
-          ),
+            }),
         ),
         t563,
       ),
@@ -10196,16 +10184,13 @@ pub fn int_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// int_compute_add_convs
 fn step_449() -> Unit {
-  let convlist = @lib.map(
-    fn(
+  let convlist = int_red_conv_list().map(fn(
       x988 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise),
     ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x988
       let (c, args) = @basics.strip_comb(pat)
       (c, Int::to_int64(@lib.length(args)), the_conv)
-    },
-    int_red_conv_list(),
-  )
+    })
   int_compute_add_convs_c.set(fn(x989 : @compute.Compset) -> Unit raise {
     let _ as compset = x989
     @lib.itlist(
@@ -11662,14 +11647,11 @@ fn step_474() -> Unit raise {
         (x1146 : @kernel.Term) => @lib.can(dest_gcd, x1146),
         w,
       )
-      let ths = @lib.map(
-        fn(x1147 : @kernel.Term) -> @kernel.Thm raise {
+      let ths = gts.map(fn(x1147 : @kernel.Term) -> @kernel.Thm raise {
           let tm_1 = x1147
           let (a, b) = dest_gcd(tm_1)
           @bool.specl(@list.List([a, b]), thm_store.get("int_gcd"))
-        },
-        gts,
-      )
+        })
       let t1157 = @tactics.map_every(
         fn(
           x1151 : (@kernel.Term, @kernel.Term),
@@ -11719,8 +11701,7 @@ fn step_474() -> Unit raise {
         },
         @lib.zip(
           gts,
-          @lib.map(
-            fn(x1156 : @kernel.Term) -> @kernel.Term {
+          gts.map(fn(x1156 : @kernel.Term) -> @kernel.Term {
               (fn(x1154 : @kernel.HolType) -> @kernel.Term {
                 @basics.genvar(x1154)
               })(
@@ -11728,9 +11709,7 @@ fn step_474() -> Unit raise {
                   @kernel.type_of(x1155)
                 })(x1156),
               )
-            },
-            gts,
-          ),
+            }),
         ),
       )
       @tactics.then_tac(
@@ -12093,7 +12072,7 @@ fn step_493() -> Unit raise {
       x1183,
     )
   })(
-    ((x1184 : @list.List[@kernel.Thm]) => @lib.map(@equal.gsym, x1184))(
+    ((x1184 : @list.List[@kernel.Thm]) => x1184.map(@equal.gsym))(
       @list.List([
         thm_store.get("INT_OF_NUM_EQ"),
         thm_store.get("INT_OF_NUM_LE"),
@@ -12159,7 +12138,7 @@ fn step_494() -> Unit raise {
       },
       x1196,
     )
-  })(((x1197 : @list.List[@kernel.Thm]) => @lib.map(@equal.gsym, x1197))(t1198))
+  })(((x1197 : @list.List[@kernel.Thm]) => x1197.map(@equal.gsym))(t1198))
   let t1191 = @equal.binop_conv(@normalizer.num_normalize_conv)
   let init_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(
     @equal.thenc(
@@ -12200,8 +12179,7 @@ fn step_494() -> Unit raise {
       let tm1 = @kernel.rand(@kernel.concl(th1))
       let (avs, bod) = @basics.strip_forall(tm1)
       let nim = @lib.setify(@basics.find_terms(is_numimage, bod))
-      let gvs = @lib.map(
-        fn(x1204 : @kernel.Term) -> @kernel.Term {
+      let gvs = nim.map(fn(x1204 : @kernel.Term) -> @kernel.Term {
           (fn(x1202 : @kernel.HolType) -> @kernel.Term {
             @basics.genvar(x1202)
           })(
@@ -12209,16 +12187,11 @@ fn step_494() -> Unit raise {
               @kernel.type_of(x1203)
             })(x1204),
           )
-        },
-        nim,
-      )
-      let pths = @lib.map(
-        fn(x1205 : @kernel.Term) -> @kernel.Thm raise {
+        })
+      let pths = nim.map(fn(x1205 : @kernel.Term) -> @kernel.Thm raise {
           let v = x1205
           @bool.spec(@kernel.rand(v), thm_store.get("INT_POS"))
-        },
-        nim,
-      )
+        })
       let ibod = @lib.itlist(
         fn(x1212 : @kernel.Thm, x1213 : @kernel.Term) -> @kernel.Term raise {
           (fn(
@@ -14072,9 +14045,7 @@ fn step_527() -> Unit raise {
       let s1428 = @equal.top_sweep_conv(x1427)
       fn(x1429 : @kernel.Term) -> @kernel.Thm raise { s1428(x1429) }
     },
-    @lib.map(
-      @equal.gsym,
-      @list.List([
+    @list.List([
         thm_store.get("INT_OF_NUM_EQ"),
         thm_store.get("INT_OF_NUM_LE"),
         thm_store.get("INT_OF_NUM_LT"),
@@ -14084,8 +14055,7 @@ fn step_527() -> Unit raise {
         thm_store.get("INT_OF_NUM_ADD"),
         thm_store.get("INT_OF_NUM_MUL"),
         thm_store.get("INT_OF_NUM_POW"),
-      ]),
-    )
+      ]).map(@equal.gsym)
     .prepend(thm_store.get("NUM_LCM"))
     .prepend(thm_store.get("NUM_GCD"))
     .prepend(thm_store.get("num_coprime"))

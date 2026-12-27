@@ -129,8 +129,7 @@ fn mark_concl(x4 : String) -> @tactics.Tactic raise {
   ) raise) raise {
     let th_1 = x27
     @tactics.every(
-      @lib.map(
-        fn(
+      @bool.conjuncts_rule(th_1).map(fn(
           x29 : @kernel.Thm,
         ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
           (
@@ -175,9 +174,7 @@ fn mark_concl(x4 : String) -> @tactics.Tactic raise {
           ) raise {
             s30(x31)
           }
-        },
-        @bool.conjuncts_rule(th_1),
-      ),
+        }),
     )
   })
   let t26 = @tactics.match_mp_tac(thm_store.get("hashek_prop"))
@@ -789,7 +786,7 @@ fn map_term_vars(
     @meson.FolTerm::Fnapp(p, t) =>
       @meson.FolTerm::Fnapp(
         p,
-        @lib.map((x103 : @meson.FolTerm) => map_term_vars(f, x103), t),
+        t.map((x103 : @meson.FolTerm) => map_term_vars(f, x103)),
       )
   }
 }
@@ -802,7 +799,7 @@ fn[TA] map_lit_vars(
 ) -> (TA, @list.List[@meson.FolTerm]) raise {
   let f = x104
   let (p, a) = x105
-  (p, @lib.map((x106 : @meson.FolTerm) => map_term_vars(f, x106), a))
+  (p, a.map((x106 : @meson.FolTerm) => map_term_vars(f, x106)))
 }
 
 ///|
@@ -1251,8 +1248,7 @@ fn axioms2db(x189 : @list.List[@kernel.Thm]) -> Unit raise {
         ),
       ) -> Unit raise {
         let (p, l) = x190
-        let t192 = @lib.map(
-          fn(
+        let t192 = l.map(fn(
             x191 : (
               (@list.List[@meson.FolAtom], (Int64, @list.List[@meson.FolTerm])),
               (Int64, @kernel.Thm),
@@ -1264,9 +1260,7 @@ fn axioms2db(x189 : @list.List[@kernel.Thm]) -> Unit raise {
             (Int64, @kernel.Thm),
           ) raise {
             mapentry(x191.0, x191.1)
-          },
-          l,
-        )
+          })
         db().set((-(p)), t192)
       },
       x193,
@@ -1302,7 +1296,7 @@ fn offset_term(x195 : Int64, x196 : @meson.FolTerm) -> @meson.FolTerm raise {
     @meson.FolTerm::Fnapp(f, a) =>
       @meson.FolTerm::Fnapp(
         f,
-        @lib.map((x197 : @meson.FolTerm) => offset_term(off, x197), a),
+        a.map((x197 : @meson.FolTerm) => offset_term(off, x197)),
       )
   }
 }
@@ -1315,7 +1309,7 @@ fn[TA] offset_lit(
 ) -> (TA, @list.List[@meson.FolTerm]) raise {
   let off = x198
   let (p, pa) = x199
-  (p, @lib.map((x200 : @meson.FolTerm) => offset_term(off, x200), pa))
+  (p, pa.map((x200 : @meson.FolTerm) => offset_term(off, x200)))
 }
 
 ///|
@@ -1718,7 +1712,7 @@ fn offset_vars(x281 : Int64, x282 : @meson.FolTerm) -> @meson.FolTerm raise {
     @meson.FolTerm::Fnapp(x_1, l) =>
       @meson.FolTerm::Fnapp(
         x_1,
-        @lib.map((x283 : @meson.FolTerm) => offset_vars(off, x283), l),
+        l.map((x283 : @meson.FolTerm) => offset_vars(off, x283)),
       )
   }
 }
@@ -1912,7 +1906,7 @@ fn inst_term(
     @meson.FolTerm::Fnapp(f, a) =>
       @meson.FolTerm::Fnapp(
         f,
-        @lib.map((x317 : @meson.FolTerm) => inst_term(suba, x317), a),
+        a.map((x317 : @meson.FolTerm) => inst_term(suba, x317)),
       )
   }
 }
@@ -1944,7 +1938,7 @@ fn[TA] inst_lit_v1(
   let ((suba, _), _) as sub = x320
   let (p, l) = x321
   restore_subst(sub.0, sub.1)
-  (p, @lib.map((x322 : @meson.FolTerm) => inst_term(suba, x322), l))
+  (p, l.map((x322 : @meson.FolTerm) => inst_term(suba, x322)))
 }
 
 ///|
@@ -2023,10 +2017,7 @@ fn[TA] unify_rename_subst(
   let l2 = x337
   let sub = x338
   let list = x339
-  let t341 = @lib.map(
-    (x340 : (TA, @list.List[@meson.FolTerm])) => offset_lit(off, x340),
-    list,
-  )
+  let t341 = list.map((x340 : (TA, @list.List[@meson.FolTerm])) => offset_lit(off, x340))
   (unify_tms_off_v1(off, sub, l1, l2), t341)
 }
 
@@ -2306,18 +2297,12 @@ fn step_12() -> Unit raise {
         @kernel.type_of(tm_2),
       )
       let ctys = @lib.chop_list(@lib.int64_to_int(len), atys).0
-      let largs = @lib.map(
-        fn(x373 : @kernel.HolType) -> @kernel.Term {
+      let largs = ctys.map(fn(x373 : @kernel.HolType) -> @kernel.Term {
           @basics.genvar(x373)
-        },
-        ctys,
-      )
-      let rargs = @lib.map(
-        fn(x374 : @kernel.HolType) -> @kernel.Term {
+        })
+      let rargs = ctys.map(fn(x374 : @kernel.HolType) -> @kernel.Term {
           @basics.genvar(x374)
-        },
-        ctys,
-      )
+        })
       let t384 = @kernel.refl(tm_2)
       let th1 = @lib.rev_itlist(
         fn(x380 : @kernel.Thm, x381 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2337,16 +2322,13 @@ fn step_12() -> Unit raise {
             }
           })(x381)(x380)
         },
-        @lib.map(
-          fn(x383 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
+        @lib.zip(largs, rargs).map(fn(x383 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
             @kernel.assume_rule(
               (fn(x382 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
                 @basics.mk_eq(x382.0, x382.1)
               })(x383),
             )
-          },
-          @lib.zip(largs, rargs),
-        ),
+          }),
         t384,
       )
       let th2 = if pflag { eq_elim_rule(th1) } else { th1 }
@@ -2380,14 +2362,11 @@ fn step_12() -> Unit raise {
     if eqs0 == @list.List([]) {
       @list.List([])
     } else {
-      let pcongs = @lib.map(create_congruence_axiom(true), noneqs)
-      let fcongs = @lib.map(create_congruence_axiom(false), funs_1)
+      let pcongs = noneqs.map(create_congruence_axiom(true))
+      let fcongs = funs_1.map(create_congruence_axiom(false))
       let (preds1, _) = @lib.itlist(
         fm_consts,
-        @lib.map(
-          fn(x389 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x389) },
-          pcongs.concat(fcongs),
-        ),
+        pcongs.concat(fcongs).map(fn(x389 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x389) }),
         (@list.List([]), @list.List([])),
       )
       let eqs1 = @lib.filter(
@@ -2458,12 +2437,9 @@ fn[TA] create_equivalence_axioms_l(
   let (eq_1, _) = (x359, x360)
   let t361 = @kernel.type_of(eq_1)
   let tyins = @basics.type_match(@kernel.type_of(veq_tm), t361, @list.List([]))
-  @lib.map(
-    fn(x363 : @kernel.Thm) -> @kernel.Thm {
+  eq_thms.map(fn(x363 : @kernel.Thm) -> @kernel.Thm {
       ((x362 : @kernel.Thm) => @kernel.inst_type(tyins, x362))(x363)
-    },
-    eq_thms,
-  )
+    })
 }
 
 ///|
@@ -2552,7 +2528,7 @@ fn prepare_cop_tac(x402 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
     ),
   )
   let t409 = @tactics.orelse_tac(mark_concl("copconcl"), mark_assums)
-  let t408 = @meson.poly_assume_tac(@lib.map(@bool.gen_all, ths))
+  let t408 = @meson.poly_assume_tac(ths.map(@bool.gen_all))
   @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2988,10 +2964,7 @@ fn prove_lit(
   }
   if @firstorder.copverb().val {
     let t447 = string_of_lits(
-      @lib.map(
-        (x446 : (Int64, @list.List[@meson.FolTerm])) => inst_lit_v1(sub.0, x446),
-        path,
-      ),
+      path.map((x446 : (Int64, @list.List[@meson.FolTerm])) => inst_lit_v1(sub.0, x446)),
     )
     @pp.std_formatter.print_string("Path: " + t447 + "\n")
     @pp.std_formatter.print_flush()
@@ -3001,10 +2974,7 @@ fn prove_lit(
   }
   if @firstorder.copverb().val {
     let t449 = string_of_lits(
-      @lib.map(
-        (x448 : (Int64, @list.List[@meson.FolTerm])) => inst_lit_v1(sub.0, x448),
-        lem,
-      ),
+      lem.map((x448 : (Int64, @list.List[@meson.FolTerm])) => inst_lit_v1(sub.0, x448)),
     )
     @pp.std_formatter.print_string("Lemmas: " + t449 + "\n")
     @pp.std_formatter.print_flush()
@@ -3545,10 +3515,7 @@ fn leancop_deepen(
   @meson.clear_contrapos_cache(())
   @firstorder.reset_vars(())
   @firstorder.reset_consts(())
-  let t510 = @lib.map(
-    fn(x509 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x509) },
-    ths,
-  )
+  let t510 = ths.map(fn(x509 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x509) })
   let ths_p = ths.concat(create_eq_axs(opt.add_eq_symmetry)(t510))
   axioms2db(ths_p)
   let (sub, prf) = strategy(opt, fn(
@@ -3858,10 +3825,7 @@ fn pure_leancop(
             )
           })(
             ((x541 : @list.List[(String, @kernel.Thm)]) => {
-              @lib.map(
-                fn(x540 : (String, @kernel.Thm)) -> @kernel.Thm { x540.1 },
-                x541,
-              )
+              x541.map(fn(x540 : (String, @kernel.Thm)) -> @kernel.Thm { x540.1 })
             })(x542),
           )
         })(
@@ -4031,14 +3995,14 @@ fn litmat_of_form(x568 : @meson.FolForm) -> Litmat[Unit] raise {
 /// `matrix_of_form`
 fn matrix_of_form(x569 : @meson.FolForm) -> Matrix[Unit] raise {
   let t_2 = x569
-  @lib.map(iclause_of_form, strip_conj(t_2))
+  strip_conj(t_2).map(iclause_of_form)
 }
 
 ///|
 /// `clause_of_form`
 fn clause_of_form(x570 : @meson.FolForm) -> Clause[Unit] raise {
   let t_3 = x570
-  @lib.map(litmat_of_form, strip_disj(t_3))
+  strip_disj(t_3).map(litmat_of_form)
 }
 
 ///|
@@ -4246,12 +4210,9 @@ fn[TA, TB] map_matrix(
 ) -> ((Matrix[TB]) -> Matrix[TA] raise) {
   let f_1 = x610
   x613 => {
-    @lib.map(
-      (x612 : ((TB, @list.List[Int64]), @list.List[Litmat[TB]])) => {
+    x613.map((x612 : ((TB, @list.List[Int64]), @list.List[Litmat[TB]])) => {
         map_iclause(f_1, x612)
-      },
-      x613,
-    )
+      })
   }
 }
 
@@ -4274,8 +4235,7 @@ fn[TA, TB] map_clause(
 ) -> ((Clause[TB]) -> Clause[TA] raise) {
   let f_3 = x617
   x622 => {
-    @lib.map(
-      (x621 : Litmat[TB]) => {
+    x622.map((x621 : Litmat[TB]) => {
         map_litmat(
           lit,
           (
@@ -4297,9 +4257,7 @@ fn[TA, TB] map_clause(
           },
           x621,
         )
-      },
-      x622,
-    )
+      })
   }
 }
 
@@ -4492,12 +4450,9 @@ fn[TA] map_matrix_vars(
 ) -> Matrix[TA] raise {
   let f_2 = x656
   let m_1 = x657
-  @lib.map(
-    (x658 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]])) => {
+  m_1.map((x658 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]])) => {
       map_iclause_vars(f_2, x658)
-    },
-    m_1,
-  )
+    })
 }
 
 ///|
@@ -4509,7 +4464,7 @@ fn[TA] map_iclause_vars(
   let f_3 = x659
   let ((i_1, v), c) = x660
   let t661 = map_clause_vars(f_3, c)
-  ((i_1, @lib.map(f_3, v)), t661)
+  ((i_1, v.map(f_3)), t661)
 }
 
 ///|
@@ -4520,7 +4475,7 @@ fn[TA] map_clause_vars(
 ) -> Clause[TA] raise {
   let f_4 = x662
   let c_1 = x663
-  @lib.map(map_litmat_vars(f_4), c_1)
+  c_1.map(map_litmat_vars(f_4))
 }
 
 ///|
@@ -4968,7 +4923,7 @@ fn[TA] offset_iv(
 ) -> (TA, @list.List[Int64]) {
   let off = x787
   let (i, v) = x788
-  (i, @lib.map(fn(x789 : Int64) -> Int64 { (off + x789) }, v))
+  (i, v.map(fn(x789 : Int64) -> Int64 { (off + x789) }))
 }
 
 ///|
@@ -5077,9 +5032,8 @@ fn assert_iclause(
 ) -> @list.List[(Lit, ClauseExt[Int64])] raise {
   let matlr = x806
   let (iv, _ as c) = x807
-  (x813 => {
-      @lib.map(
-        fn(
+  ((x813 : @list.List[_]) => {
+      x813.map(fn(
           x812 : ((Int64, @list.List[@meson.FolTerm]), LitmatExt[Int64]),
         ) -> (
           (Int64, @list.List[@meson.FolTerm]),
@@ -5098,9 +5052,7 @@ fn assert_iclause(
         ) {
           let (lit_2, lmext) = x812
           (lit_2, (iv, matlr, lmext))
-        },
-        x813,
-      )
+        })
     })(((
       x811 : @list.List[
         (Litmat[Int64], (@list.List[Litmat[Int64]], @list.List[Litmat[Int64]])),
@@ -5150,9 +5102,8 @@ fn assert_imatrix(
 ) -> @list.List[(Lit, LitmatExt[Int64])] raise {
   let clalr_1 = x814
   let (j, mat_1) = x815
-  (x819 => {
-      @lib.map(
-        fn(
+  ((x819 : @list.List[_]) => {
+      x819.map(fn(
           x818 : (
             (Int64, @list.List[@meson.FolTerm]),
             (
@@ -5171,9 +5122,7 @@ fn assert_imatrix(
         ) -> ((Int64, @list.List[@meson.FolTerm]), LitmatExt[Int64]) {
           let (lit_3, claext) = x818
           (lit_3, LitmatExt::Matext(j, clalr_1, claext))
-        },
-        x819,
-      )
+        })
     })(((
       x817 : @list.List[
         (
@@ -5460,8 +5409,8 @@ fn[TA] unify_vars(
   let l1 = x832
   let l2 = x833
   try {
-    let t834 = @lib.map(var_, l2)
-    Some((unify_tms_v1(sub, @lib.map(var_, l1), t834), off))
+    let t834 = l2.map(var_)
+    Some((unify_tms_v1(sub, l1.map(var_), t834), off))
   } catch {
     Unify1::Unify => None
     e => raise e
@@ -6210,7 +6159,7 @@ fn prove_lit_v1(
       ) raise) raise {
         let (_, args, ground, vars) as contra = x892
         if @firstorder.copverb().val {
-          let t894 = (@lib.map(string_of_fterm, args)).to_array().join(",")
+          let t894 = (args.map(string_of_fterm)).to_array().join(",")
           let t895 = string_of_lit(inst_lit_v1(sub.0, lit_1))
           @pp.std_formatter.print_string(
             "Extension try (for lit " +
@@ -7629,12 +7578,9 @@ fn disj_cases_list(
   } else {
     raise @lib.AssertFailure("tscript.ml:1245:2")
   }
-  let t960 = @lib.map(
-    fn(x959 : @kernel.Thm) -> @list.List[@kernel.Term] {
+  let t960 = prfs.map(fn(x959 : @kernel.Thm) -> @list.List[@kernel.Term] {
       @kernel.hyp(x959)
-    },
-    prfs,
-  )
+    })
   if @lib.list_for_all2(
       fn(x957 : @kernel.Term, x958 : @list.List[@kernel.Term]) -> Bool {
         @lib.mem(x957, x958)
@@ -7786,7 +7732,7 @@ fn nth_disj(
     ()
   }
   let t983 = @firstorder.nth_rest(j)
-  t983((x982 => @lib.map(@kernel.assume_rule, x982))((fn(
+  t983(((x982 : @list.List[@kernel.Term]) => x982.map(@kernel.assume_rule))((fn(
         x981 : @kernel.Term,
       ) -> @list.List[@kernel.Term] {
         @basics.disjuncts(x981)
@@ -7850,13 +7796,10 @@ fn spec_vars(
   } else {
     ()
   }
-  let tys = (x999 => {
-      @lib.map(
-        fn(x998 : @kernel.Term) -> @kernel.HolType {
+  let tys = ((x999 : @list.List[@kernel.Term]) => {
+      x999.map(fn(x998 : @kernel.Term) -> @kernel.HolType {
           @kernel.type_of(x998)
-        },
-        x999,
-      )
+        })
     })((fn(
         x997 : (@list.List[@kernel.Term], @kernel.Term),
       ) -> @list.List[@kernel.Term] {
@@ -8591,7 +8534,7 @@ fn[
             ),
           ) -> @list.List[@kernel.Thm] {
             x1062.1
-          })(t1061(@lib.map(@kernel.assume_rule, djs))))
+          })(t1061(djs.map(@kernel.assume_rule))))
     }
     (Litmat::Lit(lit_1), prf_1) => {
       let t1064 = inst_lit_v1(data_3.sub, lit_1)
@@ -9004,15 +8947,12 @@ fn nanocop_deepen(
     x1091 : @list.List[@kernel.Thm],
   ) -> @list.List[@kernel.Thm] raise {
     (fn(x1088 : @list.List[@kernel.Term]) -> @list.List[@kernel.Thm] raise {
-      ((x1086 : @list.List[@kernel.Thm]) => @lib.map(@bool.gen_all, x1086))(
+      ((x1086 : @list.List[@kernel.Thm]) => x1086.map(@bool.gen_all))(
         t1087(x1088),
       )
     })(
       ((x1090 : @list.List[@kernel.Thm]) => {
-        @lib.map(
-          fn(x1089 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x1089) },
-          x1090,
-        )
+        x1090.map(fn(x1089 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x1089) })
       })(x1091),
     )
   }
@@ -9365,12 +9305,9 @@ fn pure_nanocop(
             )
           })(
             ((x1122 : @list.List[(String, @kernel.Thm)]) => {
-              @lib.map(
-                fn(x1121 : (String, @kernel.Thm)) -> @kernel.Thm {
+              x1122.map(fn(x1121 : (String, @kernel.Thm)) -> @kernel.Thm {
                   x1121.1
-                },
-                x1122,
-              )
+                })
             })(x1123),
           )
         })(

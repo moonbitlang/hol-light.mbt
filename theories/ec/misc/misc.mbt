@@ -61,7 +61,7 @@ fn step_2() -> Unit raise {
       } else {
         let n = @basics.dest_numeral(@kernel.rand(@kernel.rand(w)))
         let ns = @pocklington.multifactor(n)
-        let ntm = bops(@lib.map(@nums.mk_numeral, ns))
+        let ntm = bops(ns.map(@nums.mk_numeral))
         @tactics.subst1_tac(@equal.sym(@calc_num.num_reduce_conv(ntm)))
       }
     })(x35)(x35)

@@ -574,8 +574,8 @@ pub fn dlo_eq_conv(x79 : @kernel.Term) -> @kernel.Thm raise {
     let t = x80
     (@kernel.rand(t) == x)
   }, @basics.conjuncts(p))
-  let lefts = @lib.map(@equal.lhand, xl)
-  let rights = @lib.map(@kernel.rand, xr)
+  let lefts = xl.map(@equal.lhand)
+  let rights = xr.map(@kernel.rand)
   let th1 = if @list.List::is_empty(lefts) {
     let t81 = mk_rlist(@lib.tl(rights))
     @bool.specl(@list.List([@lib.hd(rights), t81]), thm_store.get("PROFORMA_RIGHT"))
@@ -878,7 +878,7 @@ fn qelift_conv_l(nfn_conv : (@kernel.Term) -> @kernel.Thm raise, afn_conv : (@li
             let thm2_1 = nfn_conv(@equal.rhs(@kernel.concl(thm1_2)))
             let thm2a = @drule.mk_exists_rule(x_1, thm2_1)
             let djs = @basics.disjuncts(@equal.rhs(@kernel.concl(thm2_1)))
-            let djthms = @lib.map((x108 : @kernel.Term) => qelim(x_1, vars, x108), djs)
+            let djthms = djs.map((x108 : @kernel.Term) => qelim(x_1, vars, x108))
             let thm3 = @lib.end_itlist(fn(x109 : @kernel.Thm, x110 : @kernel.Thm) -> @kernel.Thm raise {
               let thm1_3 = x109
               let thm2_2 = x110
@@ -991,7 +991,7 @@ pub fn tests() -> @list.List[@kernel.Term] {
 ///|
 /// Examples/dlo.ml:455
 fn step_43() -> Unit raise {
-  ignore(@lib.map((x155 : @kernel.Term) => @lib.time(qelim_dlo_conv, x155), tests()))
+  ignore(tests().map((x155 : @kernel.Term) => @lib.time(qelim_dlo_conv, x155)))
 }
 
 ///|

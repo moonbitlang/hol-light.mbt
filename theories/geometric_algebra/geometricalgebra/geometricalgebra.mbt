@@ -3349,7 +3349,7 @@ fn step_232() -> Unit raise {
   let t1424 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(thm_store.get("GEOMGA_ASSOC"))]))
   let t1423 = @tactics.assum_list(fn(x1421 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thl = x1421
-    @simp.rewrite_tac(@lib.map(@equal.gsym, thl))
+    @simp.rewrite_tac(thl.map(@equal.gsym))
   })
   let t1420 = @simp.gen_rewrite_tac(fn(x1419 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x1415 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {

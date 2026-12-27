@@ -149,7 +149,7 @@ fn step_3() -> Unit raise {
     fn(x22 : @kernel.Term) -> @list.List[PolyCoeff] raise {
       let list_tm = x22
       let t23 = @basics.dest_list(list_tm)
-      @lib.map(mk_poly_coeff(pp_1), t23)
+      t23.map(mk_poly_coeff(pp_1))
     }
   })
 }

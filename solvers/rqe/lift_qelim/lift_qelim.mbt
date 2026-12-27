@@ -249,7 +249,7 @@ fn qelift_conv_l(nfn_conv : (@kernel.Term) -> @kernel.Thm raise, afn_conv : (@li
             let thm2a = @drule.mk_exists_rule(x_1, thm2_1)
             let thm2b = @simp.pure_rewrite_rule(@list.List([thm_store.get("OR_ASSOC")]))(thm2a)
             let djs = @basics.disjuncts(@equal.rhs(@kernel.concl(thm2_1)))
-            let djthms = @lib.map((x27 : @kernel.Term) => qelim(x_1, vars, x27), djs)
+            let djthms = djs.map((x27 : @kernel.Term) => qelim(x_1, vars, x27))
             let thm3 = @lib.end_itlist(fn(x28 : @kernel.Thm, x29 : @kernel.Thm) -> @kernel.Thm raise {
               let thm1_3 = x28
               let thm2_2 = x29

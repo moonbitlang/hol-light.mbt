@@ -1323,7 +1323,7 @@ fn step_147() -> Unit raise {
             lincomb_add_l(lincomb_cmul_l(@lib.apply(eqn, v_2), vdef), eqn)
           }
         }
-        let t330 = @lib.map(eliminate, oeqs)
+        let t330 = oeqs.map(eliminate)
         let soln = solve(@lib.subtract(vs, @list.List([v_2])), t330)
         @lib.update(v_2, evaluate_l(soln, @lib.undefine(v_2, vdef)), soln)
       }
@@ -1337,10 +1337,10 @@ fn step_147() -> Unit raise {
       let vertex : (@list.List[@lib.Func[Int64, @num.Num]]) -> @list.List[@num.Num] raise = fn(x337 : @list.List[@lib.Func[Int64, @num.Num]]) -> @list.List[@num.Num] raise {
         let cmb = x337
         let soln_1 = solve(vs_1, cmb)
-        @lib.map(fn(x338 : Int64) -> @num.Num {
+        vs_1.map(fn(x338 : Int64) -> @num.Num {
           let v_3 = x338
           @lib.tryapplyd(soln_1, v_3, @num.num_of_int64(0L))
-        }, vs_1)
+        })
       }
       let rawvs = @lib.mapfilter(vertex, combinations_l(Int::to_int64(@lib.length(vs_1)), eqs_1))
       let unset = @lib.filter((x340 : @list.List[@num.Num]) => @lib.forall(fn(x339 : @num.Num) -> Bool {
@@ -1532,13 +1532,13 @@ fn step_147() -> Unit raise {
     let translator = x419
     fn(x420 : (@list.List[@kernel.Thm], @list.List[@kernel.Thm], @list.List[@kernel.Thm])) -> @kernel.Thm raise {
       let (nubs, ges, gts) = x420
-      let sources = @lib.map(fn(x423 : @kernel.Thm) -> @kernel.Term raise {
+      let sources = nubs.map(fn(x423 : @kernel.Thm) -> @kernel.Term raise {
         (fn(x421 : @kernel.Term) -> @kernel.Term raise {
           @kernel.rand(@kernel.rand(x421))
         })((fn(x422 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x422)
         })(x423))
-      }, nubs)
+      })
       let rawdests = @lib.itlist(fn(x426 : @kernel.Thm, x427 : @list.List[(Bool, @kernel.Term)]) -> @list.List[(Bool, @kernel.Term)] raise {
         (fn(x424 : @kernel.Term) -> ((@list.List[(Bool, @kernel.Term)]) -> @list.List[(Bool, @kernel.Term)] raise) raise {
           find_normedterms_1(@equal.lhand(x424))
@@ -1551,11 +1551,11 @@ fn step_147() -> Unit raise {
       }, rawdests) {
         raise Failure("Sanity check")
       } else {
-        let dests = @lib.setify(@lib.map(fn(x429 : (Bool, @kernel.Term)) -> @kernel.Term {
+        let dests = @lib.setify(rawdests.map(fn(x429 : (Bool, @kernel.Term)) -> @kernel.Term {
           x429.1
-        }, rawdests))
-        let srcfuns = @lib.map(vector_lincomb, sources)
-        let destfuns = @lib.map(vector_lincomb, dests)
+        }))
+        let srcfuns = sources.map(vector_lincomb)
+        let destfuns = dests.map(vector_lincomb)
         let vvs = @lib.itlist(fn(x433 : @lib.Func[@kernel.Term, @num.Num], x434 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
           (fn(x430 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) {
             fn(x431 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
@@ -1587,14 +1587,14 @@ fn step_147() -> Unit raise {
               }
             }, srccombs, inp)
           }
-          let equations = @lib.map(coefficients, vvs)
-          let inequalities = @lib.map(fn(x439 : Int64) -> @lib.Func[Int64, @num.Num] {
+          let equations = vvs.map(coefficients)
+          let inequalities = nvs.map(fn(x439 : Int64) -> @lib.Func[Int64, @num.Num] {
             let n_5 = x439
             @lib.single(n_5, @num.num_of_int64(1L))
-          }, nvs)
+          })
           let plausiblevertices : (@list.List[Int64]) -> @list.List[@list.List[@num.Num]] raise = fn(x440 : @list.List[Int64]) -> @list.List[@list.List[@num.Num]] raise {
             let f_2 = x440
-            let flippedequations = @lib.map((x441 : @lib.Func[Int64, @num.Num]) => @lib.itlist(flip_l, f_2, x441), equations)
+            let flippedequations = equations.map((x441 : @lib.Func[Int64, @num.Num]) => @lib.itlist(flip_l, f_2, x441))
             let constraints = flippedequations.concat(inequalities)
             let rawverts = vertices(nvs)(constraints)
             let check_solution : (@list.List[@num.Num]) -> Bool raise = fn(x442 : @list.List[@num.Num]) -> Bool raise {
@@ -1609,19 +1609,19 @@ fn step_147() -> Unit raise {
               }, flippedequations)
             }
             let goodverts = @lib.filter(check_solution, rawverts)
-            let signfixups = @lib.map(fn(x448 : Int64) -> Int64 {
+            let signfixups = nvs.map(fn(x448 : Int64) -> Int64 {
               let n_6 = x448
               if @lib.mem(n_6, f_2) {
                 (-1L)
               } else {
                 1L
               }
-            }, nvs)
-            @lib.map((x451 : @list.List[@num.Num]) => @lib.map2(fn(x449 : Int64, x450 : @num.Num) -> @num.Num {
+            })
+            goodverts.map((x451 : @list.List[@num.Num]) => @lib.map2(fn(x449 : Int64, x450 : @num.Num) -> @num.Num {
               let s_2 = x449
               let c_8 = x450
               @num.mult_num(@num.num_of_int64(s_2), c_8)
-            }, signfixups, x451), goodverts)
+            }, signfixups, x451))
           }
           let allverts = @lib.itlist(fn(x454 : @list.List[@list.List[@num.Num]], x455 : @list.List[@list.List[@num.Num]]) -> @list.List[@list.List[@num.Num]] raise {
             let s456 = (fn(x452 : @list.List[@list.List[@num.Num]]) -> ((@list.List[@list.List[@num.Num]]) -> @list.List[@list.List[@num.Num]] raise) {
@@ -1630,7 +1630,7 @@ fn step_147() -> Unit raise {
               }
             })(x454)
             s456(x455)
-          }, @lib.map(plausiblevertices, allsubsets_l(nvs)), @list.List([]))
+          }, allsubsets_l(nvs).map(plausiblevertices), @list.List([]))
           subsume(allverts, @list.List([]))
         }
         let compute_ineq : (@list.List[@num.Num]) -> @kernel.Thm raise = fn(x457 : @list.List[@num.Num]) -> @kernel.Thm raise {
@@ -1648,7 +1648,7 @@ fn step_147() -> Unit raise {
             s461(x460)
           }, ths))
         }
-        let t466 = @lib.map(inequality_canon_rule, nubs).concat(ges)
+        let t466 = nubs.map(inequality_canon_rule).concat(ges)
         let ges_p = @lib.mapfilter(compute_ineq, @lib.itlist(fn(x464 : @lib.Func[@kernel.Term, @num.Num], x465 : @list.List[@list.List[@num.Num]]) -> @list.List[@list.List[@num.Num]] raise {
           (fn(x462 : @list.List[@list.List[@num.Num]]) -> ((@list.List[@list.List[@num.Num]]) -> @list.List[@list.List[@num.Num]] raise) {
             fn(x463 : @list.List[@list.List[@num.Num]]) -> @list.List[@list.List[@num.Num]] {
@@ -1659,19 +1659,19 @@ fn step_147() -> Unit raise {
         let zerodests = @lib.filter(fn(x467 : @kernel.Term) -> Bool raise {
           let t_8 = x467
           (@lib.dom(vector_lincomb(t_8)) == @list.List([]))
-        }, @lib.map(fn(x468 : (Bool, @kernel.Term)) -> @kernel.Term {
+        }, rawdests.map(fn(x468 : (Bool, @kernel.Term)) -> @kernel.Term {
           x468.1
-        }, rawdests))
+        }))
         let t473 = @equal.land_conv(@calc_rat.real_poly_conv)
         let t474 = @equal.thenc(@equal.once_depth_conv(norm_canon_conv), t473)
-        let t476 = @lib.map((x475 : @kernel.Thm) => @equal.conv_rule(t474, x475), gts)
+        let t476 = gts.map((x475 : @kernel.Thm) => @equal.conv_rule(t474, x475))
         let t470 = @equal.land_conv(@calc_rat.real_poly_conv)
         let t471 = @equal.thenc(@equal.once_depth_conv(norm_canon_conv), t470)
-        let t477 = @lib.map((x472 : @kernel.Thm) => @equal.conv_rule(t471, x472), ges_p)
-        let t478 = (@lib.map(fn(x469 : @kernel.Term) -> @kernel.Thm raise {
+        let t477 = ges_p.map((x472 : @kernel.Thm) => @equal.conv_rule(t471, x472))
+        let t478 = (zerodests.map(fn(x469 : @kernel.Term) -> @kernel.Thm raise {
           let t_9 = x469
           @kernel.inst_type(@list.List([(@lib.last(@kernel.dest_type(@kernel.type_of(t_9)).1), tv_n)]), pth_zero)
-        }, zerodests), t477, t476)
+        }), t477, t476)
         @realarith.real_linear_prover(translator)(t478)
       }
     }
@@ -1694,25 +1694,25 @@ fn step_147() -> Unit raise {
       let ntms = @lib.itlist(fn(x487 : @kernel.Term, x488 : @list.List[(Bool, @kernel.Term)]) -> @list.List[(Bool, @kernel.Term)] raise {
         let s489 = find_normedterms_1(x487)
         s489(x488)
-      }, @lib.map(fn(x491 : @kernel.Thm) -> @kernel.Term raise {
+      }, ges_1.concat(gts_1).map(fn(x491 : @kernel.Thm) -> @kernel.Term raise {
         @equal.lhand((fn(x490 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x490)
         })(x491))
-      }, ges_1.concat(gts_1)), @list.List([]))
-      let lctab = vector_lincombs(@lib.map(fn(x492 : (Bool, @kernel.Term)) -> @kernel.Term {
-        x492.1
-      }, @lib.filter(fn(x495 : (Bool, @kernel.Term)) -> Bool {
+      }), @list.List([]))
+      let lctab = vector_lincombs(@lib.filter(fn(x495 : (Bool, @kernel.Term)) -> Bool {
         (fn(x493 : Bool) -> Bool {
           !x493
         })((fn(x494 : (Bool, @kernel.Term)) -> Bool {
           x494.0
         })(x495))
-      }, ntms)))
-      let asl = @lib.map(fn(x496 : (@kernel.Term, @lib.Func[@kernel.Term, @num.Num])) -> @kernel.Thm raise {
+      }, ntms).map(fn(x492 : (Bool, @kernel.Term)) -> @kernel.Term {
+        x492.1
+      }))
+      let asl = lctab.map(fn(x496 : (@kernel.Term, @lib.Func[@kernel.Term, @num.Num])) -> @kernel.Thm raise {
         let (t_10, _) = x496
         let t497 = @basics.genvar(@term_syntax.parse_type("Real"))
         @kernel.assume_rule(@basics.mk_eq(@basics.mk_icomb(@kernel.mk_const("vector_norm", @list.List([])), t_10), t497))
-      }, lctab)
+      })
       let replace_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x498 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s499 = @equal.try_conv(x498)
         fn(x500 : @kernel.Term) -> @kernel.Thm raise {
@@ -1725,18 +1725,18 @@ fn step_147() -> Unit raise {
         let th_2 = x504
         let ths_1 = x505
         ths_1.prepend(@bool.conjunct1(norm_mp(th_2)))
-      }, asl, @lib.map(replace_rule, ges_1))
-      let gts_p = @lib.map(replace_rule, gts_1)
-      let nubs_1 = @lib.map(fn(x506 : @kernel.Thm) -> @kernel.Thm raise {
+      }, asl, ges_1.map(replace_rule))
+      let gts_p = gts_1.map(replace_rule)
+      let nubs_1 = asl.map(fn(x506 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.conjunct2(norm_mp(x506))
-      }, asl)
+      })
       let th1_1 = real_vector_combo_prover(translator_1)((nubs_1, ges_p_1, gts_p))
-      let th2_1 = @kernel.inst_rule(@lib.map(fn(x507 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
+      let th2_1 = @kernel.inst_rule(asl.map(fn(x507 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
         let th_3 = x507
         let (l_16, r_13) = @kernel.dest_eq(@kernel.concl(th_3))
         (l_16, r_13)
-      }, asl), th1_1)
-      @lib.itlist(@bool.prove_hyp, @lib.map(fn(x511 : @kernel.Thm) -> @kernel.Thm raise {
+      }), th1_1)
+      @lib.itlist(@bool.prove_hyp, asl.map(fn(x511 : @kernel.Thm) -> @kernel.Thm raise {
         (fn(x509 : @kernel.Term) -> @kernel.Thm raise {
           (fn(x508 : @kernel.Term) -> @kernel.Thm {
             @kernel.refl(x508)
@@ -1744,7 +1744,7 @@ fn step_147() -> Unit raise {
         })((fn(x510 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x510)
         })(x511))
-      }, asl), th2_1)
+      }), th2_1)
     }
   }
   let rawrule : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(fn(x512 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -1889,10 +1889,10 @@ fn[TH] allsubsets_l(x320 : @list.List[TH]) -> @list.List[@list.List[TH]] raise {
     Empty => @list.List([@list.List([])])
     More(a, tail=t_4) => {
       let res = allsubsets_l(t_4)
-      @lib.map(fn(x321 : @list.List[TH]) -> @list.List[TH] {
+      res.map(fn(x321 : @list.List[TH]) -> @list.List[TH] {
         let b_1 = x321
         b_1.prepend(a)
-      }, res).concat(res)
+      }).concat(res)
     }
   }
 }
@@ -1920,10 +1920,10 @@ fn[TJ] combinations_l(x331 : Int64, x332 : @list.List[TJ]) -> @list.List[@list.L
       Empty => @list.List([])
       More(h, tail=t_5) => {
         let t334 = combinations_l(k, t_5)
-        @lib.map(fn(x333 : @list.List[TJ]) -> @list.List[TJ] {
+        combinations_l((k - 1L), t_5).map(fn(x333 : @list.List[TJ]) -> @list.List[TJ] {
           let c_5 = x333
           c_5.prepend(h)
-        }, combinations_l((k - 1L), t_5)).concat(t334)
+        }).concat(t334)
       }
     }
   }
@@ -3323,7 +3323,7 @@ fn step_257() -> Unit raise {
   let t1080 = @tactics.match_mp_tac(thm_store.get("VSUM_EQ"))
   let t1082 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1080), t1081)
   let th = @tactics.prove(@term_syntax.parse_term("(∀ f : (_) -> Cart[Real, _], ∀ g : (_) -> Cart[Real, _], ∀ s : (_) -> Bool, (∀ x : _, IN(x, s) → f(x) == g(x)) → vsum(s, (i : _) => f(i)) == vsum(s, g)) && (∀ f : (Num) -> Cart[Real, _], ∀ g : (Num) -> Cart[Real, _], ∀ a : Num, ∀ b : Num, (∀ i : Num, a <= i && i <= b → f(i) == g(i)) → vsum(op_dot_dot(a, b), (i : Num) => f(i)) == vsum(op_dot_dot(a, b), g)) && (∀ f : (_) -> Cart[Real, _], ∀ g : (_) -> Cart[Real, _], ∀ p : (_) -> Bool, (∀ x : _, p(x) → f(x) == g(x)) → vsum({(y : _) | p(y)}, (i : _) => f(i)) == vsum({(y : _) | p(y)}, g))"), t1082)
-  @simp.extend_basic_congs(@lib.map(@bool.spec_all, @bool.conjuncts_rule(th)))
+  @simp.extend_basic_congs(@bool.conjuncts_rule(th).map(@bool.spec_all))
 }
 
 ///|
@@ -5936,21 +5936,21 @@ fn step_504() -> Unit raise {
   let t2045 = @simp.asm_simp_tac(@list.List([@cart.thm("CART_EQ"), thm_store.get("VECTOR_ADD_COMPONENT"), @cart.thm("LAMBDA_BETA")]))
   let t2044 = @tactics.assum_list(fn(x2042 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thl_2 = x2042
-    @simp.rewrite_tac(@lib.map(@equal.gsym, thl_2))
+    @simp.rewrite_tac(thl_2.map(@equal.gsym))
   })
   let t2039 = @kernel.assume_rule(@term_syntax.parse_term("(j : Num) <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))"))
   let t2040 = @kernel.assume_rule(@term_syntax.parse_term("1 <= (j : Num)"))
   let t2041 = @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("VECTOR_ADD_COMPONENT")), t2040, t2039]))
   let t2038 = @tactics.assum_list(fn(x2036 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thl_1 = x2036
-    @simp.rewrite_tac(@lib.map(@equal.gsym, thl_1))
+    @simp.rewrite_tac(thl_1.map(@equal.gsym))
   })
   let t2033 = @kernel.assume_rule(@term_syntax.parse_term("(j : Num) <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))"))
   let t2034 = @kernel.assume_rule(@term_syntax.parse_term("1 <= (j : Num)"))
   let t2035 = @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("VECTOR_MUL_COMPONENT")), t2034, t2033]))
   let t2032 = @tactics.assum_list(fn(x2030 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thl = x2030
-    @simp.rewrite_tac(@lib.map(@equal.gsym, thl))
+    @simp.rewrite_tac(thl.map(@equal.gsym))
   })
   let t2047 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))"))])), t2032), t2035), t2038), t2041), t2044), @tactics.ap_thm_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t2045), t2046)
   let t2029 = @simp.asm_simp_tac(@list.List([thm_store.get("vec"), @cart.thm("LAMBDA_BETA")]))
@@ -17774,13 +17774,13 @@ fn step_1216() -> Unit raise {
     let ith = @equal.beta_rule(@bool.ispec(sc_tm, th))
     let (avs, bod) = @basics.strip_forall(@kernel.concl(ith))
     let cjs = @basics.conjuncts(@equal.lhand(bod))
-    let cths = @lib.map(fn(x8236 : @kernel.Term) -> @kernel.Thm raise {
+    let cths = cjs.map(fn(x8236 : @kernel.Term) -> @kernel.Thm raise {
       let t = x8236
       @lib.find(fn(x8237 : @kernel.Thm) -> Bool {
         let th_1 = x8237
         @basics.aconv(@kernel.concl(th_1), t)
       }, pths)
-    }, cjs)
+    })
     let t8238 = @lib.end_itlist(@bool.conj, cths)
     let oth = @bool.mp(@bool.specl(avs, ith), t8238)
     @bool.gen(c_tm, @bool.disch(sa_tm, @bool.genl(avs, oth)))
@@ -17872,13 +17872,13 @@ fn step_1217() -> Unit raise {
   }
   let t8265 = @bool.conjuncts_rule(th2_p)
   let t8266 = @bool.conjuncts_rule(th2).concat(t8265)
-  let t8267 = add_translation_invariants(@lib.map(fn_(a), t8266))
+  let t8267 = add_translation_invariants(t8266.map(fn_(a)))
   let t8263 = @bool.conjuncts_rule(th1_p)
   let t8264 = @bool.conjuncts_rule(th1).concat(t8263)
   let t8261 = fn_(f)
-  ignore((add_linear_invariants(@lib.map(fn(x8262 : @kernel.Thm) -> @kernel.Thm raise {
+  ignore((add_linear_invariants(t8264.map(fn(x8262 : @kernel.Thm) -> @kernel.Thm raise {
     t8261(@bool.disch_all(x8262))
-  }, t8264)), t8267))
+  })), t8267))
 }
 
 ///|

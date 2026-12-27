@@ -93,10 +93,7 @@ pub fn pinst(
   tmin : List[(Term, Term)],
   th : Thm,
 ) -> Thm raise {
-  let theta = @lib.map(
-    (p : (Term, Term)) => (p.0, @kernel.inst(tyin, p.1)),
-    tmin,
-  )
+  let theta = tmin.map((p : (Term, Term)) => (p.0, @kernel.inst(tyin, p.1)))
   @kernel.inst_rule(theta, @kernel.inst_type(tyin, th)) catch {
     Failure(_) => raise Failure("PINST")
     e => raise e
@@ -540,8 +537,8 @@ pub fn ispecl(tms : List[Term], th : Thm) -> Thm raise {
         ).0
       // `itlist2 type_match (map ...) (map type_of tms) []`: the
       // arguments are evaluated right to left.
-      let tys = @lib.map(@kernel.type_of, tms)
-      let vtys = @lib.map(v => @kernel.dest_var(v).1, avs)
+      let tys = tms.map(@kernel.type_of)
+      let vtys = avs.map(v => @kernel.dest_var(v).1)
       let tyins = @lib.itlist2(
         (a, b, acc) => @basics.type_match(a, b, acc),
         vtys,

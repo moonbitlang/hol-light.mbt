@@ -231,12 +231,12 @@ pub fn result_p_stats(x18 : Bool, x19 : PResultTree) -> Unit raise {
 pub fn domain_str(x25 : @list.List[Double], x26 : @list.List[Double]) -> String {
   let x = x25
   let z = x26
-  let s1 = @lib.map(fn(x27 : Double) -> String {
+  let s1 = x.map(fn(x27 : Double) -> String {
     @lib.string_of_float(x27)
-  }, x)
-  let s2 = @lib.map(fn(x28 : Double) -> String {
+  })
+  let s2 = z.map(fn(x28 : Double) -> String {
     @lib.string_of_float(x28)
-  }, z)
+  })
   let t29 = (s2).to_array().join("; ")
   (((("[" + (s1).to_array().join("; ")) + "], [") + t29) + "]")
 }
@@ -245,10 +245,10 @@ pub fn domain_str(x25 : @list.List[Double], x26 : @list.List[Double]) -> String 
 /// `path_str`
 pub fn path_str(x30 : @list.List[(String, Int64)]) -> String {
   let p = x30
-  (@lib.map(fn(x31 : (String, Int64)) -> String {
+  (p.map(fn(x31 : (String, Int64)) -> String {
     let (s, j) = x31
     (((s + "(") + Int64::to_string(j)) + ")")
-  }, p)).to_array().join(",")
+  })).to_array().join(",")
 }
 
 ///|
@@ -510,10 +510,10 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
     if flag {
       rs.concat(@list.List([(@list.List([]), r_3)]))
     } else {
-      let domains_1 = @lib.map(fn(x93 : (@list.List[(String, Int64)], ResultTree)) -> (@list.List[Double], @list.List[Double]) raise {
+      let domains_1 = rs.map(fn(x93 : (@list.List[(String, Int64)], ResultTree)) -> (@list.List[Double], @list.List[Double]) raise {
         let (p, _) = x93
         get_domain(p)
-      }, rs)
+      })
       let r_next = transform_pass_mono(x)(z)(domains_1)(r_p)
       let _ = ((r_next != r_p) || @lib.raise_error(Failure("transform_result: deadlock")))
       transform(rs, r_next)
@@ -525,7 +525,7 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
 ///|
 fn[TB] table_l(n : Int64, x54 : (Int64) -> TB raise) -> @list.List[TB] raise {
   let f = x54
-  @lib.map(f, @lib.range(0L, (n - 1L)))
+  @lib.range(0L, (n - 1L)).map(f)
 }
 
 ///|

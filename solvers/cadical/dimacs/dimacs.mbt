@@ -190,11 +190,11 @@ pub fn clauses_of_term(x44 : (@kernel.Term) -> Int64 raise, x45 : @kernel.Term) 
       _ => vmap(t)
     }
   }
-  @lib.map(fn(x49 : @kernel.Term) -> @list.List[Int64] raise {
-    ((x47 : @list.List[@kernel.Term]) => @lib.map(cnf_of_literal, x47))((fn(x48 : @kernel.Term) -> @list.List[@kernel.Term] {
+  list_conjuncts(tm).map(fn(x49 : @kernel.Term) -> @list.List[Int64] raise {
+    ((x47 : @list.List[@kernel.Term]) => x47.map(cnf_of_literal))((fn(x48 : @kernel.Term) -> @list.List[@kernel.Term] {
       @basics.disjuncts(x48)
     })(x49))
-  }, list_conjuncts(tm))
+  })
 }
 
 ///|

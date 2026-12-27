@@ -148,7 +148,7 @@ fn step_6() -> Unit raise {
   let ptm = @term_syntax.parse_term("(vector : (List[Real]) -> Cart[Real, 3])")
   hol_of_point_c.set(fn(x23 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> @kernel.Term raise {
     let (x, y, z) = x23
-    @kernel.mk_comb(ptm, @lists.mk_flist(@lib.map(hol_of_value, @list.List([x, y, z]))))
+    @kernel.mk_comb(ptm, @lists.mk_flist(@list.List([x, y, z]).map(hol_of_value)))
   })
 }
 
@@ -243,7 +243,7 @@ pub fn ppoint(x : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> @kernel.T
 pub fn deduce_point_tac(x38 : @list.List[((Int64, Int64), (Int64, Int64), (Int64, Int64))]) -> @tactics.Tactic raise {
   let pts = x38
   let t41 = @simp.asm_rewrite_tac(@list.List([]))
-  let t40 = @tactics.map_every(@rqe_tactics_ext.exists_tac, @lib.map(hol_of_point, pts))
+  let t40 = @tactics.map_every(@rqe_tactics_ext.exists_tac, pts.map(hol_of_point))
   @tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t40), t41)
 }
 
@@ -266,13 +266,13 @@ pub fn kochen_specker_tac(x42 : @list.List[((Int64, Int64), (Int64, Int64), (Int
       let (a_1, b_1, _) = x46
       (@lib.mem(a_1, set_1) && @lib.mem(b_1, set_1))
     }, otrips())
-    let new_1 = @lib.map(fn(x47 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> ((Int64, Int64), (Int64, Int64), (Int64, Int64)) {
+    let new_1 = prf_1.map(fn(x47 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> ((Int64, Int64), (Int64, Int64), (Int64, Int64)) {
       x47.1
-    }, prf_1)
-    let new_0 = @lib.map(fn(x48 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> ((Int64, Int64), (Int64, Int64), (Int64, Int64)) {
+    })
+    let new_0 = prf_0.map(fn(x48 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> ((Int64, Int64), (Int64, Int64), (Int64, Int64)) {
       let (_, _, c_1) = x48
       c_1
-    }, prf_0)
+    })
     let set_0_p = @lib.union(new_0, set_0)
     let set_1_p = @lib.union(new_1, set_1)
     let del_0 = @lib.subtract(set_0_p, set_0)
@@ -294,12 +294,12 @@ pub fn kochen_specker_tac(x42 : @list.List[((Int64, Int64), (Int64, Int64), (Int
         }, prf_1)
         deduce_point_tac(@list.List([a_6]))
       }
-      let t56 = @lib.map(fn(x55 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> @kernel.Term raise {
+      let t56 = del_0.map(fn(x55 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> @kernel.Term raise {
         @bool.mk_neg(ppoint(x55))
-      }, del_0)
-      let newuns = @bool.list_mk_conj(@lib.map(ppoint, del_1).concat(t56))
-      let t57 = @lib.map(prv_0, del_0)
-      let tacs = @lib.map(prv_1, del_1).concat(t57)
+      })
+      let newuns = @bool.list_mk_conj(del_1.map(ppoint).concat(t56))
+      let t57 = del_0.map(prv_0)
+      let tacs = del_1.map(prv_1).concat(t57)
       let t59 = kochen_specker_tac(set_0_p, set_1_p)
       let t58 = @list.List([@tactics.thenl(@tactics.repeat_tac(@tactics.conj_tac), tacs), @tactics.all_tac])
       @tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(newuns, @tactics.strip_assume_tac), t58), t59)

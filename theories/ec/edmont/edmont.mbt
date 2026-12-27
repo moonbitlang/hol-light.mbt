@@ -632,10 +632,10 @@ fn step_16() -> Unit raise {
     let th_1 = x423
     let t426 = @term_syntax.parse_term("((x3 : A), (y3 : A))")
     let t427 = @term_syntax.parse_term("((x2 : A), (y2 : A))")
-    @tactics.mp_tac(@lib.end_itlist(@bool.conj, @lib.map(fn(x425 : @kernel.Term) -> @kernel.Thm raise {
+    @tactics.mp_tac(@lib.end_itlist(@bool.conj, @list.List([@term_syntax.parse_term("((x1 : A), (y1 : A))"), t427, t426]).map(fn(x425 : @kernel.Term) -> @kernel.Thm raise {
       let t = x425
       @bool.spec(t, th_1)
-    }, @list.List([@term_syntax.parse_term("((x1 : A), (y1 : A))"), t427, t426]))))
+    })))
   })
   let t422 = @simp.asm_rewrite_tac(@list.List([]))
   let t421 = @simp.rewrite_tac(@list.List([@misc.thm("FIELD_CHAR_NOT2")]))

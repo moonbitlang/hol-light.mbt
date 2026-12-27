@@ -129,10 +129,9 @@ pub fn inst_goal(p : Instantiation, g : Goal) -> Goal raise {
   let (thms, w) = g
   // The pair is evaluated right to left.
   let w1 = @drule.instantiate(p, w)
-  let thms1 = @lib.map(
-    (st : (String, Thm)) => (st.0, @drule.instantiate_all(p, st.1)),
-    thms,
-  )
+  let thms1 = thms.map((st : (String, Thm)) => {
+    (st.0, @drule.instantiate_all(p, st.1))
+  })
   (thms1, w1)
 }
 
@@ -144,19 +143,13 @@ pub fn compose_insts(
 ) -> Instantiation raise {
   let (pats1, tmin1, tyin1) = i1
   let (pats2, tmin2, tyin2) = i2
-  let tmin = @lib.map(
-    (p : (Term, Term)) => {
-      let b = @kernel.inst(tyin2, p.1)
-      (@drule.instantiate(i2, p.0), b)
-    },
-    tmin1,
-  )
-  let tyin = @lib.map(
-    (p : (@kernel.HolType, @kernel.HolType)) => {
-      (@kernel.type_subst(tyin2, p.0), p.1)
-    },
-    tyin1,
-  )
+  let tmin = tmin1.map((p : (Term, Term)) => {
+    let b = @kernel.inst(tyin2, p.1)
+    (@drule.instantiate(i2, p.0), b)
+  })
+  let tyin = tyin1.map((p : (@kernel.HolType, @kernel.HolType)) => {
+    (@kernel.type_subst(tyin2, p.0), p.1)
+  })
   let tmin1_ = @lib.filter(
     (p : (Term, Term)) => !@lib.can(x => @lib.rev_assoc(x, tmin), p.1),
     tmin2,
@@ -205,7 +198,7 @@ pub fn valid(tac : Tactic) -> Tactic {
       )
       mk_fthm(asms, gl.1)
     }
-    let ths = @lib.map(fake_thm, gls)
+    let ths = gls.map(fake_thm)
     let (asl1, w1) = @kernel.dest_thm(just(null_inst, ths))
     let (asl2, w2) = inst_goal(i, (asl, w))
     let maxasms = @lib.itlist(
@@ -261,7 +254,7 @@ fn seqapply(
       )
     (More(tac, tail=tacs), More(goal, tail=goals)) => {
       let ((mvs1, insts1), gls1, just1) = tac(goal)
-      let goals1 = @lib.map(gl => inst_goal(insts1, gl), goals)
+      let goals1 = goals.map(gl => inst_goal(insts1, gl))
       let ((mvs2, insts2), gls2, just2) = seqapply(tacs, goals1)
       let n = gls1.length()
       let just : SeqJust = (i, ths) => {
@@ -271,7 +264,7 @@ fn seqapply(
         rest.prepend(just1(compose_insts(insts2, i), ths1))
       }
       // The tuple is evaluated right to left.
-      let gls = @lib.map(gl => inst_goal(insts2, gl), gls1).concat(gls2)
+      let gls = gls1.map(gl => inst_goal(insts2, gl)).concat(gls2)
       ((@lib.union(mvs1, mvs2), compose_insts(insts1, insts2)), gls, just)
     }
     _ => raise Failure("seqapply: Length mismatch")
@@ -384,7 +377,7 @@ pub fn[A] map_every(
   tacf : (A) -> Tactic raise?,
   lst : List[A],
 ) -> Tactic raise? {
-  every(@lib.map(tacf, lst))
+  every(lst.map(tacf))
 }
 
 ///|
@@ -393,7 +386,7 @@ pub fn[A] map_first(
   tacf : (A) -> Tactic raise?,
   lst : List[A],
 ) -> Tactic raise? {
-  first(@lib.map(tacf, lst))
+  first(lst.map(tacf))
 }
 
 ///|
@@ -617,10 +610,13 @@ pub let name_assums_tac : Tactic = g => {
     }
     ""
   }
-  let asl1 = @lib.map(
-    (p : (String, Thm)) => if p.0 == "" { (next_hyp_name(), p.1) } else { p },
-    asl,
-  )
+  let asl1 = asl.map((p : (String, Thm)) => {
+    if p.0 == "" {
+      (next_hyp_name(), p.1)
+    } else {
+      p
+    }
+  })
   all_tac((asl1, w))
 }
 
@@ -1288,8 +1284,8 @@ pub fn trans_tac(th : Thm) -> ((Term) -> Tactic) raise {
       let (_, l) = @kernel.dest_comb(lop)
       // `itlist2 type_match (map type_of [x;y;z]) (map type_of [l;tm;r]) []`
       // evaluates its arguments right to left.
-      let tys2 = @lib.map(@kernel.type_of, @list.List([l, tm, r]))
-      let tys1 = @lib.map(@kernel.type_of, @list.List([x, y, z]))
+      let tys2 = @list.List([l, tm, r]).map(@kernel.type_of)
+      let tys1 = @list.List([x, y, z]).map(@kernel.type_of)
       let ilist = @lib.itlist2(
         (a, b, acc) => @basics.type_match(a, b, acc),
         tys1,
@@ -1745,7 +1741,7 @@ pub fn by(tac : Tactic) -> Refinement {
     let n = subgls.length()
     let mvs1 = @lib.union(newmvs, mvs)
     let inst1 = compose_insts(inst, newinst)
-    let gls1 = subgls.concat(@lib.map(gl => inst_goal(newinst, gl), ogls))
+    let gls1 = subgls.concat(ogls.map(gl => inst_goal(newinst, gl)))
     let just1 : Justification = (i, ths) => {
       let i1 = compose_insts(inst1, i)
       let (cths, oths) = @lib.chop_list(n, ths)
@@ -1927,7 +1923,7 @@ pub fn set_goal(asl : List[Term], w : Term) -> Goalstack raise {
 pub fn g(t : Term) -> Goalstack raise {
   let fvs = @lib.sort(
     (a : String, b : String) => @kernel.compare_string(a, b) < 0,
-    @lib.map(v => @kernel.dest_var(v).0, @kernel.frees(t)),
+    @kernel.frees(t).map(v => @kernel.dest_var(v).0),
   )
   if !fvs.is_empty() {
     let errmsg = @lib.end_itlist((s, t) => s + ", " + t, fvs)

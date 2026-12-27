@@ -878,7 +878,7 @@ fn step_22() -> Unit raise {
   let t673 = @kernel.assume_rule(@term_syntax.parse_term("(k : Num) < (p : Num)"))
   let t674 = @simp.simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(k : Num) < (p : Num) → (i : Num) + (p - k) + k == i + p")), t673]))
   let t672 = @tactics.assum_list(fn(x671 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    @simp.rewrite_tac(((x670 : @list.List[@kernel.Thm]) => @lib.map(@equal.gsym, x670))(x671))
+    @simp.rewrite_tac(((x670 : @list.List[@kernel.Thm]) => x670.map(@equal.gsym))(x671))
   })
   let t669 = @simp.once_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(i : Num) + ((l : Num) + (pk : Num)) == i + pk + l"))]))
   let t676 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)")), t669), t672), t674), t675), @tactics.all_tac])

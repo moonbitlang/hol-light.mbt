@@ -343,7 +343,7 @@ fn step_2() -> Unit raise {
             let t24 = @bool.eqf_intro(@lib.hd(ex_thms))
             @simp.pure_rewrite_rule(@list.List([lem2]))(t24)
           } else {
-            let ex_thms_p = @lib.map(@drule.match_mp(@testform_thms.thm("NOT_EXISTS_CONJ_THM")), ex_thms)
+            let ex_thms_p = ex_thms.map(@drule.match_mp(@testform_thms.thm("NOT_EXISTS_CONJ_THM")))
             let len = Int::to_int64(@lib.length(ex_thms_p))
             match @lib.chop_list(@lib.int64_to_int((len - 2L)), ex_thms_p) {
               (first, More(t1, tail=More(t2, tail=Empty))) => {

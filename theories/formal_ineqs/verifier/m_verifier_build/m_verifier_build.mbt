@@ -24,7 +24,7 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
     @verifier_options.report0((("Computing partial derivatives (" + Int64::to_string(n)) + ")..."))
     true
   }
-  let partials = @lib.map(fn(x3 : Int64) -> @kernel.Thm raise {
+  let partials = @lib.range(1L, n).map(fn(x3 : Int64) -> @kernel.Thm raise {
     let i = x3
     let _ = if (@verifier_options.info_print_level().val <= 1L) {
       true
@@ -33,7 +33,7 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
       true
     }
     @m_taylor.gen_partial_poly(i)(new_f)
-  }, @lib.range(1L, n))
+  })
   let get_partial : (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x4 : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let i_1 = x4
     fn(x5 : @kernel.Thm) -> @kernel.Thm raise {
@@ -49,10 +49,10 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
       @simp.rewrite_rule(@list.List([@equal.gsym(@multivariate_taylor_compiled.thm("partial2"))]))(t9)
     }
   }
-  let partials2 = @lib.map(fn(x10 : Int64) -> @list.List[@kernel.Thm] raise {
+  let partials2 = @lib.range(1L, n).map(fn(x10 : Int64) -> @list.List[@kernel.Thm] raise {
     let j = x10
     let th = @lib.list_nth(partials, @lib.int64_to_int((j - 1L)))
-    @lib.map(fn(x11 : Int64) -> @kernel.Thm raise {
+    @lib.range(1L, j).map(fn(x11 : Int64) -> @kernel.Thm raise {
       let i_2 = x11
       let _ = if (@verifier_options.info_print_level().val <= 1L) {
         true
@@ -61,8 +61,8 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
         true
       }
       get_partial(i_2)(th)
-    }, @lib.range(1L, j))
-  }, @lib.range(1L, n))
+    })
+  })
   let _ = if (@verifier_options.info_print_level().val <= 1L) {
     true
   } else {
@@ -103,23 +103,23 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
     }
   }
   let eval0 : (Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = @m_taylor.mk_eval_function(pp0, new_f)
-  let eval1 = @lib.map(fn(x27 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
+  let eval1 = @lib.range(1L, n).map(fn(x27 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
     let i_4 = x27
     let d_th = @lib.list_nth(partials, @lib.int64_to_int((i_4 - 1L)))
     let eq_th_1 = replace_numeral(i_4)(d_th)
     @m_taylor.mk_eval_function_eq(pp0, eq_th_1)
-  }, @lib.range(1L, n))
-  let eval2 = @lib.map(fn(x29 : Int64) -> @list.List[(Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise] raise {
+  })
+  let eval2 = @lib.range(1L, n).map(fn(x29 : Int64) -> @list.List[(Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise] raise {
     let i_5 = x29
-    @lib.map(fn(x30 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
+    @lib.range(1L, i_5).map(fn(x30 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
       let j_1 = x30
       let t32 = @lib.int64_to_int((j_1 - 1L))
       let d2_th = @lib.list_nth(@lib.list_nth(partials2, @lib.int64_to_int((i_5 - 1L))), t32)
       let eq_th_p = replace_numeral(i_5)(d2_th)
       let eq_th_2 = replace_numeral(j_1)(eq_th_p)
       @m_taylor.mk_eval_function_eq(pp0, eq_th_2)
-    }, @lib.range(1L, i_5))
-  }, @lib.range(1L, n))
+    })
+  })
   let diff2_f : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(x35 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
     fn(x36 : @kernel.Term) -> @kernel.Thm raise {
       ((x33 : @kernel.Term, x34 : @kernel.Term) => @m_taylor.eval_diff2_poly(diff2_th, x33, x34))(x35, x36)

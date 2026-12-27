@@ -98,10 +98,10 @@ fn step_1() -> Unit {
   }
   let close_all_logs : (Unit) -> Unit raise = fn(x8 : Unit) -> Unit raise {
     let _ = x8
-    let names = @lib.map(fn(x9 : (String, (@lib.OutChannel, @pp.Formatter))) -> String {
+    let names = logs.val.map(fn(x9 : (String, (@lib.OutChannel, @pp.Formatter))) -> String {
       x9.0
-    }, logs.val)
-    let _ = @lib.map(close_log, names)
+    })
+    let _ = names.map(close_log)
     ()
   }
   let open_log : (String) -> Unit raise = fn(x10 : String) -> Unit raise {

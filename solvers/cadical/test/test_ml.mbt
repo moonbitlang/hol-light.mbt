@@ -16,14 +16,14 @@ pub fn test_taut(x1 : (@kernel.Term) -> @kernel.Thm raise, x2 : @kernel.Term) ->
 ///|
 /// Cadical/test.ml:12
 fn step_1() -> Unit raise {
-  ignore(@lib.map(fn(x3 : (@kernel.Term, String)) -> (String, Bool) raise {
+  ignore(@taut.all_taut().map(fn(x3 : (@kernel.Term, String)) -> (String, Bool) raise {
     let (p, s) = x3
     @pp.std_formatter.print_string(("Attempting " + s))
     {
       @pp.std_formatter.print_newline()
     }
     (s, test_taut(@cadical.cadical_prove, p))
-  }, @taut.all_taut()))
+  }))
 }
 
 ///|

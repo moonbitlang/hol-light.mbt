@@ -72501,10 +72501,10 @@ fn step_890() -> Unit raise {
     @tactics.label_tac("new_euler", new_euler)(g_2)
   }), fn(x54302 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let (asl_3, _) as g_3 = x54302
-    let t54310 = @lib.end_itlist(@bool.conj, @lib.map(fn(x54309 : String) -> @kernel.Thm raise {
+    let t54310 = @lib.end_itlist(@bool.conj, @list.List(["current_graph", "current_rotation", "distinct", "new_edge", "x_anchor", "w_anchor"]).map(fn(x54309 : String) -> @kernel.Thm raise {
       let s = x54309
       @lib.assoc(s, asl_3)
-    }, @list.List(["current_graph", "current_rotation", "distinct", "new_edge", "x_anchor", "w_anchor"])))
+    }))
     let t54303 = @term_syntax.parse_term("((w : (Num) -> A)(SUC((t : Num))), w(t))")
     let t54304 = @term_syntax.parse_term("((x : A), (w : (Num) -> A)(0))")
     let t54305 = @term_syntax.parse_term("(w : (Num) -> A)(SUC((t : Num)))")
@@ -72534,10 +72534,10 @@ fn step_890() -> Unit raise {
     let d_dart = @bool.conjunct1(condition_th)
     let not_x = @bool.conjunct1(@bool.conjunct2(condition_th))
     let not_path = @bool.conjunct2(@bool.conjunct2(condition_th))
-    let t54327 = @lib.end_itlist(@bool.conj, @lib.map(fn(x54326 : String) -> @kernel.Thm raise {
+    let t54327 = @lib.end_itlist(@bool.conj, @list.List(["current_graph", "current_rotation", "distinct", "new_edge", "x_anchor", "w_anchor"]).map(fn(x54326 : String) -> @kernel.Thm raise {
       let s_1 = x54326
       @lib.assoc(s_1, asl_5)
-    }, @list.List(["current_graph", "current_rotation", "distinct", "new_edge", "x_anchor", "w_anchor"])).concat(@list.List([d_dart, not_x, not_path])))
+    }).concat(@list.List([d_dart, not_x, not_path])))
     let t54319 = @term_syntax.parse_term("((w : (Num) -> A)(SUC((t : Num))), w(t))")
     let t54320 = @term_syntax.parse_term("((x : A), (w : (Num) -> A)(0))")
     let t54321 = @term_syntax.parse_term("(w : (Num) -> A)(SUC((t : Num)))")
@@ -76566,10 +76566,10 @@ fn step_968() -> Unit raise {
     let t57449 = @term_syntax.parse_term("(r1 : ((A, A)) -> (A, A))")
     let t57450 = @term_syntax.parse_term("(E1 : ((A) -> Bool) -> Bool)")
     let permutation1_1 = @drule.match_mp(@bool.ispecl(@list.List([@term_syntax.parse_term("(V1 : (A) -> Bool)"), t57450, t57449, t57448]), thm_store.get("GRAPH_ROTATION_RESTRICTED_OUTGOING_PERMUTES")))(t57452)
-    let t57459 = @lib.end_itlist(@bool.conj, @lib.map(fn(x57458 : String) -> @kernel.Thm raise {
+    let t57459 = @lib.end_itlist(@bool.conj, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"]).map(fn(x57458 : String) -> @kernel.Thm raise {
       let name_2 = x57458
       @lib.assoc(name_2, asl_2)
-    }, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"])))
+    }))
     let t57453 = @term_syntax.parse_term("(v : A)")
     let t57454 = @term_syntax.parse_term("(u : A)")
     let t57455 = @term_syntax.parse_term("(E2 : ((A) -> Bool) -> Bool)")
@@ -76621,10 +76621,10 @@ fn step_968() -> Unit raise {
     let t57413 = @term_syntax.parse_term("(r2 : ((A, A)) -> (A, A))")
     let t57414 = @term_syntax.parse_term("(E2 : ((A) -> Bool) -> Bool)")
     let permutation2 = @drule.match_mp(@bool.ispecl(@list.List([@term_syntax.parse_term("(V2 : (A) -> Bool)"), t57414, t57413, t57412]), thm_store.get("GRAPH_ROTATION_RESTRICTED_OUTGOING_PERMUTES")))(t57416)
-    let t57423 = @lib.end_itlist(@bool.conj, @lib.map(fn(x57422 : String) -> @kernel.Thm raise {
+    let t57423 = @lib.end_itlist(@bool.conj, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"]).map(fn(x57422 : String) -> @kernel.Thm raise {
       let name_1 = x57422
       @lib.assoc(name_1, asl_1)
-    }, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"])))
+    }))
     let t57417 = @term_syntax.parse_term("(v : A)")
     let t57418 = @term_syntax.parse_term("(u : A)")
     let t57419 = @term_syntax.parse_term("(E2 : ((A) -> Bool) -> Bool)")
@@ -76649,10 +76649,10 @@ fn step_968() -> Unit raise {
   let t57384 = @theorems.intro_tac("graph1 graph2 rotation1 rotation2 overlap chord1 chord2\n    u_nonfixed v_nonfixed")
   let t57513 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t57384), fn(x57385 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let (asl, _) as goal = x57385
-    let t57392 = @lib.end_itlist(@bool.conj, @lib.map(fn(x57391 : String) -> @kernel.Thm raise {
+    let t57392 = @lib.end_itlist(@bool.conj, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"]).map(fn(x57391 : String) -> @kernel.Thm raise {
       let name = x57391
       @lib.assoc(name, asl)
-    }, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"])))
+    }))
     let t57386 = @term_syntax.parse_term("(v : A)")
     let t57387 = @term_syntax.parse_term("(u : A)")
     let t57388 = @term_syntax.parse_term("(E2 : ((A) -> Bool) -> Bool)")
@@ -76747,10 +76747,10 @@ fn step_969() -> Unit raise {
     let t57589 = @term_syntax.parse_term("(r1 : ((A, A)) -> (A, A))")
     let t57590 = @term_syntax.parse_term("(E1 : ((A) -> Bool) -> Bool)")
     let permutation1_1 = @drule.match_mp(@bool.ispecl(@list.List([@term_syntax.parse_term("(V1 : (A) -> Bool)"), t57590, t57589, t57588]), thm_store.get("GRAPH_ROTATION_RESTRICTED_OUTGOING_PERMUTES")))(t57592)
-    let t57599 = @lib.end_itlist(@bool.conj, @lib.map(fn(x57598 : String) -> @kernel.Thm raise {
+    let t57599 = @lib.end_itlist(@bool.conj, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"]).map(fn(x57598 : String) -> @kernel.Thm raise {
       let name_2 = x57598
       @lib.assoc(name_2, asl_2)
-    }, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"])))
+    }))
     let t57593 = @term_syntax.parse_term("(v : A)")
     let t57594 = @term_syntax.parse_term("(u : A)")
     let t57595 = @term_syntax.parse_term("(E2 : ((A) -> Bool) -> Bool)")
@@ -76811,10 +76811,10 @@ fn step_969() -> Unit raise {
     let t57545 = @term_syntax.parse_term("(r2 : ((A, A)) -> (A, A))")
     let t57546 = @term_syntax.parse_term("(E2 : ((A) -> Bool) -> Bool)")
     let permutation2 = @drule.match_mp(@bool.ispecl(@list.List([@term_syntax.parse_term("(V2 : (A) -> Bool)"), t57546, t57545, t57544]), thm_store.get("GRAPH_ROTATION_RESTRICTED_OUTGOING_PERMUTES")))(t57548)
-    let t57555 = @lib.end_itlist(@bool.conj, @lib.map(fn(x57554 : String) -> @kernel.Thm raise {
+    let t57555 = @lib.end_itlist(@bool.conj, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"]).map(fn(x57554 : String) -> @kernel.Thm raise {
       let name_1 = x57554
       @lib.assoc(name_1, asl_1)
-    }, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"])))
+    }))
     let t57549 = @term_syntax.parse_term("(v : A)")
     let t57550 = @term_syntax.parse_term("(u : A)")
     let t57551 = @term_syntax.parse_term("(E2 : ((A) -> Bool) -> Bool)")
@@ -76850,10 +76850,10 @@ fn step_969() -> Unit raise {
   let t57514 = @theorems.intro_tac("graph1 graph2 rotation1 rotation2 overlap chord1 chord2\n    u_nonfixed v_nonfixed")
   let t57661 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t57514), fn(x57515 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let (asl, _) as goal = x57515
-    let t57522 = @lib.end_itlist(@bool.conj, @lib.map(fn(x57521 : String) -> @kernel.Thm raise {
+    let t57522 = @lib.end_itlist(@bool.conj, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"]).map(fn(x57521 : String) -> @kernel.Thm raise {
       let name = x57521
       @lib.assoc(name, asl)
-    }, @list.List(["graph1", "graph2", "overlap", "chord1", "chord2"])))
+    }))
     let t57516 = @term_syntax.parse_term("(v : A)")
     let t57517 = @term_syntax.parse_term("(u : A)")
     let t57518 = @term_syntax.parse_term("(E2 : ((A) -> Bool) -> Bool)")

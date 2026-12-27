@@ -1115,7 +1115,7 @@ pub fn inprod_equv_tac(x95 : @list.List[@kernel.Thm]) -> @tactics.Tactic {
   let ths = x95
   @tactics.assum_list(fn(x97 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thl = x97
-    let mthl = @lib.map(fn(x99 : @kernel.Thm) -> @kernel.Thm raise {
+    let mthl = thl.map(fn(x99 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x99
       try {
         let t100 = @drule.match_mp(thm_store.get("INPROD_EQUV_LREPLACE"))(th)
@@ -1124,7 +1124,7 @@ pub fn inprod_equv_tac(x95 : @list.List[@kernel.Thm]) -> @tactics.Tactic {
         Failure(_) => th
         e => raise e
       }
-    }, thl)
+    })
     @impconv.imp_rewrite_tac(mthl.concat(ths))
   })
 }

@@ -295,7 +295,7 @@ pub fn not_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// AND_CONV
 fn step_25() -> Unit raise {
   and_conv_c.set(try {
-    match @lib.map(@bool.gen_all, @bool.conjuncts_rule(@bool.spec_all(@theorems.thm("AND_CLAUSES")))) {
+    match @bool.conjuncts_rule(@bool.spec_all(@theorems.thm("AND_CLAUSES"))).map(@bool.gen_all) {
       More(th1, tail=More(th2, tail=More(th3, tail=More(th4, tail=More(th5, tail=Empty))))) => fn(x21 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x21
         let (arg1, arg2) = @basics.dest_conj(tm)
@@ -342,7 +342,7 @@ pub fn and_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// OR_CONV
 fn step_26() -> Unit raise {
   or_conv_c.set(try {
-    match @lib.map(@bool.gen_all, @bool.conjuncts_rule(@bool.spec_all(@theorems.thm("OR_CLAUSES")))) {
+    match @bool.conjuncts_rule(@bool.spec_all(@theorems.thm("OR_CLAUSES"))).map(@bool.gen_all) {
       More(th1, tail=More(th2, tail=More(th3, tail=More(th4, tail=More(th5, tail=Empty))))) => fn(x22 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x22
         let (arg1, arg2) = @basics.dest_disj(tm)
@@ -551,9 +551,9 @@ pub fn has_boolean_args_and_result(x75 : @kernel.Term) -> Bool raise {
   let tm = x75
   try {
     let args = @basics.strip_comb(tm).1
-    let t77 = @lib.map(fn(x76 : @kernel.Term) -> @kernel.HolType {
+    let t77 = args.map(fn(x76 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x76)
-    }, args)
+    })
     let types = t77.prepend(@kernel.type_of(tm))
     let t78 = @list.List([@term_syntax.parse_type("Bool")])
     @list.List::is_empty(@lib.subtract(@lib.setify(types), t78))

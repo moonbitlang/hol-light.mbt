@@ -26,13 +26,13 @@ fn step_2() -> Unit raise {
   sqrt_elim_tac_c.set(fn(x2 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let (asl, w) = x2
     let stms = @lib.setify(@basics.find_terms(is_sqrt, w))
-    let gvs = @lib.map(fn(x5 : @kernel.Term) -> @kernel.Term {
+    let gvs = stms.map(fn(x5 : @kernel.Term) -> @kernel.Term {
       (fn(x3 : @kernel.HolType) -> @kernel.Term {
         @basics.genvar(x3)
       })((fn(x4 : @kernel.Term) -> @kernel.HolType {
         @kernel.type_of(x4)
       })(x5))
-    }, stms)
+    })
     let t17 = @tactics.every(@lib.map2(fn(x14 : @kernel.Term, x15 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s = x14
       let v = x15

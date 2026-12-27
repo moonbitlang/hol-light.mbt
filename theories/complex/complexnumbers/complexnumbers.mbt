@@ -1428,24 +1428,24 @@ fn step_147() -> Unit raise {
       let t = x218
       (is_inv(t) && @basics.free_in(t, tm_1))
     }
-    let itms = @lib.setify(@lib.map(@kernel.rand, @basics.find_terms(is_freeinv, tm_1)))
+    let itms = @lib.setify(@basics.find_terms(is_freeinv, tm_1).map(@kernel.rand))
     let dth = if @list.List::is_empty(itms) {
       @bool.thm("TRUTH")
     } else {
       @lib.end_itlist(fn(x219 : @kernel.Thm, x220 : @kernel.Thm) -> @kernel.Thm raise {
         let s221 = cases_rule(x219)
         s221(x220)
-      }, @lib.map(fn(x224 : @kernel.Term) -> @kernel.Thm raise {
+      }, itms.map(fn(x224 : @kernel.Term) -> @kernel.Thm raise {
         (fn(x222 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) {
           fn(x223 : @kernel.Thm) -> @kernel.Thm raise {
             @bool.spec(x222, x223)
           }
         })(x224)(lemma_inv)
-      }, itms))
+      }))
     }
     let tm_p = @bool.mk_imp(@kernel.concl(dth), tm_1)
     let th1_1 = setup_conv(tm_p)
-    let ths = @lib.map(complex_ring, @basics.conjuncts(@kernel.rand(@kernel.concl(th1_1))))
+    let ths = @basics.conjuncts(@kernel.rand(@kernel.concl(th1_1))).map(complex_ring)
     let t225 = @lib.end_itlist(@bool.conj, ths)
     let _ = @kernel.eq_mp(@equal.sym(th1_1), t225)
     let t226 = @lib.end_itlist(@bool.conj, ths)
@@ -1457,7 +1457,7 @@ fn step_147() -> Unit raise {
     let tm0 = @kernel.rand(@kernel.concl(th0))
     let (avs, bod) = @basics.strip_forall(tm0)
     let th1_2 = setup_conv(bod)
-    let ths_1 = @lib.map(basic_complex_field, @basics.conjuncts(@kernel.rand(@kernel.concl(th1_2))))
+    let ths_1 = @basics.conjuncts(@kernel.rand(@kernel.concl(th1_2))).map(basic_complex_field)
     let t228 = @lib.end_itlist(@bool.conj, ths_1)
     let t229 = @bool.genl(avs, @kernel.eq_mp(@equal.sym(th1_2), t228))
     @kernel.eq_mp(@equal.sym(th0), t229)

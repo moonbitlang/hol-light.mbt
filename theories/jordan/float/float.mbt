@@ -1822,12 +1822,12 @@ pub fn subst_term(x787 : @list.List[(@kernel.Term, @kernel.Term)], x788 : @kerne
   let sublist = x787
   let tm = x788
   let t791 = @kernel.refl(tm)
-  let t792 = @bool.genl(@lib.map(fn(x790 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
+  let t792 = @bool.genl(sublist.map(fn(x790 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
     x790.1
-  }, sublist), t791)
-  @equal.rhs(@kernel.concl(@bool.specl(@lib.map(fn(x789 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
+  }), t791)
+  @equal.rhs(@kernel.concl(@bool.specl(sublist.map(fn(x789 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
     x789.0
-  }, sublist), t792)))
+  }), t792)))
 }
 
 ///|

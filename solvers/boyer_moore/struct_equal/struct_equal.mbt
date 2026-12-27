@@ -10,28 +10,28 @@ fn step_1() -> Unit {
       let (_, (_, x)) = x3
       @basics.aconv(tm, x)
     }, slist)
-    let sposs = @lib.map(fn(x4 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> ((@list.List[Int64], (@kernel.Term, @kernel.Term)), (@list.List[Int64], (@kernel.Term, @kernel.Term))) {
+    let sposs = applic.map(fn(x4 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> ((@list.List[Int64], (@kernel.Term, @kernel.Term)), (@list.List[Int64], (@kernel.Term, @kernel.Term))) {
       let (l, z) = x4
       let (l1, l2) = @lib.partition(fn(x5 : Int64) -> Bool {
         (1L == x5)
       }, l)
       ((l1, z), (l2, z))
-    }, applic)
+    })
     let (racts, rrest) = @lib.unzip(sposs)
     let acts = @lib.filter(fn(x6 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> Bool {
       let t_1 = x6
       !@list.List::is_empty(t_1.0)
     }, racts)
-    let trest = @lib.map(fn(x7 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> (@list.List[Int64], (@kernel.Term, @kernel.Term)) raise {
+    let trest = rrest.map(fn(x7 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> (@list.List[Int64], (@kernel.Term, @kernel.Term)) raise {
       let (n, t_2) = x7
-      (@lib.map(fn(x10 : Int64) -> Int64 raise {
+      (n.map(fn(x10 : Int64) -> Int64 raise {
         (fn(x8 : Int64) -> ((Int64) -> Int64 raise) {
           fn(x9 : Int64) -> Int64 {
             (x8 - x9)
           }
         })(x10)(1L)
-      }, n), t_2)
-    }, rrest)
+      }), t_2)
+    })
     let urest = @lib.filter(fn(x11 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> Bool {
       let t_3 = x11
       !@list.List::is_empty(t_3.0)
@@ -89,18 +89,18 @@ pub fn gsubs(x16 : (@list.List[(@kernel.Term, @kernel.Term)]) -> ((@kernel.Term)
   let substfn = x16
   let ths = x17
   let th = x18
-  let ls = @lib.map(fn(x20 : @kernel.Thm) -> @kernel.Term raise {
+  let ls = ths.map(fn(x20 : @kernel.Thm) -> @kernel.Term raise {
     @equal.lhs((fn(x19 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x19)
     })(x20))
-  }, ths)
-  let vars = @lib.map(fn(x23 : @kernel.Term) -> @kernel.Term {
+  })
+  let vars = ls.map(fn(x23 : @kernel.Term) -> @kernel.Term {
     (fn(x21 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x21)
     })((fn(x22 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x22)
     })(x23))
-  }, ls)
+  })
   let t24 = @kernel.concl(th)
   let w = substfn(@lib.list_combine(ls, vars))(t24)
   @support.subst(@lib.list_combine(ths, vars), w, th)
@@ -237,13 +237,13 @@ fn step_2() -> Unit {
     }
     fn(x96 : (@kernel.Thm, @list.List[@kernel.Thm], @list.List[@kernel.Thm])) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
       let (induction, distincts, oneones) = x96
-      let half_distincts = @lib.map(fn(x98 : @kernel.Thm) -> ((String, String), @kernel.Thm) raise {
+      let half_distincts = distincts.map(fn(x98 : @kernel.Thm) -> ((String, String), @kernel.Thm) raise {
         let th = x98
         (@support.hash(name, name, two_constrs(th)), th)
-      }, distincts)
-      let distincts_1 = half_distincts.concat(@lib.map((x100 : ((String, String), @kernel.Thm)) => @support.hash(fn(x99 : (String, String)) -> (String, String) {
+      })
+      let distincts_1 = half_distincts.concat(half_distincts.map((x100 : ((String, String), @kernel.Thm)) => @support.hash(fn(x99 : (String, String)) -> (String, String) {
         flip_l(x99.0, x99.1)
-      }, depth_sym, x100), half_distincts))
+      }, depth_sym, x100)))
       let ind_goals = (fn(x107 : @kernel.Term) -> @list.List[@kernel.Term] raise {
         (fn(x106 : (@kernel.Term, @kernel.Term)) -> @list.List[@kernel.Term] raise {
           (fn(x104 : @kernel.Term) -> @list.List[@kernel.Term] raise {
@@ -261,7 +261,7 @@ fn step_2() -> Unit {
       })((fn(x108 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x108)
       })(induction))
-      let constrs_1 = @lib.map(fn(x125 : @kernel.Term) -> (String, @list.List[@kernel.HolType]) raise {
+      let constrs_1 = ind_goals.map(fn(x125 : @kernel.Term) -> (String, @list.List[@kernel.HolType]) raise {
         (fn(x123 : (@list.List[@kernel.Term], @kernel.Term)) -> (String, @list.List[@kernel.HolType]) raise {
           (fn(x121 : @kernel.Term) -> (String, @list.List[@kernel.HolType]) raise {
             (fn(x119 : (@list.List[@kernel.Term], @kernel.Term)) -> (String, @list.List[@kernel.HolType]) raise {
@@ -293,7 +293,7 @@ fn step_2() -> Unit {
         })((fn(x124 : @kernel.Term) -> (@list.List[@kernel.Term], @kernel.Term) {
           @basics.strip_forall(x124)
         })(x125))
-      }, ind_goals)
+      })
       fn(x126 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x126
         let (l_6, r) = @kernel.dest_eq(@basics.dest_neg(tm))
@@ -314,22 +314,22 @@ fn step_2() -> Unit {
         let (st_p, bind_2) = generalise(st_4, occ_2)
         let (vars, subterms) = @lib.list_split(bind_2)
         let apps = constr_apps(v_3, (st_p, occ_2))
-        let rotats = @lib.map((x129 : @list.List[@kernel.Term]) => @lib.end_itlist(fn(x127 : @kernel.Term, x128 : @kernel.Term) -> @kernel.Term raise {
+        let rotats = rotations_l(apps).map((x129 : @list.List[@kernel.Term]) => @lib.end_itlist(fn(x127 : @kernel.Term, x128 : @kernel.Term) -> @kernel.Term raise {
           let t1 = x127
           let t2 = x128
           @basics.subst(@list.List([(t2, v_3)]), t1)
-        }, x129), rotations_l(apps))
-        let uneqs = @lib.map(fn(x132 : @kernel.Term) -> @kernel.Term raise {
+        }, x129))
+        let uneqs = rotats.map(fn(x132 : @kernel.Term) -> @kernel.Term raise {
           @bool.mk_neg(((x131 : @kernel.Term) => @lib.curry(fn(x130 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
             @basics.mk_eq(x130.0, x130.1)
           }, v_3, x131))(x132))
-        }, rotats)
-        let conj = @bool.mk_forall(v_3, @bool.list_mk_conj(@lib.map((x134 : @kernel.Term) => @lib.curry(fn(x133 : (@list.List[@kernel.Term], @kernel.Term)) -> @kernel.Term raise {
+        })
+        let conj = @bool.mk_forall(v_3, @bool.list_mk_conj(uneqs.map((x134 : @kernel.Term) => @lib.curry(fn(x133 : (@list.List[@kernel.Term], @kernel.Term)) -> @kernel.Term raise {
           @bool.list_mk_forall(x133.0, x133.1)
-        }, vars, x134), uneqs)))
-        let t136 = @simp.asm_rewrite_tac(oneones.concat(@lib.map(fn(x135 : ((String, String), @kernel.Thm)) -> @kernel.Thm {
+        }, vars, x134))))
+        let t136 = @simp.asm_rewrite_tac(oneones.concat(distincts_1.map(fn(x135 : ((String, String), @kernel.Thm)) -> @kernel.Thm {
           x135.1
-        }, distincts_1)))
+        })))
         let th1 = @tactics.prove(conj, @tactics.then_tac(@support.induct_tac_(induction), t136))
         let th2 = (fn(x137 : @kernel.Thm) -> @kernel.Thm raise {
           @lib.hd(@bool.conjuncts_rule(x137))
@@ -412,10 +412,10 @@ fn[TC] occurrences_l(name : (@kernel.Term) -> String raise, x34 : @list.List[(St
               x46.0
             })(x47))
           }, @basics.strip_comb(st_1))
-          @lib.flat(@lib.map(fn(x48 : (@kernel.Term, Int64)) -> @list.List[@list.List[Int64]] raise {
+          @lib.flat(number_list_l(args).map(fn(x48 : (@kernel.Term, Int64)) -> @list.List[@list.List[Int64]] raise {
             let (arg, n_1) = x48
             occurrences_p(v_1, arg, path.prepend(n_1))
-          }, number_list_l(args)))
+          }))
         }
       }
     }
@@ -620,15 +620,15 @@ pub fn one_step_recty_eq_conv(x159 : @kernel.Thm, x160 : @list.List[@kernel.Thm]
   let inj_rew : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x167 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x167
   }, oneones)
-  let ths1 = @lib.map(@bool.spec_all, distincts)
-  let ths2 = @lib.map(fn(x169 : @kernel.Thm) -> @kernel.Thm raise {
+  let ths1 = distincts.map(@bool.spec_all)
+  let ths2 = ths1.map(fn(x169 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x168 : @kernel.Thm) -> @kernel.Thm raise {
       @bool.gen_all(@bool.eqf_intro(x168))
     })(@support.not_eq_sym(x169))
-  }, ths1)
-  let dths = ths2.concat(@lib.map(fn(x170 : @kernel.Thm) -> @kernel.Thm raise {
+  })
+  let dths = ths2.concat(ths1.map(fn(x170 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.gen_all(@bool.eqf_intro(x170))
-  }, ths1))
+  }))
   let dist_rew : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x171 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x171
   }, dths)

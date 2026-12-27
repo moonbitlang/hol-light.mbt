@@ -367,13 +367,13 @@ pub fn geom_horizontal_plane_tac(x196 : @kernel.Term) -> ((@tactics.Goal) -> @ta
     (fn(x198 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       let (asl, w) = x198
       let (_, _) = @basics.strip_forall(w)
-      let t203 = @kernel.freesl(@lib.map(fn(x202 : (String, @kernel.Thm)) -> @kernel.Term {
+      let t203 = @kernel.freesl(asl.map(fn(x202 : (String, @kernel.Thm)) -> @kernel.Term {
         (fn(x200 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x200)
         })((fn(x201 : (String, @kernel.Thm)) -> @kernel.Thm {
           x201.1
         })(x202))
-      }, asl))
+      }))
       let avs_p = @lib.subtract(@kernel.frees(w), t203)
       let (avs_1, _) = @basics.strip_forall(w)
       let t207 = @tactics.spec_tac(p, p)
@@ -656,13 +656,13 @@ pub fn geom_horizontal_line_tac(x306 : @kernel.Term, x307 : (@list.List[(String,
   let l = x306
   let (asl, w) as gl = x307
   let (avs, _) = @basics.strip_forall(w)
-  let t311 = @kernel.freesl(@lib.map(fn(x310 : (String, @kernel.Thm)) -> @kernel.Term {
+  let t311 = @kernel.freesl(asl.map(fn(x310 : (String, @kernel.Thm)) -> @kernel.Term {
     (fn(x308 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x308)
     })((fn(x309 : (String, @kernel.Thm)) -> @kernel.Thm {
       x309.1
     })(x310))
-  }, asl))
+  }))
   let avs_p = @lib.subtract(@kernel.frees(w), t311)
   let t315 = @tactics.spec_tac(l, l)
   let t314 = @tactics.map_every(fn(x312 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
