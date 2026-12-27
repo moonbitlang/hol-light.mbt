@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light/calc_rat",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/term_syntax",
+} for "test"

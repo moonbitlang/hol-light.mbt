@@ -2532,15 +2532,27 @@ fn step_33() -> Unit raise {
     },
     @list.List([thm_store.get("DECIMAL")]),
   )
+  fn has_decimal(tm : @kernel.Term) -> Bool {
+    match tm {
+      @kernel.Term::Const("DECIMAL", _) => true
+      @kernel.Term::Comb(s, t) => has_decimal(s) || has_decimal(t)
+      @kernel.Term::Abs(_, t) => has_decimal(t)
+      _ => false
+    }
+  }
   let pure_ : (@kernel.Term) -> @kernel.Thm raise = gen_real_arith(
     @realarith.real_linear_prover,
   )
   real_arith_c.set(fn(x294 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x294
     try {
-      let th = init_(tm)
-      let t295 = pure_(@kernel.rand(@kernel.concl(th)))
-      @kernel.eq_mp(@equal.sym(th), t295)
+      if has_decimal(tm) {
+        let th = init_(tm)
+        let t295 = pure_(@kernel.rand(@kernel.concl(th)))
+        @kernel.eq_mp(@equal.sym(th), t295)
+      } else {
+        pure_(tm)
+      }
     } catch {
       Failure(m) => {
         let t296 = "`: " + m
@@ -2582,100 +2594,9 @@ pub fn real_arith_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// ASM_REAL_ARITH_TAC
 fn step_35() -> Unit {
-  asm_real_arith_tac_c.set(
-    @tactics.then_tac(
-      @tactics.repeat_tac(
-        @tactics.first_x_assum(fn(
-          x306 : @kernel.Thm,
-        ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
-          (
-            @list.List[@kernel.Term],
-            (
-              @list.List[(Int64, @kernel.Term)],
-              @list.List[(@kernel.Term, @kernel.Term)],
-              @list.List[(@kernel.HolType, @kernel.HolType)],
-            ),
-          ),
-          @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-          (
-            (
-              @list.List[(Int64, @kernel.Term)],
-              @list.List[(@kernel.Term, @kernel.Term)],
-              @list.List[(@kernel.HolType, @kernel.HolType)],
-            ),
-            @list.List[@kernel.Thm],
-          ) -> @kernel.Thm raise,
-        ) raise) raise {
-          (fn(
-            x297 : @kernel.Thm,
-          ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
-            (
-              @list.List[@kernel.Term],
-              (
-                @list.List[(Int64, @kernel.Term)],
-                @list.List[(@kernel.Term, @kernel.Term)],
-                @list.List[(@kernel.HolType, @kernel.HolType)],
-              ),
-            ),
-            @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-            (
-              (
-                @list.List[(Int64, @kernel.Term)],
-                @list.List[(@kernel.Term, @kernel.Term)],
-                @list.List[(@kernel.HolType, @kernel.HolType)],
-              ),
-              @list.List[@kernel.Thm],
-            ) -> @kernel.Thm raise,
-          ) raise) {
-            let s298 = @tactics.mp_tac(x297)
-            fn(
-              x299 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
-            ) -> (
-              (
-                @list.List[@kernel.Term],
-                (
-                  @list.List[(Int64, @kernel.Term)],
-                  @list.List[(@kernel.Term, @kernel.Term)],
-                  @list.List[(@kernel.HolType, @kernel.HolType)],
-                ),
-              ),
-              @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-              (
-                (
-                  @list.List[(Int64, @kernel.Term)],
-                  @list.List[(@kernel.Term, @kernel.Term)],
-                  @list.List[(@kernel.HolType, @kernel.HolType)],
-                ),
-                @list.List[@kernel.Thm],
-              ) -> @kernel.Thm raise,
-            ) raise {
-              s298(x299)
-            }
-          })(
-            ((x305 : @kernel.Thm) => {
-              @lib.check(
-                fn(x304 : @kernel.Thm) -> Bool {
-                  (fn(x302 : @kernel.Term) -> Bool {
-                    (fn(x300 : Bool) -> Bool { !x300 })(
-                      (fn(x301 : @kernel.Term) -> Bool {
-                        @basics.is_forall(x301)
-                      })(x302),
-                    )
-                  })(
-                    (fn(x303 : @kernel.Thm) -> @kernel.Term {
-                      @kernel.concl(x303)
-                    })(x304),
-                  )
-                },
-                x305,
-              )
-            })(x306),
-          )
-        }),
-      ),
-      real_arith_tac,
-    ),
-  )
+  asm_real_arith_tac_c.set(fn(g : @tactics.Goal) -> @tactics.Goalstate raise {
+    tiered_asm_real_arith_tac(real_arith, g)
+  })
 }
 
 ///|

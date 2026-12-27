@@ -2269,66 +2269,77 @@ fn step_13() -> Unit raise {
     @equal.binop_conv(cnv),
     cnv,
   )
-  fn find_conditional(
-    x188 : @list.List[@kernel.Term],
-    x189 : @kernel.Term,
-  ) -> @kernel.Term raise {
-    let fvs = x188
-    let tm = x189
+  fn scan_cond(
+    fvs : @list.List[@kernel.Term],
+    tm : @kernel.Term,
+  ) -> (@kernel.Term?, Bool) raise {
     match tm {
       @kernel.Term::Comb(s, t) =>
-        if @class.is_cond(tm) &&
-          @lib.intersect(@kernel.frees(@equal.lhand(s)), fvs) == @list.List([]) {
-          tm
+        if @class.is_cond(tm) {
+          if fvs.is_empty() ||
+            @lib.intersect(@kernel.frees(@equal.lhand(s)), fvs).is_empty() {
+            (Some(tm), true)
+          } else {
+            let (fs, _) = scan_cond(fvs, s)
+            match fs {
+              Some(_) => (fs, true)
+              None => (scan_cond(fvs, t).0, true)
+            }
+          }
         } else {
-          find_conditional(fvs, s) catch {
-            Failure(_) => find_conditional(fvs, t)
-            e => raise e
+          let (fs, hs) = scan_cond(fvs, s)
+          match fs {
+            Some(_) => (fs, true)
+            None => {
+              let (ft, ht) = scan_cond(fvs, t)
+              (ft, hs || ht)
+            }
           }
         }
-      @kernel.Term::Abs(x, t_1) => find_conditional(fvs.prepend(x), t_1)
-      _ => raise Failure("find_conditional")
+      @kernel.Term::Abs(x, t_1) => scan_cond(fvs.prepend(x), t_1)
+      _ => (None, false)
     }
   }
   fn conds_elim_conv(x190 : Bool, x191 : @kernel.Term) -> @kernel.Thm raise {
     let dfl = x190
     let tm_1 = x191
-    try {
-      let t_2 = find_conditional(@list.List([]), tm_1)
-      let p = @equal.lhand(@kernel.rator(t_2))
-      let th_new = if p == false_tm || p == true_tm {
-        propsimp_conv(tm_1)
-      } else {
-        let asm_0 = @basics.mk_eq(p, false_tm)
-        let asm_1 = @basics.mk_eq(p, true_tm)
-        let simp_0 = @simp.net_of_thm(
-          false,
-          @kernel.assume_rule(asm_0),
-          propsimps,
+    match scan_cond(@list.List([]), tm_1) {
+      (Some(t_2), _) => {
+        let p = @equal.lhand(@kernel.rator(t_2))
+        let th_new = if p == false_tm || p == true_tm {
+          propsimp_conv(tm_1)
+        } else {
+          let asm_0 = @basics.mk_eq(p, false_tm)
+          let asm_1 = @basics.mk_eq(p, true_tm)
+          let simp_0 = @simp.net_of_thm(
+            false,
+            @kernel.assume_rule(asm_0),
+            propsimps,
+          )
+          let simp_1 = @simp.net_of_thm(
+            false,
+            @kernel.assume_rule(asm_1),
+            propsimps,
+          )
+          let th_0 = @bool.disch(
+            asm_0,
+            @equal.depth_conv(@simp.rewrites_conv(simp_0))(tm_1),
+          )
+          let th_1 = @bool.disch(
+            asm_1,
+            @equal.depth_conv(@simp.rewrites_conv(simp_1))(tm_1),
+          )
+          let th_2 = @bool.conj(th_0, th_1)
+          let th_3 = if dfl { match_th(th_2) } else { match_th_p(th_2) }
+          @kernel.trans(th_3, proptsimp_conv(@kernel.rand(@kernel.concl(th_3))))
+        }
+        @equal.conv_rule(
+          @equal.rand_conv((x192 : @kernel.Term) => conds_elim_conv(dfl, x192)),
+          th_new,
         )
-        let simp_1 = @simp.net_of_thm(
-          false,
-          @kernel.assume_rule(asm_1),
-          propsimps,
-        )
-        let th_0 = @bool.disch(
-          asm_0,
-          @equal.depth_conv(@simp.rewrites_conv(simp_0))(tm_1),
-        )
-        let th_1 = @bool.disch(
-          asm_1,
-          @equal.depth_conv(@simp.rewrites_conv(simp_1))(tm_1),
-        )
-        let th_2 = @bool.conj(th_0, th_1)
-        let th_3 = if dfl { match_th(th_2) } else { match_th_p(th_2) }
-        @kernel.trans(th_3, proptsimp_conv(@kernel.rand(@kernel.concl(th_3))))
       }
-      @equal.conv_rule(
-        @equal.rand_conv((x192 : @kernel.Term) => conds_elim_conv(dfl, x192)),
-        th_new,
-      )
-    } catch {
-      Failure(_) =>
+      (None, false) => @kernel.refl(tm_1)
+      (None, true) =>
         if @basics.is_neg(tm_1) {
           @equal.rand_conv((x193 : @kernel.Term) => conds_elim_conv(!dfl, x193))(
             tm_1,
@@ -2355,7 +2366,6 @@ fn step_13() -> Unit raise {
         } else {
           @kernel.refl(tm_1)
         }
-      e => raise e
     }
   }
   let (conds_elim_conv_1, conds_celim_conv) = (

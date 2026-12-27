@@ -1202,6 +1202,47 @@ fn step_30() -> Unit raise {
             )
           }
         }
+        fn has_beta_redex(tm : @kernel.Term) -> Bool {
+          match tm {
+            @kernel.Term::Comb(@kernel.Term::Abs(_, _), _) => true
+            @kernel.Term::Comb(s, t) => has_beta_redex(s) || has_beta_redex(t)
+            @kernel.Term::Abs(_, t) => has_beta_redex(t)
+            _ => false
+          }
+        }
+        fn has_quantifier(tm : @kernel.Term) -> Bool {
+          match tm {
+            @kernel.Term::Comb(
+              @kernel.Term::Const("forall" | "?" | "?!", _),
+              @kernel.Term::Abs(_, _)
+            ) => true
+            @kernel.Term::Comb(s, t) => has_quantifier(s) || has_quantifier(t)
+            @kernel.Term::Abs(_, t) => has_quantifier(t)
+            _ => false
+          }
+        }
+        let beta_top_depth = @equal.top_depth_conv(@equal.beta_conv)
+        let opt_beta : (@kernel.Term) -> @kernel.Thm raise = tm => {
+          if has_beta_redex(tm) {
+            beta_top_depth(tm)
+          } else {
+            @kernel.refl(tm)
+          }
+        }
+        let opt_skolem : (@kernel.Term) -> @kernel.Thm raise = tm => {
+          if has_quantifier(tm) {
+            @canon.skolem_conv(tm)
+          } else {
+            @kernel.refl(tm)
+          }
+        }
+        let opt_prenex : (@kernel.Term) -> @kernel.Thm raise = tm => {
+          if has_quantifier(tm) {
+            @canon.prenex_conv(tm)
+          } else {
+            @kernel.refl(tm)
+          }
+        }
         let t157 = @equal.depth_binop_conv(or_tm, @canon.conds_elim_conv)
         let init_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(
           @equal.thenc(
@@ -1209,19 +1250,16 @@ fn step_30() -> Unit raise {
               @equal.thenc(
                 @equal.thenc(
                   @equal.thenc(
-                    @equal.thenc(
-                      @equal.top_depth_conv(@equal.beta_conv),
-                      @canon.presimp_conv,
-                    ),
+                    @equal.thenc(opt_beta, @canon.presimp_conv),
                     @canon.nnf_conv,
                   ),
                   t157,
                 ),
                 nnf_norm_conv,
               ),
-              @canon.skolem_conv,
+              opt_skolem,
             ),
-            @canon.prenex_conv,
+            opt_prenex,
           ),
           @canon.weak_dnf_conv,
         )
@@ -2384,9 +2422,28 @@ fn step_33() -> Unit raise {
       )
     }
   })
-  let absmaxmin_elim_conv2 : (@kernel.Term) -> @kernel.Thm raise = @equal.first_conv(
+  fn has_abs_max_min(tm : @kernel.Term) -> Bool {
+    match tm {
+      @kernel.Term::Comb(s, t) =>
+        s == abs_tm ||
+        s == t289 ||
+        s == t292 ||
+        has_abs_max_min(s) ||
+        has_abs_max_min(t)
+      @kernel.Term::Abs(_, t) => has_abs_max_min(t)
+      _ => false
+    }
+  }
+  let raw_absmaxmin_elim_conv2 : (@kernel.Term) -> @kernel.Thm raise = @equal.first_conv(
     @list.List([elim_abs, elim_max, elim_min]),
   )
+  let absmaxmin_elim_conv2 : (@kernel.Term) -> @kernel.Thm raise = tm => {
+    if has_abs_max_min(tm) {
+      raw_absmaxmin_elim_conv2(tm)
+    } else {
+      raise Failure("absmaxmin_elim_conv2")
+    }
+  }
   gen_real_arith_c.set(fn(
     x307 : (
       (@num.Num) -> @kernel.Term raise,

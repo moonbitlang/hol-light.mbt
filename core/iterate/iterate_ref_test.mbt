@@ -6609,7 +6609,7 @@ test "iterate matches iterate.ml" {
       #|definitions = 247
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _94348:bool
+      #|counter_genvar = _94374:bool
       #|
     ),
   )

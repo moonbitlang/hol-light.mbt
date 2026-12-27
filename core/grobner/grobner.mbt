@@ -2469,22 +2469,38 @@ fn step_2() -> Unit raise {
     let tm_1 = x383
     is_div(tm_1) || is_mod(tm_1)
   }
-  let contains_quantifier : (@kernel.Term) -> Bool raise = (x386 : @kernel.Term) => {
-    @lib.can(
-      (x385 : @kernel.Term) => {
-        @basics.find_term(
-          fn(x384 : @kernel.Term) -> Bool {
-            let t = x384
-            @basics.is_forall(t) ||
-            @basics.is_exists(t) ||
-            @basics.is_uexists(t)
-          },
-          x385,
-        )
-      },
-      x386,
-    )
+  fn has_quantifier(tm : @kernel.Term) -> Bool {
+    match tm {
+      @kernel.Term::Comb(
+        @kernel.Term::Const("forall" | "?" | "?!", _),
+        @kernel.Term::Abs(_, _)
+      ) => true
+      @kernel.Term::Comb(s, t) => has_quantifier(s) || has_quantifier(t)
+      @kernel.Term::Abs(_, t) => has_quantifier(t)
+      _ => false
+    }
   }
+  fn has_num_elim_op(tm : @kernel.Term) -> Bool {
+    match tm {
+      @kernel.Term::Comb(@kernel.Term::Const("PRE", _), _) => true
+      @kernel.Term::Comb(
+        @kernel.Term::Comb(@kernel.Term::Const("-" | "DIV" | "MOD", _), _),
+        _
+      ) => true
+      @kernel.Term::Comb(s, t) => has_num_elim_op(s) || has_num_elim_op(t)
+      @kernel.Term::Abs(_, t) => has_num_elim_op(t)
+      _ => false
+    }
+  }
+  fn has_evenodd(tm : @kernel.Term) -> Bool {
+    match tm {
+      @kernel.Term::Comb(@kernel.Term::Const("EVEN" | "ODD", _), _) => true
+      @kernel.Term::Comb(s, t) => has_evenodd(s) || has_evenodd(t)
+      @kernel.Term::Abs(_, t) => has_evenodd(t)
+      _ => false
+    }
+  }
+  let contains_quantifier : (@kernel.Term) -> Bool = has_quantifier
   let beta2_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(
     @equal.rator_conv(@equal.beta_conv),
     @equal.beta_conv,
@@ -2519,6 +2535,9 @@ fn step_2() -> Unit raise {
   fn num_multiply_conv(x391 : Bool, x392 : @kernel.Term) -> @kernel.Thm raise {
     let pos = x391
     let tm_2 = x392
+    if !has_num_elim_op(tm_2) {
+      return @kernel.refl(tm_2)
+    }
     if @basics.is_forall(tm_2) ||
       @basics.is_exists(tm_2) ||
       @basics.is_uexists(tm_2) {
@@ -2672,21 +2691,39 @@ fn step_2() -> Unit raise {
     },
     @list.List([pth_evenodd]),
   )
-  num_simplify_conv_c.set(
-    @equal.thenc(
-      @equal.thenc(
-        @equal.thenc(
-          @equal.thenc(
-            @equal.thenc(@calc_num.num_reduce_conv, @canon.conds_celim_conv),
-            @canon.nnf_conv,
-          ),
-          (x411 : @kernel.Term) => num_multiply_conv(true, x411),
-        ),
-        @calc_num.num_reduce_conv,
-      ),
-      t415,
-    ),
-  )
+  let evenodd_conv : (@kernel.Term) -> @kernel.Thm raise = tm => {
+    if has_evenodd(tm) {
+      t415(tm)
+    } else {
+      @kernel.refl(tm)
+    }
+  }
+  num_simplify_conv_c.set(fn(tm : @kernel.Term) -> @kernel.Thm raise {
+    let th1 = @calc_num.num_reduce_conv(tm)
+    let tm1 = @kernel.rand(@kernel.concl(th1))
+    let th2 = @canon.conds_celim_conv(tm1)
+    let tm2 = @kernel.rand(@kernel.concl(th2))
+    let cond_changed = tm2 != tm1
+    let th3 = @canon.nnf_conv(tm2)
+    let tm3 = @kernel.rand(@kernel.concl(th3))
+    let th4 = num_multiply_conv(true, tm3)
+    let tm4 = @kernel.rand(@kernel.concl(th4))
+    let mul_changed = tm4 != tm3
+    let mut th = @kernel.trans(
+      @kernel.trans(@kernel.trans(th1, th2), th3),
+      th4,
+    )
+    if cond_changed || mul_changed {
+      let th5 = @calc_num.num_reduce_conv(tm4)
+      th = @kernel.trans(th, th5)
+    }
+    let tm5 = @kernel.rand(@kernel.concl(th))
+    if has_evenodd(tm5) {
+      @kernel.trans(th, evenodd_conv(tm5))
+    } else {
+      th
+    }
+  })
 }
 
 ///|
