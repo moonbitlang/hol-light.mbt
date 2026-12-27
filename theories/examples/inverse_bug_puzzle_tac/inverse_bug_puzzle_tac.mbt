@@ -99,13 +99,13 @@ pub fn consider(x14 : String, x15 : @kernel.Term, x16 : @list.List[((@list.List[
   }
   let n_1 = findsuchthat(1L)
   let vars = @lib.string_sub(vars_suchthat, 0, @lib.int64_to_int((n_1 - 1L)))
-  let xl = @lib.map(@term_syntax.parse_term, (fn(x23 : String) -> @list.List[String] raise {
+  let xl = (fn(x23 : String) -> @list.List[String] raise {
     (fn(x22 : ArrayView[@lexer.Lexcode]) -> @list.List[String] raise {
       (fn(x21 : (@list.List[String], ArrayView[@lexer.Lexcode])) -> @list.List[String] {
         x21.0
       })(parse_using(x22))
     })(@lexer.lex(x23))
-  })(vars))
+  })(vars).map(@term_syntax.parse_term)
   let tm = @lib.itlist(buildexist, xl, t)
   match prfs {
     More(p, tail=ps) => {

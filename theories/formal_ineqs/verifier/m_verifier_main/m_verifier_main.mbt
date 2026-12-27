@@ -843,11 +843,11 @@ pub fn convert_to_float_list(x226 : Int64, x227 : Bool, x228 : @kernel.Term) -> 
   let lo_flag = x227
   let list_tm = x228
   let tms = @basics.dest_list(list_tm)
-  let i_funs = @lib.map(@eval_interval.build_interval_fun, tms)
-  let ints = @lib.map(fn(x229 : @eval_interval.IntervalFun) -> @kernel.Thm raise {
+  let i_funs = tms.map(@eval_interval.build_interval_fun)
+  let ints = i_funs.map(fn(x229 : @eval_interval.IntervalFun) -> @kernel.Thm raise {
     let f = x229
     @eval_interval.eval_interval_fun(pp, f, @list.List([]), @list.List([]))
-  }, i_funs)
+  })
   let t232 = if lo_flag {
     fn(x230 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
       x230.0
@@ -866,7 +866,7 @@ pub fn convert_to_float_list(x226 : Int64, x227 : Bool, x228 : @kernel.Term) -> 
       @kernel.concl(x235)
     })(x236))
   }
-  @lists.mk_list(@lib.map(extract, ints), @misc_vars.real_ty())
+  @lists.mk_list(ints.map(extract), @misc_vars.real_ty())
 }
 
 ///|
@@ -879,32 +879,32 @@ pub fn mk_float_domain(x237 : Int64, x238 : (@kernel.Term, @kernel.Term)) -> ((@
   let n = Int::to_int64(@lib.length(xx_list))
   let get_intervals : (@list.List[@kernel.Term]) -> @list.List[@kernel.Thm] raise = fn(x239 : @list.List[@kernel.Term]) -> @list.List[@kernel.Thm] raise {
     let tms = x239
-    let i_funs = @lib.map(@eval_interval.build_interval_fun, tms)
-    @lib.map(fn(x240 : @eval_interval.IntervalFun) -> @kernel.Thm raise {
+    let i_funs = tms.map(@eval_interval.build_interval_fun)
+    i_funs.map(fn(x240 : @eval_interval.IntervalFun) -> @kernel.Thm raise {
       let f = x240
       @eval_interval.eval_interval_fun(pp, f, @list.List([]), @list.List([]))
-    }, i_funs)
+    })
   }
   let xx_ints = get_intervals(xx_list)
   let zz_ints = get_intervals(zz_list)
   let t241 = @simp.once_rewrite_rule(@list.List([@interval_arith.thm("interval_arith")]))
-  let xx_ineqs = @lib.map(fn(x242 : @kernel.Thm) -> @kernel.Thm raise {
+  let xx_ineqs = xx_ints.map(fn(x242 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.conjunct1(t241(x242))
-  }, xx_ints)
+  })
   let t243 = @simp.once_rewrite_rule(@list.List([@interval_arith.thm("interval_arith")]))
-  let zz_ineqs = @lib.map(fn(x244 : @kernel.Thm) -> @kernel.Thm raise {
+  let zz_ineqs = zz_ints.map(fn(x244 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.conjunct2(t243(x244))
-  }, zz_ints)
-  let a_vals = @lib.map(fn(x246 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let a_vals = xx_ineqs.map(fn(x246 : @kernel.Thm) -> @kernel.Term raise {
     @equal.lhand((fn(x245 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x245)
     })(x246))
-  }, xx_ineqs)
-  let b_vals = @lib.map(fn(x248 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let b_vals = zz_ineqs.map(fn(x248 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x247 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x247)
     })(x248))
-  }, zz_ineqs)
+  })
   let a_vars = @misc_vars.mk_real_vars(n, "a")
   let b_vars = @misc_vars.mk_real_vars(n, "b")
   let c_vars = @misc_vars.mk_real_vars(n, "c")
@@ -942,7 +942,7 @@ fn step_5() -> Unit raise {
       let th1 = @equal.thenc(@equal.thenc(@simp.once_rewrite_conv(@list.List([lemma_le])), t265), t266)(rhs)
       let th2 = @kernel.trans(th0, th1)
       let ineqs = @lib.striplist(@basics.dest_disj, @kernel.rand(@kernel.concl(th2)))
-      let le_flags = @lib.map((x268 : @kernel.Term) => @lib.can((x267 : @kernel.Term) => @basics.dest_binop(@misc_vars.le_op_real(), x267), x268), ineqs)
+      let le_flags = ineqs.map((x268 : @kernel.Term) => @lib.can((x267 : @kernel.Term) => @basics.dest_binop(@misc_vars.le_op_real(), x267), x268))
       if @lib.exists(fn(x269 : Bool) -> Bool {
         x269
       }, le_flags) {
@@ -1005,10 +1005,10 @@ fn step_6() -> Unit raise {
       n
     })))
     let x_tm = @basics.mk_icomb(comp_op, x_var)
-    let vars2 = @lib.map(fn(x287 : Int64) -> @kernel.Term raise {
+    let vars2 = @lib.range(1L, n).map(fn(x287 : Int64) -> @kernel.Term raise {
       let i = x287
       @kernel.mk_comb(x_tm, @nums.mk_small_numeral(i))
-    }, @lib.range(1L, n))
+    })
     let t288 = if (n == 0L) {
       @m_taylor.mk_vector_list(@list.List([x_var]))
     } else {
@@ -1040,9 +1040,9 @@ fn step_7() -> Unit raise {
         }
       })(x292)
       @lib.int64_to_int(s294(x293))
-    }, @lib.unions(@lib.map(fn(x295 : @kernel.Term) -> @list.List[@kernel.Term] {
+    }, @lib.unions(expr_tms.map(fn(x295 : @kernel.Term) -> @list.List[@kernel.Term] {
       @kernel.frees(x295)
-    }, expr_tms)))
+    })))
     let n = Int::to_int64(@lib.length(vars))
     let x_var = @kernel.mk_var("x", @lib.array_get(@m_taylor.n_vector_type_array(), @lib.int64_to_int(if (n == 0L) {
       1L
@@ -1050,19 +1050,19 @@ fn step_7() -> Unit raise {
       n
     })))
     let x_tm = @basics.mk_icomb(comp_op, x_var)
-    let vars2 = @lib.map(fn(x296 : Int64) -> @kernel.Term raise {
+    let vars2 = @lib.range(1L, n).map(fn(x296 : Int64) -> @kernel.Term raise {
       let i = x296
       @kernel.mk_comb(x_tm, @nums.mk_small_numeral(i))
-    }, @lib.range(1L, n))
+    })
     let t298 = if (n == 0L) {
       @m_taylor.mk_vector_list(@list.List([x_var]))
     } else {
       @m_taylor.mk_vector_list(vars)
     }
-    (@lib.map(fn(x297 : @kernel.Term) -> @kernel.Term raise {
+    (expr_tms.map(fn(x297 : @kernel.Term) -> @kernel.Term raise {
       let tm = x297
       @kernel.mk_abs(x_var, @basics.subst(@lib.zip(vars2, vars), tm))
-    }, expr_tms), t298)
+    }), t298)
   })
 }
 
@@ -1083,10 +1083,10 @@ pub fn mk_ineq(x299 : @kernel.Term, x300 : @list.List[String], x301 : (@kernel.T
   let dom_tm = x301
   let lo_list = @basics.dest_list(dom_tm.0)
   let hi_list = @basics.dest_list(dom_tm.1)
-  let vars = @lib.map(fn(x302 : String) -> @kernel.Term {
+  let vars = names.map(fn(x302 : String) -> @kernel.Term {
     let name = x302
     @kernel.mk_var(name, @misc_vars.real_ty())
-  }, names)
+  })
   let lo_ineqs = @lib.map2(fn(x303 : @kernel.Term, x304 : @kernel.Term) -> @kernel.Term raise {
     let tm1 = x303
     let tm2 = x304
@@ -1158,7 +1158,7 @@ pub fn dest_ineq(x312 : @kernel.Term) -> ((@kernel.Term, @list.List[String], (@k
         ()
       }
     }
-    let _ = @lib.map(fn(x319 : @kernel.Term) -> Unit raise {
+    let _ = conds.map(fn(x319 : @kernel.Term) -> Unit raise {
       let tm_1 = x319
       try {
         decode_ineq(tm_1)
@@ -1166,12 +1166,12 @@ pub fn dest_ineq(x312 : @kernel.Term) -> ((@kernel.Term, @list.List[String], (@k
         Failure(_) => raise Failure(("Bad variable bound inequality: " + @printer.string_of_term(tm_1)))
         e => raise e
       }
-    }, conds)
+    })
     let (names, bounds0) = @lib.unzip(ineqs.val)
-    let (lo, hi) = @lib.unzip(@lib.map(fn(x320 : Ref[(@kernel.Term, @kernel.Term)]) -> (@kernel.Term, @kernel.Term) {
+    let (lo, hi) = @lib.unzip(bounds0.map(fn(x320 : Ref[(@kernel.Term, @kernel.Term)]) -> (@kernel.Term, @kernel.Term) {
       let r = x320
       r.val
-    }, bounds0))
+    }))
     let test_bounds : (@list.List[@kernel.Term]) -> ((String) -> Unit raise) raise = fn(x321 : @list.List[@kernel.Term]) -> ((String) -> Unit raise) {
       let bounds = x321
       fn(x322 : String) -> Unit raise {
@@ -1260,11 +1260,11 @@ pub fn verify_ineq0(x340 : VerificationParameters, x341 : Bool, x342 : Int64, x3
     (@bool.mp(imp_th1, th1), VerificationStats::{ total_time: total, formal_verification_time: total, certificate: @certificate.dummy_stats() })
   } else {
     let (fun_tm, v1) = expr_to_vector_fun(ineq_tm1)
-    let vars = @lib.map(fn(x350 : @kernel.Term) -> String raise {
+    let vars = @m_taylor.dest_vector(v1).map(fn(x350 : @kernel.Term) -> String raise {
       (fn(x349 : (String, @kernel.HolType)) -> String {
         x349.0
       })(@kernel.dest_var(x350))
-    }, @m_taylor.dest_vector(v1))
+    })
     let lo_list = @basics.dest_list(lo_tm)
     let hi_list = @basics.dest_list(hi_tm)
     let bounds0 = @lib.zip(var_names, @lib.zip(lo_list, hi_list))
@@ -1284,8 +1284,8 @@ pub fn verify_ineq0(x340 : VerificationParameters, x341 : Bool, x342 : Int64, x3
     })(@kernel.dest_abs(fun_tm))
     let xx2 = @informal_taylor.convert_to_float_list(pp, true, xx_1)
     let zz2 = @informal_taylor.convert_to_float_list(pp, false, zz_1)
-    let xx_float = @lib.map(@more_float.float_of_float_tm, @basics.dest_list(xx1))
-    let zz_float = @lib.map(@more_float.float_of_float_tm, @basics.dest_list(zz1))
+    let xx_float = @basics.dest_list(xx1).map(@more_float.float_of_float_tm)
+    let zz_float = @basics.dest_list(zz1).map(@more_float.float_of_float_tm)
     let params = Ref::{ val: params0 }
     let (eval_fs, ti) = mk_verification_functions(params)(pp)(fun_tm)
     let _ = if (@verifier_options.info_print_level().val < 1L) {
@@ -1300,11 +1300,11 @@ pub fn verify_ineq0(x340 : VerificationParameters, x341 : Bool, x342 : Int64, x3
       0L
     }
     let opt0 = @informal_search.SearchOptions::{ raw_intervals0: (params.val).raw_intervals0, max_width: 1.0e-10, max_depth: 200L, mono_depth: t356, pp: pp }
-    let fs_inf = @lib.map(fn(x357 : @informal_verifier.VerificationFuns) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
+    let fs_inf = @list.List([ti]).map(fn(x357 : @informal_verifier.VerificationFuns) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       let f = x357
       let t358 = f.taylor
       (f.f, t358)
-    }, @list.List([ti]))
+    })
     let dom_inf = @informal_taylor.mk_m_center_domain(pp, xx2, zz2)
     let certificate = @informal_search.construct_certificate(opt0, dom_inf, fs_inf)
     let stats = @certificate.result_stats(certificate)
@@ -1452,13 +1452,13 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
   if (Int::to_int64(@lib.length(ineq_tms)) == 1L) {
     verify_ineq0(params0, norm_flag, pp, ineq_tm, var_names, (lo_tm, hi_tm), rewrite_thms)
   } else {
-    let ineq_tms1 = @lib.map(@equal.lhand, ineq_tms)
+    let ineq_tms1 = ineq_tms.map(@equal.lhand)
     let (fun_tms, v1) = exprs_to_vector_fun(ineq_tms1)
-    let vars = @lib.map(fn(x387 : @kernel.Term) -> String raise {
+    let vars = @m_taylor.dest_vector(v1).map(fn(x387 : @kernel.Term) -> String raise {
       (fn(x386 : (String, @kernel.HolType)) -> String {
         x386.0
       })(@kernel.dest_var(x387))
-    }, @m_taylor.dest_vector(v1))
+    })
     let lo_list = @basics.dest_list(lo_tm)
     let hi_list = @basics.dest_list(hi_tm)
     let bounds0 = @lib.zip(var_names, @lib.zip(lo_list, hi_list))
@@ -1479,8 +1479,8 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
     })(@kernel.dest_abs(t393))
     let xx2 = @informal_taylor.convert_to_float_list(pp, true, xx_1)
     let zz2 = @informal_taylor.convert_to_float_list(pp, false, zz_1)
-    let _ = @lib.map(@more_float.float_of_float_tm, @basics.dest_list(xx1))
-    let _ = @lib.map(@more_float.float_of_float_tm, @basics.dest_list(zz1))
+    let _ = @basics.dest_list(xx1).map(@more_float.float_of_float_tm)
+    let _ = @basics.dest_list(zz1).map(@more_float.float_of_float_tm)
     let _ = if (params0.mono_pass_flag == false) {
       true
     } else {
@@ -1500,7 +1500,7 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
       true
     }
     let params = Ref::{ val: VerificationParameters::{ ..params0, allow_derivatives: false, convex_flag: false, mono_pass_flag: false } }
-    let (eval_fs_list, ti_list) = @lib.unzip(@lib.map(mk_verification_functions(params)(pp), fun_tms))
+    let (eval_fs_list, ti_list) = @lib.unzip(fun_tms.map(mk_verification_functions(params)(pp)))
     let _ = if (@verifier_options.info_print_level().val < 1L) {
       true
     } else {
@@ -1508,11 +1508,11 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
       true
     }
     let opt0 = @informal_search.SearchOptions::{ raw_intervals0: (params.val).raw_intervals0, max_width: 1.0e-10, max_depth: 200L, mono_depth: 0L, pp: pp }
-    let fs_inf = @lib.map(fn(x394 : @informal_verifier.VerificationFuns) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
+    let fs_inf = ti_list.map(fn(x394 : @informal_verifier.VerificationFuns) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       let f = x394
       let t395 = f.taylor
       (f.f, t395)
-    }, ti_list)
+    })
     let dom_inf = @informal_taylor.mk_m_center_domain(pp, xx2, zz2)
     let certificate = @informal_search.construct_certificate(opt0, dom_inf, fs_inf)
     let stats = @certificate.result_stats(certificate)

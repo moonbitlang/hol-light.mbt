@@ -45,8 +45,8 @@ pub fn[TA, TB, TC, TD] mappair(x7 : (TC) -> TA raise, x8 : (TD) -> TB raise, x9 
   let g = x8
   let l = x9
   let (a, b) = @lib.unzip(l)
-  let la = @lib.map(f, a)
-  let lb = @lib.map(g, b)
+  let la = a.map(f)
+  let lb = b.map(g)
   @lib.zip(la, lb)
 }
 
@@ -75,7 +75,7 @@ pub fn[TA, TB] allcombs(x13 : (TB) -> ((TB) -> TA raise) raise, x14 : @list.List
     Empty => @list.List([])
     More(h, tail=t) => {
       let t15 = allcombs(f, t)
-      @lib.map(f(h), t).concat(t15)
+      t.map(f(h)).concat(t15)
     }
   }
 }
@@ -211,9 +211,9 @@ pub fn[TA] swap_lists(x41 : @list.List[@list.List[TA]]) -> @list.List[@list.List
   let l = x41
   let n = Int::to_int64(@lib.length(@lib.hd(l)))
   let l_p = swap_lists_v1(l, @lib.replicate(@list.List([]), @lib.int64_to_int(n)))
-  @lib.map(fn(x42 : @list.List[TA]) -> @list.List[TA] {
+  l_p.map(fn(x42 : @list.List[TA]) -> @list.List[TA] {
     @lib.rev(x42)
-  }, l_p)
+  })
 }
 
 ///|

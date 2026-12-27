@@ -2440,14 +2440,11 @@ fn step_38() -> Unit raise {
     @list.List([]),
   )
   let simplify_welldefinedness_conv : (@kernel.Term) -> @kernel.Thm raise = match
-    @lib.map(
-      @drule.match_mp,
-      @bool.conjuncts_rule(
+    @bool.conjuncts_rule(
         @class.taut(
           @term_syntax.parse_term("((a : Bool) == false && (b : Bool) == b → (a → b) == true) && (a == (a' : Bool) && (a' → b == true) → (a → b) == true) && (a == a' && (a' → b == (b' : Bool)) → (a → b) == (a' → b'))"),
         ),
-      ),
-    ) {
+      ).map(@drule.match_mp) {
     More(simp1, tail=More(simp2, tail=More(simp3, tail=Empty))) => {
       let false_tm = @term_syntax.parse_term("false")
       let and_tm = @term_syntax.parse_term("op_slash_bslash")
@@ -2845,14 +2842,11 @@ fn step_38() -> Unit raise {
             let t = x343
             @kernel.mk_type("prod", @list.List([s, t]))
           },
-          @lib.map(
-            fn(x345 : Int64) -> @kernel.HolType raise {
+          @lib.range(1L, n).map(fn(x345 : Int64) -> @kernel.HolType raise {
               (fn(x344 : String) -> @kernel.HolType {
                 @kernel.mk_vartype(x344)
               })(mkname(x345))
-            },
-            @lib.range(1L, n),
-          ),
+            }),
         )
         let conv : (Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
           x346 : Int64,
@@ -2873,7 +2867,7 @@ fn step_38() -> Unit raise {
           }
         }
         let convs : (@kernel.Term) -> @kernel.Thm raise = @equal.first_conv(
-          @lib.map(conv, @lib.range(1L, n)),
+          @lib.range(1L, n).map(conv),
         )
         let th1 = @kernel.inst_type(
           @list.List([(ty, @term_syntax.parse_type("P"))]),
@@ -2909,14 +2903,11 @@ fn step_38() -> Unit raise {
             let t_1 = x353
             @kernel.mk_type("prod", @list.List([s_1, t_1]))
           },
-          @lib.map(
-            fn(x355 : Int64) -> @kernel.HolType raise {
+          @lib.range(1L, n_1).map(fn(x355 : Int64) -> @kernel.HolType raise {
               (fn(x354 : String) -> @kernel.HolType {
                 @kernel.mk_vartype(x354)
               })(mkname_1(x355))
-            },
-            @lib.range(1L, n_1),
-          ),
+            }),
         )
         let conv_1 : (Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
           x356 : Int64,
@@ -2937,7 +2928,7 @@ fn step_38() -> Unit raise {
           }
         }
         let convs_1 : (@kernel.Term) -> @kernel.Thm raise = @equal.first_conv(
-          @lib.map(conv_1, @lib.range(1L, n_1)),
+          @lib.range(1L, n_1).map(conv_1),
         )
         let th1_1 = @kernel.inst_type(
           @list.List([(ty_1, @term_syntax.parse_type("Q"))]),
@@ -3510,12 +3501,9 @@ fn step_38() -> Unit raise {
       let t420 = @basics.mk_fun_ty(dty, ranty)
       let t421 = @kernel.mk_var(@kernel.dest_var(f_3).0, t420)
       let f_p = @kernel.variant(@kernel.frees(tm_11), t421)
-      let gvs = @lib.map(
-        fn(x422 : @kernel.HolType) -> @kernel.Term {
+      let gvs = domtys.map(fn(x422 : @kernel.HolType) -> @kernel.Term {
           @basics.genvar(x422)
-        },
-        domtys,
-      )
+        })
       let f_p_p = @basics.list_mk_abs(
         gvs,
         @kernel.mk_comb(
@@ -3558,8 +3546,7 @@ fn step_38() -> Unit raise {
       Failure(_) => {
         let (f_4, bod_3) = @basics.dest_exists(def_1)
         let cjs = @basics.conjuncts(bod_3)
-        let eqs = @lib.map(
-          fn(x433 : @kernel.Term) -> @kernel.Term {
+        let eqs = cjs.map(fn(x433 : @kernel.Term) -> @kernel.Term {
             (fn(
               x431 : (@list.List[@kernel.Term], @kernel.Term),
             ) -> @kernel.Term {
@@ -3571,12 +3558,9 @@ fn step_38() -> Unit raise {
                 @basics.strip_forall(x432)
               })(x433),
             )
-          },
-          cjs,
-        )
-        let (lefts, rights) = @lib.unzip(@lib.map(@kernel.dest_eq, eqs))
-        let arglists = @lib.map(
-          fn(x436 : @kernel.Term) -> @list.List[@kernel.Term] {
+          })
+        let (lefts, rights) = @lib.unzip(eqs.map(@kernel.dest_eq))
+        let arglists = lefts.map(fn(x436 : @kernel.Term) -> @list.List[@kernel.Term] {
             (fn(
               x434 : (@kernel.Term, @list.List[@kernel.Term]),
             ) -> @list.List[@kernel.Term] {
@@ -3588,9 +3572,7 @@ fn step_38() -> Unit raise {
                 @basics.strip_comb(x435)
               })(x436),
             )
-          },
-          lefts,
-        )
+          })
         let parms0 = @kernel.freesl(@lib.unions(arglists))
         let parms_2 = if parms0 != @list.List([]) {
           parms0
@@ -3603,8 +3585,7 @@ fn step_38() -> Unit raise {
           },
           parms_2,
         )
-        let ss = @lib.map(
-          fn(x439 : @list.List[@kernel.Term]) -> @kernel.Term raise {
+        let ss = arglists.map(fn(x439 : @list.List[@kernel.Term]) -> @kernel.Term raise {
             let a = x439
             @basics.mk_gabs(
               parm_2,
@@ -3615,16 +3596,11 @@ fn step_38() -> Unit raise {
                 a,
               ),
             )
-          },
-          arglists,
-        )
-        let ts = @lib.map(
-          fn(x442 : @kernel.Term) -> @kernel.Term raise {
+          })
+        let ts = rights.map(fn(x442 : @kernel.Term) -> @kernel.Term raise {
             let a_1 = x442
             @kernel.mk_abs(f_4, @basics.mk_gabs(parm_2, a_1))
-          },
-          rights,
-        )
+          })
         let clauses = @lists.mk_flist(
           @lib.map2(
             (x443 : @kernel.Term, x444 : @kernel.Term) => {
@@ -3780,14 +3756,11 @@ fn step_38() -> Unit raise {
           ),
           t484,
         )
-        let ths3 = @lib.map(
-          fn(x487 : @kernel.Thm) -> @kernel.Thm raise {
+        let ths3 = t488.map(fn(x487 : @kernel.Thm) -> @kernel.Thm raise {
             ((x486 : @kernel.Thm) => @equal.conv_rule(t485, x486))(
               @bool.spec_all(x487),
             )
-          },
-          t488,
-        )
+          })
         let ths4 = @lib.map2(
           fn(x489 : @kernel.Thm, x490 : @kernel.Term) -> @kernel.Thm raise {
             let th_7 = x489
@@ -3875,8 +3848,7 @@ fn step_38() -> Unit raise {
       let def_2 = @kernel.concl(th1_5)
       let (_, bod_4) = @basics.dest_exists(def_2)
       let cjs_1 = @basics.conjuncts(bod_4)
-      let eqs_1 = @lib.map(
-        fn(x503 : @kernel.Term) -> @kernel.Term {
+      let eqs_1 = cjs_1.map(fn(x503 : @kernel.Term) -> @kernel.Term {
           (fn(
             x501 : (@list.List[@kernel.Term], @kernel.Term),
           ) -> @kernel.Term {
@@ -3888,12 +3860,9 @@ fn step_38() -> Unit raise {
               @basics.strip_forall(x502)
             })(x503),
           )
-        },
-        cjs_1,
-      )
-      let (lefts_1, _) = @lib.unzip(@lib.map(@kernel.dest_eq, eqs_1))
-      let arglists_1 = @lib.map(
-        fn(x506 : @kernel.Term) -> @list.List[@kernel.Term] {
+        })
+      let (lefts_1, _) = @lib.unzip(eqs_1.map(@kernel.dest_eq))
+      let arglists_1 = lefts_1.map(fn(x506 : @kernel.Term) -> @list.List[@kernel.Term] {
           (fn(
             x504 : (@kernel.Term, @list.List[@kernel.Term]),
           ) -> @list.List[@kernel.Term] {
@@ -3905,9 +3874,7 @@ fn step_38() -> Unit raise {
               @basics.strip_comb(x505)
             })(x506),
           )
-        },
-        lefts_1,
-      )
+        })
       let parms0_1 = @kernel.freesl(@lib.unions(arglists_1))
       let parms_3 = if parms0_1 != @list.List([]) {
         parms0_1
@@ -4254,8 +4221,7 @@ fn step_38() -> Unit raise {
           },
           args_3,
         )
-        let t538 = @lib.map(
-          (x537 : @kernel.Term) => {
+        let t538 = bargs.map((x537 : @kernel.Term) => {
             @lib.curry(
               fn(x536 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
                 @kernel.mk_comb(x536.0, x536.1)
@@ -4263,9 +4229,7 @@ fn step_38() -> Unit raise {
               fn_,
               x537,
             )
-          },
-          bargs,
-        )
+          })
         let t539 = t538.prepend(@nums.mk_small_numeral(k))
         let r_p = @basics.list_mk_binop(
           @term_syntax.parse_term("op_plus"),
@@ -4944,8 +4908,7 @@ fn step_39() -> Unit {
     let tm = x591
     let (avs, bod) = @basics.strip_forall(tm)
     let cjs = @basics.conjuncts(bod)
-    let fs = @lib.map(
-      fn(x597 : @kernel.Term) -> @kernel.Term raise {
+    let fs = cjs.map(fn(x597 : @kernel.Term) -> @kernel.Term raise {
         (fn(
           x595 : (@list.List[@kernel.Term], @kernel.Term),
         ) -> @kernel.Term raise {
@@ -4967,9 +4930,7 @@ fn step_39() -> Unit {
             @basics.strip_forall(x596)
           })(x597),
         )
-      },
-      cjs,
-    ) catch {
+      }) catch {
       Failure(_) => raise Failure("close_definition_clauses: non-equation")
       e => raise e
     }
@@ -4991,17 +4952,14 @@ fn step_39() -> Unit {
           )
           @bool.specl(fvs, @kernel.assume_rule(@bool.list_mk_forall(fvs, t)))
         }
-        let ths = @lib.map(do_clause, cjs)
-        let ajs = @lib.map(
-          fn(x600 : @kernel.Thm) -> @kernel.Term raise {
+        let ths = cjs.map(do_clause)
+        let ajs = ths.map(fn(x600 : @kernel.Thm) -> @kernel.Term raise {
             @lib.hd(
               (fn(x599 : @kernel.Thm) -> @list.List[@kernel.Term] {
                 @kernel.hyp(x599)
               })(x600),
             )
-          },
-          ths,
-        )
+          })
         let th = @kernel.assume_rule(@bool.list_mk_conj(ajs))
         let t601 = @lib.end_itlist(@bool.conj, ths)
         (
@@ -5020,8 +4978,7 @@ fn step_39() -> Unit {
   ) -> @kernel.Term raise {
     let t_1 = x602
     let cjs_1 = @basics.conjuncts(t_1)
-    let fs_1 = @lib.map(
-      fn(x608 : @kernel.Term) -> @kernel.Term raise {
+    let fs_1 = cjs_1.map(fn(x608 : @kernel.Term) -> @kernel.Term raise {
         (fn(
           x606 : (@list.List[@kernel.Term], @kernel.Term),
         ) -> @kernel.Term raise {
@@ -5043,9 +5000,7 @@ fn step_39() -> Unit {
             @basics.strip_forall(x607)
           })(x608),
         )
-      },
-      cjs_1,
-    )
+      })
     let f_1 = @lib.hd(fs_1)
     if !@kernel.is_const(f_1) {
       t_1

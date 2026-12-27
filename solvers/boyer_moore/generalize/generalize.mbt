@@ -185,10 +185,10 @@ pub fn apply_gen_lemma(x29 : @kernel.Term, x30 : @kernel.Thm) -> @kernel.Thm rai
 /// `applicable_gen_lemmas`
 pub fn applicable_gen_lemmas(x40 : @list.List[@kernel.Term]) -> @list.List[@kernel.Thm] raise {
   let tml = x40
-  @lib.flat(@lib.map(fn(x41 : @kernel.Term) -> @list.List[@kernel.Thm] raise {
+  @lib.flat(tml.map(fn(x41 : @kernel.Term) -> @list.List[@kernel.Thm] raise {
     let tm = x41
     @lib.mapfilter((x42 : @kernel.Thm) => apply_gen_lemma(tm, x42), @environment.gen_lemmas(()))
-  }, tml))
+  }))
 }
 
 ///|
@@ -222,17 +222,17 @@ pub fn generalize_heuristic(x43 : @kernel.Term, x44 : Bool) -> ((@list.List[(@ke
       let l = x49
       !@list.List::is_empty(l)
     }, terms_to_be_generalized(tm))
-    let lemmas = @lib.map(negate, applicable_gen_lemmas(gen_terms))
+    let lemmas = applicable_gen_lemmas(gen_terms).map(negate)
     let tm_p = @lib.itlist((x51 : @kernel.Term, x52 : @kernel.Term) => @lib.curry(fn(x50 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
       @bool.mk_disj(x50.0, x50.1)
-    }, x51, x52), @lib.map(fn(x54 : @kernel.Thm) -> @kernel.Term raise {
+    }, x51, x52), lemmas.map(fn(x54 : @kernel.Thm) -> @kernel.Term raise {
       @equal.lhs((fn(x53 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x53)
       })(x54))
-    }, lemmas), tm)
-    let t56 = @lib.map(fn(x55 : @kernel.Term) -> @kernel.HolType {
+    }), tm)
+    let t56 = gen_terms.map(fn(x55 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x55)
-    }, gen_terms)
+    })
     let new_vars = distinct_vars(@kernel.frees(tm_p), t56)
     let tm_p_p = @basics.subst(@support.lcombinep(new_vars, gen_terms), tm_p)
     let countercheck = try {
@@ -357,9 +357,9 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
     let v_ty = (fn(x81 : (String, @list.List[@kernel.HolType])) -> String {
       x81.0
     })(@kernel.dest_type(t82))
-    let clist = @lib.map(fn(x83 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> String {
+    let clist = @shells.shell_constructors(@shells.sys_shell_info(v_ty)).map(fn(x83 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> String {
       @support.fst3(x83.0, x83.1, x83.2)
-    }, @shells.shell_constructors(@shells.sys_shell_info(v_ty)))
+    })
     let conjs = @support.conj_list(tm)
     let check_constructor_eq : (String) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise = fn(x84 : String) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) {
       let c = x84
@@ -367,7 +367,7 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
         let v_1 = x85
         fn(x86 : @list.List[@kernel.Term]) -> Bool raise {
           let tms = x86
-          let res = @lib.map((x87 : @kernel.Term) => is_constructor_eq(c, v_1, x87), tms)
+          let res = tms.map((x87 : @kernel.Term) => is_constructor_eq(c, v_1, x87))
           if @lib.mem(true, res) {
             true
           } else {
@@ -382,7 +382,7 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
         let v_2 = x89
         fn(x90 : @list.List[@kernel.Term]) -> Bool raise {
           let tms_1 = x90
-          let res_1 = @lib.map((x91 : @kernel.Term) => is_constructor_neq(c_1, v_2, x91), tms_1)
+          let res_1 = tms_1.map((x91 : @kernel.Term) => is_constructor_neq(c_1, v_2, x91))
           if @lib.mem(true, res_1) {
             true
           } else {
@@ -403,10 +403,10 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
               true
             } else {
               let constrs = @lib.subtract(all_constr, @list.List([c_2]))
-              let res_2 = @lib.map(fn(x96 : String) -> Bool raise {
+              let res_2 = constrs.map(fn(x96 : String) -> Bool raise {
                 let c_3 = x96
                 check_constructor_neq(c_3)(v_3)(tms_2)
-              }, constrs)
+              })
               if @lib.mem(false, res_2) {
                 false
               } else {
@@ -417,10 +417,10 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
         }
       }
     }
-    let res_3 = @lib.map(fn(x97 : String) -> Bool raise {
+    let res_3 = clist.map(fn(x97 : String) -> Bool raise {
       let c_4 = x97
       check_constructor(c_4)(clist)(v)(conjs)
-    }, clist)
+    })
     let reslist = @lib.list_combine(res_3, clist)
     @lib.assoc(true, reslist)
   } catch {
@@ -463,7 +463,7 @@ pub fn is_in_rec_pos(x103 : @kernel.Term, x104 : @kernel.Term) -> Bool raise {
       raise Failure("")
     }
   } catch {
-    Failure(_) => @lib.mem(true, @lib.map((x105 : @kernel.Term) => is_in_rec_pos(subtm, x105), args))
+    Failure(_) => @lib.mem(true, args.map((x105 : @kernel.Term) => is_in_rec_pos(subtm, x105)))
     e => raise e
   }
 }
@@ -530,9 +530,9 @@ pub fn eliminateselectors(x108 : @kernel.Term) -> @kernel.Term raise {
       let new_vars = distinct_vars(vars, @shells.shell_constructor_arg_types(constr, s_info))
       let new_subtm = @basics.list_mk_icomb(constr, new_vars)
       let new_tm = @basics.subst(@list.List([(new_subtm, var__1)]), tm)
-      let t120 = @simp.rewrite_conv(@lib.map(fn(x119 : (String, @kernel.Thm)) -> @kernel.Thm {
+      let t120 = @simp.rewrite_conv(@shells.shell_constructor_accessors(constr, s_info).map(fn(x119 : (String, @kernel.Thm)) -> @kernel.Thm {
         x119.1
-      }, @shells.shell_constructor_accessors(constr, s_info)))(new_tm)
+      }))(new_tm)
       (fn(x117 : @kernel.Term) -> @kernel.Term raise {
         (fn(x116 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
           x116.1
@@ -804,10 +804,10 @@ fn[TA, TB] generateproposals_p_l(x147 : TA, x148 : @kernel.Term, x149 : TB, x150
       } else {
         p
       }
-      p_2.concat(@lib.flat(@lib.map(fn(x155 : @kernel.Term) -> @list.List[@list.List[@kernel.Term]] raise {
+      p_2.concat(@lib.flat(args.map(fn(x155 : @kernel.Term) -> @list.List[@list.List[@kernel.Term]] raise {
         let tm_2 = x155
         generateproposals_p_l(bad, tm_2, phi_1, gens)
-      }, args)))
+      })))
     } else {
       p
     }
@@ -819,9 +819,9 @@ fn[TA, TB] generateproposals_p_l(x147 : TA, x148 : @kernel.Term, x149 : TB, x150
 pub fn proposal_induction_test(x159 : @list.List[@kernel.Term], x160 : @kernel.Term) -> Bool raise {
   let s = x159
   let phi = x160
-  let t162 = @lib.map(fn(x161 : @kernel.Term) -> @kernel.HolType {
+  let t162 = s.map(fn(x161 : @kernel.Term) -> @kernel.HolType {
     @kernel.type_of(x161)
-  }, s)
+  })
   let newvars = distinct_vars(@kernel.frees(phi), t162)
   let subs = @lib.list_combine(newvars, s)
   let newterm = @basics.subst(subs, phi)
@@ -845,10 +845,10 @@ pub fn get_proposal_term_occs(x164 : @list.List[@kernel.Term], x165 : @kernel.Te
     let _ = x166
     true
   }, phi)
-  let scount = @lib.map(fn(x167 : @kernel.Term) -> Int64 {
+  let scount = s.map(fn(x167 : @kernel.Term) -> Int64 {
     let tm_1 = x167
     @support.lcount(tm_1, gens)
-  }, s)
+  })
   @lib.itlist(fn(x170 : Int64, x171 : Int64) -> Int64 raise {
     let s172 = (fn(x168 : Int64) -> ((Int64) -> Int64 raise) {
       fn(x169 : Int64) -> Int64 {
@@ -864,10 +864,10 @@ pub fn get_proposal_term_occs(x164 : @list.List[@kernel.Term], x165 : @kernel.Te
 pub fn organizeproposals(x173 : @list.List[@list.List[@kernel.Term]], x174 : @kernel.Term) -> @list.List[@kernel.Term] raise {
   let s = x173
   let phi = x174
-  let stest = @lib.map(fn(x175 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], Bool) raise {
+  let stest = s.map(fn(x175 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], Bool) raise {
     let prop = x175
     (prop, proposal_induction_test(prop, phi))
-  }, s)
+  })
   let indok = @lib.filter(fn(x178 : (@list.List[@kernel.Term], Bool)) -> Bool {
     (fn(x176 : Bool) -> Bool {
       (true == x176)
@@ -876,43 +876,43 @@ pub fn organizeproposals(x173 : @list.List[@list.List[@kernel.Term]], x174 : @ke
     })(x178))
   }, stest)
   let s_p = if @list.List::is_empty(indok) {
-    @waterfall.proof_print_string_l("Weak Generalization", @lib.map(fn(x179 : (@list.List[@kernel.Term], Bool)) -> @list.List[@kernel.Term] {
+    @waterfall.proof_print_string_l("Weak Generalization", stest.map(fn(x179 : (@list.List[@kernel.Term], Bool)) -> @list.List[@kernel.Term] {
       x179.0
-    }, stest))
+    }))
   } else {
-    @lib.map(fn(x180 : (@list.List[@kernel.Term], Bool)) -> @list.List[@kernel.Term] {
+    indok.map(fn(x180 : (@list.List[@kernel.Term], Bool)) -> @list.List[@kernel.Term] {
       x180.0
-    }, indok)
+    })
   }
   if (Int::to_int64(@lib.length(s_p)) == 1L) {
     @lib.hd(s_p)
   } else {
-    let t183 = @lib.map(fn(x182 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], Int64) {
+    let t183 = s_p.map(fn(x182 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], Int64) {
       let prop_1 = x182
       (prop_1, @support.lcount(prop_1, s_p))
-    }, s_p)
+    })
     let scounted = (fn(x181 : @list.List[(@list.List[@kernel.Term], Int64)]) -> @list.List[(@list.List[@kernel.Term], Int64)] {
       @lib.rev(x181)
     })(@support.sort_on_snd(t183))
     let smax = (fn(x184 : (@list.List[@kernel.Term], Int64)) -> Int64 {
       x184.1
     })(@lib.hd(scounted))
-    let s_p_p = @lib.map(fn(x185 : (@list.List[@kernel.Term], Int64)) -> @list.List[@kernel.Term] {
-      x185.0
-    }, @lib.filter(fn(x188 : (@list.List[@kernel.Term], Int64)) -> Bool {
+    let s_p_p = @lib.filter(fn(x188 : (@list.List[@kernel.Term], Int64)) -> Bool {
       (fn(x186 : Int64) -> Bool {
         (smax == x186)
       })((fn(x187 : (@list.List[@kernel.Term], Int64)) -> Int64 {
         x187.1
       })(x188))
-    }, scounted))
+    }, scounted).map(fn(x185 : (@list.List[@kernel.Term], Int64)) -> @list.List[@kernel.Term] {
+      x185.0
+    })
     if (Int::to_int64(@lib.length(s_p_p)) == 1L) {
       @lib.hd(s_p_p)
     } else {
-      let t191 = @lib.map(fn(x190 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], Int64) raise {
+      let t191 = s_p_p.map(fn(x190 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], Int64) raise {
         let prop_2 = x190
         (prop_2, get_proposal_term_occs(prop_2, phi))
-      }, s_p_p)
+      })
       let soccscounted = (fn(x189 : @list.List[(@list.List[@kernel.Term], Int64)]) -> @list.List[(@list.List[@kernel.Term], Int64)] {
         @lib.rev(x189)
       })(@support.sort_on_snd(t191))
@@ -932,9 +932,9 @@ pub fn generalizecommonsubterms(x193 : @kernel.Term) -> ((@kernel.Term, @list.Li
     raise Failure("")
   } else {
     let s = organizeproposals(props, tm)
-    let t195 = @lib.map(fn(x194 : @kernel.Term) -> @kernel.HolType {
+    let t195 = s.map(fn(x194 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x194)
-    }, s)
+    })
     let newvars = distinct_vars(@kernel.frees(tm), t195)
     let varcomb = @lib.list_combine(newvars, s)
     (@basics.subst(varcomb, tm), varcomb)
@@ -974,22 +974,22 @@ pub fn separate(x196 : @kernel.Term, x197 : @kernel.Term, x198 : @kernel.Term, x
     let (op, args) = @basics.strip_comb(tm)
     let recpos = get_rec_pos_of_fun(op)
     if (allrpos && !((op == @term_syntax.parse_term("(op_eq : (_, _) -> Bool)")))) {
-      @basics.list_mk_comb(op, @lib.map(fn(x205 : (@kernel.Term, Int64)) -> @kernel.Term raise {
+      @basics.list_mk_comb(op, @support.number_list(args).map(fn(x205 : (@kernel.Term, Int64)) -> @kernel.Term raise {
         let (t, i) = x205
         replace(t)(v)(v_p)(((i == recpos) || (recpos == 0L)))
-      }, @support.number_list(args)))
+      }))
     } else {
       if (op == @term_syntax.parse_term("(op_eq : (_, _) -> Bool)")) {
         let t206 = replace(@lib.hd(@lib.tl(args)))(v)(v_p)(true)
         @basics.list_mk_comb(op, @list.List([replace(@lib.hd(args))(v)(v_p)(true), t206]))
       } else {
         if (op == f) {
-          @basics.list_mk_comb(op, @lib.map(fn(x207 : (@kernel.Term, Int64)) -> @kernel.Term raise {
+          @basics.list_mk_comb(op, @support.number_list(args).map(fn(x207 : (@kernel.Term, Int64)) -> @kernel.Term raise {
             let (t_1, i_1) = x207
             replace(t_1)(v)(v_p)((i_1 == recpos))
-          }, @support.number_list(args)))
+          }))
         } else {
-          @basics.list_mk_comb(op, @lib.map((x208 : @kernel.Term) => separate(f, v, v_p, allrpos, x208), args))
+          @basics.list_mk_comb(op, args.map((x208 : @kernel.Term) => separate(f, v, v_p, allrpos, x208)))
         }
       }
     }
@@ -1071,9 +1071,9 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
     }
   }
   let fs = @support.find_bm_terms(is_fun, tm)
-  let dfs = @lib.map(fn(x227 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) {
+  let dfs = fs.map(fn(x227 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) {
     @basics.strip_comb(x227)
-  }, fs)
+  })
   let find_f : ((@kernel.Term, @list.List[@kernel.Term])) -> ((@list.List[(@kernel.Term, @list.List[@kernel.Term])]) -> Bool raise) raise = fn(x228 : (@kernel.Term, @list.List[@kernel.Term])) -> ((@list.List[(@kernel.Term, @list.List[@kernel.Term])]) -> Bool raise) {
     let (op, args) = x228
     fn(x229 : @list.List[(@kernel.Term, @list.List[@kernel.Term])]) -> Bool raise {
@@ -1110,11 +1110,11 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
   if useful_apart_generalization(v_1, v_p, tm, gen) {
     (gen, @list.List([(v_p, v_1)]))
   } else {
-    let pcs = @lib.map(fn(x236 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term {
+    let pcs = dfs.map(fn(x236 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term {
       x236.0
-    }, dfs)
+    })
     let restpcs = @lib.subtract(pcs, @list.List([f]))
-    let recposs = @lib.map(get_rec_pos_of_fun, restpcs)
+    let recposs = restpcs.map(get_rec_pos_of_fun)
     let recpos = try {
       @lib.find(fn(x237 : Int64) -> Bool {
         (0L < x237)
@@ -1260,9 +1260,9 @@ pub fn generalize_heuristic_ext(x256 : @kernel.Term, x257 : Bool) -> ((@list.Lis
         let l = x261
         !@list.List::is_empty(l)
       }, gen_ap_terms.concat(gen_terms))
-      let t263 = @lib.map(fn(x262 : @kernel.Term) -> @kernel.HolType {
+      let t263 = gen_terms.map(fn(x262 : @kernel.Term) -> @kernel.HolType {
         @kernel.type_of(x262)
-      }, gen_terms)
+      })
       let new_vars = distinct_vars(@kernel.frees(tm_p), t263)
       let tm_p_p = @basics.subst(@support.lcombinep(new_vars, gen_terms), tm_p)
       let countercheck = try {

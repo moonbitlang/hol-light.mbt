@@ -23949,25 +23949,19 @@ pub fn general_certify_prime(
       let m = @num.sub_num(n, num_1())
       let pfact = factorizer(m)
       let primes = setify_num(pfact)
-      let ms = @lib.map(
-        fn(x2736 : @num.Num) -> @num.Num raise {
+      let ms = primes.map(fn(x2736 : @num.Num) -> @num.Num raise {
           let d = x2736
           @num.div_num(m, d)
-        },
-        primes,
-      )
+        })
       let a = find_primitive_root(m)(ms)(n)
       Certificate::Primroot_and_factors(
         (
           (n, pfact),
           a,
-          @lib.map(
-            fn(x2737 : @num.Num) -> (@num.Num, Certificate) raise {
+          primes.map(fn(x2737 : @num.Num) -> (@num.Num, Certificate) raise {
               let n_1 = x2737
               (n_1, cert_prime(n_1))
-            },
-            primes,
-          ),
+            }),
         ),
       )
     }
@@ -24183,7 +24177,7 @@ fn step_211() -> Unit raise {
             let t2776 = (@nums.mk_numeral(a), a_tm)
             let t2777 = (@nums.mk_numeral(r), r_tm)
             let t2778 = (@nums.mk_numeral(q), q_tm)
-            let t2779 = (@lists.mk_flist(@lib.map(@nums.mk_numeral, qs)), ps_tm)
+            let t2779 = (@lists.mk_flist(qs.map(@nums.mk_numeral)), ps_tm)
             let th1 = @kernel.inst_rule(
               @list.List([
                 (@nums.mk_numeral(n), n_tm),
@@ -24227,14 +24221,11 @@ fn step_211() -> Unit raise {
             )
             let th7 = @bool.imp_trans(@bool.eq_imp_rule(th6).1, th4)
             let ants = @basics.conjuncts(@equal.lhand(@kernel.concl(th7)))
-            let certs = @lib.map(
-              fn(x2780 : @kernel.Term) -> Certificate raise {
+            let certs = ants.map(fn(x2780 : @kernel.Term) -> Certificate raise {
                 let t = x2780
                 lookup_under_num(@basics.dest_numeral(@kernel.rand(t)), ncerts)
-              },
-              ants,
-            )
-            let ths = @lib.map(check_certificate_1, certs)
+              })
+            let ths = certs.map(check_certificate_1)
             let fth = @bool.mp(th7, @lib.end_itlist(@bool.conj, ths))
             {
               prime_theorem_cache().val = prime_theorem_cache().val.prepend(
@@ -24297,13 +24288,13 @@ fn step_213() -> Unit raise {
     let t2783 = (@nums.mk_numeral(n), n_tm)
     let th1 = @kernel.inst_rule(
       @list.List([
-        (@lists.mk_flist(@lib.map(@nums.mk_numeral, pfact)), ps_tm),
+        (@lists.mk_flist(pfact.map(@nums.mk_numeral)), ps_tm),
         t2783,
       ]),
       pth,
     )
     let th2 = @kernel.trans(th1, start_conv(@kernel.rand(@kernel.concl(th1))))
-    let ths = @lib.map(prove_prime, pfact)
+    let ths = pfact.map(prove_prime)
     let t2784 = @lib.end_itlist(@bool.conj, ths)
     @kernel.eq_mp(@equal.sym(th2), t2784)
   })
@@ -24445,15 +24436,12 @@ fn step_216() -> Unit {
   ) -> @list.List[String] raise {
     let n = x2796
     @lib.uniq(
-      @lib.map(
-        fn(x2797 : @num.Num) -> String { @num.string_of_num(x2797) },
-        @lib.sort(
+      @lib.sort(
           fn(x2798 : @num.Num, x2799 : @num.Num) -> Bool {
             @num.lt_num(x2798, x2799)
           },
           extr(certify_prime(n), @list.List([])),
-        ),
-      ),
+        ).map(fn(x2797 : @num.Num) -> String { @num.string_of_num(x2797) }),
     )
   })
 }
@@ -24527,7 +24515,7 @@ fn step_217() -> Unit raise {
       } else {
         let n = @basics.dest_numeral(tm)
         guided_prove_prime(
-          @lib.map(@num.num_of_string, hints).concat(@list.List([n])),
+          hints.map(@num.num_of_string).concat(@list.List([n])),
         )(n)
       }
     }
@@ -24551,14 +24539,11 @@ pub fn prime_rule(
 /// Library/pocklington.ml:2606
 fn step_218() -> Unit raise {
   ignore(
-    @lib.map(
-      fn(x2812 : Int64) -> @kernel.Thm raise {
+    @lib.range(0L, 50L).map(fn(x2812 : Int64) -> @kernel.Thm raise {
         ((x2811 : @kernel.Term) => @lib.time(prime_test, x2811))(
           @nums.mk_small_numeral(x2812),
         )
-      },
-      @lib.range(0L, 50L),
-    ),
+      }),
   )
 }
 
@@ -24596,16 +24581,13 @@ fn step_223() -> Unit raise {
 /// Library/pocklington.ml:2622
 fn step_224() -> Unit raise {
   ignore(
-    @lib.map(
-      fn(x2814 : Int64) -> @kernel.Thm raise {
+    @list.List([
+        3L, 5L, 7L, 13L, 23L, 43L, 83L, 163L, 317L, 631L, 1259L, 2503L, 4001L,
+      ]).map(fn(x2814 : Int64) -> @kernel.Thm raise {
         ((x2813 : @kernel.Term) => @lib.time(prime_test, x2813))(
           @nums.mk_small_numeral(x2814),
         )
-      },
-      @list.List([
-        3L, 5L, 7L, 13L, 23L, 43L, 83L, 163L, 317L, 631L, 1259L, 2503L, 4001L,
-      ]),
-    ),
+      }),
   )
 }
 

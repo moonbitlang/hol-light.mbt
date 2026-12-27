@@ -68,7 +68,7 @@ pub fn new_test_suite(x9 : Unit) -> ((((String, Bool)) -> Unit raise, (Unit) -> 
   }
   let test_ : (Unit) -> Unit raise = fn(x12 : Unit) -> Unit raise {
     let _ = x12
-    ignore(@lib.map(eval, t.val))
+    ignore(t.val.map(eval))
     ()
   }
   (add_test, test_)
@@ -184,32 +184,32 @@ pub fn local_definition(x16 : String, x17 : @kernel.Term) -> @kernel.Thm raise {
 /// `reduce_local_interface`
 pub fn reduce_local_interface(x22 : String) -> @list.List[Unit] raise {
   let package_name = x22
-  @lib.map(fn(x25 : (String, (String, @kernel.Term))) -> Unit raise {
+  @lib.filter(fn(x26 : (String, (String, @kernel.Term))) -> Bool {
+    let x = x26
+    (x.0 == package_name)
+  }, local_defs().val).map(fn(x25 : (String, (String, @kernel.Term))) -> Unit raise {
     (fn(x23 : (String, @kernel.Term)) -> Unit raise {
       @preterm.reduce_interface(x23.0, x23.1)
     })((fn(x24 : (String, (String, @kernel.Term))) -> (String, @kernel.Term) {
       x24.1
     })(x25))
-  }, @lib.filter(fn(x26 : (String, (String, @kernel.Term))) -> Bool {
-    let x = x26
-    (x.0 == package_name)
-  }, local_defs().val))
+  })
 }
 
 ///|
 /// `mk_local_interface`
 pub fn mk_local_interface(x27 : String) -> @list.List[Unit] raise {
   let package_name = x27
-  @lib.map(fn(x30 : (String, (String, @kernel.Term))) -> Unit raise {
+  @lib.filter(fn(x31 : (String, (String, @kernel.Term))) -> Bool {
+    let x = x31
+    (x.0 == package_name)
+  }, local_defs().val).map(fn(x30 : (String, (String, @kernel.Term))) -> Unit raise {
     (fn(x28 : (String, @kernel.Term)) -> Unit raise {
       add_interface(x28.0, x28.1)
     })((fn(x29 : (String, (String, @kernel.Term))) -> (String, @kernel.Term) {
       x29.1
     })(x30))
-  }, @lib.filter(fn(x31 : (String, (String, @kernel.Term))) -> Bool {
-    let x = x31
-    (x.0 == package_name)
-  }, local_defs().val))
+  })
 }
 
 ///|

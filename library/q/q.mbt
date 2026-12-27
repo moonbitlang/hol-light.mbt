@@ -31,14 +31,11 @@ pub fn[TA, TB] context_common(
   let x = x9
   let vs = @kernel.freesl(hs.prepend(c))
   f(
-    @lib.map(
-      fn(x10 : @kernel.Term) -> (String, @preterm.Pretype) {
+    vs.map(fn(x10 : @kernel.Term) -> (String, @preterm.Pretype) {
         let x_1 = x10
         let t11 = @preterm.pretype_of_type(@kernel.type_of(x_1))
         (@printer.name_of(x_1), t11)
-      },
-      vs,
-    ),
+      }),
   )(x)
 }
 
@@ -54,14 +51,11 @@ pub fn[TA, TB] context_tac(
   let (asms, c) as g = x13
   context_common(
     ttac,
-    @lib.map(
-      fn(x16 : (TB, @kernel.Thm)) -> @kernel.Term {
+    asms.map(fn(x16 : (TB, @kernel.Thm)) -> @kernel.Term {
         (fn(x14 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x14) })(
           (fn(x15 : (TB, @kernel.Thm)) -> @kernel.Thm { x15.1 })(x16),
         )
-      },
-      asms,
-    ),
+      }),
     c,
     g,
   )
@@ -96,12 +90,9 @@ pub fn[TA, TB] parses_in_context(
       ) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise {
         let env = x23
         ttac(
-          @lib.map(
-            fn(x27 : String) -> @kernel.Term raise {
+          ss.map(fn(x27 : String) -> @kernel.Term raise {
               @term_syntax.parse_term_in_context(env, x27)
-            },
-            ss,
-          ),
+            }),
         )
       },
       x28,
@@ -805,8 +796,9 @@ pub fn real_ring(x : String) -> @kernel.Thm raise {
 /// REAL_ARITH, REAL_FIELD, REAL_RING
 fn step_7() -> Unit raise {
   match
-    @lib.map(
-      fn(
+    @list.List([
+        @calc_rat.real_arith, @calc_rat.real_field, @calc_rat.real_ring,
+      ]).map(fn(
         x107 : (@kernel.Term) -> @kernel.Thm raise,
       ) -> ((String) -> @kernel.Thm raise) {
         fn(x108 : String) -> @kernel.Thm raise {
@@ -814,11 +806,7 @@ fn step_7() -> Unit raise {
             x105(@term_syntax.parse_term(x106))
           })(x107, x108)
         }
-      },
-      @list.List([
-        @calc_rat.real_arith, @calc_rat.real_field, @calc_rat.real_ring,
-      ]),
-    ) {
+      }) {
     More(real_arith, tail=More(real_field, tail=More(real_ring, tail=Empty))) => {
       real_arith_c.set(real_arith)
       real_field_c.set(real_field)
@@ -855,8 +843,7 @@ pub fn num_ring(x : String) -> @kernel.Thm raise {
 /// ARITH_RULE, NUM_RING
 fn step_8() -> Unit raise {
   match
-    @lib.map(
-      fn(
+    @list.List([@int.arith_rule, @grobner.num_ring]).map(fn(
         x111 : (@kernel.Term) -> @kernel.Thm raise,
       ) -> ((String) -> @kernel.Thm raise) {
         fn(x112 : String) -> @kernel.Thm raise {
@@ -864,9 +851,7 @@ fn step_8() -> Unit raise {
             x109(@term_syntax.parse_term(x110))
           })(x111, x112)
         }
-      },
-      @list.List([@int.arith_rule, @grobner.num_ring]),
-    ) {
+      }) {
     More(arith_rule, tail=More(num_ring, tail=Empty)) => {
       arith_rule_c.set(arith_rule)
       num_ring_c.set(num_ring)

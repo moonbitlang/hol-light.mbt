@@ -188,14 +188,14 @@ fn step_5() -> Unit {
   }
   let renumber : (Int64) -> ((@list.List[Int64]) -> @list.List[Int64] raise) raise = fn(x29 : Int64) -> ((@list.List[Int64]) -> @list.List[Int64] raise) {
     let i_1 = x29
-    (x32 : @list.List[Int64]) => @lib.map(fn(x31 : Int64) -> Int64 {
+    (x32 : @list.List[Int64]) => x32.map(fn(x31 : Int64) -> Int64 {
       let j = x31
       if (j <= i_1) {
         j
       } else {
         (j - 1L)
       }
-    }, x32)
+    })
   }
   fn popl_tac_rec(x33 : @list.List[Int64]) -> @tactics.Tactic raise {
     match x33 {
@@ -224,14 +224,14 @@ pub fn undisch_list(x : @list.List[Int64]) -> @tactics.Tactic raise {
 fn step_6() -> Unit {
   let renumber : (Int64) -> ((@list.List[Int64]) -> @list.List[Int64] raise) raise = fn(x37 : Int64) -> ((@list.List[Int64]) -> @list.List[Int64] raise) {
     let i = x37
-    (x40 : @list.List[Int64]) => @lib.map(fn(x39 : Int64) -> Int64 {
+    (x40 : @list.List[Int64]) => x40.map(fn(x39 : Int64) -> Int64 {
       let j = x39
       if (j <= i) {
         j
       } else {
         (j - 1L)
       }
-    }, x40)
+    })
   }
   fn undisch_list_rec(x41 : @list.List[Int64]) -> @tactics.Tactic raise {
     match x41 {
@@ -282,10 +282,10 @@ pub fn h_ruler(x51 : (@list.List[@kernel.Thm]) -> ((@kernel.Thm) -> @kernel.Thm 
   let gthl = x52
   let gthm = x53
   let (_, _) as g = x54
-  let thl = @lib.map(fn(x55 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise) -> @kernel.Thm raise {
+  let thl = gthl.map(fn(x55 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise) -> @kernel.Thm raise {
     let x = x55
     x(g)
-  }, gthl)
+  })
   let t56 = gthm(g)
   let th = rule(thl)(t56)
   @tactics.assume_tac(th)(g)
@@ -298,10 +298,10 @@ pub fn h_rule_list(x57 : (@list.List[@kernel.Thm]) -> ((@kernel.Thm) -> @kernel.
   let gthl = x58
   let gthm = x59
   let g = x60
-  let thl = @lib.map(fn(x61 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise) -> @kernel.Thm raise {
+  let thl = gthl.map(fn(x61 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise) -> @kernel.Thm raise {
     let x = x61
     x(g)
-  }, gthl)
+  })
   let t62 = gthm(g)
   rule(thl)(t62)
 }

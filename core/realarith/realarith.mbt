@@ -862,7 +862,7 @@ fn step_30() -> Unit raise {
         @kernel.trans(th_3, @equal.land_conv(poly_conv)(t108))
       }
     }
-    match @lib.map(real_ineq_conv, @bool.conjuncts_rule(pth)) {
+    match @bool.conjuncts_rule(pth).map(real_ineq_conv) {
       More(
         real_lt_conv,
         tail=More(
@@ -1550,13 +1550,10 @@ fn step_31() -> Unit raise {
                       let (_, j) = x196
                       i < j
                     },
-                    @lib.map(
-                      fn(x197 : @kernel.Term) -> (@kernel.Term, Int64) raise {
+                    vars.map(fn(x197 : @kernel.Term) -> (@kernel.Term, Int64) raise {
                         let v_1 = x197
                         (v_1, blowup(v_1))
-                      },
-                      vars,
-                    ),
+                      }),
                   ),
                 ).0
               let addup : (
@@ -1890,9 +1887,9 @@ fn step_31() -> Unit raise {
                   (linear_add(e_p)(t_p), t241)
                 }
               }
-              let t242 = @lib.map(xform, lts_1)
-              let t243 = @lib.map(xform, les_1)
-              linear_eqs(@lib.map(xform, es), t243, t242)
+              let t242 = lts_1.map(xform)
+              let t243 = les_1.map(xform)
+              linear_eqs(es.map(xform), t243, t242)
             }
         }
       e => raise e
@@ -2036,8 +2033,7 @@ fn step_31() -> Unit raise {
       ),
     ) => {
       let (eq_1, le_1, lt_1) = x259
-      let eq_pols = @lib.map(
-        fn(x262 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
+      let eq_pols = eq_1.map(fn(x262 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
           (fn(x260 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
             lin_of_hol_1(@equal.lhand(x260))
           })(
@@ -2045,11 +2041,8 @@ fn step_31() -> Unit raise {
               @kernel.concl(x261)
             })(x262),
           )
-        },
-        eq_1,
-      )
-      let le_pols = @lib.map(
-        fn(x265 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
+        })
+      let le_pols = le_1.map(fn(x265 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
           (fn(x263 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
             lin_of_hol_1(@equal.lhand(x263))
           })(
@@ -2057,11 +2050,8 @@ fn step_31() -> Unit raise {
               @kernel.concl(x264)
             })(x265),
           )
-        },
-        le_1,
-      )
-      let lt_pols = @lib.map(
-        fn(x268 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
+        })
+      let lt_pols = lt_1.map(fn(x268 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
           (fn(x266 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
             lin_of_hol_1(@equal.lhand(x266))
           })(
@@ -2069,9 +2059,7 @@ fn step_31() -> Unit raise {
               @kernel.concl(x267)
             })(x268),
           )
-        },
-        lt_1,
-      )
+        })
       let all_aliens = @lib.filter(
         is_alien,
         @lib.itlist(
@@ -2101,44 +2089,32 @@ fn step_31() -> Unit raise {
       )
       let (suc_aliens, aliens) = @lib.partition(is_suc_alien, all_aliens)
       let le_pols_p = le_pols.concat(
-        @lib.map(
-          fn(x274 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
+        aliens.map(fn(x274 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
             let v_3 = x274
             @lib.single(v_3, @num.num_of_int64(1L))
-          },
-          aliens,
-        ),
+          }),
       )
       let lt_pols_p = lt_pols.concat(
-        @lib.map(
-          fn(x275 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
+        suc_aliens.map(fn(x275 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
             let v_4 = x275
             @lib.single(v_4, @num.num_of_int64(1L))
-          },
-          suc_aliens,
-        ),
+          }),
       )
       let (_, proof) = linear_prover((eq_pols, le_pols_p, lt_pols_p))
       let le_p = le_1.concat(
-        @lib.map(
-          fn(x276 : @kernel.Term) -> @kernel.Thm raise {
+        aliens.map(fn(x276 : @kernel.Term) -> @kernel.Thm raise {
             let a = x276
             @kernel.inst_rule(@list.List([(@kernel.rand(a), n_tm)]), pth)
-          },
-          aliens,
-        ),
+          }),
       )
       let lt_p = lt_1.concat(
-        @lib.map(
-          fn(x277 : @kernel.Term) -> @kernel.Thm raise {
+        suc_aliens.map(fn(x277 : @kernel.Term) -> @kernel.Thm raise {
             let a_1 = x277
             @kernel.inst_rule(
               @list.List([(dest_suc_alien(a_1), n_tm)]),
               pth_suc,
             )
-          },
-          suc_aliens,
-        ),
+          }),
       )
       translator((eq_1, le_p, lt_p))(proof)
     }

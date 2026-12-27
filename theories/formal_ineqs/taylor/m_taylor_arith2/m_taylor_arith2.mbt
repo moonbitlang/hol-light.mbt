@@ -6,10 +6,10 @@ pub fn mk_vars(x1 : Int64, x2 : String, x3 : @kernel.HolType) -> @list.List[@ker
   let n = x1
   let name = x2
   let ty = x3
-  @lib.map(fn(x4 : Int64) -> @kernel.Term {
+  @lib.range(1L, n).map(fn(x4 : Int64) -> @kernel.Term {
     let i = x4
     @kernel.mk_var((name + Int64::to_string(i)), ty)
-  }, @lib.range(1L, n))
+  })
 }
 
 ///|
@@ -55,17 +55,17 @@ pub fn gen_taylor_arith_thm(x13 : @kernel.Thm, x14 : (@kernel.Thm) -> @kernel.Th
   })(arith_th))
   let pty = @term_syntax.parse_type("(Real, Real)")
   let dfs = mk_vars(n, "df", pty)
-  let ddfs_p = @lib.map(fn(x24 : Int64) -> @list.List[@kernel.Term] raise {
+  let ddfs_p = @lib.range(1L, n).map(fn(x24 : Int64) -> @list.List[@kernel.Term] raise {
     let i = x24
-    @lib.map(fn(x25 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i).map(fn(x25 : Int64) -> @kernel.Term raise {
       let j = x25
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i))
-  }, @lib.range(1L, n))
-  let ddfs = @lib.map(fn(x26 : @list.List[@kernel.Term]) -> @kernel.Term raise {
+    })
+  })
+  let ddfs = ddfs_p.map(fn(x26 : @list.List[@kernel.Term]) -> @kernel.Term raise {
     let list = x26
     @lists.mk_list(list, pty)
-  }, ddfs_p)
+  })
   let d_bounds_list = @lists.mk_list(dfs, pty)
   let dd_bounds_list = @lists.mk_list(ddfs, @kernel.type_of(@lib.hd(ddfs)))
   let th1 = @kernel.inst_rule(@list.List([(d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_bounds_list, @misc_vars.dd_bounds_list_var())]), th0)
@@ -520,8 +520,8 @@ pub fn eval_m_taylor_add2(x91 : Int64, x92 : Int64, x93 : Int64, x94 : @kernel.T
   let bounds_tm = @kernel.rand((fn(x98 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x98)
   })(bounds_th))
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df1_th))
-  let df2_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df2_th))
+  let df1_ths = all_n_components2(n, df1_th).map(@misc_functions.my_beta_rule)
+  let df2_ths = all_n_components2(n, df2_th).map(@misc_functions.my_beta_rule)
   let df_ths = @lib.map2((x99 : @kernel.Thm, x100 : @kernel.Thm) => @arith_float.float_interval_add(p_lin, x99, x100), df1_ths, df2_ths)
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1_p = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
@@ -530,7 +530,7 @@ pub fn eval_m_taylor_add2(x91 : Int64, x92 : Int64, x93 : Int64, x94 : @kernel.T
     let i = x101
     (fn(x106 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x105 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x103 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x103))(((x104 : @kernel.Thm) => all_n_components2(i, x104))(x105))
+        ((x103 : @list.List[@kernel.Thm]) => x103.map(@misc_functions.my_beta_rule))(((x104 : @kernel.Thm) => all_n_components2(i, x104))(x105))
       })(@misc_functions.my_beta_rule(x106))
     })(x102)
   }, @lib.range(1L, n), dd1_p)
@@ -538,7 +538,7 @@ pub fn eval_m_taylor_add2(x91 : Int64, x92 : Int64, x93 : Int64, x94 : @kernel.T
     let i_1 = x107
     (fn(x112 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x111 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x109 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x109))(((x110 : @kernel.Thm) => all_n_components2(i_1, x110))(x111))
+        ((x109 : @list.List[@kernel.Thm]) => x109.map(@misc_functions.my_beta_rule))(((x110 : @kernel.Thm) => all_n_components2(i_1, x110))(x111))
       })(@misc_functions.my_beta_rule(x112))
     })(x108)
   }, @lib.range(1L, n), dd2_p)
@@ -547,27 +547,27 @@ pub fn eval_m_taylor_add2(x91 : Int64, x92 : Int64, x93 : Int64, x94 : @kernel.T
   let dd_th = (fn(x118 : @kernel.Thm) -> @kernel.Thm raise {
     ((x117 : @kernel.Thm) => @bool.gen(x_var, x117))(@bool.disch_all(x118))
   })(((x119 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x119))(t120))
-  let df_vars = @lib.map(fn(x121 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x121 : Int64) -> @kernel.Term raise {
     let i_2 = x121
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x122 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x122 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x122
-    @lib.map(fn(x123 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x123 : Int64) -> @kernel.Term raise {
       let j = x123
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x125 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x125 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x124 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x124)
     })(x125))
-  }, df_ths)
-  let dds = @lib.map((x128 : @list.List[@kernel.Thm]) => @lib.map(fn(x127 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths.map((x128 : @list.List[@kernel.Thm]) => x128.map(fn(x127 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x126 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x126)
     })(x127))
-  }, x128), dd_ths)
+  }))
   let t129 = @lib.flat(dd_vars)
   let t130 = @lib.zip(@lib.flat(dds), t129)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t130)
@@ -617,8 +617,8 @@ pub fn eval_m_taylor_sub2(x144 : Int64, x145 : Int64, x146 : Int64, x147 : @kern
   let bounds_tm = @kernel.rand((fn(x151 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x151)
   })(bounds_th))
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df1_th))
-  let df2_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df2_th))
+  let df1_ths = all_n_components2(n, df1_th).map(@misc_functions.my_beta_rule)
+  let df2_ths = all_n_components2(n, df2_th).map(@misc_functions.my_beta_rule)
   let df_ths = @lib.map2((x152 : @kernel.Thm, x153 : @kernel.Thm) => @arith_float.float_interval_sub(p_lin, x152, x153), df1_ths, df2_ths)
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1_p = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
@@ -627,7 +627,7 @@ pub fn eval_m_taylor_sub2(x144 : Int64, x145 : Int64, x146 : Int64, x147 : @kern
     let i = x154
     (fn(x159 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x158 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x156 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x156))(((x157 : @kernel.Thm) => all_n_components2(i, x157))(x158))
+        ((x156 : @list.List[@kernel.Thm]) => x156.map(@misc_functions.my_beta_rule))(((x157 : @kernel.Thm) => all_n_components2(i, x157))(x158))
       })(@misc_functions.my_beta_rule(x159))
     })(x155)
   }, @lib.range(1L, n), dd1_p)
@@ -635,7 +635,7 @@ pub fn eval_m_taylor_sub2(x144 : Int64, x145 : Int64, x146 : Int64, x147 : @kern
     let i_1 = x160
     (fn(x165 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x164 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x162 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x162))(((x163 : @kernel.Thm) => all_n_components2(i_1, x163))(x164))
+        ((x162 : @list.List[@kernel.Thm]) => x162.map(@misc_functions.my_beta_rule))(((x163 : @kernel.Thm) => all_n_components2(i_1, x163))(x164))
       })(@misc_functions.my_beta_rule(x165))
     })(x161)
   }, @lib.range(1L, n), dd2_p)
@@ -644,27 +644,27 @@ pub fn eval_m_taylor_sub2(x144 : Int64, x145 : Int64, x146 : Int64, x147 : @kern
   let dd_th = (fn(x171 : @kernel.Thm) -> @kernel.Thm raise {
     ((x170 : @kernel.Thm) => @bool.gen(x_var, x170))(@bool.disch_all(x171))
   })(((x172 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x172))(t173))
-  let df_vars = @lib.map(fn(x174 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x174 : Int64) -> @kernel.Term raise {
     let i_2 = x174
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x175 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x175 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x175
-    @lib.map(fn(x176 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x176 : Int64) -> @kernel.Term raise {
       let j = x176
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x178 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x178 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x177 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x177)
     })(x178))
-  }, df_ths)
-  let dds = @lib.map((x181 : @list.List[@kernel.Thm]) => @lib.map(fn(x180 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths.map((x181 : @list.List[@kernel.Thm]) => x181.map(fn(x180 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x179 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x179)
     })(x180))
-  }, x181), dd_ths)
+  }))
   let t182 = @lib.flat(dd_vars)
   let t183 = @lib.zip(@lib.flat(dds), t182)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t183)
@@ -717,8 +717,8 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
   let bounds_tm = @kernel.rand((fn(x206 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x206)
   })(bounds_th))
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df1_th))
-  let df2_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df2_th))
+  let df1_ths = all_n_components2(n, df1_th).map(@misc_functions.my_beta_rule)
+  let df2_ths = all_n_components2(n, df2_th).map(@misc_functions.my_beta_rule)
   let (op_star, op_plus) = (@arith_float.float_interval_mul(p_lin), fn(x209 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x210 : @kernel.Thm) -> @kernel.Thm raise {
       ((x207 : @kernel.Thm, x208 : @kernel.Thm) => @arith_float.float_interval_add(p_lin, x207, x208))(x209, x210)
@@ -731,14 +731,14 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
     op_plus(op_star(d1)(bounds2_th))(t213)
   }, df1_ths, df2_ths)
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
-  let d1_bounds = @lib.map(fn(x214 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x214 : Int64) -> @kernel.Thm raise {
     let i = x214
     undisch(@m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th))
-  }, @lib.range(1L, n))
-  let d2_bounds = @lib.map(fn(x215 : Int64) -> @kernel.Thm raise {
+  })
+  let d2_bounds = @lib.range(1L, n).map(fn(x215 : Int64) -> @kernel.Thm raise {
     let i_1 = x215
     undisch(@m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor2_th))
-  }, @lib.range(1L, n))
+  })
   let f1_bound = undisch(@m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th))
   let f2_bound = undisch(@m_taylor.eval_m_taylor_bound(n)(p_second)(taylor2_th))
   let ns = @lib.range(1L, n)
@@ -748,7 +748,7 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
     let i_2 = x216
     (fn(x221 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x220 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x218 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x218))(((x219 : @kernel.Thm) => all_n_components2(i_2, x219))(x220))
+        ((x218 : @list.List[@kernel.Thm]) => x218.map(@misc_functions.my_beta_rule))(((x219 : @kernel.Thm) => all_n_components2(i_2, x219))(x220))
       })(@misc_functions.my_beta_rule(x221))
     })(x217)
   }, ns, dd1_p)
@@ -756,7 +756,7 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
     let i_3 = x222
     (fn(x227 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x226 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x224 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x224))(((x225 : @kernel.Thm) => all_n_components2(i_3, x225))(x226))
+        ((x224 : @list.List[@kernel.Thm]) => x224.map(@misc_functions.my_beta_rule))(((x225 : @kernel.Thm) => all_n_components2(i_3, x225))(x226))
       })(@misc_functions.my_beta_rule(x227))
     })(x223)
   }, ns, dd2_p)
@@ -786,27 +786,27 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
   let dd_th = (fn(x241 : @kernel.Thm) -> @kernel.Thm raise {
     ((x240 : @kernel.Thm) => @bool.gen(x_var, x240))(@bool.disch_all(x241))
   })(((x242 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x242))(t243))
-  let df_vars = @lib.map(fn(x244 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x244 : Int64) -> @kernel.Term raise {
     let i_5 = x244
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_5))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x245 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x245 : Int64) -> @list.List[@kernel.Term] raise {
     let i_6 = x245
-    @lib.map(fn(x246 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_6).map(fn(x246 : Int64) -> @kernel.Term raise {
       let j_1 = x246
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_6)), @lib.int64_to_int(j_1))
-    }, @lib.range(1L, i_6))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x248 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x248 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x247 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x247)
     })(x248))
-  }, df_ths)
-  let dds = @lib.map((x251 : @list.List[@kernel.Thm]) => @lib.map(fn(x250 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths.map((x251 : @list.List[@kernel.Thm]) => x251.map(fn(x250 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x249 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x249)
     })(x250))
-  }, x251), dd_ths)
+  }))
   let t252 = @lib.flat(dd_vars)
   let t253 = @lib.zip(@lib.flat(dds), t252)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t253)
@@ -848,44 +848,44 @@ pub fn eval_m_taylor_neg2_raw(x267 : Bool, x268 : Int64, x269 : @kernel.Thm) -> 
   let bounds_tm = @kernel.rand((fn(x271 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x271)
   })(bounds_th))
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df1_th))
-  let df_ths = @lib.map(@arith_float.float_interval_neg_v1, df1_ths)
+  let df1_ths = all_n_components2(n, df1_th).map(@misc_functions.my_beta_rule)
+  let df_ths = df1_ths.map(@arith_float.float_interval_neg_v1)
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1_p = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd1 = @lib.map2(fn(x272 : Int64, x273 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x272
     (fn(x277 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x276 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x274 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x274))(((x275 : @kernel.Thm) => all_n_components2(i, x275))(x276))
+        ((x274 : @list.List[@kernel.Thm]) => x274.map(@misc_functions.my_beta_rule))(((x275 : @kernel.Thm) => all_n_components2(i, x275))(x276))
       })(@misc_functions.my_beta_rule(x277))
     })(x273)
   }, @lib.range(1L, n), dd1_p)
-  let dd_ths = @lib.map((x278 : @list.List[@kernel.Thm]) => @lib.map(@arith_float.float_interval_neg_v1, x278), dd1)
+  let dd_ths = dd1.map((x278 : @list.List[@kernel.Thm]) => x278.map(@arith_float.float_interval_neg_v1))
   let t282 = @lib.flat(dd_ths)
   let dd_th = (fn(x280 : @kernel.Thm) -> @kernel.Thm raise {
     ((x279 : @kernel.Thm) => @bool.gen(x_var, x279))(@bool.disch_all(x280))
   })(((x281 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x281))(t282))
-  let df_vars = @lib.map(fn(x283 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x283 : Int64) -> @kernel.Term raise {
     let i_1 = x283
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_1))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x284 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x284 : Int64) -> @list.List[@kernel.Term] raise {
     let i_2 = x284
-    @lib.map(fn(x285 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_2).map(fn(x285 : Int64) -> @kernel.Term raise {
       let j = x285
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_2)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_2))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x287 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x287 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x286 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x286)
     })(x287))
-  }, df_ths)
-  let dds = @lib.map((x290 : @list.List[@kernel.Thm]) => @lib.map(fn(x289 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths.map((x290 : @list.List[@kernel.Thm]) => x290.map(fn(x289 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x288 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x288)
     })(x289))
-  }, x290), dd_ths)
+  }))
   let t291 = @lib.flat(dd_vars)
   let t292 = @lib.zip(@lib.flat(dds), t291)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t292)
@@ -1019,27 +1019,27 @@ pub fn eval_m_taylor_inv2(x329 : Int64, x330 : Int64, x331 : Int64, x332 : @kern
   let (neg, inv, op_star) = (@arith_float.float_interval_neg_v1, @more_float.float_interval_inv(p_lin), t338)
   let u_bounds = neg(inv(op_star(bounds1_th)(bounds1_th)))
   let df1_ths_p = all_n_components2(n, df1_th)
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
+  let df1_ths = df1_ths_p.map(@misc_functions.my_beta_rule)
   let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let df_ths = @lib.map(fn(x339 : @kernel.Thm) -> @kernel.Thm raise {
+  let df_ths = df1_ths.map(fn(x339 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x339
     op_star_1(u_bounds)(th1)
-  }, df1_ths)
+  })
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1 = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd_ths = @lib.map2(fn(x340 : Int64, x341 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x340
     (fn(x345 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x344 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x342 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x342))(((x343 : @kernel.Thm) => all_n_components2(i, x343))(x344))
+        ((x342 : @list.List[@kernel.Thm]) => x342.map(@misc_functions.my_beta_rule))(((x343 : @kernel.Thm) => all_n_components2(i, x343))(x344))
       })(@misc_functions.my_beta_rule(x345))
     })(x341)
   }, @lib.range(1L, n), dd1)
-  let d1_bounds = @lib.map(fn(x346 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x346 : Int64) -> @kernel.Thm raise {
     let i_1 = x346
     let th0 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor1_th)
     undisch(th0)
-  }, @lib.range(1L, n))
+  })
   let t347 = @arith_float.float_interval_mul(p_second)
   let (inv_1, op_star_2) = (@more_float.float_interval_inv(p_second), t347)
   let ff = op_star_2(f1_bound)(f1_bound)
@@ -1067,27 +1067,27 @@ pub fn eval_m_taylor_inv2(x329 : Int64, x330 : Int64, x331 : Int64, x332 : @kern
   let dd_th = (fn(x360 : @kernel.Thm) -> @kernel.Thm raise {
     ((x359 : @kernel.Thm) => @bool.gen(x_var, x359))(@bool.disch_all(x360))
   })(((x361 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x361))(t362))
-  let df_vars = @lib.map(fn(x363 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x363 : Int64) -> @kernel.Term raise {
     let i_2 = x363
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x364 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x364 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x364
-    @lib.map(fn(x365 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x365 : Int64) -> @kernel.Term raise {
       let j = x365
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x367 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x367 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x366 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x366)
     })(x367))
-  }, df_ths)
-  let dds = @lib.map((x370 : @list.List[@kernel.Thm]) => @lib.map(fn(x369 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths_1.map((x370 : @list.List[@kernel.Thm]) => x370.map(fn(x369 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x368 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x368)
     })(x369))
-  }, x370), dd_ths_1)
+  }))
   let t371 = @lib.flat(dd_vars)
   let t372 = @lib.zip(@lib.flat(dds), t371)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t372)
@@ -1145,27 +1145,27 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
   let (inv, op_star) = (@more_float.float_interval_inv(p_lin), t397)
   let u_bounds = inv(op_star(@more_float.thm("two_interval"))(bounds_th))
   let df1_ths_p = all_n_components2(n, df1_th)
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
+  let df1_ths = df1_ths_p.map(@misc_functions.my_beta_rule)
   let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let df_ths = @lib.map(fn(x398 : @kernel.Thm) -> @kernel.Thm raise {
+  let df_ths = df1_ths.map(fn(x398 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x398
     op_star_1(u_bounds)(th1)
-  }, df1_ths)
+  })
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1 = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd_ths = @lib.map2(fn(x399 : Int64, x400 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x399
     (fn(x404 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x403 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x401 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x401))(((x402 : @kernel.Thm) => all_n_components2(i, x402))(x403))
+        ((x401 : @list.List[@kernel.Thm]) => x401.map(@misc_functions.my_beta_rule))(((x402 : @kernel.Thm) => all_n_components2(i, x402))(x403))
       })(@misc_functions.my_beta_rule(x404))
     })(x400)
   }, @lib.range(1L, n), dd1)
-  let d1_bounds = @lib.map(fn(x405 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x405 : Int64) -> @kernel.Thm raise {
     let i_1 = x405
     let th0 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor1_th)
     undisch(th0)
-  }, @lib.range(1L, n))
+  })
   let t407 = @arith_float.float_interval_mul(p_second)
   let (neg, sqrt, inv_1, op_star_2) = (@arith_float.float_interval_neg_v1, (x406 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_second, x406), @more_float.float_interval_inv(p_second), t407)
   let t408 = sqrt(f1_bound)
@@ -1194,27 +1194,27 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
   let dd_th = (fn(x421 : @kernel.Thm) -> @kernel.Thm raise {
     ((x420 : @kernel.Thm) => @bool.gen(x_var, x420))(@bool.disch_all(x421))
   })(((x422 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x422))(t423))
-  let df_vars = @lib.map(fn(x424 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x424 : Int64) -> @kernel.Term raise {
     let i_2 = x424
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x425 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x425 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x425
-    @lib.map(fn(x426 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x426 : Int64) -> @kernel.Term raise {
       let j = x426
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x428 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x428 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x427 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x427)
     })(x428))
-  }, df_ths)
-  let dds = @lib.map((x431 : @list.List[@kernel.Thm]) => @lib.map(fn(x430 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths_1.map((x431 : @list.List[@kernel.Thm]) => x431.map(fn(x430 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x429 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x429)
     })(x430))
-  }, x431), dd_ths_1)
+  }))
   let t432 = @lib.flat(dd_vars)
   let t433 = @lib.zip(@lib.flat(dds), t432)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t433)
@@ -1270,27 +1270,27 @@ pub fn eval_m_taylor_exp2(x449 : Int64, x450 : Int64, x451 : Int64, x452 : @kern
   let exp : (@kernel.Thm) -> @kernel.Thm raise = (x458 : @kernel.Thm) => @exp_eval.float_interval_exp(p_lin, x458)
   let u_bounds = exp(bounds1_th)
   let df1_ths_p = all_n_components2(n, df1_th)
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
+  let df1_ths = df1_ths_p.map(@misc_functions.my_beta_rule)
   let op_star : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let df_ths = @lib.map(fn(x459 : @kernel.Thm) -> @kernel.Thm raise {
+  let df_ths = df1_ths.map(fn(x459 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x459
     op_star(u_bounds)(th1)
-  }, df1_ths)
+  })
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1 = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd_ths = @lib.map2(fn(x460 : Int64, x461 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x460
     (fn(x465 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x464 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x462 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x462))(((x463 : @kernel.Thm) => all_n_components2(i, x463))(x464))
+        ((x462 : @list.List[@kernel.Thm]) => x462.map(@misc_functions.my_beta_rule))(((x463 : @kernel.Thm) => all_n_components2(i, x463))(x464))
       })(@misc_functions.my_beta_rule(x465))
     })(x461)
   }, @lib.range(1L, n), dd1)
-  let d1_bounds = @lib.map(fn(x466 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x466 : Int64) -> @kernel.Thm raise {
     let i_1 = x466
     let th0 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor1_th)
     undisch(th0)
-  }, @lib.range(1L, n))
+  })
   let exp_1 : (@kernel.Thm) -> @kernel.Thm raise = (x467 : @kernel.Thm) => @exp_eval.float_interval_exp(p_second, x467)
   let exp_f = exp_1(f1_bound)
   let (d1_th0, d2_th0) = (exp_f, exp_f)
@@ -1315,27 +1315,27 @@ pub fn eval_m_taylor_exp2(x449 : Int64, x450 : Int64, x451 : Int64, x452 : @kern
   let dd_th = (fn(x478 : @kernel.Thm) -> @kernel.Thm raise {
     ((x477 : @kernel.Thm) => @bool.gen(x_var, x477))(@bool.disch_all(x478))
   })(((x479 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x479))(t480))
-  let df_vars = @lib.map(fn(x481 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x481 : Int64) -> @kernel.Term raise {
     let i_2 = x481
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x482 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x482 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x482
-    @lib.map(fn(x483 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x483 : Int64) -> @kernel.Term raise {
       let j = x483
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x485 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x485 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x484 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x484)
     })(x485))
-  }, df_ths)
-  let dds = @lib.map((x488 : @list.List[@kernel.Thm]) => @lib.map(fn(x487 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths_1.map((x488 : @list.List[@kernel.Thm]) => x488.map(fn(x487 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x486 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x486)
     })(x487))
-  }, x488), dd_ths_1)
+  }))
   let t489 = @lib.flat(dd_vars)
   let t490 = @lib.zip(@lib.flat(dds), t489)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t490)
@@ -1390,27 +1390,27 @@ pub fn eval_m_taylor_log2(x504 : Int64, x505 : Int64, x506 : Int64, x507 : @kern
   let inv : (@kernel.Thm) -> @kernel.Thm raise = @more_float.float_interval_inv(p_lin)
   let u_bounds = inv(bounds1_th)
   let df1_ths_p = all_n_components2(n, df1_th)
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
+  let df1_ths = df1_ths_p.map(@misc_functions.my_beta_rule)
   let op_star : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let df_ths = @lib.map(fn(x513 : @kernel.Thm) -> @kernel.Thm raise {
+  let df_ths = df1_ths.map(fn(x513 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x513
     op_star(u_bounds)(th1)
-  }, df1_ths)
+  })
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1 = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd_ths = @lib.map2(fn(x514 : Int64, x515 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x514
     (fn(x519 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x518 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x516 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x516))(((x517 : @kernel.Thm) => all_n_components2(i, x517))(x518))
+        ((x516 : @list.List[@kernel.Thm]) => x516.map(@misc_functions.my_beta_rule))(((x517 : @kernel.Thm) => all_n_components2(i, x517))(x518))
       })(@misc_functions.my_beta_rule(x519))
     })(x515)
   }, @lib.range(1L, n), dd1)
-  let d1_bounds = @lib.map(fn(x520 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x520 : Int64) -> @kernel.Thm raise {
     let i_1 = x520
     let th0 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor1_th)
     undisch(th0)
-  }, @lib.range(1L, n))
+  })
   let (neg, pow2, inv_1) = (@arith_float.float_interval_neg_v1, (x521 : @kernel.Thm) => @float_pow.float_interval_pow(p_second, 2L, x521), @more_float.float_interval_inv(p_second))
   let inv_f = inv_1(f1_bound)
   let (d1_th0, d2_th0) = (inv_f, neg(pow2(inv_f)))
@@ -1435,27 +1435,27 @@ pub fn eval_m_taylor_log2(x504 : Int64, x505 : Int64, x506 : Int64, x507 : @kern
   let dd_th = (fn(x532 : @kernel.Thm) -> @kernel.Thm raise {
     ((x531 : @kernel.Thm) => @bool.gen(x_var, x531))(@bool.disch_all(x532))
   })(((x533 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x533))(t534))
-  let df_vars = @lib.map(fn(x535 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x535 : Int64) -> @kernel.Term raise {
     let i_2 = x535
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x536 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x536 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x536
-    @lib.map(fn(x537 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x537 : Int64) -> @kernel.Term raise {
       let j = x537
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x539 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x539 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x538 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x538)
     })(x539))
-  }, df_ths)
-  let dds = @lib.map((x542 : @list.List[@kernel.Thm]) => @lib.map(fn(x541 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths_1.map((x542 : @list.List[@kernel.Thm]) => x542.map(fn(x541 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x540 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x540)
     })(x541))
-  }, x542), dd_ths_1)
+  }))
   let t543 = @lib.flat(dd_vars)
   let t544 = @lib.zip(@lib.flat(dds), t543)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t544)
@@ -1517,27 +1517,27 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
   let t574 = op_star(bounds1_th)(bounds1_th)
   let u_bounds = inv(op_plus(@more_float.thm("one_interval"))(t574))
   let df1_ths_p = all_n_components2(n, df1_th)
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
+  let df1_ths = df1_ths_p.map(@misc_functions.my_beta_rule)
   let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let df_ths = @lib.map(fn(x575 : @kernel.Thm) -> @kernel.Thm raise {
+  let df_ths = df1_ths.map(fn(x575 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x575
     op_star_1(u_bounds)(th1)
-  }, df1_ths)
+  })
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1 = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd_ths = @lib.map2(fn(x576 : Int64, x577 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x576
     (fn(x581 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x580 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x578 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x578))(((x579 : @kernel.Thm) => all_n_components2(i, x579))(x580))
+        ((x578 : @list.List[@kernel.Thm]) => x578.map(@misc_functions.my_beta_rule))(((x579 : @kernel.Thm) => all_n_components2(i, x579))(x580))
       })(@misc_functions.my_beta_rule(x581))
     })(x577)
   }, @lib.range(1L, n), dd1)
-  let d1_bounds = @lib.map(fn(x582 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x582 : Int64) -> @kernel.Thm raise {
     let i_1 = x582
     let th0 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor1_th)
     undisch(th0)
-  }, @lib.range(1L, n))
+  })
   let t588 = @arith_float.float_interval_mul(p_second)
   let (_, inv_1, op_plus_1, op_star_2, pow2) = (@arith_float.float_interval_neg_v1, @more_float.float_interval_inv(p_second), fn(x585 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x586 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1569,27 +1569,27 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
   let dd_th = (fn(x601 : @kernel.Thm) -> @kernel.Thm raise {
     ((x600 : @kernel.Thm) => @bool.gen(x_var, x600))(@bool.disch_all(x601))
   })(((x602 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x602))(t603))
-  let df_vars = @lib.map(fn(x604 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x604 : Int64) -> @kernel.Term raise {
     let i_2 = x604
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x605 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x605 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x605
-    @lib.map(fn(x606 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x606 : Int64) -> @kernel.Term raise {
       let j = x606
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x608 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x608 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x607 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x607)
     })(x608))
-  }, df_ths)
-  let dds = @lib.map((x611 : @list.List[@kernel.Thm]) => @lib.map(fn(x610 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths_1.map((x611 : @list.List[@kernel.Thm]) => x611.map(fn(x610 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x609 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x609)
     })(x610))
-  }, x611), dd_ths_1)
+  }))
   let t612 = @lib.flat(dd_vars)
   let t613 = @lib.zip(@lib.flat(dds), t612)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t613)
@@ -1643,27 +1643,27 @@ pub fn eval_m_taylor_cos2(x627 : Int64, x628 : Int64, x629 : Int64, x630 : @kern
   let (sin, neg) = ((x636 : @kernel.Thm) => @sin_eval.float_interval_sin(p_lin, x636), @arith_float.float_interval_neg_v1)
   let u_bounds = neg(sin(bounds1_th))
   let df1_ths_p = all_n_components2(n, df1_th)
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
+  let df1_ths = df1_ths_p.map(@misc_functions.my_beta_rule)
   let op_star : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let df_ths = @lib.map(fn(x637 : @kernel.Thm) -> @kernel.Thm raise {
+  let df_ths = df1_ths.map(fn(x637 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x637
     op_star(u_bounds)(th1)
-  }, df1_ths)
+  })
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1 = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd_ths = @lib.map2(fn(x638 : Int64, x639 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x638
     (fn(x643 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x642 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x640 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x640))(((x641 : @kernel.Thm) => all_n_components2(i, x641))(x642))
+        ((x640 : @list.List[@kernel.Thm]) => x640.map(@misc_functions.my_beta_rule))(((x641 : @kernel.Thm) => all_n_components2(i, x641))(x642))
       })(@misc_functions.my_beta_rule(x643))
     })(x639)
   }, @lib.range(1L, n), dd1)
-  let d1_bounds = @lib.map(fn(x644 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x644 : Int64) -> @kernel.Thm raise {
     let i_1 = x644
     let th0 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor1_th)
     undisch(th0)
-  }, @lib.range(1L, n))
+  })
   let (cos, sin_1) = ((x645 : @kernel.Thm) => @cos_eval.float_interval_cos(p_second, x645), (x646 : @kernel.Thm) => @sin_eval.float_interval_sin(p_second, x646))
   let t647 = cos(f1_bound)
   let (d1_th0, d2_th0) = (sin_1(f1_bound), t647)
@@ -1689,27 +1689,27 @@ pub fn eval_m_taylor_cos2(x627 : Int64, x628 : Int64, x629 : Int64, x630 : @kern
   let dd_th = (fn(x658 : @kernel.Thm) -> @kernel.Thm raise {
     ((x657 : @kernel.Thm) => @bool.gen(x_var, x657))(@bool.disch_all(x658))
   })(((x659 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x659))(t660))
-  let df_vars = @lib.map(fn(x661 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x661 : Int64) -> @kernel.Term raise {
     let i_2 = x661
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x662 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x662 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x662
-    @lib.map(fn(x663 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x663 : Int64) -> @kernel.Term raise {
       let j = x663
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x665 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x665 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x664 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x664)
     })(x665))
-  }, df_ths)
-  let dds = @lib.map((x668 : @list.List[@kernel.Thm]) => @lib.map(fn(x667 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths_1.map((x668 : @list.List[@kernel.Thm]) => x668.map(fn(x667 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x666 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x666)
     })(x667))
-  }, x668), dd_ths_1)
+  }))
   let t669 = @lib.flat(dd_vars)
   let t670 = @lib.zip(@lib.flat(dds), t669)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t670)
@@ -1763,27 +1763,27 @@ pub fn eval_m_taylor_sin2(x684 : Int64, x685 : Int64, x686 : Int64, x687 : @kern
   let cos : (@kernel.Thm) -> @kernel.Thm raise = (x693 : @kernel.Thm) => @cos_eval.float_interval_cos(p_lin, x693)
   let u_bounds = cos(bounds1_th)
   let df1_ths_p = all_n_components2(n, df1_th)
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
+  let df1_ths = df1_ths_p.map(@misc_functions.my_beta_rule)
   let op_star : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let df_ths = @lib.map(fn(x694 : @kernel.Thm) -> @kernel.Thm raise {
+  let df_ths = df1_ths.map(fn(x694 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x694
     op_star(u_bounds)(th1)
-  }, df1_ths)
+  })
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1 = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd_ths = @lib.map2(fn(x695 : Int64, x696 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x695
     (fn(x700 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x699 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x697 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x697))(((x698 : @kernel.Thm) => all_n_components2(i, x698))(x699))
+        ((x697 : @list.List[@kernel.Thm]) => x697.map(@misc_functions.my_beta_rule))(((x698 : @kernel.Thm) => all_n_components2(i, x698))(x699))
       })(@misc_functions.my_beta_rule(x700))
     })(x696)
   }, @lib.range(1L, n), dd1)
-  let d1_bounds = @lib.map(fn(x701 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x701 : Int64) -> @kernel.Thm raise {
     let i_1 = x701
     let th0 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor1_th)
     undisch(th0)
-  }, @lib.range(1L, n))
+  })
   let (cos_1, sin) = ((x702 : @kernel.Thm) => @cos_eval.float_interval_cos(p_second, x702), (x703 : @kernel.Thm) => @sin_eval.float_interval_sin(p_second, x703))
   let neg : (@kernel.Thm) -> @kernel.Thm raise = @arith_float.float_interval_neg_v1
   let t704 = neg(sin(f1_bound))
@@ -1809,27 +1809,27 @@ pub fn eval_m_taylor_sin2(x684 : Int64, x685 : Int64, x686 : Int64, x687 : @kern
   let dd_th = (fn(x715 : @kernel.Thm) -> @kernel.Thm raise {
     ((x714 : @kernel.Thm) => @bool.gen(x_var, x714))(@bool.disch_all(x715))
   })(((x716 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x716))(t717))
-  let df_vars = @lib.map(fn(x718 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x718 : Int64) -> @kernel.Term raise {
     let i_2 = x718
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x719 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x719 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x719
-    @lib.map(fn(x720 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x720 : Int64) -> @kernel.Term raise {
       let j = x720
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x722 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x722 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x721 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x721)
     })(x722))
-  }, df_ths)
-  let dds = @lib.map((x725 : @list.List[@kernel.Thm]) => @lib.map(fn(x724 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths_1.map((x725 : @list.List[@kernel.Thm]) => x725.map(fn(x724 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x723 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x723)
     })(x724))
-  }, x725), dd_ths_1)
+  }))
   let t726 = @lib.flat(dd_vars)
   let t727 = @lib.zip(@lib.flat(dds), t726)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t727)
@@ -1890,27 +1890,27 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
   let t755 = op_star(bounds1_th)(bounds1_th)
   let u_bounds = inv(sqrt(op_minus(@more_float.thm("one_interval"))(t755)))
   let df1_ths_p = all_n_components2(n, df1_th)
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
+  let df1_ths = df1_ths_p.map(@misc_functions.my_beta_rule)
   let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let df_ths = @lib.map(fn(x756 : @kernel.Thm) -> @kernel.Thm raise {
+  let df_ths = df1_ths.map(fn(x756 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x756
     op_star_1(u_bounds)(th1)
-  }, df1_ths)
+  })
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1 = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd_ths = @lib.map2(fn(x757 : Int64, x758 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x757
     (fn(x762 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x761 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x759 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x759))(((x760 : @kernel.Thm) => all_n_components2(i, x760))(x761))
+        ((x759 : @list.List[@kernel.Thm]) => x759.map(@misc_functions.my_beta_rule))(((x760 : @kernel.Thm) => all_n_components2(i, x760))(x761))
       })(@misc_functions.my_beta_rule(x762))
     })(x758)
   }, @lib.range(1L, n), dd1)
-  let d1_bounds = @lib.map(fn(x763 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x763 : Int64) -> @kernel.Thm raise {
     let i_1 = x763
     let th0 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor1_th)
     undisch(th0)
-  }, @lib.range(1L, n))
+  })
   let (sqrt_1, inv_1) = ((x764 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_second, x764), @more_float.float_interval_inv(p_second))
   let (op_minus_1, op_star_2, op_slash, pow3) = (fn(x767 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x768 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1947,27 +1947,27 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
   let dd_th = (fn(x787 : @kernel.Thm) -> @kernel.Thm raise {
     ((x786 : @kernel.Thm) => @bool.gen(x_var, x786))(@bool.disch_all(x787))
   })(((x788 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x788))(t789))
-  let df_vars = @lib.map(fn(x790 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x790 : Int64) -> @kernel.Term raise {
     let i_2 = x790
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x791 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x791 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x791
-    @lib.map(fn(x792 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x792 : Int64) -> @kernel.Term raise {
       let j = x792
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x794 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x794 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x793 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x793)
     })(x794))
-  }, df_ths)
-  let dds = @lib.map((x797 : @list.List[@kernel.Thm]) => @lib.map(fn(x796 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths_1.map((x797 : @list.List[@kernel.Thm]) => x797.map(fn(x796 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x795 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x795)
     })(x796))
-  }, x797), dd_ths_1)
+  }))
   let t798 = @lib.flat(dd_vars)
   let t799 = @lib.zip(@lib.flat(dds), t798)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t799)
@@ -2030,27 +2030,27 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
   let t829 = op_star(bounds1_th)(bounds1_th)
   let u_bounds = neg(inv(sqrt(op_minus(@more_float.thm("one_interval"))(t829))))
   let df1_ths_p = all_n_components2(n, df1_th)
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
+  let df1_ths = df1_ths_p.map(@misc_functions.my_beta_rule)
   let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let df_ths = @lib.map(fn(x830 : @kernel.Thm) -> @kernel.Thm raise {
+  let df_ths = df1_ths.map(fn(x830 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x830
     op_star_1(u_bounds)(th1)
-  }, df1_ths)
+  })
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1 = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd_ths = @lib.map2(fn(x831 : Int64, x832 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x831
     (fn(x836 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x835 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x833 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x833))(((x834 : @kernel.Thm) => all_n_components2(i, x834))(x835))
+        ((x833 : @list.List[@kernel.Thm]) => x833.map(@misc_functions.my_beta_rule))(((x834 : @kernel.Thm) => all_n_components2(i, x834))(x835))
       })(@misc_functions.my_beta_rule(x836))
     })(x832)
   }, @lib.range(1L, n), dd1)
-  let d1_bounds = @lib.map(fn(x837 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x837 : Int64) -> @kernel.Thm raise {
     let i_1 = x837
     let th0 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor1_th)
     undisch(th0)
-  }, @lib.range(1L, n))
+  })
   let (neg_1, sqrt_1, inv_1) = (@arith_float.float_interval_neg_v1, (x838 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_second, x838), @more_float.float_interval_inv(p_second))
   let (op_minus_1, op_star_2, op_slash, pow3) = (fn(x841 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x842 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2087,27 +2087,27 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
   let dd_th = (fn(x861 : @kernel.Thm) -> @kernel.Thm raise {
     ((x860 : @kernel.Thm) => @bool.gen(x_var, x860))(@bool.disch_all(x861))
   })(((x862 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x862))(t863))
-  let df_vars = @lib.map(fn(x864 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x864 : Int64) -> @kernel.Term raise {
     let i_2 = x864
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x865 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x865 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x865
-    @lib.map(fn(x866 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x866 : Int64) -> @kernel.Term raise {
       let j = x866
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x868 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x868 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x867 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x867)
     })(x868))
-  }, df_ths)
-  let dds = @lib.map((x871 : @list.List[@kernel.Thm]) => @lib.map(fn(x870 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths_1.map((x871 : @list.List[@kernel.Thm]) => x871.map(fn(x870 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x869 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x869)
     })(x870))
-  }, x871), dd_ths_1)
+  }))
   let t872 = @lib.flat(dd_vars)
   let t873 = @lib.zip(@lib.flat(dds), t872)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t873)
@@ -2163,27 +2163,27 @@ pub fn eval_m_taylor_matan2(x889 : Int64, x890 : Int64, x891 : Int64, x892 : @ke
   })(bounds_th))
   let u_bounds = @matan_eval.float_interval_dmatan(p_lin)(bounds1_th)
   let df1_ths_p = all_n_components2(n, df1_th)
-  let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
+  let df1_ths = df1_ths_p.map(@misc_functions.my_beta_rule)
   let op_star : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let df_ths = @lib.map(fn(x898 : @kernel.Thm) -> @kernel.Thm raise {
+  let df_ths = df1_ths.map(fn(x898 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x898
     op_star(u_bounds)(th1)
-  }, df1_ths)
+  })
   let df_th = @lib.end_itlist(@bool.conj, df_ths)
   let dd1 = all_n_components2(n, @m_taylor_arith.second_bounded_components(n, second1_th))
   let dd_ths = @lib.map2(fn(x899 : Int64, x900 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let i = x899
     (fn(x904 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       (fn(x903 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-        ((x901 : @list.List[@kernel.Thm]) => @lib.map(@misc_functions.my_beta_rule, x901))(((x902 : @kernel.Thm) => all_n_components2(i, x902))(x903))
+        ((x901 : @list.List[@kernel.Thm]) => x901.map(@misc_functions.my_beta_rule))(((x902 : @kernel.Thm) => all_n_components2(i, x902))(x903))
       })(@misc_functions.my_beta_rule(x904))
     })(x900)
   }, @lib.range(1L, n), dd1)
-  let d1_bounds = @lib.map(fn(x905 : Int64) -> @kernel.Thm raise {
+  let d1_bounds = @lib.range(1L, n).map(fn(x905 : Int64) -> @kernel.Thm raise {
     let i_1 = x905
     let th0 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i_1)(taylor1_th)
     undisch(th0)
-  }, @lib.range(1L, n))
+  })
   let t906 = @matan_eval.float_interval_ddmatan(p_second, f1_bound)
   let (d1_th0, d2_th0) = (@matan_eval.float_interval_dmatan(p_second)(f1_bound), t906)
   let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x909 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -2207,27 +2207,27 @@ pub fn eval_m_taylor_matan2(x889 : Int64, x890 : Int64, x891 : Int64, x892 : @ke
   let dd_th = (fn(x917 : @kernel.Thm) -> @kernel.Thm raise {
     ((x916 : @kernel.Thm) => @bool.gen(x_var, x916))(@bool.disch_all(x917))
   })(((x918 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x918))(t919))
-  let df_vars = @lib.map(fn(x920 : Int64) -> @kernel.Term raise {
+  let df_vars = @lib.range(1L, n).map(fn(x920 : Int64) -> @kernel.Term raise {
     let i_2 = x920
     @lib.array_get(@m_taylor.df_vars_array(), @lib.int64_to_int(i_2))
-  }, @lib.range(1L, n))
-  let dd_vars = @lib.map(fn(x921 : Int64) -> @list.List[@kernel.Term] raise {
+  })
+  let dd_vars = @lib.range(1L, n).map(fn(x921 : Int64) -> @list.List[@kernel.Term] raise {
     let i_3 = x921
-    @lib.map(fn(x922 : Int64) -> @kernel.Term raise {
+    @lib.range(1L, i_3).map(fn(x922 : Int64) -> @kernel.Term raise {
       let j = x922
       @lib.array_get(@lib.array_get(@m_taylor.dd_vars_array(), @lib.int64_to_int(i_3)), @lib.int64_to_int(j))
-    }, @lib.range(1L, i_3))
-  }, @lib.range(1L, n))
-  let dfs = @lib.map(fn(x924 : @kernel.Thm) -> @kernel.Term raise {
+    })
+  })
+  let dfs = df_ths.map(fn(x924 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x923 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x923)
     })(x924))
-  }, df_ths)
-  let dds = @lib.map((x927 : @list.List[@kernel.Thm]) => @lib.map(fn(x926 : @kernel.Thm) -> @kernel.Term raise {
+  })
+  let dds = dd_ths_1.map((x927 : @list.List[@kernel.Thm]) => x927.map(fn(x926 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x925 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x925)
     })(x926))
-  }, x927), dd_ths_1)
+  }))
   let t928 = @lib.flat(dd_vars)
   let t929 = @lib.zip(@lib.flat(dds), t928)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t929)

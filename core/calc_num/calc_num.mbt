@@ -1339,26 +1339,17 @@ fn step_22() -> Unit raise {
         x113 : @kernel.Term,
       ) -> @list.List[@kernel.Term] raise {
         let v = x113
-        let part2 = @lib.map(
-          fn(x114 : Int64) -> @kernel.Term raise {
+        let part2 = @lib.range(8L, 15L).map(fn(x114 : Int64) -> @kernel.Term raise {
             let k_1 = x114
             mk_compnumeral(k_1, v)
-          },
-          @lib.range(8L, 15L),
-        )
+          })
         let t115 = @kernel.mk_comb(bit1_tm, v)
         let t116 = @list.List([(@kernel.mk_comb(bit0_tm, v), t115)])
-        let part1 = @lib.map(
-          (x117 : @kernel.Term) => @basics.subst(t116, x117),
-          part2,
-        )
-        let part0 = @lib.map(
-          fn(x118 : Int64) -> @kernel.Term raise {
+        let part1 = part2.map((x117 : @kernel.Term) => @basics.subst(t116, x117))
+        let part0 = @lib.range(0L, 15L).map(fn(x118 : Int64) -> @kernel.Term raise {
             let k_2 = x118
             mk_compnumeral(k_2, zero_tm)
-          },
-          @lib.range(0L, 15L),
-        )
+          })
         part0.concat(part1.concat(part2))
       }
       let t121 = bases(n_tm)
@@ -1464,16 +1455,16 @@ fn step_22() -> Unit raise {
           }
         }
       }
-      let (l1, l2) = @lib.unzip(@lib.map(mkclauses(false), starts))
+      let (l1, l2) = @lib.unzip(starts.map(mkclauses(false)))
       let t138 = FixedArray::from_array((l2).to_array())
       let (add_clauses, add_flags) = (
-        FixedArray::from_array((@lib.map(standardize, l1)).to_array()),
+        FixedArray::from_array((l1.map(standardize)).to_array()),
         t138,
       )
-      let (l1_1, l2_1) = @lib.unzip(@lib.map(mkclauses(true), starts))
+      let (l1_1, l2_1) = @lib.unzip(starts.map(mkclauses(true)))
       let t139 = FixedArray::from_array((l2_1).to_array())
       let (adc_clauses, adc_flags) = (
-        FixedArray::from_array((@lib.map(standardize, l1_1)).to_array()),
+        FixedArray::from_array((l1_1.map(standardize)).to_array()),
         t139,
       )
       let num_add_rule = (x140 : @kernel.Term, x141 : @kernel.Term) => {
@@ -2707,8 +2698,7 @@ fn step_22() -> Unit raise {
           @tactics.prove(x254.0, x254.1)
         })(t272),
       )
-      let puths_2 = FixedArray::from_array((@lib.map(
-          fn(x273 : Int64) -> @kernel.Thm raise {
+      let puths_2 = FixedArray::from_array((@lib.range(0L, 255L).map(fn(x273 : Int64) -> @kernel.Thm raise {
             let i_1 = x273
             let th1_7 = @lib.array_get(
               puths_1,
@@ -2728,9 +2718,7 @@ fn step_22() -> Unit raise {
               @list.List([th1_7]),
             )(th2_6)
             standardize(th3_6)
-          },
-          @lib.range(0L, 255L),
-        )).to_array())
+          })).to_array())
       fn num_unshift_conv(x277 : @kernel.Term) -> @kernel.Thm raise {
         let tm_8 = x277
         match tm_8 {
@@ -3733,17 +3721,14 @@ fn step_22() -> Unit raise {
         @list.List([@arith.thm("MULT_CLAUSES"), @arith.thm("ADD_CLAUSES")]),
       )
       let t457 = @simp.rewrite_tac(
-        @lib.map(
-          fn(x455 : Int64) -> @kernel.Thm raise {
+        @lib.range(1L, 4L).map(fn(x455 : Int64) -> @kernel.Thm raise {
             let k_5 = x455
             let t456 = @kernel.mk_comb(
               suc_tm,
               @nums.mk_small_numeral((k_5 - 1L)),
             )
             @equal.sym(@simp.rewrite_conv(@list.List([thm_store.get("ARITH_SUC")]))(t456))
-          },
-          @lib.range(1L, 4L),
-        ),
+          }),
       )
       let t454 = @simp.rewrite_tac(
         @list.List([@arith.thm("LEFT_ADD_DISTRIB"), @arith.thm("MULT_ASSOC")]),
@@ -3873,17 +3858,14 @@ fn step_22() -> Unit raise {
         @list.List([@arith.thm("MULT_CLAUSES"), @arith.thm("ADD_CLAUSES")]),
       )
       let t441 = @simp.rewrite_tac(
-        @lib.map(
-          fn(x439 : Int64) -> @kernel.Thm raise {
+        @lib.range(1L, 5L).map(fn(x439 : Int64) -> @kernel.Thm raise {
             let k_4 = x439
             let t440 = @kernel.mk_comb(
               suc_tm,
               @nums.mk_small_numeral((k_4 - 1L)),
             )
             @equal.sym(@simp.rewrite_conv(@list.List([thm_store.get("ARITH_SUC")]))(t440))
-          },
-          @lib.range(1L, 5L),
-        ),
+          }),
       )
       let t438 = @simp.rewrite_tac(
         @list.List([@arith.thm("LEFT_ADD_DISTRIB"), @arith.thm("MULT_ASSOC")]),
@@ -8181,16 +8163,13 @@ pub fn num_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// num_compute_add_convs
 fn step_35() -> Unit {
-  let convlist = @lib.map(
-    fn(
+  let convlist = num_red_conv_list().map(fn(
       x783 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise),
     ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x783
       let (c, args) = @basics.strip_comb(pat)
       (c, Int::to_int64(@lib.length(args)), the_conv)
-    },
-    num_red_conv_list(),
-  )
+    })
   num_compute_add_convs_c.set(fn(x784 : @compute.Compset) -> Unit raise {
     let _ as compset = x784
     @lib.itlist(

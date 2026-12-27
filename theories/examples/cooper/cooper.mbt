@@ -1798,7 +1798,7 @@ fn step_68() -> Unit raise {
       dest_int_const(@lib.hd(args))
     } else {
       if ((hop == and_tm) || (hop == or_tm)) {
-        @lib.end_itlist(lcm_num, @lib.map(dplcm_1, args))
+        @lib.end_itlist(lcm_num, args.map(dplcm_1))
       } else {
         @num.num_of_int64(1L)
       }
@@ -2296,10 +2296,10 @@ fn step_80() -> Unit raise {
   let t690 = @term_syntax.parse_term("true && (a : Bool)")
   let t691 = @term_syntax.parse_term("(a : Bool) && true")
   let t692 = @term_syntax.parse_term("!true")
-  let t693 = @lib.map(fn(x683 : @kernel.Term) -> (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise) raise {
+  let t693 = @list.List([@term_syntax.parse_term("!false"), t692, t691, t690, t689, t688, t687, t686, t685, t684]).map(fn(x683 : @kernel.Term) -> (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise) raise {
     let t = x683
     (t, @simp.rewr_conv(@simp.rewrite_conv(@list.List([]))(t)))
-  }, @list.List([@term_syntax.parse_term("!false"), t692, t691, t690, t689, t688, t687, t686, t685, t684]))
+  })
   let t680 = (@term_syntax.parse_term("divides((x : Int), (y : Int))"), int_divides_conv)
   let t681 = (@term_syntax.parse_term("(x : Int) == (y : Int)"), int_eq_conv)
   let t682 = (@term_syntax.parse_term("(x : Int) > (y : Int)"), int_gt_conv)

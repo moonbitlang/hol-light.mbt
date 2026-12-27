@@ -460,7 +460,7 @@ pub fn ss_of_maker(
 ///|
 /// `AUGMENT_SIMPSET cth ss`: add a contextual theorem.
 fn augment_simpset(cth : Thm, ss : Simpset) -> Simpset raise {
-  let provers1 = @lib.map(pr => augment(pr, @list.singleton(cth)), ss.provers)
+  let provers1 = ss.provers.map(pr => augment(pr, @list.singleton(cth)))
   let cthms = (ss.rewmaker)(cth, Default::default())
   let net1 = @lib.itlist((th, n) => net_of_thm(true, th, n), cthms, ss.net)
   { net: net1, prover: ss.prover, provers: provers1, rewmaker: ss.rewmaker, }
@@ -896,7 +896,7 @@ pub fn once_rewrite_rule(thl : List[Thm]) -> ((Thm) -> Thm raise) raise {
 ///|
 fn assumed_hyps(thl : List[Thm], th : Thm) -> List[Thm] raise {
   // `(map ASSUME (hyp th)) @ thl`
-  @lib.map(@kernel.assume_rule, @kernel.hyp(th)).concat(thl)
+  @kernel.hyp(th).map(@kernel.assume_rule).concat(thl)
 }
 
 ///|

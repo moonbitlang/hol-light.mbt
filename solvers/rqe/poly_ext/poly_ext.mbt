@@ -112,12 +112,12 @@ fn step_3() -> Unit raise {
 pub fn poly_enlist_conv(x8 : @list.List[@kernel.Term]) -> @equal.Conv raise {
   let vars = x8
   let lem = @bool.gen(@rqe_real.rx(), thm_store.get("POLY"))
-  match @lib.map(fn(x10 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  match @bool.conjuncts_rule(@bool.ispec(@lib.hd(vars), lem)).map(fn(x10 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     let th = x10
     @simp.gen_rewrite_conv(fn(x12 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x12
     }, @list.List([@equal.gsym(th)]))
-  }, @bool.conjuncts_rule(@bool.ispec(@lib.hd(vars), lem))) {
+  }) {
     More(cnv_0, tail=More(cnv_1, tail=More(cnv_2, tail=Empty))) => {
       let zero_tm = @rqe_real.rzero()
       fn conv(x13 : @kernel.Term) -> @kernel.Thm raise {
@@ -147,12 +147,12 @@ pub fn poly_enlist_conv(x8 : @list.List[@kernel.Term]) -> @equal.Conv raise {
 ///|
 /// POLY_DELIST_CONV
 fn step_4() -> Unit raise {
-  poly_delist_conv_c.set(match @lib.map(fn(x18 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  poly_delist_conv_c.set(match @bool.conjuncts_rule(thm_store.get("POLY")).map(fn(x18 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     let th = x18
     @simp.gen_rewrite_conv(fn(x20 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x20
     }, @list.List([th]))
-  }, @bool.conjuncts_rule(thm_store.get("POLY"))) {
+  }) {
     More(cnv_0, tail=More(cnv_1, tail=More(cnv_2, tail=Empty))) => {
       fn conv(x21 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x21
@@ -338,7 +338,7 @@ pub fn[TA : Compare] earlier(x98 : @list.List[TA], x99 : TA, x100 : TA) -> Bool 
 fn step_9() -> Unit raise {
   let t103 = @term_syntax.parse_term("(pol1 : Real) + ((d : Real) + (y : Real) * (q : Real)) == pol1 + d + y * q && (c : Real) + (x : Real) * (p : Real) + (pol2 : Real) == c + pol2 + x * p && c + x * p + (d + x * q) == c + d + x * (p + q) && c + x * real_of_num(0) == c")
   poly_add_conv_c.set(match (fn(x102 : @kernel.Thm) -> @list.List[(@kernel.Term) -> @kernel.Thm raise] raise {
-    ((x101 : @list.List[@kernel.Thm]) => @lib.map(@simp.rewr_conv, x101))(@bool.conjuncts_rule(x102))
+    ((x101 : @list.List[@kernel.Thm]) => x101.map(@simp.rewr_conv))(@bool.conjuncts_rule(x102))
   })(@calc_rat.real_arith(t103)) {
     More(cnv_r, tail=More(cnv_l, tail=More(cnv_2, tail=More(cnv_0, tail=Empty)))) => {
       let t104 = @term_syntax.parse_term("real_add")
@@ -432,7 +432,7 @@ pub fn poly_sub_conv(x : @list.List[@kernel.Term]) -> @equal.Conv raise {
 fn step_12() -> Unit raise {
   let t120 = @term_syntax.parse_term("(pol1 : Real) * ((d : Real) + (y : Real) * (q : Real)) == pol1 * d + y * (pol1 * q) && ((c : Real) + (x : Real) * (p : Real)) * (pol2 : Real) == c * pol2 + x * (p * pol2) && pol1 * (d + x * q) == pol1 * d + (real_of_num(0) + x * (pol1 * q)) && real_of_num(0) * pol2 == real_of_num(0) && pol1 * real_of_num(0) == real_of_num(0)")
   poly_mul_conv_c.set(match (fn(x119 : @kernel.Thm) -> @list.List[(@kernel.Term) -> @kernel.Thm raise] raise {
-    ((x118 : @list.List[@kernel.Thm]) => @lib.map(@simp.rewr_conv, x118))(@bool.conjuncts_rule(x119))
+    ((x118 : @list.List[@kernel.Thm]) => x118.map(@simp.rewr_conv))(@bool.conjuncts_rule(x119))
   })(@calc_rat.real_arith(t120)) {
     More(cnv_l1, tail=More(cnv_r1, tail=More(cnv_2, tail=More(cnv_l0, tail=More(cnv_r0, tail=Empty))))) => {
       let t121 = @term_syntax.parse_term("real_mul")
@@ -495,7 +495,7 @@ pub fn poly_mul_conv(x : @list.List[@kernel.Term]) -> @equal.Conv raise {
 ///|
 /// POLY_POW_CONV
 fn step_13() -> Unit raise {
-  poly_pow_conv_c.set(match @lib.map(@simp.rewr_conv, @bool.conjuncts_rule(@realax.thm("real_pow"))) {
+  poly_pow_conv_c.set(match @bool.conjuncts_rule(@realax.thm("real_pow")).map(@simp.rewr_conv) {
     More(cnv_0, tail=More(cnv_1, tail=Empty)) => {
       let zero_tm = @term_syntax.parse_term("0")
       fn poly_pow_conv_1(x136 : @list.List[@kernel.Term], x137 : @kernel.Term) -> @kernel.Thm raise {

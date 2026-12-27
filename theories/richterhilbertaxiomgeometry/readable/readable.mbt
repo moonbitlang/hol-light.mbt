@@ -44,18 +44,18 @@ pub(all) suberror Readable_fail {
 /// `make_env`
 pub fn make_env(x25 : @list.List[(String, @kernel.Thm)], x26 : @kernel.Term) -> @list.List[(String, @preterm.Pretype)] raise {
   let (asl, w) = (x25, x26)
-  @lib.map(fn(x28 : @kernel.Term) -> (String, @preterm.Pretype) raise {
-    (fn(x27 : (String, @kernel.HolType)) -> (String, @preterm.Pretype) {
-      let (s, ty) = x27
-      (s, @preterm.pretype_of_type(ty))
-    })(@kernel.dest_var(x28))
-  }, @kernel.freesl(@lib.map(fn(x31 : (String, @kernel.Thm)) -> @kernel.Term {
+  @kernel.freesl(asl.map(fn(x31 : (String, @kernel.Thm)) -> @kernel.Term {
     (fn(x29 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x29)
     })((fn(x30 : (String, @kernel.Thm)) -> @kernel.Thm {
       x30.1
     })(x31))
-  }, asl).prepend(w)))
+  }).prepend(w)).map(fn(x28 : @kernel.Term) -> (String, @preterm.Pretype) raise {
+    (fn(x27 : (String, @kernel.HolType)) -> (String, @preterm.Pretype) {
+      let (s, ty) = x27
+      (s, @preterm.pretype_of_type(ty))
+    })(@kernel.dest_var(x28))
+  })
 }
 
 ///|

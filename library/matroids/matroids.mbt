@@ -53,19 +53,16 @@ fn step_4() -> Unit raise {
   let t12 = @bool.spec(@term_syntax.parse_term("dest_matroid((m : Matroid[A]))"), t11)
   let t6 = @simp.once_rewrite_rule(@list.List([@class.thm("FUN_EQ_THM")]))
   let t7 = @simp.rewrite_rule(@list.List([]))
-  let t10 = @lib.map(
-    fn(x9 : @kernel.Thm) -> @kernel.Thm raise {
+  let t10 = @list.List([thm_store.get("matroid_set"), thm_store.get("matroid_span")]).map(fn(x9 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x8 : @kernel.Thm) -> @kernel.Thm raise { t7(t6(x8)) })(@equal.sym(x9))
-    },
-    @list.List([thm_store.get("matroid_set"), thm_store.get("matroid_span")]),
-  )
+    })
   let t13 = @simp.rewrite_rule(t10.prepend(@bool.conjunct1(thm_store.get("matroid_tybij"))))(
     t12,
   )
   let t3 = @term_syntax.parse_term("(m : Matroid[A])")
   match
     ((x5 : @list.List[@kernel.Thm]) => {
-      @lib.map((x4 : @kernel.Thm) => @bool.gen(t3, x4), x5)
+      x5.map((x4 : @kernel.Thm) => @bool.gen(t3, x4))
     })(@bool.conjuncts_rule(t13)) {
     More(
       matroid_span_subset,

@@ -4530,7 +4530,7 @@ fn step_63() -> Unit raise {
     th3
   }
   let tannumbers_rule : (Int64) -> @list.List[@kernel.Thm] raise = fn(x3194 : Int64) -> @list.List[@kernel.Thm] raise {
-    ((x3193 : @list.List[@kernel.Thm]) => @lib.map(process, x3193))(tanpolys_rule(x3194))
+    ((x3193 : @list.List[@kernel.Thm]) => x3193.map(process))(tanpolys_rule(x3194))
   }
   let tannumber_conv : (@kernel.Term) -> @kernel.Thm raise = fn(x3195 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x3195
@@ -5207,10 +5207,10 @@ pub fn mk_harmonic(x : Int64) -> @kernel.Thm raise {
 ///|
 /// 100/piseries.ml:2693
 fn step_80() -> Unit raise {
-  ignore(@lib.map(fn(x3637 : Int64) -> @kernel.Thm raise {
+  ignore(@lib.range(0L, 8L).map(fn(x3637 : Int64) -> @kernel.Thm raise {
     let n = x3637
     @lib.time(mk_harmonic, (2L * n))
-  }, @lib.range(0L, 8L)))
+  }))
 }
 
 ///|

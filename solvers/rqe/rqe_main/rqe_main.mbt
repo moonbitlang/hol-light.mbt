@@ -89,7 +89,7 @@ pub fn remove_column_v1(x19 : Int64, x20 : @kernel.Thm) -> @kernel.Thm raise {
   let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
   let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all_thm))
-  let isigns_thms_p = @lib.map((x21 : @kernel.Thm) => remove_column(n, x21), isigns_thms)
+  let isigns_thms_p = isigns_thms.map((x21 : @kernel.Thm) => remove_column(n, x21))
   let all_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
   let all_thm_p_p = @simp.rewrite_rule(@list.List([@equal.gsym(part_thm)]))(all_thm_p)
   let mat_thm_p = @defs.mk_interpmat_thm(rol_thm, all_thm_p_p)
@@ -103,14 +103,14 @@ pub fn setify_conv(x22 : @kernel.Thm) -> @kernel.Thm raise {
   let (_, pols, _) = @defs.dest_interpmat(@kernel.concl(mat_thm))
   let pols_p = @basics.dest_list(pols)
   let sols = @lib.setify(@basics.dest_list(pols))
-  let indices = @lib.map(fn(x23 : @kernel.Term) -> Int64 raise {
+  let indices = pols_p.map(fn(x23 : @kernel.Term) -> Int64 raise {
     let p = x23
     try {
       Int::to_int64(@lib.index(p, sols))
     } catch {
       _ => raise Failure("SETIFY: no index")
     }
-  }, pols_p)
+  })
   let subtract_cols = subtract_index(get_repeats(indices))
   @lib.rev_itlist(remove_column_v1, subtract_cols, mat_thm)
 }
@@ -121,10 +121,10 @@ pub fn duplicate_columns(x24 : @list.List[Int64], x25 : @kernel.Thm) -> @kernel.
   let new_cols = x24
   let isigns_thm = x25
   let thms = @defs.interpsigns_thms2(isigns_thm)
-  let thms_p = @lib.map(fn(x26 : Int64) -> @kernel.Thm raise {
+  let thms_p = new_cols.map(fn(x26 : Int64) -> @kernel.Thm raise {
     let i = x26
     @lib.el(@lib.int64_to_int(i), thms)
-  }, new_cols)
+  })
   @defs.mk_interpsigns(thms_p)
 }
 
@@ -144,7 +144,7 @@ pub fn duplicate_columns_v1(x27 : @kernel.Thm, x28 : @list.List[Int64]) -> @kern
     let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
     let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
     let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all_thm))
-    let isigns_thms_p = @lib.map((x29 : @kernel.Thm) => duplicate_columns(ls, x29), isigns_thms)
+    let isigns_thms_p = isigns_thms.map((x29 : @kernel.Thm) => duplicate_columns(ls, x29))
     let all_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
     let all_thm_p_p = @simp.rewrite_rule(@list.List([@equal.gsym(part_thm)]))(all_thm_p)
     let mat_thm_p = @defs.mk_interpmat_thm(rol_thm, all_thm_p_p)
@@ -245,7 +245,7 @@ pub fn unmonicize_mat_v1(x44 : @list.List[@kernel.Term], x45 : @list.List[@kerne
     let (rol_thm, all_thm) = @defs.interpmat_thms(mat_thm)
     let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
     let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
-    let _ = @lib.map(fn(x51 : @kernel.Thm) -> @kernel.Term raise {
+    let _ = monic_thms.map(fn(x51 : @kernel.Thm) -> @kernel.Term raise {
       (fn(x49 : @kernel.Term) -> @kernel.Term raise {
         (fn(x48 : @kernel.Term) -> @kernel.Term raise {
           (fn(x47 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
@@ -255,9 +255,9 @@ pub fn unmonicize_mat_v1(x44 : @list.List[@kernel.Term], x45 : @list.List[@kerne
       })((fn(x50 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x50)
       })(x51))
-    }, monic_thms)
+    })
     let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all_thm))
-    let isigns_thms_p = @lib.map((x52 : @kernel.Thm) => unmonicize_isigns(vars, monic_thms, x52), isigns_thms)
+    let isigns_thms_p = isigns_thms.map((x52 : @kernel.Thm) => unmonicize_isigns(vars, monic_thms, x52))
     let all_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
     let all_thm_p_p = @simp.rewrite_rule(@list.List([@equal.gsym(part_thm)]))(all_thm_p)
     let mat_thm_p = @defs.mk_interpmat_thm(rol_thm, all_thm_p_p)
@@ -301,7 +301,7 @@ pub fn swap_head_col_v1(x59 : Int64, x60 : @kernel.Thm) -> @kernel.Thm raise {
   let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
   let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all_thm))
-  let isigns_thms_p = @lib.map((x61 : @kernel.Thm) => swap_head_col_row(i, x61), isigns_thms)
+  let isigns_thms_p = isigns_thms.map((x61 : @kernel.Thm) => swap_head_col_row(i, x61))
   let all_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
   @defs.mk_interpmat_thm(rol_thm, all_thm_p)
 }
@@ -675,7 +675,7 @@ pub fn unfactor_mat_v1(x104 : @list.List[@kernel.Term], x105 : @list.List[@kerne
   let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
   let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all_thm))
-  let isigns_thms_p = @lib.map((x107 : @kernel.Thm) => unfactor_isigns(vars, pols, x107), isigns_thms)
+  let isigns_thms_p = isigns_thms.map((x107 : @kernel.Thm) => unfactor_isigns(vars, pols, x107))
   let all_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
   let all_thm_p_p = @simp.rewrite_rule(@list.List([@equal.gsym(part_thm)]))(all_thm_p)
   let mat_thm_p = @defs.mk_interpmat_thm(rol_thm, all_thm_p_p)
@@ -816,18 +816,18 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
       matrix(vars, pols_p, cont_p, sgns, ex_thms, fm)
     } else {
       let t132 = @lib.hd(vars)
-      let kqs = @lib.map((x133 : @kernel.Term) => @poly_ext.weakfactor(t132, x133), pols)
+      let kqs = pols.map((x133 : @kernel.Term) => @poly_ext.weakfactor(t132, x133))
       if @lib.exists(fn(x134 : (Int64, @kernel.Term)) -> Bool raise {
         let (k, q) = x134
         ((k != 0L) && !@poly_ext.is_constant(vars, q))
       }, kqs) {
-        let t136 = @lib.map(fn(x135 : (Int64, @kernel.Term)) -> @kernel.Term {
+        let t136 = kqs.map(fn(x135 : (Int64, @kernel.Term)) -> @kernel.Term {
           x135.1
-        }, kqs)
+        })
         let pols_p_1 = t136.prepend(@poly_ext.poly_var(@lib.hd(vars)))
-        let _ = @lib.map(fn(x137 : (Int64, @kernel.Term)) -> Int64 {
+        let _ = kqs.map(fn(x137 : (Int64, @kernel.Term)) -> Int64 {
           x137.0
-        }, kqs)
+        })
         let cont_p_1 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x138 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) {
           let mat_thm = x138
           fn(x139 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
@@ -871,7 +871,7 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
         }
         let (p1, p2) = @lib.chop_list(@lib.int64_to_int(i_1), pols)
         let qs = (p1.prepend(p_pc)).concat(@lib.tl(p2))
-        let (gs, div_thms) = @lib.unzip(@lib.map((x147 : @kernel.Term) => @pdivides.pdivides(vars, sgns, p_2, x147), qs))
+        let (gs, div_thms) = @lib.unzip(qs.map((x147 : @kernel.Term) => @pdivides.pdivides(vars, sgns, p_2, x147)))
         let cont_p_2 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x148 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
           let mat_thm_1 = x148
           cont(swap_head_col(i_1, mat_thm_1))
@@ -1002,21 +1002,21 @@ pub fn[TA] monicize(x193 : @list.List[@kernel.Term], x194 : @list.List[@kernel.T
   let ex_thms_10 = x197
   let fm_3 = x198
   monicize_count().val += 1L
-  let monic_thms = @lib.map(@poly_ext.monic_conv(vars_3), pols_3)
-  let monic_pols = @lib.map(fn(x200 : @kernel.Thm) -> @kernel.Term raise {
+  let monic_thms = pols_3.map(@poly_ext.monic_conv(vars_3))
+  let monic_pols = monic_thms.map(fn(x200 : @kernel.Thm) -> @kernel.Term raise {
     @equal.rhs((fn(x199 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x199)
     })(x200))
-  }, monic_thms)
+  })
   let sols = @lib.setify(monic_pols)
-  let indices = @lib.map(fn(x201 : @kernel.Term) -> Int64 raise {
+  let indices = monic_pols.map(fn(x201 : @kernel.Term) -> Int64 raise {
     let p_5 = x201
     try {
       Int::to_int64(@lib.index(p_5, sols))
     } catch {
       _ => raise Failure("MONICIZE: no such pol")
     }
-  }, monic_pols)
+  })
   let transform : (@kernel.Thm) -> @kernel.Thm raise = fn(x202 : @kernel.Thm) -> @kernel.Thm raise {
     let mat_thm_5 = x202
     let mat_thm_p_1 = duplicate_columns_v2(mat_thm_5, indices)

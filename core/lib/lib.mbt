@@ -78,30 +78,6 @@ fn[A] prepend_array(arr : ArrayView[A], tail : @list.List[A]) -> @list.List[A] {
 }
 
 ///|
-/// `map`: applies `f` from the head of the list.
-pub fn[A, B] map(
-  f : (A) -> B raise?,
-  l : @list.List[A],
-) -> @list.List[B] raise? {
-  match l {
-    Empty => Default::default()
-    More(x, tail=Empty) => @list.singleton(f(x))
-    More(x1, tail=More(x2, tail=Empty)) => {
-      let y1 = f(x1)
-      let y2 = f(x2)
-      @list.cons(y1, @list.singleton(y2))
-    }
-    _ => {
-      let out = []
-      for cur = l; cur is More(x, tail=rest); cur = rest {
-        out.push(f(x))
-      }
-      prepend_array(out, Default::default())
-    }
-  }
-}
-
-///|
 pub fn[A] last(l : @list.List[A]) -> A raise {
   match l.last() {
     Some(x) => x
@@ -984,7 +960,7 @@ pub fn[A] mergesort(
     return l
   }
   // Accumulate merged runs in reverse order, then start the next pass.
-  let runs = map(x => @list.singleton(x), l)
+  let runs = l.map(x => @list.singleton(x))
   let empty : @list.List[@list.List[A]] = Default::default()
   for merged = empty, runs = runs {
     match (merged, runs) {

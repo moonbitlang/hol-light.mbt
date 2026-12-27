@@ -393,7 +393,7 @@ pub fn wz_maxima_certificate_of_string(x41 : String) -> ((@kernel.Term, @list.Li
             _ => raise Failure("wz_maxima_certificate_of_string: bad coefficient")
           }
         }
-        (r, @lib.map(dest, cs))
+        (r, cs.map(dest))
       }
       _ => raise Failure("wz_maxima_certificate_of_string: bad result")
     }
@@ -473,7 +473,7 @@ pub fn wz_maxima_certificate(x48 : @kernel.Term, x49 : @kernel.Term) -> ((@kerne
   let command = ("Zeilberger(" + (wz_maxima_string_of_term(bod) + t51))
   let (rtm, ctm) = wz_maxima_certificate_of_string(wz_maxima_output(command))
   let variables = @lib.setify(@kernel.frees(stm).prepend(ktm))
-  let instantiations = @lib.map(fn(x52 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
+  let instantiations = variables.map(fn(x52 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
     let v = x52
     let (name, ty) = @kernel.dest_var(v)
     let replacement = if (ty == @term_syntax.parse_type("Num")) {
@@ -486,8 +486,8 @@ pub fn wz_maxima_certificate(x48 : @kernel.Term, x49 : @kernel.Term) -> ((@kerne
       }
     }
     (replacement, @kernel.mk_var(name, @term_syntax.parse_type("Real")))
-  }, variables)
-  let t54 = @lib.map((x53 : @kernel.Term) => @basics.subst(instantiations, x53), ctm)
+  })
+  let t54 = ctm.map((x53 : @kernel.Term) => @basics.subst(instantiations, x53))
   (@basics.subst(instantiations, rtm), t54)
 }
 

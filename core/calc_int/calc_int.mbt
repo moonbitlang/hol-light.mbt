@@ -2083,16 +2083,13 @@ pub fn real_int_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// real_int_compute_add_convs
 fn step_32() -> Unit {
-  let convlist = @lib.map(
-    fn(
+  let convlist = real_int_red_conv_list().map(fn(
       x212 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise),
     ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x212
       let (c, args) = @basics.strip_comb(pat)
       (c, Int::to_int64(@lib.length(args)), the_conv)
-    },
-    real_int_red_conv_list(),
-  )
+    })
   real_int_compute_add_convs_c.set(fn(x213 : @compute.Compset) -> Unit raise {
     let _ as compset = x213
     @lib.itlist(

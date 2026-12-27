@@ -17,7 +17,7 @@ pub fn recursive_calls(x1 : String, x2 : @kernel.Term) -> @list.List[@kernel.Ter
     } else {
       @lib.itlist(fn(x3 : @list.List[@kernel.Term], x4 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
         @lib.list_append(x3, x4)
-      }, @lib.map((x5 : @kernel.Term) => recursive_calls(name, x5), args), @list.List([]))
+      }, args.map((x5 : @kernel.Term) => recursive_calls(name, x5)), @list.List([]))
     }
   } catch {
     Failure(_) => @list.List([])
@@ -53,10 +53,10 @@ pub fn no_new_terms(x8 : @kernel.Term, x9 : @kernel.Term) -> Bool raise {
       let x = x10
       let y = x11
       (x && y)
-    }, @lib.map(fn(x12 : @kernel.Term) -> Bool raise {
+    }, args.map(fn(x12 : @kernel.Term) -> Bool raise {
       let arg = x12
       is_subterm(arg, tm)
-    }, args), true)
+    }), true)
   } catch {
     Failure(_) => raise Failure("no_new_terms")
     e => raise e

@@ -2044,16 +2044,13 @@ pub fn real_rat_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// real_rat_compute_add_convs
 fn step_27() -> Unit {
-  let convlist = @lib.map(
-    fn(
+  let convlist = real_rat_red_conv_list().map(fn(
       x229 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise),
     ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x229
       let (c, args) = @basics.strip_comb(pat)
       (c, Int::to_int64(@lib.length(args)), the_conv)
-    },
-    real_rat_red_conv_list(),
-  )
+    })
   real_rat_compute_add_convs_c.set(fn(x230 : @compute.Compset) -> Unit raise {
     let _ as compset = x230
     @lib.itlist(
@@ -3038,15 +3035,12 @@ fn step_39() -> Unit raise {
       is_inv(t_1) && @basics.free_in(t_1, tm_1)
     }
     let itms = @lib.setify(
-      @lib.map(@kernel.rand, @basics.find_terms(is_freeinv, tm_1)),
+      @basics.find_terms(is_freeinv, tm_1).map(@kernel.rand),
     )
-    let hyps = @lib.map(
-      fn(x351 : @kernel.Term) -> @kernel.Thm raise {
+    let hyps = itms.map(fn(x351 : @kernel.Term) -> @kernel.Thm raise {
         let t_2 = x351
         @equal.conv_rule(easy_nz_conv, @bool.spec(t_2, @real.thm("REAL_MUL_RINV")))
-      },
-      itms,
-    )
+      })
     let tm_p = @lib.itlist(
       fn(x352 : @kernel.Thm, x353 : @kernel.Term) -> @kernel.Term raise {
         let th = x352
@@ -3058,7 +3052,7 @@ fn step_39() -> Unit raise {
     )
     let th1 = setup_conv(tm_p)
     let cjs = @basics.conjuncts(@kernel.rand(@kernel.concl(th1)))
-    let ths = @lib.map(core_rule, cjs)
+    let ths = cjs.map(core_rule)
     let t354 = @lib.end_itlist(@bool.conj, ths)
     let th2 = @kernel.eq_mp(@equal.sym(th1), t354)
     @lib.rev_itlist(
@@ -3077,10 +3071,7 @@ fn step_39() -> Unit raise {
     let tm0 = @kernel.rand(@kernel.concl(th0))
     let (avs, bod) = @basics.strip_forall(tm0)
     let th1_1 = setup_conv(bod)
-    let ths_1 = @lib.map(
-      basic_real_field,
-      @basics.conjuncts(@kernel.rand(@kernel.concl(th1_1))),
-    )
+    let ths_1 = @basics.conjuncts(@kernel.rand(@kernel.concl(th1_1))).map(basic_real_field)
     let t360 = @lib.end_itlist(@bool.conj, ths_1)
     let t361 = @bool.genl(avs, @kernel.eq_mp(@equal.sym(th1_1), t360))
     @kernel.eq_mp(@equal.sym(th0), t361)

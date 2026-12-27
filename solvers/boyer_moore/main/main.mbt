@@ -290,13 +290,13 @@ pub fn[TA, TB] heuristic_tac(x65 : @list.List[((@kernel.Term, Bool)) -> (@list.L
     ()
   }
   try {
-    let asl_1 = @lib.map(fn(x69 : (TB, @kernel.Thm)) -> @kernel.Term {
+    let asl_1 = asl.map(fn(x69 : (TB, @kernel.Thm)) -> @kernel.Term {
       (fn(x67 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x67)
       })((fn(x68 : (TB, @kernel.Thm)) -> @kernel.Thm {
         x68.1
       })(x69))
-    }, asl)
+    })
     let negate : (@kernel.Term) -> @kernel.Term raise = fn(x70 : @kernel.Term) -> @kernel.Term raise {
       let tm = x70
       if @basics.is_neg(tm) {
@@ -321,22 +321,22 @@ pub fn[TA, TB] heuristic_tac(x65 : @list.List[((@kernel.Term, Bool)) -> (@list.L
     let tree = @waterfall.proof_print_newline(@waterfall.filtered_waterfall(heuristics.prepend(fn(x74 : (@kernel.Term, Bool)) -> (@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       @waterfall.clausal_form_heuristic(x74.0, x74.1)
     }), @list.List([]), (tm_2, false)))
-    let tml = @lib.map(fn(x75 : (@kernel.Term, Bool)) -> @kernel.Term {
+    let tml = @waterfall.fringe_of_clause_tree(tree).map(fn(x75 : (@kernel.Term, Bool)) -> @kernel.Term {
       x75.0
-    }, @waterfall.fringe_of_clause_tree(tree))
-    let disjsl = @lib.map(@support.disj_list, tml)
-    let goals = @lib.map(fn(x76 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+    })
+    let disjsl = tml.map(@support.disj_list)
+    let goals = disjsl.map(fn(x76 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], @kernel.Term) raise {
       let disjs = x76
       let t77 = @lib.last(disjs)
-      (@lib.map(negate, @lib.butlast(disjs)), t77)
-    }, disjsl)
-    let hl_goals = @lib.map(fn(x78 : (@list.List[@kernel.Term], @kernel.Term)) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise {
+      (@lib.butlast(disjs).map(negate), t77)
+    })
+    let hl_goals = goals.map(fn(x78 : (@list.List[@kernel.Term], @kernel.Term)) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise {
       let (asmtms, g) = x78
-      (@lib.map(fn(x79 : @kernel.Term) -> (String, @kernel.Thm) raise {
+      (asmtms.map(fn(x79 : @kernel.Term) -> (String, @kernel.Thm) raise {
         let tm_3 = x79
         ("", @kernel.assume_rule(tm_3))
-      }, asmtms), g)
-    }, goals)
+      }), g)
+    })
     (@tactics.null_meta, hl_goals, fn(x87 : TA) -> ((@list.List[@kernel.Thm]) -> @kernel.Thm raise) {
       fn(x88 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
         ((x80, x81) => proof_l(neg_disj_disch, goals, asl_1, tree, x80, x81))(x87, x88)
@@ -351,13 +351,13 @@ pub fn[TA, TB] heuristic_tac(x65 : @list.List[((@kernel.Term, Bool)) -> (@list.L
 ///|
 fn[TC] proof_l(neg_disj_disch : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise, goals : @list.List[(@list.List[@kernel.Term], @kernel.Term)], asl_1 : @list.List[@kernel.Term], tree : @waterfall.ClauseTree, _ : TC, x81 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let thl = x81
-  let thl_p = @lib.map(fn(x82 : (@kernel.Thm, (@list.List[@kernel.Term], @kernel.Term))) -> @kernel.Thm raise {
+  let thl_p = @support.lcombinep(thl, goals).map(fn(x82 : (@kernel.Thm, (@list.List[@kernel.Term], @kernel.Term))) -> @kernel.Thm raise {
     let (th_1, goal) = x82
     @lib.itlist(fn(x83 : @kernel.Term, x84 : @kernel.Thm) -> @kernel.Thm raise {
       let s85 = neg_disj_disch(x83)
       s85(x84)
     }, goal.0, th_1)
-  }, @support.lcombinep(thl, goals))
+  })
   let t86 = @waterfall.fprove_clause_tree(tree, thl_p)
   @lib.funpow(@lib.length(asl_1), @bool.undisch, t86)
 }

@@ -4231,7 +4231,7 @@ fn step_77() -> Unit raise {
             x536,
           ),
         )
-      })(((x538 : @list.List[@kernel.Thm]) => @lib.map(t537, x538))(x539))
+      })(((x538 : @list.List[@kernel.Thm]) => x538.map(t537))(x539))
     })(@bool.conjuncts_rule(x540))
   })
   let t531 = @simp.pure_once_rewrite_tac(@list.List([@class.thm("DE_MORGAN_THM")]))
@@ -12874,19 +12874,7 @@ fn step_140() -> Unit raise {
 /// HREAL_OF_NUM_EQ, HREAL_OF_NUM_LE, HREAL_OF_NUM_ADD, HREAL_OF_NUM_MUL, HREAL_LE_REFL, HREAL_LE_TRANS, HREAL_LE_ANTISYM, HREAL_LE_TOTAL, HREAL_LE_ADD, HREAL_LE_EXISTS, HREAL_ARCH, HREAL_ADD_SYM, HREAL_ADD_ASSOC, HREAL_ADD_LID, HREAL_ADD_LCANCEL, HREAL_MUL_SYM, HREAL_MUL_ASSOC, HREAL_MUL_LID, HREAL_ADD_LDISTRIB, HREAL_MUL_LINV, HREAL_INV_0
 fn step_141() -> Unit raise {
   match
-    @lib.map(
-      @quot.lift_theorem(hreal_tybij())(
-        (thm_store.get("NADD_EQ_REFL"), thm_store.get("NADD_EQ_SYM"), thm_store.get("NADD_EQ_TRANS")),
-      )(
-        @list.List([
-          thm_store.get("hreal_of_num_th"),
-          thm_store.get("hreal_add_th"),
-          thm_store.get("hreal_mul_th"),
-          thm_store.get("hreal_le_th"),
-          thm_store.get("hreal_inv_th"),
-        ]),
-      ),
-      @list.List([
+    @list.List([
         thm_store.get("NADD_OF_NUM_EQ"),
         thm_store.get("NADD_OF_NUM_LE"),
         thm_store.get("NADD_OF_NUM_ADD"),
@@ -12908,8 +12896,17 @@ fn step_141() -> Unit raise {
         thm_store.get("NADD_LDISTRIB"),
         thm_store.get("NADD_MUL_LINV"),
         thm_store.get("NADD_INV_0"),
-      ]),
-    ) {
+      ]).map(@quot.lift_theorem(hreal_tybij())(
+        (thm_store.get("NADD_EQ_REFL"), thm_store.get("NADD_EQ_SYM"), thm_store.get("NADD_EQ_TRANS")),
+      )(
+        @list.List([
+          thm_store.get("hreal_of_num_th"),
+          thm_store.get("hreal_add_th"),
+          thm_store.get("hreal_mul_th"),
+          thm_store.get("hreal_le_th"),
+          thm_store.get("hreal_inv_th"),
+        ]),
+      )) {
     More(
       hreal_of_num_eq,
       tail=More(
@@ -16690,20 +16687,7 @@ fn step_202() -> Unit raise {
 /// REAL_ADD_SYM, REAL_ADD_ASSOC, REAL_ADD_LID, REAL_ADD_LINV, REAL_MUL_SYM, REAL_MUL_ASSOC, REAL_MUL_LID, REAL_ADD_LDISTRIB, REAL_LE_REFL, REAL_LE_ANTISYM, REAL_LE_TRANS, REAL_LE_TOTAL, REAL_LE_LADD_IMP, REAL_LE_MUL, REAL_INV_0, REAL_MUL_LINV, REAL_OF_NUM_EQ, REAL_OF_NUM_LE, REAL_OF_NUM_ADD, REAL_OF_NUM_MUL
 fn step_203() -> Unit raise {
   match
-    @lib.map(
-      @quot.lift_theorem(real_tybij())(
-        (thm_store.get("TREAL_EQ_REFL"), thm_store.get("TREAL_EQ_SYM"), thm_store.get("TREAL_EQ_TRANS")),
-      )(
-        @list.List([
-          thm_store.get("real_of_num_th"),
-          thm_store.get("real_neg_th"),
-          thm_store.get("real_add_th"),
-          thm_store.get("real_mul_th"),
-          thm_store.get("real_le_th"),
-          thm_store.get("real_inv_th"),
-        ]),
-      ),
-      @list.List([
+    @list.List([
         thm_store.get("TREAL_ADD_SYM"),
         thm_store.get("TREAL_ADD_ASSOC"),
         thm_store.get("TREAL_ADD_LID"),
@@ -16724,8 +16708,18 @@ fn step_203() -> Unit raise {
         thm_store.get("TREAL_OF_NUM_LE"),
         thm_store.get("TREAL_OF_NUM_ADD"),
         thm_store.get("TREAL_OF_NUM_MUL"),
-      ]),
-    ) {
+      ]).map(@quot.lift_theorem(real_tybij())(
+        (thm_store.get("TREAL_EQ_REFL"), thm_store.get("TREAL_EQ_SYM"), thm_store.get("TREAL_EQ_TRANS")),
+      )(
+        @list.List([
+          thm_store.get("real_of_num_th"),
+          thm_store.get("real_neg_th"),
+          thm_store.get("real_add_th"),
+          thm_store.get("real_mul_th"),
+          thm_store.get("real_le_th"),
+          thm_store.get("real_inv_th"),
+        ]),
+      )) {
     More(
       real_add_sym,
       tail=More(

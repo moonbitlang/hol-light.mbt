@@ -88,11 +88,11 @@ pub fn convert_to_float_list(x1 : Int64, x2 : Bool, x3 : @kernel.Term) -> @list.
   let lo_flag = x2
   let list_tm = x3
   let tms = @basics.dest_list(list_tm)
-  let i_funs = @lib.map(@informal_eval_interval.build_interval_fun, tms)
-  let ints = @lib.map(fn(x4 : @informal_eval_interval.IntervalFun) -> @informal_interval.Interval raise {
+  let i_funs = tms.map(@informal_eval_interval.build_interval_fun)
+  let ints = i_funs.map(fn(x4 : @informal_eval_interval.IntervalFun) -> @informal_interval.Interval raise {
     let f = x4
     @informal_eval_interval.eval_interval_fun(pp)(f)(@list.List([]))(@list.List([]))
-  }, i_funs)
+  })
   let t8 = if lo_flag {
     fn(x5 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_float.Ifloat {
       x5.0
@@ -107,7 +107,7 @@ pub fn convert_to_float_list(x1 : Int64, x2 : Bool, x3 : @kernel.Term) -> @list.
       @informal_interval.dest_interval(x7.0, x7.1)
     })(x9))
   }
-  @lib.map(extract, ints)
+  ints.map(extract)
 }
 
 ///|
@@ -196,20 +196,20 @@ pub fn eval_m_taylor(x38 : Int64, x39 : @kernel.Term, x40 : @list.List[@kernel.T
       ()
     }
   }, @lib.range(1L, n), partials2)
-  let dfs = @lib.map(fn(x52 : @kernel.Thm) -> @informal_eval_interval.IntervalFun raise {
+  let dfs = partials.map(fn(x52 : @kernel.Thm) -> @informal_eval_interval.IntervalFun raise {
     (fn(x50 : @kernel.Term) -> @informal_eval_interval.IntervalFun raise {
       build(@kernel.rand(x50))
     })((fn(x51 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x51)
     })(x52))
-  }, partials)
-  let d2fs = @lib.map(fn(x55 : @kernel.Thm) -> @informal_eval_interval.IntervalFun raise {
+  })
+  let d2fs = @lib.flat(partials2).map(fn(x55 : @kernel.Thm) -> @informal_eval_interval.IntervalFun raise {
     (fn(x53 : @kernel.Term) -> @informal_eval_interval.IntervalFun raise {
       build(@kernel.rand(x53))
     })((fn(x54 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x54)
     })(x55))
-  }, @lib.flat(partials2))
+  })
   let f_dfs_list = @informal_eval_interval.find_and_replace_all(dfs.prepend(f), @list.List([]))
   let d2fs_list = @informal_eval_interval.find_and_replace_all(d2fs, @list.List([]))
   fn(x58 : Int64) -> ((Int64) -> ((MCellDomain) -> MTaylorInterval raise) raise) {
@@ -218,14 +218,14 @@ pub fn eval_m_taylor(x38 : Int64, x39 : @kernel.Term, x40 : @list.List[@kernel.T
       let p_second = x59
       fn(x60 : MCellDomain) -> MTaylorInterval raise {
         let domain = x60
-        let y_ints = @lib.map(fn(x61 : @informal_float.Ifloat) -> @informal_interval.Interval raise {
+        let y_ints = domain.y.map(fn(x61 : @informal_float.Ifloat) -> @informal_interval.Interval raise {
           let y = x61
           @informal_interval.mk_interval(y, y)
-        }, domain.y)
+        })
         let t63 = domain.hi
-        let xz_ints = @lib.map(fn(x62 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_interval.Interval raise {
+        let xz_ints = @lib.zip(domain.lo, t63).map(fn(x62 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_interval.Interval raise {
           @informal_interval.mk_interval(x62.0, x62.1)
-        }, @lib.zip(domain.lo, t63))
+        })
         let f_dfs_vals = @informal_eval_interval.eval_interval_fun_list(p_lin, f_dfs_list, y_ints)
         let d2fs_vals = @informal_eval_interval.eval_interval_fun_list(p_second, d2fs_list, xz_ints)
         let t64 = ((x56, x57) => shape_list_l(n, x56, x57))(d2fs_vals, 1L)
@@ -272,9 +272,9 @@ pub fn mk_eval_function(x66 : Int64, x67 : @kernel.Term) -> ((Int64) -> ((@list.
       let x_list = x75
       fn(x76 : @list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise {
         let z_list = x76
-        let xz_ints = @lib.map(fn(x77 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_interval.Interval raise {
+        let xz_ints = @lib.zip(x_list, z_list).map(fn(x77 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_interval.Interval raise {
           @informal_interval.mk_interval(x77.0, x77.1)
-        }, @lib.zip(x_list, z_list))
+        })
         let f_val = @informal_eval_interval.eval_interval_fun_list(pp, f_list, xz_ints)
         @lib.hd(f_val)
       }
@@ -316,12 +316,12 @@ pub fn eval_m_taylor_error(x81 : Int64, x82 : MTaylorInterval) -> @informal_floa
       }
     }, w, list)
   }, ti.ddf, ns)
-  let sums1 = @lib.map(fn(x101 : @list.List[@informal_float.Ifloat]) -> @informal_float.Ifloat raise {
+  let sums1 = @lib.tl(mul_wdd).map(fn(x101 : @list.List[@informal_float.Ifloat]) -> @informal_float.Ifloat raise {
     ((x100 : @list.List[@informal_float.Ifloat]) => @lib.end_itlist(fn(x97 : @informal_float.Ifloat, x98 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let s99 = op_plus(x97)
       s99(x98)
     }, x100))(@lib.butlast(x101))
-  }, @lib.tl(mul_wdd))
+  })
   let t105 = @lib.map2(fn(x102 : @list.List[@informal_float.Ifloat], x103 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
     let list_1 = x102
     let t1 = x103
@@ -458,7 +458,7 @@ pub fn eval_m_taylor_partial_upper(x178 : Int64, x179 : Int64, x180 : MTaylorInt
   })((fn(x186 : Int64) -> @informal_interval.Interval raise {
     ((x185 : Int) => @lib.list_nth(t184, x185))(@lib.int64_to_int(x186))
   })(t187))
-  let dd_list = @lib.map(fn(x188 : Int64) -> @informal_interval.Interval raise {
+  let dd_list = @lib.range(1L, ti.n).map(fn(x188 : Int64) -> @informal_interval.Interval raise {
     let j = x188
     if (j <= i) {
       let t190 = @lib.int64_to_int((j - 1L))
@@ -469,7 +469,7 @@ pub fn eval_m_taylor_partial_upper(x178 : Int64, x179 : Int64, x180 : MTaylorInt
       let t191 = @lib.int64_to_int((j - 1L))
       @lib.list_nth(@lib.list_nth(ti.ddf, t191), t192)
     }
-  }, @lib.range(1L, ti.n))
+  })
   let mul_dd = @lib.map2((x193 : @informal_float.Ifloat, x194 : @informal_interval.Interval) => error_mul_f2_hi(pp, x193, x194), (ti.domain).w, dd_list)
   let sum2 = @lib.end_itlist((x195 : (Bool, @bigint.BigInt, Int64), x196 : (Bool, @bigint.BigInt, Int64)) => @informal_float.add_float_hi(pp, x195, x196), mul_dd)
   @informal_float.add_float_hi(pp, df_hi, sum2)
@@ -492,7 +492,7 @@ pub fn eval_m_taylor_partial_lower(x197 : Int64, x198 : Int64, x199 : MTaylorInt
   })((fn(x205 : Int64) -> @informal_interval.Interval raise {
     ((x204 : Int) => @lib.list_nth(t203, x204))(@lib.int64_to_int(x205))
   })(t206))
-  let dd_list = @lib.map(fn(x207 : Int64) -> @informal_interval.Interval raise {
+  let dd_list = @lib.range(1L, ti.n).map(fn(x207 : Int64) -> @informal_interval.Interval raise {
     let j = x207
     if (j <= i) {
       let t209 = @lib.int64_to_int((j - 1L))
@@ -503,7 +503,7 @@ pub fn eval_m_taylor_partial_lower(x197 : Int64, x198 : Int64, x199 : MTaylorInt
       let t210 = @lib.int64_to_int((j - 1L))
       @lib.list_nth(@lib.list_nth(ti.ddf, t210), t211)
     }
-  }, @lib.range(1L, ti.n))
+  })
   let mul_dd = @lib.map2((x212 : @informal_float.Ifloat, x213 : @informal_interval.Interval) => error_mul_f2_hi(pp, x212, x213), (ti.domain).w, dd_list)
   let sum2 = @lib.end_itlist((x214 : (Bool, @bigint.BigInt, Int64), x215 : (Bool, @bigint.BigInt, Int64)) => @informal_float.add_float_hi(pp, x214, x215), mul_dd)
   @informal_float.sub_float_lo(pp, df_lo, sum2)
@@ -522,7 +522,7 @@ pub fn eval_m_taylor_partial_bound(x216 : Int64, x217 : Int64, x218 : MTaylorInt
   })((fn(x222 : Int64) -> @informal_interval.Interval raise {
     ((x221 : Int) => @lib.list_nth(t220, x221))(@lib.int64_to_int(x222))
   })(t223))
-  let dd_list = @lib.map(fn(x224 : Int64) -> @informal_interval.Interval raise {
+  let dd_list = @lib.range(1L, ti.n).map(fn(x224 : Int64) -> @informal_interval.Interval raise {
     let j = x224
     if (j <= i) {
       let t226 = @lib.int64_to_int((j - 1L))
@@ -533,7 +533,7 @@ pub fn eval_m_taylor_partial_bound(x216 : Int64, x217 : Int64, x218 : MTaylorInt
       let t227 = @lib.int64_to_int((j - 1L))
       @lib.list_nth(@lib.list_nth(ti.ddf, t227), t228)
     }
-  }, @lib.range(1L, ti.n))
+  })
   let mul_dd = @lib.map2((x229 : @informal_float.Ifloat, x230 : @informal_interval.Interval) => error_mul_f2_hi(pp, x229, x230), (ti.domain).w, dd_list)
   let sum2 = @lib.end_itlist((x231 : (Bool, @bigint.BigInt, Int64), x232 : (Bool, @bigint.BigInt, Int64)) => @informal_float.add_float_hi(pp, x231, x232), mul_dd)
   let lo = @informal_float.sub_float_lo(pp, df_lo, sum2)
@@ -633,14 +633,14 @@ pub fn eval_m_taylor_mul(x287 : Int64, x288 : Int64, x289 : MTaylorInterval, x29
     let t302 = ti2.f
     op_plus(op_star(d1)(t302))(t303)
   }, ti1.df, t304)
-  let d1_bounds = @lib.map(fn(x305 : Int64) -> @informal_interval.Interval raise {
+  let d1_bounds = ns.map(fn(x305 : Int64) -> @informal_interval.Interval raise {
     let i = x305
     eval_m_taylor_partial_bound(p_second, i, ti1)
-  }, ns)
-  let d2_bounds = @lib.map(fn(x306 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d2_bounds = ns.map(fn(x306 : Int64) -> @informal_interval.Interval raise {
     let i_1 = x306
     eval_m_taylor_partial_bound(p_second, i_1, ti2)
-  }, ns)
+  })
   let f1_bound = eval_m_taylor_bound(p_second, ti1)
   let f2_bound = eval_m_taylor_bound(p_second, ti2)
   let (op_star_1, op_plus_1) = (fn(x309 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
@@ -680,8 +680,8 @@ pub fn eval_m_taylor_neg(x324 : MTaylorInterval) -> MTaylorInterval raise {
   let neg : (@informal_interval.Interval) -> @informal_interval.Interval raise = fn(x325 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval {
     @informal_interval.neg_interval(x325.0, x325.1)
   }
-  let t327 = @lib.map((x326 : @list.List[@informal_interval.Interval]) => @lib.map(neg, x326), taylor1.ddf)
-  let t328 = @lib.map(neg, taylor1.df)
+  let t327 = taylor1.ddf.map((x326 : @list.List[@informal_interval.Interval]) => x326.map(neg))
+  let t328 = taylor1.df.map(neg)
   let t329 = neg(taylor1.f)
   let t330 = taylor1.domain
   MTaylorInterval::{ n: taylor1.n, domain: t330, f: t329, df: t328, ddf: t327 }
@@ -722,14 +722,14 @@ pub fn eval_m_taylor_pow2(x333 : Int64, x334 : Int64, x335 : MTaylorInterval) ->
       ((x341 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x342 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x341, x342))(x343, x344)
     }
   }
-  let df = @lib.map(fn(x345 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+  let df = ti.df.map(fn(x345 : @informal_interval.Interval) -> @informal_interval.Interval raise {
     let d = x345
     op_star_1(u_bounds)(d)
-  }, ti.df)
-  let d1_bounds = @lib.map(fn(x346 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d1_bounds = ns.map(fn(x346 : Int64) -> @informal_interval.Interval raise {
     let i = x346
     eval_m_taylor_partial_bound(p_second, i, ti)
-  }, ns)
+  })
   let (op_star_2, op_plus) = (fn(x349 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
     fn(x350 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       ((x347 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x348 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_second, x347, x348))(x349, x350)
@@ -801,14 +801,14 @@ pub fn eval_m_taylor_pow(x361 : Int64) -> ((Int64) -> ((Int64) -> ((MTaylorInter
                 ((x378 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x379 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x378, x379))(x380, x381)
               }
             }
-            let df = @lib.map(fn(x382 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+            let df = ti.df.map(fn(x382 : @informal_interval.Interval) -> @informal_interval.Interval raise {
               let d = x382
               op_star_2(u_bounds)(d)
-            }, ti.df)
-            let d1_bounds = @lib.map(fn(x383 : Int64) -> @informal_interval.Interval raise {
+            })
+            let d1_bounds = ns.map(fn(x383 : Int64) -> @informal_interval.Interval raise {
               let i = x383
               eval_m_taylor_partial_bound(p_second, i, ti)
-            }, ns)
+            })
             let op_star_3 : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x386 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
               fn(x387 : @informal_interval.Interval) -> @informal_interval.Interval raise {
                 ((x384 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x385 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_second, x384, x385))(x386, x387)
@@ -872,14 +872,14 @@ pub fn eval_m_taylor_inv(x405 : Int64, x406 : Int64, x407 : MTaylorInterval) -> 
       ((x415 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x416 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x415, x416))(x417, x418)
     }
   }
-  let df = @lib.map(fn(x419 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+  let df = ti.df.map(fn(x419 : @informal_interval.Interval) -> @informal_interval.Interval raise {
     let d = x419
     op_star_1(u_bounds)(d)
-  }, ti.df)
-  let d1_bounds = @lib.map(fn(x420 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d1_bounds = ns.map(fn(x420 : Int64) -> @informal_interval.Interval raise {
     let i = x420
     eval_m_taylor_partial_bound(p_second, i, ti)
-  }, ns)
+  })
   let (inv_1, op_star_2) = ((x421 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.inv_interval(p_second, x421), fn(x424 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
     fn(x425 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       ((x422 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x423 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_second, x422, x423))(x424, x425)
@@ -934,14 +934,14 @@ pub fn eval_m_taylor_sqrt(x441 : Int64, x442 : Int64, x443 : MTaylorInterval) ->
       ((x449 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x450 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x449, x450))(x451, x452)
     }
   }
-  let df = @lib.map(fn(x453 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+  let df = ti.df.map(fn(x453 : @informal_interval.Interval) -> @informal_interval.Interval raise {
     let d = x453
     op_star_1(u_bounds)(d)
-  }, ti.df)
-  let d1_bounds = @lib.map(fn(x454 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d1_bounds = ns.map(fn(x454 : Int64) -> @informal_interval.Interval raise {
     let i = x454
     eval_m_taylor_partial_bound(p_second, i, ti)
-  }, ns)
+  })
   let (neg, sqrt, inv_1, op_star_2) = (fn(x455 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval {
     @informal_interval.neg_interval(x455.0, x455.1)
   }, (x456 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.sqrt_interval(p_second, x456), (x457 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.inv_interval(p_second, x457), fn(x460 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
@@ -995,14 +995,14 @@ pub fn eval_m_taylor_exp(x478 : Int64, x479 : Int64, x480 : MTaylorInterval) -> 
       ((x482 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x483 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x482, x483))(x484, x485)
     }
   }
-  let df = @lib.map(fn(x486 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+  let df = ti.df.map(fn(x486 : @informal_interval.Interval) -> @informal_interval.Interval raise {
     let d = x486
     op_star(u_bounds)(d)
-  }, ti.df)
-  let d1_bounds = @lib.map(fn(x487 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d1_bounds = ns.map(fn(x487 : Int64) -> @informal_interval.Interval raise {
     let i = x487
     eval_m_taylor_partial_bound(p_second, i, ti)
-  }, ns)
+  })
   let exp_1 : (@informal_interval.Interval) -> @informal_interval.Interval raise = (x488 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_exp.exp_interval(p_second, x488)
   let exp_f = exp_1(f1_bound)
   let (d1, d2) = (exp_f, exp_f)
@@ -1047,14 +1047,14 @@ pub fn eval_m_taylor_log(x502 : Int64, x503 : Int64, x504 : MTaylorInterval) -> 
       ((x506 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x507 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x506, x507))(x508, x509)
     }
   }
-  let df = @lib.map(fn(x510 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+  let df = ti.df.map(fn(x510 : @informal_interval.Interval) -> @informal_interval.Interval raise {
     let d = x510
     op_star(u_bounds)(d)
-  }, ti.df)
-  let d1_bounds = @lib.map(fn(x511 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d1_bounds = ns.map(fn(x511 : Int64) -> @informal_interval.Interval raise {
     let i = x511
     eval_m_taylor_partial_bound(p_second, i, ti)
-  }, ns)
+  })
   let (neg, pow2, inv_1) = (fn(x512 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval {
     @informal_interval.neg_interval(x512.0, x512.1)
   }, (x513 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.pow_interval(p_second, 2L, x513), (x514 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.inv_interval(p_second, x514))
@@ -1102,14 +1102,14 @@ pub fn eval_m_taylor_matan(x528 : Int64, x529 : Int64, x530 : MTaylorInterval) -
       ((x532 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x533 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x532, x533))(x534, x535)
     }
   }
-  let df = @lib.map(fn(x536 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+  let df = ti.df.map(fn(x536 : @informal_interval.Interval) -> @informal_interval.Interval raise {
     let d = x536
     op_star(u_bounds)(d)
-  }, ti.df)
-  let d1_bounds = @lib.map(fn(x537 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d1_bounds = ns.map(fn(x537 : Int64) -> @informal_interval.Interval raise {
     let i = x537
     eval_m_taylor_partial_bound(p_second, i, ti)
-  }, ns)
+  })
   let t538 = @informal_matan.ddmatan_interval(p_second)
   let (dmatan_1, ddmatan) = (@informal_matan.dmatan_interval(p_second), t538)
   let t539 = ddmatan(f1_bound)
@@ -1169,14 +1169,14 @@ fn step_5() -> Unit {
             ((x567 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x568 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x567, x568))(x569, x570)
           }
         }
-        let df = @lib.map(fn(x571 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+        let df = ti.df.map(fn(x571 : @informal_interval.Interval) -> @informal_interval.Interval raise {
           let d = x571
           op_star_1(u_bounds)(d)
-        }, ti.df)
-        let d1_bounds = @lib.map(fn(x572 : Int64) -> @informal_interval.Interval raise {
+        })
+        let d1_bounds = ns.map(fn(x572 : Int64) -> @informal_interval.Interval raise {
           let i = x572
           eval_m_taylor_partial_bound(p_second, i, ti)
-        }, ns)
+        })
         let (_, inv_1, op_plus_1, op_star_2) = (fn(x573 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval {
           @informal_interval.neg_interval(x573.0, x573.1)
         }, (x574 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.inv_interval(p_second, x574), fn(x577 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
@@ -1248,14 +1248,14 @@ pub fn eval_m_taylor_cos(x599 : Int64, x600 : Int64, x601 : MTaylorInterval) -> 
       ((x604 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x605 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x604, x605))(x606, x607)
     }
   }
-  let df = @lib.map(fn(x608 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+  let df = ti.df.map(fn(x608 : @informal_interval.Interval) -> @informal_interval.Interval raise {
     let d = x608
     op_star(u_bounds)(d)
-  }, ti.df)
-  let d1_bounds = @lib.map(fn(x609 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d1_bounds = ns.map(fn(x609 : Int64) -> @informal_interval.Interval raise {
     let i = x609
     eval_m_taylor_partial_bound(p_second, i, ti)
-  }, ns)
+  })
   let (cos, sin_1) = ((x610 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_sin_cos.cos_interval(p_second, x610), (x611 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_sin_cos.sin_interval(p_second, x611))
   let t612 = cos(f1_bound)
   let (d1, d2) = (sin_1(f1_bound), t612)
@@ -1303,14 +1303,14 @@ pub fn eval_m_taylor_sin(x627 : Int64, x628 : Int64, x629 : MTaylorInterval) -> 
       ((x631 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x632 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x631, x632))(x633, x634)
     }
   }
-  let df = @lib.map(fn(x635 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+  let df = ti.df.map(fn(x635 : @informal_interval.Interval) -> @informal_interval.Interval raise {
     let d = x635
     op_star(u_bounds)(d)
-  }, ti.df)
-  let d1_bounds = @lib.map(fn(x636 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d1_bounds = ns.map(fn(x636 : Int64) -> @informal_interval.Interval raise {
     let i = x636
     eval_m_taylor_partial_bound(p_second, i, ti)
-  }, ns)
+  })
   let (cos_1, sin) = ((x637 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_sin_cos.cos_interval(p_second, x637), (x638 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_sin_cos.sin_interval(p_second, x638))
   let neg : (@informal_interval.Interval) -> @informal_interval.Interval raise = fn(x639 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval {
     @informal_interval.neg_interval(x639.0, x639.1)
@@ -1369,14 +1369,14 @@ pub fn eval_m_taylor_asn(x654 : Int64, x655 : Int64, x656 : MTaylorInterval) -> 
       ((x669 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x670 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x669, x670))(x671, x672)
     }
   }
-  let df = @lib.map(fn(x673 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+  let df = ti.df.map(fn(x673 : @informal_interval.Interval) -> @informal_interval.Interval raise {
     let d = x673
     op_star_1(u_bounds)(d)
-  }, ti.df)
-  let d1_bounds = @lib.map(fn(x674 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d1_bounds = ns.map(fn(x674 : Int64) -> @informal_interval.Interval raise {
     let i = x674
     eval_m_taylor_partial_bound(p_second, i, ti)
-  }, ns)
+  })
   let (sqrt_1, inv_1) = ((x675 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.sqrt_interval(p_second, x675), (x676 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.inv_interval(p_second, x676))
   let (op_minus_1, op_star_2, op_slash) = (fn(x679 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
     fn(x680 : @informal_interval.Interval) -> @informal_interval.Interval raise {
@@ -1451,14 +1451,14 @@ pub fn eval_m_taylor_acs(x706 : Int64, x707 : Int64, x708 : MTaylorInterval) -> 
       ((x722 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x723 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(p_lin, x722, x723))(x724, x725)
     }
   }
-  let df = @lib.map(fn(x726 : @informal_interval.Interval) -> @informal_interval.Interval raise {
+  let df = ti.df.map(fn(x726 : @informal_interval.Interval) -> @informal_interval.Interval raise {
     let d = x726
     op_star_1(u_bounds)(d)
-  }, ti.df)
-  let d1_bounds = @lib.map(fn(x727 : Int64) -> @informal_interval.Interval raise {
+  })
+  let d1_bounds = ns.map(fn(x727 : Int64) -> @informal_interval.Interval raise {
     let i = x727
     eval_m_taylor_partial_bound(p_second, i, ti)
-  }, ns)
+  })
   let (neg_1, sqrt_1, inv_1) = (fn(x728 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval {
     @informal_interval.neg_interval(x728.0, x728.1)
   }, (x729 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.sqrt_interval(p_second, x729), (x730 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.inv_interval(p_second, x730))

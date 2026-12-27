@@ -6477,7 +6477,7 @@ fn step_566() -> Unit raise {
   }
   add_real_differentiation_theorems_c.set(fn(x2655 : @list.List[@kernel.Thm]) -> Unit raise {
     let l = x2655
-    let t2656 = @lib.map(eta_tweak, l)
+    let t2656 = l.map(eta_tweak)
     {
       real_differentiation_theorems().val = (real_differentiation_theorems().val).concat(t2656)
       ()

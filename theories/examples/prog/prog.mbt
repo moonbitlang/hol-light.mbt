@@ -811,14 +811,14 @@ fn step_88() -> Unit raise {
     }, w)
     let vs0 = @basics.dest_gabs(abstm).0
     let vl0 = @lib.striplist(@pair.dest_pair, vs0)
-    let t311 = @basics.variables(@bool.list_mk_conj(@lib.map(fn(x310 : (String, @kernel.Thm)) -> @kernel.Term {
+    let t311 = @basics.variables(@bool.list_mk_conj(asl.map(fn(x310 : (String, @kernel.Thm)) -> @kernel.Term {
       (fn(x308 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x308)
       })((fn(x309 : (String, @kernel.Thm)) -> @kernel.Thm {
         x309.1
       })(x310))
-    }, asl).prepend(w)))
-    let vl = @lib.map((x312 : @kernel.Term) => @kernel.variant(t311, x312), vl0)
+    }).prepend(w)))
+    let vl = vl0.map((x312 : @kernel.Term) => @kernel.variant(t311, x312))
     let vs_1 = @lib.end_itlist((x313 : @kernel.Term, x314 : @kernel.Term) => @lib.curry(@pair.mk_pair, x313, x314), vl)
     let v_1 = @basics.genvar(@kernel.type_of(@basics.dest_forall(w).0))
     let (th_1, gens) = repair(vs_1, v_1, @list.List([]))
@@ -865,7 +865,7 @@ pub fn vc_unpack_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 fn step_90() -> Unit raise {
   let t328 = @term_syntax.parse_term("wp(ADO((i : (_) -> Bool), (v : (_, _) -> Bool), (c : Command[_]), (e : (_) -> Bool)), (q : (_) -> Bool)) == i")
   let t329 = @list.List([@term_syntax.parse_term("wp(AWHILE((i : (_) -> Bool), (v : (_, _) -> Bool), (e : (_) -> Bool), (c : Command[_])), (q : (_) -> Bool)) == i"), t328])
-  let wptms = @lib.map(fn(x327 : @kernel.Thm) -> @kernel.Term {
+  let wptms = @list.List([thm_store.get("WP_ASSIGN"), thm_store.get("WP_ITE"), thm_store.get("WP_SKIP"), thm_store.get("WP_ABORT"), thm_store.get("WP_IF"), thm_store.get("WP_ASSERT")]).map(fn(x327 : @kernel.Thm) -> @kernel.Term {
     (fn(x325 : @kernel.Term) -> @kernel.Term {
       (fn(x323 : (@list.List[@kernel.Term], @kernel.Term)) -> @kernel.Term {
         x323.1
@@ -875,7 +875,7 @@ fn step_90() -> Unit raise {
     })((fn(x326 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x326)
     })(x327))
-  }, @list.List([thm_store.get("WP_ASSIGN"), thm_store.get("WP_ITE"), thm_store.get("WP_SKIP"), thm_store.get("WP_ABORT"), thm_store.get("WP_IF"), thm_store.get("WP_ASSERT")])).concat(t329)
+  }).concat(t329)
   let conv : (@kernel.Term) -> @kernel.Term raise = fn(x330 : @kernel.Term) -> @kernel.Term raise {
     let tm = x330
     @lib.tryfind(fn(x331 : @kernel.Term) -> @kernel.Term raise {

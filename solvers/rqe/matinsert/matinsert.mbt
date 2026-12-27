@@ -52,7 +52,7 @@ pub fn[TA] matinsert_v1(x4 : @list.List[@kernel.Term], x5 : Int64, x6 : @kernel.
   let (rol_thm, all2_thm) = @defs.interpmat_thms(mat_thm)
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
   let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all2_thm))
-  let isigns_thms_p = @lib.map(rowinsert(i)(const_thm_p), isigns_thms)
+  let isigns_thms_p = isigns_thms.map(rowinsert(i)(const_thm_p))
   let all2_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
   let mat_thm_p = @defs.mk_interpmat_thm(rol_thm, all2_thm_p)
   cont(mat_thm_p)
@@ -110,7 +110,7 @@ fn step_3() -> Unit raise {
       }
     })(x14)
     s16(x15)
-  }, range, @lib.map(f, range)))
+  }, range, range.map(f)))
   let mk_suc_1 = fn(x17 : Int64) -> @kernel.Thm raise {
     let n_1 = x17
     try {
@@ -185,7 +185,7 @@ fn step_5() -> Unit raise {
       }
     })(x26)
     s28(x27)
-  }, range, @lib.map(f, range)))
+  }, range, range.map(f)))
   let mk_lt = fn(x29 : (Int64, Int64)) -> @kernel.Thm raise {
     let (n1_1, n2_1) = x29
     try {

@@ -373,14 +373,14 @@ fn step_16() -> Unit raise {
   solovay_rule_c.set(fn(x183 : Int64) -> @kernel.Thm raise {
     let n = x183
     let t186 = @list.List([@kernel.mk_comb(@kernel.mk_comb(eld_tm, @nums.mk_small_numeral(0L)), d_tm)])
-    let t187 = @lib.map(fn(x185 : Int64) -> @kernel.Term raise {
+    let t187 = @lib.range(1L, n).map(fn(x185 : Int64) -> @kernel.Term raise {
       let i_1 = x185
       @kernel.mk_comb(@kernel.mk_comb(eld_tm, @nums.mk_small_numeral(i_1)), d_tm)
-    }, @lib.range(1L, n)).concat(t186)
-    let args = @lib.map(fn(x184 : Int64) -> @kernel.Term raise {
+    }).concat(t186)
+    let args = @lib.range(0L, (n - 1L)).map(fn(x184 : Int64) -> @kernel.Term raise {
       let i = x184
       @kernel.mk_comb(@kernel.mk_comb(elv_tm, @nums.mk_small_numeral(i)), v_tm)
-    }, @lib.range(0L, (n - 1L))).concat(t187)
+    }).concat(t187)
     let pty = @lib.itlist(fn(x191 : @kernel.Term, x192 : @kernel.HolType) -> @kernel.HolType raise {
       (fn(x188 : @kernel.HolType) -> ((@kernel.HolType) -> @kernel.HolType raise) {
         fn(x189 : @kernel.HolType) -> @kernel.HolType raise {
@@ -417,7 +417,7 @@ pub fn solovay_rule(x : Int64) -> @kernel.Thm raise {
 ///|
 /// MK_SOLOVAY_PROFORMA
 fn step_17() -> Unit raise {
-  let preths = @lib.map(solovay_rule, @lib.range(0L, 9L))
+  let preths = @lib.range(0L, 9L).map(solovay_rule)
   mk_solovay_proforma_c.set(fn(x198 : Int64) -> @kernel.Thm raise {
     let n = x198
     if (n < 10L) {

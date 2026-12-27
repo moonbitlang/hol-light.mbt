@@ -94,7 +94,7 @@ pub fn tysubst(alist : List[(HolType, HolType)], ty : HolType) -> HolType raise 
       match ty {
         Tyvar(_) => ty
         Tyapp(tycon, args) =>
-          @kernel.mk_type(tycon, @lib.map(a => tysubst(alist, a), args))
+          @kernel.mk_type(tycon, args.map(a => tysubst(alist, a)))
       }
     e => raise e
   }
@@ -253,10 +253,7 @@ pub fn subst(ilist : List[(Term, Term)], tm : Term) -> Term raise {
     return tm
   }
   let (ts, xs) = @lib.unzip(theta)
-  let gs = variants(
-    variables(tm),
-    @lib.map(x => genvar(@kernel.type_of(x)), xs),
-  )
+  let gs = variants(variables(tm), xs.map(x => genvar(@kernel.type_of(x))))
   let tm1 = ssubst(@lib.zip(gs, xs), tm)
   if physical_equal(tm1, tm) {
     tm

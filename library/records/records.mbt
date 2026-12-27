@@ -117,12 +117,9 @@ fn step_3() -> Unit raise {
       let t13 = @list.List([
         (
           tyname_rec,
-          @lib.map(
-            fn(x12 : (String, @kernel.HolType)) -> @kernel.HolType {
+          fields.map(fn(x12 : (String, @kernel.HolType)) -> @kernel.HolType {
               x12.1
-            },
-            fields,
-          ),
+            }),
         ),
       ])
       let (ith, rth) = @ind_types.define_type_raw(
@@ -134,10 +131,7 @@ fn step_3() -> Unit raise {
       let left = @kernel.rand(@equal.lhand(eqn))
       let t14 = @kernel.type_of(left)
       let leftys = @basics.mk_fun_ty(@kernel.type_of(left), t14)
-      let fnms = @lib.map(
-        fn(x15 : (String, @kernel.HolType)) -> String { x15.0 },
-        fields,
-      )
+      let fnms = fields.map(fn(x15 : (String, @kernel.HolType)) -> String { x15.0 })
       let defs = @lib.map2(
         fn(x16 : String, x17 : @kernel.Term) -> @kernel.Thm raise {
           let fnm = x16
@@ -203,15 +197,11 @@ pub fn get_record_components(
   let cth = x20
   let cjs = @basics.conjuncts(@kernel.concl(cth))
   let n = @lib.div_int64(Int::to_int64(@lib.length(cjs)), 2L)
-  let rcjs = @lib.map(
-    fn(x21 : Int64) -> @kernel.Term raise {
+  let rcjs = @lib.range(0L, (n - 1L)).map(fn(x21 : Int64) -> @kernel.Term raise {
       let i = x21
       @lib.el(@lib.int64_to_int((2L * i)), cjs)
-    },
-    @lib.range(0L, (n - 1L)),
-  )
-  @lib.map(
-    fn(x26 : @kernel.Term) -> @kernel.Term raise {
+    })
+  rcjs.map(fn(x26 : @kernel.Term) -> @kernel.Term raise {
       (fn(
         x24 : (@list.List[@kernel.Term], @kernel.Term),
       ) -> @kernel.Term raise {
@@ -231,9 +221,7 @@ pub fn get_record_components(
           @basics.strip_forall(x25)
         })(x26),
       )
-    },
-    rcjs,
-  )
+    })
 }
 
 ///|
@@ -264,7 +252,7 @@ pub fn record_read_write_thms(
       t31,
     )
   }
-  @lib.map(rule, get_record_components(cth))
+  get_record_components(cth).map(rule)
 }
 
 ///|
@@ -308,7 +296,7 @@ pub fn record_strongly_valid_component_thms(
       t39,
     )
   }
-  @lib.map(rule, get_record_components(cth))
+  get_record_components(cth).map(rule)
 }
 
 ///|
@@ -319,10 +307,7 @@ pub fn record_valid_component_thms(
 ) -> @list.List[@kernel.Thm] raise {
   let (ith, cth) = (x40, x41)
   let t42 = record_strongly_valid_component_thms(ith, cth)
-  @lib.map(
-    @drule.match_mp(@components.thm("STRONGLY_VALID_IMP_VALID_COMPONENT")),
-    t42,
-  )
+  t42.map(@drule.match_mp(@components.thm("STRONGLY_VALID_IMP_VALID_COMPONENT")))
 }
 
 ///|
@@ -333,12 +318,9 @@ pub fn record_extensionally_valid_component_thms(
 ) -> @list.List[@kernel.Thm] raise {
   let (ith, cth) = (x43, x44)
   let t45 = record_strongly_valid_component_thms(ith, cth)
-  @lib.map(
-    @drule.match_mp(
+  t45.map(@drule.match_mp(
       @components.thm("STRONGLY_VALID_IMP_EXTENSIONALLY_VALID_COMPONENT"),
-    ),
-    t45,
-  )
+    ))
 }
 
 ///|
@@ -349,7 +331,7 @@ pub fn record_weakly_valid_component_thms(
 ) -> @list.List[@kernel.Thm] raise {
   let (ith, cth) = (x46, x47)
   let t48 = record_valid_component_thms(ith, cth)
-  @lib.map(@drule.match_mp(@components.thm("VALID_IMP_WEAKLY_VALID_COMPONENT")), t48)
+  t48.map(@drule.match_mp(@components.thm("VALID_IMP_WEAKLY_VALID_COMPONENT")))
 }
 
 ///|
@@ -378,13 +360,10 @@ pub fn record_orthogonality_thms(
       cmps,
     ),
   )
-  let cjs = @lib.map(
-    fn(x54 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+  let cjs = dps.map(fn(x54 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
       let (a_2, b_2) = x54
       @basics.list_mk_icomb("orthogonal_components", @list.List([a_2, b_2]))
-    },
-    dps,
-  )
+    })
   let t56 = @simp.rewrite_tac(@list.List([cth]))
   let t55 = @tactics.repeat_tac(
     @tactics.orelse_tac(
@@ -417,13 +396,10 @@ pub fn record_orthogonality_thms(
     ),
     t56,
   )
-  @lib.map(
-    fn(x57 : @kernel.Term) -> @kernel.Thm raise {
+  cjs.map(fn(x57 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x57
       @tactics.prove(tm, tac)
-    },
-    cjs,
-  )
+    })
 }
 
 ///|

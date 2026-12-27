@@ -46,15 +46,15 @@ pub fn fact(x1 : @num.Num) -> @num.Num raise {
 pub fn exp_pos_tables(x2 : Int64, x3 : Int64) -> @list.List[@informal_interval.Interval] raise {
   let pp = x2
   let n = x3
-  let t1 = @lib.map(fn(x4 : Int64) -> @num.Num raise {
+  let t1 = @lib.range(0L, n).map(fn(x4 : Int64) -> @num.Num raise {
     let i = x4
     fact(@num.num_of_int64(i))
-  }, @lib.range(0L, n))
+  })
   let f : (@num.Num) -> @informal_interval.Interval raise = fn(x5 : @num.Num) -> @informal_interval.Interval raise {
     let n_1 = x5
     @informal_interval.inv_interval(pp, @informal_interval.mk_num_interval(n_1))
   }
-  @lib.map(f, t1)
+  t1.map(f)
 }
 
 ///|
@@ -62,20 +62,20 @@ pub fn exp_pos_tables(x2 : Int64, x3 : Int64) -> @list.List[@informal_interval.I
 pub fn exp_neg_tables(x6 : Int64, x7 : Int64) -> ((@list.List[@informal_interval.Interval], @list.List[@informal_interval.Interval])) raise {
   let pp = x6
   let n = x7
-  let t1 = @lib.map(fn(x8 : Int64) -> @num.Num raise {
+  let t1 = @lib.range(0L, @lib.div_int64(n, 2L)).map(fn(x8 : Int64) -> @num.Num raise {
     let i = x8
     fact(@num.num_of_int64((2L * i)))
-  }, @lib.range(0L, @lib.div_int64(n, 2L)))
-  let t2 = @lib.map(fn(x9 : Int64) -> @num.Num raise {
+  })
+  let t2 = @lib.range(0L, (@lib.div_int64((n + 1L), 2L) - 1L)).map(fn(x9 : Int64) -> @num.Num raise {
     let i_1 = x9
     fact(@num.num_of_int64(((2L * i_1) + 1L)))
-  }, @lib.range(0L, (@lib.div_int64((n + 1L), 2L) - 1L)))
+  })
   let f : (@num.Num) -> @informal_interval.Interval raise = fn(x10 : @num.Num) -> @informal_interval.Interval raise {
     let n_1 = x10
     @informal_interval.inv_interval(pp, @informal_interval.mk_num_interval(n_1))
   }
-  let t11 = @lib.map(f, t2)
-  (@lib.map(f, t1), t11)
+  let t11 = t2.map(f)
+  (t1.map(f), t11)
 }
 
 ///|

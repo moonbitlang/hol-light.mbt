@@ -259,12 +259,9 @@ pub fn reachable_state_tac(
         "P",
         @lib.rev_itlist(
           @basics.mk_fun_ty,
-          @lib.map(
-            fn(x43 : @kernel.Term) -> @kernel.HolType {
+          vars.map(fn(x43 : @kernel.Term) -> @kernel.HolType {
               @kernel.type_of(x43)
-            },
-            vars,
-          ),
+            }),
           @kernel.aty,
         ),
       )
@@ -1207,7 +1204,7 @@ fn step_15() -> Unit raise {
   ) raise {
     let (_, w) as gl = x141
     let wvs = @lib.filter(has_word_ty, @kernel.frees(w))
-    let t142 = @lib.map(boolify, wvs)
+    let t142 = wvs.map(boolify)
     let bvs = @basics.variants(@kernel.frees(w), t142)
     let bvs_p = @basics.variants(bvs.concat(@kernel.frees(w)), bvs)
     let btup = @lib.end_itlist(
@@ -1226,18 +1223,18 @@ fn step_15() -> Unit raise {
     let init_p = @basics.mk_gabs(
       btup,
       @basics.subst(
-        @lib.zip(bvs, @lib.map(mk_bit(@term_syntax.parse_term("0")), wvs)),
+        @lib.zip(bvs, wvs.map(mk_bit(@term_syntax.parse_term("0")))),
         init_,
       ),
     )
     let (step, conc) = @basics.dest_imp(stepconc)
     let (itm_2, stepimp) = @basics.dest_forall(step)
     let t148 = @kernel.rand(stepimp)
-    let t147 = @lib.zip(bvs_p, @lib.map(mk_bit(plus1(itm_2)), wvs))
+    let t147 = @lib.zip(bvs_p, wvs.map(mk_bit(plus1(itm_2))))
     let step_p = @basics.list_mk_gabs(
       @list.List([btup, btup_p]),
       @basics.subst(
-        @lib.zip(bvs, @lib.map(mk_bit(itm_2), wvs)).concat(t147),
+        @lib.zip(bvs, wvs.map(mk_bit(itm_2))).concat(t147),
         t148,
       ),
     )
@@ -1245,14 +1242,13 @@ fn step_15() -> Unit raise {
     let t149 = @kernel.rand(finalimp)
     let final_p = @basics.mk_gabs(
       btup_p,
-      @basics.subst(@lib.zip(bvs_p, @lib.map(mk_bit(jtm), wvs)), t149),
+      @basics.subst(@lib.zip(bvs_p, wvs.map(mk_bit(jtm))), t149),
     )
     let th1 = @bool.ispecl(@list.List([step_p, init_p, final_p]), pth)
     let th2 = @simp.rewrite_rule(@list.List([@pair.thm("FORALL_PAIR_FUN_THM")]))(th1)
     let t152 = mk_bit(itm_2)
     let th3 = @bool.specl(
-      @lib.map(
-        fn(x153 : @kernel.Term) -> @kernel.Term raise {
+      wvs.map(fn(x153 : @kernel.Term) -> @kernel.Term raise {
           ((x151 : @kernel.Term) => {
             @lib.curry(
               fn(x150 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
@@ -1262,9 +1258,7 @@ fn step_15() -> Unit raise {
               x151,
             )
           })(t152(x153))
-        },
-        wvs,
-      ),
+        }),
       th2,
     )
     let th4 = @equal.conv_rule(@equal.top_depth_conv(@pair.gen_beta_conv), th3)
@@ -1512,7 +1506,7 @@ pub fn abbreviate_carrying_tac(
 ///|
 /// LSB_CARRY_RULE
 fn step_18() -> Unit raise {
-  let rules = @lib.map(@drule.match_mp, @bool.conjuncts_rule(thm_store.get("LSB_CARRYING")))
+  let rules = @bool.conjuncts_rule(thm_store.get("LSB_CARRYING")).map(@drule.match_mp)
   lsb_carry_rule_c.set(fn(x183 : @kernel.Thm) -> @kernel.Thm raise {
     let x = x183
     @lib.tryfind(
@@ -1539,7 +1533,7 @@ pub fn lsb_carry_rule(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// XSB_CARRY_RULE
 fn step_19() -> Unit raise {
-  let rules = @lib.map(@drule.match_mp, @bool.conjuncts_rule(thm_store.get("XSB_CARRYING")))
+  let rules = @bool.conjuncts_rule(thm_store.get("XSB_CARRYING")).map(@drule.match_mp)
   xsb_carry_rule_c.set(fn(x185 : @kernel.Thm) -> @kernel.Thm raise {
     let x = x185
     @lib.tryfind(
@@ -1778,7 +1772,7 @@ fn step_23() -> Unit raise {
         ),
       )
     })(
-      ((x215 : @list.List[@kernel.Thm]) => @lib.map(lsb_carry_rule, x215))(x216),
+      ((x215 : @list.List[@kernel.Thm]) => x215.map(lsb_carry_rule))(x216),
     )
   })
   let t207 = @tactics.assum_list(fn(
@@ -1898,7 +1892,7 @@ fn step_23() -> Unit raise {
         ),
       )
     })(
-      ((x205 : @list.List[@kernel.Thm]) => @lib.map(xsb_carry_rule, x205))(x206),
+      ((x205 : @list.List[@kernel.Thm]) => x205.map(xsb_carry_rule))(x206),
     )
   })
   let t196 = @simp.simp_tac(@list.List([]))
@@ -2062,7 +2056,7 @@ fn step_24() -> Unit raise {
       if ndj == @list.List([]) {
         true_tm
       } else {
-        @bool.list_mk_conj(@lib.map(@kernel.rand, ndj))
+        @bool.list_mk_conj(ndj.map(@kernel.rand))
       },
       t231,
     )

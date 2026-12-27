@@ -14271,9 +14271,9 @@ pub fn int123_cert_tac(x10023 : Int64, x10024 : Int64, x10025 : Int64, x10026 : 
     fn(x10037 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s10036(x10037)
     }
-  }, @lib.map(fn(x10038 : Int64) -> @kernel.Term raise {
+  }, @list.List([x_1, y_1, z_1, w_1]).map(fn(x10038 : Int64) -> @kernel.Term raise {
     @int.mk_intconst(int123_num_of_int(x10038))
-  }, @list.List([x_1, y_1, z_1, w_1]))), t10039)((asl, goal))
+  })), t10039)((asl, goal))
 }
 
 ///|
@@ -16976,9 +16976,9 @@ pub fn int124_cert_tac(x11841 : Int64, x11842 : Int64, x11843 : Int64, x11844 : 
     fn(x11855 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s11854(x11855)
     }
-  }, @lib.map(fn(x11856 : Int64) -> @kernel.Term raise {
+  }, @list.List([x_1, y_1, z_1, w_1]).map(fn(x11856 : Int64) -> @kernel.Term raise {
     @int.mk_intconst(int124_num_of_int(x11856))
-  }, @list.List([x_1, y_1, z_1, w_1]))), t11857)((asl, goal))
+  })), t11857)((asl, goal))
 }
 
 ///|
@@ -21266,9 +21266,9 @@ pub fn int125_cert_tac(x14640 : Int64, x14641 : Int64, x14642 : Int64, x14643 : 
     fn(x14654 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s14653(x14654)
     }
-  }, @lib.map(fn(x14655 : Int64) -> @kernel.Term raise {
+  }, @list.List([x_1, y_1, z_1, w_1]).map(fn(x14655 : Int64) -> @kernel.Term raise {
     @int.mk_intconst(int125_num_of_int(x14655))
-  }, @list.List([x_1, y_1, z_1, w_1]))), t14656)((asl, goal))
+  })), t14656)((asl, goal))
 }
 
 ///|
@@ -37244,9 +37244,9 @@ pub fn cross125_cert_tac(x26160 : Int64, x26161 : Int64, x26162 : Int64, x26163 
     fn(x26193 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s26192(x26193)
     }
-  }, @lib.map(fn(x26194 : Int64) -> @kernel.Term raise {
+  }, @list.List([x_3, y_2, z_2, w_3]).map(fn(x26194 : Int64) -> @kernel.Term raise {
     @int.mk_intconst(cross125_num_of_int(x26194))
-  }, @list.List([x_3, y_2, z_2, w_3]))), t26195)((asl, goal))
+  })), t26195)((asl, goal))
 }
 
 ///|
@@ -39197,13 +39197,13 @@ fn step_956() -> Unit raise {
 ///|
 /// CROSS124_FINITE_SHIFT_TAC
 fn step_957() -> Unit raise {
-  cross124_finite_shift_tac_c.set(@tactics.first(@lib.map(fn(x27519 : Int64) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  cross124_finite_shift_tac_c.set(@tactics.first(@lib.range(1L, 9L).map(fn(x27519 : Int64) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let s = x27519
     let t27523 = @tactics.accept_tac(@bool.thm("TRUTH"))
     let t27522 = @tactics.conv_tac(@calc_num.num_reduce_conv)
     let t27521 = @simp.rewrite_tac(@list.List([thm_store.get("num_shift_rem")]))
     @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@nums.mk_small_numeral(s)), t27521), t27522), t27523)
-  }, @lib.range(1L, 9L))))
+  })))
 }
 
 ///|
@@ -39980,9 +39980,9 @@ pub fn cross124_cert_tac(x27949 : Int64, x27950 : Int64, x27951 : Int64, x27952 
     fn(x27980 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s27979(x27980)
     }
-  }, @lib.map(fn(x27981 : Int64) -> @kernel.Term raise {
+  }, @list.List([x_3, y_2, z_2, w_3]).map(fn(x27981 : Int64) -> @kernel.Term raise {
     @int.mk_intconst(cross124_num_of_int(x27981))
-  }, @list.List([x_3, y_2, z_2, w_3]))), t27982)((asl, goal))
+  })), t27982)((asl, goal))
 }
 
 ///|
@@ -41200,13 +41200,13 @@ fn step_1037() -> Unit raise {
 ///|
 /// CROSS124_90_FINITE_SHIFT_TAC
 fn step_1038() -> Unit raise {
-  cross124_90_finite_shift_tac_c.set(@tactics.first(@lib.map(fn(x28691 : Int64) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  cross124_90_finite_shift_tac_c.set(@tactics.first(@list.List([1L, 2L]).map(fn(x28691 : Int64) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let s = x28691
     let t28695 = @tactics.accept_tac(@bool.thm("TRUTH"))
     let t28694 = @tactics.conv_tac(@calc_num.num_reduce_conv)
     let t28693 = @simp.rewrite_tac(@list.List([thm_store.get("num_shift_rem")]))
     @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@nums.mk_small_numeral(s)), t28693), t28694), t28695)
-  }, @list.List([1L, 2L]))))
+  })))
 }
 
 ///|

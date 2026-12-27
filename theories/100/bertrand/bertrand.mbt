@@ -4694,13 +4694,13 @@ fn step_74() -> Unit raise {
 /// BERTRAND
 fn step_75() -> Unit raise {
   let t3076 = @term_syntax.parse_term("prime")
-  let t3080 = @meson.asm_meson_tac(@lib.map(fn(x3079 : Int64) -> @kernel.Thm raise {
+  let t3080 = @meson.asm_meson_tac(@list.List([2L, 3L, 5L, 7L, 13L, 23L, 43L, 83L, 163L, 317L, 631L, 1259L, 2503L]).map(fn(x3079 : Int64) -> @kernel.Thm raise {
     (fn(x3078 : @kernel.Term) -> @kernel.Thm raise {
       @pocklington.prime_conv(((x3077 : @kernel.Term) => @lib.curry(fn(x3075 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
         @kernel.mk_comb(x3075.0, x3075.1)
       }, t3076, x3077))(x3078))
     })(@nums.mk_small_numeral(x3079))
-  }, @list.List([2L, 3L, 5L, 7L, 13L, 23L, 43L, 83L, 163L, 317L, 631L, 1259L, 2503L])))
+  }))
   let t3074 = @simp.asm_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(0 < (n : Num)) == !(n == 0)"))]))
   let t3073 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), thm_store.get("LANDAU_TRICK")))
   let t3072 = @simp.asm_simp_tac(@list.List([thm_store.get("BIG_BERTRAND")]))

@@ -20012,7 +20012,7 @@ fn step_1081() -> Unit raise {
     let points = find_points(mtm_2)(bod)
     let in_mspace_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x11153 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x11153
-    }, @lib.map(mk_in_mspace_th, points))
+    }, points.map(mk_in_mspace_th))
     let in_mspace2_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(conj1_conv(in_mspace_conv), in_mspace_conv)
     let pconv : (@kernel.Term) -> @kernel.Thm raise = @simp.imp_rewr_conv(@bool.ispec(mtm_2, thm_store.get("MDIST_REFL")))
     let mdist_refl_conv : (@kernel.Term) -> @kernel.Thm raise = fn(x11154 : @kernel.Term) -> @kernel.Thm raise {
@@ -20131,8 +20131,8 @@ fn step_1081() -> Unit raise {
         @kernel.trans(th1_1, th2)
       }
       let t11190 = find_mdist(mtm_2)(tm0_2)
-      let eq1 = @lib.map(maxdist_conv(fset_tm_1), t11190)
-      let eq2 = @lib.map(metric_eq_conv, find_eq(mty_1)(tm0_2))
+      let eq1 = t11190.map(maxdist_conv(fset_tm_1))
+      let eq2 = find_eq(mty_1)(tm0_2).map(metric_eq_conv)
       let th1_2 = augment_mdists_pos_rule(@equal.subs_conv(eq1.concat(eq2))(tm0_2))
       let tm1_1 = @kernel.rand(@kernel.concl(th1_2))
       let t11191 = @calc_rat.real_arith(tm1_1)
@@ -20149,7 +20149,7 @@ fn step_1081() -> Unit raise {
         e => raise e
       }
       let th1_3 = try {
-        @lib.end_itlist(@bool.conj, @lib.map(basic_metric_arith, tml))
+        @lib.end_itlist(@bool.conj, tml.map(basic_metric_arith))
       } catch {
         Failure(s_5) => raise Failure(("end_itlist " + s_5))
         e => raise e

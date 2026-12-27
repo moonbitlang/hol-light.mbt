@@ -80,14 +80,14 @@ pub fn fact(x11 : @num.Num) -> @num.Num raise {
 pub fn atn_tables(x12 : Int64, x13 : Int64) -> ((@list.List[@informal_interval.Interval], @list.List[@informal_interval.Interval])) raise {
   let pp = x12
   let n = x13
-  let t1 = @lib.map(fn(x14 : Int64) -> Int64 {
+  let t1 = @lib.range(0L, @lib.div_int64(n, 2L)).map(fn(x14 : Int64) -> Int64 {
     let i = x14
     ((4L * i) + 1L)
-  }, @lib.range(0L, @lib.div_int64(n, 2L)))
-  let t2 = @lib.map(fn(x15 : Int64) -> Int64 {
+  })
+  let t2 = @lib.range(0L, (@lib.div_int64((n + 1L), 2L) - 1L)).map(fn(x15 : Int64) -> Int64 {
     let i_1 = x15
     ((4L * i_1) + 3L)
-  }, @lib.range(0L, (@lib.div_int64((n + 1L), 2L) - 1L)))
+  })
   let f : (Int64) -> @informal_interval.Interval raise = fn(x16 : Int64) -> @informal_interval.Interval raise {
     let n_1 = x16
     if (n_1 == 1L) {
@@ -96,8 +96,8 @@ pub fn atn_tables(x12 : Int64, x13 : Int64) -> ((@list.List[@informal_interval.I
       @informal_interval.inv_interval(pp, @informal_interval.mk_num_interval(@num.num_of_int64(n_1)))
     }
   }
-  let t17 = @lib.map(f, t2)
-  (@lib.map(f, t1), t17)
+  let t17 = t2.map(f)
+  (t1.map(f), t17)
 }
 
 ///|

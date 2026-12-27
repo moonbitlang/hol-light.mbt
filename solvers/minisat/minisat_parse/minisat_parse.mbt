@@ -169,7 +169,7 @@ fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 : Int
   let rcv = x46
   let rc = @lib.array_get(rcv, @lib.int64_to_int(lr))
   let rcl = @basics.disjuncts(rc)
-  let lnl = @lib.map(literaltoint3, rcl)
+  let lnl = rcl.map(literaltoint3)
   let lns = @lib.fold_left(fn(x47 : @sorted_set.SortedSet[(Bool, Int64)], x48 : (Bool, Int64)) -> @sorted_set.SortedSet[(Bool, Int64)] {
     let s = x47
     let e = x48
@@ -182,14 +182,14 @@ fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 : Int
       }
     })(x51)
     @lib.int64_to_int(s53(x52))
-  }, @lib.setify(@lib.map(fn(x54 : (Bool, Int64)) -> Int64 {
+  }, @lib.setify(lnl.map(fn(x54 : (Bool, Int64)) -> Int64 {
     let (isn, vi) = x54
     if isn {
       ((2L * vi) + 1L)
     } else {
       (2L * vi)
     }
-  }, lnl)))
+  })))
   if issameclause(il, slnl) {
     @lib.array_set(scl, @lib.int64_to_int(lr), cc)
     (lr, (rc, lns))

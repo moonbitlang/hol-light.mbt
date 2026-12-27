@@ -1258,13 +1258,13 @@ pub fn geom_horizontal_plane_tac(x730 : @kernel.Term) -> ((@tactics.Goal) -> @ta
     (fn(x732 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       let (asl, w) = x732
       let (_, _) = @basics.strip_forall(w)
-      let t737 = @kernel.freesl(@lib.map(fn(x736 : (String, @kernel.Thm)) -> @kernel.Term {
+      let t737 = @kernel.freesl(asl.map(fn(x736 : (String, @kernel.Thm)) -> @kernel.Term {
         (fn(x734 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x734)
         })((fn(x735 : (String, @kernel.Thm)) -> @kernel.Thm {
           x735.1
         })(x736))
-      }, asl))
+      }))
       let avs_p = @lib.subtract(@kernel.frees(w), t737)
       let (avs_1, _) = @basics.strip_forall(w)
       let t741 = @tactics.spec_tac(p, p)
@@ -9667,9 +9667,9 @@ fn step_313() -> Unit raise {
     let t_1 = x6302
     let t6304 = @list.List([@simp.asm_rewrite_tac(@list.List([@sets.thm("INSERT_AC"), @convex.thm("COPLANAR_3")])), @tactics.all_tac])
     @tactics.thenl(@class.asm_cases_tac(t_1), t6304)
-  }, @lib.map(fn(x6305 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+  }, distinctpairs_l(@list.List([@term_syntax.parse_term("(v3 : Cart[Real, 3])"), t6308, t6307, t6306])).map(fn(x6305 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
     @basics.mk_eq(x6305.0, x6305.1)
-  }, distinctpairs_l(@list.List([@term_syntax.parse_term("(v3 : Cart[Real, 3])"), t6308, t6307, t6306]))))
+  }))
   let t6316 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6309), t6310), t6311), t6312), t6313), t6314), t6315)
   thm_store.set("MEASURE_LUNE_DECOMPOSITION", @tactics.prove(@term_syntax.parse_term("∀ v1 : Cart[Real, 3], ∀ v2 : Cart[Real, 3], ∀ v3 : Cart[Real, 3], real_of_num(0) <= (r : Real) && !coplanar({vec(0), v1, v2, v3}) → measure(INTER(ball((vec(0), r)), aff_gt({vec(0)}, {v1, v2, v3}))) + measure(INTER(ball((vec(0), r)), aff_gt({vec(0)}, {-v1, v2, v3}))) == dihV(vec(0), v1, v2, v3) * (real_of_num(2) * (pow(r, 3) / real_of_num(3)))"), t6316))
 }

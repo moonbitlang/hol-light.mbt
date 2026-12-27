@@ -5309,12 +5309,9 @@ fn step_94() -> Unit raise {
   )
   let t598 = @term_syntax.parse_term("(l : (A, A) -> Bool)")
   match
-    @lib.map(
-      fn(x600 : @kernel.Thm) -> @kernel.Thm raise {
+    t602.map(fn(x600 : @kernel.Thm) -> @kernel.Thm raise {
         ((x599 : @kernel.Thm) => @bool.gen(t598, x599))(@bool.disch_all(x600))
-      },
-      t602,
-    ) {
+      }) {
     More(
       poset_refl,
       tail=More(poset_trans, tail=More(poset_antisym, tail=Empty))
@@ -5361,12 +5358,9 @@ fn step_96() -> Unit raise {
   )
   let t604 = @term_syntax.parse_term("(l : (A, A) -> Bool)")
   match
-    @lib.map(
-      fn(x606 : @kernel.Thm) -> @kernel.Thm raise {
+    t608.map(fn(x606 : @kernel.Thm) -> @kernel.Thm raise {
         ((x605 : @kernel.Thm) => @bool.gen(t604, x605))(@bool.disch_all(x606))
-      },
-      t608,
-    ) {
+      }) {
     More(
       woset_refl,
       tail=More(

@@ -329,7 +329,7 @@ fn sot(pr : Int32, ty : HolType) -> String raise {
       let s2 = sot(7, ty2)
       soc("^", pr > 6, @list.List([sot(6, ty1), s2]))
     }
-    Tyapp(con, args) => soc(",", true, @lib.map(a => sot(0, a), args)) + con
+    Tyapp(con, args) => soc(",", true, args.map(a => sot(0, a))) + con
     Tyvar(s) => s
   }
 }

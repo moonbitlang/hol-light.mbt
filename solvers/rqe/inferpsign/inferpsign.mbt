@@ -34,14 +34,14 @@ pub fn inferpsign_row(x4 : @list.List[@kernel.Term], x5 : @list.List[@kernel.Thm
   let div_thms = x8
   let t11 = @defs.interpsigns_thms2(p_thm)
   let t9 = @simp.pure_rewrite_rule(@list.List([@defs.thm("interpsigns")]))
-  let pthms = @lib.map(fn(x10 : @kernel.Thm) -> @kernel.Thm raise {
+  let pthms = t11.map(fn(x10 : @kernel.Thm) -> @kernel.Thm raise {
     @equal.beta_rule(t9(x10))
-  }, t11)
+  })
   let t14 = @defs.interpsigns_thms2(q_thm)
   let t12 = @simp.pure_rewrite_rule(@list.List([@defs.thm("interpsigns")]))
-  let qthms = @lib.map(fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
+  let qthms = t14.map(fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
     @equal.beta_rule(t12(x13))
-  }, t14)
+  })
   let (_, set, _) = @defs.dest_interpsigns(p_thm)
   if @lib.can((x15 : @list.List[@kernel.Thm]) => @rqe_lib.get_index(isign_eq_zero, x15), pthms) {
     let ind = @rqe_lib.get_index(isign_eq_zero, pthms)
@@ -143,11 +143,11 @@ pub fn inferpsign_v1(x18 : @list.List[@kernel.Term], x19 : @list.List[@kernel.Th
   let (rol_thm, sgn_thm) = @defs.interpmat_thms(mat_thm)
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
   let conj_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(sgn_thm))
-  let split_thms = @lib.map(split_interpsigns, conj_thms)
-  let conj_thms_p = @lib.map(fn(x22 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm raise {
+  let split_thms = conj_thms.map(split_interpsigns)
+  let conj_thms_p = split_thms.map(fn(x22 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm raise {
     let (x, y) = x22
     inferpsign_row(vars, sgns, x, y, div_thms)
-  }, split_thms)
+  })
   let all_thm = @defs.mk_all2_interpsigns(part_thm, conj_thms_p)
   let mat_thm_p = @defs.mk_interpmat_thm(rol_thm, all_thm)
   mat_thm_p
@@ -275,7 +275,7 @@ fn step_2() -> Unit raise {
             let (pts, pols, signs) = @defs.dest_interpmat(@kernel.concl(mat_thm))
             let pols_p = @basics.dest_list(pols)
             let signsl = @basics.dest_list(signs)
-            let signs_p = @lib.map(@basics.dest_list, signsl)
+            let signs_p = signsl.map(@basics.dest_list)
             let pols_len = Int::to_int64(@lib.length(@lib.hd(signs_p)))
             let pols_len2 = @lib.div_int64(pols_len, 2L)
             let pt_sgnl = @rqe_lib.ith(ind, signsl)

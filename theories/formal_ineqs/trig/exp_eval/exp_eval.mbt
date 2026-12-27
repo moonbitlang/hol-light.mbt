@@ -280,20 +280,20 @@ pub fn mk_exp_bound_tables(x122 : @kernel.Thm) -> ((Int64) -> ((Int64) -> (@kern
       let th1 = @equal.conv_rule(@calc_num.num_reduce_conv, th0)
       let poly_tms0 = find_poly_f(@kernel.concl(th1))
       let t138 = @equal.redepth_conv(@calc_num.num_conv)
-      let ns_th = @lib.map(fn(x141 : @kernel.Term) -> @kernel.Thm raise {
+      let ns_th = poly_tms0.map(fn(x141 : @kernel.Term) -> @kernel.Thm raise {
         (fn(x140 : @kernel.Term) -> @kernel.Thm raise {
           (fn(x139 : @kernel.Term) -> @kernel.Thm raise {
             t138(@kernel.rand(x139))
           })(@kernel.rand(x140))
         })(@kernel.rator(x141))
-      }, poly_tms0)
+      })
       let th2 = @simp.rewrite_rule(ns_th.concat(@list.List([@more_list.thm("TABLE_SUC"), @more_list.thm("TABLE_0"), @lists.thm("APPEND")])))(th1)
       let bound_th = reduce_rule(th2)
       let poly_tms = find_poly_f(@kernel.concl(bound_th))
-      let cs_tms = @lib.map(fn(x142 : @kernel.Term) -> @kernel.Term raise {
+      let cs_tms = poly_tms.map(fn(x142 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x142))
-      }, poly_tms)
-      let cs_lists = @lib.map(@poly_eval.mk_poly_coeffs(pp), cs_tms)
+      })
+      let cs_lists = cs_tms.map(@poly_eval.mk_poly_coeffs(pp))
       (bound_th, @lib.zip(cs_tms, cs_lists))
     }
   }

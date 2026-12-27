@@ -109,7 +109,7 @@ fn code_of_term(t : Term) -> Int32 raise {
   }
   @lib.itlist(
     (b, acc) => if b { 1 + 2 * acc } else { 2 * acc },
-    @lib.map(bool_of_term, tms.rev()),
+    tms.rev().map(bool_of_term),
     0,
   )
 }
@@ -285,7 +285,7 @@ fn Ctx::print_string_or_list(self : Ctx, tm : Term) -> Unit raise {
     if @kernel.dest_type(@lib.hd(targs)).0 != "char" {
       failure()
     }
-    Some(ocaml_escaped(@lib.map(code_of_term, tms).to_array()))
+    Some(ocaml_escaped(tms.map(code_of_term).to_array()))
   } catch {
     Failure(_) => None
     e => raise e

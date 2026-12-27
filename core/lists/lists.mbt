@@ -2820,20 +2820,14 @@ fn step_134() -> Unit raise {
           (@lib.hd(@kernel.dest_type(@kernel.type_of(ltm)).1), @kernel.aty),
         ])
         match
-          @lib.map(
-            fn(x322 : @kernel.Term) -> @kernel.Term {
+          avars.map(fn(x322 : @kernel.Term) -> @kernel.Term {
               ((x321 : @kernel.Term) => @kernel.inst(tyin, x321))(x322)
-            },
-            avars,
-          ) {
+            }) {
           More(h_tm, tail=More(n_tm, tail=More(t_tm, tail=Empty))) =>
             match
-              @lib.map(
-                fn(x324 : @kernel.Thm) -> @kernel.Thm {
+              pths.map(fn(x324 : @kernel.Thm) -> @kernel.Thm {
                   ((x323 : @kernel.Thm) => @kernel.inst_type(tyin, x323))(x324)
-                },
-                pths,
-              ) {
+                }) {
               More(
                 pth_init,
                 tail=More(pth_base, tail=More(pth_step, tail=Empty))
@@ -2902,7 +2896,7 @@ fn step_135() -> Unit raise {
     @term_syntax.parse_term("EL(0, CONS((h : A), (t : List[A]))) == h && ((n : Num) == SUC((m : Num)) → EL(n, CONS(h, t)) == EL(m, t))"),
     t326,
   )
-  let pths = @lib.map(@bool.undisch_all, @bool.conjuncts_rule(pthc))
+  let pths = @bool.conjuncts_rule(pthc).map(@bool.undisch_all)
   let avars = @lib.sort(
     fn(x329 : @kernel.Term, x330 : @kernel.Term) -> Bool raise {
       let s331 = (fn(
@@ -2925,23 +2919,17 @@ fn step_135() -> Unit raise {
           (@lib.hd(@kernel.dest_type(@kernel.type_of(ltm)).1), @kernel.aty),
         ])
         match
-          @lib.map(
-            fn(x334 : @kernel.Term) -> @kernel.Term {
+          avars.map(fn(x334 : @kernel.Term) -> @kernel.Term {
               ((x333 : @kernel.Term) => @kernel.inst(tyin, x333))(x334)
-            },
-            avars,
-          ) {
+            }) {
           More(
             h_tm,
             tail=More(m_tm, tail=More(n_tm, tail=More(t_tm, tail=Empty)))
           ) =>
             match
-              @lib.map(
-                fn(x336 : @kernel.Thm) -> @kernel.Thm {
+              pths.map(fn(x336 : @kernel.Thm) -> @kernel.Thm {
                   ((x335 : @kernel.Thm) => @kernel.inst_type(tyin, x335))(x336)
-                },
-                pths,
-              ) {
+                }) {
               More(pth_base, tail=More(pth_step, tail=Empty)) => {
                 fn conv(x337 : @kernel.Thm) -> @kernel.Thm raise {
                   let th = x337
@@ -3008,7 +2996,7 @@ fn step_136() -> Unit raise {
     @term_syntax.parse_term("(l : List[A]) == APPEND(l, NIL) && APPEND(REVERSE(NIL), l) == l && APPEND(REVERSE(CONS((h : A), (t : List[A]))), l) == APPEND(REVERSE(t), CONS(h, l))"),
     t338,
   )
-  let pths = @lib.map(@bool.undisch_all, @bool.conjuncts_rule(pthc))
+  let pths = @bool.conjuncts_rule(pthc).map(@bool.undisch_all)
   let avars = @lib.sort(
     fn(x341 : @kernel.Term, x342 : @kernel.Term) -> Bool raise {
       let s343 = (fn(
@@ -3028,20 +3016,14 @@ fn step_136() -> Unit raise {
           (@lib.hd(@kernel.dest_type(@kernel.type_of(ltm)).1), @kernel.aty),
         ])
         match
-          @lib.map(
-            fn(x346 : @kernel.Term) -> @kernel.Term {
+          avars.map(fn(x346 : @kernel.Term) -> @kernel.Term {
               ((x345 : @kernel.Term) => @kernel.inst(tyin, x345))(x346)
-            },
-            avars,
-          ) {
+            }) {
           More(h_tm, tail=More(l_tm, tail=More(t_tm, tail=Empty))) =>
             match
-              @lib.map(
-                fn(x348 : @kernel.Thm) -> @kernel.Thm {
+              pths.map(fn(x348 : @kernel.Thm) -> @kernel.Thm {
                   ((x347 : @kernel.Thm) => @kernel.inst_type(tyin, x347))(x348)
-                },
-                pths,
-              ) {
+                }) {
               More(
                 pth_init,
                 tail=More(pth_base, tail=More(pth_step, tail=Empty))
@@ -3105,7 +3087,7 @@ fn step_137() -> Unit raise {
     @term_syntax.parse_term("(l : List[A]) == APPEND(l, NIL) && APPEND(list_of_seq((f : (Num) -> A), 0), l) == l && ((n : Num) == SUC((m : Num)) → APPEND(list_of_seq(f, n), l) == APPEND(list_of_seq(f, m), CONS(f(m), l)))"),
     t350,
   )
-  let pths = @lib.map(@bool.undisch_all, @bool.conjuncts_rule(pthc))
+  let pths = @bool.conjuncts_rule(pthc).map(@bool.undisch_all)
   let avars = @lib.sort(
     fn(x353 : @kernel.Term, x354 : @kernel.Term) -> Bool raise {
       let s355 = (fn(
@@ -3128,23 +3110,17 @@ fn step_137() -> Unit raise {
           (@basics.dest_fun_ty(@kernel.type_of(ftm)).1, @kernel.aty),
         ])
         match
-          @lib.map(
-            fn(x358 : @kernel.Term) -> @kernel.Term {
+          avars.map(fn(x358 : @kernel.Term) -> @kernel.Term {
               ((x357 : @kernel.Term) => @kernel.inst(tyin, x357))(x358)
-            },
-            avars,
-          ) {
+            }) {
           More(
             f_tm,
             tail=More(l_tm, tail=More(m_tm, tail=More(n_tm, tail=Empty)))
           ) =>
             match
-              @lib.map(
-                fn(x360 : @kernel.Thm) -> @kernel.Thm {
+              pths.map(fn(x360 : @kernel.Thm) -> @kernel.Thm {
                   ((x359 : @kernel.Thm) => @kernel.inst_type(tyin, x359))(x360)
-                },
-                pths,
-              ) {
+                }) {
               More(
                 pth_init,
                 tail=More(pth_base, tail=More(pth_step, tail=Empty))
@@ -3338,7 +3314,7 @@ fn step_140() -> Unit raise {
             (2L * f_1)
           }
         },
-        @lib.map(bool_of_term, @lib.rev(tms)),
+        @lib.rev(tms).map(bool_of_term),
         0L,
       )
     }
@@ -3360,14 +3336,11 @@ fn step_140() -> Unit raise {
         "char" {
         @lib.failure()
       } else {
-        let ccs = @lib.map(
-          fn(x370 : @kernel.Term) -> String raise {
+        let ccs = tms_1.map(fn(x370 : @kernel.Term) -> String raise {
             (fn(x369 : Char) -> String raise { @lib.string_make(1L, x369) })(
               char_of_term(x370),
             )
-          },
-          tms_1,
-        )
+          })
         @lib.string_escaped(@lib.implode(ccs))
       }
     } catch {
@@ -3392,13 +3365,10 @@ fn step_140() -> Unit raise {
     x373 : Int64,
   ) -> @kernel.Term raise {
     let c = x373
-    let lis = @lib.map(
-      fn(x374 : Int64) -> @kernel.Term raise {
+    let lis = @lib.range(0L, 7L).map(fn(x374 : Int64) -> @kernel.Term raise {
         let i = x374
         mk_bool(@lib.mod_int64(@lib.div_int64(c, (1L << Int64::to_int(i))), 2L) == 1L)
-      },
-      @lib.range(0L, 7L),
-    )
+      })
     @lib.itlist(
       fn(x375 : @kernel.Term, x376 : @kernel.Term) -> @kernel.Term raise {
         let x = x375
@@ -3429,17 +3399,14 @@ fn step_140() -> Unit raise {
     x380 : String,
   ) -> @kernel.Term raise {
     let s = x380
-    let ns = @lib.map(
-      fn(x381 : Int64) -> Int64 raise {
+    let ns = @lib.range(0L, (Int::to_int64(@lib.string_length(s)) - 1L)).map(fn(x381 : Int64) -> Int64 raise {
         let i_1 = x381
         Int::to_int64(
           Char::to_int(@lib.ocaml_string_get(s, @lib.int64_to_int(i_1))),
         )
-      },
-      @lib.range(0L, (Int::to_int64(@lib.string_length(s)) - 1L)),
-    )
+      })
     let t382 = @term_syntax.parse_type("Char")
-    mk_list(@lib.map(mk_code_1, ns), t382)
+    mk_list(ns.map(mk_code_1), t382)
   }
   let t395 = @term_syntax.parse_term("(c7 : Bool)")
   let t396 = @term_syntax.parse_term("(c6 : Bool)")
@@ -3496,7 +3463,7 @@ fn step_140() -> Unit raise {
     t406,
   )
   let ascii_neqs_ft = (fn(x404 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-    ((x403 : @list.List[@kernel.Thm]) => @lib.map(@bool.eqf_intro, x403))(
+    ((x403 : @list.List[@kernel.Thm]) => x403.map(@bool.eqf_intro))(
       @bool.conjuncts_rule(x404),
     )
   })(
@@ -3540,7 +3507,7 @@ fn step_140() -> Unit raise {
       })(@equal.gsym(x411))
     })(@bool.eqf_elim(x412))
   }
-  let ascii_neqs_tf = @lib.map(f_2, ascii_neqs_ft)
+  let ascii_neqs_tf = ascii_neqs_ft.map(f_2)
   fn findneq(
     x415 : Int64,
     x416 : @list.List[@kernel.Term],

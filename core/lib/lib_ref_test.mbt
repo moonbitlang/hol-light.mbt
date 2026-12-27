@@ -66,13 +66,10 @@ test "lib matches lib.ml" {
   let l = (xs : Array[Int32]) => @list.List(xs)
   r.tr("map", () => {
     il(
-      @lib.map(
-        x => {
-          r.note(si(x))
-          x * 2
-        },
-        l5,
-      ),
+      l5.map(x => {
+        r.note(si(x))
+        x * 2
+      }),
     )
   })
   r.tr("filter", () => {

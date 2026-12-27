@@ -85,9 +85,9 @@ pub fn lookup_sat_num(x4 : Int64) -> @kernel.Term raise {
 pub fn showsatvarmap(x5 : Unit) -> ((Int64, @list.List[(@kernel.Term, Int64)])) {
   let _ = x5
   let (c, st) = sat_var_map().val
-  (c, @lib.map(fn(x6 : (@kernel.Term, (@kernel.Term, Int64))) -> (@kernel.Term, Int64) {
+  (c, @list.List(st.to_array()).map(fn(x6 : (@kernel.Term, (@kernel.Term, Int64))) -> (@kernel.Term, Int64) {
     x6.1
-  }, @list.List(st.to_array())))
+  }))
 }
 
 ///|
@@ -152,7 +152,7 @@ pub fn termtodimacs(x12 : @kernel.Term) -> @list.List[@list.List[(Bool, Int64)]]
   @lib.itlist(fn(x13 : @kernel.Term, x14 : @list.List[@list.List[(Bool, Int64)]]) -> @list.List[@list.List[(Bool, Int64)]] raise {
     let c = x13
     let d = x14
-    d.prepend(@lib.map(literaltoint, @basics.disjuncts(c)))
+    d.prepend(@basics.disjuncts(c).map(literaltoint))
   }, @basics.conjuncts(t), @list.List([]))
 }
 

@@ -2476,16 +2476,13 @@ fn step_1() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise {
       let (asms, c_42) as g_1 = x455
-      let t459 = @lib.map(
-        fn(x458 : (String, @kernel.Thm)) -> @kernel.Term {
+      let t459 = asms.map(fn(x458 : (String, @kernel.Thm)) -> @kernel.Term {
           (fn(x456 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x456) })(
             (fn(x457 : (String, @kernel.Thm)) -> @kernel.Thm { x457.1 })(
               x458,
             ),
           )
-        },
-        asms,
-      )
+        })
       let cnv_p = augment_l(cnv_1)(t459)
       let t460 = @tactics.try_tac(@tactics.accept_tac(@bool.thm("TRUTH")))
       @tactics.then_tac(
@@ -3199,7 +3196,7 @@ fn step_1() -> Unit raise {
         ) raise) raise,
       ] raise {
         let ts_6 = x611
-        let ths_p = @lib.map(@kernel.assume_rule, ts_6)
+        let ths_p = ts_6.map(@kernel.assume_rule)
         let t612 = ths_p.concat(mp_closure(ths)(ths_p))
         let ths_p_p = mp_closure(ths_p)(ths_p).concat(t612)
         self__11(
@@ -3499,7 +3496,7 @@ fn step_1() -> Unit raise {
   ) raise) raise {
     let ths_3 = x644
     let t646 = ctximpconv_tac(
-      rewrite_ctximpconv(@lib.flat(@lib.map(preprocess, ths_3))),
+      rewrite_ctximpconv(@lib.flat(ths_3.map(preprocess))),
     )
     (x647 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => {
       fail_if_unchanged_l(t646, x647)
@@ -3560,7 +3557,7 @@ fn step_1() -> Unit raise {
         ] raise {
           rewrite_ctximpconv(preprocess(x650))
         }
-        repeat_unchanged_ctximpconv(@lib.map(fcnv, ths_4))
+        repeat_unchanged_ctximpconv(ths_4.map(fcnv))
       }
     }
     let t651 = ctximpconv_tac(cnv_4)
@@ -3758,22 +3755,16 @@ fn step_1() -> Unit raise {
             VarianceT::Contra =>
               (mkimpl_conj_contra_ctxt, mkimpr_conj_contra_ctxt)
           }
-          let th1s = @lib.map(
-            left,
-            ((x668, x669, x670, x671) => {
+          let th1s = ((x668, x669, x670, x671) => {
               mapply_with_context_l(
                 disch_conj, strip_conj_1, x668, x669, x670, x671,
               )
-            })(c_56, t2_17, v_43, t1_15),
-          )
-          let th2s = @lib.map(
-            right,
-            ((x668, x669, x670, x671) => {
+            })(c_56, t2_17, v_43, t1_15).map(left)
+          let th2s = ((x668, x669, x670, x671) => {
               mapply_with_context_l(
                 disch_conj, strip_conj_1, x668, x669, x670, x671,
               )
-            })(c_56, t1_15, v_43, t2_17),
-          )
+            })(c_56, t1_15, v_43, t2_17).map(right)
           th1s.concat(th2s)
         }
       },
@@ -3807,14 +3798,11 @@ fn step_1() -> Unit raise {
         fn(x683 : @kernel.Term) -> @list.List[@kernel.Thm] raise {
           let t_70 = x683
           let (t1_16, t2_18) = @basics.dest_disj(t_70)
-          let th1s_1 = @lib.map(
-            fn(x684 : @kernel.Thm) -> @kernel.Thm raise {
+          let th1s_1 = apply_l(c_57)(v_44)(t1_16).map(fn(x684 : @kernel.Thm) -> @kernel.Thm raise {
               mkimpl_disj(x684)(t2_18)
-            },
-            apply_l(c_57)(v_44)(t1_16),
-          )
+            })
           let t685 = apply_l(c_57)(v_44)(t2_18)
-          let th2s_1 = @lib.map(mkimpr_disj(t1_16), t685)
+          let th2s_1 = t685.map(mkimpr_disj(t1_16))
           th1s_1.concat(th2s_1)
         }
       },
@@ -3849,20 +3837,14 @@ fn step_1() -> Unit raise {
           let t_71 = x692
           let (t1_17, t2_19) = @basics.dest_imp(t_71)
           let t694 = neg(v_45)
-          let th1s_2 = @lib.map(
-            fn(x693 : @kernel.Thm) -> @kernel.Thm raise {
+          let th1s_2 = apply_l(c_58)(t694)(t1_17).map(fn(x693 : @kernel.Thm) -> @kernel.Thm raise {
               mkimpl_imp(x693)(t2_19)
-            },
-            apply_l(c_58)(t694)(t1_17),
-          )
-          let th2s_2 = @lib.map(
-            mkimpr_imp_ctxt,
-            ((x668, x669, x670, x671) => {
+            })
+          let th2s_2 = ((x668, x669, x670, x671) => {
               mapply_with_context_l(
                 disch_conj, strip_conj_1, x668, x669, x670, x671,
               )
-            })(c_58, t1_17, v_45, t2_19),
-          )
+            })(c_58, t1_17, v_45, t2_19).map(mkimpr_imp_ctxt)
           th1s_2.concat(th2s_2)
         }
       },
@@ -3901,9 +3883,9 @@ fn step_1() -> Unit raise {
             VarianceT::Contra => (mkimpl_contra_iff, mkimpr_contra_iff)
           }
           let t702 = @bool.mk_imp(t1_18, t2_20)
-          let th1s_3 = @lib.map(left_1, apply_l(c_59)(v_46)(t702))
+          let th1s_3 = apply_l(c_59)(v_46)(t702).map(left_1)
           let t703 = @bool.mk_imp(t2_20, t1_18)
-          let th2s_3 = @lib.map(right_1, apply_l(c_59)(v_46)(t703))
+          let th2s_3 = apply_l(c_59)(v_46)(t703).map(right_1)
           th1s_3.concat(th2s_3)
         }
       },
@@ -3938,7 +3920,7 @@ fn step_1() -> Unit raise {
           let t_73 = x710
           let t712 = @basics.dest_neg(t_73)
           let t711 = neg(v_47)
-          @lib.map(mkimp_not, try_list_l(apply_l(c_60)(t711), t712))
+          try_list_l(apply_l(c_60)(t711), t712).map(mkimp_not)
         }
       },
       fn(
@@ -3977,7 +3959,7 @@ fn step_1() -> Unit raise {
           let (x_26, b_26) = sel_2(t_74)
           let c_p_3 = diminish_l(c_61)(x_26)
           let t722 = try_list_l(apply_l(c_p_3)(v_48), b_26)
-          @lib.map(mkimp_1(x_26), t722)
+          t722.map(mkimp_1(x_26))
         }
       },
       fn(
@@ -4653,7 +4635,7 @@ fn step_1() -> Unit raise {
                 }
               }
             }
-            @lib.map(f_21, apply_l(c_71)(a_26)(t_81))
+            apply_l(c_71)(a_26)(t_81).map(f_21)
           }
         }
       },
@@ -4820,15 +4802,12 @@ fn step_1() -> Unit raise {
                 ts_7,
               )
               let th_60 = existss(
-                @lib.map(
-                  fn(
+                vs_14.map(fn(
                     x874 : @kernel.Term,
                   ) -> (@kernel.Term, @kernel.Term) {
                     let v_58 = x874
                     (@lib.rev_assocd(v_58, s_3, v_58), v_58)
-                  },
-                  vs_14,
-                ),
+                  }),
               )(b_29)
               let th_p_6 = disch_hd(th_60)
               let h_8 = @basics.dest_imp(@kernel.concl(th_p_6)).0
@@ -4856,14 +4835,11 @@ fn step_1() -> Unit raise {
                       )
                       let vs_p_1 = @lib.subtract(
                         vs_14,
-                        @lib.map(
-                          fn(
+                        s_3.map(fn(
                             x875 : (@kernel.Term, @kernel.Term),
                           ) -> @kernel.Term {
                             x875.1
-                          },
-                          s_3,
-                        ),
+                          }),
                       )
                       let f_23 : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
                         x876 : @kernel.Term,
@@ -4930,8 +4906,7 @@ fn step_1() -> Unit raise {
         let (t1_19, t2_21) = @basics.dest_imp(@kernel.concl(th_62))
         match v_60 {
           VarianceT::Co =>
-            @lib.map(
-              fn(x888 : @kernel.Thm) -> @kernel.Thm raise {
+            c_72(v_60)(t1_19).map(fn(x888 : @kernel.Thm) -> @kernel.Thm raise {
                 (fn(
                   x886 : @kernel.Thm,
                 ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -4939,14 +4914,9 @@ fn step_1() -> Unit raise {
                     @bool.imp_trans(x886, x887)
                   }
                 })(x888)(th_62)
-              },
-              c_72(v_60)(t1_19),
-            )
+              })
           VarianceT::Contra =>
-            @lib.map(
-              (x889 : @kernel.Thm) => @bool.imp_trans(th_62, x889),
-              c_72(v_60)(t2_21),
-            )
+            c_72(v_60)(t2_21).map((x889 : @kernel.Thm) => @bool.imp_trans(th_62, x889))
         }
       }
     }
@@ -5006,7 +4976,7 @@ fn step_1() -> Unit raise {
         }
         let t900 = pre_1(v_61)(uh_1)
         let t901 = bind_impmconv(apply_l(f_24(sths)))(v_61)(t900)
-        @lib.map(post_1(v_61), t901)
+        t901.map(post_1(v_61))
       }
     }
     let flat : (@list.List[@list.List[@kernel.Thm]]) -> @list.List[@kernel.Thm] raise = fn(
@@ -5042,8 +5012,7 @@ fn step_1() -> Unit raise {
             let ths_10 = x911
             let t916 = one_step_sths(v_64)
             let pool = flat(
-              @lib.map(
-                fn(x917 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
+              ths_10.map(fn(x917 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
                   ((x915 : @list.List[@kernel.Thm]) => {
                     @lib.mergesort(
                       fn(x912 : @kernel.Thm, x913 : @kernel.Thm) -> Bool raise {
@@ -5053,9 +5022,7 @@ fn step_1() -> Unit raise {
                       x915,
                     )
                   })(t916(x917))
-                },
-                ths_10,
-              ),
+                }),
             )
             let sel_3 : (@kernel.Thm) -> @kernel.Term raise = fn(
               x918 : @kernel.Thm,
@@ -5122,7 +5089,7 @@ fn step_1() -> Unit raise {
                   Empty =>
                     raise Failure("TARGET_REWRITE_IMPCONV: no path found")
                   More(_, tail=_) =>
-                    self__14(@lib.map(bind_ctximpconv(post)(v_64), pool))
+                    self__14(pool.map(bind_ctximpconv(post)(v_64)))
                 }
             }
           }
@@ -5195,7 +5162,7 @@ fn step_1() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       let th_66 = x935
-      let sths_p = @lib.flat(@lib.map(preprocess, sths_1))
+      let sths_p = @lib.flat(sths_1.map(preprocess))
       let ths_11 = preprocess(th_66)
       let op_plus_1 : (
         (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
@@ -5203,7 +5170,7 @@ fn step_1() -> Unit raise {
         VarianceT,
       ) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise = then_impconv
       let t938 = imp_conv_of_ctx_imp_conv(rewrite_ctximpconv(ths_11))
-      let t937 = @lib.map(patterns_of_thm, ths_11)
+      let t937 = ths_11.map(patterns_of_thm)
       let t939 = impconv_tac(
         op_plus_1(target_rewrite_impconv(sths_p)(t937))(t938),
       )
@@ -5469,7 +5436,7 @@ fn[TS] follow_l(
                 e => raise e
               }
             }
-            let follows = @lib.map(f_11, support(nts_1))
+            let follows = support(nts_1).map(f_11)
             collection.concat(@lib.flat(follows))
           }
         }
@@ -5487,15 +5454,12 @@ fn[TU] filter_l(
     FoNetsT::Netnode(edges_2, tips_2) => {
       let t199 = @lib.list_filter(p_6, tips_2)
       FoNetsT::Netnode(
-        @lib.map(
-          fn(
+        edges_2.map(fn(
             x198 : (FoNetsTermLabel, FoNetsT[TU]),
           ) -> (FoNetsTermLabel, FoNetsT[TU]) raise {
             let (l_1, n_6) = x198
             (l_1, filter_l(p_6, n_6))
-          },
-          edges_2,
-        ),
+          }),
         t199,
       )
     }
@@ -5981,10 +5945,7 @@ fn[TBS, TBT] mapply_with_context_l(
   let v_42 = x670
   let t_68 = x671
   let t673 = strip_conj_1(ctx_1)
-  @lib.map(
-    (x672 : @kernel.Thm) => disch_conj(ctx_1, x672),
-    apply_l(augment_l(c_55)(t673))(v_42)(t_68),
-  )
+  apply_l(augment_l(c_55)(t673))(v_42)(t_68).map((x672 : @kernel.Thm) => disch_conj(ctx_1, x672))
 }
 
 ///|
@@ -6006,14 +5967,10 @@ fn[TBY, TBZ] comb_mconv_l(
   let c_66 = x767
   let l_19 = x768
   let r_8 = x769
-  let t776 = @lib.map(
-    (x775 : (@kernel.Thm, TBY, TBZ)) => {
+  let t776 = c_66(r_8).map((x775 : (@kernel.Thm, TBY, TBZ)) => {
       map_fst_l((x774 : @kernel.Thm) => @equal.ap_term(l_19, x774), x775)
-    },
-    c_66(r_8),
-  )
-  @lib.map(
-    (x773 : (@kernel.Thm, TBY, TBZ)) => {
+    })
+  c_66(l_19).map((x773 : (@kernel.Thm, TBY, TBZ)) => {
       map_fst_l(
         fn(x772 : @kernel.Thm) -> @kernel.Thm raise {
           (fn(
@@ -6026,9 +5983,7 @@ fn[TBY, TBZ] comb_mconv_l(
         },
         x773,
       )
-    },
-    c_66(l_19),
-  ).concat(t776)
+    }).concat(t776)
 }
 
 ///|
@@ -6061,30 +6016,21 @@ fn[TCA, TCB] abs_mconv_l(
   let v_51 = x778
   let b_27 = x779
   let ths_6 = c_67(b_27)
-  @lib.map(
-    (x781 : (@kernel.Thm, TCA, TCB)) => {
+  ths_6.map((x781 : (@kernel.Thm, TCA, TCB)) => {
       map_fst_l((x780 : @kernel.Thm) => @kernel.abs_rule(v_51, x780), x781)
-    },
-    ths_6,
-  ) catch {
+    }) catch {
     Failure(_) => {
       let gv = @basics.genvar(@kernel.type_of(v_51))
       let b_p_2 = @kernel.vsubst(@list.List([(gv, v_51)]), b_27)
-      @lib.map(
-        fn(x785 : (@kernel.Thm, TCA, TCB)) -> (@kernel.Thm, TCA, TCB) raise {
+      c_67(b_p_2).map((x787 : (@kernel.Thm, TCA, TCB)) => {
+            map_fst_l((x786 : @kernel.Thm) => @kernel.abs_rule(gv, x786), x787)
+          }).map(fn(x785 : (@kernel.Thm, TCA, TCB)) -> (@kernel.Thm, TCA, TCB) raise {
           ((x782, x783, x784) => f_18_l(v_51, x782, x783, x784))(
             x785.0,
             x785.1,
             x785.2,
           )
-        },
-        @lib.map(
-          (x787 : (@kernel.Thm, TCA, TCB)) => {
-            map_fst_l((x786 : @kernel.Thm) => @kernel.abs_rule(gv, x786), x787)
-          },
-          c_67(b_p_2),
-        ),
-      )
+        })
     }
     e => raise e
   }

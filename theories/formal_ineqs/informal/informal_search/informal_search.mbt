@@ -46,7 +46,7 @@ pub fn split_domain(x7 : Int64, x8 : Int64, x9 : @informal_taylor.MCellDomain) -
   let n = Int::to_int64(@lib.length(domain.w))
   let t10 = @lib.int64_to_int((j - 1L))
   let t = @lib.list_nth(domain.y, t10)
-  let vv = @lib.map(fn(x11 : Int64) -> @informal_float.Ifloat raise {
+  let vv = @lib.range(1L, n).map(fn(x11 : Int64) -> @informal_float.Ifloat raise {
     let i = x11
     if (i == j) {
       t
@@ -54,8 +54,8 @@ pub fn split_domain(x7 : Int64, x8 : Int64, x9 : @informal_taylor.MCellDomain) -
       let t12 = @lib.int64_to_int((i - 1L))
       @lib.list_nth(domain.hi, t12)
     }
-  }, @lib.range(1L, n))
-  let uu = @lib.map(fn(x13 : Int64) -> @informal_float.Ifloat raise {
+  })
+  let uu = @lib.range(1L, n).map(fn(x13 : Int64) -> @informal_float.Ifloat raise {
     let i_1 = x13
     if (i_1 == j) {
       t
@@ -63,7 +63,7 @@ pub fn split_domain(x7 : Int64, x8 : Int64, x9 : @informal_taylor.MCellDomain) -
       let t14 = @lib.int64_to_int((i_1 - 1L))
       @lib.list_nth(domain.lo, t14)
     }
-  }, @lib.range(1L, n))
+  })
   let t15 = @informal_taylor.mk_m_center_domain(pp, uu, domain.hi)
   (@informal_taylor.mk_m_center_domain(pp, domain.lo, vv), t15)
 }
@@ -100,14 +100,14 @@ fn[TA] replace_l(x19 : @list.List[TA], x20 : Int64, x21 : TA) -> @list.List[TA] 
   let list = x19
   let j_1 = x20
   let v = x21
-  @lib.map(fn(x22 : Int64) -> TA raise {
+  @lib.range(1L, Int::to_int64(@lib.length(list))).map(fn(x22 : Int64) -> TA raise {
     let i = x22
     if (i == j_1) {
       v
     } else {
       @lib.list_nth(list, @lib.int64_to_int((i - 1L)))
     }
-  }, @lib.range(1L, Int::to_int64(@lib.length(list))))
+  })
 }
 
 ///|
@@ -165,7 +165,7 @@ pub fn update_verified_vol(x : @informal_taylor.MCellDomain) -> Unit raise {
 fn step_1() -> Unit {
   let compute_vol : (@informal_taylor.MCellDomain) -> Double raise = fn(x27 : @informal_taylor.MCellDomain) -> Double raise {
     let dom = x27
-    let fw = @lib.map(@informal_float.float_of_ifloat, dom.w)
+    let fw = dom.w.map(@informal_float.float_of_ifloat)
     @lib.itlist(fn(x30 : Double, x31 : Double) -> Double raise {
       let s32 = (fn(x28 : Double) -> ((Double) -> Double raise) {
         fn(x29 : Double) -> Double {
@@ -375,7 +375,7 @@ pub fn construct_certificate0(x58 : SearchOptions) -> ((@informal_taylor.MCellDo
           @certificate.ResultTree::Result_pass((f_2.index, raw_flag))
         }
         Result::Cell_inconclusive => {
-          let ws = @lib.map(@informal_float.float_of_ifloat, dom_3.w)
+          let ws = dom_3.w.map(@informal_float.float_of_ifloat)
           let (_, j) = find_max(ws)
           let (dom1, dom2_1) = split_domain(pp_2, (j + 1L), dom_3)
           let r1 = construct((depth + 1L), dom1, fs_2)

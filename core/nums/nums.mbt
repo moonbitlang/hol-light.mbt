@@ -1677,8 +1677,7 @@ fn step_17() -> Unit raise {
   let t155 = @simp.rewrite_tac(@list.List([thm_store.get("NUMERAL")]))
   let th = @tactics.prove(@term_syntax.parse_term("_0 == 0"), t155)
   match
-    @lib.map(
-      @simp.gen_rewrite_rule(
+    @list.List([thm_store.get("NOT_SUC#v1"), thm_store.get("num_INDUCTION#v1"), thm_store.get("num_Axiom#v1")]).map(@simp.gen_rewrite_rule(
         fn(
           x156 : (@kernel.Term) -> @kernel.Thm raise,
         ) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -1686,9 +1685,7 @@ fn step_17() -> Unit raise {
           fn(x158 : @kernel.Term) -> @kernel.Thm raise { s157(x158) }
         },
         @list.List([th]),
-      ),
-      @list.List([thm_store.get("NOT_SUC#v1"), thm_store.get("num_INDUCTION#v1"), thm_store.get("num_Axiom#v1")]),
-    ) {
+      )) {
     More(not_suc, tail=More(num_induction, tail=More(num_axiom, tail=Empty))) => {
       thm_store.set("NOT_SUC", not_suc)
       thm_store.set("num_INDUCTION", num_induction)
@@ -1946,7 +1943,7 @@ fn step_27() -> Unit {
       (x200 : @kernel.Term, x201 : @kernel.Term) => {
         @lib.curry(@pair.mk_pair, x200, x201)
       },
-      @lib.map(code, @lib.explode(name)),
+      @lib.explode(name).map(code),
     )
   }
   let specify : (String) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
@@ -2010,15 +2007,12 @@ fn step_27() -> Unit {
       } else if !(@kernel.frees(c_1) == @list.List([])) {
         raise Failure(
           "new_specification: Free variables in predicate: " +
-          (@lib.map(
-              fn(x216 : @kernel.Term) -> String raise {
+          (@kernel.frees(c_1).map(fn(x216 : @kernel.Term) -> String raise {
                 match x216 {
                   @kernel.Term::Var(name_3, _) => name_3
                   _ => raise @lib.MatchFailure("tscript.ml:286")
                 }
-              },
-              @kernel.frees(c_1),
-            )).to_array().join(", "),
+              })).to_array().join(", "),
         )
       } else {
         let avs = @basics.strip_exists(c_1).0

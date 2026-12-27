@@ -235,7 +235,7 @@ fn fix_parser(inp : ArrayView[Lexcode]) -> (Tactic, ArrayView[Lexcode]) raise {
 ///|
 /// `OBTAINL_THEN = EVERY_TCL o map OBTAIN_THEN`
 fn obtainl_then(vs : List[String]) -> ThmTactical {
-  @tactics.every_tcl(@lib.map(obtain_then, vs))
+  @tactics.every_tcl(vs.map(obtain_then))
 }
 
 ///|

@@ -151,9 +151,9 @@ pub fn assump_inst_hyps(x24 : @list.List[@kernel.Term], x25 : @kernel.Term, x26 
   try {
     let (_, tm_bind, ty_bind) = @drule.term_match(@list.List([]), @lib.hd(hyps), assump)
     let bind = (tm_bind, ty_bind)
-    if @lib.set_eq(vars, @lib.map(fn(x27 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
+    if @lib.set_eq(vars, bind.0.map(fn(x27 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
       x27.1
-    }, bind.0)) {
+    })) {
       bind
     } else {
       raise Failure("")
@@ -199,9 +199,9 @@ pub fn inst_frees_in_hyps(x31 : @list.List[@kernel.Term], x32 : @kernel.Thm) -> 
   let th = x32
   try {
     let hyps = @kernel.hyp(th)
-    let hyp_frees = @lib.setify(@lib.flat(@lib.map(fn(x33 : @kernel.Term) -> @list.List[@kernel.Term] {
+    let hyp_frees = @lib.setify(@lib.flat(hyps.map(fn(x33 : @kernel.Term) -> @list.List[@kernel.Term] {
       @kernel.frees(x33)
-    }, hyps)))
+    })))
     let vars = @lib.subtract(hyp_frees, @kernel.frees(@kernel.concl(th)))
     if @list.List::is_empty(vars) {
       th

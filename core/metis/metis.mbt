@@ -239,20 +239,17 @@ fn[TA, TB] sortmap(
     Empty => @list.List([])
     More(_, tail=Empty) as l => l
     xs => {
-      let nxs = @lib.map(
-        fn(x52 : TA) -> (TB, TA) raise {
+      let nxs = xs.map(fn(x52 : TA) -> (TB, TA) raise {
           let x = x52
           (f(x), x)
-        },
-        xs,
-      )
+        })
       let nys = @lib.list_sort(
         fn(x53 : (TB, TA), x54 : (TB, TA)) -> Int raise {
           @lib.int64_to_int(((x50, x51) => ncmp_l(cmp, x50, x51))(x53, x54))
         },
         nxs,
       )
-      @lib.map(fn(x55 : (TB, TA)) -> TA { x55.1 }, nys)
+      nys.map(fn(x55 : (TB, TA)) -> TA { x55.1 })
     }
   }
 }
@@ -990,15 +987,12 @@ fn subterms(x1464 : Term) -> @list.List[(@list.List[Int64], Term)] raise {
           Term::Fn((_, args)) =>
             subtms(
               (
-                @lib.map(
-                  fn(x1468 : (Int64, Term)) -> (@list.List[Int64], Term) {
+                enumerate(args).map(fn(x1468 : (Int64, Term)) -> (@list.List[Int64], Term) {
                     ((x1466, x1467) => f_l(path, x1466, x1467))(
                       x1468.0,
                       x1468.1,
                     )
-                  },
-                  enumerate(args),
-                ).concat(rest),
+                  }).concat(rest),
                 acc_2,
               ),
             )
@@ -1062,13 +1056,10 @@ fn find_v8(
           match tm {
             Term::Var(_) => search(rest)
             Term::Fn((_, a)) => {
-              let subtms = @lib.map(
-                fn(x1474 : (Int64, Term)) -> (@list.List[Int64], Term) {
+              let subtms = enumerate(a).map(fn(x1474 : (Int64, Term)) -> (@list.List[Int64], Term) {
                   let (i, t) = x1474
                   (path.prepend(i), t)
-                },
-                enumerate(a),
-              )
+                })
               search(subtms.concat(rest))
             }
           }
@@ -1311,15 +1302,12 @@ fn nonvartypedsubterms(
               None => {
                 let (_, args) = letc
                 let acc_3 = acc_1.prepend((@lib.rev(path), tm_1))
-                let rest_2 = @lib.map(
-                  fn(x1511 : (Int64, Term)) -> (@list.List[Int64], Term) {
+                let rest_2 = enumerate(args).map(fn(x1511 : (Int64, Term)) -> (@list.List[Int64], Term) {
                     ((x1509, x1510) => f_l_1(path, x1509, x1510))(
                       x1511.0,
                       x1511.1,
                     )
-                  },
-                  enumerate(args),
-                ).concat(rest)
+                  }).concat(rest)
                 subtms((rest_2, acc_3))
               }
             }
@@ -1433,7 +1421,7 @@ fn tostring_v4(x1528 : Term) -> Name raise {
     Term::Var(v) => v
     Term::Fn((n, Empty)) => n
     Term::Fn((n_1, l)) =>
-      n_1 + ("(" + ((@lib.map(tostring_v4, l)).to_array().join(", ") + ")"))
+      n_1 + ("(" + ((l.map(tostring_v4)).to_array().join(", ") + ")"))
   }
 }
 
@@ -1560,7 +1548,7 @@ fn subst(x1676 : Subst) -> ((Term) -> Term raise) {
           None => tm
         }
       Term::Fn((f, args)) as tm_1 => {
-        let args_p = @lib.map(tmsub, args)
+        let args_p = args.map(tmsub)
         if physical_equal(args, args_p) {
           tm_1
         } else {
@@ -2232,7 +2220,7 @@ fn subst_v1(
 ) -> Atom raise {
   let sub = x1788
   let (p, tms) as atm = x1789
-  let tms_p = @lib.map(subst(sub), tms)
+  let tms_p = tms.map(subst(sub))
   if physical_equal(tms_p, tms) {
     atm
   } else {
@@ -2824,7 +2812,7 @@ fn substfm(x2135 : Subst, x2136 : Formula) -> Formula raise {
   let fm_1 = x2136
   match fm_1 {
     Formula::Atom((p, tms)) => {
-      let tms_p = @lib.map(subst(sub_1), tms)
+      let tms_p = tms.map(subst(sub_1))
       if physical_equal(tms, tms_p) {
         fm_1
       } else {
@@ -3723,7 +3711,7 @@ fn tostring_v7(
   x2747 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
 ) -> String raise {
   let cl = x2747
-  "{" + ((@lib.map(tostring_v6, sset_tolist(cl))).to_array().join(", ") + "}")
+  "{" + ((sset_tolist(cl).map(tostring_v6)).to_array().join(", ") + "}")
 }
 
 ///|
@@ -4803,10 +4791,7 @@ fn subtermsconv(
     Term::Var(_) as tm => allconv(tm)
     Term::Fn((_, a)) as tm_1 =>
       everyconv_v1(
-        @lib.map(
-          (x3123 : Int64) => subtermconv(conv, x3123),
-          interval(0L, Int::to_int64(@lib.length(a))),
-        ),
+        interval(0L, Int::to_int64(@lib.length(a))).map((x3123 : Int64) => subtermconv(conv, x3123)),
         tm_1,
       )
   }
@@ -5019,10 +5004,7 @@ fn allargumentsliterule(
   let conv = x3183
   let lit = x3184
   everyliterule_v1(
-    @lib.map(
-      (x3185 : Int64) => argumentliterule(conv, x3185),
-      interval(0L, arity_v2(lit)),
-    ),
+    interval(0L, arity_v2(lit)).map((x3185 : Int64) => argumentliterule(conv, x3185)),
     lit,
   )
 }
@@ -6153,7 +6135,7 @@ fn[TC, TD] addproj_l(
 /// projectionFixed
 fn step_151() -> Unit raise {
   projectionfixed_c.set(
-    unionlistfixed(@lib.map(arityprojectionfixed, projectionlist())),
+    unionlistfixed(projectionlist().map(arityprojectionfixed)),
   )
 }
 
@@ -6723,8 +6705,7 @@ fn[TA] oddrel(_ : TA, x3441 : Int64) -> Bool? raise {
 /// modularFixed
 fn step_172() -> Unit raise {
   let fns = smap_fromlist(
-    @lib.map(
-      fn(
+    numerallist().map(fn(
         x3442 : Int64,
       ) -> (
         (String, Int64),
@@ -6741,9 +6722,7 @@ fn step_172() -> Unit raise {
             }
           },
         )
-      },
-      numerallist(),
-    ).concat(
+      }).concat(
       @list.List([
         (
           (addname(), 2L),
@@ -7384,8 +7363,7 @@ fn oddrel_v1(x3601 : Size) -> ((Int64) -> Bool? raise) {
 /// overflowFixed
 fn step_173() -> Unit raise {
   let fns = smap_fromlist(
-    @lib.map(
-      fn(
+    numerallist().map(fn(
         x3603 : Int64,
       ) -> (
         (String, Int64),
@@ -7402,9 +7380,7 @@ fn step_173() -> Unit raise {
             }
           },
         )
-      },
-      numerallist(),
-    ).concat(
+      }).concat(
       @list.List([
         (
           (addname(), 2L),
@@ -9033,7 +9009,7 @@ fn interpretterm(
     let tm = x3896
     match destterm(tm) {
       Term::Var(v) => getvaluation(vv, v)
-      Term::Fn((f, tms)) => interpretfunction(vm, (f, @lib.map(interpret, tms)))
+      Term::Fn((f, tms)) => interpretfunction(vm, (f, tms.map(interpret)))
     }
   }
   interpret
@@ -9049,7 +9025,7 @@ fn interpretatom(
   let vm = x3897
   let vv = x3898
   let (r, tms) = x3899
-  interpretrelation(vm, (r, @lib.map(interpretterm(vm, vv), tms)))
+  interpretrelation(vm, (r, tms.map(interpretterm(vm, vv))))
 }
 
 ///|
@@ -9248,7 +9224,7 @@ fn modelterm(
     match destterm(tm) {
       Term::Var(v) => (ModelTerm::Model_var, getvaluation(vv, v))
       Term::Fn((f, tms)) => {
-        let (tms_1, xs) = @lib.unzip(@lib.map(modeltm, tms))
+        let (tms_1, xs) = @lib.unzip(tms.map(modeltm))
         let t3954 = interpretfunction(vm, (f, xs))
         (ModelTerm::Model_fn(f, tms_1, xs), t3954)
       }
@@ -9413,7 +9389,7 @@ fn pertatom(
     let ys = x3979
     interpretrelation(vm, (rel, ys)) == target
   }
-  let (tms_1, xs) = @lib.unzip(@lib.map(modelterm(vm, vv), tms))
+  let (tms_1, xs) = @lib.unzip(tms.map(modelterm(vm, vv)))
   let rel_xs = (rel, xs)
   let acc_1 = if isfixedrelation(vm, rel_xs) {
     acc
@@ -9579,7 +9555,7 @@ fn termtoqterm(x4014 : Term) -> Qterm raise {
   match x4014 {
     Term::Var(_) => Qterm::Var
     Term::Fn((f, l)) => {
-      let t4015 = @lib.map(termtoqterm, l)
+      let t4015 = l.map(termtoqterm)
       Qterm::Fn((f, Int::to_int64(@lib.length(l))), t4015)
     }
   }
@@ -10411,7 +10387,7 @@ fn[TA] finally_(
 ) -> @list.List[TA] raise {
   let parm = x4118
   let l = x4119
-  @lib.map(fn(x4120 : (Int64, TA)) -> TA { x4120.1 }, fifoize(parm)(l))
+  fifoize(parm)(l).map(fn(x4120 : (Int64, TA)) -> TA { x4120.1 })
 }
 
 ///|
@@ -13883,7 +13859,7 @@ fn factor_v1(x4707 : Clause1) -> @list.List[Clause1] raise {
         let sub = x4708
         newclause(parameters, subst_v5(sub, thm_1))
       }
-      @lib.map(apply, factor_p(lits))
+      factor_p(lits).map(apply)
     }
   }
 }
@@ -15132,11 +15108,11 @@ fn newactive(
           let active = empty_v27(parameters)
           let (active_1, axioms) = factor_v2(
             active,
-            @lib.map(mk_clause_1, axioms_thm),
+            axioms_thm.map(mk_clause_1),
           )
           let (active_2, conjecture) = factor_v2(
             active_1,
-            @lib.map(mk_clause_1, conjecture_thm),
+            conjecture_thm.map(mk_clause_1),
           )
           (active_2, AxCjCl::{ axioms_cl: axioms, conjecture_cl: conjecture, })
         }
@@ -15287,7 +15263,7 @@ fn mkmodelclause(x4873 : Clause1) -> (@sorted_set.SortedSet[Name], Clause) raise
 ///|
 /// mkModelClauses
 fn step_222() -> Unit {
-  mkmodelclauses_c.set(x4874 => @lib.map(mkmodelclause, x4874))
+  mkmodelclauses_c.set(x4874 => x4874.map(mkmodelclause))
 }
 
 ///|
@@ -15583,10 +15559,7 @@ fn empty_v28(
   match parameters {
     { modelsp: modelparameters, .. } => {
       let clauses_1 = @priority_queue.PriorityQueue::empty()
-      let models = @lib.map(
-        (x4920 : ModelParameters) => initialmodel(axioms, conjecture, x4920),
-        modelparameters,
-      )
+      let models = modelparameters.map((x4920 : ModelParameters) => initialmodel(axioms, conjecture, x4920))
       Waiting::Waiting(WaitingT::{ parameters, clauses: clauses_1, models, })
     }
   }
@@ -16007,7 +15980,7 @@ fn step_227() -> Unit {
       x4964 : @list.List[@list.List[(String, @preterm.Pretype)]],
     ) -> @list.List[(String, @preterm.Pretype)] {
       @lib.flat(x4964)
-    })((x4965 => @lib.map(env_of_th, x4965))(x4966))
+    })(((x4965 : @list.List[@kernel.Thm]) => x4965.map(env_of_th))(x4966))
   })
 }
 
@@ -16095,7 +16068,7 @@ fn preterm_of_fol_term(x4972 : Term) -> @preterm.Preterm raise {
     Term::Var(x) => @preterm.Preterm::Varp(prefix_v1(x), @preterm.dpty)
     Term::Fn((f, args)) => {
       let pf = preterm_of_const(f)
-      let pargs = @lib.map(preterm_of_fol_term, args)
+      let pargs = args.map(preterm_of_fol_term)
       list_mk_combp(pf, pargs)
     }
   }
@@ -16118,7 +16091,7 @@ fn preterm_of_atom(
 ) -> @preterm.Preterm raise {
   let (p, args) = (x4974, x4975)
   let pp = preterm_of_predicate(p)
-  let pargs = @lib.map(preterm_of_fol_term, args)
+  let pargs = args.map(preterm_of_fol_term)
   let t4976 = @preterm.pretype_of_type(@kernel.bool_ty)
   @preterm.Preterm::Typing(list_mk_combp(pp, pargs), t4976)
 }
@@ -16239,14 +16212,11 @@ fn hol_of_clause(
       t5007(list_mk_disjp(x5008))
     })(
       ((x5010 : @list.List[(Bool, (String, @list.List[Term]))]) => {
-        @lib.map(
-          fn(
+        x5010.map(fn(
             x5009 : (Bool, (String, @list.List[Term])),
           ) -> @preterm.Preterm raise {
             preterm_of_literal(x5009.0, x5009.1)
-          },
-          x5010,
-        )
+          })
       })(x5011),
     )
   }
@@ -16264,19 +16234,16 @@ fn hol_of_substitution(
     (fn(
       x5016 : @list.List[@preterm.Preterm],
     ) -> @list.List[(@kernel.Term, @kernel.Term)] raise {
-      ((x5014 : @list.List[@kernel.Term]) => @lib.map(@kernel.dest_eq, x5014))(
+      ((x5014 : @list.List[@kernel.Term]) => x5014.map(@kernel.dest_eq))(
         ((x5015 : @list.List[@preterm.Preterm]) => typecheckl(env, x5015))(
           x5016,
         ),
       )
     })(
       ((x5018 : @list.List[(Term, Term)]) => {
-        @lib.map(
-          fn(x5017 : (Term, Term)) -> @preterm.Preterm raise {
+        x5018.map(fn(x5017 : (Term, Term)) -> @preterm.Preterm raise {
             preterm_of_eq(x5017.0, x5017.1)
-          },
-          x5018,
-        )
+          })
       })(x5019),
     )
   }
@@ -16737,8 +16704,7 @@ fn[TA, TB, TC] match_elems(
     (More(x, tail=xs), ys) =>
       (fn(x5080 : @list.List[@list.List[TA]]) -> @list.List[TA] {
           @lib.flat(x5080)
-        })(@lib.map(
-          fn(x5078 : TB) -> @list.List[TA] raise {
+        })(ys.map(fn(x5078 : TB) -> @list.List[TA] raise {
             let y = x5078
             match f(x)(y)(m) {
               Some(m_p) =>
@@ -16755,9 +16721,7 @@ fn[TA, TB, TC] match_elems(
                 )
               None => @list.List([])
             }
-          },
-          ys,
-        ))
+          }))
   }
 }
 
@@ -16815,14 +16779,11 @@ fn step_233() -> Unit {
       (x5087).to_array().join(", ")
     })(
       ((x5090 : @list.List[(@kernel.Term, @kernel.Term)]) => {
-        @lib.map(
-          fn(x5088 : (@kernel.Term, @kernel.Term)) -> String raise {
+        x5090.map(fn(x5088 : (@kernel.Term, @kernel.Term)) -> String raise {
             let (tm, v) = x5088
             let t5089 = " <- " + @printer.string_of_term(v)
             @printer.string_of_term(tm) + t5089
-          },
-          x5090,
-        )
+          })
       })(x5091),
     )
   })
@@ -16851,14 +16812,11 @@ fn step_234() -> Unit {
       (x5092).to_array().join(", ")
     })(
       ((x5095 : @list.List[(@kernel.HolType, @kernel.HolType)]) => {
-        @lib.map(
-          fn(x5093 : (@kernel.HolType, @kernel.HolType)) -> String raise {
+        x5095.map(fn(x5093 : (@kernel.HolType, @kernel.HolType)) -> String raise {
             let (ty, v) = x5093
             let t5094 = " <- " + @printer.string_of_type(v)
             @printer.string_of_type(ty) + t5094
-          },
-          x5095,
-        )
+          })
       })(x5096),
     )
   })
@@ -16897,8 +16855,7 @@ fn reorient_tysubst(
 ) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise {
   let vars = x5101
   let sub = x5102
-  let sub_p = @lib.map(
-    fn(
+  let sub_p = sub.map(fn(
       x5103 : (@kernel.HolType, @kernel.HolType),
     ) -> (@kernel.HolType, @kernel.HolType) {
       let (ty, v) = x5103
@@ -16907,18 +16864,13 @@ fn reorient_tysubst(
       } else {
         (ty, v)
       }
-    },
-    sub,
-  )
-  @lib.map(
-    fn(
+    })
+  sub_p.map(fn(
       x5104 : (@kernel.HolType, @kernel.HolType),
     ) -> (@kernel.HolType, @kernel.HolType) raise {
       let (ty_1, v_1) = x5104
       (@basics.tysubst(sub_p, ty_1), v_1)
-    },
-    sub_p,
-  )
+    })
 }
 
 ///|
@@ -16951,15 +16903,12 @@ fn hol_of_thm(
           })(@kernel.concl(ax))
           let tmvars = @kernel.freesl(@kernel.hyp(ax))
           let ms = match_fo_ho_clause(tmvars)((clausel, disjs))
-          @lib.map(
-            fn(
+          ms.map(fn(
               x5110 : @list.List[(String, @kernel.Term)],
             ) -> (@list.List[(String, @kernel.Term)], @kernel.Thm) {
               let m = x5110
               (m, ax)
-            },
-            ms,
-          )
+            })
         },
         axioms,
       )
@@ -16971,16 +16920,13 @@ fn hol_of_thm(
       let tminst : (@list.List[(String, @kernel.Term)]) -> @list.List[
         (@kernel.Term, @kernel.Term),
       ] raise = x5113 => {
-        @lib.map(
-          fn(
+        x5113.map(fn(
             x5111 : (String, @kernel.Term),
           ) -> (@kernel.Term, @kernel.Term) {
             let (v, tm) = x5111
             let t5112 = @kernel.type_of(tm)
             (@kernel.mk_var(prefix_v1(v), t5112), tm)
-          },
-          x5113,
-        )
+          })
       }
       if metisverb().val {
         let t5114 = Int::to_int64(@lib.length(maxs))
@@ -17033,13 +16979,10 @@ fn hol_of_thm(
         ()
       }
       let t5120 = hol_of_substitution(env)
-      let hsub = t5120(@lib.map(
-          fn(x5119 : (String, Term)) -> (Term, Term) {
+      let hsub = t5120(fsubl.map(fn(x5119 : (String, Term)) -> (Term, Term) {
             let (v_1, t) = x5119
             (t, Term::Var(v_1))
-          },
-          fsubl,
-        ))
+          }))
       if metisverb().val {
         let t5121 = string_of_tminst(hsub)
         @pp.std_formatter.print_string("subst: " + t5121 + "\n")
@@ -17069,16 +17012,13 @@ fn hol_of_thm(
         hsub,
         @list.List([]),
       )
-      let tminst_1 = @lib.map(
-        fn(
+      let tminst_1 = hsub.map(fn(
           x5127 : (@kernel.Term, @kernel.Term),
         ) -> (@kernel.Term, @kernel.Term) {
           let (t_2, v_3) = x5127
           let t5128 = @kernel.inst(tyinst, v_3)
           (@kernel.inst(tyinst, t_2), t5128)
-        },
-        hsub,
-      )
+        })
       if metisverb().val {
         let t5129 = string_of_instantiation(
           (@list.List([]) : @list.List[Unit]),
@@ -17149,7 +17089,8 @@ fn hol_of_thm(
             x5138,
           )
         })(@lib.striplist(@basics.dest_disj, @kernel.concl(th1_1)))
-      let tm2 = (x5141 => @lib.map(@basics.dest_neg, x5141))((x5140 => {
+      let tm2 = ((x5141 : @list.List[@kernel.Term]) =>
+        x5141.map(@basics.dest_neg))((x5140 => {
           @lib.list_filter(
             fn(x5139 : @kernel.Term) -> Bool { @basics.is_neg(x5139) },
             x5140,
@@ -17247,22 +17188,16 @@ fn hol_of_thm(
         ) -> @list.List[@kernel.HolType] {
           @lib.flat(x5155)
         })(((x5154 : @list.List[@kernel.Term]) => {
-            @lib.map(
-              fn(x5153 : @kernel.Term) -> @list.List[@kernel.HolType] {
+            x5154.map(fn(x5153 : @kernel.Term) -> @list.List[@kernel.HolType] {
                 @kernel.type_vars_in_term(x5153)
-              },
-              x5154,
-            )
+              })
           })((fn(
               x5152 : @list.List[@list.List[@kernel.Term]],
             ) -> @list.List[@kernel.Term] {
               @lib.flat(x5152)
-            })(@lib.map(
-              fn(x5151 : @kernel.Thm) -> @list.List[@kernel.Term] {
+            })(axioms.map(fn(x5151 : @kernel.Thm) -> @list.List[@kernel.Term] {
                 @kernel.hyp(x5151)
-              },
-              axioms,
-            ))))
+              }))))
       if metisverb().val {
         @pp.std_formatter.print_string("Reorienting type substitution ...\n")
         @pp.std_formatter.print_flush()
@@ -17411,10 +17346,7 @@ fn metis_of_term(
       raise Failure("metis_of_term: higher order")
     } else {
       let ff = @meson.fol_of_const(f)
-      let t5176 = @lib.map(
-        (x5175 : @kernel.Term) => metis_of_term(env, consts, x5175),
-        args,
-      )
+      let t5176 = args.map((x5175 : @kernel.Term) => metis_of_term(env, consts, x5175))
       Term::Fn((metis_name(ff), t5176))
     }
   }
@@ -17442,10 +17374,7 @@ fn metis_of_atom(
         raise Failure("metis_of_atom: higher order")
       } else {
         let ff = @meson.fol_of_const(f)
-        let t5181 = @lib.map(
-          (x5180 : @kernel.Term) => metis_of_term(env, consts, x5180),
-          args,
-        )
+        let t5181 = args.map((x5180 : @kernel.Term) => metis_of_term(env, consts, x5180))
         (metis_name(ff), t5181)
       }
     }
@@ -17477,10 +17406,7 @@ fn metis_of_clause(x5185 : @kernel.Thm) -> Thm raise {
   let lconsts = @kernel.freesl(@kernel.hyp(th))
   let tm = @kernel.concl(th)
   let hlits = @basics.disjuncts(tm)
-  let flits = @lib.map(
-    (x5186 : @kernel.Term) => metis_of_literal(@list.List([]), lconsts, x5186),
-    hlits,
-  )
+  let flits = hlits.map((x5186 : @kernel.Term) => metis_of_literal(@list.List([]), lconsts, x5186))
   let set = sset_fromlist(flits)
   axiom(set)
 }
@@ -17489,7 +17415,7 @@ fn metis_of_clause(x5185 : @kernel.Thm) -> Thm raise {
 /// metis_of_clauses
 fn step_236() -> Unit {
   metis_of_clauses_c.set((x5187 : @list.List[@kernel.Thm]) => {
-    @lib.map(metis_of_clause, x5187)
+    x5187.map(metis_of_clause)
   })
 }
 
@@ -17670,7 +17596,7 @@ fn fol_prepare_tac(
       @meson.quant_bool_conv,
     ),
   )
-  let t5196 = @meson.poly_assume_tac(@lib.map(@bool.gen_all, ths))
+  let t5196 = @meson.poly_assume_tac(ths.map(@bool.gen_all))
   @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -18230,10 +18156,7 @@ fn simple_metis_refute(
   } else {
     ()
   }
-  let ths_1 = @lib.map(
-    (x5244 : @kernel.Thm) => @equal.conv_rule(@canon.disj_canon_conv, x5244),
-    ths,
-  )
+  let ths_1 = ths.map((x5244 : @kernel.Thm) => @equal.conv_rule(@canon.disj_canon_conv, x5244))
   let proof_1 = without_warnings(fn(x5245 : Unit) -> @kernel.Thm raise {
     let _ = x5245
     hol_of_thm(ths_1, res)
@@ -18267,12 +18190,9 @@ fn simple_metis_refute(
     ()
   }
   let allhyps = @lib.flat(
-    @lib.map(
-      fn(x5247 : @kernel.Thm) -> @list.List[@kernel.Term] {
+    ths_1.map(fn(x5247 : @kernel.Thm) -> @list.List[@kernel.Term] {
         @kernel.hyp(x5247)
-      },
-      ths_1,
-    ),
+      }),
   )
   if @lib.forall(
       fn(x5248 : @kernel.Term) -> Bool {
@@ -18481,12 +18401,9 @@ fn pure_metis_tac(
             })(simple_metis_refute(x5257))
           })(
             ((x5259 : @list.List[(String, @kernel.Thm)]) => {
-              @lib.map(
-                fn(x5258 : (String, @kernel.Thm)) -> @kernel.Thm {
+              x5259.map(fn(x5258 : (String, @kernel.Thm)) -> @kernel.Thm {
                   x5258.1
-                },
-                x5259,
-              )
+                })
             })(x5260),
           )
         })(

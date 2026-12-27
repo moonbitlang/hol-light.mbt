@@ -14,10 +14,10 @@ pub fn thm(name : String) -> @kernel.Thm {
 pub fn mk_real_vars(x1 : Int64, x2 : String) -> @list.List[@kernel.Term] {
   let n = x1
   let name = x2
-  @lib.map(fn(x3 : Int64) -> @kernel.Term {
+  @lib.range(1L, n).map(fn(x3 : Int64) -> @kernel.Term {
     let i = x3
     @kernel.mk_var((name + Int64::to_string(i)), @misc_vars.real_ty())
-  }, @lib.range(1L, n))
+  })
 }
 
 ///|
@@ -251,7 +251,7 @@ pub fn m_subset_interval(x62 : Int64, x63 : @kernel.Term, x64 : @kernel.Term, x6
     let (ltm, rtm) = @basics.dest_binop(@misc_vars.le_op_real(), tm)
     @bool.eqt_elim(@arith_float.float_le_v1(ltm)(rtm))
   }
-  let hyp_ths = @lib.map(prove_le, @kernel.hyp(th0))
+  let hyp_ths = @kernel.hyp(th0).map(prove_le)
   @lib.itlist(fn(x79 : @kernel.Thm, x80 : @kernel.Thm) -> @kernel.Thm raise {
     let hyp_th = x79
     let th = x80
@@ -357,7 +357,7 @@ pub fn gen_restrict_lemma(x141 : Int64, x142 : Int64, x143 : Bool) -> @kernel.Th
   let z_tm = @m_taylor.mk_vector_list(zs)
   let y_tm = @m_taylor.mk_vector_list(ys)
   let w_tm = @m_taylor.mk_vector_list(ws)
-  let u_tm = @m_taylor.mk_vector_list(@lib.map(fn(x144 : Int64) -> @kernel.Term raise {
+  let u_tm = @m_taylor.mk_vector_list(@lib.range(1L, n).map(fn(x144 : Int64) -> @kernel.Term raise {
     let i = x144
     let t145 = @lib.int64_to_int((i - 1L))
     @lib.list_nth(if (i == j) {
@@ -365,8 +365,8 @@ pub fn gen_restrict_lemma(x141 : Int64, x142 : Int64, x143 : Bool) -> @kernel.Th
     } else {
       a
     }, t145)
-  }, @lib.range(1L, n)))
-  let y_p_tm = @m_taylor.mk_vector_list(@lib.map(fn(x146 : Int64) -> @kernel.Term raise {
+  }))
+  let y_p_tm = @m_taylor.mk_vector_list(@lib.range(1L, n).map(fn(x146 : Int64) -> @kernel.Term raise {
     let i_1 = x146
     let t147 = @lib.int64_to_int((i_1 - 1L))
     @lib.list_nth(if (i_1 == j) {
@@ -374,15 +374,15 @@ pub fn gen_restrict_lemma(x141 : Int64, x142 : Int64, x143 : Bool) -> @kernel.Th
     } else {
       ys
     }, t147)
-  }, @lib.range(1L, n)))
-  let w_p_tm = @m_taylor.mk_vector_list(@lib.map(fn(x148 : Int64) -> @kernel.Term raise {
+  }))
+  let w_p_tm = @m_taylor.mk_vector_list(@lib.range(1L, n).map(fn(x148 : Int64) -> @kernel.Term raise {
     let i_2 = x148
     if (i_2 == j) {
       @term_syntax.parse_term("real_of_num(0)")
     } else {
       @lib.list_nth(ws, @lib.int64_to_int((i_2 - 1L)))
     }
-  }, @lib.range(1L, n)))
+  }))
   let t150 = if left_flag {
     thm_store.get("M_RESTRICT_LEFT_LEMMA")
   } else {
@@ -920,10 +920,10 @@ pub fn gen_glue_lemma(x371 : Int64, x372 : Int64) -> ((@kernel.Thm, @kernel.Thm)
   let j = x372
   let mk_vars : (String) -> @list.List[@kernel.Term] raise = fn(x373 : String) -> @list.List[@kernel.Term] {
     let name = x373
-    @lib.map(fn(x374 : Int64) -> @kernel.Term {
+    @lib.range(1L, n).map(fn(x374 : Int64) -> @kernel.Term {
       let i = x374
       @kernel.mk_var((name + Int64::to_string(i)), @misc_vars.real_ty())
-    }, @lib.range(1L, n))
+    })
   }
   let xs = mk_vars("x")
   let zs = mk_vars("z")
@@ -931,22 +931,22 @@ pub fn gen_glue_lemma(x371 : Int64, x372 : Int64) -> ((@kernel.Thm, @kernel.Thm)
   let j_tm = @nums.mk_small_numeral(j)
   let x_tm = @m_taylor.mk_vector_list(xs)
   let z_tm = @m_taylor.mk_vector_list(zs)
-  let v_tm = @m_taylor.mk_vector_list(@lib.map(fn(x375 : Int64) -> @kernel.Term raise {
+  let v_tm = @m_taylor.mk_vector_list(@lib.range(1L, n).map(fn(x375 : Int64) -> @kernel.Term raise {
     let i_1 = x375
     if (i_1 == j) {
       t_var
     } else {
       @lib.list_nth(zs, @lib.int64_to_int((i_1 - 1L)))
     }
-  }, @lib.range(1L, n)))
-  let u_tm = @m_taylor.mk_vector_list(@lib.map(fn(x376 : Int64) -> @kernel.Term raise {
+  }))
+  let u_tm = @m_taylor.mk_vector_list(@lib.range(1L, n).map(fn(x376 : Int64) -> @kernel.Term raise {
     let i_2 = x376
     if (i_2 == j) {
       t_var
     } else {
       @lib.list_nth(xs, @lib.int64_to_int((i_2 - 1L)))
     }
-  }, @lib.range(1L, n)))
+  }))
   let gen_th : (@kernel.Thm) -> @kernel.Thm raise = fn(x377 : @kernel.Thm) -> @kernel.Thm raise {
     let lemma = x377
     let th0 = @bool.spec_all(((x378 : @kernel.Thm) => @bool.ispecl(@list.List([j_tm, x_tm, z_tm, v_tm, u_tm]), x378))(lemma))
@@ -1941,17 +1941,17 @@ pub fn gen_increasing_lemma(x1036 : Int64, x1037 : Int64) -> @kernel.Thm raise {
   let j = x1037
   let mk_vars : (String) -> @list.List[@kernel.Term] raise = fn(x1038 : String) -> @list.List[@kernel.Term] {
     let name = x1038
-    @lib.map(fn(x1039 : Int64) -> @kernel.Term {
+    @lib.range(1L, n).map(fn(x1039 : Int64) -> @kernel.Term {
       let i = x1039
       @kernel.mk_var((name + Int64::to_string(i)), @misc_vars.real_ty())
-    }, @lib.range(1L, n))
+    })
   }
   let xs = mk_vars("x")
   let zs = mk_vars("z")
   let j_tm = @nums.mk_small_numeral(j)
   let x_tm = @m_taylor.mk_vector_list(xs)
   let z_tm = @m_taylor.mk_vector_list(zs)
-  let u_tm = @m_taylor.mk_vector_list(@lib.map(fn(x1040 : Int64) -> @kernel.Term raise {
+  let u_tm = @m_taylor.mk_vector_list(@lib.range(1L, n).map(fn(x1040 : Int64) -> @kernel.Term raise {
     let i_1 = x1040
     let t1041 = @lib.int64_to_int((i_1 - 1L))
     @lib.list_nth(if (i_1 == j) {
@@ -1959,7 +1959,7 @@ pub fn gen_increasing_lemma(x1036 : Int64, x1037 : Int64) -> @kernel.Thm raise {
     } else {
       xs
     }, t1041)
-  }, @lib.range(1L, n)))
+  }))
   let th0 = @bool.spec_all(((x1042 : @kernel.Thm) => @bool.ispecl(@list.List([j_tm, x_tm, z_tm, u_tm]), x1042))(thm_store.get("M_CELL_INCREASING_PASS_LEMMA")))
   let t1043 = @m_taylor.gen_in_interval(n)
   let th1 = @simp.rewrite_rule(@list.List([@lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), @iterate.thm("IN_NUMSEG"), t1043, @calc_num.thm("ARITH")]))(th0)
@@ -2046,17 +2046,17 @@ pub fn gen_decreasing_lemma(x1058 : Int64, x1059 : Int64) -> @kernel.Thm raise {
   let j = x1059
   let mk_vars : (String) -> @list.List[@kernel.Term] raise = fn(x1060 : String) -> @list.List[@kernel.Term] {
     let name = x1060
-    @lib.map(fn(x1061 : Int64) -> @kernel.Term {
+    @lib.range(1L, n).map(fn(x1061 : Int64) -> @kernel.Term {
       let i = x1061
       @kernel.mk_var((name + Int64::to_string(i)), @misc_vars.real_ty())
-    }, @lib.range(1L, n))
+    })
   }
   let xs = mk_vars("x")
   let zs = mk_vars("z")
   let j_tm = @nums.mk_small_numeral(j)
   let x_tm = @m_taylor.mk_vector_list(xs)
   let z_tm = @m_taylor.mk_vector_list(zs)
-  let u_tm = @m_taylor.mk_vector_list(@lib.map(fn(x1062 : Int64) -> @kernel.Term raise {
+  let u_tm = @m_taylor.mk_vector_list(@lib.range(1L, n).map(fn(x1062 : Int64) -> @kernel.Term raise {
     let i_1 = x1062
     let t1063 = @lib.int64_to_int((i_1 - 1L))
     @lib.list_nth(if (i_1 == j) {
@@ -2064,7 +2064,7 @@ pub fn gen_decreasing_lemma(x1058 : Int64, x1059 : Int64) -> @kernel.Thm raise {
     } else {
       zs
     }, t1063)
-  }, @lib.range(1L, n)))
+  }))
   let th0 = @bool.spec_all(((x1064 : @kernel.Thm) => @bool.ispecl(@list.List([j_tm, x_tm, z_tm, u_tm]), x1064))(thm_store.get("M_CELL_DECREASING_PASS_LEMMA")))
   let t1065 = @m_taylor.gen_in_interval(n)
   let th1 = @simp.rewrite_rule(@list.List([@lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), @iterate.thm("IN_NUMSEG"), t1065, @calc_num.thm("ARITH")]))(th0)
@@ -2137,7 +2137,7 @@ pub fn gen_convex_max_lemma(x1074 : Int64, x1075 : Int64) -> @kernel.Thm raise {
   let j_tm = @nums.mk_small_numeral(j)
   let x_tm = @m_taylor.mk_vector_list(xs)
   let z_tm = @m_taylor.mk_vector_list(zs)
-  let u_tm = @m_taylor.mk_vector_list(@lib.map(fn(x1076 : Int64) -> @kernel.Term raise {
+  let u_tm = @m_taylor.mk_vector_list(@lib.range(1L, n).map(fn(x1076 : Int64) -> @kernel.Term raise {
     let i = x1076
     let t1077 = @lib.int64_to_int((i - 1L))
     @lib.list_nth(if (i == j) {
@@ -2145,8 +2145,8 @@ pub fn gen_convex_max_lemma(x1074 : Int64, x1075 : Int64) -> @kernel.Thm raise {
     } else {
       zs
     }, t1077)
-  }, @lib.range(1L, n)))
-  let v_tm = @m_taylor.mk_vector_list(@lib.map(fn(x1078 : Int64) -> @kernel.Term raise {
+  }))
+  let v_tm = @m_taylor.mk_vector_list(@lib.range(1L, n).map(fn(x1078 : Int64) -> @kernel.Term raise {
     let i_1 = x1078
     let t1079 = @lib.int64_to_int((i_1 - 1L))
     @lib.list_nth(if (i_1 == j) {
@@ -2154,7 +2154,7 @@ pub fn gen_convex_max_lemma(x1074 : Int64, x1075 : Int64) -> @kernel.Thm raise {
     } else {
       xs
     }, t1079)
-  }, @lib.range(1L, n)))
+  }))
   let th0 = @bool.spec_all(((x1080 : @kernel.Thm) => @bool.ispecl(@list.List([j_tm, x_tm, z_tm, u_tm, v_tm]), x1080))(thm_store.get("M_CELL_CONVEX_PASS_LEMMA")))
   let t1081 = @m_taylor.gen_in_interval(n)
   let th1 = @simp.rewrite_rule(@list.List([@lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), @iterate.thm("IN_NUMSEG"), t1081, @calc_num.thm("ARITH")]))(th0)
@@ -2206,14 +2206,14 @@ pub fn m_glue_cells(x1088 : Int64, x1089 : Int64, x1090 : @kernel.Thm, x1091 : @
   let x1s = @m_taylor.dest_vector(x1)
   let x2s = @m_taylor.dest_vector(x2)
   let z2s = @m_taylor.dest_vector(z2)
-  let x_vars = @lib.map(fn(x1092 : Int64) -> @kernel.Term raise {
+  let x_vars = @lib.range(1L, n).map(fn(x1092 : Int64) -> @kernel.Term raise {
     let i = x1092
     @lib.array_get(@m_taylor.x_vars_array(), @lib.int64_to_int(i))
-  }, @lib.range(1L, n))
-  let z_vars = @lib.map(fn(x1093 : Int64) -> @kernel.Term raise {
+  })
+  let z_vars = @lib.range(1L, n).map(fn(x1093 : Int64) -> @kernel.Term raise {
     let i_1 = x1093
     @lib.array_get(@m_taylor.z_vars_array(), @lib.int64_to_int(i_1))
-  }, @lib.range(1L, n))
+  })
   let f_var = @kernel.mk_var("f", @kernel.type_of(f_tm))
   let t_tm = @lib.list_nth(x2s, @lib.int64_to_int((j - 1L)))
   let t1100 = @lib.array_get(@lib.array_get(glue_thms_array(), @lib.int64_to_int(n)), @lib.int64_to_int(j)).0
@@ -2239,14 +2239,14 @@ pub fn m_glue_cells_list(x1103 : Int64, x1104 : Int64, x1105 : @kernel.Thm, x110
   let x1s = @m_taylor.dest_vector(x1)
   let x2s = @m_taylor.dest_vector(x2)
   let z2s = @m_taylor.dest_vector(z2)
-  let x_vars = @lib.map(fn(x1107 : Int64) -> @kernel.Term raise {
+  let x_vars = @lib.range(1L, n).map(fn(x1107 : Int64) -> @kernel.Term raise {
     let i = x1107
     @lib.array_get(@m_taylor.x_vars_array(), @lib.int64_to_int(i))
-  }, @lib.range(1L, n))
-  let z_vars = @lib.map(fn(x1108 : Int64) -> @kernel.Term raise {
+  })
+  let z_vars = @lib.range(1L, n).map(fn(x1108 : Int64) -> @kernel.Term raise {
     let i_1 = x1108
     @lib.array_get(@m_taylor.z_vars_array(), @lib.int64_to_int(i_1))
-  }, @lib.range(1L, n))
+  })
   let fs1_var = @kernel.mk_var("fs1", @kernel.type_of(fs1_tm))
   let fs2_var = @kernel.mk_var("fs2", @kernel.type_of(fs2_tm))
   let t_tm = @lib.list_nth(x2s, @lib.int64_to_int((j - 1L)))
@@ -2302,14 +2302,14 @@ pub fn m_mono_pass_gen(x1118 : Int64, x1119 : Int64, x1120 : Bool, x1121 : @kern
   })(partial_mono_th))
   let xs = @m_taylor.dest_vector(xv)
   let zs = @m_taylor.dest_vector(zv)
-  let x_vars = @lib.map(fn(x1137 : Int64) -> @kernel.Term raise {
+  let x_vars = @lib.range(1L, n).map(fn(x1137 : Int64) -> @kernel.Term raise {
     let i = x1137
     @lib.array_get(@m_taylor.x_vars_array(), @lib.int64_to_int(i))
-  }, @lib.range(1L, n))
-  let z_vars = @lib.map(fn(x1138 : Int64) -> @kernel.Term raise {
+  })
+  let z_vars = @lib.range(1L, n).map(fn(x1138 : Int64) -> @kernel.Term raise {
     let i_1 = x1138
     @lib.array_get(@m_taylor.z_vars_array(), @lib.int64_to_int(i_1))
-  }, @lib.range(1L, n))
+  })
   let domain_var = @kernel.mk_var("domain", @kernel.type_of(domain))
   let f_var = @kernel.mk_var("f", @kernel.type_of(f_tm))
   let bound_var = @kernel.mk_var(if decr_flag {
@@ -2378,14 +2378,14 @@ pub fn m_incr_pass(x1154 : Int64, x1155 : Int64, x1156 : Int64, x1157 : @kernel.
   let (x_tm, z_tm) = @pair.dest_pair(domain)
   let xs = @m_taylor.dest_vector(x_tm)
   let zs = @m_taylor.dest_vector(z_tm)
-  let x_vars = @lib.map(fn(x1166 : Int64) -> @kernel.Term raise {
+  let x_vars = @lib.range(1L, n).map(fn(x1166 : Int64) -> @kernel.Term raise {
     let i = x1166
     @lib.array_get(@m_taylor.x_vars_array(), @lib.int64_to_int(i))
-  }, @lib.range(1L, n))
-  let z_vars = @lib.map(fn(x1167 : Int64) -> @kernel.Term raise {
+  })
+  let z_vars = @lib.range(1L, n).map(fn(x1167 : Int64) -> @kernel.Term raise {
     let i_1 = x1167
     @lib.array_get(@m_taylor.z_vars_array(), @lib.int64_to_int(i_1))
-  }, @lib.range(1L, n))
+  })
   let f_var = @kernel.mk_var("f", @kernel.type_of(f_tm))
   let t1174 = @lib.array_get(@lib.array_get(incr_thms_array(), @lib.int64_to_int(n)), @lib.int64_to_int(j))
   let t1172 = @lib.zip(xs, x_vars)
@@ -2431,14 +2431,14 @@ pub fn m_decr_pass(x1181 : Int64, x1182 : Int64, x1183 : Int64, x1184 : @kernel.
   let (x_tm, z_tm) = @pair.dest_pair(domain)
   let xs = @m_taylor.dest_vector(x_tm)
   let zs = @m_taylor.dest_vector(z_tm)
-  let x_vars = @lib.map(fn(x1193 : Int64) -> @kernel.Term raise {
+  let x_vars = @lib.range(1L, n).map(fn(x1193 : Int64) -> @kernel.Term raise {
     let i = x1193
     @lib.array_get(@m_taylor.x_vars_array(), @lib.int64_to_int(i))
-  }, @lib.range(1L, n))
-  let z_vars = @lib.map(fn(x1194 : Int64) -> @kernel.Term raise {
+  })
+  let z_vars = @lib.range(1L, n).map(fn(x1194 : Int64) -> @kernel.Term raise {
     let i_1 = x1194
     @lib.array_get(@m_taylor.z_vars_array(), @lib.int64_to_int(i_1))
-  }, @lib.range(1L, n))
+  })
   let f_var = @kernel.mk_var("f", @kernel.type_of(f_tm))
   let t1201 = @lib.array_get(@lib.array_get(decr_thms_array(), @lib.int64_to_int(n)), @lib.int64_to_int(j))
   let t1199 = @lib.zip(xs, x_vars)
@@ -2479,14 +2479,14 @@ pub fn m_convex_pass(x1208 : Int64, x1209 : Int64, x1210 : @kernel.Thm, x1211 : 
   })(partial2_bound_th))
   let xs = @m_taylor.dest_vector(x_tm)
   let zs = @m_taylor.dest_vector(z_tm)
-  let x_vars = @lib.map(fn(x1219 : Int64) -> @kernel.Term raise {
+  let x_vars = @lib.range(1L, n).map(fn(x1219 : Int64) -> @kernel.Term raise {
     let i = x1219
     @lib.array_get(@m_taylor.x_vars_array(), @lib.int64_to_int(i))
-  }, @lib.range(1L, n))
-  let z_vars = @lib.map(fn(x1220 : Int64) -> @kernel.Term raise {
+  })
+  let z_vars = @lib.range(1L, n).map(fn(x1220 : Int64) -> @kernel.Term raise {
     let i_1 = x1220
     @lib.array_get(@m_taylor.z_vars_array(), @lib.int64_to_int(i_1))
-  }, @lib.range(1L, n))
+  })
   let f_var = @kernel.mk_var("f", @kernel.type_of(f_tm))
   let le_th0 = @arith_float.float_ge0_v1(bound_tm)
   let le_th = try {
@@ -2523,22 +2523,22 @@ pub fn split_domain(x1236 : Int64, x1237 : Int64, x1238 : Int64, x1239 : @kernel
   let zs = @m_taylor.dest_vector(z_tm)
   let t1240 = @lib.int64_to_int((j - 1L))
   let t = @lib.list_nth(@m_taylor.dest_vector(y_tm), t1240)
-  let vv = @lib.map(fn(x1241 : Int64) -> @kernel.Term raise {
+  let vv = @lib.range(1L, n).map(fn(x1241 : Int64) -> @kernel.Term raise {
     let i = x1241
     if (i == j) {
       t
     } else {
       @lib.list_nth(zs, @lib.int64_to_int((i - 1L)))
     }
-  }, @lib.range(1L, n))
-  let uu = @lib.map(fn(x1242 : Int64) -> @kernel.Term raise {
+  })
+  let uu = @lib.range(1L, n).map(fn(x1242 : Int64) -> @kernel.Term raise {
     let i_1 = x1242
     if (i_1 == j) {
       t
     } else {
       @lib.list_nth(xs, @lib.int64_to_int((i_1 - 1L)))
     }
-  }, @lib.range(1L, n))
+  })
   let t1243 = @lists.mk_list(vv, @misc_vars.real_ty())
   let domain1_th = @m_taylor.mk_m_center_domain(n, pp, @kernel.rand(x_tm), t1243)
   let t1244 = @kernel.rand(z_tm)
@@ -2643,7 +2643,7 @@ fn rec_verify_l(k : Ref[Int64], r_size : Int64, kk : Ref[Int64], r_size2 : Doubl
       let _ = if (@verifier_options.info_print_level().val < 2L) {
         true
       } else {
-        let mono_strs = @lib.map(fn(x1277 : @certificate.MonoStatus) -> String {
+        let mono_strs = mono_1.map(fn(x1277 : @certificate.MonoStatus) -> String {
           let m_1 = x1277
           let t1278 = m_1.df0_flag
           let t1279 = m_1.variable
@@ -2652,7 +2652,7 @@ fn rec_verify_l(k : Ref[Int64], r_size : Int64, kk : Ref[Int64], r_size2 : Doubl
           } else {
             ""
           }) + Int64::to_string(t1279)) + " (") + Bool::to_string(t1278)) + ")")
-        }, mono_1)
+        })
         @lib.report((("Mono: [" + (mono_strs).to_array().join(";")) + "]"))
         true
       }
@@ -2796,7 +2796,7 @@ fn verify_mono_l(k : Ref[Int64], r_size : Int64, kk : Ref[Int64], r_size2 : Doub
       }
     }
   }
-  let mono_ths = @lib.map(gen_mono, mono_2)
+  let mono_ths = mono_2.map(gen_mono)
   let pass_th0 = rec_verify((fn(x1296 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
     x1296.0
   })(@lib.last(domain_ths)), certificate_2)
@@ -2811,9 +2811,9 @@ fn verify_mono_l(k : Ref[Int64], r_size : Int64, kk : Ref[Int64], r_size2 : Doub
       x1300.1
     })(x1301))
   })(@lib.hd(domain_ths))
-  let sub_ths_1 = apply_trans(@lib.map(fn(x1302 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
+  let sub_ths_1 = apply_trans(@lib.butlast(domain_ths).map(fn(x1302 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
     x1302.1
-  }, @lib.butlast(domain_ths)).prepend(sub_th0), sub_th0, @list.List([]))
+  }).prepend(sub_th0), sub_th0, @list.List([]))
   let th_1 = @lib.rev_itlist(fn(x1303 : ((@certificate.MonoStatus, @kernel.Thm), @kernel.Thm), x1304 : @kernel.Thm) -> @kernel.Thm raise {
     let ((m_4, mono_th), sub_th) = x1303
     let pass_th_1 = x1304
@@ -2916,11 +2916,11 @@ pub fn m_verify_list(x1312 : Int64, x1313 : Int64, x1314 : @m_verifier_build.Ver
       }
     })(x1331)
     s1333(x1332)
-  }, @lib.map(fn(x1335 : (@list.List[(String, Int64)], @certificate.ResultTree)) -> Int64 raise {
+  }, certificate_list.map(fn(x1335 : (@list.List[(String, Int64)], @certificate.ResultTree)) -> Int64 raise {
     @certificate.result_size((fn(x1334 : (@list.List[(String, Int64)], @certificate.ResultTree)) -> @certificate.ResultTree {
       x1334.1
     })(x1335))
-  }, certificate_list))
+  }))
   fn rec_verify(x1336 : @list.List[(@list.List[(String, Int64)], @certificate.ResultTree)], x1337 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
     let certificate_list_1 = x1336
     let th_list = x1337
@@ -3016,7 +3016,7 @@ fn rec_verify_l_1(k : Ref[Int64], kk : Ref[Int64], r_size : Int64, r_size2 : Dou
       let _ = if (@verifier_options.info_print_level().val < 2L) {
         true
       } else {
-        let mono_strs = @lib.map(fn(x1355 : @certificate.MonoStatus) -> String {
+        let mono_strs = mono_1.map(fn(x1355 : @certificate.MonoStatus) -> String {
           let m_1 = x1355
           let t1356 = m_1.df0_flag
           let t1357 = m_1.variable
@@ -3025,7 +3025,7 @@ fn rec_verify_l_1(k : Ref[Int64], kk : Ref[Int64], r_size : Int64, r_size2 : Dou
           } else {
             ""
           }) + Int64::to_string(t1357)) + " (") + Bool::to_string(t1356)) + ")")
-        }, mono_1)
+        })
         @lib.report((("Mono: [" + (mono_strs).to_array().join(";")) + "]"))
         true
       }
@@ -3183,7 +3183,7 @@ fn verify_mono_l_1(k : Ref[Int64], kk : Ref[Int64], r_size : Int64, r_size2 : Do
       }
     }
   }
-  let mono_ths = @lib.map(gen_mono, mono_2)
+  let mono_ths = mono_2.map(gen_mono)
   let pass_th0 = rec_verify((fn(x1385 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
     x1385.0
   })(@lib.last(domain_ths)), certificate_2)
@@ -3198,9 +3198,9 @@ fn verify_mono_l_1(k : Ref[Int64], kk : Ref[Int64], r_size : Int64, r_size2 : Do
       x1389.1
     })(x1390))
   })(@lib.hd(domain_ths))
-  let sub_ths_1 = apply_trans(@lib.map(fn(x1391 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
+  let sub_ths_1 = apply_trans(@lib.butlast(domain_ths).map(fn(x1391 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
     x1391.1
-  }, @lib.butlast(domain_ths)).prepend(sub_th0), sub_th0, @list.List([]))
+  }).prepend(sub_th0), sub_th0, @list.List([]))
   let th_1 = @lib.rev_itlist(fn(x1392 : ((@certificate.MonoStatus, @kernel.Thm), @kernel.Thm), x1393 : @kernel.Thm) -> @kernel.Thm raise {
     let ((m_4, mono_th), sub_th) = x1392
     let pass_th_1 = x1393
@@ -3303,11 +3303,11 @@ pub fn m_p_verify_list(x1401 : Int64, x1402 : Int64, x1403 : @m_verifier_build.V
       }
     })(x1420)
     s1422(x1421)
-  }, @lib.map(fn(x1424 : (@list.List[(String, Int64)], @certificate.PResultTree)) -> Int64 raise {
+  }, certificate_list.map(fn(x1424 : (@list.List[(String, Int64)], @certificate.PResultTree)) -> Int64 raise {
     @certificate.p_result_size((fn(x1423 : (@list.List[(String, Int64)], @certificate.PResultTree)) -> @certificate.PResultTree {
       x1423.1
     })(x1424))
-  }, certificate_list))
+  }))
   fn rec_verify(x1425 : @list.List[(@list.List[(String, Int64)], @certificate.PResultTree)], x1426 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
     let certificate_list_1 = x1425
     let th_list = x1426

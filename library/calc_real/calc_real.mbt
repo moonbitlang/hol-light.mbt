@@ -5998,19 +5998,16 @@ fn step_25() -> Unit raise {
                           @tactics.then_tac(
                             @tactics.then_tac(
                               @simp.rewrite_tac(
-                                @lib.map(
-                                  fn(x826 : @kernel.Thm) -> @kernel.Thm raise {
+                                @list.List([
+                                    @analysis.thm("REAL_SUB_LDISTRIB"),
+                                    @realax.thm("REAL_ADD_LDISTRIB"),
+                                  ]).map(fn(x826 : @kernel.Thm) -> @kernel.Thm raise {
                                     @equal.gsym(
                                       ((x825 : @kernel.Thm) => {
                                         @bool.spec(t824, x825)
                                       })(x826),
                                     )
-                                  },
-                                  @list.List([
-                                    @analysis.thm("REAL_SUB_LDISTRIB"),
-                                    @realax.thm("REAL_ADD_LDISTRIB"),
-                                  ]),
-                                ),
+                                  }),
                               ),
                               t827,
                             ),
@@ -7421,10 +7418,7 @@ fn step_27() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.rewrite_tac(
-          @lib.map(
-            @calc_num.num_conv,
-            @list.List([@term_syntax.parse_term("3"), t982, t981]),
-          ),
+          @list.List([@term_syntax.parse_term("3"), t982, t981]).map(@calc_num.num_conv),
         ),
         t983,
       ),
@@ -8110,10 +8104,7 @@ fn step_28() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.rewrite_tac(
-          @lib.map(
-            @calc_num.num_conv,
-            @list.List([@term_syntax.parse_term("3"), t1095, t1094]),
-          ),
+          @list.List([@term_syntax.parse_term("3"), t1095, t1094]).map(@calc_num.num_conv),
         ),
         t1096,
       ),
@@ -14517,16 +14508,13 @@ fn step_56() -> Unit raise {
         let tth = @kernel.assume_rule(@basics.mk_eq(ttm, atm))
         let t2080 = @equal.subs_conv(@list.List([tth]))
         let t2077 = @equal.rand_conv(sconv)
-        let ths = @lib.map(
-          fn(x2081 : @kernel.Term) -> @kernel.Thm raise {
+        let ths = tdefs.map(fn(x2081 : @kernel.Term) -> @kernel.Thm raise {
             (fn(x2079 : @kernel.Thm) -> @kernel.Thm raise {
               @bool.eqt_elim(
                 ((x2078 : @kernel.Thm) => @equal.conv_rule(t2077, x2078))(x2079),
               )
             })(t2080(x2081))
-          },
-          tdefs,
-        )
+          })
         let dth = @bool.prove_hyp(@lib.end_itlist(@bool.conj, ths), th)
         let t2082 = @kernel.refl(atm)
         @bool.mp(

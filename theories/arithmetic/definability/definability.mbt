@@ -603,7 +603,7 @@ fn step_22() -> Unit raise {
                   }, osuc_tm, env_2, tm_2)
                 } else {
                   let (f, args) = @basics.strip_comb(tm_2)
-                  let args_p = @lib.map((x360 : @kernel.Term) => objectify_term(env_2, x360), args)
+                  let args_p = args.map((x360 : @kernel.Term) => objectify_term(env_2, x360))
                   try {
                     let dth = @lib.find(fn(x361 : @kernel.Thm) -> Bool raise {
                       let th = x361
@@ -756,10 +756,10 @@ fn step_22() -> Unit raise {
           })(x400)
         }, vs, ns, @lib.undefined())
         let otm = objectify_formula(env_4, tm_3)
-        let vs_p = @lib.map(fn(x404 : @kernel.Term) -> @kernel.Term raise {
+        let vs_p = vs.map(fn(x404 : @kernel.Term) -> @kernel.Term raise {
           let v_3 = x404
           @kernel.mk_var(@kernel.dest_var(v_3).0, term_ty)
-        }, vs)
+        })
         let stm = @lib.itlist2(fn(x405 : @kernel.Term, x406 : Int64, x407 : @kernel.Term) -> @kernel.Term raise {
           let v_4 = x405
           let n_3 = x406

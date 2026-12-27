@@ -1100,10 +1100,10 @@ fn[TA] allsets_l(x535 : Int64, x536 : @list.List[TA]) -> @list.List[@list.List[T
       Empty => @list.List([])
       More(h, tail=t) => {
         let t538 = allsets_l(m, t)
-        @lib.map(fn(x537 : @list.List[TA]) -> @list.List[TA] {
+        allsets_l((m - 1L), t).map(fn(x537 : @list.List[TA]) -> @list.List[TA] {
           let g = x537
           g.prepend(h)
-        }, allsets_l((m - 1L), t)).concat(t538)
+        }).concat(t538)
       }
     }
   }
@@ -2744,10 +2744,10 @@ pub fn three_adjacent_points(x1658 : @list.List[@kernel.Term]) -> ((@kernel.Term
         let (_, r1) = x1659
         let (_, r2) = x1660
         le_rat5(r1)(r2)
-      }, @lib.map(fn(x1661 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
+      }, t.map(fn(x1661 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
         let y = x1661
         (y, compute_dist(x)(y))
-      }, t)) {
+      })) {
         More((y_1, _), tail=More((z, _), tail=_)) => (x, y_1, z)
         _ => raise @lib.MatchFailure("tscript.ml:1930")
       }
@@ -2874,7 +2874,7 @@ pub fn congruent_faces_tac(x1696 : @kernel.Thm) -> @tactics.Tactic raise {
       let th7 = @equal.conv_rule(@equal.once_depth_conv(real_rat5_eq_conv), th6)
       let t1704 = @equal.lhand(@kernel.concl(th7))
       let th8 = @bool.mp(th7, @bool.eqt_elim(@simp.rewrite_conv(@list.List([]))(t1704)))
-      let tms = @lib.map(@equal.rhs, @basics.conjuncts(@kernel.rand(@kernel.concl(th8))))
+      let tms = @basics.conjuncts(@kernel.rand(@kernel.concl(th8))).map(@equal.rhs)
       let matt = mk_33matrix(tms)
       let t1714 = @simp.rewrite_tac(@list.List([@sets.thm("INSERT_AC")]))
       let t1713 = @tactics.conv_tac(@equal.depth_conv(real_rat5_add_conv))

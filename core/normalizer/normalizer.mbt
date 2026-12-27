@@ -1114,8 +1114,8 @@ fn step_1() -> Unit raise {
                 let tm1_11 = x70
                 fn(x71 : @kernel.Term) -> Int64 raise {
                   let tm2_11 = x71
-                  let vdegs1 = @lib.map(dest_varpow, powervars(tm1_11))
-                  let vdegs2 = @lib.map(dest_varpow, powervars(tm2_11))
+                  let vdegs1 = powervars(tm1_11).map(dest_varpow)
+                  let vdegs2 = powervars(tm2_11).map(dest_varpow)
                   let deg1 = @lib.itlist(
                     fn(
                       x75 : (@kernel.Term, @num.Num),

@@ -3598,7 +3598,7 @@ fn step_282() -> Unit raise {
   }
   add_complex_differentiation_theorems_c.set(fn(x1598 : @list.List[@kernel.Thm]) -> Unit raise {
     let l = x1598
-    let t1599 = @lib.map(eta_tweak, l)
+    let t1599 = l.map(eta_tweak)
     {
       complex_differentiation_theorems().val = (complex_differentiation_theorems().val).concat(t1599)
       ()

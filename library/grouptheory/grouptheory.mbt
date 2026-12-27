@@ -3980,7 +3980,7 @@ fn step_121() -> Unit raise {
       x405 : @list.List[@kernel.Thm],
     ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
       @equal.first_conv(
-        ((x404 : @list.List[@kernel.Thm]) => @lib.map(group_rewr_conv, x404))(
+        ((x404 : @list.List[@kernel.Thm]) => x404.map(group_rewr_conv))(
           x405,
         ),
       )
@@ -4279,13 +4279,10 @@ fn step_121() -> Unit raise {
               },
               @list.List([@equal.gsym(thm_store.get("GROUP_ADD_ASSOC"))]),
             )(t471)
-            let ls1_p = @lib.map(
-              fn(x472 : (Bool, @kernel.Term)) -> (Bool, @kernel.Term) {
+            let ls1_p = @lib.rev(ls1).map(fn(x472 : (Bool, @kernel.Term)) -> (Bool, @kernel.Term) {
                 let (p_1, v_1) = x472
                 (!p_1, v_1)
-              },
-              @lib.rev(ls1),
-            )
+              })
             let n_6 = find_rot_l(ls1_p, ls2)
             let t473 = @equal.sym(th2)
             @kernel.trans(
@@ -4501,7 +4498,7 @@ fn step_127() -> Unit raise {
     @term_syntax.parse_term("(∀ G : Group[A], ∀ `<<=` : (K, K) -> Bool, ∀ k : (K) -> Bool, ∀ f : (K) -> A, ∀ g : (K) -> A, (∀ i : K, IN(i, k) → f(i) == g(i)) → group_product(G, `<<=`, k, (i : K) => f(i)) == group_product(G, `<<=`, k, g)) && (∀ G : Group[A], ∀ k : (K) -> Bool, ∀ f : (K) -> A, ∀ g : (K) -> A, (∀ i : K, IN(i, k) → f(i) == g(i)) → group_sum(G, k, (i : K) => f(i)) == group_sum(G, k, g))"),
     t487,
   )
-  @simp.extend_basic_congs(@lib.map(@bool.spec_all, @bool.conjuncts_rule(th)))
+  @simp.extend_basic_congs(@bool.conjuncts_rule(th).map(@bool.spec_all))
 }
 
 ///|
@@ -27060,10 +27057,7 @@ fn step_477() -> Unit raise {
   )
   let t2876 = @simp.rewrite_rule(@list.List([@class.thm("FUN_EQ_THM")]))
   let t2878 = @simp.rewrite_tac(
-    @lib.map(
-      fn(x2877 : @kernel.Thm) -> @kernel.Thm raise { @equal.gsym(t2876(x2877)) },
-      @list.List([thm_store.get("group_carrier"), thm_store.get("group_id"), thm_store.get("group_inv"), thm_store.get("group_mul")]),
-    ),
+    @list.List([thm_store.get("group_carrier"), thm_store.get("group_id"), thm_store.get("group_inv"), thm_store.get("group_mul")]).map(fn(x2877 : @kernel.Thm) -> @kernel.Thm raise { @equal.gsym(t2876(x2877)) }),
   )
   let t2875 = @simp.rewrite_tac(
     @list.List([@equal.gsym(@bool.conjunct2(thm_store.get("group_tybij")))]),

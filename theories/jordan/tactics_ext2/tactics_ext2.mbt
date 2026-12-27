@@ -262,7 +262,7 @@ pub fn get_abs(x42 : @kernel.Term, x43 : @list.List[@kernel.Term]) -> @list.List
 /// `alpha_tac`
 pub fn alpha_tac(x44 : @list.List[(String, @kernel.Thm)], x45 : @kernel.Term) -> @tactics.Goalstate raise {
   let (asl, w_p) = (x44, x45)
-  @tactics.every(@lib.map(unify_alpha_tac, get_abs(w_p, @list.List([]))))((asl, w_p))
+  @tactics.every(get_abs(w_p, @list.List([])).map(unify_alpha_tac))((asl, w_p))
 }
 
 ///|
@@ -337,7 +337,7 @@ pub fn type_set(x62 : @list.List[(String, @kernel.Term)], x63 : (@list.List[@ker
         let t64 = @drule.term_match(@list.List([]), a, a_p)
         let inst : (@kernel.Term) -> @kernel.Term raise = (x65 : @kernel.Term) => @drule.instantiate(t64, x65)
         let t66 = inst(utm)
-        type_set(typinfo, (@lib.map(inst, rest), t66))
+        type_set(typinfo, (rest.map(inst), t66))
       }
     }
     _ => raise Failure("type_set: variable expected")
@@ -385,7 +385,7 @@ pub fn type_then(x70 : @kernel.Term, x71 : (@kernel.Term) -> (((@list.List[(Stri
       _ => raise Failure("TYPE_THEN")
     }
   }
-  let typinfo = @lib.map(strip, avoids)
+  let typinfo = avoids.map(strip)
   let t_p = type_set(typinfo, (@kernel.frees(t), t)).1
   @lib.warn(has_stv(t_p), "TYPE_THEN: unresolved type variables")
   tac(t_p)((asl, w))
@@ -421,11 +421,11 @@ pub fn typel_then(x83 : @list.List[@kernel.Term], x84 : (@list.List[@kernel.Term
       _ => raise Failure("TYPE_THEN")
     }
   }
-  let typinfo = @lib.map(strip, avoids)
-  let t_p = @lib.map(fn(x96 : @kernel.Term) -> @kernel.Term raise {
+  let typinfo = avoids.map(strip)
+  let t_p = t.map(fn(x96 : @kernel.Term) -> @kernel.Term raise {
     let u = x96
     type_set(typinfo, (@kernel.frees(u), u)).1
-  }, t)
+  })
   @lib.warn(@lib.can((x97 : @list.List[@kernel.Term]) => @lib.find(has_stv, x97), t_p), "TYPEL_THEN: unresolved type vars")
   tac(t_p)((asl, w))
 }
@@ -1401,14 +1401,14 @@ fn step_37() -> Unit raise {
     fn(x387 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x387
       let quanlist = getquants(tm)
-      let quantleft_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.every_conv(@lib.map(fn(x391 : String) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      let quantleft_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.every_conv(quanlist.map(fn(x391 : String) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         (fn(x388 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s389 = @equal.repeatc(x388)
           fn(x390 : @kernel.Term) -> @kernel.Thm raise {
             s389(x390)
           }
         })(quant_left_noswap_conv(x391))
-      }, quanlist))
+      }))
       let qname_conv : (@kernel.Term) -> @kernel.Thm raise = fn(x392 : @kernel.Term) -> @kernel.Thm raise {
         let tm_1 = x392
         let t393 = @simp.rewrite_tac(@list.List([thm_store.get("mark_term")]))
@@ -1775,7 +1775,7 @@ pub fn range(x512 : Int64, x513 : Int64) -> @list.List[Int64] raise {
 /// `IN_OUT_TAC`
 pub fn in_out_tac(x515 : @list.List[(String, @kernel.Thm)], x516 : @kernel.Term) -> @tactics.Goalstate raise {
   let (asl, g) = (x515, x516)
-  let t517 = @tactics.every(@lib.map(in_elim, range(0L, Int::to_int64(@lib.length(asl)))))
+  let t517 = @tactics.every(range(0L, Int::to_int64(@lib.length(asl))).map(in_elim))
   @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("IN")])), t517)((asl, g))
 }
 
@@ -1783,14 +1783,14 @@ pub fn in_out_tac(x515 : @list.List[(String, @kernel.Thm)], x516 : @kernel.Term)
 /// `IWRITE_TAC`
 pub fn iwrite_tac(x518 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
   let thlist = x518
-  @simp.rewrite_tac(@lib.map(inr, thlist))
+  @simp.rewrite_tac(thlist.map(inr))
 }
 
 ///|
 /// `IWRITE_RULE`
 pub fn iwrite_rule(x520 : @list.List[@kernel.Thm]) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
   let thlist = x520
-  @simp.rewrite_rule(@lib.map(inr, thlist))
+  @simp.rewrite_rule(thlist.map(inr))
 }
 
 ///|
@@ -2101,9 +2101,9 @@ fn step_53() -> Unit {
           try {
             let wc_p = @drule.instantiate((@list.List([]), sofar, @list.List([])), wc)
             let (_, ins, _) = @drule.term_unify(varl, wc_p, assum)
-            let insv = @lib.map(fn(x621 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
+            let insv = ins.map(fn(x621 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
               x621.1
-            }, ins)
+            })
             let t622 = @lib.union(sofar, ins)
             (@lib.subtract(varl, insv), t622)
           } catch {
@@ -2147,29 +2147,29 @@ fn step_53() -> Unit {
   let full_unify : ((@list.List[@kernel.Term], @kernel.Term)) -> @list.List[@kernel.Term] raise = fn(x638 : (@list.List[@kernel.Term], @kernel.Term)) -> @list.List[@kernel.Term] raise {
     let (asl_2, w) = x638
     let (varl_3, ws) = @basics.strip_exists(w)
-    let vargl = @lib.map(fn(x639 : @kernel.HolType) -> @kernel.Term {
-      @basics.genvar(x639)
-    }, @lib.map(fn(x640 : @kernel.Term) -> @kernel.HolType {
+    let vargl = varl_3.map(fn(x640 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x640)
-    }, varl_3))
+    }).map(fn(x639 : @kernel.HolType) -> @kernel.Term {
+      @basics.genvar(x639)
+    })
     let wg = @drule.instantiate((@list.List([]), @lib.zip(vargl, varl_3), @list.List([])), ws)
     let wcg = @basics.conjuncts(wg)
     let (vargl_p, sofar_3) = run_all(vargl)(@list.List([]))(wcg)(asl_2)
     if @list.List::is_empty(vargl_p) {
       let t646 = @lib.zip(vargl, varl_3)
-      @lib.map(fn(x643 : @kernel.Term) -> @kernel.Term raise {
-        (fn(x641 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise) {
-          fn(x642 : @list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise {
-            @lib.rev_assoc(x641, x642)
-          }
-        })(x643)(sofar_3)
-      }, @lib.map(fn(x647 : @kernel.Term) -> @kernel.Term raise {
+      varl_3.map(fn(x647 : @kernel.Term) -> @kernel.Term raise {
         (fn(x644 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise) {
           fn(x645 : @list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise {
             @lib.rev_assoc(x644, x645)
           }
         })(x647)(t646)
-      }, varl_3))
+      }).map(fn(x643 : @kernel.Term) -> @kernel.Term raise {
+        (fn(x641 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise) {
+          fn(x642 : @list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise {
+            @lib.rev_assoc(x641, x642)
+          }
+        })(x643)(sofar_3)
+      })
     } else {
       raise Failure("full_unify: unification not found ")
     }
@@ -2177,16 +2177,16 @@ fn step_53() -> Unit {
   unify_exists_tac_c.set(fn(x648 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let (asl_3, w_1) = x648
     try {
-      let asl_p = @lib.map(fn(x651 : (String, @kernel.Thm)) -> @kernel.Term {
+      let asl_p = asl_3.map(fn(x651 : (String, @kernel.Thm)) -> @kernel.Term {
         (fn(x649 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x649)
         })((fn(x650 : (String, @kernel.Thm)) -> @kernel.Thm {
           x650.1
         })(x651))
-      }, asl_3)
-      let asl_p_p = @lib.flat(@lib.map(fn(x652 : @kernel.Term) -> @list.List[@kernel.Term] {
+      })
+      let asl_p_p = @lib.flat(asl_p.map(fn(x652 : @kernel.Term) -> @list.List[@kernel.Term] {
         @basics.conjuncts(x652)
-      }, asl_p))
+      }))
       let varsub = full_unify((asl_p_p, w_1))
       existsl_tac(varsub)((asl_3, w_1))
     } catch {
@@ -2229,9 +2229,9 @@ fn step_55() -> Unit {
           try {
             let wc_p = @drule.instantiate((@list.List([]), sofar, @list.List([])), wc)
             let (_, ins, _) = @drule.term_unify(varl, wc_p, assum)
-            let insv = @lib.map(fn(x656 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
+            let insv = ins.map(fn(x656 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
               x656.1
-            }, ins)
+            })
             let t657 = @lib.union(sofar, ins)
             (@lib.subtract(varl, insv), t657)
           } catch {
@@ -2275,30 +2275,30 @@ fn step_55() -> Unit {
   let full_unify : ((@kernel.Thm, @kernel.Term)) -> @list.List[@kernel.Term] raise = fn(x673 : (@kernel.Thm, @kernel.Term)) -> @list.List[@kernel.Term] raise {
     let (t, w) = x673
     let (varl_3, ws) = @basics.strip_exists(w)
-    let vargl = @lib.map(fn(x674 : @kernel.HolType) -> @kernel.Term {
-      @basics.genvar(x674)
-    }, @lib.map(fn(x675 : @kernel.Term) -> @kernel.HolType {
+    let vargl = varl_3.map(fn(x675 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x675)
-    }, varl_3))
+    }).map(fn(x674 : @kernel.HolType) -> @kernel.Term {
+      @basics.genvar(x674)
+    })
     let wg = @drule.instantiate((@list.List([]), @lib.zip(vargl, varl_3), @list.List([])), ws)
     let wcg = @basics.conjuncts(wg)
     let t676 = @list.List([@kernel.concl(t)])
     let (vargl_p, sofar_3) = run_all(vargl)(@list.List([]))(wcg)(t676)
     if @list.List::is_empty(vargl_p) {
       let t682 = @lib.zip(vargl, varl_3)
-      @lib.map(fn(x679 : @kernel.Term) -> @kernel.Term raise {
-        (fn(x677 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise) {
-          fn(x678 : @list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise {
-            @lib.rev_assoc(x677, x678)
-          }
-        })(x679)(sofar_3)
-      }, @lib.map(fn(x683 : @kernel.Term) -> @kernel.Term raise {
+      varl_3.map(fn(x683 : @kernel.Term) -> @kernel.Term raise {
         (fn(x680 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise) {
           fn(x681 : @list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise {
             @lib.rev_assoc(x680, x681)
           }
         })(x683)(t682)
-      }, varl_3))
+      }).map(fn(x679 : @kernel.Term) -> @kernel.Term raise {
+        (fn(x677 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise) {
+          fn(x678 : @list.List[(@kernel.Term, @kernel.Term)]) -> @kernel.Term raise {
+            @lib.rev_assoc(x677, x678)
+          }
+        })(x679)(sofar_3)
+      })
     } else {
       raise Failure("full_unify: unification not found ")
     }
@@ -2314,15 +2314,15 @@ fn step_55() -> Unit {
           let varl_p = full_unify((t_1, w_1))
           let (varl_4, ws_1) = @basics.strip_exists(w_1)
           let varsub = @lib.zip(varl_p, varl_4)
-          let varlb = @lib.map(fn(x686 : Int64) -> (@list.List[@kernel.Term], @list.List[@kernel.Term]) raise {
+          let varlb = range(1L, Int::to_int64(@lib.length(varl_4))).map(fn(x686 : Int64) -> (@list.List[@kernel.Term], @list.List[@kernel.Term]) raise {
             let s = x686
             let t687 = @lib.rev(varl_4)
             @lib.chop_list(@lib.int64_to_int(s), t687)
-          }, range(1L, Int::to_int64(@lib.length(varl_4))))
-          let targets = @lib.map(fn(x688 : (@list.List[@kernel.Term], @list.List[@kernel.Term])) -> @kernel.Term raise {
+          })
+          let targets = varlb.map(fn(x688 : (@list.List[@kernel.Term], @list.List[@kernel.Term])) -> @kernel.Term raise {
             let s_1 = x688
             @drule.instantiate((@list.List([]), varsub, @list.List([])), @bool.list_mk_exists(@lib.rev(s_1.0), ws_1))
-          }, varlb)
+          })
           let target_zip = @lib.zip(@lib.rev(targets), varl_p)
           @lib.itlist(fn(x689 : (@kernel.Term, @kernel.Term), x690 : @kernel.Thm) -> @kernel.Thm raise {
             let s_2 = x689
@@ -2375,13 +2375,13 @@ pub fn drop_all_ant_tac(x701 : @list.List[(String, @kernel.Thm)], x702 : @kernel
   let (asl, w) = (x701, x702)
   let imps = @lib.filter(fn(x703 : @kernel.Term) -> Bool {
     @basics.is_imp(x703)
-  }, @lib.map(fn(x706 : (String, @kernel.Thm)) -> @kernel.Term {
+  }, asl.map(fn(x706 : (String, @kernel.Thm)) -> @kernel.Term {
     (fn(x704 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x704)
     })((fn(x705 : (String, @kernel.Thm)) -> @kernel.Thm {
       x705.1
     })(x706))
-  }, asl))
+  }))
   @tactics.map_every(fn(x710 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x707 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s708 = @tactics.try_tac(x707)

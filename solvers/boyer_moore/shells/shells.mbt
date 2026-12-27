@@ -77,14 +77,14 @@ pub fn shell_accessor_thms(x5 : ShellInfo) -> @list.List[@kernel.Thm] {
   let info = x5
   (fn(x12 : @list.List[(String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])]) -> @list.List[@kernel.Thm] {
     (fn(x9 : @list.List[@list.List[(String, @kernel.Thm)]]) -> @list.List[@kernel.Thm] {
-      ((x7 : @list.List[(String, @kernel.Thm)]) => @lib.map(fn(x6 : (String, @kernel.Thm)) -> @kernel.Thm {
+      ((x7 : @list.List[(String, @kernel.Thm)]) => x7.map(fn(x6 : (String, @kernel.Thm)) -> @kernel.Thm {
         x6.1
-      }, x7))((fn(x8 : @list.List[@list.List[(String, @kernel.Thm)]]) -> @list.List[(String, @kernel.Thm)] {
+      }))((fn(x8 : @list.List[@list.List[(String, @kernel.Thm)]]) -> @list.List[(String, @kernel.Thm)] {
         @lib.flat(x8)
       })(x9))
-    })(((x11 : @list.List[(String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])]) => @lib.map(fn(x10 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> @list.List[(String, @kernel.Thm)] {
+    })(((x11 : @list.List[(String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])]) => x11.map(fn(x10 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> @list.List[(String, @kernel.Thm)] {
       @support.thd3(x10.0, x10.1, x10.2)
-    }, x11))(x12))
+    }))(x12))
   })(shell_constructors(info))
 }
 
@@ -156,43 +156,43 @@ pub fn shells(x22 : Unit) -> @list.List[String] raise {
 /// `all_constructors`
 pub fn all_constructors(x24 : Unit) -> @list.List[String] raise {
   let _ = x24
-  @lib.flat(@lib.map(fn(x28 : String) -> @list.List[String] raise {
+  @lib.flat(shells(()).map(fn(x28 : String) -> @list.List[String] raise {
     (fn(x27 : ShellInfo) -> @list.List[String] {
-      ((x26 : @list.List[(String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])]) => @lib.map(fn(x25 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> String {
+      ((x26 : @list.List[(String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])]) => x26.map(fn(x25 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> String {
         @support.fst3(x25.0, x25.1, x25.2)
-      }, x26))(shell_constructors(x27))
+      }))(shell_constructors(x27))
     })(sys_shell_info(x28))
-  }, shells(())))
+  }))
 }
 
 ///|
 /// `all_accessors`
 pub fn all_accessors(x29 : Unit) -> @list.List[String] raise {
   let _ = x29
-  @lib.flat(@lib.map(fn(x38 : String) -> @list.List[String] raise {
+  @lib.flat(shells(()).map(fn(x38 : String) -> @list.List[String] raise {
     (fn(x37 : ShellInfo) -> @list.List[String] {
       (fn(x36 : @list.List[(String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])]) -> @list.List[String] {
         (fn(x30 : @list.List[@list.List[String]]) -> @list.List[String] {
           @lib.flat(x30)
-        })(((x35 : @list.List[(String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])]) => @lib.map(fn(x34 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> @list.List[String] {
-          ((x32 : @list.List[(String, @kernel.Thm)]) => @lib.map(fn(x31 : (String, @kernel.Thm)) -> String {
+        })(((x35 : @list.List[(String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])]) => x35.map(fn(x34 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> @list.List[String] {
+          ((x32 : @list.List[(String, @kernel.Thm)]) => x32.map(fn(x31 : (String, @kernel.Thm)) -> String {
             x31.0
-          }, x32))((fn(x33 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> @list.List[(String, @kernel.Thm)] {
+          }))((fn(x33 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> @list.List[(String, @kernel.Thm)] {
             @support.thd3(x33.0, x33.1, x33.2)
           })(x34))
-        }, x35))(x36))
+        }))(x36))
       })(shell_constructors(x37))
     })(sys_shell_info(x38))
-  }, shells(())))
+  }))
 }
 
 ///|
 /// `all_accessor_thms`
 pub fn all_accessor_thms(x39 : Unit) -> @list.List[@kernel.Thm] raise {
   let _ = x39
-  @lib.flat(@lib.map(fn(x40 : String) -> @list.List[@kernel.Thm] raise {
+  @lib.flat(shells(()).map(fn(x40 : String) -> @list.List[@kernel.Thm] raise {
     shell_accessor_thms(sys_shell_info(x40))
-  }, shells(())))
+  }))
 }
 
 ///|

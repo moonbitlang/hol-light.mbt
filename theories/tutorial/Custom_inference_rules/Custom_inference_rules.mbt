@@ -161,10 +161,10 @@ pub fn fullunify(x33 : @list.List[@kernel.Term], x34 : (@kernel.Term, @kernel.Te
   let w = x33
   let (s, t) = x34
   let env = unify(w, @lib.undefined(), (s, t))
-  let th = @lib.map(fn(x35 : (@kernel.Term, @kernel.Term)) -> (@kernel.Term, @kernel.Term) {
+  let th = @lib.graph(env).map(fn(x35 : (@kernel.Term, @kernel.Term)) -> (@kernel.Term, @kernel.Term) {
     let (x, t_1) = x35
     (t_1, x)
-  }, @lib.graph(env))
+  })
   fn subs(x36 : @kernel.Term) -> @kernel.Term raise {
     let t_2 = x36
     let t_p = @kernel.vsubst(th, t_2)
@@ -174,10 +174,10 @@ pub fn fullunify(x33 : @list.List[@kernel.Term], x34 : (@kernel.Term, @kernel.Te
       subs(t_p)
     }
   }
-  @lib.map(fn(x37 : (@kernel.Term, @kernel.Term)) -> (@kernel.Term, @kernel.Term) raise {
+  th.map(fn(x37 : (@kernel.Term, @kernel.Term)) -> (@kernel.Term, @kernel.Term) raise {
     let (t_3, x_1) = x37
     (subs(t_3), x_1)
-  }, th)
+  })
 }
 
 ///|
@@ -202,9 +202,9 @@ pub fn[TA, TB, TC] listcases(x38 : (@kernel.Term) -> (((TC) -> ((@kernel.Thm) ->
         let i = x42
         fn(x43 : @kernel.Thm) -> TB raise {
           let h_p = x43
-          let t45 = @lib.map(fn(x44 : @kernel.Term) -> @kernel.Thm {
+          let t45 = t.map(fn(x44 : @kernel.Term) -> @kernel.Thm {
             @kernel.refl(x44)
-          }, t).prepend(h_p)
+          }).prepend(h_p)
           rfn(i)(t45)
         }
       }).concat(t49)
@@ -415,7 +415,7 @@ pub fn complete(x103 : @list.List[@kernel.Term], x104 : (@list.List[@kernel.Thm]
 pub fn complete_equations(x113 : @list.List[@kernel.Term], x114 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] raise {
   let wts = x113
   let eqs = x114
-  let eqs_p = @lib.map((x115 : @kernel.Thm) => normalize_and_orient(wts, @list.List([]), x115), eqs)
+  let eqs_p = eqs.map((x115 : @kernel.Thm) => normalize_and_orient(wts, @list.List([]), x115))
   complete(wts, (@list.List([]), eqs_p))
 }
 
@@ -431,7 +431,7 @@ fn step_2() -> Unit raise {
 ///|
 /// Tutorial/Custom_inference_rules.ml:139
 fn step_3() -> Unit raise {
-  let t120 = @lib.map(@bool.spec_all, @bool.conjuncts_rule(@kernel.assume_rule(@term_syntax.parse_term("(f : (A) -> A)(f(f(f(f((c : A)))))) == c && f(f(f(c))) == c"))))
+  let t120 = @bool.conjuncts_rule(@kernel.assume_rule(@term_syntax.parse_term("(f : (A) -> A)(f(f(f(f((c : A)))))) == c && f(f(f(c))) == c"))).map(@bool.spec_all)
   let t119 = @term_syntax.parse_term("(f : (A) -> A)")
   ignore(complete_equations(@list.List([@term_syntax.parse_term("(c : A)"), t119]), t120))
 }
@@ -439,12 +439,12 @@ fn step_3() -> Unit raise {
 ///|
 /// Tutorial/Custom_inference_rules.ml:143
 fn step_4() -> Unit raise {
-  let eqs = @lib.map(@bool.spec_all, @bool.conjuncts_rule(@kernel.assume_rule(@term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, (i : (Num) -> Num)(x) * x == 1) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * (y * z))"))))
+  let eqs = @bool.conjuncts_rule(@kernel.assume_rule(@term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, (i : (Num) -> Num)(x) * x == 1) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * (y * z))"))).map(@bool.spec_all)
   let t122 = @term_syntax.parse_term("(i : (Num) -> Num)")
   let t123 = @term_syntax.parse_term("op_star")
-  ignore(@lib.map(fn(x121 : @kernel.Thm) -> @kernel.Term {
+  ignore(complete_equations(@list.List([@term_syntax.parse_term("1"), t123, t122]), eqs).map(fn(x121 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x121)
-  }, complete_equations(@list.List([@term_syntax.parse_term("1"), t123, t122]), eqs)))
+  }))
 }
 
 ///|
@@ -452,7 +452,7 @@ fn step_4() -> Unit raise {
 pub fn complete_tac(x124 : @list.List[@kernel.Term], x125 : @kernel.Thm) -> @tactics.Tactic raise {
   let w = x124
   let th = x125
-  let eqs = @lib.map(@bool.spec_all, @bool.conjuncts_rule(@bool.spec_all(th)))
+  let eqs = @bool.conjuncts_rule(@bool.spec_all(th)).map(@bool.spec_all)
   let eqs_p = complete_equations(w, eqs)
   @tactics.map_every(fn(x130 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x127 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {

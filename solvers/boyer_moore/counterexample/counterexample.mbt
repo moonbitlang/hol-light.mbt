@@ -75,7 +75,7 @@ pub fn shell_type_match(x5 : @kernel.HolType) -> @list.List[(@kernel.HolType, @k
     }
     @lib.itlist(fn(x6 : @list.List[(@kernel.HolType, @kernel.HolType)], x7 : @list.List[(@kernel.HolType, @kernel.HolType)]) -> @list.List[(@kernel.HolType, @kernel.HolType)] {
       @lib.union(x6, x7)
-    }, @lib.map(shell_type_match, tyargs), @list.List([]))
+    }, tyargs.map(shell_type_match), @list.List([]))
   } else {
     try {
       @basics.type_match(ty, @term_syntax.parse_type("Num"), @list.List([]))
@@ -170,10 +170,10 @@ fn step_3() -> Unit {
         @kernel.mk_type("fun", @list.List([i, ty_1]))
       }, ty_p, @lib.rev(arglist))
     }
-    let inst_cons = @lib.map(fn(x27 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> (String, @list.List[@kernel.HolType]) {
+    let inst_cons = ocons.map(fn(x27 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> (String, @list.List[@kernel.HolType]) {
       let (x_1, y_1, _) = x27
-      (x_1, @lib.map((x28 : @kernel.HolType) => inst_type(arg_types_matches, x28), y_1))
-    }, ocons)
+      (x_1, y_1.map((x28 : @kernel.HolType) => inst_type(arg_types_matches, x28)))
+    })
     let mk_cons : ((String, @list.List[@kernel.HolType])) -> (@kernel.Term, @list.List[@kernel.HolType]) raise = fn(x29 : (String, @list.List[@kernel.HolType])) -> (@kernel.Term, @list.List[@kernel.HolType]) raise {
       let (x_2, y_2) = x29
       try {
@@ -184,7 +184,7 @@ fn step_3() -> Unit {
         e => raise e
       }
     }
-    let cons = @lib.map(mk_cons, inst_cons)
+    let cons = inst_cons.map(mk_cons)
     let (tcons, ntcons) = @lib.partition(fn(x32 : (@kernel.Term, @list.List[@kernel.HolType])) -> Bool {
       terminal_filter_l(x32.0, x32.1)
     }, cons)
@@ -197,7 +197,7 @@ fn step_3() -> Unit {
         ntcons
       }
       let (cconstm, cconsargs) = @lib.list_nth(selcons, @lib.int64_to_int(@lib.random_int(Int::to_int64(@lib.length(selcons)))))
-      let args = @lib.map((x33 : @kernel.HolType) => random_example_p(origdepth, newdepth, x33), cconsargs)
+      let args = cconsargs.map((x33 : @kernel.HolType) => random_example_p(origdepth, newdepth, x33))
       @lib.fold_left(fn(x34 : @kernel.Term, x35 : @kernel.Term) -> @kernel.Term raise {
         let x_3 = x34
         let y_3 = x35
@@ -239,15 +239,15 @@ pub fn random_grounding(x39 : Int64, x40 : @kernel.Term) -> @kernel.Term raise {
   let maxdepth = x39
   let tm = x40
   let vars = @kernel.frees(tm)
-  let types = @lib.map(fn(x41 : @kernel.Term) -> @kernel.HolType {
+  let types = vars.map(fn(x41 : @kernel.Term) -> @kernel.HolType {
     @kernel.type_of(x41)
-  }, vars)
-  let examples = @lib.map(random_example(maxdepth), types)
+  })
+  let examples = types.map(random_example(maxdepth))
   let pairs = @lib.zip(vars, examples)
-  let insts = @lib.map(fn(x42 : (@kernel.Term, @kernel.Term)) -> (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]) raise {
+  let insts = pairs.map(fn(x42 : (@kernel.Term, @kernel.Term)) -> (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]) raise {
     let (v, e) = x42
     @drule.term_match(@list.List([]), v, e)
-  }, pairs)
+  })
   @lib.itlist(@drule.instantiate, insts, tm)
 }
 

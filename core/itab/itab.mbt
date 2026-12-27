@@ -61,21 +61,18 @@ pub let unify_refl_tac : Tactic = gl => {
     // Replace the non-variable arguments of the right-hand side's function
     // with fresh variables. Upstream prints the warning with `printf`, on
     // the standard output channel but not through the formatter.
-    let rargs_vars = @lib.map(
-      v => {
-        if @kernel.is_var(v) {
-          v
-        } else {
-          @pp.print_string(
-            "UNIFY_REFL_TAC: warning: this isn't var: " +
-            @printer.string_of_term(v) +
-            "\n",
-          )
-          @basics.genvar(@kernel.type_of(v))
-        }
-      },
-      rargs,
-    )
+    let rargs_vars = rargs.map(v => {
+      if @kernel.is_var(v) {
+        v
+      } else {
+        @pp.print_string(
+          "UNIFY_REFL_TAC: warning: this isn't var: " +
+          @printer.string_of_term(v) +
+          "\n",
+        )
+        @basics.genvar(@kernel.type_of(v))
+      }
+    })
     let f = @basics.list_mk_abs(rargs_vars, w_lhs)
     let the_goal = @basics.mk_eq(w_lhs, @basics.list_mk_comb(f, rargs))
     let th = @tactics.prove(

@@ -846,7 +846,7 @@ fn step_15() -> Unit raise {
         } else {
           @lib.range(0L, (n - 2L))
         }
-        @lib.map(fn(x509 : Int64) -> @num.Num raise {
+        ns.map(fn(x509 : Int64) -> @num.Num raise {
           let m = x509
           if (@lib.mod_int64(m, 2L) == 0L) {
             num_0
@@ -862,7 +862,7 @@ fn step_15() -> Unit raise {
               }
             })(t512)
           }
-        }, ns)
+        })
       }
     }
   }

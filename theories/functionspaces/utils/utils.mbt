@@ -61,9 +61,9 @@ pub fn simple_complex_arith(x : String) -> @kernel.Thm raise {
 /// `HINT_EXISTS_TAC`
 pub fn hint_exists_tac(x3 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactics.Goalstate raise {
   let (hs, c) as g = x3
-  let hs_1 = @lib.map(fn(x4 : (String, @kernel.Thm)) -> @kernel.Thm {
+  let hs_1 = hs.map(fn(x4 : (String, @kernel.Thm)) -> @kernel.Thm {
     x4.1
-  }, hs)
+  })
   let (v, c_p) = @basics.dest_exists(c)
   let (vs, c_p_1) = @basics.strip_exists(c_p)
   let hyp_match : (@kernel.Term) -> ((@kernel.Thm) -> ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @kernel.Thm) raise) raise = fn(x5 : @kernel.Term) -> ((@kernel.Thm) -> ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @kernel.Thm) raise) {
@@ -398,7 +398,7 @@ fn step_9() -> Unit raise {
   }
   horns_of_term_c.set(fn(x91 : @kernel.Term) -> @list.List[(@list.List[@kernel.Term], @list.List[@kernel.Term])] raise {
     let t = x91
-    @lib.map(fn(x92 : @kernel.Term) -> (@list.List[@kernel.Term], @list.List[@kernel.Term]) {
+    strip_conj(t).map(fn(x92 : @kernel.Term) -> (@list.List[@kernel.Term], @list.List[@kernel.Term]) {
       let t_1 = x92
       try {
         let (h, c) = @basics.dest_imp(t_1)
@@ -407,7 +407,7 @@ fn step_9() -> Unit raise {
       } catch {
         _ => (@list.List([]), @list.List([t_1]))
       }
-    }, strip_conj(t))
+    })
   })
 }
 
@@ -434,7 +434,7 @@ fn step_10() -> Unit {
     }
   }
   term_of_horns_c.set(fn(x97 : @list.List[(@list.List[@kernel.Term], @list.List[@kernel.Term])]) -> @kernel.Term raise {
-    @bool.list_mk_conj(((x96 : @list.List[(@list.List[@kernel.Term], @list.List[@kernel.Term])]) => @lib.map(term_of_horn, x96))(x97))
+    @bool.list_mk_conj(((x96 : @list.List[(@list.List[@kernel.Term], @list.List[@kernel.Term])]) => x96.map(term_of_horn))(x97))
   })
 }
 

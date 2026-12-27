@@ -345,7 +345,7 @@ pub fn replace_subexpr(x57 : IntervalFun, x58 : Int64, x59 : @list.List[Interval
       }
     }
   }
-  let (cs, fs) = @lib.unzip(@lib.map(replace, f_list))
+  let (cs, fs) = @lib.unzip(f_list.map(replace))
   (@lib.itlist(fn(x64 : Int64, x65 : Int64) -> Int64 raise {
     let s66 = (fn(x62 : Int64) -> ((Int64) -> Int64 raise) {
       fn(x63 : Int64) -> Int64 {
@@ -445,10 +445,10 @@ pub fn eval_interval_fun_list(x79 : Int64, x80 : (@list.List[IntervalFun], @list
     }
   }
   let rs_1 = eval_refs(refs, @list.List([]))
-  @lib.map(fn(x84 : IntervalFun) -> @kernel.Thm raise {
+  f_list.map(fn(x84 : IntervalFun) -> @kernel.Thm raise {
     let f = x84
     eval_interval_fun(pp, f, vars, rs_1)
-  }, f_list)
+  })
 }
 
 ///|

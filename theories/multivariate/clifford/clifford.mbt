@@ -1177,9 +1177,9 @@ fn step_109() -> Unit raise {
   setenum_norm_conv_c.set(fn(x439 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x439
     let nums = @sets.dest_setenum(tm)
-    let nums_p = @lib.map(@nums.mk_numeral, @lib.sort(fn(x440 : @num.Num, x441 : @num.Num) -> Bool {
+    let nums_p = @lib.sort(fn(x440 : @num.Num, x441 : @num.Num) -> Bool {
       @num.lt_num(x440, x441)
-    }, @lib.map(@basics.dest_numeral, @lib.setify(nums))))
+    }, @lib.setify(nums).map(@basics.dest_numeral)).map(@nums.mk_numeral)
     if (nums_p == nums) {
       @kernel.refl(tm)
     } else {
@@ -1295,29 +1295,29 @@ pub fn mbasis_group_conv(x457 : @kernel.Term) -> @kernel.Thm raise {
         ((x459 : @kernel.Term, x460 : @kernel.Term) => @basics.mk_binop(vadd_tm, x459, x460))(x461, x462)
       }
     }
-    let mbs = @lib.map(fn(x465 : @kernel.Term) -> @kernel.Term raise {
+    let mbs = tms.map(fn(x465 : @kernel.Term) -> @kernel.Term raise {
       (fn(x463 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
         x463.1
       })(((x464 : @kernel.Term) => @basics.dest_binary("%", x464))(x465))
-    }, tms)
+    })
     let tmbs = @lib.zip(mbs, tms)
     let mset = @lib.setify(mbs)
-    let grps = @lib.map(fn(x466 : @kernel.Term) -> @list.List[@kernel.Term] {
+    let grps = mset.map(fn(x466 : @kernel.Term) -> @list.List[@kernel.Term] {
       let x = x466
-      @lib.map(fn(x467 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
-        x467.1
-      }, @lib.filter(fn(x468 : (@kernel.Term, @kernel.Term)) -> Bool {
+      @lib.filter(fn(x468 : (@kernel.Term, @kernel.Term)) -> Bool {
         let (x_p, _) = x468
         (x_p == x)
-      }, tmbs))
-    }, mset)
+      }, tmbs).map(fn(x467 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
+        x467.1
+      })
+    })
     let tm_p = @lib.end_itlist(fn(x469 : @kernel.Term, x470 : @kernel.Term) -> @kernel.Term raise {
       let s471 = mk_vadd(x469)
       s471(x470)
-    }, @lib.map((x475 : @list.List[@kernel.Term]) => @lib.end_itlist(fn(x472 : @kernel.Term, x473 : @kernel.Term) -> @kernel.Term raise {
+    }, grps.map((x475 : @list.List[@kernel.Term]) => @lib.end_itlist(fn(x472 : @kernel.Term, x473 : @kernel.Term) -> @kernel.Term raise {
       let s474 = mk_vadd(x472)
       s474(x473)
-    }, x475), grps))
+    }, x475)))
     let t476 = @basics.mk_eq(tm, tm_p)
     let th1 = @theorems.ac(@vectors.thm("VECTOR_ADD_AC"))(t476)
     let t480 = @equal.depth_binop_conv(vadd_tm, @equal.land_conv(@calc_rat.real_poly_conv))
