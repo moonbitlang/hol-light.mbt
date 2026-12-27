@@ -38,17 +38,14 @@ fn collect_real_conj_nodes(
   out : Array[RealConjNode],
 ) -> Unit {
   match node.term {
-    @kernel.Term::Comb(
-      @kernel.Term::Comb(@kernel.Term::Const("/\\", _), l),
-      r
-    ) => {
+    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("/\\", _), l), r) => {
       collect_real_conj_nodes(
-        { term: l, parent: Some(node), is_left: true, thm: None },
+        { term: l, parent: Some(node), is_left: true, thm: None, },
         seen,
         out,
       )
       collect_real_conj_nodes(
-        { term: r, parent: Some(node), is_left: false, thm: None },
+        { term: r, parent: Some(node), is_left: false, thm: None, },
         seen,
         out,
       )
@@ -100,9 +97,9 @@ fn is_real_ineq(tm : @kernel.Term) -> Bool {
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Const("real_lt" | "real_le" | "real_gt" | "real_ge", _),
-        _
+        _,
       ),
-      _
+      _,
     ) => true
     _ => false
   }
@@ -117,12 +114,12 @@ fn is_real_atom(tm : @kernel.Term) -> Bool {
           "=",
           @kernel.HolType::Tyapp(
             "fun",
-            More(@kernel.HolType::Tyapp("real", Empty), tail=_)
-          )
+            More(@kernel.HolType::Tyapp("real", Empty), tail=_),
+          ),
         ),
-        _
+        _,
       ),
-      _
+      _,
     ) => true
     _ => is_real_ineq(tm)
   }
@@ -139,12 +136,12 @@ fn is_real_branch_free_atomic(tm : @kernel.Term) -> Bool {
           "=",
           @kernel.HolType::Tyapp(
             "fun",
-            More(@kernel.HolType::Tyapp("real", Empty), tail=_)
-          )
+            More(@kernel.HolType::Tyapp("real", Empty), tail=_),
+          ),
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) => !real_has_branching_op(l) && !real_has_branching_op(r)
     _ => is_real_ineq(tm) && !real_has_branching_op(tm)
   }
@@ -163,7 +160,7 @@ fn has_real_content(tm : @kernel.Term) -> Bool {
       has_real_content(inner)
     @kernel.Term::Comb(
       @kernel.Term::Comb(@kernel.Term::Const("/\\" | "\\/" | "==>", _), l),
-      r
+      r,
     ) => has_real_content(l) || has_real_content(r)
     @kernel.Term::Comb(
       @kernel.Term::Comb(
@@ -171,33 +168,33 @@ fn has_real_content(tm : @kernel.Term) -> Bool {
           "=",
           @kernel.HolType::Tyapp(
             "fun",
-            More(@kernel.HolType::Tyapp("bool", Empty), tail=_)
-          )
+            More(@kernel.HolType::Tyapp("bool", Empty), tail=_),
+          ),
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) => has_real_content(l) || has_real_content(r)
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("COND", _), c),
-        t
+        t,
       ),
-      e
+      e,
     ) => has_real_content(c) || has_real_content(t) || has_real_content(e)
     @kernel.Term::Comb(
       @kernel.Term::Const("forall" | "?" | "?!", _),
-      @kernel.Term::Abs(_, body)
+      @kernel.Term::Abs(_, body),
     ) => has_real_content(body)
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Const(
           "=",
-          @kernel.HolType::Tyapp("fun", More(ty, tail=_))
+          @kernel.HolType::Tyapp("fun", More(ty, tail=_)),
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) =>
       match ty {
         @kernel.HolType::Tyapp("real", Empty) => true
@@ -216,22 +213,19 @@ fn is_opaque_non_real_goal(w : @kernel.Term) -> Bool {
     @kernel.Term::Const("T" | "F", _) => false
     @kernel.Term::Comb(@kernel.Term::Const("~", _), _) => false
     @kernel.Term::Comb(
-      @kernel.Term::Comb(
-        @kernel.Term::Const("/\\" | "\\/" | "==>" | "=", _),
-        _
-      ),
-      _
+      @kernel.Term::Comb(@kernel.Term::Const("/\\" | "\\/" | "==>" | "=", _), _),
+      _,
     ) => false
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("COND", _), _),
-        _
+        _,
       ),
-      _
+      _,
     ) => false
     @kernel.Term::Comb(
       @kernel.Term::Const("forall" | "?" | "?!", _),
-      @kernel.Term::Abs(_, _)
+      @kernel.Term::Abs(_, _),
     ) => false
     _ => !is_real_atom(w)
   }
@@ -246,9 +240,9 @@ fn collect_real_cond_guards(
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("COND", _), p),
-        t
+        t,
       ),
-      e
+      e,
     ) => {
       guards[p] = ()
       collect_real_cond_guards(p, guards)
@@ -313,11 +307,11 @@ fn collect_real_expr_leaves(
       }
     @kernel.Term::Comb(
       @kernel.Term::Comb(@kernel.Term::Const("DECIMAL", _), _),
-      _
+      _,
     ) => ()
     @kernel.Term::Comb(
       @kernel.Term::Const("real_neg" | "real_abs" | "real_inv", _),
-      x
+      x,
     ) => collect_real_expr_leaves(x, bvs, out)
     @kernel.Term::Comb(
       @kernel.Term::Comb(
@@ -329,11 +323,11 @@ fn collect_real_expr_leaves(
           | "real_max"
           | "real_min"
           | "real_pow",
-          _
+          _,
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) => {
       collect_real_expr_leaves(l, bvs, out)
       collect_real_expr_leaves(r, bvs, out)
@@ -341,18 +335,15 @@ fn collect_real_expr_leaves(
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("COND", _), c),
-        t
+        t,
       ),
-      el
+      el,
     ) => {
       collect_real_formula_leaves(c, bvs, out)
       collect_real_expr_leaves(t, bvs, out)
       collect_real_expr_leaves(el, bvs, out)
     }
-    _ =>
-      if !has_any_real_bv(bvs, e) {
-        out[e] = ()
-      }
+    _ => if !has_any_real_bv(bvs, e) { out[e] = () }
   }
 }
 
@@ -367,7 +358,7 @@ fn collect_real_formula_leaves(
       collect_real_formula_leaves(inner, bvs, out)
     @kernel.Term::Comb(
       @kernel.Term::Comb(@kernel.Term::Const("/\\" | "\\/" | "==>", _), l),
-      r
+      r,
     ) => {
       collect_real_formula_leaves(l, bvs, out)
       collect_real_formula_leaves(r, bvs, out)
@@ -378,12 +369,12 @@ fn collect_real_formula_leaves(
           "=",
           @kernel.HolType::Tyapp(
             "fun",
-            More(@kernel.HolType::Tyapp("bool", Empty), tail=_)
-          )
+            More(@kernel.HolType::Tyapp("bool", Empty), tail=_),
+          ),
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) => {
       collect_real_formula_leaves(l, bvs, out)
       collect_real_formula_leaves(r, bvs, out)
@@ -391,9 +382,9 @@ fn collect_real_formula_leaves(
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("COND", _), c),
-        t
+        t,
       ),
-      e
+      e,
     ) => {
       collect_real_formula_leaves(c, bvs, out)
       collect_real_formula_leaves(t, bvs, out)
@@ -401,7 +392,7 @@ fn collect_real_formula_leaves(
     }
     @kernel.Term::Comb(
       @kernel.Term::Const("forall" | "?" | "?!", _),
-      @kernel.Term::Abs(x, body)
+      @kernel.Term::Abs(x, body),
     ) => collect_real_formula_leaves(body, bvs.prepend(x), out)
     @kernel.Term::Comb(
       @kernel.Term::Comb(
@@ -409,19 +400,19 @@ fn collect_real_formula_leaves(
           "=",
           @kernel.HolType::Tyapp(
             "fun",
-            More(@kernel.HolType::Tyapp("real", Empty), tail=_)
-          )
+            More(@kernel.HolType::Tyapp("real", Empty), tail=_),
+          ),
         ),
-        l
+        l,
       ),
-      r
+      r,
     )
     | @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Const("real_lt" | "real_le" | "real_gt" | "real_ge", _),
-        l
+        l,
       ),
-      r
+      r,
     ) => {
       collect_real_expr_leaves(l, bvs, out)
       collect_real_expr_leaves(r, bvs, out)
@@ -436,10 +427,10 @@ fn real_connected_indices(
   goal_guards : Map[@kernel.Term, Unit],
   pool : Array[RealConjNode],
   allowed : Array[Bool],
-) -> Array[Int] {
+) -> Array[Int32] {
   let n = pool.length()
   let node_leaves : Array[Array[@kernel.Term]] = Array::makei(n, _ => [])
-  let leaf_to_nodes : Map[@kernel.Term, Array[Int]] = Map([])
+  let leaf_to_nodes : Map[@kernel.Term, Array[Int32]] = Map([])
   for i = 0; i < n; i = i + 1 {
     if !allowed[i] {
       continue
@@ -472,7 +463,7 @@ fn real_connected_indices(
   for k, _ in goal_leaves {
     enqueue_leaf(k)
   }
-  let select_node = (idx : Int) => {
+  let select_node = (idx : Int32) => {
     if !selected[idx] {
       selected[idx] = true
       for l in node_leaves[idx] {
@@ -515,7 +506,7 @@ fn real_connected_indices(
       }
     }
   }
-  let res : Array[Int] = []
+  let res : Array[Int32] = []
   for i = 0; i < n; i = i + 1 {
     if selected[i] {
       res.push(i)
@@ -528,7 +519,7 @@ fn real_connected_indices(
 fn run_real_rule_with_nodes(
   rule : (@kernel.Term) -> @kernel.Thm raise,
   pool : Array[RealConjNode],
-  indices : Array[Int],
+  indices : Array[Int32],
   goal_w : @kernel.Term,
   orig_w : @kernel.Term,
   use_contr : Bool,
@@ -567,7 +558,7 @@ fn tiered_asm_real_arith_tac(
         let c = @kernel.concl(th)
         if !@basics.is_forall(c) {
           collect_real_conj_nodes(
-            { term: c, parent: None, is_left: false, thm: Some(th) },
+            { term: c, parent: None, is_left: false, thm: Some(th), },
             seen,
             all_nodes,
           )
@@ -619,8 +610,8 @@ fn tiered_asm_real_arith_tac(
   let is_bf : Array[Bool] = Array::makei(n, i => {
     is_real_branch_free_atomic(pool[i].term)
   })
-  let bf_all : Array[Int] = []
-  let all_idx : Array[Int] = Array::makei(n, i => i)
+  let bf_all : Array[Int32] = []
+  let all_idx : Array[Int32] = Array::makei(n, i => i)
   for i = 0; i < n; i = i + 1 {
     if is_bf[i] {
       bf_all.push(i)
@@ -633,7 +624,8 @@ fn tiered_asm_real_arith_tac(
     collect_real_formula_leaves(w, @list.List([]), goal_leaves)
     collect_real_cond_guards(w, goal_guards)
   }
-  let has_seed = !opaque_goal && (!goal_leaves.is_empty() || !goal_guards.is_empty())
+  let has_seed = !opaque_goal &&
+    (!goal_leaves.is_empty() || !goal_guards.is_empty())
   let mut tried_t1 = false
   let mut t1_len = -1
   let mut tried_t2 = false

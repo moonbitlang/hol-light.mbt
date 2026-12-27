@@ -63,17 +63,14 @@ fn collect_conj_nodes(
   out : Array[ConjNode],
 ) -> Unit {
   match node.term {
-    @kernel.Term::Comb(
-      @kernel.Term::Comb(@kernel.Term::Const("/\\", _), l),
-      r
-    ) => {
+    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("/\\", _), l), r) => {
       collect_conj_nodes(
-        { term: l, parent: Some(node), is_left: true, thm: None },
+        { term: l, parent: Some(node), is_left: true, thm: None, },
         seen,
         out,
       )
       collect_conj_nodes(
-        { term: r, parent: Some(node), is_left: false, thm: None },
+        { term: r, parent: Some(node), is_left: false, thm: None, },
         seen,
         out,
       )
@@ -124,7 +121,7 @@ fn arith_has_branching_op(tm : @kernel.Term) -> Bool {
       | "real_max"
       | "real_min"
       | "real_abs",
-      _
+      _,
     ) => true
     @kernel.Term::Comb(s, t) =>
       arith_has_branching_op(s) || arith_has_branching_op(t)
@@ -168,10 +165,7 @@ fn is_arith_eq_ty(domain : ArithDomain, ty : @kernel.HolType) -> Bool {
 ///|
 fn is_arith_ineq(domain : ArithDomain, tm : @kernel.Term) -> Bool {
   match tm {
-    @kernel.Term::Comb(
-      @kernel.Term::Comb(@kernel.Term::Const(name, _), _),
-      _
-    ) =>
+    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const(name, _), _), _) =>
       match name {
         "<" | "<=" | ">" | ">=" => domain is NumDom
         "int_lt" | "int_le" | "int_gt" | "int_ge" => true
@@ -189,11 +183,11 @@ fn is_arith_atom(domain : ArithDomain, tm : @kernel.Term) -> Bool {
       @kernel.Term::Comb(
         @kernel.Term::Const(
           "=",
-          @kernel.HolType::Tyapp("fun", More(ty, tail=_))
+          @kernel.HolType::Tyapp("fun", More(ty, tail=_)),
         ),
-        _
+        _,
       ),
-      _
+      _,
     ) => is_arith_eq_ty(domain, ty)
     @kernel.Term::Comb(@kernel.Term::Const("EVEN" | "ODD", _), _) =>
       domain is NumDom
@@ -210,11 +204,11 @@ fn is_branch_free_atomic(domain : ArithDomain, tm : @kernel.Term) -> Bool {
       @kernel.Term::Comb(
         @kernel.Term::Const(
           "=",
-          @kernel.HolType::Tyapp("fun", More(ty, tail=_))
+          @kernel.HolType::Tyapp("fun", More(ty, tail=_)),
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) =>
       is_arith_eq_ty(domain, ty) &&
       !arith_has_branching_op(l) &&
@@ -240,7 +234,7 @@ fn has_arith_content(domain : ArithDomain, tm : @kernel.Term) -> Bool {
       has_arith_content(domain, inner)
     @kernel.Term::Comb(
       @kernel.Term::Comb(@kernel.Term::Const("/\\" | "\\/" | "==>", _), l),
-      r
+      r,
     ) => has_arith_content(domain, l) || has_arith_content(domain, r)
     @kernel.Term::Comb(
       @kernel.Term::Comb(
@@ -248,36 +242,36 @@ fn has_arith_content(domain : ArithDomain, tm : @kernel.Term) -> Bool {
           "=",
           @kernel.HolType::Tyapp(
             "fun",
-            More(@kernel.HolType::Tyapp("bool", Empty), tail=_)
-          )
+            More(@kernel.HolType::Tyapp("bool", Empty), tail=_),
+          ),
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) => has_arith_content(domain, l) || has_arith_content(domain, r)
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("COND", _), c),
-        t
+        t,
       ),
-      e
+      e,
     ) =>
       has_arith_content(domain, c) ||
       has_arith_content(domain, t) ||
       has_arith_content(domain, e)
     @kernel.Term::Comb(
       @kernel.Term::Const("forall" | "?" | "?!", _),
-      @kernel.Term::Abs(_, body)
+      @kernel.Term::Abs(_, body),
     ) => has_arith_content(domain, body)
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Const(
           "=",
-          @kernel.HolType::Tyapp("fun", More(ty, tail=_))
+          @kernel.HolType::Tyapp("fun", More(ty, tail=_)),
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) =>
       if is_arith_eq_ty(domain, ty) {
         true
@@ -302,36 +296,36 @@ fn is_opaque_non_arith_goal(domain : ArithDomain, w : @kernel.Term) -> Bool {
     @kernel.Term::Const("T" | "F", _) => false
     @kernel.Term::Comb(@kernel.Term::Const("~", _), _) => false
     @kernel.Term::Comb(
-      @kernel.Term::Comb(
-        @kernel.Term::Const("/\\" | "\\/" | "==>" | "=", _),
-        _
-      ),
-      _
+      @kernel.Term::Comb(@kernel.Term::Const("/\\" | "\\/" | "==>" | "=", _), _),
+      _,
     ) => false
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("COND", _), _),
-        _
+        _,
       ),
-      _
+      _,
     ) => false
     @kernel.Term::Comb(
       @kernel.Term::Const("forall" | "?" | "?!", _),
-      @kernel.Term::Abs(_, _)
+      @kernel.Term::Abs(_, _),
     ) => false
     _ => !is_arith_atom(domain, w)
   }
 }
 
 ///|
-fn collect_cond_guards(tm : @kernel.Term, guards : Map[@kernel.Term, Unit]) -> Unit {
+fn collect_cond_guards(
+  tm : @kernel.Term,
+  guards : Map[@kernel.Term, Unit],
+) -> Unit {
   match tm {
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("COND", _), p),
-        t
+        t,
       ),
-      e
+      e,
     ) => {
       guards[p] = ()
       collect_cond_guards(p, guards)
@@ -406,9 +400,9 @@ fn collect_expr_leaves(
         | "real_neg"
         | "real_abs"
         | "real_inv",
-        _
+        _,
       ),
-      x
+      x,
     ) => collect_expr_leaves(domain, x, bvs, out)
     @kernel.Term::Comb(
       @kernel.Term::Comb(
@@ -436,11 +430,11 @@ fn collect_expr_leaves(
           | "real_max"
           | "real_min"
           | "real_pow",
-          _
+          _,
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) => {
       collect_expr_leaves(domain, l, bvs, out)
       collect_expr_leaves(domain, r, bvs, out)
@@ -448,18 +442,15 @@ fn collect_expr_leaves(
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("COND", _), c),
-        t
+        t,
       ),
-      el
+      el,
     ) => {
       collect_formula_leaves(domain, c, bvs, out)
       collect_expr_leaves(domain, t, bvs, out)
       collect_expr_leaves(domain, el, bvs, out)
     }
-    _ =>
-      if !has_any_bv(bvs, e) {
-        out[e] = ()
-      }
+    _ => if !has_any_bv(bvs, e) { out[e] = () }
   }
 }
 
@@ -475,7 +466,7 @@ fn collect_formula_leaves(
       collect_formula_leaves(domain, inner, bvs, out)
     @kernel.Term::Comb(
       @kernel.Term::Comb(@kernel.Term::Const("/\\" | "\\/" | "==>", _), l),
-      r
+      r,
     ) => {
       collect_formula_leaves(domain, l, bvs, out)
       collect_formula_leaves(domain, r, bvs, out)
@@ -486,12 +477,12 @@ fn collect_formula_leaves(
           "=",
           @kernel.HolType::Tyapp(
             "fun",
-            More(@kernel.HolType::Tyapp("bool", Empty), tail=_)
-          )
+            More(@kernel.HolType::Tyapp("bool", Empty), tail=_),
+          ),
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) => {
       collect_formula_leaves(domain, l, bvs, out)
       collect_formula_leaves(domain, r, bvs, out)
@@ -499,9 +490,9 @@ fn collect_formula_leaves(
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("COND", _), c),
-        t
+        t,
       ),
-      e
+      e,
     ) => {
       collect_formula_leaves(domain, c, bvs, out)
       collect_formula_leaves(domain, t, bvs, out)
@@ -509,17 +500,17 @@ fn collect_formula_leaves(
     }
     @kernel.Term::Comb(
       @kernel.Term::Const("forall" | "?" | "?!", _),
-      @kernel.Term::Abs(x, body)
+      @kernel.Term::Abs(x, body),
     ) => collect_formula_leaves(domain, body, bvs.prepend(x), out)
     @kernel.Term::Comb(
       @kernel.Term::Comb(
         @kernel.Term::Const(
           "=",
-          @kernel.HolType::Tyapp("fun", More(ty, tail=_))
+          @kernel.HolType::Tyapp("fun", More(ty, tail=_)),
         ),
-        l
+        l,
       ),
-      r
+      r,
     ) =>
       if is_arith_eq_ty(domain, ty) {
         collect_expr_leaves(domain, l, bvs, out)
@@ -528,11 +519,11 @@ fn collect_formula_leaves(
         collect_expr_leaves(domain, l, bvs, out)
         collect_expr_leaves(domain, r, bvs, out)
       }
-    @kernel.Term::Comb(
-      @kernel.Term::Comb(@kernel.Term::Const(name, _), l),
-      r
-    ) =>
-      if (domain is NumDom && (name == "<" || name == "<=" || name == ">" || name == ">=")) ||
+    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const(name, _), l), r) =>
+      if (
+          domain is NumDom &&
+          (name == "<" || name == "<=" || name == ">" || name == ">=")
+        ) ||
         name == "int_lt" ||
         name == "int_le" ||
         name == "int_gt" ||
@@ -559,10 +550,10 @@ fn connected_indices(
   goal_guards : Map[@kernel.Term, Unit],
   pool : Array[ConjNode],
   allowed : Array[Bool],
-) -> Array[Int] {
+) -> Array[Int32] {
   let n = pool.length()
   let node_leaves : Array[Array[@kernel.Term]] = Array::makei(n, _ => [])
-  let leaf_to_nodes : Map[@kernel.Term, Array[Int]] = Map([])
+  let leaf_to_nodes : Map[@kernel.Term, Array[Int32]] = Map([])
   for i = 0; i < n; i = i + 1 {
     if !allowed[i] {
       continue
@@ -595,7 +586,7 @@ fn connected_indices(
   for k, _ in goal_leaves {
     enqueue_leaf(k)
   }
-  let select_node = (idx : Int) => {
+  let select_node = (idx : Int32) => {
     if !selected[idx] {
       selected[idx] = true
       for l in node_leaves[idx] {
@@ -606,7 +597,9 @@ fn connected_indices(
   }
   // Include ground arithmetic hypotheses (0 leaves, e.g. `2 <= 1`) when allowed
   for i = 0; i < n; i = i + 1 {
-    if allowed[i] && node_leaves[i].is_empty() && has_arith_content(domain, pool[i].term) {
+    if allowed[i] &&
+      node_leaves[i].is_empty() &&
+      has_arith_content(domain, pool[i].term) {
       select_node(i)
     }
   }
@@ -630,14 +623,16 @@ fn connected_indices(
     }
     if !active_guards.is_empty() {
       for i = 0; i < n; i = i + 1 {
-        if allowed[i] && !selected[i] && mentions_any_guard(pool[i].term, active_guards) {
+        if allowed[i] &&
+          !selected[i] &&
+          mentions_any_guard(pool[i].term, active_guards) {
           select_node(i)
           progress = true
         }
       }
     }
   }
-  let res : Array[Int] = []
+  let res : Array[Int32] = []
   for i = 0; i < n; i = i + 1 {
     if selected[i] {
       res.push(i)
@@ -672,7 +667,7 @@ fn term_has_relevant_num_elim(
       leaves.is_empty() || expr_mentions_leaf(a, leaves)
     @kernel.Term::Comb(
       @kernel.Term::Comb(@kernel.Term::Const("-" | "DIV" | "MOD", _), a),
-      b
+      b,
     ) =>
       leaves.is_empty() ||
       expr_mentions_leaf(a, leaves) ||
@@ -691,7 +686,7 @@ fn term_has_relevant_num_elim(
 fn run_rule_with_nodes(
   rule : (@kernel.Term) -> @kernel.Thm raise,
   pool : Array[ConjNode],
-  indices : Array[Int],
+  indices : Array[Int32],
   goal_w : @kernel.Term,
   orig_w : @kernel.Term,
   use_contr : Bool,
@@ -732,7 +727,7 @@ fn tiered_asm_arith_tac(
         let c = @kernel.concl(th)
         if !@basics.is_forall(c) {
           collect_conj_nodes(
-            { term: c, parent: None, is_left: false, thm: Some(th) },
+            { term: c, parent: None, is_left: false, thm: Some(th), },
             seen,
             all_nodes,
           )
@@ -787,8 +782,8 @@ fn tiered_asm_arith_tac(
   let is_bf : Array[Bool] = Array::makei(n, i => {
     is_branch_free_atomic(domain, pool[i].term)
   })
-  let bf_all : Array[Int] = []
-  let all_idx : Array[Int] = Array::makei(n, i => i)
+  let bf_all : Array[Int32] = []
+  let all_idx : Array[Int32] = Array::makei(n, i => i)
   for i = 0; i < n; i = i + 1 {
     if is_bf[i] {
       bf_all.push(i)
@@ -806,7 +801,8 @@ fn tiered_asm_arith_tac(
     collect_formula_leaves(domain, w, @list.List([]), goal_leaves)
     collect_cond_guards(w, goal_guards)
   }
-  let has_seed = !opaque_goal && (!goal_leaves.is_empty() || !goal_guards.is_empty())
+  let has_seed = !opaque_goal &&
+    (!goal_leaves.is_empty() || !goal_guards.is_empty())
   let mut tried_t1 = false
   let mut t1_len = -1
   let mut tried_t2 = false
@@ -827,7 +823,9 @@ fn tiered_asm_arith_tac(
       e => raise e
     }
     let all_allowed = Array::make(n, true)
-    let t2 = connected_indices(domain, goal_leaves, goal_guards, pool, all_allowed)
+    let t2 = connected_indices(
+      domain, goal_leaves, goal_guards, pool, all_allowed,
+    )
     if t2.length() > t1_len {
       try {
         return run_rule_with_nodes(rule, pool, t2, target_w, w, opaque_goal, g)
@@ -862,7 +860,9 @@ fn tiered_asm_arith_tac(
   }
   if t3_needed {
     try {
-      return run_rule_with_nodes(rule, pool, bf_all, target_w, w, opaque_goal, g)
+      return run_rule_with_nodes(
+        rule, pool, bf_all, target_w, w, opaque_goal, g,
+      )
     } catch {
       Failure(_) as e => {
         last_err = Some(e)
@@ -879,7 +879,9 @@ fn tiered_asm_arith_tac(
     !(tried_t3 && t3_len == n)
   if t4_needed {
     try {
-      return run_rule_with_nodes(rule, pool, all_idx, target_w, w, opaque_goal, g)
+      return run_rule_with_nodes(
+        rule, pool, all_idx, target_w, w, opaque_goal, g,
+      )
     } catch {
       Failure(_) as e => last_err = Some(e)
       e => raise e
@@ -889,7 +891,7 @@ fn tiered_asm_arith_tac(
   // integer case splits via PRE/SUB/DIV/MOD elimination even from dropped
   // non-arithmetic assumptions (e.g. `r - 1` inside an uninterpreted predicate).
   if domain is NumDom && n < n_all {
-    let extra : Array[Int] = []
+    let extra : Array[Int32] = []
     for i = 0; i < n_all; i = i + 1 {
       if is_rel[i] || term_has_relevant_num_elim(all_nodes[i].term, goal_leaves) {
         extra.push(i)

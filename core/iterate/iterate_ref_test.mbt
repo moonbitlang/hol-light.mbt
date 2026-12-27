@@ -6611,7 +6611,6 @@ test "iterate matches iterate.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _94374:bool
       #|
-
     ),
   )
 }

@@ -5772,7 +5772,6 @@ test "Examples/holby matches Examples/holby.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _114237:bool
       #|
-
     ),
   )
 }

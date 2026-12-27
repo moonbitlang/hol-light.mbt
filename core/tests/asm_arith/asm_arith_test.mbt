@@ -12,14 +12,16 @@ test "asm_arith_tac handles mixed non-arith, conj, disj, cond, int, real, and be
   let th1 = prove_with(
     "∀ P : (Num) -> Bool, ∀ f : (A) -> A, ∀ xs : A, ∀ ys : A, ∀ a : Num, ∀ b : Num, " +
     "P(a) && xs == f(ys) && a < b && b < 10 → a + 1 <= 10",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th1).is_empty())
 
   // 2. Unsplit mixed conjunction (star-like irrelevant conjunct && arith conjunct)
   let th2 = prove_with(
-    "∀ P : Bool, ∀ a : Num, ∀ b : Num, " +
-    "(P && a < b) → a <= b",
+    "∀ P : Bool, ∀ a : Num, ∀ b : Num, " + "(P && a < b) → a <= b",
     @tactics.then_tac(
       @tactics.repeat_tac(@tactics.gen_tac),
       @tactics.then_tac(@tactics.disch_tac, @int.asm_arith_tac),
@@ -31,28 +33,40 @@ test "asm_arith_tac handles mixed non-arith, conj, disj, cond, int, real, and be
   let th3 = prove_with(
     "∀ P : Bool, ∀ a : Num, ∀ b : Num, ∀ c : Num, " +
     "P && (b == 0 || b == 1 || b == 2 || b == 3) && c < 100 && (a == 0 || a == 4 || a == 8) → a < 10",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th3).is_empty())
 
   // 4. Negated equality `!(a == 0)` needed (Tier 2)
   let th4 = prove_with(
     "∀ a : Num, ∀ b : Num, !(b == 0) && !(a == 0) → 1 <= a",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th4).is_empty())
 
   // 5. Disconnected contradiction proving an opaque non-arithmetic goal (Tier 3)
   let th5 = prove_with(
     "∀ P : Bool, ∀ a : Num, a < 5 && 10 <= a → P",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th5).is_empty())
 
   // 6. COND guard sharing with non-arithmetic hypothesis
   let th6 = prove_with(
     "∀ b : Bool, ∀ x : Num, b && x < 5 → (if b { x } else { 100 }) < 10",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th6).is_empty())
 
@@ -60,14 +74,20 @@ test "asm_arith_tac handles mixed non-arith, conj, disj, cond, int, real, and be
   let th7 = prove_with(
     "∀ k : Num, ∀ a : A, ∀ b : A, " +
     "!((if k == 0 { a } else { b }) == a) → !(k == 0)",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th7).is_empty())
 
   // 8. Mixed Num + Int hypothesis in ASM_ARITH_TAC
   let th8 = prove_with(
     "∀ x : Int, ∀ y : Int, int_le(x, y) && int_lt(y, int_of_num(5)) → int_lt(x, int_of_num(5))",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th8).is_empty())
 
@@ -111,14 +131,20 @@ test "asm_arith_tac handles mixed non-arith, conj, disj, cond, int, real, and be
   let th12 = prove_with(
     "∀ P : (Int) -> Bool, ∀ x : Int, ∀ y : Int, " +
     "P(if int_le(x, y) { x } else { y }) && int_lt(x, y) → int_le(int_add(x, int_of_num(1)), y)",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_int_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_int_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th12).is_empty())
 
   let th13 = prove_with(
     "∀ P : (Real) -> Bool, ∀ x : Real, ∀ y : Real, " +
     "P(if real_le(x, y) { x } else { y }) && real_lt(x, y) → real_le(x, y)",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @calc_rat.asm_real_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @calc_rat.asm_real_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th13).is_empty())
 
@@ -126,7 +152,10 @@ test "asm_arith_tac handles mixed non-arith, conj, disj, cond, int, real, and be
   let th14 = prove_with(
     "∀ y : Real, ∀ m : Real, ∀ z : Real, " +
     "z == real_of_num(0) && (if real_le(real_of_num(0), y) { y == m + z } else { y == -m + z }) → abs(y) == abs(m)",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th14).is_empty())
 
@@ -134,7 +163,10 @@ test "asm_arith_tac handles mixed non-arith, conj, disj, cond, int, real, and be
   let th15 = prove_with(
     "∀ P : (Num) -> Bool, ∀ r : Num, " +
     "!P(r - 1) && !(4 * r == 0) && r < 286 → 4 <= 4 * r",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th15).is_empty())
 }
@@ -157,7 +189,10 @@ test "asm_arith_tac avoids exponential blowup under many irrelevant COND and dis
     "!(d0 == 0) && !(d1 == 0) && !(d2 == 0) && !(d3 == 0) && " +
     "!(d4 == 0) && !(d5 == 0) && !(d6 == 0) && !(d7 == 0) && " +
     "a + 4 <= b && b <= 40960 → a + 4 <= 40960",
-    @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @int.asm_arith_tac),
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
   )
   assert_true(@kernel.hyp(th_ok).is_empty())
 
