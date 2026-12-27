@@ -25,7 +25,9 @@ let quick_pkgs : Array[String] = [
 ]
 
 ///|
-let core_test_pkgs : Array[String] = ["core/tests/hol_printer"]
+let core_test_pkgs : Array[String] = [
+  "core/tests/hol_printer", "core/tests/asm_arith",
+]
 
 ///|
 let wasm_external_solver_skip : Array[String] = [
