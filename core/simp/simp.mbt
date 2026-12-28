@@ -508,44 +508,46 @@ fn run_sub_conv(
   triv : Bool,
   th : Thm,
 ) -> Thm raise {
-  let tm = @kernel.concl(th)
-  if !@basics.is_imp(tm) {
-    if triv {
-      fail_()
+  for triv = triv, th = th {
+    let tm = @kernel.concl(th)
+    if !@basics.is_imp(tm) {
+      if triv {
+        fail_()
+      }
+      break th
     }
-    return th
-  }
-  let subtm = @equal.lhand(tm)
-  let (avs, bod) = @basics.strip_forall(subtm)
-  let ((t, t1), ss1, mk_fun) : ((Term, Term), Simpset, (Thm) -> Thm raise) = try {
-    let i : (Thm) -> Thm raise = th => th
-    (@kernel.dest_eq(bod), ss, i)
-  } catch {
-    Failure(_) => {
-      let (cxt, deq) = @basics.dest_imp(bod)
-      // The tuple is evaluated right to left.
-      let mk_fun : (Thm) -> Thm raise = th => @bool.disch(cxt, th)
-      let ss1 = augment_simpset(@kernel.assume_rule(cxt), ss)
-      (@kernel.dest_eq(deq), ss1, mk_fun)
+    let subtm = @equal.lhand(tm)
+    let (avs, bod) = @basics.strip_forall(subtm)
+    let ((t, t1), ss1, mk_fun) : ((Term, Term), Simpset, (Thm) -> Thm raise) = try {
+      let i : (Thm) -> Thm raise = th => th
+      (@kernel.dest_eq(bod), ss, i)
+    } catch {
+      Failure(_) => {
+        let (cxt, deq) = @basics.dest_imp(bod)
+        // The tuple is evaluated right to left.
+        let mk_fun : (Thm) -> Thm raise = th => @bool.disch(cxt, th)
+        let ss1 = augment_simpset(@kernel.assume_rule(cxt), ss)
+        (@kernel.dest_eq(deq), ss1, mk_fun)
+      }
+      e => raise e
     }
-    e => raise e
+    let (eth, triv1) = (strat(ss1, lev, t), false) catch {
+      Failure(_) => (@kernel.refl(t), triv)
+      e => raise e
+    }
+    let eth1 = @bool.genl(avs, mk_fun(eth))
+    let th1 = if @kernel.is_var(t1) {
+      @kernel.inst_rule(
+        @list.singleton((@kernel.rand(@kernel.concl(eth)), t1)),
+        th,
+      )
+    } else {
+      let c = @kernel.concl(eth1)
+      @drule.gen_part_match(@equal.lhand, th)(c)
+    }
+    let th2 = @bool.mp(th1, eth1)
+    continue triv1, th2
   }
-  let (eth, triv1) = (strat(ss1, lev, t), false) catch {
-    Failure(_) => (@kernel.refl(t), triv)
-    e => raise e
-  }
-  let eth1 = @bool.genl(avs, mk_fun(eth))
-  let th1 = if @kernel.is_var(t1) {
-    @kernel.inst_rule(
-      @list.singleton((@kernel.rand(@kernel.concl(eth)), t1)),
-      th,
-    )
-  } else {
-    let c = @kernel.concl(eth1)
-    @drule.gen_part_match(@equal.lhand, th)(c)
-  }
-  let th2 = @bool.mp(th1, eth1)
-  run_sub_conv(strat, ss, lev, triv1, th2)
 }
 
 ///|
@@ -639,64 +641,97 @@ pub fn depth_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
 ///|
 /// `REDEPTH_SQCONV`
 pub fn redepth_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
-  let pconvs = @nets.lookup(tm, ss.net)
-  let th = try {
-    let th1 = gen_sub_conv(redepth_sqconv, ss, lev, pconvs, tm)
-    let tm1 = @kernel.rand(@kernel.concl(th1))
-    let pconvs1 = @nets.lookup(tm1, ss.net)
-    try {
-      let th2 = imp_rewrites_conv(redepth_sqconv, ss, lev, pconvs1, tm1)
-      @kernel.trans(th1, th2)
+  let mut cur = tm
+  let mut acc : Thm? = None
+  for ;; {
+    let pconvs = @nets.lookup(cur, ss.net)
+    let th = try {
+      let th1 = gen_sub_conv(redepth_sqconv, ss, lev, pconvs, cur)
+      let tm1 = @kernel.rand(@kernel.concl(th1))
+      let pconvs1 = @nets.lookup(tm1, ss.net)
+      try {
+        let th2 = imp_rewrites_conv(redepth_sqconv, ss, lev, pconvs1, tm1)
+        @kernel.trans(th1, th2)
+      } catch {
+        Failure(_) => th1
+        e => raise e
+      }
     } catch {
-      Failure(_) => th1
+      Failure(_) =>
+        imp_rewrites_conv(redepth_sqconv, ss, lev, pconvs, cur) catch {
+          Failure(_) as err =>
+            match acc {
+              Some(prev) => break prev
+              None => raise err
+            }
+          e => raise e
+        }
       e => raise e
     }
-  } catch {
-    Failure(_) => imp_rewrites_conv(redepth_sqconv, ss, lev, pconvs, tm)
-    e => raise e
-  }
-  try {
-    let th1 = redepth_sqconv(ss, lev, @kernel.rand(@kernel.concl(th)))
-    @kernel.trans(th, th1)
-  } catch {
-    Failure(_) => th
-    e => raise e
+    acc = match acc {
+      None => Some(th)
+      Some(prev) => Some(@kernel.trans(prev, th))
+    }
+    cur = @kernel.rand(@kernel.concl(th))
   }
 }
 
 ///|
 /// `TOP_DEPTH_SQCONV`
 pub fn top_depth_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
-  let pconvs = @nets.lookup(tm, ss.net)
-  let th1 = imp_rewrites_conv(top_depth_sqconv, ss, lev, pconvs, tm) catch {
-    Failure(_) => gen_sub_conv(top_depth_sqconv, ss, lev, pconvs, tm)
-    e => raise e
-  }
-  try {
-    let th2 = top_depth_sqconv(ss, lev, @kernel.rand(@kernel.concl(th1)))
-    @kernel.trans(th1, th2)
-  } catch {
-    Failure(_) => th1
-    e => raise e
+  let mut cur = tm
+  let mut acc : Thm? = None
+  for ;; {
+    let pconvs = @nets.lookup(cur, ss.net)
+    let th1 = imp_rewrites_conv(top_depth_sqconv, ss, lev, pconvs, cur) catch {
+      Failure(_) =>
+        gen_sub_conv(top_depth_sqconv, ss, lev, pconvs, cur) catch {
+          Failure(_) as err =>
+            match acc {
+              Some(prev) => break prev
+              None => raise err
+            }
+          e => raise e
+        }
+      e => raise e
+    }
+    acc = match acc {
+      None => Some(th1)
+      Some(prev) => Some(@kernel.trans(prev, th1))
+    }
+    cur = @kernel.rand(@kernel.concl(th1))
   }
 }
 
 ///|
 /// `TOP_SWEEP_SQCONV`
 pub fn top_sweep_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
-  let pconvs = @nets.lookup(tm, ss.net)
-  try {
-    let th1 = imp_rewrites_conv(top_sweep_sqconv, ss, lev, pconvs, tm)
-    try {
-      let th2 = top_sweep_sqconv(ss, lev, @kernel.rand(@kernel.concl(th1)))
-      @kernel.trans(th1, th2)
-    } catch {
-      Failure(_) => th1
+  let mut cur = tm
+  let mut acc : Thm? = None
+  for ;; {
+    let pconvs = @nets.lookup(cur, ss.net)
+    let th1 = imp_rewrites_conv(top_sweep_sqconv, ss, lev, pconvs, cur) catch {
+      Failure(_) => {
+        let th2 = gen_sub_conv(top_sweep_sqconv, ss, lev, pconvs, cur) catch {
+          Failure(_) as err =>
+            match acc {
+              Some(prev) => break prev
+              None => raise err
+            }
+          e => raise e
+        }
+        break match acc {
+          None => th2
+          Some(prev) => @kernel.trans(prev, th2)
+        }
+      }
       e => raise e
     }
-  } catch {
-    Failure(_) => gen_sub_conv(top_sweep_sqconv, ss, lev, pconvs, tm)
-    e => raise e
+    acc = match acc {
+      None => Some(th1)
+      Some(prev) => Some(@kernel.trans(prev, th1))
+    }
+    cur = @kernel.rand(@kernel.concl(th1))
   }
 }
 
