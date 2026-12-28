@@ -1,7 +1,5 @@
 // OCaml's file channels, on the in-memory files of gp.mbt (wasm has no file
-// system): what translated code writes, an emulated or replayed command
-// reads, and the other way round (Cadical/dimacs.ml writes a problem and
-// reads cadical's proof).
+// system).
 
 ///|
 /// OCaml's `End_of_file`.
@@ -9,8 +7,7 @@
 pub(all) suberror EndOfFile
 
 ///|
-/// OCaml's `Sys.Break` (an interrupt from the keyboard): matched by code
-/// that cleans up after one (Minisat/sat_tools.ml), never raised here.
+/// OCaml's `Sys.Break` (an interrupt from the keyboard), never raised here.
 #derive(Debug)
 pub(all) suberror Break
 

@@ -18,29 +18,28 @@ constructs theorems only through its API.
   `define`) are translated.
 - **Library/**: every file but `tactician_light.ml` (`library/<name>`).
 - **Multivariate/**: all 32 theory files (`multivariate/<name>`).
-- **100/**: 66 of 67 files (`100/<name>`): `e_is_transcendental` does not
-  load upstream.
+- **100/**: 64 of 67 files (`100/<name>`): `ceva` and `thales` rely on the
+  external `csdp` solver; `e_is_transcendental` does not load upstream.
 - **Complex/, Arithmetic/, Permutation/, Ntrie/, Model/, GL/, Divstep/, Rqe/,
   Unity/, Logic/, Jordan/** (with the Jordan curve theorem),
   **Functionspaces/, Quaternions/, Geometric_Algebra/, Probability/, IEEE/,
-  Boyer_Moore/, EC/, Autoformalization/, Cadical/,
-  Minisat/, WZ/, LP_arith/**: their theory files (`complex/<name>`, ...).
+  Boyer_Moore/, EC/, Autoformalization/**: their theory files
+  (`complex/<name>`, ...).
 - **Formal_ineqs/**: the 62 files its make.ml loads (the verifier of
   nonlinear inequalities; `formal_ineqs/<dir>/<name>`).
-- **Examples/**: 47 of 50. **Tutorial/**: 23 of 24.
+- **Examples/**: 44 of 50. **Tutorial/**: 19 of 24.
 - **RichterHilbertAxiomGeometry/**: readable.ml and the six developments
   in its proof format that load upstream (`richterhilbertaxiomgeometry/<name>`).
 - Removed: the proof-script languages miz3/ (with its samples),
   Mizarlight/, IsabelleLight/ and Examples/mizar.ml. They add no logical
   power over tactics; the MoonBit proof API (`proof`, example in
   `examples/proof_api`) covers that style of proof.
-- Not ported: QBF/ (needs squolem, which has no build for this platform);
-  see [TODO.md](TODO.md).
+- Removed / not ported: developments that shell out to external solver
+  binaries (`Cadical/`, `Minisat/`, `WZ/`, `LP_arith/`, `QBF/`,
+  `Examples/sos.ml`, `Examples/prover9.ml`, `Examples/solovay.ml`,
+  `100/ceva.ml`, `100/thales.ml`, and the tutorial chapters depending on
+  them); see [TODO.md](TODO.md).
 
-Files that run an external program (csdp for `Examples/sos.ml`'s REAL_SOS,
-cadical, MiniSat, maxima for WZ/, cdd for LP_arith/, Prover9) load without
-it: the program's runs are recorded when the reference output is made and
-replayed (`<pkg>/commands.mbt`); the kernel checks the proofs they lead to.
 The proofs RichterHilbertAxiomGeometry/ wrote in readable.ml's text format
 are MoonBit programs (`@readable.prove`, `steps`, `have`, `by`, ...;
 richterhilbertaxiomgeometry/readable/script.mbt) that build the same tactics.

@@ -237,8 +237,6 @@ pub fn[A] remove((A) -> Bool raise?, @list.List[A]) -> (A, @list.List[A]) raise
 
 pub fn[A] repeat((A) -> A raise, A) -> A raise
 
-pub fn replay_command(String, Array[String?], Int32, Array[(Int32, String)]) -> Unit
-
 pub fn[A] replicate(A, Int32) -> @list.List[A]
 
 pub fn report(String) -> Unit

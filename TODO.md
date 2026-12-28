@@ -9,7 +9,8 @@ what to do next.
 - Library/: every file except `tactician_light.ml`.
 - Multivariate/: all 32 theory files (make.ml/make_complex.ml order, plus the
   12 others loaded after their anchor).
-- 100/: 66 of 67 files (e_is_transcendental fails upstream).
+- 100/: 64 of 67 files (`ceva` and `thales` need external `csdp`;
+  `e_is_transcendental` fails upstream).
 - The directories README.md lists, each in its make.ml's order.
 - Each translated file loads identically to upstream (theorem statements,
   constants, counters) and asserts no axiom but upstream's three
@@ -22,9 +23,12 @@ what to do next.
 
 The translator (tools/translator and its drivers) was retired in October
 2026: the `.mbt` files are the source and are edited directly. What was not
-ported stays unported unless done by hand: files that need a program that
-is not here (QBF: squolem; zChaff's half of Minisat/test.ml), the theorem
-search databases, the Proofrecording kernel, loaders and test scripts.
+ported stays unported unless done by hand: files that shell out to external
+solver binaries (`Cadical/`, `Minisat/`, `WZ/`, `LP_arith/`, `QBF/`,
+`Examples/sos.ml`, `Examples/prover9.ml`, `Examples/solovay.ml`,
+`100/ceva.ml`, `100/thales.ml`, `Tutorial/Linking_external_tools.ml`, and
+the `Tutorial/Vectors.ml` chain), the theorem search databases, the
+Proofrecording kernel, loaders and test scripts.
 
 ## Fixed syntax (issue #140)
 
@@ -49,10 +53,6 @@ search databases, the Proofrecording kernel, loaders and test scripts.
   split further, tests trimmed): imports use the paths
   `bobzhang/hol_light/<pkg>`, so they need a module prefix per directory.
 
-- **csdp**: Examples/sos.ml (REAL_SOS) runs the external SDP solver csdp
-  (not in Homebrew; build from COIN-OR source, ask first). For wasm, replay
-  recorded solver answers like lib/gp.mbt does for PARI/GP; the kernel
-  checks the certificates.
 - **CI**: `.github/workflows/ci.yml` runs the core tier on every push
   and pull request (upstream's practice: its CI loads hol.ml), and
   `.github/workflows/full.yml` the whole suite on wasm-gc nightly and by

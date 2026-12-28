@@ -12,124 +12,16 @@
 let virtual_files : Map[String, String] = Map([])
 
 ///|
-/// `Sys.command`: the gp factorization above; else what the command did
-/// upstream, if that was recorded (`replay_command`); else "command not
-/// found" (exit status 127, as on a host without the command).
+/// `Sys.command`: the gp factorization above; else "command not found"
+/// (exit status 127, as on a host without the command).
 pub fn sys_command(cmd : String) -> Int32 {
   match gp_factorint_command(cmd) {
     Some((n, file)) => {
       virtual_files[file] = gp_factorint(n) + "\n"
-      return 0
+      0
     }
-    None => ()
+    None => 127
   }
-  let (shape, paths) = command_shape(cmd)
-  let inputs = paths.map(p => {
-    virtual_files.get(p).map(s => name_paths(s, paths))
-  })
-  for r in command_replays.get(shape).unwrap_or([]) {
-    if r.inputs == inputs {
-      for o in r.outputs {
-        virtual_files[paths[o.0]] = unname_paths(o.1, paths)
-      }
-      return r.status
-    }
-  }
-  127
-}
-
-///|
-/// A file's text with the command's file names replaced by their `<Fi>`
-/// (a file may name itself: Minisat/ writes the problem's file name into
-/// it), the longest first (one may be a prefix of another).
-fn name_paths(text : String, paths : Array[String]) -> String {
-  let order = Array::makei(paths.length(), i => i)
-  order.sort_by((a, b) => paths[b].length().compare(paths[a].length()))
-  let mut t = text
-  for i in order {
-    t = t.replace_all(old=paths[i], new="<F" + (i + 1).to_string() + ">")
-  }
-  t
-}
-
-///|
-/// The other way round, for the files a replayed command writes.
-fn unname_paths(text : String, paths : Array[String]) -> String {
-  let mut t = text
-  for i in 0..<paths.length() {
-    t = t.replace_all(old="<F" + (i + 1).to_string() + ">", new=paths[i])
-  }
-  t
-}
-
-///|
-/// What a command did when upstream ran it.
-priv struct Replay {
-  inputs : Array[String?]
-  status : Int32
-  outputs : Array[(Int32, String)]
-}
-
-///|
-let command_replays : Map[String, Array[Replay]] = Map([])
-
-///|
-/// Record a run of an external program (csdp for Examples/sos.ml's
-/// REAL_SOS, ...): wasm has no processes, so the answers upstream got are
-/// replayed (they only guide proofs the kernel checks). `shape` is the
-/// command with its file names replaced by `<F1>`, `<F2>`, ... (temporary
-/// names differ from run to run); `inputs` the contents of those files
-/// before the run (`None`: not a file then); `outputs` the files it wrote,
-/// by index; file names inside those contents are `<Fi>` too. A command
-/// is answered when its shape and inputs are the same.
-/// tools/ocaml_ref/prelude.ml records them, batch.py writes the calls.
-pub fn replay_command(
-  shape : String,
-  inputs : Array[String?],
-  status : Int32,
-  outputs : Array[(Int32, String)],
-) -> Unit {
-  let r = Replay::{ inputs, status, outputs, }
-  match command_replays.get(shape) {
-    Some(l) => l.push(r)
-    None => command_replays[shape] = [r]
-  }
-}
-
-///|
-/// A command's shape and its file names, in order of appearance: the words
-/// (between blanks and `;()<>|&'"`) that contain a `/`.
-fn command_shape(cmd : String) -> (String, Array[String]) {
-  let paths : Array[String] = []
-  let out = StringBuilder()
-  let tok = StringBuilder()
-  fn flush() {
-    let t = tok.to_string()
-    tok.reset()
-    if t.contains("/") {
-      let i = match paths.search(t) {
-        Some(i) => i
-        None => {
-          paths.push(t)
-          paths.length() - 1
-        }
-      }
-      out.write_string("<F" + (i + 1).to_string() + ">")
-    } else {
-      out.write_string(t)
-    }
-  }
-
-  for c in cmd {
-    if " \t\n;()<>|&'\"".contains_char(c) {
-      flush()
-      out.write_char(c)
-    } else {
-      tok.write_char(c)
-    }
-  }
-  flush()
-  (out.to_string(), paths)
 }
 
 ///|
