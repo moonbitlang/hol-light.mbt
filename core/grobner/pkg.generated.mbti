@@ -1,8 +1,7 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/grobner"
 
 import {
-  "moonbitlang/core/debug",
   "moonbitlang/core/list",
   "moonbitlang/hol_light/num",
   "moonbitlang/hol_light_kernel",
@@ -22,12 +21,6 @@ pub fn ring_and_ideal_conv(((@hol_light_kernel.Term) -> @num.Num raise, (@num.Nu
 // Errors
 
 // Types and methods
-#derive(Compare, Eq, Hash, @debug.Debug)
-pub(all) enum History {
-  Start(Int64)
-  Mmul((@num.Num, @list.List[Int64]), History)
-  Add(History, History)
-}
 
 // Type aliases
 
