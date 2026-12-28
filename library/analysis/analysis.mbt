@@ -461,7 +461,7 @@ pub fn subst(
   let thl = x35
   let pat = x36
   let th = x37
-  let (eqs, vs) = @lib.unzip(thl)
+  let (eqs, vs) = thl.unzip()
   let gvs = vs.map(fn(x40 : @kernel.Term) -> @kernel.Term {
       (fn(x38 : @kernel.HolType) -> @kernel.Term { @basics.genvar(x38) })(
         (fn(x39 : @kernel.Term) -> @kernel.HolType {
@@ -470,15 +470,13 @@ pub fn subst(
       )
     })
   let gpat = @basics.subst(@lib.zip(gvs, vs), pat)
-  let (ls, rs) = @lib.unzip(
-    eqs.map(fn(x42 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
+  let (ls, rs) = eqs.map(fn(x42 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
         @kernel.dest_eq(
           (fn(x41 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x41) })(
             x42,
           ),
         )
-      }),
-  )
+      }).unzip()
   let ths = @lib.zip(gvs, rs).map(fn(x44 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
       @kernel.assume_rule(
         (fn(x43 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
@@ -496,15 +494,11 @@ pub fn subst(
   )
   let th4 = @kernel.inst_rule(@lib.zip(ls, gvs), th3)
   @bool.mp(
-    @lib.rev_itlist(
-      fn(x49 : @kernel.Thm, x50 : @kernel.Thm) -> @kernel.Thm raise {
+    eqs.fold(init=th4, fn(x50 : @kernel.Thm, x49 : @kernel.Thm) -> @kernel.Thm raise {
         (fn(x47 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
           fn(x48 : @kernel.Thm) -> @kernel.Thm raise { @bool.mp(x47, x48) }
         })(x50)(x49)
-      },
-      eqs,
-      th4,
-    ),
+      }),
     th,
   )
 }
@@ -1034,9 +1028,7 @@ pub fn habs_conv(x121 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x121
   let (v, bod) = @kernel.dest_abs(tm)
   let (hop, pl) = @basics.strip_comb(bod)
-  let eql = @lib.rev(
-    pl.map((x122 : @kernel.Term) => x_beta_conv(v, x122)),
-  )
+  let eql = pl.map((x122 : @kernel.Term) => x_beta_conv(v, x122)).rev()
   @kernel.abs_rule(
     v,
     @lib.itlist(
@@ -12132,7 +12124,7 @@ fn step_193() -> Unit raise {
       )
     })(
       (fn(x1447 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-        @lib.rev(x1447)
+        x1447.rev()
       })(x1448),
     )
   })
@@ -39862,7 +39854,7 @@ fn step_409() -> Unit raise {
                     (fn(x4554 : @list.List[@kernel.Term]) -> Bool {
                       (fn(x4552 : Int64) -> Bool { 3L == x4552 })(
                         (fn(x4553 : @list.List[@kernel.Term]) -> Int64 {
-                          Int::to_int64(@lib.length(x4553))
+                          Int::to_int64(x4553.length())
                         })(x4554),
                       )
                     })(

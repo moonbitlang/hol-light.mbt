@@ -1775,7 +1775,7 @@ pub fn range(x512 : Int64, x513 : Int64) -> @list.List[Int64] raise {
 /// `IN_OUT_TAC`
 pub fn in_out_tac(x515 : @list.List[(String, @kernel.Thm)], x516 : @kernel.Term) -> @tactics.Goalstate raise {
   let (asl, g) = (x515, x516)
-  let t517 = @tactics.every(range(0L, Int::to_int64(@lib.length(asl))).map(in_elim))
+  let t517 = @tactics.every(range(0L, Int::to_int64(asl.length())).map(in_elim))
   @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("IN")])), t517)((asl, g))
 }
 
@@ -1967,7 +1967,7 @@ pub fn full_rewrite_tac(x570 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise
 fn step_51() -> Unit raise {
   let t581 = @tactics.first_assum(fn(x579 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let t_1 = x579
-    if (Int::to_int64(@lib.length(@bool.conjuncts_rule(t_1))) < 2L) {
+    if (Int::to_int64(@bool.conjuncts_rule(t_1).length()) < 2L) {
       raise Failure("BASIC_TAC")
     } else {
       @tactics.undisch_tac(@kernel.concl(t_1))
@@ -2184,9 +2184,9 @@ fn step_53() -> Unit {
           x650.1
         })(x651))
       })
-      let asl_p_p = @lib.flat(asl_p.map(fn(x652 : @kernel.Term) -> @list.List[@kernel.Term] {
+      let asl_p_p = asl_p.map(fn(x652 : @kernel.Term) -> @list.List[@kernel.Term] {
         @basics.conjuncts(x652)
-      }))
+      }).flatten()
       let varsub = full_unify((asl_p_p, w_1))
       existsl_tac(varsub)((asl_3, w_1))
     } catch {
@@ -2314,16 +2314,16 @@ fn step_55() -> Unit {
           let varl_p = full_unify((t_1, w_1))
           let (varl_4, ws_1) = @basics.strip_exists(w_1)
           let varsub = @lib.zip(varl_p, varl_4)
-          let varlb = range(1L, Int::to_int64(@lib.length(varl_4))).map(fn(x686 : Int64) -> (@list.List[@kernel.Term], @list.List[@kernel.Term]) raise {
+          let varlb = range(1L, Int::to_int64(varl_4.length())).map(fn(x686 : Int64) -> (@list.List[@kernel.Term], @list.List[@kernel.Term]) raise {
             let s = x686
-            let t687 = @lib.rev(varl_4)
+            let t687 = varl_4.rev()
             @lib.chop_list(@lib.int64_to_int(s), t687)
           })
           let targets = varlb.map(fn(x688 : (@list.List[@kernel.Term], @list.List[@kernel.Term])) -> @kernel.Term raise {
             let s_1 = x688
-            @drule.instantiate((@list.List([]), varsub, @list.List([])), @bool.list_mk_exists(@lib.rev(s_1.0), ws_1))
+            @drule.instantiate((@list.List([]), varsub, @list.List([])), @bool.list_mk_exists(s_1.0.rev(), ws_1))
           })
-          let target_zip = @lib.zip(@lib.rev(targets), varl_p)
+          let target_zip = @lib.zip(targets.rev(), varl_p)
           @lib.itlist(fn(x689 : (@kernel.Term, @kernel.Term), x690 : @kernel.Thm) -> @kernel.Thm raise {
             let s_2 = x689
             let th = x690

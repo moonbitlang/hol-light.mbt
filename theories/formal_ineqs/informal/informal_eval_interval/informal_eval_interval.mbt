@@ -408,7 +408,7 @@ pub fn replace_subexpr(x66 : IntervalFun, x67 : Int64, x68 : @list.List[Interval
       }
     }
   }
-  let (cs, fs) = @lib.unzip(f_list.map(replace))
+  let (cs, fs) = f_list.map(replace).unzip()
   (@lib.itlist(fn(x73 : Int64, x74 : Int64) -> Int64 raise {
     let s75 = (fn(x71 : Int64) -> ((Int64) -> Int64 raise) {
       fn(x72 : Int64) -> Int64 {
@@ -466,7 +466,7 @@ pub fn find_and_replace_all(x77 : @list.List[IntervalFun], x78 : @list.List[Inte
   fn iterate(x82 : @list.List[IntervalFun], x83 : @list.List[IntervalFun]) -> ((@list.List[IntervalFun], @list.List[IntervalFun])) raise {
     let fs_2 = x82
     let acc_1 = x83
-    let i_1 = Int::to_int64(@lib.length(acc_1))
+    let i_1 = Int::to_int64(acc_1.length())
     let (expr_2, (c_1, fs_p)) = find_and_replace(@lib.hd(fs_2), i_1, fs_2)
     if (c_1 > 1L) {
       iterate(fs_p, acc_1.concat(@list.List([expr_2])))

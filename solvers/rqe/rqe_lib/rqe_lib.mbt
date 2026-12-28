@@ -44,7 +44,7 @@ pub fn[TA, TB, TC, TD] mappair(x7 : (TC) -> TA raise, x8 : (TD) -> TB raise, x9 
   let f = x7
   let g = x8
   let l = x9
-  let (a, b) = @lib.unzip(l)
+  let (a, b) = l.unzip()
   let la = a.map(f)
   let lb = b.map(g)
   @lib.zip(la, lb)
@@ -130,7 +130,7 @@ pub fn[TA] ith(x22 : Int64, x23 : @list.List[TA]) -> TA raise {
 pub fn[TA] rev_ith(x25 : Int64, x26 : @list.List[TA]) -> TA raise {
   let i = x25
   let l = x26
-  ith(((Int::to_int64(@lib.length(l)) - i) - 1L), l)
+  ith(((Int::to_int64(l.length()) - i) - 1L), l)
 }
 
 ///|
@@ -209,10 +209,10 @@ pub fn[TA] swap_lists_v1(x39 : @list.List[@list.List[TA]], x40 : @list.List[@lis
 /// `swap_lists`
 pub fn[TA] swap_lists(x41 : @list.List[@list.List[TA]]) -> @list.List[@list.List[TA]] raise {
   let l = x41
-  let n = Int::to_int64(@lib.length(@lib.hd(l)))
+  let n = Int::to_int64(@lib.hd(l).length())
   let l_p = swap_lists_v1(l, @lib.replicate(@list.List([]), @lib.int64_to_int(n)))
   l_p.map(fn(x42 : @list.List[TA]) -> @list.List[TA] {
-    @lib.rev(x42)
+    x42.rev()
   })
 }
 

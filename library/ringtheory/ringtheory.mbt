@@ -49042,7 +49042,7 @@ fn step_874() -> Unit raise {
             }).prepend(tm_1),
         ),
       )
-      if Int::to_int64(@lib.length(rtms)) != 1L {
+      if Int::to_int64(rtms.length()) != 1L {
         raise Failure("RING_RULE: can't deduce which ring")
       } else {
         let rtm = @lib.hd(rtms)
@@ -247851,7 +247851,7 @@ fn step_2153() -> Unit raise {
       ]),
       t27036,
     )
-    let th6 = @lib.funpow(@lib.length(xtms), @bool.undisch, t27037)
+    let th6 = @lib.funpow(xtms.length(), @bool.undisch, t27037)
     let t27038 = @kernel.mk_const("UNIV", @list.List([(dty_p, @kernel.aty)]))
     let ueq = @basics.mk_eq(
       @basics.list_mk_icomb("ring_carrier", @list.List([rtm_p])),

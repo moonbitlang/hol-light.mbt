@@ -1455,13 +1455,13 @@ fn step_22() -> Unit raise {
           }
         }
       }
-      let (l1, l2) = @lib.unzip(starts.map(mkclauses(false)))
+      let (l1, l2) = starts.map(mkclauses(false)).unzip()
       let t138 = FixedArray::from_array((l2).to_array())
       let (add_clauses, add_flags) = (
         FixedArray::from_array((l1.map(standardize)).to_array()),
         t138,
       )
-      let (l1_1, l2_1) = @lib.unzip(starts.map(mkclauses(true)))
+      let (l1_1, l2_1) = starts.map(mkclauses(true)).unzip()
       let t139 = FixedArray::from_array((l2_1).to_array())
       let (adc_clauses, adc_flags) = (
         FixedArray::from_array((l1_1.map(standardize)).to_array()),
@@ -8168,7 +8168,7 @@ fn step_35() -> Unit {
     ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x783
       let (c, args) = @basics.strip_comb(pat)
-      (c, Int::to_int64(@lib.length(args)), the_conv)
+      (c, Int::to_int64(args.length()), the_conv)
     })
   num_compute_add_convs_c.set(fn(x784 : @compute.Compset) -> Unit raise {
     let _ as compset = x784

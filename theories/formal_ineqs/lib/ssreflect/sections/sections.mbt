@@ -5,7 +5,7 @@
 pub fn revert_proof_step(x1 : Unit) -> @tactics.Goalstack raise {
   let _ = x1
   let l = @tactics.current_goalstack.val
-  if (Int::to_int64(@lib.length(l)) == 1L) {
+  if (Int::to_int64(l.length()) == 1L) {
     raise Failure("Can't back up any more")
   } else {
     {
@@ -159,7 +159,7 @@ pub fn section_vars(x14 : Unit) -> @list.List[@kernel.Term] {
     let (_, s) = x15
     (s.val).vars
   })
-  @lib.flat(vars)
+  vars.flatten()
 }
 
 ///|
@@ -170,7 +170,7 @@ pub fn section_types(x16 : Unit) -> @list.List[(String, @kernel.HolType)] {
     let (_, s) = x17
     (s.val).types
   })
-  @lib.flat(types)
+  types.flatten()
 }
 
 ///|
@@ -181,7 +181,7 @@ pub fn section_hyps(x18 : Unit) -> @list.List[(String, @kernel.Term)] {
     let (_, s) = x19
     (s.val).hyps
   })
-  @lib.flat(hyps)
+  hyps.flatten()
 }
 
 ///|
@@ -192,7 +192,7 @@ pub fn section_lemmas(x20 : Unit) -> @list.List[(String, @kernel.Thm)] {
     let (_, s) = x21
     (s.val).lemmas
   })
-  @lib.flat(lemmas)
+  lemmas.flatten()
 }
 
 ///|
@@ -259,7 +259,7 @@ pub fn inst_section_types(x32 : @kernel.Term) -> @kernel.Term raise {
   }
   let f_vars = @kernel.frees(tm)
   let (g_vars, _) = @basics.strip_forall(tm)
-  let (ty_dst, ty_src) = @lib.unzip(g_vars.concat(f_vars).map(find_type))
+  let (ty_dst, ty_src) = g_vars.concat(f_vars).map(find_type).unzip()
   let ty_inst = @lib.itlist2(@basics.type_match, ty_src, ty_dst, @list.List([]))
   @kernel.inst(ty_inst, tm)
 }
@@ -361,7 +361,7 @@ pub fn add_section_lemma(x48 : String, x49 : @kernel.Thm) -> Unit raise {
     raise Failure("add_section_lemma: No open sections")
   } else {
     let labels = section_labels(())
-    if @lib.mem(name, labels) {
+    if labels.contains(name) {
       raise Failure(("A lemma (or hypothesis) with the name " + (name + " is already defined")))
     } else {
       let section = (fn(x50 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
@@ -386,7 +386,7 @@ pub fn add_section_hyp(x52 : String, x53 : @kernel.Term) -> Unit raise {
     raise Failure("add_section_hyp: No open sections")
   } else {
     let labels = section_labels(())
-    if @lib.mem(label, labels) {
+    if labels.contains(label) {
       raise Failure(("A hypothesis (or lemma) with the label " + (label + " is already defined")))
     } else {
       let hyp0 = inst_section_vars(hyp)
@@ -544,7 +544,7 @@ pub fn prepare_section_proof(x74 : @list.List[String], x75 : @kernel.Term) -> ((
     x78.0
   })
   let lemmas = section_lemmas(())
-  let gen_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.replicate_tac(@lib.length(g_vars), @tactics.gen_tac)
+  let gen_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.replicate_tac(g_vars.length(), @tactics.gen_tac)
   let disch_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @lib.itlist(fn(x79 : String, x80 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let name_1 = x79
     let tac = x80
@@ -601,10 +601,10 @@ pub fn section_proof(x94 : @list.List[String], x95 : @kernel.Term, x96 : @list.L
   } else {
     tac_list
   }
-  let (_, sgs, just) = @lib.rev_itlist(fn(x98 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise, x99 : ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let (_, sgs, just) = tac_list1.prepend(tac0).fold(init=gstate, fn(x99 : ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise), x98 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let s100 = @tactics.by(x98)
     s100(x99)
-  }, tac_list1.prepend(tac0), gstate)
+  })
   let th0 = if @list.List::is_empty(sgs) {
     just(@tactics.null_inst, @list.List([]))
   } else {
@@ -627,11 +627,11 @@ pub fn finalize_theorem(x103 : @kernel.Thm) -> @kernel.Thm raise {
   let th_hyps = @kernel.hyp(th)
   let hyps0 = @lib.intersect(hyps, th_hyps)
   let s_vars = current_section_vars(())
-  let th1 = @lib.rev_itlist(fn(x105 : @kernel.Term, x106 : @kernel.Thm) -> @kernel.Thm raise {
+  let th1 = hyps0.fold(init=th, fn(x106 : @kernel.Thm, x105 : @kernel.Term) -> @kernel.Thm raise {
     let hyp = x105
     let th_1 = x106
     @bool.disch(hyp, th_1)
-  }, hyps0, th)
+  })
   let f_vars = @kernel.frees(@kernel.concl(th1))
   let vars = @lib.intersect(f_vars, s_vars)
   @lib.itlist(fn(x107 : @kernel.Term, x108 : @kernel.Thm) -> @kernel.Thm raise {

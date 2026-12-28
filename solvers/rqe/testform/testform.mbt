@@ -308,10 +308,10 @@ fn step_2() -> Unit raise {
           let y = x21
           testform(var_, x, y, fm)
         }, isigns_thms, ord_thms)
-        if @lib.exists(fn(x22 : @kernel.Thm) -> Bool {
+        if ex_thms.any(fn(x22 : @kernel.Thm) -> Bool {
           let x_1 = x22
           @basics.is_forall(@kernel.concl(x_1))
-        }, ex_thms) {
+        }) {
           let witness_thm = @lib.find(fn(x23 : @kernel.Thm) -> Bool {
             let x_2 = x23
             @basics.is_forall(@kernel.concl(x_2))
@@ -339,12 +339,12 @@ fn step_2() -> Unit raise {
             @bool.eqt_intro(ret)
           }
         } else {
-          if ((Int::to_int64(@lib.length(ord_thms)) == 1L) && (@basics.dest_exists(@kernel.concl(@lib.hd(ord_thms))).1 == @lift_qelim.t_tm())) {
+          if ((Int::to_int64(ord_thms.length()) == 1L) && (@basics.dest_exists(@kernel.concl(@lib.hd(ord_thms))).1 == @lift_qelim.t_tm())) {
             let t24 = @bool.eqf_intro(@lib.hd(ex_thms))
             @simp.pure_rewrite_rule(@list.List([lem2]))(t24)
           } else {
             let ex_thms_p = ex_thms.map(@drule.match_mp(@testform_thms.thm("NOT_EXISTS_CONJ_THM")))
-            let len = Int::to_int64(@lib.length(ex_thms_p))
+            let len = Int::to_int64(ex_thms_p.length())
             match @lib.chop_list(@lib.int64_to_int((len - 2L)), ex_thms_p) {
               (first, More(t1, tail=More(t2, tail=Empty))) => {
                 let base = @rqe_tactics_ext.match_mpl(@list.List([@testform_thms.thm("testform_itlem"), t1, t2]))

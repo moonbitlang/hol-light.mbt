@@ -84,7 +84,7 @@ pub fn lex_smaller_term(x2 : @kernel.Term, x3 : @kernel.Term) -> Bool raise {
 pub fn inst_eq_thm(x4 : (@list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), x5 : @kernel.Thm) -> @kernel.Thm raise {
   let (tm_bind, ty_bind) = x4
   let th = x5
-  let (insts, vars) = @lib.list_split(tm_bind)
+  let (insts, vars) = tm_bind.unzip()
   (fn(x12 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x9 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x7 : @kernel.Thm) -> @kernel.Thm raise {
@@ -199,9 +199,9 @@ pub fn inst_frees_in_hyps(x31 : @list.List[@kernel.Term], x32 : @kernel.Thm) -> 
   let th = x32
   try {
     let hyps = @kernel.hyp(th)
-    let hyp_frees = @lib.setify(@lib.flat(hyps.map(fn(x33 : @kernel.Term) -> @list.List[@kernel.Term] {
+    let hyp_frees = @lib.setify(hyps.map(fn(x33 : @kernel.Term) -> @list.List[@kernel.Term] {
       @kernel.frees(x33)
-    })))
+    }).flatten())
     let vars = @lib.subtract(hyp_frees, @kernel.frees(@kernel.concl(th)))
     if @list.List::is_empty(vars) {
       th

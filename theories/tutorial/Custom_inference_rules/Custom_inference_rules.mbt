@@ -20,7 +20,7 @@ pub fn near_ring_axioms() -> @kernel.Term {
 pub fn is_realvar(x1 : @list.List[@kernel.Term], x2 : @kernel.Term) -> Bool {
   let w = x1
   let x = x2
-  (@kernel.is_var(x) && !@lib.mem(x, w))
+  (@kernel.is_var(x) && !w.contains(x))
 }
 
 ///|
@@ -28,7 +28,7 @@ pub fn is_realvar(x1 : @list.List[@kernel.Term], x2 : @kernel.Term) -> Bool {
 pub fn real_strip(x3 : @list.List[@kernel.Term], x4 : @kernel.Term) -> ((@kernel.Term, @list.List[@kernel.Term])) raise {
   let w = x3
   let tm = x4
-  if @lib.mem(tm, w) {
+  if w.contains(tm) {
     (tm, @list.List([]))
   } else {
     let (l, r) = @kernel.dest_comb(tm)
@@ -57,8 +57,8 @@ pub fn[TA : Compare] lexord(x8 : (TA) -> ((TA) -> Bool raise) raise, x9 : @list.
   match (l1, l2) {
     (More(h1, tail=t1), More(h2, tail=t2)) => {
       if ord(h1)(h2) {
-        let t11 = Int::to_int64(@lib.length(t2))
-        (Int::to_int64(@lib.length(t1)) == t11)
+        let t11 = Int::to_int64(t2.length())
+        (Int::to_int64(t1.length()) == t11)
       } else {
         ((h1 == h2) && lexord(ord, t1, t2))
       }
@@ -74,25 +74,25 @@ pub fn lpo_gt(x12 : @list.List[@kernel.Term], x13 : @kernel.Term, x14 : @kernel.
   let s = x13
   let t = x14
   if is_realvar(w, t) {
-    (!((s == t)) && @lib.mem(t, @kernel.frees(s)))
+    (!((s == t)) && @kernel.frees(s).contains(t))
   } else {
     if (is_realvar(w, s) || (@kernel.is_abs(s) || @kernel.is_abs(t))) {
       false
     } else {
       let (f, fargs) = real_strip(w, s)
       let (g, gargs) = real_strip(w, t)
-      (@lib.exists(fn(x15 : @kernel.Term) -> Bool raise {
+      (fargs.any(fn(x15 : @kernel.Term) -> Bool raise {
         let si = x15
         lpo_ge(w, si, t)
-      }, fargs) || (@lib.forall((x16 : @kernel.Term) => lpo_gt(w, s, x16), gargs) && (if ((f == g) && lexord(fn(x19 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
+      }) || (gargs.all((x16 : @kernel.Term) => lpo_gt(w, s, x16)) && (if ((f == g) && lexord(fn(x19 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
         fn(x20 : @kernel.Term) -> Bool raise {
           ((x17 : @kernel.Term, x18 : @kernel.Term) => lpo_gt(w, x17, x18))(x19, x20)
         }
       }, fargs, gargs)) {
         true
       } else {
-        let t21 = (g, Int::to_int64(@lib.length(gargs)))
-        weight(w, (f, Int::to_int64(@lib.length(fargs))), t21)
+        let t21 = (g, Int::to_int64(gargs.length()))
+        weight(w, (f, Int::to_int64(fargs.length())), t21)
       })))
     }
   }
@@ -121,7 +121,7 @@ pub fn istriv(x25 : @list.List[@kernel.Term], x26 : @lib.Func[@kernel.Term, @ker
       false
     } else {
       let (_, args) = @basics.strip_comb(t)
-      (@lib.exists((x29 : @kernel.Term) => istriv(w, env, x, x29), args) && @lib.raise_error(Failure("cyclic")))
+      (args.any((x29 : @kernel.Term) => istriv(w, env, x, x29)) && @lib.raise_error(Failure("cyclic")))
     }
   }
 }
@@ -133,7 +133,7 @@ pub fn unify(x30 : @list.List[@kernel.Term], x31 : @lib.Func[@kernel.Term, @kern
   let env = x31
   let tp = x32
   match tp {
-    ((@kernel.Term::Var(_, _) as x, t)) | ((t, @kernel.Term::Var(_, _) as x)) if !@lib.mem(x, w) => {
+    ((@kernel.Term::Var(_, _) as x, t)) | ((t, @kernel.Term::Var(_, _) as x)) if !w.contains(x) => {
       if @lib.defined(env, x) {
         unify(w, env, (@lib.apply(env, x), t))
       } else {
@@ -217,11 +217,11 @@ pub fn[TA, TB, TC] listcases(x38 : (@kernel.Term) -> (((TC) -> ((@kernel.Thm) ->
 pub fn list_mk_comb(x50 : @kernel.Term, x51 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let f = x50
   let ths = x51
-  @lib.rev_itlist(fn(x52 : @kernel.Thm, x53 : @kernel.Thm) -> @kernel.Thm raise {
+  ths.fold(init=@kernel.refl(f), fn(x53 : @kernel.Thm, x52 : @kernel.Thm) -> @kernel.Thm raise {
     let s = x52
     let t = x53
     @kernel.mk_comb_rule(t, s)
-  }, ths, @kernel.refl(f))
+  })
 }
 
 ///|
@@ -286,7 +286,7 @@ pub fn fixvariables(x71 : String, x72 : @kernel.Thm) -> @kernel.Thm raise {
     let n = x75
     let t76 = @kernel.type_of(v)
     @kernel.mk_var((s + Int64::to_string(n)), t76)
-  }, fvs, @lib.range(1L, Int::to_int64(@lib.length(fvs))))
+  }, fvs, @lib.range(1L, Int::to_int64(fvs.length())))
   @kernel.inst_rule(@lib.zip(gvs, fvs), th)
 }
 
@@ -338,11 +338,11 @@ pub fn normalize_and_orient(x84 : @list.List[@kernel.Term], x85 : @list.List[@ke
 pub fn[TA : Compare, TB] status(x90 : (@list.List[TA], @list.List[TB]), x91 : @list.List[TA]) -> Unit raise {
   let (eqs, crs) = x90
   let eqs0 = x91
-  if ((eqs == eqs0) && (@lib.mod_int64(Int::to_int64(@lib.length(crs)), 1000L) != 0L)) {
+  if ((eqs == eqs0) && (@lib.mod_int64(Int::to_int64(crs.length()), 1000L) != 0L)) {
     ()
   } else {
-    let t92 = (" equations and " + (Int64::to_string(Int::to_int64(@lib.length(crs))) + " pending critical pairs"))
-    @pp.std_formatter.print_string((Int64::to_string(Int::to_int64(@lib.length(eqs))) + t92))
+    let t92 = (" equations and " + (Int64::to_string(Int::to_int64(crs.length())) + " pending critical pairs"))
+    @pp.std_formatter.print_string((Int64::to_string(Int::to_int64(eqs.length())) + t92))
     {
       @pp.std_formatter.print_newline()
     }
@@ -395,7 +395,7 @@ pub fn complete(x103 : @list.List[@kernel.Term], x104 : (@list.List[@kernel.Thm]
         }
       } catch {
         Failure(_) => {
-          if @lib.exists((x112 : @kernel.Thm) => @lib.can((x111 : @kernel.Thm) => normalize_and_orient(w, eqs, x111), x112), ocrits) {
+          if ocrits.any((x112 : @kernel.Thm) => @lib.can((x111 : @kernel.Thm) => normalize_and_orient(w, eqs, x111), x112)) {
             (eqs, ocrits.concat(@list.List([eq])))
           } else {
             raise Failure("complete: no orientable equations")

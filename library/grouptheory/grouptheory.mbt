@@ -4169,7 +4169,7 @@ fn step_121() -> Unit raise {
   fn group_eq_hypernorm_conv(x446 : @kernel.Term) -> @kernel.Thm raise {
     let tm_8 = x446
     let ts = list_of_gtm(@equal.lhand(tm_8))
-    if (if Int::to_int64(@lib.length(ts)) > 2L {
+    if (if Int::to_int64(ts.length()) > 2L {
         let (p, v) = @lib.hd(ts)
         let (q, w) = @lib.last(ts)
         !(p == q) && v == w
@@ -4197,7 +4197,7 @@ fn step_121() -> Unit raise {
     )
     if gvs == @list.List([]) {
       @meson.meson(@list.List([]), tm_9)
-    } else if Int::to_int64(@lib.length(gvs)) > 1L {
+    } else if Int::to_int64(gvs.length()) > 1L {
       raise Failure("GROUP_RULE: Several groups involved")
     } else {
       let g_10 = @lib.hd(gvs)
@@ -4279,7 +4279,7 @@ fn step_121() -> Unit raise {
               },
               @list.List([@equal.gsym(thm_store.get("GROUP_ADD_ASSOC"))]),
             )(t471)
-            let ls1_p = @lib.rev(ls1).map(fn(x472 : (Bool, @kernel.Term)) -> (Bool, @kernel.Term) {
+            let ls1_p = ls1.rev().map(fn(x472 : (Bool, @kernel.Term)) -> (Bool, @kernel.Term) {
                 let (p_1, v_1) = x472
                 (!p_1, v_1)
               })
@@ -4362,7 +4362,7 @@ fn[TA : Compare] find_rot_l(
       let (l1, l2) = @lib.chop_list(@lib.int64_to_int(n_2), l_1)
       l2.concat(l1) == l_p
     },
-    @lib.range(0L, (Int::to_int64(@lib.length(l_1)) - 1L)),
+    @lib.range(0L, (Int::to_int64(l_1.length()) - 1L)),
   )
 }
 
@@ -84767,7 +84767,7 @@ fn step_1041() -> Unit raise {
       )
     })(
       (fn(x9209 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-        @lib.rev(x9209)
+        x9209.rev()
       })(x9210),
     )
   })

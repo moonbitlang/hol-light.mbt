@@ -2409,9 +2409,9 @@ fn step_14() -> Unit raise {
             } catch {
               Failure(_) => {
                 let (hop, args) = @basics.strip_comb(tm)
-                let len = Int::to_int64(@lib.length(args))
+                let len = Int::to_int64(args.length())
                 let newheads = if @kernel.is_const(hop) ||
-                  @lib.mem(hop, lconsts) {
+                  lconsts.contains(hop) {
                   (@lib.insert((hop, len), cheads), vheads)
                 } else if len > 0L {
                   (cheads, @lib.insert((hop, len), vheads))
@@ -2489,8 +2489,7 @@ fn step_14() -> Unit raise {
     } else {
       let (op, args_1) = @basics.strip_comb(tm_2)
       let t226 = @kernel.refl(op)
-      let th_2 = @lib.rev_itlist(
-        fn(x223 : @kernel.Thm, x224 : @kernel.Thm) -> @kernel.Thm raise {
+      let th_2 = args_1.map((x225 : @kernel.Term) => fol_conv(hddata, x225)).fold(init=t226, fn(x224 : @kernel.Thm, x223 : @kernel.Thm) -> @kernel.Thm raise {
           (fn(
             x221 : @kernel.Thm,
           ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -2506,14 +2505,11 @@ fn step_14() -> Unit raise {
               })(x221, x222)
             }
           })(x224)(x223)
-        },
-        args_1.map((x225 : @kernel.Term) => fol_conv(hddata, x225)),
-        t226,
-      )
+        })
       let tm_p_1 = @kernel.rand(@kernel.concl(th_2))
       let n_1 = try {
         let t227 = @lib.assoc(op, hddata)
-        (Int::to_int64(@lib.length(args_1)) - t227)
+        (Int::to_int64(args_1.length()) - t227)
       } catch {
         Failure(_) => 0L
         e => raise e
@@ -2553,7 +2549,7 @@ fn step_14() -> Unit raise {
           },
           cheads_1,
         )
-        if Int::to_int64(@lib.length(ns)) < 2L {
+        if Int::to_int64(ns.length()) < 2L {
           @lib.failure()
         } else {
           (

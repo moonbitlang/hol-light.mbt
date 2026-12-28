@@ -1654,7 +1654,7 @@ fn step_101() -> Unit raise {
   let t748 = (@num.num_of_int64(0L), (-1L))
   let t749 = (@num.num_of_int64((-65L)), 6L)
   let t750 = (@num.num_of_int64(65L), 6L)
-  add_test(("num_exponenwt", @lib.forall(f, @list.List([(@num.num_of_int64(1L), 0L), t750, t749, t748, t747]))))
+  add_test(("num_exponenwt", @list.List([(@num.num_of_int64(1L), 0L), t750, t749, t748, t747]).all(f)))
 }
 
 ///|
@@ -1859,7 +1859,7 @@ fn step_103() -> Unit raise {
   let testval = interval_clean_conv(@term_syntax.parse_term("interval(real_of_num(1) + real_of_num(1), float(int_of_num(3), int_of_num(4)) + float(int_of_num(2), -int_of_num(3)), float(int_of_num(1), int_of_num(2)) * float(int_of_num(3), -int_of_num(2)))"))
   let hypval = @kernel.hyp(testval)
   let concval = @kernel.concl(testval)
-  add_test(("INTERVAL_CLEAN_CONV", ((Int::to_int64(@lib.length(hypval)) == 0L) && (concval == @term_syntax.parse_term("interval(real_of_num(1) + real_of_num(1), float(int_of_num(3), int_of_num(4)) + float(int_of_num(2), -int_of_num(3)), float(int_of_num(1), int_of_num(2)) * float(int_of_num(3), -int_of_num(2))) == interval(real_of_num(1) + real_of_num(1), float(int_of_num(386), -int_of_num(3)), float(int_of_num(3), int_of_num(0)))")))))
+  add_test(("INTERVAL_CLEAN_CONV", ((Int::to_int64(hypval.length()) == 0L) && (concval == @term_syntax.parse_term("interval(real_of_num(1) + real_of_num(1), float(int_of_num(3), int_of_num(4)) + float(int_of_num(2), -int_of_num(3)), float(int_of_num(1), int_of_num(2)) * float(int_of_num(3), -int_of_num(2))) == interval(real_of_num(1) + real_of_num(1), float(int_of_num(386), -int_of_num(3)), float(int_of_num(3), int_of_num(0)))")))))
 }
 
 ///|

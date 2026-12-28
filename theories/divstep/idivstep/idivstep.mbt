@@ -531,7 +531,7 @@ fn step_38() -> Unit raise {
         }
       })(((x284 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x284))(x285))
     })((fn(x286 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x286)
+      x286.rev()
     })(x287))
   })
   let t280 = @tactics.try_tac(@tactics.match_mp_tac(@int.thm("INT_CONG_DIV2")))

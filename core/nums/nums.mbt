@@ -2016,11 +2016,11 @@ fn step_27() -> Unit {
         )
       } else {
         let avs = @basics.strip_exists(c_1).0
-        if (if Int::to_int64(@lib.length(names_1)) == 0L {
+        if (if Int::to_int64(names_1.length()) == 0L {
             true
           } else {
-            let t217 = Int::to_int64(@lib.length(avs))
-            Int::to_int64(@lib.length(names_1)) > t217
+            let t217 = Int::to_int64(avs.length())
+            Int::to_int64(names_1.length()) > t217
           }) {
           raise Failure(
             "new_specification: Unsuitable number of constant names",
@@ -2088,7 +2088,7 @@ fn[TA : Compare] check_distinct_l(
         fn(x203 : TA, x204 : @list.List[TA]) -> @list.List[TA] raise {
           let t = x203
           let res = x204
-          if @lib.mem(t, res) {
+          if res.contains(t) {
             @lib.failure()
           } else {
             res.prepend(t)

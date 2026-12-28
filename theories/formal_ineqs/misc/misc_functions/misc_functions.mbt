@@ -126,7 +126,7 @@ pub fn[TA] gen_pow(x17 : (TA) -> ((TA) -> TA raise) raise, x18 : TA) -> ((Int64)
 pub fn[TA] shape_list(x25 : Int64, x26 : @list.List[TA]) -> @list.List[@list.List[TA]] raise {
   let n = x25
   let list = x26
-  if (Int::to_int64(@lib.length(list)) <= n) {
+  if (Int::to_int64(list.length()) <= n) {
     @list.List([list])
   } else {
     let (l1, l2) = @lib.chop_list(@lib.int64_to_int(n), list)

@@ -59,15 +59,11 @@ pub fn[K : Compare + Hash, V] defined(Func[K, V], K) -> Bool
 
 pub fn div_int64(Int64, Int64) -> Int64 raise @num.DivisionByZero
 
-pub fn[A] do_list((A) -> Unit raise?, @list.List[A]) -> Unit raise?
-
 pub fn[K : Compare, V] dom(Func[K, V]) -> @list.List[K]
 
 pub fn[A] el(Int32, @list.List[A]) -> A raise
 
 pub fn[A] end_itlist((A, A) -> A raise?, @list.List[A]) -> A raise
-
-pub fn[A] exists((A) -> Bool raise?, @list.List[A]) -> Bool raise?
 
 pub fn explode(String) -> @list.List[String]
 
@@ -87,8 +83,6 @@ pub fn[A] filter((A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
 pub fn[A] find((A) -> Bool raise?, @list.List[A]) -> A raise
 
-pub fn[A] flat(@list.List[@list.List[A]]) -> @list.List[A]
-
 pub fn float_fixed0(Double) -> String
 
 pub fn float_frexp(Double) -> (Double, Int64)
@@ -99,13 +93,9 @@ pub fn float_neg(Double) -> Double
 
 pub fn flush_out(OutChannel) -> Unit
 
-pub fn[A, B] fold_left((A, B) -> A raise?, A, @list.List[B]) -> A raise?
-
 pub fn[K, V, A] foldl((A, K, V) -> A raise?, A, Func[K, V]) -> A raise?
 
 pub fn[K, V, A] foldr((K, V, A) -> A raise?, Func[K, V], A) -> A raise?
-
-pub fn[A] forall((A) -> Bool raise?, @list.List[A]) -> Bool raise?
 
 pub fn[A, B] forall2((A, B) -> Bool raise?, @list.List[A], @list.List[B]) -> Bool raise?
 
@@ -151,15 +141,9 @@ pub fn[A, B, C] itlist2((A, B, C) -> C raise?, @list.List[A], @list.List[B], C) 
 
 pub fn[A] last(@list.List[A]) -> A raise
 
-pub fn[A] length(@list.List[A]) -> Int32
-
-pub fn[A] list_append(@list.List[A], @list.List[A]) -> @list.List[A]
-
 pub fn[A : Eq, B] list_assoc(A, @list.List[(A, B)]) -> B raise
 
 pub fn[A, B] list_combine(@list.List[A], @list.List[B]) -> @list.List[(A, B)] raise
-
-pub fn[A] list_filter((A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
 pub fn[A] list_find((A) -> Bool raise?, @list.List[A]) -> A raise
 
@@ -167,11 +151,7 @@ pub fn[A, B, C] list_fold_left2((A, B, C) -> A raise?, A, @list.List[B], @list.L
 
 pub fn[A, B] list_for_all2((A, B) -> Bool raise?, @list.List[A], @list.List[B]) -> Bool raise
 
-pub fn[A] list_iteri((Int32, A) -> Unit raise?, @list.List[A]) -> Unit raise?
-
 pub fn[A, B, C] list_map2((A, B) -> C raise?, @list.List[A], @list.List[B]) -> @list.List[C] raise
-
-pub fn[A, B] list_mapi((Int32, A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
 
 pub fn[A : Eq, B] list_mem_assoc(A, @list.List[(A, B)]) -> Bool
 
@@ -181,11 +161,7 @@ pub fn[A] list_partition((A) -> Bool raise?, @list.List[A]) -> (@list.List[A], @
 
 pub fn[A : Eq, B] list_remove_assoc(A, @list.List[(A, B)]) -> @list.List[(A, B)]
 
-pub fn[A, B] list_rev_map((A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
-
 pub fn[A] list_sort((A, A) -> Int32 raise?, @list.List[A]) -> @list.List[A] raise?
-
-pub fn[A, B] list_split(@list.List[(A, B)]) -> (@list.List[A], @list.List[B])
 
 pub fn lsr_int64(Int64, Int64) -> Int64
 
@@ -196,8 +172,6 @@ pub fn[K, V, W] mapf((V) -> W raise?, Func[K, V]) -> Func[K, W] raise?
 pub fn[A, B] mapfilter((A) -> B raise, @list.List[A]) -> @list.List[B] raise
 
 pub fn[A, B] mapi((Int32, A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
-
-pub fn[A : Eq] mem(A, @list.List[A]) -> Bool
 
 pub fn[A] merge((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
 
@@ -245,15 +219,9 @@ pub let report_sink : @ref.Ref[(String) -> Unit]
 
 pub let report_timing : @ref.Ref[Bool]
 
-pub fn[A] rev(@list.List[A]) -> @list.List[A]
-
-pub fn[A] rev_append(@list.List[A], @list.List[A]) -> @list.List[A]
-
 pub fn[A, B : Eq] rev_assoc(B, @list.List[(A, B)]) -> A raise
 
 pub fn[A, B : Eq] rev_assocd(B, @list.List[(A, B)], A) -> A
-
-pub fn[A, B] rev_itlist((A, B) -> B raise?, @list.List[A], B) -> B raise?
 
 pub fn[A, B, C] rev_itlist2((A, B, C) -> C raise?, @list.List[A], @list.List[B], C) -> C raise
 
@@ -326,8 +294,6 @@ pub fn[A : Eq] unions(@list.List[@list.List[A]]) -> @list.List[A]
 pub fn[A] unions_eq((A, A) -> Bool raise?, @list.List[@list.List[A]]) -> @list.List[A] raise?
 
 pub fn[A : Eq] uniq(@list.List[A]) -> @list.List[A]
-
-pub fn[A, B] unzip(@list.List[(A, B)]) -> (@list.List[A], @list.List[B])
 
 pub fn[K : Compare + Hash, V] update(K, V, Func[K, V]) -> Func[K, V]
 

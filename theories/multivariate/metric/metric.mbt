@@ -56,7 +56,7 @@ pub fn label_abbrev_tac(x7 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm
     let th = x10
     let t11 = @equal.ap_thm(th, v_1)
     @equal.conv_rule(@equal.land_conv(@equal.beta_conv), t11)
-  }, @lib.rev(vs), t12)
+  }, vs.rev(), t12)
   let th2 = @bool.simple_choose(v, @bool.simple_exists(v, @bool.genl(vs, th1)))
   let t13 = @kernel.refl(rs)
   let th3 = @bool.prove_hyp(@bool.exists_rule(@bool.mk_exists(v, eq), rs, t13), th2)
@@ -79,7 +79,7 @@ pub fn label_abbrev_tac(x7 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm
         x21.1
       })(x22))(x23)
     }, asl, @kernel.frees(w))
-    if @lib.mem(v, avoids) {
+    if avoids.contains(v) {
       raise Failure("LABEL_ABBREV_TAC: variable already used")
     } else {
       @tactics.choose_then(fn(x24 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -14491,7 +14491,7 @@ fn step_763() -> Unit raise {
         }
       })(((x8313 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x8313))(x8314))
     })((fn(x8315 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x8315)
+      x8315.rev()
     })(x8316))
   })
   let t8309 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_CROSS"), @sets.thm("IN_DIFF")]))
@@ -61021,7 +61021,7 @@ fn step_2367() -> Unit raise {
   })
   let t39428 = @tactics.first_assum(fn(x39423 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_23 = x39423
-    if (Int::to_int64(@lib.length(@basics.strip_forall(@kernel.concl(th_23)).0)) == 4L) {
+    if (Int::to_int64(@basics.strip_forall(@kernel.concl(th_23)).0.length()) == 4L) {
       let t39425 = @term_syntax.parse_term("(q : Num)")
       let t39426 = @term_syntax.parse_term("DIV((q : Num), EXP(2, (gap : Num)))")
       let t39427 = @term_syntax.parse_term("(j : Num) + 3")
@@ -74601,7 +74601,7 @@ fn step_2517() -> Unit raise {
         }
       })(((x49032 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x49032))(x49033))
     })((fn(x49034 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x49034)
+      x49034.rev()
     })(x49035))
   })
   let t49027 = @sets.set_rule(@term_syntax.parse_term("SUBSET(INTER((u : (_) -> Bool), (s : (_) -> Bool)), INTER((v : (_) -> Bool), s)) → INTER(s, INTER(u, v)) == INTER(s, u)"))

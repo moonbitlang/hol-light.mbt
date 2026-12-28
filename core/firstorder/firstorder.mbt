@@ -95,7 +95,7 @@ fn[TB] go_l_1(
   let i = x22
   match x23 {
     More(x, tail=xs) if i > 0L => go_l_1(acc.prepend(x), (i - 1L), xs)
-    More(x_1, tail=xs_1) if i == 0L => (x_1, (@lib.rev(acc), xs_1))
+    More(x_1, tail=xs_1) if i == 0L => (x_1, (acc.rev(), xs_1))
     _ => raise Failure("nth_rest")
   }
 }
@@ -116,7 +116,7 @@ pub fn[TA] insert_at(
   ) -> @list.List[TA] raise {
     let acc = x28
     match x29 {
-      (0L, xs) => @lib.rev_append(acc, xs.prepend(elem))
+      (0L, xs) => acc.rev_concat(xs.prepend(elem))
       (_, Empty) => raise Failure("insert_at")
       (n_1, More(x, tail=xs_1)) =>
         go(acc.prepend(x), ((n_1 - 1L), xs_1))
@@ -145,7 +145,7 @@ fn[TB] go_l_2(
   match x34 {
     Empty if i > 0L => raise Failure("take_drop")
     More(x, tail=xs) if i > 0L => go_l_2(acc.prepend(x), (i - 1L), xs)
-    xs_1 => (@lib.rev(acc), xs_1)
+    xs_1 => (acc.rev(), xs_1)
   }
 }
 
@@ -188,23 +188,19 @@ pub fn[TA, TB] concat_map(
 ) -> @list.List[TA] raise {
   let f = x42
   let l = x43
-  @lib.flat(l.map(f))
+  l.map(f).flatten()
 }
 
 ///|
 /// fsum
 fn step_2() -> Unit {
   fsum_c.set(x49 => {
-    @lib.fold_left(
-      fn(x46 : Double, x47 : Double) -> Double raise {
+    x49.fold(init=0.0, fn(x46 : Double, x47 : Double) -> Double raise {
         let s48 = (fn(x44 : Double) -> ((Double) -> Double raise) {
           fn(x45 : Double) -> Double { x44 + x45 }
         })(x46)
         s48(x47)
-      },
-      0.0,
-      x49,
-    )
+      })
   })
 }
 
@@ -224,7 +220,7 @@ pub fn[TA : Compare] union1(
   match x {
     Empty => y
     More(h, tail=t) =>
-      if @lib.mem(h, y) {
+      if y.contains(h) {
         union1(t, y)
       } else {
         union1(t, y).prepend(h)
@@ -243,7 +239,7 @@ pub fn[TA : Compare] union2(
   match x {
     Empty => y
     More(h, tail=t) =>
-      if @lib.mem(h, y) {
+      if y.contains(h) {
         union1(t, y)
       } else {
         union2(t, y.prepend(h))
@@ -277,16 +273,12 @@ fn[TA, TB, TC] fold_left_map(
   let f = x58
   let acc = x59
   x63 => {
-    @lib.fold_left(
-      fn(x61 : (TA, @list.List[TB]), x62 : TC) -> (TA, @list.List[TB]) raise {
+    x63.fold(init=(acc, @list.List([])), fn(x61 : (TA, @list.List[TB]), x62 : TC) -> (TA, @list.List[TB]) raise {
         let (acc_1, ys) = x61
         let x = x62
         let (acc_p, y) = f(acc_1)(x)
         (acc_p, ys.prepend(y))
-      },
-      (acc, @list.List([])),
-      x63,
-    )
+      })
   }
 }
 
@@ -301,7 +293,7 @@ pub fn[TA, TB, TC] fold_map(
   let sf = x70
   let l = x71
   let (sf_1, rev) = fold_left_map(f, sf)(l)
-  (sf_1, @lib.rev(rev))
+  (sf_1, rev.rev())
 }
 
 ///|
@@ -524,11 +516,11 @@ fn fol_of_term(
   let env = x85
   let consts = x86
   let tm = x87
-  if @kernel.is_var(tm) && !@lib.mem(tm, consts) {
+  if @kernel.is_var(tm) && !consts.contains(tm) {
     @meson.FolTerm::Fvar(fol_of_var(tm))
   } else {
     let (f, args) = @basics.strip_comb(tm)
-    if @lib.mem(f, env) {
+    if env.contains(f) {
       raise Failure("fol_of_term: higher order")
     } else {
       let ff = fol_of_const(f)
@@ -551,7 +543,7 @@ pub fn fol_of_atom(
   let consts = x90
   let tm = x91
   let (f, args) = @basics.strip_comb(tm)
-  if @lib.mem(f, env) {
+  if env.contains(f) {
     raise Failure("fol_of_atom: higher order")
   } else {
     let ff = fol_of_const(f)
@@ -645,13 +637,13 @@ fn hol_of_atom(
   let (f_1, args_1) = (x101, x102)
   let f_p = hol_of_const(f_1)
   let tys = @lib.splitlist(@basics.dest_fun_ty, @kernel.type_of(f_p)).0
-  let t103 = Int::to_int64(@lib.length(tys))
-  if Int::to_int64(@lib.length(args_1)) <= t103 {
+  let t103 = Int::to_int64(tys.length())
+  if Int::to_int64(args_1.length()) <= t103 {
     ()
   } else {
     raise @lib.AssertFailure("tscript.ml:217:4")
   }
-  let tys_p = take(Int::to_int64(@lib.length(args_1)), tys)
+  let tys_p = take(Int::to_int64(args_1.length()), tys)
   @basics.list_mk_comb(f_p, @lib.list_map2(hol_of_term, tys_p, args_1))
 }
 
@@ -697,13 +689,10 @@ fn step_5() -> Unit {
     let hlits = @basics.disjuncts(tm)
     let flits = hlits.map((x115 : @kernel.Term) => fol_of_literal(@list.List([]), lconsts, x115))
     let basics = mk_contraposes_l(0L, th_1, @list.List([]), flits, @list.List([]))
-    if @lib.forall(
-        fn(x116 : (Int64, @list.List[@meson.FolTerm])) -> Bool {
+    if flits.all(fn(x116 : (Int64, @list.List[@meson.FolTerm])) -> Bool {
           let (p, _) = x116
           p < 0L
-        },
-        flits,
-      ) {
+        }) {
       basics.prepend(
         (
           (

@@ -571,9 +571,8 @@ fn Ctx::print_prefix_app(
       let s0 = name_of(l)
       let ty0 = @kernel.type_of(l)
       reverse_interface(s0, ty0) == "--" ||
-      @lib.mem(
+      @list.List(["real_of_num", "int_of_num"]).contains(
         @kernel.dest_const(l).0,
-        @list.List(["real_of_num", "int_of_num"]),
       )
     } catch {
       Failure(_) => false
@@ -636,17 +635,17 @@ fn Ctx::print_infix_app(
   }
   self.print_term(newprec, @lib.hd(bargs))
   for x in @lib.tl(bargs) {
-    if @lib.mem(s, unspaced_binops.val) {
+    if unspaced_binops.val.contains(s) {
       ()
-    } else if @lib.mem(s, prebroken_binops.val) {
+    } else if prebroken_binops.val.contains(s) {
       fmt.print_break(1, 0)
     } else {
       fmt.print_string(" ")
     }
     self.color_switch(colored_infix, s)
-    if @lib.mem(s, unspaced_binops.val) {
+    if unspaced_binops.val.contains(s) {
       fmt.print_break(0, 0)
-    } else if @lib.mem(s, prebroken_binops.val) {
+    } else if prebroken_binops.val.contains(s) {
       fmt.print_string(" ")
     } else {
       fmt.print_break(1, 0)

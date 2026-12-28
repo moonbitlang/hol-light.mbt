@@ -3764,8 +3764,8 @@ pub fn big_int_round_lo(x1095 : Int64, x1096 : Int64, x1097 : @bigint.BigInt) ->
   let base = x1095
   let pp = x1096
   let n = x1097
-  let digits = @lib.rev(get_big_int_digits(base, n))
-  let n_digits = Int::to_int64(@lib.length(digits))
+  let digits = get_big_int_digits(base, n).rev()
+  let n_digits = Int::to_int64(digits.length())
   if (n_digits <= pp) {
     n
   } else {
@@ -3780,15 +3780,15 @@ pub fn big_int_round_hi(x1098 : Int64, x1099 : Int64, x1100 : @bigint.BigInt) ->
   let base = x1098
   let pp = x1099
   let n = x1100
-  let digits = @lib.rev(get_big_int_digits(base, n))
-  let n_digits = Int::to_int64(@lib.length(digits))
+  let digits = get_big_int_digits(base, n).rev()
+  let n_digits = Int::to_int64(digits.length())
   if (n_digits <= pp) {
     n
   } else {
     let (l1, l2) = @lib.chop_list(@lib.int64_to_int(pp), digits)
-    if @lib.forall(fn(x1102 : @bigint.BigInt) -> Bool {
+    if l2.all(fn(x1102 : @bigint.BigInt) -> Bool {
       ((x1101 : @bigint.BigInt) => (0N == x1101))(x1102)
-    }, l2) {
+    }) {
       n
     } else {
       let m = (big_int_from_list(base, l1) + 1N)

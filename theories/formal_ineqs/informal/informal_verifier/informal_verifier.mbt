@@ -125,7 +125,7 @@ pub fn mk_verification_functions_poly(x36 : Int64, x37 : @kernel.Term, x38 : @li
   let f = x37
   let partials = x38
   let partials2 = x39
-  let n = Int::to_int64(@lib.length(partials))
+  let n = Int::to_int64(partials.length())
   let taylor : (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise = @informal_taylor.eval_m_taylor(pp0, f, partials, partials2)
   let eval0 : (Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise = @informal_taylor.mk_eval_function(pp0, f)
   let eval1 = @lib.range(1L, n).map(fn(x40 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise {
@@ -169,7 +169,7 @@ pub fn split_domain(x58 : Int64, x59 : Int64, x60 : @informal_taylor.MCellDomain
   let pp = x58
   let j = x59
   let domain = x60
-  let n = Int::to_int64(@lib.length(domain.w))
+  let n = Int::to_int64(domain.w.length())
   let t61 = @lib.int64_to_int((j - 1L))
   let t = @lib.list_nth(domain.y, t61)
   let vv = @lib.range(1L, n).map(fn(x62 : Int64) -> @informal_float.Ifloat raise {
@@ -226,7 +226,7 @@ fn[TA] replace_l(x70 : @list.List[TA], x71 : Int64, x72 : TA) -> @list.List[TA] 
   let list = x70
   let j_1 = x71
   let v = x72
-  @lib.range(1L, Int::to_int64(@lib.length(list))).map(fn(x73 : Int64) -> TA raise {
+  @lib.range(1L, Int::to_int64(list.length())).map(fn(x73 : Int64) -> TA raise {
     let i = x73
     if (i == j_1) {
       v
@@ -293,7 +293,7 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
       Empty => raise Failure("find_p: no good p found")
       More(p, tail=ps_1) => {
         let _ = if (@verifier_options.info_print_level().val >= 2L) {
-          @lib.report((((("Testing p = " + Int64::to_string(p)) + " (other: ") + Int64::to_string(Int::to_int64(@lib.length(ps_1)))) + ")"))
+          @lib.report((((("Testing p = " + Int64::to_string(p)) + " (other: ") + Int64::to_string(Int::to_int64(ps_1.length()))) + ")"))
         } else {
           ()
         }
@@ -360,14 +360,14 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
             let pp_1 = x105
             let fss = take_all(fs_list, inds)
             if convex_flag {
-              @lib.forall(fn(x106 : VerificationFuns) -> Bool raise {
+              fss.all(fn(x106 : VerificationFuns) -> Bool raise {
                 let fs_1 = x106
                 let t107 = domain_1.hi
                 let t108 = domain_1.lo
                 let t109 = (i + 1L)
                 let t110 = (i + 1L)
                 m_convex_pass((fs_1.ddf)(t110)(t109)(pp_1)(t108)(t107))
-              }, fss)
+              })
             } else {
               true
             }
@@ -381,7 +381,7 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
     let dom0 = x137
     let acc = x138
     match mono_1 {
-      Empty => @lib.rev(acc)
+      Empty => acc.rev()
       More(m_2, tail=ms) => {
         let t139 = m_2.decr_flag
         let (j_1, flag_2) = (m_2.variable, t139)
@@ -552,12 +552,12 @@ fn[TE] mono_test_l(fs_list : @list.List[VerificationFuns], x111 : @list.List[@ce
     }
   }
   let monos = mono.map(gen_mono)
-  @lib.rev_itlist(fn(x133 : (@certificate.MonoStatus, @list.List[@informal_float.Ifloat]), x134 : Bool) -> Bool {
+  @lib.zip(mono, monos).rev().fold(init=true, fn(x134 : Bool, x133 : (@certificate.MonoStatus, @list.List[@informal_float.Ifloat])) -> Bool {
     let (m_1, bounds) = x133
     let pass = x134
     let flag_1 = m_1.decr_flag
-    (@lib.forall((x135 : @informal_float.Ifloat) => m_mono_pass_gen(flag_1, x135), bounds) && pass)
-  }, @lib.rev(@lib.zip(mono, monos)), true)
+    (bounds.all((x135 : @informal_float.Ifloat) => m_mono_pass_gen(flag_1, x135)) && pass)
+  })
 }
 
 ///|
@@ -583,7 +583,7 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
   let certificate_list = x157
   let xx = x158
   let zz = x159
-  let domain_hash = Map([], capacity=(if (@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L))) > 0 { @lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)) } else { 0 }))
+  let domain_hash = Map([], capacity=(if (@lib.int64_to_int((Int::to_int64(certificate_list.length()) * 10L))) > 0 { @lib.int64_to_int((Int::to_int64(certificate_list.length()) * 10L)) } else { 0 }))
   let (mem, find, add) = (fn(x160 : String) -> Bool {
     domain_hash.contains(x160)
   }, fn(x161 : String) -> @informal_taylor.MCellDomain raise {
@@ -637,7 +637,7 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
     }
   }
   let domain0_1 = @informal_taylor.mk_m_center_domain(p_split, xx, zz)
-  let size = Int::to_int64(@lib.length(certificate_list))
+  let size = Int::to_int64(certificate_list.length())
   let k = Ref::{ val: 0L }
   let kk = Ref::{ val: 0L }
   let total_size = @lib.end_itlist(fn(x172 : Int64, x173 : Int64) -> Int64 raise {
@@ -657,7 +657,7 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
     let dom_list = x178
     let tree_list = x179
     match certificate_list_1 {
-      Empty => @lib.rev(tree_list)
+      Empty => tree_list.rev()
       More((path_2, certificate), tail=cs) => {
         let _ = {
           k.val = (k.val + 1L)

@@ -59,14 +59,14 @@ pub fn get_type_list(x8 : @kernel.Term) -> @list.List[(String, @kernel.HolType)]
   let tm = x8
   match tm {
     @kernel.Term::Var(s, t) => {
-      if @lib.mem(s, suppress().val) {
+      if suppress().val.contains(s) {
         @list.List([])
       } else {
         @list.List([(s, t)])
       }
     }
     @kernel.Term::Const(s_1, t_1) => {
-      if @lib.mem(s_1, suppress().val) {
+      if suppress().val.contains(s_1) {
         @list.List([])
       } else {
         @list.List([(s_1, t_1)])

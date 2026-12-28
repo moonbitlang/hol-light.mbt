@@ -11749,7 +11749,7 @@ fn step_339() -> Unit raise {
       th
     } else {
       let th_p = @lib.funpow(
-        @lib.length(evs),
+        evs.length(),
         fn(
           x1337 : (@kernel.Term) -> @kernel.Thm raise,
         ) -> ((@kernel.Term) -> @kernel.Thm raise) {

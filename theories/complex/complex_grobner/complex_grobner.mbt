@@ -101,10 +101,10 @@ pub fn[TA : Compare] grob_var(x21 : @list.List[TA], x22 : TA) -> @list.List[(@nu
       0L
     }
   })
-  if @lib.exists(fn(x24 : Int64) -> Bool {
+  if res.any(fn(x24 : Int64) -> Bool {
     let x = x24
     (x != 0L)
-  }, res) {
+  }) {
     @list.List([(@num.num_of_int64(1L), res)])
   } else {
     raise Failure("grob_var")
@@ -514,10 +514,10 @@ pub fn[TA : Compare] poly_eq(x115 : @list.List[(@num.Num, TA)], x116 : @list.Lis
 pub fn[TA : Compare, TB, TC : Compare, TD, TE, TF] memx(x119 : ((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TC)], TD)), x120 : @list.List[((@list.List[(@num.Num, TA)], TE), (@list.List[(@num.Num, TC)], TF))]) -> Bool {
   let ((p1, _), (p2, _)) = x119
   let ppairs = x120
-  !@lib.exists(fn(x121 : ((@list.List[(@num.Num, TA)], TE), (@list.List[(@num.Num, TC)], TF))) -> Bool {
+  !ppairs.any(fn(x121 : ((@list.List[(@num.Num, TA)], TE), (@list.List[(@num.Num, TC)], TF))) -> Bool {
     let ((q1, _), (q2, _)) = x121
     (poly_eq(p1, q1) && poly_eq(p2, q2))
-  }, ppairs)
+  })
 }
 
 ///|
@@ -526,7 +526,7 @@ pub fn[TA, TB, TC, TD] criterion2(x122 : @list.List[(@list.List[(@num.Num, @list
   let basis = x122
   let (lcm, ((p1, h1), (p2, h2))) = x123
   let opairs = x124
-  @lib.exists(fn(x125 : (@list.List[(@num.Num, @list.List[Int64])], TA)) -> Bool raise {
+  basis.any(fn(x125 : (@list.List[(@num.Num, @list.List[Int64])], TA)) -> Bool raise {
     let g = x125
     (!poly_eq(g.0, p1) && (!poly_eq(g.0, p2) && (if @lib.can((x126 : (@num.Num, @list.List[Int64])) => mdiv(lcm, x126), @lib.hd(g.0)) {
       let t128 = opairs.map(fn(x127 : (TB, ((@list.List[(@num.Num, @list.List[Int64])], TC), (@list.List[(@num.Num, @list.List[Int64])], TD)))) -> ((@list.List[(@num.Num, @list.List[Int64])], TC), (@list.List[(@num.Num, @list.List[Int64])], TD)) {
@@ -543,16 +543,16 @@ pub fn[TA, TB, TC, TD] criterion2(x122 : @list.List[(@list.List[(@num.Num, @list
     } else {
       false
     })))
-  }, basis)
+  })
 }
 
 ///|
 /// `constant_poly`
 pub fn[TA] constant_poly(x131 : @list.List[(TA, @list.List[Int64])]) -> Bool raise {
   let p = x131
-  ((Int::to_int64(@lib.length(p)) == 1L) && @lib.forall(fn(x132 : Int64) -> Bool {
+  ((Int::to_int64(p.length()) == 1L) && @lib.hd(p).1.all(fn(x132 : Int64) -> Bool {
     (0L == x132)
-  }, @lib.hd(p).1))
+  }))
 }
 
 ///|
@@ -561,20 +561,20 @@ pub fn grobner(x133 : @list.List[(@list.List[(@num.Num, @list.List[Int64])], His
   let histories = x133
   let basis = x134
   let pairs = x135
-  let t136 = (" basis elements and " + (Int64::to_string(Int::to_int64(@lib.length(pairs))) + " critical pairs"))
-  @pp.std_formatter.print_string((Int64::to_string(Int::to_int64(@lib.length(basis))) + t136))
+  let t136 = (" basis elements and " + (Int64::to_string(Int::to_int64(pairs.length())) + " critical pairs"))
+  @pp.std_formatter.print_string((Int64::to_string(Int::to_int64(basis.length())) + t136))
   {
     @pp.std_formatter.print_newline()
   }
   match pairs {
-    Empty => (@lib.rev(histories), basis)
+    Empty => (histories.rev(), basis)
     More((l, (p1, p2)), tail=opairs) => {
       let t137 = reduce(basis, spoly(l, p1, p2))
       let (sp, hist) = monic(t137.0, t137.1)
       if (@list.List::is_empty(sp) || criterion2(basis, (l, (p1, p2)), opairs)) {
         grobner(histories, basis, opairs)
       } else {
-        let sph = (sp, History::Start(Int::to_int64(@lib.length(histories))))
+        let sph = (sp, History::Start(Int::to_int64(histories.length())))
         if constant_poly(sp) {
           grobner(histories.prepend((sp, hist)), basis.prepend(sph), @list.List([]))
         } else {
@@ -611,7 +611,7 @@ pub fn groebner(x146 : @list.List[@list.List[(@num.Num, @list.List[Int64])]]) ->
     let p = x147
     let n = x148
     (p, History::Start(n))
-  }, pols, @lib.range(0L, (Int::to_int64(@lib.length(pols)) - 1L)))
+  }, pols, @lib.range(0L, (Int::to_int64(pols.length()) - 1L)))
   let phists = @lib.filter(fn(x149 : (@list.List[(@num.Num, @list.List[Int64])], History)) -> Bool {
     let (p_1, _) = x149
     !@list.List::is_empty(p_1)
@@ -619,12 +619,12 @@ pub fn groebner(x146 : @list.List[@list.List[(@num.Num, @list.List[Int64])]]) ->
   let bas0 = phists.map(fn(x150 : (@list.List[(@num.Num, @list.List[Int64])], History)) -> (@list.List[(@num.Num, @list.List[Int64])], History) raise {
     monic(x150.0, x150.1)
   })
-  let t153 = ((2L * Int::to_int64(@lib.length(bas0))) - 1L)
+  let t153 = ((2L * Int::to_int64(bas0.length())) - 1L)
   let bas = @lib.map2(fn(x151 : (@list.List[(@num.Num, @list.List[Int64])], History), x152 : Int64) -> (@list.List[(@num.Num, @list.List[Int64])], History) {
     let (p_2, _) = x151
     let n_1 = x152
     (p_2, History::Start(n_1))
-  }, bas0, @lib.range(Int::to_int64(@lib.length(bas0)), t153))
+  }, bas0, @lib.range(Int::to_int64(bas0.length()), t153))
   let prs0 = allpairs(fn(x154 : (@list.List[(@num.Num, @list.List[Int64])], History)) -> (((@list.List[(@num.Num, @list.List[Int64])], History)) -> ((@list.List[(@num.Num, @list.List[Int64])], History), (@list.List[(@num.Num, @list.List[Int64])], History)) raise) {
     let x = x154
     fn(x155 : (@list.List[(@num.Num, @list.List[Int64])], History)) -> ((@list.List[(@num.Num, @list.List[Int64])], History), (@list.List[(@num.Num, @list.List[Int64])], History)) {
@@ -646,8 +646,8 @@ pub fn groebner(x146 : @list.List[@list.List[(@num.Num, @list.List[Int64])]]) ->
     !orthogonal(l, p_4.0, q_1.0)
   }, prs2)
   let t161 = @lib.mergesort(forder, prs3)
-  let t160 = @lib.rev(phists)
-  grobner(@lib.rev(bas0).concat(t160), bas, t161)
+  let t160 = phists.rev()
+  grobner(bas0.rev().concat(t160), bas, t161)
 }
 
 ///|
@@ -1070,7 +1070,7 @@ pub fn involved(x238 : @list.List[@list.List[Int64]], x239 : @list.List[Int64], 
       }
     })(sofar)
     More(h, tail=hs) => {
-      if @lib.mem(h, sofar) {
+      if sofar.contains(h) {
         involved(deps, sofar, hs)
       } else {
         involved(deps, sofar.prepend(h), @lib.el(@lib.int64_to_int(h), deps).concat(hs))
@@ -1127,9 +1127,9 @@ fn step_11() -> Unit raise {
     let (prfs_1, gb) = groebner(pols)
     let (_, prf) = @lib.find(fn(x256 : (@list.List[(@num.Num, @list.List[Int64])], History)) -> Bool raise {
       let (p_1, _) = x256
-      ((Int::to_int64(@lib.length(p_1)) == 1L) && @lib.forall(fn(x257 : Int64) -> Bool {
+      ((Int::to_int64(p_1.length()) == 1L) && @lib.hd(p_1).1.all(fn(x257 : Int64) -> Bool {
         (0L == x257)
-      }, @lib.hd(p_1).1))
+      }))
     }, gb)
     let deps = prfs_1.map(fn(x259 : (@list.List[(@num.Num, @list.List[Int64])], History)) -> @list.List[Int64] raise {
       dependencies((fn(x258 : (@list.List[(@num.Num, @list.List[Int64])], History)) -> History {
@@ -1141,15 +1141,15 @@ fn step_11() -> Unit raise {
     let pprfs = @lib.map2(fn(x260 : (@list.List[(@num.Num, @list.List[Int64])], History), x261 : Int64) -> @list.List[(Int64, @list.List[(@num.Num, @list.List[Int64])])] raise {
       let p_2 = x260
       let n_2 = x261
-      if @lib.mem(n_2, need) {
+      if need.contains(n_2) {
         resolve_proof(vars_1, p_2.1)
       } else {
         @list.List([])
       }
-    }, prfs_1, @lib.range(0L, (Int::to_int64(@lib.length(prfs_1)) - 1L)))
+    }, prfs_1, @lib.range(0L, (Int::to_int64(prfs_1.length()) - 1L)))
     let ppr = resolve_proof(vars_1, prf)
     let ths_1 = @bool.conjuncts_rule(@kernel.assume_rule(tm))
-    let th_1 = @lib.last(holify_lincombs(vars_1, ths_1, @lib.chop_list(@lib.length(ths_1), pprfs.concat(@list.List([ppr]))).1))
+    let th_1 = @lib.last(holify_lincombs(vars_1, ths_1, @lib.chop_list(ths_1.length(), pprfs.concat(@list.List([ppr]))).1))
     @equal.conv_rule(@cpoly.complex_rat_eq_conv, th_1)
   })
 }

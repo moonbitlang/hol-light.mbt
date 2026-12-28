@@ -23409,7 +23409,7 @@ fn step_1255() -> Unit raise {
         }
       })(((x13474 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x13474))(x13475))
     })((fn(x13476 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x13476)
+      x13476.rev()
     })(x13477))
   })
   let t13470 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("(i' : Real) == (r : Real) → i' == -real_of_num(1) / real_of_num(2) * ((n : Real) - (m : Real)) + (s : Real) - (i : Real) → m + s == i + ((m + n) / real_of_num(2) + r)")))

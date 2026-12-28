@@ -359,7 +359,7 @@ fn[TC] proof_l(neg_disj_disch : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm 
     }, goal.0, th_1)
   })
   let t86 = @waterfall.fprove_clause_tree(tree, thl_p)
-  @lib.funpow(@lib.length(asl_1), @bool.undisch, t86)
+  @lib.funpow(asl_1.length(), @bool.undisch, t86)
 }
 
 ///|

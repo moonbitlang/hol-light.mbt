@@ -2049,7 +2049,7 @@ fn step_27() -> Unit {
     ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x229
       let (c, args) = @basics.strip_comb(pat)
-      (c, Int::to_int64(@lib.length(args)), the_conv)
+      (c, Int::to_int64(args.length()), the_conv)
     })
   real_rat_compute_add_convs_c.set(fn(x230 : @compute.Compset) -> Unit raise {
     let _ as compset = x230
@@ -2413,13 +2413,10 @@ fn step_31() -> Unit raise {
       let tms = x268
       fn(x269 : @kernel.Term) -> @list.List[@kernel.Term] raise {
         let tm_1 = x269
-        if @lib.forall(
-            fn(x270 : @kernel.Term) -> Bool {
+        if tms.prepend(tm_1).all(fn(x270 : @kernel.Term) -> Bool {
               let t = x270
               @kernel.type_of(t) == real_ty
-            },
-            tms.prepend(tm_1),
-          ) {
+            }) {
           ideal(tms)(tm_1)
         } else {
           raise Failure("real_ideal_cofactors: not all terms have type :real")
@@ -2976,15 +2973,11 @@ fn step_39() -> Unit raise {
     let ths = cjs.map(core_rule)
     let t354 = @lib.end_itlist(@bool.conj, ths)
     let th2 = @kernel.eq_mp(@equal.sym(th1), t354)
-    @lib.rev_itlist(
-      fn(x357 : @kernel.Thm, x358 : @kernel.Thm) -> @kernel.Thm raise {
+    hyps.fold(init=th2, fn(x358 : @kernel.Thm, x357 : @kernel.Thm) -> @kernel.Thm raise {
         (fn(x355 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
           fn(x356 : @kernel.Thm) -> @kernel.Thm raise { @bool.mp(x355, x356) }
         })(x358)(x357)
-      },
-      hyps,
-      th2,
-    )
+      })
   }
   real_field_c.set(fn(x359 : @kernel.Term) -> @kernel.Thm raise {
     let tm_2 = x359

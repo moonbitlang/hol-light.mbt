@@ -1009,7 +1009,7 @@ fn step_14() -> Unit raise {
     let ath = x522
     let eth = x523
     let tm = x524
-    let m = Int::to_int64(@lib.length(@basics.dest_list(@equal.lhand(@equal.lhand(tm)))))
+    let m = Int::to_int64(@basics.dest_list(@equal.lhand(@equal.lhand(tm))).length())
     if (m < n) {
       @kernel.refl(tm)
     } else {
@@ -1494,7 +1494,7 @@ fn step_23() -> Unit raise {
     let sfn = x667
     let n = x668
     let tm = x669
-    let m = Int::to_int64(@lib.length(@basics.dest_list(@kernel.rand(tm))))
+    let m = Int::to_int64(@basics.dest_list(@kernel.rand(tm)).length())
     if (m < n) {
       @kernel.refl(tm)
     } else {
@@ -1526,7 +1526,7 @@ fn step_23() -> Unit raise {
             @equal.lhand(@kernel.rand(x679))
           })(@kernel.rand(x680))
         }, match_pth1(ath))
-        let n_1 = Int::to_int64(@lib.length(@basics.dest_list(@equal.lhand(tm_1))))
+        let n_1 = Int::to_int64(@basics.dest_list(@equal.lhand(tm_1)).length())
         let th1_1 = divide_step_conv(avs_1, sfn_1, n_1, tm_1)
         let th2_1 = apply_pth0(@kernel.rand(@kernel.concl(th1_1)))
         let t681 = @equal.lhand(@kernel.concl(th2_1))
@@ -1777,7 +1777,7 @@ fn step_26() -> Unit raise {
           let t767 = @kernel.rand(@kernel.concl(th1))
           @kernel.trans(th1, basic_quelim_conv(asm_)(avs)(t767))
         } else {
-          if (Int::to_int64(@lib.length(eqs)) > 1L) {
+          if (Int::to_int64(eqs.length()) > 1L) {
             raise Failure("CORE_QUELIM_CONV: Sanity failure")
           } else {
             if @list.List::is_empty(neqs) {
@@ -1900,8 +1900,8 @@ fn step_28() -> Unit raise {
     let (ev, bod) = @basics.dest_exists(tm_1)
     let cjs = @basics.conjuncts(bod)
     let cjs_set = @lib.setify(cjs)
-    let t796 = Int::to_int64(@lib.length(cjs))
-    if (Int::to_int64(@lib.length(cjs_set)) < t796) {
+    let t796 = Int::to_int64(cjs.length())
+    if (Int::to_int64(cjs_set.length()) < t796) {
       let th1 = conj_ac_rule(@basics.mk_eq(bod, @bool.list_mk_conj(cjs_set)))
       let th2 = @drule.mk_exists_rule(ev, th1)
       @kernel.trans(th2, complex_quelim_conv_1(asm__1, avs, @kernel.rand(@kernel.concl(th2))))
@@ -1913,7 +1913,7 @@ fn step_28() -> Unit raise {
         (fn(x800 : @kernel.Term) -> Int64 raise {
           (fn(x799 : @kernel.Term) -> Int64 raise {
             (fn(x798 : @list.List[@kernel.Term]) -> Int64 {
-              Int::to_int64(@lib.length(x798))
+              Int::to_int64(x798.length())
             })(@basics.dest_list(x799))
           })(@equal.lhand(x800))
         })(@equal.lhs(x801))
@@ -1923,7 +1923,7 @@ fn step_28() -> Unit raise {
           (fn(x804 : @kernel.Term) -> Int64 raise {
             (fn(x803 : @kernel.Term) -> Int64 raise {
               (fn(x802 : @list.List[@kernel.Term]) -> Int64 {
-                Int::to_int64(@lib.length(x802))
+                Int::to_int64(x802.length())
               })(@basics.dest_list(x803))
             })(@equal.lhand(x804))
           })(@equal.lhs(x805))
@@ -1991,7 +1991,7 @@ fn step_28() -> Unit raise {
                 }
               } catch {
                 Failure(_) => {
-                  if (@list.List::is_empty(eqs) || (if (Int::to_int64(@lib.length(eqs)) == 1L) {
+                  if (@list.List::is_empty(eqs) || (if (Int::to_int64(eqs.length()) == 1L) {
                     let ceq = @basics.mk_eq(@lib.last(@basics.dest_list(@equal.lhand(@equal.lhs(@lib.hd(eqs))))), zero_tm)
                     if (try {
                       let t812 = @bool.mk_neg(ceq)
@@ -2001,10 +2001,10 @@ fn step_28() -> Unit raise {
                       e => raise e
                     }) {
                       let h = @lib.hd(lens)
-                      @lib.forall(fn(x813 : Int64) -> Bool {
+                      nens.all(fn(x813 : Int64) -> Bool {
                         let n_1 = x813
                         (n_1 < h)
-                      }, nens)
+                      })
                     } else {
                       false
                     }

@@ -555,12 +555,12 @@ fn step_19() -> Unit raise {
         let (avs, eqv) = @basics.strip_forall(bod)
         let (l_1, r_1) = dest_geq(eqv)
         let pred = @basics.list_mk_abs(avs, r_1)
-        let th0_2 = @lib.rev_itlist(fn(x56 : @kernel.Term, x57 : @kernel.Thm) -> @kernel.Thm raise {
+        let th0_2 = avs.fold(init=@kernel.refl(pred), fn(x57 : @kernel.Thm, x56 : @kernel.Term) -> @kernel.Thm raise {
           let v = x56
           let th = x57
           let t58 = @equal.ap_thm(th, v)
           @equal.conv_rule(@equal.rand_conv(@equal.beta_conv), t58)
-        }, avs, @kernel.refl(pred))
+        })
         let th1_2 = @kernel.trans(@equal.sym(uncurry_conv(pred, @kernel.rand(l_1))), th0_2)
         let th1a = geq_rule(th1_2)
         let etm = @basics.list_mk_icomb("?", @list.List([@kernel.rand(gabs)]))
@@ -763,7 +763,7 @@ pub fn[TA, TB] combine(x64 : @list.List[TA], x65 : @list.List[TB]) -> @list.List
 ///|
 /// `split`
 pub fn[TA, TB] split(x : @list.List[(TA, TB)]) -> ((@list.List[TA], @list.List[TB])) raise {
-  let f : (@list.List[(TA, TB)]) -> (@list.List[TA], @list.List[TB]) raise = x66 => @lib.unzip(x66)
+  let f : (@list.List[(TA, TB)]) -> (@list.List[TA], @list.List[TB]) raise = x66 => x66.unzip()
   f(x)
 }
 
@@ -857,7 +857,7 @@ fn step_45() -> Unit {
       }, l)
       ((l1, z), (l2, z))
     })
-    let (racts, rrest) = @lib.unzip(sposs)
+    let (racts, rrest) = sposs.unzip()
     let acts = @lib.filter(fn(x82 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> Bool {
       let t_1 = x82
       !@list.List::is_empty(t_1.0)
@@ -1176,11 +1176,11 @@ pub fn imp_canon(x130 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
 fn step_48() -> Unit {
   list_mp_c.set(fn(x139 : @list.List[@kernel.Thm]) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x140 : @kernel.Thm) -> @kernel.Thm raise {
-      ((x137 : @list.List[@kernel.Thm], x138 : @kernel.Thm) => @lib.rev_itlist(fn(x135 : @kernel.Thm, x136 : @kernel.Thm) -> @kernel.Thm raise {
+      ((x137 : @list.List[@kernel.Thm], x138 : @kernel.Thm) => x137.fold(init=x138, fn(x136 : @kernel.Thm, x135 : @kernel.Thm) -> @kernel.Thm raise {
         let x = x135
         let y = x136
         @bool.mp(y, x)
-      }, x137, x138))(x139, x140)
+      }))(x139, x140)
     }
   })
 }
@@ -1612,7 +1612,7 @@ pub fn subst(x210 : @list.List[(@kernel.Thm, @kernel.Term)], x211 : @kernel.Term
   let thl = x210
   let pat = x211
   let th = x212
-  let (eqs, vs) = @lib.unzip(thl)
+  let (eqs, vs) = thl.unzip()
   let gvs = vs.map(fn(x215 : @kernel.Term) -> @kernel.Term {
     (fn(x213 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x213)
@@ -1621,11 +1621,11 @@ pub fn subst(x210 : @list.List[(@kernel.Thm, @kernel.Term)], x211 : @kernel.Term
     })(x215))
   })
   let gpat = @basics.subst(@lib.zip(gvs, vs), pat)
-  let (ls, rs) = @lib.unzip(eqs.map(fn(x217 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
+  let (ls, rs) = eqs.map(fn(x217 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
     @kernel.dest_eq((fn(x216 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x216)
     })(x217))
-  }))
+  }).unzip()
   let ths = @lib.zip(gvs, rs).map(fn(x219 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
     @kernel.assume_rule((fn(x218 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
       @basics.mk_eq(x218.0, x218.1)
@@ -1638,13 +1638,13 @@ pub fn subst(x210 : @list.List[(@kernel.Thm, @kernel.Term)], x211 : @kernel.Term
     @kernel.concl(x220)
   }), t221)
   let th4 = @kernel.inst_rule(@lib.zip(ls, gvs), th3)
-  @bool.mp(@lib.rev_itlist(fn(x224 : @kernel.Thm, x225 : @kernel.Thm) -> @kernel.Thm raise {
+  @bool.mp(eqs.fold(init=th4, fn(x225 : @kernel.Thm, x224 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x222 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       fn(x223 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.mp(x222, x223)
       }
     })(x225)(x224)
-  }, eqs, th4), th)
+  }), th)
 }
 
 ///|
@@ -1653,7 +1653,7 @@ pub fn subst_conv(x226 : @list.List[(@kernel.Thm, @kernel.Term)], x227 : @kernel
   let thvars = x226
   let template = x227
   let tm = x228
-  let (thms, vars) = @lib.unzip(thvars)
+  let (thms, vars) = thvars.unzip()
   let gvs = vars.map(fn(x231 : @kernel.Term) -> @kernel.Term {
     (fn(x229 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x229)
@@ -1877,9 +1877,9 @@ fn step_55() -> Unit raise {
         })(x328))
       }).prepend(truth)
       let t323 = @kernel.concl(th)
-      if @lib.exists(fn(x325 : @kernel.Term) -> Bool {
+      if t329.any(fn(x325 : @kernel.Term) -> Bool {
         ((x324 : @kernel.Term) => @basics.aconv(t323, x324))(x325)
-      }, t329) {
+      }) {
         @tactics.all_tac((asl, w))
       } else {
         raise Failure("DISCARD_TAC")
@@ -2138,9 +2138,9 @@ fn step_59() -> Unit {
       let args = @bool.conjuncts_rule(@bool.spec_all(th_2)).map(fn(x388 : @kernel.Thm) -> (Bool, @kernel.Thm) raise {
         not_elim(@bool.spec_all(x388))
       })
-      let imps = @lib.flat(args.map(fn(x391 : (Bool, @kernel.Thm)) -> @list.List[@kernel.Thm] raise {
+      let imps = args.map(fn(x391 : (Bool, @kernel.Thm)) -> @list.List[@kernel.Thm] raise {
         ((x389 : @list.List[@kernel.Thm]) => x389.map(@bool.gen_all))(((x390 : (Bool, @kernel.Thm)) => @lib.uncurry(canon, x390))(x391))
-      }))
+      }).flatten()
       @lib.check(fn(x394 : @list.List[@kernel.Thm]) -> Bool {
         (fn(x392 : Bool) -> Bool {
           !x392

@@ -3910,7 +3910,7 @@ fn step_33() -> Unit raise {
     ],
   ) -> (@list.List[@kernel.Thm], @kernel.Thm, @kernel.Thm) raise {
     let def = x366
-    let (newtys, rights) = @lib.unzip(def)
+    let (newtys, rights) = def.unzip()
     let tyargls = @lib.itlist(
       fn(
         x371 : @list.List[(String, @list.List[@kernel.HolType])],
@@ -4002,7 +4002,7 @@ fn step_33() -> Unit raise {
         let (cname, cargs) = x384
         let ttys = cargs.map(fn(x385 : @kernel.HolType) -> @kernel.HolType {
             let ty_1 = x385
-            if @lib.mem(ty_1, newtys) {
+            if newtys.contains(ty_1) {
               recty
             } else {
               ty_1
@@ -4172,7 +4172,7 @@ fn step_33() -> Unit raise {
           let arg = x416
           let argty = x417
           let sofar = x418
-          if @lib.mem(argty, newtys) {
+          if newtys.contains(argty) {
             sofar.prepend(
               @kernel.mk_comb(
                 @kernel.mk_var(@kernel.dest_vartype(argty), predty),
@@ -4261,10 +4261,7 @@ fn step_33() -> Unit raise {
       let useful = @lib.filter(
         fn(x435 : @kernel.Thm) -> Bool raise {
           let th_1 = x435
-          !@lib.mem(
-            @basics.strip_comb(@kernel.rand(@kernel.concl(th_1))).0,
-            dunnit,
-          )
+          !dunnit.contains(@basics.strip_comb(@kernel.rand(@kernel.concl(th_1))).0)
         },
         ths,
       )
@@ -4404,7 +4401,7 @@ fn step_33() -> Unit raise {
             e => raise e
           }
         }
-        let (newrights, newargs) = @lib.unzip(oldargs.map(modify_arg))
+        let (newrights, newargs) = oldargs.map(modify_arg).unzip()
         let retmk = @lib.assoc(cpred, consindex).0
         let defbod = @kernel.mk_comb(
           retmk,
@@ -4849,7 +4846,7 @@ fn step_33() -> Unit raise {
                   x631 : @kernel.Term,
                 ) -> ((@list.List[@kernel.Term]) -> Bool raise) {
                   fn(x632 : @list.List[@kernel.Term]) -> Bool {
-                    @lib.mem(x631, x632)
+                    x632.contains(x631)
                   }
                 })(x635)(t634)
               })(@equal.lhand(x636))
@@ -5004,7 +5001,7 @@ fn step_33() -> Unit raise {
             })(x667),
           )
         })
-      let indices = @lib.range(0L, (Int::to_int64(@lib.length(rargs_1)) - 1L)).map(sucivate)
+      let indices = @lib.range(0L, (Int::to_int64(rargs_1.length()) - 1L)).map(sucivate)
       let rindexed = indices.map((x669 : @kernel.Term) => {
           @lib.curry(
             fn(x668 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
@@ -5408,7 +5405,7 @@ fn[TB] pullback_induction_clause_l(
       if @basics.is_imp(bimp) {
         let (ant, con) = @basics.dest_imp(bimp)
         let ths_1 = @bool.conjuncts_rule(@kernel.assume_rule(ant)).map((x507 : @kernel.Thm) => @equal.conv_rule(@equal.beta_conv, x507))
-        let (tths, pths) = @lib.unzip(ths_1.map(@bool.conj_pair))
+        let (tths, pths) = ths_1.map(@bool.conj_pair).unzip()
         let t508 = @lib.end_itlist(@bool.conj, tths)
         let tth = @drule.match_mp(@bool.spec_all(rthm))(t508)
         let mths = tths.prepend(tth).map(iprule)
@@ -5471,7 +5468,7 @@ fn[TC] finish_induction_conclusion_l(
 ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
   let consindex_2 = x520
   let tybijpairs_1 = x521
-  let (tybij1, tybij2) = @lib.unzip(tybijpairs_1)
+  let (tybij1, tybij2) = tybijpairs_1.unzip()
   let t537 = @simp.gen_rewrite_rule(
     fn(
       x534 : (@kernel.Term) -> @kernel.Thm raise,
@@ -5610,7 +5607,7 @@ fn[TD] derive_induction_theorem_l(
           x560 : @kernel.Term,
         ) -> ((@list.List[@kernel.Term]) -> Bool raise) {
           fn(x561 : @list.List[@kernel.Term]) -> Bool {
-            @lib.mem(x560, x561)
+            x561.contains(x560)
           }
         })(x564)(t563)
       })(@equal.lhand(x565))
@@ -5681,7 +5678,7 @@ fn step_38() -> Unit raise {
   )
   fn mk_sum(x741 : @list.List[@kernel.HolType]) -> @kernel.HolType raise {
     let tys = x741
-    let k = Int::to_int64(@lib.length(tys))
+    let k = Int::to_int64(tys.length())
     if k == 1L {
       @lib.hd(tys)
     } else {
@@ -5815,7 +5812,7 @@ fn step_38() -> Unit raise {
     let th = x760
     let (_, ebod) = @basics.strip_forall(@kernel.concl(th))
     let (evs, bod_1) = @basics.strip_exists(ebod)
-    let n = Int::to_int64(@lib.length(evs))
+    let n = Int::to_int64(evs.length())
     if n == 1L {
       th
     } else {
@@ -5871,7 +5868,7 @@ fn step_38() -> Unit raise {
               (@kernel.mk_comb(outl_3, g), g)
             }
           })
-        let (args_p, args_p_p) = @lib.unzip(pargs)
+        let (args_p, args_p_p) = pargs.unzip()
         let inl_1 = @lib.assoc(@kernel.rator(l_1), inlalist)
         let rty = @lib.hd(@kernel.dest_type(@kernel.type_of(inl_1)).1)
         let nty = @lib.itlist(
@@ -6148,8 +6145,7 @@ fn step_43() -> Unit raise {
       let qth = depair(pth)
       let qtm = @kernel.concl(qth)
       let t817 = @kernel.refl(f)
-      let rth = @lib.rev_itlist(
-        fn(x815 : @kernel.Thm, x816 : @kernel.Thm) -> @kernel.Thm raise {
+      let rth = @bool.conjuncts_rule(@kernel.assume_rule(qtm)).fold(init=t817, fn(x816 : @kernel.Thm, x815 : @kernel.Thm) -> @kernel.Thm raise {
           (fn(
             x813 : @kernel.Thm,
           ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -6165,10 +6161,7 @@ fn step_43() -> Unit raise {
               })(x813, x814)
             }
           })(x816)(x815)
-        },
-        @bool.conjuncts_rule(@kernel.assume_rule(qtm)),
-        t817,
-      )
+        })
       let t818 = @bool.disch(qtm, rth)
       let tth = @bool.imp_antisym_rule(@bool.disch(atm, qth), t818)
       let uth = @bool.genl(args, @bool.genl(args_p, tth))
@@ -6236,7 +6229,7 @@ fn step_44() -> Unit raise {
     let ax = x834
     fn(x835 : @list.List[@kernel.Term]) -> @list.List[@kernel.Thm] raise {
       let pat = x835
-      let nums = @lib.range(0L, (Int::to_int64(@lib.length(pat)) - 1L)).map(@nums.mk_small_numeral)
+      let nums = @lib.range(0L, (Int::to_int64(pat.length()) - 1L)).map(@nums.mk_small_numeral)
       let fn_ = @basics.genvar(
         @kernel.mk_type(
           "fun",
@@ -6479,8 +6472,7 @@ fn step_45() -> Unit {
               })(x883),
             )
           })
-        let th1 = @lib.rev_itlist(
-          fn(x889 : @kernel.Thm, x890 : @kernel.Thm) -> @kernel.Thm raise {
+        let th1 = ths.fold(init=@kernel.refl(lf), fn(x890 : @kernel.Thm, x889 : @kernel.Thm) -> @kernel.Thm raise {
             (fn(
               x887 : @kernel.Thm,
             ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -6496,10 +6488,7 @@ fn step_45() -> Unit {
                 })(x887, x888)
               }
             })(x890)(x889)
-          },
-          ths,
-          @kernel.refl(lf),
-        )
+          })
         let t895 = @equal.sym(th1)
         @lib.itlist(
           fn(x891 : @kernel.Term, x892 : @kernel.Thm) -> @kernel.Thm raise {
@@ -6745,12 +6734,9 @@ pub fn[TA, TB] extend_rectype_net(
 ///|
 /// ind_types.ml:1035
 fn step_50() -> Unit raise {
-  @lib.do_list(
-    fn(x928 : (String, (Int64, @kernel.Thm, @kernel.Thm))) -> Unit raise {
+  @class.inductive_type_store().val.each(fn(x928 : (String, (Int64, @kernel.Thm, @kernel.Thm))) -> Unit raise {
       extend_rectype_net(x928.0, x928.1)
-    },
-    @class.inductive_type_store().val,
-  )
+    })
 }
 
 ///|
@@ -6923,8 +6909,7 @@ fn step_57() -> Unit raise {
       })
     @lib.assoc(cty, @lib.zip(itys, iths)) catch {
       Failure(_) =>
-        if !@lib.exists(
-            fn(x954 : @kernel.HolType) -> Bool raise {
+        if !itys.any(fn(x954 : @kernel.HolType) -> Bool raise {
               (fn(
                 x952 : @kernel.HolType,
               ) -> ((@kernel.HolType) -> Bool raise) {
@@ -6932,9 +6917,7 @@ fn step_57() -> Unit raise {
                   @basics.occurs_in(x952, x953)
                 }
               })(x954)(cty)
-            },
-            itys,
-          ) {
+            }) {
           @kernel.inst_type(@list.List([(cty, @kernel.aty)]), thm_store.get("ISO_REFL"))
         } else {
           let (tycon, isotys) = @kernel.dest_type(cty)
@@ -7364,8 +7347,7 @@ fn step_57() -> Unit raise {
               (inst0, inst1)
             }
           }
-          let (insts0, insts1) = @lib.unzip(
-            @lib.map2(
+          let (insts0, insts1) = @lib.map2(
               fn(
                 x1025 : @kernel.Term,
                 x1026 : @kernel.Term,
@@ -7375,8 +7357,7 @@ fn step_57() -> Unit raise {
               },
               lcjs0.concat(rcjs0),
               lcjs1.concat(rcjs1),
-            ),
-          )
+            ).unzip()
           let uth0 = @equal.beta_rule(@kernel.inst_rule(insts0, tth0))
           let uth1 = @equal.beta_rule(@kernel.inst_rule(insts1, tth1))
           let (efvs0, sth0_1) = de_existentialize_rule_1(uth0)
@@ -7409,7 +7390,7 @@ fn step_57() -> Unit raise {
           let cth1 = iso_expand_conv(ctm)
           let ctm1_1 = @kernel.rand(@kernel.concl(cth1))
           let cjs_1 = @basics.conjuncts(ctm1_1)
-          let eee = @lib.range(0L, (Int::to_int64(@lib.length(cjs_1)) - 1L)).map(fn(x1033 : Int64) -> Bool raise {
+          let eee = @lib.range(0L, (Int::to_int64(cjs_1.length()) - 1L)).map(fn(x1033 : Int64) -> Bool raise {
               let n_1 = x1033
               @lib.mod_int64(n_1, 2L) == 0L
             })
@@ -7584,13 +7565,10 @@ fn step_57() -> Unit raise {
       fn(x1062 : @kernel.Term) -> Bool raise {
         let t_4 = x1062
         let x_4 = @equal.lhs(t_4)
-        @lib.forall(
-          fn(x1063 : @kernel.Term) -> Bool raise {
+        hyps.all(fn(x1063 : @kernel.Term) -> Bool raise {
             let u = x1063
             !@basics.free_in(x_4, @kernel.rand(u))
-          },
-          hyps,
-        )
+          })
       },
       hyps,
     )
@@ -7852,8 +7830,7 @@ fn step_57() -> Unit raise {
   ) -> (Int64, @kernel.Thm, @kernel.Thm) raise {
     let def_1 = x1134
     let n_2 = Int::to_int64(
-      @lib.length(
-        @lib.itlist(
+      @lib.itlist(
           fn(
             x1137 : @list.List[String],
             x1138 : @list.List[String],
@@ -7891,8 +7868,7 @@ fn step_57() -> Unit raise {
               )
             }),
           @list.List([]),
-        ),
-      ),
+        ).length(),
     )
     let newtys = def_1.map(fn(
         x1144 : (
@@ -8078,13 +8054,10 @@ fn step_57() -> Unit raise {
       let ctylist = @lib.filter(
         fn(x1177 : @kernel.HolType) -> Bool {
           let ty_5 = x1177
-          @lib.exists(
-            fn(x1178 : @kernel.HolType) -> Bool {
+          isotys_1.any(fn(x1178 : @kernel.HolType) -> Bool {
               let t_7 = x1178
               @basics.occurs_in(t_7, ty_5)
-            },
-            isotys_1,
-          )
+            })
         },
         vtylist,
       )
@@ -8113,13 +8086,10 @@ fn step_57() -> Unit raise {
       let isoths_p = @lib.filter(
           fn(x1185 : @kernel.HolType) -> Bool {
             let ty_6 = x1185
-            @lib.exists(
-              fn(x1186 : @kernel.HolType) -> Bool {
+            isotys_1.any(fn(x1186 : @kernel.HolType) -> Bool {
                 let t_8 = x1186
                 @basics.occurs_in(t_8, ty_6)
-              },
-              isotys_1,
-            )
+              })
           },
           atylist,
         ).map((x1184 : @kernel.HolType) => lift_type_bijections(isoths, x1184))
@@ -8150,15 +8120,12 @@ fn step_57() -> Unit raise {
       let ncjs = @lib.filter(
         fn(x1191 : @kernel.Term) -> Bool raise {
           let t_9 = x1191
-          @lib.exists(
-            fn(x1192 : @kernel.Term) -> Bool {
+          @basics.strip_comb(
+              @kernel.rand(@equal.lhs(@basics.strip_forall(t_9).1)),
+            ).1.any(fn(x1192 : @kernel.Term) -> Bool {
               let v_2 = x1192
               !@kernel.is_var(v_2)
-            },
-            @basics.strip_comb(
-              @kernel.rand(@equal.lhs(@basics.strip_forall(t_9).1)),
-            ).1,
-          )
+            })
         },
         @basics.conjuncts(
           @basics.strip_exists(
@@ -8245,7 +8212,7 @@ fn step_57() -> Unit raise {
     let (p_2, ith0_2, rth0_2) = define_type_nested(def_3)
     let (avs_1, etm) = @basics.strip_forall(@kernel.concl(rth0_2))
     let allcls = @basics.conjuncts(@basics.strip_exists(etm).1)
-    let relcls = @lib.chop_list(@lib.length(truecons), allcls).0
+    let relcls = @lib.chop_list(truecons.length(), allcls).0
     let gencons = relcls.map(fn(x1211 : @kernel.Term) -> @kernel.Term raise {
         (fn(
           x1209 : (@list.List[@kernel.Term], @kernel.Term),
@@ -8306,12 +8273,9 @@ fn step_57() -> Unit raise {
       )
       ()
     }
-    @lib.do_list(
-      fn(x1216 : (String, (Int64, @kernel.Thm, @kernel.Thm))) -> Unit raise {
+    newentries.each(fn(x1216 : (String, (Int64, @kernel.Thm, @kernel.Thm))) -> Unit raise {
         extend_rectype_net(x1216.0, x1216.1)
-      },
-      newentries,
-    )
+      })
     (ith1_2, rth1_2)
   })
 }
@@ -8480,30 +8444,24 @@ pub fn define_type(x1217 : String) -> (@kernel.Thm, @kernel.Thm) raise {
           }),
         @list.List([]),
       )
-      let t1226 = Int::to_int64(@lib.length(newtypes))
-      if !(Int::to_int64(@lib.length(@lib.setify(newtypes))) == t1226) {
+      let t1226 = Int::to_int64(newtypes.length())
+      if !(Int::to_int64(@lib.setify(newtypes).length()) == t1226) {
         raise Failure("define_type: multiple definitions of a type")
       } else {
-        let t1227 = Int::to_int64(@lib.length(constructors))
-        if !(Int::to_int64(@lib.length(@lib.setify(constructors))) == t1227) {
+        let t1227 = Int::to_int64(constructors.length())
+        if !(Int::to_int64(@lib.setify(constructors).length()) == t1227) {
           raise Failure("define_type: multiple instances of a constructor")
-        } else if @lib.exists(
-            fn(x1229 : @kernel.HolType) -> Bool raise {
+        } else if newtypes.any(fn(x1229 : @kernel.HolType) -> Bool raise {
               ((x1228 : String) => @lib.can(@kernel.get_type_arity, x1228))(
                 @kernel.dest_vartype(x1229),
               )
-            },
-            newtypes,
-          ) {
+            }) {
           let t = @lib.find(
             (x1230 : String) => @lib.can(@kernel.get_type_arity, x1230),
             newtypes.map(@kernel.dest_vartype),
           )
           raise Failure("define_type: type :" + (t + " already defined"))
-        } else if @lib.exists(
-            (x1231 : String) => @lib.can(@kernel.get_const_type, x1231),
-            constructors,
-          ) {
+        } else if constructors.any((x1231 : String) => @lib.can(@kernel.get_const_type, x1231)) {
           let t_1 = @lib.find(
             (x1232 : String) => @lib.can(@kernel.get_const_type, x1232),
             constructors,
@@ -8701,8 +8659,8 @@ fn step_59() -> Unit raise {
           let tm_4 = x1260
           if @basics.is_eq(tm_4) {
             let (l, r) = @kernel.dest_eq(tm_4)
-            (@lib.mem(l, evs) && !@basics.free_in(l, r)) ||
-            (@lib.mem(r, evs) && !@basics.free_in(r, l))
+            (evs.contains(l) && !@basics.free_in(l, r)) ||
+            (evs.contains(r) && !@basics.free_in(r, l))
           } else {
             false
           }
@@ -8710,14 +8668,14 @@ fn step_59() -> Unit raise {
         eqs,
       )
       let (l_1, r_1) = @kernel.dest_eq(eq)
-      let v = if @lib.mem(l_1, evs) && !@basics.free_in(l_1, r_1) {
+      let v = if evs.contains(l_1) && !@basics.free_in(l_1, r_1) {
         l_1
       } else {
         r_1
       }
       let cjs_p = @lib.subtract(eqs, @list.List([eq])).prepend(eq)
-      let t1261 = (1L + Int::to_int64(@lib.index(v, @lib.rev(evs))))
-      let n = (Int::to_int64(@lib.length(evs)) - t1261)
+      let t1261 = (1L + Int::to_int64(@lib.index(v, evs.rev())))
+      let n = (Int::to_int64(evs.length()) - t1261)
       let th1 = @canon.conj_aci_rule(
         @basics.mk_eq(bod, @bool.list_mk_conj(cjs_p)),
       )
@@ -8951,13 +8909,7 @@ fn step_59() -> Unit raise {
       match_seqpattern_conv_triv,
     ),
   )
-  @lib.do_list(
-    fn(
-      x1304 : (String, (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)),
-    ) -> Unit raise {
-      @simp.extend_basic_convs(x1304.0, x1304.1)
-    },
-    @list.List([
+  @list.List([
       (
         "MATCH_SEQPATTERN_CONV",
         (
@@ -8968,8 +8920,11 @@ fn step_59() -> Unit raise {
       t1307,
       t1306,
       t1305,
-    ]),
-  )
+    ]).each(fn(
+      x1304 : (String, (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)),
+    ) -> Unit raise {
+      @simp.extend_basic_convs(x1304.0, x1304.1)
+    })
   let t1308 = @equal.orelsec(
     match_seqpattern_conv_gen, match_onepattern_conv_gen,
   )
@@ -9044,8 +8999,8 @@ fn step_60() -> Unit raise {
           let tm_2 = x1319
           if @basics.is_eq(tm_2) {
             let (l, r) = @kernel.dest_eq(tm_2)
-            (@lib.mem(l, avs) && !@basics.free_in(l, r)) ||
-            (@lib.mem(r, avs) && !@basics.free_in(r, l))
+            (avs.contains(l) && !@basics.free_in(l, r)) ||
+            (avs.contains(r) && !@basics.free_in(r, l))
           } else {
             false
           }
@@ -9053,14 +9008,14 @@ fn step_60() -> Unit raise {
         eqs,
       )
       let (l_1, r_1) = @kernel.dest_eq(eq)
-      let v = if @lib.mem(l_1, avs) && !@basics.free_in(l_1, r_1) {
+      let v = if avs.contains(l_1) && !@basics.free_in(l_1, r_1) {
         l_1
       } else {
         r_1
       }
       let cjs_p = @lib.subtract(eqs, @list.List([eq])).prepend(eq)
-      let t1320 = (1L + Int::to_int64(@lib.index(v, @lib.rev(avs))))
-      let n = (Int::to_int64(@lib.length(avs)) - t1320)
+      let t1320 = (1L + Int::to_int64(@lib.index(v, avs.rev())))
+      let n = (Int::to_int64(avs.length()) - t1320)
       let th1 = @canon.conj_aci_rule(
         @basics.mk_eq(ant, @bool.list_mk_conj(cjs_p)),
       )

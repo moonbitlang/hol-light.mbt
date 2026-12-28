@@ -105,11 +105,6 @@ pub fn[A] el(n : Int32, l : @list.List[A]) -> A raise {
 }
 
 ///|
-pub fn[A] rev(l : @list.List[A]) -> @list.List[A] {
-  l.rev()
-}
-
-///|
 /// `map2`: applies `f` from the head; fails on a length mismatch after
 /// processing the common prefix.
 pub fn[A, B, C] map2(
@@ -216,20 +211,6 @@ pub fn[A, B] itlist(
       }
       acc
     }
-  }
-}
-
-///|
-/// `rev_itlist f [x1; ...; xn] b = f xn (... (f x1 b))`.
-pub fn[A, B] rev_itlist(
-  f : (A, B) -> B raise?,
-  l : @list.List[A],
-  b : B,
-) -> B raise? {
-  for cur = l, acc = b; cur is More(x, tail=rest); {
-    continue rest, f(x, acc)
-  } nobreak {
-    acc
   }
 }
 
@@ -399,16 +380,6 @@ pub fn range(m : Int64, n : Int64) -> @list.List[Int64] {
 // ---------------------------------------------------------------------------
 
 ///|
-pub fn[A] forall(p : (A) -> Bool raise?, l : @list.List[A]) -> Bool raise? {
-  for cur = l; cur is More(x, tail=rest); cur = rest {
-    if !p(x) {
-      return false
-    }
-  }
-  true
-}
-
-///|
 pub fn[A, B] forall2(
   p : (A, B) -> Bool raise?,
   l1 : @list.List[A],
@@ -426,21 +397,6 @@ pub fn[A, B] forall2(
       _ => break false
     }
   }
-}
-
-///|
-pub fn[A] exists(p : (A) -> Bool raise?, l : @list.List[A]) -> Bool raise? {
-  for cur = l; cur is More(x, tail=rest); cur = rest {
-    if p(x) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-pub fn[A] length(l : @list.List[A]) -> Int32 {
-  l.length()
 }
 
 ///|
@@ -618,23 +574,6 @@ pub fn[A, B] tryfind(f : (A) -> B raise, l : @list.List[A]) -> B raise {
 }
 
 ///|
-pub fn[A] flat(l : @list.List[@list.List[A]]) -> @list.List[A] {
-  match l {
-    Empty => Default::default()
-    More(x, tail=Empty) => x
-    More(x1, tail=More(x2, tail=Empty)) => x1.concat(x2)
-    _ => {
-      let arr = l.to_array()
-      let mut acc = Default::default()
-      for i = arr.length() - 1; i >= 0; i = i - 1 {
-        acc = arr[i].concat(acc)
-      }
-      acc
-    }
-  }
-}
-
-///|
 /// `remove p l = (x, rest)`: the first element satisfying `p` and the list
 /// without it.
 pub fn[A] remove(
@@ -690,18 +629,8 @@ pub fn[A : Eq] index(x : A, l : @list.List[A]) -> Int32 raise {
 // ---------------------------------------------------------------------------
 
 ///|
-pub fn[A : Eq] mem(x : A, l : @list.List[A]) -> Bool {
-  for cur = l; cur is More(h, tail=rest); cur = rest {
-    if x == h {
-      return true
-    }
-  }
-  false
-}
-
-///|
 pub fn[A : Eq] insert(x : A, l : @list.List[A]) -> @list.List[A] {
-  if mem(x, l) {
+  if l.contains(x) {
     l
   } else {
     @list.cons(x, l)
@@ -724,7 +653,7 @@ pub fn[A : Eq] intersect(
   l1 : @list.List[A],
   l2 : @list.List[A],
 ) -> @list.List[A] {
-  filter(x => mem(x, l2), l1)
+  filter(x => l2.contains(x), l1)
 }
 
 ///|
@@ -732,12 +661,12 @@ pub fn[A : Eq] subtract(
   l1 : @list.List[A],
   l2 : @list.List[A],
 ) -> @list.List[A] {
-  filter(x => !mem(x, l2), l1)
+  filter(x => !l2.contains(x), l1)
 }
 
 ///|
 pub fn[A : Eq] subset(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
-  forall(t => mem(t, l2), l1)
+  l1.all(t => l2.contains(t))
 }
 
 ///|
@@ -819,24 +748,6 @@ pub fn[A, B] zip(
 }
 
 ///|
-pub fn[A, B] unzip(l : @list.List[(A, B)]) -> (@list.List[A], @list.List[B]) {
-  match l {
-    Empty => (Default::default(), Default::default())
-    More(p, tail=Empty) => (@list.singleton(p.0), @list.singleton(p.1))
-    _ => {
-      let arr = l.to_array()
-      let mut xs = Default::default()
-      let mut ys = Default::default()
-      for i = arr.length() - 1; i >= 0; i = i - 1 {
-        xs = @list.cons(arr[i].0, xs)
-        ys = @list.cons(arr[i].1, ys)
-      }
-      (xs, ys)
-    }
-  }
-}
-
-///|
 /// Share out `all` according to the lengths of the lists in `pat`.
 pub fn[A, B] shareout(
   pat : @list.List[@list.List[A]],
@@ -849,13 +760,6 @@ pub fn[A, B] shareout(
     continue t, r
   }
   prepend_array(out, Default::default())
-}
-
-///|
-pub fn[A] do_list(f : (A) -> Unit raise?, l : @list.List[A]) -> Unit raise? {
-  for cur = l; cur is More(x, tail=rest); cur = rest {
-    f(x)
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -1415,30 +1319,6 @@ pub fn[A : Eq, B] list_assoc(a : A, l : @list.List[(A, B)]) -> B raise {
 }
 
 ///|
-/// `List.fold_left f acc l`
-pub fn[A, B] fold_left(
-  f : (A, B) -> A raise?,
-  acc : A,
-  l : @list.List[B],
-) -> A raise? {
-  for cur = l, acc = acc; cur is More(x, tail=t); {
-    continue t, f(acc, x)
-  } nobreak {
-    acc
-  }
-}
-
-///|
-/// `List.rev_append l1 l2`
-pub fn[A] rev_append(l1 : @list.List[A], l2 : @list.List[A]) -> @list.List[A] {
-  for cur = l1, acc = l2; cur is More(x, tail=rest); {
-    continue rest, @list.cons(x, acc)
-  } nobreak {
-    acc
-  }
-}
-
-///|
 /// `List.sort` / `List.stable_sort`: OCaml 4.14's merge sort, so the
 /// comparison is called on the same pairs in the same order.
 pub fn[A] list_sort(
@@ -1462,8 +1342,8 @@ fn[A] sort_rev_merge(
 ) -> @list.List[A] raise? {
   for l1 = l1, l2 = l2, accu = accu {
     match (l1, l2) {
-      (Empty, l2) => break rev_append(l2, accu)
-      (l1, Empty) => break rev_append(l1, accu)
+      (Empty, l2) => break l2.rev_concat(accu)
+      (l1, Empty) => break l1.rev_concat(accu)
       (More(h1, tail=t1), More(h2, tail=t2)) =>
         if cmp(h1, h2) <= 0 {
           continue t1, l2, accu.prepend(h1)
@@ -1483,8 +1363,8 @@ fn[A] sort_rev_merge_rev(
 ) -> @list.List[A] raise? {
   for l1 = l1, l2 = l2, accu = accu {
     match (l1, l2) {
-      (Empty, l2) => break rev_append(l2, accu)
-      (l1, Empty) => break rev_append(l1, accu)
+      (Empty, l2) => break l2.rev_concat(accu)
+      (l1, Empty) => break l1.rev_concat(accu)
       (More(h1, tail=t1), More(h2, tail=t2)) =>
         if cmp(h1, h2) > 0 {
           continue t1, l2, accu.prepend(h1)
@@ -1585,19 +1465,6 @@ fn[A] sort_run_rev(
 }
 
 ///|
-/// `List.rev_map f l` (applies `f` from the head).
-pub fn[A, B] list_rev_map(
-  f : (A) -> B raise?,
-  l : @list.List[A],
-) -> @list.List[B] raise? {
-  for cur = l, acc = Default::default(); cur is More(x, tail=rest); {
-    continue rest, @list.cons(f(x), acc)
-  } nobreak {
-    acc
-  }
-}
-
-///|
 /// `List.nth l n`: fails with `nth` when too short; a negative index is
 /// `Invalid_argument "List.nth"` in OCaml (here a failure with that text).
 pub fn[A] list_nth(l : @list.List[A], n : Int32) -> A raise {
@@ -1611,32 +1478,6 @@ pub fn[A] list_nth(l : @list.List[A], n : Int32) -> A raise {
     continue t, i - 1
   }
   raise Failure("nth")
-}
-
-///|
-/// `List.mapi f l`
-pub fn[A, B] list_mapi(
-  f : (Int32, A) -> B raise?,
-  l : @list.List[A],
-) -> @list.List[B] raise? {
-  let out = []
-  for cur = l, i = 0; cur is More(x, tail=rest); {
-    out.push(f(i, x))
-    continue rest, i + 1
-  }
-  @list.List(out)
-}
-
-///|
-/// `List.iteri f l`
-pub fn[A] list_iteri(
-  f : (Int32, A) -> Unit raise?,
-  l : @list.List[A],
-) -> Unit raise? {
-  for cur = l, i = 0; cur is More(x, tail=rest); {
-    f(i, x)
-    continue rest, i + 1
-  }
 }
 
 ///|
@@ -1679,20 +1520,6 @@ pub fn[A : Eq, B] list_remove_assoc(
 }
 
 ///|
-/// `List.split l`
-pub fn[A, B] list_split(
-  l : @list.List[(A, B)],
-) -> (@list.List[A], @list.List[B]) {
-  (l.map(p => p.0), l.map(p => p.1))
-}
-
-///|
-/// `List.append l1 l2` (`l1 @ l2`)
-pub fn[A] list_append(l1 : @list.List[A], l2 : @list.List[A]) -> @list.List[A] {
-  l1.concat(l2)
-}
-
-///|
 /// `List.for_all2 p l1 l2`
 pub fn[A, B] list_for_all2(
   p : (A, B) -> Bool raise?,
@@ -1711,21 +1538,6 @@ pub fn[A, B] list_for_all2(
       _ => raise @num.InvalidArgument("List.for_all2")
     }
   }
-}
-
-///|
-/// `List.filter p l` (Stdlib order: the predicate runs head to tail).
-pub fn[A] list_filter(
-  p : (A) -> Bool raise?,
-  l : @list.List[A],
-) -> @list.List[A] raise? {
-  let acc = []
-  for cur = l; cur is More(x, tail=rest); cur = rest {
-    if p(x) {
-      acc.push(x)
-    }
-  }
-  @list.List(acc)
 }
 
 ///|

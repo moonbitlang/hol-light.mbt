@@ -54,9 +54,9 @@ fn step_7() -> Unit raise {
   let t5 = ("neg", @term_syntax.parse_term("(poly_neg : (List[Complex]) -> List[Complex])"))
   let t6 = ("##", @term_syntax.parse_term("(poly_cmul : (Complex, List[Complex]) -> List[Complex])"))
   let t7 = ("**", @term_syntax.parse_term("(poly_mul : (List[Complex], List[Complex]) -> List[Complex])"))
-  @lib.do_list(fn(x1 : (String, @kernel.Term)) -> Unit raise {
+  @list.List([("++", @term_syntax.parse_term("(poly_add : (List[Complex], List[Complex]) -> List[Complex])")), t7, t6, t5, t4, t3, t2]).each(fn(x1 : (String, @kernel.Term)) -> Unit raise {
     @preterm.override_interface(x1.0, x1.1)
-  }, @list.List([("++", @term_syntax.parse_term("(poly_add : (List[Complex], List[Complex]) -> List[Complex])")), t7, t6, t5, t4, t3, t2]))
+  })
 }
 
 ///|

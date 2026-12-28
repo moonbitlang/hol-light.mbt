@@ -1613,13 +1613,13 @@ pub fn specl_rule(x684 : @list.List[@kernel.Term], x685 : @kernel.Thm) -> @kerne
   let t688 = @kernel.rand(@kernel.concl(th))
   let t686 = @term_syntax.parse_term("op_bang_bang")
   let avs = @lib.striplist((x687 : @kernel.Term) => @basics.dest_binop(t686, x687), t688)
-  let vs = @lib.chop_list(@lib.length(tms), avs).0
+  let vs = @lib.chop_list(tms.length(), avs).0
   let ilist = @lib.map2(fn(x689 : @kernel.Term, x690 : @kernel.Term) -> (@kernel.Term, Int64) raise {
     let t = x689
     let v = x690
     (t, @nums.dest_small_numeral(v))
   }, tms, vs)
-  instantiate_rule(ilist, @lib.funpow(@lib.length(vs), spec_var_rule, th))
+  instantiate_rule(ilist, @lib.funpow(vs.length(), spec_var_rule, th))
 }
 
 ///|

@@ -92,7 +92,7 @@ fn test_binary_l(test_vector : (@kernel.Term) -> ((String, @kernel.HolType), Int
     let (lhs, rhs) = @kernel.dest_comb(tm_2)
     let (op, lhs_1) = @kernel.dest_comb(lhs)
     let (c, _) = @kernel.dest_const(op)
-    if @lib.mem(c, bin_ops) {
+    if bin_ops.contains(c) {
       (test_(lhs_1) && test_(rhs))
     } else {
       false
@@ -110,7 +110,7 @@ fn test_unary_l(test_vector : (@kernel.Term) -> ((String, @kernel.HolType), Int6
   try {
     let (lhs_2, rhs_1) = @kernel.dest_comb(tm_3)
     let (c_1, _) = @kernel.dest_const(lhs_2)
-    if @lib.mem(c_1, unary_ops) {
+    if unary_ops.contains(c_1) {
       test_(rhs_1)
     } else {
       false
@@ -876,7 +876,7 @@ pub fn mk_float_domain(x237 : Int64, x238 : (@kernel.Term, @kernel.Term)) -> ((@
   let (xx_tm, zz_tm) = x238
   let xx_list = @basics.dest_list(xx_tm)
   let zz_list = @basics.dest_list(zz_tm)
-  let n = Int::to_int64(@lib.length(xx_list))
+  let n = Int::to_int64(xx_list.length())
   let get_intervals : (@list.List[@kernel.Term]) -> @list.List[@kernel.Thm] raise = fn(x239 : @list.List[@kernel.Term]) -> @list.List[@kernel.Thm] raise {
     let tms = x239
     let i_funs = tms.map(@eval_interval.build_interval_fun)
@@ -943,10 +943,10 @@ fn step_5() -> Unit raise {
       let th2 = @kernel.trans(th0, th1)
       let ineqs = @lib.striplist(@basics.dest_disj, @kernel.rand(@kernel.concl(th2)))
       let le_flags = ineqs.map((x268 : @kernel.Term) => @lib.can((x267 : @kernel.Term) => @basics.dest_binop(@misc_vars.le_op_real(), x267), x268))
-      if @lib.exists(fn(x269 : Bool) -> Bool {
+      if le_flags.any(fn(x269 : Bool) -> Bool {
         x269
-      }, le_flags) {
-        let (q_le_tms, q_lt_tms) = @lib.unzip(@lib.map2(fn(x270 : Int64, x271 : Bool) -> (@kernel.Term, @kernel.Term) raise {
+      }) {
+        let (q_le_tms, q_lt_tms) = @lib.map2(fn(x270 : Int64, x271 : Bool) -> (@kernel.Term, @kernel.Term) raise {
           let i = x270
           let b = x271
           let var_ = @kernel.mk_var(("Q" + Int64::to_string(i)), @misc_vars.real_ty())
@@ -957,7 +957,7 @@ fn step_5() -> Unit raise {
           } else {
             @misc_vars.lt_op_real()
           }, var_, t272), t273)
-        }, @lib.range(1L, Int::to_int64(@lib.length(le_flags))), le_flags))
+        }, @lib.range(1L, Int::to_int64(le_flags.length())), le_flags).unzip()
         let qs_le = @lib.end_itlist((x275 : @kernel.Term, x276 : @kernel.Term) => @lib.curry(fn(x274 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
           @bool.mk_disj(x274.0, x274.1)
         }, x275, x276), q_le_tms)
@@ -998,7 +998,7 @@ fn step_6() -> Unit raise {
       })(x284)
       @lib.int64_to_int(s286(x285))
     }, @kernel.frees(expr_tm))
-    let n = Int::to_int64(@lib.length(vars))
+    let n = Int::to_int64(vars.length())
     let x_var = @kernel.mk_var("x", @lib.array_get(@m_taylor.n_vector_type_array(), @lib.int64_to_int(if (n == 0L) {
       1L
     } else {
@@ -1043,7 +1043,7 @@ fn step_7() -> Unit raise {
     }, @lib.unions(expr_tms.map(fn(x295 : @kernel.Term) -> @list.List[@kernel.Term] {
       @kernel.frees(x295)
     })))
-    let n = Int::to_int64(@lib.length(vars))
+    let n = Int::to_int64(vars.length())
     let x_var = @kernel.mk_var("x", @lib.array_get(@m_taylor.n_vector_type_array(), @lib.int64_to_int(if (n == 0L) {
       1L
     } else {
@@ -1167,11 +1167,11 @@ pub fn dest_ineq(x312 : @kernel.Term) -> ((@kernel.Term, @list.List[String], (@k
         e => raise e
       }
     })
-    let (names, bounds0) = @lib.unzip(ineqs.val)
-    let (lo, hi) = @lib.unzip(bounds0.map(fn(x320 : Ref[(@kernel.Term, @kernel.Term)]) -> (@kernel.Term, @kernel.Term) {
+    let (names, bounds0) = ineqs.val.unzip()
+    let (lo, hi) = bounds0.map(fn(x320 : Ref[(@kernel.Term, @kernel.Term)]) -> (@kernel.Term, @kernel.Term) {
       let r = x320
       r.val
-    }))
+    }).unzip()
     let test_bounds : (@list.List[@kernel.Term]) -> ((String) -> Unit raise) raise = fn(x321 : @list.List[@kernel.Term]) -> ((String) -> Unit raise) {
       let bounds = x321
       fn(x322 : String) -> Unit raise {
@@ -1273,7 +1273,7 @@ pub fn verify_ineq0(x340 : VerificationParameters, x341 : Bool, x342 : Int64, x3
       let list = x352
       list.prepend(@lib.assoc(name, bounds0))
     }, vars, @list.List([]))
-    let (xx, zz) = @lib.unzip(bounds)
+    let (xx, zz) = bounds.unzip()
     let t353 = @misc_vars.mk_real_list(zz)
     let (xx_1, zz_1) = (@misc_vars.mk_real_list(xx), t353)
     let (domain_sub_th, (xx1, zz1)) = mk_float_domain(pp, (xx_1, zz_1))
@@ -1449,7 +1449,7 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
   let ineq_tms = @lib.striplist(@basics.dest_disj, @equal.lhand((fn(x385 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x385)
   })(imp_th1)))
-  if (Int::to_int64(@lib.length(ineq_tms)) == 1L) {
+  if (Int::to_int64(ineq_tms.length()) == 1L) {
     verify_ineq0(params0, norm_flag, pp, ineq_tm, var_names, (lo_tm, hi_tm), rewrite_thms)
   } else {
     let ineq_tms1 = ineq_tms.map(@equal.lhand)
@@ -1467,7 +1467,7 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
       let list = x389
       list.prepend(@lib.assoc(name, bounds0))
     }, vars, @list.List([]))
-    let (xx, zz) = @lib.unzip(bounds)
+    let (xx, zz) = bounds.unzip()
     let t390 = @misc_vars.mk_real_list(zz)
     let (xx_1, zz_1) = (@misc_vars.mk_real_list(xx), t390)
     let (domain_sub_th, (xx1, zz1)) = mk_float_domain(pp, (xx_1, zz_1))
@@ -1500,7 +1500,7 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
       true
     }
     let params = Ref::{ val: VerificationParameters::{ ..params0, allow_derivatives: false, convex_flag: false, mono_pass_flag: false } }
-    let (eval_fs_list, ti_list) = @lib.unzip(fun_tms.map(mk_verification_functions(params)(pp)))
+    let (eval_fs_list, ti_list) = fun_tms.map(mk_verification_functions(params)(pp)).unzip()
     let _ = if (@verifier_options.info_print_level().val < 1L) {
       true
     } else {

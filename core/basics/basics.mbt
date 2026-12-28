@@ -122,7 +122,7 @@ pub fn body(tm : Term) -> Term raise {
 
 ///|
 pub fn list_mk_comb(h : Term, t : List[Term]) -> Term raise {
-  @lib.rev_itlist((a, f) => @kernel.mk_comb(f, a), t, h)
+  t.fold(init=h, (f, a) => @kernel.mk_comb(f, a))
 }
 
 ///|
@@ -252,7 +252,7 @@ pub fn subst(ilist : List[(Term, Term)], tm : Term) -> Term raise {
   if theta.is_empty() {
     return tm
   }
-  let (ts, xs) = @lib.unzip(theta)
+  let (ts, xs) = theta.unzip()
   let gs = variants(variables(tm), xs.map(x => genvar(@kernel.type_of(x))))
   let tm1 = ssubst(@lib.zip(gs, xs), tm)
   if physical_equal(tm1, tm) {
@@ -766,7 +766,7 @@ pub fn is_let(tm : Term) -> Bool {
 
 ///|
 pub fn mk_let(assigs : List[(Term, Term)], bod : Term) -> Term raise {
-  let (lefts, rights) = @lib.unzip(assigs)
+  let (lefts, rights) = assigs.unzip()
   let lend = @kernel.mk_comb(
     @kernel.mk_const(
       "LET_END",

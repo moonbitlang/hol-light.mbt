@@ -691,7 +691,7 @@ pub fn spec(x81 : String, x82 : @kernel.Thm) -> @kernel.Thm raise {
 pub fn specl(x88 : @list.List[String], x89 : @kernel.Thm) -> @kernel.Thm raise {
   let tms = x88
   let th = x89
-  @lib.rev_itlist(spec, tms, th) catch {
+  tms.fold(init=th, (acc, x) => spec(x, acc)) catch {
     Failure(_) => raise Failure("SPECL")
     e => raise e
   }

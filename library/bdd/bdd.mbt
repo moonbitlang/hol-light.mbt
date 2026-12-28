@@ -763,8 +763,7 @@ fn bdd_and_1_l(
             pth5,
           )
           let lis = @list.List([thl, thr, thc, thy, thn])
-          let xth = @lib.rev_itlist(
-            fn(x63 : @kernel.Thm, x64 : @kernel.Thm) -> @kernel.Thm raise {
+          let xth = lis.fold(init=ith, fn(x64 : @kernel.Thm, x63 : @kernel.Thm) -> @kernel.Thm raise {
               (fn(
                 x61 : @kernel.Thm,
               ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -772,10 +771,7 @@ fn bdd_and_1_l(
                   @bool.mp(x61, x62)
                 }
               })(x64)(x63)
-            },
-            lis,
-            ith,
-          )
+            })
           let t65 = Int64::abs(r_1)
           (c, xth, @list.List([Int64::abs(l_1), t65, jc]), @list.List([jy, jn]))
         } else if lv > rv {
@@ -818,8 +814,7 @@ fn bdd_and_1_l(
             pth6,
           )
           let lis_1 = @list.List([thl_1, thc_1, thy_1, thn_1])
-          let xth_1 = @lib.rev_itlist(
-            fn(x74 : @kernel.Thm, x75 : @kernel.Thm) -> @kernel.Thm raise {
+          let xth_1 = lis_1.fold(init=ith_1, fn(x75 : @kernel.Thm, x74 : @kernel.Thm) -> @kernel.Thm raise {
               (fn(
                 x72 : @kernel.Thm,
               ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -827,10 +822,7 @@ fn bdd_and_1_l(
                   @bool.mp(x72, x73)
                 }
               })(x75)(x74)
-            },
-            lis_1,
-            ith_1,
-          )
+            })
           (
             c_1,
             xth_1,
@@ -877,8 +869,7 @@ fn bdd_and_1_l(
             pth7,
           )
           let lis_2 = @list.List([thr_1, thc_2, thy_2, thn_2])
-          let xth_2 = @lib.rev_itlist(
-            fn(x84 : @kernel.Thm, x85 : @kernel.Thm) -> @kernel.Thm raise {
+          let xth_2 = lis_2.fold(init=ith_2, fn(x85 : @kernel.Thm, x84 : @kernel.Thm) -> @kernel.Thm raise {
               (fn(
                 x82 : @kernel.Thm,
               ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -886,10 +877,7 @@ fn bdd_and_1_l(
                   @bool.mp(x82, x83)
                 }
               })(x85)(x84)
-            },
-            lis_2,
-            ith_2,
-          )
+            })
           (
             c_2,
             xth_2,
@@ -1805,7 +1793,7 @@ pub fn[TA, TB, TC, TD, TE, TF] bdd_stats(
 /// `BDD_TAUT`
 pub fn bdd_taut(x164 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x164
-  let vt = mk_vtable(Int::to_int64(@lib.length(@basics.atoms(tm))))
+  let vt = mk_vtable(Int::to_int64(@basics.atoms(tm).length()))
   let ut = mk_utable(())
   let ct = mk_ctable(())
   let b = bdd_of_term(@lib.undefined(), (vt, ut, ct), tm)
@@ -1897,12 +1885,9 @@ fn step_16() -> Unit {
       More(tm_4, tail=otms) => {
         let t181 = oks.prepend(@kernel.rand(tm_4))
         let t178 = @equal.lhs(tm_4)
-        !@lib.exists(
-          fn(x180 : @kernel.Term) -> Bool {
+        !t181.any(fn(x180 : @kernel.Term) -> Bool {
             ((x179 : @kernel.Term) => @basics.free_in(t178, x179))(x180)
-          },
-          t181,
-        ) &&
+          }) &&
         acyclic(oks.prepend(tm_4), otms)
       }
     }
@@ -1918,7 +1903,7 @@ fn step_16() -> Unit {
           )
         })(@kernel.assume_rule(x185))
       })
-    @lib.forall(valid_definition, tms_1) && acyclic(@list.List([]), tms_1)
+    tms_1.all(valid_definition) && acyclic(@list.List([]), tms_1)
   }
   bdd_deftaut_c.set(fn(
     x186 : @list.List[@kernel.Term],
@@ -1927,24 +1912,21 @@ fn step_16() -> Unit {
     fn(x187 : @kernel.Term) -> @kernel.Thm raise {
       let tm_6 = x187
       let vars = ivars.concat(@lib.subtract(@basics.atoms(tm_6), ivars))
-      let vt = mk_vtable(Int::to_int64(@lib.length(vars)))
+      let vt = mk_vtable(Int::to_int64(vars.length()))
       let ut = mk_utable(())
       let ct = mk_ctable(())
       let t189 = bdd_var((vt, ut, ct))
-      let _ = @lib.do_list(
-        fn(x190 : @kernel.Term) -> Unit raise {
+      let _ = ivars.each(fn(x190 : @kernel.Term) -> Unit raise {
           (fn(x188 : (Int64, @kernel.Thm)) -> Unit { ignore(x188) })(
             t189(x190),
           )
-        },
-        ivars,
-      )
+        })
       if @basics.is_imp(tm_6) && valid_definitions(@equal.lhand(tm_6)) {
         let ths_1 = @bool.conjuncts_rule(@kernel.assume_rule(@equal.lhand(tm_6))).map(adjust_def)
         let defs_1 = bdd_of_defs(@lib.undefined(), (vt, ut, ct), ths_1)
         let b = bdd_of_term(defs_1, (vt, ut, ct), @kernel.rand(tm_6))
         let _ = bdd_stats(
-          Int::to_int64(@lib.length(@lib.dom(defs_1))),
+          Int::to_int64(@lib.dom(defs_1).length()),
           (vt, ct, ut),
         )
         let t191 = @bool.eqt_elim(b.1)

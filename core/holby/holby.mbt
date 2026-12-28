@@ -104,7 +104,7 @@ fn step_1() -> Unit raise {
       let splat = x65
       let tosplit = x66
       match tosplit {
-        Empty => prover(@lib.rev(splat))
+        Empty => prover(splat.rev())
         More(th_6, tail=oths_5) => {
           let funs = careful_lookup(@kernel.concl(th_6), enet)
           if @list.List::is_empty(funs) {
@@ -217,7 +217,7 @@ fn step_2() -> Unit raise {
       let splat_7 = x134
       let tosplit = x135
       match tosplit {
-        Empty => prover(@lib.rev(splat_7))
+        Empty => prover(splat_7.rev())
         More(th_9, tail=oths_7) => {
           let funs = careful_lookup(@kernel.concl(th_9), enet)
           if @list.List::is_empty(funs) {
@@ -374,13 +374,13 @@ fn step_4() -> Unit raise {
     let th_n = @lib.find(fn(x158 : @kernel.Thm) -> Bool raise {
       let thn = x158
       let tm = @kernel.rand(@kernel.concl(thn))
-      @lib.exists(fn(x162 : @kernel.Thm) -> Bool {
+      ths_p.any(fn(x162 : @kernel.Thm) -> Bool {
         (fn(x160 : @kernel.Term) -> Bool {
           ((x159 : @kernel.Term) => @basics.aconv(tm, x159))(x160)
         })((fn(x161 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x161)
         })(x162))
-      }, ths_p)
+      })
     }, ths_n)
     let tm_1 = @kernel.rand(@kernel.concl(th_n))
     let th_p = @lib.find(fn(x166 : @kernel.Thm) -> Bool {
@@ -627,8 +627,8 @@ pub fn equate(x206 : Lazyeq, x207 : Termequivalence) -> Termequivalence raise {
       Termequivalence::Equivalence(if (a_p == b_p) {
         f
       } else {
-        let t208 = Int::to_int64(@lib.length(nb))
-        if (Int::to_int64(@lib.length(na)) <= t208) {
+        let t208 = Int::to_int64(nb.length())
+        if (Int::to_int64(na.length()) <= t208) {
           let th_p = trans_p(trans_p(sym_p(ath))(th))(bth)
           let t209 = @lib.update(b_p, Termnode::Terminal(b_p, na.concat(nb)), f)
           @lib.update(a_p, Termnode::Nonterminal(th_p), t209)
@@ -737,7 +737,7 @@ pub fn emerge(x220 : Lazyeq, x221 : (Termequivalence, @lib.Func[@kernel.Term, @l
 pub fn supersubterms(x226 : @list.List[@kernel.Term], x227 : @kernel.Term) -> @list.List[@kernel.Term] raise {
   let tms = x226
   let tm = x227
-  let (ltms, tms_p) = if @lib.mem(tm, tms) {
+  let (ltms, tms_p) = if tms.contains(tm) {
     (@list.List([tm]), @lib.filter(fn(x228 : @kernel.Term) -> Bool {
       let t = x228
       (t != tm)
@@ -1067,7 +1067,7 @@ pub fn term_fmatch(x303 : @list.List[@kernel.Term], x304 : @kernel.Term, x305 : 
   let vtm = x304
   let ctm = x305
   let env = x306
-  if @lib.mem(vtm, vars) {
+  if vars.contains(vtm) {
     if @lib.can((x307 : @list.List[(@kernel.Term, @kernel.Term)]) => @lib.rev_assoc(vtm, x307), env) {
       term_fmatch(vars, @lib.rev_assoc(vtm, env), ctm, env)
     } else {
@@ -1108,10 +1108,10 @@ pub fn[TA : Compare, TB : Compare] check_consistency(x308 : @list.List[(TA, TB)]
   let env = x308
   match env {
     Empty => true
-    More((c, v), tail=es) => @lib.forall(fn(x309 : (TA, TB)) -> Bool {
+    More((c, v), tail=es) => es.all(fn(x309 : (TA, TB)) -> Bool {
       let (c_p, v_p) = x309
       ((v_p != v) || (c_p == c))
-    }, es)
+    })
   }
 }
 
@@ -1288,8 +1288,8 @@ pub fn disequalities(x350 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] 
       if (if (f1 != f2) {
         true
       } else {
-        let t351 = Int::to_int64(@lib.length(args2))
-        (Int::to_int64(@lib.length(args1)) != t351)
+        let t351 = Int::to_int64(args2.length())
+        (Int::to_int64(args1.length()) != t351)
       }) {
         let t352 = disequalities(oths)
         (t352.prepend(@equal.gsym(th))).prepend(th)
@@ -1299,7 +1299,7 @@ pub fn disequalities(x350 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] 
           let (a1, a2) = x353
           (a1 != a2)
         }, zargs)
-        if (Int::to_int64(@lib.length(diffs)) != 1L) {
+        if (Int::to_int64(diffs.length()) != 1L) {
           let t354 = disequalities(oths)
           (t354.prepend(@equal.gsym(th))).prepend(th)
         } else {
@@ -1311,11 +1311,11 @@ pub fn disequalities(x350 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] 
               @kernel.assume_rule(@basics.mk_eq(a1_1, a2_1))
             }
           })
-          let th1 = @lib.rev_itlist(fn(x356 : @kernel.Thm, x357 : @kernel.Thm) -> @kernel.Thm raise {
+          let th1 = eths.fold(init=@kernel.refl(f1), fn(x357 : @kernel.Thm, x356 : @kernel.Thm) -> @kernel.Thm raise {
             let x = x356
             let y = x357
             @kernel.mk_comb_rule(y, x)
-          }, eths, @kernel.refl(f1))
+          })
           let t359 = @bool.disch_all(th1)
           let th2 = @bool.mp(@simp.gen_rewrite_rule(fn(x358 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
             x358
@@ -1341,8 +1341,8 @@ pub fn atominequalities(x361 : @kernel.Thm, x362 : @kernel.Thm) -> @list.List[@k
   if (if (f1 != f2) {
     true
   } else {
-    let t363 = Int::to_int64(@lib.length(args2))
-    (Int::to_int64(@lib.length(args1)) != t363)
+    let t363 = Int::to_int64(args2.length())
+    (Int::to_int64(args1.length()) != t363)
   }) {
     @list.List([])
   } else {
@@ -1351,7 +1351,7 @@ pub fn atominequalities(x361 : @kernel.Thm, x362 : @kernel.Thm) -> @list.List[@k
       let (a1, a2) = x364
       (a1 != a2)
     }, zargs)
-    if (Int::to_int64(@lib.length(diffs)) != 1L) {
+    if (Int::to_int64(diffs.length()) != 1L) {
       @list.List([])
     } else {
       let eths = zargs.map(fn(x365 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
@@ -1362,11 +1362,11 @@ pub fn atominequalities(x361 : @kernel.Thm, x362 : @kernel.Thm) -> @list.List[@k
           @kernel.assume_rule(@basics.mk_eq(a1_1, a2_1))
         }
       })
-      let th3 = @lib.rev_itlist(fn(x366 : @kernel.Thm, x367 : @kernel.Thm) -> @kernel.Thm raise {
+      let th3 = eths.fold(init=@kernel.refl(f1), fn(x367 : @kernel.Thm, x366 : @kernel.Thm) -> @kernel.Thm raise {
         let x = x366
         let y = x367
         @kernel.mk_comb_rule(y, x)
-      }, eths, @kernel.refl(f1))
+      })
       let th4 = @kernel.eq_mp(@kernel.trans(th3, @bool.eqf_intro(th2)), th1)
       let th5 = @bool.not_intro(@lib.itlist(fn(x371 : (@kernel.Term, @kernel.Term), x372 : @kernel.Thm) -> @kernel.Thm raise {
         (fn(x368 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) {

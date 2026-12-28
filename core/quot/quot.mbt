@@ -157,16 +157,12 @@ fn step_1() -> Unit raise {
           let rdef = @basics.list_mk_abs(newargs, def)
           let ldef = @kernel.mk_var(fname, @kernel.type_of(rdef))
           let dth = @drule.new_definition(@basics.mk_eq(ldef, rdef))
-          let eth = @lib.rev_itlist(
-            fn(x31 : @kernel.Term, x32 : @kernel.Thm) -> @kernel.Thm raise {
+          let eth = newargs.fold(init=dth, fn(x32 : @kernel.Thm, x31 : @kernel.Term) -> @kernel.Thm raise {
               let v_1 = x31
               let th = x32
               let t33 = @equal.ap_thm(th, v_1)
               @equal.conv_rule(@equal.rand_conv(@equal.beta_conv), t33)
-            },
-            newargs,
-            dth,
-          )
+            })
           let targs = rvs.map(fn(x34 : @kernel.Term) -> @kernel.Term raise {
               let v_2 = x34
               @kernel.mk_comb(mk, @kernel.mk_comb(eqv, v_2))

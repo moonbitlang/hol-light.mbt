@@ -103,7 +103,7 @@ pub fn pinst(
 ///|
 /// `PROVE_HYP`: discharge an assumption of `bth` using `ath`.
 pub fn prove_hyp(ath : Thm, bth : Thm) -> Thm raise {
-  if @lib.exists(h => @basics.aconv(@kernel.concl(ath), h), @kernel.hyp(bth)) {
+  if @kernel.hyp(bth).any(h => @basics.aconv(@kernel.concl(ath), h)) {
     @kernel.eq_mp(@kernel.deduct_antisym_rule(ath, bth), ath)
   } else {
     bth
@@ -476,7 +476,7 @@ pub fn spec(tm : Term, th : Thm) -> Thm raise {
 ///|
 /// `SPECL`
 pub fn specl(tms : List[Term], th : Thm) -> Thm raise {
-  @lib.rev_itlist(spec, tms, th) catch {
+  tms.fold(init=th, (acc, x) => spec(x, acc)) catch {
     Failure(_) => raise Failure("SPECL")
     e => raise e
   }

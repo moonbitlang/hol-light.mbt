@@ -35138,7 +35138,7 @@ fn step_602() -> Unit raise {
         }
       })(((x25517 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x25517))(x25518))
     })((fn(x25519 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x25519)
+      x25519.rev()
     })(x25520))
   })
   let t25506 = @term_syntax.parse_term("(c : (Num, Cart[Real, N]) -> Bool)")
@@ -37129,7 +37129,7 @@ fn step_607() -> Unit raise {
         }
       })(((x27145 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x27145))(x27146))
     })((fn(x27147 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x27147)
+      x27147.rev()
     })(x27148))
   })
   let t27141 = @tactics.undisch_tac(@term_syntax.parse_term("IN((A : (Cart[Real, N]) -> Bool), (YY : ((Cart[Real, N]) -> Bool) -> Bool)) || IN(A, (ZZ : ((Cart[Real, N]) -> Bool) -> Bool))"))

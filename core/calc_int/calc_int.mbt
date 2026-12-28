@@ -2088,7 +2088,7 @@ fn step_32() -> Unit {
     ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x212
       let (c, args) = @basics.strip_comb(pat)
-      (c, Int::to_int64(@lib.length(args)), the_conv)
+      (c, Int::to_int64(args.length()), the_conv)
     })
   real_int_compute_add_convs_c.set(fn(x213 : @compute.Compset) -> Unit raise {
     let _ as compset = x213

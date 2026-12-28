@@ -327,7 +327,7 @@ fn step_1() -> Unit {
             },
             gvs_p,
             @lib.funpow(
-              @lib.length(gvs),
+              gvs.length(),
               fn(x78 : @kernel.HolType) -> @kernel.HolType raise {
                 (fn(
                   x77 : (String, @list.List[@kernel.HolType]),

@@ -20,7 +20,7 @@ pub fn thm_list(name : String) -> @list.List[@kernel.Thm] {
 pub fn is_realvar(x1 : @list.List[@kernel.Term], x2 : @kernel.Term) -> Bool {
   let w = x1
   let x = x2
-  (@kernel.is_var(x) && !@lib.mem(x, w))
+  (@kernel.is_var(x) && !w.contains(x))
 }
 
 ///|
@@ -28,7 +28,7 @@ pub fn is_realvar(x1 : @list.List[@kernel.Term], x2 : @kernel.Term) -> Bool {
 pub fn real_strip(x3 : @list.List[@kernel.Term], x4 : @kernel.Term) -> ((@kernel.Term, @list.List[@kernel.Term])) raise {
   let w = x3
   let tm = x4
-  if @lib.mem(tm, w) {
+  if w.contains(tm) {
     (tm, @list.List([]))
   } else {
     let (l, r) = @kernel.dest_comb(tm)
@@ -57,8 +57,8 @@ pub fn[TA : Compare] lexord(x8 : (TA) -> ((TA) -> Bool raise) raise, x9 : @list.
   match (l1, l2) {
     (More(h1, tail=t1), More(h2, tail=t2)) => {
       if ord(h1)(h2) {
-        let t11 = Int::to_int64(@lib.length(t2))
-        (Int::to_int64(@lib.length(t1)) == t11)
+        let t11 = Int::to_int64(t2.length())
+        (Int::to_int64(t1.length()) == t11)
       } else {
         ((h1 == h2) && lexord(ord, t1, t2))
       }
@@ -74,25 +74,25 @@ pub fn lpo_gt(x12 : @list.List[@kernel.Term], x13 : @kernel.Term, x14 : @kernel.
   let s = x13
   let t = x14
   if is_realvar(w, t) {
-    (!((s == t)) && @lib.mem(t, @kernel.frees(s)))
+    (!((s == t)) && @kernel.frees(s).contains(t))
   } else {
     if (is_realvar(w, s) || (@kernel.is_abs(s) || @kernel.is_abs(t))) {
       false
     } else {
       let (f, fargs) = real_strip(w, s)
       let (g, gargs) = real_strip(w, t)
-      (@lib.exists(fn(x15 : @kernel.Term) -> Bool raise {
+      (fargs.any(fn(x15 : @kernel.Term) -> Bool raise {
         let si = x15
         lpo_ge(w, si, t)
-      }, fargs) || (@lib.forall((x16 : @kernel.Term) => lpo_gt(w, s, x16), gargs) && (if ((f == g) && lexord(fn(x19 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
+      }) || (gargs.all((x16 : @kernel.Term) => lpo_gt(w, s, x16)) && (if ((f == g) && lexord(fn(x19 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
         fn(x20 : @kernel.Term) -> Bool raise {
           ((x17 : @kernel.Term, x18 : @kernel.Term) => lpo_gt(w, x17, x18))(x19, x20)
         }
       }, fargs, gargs)) {
         true
       } else {
-        let t21 = (g, Int::to_int64(@lib.length(gargs)))
-        weight(w, (f, Int::to_int64(@lib.length(fargs))), t21)
+        let t21 = (g, Int::to_int64(gargs.length()))
+        weight(w, (f, Int::to_int64(fargs.length())), t21)
       })))
     }
   }
@@ -121,7 +121,7 @@ pub fn istriv(x25 : @list.List[@kernel.Term], x26 : @lib.Func[@kernel.Term, @ker
       false
     } else {
       let (_, args) = @basics.strip_comb(t)
-      (@lib.exists((x29 : @kernel.Term) => istriv(w, env, x, x29), args) && @lib.raise_error(Failure("cyclic")))
+      (args.any((x29 : @kernel.Term) => istriv(w, env, x, x29)) && @lib.raise_error(Failure("cyclic")))
     }
   }
 }
@@ -133,7 +133,7 @@ pub fn unify(x30 : @list.List[@kernel.Term], x31 : @lib.Func[@kernel.Term, @kern
   let env = x31
   let tp = x32
   match tp {
-    ((@kernel.Term::Var(_, _) as x, t)) | ((t, @kernel.Term::Var(_, _) as x)) if !@lib.mem(x, w) => {
+    ((@kernel.Term::Var(_, _) as x, t)) | ((t, @kernel.Term::Var(_, _) as x)) if !w.contains(x) => {
       if @lib.defined(env, x) {
         unify(w, env, (@lib.apply(env, x), t))
       } else {
@@ -185,11 +185,11 @@ pub fn fullunify(x33 : @list.List[@kernel.Term], x34 : (@kernel.Term, @kernel.Te
 pub fn list_mk_comb(x38 : @kernel.Term, x39 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let f = x38
   let ths = x39
-  @lib.rev_itlist(fn(x40 : @kernel.Thm, x41 : @kernel.Thm) -> @kernel.Thm raise {
+  ths.fold(init=@kernel.refl(f), fn(x41 : @kernel.Thm, x40 : @kernel.Thm) -> @kernel.Thm raise {
     let s = x40
     let t = x41
     @kernel.mk_comb_rule(t, s)
-  }, ths, @kernel.refl(f))
+  })
 }
 
 ///|
@@ -268,7 +268,7 @@ pub fn fixvariables(x65 : String, x66 : @kernel.Thm) -> @kernel.Thm raise {
     let n = x69
     let t70 = @kernel.type_of(v)
     @kernel.mk_var((s + Int64::to_string(n)), t70)
-  }, fvs, @lib.range(1L, Int::to_int64(@lib.length(fvs))))
+  }, fvs, @lib.range(1L, Int::to_int64(fvs.length())))
   @kernel.inst_rule(@lib.zip(gvs, fvs), th)
 }
 
@@ -308,10 +308,10 @@ pub fn thm_union(x80 : @list.List[@kernel.Thm], x81 : @list.List[@kernel.Thm]) -
     let ths = x83
     let th_p = fixvariables("x", th)
     let tm = @kernel.concl(th_p)
-    if @lib.exists(fn(x84 : @kernel.Thm) -> Bool {
+    if ths.any(fn(x84 : @kernel.Thm) -> Bool {
       let th_p_p = x84
       (@kernel.concl(th_p_p) == tm)
-    }, ths) {
+    }) {
       ths
     } else {
       ths.prepend(th_p)
@@ -368,11 +368,11 @@ pub fn normalize_and_orient(x91 : @list.List[@kernel.Term], x92 : @list.List[@ke
 pub fn[TA : Compare, TB] status(x97 : (@list.List[TA], @list.List[TB]), x98 : @list.List[TA]) -> Unit raise {
   let (eqs, crs) = x97
   let eqs0 = x98
-  if ((eqs == eqs0) && (@lib.mod_int64(Int::to_int64(@lib.length(crs)), 1000L) != 0L)) {
+  if ((eqs == eqs0) && (@lib.mod_int64(Int::to_int64(crs.length()), 1000L) != 0L)) {
     ()
   } else {
-    let t99 = (" equations and " + (Int64::to_string(Int::to_int64(@lib.length(crs))) + " pending critical pairs"))
-    @pp.std_formatter.print_string((Int64::to_string(Int::to_int64(@lib.length(eqs))) + t99))
+    let t99 = (" equations and " + (Int64::to_string(Int::to_int64(crs.length())) + " pending critical pairs"))
+    @pp.std_formatter.print_string((Int64::to_string(Int::to_int64(eqs.length())) + t99))
     {
       @pp.std_formatter.print_newline()
     }
@@ -425,7 +425,7 @@ pub fn complete(x110 : @list.List[@kernel.Term], x111 : (@list.List[@kernel.Thm]
         }
       } catch {
         Failure(_) => {
-          if @lib.exists((x119 : @kernel.Thm) => @lib.can((x118 : @kernel.Thm) => normalize_and_orient(w, eqs, x118), x119), ocrits) {
+          if ocrits.any((x119 : @kernel.Thm) => @lib.can((x118 : @kernel.Thm) => normalize_and_orient(w, eqs, x118), x119)) {
             (eqs, ocrits.concat(@list.List([eq])))
           } else {
             raise Failure("complete: no orientable equations")

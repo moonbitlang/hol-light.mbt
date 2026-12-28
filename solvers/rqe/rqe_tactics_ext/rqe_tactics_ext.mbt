@@ -33,7 +33,7 @@ fn step_2() -> Unit {
       let i = x2
       let avoid_1 = x3
       let label = ("Z-" + Int64::to_string(i))
-      if !@lib.mem(label, avoid_1) {
+      if !avoid_1.contains(label) {
         label
       } else {
         mk_one_label((i + 1L), avoid_1)
@@ -44,7 +44,7 @@ fn step_2() -> Unit {
   label_all_tac_c.set(fn(x11 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let (asl, w) = x11
     // Each new label must avoid the labels assigned to earlier assumptions.
-    for i in 0L..<@lib.length(asl).to_int64(); labeled = asl {
+    for i in 0L..<asl.length().to_int64(); labeled = asl {
       continue update_label_l(mk_label, i, labeled)
     } nobreak {
       @tactics.all_tac((labeled, w))
@@ -112,7 +112,7 @@ pub fn e(x14 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.Li
 pub fn prove_by_refinement(x15 : @kernel.Term, x16 : @list.List[((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise]) -> @kernel.Thm raise {
   let (t, _ as tacl) = (x15, x16)
   let gstate = @tactics.mk_goalstate((@list.List([]), t))
-  let (_, sgs, just) = @lib.rev_itlist(fn(x17 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise, x18 : ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let (_, sgs, just) = tacl.fold(init=gstate, fn(x18 : ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise), x17 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let tac = x17
     let gs = x18
     @tactics.by(if labels_flag().val {
@@ -120,7 +120,7 @@ pub fn prove_by_refinement(x15 : @kernel.Term, x16 : @list.List[((@list.List[(St
     } else {
       tac
     })(gs)
-  }, tacl, gstate)
+  })
   let th = if @list.List::is_empty(sgs) {
     just(@tactics.null_inst, @list.List([]))
   } else {
@@ -175,7 +175,7 @@ pub fn get_var_list(x19 : @kernel.Term) -> @list.List[(String, @kernel.HolType)]
   }
   @lib.filter(fn(x23 : (String, @kernel.HolType)) -> Bool {
     let x = x23
-    !@lib.mem(x.0, exclude_list().val)
+    !exclude_list().val.contains(x.0)
   }, get_var_list_1(tm))
 }
 
@@ -275,7 +275,7 @@ pub fn auto_type_list(x34 : @kernel.Term, x35 : @list.List[@kernel.Term]) -> @ke
 pub fn[TA] auto_type_goal(x36 : @kernel.Term, x37 : (@list.List[(TA, @kernel.Thm)], @kernel.Term)) -> @kernel.Term raise {
   let tm = x36
   let (asl, w) = x37
-  let thm_list = @lib.unzip(asl).1
+  let thm_list = asl.unzip().1
   let term_list = thm_list.map(fn(x38 : @kernel.Thm) -> @kernel.Term {
     let x = x38
     @kernel.dest_thm(x).1
@@ -615,7 +615,7 @@ pub fn keep(x137 : @list.List[String], x138 : (@list.List[(String, @kernel.Thm)]
   try {
     let asl_p = @lib.filter(fn(x139 : (String, @kernel.Thm)) -> Bool {
       let x = x139
-      @lib.mem(x.0, l)
+      l.contains(x.0)
     }, asl)
     @tactics.all_tac((asl_p, w))
   } catch {

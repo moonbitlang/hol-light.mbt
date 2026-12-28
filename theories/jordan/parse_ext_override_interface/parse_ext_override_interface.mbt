@@ -205,7 +205,7 @@ fn step_1() -> Unit {
   }
   let pop_priority : (Unit) -> Unit raise = fn(x6 : Unit) -> Unit raise {
     let _ = x6
-    if (Int::to_int64(@lib.length(v.val)) <= 1L) {
+    if (Int::to_int64(v.val.length()) <= 1L) {
       @pp.std_formatter.print_string("priority unchanged\n")
     } else {
       match v.val {
