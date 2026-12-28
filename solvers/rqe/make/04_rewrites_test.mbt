@@ -1,6 +1,4 @@
-// Rqe/rewrites.ml in its directory's load order: the test block of
-// rqe/rewrites/rewrites_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_rewrites_ref.expected).
+// Check Rqe/rewrites.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/rewrites matches Rqe/rewrites.ml" {

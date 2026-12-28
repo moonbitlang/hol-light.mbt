@@ -1,6 +1,6 @@
 // ===========================================================================
 // Helpers shared by the differential tests: the same structural printers
-// and failure reporting as tools/ocaml_ref/prelude.ml.
+// and failure reporting as the original OCaml reference harness.
 // ===========================================================================
 
 ///|
@@ -97,7 +97,7 @@ pub fn Log::contents(self : Log) -> String {
 /// `GEN%PVAR%1`, ...), so distinct names stay distinct. Parsing allocates
 /// them, so their numbers change whenever a quotation is written
 /// differently (issue #140), in every file loaded after it; the reference
-/// outputs are normalized alike (tools/ocaml_ref/refresh_ref.py).
+/// outputs use the same normalization.
 ///
 /// A quotation trace (the lines after `... quotations (N):` that start with
 /// two spaces) is left as it is: it is the quotations' text, in which `?`
@@ -265,7 +265,7 @@ pub fn start_trace() -> Unit {
 }
 
 ///|
-/// Log the recorded quotations as tools/ocaml_ref/prelude.ml's `show_trace`.
+/// Log the recorded quotations in the upstream trace format.
 pub fn Log::show_trace(self : Log, name : String) -> Unit {
   let t = @theory.quotation_trace.val.unwrap_or([])
   self.out(name + " quotations (" + t.length().to_string() + "):")
@@ -276,7 +276,7 @@ pub fn Log::show_trace(self : Log, name : String) -> Unit {
 ///|
 /// The quotations, one a line; one parsed 10000 times or more in a row is
 /// shown once, with the count (Autoformalization/fifteen_theorem.ml parses
-/// `F` 2.4 million times), as tools/ocaml_ref/prelude.ml's `show_trace`.
+/// `F` 2.4 million times).
 fn Log::out_quotations(self : Log, t : Array[String]) -> Unit {
   for i = 0; i < t.length(); {
     let j = for j = i + 1; j < t.length() && t[j] == t[i]; {
@@ -307,8 +307,7 @@ pub fn Log::show_theory_output(self : Log, name : String) -> Unit {
 }
 
 ///|
-/// Log the quotations theory `name` parsed while loading, as
-/// tools/ocaml_ref/prelude.ml's `show_trace`.
+/// Log the quotations theory `name` parsed while loading.
 pub fn Log::show_theory_trace(self : Log, name : String) -> Unit {
   let t = @theory.theory_trace(name)
   self.out(name + " quotations (" + t.length().to_string() + "):")

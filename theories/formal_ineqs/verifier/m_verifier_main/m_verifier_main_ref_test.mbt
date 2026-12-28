@@ -1,5 +1,4 @@
-// Load-fidelity test for Formal_ineqs/verifier/m_verifier_main.ml: replays tools/ocaml_ref/Formal_ineqs_verifier_m_verifier_main_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Formal_ineqs/verifier/m_verifier_main.ml.
 
 ///|
 using @testkit {sthm}

@@ -1,5 +1,4 @@
-// Load-fidelity test for lists.ml: replays tools/ocaml_ref/lists_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for lists.ml.
 
 ///|
 using @testkit {stm, sthm}

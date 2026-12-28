@@ -2,7 +2,6 @@
 
 ///|
 test "Formal_ineqs/verifier/m_verifier verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Formal_ineqs/verifier/m_verifier")
   @m_verifier.load()
   @testkit.check_axioms()

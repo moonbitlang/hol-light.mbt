@@ -1,6 +1,4 @@
-// Formal_ineqs/misc/misc_functions.hl in its directory's load order: the test block of
-// formal_ineqs/misc/misc_functions/misc_functions_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Formal_ineqs_misc_misc_functions_ref.expected).
+// Check Formal_ineqs/misc/misc_functions.hl against the recorded output in its directory's load order.
 
 ///|
 test "Formal_ineqs/misc/misc_functions matches Formal_ineqs/misc/misc_functions.ml" {

@@ -2,7 +2,6 @@
 
 ///|
 test "100/div3 verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/div3")
   @div3.load()
   @testkit.check_axioms()

@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for EC/curve25519.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/ec/curve25519`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/ec/curve25519`.
 
 ///|
 pub let theory_interface : String =

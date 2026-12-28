@@ -2,7 +2,6 @@
 
 ///|
 test "Jordan/jordan_curve_theorem verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Jordan/jordan_curve_theorem")
   @jordan_curve_theorem.load()
   @testkit.check_axioms()

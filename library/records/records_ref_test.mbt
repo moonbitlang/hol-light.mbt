@@ -1,5 +1,4 @@
-// Load-fidelity test for Library/records.ml: replays tools/ocaml_ref/Library_records_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Library/records.ml.
 
 ///|
 test "Library/records matches Library/records.ml" {

@@ -2,7 +2,6 @@
 
 ///|
 test "Examples/padics verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Examples/padics")
   @padics.load()
   @testkit.check_axioms()

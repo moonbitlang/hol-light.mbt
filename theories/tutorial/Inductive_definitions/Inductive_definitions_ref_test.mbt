@@ -2,7 +2,6 @@
 
 ///|
 test "Tutorial/Inductive_definitions verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Tutorial/Inductive_definitions")
   @Inductive_definitions.load()
   @testkit.check_axioms()

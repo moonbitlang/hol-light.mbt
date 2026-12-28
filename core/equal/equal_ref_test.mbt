@@ -1,5 +1,4 @@
-// Differential test against equal.ml: replays
-// tools/ocaml_ref/equal_ref.ml (keep in sync).
+// Differential test against equal.ml.
 
 ///|
 priv struct Log {

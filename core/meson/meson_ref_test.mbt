@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for meson.ml: replays
-// tools/ocaml_ref/meson_ref.ml (keep in sync).
+// Load-fidelity and behaviour test for meson.ml.
 
 ///|
 using @testkit {stm, sthm}

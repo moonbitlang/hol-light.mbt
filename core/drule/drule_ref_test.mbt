@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for drule.ml: replays
-// tools/ocaml_ref/drule_ref.ml (keep in sync).
+// Load-fidelity and behaviour test for drule.ml.
 
 ///|
 using @testkit {sty, stm, sthm}

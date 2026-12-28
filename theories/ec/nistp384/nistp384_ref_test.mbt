@@ -2,7 +2,6 @@
 
 ///|
 test "EC/nistp384 verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("EC/nistp384")
   @nistp384.load()
   @testkit.check_axioms()

@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for canon.ml: replays
-// tools/ocaml_ref/canon_ref.ml (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity and behaviour test for canon.ml.
 
 ///|
 using @testkit {stm, sthm}

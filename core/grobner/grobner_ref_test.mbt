@@ -1,5 +1,4 @@
-// Load-fidelity test for grobner.ml: replays tools/ocaml_ref/grobner_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for grobner.ml.
 
 ///|
 using @testkit {stm, sthm}

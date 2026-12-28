@@ -1,5 +1,4 @@
-// Load-fidelity test for real.ml: replays tools/ocaml_ref/real_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for real.ml.
 
 ///|
 using @testkit {stm, sthm}

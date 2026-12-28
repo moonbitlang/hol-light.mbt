@@ -2,7 +2,6 @@
 
 ///|
 test "Formal_ineqs/trig/atn_eval verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Formal_ineqs/trig/atn_eval")
   @atn_eval.load()
   @testkit.check_axioms()

@@ -2,7 +2,6 @@
 
 ///|
 test "Geometric_Algebra/quaternions verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Geometric_Algebra/quaternions")
   @quaternions.load()
   @testkit.check_axioms()

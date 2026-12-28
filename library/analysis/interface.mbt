@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Library/analysis.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py library/analysis`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- library/analysis`.
 
 ///|
 pub let theory_interface : String =

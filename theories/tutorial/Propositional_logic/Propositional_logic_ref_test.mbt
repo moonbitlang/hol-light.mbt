@@ -1,5 +1,4 @@
-// Load-fidelity test for Tutorial/Propositional_logic.ml: replays tools/ocaml_ref/Tutorial_Propositional_logic_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for Tutorial/Propositional_logic.ml.
 
 ///|
 test "Tutorial/Propositional_logic matches Tutorial/Propositional_logic.ml" {

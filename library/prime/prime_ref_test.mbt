@@ -2,7 +2,6 @@
 
 ///|
 test "Library/prime verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/prime")
   @prime.load()
   @testkit.check_axioms()

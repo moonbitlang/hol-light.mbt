@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Examples/reduct.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/examples/reduct`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/examples/reduct`.
 
 ///|
 pub let theory_interface : String =

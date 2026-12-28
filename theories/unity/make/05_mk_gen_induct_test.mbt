@@ -2,7 +2,6 @@
 
 ///|
 test "Unity/mk_gen_induct verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Unity/mk_gen_induct")
   @mk_gen_induct.load()
   @testkit.check_axioms()

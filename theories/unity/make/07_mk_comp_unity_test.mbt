@@ -2,7 +2,6 @@
 
 ///|
 test "Unity/mk_comp_unity verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Unity/mk_comp_unity")
   @mk_comp_unity.load()
   @testkit.check_axioms()

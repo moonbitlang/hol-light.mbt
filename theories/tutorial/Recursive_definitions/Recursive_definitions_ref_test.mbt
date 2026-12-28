@@ -2,7 +2,6 @@
 
 ///|
 test "Tutorial/Recursive_definitions verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Tutorial/Recursive_definitions")
   @Recursive_definitions.load()
   @testkit.check_axioms()

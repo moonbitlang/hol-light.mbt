@@ -2,7 +2,6 @@
 
 ///|
 test "Autoformalization/planar_graph verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Autoformalization/planar_graph")
   @planar_graph.load()
   @testkit.check_axioms()

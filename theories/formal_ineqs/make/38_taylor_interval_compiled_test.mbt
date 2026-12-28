@@ -2,7 +2,6 @@
 
 ///|
 test "Formal_ineqs/taylor/theory/taylor_interval-compiled verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Formal_ineqs/taylor/theory/taylor_interval-compiled")
   @taylor_interval_compiled.load()
   @testkit.check_axioms()

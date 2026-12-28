@@ -2,7 +2,6 @@
 
 ///|
 test "EC/xzprojective verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("EC/xzprojective")
   @xzprojective.load()
   @testkit.check_axioms()

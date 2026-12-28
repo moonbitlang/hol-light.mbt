@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for compute.ml: replays
-// tools/ocaml_ref/compute_ref.ml (keep in sync).
+// Load-fidelity and behaviour test for compute.ml.
 
 ///|
 using @testkit {stm, sthm}

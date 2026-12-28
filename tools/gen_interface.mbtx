@@ -496,7 +496,6 @@ async fn migrate_ref_test(pkg_dir : String) -> (String, Bool) {
     "",
     "///|",
     "test \"\{theory_name} verifies checked-in interface\" {",
-    "  @theory.fast_load.val = true",
     "  @testkit.force_prove(\"\{theory_name}\")",
     "  @\{pkg_name}.load()",
     "  @testkit.check_axioms()",

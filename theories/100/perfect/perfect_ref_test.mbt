@@ -2,7 +2,6 @@
 
 ///|
 test "100/perfect verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/perfect")
   @perfect.load()
   @testkit.check_axioms()

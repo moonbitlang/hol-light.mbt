@@ -2,7 +2,6 @@
 
 ///|
 test "IEEE/float_thms verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("IEEE/float_thms")
   @float_thms.load()
   @testkit.check_axioms()

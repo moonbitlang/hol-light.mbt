@@ -2,7 +2,6 @@
 
 ///|
 test "100/buffon verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/buffon")
   @buffon.load()
   @testkit.check_axioms()

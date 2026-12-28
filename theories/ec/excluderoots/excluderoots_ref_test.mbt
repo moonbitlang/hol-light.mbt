@@ -1,5 +1,4 @@
-// Load-fidelity test for EC/excluderoots.ml: replays tools/ocaml_ref/EC_excluderoots_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for EC/excluderoots.ml.
 
 ///|
 test "EC/excluderoots matches EC/excluderoots.ml" {

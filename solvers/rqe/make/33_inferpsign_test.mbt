@@ -1,6 +1,4 @@
-// Rqe/inferpsign.ml in its directory's load order: the test block of
-// rqe/inferpsign/inferpsign_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_inferpsign_ref.expected).
+// Check Rqe/inferpsign.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/inferpsign matches Rqe/inferpsign.ml" {

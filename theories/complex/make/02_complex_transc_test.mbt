@@ -2,7 +2,6 @@
 
 ///|
 test "Complex/complex_transc verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Complex/complex_transc")
   @complex_transc.load()
   @testkit.check_axioms()

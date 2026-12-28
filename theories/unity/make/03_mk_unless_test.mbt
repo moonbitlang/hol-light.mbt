@@ -2,7 +2,6 @@
 
 ///|
 test "Unity/mk_unless verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Unity/mk_unless")
   @mk_unless.load()
   @testkit.check_axioms()

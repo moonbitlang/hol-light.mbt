@@ -2,7 +2,6 @@
 
 ///|
 test "Multivariate/derivatives verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Multivariate/derivatives")
   @derivatives.load()
   @testkit.check_axioms()

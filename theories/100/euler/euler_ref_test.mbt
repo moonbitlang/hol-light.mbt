@@ -2,7 +2,6 @@
 
 ///|
 test "100/euler verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/euler")
   @euler.load()
   @testkit.check_axioms()

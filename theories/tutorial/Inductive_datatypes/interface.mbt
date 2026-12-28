@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Tutorial/Inductive_datatypes.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/tutorial/Inductive_datatypes`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/tutorial/Inductive_datatypes`.
 
 ///|
 pub let theory_interface : String =

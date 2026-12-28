@@ -2,7 +2,6 @@
 
 ///|
 test "Library/calc_real verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("Library/calc_real")
   @calc_real.load()
   @testkit.check_axioms()

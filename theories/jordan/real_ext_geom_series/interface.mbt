@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for Jordan/real_ext_geom_series.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/jordan/real_ext_geom_series`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/jordan/real_ext_geom_series`.
 
 ///|
 pub let theory_interface : String =

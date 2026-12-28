@@ -2,7 +2,6 @@
 
 ///|
 test "100/birthday verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/birthday")
   @birthday.load()
   @testkit.check_axioms()

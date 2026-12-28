@@ -1,5 +1,5 @@
 // Checked-in human-readable theory interface for EC/xzprojective.
-// Verified by `moon test`; regenerate with `python3 tools/gen_interface.py theories/ec/xzprojective`.
+// Verified by `moon test`; regenerate with `moon run tools/gen_interface.mbtx -- theories/ec/xzprojective`.
 
 ///|
 pub let theory_interface : String =

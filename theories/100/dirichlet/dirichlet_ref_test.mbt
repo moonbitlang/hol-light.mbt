@@ -2,7 +2,6 @@
 
 ///|
 test "100/dirichlet verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("100/dirichlet")
   @dirichlet.load()
   @testkit.check_axioms()

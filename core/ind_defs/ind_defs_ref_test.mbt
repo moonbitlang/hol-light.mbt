@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for ind_defs.ml: replays
-// tools/ocaml_ref/ind_defs_ref.ml (keep in sync).
+// Load-fidelity and behaviour test for ind_defs.ml.
 
 ///|
 using @testkit {stm, sthm}

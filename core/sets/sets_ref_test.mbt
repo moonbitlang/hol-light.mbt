@@ -1,5 +1,4 @@
-// Load-fidelity test for sets.ml: replays tools/ocaml_ref/sets_ref.ml
-// (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
+// Load-fidelity test for sets.ml.
 
 ///|
 using @testkit {stm, sthm}

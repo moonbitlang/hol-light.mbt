@@ -1,5 +1,4 @@
-// Load-fidelity and behaviour test for thecops.ml: replays
-// tools/ocaml_ref/thecops_ref.ml (keep in sync).
+// Load-fidelity and behaviour test for thecops.ml.
 
 ///|
 using @testkit {sthm}

@@ -1,6 +1,4 @@
-// Rqe/dedmatrix.ml in its directory's load order: the test block of
-// rqe/dedmatrix/dedmatrix_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_dedmatrix_ref.expected).
+// Check Rqe/dedmatrix.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/dedmatrix matches Rqe/dedmatrix.ml" {

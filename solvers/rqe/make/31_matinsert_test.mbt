@@ -1,6 +1,4 @@
-// Rqe/matinsert.ml in its directory's load order: the test block of
-// rqe/matinsert/matinsert_ref_test.mbt (tools/ocaml_ref/chain_test.py), with the same golden
-// (tools/ocaml_ref/Rqe_matinsert_ref.expected).
+// Check Rqe/matinsert.ml against the recorded output in its directory's load order.
 
 ///|
 test "Rqe/matinsert matches Rqe/matinsert.ml" {

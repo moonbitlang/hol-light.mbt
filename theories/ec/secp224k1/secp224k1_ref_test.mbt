@@ -2,7 +2,6 @@
 
 ///|
 test "EC/secp224k1 verifies checked-in interface" {
-  @theory.fast_load.val = true
   @testkit.force_prove("EC/secp224k1")
   @secp224k1.load()
   @testkit.check_axioms()
