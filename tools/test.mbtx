@@ -668,16 +668,72 @@ async fn find_test_executables(
 }
 
 ///|
+fn is_skipped_test_entry(entry : Json) -> Bool {
+  match entry {
+    Object(obj) =>
+      match obj.get("attrs") {
+        Some(Array(attrs)) =>
+          attrs
+          .iter()
+          .any(fn(a) {
+            match a {
+              String(s) => {
+                let t = s.trim()
+                t == "#skip" || t.has_prefix("#skip(") || t.has_prefix("#skip ")
+              }
+              _ => false
+            }
+          })
+        _ => false
+      }
+    _ => false
+  }
+}
+
+///|
+fn active_index_ranges(
+  arr : Array[Json],
+) -> (Array[(Int32, Int32)], Int32, Int32) {
+  let ranges : Array[(Int32, Int32)] = []
+  let mut active : Int32 = 0
+  let mut skipped : Int32 = 0
+  for pos = 0; pos < arr.length(); pos = pos + 1 {
+    let entry = arr[pos]
+    let idx = match entry {
+      Object(obj) =>
+        match obj.get("index") {
+          Some(Number(n, ..)) => n.to_int()
+          _ => pos
+        }
+      _ => pos
+    }
+    if is_skipped_test_entry(entry) {
+      skipped += 1
+    } else {
+      active += 1
+      let rlen = ranges.length()
+      if rlen > 0 && ranges[rlen - 1].1 == idx {
+        ranges[rlen - 1] = (ranges[rlen - 1].0, idx + 1)
+      } else {
+        ranges.push((idx, idx + 1))
+      }
+    }
+  }
+  (ranges, active, skipped)
+}
+
+///|
 async fn collect_jobs(
   root : String,
   target : String,
   ps : Array[String],
   only : Map[String, Array[String]],
   estimates : Map[String, Double],
-) -> Array[TestJob]? {
+) -> (Array[TestJob], Int32)? {
   let out_base = join_path(root, "_build/\{target}/debug/test")
   let members = workspace_members(root)
   let jobs : Array[TestJob] = []
+  let mut skipped_total : Int32 = 0
   for p in ps {
     let pkg_out = artifact_dir(out_base, p, members)
     if !@fs.exists(pkg_out) {
@@ -693,15 +749,17 @@ async fn collect_jobs(
       let kind = name[2:name.length() - 15].to_owned()
       let info_txt = @fs.read_text(join_path(pkg_out, name))
       let j = @json.parse(info_txt) catch { _ => continue }
-      let files : Array[(String, Int32)] = []
+      let files : Array[(String, Array[(Int32, Int32)], Int32, Int32)] = []
       match j {
         Object(top) =>
           match top.get("tests") {
             Some(Object(tests_obj)) =>
               for fname, val in tests_obj {
                 match val {
-                  Array(arr) if !arr.is_empty() =>
-                    files.push((fname, arr.length()))
+                  Array(arr) if !arr.is_empty() => {
+                    let (ranges, active, skipped) = active_index_ranges(arr)
+                    files.push((fname, ranges, active, skipped))
+                  }
                   _ => ()
                 }
               }
@@ -710,34 +768,35 @@ async fn collect_jobs(
         _ => ()
       }
       if !files.is_empty() &&
-        files.iter().all(fn(pair) { is_numbered_chain_file(pair.0) }) {
+        files.iter().all(fn(item) { is_numbered_chain_file(item.0) }) {
         // The numeric prefix sets the load order. String.compare sorts by
         // length first, which can load a dependent theory before its test.
         files.sort_by(fn(a, b) { a.0.lexical_compare(b.0) })
       }
-      let filtered : Array[(String, Int32)] = []
-      for pair in files {
+      let arg_parts : Array[String] = []
+      let mut total_count : Int32 = 0
+      for item in files {
         let keep = match only.get(p) {
           None => true
-          Some(allowed) => contains_str(allowed, pair.0)
+          Some(allowed) => contains_str(allowed, item.0)
         }
         if keep {
-          filtered.push(pair)
+          skipped_total += item.3
+          if item.2 > 0 {
+            for r in item.1 {
+              arg_parts.push("\{item.0}:\{r.0}-\{r.1}")
+            }
+            total_count += item.2
+          }
         }
       }
-      if filtered.is_empty() {
+      if total_count == 0 {
         continue
       }
       let exes = find_test_executables(pkg_out, target, kind)
       if exes.length() != 1 {
         println("   \{p}: no \{kind} test executable")
         return None
-      }
-      let arg_parts : Array[String] = []
-      let mut total_count = 0
-      for pair in filtered {
-        arg_parts.push("\{pair.0}:0-\{pair.1}")
-        total_count += pair.1
       }
       jobs.push({
         pkg: p,
@@ -764,7 +823,7 @@ async fn collect_jobs(
       }
     }
   })
-  Some(jobs)
+  Some((jobs, skipped_total))
 }
 
 ///|
@@ -1114,8 +1173,9 @@ async fn run_executables(
     return false
   }
   let estimates = load_weights(root, ps)
-  let jobs = match collect_jobs(root, target, ps, only, estimates) {
-    Some(js) => js
+  let (jobs, skipped_total) = match
+    collect_jobs(root, target, ps, only, estimates) {
+    Some(pair) => pair
     None => return false
   }
   let stack_ulimit_kb = compute_stack_limit_kb(a.stack_size)
@@ -1140,19 +1200,25 @@ async fn run_executables(
   phases.execution_seconds = Some(exec_s)
   record_phases(root, target, phases)
   println("   test execution: \{format_fixed1(exec_s)}s")
-  let mut total = 0
+  let mut active_total = 0
   let mut passed = 0
   let mut all_ok = true
   for r in results {
-    total += r.total
+    active_total += r.total
     passed += r.passed
     if !r.ok {
       all_ok = false
     }
   }
-  println(
-    "Total tests: \{total}, passed: \{passed}, failed: \{total - passed}.",
-  )
+  let failed = active_total - passed
+  let total = active_total + skipped_total
+  if skipped_total > 0 {
+    println(
+      "Total tests: \{total}, passed: \{passed}, failed: \{failed}, skipped: \{skipped_total}.",
+    )
+  } else {
+    println("Total tests: \{total}, passed: \{passed}, failed: \{failed}.")
+  }
   let by_mem = results.copy()
   by_mem.sort_by(fn(x, y) {
     if y.peak_gb > x.peak_gb {
@@ -1168,7 +1234,9 @@ async fn run_executables(
   for k = 0; k < top_n; k = k + 1 {
     top_parts.push("\{by_mem[k].pkg} \{format_fixed1(by_mem[k].peak_gb)} GB")
   }
-  println("   most memory: " + top_parts.join(", "))
+  if !top_parts.is_empty() {
+    println("   most memory: " + top_parts.join(", "))
+  }
   if a.times {
     let secs : Map[String, Double] = Map([])
     for r in results {
@@ -1553,18 +1621,58 @@ async test "collect_jobs sorts long jobs first and preserves chain vs non-chain 
     "medium": 10.0,
     "heavy": 100.0,
   }
-  let jobs = collect_jobs(
+  let (jobs, skipped) = collect_jobs(
     tmp,
     "wasm-gc",
     ["light", "heavy", "medium"],
     Map([]),
     estimates,
   ).unwrap()
+  assert_eq(skipped, 0)
   assert_eq(jobs.map(fn(j) { j.pkg }), ["heavy", "medium", "light"])
   assert_eq(jobs[0].args, "01_longer_first_test.mbt:0-1/02_short_test.mbt:0-2")
   assert_eq(jobs[0].count, 3)
   assert_eq(jobs[2].args, "z_test.mbt:0-1/a_test.mbt:0-2")
   assert_eq(jobs[2].count, 3)
+  @fs.remove(tmp, recursive=true, allow_missing=true)
+}
+
+///|
+async test "collect_jobs filters #skip tests and omits all-skipped executables" {
+  let tmp = @fs.tmpdir(prefix="hol-test-skip-")
+  for
+    spec in [
+      (
+        "all_skipped", "{\"tests\":{\"slow_ref_test.mbt\":[{\"index\":0,\"attrs\":[\"#skip(\\\"slow\\\")\"]}]}}",
+      ),
+      (
+        "mixed", "{\"tests\":{\"mix_test.mbt\":[{\"index\":0,\"attrs\":[]},{\"index\":1,\"attrs\":[\"#skip\"]},{\"index\":2,\"attrs\":[]},{\"index\":3,\"attrs\":[]}]}}",
+      ),
+    ] {
+    let dir = join_path(tmp, "_build/wasm-gc/debug/test/" + spec.0)
+    @fs.mkdir(dir, recursive=true, allow_existing=true)
+    @fs.write_text(
+      join_path(dir, "__blackbox_test_info.json"),
+      spec.1,
+      create_mode=CreateOrTruncate,
+    )
+    @fs.write_text(
+      join_path(dir, "\{spec.0}.blackbox_test.wasm"),
+      "",
+      create_mode=CreateOrTruncate,
+    )
+  }
+  let (jobs, skipped) = collect_jobs(
+    tmp,
+    "wasm-gc",
+    ["all_skipped", "mixed"],
+    Map([]),
+    Map([]),
+  ).unwrap()
+  assert_eq(skipped, 2)
+  assert_eq(jobs.map(fn(j) { j.pkg }), ["mixed"])
+  assert_eq(jobs[0].args, "mix_test.mbt:0-1/mix_test.mbt:2-4")
+  assert_eq(jobs[0].count, 3)
   @fs.remove(tmp, recursive=true, allow_missing=true)
 }
 
