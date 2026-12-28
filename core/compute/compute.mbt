@@ -117,6 +117,7 @@ priv enum Stack[TA, TB, TC] {
 }
 
 ///|
+#valtype
 priv struct CbvClos {
   th : @kernel.Thm
   ft : Fterm[Db]

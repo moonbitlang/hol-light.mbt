@@ -57,6 +57,7 @@ pub impl Eq for Term with fn equal(self, other) {
 ///|
 /// Theorems (sequents). The fields are private, so a `Thm` can only be
 /// produced by the inference rules of this package.
+#valtype_embeddable
 #derive(Eq, Debug)
 struct Thm {
   hyps : @list.List[Term]
