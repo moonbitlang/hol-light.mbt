@@ -170,7 +170,7 @@ let num_tydef_c : @lib.Cell[(@kernel.Thm, @kernel.Thm)] = @lib.Cell::new(
 
 ///|
 /// `num_tydef`
-pub fn num_tydef() -> (@kernel.Thm, @kernel.Thm) {
+fn num_tydef() -> (@kernel.Thm, @kernel.Thm) {
   num_tydef_c.get()
 }
 

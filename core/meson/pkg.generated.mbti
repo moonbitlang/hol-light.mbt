@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/meson"
 
 import {
@@ -11,8 +11,6 @@ import {
 // Values
 pub fn asm_meson_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn[TA, TB, TC : Compare, TD, TE : Compare] cacheconts(((TB, (TC, TD, TE))) -> TA raise) -> ((TB, (TC, TD, TE))) -> TA raise
-
 pub fn clear_contrapos_cache(Unit) -> Unit raise
 
 pub fn conjuncts_then_p((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise, @hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
@@ -21,11 +19,7 @@ pub fn create_equality_axioms(@list.List[@hol_light_kernel.Term]) -> @list.List[
 
 pub fn finish_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn fol_free_in(Int64, FolTerm) -> Bool raise
-
 pub fn fol_of_const(@hol_light_kernel.Term) -> Int64 raise
-
-pub fn fol_of_form(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> FolForm raise
 
 pub fn fol_of_var(@hol_light_kernel.Term) -> Int64 raise
 

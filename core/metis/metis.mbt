@@ -14358,7 +14358,7 @@ fn step_224() -> Unit {
 
 ///|
 /// `mk_negp`
-pub fn mk_negp(x4936 : @preterm.Preterm) -> @preterm.Preterm raise {
+fn mk_negp(x4936 : @preterm.Preterm) -> @preterm.Preterm raise {
   let pt = x4936
   @preterm.Preterm::Combp(@preterm.preterm_of_term(@term_syntax.parse_term("op_tilde")), pt)
 }
@@ -14377,24 +14377,8 @@ fn mk_eqp(
 }
 
 ///|
-/// `mk_conjp`
-pub fn mk_conjp(
-  x4939 : @preterm.Preterm,
-  x4940 : @preterm.Preterm,
-) -> @preterm.Preterm raise {
-  let (ps, pt) = (x4939, x4940)
-  @preterm.Preterm::Combp(
-    @preterm.Preterm::Combp(
-      @preterm.preterm_of_term(@term_syntax.parse_term("op_slash_bslash")),
-      ps,
-    ),
-    pt,
-  )
-}
-
-///|
 /// `mk_disjp`
-pub fn mk_disjp(
+fn mk_disjp(
   x4941 : @preterm.Preterm,
   x4942 : @preterm.Preterm,
 ) -> @preterm.Preterm raise {
@@ -14458,7 +14442,7 @@ fn step_225() -> Unit raise {
 
 ///|
 /// `list_mk_disjp`
-pub fn list_mk_disjp(
+fn list_mk_disjp(
   x4952 : @list.List[@preterm.Preterm],
 ) -> @preterm.Preterm raise {
   match x4952 {
@@ -14687,7 +14671,7 @@ fn preterm_of_eq(x4979 : Term, x4980 : Term) -> @preterm.Preterm raise {
 
 ///|
 /// `typecheck`
-pub fn typecheck(
+fn typecheck(
   x4982 : @list.List[(String, @preterm.Pretype)],
 ) -> ((@preterm.Preterm) -> @kernel.Term raise) {
   let env = x4982

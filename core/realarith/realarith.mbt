@@ -1434,7 +1434,7 @@ let gen_real_arith_v1_c : @lib.Cell[
 
 ///|
 /// `GEN_REAL_ARITH`
-pub fn gen_real_arith_v1(
+fn gen_real_arith_v1(
   x : (
     (@num.Num) -> @kernel.Term raise,
     @equal.Conv,
@@ -2259,7 +2259,7 @@ let real_arith_v1_c : @lib.Cell[(@kernel.Term) -> @kernel.Thm raise] = @lib.Cell
 
 ///|
 /// `REAL_ARITH`
-pub fn real_arith_v1(x : @kernel.Term) -> @kernel.Thm raise {
+fn real_arith_v1(x : @kernel.Term) -> @kernel.Thm raise {
   real_arith_v1_c.get()(x)
 }
 

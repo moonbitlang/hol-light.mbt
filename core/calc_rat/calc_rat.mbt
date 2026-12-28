@@ -2145,17 +2145,6 @@ pub fn real_poly_pow_conv(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-let real_poly_conv_v1_c : @lib.Cell[(@kernel.Term) -> @kernel.Thm raise] = @lib.Cell::new(
-  "REAL_POLY_CONV",
-)
-
-///|
-/// `REAL_POLY_CONV`
-pub fn real_poly_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
-  real_poly_conv_v1_c.get()(x)
-}
-
-///|
 /// REAL_POLY_NEG_CONV, REAL_POLY_ADD_CONV, REAL_POLY_SUB_CONV, REAL_POLY_MUL_CONV, REAL_POLY_POW_CONV, REAL_POLY_CONV
 fn step_29() -> Unit raise {
   let (
@@ -2164,7 +2153,7 @@ fn step_29() -> Unit raise {
     real_poly_sub_conv,
     real_poly_mul_conv,
     real_poly_pow_conv,
-    real_poly_conv,
+    _,
   ) = @normalizer.semiring_normalizers_conv(@realarith.thm("REAL_POLY_CLAUSES"))(
     @realarith.thm("REAL_POLY_NEG_CLAUSES"),
   )(
@@ -2179,7 +2168,6 @@ fn step_29() -> Unit raise {
   real_poly_sub_conv_c.set(real_poly_sub_conv)
   real_poly_mul_conv_c.set(real_poly_mul_conv)
   real_poly_pow_conv_c.set(real_poly_pow_conv)
-  real_poly_conv_v1_c.set(real_poly_conv)
 }
 
 ///|

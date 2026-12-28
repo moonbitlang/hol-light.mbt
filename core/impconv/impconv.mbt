@@ -2,12 +2,12 @@
 
 ///|
 /// `t`
-pub type TsetT = @list.List[@kernel.Term]
+type TsetT = @list.List[@kernel.Term]
 
 ///|
 /// `t`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum TypeAnnotedTermT {
+priv enum TypeAnnotedTermT {
   Var_(String, @kernel.HolType)
   Const_(String, @kernel.HolType, @kernel.Term)
   Comb_(TypeAnnotedTermT, TypeAnnotedTermT, @kernel.HolType)
@@ -17,7 +17,7 @@ pub(all) enum TypeAnnotedTermT {
 ///|
 /// `term_label`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum FoNetsTermLabel {
+priv enum FoNetsTermLabel {
   Vnet(Int64)
   Lcnet(String, Int64)
   Cnet(String, Int64)
@@ -27,25 +27,24 @@ pub(all) enum FoNetsTermLabel {
 ///|
 /// `t`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum FoNetsT[TA] {
+priv enum FoNetsT[TA] {
   Netnode(@list.List[(FoNetsTermLabel, FoNetsT[TA])], @list.List[TA])
 }
 
 ///|
 /// `t`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum VarianceT {
+priv enum VarianceT {
   Co
   Contra
 }
 
 ///|
 /// `imp_conv`
-pub type ImpconvImpConv = (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+type ImpconvImpConv = (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 
 ///|
 /// `with_context`
-pub(all) enum ImpconvWithContext[TA] {
+priv enum ImpconvWithContext[TA] {
   With_context(
     TA,
     (TsetT) -> ImpconvWithContext[TA] raise,
@@ -55,15 +54,14 @@ pub(all) enum ImpconvWithContext[TA] {
 
 ///|
 /// `atomic`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum ImpconvAtomic {
+priv enum ImpconvAtomic {
   Atomic
   Non_atomic
 }
 
 ///|
 /// `annot_conv`
-pub type ImpconvAnnotConv = (@kernel.Term) -> (
+type ImpconvAnnotConv = (@kernel.Term) -> (
   @kernel.Thm,
   @kernel.Term?,
   @list.List[@kernel.Term],
@@ -71,13 +69,13 @@ pub type ImpconvAnnotConv = (@kernel.Term) -> (
 
 ///|
 /// `imp_mconv`
-pub type ImpconvImpMconv = (VarianceT) -> ((@kernel.Term) -> @list.List[
+type ImpconvImpMconv = (VarianceT) -> ((@kernel.Term) -> @list.List[
   @kernel.Thm,
 ] raise) raise
 
 ///|
 /// `annot_mconv`
-pub type ImpconvAnnotMconv = (@kernel.Term) -> @list.List[
+type ImpconvAnnotMconv = (@kernel.Term) -> @list.List[
   (@kernel.Thm, @kernel.Term?, @list.List[@kernel.Term]),
 ] raise
 
