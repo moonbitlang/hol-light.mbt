@@ -2021,18 +2021,9 @@ pub fn has_size_dimindex_rule(x : @kernel.HolType) -> @kernel.Thm raise {
 }
 
 ///|
-/// DIMINDEX_TAC
-fn step_69() -> Unit {
-  dimindex_tac_c.set(@tactics.conv_tac(@equal.once_depth_conv(dimindex_conv)))
-}
-
-///|
-let dimindex_tac_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new("DIMINDEX_TAC")
-
-///|
 /// `DIMINDEX_TAC`
-pub fn dimindex_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  dimindex_tac_c.get()(x)
+pub fn dimindex_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  @tactics.conv_tac(@equal.once_depth_conv(dimindex_conv))(g)
 }
 
 ///|
@@ -3372,7 +3363,6 @@ fn load_steps() -> Unit raise {
   step_66()
   step_67()
   step_68()
-  step_69()
   step_70()
   step_71()
   step_72()

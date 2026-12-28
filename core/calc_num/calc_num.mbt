@@ -8144,20 +8144,9 @@ pub fn num_red_conv(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-/// NUM_REDUCE_CONV
-fn step_34() -> Unit {
-  num_reduce_conv_c.set(@equal.depth_conv(num_red_conv))
-}
-
-///|
-let num_reduce_conv_c : @lib.Cell[@equal.Conv] = @lib.Cell::new(
-  "NUM_REDUCE_CONV",
-)
-
-///|
 /// `NUM_REDUCE_CONV`
-pub fn num_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
-  num_reduce_conv_c.get()(x)
+pub fn num_reduce_conv(tm : @kernel.Term) -> @kernel.Thm raise {
+  @equal.depth_conv(num_red_conv)(tm)
 }
 
 ///|
@@ -8220,20 +8209,9 @@ pub fn num_compute_conv(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-/// NUM_REDUCE_TAC
-fn step_37() -> Unit {
-  num_reduce_tac_c.set(@tactics.conv_tac(num_reduce_conv))
-}
-
-///|
-let num_reduce_tac_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new(
-  "NUM_REDUCE_TAC",
-)
-
-///|
 /// `NUM_REDUCE_TAC`
-pub fn num_reduce_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  num_reduce_tac_c.get()(x)
+pub fn num_reduce_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  @tactics.conv_tac(num_reduce_conv)(g)
 }
 
 ///|
@@ -8524,10 +8502,8 @@ fn load_steps() -> Unit raise {
   step_31()
   step_32()
   step_33()
-  step_34()
   step_35()
   step_36()
-  step_37()
   step_38()
   step_39()
   step_40()

@@ -444,20 +444,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// REAL_ARITH_TAC
-fn step_14() -> Unit {
-  real_arith_tac_c.set(@tactics.conv_tac(@realarith.real_arith))
-}
-
-///|
-let real_arith_tac_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new(
-  "REAL_ARITH_TAC",
-)
-
-///|
 /// `REAL_ARITH_TAC`
-pub fn real_arith_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  real_arith_tac_c.get()(x)
+pub fn real_arith_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  @tactics.conv_tac(@realarith.real_arith)(g)
 }
 
 ///|
@@ -11670,7 +11659,6 @@ fn load_steps() -> Unit raise {
   step_11()
   step_12()
   step_13()
-  step_14()
   step_15()
   step_16()
   step_17()

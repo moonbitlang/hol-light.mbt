@@ -16,18 +16,11 @@
 //   private and those unreachable definitions have been pruned.
 
 ///|
-/// metisverb
-fn step_1() -> Unit {
-  metisverb_c.set(Ref::{ val: false, })
-}
+let metisverb_val : Ref[Bool] = Ref::{ val: false, }
 
 ///|
-let metisverb_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("metisverb")
-
-///|
-/// `metisverb`
 fn metisverb() -> Ref[Bool] {
-  metisverb_c.get()
+  metisverb_val
 }
 
 ///|
@@ -427,41 +420,16 @@ fn divides(x100 : (Int64, Int64)) -> Bool raise {
 }
 
 ///|
-/// divides
-fn step_2() -> Unit {
-  divides_v1_c.set(fn(x103 : Int64) -> ((Int64) -> Bool raise) {
-    fn(x104 : Int64) -> Bool raise {
-      ((x101 : Int64, x102 : Int64) => @lib.curry(divides, x101, x102))(
-        x103, x104,
-      )
-    }
-  })
+fn divides_v1(x : Int64) -> (Int64) -> Bool raise {
+  y => @lib.curry(divides, x, y)
 }
 
 ///|
-let divides_v1_c : @lib.Cell[(Int64) -> ((Int64) -> Bool raise) raise] = @lib.Cell::new(
-  "divides",
-)
+let generator_val : Ref[Int64] = Ref::{ val: 0L, }
 
 ///|
-/// `divides`
-fn divides_v1(x : Int64) -> ((Int64) -> Bool raise) raise {
-  divides_v1_c.get()(x)
-}
-
-///|
-/// generator
-fn step_3() -> Unit {
-  generator_c.set(Ref::{ val: 0L, })
-}
-
-///|
-let generator_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new("generator")
-
-///|
-/// `generator`
 fn generator() -> Ref[Int64] {
-  generator_c.get()
+  generator_val
 }
 
 ///|
@@ -488,22 +456,8 @@ fn newint(x108 : Unit) -> Int64 {
 type Name = String
 
 ///|
-/// compare
-fn step_6() -> Unit {
-  compare_v10_c.set(fn(x937 : String) -> ((String) -> Int64 raise) {
-    fn(x938 : String) -> Int64 { Int::to_int64(Compare::compare(x937, x938)) }
-  })
-}
-
-///|
-let compare_v10_c : @lib.Cell[(Name) -> ((Name) -> Int64 raise) raise] = @lib.Cell::new(
-  "compare",
-)
-
-///|
-/// `compare`
-fn compare_v10(x : Name) -> ((Name) -> Int64 raise) raise {
-  compare_v10_c.get()(x)
+fn compare_v10(x : Name) -> (Name) -> Int64 {
+  y => Int::to_int64(Compare::compare(x, y))
 }
 
 ///|
@@ -518,18 +472,11 @@ fn[TA : Compare] equal_v6(
 }
 
 ///|
-/// prefix
-fn step_7() -> Unit {
-  prefix_c.set("_")
-}
+let prefix_val : String = "_"
 
 ///|
-let prefix_c : @lib.Cell[String] = @lib.Cell::new("prefix")
-
-///|
-/// `prefix`
 fn prefix() -> String {
-  prefix_c.get()
+  prefix_val
 }
 
 ///|
@@ -575,68 +522,8 @@ fn fromstring(x952 : String) -> Name {
 type NameArity = (Name, Int64)
 
 ///|
-/// `arity`
-fn arity(x1180 : String, x1181 : Int64) -> Int64 {
-  let (_, i) = (x1180, x1181)
-  i
-}
-
-///|
-/// `nary`
-fn nary(x1182 : Int64, x1183 : (String, Int64)) -> Bool {
-  let i = x1182
-  let n_i = x1183
-  arity(n_i.0, n_i.1) == i
-}
-
-///|
-/// nullary
-fn step_16() -> Unit {
-  nullary_c.set((x1184 : (String, Int64)) => nary(0L, x1184))
-}
-
-///|
-let nullary_c : @lib.Cell[(NameArity) -> Bool raise] = @lib.Cell::new("nullary")
-
-///|
-/// `nullary`
-fn nullary(x : NameArity) -> Bool raise {
-  nullary_c.get()(x)
-}
-
-///|
-/// unary
-fn step_17() -> Unit {
-  unary_c.set((x1185 : (String, Int64)) => nary(1L, x1185))
-}
-
-///|
-let unary_c : @lib.Cell[(NameArity) -> Bool raise] = @lib.Cell::new("unary")
-
-///|
-/// binary
-fn step_18() -> Unit {
-  binary_c.set((x1186 : (String, Int64)) => nary(2L, x1186))
-}
-
-///|
-let binary_c : @lib.Cell[(NameArity) -> Bool raise] = @lib.Cell::new("binary")
-
-///|
-/// ternary
-fn step_19() -> Unit {
-  ternary_c.set((x1187 : (String, Int64)) => nary(3L, x1187))
-}
-
-///|
-let ternary_c : @lib.Cell[(NameArity) -> Bool raise] = @lib.Cell::new("ternary")
-
-///|
 /// `compare`
-fn compare_v15(
-  x1188 : (String, Int64),
-  x1189 : (String, Int64),
-) -> Int64 raise {
+fn compare_v15(x1188 : (String, Int64), x1189 : (String, Int64)) -> Int64 {
   let (n1, i1) = x1188
   let (n2, i2) = x1189
   let c = compare_v10(n1)(n2)
@@ -688,17 +575,6 @@ fn[TA, TB] pk_l(
 }
 
 ///|
-/// allNullary
-fn step_28() -> Unit {
-  allnullary_c.set(sset_all(nullary))
-}
-
-///|
-let allnullary_c : @lib.Cell[(@sorted_set.SortedSet[NameArity]) -> Bool raise] = @lib.Cell::new(
-  "allNullary",
-)
-
-///|
 /// `var`
 type Var = Name
 
@@ -742,24 +618,6 @@ impl Compare for Term with fn compare(self, other) {
 }
 
 ///|
-/// `destVar`
-fn destvar(x1424 : Term) -> Name raise {
-  match x1424 {
-    Term::Var(v) => v
-    Term::Fn(_) => raise Failure("destVar")
-  }
-}
-
-///|
-/// isVar
-fn step_29() -> Unit {
-  isvar_c.set((x1425 : Term) => @lib.can(destvar, x1425))
-}
-
-///|
-let isvar_c : @lib.Cell[(Term) -> Bool raise] = @lib.Cell::new("isVar")
-
-///|
 /// `equalVar`
 fn equalvar(x1426 : String, x1427 : Term) -> Bool {
   let v = x1426
@@ -768,24 +626,6 @@ fn equalvar(x1426 : String, x1427 : Term) -> Bool {
     _ => false
   }
 }
-
-///|
-/// `destFn`
-fn destfn(x1428 : Term) -> (Name, @list.List[Term]) raise {
-  match x1428 {
-    Term::Fn(f) => f
-    Term::Var(_) => raise Failure("destFn")
-  }
-}
-
-///|
-/// isFn
-fn step_30() -> Unit {
-  isfn_c.set((x1429 : Term) => @lib.can(destfn, x1429))
-}
-
-///|
-let isfn_c : @lib.Cell[(Term) -> Bool raise] = @lib.Cell::new("isFn")
 
 ///|
 /// `functions`
@@ -825,51 +665,19 @@ fn functionnames(x1438 : Term) -> @sorted_set.SortedSet[Name] raise {
 }
 
 ///|
-/// `destConst`
-fn destconst(x1442 : Term) -> Name raise {
-  match x1442 {
-    Term::Fn((c, Empty)) => c
-    _ => raise Failure("destConst")
-  }
-}
+let var_symbols_val : Int64 = 1L
 
 ///|
-/// isConst
-fn step_31() -> Unit {
-  isconst_c.set((x1443 : Term) => @lib.can(destconst, x1443))
-}
-
-///|
-let isconst_c : @lib.Cell[(Term) -> Bool raise] = @lib.Cell::new("isConst")
-
-///|
-/// vAR_SYMBOLS
-fn step_32() -> Unit {
-  var_symbols_c.set(1L)
-}
-
-///|
-let var_symbols_c : @lib.Cell[Int64] = @lib.Cell::new("vAR_SYMBOLS")
-
-///|
-/// `vAR_SYMBOLS`
 fn var_symbols() -> Int64 {
-  var_symbols_c.get()
+  var_symbols_val
 }
 
 ///|
-/// fN_SYMBOLS
-fn step_33() -> Unit {
-  fn_symbols_c.set(1L)
-}
+let fn_symbols_val : Int64 = 1L
 
 ///|
-let fn_symbols_c : @lib.Cell[Int64] = @lib.Cell::new("fN_SYMBOLS")
-
-///|
-/// `fN_SYMBOLS`
 fn fn_symbols() -> Int64 {
-  fn_symbols_c.get()
+  fn_symbols_val
 }
 
 ///|
@@ -1146,37 +954,19 @@ fn variantprime_v1(x1489 : @sorted_set.SortedSet[String]) -> ((Name) -> Name rai
 }
 
 ///|
-/// hasTypeFunctionName
-fn step_35() -> Unit {
-  hastypefunctionname_c.set(fromstring(":"))
-}
+let hastypefunctionname_val : Name = fromstring(":")
 
 ///|
-let hastypefunctionname_c : @lib.Cell[Name] = @lib.Cell::new(
-  "hasTypeFunctionName",
-)
-
-///|
-/// `hasTypeFunctionName`
 fn hastypefunctionname() -> Name {
-  hastypefunctionname_c.get()
+  hastypefunctionname_val
 }
 
 ///|
-/// hasTypeFunction
-fn step_36() -> Unit {
-  hastypefunction_c.set((hastypefunctionname(), 2L))
-}
+let hastypefunction_val : (Name, Int64) = (hastypefunctionname(), 2L)
 
 ///|
-let hastypefunction_c : @lib.Cell[(Name, Int64)] = @lib.Cell::new(
-  "hasTypeFunction",
-)
-
-///|
-/// `hasTypeFunction`
 fn hastypefunction() -> (Name, Int64) {
-  hastypefunction_c.get()
+  hastypefunction_val
 }
 
 ///|
@@ -1195,24 +985,6 @@ fn destfnhastype(
     }
   }
 }
-
-///|
-/// isFnHasType
-fn step_37() -> Unit {
-  isfnhastype_c.set((x1499 : (String, @list.List[Term])) => {
-    @lib.can(
-      fn(x1498 : (String, @list.List[Term])) -> (Term, Term) raise {
-        destfnhastype(x1498.0, x1498.1)
-      },
-      x1499,
-    )
-  })
-}
-
-///|
-let isfnhastype_c : @lib.Cell[((FunctionName, @list.List[Term])) -> Bool raise] = @lib.Cell::new(
-  "isFnHasType",
-)
 
 ///|
 /// `isTypedVar`
@@ -1328,18 +1100,11 @@ fn[TA] f_l_1(
 }
 
 ///|
-/// appName
-fn step_38() -> Unit {
-  appname_c.set(fromstring("."))
-}
+let appname_val : Name = fromstring(".")
 
 ///|
-let appname_c : @lib.Cell[Name] = @lib.Cell::new("appName")
-
-///|
-/// `appName`
 fn appname() -> Name {
-  appname_c.get()
+  appname_val
 }
 
 ///|
@@ -1360,24 +1125,6 @@ fn destfnapp(
 }
 
 ///|
-/// isFnApp
-fn step_39() -> Unit {
-  isfnapp_c.set((x1518 : (String, @list.List[Term])) => {
-    @lib.can(
-      fn(x1517 : (String, @list.List[Term])) -> (Term, Term) raise {
-        destfnapp(x1517.0, x1517.1)
-      },
-      x1518,
-    )
-  })
-}
-
-///|
-let isfnapp_c : @lib.Cell[((Name, @list.List[Term])) -> Bool raise] = @lib.Cell::new(
-  "isFnApp",
-)
-
-///|
 /// `destApp`
 fn destapp(x1519 : Term) -> (Term, Term) raise {
   let tm = x1519
@@ -1386,15 +1133,6 @@ fn destapp(x1519 : Term) -> (Term, Term) raise {
     Term::Fn(letc) => destfnapp(letc.0, letc.1)
   }
 }
-
-///|
-/// isApp
-fn step_40() -> Unit {
-  isapp_c.set((x1520 : Term) => @lib.can(destapp, x1520))
-}
-
-///|
-let isapp_c : @lib.Cell[(Term) -> Bool raise] = @lib.Cell::new("isApp")
 
 ///|
 /// `stripApp`
@@ -1432,18 +1170,11 @@ priv enum Subst {
 }
 
 ///|
-/// empty
-fn step_42() -> Unit {
-  empty_v13_c.set(Subst::Subst(@sorted_map.SortedMap::empty()))
-}
+let empty_v13_val : Subst = Subst::Subst(@sorted_map.SortedMap::empty())
 
 ///|
-let empty_v13_c : @lib.Cell[Subst] = @lib.Cell::new("empty")
-
-///|
-/// `empty`
 fn empty_v13() -> Subst {
-  empty_v13_c.get()
+  empty_v13_val
 }
 
 ///|
@@ -1662,41 +1393,6 @@ fn[TA, TB] compatible_l(x1698 : (TA, Term), x1699 : (TB, Term)) -> Term? raise {
 }
 
 ///|
-/// `invert`
-fn invert(x1701 : Subst) -> Subst raise {
-  match x1701 {
-    Subst::Subst(m) => {
-      let inv : ((String, Term, @sorted_map.SortedMap[String, Term])) -> @sorted_map.SortedMap[String, Term] raise = fn(
-        x1702 : (String, Term, @sorted_map.SortedMap[String, Term]),
-      ) -> @sorted_map.SortedMap[String, Term] raise {
-        match x1702 {
-          (v, Term::Var(w), s) =>
-            if smap_indomain(w)(s) {
-              raise Failure("Substitute.invert: non-injective")
-            } else {
-              smap_insert(s, (w, Term::Var(v)))
-            }
-          (_, Term::Fn(_), _) =>
-            raise Failure("Substitute.invert: non-variable")
-        }
-      }
-      Subst::Subst(smap_foldl(inv, @sorted_map.SortedMap::empty(), m))
-    }
-  }
-}
-
-///|
-/// isRenaming
-fn step_43() -> Unit {
-  isrenaming_c.set((x1703 : Subst) => @lib.can(invert, x1703))
-}
-
-///|
-let isrenaming_c : @lib.Cell[(Subst) -> Bool raise] = @lib.Cell::new(
-  "isRenaming",
-)
-
-///|
 /// `freshVars`
 fn freshvars(x1704 : @sorted_set.SortedSet[String]) -> Subst raise {
   let s = x1704
@@ -1708,65 +1404,6 @@ fn freshvars(x1704 : @sorted_set.SortedSet[String]) -> Subst raise {
     insert_v5(m)(t1706)
   }
   sset_foldl(add_1)(empty_v13())(s)
-}
-
-///|
-/// redexes
-fn step_44() -> Unit {
-  redexes_c.set((x1711 : Subst) => {
-    foldl_v10(
-      fn(x1710 : (String, Term, @sorted_set.SortedSet[String])) -> @sorted_set.SortedSet[String] {
-        add_l(x1710.0, x1710.1, x1710.2)
-      },
-      @sorted_set.SortedSet::empty(),
-      x1711,
-    )
-  })
-}
-
-///|
-let redexes_c : @lib.Cell[(Subst) -> @sorted_set.SortedSet[Name] raise] = @lib.Cell::new(
-  "redexes",
-)
-
-///|
-fn[TA] add_l(
-  x1707 : String,
-  x1708 : TA,
-  x1709 : @sorted_set.SortedSet[String],
-) -> @sorted_set.SortedSet[Name] {
-  let (v, _, s) = (x1707, x1708, x1709)
-  s.insert(v)
-}
-
-///|
-/// residueFreeVars
-fn step_45() -> Unit {
-  residuefreevars_c.set((x1717 : Subst) => {
-    foldl_v10(
-      fn(x1716 : (String, Term, @sorted_set.SortedSet[String])) -> @sorted_set.SortedSet[String] raise {
-        add_l_1(x1716.0, x1716.1, x1716.2)
-      },
-      @sorted_set.SortedSet::empty(),
-      x1717,
-    )
-  })
-}
-
-///|
-let residuefreevars_c : @lib.Cell[(Subst) -> @sorted_set.SortedSet[Name] raise] = @lib.Cell::new(
-  "residueFreeVars",
-)
-
-///|
-fn[TA] add_l_1(
-  x1712 : TA,
-  x1713 : Term,
-  x1714 : @sorted_set.SortedSet[String],
-) -> @sorted_set.SortedSet[Name] raise {
-  let (_, t, s) = (x1712, x1713, x1714)
-  let t1715 = freevars(t)
-  sset_union(s)(t1715)
 }
 
 ///|
@@ -1786,38 +1423,6 @@ fn step_46() -> Unit {
 let freevars_v1_c : @lib.Cell[(Subst) -> @sorted_set.SortedSet[Name] raise] = @lib.Cell::new(
   "freeVars",
 )
-
-///|
-/// functions
-fn step_47() -> Unit {
-  functions_v1_c.set((x1726 : Subst) => {
-    foldl_v10(
-      fn(
-        x1725 : (String, Term, @sorted_set.SortedSet[(String, Int64)]),
-      ) -> @sorted_set.SortedSet[(String, Int64)] raise {
-        add_l_2(x1725.0, x1725.1, x1725.2)
-      },
-      @sorted_set.SortedSet::empty(),
-      x1726,
-    )
-  })
-}
-
-///|
-let functions_v1_c : @lib.Cell[(Subst) -> @sorted_set.SortedSet[(Name, Int64)] raise] = @lib.Cell::new(
-  "functions",
-)
-
-///|
-fn[TA] add_l_2(
-  x1721 : TA,
-  x1722 : Term,
-  x1723 : @sorted_set.SortedSet[(String, Int64)],
-) -> @sorted_set.SortedSet[(Name, Int64)] raise {
-  let (_, t, s) = (x1721, x1722, x1723)
-  let t1724 = functions(t)
-  sset_union(s)(t1724)
-}
 
 ///|
 /// `matchTerms`
@@ -2281,63 +1886,32 @@ fn[TA : Compare] unify_v1(
 }
 
 ///|
-/// eqRelationName
-fn step_51() -> Unit {
-  eqrelationname_c.set(fromstring("="))
-}
+let eqrelationname_val : Name = fromstring("=")
 
 ///|
-let eqrelationname_c : @lib.Cell[Name] = @lib.Cell::new("eqRelationName")
-
-///|
-/// `eqRelationName`
 fn eqrelationname() -> Name {
-  eqrelationname_c.get()
+  eqrelationname_val
 }
 
 ///|
-/// eqRelationArity
-fn step_52() -> Unit {
-  eqrelationarity_c.set(2L)
-}
+let eqrelationarity_val : Int64 = 2L
 
 ///|
-let eqrelationarity_c : @lib.Cell[Int64] = @lib.Cell::new("eqRelationArity")
-
-///|
-/// `eqRelationArity`
 fn eqrelationarity() -> Int64 {
-  eqrelationarity_c.get()
+  eqrelationarity_val
 }
 
 ///|
-/// eqRelation
-fn step_53() -> Unit {
-  eqrelation_c.set((eqrelationname(), eqrelationarity()))
-}
+let eqrelation_val : (Name, Int64) = (eqrelationname(), eqrelationarity())
 
 ///|
-let eqrelation_c : @lib.Cell[(Name, Int64)] = @lib.Cell::new("eqRelation")
-
-///|
-/// `eqRelation`
 fn eqrelation() -> (Name, Int64) {
-  eqrelation_c.get()
+  eqrelation_val
 }
 
 ///|
-/// mkEq
-fn step_54() -> Unit {
-  mkeq_c.set((x1800 : (Term, Term)) => mkbinop_v1(eqrelationname(), x1800))
-}
-
-///|
-let mkeq_c : @lib.Cell[((Term, Term)) -> Atom raise] = @lib.Cell::new("mkEq")
-
-///|
-/// `mkEq`
-fn mkeq(x : (Term, Term)) -> Atom raise {
-  mkeq_c.get()(x)
+fn mkeq(x : (Term, Term)) -> Atom {
+  mkbinop_v1(eqrelationname(), x)
 }
 
 ///|
@@ -2356,7 +1930,7 @@ fn[TA] iseq(x1802 : (String, @list.List[TA])) -> Bool raise {
 
 ///|
 /// `mkRefl`
-fn mkrefl(x1803 : Term) -> Atom raise {
+fn mkrefl(x1803 : Term) -> Atom {
   let tm = x1803
   mkeq((tm, tm))
 }
@@ -2452,59 +2026,6 @@ priv enum Formula {
   Forall(Var, Formula)
   Exists(Var, Formula)
 }
-
-///|
-/// `destBoolean`
-fn destboolean(_x2046 : Formula) -> Bool raise {
-  raise Failure("destBoolean")
-}
-
-///|
-/// isBoolean
-fn step_63() -> Unit {
-  isboolean_c.set((x2047 : Formula) => @lib.can(destboolean, x2047))
-}
-
-///|
-let isboolean_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new(
-  "isBoolean",
-)
-
-///|
-/// `destAtom`
-fn destatom(x2062 : Formula) -> Atom raise {
-  match x2062 {
-    Formula::Atom(atm) => atm
-    _ => raise Failure("Formula.destAtom")
-  }
-}
-
-///|
-/// isAtom
-fn step_64() -> Unit {
-  isatom_c.set((x2063 : Formula) => @lib.can(destatom, x2063))
-}
-
-///|
-let isatom_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isAtom")
-
-///|
-/// `destNeg`
-fn destneg(x2064 : Formula) -> Formula raise {
-  match x2064 {
-    Formula::Not(p) => p
-    _ => raise Failure("Formula.destNeg")
-  }
-}
-
-///|
-/// isNeg
-fn step_65() -> Unit {
-  isneg_c.set((x2065 : Formula) => @lib.can(destneg, x2065))
-}
-
-///|
-let isneg_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isNeg")
 
 ///|
 /// stripNeg
@@ -2675,24 +2196,6 @@ let flattenequiv_c : @lib.Cell[(Formula) -> @list.List[Formula] raise] = @lib.Ce
 )
 
 ///|
-/// `destForall`
-fn destforall(x2093 : Formula) -> (Var, Formula) raise {
-  match x2093 {
-    Formula::Forall(v, f) => (v, f)
-    _ => raise Failure("destForall")
-  }
-}
-
-///|
-/// isForall
-fn step_73() -> Unit {
-  isforall_c.set((x2094 : Formula) => @lib.can(destforall, x2094))
-}
-
-///|
-let isforall_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isForall")
-
-///|
 /// stripForall
 fn step_74() -> Unit {
   fn strip(
@@ -2712,24 +2215,6 @@ fn step_74() -> Unit {
 let stripforall_c : @lib.Cell[(Formula) -> (@list.List[Var], Formula) raise] = @lib.Cell::new(
   "stripForall",
 )
-
-///|
-/// `destExists`
-fn destexists(x2102 : Formula) -> (Var, Formula) raise {
-  match x2102 {
-    Formula::Exists(v, f) => (v, f)
-    _ => raise Failure("destExists")
-  }
-}
-
-///|
-/// isExists
-fn step_75() -> Unit {
-  isexists_c.set((x2103 : Formula) => @lib.can(destexists, x2103))
-}
-
-///|
-let isexists_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isExists")
 
 ///|
 /// stripExists
@@ -2968,174 +2453,51 @@ fn substquant(
 }
 
 ///|
-/// subst
-fn step_77() -> Unit {
-  subst_v2_c.set(fn(x2157 : Subst) -> ((Formula) -> Formula raise) {
-    fn(x2158 : Formula) -> Formula raise { substcheck(x2157, x2158) }
-  })
-}
+let conjunctionname_val : Name = fromstring("/\\")
 
 ///|
-let subst_v2_c : @lib.Cell[(Subst) -> ((Formula) -> Formula raise) raise] = @lib.Cell::new(
-  "subst",
-)
-
-///|
-/// `destEq`
-fn desteq_v1(x2160 : Formula) -> (Term, Term) raise {
-  let fm = x2160
-  desteq(destatom(fm))
-}
-
-///|
-/// isEq
-fn step_78() -> Unit {
-  iseq_v1_c.set((x2161 : Formula) => @lib.can(desteq_v1, x2161))
-}
-
-///|
-let iseq_v1_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isEq")
-
-///|
-/// `destNeq`
-fn destneq(x2163 : Formula) -> (Term, Term) raise {
-  match x2163 {
-    Formula::Not(fm) => desteq_v1(fm)
-    _ => raise Failure("Formula.destNeq")
-  }
-}
-
-///|
-/// isNeq
-fn step_79() -> Unit {
-  isneq_c.set((x2164 : Formula) => @lib.can(destneq, x2164))
-}
-
-///|
-let isneq_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isNeq")
-
-///|
-/// `destRefl`
-fn destrefl_v1(x2166 : Formula) -> Term raise {
-  let fm = x2166
-  destrefl(destatom(fm))
-}
-
-///|
-/// isRefl
-fn step_80() -> Unit {
-  isrefl_v1_c.set((x2167 : Formula) => @lib.can(destrefl_v1, x2167))
-}
-
-///|
-let isrefl_v1_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isRefl")
-
-///|
-/// truthName
-fn step_81() -> Unit {
-  truthname_c.set(fromstring("T"))
-}
-
-///|
-let truthname_c : @lib.Cell[Name] = @lib.Cell::new("truthName")
-
-///|
-/// falsityName
-fn step_82() -> Unit {
-  falsityname_c.set(fromstring("F"))
-}
-
-///|
-let falsityname_c : @lib.Cell[Name] = @lib.Cell::new("falsityName")
-
-///|
-/// conjunctionName
-fn step_83() -> Unit {
-  conjunctionname_c.set(fromstring("/\\"))
-}
-
-///|
-let conjunctionname_c : @lib.Cell[Name] = @lib.Cell::new("conjunctionName")
-
-///|
-/// `conjunctionName`
 fn conjunctionname() -> Name {
-  conjunctionname_c.get()
+  conjunctionname_val
 }
 
 ///|
-/// disjunctionName
-fn step_84() -> Unit {
-  disjunctionname_c.set(fromstring("\\/"))
-}
+let disjunctionname_val : Name = fromstring("\\/")
 
 ///|
-let disjunctionname_c : @lib.Cell[Name] = @lib.Cell::new("disjunctionName")
-
-///|
-/// `disjunctionName`
 fn disjunctionname() -> Name {
-  disjunctionname_c.get()
+  disjunctionname_val
 }
 
 ///|
-/// implicationName
-fn step_85() -> Unit {
-  implicationname_c.set(fromstring("==>"))
-}
+let implicationname_val : Name = fromstring("==>")
 
 ///|
-let implicationname_c : @lib.Cell[Name] = @lib.Cell::new("implicationName")
-
-///|
-/// `implicationName`
 fn implicationname() -> Name {
-  implicationname_c.get()
+  implicationname_val
 }
 
 ///|
-/// equivalenceName
-fn step_86() -> Unit {
-  equivalencename_c.set(fromstring("<=>"))
-}
+let equivalencename_val : Name = fromstring("<=>")
 
 ///|
-let equivalencename_c : @lib.Cell[Name] = @lib.Cell::new("equivalenceName")
-
-///|
-/// `equivalenceName`
 fn equivalencename() -> Name {
-  equivalencename_c.get()
+  equivalencename_val
 }
 
 ///|
-/// universalName
-fn step_87() -> Unit {
-  universalname_c.set(fromstring("forall"))
-}
+let universalname_val : Name = fromstring("forall")
 
 ///|
-let universalname_c : @lib.Cell[Name] = @lib.Cell::new("universalName")
-
-///|
-/// `universalName`
 fn universalname() -> Name {
-  universalname_c.get()
+  universalname_val
 }
 
 ///|
-/// existentialName
-fn step_88() -> Unit {
-  existentialname_c.set(fromstring("?"))
-}
+let existentialname_val : Name = fromstring("?")
 
 ///|
-let existentialname_c : @lib.Cell[Name] = @lib.Cell::new("existentialName")
-
-///|
-/// `existentialName`
 fn existentialname() -> Name {
-  existentialname_c.get()
+  existentialname_val
 }
 
 ///|
@@ -3361,7 +2723,7 @@ fn unify_v2(
 
 ///|
 /// `mkEq`
-fn mkeq_v2(x2478 : (Term, Term)) -> Literal raise {
+fn mkeq_v2(x2478 : (Term, Term)) -> Literal {
   let l_r = x2478
   (true, mkeq(l_r))
 }
@@ -3378,19 +2740,8 @@ fn desteq_v2(
 }
 
 ///|
-/// isEq
-fn step_98() -> Unit {
-  iseq_v2_c.set((x2480 : (Bool, (String, @list.List[Term]))) => {
-    @lib.can(desteq_v2, x2480)
-  })
-}
-
-///|
-let iseq_v2_c : @lib.Cell[(Literal) -> Bool raise] = @lib.Cell::new("isEq")
-
-///|
 /// `mkNeq`
-fn mkneq_v1(x2481 : (Term, Term)) -> Literal raise {
+fn mkneq_v1(x2481 : (Term, Term)) -> Literal {
   let l_r = x2481
   (false, mkeq(l_r))
 }
@@ -3407,20 +2758,10 @@ fn destneq_v1(
 }
 
 ///|
-/// isNeq
-fn step_99() -> Unit {
-  isneq_v1_c.set((x2483 : (Bool, (String, @list.List[Term]))) => {
-    @lib.can(destneq_v1, x2483)
-  })
-}
-
-///|
-let isneq_v1_c : @lib.Cell[(Literal) -> Bool raise] = @lib.Cell::new("isNeq")
-
-///|
-/// `isNeq`
 fn isneq_v1(x : Literal) -> Bool raise {
-  isneq_v1_c.get()(x)
+  ((x2483 : (Bool, (String, @list.List[Term]))) => {
+    @lib.can(destneq_v1, x2483)
+  })(x)
 }
 
 ///|
@@ -3433,19 +2774,6 @@ fn destrefl_v2(x2485 : (Bool, (String, @list.List[Term]))) -> Term raise {
 }
 
 ///|
-/// isRefl
-fn step_100() -> Unit {
-  isrefl_v2_c.set((x2486 : (Bool, (String, @list.List[Term]))) => {
-    @lib.can(destrefl_v2, x2486)
-  })
-}
-
-///|
-let isrefl_v2_c : @lib.Cell[((Bool, (Name, @list.List[Term]))) -> Bool raise] = @lib.Cell::new(
-  "isRefl",
-)
-
-///|
 /// `destIrrefl`
 fn destirrefl(x2488 : (Bool, (String, @list.List[Term]))) -> Term raise {
   match x2488 {
@@ -3453,19 +2781,6 @@ fn destirrefl(x2488 : (Bool, (String, @list.List[Term]))) -> Term raise {
     (false, atm) => destrefl(atm)
   }
 }
-
-///|
-/// isIrrefl
-fn step_101() -> Unit {
-  isirrefl_c.set((x2489 : (Bool, (String, @list.List[Term]))) => {
-    @lib.can(destirrefl, x2489)
-  })
-}
-
-///|
-let isirrefl_c : @lib.Cell[((Bool, (Name, @list.List[Term]))) -> Bool raise] = @lib.Cell::new(
-  "isIrrefl",
-)
 
 ///|
 /// `sym`
@@ -3804,15 +3119,6 @@ fn destunit(x2980 : Thm) -> Literal raise {
 }
 
 ///|
-/// isUnit
-fn step_125() -> Unit {
-  isunit_c.set((x2981 : Thm) => @lib.can(destunit, x2981))
-}
-
-///|
-let isunit_c : @lib.Cell[(Thm) -> Bool raise] = @lib.Cell::new("isUnit")
-
-///|
 /// `destUnitEq`
 fn destuniteq(x2982 : Thm) -> (Term, Term) raise {
   let th = x2982
@@ -3820,18 +3126,8 @@ fn destuniteq(x2982 : Thm) -> (Term, Term) raise {
 }
 
 ///|
-/// isUnitEq
-fn step_126() -> Unit {
-  isuniteq_c.set((x2983 : Thm) => @lib.can(destuniteq, x2983))
-}
-
-///|
-let isuniteq_c : @lib.Cell[(Thm) -> Bool raise] = @lib.Cell::new("isUnitEq")
-
-///|
-/// `isUnitEq`
 fn isuniteq(x : Thm) -> Bool raise {
-  isuniteq_c.get()(x)
+  ((x2983 : Thm) => @lib.can(destuniteq, x2983))(x)
 }
 
 ///|
@@ -3987,7 +3283,7 @@ fn resolve(
 
 ///|
 /// `refl`
-fn refl(x3008 : Term) -> Thm raise {
+fn refl(x3008 : Term) -> Thm {
   let tm = x3008
   Thm::Thm(
     @sorted_set.SortedSet::singleton((true, mkrefl(tm))),
@@ -4302,110 +3598,59 @@ let freevars_v7_c : @lib.Cell[
 ] = @lib.Cell::new("freeVars")
 
 ///|
-/// xVarName
-fn step_128() -> Unit {
-  xvarname_c.set(fromstring("x"))
-}
+let xvarname_val : Name = fromstring("x")
 
 ///|
-let xvarname_c : @lib.Cell[Name] = @lib.Cell::new("xVarName")
-
-///|
-/// `xVarName`
 fn xvarname() -> Name {
-  xvarname_c.get()
+  xvarname_val
 }
 
 ///|
-/// xVar
-fn step_129() -> Unit {
-  xvar_c.set(Term::Var(xvarname()))
-}
+let xvar_val : Term = Term::Var(xvarname())
 
 ///|
-let xvar_c : @lib.Cell[Term] = @lib.Cell::new("xVar")
-
-///|
-/// `xVar`
 fn xvar() -> Term {
-  xvar_c.get()
+  xvar_val
 }
 
 ///|
-/// yVarName
-fn step_130() -> Unit {
-  yvarname_c.set(fromstring("y"))
-}
+let yvarname_val : Name = fromstring("y")
 
 ///|
-let yvarname_c : @lib.Cell[Name] = @lib.Cell::new("yVarName")
-
-///|
-/// `yVarName`
 fn yvarname() -> Name {
-  yvarname_c.get()
+  yvarname_val
 }
 
 ///|
-/// yVar
-fn step_131() -> Unit {
-  yvar_c.set(Term::Var(yvarname()))
-}
+let yvar_val : Term = Term::Var(yvarname())
 
 ///|
-let yvar_c : @lib.Cell[Term] = @lib.Cell::new("yVar")
-
-///|
-/// `yVar`
 fn yvar() -> Term {
-  yvar_c.get()
+  yvar_val
 }
 
 ///|
-/// zVarName
-fn step_132() -> Unit {
-  zvarname_c.set(fromstring("z"))
-}
+let zvarname_val : Name = fromstring("z")
 
 ///|
-let zvarname_c : @lib.Cell[Name] = @lib.Cell::new("zVarName")
-
-///|
-/// `zVarName`
 fn zvarname() -> Name {
-  zvarname_c.get()
+  zvarname_val
 }
 
 ///|
-/// zVar
-fn step_133() -> Unit {
-  zvar_c.set(Term::Var(zvarname()))
-}
+let zvar_val : Term = Term::Var(zvarname())
 
 ///|
-let zvar_c : @lib.Cell[Term] = @lib.Cell::new("zVar")
-
-///|
-/// `zVar`
 fn zvar() -> Term {
-  zvar_c.get()
+  zvar_val
 }
 
 ///|
 /// `reflexivityRule`
-fn reflexivityrule(x3062 : Term) -> Thm raise {
+fn reflexivityrule(x3062 : Term) -> Thm {
   let x = x3062
   refl(x)
 }
-
-///|
-/// reflexivity
-fn step_134() -> Unit raise {
-  reflexivity_c.set(reflexivityrule(xvar()))
-}
-
-///|
-let reflexivity_c : @lib.Cell[Thm] = @lib.Cell::new("reflexivity")
 
 ///|
 /// `symmetryRule`
@@ -4473,7 +3718,7 @@ type Equation = ((Term, Term), Thm)
 
 ///|
 /// `equationLiteral`
-fn equationliteral(x3067 : (Term, Term), x3068 : Thm) -> Literal? raise {
+fn equationliteral(x3067 : (Term, Term), x3068 : Thm) -> Literal? {
   let (t_u, th) = (x3067, x3068)
   let lit = mkeq_v2(t_u)
   let t3069 = clause(th)
@@ -4486,7 +3731,7 @@ fn equationliteral(x3067 : (Term, Term), x3068 : Thm) -> Literal? raise {
 
 ///|
 /// `reflEqn`
-fn refleqn(x3070 : Term) -> ((Term, Term), Thm) raise {
+fn refleqn(x3070 : Term) -> ((Term, Term), Thm) {
   let t = x3070
   ((t, t), refl(t))
 }
@@ -4551,7 +3796,7 @@ type Conv = (Term) -> (Term, Thm) raise
 
 ///|
 /// `allConv`
-fn allconv(x3074 : Term) -> (Term, Thm) raise {
+fn allconv(x3074 : Term) -> (Term, Thm) {
   let tm = x3074
   (tm, refl(tm))
 }
@@ -4609,7 +3854,7 @@ fn tryconv(
   x3085 : (Term) -> (Term, Thm) raise,
 ) -> ((Term) -> (Term, Thm) raise) {
   let conv = x3085
-  (x3087 : Term) => orelseconv(conv, allconv, x3087)
+  (x3087 : Term) => orelseconv(conv, t => allconv(t), x3087)
 }
 
 ///|
@@ -5279,30 +4524,10 @@ fn addrefledge(
 }
 
 ///|
-/// addReflEdge
-fn step_137() -> Unit {
-  addrefledge_v1_c.set(fn(
-    x3283 : (Bool, (String, @list.List[Term])),
-  ) -> ((@list.List[Edge]) -> @list.List[Edge] raise) {
-    fn(x3284 : @list.List[Edge]) -> @list.List[Edge] raise {
-      ((x3281 : (Bool, (String, @list.List[Term])), x3282 : @list.List[Edge]) => {
-        @lib.curry(addrefledge, x3281, x3282)
-      })(x3283, x3284)
-    }
-  })
-}
-
-///|
-let addrefledge_v1_c : @lib.Cell[
-  ((Bool, (Name, @list.List[Term]))) -> ((@list.List[Edge]) -> @list.List[Edge] raise) raise,
-] = @lib.Cell::new("addReflEdge")
-
-///|
-/// `addReflEdge`
 fn addrefledge_v1(
   x : (Bool, (Name, @list.List[Term])),
-) -> ((@list.List[Edge]) -> @list.List[Edge] raise) raise {
-  addrefledge_v1_c.get()(x)
+) -> (@list.List[Edge]) -> @list.List[Edge] raise {
+  acc => @lib.curry(addrefledge, x, acc)
 }
 
 ///|
@@ -5325,33 +4550,10 @@ fn addirrefledge(
 }
 
 ///|
-/// addIrreflEdge
-fn step_138() -> Unit {
-  addirrefledge_v1_c.set(fn(
-    x3288 : (Bool, (String, @list.List[Term])),
-  ) -> ((@list.List[(Subst, Edge)]) -> @list.List[(Subst, Edge)] raise) {
-    fn(x3289 : @list.List[(Subst, Edge)]) -> @list.List[(Subst, Edge)] raise {
-      ((
-        x3286 : (Bool, (String, @list.List[Term])),
-        x3287 : @list.List[(Subst, Edge)],
-      ) => @lib.curry(addirrefledge, x3286, x3287))(x3288, x3289)
-    }
-  })
-}
-
-///|
-let addirrefledge_v1_c : @lib.Cell[
-  ((Bool, (Name, @list.List[Term]))) -> ((@list.List[(Subst, Edge)]) -> @list.List[
-    (Subst, Edge),
-  ] raise) raise,
-] = @lib.Cell::new("addIrreflEdge")
-
-///|
-/// `addIrreflEdge`
 fn addirrefledge_v1(
   x : (Bool, (Name, @list.List[Term])),
-) -> ((@list.List[(Subst, Edge)]) -> @list.List[(Subst, Edge)] raise) raise {
-  addirrefledge_v1_c.get()(x)
+) -> (@list.List[(Subst, Edge)]) -> @list.List[(Subst, Edge)] raise {
+  acc => @lib.curry(addirrefledge, x, acc)
 }
 
 ///|
@@ -5494,18 +4696,11 @@ fn factor_p(
 }
 
 ///|
-/// maxSpace
-fn step_139() -> Unit {
-  maxspace_c.set(1000L)
-}
+let maxspace_val : Int64 = 1000L
 
 ///|
-let maxspace_c : @lib.Cell[Int64] = @lib.Cell::new("maxSpace")
-
-///|
-/// `maxSpace`
 fn maxspace() -> Int64 {
-  maxspace_c.get()
+  maxspace_val
 }
 
 ///|
@@ -5618,18 +4813,11 @@ priv struct Size {
 type Element = Int64
 
 ///|
-/// zeroElement
-fn step_140() -> Unit {
-  zeroelement_c.set(0L)
-}
+let zeroelement_val : Int64 = 0L
 
 ///|
-let zeroelement_c : @lib.Cell[Int64] = @lib.Cell::new("zeroElement")
-
-///|
-/// `zeroElement`
 fn zeroelement() -> Int64 {
-  zeroelement_c.get()
+  zeroelement_val
 }
 
 ///|
@@ -5701,75 +4889,30 @@ priv struct Fixed {
 }
 
 ///|
-/// uselessFixedFunction
-fn step_141() -> Unit {
-  uselessfixedfunction_c.set(fn(
-    _ : Size,
-  ) -> ((@list.List[Int64]) -> Int64? raise) {
-    fn(_ : @list.List[Int64]) -> Int64? { None }
-  })
-}
-
-///|
-let uselessfixedfunction_c : @lib.Cell[FixedFunction] = @lib.Cell::new(
-  "uselessFixedFunction",
-)
-
-///|
-/// `uselessFixedFunction`
 fn uselessfixedfunction(
   x : Size,
 ) -> ((@list.List[Element]) -> Element? raise) {
-  uselessfixedfunction_c.get()(x)
-}
-
-///|
-/// uselessFixedRelation
-fn step_142() -> Unit {
-  uselessfixedrelation_c.set(fn(
+  (fn(
     _ : Size,
-  ) -> ((@list.List[Int64]) -> Bool? raise) {
-    fn(_ : @list.List[Int64]) -> Bool? { None }
-  })
+  ) -> ((@list.List[Int64]) -> Int64? raise) {
+    fn(_ : @list.List[Int64]) -> Int64? { None }
+  })(x)
 }
 
 ///|
-let uselessfixedrelation_c : @lib.Cell[FixedRelation] = @lib.Cell::new(
-  "uselessFixedRelation",
-)
+let emptyfunctions_val : @sorted_map.SortedMap[NameArity, FixedFunction] = @sorted_map.SortedMap::empty()
 
 ///|
-/// emptyFunctions
-fn step_143() -> Unit {
-  emptyfunctions_c.set(@sorted_map.SortedMap::empty())
-}
-
-///|
-let emptyfunctions_c : @lib.Cell[@sorted_map.SortedMap[NameArity, FixedFunction]] = @lib.Cell::new(
-  "emptyFunctions",
-)
-
-///|
-/// `emptyFunctions`
 fn emptyfunctions() -> @sorted_map.SortedMap[NameArity, FixedFunction] {
-  emptyfunctions_c.get()
+  emptyfunctions_val
 }
 
 ///|
-/// emptyRelations
-fn step_144() -> Unit {
-  emptyrelations_c.set(@sorted_map.SortedMap::empty())
-}
+let emptyrelations_val : @sorted_map.SortedMap[NameArity, FixedRelation] = @sorted_map.SortedMap::empty()
 
 ///|
-let emptyrelations_c : @lib.Cell[@sorted_map.SortedMap[NameArity, FixedRelation]] = @lib.Cell::new(
-  "emptyRelations",
-)
-
-///|
-/// `emptyRelations`
 fn emptyrelations() -> @sorted_map.SortedMap[NameArity, FixedRelation] {
-  emptyrelations_c.get()
+  emptyrelations_val
 }
 
 ///|
@@ -6004,33 +5147,19 @@ fn mapfixed(x3370 : FixedMap, x3371 : Fixed) -> Fixed raise {
 }
 
 ///|
-/// projectionMin
-fn step_148() -> Unit {
-  projectionmin_c.set(1L)
-}
+let projectionmin_val : Int64 = 1L
 
 ///|
-let projectionmin_c : @lib.Cell[Int64] = @lib.Cell::new("projectionMin")
-
-///|
-/// `projectionMin`
 fn projectionmin() -> Int64 {
-  projectionmin_c.get()
+  projectionmin_val
 }
 
 ///|
-/// projectionMax
-fn step_149() -> Unit {
-  projectionmax_c.set(9L)
-}
+let projectionmax_val : Int64 = 9L
 
 ///|
-let projectionmax_c : @lib.Cell[Int64] = @lib.Cell::new("projectionMax")
-
-///|
-/// `projectionMax`
 fn projectionmax() -> Int64 {
-  projectionmax_c.get()
+  projectionmax_val
 }
 
 ///|
@@ -6149,33 +5278,19 @@ fn projectionfixed() -> Fixed {
 }
 
 ///|
-/// numeralMin
-fn step_152() -> Unit {
-  numeralmin_c.set(-100L)
-}
+let numeralmin_val : Int64 = -100L
 
 ///|
-let numeralmin_c : @lib.Cell[Int64] = @lib.Cell::new("numeralMin")
-
-///|
-/// `numeralMin`
 fn numeralmin() -> Int64 {
-  numeralmin_c.get()
+  numeralmin_val
 }
 
 ///|
-/// numeralMax
-fn step_153() -> Unit {
-  numeralmax_c.set(100L)
-}
+let numeralmax_val : Int64 = 100L
 
 ///|
-let numeralmax_c : @lib.Cell[Int64] = @lib.Cell::new("numeralMax")
-
-///|
-/// `numeralMax`
 fn numeralmax() -> Int64 {
-  numeralmax_c.get()
+  numeralmax_val
 }
 
 ///|
@@ -6210,258 +5325,139 @@ fn numeralname(x3385 : Int64) -> Name raise {
 }
 
 ///|
-/// addName
-fn step_155() -> Unit {
-  addname_c.set(fromstring("+"))
-}
+let addname_val : Name = fromstring("+")
 
 ///|
-let addname_c : @lib.Cell[Name] = @lib.Cell::new("addName")
-
-///|
-/// `addName`
 fn addname() -> Name {
-  addname_c.get()
+  addname_val
 }
 
 ///|
-/// divName
-fn step_156() -> Unit {
-  divname_c.set(fromstring("div"))
-}
+let divname_val : Name = fromstring("div")
 
 ///|
-let divname_c : @lib.Cell[Name] = @lib.Cell::new("divName")
-
-///|
-/// `divName`
 fn divname() -> Name {
-  divname_c.get()
+  divname_val
 }
 
 ///|
-/// dividesName
-fn step_157() -> Unit {
-  dividesname_c.set(fromstring("divides"))
-}
+let dividesname_val : Name = fromstring("divides")
 
 ///|
-let dividesname_c : @lib.Cell[Name] = @lib.Cell::new("dividesName")
-
-///|
-/// `dividesName`
 fn dividesname() -> Name {
-  dividesname_c.get()
+  dividesname_val
 }
 
 ///|
-/// evenName
-fn step_158() -> Unit {
-  evenname_c.set(fromstring("even"))
-}
+let evenname_val : Name = fromstring("even")
 
 ///|
-let evenname_c : @lib.Cell[Name] = @lib.Cell::new("evenName")
-
-///|
-/// `evenName`
 fn evenname() -> Name {
-  evenname_c.get()
+  evenname_val
 }
 
 ///|
-/// expName
-fn step_159() -> Unit {
-  expname_c.set(fromstring("exp"))
-}
+let expname_val : Name = fromstring("exp")
 
 ///|
-let expname_c : @lib.Cell[Name] = @lib.Cell::new("expName")
-
-///|
-/// `expName`
 fn expname() -> Name {
-  expname_c.get()
+  expname_val
 }
 
 ///|
-/// geName
-fn step_160() -> Unit {
-  gename_c.set(fromstring(">="))
-}
+let gename_val : Name = fromstring(">=")
 
 ///|
-let gename_c : @lib.Cell[Name] = @lib.Cell::new("geName")
-
-///|
-/// `geName`
 fn gename() -> Name {
-  gename_c.get()
+  gename_val
 }
 
 ///|
-/// gtName
-fn step_161() -> Unit {
-  gtname_c.set(fromstring(">"))
-}
+let gtname_val : Name = fromstring(">")
 
 ///|
-let gtname_c : @lib.Cell[Name] = @lib.Cell::new("gtName")
-
-///|
-/// `gtName`
 fn gtname() -> Name {
-  gtname_c.get()
+  gtname_val
 }
 
 ///|
-/// isZeroName
-fn step_162() -> Unit {
-  iszeroname_c.set(fromstring("isZero"))
-}
+let iszeroname_val : Name = fromstring("isZero")
 
 ///|
-let iszeroname_c : @lib.Cell[Name] = @lib.Cell::new("isZeroName")
-
-///|
-/// `isZeroName`
 fn iszeroname() -> Name {
-  iszeroname_c.get()
+  iszeroname_val
 }
 
 ///|
-/// leName
-fn step_163() -> Unit {
-  lename_c.set(fromstring("<="))
-}
+let lename_val : Name = fromstring("<=")
 
 ///|
-let lename_c : @lib.Cell[Name] = @lib.Cell::new("leName")
-
-///|
-/// `leName`
 fn lename() -> Name {
-  lename_c.get()
+  lename_val
 }
 
 ///|
-/// ltName
-fn step_164() -> Unit {
-  ltname_c.set(fromstring("<"))
-}
+let ltname_val : Name = fromstring("<")
 
 ///|
-let ltname_c : @lib.Cell[Name] = @lib.Cell::new("ltName")
-
-///|
-/// `ltName`
 fn ltname() -> Name {
-  ltname_c.get()
+  ltname_val
 }
 
 ///|
-/// modName
-fn step_165() -> Unit {
-  modname_c.set(fromstring("mod"))
-}
+let modname_val : Name = fromstring("mod")
 
 ///|
-let modname_c : @lib.Cell[Name] = @lib.Cell::new("modName")
-
-///|
-/// `modName`
 fn modname() -> Name {
-  modname_c.get()
+  modname_val
 }
 
 ///|
-/// multName
-fn step_166() -> Unit {
-  multname_c.set(fromstring("*"))
-}
+let multname_val : Name = fromstring("*")
 
 ///|
-let multname_c : @lib.Cell[Name] = @lib.Cell::new("multName")
-
-///|
-/// `multName`
 fn multname() -> Name {
-  multname_c.get()
+  multname_val
 }
 
 ///|
-/// negName
-fn step_167() -> Unit {
-  negname_c.set(fromstring("~"))
-}
+let negname_val : Name = fromstring("~")
 
 ///|
-let negname_c : @lib.Cell[Name] = @lib.Cell::new("negName")
-
-///|
-/// `negName`
 fn negname() -> Name {
-  negname_c.get()
+  negname_val
 }
 
 ///|
-/// oddName
-fn step_168() -> Unit {
-  oddname_c.set(fromstring("odd"))
-}
+let oddname_val : Name = fromstring("odd")
 
 ///|
-let oddname_c : @lib.Cell[Name] = @lib.Cell::new("oddName")
-
-///|
-/// `oddName`
 fn oddname() -> Name {
-  oddname_c.get()
+  oddname_val
 }
 
 ///|
-/// preName
-fn step_169() -> Unit {
-  prename_c.set(fromstring("pre"))
-}
+let prename_val : Name = fromstring("pre")
 
 ///|
-let prename_c : @lib.Cell[Name] = @lib.Cell::new("preName")
-
-///|
-/// `preName`
 fn prename() -> Name {
-  prename_c.get()
+  prename_val
 }
 
 ///|
-/// subName
-fn step_170() -> Unit {
-  subname_c.set(fromstring("-"))
-}
+let subname_val : Name = fromstring("-")
 
 ///|
-let subname_c : @lib.Cell[Name] = @lib.Cell::new("subName")
-
-///|
-/// `subName`
 fn subname() -> Name {
-  subname_c.get()
+  subname_val
 }
 
 ///|
-/// sucName
-fn step_171() -> Unit {
-  sucname_c.set(fromstring("suc"))
-}
+let sucname_val : Name = fromstring("suc")
 
 ///|
-let sucname_c : @lib.Cell[Name] = @lib.Cell::new("sucName")
-
-///|
-/// `sucName`
 fn sucname() -> Name {
-  sucname_c.get()
+  sucname_val
 }
 
 ///|
@@ -7646,185 +6642,99 @@ fn overflowfixed() -> Fixed {
 }
 
 ///|
-/// cardName
-fn step_174() -> Unit {
-  cardname_c.set(fromstring("card"))
-}
+let cardname_val : Name = fromstring("card")
 
 ///|
-let cardname_c : @lib.Cell[Name] = @lib.Cell::new("cardName")
-
-///|
-/// `cardName`
 fn cardname() -> Name {
-  cardname_c.get()
+  cardname_val
 }
 
 ///|
-/// complementName
-fn step_175() -> Unit {
-  complementname_c.set(fromstring("complement"))
-}
+let complementname_val : Name = fromstring("complement")
 
 ///|
-let complementname_c : @lib.Cell[Name] = @lib.Cell::new("complementName")
-
-///|
-/// `complementName`
 fn complementname() -> Name {
-  complementname_c.get()
+  complementname_val
 }
 
 ///|
-/// differenceName
-fn step_176() -> Unit {
-  differencename_c.set(fromstring("difference"))
-}
+let differencename_val : Name = fromstring("difference")
 
 ///|
-let differencename_c : @lib.Cell[Name] = @lib.Cell::new("differenceName")
-
-///|
-/// `differenceName`
 fn differencename() -> Name {
-  differencename_c.get()
+  differencename_val
 }
 
 ///|
-/// emptyName
-fn step_177() -> Unit {
-  emptyname_c.set(fromstring("empty"))
-}
+let emptyname_val : Name = fromstring("empty")
 
 ///|
-let emptyname_c : @lib.Cell[Name] = @lib.Cell::new("emptyName")
-
-///|
-/// `emptyName`
 fn emptyname() -> Name {
-  emptyname_c.get()
+  emptyname_val
 }
 
 ///|
-/// memberName
-fn step_178() -> Unit {
-  membername_c.set(fromstring("member"))
-}
+let membername_val : Name = fromstring("member")
 
 ///|
-let membername_c : @lib.Cell[Name] = @lib.Cell::new("memberName")
-
-///|
-/// `memberName`
 fn membername() -> Name {
-  membername_c.get()
+  membername_val
 }
 
 ///|
-/// insertName
-fn step_179() -> Unit {
-  insertname_c.set(fromstring("insert"))
-}
+let insertname_val : Name = fromstring("insert")
 
 ///|
-let insertname_c : @lib.Cell[Name] = @lib.Cell::new("insertName")
-
-///|
-/// `insertName`
 fn insertname() -> Name {
-  insertname_c.get()
+  insertname_val
 }
 
 ///|
-/// intersectName
-fn step_180() -> Unit {
-  intersectname_c.set(fromstring("intersect"))
-}
+let intersectname_val : Name = fromstring("intersect")
 
 ///|
-let intersectname_c : @lib.Cell[Name] = @lib.Cell::new("intersectName")
-
-///|
-/// `intersectName`
 fn intersectname() -> Name {
-  intersectname_c.get()
+  intersectname_val
 }
 
 ///|
-/// singletonName
-fn step_181() -> Unit {
-  singletonname_c.set(fromstring("singleton"))
-}
+let singletonname_val : Name = fromstring("singleton")
 
 ///|
-let singletonname_c : @lib.Cell[Name] = @lib.Cell::new("singletonName")
-
-///|
-/// `singletonName`
 fn singletonname() -> Name {
-  singletonname_c.get()
+  singletonname_val
 }
 
 ///|
-/// subsetName
-fn step_182() -> Unit {
-  subsetname_c.set(fromstring("subset"))
-}
+let subsetname_val : Name = fromstring("subset")
 
 ///|
-let subsetname_c : @lib.Cell[Name] = @lib.Cell::new("subsetName")
-
-///|
-/// `subsetName`
 fn subsetname() -> Name {
-  subsetname_c.get()
+  subsetname_val
 }
 
 ///|
-/// symmetricDifferenceName
-fn step_183() -> Unit {
-  symmetricdifferencename_c.set(fromstring("symmetricDifference"))
-}
+let symmetricdifferencename_val : Name = fromstring("symmetricDifference")
 
 ///|
-let symmetricdifferencename_c : @lib.Cell[Name] = @lib.Cell::new(
-  "symmetricDifferenceName",
-)
-
-///|
-/// `symmetricDifferenceName`
 fn symmetricdifferencename() -> Name {
-  symmetricdifferencename_c.get()
+  symmetricdifferencename_val
 }
 
 ///|
-/// unionName
-fn step_184() -> Unit {
-  unionname_c.set(fromstring("union"))
-}
+let unionname_val : Name = fromstring("union")
 
 ///|
-let unionname_c : @lib.Cell[Name] = @lib.Cell::new("unionName")
-
-///|
-/// `unionName`
 fn unionname() -> Name {
-  unionname_c.get()
+  unionname_val
 }
 
 ///|
-/// universeName
-fn step_185() -> Unit {
-  universename_c.set(fromstring("universe"))
-}
+let universename_val : Name = fromstring("universe")
 
 ///|
-let universename_c : @lib.Cell[Name] = @lib.Cell::new("universeName")
-
-///|
-/// `universeName`
 fn universename() -> Name {
-  universename_c.get()
+  universename_val
 }
 
 ///|
@@ -8248,93 +7158,51 @@ fn setfixed() -> Fixed {
 }
 
 ///|
-/// appendName
-fn step_187() -> Unit {
-  appendname_c.set(fromstring("@"))
-}
+let appendname_val : Name = fromstring("@")
 
 ///|
-let appendname_c : @lib.Cell[Name] = @lib.Cell::new("appendName")
-
-///|
-/// `appendName`
 fn appendname() -> Name {
-  appendname_c.get()
+  appendname_val
 }
 
 ///|
-/// consName
-fn step_188() -> Unit {
-  consname_c.set(fromstring("::"))
-}
+let consname_val : Name = fromstring("::")
 
 ///|
-let consname_c : @lib.Cell[Name] = @lib.Cell::new("consName")
-
-///|
-/// `consName`
 fn consname() -> Name {
-  consname_c.get()
+  consname_val
 }
 
 ///|
-/// lengthName
-fn step_189() -> Unit {
-  lengthname_c.set(fromstring("length"))
-}
+let lengthname_val : Name = fromstring("length")
 
 ///|
-let lengthname_c : @lib.Cell[Name] = @lib.Cell::new("lengthName")
-
-///|
-/// `lengthName`
 fn lengthname() -> Name {
-  lengthname_c.get()
+  lengthname_val
 }
 
 ///|
-/// nilName
-fn step_190() -> Unit {
-  nilname_c.set(fromstring("nil"))
-}
+let nilname_val : Name = fromstring("nil")
 
 ///|
-let nilname_c : @lib.Cell[Name] = @lib.Cell::new("nilName")
-
-///|
-/// `nilName`
 fn nilname() -> Name {
-  nilname_c.get()
+  nilname_val
 }
 
 ///|
-/// nullName
-fn step_191() -> Unit {
-  nullname_c.set(fromstring("null"))
-}
+let nullname_val : Name = fromstring("null")
 
 ///|
-let nullname_c : @lib.Cell[Name] = @lib.Cell::new("nullName")
-
-///|
-/// `nullName`
 fn nullname() -> Name {
-  nullname_c.get()
+  nullname_val
 }
 
 ///|
-/// tailName
-fn step_192() -> Unit {
-  tailname_c.set(fromstring("tail"))
-}
+let tailname_val : Name = fromstring("tail")
 
 ///|
-let tailname_c : @lib.Cell[Name] = @lib.Cell::new("tailName")
-
-///|
-/// `tailName`
 fn tailname() -> Name {
-  tailname_c.get()
+  tailname_val
 }
 
 ///|
@@ -8447,18 +7315,11 @@ priv enum Valuation {
 }
 
 ///|
-/// emptyValuation
-fn step_196() -> Unit {
-  emptyvaluation_c.set(Valuation::Valuation(@sorted_map.SortedMap::empty()))
-}
+let emptyvaluation_val : Valuation = Valuation::Valuation(@sorted_map.SortedMap::empty())
 
 ///|
-let emptyvaluation_c : @lib.Cell[Valuation] = @lib.Cell::new("emptyValuation")
-
-///|
-/// `emptyValuation`
 fn emptyvaluation() -> Valuation {
-  emptyvaluation_c.get()
+  emptyvaluation_val
 }
 
 ///|
@@ -8608,18 +7469,11 @@ fn[TA] foldvaluation(
 }
 
 ///|
-/// cUNKNOWN
-fn step_198() -> Unit {
-  cunknown_c.set(-1L)
-}
+let cunknown_val : Int64 = -1L
 
 ///|
-let cunknown_c : @lib.Cell[Int64] = @lib.Cell::new("cUNKNOWN")
-
-///|
-/// `cUNKNOWN`
 fn cunknown() -> Int64 {
-  cunknown_c.get()
+  cunknown_val
 }
 
 ///|
@@ -8893,18 +7747,11 @@ fn isfixedrelation(
 }
 
 ///|
-/// defaultSize
-fn step_199() -> Unit {
-  defaultsize_c.set(8L)
-}
+let defaultsize_val : Int64 = 8L
 
 ///|
-let defaultsize_c : @lib.Cell[Int64] = @lib.Cell::new("defaultSize")
-
-///|
-/// `defaultSize`
 fn defaultsize() -> Int64 {
-  defaultsize_c.get()
+  defaultsize_val
 }
 
 ///|
@@ -9464,30 +8311,6 @@ fn perturbclause(
 }
 
 ///|
-/// anonymousName
-fn step_202() -> Unit {
-  anonymousname_c.set(fromstring("_"))
-}
-
-///|
-let anonymousname_c : @lib.Cell[Name] = @lib.Cell::new("anonymousName")
-
-///|
-/// `anonymousName`
-fn anonymousname() -> Name {
-  anonymousname_c.get()
-}
-
-///|
-/// anonymousVar
-fn step_203() -> Unit {
-  anonymousvar_c.set(Term::Var(anonymousname()))
-}
-
-///|
-let anonymousvar_c : @lib.Cell[Term] = @lib.Cell::new("anonymousVar")
-
-///|
 /// `qterm`
 #derive(Eq, Compare, Hash, Debug)
 priv enum Qterm {
@@ -9981,85 +8804,25 @@ fn[TA, TB, TC] stackempty() -> (
 }
 
 ///|
-/// stackAddQterm
-fn step_204() -> Unit {
-  stackaddqterm_c.set(fn(
-    x4078 : Qterm,
-  ) -> (((@list.List[Int64], @list.List[(String, Int64)], @list.List[Qterm])) -> (
-    @list.List[Int64],
-    @list.List[(String, Int64)],
-    @list.List[Qterm],
-  ) raise) {
-    fn(
-      x4079 : (
-        @list.List[Int64],
-        @list.List[(String, Int64)],
-        @list.List[Qterm],
-      ),
-    ) -> (@list.List[Int64], @list.List[(String, Int64)], @list.List[Qterm]) raise {
-      addqterm(x4078, x4079)
-    }
-  })
-}
-
-///|
-let stackaddqterm_c : @lib.Cell[
-  (Qterm) -> ((
-    (@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm]),
-  ) -> (@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm]) raise) raise,
-] = @lib.Cell::new("stackAddQterm")
-
-///|
-/// `stackAddQterm`
 fn stackaddqterm(
   x : Qterm,
-) -> (((@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm])) -> (
+) -> ((@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm])) -> (
   @list.List[Int64],
   @list.List[(Name, Int64)],
   @list.List[Qterm],
-) raise) raise {
-  stackaddqterm_c.get()(x)
+) raise {
+  st => addqterm(x, st)
 }
 
 ///|
-/// stackAddFn
-fn step_205() -> Unit {
-  stackaddfn_c.set(fn(
-    x4080 : (String, Int64),
-  ) -> (((@list.List[Int64], @list.List[(String, Int64)], @list.List[Qterm])) -> (
-    @list.List[Int64],
-    @list.List[(String, Int64)],
-    @list.List[Qterm],
-  ) raise) {
-    fn(
-      x4081 : (
-        @list.List[Int64],
-        @list.List[(String, Int64)],
-        @list.List[Qterm],
-      ),
-    ) -> (@list.List[Int64], @list.List[(String, Int64)], @list.List[Qterm]) raise {
-      addfn_v2(x4080, x4081)
-    }
-  })
-}
-
-///|
-let stackaddfn_c : @lib.Cell[
-  ((Name, Int64)) -> ((
-    (@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm]),
-  ) -> (@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm]) raise) raise,
-] = @lib.Cell::new("stackAddFn")
-
-///|
-/// `stackAddFn`
 fn stackaddfn(
   x : (Name, Int64),
-) -> (((@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm])) -> (
+) -> ((@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm])) -> (
   @list.List[Int64],
   @list.List[(Name, Int64)],
   @list.List[Qterm],
-) raise) raise {
-  stackaddfn_c.get()(x)
+) raise {
+  st => addfn_v2(x, st)
 }
 
 ///|
@@ -11543,20 +10306,8 @@ priv struct Kbo {
 }
 
 ///|
-/// uniformWeight
-fn step_207() -> Unit {
-  uniformweight_c.set(fn(_ : (String, Int64)) -> Int64 { 1L })
-}
-
-///|
-let uniformweight_c : @lib.Cell[(FunctionT) -> Int64 raise] = @lib.Cell::new(
-  "uniformWeight",
-)
-
-///|
-/// `uniformWeight`
-fn uniformweight(x : FunctionT) -> Int64 raise {
-  uniformweight_c.get()(x)
+fn uniformweight(_ : FunctionT) -> Int64 {
+  1L
 }
 
 ///|
@@ -11564,7 +10315,7 @@ fn uniformweight(x : FunctionT) -> Int64 raise {
 fn arityprecedence(
   x4305 : (String, Int64),
   x4306 : (String, Int64),
-) -> Int64 raise {
+) -> Int64 {
   let (f1, n1) = x4305
   let (f2, n2) = x4306
   let c = intcompare(n1, n2)
@@ -11576,27 +10327,14 @@ fn arityprecedence(
 }
 
 ///|
-/// default
-fn step_208() -> Unit {
-  default_v1_c.set(Kbo::{
-    weight: uniformweight,
-    precedence: fn(
-      x4307 : (String, Int64),
-    ) -> (((String, Int64)) -> Int64 raise) {
-      fn(x4308 : (String, Int64)) -> Int64 raise {
-        arityprecedence(x4307, x4308)
-      }
-    },
-  })
+let default_v1_val : Kbo = Kbo::{
+  weight: w => uniformweight(w),
+  precedence: a => b => arityprecedence(a, b),
 }
 
 ///|
-let default_v1_c : @lib.Cell[Kbo] = @lib.Cell::new("default")
-
-///|
-/// `default`
 fn default_v1() -> Kbo {
-  default_v1_c.get()
+  default_v1_val
 }
 
 ///|
@@ -11606,28 +10344,12 @@ priv enum Weight {
 }
 
 ///|
-/// weightEmpty
-fn step_209() -> Unit {
-  weightempty_c.set(@sorted_map.SortedMap::empty())
-}
+let weightempty_val : @sorted_map.SortedMap[Name, Int64] = @sorted_map.SortedMap::empty()
 
 ///|
-let weightempty_c : @lib.Cell[@sorted_map.SortedMap[Name, Int64]] = @lib.Cell::new("weightEmpty")
-
-///|
-/// `weightEmpty`
 fn weightempty() -> @sorted_map.SortedMap[Name, Int64] {
-  weightempty_c.get()
+  weightempty_val
 }
-
-///|
-/// weightZero
-fn step_210() -> Unit {
-  weightzero_c.set(Weight::Weight(weightempty(), 0L))
-}
-
-///|
-let weightzero_c : @lib.Cell[Weight] = @lib.Cell::new("weightZero")
 
 ///|
 /// `weightIsZero`
@@ -12315,18 +11037,11 @@ priv enum NeqConvs {
 }
 
 ///|
-/// neqConvsEmpty
-fn step_211() -> Unit {
-  neqconvsempty_c.set(NeqConvs::Neq_convs(@sorted_map.SortedMap::empty()))
-}
+let neqconvsempty_val : NeqConvs = NeqConvs::Neq_convs(@sorted_map.SortedMap::empty())
 
 ///|
-let neqconvsempty_c : @lib.Cell[NeqConvs] = @lib.Cell::new("neqConvsEmpty")
-
-///|
-/// `neqConvsEmpty`
 fn neqconvsempty() -> NeqConvs {
-  neqconvsempty_c.get()
+  neqconvsempty_val
 }
 
 ///|
@@ -12645,17 +11360,6 @@ fn rewriteidrule(
         }
       }
   }
-}
-
-///|
-/// `rewriteRule`
-fn rewriterule(
-  x4533 : Rewrite,
-  x4534 : (Term) -> ((Term) -> Int64? raise) raise,
-) -> ((Thm) -> Thm raise) raise {
-  let rewrite = x4533
-  let order = x4534
-  rewriteidrule(rewrite)(order)(-1L)
 }
 
 ///|
@@ -13115,59 +11819,6 @@ fn reduce_p(x4602 : Rewrite) -> (Rewrite, @list.List[Int64]) raise {
 }
 
 ///|
-/// `addEqn`
-fn addeqn(
-  x4604 : (Int64, ((Term, Term), Thm)),
-  x4605 : Rewrite,
-) -> Rewrite raise {
-  let (id_eqn, rw) = (x4604, x4605)
-  add_v29(rw)(id_eqn)
-}
-
-///|
-/// `orderedRewrite`
-fn orderedrewrite(
-  x4606 : (Term) -> ((Term) -> Int64? raise) raise,
-  x4607 : @list.List[((Term, Term), Thm)],
-) -> ((Thm) -> Thm raise) raise {
-  let order = x4606
-  let ths = x4607
-  let t4610 = enumerate(ths)
-  let rw = foldl(
-    fn(x4609 : ((Int64, ((Term, Term), Thm)), Rewrite)) -> Rewrite raise {
-      addeqn(x4609.0, x4609.1)
-    },
-    newrewrite(order),
-    t4610,
-  )
-  rewriterule(rw, order)
-}
-
-///|
-/// `order`
-fn order(_ : Term, _ : Term) -> Int64? {
-  Some(1L)
-}
-
-///|
-/// rewrite
-fn step_212() -> Unit {
-  rewrite_c.set((x4615 : @list.List[((Term, Term), Thm)]) => {
-    orderedrewrite(
-      fn(x4613 : Term) -> ((Term) -> Int64? raise) {
-        fn(x4614 : Term) -> Int64? { order(x4613, x4614) }
-      },
-      x4615,
-    )
-  })
-}
-
-///|
-let rewrite_c : @lib.Cell[(@list.List[Equation]) -> ((Thm) -> Thm raise) raise] = @lib.Cell::new(
-  "rewrite",
-)
-
-///|
 /// `unitThm`
 type UnitThm = (Literal, Thm)
 
@@ -13178,18 +11829,11 @@ priv enum Units {
 }
 
 ///|
-/// empty
-fn step_213() -> Unit {
-  empty_v26_c.set(Units::Units(newnet_v2(Parameters1::{ fifo: false, })))
-}
+let empty_v26_val : Units = Units::Units(newnet_v2(Parameters1::{ fifo: false, }))
 
 ///|
-let empty_v26_c : @lib.Cell[Units] = @lib.Cell::new("empty")
-
-///|
-/// `empty`
 fn empty_v26() -> Units {
-  empty_v26_c.get()
+  empty_v26_val
 }
 
 ///|
@@ -13231,39 +11875,6 @@ fn add_v30(x4618 : Units) -> (((Literal, Thm)) -> Units raise) {
       }
   }
 }
-
-///|
-/// addList
-fn step_214() -> Unit {
-  addlist_v2_c.set(fn(
-    x4628 : Units,
-  ) -> ((@list.List[((Bool, (String, @list.List[Term])), Thm)]) -> Units raise) {
-    fn(
-      x4629 : @list.List[((Bool, (String, @list.List[Term])), Thm)],
-    ) -> Units raise {
-      ((
-        x4626 : Units,
-        x4627 : @list.List[((Bool, (String, @list.List[Term])), Thm)],
-      ) => {
-        foldl(
-          fn(
-            x4625 : (((Bool, (String, @list.List[Term])), Thm), Units),
-          ) -> Units raise {
-            let (th, u) = x4625
-            add_v30(u)(th)
-          },
-          x4626,
-          x4627,
-        )
-      })(x4628, x4629)
-    }
-  })
-}
-
-///|
-let addlist_v2_c : @lib.Cell[
-  (Units) -> ((@list.List[(Literal, Thm)]) -> Units raise) raise,
-] = @lib.Cell::new("addList")
 
 ///|
 /// `matchUnits`
@@ -13415,22 +12026,15 @@ priv enum Clause1 {
 }
 
 ///|
-/// default
-fn step_216() -> Unit {
-  default_v2_c.set(Parameters4::{
+let default_v2_val : Parameters4 = Parameters4::{
     ordering: default_v1(),
     orderliterals: LiteralOrder::Positive_literal_order,
     orderterms: true,
-  })
-}
+  }
 
 ///|
-let default_v2_c : @lib.Cell[Parameters4] = @lib.Cell::new("default")
-
-///|
-/// `default`
 fn default_v2() -> Parameters4 {
-  default_v2_c.get()
+  default_v2_val
 }
 
 ///|
@@ -14034,37 +12638,23 @@ fn setrewrite(x4718 : Active, x4719 : Rewrite) -> Active {
 }
 
 ///|
-/// maxSimplify
-fn step_217() -> Unit {
-  maxsimplify_c.set(Simplify::{ subsumes: true, reduce: true, rewrites: true, })
-}
+let maxsimplify_val : Simplify = Simplify::{ subsumes: true, reduce: true, rewrites: true, }
 
 ///|
-let maxsimplify_c : @lib.Cell[Simplify] = @lib.Cell::new("maxSimplify")
-
-///|
-/// `maxSimplify`
 fn maxsimplify() -> Simplify {
-  maxsimplify_c.get()
+  maxsimplify_val
 }
 
 ///|
-/// default
-fn step_218() -> Unit {
-  default_v3_c.set(Parameters5::{
+let default_v3_val : Parameters5 = Parameters5::{
     clause: default_v2(),
     prefactor: maxsimplify(),
     postfactor: maxsimplify(),
-  })
-}
+  }
 
 ///|
-let default_v3_c : @lib.Cell[Parameters5] = @lib.Cell::new("default")
-
-///|
-/// `default`
 fn default_v3() -> Parameters5 {
-  default_v3_c.get()
+  default_v3_val
 }
 
 ///|
@@ -15261,22 +13851,10 @@ fn mkmodelclause(x4873 : Clause1) -> (@sorted_set.SortedSet[Name], Clause) raise
 }
 
 ///|
-/// mkModelClauses
-fn step_222() -> Unit {
-  mkmodelclauses_c.set(x4874 => x4874.map(mkmodelclause))
-}
-
-///|
-let mkmodelclauses_c : @lib.Cell[
-  (@list.List[Clause1]) -> @list.List[(@sorted_set.SortedSet[Name], Clause)] raise,
-] = @lib.Cell::new("mkModelClauses")
-
-///|
-/// `mkModelClauses`
 fn mkmodelclauses(
   x : @list.List[Clause1],
 ) -> @list.List[(@sorted_set.SortedSet[Name], Clause)] raise {
-  mkmodelclauses_c.get()(x)
+  x.map(mkmodelclause)
 }
 
 ///|
@@ -15971,9 +14549,10 @@ fn env_of_th(
 }
 
 ///|
-/// env_of_ths
-fn step_227() -> Unit {
-  env_of_ths_c.set(fn(
+fn env_of_ths(
+  x : @list.List[@kernel.Thm],
+) -> @list.List[(String, @preterm.Pretype)] raise {
+  (fn(
     x4966 : @list.List[@kernel.Thm],
   ) -> @list.List[(String, @preterm.Pretype)] raise {
     (fn(
@@ -15981,20 +14560,7 @@ fn step_227() -> Unit {
     ) -> @list.List[(String, @preterm.Pretype)] {
       @lib.flat(x4964)
     })(((x4965 : @list.List[@kernel.Thm]) => x4965.map(env_of_th))(x4966))
-  })
-}
-
-///|
-let env_of_ths_c : @lib.Cell[
-  (@list.List[@kernel.Thm]) -> @list.List[(String, @preterm.Pretype)] raise,
-] = @lib.Cell::new("env_of_ths")
-
-///|
-/// `env_of_ths`
-fn env_of_ths(
-  x : @list.List[@kernel.Thm],
-) -> @list.List[(String, @preterm.Pretype)] raise {
-  env_of_ths_c.get()(x)
+  })(x)
 }
 
 ///|
@@ -16304,18 +14870,11 @@ fn hol_of_literal_path(
 }
 
 ///|
-/// verb
-fn step_230() -> Unit {
-  verb_c.set(Ref::{ val: false, })
-}
+let verb_val : Ref[Bool] = Ref::{ val: false, }
 
 ///|
-let verb_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("verb")
-
-///|
-/// `verb`
 fn verb() -> Ref[Bool] {
-  verb_c.get()
+  verb_val
 }
 
 ///|
@@ -16770,9 +15329,10 @@ fn match_fo_ho_clause(
 }
 
 ///|
-/// string_of_tminst
-fn step_233() -> Unit {
-  string_of_tminst_c.set(fn(
+fn string_of_tminst(
+  x : @list.List[(@kernel.Term, @kernel.Term)],
+) -> String raise {
+  (fn(
     x5091 : @list.List[(@kernel.Term, @kernel.Term)],
   ) -> String raise {
     (fn(x5087 : @list.List[String]) -> String {
@@ -16786,26 +15346,14 @@ fn step_233() -> Unit {
           })
       })(x5091),
     )
-  })
+  })(x)
 }
 
 ///|
-let string_of_tminst_c : @lib.Cell[
-  (@list.List[(@kernel.Term, @kernel.Term)]) -> String raise,
-] = @lib.Cell::new("string_of_tminst")
-
-///|
-/// `string_of_tminst`
-fn string_of_tminst(
-  x : @list.List[(@kernel.Term, @kernel.Term)],
+fn string_of_tyinst(
+  x : @list.List[(@kernel.HolType, @kernel.HolType)],
 ) -> String raise {
-  string_of_tminst_c.get()(x)
-}
-
-///|
-/// string_of_tyinst
-fn step_234() -> Unit {
-  string_of_tyinst_c.set(fn(
+  (fn(
     x5096 : @list.List[(@kernel.HolType, @kernel.HolType)],
   ) -> String raise {
     (fn(x5092 : @list.List[String]) -> String {
@@ -16819,20 +15367,7 @@ fn step_234() -> Unit {
           })
       })(x5096),
     )
-  })
-}
-
-///|
-let string_of_tyinst_c : @lib.Cell[
-  (@list.List[(@kernel.HolType, @kernel.HolType)]) -> String raise,
-] = @lib.Cell::new("string_of_tyinst")
-
-///|
-/// `string_of_tyinst`
-fn string_of_tyinst(
-  x : @list.List[(@kernel.HolType, @kernel.HolType)],
-) -> String raise {
-  string_of_tyinst_c.get()(x)
+  })(x)
 }
 
 ///|
@@ -17312,20 +15847,8 @@ fn hol_of_thm(
 }
 
 ///|
-/// metis_name
-fn step_235() -> Unit {
-  metis_name_c.set(fn(x5171 : Int64) -> String { Int64::to_string(x5171) })
-}
-
-///|
-let metis_name_c : @lib.Cell[(Int64) -> String raise] = @lib.Cell::new(
-  "metis_name",
-)
-
-///|
-/// `metis_name`
-fn metis_name(x : Int64) -> String raise {
-  metis_name_c.get()(x)
+fn metis_name(x : Int64) -> String {
+  Int64::to_string(x)
 }
 
 ///|
@@ -17412,37 +15935,18 @@ fn metis_of_clause(x5185 : @kernel.Thm) -> Thm raise {
 }
 
 ///|
-/// metis_of_clauses
-fn step_236() -> Unit {
-  metis_of_clauses_c.set((x5187 : @list.List[@kernel.Thm]) => {
-    x5187.map(metis_of_clause)
-  })
-}
-
-///|
-let metis_of_clauses_c : @lib.Cell[
-  (@list.List[@kernel.Thm]) -> @list.List[Thm] raise,
-] = @lib.Cell::new("metis_of_clauses")
-
-///|
-/// `metis_of_clauses`
 fn metis_of_clauses(x : @list.List[@kernel.Thm]) -> @list.List[Thm] raise {
-  metis_of_clauses_c.get()(x)
+  ((x5187 : @list.List[@kernel.Thm]) => {
+    x5187.map(metis_of_clause)
+  })(x)
 }
 
 ///|
-/// split_limit
-fn step_237() -> Unit {
-  split_limit_c.set(Ref::{ val: 0L, })
-}
+let split_limit_val : Ref[Int64] = Ref::{ val: 0L, }
 
 ///|
-let split_limit_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new("split_limit")
-
-///|
-/// `split_limit`
 fn split_limit() -> Ref[Int64] {
-  split_limit_c.get()
+  split_limit_val
 }
 
 ///|
@@ -18426,20 +16930,8 @@ fn gen_metis_tac(x5264 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
 }
 
 ///|
-/// ASM_METIS_TAC
-fn step_238() -> Unit {
-  asm_metis_tac_c.set(gen_metis_tac)
-}
-
-///|
-let asm_metis_tac_c : @lib.Cell[
-  (@list.List[@kernel.Thm]) -> @tactics.Tactic raise,
-] = @lib.Cell::new("ASM_METIS_TAC")
-
-///|
-/// `ASM_METIS_TAC`
 pub fn asm_metis_tac(x : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
-  asm_metis_tac_c.get()(x)
+  gen_metis_tac(x)
 }
 
 ///|
@@ -18488,44 +16980,11 @@ pub fn metis(
 
 ///|
 fn load_steps() -> Unit raise {
-  step_1()
-  step_2()
-  step_3()
-  step_6()
-  step_7()
-  step_16()
-  step_17()
-  step_18()
-  step_19()
-  step_28()
-  step_29()
-  step_30()
-  step_31()
-  step_32()
-  step_33()
   step_34()
-  step_35()
-  step_36()
-  step_37()
-  step_38()
-  step_39()
-  step_40()
-  step_42()
-  step_43()
-  step_44()
-  step_45()
   step_46()
-  step_47()
   step_48()
   step_49()
   step_50()
-  step_51()
-  step_52()
-  step_53()
-  step_54()
-  step_63()
-  step_64()
-  step_65()
   step_66()
   step_67()
   step_68()
@@ -18533,26 +16992,8 @@ fn load_steps() -> Unit raise {
   step_70()
   step_71()
   step_72()
-  step_73()
   step_74()
-  step_75()
   step_76()
-  step_77()
-  step_78()
-  step_79()
-  step_80()
-  step_81()
-  step_82()
-  step_83()
-  step_84()
-  step_85()
-  step_86()
-  step_87()
-  step_88()
-  step_98()
-  step_99()
-  step_100()
-  step_101()
   step_110()
   step_111()
   step_112()
@@ -18560,119 +17001,36 @@ fn load_steps() -> Unit raise {
   step_114()
   step_115()
   step_116()
-  step_125()
-  step_126()
   step_127()
-  step_128()
-  step_129()
-  step_130()
-  step_131()
-  step_132()
-  step_133()
-  step_134()
   step_135()
   step_136()
-  step_137()
-  step_138()
-  step_139()
-  step_140()
-  step_141()
-  step_142()
-  step_143()
-  step_144()
   step_145()
   step_146()
   step_147()
-  step_148()
-  step_149()
   step_150()
   step_151()
-  step_152()
-  step_153()
   step_154()
-  step_155()
-  step_156()
-  step_157()
-  step_158()
-  step_159()
-  step_160()
-  step_161()
-  step_162()
-  step_163()
-  step_164()
-  step_165()
-  step_166()
-  step_167()
-  step_168()
-  step_169()
-  step_170()
-  step_171()
   step_172()
   step_173()
-  step_174()
-  step_175()
-  step_176()
-  step_177()
-  step_178()
-  step_179()
-  step_180()
-  step_181()
-  step_182()
-  step_183()
-  step_184()
-  step_185()
   step_186()
-  step_187()
-  step_188()
-  step_189()
-  step_190()
-  step_191()
-  step_192()
   step_193()
   step_194()
   step_195()
-  step_196()
   step_197()
-  step_198()
-  step_199()
   step_200()
   step_201()
-  step_202()
-  step_203()
-  step_204()
-  step_205()
-  step_207()
-  step_208()
-  step_209()
-  step_210()
-  step_211()
-  step_212()
-  step_213()
-  step_214()
   step_215()
-  step_216()
-  step_217()
-  step_218()
   step_219()
   step_220()
   step_221()
-  step_222()
   step_223()
   step_224()
   step_225()
   step_226()
-  step_227()
   step_228()
   step_229()
-  step_230()
   step_231()
   step_232()
-  step_233()
-  step_234()
-  step_235()
-  step_236()
-  step_237()
-  step_238()
 }
 
 ///|
@@ -18961,16 +17319,4 @@ fn[A, B] sset_transform(
   s.fold(init=@list.List([]), (acc, x) => acc.prepend(f(x)))
 }
 
-///|
-fn[A] sset_all(
-  p : (A) -> Bool raise,
-) -> ((@sorted_set.SortedSet[A]) -> Bool raise) {
-  s => {
-    for x in s {
-      if !p(x) {
-        return false
-      }
-    }
-    true
-  }
-}
+

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/class"
 
 import {
@@ -30,7 +30,7 @@ pub fn inductive_type_store() -> @ref.Ref[@list.List[(String, (Int64, @hol_light
 
 pub fn is_cond(@hol_light_kernel.Term) -> Bool raise
 
-pub fn is_select(@hol_light_kernel.Term) -> Bool raise
+pub fn is_select(@hol_light_kernel.Term) -> Bool
 
 pub fn mk_cond(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 

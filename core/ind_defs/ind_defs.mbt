@@ -41,50 +41,19 @@ pub fn strip_ncomb(
 }
 
 ///|
-/// RIGHT_BETAS
-fn step_2() -> Unit {
-  right_betas_c.set(fn(
-    x16 : @list.List[@kernel.Term],
-  ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
-    fn(x17 : @kernel.Thm) -> @kernel.Thm raise {
-      ((x14 : @list.List[@kernel.Term], x15 : @kernel.Thm) => {
-        @lib.rev_itlist(
-          fn(x6 : @kernel.Term, x7 : @kernel.Thm) -> @kernel.Thm raise {
-            let a = x6
-            let t8 = @equal.rand_conv(@equal.beta_conv)
-            (fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
-              ((x9 : @kernel.Thm) => @equal.conv_rule(t8, x9))(
-                (fn(x12 : @kernel.Thm) -> @kernel.Thm raise {
-                  (fn(
-                    x10 : @kernel.Thm,
-                  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
-                    fn(x11 : @kernel.Term) -> @kernel.Thm raise {
-                      @equal.ap_thm(x10, x11)
-                    }
-                  })(x12)(a)
-                })(x13),
-              )
-            })(x7)
-          },
-          x14,
-          x15,
-        )
-      })(x16, x17)
-    }
-  })
-}
-
-///|
-let right_betas_c : @lib.Cell[
-  (@list.List[@kernel.Term]) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-] = @lib.Cell::new("RIGHT_BETAS")
-
-///|
 /// `RIGHT_BETAS`
 pub fn right_betas(
-  x : @list.List[@kernel.Term],
-) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
-  right_betas_c.get()(x)
+  tms : @list.List[@kernel.Term],
+) -> (@kernel.Thm) -> @kernel.Thm raise {
+  th =>
+    @lib.rev_itlist(
+      (a, acc) => @equal.conv_rule(
+        @equal.rand_conv(@equal.beta_conv),
+        @equal.ap_thm(acc, a),
+      ),
+      tms,
+      th,
+    )
 }
 
 ///|
@@ -2146,7 +2115,6 @@ pub fn derive_strong_induction(
 ///|
 fn load_steps() -> Unit raise {
   step_1()
-  step_2()
   step_3()
   step_4()
   step_5()

@@ -145,81 +145,27 @@ priv suberror Dead_code {
 }
 
 ///|
-/// rhs_concl
-fn step_1() -> Unit {
-  rhs_concl_c.set(fn(x15 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand(
-      (fn(x14 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x14) })(x15),
-    )
-  })
-}
-
-///|
-let rhs_concl_c : @lib.Cell[(@kernel.Thm) -> @kernel.Term raise] = @lib.Cell::new(
-  "rhs_concl",
-)
-
-///|
 /// `rhs_concl`
-fn rhs_concl(x : @kernel.Thm) -> @kernel.Term raise {
-  rhs_concl_c.get()(x)
+fn rhs_concl(th : @kernel.Thm) -> @kernel.Term raise {
+  @kernel.rand(@kernel.concl(th))
 }
-
-///|
-/// refl_thm
-fn step_2() -> Unit {
-  refl_thm_c.set(fn(x16 : @kernel.Term) -> @kernel.Thm {
-    @kernel.refl(x16)
-  })
-}
-
-///|
-let refl_thm_c : @lib.Cell[(@kernel.Term) -> @kernel.Thm raise] = @lib.Cell::new(
-  "refl_thm",
-)
 
 ///|
 /// `refl_thm`
-fn refl_thm(x : @kernel.Term) -> @kernel.Thm raise {
-  refl_thm_c.get()(x)
+fn refl_thm(tm : @kernel.Term) -> @kernel.Thm {
+  @kernel.refl(tm)
 }
-
-///|
-/// trans_thm
-fn step_3() -> Unit {
-  trans_thm_c.set(fn(
-    x17 : @kernel.Thm,
-  ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
-    fn(x18 : @kernel.Thm) -> @kernel.Thm raise { @kernel.trans(x17, x18) }
-  })
-}
-
-///|
-let trans_thm_c : @lib.Cell[
-  (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-] = @lib.Cell::new("trans_thm")
 
 ///|
 /// `trans_thm`
-fn trans_thm(x : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
-  trans_thm_c.get()(x)
+fn trans_thm(th1 : @kernel.Thm) -> (@kernel.Thm) -> @kernel.Thm raise {
+  th2 => @kernel.trans(th1, th2)
 }
-
-///|
-/// beta_thm
-fn step_4() -> Unit {
-  beta_thm_c.set(right_beta)
-}
-
-///|
-let beta_thm_c : @lib.Cell[(@kernel.Thm) -> @kernel.Thm raise] = @lib.Cell::new(
-  "beta_thm",
-)
 
 ///|
 /// `beta_thm`
-fn beta_thm(x : @kernel.Thm) -> @kernel.Thm raise {
-  beta_thm_c.get()(x)
+fn beta_thm(th : @kernel.Thm) -> @kernel.Thm raise {
+  right_beta(th)
 }
 
 ///|
@@ -345,37 +291,15 @@ fn repeat_on_conj(
 }
 
 ///|
-/// lazyfy_thm
-fn step_5() -> Unit {
-  lazyfy_thm_c.set((x40 : @kernel.Thm) => repeat_on_conj(funify, x40))
-}
-
-///|
-let lazyfy_thm_c : @lib.Cell[(@kernel.Thm) -> @kernel.Thm raise] = @lib.Cell::new(
-  "lazyfy_thm",
-)
-
-///|
 /// `lazyfy_thm`
-fn lazyfy_thm(x : @kernel.Thm) -> @kernel.Thm raise {
-  lazyfy_thm_c.get()(x)
+fn lazyfy_thm(th : @kernel.Thm) -> @kernel.Thm raise {
+  repeat_on_conj(funify, th)
 }
-
-///|
-/// strictify_thm
-fn step_6() -> Unit {
-  strictify_thm_c.set((x41 : @kernel.Thm) => repeat_on_conj(unfunify, x41))
-}
-
-///|
-let strictify_thm_c : @lib.Cell[(@kernel.Thm) -> @kernel.Thm raise] = @lib.Cell::new(
-  "strictify_thm",
-)
 
 ///|
 /// `strictify_thm`
-fn strictify_thm(x : @kernel.Thm) -> @kernel.Thm raise {
-  strictify_thm_c.get()(x)
+fn strictify_thm(th : @kernel.Thm) -> @kernel.Thm raise {
+  repeat_on_conj(unfunify, th)
 }
 
 ///|
@@ -1250,37 +1174,21 @@ fn inst_rw(
 }
 
 ///|
-/// monitoring
-fn step_7() -> Unit {
-  monitoring_c.set(Ref::{ val: None, })
-}
-
-///|
-let monitoring_c : @lib.Cell[Ref[((@kernel.Term) -> Bool raise)?]] = @lib.Cell::new(
-  "monitoring",
-)
-
-///|
 /// `monitoring`
+let monitoring_ref : Ref[((@kernel.Term) -> Bool raise)?] = { val: None }
+
+///|
 fn monitoring() -> Ref[((@kernel.Term) -> Bool raise)?] {
-  monitoring_c.get()
+  monitoring_ref
 }
-
-///|
-/// stoppers
-fn step_8() -> Unit {
-  stoppers_c.set(Ref::{ val: None, })
-}
-
-///|
-let stoppers_c : @lib.Cell[Ref[((@kernel.Term) -> Bool raise)?]] = @lib.Cell::new(
-  "stoppers",
-)
 
 ///|
 /// `stoppers`
+let stoppers_ref : Ref[((@kernel.Term) -> Bool raise)?] = { val: None }
+
+///|
 fn stoppers() -> Ref[((@kernel.Term) -> Bool raise)?] {
-  stoppers_c.get()
+  stoppers_ref
 }
 
 ///|
@@ -1344,56 +1252,26 @@ pub fn reduce_cst(
 }
 
 ///|
-/// auto_import_definitions
-fn step_9() -> Unit {
-  auto_import_definitions_c.set(Ref::{ val: true, })
-}
-
-///|
-let auto_import_definitions_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new(
-  "auto_import_definitions",
-)
+let auto_import_definitions_ref : Ref[Bool] = { val: true }
 
 ///|
 /// `auto_import_definitions`
 pub fn auto_import_definitions() -> Ref[Bool] {
-  auto_import_definitions_c.get()
+  auto_import_definitions_ref
 }
-
-///|
-/// new_compset
-fn step_10() -> Unit {
-  new_compset_c.set(from_list)
-}
-
-///|
-let new_compset_c : @lib.Cell[(@list.List[@kernel.Thm]) -> Compset raise] = @lib.Cell::new(
-  "new_compset",
-)
 
 ///|
 /// `new_compset`
-fn new_compset(x : @list.List[@kernel.Thm]) -> Compset raise {
-  new_compset_c.get()(x)
+fn new_compset(thms : @list.List[@kernel.Thm]) -> Compset raise {
+  from_list(thms)
 }
-
-///|
-/// listItems
-fn step_11() -> Unit {
-  listitems_c.set(deplist)
-}
-
-///|
-let listitems_c : @lib.Cell[
-  (Compset) -> @list.List[(String, @list.List[Transform])] raise,
-] = @lib.Cell::new("listItems")
 
 ///|
 /// `listItems`
 pub fn listitems(
-  x : Compset,
+  rws : Compset,
 ) -> @list.List[(String, @list.List[Transform])] raise {
-  listitems_c.get()(x)
+  deplist(rws)
 }
 
 ///|
@@ -1671,142 +1549,47 @@ fn the_compset() -> Compset {
 }
 
 ///|
-/// add_funs
-fn step_14() -> Unit {
-  add_funs_c.set(fn(x198 : @list.List[@kernel.Thm]) -> Unit raise {
-    (fn(x196 : @list.List[@kernel.Thm]) -> ((Compset) -> Unit raise) {
-      fn(x197 : Compset) -> Unit raise { add_thms(x196, x197) }
-    })(x198)(the_compset())
-  })
-}
-
-///|
-let add_funs_c : @lib.Cell[(@list.List[@kernel.Thm]) -> Unit raise] = @lib.Cell::new(
-  "add_funs",
-)
-
-///|
 /// `add_funs`
-pub fn add_funs(x : @list.List[@kernel.Thm]) -> Unit raise {
-  add_funs_c.get()(x)
+pub fn add_funs(thms : @list.List[@kernel.Thm]) -> Unit raise {
+  add_thms(thms, the_compset())
 }
-
-///|
-/// add_convs
-fn step_15() -> Unit {
-  add_convs_c.set(x202 => {
-    @lib.do_list(
-      fn(
-        x201 : (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise),
-      ) -> Unit raise {
-        (fn(
-          x199 : (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise),
-        ) -> ((Compset) -> Unit raise) {
-          fn(x200 : Compset) -> Unit raise { add_conv(x199, x200) }
-        })(x201)(the_compset())
-      },
-      x202,
-    )
-  })
-}
-
-///|
-let add_convs_c : @lib.Cell[
-  (@list.List[(@kernel.Term, Int64, @equal.Conv)]) -> Unit raise,
-] = @lib.Cell::new("add_convs")
 
 ///|
 /// `add_convs`
 pub fn add_convs(
-  x : @list.List[(@kernel.Term, Int64, @equal.Conv)],
+  convs : @list.List[(@kernel.Term, Int64, @equal.Conv)],
 ) -> Unit raise {
-  add_convs_c.get()(x)
+  @lib.do_list(c => add_conv(c, the_compset()), convs)
 }
-
-///|
-/// del_consts
-fn step_16() -> Unit {
-  let t203 = scrub_const(the_compset())
-  del_consts_c.set(x204 => @lib.do_list(t203, x204))
-}
-
-///|
-let del_consts_c : @lib.Cell[(@list.List[@kernel.Term]) -> Unit raise] = @lib.Cell::new(
-  "del_consts",
-)
 
 ///|
 /// `del_consts`
-pub fn del_consts(x : @list.List[@kernel.Term]) -> Unit raise {
-  del_consts_c.get()(x)
+pub fn del_consts(consts : @list.List[@kernel.Term]) -> Unit raise {
+  @lib.do_list(scrub_const(the_compset()), consts)
 }
-
-///|
-/// del_funs
-fn step_17() -> Unit {
-  del_funs_c.set(fn(x207 : @list.List[@kernel.Thm]) -> Unit raise {
-    (fn(x205 : @list.List[@kernel.Thm]) -> ((Compset) -> Unit raise) {
-      fn(x206 : Compset) -> Unit raise { scrub_thms(x205, x206) }
-    })(x207)(the_compset())
-  })
-}
-
-///|
-let del_funs_c : @lib.Cell[(@list.List[@kernel.Thm]) -> Unit raise] = @lib.Cell::new(
-  "del_funs",
-)
 
 ///|
 /// `del_funs`
-pub fn del_funs(x : @list.List[@kernel.Thm]) -> Unit raise {
-  del_funs_c.get()(x)
+pub fn del_funs(thms : @list.List[@kernel.Thm]) -> Unit raise {
+  scrub_thms(thms, the_compset())
 }
-
-///|
-/// EVAL_CONV
-fn step_18() -> Unit {
-  eval_conv_c.set(cbv_conv(the_compset()))
-}
-
-///|
-let eval_conv_c : @lib.Cell[@equal.Conv] = @lib.Cell::new("EVAL_CONV")
 
 ///|
 /// `EVAL_CONV`
-pub fn eval_conv(x : @kernel.Term) -> @kernel.Thm raise {
-  eval_conv_c.get()(x)
+pub fn eval_conv(tm : @kernel.Term) -> @kernel.Thm raise {
+  cbv_conv(the_compset())(tm)
 }
-
-///|
-/// EVAL_RULE
-fn step_19() -> Unit {
-  eval_rule_c.set((x208 : @kernel.Thm) => @equal.conv_rule(eval_conv, x208))
-}
-
-///|
-let eval_rule_c : @lib.Cell[(@kernel.Thm) -> @kernel.Thm raise] = @lib.Cell::new(
-  "EVAL_RULE",
-)
 
 ///|
 /// `EVAL_RULE`
-pub fn eval_rule(x : @kernel.Thm) -> @kernel.Thm raise {
-  eval_rule_c.get()(x)
+pub fn eval_rule(th : @kernel.Thm) -> @kernel.Thm raise {
+  @equal.conv_rule(eval_conv, th)
 }
-
-///|
-/// EVAL_TAC
-fn step_20() -> Unit {
-  eval_tac_c.set(@tactics.conv_tac(eval_conv))
-}
-
-///|
-let eval_tac_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new("EVAL_TAC")
 
 ///|
 /// `EVAL_TAC`
-pub fn eval_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  eval_tac_c.get()(x)
+pub fn eval_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  @tactics.conv_tac(eval_conv)(g)
 }
 
 ///|
@@ -1845,140 +1628,21 @@ pub fn restr_eval_conv(
 }
 
 ///|
-/// RESTR_EVAL_TAC
-fn step_21() -> Unit {
-  restr_eval_tac_c.set(fn(
-    x225 : @list.List[@kernel.Term],
-  ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
-    (
-      @list.List[@kernel.Term],
-      (
-        @list.List[(Int64, @kernel.Term)],
-        @list.List[(@kernel.Term, @kernel.Term)],
-        @list.List[(@kernel.HolType, @kernel.HolType)],
-      ),
-    ),
-    @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-    (
-      (
-        @list.List[(Int64, @kernel.Term)],
-        @list.List[(@kernel.Term, @kernel.Term)],
-        @list.List[(@kernel.HolType, @kernel.HolType)],
-      ),
-      @list.List[@kernel.Thm],
-    ) -> @kernel.Thm raise,
-  ) raise) {
-    (fn(
-      x222 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
-      (
-        @list.List[@kernel.Term],
-        (
-          @list.List[(Int64, @kernel.Term)],
-          @list.List[(@kernel.Term, @kernel.Term)],
-          @list.List[(@kernel.HolType, @kernel.HolType)],
-        ),
-      ),
-      @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-      (
-        (
-          @list.List[(Int64, @kernel.Term)],
-          @list.List[(@kernel.Term, @kernel.Term)],
-          @list.List[(@kernel.HolType, @kernel.HolType)],
-        ),
-        @list.List[@kernel.Thm],
-      ) -> @kernel.Thm raise,
-    ) raise) {
-      let s223 = @tactics.conv_tac(x222)
-      fn(
-        x224 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
-      ) -> (
-        (
-          @list.List[@kernel.Term],
-          (
-            @list.List[(Int64, @kernel.Term)],
-            @list.List[(@kernel.Term, @kernel.Term)],
-            @list.List[(@kernel.HolType, @kernel.HolType)],
-          ),
-        ),
-        @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-        (
-          (
-            @list.List[(Int64, @kernel.Term)],
-            @list.List[(@kernel.Term, @kernel.Term)],
-            @list.List[(@kernel.HolType, @kernel.HolType)],
-          ),
-          @list.List[@kernel.Thm],
-        ) -> @kernel.Thm raise,
-      ) raise {
-        s223(x224)
-      }
-    })(restr_eval_conv(x225))
-  })
-}
-
-///|
-let restr_eval_tac_c : @lib.Cell[
-  (@list.List[@kernel.Term]) -> @tactics.Tactic raise,
-] = @lib.Cell::new("RESTR_EVAL_TAC")
-
-///|
 /// `RESTR_EVAL_TAC`
-pub fn restr_eval_tac(x : @list.List[@kernel.Term]) -> @tactics.Tactic raise {
-  restr_eval_tac_c.get()(x)
+pub fn restr_eval_tac(cs : @list.List[@kernel.Term]) -> @tactics.Tactic {
+  @tactics.conv_tac(restr_eval_conv(cs))
 }
-
-///|
-/// RESTR_EVAL_RULE
-fn step_22() -> Unit {
-  restr_eval_rule_c.set(fn(
-    x228 : @list.List[@kernel.Term],
-  ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
-    (fn(
-      x226 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
-      fn(x227 : @kernel.Thm) -> @kernel.Thm raise {
-        @equal.conv_rule(x226, x227)
-      }
-    })(restr_eval_conv(x228))
-  })
-}
-
-///|
-let restr_eval_rule_c : @lib.Cell[
-  (@list.List[@kernel.Term]) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-] = @lib.Cell::new("RESTR_EVAL_RULE")
 
 ///|
 /// `RESTR_EVAL_RULE`
 pub fn restr_eval_rule(
-  x : @list.List[@kernel.Term],
-) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
-  restr_eval_rule_c.get()(x)
+  cs : @list.List[@kernel.Term],
+) -> (@kernel.Thm) -> @kernel.Thm raise {
+  th => @equal.conv_rule(restr_eval_conv(cs), th)
 }
 
 ///|
 fn load_steps() -> Unit raise {
-  step_1()
-  step_2()
-  step_3()
-  step_4()
-  step_5()
-  step_6()
-  step_7()
-  step_8()
-  step_9()
-  step_10()
-  step_11()
   step_12()
   step_13()
-  step_14()
-  step_15()
-  step_16()
-  step_17()
-  step_18()
-  step_19()
-  step_20()
-  step_21()
-  step_22()
 }

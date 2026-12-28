@@ -2025,20 +2025,9 @@ pub fn real_rat_red_conv(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-/// REAL_RAT_REDUCE_CONV
-fn step_26() -> Unit {
-  real_rat_reduce_conv_c.set(@equal.depth_conv(real_rat_red_conv))
-}
-
-///|
-let real_rat_reduce_conv_c : @lib.Cell[@equal.Conv] = @lib.Cell::new(
-  "REAL_RAT_REDUCE_CONV",
-)
-
-///|
 /// `REAL_RAT_REDUCE_CONV`
-pub fn real_rat_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
-  real_rat_reduce_conv_c.get()(x)
+pub fn real_rat_reduce_conv(tm : @kernel.Term) -> @kernel.Thm raise {
+  @equal.depth_conv(real_rat_red_conv)(tm)
 }
 
 ///|
@@ -2575,39 +2564,15 @@ pub fn real_arith(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-/// REAL_ARITH_TAC
-fn step_34() -> Unit {
-  real_arith_tac_c.set(@tactics.conv_tac(real_arith))
-}
-
-///|
-let real_arith_tac_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new(
-  "REAL_ARITH_TAC",
-)
-
-///|
 /// `REAL_ARITH_TAC`
-pub fn real_arith_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  real_arith_tac_c.get()(x)
+pub fn real_arith_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  @tactics.conv_tac(real_arith)(g)
 }
-
-///|
-/// ASM_REAL_ARITH_TAC
-fn step_35() -> Unit {
-  asm_real_arith_tac_c.set(fn(g : @tactics.Goal) -> @tactics.Goalstate raise {
-    tiered_asm_real_arith_tac(real_arith, g)
-  })
-}
-
-///|
-let asm_real_arith_tac_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new(
-  "ASM_REAL_ARITH_TAC",
-)
 
 ///|
 /// `ASM_REAL_ARITH_TAC`
-pub fn asm_real_arith_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  asm_real_arith_tac_c.get()(x)
+pub fn asm_real_arith_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  tiered_asm_real_arith_tac(real_arith, g)
 }
 
 ///|
@@ -3424,7 +3389,6 @@ fn load_steps() -> Unit raise {
   step_23()
   step_24()
   step_25()
-  step_26()
   step_27()
   step_28()
   step_29()
@@ -3432,8 +3396,6 @@ fn load_steps() -> Unit raise {
   step_31()
   step_32()
   step_33()
-  step_34()
-  step_35()
   step_36()
   step_37()
   step_38()

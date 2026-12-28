@@ -1154,33 +1154,13 @@ pub fn first_order_match(x318 : @list.List[@kernel.Term], x319 : @kernel.Term, x
 }
 
 ///|
-/// matchleaves
-fn step_6() -> Unit {
-  matchleaves_c.set(fn(x329 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @list.List[(@kernel.Term, @kernel.Term)] raise) raise) raise) {
-    let vars_1 = x329
-    fn(x330 : @kernel.Term) -> ((@list.List[@kernel.Term]) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @list.List[(@kernel.Term, @kernel.Term)] raise) raise) {
-      let vtm_1 = x330
-      fn(x331 : @list.List[@kernel.Term]) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @list.List[(@kernel.Term, @kernel.Term)] raise) {
-        let ctms_1 = x331
-        fn(x332 : @list.List[(@kernel.Term, @kernel.Term)]) -> @list.List[(@kernel.Term, @kernel.Term)] raise {
-          let env_1 = x332
-          matchleaves_l(vars_1, vtm_1, ctms_1, env_1, fn(x333 : @list.List[(@kernel.Term, @kernel.Term)]) -> @list.List[(@kernel.Term, @kernel.Term)] {
-            let e_1 = x333
-            e_1
-          })
-        }
-      }
-    }
-  })
-}
-
-///|
-let matchleaves_c : @lib.Cell[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @list.List[(@kernel.Term, @kernel.Term)] raise) raise) raise) raise] = @lib.Cell::new("matchleaves")
-
-///|
 /// `matchleaves`
-pub fn matchleaves(x : @list.List[@kernel.Term]) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @list.List[(@kernel.Term, @kernel.Term)] raise) raise) raise) raise {
-  (matchleaves_c.get())(x)
+pub fn matchleaves(
+  vars : @list.List[@kernel.Term],
+) -> (@kernel.Term) -> (@list.List[@kernel.Term]) -> (@list.List[
+  (@kernel.Term, @kernel.Term),
+]) -> @list.List[(@kernel.Term, @kernel.Term)] raise {
+  vtm => ctms => env => matchleaves_l(vars, vtm, ctms, env, e => e)
 }
 
 ///|
@@ -1952,7 +1932,6 @@ fn load_steps() -> Unit raise {
   step_3()
   step_4()
   step_5()
-  step_6()
   step_7()
   step_8()
   step_9()
