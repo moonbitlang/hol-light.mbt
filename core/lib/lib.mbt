@@ -551,12 +551,10 @@ pub fn[A, B] mapfilter(
 
 ///|
 pub fn[A] find(p : (A) -> Bool raise?, l : @list.List[A]) -> A raise {
-  for cur = l; cur is More(x, tail=rest); cur = rest {
-    if p(x) {
-      return x
-    }
+  match l.find(p) {
+    Some(x) => x
+    None => failwith("find")
   }
-  failwith("find")
 }
 
 ///|
@@ -615,13 +613,10 @@ pub fn[A] chop_list(
 
 ///|
 pub fn[A : Eq] index(x : A, l : @list.List[A]) -> Int32 raise {
-  for cur = l, i = 0; cur is More(y, tail=rest); {
-    if x == y {
-      return i
-    }
-    continue rest, i + 1
+  match l.find_index(y => x == y) {
+    Some(i) => i
+    None => failwith("index")
   }
-  failwith("index")
 }
 
 // ---------------------------------------------------------------------------
@@ -680,12 +675,10 @@ pub fn[A : Eq] set_eq(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
 
 ///|
 pub fn[A : Eq, B] assoc(a : A, l : @list.List[(A, B)]) -> B raise {
-  for cur = l; cur is More(p, tail=rest); cur = rest {
-    if p.0 == a {
-      return p.1
-    }
+  match l.lookup(a) {
+    Some(v) => v
+    None => failwith("find")
   }
-  failwith("find")
 }
 
 ///|
@@ -700,12 +693,7 @@ pub fn[A, B : Eq] rev_assoc(a : B, l : @list.List[(A, B)]) -> A raise {
 
 ///|
 pub fn[A : Eq, B] assocd(a : A, l : @list.List[(A, B)], d : B) -> B {
-  for cur = l; cur is More(p, tail=rest); cur = rest {
-    if p.0 == a {
-      return p.1
-    }
-  }
-  d
+  l.lookup(a).unwrap_or(d)
 }
 
 ///|
@@ -1310,12 +1298,10 @@ pub(all) suberror NotFound
 ///|
 /// `List.assoc`: raises `Not_found` (HOL's `assoc` fails instead).
 pub fn[A : Eq, B] list_assoc(a : A, l : @list.List[(A, B)]) -> B raise {
-  for cur = l; cur is More((k, v), tail=t); cur = t {
-    if k == a {
-      return v
-    }
+  match l.lookup(a) {
+    Some(v) => v
+    None => raise NotFound
   }
-  raise NotFound
 }
 
 ///|
@@ -1471,35 +1457,25 @@ pub fn[A] list_nth(l : @list.List[A], n : Int32) -> A raise {
   if n < 0 {
     raise @num.InvalidArgument("List.nth")
   }
-  for cur = l, i = n; cur is More(x, tail=t); {
-    if i == 0 {
-      return x
-    }
-    continue t, i - 1
+  match l.nth(n) {
+    Some(x) => x
+    None => raise Failure("nth")
   }
-  raise Failure("nth")
 }
 
 ///|
 /// `List.find p l`: raises `Not_found`.
 pub fn[A] list_find(p : (A) -> Bool raise?, l : @list.List[A]) -> A raise {
-  for cur = l; cur is More(x, tail=rest); cur = rest {
-    if p(x) {
-      return x
-    }
+  match l.find(p) {
+    Some(x) => x
+    None => raise NotFound
   }
-  raise NotFound
 }
 
 ///|
 /// `List.mem_assoc a l`
 pub fn[A : Eq, B] list_mem_assoc(a : A, l : @list.List[(A, B)]) -> Bool {
-  for cur = l; cur is More(p, tail=rest); cur = rest {
-    if p.0 == a {
-      return true
-    }
-  }
-  false
+  l.lookup(a) is Some(_)
 }
 
 ///|
@@ -1508,15 +1484,14 @@ pub fn[A : Eq, B] list_remove_assoc(
   a : A,
   l : @list.List[(A, B)],
 ) -> @list.List[(A, B)] {
-  match l {
-    Empty => Default::default()
-    More(p, tail=t) =>
-      if p.0 == a {
-        t
-      } else {
-        list_remove_assoc(a, t).prepend(p)
-      }
+  let prefix = []
+  for cur = l; cur is More(p, tail=t); cur = t {
+    if p.0 == a {
+      return prepend_array(prefix, t)
+    }
+    prefix.push(p)
   }
+  l
 }
 
 ///|
