@@ -176,23 +176,72 @@ pub fn orelsec(conv1 : Conv, conv2 : Conv) -> Conv {
 ///|
 /// `FIRST_CONV`
 pub fn first_conv(l : List[Conv]) -> Conv raise {
-  @lib.end_itlist(orelsec, l)
+  match l {
+    Empty => raise Failure("end_itlist")
+    More(c, tail=Empty) => c
+    _ =>
+      t => {
+        for cur = l; cur is More(c, tail=rest); {
+          match rest {
+            Empty => break c(t)
+            _ =>
+              try c(t) catch {
+                Failure(_) => continue rest
+                e => raise e
+              } noraise {
+                th => break th
+              }
+          }
+        } nobreak {
+          raise Failure("end_itlist")
+        }
+      }
+  }
 }
 
 ///|
 /// `EVERY_CONV`
 pub fn every_conv(l : List[Conv]) -> Conv {
-  @lib.itlist(thenc, l, all_conv)
+  match l {
+    Empty => all_conv
+    More(c0, tail=rest0) =>
+      t => {
+        let th0 = c0(t)
+        for cur = rest0, th = th0; cur is More(c, tail=rest); {
+          let th2 = c(@kernel.rand(@kernel.concl(th)))
+          continue rest, @kernel.trans(th, th2)
+        } nobreak {
+          th
+        }
+      }
+  }
 }
 
 ///|
 /// `REPEATC`: apply a conversion repeatedly until it fails.
 pub fn repeatc(conv : Conv) -> Conv {
-  fn go(t : Term) -> Thm raise {
-    orelsec(thenc(conv, go), all_conv)(t)
+  t => {
+    let mut cur_tm = t
+    let mut acc : Thm? = None
+    for ;; {
+      try {
+        let th = conv(cur_tm)
+        let next_tm = @kernel.rand(@kernel.concl(th))
+        acc = match acc {
+          None => Some(th)
+          Some(prev) => Some(@kernel.trans(prev, th))
+        }
+        cur_tm = next_tm
+      } catch {
+        Failure(_) =>
+          break match acc {
+            None => @kernel.refl(t)
+            Some(th) => th
+          }
+        e => raise e
+      }
+    }
   }
-
-  go
 }
 
 ///|
@@ -344,18 +393,6 @@ pub fn binop2_conv(conv1 : Conv, conv2 : Conv) -> Conv {
 // ---------------------------------------------------------------------------
 
 ///|
-fn thencqc(conv1 : Conv, conv2 : Conv, tm : Term) -> Thm raise {
-  let th1 = conv1(tm)
-  try {
-    let th2 = conv2(@kernel.rand(@kernel.concl(th1)))
-    @kernel.trans(th1, th2)
-  } catch {
-    Failure(_) => th1
-    e => raise e
-  }
-}
-
-///|
 /// `COMB_QCONV`: the outer handler also covers the inner fallback.
 fn comb_qconv(conv : Conv, tm : Term) -> Thm raise {
   match tm {
@@ -436,18 +473,39 @@ fn depth_qconv(conv : Conv, tm : Term) -> Thm raise {
 ///|
 fn redepth_qconv(conv : Conv, tm : Term) -> Thm raise {
   fn go(t : Term) -> Thm raise {
-    try {
-      let th1 = sub_qconv(go, t)
-      try {
-        let th2 = thencqc(conv, go, @kernel.rand(@kernel.concl(th1)))
-        @kernel.trans(th1, th2)
+    let mut cur = t
+    let mut acc : Thm? = None
+    for ;; {
+      let (th, cont) = try {
+        let th1 = sub_qconv(go, cur)
+        try {
+          let th2 = conv(@kernel.rand(@kernel.concl(th1)))
+          (@kernel.trans(th1, th2), true)
+        } catch {
+          Failure(_) => (th1, false)
+          e => raise e
+        }
       } catch {
-        Failure(_) => th1
+        Failure(_) =>
+          (conv(cur), true) catch {
+            Failure(_) as err =>
+              match acc {
+                Some(th) => break th
+                None => raise err
+              }
+            e => raise e
+          }
         e => raise e
       }
-    } catch {
-      Failure(_) => thencqc(conv, go, t)
-      e => raise e
+      let next_acc = match acc {
+        None => th
+        Some(prev) => @kernel.trans(prev, th)
+      }
+      if !cont {
+        break next_acc
+      }
+      acc = Some(next_acc)
+      cur = @kernel.rand(@kernel.concl(th))
     }
   }
   go(tm)
@@ -456,28 +514,41 @@ fn redepth_qconv(conv : Conv, tm : Term) -> Thm raise {
 ///|
 fn top_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
   fn go(t : Term) -> Thm raise {
-    fn after_sub(t1 : Term) -> Thm raise {
-      let th1 = sub_qconv(go, t1)
+    let mut cur = t
+    let mut acc : Thm? = None
+    for ;; {
       try {
-        let th2 = thencqc(conv, go, @kernel.rand(@kernel.concl(th1)))
-        @kernel.trans(th1, th2)
+        let th1 = repeatqc(conv, cur)
+        acc = match acc {
+          None => Some(th1)
+          Some(prev) => Some(@kernel.trans(prev, th1))
+        }
+        cur = @kernel.rand(@kernel.concl(th1))
       } catch {
-        Failure(_) => th1
+        Failure(_) => ()
         e => raise e
       }
-    }
-    try {
-      let th1 = repeatqc(conv, t)
-      try {
-        let th2 = after_sub(@kernel.rand(@kernel.concl(th1)))
-        @kernel.trans(th1, th2)
-      } catch {
-        Failure(_) => th1
+      let th2 = sub_qconv(go, cur) catch {
+        Failure(_) as err =>
+          match acc {
+            Some(th) => break th
+            None => raise err
+          }
         e => raise e
       }
-    } catch {
-      Failure(_) => after_sub(t)
-      e => raise e
+      let next_acc = match acc {
+        None => th2
+        Some(prev) => @kernel.trans(prev, th2)
+      }
+      let rhs2 = @kernel.rand(@kernel.concl(th2))
+      try {
+        let th3 = conv(rhs2)
+        acc = Some(@kernel.trans(next_acc, th3))
+        cur = @kernel.rand(@kernel.concl(th3))
+      } catch {
+        Failure(_) => break next_acc
+        e => raise e
+      }
     }
   }
   go(tm)
@@ -553,19 +624,90 @@ pub fn depth_binop_conv(op : Term, conv : Conv) -> Conv {
 }
 
 ///|
+priv enum PathFrame {
+  PathRator(Term)
+  PathRand(Term)
+  PathAbs(Term, Term)
+}
+
+///|
+fn run_path_conv(
+  steps : Bytes,
+  start : Int32,
+  cnv : Conv,
+  tm : Term,
+) -> Thm raise {
+  let n = steps.length()
+  let frames : Array[PathFrame] = Array(capacity=n - start)
+  let mut cur = tm
+  for i in start..<n {
+    match steps[i] {
+      b'l' =>
+        match cur {
+          Comb(l, r) => {
+            frames.push(PathRator(r))
+            cur = l
+          }
+          _ => raise Failure("RATOR_CONV: Not a combination")
+        }
+      b'r' =>
+        match cur {
+          Comb(l, r) => {
+            frames.push(PathRand(l))
+            cur = r
+          }
+          _ => raise Failure("RAND_CONV: Not a combination")
+        }
+      _ => {
+        let (v, bod) = @kernel.dest_abs(cur)
+        frames.push(PathAbs(v, bod))
+        cur = bod
+      }
+    }
+  }
+  let mut th = cnv(cur)
+  for i = frames.length() - 1; i >= 0; i = i - 1 {
+    th = match frames[i] {
+      PathRator(r) => ap_thm(th, r)
+      PathRand(l) => @kernel.mk_comb_rule(@kernel.refl(l), th)
+      PathAbs(v, bod) =>
+        @kernel.abs_rule(v, th) catch {
+          Failure(_) => {
+            let gv = @basics.genvar(@kernel.type_of(v))
+            let gbod = @kernel.vsubst(@list.singleton((gv, v)), bod)
+            let gth = @kernel.abs_rule(
+              gv,
+              run_path_conv(steps, start + i + 1, cnv, gbod),
+            )
+            let gtm = @kernel.concl(gth)
+            let (l, r) = @kernel.dest_eq(gtm)
+            let v1 = @kernel.variant(@kernel.frees(gtm), v)
+            let l1 = @basics.alpha(v1, l)
+            let r1 = @basics.alpha(v1, r)
+            @kernel.eq_mp(alpha_rule(gtm, @basics.mk_eq(l1, r1)), gth)
+          }
+          e => raise e
+        }
+    }
+  }
+  th
+}
+
+///|
 /// `PATH_CONV`: follow a path (`l` = rator, `r` = rand, otherwise body).
 pub fn path_conv(s : String, cnv : Conv) -> Conv {
   // As upstream's `explode`, one step per byte of the path.
   let steps = @utf8.encode(s)
-  let mut c = cnv
-  for i = steps.length() - 1; i >= 0; i = i - 1 {
-    c = match steps[i] {
-      b'l' => rator_conv(c)
-      b'r' => rand_conv(c)
-      _ => abs_conv(c)
-    }
+  match steps.length() {
+    0 => cnv
+    1 =>
+      match steps[0] {
+        b'l' => rator_conv(cnv)
+        b'r' => rand_conv(cnv)
+        _ => abs_conv(cnv)
+      }
+    _ => tm => run_path_conv(steps, 0, cnv, tm)
   }
-  c
 }
 
 ///|
