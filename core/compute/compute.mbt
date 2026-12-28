@@ -117,24 +117,23 @@ priv enum Stack[TA, TB, TC] {
 }
 
 ///|
+priv struct CbvClos {
+  th : @kernel.Thm
+  ft : Fterm[Db]
+}
+
+///|
 /// `cbv_stack`
 type CbvStack = Stack[
-  (
-    (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-    (@kernel.Thm, Fterm[Db]),
-  ),
-  (
-    (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-    Bool,
-    (@kernel.Thm, Fterm[Db]),
-  ),
+  ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise, CbvClos),
+  ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise, Bool, CbvClos),
   (@kernel.Thm) -> @kernel.Thm raise,
 ]
 
 ///|
 #valtype
 priv struct CbvState {
-  clos : (@kernel.Thm, Fterm[Db])
+  clos : CbvClos
   stk : CbvStack
 }
 
@@ -247,7 +246,7 @@ fn[T] push_in_stk(
 ) -> (@kernel.Thm, CbvStack) raise {
   let (th, stk) = state
   let (tha, thb, mka) = mk_comb(th)
-  (tha, Stack::Zrator((mka, (thb, f(arg))), stk))
+  (tha, Stack::Zrator((mka, { th: thb, ft: f(arg) }), stk))
 }
 
 ///|
@@ -267,7 +266,7 @@ fn[T] push_skip_stk(
           fn(x28 : @kernel.Thm) -> @kernel.Thm raise { mka(x28)(x27) }
         },
         true,
-        (thb, f(arg)),
+        { th: thb, ft: f(arg) },
       ),
       stk,
     ),
@@ -613,9 +612,9 @@ fn key_of(x54 : Rewrite) -> (String, Int64, @kernel.Term) raise {
 
 ///|
 /// `is_skip`
-fn[TA, TB] is_skip(x55 : (TA, Fterm[TB])) -> Bool {
-  match x55 {
-    (_, Fterm::Const({ args, skip: Some(n), .. })) =>
+fn is_skip(ft : Fterm[Db]) -> Bool {
+  match ft {
+    Fterm::Const({ args, skip: Some(n), .. }) =>
       n <= Int::to_int64(@lib.length(args))
     _ => false
   }
@@ -1284,14 +1283,11 @@ fn stoppers() -> Ref[((@kernel.Term) -> Bool raise)?] {
 }
 
 ///|
-/// `reduce_cst`
-/// NOTE: Kept `pub` temporarily for downstream one-step reduction workarounds
-/// around `cbv_conv` Wasm stack overflow (see TODO.md).
-pub fn reduce_cst(
-  x148 : (@kernel.Thm, CstRec[Db]),
-) -> (Bool, (@kernel.Thm, Fterm[Db])) raise {
-  let th = x148.0
-  for cst = x148.1 {
+fn reduce_cst_step(
+  th : @kernel.Thm,
+  cst0 : CstRec[Db],
+) -> (Bool, @kernel.Thm, Fterm[Db]) raise {
+  for cst = cst0 {
     match cst {
       {
         head,
@@ -1311,8 +1307,8 @@ pub fn reduce_cst(
             None => false
             Some(f) => f(head)
           }
-          let insted = inst_rw(th, mon, rule_inst)
-          break (true, insted)
+          let (th1, ft1) = inst_rw(th, mon, rule_inst)
+          break (true, th1, ft1)
         } catch {
           No_match::No_match =>
             continue CstRec::{ head, args, rws: tail, skip, }
@@ -1326,13 +1322,24 @@ pub fn reduce_cst(
       } =>
         try {
           let (thm, ft) = fconv(rhs_concl(th))
-          break (true, (trans_thm(th)(thm), ft))
+          break (true, trans_thm(th)(thm), ft)
         } catch {
           _ => continue CstRec::{ head, args, rws: tail, skip, }
         }
-      _ => break (false, (th, Fterm::Const(cst)))
+      _ => break (false, th, Fterm::Const(cst))
     }
   }
+}
+
+///|
+/// `reduce_cst`
+/// NOTE: Kept `pub` temporarily for downstream one-step reduction workarounds
+/// around `cbv_conv` Wasm stack overflow (see TODO.md).
+pub fn reduce_cst(
+  x148 : (@kernel.Thm, CstRec[Db]),
+) -> (Bool, (@kernel.Thm, Fterm[Db])) raise {
+  let (reduced, th, ft) = reduce_cst_step(x148.0, x148.1)
+  (reduced, (th, ft))
 }
 
 ///|
@@ -1394,8 +1401,9 @@ fn stack_out(th : @kernel.Thm, stk : CbvStack) -> @kernel.Thm raise {
   for th = th, stk = stk {
     match stk {
       Stack::Ztop => break th
-      Stack::Zrator((mka, (thb, _)), ctx) => continue mka(th)(thb), ctx
-      Stack::Zrand((mka_1, _, (tha, _)), ctx_1) => continue mka_1(tha)(th), ctx_1
+      Stack::Zrator((mka, { th: thb, .. }), ctx) => continue mka(th)(thb), ctx
+      Stack::Zrand((mka_1, _, { th: tha, .. }), ctx_1) =>
+        continue mka_1(tha)(th), ctx_1
       Stack::Zabs(mkl, ctx_2) => continue mkl(th), ctx_2
     }
   }
@@ -1405,54 +1413,57 @@ fn stack_out(th : @kernel.Thm, stk : CbvStack) -> @kernel.Thm raise {
 /// `initial_state`
 fn initial_state(rws : Compset, t : @kernel.Term) -> CbvState raise {
   let ft = mk_clos(@list.List([]), from_term(rws, @list.List([]), t))
-  { clos: (refl_thm(t), ft), stk: Stack::Ztop }
+  { clos: { th: refl_thm(t), ft }, stk: Stack::Ztop }
 }
 
 ///|
 /// `cbv_wk` (fused iteratively with `cbv_up`)
 fn CbvState::cbv_wk(self : CbvState) -> CbvState raise {
-  for cur = self.clos, stk = self.stk, up = false {
+  for th = self.clos.th, ft = self.clos.ft, stk = self.stk, up = false {
     if !up {
-      match (cur, stk) {
-        ((th, Fterm::Clos({ env, term: Dterm::App(a, args) })), stk) => {
+      match (ft, stk) {
+        (Fterm::Clos({ env, term: Dterm::App(a, args) }), stk) => {
           let (tha, stka) = @lib.rev_itlist(
             (arg, state) => push_in_stk(t => mk_clos(env, t), arg, state),
             args,
             (th, stk),
           )
-          continue (tha, mk_clos(env, a)), stka, false
+          continue tha, mk_clos(env, a), stka, false
         }
         (
-          (th_1, Fterm::Clos({ env: env_1, term: Dterm::Abs(body) })),
-          Stack::Zrator((mka, (thb, cl)), s_p),
+          Fterm::Clos({ env: env_1, term: Dterm::Abs(body) }),
+          Stack::Zrator((mka, { th: thb, ft: cl }), s_p),
         ) => {
           let t158 = mk_clos(env_1.prepend(cl), body)
-          continue (beta_thm(mka(th_1)(thb)), t158), s_p, false
+          continue beta_thm(mka(th)(thb)), t158, s_p, false
         }
-        ((th_2, Fterm::Const(cargs)), stk_1) => {
-          let (reduced, clos) = reduce_cst((th_2, cargs))
-          continue clos, stk_1, !reduced
+        (Fterm::Const(cargs), stk_1) => {
+          let (reduced, th1, ft1) = reduce_cst_step(th, cargs)
+          continue th1, ft1, stk_1, !reduced
         }
-        (clos_1, stk_2) => continue clos_1, stk_2, true
+        (_, stk_2) => continue th, ft, stk_2, true
       }
     } else {
-      match (cur, stk) {
-        (hcl, Stack::Zrator((mka_1, clos_2), ctx)) => {
-          let next_stk = Stack::Zrand((mka_1, false, hcl), ctx)
-          continue clos_2, next_stk, is_skip(hcl)
+      match (ft, stk) {
+        (_, Stack::Zrator((mka_1, clos_2), ctx)) => {
+          let next_stk = Stack::Zrand((mka_1, false, { th, ft }), ctx)
+          continue clos_2.th, clos_2.ft, next_stk, is_skip(ft)
         }
         (
-          (thb_1, v),
-          Stack::Zrand((mka_2, false, (th_3, Fterm::Const(cargs_1))), stk_3),
+          v,
+          Stack::Zrand(
+            (mka_2, false, { th: th_3, ft: Fterm::Const(cargs_1) }),
+            stk_3,
+          ),
         ) => {
-          let t160 = comb_ct(cargs_1, (rhs_concl(thb_1), v))
-          continue (mka_2(th_3)(thb_1), t160), stk_3, false
+          let t160 = comb_ct(cargs_1, (rhs_concl(th), v))
+          continue mka_2(th_3)(th), t160, stk_3, false
         }
         (
-          (thb_2, Fterm::Neutr),
-          Stack::Zrand((mka_3, false, (th_4, Fterm::Neutr)), stk_4),
-        ) => continue (mka_3(th_4)(thb_2), Fterm::Neutr), stk_4, true
-        (clos_3, stk_5) => break { clos: clos_3, stk: stk_5 }
+          Fterm::Neutr,
+          Stack::Zrand((mka_3, false, { th: th_4, ft: Fterm::Neutr }), stk_4),
+        ) => continue mka_3(th_4)(th), Fterm::Neutr, stk_4, true
+        (_, stk_5) => break { clos: { th, ft }, stk: stk_5 }
       }
     }
   }
@@ -1463,15 +1474,15 @@ fn CbvState::cbv_wk(self : CbvState) -> CbvState raise {
 fn CbvState::strong(self : CbvState) -> @kernel.Thm raise {
   for state = self {
     let (th_up, stk_up) = match (state.clos, state.stk) {
-      ((th, Fterm::Clos({ env, term: Dterm::Abs(t) })), stk) => {
+      ({ th, ft: Fterm::Clos({ env, term: Dterm::Abs(t) }) }, stk) => {
         let (thb, stk_p) = push_lam_in_stk(th, stk)
         continue CbvState::{
-          clos: (thb, mk_clos(env.prepend(Fterm::Neutr), t)),
+          clos: { th: thb, ft: mk_clos(env.prepend(Fterm::Neutr), t) },
           stk: stk_p,
         }.cbv_wk()
       }
-      ((_, Fterm::Clos(_)), _) => raise Dead_code::Dead_code("strong")
-      ((th_1, Fterm::Const({ args, skip, .. })), stk_2) => {
+      ({ ft: Fterm::Clos(_), .. }, _) => raise Dead_code::Dead_code("strong")
+      ({ th: th_1, ft: Fterm::Const({ args, skip, .. }) }, stk_2) => {
         let (argssk, argsrd) = partition_skip(skip, args)
         let (th_p, stk_p_1) = @lib.rev_itlist(
           (arg, st) => {
@@ -1488,21 +1499,27 @@ fn CbvState::strong(self : CbvState) -> @kernel.Thm raise {
           (th_p, stk_p_1),
         )
       }
-      ((th_2, Fterm::Neutr), stk_3) => (th_2, stk_3)
+      ({ th: th_2, ft: Fterm::Neutr }, stk_3) => (th_2, stk_3)
     }
     continue for th = th_up, stk = stk_up {
       match stk {
         Stack::Ztop => return th
-        Stack::Zrand((mka, false, (tha, Fterm::Neutr)), ctx) =>
-          break CbvState::{ clos: (mka(tha)(th), Fterm::Neutr), stk: ctx }.cbv_wk()
+        Stack::Zrand((mka, false, { th: tha, ft: Fterm::Neutr }), ctx) =>
+          break CbvState::{
+            clos: { th: mka(tha)(th), ft: Fterm::Neutr },
+            stk: ctx,
+          }.cbv_wk()
         Stack::Zrand((_, false, _), _) =>
           raise Dead_code::Dead_code("strong_up")
         Stack::Zrator((mka_2, clos_1), ctx_2) =>
           break CbvState::{
             clos: clos_1,
-            stk: Stack::Zrand((mka_2, true, (th, Fterm::Neutr)), ctx_2),
+            stk: Stack::Zrand(
+              (mka_2, true, { th, ft: Fterm::Neutr }),
+              ctx_2,
+            ),
           }.cbv_wk()
-        Stack::Zrand((mka_3, true, (tha_1, _)), ctx_3) =>
+        Stack::Zrand((mka_3, true, { th: tha_1, .. }), ctx_3) =>
           continue mka_3(tha_1)(th), ctx_3
         Stack::Zabs(mkl, ctx_4) => continue mkl(th), ctx_4
       }
@@ -1523,7 +1540,7 @@ pub fn cbv_conv(rws : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) {
 pub fn weak_cbv_conv(rws : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) {
   fn(t : @kernel.Term) -> @kernel.Thm raise {
     let state = initial_state(rws, t).cbv_wk()
-    evaluate(stack_out(state.clos.0, state.stk))
+    evaluate(stack_out(state.clos.th, state.stk))
   }
 }
 
