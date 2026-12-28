@@ -3301,7 +3301,7 @@ fn step_140() -> Unit raise {
     let t_1 = x363
     let (f, tms) = @basics.strip_comb(t_1)
     if !(@kernel.is_const(f) && @kernel.dest_const(f).0 == "ASCII") ||
-      !(Int::to_int64(@lib.length(tms)) == 8L) {
+      !(Int::to_int64(tms.length()) == 8L) {
       raise Failure("code_of_term")
     } else {
       @lib.itlist(
@@ -3314,7 +3314,7 @@ fn step_140() -> Unit raise {
             (2L * f_1)
           }
         },
-        @lib.rev(tms).map(bool_of_term),
+        tms.rev().map(bool_of_term),
         0L,
       )
     }
@@ -3528,7 +3528,7 @@ fn step_140() -> Unit raise {
       (More(b1, tail=a_1), More(b2, tail=b_3)) =>
         if b1 != b2 {
           let t419 = bool_of_term(b2)
-          (n_1, @lib.rev(prefix), t419, a_1, b_3)
+          (n_1, prefix.rev(), t419, a_1, b_3)
         } else {
           findneq((n_1 + 1L), prefix.prepend(b1), a_1, b_3)
         }

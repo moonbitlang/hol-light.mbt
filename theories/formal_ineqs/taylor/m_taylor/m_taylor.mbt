@@ -436,7 +436,7 @@ pub fn dest_vector(x : @kernel.Term) -> @list.List[@kernel.Term] raise {
 pub fn mk_vector(x41 : @kernel.Term) -> @kernel.Term raise {
   let list_tm = x41
   let n = (fn(x42 : @list.List[@kernel.Term]) -> Int64 {
-    Int::to_int64(@lib.length(x42))
+    Int::to_int64(x42.length())
   })(@basics.dest_list(list_tm))
   let ty = (fn(x45 : @kernel.HolType) -> @kernel.HolType raise {
     (fn(x44 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
@@ -1444,14 +1444,14 @@ pub fn eval_lin_approx(x425 : Int64, x426 : @kernel.Thm) -> ((Int64) -> ((@kerne
     let b_tm = @kernel.rand(@kernel.concl(th_1))
     ((x438 : @kernel.Thm) => @misc_functions.my_prove_hyp(th_1, x438))(((x439 : @kernel.Thm) => @kernel.inst_rule(@list.List([(b_tm, var_tm_1)]), x439))(th0_1))
   }, const_th_list, th1)
-  let (v_list, i_list_p_1) = @lib.unzip(i_list0)
+  let (v_list, i_list_p_1) = i_list0.unzip()
   let i_list_1 = @eval_interval.find_and_replace_all(i_list_p_1, @list.List([]))
   fn(x440 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let pp = x440
     fn(x441 : @kernel.Term) -> @kernel.Thm raise {
       let vector_tm = x441
       let x_vals = dest_vector(vector_tm)
-      if (Int::to_int64(@lib.length(x_vals)) != n) {
+      if (Int::to_int64(x_vals.length()) != n) {
         raise Failure(("Wrong vector size; expected size: " + Int64::to_string(n)))
       } else {
         let x_ints = x_vals.map(@interval_arith.mk_const_interval)
@@ -1583,7 +1583,7 @@ pub fn gen_second_bounded_poly_thm(x466 : @kernel.Term, x467 : @list.List[@list.
   let partials2 = x467
   let (x_var, _) = @kernel.dest_abs(poly_tm)
   let n = get_dim(x_var)
-  let partials2_p = @lib.flat(partials2)
+  let partials2_p = partials2.flatten()
   let t469 = gen_second_bounded_eq_thm(n)
   let t470 = @simp.rewrite_rule(partials2_p)
   let second_th = t470(((x468 : @kernel.Thm) => @bool.specl(@list.List([poly_tm]), x468))(t469))
@@ -1682,7 +1682,7 @@ pub fn eval_second_bounded(x481 : Int64, x482 : @kernel.Thm) -> ((Int64) -> ((@k
     t503(((x502 : @kernel.Thm) => @kernel.inst_rule(@list.List([(b_tm, var_tm_1)]), x502))(th0_1))
   }, const_th_list, @equal.sym(th4))
   let final_th = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))]))(th5)
-  let (v_list, i_list_p_1) = @lib.unzip(i_list0)
+  let (v_list, i_list_p_1) = i_list0.unzip()
   let i_list_1 = @eval_interval.find_and_replace_all(i_list_p_1, @list.List([]))
   fn(x504 : Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
     let pp = x504
@@ -1692,7 +1692,7 @@ pub fn eval_second_bounded(x481 : Int64, x482 : @kernel.Thm) -> ((Int64) -> ((@k
         let z_vector_tm = x506
         let x_vals = dest_vector(x_vector_tm)
         let z_vals = dest_vector(z_vector_tm)
-        if ((Int::to_int64(@lib.length(x_vals)) != n) || (Int::to_int64(@lib.length(z_vals)) != n)) {
+        if ((Int::to_int64(x_vals.length()) != n) || (Int::to_int64(z_vals.length()) != n)) {
           raise Failure(("Wrong vector size; expected size: " + Int64::to_string(n)))
         } else {
           let x_vars = @lib.range(1L, n).map(fn(x507 : Int64) -> @kernel.Term raise {
@@ -1934,7 +1934,7 @@ pub fn mk_eval_function_eq(x563 : Int64, x564 : @kernel.Thm) -> ((Int64) -> ((@k
         let z_vector_tm = x599
         let x_vals = dest_vector(x_vector_tm)
         let z_vals = dest_vector(z_vector_tm)
-        if ((Int::to_int64(@lib.length(x_vals)) != n) || (Int::to_int64(@lib.length(z_vals)) != n)) {
+        if ((Int::to_int64(x_vals.length()) != n) || (Int::to_int64(z_vals.length()) != n)) {
           raise Failure(("Wrong vector size; expected size: " + Int64::to_string(n)))
         } else {
           let x_vars = @lib.range(1L, n).map(fn(x600 : Int64) -> @kernel.Term raise {
@@ -2763,8 +2763,8 @@ pub fn eval_m_taylor_bounds0(x1034 : String, x1035 : Int64, x1036 : Int64, x1037
     }
   }
   let inst1 = @lib.zip(dfs, df_vars)
-  let t1093 = @lib.flat(dd_vars)
-  let inst2 = @lib.zip(@lib.flat(dds), t1093)
+  let t1093 = dd_vars.flatten()
+  let inst2 = @lib.zip(dds.flatten(), t1093)
   let inst3 = @lib.zip(ws, w_vars)
   let inst_list = inst1.concat(inst2.concat(inst3))
   (fn(x1101 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3226,8 +3226,8 @@ pub fn eval_m_taylor_partial_bounds0(x1269 : String, x1270 : Int64, x1271 : Int6
     }
   }
   let inst1 = @lib.zip(dfs, df_vars)
-  let t1296 = @lib.flat(dd_vars)
-  let inst2 = @lib.zip(@lib.flat(dds), t1296)
+  let t1296 = dd_vars.flatten()
+  let inst2 = @lib.zip(dds.flatten(), t1296)
   let inst3 = @lib.zip(ws, w_vars)
   let inst_list = inst1.concat(inst2.concat(inst3))
   (fn(x1300 : @kernel.Thm) -> @kernel.Thm raise {

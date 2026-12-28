@@ -249,17 +249,13 @@ fn step_1() -> Unit raise {
       More(t_4, tail=ts_1) =>
         fn(x46 : @kernel.Thm) -> @kernel.Thm raise {
           ((x44 : @kernel.Thm) => {
-            @lib.rev_itlist(
-              fn(x39 : @kernel.Term, x40 : @kernel.Thm) -> @kernel.Thm raise {
+            ts_1.fold(init=x44, fn(x40 : @kernel.Thm, x39 : @kernel.Term) -> @kernel.Thm raise {
                 let t_5 = x39
                 let t42 = rewr_rule(@theorems.thm("IMP_IMP"))
                 (fn(x43 : @kernel.Thm) -> @kernel.Thm raise {
                   t42(((x41 : @kernel.Thm) => @bool.disch(t_5, x41))(x43))
                 })(x40)
-              },
-              ts_1,
-              x44,
-            )
+              })
           })(((x45 : @kernel.Thm) => @bool.disch(t_4, x45))(x46))
         }
     }
@@ -269,7 +265,7 @@ fn step_1() -> Unit raise {
   ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
     f_5(
       (fn(x47 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
-        @lib.rev(x47)
+        x47.rev()
       })(x48),
     )
   }
@@ -823,7 +819,7 @@ fn step_1() -> Unit raise {
                 }
               } catch {
                 Failure(_) =>
-                  if @lib.mem(v_8, lcs) {
+                  if lcs.contains(v_8) {
                     match t_17 {
                       TypeAnnotedTermT::Var_(n_p_1, ty_p_1) if n_p_1 == n_1 &&
                         ty_p_1 == ty_8 => env
@@ -866,16 +862,13 @@ fn step_1() -> Unit raise {
           ((x160 : @kernel.Term) => @kernel.inst(tyenv_1, x160))(x161)
         }
         (
-          @lib.list_rev_map(
-            fn(
+          tenv_1.rev_map(fn(
               x162 : (TypeAnnotedTermT, @kernel.Term),
             ) -> (@kernel.Term, @kernel.Term) raise {
               let (t_18, v_9) = x162
               let t163 = inst(v_9)
               (to_term(t_18), t163)
-            },
-            tenv_1,
-          ),
+            }),
           tyenv_1,
         )
       }
@@ -969,11 +962,11 @@ fn step_1() -> Unit raise {
     ) -> (FoNetsTermLabel, @list.List[@kernel.Term]) raise {
       let t_19 = x177
       let (op, args) = @basics.strip_comb(t_19)
-      let nargs = Int::to_int64(@lib.length(args))
+      let nargs = Int::to_int64(args.length())
       match op {
         @kernel.Term::Const(n_2, _) => (FoNetsTermLabel::Cnet(n_2, nargs), args)
         @kernel.Term::Abs(v_11, b_4) => {
-          let b_p_1 = if @lib.mem(v_11, lcs_2) {
+          let b_p_1 = if lcs_2.contains(v_11) {
             @kernel.vsubst(
               @list.List([(@basics.genvar(@kernel.type_of(v_11)), v_11)]),
               b_4,
@@ -983,7 +976,7 @@ fn step_1() -> Unit raise {
           }
           (FoNetsTermLabel::Lnet(nargs), args.prepend(b_p_1))
         }
-        @kernel.Term::Var(n_3, _) if @lib.mem(op, lcs_2) =>
+        @kernel.Term::Var(n_3, _) if lcs_2.contains(op) =>
           (FoNetsTermLabel::Lcnet(n_3, nargs), args)
         @kernel.Term::Var(_, _) => (FoNetsTermLabel::Vnet(nargs), args)
         _ => raise @lib.AssertFailure("tscript.ml:425:14")
@@ -1012,7 +1005,7 @@ fn step_1() -> Unit raise {
   ) -> (FoNetsTermLabel, @list.List[@kernel.Term]) raise {
     let t_22 = x189
     let (op_1, args_1) = @basics.strip_comb(t_22)
-    let nargs_1 = Int::to_int64(@lib.length(args_1))
+    let nargs_1 = Int::to_int64(args_1.length())
     match op_1 {
       @kernel.Term::Const(n_4, _) =>
         (FoNetsTermLabel::Cnet(n_4, nargs_1), args_1)
@@ -3496,7 +3489,7 @@ fn step_1() -> Unit raise {
   ) raise) raise {
     let ths_3 = x644
     let t646 = ctximpconv_tac(
-      rewrite_ctximpconv(@lib.flat(ths_3.map(preprocess))),
+      rewrite_ctximpconv(ths_3.map(preprocess).flatten()),
     )
     (x647 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => {
       fail_if_unchanged_l(t646, x647)
@@ -4665,7 +4658,7 @@ fn step_1() -> Unit raise {
     let i_1 = x836
     fn(x837 : @kernel.Term) -> @kernel.Thm raise {
       let p_15 = x837
-      let (codom, dom) = @lib.unzip(i_1)
+      let (codom, dom) = i_1.unzip()
       let f_22 : ((@kernel.Term, @kernel.Term)) -> ((@list.List[@kernel.Term]) -> @list.List[
         @kernel.Term,
       ] raise) raise = fn(
@@ -4683,29 +4676,15 @@ fn step_1() -> Unit raise {
         }
       }
       match
-        @lib.rev_itlist(
-          fn(
-            x840 : (@kernel.Term, @kernel.Term),
-            x841 : @list.List[@kernel.Term],
-          ) -> @list.List[@kernel.Term] raise {
+        i_1.fold(init=@list.List([@bool.list_mk_exists(dom, p_15)]), fn(x841 : @list.List[@kernel.Term], x840 : (@kernel.Term, @kernel.Term)) -> @list.List[@kernel.Term] raise {
             let s842 = f_22(x840)
             s842(x841)
-          },
-          i_1,
-          @list.List([@bool.list_mk_exists(dom, p_15)]),
-        ) {
+          }) {
         More(h_6, tail=ps_1) => {
           let t845 = @kernel.assume_rule(h_6)
-          @lib.rev_itlist(
-            fn(
-              x843 : (@kernel.Term, @kernel.Term),
-              x844 : @kernel.Thm,
-            ) -> @kernel.Thm raise {
+          @lib.zip(ps_1, codom.rev()).fold(init=t845, fn(x844 : @kernel.Thm, x843 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
               @bool.exists_rule(x843.0, x843.1, x844)
-            },
-            @lib.zip(ps_1, @lib.rev(codom)),
-            t845,
-          )
+            })
         }
         _ => raise @lib.MatchFailure("tscript.ml:1755")
       }
@@ -5162,7 +5141,7 @@ fn step_1() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       let th_66 = x935
-      let sths_p = @lib.flat(sths_1.map(preprocess))
+      let sths_p = sths_1.map(preprocess).flatten()
       let ths_11 = preprocess(th_66)
       let op_plus_1 : (
         (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
@@ -5437,7 +5416,7 @@ fn[TS] follow_l(
               }
             }
             let follows = support(nts_1).map(f_11)
-            collection.concat(@lib.flat(follows))
+            collection.concat(follows.flatten())
           }
         }
       }
@@ -5452,7 +5431,7 @@ fn[TU] filter_l(
   let p_6 = x196
   match x197 {
     FoNetsT::Netnode(edges_2, tips_2) => {
-      let t199 = @lib.list_filter(p_6, tips_2)
+      let t199 = tips_2.filter(p_6)
       FoNetsT::Netnode(
         edges_2.map(fn(
             x198 : (FoNetsTermLabel, FoNetsT[TU]),
@@ -6097,7 +6076,7 @@ fn[TCL] hmatch_l(
           x852 : @kernel.Term,
         ) -> ((@list.List[@kernel.Term]) -> Bool raise) {
           fn(x853 : @list.List[@kernel.Term]) -> Bool {
-            @lib.mem(x852, x853)
+            x853.contains(x852)
           }
         })(x854)(vs_14)
       },

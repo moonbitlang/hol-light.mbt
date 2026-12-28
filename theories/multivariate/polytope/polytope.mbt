@@ -12212,7 +12212,7 @@ fn step_314() -> Unit raise {
         }
       })(((x8900 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x8900))(x8901))
     })((fn(x8902 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x8902)
+      x8902.rev()
     })(x8903))
   })
   let t8896 = @simp.rewrite_tac(@list.List([@vectors.thm("SPAN_2"), @sets.thm("IN_ELIM_THM"), @sets.thm("IN_UNIV")]))
@@ -13077,7 +13077,7 @@ fn step_316() -> Unit raise {
         }
       })(((x9001 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x9001))(x9002))
     })((fn(x9003 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x9003)
+      x9003.rev()
     })(x9004))
   })
   let t8997 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(z : Cart[Real, N])"))(fn(x8994 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {

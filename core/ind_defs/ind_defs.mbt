@@ -41,6 +41,7 @@ pub fn strip_ncomb(
 }
 
 ///|
+>>>>>>> 20158409 (refactor(lib): remove 17 list APIs duplicating moonbitlang/core/list)
 /// `RIGHT_BETAS`
 pub fn right_betas(
   tms : @list.List[@kernel.Term],
@@ -249,7 +250,7 @@ fn step_4() -> Unit raise {
                 x54 : @kernel.Term,
               ) -> ((@list.List[@kernel.Term]) -> Bool raise) {
                 fn(x55 : @list.List[@kernel.Term]) -> Bool {
-                  @lib.mem(x54, x55)
+                  x55.contains(x54)
                 }
               })(x58)(t57)
             })(x59),
@@ -304,8 +305,7 @@ fn step_4() -> Unit raise {
             )
           })
         let th0 = @bool.mp(@bool.specl(avs_4, @kernel.assume_rule(cls)), tth)
-        let th1_2 = @lib.rev_itlist(
-          fn(x75 : @kernel.Thm, x76 : @kernel.Thm) -> @kernel.Thm raise {
+        let th1_2 = thl_1.fold(init=@kernel.refl(rel), fn(x76 : @kernel.Thm, x75 : @kernel.Thm) -> @kernel.Thm raise {
             (fn(
               x73 : @kernel.Thm,
             ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -321,14 +321,11 @@ fn step_4() -> Unit raise {
                 })(x73, x74)
               }
             })(x76)(x75)
-          },
-          thl_1,
-          @kernel.refl(rel),
-        )
+          })
         let th2_2 = @kernel.eq_mp(@equal.sym(th1_2), th0)
         let th3_2 = @kernel.inst_rule(yes, @bool.disch(atm, th2_2))
         let t77 = @equal.lhand(@kernel.concl(th3_2))
-        let tm4 = @lib.funpow(@lib.length(yes), @kernel.rand, t77)
+        let tm4 = @lib.funpow(yes.length(), @kernel.rand, t77)
         let th4_2 = @lib.itlist(
           fn(
             x83 : (@kernel.Term, @kernel.Term),
@@ -420,8 +417,7 @@ fn step_4() -> Unit raise {
             )
           })
         let th0_1 = @bool.specl(avs_4, @kernel.assume_rule(cls))
-        let th1_3 = @lib.rev_itlist(
-          fn(x103 : @kernel.Thm, x104 : @kernel.Thm) -> @kernel.Thm raise {
+        let th1_3 = thl_2.fold(init=@kernel.refl(rel), fn(x104 : @kernel.Thm, x103 : @kernel.Thm) -> @kernel.Thm raise {
             (fn(
               x101 : @kernel.Thm,
             ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -437,14 +433,11 @@ fn step_4() -> Unit raise {
                 })(x101, x102)
               }
             })(x104)(x103)
-          },
-          thl_2,
-          @kernel.refl(rel),
-        )
+          })
         let th2_3 = @kernel.eq_mp(@equal.sym(th1_3), th0_1)
         let th3_3 = @kernel.inst_rule(yes, @bool.disch(atm_1, th2_3))
         let t105 = @equal.lhand(@kernel.concl(th3_3))
-        let tm4_1 = @lib.funpow(@lib.length(yes), @kernel.rand, t105)
+        let tm4_1 = @lib.funpow(yes.length(), @kernel.rand, t105)
         let th4_3 = @lib.itlist(
           fn(
             x111 : (@kernel.Term, @kernel.Term),
@@ -505,7 +498,7 @@ fn step_4() -> Unit raise {
       }
       let t120 = @kernel.rand(@kernel.concl(eth))
       let ftm = @lib.funpow(
-        @lib.length(args_1),
+        args_1.length(),
         fn(x119 : @kernel.Term) -> @kernel.Term raise {
           @basics.body(@kernel.rand(x119))
         },
@@ -655,14 +648,12 @@ fn step_4() -> Unit raise {
     let clauses_1 = x146
     let closed_1 = @bool.list_mk_conj(clauses_1)
     let clauses_2 = @basics.conjuncts(closed_1)
-    let (vargs, bodies) = @lib.unzip(
-      clauses_2.map(fn(
+    let (vargs, bodies) = clauses_2.map(fn(
           x147 : @kernel.Term,
         ) -> (@list.List[@kernel.Term], @kernel.Term) {
           @basics.strip_forall(x147)
-        }),
-    )
-    let (ants, concs) = @lib.unzip(bodies.map(@basics.dest_imp))
+        }).unzip()
+    let (ants, concs) = bodies.map(@basics.dest_imp).unzip()
     let rels_1 = concs.map((x148 : @kernel.Term) => @lib.repeat(@kernel.rator, x148))
     let avoids_1 = @basics.variables(closed_1)
     let rels_p = @basics.variants(avoids_1, rels_1)
@@ -964,7 +955,7 @@ fn[TA : Compare, TB : Compare] getequs_l(
     match plis {
       More(h, tail=t_1) => {
         let r_1 = h.1
-        if @lib.mem(r_1, avs_1) {
+        if avs_1.contains(r_1) {
           getequs_l(
             avs_1,
             @lib.filter(
@@ -1051,31 +1042,23 @@ fn step_6() -> Unit raise {
     let (asl_1, w_1) = x210
     let (ant_1, con_1) = @basics.dest_imp(w_1)
     let vars = @basics.strip_comb(con_1).1
-    let rnum = (Int::to_int64(@lib.length(vars)) - 1L)
+    let rnum = (Int::to_int64(vars.length()) - 1L)
     let (hd1, args1) = strip_ncomb(rnum)(ant_1)
     let (hd2, _) = strip_ncomb(rnum)(con_1)
-    let th1_1 = @lib.rev_itlist(
-      fn(x213 : @kernel.Term, x214 : @kernel.Thm) -> @kernel.Thm raise {
+    let th1_1 = args1.fold(init=@equal.beta_conv(hd1), fn(x214 : @kernel.Thm, x213 : @kernel.Term) -> @kernel.Thm raise {
         (fn(x211 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) {
           fn(x212 : @kernel.Term) -> @kernel.Thm raise {
             @equal.ap_thm(x211, x212)
           }
         })(x214)(x213)
-      },
-      args1,
-      @equal.beta_conv(hd1),
-    )
-    let th2 = @lib.rev_itlist(
-      fn(x217 : @kernel.Term, x218 : @kernel.Thm) -> @kernel.Thm raise {
+      })
+    let th2 = args1.fold(init=@equal.beta_conv(hd2), fn(x218 : @kernel.Thm, x217 : @kernel.Term) -> @kernel.Thm raise {
         (fn(x215 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) {
           fn(x216 : @kernel.Term) -> @kernel.Thm raise {
             @equal.ap_thm(x215, x216)
           }
         })(x218)(x217)
-      },
-      args1,
-      @equal.beta_conv(hd2),
-    )
+      })
     let th3 = @kernel.mk_comb_rule(@equal.ap_term(imp, th1_1), th2)
     @tactics.conv_tac(@simp.rewr_conv(th3))((asl_1, w_1))
   }
@@ -1647,10 +1630,7 @@ fn step_9() -> Unit {
     let qvs = x244
     let tm = x245
     if @lib.intersect(@kernel.frees(tm), qvs) == @list.List([]) &&
-      @lib.forall(
-        fn(x246 : @kernel.Term) -> Bool { @kernel.is_var(x246) },
-        @basics.strip_comb(tm).1,
-      ) {
+      @basics.strip_comb(tm).1.all(fn(x246 : @kernel.Term) -> Bool { @kernel.is_var(x246) }) {
       tm
     } else {
       pare_comb(qvs, @kernel.rator(tm))
@@ -1776,15 +1756,11 @@ fn step_9() -> Unit {
         }),
       t274,
     )
-    @lib.rev_itlist(
-      fn(x277 : @kernel.Thm, x278 : @kernel.Thm) -> @kernel.Thm raise {
+    dths.fold(init=@kernel.inst_rule(insts, @lib.itlist(@bool.disch, defs_2, th_3)), fn(x278 : @kernel.Thm, x277 : @kernel.Thm) -> @kernel.Thm raise {
         (fn(x275 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
           fn(x276 : @kernel.Thm) -> @kernel.Thm raise { @bool.mp(x275, x276) }
         })(x278)(x277)
-      },
-      dths,
-      @kernel.inst_rule(insts, @lib.itlist(@bool.disch, defs_2, th_3)),
-    )
+      })
   }
   let unschematize_clauses : (@list.List[@kernel.Term]) -> (
     @list.List[@kernel.Term],
@@ -1808,8 +1784,7 @@ fn step_9() -> Unit {
     if @kernel.is_var(@lib.hd(schem)) {
       (clauses, @list.List([]))
     } else if !(Int::to_int64(
-        @lib.length(
-          @lib.setify(
+        @lib.setify(
             schems.map(fn(x283 : @kernel.Term) -> @list.List[@kernel.Term] {
                 (fn(
                   x281 : (@kernel.Term, @list.List[@kernel.Term]),
@@ -1823,8 +1798,7 @@ fn step_9() -> Unit {
                   })(x283),
                 )
               }),
-          ),
-        ),
+          ).length(),
       ) ==
       1L) {
       raise Failure("Schematic variables not used consistently")
@@ -1941,7 +1915,7 @@ fn step_10() -> Unit raise {
   ) -> (Int64, (@kernel.Term, @kernel.Term)) raise {
     let tm = x296
     let (avs, ibod) = @basics.strip_forall(tm)
-    let n = Int::to_int64(@lib.length(avs))
+    let n = Int::to_int64(avs.length())
     let t297 = @lib.int64_to_int(n)
     let prator : (@kernel.Term) -> @kernel.Term raise = (x298 : @kernel.Term) => {
       @lib.funpow(t297, @kernel.rator, x298)
@@ -1995,12 +1969,12 @@ fn step_10() -> Unit raise {
     let (rth, ith) = x308
     let (ovs, ibod_1) = @basics.strip_forall(@kernel.concl(ith))
     let (iant, icon) = @basics.dest_imp(ibod_1)
-    let (ns, prrs) = @lib.unzip(@basics.conjuncts(icon).map(dest_ibod))
-    let (rs, ps) = @lib.unzip(prrs)
+    let (ns, prrs) = @basics.conjuncts(icon).map(dest_ibod).unzip()
+    let (rs, ps) = prrs.unzip()
     let gs = @basics.variants(@basics.variables(ibod_1), ps)
-    let t309 = Int::to_int64(@lib.length(ns))
+    let t309 = Int::to_int64(ns.length())
     let (svs, _) = @lib.chop_list(
-      @lib.int64_to_int((Int::to_int64(@lib.length(ovs)) - t309)),
+      @lib.int64_to_int((Int::to_int64(ovs.length()) - t309)),
       ovs,
     )
     let sth = @bool.specl(svs, rth)

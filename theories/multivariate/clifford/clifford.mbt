@@ -1234,7 +1234,7 @@ fn step_110() -> Unit raise {
   }, @equal.gsym(thm_store.get("MBASIS_SPLIT")))
   fn conv(x447 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x447
-    if (Int::to_int64(@lib.length(@sets.dest_setenum(@kernel.rand(tm)))) <= 1L) {
+    if (Int::to_int64(@sets.dest_setenum(@kernel.rand(tm)).length()) <= 1L) {
       @kernel.refl(tm)
     } else {
       let th = @drule.mp_conv(set_check_conv, inst_split(tm))
@@ -1247,7 +1247,7 @@ fn step_110() -> Unit raise {
     let tm_1 = x449
     try {
       let (op, se) = @kernel.dest_comb(tm_1)
-      if ((@kernel.dest_const(op).0 == "mbasis") && @lib.forall(@nums.is_numeral, @sets.dest_setenum(se))) {
+      if ((@kernel.dest_const(op).0 == "mbasis") && @sets.dest_setenum(se).all(@nums.is_numeral)) {
         @equal.thenc(@equal.rand_conv(setenum_norm_conv), conv)(tm_1)
       } else {
         @lib.failure()
@@ -1286,7 +1286,7 @@ fn step_111() -> Unit raise {
 pub fn mbasis_group_conv(x457 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x457
   let tms = @lib.striplist((x458 : @kernel.Term) => @basics.dest_binary("vector_add", x458), tm)
-  if (Int::to_int64(@lib.length(tms)) == 1L) {
+  if (Int::to_int64(tms.length()) == 1L) {
     @equal.land_conv(@calc_rat.real_poly_conv)(tm)
   } else {
     let vadd_tm = @kernel.rator(@kernel.rator(tm))

@@ -1060,7 +1060,7 @@ fn step_31() -> Unit raise {
   coplanar_hyperplane_rule_c.set(fn(x559 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x559
     let s = @sets.dest_setenum(tm)
-    if (Int::to_int64(@lib.length(s)) < 3L) {
+    if (Int::to_int64(s.length()) < 3L) {
       raise Failure("COPLANAR_HYPERPLANE_RULE: trivial")
     } else {
       let n_1 = @lib.tryfind(check_normal, allsets_l(3L, s))

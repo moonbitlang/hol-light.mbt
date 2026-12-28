@@ -746,7 +746,7 @@ fn step_22() -> Unit raise {
           let v_1 = x397
           (@kernel.type_of(v_1) == num_ty)
         }, @basics.strip_comb(ptm).1)
-        let ns = @lib.range(1L, Int::to_int64(@lib.length(vs)))
+        let ns = @lib.range(1L, Int::to_int64(vs.length()))
         let env_4 = @lib.itlist2(fn(x398 : @kernel.Term, x399 : Int64, x400 : @lib.Func[@kernel.Term, @kernel.Term]) -> @lib.Func[@kernel.Term, @kernel.Term] raise {
           let v_2 = x398
           let n_2 = x399

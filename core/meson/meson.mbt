@@ -379,11 +379,11 @@ fn fol_of_term(
   let env = x16
   let consts = x17
   let tm = x18
-  if @kernel.is_var(tm) && !@lib.mem(tm, consts) {
+  if @kernel.is_var(tm) && !consts.contains(tm) {
     FolTerm::Fvar(fol_of_var(tm))
   } else {
     let (f, args) = @basics.strip_comb(tm)
-    if @lib.mem(f, env) {
+    if env.contains(f) {
       raise Failure("fol_of_term: higher order")
     } else {
       let ff = fol_of_const(f)
@@ -406,7 +406,7 @@ fn fol_of_atom(
   let consts = x21
   let tm = x22
   let (f, args) = @basics.strip_comb(tm)
-  if @lib.mem(f, env) {
+  if env.contains(f) {
     raise Failure("fol_of_atom: higher order")
   } else {
     let ff = fol_of_const(f)
@@ -523,7 +523,7 @@ pub fn fol_free_in(x37 : Int64, x38 : FolTerm) -> Bool raise {
   match tm {
     FolTerm::Fvar(x) => x == v
     FolTerm::Fnapp(_, lis) =>
-      @lib.exists((x39 : FolTerm) => fol_free_in(v, x39), lis)
+      lis.any((x39 : FolTerm) => fol_free_in(v, x39))
   }
 }
 
@@ -795,17 +795,16 @@ pub fn[
   x75 : ((TB, (TC, TD, TE))) -> TA raise,
 ) -> (((TB, (TC, TD, TE))) -> TA raise) {
   let f = x75
-  let memory = Ref::{ val: Default::default(), }
+  let memory : Ref[@list.List[(TB, (TC, TD, TE))]] = Ref::{
+    val: @list.List([]),
+  }
   fn(x77 : (TB, (TC, TD, TE))) -> TA raise {
     let (_, (insts, _, size)) as input = x77
-    if @lib.exists(
-        fn(x78 : (TB, (TC, TD, TE))) -> Bool {
+    if memory.val.any(fn(x78 : (TB, (TC, TD, TE))) -> Bool {
           let (_, (insts_p, _, size_p)) = x78
           insts == insts_p &&
           (Compare::compare(size, size_p) <= 0 || meson_depth().val)
-        },
-        memory.val,
-      ) {
+        }) {
       raise Failure("cachecont")
     } else {
       memory.val = memory.val.prepend(input)
@@ -831,13 +830,10 @@ fn[TA, TB] checkan(
   let t_p = (p_p, a)
   try {
     let ours = @lib.assoc(p_p, ancestors)
-    if @lib.exists(
-        fn(x82 : ((TA, (Int64, @list.List[FolTerm])), TB)) -> Bool raise {
+    if ours.any(fn(x82 : ((TA, (Int64, @list.List[FolTerm])), TB)) -> Bool raise {
           let u = x82
           fol_atom_eq(insts, t_p, u.0.1)
-        },
-        ours,
-      ) {
+        }) {
       raise Failure("checkan")
     } else {
       ancestors
@@ -892,8 +888,7 @@ fn[TA] insertan(
     e => raise e
   }
   let ouranc = ourancp.1
-  if @lib.exists(
-      fn(
+  if ouranc.any(fn(
         x87 : (
           (@list.List[TA], (Int64, @list.List[FolTerm])),
           (Int64, @kernel.Thm),
@@ -901,9 +896,7 @@ fn[TA] insertan(
       ) -> Bool raise {
         let u = x87
         fol_atom_eq(insts, t_p, u.0.1)
-      },
-      ouranc,
-    ) {
+      }) {
     raise Failure("insertan: loop")
   } else {
     otheranc.prepend(
@@ -1047,7 +1040,7 @@ fn[TA, TB, TC, TD, TE] meson_single_expand(
     inferences().val = (inferences().val + 1L)
     ()
   }
-  let t106 = (size - Int::to_int64(@lib.length(hyps)))
+  let t106 = (size - Int::to_int64(hyps.length()))
   (newhyps, (globin, (offset + offinc()), t106))
 }
 
@@ -1185,7 +1178,7 @@ fn[TA, TB] meson_expand(
             ),
           ) -> Bool {
             let ((h, _), _) = x116
-            Int::to_int64(@lib.length(h)) <= size
+            Int::to_int64(h.length()) <= size
           },
           @lib.assoc(pr, rules),
         )
@@ -1534,7 +1527,7 @@ fn[TB, TC] expand_goals_l(
         let lsize = @lib.div_int64(size_1, meson_skew().val)
         let rsize = (size_1 - lsize)
         let (lgoals, rgoals) = @lib.chop_list(
-          @lib.int64_to_int(@lib.div_int64(Int::to_int64(@lib.length(gl_1)), 2L)),
+          @lib.int64_to_int(@lib.div_int64(Int::to_int64(gl_1.length()), 2L)),
           gl_1,
         )
         expand_goals(
@@ -1753,13 +1746,10 @@ fn step_12() -> Unit {
     let hlits = @basics.disjuncts(tm)
     let flits = hlits.map((x164 : @kernel.Term) => fol_of_literal(Default::default(), lconsts, x164))
     let basics = mk_contraposes_l(0L, th_1, Default::default(), flits, Default::default())
-    if @lib.forall(
-        fn(x165 : (Int64, @list.List[FolTerm])) -> Bool {
+    if flits.all(fn(x165 : (Int64, @list.List[FolTerm])) -> Bool {
           let (p, _) = x165
           p < 0L
-        },
-        flits,
-      ) {
+        }) {
       basics.prepend(
         (
           (
@@ -2163,8 +2153,8 @@ fn[TA, TB, TC] optimize_clause_order_l(
     ) -> Bool {
       let ((l1, _), _) = x191
       let ((l2, _), _) = x192
-      let t193 = Int::to_int64(@lib.length(l2))
-      Int::to_int64(@lib.length(l1)) <= t193
+      let t193 = Int::to_int64(l2.length())
+      Int::to_int64(l1.length()) <= t193
     },
     cls,
   )
@@ -2254,7 +2244,7 @@ fn step_14() -> Unit raise {
               th,
             )
           }
-          let fth = if Int::to_int64(@lib.length(djs)) == 1L {
+          let fth = if Int::to_int64(djs.length()) == 1L {
             acth
           } else {
             @equal.conv_rule(@equal.thenc(imp_conv, push_conv), acth)
@@ -2452,7 +2442,7 @@ fn step_17() -> Unit raise {
       @lib.itlist(
         tm_consts,
         args,
-        @lib.insert((fn_, Int::to_int64(@lib.length(args))), acc),
+        @lib.insert((fn_, Int::to_int64(args.length())), acc),
       )
     }
   }
@@ -2504,7 +2494,7 @@ fn step_17() -> Unit raise {
                                   )
                                   (
                                     @lib.insert(
-                                      (pred, Int::to_int64(@lib.length(args_1))),
+                                      (pred, Int::to_int64(args_1.length())),
                                       preds,
                                     ),
                                     t236,
@@ -2553,8 +2543,13 @@ fn step_17() -> Unit raise {
           @basics.genvar(x242)
         })
       let t252 = @kernel.refl(tm_2)
-      let th1 = @lib.rev_itlist(
-        fn(x248 : @kernel.Thm, x249 : @kernel.Thm) -> @kernel.Thm raise {
+      let th1 = @lib.zip(largs, rargs).map(fn(x251 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
+            @kernel.assume_rule(
+              (fn(x250 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+                @basics.mk_eq(x250.0, x250.1)
+              })(x251),
+            )
+          }).fold(init=t252, fn(x249 : @kernel.Thm, x248 : @kernel.Thm) -> @kernel.Thm raise {
           (fn(
             x246 : @kernel.Thm,
           ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -2570,16 +2565,7 @@ fn step_17() -> Unit raise {
               })(x246, x247)
             }
           })(x249)(x248)
-        },
-        @lib.zip(largs, rargs).map(fn(x251 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
-            @kernel.assume_rule(
-              (fn(x250 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
-                @basics.mk_eq(x250.0, x250.1)
-              })(x251),
-            )
-          }),
-        t252,
-      )
+        })
       let th2 = if pflag { eq_elim_rule(th1) } else { th1 }
       @lib.itlist(
         fn(x253 : @kernel.Term, x254 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2963,8 +2949,7 @@ fn step_18() -> Unit raise {
     x335 : @list.List[@kernel.Thm],
   ) -> @list.List[@kernel.Thm] raise {
     let ths_1 = x335
-    if @lib.exists(
-        (x340 : @kernel.Thm) => {
+    if ths_1.any((x340 : @kernel.Thm) => {
           @lib.can(
             fn(x339 : @kernel.Thm) -> @kernel.Term raise {
               ((x337 : @kernel.Term) => {
@@ -2980,9 +2965,7 @@ fn step_18() -> Unit raise {
             },
             x340,
           )
-        },
-        ths_1,
-      ) {
+        }) {
       let ths_p = ths_1.map(brand_congs)
       let ths_p_p = @lib.itlist(
         fn(
@@ -3073,7 +3056,7 @@ fn subterms_refl_l(
   let tm_1 = x274
   let acc_1 = x275
   if @kernel.is_var(tm_1) {
-    if @lib.mem(tm_1, lconsts_1) {
+    if lconsts_1.contains(tm_1) {
       @lib.insert(tm_1, acc_1)
     } else {
       acc_1

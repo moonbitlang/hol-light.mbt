@@ -3011,7 +3011,7 @@ fn step_38() -> Unit raise {
     ) raise {
       let (_, w) as gl = x360
       let vs = @basics.dest_gabs(@basics.body(@kernel.rand(w))).0
-      let n_2 = (1L + Int::to_int64(@lib.length(@lib.splitlist(@pair.dest_pair, vs).0)))
+      let n_2 = (1L + Int::to_int64(@lib.splitlist(@pair.dest_pair, vs).0.length()))
       @tactics.then_tac(
         @tactics.match_mp_tac(hack_proforma_1(n_2)(th_2)),
         @tactics.beta_tac,
@@ -3032,7 +3032,7 @@ fn step_38() -> Unit raise {
           )
           @kernel.is_const(f) &&
           @printer.name_of(f) == p &&
-          Int::to_int64(@lib.length(args)) == n_3
+          Int::to_int64(args.length()) == n_3
         } catch {
           Failure(_) => false
           e => raise e
@@ -3165,11 +3165,9 @@ fn step_38() -> Unit raise {
             is_pattern("_UNGUARDED_PATTERN")(2L)(t373)
           }) => {
           let n_4 = Int::to_int64(
-            @lib.length(
-              @basics.strip_exists(
+            @basics.strip_exists(
                 @basics.body(@basics.body(@lib.last(args_2))),
-              ).0,
-            ),
+              ).0.length(),
           )
           let th_3 = eack_proforma_1(n_4)(
             thm_store.get("SUPERADMISSIBLE_MATCH_UNGUARDED_PATTERN"),
@@ -3184,11 +3182,9 @@ fn step_38() -> Unit raise {
             is_pattern("_GUARDED_PATTERN")(3L)(t374)
           }) => {
           let n_5 = Int::to_int64(
-            @lib.length(
-              @basics.strip_exists(
+            @basics.strip_exists(
                 @basics.body(@basics.body(@lib.last(args_2))),
-              ).0,
-            ),
+              ).0.length(),
           )
           let th_4 = eack_proforma_1(n_5)(
             thm_store.get("SUPERADMISSIBLE_MATCH_GUARDED_PATTERN"),
@@ -3446,7 +3442,7 @@ fn step_38() -> Unit raise {
                     }
                   })(
                     (fn(x406 : @list.List[@kernel.Term]) -> Int64 {
-                      Int::to_int64(@lib.length(x406))
+                      Int::to_int64(x406.length())
                     })(x407),
                   )
                 })(
@@ -3484,7 +3480,7 @@ fn step_38() -> Unit raise {
     )
     let (domtys, midtys) = @lib.chop_list(@lib.int64_to_int(nargs), domtys0)
     let ranty = @lib.itlist(@basics.mk_fun_ty, midtys, ranty0)
-    if Int::to_int64(@lib.length(domtys)) <= 1L {
+    if Int::to_int64(domtys.length()) <= 1L {
       @kernel.assume_rule(tm_11)
     } else {
       let dty = @lib.end_itlist(
@@ -3559,7 +3555,7 @@ fn step_38() -> Unit raise {
               })(x433),
             )
           })
-        let (lefts, rights) = @lib.unzip(eqs.map(@kernel.dest_eq))
+        let (lefts, rights) = eqs.map(@kernel.dest_eq).unzip()
         let arglists = lefts.map(fn(x436 : @kernel.Term) -> @list.List[@kernel.Term] {
             (fn(
               x434 : (@kernel.Term, @list.List[@kernel.Term]),
@@ -3861,7 +3857,7 @@ fn step_38() -> Unit raise {
             })(x503),
           )
         })
-      let (lefts_1, _) = @lib.unzip(eqs_1.map(@kernel.dest_eq))
+      let (lefts_1, _) = eqs_1.map(@kernel.dest_eq).unzip()
       let arglists_1 = lefts_1.map(fn(x506 : @kernel.Term) -> @list.List[@kernel.Term] {
           (fn(
             x504 : (@kernel.Term, @list.List[@kernel.Term]),
@@ -3956,7 +3952,7 @@ fn step_38() -> Unit raise {
               let v_5 = x517
               @tactics.spec_tac(v_5, v_5)
             },
-            @lib.rev(parms_3).concat(@list.List([v_3])),
+            parms_3.rev().concat(@list.List([v_3])),
           )
           let t516 = @tactics.conv_tac(
             @equal.top_depth_conv(@pair.gen_beta_conv),
@@ -4244,7 +4240,7 @@ fn step_38() -> Unit raise {
         let s542 = process_clause(x540)
         s542(x541)
       },
-      @lib.range(1L, Int::to_int64(@lib.length(cjs_2))),
+      @lib.range(1L, Int::to_int64(cjs_2.length())),
       cjs_2,
     )
     let t543 = @bool.list_mk_conj(def_3)
@@ -4934,11 +4930,11 @@ fn step_39() -> Unit {
       Failure(_) => raise Failure("close_definition_clauses: non-equation")
       e => raise e
     }
-    if Int::to_int64(@lib.length(@lib.setify(fs))) != 1L {
+    if Int::to_int64(@lib.setify(fs).length()) != 1L {
       raise Failure("close_definition_clauses: defining multiple functions")
     } else {
       let f = @lib.hd(fs)
-      if @lib.mem(f, avs) {
+      if avs.contains(f) {
         raise Failure("close_definition_clauses: fn quantified")
       } else {
         let do_clause : (@kernel.Term) -> @kernel.Thm raise = fn(

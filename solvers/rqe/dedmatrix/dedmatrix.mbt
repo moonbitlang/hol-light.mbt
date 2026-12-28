@@ -58,9 +58,9 @@ pub fn remove_infinities_v1(x8 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x8
   let thm_p = @drule.match_mp(@work_thms.thm("INTERPMAT_TRIO"))(thm)
   let (pts, _, _) = @defs.dest_interpmat(@kernel.concl(thm_p))
-  let p_thm = appendize(pts, (Int::to_int64(@lib.length(@basics.dest_list(pts))) - 2L))
+  let p_thm = appendize(pts, (Int::to_int64(@basics.dest_list(pts).length()) - 2L))
   let (_, _, sgns_1) = @defs.dest_interpmat(@kernel.concl(thm_p))
-  let s_thm = appendize(sgns_1, (Int::to_int64(@lib.length(@basics.dest_list(sgns_1))) - 5L))
+  let s_thm = appendize(sgns_1, (Int::to_int64(@basics.dest_list(sgns_1).length()) - 5L))
   let t9 = @simp.once_rewrite_rule(@list.List([p_thm, s_thm]))(thm_p)
   let thm_p_p = @drule.match_mp(@work_thms.thm("INTERPMAT_TRIO_TL"))(t9)
   @simp.rewrite_rule(@list.List([@lists.thm("APPEND")]))(thm_p_p)
@@ -241,7 +241,7 @@ fn step_5() -> Unit raise {
               let p_p_thm = @simp.once_rewrite_rule(@list.List([@equal.gsym(diff_thm)]))(t25)
               let pols_thm = @simp.rewrite_conv(@list.List([p_thm, p_p_thm]))(pols)
               let sgnsl = @basics.dest_list(sgns)
-              let sgns_len = Int::to_int64(@lib.length(sgnsl))
+              let sgns_len = Int::to_int64(sgnsl.length())
               let thm1 = if (sgns_len == 1L) {
                 let sgn = @lib.hd(@lib.tl(@basics.dest_list(@lib.hd(sgnsl))))
                 let mp_thm = if (sgn == pos) {

@@ -54368,7 +54368,7 @@ fn step_2429() -> Unit raise {
         }
       })(((x33312 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x33312))(x33313))
     })((fn(x33314 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x33314)
+      x33314.rev()
     })(x33315))
   })
   let t33308 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (Cart[Real, N]) -> Bool)"))

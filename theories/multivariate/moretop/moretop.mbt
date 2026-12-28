@@ -1199,7 +1199,7 @@ fn step_10() -> Unit raise {
         }
       })(((x859 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x859))(x860))
     })((fn(x861 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x861)
+      x861.rev()
     })(x862))
   })
   let t853 = @drule.match_mp(@calc_rat.real_arith(@term_syntax.parse_term("!((x : Real) == (y : Real)) → x < y || y < x")))

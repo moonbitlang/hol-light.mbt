@@ -26,11 +26,11 @@ pub fn is_explicit_value_template(x1 : @kernel.Term) -> Bool raise {
     } else {
       let (f, args) = @basics.strip_comb(tm_1)
       ((try {
-        @lib.mem(@kernel.dest_const(f).0, constructors)
+        constructors.contains(@kernel.dest_const(f).0)
       } catch {
         Failure(_) => false
         e => raise e
-      }) && @lib.forall((x5 : @kernel.Term) => is_explicit_value_template_p(constructors, x5), args))
+      }) && args.all((x5 : @kernel.Term) => is_explicit_value_template_p(constructors, x5)))
     })))))
   }
   (!@kernel.is_var(tm) && is_explicit_value_template_p(@shells.all_constructors(()), tm))
@@ -113,7 +113,7 @@ pub fn use_equality_heuristic(x19 : @kernel.Term, x20 : Bool) -> ((@list.List[(@
       let (tml1, tml2) = x21
       fn(x22 : @kernel.Term) -> Bool raise {
         let t_p = x22
-        (!is_explicit_value_template(t_p) && (@lib.exists((x23 : @kernel.Term) => @definitions.is_subterm(t_p, x23), tml1) || @lib.exists((x24 : @kernel.Term) => @definitions.is_subterm(t_p, x24), tml2)))
+        (!is_explicit_value_template(t_p) && (tml1.any((x23 : @kernel.Term) => @definitions.is_subterm(t_p, x23)) || tml2.any((x24 : @kernel.Term) => @definitions.is_subterm(t_p, x24))))
       }
     }
     fn split_disjuncts(x25 : (@kernel.Term) -> @kernel.Term raise, x26 : @list.List[@kernel.Term], x27 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term], @list.List[@kernel.Term])) raise {
@@ -136,11 +136,11 @@ pub fn use_equality_heuristic(x19 : @kernel.Term, x20 : Bool) -> ((@list.List[(@
     let literals = @support.disj_list(tm)
     match (try {
       (true, @support.hashi(fn(x37 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
-        @lib.rev(x37)
+        x37.rev()
       }, split_disjuncts(@equal.rhs, @list.List([]), literals)))
     } catch {
       Failure(_) => (false, @support.hashi(fn(x38 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
-        @lib.rev(x38)
+        x38.rev()
       }, split_disjuncts(@equal.lhs, @list.List([]), literals)))
       e => raise e
     }) {
@@ -159,7 +159,7 @@ pub fn use_equality_heuristic(x19 : @kernel.Term, x20 : Bool) -> ((@list.List[(@
         let eq = @basics.dest_neg(neq)
         let (s_p, t_p_1) = @kernel.dest_eq(eq)
         let delete = (ind && !@definitions.is_explicit_value(s_p))
-        let cross_fert = (delete && (@lib.exists((x39 : @kernel.Term) => is_subterm_of_side_l(side_2, t_p_1, x39), overs) || @lib.exists((x40 : @kernel.Term) => is_subterm_of_side_l(side_2, t_p_1, x40), unders)))
+        let cross_fert = (delete && (overs.any((x39 : @kernel.Term) => is_subterm_of_side_l(side_2, t_p_1, x39)) || unders.any((x40 : @kernel.Term) => is_subterm_of_side_l(side_2, t_p_1, x40))))
         let sym_eq = @basics.mk_eq(t_p_1, s_p)
         let sym_neq = @bool.mk_neg(sym_eq)
         let t41 = @support.not_eq_sym(@kernel.assume_rule(sym_neq))

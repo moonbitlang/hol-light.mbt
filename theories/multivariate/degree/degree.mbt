@@ -3426,7 +3426,7 @@ fn step_97() -> Unit raise {
         }
       })(((x2243 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x2243))(x2244))
     })((fn(x2245 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x2245)
+      x2245.rev()
     })(x2246))
   })
   let t2238 = @term_syntax.parse_term("(a : Cart[Real, N])")
@@ -3808,7 +3808,7 @@ fn step_99() -> Unit raise {
         }
       })(((x2383 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x2383))(x2384))
     })((fn(x2385 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x2385)
+      x2385.rev()
     })(x2386))
   })
   let t2378 = @simp.asm_rewrite_tac(@list.List([@metric.thm("CLOSURE_OF_SUBSET_SUBTOPOLOGY")]))

@@ -113,15 +113,15 @@ fn[TB] repeated_merge_l(x13 : @list.List[@list.List[(@kernel.Term, TB)]]) -> @li
 /// `contains_recursive_fun`
 pub fn contains_recursive_fun(x15 : @list.List[@kernel.Term]) -> Bool raise {
   let tml = x15
-  let consts = @lib.flat(@lib.mapfilter((x17 : @kernel.Term) => @basics.find_terms(fn(x16 : @kernel.Term) -> Bool {
+  let consts = @lib.mapfilter((x17 : @kernel.Term) => @basics.find_terms(fn(x16 : @kernel.Term) -> Bool {
     @kernel.is_const(x16)
-  }, x17), tml))
+  }, x17), tml).flatten()
   let names = @lib.setify(consts.map(fn(x19 : @kernel.Term) -> String raise {
     (fn(x18 : (String, @kernel.HolType)) -> String {
       x18.0
     })(@kernel.dest_const(x19))
   }))
-  @lib.exists(fn(x20 : String) -> Bool raise {
+  names.any(fn(x20 : String) -> Bool raise {
     let name = x20
     !(try {
       ((fn(x21 : (Int64, @list.List[(String, @kernel.Thm)])) -> Int64 {
@@ -131,7 +131,7 @@ pub fn contains_recursive_fun(x15 : @list.List[@kernel.Term]) -> Bool raise {
       Failure(_) => true
       e => raise e
     })
-  }, names)
+  })
 }
 
 ///|
@@ -150,9 +150,9 @@ pub fn is_singleton_rec_app(x22 : @list.List[@kernel.Term]) -> Bool raise {
         let name = @kernel.dest_const(f).0
         (!(((fn(x23 : (Int64, @list.List[(String, @kernel.Thm)])) -> Int64 {
           x23.0
-        })(@environment.get_def(name)) == 0L)) && (@lib.forall(fn(x24 : @kernel.Term) -> Bool {
+        })(@environment.get_def(name)) == 0L)) && (args.all(fn(x24 : @kernel.Term) -> Bool {
           @kernel.is_var(x24)
-        }, args) && @support.distinct(args)))
+        }) && @support.distinct(args)))
       }
       _ => false
     }
@@ -249,7 +249,7 @@ pub fn[TA : Compare] build_disj(x35 : (@list.List[(@kernel.Term, TA)], @list.Lis
       (Compare::compare(n, last_in) > 0)
     }, outs)
     let over_ins = @lib.butlast(ins)
-    let th1 = @lib.funpow(@lib.length(over_ins), disj_undisch, inth)
+    let th1 = @lib.funpow(over_ins.length(), disj_undisch, inth)
     let th2 = try {
       @bool.disj1(th1, @bool.list_mk_disj(under_outs.map(fn(x43 : (@kernel.Term, TA)) -> @kernel.Term {
         x43.0
@@ -258,8 +258,8 @@ pub fn[TA : Compare] build_disj(x35 : (@list.List[(@kernel.Term, TA)], @list.Lis
       Failure(_) => th1
       e => raise e
     }
-    let t44 = @lib.rev(over_ins)
-    rebuild_l(@lib.rev(over_outs), t44, th2)
+    let t44 = over_ins.rev()
+    rebuild_l(over_outs.rev(), t44, th2)
   } catch {
     Failure(_) => raise Failure("BUILD_DISJ")
     e => raise e

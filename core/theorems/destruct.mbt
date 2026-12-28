@@ -69,7 +69,7 @@ fn pure_gen_tac(g : Goal) -> Goalstate raise {
       asl,
       @kernel.frees(w),
     )
-    if @lib.mem(x, avoids) {
+    if avoids.contains(x) {
       raise Failure("")
     }
     @tactics.x_gen_tac(x)(g)

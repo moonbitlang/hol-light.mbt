@@ -679,7 +679,7 @@ pub fn dlobasic_conv(x94 : @kernel.Term) -> @kernel.Thm raise {
       }
     } catch {
       Failure(_) => {
-        if @lib.mem(mk_lt(x)(x), cjs) {
+        if cjs.contains(mk_lt(x)(x)) {
           lt_refl_conv(fm)
         } else {
           dlo_eq_conv(fm)
@@ -904,7 +904,7 @@ fn qelim_l(_ : (@kernel.Term) -> @kernel.Thm raise, _ : (@list.List[@kernel.Term
   let cjs = @basics.conjuncts(p_3)
   let (ycjs, ncjs) = @lib.partition(fn(x117 : @kernel.Term) -> Bool {
     (fn(x115 : @list.List[@kernel.Term]) -> Bool {
-      ((x114 : @list.List[@kernel.Term]) => @lib.mem(x_2, x114))(x115)
+      ((x114 : @list.List[@kernel.Term]) => x114.contains(x_2))(x115)
     })((fn(x116 : @kernel.Term) -> @list.List[@kernel.Term] {
       @kernel.frees(x116)
     })(x117))

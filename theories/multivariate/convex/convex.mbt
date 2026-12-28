@@ -4265,7 +4265,7 @@ fn step_234() -> Unit raise {
         }
       })(((x2534 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x2534))(x2535))
     })((fn(x2536 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x2536)
+      x2536.rev()
     })(x2537))
   })
   let t2528 = @tactics.undisch_then(@term_syntax.parse_term("∀ n : Num, IN((z : (Num) -> Cart[Real, M])(n), (s : (Cart[Real, M]) -> Bool))"), fn(_ : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -14537,7 +14537,7 @@ fn step_567() -> Unit raise {
         }
       })(((x9458 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x9458))(x9459))
     })((fn(x9460 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x9460)
+      x9460.rev()
     })(x9461))
   })
   let t9454 = @tactics.undisch_then(@term_syntax.parse_term("CARD((s : (Cart[Real, N]) -> Bool)) == (k : Num)"), fn(_ : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -14593,7 +14593,7 @@ fn step_567() -> Unit raise {
         }
       })(((x9417 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x9417))(x9418))
     })((fn(x9419 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x9419)
+      x9419.rev()
     })(x9420))
   })
   let t9413 = @tactics.undisch_then(@term_syntax.parse_term("CARD((s : (Cart[Real, N]) -> Bool)) == (n : Num)"), fn(_ : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -25845,7 +25845,7 @@ fn step_883() -> Unit raise {
           }
         })(((x17173 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x17173))(x17174))
       })((fn(x17175 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-        @lib.rev(x17175)
+        x17175.rev()
       })(x17176))
     }), t17177)
   })
@@ -29132,7 +29132,7 @@ fn step_939() -> Unit raise {
         }
       })(((x19576 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x19576))(x19577))
     })((fn(x19578 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x19578)
+      x19578.rev()
     })(x19579))
   })
   let t19571 = @sets.set_tac(@list.List([]))

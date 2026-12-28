@@ -1139,7 +1139,7 @@ pub fn abbrev_tac(tm : Term) -> Tactic raise {
       asl,
       @kernel.frees(w),
     )
-    if @lib.mem(v, avoids) {
+    if avoids.contains(v) {
       raise Failure("ABBREV_TAC: variable already used")
     }
     @tactics.choose_then(th => {

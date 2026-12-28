@@ -56,19 +56,16 @@ fn step_7() -> Unit raise {
     "**",
     @term_syntax.parse_term("(poly_mul : (List[Real], List[Real]) -> List[Real])"),
   )
-  @lib.do_list(
-    fn(x1 : (String, @kernel.Term)) -> Unit raise {
-      @preterm.override_interface(x1.0, x1.1)
-    },
-    @list.List([
+  @list.List([
       ("++", @term_syntax.parse_term("(poly_add : (List[Real], List[Real]) -> List[Real])")),
       t6,
       t5,
       t4,
       t3,
       t2,
-    ]),
-  )
+    ]).each(fn(x1 : (String, @kernel.Term)) -> Unit raise {
+      @preterm.override_interface(x1.0, x1.1)
+    })
 }
 
 ///|
@@ -13906,16 +13903,13 @@ fn step_144() -> Unit raise {
     "exp",
     @term_syntax.parse_term("poly_exp"),
   )
-  @lib.do_list(
-    fn(x1584 : (String, @kernel.Term)) -> Unit raise {
-      @preterm.reduce_interface(x1584.0, x1584.1)
-    },
-    @list.List([
+  @list.List([
       ("divides", @term_syntax.parse_term("poly_divides")),
       t1586,
       t1585,
-    ]),
-  )
+    ]).each(fn(x1584 : (String, @kernel.Term)) -> Unit raise {
+      @preterm.reduce_interface(x1584.0, x1584.1)
+    })
 }
 
 ///|

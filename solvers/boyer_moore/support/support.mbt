@@ -6,7 +6,7 @@ pub fn subst(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Term, x3
   let thl = x1
   let pat = x2
   let th = x3
-  let (eqs, vs) = @lib.unzip(thl)
+  let (eqs, vs) = thl.unzip()
   let gvs = vs.map(fn(x6 : @kernel.Term) -> @kernel.Term {
     (fn(x4 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x4)
@@ -15,11 +15,11 @@ pub fn subst(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Term, x3
     })(x6))
   })
   let gpat = @basics.subst(@lib.zip(gvs, vs), pat)
-  let (ls, rs) = @lib.unzip(eqs.map(fn(x8 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
+  let (ls, rs) = eqs.map(fn(x8 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
     @kernel.dest_eq((fn(x7 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x7)
     })(x8))
-  }))
+  }).unzip()
   let ths = @lib.zip(gvs, rs).map(fn(x10 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
     @kernel.assume_rule((fn(x9 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
       @basics.mk_eq(x9.0, x9.1)
@@ -32,13 +32,13 @@ pub fn subst(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Term, x3
     @kernel.concl(x11)
   }), t12)
   let th4 = @kernel.inst_rule(@lib.zip(ls, gvs), th3)
-  @bool.mp(@lib.rev_itlist(fn(x15 : @kernel.Thm, x16 : @kernel.Thm) -> @kernel.Thm raise {
+  @bool.mp(eqs.fold(init=th4, fn(x16 : @kernel.Thm, x15 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x13 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       fn(x14 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.mp(x13, x14)
       }
     })(x16)(x15)
-  }, eqs, th4), th)
+  }), th)
 }
 
 ///|
@@ -47,7 +47,7 @@ pub fn subst_conv(x17 : @list.List[(@kernel.Thm, @kernel.Term)], x18 : @kernel.T
   let thvars = x17
   let template = x18
   let tm = x19
-  let (thms, vars) = @lib.unzip(thvars)
+  let (thms, vars) = thvars.unzip()
   let gvs = vars.map(fn(x22 : @kernel.Term) -> @kernel.Term {
     (fn(x20 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x20)
@@ -169,9 +169,9 @@ pub fn[TA, TB] lcombinep(x45 : @list.List[TA], x46 : @list.List[TB]) -> @list.Li
 pub fn[TA : Compare] lcount(x47 : TA, x48 : @list.List[TA]) -> Int64 {
   let x = x47
   let l = x48
-  Int::to_int64(@lib.length(@lib.filter(fn(x49 : TA) -> Bool {
+  Int::to_int64(@lib.filter(fn(x49 : TA) -> Bool {
     (x == x49)
-  }, l)))
+  }, l).length())
 }
 
 ///|
@@ -210,7 +210,7 @@ pub fn[TA : Compare] distinct(x57 : @list.List[TA]) -> Bool raise {
     true
   } else {
     let t58 = @lib.tl(x)
-    (!@lib.mem(@lib.hd(x), t58) && distinct(@lib.tl(x)))
+    (!t58.contains(@lib.hd(x)) && distinct(@lib.tl(x)))
   }
 }
 
@@ -370,11 +370,11 @@ pub fn find_bm_terms(x74 : (@kernel.Term) -> Bool raise, x75 : @kernel.Term) -> 
       }
       let args = @basics.strip_comb(tm_1).1
       try {
-        @lib.rev_itlist(fn(x79 : @kernel.Term, x80 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+        args.fold(init=tml_p, fn(x80 : @list.List[@kernel.Term], x79 : @kernel.Term) -> @list.List[@kernel.Term] raise {
           let tm_2 = x79
           let tml_1 = x80
           accum(tml_1, p_1, tm_2)
-        }, args, tml_p)
+        })
       } catch {
         Failure(_) => tml_p
         e => raise e

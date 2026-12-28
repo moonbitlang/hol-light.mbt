@@ -1342,11 +1342,11 @@ fn step_147() -> Unit raise {
           @lib.tryapplyd(soln_1, v_3, @num.num_of_int64(0L))
         })
       }
-      let rawvs = @lib.mapfilter(vertex, combinations_l(Int::to_int64(@lib.length(vs_1)), eqs_1))
-      let unset = @lib.filter((x340 : @list.List[@num.Num]) => @lib.forall(fn(x339 : @num.Num) -> Bool {
+      let rawvs = @lib.mapfilter(vertex, combinations_l(Int::to_int64(vs_1.length()), eqs_1))
+      let unset = @lib.filter((x340 : @list.List[@num.Num]) => x340.all(fn(x339 : @num.Num) -> Bool {
         let c_6 = x339
         @num.ge_num(c_6, @num.num_of_int64(0L))
-      }, x340), rawvs)
+      }), rawvs)
       @lib.itlist((x345 : @list.List[@num.Num], x346 : @list.List[@list.List[@num.Num]]) => @lib.insert_eq((x343 : @list.List[@num.Num], x344 : @list.List[@num.Num]) => @lib.forall2(fn(x341 : @num.Num, x342 : @num.Num) -> Bool {
         @num.eq_num(x341, x342)
       }, x343, x344), x345, x346), unset, @list.List([]))
@@ -1370,10 +1370,10 @@ fn step_147() -> Unit raise {
     match todo {
       Empty => dun
       More(v_4, tail=ovs) => {
-        let dun_p = if @lib.exists(fn(x354 : @list.List[@num.Num]) -> Bool raise {
+        let dun_p = if dun.any(fn(x354 : @list.List[@num.Num]) -> Bool raise {
           let w = x354
           subsumes(w)(v_4)
-        }, dun) {
+        }) {
           dun
         } else {
           @lib.filter(fn(x355 : @list.List[@num.Num]) -> Bool raise {
@@ -1546,9 +1546,9 @@ fn step_147() -> Unit raise {
           @kernel.concl(x425)
         })(x426))(x427)
       }, ges.concat(gts), @list.List([]))
-      if !@lib.forall(fn(x428 : (Bool, @kernel.Term)) -> Bool {
+      if !rawdests.all(fn(x428 : (Bool, @kernel.Term)) -> Bool {
         x428.0
-      }, rawdests) {
+      }) {
         raise Failure("Sanity check")
       } else {
         let dests = @lib.setify(rawdests.map(fn(x429 : (Bool, @kernel.Term)) -> @kernel.Term {
@@ -1565,7 +1565,7 @@ fn step_147() -> Unit raise {
             @lib.dom(x432)
           })(x433))(x434)
         }, srcfuns.concat(destfuns), @list.List([]))
-        let n_4 = Int::to_int64(@lib.length(srcfuns))
+        let n_4 = Int::to_int64(srcfuns.length())
         let nvs = @lib.range(1L, n_4)
         let srccombs = @lib.zip(srcfuns, nvs)
         let consider : (@lib.Func[@kernel.Term, @num.Num]) -> @list.List[@list.List[@num.Num]] raise = fn(x435 : @lib.Func[@kernel.Term, @num.Num]) -> @list.List[@list.List[@num.Num]] raise {
@@ -1602,16 +1602,16 @@ fn step_147() -> Unit raise {
               let f_3 = @lib.itlist2(fn(x443 : Int64, x444 : @num.Num, x445 : @lib.Func[Int64, @num.Num]) -> @lib.Func[Int64, @num.Num] {
                 @lib.update(x443, x444, x445)
               }, nvs, v_8, @lib.single(0L, @num.num_of_int64(1L)))
-              @lib.forall(fn(x446 : @lib.Func[Int64, @num.Num]) -> Bool raise {
+              flippedequations.all(fn(x446 : @lib.Func[Int64, @num.Num]) -> Bool raise {
                 let e_1 = x446
                 let t447 = @num.num_of_int64(0L)
                 @num.eq_num(evaluate_l(f_3, e_1), t447)
-              }, flippedequations)
+              })
             }
             let goodverts = @lib.filter(check_solution, rawverts)
             let signfixups = nvs.map(fn(x448 : Int64) -> Int64 {
               let n_6 = x448
-              if @lib.mem(n_6, f_2) {
+              if f_2.contains(n_6) {
                 (-1L)
               } else {
                 1L
@@ -18257,7 +18257,7 @@ pub fn partial_expand_quants_conv(x8408 : @list.List[String], x8409 : @kernel.Th
   let conv1_p : (@kernel.Term) -> @kernel.Thm raise = fn(x8413 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x8413
     let th_1 = conv1(tm)
-    if @lib.mem(@kernel.dest_var(@kernel.dest_abs(@kernel.rand(tm)).0).0, avoid) {
+    if avoid.contains(@kernel.dest_var(@kernel.dest_abs(@kernel.rand(tm)).0).0) {
       raise Failure("Not going to expand this variable")
     } else {
       th_1

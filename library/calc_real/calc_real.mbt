@@ -14985,13 +14985,11 @@ fn step_58() -> Unit raise {
       fn(x2141 : @num.Num) -> @list.List[@num.Num] raise {
         let m = x2141
         let p2_1 = @num.power_num(@num.num_of_int64(2L), p)
-        @lib.rev(
-          calculate_exp_sequence(
+        calculate_exp_sequence(
             p2_1,
             s_2,
             @num.sub_num(m, @num.num_of_int64(1L)),
-          ),
-        )
+          ).rev()
       }
     }
   }
@@ -15095,7 +15093,7 @@ fn step_58() -> Unit raise {
             t2169,
           )
         },
-        @lib.range(0L, (Int::to_int64(@lib.length(seq_1)) - 1L)),
+        @lib.range(0L, (Int::to_int64(seq_1.length()) - 1L)),
         seq_1,
       )
       let p2th = @calc_int.real_int_pow_conv(@kernel.mk_comb(pow2_tm, p_num))
@@ -15216,13 +15214,11 @@ fn step_58() -> Unit raise {
       fn(x2183 : @num.Num) -> @list.List[@num.Num] raise {
         let m_4 = x2183
         let p2_3 = @num.power_num(@num.num_of_int64(2L), p_3)
-        @lib.rev(
-          calculate_ln_sequence(
+        calculate_ln_sequence(
             p2_3,
             s_6,
             @num.sub_num(m_4, @num.num_of_int64(1L)),
-          ),
-        )
+          ).rev()
       }
     }
   }
@@ -15358,7 +15354,7 @@ fn step_58() -> Unit raise {
               t2211,
             )
           },
-          @lib.range(0L, (Int::to_int64(@lib.length(seq_3)) - 1L)),
+          @lib.range(0L, (Int::to_int64(seq_3.length()) - 1L)),
           seq_3,
         )
         let tdefs_1 = if tdefs0 == @list.List([]) {

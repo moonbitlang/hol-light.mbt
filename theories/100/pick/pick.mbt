@@ -4514,7 +4514,7 @@ fn step_47() -> Unit raise {
         }
       })(((x1841 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x1841))(x1842))
     })((fn(x1843 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x1843)
+      x1843.rev()
     })(x1844))
   })
   let t1837 = @tactics.undisch_then(@term_syntax.parse_term("MEM((b : Cart[Real, 2]), (r : List[Cart[Real, 2]]))"), fn(_ : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -5363,7 +5363,7 @@ fn step_48() -> Unit raise {
         }
       })(((x3862 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x3862))(x3863))
     })((fn(x3864 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x3864)
+      x3864.rev()
     })(x3865))
   })
   let t3857 = @term_syntax.parse_term("pathfinish(polygonal_path((p : List[Cart[Real, 2]]))) == pathstart(polygonal_path(p))")

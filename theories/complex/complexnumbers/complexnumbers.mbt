@@ -49,9 +49,9 @@ fn step_6() -> Unit raise {
   let t6 = ("/", @term_syntax.parse_term("(complex_div : (Complex, Complex) -> Complex)"))
   let t7 = ("*", @term_syntax.parse_term("(complex_mul : (Complex, Complex) -> Complex)"))
   let t8 = ("-", @term_syntax.parse_term("(complex_sub : (Complex, Complex) -> Complex)"))
-  @lib.do_list(fn(x2 : (String, @kernel.Term)) -> Unit raise {
+  @list.List([("+", @term_syntax.parse_term("(complex_add : (Complex, Complex) -> Complex)")), t8, t7, t6, t5, t4, t3]).each(fn(x2 : (String, @kernel.Term)) -> Unit raise {
     @preterm.overload_interface(x2.0, x2.1)
-  }, @list.List([("+", @term_syntax.parse_term("(complex_add : (Complex, Complex) -> Complex)")), t8, t7, t6, t5, t4, t3]))
+  })
 }
 
 ///|

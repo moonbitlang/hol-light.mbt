@@ -74,10 +74,10 @@ fn step_3() -> Unit {
     } else {
       fn(x40 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
         let (asl, _) as g = x40
-        if @lib.exists(fn(x41 : (String, @kernel.Thm)) -> Bool {
+        if asl.any(fn(x41 : (String, @kernel.Thm)) -> Bool {
           let a = x41
           @basics.aconv(tm, @kernel.concl(a.1))
-        }, asl) {
+        }) {
           @tactics.all_tac(g)
         } else {
           raise Failure("DISCARD_TAC: not already present")
@@ -571,7 +571,7 @@ fn step_17() -> Unit {
   let drop_labels = @list.List(["trans", "boxr1", "boxr2", "boxl1", "boxl2"])
   let drop_assumption : (String) -> Bool raise = fn(x155 : String) -> Bool {
     let s = x155
-    @lib.mem(s, drop_labels)
+    drop_labels.contains(s)
   }
   let filter_asl : (@list.List[(String, @kernel.Thm)]) -> @list.List[@kernel.Term] raise = (x157 : @list.List[(String, @kernel.Thm)]) => @lib.mapfilter(fn(x156 : (String, @kernel.Thm)) -> @kernel.Term raise {
     let (s_1, t) = x156

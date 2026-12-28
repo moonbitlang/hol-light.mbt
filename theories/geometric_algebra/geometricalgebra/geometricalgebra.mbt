@@ -3033,7 +3033,7 @@ fn step_213() -> Unit raise {
   }, @equal.gsym(thm_store.get("MVBASIS_SPLIT")))
   fn conv(x1318 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x1318
-    if (Int::to_int64(@lib.length(@sets.dest_setenum(@kernel.rand(tm)))) <= 1L) {
+    if (Int::to_int64(@sets.dest_setenum(@kernel.rand(tm)).length()) <= 1L) {
       @kernel.refl(tm)
     } else {
       let th = @drule.mp_conv(set_check_conv, inst_split(tm))
@@ -3046,7 +3046,7 @@ fn step_213() -> Unit raise {
     let tm_1 = x1320
     try {
       let (op, se) = @kernel.dest_comb(tm_1)
-      if ((@kernel.dest_const(op).0 == "mvbasis") && @lib.forall(@nums.is_numeral, @sets.dest_setenum(se))) {
+      if ((@kernel.dest_const(op).0 == "mvbasis") && @sets.dest_setenum(se).all(@nums.is_numeral)) {
         @equal.thenc(@equal.rand_conv(@clifford.setenum_norm_conv), conv)(tm_1)
       } else {
         @lib.failure()
@@ -3110,7 +3110,7 @@ fn step_215() -> Unit raise {
   }, @equal.gsym(thm_store.get("MVBASIS_SPLIT_GEOM")))
   fn conv(x1327 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x1327
-    if (Int::to_int64(@lib.length(@sets.dest_setenum(@kernel.rand(tm)))) <= 1L) {
+    if (Int::to_int64(@sets.dest_setenum(@kernel.rand(tm)).length()) <= 1L) {
       @kernel.refl(tm)
     } else {
       let th = @drule.mp_conv(set_check_conv, inst_split(tm))
@@ -3123,7 +3123,7 @@ fn step_215() -> Unit raise {
     let tm_1 = x1329
     try {
       let (op, se) = @kernel.dest_comb(tm_1)
-      if ((@kernel.dest_const(op).0 == "mvbasis") && @lib.forall(@nums.is_numeral, @sets.dest_setenum(se))) {
+      if ((@kernel.dest_const(op).0 == "mvbasis") && @sets.dest_setenum(se).all(@nums.is_numeral)) {
         @equal.thenc(@equal.rand_conv(@clifford.setenum_norm_conv), conv)(tm_1)
       } else {
         @lib.failure()

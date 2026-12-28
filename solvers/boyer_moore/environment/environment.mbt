@@ -147,14 +147,14 @@ pub fn new_def(x7 : @kernel.Thm) -> Unit raise {
     }
     match @kernel.dest_thm(th) {
       (Empty, tm_2) => {
-        let ths = conj_list(Int::to_int64(@lib.length(@support.conj_list(tm_2))), th)
+        let ths = conj_list(Int::to_int64(@support.conj_list(tm_2).length()), th)
         let ths_p = ths.map(@bool.spec_all)
         let eqs = ths_p.map(make_into_eqn)
         let constructs = eqs.map(get_constructor)
         let (xl, yl) = @support.hashi(fn(x13 : @list.List[(String, Int64)]) -> @list.List[(String, Int64)] {
           @lib.setify(x13)
-        }, @lib.list_split(constructs))
-        let (name_1, i_2) = if (Int::to_int64(@lib.length(xl)) == 1L) {
+        }, constructs.unzip())
+        let (name_1, i_2) = if (Int::to_int64(xl.length()) == 1L) {
           @lib.hd(xl)
         } else {
           raise Failure("")
@@ -365,8 +365,8 @@ pub fn max_var_depth(x35 : @kernel.Term) -> Int64 raise {
         })(@kernel.dest_const(f))
         let t37 = @shells.all_accessors(())
         let t38 = @shells.all_constructors(())
-        let l = @lib.flat(@list.List([defs_names(()), t38, t37]))
-        if @lib.mem(fn_, l) {
+        let l = @list.List([defs_names(()), t38, t37]).flatten()
+        if l.contains(fn_) {
           let x = @lib.itlist(fn(x41 : Int64, x42 : Int64) -> Int64 raise {
             let s43 = (fn(x39 : Int64) -> ((Int64) -> Int64 raise) {
               fn(x40 : Int64) -> Int64 {

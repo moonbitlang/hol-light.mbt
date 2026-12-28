@@ -4443,7 +4443,7 @@ fn step_60() -> Unit raise {
   }
   tanpolys_rule_c.set(fn(x3185 : Int64) -> @list.List[@kernel.Thm] raise {
     (fn(x3184 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x3184)
+      x3184.rev()
     })(tanpolys(x3185))
   })
 }

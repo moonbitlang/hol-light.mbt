@@ -130,7 +130,7 @@ pub fn mk_cos_bound_tables(x44 : @kernel.Thm) -> ((Int64) -> ((Int64) -> (@kerne
   let reduce_rule : (@kernel.Thm) -> @kernel.Thm raise = (x50 : @kernel.Thm) => @equal.conv_rule(t49, x50)
   let find_poly_f : (@kernel.Term) -> @list.List[@kernel.Term] raise = fn(x55 : @kernel.Term) -> @list.List[@kernel.Term] raise {
     (fn(x51 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
-      @lib.rev(x51)
+      x51.rev()
     })(((x54 : @kernel.Term) => @basics.find_terms(fn(x52 : @kernel.Term) -> Bool raise {
       let tm = x52
       try {

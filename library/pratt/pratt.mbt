@@ -10076,9 +10076,9 @@ fn step_44() -> Unit {
   ) -> @list.List[(@num.Num, @num.Num)] raise {
     let s_1 = x1057
     let l0 = @lib.explode(s_1)
-    let l0_p = @lib.rev(l0)
+    let l0_p = l0.rev()
     let l1 = @lib.chop_list(@lib.index("]", l0_p), l0_p).1
-    let l2 = @lib.rev(@lib.chop_list(@lib.index("[", l1), l1).0).prepend("[")
+    let l2 = @lib.chop_list(@lib.index("[", l1), l1).0.rev().prepend("[")
     // GP prints the factorisation as a matrix `[p1, e1; p2, e2; ...]`: read
     // the numbers off in order and pair them up.
     let nums : Array[@num.Num] = []
@@ -10185,13 +10185,10 @@ fn step_46() -> Unit {
     let n = x1069
     if @num.eq_num(@num.gcd_num(a, n), num_1()) &&
       @num.eq_num(powermod(a, m, n), num_1()) &&
-      @lib.forall(
-        fn(x1070 : @num.Num) -> Bool raise {
+      ms.all(fn(x1070 : @num.Num) -> Bool raise {
           let k = x1070
           @num.neq_num(powermod(a, k, n), num_1())
-        },
-        ms,
-      ) {
+        }) {
       a
     } else {
       find_primitive_root_1(@num.add_num(a, num_1()), m, ms, n)
@@ -10337,7 +10334,7 @@ fn step_48() -> Unit {
   }
   certify_prime_c.set(fn(x1090 : @num.Num) -> Certificate raise {
     let n_2 = x1090
-    if Int::to_int64(@lib.length(multifactor(n_2))) == 1L {
+    if Int::to_int64(multifactor(n_2).length()) == 1L {
       cert_prime(n_2)
     } else {
       raise Failure("certify_prime: input is not a prime")
@@ -10715,7 +10712,7 @@ fn step_54() -> Unit raise {
       @bool.eqf_intro(@prime.thm("PRIME_1"))
     } else {
       let pfact = multifactor(p)
-      if Int::to_int64(@lib.length(pfact)) == 1L {
+      if Int::to_int64(pfact.length()) == 1L {
         @lib.remark("proving that " + (@num.string_of_num(p) + " is prime"))
         @bool.eqt_intro(prove_prime(p))
       } else {

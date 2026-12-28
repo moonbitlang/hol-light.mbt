@@ -6,7 +6,7 @@ pub fn is_generalizable(x1 : @list.List[String], x2 : @kernel.Term) -> Bool rais
   let accessors = x1
   let tm = x2
   !((@kernel.is_var(tm) || (@equalities.is_explicit_value_template(tm) || (@basics.is_eq(tm) || (try {
-    @lib.mem((fn(x6 : (@kernel.Term, @list.List[@kernel.Term])) -> String raise {
+    accessors.contains((fn(x6 : (@kernel.Term, @list.List[@kernel.Term])) -> String raise {
       (fn(x4 : @kernel.Term) -> String raise {
         (fn(x3 : (String, @kernel.HolType)) -> String {
           x3.0
@@ -16,7 +16,7 @@ pub fn is_generalizable(x1 : @list.List[String], x2 : @kernel.Term) -> Bool rais
       })(x6))
     })((fn(x7 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) {
       @basics.strip_comb(x7)
-    })(tm)), accessors)
+    })(tm)))
   } catch {
     Failure(_) => false
     e => raise e
@@ -43,10 +43,10 @@ pub fn minimal_common_subterms(x11 : @list.List[@kernel.Term]) -> @list.List[@ke
   let tml_p = @lib.setify(tml)
   @lib.filter(fn(x12 : @kernel.Term) -> Bool raise {
     let tm = x12
-    !@lib.exists(fn(x13 : @kernel.Term) -> Bool raise {
+    !tml_p.any(fn(x13 : @kernel.Term) -> Bool raise {
       let tm_p = x13
       (@definitions.is_subterm(tm_p, tm) && !((tm_p == tm)))
-    }, tml_p)
+    })
   }, tml_p)
 }
 
@@ -73,7 +73,7 @@ pub fn to_be_generalized(x14 : @kernel.Term, x15 : @list.List[@kernel.Term], x16
           raise Failure("")
         }
       } catch {
-        Failure(_) => @lib.exists((x17 : @kernel.Term) => @definitions.is_subterm(gen, x17), tml)
+        Failure(_) => tml.any((x17 : @kernel.Term) => @definitions.is_subterm(gen, x17))
         e => raise e
       }
     }
@@ -148,7 +148,7 @@ pub fn apply_gen_lemma(x29 : @kernel.Term, x30 : @kernel.Thm) -> @kernel.Thm rai
     let apply_gen_lemma_p : (@kernel.Term) -> @kernel.Thm raise = fn(x31 : @kernel.Term) -> @kernel.Thm raise {
       let subtm = x31
       let (_, tm_bind, ty_bind) = @drule.term_match(@list.List([]), subtm, tm)
-      let (insts, vars) = @lib.list_split(tm_bind)
+      let (insts, vars) = tm_bind.unzip()
       let th_p = (fn(x34 : @kernel.Thm) -> @kernel.Thm raise {
         ((x32 : @kernel.Thm) => @bool.specl(insts, x32))(((x33 : @kernel.Thm) => @bool.genl(vars, x33))(x34))
       })((fn(x36 : @kernel.Thm) -> @kernel.Thm {
@@ -170,7 +170,7 @@ pub fn apply_gen_lemma(x29 : @kernel.Term, x30 : @kernel.Thm) -> @kernel.Thm rai
           let subtm_1 = x38
           (@lib.can((x39 : @kernel.Term) => @drule.term_match(@list.List([]), subtm_1, x39), tm) && @list.List::is_empty(@lib.subtract(conc_vars, @kernel.frees(subtm_1))))
         }
-        let subtms = @lib.rev(@basics.find_terms(good_subterm, conc))
+        let subtms = @basics.find_terms(good_subterm, conc).rev()
         @lib.tryfind(apply_gen_lemma_p, subtms)
       }
       _ => raise @lib.MatchFailure("tscript.ml:170")
@@ -185,10 +185,10 @@ pub fn apply_gen_lemma(x29 : @kernel.Term, x30 : @kernel.Thm) -> @kernel.Thm rai
 /// `applicable_gen_lemmas`
 pub fn applicable_gen_lemmas(x40 : @list.List[@kernel.Term]) -> @list.List[@kernel.Thm] raise {
   let tml = x40
-  @lib.flat(tml.map(fn(x41 : @kernel.Term) -> @list.List[@kernel.Thm] raise {
+  tml.map(fn(x41 : @kernel.Term) -> @list.List[@kernel.Thm] raise {
     let tm = x41
     @lib.mapfilter((x42 : @kernel.Thm) => apply_gen_lemma(tm, x42), @environment.gen_lemmas(()))
-  }))
+  }).flatten()
 }
 
 ///|
@@ -248,10 +248,10 @@ pub fn generalize_heuristic(x43 : @kernel.Term, x44 : Bool) -> ((@list.List[(@ke
       let proof : (@kernel.Thm) -> @kernel.Thm raise = fn(x57 : @kernel.Thm) -> @kernel.Thm raise {
         let th_p_p = x57
         let th_p = @bool.specl(gen_terms, @bool.genl(new_vars, th_p_p))
-        @lib.rev_itlist(fn(x58 : @kernel.Thm, x59 : @kernel.Thm) -> @kernel.Thm raise {
+        lemmas.fold(init=th_p, fn(x59 : @kernel.Thm, x58 : @kernel.Thm) -> @kernel.Thm raise {
           let s60 = elim_lemma(x58)
           s60(x59)
-        }, lemmas, th_p)
+        })
       }
       @waterfall.proof_print_string_l("-> Generalize Heuristic", ())
       {
@@ -368,7 +368,7 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
         fn(x86 : @list.List[@kernel.Term]) -> Bool raise {
           let tms = x86
           let res = tms.map((x87 : @kernel.Term) => is_constructor_eq(c, v_1, x87))
-          if @lib.mem(true, res) {
+          if res.contains(true) {
             true
           } else {
             false
@@ -383,7 +383,7 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
         fn(x90 : @list.List[@kernel.Term]) -> Bool raise {
           let tms_1 = x90
           let res_1 = tms_1.map((x91 : @kernel.Term) => is_constructor_neq(c_1, v_2, x91))
-          if @lib.mem(true, res_1) {
+          if res_1.contains(true) {
             true
           } else {
             false
@@ -407,7 +407,7 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
                 let c_3 = x96
                 check_constructor_neq(c_3)(v_3)(tms_2)
               })
-              if @lib.mem(false, res_2) {
+              if res_2.contains(false) {
                 false
               } else {
                 true
@@ -463,7 +463,7 @@ pub fn is_in_rec_pos(x103 : @kernel.Term, x104 : @kernel.Term) -> Bool raise {
       raise Failure("")
     }
   } catch {
-    Failure(_) => @lib.mem(true, args.map((x105 : @kernel.Term) => is_in_rec_pos(subtm, x105)))
+    Failure(_) => args.map((x105 : @kernel.Term) => is_in_rec_pos(subtm, x105)).contains(true)
     e => raise e
   }
 }
@@ -477,7 +477,7 @@ pub fn is_var_in_rec_pos(x106 : @kernel.Term, x107 : @kernel.Term) -> Bool raise
     if !@kernel.is_var(v) {
       false
     } else {
-      if !@lib.mem(v, @kernel.frees(tm)) {
+      if !@kernel.frees(tm).contains(v) {
         false
       } else {
         is_in_rec_pos(v, tm)
@@ -635,9 +635,9 @@ pub fn contains_any(x127 : @kernel.Term, x128 : @list.List[String]) -> Bool rais
       false
     } else {
       if @kernel.is_const(tm) {
-        @lib.mem((fn(x129 : (String, @kernel.HolType)) -> String {
+        args.contains((fn(x129 : (String, @kernel.HolType)) -> String {
           x129.0
-        })(@kernel.dest_const(tm)), args)
+        })(@kernel.dest_const(tm)))
       } else {
         if @kernel.is_abs(tm) {
           let (v, _) = @kernel.dest_abs(tm)
@@ -657,13 +657,13 @@ pub fn is_rec_type(x130 : @kernel.Term) -> Bool raise {
   let tm = x130
   try {
     let t134 = @shells.shells(())
-    @lib.mem((fn(x132 : @kernel.HolType) -> String raise {
+    t134.contains((fn(x132 : @kernel.HolType) -> String raise {
       (fn(x131 : (String, @list.List[@kernel.HolType])) -> String {
         x131.0
       })(@kernel.dest_type(x132))
     })((fn(x133 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x133)
-    })(tm)), t134)
+    })(tm)))
   } catch {
     Failure(_) => false
     e => raise e
@@ -684,13 +684,13 @@ pub fn[TA : Compare, TB] is_suitable_proposal(x137 : @list.List[TA], x138 : TB, 
   let s = x137
   let _ = x138
   let gens = x139
-  (@lib.forall(fn(x140 : TA) -> Bool {
+  (s.all(fn(x140 : TA) -> Bool {
     let tm = x140
-    @lib.mem(tm, gens)
-  }, s) && @lib.exists(fn(x141 : TA) -> Bool {
+    gens.contains(tm)
+  }) && s.any(fn(x141 : TA) -> Bool {
     let tm_1 = x141
     (@support.lcount(tm_1, gens) > 1L)
-  }, s))
+  }))
 }
 
 ///|
@@ -738,9 +738,9 @@ pub fn is_eq_suitable(x142 : @kernel.Term, x143 : @kernel.Term) -> Bool raise {
       if (@definitions.is_subterm(t, r) && @definitions.is_subterm(t, l)) {
         true
       } else {
-        (Int::to_int64(@lib.length(@support.find_bm_terms(fn(x144 : @kernel.Term) -> Bool {
+        (Int::to_int64(@support.find_bm_terms(fn(x144 : @kernel.Term) -> Bool {
           (t == x144)
-        }, eq))) > 1L)
+        }, eq).length()) > 1L)
       }
     }
   }
@@ -776,20 +776,20 @@ fn[TA, TB] generateproposals_p_l(x147 : TA, x148 : @kernel.Term, x149 : TB, x150
     } else {
       p1
     }
-    let p_1 = p.concat(@lib.filter((x152 : @list.List[@kernel.Term]) => @lib.exists(fn(x151 : @kernel.Term) -> Bool raise {
+    let p_1 = p.concat(@lib.filter((x152 : @list.List[@kernel.Term]) => x152.any(fn(x151 : @kernel.Term) -> Bool raise {
       let t = x151
       is_eq_suitable(t, tm_1)
-    }, x152), p1_p))
+    }), p1_p))
     let p2 = generateproposals_p_l(bad, t2, phi_1, gens)
     let p2_p = if is_suitable_proposal(@list.List([t2]), phi_1, gens) {
       p2.concat(@list.List([@list.List([t2])]))
     } else {
       p2
     }
-    p_1.concat(@lib.filter((x154 : @list.List[@kernel.Term]) => @lib.exists(fn(x153 : @kernel.Term) -> Bool raise {
+    p_1.concat(@lib.filter((x154 : @list.List[@kernel.Term]) => x154.any(fn(x153 : @kernel.Term) -> Bool raise {
       let t_1 = x153
       is_eq_suitable(t_1, tm_1)
-    }, x154), p2_p))
+    }), p2_p))
   } else {
     if @kernel.is_comb(tm_1) {
       let (op, args) = @basics.strip_comb(tm_1)
@@ -804,10 +804,10 @@ fn[TA, TB] generateproposals_p_l(x147 : TA, x148 : @kernel.Term, x149 : TB, x150
       } else {
         p
       }
-      p_2.concat(@lib.flat(args.map(fn(x155 : @kernel.Term) -> @list.List[@list.List[@kernel.Term]] raise {
+      p_2.concat(args.map(fn(x155 : @kernel.Term) -> @list.List[@list.List[@kernel.Term]] raise {
         let tm_2 = x155
         generateproposals_p_l(bad, tm_2, phi_1, gens)
-      })))
+      }).flatten())
     } else {
       p
     }
@@ -826,10 +826,10 @@ pub fn proposal_induction_test(x159 : @list.List[@kernel.Term], x160 : @kernel.T
   let subs = @lib.list_combine(newvars, s)
   let newterm = @basics.subst(subs, phi)
   let (unfl, fl) = @induction.possible_inductions(newterm)
-  if @lib.exists(fn(x163 : @kernel.Term) -> Bool {
+  if newvars.any(fn(x163 : @kernel.Term) -> Bool {
     let v = x163
-    @lib.mem(v, unfl.concat(fl))
-  }, newvars) {
+    unfl.concat(fl).contains(v)
+  }) {
     true
   } else {
     false
@@ -884,7 +884,7 @@ pub fn organizeproposals(x173 : @list.List[@list.List[@kernel.Term]], x174 : @ke
       x180.0
     })
   }
-  if (Int::to_int64(@lib.length(s_p)) == 1L) {
+  if (Int::to_int64(s_p.length()) == 1L) {
     @lib.hd(s_p)
   } else {
     let t183 = s_p.map(fn(x182 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], Int64) {
@@ -892,7 +892,7 @@ pub fn organizeproposals(x173 : @list.List[@list.List[@kernel.Term]], x174 : @ke
       (prop_1, @support.lcount(prop_1, s_p))
     })
     let scounted = (fn(x181 : @list.List[(@list.List[@kernel.Term], Int64)]) -> @list.List[(@list.List[@kernel.Term], Int64)] {
-      @lib.rev(x181)
+      x181.rev()
     })(@support.sort_on_snd(t183))
     let smax = (fn(x184 : (@list.List[@kernel.Term], Int64)) -> Int64 {
       x184.1
@@ -906,7 +906,7 @@ pub fn organizeproposals(x173 : @list.List[@list.List[@kernel.Term]], x174 : @ke
     }, scounted).map(fn(x185 : (@list.List[@kernel.Term], Int64)) -> @list.List[@kernel.Term] {
       x185.0
     })
-    if (Int::to_int64(@lib.length(s_p_p)) == 1L) {
+    if (Int::to_int64(s_p_p.length()) == 1L) {
       @lib.hd(s_p_p)
     } else {
       let t191 = s_p_p.map(fn(x190 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], Int64) raise {
@@ -914,7 +914,7 @@ pub fn organizeproposals(x173 : @list.List[@list.List[@kernel.Term]], x174 : @ke
         (prop_2, get_proposal_term_occs(prop_2, phi))
       })
       let soccscounted = (fn(x189 : @list.List[(@list.List[@kernel.Term], Int64)]) -> @list.List[(@list.List[@kernel.Term], Int64)] {
-        @lib.rev(x189)
+        x189.rev()
       })(@support.sort_on_snd(t191))
       (fn(x192 : (@list.List[@kernel.Term], Int64)) -> @list.List[@kernel.Term] {
         x192.0
@@ -1016,7 +1016,7 @@ pub fn generalized_apart_successfully(x209 : @kernel.Term, x210 : @kernel.Term, 
       let av = all_variables(tm)
       let av_p = all_variables(tm_p)
       let varsub = @lib.list_combine(av, av_p)
-      (@lib.mem((v, v_p), varsub) && @lib.mem(v, av_p))
+      (varsub.contains((v, v_p)) && av_p.contains(v))
     }
   }
 }
@@ -1030,10 +1030,10 @@ pub fn useful_apart_generalization(x213 : @kernel.Term, x214 : @kernel.Term, x21
   let gen = x216
   let t217 = all_equations(gen)
   let eqssub = @lib.list_combine(all_equations(tm), t217)
-  let eqsok = @lib.forall(fn(x218 : (@kernel.Term, @kernel.Term)) -> Bool raise {
+  let eqsok = eqssub.all(fn(x218 : (@kernel.Term, @kernel.Term)) -> Bool raise {
     let (x, y) = x218
     ((x == y) || generalized_apart_successfully(v, v_p, x, y))
-  }, eqssub)
+  })
   let countercheck = try {
     @counterexample.counter_check(5L, gen)
   } catch {
@@ -1054,7 +1054,7 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
     let tm_1 = x220
     try {
       let t226 = @environment.defs_names(())
-      @lib.mem((fn(x224 : (@kernel.Term, @list.List[@kernel.Term])) -> String raise {
+      t226.contains((fn(x224 : (@kernel.Term, @list.List[@kernel.Term])) -> String raise {
         (fn(x222 : @kernel.Term) -> String raise {
           (fn(x221 : (String, @kernel.HolType)) -> String {
             x221.0
@@ -1064,7 +1064,7 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
         })(x224))
       })((fn(x225 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) {
         @basics.strip_comb(x225)
-      })(tm_1)), t226)
+      })(tm_1)))
     } catch {
       Failure(_) => false
       e => raise e
@@ -1084,7 +1084,7 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
         fn(x231 : @list.List[@kernel.Term]) -> Bool raise {
           let args_p = x231
           let v = @lib.el(@lib.int64_to_int((r - 1L)), args_1)
-          (@kernel.is_var(v) && @lib.mem(v, @support.remove_el(r, args_p).1))
+          (@kernel.is_var(v) && @support.remove_el(r, args_p).1.contains(v))
         }
       }
       let match_filter : ((@kernel.Term, @list.List[@kernel.Term])) -> Bool raise = fn(x232 : (@kernel.Term, @list.List[@kernel.Term])) -> Bool raise {
@@ -1123,10 +1123,10 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
       Failure(_) => 0L
       e => raise e
     }
-    let gen_1 = if @lib.forall(fn(x238 : Int64) -> Bool {
+    let gen_1 = if recposs.all(fn(x238 : Int64) -> Bool {
       let x = x238
       ((x == 0L) || (x == recpos))
-    }, recposs) {
+    }) {
       separate(f, v_1, v_p, true, tm)
     } else {
       raise Failure("not same recpos for all functions")
@@ -1158,7 +1158,7 @@ pub fn checkgen() -> Ref[Bool] {
 /// `generalize_heuristic_aderhold`
 pub fn generalize_heuristic_aderhold(x239 : @kernel.Term, x240 : Bool) -> ((@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise)) raise {
   let (tm, _ as ind) = (x239, x240)
-  if (@lib.mem(tm, @environment.my_gen_terms().val) && checkgen().val) {
+  if (@environment.my_gen_terms().val.contains(tm) && checkgen().val) {
     raise Failure("")
   } else {
     try {
@@ -1177,7 +1177,7 @@ pub fn generalize_heuristic_aderhold(x239 : @kernel.Term, x240 : Bool) -> ((@lis
         Failure(_) => (tm, @list.List([]))
         e => raise e
       }
-      let (new_ap_vars, gen_ap_terms) = @lib.list_split(subs)
+      let (new_ap_vars, gen_ap_terms) = subs.unzip()
       let (tm_p_p, subs_1) = try {
         generalizecommonsubterms(tm_p)
       } catch {
@@ -1187,7 +1187,7 @@ pub fn generalize_heuristic_aderhold(x239 : @kernel.Term, x240 : Bool) -> ((@lis
       if (tm == tm_p_p) {
         raise Failure("")
       } else {
-        let (new_vars, gen_terms) = @lib.list_split(subs_1)
+        let (new_vars, gen_terms) = subs_1.unzip()
         let lemmas = @list.List([])
         let countercheck = try {
           @counterexample.counter_check(5L, tm_p_p)
@@ -1206,10 +1206,10 @@ pub fn generalize_heuristic_aderhold(x239 : @kernel.Term, x240 : Bool) -> ((@lis
                 ((x245 : @kernel.Thm) => @bool.specl(gen_ap_terms, x245))(((x246 : @kernel.Thm) => @bool.genl(new_ap_vars, x246))(x247))
               })(((x248 : @kernel.Thm) => @bool.specl(gen_terms, x248))(x249))
             })(((x250 : @kernel.Thm) => @bool.genl(new_vars, x250))(th_p_p))
-            @lib.rev_itlist(fn(x251 : @kernel.Thm, x252 : @kernel.Thm) -> @kernel.Thm raise {
+            lemmas.fold(init=th_p, fn(x252 : @kernel.Thm, x251 : @kernel.Thm) -> @kernel.Thm raise {
               let s253 = elim_lemma(x251)
               s253(x252)
-            }, lemmas, th_p)
+            })
           }
           @waterfall.proof_print_string_l("-> Generalize Heuristic", ())
           {
@@ -1234,7 +1234,7 @@ pub fn generalize_heuristic_aderhold(x239 : @kernel.Term, x240 : Bool) -> ((@lis
 /// `generalize_heuristic_ext`
 pub fn generalize_heuristic_ext(x256 : @kernel.Term, x257 : Bool) -> ((@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise)) raise {
   let (tm, _ as ind) = (x256, x257)
-  if (@lib.mem(tm, @environment.my_gen_terms().val) && checkgen().val) {
+  if (@environment.my_gen_terms().val.contains(tm) && checkgen().val) {
     raise Failure("")
   } else {
     try {
@@ -1254,7 +1254,7 @@ pub fn generalize_heuristic_ext(x256 : @kernel.Term, x257 : Bool) -> ((@list.Lis
         Failure(_) => (tm, @list.List([]))
         e => raise e
       }
-      let (new_ap_vars, gen_ap_terms) = @lib.list_split(subs)
+      let (new_ap_vars, gen_ap_terms) = subs.unzip()
       let gen_terms = terms_to_be_generalized(tm_p)
       let _ = @lib.check(fn(x261 : @list.List[@kernel.Term]) -> Bool {
         let l = x261
@@ -1282,10 +1282,10 @@ pub fn generalize_heuristic_ext(x256 : @kernel.Term, x257 : Bool) -> ((@list.Lis
               ((x265 : @kernel.Thm) => @bool.specl(gen_ap_terms, x265))(((x266 : @kernel.Thm) => @bool.genl(new_ap_vars, x266))(x267))
             })(((x268 : @kernel.Thm) => @bool.specl(gen_terms, x268))(x269))
           })(((x270 : @kernel.Thm) => @bool.genl(new_vars, x270))(th_p_p))
-          @lib.rev_itlist(fn(x271 : @kernel.Thm, x272 : @kernel.Thm) -> @kernel.Thm raise {
+          lemmas.fold(init=th_p, fn(x272 : @kernel.Thm, x271 : @kernel.Thm) -> @kernel.Thm raise {
             let s273 = elim_lemma(x271)
             s273(x272)
-          }, lemmas, th_p)
+          })
         }
         @waterfall.proof_print_string_l("-> Generalize Heuristic", ())
         {

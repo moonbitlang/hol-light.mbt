@@ -772,7 +772,7 @@ fn step_22() -> Unit raise {
       x106 : @kernel.Term,
     ) -> @list.List[@kernel.Term] raise {
       (fn(x105 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
-        @lib.rev(x105)
+        x105.rev()
       })(dest_pat_rev(x106))
     }
     let dest_clause : (@kernel.Term) -> (@list.List[@kernel.Term], @kernel.Term) raise = fn(
@@ -870,14 +870,11 @@ fn step_22() -> Unit raise {
           Some(More(x, tail=xs)) => {
             @pp.Formatter::print_string(fmt, "[")
             print_pat(x)
-            @lib.do_list(
-              fn(x117 : @kernel.Term) -> Unit raise {
+            xs.each(fn(x117 : @kernel.Term) -> Unit raise {
                 let x_1 = x117
                 @pp.Formatter::print_string(fmt, "; ")
                 print_pat(x_1)
-              },
-              xs,
-            )
+              })
             @pp.Formatter::print_string(fmt, "]")
           }
         }
@@ -2650,8 +2647,7 @@ fn step_41() -> Unit raise {
               let cls_1 = x312
               let cs_1 = x313
               let analysis = @lib.array_make(sz, Some((0L, 0L)))
-              let _ = @lib.do_list(
-                fn(x316 : FixedArray[Bool?]) -> Unit raise {
+              let _ = cls_1.each(fn(x316 : FixedArray[Bool?]) -> Unit raise {
                   for i_idx, a_1 in x316 {
                     let i_1 = i_idx.to_int64()
                     @lib.array_set(
@@ -2662,9 +2658,7 @@ fn step_41() -> Unit raise {
                       ),
                     )
                   }
-                },
-                cls_1,
-              )
+                })
               let r_1 = Ref::{ val: None, }
               let f : (Int64) -> (((Int64, Int64)?) -> Unit raise) raise = fn(
                 x317 : Int64,
@@ -6243,12 +6237,10 @@ fn step_56() -> Unit {
           @kernel.HolType::Tyapp("word", More(n_1, tail=Empty)) => {
             let bitwidth = @num.int64_of_num(@basics.dest_finty(n_1))
             let pattern_arrs = bm_analyze_clauses(bitwidth, patterns)
-            @lib.list_iteri(
-              fn(x690 : Int, x691 : FixedArray[Bool?]) -> Unit raise {
+            pattern_arrs.eachi(fn(x690 : Int, x691 : FixedArray[Bool?]) -> Unit raise {
                 let idx0 = x690
                 let pattern0 = x691
-                @lib.list_iteri(
-                  fn(x692 : Int, x693 : FixedArray[Bool?]) -> Unit raise {
+                first_n_l(pattern_arrs, Int::to_int64(idx0)).eachi(fn(x692 : Int, x693 : FixedArray[Bool?]) -> Unit raise {
                     let idx1 = x692
                     let pattern1 = x693
                     if overlaps(pattern0)(pattern1)(bitwidth) {
@@ -6264,12 +6256,8 @@ fn step_56() -> Unit {
                     } else {
                       ()
                     }
-                  },
-                  first_n_l(pattern_arrs, Int::to_int64(idx0)),
-                )
-              },
-              pattern_arrs,
-            )
+                  })
+              })
           }
           _ =>
             raise @num.InvalidArgument(

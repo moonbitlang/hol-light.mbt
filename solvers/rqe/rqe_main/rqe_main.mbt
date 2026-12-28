@@ -18,9 +18,9 @@ pub fn[TA, TB] trapout(x1 : (TB) -> ((TA) -> @kernel.Thm raise) raise, x2 : TB, 
         let y = x6
         @signs.xterm_lt(y.0, x.0)
       }, ex_thms_1)
-      let fthm_p = @lib.rev_itlist(fn(x7 : (@kernel.Term, @kernel.Thm), x8 : @kernel.Thm) -> @kernel.Thm raise {
+      let fthm_p = ex_thms_p.fold(init=fthm, fn(x8 : @kernel.Thm, x7 : (@kernel.Term, @kernel.Thm)) -> @kernel.Thm raise {
         @bool.choose_rule(x7.0, x7.1, x8)
-      }, ex_thms_p, fthm)
+      })
       fthm_p
     }
     e => raise e
@@ -42,7 +42,7 @@ fn[TB : Compare] get_repeats_l(x10 : @list.List[TB], x11 : @list.List[TB], x12 :
   match l_1 {
     Empty => @list.List([])
     More(h, tail=t) => {
-      if @lib.mem(h, seen) {
+      if seen.contains(h) {
         get_repeats_l(t, seen, (ind + 1L)).prepend(ind)
       } else {
         get_repeats_l(t, seen.prepend(h), (ind + 1L))
@@ -112,7 +112,7 @@ pub fn setify_conv(x22 : @kernel.Thm) -> @kernel.Thm raise {
     }
   })
   let subtract_cols = subtract_index(get_repeats(indices))
-  @lib.rev_itlist(remove_column_v1, subtract_cols, mat_thm)
+  subtract_cols.fold(init=mat_thm, (acc, x) => remove_column_v1(x, acc))
 }
 
 ///|
@@ -527,7 +527,7 @@ fn step_5() -> Unit raise {
             }, x83, x84))(x85, x86)
           }
         })(x88)(x87)
-      }, @lib.rev(@list.List([@kernel.refl(imat_tm), t90, thm1, t89])))
+      }, @list.List([@kernel.refl(imat_tm), t90, thm1, t89]).rev())
     }
   })
 }
@@ -802,7 +802,7 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
   if @list.List::is_empty(pols) {
     trapout(cont, @main_thms.thm("empty_mat"), @list.List([]), fm)
   } else {
-    if @lib.exists((x128 : @kernel.Term) => @poly_ext.is_constant(vars, x128), pols) {
+    if pols.any((x128 : @kernel.Term) => @poly_ext.is_constant(vars, x128)) {
       let p = @lib.find((x129 : @kernel.Term) => @poly_ext.is_constant(vars, x129), pols)
       let i = try {
         Int::to_int64(@lib.index(p, pols))
@@ -817,10 +817,10 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
     } else {
       let t132 = @lib.hd(vars)
       let kqs = pols.map((x133 : @kernel.Term) => @poly_ext.weakfactor(t132, x133))
-      if @lib.exists(fn(x134 : (Int64, @kernel.Term)) -> Bool raise {
+      if kqs.any(fn(x134 : (Int64, @kernel.Term)) -> Bool raise {
         let (k, q) = x134
         ((k != 0L) && !@poly_ext.is_constant(vars, q))
-      }, kqs) {
+      }) {
         let t136 = kqs.map(fn(x135 : (Int64, @kernel.Term)) -> @kernel.Term {
           x135.1
         })
@@ -871,7 +871,7 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
         }
         let (p1, p2) = @lib.chop_list(@lib.int64_to_int(i_1), pols)
         let qs = (p1.prepend(p_pc)).concat(@lib.tl(p2))
-        let (gs, div_thms) = @lib.unzip(qs.map((x147 : @kernel.Term) => @pdivides.pdivides(vars, sgns, p_2, x147)))
+        let (gs, div_thms) = qs.map((x147 : @kernel.Term) => @pdivides.pdivides(vars, sgns, p_2, x147)).unzip()
         let cont_p_2 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x148 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
           let mat_thm_1 = x148
           cont(swap_head_col(i_1, mat_thm_1))
@@ -909,7 +909,7 @@ pub fn[TA] splitzero(x152 : @list.List[@kernel.Term], x153 : @list.List[@kernel.
           fn(x160 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
             let ex_thms_4 = x160
             let t161 = @kernel.refl(@rqe_real.rzero())
-            @matinsert.matinsert(vars_1, Int::to_int64(@lib.length(dun)), t161, cont_1, mat_thm_3)(ex_thms_4)
+            @matinsert.matinsert(vars_1, Int::to_int64(dun.length()), t161, cont_1, mat_thm_3)(ex_thms_4)
           }
         }
         splitzero(vars_1, dun, ops, cont_p_3, sgns_1, ex_thms_3, fm_1)
@@ -1079,9 +1079,9 @@ pub fn basic_real_qelim_conv(x214 : @list.List[@kernel.Term], x215 : @kernel.Ter
         @signs.xterm_lt(y.0, x_1.0)
       }, ex_thms)
       let comb_thm = @testform.combine_testforms(x, mat_thm, bod)
-      let comb_thm_p = @lib.rev_itlist(fn(x220 : (@kernel.Term, @kernel.Thm), x221 : @kernel.Thm) -> @kernel.Thm raise {
+      let comb_thm_p = ex_thms_p.fold(init=comb_thm, fn(x221 : @kernel.Thm, x220 : (@kernel.Term, @kernel.Thm)) -> @kernel.Thm raise {
         @bool.choose_rule(x220.0, x220.1, x221)
-      }, ex_thms_p, comb_thm)
+      })
       comb_thm_p
     }
   }

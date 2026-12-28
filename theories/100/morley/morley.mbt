@@ -383,7 +383,7 @@ fn step_21() -> Unit raise {
       let ttac = x209
       fn(x210 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
         let (asl, w) = x210
-        let asm_ = @bool.list_mk_conj(@lib.rev(asl).map(fn(x213 : (String, @kernel.Thm)) -> @kernel.Term {
+        let asm_ = @bool.list_mk_conj(asl.rev().map(fn(x213 : (String, @kernel.Thm)) -> @kernel.Term {
           (fn(x211 : @kernel.Thm) -> @kernel.Term {
             @kernel.concl(x211)
           })((fn(x212 : (String, @kernel.Thm)) -> @kernel.Thm {

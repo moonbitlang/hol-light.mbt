@@ -37,8 +37,7 @@ pub fn rhs(tm : Term) -> Term raise {
 pub fn mk_primed_var(avoid : List[Term], v : Term) -> Term raise {
   let (s, ty) = @kernel.dest_var(v)
   let names = @lib.mapfilter(t => @kernel.dest_var(t).0, avoid)
-  for s1 = s; @lib.mem(s1, names) ||
-     @lib.can(c => @kernel.get_const_type(c), s1); {
+  for s1 = s; names.contains(s1) || @lib.can(c => @kernel.get_const_type(c), s1); {
     continue s1 + "'"
   } nobreak {
     @kernel.mk_var(s1, ty)
@@ -574,9 +573,9 @@ pub fn path_conv(s : String, cnv : Conv) -> Conv {
 pub fn pat_conv(pat : Term, conv : Conv) -> Conv raise {
   let (xs, pbod) = @basics.strip_abs(pat)
   fn pconv(pat : Term) -> Conv raise {
-    if @lib.mem(pat, xs) {
+    if xs.contains(pat) {
       conv
-    } else if !@lib.exists(x => @basics.free_in(x, pat), xs) {
+    } else if !xs.any(x => @basics.free_in(x, pat)) {
       all_conv
     } else if @kernel.is_comb(pat) {
       // Arguments are evaluated right to left in OCaml.
@@ -623,16 +622,12 @@ pub fn subs_conv(ths : List[Thm]) -> Conv {
         let gvs = lefts.map(l => @basics.genvar(@kernel.type_of(l)))
         let pat = @basics.subst(@lib.zip(gvs, lefts), tm)
         let abs = @basics.list_mk_abs(gvs, pat)
-        let th = @lib.rev_itlist(
-          (y, x) => {
-            conv_rule(
-              thenc(rand_conv(beta_conv), land_conv(beta_conv)),
-              @kernel.mk_comb_rule(x, y),
-            )
-          },
-          ths,
-          @kernel.refl(abs),
-        )
+        let th = ths.fold(init=@kernel.refl(abs), (x, y) => {
+          conv_rule(
+            thenc(rand_conv(beta_conv), land_conv(beta_conv)),
+            @kernel.mk_comb_rule(x, y),
+          )
+        })
         if @kernel.rand(@kernel.concl(th)) == tm {
           @kernel.refl(tm)
         } else {

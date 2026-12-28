@@ -143,7 +143,7 @@ fn step_6() -> Unit raise {
     let (th, _, _) = x13
     @bool.conjuncts_rule(@drule.match_mp(interval_pos)(th))
   })
-  let (list1, list2) = @lib.unzip(ths1.map(@misc_functions.pair_of_list))
+  let (list1, list2) = ths1.map(@misc_functions.pair_of_list).unzip()
   let t14 = FixedArray::from_array((list2).to_array())
   let (two_pi_high, two_pi_low) = (FixedArray::from_array((list1).to_array()), t14)
   two_pi_high_c.set(two_pi_high)

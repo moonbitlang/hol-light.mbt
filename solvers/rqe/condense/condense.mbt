@@ -68,7 +68,7 @@ fn step_2() -> Unit raise {
         raise Failure("misshifted matrix")
       } else {
         if (i == 0L) {
-          if (Int::to_int64(@lib.length(ptl)) == 1L) {
+          if (Int::to_int64(ptl.length()) == 1L) {
             @drule.match_mp(@work_thms.thm("INTERPMAT_SING"))(mat_thm)
           } else {
             condense_rec(@drule.match_mp(@work_thms.thm("INTERPMAT_TRIO"))(mat_thm))

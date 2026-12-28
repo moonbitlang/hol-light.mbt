@@ -124,7 +124,7 @@ pub fn hl_rewrite_ground_term_p(x14 : @kernel.Term) -> @kernel.Term raise {
   if @list.List::is_empty(@kernel.frees(tm)) {
     let t16 = @shells.all_accessor_thms(())
     let rules = @lib.union((fn(x15 : @list.List[@list.List[@kernel.Thm]]) -> @list.List[@kernel.Thm] {
-      @lib.flat(x15)
+      x15.flatten()
     })(@environment.defs(())), t16)
     let arith_rules = @list.List([@arith.thm("PRE"), @arith.thm("ADD"), @arith.thm("MULT"), @arith.thm("EXP"), @arith.thm("EVEN"), @arith.thm("ODD"), @arith.thm("LE"), @arith.thm("LT"), @arith.thm("GE"), @arith.thm("GT"), @arith.thm("SUB")])
     let rew : (@kernel.Term) -> @kernel.Thm raise = @simp.rewrite_conv(@lib.subtract(rules, arith_rules).prepend(@calc_num.thm("ARITH")))
@@ -164,11 +164,11 @@ fn step_3() -> Unit {
     }
     let mk_cons_type : (@list.List[@kernel.HolType]) -> @kernel.HolType raise = fn(x24 : @list.List[@kernel.HolType]) -> @kernel.HolType raise {
       let arglist = x24
-      @lib.fold_left(fn(x25 : @kernel.HolType, x26 : @kernel.HolType) -> @kernel.HolType raise {
+      arglist.rev().fold(init=ty_p, fn(x25 : @kernel.HolType, x26 : @kernel.HolType) -> @kernel.HolType raise {
         let ty_1 = x25
         let i = x26
         @kernel.mk_type("fun", @list.List([i, ty_1]))
-      }, ty_p, @lib.rev(arglist))
+      })
     }
     let inst_cons = ocons.map(fn(x27 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> (String, @list.List[@kernel.HolType]) {
       let (x_1, y_1, _) = x27
@@ -196,13 +196,13 @@ fn step_3() -> Unit {
       } else {
         ntcons
       }
-      let (cconstm, cconsargs) = @lib.list_nth(selcons, @lib.int64_to_int(@lib.random_int(Int::to_int64(@lib.length(selcons)))))
+      let (cconstm, cconsargs) = @lib.list_nth(selcons, @lib.int64_to_int(@lib.random_int(Int::to_int64(selcons.length()))))
       let args = cconsargs.map((x33 : @kernel.HolType) => random_example_p(origdepth, newdepth, x33))
-      @lib.fold_left(fn(x34 : @kernel.Term, x35 : @kernel.Term) -> @kernel.Term raise {
+      args.fold(init=cconstm, fn(x34 : @kernel.Term, x35 : @kernel.Term) -> @kernel.Term raise {
         let x_3 = x34
         let y_3 = x35
         @kernel.mk_comb(x_3, y_3)
-      }, cconstm, args)
+      })
     } else {
       (fn(x36 : (@kernel.Term, @list.List[@kernel.HolType])) -> @kernel.Term {
         x36.0

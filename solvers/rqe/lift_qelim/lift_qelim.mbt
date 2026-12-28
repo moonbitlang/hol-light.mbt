@@ -275,7 +275,7 @@ fn qelim_l(_ : (@kernel.Term) -> @kernel.Thm raise, _ : (@list.List[@kernel.Term
   let cjs = @basics.conjuncts(p_3)
   let (ycjs, ncjs) = @lib.partition(fn(x36 : @kernel.Term) -> Bool {
     (fn(x34 : @list.List[@kernel.Term]) -> Bool {
-      ((x33 : @list.List[@kernel.Term]) => @lib.mem(x_2, x33))(x34)
+      ((x33 : @list.List[@kernel.Term]) => x33.contains(x_2))(x34)
     })((fn(x35 : @kernel.Term) -> @list.List[@kernel.Term] {
       @kernel.frees(x35)
     })(x36))

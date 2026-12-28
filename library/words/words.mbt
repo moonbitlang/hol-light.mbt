@@ -43294,7 +43294,7 @@ fn step_913() -> Unit {
     ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x5072
       let (c, args) = @basics.strip_comb(pat)
-      (c, Int::to_int64(@lib.length(args)), the_conv)
+      (c, Int::to_int64(args.length()), the_conv)
     })
   word_compute_add_convs_c.set(fn(x5073 : @compute.Compset) -> Unit raise {
     let _ as compset = x5073
@@ -43422,7 +43422,7 @@ fn step_917() -> Unit raise {
   fn balance(x5086 : @kernel.Term) -> @kernel.Term raise {
     let tm = x5086
     let tms = @lib.striplist(dest, tm)
-    let n = Int::to_int64(@lib.length(tms))
+    let n = Int::to_int64(tms.length())
     if n <= 3L {
       tm
     } else {
@@ -46026,7 +46026,7 @@ fn step_935() -> Unit raise {
                 (fn(
                   x5439 : @list.List[@kernel.Thm],
                 ) -> @list.List[@kernel.Thm] {
-                  @lib.rev(x5439)
+                  x5439.rev()
                 })(x5440),
               )
             }),

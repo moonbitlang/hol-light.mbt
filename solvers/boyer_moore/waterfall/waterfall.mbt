@@ -255,7 +255,7 @@ pub fn proof_print_clausetree(x28 : ClauseTree) -> Unit raise {
       }
       ClauseTree::Clause_split(tlist, _) => {
         @pp.std_formatter.print_string("Split -> ")
-        @pp.std_formatter.print_string(Int64::to_string(Int::to_int64(@lib.length(tlist))))
+        @pp.std_formatter.print_string(Int64::to_string(Int::to_int64(tlist.length())))
         {
           @pp.std_formatter.print_newline()
         }
@@ -273,7 +273,7 @@ pub fn proof_print_clausetree(x28 : ClauseTree) -> Unit raise {
 pub fn[TA] nth_tail(x29 : Int64, x30 : @list.List[TA]) -> @list.List[TA] raise {
   let n = x29
   let l = x30
-  if (n > Int::to_int64(@lib.length(l))) {
+  if (n > Int::to_int64(l.length())) {
     @list.List([])
   } else {
     repeattl_l(l, n)
@@ -394,7 +394,7 @@ pub fn filtered_waterfall(x42 : @list.List[((@kernel.Term, Bool)) -> (@list.List
               if @list.List::is_empty(@lib.tl(tms)) {
                 ClauseTree::Clause_split(@list.List([filtered_waterfall(heuristics, warehouse_1.prepend((tmi_1.0, it)), @lib.hd(tms))]), f)
               } else {
-                proof_print_string((Int64::to_string(Int::to_int64(@lib.length(tms))) + " new clauses"), ())
+                proof_print_string((Int64::to_string(Int::to_int64(tms.length())) + " new clauses"), ())
                 proof_print_newline(())
                 ClauseTree::Clause_split((fn(x52 : @list.List[(@kernel.Term, Bool)]) -> @list.List[ClauseTree] raise {
                   dec_print_depth(((x51 : @list.List[(@kernel.Term, Bool)]) => x51.map(fn(x50 : (@kernel.Term, Bool)) -> ClauseTree raise {
@@ -428,7 +428,7 @@ pub fn fringe_of_clause_tree(x54 : ClauseTree) -> @list.List[(@kernel.Term, Bool
   match tree {
     ClauseTree::Clause(tmi) => @list.List([tmi])
     ClauseTree::Clause_proved(_) => @list.List([])
-    ClauseTree::Clause_split(trees, _) => @lib.flat(trees.map(fringe_of_clause_tree))
+    ClauseTree::Clause_split(trees, _) => trees.map(fringe_of_clause_tree).flatten()
   }
 }
 
@@ -549,7 +549,7 @@ pub fn inst_of(x67 : @kernel.Term, x68 : @kernel.Term) -> ((@kernel.Thm) -> @ker
   let patt = x68
   try {
     let (_, tm_bind, ty_bind) = @drule.term_match(@list.List([]), patt, tm)
-    let (insts, vars) = @lib.list_split(tm_bind)
+    let (insts, vars) = tm_bind.unzip()
     let f : (@kernel.Thm) -> @kernel.Thm raise = fn(x75 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x72 : @kernel.Thm) -> @kernel.Thm raise {
         ((x70 : @kernel.Thm) => @bool.specl(insts, x70))(((x71 : @kernel.Thm) => @bool.genl(vars, x71))(x72))
@@ -632,7 +632,7 @@ pub fn insert_into_inst_trees(x80 : (@kernel.Term, Int64, (@kernel.Thm) -> @kern
   let (not_instl_1, instl_1) = instances_l((tm_1, n_1), insts_1)
   if @list.List::is_empty(instl_1) {
     try {
-      let t91 = @lib.list_split(insts_1)
+      let t91 = insts_1.unzip()
       (fn(x88 : (@list.List[InstTree], @list.List[(@kernel.Thm) -> @kernel.Thm raise])) -> @list.List[(InstTree, (@kernel.Thm) -> @kernel.Thm raise)] raise {
         @support.lcombinep(x88.0, x88.1)
       })(((x90 : (@list.List[InstTree], @list.List[(@kernel.Thm) -> @kernel.Thm raise])) => @support.hashi((x89 : @list.List[InstTree]) => insert_into_inst_trees_p_l((tm_1, n_1), x89), x90))(t91))
@@ -740,10 +740,10 @@ pub fn prove_inst_tree(x99 : InstTree, x100 : @kernel.Thm) -> @list.List[(@kerne
     }
     InstTree::Insts((tm_1, n_1, insts)) => {
       if fproves(th, tm_1) {
-        @lib.flat(insts.map(fn(x101 : (InstTree, (@kernel.Thm) -> @kernel.Thm raise)) -> @list.List[(@kernel.Thm, Int64)] raise {
+        insts.map(fn(x101 : (InstTree, (@kernel.Thm) -> @kernel.Thm raise)) -> @list.List[(@kernel.Thm, Int64)] raise {
           let (tr, f) = x101
           prove_inst_tree(tr, f(th))
-        })).prepend((th, n_1))
+        }).flatten().prepend((th, n_1))
       } else {
         raise Failure("prove_inst_tree")
       }
@@ -757,7 +757,7 @@ pub fn prove_inst_trees(x102 : @list.List[InstTree], x103 : @list.List[@kernel.T
   let trees = x102
   let ths = x103
   try {
-    @support.sort_on_snd(@lib.flat(@support.lcombinep(trees, ths).map((x105 : (InstTree, @kernel.Thm)) => @lib.uncurry(prove_inst_tree, x105)))).map(fn(x104 : (@kernel.Thm, Int64)) -> @kernel.Thm {
+    @support.sort_on_snd(@support.lcombinep(trees, ths).map((x105 : (InstTree, @kernel.Thm)) => @lib.uncurry(prove_inst_tree, x105)).flatten()).map(fn(x104 : (@kernel.Thm, Int64)) -> @kernel.Thm {
       x104.0
     })
   } catch {
@@ -834,7 +834,7 @@ pub fn filtered_waterfall_v1(x116 : @list.List[((@kernel.Term, Bool)) -> (@list.
       } else {
         warehouse
       }
-      if (heurn > Int::to_int64(@lib.length(heuristics))) {
+      if (heurn > Int::to_int64(heuristics.length())) {
         @lib.warn(true, "Induction loop detected.")
         raise Failure("cannot prove")
       } else {
@@ -852,7 +852,7 @@ pub fn filtered_waterfall_v1(x116 : @list.List[((@kernel.Term, Bool)) -> (@list.
       let _ = proof_print_newline(())
       let (tmil, proof) = induction((tm_1, false))
       let t125 = inc_print_depth(tmil)
-      let t123 = warehouse_1.prepend((tm_1, (Int::to_int64(@lib.length(heuristics)) + 1L)))
+      let t123 = warehouse_1.prepend((tm_1, (Int::to_int64(heuristics.length()) + 1L)))
       dec_print_depth(proof(t125.map((x124 : (@kernel.Term, Bool)) => filtered_waterfall_v1(heuristics, induction, t123, x124))))
     }
   }
@@ -870,7 +870,7 @@ pub fn filtered_waterfall_v1(x116 : @list.List[((@kernel.Term, Bool)) -> (@list.
 pub fn conjuncts_heuristic(x127 : @kernel.Term, x128 : Bool) -> ((@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise)) raise {
   let (tm, _ as i) = (x127, x128)
   let tms = @support.conj_list(tm)
-  if (Int::to_int64(@lib.length(tms)) == 1L) {
+  if (Int::to_int64(tms.length()) == 1L) {
     raise Failure("conjuncts_heuristic")
   } else {
     (tms.map(fn(x129 : @kernel.Term) -> (@kernel.Term, Bool) {
@@ -920,9 +920,9 @@ pub fn clausal_form_heuristic(x136 : @kernel.Term, x137 : Bool) -> ((@list.List[
     }
     let is_clause : (@kernel.Term) -> Bool raise = fn(x140 : @kernel.Term) -> Bool raise {
       let tm_3 = x140
-      @lib.forall(is_literal, @support.disj_list(tm_3))
+      @support.disj_list(tm_3).all(is_literal)
     }
-    if (@lib.forall(is_clause, @support.conj_list(tm)) && (!@basics.free_in(@term_syntax.parse_term("true"), tm) && !@basics.free_in(@term_syntax.parse_term("false"), tm))) {
+    if (@support.conj_list(tm).all(is_clause) && (!@basics.free_in(@term_syntax.parse_term("true"), tm) && !@basics.free_in(@term_syntax.parse_term("false"), tm))) {
       if @basics.is_conj(tm) {
         let tms_1 = @support.conj_list(tm)
         proof_print_string_l(result_string_l(tms_1), ())
@@ -962,7 +962,7 @@ pub fn clausal_form_heuristic(x136 : @kernel.Term, x137 : Bool) -> ((@list.List[
 ///|
 fn[TA] result_string_l(x141 : @list.List[TA]) -> String {
   let tms = x141
-  let s = Int::to_int64(@lib.length(tms))
+  let s = Int::to_int64(tms.length())
   let plural = if (s == 1L) {
     ""
   } else {
@@ -1017,8 +1017,8 @@ pub fn setify_heuristic(x160 : @kernel.Term, x161 : Bool) -> ((@list.List[(@kern
       let tms = @support.disj_list(tm)
       let tms_p = @lib.setify(tms)
       let tm_p = @bool.list_mk_disj(tms_p)
-      let t162 = Int::to_int64(@lib.length(tms_p))
-      if (Int::to_int64(@lib.length(tms)) == t162) {
+      let t162 = Int::to_int64(tms_p.length())
+      if (Int::to_int64(tms.length()) == t162) {
         raise Failure("")
       } else {
         let th = @class.taut(@bool.mk_imp(tm_p, tm))

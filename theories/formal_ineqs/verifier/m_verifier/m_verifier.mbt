@@ -2606,7 +2606,7 @@ pub fn m_verify_raw(x1261 : (Int64, Int64), x1262 : Int64, x1263 : Int64, x1264 
     let th0 = x1269
     let acc = x1270
     match sub_ths {
-      Empty => @lib.rev(acc)
+      Empty => acc.rev()
       More(th, tail=ths) => {
         let th_p = eval_subset_trans(th)(th0)
         apply_trans(ths, th_p, acc.prepend(th_p))
@@ -2618,7 +2618,7 @@ pub fn m_verify_raw(x1261 : (Int64, Int64), x1262 : Int64, x1263 : Int64, x1264 
     let th0_1 = x1272
     let acc_1 = x1273
     match mono {
-      Empty => @lib.rev(acc_1)
+      Empty => acc_1.rev()
       More(m, tail=ms) => {
         let t1274 = m.decr_flag
         let (j, flag) = (m.variable, t1274)
@@ -2814,13 +2814,13 @@ fn verify_mono_l(k : Ref[Int64], r_size : Int64, kk : Ref[Int64], r_size2 : Doub
   let sub_ths_1 = apply_trans(@lib.butlast(domain_ths).map(fn(x1302 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
     x1302.1
   }).prepend(sub_th0), sub_th0, @list.List([]))
-  let th_1 = @lib.rev_itlist(fn(x1303 : ((@certificate.MonoStatus, @kernel.Thm), @kernel.Thm), x1304 : @kernel.Thm) -> @kernel.Thm raise {
+  let th_1 = @lib.zip(@lib.zip(mono_2, mono_ths), sub_ths_1).rev().fold(init=pass_th0, fn(x1304 : @kernel.Thm, x1303 : ((@certificate.MonoStatus, @kernel.Thm), @kernel.Thm)) -> @kernel.Thm raise {
     let ((m_4, mono_th), sub_th) = x1303
     let pass_th_1 = x1304
     let t1305 = m_4.decr_flag
     let (j_1, flag_1) = (m_4.variable, t1305)
     m_mono_pass_gen(n, j_1, flag_1, diff2_th_1, mono_th, sub_th, pass_th_1)
-  }, @lib.rev(@lib.zip(@lib.zip(mono_2, mono_ths), sub_ths_1)), pass_th0)
+  })
   if !@list.List::is_empty(@kernel.hyp(th_1)) {
     raise Failure(("hyp <> []: " + @printer.string_of_thm(th_1)))
   } else {
@@ -2849,7 +2849,7 @@ pub fn m_verify_list(x1312 : Int64, x1313 : Int64, x1314 : @m_verifier_build.Ver
   let certificate_list = x1315
   let xx = x1316
   let zz = x1317
-  let domain_hash = Map([], capacity=(if (@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L))) > 0 { @lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)) } else { 0 }))
+  let domain_hash = Map([], capacity=(if (@lib.int64_to_int((Int::to_int64(certificate_list.length()) * 10L))) > 0 { @lib.int64_to_int((Int::to_int64(certificate_list.length()) * 10L)) } else { 0 }))
   let (mem, find, add) = (fn(x1318 : String) -> Bool {
     domain_hash.contains(x1318)
   }, fn(x1319 : String) -> @kernel.Thm raise {
@@ -2906,7 +2906,7 @@ pub fn m_verify_list(x1312 : Int64, x1313 : Int64, x1314 : @m_verifier_build.Ver
     }
   }
   let domain_th0 = @m_taylor.mk_m_center_domain(n, pp, xx, zz)
-  let size = Int::to_int64(@lib.length(certificate_list))
+  let size = Int::to_int64(certificate_list.length())
   let k = Ref::{ val: 0L }
   let kk = Ref::{ val: 0L }
   let total_size = @lib.end_itlist(fn(x1331 : Int64, x1332 : Int64) -> Int64 raise {
@@ -2979,7 +2979,7 @@ pub fn m_p_verify_raw(x1339 : (Int64, Int64), x1340 : Int64, x1341 : Int64, x134
     let th0 = x1347
     let acc = x1348
     match sub_ths {
-      Empty => @lib.rev(acc)
+      Empty => acc.rev()
       More(th, tail=ths) => {
         let th_p = eval_subset_trans(th)(th0)
         apply_trans(ths, th_p, acc.prepend(th_p))
@@ -2991,7 +2991,7 @@ pub fn m_p_verify_raw(x1339 : (Int64, Int64), x1340 : Int64, x1341 : Int64, x134
     let th0_1 = x1350
     let acc_1 = x1351
     match mono {
-      Empty => @lib.rev(acc_1)
+      Empty => acc_1.rev()
       More(m, tail=ms) => {
         let t1352 = m.decr_flag
         let (j, flag) = (m.variable, t1352)
@@ -3201,13 +3201,13 @@ fn verify_mono_l_1(k : Ref[Int64], kk : Ref[Int64], r_size : Int64, r_size2 : Do
   let sub_ths_1 = apply_trans(@lib.butlast(domain_ths).map(fn(x1391 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
     x1391.1
   }).prepend(sub_th0), sub_th0, @list.List([]))
-  let th_1 = @lib.rev_itlist(fn(x1392 : ((@certificate.MonoStatus, @kernel.Thm), @kernel.Thm), x1393 : @kernel.Thm) -> @kernel.Thm raise {
+  let th_1 = @lib.zip(@lib.zip(mono_2, mono_ths), sub_ths_1).rev().fold(init=pass_th0, fn(x1393 : @kernel.Thm, x1392 : ((@certificate.MonoStatus, @kernel.Thm), @kernel.Thm)) -> @kernel.Thm raise {
     let ((m_4, mono_th), sub_th) = x1392
     let pass_th_1 = x1393
     let t1394 = m_4.decr_flag
     let (j_1, flag_1) = (m_4.variable, t1394)
     m_mono_pass_gen(n, j_1, flag_1, diff2_th_1, mono_th, sub_th, pass_th_1)
-  }, @lib.rev(@lib.zip(@lib.zip(mono_2, mono_ths), sub_ths_1)), pass_th0)
+  })
   if !@list.List::is_empty(@kernel.hyp(th_1)) {
     raise Failure(("hyp <> []: " + @printer.string_of_thm(th_1)))
   } else {
@@ -3236,7 +3236,7 @@ pub fn m_p_verify_list(x1401 : Int64, x1402 : Int64, x1403 : @m_verifier_build.V
   let certificate_list = x1404
   let xx = x1405
   let zz = x1406
-  let domain_hash = Map([], capacity=(if (@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L))) > 0 { @lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)) } else { 0 }))
+  let domain_hash = Map([], capacity=(if (@lib.int64_to_int((Int::to_int64(certificate_list.length()) * 10L))) > 0 { @lib.int64_to_int((Int::to_int64(certificate_list.length()) * 10L)) } else { 0 }))
   let (mem, find, add) = (fn(x1407 : String) -> Bool {
     domain_hash.contains(x1407)
   }, fn(x1408 : String) -> @kernel.Thm raise {
@@ -3293,7 +3293,7 @@ pub fn m_p_verify_list(x1401 : Int64, x1402 : Int64, x1403 : @m_verifier_build.V
     }
   }
   let domain_th0 = @m_taylor.mk_m_center_domain(n, p_split, xx, zz)
-  let size = Int::to_int64(@lib.length(certificate_list))
+  let size = Int::to_int64(certificate_list.length())
   let k = Ref::{ val: 0L }
   let kk = Ref::{ val: 0L }
   let total_size = @lib.end_itlist(fn(x1420 : Int64, x1421 : Int64) -> Int64 raise {

@@ -1540,8 +1540,7 @@ fn step_31() -> Unit raise {
               ) -> Int64 {
                 let v = x191
                 let t194 = Int::to_int64(
-                  @lib.length(
-                    @lib.filter(
+                  @lib.filter(
                       fn(
                         x193 : (
                           @lib.Func[@kernel.Term, @num.Num],
@@ -1555,12 +1554,10 @@ fn step_31() -> Unit raise {
                         )
                       },
                       ineqs,
-                    ),
-                  ),
+                    ).length(),
                 )
                 (Int::to_int64(
-                    @lib.length(
-                      @lib.filter(
+                    @lib.filter(
                         fn(
                           x192 : (
                             @lib.Func[@kernel.Term, @num.Num],
@@ -1574,8 +1571,7 @@ fn step_31() -> Unit raise {
                           )
                         },
                         ineqs,
-                      ),
-                    ),
+                      ).length(),
                   ) * t194)
               }
               let v_2 = @lib.hd(
@@ -1957,7 +1953,7 @@ fn step_31() -> Unit raise {
         (p_2, Positivstellensatz::Axiom_eq(n))
       },
       eq,
-      @lib.range(0L, (Int::to_int64(@lib.length(eq)) - 1L)),
+      @lib.range(0L, (Int::to_int64(eq.length()) - 1L)),
     )
     let les_2 = @lib.map2(
       fn(
@@ -1969,7 +1965,7 @@ fn step_31() -> Unit raise {
         (p_3, Positivstellensatz::Axiom_le(n_1))
       },
       le,
-      @lib.range(0L, (Int::to_int64(@lib.length(le)) - 1L)),
+      @lib.range(0L, (Int::to_int64(le.length()) - 1L)),
     )
     let lts_2 = @lib.map2(
       fn(
@@ -1981,7 +1977,7 @@ fn step_31() -> Unit raise {
         (p_4, Positivstellensatz::Axiom_lt(n_2))
       },
       lt,
-      @lib.range(0L, (Int::to_int64(@lib.length(lt)) - 1L)),
+      @lib.range(0L, (Int::to_int64(lt.length()) - 1L)),
     )
     linear_eqs(eqs_1, les_2, lts_2)
   }

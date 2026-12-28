@@ -280,11 +280,11 @@ pub fn get_results0(x32 : @list.List[(String, Int64)], x33 : ResultTree, x34 : @
             "mr"
           }, t40)
         }
-        let path_p = @lib.rev_itlist(fn(x41 : MonoStatus, x42 : @list.List[(String, Int64)]) -> @list.List[(String, Int64)] raise {
+        let path_p = mono.fold(init=path_1, fn(x42 : @list.List[(String, Int64)], x41 : MonoStatus) -> @list.List[(String, Int64)] raise {
           let m_1 = x41
           let l = x42
           l.prepend(get_m(m_1))
-        }, mono, path_1)
+        })
         let (flag, acc_p, tree) = get_rec(path_p, r1, acc_1)
         if flag {
           (true, acc_p, dummy_tree)
@@ -302,7 +302,7 @@ pub fn get_results0(x32 : @list.List[(String, Int64)], x33 : ResultTree, x34 : @
         let (p1, p2) = (path_1.prepend((s1, (j + 1L))), t43)
         let (flag1, acc1, tree1) = get_rec(p1, r1_1, acc_1)
         let (flag2, acc_p_1, tree2) = get_rec(p2, r2, acc1)
-        let n = (Int::to_int64(@lib.length(acc_p_1)) + 1L)
+        let n = (Int::to_int64(acc_p_1.length()) + 1L)
         if flag1 {
           if flag2 {
             (true, acc_p_1, dummy_tree)
@@ -311,7 +311,7 @@ pub fn get_results0(x32 : @list.List[(String, Int64)], x33 : ResultTree, x34 : @
               (false, acc_p_1, ResultTree::Result_glue((j, convex_flag, r1_1, tree2)))
             } else {
               let t44 = ResultTree::Result_glue((j, convex_flag, ResultTree::Result_pass_ref(n), tree2))
-              (false, acc_p_1.concat(@list.List([(@lib.rev(p1), r1_1)])), t44)
+              (false, acc_p_1.concat(@list.List([(p1.rev(), r1_1)])), t44)
             }
           }
         } else {
@@ -320,7 +320,7 @@ pub fn get_results0(x32 : @list.List[(String, Int64)], x33 : ResultTree, x34 : @
               (false, acc_p_1, ResultTree::Result_glue((j, convex_flag, tree1, r2)))
             } else {
               let t45 = ResultTree::Result_glue((j, convex_flag, tree1, ResultTree::Result_pass_ref(n)))
-              (false, acc_p_1.concat(@list.List([(@lib.rev(p2), r2)])), t45)
+              (false, acc_p_1.concat(@list.List([(p2.rev(), r2)])), t45)
             }
           } else {
             (false, acc_p_1, ResultTree::Result_glue((j, convex_flag, tree1, tree2)))
@@ -353,7 +353,7 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
   })
   let get_domain : (@list.List[(String, Int64)]) -> (@list.List[Double], @list.List[Double]) raise = fn(x53 : @list.List[(String, Int64)]) -> (@list.List[Double], @list.List[Double]) raise {
     let path = x53
-    let n = Int::to_int64(@lib.length(x))
+    let n = Int::to_int64(x.length())
     fn rec_domain(x55 : (@list.List[Double], @list.List[Double]), x56 : @list.List[(String, Int64)], x57 : String) -> ((@list.List[Double], @list.List[Double])) raise {
       let (x_1, z_1) = x55
       let path_1 = x56
@@ -436,7 +436,7 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
         let domains = x79
         fn(x80 : ResultTree) -> ResultTree raise {
           let r_1 = x80
-          let domains_i = @lib.zip(domains, @lib.range(1L, Int::to_int64(@lib.length(domains))))
+          let domains_i = @lib.zip(domains, @lib.range(1L, Int::to_int64(domains.length())))
           let find_domain : (@list.List[Double]) -> ((@list.List[Double]) -> ((@list.List[Double], @list.List[Double]), Int64) raise) raise = fn(x81 : @list.List[Double]) -> ((@list.List[Double]) -> ((@list.List[Double], @list.List[Double]), Int64) raise) {
             let x_p_1 = x81
             fn(x82 : @list.List[Double]) -> ((@list.List[Double], @list.List[Double]), Int64) raise {
@@ -466,11 +466,11 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
             let r_2 = x87
             match r_2 {
               ResultTree::Result_mono(mono, r1) => {
-                let path_p = @lib.rev_itlist(fn(x88 : MonoStatus, x89 : @list.List[(String, Int64)]) -> @list.List[(String, Int64)] raise {
+                let path_p = mono.fold(init=path_2, fn(x89 : @list.List[(String, Int64)], x88 : MonoStatus) -> @list.List[(String, Int64)] raise {
                   let m_1 = x88
                   let l = x89
                   l.prepend(get_m(m_1))
-                }, mono, path_2)
+                })
                 ResultTree::Result_mono(mono, rec_transform(path_p, r1))
               }
               ResultTree::Result_glue((j_2, convex_flag, r1_1, r2)) => {
@@ -486,7 +486,7 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
                 ResultTree::Result_glue((j_2, convex_flag, t1, t2))
               }
               ResultTree::Result_pass_mono(m_2) => {
-                let path_p_1 = @lib.rev(path_2.prepend(get_m(m_2)))
+                let path_p_1 = path_2.prepend(get_m(m_2)).rev()
                 let (x_p_2, z_p_2) = get_domain(path_p_1)
                 let (_, i_3) = find_domain(x_p_2)(z_p_2)
                 if (i_3 >= 0L) {

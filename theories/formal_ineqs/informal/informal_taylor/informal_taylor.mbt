@@ -186,11 +186,11 @@ pub fn eval_m_taylor(x38 : Int64, x39 : @kernel.Term, x40 : @list.List[@kernel.T
     })(@kernel.dest_abs(x47))
   }
   let f = build(f_tm)
-  let n = Int::to_int64(@lib.length(partials))
+  let n = Int::to_int64(partials.length())
   let _ = @lib.map2(fn(x48 : Int64, x49 : @list.List[@kernel.Thm]) -> Unit raise {
     let i = x48
     let list = x49
-    if (Int::to_int64(@lib.length(list)) != i) {
+    if (Int::to_int64(list.length()) != i) {
       raise Failure("eval_m_taylor: incorrect partials2")
     } else {
       ()
@@ -203,7 +203,7 @@ pub fn eval_m_taylor(x38 : Int64, x39 : @kernel.Term, x40 : @list.List[@kernel.T
       @kernel.concl(x51)
     })(x52))
   })
-  let d2fs = @lib.flat(partials2).map(fn(x55 : @kernel.Thm) -> @informal_eval_interval.IntervalFun raise {
+  let d2fs = partials2.flatten().map(fn(x55 : @kernel.Thm) -> @informal_eval_interval.IntervalFun raise {
     (fn(x53 : @kernel.Term) -> @informal_eval_interval.IntervalFun raise {
       build(@kernel.rand(x53))
     })((fn(x54 : @kernel.Thm) -> @kernel.Term {

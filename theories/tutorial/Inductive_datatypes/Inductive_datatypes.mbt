@@ -116,7 +116,7 @@ fn step_8() -> Unit raise {
   thm_store.set("ON_CLAUSES", @tactics.prove(@bool.list_mk_conj(@lib.allpairs(fn(x8 : Int64, x9 : Int64) -> @kernel.Term raise {
     let i = x8
     let j = x9
-    let t12 = if @lib.mem((i, j), fano_incidence()) {
+    let t12 = if fano_incidence().contains((i, j)) {
       @term_syntax.parse_term("true")
     } else {
       @term_syntax.parse_term("false")

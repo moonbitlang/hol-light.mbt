@@ -16,7 +16,7 @@ pub fn recursive_calls(x1 : String, x2 : @kernel.Term) -> @list.List[@kernel.Ter
       @list.List([tm])
     } else {
       @lib.itlist(fn(x3 : @list.List[@kernel.Term], x4 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
-        @lib.list_append(x3, x4)
+        x3.concat(x4)
       }, args.map((x5 : @kernel.Term) => recursive_calls(name, x5)), @list.List([]))
     }
   } catch {
@@ -89,11 +89,11 @@ pub fn is_explicit_value(x15 : @kernel.Term) -> Bool raise {
     } else {
       let (f, args) = @basics.strip_comb(tm_1)
       ((try {
-        @lib.mem(@kernel.dest_const(f).0, constructors)
+        constructors.contains(@kernel.dest_const(f).0)
       } catch {
         Failure(_) => false
         e => raise e
-      }) && @lib.forall((x19 : @kernel.Term) => is_explicit_value_p(constructors, x19), args))
+      }) && args.all((x19 : @kernel.Term) => is_explicit_value_p(constructors, x19)))
     })))
   }
   is_explicit_value_p(@shells.all_constructors(()), tm)
@@ -108,8 +108,8 @@ pub fn more_explicit_values(x20 : @kernel.Term, x21 : @kernel.Term) -> Bool rais
     let (f1, args1) = @basics.strip_comb(old_call)
     let (f2, args2) = @basics.strip_comb(new_call)
     if (f1 == f2) {
-      let n1 = Int::to_int64(@lib.length(@lib.filter(is_explicit_value, args1)))
-      let n2 = Int::to_int64(@lib.length(@lib.filter(is_explicit_value, args2)))
+      let n1 = Int::to_int64(@lib.filter(is_explicit_value, args1).length())
+      let n2 = Int::to_int64(@lib.filter(is_explicit_value, args2).length())
       (n2 > n1)
     } else {
       raise Failure("")

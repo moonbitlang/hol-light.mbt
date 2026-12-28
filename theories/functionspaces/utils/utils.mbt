@@ -74,13 +74,13 @@ pub fn hint_exists_tac(x3 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -
         (fn(x12 : @list.List[@kernel.Term]) -> Bool raise {
           (fn(x7 : Bool) -> Bool {
             !x7
-          })(((x11 : @list.List[@kernel.Term]) => @lib.exists(fn(x10 : @kernel.Term) -> Bool raise {
+          })(((x11 : @list.List[@kernel.Term]) => x11.any(fn(x10 : @kernel.Term) -> Bool raise {
             (fn(x8 : @kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) {
               fn(x9 : @list.List[@kernel.Term]) -> Bool {
-                @lib.mem(x8, x9)
+                x9.contains(x8)
               }
             })(x10)(vs)
-          }, x11))(x12))
+          }))(x12))
         })((fn(x13 : @kernel.Term) -> @list.List[@kernel.Term] {
           @kernel.frees(x13)
         })(x14))
@@ -339,19 +339,19 @@ fn[TD] tl_l(x72 : @list.List[TD]) -> @list.List[TD] {
 fn[TA : Compare] simp_horn_conv_rec_l(x73 : @list.List[(@list.List[TA], @list.List[TA])]) -> @list.List[(@list.List[TA], @list.List[TA])] raise {
   let l = x73
   let fixpoint = Ref::{ val: true }
-  let l_p = @lib.rev_itlist(fn(x74 : (@list.List[TA], @list.List[TA]), x75 : (@list.List[(@list.List[TA], @list.List[TA])], @list.List[(@list.List[TA], @list.List[TA])])) -> (@list.List[(@list.List[TA], @list.List[TA])], @list.List[(@list.List[TA], @list.List[TA])]) raise {
+  let l_p = l.fold(init=(@list.List([]), tl_l(l)), fn(x75 : (@list.List[(@list.List[TA], @list.List[TA])], @list.List[(@list.List[TA], @list.List[TA])]), x74 : (@list.List[TA], @list.List[TA])) -> (@list.List[(@list.List[TA], @list.List[TA])], @list.List[(@list.List[TA], @list.List[TA])]) raise {
     let (hs, cs) = x74
     let (dones, todos) = x75
-    let facts = @lib.flat(@lib.mapfilter(fn(x76 : (@list.List[TA], @list.List[TA])) -> @list.List[TA] raise {
+    let facts = @lib.mapfilter(fn(x76 : (@list.List[TA], @list.List[TA])) -> @list.List[TA] raise {
       fact_l(x76.0, x76.1)
-    }, dones.concat(todos)))
+    }, dones.concat(todos)).flatten()
     let f : (@list.List[TA]) -> @list.List[TA] raise = (x82 : @list.List[TA]) => @lib.filter(fn(x81 : TA) -> Bool raise {
       (fn(x77 : Bool) -> Bool {
         !x77
       })((fn(x80 : TA) -> Bool raise {
         (fn(x78 : TA) -> ((@list.List[TA]) -> Bool raise) {
           fn(x79 : @list.List[TA]) -> Bool {
-            @lib.mem(x78, x79)
+            x79.contains(x78)
           }
         })(x80)(facts)
       })(x81))
@@ -363,7 +363,7 @@ fn[TA : Compare] simp_horn_conv_rec_l(x73 : @list.List[(@list.List[TA], @list.Li
       })((fn(x86 : TA) -> Bool raise {
         (fn(x84 : TA) -> ((@list.List[TA]) -> Bool raise) {
           fn(x85 : @list.List[TA]) -> Bool {
-            @lib.mem(x84, x85)
+            x85.contains(x84)
           }
         })(x86)(hs_p)
       })(x87))
@@ -381,7 +381,7 @@ fn[TA : Compare] simp_horn_conv_rec_l(x73 : @list.List[(@list.List[TA], @list.Li
     } else {
       (dones.prepend((hs_p, cs_p)), tl_l(todos))
     }
-  }, l, (@list.List([]), tl_l(l)))
+  })
   if fixpoint.val {
     l
   } else {
@@ -512,9 +512,9 @@ fn step_12() -> Unit {
           _ => {
             let body = match premisses {
               Empty => t
-              More(_, tail=_) => @bool.mk_imp(@bool.list_mk_conj(@lib.rev(premisses)), t)
+              More(_, tail=_) => @bool.mk_imp(@bool.list_mk_conj(premisses.rev()), t)
             }
-            @bool.list_mk_forall(@lib.rev(vars), body)
+            @bool.list_mk_forall(vars.rev(), body)
           }
         }
       }

@@ -1482,13 +1482,13 @@ fn step_155() -> Unit raise {
     let ths = cjs.map(complex_ring)
     let t207 = @lib.end_itlist(@bool.conj, ths)
     let th2 = @kernel.eq_mp(@equal.sym(th1), t207)
-    @lib.rev_itlist(fn(x210 : @kernel.Thm, x211 : @kernel.Thm) -> @kernel.Thm raise {
+    hyps.fold(init=th2, fn(x211 : @kernel.Thm, x210 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x208 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
         fn(x209 : @kernel.Thm) -> @kernel.Thm raise {
           @bool.mp(x208, x209)
         }
       })(x211)(x210)
-    }, hyps, th2)
+    })
   }
   complex_field_c.set(fn(x212 : @kernel.Term) -> @kernel.Thm raise {
     let tm_2 = x212

@@ -119,12 +119,9 @@ pub fn prioritize_overload(ty : HolType) -> Unit raise {
         (e : (String, (String, HolType))) => {
           let (s1, (_, t)) = e
           s1 == s &&
-          @lib.mem(
-            ty,
-            @basics.type_match(gty, t, @list.List([])).map((
-              p : (HolType, HolType),
-            ) => p.0),
-          )
+          @basics.type_match(gty, t, @list.List([]))
+          .map((p : (HolType, HolType)) => p.0)
+          .contains(ty)
         },
         @printer.the_interface.val,
       ),
@@ -338,7 +335,7 @@ fn free_stvs(ty : Pretype) -> List[Int64] {
     match ty {
       Stv(n) => @list.singleton(n)
       Utv(_) => @list.List([])
-      Ptycon(_, args) => @lib.flat(args.map(go))
+      Ptycon(_, args) => args.map(go).flatten()
     }
   }
 
@@ -351,7 +348,7 @@ fn string_of_pretype(stvs : List[Int64], ty : Pretype) -> String raise {
     match ty {
       Stv(n) =>
         @kernel.mk_vartype(
-          if @lib.mem(n, stvs) {
+          if stvs.contains(n) {
             "?" + n.to_string()
           } else {
             "_"
@@ -434,7 +431,7 @@ fn istrivial(err : TyError, env : Env, x : Int64, ty : Pretype) -> Bool raise {
       y == x ||
       (@lib.defined(env, y) && istrivial(err, env, x, @lib.apply(env, y)))
     Ptycon(_, args) =>
-      if @lib.exists(a => istrivial(err, env, x, a), args) {
+      if args.any(a => istrivial(err, env, x, a)) {
         raise Failure(string_of_ty_error(env, err))
       } else {
         false
@@ -673,7 +670,7 @@ fn type_of_pretype_base(ty : Pretype) -> (HolType, Bool) raise {
     Stv(n) => (@kernel.mk_vartype("?" + n.to_string()), true)
     Utv(v) => (@kernel.mk_vartype(v), false)
     Ptycon(con, args) => {
-      let (args1, translated) = @lib.unzip(args.map(type_of_pretype_base))
+      let (args1, translated) = args.map(type_of_pretype_base).unzip()
       (@kernel.mk_type(con, args1), translated.any(b => b))
     }
   }

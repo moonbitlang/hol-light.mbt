@@ -220,10 +220,9 @@ pub fn valid(tac : Tactic) -> Tactic {
       @list.List([]),
     )
     if @basics.aconv(w1, w2) &&
-      @lib.forall(
-        t => @lib.exists(a => @basics.aconv(t, a), maxasms),
-        @lib.subtract(asl1, @list.singleton(valid_false_tm.get())),
-      ) {
+      @lib.subtract(asl1, @list.singleton(valid_false_tm.get())).all(t => {
+        maxasms.any(a => @basics.aconv(t, a))
+      }) {
       res
     } else {
       raise Failure("VALID: Invalid tactic")
@@ -657,13 +656,9 @@ pub fn hyp_tac(
   if !rest.is_empty() {
     raise Failure("Invalid using pattern")
   }
-  @lib.rev_itlist(
-    (s : String, k : (List[Thm]) -> Tactic raise) => {
-      (l1 : List[Thm]) => use_then(s, th => k(l1.prepend(th)))
-    },
-    l,
-    tac,
-  )
+  l.fold(init=tac, (k : (List[Thm]) -> Tactic raise, s : String) => {
+    (l1 : List[Thm]) => use_then(s, th => k(l1.prepend(th)))
+  })
 }
 
 // ---------------------------------------------------------------------------
@@ -1021,7 +1016,7 @@ pub fn x_gen_tac(x1 : Term) -> Tactic raise {
       asl,
       @kernel.frees(w),
     )
-    if @lib.mem(x1, avoids) {
+    if avoids.contains(x1) {
       raise Failure("X_GEN_TAC: invalid variable")
     }
     let afn = (th : Thm) => @equal.conv_rule(@equal.gen_alpha_conv(x), th)
@@ -1056,7 +1051,7 @@ pub fn x_choose_tac(x1 : Term, xth : Thm) -> Tactic raise {
       asl,
       @lib.union(@kernel.frees(w), @basics.thm_frees(xth)),
     )
-    if @lib.mem(x1, avoids) {
+    if avoids.contains(x1) {
       raise Failure("X_CHOOSE_TAC: invalid variable")
     }
     (
