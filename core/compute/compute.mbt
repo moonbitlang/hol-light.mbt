@@ -1158,14 +1158,13 @@ fn[TA] match_list(
   FixedArray[(@kernel.Term, Fterm[TA])?],
   @list.List[(@kernel.HolType, @kernel.HolType)],
 ) raise {
-  let bds = x127
-  let pats = x128
-  let args = x129
-  match (pats, args) {
-    (More(pat, tail=pats_1), More(arg, tail=args_1)) =>
-      match_list(match_solve(bds, pat, arg), pats_1, args_1)
-    (Empty, Empty) => bds
-    _ => raise Dead_code::Dead_code("match_list")
+  for bds = x127, pats = x128, args = x129 {
+    match (pats, args) {
+      (More(pat, tail=pats_1), More(arg, tail=args_1)) =>
+        continue match_solve(bds, pat, arg), pats_1, args_1
+      (Empty, Empty) => break bds
+      _ => raise Dead_code::Dead_code("match_list")
+    }
   }
 }
 
@@ -1217,19 +1216,19 @@ fn[TA] try_rwn(
 ) -> ((@list.List[Rewrite]) -> RuleInst[TA] raise) {
   let ibds = x134
   let lt = x135
-  fn try_rec(x137 : @list.List[Rewrite]) -> RuleInst[TA] raise {
-    match x137 {
-      Empty => raise No_match::No_match
-      More(Rewrite::Rw({ lhs, npv, .. }) as rw, tail=rwn) => {
-        let env = @lib.array_make(npv, None)
-        RuleInst::{ rule: rw, inst: match_list((env, ibds), lhs, lt), } catch {
-          No_match::No_match => try_rec(rwn)
-          e => raise e
-        }
+  fn(x137 : @list.List[Rewrite]) -> RuleInst[TA] raise {
+    for cur = x137; cur is More(Rewrite::Rw({ lhs, npv, .. }) as rw, tail=rwn); {
+      let env = @lib.array_make(npv, None)
+      try RuleInst::{ rule: rw, inst: match_list((env, ibds), lhs, lt), } catch {
+        No_match::No_match => continue rwn
+        e => raise e
+      } noraise {
+        res => break res
       }
+    } nobreak {
+      raise No_match::No_match
     }
   }
-  try_rec
 }
 
 ///|
@@ -1359,64 +1358,48 @@ fn stoppers() -> Ref[((@kernel.Term) -> Bool raise)?] {
 pub fn reduce_cst(
   x148 : (@kernel.Thm, CstRec[Db]),
 ) -> (Bool, (@kernel.Thm, Fterm[Db])) raise {
-  match x148 {
-    (
-      th,
+  let th = x148.0
+  for cst = x148.1 {
+    match cst {
       {
         head,
         args,
         rws: Db::Try({ hcst, rws: Action::Rewrite(rls), tail }),
-        skip
-      },
-    ) =>
-      try {
-        match
-          (match stoppers().val {
-            None => ()
-            Some(p) => if p(head) { raise No_match::No_match } else { () }
-          }) {
-          _ => {
-            let (_, _, tytheta) = @drule.term_match(@list.List([]), hcst, head) catch {
-              _ => raise No_match::No_match
-            }
-            let rule_inst = try_rwn(tytheta, args)(rls)
-            let mon = match monitoring().val {
-              None => false
-              Some(f) => f(head)
-            }
-            let insted = inst_rw(th, mon, rule_inst)
-            (true, insted)
+        skip,
+      } =>
+        try {
+          if stoppers().val is Some(p) && p(head) {
+            raise No_match::No_match
           }
+          let (_, _, tytheta) = @drule.term_match(@list.List([]), hcst, head) catch {
+            _ => raise No_match::No_match
+          }
+          let rule_inst = try_rwn(tytheta, args)(rls)
+          let mon = match monitoring().val {
+            None => false
+            Some(f) => f(head)
+          }
+          let insted = inst_rw(th, mon, rule_inst)
+          break (true, insted)
+        } catch {
+          No_match::No_match =>
+            continue CstRec::{ head, args, rws: tail, skip, }
+          e => raise e
         }
-      } catch {
-        No_match::No_match =>
-          reduce_cst((th, CstRec::{ head, args, rws: tail, skip, }))
-        e => raise e
-      }
-    (
-      th_1,
       {
-        head: head_1,
-        args: args_1,
-        rws: Db::Try(
-          { hcst: _, rws: Action::Conv(fconv), tail: tail_1 }
-        ),
-        skip: skip_1
-      },
-    ) =>
-      try {
-        let (thm, ft) = fconv(rhs_concl(th_1))
-        (true, (trans_thm(th_1)(thm), ft))
-      } catch {
-        _ =>
-          reduce_cst(
-            (
-              th_1,
-              CstRec::{ head: head_1, args: args_1, rws: tail_1, skip: skip_1, },
-            ),
-          )
-      }
-    (th_2, cst) => (false, (th_2, Fterm::Const(cst)))
+        head,
+        args,
+        rws: Db::Try({ hcst: _, rws: Action::Conv(fconv), tail }),
+        skip,
+      } =>
+        try {
+          let (thm, ft) = fconv(rhs_concl(th))
+          break (true, (trans_thm(th)(thm), ft))
+        } catch {
+          _ => continue CstRec::{ head, args, rws: tail, skip, }
+        }
+      _ => break (false, (th, Fterm::Const(cst)))
+    }
   }
 }
 
@@ -1500,13 +1483,13 @@ fn[TA, TB, TC, TD, TE, TF] stack_out(
     ],
   ),
 ) -> TA raise {
-  match x149 {
-    (th, Stack::Ztop) => th
-    (th_1, Stack::Zrator((mka, (thb, _)), ctx)) =>
-      stack_out((mka(th_1)(thb), ctx))
-    (th_2, Stack::Zrand((mka_1, _, (tha, _)), ctx_1)) =>
-      stack_out((mka_1(tha)(th_2), ctx_1))
-    (th_3, Stack::Zabs(mkl, ctx_2)) => stack_out((mkl(th_3), ctx_2))
+  for th = x149.0, stk = x149.1 {
+    match stk {
+      Stack::Ztop => break th
+      Stack::Zrator((mka, (thb, _)), ctx) => continue mka(th)(thb), ctx
+      Stack::Zrand((mka_1, _, (tha, _)), ctx_1) => continue mka_1(tha)(th), ctx_1
+      Stack::Zabs(mkl, ctx_2) => continue mkl(th), ctx_2
+    }
   }
 }
 
@@ -1523,7 +1506,7 @@ fn initial_state(
 }
 
 ///|
-/// `cbv_wk`
+/// `cbv_wk` (fused iteratively with `cbv_up`)
 fn[TA] cbv_wk(
   x153 : (
     (@kernel.Thm, Fterm[Db]),
@@ -1555,294 +1538,138 @@ fn[TA] cbv_wk(
     TA,
   ],
 ) raise {
-  match x153 {
-    ((th, Fterm::Clos({ env, term: Dterm::App(a, args) })), stk) => {
-      let (tha, stka) = @lib.rev_itlist(
-        (
-          x156 : Dterm[Db],
-          x157 : (
-            @kernel.Thm,
-            Stack[
-              (
-                (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-                (@kernel.Thm, Fterm[Db]),
+  for cur = x153.0, stk = x153.1, up = false {
+    if !up {
+      match (cur, stk) {
+        ((th, Fterm::Clos({ env, term: Dterm::App(a, args) })), stk) => {
+          let (tha, stka) = @lib.rev_itlist(
+            (
+              x156 : Dterm[Db],
+              x157 : (
+                @kernel.Thm,
+                Stack[
+                  (
+                    (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
+                    (@kernel.Thm, Fterm[Db]),
+                  ),
+                  (
+                    (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
+                    Bool,
+                    (@kernel.Thm, Fterm[Db]),
+                  ),
+                  TA,
+                ],
               ),
-              (
-                (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-                Bool,
-                (@kernel.Thm, Fterm[Db]),
-              ),
-              TA,
-            ],
-          ),
-        ) => {
-          push_in_stk(
-            (x155 : Dterm[Db]) => {
-              @lib.curry(
-                fn(
-                  x154 : (@list.List[Fterm[Db]], Dterm[Db]),
-                ) -> Fterm[Db] raise {
-                  mk_clos(x154.0, x154.1)
-                },
-                env,
-                x155,
-              )
-            },
-            x156,
-            x157,
+            ) => push_in_stk((x155 : Dterm[Db]) => mk_clos(env, x155), x156, x157),
+            args,
+            (th, stk),
           )
-        },
-        args,
-        (th, stk),
-      )
-      cbv_wk(((tha, mk_clos(env, a)), stka))
-    }
-    (
-      (th_1, Fterm::Clos({ env: env_1, term: Dterm::Abs(body) })),
-      Stack::Zrator((mka, (thb, cl)), s_p),
-    ) => {
-      let t158 = mk_clos(env_1.prepend(cl), body)
-      cbv_wk(((beta_thm(mka(th_1)(thb)), t158), s_p))
-    }
-    ((th_2, Fterm::Const(cargs)), stk_1) => {
-      let (reduced, clos) = reduce_cst((th_2, cargs))
-      if reduced {
-        cbv_wk((clos, stk_1))
-      } else {
-        cbv_up((clos, stk_1))
+          continue (tha, mk_clos(env, a)), stka, false
+        }
+        (
+          (th_1, Fterm::Clos({ env: env_1, term: Dterm::Abs(body) })),
+          Stack::Zrator((mka, (thb, cl)), s_p),
+        ) => {
+          let t158 = mk_clos(env_1.prepend(cl), body)
+          continue (beta_thm(mka(th_1)(thb)), t158), s_p, false
+        }
+        ((th_2, Fterm::Const(cargs)), stk_1) => {
+          let (reduced, clos) = reduce_cst((th_2, cargs))
+          continue clos, stk_1, !reduced
+        }
+        (clos_1, stk_2) => continue clos_1, stk_2, true
+      }
+    } else {
+      match (cur, stk) {
+        (hcl, Stack::Zrator((mka_1, clos_2), ctx)) => {
+          let next_stk = Stack::Zrand((mka_1, false, hcl), ctx)
+          continue clos_2, next_stk, is_skip(hcl)
+        }
+        (
+          (thb_1, v),
+          Stack::Zrand((mka_2, false, (th_3, Fterm::Const(cargs_1))), stk_3),
+        ) => {
+          let t160 = comb_ct(cargs_1, (rhs_concl(thb_1), v))
+          continue (mka_2(th_3)(thb_1), t160), stk_3, false
+        }
+        (
+          (thb_2, Fterm::Neutr),
+          Stack::Zrand((mka_3, false, (th_4, Fterm::Neutr)), stk_4),
+        ) => continue (mka_3(th_4)(thb_2), Fterm::Neutr), stk_4, true
+        (clos_3, stk_5) => break (clos_3, stk_5)
       }
     }
-    (clos_1, stk_2) => cbv_up((clos_1, stk_2))
   }
 }
 
 ///|
-/// `cbv_up`
-fn[TA] cbv_up(
-  x159 : (
-    (@kernel.Thm, Fterm[Db]),
-    Stack[
-      (
-        (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-        (@kernel.Thm, Fterm[Db]),
-      ),
-      (
-        (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-        Bool,
-        (@kernel.Thm, Fterm[Db]),
-      ),
-      TA,
-    ],
-  ),
-) -> (
-  (@kernel.Thm, Fterm[Db]),
-  Stack[
-    (
-      (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-      (@kernel.Thm, Fterm[Db]),
-    ),
-    (
-      (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-      Bool,
-      (@kernel.Thm, Fterm[Db]),
-    ),
-    TA,
-  ],
-) raise {
-  match x159 {
-    (hcl, Stack::Zrator((mka_1, clos_2), ctx)) => {
-      let new_state = (clos_2, Stack::Zrand((mka_1, false, hcl), ctx))
-      if is_skip(hcl) {
-        cbv_up(new_state)
-      } else {
-        cbv_wk(new_state)
+/// `strong` (fused iteratively with `strong_up`)
+fn strong(x161 : ((@kernel.Thm, Fterm[Db]), CbvStack)) -> @kernel.Thm raise {
+  for state = x161 {
+    let (th_up, stk_up) = match state {
+      ((th, Fterm::Clos({ env, term: Dterm::Abs(t) })), stk) => {
+        let (thb, stk_p) = push_lam_in_stk(th, stk)
+        continue cbv_wk(((thb, mk_clos(env.prepend(Fterm::Neutr), t)), stk_p))
+      }
+      ((_, Fterm::Clos(_)), _) => raise Dead_code::Dead_code("strong")
+      ((th_1, Fterm::Const({ args, skip, .. })), stk_2) => {
+        let (argssk, argsrd) = partition_skip(skip, args)
+        let (th_p, stk_p_1) = @lib.rev_itlist(
+          (
+            x163 : (@kernel.Term, Fterm[Db]),
+            x164 : (@kernel.Thm, CbvStack),
+          ) => {
+            push_skip_stk(
+              fn(x162 : (@kernel.Term, Fterm[Db])) -> Fterm[Db] { x162.1 },
+              x163,
+              x164,
+            )
+          },
+          argssk,
+          (th_1, stk_2),
+        )
+        @lib.rev_itlist(
+          (
+            x166 : (@kernel.Term, Fterm[Db]),
+            x167 : (@kernel.Thm, CbvStack),
+          ) => {
+            push_in_stk(
+              fn(x165 : (@kernel.Term, Fterm[Db])) -> Fterm[Db] { x165.1 },
+              x166,
+              x167,
+            )
+          },
+          argsrd,
+          (th_p, stk_p_1),
+        )
+      }
+      ((th_2, Fterm::Neutr), stk_3) => (th_2, stk_3)
+    }
+    continue for th = th_up, stk = stk_up {
+      match stk {
+        Stack::Ztop => return th
+        Stack::Zrand((mka, false, (tha, Fterm::Neutr)), ctx) =>
+          break cbv_wk(((mka(tha)(th), Fterm::Neutr), ctx))
+        Stack::Zrand((_, false, _), _) =>
+          raise Dead_code::Dead_code("strong_up")
+        Stack::Zrator((mka_2, clos_1), ctx_2) =>
+          break cbv_wk(
+            (clos_1, Stack::Zrand((mka_2, true, (th, Fterm::Neutr)), ctx_2)),
+          )
+        Stack::Zrand((mka_3, true, (tha_1, _)), ctx_3) =>
+          continue mka_3(tha_1)(th), ctx_3
+        Stack::Zabs(mkl, ctx_4) => continue mkl(th), ctx_4
       }
     }
-    (
-      (thb_1, v),
-      Stack::Zrand((mka_2, false, (th_3, Fterm::Const(cargs_1))), stk_3),
-    ) => {
-      let t160 = comb_ct(cargs_1, (rhs_concl(thb_1), v))
-      cbv_wk(((mka_2(th_3)(thb_1), t160), stk_3))
-    }
-    (
-      (thb_2, Fterm::Neutr),
-      Stack::Zrand((mka_3, false, (th_4, Fterm::Neutr)), stk_4),
-    ) => cbv_up(((mka_3(th_4)(thb_2), Fterm::Neutr), stk_4))
-    (clos_3, stk_5) => (clos_3, stk_5)
-  }
-}
-
-///|
-/// `strong`
-fn strong(
-  x161 : (
-    (@kernel.Thm, Fterm[Db]),
-    Stack[
-      (
-        (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-        (@kernel.Thm, Fterm[Db]),
-      ),
-      (
-        (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-        Bool,
-        (@kernel.Thm, Fterm[Db]),
-      ),
-      (@kernel.Thm) -> @kernel.Thm raise,
-    ],
-  ),
-) -> @kernel.Thm raise {
-  match x161 {
-    ((th, Fterm::Clos({ env, term: Dterm::Abs(t) })), stk) => {
-      let (thb, stk_p) = push_lam_in_stk(th, stk)
-      strong(cbv_wk(((thb, mk_clos(env.prepend(Fterm::Neutr), t)), stk_p)))
-    }
-    ((_, Fterm::Clos(_)), _) => raise Dead_code::Dead_code("strong")
-    ((th_1, Fterm::Const({ args, skip, .. })), stk_2) => {
-      let (argssk, argsrd) = partition_skip(skip, args)
-      let (th_p, stk_p_1) = @lib.rev_itlist(
-        (
-          x163 : (@kernel.Term, Fterm[Db]),
-          x164 : (
-            @kernel.Thm,
-            Stack[
-              (
-                (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-                (@kernel.Thm, Fterm[Db]),
-              ),
-              (
-                (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-                Bool,
-                (@kernel.Thm, Fterm[Db]),
-              ),
-              (@kernel.Thm) -> @kernel.Thm raise,
-            ],
-          ),
-        ) => {
-          push_skip_stk(
-            fn(x162 : (@kernel.Term, Fterm[Db])) -> Fterm[Db] { x162.1 },
-            x163,
-            x164,
-          )
-        },
-        argssk,
-        (th_1, stk_2),
-      )
-      let (th_p_p, stk_p_p) = @lib.rev_itlist(
-        (
-          x166 : (@kernel.Term, Fterm[Db]),
-          x167 : (
-            @kernel.Thm,
-            Stack[
-              (
-                (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-                (@kernel.Thm, Fterm[Db]),
-              ),
-              (
-                (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-                Bool,
-                (@kernel.Thm, Fterm[Db]),
-              ),
-              (@kernel.Thm) -> @kernel.Thm raise,
-            ],
-          ),
-        ) => {
-          push_in_stk(
-            fn(x165 : (@kernel.Term, Fterm[Db])) -> Fterm[Db] { x165.1 },
-            x166,
-            x167,
-          )
-        },
-        argsrd,
-        (th_p, stk_p_1),
-      )
-      strong_up((th_p_p, stk_p_p))
-    }
-    ((th_2, Fterm::Neutr), stk_3) => strong_up((th_2, stk_3))
-  }
-}
-
-///|
-/// `strong_up`
-fn strong_up(
-  x168 : (
-    @kernel.Thm,
-    Stack[
-      (
-        (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-        (@kernel.Thm, Fterm[Db]),
-      ),
-      (
-        (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-        Bool,
-        (@kernel.Thm, Fterm[Db]),
-      ),
-      (@kernel.Thm) -> @kernel.Thm raise,
-    ],
-  ),
-) -> @kernel.Thm raise {
-  match x168 {
-    (th_3, Stack::Ztop) => th_3
-    (th_4, Stack::Zrand((mka, false, (tha, Fterm::Neutr)), ctx)) =>
-      strong(cbv_wk(((mka(tha)(th_4), Fterm::Neutr), ctx)))
-    (_, Stack::Zrand((_, false, _), _)) =>
-      raise Dead_code::Dead_code("strong_up")
-    (th_6, Stack::Zrator((mka_2, clos_1), ctx_2)) =>
-      strong(
-        cbv_wk(
-          (clos_1, Stack::Zrand((mka_2, true, (th_6, Fterm::Neutr)), ctx_2)),
-        ),
-      )
-    (th_7, Stack::Zrand((mka_3, true, (tha_1, _)), ctx_3)) =>
-      strong_up((mka_3(tha_1)(th_7), ctx_3))
-    (th_8, Stack::Zabs(mkl, ctx_4)) => strong_up((mkl(th_8), ctx_4))
   }
 }
 
 ///|
 /// `CBV_CONV`
-/// NOTE: Deep recursive reductions can overflow the Wasm call stack (e.g.
-/// recursive tree operations and postorder transitions; see TODO.md).
 pub fn cbv_conv(x169 : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) {
   let rws = x169
-  fn(x174 : @kernel.Term) -> @kernel.Thm raise {
-    (fn(
-      x172 : (
-        (@kernel.Thm, Fterm[Db]),
-        Stack[
-          (
-            (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-            (@kernel.Thm, Fterm[Db]),
-          ),
-          (
-            (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-            Bool,
-            (@kernel.Thm, Fterm[Db]),
-          ),
-          (@kernel.Thm) -> @kernel.Thm raise,
-        ],
-      ),
-    ) -> @kernel.Thm raise {
-      (fn(
-        x171 : (
-          (@kernel.Thm, Fterm[Db]),
-          Stack[
-            (
-              (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-              (@kernel.Thm, Fterm[Db]),
-            ),
-            (
-              (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-              Bool,
-              (@kernel.Thm, Fterm[Db]),
-            ),
-            (@kernel.Thm) -> @kernel.Thm raise,
-          ],
-        ),
-      ) -> @kernel.Thm raise {
-        evaluate(strong(x171))
-      })(cbv_wk(x172))
-    })(((x173 : @kernel.Term) => initial_state(rws, x173))(x174))
+  fn(t : @kernel.Term) -> @kernel.Thm raise {
+    evaluate(strong(cbv_wk(initial_state(rws, t))))
   }
 }
 
@@ -1852,65 +1679,9 @@ pub fn weak_cbv_conv(
   x175 : Compset,
 ) -> ((@kernel.Term) -> @kernel.Thm raise) {
   let rws = x175
-  fn(x181 : @kernel.Term) -> @kernel.Thm raise {
-    (fn(
-      x179 : (
-        (@kernel.Thm, Fterm[Db]),
-        Stack[
-          (
-            (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-            (@kernel.Thm, Fterm[Db]),
-          ),
-          (
-            (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-            Bool,
-            (@kernel.Thm, Fterm[Db]),
-          ),
-          (@kernel.Thm) -> @kernel.Thm raise,
-        ],
-      ),
-    ) -> @kernel.Thm raise {
-      (fn(
-        x178 : (
-          (@kernel.Thm, Fterm[Db]),
-          Stack[
-            (
-              (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-              (@kernel.Thm, Fterm[Db]),
-            ),
-            (
-              (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-              Bool,
-              (@kernel.Thm, Fterm[Db]),
-            ),
-            (@kernel.Thm) -> @kernel.Thm raise,
-          ],
-        ),
-      ) -> @kernel.Thm raise {
-        evaluate(
-          (fn(
-            x177 : (
-              (@kernel.Thm, Fterm[Db]),
-              Stack[
-                (
-                  (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-                  (@kernel.Thm, Fterm[Db]),
-                ),
-                (
-                  (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-                  Bool,
-                  (@kernel.Thm, Fterm[Db]),
-                ),
-                (@kernel.Thm) -> @kernel.Thm raise,
-              ],
-            ),
-          ) -> @kernel.Thm raise {
-            let ((th, _), stk) = x177
-            stack_out((th, stk))
-          })(x178),
-        )
-      })(cbv_wk(x179))
-    })(((x180 : @kernel.Term) => initial_state(rws, x180))(x181))
+  fn(t : @kernel.Term) -> @kernel.Thm raise {
+    let ((th, _), stk) = cbv_wk(initial_state(rws, t))
+    evaluate(stack_out((th, stk)))
   }
 }
 

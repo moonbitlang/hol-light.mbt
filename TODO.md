@@ -71,14 +71,12 @@ Proofrecording kernel, loaders and test scripts.
   for what is a property of machine-made code; words the compiler
   reserves get `_` like keywords (`@define.define_`). CI is still pinned
   to moonc 0.10.14, which accepts all of it.
-- **cbv_conv stack depth on Wasm**: `compute.cbv_conv` grows the Wasm call
-  stack on deep recursive reductions (e.g. `PTree` traversals and postorder
-  transitions in downstream `wasmcert/compcert`). Because of this, downstream
-  currently calls `@compute.assoc_clause`, `@compute.reduce_cst`, and the
-  `Db`/`Fterm`/`CstRec` internals to drive single-step constant reduction
-  externally. Making `cbv_conv` iterative (or adding a small public single-step
-  reduction API) would fix the overflow and allow hiding those `compute`
-  internals.
+- **cbv_conv temporary compute exports**: `compute.cbv_conv` / `weak_cbv_conv`
+  now execute iteratively in bounded stack space. Once downstream
+  `wasmcert/compcert` drops its manual `@compute.assoc_clause` /
+  `@compute.reduce_cst` single-step workaround, those `compute` internals
+  (`assoc_clause`, `reduce_cst`, `Db`, `Fterm`, `CstRec`) can be made private
+  again.
 - **Native release**: `moon test --release --target native` hits a moonc
   C-backend miscompile; repro in tools/moonbit_bugs/. Retry after a compiler
   update (debug native passes).
