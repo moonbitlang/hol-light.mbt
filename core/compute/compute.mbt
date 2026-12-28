@@ -117,6 +117,28 @@ priv enum Stack[TA, TB, TC] {
 }
 
 ///|
+/// `cbv_stack`
+type CbvStack = Stack[
+  (
+    (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
+    (@kernel.Thm, Fterm[Db]),
+  ),
+  (
+    (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
+    Bool,
+    (@kernel.Thm, Fterm[Db]),
+  ),
+  (@kernel.Thm) -> @kernel.Thm raise,
+]
+
+///|
+#valtype
+priv struct CbvState {
+  clos : (@kernel.Thm, Fterm[Db])
+  stk : CbvStack
+}
+
+///|
 /// `exception Dead_code`
 priv suberror Dead_code {
   Dead_code(String)
@@ -218,70 +240,24 @@ fn try_eta(x20 : @kernel.Thm) -> @kernel.Thm {
 
 ///|
 /// `push_in_stk`
-fn[TA, TB, TC, TD] push_in_stk(
-  x21 : (TD) -> TA raise,
-  x22 : TD,
-  x23 : (
-    @kernel.Thm,
-    Stack[
-      (
-        (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-        (@kernel.Thm, TA),
-      ),
-      TB,
-      TC,
-    ],
-  ),
-) -> (
-  @kernel.Thm,
-  Stack[
-    (
-      (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-      (@kernel.Thm, TA),
-    ),
-    TB,
-    TC,
-  ],
-) raise {
-  let f = x21
-  let arg = x22
-  let (th, stk) = x23
+fn[T] push_in_stk(
+  f : (T) -> Fterm[Db] raise,
+  arg : T,
+  state : (@kernel.Thm, CbvStack),
+) -> (@kernel.Thm, CbvStack) raise {
+  let (th, stk) = state
   let (tha, thb, mka) = mk_comb(th)
   (tha, Stack::Zrator((mka, (thb, f(arg))), stk))
 }
 
 ///|
 /// `push_skip_stk`
-fn[TA, TB, TC, TD] push_skip_stk(
-  x24 : (TD) -> TB raise,
-  x25 : TD,
-  x26 : (
-    @kernel.Thm,
-    Stack[
-      TA,
-      (
-        (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-        Bool,
-        (@kernel.Thm, TB),
-      ),
-      TC,
-    ],
-  ),
-) -> (
-  @kernel.Thm,
-  Stack[
-    TA,
-    (
-      (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-      Bool,
-      (@kernel.Thm, TB),
-    ),
-    TC,
-  ],
-) raise {
-  let f = x24
-  let arg = x25
-  let (th, stk) = x26
+fn[T] push_skip_stk(
+  f : (T) -> Fterm[Db] raise,
+  arg : T,
+  state : (@kernel.Thm, CbvStack),
+) -> (@kernel.Thm, CbvStack) raise {
+  let (th, stk) = state
   let (tha, thb, mka) = mk_comb(th)
   (
     tha,
@@ -300,11 +276,10 @@ fn[TA, TB, TC, TD] push_skip_stk(
 
 ///|
 /// `push_lam_in_stk`
-fn[TA, TB] push_lam_in_stk(
-  x29 : @kernel.Thm,
-  x30 : Stack[TA, TB, (@kernel.Thm) -> @kernel.Thm raise],
-) -> (@kernel.Thm, Stack[TA, TB, (@kernel.Thm) -> @kernel.Thm raise]) raise {
-  let (th, stk) = (x29, x30)
+fn push_lam_in_stk(
+  th : @kernel.Thm,
+  stk : CbvStack,
+) -> (@kernel.Thm, CbvStack) raise {
   let (_, thb, mkl) = mk_abs(th)
   (
     thb,
@@ -757,90 +732,47 @@ fn scrub_const(x67 : Compset) -> ((@kernel.Term) -> Unit raise) {
 }
 
 ///|
-/// `from_term`
+/// `from_term` (iterative zipper traversal replacing mutually recursive `down`/`up`)
 fn from_term(
-  x69 : Compset,
-  x70 : @list.List[@kernel.Term],
-  x71 : @kernel.Term,
-) -> Dterm[Db] raise {
-  let (rws, env, t) = (x69, x70, x71)
-  let down = (
-    x72 : @list.List[@kernel.Term],
-    x73 : @kernel.Term,
-    x74 : Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit],
-  ) => down_l(rws, x72, x73, x74)
-  let _ = (
-    x75 : (
-      Dterm[Db],
-      Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit],
-    ),
-  ) => up_l(rws, x75)
-  down(env, t, Stack::Ztop)
-}
-
-///|
-fn down_l(
   rws : Compset,
-  x72 : @list.List[@kernel.Term],
-  x73 : @kernel.Term,
-  x74 : Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit],
+  env : @list.List[@kernel.Term],
+  t : @kernel.Term,
 ) -> Dterm[Db] raise {
-  let down = (
-    x72 : @list.List[@kernel.Term],
-    x73 : @kernel.Term,
-    x74 : Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit],
-  ) => down_l(rws, x72, x73, x74)
-  let up = (
-    x75 : (
-      Dterm[Db],
-      Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit],
-    ),
-  ) => up_l(rws, x75)
-  let (env_1, t_1, c) = (x72, x73, x74)
-  match t_1 {
-    @kernel.Term::Var(_, _) =>
-      up(
-        (
-          Dterm::Bv(Int::to_int64(@lib.index(t_1, env_1))) catch {
-            _ => Dterm::Fv
-          },
-          c,
-        ),
-      )
-    @kernel.Term::Const(name, _) =>
-      up((Dterm::Cst(t_1, assoc_clause(rws)(name)), c))
-    @kernel.Term::Comb(rator, rand) =>
-      down(env_1, rator, Stack::Zrator((env_1, rand), c))
-    @kernel.Term::Abs(bvar, body) =>
-      down(env_1.prepend(bvar), body, Stack::Zabs((), c))
-  }
-}
-
-///|
-fn up_l(
-  rws : Compset,
-  x75 : (
-    Dterm[Db],
-    Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit],
-  ),
-) -> Dterm[Db] raise {
-  let down = (
-    x72 : @list.List[@kernel.Term],
-    x73 : @kernel.Term,
-    x74 : Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit],
-  ) => down_l(rws, x72, x73, x74)
-  let up = (
-    x75 : (
-      Dterm[Db],
-      Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit],
-    ),
-  ) => up_l(rws, x75)
-  match x75 {
-    (dt, Stack::Ztop) => dt
-    (dt_1, Stack::Zrator((env_2, arg), c_1)) =>
-      down(env_2, arg, Stack::Zrand(dt_1, c_1))
-    (dt_2, Stack::Zrand(dr, c_2)) => up((appl((dr, dt_2)), c_2))
-    (dt_3, Stack::Zabs(_, c_3)) => up((Dterm::Abs(dt_3), c_3))
+  let mut cur_env = env
+  let mut cur_t = t
+  let mut stk : Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit] = Stack::Ztop
+  for ;; {
+    let dt = match cur_t {
+      @kernel.Term::Var(_, _) =>
+        Dterm::Bv(Int::to_int64(@lib.index(cur_t, cur_env))) catch {
+          _ => Dterm::Fv
+        }
+      @kernel.Term::Const(name, _) => Dterm::Cst(cur_t, assoc_clause(rws)(name))
+      @kernel.Term::Comb(rator, rand) => {
+        stk = Stack::Zrator((cur_env, rand), stk)
+        cur_t = rator
+        continue
+      }
+      @kernel.Term::Abs(bvar, body) => {
+        stk = Stack::Zabs((), stk)
+        cur_env = cur_env.prepend(bvar)
+        cur_t = body
+        continue
+      }
+    }
+    for cur_dt = dt, cur_stk = stk {
+      match cur_stk {
+        Stack::Ztop => return cur_dt
+        Stack::Zrator((next_env, arg), c) => {
+          cur_env = next_env
+          cur_t = arg
+          stk = Stack::Zrand(cur_dt, c)
+          break
+        }
+        Stack::Zrand(dr, c) => continue appl((dr, cur_dt)), c
+        Stack::Zabs(_, c) => continue Dterm::Abs(cur_dt), c
+      }
+    }
   }
 }
 
@@ -1457,33 +1389,9 @@ pub fn listitems(
 }
 
 ///|
-/// `cbv_stack`
-type CbvStack = Stack[
-  (
-    (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-    (@kernel.Thm, Fterm[Db]),
-  ),
-  (
-    (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-    Bool,
-    (@kernel.Thm, Fterm[Db]),
-  ),
-  (@kernel.Thm) -> @kernel.Thm raise,
-]
-
-///|
 /// `stack_out`
-fn[TA, TB, TC, TD, TE, TF] stack_out(
-  x149 : (
-    TA,
-    Stack[
-      ((TA) -> ((TB) -> TA raise) raise, (TB, TC)),
-      ((TD) -> ((TA) -> TA raise) raise, TE, (TD, TF)),
-      (TA) -> TA raise,
-    ],
-  ),
-) -> TA raise {
-  for th = x149.0, stk = x149.1 {
+fn stack_out(th : @kernel.Thm, stk : CbvStack) -> @kernel.Thm raise {
+  for th = th, stk = stk {
     match stk {
       Stack::Ztop => break th
       Stack::Zrator((mka, (thb, _)), ctx) => continue mka(th)(thb), ctx
@@ -1495,72 +1403,20 @@ fn[TA, TB, TC, TD, TE, TF] stack_out(
 
 ///|
 /// `initial_state`
-fn initial_state(
-  x150 : Compset,
-  x151 : @kernel.Term,
-) -> ((@kernel.Thm, Fterm[Db]), CbvStack) raise {
-  let rws = x150
-  let t = x151
-  let t152 = mk_clos(@list.List([]), from_term(rws, @list.List([]), t))
-  ((refl_thm(t), t152), Stack::Ztop)
+fn initial_state(rws : Compset, t : @kernel.Term) -> CbvState raise {
+  let ft = mk_clos(@list.List([]), from_term(rws, @list.List([]), t))
+  { clos: (refl_thm(t), ft), stk: Stack::Ztop }
 }
 
 ///|
 /// `cbv_wk` (fused iteratively with `cbv_up`)
-fn[TA] cbv_wk(
-  x153 : (
-    (@kernel.Thm, Fterm[Db]),
-    Stack[
-      (
-        (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-        (@kernel.Thm, Fterm[Db]),
-      ),
-      (
-        (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-        Bool,
-        (@kernel.Thm, Fterm[Db]),
-      ),
-      TA,
-    ],
-  ),
-) -> (
-  (@kernel.Thm, Fterm[Db]),
-  Stack[
-    (
-      (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-      (@kernel.Thm, Fterm[Db]),
-    ),
-    (
-      (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-      Bool,
-      (@kernel.Thm, Fterm[Db]),
-    ),
-    TA,
-  ],
-) raise {
-  for cur = x153.0, stk = x153.1, up = false {
+fn CbvState::cbv_wk(self : CbvState) -> CbvState raise {
+  for cur = self.clos, stk = self.stk, up = false {
     if !up {
       match (cur, stk) {
         ((th, Fterm::Clos({ env, term: Dterm::App(a, args) })), stk) => {
           let (tha, stka) = @lib.rev_itlist(
-            (
-              x156 : Dterm[Db],
-              x157 : (
-                @kernel.Thm,
-                Stack[
-                  (
-                    (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-                    (@kernel.Thm, Fterm[Db]),
-                  ),
-                  (
-                    (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-                    Bool,
-                    (@kernel.Thm, Fterm[Db]),
-                  ),
-                  TA,
-                ],
-              ),
-            ) => push_in_stk((x155 : Dterm[Db]) => mk_clos(env, x155), x156, x157),
+            (arg, state) => push_in_stk(t => mk_clos(env, t), arg, state),
             args,
             (th, stk),
           )
@@ -1596,7 +1452,7 @@ fn[TA] cbv_wk(
           (thb_2, Fterm::Neutr),
           Stack::Zrand((mka_3, false, (th_4, Fterm::Neutr)), stk_4),
         ) => continue (mka_3(th_4)(thb_2), Fterm::Neutr), stk_4, true
-        (clos_3, stk_5) => break (clos_3, stk_5)
+        (clos_3, stk_5) => break { clos: clos_3, stk: stk_5 }
       }
     }
   }
@@ -1604,40 +1460,29 @@ fn[TA] cbv_wk(
 
 ///|
 /// `strong` (fused iteratively with `strong_up`)
-fn strong(x161 : ((@kernel.Thm, Fterm[Db]), CbvStack)) -> @kernel.Thm raise {
-  for state = x161 {
-    let (th_up, stk_up) = match state {
+fn CbvState::strong(self : CbvState) -> @kernel.Thm raise {
+  for state = self {
+    let (th_up, stk_up) = match (state.clos, state.stk) {
       ((th, Fterm::Clos({ env, term: Dterm::Abs(t) })), stk) => {
         let (thb, stk_p) = push_lam_in_stk(th, stk)
-        continue cbv_wk(((thb, mk_clos(env.prepend(Fterm::Neutr), t)), stk_p))
+        continue CbvState::{
+          clos: (thb, mk_clos(env.prepend(Fterm::Neutr), t)),
+          stk: stk_p,
+        }.cbv_wk()
       }
       ((_, Fterm::Clos(_)), _) => raise Dead_code::Dead_code("strong")
       ((th_1, Fterm::Const({ args, skip, .. })), stk_2) => {
         let (argssk, argsrd) = partition_skip(skip, args)
         let (th_p, stk_p_1) = @lib.rev_itlist(
-          (
-            x163 : (@kernel.Term, Fterm[Db]),
-            x164 : (@kernel.Thm, CbvStack),
-          ) => {
-            push_skip_stk(
-              fn(x162 : (@kernel.Term, Fterm[Db])) -> Fterm[Db] { x162.1 },
-              x163,
-              x164,
-            )
+          (arg, st) => {
+            push_skip_stk((p : (@kernel.Term, Fterm[Db])) => p.1, arg, st)
           },
           argssk,
           (th_1, stk_2),
         )
         @lib.rev_itlist(
-          (
-            x166 : (@kernel.Term, Fterm[Db]),
-            x167 : (@kernel.Thm, CbvStack),
-          ) => {
-            push_in_stk(
-              fn(x165 : (@kernel.Term, Fterm[Db])) -> Fterm[Db] { x165.1 },
-              x166,
-              x167,
-            )
+          (arg, st) => {
+            push_in_stk((p : (@kernel.Term, Fterm[Db])) => p.1, arg, st)
           },
           argsrd,
           (th_p, stk_p_1),
@@ -1649,13 +1494,14 @@ fn strong(x161 : ((@kernel.Thm, Fterm[Db]), CbvStack)) -> @kernel.Thm raise {
       match stk {
         Stack::Ztop => return th
         Stack::Zrand((mka, false, (tha, Fterm::Neutr)), ctx) =>
-          break cbv_wk(((mka(tha)(th), Fterm::Neutr), ctx))
+          break CbvState::{ clos: (mka(tha)(th), Fterm::Neutr), stk: ctx }.cbv_wk()
         Stack::Zrand((_, false, _), _) =>
           raise Dead_code::Dead_code("strong_up")
         Stack::Zrator((mka_2, clos_1), ctx_2) =>
-          break cbv_wk(
-            (clos_1, Stack::Zrand((mka_2, true, (th, Fterm::Neutr)), ctx_2)),
-          )
+          break CbvState::{
+            clos: clos_1,
+            stk: Stack::Zrand((mka_2, true, (th, Fterm::Neutr)), ctx_2),
+          }.cbv_wk()
         Stack::Zrand((mka_3, true, (tha_1, _)), ctx_3) =>
           continue mka_3(tha_1)(th), ctx_3
         Stack::Zabs(mkl, ctx_4) => continue mkl(th), ctx_4
@@ -1666,22 +1512,18 @@ fn strong(x161 : ((@kernel.Thm, Fterm[Db]), CbvStack)) -> @kernel.Thm raise {
 
 ///|
 /// `CBV_CONV`
-pub fn cbv_conv(x169 : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) {
-  let rws = x169
+pub fn cbv_conv(rws : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) {
   fn(t : @kernel.Term) -> @kernel.Thm raise {
-    evaluate(strong(cbv_wk(initial_state(rws, t))))
+    evaluate(initial_state(rws, t).cbv_wk().strong())
   }
 }
 
 ///|
 /// `WEAK_CBV_CONV`
-pub fn weak_cbv_conv(
-  x175 : Compset,
-) -> ((@kernel.Term) -> @kernel.Thm raise) {
-  let rws = x175
+pub fn weak_cbv_conv(rws : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) {
   fn(t : @kernel.Term) -> @kernel.Thm raise {
-    let ((th, _), stk) = cbv_wk(initial_state(rws, t))
-    evaluate(stack_out((th, stk)))
+    let state = initial_state(rws, t).cbv_wk()
+    evaluate(stack_out(state.clos.0, state.stk))
   }
 }
 

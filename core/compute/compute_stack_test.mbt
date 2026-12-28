@@ -58,3 +58,17 @@ test "cbv_conv reduces deeply under a binder (strong / strong_up)" {
   assert_eq(l, t)
   assert_eq(r, @kernel.mk_abs(y, @kernel.mk_const("T", @list.List([]))))
 }
+
+///|
+test "cbv_conv handles deeply nested input term (from_term)" {
+  let cs = @compute.bool_compset(())
+  let not_c = @kernel.mk_const("~", @list.List([]))
+  let mut t = @kernel.mk_const("T", @list.List([]))
+  for _ in 0..<4000 {
+    t = @kernel.mk_comb(not_c, t)
+  }
+  let th = @compute.cbv_conv(cs)(t)
+  assert_eq(@kernel.hyp(th), @list.List([]))
+  let (_, r) = @kernel.dest_eq(@kernel.concl(th))
+  assert_eq(r, @kernel.mk_const("T", @list.List([])))
+}
