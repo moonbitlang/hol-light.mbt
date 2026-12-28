@@ -3627,43 +3627,15 @@ pub fn int_arith_v1(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-/// INT_ARITH_TAC
-fn step_330() -> Unit {
-  int_arith_tac_v1_c.set(
-    @tactics.conv_tac(fn(x200 : @kernel.Term) -> @kernel.Thm raise {
-      @bool.eqt_intro(int_arith_v1(x200))
-    }),
-  )
-}
-
-///|
-let int_arith_tac_v1_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new(
-  "INT_ARITH_TAC",
-)
-
-///|
 /// `INT_ARITH_TAC`
-pub fn int_arith_tac_v1(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  int_arith_tac_v1_c.get()(x)
+pub fn int_arith_tac_v1(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  @tactics.conv_tac(tm => @bool.eqt_intro(int_arith_v1(tm)))(g)
 }
-
-///|
-/// ASM_INT_ARITH_TAC
-fn step_331() -> Unit {
-  asm_int_arith_tac_v1_c.set(fn(g : @tactics.Goal) -> @tactics.Goalstate raise {
-    tiered_asm_arith_tac(IntDom, int_arith_v1, g)
-  })
-}
-
-///|
-let asm_int_arith_tac_v1_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new(
-  "ASM_INT_ARITH_TAC",
-)
 
 ///|
 /// `ASM_INT_ARITH_TAC`
-pub fn asm_int_arith_tac_v1(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  asm_int_arith_tac_v1_c.get()(x)
+pub fn asm_int_arith_tac_v1(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  tiered_asm_arith_tac(IntDom, int_arith_v1, g)
 }
 
 ///|
@@ -10102,20 +10074,9 @@ pub fn int_red_conv(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-/// INT_REDUCE_CONV
-fn step_448() -> Unit {
-  int_reduce_conv_c.set(@equal.depth_conv(int_red_conv))
-}
-
-///|
-let int_reduce_conv_c : @lib.Cell[@equal.Conv] = @lib.Cell::new(
-  "INT_REDUCE_CONV",
-)
-
-///|
 /// `INT_REDUCE_CONV`
-pub fn int_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
-  int_reduce_conv_c.get()(x)
+pub fn int_reduce_conv(tm : @kernel.Term) -> @kernel.Thm raise {
+  @equal.depth_conv(int_red_conv)(tm)
 }
 
 ///|
@@ -12229,41 +12190,15 @@ pub fn arith_rule(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-/// ARITH_TAC
-fn step_495() -> Unit {
-  arith_tac_c.set(
-    @tactics.conv_tac(fn(x1220 : @kernel.Term) -> @kernel.Thm raise {
-      @bool.eqt_intro(arith_rule(x1220))
-    }),
-  )
-}
-
-///|
-let arith_tac_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new("ARITH_TAC")
-
-///|
 /// `ARITH_TAC`
-pub fn arith_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  arith_tac_c.get()(x)
+pub fn arith_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  @tactics.conv_tac(tm => @bool.eqt_intro(arith_rule(tm)))(g)
 }
-
-///|
-/// ASM_ARITH_TAC
-fn step_496() -> Unit {
-  asm_arith_tac_c.set(fn(g : @tactics.Goal) -> @tactics.Goalstate raise {
-    tiered_asm_arith_tac(NumDom, arith_rule, g)
-  })
-}
-
-///|
-let asm_arith_tac_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new(
-  "ASM_ARITH_TAC",
-)
 
 ///|
 /// `ASM_ARITH_TAC`
-pub fn asm_arith_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  asm_arith_tac_c.get()(x)
+pub fn asm_arith_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  tiered_asm_arith_tac(NumDom, arith_rule, g)
 }
 
 ///|
@@ -12731,43 +12666,15 @@ pub fn int_arith(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-/// INT_ARITH_TAC
-fn step_498() -> Unit {
-  int_arith_tac_c.set(
-    @tactics.conv_tac(fn(x1280 : @kernel.Term) -> @kernel.Thm raise {
-      @bool.eqt_intro(int_arith(x1280))
-    }),
-  )
-}
-
-///|
-let int_arith_tac_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new(
-  "INT_ARITH_TAC",
-)
-
-///|
 /// `INT_ARITH_TAC`
-pub fn int_arith_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  int_arith_tac_c.get()(x)
+pub fn int_arith_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  @tactics.conv_tac(tm => @bool.eqt_intro(int_arith(tm)))(g)
 }
-
-///|
-/// ASM_INT_ARITH_TAC
-fn step_499() -> Unit {
-  asm_int_arith_tac_c.set(fn(g : @tactics.Goal) -> @tactics.Goalstate raise {
-    tiered_asm_arith_tac(IntDom, int_arith, g)
-  })
-}
-
-///|
-let asm_int_arith_tac_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new(
-  "ASM_INT_ARITH_TAC",
-)
 
 ///|
 /// `ASM_INT_ARITH_TAC`
-pub fn asm_int_arith_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
-  asm_int_arith_tac_c.get()(x)
+pub fn asm_int_arith_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
+  tiered_asm_arith_tac(IntDom, int_arith, g)
 }
 
 ///|
@@ -16262,8 +16169,6 @@ fn load_steps() -> Unit raise {
   step_327()
   step_328()
   step_329()
-  step_330()
-  step_331()
   step_332()
   step_333()
   step_334()
@@ -16380,7 +16285,6 @@ fn load_steps() -> Unit raise {
   step_445()
   step_446()
   step_447()
-  step_448()
   step_449()
   step_450()
   step_451()
@@ -16427,11 +16331,7 @@ fn load_steps() -> Unit raise {
   step_492()
   step_493()
   step_494()
-  step_495()
-  step_496()
   step_497()
-  step_498()
-  step_499()
   step_500()
   step_501()
   step_502()

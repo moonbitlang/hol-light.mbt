@@ -1,18 +1,12 @@
 // Translated from upstream firstorder.ml; edit this file directly.
 
 ///|
-/// copverb
-fn step_1() -> Unit {
-  copverb_c.set(Ref::{ val: false, })
-}
-
-///|
-let copverb_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("copverb")
+let copverb_ref : Ref[Bool] = { val: false }
 
 ///|
 /// `copverb`
 pub fn copverb() -> Ref[Bool] {
-  copverb_c.get()
+  copverb_ref
 }
 
 ///|
@@ -190,28 +184,6 @@ pub fn[TA, TB] concat_map(
   let l = x43
   @lib.flat(l.map(f))
 }
-
-///|
-/// fsum
-fn step_2() -> Unit {
-  fsum_c.set(x49 => {
-    @lib.fold_left(
-      fn(x46 : Double, x47 : Double) -> Double raise {
-        let s48 = (fn(x44 : Double) -> ((Double) -> Double raise) {
-          fn(x45 : Double) -> Double { x44 + x45 }
-        })(x46)
-        s48(x47)
-      },
-      0.0,
-      x49,
-    )
-  })
-}
-
-///|
-let fsum_c : @lib.Cell[(@list.List[Double]) -> Double raise] = @lib.Cell::new(
-  "fsum",
-)
 
 ///|
 /// `union1`
@@ -1076,8 +1048,6 @@ fn[TC, TD] mk_contraposes_l(
 
 ///|
 fn load_steps() -> Unit {
-  step_1()
-  step_2()
   step_3()
   step_4()
   step_5()

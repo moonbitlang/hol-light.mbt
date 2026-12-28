@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/holby"
 
 import {
@@ -65,7 +65,7 @@ pub fn load() -> Unit
 
 pub fn[TA] matching_enter(@hol_light_kernel.Term, TA, @nets.Net[((@hol_light_kernel.Term) -> Bool raise, TA)]) -> @nets.Net[((@hol_light_kernel.Term) -> Bool raise, TA)]
 
-pub fn matchleaves(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> ((@list.List[@hol_light_kernel.Term]) -> ((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)]) -> @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)] raise) raise) raise) raise
+pub fn matchleaves(@list.List[@hol_light_kernel.Term]) -> (@hol_light_kernel.Term) -> (@list.List[@hol_light_kernel.Term]) -> (@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)]) -> @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)] raise
 
 pub fn mizar_by(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 

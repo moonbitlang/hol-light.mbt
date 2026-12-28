@@ -765,39 +765,15 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// is_pair
-fn step_25() -> Unit {
-  is_pair_c.set(fn(x74 : @kernel.Term) -> Bool {
-    ((x73 : @kernel.Term) => @basics.is_binary(",", x73))(x74)
-  })
-}
-
-///|
-let is_pair_c : @lib.Cell[(@kernel.Term) -> Bool raise] = @lib.Cell::new(
-  "is_pair",
-)
-
-///|
 /// `is_pair`
-pub fn is_pair(x : @kernel.Term) -> Bool raise {
-  is_pair_c.get()(x)
+pub fn is_pair(tm : @kernel.Term) -> Bool {
+  @basics.is_binary(",", tm)
 }
-
-///|
-/// dest_pair
-fn step_26() -> Unit {
-  dest_pair_c.set((x75 : @kernel.Term) => @basics.dest_binary(",", x75))
-}
-
-///|
-let dest_pair_c : @lib.Cell[
-  (@kernel.Term) -> (@kernel.Term, @kernel.Term) raise,
-] = @lib.Cell::new("dest_pair")
 
 ///|
 /// `dest_pair`
-pub fn dest_pair(x : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
-  dest_pair_c.get()(x)
+pub fn dest_pair(tm : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
+  @basics.dest_binary(",", tm)
 }
 
 ///|
@@ -2383,8 +2359,6 @@ fn load_steps() -> Unit raise {
   step_22()
   step_23()
   step_24()
-  step_25()
-  step_26()
   step_27()
   step_28()
   step_29()

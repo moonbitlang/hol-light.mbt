@@ -6649,22 +6649,16 @@ fn step_46() -> Unit {
 }
 
 ///|
-/// basic_rectype_net
-fn step_47() -> Unit {
-  basic_rectype_net_c.set(Ref::{ val: @nets.empty_net(), })
-}
-
-///|
-let basic_rectype_net_c : @lib.Cell[
-  Ref[@nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]],
-] = @lib.Cell::new("basic_rectype_net")
+let basic_rectype_net_ref : Ref[
+  @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]],
+] = { val: @nets.empty_net() }
 
 ///|
 /// `basic_rectype_net`
 pub fn basic_rectype_net() -> Ref[
   @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]],
 ] {
-  basic_rectype_net_c.get()
+  basic_rectype_net_ref
 }
 
 ///|
@@ -9149,7 +9143,6 @@ fn load_steps() -> Unit raise {
   step_44()
   step_45()
   step_46()
-  step_47()
   step_48()
   step_49()
   step_50()

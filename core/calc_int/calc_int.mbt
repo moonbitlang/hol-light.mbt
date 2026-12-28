@@ -2064,20 +2064,9 @@ pub fn real_int_red_conv(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-/// REAL_INT_REDUCE_CONV
-fn step_31() -> Unit {
-  real_int_reduce_conv_c.set(@equal.depth_conv(real_int_red_conv))
-}
-
-///|
-let real_int_reduce_conv_c : @lib.Cell[@equal.Conv] = @lib.Cell::new(
-  "REAL_INT_REDUCE_CONV",
-)
-
-///|
 /// `REAL_INT_REDUCE_CONV`
-pub fn real_int_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
-  real_int_reduce_conv_c.get()(x)
+pub fn real_int_reduce_conv(tm : @kernel.Term) -> @kernel.Thm raise {
+  @equal.depth_conv(real_int_red_conv)(tm)
 }
 
 ///|
@@ -2171,7 +2160,6 @@ fn load_steps() -> Unit raise {
   step_28()
   step_29()
   step_30()
-  step_31()
   step_32()
   step_33()
 }

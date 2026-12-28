@@ -22687,20 +22687,9 @@ pub fn dest_setenum(x : @kernel.Term) -> @list.List[@kernel.Term] raise {
 }
 
 ///|
-/// is_setenum
-fn step_519() -> Unit {
-  is_setenum_c.set((x2640 : @kernel.Term) => @lib.can(dest_setenum, x2640))
-}
-
-///|
-let is_setenum_c : @lib.Cell[(@kernel.Term) -> Bool raise] = @lib.Cell::new(
-  "is_setenum",
-)
-
-///|
 /// `is_setenum`
-pub fn is_setenum(x : @kernel.Term) -> Bool raise {
-  is_setenum_c.get()(x)
+pub fn is_setenum(tm : @kernel.Term) -> Bool raise {
+  @lib.can(dest_setenum, tm)
 }
 
 ///|
@@ -31683,7 +31672,6 @@ fn load_steps() -> Unit raise {
   step_516()
   step_517()
   step_518()
-  step_519()
   step_520()
   step_521()
   step_522()

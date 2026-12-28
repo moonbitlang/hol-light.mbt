@@ -1213,20 +1213,12 @@ fn[TA, TB] mapentry(
 }
 
 ///|
-/// db
-fn step_10() -> Unit {
-  db_c.set(Map([], capacity=10017))
-}
-
-///|
-let db_c : @lib.Cell[Map[Int64, @list.List[Contrapositive]]] = @lib.Cell::new(
-  "db",
-)
+let db_map : Map[Int64, @list.List[Contrapositive]] = Map([], capacity=10017)
 
 ///|
 /// `db`
 fn db() -> Map[Int64, @list.List[Contrapositive]] {
-  db_c.get()
+  db_map
 }
 
 ///|
@@ -2062,26 +2054,20 @@ priv struct SearchOpts {
 }
 
 ///|
-/// search_opts
-fn step_11() -> Unit {
-  search_opts_c.set(SearchOpts::{
-    cut1: true,
-    cut2: true,
-    cut3: true,
-    comp: 7L,
-    improved_lemmas: true,
-    improved_regularity: true,
-    add_eq_symmetry: true,
-  })
+let search_opts_val : SearchOpts = SearchOpts::{
+  cut1: true,
+  cut2: true,
+  cut3: true,
+  comp: 7L,
+  improved_lemmas: true,
+  improved_regularity: true,
+  add_eq_symmetry: true,
 }
-
-///|
-let search_opts_c : @lib.Cell[SearchOpts] = @lib.Cell::new("search_opts")
 
 ///|
 /// `search_opts`
 fn search_opts() -> SearchOpts {
-  search_opts_c.get()
+  search_opts_val
 }
 
 ///|
@@ -4625,38 +4611,15 @@ fn[TA, TB] pp_print_nclause(
 }
 
 ///|
-/// pp_print_index
-fn step_13() -> Unit {
-  pp_print_index_c.set(fn(
-    x713 : @pp.Formatter,
-  ) -> ((Int64) -> Unit raise) {
-    fn(x714 : Int64) -> Unit raise {
-      ((x711 : @pp.Formatter, x712 : Int64) => {
-        pp_enclose(
-          "<",
-          ">",
-          fn(x709 : @pp.Formatter) -> ((Int64) -> Unit raise) {
-            fn(x710 : Int64) -> Unit {
-              @pp.Formatter::print_string(x709, Int64::to_string(x710))
-            }
-          },
-          x711,
-          x712,
-        )
-      })(x713, x714)
-    }
-  })
-}
-
-///|
-let pp_print_index_c : @lib.Cell[
-  (@pp.Formatter) -> ((Int64) -> Unit raise) raise,
-] = @lib.Cell::new("pp_print_index")
-
-///|
 /// `pp_print_index`
-fn pp_print_index(x : @pp.Formatter) -> ((Int64) -> Unit raise) raise {
-  pp_print_index_c.get()(x)
+fn pp_print_index(fmt : @pp.Formatter) -> (Int64) -> Unit raise {
+  i => pp_enclose(
+    "<",
+    ">",
+    f => n => @pp.Formatter::print_string(f, Int64::to_string(n)),
+    fmt,
+    i,
+  )
 }
 
 ///|
@@ -4693,7 +4656,7 @@ fn step_14() -> Unit raise {
         ((
           x729 : @pp.Formatter,
           x730 : ((Int64, @list.List[Int64]), @list.List[Litmat[Int64]]),
-        ) => pp_print_iclause(pp_print_index, x729, x730))(x731, x732)
+        ) => pp_print_iclause(f => pp_print_index(f), x729, x730))(x731, x732)
       }
     }),
   )
@@ -4716,39 +4679,9 @@ fn[TA] string_of_nclause(x733 : @list.List[Litmat[TA]]) -> String raise {
 }
 
 ///|
-/// print_iclause_i
-fn step_15() -> Unit {
-  print_iclause_i_c.set((
-    x754 : ((Int64, @list.List[Int64]), @list.List[Litmat[Int64]]),
-  ) => {
-    pp_nl(
-      fn(
-        x752 : @pp.Formatter,
-      ) -> ((((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])) -> Unit raise) {
-        fn(
-          x753 : ((Int64, @list.List[Int64]), @list.List[Litmat[Int64]]),
-        ) -> Unit raise {
-          ((
-            x750 : @pp.Formatter,
-            x751 : ((Int64, @list.List[Int64]), @list.List[Litmat[Int64]]),
-          ) => pp_print_iclause(pp_print_index, x750, x751))(x752, x753)
-        }
-      },
-      @pp.std_formatter,
-      x754,
-    )
-  })
-}
-
-///|
-let print_iclause_i_c : @lib.Cell[(Iclause[Int64]) -> Unit raise] = @lib.Cell::new(
-  "print_iclause_i",
-)
-
-///|
 /// print_matrix_i
 fn step_16() -> Unit {
-  let t758 = pp_print_matrix(pp_print_index)
+  let t758 = pp_print_matrix(f => pp_print_index(f))
   print_matrix_i_c.set((
     x759 : @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])],
   ) => pp_nl(t758, @pp.std_formatter, x759))
@@ -5233,20 +5166,15 @@ type Contrapositive1[TA] = (
 )
 
 ///|
-/// db
-fn step_17() -> Unit {
-  db_v1_c.set(Map([], capacity=10000))
-}
-
-///|
-let db_v1_c : @lib.Cell[
-  Map[Int64, @list.List[Contrapositive1[Int64]]],
-] = @lib.Cell::new("db")
+let db_v1_map : Map[Int64, @list.List[Contrapositive1[Int64]]] = Map(
+  [],
+  capacity=10000,
+)
 
 ///|
 /// `db`
 fn db_v1() -> Map[Int64, @list.List[Contrapositive1[Int64]]] {
-  db_v1_c.get()
+  db_v1_map
 }
 
 ///|
@@ -9354,83 +9282,31 @@ pub fn nanocop(
 }
 
 ///|
-/// LEANCOP_TAC
-fn step_21() -> Unit {
-  leancop_tac_v1_c.set(leancop_tac)
-}
-
-///|
-let leancop_tac_v1_c : @lib.Cell[
-  (@list.List[@kernel.Thm]) -> @tactics.Tactic raise,
-] = @lib.Cell::new("LEANCOP_TAC")
-
-///|
 /// `LEANCOP_TAC`
-pub fn leancop_tac_v1(x : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
-  leancop_tac_v1_c.get()(x)
+pub fn leancop_tac_v1(thms : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
+  leancop_tac(thms)
 }
-
-///|
-/// LEANCOP
-fn step_22() -> Unit {
-  leancop_v1_c.set(fn(
-    x1135 : @list.List[@kernel.Thm],
-  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
-    fn(x1136 : @kernel.Term) -> @kernel.Thm raise { leancop(x1135, x1136) }
-  })
-}
-
-///|
-let leancop_v1_c : @lib.Cell[
-  (@list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
-] = @lib.Cell::new("LEANCOP")
 
 ///|
 /// `LEANCOP`
 pub fn leancop_v1(
-  x : @list.List[@kernel.Thm],
-) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-  leancop_v1_c.get()(x)
+  thms : @list.List[@kernel.Thm],
+) -> (@kernel.Term) -> @kernel.Thm raise {
+  tm => leancop(thms, tm)
 }
-
-///|
-/// NANOCOP_TAC
-fn step_23() -> Unit {
-  nanocop_tac_v1_c.set(nanocop_tac)
-}
-
-///|
-let nanocop_tac_v1_c : @lib.Cell[
-  (@list.List[@kernel.Thm]) -> @tactics.Tactic raise,
-] = @lib.Cell::new("NANOCOP_TAC")
 
 ///|
 /// `NANOCOP_TAC`
-pub fn nanocop_tac_v1(x : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
-  nanocop_tac_v1_c.get()(x)
+pub fn nanocop_tac_v1(thms : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
+  nanocop_tac(thms)
 }
-
-///|
-/// NANOCOP
-fn step_24() -> Unit {
-  nanocop_v1_c.set(fn(
-    x1137 : @list.List[@kernel.Thm],
-  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
-    fn(x1138 : @kernel.Term) -> @kernel.Thm raise { nanocop(x1137, x1138) }
-  })
-}
-
-///|
-let nanocop_v1_c : @lib.Cell[
-  (@list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
-] = @lib.Cell::new("NANOCOP")
 
 ///|
 /// `NANOCOP`
 pub fn nanocop_v1(
-  x : @list.List[@kernel.Thm],
-) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-  nanocop_v1_c.get()(x)
+  thms : @list.List[@kernel.Thm],
+) -> (@kernel.Term) -> @kernel.Thm raise {
+  tm => nanocop(thms, tm)
 }
 
 ///|
@@ -9444,19 +9320,10 @@ fn load_steps() -> Unit raise {
   step_7()
   step_8()
   step_9()
-  step_10()
-  step_11()
   step_12()
-  step_13()
   step_14()
-  step_15()
   step_16()
-  step_17()
   step_18()
   step_19()
   step_20()
-  step_21()
-  step_22()
-  step_23()
-  step_24()
 }

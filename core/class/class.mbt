@@ -247,60 +247,21 @@ fn step_6() -> Unit {
 }
 
 ///|
-/// is_select
-fn step_7() -> Unit {
-  is_select_c.set(fn(x24 : @kernel.Term) -> Bool {
-    ((x23 : @kernel.Term) => @basics.is_binder("@", x23))(x24)
-  })
-}
-
-///|
-let is_select_c : @lib.Cell[(@kernel.Term) -> Bool raise] = @lib.Cell::new(
-  "is_select",
-)
-
-///|
 /// `is_select`
-pub fn is_select(x : @kernel.Term) -> Bool raise {
-  is_select_c.get()(x)
+pub fn is_select(tm : @kernel.Term) -> Bool {
+  @basics.is_binder("@", tm)
 }
-
-///|
-/// dest_select
-fn step_8() -> Unit {
-  dest_select_c.set((x25 : @kernel.Term) => @basics.dest_binder("@", x25))
-}
-
-///|
-let dest_select_c : @lib.Cell[
-  (@kernel.Term) -> (@kernel.Term, @kernel.Term) raise,
-] = @lib.Cell::new("dest_select")
 
 ///|
 /// `dest_select`
-pub fn dest_select(x : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
-  dest_select_c.get()(x)
+pub fn dest_select(tm : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
+  @basics.dest_binder("@", tm)
 }
-
-///|
-/// mk_select
-fn step_9() -> Unit {
-  mk_select_c.set(fn(x28 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
-    ((x26 : @kernel.Term, x27 : @kernel.Term) => {
-      @basics.mk_binder("@", x26, x27)
-    })(x28.0, x28.1)
-  })
-}
-
-///|
-let mk_select_c : @lib.Cell[
-  ((@kernel.Term, @kernel.Term)) -> @kernel.Term raise,
-] = @lib.Cell::new("mk_select")
 
 ///|
 /// `mk_select`
 pub fn mk_select(x : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
-  mk_select_c.get()(x)
+  @basics.mk_binder("@", x.0, x.1)
 }
 
 ///|
@@ -2994,9 +2955,6 @@ fn load_steps() -> Unit raise {
   step_4()
   step_5()
   step_6()
-  step_7()
-  step_8()
-  step_9()
   step_10()
   step_11()
   step_12()

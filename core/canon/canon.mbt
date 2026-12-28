@@ -1886,7 +1886,7 @@ fn step_11() -> Unit raise {
   ) -> @kernel.Thm raise {
     let tm_1 = x147
     @simp.pure_rewrite_conv(
-      @basics.find_terms(@class.is_select, tm_1).map(select_elim_thm),
+      @basics.find_terms(t => @class.is_select(t), tm_1).map(select_elim_thm),
     )(tm_1)
   }
   let pth_1 = @bool.ispec(@term_syntax.parse_term("(P : (A) -> Bool)"), @class.thm("SELECT_AX"))
@@ -1916,7 +1916,7 @@ fn step_11() -> Unit raise {
     x149 : @kernel.Term,
   ) -> @kernel.Thm raise {
     let tm_3 = x149
-    let t = @basics.find_term(@class.is_select, tm_3)
+    let t = @basics.find_term(t => @class.is_select(t), tm_3)
     let th1_1 = select_ax_thm(t)
     let itm = @bool.mk_imp(@kernel.concl(th1_1), tm_3)
     let th2_1 = @bool.disch_all(@bool.mp(@kernel.assume_rule(itm), th1_1))

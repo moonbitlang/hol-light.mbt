@@ -1,110 +1,66 @@
 // Translated from upstream meson.ml; edit this file directly.
 
 ///|
-/// meson_depth
-fn step_1() -> Unit {
-  meson_depth_c.set(Ref::{ val: false, })
-}
-
-///|
-let meson_depth_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("meson_depth")
+let meson_depth_ref : Ref[Bool] = { val: false }
 
 ///|
 /// `meson_depth`
 fn meson_depth() -> Ref[Bool] {
-  meson_depth_c.get()
+  meson_depth_ref
 }
 
 ///|
-/// meson_prefine
-fn step_2() -> Unit {
-  meson_prefine_c.set(Ref::{ val: true, })
-}
-
-///|
-let meson_prefine_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("meson_prefine")
+let meson_prefine_ref : Ref[Bool] = { val: true }
 
 ///|
 /// `meson_prefine`
 fn meson_prefine() -> Ref[Bool] {
-  meson_prefine_c.get()
+  meson_prefine_ref
 }
 
 ///|
-/// meson_dcutin
-fn step_3() -> Unit {
-  meson_dcutin_c.set(Ref::{ val: 1L, })
-}
-
-///|
-let meson_dcutin_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new("meson_dcutin")
+let meson_dcutin_ref : Ref[Int64] = { val: 1L }
 
 ///|
 /// `meson_dcutin`
 fn meson_dcutin() -> Ref[Int64] {
-  meson_dcutin_c.get()
+  meson_dcutin_ref
 }
 
 ///|
-/// meson_skew
-fn step_4() -> Unit {
-  meson_skew_c.set(Ref::{ val: 3L, })
-}
-
-///|
-let meson_skew_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new("meson_skew")
+let meson_skew_ref : Ref[Int64] = { val: 3L }
 
 ///|
 /// `meson_skew`
 fn meson_skew() -> Ref[Int64] {
-  meson_skew_c.get()
+  meson_skew_ref
 }
 
 ///|
-/// meson_brand
-fn step_5() -> Unit {
-  meson_brand_c.set(Ref::{ val: false, })
-}
-
-///|
-let meson_brand_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("meson_brand")
+let meson_brand_ref : Ref[Bool] = { val: false }
 
 ///|
 /// `meson_brand`
 fn meson_brand() -> Ref[Bool] {
-  meson_brand_c.get()
+  meson_brand_ref
 }
 
 ///|
-/// meson_split_limit
-fn step_6() -> Unit {
-  meson_split_limit_c.set(Ref::{ val: 8L, })
-}
-
-///|
-let meson_split_limit_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new(
-  "meson_split_limit",
-)
+let meson_split_limit_ref : Ref[Int64] = { val: 8L }
 
 ///|
 /// `meson_split_limit`
 fn meson_split_limit() -> Ref[Int64] {
-  meson_split_limit_c.get()
+  meson_split_limit_ref
 }
 
 ///|
-/// meson_chatty
-fn step_7() -> Unit {
-  meson_chatty_c.set(Ref::{ val: false, })
-}
-
-///|
-let meson_chatty_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("meson_chatty")
+let meson_chatty_ref : Ref[Bool] = { val: false }
 
 ///|
 /// `meson_chatty`
 fn meson_chatty() -> Ref[Bool] {
-  meson_chatty_c.get()
+  meson_chatty_ref
 }
 
 ///|
@@ -149,33 +105,18 @@ priv enum FolGoal {
 }
 
 ///|
-/// offinc
-fn step_8() -> Unit {
-  offinc_c.set(10000L)
-}
-
-///|
-let offinc_c : @lib.Cell[Int64] = @lib.Cell::new("offinc")
-
-///|
 /// `offinc`
 fn offinc() -> Int64 {
-  offinc_c.get()
+  10000L
 }
 
 ///|
-/// inferences
-fn step_9() -> Unit {
-  inferences_c.set(Ref::{ val: 0L, })
-}
-
-///|
-let inferences_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new("inferences")
+let inferences_ref : Ref[Int64] = { val: 0L }
 
 ///|
 /// `inferences`
 pub fn inferences() -> Ref[Int64] {
-  inferences_c.get()
+  inferences_ref
 }
 
 ///|
@@ -2183,86 +2124,9 @@ fn[TC, TD] mk_contraposes_l(
 }
 
 ///|
-/// optimize_rules
-fn step_13() -> Unit {
-  optimize_rules_c.set((
-    x195 : @list.List[
-      (
-        Int64,
-        @list.List[
-          (
-            (
-              @list.List[(Int64, @list.List[FolTerm])],
-              (Int64, @list.List[FolTerm]),
-            ),
-            (Int64, @kernel.Thm),
-          ),
-        ],
-      ),
-    ],
-  ) => {
-    x195.map(fn(
-        x194 : (
-          Int64,
-          @list.List[
-            (
-              (
-                @list.List[(Int64, @list.List[FolTerm])],
-                (Int64, @list.List[FolTerm]),
-              ),
-              (Int64, @kernel.Thm),
-            ),
-          ],
-        ),
-      ) -> (
-        Int64,
-        @list.List[
-          (
-            (
-              @list.List[(Int64, @list.List[FolTerm])],
-              (Int64, @list.List[FolTerm]),
-            ),
-            (Int64, @kernel.Thm),
-          ),
-        ],
-      ) {
-        let (a, b) = x194
-        (a, optimize_clause_order_l(b))
-      })
-  })
-}
-
-///|
-let optimize_rules_c : @lib.Cell[
-  (
-    @list.List[
-      (
-        Int64,
-        @list.List[
-          (
-            (@list.List[FolAtom], (Int64, @list.List[FolTerm])),
-            (Int64, @kernel.Thm),
-          ),
-        ],
-      ),
-    ],
-  ) -> @list.List[
-    (
-      Int64,
-      @list.List[
-        (
-          (@list.List[FolAtom], (Int64, @list.List[FolTerm])),
-          (Int64, @kernel.Thm),
-        ),
-      ],
-    ),
-  ] raise,
-] = @lib.Cell::new("optimize_rules")
-
-///|
 /// `optimize_rules`
 fn optimize_rules(
-  x : @list.List[
+  rules : @list.List[
     (
       Int64,
       @list.List[
@@ -2283,8 +2147,8 @@ fn optimize_rules(
       ),
     ],
   ),
-] raise {
-  optimize_rules_c.get()(x)
+] {
+  rules.map(fn(x) { (x.0, optimize_clause_order_l(x.1)) })
 }
 
 ///|
@@ -4708,22 +4572,9 @@ pub fn gen_meson_tac(
 }
 
 ///|
-/// ASM_MESON_TAC
-fn step_21() -> Unit {
-  asm_meson_tac_c.set((x486 : @list.List[@kernel.Thm]) => {
-    gen_meson_tac(0L, 50L, 1L, x486)
-  })
-}
-
-///|
-let asm_meson_tac_c : @lib.Cell[
-  (@list.List[@kernel.Thm]) -> @tactics.Tactic raise,
-] = @lib.Cell::new("ASM_MESON_TAC")
-
-///|
 /// `ASM_MESON_TAC`
-pub fn asm_meson_tac(x : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
-  asm_meson_tac_c.get()(x)
+pub fn asm_meson_tac(thms : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
+  gen_meson_tac(0L, 50L, 1L, thms)
 }
 
 ///|
@@ -4791,19 +4642,9 @@ pub fn meson(
 
 ///|
 fn load_steps() -> Unit raise {
-  step_1()
-  step_2()
-  step_3()
-  step_4()
-  step_5()
-  step_6()
-  step_7()
-  step_8()
-  step_9()
   step_10()
   step_11()
   step_12()
-  step_13()
   step_14()
   step_15()
   step_16()
@@ -4811,5 +4652,4 @@ fn load_steps() -> Unit raise {
   step_18()
   step_19()
   step_20()
-  step_21()
 }

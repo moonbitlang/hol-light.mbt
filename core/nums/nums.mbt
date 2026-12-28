@@ -1896,20 +1896,9 @@ pub fn dest_small_numeral(x196 : @kernel.Term) -> Int64 raise {
 }
 
 ///|
-/// is_numeral
-fn step_25() -> Unit {
-  is_numeral_c.set((x197 : @kernel.Term) => @lib.can(@basics.dest_numeral, x197))
-}
-
-///|
-let is_numeral_c : @lib.Cell[(@kernel.Term) -> Bool raise] = @lib.Cell::new(
-  "is_numeral",
-)
-
-///|
 /// `is_numeral`
-pub fn is_numeral(x : @kernel.Term) -> Bool raise {
-  is_numeral_c.get()(x)
+pub fn is_numeral(tm : @kernel.Term) -> Bool raise {
+  @lib.can(@basics.dest_numeral, tm)
 }
 
 ///|
@@ -2131,7 +2120,6 @@ fn load_steps() -> Unit raise {
   step_22()
   step_23()
   step_24()
-  step_25()
   step_26()
   step_27()
 }
