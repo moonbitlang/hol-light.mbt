@@ -12,7 +12,6 @@ theories/100/birthday	37
 theories/100/buffon	1095
 theories/100/cantor	39
 theories/100/cayley_hamilton	998
-theories/100/ceva	498
 theories/100/chords	661
 theories/100/circle	625
 theories/100/combinations	30
@@ -64,7 +63,6 @@ theories/100/reciprocity	48
 theories/100/sqrt	44
 theories/100/stirling	47
 theories/100/subsequence	37
-theories/100/thales	569
 theories/100/transcendence	1254
 theories/100/triangular	93
 theories/100/two_squares	45
@@ -81,8 +79,6 @@ theories/autoformalization/three_squares	641
 core/basics	1
 core/bool	1
 solvers/boyer_moore/make	35
-solvers/cadical/make	38
-solvers/cadical/test	36
 core/calc_int	6
 core/calc_num	5
 core/calc_rat	7
@@ -160,14 +156,11 @@ theories/examples/padics	230
 theories/examples/pell	58
 theories/examples/polylog	40
 theories/examples/prog	31
-solvers/prover9	41
 theories/examples/pseudoprime	67
 theories/examples/rectypes	690
 theories/examples/reduct	39
 theories/examples/safetyliveness	25
 theories/examples/schnirelmann	91
-theories/examples/solovay	249
-solvers/sos	32
 theories/examples/ste	24
 theories/examples/sylvester_gallai	329
 theories/examples/vitali	510
@@ -231,13 +224,8 @@ library/word_automata	47
 library/words	34
 core/lists	6
 theories/logic/make	81
-solvers/lp_arith/lp_arith	26
-solvers/lp_arith/lp_tests	35
 core/meson	1
 core/metis	1
-solvers/minisat/make	28
-solvers/minisat/minisat_prove	39
-solvers/minisat/taut	37
 theories/model/make	82
 theories/multivariate/canal	584
 theories/multivariate/cauchy	653
@@ -307,8 +295,6 @@ core/trivia	1
 theories/tutorial/Abstractions_and_quantifiers	24
 theories/tutorial/Changing_proof_style	37
 theories/tutorial/Custom_inference_rules	38
-theories/tutorial/Custom_tactics	247
-theories/tutorial/Defining_new_types	257
 theories/tutorial/Embedding_of_logics_deep	33
 theories/tutorial/Embedding_of_logics_shallow	30
 theories/tutorial/HOL_as_a_functional_programming_language	33
@@ -316,7 +302,6 @@ theories/tutorial/HOL_basics	35
 theories/tutorial/HOLs_number_systems	89
 theories/tutorial/Inductive_datatypes	22
 theories/tutorial/Inductive_definitions	32
-theories/tutorial/Linking_external_tools	40
 theories/tutorial/Number_theory	361
 theories/tutorial/Propositional_logic	35
 theories/tutorial/Real_analysis	43
@@ -325,8 +310,6 @@ theories/tutorial/Semantics_of_programming_languages_deep	29
 theories/tutorial/Semantics_of_programming_languages_shallow	36
 theories/tutorial/Sets_and_functions	31
 theories/tutorial/Tactics_and_tacticals	37
-theories/tutorial/Vectors	235
 theories/tutorial/Wellfounded_induction	40
 theories/unity/make	39
 core/wf	4
-theories/wz/make	1105

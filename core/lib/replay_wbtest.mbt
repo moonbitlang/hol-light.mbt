@@ -1,22 +1,4 @@
 ///|
-test "command replay: same shape and inputs, any file names" {
-  replay_command(
-    "cd <F1>; csdp <F2> <F3>> <F4>",
-    [None, Some("problem\n"), None, None],
-    3,
-    [(2, "answer\n")],
-  )
-  file_of_string("/tmp/sos000000.dat-s", "problem\n")
-  let cmd = "cd /tmp; csdp /tmp/sos000000.dat-s /tmp/sos000000.out> /dev/null"
-  inspect(command_shape(cmd).0, content="cd <F1>; csdp <F2> <F3>> <F4>")
-  inspect(sys_command(cmd), content="3")
-  inspect(string_of_file("/tmp/sos000000.out"), content="answer")
-  // other inputs: not answered
-  file_of_string("/tmp/sos000000.dat-s", "another problem\n")
-  inspect(sys_command(cmd), content="127")
-}
-
-///|
 test "channels on in-memory files" {
   let oc = open_out("/tmp/chan.txt")
   output_string(oc, "p cnf 2 1\n")
@@ -35,19 +17,6 @@ test "channels on in-memory files" {
   }
   inspect(end, content="End_of_file")
   close_in(ic)
-}
-
-///|
-test "command replay: file names inside the files" {
-  replay_command(
-    "solve <F1> > <F2>",
-    [Some("c File <F1>\np cnf 1 1\n"), None],
-    0,
-    [(1, "read <F1>\n")],
-  )
-  file_of_string("/tmp/x7.cnf", "c File /tmp/x7.cnf\np cnf 1 1\n")
-  inspect(sys_command("solve /tmp/x7.cnf > /tmp/x7.cnf.out"), content="0")
-  inspect(string_of_file("/tmp/x7.cnf.out"), content="read /tmp/x7.cnf")
 }
 
 ///|

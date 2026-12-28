@@ -11,8 +11,8 @@ repository = "https://github.com/moonbitlang/hol-light.mbt"
 
 license = "BSD-2-Clause"
 
-keywords = [ "theorem-prover", "hol", "logic", "sat", "smt" ]
+keywords = [ "theorem-prover", "hol", "logic" ]
 
 preferred_target = "wasm-gc"
 
-description = "External and standalone solvers (MiniSat, CaDiCaL, Boyer-Moore, RQE, SOS, Prover9, GL, LP) for HOL Light in MoonBit"
+description = "Standalone pure-MoonBit solvers (Boyer-Moore, RQE, GL) for HOL Light in MoonBit"
