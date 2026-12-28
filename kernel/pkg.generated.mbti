@@ -154,6 +154,7 @@ pub impl Compare for Term
 pub impl Eq for Term
 pub impl Hash for Term
 
+#valtype_embeddable
 #derive(Eq, @debug.Debug)
 type Thm
 pub impl Compare for Thm
