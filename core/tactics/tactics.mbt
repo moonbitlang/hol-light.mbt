@@ -238,6 +238,45 @@ fn propagate_thm(th : Thm) -> Justification {
 type SeqJust = (Instantiation, List[Thm]) -> List[Thm] raise
 
 ///|
+
+///|
+fn is_null_inst(i : Instantiation) -> Bool {
+  i.0 is Empty && i.1 is Empty && i.2 is Empty
+}
+
+///|
+fn compose_insts_opt(
+  i1 : Instantiation,
+  i2 : Instantiation,
+) -> Instantiation raise {
+  if is_null_inst(i1) {
+    i2
+  } else if is_null_inst(i2) {
+    i1
+  } else {
+    compose_insts(i1, i2)
+  }
+}
+
+///|
+fn inst_goals_opt(i : Instantiation, gls : List[Goal]) -> List[Goal] raise {
+  if is_null_inst(i) {
+    gls
+  } else {
+    gls.map(gl => inst_goal(i, gl))
+  }
+}
+
+///|
+priv struct SeqStep {
+  mvs : List[Term]
+  insts : Instantiation
+  gls : List[Goal]
+  n : Int32
+  just : Justification
+}
+
+///|
 fn seqapply(
   l1 : List[Tactic],
   l2 : List[Goal],
@@ -252,20 +291,73 @@ fn seqapply(
           @list.List([])
         },
       )
-    (More(tac, tail=tacs), More(goal, tail=goals)) => {
-      let ((mvs1, insts1), gls1, just1) = tac(goal)
-      let goals1 = goals.map(gl => inst_goal(insts1, gl))
-      let ((mvs2, insts2), gls2, just2) = seqapply(tacs, goals1)
-      let n = gls1.length()
+    (More(tac, tail=Empty), More(goal, tail=Empty)) => {
+      let ((mvs, insts), gls, just1) = tac(goal)
+      let n = gls.length()
       let just : SeqJust = (i, ths) => {
         let (ths1, ths2) = @lib.chop_list(n, ths)
-        // `just1 ... :: just2 i ths2`: the tail is evaluated first.
-        let rest = just2(i, ths2)
-        rest.prepend(just1(compose_insts(insts2, i), ths1))
+        no_ths(ths2)
+        @list.singleton(just1(i, ths1))
       }
-      // The tuple is evaluated right to left.
-      let gls = gls1.map(gl => inst_goal(insts2, gl)).concat(gls2)
-      ((@lib.union(mvs1, mvs2), compose_insts(insts1, insts2)), gls, just)
+      ((mvs, insts), gls, just)
+    }
+    (More(_), More(_)) => {
+      let steps : Array[SeqStep] = []
+      let mut tacs = l1
+      let mut goals = l2
+      for ;; {
+        match (tacs, goals) {
+          (Empty, Empty) => break
+          (More(tac, tail=rest_tacs), More(goal, tail=rest_goals)) => {
+            let ((mvs1, insts1), gls1, just1) = tac(goal)
+            steps.push({
+              mvs: mvs1,
+              insts: insts1,
+              gls: gls1,
+              n: gls1.length(),
+              just: just1,
+            })
+            tacs = rest_tacs
+            goals = inst_goals_opt(insts1, rest_goals)
+          }
+          _ => raise Failure("seqapply: Length mismatch")
+        }
+      }
+      let m = steps.length()
+      let suffix_insts : Array[Instantiation] = Array::make(m, null_inst)
+      let mut mvs : List[Term] = @list.List([])
+      let mut insts = null_inst
+      let mut gls : List[Goal] = @list.List([])
+      for k = m - 1; k >= 0; k = k - 1 {
+        let step = steps[k]
+        let suf = insts
+        suffix_insts[k] = suf
+        let step_gls = inst_goals_opt(suf, step.gls)
+        gls = step_gls.concat(gls)
+        mvs = @lib.union(step.mvs, mvs)
+        insts = compose_insts_opt(step.insts, suf)
+      }
+      let just : SeqJust = (i, ths) => {
+        let slices : Array[List[Thm]] = Array(capacity=m)
+        let mut rem = ths
+        for k in 0..<m {
+          let (ths1, ths2) = @lib.chop_list(steps[k].n, rem)
+          slices.push(ths1)
+          rem = ths2
+        }
+        no_ths(rem)
+        // Evaluate justifications right to left to match OCaml's `::` order.
+        let mut acc : List[Thm] = @list.List([])
+        for k = m - 1; k >= 0; k = k - 1 {
+          let th = (steps[k].just)(
+            compose_insts_opt(suffix_insts[k], i),
+            slices[k],
+          )
+          acc = acc.prepend(th)
+        }
+        acc
+      }
+      ((mvs, insts), gls, just)
     }
     _ => raise Failure("seqapply: Length mismatch")
   }
@@ -350,25 +442,351 @@ pub fn try_tac(tac : Tactic) -> Tactic {
 }
 
 ///|
+priv enum JustNode {
+  Leaf(Int32)
+  Proved(Thm)
+  Step(Justification, Instantiation, Array[(Instantiation, Int32)])
+}
+
+///|
+priv struct EvalFrame {
+  node_id : Int32
+  inst : Instantiation
+  mut next_child : Int32
+  results : Array[Thm]
+}
+
+///|
+fn eval_just_tree(
+  nodes : Array[JustNode],
+  root : Int32,
+  total_leaves : Int32,
+  i : Instantiation,
+  ths : List[Thm],
+) -> Thm raise {
+  let ths_arr = ths.to_array()
+  if ths_arr.length() < total_leaves {
+    raise Failure("chop_list")
+  }
+  if ths_arr.length() > total_leaves {
+    match_failure()
+  }
+  let work : Array[EvalFrame] = []
+  let mut cur_id = root
+  let mut cur_inst = i
+  for ;; {
+    let delivered : Thm = match nodes[cur_id] {
+      Leaf(idx) => ths_arr[idx]
+      Proved(th) => @drule.instantiate_all(cur_inst, th)
+      Step(just, children_inst, children) => {
+        let m = children.length()
+        if m == 0 {
+          just(compose_insts_opt(children_inst, cur_inst), @list.List([]))
+        } else {
+          let (last_suf, last_child) = children[m - 1]
+          work.push({
+            node_id: cur_id,
+            inst: cur_inst,
+            next_child: m - 2,
+            results: Array(capacity=m),
+          })
+          cur_id = last_child
+          cur_inst = compose_insts_opt(last_suf, cur_inst)
+          continue
+        }
+      }
+    }
+    let mut val = delivered
+    for ;; {
+      match work.last() {
+        None => return val
+        Some(frame) => {
+          frame.results.push(val)
+          if frame.next_child >= 0 {
+            let idx = frame.next_child
+            frame.next_child = idx - 1
+            match nodes[frame.node_id] {
+              Step(_, _, children) => {
+                let (suf, child_id) = children[idx]
+                cur_id = child_id
+                cur_inst = compose_insts_opt(suf, frame.inst)
+              }
+              _ => abort("eval_just_tree: expected Step")
+            }
+            break
+          } else {
+            ignore(work.pop())
+            match nodes[frame.node_id] {
+              Step(just, children_inst, _) => {
+                // `frame.results` holds [th_{m-1}, ..., th_0]; prepending in
+                // order restores [th_0, ..., th_{m-1}].
+                let mut child_ths : List[Thm] = @list.List([])
+                for r in frame.results {
+                  child_ths = child_ths.prepend(r)
+                }
+                val = just(
+                  compose_insts_opt(children_inst, frame.inst),
+                  child_ths,
+                )
+              }
+              _ => abort("eval_just_tree: expected Step")
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+///|
+priv enum TacticTreeMode {
+  Seq(Array[Tactic])
+  Rep(Int32, Tactic)
+  Repeat(Tactic)
+}
+
+///|
+priv struct TreeChild {
+  mvs : List[Term]
+  inst : Instantiation
+  gls : List[Goal]
+  node_id : Int32
+}
+
+///|
+priv struct TreeFrame {
+  step_idx : Int32
+  parent_mvs : List[Term]
+  parent_inst : Instantiation
+  parent_just : Justification
+  done : Array[TreeChild]
+  remaining : List[Goal]
+}
+
+///|
+fn run_tactic_tree(
+  mode : TacticTreeMode,
+  g0 : Goal,
+  first_res : Goalstate?,
+) -> Goalstate raise {
+  let nodes : Array[JustNode] = []
+  let stack : Array[TreeFrame] = []
+  let mut leaf_count = 0
+  let mut cur_step = 0
+  let mut cur_goal = g0
+  let mut pending_first = first_res
+  for ;; {
+    let step_res : Goalstate? = match pending_first {
+      Some(gs) => {
+        pending_first = None
+        Some(gs)
+      }
+      None =>
+        match mode {
+          Seq(tacs) =>
+            if cur_step < tacs.length() {
+              Some(tacs[cur_step](cur_goal))
+            } else {
+              None
+            }
+          Rep(n, tac) => if cur_step < n { Some(tac(cur_goal)) } else { None }
+          Repeat(tac) =>
+            Some(tac(cur_goal)) catch {
+              Failure(_) => None
+              e => raise e
+            }
+        }
+    }
+    let finished : TreeChild = match step_res {
+      None => {
+        let leaf_id = nodes.length()
+        nodes.push(Leaf(leaf_count))
+        leaf_count = leaf_count + 1
+        {
+          mvs: @list.List([]),
+          inst: null_inst,
+          gls: @list.singleton(cur_goal),
+          node_id: leaf_id,
+        }
+      }
+      Some(((mvs, inst), gls, just)) =>
+        match gls {
+          Empty => {
+            let th_opt : Thm? = match mode {
+              Repeat(_) =>
+                Some(just(null_inst, @list.List([]))) catch {
+                  Failure(_) => None
+                  e => raise e
+                }
+              _ => Some(just(null_inst, @list.List([])))
+            }
+            match th_opt {
+              Some(th) => {
+                let node_id = nodes.length()
+                nodes.push(Proved(th))
+                { mvs, inst, gls: @list.List([]), node_id, }
+              }
+              None => {
+                let leaf_id = nodes.length()
+                nodes.push(Leaf(leaf_count))
+                leaf_count = leaf_count + 1
+                {
+                  mvs: @list.List([]),
+                  inst: null_inst,
+                  gls: @list.singleton(cur_goal),
+                  node_id: leaf_id,
+                }
+              }
+            }
+          }
+          More(first_g, tail=rest_g) => {
+            stack.push({
+              step_idx: cur_step,
+              parent_mvs: mvs,
+              parent_inst: inst,
+              parent_just: just,
+              done: [],
+              remaining: rest_g,
+            })
+            cur_step = cur_step + 1
+            cur_goal = first_g
+            continue
+          }
+        }
+    }
+    // Unwind `finished` up `stack`.
+    let mut child = finished
+    for ;; {
+      match stack.pop() {
+        None => {
+          let just : Justification = if child.gls.is_empty() {
+            match nodes[child.node_id] {
+              Proved(th) => propagate_thm(th)
+              _ =>
+                propagate_thm(
+                  eval_just_tree(
+                    nodes,
+                    child.node_id,
+                    0,
+                    null_inst,
+                    @list.List([]),
+                  ),
+                )
+            }
+          } else {
+            let root_id = child.node_id
+            let total_leaves = leaf_count
+            (i, ths) => eval_just_tree(nodes, root_id, total_leaves, i, ths)
+          }
+          return ((child.mvs, child.inst), child.gls, just)
+        }
+        Some(frame) => {
+          frame.done.push(child)
+          match frame.remaining {
+            More(next_g, tail=rest_g) => {
+              let next_goal = if is_null_inst(child.inst) {
+                next_g
+              } else {
+                inst_goal(child.inst, next_g)
+              }
+              let rest_goals = inst_goals_opt(child.inst, rest_g)
+              stack.push({ ..frame, remaining: rest_goals, })
+              cur_step = frame.step_idx + 1
+              cur_goal = next_goal
+              break
+            }
+            Empty => {
+              let m = frame.done.length()
+              let children : Array[(Instantiation, Int32)] = Array::make(
+                m,
+                (null_inst, 0),
+              )
+              let mut bmvs : List[Term] = @list.List([])
+              let mut binst = null_inst
+              let mut bgls : List[Goal] = @list.List([])
+              for k = m - 1; k >= 0; k = k - 1 {
+                let c = frame.done[k]
+                let suf = binst
+                children[k] = (suf, c.node_id)
+                let c_gls = inst_goals_opt(suf, c.gls)
+                bgls = c_gls.concat(bgls)
+                bmvs = @lib.union(c.mvs, bmvs)
+                binst = compose_insts_opt(c.inst, suf)
+              }
+              let step_id = nodes.length()
+              nodes.push(Step(frame.parent_just, binst, children))
+              if bgls.is_empty() {
+                let th = eval_just_tree(
+                  nodes,
+                  step_id,
+                  0,
+                  null_inst,
+                  @list.List([]),
+                )
+                nodes[step_id] = Proved(th)
+              }
+              child = {
+                mvs: @lib.union(frame.parent_mvs, bmvs),
+                inst: compose_insts_opt(frame.parent_inst, binst),
+                gls: bgls,
+                node_id: step_id,
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+///|
 /// `REPEAT tac`
 pub fn repeat_tac(tac : Tactic) -> Tactic {
-  fn go(g : Goal) -> Goalstate raise {
-    orelse_tac(then_tac(tac, go), all_tac)(g)
+  g => {
+    let first_res = tac(g) catch {
+      Failure(_) => return all_tac(g)
+      e => raise e
+    }
+    run_tactic_tree(Repeat(tac), g, Some(first_res))
   }
-
-  go
 }
 
 ///|
 /// `EVERY tacl`
 pub fn every(tacl : List[Tactic]) -> Tactic {
-  @lib.itlist(then_tac, tacl, all_tac)
+  match tacl {
+    Empty => all_tac
+    _ => {
+      let tacs = tacl.to_array()
+      g => run_tactic_tree(Seq(tacs), g, None)
+    }
+  }
 }
 
 ///|
 /// `FIRST tacl`
 pub fn first(tacl : List[Tactic]) -> Tactic {
-  g => @lib.end_itlist(orelse_tac, tacl)(g)
+  match tacl {
+    Empty => _ => raise Failure("end_itlist")
+    More(tac, tail=Empty) => tac
+    _ =>
+      g => {
+        for cur = tacl; cur is More(tac, tail=rest); {
+          match rest {
+            Empty => break tac(g)
+            _ =>
+              try tac(g) catch {
+                Failure(_) => continue rest
+                e => raise e
+              } noraise {
+                gs => break gs
+              }
+          }
+        } nobreak {
+          raise Failure("end_itlist")
+        }
+      }
+  }
 }
 
 ///|
@@ -408,7 +826,7 @@ pub fn replicate_tac(n : Int32, tac : Tactic) -> Tactic {
   if n <= 0 {
     all_tac
   } else {
-    then_tac(tac, replicate_tac(n - 1, tac))
+    g => run_tactic_tree(Rep(n, tac), g, None)
   }
 }
 
@@ -442,28 +860,34 @@ pub let all_then : ThmTactical = ttac => ttac
 ///|
 /// `REPEAT_TCL ttcl`
 pub fn repeat_tcl(ttcl : ThmTactical) -> ThmTactical {
-  fn go(ttac : ThmTactic) -> ThmTactic raise {
-    orelse_tcl(then_tcl(ttcl, go), all_then)(ttac)
-  }
+  ttac => {
+    fn go(th : Thm) -> Tactic raise {
+      ttcl(go)(th) catch {
+        Failure(_) => ttac(th)
+        e => raise e
+      }
+    }
 
-  go
+    go
+  }
 }
 
 ///|
 /// `REPEAT_GTCL ttcl`
 pub fn repeat_gtcl(ttcl : ThmTactical) -> ThmTactical {
-  fn go(ttac : ThmTactic) -> ThmTactic {
-    th => {
+  ttac => {
+    let rec : Ref[ThmTactic] = Ref::{ val: ttac, }
+    let go : ThmTactic = th => {
       g => {
-        ttcl(go(ttac))(th)(g) catch {
+        ttcl(rec.val)(th)(g) catch {
           Failure(_) => ttac(th)(g)
           e => raise e
         }
       }
     }
+    rec.val = go
+    go
   }
-
-  ttac => go(ttac)
 }
 
 ///|
@@ -473,13 +897,48 @@ pub let no_then : ThmTactical = _ => _ => raise Failure("NO_THEN")
 ///|
 /// `EVERY_TCL`
 pub fn every_tcl(ttcll : List[ThmTactical]) -> ThmTactical {
-  @lib.itlist(then_tcl, ttcll, all_then)
+  match ttcll {
+    Empty => all_then
+    More(ttcl, tail=Empty) => ttcl
+    _ => {
+      let arr = ttcll.to_array()
+      ttac => {
+        let mut cur = ttac
+        for i = arr.length() - 1; i >= 0; i = i - 1 {
+          cur = arr[i](cur)
+        }
+        cur
+      }
+    }
+  }
 }
 
 ///|
 /// `FIRST_TCL`
 pub fn first_tcl(ttcll : List[ThmTactical]) -> ThmTactical raise {
-  @lib.end_itlist(orelse_tcl, ttcll)
+  match ttcll {
+    Empty => raise Failure("end_itlist")
+    More(ttcl, tail=Empty) => ttcl
+    _ =>
+      ttac => {
+        th => {
+          for cur = ttcll; cur is More(ttcl, tail=rest); {
+            match rest {
+              Empty => break ttcl(ttac)(th)
+              _ =>
+                try ttcl(ttac)(th) catch {
+                  Failure(_) => continue rest
+                  e => raise e
+                } noraise {
+                  tac => break tac
+                }
+            }
+          } nobreak {
+            raise Failure("end_itlist")
+          }
+        }
+      }
+  }
 }
 
 // ---------------------------------------------------------------------------
