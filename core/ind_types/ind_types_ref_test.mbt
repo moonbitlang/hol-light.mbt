@@ -926,8 +926,9 @@ test "ind_types matches ind_types.ml" {
       #|deftype_mutual =  |- (#forall:fun(fun(fun(even_t,bool),bool),bool) (\P0:fun(even_t,bool). (#forall:fun(fun(fun(odd_t,bool),bool),bool) (\P1:fun(odd_t,bool). ((#==>:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (P0:fun(even_t,bool) #Ez:even_t)) ((#/\:fun(bool,fun(bool,bool)) (#forall:fun(fun(odd_t,bool),bool) (\a:odd_t. ((#==>:fun(bool,fun(bool,bool)) (P1:fun(odd_t,bool) a:odd_t)) (P0:fun(even_t,bool) (#Es:fun(odd_t,even_t) a:odd_t)))))) (#forall:fun(fun(even_t,bool),bool) (\a:even_t. ((#==>:fun(bool,fun(bool,bool)) (P0:fun(even_t,bool) a:even_t)) (P1:fun(odd_t,bool) (#Os:fun(even_t,odd_t) a:even_t)))))))) ((#/\:fun(bool,fun(bool,bool)) (#forall:fun(fun(even_t,bool),bool) (\x0:even_t. (P0:fun(even_t,bool) x0:even_t)))) (#forall:fun(fun(odd_t,bool),bool) (\x1:odd_t. (P1:fun(odd_t,bool) x1:odd_t))))))))) ;;  |- (#forall:fun(fun('Z0,bool),bool) (\f0:'Z0. (#forall:fun(fun(fun(odd_t,fun('Z1,'Z0)),bool),bool) (\f1:fun(odd_t,fun('Z1,'Z0)). (#forall:fun(fun(fun(even_t,fun('Z0,'Z1)),bool),bool) (\f2:fun(even_t,fun('Z0,'Z1)). (#?:fun(fun(fun(even_t,'Z0),bool),bool) (\fn0:fun(even_t,'Z0). (#?:fun(fun(fun(odd_t,'Z1),bool),bool) (\fn1:fun(odd_t,'Z1). ((#/\:fun(bool,fun(bool,bool)) ((#=:fun('Z0,fun('Z0,bool)) (fn0:fun(even_t,'Z0) #Ez:even_t)) f0:'Z0)) ((#/\:fun(bool,fun(bool,bool)) (#forall:fun(fun(odd_t,bool),bool) (\a:odd_t. ((#=:fun('Z0,fun('Z0,bool)) (fn0:fun(even_t,'Z0) (#Es:fun(odd_t,even_t) a:odd_t))) ((f1:fun(odd_t,fun('Z1,'Z0)) a:odd_t) (fn1:fun(odd_t,'Z1) a:odd_t)))))) (#forall:fun(fun(even_t,bool),bool) (\a:even_t. ((#=:fun('Z1,fun('Z1,bool)) (fn1:fun(odd_t,'Z1) (#Os:fun(even_t,odd_t) a:even_t))) ((f2:fun(even_t,fun('Z0,'Z1)) a:even_t) (fn0:fun(even_t,'Z0) a:even_t)))))))))))))))))
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _18372:bool
+      #|counter_genvar = _18367:bool
       #|
+
     ),
   )
 }

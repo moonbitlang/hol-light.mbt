@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/equal"
 
 import {
@@ -65,6 +65,8 @@ pub fn no_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn once_depth_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
+pub fn once_depth_conv_avoid(Map[@hol_light_kernel.Term, Unit], (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
 pub fn orelsec((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn pat_conv(@hol_light_kernel.Term, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
@@ -96,6 +98,8 @@ pub fn sym_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 pub fn thenc((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn top_depth_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn top_depth_conv_avoid(Map[@hol_light_kernel.Term, Unit], (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn top_sweep_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 

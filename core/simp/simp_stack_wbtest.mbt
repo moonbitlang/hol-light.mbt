@@ -295,3 +295,40 @@ test "walk_depth_sqconv matches recursive fast path across all five modes" {
     @kernel.concl(walk_depth_sqconv(SqTopSweep, top_sweep_sqconv, ss, 3, tm)),
   )
 }
+
+///|
+test "rewrite_conv and simp_conv avoid O(2^K) capture retries under nested binders" {
+  let a = @kernel.mk_vartype("A")
+  let fa = @kernel.mk_type("fun", @list.List([a, a]))
+  let f = @kernel.mk_var("f", fa)
+  let c = @kernel.mk_var("c", a)
+  let d = @kernel.mk_var("d", a)
+  let vars : Array[@kernel.Term] = []
+  let hyps : Array[@kernel.Thm] = []
+  // 20 colliding assumption rewrites `v_i = c |- v_i = c` plus one active rewrite `c = d`.
+  for i in 0..<20 {
+    let v = @kernel.mk_var("v" + i.to_string(), a)
+    vars.push(v)
+    hyps.push(@kernel.assume_rule(@basics.mk_eq(v, c)))
+  }
+  hyps.push(@kernel.assume_rule(@basics.mk_eq(c, d)))
+  // Build `\v0. \v1. ... \v19. f c` (where none of v0..v19 should be captured)
+  // and `\v0. \v1. ... \v19. f v0` (where v0 is bound and must stay v0, not rewrite to c/d).
+  let mut tm_rewrite = @kernel.mk_comb(f, c)
+  let mut tm_bound = @kernel.mk_comb(f, vars[0])
+  let mut want_rewrite = @kernel.mk_comb(f, d)
+  for i = vars.length() - 1; i >= 0; i = i - 1 {
+    tm_rewrite = @kernel.mk_abs(vars[i], tm_rewrite)
+    tm_bound = @kernel.mk_abs(vars[i], tm_bound)
+    want_rewrite = @kernel.mk_abs(vars[i], want_rewrite)
+  }
+  let thl = @list.List(hyps)
+  let r1 = pure_rewrite_conv(thl)(tm_rewrite)
+  assert_eq(@kernel.dest_eq(@kernel.concl(r1)).1, want_rewrite)
+  let r2 = pure_rewrite_conv(thl)(tm_bound)
+  assert_eq(@kernel.dest_eq(@kernel.concl(r2)).1, tm_bound)
+  let s1 = pure_simp_conv(thl)(tm_rewrite)
+  assert_eq(@kernel.dest_eq(@kernel.concl(s1)).1, want_rewrite)
+  let s2 = pure_simp_conv(thl)(tm_bound)
+  assert_eq(@kernel.dest_eq(@kernel.concl(s2)).1, tm_bound)
+}

@@ -749,8 +749,9 @@ test "wf matches wf.ml" {
       #|definitions = 60
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _10852:bool
+      #|counter_genvar = _10847:bool
       #|
+
     ),
   )
 }
