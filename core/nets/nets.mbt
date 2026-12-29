@@ -55,19 +55,187 @@ pub impl[A : NetCompare, B : NetCompare] NetCompare for (A, B) with fn net_compa
 
 ///|
 #valtype
-#derive(Eq, Hash)
+#derive(Hash)
 priv struct NetKey {
-  name : String
   arity : Int32
+  name : String
+}
+
+///|
+impl Eq for NetKey with fn equal(self, other) {
+  self.arity == other.arity && self.name == other.name
+}
+
+///|
+const SMALL_BRANCH_LIMIT : Int32 = 8
+
+///|
+priv enum BranchMap[K, V] {
+  Empty
+  Single(K, V)
+  Small(FixedArray[(K, V)])
+  Large(@hashmap.HashMap[K, V])
+}
+
+///|
+fn[K : Eq + Hash, V] BranchMap::get(self : BranchMap[K, V], key : K) -> V? {
+  match self {
+    Empty => None
+    Single(k, v) => if k == key { Some(v) } else { None }
+    Small(arr) => {
+      for i in 0..<arr.length() {
+        let entry = arr[i]
+        if entry.0 == key {
+          return Some(entry.1)
+        }
+      }
+      None
+    }
+    Large(m) => m.get(key)
+  }
+}
+
+///|
+fn[K : Eq + Hash, V] BranchMap::insert(
+  self : BranchMap[K, V],
+  key : K,
+  value : V,
+) -> BranchMap[K, V] {
+  match self {
+    Empty => Single(key, value)
+    Single(k, v) =>
+      if k == key {
+        Single(key, value)
+      } else {
+        Small([(k, v), (key, value)])
+      }
+    Small(arr) => {
+      let n = arr.length()
+      for i in 0..<n {
+        if arr[i].0 == key {
+          let next = arr.copy()
+          next[i] = (key, value)
+          return Small(next)
+        }
+      }
+      if n < SMALL_BRANCH_LIMIT {
+        let next = FixedArray::makei(n + 1, i => {
+          if i < n {
+            arr[i]
+          } else {
+            (key, value)
+          }
+        })
+        Small(next)
+      } else {
+        let mut m = @hashmap.HashMap::empty()
+        for i in 0..<n {
+          let entry = arr[i]
+          m = m.insert(entry.0, entry.1)
+        }
+        Large(m.insert(key, value))
+      }
+    }
+    Large(m) => Large(m.insert(key, value))
+  }
+}
+
+///|
+fn[K : Eq + Hash, V] BranchMap::insert_with(
+  self : BranchMap[K, V],
+  key : K,
+  value : V,
+  f : (K, V, V) -> V,
+) -> BranchMap[K, V] {
+  match self {
+    Empty => Single(key, value)
+    Single(k, v) =>
+      if k == key {
+        Single(key, f(key, v, value))
+      } else {
+        Small([(k, v), (key, value)])
+      }
+    Small(arr) => {
+      let n = arr.length()
+      for i in 0..<n {
+        let entry = arr[i]
+        if entry.0 == key {
+          let next = arr.copy()
+          next[i] = (key, f(key, entry.1, value))
+          return Small(next)
+        }
+      }
+      if n < SMALL_BRANCH_LIMIT {
+        let next = FixedArray::makei(n + 1, i => {
+          if i < n {
+            arr[i]
+          } else {
+            (key, value)
+          }
+        })
+        Small(next)
+      } else {
+        let mut m = @hashmap.HashMap::empty()
+        for i in 0..<n {
+          let entry = arr[i]
+          m = m.insert(entry.0, entry.1)
+        }
+        Large(m.insert(key, value))
+      }
+    }
+    Large(m) =>
+      match m.get(key) {
+        Some(v) => Large(m.insert(key, f(key, v, value)))
+        None => Large(m.insert(key, value))
+      }
+  }
+}
+
+///|
+fn[K : Eq + Hash, V] BranchMap::merge_with(
+  self : BranchMap[K, V],
+  other : BranchMap[K, V],
+  f : (K, V, V) -> V,
+) -> BranchMap[K, V] {
+  match (self, other) {
+    (Empty, r) => r
+    (l, Empty) => l
+    (Large(m1), Large(m2)) => Large(m1.merge_with(m2, f))
+    (Single(k, v1), Large(m2)) =>
+      match m2.get(k) {
+        Some(v2) => Large(m2.insert(k, f(k, v1, v2)))
+        None => Large(m2.insert(k, v1))
+      }
+    (Small(arr1), Large(m2)) => {
+      let mut m = m2
+      for i in 0..<arr1.length() {
+        let (k, v1) = arr1[i]
+        m = match m.get(k) {
+          Some(v2) => m.insert(k, f(k, v1, v2))
+          None => m.insert(k, v1)
+        }
+      }
+      Large(m)
+    }
+    (l, Single(k, v2)) => l.insert_with(k, v2, f)
+    (l, Small(arr2)) => {
+      let mut acc = l
+      for i in 0..<arr2.length() {
+        let (k, v2) = arr2[i]
+        acc = acc.insert_with(k, v2, f)
+      }
+      acc
+    }
+  }
 }
 
 ///|
 /// A persistent term net.
 struct Net[A] {
   vnet : Net[A]?
-  cnets : @hashmap.HashMap[NetKey, Net[A]]
-  lcnets : @hashmap.HashMap[NetKey, Net[A]]
-  lnets : @hashmap.HashMap[Int32, Net[A]]
+  cnets : BranchMap[NetKey, Net[A]]
+  lcnets : BranchMap[NetKey, Net[A]]
+  lnets : BranchMap[Int32, Net[A]]
   tips : List[A]
 }
 
@@ -84,9 +252,9 @@ priv enum Label {
 pub fn[A] empty_net() -> Net[A] {
   {
     vnet: None,
-    cnets: @hashmap.HashMap::empty(),
-    lcnets: @hashmap.HashMap::empty(),
-    lnets: @hashmap.HashMap::empty(),
+    cnets: Empty,
+    lcnets: Empty,
+    lnets: Empty,
     tips: Default::default(),
   }
 }
