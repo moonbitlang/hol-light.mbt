@@ -374,8 +374,9 @@ test "nums matches nums.ml" {
       #|is_numeral = true false
       #|print = SUC 0 = 1
       #|neg ! mk_numeral: negative argument
-      #|counter_genvar = _2148:bool
+      #|counter_genvar = _2145:bool
       #|
+
     ),
   )
 }

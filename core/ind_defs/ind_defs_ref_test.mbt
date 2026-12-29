@@ -337,8 +337,9 @@ test "ind_defs matches ind_defs.ml" {
       #|axioms = 0
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _424:bool
+      #|counter_genvar = _422:bool
       #|
+
     ),
   )
 }

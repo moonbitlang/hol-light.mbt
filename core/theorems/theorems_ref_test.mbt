@@ -623,8 +623,9 @@ test "theorems matches theorems.ml" {
       #|axioms = 0
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?6
-      #|counter_genvar = _383:bool
+      #|counter_genvar = _381:bool
       #|
+
     ),
   )
 }

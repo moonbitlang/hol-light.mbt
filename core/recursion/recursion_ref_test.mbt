@@ -297,8 +297,9 @@ test "recursion matches recursion.ml" {
       #|recdef_fail =  |- ((#=:fun('?1,fun('?1,bool)) (#bad:fun(num,'?1) (#SUC:fun(num,num) n:num))) (#bad:fun(num,'?1) n:num))
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?2
-      #|counter_genvar = _2156:bool
+      #|counter_genvar = _2153:bool
       #|
+
     ),
   )
 }
