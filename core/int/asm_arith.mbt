@@ -683,15 +683,12 @@ fn term_has_relevant_num_elim(
 }
 
 ///|
-fn run_rule_with_nodes(
+fn run_rule_thm(
   rule : (@kernel.Term) -> @kernel.Thm raise,
   pool : Array[ConjNode],
   indices : Array[Int32],
   goal_w : @kernel.Term,
-  orig_w : @kernel.Term,
-  use_contr : Bool,
-  g : @tactics.Goal,
-) -> @tactics.Goalstate raise {
+) -> @kernel.Thm raise {
   let mut tm = goal_w
   for idx in indices {
     tm = @bool.mk_imp(pool[idx].term, tm)
@@ -702,10 +699,174 @@ fn run_rule_with_nodes(
     th = @bool.mp(th, pool[indices[i]].prove())
     i = i - 1
   }
-  if use_contr {
-    th = @bool.contr(orig_w, th)
+  th
+}
+
+///|
+fn solve_single_goal(
+  domain : ArithDomain,
+  rule : (@kernel.Term) -> @kernel.Thm raise,
+  all_nodes : Array[ConjNode],
+  is_rel : Array[Bool],
+  pool : Array[ConjNode],
+  is_bf : Array[Bool],
+  bf_all : Array[Int32],
+  all_idx : Array[Int32],
+  contr_cache : Ref[@kernel.Thm?],
+  w : @kernel.Term,
+) -> @kernel.Thm raise {
+  let true_tm = @kernel.mk_const("T", @list.List([]))
+  let false_tm = @kernel.mk_const("F", @list.List([]))
+  if w == true_tm {
+    return @bool.thm("TRUTH")
   }
-  @tactics.accept_tac(th)(g)
+  for node in all_nodes {
+    if node.term == w {
+      return node.prove()
+    }
+  }
+  let n_all = all_nodes.length()
+  let n = pool.length()
+  let opaque_goal = is_opaque_non_arith_goal(domain, w)
+  if opaque_goal {
+    match contr_cache.val {
+      Some(th_f) => return @bool.contr(w, th_f)
+      None => ()
+    }
+  }
+  let target_w = if opaque_goal { false_tm } else { w }
+  let finish = (th : @kernel.Thm) => {
+    if opaque_goal {
+      contr_cache.val = Some(th)
+      @bool.contr(w, th)
+    } else {
+      th
+    }
+  }
+  // Tiered execution:
+  //   Tier 1: connected branch-free atomic (when goal has numeric leaves)
+  //   Tier 2: connected relevant (when goal has numeric leaves or COND guards)
+  //   Tier 3: all branch-free atomic
+  //   Tier 4: all relevant
+  let mut last_err : Error? = None
+  let goal_leaves : Map[@kernel.Term, Unit] = Map([])
+  let goal_guards : Map[@kernel.Term, Unit] = Map([])
+  if !opaque_goal {
+    collect_formula_leaves(domain, w, @list.List([]), goal_leaves)
+    collect_cond_guards(w, goal_guards)
+  }
+  let has_seed = !opaque_goal &&
+    (!goal_leaves.is_empty() || !goal_guards.is_empty())
+  let mut tried_t1 = false
+  let mut t1_len = -1
+  let mut tried_t2 = false
+  let mut t2_set : Array[Bool] = []
+  let mut t2_len = -1
+  let mut tried_t3 = false
+  let mut t3_len = -1
+  if has_seed {
+    let t1 = connected_indices(domain, goal_leaves, goal_guards, pool, is_bf)
+    try {
+      return finish(run_rule_thm(rule, pool, t1, target_w))
+    } catch {
+      Failure(_) as e => {
+        last_err = Some(e)
+        tried_t1 = true
+        t1_len = t1.length()
+      }
+      e => raise e
+    }
+    let all_allowed = Array::make(n, true)
+    let t2 = connected_indices(
+      domain, goal_leaves, goal_guards, pool, all_allowed,
+    )
+    if t2.length() > t1_len {
+      try {
+        return finish(run_rule_thm(rule, pool, t2, target_w))
+      } catch {
+        Failure(_) as e => {
+          last_err = Some(e)
+          tried_t2 = true
+          t2_len = t2.length()
+          t2_set = Array::make(n, false)
+          for idx in t2 {
+            t2_set[idx] = true
+          }
+        }
+        e => raise e
+      }
+    }
+  }
+  // Tier 3: all branch-free atomic (skip if already covered by Tier 1 or Tier 2).
+  let t3_needed = if tried_t1 && bf_all.length() == t1_len {
+    false
+  } else if tried_t2 {
+    let mut has_new = false
+    for idx in bf_all {
+      if !t2_set[idx] {
+        has_new = true
+        break
+      }
+    }
+    has_new
+  } else {
+    !(opaque_goal && bf_all.is_empty())
+  }
+  if t3_needed {
+    try {
+      return finish(run_rule_thm(rule, pool, bf_all, target_w))
+    } catch {
+      Failure(_) as e => {
+        last_err = Some(e)
+        tried_t3 = true
+        t3_len = bf_all.length()
+      }
+      e => raise e
+    }
+  }
+  // Tier 4: all relevant (skip if already tried identically in Tier 1, 2, or 3).
+  let t4_needed = !(opaque_goal && n == 0) &&
+    !(tried_t1 && t1_len == n) &&
+    !(tried_t2 && t2_len == n) &&
+    !(tried_t3 && t3_len == n)
+  if t4_needed {
+    try {
+      return finish(run_rule_thm(rule, pool, all_idx, target_w))
+    } catch {
+      Failure(_) as e => last_err = Some(e)
+      e => raise e
+    }
+  }
+  // Tier 5 (NumDom compatibility fallback): upstream ASM_ARITH_TAC can extract
+  // integer case splits via PRE/SUB/DIV/MOD elimination even from dropped
+  // non-arithmetic assumptions (e.g. `r - 1` inside an uninterpreted predicate).
+  if domain is NumDom && n < n_all {
+    let extra : Array[Int32] = []
+    for i = 0; i < n_all; i = i + 1 {
+      if is_rel[i] || term_has_relevant_num_elim(all_nodes[i].term, goal_leaves) {
+        extra.push(i)
+      }
+    }
+    if extra.length() > n {
+      try {
+        return finish(run_rule_thm(rule, all_nodes, extra, target_w))
+      } catch {
+        Failure(_) as e => last_err = Some(e)
+        e => raise e
+      }
+    }
+  }
+  // Tier 6 (exact upstream compatibility fallback): if all fast tiers failed
+  // and either `opaque_goal` replaced `w` with `F` or some non-forall
+  // assumptions were dropped, retry with `w` and all non-forall assumptions
+  // (e.g. an opaque goal entailed by a COND-guarded assumption).
+  if opaque_goal || n < n_all {
+    return run_rule_thm(rule, all_nodes, Array::makei(n_all, i => i), w)
+  }
+  match last_err {
+    Some(e) => raise e
+    None => raise Failure("ASM_ARITH_TAC")
+  }
 }
 
 ///|
@@ -776,8 +937,6 @@ fn tiered_asm_arith_tac(
     }
   }
   let n = pool.length()
-  let opaque_goal = is_opaque_non_arith_goal(domain, w)
-  let target_w = if opaque_goal { false_tm } else { w }
   // 3. Classify branch-free atomic conjuncts in `pool`.
   let is_bf : Array[Bool] = Array::makei(n, i => {
     is_branch_free_atomic(domain, pool[i].term)
@@ -789,142 +948,19 @@ fn tiered_asm_arith_tac(
       bf_all.push(i)
     }
   }
-  // 4. Tiered execution:
-  //    Tier 1: connected branch-free atomic (when goal has numeric leaves)
-  //    Tier 2: connected relevant (when goal has numeric leaves or COND guards)
-  //    Tier 3: all branch-free atomic
-  //    Tier 4: all relevant
-  let mut last_err : Error? = None
-  let goal_leaves : Map[@kernel.Term, Unit] = Map([])
-  let goal_guards : Map[@kernel.Term, Unit] = Map([])
-  if !opaque_goal {
-    collect_formula_leaves(domain, w, @list.List([]), goal_leaves)
-    collect_cond_guards(w, goal_guards)
-  }
-  let has_seed = !opaque_goal &&
-    (!goal_leaves.is_empty() || !goal_guards.is_empty())
-  let mut tried_t1 = false
-  let mut t1_len = -1
-  let mut tried_t2 = false
-  let mut t2_set : Array[Bool] = []
-  let mut t2_len = -1
-  let mut tried_t3 = false
-  let mut t3_len = -1
-  if has_seed {
-    let t1 = connected_indices(domain, goal_leaves, goal_guards, pool, is_bf)
-    try {
-      return run_rule_with_nodes(rule, pool, t1, target_w, w, opaque_goal, g)
-    } catch {
-      Failure(_) as e => {
-        last_err = Some(e)
-        tried_t1 = true
-        t1_len = t1.length()
-      }
-      e => raise e
-    }
-    let all_allowed = Array::make(n, true)
-    let t2 = connected_indices(
-      domain, goal_leaves, goal_guards, pool, all_allowed,
-    )
-    if t2.length() > t1_len {
-      try {
-        return run_rule_with_nodes(rule, pool, t2, target_w, w, opaque_goal, g)
-      } catch {
-        Failure(_) as e => {
-          last_err = Some(e)
-          tried_t2 = true
-          t2_len = t2.length()
-          t2_set = Array::make(n, false)
-          for idx in t2 {
-            t2_set[idx] = true
-          }
-        }
-        e => raise e
-      }
-    }
-  }
-  // Tier 3: all branch-free atomic (skip if already covered by Tier 1 or Tier 2).
-  let t3_needed = if tried_t1 && bf_all.length() == t1_len {
-    false
-  } else if tried_t2 {
-    let mut has_new = false
-    for idx in bf_all {
-      if !t2_set[idx] {
-        has_new = true
-        break
-      }
-    }
-    has_new
-  } else {
-    !(opaque_goal && bf_all.is_empty())
-  }
-  if t3_needed {
-    try {
-      return run_rule_with_nodes(
-        rule, pool, bf_all, target_w, w, opaque_goal, g,
+  // 4. Split top-level goal conjunctions so each conjunct gets its own tight
+  //    connected slice and independent COND/case splits while reusing `pool`.
+  let contr_cache : Ref[@kernel.Thm?] = { val: None, }
+  fn solve_goal(sub_w : @kernel.Term) -> @kernel.Thm raise {
+    if @basics.is_conj(sub_w) {
+      let (l, r) = @basics.dest_conj(sub_w)
+      @bool.conj(solve_goal(l), solve_goal(r))
+    } else {
+      solve_single_goal(
+        domain, rule, all_nodes, is_rel, pool, is_bf, bf_all, all_idx, contr_cache,
+        sub_w,
       )
-    } catch {
-      Failure(_) as e => {
-        last_err = Some(e)
-        tried_t3 = true
-        t3_len = bf_all.length()
-      }
-      e => raise e
     }
   }
-  // Tier 4: all relevant (skip if already tried identically in Tier 1, 2, or 3).
-  let t4_needed = !(opaque_goal && n == 0) &&
-    !(tried_t1 && t1_len == n) &&
-    !(tried_t2 && t2_len == n) &&
-    !(tried_t3 && t3_len == n)
-  if t4_needed {
-    try {
-      return run_rule_with_nodes(
-        rule, pool, all_idx, target_w, w, opaque_goal, g,
-      )
-    } catch {
-      Failure(_) as e => last_err = Some(e)
-      e => raise e
-    }
-  }
-  // Tier 5 (NumDom compatibility fallback): upstream ASM_ARITH_TAC can extract
-  // integer case splits via PRE/SUB/DIV/MOD elimination even from dropped
-  // non-arithmetic assumptions (e.g. `r - 1` inside an uninterpreted predicate).
-  if domain is NumDom && n < n_all {
-    let extra : Array[Int32] = []
-    for i = 0; i < n_all; i = i + 1 {
-      if is_rel[i] || term_has_relevant_num_elim(all_nodes[i].term, goal_leaves) {
-        extra.push(i)
-      }
-    }
-    if extra.length() > n {
-      try {
-        return run_rule_with_nodes(
-          rule, all_nodes, extra, target_w, w, opaque_goal, g,
-        )
-      } catch {
-        Failure(_) as e => last_err = Some(e)
-        e => raise e
-      }
-    }
-  }
-  // Tier 6 (exact upstream compatibility fallback): if all fast tiers failed
-  // and either `opaque_goal` replaced `w` with `F` or some non-forall
-  // assumptions were dropped, retry with `w` and all non-forall assumptions
-  // (e.g. an opaque goal entailed by a COND-guarded assumption).
-  if opaque_goal || n < n_all {
-    return run_rule_with_nodes(
-      rule,
-      all_nodes,
-      Array::makei(n_all, i => i),
-      w,
-      w,
-      false,
-      g,
-    )
-  }
-  match last_err {
-    Some(e) => raise e
-    None => raise Failure("ASM_ARITH_TAC")
-  }
+  @tactics.accept_tac(solve_goal(w))(g)
 }

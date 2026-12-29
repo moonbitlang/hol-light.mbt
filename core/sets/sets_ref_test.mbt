@@ -7493,7 +7493,7 @@ test "sets matches sets.ml" {
       #|definitions = 234
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?3
-      #|counter_genvar = _66954:bool
+      #|counter_genvar = _66950:bool
       #|
     ),
   )
