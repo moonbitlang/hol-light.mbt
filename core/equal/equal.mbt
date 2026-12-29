@@ -176,23 +176,72 @@ pub fn orelsec(conv1 : Conv, conv2 : Conv) -> Conv {
 ///|
 /// `FIRST_CONV`
 pub fn first_conv(l : List[Conv]) -> Conv raise {
-  @lib.end_itlist(orelsec, l)
+  match l {
+    Empty => raise Failure("end_itlist")
+    More(c, tail=Empty) => c
+    _ =>
+      t => {
+        for cur = l; cur is More(c, tail=rest); {
+          match rest {
+            Empty => break c(t)
+            _ =>
+              try c(t) catch {
+                Failure(_) => continue rest
+                e => raise e
+              } noraise {
+                th => break th
+              }
+          }
+        } nobreak {
+          raise Failure("end_itlist")
+        }
+      }
+  }
 }
 
 ///|
 /// `EVERY_CONV`
 pub fn every_conv(l : List[Conv]) -> Conv {
-  @lib.itlist(thenc, l, all_conv)
+  match l {
+    Empty => all_conv
+    More(c0, tail=rest0) =>
+      t => {
+        let th0 = c0(t)
+        for cur = rest0, th = th0; cur is More(c, tail=rest); {
+          let th2 = c(@kernel.rand(@kernel.concl(th)))
+          continue rest, @kernel.trans(th, th2)
+        } nobreak {
+          th
+        }
+      }
+  }
 }
 
 ///|
 /// `REPEATC`: apply a conversion repeatedly until it fails.
 pub fn repeatc(conv : Conv) -> Conv {
-  fn go(t : Term) -> Thm raise {
-    orelsec(thenc(conv, go), all_conv)(t)
+  t => {
+    let mut cur_tm = t
+    let mut acc : Thm? = None
+    for ;; {
+      try {
+        let th = conv(cur_tm)
+        let next_tm = @kernel.rand(@kernel.concl(th))
+        acc = match acc {
+          None => Some(th)
+          Some(prev) => Some(@kernel.trans(prev, th))
+        }
+        cur_tm = next_tm
+      } catch {
+        Failure(_) =>
+          break match acc {
+            None => @kernel.refl(t)
+            Some(th) => th
+          }
+        e => raise e
+      }
+    }
   }
-
-  go
 }
 
 ///|
@@ -344,18 +393,6 @@ pub fn binop2_conv(conv1 : Conv, conv2 : Conv) -> Conv {
 // ---------------------------------------------------------------------------
 
 ///|
-fn thencqc(conv1 : Conv, conv2 : Conv, tm : Term) -> Thm raise {
-  let th1 = conv1(tm)
-  try {
-    let th2 = conv2(@kernel.rand(@kernel.concl(th1)))
-    @kernel.trans(th1, th2)
-  } catch {
-    Failure(_) => th1
-    e => raise e
-  }
-}
-
-///|
 /// `COMB_QCONV`: the outer handler also covers the inner fallback.
 fn comb_qconv(conv : Conv, tm : Term) -> Thm raise {
   match tm {
@@ -403,21 +440,283 @@ fn sub_qconv(conv : Conv, tm : Term) -> Thm raise {
 }
 
 ///|
+const DEPTH_STACK_CUTOFF : Int32 = 64
+
+///|
+priv enum DepthMode {
+  OnceDepth
+  Depth
+  Redepth
+  TopDepth
+  TopSweep
+}
+
+///|
+priv enum DepthFrame {
+  CombLeft(Term, Term, Term, Thm?) // (orig_tm, l, r, pre_acc)
+  CombRight(Term, Term, Term, Thm?, Thm?) // (orig_tm, l, r, th1_opt, pre_acc)
+  AbsBody(Term, Term, Term, Thm?) // (orig_tm, v, bod, pre_acc)
+}
+
+///|
+fn trans_opt(a : Thm?, b : Thm) -> Thm raise {
+  match a {
+    None => b
+    Some(prev) => @kernel.trans(prev, b)
+  }
+}
+
+///|
+fn apply_post_sub(
+  mode : DepthMode,
+  conv : Conv,
+  orig : Term,
+  p_acc : Thm?,
+  sub_res : Thm?,
+) -> (Thm?, (Thm, Term)?) raise {
+  match mode {
+    OnceDepth => (sub_res, None)
+    TopSweep =>
+      match sub_res {
+        Some(th2) => (Some(trans_opt(p_acc, th2)), None)
+        None => (p_acc, None)
+      }
+    Depth =>
+      match sub_res {
+        Some(th1) =>
+          try {
+            let th2 = repeatqc(conv, @kernel.rand(@kernel.concl(th1)))
+            (Some(@kernel.trans(th1, th2)), None)
+          } catch {
+            Failure(_) => (Some(th1), None)
+            e => raise e
+          }
+        None =>
+          (Some(repeatqc(conv, orig)), None) catch {
+            Failure(_) => (None, None)
+            e => raise e
+          }
+      }
+    Redepth =>
+      match sub_res {
+        Some(th1) => {
+          let acc1 = trans_opt(p_acc, th1)
+          try {
+            let th2 = conv(@kernel.rand(@kernel.concl(th1)))
+            (
+              None,
+              Some((@kernel.trans(acc1, th2), @kernel.rand(@kernel.concl(th2)))),
+            )
+          } catch {
+            Failure(_) => (Some(acc1), None)
+            e => raise e
+          }
+        }
+        None =>
+          try {
+            let th2 = conv(orig)
+            (
+              None,
+              Some((trans_opt(p_acc, th2), @kernel.rand(@kernel.concl(th2)))),
+            )
+          } catch {
+            Failure(_) => (p_acc, None)
+            e => raise e
+          }
+      }
+    TopDepth =>
+      match sub_res {
+        None => (p_acc, None)
+        Some(th2) => {
+          let acc1 = trans_opt(p_acc, th2)
+          let rhs2 = @kernel.rand(@kernel.concl(th2))
+          try {
+            let th3 = conv(rhs2)
+            (
+              None,
+              Some((@kernel.trans(acc1, th3), @kernel.rand(@kernel.concl(th3)))),
+            )
+          } catch {
+            Failure(_) => (Some(acc1), None)
+            e => raise e
+          }
+        }
+      }
+  }
+}
+
+///|
+fn walk_depth_qconv(mode : DepthMode, conv : Conv, root : Term) -> Thm raise {
+  let stack : Array[DepthFrame] = []
+  let mut cur = root
+  let mut pre_acc : Thm? = None
+  for ;; {
+    // 1. Top-down step (before descending into subterms).
+    let mut done_res : Thm? = None
+    let mut has_done = false
+    match mode {
+      OnceDepth =>
+        try {
+          let th = conv(cur)
+          done_res = Some(th)
+          has_done = true
+        } catch {
+          Failure(_) => ()
+          e => raise e
+        }
+      TopDepth | TopSweep =>
+        try {
+          let th1 = repeatqc(conv, cur)
+          pre_acc = Some(trans_opt(pre_acc, th1))
+          cur = @kernel.rand(@kernel.concl(th1))
+        } catch {
+          Failure(_) => ()
+          e => raise e
+        }
+      Depth | Redepth => ()
+    }
+    // 2. Descend into subterms unless top-down already completed this node.
+    if !has_done {
+      match cur {
+        Comb(l, r) => {
+          stack.push(CombLeft(cur, l, r, pre_acc))
+          cur = l
+          pre_acc = None
+          continue
+        }
+        Abs(v, bod) => {
+          stack.push(AbsBody(cur, v, bod, pre_acc))
+          cur = bod
+          pre_acc = None
+          continue
+        }
+        _ => {
+          // Leaf: `sub_qconv` fails; run post-subterm step directly.
+          let orig = cur
+          let mut cont_node = false
+          match mode {
+            OnceDepth => done_res = None
+            TopSweep => done_res = pre_acc
+            Depth =>
+              done_res = Some(repeatqc(conv, orig)) catch {
+                Failure(_) => None
+                e => raise e
+              }
+            Redepth =>
+              try {
+                let th2 = conv(orig)
+                pre_acc = Some(trans_opt(pre_acc, th2))
+                cur = @kernel.rand(@kernel.concl(th2))
+                cont_node = true
+              } catch {
+                Failure(_) => done_res = pre_acc
+                e => raise e
+              }
+            TopDepth => done_res = pre_acc
+          }
+          if cont_node {
+            continue
+          }
+        }
+      }
+    }
+    // 3. Unwind `done_res` up `stack`.
+    let mut child_res = done_res
+    for ;; {
+      match stack.pop() {
+        None =>
+          match child_res {
+            Some(th) => return th
+            None => raise Failure("DEPTH_QCONV")
+          }
+        Some(CombLeft(orig, l, r, p_acc)) => {
+          stack.push(CombRight(orig, l, r, child_res, p_acc))
+          cur = r
+          pre_acc = None
+          break
+        }
+        Some(CombRight(orig, l, r, th1_opt, p_acc)) => {
+          let sub_res : Thm? = match (th1_opt, child_res) {
+            (Some(th1), Some(th2)) => Some(@kernel.mk_comb_rule(th1, th2))
+            (Some(th1), None) => Some(ap_thm(th1, r))
+            (None, Some(th2)) => Some(ap_term(l, th2))
+            (None, None) => None
+          }
+          let (next_child, next_reenter) = apply_post_sub(
+            mode, conv, orig, p_acc, sub_res,
+          )
+          match next_reenter {
+            Some((nacc, ncur)) => {
+              pre_acc = Some(nacc)
+              cur = ncur
+              break
+            }
+            None => child_res = next_child
+          }
+        }
+        Some(AbsBody(orig, v, bod, p_acc)) => {
+          let sub_res : Thm? = match child_res {
+            None => None
+            Some(th) =>
+              Some(
+                @kernel.abs_rule(v, th) catch {
+                  Failure(_) => {
+                    let gv = @basics.genvar(@kernel.type_of(v))
+                    let gbod = @kernel.vsubst(@list.singleton((gv, v)), bod)
+                    let gth = @kernel.abs_rule(
+                      gv,
+                      walk_depth_qconv(mode, conv, gbod),
+                    )
+                    let gtm = @kernel.concl(gth)
+                    let (l, r) = @kernel.dest_eq(gtm)
+                    let v1 = @kernel.variant(@kernel.frees(gtm), v)
+                    let l1 = @basics.alpha(v1, l)
+                    let r1 = @basics.alpha(v1, r)
+                    @kernel.eq_mp(alpha_rule(gtm, @basics.mk_eq(l1, r1)), gth)
+                  }
+                  e => raise e
+                },
+              )
+          }
+          let (next_child, next_reenter) = apply_post_sub(
+            mode, conv, orig, p_acc, sub_res,
+          )
+          match next_reenter {
+            Some((nacc, ncur)) => {
+              pre_acc = Some(nacc)
+              cur = ncur
+              break
+            }
+            None => child_res = next_child
+          }
+        }
+      }
+    }
+  }
+}
+
+///|
 fn once_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
-  fn go(t : Term) -> Thm raise {
+  fn go(t : Term, depth : Int32) -> Thm raise {
+    if depth >= DEPTH_STACK_CUTOFF {
+      return walk_depth_qconv(OnceDepth, conv, t)
+    }
     conv(t) catch {
-      Failure(_) => sub_qconv(go, t)
+      Failure(_) => sub_qconv(s => go(s, depth + 1), t)
       e => raise e
     }
   }
-  go(tm)
+  go(tm, 0)
 }
 
 ///|
 fn depth_qconv(conv : Conv, tm : Term) -> Thm raise {
-  fn go(t : Term) -> Thm raise {
+  fn go(t : Term, depth : Int32) -> Thm raise {
+    if depth >= DEPTH_STACK_CUTOFF {
+      return walk_depth_qconv(Depth, conv, t)
+    }
     try {
-      let th1 = sub_qconv(go, t)
+      let th1 = sub_qconv(s => go(s, depth + 1), t)
       try {
         let th2 = repeatqc(conv, @kernel.rand(@kernel.concl(th1)))
         @kernel.trans(th1, th2)
@@ -430,77 +729,123 @@ fn depth_qconv(conv : Conv, tm : Term) -> Thm raise {
       e => raise e
     }
   }
-  go(tm)
+  go(tm, 0)
 }
 
 ///|
 fn redepth_qconv(conv : Conv, tm : Term) -> Thm raise {
-  fn go(t : Term) -> Thm raise {
-    try {
-      let th1 = sub_qconv(go, t)
-      try {
-        let th2 = thencqc(conv, go, @kernel.rand(@kernel.concl(th1)))
-        @kernel.trans(th1, th2)
+  fn go(t : Term, depth : Int32) -> Thm raise {
+    if depth >= DEPTH_STACK_CUTOFF {
+      return walk_depth_qconv(Redepth, conv, t)
+    }
+    let mut cur = t
+    let mut acc : Thm? = None
+    for ;; {
+      let (th, cont) = try {
+        let th1 = sub_qconv(s => go(s, depth + 1), cur)
+        try {
+          let th2 = conv(@kernel.rand(@kernel.concl(th1)))
+          (@kernel.trans(th1, th2), true)
+        } catch {
+          Failure(_) => (th1, false)
+          e => raise e
+        }
       } catch {
-        Failure(_) => th1
+        Failure(_) =>
+          (conv(cur), true) catch {
+            Failure(_) as err =>
+              match acc {
+                Some(th) => break th
+                None => raise err
+              }
+            e => raise e
+          }
         e => raise e
       }
-    } catch {
-      Failure(_) => thencqc(conv, go, t)
-      e => raise e
+      let next_acc = match acc {
+        None => th
+        Some(prev) => @kernel.trans(prev, th)
+      }
+      if !cont {
+        break next_acc
+      }
+      acc = Some(next_acc)
+      cur = @kernel.rand(@kernel.concl(th))
     }
   }
-  go(tm)
+  go(tm, 0)
 }
 
 ///|
 fn top_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
-  fn go(t : Term) -> Thm raise {
-    fn after_sub(t1 : Term) -> Thm raise {
-      let th1 = sub_qconv(go, t1)
-      try {
-        let th2 = thencqc(conv, go, @kernel.rand(@kernel.concl(th1)))
-        @kernel.trans(th1, th2)
-      } catch {
-        Failure(_) => th1
-        e => raise e
-      }
+  fn go(t : Term, depth : Int32) -> Thm raise {
+    if depth >= DEPTH_STACK_CUTOFF {
+      return walk_depth_qconv(TopDepth, conv, t)
     }
-    try {
-      let th1 = repeatqc(conv, t)
+    let mut cur = t
+    let mut acc : Thm? = None
+    for ;; {
       try {
-        let th2 = after_sub(@kernel.rand(@kernel.concl(th1)))
-        @kernel.trans(th1, th2)
+        let th1 = repeatqc(conv, cur)
+        acc = match acc {
+          None => Some(th1)
+          Some(prev) => Some(@kernel.trans(prev, th1))
+        }
+        cur = @kernel.rand(@kernel.concl(th1))
       } catch {
-        Failure(_) => th1
+        Failure(_) => ()
         e => raise e
       }
-    } catch {
-      Failure(_) => after_sub(t)
-      e => raise e
+      let th2 = sub_qconv(s => go(s, depth + 1), cur) catch {
+        Failure(_) as err =>
+          match acc {
+            Some(th) => break th
+            None => raise err
+          }
+        e => raise e
+      }
+      let next_acc = match acc {
+        None => th2
+        Some(prev) => @kernel.trans(prev, th2)
+      }
+      let rhs2 = @kernel.rand(@kernel.concl(th2))
+      try {
+        let th3 = conv(rhs2)
+        acc = Some(@kernel.trans(next_acc, th3))
+        cur = @kernel.rand(@kernel.concl(th3))
+      } catch {
+        Failure(_) => break next_acc
+        e => raise e
+      }
     }
   }
-  go(tm)
+  go(tm, 0)
 }
 
 ///|
 fn top_sweep_qconv(conv : Conv, tm : Term) -> Thm raise {
-  fn go(t : Term) -> Thm raise {
+  fn go(t : Term, depth : Int32) -> Thm raise {
+    if depth >= DEPTH_STACK_CUTOFF {
+      return walk_depth_qconv(TopSweep, conv, t)
+    }
     try {
       let th1 = repeatqc(conv, t)
       try {
-        let th2 = sub_qconv(go, @kernel.rand(@kernel.concl(th1)))
+        let th2 = sub_qconv(
+          s => go(s, depth + 1),
+          @kernel.rand(@kernel.concl(th1)),
+        )
         @kernel.trans(th1, th2)
       } catch {
         Failure(_) => th1
         e => raise e
       }
     } catch {
-      Failure(_) => sub_qconv(go, t)
+      Failure(_) => sub_qconv(s => go(s, depth + 1), t)
       e => raise e
     }
   }
-  go(tm)
+  go(tm, 0)
 }
 
 ///|
@@ -534,22 +879,130 @@ pub fn top_sweep_conv(c : Conv) -> Conv {
 }
 
 ///|
+priv enum BinopFrame {
+  BinopLeft(Term, Term) // (op1, r)
+  BinopRight(Term, Thm) // (op1, lth)
+}
+
+///|
+fn walk_depth_binop_conv(op : Term, conv : Conv, root : Term) -> Thm raise {
+  let stack : Array[BinopFrame] = []
+  let mut cur = root
+  for ;; {
+    let mut val = match cur {
+      Comb(Comb(op1, _), _) if op1 == op => {
+        let (l, r) = @basics.dest_binop(op, cur)
+        stack.push(BinopLeft(op1, r))
+        cur = l
+        continue
+      }
+      _ => conv(cur)
+    }
+    for ;; {
+      match stack.pop() {
+        None => return val
+        Some(BinopLeft(op1, r)) => {
+          stack.push(BinopRight(op1, val))
+          cur = r
+          break
+        }
+        Some(BinopRight(op1, lth)) =>
+          val = @kernel.mk_comb_rule(ap_term(op1, lth), val)
+      }
+    }
+  }
+}
+
+///|
 /// `DEPTH_BINOP_CONV`: apply at the leaves of an `op`-tree (failures at
 /// leaves cause failure).
 pub fn depth_binop_conv(op : Term, conv : Conv) -> Conv {
-  fn go(tm : Term) -> Thm raise {
+  fn go(tm : Term, depth : Int32) -> Thm raise {
+    if depth >= DEPTH_STACK_CUTOFF {
+      return walk_depth_binop_conv(op, conv, tm)
+    }
     match tm {
       Comb(Comb(op1, _), _) if op1 == op => {
         let (l, r) = @basics.dest_binop(op, tm)
-        let lth = go(l)
-        let rth = go(r)
+        let lth = go(l, depth + 1)
+        let rth = go(r, depth + 1)
         @kernel.mk_comb_rule(ap_term(op1, lth), rth)
       }
       _ => conv(tm)
     }
   }
 
-  go
+  tm => go(tm, 0)
+}
+
+///|
+priv enum PathFrame {
+  PathRator(Term)
+  PathRand(Term)
+  PathAbs(Term, Term)
+}
+
+///|
+fn run_path_conv(
+  steps : Bytes,
+  start : Int32,
+  cnv : Conv,
+  tm : Term,
+) -> Thm raise {
+  let n = steps.length()
+  let frames : Array[PathFrame] = Array(capacity=n - start)
+  let mut cur = tm
+  for i in start..<n {
+    match steps[i] {
+      b'l' =>
+        match cur {
+          Comb(l, r) => {
+            frames.push(PathRator(r))
+            cur = l
+          }
+          _ => raise Failure("RATOR_CONV: Not a combination")
+        }
+      b'r' =>
+        match cur {
+          Comb(l, r) => {
+            frames.push(PathRand(l))
+            cur = r
+          }
+          _ => raise Failure("RAND_CONV: Not a combination")
+        }
+      _ => {
+        let (v, bod) = @kernel.dest_abs(cur)
+        frames.push(PathAbs(v, bod))
+        cur = bod
+      }
+    }
+  }
+  let mut th = cnv(cur)
+  for i = frames.length() - 1; i >= 0; i = i - 1 {
+    th = match frames[i] {
+      PathRator(r) => ap_thm(th, r)
+      PathRand(l) => @kernel.mk_comb_rule(@kernel.refl(l), th)
+      PathAbs(v, bod) =>
+        @kernel.abs_rule(v, th) catch {
+          Failure(_) => {
+            let gv = @basics.genvar(@kernel.type_of(v))
+            let gbod = @kernel.vsubst(@list.singleton((gv, v)), bod)
+            let gth = @kernel.abs_rule(
+              gv,
+              run_path_conv(steps, start + i + 1, cnv, gbod),
+            )
+            let gtm = @kernel.concl(gth)
+            let (l, r) = @kernel.dest_eq(gtm)
+            let v1 = @kernel.variant(@kernel.frees(gtm), v)
+            let l1 = @basics.alpha(v1, l)
+            let r1 = @basics.alpha(v1, r)
+            @kernel.eq_mp(alpha_rule(gtm, @basics.mk_eq(l1, r1)), gth)
+          }
+          e => raise e
+        }
+    }
+  }
+  th
 }
 
 ///|
@@ -557,36 +1010,138 @@ pub fn depth_binop_conv(op : Term, conv : Conv) -> Conv {
 pub fn path_conv(s : String, cnv : Conv) -> Conv {
   // As upstream's `explode`, one step per byte of the path.
   let steps = @utf8.encode(s)
-  let mut c = cnv
-  for i = steps.length() - 1; i >= 0; i = i - 1 {
-    c = match steps[i] {
-      b'l' => rator_conv(c)
-      b'r' => rand_conv(c)
-      _ => abs_conv(c)
+  match steps.length() {
+    0 => cnv
+    1 =>
+      match steps[0] {
+        b'l' => rator_conv(cnv)
+        b'r' => rand_conv(cnv)
+        _ => abs_conv(cnv)
+      }
+    _ => tm => run_path_conv(steps, 0, cnv, tm)
+  }
+}
+
+///|
+priv enum PatPlan {
+  PatApply
+  PatId
+  PatComb(PatPlan, PatPlan)
+  PatAbs(PatPlan)
+}
+
+///|
+priv enum PatBuildFrame {
+  BuildRand(Term) // waiting for rand plan; holds rator
+  BuildRator(PatPlan) // waiting for rator plan; holds rand plan
+  BuildAbs
+}
+
+///|
+fn build_pat_plan(xs : List[Term], root : Term) -> PatPlan raise {
+  let stack : Array[PatBuildFrame] = []
+  let mut cur = root
+  for ;; {
+    let mut plan : PatPlan = if xs.contains(cur) {
+      PatApply
+    } else if !xs.any(x => @basics.free_in(x, cur)) {
+      PatId
+    } else if @kernel.is_comb(cur) {
+      // Evaluate rand before rator to match OCaml's argument evaluation order.
+      stack.push(BuildRand(@kernel.rator(cur)))
+      cur = @kernel.rand(cur)
+      continue
+    } else {
+      stack.push(BuildAbs)
+      cur = @basics.body(cur)
+      continue
+    }
+    for ;; {
+      match stack.pop() {
+        None => return plan
+        Some(BuildRand(l)) => {
+          stack.push(BuildRator(plan))
+          cur = l
+          break
+        }
+        Some(BuildRator(rplan)) => plan = PatComb(plan, rplan)
+        Some(BuildAbs) => plan = PatAbs(plan)
+      }
     }
   }
-  c
+}
+
+///|
+priv enum PatExecFrame {
+  ExecCombR(PatPlan, Term) // waiting for right; holds (lplan, l)
+  ExecCombL(Thm) // waiting for left; holds rth
+  ExecAbs(PatPlan, Term, Term) // (body_plan, v, bod)
+}
+
+///|
+fn run_pat_plan(root_plan : PatPlan, conv : Conv, root_tm : Term) -> Thm raise {
+  let stack : Array[PatExecFrame] = []
+  let mut cur_plan = root_plan
+  let mut cur_tm = root_tm
+  for ;; {
+    let mut val = match cur_plan {
+      PatApply => conv(cur_tm)
+      PatId => @kernel.refl(cur_tm)
+      PatComb(lplan, rplan) =>
+        match cur_tm {
+          Comb(l, r) => {
+            // Evaluate right before left to match `comb2_conv`.
+            stack.push(ExecCombR(lplan, l))
+            cur_plan = rplan
+            cur_tm = r
+            continue
+          }
+          _ => raise Failure("COMB2_CONV: Not a combination")
+        }
+      PatAbs(bplan) => {
+        let (v, bod) = @kernel.dest_abs(cur_tm)
+        stack.push(ExecAbs(bplan, v, bod))
+        cur_plan = bplan
+        cur_tm = bod
+        continue
+      }
+    }
+    for ;; {
+      match stack.pop() {
+        None => return val
+        Some(ExecCombR(lplan, l)) => {
+          stack.push(ExecCombL(val))
+          cur_plan = lplan
+          cur_tm = l
+          break
+        }
+        Some(ExecCombL(rth)) => val = @kernel.mk_comb_rule(val, rth)
+        Some(ExecAbs(bplan, v, bod)) =>
+          val = @kernel.abs_rule(v, val) catch {
+            Failure(_) => {
+              let gv = @basics.genvar(@kernel.type_of(v))
+              let gbod = @kernel.vsubst(@list.singleton((gv, v)), bod)
+              let gth = @kernel.abs_rule(gv, run_pat_plan(bplan, conv, gbod))
+              let gtm = @kernel.concl(gth)
+              let (l, r) = @kernel.dest_eq(gtm)
+              let v1 = @kernel.variant(@kernel.frees(gtm), v)
+              let l1 = @basics.alpha(v1, l)
+              let r1 = @basics.alpha(v1, r)
+              @kernel.eq_mp(alpha_rule(gtm, @basics.mk_eq(l1, r1)), gth)
+            }
+            e => raise e
+          }
+      }
+    }
+  }
 }
 
 ///|
 /// `PAT_CONV`: apply `conv` where the pattern's bound variables occur.
 pub fn pat_conv(pat : Term, conv : Conv) -> Conv raise {
   let (xs, pbod) = @basics.strip_abs(pat)
-  fn pconv(pat : Term) -> Conv raise {
-    if xs.contains(pat) {
-      conv
-    } else if !xs.any(x => @basics.free_in(x, pat)) {
-      all_conv
-    } else if @kernel.is_comb(pat) {
-      // Arguments are evaluated right to left in OCaml.
-      let rc = pconv(@kernel.rand(pat))
-      comb2_conv(pconv(@kernel.rator(pat)), rc)
-    } else {
-      abs_conv(pconv(@basics.body(pat)))
-    }
-  }
-
-  pconv(pbod)
+  let plan = build_pat_plan(xs, pbod)
+  tm => run_pat_plan(plan, conv, tm)
 }
 
 ///|
