@@ -679,7 +679,7 @@ test "normalizer matches normalizer.ml" {
       #|norm_poly =  |- ((#=:fun(num,fun(num,bool)) ((#-:fun(num,fun(num,num)) ((#*:fun(num,fun(num,num)) ((#+:fun(num,fun(num,num)) x:num) y:num)) ((#+:fun(num,fun(num,num)) x:num) y:num))) ((#*:fun(num,fun(num,num)) x:num) x:num))) ((#-:fun(num,fun(num,num)) ((#*:fun(num,fun(num,num)) ((#+:fun(num,fun(num,num)) x:num) y:num)) ((#+:fun(num,fun(num,num)) x:num) y:num))) ((#*:fun(num,fun(num,num)) x:num) x:num)))
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _17247:bool
+      #|counter_genvar = _17242:bool
       #|
     ),
   )

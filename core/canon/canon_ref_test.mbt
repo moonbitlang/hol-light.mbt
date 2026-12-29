@@ -371,7 +371,7 @@ test "canon matches canon.ml" {
       #|CONJ_ACI_RULE =  |- ((#=:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) a:bool) b:bool)) c:bool)) ((#/\:fun(bool,fun(bool,bool)) c:bool) ((#/\:fun(bool,fun(bool,bool)) b:bool) a:bool)))
       #|DISJ_ACI_RULE =  |- ((#=:fun(bool,fun(bool,bool)) ((#\/:fun(bool,fun(bool,bool)) ((#\/:fun(bool,fun(bool,bool)) a:bool) b:bool)) c:bool)) ((#\/:fun(bool,fun(bool,bool)) c:bool) ((#\/:fun(bool,fun(bool,bool)) b:bool) a:bool)))
       #|Warning: inventing type variables
-      #|LAMBDA_ELIM_CONV =  |- ((#=:fun(bool,fun(bool,bool)) (P:fun(fun('A,'B),bool) (\x:'A. ((f:fun('A,fun('?1,'B)) x:'A) y:'?1)))) (#forall:fun(fun(fun(fun('A,fun('?1,'B)),fun('?1,fun('A,'B))),bool),bool) (\_602:fun(fun('A,fun('?1,'B)),fun('?1,fun('A,'B))). ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(fun('A,fun('?1,'B)),bool),bool) (\f:fun('A,fun('?1,'B)). (#forall:fun(fun('?1,bool),bool) (\y:'?1. (#forall:fun(fun('A,bool),bool) (\x:'A. ((#=:fun('B,fun('B,bool)) (((_602:fun(fun('A,fun('?1,'B)),fun('?1,fun('A,'B))) f:fun('A,fun('?1,'B))) y:'?1) x:'A)) ((f:fun('A,fun('?1,'B)) x:'A) y:'?1))))))))) (P:fun(fun('A,'B),bool) ((_602:fun(fun('A,fun('?1,'B)),fun('?1,fun('A,'B))) f:fun('A,fun('?1,'B))) y:'?1))))))
+      #|LAMBDA_ELIM_CONV =  |- ((#=:fun(bool,fun(bool,bool)) (P:fun(fun('A,'B),bool) (\x:'A. ((f:fun('A,fun('?1,'B)) x:'A) y:'?1)))) (#forall:fun(fun(fun(fun('A,fun('?1,'B)),fun('?1,fun('A,'B))),bool),bool) (\_599:fun(fun('A,fun('?1,'B)),fun('?1,fun('A,'B))). ((#==>:fun(bool,fun(bool,bool)) (#forall:fun(fun(fun('A,fun('?1,'B)),bool),bool) (\f:fun('A,fun('?1,'B)). (#forall:fun(fun('?1,bool),bool) (\y:'?1. (#forall:fun(fun('A,bool),bool) (\x:'A. ((#=:fun('B,fun('B,bool)) (((_599:fun(fun('A,fun('?1,'B)),fun('?1,fun('A,'B))) f:fun('A,fun('?1,'B))) y:'?1) x:'A)) ((f:fun('A,fun('?1,'B)) x:'A) y:'?1))))))))) (P:fun(fun('A,'B),bool) ((_599:fun(fun('A,fun('?1,'B)),fun('?1,fun('A,'B))) f:fun('A,fun('?1,'B))) y:'?1))))))
       #|CONDS_ELIM_CONV =  |- ((#=:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) (((#COND:fun(bool,fun('A,fun('A,'A))) b:bool) x:'A) y:'A))) c:bool)) ((#\/:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) b:bool) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) x:'A)) c:bool))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) b:bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) y:'A)) c:bool))))
       #|CONDS_CELIM_CONV =  |- ((#=:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) (((#COND:fun(bool,fun('A,fun('A,'A))) b:bool) x:'A) y:'A))) c:bool)) ((#/\:fun(bool,fun(bool,bool)) ((#\/:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) b:bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) x:'A)) c:bool))) ((#\/:fun(bool,fun(bool,bool)) b:bool) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) y:'A)) c:bool))))
       #|ASSOC_CONV =  |- ((#=:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) a:bool) b:bool)) ((#/\:fun(bool,fun(bool,bool)) c:bool) d:bool))) ((#/\:fun(bool,fun(bool,bool)) a:bool) ((#/\:fun(bool,fun(bool,bool)) b:bool) ((#/\:fun(bool,fun(bool,bool)) c:bool) d:bool))))
@@ -381,7 +381,7 @@ test "canon matches canon.ml" {
       #|ASM_FOL_TAC = [[(#forall:fun(fun('A,bool),bool) (\x:'A. (P:fun('A,bool) x:'A)))] ?- (P:fun('A,bool) a:'A)]
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?2
-      #|counter_genvar = _603:bool
+      #|counter_genvar = _600:bool
       #|
     ),
   )

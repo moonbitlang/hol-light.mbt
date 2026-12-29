@@ -284,7 +284,7 @@ test "trivia matches trivia.ml" {
       #|inductive_type_store = 1 bool
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _510:bool
+      #|counter_genvar = _507:bool
       #|
     ),
   )

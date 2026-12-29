@@ -1806,7 +1806,7 @@ test "arith matches arith.ml" {
       #|definitions = 58
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _6923:bool
+      #|counter_genvar = _6918:bool
       #|
     ),
   )

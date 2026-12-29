@@ -712,7 +712,7 @@ test "grobner matches grobner.ml" {
       #|ring_false ! EQ_MP
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _17487:bool
+      #|counter_genvar = _17482:bool
       #|
     ),
   )

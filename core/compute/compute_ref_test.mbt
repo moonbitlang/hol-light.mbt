@@ -301,7 +301,7 @@ test "compute matches compute.ml" {
       #|eval_fail =  |- ((#=:fun(bool,fun(bool,bool)) p:bool) p:bool)
       #|add_funs =  |- ((#=:fun(bool,fun(bool,bool)) (#myneg:fun(bool,bool) (#myneg:fun(bool,bool) #T:bool))) #T:bool)
       #|restr =  |- ((#=:fun(bool,fun(bool,bool)) (#myneg:fun(bool,bool) ((#/\:fun(bool,fun(bool,bool)) #T:bool) #F:bool))) (#myneg:fun(bool,bool) #F:bool))
-      #|counter_genvar = _2069:bool
+      #|counter_genvar = _2066:bool
       #|
     ),
   )

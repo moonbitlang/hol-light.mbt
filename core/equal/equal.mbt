@@ -432,6 +432,80 @@ fn repeatqc(conv : Conv, tm : Term) -> Thm raise {
 }
 
 ///|
+let empty_avoid : Map[Term, Unit] = Map([])
+
+///|
+fn fresh_binder(avoid : Map[Term, Unit], bod : Term, v : Term) -> Term {
+  match v {
+    Var(s, ty) => {
+      let mut name = s + "'"
+      let mut cand = @kernel.mk_var(name, ty)
+      while avoid.contains(cand) || @kernel.vfree_in(cand, bod) {
+        name = name + "'"
+        cand = @kernel.mk_var(name, ty)
+      }
+      cand
+    }
+    _ => v
+  }
+}
+
+///|
+fn restore_abs_var(orig_v : Term, gth : Thm) -> Thm raise {
+  let gtm = @kernel.concl(gth)
+  let (l, r) = @kernel.dest_eq(gtm)
+  let v1 = @kernel.variant(@kernel.frees(gtm), orig_v)
+  let l1 = @basics.alpha(v1, l)
+  let r1 = @basics.alpha(v1, r)
+  @kernel.eq_mp(alpha_rule(gtm, @basics.mk_eq(l1, r1)), gth)
+}
+
+///|
+fn abs_qconv_avoid(
+  avoid : Map[Term, Unit],
+  conv : Conv,
+  tm : Term,
+) -> Thm raise {
+  let (v, bod) = @kernel.dest_abs(tm)
+  if !avoid.is_empty() && avoid.contains(v) {
+    let v_fresh = fresh_binder(avoid, bod, v)
+    let gbod = @kernel.vsubst(@list.singleton((v_fresh, v)), bod)
+    let th = conv(gbod)
+    let gth = @kernel.abs_rule(v_fresh, th) catch {
+      Failure(_) => {
+        let gv = @basics.genvar(@kernel.type_of(v))
+        let gbod2 = @kernel.vsubst(@list.singleton((gv, v)), bod)
+        @kernel.abs_rule(gv, conv(gbod2))
+      }
+      e => raise e
+    }
+    return restore_abs_var(v, gth)
+  }
+  let th = conv(bod)
+  @kernel.abs_rule(v, th) catch {
+    Failure(_) => {
+      let gv = @basics.genvar(@kernel.type_of(v))
+      let gbod = @kernel.vsubst(@list.singleton((gv, v)), bod)
+      let gth = @kernel.abs_rule(gv, conv(gbod))
+      restore_abs_var(v, gth)
+    }
+    e => raise e
+  }
+}
+
+///|
+fn sub_qconv_avoid(
+  avoid : Map[Term, Unit],
+  conv : Conv,
+  tm : Term,
+) -> Thm raise {
+  match tm {
+    Abs(_) => abs_qconv_avoid(avoid, conv, tm)
+    _ => comb_qconv(conv, tm)
+  }
+}
+
+///|
 fn sub_qconv(conv : Conv, tm : Term) -> Thm raise {
   match tm {
     Abs(_) => abs_conv(conv)(tm)
@@ -455,7 +529,7 @@ priv enum DepthMode {
 priv enum DepthFrame {
   CombLeft(Term, Term, Term, Thm?) // (orig_tm, l, r, pre_acc)
   CombRight(Term, Term, Term, Thm?, Thm?) // (orig_tm, l, r, th1_opt, pre_acc)
-  AbsBody(Term, Term, Term, Thm?) // (orig_tm, v, bod, pre_acc)
+  AbsBody(Term, Term, Term, Term, Thm?) // (orig_tm, orig_v, active_v, orig_bod, pre_acc)
 }
 
 ///|
@@ -547,6 +621,16 @@ fn apply_post_sub(
 
 ///|
 fn walk_depth_qconv(mode : DepthMode, conv : Conv, root : Term) -> Thm raise {
+  walk_depth_qconv_avoid(mode, conv, root, empty_avoid)
+}
+
+///|
+fn walk_depth_qconv_avoid(
+  mode : DepthMode,
+  conv : Conv,
+  root : Term,
+  avoid : Map[Term, Unit],
+) -> Thm raise {
   let stack : Array[DepthFrame] = []
   let mut cur = root
   let mut pre_acc : Thm? = None
@@ -584,12 +668,20 @@ fn walk_depth_qconv(mode : DepthMode, conv : Conv, root : Term) -> Thm raise {
           pre_acc = None
           continue
         }
-        Abs(v, bod) => {
-          stack.push(AbsBody(cur, v, bod, pre_acc))
-          cur = bod
-          pre_acc = None
-          continue
-        }
+        Abs(v, bod) =>
+          if !avoid.is_empty() && avoid.contains(v) {
+            let v_fresh = fresh_binder(avoid, bod, v)
+            let gbod = @kernel.vsubst(@list.singleton((v_fresh, v)), bod)
+            stack.push(AbsBody(cur, v, v_fresh, bod, pre_acc))
+            cur = gbod
+            pre_acc = None
+            continue
+          } else {
+            stack.push(AbsBody(cur, v, v, bod, pre_acc))
+            cur = bod
+            pre_acc = None
+            continue
+          }
         _ => {
           // Leaf: `sub_qconv` fails; run post-subterm step directly.
           let orig = cur
@@ -654,29 +746,45 @@ fn walk_depth_qconv(mode : DepthMode, conv : Conv, root : Term) -> Thm raise {
             None => child_res = next_child
           }
         }
-        Some(AbsBody(orig, v, bod, p_acc)) => {
+        Some(AbsBody(orig, orig_v, active_v, bod, p_acc)) => {
           let sub_res : Thm? = match child_res {
             None => None
             Some(th) =>
-              Some(
-                @kernel.abs_rule(v, th) catch {
+              if physical_equal(orig_v, active_v) {
+                Some(
+                  @kernel.abs_rule(orig_v, th) catch {
+                    Failure(_) => {
+                      let gv = @basics.genvar(@kernel.type_of(orig_v))
+                      let gbod = @kernel.vsubst(
+                        @list.singleton((gv, orig_v)),
+                        bod,
+                      )
+                      let gth = @kernel.abs_rule(
+                        gv,
+                        walk_depth_qconv_avoid(mode, conv, gbod, avoid),
+                      )
+                      restore_abs_var(orig_v, gth)
+                    }
+                    e => raise e
+                  },
+                )
+              } else {
+                let gth = @kernel.abs_rule(active_v, th) catch {
                   Failure(_) => {
-                    let gv = @basics.genvar(@kernel.type_of(v))
-                    let gbod = @kernel.vsubst(@list.singleton((gv, v)), bod)
-                    let gth = @kernel.abs_rule(
-                      gv,
-                      walk_depth_qconv(mode, conv, gbod),
+                    let gv = @basics.genvar(@kernel.type_of(orig_v))
+                    let gbod = @kernel.vsubst(
+                      @list.singleton((gv, orig_v)),
+                      bod,
                     )
-                    let gtm = @kernel.concl(gth)
-                    let (l, r) = @kernel.dest_eq(gtm)
-                    let v1 = @kernel.variant(@kernel.frees(gtm), v)
-                    let l1 = @basics.alpha(v1, l)
-                    let r1 = @basics.alpha(v1, r)
-                    @kernel.eq_mp(alpha_rule(gtm, @basics.mk_eq(l1, r1)), gth)
+                    @kernel.abs_rule(
+                      gv,
+                      walk_depth_qconv_avoid(mode, conv, gbod, avoid),
+                    )
                   }
                   e => raise e
-                },
-              )
+                }
+                Some(restore_abs_var(orig_v, gth))
+              }
           }
           let (next_child, next_reenter) = apply_post_sub(
             mode, conv, orig, p_acc, sub_res,
@@ -696,17 +804,26 @@ fn walk_depth_qconv(mode : DepthMode, conv : Conv, root : Term) -> Thm raise {
 }
 
 ///|
-fn once_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
+fn once_depth_qconv_avoid(
+  avoid : Map[Term, Unit],
+  conv : Conv,
+  tm : Term,
+) -> Thm raise {
   fn go(t : Term, depth : Int32) -> Thm raise {
     if depth >= DEPTH_STACK_CUTOFF {
-      return walk_depth_qconv(OnceDepth, conv, t)
+      return walk_depth_qconv_avoid(OnceDepth, conv, t, avoid)
     }
     conv(t) catch {
-      Failure(_) => sub_qconv(s => go(s, depth + 1), t)
+      Failure(_) => sub_qconv_avoid(avoid, s => go(s, depth + 1), t)
       e => raise e
     }
   }
   go(tm, 0)
+}
+
+///|
+fn once_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
+  once_depth_qconv_avoid(empty_avoid, conv, tm)
 }
 
 ///|
@@ -777,10 +894,14 @@ fn redepth_qconv(conv : Conv, tm : Term) -> Thm raise {
 }
 
 ///|
-fn top_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
+fn top_depth_qconv_avoid(
+  avoid : Map[Term, Unit],
+  conv : Conv,
+  tm : Term,
+) -> Thm raise {
   fn go(t : Term, depth : Int32) -> Thm raise {
     if depth >= DEPTH_STACK_CUTOFF {
-      return walk_depth_qconv(TopDepth, conv, t)
+      return walk_depth_qconv_avoid(TopDepth, conv, t, avoid)
     }
     let mut cur = t
     let mut acc : Thm? = None
@@ -796,7 +917,7 @@ fn top_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
         Failure(_) => ()
         e => raise e
       }
-      let th2 = sub_qconv(s => go(s, depth + 1), cur) catch {
+      let th2 = sub_qconv_avoid(avoid, s => go(s, depth + 1), cur) catch {
         Failure(_) as err =>
           match acc {
             Some(th) => break th
@@ -820,6 +941,11 @@ fn top_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
     }
   }
   go(tm, 0)
+}
+
+///|
+fn top_depth_qconv(conv : Conv, tm : Term) -> Thm raise {
+  top_depth_qconv_avoid(empty_avoid, conv, tm)
 }
 
 ///|
@@ -855,6 +981,16 @@ pub fn once_depth_conv(c : Conv) -> Conv {
 }
 
 ///|
+/// `ONCE_DEPTH_CONV` pre-renaming bound variables in `avoid` before descending.
+pub fn once_depth_conv_avoid(avoid : Map[Term, Unit], c : Conv) -> Conv {
+  if avoid.is_empty() {
+    once_depth_conv(c)
+  } else {
+    try_conv(t => once_depth_qconv_avoid(avoid, c, t))
+  }
+}
+
+///|
 /// `DEPTH_CONV`
 pub fn depth_conv(c : Conv) -> Conv {
   try_conv(t => depth_qconv(c, t))
@@ -870,6 +1006,16 @@ pub fn redepth_conv(c : Conv) -> Conv {
 /// `TOP_DEPTH_CONV`
 pub fn top_depth_conv(c : Conv) -> Conv {
   try_conv(t => top_depth_qconv(c, t))
+}
+
+///|
+/// `TOP_DEPTH_CONV` pre-renaming bound variables in `avoid` before descending.
+pub fn top_depth_conv_avoid(avoid : Map[Term, Unit], c : Conv) -> Conv {
+  if avoid.is_empty() {
+    top_depth_conv(c)
+  } else {
+    try_conv(t => top_depth_qconv_avoid(avoid, c, t))
+  }
 }
 
 ///|

@@ -492,13 +492,13 @@ test "pair matches pair.ml" {
       #|definitions = 31
       #|print_gabs = \(x,y). y,x
       #|print_let = let x,y = p in y,x
-      #|gen_beta =  |- ((#=:fun(prod('B,'A),fun(prod('B,'A),bool)) ((#GABS:fun(fun(fun(prod('A,'B),prod('B,'A)),bool),fun(prod('A,'B),prod('B,'A))) (\_2074:fun(prod('A,'B),prod('B,'A)). (#forall:fun(fun('A,bool),bool) (\x:'A. (#forall:fun(fun('B,bool),bool) (\y:'B. ((#GEQ:fun(prod('B,'A),fun(prod('B,'A),bool)) (_2074:fun(prod('A,'B),prod('B,'A)) ((#,:fun('A,fun('B,prod('A,'B))) x:'A) y:'B))) ((#,:fun('B,fun('A,prod('B,'A))) y:'B) x:'A)))))))) ((#,:fun('A,fun('B,prod('A,'B))) a:'A) b:'B))) ((#,:fun('B,fun('A,prod('B,'A))) b:'B) a:'A))
+      #|gen_beta =  |- ((#=:fun(prod('B,'A),fun(prod('B,'A),bool)) ((#GABS:fun(fun(fun(prod('A,'B),prod('B,'A)),bool),fun(prod('A,'B),prod('B,'A))) (\_2071:fun(prod('A,'B),prod('B,'A)). (#forall:fun(fun('A,bool),bool) (\x:'A. (#forall:fun(fun('B,bool),bool) (\y:'B. ((#GEQ:fun(prod('B,'A),fun(prod('B,'A),bool)) (_2071:fun(prod('A,'B),prod('B,'A)) ((#,:fun('A,fun('B,prod('A,'B))) x:'A) y:'B))) ((#,:fun('B,fun('A,prod('B,'A))) y:'B) x:'A)))))))) ((#,:fun('A,fun('B,prod('A,'B))) a:'A) b:'B))) ((#,:fun('B,fun('A,prod('B,'A))) b:'B) a:'A))
       #|let_conv =  |- ((#=:fun(prod('B,'A),fun(prod('B,'A),bool)) ((#LET:fun(fun(prod('A,'B),prod('B,'A)),fun(prod('A,'B),prod('B,'A))) (#GABS:fun(fun(fun(prod('A,'B),prod('B,'A)),bool),fun(prod('A,'B),prod('B,'A))) (\f:fun(prod('A,'B),prod('B,'A)). (#forall:fun(fun('A,bool),bool) (\x:'A. (#forall:fun(fun('B,bool),bool) (\y:'B. ((#GEQ:fun(prod('B,'A),fun(prod('B,'A),bool)) (f:fun(prod('A,'B),prod('B,'A)) ((#,:fun('A,fun('B,prod('A,'B))) x:'A) y:'B))) (#LET_END:fun(prod('B,'A),prod('B,'A)) ((#,:fun('B,fun('A,prod('B,'A))) y:'B) x:'A)))))))))) ((#,:fun('A,fun('B,prod('A,'B))) a:'A) b:'B))) ((#,:fun('B,fun('A,prod('B,'A))) b:'B) a:'A))
       #|pair_def =  |- (#forall:fun(fun('B,bool),bool) (\y:'B. (#forall:fun(fun('A,bool),bool) (\x:'A. ((#=:fun(prod('B,'A),fun(prod('B,'A),bool)) (#swapit:fun(prod('A,'B),prod('B,'A)) ((#,:fun('A,fun('B,prod('A,'B))) x:'A) y:'B))) ((#,:fun('B,fun('A,prod('B,'A))) y:'B) x:'A))))))
       #|pair_tac =  |- (#forall:fun(fun(prod('A,'B),bool),bool) (\p:prod('A,'B). ((#=:fun(prod('A,'B),fun(prod('A,'B),bool)) ((#,:fun('A,fun('B,prod('A,'B))) (#FST:fun(prod('A,'B),'A) p:prod('A,'B))) (#SND:fun(prod('A,'B),'B) p:prod('A,'B)))) p:prod('A,'B))))
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _2097:bool
+      #|counter_genvar = _2094:bool
       #|
     ),
   )

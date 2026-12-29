@@ -481,7 +481,7 @@ test "simp matches simp.ml" {
       #|axioms = 3
       #|Warning: inventing type variables
       #|counter_tyvar = zz_counter:'?5
-      #|counter_genvar = _15:bool
+      #|counter_genvar = _13:bool
       #|
     ),
   )

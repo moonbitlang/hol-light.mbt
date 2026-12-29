@@ -400,6 +400,73 @@ fn apply_prover(pr : Prover, tm : Term) -> Thm raise {
 }
 
 ///|
+fn add_hyp_frees(base : Map[Term, Unit], th : Thm) -> Map[Term, Unit] {
+  let hyps = @kernel.hyp(th)
+  if hyps.is_empty() {
+    return base
+  }
+  let fvs = @kernel.freesl(hyps)
+  if fvs.all(v => base.contains(v)) {
+    return base
+  }
+  let next = base.copy()
+  for v in fvs {
+    next.set(v, ())
+  }
+  next
+}
+
+///|
+fn add_hyp_frees_list(
+  base : Map[Term, Unit],
+  thms : List[Thm],
+) -> Map[Term, Unit] {
+  let mut cur_map = base
+  let mut copied = false
+  for cur = thms; cur is More(th, tail=rest); cur = rest {
+    let hyps = @kernel.hyp(th)
+    if !hyps.is_empty() {
+      for v in @kernel.freesl(hyps) {
+        if !cur_map.contains(v) {
+          if !copied {
+            cur_map = cur_map.copy()
+            copied = true
+          }
+          cur_map.set(v, ())
+        }
+      }
+    }
+  }
+  cur_map
+}
+
+///|
+fn fresh_simp_binder(avoid : Map[Term, Unit], bod : Term, v : Term) -> Term {
+  match v {
+    Var(s, ty) => {
+      let mut name = s + "'"
+      let mut cand = @kernel.mk_var(name, ty)
+      while avoid.contains(cand) || @kernel.vfree_in(cand, bod) {
+        name = name + "'"
+        cand = @kernel.mk_var(name, ty)
+      }
+      cand
+    }
+    _ => v
+  }
+}
+
+///|
+fn restore_simp_abs_var(orig_v : Term, gth : Thm) -> Thm raise {
+  let gtm = @kernel.concl(gth)
+  let (l, r) = @kernel.dest_eq(gtm)
+  let v1 = @kernel.variant(@kernel.frees(gtm), orig_v)
+  let l1 = @basics.alpha(v1, l)
+  let r1 = @basics.alpha(v1, r)
+  @kernel.eq_mp(@equal.alpha_rule(gtm, @basics.mk_eq(l1, r1)), gth)
+}
+
+///|
 /// A simpset: rewrites and congruences, a prover for conditions,
 /// subprovers for it, and the rewrite maker.
 pub struct Simpset {
@@ -407,6 +474,7 @@ pub struct Simpset {
   prover : (Strategy) -> Strategy raise
   provers : List[Prover]
   rewmaker : (Thm, List[Thm]) -> List[Thm] raise
+  priv hyp_frees : Map[Term, Unit]
 }
 
 ///|
@@ -420,7 +488,7 @@ pub fn simpset(
   provers : List[Prover],
   rewmaker : (Thm, List[Thm]) -> List[Thm] raise,
 ) -> Simpset {
-  { net, prover, provers, rewmaker, }
+  { net, prover, provers, rewmaker, hyp_frees: Map([]), }
 }
 
 ///|
@@ -448,7 +516,8 @@ pub fn basic_prover(strat : Strategy) -> Strategy {
 pub fn ss_of_thms(thms : List[Thm], ss : Simpset) -> Simpset raise {
   let cthms = @lib.itlist(ss.rewmaker, thms, Default::default())
   let net1 = @lib.itlist((th, n) => net_of_thm(true, th, n), cthms, ss.net)
-  { ..ss, net: net1, }
+  let hyp_frees = add_hyp_frees_list(ss.hyp_frees, thms)
+  { ..ss, net: net1, hyp_frees, }
 }
 
 ///|
@@ -488,7 +557,14 @@ fn augment_simpset(cth : Thm, ss : Simpset) -> Simpset raise {
   let provers1 = ss.provers.map(pr => augment(pr, @list.singleton(cth)))
   let cthms = (ss.rewmaker)(cth, Default::default())
   let net1 = @lib.itlist((th, n) => net_of_thm(true, th, n), cthms, ss.net)
-  { net: net1, prover: ss.prover, provers: provers1, rewmaker: ss.rewmaker, }
+  let hyp_frees = add_hyp_frees(ss.hyp_frees, cth)
+  {
+    net: net1,
+    prover: ss.prover,
+    provers: provers1,
+    rewmaker: ss.rewmaker,
+    hyp_frees,
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -564,7 +640,7 @@ priv enum SqMode {
 priv enum SqFrame {
   SqCombLeft(Term, Simpset, List[Gconv], Term, Term, Thm?) // (orig, ss, pconvs, l, r, p_acc)
   SqCombRight(Term, Simpset, List[Gconv], Term, Term, Thm?, Thm?) // (orig, ss, pconvs, l, r, th1_opt, p_acc)
-  SqAbsBody(Term, Simpset, List[Gconv], Term, Term, Thm?) // (orig, ss, pconvs, v, bod, p_acc)
+  SqAbsBody(Term, Simpset, List[Gconv], Term, Term, Term, Thm?) // (orig, ss, pconvs, orig_v, active_v, orig_bod, p_acc)
   SqCong(
     Term, // orig
     Simpset, // ss
@@ -627,7 +703,17 @@ fn start_cong_or_struct(
     Comb(l, r) =>
       SqSubPush(SqCombLeft(orig, ss, orig_pconvs, l, r, p_acc), ss, l)
     Abs(v, bod) =>
-      SqSubPush(SqAbsBody(orig, ss, orig_pconvs, v, bod, p_acc), ss, bod)
+      if !ss.hyp_frees.is_empty() && ss.hyp_frees.contains(v) {
+        let v_fresh = fresh_simp_binder(ss.hyp_frees, bod, v)
+        let gbod = @kernel.vsubst(@list.singleton((v_fresh, v)), bod)
+        SqSubPush(
+          SqAbsBody(orig, ss, orig_pconvs, v, v_fresh, bod, p_acc),
+          ss,
+          gbod,
+        )
+      } else {
+        SqSubPush(SqAbsBody(orig, ss, orig_pconvs, v, v, bod, p_acc), ss, bod)
+      }
     _ => SqSubDone(None)
   }
 }
@@ -814,32 +900,45 @@ fn walk_depth_sqconv(
             None => child_res = next_child
           }
         }
-        Some(SqAbsBody(orig, ss, orig_pconvs, v, bod, p_acc)) => {
+        Some(SqAbsBody(orig, ss, orig_pconvs, orig_v, active_v, bod, p_acc)) => {
           let sub_res : Thm? = match child_res {
             None => None
             Some(th) =>
-              Some(
-                @kernel.abs_rule(v, th) catch {
+              if physical_equal(orig_v, active_v) {
+                Some(
+                  @kernel.abs_rule(orig_v, th) catch {
+                    Failure(_) => {
+                      let gv = @basics.genvar(@kernel.type_of(orig_v))
+                      let gbod = @kernel.vsubst(
+                        @list.singleton((gv, orig_v)),
+                        bod,
+                      )
+                      let gth = @kernel.abs_rule(
+                        gv,
+                        walk_depth_sqconv(mode, strat, ss, lev, gbod),
+                      )
+                      restore_simp_abs_var(orig_v, gth)
+                    }
+                    e => raise e
+                  },
+                )
+              } else {
+                let gth = @kernel.abs_rule(active_v, th) catch {
                   Failure(_) => {
-                    let gv = @basics.genvar(@kernel.type_of(v))
-                    let gbod = @kernel.vsubst(@list.singleton((gv, v)), bod)
-                    let gth = @kernel.abs_rule(
+                    let gv = @basics.genvar(@kernel.type_of(orig_v))
+                    let gbod = @kernel.vsubst(
+                      @list.singleton((gv, orig_v)),
+                      bod,
+                    )
+                    @kernel.abs_rule(
                       gv,
                       walk_depth_sqconv(mode, strat, ss, lev, gbod),
                     )
-                    let gtm = @kernel.concl(gth)
-                    let (l, r) = @kernel.dest_eq(gtm)
-                    let v1 = @kernel.variant(@kernel.frees(gtm), v)
-                    let l1 = @basics.alpha(v1, l)
-                    let r1 = @basics.alpha(v1, r)
-                    @kernel.eq_mp(
-                      @equal.alpha_rule(gtm, @basics.mk_eq(l1, r1)),
-                      gth,
-                    )
                   }
                   e => raise e
-                },
-              )
+                }
+                Some(restore_simp_abs_var(orig_v, gth))
+              }
           }
           let (next_child, next_reenter) = sq_post_sub(
             mode, strat, ss, lev, orig, orig_pconvs, p_acc, sub_res,
@@ -1021,6 +1120,23 @@ fn gen_sub_conv_d(
             e => raise e
           }
         Abs(v, bod) => {
+          if !ss.hyp_frees.is_empty() && ss.hyp_frees.contains(v) {
+            let v_fresh = fresh_simp_binder(ss.hyp_frees, bod, v)
+            let gbod = @kernel.vsubst(@list.singleton((v_fresh, v)), bod)
+            let th = dispatch_sqconv_d(mode, strat, ss, lev, gbod, next_depth)
+            let gth = @kernel.abs_rule(v_fresh, th) catch {
+              Failure(_) => {
+                let gv = @basics.genvar(@kernel.type_of(v))
+                let gbod2 = @kernel.vsubst(@list.singleton((gv, v)), bod)
+                @kernel.abs_rule(
+                  gv,
+                  dispatch_sqconv_d(mode, strat, ss, lev, gbod2, next_depth),
+                )
+              }
+              e => raise e
+            }
+            return restore_simp_abs_var(v, gth)
+          }
           let th = dispatch_sqconv_d(mode, strat, ss, lev, bod, next_depth)
           @kernel.abs_rule(v, th) catch {
             Failure(_) => {
@@ -1030,12 +1146,7 @@ fn gen_sub_conv_d(
                 gv,
                 dispatch_sqconv_d(mode, strat, ss, lev, gbod, next_depth),
               )
-              let gtm = @kernel.concl(gth)
-              let (l, r) = @kernel.dest_eq(gtm)
-              let v1 = @kernel.variant(@kernel.frees(gtm), v)
-              let l1 = @basics.alpha(v1, l)
-              let r1 = @basics.alpha(v1, r)
-              @kernel.eq_mp(@equal.alpha_rule(gtm, @basics.mk_eq(l1, r1)), gth)
+              restore_simp_abs_var(v, gth)
             }
             e => raise e
           }
@@ -1325,27 +1436,53 @@ pub fn gen_rewrite_conv(
 }
 
 ///|
+fn general_rewrite_conv_avoid(
+  rep : Bool,
+  top_depth : Bool,
+  builtin_net : Net[Gconv],
+  thl : List[Thm],
+) -> Conv raise {
+  let thl_canon = @lib.itlist(
+    (th, acc) => mk_rewrites(false, th, acc),
+    thl,
+    Default::default(),
+  )
+  let final_net = @lib.itlist(
+    (th, n) => net_of_thm(rep, th, n),
+    thl_canon,
+    builtin_net,
+  )
+  let avoid = add_hyp_frees_list(Map([]), thl)
+  let base = rewrites_conv(final_net)
+  if top_depth {
+    @equal.top_depth_conv_avoid(avoid, base)
+  } else {
+    @equal.once_depth_conv_avoid(avoid, base)
+  }
+}
+
+///|
 /// `PURE_REWRITE_CONV thl`
 pub fn pure_rewrite_conv(thl : List[Thm]) -> Conv raise {
-  general_rewrite_conv(true, @equal.top_depth_conv, @nets.empty_net(), thl)
+  general_rewrite_conv_avoid(true, true, @nets.empty_net(), thl)
 }
 
 ///|
 /// `REWRITE_CONV thl`
 pub fn rewrite_conv(thl : List[Thm]) -> Conv raise {
-  general_rewrite_conv(true, @equal.top_depth_conv, basic_net(), thl)
+  general_rewrite_conv_avoid(true, true, basic_net(), thl)
 }
 
 ///|
 /// `PURE_ONCE_REWRITE_CONV thl`
 pub fn pure_once_rewrite_conv(thl : List[Thm]) -> Conv raise {
-  general_rewrite_conv(false, @equal.once_depth_conv, @nets.empty_net(), thl)
+  general_rewrite_conv_avoid(false, false, @nets.empty_net(), thl)
 }
 
 ///|
 /// `ONCE_REWRITE_CONV thl`
 pub fn once_rewrite_conv(thl : List[Thm]) -> Conv raise {
-  general_rewrite_conv(false, @equal.once_depth_conv, basic_net(), thl)
+  general_rewrite_conv_avoid(false, false, basic_net(), thl)
 }
 
 ///|
@@ -1508,6 +1645,7 @@ pub let empty_ss : Simpset = {
   prover: strat => basic_prover(strat),
   provers: Default::default(),
   rewmaker: (th, sofar) => mk_rewrites(true, th, sofar),
+  hyp_frees: Map([]),
 }
 
 ///|
@@ -1524,6 +1662,7 @@ pub fn basic_ss(thl : List[Thm]) -> Simpset raise {
     prover: strat => basic_prover(strat),
     provers: Default::default(),
     rewmaker,
+    hyp_frees: add_hyp_frees_list(Map([]), thl),
   }
 }
 
