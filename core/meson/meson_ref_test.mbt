@@ -295,7 +295,6 @@ test "meson matches meson.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _648:bool
       #|
-
     ),
   )
 }

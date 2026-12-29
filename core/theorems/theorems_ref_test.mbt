@@ -625,7 +625,6 @@ test "theorems matches theorems.ml" {
       #|counter_tyvar = zz_counter:'?6
       #|counter_genvar = _381:bool
       #|
-
     ),
   )
 }

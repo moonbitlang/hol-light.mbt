@@ -5807,7 +5807,6 @@ test "define matches define.ml" {
       #|counter_tyvar = zz_counter:'?77
       #|counter_genvar = _113752:bool
       #|
-
     ),
   )
 }

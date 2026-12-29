@@ -2198,7 +2198,6 @@ test "realax matches realax.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _24246:bool
       #|
-
     ),
   )
 }

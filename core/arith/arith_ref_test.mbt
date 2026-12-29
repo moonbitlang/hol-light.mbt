@@ -1808,7 +1808,6 @@ test "arith matches arith.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _6918:bool
       #|
-
     ),
   )
 }

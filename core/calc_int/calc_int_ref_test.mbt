@@ -1061,7 +1061,6 @@ test "calc_int matches calc_int.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _24483:bool
       #|
-
     ),
   )
 }

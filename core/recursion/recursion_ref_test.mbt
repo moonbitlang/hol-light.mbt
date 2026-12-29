@@ -299,7 +299,6 @@ test "recursion matches recursion.ml" {
       #|counter_tyvar = zz_counter:'?2
       #|counter_genvar = _2153:bool
       #|
-
     ),
   )
 }

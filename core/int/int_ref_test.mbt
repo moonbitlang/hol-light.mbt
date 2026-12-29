@@ -4282,7 +4282,6 @@ test "int matches int.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _32391:bool
       #|
-
     ),
   )
 }

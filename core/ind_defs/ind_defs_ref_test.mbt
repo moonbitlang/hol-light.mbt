@@ -339,7 +339,6 @@ test "ind_defs matches ind_defs.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _422:bool
       #|
-
     ),
   )
 }

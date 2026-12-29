@@ -2336,7 +2336,6 @@ test "real matches real.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _27904:bool
       #|
-
     ),
   )
 }

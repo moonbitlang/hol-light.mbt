@@ -876,7 +876,6 @@ test "calc_num matches calc_num.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _16731:bool
       #|
-
     ),
   )
 }

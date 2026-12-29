@@ -1104,7 +1104,6 @@ test "realarith matches realarith.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _25011:bool
       #|
-
     ),
   )
 }

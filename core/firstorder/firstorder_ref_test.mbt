@@ -312,7 +312,6 @@ test "firstorder matches firstorder.ml" {
       #|counter_tyvar = zz_counter:'?2
       #|counter_genvar = _637:bool
       #|
-
     ),
   )
 }

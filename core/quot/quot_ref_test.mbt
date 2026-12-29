@@ -299,7 +299,6 @@ test "quot matches quot.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _1074:bool
       #|
-
     ),
   )
 }

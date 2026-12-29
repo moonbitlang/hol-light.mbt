@@ -928,7 +928,6 @@ test "ind_types matches ind_types.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _18367:bool
       #|
-
     ),
   )
 }

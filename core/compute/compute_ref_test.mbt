@@ -303,7 +303,6 @@ test "compute matches compute.ml" {
       #|restr =  |- ((#=:fun(bool,fun(bool,bool)) (#myneg:fun(bool,bool) ((#/\:fun(bool,fun(bool,bool)) #T:bool) #F:bool))) (#myneg:fun(bool,bool) #F:bool))
       #|counter_genvar = _2066:bool
       #|
-
     ),
   )
 }

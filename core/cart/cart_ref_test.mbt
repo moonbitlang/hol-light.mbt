@@ -5760,7 +5760,6 @@ test "cart matches cart.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _102052:bool
       #|
-
     ),
   )
 }

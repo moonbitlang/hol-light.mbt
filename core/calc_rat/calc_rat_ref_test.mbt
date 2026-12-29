@@ -1336,7 +1336,6 @@ test "calc_rat matches calc_rat.ml" {
       #|counter_tyvar = zz_counter:'?1
       #|counter_genvar = _28791:bool
       #|
-
     ),
   )
 }
