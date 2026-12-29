@@ -448,18 +448,18 @@ pub fn all_n_array() -> FixedArray[@kernel.Thm] {
 /// `build2`
 pub fn build2(x68 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let ths = x68
-  let n = Int::to_int64(@lib.length(ths))
+  let n = Int::to_int64(ths.length())
   let t69 = @lib.hd(ths)
-  let th0 = @lib.rev_itlist(@bool.conj, @lib.tl(ths), t69)
+  let th0 = @lib.tl(ths).fold(init=t69, (acc, x) => @bool.conj(x, acc))
   let tm0 = (fn(x70 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x70)
   })(@lib.hd(ths))
   let (lhs, rhs) = @kernel.dest_comb(tm0)
-  let a_tms = @lib.rev(ths.map(fn(x72 : @kernel.Thm) -> @kernel.Term raise {
+  let a_tms = ths.map(fn(x72 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.rand((fn(x71 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x71)
     })(x72))
-  }))
+  }).rev()
   let s_tm = @kernel.rator(lhs)
   let ty = @kernel.type_of(rhs)
   let s_var = @kernel.mk_var("s", @kernel.type_of(s_tm))
@@ -489,8 +489,8 @@ pub fn eval_all_n(x81 : @kernel.Thm, x82 : Bool, x83 : (@kernel.Thm) -> @kernel.
   } else {
     ths1_p
   }
-  let t84 = @lib.rev(suc_ths)
-  let (ths1_1, _) = (@lib.rev(ths1), t84)
+  let t84 = suc_ths.rev()
+  let (ths1_1, _) = (ths1.rev(), t84)
   let ths = ths1_1.map(s)
   build2(ths)
 }
@@ -510,9 +510,9 @@ pub fn eval_all_n2(x85 : @kernel.Thm, x86 : @kernel.Thm, x87 : Bool, x88 : (@ker
   } else {
     (ths1_p, ths2_p)
   }
-  let t90 = @lib.rev(suc_ths)
-  let t91 = @lib.rev(ths2)
-  let (ths1_1, ths2_1, _) = (@lib.rev(ths1), t91, t90)
+  let t90 = suc_ths.rev()
+  let t91 = ths2.rev()
+  let (ths1_1, ths2_1, _) = (ths1.rev(), t91, t90)
   let ths = @lib.map2(fn(x92 : @kernel.Thm, x93 : @kernel.Thm) -> @kernel.Thm raise {
     let s94 = s(x92)
     s94(x93)

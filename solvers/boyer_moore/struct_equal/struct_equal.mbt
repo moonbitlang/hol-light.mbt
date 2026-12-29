@@ -17,7 +17,7 @@ fn step_1() -> Unit {
       }, l)
       ((l1, z), (l2, z))
     })
-    let (racts, rrest) = @lib.unzip(sposs)
+    let (racts, rrest) = sposs.unzip()
     let acts = @lib.filter(fn(x6 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> Bool {
       let t_1 = x6
       !@list.List::is_empty(t_1.0)
@@ -112,7 +112,7 @@ pub fn subs_occs(x25 : @list.List[(@list.List[Int64], @kernel.Thm)], x26 : @kern
   let nlths = x25
   let th = x26
   try {
-    let (nll, ths) = @lib.unzip(nlths)
+    let (nll, ths) = nlths.unzip()
     gsubs(subst_occs(nll), ths, th)
   } catch {
     Failure(_) => raise Failure("SUBS_OCCS")
@@ -312,7 +312,7 @@ fn step_2() -> Unit {
         }
         let occ_2 = min_length_l(((x34, x35, x36) => occurrences_l(name, x34, x35, x36))(constrs_1, v_3, st_4))
         let (st_p, bind_2) = generalise(st_4, occ_2)
-        let (vars, subterms) = @lib.list_split(bind_2)
+        let (vars, subterms) = bind_2.unzip()
         let apps = constr_apps(v_3, (st_p, occ_2))
         let rotats = rotations_l(apps).map((x129 : @list.List[@kernel.Term]) => @lib.end_itlist(fn(x127 : @kernel.Term, x128 : @kernel.Term) -> @kernel.Term raise {
           let t1 = x127
@@ -394,7 +394,7 @@ fn[TC] occurrences_l(name : (@kernel.Term) -> String raise, x34 : @list.List[(St
       @list.List([])
     } else {
       if (st_1 == v_1) {
-        @list.List([@lib.rev(path)])
+        @list.List([path.rev()])
       } else {
         if @kernel.is_var(st_1) {
           @list.List([])
@@ -412,10 +412,10 @@ fn[TC] occurrences_l(name : (@kernel.Term) -> String raise, x34 : @list.List[(St
               x46.0
             })(x47))
           }, @basics.strip_comb(st_1))
-          @lib.flat(number_list_l(args).map(fn(x48 : (@kernel.Term, Int64)) -> @list.List[@list.List[Int64]] raise {
+          number_list_l(args).map(fn(x48 : (@kernel.Term, Int64)) -> @list.List[@list.List[Int64]] raise {
             let (arg, n_1) = x48
             occurrences_p(v_1, arg, path.prepend(n_1))
-          }))
+          }).flatten()
         }
       }
     }
@@ -430,9 +430,9 @@ fn[TE] min_length_p_l(x50 : (@list.List[TE], Int64), x51 : @list.List[@list.List
   if @list.List::is_empty(l_3) {
     x
   } else {
-    if (Int::to_int64(@lib.length(@lib.hd(l_3))) < n_2) {
+    if (Int::to_int64(@lib.hd(l_3).length()) < n_2) {
       let t53 = @lib.tl(l_3)
-      let t52 = Int::to_int64(@lib.length(@lib.hd(l_3)))
+      let t52 = Int::to_int64(@lib.hd(l_3).length())
       min_length_p_l((@lib.hd(l_3), t52), t53)
     } else {
       min_length_p_l((x, n_2), @lib.tl(l_3))
@@ -447,7 +447,7 @@ fn[TD] min_length_l(x49 : @list.List[@list.List[TD]]) -> @list.List[TD] raise {
     raise Failure("min_length")
   } else {
     let t55 = @lib.tl(l_2)
-    let t54 = Int::to_int64(@lib.length(@lib.hd(l_2)))
+    let t54 = Int::to_int64(@lib.hd(l_2).length())
     min_length_p_l((@lib.hd(l_2), t54), t55)
   }
 }
@@ -486,7 +486,7 @@ fn[TH] rotations_p_l(x69 : @list.List[TH], x70 : Int64) -> @list.List[@list.List
 ///|
 fn[TG] rotations_l(x68 : @list.List[TG]) -> @list.List[@list.List[TG]] raise {
   let l_4 = x68
-  rotations_p_l(l_4, Int::to_int64(@lib.length(l_4)))
+  rotations_p_l(l_4, Int::to_int64(l_4.length()))
 }
 
 ///|

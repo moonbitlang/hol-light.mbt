@@ -1490,7 +1490,7 @@ fn step_59() -> Unit raise {
         })(t973(x974))
       })(((x975 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x975))(x976))
     })((fn(x977 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x977)
+      x977.rev()
     })(x978))
   })
   let t968 = @simp.rewrite_tac(@list.List([@modal.thm("holds_in"), @class.thm("NOT_FORALL_THM"), @class.thm("NOT_IMP")]))

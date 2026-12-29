@@ -343,7 +343,7 @@ fn check_arg_form(
       chk(rator, stk.prepend(pat1), free_p)
     } else if @kernel.is_var(t) {
       if stk == @list.List([]) {
-        let newi = Int::to_int64(@lib.length(free))
+        let newi = Int::to_int64(free.length())
         (
           free,
           Pattern::Pvar(
@@ -359,7 +359,7 @@ fn check_arg_form(
         )
       }
     } else if @kernel.is_const(t) {
-      (free, Pattern::Papp(t, @lib.rev(stk)))
+      (free, Pattern::Papp(t, stk.rev()))
     } else {
       raise Failure(
         "check_arg_form: lambda abstraction not allowed on lhs: `" +
@@ -368,7 +368,7 @@ fn check_arg_form(
     }
   }
   match chk(trm, @list.List([]), @list.List([])) {
-    (fv, Pattern::Papp(head, args)) => (@lib.rev(fv), head, args)
+    (fv, Pattern::Papp(head, args)) => (fv.rev(), head, args)
     _ => raise Failure("check_arg_form: ill-formed lhs")
   }
 }
@@ -530,7 +530,7 @@ fn key_of(x54 : Rewrite) -> (String, Int64, @kernel.Term) raise {
   match x54 {
     Rewrite::Rw({ cst, lhs, .. }) => {
       let (name, _) = @kernel.dest_const(cst)
-      (name, Int::to_int64(@lib.length(lhs)), cst)
+      (name, Int::to_int64(lhs.length()), cst)
     }
   }
 }
@@ -540,7 +540,7 @@ fn key_of(x54 : Rewrite) -> (String, Int64, @kernel.Term) raise {
 fn is_skip(ft : Fterm[Db]) -> Bool {
   match ft {
     Fterm::Const({ args, skip: Some(n), .. }) =>
-      n <= Int::to_int64(@lib.length(args))
+      n <= Int::to_int64(args.length())
     _ => false
   }
 }
@@ -555,7 +555,7 @@ fn[TA] partition_skip(
   let args = x57
   match skip {
     Some(n) => {
-      let len = Int::to_int64(@lib.length(args))
+      let len = Int::to_int64(args.length())
       if n <= len {
         @lib.chop_list(@lib.int64_to_int((len - n)), args)
       } else {
@@ -708,11 +708,11 @@ fn mk_rewrite(x76 : Compset, x77 : @kernel.Thm) -> Rewrite raise {
   let (lhs, rhs) = @kernel.dest_eq(@kernel.concl(eq_thm))
   let (fv, cst, pats) = check_arg_form(lhs)
   let gen_thm = @lib.itlist(@bool.gen, fv, eq_thm)
-  let rhsc = from_term(rws, @lib.rev(fv), rhs)
+  let rhsc = from_term(rws, fv.rev(), rhs)
   Rewrite::Rw(RewriteRec::{
     cst,
     lhs: pats,
-    npv: Int::to_int64(@lib.length(fv)),
+    npv: Int::to_int64(fv.length()),
     rhs: rhsc,
     thm: gen_thm,
   })
@@ -746,14 +746,12 @@ fn enter_thm(x80 : Compset, x81 : @kernel.Thm) -> Unit raise {
 pub fn add_thms(x83 : @list.List[@kernel.Thm], x84 : Compset) -> Unit raise {
   let lthm = x83
   let rws = x84
-  @lib.do_list(
-    fn(x87 : @kernel.Thm) -> Unit raise {
-      (x86 => @lib.do_list((x85 : @kernel.Thm) => enter_thm(rws, x85), x86))(
+  lthm.each(fn(x87 : @kernel.Thm) -> Unit raise {
+      ((x86 : @list.List[@kernel.Thm]) =>
+        x86.each((x85 : @kernel.Thm) => enter_thm(rws, x85)))(
         body_conjuncts(x87),
       )
-    },
-    lthm,
-  )
+    })
 }
 
 ///|
@@ -831,7 +829,7 @@ fn scrub_thms(x92 : @list.List[@kernel.Thm], x93 : Compset) -> Unit raise {
         })(x104),
       )
     })
-  @lib.do_list(scrub_const(rws), clist)
+  clist.each(scrub_const(rws))
 }
 
 ///|
@@ -862,7 +860,7 @@ pub fn rws_of(
             get_actions(tail).prepend((hcst, rws))
         }
       }
-      let actionlist = @lib.flat(dblist.map(get_actions))
+      let actionlist = dblist.map(get_actions).flatten()
       let dest : (Rewrite) -> @kernel.Thm raise = fn(
         x110 : Rewrite,
       ) -> @kernel.Thm {
@@ -1043,8 +1041,8 @@ fn[TA] match_solve(
   match (pat_1, arg_1) {
     (Pattern::Pvar(var_), arg_2) => match_var(bds_1, var_, arg_2)
     (Pattern::Papp(phead, pargs), (_, Fterm::Const({ head, args: args_2, .. }))) => {
-      let t133 = Int::to_int64(@lib.length(args_2))
-      if Int::to_int64(@lib.length(pargs)) == t133 {
+      let t133 = Int::to_int64(args_2.length())
+      if Int::to_int64(pargs.length()) == t133 {
         match_list(match_const(bds_1, phead, head), pargs, args_2)
       } else {
         raise No_match::No_match
@@ -1302,11 +1300,7 @@ fn CbvState::cbv_wk(self : CbvState) -> CbvState raise {
     if !up {
       match (ft, stk) {
         (Fterm::Clos({ env, term: Dterm::App(a, args) }), stk) => {
-          let (tha, stka) = @lib.rev_itlist(
-            (arg, state) => push_in_stk(t => mk_clos(env, t), arg, state),
-            args,
-            (th, stk),
-          )
+          let (tha, stka) = args.fold(init=(th, stk), (state, arg) => push_in_stk(t => mk_clos(env, t), arg, state))
           continue tha, mk_clos(env, a), stka, false
         }
         (
@@ -1363,20 +1357,12 @@ fn CbvState::strong(self : CbvState) -> @kernel.Thm raise {
       ({ ft: Fterm::Clos(_), .. }, _) => raise Dead_code::Dead_code("strong")
       ({ th: th_1, ft: Fterm::Const({ args, skip, .. }) }, stk_2) => {
         let (argssk, argsrd) = partition_skip(skip, args)
-        let (th_p, stk_p_1) = @lib.rev_itlist(
-          (arg, st) => {
+        let (th_p, stk_p_1) = argssk.fold(init=(th_1, stk_2), (st, arg) => {
             push_skip_stk((p : (@kernel.Term, Fterm[Db])) => p.1, arg, st)
-          },
-          argssk,
-          (th_1, stk_2),
-        )
-        @lib.rev_itlist(
-          (arg, st) => {
+          })
+        argsrd.fold(init=(th_p, stk_p_1), (st, arg) => {
             push_in_stk((p : (@kernel.Term, Fterm[Db])) => p.1, arg, st)
-          },
-          argsrd,
-          (th_p, stk_p_1),
-        )
+          })
       }
       ({ th: th_2, ft: Fterm::Neutr }, stk_3) => (th_2, stk_3)
     }
@@ -1510,24 +1496,18 @@ pub fn basic_compset(x193 : Unit) -> Compset raise {
       @theorems.thm("FORALL_SIMP"),
       @theorems.thm("EXISTS_SIMP"),
     ]).map(@bool.spec_all)
-  let basic_rws = @lib.list_filter(
-    fn(x194 : @kernel.Thm) -> Bool {
+  let basic_rws = basic_rws0.filter(fn(x194 : @kernel.Thm) -> Bool {
       let th = x194
-      !@lib.mem(th, lhs_lambda_rules)
-    },
-    basic_rws0,
-  )
+      !lhs_lambda_rules.contains(th)
+    })
   let cs = new_compset(basic_rws.map(lazyfy_thm))
-  @lib.do_list(
-    fn(
+  @simp.basic_convs().each(fn(
       x195 : (String, (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)),
     ) -> Unit raise {
       let (_, (pat, the_conv)) = x195
       let (cst, args) = @basics.strip_comb(pat)
-      add_conv((cst, Int::to_int64(@lib.length(args)), the_conv), cs)
-    },
-    @simp.basic_convs(),
-  )
+      add_conv((cst, Int::to_int64(args.length()), the_conv), cs)
+    })
   add_conv((@term_syntax.parse_term("(LET : ((A) -> B, A) -> B)"), 2L, @pair.let_conv), cs)
   set_skip(cs, @term_syntax.parse_term("(COND : (Bool, A, A) -> A)"), None)
   cs
@@ -1559,13 +1539,13 @@ pub fn add_funs(thms : @list.List[@kernel.Thm]) -> Unit raise {
 pub fn add_convs(
   convs : @list.List[(@kernel.Term, Int64, @equal.Conv)],
 ) -> Unit raise {
-  @lib.do_list(c => add_conv(c, the_compset()), convs)
+  convs.each(c => add_conv(c, the_compset()))
 }
 
 ///|
 /// `del_consts`
 pub fn del_consts(consts : @list.List[@kernel.Term]) -> Unit raise {
-  @lib.do_list(scrub_const(the_compset()), consts)
+  consts.each(scrub_const(the_compset()))
 }
 
 ///|

@@ -8235,7 +8235,7 @@ fn step_341() -> Unit raise {
         }
       })(((x6187 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x6187))(x6188))
     })((fn(x6189 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x6189)
+      x6189.rev()
     })(x6190))
   })
   let t6271 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.remove_then("I", fn(x6181 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -8320,7 +8320,7 @@ fn step_341() -> Unit raise {
         }
       })(((x6120 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x6120))(x6121))
     })((fn(x6122 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x6122)
+      x6122.rev()
     })(x6123))
   })
   let t6272 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.remove_then("I", fn(x6114 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -21078,7 +21078,7 @@ fn step_560() -> Unit raise {
         }
       })(((x14452 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x14452))(x14453))
     })((fn(x14454 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x14454)
+      x14454.rev()
     })(x14455))
   })
   let t14448 = @list.List([@meson.asm_meson_tac(@list.List([@vectors.thm("MIDPOINT_EQ_ENDPOINT")])), @tactics.all_tac])
@@ -22075,7 +22075,7 @@ fn step_594() -> Unit raise {
         }
       })(((x15372 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x15372))(x15373))
     })((fn(x15374 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x15374)
+      x15374.rev()
     })(x15375))
   })
   let t15368 = @simp.rewrite_tac(@list.List([@vectors.thm("COLLINEAR_BETWEEN_CASES"), @vectors.thm("between")]))
@@ -24893,7 +24893,7 @@ fn step_625() -> Unit raise {
         }
       })(((x17518 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x17518))(x17519))
     })((fn(x17520 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x17520)
+      x17520.rev()
     })(x17521))
   })
   let t17513 = @meson.asm_meson_tac(@list.List([]))
@@ -35985,7 +35985,7 @@ fn step_919() -> Unit raise {
         }
       })(((x24870 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x24870))(x24871))
     })((fn(x24872 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x24872)
+      x24872.rev()
     })(x24873))
   })
   let t24865 = @simp.rewrite_tac(@list.List([@sets.thm("IN_UNION")]))

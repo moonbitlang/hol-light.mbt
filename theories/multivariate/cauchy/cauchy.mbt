@@ -9921,7 +9921,7 @@ fn step_228() -> Unit raise {
           }
         })(((x6902 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x6902))(x6903))
       })((fn(x6904 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-        @lib.rev(x6904)
+        x6904.rev()
       })(x6905))
     })(((x6909 : @list.List[@kernel.Thm]) => @lib.filter(fn(x6906 : @kernel.Thm) -> Bool raise {
       let tm = x6906
@@ -16565,7 +16565,7 @@ fn step_364() -> Unit raise {
         }
       })(((x11730 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x11730))(x11731))
     })((fn(x11732 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x11732)
+      x11732.rev()
     })(x11733))
   })
   let t11724 = @drule.match_mp(@sets.set_rule(@term_syntax.parse_term("SUBSET((p : (_) -> Bool), DELETE((u : (_) -> Bool), (z : _))) → SUBSET(p, u)")))

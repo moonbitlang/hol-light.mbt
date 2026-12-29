@@ -439,7 +439,7 @@ fn step_9() -> Unit raise {
         }
       })(((x275 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x275))(x276))
     })((fn(x277 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x277)
+      x277.rev()
     })(x278))
   })
   let t271 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))

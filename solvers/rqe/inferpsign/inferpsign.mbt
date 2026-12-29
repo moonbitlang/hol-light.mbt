@@ -125,7 +125,7 @@ pub fn inferpsign_row(x4 : @list.List[@kernel.Term], x5 : @list.List[@kernel.Thm
 pub fn split_interpsigns(x16 : @kernel.Thm) -> ((@kernel.Thm, @kernel.Thm)) raise {
   let thm = x16
   let thms = @defs.interpsigns_thms2(thm)
-  let n = @lib.div_int64(Int::to_int64(@lib.length(thms)), 2L)
+  let n = @lib.div_int64(Int::to_int64(thms.length()), 2L)
   let (l, r) = @lib.chop_list(@lib.int64_to_int(n), thms)
   let t17 = @defs.mk_interpsigns(r)
   (@defs.mk_interpsigns(l), t17)
@@ -139,7 +139,7 @@ pub fn inferpsign_v1(x18 : @list.List[@kernel.Term], x19 : @list.List[@kernel.Th
   let mat_thm = x20
   let div_thms = x21
   let (_, pols, _) = @defs.dest_interpmat(@kernel.concl(mat_thm))
-  let _ = @lib.div_int64(Int::to_int64(@lib.length(@basics.dest_list(pols))), 2L)
+  let _ = @lib.div_int64(Int::to_int64(@basics.dest_list(pols).length()), 2L)
   let (rol_thm, sgn_thm) = @defs.interpmat_thms(mat_thm)
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
   let conj_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(sgn_thm))
@@ -164,7 +164,7 @@ fn step_1() -> Unit raise {
   mk_rep_c.set(fn(x23 : @kernel.Term) -> @kernel.Thm raise {
     let pts = x23
     let num = @basics.mk_binop(@rqe_num.np(), @basics.mk_binop(@rqe_num.nm(), two, @kernel.mk_comb(len_tm, pts)), one)
-    let len = Int::to_int64(@lib.length(@basics.dest_list(pts)))
+    let len = Int::to_int64(@basics.dest_list(pts).length())
     let num2 = @matinsert.mk_suc_v1(((2L * len) + 1L))
     let lthm = @num_calc_simp.arith_simp_conv(@list.List([@lists.thm("LENGTH")]))(num)
     let lthm2 = @kernel.trans(lthm, num2)
@@ -199,7 +199,7 @@ pub fn insert_unknown_col(x24 : @kernel.Thm, x25 : @kernel.Term) -> @kernel.Thm 
 pub fn remove_qs(x26 : @kernel.Thm) -> @kernel.Thm raise {
   let mat_thm = x26
   let (_, pols, _) = @defs.dest_interpmat(@kernel.concl(mat_thm))
-  let len = Int::to_int64(@lib.length(@basics.dest_list(pols)))
+  let len = Int::to_int64(@basics.dest_list(pols).length())
   if !((@lib.mod_int64(len, 2L) == 1L)) {
     raise Failure("odd pols?")
   } else {
@@ -276,7 +276,7 @@ fn step_2() -> Unit raise {
             let pols_p = @basics.dest_list(pols)
             let signsl = @basics.dest_list(signs)
             let signs_p = signsl.map(@basics.dest_list)
-            let pols_len = Int::to_int64(@lib.length(@lib.hd(signs_p)))
+            let pols_len = Int::to_int64(@lib.hd(signs_p).length())
             let pols_len2 = @lib.div_int64(pols_len, 2L)
             let pt_sgnl = @rqe_lib.ith(ind, signsl)
             let pt_sgns = @rqe_lib.ith(ind, signs_p)
@@ -398,7 +398,7 @@ pub fn inferpts(x45 : @list.List[@kernel.Term], x46 : @list.List[@kernel.Thm], x
   let mat_thm = x47
   let div_thms = x48
   let (pts, _, _) = @defs.dest_interpmat(@kernel.concl(mat_thm))
-  let len = (2L * Int::to_int64(@lib.length(@basics.dest_list(pts))))
+  let len = (2L * Int::to_int64(@basics.dest_list(pts).length()))
   let ods = @lib.filter(@rqe_lib.odd, @lib.range(1L, len))
   @lib.itlist(fn(x49 : Int64, x50 : @kernel.Thm) -> @kernel.Thm raise {
     let i = x49

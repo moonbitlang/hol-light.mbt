@@ -36437,7 +36437,7 @@ fn step_1070() -> Unit raise {
   let t25296 = @list.List([@simp.asm_simp_tac(@list.List([@realarith.thm("REAL_LT_IMP_LE")])), t25295])
   let t25291 = @tactics.first_assum(fn(x25285 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x25285
-    if (@basics.is_forall(@kernel.concl(th)) && (Int::to_int64(@lib.length(@basics.strip_forall(@kernel.concl(th)).0)) == 5L)) {
+    if (@basics.is_forall(@kernel.concl(th)) && (Int::to_int64(@basics.strip_forall(@kernel.concl(th)).0.length()) == 5L)) {
       let t25287 = @term_syntax.parse_term("(gam : Real)")
       let t25288 = @term_syntax.parse_term("(j : Num)")
       let t25289 = @term_syntax.parse_term("(P : ((Int, Int, Int)) -> Bool)")
@@ -36543,7 +36543,7 @@ fn step_1072() -> Unit raise {
   let t25384 = @simp.asm_rewrite_tac(@list.List([]))
   let t25385 = @tactics.then_tac(@tactics.first_x_assum(fn(x25380 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x25380
-    if (@basics.is_forall(@kernel.concl(th_1)) && (Int::to_int64(@lib.length(@basics.strip_forall(@kernel.concl(th_1)).0)) == 3L)) {
+    if (@basics.is_forall(@kernel.concl(th_1)) && (Int::to_int64(@basics.strip_forall(@kernel.concl(th_1)).0.length()) == 3L)) {
       let t25382 = @term_syntax.parse_term("(P : ((Int, Int, Int)) -> Bool)")
       let t25383 = @term_syntax.parse_term("(gam : Real)")
       @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(f : (Real) -> Cart[Real, 2])"), t25383, t25382]), th_1))
@@ -36635,7 +36635,7 @@ fn step_1073() -> Unit raise {
   let t25415 = @simp.asm_rewrite_tac(@list.List([]))
   let t25414 = @tactics.first_x_assum(fn(x25410 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x25410
-    if (@basics.is_forall(@kernel.concl(th)) && (Int::to_int64(@lib.length(@basics.strip_forall(@kernel.concl(th)).0)) == 3L)) {
+    if (@basics.is_forall(@kernel.concl(th)) && (Int::to_int64(@basics.strip_forall(@kernel.concl(th)).0.length()) == 3L)) {
       let t25412 = @term_syntax.parse_term("(P : ((Int, Int, Int)) -> Bool)")
       let t25413 = @term_syntax.parse_term("(gam : Real)")
       @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(f : (Real) -> Cart[Real, 2])"), t25413, t25412]), th))

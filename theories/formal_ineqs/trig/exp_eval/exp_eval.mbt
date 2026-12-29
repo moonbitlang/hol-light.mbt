@@ -259,7 +259,7 @@ pub fn mk_exp_bound_tables(x122 : @kernel.Thm) -> ((Int64) -> ((Int64) -> (@kern
   let reduce_rule : (@kernel.Thm) -> @kernel.Thm raise = (x130 : @kernel.Thm) => @equal.conv_rule(t129, x130)
   let find_poly_f : (@kernel.Term) -> @list.List[@kernel.Term] raise = fn(x135 : @kernel.Term) -> @list.List[@kernel.Term] raise {
     (fn(x131 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
-      @lib.rev(x131)
+      x131.rev()
     })(((x134 : @kernel.Term) => @basics.find_terms(fn(x132 : @kernel.Term) -> Bool raise {
       let tm = x132
       try {

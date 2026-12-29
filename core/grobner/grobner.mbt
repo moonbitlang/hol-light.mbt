@@ -143,13 +143,10 @@ fn step_1() -> Unit raise {
   ) -> @list.List[(@num.Num, @list.List[Int64])] raise {
     let l = x34
     match l {
-      More((c_2, vs), tail=Empty) if @lib.forall(
-          fn(x35 : Int64) -> Bool {
+      More((c_2, vs), tail=Empty) if vs.all(fn(x35 : Int64) -> Bool {
             let x = x35
             x == 0L
-          },
-          vs,
-        ) =>
+          }) =>
         if @num.eq_num(c_2, @num.num_0) {
           raise Failure("grob_inv: division by zero")
         } else {
@@ -171,13 +168,10 @@ fn step_1() -> Unit raise {
     ) -> @list.List[(@num.Num, @list.List[Int64])] raise {
       let l2_5 = x37
       match l2_5 {
-        More((c_3, l_1), tail=Empty) if @lib.forall(
-            fn(x38 : Int64) -> Bool {
+        More((c_3, l_1), tail=Empty) if l_1.all(fn(x38 : Int64) -> Bool {
               let x_1 = x38
               x_1 == 0L
-            },
-            l_1,
-          ) =>
+            }) =>
           if @num.eq_num(c_3, @num.num_0) {
             raise Failure("grob_div: division by zero")
           } else {
@@ -340,9 +334,9 @@ fn step_1() -> Unit raise {
     let basis_3 = x104
     let pairs = x105
     let t106 = " basis elements and " +
-      (Int64::to_string(Int::to_int64(@lib.length(pairs))) + " critical pairs")
+      (Int64::to_string(Int::to_int64(pairs.length())) + " critical pairs")
     @pp.std_formatter.print_string(
-      Int64::to_string(Int::to_int64(@lib.length(basis_3))) + t106,
+      Int64::to_string(Int::to_int64(basis_3.length())) + t106,
     )
     @pp.std_formatter.print_newline()
     match pairs {
@@ -416,7 +410,7 @@ fn step_1() -> Unit raise {
     let ipols = x113
     match ipols {
       Empty =>
-        @lib.rev(rpols).map(fn(
+        rpols.rev().map(fn(
             x114 : (@list.List[(@num.Num, @list.List[Int64])], History),
           ) -> (@list.List[(@num.Num, @list.List[Int64])], History) raise {
             monic_l(x114.0, x114.1)
@@ -447,7 +441,7 @@ fn step_1() -> Unit raise {
         (p_10, History::Start(n_1))
       },
       pols,
-      @lib.range(0L, (Int::to_int64(@lib.length(pols)) - 1L)),
+      @lib.range(0L, (Int::to_int64(pols.length()) - 1L)),
     )
     let phists = @lib.filter(
       fn(
@@ -543,11 +537,8 @@ fn step_1() -> Unit raise {
         x127 : (@list.List[(@num.Num, @list.List[Int64])], History),
       ) -> Bool raise {
         let (p_14, _) = x127
-        Int::to_int64(@lib.length(p_14)) == 1L &&
-        @lib.forall(
-          fn(x128 : Int64) -> Bool { 0L == x128 },
-          @lib.hd(p_14).1,
-        )
+        Int::to_int64(p_14.length()) == 1L &&
+        @lib.hd(p_14).1.all(fn(x128 : Int64) -> Bool { 0L == x128 })
       },
       gb,
     ).1
@@ -1063,7 +1054,7 @@ fn step_1() -> Unit raise {
       let vars_5 = x240
       let tm_2 = x241
       try {
-        if !@lib.mem(tm_2, vars_5) {
+        if !vars_5.contains(tm_2) {
           raise Failure("")
         } else {
           @list.List([
@@ -1804,7 +1795,7 @@ fn step_1() -> Unit raise {
             reduce, grobner, grob_neg, grob_cmul, grob_add, x155, x156, x157,
           )
         })(vars_20, pols_9, pol_8)
-        @lib.range(0L, (Int::to_int64(@lib.length(pols_9)) - 1L)).map(fn(x370 : Int64) -> @kernel.Term raise {
+        @lib.range(0L, (Int::to_int64(pols_9.length()) - 1L)).map(fn(x370 : Int64) -> @kernel.Term raise {
             let n_8 = x370
             let p_23 = @lib.assocd(n_8, cert_5, @list.List([]))
             holify_polynomial_1(vars_20)(p_23)
@@ -2062,15 +2053,12 @@ fn[
 ) -> Bool {
   let ((p1_2, _), (p2_2, _)) = x90
   let ppairs = x91
-  !@lib.exists(
-    fn(
+  !ppairs.any(fn(
       x92 : ((@list.List[(@num.Num, TP)], TQ), (@list.List[(@num.Num, TR)], TS)),
     ) -> Bool {
       let ((q1, _), (q2, _)) = x92
       poly_eq_l(p1_2, q1) && poly_eq_l(p2_2, q2)
-    },
-    ppairs,
-  )
+    })
 }
 
 ///|
@@ -2100,8 +2088,7 @@ fn[TV, TW, TX, TY] criterion2_l(
   let basis_2 = x93
   let (lcm, ((p1_3, h1_2), (p2_3, h2_1))) = x94
   let opairs = x95
-  @lib.exists(
-    fn(x96 : (@list.List[(@num.Num, @list.List[Int64])], TY)) -> Bool raise {
+  basis_2.any(fn(x96 : (@list.List[(@num.Num, @list.List[Int64])], TY)) -> Bool raise {
       let g = x96
       !poly_eq_l(g.0, p1_3) &&
       (if !poly_eq_l(g.0, p2_3) {
@@ -2146,9 +2133,7 @@ fn[TV, TW, TX, TY] criterion2_l(
       } else {
         false
       })
-    },
-    basis_2,
-  )
+    })
 }
 
 ///|
@@ -2156,8 +2141,8 @@ fn[TZ] constant_poly_l(
   x102 : @list.List[(TZ, @list.List[Int64])],
 ) -> Bool raise {
   let p_6 = x102
-  Int::to_int64(@lib.length(p_6)) == 1L &&
-  @lib.forall(fn(x103 : Int64) -> Bool { 0L == x103 }, @lib.hd(p_6).1)
+  Int::to_int64(p_6.length()) == 1L &&
+  @lib.hd(p_6).1.all(fn(x103 : Int64) -> Bool { 0L == x103 })
 }
 
 ///|

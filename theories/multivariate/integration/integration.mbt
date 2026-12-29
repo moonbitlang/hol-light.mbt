@@ -30674,7 +30674,7 @@ fn step_693() -> Unit raise {
         }
       })(((x21433 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x21433))(x21434))
     })((fn(x21435 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-      @lib.rev(x21435)
+      x21435.rev()
     })(x21436))
   })
   let t21428 = @simp.rewrite_tac(@list.List([@sets.thm("INSERT_SUBSET"), @sets.thm("EMPTY_SUBSET"), @sets.thm("IN_UNION")]))

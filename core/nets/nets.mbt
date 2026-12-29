@@ -103,7 +103,7 @@ fn label_to_store(lconsts : List[Term], tm : Term) -> (Label, List[Term]) {
   match op {
     Const(name, _) => (Cnet(name, args.length()), args)
     Abs(bv, bod) => {
-      let bod1 = if @lib.mem(bv, lconsts) {
+      let bod1 = if lconsts.contains(bv) {
         // `vsubst` cannot fail: `genvar` has the type of `bv`.
         @kernel.vsubst(
           @list.singleton((@basics.genvar(@kernel.type_of(bv)), bv)),
@@ -116,7 +116,7 @@ fn label_to_store(lconsts : List[Term], tm : Term) -> (Label, List[Term]) {
       }
       (Lnet(args.length()), args.prepend(bod1))
     }
-    Var(name, _) if @lib.mem(op, lconsts) => (Lcnet(name, args.length()), args)
+    Var(name, _) if lconsts.contains(op) => (Lcnet(name, args.length()), args)
     _ => (Vnet, Default::default())
   }
 }

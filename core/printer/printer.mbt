@@ -101,7 +101,7 @@ pub fn parse_as_binder(n : String) -> Unit {
 
 ///|
 pub fn parses_as_binder(n : String) -> Bool {
-  @lib.mem(n, binder_list.val)
+  binder_list.val.contains(n)
 }
 
 ///|
@@ -119,7 +119,7 @@ pub fn parse_as_prefix(n : String) -> Unit {
 
 ///|
 fn is_prefix(n : String) -> Bool {
-  @lib.mem(n, prefix_list.val)
+  prefix_list.val.contains(n)
 }
 
 ///|

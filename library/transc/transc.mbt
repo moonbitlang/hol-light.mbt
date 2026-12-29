@@ -17614,7 +17614,7 @@ fn step_49() -> Unit raise {
 ///|
 /// Library/transc.ml:1226
 fn step_50() -> Unit raise {
-  @lib.do_list(add_to_diff_net, @bool.conjuncts_rule(thm_store.get("DIFF_COMPOSITE")))
+  @bool.conjuncts_rule(thm_store.get("DIFF_COMPOSITE")).each(add_to_diff_net)
 }
 
 ///|

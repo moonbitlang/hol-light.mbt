@@ -543,7 +543,7 @@ pub fn eval_m_taylor_add2(x91 : Int64, x92 : Int64, x93 : Int64, x94 : @kernel.T
     })(x108)
   }, @lib.range(1L, n), dd2_p)
   let dd_ths = @lib.map2((x115 : @list.List[@kernel.Thm], x116 : @list.List[@kernel.Thm]) => @lib.map2((x113 : @kernel.Thm, x114 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x113, x114), x115, x116), dd1, dd2)
-  let t120 = @lib.flat(dd_ths)
+  let t120 = dd_ths.flatten()
   let dd_th = (fn(x118 : @kernel.Thm) -> @kernel.Thm raise {
     ((x117 : @kernel.Thm) => @bool.gen(x_var, x117))(@bool.disch_all(x118))
   })(((x119 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x119))(t120))
@@ -568,8 +568,8 @@ pub fn eval_m_taylor_add2(x91 : Int64, x92 : Int64, x93 : Int64, x94 : @kernel.T
       @kernel.concl(x126)
     })(x127))
   }))
-  let t129 = @lib.flat(dd_vars)
-  let t130 = @lib.zip(@lib.flat(dds), t129)
+  let t129 = dd_vars.flatten()
+  let t130 = @lib.zip(dds.flatten(), t129)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t130)
   let t143 = @lib.array_get(add_ths_array(), @lib.int64_to_int(n))
   let th = (fn(x141 : @kernel.Thm) -> @kernel.Thm raise {
@@ -640,7 +640,7 @@ pub fn eval_m_taylor_sub2(x144 : Int64, x145 : Int64, x146 : Int64, x147 : @kern
     })(x161)
   }, @lib.range(1L, n), dd2_p)
   let dd_ths = @lib.map2((x168 : @list.List[@kernel.Thm], x169 : @list.List[@kernel.Thm]) => @lib.map2((x166 : @kernel.Thm, x167 : @kernel.Thm) => @arith_float.float_interval_sub(p_second, x166, x167), x168, x169), dd1, dd2)
-  let t173 = @lib.flat(dd_ths)
+  let t173 = dd_ths.flatten()
   let dd_th = (fn(x171 : @kernel.Thm) -> @kernel.Thm raise {
     ((x170 : @kernel.Thm) => @bool.gen(x_var, x170))(@bool.disch_all(x171))
   })(((x172 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x172))(t173))
@@ -665,8 +665,8 @@ pub fn eval_m_taylor_sub2(x144 : Int64, x145 : Int64, x146 : Int64, x147 : @kern
       @kernel.concl(x179)
     })(x180))
   }))
-  let t182 = @lib.flat(dd_vars)
-  let t183 = @lib.zip(@lib.flat(dds), t182)
+  let t182 = dd_vars.flatten()
+  let t183 = @lib.zip(dds.flatten(), t182)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t183)
   let t196 = @lib.array_get(sub_ths_array(), @lib.int64_to_int(n))
   let th = (fn(x194 : @kernel.Thm) -> @kernel.Thm raise {
@@ -782,7 +782,7 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
       op_plus_1(op_plus_1(op_star_1(dd1_1)(f2_bound))(t236))(t238)
     }, @lib.zip(dd1_list, dd2_list), t239)
   }, @lib.zip(dd1, dd2), ns)
-  let t243 = @lib.flat(dd_ths)
+  let t243 = dd_ths.flatten()
   let dd_th = (fn(x241 : @kernel.Thm) -> @kernel.Thm raise {
     ((x240 : @kernel.Thm) => @bool.gen(x_var, x240))(@bool.disch_all(x241))
   })(((x242 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x242))(t243))
@@ -807,8 +807,8 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
       @kernel.concl(x249)
     })(x250))
   }))
-  let t252 = @lib.flat(dd_vars)
-  let t253 = @lib.zip(@lib.flat(dds), t252)
+  let t252 = dd_vars.flatten()
+  let t253 = @lib.zip(dds.flatten(), t252)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t253)
   let t266 = @lib.array_get(mul_ths_array(), @lib.int64_to_int(n))
   let th = (fn(x264 : @kernel.Thm) -> @kernel.Thm raise {
@@ -861,7 +861,7 @@ pub fn eval_m_taylor_neg2_raw(x267 : Bool, x268 : Int64, x269 : @kernel.Thm) -> 
     })(x273)
   }, @lib.range(1L, n), dd1_p)
   let dd_ths = dd1.map((x278 : @list.List[@kernel.Thm]) => x278.map(@arith_float.float_interval_neg_v1))
-  let t282 = @lib.flat(dd_ths)
+  let t282 = dd_ths.flatten()
   let dd_th = (fn(x280 : @kernel.Thm) -> @kernel.Thm raise {
     ((x279 : @kernel.Thm) => @bool.gen(x_var, x279))(@bool.disch_all(x280))
   })(((x281 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x281))(t282))
@@ -886,8 +886,8 @@ pub fn eval_m_taylor_neg2_raw(x267 : Bool, x268 : Int64, x269 : @kernel.Thm) -> 
       @kernel.concl(x288)
     })(x289))
   }))
-  let t291 = @lib.flat(dd_vars)
-  let t292 = @lib.zip(@lib.flat(dds), t291)
+  let t291 = dd_vars.flatten()
+  let t292 = @lib.zip(dds.flatten(), t291)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t292)
   let t303 = @lib.array_get(neg_ths_array(), @lib.int64_to_int(n))
   let th = (fn(x301 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1063,7 +1063,7 @@ pub fn eval_m_taylor_inv2(x329 : Int64, x330 : Int64, x331 : Int64, x332 : @kern
       }
     }, dd_list, d1_bounds)
   }, dd_ths, d1_bounds)
-  let t362 = @lib.flat(dd_ths_1)
+  let t362 = dd_ths_1.flatten()
   let dd_th = (fn(x360 : @kernel.Thm) -> @kernel.Thm raise {
     ((x359 : @kernel.Thm) => @bool.gen(x_var, x359))(@bool.disch_all(x360))
   })(((x361 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x361))(t362))
@@ -1088,8 +1088,8 @@ pub fn eval_m_taylor_inv2(x329 : Int64, x330 : Int64, x331 : Int64, x332 : @kern
       @kernel.concl(x368)
     })(x369))
   }))
-  let t371 = @lib.flat(dd_vars)
-  let t372 = @lib.zip(@lib.flat(dds), t371)
+  let t371 = dd_vars.flatten()
+  let t372 = @lib.zip(dds.flatten(), t371)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t372)
   let t387 = @lib.array_get(inv_ths_array(), @lib.int64_to_int(n))
   let th1_1 = (fn(x385 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1190,7 +1190,7 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
       }
     }, dd_list, d1_bounds)
   }, dd_ths, d1_bounds)
-  let t423 = @lib.flat(dd_ths_1)
+  let t423 = dd_ths_1.flatten()
   let dd_th = (fn(x421 : @kernel.Thm) -> @kernel.Thm raise {
     ((x420 : @kernel.Thm) => @bool.gen(x_var, x420))(@bool.disch_all(x421))
   })(((x422 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x422))(t423))
@@ -1215,8 +1215,8 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
       @kernel.concl(x429)
     })(x430))
   }))
-  let t432 = @lib.flat(dd_vars)
-  let t433 = @lib.zip(@lib.flat(dds), t432)
+  let t432 = dd_vars.flatten()
+  let t433 = @lib.zip(dds.flatten(), t432)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t433)
   let t448 = @lib.array_get(sqrt_ths_array(), @lib.int64_to_int(n))
   let th1_1 = (fn(x446 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1311,7 +1311,7 @@ pub fn eval_m_taylor_exp2(x449 : Int64, x450 : Int64, x451 : Int64, x452 : @kern
       }
     }, dd_list, d1_bounds)
   }, dd_ths, d1_bounds)
-  let t480 = @lib.flat(dd_ths_1)
+  let t480 = dd_ths_1.flatten()
   let dd_th = (fn(x478 : @kernel.Thm) -> @kernel.Thm raise {
     ((x477 : @kernel.Thm) => @bool.gen(x_var, x477))(@bool.disch_all(x478))
   })(((x479 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x479))(t480))
@@ -1336,8 +1336,8 @@ pub fn eval_m_taylor_exp2(x449 : Int64, x450 : Int64, x451 : Int64, x452 : @kern
       @kernel.concl(x486)
     })(x487))
   }))
-  let t489 = @lib.flat(dd_vars)
-  let t490 = @lib.zip(@lib.flat(dds), t489)
+  let t489 = dd_vars.flatten()
+  let t490 = @lib.zip(dds.flatten(), t489)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t490)
   let t503 = @lib.array_get(exp_ths_array(), @lib.int64_to_int(n))
   let th1_1 = (fn(x501 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1431,7 +1431,7 @@ pub fn eval_m_taylor_log2(x504 : Int64, x505 : Int64, x506 : Int64, x507 : @kern
       }
     }, dd_list, d1_bounds)
   }, dd_ths, d1_bounds)
-  let t534 = @lib.flat(dd_ths_1)
+  let t534 = dd_ths_1.flatten()
   let dd_th = (fn(x532 : @kernel.Thm) -> @kernel.Thm raise {
     ((x531 : @kernel.Thm) => @bool.gen(x_var, x531))(@bool.disch_all(x532))
   })(((x533 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x533))(t534))
@@ -1456,8 +1456,8 @@ pub fn eval_m_taylor_log2(x504 : Int64, x505 : Int64, x506 : Int64, x507 : @kern
       @kernel.concl(x540)
     })(x541))
   }))
-  let t543 = @lib.flat(dd_vars)
-  let t544 = @lib.zip(@lib.flat(dds), t543)
+  let t543 = dd_vars.flatten()
+  let t544 = @lib.zip(dds.flatten(), t543)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t544)
   let t559 = @lib.array_get(log_ths_array(), @lib.int64_to_int(n))
   let th1_1 = (fn(x557 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1565,7 +1565,7 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
       }
     }, dd_list, d1_bounds)
   }, dd_ths, d1_bounds)
-  let t603 = @lib.flat(dd_ths_1)
+  let t603 = dd_ths_1.flatten()
   let dd_th = (fn(x601 : @kernel.Thm) -> @kernel.Thm raise {
     ((x600 : @kernel.Thm) => @bool.gen(x_var, x600))(@bool.disch_all(x601))
   })(((x602 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x602))(t603))
@@ -1590,8 +1590,8 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
       @kernel.concl(x609)
     })(x610))
   }))
-  let t612 = @lib.flat(dd_vars)
-  let t613 = @lib.zip(@lib.flat(dds), t612)
+  let t612 = dd_vars.flatten()
+  let t613 = @lib.zip(dds.flatten(), t612)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t613)
   let t626 = @lib.array_get(atn_ths_array(), @lib.int64_to_int(n))
   let th1_1 = (fn(x624 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1685,7 +1685,7 @@ pub fn eval_m_taylor_cos2(x627 : Int64, x628 : Int64, x629 : Int64, x630 : @kern
       }
     }, dd_list, d1_bounds)
   }, dd_ths, d1_bounds)
-  let t660 = @lib.flat(dd_ths_1)
+  let t660 = dd_ths_1.flatten()
   let dd_th = (fn(x658 : @kernel.Thm) -> @kernel.Thm raise {
     ((x657 : @kernel.Thm) => @bool.gen(x_var, x657))(@bool.disch_all(x658))
   })(((x659 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x659))(t660))
@@ -1710,8 +1710,8 @@ pub fn eval_m_taylor_cos2(x627 : Int64, x628 : Int64, x629 : Int64, x630 : @kern
       @kernel.concl(x666)
     })(x667))
   }))
-  let t669 = @lib.flat(dd_vars)
-  let t670 = @lib.zip(@lib.flat(dds), t669)
+  let t669 = dd_vars.flatten()
+  let t670 = @lib.zip(dds.flatten(), t669)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t670)
   let t683 = @lib.array_get(cos_ths_array(), @lib.int64_to_int(n))
   let th1_1 = (fn(x681 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1805,7 +1805,7 @@ pub fn eval_m_taylor_sin2(x684 : Int64, x685 : Int64, x686 : Int64, x687 : @kern
       }
     }, dd_list, d1_bounds)
   }, dd_ths, d1_bounds)
-  let t717 = @lib.flat(dd_ths_1)
+  let t717 = dd_ths_1.flatten()
   let dd_th = (fn(x715 : @kernel.Thm) -> @kernel.Thm raise {
     ((x714 : @kernel.Thm) => @bool.gen(x_var, x714))(@bool.disch_all(x715))
   })(((x716 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x716))(t717))
@@ -1830,8 +1830,8 @@ pub fn eval_m_taylor_sin2(x684 : Int64, x685 : Int64, x686 : Int64, x687 : @kern
       @kernel.concl(x723)
     })(x724))
   }))
-  let t726 = @lib.flat(dd_vars)
-  let t727 = @lib.zip(@lib.flat(dds), t726)
+  let t726 = dd_vars.flatten()
+  let t727 = @lib.zip(dds.flatten(), t726)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t727)
   let t740 = @lib.array_get(sin_ths_array(), @lib.int64_to_int(n))
   let th1_1 = (fn(x738 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1943,7 +1943,7 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
       }
     }, dd_list, d1_bounds)
   }, dd_ths, d1_bounds)
-  let t789 = @lib.flat(dd_ths_1)
+  let t789 = dd_ths_1.flatten()
   let dd_th = (fn(x787 : @kernel.Thm) -> @kernel.Thm raise {
     ((x786 : @kernel.Thm) => @bool.gen(x_var, x786))(@bool.disch_all(x787))
   })(((x788 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x788))(t789))
@@ -1968,8 +1968,8 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
       @kernel.concl(x795)
     })(x796))
   }))
-  let t798 = @lib.flat(dd_vars)
-  let t799 = @lib.zip(@lib.flat(dds), t798)
+  let t798 = dd_vars.flatten()
+  let t799 = @lib.zip(dds.flatten(), t798)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t799)
   let t814 = @lib.array_get(asn_ths_array(), @lib.int64_to_int(n))
   let th1_1 = (fn(x812 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2083,7 +2083,7 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
       }
     }, dd_list, d1_bounds)
   }, dd_ths, d1_bounds)
-  let t863 = @lib.flat(dd_ths_1)
+  let t863 = dd_ths_1.flatten()
   let dd_th = (fn(x861 : @kernel.Thm) -> @kernel.Thm raise {
     ((x860 : @kernel.Thm) => @bool.gen(x_var, x860))(@bool.disch_all(x861))
   })(((x862 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x862))(t863))
@@ -2108,8 +2108,8 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
       @kernel.concl(x869)
     })(x870))
   }))
-  let t872 = @lib.flat(dd_vars)
-  let t873 = @lib.zip(@lib.flat(dds), t872)
+  let t872 = dd_vars.flatten()
+  let t873 = @lib.zip(dds.flatten(), t872)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t873)
   let t888 = @lib.array_get(acs_ths_array(), @lib.int64_to_int(n))
   let th1_1 = (fn(x886 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2203,7 +2203,7 @@ pub fn eval_m_taylor_matan2(x889 : Int64, x890 : Int64, x891 : Int64, x892 : @ke
       }
     }, dd_list, d1_bounds)
   }, dd_ths, d1_bounds)
-  let t919 = @lib.flat(dd_ths_1)
+  let t919 = dd_ths_1.flatten()
   let dd_th = (fn(x917 : @kernel.Thm) -> @kernel.Thm raise {
     ((x916 : @kernel.Thm) => @bool.gen(x_var, x916))(@bool.disch_all(x917))
   })(((x918 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x918))(t919))
@@ -2228,8 +2228,8 @@ pub fn eval_m_taylor_matan2(x889 : Int64, x890 : Int64, x891 : Int64, x892 : @ke
       @kernel.concl(x925)
     })(x926))
   }))
-  let t928 = @lib.flat(dd_vars)
-  let t929 = @lib.zip(@lib.flat(dds), t928)
+  let t928 = dd_vars.flatten()
+  let t929 = @lib.zip(dds.flatten(), t928)
   let inst_list = @lib.union(@lib.zip(dfs, df_vars), t929)
   let t944 = @lib.array_get(matan_ths_array(), @lib.int64_to_int(n))
   let th1_1 = (fn(x942 : @kernel.Thm) -> @kernel.Thm raise {

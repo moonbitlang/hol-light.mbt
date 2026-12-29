@@ -1493,7 +1493,7 @@ pub fn formlcm(x444 : @kernel.Term, x445 : @kernel.Term) -> @num.Num raise {
       if (@basics.is_forall(tm) || @basics.is_exists(tm)) {
         formlcm(x, @basics.body(@kernel.rand(tm)))
       } else {
-        if !@lib.mem(x, @kernel.frees(tm)) {
+        if !@kernel.frees(tm).contains(x) {
           @num.num_of_int64(1L)
         } else {
           let c = coefficient(x, @kernel.rand(tm))
@@ -1749,7 +1749,7 @@ fn step_67() -> Unit raise {
   fn shadow_conv_1(x494 : @kernel.Term, x495 : @kernel.Term) -> @kernel.Thm raise {
     let x = x494
     let tm = x495
-    if !@lib.mem(x, @kernel.frees(tm)) {
+    if !@kernel.frees(tm).contains(x) {
       @kernel.inst_rule(@list.List([(tm, p_tm), (x, x_tm)]), pth_trivial)
     } else {
       if (@basics.is_conj(tm) || @basics.is_disj(tm)) {

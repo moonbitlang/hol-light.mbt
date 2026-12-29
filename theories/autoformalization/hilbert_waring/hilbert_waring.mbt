@@ -13128,7 +13128,7 @@ fn step_361() -> Unit raise {
   let t8943 = @simp.asm_rewrite_tac(@list.List([]))
   let t8942 = @tactics.first_x_assum(fn(x8938 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_2 = x8938
-    if (@basics.is_forall(@kernel.concl(th_2)) && ((Int::to_int64(@lib.length(@basics.strip_forall(@kernel.concl(th_2)).0)) == 3L) && @lib.can((x8941 : @kernel.Term) => @basics.find_term(fn(x8940 : @kernel.Term) -> Bool raise {
+    if (@basics.is_forall(@kernel.concl(th_2)) && ((Int::to_int64(@basics.strip_forall(@kernel.concl(th_2)).0.length()) == 3L) && @lib.can((x8941 : @kernel.Term) => @basics.find_term(fn(x8940 : @kernel.Term) -> Bool raise {
       let t = x8940
       (t == @term_syntax.parse_term("(cpsi : Int)"))
     }, x8941), @kernel.concl(th_2)))) {
@@ -13152,7 +13152,7 @@ fn step_361() -> Unit raise {
   let t8937 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(l : Num)")), @tactics.disch_tac), @tactics.beta_tac), t8934), t8935), t8936])
   let t8930 = @tactics.first_x_assum(fn(x8928 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x8928
-    if (@basics.is_forall(@kernel.concl(th)) && ((Int::to_int64(@lib.length(@basics.strip_forall(@kernel.concl(th)).0)) == 2L) && (try {
+    if (@basics.is_forall(@kernel.concl(th)) && ((Int::to_int64(@basics.strip_forall(@kernel.concl(th)).0.length()) == 2L) && (try {
       @basics.is_neg(@basics.dest_imp(@basics.strip_forall(@kernel.concl(th)).1).1)
     } catch {
       _ => false
@@ -14553,7 +14553,7 @@ fn step_376() -> Unit raise {
       (@basics.dest_forall(@kernel.concl(th_4)).0 == t9940)
     } catch {
       _ => false
-    }) && (Int::to_int64(@lib.length(@basics.strip_forall(@kernel.concl(th_4)).0)) == 2L)) {
+    }) && (Int::to_int64(@basics.strip_forall(@kernel.concl(th_4)).0.length()) == 2L)) {
       @tactics.match_mp_tac(th_4)
     } else {
       @tactics.no_tac

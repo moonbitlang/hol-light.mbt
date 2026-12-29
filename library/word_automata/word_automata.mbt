@@ -106,9 +106,7 @@ pub fn reachable_state_tac(
   let ptrans = @equal.lhand(@kernel.rator(stm))
   let pfinal_p = @kernel.rator(ftm)
   let k = Int::to_int64(
-    @lib.length(
-      @lib.striplist(@pair.dest_pair, @basics.dest_gabs(@kernel.rator(itm)).0),
-    ),
+    @lib.striplist(@pair.dest_pair, @basics.dest_gabs(@kernel.rator(itm)).0).length(),
   )
   let t11 = " = " + @num.string_of_num(@num.pow2(@lib.int64_to_int(k)))
   let _ = @lib.remark("State space size 2^" + (Int64::to_string(k) + t11))
@@ -128,8 +126,8 @@ pub fn reachable_state_tac(
       }
       let vars = @lib.striplist(@pair.dest_pair, tup)
       let vars_p = @lib.striplist(@pair.dest_pair, tup_p)
-      let t12 = Int::to_int64(@lib.length(vars_p))
-      let vt = @bdd.mk_vtable((Int::to_int64(@lib.length(vars)) + t12))
+      let t12 = Int::to_int64(vars_p.length())
+      let vt = @bdd.mk_vtable((Int::to_int64(vars.length()) + t12))
       let ut = @bdd.mk_utable(())
       let ct = @bdd.mk_ctable(())
       let bddstate = (vt, ut, ct)
@@ -146,14 +144,11 @@ pub fn reachable_state_tac(
         @list.List([]),
       )
       let t16 = @bdd.bdd_var(bddstate)
-      let _ = @lib.do_list(
-        fn(x17 : @kernel.Term) -> Unit raise {
+      let _ = bddvars.each(fn(x17 : @kernel.Term) -> Unit raise {
           (fn(x15 : (Int64, @kernel.Thm)) -> Unit { ignore(x15) })(
             t16(x17),
           )
-        },
-        bddvars,
-      )
+        })
       let bdd_trans = @bdd.bdd_of_term(@lib.undefined(), bddstate, trans)
       let bdd_init = @bdd.bdd_of_term(@lib.undefined(), bddstate, init_)
       let t18 = @lib.zip(vars_p, vars)
@@ -250,20 +245,16 @@ pub fn reachable_state_tac(
         vars.concat(vars_p),
         @bool.specl(
           vars_p.concat(vars),
-          @bool.genl(vars, @lib.funpow(@lib.length(vars), t42, t41)),
+          @bool.genl(vars, @lib.funpow(vars.length(), t42, t41)),
         ),
       )
       let th_final_1 = @bool.genl(vars, th_final)
       let vtm = @basics.mk_gabs(tup, @equal.lhand(@kernel.concl(pk_1.1)))
       let pva = @kernel.mk_var(
         "P",
-        @lib.rev_itlist(
-          @basics.mk_fun_ty,
-          vars.map(fn(x43 : @kernel.Term) -> @kernel.HolType {
+        vars.map(fn(x43 : @kernel.Term) -> @kernel.HolType {
               @kernel.type_of(x43)
-            }),
-          @kernel.aty,
-        ),
+            }).fold(init=@kernel.aty, (acc, x) => @basics.mk_fun_ty(x, acc)),
       )
       let rth = @pair.gen_beta_conv(
         @kernel.mk_comb(

@@ -15,7 +15,7 @@ pub fn subst_conv(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Ter
   let thvars = x1
   let template = x2
   let tm = x3
-  let (thms, vars) = @lib.unzip(thvars)
+  let (thms, vars) = thvars.unzip()
   let gvs = vars.map(fn(x6 : @kernel.Term) -> @kernel.Term {
     (fn(x4 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x4)
@@ -97,7 +97,7 @@ pub fn rewrite_with_lemmas(x18 : (@list.List[@kernel.Term]) -> ((@list.List[@ker
       }, assumps)))
     } catch {
       Failure(_) => {
-        if @lib.mem(h, hyp_chain) {
+        if hyp_chain.contains(h) {
           @equal.all_conv(h)
         } else {
           rewrite(hyp_chain.prepend(h))(assumps)(h)
@@ -335,7 +335,7 @@ pub fn[TA] rewrite_application(x69 : (TA) -> ((@list.List[String]) -> ((@list.Li
     let tm1 = @equal.rhs(@kernel.concl(th1))
     let (f, args) = @basics.strip_comb(tm1)
     let name = @kernel.dest_const(f).0
-    if @lib.mem(name, @shells.all_constructors(())) {
+    if @shells.all_constructors(()).contains(name) {
       th1
     } else {
       try {
@@ -346,7 +346,7 @@ pub fn[TA] rewrite_application(x69 : (TA) -> ((@list.List[String]) -> ((@list.Li
           let th3 = rewrite(lit)(funcs)(hyp_chain)(assumps)(t75)
           @kernel.trans(@kernel.trans(th1, th2), th3)
         } else {
-          if @lib.mem(name, funcs) {
+          if funcs.contains(name) {
             th1
           } else {
             let th2_1 = rewrite_with_lemmas(rewrite(lit)(funcs), hyp_chain, assumps, tm1)
@@ -707,7 +707,7 @@ pub fn simplify_clauses(x136 : Int64, x137 : @kernel.Term) -> ((@list.List[@kern
     let (tms2, proof2) = simplify_clauses((n_1 + 1L), tm2)
     (tms1.concat(tms2), fn(x138 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
       let ths_2 = x138
-      let (ths1, ths2) = @lib.chop_list(@lib.length(tms1), ths_2)
+      let (ths1, ths2) = @lib.chop_list(tms1.length(), ths_2)
       let t139 = proof2(ths2)
       @bool.conj(proof1(ths1), t139)
     })
@@ -724,7 +724,7 @@ pub fn hl_simplify_clause(x140 : @list.List[@kernel.Thm], x141 : @kernel.Term) -
   let tm = x141
   try {
     let t144 = @shells.all_accessor_thms(())
-    let t145 = @lib.flat(@environment.defs(()))
+    let t145 = @environment.defs(()).flatten()
     let rules = @lib.itlist(fn(x142 : @list.List[@kernel.Thm], x143 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
       @lib.union(x142, x143)
     }, @list.List([l, @environment.rewrite_rules(()), t145, t144]), @list.List([]))
@@ -815,7 +815,7 @@ pub fn subst_heuristic(x163 : @kernel.Term, x164 : Bool) -> ((@list.List[(@kerne
   try {
     let checkx : ((@kernel.Term, @kernel.Term)) -> Bool raise = fn(x165 : (@kernel.Term, @kernel.Term)) -> Bool {
       let (v, t) = x165
-      (@kernel.is_var(v) && !@lib.mem(v, @kernel.frees(t)))
+      (@kernel.is_var(v) && !@kernel.frees(t).contains(v))
     }
     fn split_disjuncts(x166 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term], @list.List[@kernel.Term])) raise {
       let tml = x166

@@ -2371,7 +2371,7 @@ pub fn factor_collect(x1257 : @kernel.Term, x1258 : @list.List[@kernel.Term]) ->
       let (a_2, _) = @basics.dest_binop(pow_tm(), d)
       factor_collect(a_2, acc_1)
     } else {
-      if @lib.mem(d, acc_1) {
+      if acc_1.contains(d) {
         acc_1
       } else {
         acc_1.prepend(d)
@@ -2548,7 +2548,7 @@ pub fn apery_has_atom(x1288 : @kernel.Term) -> Bool raise {
   let tm = x1288
   @lib.can((x1290 : @kernel.Term) => @basics.find_term(fn(x1289 : @kernel.Term) -> Bool {
     let t = x1289
-    @lib.mem(t, apery_atoms())
+    apery_atoms().contains(t)
   }, x1290), tm)
 }
 
@@ -2650,7 +2650,7 @@ pub fn apery_vec_scale(x1303 : @kernel.Term, x1304 : @list.List[@kernel.Term]) -
 /// `apery_linearize`
 pub fn apery_linearize(x1306 : @kernel.Term) -> @list.List[@kernel.Term] raise {
   let tm = x1306
-  if @lib.mem(tm, apery_atoms()) {
+  if apery_atoms().contains(tm) {
     apery_atoms().map(fn(x1307 : @kernel.Term) -> @kernel.Term {
       let a = x1307
       if (tm == a) {
@@ -2774,10 +2774,10 @@ pub fn apery_rational_summands(x1314 : @kernel.Term) -> @list.List[@kernel.Term]
         } else {
           if is_binop_op(mul_tm(), tm) {
             let (l_2, r_2) = @basics.dest_binop(mul_tm(), tm)
-            @lib.flat(apery_rational_summands(l_2).map(fn(x1317 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+            apery_rational_summands(l_2).map(fn(x1317 : @kernel.Term) -> @list.List[@kernel.Term] raise {
               let x = x1317
               apery_rational_summands(r_2).map((x1318 : @kernel.Term) => apery_mul(x, x1318))
-            }))
+            }).flatten()
           } else {
             @list.List([tm])
           }
@@ -3226,7 +3226,7 @@ fn step_132() -> Unit raise {
 /// `apery_scalar_leaves`
 pub fn apery_scalar_leaves(x1511 : @kernel.Term) -> @list.List[@kernel.Term] raise {
   let tm = x1511
-  if @lib.mem(tm, apery_atoms()) {
+  if apery_atoms().contains(tm) {
     @list.List([])
   } else {
     if !apery_has_atom(tm) {

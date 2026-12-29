@@ -39,7 +39,7 @@ pub fn print_rev_goalstate(x3 : Int64, x4 : ((@list.List[@kernel.Term], (@list.L
   let k = x3
   let gs = x4
   let (_, gl, _) = gs
-  let n = Int::to_int64(@lib.length(gl))
+  let n = Int::to_int64(gl.length())
   let s = if (n == 0L) {
     "No subgoals"
   } else {
@@ -58,7 +58,7 @@ pub fn print_rev_goalstate(x3 : Int64, x4 : ((@list.List[@kernel.Term], (@list.L
   if @list.List::is_empty(gl) {
     ()
   } else {
-    @lib.do_list(fn(x11 : Int64) -> Unit raise {
+    @lib.range(0L, (k - 1L)).rev().each(fn(x11 : Int64) -> Unit raise {
       (fn(x7 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> Unit raise {
         print_rev_goal(x7.0, x7.1)
       })((fn(x10 : Int64) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise {
@@ -68,7 +68,7 @@ pub fn print_rev_goalstate(x3 : Int64, x4 : ((@list.List[@kernel.Term], (@list.L
           }
         })(x10)(gl)
       })(x11))
-    }, @lib.rev(@lib.range(0L, (k - 1L))))
+    })
   }
 }
 
@@ -85,8 +85,8 @@ pub fn print_rev_goalstack(x12 : @list.List[((@list.List[@kernel.Term], (@list.L
     } else {
       let (_, gl_1, _) as gs_1 = @lib.hd(l)
       let (_, gl0, _) = @lib.hd(@lib.tl(l))
-      let t13 = Int::to_int64(@lib.length(gl0))
-      let p = (Int::to_int64(@lib.length(gl_1)) - t13)
+      let t13 = Int::to_int64(gl0.length())
+      let p = (Int::to_int64(gl_1.length()) - t13)
       let p_p = if (p < 1L) {
         1L
       } else {

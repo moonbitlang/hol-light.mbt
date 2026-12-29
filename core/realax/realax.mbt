@@ -156,11 +156,7 @@ fn step_24() -> Unit raise {
   let t5 = ("<", @term_syntax.parse_term("op_lt"))
   let t6 = ("*", @term_syntax.parse_term("op_star"))
   let t7 = ("-", @term_syntax.parse_term("op_minus"))
-  @lib.do_list(
-    fn(x1 : (String, @kernel.Term)) -> Unit raise {
-      @preterm.overload_interface(x1.0, x1.1)
-    },
-    @list.List([
+  @list.List([
       ("+", @term_syntax.parse_term("op_plus")),
       t7,
       t6,
@@ -168,8 +164,9 @@ fn step_24() -> Unit raise {
       t4,
       t3,
       t2,
-    ]),
-  )
+    ]).each(fn(x1 : (String, @kernel.Term)) -> Unit raise {
+      @preterm.overload_interface(x1.0, x1.1)
+    })
 }
 
 ///|
@@ -12766,28 +12763,22 @@ pub fn hreal_tybij() -> (@kernel.Thm, @kernel.Thm) {
 fn step_133() -> Unit raise {
   let t1820 = ("<=", @term_syntax.parse_term("(hreal_le : (Hreal, Hreal) -> Bool)"))
   let t1821 = ("*", @term_syntax.parse_term("(hreal_mul : (Hreal, Hreal) -> Hreal)"))
-  @lib.do_list(
-    fn(x1819 : (String, @kernel.Term)) -> Unit raise {
-      @preterm.overload_interface(x1819.0, x1819.1)
-    },
-    @list.List([
+  @list.List([
       ("+", @term_syntax.parse_term("(hreal_add : (Hreal, Hreal) -> Hreal)")),
       t1821,
       t1820,
-    ]),
-  )
+    ]).each(fn(x1819 : (String, @kernel.Term)) -> Unit raise {
+      @preterm.overload_interface(x1819.0, x1819.1)
+    })
 }
 
 ///|
 /// realax.ml:1265
 fn step_134() -> Unit raise {
   let t1823 = ("inv", @term_syntax.parse_term("(hreal_inv : (Hreal) -> Hreal)"))
-  @lib.do_list(
-    fn(x1822 : (String, @kernel.Term)) -> Unit raise {
+  @list.List([("&", @term_syntax.parse_term("(hreal_of_num : (Num) -> Hreal)")), t1823]).each(fn(x1822 : (String, @kernel.Term)) -> Unit raise {
       @preterm.override_interface(x1822.0, x1822.1)
-    },
-    @list.List([("&", @term_syntax.parse_term("(hreal_of_num : (Num) -> Hreal)")), t1823]),
-  )
+    })
 }
 
 ///|
@@ -16839,11 +16830,7 @@ fn step_207() -> Unit raise {
   let t2260 = ("/", @term_syntax.parse_term("(real_div : (Real, Real) -> Real)"))
   let t2261 = ("*", @term_syntax.parse_term("real_mul"))
   let t2262 = ("-", @term_syntax.parse_term("(real_sub : (Real, Real) -> Real)"))
-  @lib.do_list(
-    fn(x2248 : (String, @kernel.Term)) -> Unit raise {
-      @preterm.overload_interface(x2248.0, x2248.1)
-    },
-    @list.List([
+  @list.List([
       ("+", @term_syntax.parse_term("real_add")),
       t2262,
       t2261,
@@ -16859,8 +16846,9 @@ fn step_207() -> Unit raise {
       t2251,
       t2250,
       t2249,
-    ]),
-  )
+    ]).each(fn(x2248 : (String, @kernel.Term)) -> Unit raise {
+      @preterm.overload_interface(x2248.0, x2248.1)
+    })
 }
 
 ///|
@@ -19715,26 +19703,20 @@ fn step_221() -> Unit raise {
   let t2569 = ("inv", @term_syntax.parse_term("hreal_inv"))
   let t2570 = ("<=", @term_syntax.parse_term("hreal_le"))
   let t2571 = ("*", @term_syntax.parse_term("hreal_mul"))
-  @lib.do_list(
-    fn(x2568 : (String, @kernel.Term)) -> Unit raise {
-      @preterm.reduce_interface(x2568.0, x2568.1)
-    },
-    @list.List([
+  @list.List([
       ("+", @term_syntax.parse_term("hreal_add")),
       t2571,
       t2570,
       t2569,
-    ]),
-  )
+    ]).each(fn(x2568 : (String, @kernel.Term)) -> Unit raise {
+      @preterm.reduce_interface(x2568.0, x2568.1)
+    })
 }
 
 ///|
 /// realax.ml:1973
 fn step_222() -> Unit {
-  @lib.do_list(
-    fn(x2572 : String) -> Unit { @preterm.remove_interface(x2572) },
-    @list.List(["**", "++", "<<=", "===", "fn", "afn"]),
-  )
+  @list.List(["**", "++", "<<=", "===", "fn", "afn"]).each(fn(x2572 : String) -> Unit { @preterm.remove_interface(x2572) })
 }
 
 ///|

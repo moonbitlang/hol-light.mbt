@@ -148,7 +148,7 @@ test "lib matches lib.ml" {
     x - a
   }
   r.tr("itlist", () => si(@lib.itlist(minus, l5, 0)))
-  r.tr("rev_itlist", () => si(@lib.rev_itlist(minus, l5, 0)))
+  r.tr("rev_itlist", () => si(l5.fold(init=0, (acc, x) => minus(x, acc))))
   r.tr("end_itlist", () => si(@lib.end_itlist(minus, l5)))
   r.tr("end_itlist_empty", () => {
     si(@lib.end_itlist((x : Int32, a : Int32) => x - a, @list.List([])))
@@ -295,7 +295,7 @@ test "lib matches lib.ml" {
     )
   })
   r.tr("find_bad", () => si(@lib.find(x => x > 9, l5)))
-  r.tr("zip_bad", () => si(@lib.length(@lib.zip(l([1]), l([1, 2])))))
+  r.tr("zip_bad", () => si(@lib.zip(l([1]), l([1, 2])).length()))
   r.tr("shareout", () => {
     @lib.shareout(@list.List([l([0, 0]), l([]), l([0])]), l([1, 2, 3]))
     .map(il)

@@ -422,7 +422,7 @@ pub fn rol_insert(x168 : @kernel.Thm, x169 : @kernel.Thm) -> @kernel.Thm raise {
 pub fn rol_thms(x170 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let rol_thm = x170
   let thm = @simp.rewrite_rule(@list.List([thm_store.get("real_ordered_list"), @lists.thm("NOT_CONS_NIL"), @lists.thm("HD")]))(rol_thm)
-  @lib.rev(@bool.conjuncts_rule(thm))
+  @bool.conjuncts_rule(thm).rev()
 }
 
 ///|
@@ -470,10 +470,10 @@ fn step_20() -> Unit raise {
 pub fn rol_nonempty_thms(x179 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let rol_thm = x179
   let pts = @basics.dest_list(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
-  if (Int::to_int64(@lib.length(pts)) == 0L) {
+  if (Int::to_int64(pts.length()) == 0L) {
     @list.List([thm_store.get("lem0#v1")])
   } else {
-    if (Int::to_int64(@lib.length(pts)) == 1L) {
+    if (Int::to_int64(pts.length()) == 1L) {
       @bool.conjuncts_rule(@bool.ispec(@lib.hd(pts), thm_store.get("lem1#v2")))
     } else {
       let rthms = rol_thms(rol_thm)
@@ -561,17 +561,17 @@ pub fn rol_remove(x192 : @kernel.Term, x193 : @kernel.Thm) -> @kernel.Thm raise 
   let x = x192
   let rol_thm = x193
   let list = @basics.dest_list(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
-  if (Int::to_int64(@lib.length(list)) == 0L) {
+  if (Int::to_int64(list.length()) == 0L) {
     raise Failure("ROL_REMOVE: 0")
   } else {
-    if (Int::to_int64(@lib.length(list)) == 1L) {
+    if (Int::to_int64(list.length()) == 1L) {
       if (x == @lib.hd(list)) {
         thm_store.get("ROL_NIL")
       } else {
         raise Failure("ROL_REMOVE: Not an elem")
       }
     } else {
-      if (Int::to_int64(@lib.length(list)) == 2L) {
+      if (Int::to_int64(list.length()) == 2L) {
         match list {
           More(l, tail=More(r, tail=Empty)) => {
             if (l == x) {
@@ -594,7 +594,7 @@ pub fn rol_remove(x192 : @kernel.Term, x193 : @kernel.Thm) -> @kernel.Thm raise 
           (!((x == l_1)) && !((x == r_1)))
         }
         let (ord_thms_p, elim_thms) = @lib.partition(partition_fun, ord_thms)
-        if (Int::to_int64(@lib.length(elim_thms)) == 1L) {
+        if (Int::to_int64(elim_thms.length()) == 1L) {
           mk_rol(ord_thms_p)
         } else {
           match elim_thms {
@@ -645,7 +645,7 @@ fn step_27() -> Unit raise {
 pub fn rol_covers(x198 : @kernel.Thm) -> @kernel.Thm raise {
   let rol_thm = x198
   let pts = @basics.dest_list(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
-  if (Int::to_int64(@lib.length(pts)) == 1L) {
+  if (Int::to_int64(pts.length()) == 1L) {
     @bool.ispec(@lib.hd(pts), thm_store.get("lem"))
   } else {
     let thms = rol_thms(rol_thm)
@@ -655,7 +655,7 @@ pub fn rol_covers(x198 : @kernel.Thm) -> @kernel.Thm raise {
       let x = x199
       let y = x200
       @simp.once_rewrite_rule(@list.List([@drule.match_mp(thm_store.get("lem2"))(x)]))(y)
-    }, @lib.rev(thms), base)
+    }, thms.rev(), base)
   }
 }
 

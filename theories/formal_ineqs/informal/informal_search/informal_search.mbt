@@ -43,7 +43,7 @@ pub fn split_domain(x7 : Int64, x8 : Int64, x9 : @informal_taylor.MCellDomain) -
   let pp = x7
   let j = x8
   let domain = x9
-  let n = Int::to_int64(@lib.length(domain.w))
+  let n = Int::to_int64(domain.w.length())
   let t10 = @lib.int64_to_int((j - 1L))
   let t = @lib.list_nth(domain.y, t10)
   let vv = @lib.range(1L, n).map(fn(x11 : Int64) -> @informal_float.Ifloat raise {
@@ -100,7 +100,7 @@ fn[TA] replace_l(x19 : @list.List[TA], x20 : Int64, x21 : TA) -> @list.List[TA] 
   let list = x19
   let j_1 = x20
   let v = x21
-  @lib.range(1L, Int::to_int64(@lib.length(list))).map(fn(x22 : Int64) -> TA raise {
+  @lib.range(1L, Int::to_int64(list.length())).map(fn(x22 : Int64) -> TA raise {
     let i = x22
     if (i == j_1) {
       v
@@ -341,7 +341,7 @@ pub fn try_mono(x46 : SearchOptions, x47 : @informal_taylor.MCellDomain, x48 : F
   }
   let t55 = dom_1.w
   let st = mono(@list.List([]), @lib.zip(@lib.range(1L, ti_1.n), t55))
-  if (Int::to_int64(@lib.length(st)) == 0L) {
+  if (Int::to_int64(st.length()) == 0L) {
     raise Failure("Not monotonic")
   } else {
     let dom2 = @lib.itlist(fn(x56 : @certificate.MonoStatus, x57 : @informal_taylor.MCellDomain) -> @informal_taylor.MCellDomain raise {
@@ -411,7 +411,7 @@ pub fn construct_certificate(x65 : SearchOptions, x66 : @informal_taylor.MCellDo
   let fs = @lib.list_map2(fn(x70 : ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise), x71 : Int64) -> FunctionInfo raise {
     let s72 = mk_f(x70)
     s72(x71)
-  }, fs_informal, @lib.range(0L, (Int::to_int64(@lib.length(fs_informal)) - 1L)))
+  }, fs_informal, @lib.range(0L, (Int::to_int64(fs_informal.length()) - 1L)))
   construct_certificate0(opt)(dom)(fs)
 }
 

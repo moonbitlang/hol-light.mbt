@@ -114,7 +114,7 @@ pub fn add_real_thm(x11 : @kernel.Thm) -> Unit raise {
 ///|
 /// add_real_thms
 fn step_13() -> Unit {
-  add_real_thms_c.set(x13 => @lib.do_list(add_real_thm, x13))
+  add_real_thms_c.set(x13 => x13.each(add_real_thm))
 }
 
 ///|
@@ -2065,7 +2065,7 @@ pub fn add_linearity_thm(x230 : @kernel.Thm) -> Unit raise {
 ///|
 /// add_linearity_thms
 fn step_267() -> Unit {
-  add_linearity_thms_c.set(x231 => @lib.do_list(add_linearity_thm, x231))
+  add_linearity_thms_c.set(x231 => x231.each(add_linearity_thm))
 }
 
 ///|
@@ -2686,7 +2686,7 @@ pub fn add_selfadjoint_thm(x310 : @kernel.Thm) -> Unit raise {
 ///|
 /// add_selfadjoint_thms
 fn step_349() -> Unit {
-  add_selfadjoint_thms_c.set(x311 => @lib.do_list(add_selfadjoint_thm, x311))
+  add_selfadjoint_thms_c.set(x311 => x311.each(add_selfadjoint_thm))
 }
 
 ///|
@@ -3069,7 +3069,7 @@ pub fn add_ulinearity_thm(x378 : @kernel.Thm) -> Unit raise {
 ///|
 /// add_ulinearity_thms
 fn step_389() -> Unit {
-  add_ulinearity_thms_c.set(x379 => @lib.do_list(add_ulinearity_thm, x379))
+  add_ulinearity_thms_c.set(x379 => x379.each(add_ulinearity_thm))
 }
 
 ///|
@@ -3309,7 +3309,7 @@ pub fn add_symmetric_thm(x425 : @kernel.Thm) -> Unit raise {
 ///|
 /// add_symmetric_thms
 fn step_413() -> Unit {
-  add_symmetric_thms_c.set(x426 => @lib.do_list(add_symmetric_thm, x426))
+  add_symmetric_thms_c.set(x426 => x426.each(add_symmetric_thm))
 }
 
 ///|

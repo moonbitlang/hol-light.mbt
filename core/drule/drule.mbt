@@ -47,11 +47,7 @@ fn init {
 /// `mk_thm`: assert `asl |- c` as an axiom (recorded in `axioms()`).
 pub fn mk_thm(asl : List[Term], c : Term) -> Thm raise {
   let ax = @kernel.new_axiom(@lib.itlist(@bool.mk_imp, asl.rev(), c))
-  @lib.rev_itlist(
-    (t, th) => @bool.mp(th, @kernel.assume_rule(t)),
-    asl.rev(),
-    ax,
-  )
+  asl.rev().fold(init=ax, (th, t) => @bool.mp(th, @kernel.assume_rule(t)))
 }
 
 // ---------------------------------------------------------------------------
@@ -146,14 +142,10 @@ fn betas(n : Int32, tm : Term) -> Term raise {
     },
     (Default::default(), tm),
   )
-  @lib.rev_itlist(
-    (a, l) => {
-      let (v, b) = @kernel.dest_abs(l)
-      @kernel.vsubst(@list.singleton((a, v)), b)
-    },
-    args,
-    lam,
-  )
+  args.fold(init=lam, (l, a) => {
+    let (v, b) = @kernel.dest_abs(l)
+    @kernel.vsubst(@list.singleton((a, v)), b)
+  })
 }
 
 ///|
@@ -349,7 +341,7 @@ pub fn instantiate_all(i : Instantiation, th : Thm) -> Thm raise {
     )
   }
   let rhyps = @lib.union(tyrel, tmrel)
-  let th1 = @lib.rev_itlist(@bool.disch, rhyps, th)
+  let th1 = rhyps.fold(init=th, (acc, x) => @bool.disch(x, acc))
   let th2 = instantiate_rule(i, th1)
   @lib.funpow(rhyps.length(), @bool.undisch, th2)
 }
@@ -433,7 +425,7 @@ fn term_pmatch(
             raise Failure("term_pmatch")
           }
         None =>
-          if @lib.mem(vtm, lconsts) {
+          if lconsts.contains(vtm) {
             if ctm == vtm {
               sofar
             } else {
@@ -470,7 +462,7 @@ fn term_pmatch(
         vhop
       }
       if @kernel.is_var(vhop) &&
-        !@lib.mem(vhop, lconsts) &&
+        !lconsts.contains(vhop) &&
         rev_assoc_opt(vhop, env) is None {
         let vty = @kernel.type_of(vtm)
         let cty = @kernel.type_of(ctm)
@@ -587,7 +579,7 @@ fn term_homatch(
         None =>
           match rev_assoc_opt(a, insts) {
             Some(t) => t
-            None => if @lib.mem(a, lconsts) { a } else { fail_() }
+            None => if lconsts.contains(a) { a } else { fail_() }
           }
       }
       (image, ia)
@@ -704,12 +696,12 @@ fn tu_unify(
 ) -> List[(Term, Term)] raise {
   if tm1 == tm2 {
     sofar
-  } else if @kernel.is_var(tm1) && @lib.mem(tm1, vars) {
+  } else if @kernel.is_var(tm1) && vars.contains(tm1) {
     match rev_assoc_opt(tm1, sofar) {
       Some(tm11) => tu_unify(vars, tm11, tm2, sofar)
       None => tu_augment_insts((tm2, tm1), sofar)
     }
-  } else if @kernel.is_var(tm2) && @lib.mem(tm2, vars) {
+  } else if @kernel.is_var(tm2) && vars.contains(tm2) {
     match rev_assoc_opt(tm2, sofar) {
       Some(tm21) => tu_unify(vars, tm1, tm21, sofar)
       None => tu_augment_insts((tm1, tm2), sofar)
@@ -1160,7 +1152,7 @@ pub fn higher_rewrite_conv(ths : List[Thm]) -> ((Bool) -> Conv) raise {
   let thl = ths.map(th => ginst(@bool.spec_all(th)))
   let concs = thl.map(@kernel.concl)
   let lefts = concs.map(@equal.lhs)
-  let (preds, pats) = @lib.unzip(lefts.map(@kernel.dest_comb))
+  let (preds, pats) = lefts.map(@kernel.dest_comb).unzip()
   let beta_fns = @lib.map2(free_beta, preds, concs)
   let ass_list = @lib.zip(pats, @lib.zip(preds, @lib.zip(thl, beta_fns)))
   let mnet = @lib.itlist(
@@ -1227,15 +1219,11 @@ pub fn new_definition(tm : Term) -> Thm raise {
   }
   let def = @basics.mk_eq(lv, rtm)
   let th1 = @kernel.new_basic_definition(def)
-  let th2 = @lib.rev_itlist(
-    (t, th) => {
-      let ith = @equal.ap_thm(th, t)
-      @kernel.trans(ith, @equal.beta_conv(@kernel.rand(@kernel.concl(ith))))
-    },
-    largs,
-    th1,
-  )
-  let rvs = @lib.filter(v => !@lib.mem(v, avs), largs)
+  let th2 = largs.fold(init=th1, (th, t) => {
+    let ith = @equal.ap_thm(th, t)
+    @kernel.trans(ith, @equal.beta_conv(@kernel.rand(@kernel.concl(ith))))
+  })
+  let rvs = @lib.filter(v => !avs.contains(v), largs)
   @lib.itlist(@bool.gen, rvs, @lib.itlist(@bool.gen, avs, th2))
 }
 

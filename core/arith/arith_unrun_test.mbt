@@ -13,6 +13,6 @@ test "num_cancel_conv cancels a summand common to both sides" {
   // the cancelled equation no longer mentions b
   let (rl, rr) = @kernel.dest_eq(r)
   let b = @term_syntax.parse_term("(b : Num)")
-  assert_false(@lib.mem(b, @kernel.frees(rl)))
-  assert_false(@lib.mem(b, @kernel.frees(rr)))
+  assert_false(@kernel.frees(rl).contains(b))
+  assert_false(@kernel.frees(rr).contains(b))
 }

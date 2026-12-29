@@ -204,11 +204,7 @@ fn step_8() -> Unit raise {
   let t27 = ("<", @term_syntax.parse_term("(int_lt : (Int, Int) -> Bool)"))
   let t28 = ("*", @term_syntax.parse_term("(int_mul : (Int, Int) -> Int)"))
   let t29 = ("-", @term_syntax.parse_term("(int_sub : (Int, Int) -> Int)"))
-  @lib.do_list(
-    fn(x17 : (String, @kernel.Term)) -> Unit raise {
-      @preterm.overload_interface(x17.0, x17.1)
-    },
-    @list.List([
+  @list.List([
       ("+", @term_syntax.parse_term("(int_add : (Int, Int) -> Int)")),
       t29,
       t28,
@@ -222,8 +218,9 @@ fn step_8() -> Unit raise {
       t20,
       t19,
       t18,
-    ]),
-  )
+    ]).each(fn(x17 : (String, @kernel.Term)) -> Unit raise {
+      @preterm.overload_interface(x17.0, x17.1)
+    })
 }
 
 ///|
@@ -6103,13 +6100,10 @@ fn step_367() -> Unit raise {
       let tms = x472
       fn(x473 : @kernel.Term) -> @list.List[@kernel.Term] raise {
         let tm = x473
-        if @lib.forall(
-            fn(x474 : @kernel.Term) -> Bool {
+        if tms.prepend(tm).all(fn(x474 : @kernel.Term) -> Bool {
               let t = x474
               @kernel.type_of(t) == int_ty
-            },
-            tms.prepend(tm),
-          ) {
+            }) {
           ideal(tms)(tm)
         } else {
           raise Failure("int_ideal_cofactors: not all terms have type :int")
@@ -6428,14 +6422,11 @@ fn step_388() -> Unit raise {
         (x493 : @kernel.Term) => @basics.dest_binary("int_add", x493),
         t,
       )
-      @lib.mem(v, mons) &&
-      @lib.forall(
-        fn(x494 : @kernel.Term) -> Bool {
+      mons.contains(v) &&
+      mons.all(fn(x494 : @kernel.Term) -> Bool {
           let m = x494
           v == m || !@basics.free_in(v, m)
-        },
-        mons,
-      )
+        })
     }
   }
   let isolate_variable : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
@@ -6688,7 +6679,7 @@ fn step_388() -> Unit raise {
           qs.concat(ps_1),
         )
         let rs_1 = int_ideal_cofactors(rs)(p)
-        (eq_1, @lib.zip(@lib.chop_list(@lib.length(qs), rs_1).0, vars_3))
+        (eq_1, @lib.zip(@lib.chop_list(qs.length(), rs_1).0, vars_3))
       }
     }
   }
@@ -10087,7 +10078,7 @@ fn step_449() -> Unit {
     ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x988
       let (c, args) = @basics.strip_comb(pat)
-      (c, Int::to_int64(@lib.length(args)), the_conv)
+      (c, Int::to_int64(args.length()), the_conv)
     })
   int_compute_add_convs_c.set(fn(x989 : @compute.Compset) -> Unit raise {
     let _ as compset = x989
@@ -12153,8 +12144,7 @@ fn step_494() -> Unit raise {
       let th2 = @kernel.inst_rule(@lib.zip(nim, gvs), t1214)
       let th3 = @bool.genl(
         avs,
-        @lib.rev_itlist(
-          fn(x1217 : @kernel.Thm, x1218 : @kernel.Thm) -> @kernel.Thm raise {
+        pths.fold(init=th2, fn(x1218 : @kernel.Thm, x1217 : @kernel.Thm) -> @kernel.Thm raise {
             (fn(
               x1215 : @kernel.Thm,
             ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -12162,10 +12152,7 @@ fn step_494() -> Unit raise {
                 @bool.mp(x1215, x1216)
               }
             })(x1218)(x1217)
-          },
-          pths,
-          th2,
-        ),
+          }),
       )
       @kernel.eq_mp(@equal.sym(th1), th3)
     } catch {

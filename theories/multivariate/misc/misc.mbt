@@ -6855,7 +6855,7 @@ fn step_135() -> Unit raise {
       )
     })(
       (fn(x703 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
-        @lib.rev(x703)
+        x703.rev()
       })(x704),
     )
   })

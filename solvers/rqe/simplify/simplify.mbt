@@ -118,7 +118,7 @@ pub fn simplify1_conv(x2 : @kernel.Term) -> @kernel.Thm raise {
   let fm = x2
   if (@basics.is_forall(fm) || @basics.is_exists(fm)) {
     let (x, p) = @basics.dest_forall(fm)
-    if @lib.mem(x, @kernel.frees(p)) {
+    if @kernel.frees(p).contains(x) {
       @kernel.refl(fm)
     } else {
       let t3 = @simp.rewrite_tac(@list.List([]))

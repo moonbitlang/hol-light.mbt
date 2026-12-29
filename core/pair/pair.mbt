@@ -903,7 +903,7 @@ fn step_30() -> Unit {
       Failure(_) => {
         let (l_1, r_1) = @kernel.dest_eq(def)
         let (fn_, args) = @basics.strip_comb(l_1)
-        let t89 = @lib.unzip(args.map(depair_1))
+        let t89 = args.map(depair_1).unzip()
         let t90 = (fn(
           x88 : @list.List[@list.List[(@kernel.Term, @kernel.Term)]],
         ) -> @list.List[(@kernel.Term, @kernel.Term)] {
@@ -1089,7 +1089,7 @@ fn step_34() -> Unit raise {
         let n = Int::to_int64(@lib.index(ourcj, cjs))
         let (avs, eqn) = @basics.strip_forall(ourcj)
         let (con_p, args) = @basics.strip_comb(@kernel.rand(eqn))
-        let (aargs, zargs) = @lib.chop_list(@lib.length(avs), args)
+        let (aargs, zargs) = @lib.chop_list(avs.length(), args)
         let gargs = zargs.map(fn(x117 : @kernel.Term) -> @kernel.Term {
             (fn(x115 : @kernel.HolType) -> @kernel.Term {
               @basics.genvar(x115)
@@ -1140,7 +1140,7 @@ fn step_34() -> Unit raise {
         let t127 = @equal.rand_conv(@drule.betas_conv)
         let dth = @equal.conv_rule(
           @lib.funpow(
-            @lib.length(avs),
+            avs.length(),
             fn(
               x124 : (@kernel.Term) -> @kernel.Thm raise,
             ) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -1268,7 +1268,7 @@ fn step_34() -> Unit raise {
         )
         let th5 = @equal.conv_rule(
           @lib.funpow(
-            @lib.int64_to_int((Int::to_int64(@lib.length(avs_1)) + 1L)),
+            @lib.int64_to_int((Int::to_int64(avs_1.length()) + 1L)),
             fn(
               x141 : (@kernel.Term) -> @kernel.Thm raise,
             ) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -1996,8 +1996,8 @@ fn step_61() -> Unit raise {
       let abstm = @lib.hd(pargs)
       let (vs, _) = @basics.strip_gabs(abstm)
       let es = @lib.tl(pargs)
-      let n = Int::to_int64(@lib.length(es))
-      if Int::to_int64(@lib.length(vs)) != n {
+      let n = Int::to_int64(es.length())
+      if Int::to_int64(vs.length()) != n {
         raise Failure("let_CONV")
       } else {
         @equal.thenc(expand_betas_conv, lete_conv)(tm_1)
@@ -2026,8 +2026,7 @@ fn step_62() -> Unit raise {
     let tm = x234
     try {
       let (assigs, _) = @basics.dest_let(tm)
-      @lib.forall(
-        (x240 : (@kernel.Term, @kernel.Term)) => {
+      assigs.all((x240 : (@kernel.Term, @kernel.Term)) => {
           @lib.uncurry(
             fn(x237 : @kernel.Term, x238 : @kernel.Term) -> Bool raise {
               let s239 = (fn(
@@ -2039,9 +2038,7 @@ fn step_62() -> Unit raise {
             },
             x240,
           )
-        },
-        assigs,
-      )
+        })
     } catch {
       Failure(_) => false
       e => raise e

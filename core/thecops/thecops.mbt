@@ -309,7 +309,7 @@ fn mark_concl(x4 : String) -> @tactics.Tactic raise {
               ) -> @kernel.Thm raise,
             ) raise {
               let g_1 = x14
-              if Int::to_int64(@lib.length(g_1.0)) == 1L {
+              if Int::to_int64(g_1.0.length()) == 1L {
                 ()
               } else {
                 raise @lib.AssertFailure("tscript.ml:36:12")
@@ -759,7 +759,7 @@ fn term_max_var(x97 : Int64, x98 : @meson.FolTerm) -> Int64 raise {
   let acc = x97
   match x98 {
     @meson.FolTerm::Fvar(x) => if acc >= x { acc } else { x }
-    @meson.FolTerm::Fnapp(_, l) => @lib.fold_left(term_max_var, acc, l)
+    @meson.FolTerm::Fnapp(_, l) => l.fold(init=acc, term_max_var)
   }
 }
 
@@ -771,7 +771,7 @@ fn[TA] lit_max_var(
 ) -> Int64 raise {
   let acc = x99
   let (_, a) = x100
-  @lib.fold_left(term_max_var, acc, a)
+  a.fold(init=acc, term_max_var)
 }
 
 ///|
@@ -837,7 +837,7 @@ fn lit_ground(
   x114 : @list.List[@meson.FolTerm],
 ) -> Bool raise {
   let (_, a) = (x113, x114)
-  @lib.forall(term_ground, a)
+  a.all(term_ground)
 }
 
 ///|
@@ -1191,7 +1191,7 @@ fn[TA] clause_max_var(
   x186 : @list.List[(TA, @list.List[@meson.FolTerm])],
 ) -> Int64 raise {
   let cl = x186
-  (1L + @lib.fold_left(lit_max_var, -1L, cl))
+  (1L + cl.fold(init=-1L, lit_max_var))
 }
 
 ///|
@@ -1226,9 +1226,20 @@ fn db() -> Map[Int64, @list.List[Contrapositive]] {
 fn axioms2db(x189 : @list.List[@kernel.Thm]) -> Unit raise {
   let ths = x189
   db().clear()
-  (x193 => {
-    @lib.do_list(
-      fn(
+  ((
+    x193 : @list.List[
+      (
+        Int64,
+        @list.List[
+          (
+            (@list.List[@meson.FolAtom], (Int64, @list.List[@meson.FolTerm])),
+            (Int64, @kernel.Thm),
+          ),
+        ],
+      ),
+    ],
+  ) => {
+    x193.each(fn(
         x190 : (
           Int64,
           @list.List[
@@ -1254,9 +1265,7 @@ fn axioms2db(x189 : @list.List[@kernel.Thm]) -> Unit raise {
             mapentry(x191.0, x191.1)
           })
         db().set((-(p)), t192)
-      },
-      x193,
-    )
+      })
   })(@firstorder.fol_of_hol_clauses(ths))
 }
 
@@ -1330,7 +1339,7 @@ fn istriv(
         e => raise e
       })
     @meson.FolTerm::Fnapp(_, a) =>
-      @lib.exists((x204 : @meson.FolTerm) => istriv(sub, x, x204), a) &&
+      a.any((x204 : @meson.FolTerm) => istriv(sub, x, x204)) &&
       @lib.raise_error(Unify::Unify)
   }
 }
@@ -1600,7 +1609,7 @@ fn istriv_v1(
         None => false
       })
     @meson.FolTerm::Fnapp(_, a) =>
-      @lib.exists((x268 : @meson.FolTerm) => istriv_v1(suba, x, x268), a) &&
+      a.any((x268 : @meson.FolTerm) => istriv_v1(suba, x, x268)) &&
       @lib.raise_error(Unify1::Unify)
   }
 }
@@ -1947,7 +1956,7 @@ fn ground_tm_v1(
         None => false
       }
     @meson.FolTerm::Fnapp(_, a) =>
-      @lib.forall((x325 : @meson.FolTerm) => ground_tm_v1(suba, x325), a)
+      a.all((x325 : @meson.FolTerm) => ground_tm_v1(suba, x325))
   }
 }
 
@@ -1963,7 +1972,7 @@ fn[TA] ground_lit_v1(
   let ((suba, _), _) as sub = x326
   let (_, l) = x327
   restore_subst(sub.0, sub.1)
-  @lib.forall((x328 : @meson.FolTerm) => ground_tm_v1(suba, x328), l)
+  l.all((x328 : @meson.FolTerm) => ground_tm_v1(suba, x328))
 }
 
 ///|
@@ -2189,7 +2198,7 @@ fn step_12() -> Unit raise {
       @lib.itlist(
         tm_consts,
         args,
-        @lib.insert((fn_, Int::to_int64(@lib.length(args))), acc),
+        @lib.insert((fn_, Int::to_int64(args.length())), acc),
       )
     }
   }
@@ -2241,7 +2250,7 @@ fn step_12() -> Unit raise {
                                   )
                                   (
                                     @lib.insert(
-                                      (pred, Int::to_int64(@lib.length(args_1))),
+                                      (pred, Int::to_int64(args_1.length())),
                                       preds,
                                     ),
                                     t368,
@@ -2290,8 +2299,13 @@ fn step_12() -> Unit raise {
           @basics.genvar(x374)
         })
       let t384 = @kernel.refl(tm_2)
-      let th1 = @lib.rev_itlist(
-        fn(x380 : @kernel.Thm, x381 : @kernel.Thm) -> @kernel.Thm raise {
+      let th1 = @lib.zip(largs, rargs).map(fn(x383 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
+            @kernel.assume_rule(
+              (fn(x382 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+                @basics.mk_eq(x382.0, x382.1)
+              })(x383),
+            )
+          }).fold(init=t384, fn(x381 : @kernel.Thm, x380 : @kernel.Thm) -> @kernel.Thm raise {
           (fn(
             x378 : @kernel.Thm,
           ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -2307,16 +2321,7 @@ fn step_12() -> Unit raise {
               })(x378, x379)
             }
           })(x381)(x380)
-        },
-        @lib.zip(largs, rargs).map(fn(x383 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
-            @kernel.assume_rule(
-              (fn(x382 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
-                @basics.mk_eq(x382.0, x382.1)
-              })(x383),
-            )
-          }),
-        t384,
-      )
+        })
       let th2 = if pflag { eq_elim_rule(th1) } else { th1 }
       @lib.itlist(
         fn(x385 : @kernel.Term, x386 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2974,10 +2979,7 @@ fn prove_lit(
     @list.List[(Int64, @list.List[@meson.FolTerm])],
     Proof[_, _],
   ) raise = if opt.improved_lemmas {
-    if @lib.exists(
-        (x450 : (Int64, @list.List[@meson.FolTerm])) => eq(sub, lit, x450),
-        lem,
-      ) {
+    if lem.any((x450 : (Int64, @list.List[@meson.FolTerm])) => eq(sub, lit, x450)) {
       if @firstorder.copverb().val {
         @pp.std_formatter.print_string("lemma\n")
         @pp.std_formatter.print_flush()
@@ -3225,16 +3227,10 @@ fn prove_clause(
   let (cl, cl_hsh) = x480
   match cl {
     More(lit_1, tail=lits) =>
-      if @lib.exists(
-          fn(x482 : (Int64, @list.List[@meson.FolTerm])) -> Bool raise {
+      if cl.any(fn(x482 : (Int64, @list.List[@meson.FolTerm])) -> Bool raise {
             let x = x482
-            @lib.exists(
-              (x483 : (Int64, @list.List[@meson.FolTerm])) => eq(sub_1, x, x483),
-              path_1,
-            )
-          },
-          cl,
-        ) {
+            path_1.any((x483 : (Int64, @list.List[@meson.FolTerm])) => eq(sub_1, x, x483))
+          }) {
         if @firstorder.copverb().val {
           @pp.std_formatter.print_string("regularity\n")
           @pp.std_formatter.print_flush()
@@ -3961,7 +3957,7 @@ fn strip_forallq(
   let acc = x566
   match x567 {
     @meson.FolForm::Forallq(x, t) => strip_forallq(acc.prepend(x), t)
-    t_1 => (@lib.rev(acc), t_1)
+    t_1 => (acc.rev(), t_1)
   }
 }
 
@@ -4047,7 +4043,7 @@ fn[TA] matrix_max_var(
 ) -> Int64 raise {
   let acc_3 = x581
   let m_1 = x582
-  @lib.fold_left(iclause_max_var, acc_3, m_1)
+  m_1.fold(init=acc_3, iclause_max_var)
 }
 
 ///|
@@ -4058,29 +4054,22 @@ fn[TA] clause_max_var_v1(
 ) -> Int64 raise {
   let acc_4 = x583
   let c_1 = x584
-  @lib.fold_left(
-    fn(x585 : Int64, x586 : Litmat[TA]) -> Int64 raise {
+  c_1.fold(init=acc_4, fn(x585 : Int64, x586 : Litmat[TA]) -> Int64 raise {
       let s587 = litmat_max_var(x585)
       s587(x586)
-    },
-    acc_4,
-    c_1,
-  )
+    })
 }
 
 ///|
 /// `clause_ground`
 fn[TA] clause_ground(x590 : @list.List[Litmat[TA]]) -> Bool raise {
   let c = x590
-  @lib.forall(
-    fn(x591 : Litmat[TA]) -> Bool raise {
+  c.all(fn(x591 : Litmat[TA]) -> Bool raise {
       match x591 {
         Litmat::Lit(l) => lit_ground(l.0, l.1)
         Litmat::Mat(_) => false
       }
-    },
-    c,
-  )
+    })
 }
 
 ///|
@@ -4763,14 +4752,11 @@ fn[TA, TB, TC, TD, TE] pp_print_proofs(
   let sub_2 = x769
   let f_2 = x770
   x773 => {
-    @lib.do_list(
-      fn(x772 : (TA, Proof1[TA, TB, TC, TD])) -> Unit raise {
+    x773.each(fn(x772 : (TA, Proof1[TA, TB, TC, TD])) -> Unit raise {
         let x = x772
         @pp.Formatter::print_cut(f_2)
         pp_print_proof((fl_2, fc_2), sub_2, f_2, x)
-      },
-      x773,
-    )
+      })
   }
 }
 
@@ -4904,10 +4890,10 @@ fn clabc_of_litmat_ext(
   x798 : LitmatExt[Int64],
 ) -> (@list.List[Litmat[Int64]], Clause[Int64]) raise {
   match x798 {
-    LitmatExt::Litext((clal, clar), clac) => (@lib.rev_append(clal, clar), clac)
+    LitmatExt::Litext((clal, clar), clac) => (clal.rev_concat(clar), clac)
     LitmatExt::Matext(j, (clal_1, clar_1), clext) => {
       let (matb, matc) = matbc_of_clause_ext(clext.0, clext.1, clext.2)
-      let clalr = @lib.rev_append(clal_1, clar_1)
+      let clalr = clal_1.rev_concat(clar_1)
       (matb.concat(clalr), clalr.prepend(Litmat::Mat((j, matc))))
     }
   }
@@ -4925,7 +4911,7 @@ fn matbc_of_clause_ext(
 ) -> (@list.List[Litmat[Int64]], Matrix[Int64]) raise {
   let (iv, (matl, matr), lmext) = (x799, x800, x801)
   let (clab, clac_1) = clabc_of_litmat_ext(lmext)
-  (clab, @lib.rev_append(matl, matr).prepend((iv, clac_1)))
+  (clab, matl.rev_concat(matr).prepend((iv, clac_1)))
 }
 
 ///|
@@ -5296,8 +5282,7 @@ fn matrix2db(
   let m = x828
   let predb = assert_matrix(m)
   db_v1().clear()
-  @lib.do_list(
-    (
+  predb.rev().each((
       x829 : (
         (Int64, @list.List[@meson.FolTerm]),
         (
@@ -5309,9 +5294,7 @@ fn matrix2db(
           LitmatExt[Int64],
         ),
       ),
-    ) => insert_db(db_v1(), x829),
-    @lib.rev(predb),
-  )
+    ) => insert_db(db_v1(), x829))
 }
 
 ///|
@@ -5402,7 +5385,7 @@ fn[TA, TB] pick(
               y,
               fn(x844 : TB) -> @list.List[TB] {
                 let z = x844
-                @lib.rev_append(acc, xs.prepend(z))
+                acc.rev_concat(xs.prepend(z))
               },
             )
           None => go(acc.prepend(x), xs)
@@ -5449,7 +5432,7 @@ fn[TA, TB] unique(
 ) -> Bool raise {
   let f = x849
   let l = x850
-  Int::to_int64(@lib.length(@firstorder.filter_map(f, l))) == 1L
+  Int::to_int64(@firstorder.filter_map(f, l).length()) == 1L
 }
 
 ///|
@@ -5502,7 +5485,7 @@ fn[TA] prove_ec(
   } else {
     raise @lib.AssertFailure("tscript.ml:1132:2")
   }
-  if Int::to_int64(@lib.length(pi)) == k {
+  if Int::to_int64(pi.length()) == k {
     ()
   } else {
     raise @lib.AssertFailure("tscript.ml:1133:2")
@@ -5555,7 +5538,7 @@ fn[TA] prove_ec(
   ) raise) raise {
     let _ = x859
     match lmext {
-      LitmatExt::Matext(j, _, clext_p) if @lib.mem((j, k1), pi) =>
+      LitmatExt::Matext(j, _, clext_p) if pi.contains((j, k1)) =>
         match unify_vars(sub, v, v1) {
           None => nil
           Some(sub2) => {
@@ -5848,7 +5831,7 @@ fn[TA, TB] alt2_l(
   @list.List[Iclause[(Int64, Int64)]],
 ) raise) raise {
   let _ = x868
-  if @lib.mem((i_1, k1), pi) && v == @list.List([]) {
+  if pi.contains((i_1, k1)) && v == @list.List([]) {
     nil
   } else {
     let (clab, clac) = clabc_of_litmat_ext(lmext)
@@ -5948,15 +5931,12 @@ fn prove_lit_v1(
     ()
   }
   let neglit = negate_lit(lit_1.0, lit_1.1)
-  let k = @lazy.Lazy(() => Int::to_int64(@lib.length(pi)))
+  let k = @lazy.Lazy(() => Int::to_int64(pi.length()))
   let lemmas : (Unit) -> (
     (T1, Int64),
     @list.List[(Int64, @list.List[@meson.FolTerm])],
     Proof1[_, _, _, _],
-  ) raise = if @lib.exists(
-      (x885 : (Int64, @list.List[@meson.FolTerm])) => eq(sub, lit_1, x885),
-      lem,
-    ) {
+  ) raise = if lem.any((x885 : (Int64, @list.List[@meson.FolTerm])) => eq(sub, lit_1, x885)) {
     if @firstorder.copverb().val {
       @pp.std_formatter.print_string("lemma\n")
       @pp.std_formatter.print_flush()
@@ -7107,16 +7087,10 @@ fn prove_clause_v1(
   match x940 {
     More(lm, tail=cla) => {
       let check : (@list.List[(Int64, @list.List[@meson.FolTerm])]) -> Bool raise = x944 => {
-        @lib.exists(
-          fn(x942 : (Int64, @list.List[@meson.FolTerm])) -> Bool raise {
+        x944.any(fn(x942 : (Int64, @list.List[@meson.FolTerm])) -> Bool raise {
             let x = x942
-            @lib.exists(
-              (x943 : (Int64, @list.List[@meson.FolTerm])) => eq(sub_3, x, x943),
-              path_2,
-            )
-          },
-          x944,
-        )
+            path_2.any((x943 : (Int64, @list.List[@meson.FolTerm])) => eq(sub_3, x, x943))
+          })
       }
       let regularity = if opt_3.improved_regularity {
         check(clause_lits(cla.prepend(lm)))
@@ -7500,8 +7474,8 @@ fn disj_cases_list(
 ) -> @kernel.Thm raise {
   let th = x954
   let prfs = x955
-  let t956 = Int::to_int64(@lib.length(@basics.disjuncts(@kernel.concl(th))))
-  if Int::to_int64(@lib.length(prfs)) == t956 {
+  let t956 = Int::to_int64(@basics.disjuncts(@kernel.concl(th)).length())
+  if Int::to_int64(prfs.length()) == t956 {
     ()
   } else {
     raise @lib.AssertFailure("tscript.ml:1245:2")
@@ -7511,7 +7485,7 @@ fn disj_cases_list(
     })
   if @lib.list_for_all2(
       fn(x957 : @kernel.Term, x958 : @list.List[@kernel.Term]) -> Bool {
-        @lib.mem(x957, x958)
+        x958.contains(x957)
       },
       @basics.disjuncts(@kernel.concl(th)),
       t960,
@@ -7521,15 +7495,11 @@ fn disj_cases_list(
     raise @lib.AssertFailure("tscript.ml:1246:2")
   }
   let c = @kernel.concl(@lib.hd(prfs))
-  if @lib.fold_left(
-      fn(x961 : Bool, x962 : @kernel.Thm) -> Bool {
+  if prfs.fold(init=true, fn(x961 : Bool, x962 : @kernel.Thm) -> Bool {
         let acc = x961
         let x = x962
         acc && @kernel.concl(x) == c
-      },
-      true,
-      prfs,
-    ) {
+      }) {
     ()
   } else {
     raise @lib.AssertFailure("tscript.ml:1248:2")
@@ -7715,7 +7685,7 @@ fn spec_vars(
   let th = x993
   if @firstorder.copverb().val {
     let t994 = @printer.string_of_term(@kernel.concl(th))
-    let t995 = Int::to_int64(@lib.length(vs))
+    let t995 = Int::to_int64(vs.length())
     @pp.std_formatter.print_string(
       "spec_vars: |vars| = " + Int64::to_string(t995) + ", th = " + t994 + "\n",
     )
@@ -7737,8 +7707,8 @@ fn spec_vars(
       ) -> (@list.List[@kernel.Term], @kernel.Term) {
         @basics.strip_forall(x996)
       })(@kernel.concl(th))))
-  let t1000 = Int::to_int64(@lib.length(vs))
-  if Int::to_int64(@lib.length(tys)) == t1000 {
+  let t1000 = Int::to_int64(vs.length())
+  if Int::to_int64(tys.length()) == t1000 {
     ()
   } else {
     raise @lib.AssertFailure("tscript.ml:1295:2")
@@ -7776,10 +7746,9 @@ fn[TA] clause_index_mapping(
   (fn(
       x1009 : @list.List[@list.List[(TA, Int64)]],
     ) -> @list.List[(TA, Int64)] {
-      @lib.flat(x1009)
-    })((x1008 => {
-      @lib.list_mapi(
-        fn(x1005 : Int, x1006 : Litmat[TA]) -> @list.List[(TA, Int64)] raise {
+      x1009.flatten()
+    })(((x1008 : @list.List[Litmat[TA]]) => {
+      x1008.mapi(fn(x1005 : Int, x1006 : Litmat[TA]) -> @list.List[(TA, Int64)] raise {
           let idx = x1005
           match x1006 {
             Litmat::Lit(_) => @list.List([])
@@ -7788,9 +7757,7 @@ fn[TA] clause_index_mapping(
               t1007.prepend((j, Int::to_int64(idx)))
             }
           }
-        },
-        x1008,
-      )
+        })
     })(cl))
 }
 
@@ -7803,10 +7770,11 @@ fn[TA] matrix_index_mapping(
   (fn(
       x1015 : @list.List[@list.List[(TA, Int64)]],
     ) -> @list.List[(TA, Int64)] {
-      @lib.flat(x1015)
-    })((x1014 => {
-      @lib.list_mapi(
-        fn(
+      x1015.flatten()
+    })(((
+      x1014 : @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])],
+    ) => {
+      x1014.mapi(fn(
           x1011 : Int,
           x1012 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]]),
         ) -> @list.List[(TA, Int64)] raise {
@@ -7814,9 +7782,7 @@ fn[TA] matrix_index_mapping(
           let ((i, _), cl_1) = x1012
           let t1013 = clause_index_mapping(cl_1)
           t1013.prepend((i, Int::to_int64(idx_1)))
-        },
-        x1014,
-      )
+        })
     })(mat_2))
 }
 
@@ -7843,8 +7809,7 @@ fn prefix_problem(
   }
   let t1031 = data.problem
   x1032 => {
-    @lib.fold_left(
-      fn(
+    x1032.fold(init=t1031, fn(
         x1022 : @kernel.Thm,
         x1023 : ((Int64, @list.List[Int64]), Int64),
       ) -> @kernel.Thm raise {
@@ -7861,10 +7826,7 @@ fn prefix_problem(
           ) -> @kernel.Thm {
             x1030.0
           })(((x1029 : @kernel.Thm) => nth_disj(t1028, x1029))(((x1027 : @kernel.Thm) => spec_vars(t1026, v, x1027))(((x1025 : @kernel.Thm) => nth_conj(t1024, x1025))(th))))
-      },
-      t1031,
-      x1032,
-    )
+      })
   }
 }
 
@@ -8229,13 +8191,13 @@ fn[
   let acc = x1043
   let th_1 = x1044
   let i_p = @lib.list_assoc(i, data_1.mapping)
-  if i_p == Int::to_int64(@lib.length(matl)) {
+  if i_p == Int::to_int64(matl.length()) {
     ()
   } else {
     raise @lib.AssertFailure("tscript.ml:1339:2")
   }
-  let t1045 = (1L + Int::to_int64(@lib.length(matl.concat(matr))))
-  if Int::to_int64(@lib.length(@bool.conjuncts_rule(th_1))) == t1045 {
+  let t1045 = (1L + Int::to_int64(matl.concat(matr).length()))
+  if Int::to_int64(@bool.conjuncts_rule(th_1).length()) == t1045 {
     ()
   } else {
     raise @lib.AssertFailure("tscript.ml:1340:2")
@@ -8310,7 +8272,7 @@ fn[
   let thi = x1050
   match x1051 {
     LitmatExt::Litext((clal, _), _) => {
-      let j = Int::to_int64(@lib.length(clal))
+      let j = Int::to_int64(clal.length())
       let (thj, (thl, thr)) = nth_disj(j, thi)
       let (acc1, botsl) = eat_proofs(data_2)(acc_1)(thl)
       let (acc2, botsr) = eat_proofs(data_2)(acc1)(thr)
@@ -8338,7 +8300,7 @@ fn[
     }
     LitmatExt::Matext(j_1, (clal_1, _), clext) => {
       let j_p = @lib.list_assoc(j_1, data_2.mapping)
-      if j_p == Int::to_int64(@lib.length(clal_1)) {
+      if j_p == Int::to_int64(clal_1.length()) {
         ()
       } else {
         raise @lib.AssertFailure("tscript.ml:1355:6")
@@ -8390,7 +8352,7 @@ fn[
       Proof1::Decomposition(cla, ((i_1, _), v_1), prfs_2),
     ) => {
       let i_p_1 = @lib.list_assoc(i_1, data_3.mapping)
-      if i_p_1 < Int::to_int64(@lib.length(mat_1)) {
+      if i_p_1 < Int::to_int64(mat_1.length()) {
         ()
       } else {
         raise @lib.AssertFailure("tscript.ml:1365:6")
@@ -8415,8 +8377,8 @@ fn[
         spec_vars(t1058, v_1, x1059)
       })(nth_conj(i_p_1, th_2))
       let djs = @basics.disjuncts(@kernel.concl(thi_1))
-      let t1060 = Int::to_int64(@lib.length(prfs_2))
-      if Int::to_int64(@lib.length(djs)) == t1060 {
+      let t1060 = Int::to_int64(prfs_2.length())
+      if Int::to_int64(djs.length()) == t1060 {
         ()
       } else {
         raise @lib.AssertFailure("tscript.ml:1371:6")
@@ -8515,7 +8477,7 @@ fn[
             raise @lib.AssertFailure("tscript.ml:1388:10")
           }
           let t1068 = @kernel.hyp(bot_1)
-          if @lib.mem(@kernel.concl(th_2), t1068) {
+          if t1068.contains(@kernel.concl(th_2)) {
             ()
           } else {
             raise @lib.AssertFailure("tscript.ml:1389:10")
@@ -8827,13 +8789,10 @@ fn fol_of_thm(x1080 : @kernel.Thm) -> @meson.FolForm raise {
   let th = x1080
   let lconsts = @kernel.freesl(@kernel.hyp(th))
   let tm = @kernel.concl(th)
-  if @lib.forall(
-      fn(x1081 : @kernel.Term) -> Bool {
+  if @kernel.frees(tm).all(fn(x1081 : @kernel.Term) -> Bool {
         let x = x1081
-        @lib.mem(x, lconsts)
-      },
-      @kernel.frees(tm),
-    ) {
+        lconsts.contains(x)
+      }) {
     ()
   } else {
     raise @lib.AssertFailure("tscript.ml:1424:2")
@@ -8855,16 +8814,13 @@ fn nanocop_deepen(
       @pp.std_formatter.print_flush()
       ()
     }
-    @lib.do_list(
-      fn(x1085 : @kernel.Thm) -> Unit raise {
+    ths.each(fn(x1085 : @kernel.Thm) -> Unit raise {
         ((x1084 : String) => {
           @pp.std_formatter.print_string("  th: " + x1084 + "\n")
           @pp.std_formatter.print_flush()
           ()
         })(@printer.string_of_thm(x1085))
-      },
-      ths,
-    )
+      })
   } else {
     ()
   }
@@ -8884,13 +8840,10 @@ fn nanocop_deepen(
       })(x1091),
     )
   }
-  let ths_p = if @lib.exists(
-      fn(x1092 : @kernel.Thm) -> Bool {
+  let ths_p = if ths.any(fn(x1092 : @kernel.Thm) -> Bool {
         let th = x1092
         @kernel.concl(th) == hashek_tm()
-      },
-      ths,
-    ) {
+      }) {
     ths
   } else {
     ths.prepend(thm_store.get("hashek_thm"))

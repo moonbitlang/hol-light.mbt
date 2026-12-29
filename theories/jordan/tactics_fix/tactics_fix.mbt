@@ -319,7 +319,7 @@ pub fn print_goalstate_hashed(x35 : Int64, x36 : ((@list.List[@kernel.Term], (@l
   let k = x35
   let gs = x36
   let (_, gl, _) = gs
-  let n = Int::to_int64(@lib.length(gl))
+  let n = Int::to_int64(gl.length())
   let s = if (n == 0L) {
     "No subgoals"
   } else {
@@ -338,7 +338,7 @@ pub fn print_goalstate_hashed(x35 : Int64, x36 : ((@list.List[@kernel.Term], (@l
   if @list.List::is_empty(gl) {
     ()
   } else {
-    @lib.do_list(fn(x43 : Int64) -> Unit raise {
+    @lib.range(0L, (k - 1L)).rev().each(fn(x43 : Int64) -> Unit raise {
       (fn(x39 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> Unit raise {
         print_goal_hashed(x39.0, x39.1)
       })((fn(x42 : Int64) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise {
@@ -348,7 +348,7 @@ pub fn print_goalstate_hashed(x35 : Int64, x36 : ((@list.List[@kernel.Term], (@l
           }
         })(x42)(gl)
       })(x43))
-    }, @lib.rev(@lib.range(0L, (k - 1L))))
+    })
   }
 }
 
@@ -365,8 +365,8 @@ pub fn print_goalstack_hashed(x44 : @list.List[((@list.List[@kernel.Term], (@lis
     } else {
       let (_, gl_1, _) as gs_1 = @lib.hd(l)
       let (_, gl0, _) = @lib.hd(@lib.tl(l))
-      let t45 = Int::to_int64(@lib.length(gl0))
-      let p = (Int::to_int64(@lib.length(gl_1)) - t45)
+      let t45 = Int::to_int64(gl0.length())
+      let p = (Int::to_int64(gl_1.length()) - t45)
       let p_p = if (p < 1L) {
         1L
       } else {
