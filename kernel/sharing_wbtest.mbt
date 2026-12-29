@@ -54,3 +54,55 @@ test "bounded hash stays O(1) on exponentially shared DAGs" {
   let th = refl(t1)
   @test.assert_eq(Hash::hash(th), Hash::hash(refl(t2)))
 }
+
+///|
+test "frees, freesl, alphaorder, and iterative type_of preserve exact semantics" {
+  let a = Tyvar("A")
+  let f2_ty = fun_ty(a, fun_ty(a, a))
+  let f = Var("f", f2_ty)
+  let x = Var("x", a)
+  let y = Var("y", a)
+  let z = Var("z", a)
+  // Order check: Comb(Comb(f, x), y) then repeated x on right keeps last-occurrence order
+  let t1 = Comb(Comb(f, Comb(Comb(f, x), y)), x)
+  @test.assert_eq(frees(t1).to_array(), [f, y, x])
+  // Binder shadowing: (\x. f x y) applied to x keeps outer free x, drops bound x
+  let t2 = Comb(Abs(x, Comb(Comb(f, x), y)), x)
+  @test.assert_eq(frees(t2).to_array(), [f, y, x])
+  let t3 = Comb(Comb(f, x), Abs(x, y))
+  @test.assert_eq(frees(t3).to_array(), [f, x, y])
+  // freesl preserves right-to-left union order across list elements
+  @test.assert_eq(
+    freesl(@list.List([Comb(Comb(f, x), y), Comb(Comb(f, z), x)])).to_array(),
+    [y, f, z, x],
+  )
+  // alphaorder matches orda(Empty, ...) across free, bound, and shadowed terms
+  let pairs : Array[(Term, Term)] = [
+    (t1, t1),
+    (t1, t2),
+    (t2, t3),
+    (Abs(x, Comb(Comb(f, x), y)), Abs(z, Comb(Comb(f, z), y))),
+    (Abs(x, Abs(x, x)), Abs(y, Abs(z, z))),
+    (Abs(x, Abs(y, x)), Abs(y, Abs(z, z))),
+  ]
+  for pair in pairs {
+    @test.assert_eq(
+      alphaorder(pair.0, pair.1),
+      orda(Default::default(), pair.0, pair.1),
+    )
+    @test.assert_eq(
+      alphaorder(pair.1, pair.0),
+      orda(Default::default(), pair.1, pair.0),
+    )
+  }
+  // Iterative type_of handles a deep left-nested Comb spine without overflowing stack
+  let mut cur_ty = a
+  for _ in 0..<2000 {
+    cur_ty = fun_ty(a, cur_ty)
+  }
+  let mut deep_app = Var("g", cur_ty)
+  for _ in 0..<2000 {
+    deep_app = Comb(deep_app, x)
+  }
+  @test.assert_eq(type_of(deep_app), a)
+}

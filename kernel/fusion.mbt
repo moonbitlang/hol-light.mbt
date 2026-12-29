@@ -301,16 +301,24 @@ pub fn new_constant(name : String, ty : HolType) -> Unit raise {
 ///|
 /// The type of a term. Every `Term` value is well-typed by construction.
 pub fn type_of(tm : Term) -> HolType {
-  match tm {
+  let (head, apps) = for cur = tm, apps = 0; cur is Comb(s, _); {
+    continue s, apps + 1
+  } nobreak {
+    (cur, apps)
+  }
+  let mut ty = match head {
     Var(_, ty) | Const(_, ty) => ty
-    Comb(s, _) =>
-      match type_of(s) {
-        Tyapp("fun", More(_, tail=More(rty, tail=Empty))) => rty
-        _ => abort("type_of: ill-typed combination")
-      }
     Abs(Var(_, ty), t) => fun_ty(ty, type_of(t))
     Abs(_) => abort("type_of: abstraction over a non-variable")
+    Comb(_) => abort("type_of: unreachable")
   }
+  for _ in 0..<apps {
+    match ty {
+      Tyapp("fun", More(_, tail=More(rty, tail=Empty))) => ty = rty
+      _ => abort("type_of: ill-typed combination")
+    }
+  }
+  ty
 }
 
 ///|
@@ -400,51 +408,46 @@ pub fn dest_abs(tm : Term) -> (Term, Term) raise {
 }
 
 ///|
-fn[A : Eq] remove_one(x : A, l : @list.List[A]) -> @list.List[A] {
-  match l {
-    Empty => l
-    More(h, tail=t) =>
-      if h == x {
-        t
+fn frees_acc(
+  bound : @list.List[Term],
+  tm : Term,
+  acc : @list.List[Term],
+) -> @list.List[Term] {
+  match tm {
+    Var(_) =>
+      if (!bound.is_empty() && mem(tm, bound)) || mem(tm, acc) {
+        acc
       } else {
-        for cur = t; cur is More(y, tail=rest); cur = rest {
-          if y == x {
-            break
-          }
-        } nobreak {
-          return l
-        }
-        let prefix = [h]
-        for rest = t; rest is More(y, tail=ys); rest = ys {
-          if y == x {
-            let mut acc = ys
-            for i = prefix.length() - 1; i >= 0; i = i - 1 {
-              acc = @list.cons(prefix[i], acc)
-            }
-            return acc
-          }
-          prefix.push(y)
-        }
-        l
+        @list.cons(tm, acc)
       }
+    Const(_) => acc
+    Abs(bv, bod) => frees_acc(bound.prepend(bv), bod, acc)
+    Comb(s, t) => {
+      let acc1 = frees_acc(bound, t, acc)
+      frees_acc(bound, s, acc1)
+    }
   }
 }
 
 ///|
 /// Free variables of a term, in OCaml HOL Light's order.
 pub fn frees(tm : Term) -> @list.List[Term] {
-  match tm {
-    Var(_) => @list.singleton(tm)
-    Const(_) => Default::default()
-    Abs(bv, bod) => remove_one(bv, frees(bod))
-    Comb(s, t) => union(frees(s), frees(t))
-  }
+  frees_acc(Default::default(), tm, Default::default())
 }
 
 ///|
 /// Free variables of a list of terms.
 pub fn freesl(tml : @list.List[Term]) -> @list.List[Term] {
-  tml.rev().fold(init=Default::default(), (acc, t) => union(frees(t), acc))
+  match tml {
+    Empty => Default::default()
+    More(t, tail=Empty) => frees(t)
+    _ =>
+      tml
+      .rev()
+      .fold(init=Default::default(), (acc, t) => {
+        frees_acc(Default::default(), t, acc)
+      })
+  }
 }
 
 ///|
@@ -750,9 +753,42 @@ fn orda(env : @list.List[(Term, Term)], tm1 : Term, tm2 : Term) -> Int32 {
 }
 
 ///|
+fn orda_empty(tm1 : Term, tm2 : Term) -> Int32 {
+  if physical_equal(tm1, tm2) {
+    return 0
+  }
+  match (tm1, tm2) {
+    (Var(_), Var(_)) | (Const(_), Const(_)) => Compare::compare(tm1, tm2)
+    (Comb(s1, t1), Comb(s2, t2)) => {
+      let c = orda_empty(s1, s2)
+      if c != 0 {
+        c
+      } else {
+        orda_empty(t1, t2)
+      }
+    }
+    (Abs(Var(_, ty1) as x1, t1), Abs(Var(_, ty2) as x2, t2)) => {
+      let c = Compare::compare(ty1, ty2)
+      if c != 0 {
+        c
+      } else {
+        orda(@list.singleton((x1, x2)), t1, t2)
+      }
+    }
+    (Const(_), _) => -1
+    (_, Const(_)) => 1
+    (Var(_), _) => -1
+    (_, Var(_)) => 1
+    (Comb(_), _) => -1
+    (_, Comb(_)) => 1
+    _ => abort("orda: abstraction over a non-variable")
+  }
+}
+
+///|
 /// Total order on terms that identifies alpha-equivalent terms.
 pub fn alphaorder(tm1 : Term, tm2 : Term) -> Int32 {
-  orda(Default::default(), tm1, tm2)
+  orda_empty(tm1, tm2)
 }
 
 ///|
