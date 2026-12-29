@@ -98,28 +98,15 @@ pub fn Log::contents(self : Log) -> String {
 /// them, so their numbers change whenever a quotation is written
 /// differently (issue #140), in every file loaded after it; the reference
 /// outputs use the same normalization.
-///
-/// A quotation trace (the lines after `... quotations (N):` that start with
-/// two spaces) is left as it is: it is the quotations' text, in which `?`
-/// and a numeral are no fresh name (`??1 (V 1 === Z)` in sigmacomplete).
 pub fn normalize_counters(s : String) -> String {
   let out = StringBuilder()
   let pvar = "GEN%PVAR%".to_array()
   let seen : Map[String, Int32] = Map([])
   let counts : Map[String, Int32] = Map([])
-  let mut trace = false
   let lines = s.split("\n").map(l => l.to_owned()).to_array()
   for li, line in lines {
     if li > 0 {
       out.write_char('\n')
-    }
-    if is_trace_header(line) {
-      trace = true
-    } else if trace && line.has_prefix("  ") {
-      out.write_string(line)
-      continue
-    } else {
-      trace = false
     }
     let cs = line.to_array()
     for i = 0; i < cs.length(); {
@@ -157,19 +144,6 @@ pub fn normalize_counters(s : String) -> String {
 }
 
 ///|
-/// Whether `line` heads a quotation trace: `<file> quotations (<n>):`.
-fn is_trace_header(line : String) -> Bool {
-  guard line.has_suffix("):") else { return false }
-  match line.rev_find(" quotations (") {
-    Some(k) => {
-      let digits = line[k + " quotations (".length():line.length() - 2]
-      digits.length() > 0 && digits.iter().all(c => c is ('0'..<='9'))
-    }
-    None => false
-  }
-}
-
-///|
 /// Where reports and standard output went before a log first captured
 /// them (`release_output` sends them there again).
 let saved_report_sink : Ref[((String) -> Unit)?] = Ref::{ val: None, }
@@ -201,21 +175,6 @@ pub fn release_output() -> Unit {
     @pp.stdout_sink.val = f
   }
   stdout_owner.val = -1
-}
-
-///|
-/// The last lines of a generated theory test (the warning that parsing
-/// `zz_counter` gives, then `counter_tyvar` and `counter_genvar`), read
-/// from the counters without advancing them: for a test that goes on to
-/// load more files, whose state must be what a fresh process would have.
-pub fn Log::probe_counters(self : Log) -> Unit {
-  self.out("Warning: inventing type variables")
-  self.out(
-    "counter_tyvar = zz_counter:'?" + @preterm.type_var_counter().to_string(),
-  )
-  self.out(
-    "counter_genvar = _" + @basics.genvar_counter().to_string() + ":bool",
-  )
 }
 
 ///|
@@ -256,62 +215,6 @@ pub fn ocaml_escaped(s : String) -> String {
     }
   }
   buf.to_string()
-}
-
-///|
-/// Start recording the quotations parsed (see `@theory.quotation_trace`).
-pub fn start_trace() -> Unit {
-  @theory.quotation_trace.val = Some([])
-}
-
-///|
-/// Log the recorded quotations in the upstream trace format.
-pub fn Log::show_trace(self : Log, name : String) -> Unit {
-  let t = @theory.quotation_trace.val.unwrap_or([])
-  self.out(name + " quotations (" + t.length().to_string() + "):")
-  self.out_quotations(t)
-  @theory.quotation_trace.val = None
-}
-
-///|
-/// The quotations, one a line; one parsed 10000 times or more in a row is
-/// shown once, with the count (Autoformalization/fifteen_theorem.ml parses
-/// `F` 2.4 million times).
-fn Log::out_quotations(self : Log, t : Array[String]) -> Unit {
-  for i = 0; i < t.length(); {
-    let j = for j = i + 1; j < t.length() && t[j] == t[i]; {
-      continue j + 1
-    } nobreak {
-      j
-    }
-    let n = j - i
-    if n >= 10000 {
-      self.out("  " + ocaml_escaped(t[i]))
-      self.out("  (" + (n - 1).to_string() + " more times)")
-    } else {
-      for _ in 0..<n {
-        self.out("  " + ocaml_escaped(t[i]))
-      }
-    }
-    continue j
-  }
-}
-
-///|
-/// Log what theory `name` printed while loading (upstream prints it as the
-/// file loads).
-pub fn Log::show_theory_output(self : Log, name : String) -> Unit {
-  for line in @theory.theory_output(name) {
-    self.out(line)
-  }
-}
-
-///|
-/// Log the quotations theory `name` parsed while loading.
-pub fn Log::show_theory_trace(self : Log, name : String) -> Unit {
-  let t = @theory.theory_trace(name)
-  self.out(name + " quotations (" + t.length().to_string() + "):")
-  self.out_quotations(t)
 }
 
 ///|

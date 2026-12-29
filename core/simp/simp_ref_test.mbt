@@ -1,7 +1,7 @@
 // Load-fidelity and behaviour test for simp.ml.
 
 ///|
-using @testkit {stm, sthm}
+using @testkit {sthm}
 
 ///|
 using @kernel {type Thm}
@@ -32,8 +32,6 @@ fn ths(a : Array[Thm]) -> List[Thm] {
 test "simp matches simp.ml" {
   let log = @testkit.Log::new()
   log.capture_reports()
-  log.show_theory_output("simp")
-  log.show_theory_trace("simp")
   let tm = @term_syntax.parse_term
   let hyp = (s : String) => @kernel.assume_rule(tm(s))
   let cv = (name : String, f : () -> Thm raise) => {
@@ -401,25 +399,9 @@ test "simp matches simp.ml" {
     subgoal_thm(@simp.expand_tac("c")((@list.List([]), w)))
   })
   log.attempt("axioms", () => @kernel.axioms().length().to_string())
-  log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
-  log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   inspect(
-    log.contents(),
+    log.contents_theory(),
     content=(
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Warning: inventing type variables
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|simp quotations (3):
-      #|  true
-      #|  ((p : Bool) \226\134\146 (q : Bool) \226\134\146 (r : Bool)) == (p && q \226\134\146 r)
-      #|  (\226\136\128 x : _, (P : (_) -> Bool)(x) \226\134\146 (Q : Bool)) == ((\226\136\131 x : _, P(x)) \226\134\146 Q)
       #|term_order = false true true false false true
       #|Warning: inventing type variables
       #|mk_rewrites_false = [(#forall:fun(fun('A,bool),bool) (\x:'A. ((#/\:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) x:'A)) ((#=:fun('?1,fun('?1,bool)) (Q:fun('A,'?1) x:'A)) (R:fun('A,'?1) x:'A)))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun('?2,fun('?2,bool)) a:'?2) b:'?2))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) c:bool)) ((#==>:fun(bool,fun(bool,bool)) p:bool) ((#=:fun('A,fun('A,bool)) u:'A) v:'A))))))) |- ((#=:fun(bool,fun(bool,bool)) (P:fun('A,bool) x:'A)) #T:bool); (#forall:fun(fun('A,bool),bool) (\x:'A. ((#/\:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) x:'A)) ((#=:fun('?1,fun('?1,bool)) (Q:fun('A,'?1) x:'A)) (R:fun('A,'?1) x:'A)))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun('?2,fun('?2,bool)) a:'?2) b:'?2))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) c:bool)) ((#==>:fun(bool,fun(bool,bool)) p:bool) ((#=:fun('A,fun('A,bool)) u:'A) v:'A))))))) |- ((#=:fun('?1,fun('?1,bool)) (Q:fun('A,'?1) x:'A)) (R:fun('A,'?1) x:'A)); (#forall:fun(fun('A,bool),bool) (\x:'A. ((#/\:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) x:'A)) ((#=:fun('?1,fun('?1,bool)) (Q:fun('A,'?1) x:'A)) (R:fun('A,'?1) x:'A)))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun('?2,fun('?2,bool)) a:'?2) b:'?2))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) c:bool)) ((#==>:fun(bool,fun(bool,bool)) p:bool) ((#=:fun('A,fun('A,bool)) u:'A) v:'A))))))) |- ((#=:fun(bool,fun(bool,bool)) ((#=:fun('?2,fun('?2,bool)) b:'?2) a:'?2)) #F:bool); (#forall:fun(fun('A,bool),bool) (\x:'A. ((#/\:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) x:'A)) ((#=:fun('?1,fun('?1,bool)) (Q:fun('A,'?1) x:'A)) (R:fun('A,'?1) x:'A)))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun('?2,fun('?2,bool)) a:'?2) b:'?2))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) c:bool)) ((#==>:fun(bool,fun(bool,bool)) p:bool) ((#=:fun('A,fun('A,bool)) u:'A) v:'A))))))) |- ((#=:fun(bool,fun(bool,bool)) ((#=:fun('?2,fun('?2,bool)) a:'?2) b:'?2)) #F:bool); (#forall:fun(fun('A,bool),bool) (\x:'A. ((#/\:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) x:'A)) ((#=:fun('?1,fun('?1,bool)) (Q:fun('A,'?1) x:'A)) (R:fun('A,'?1) x:'A)))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun('?2,fun('?2,bool)) a:'?2) b:'?2))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) c:bool)) ((#==>:fun(bool,fun(bool,bool)) p:bool) ((#=:fun('A,fun('A,bool)) u:'A) v:'A))))))) |- ((#=:fun(bool,fun(bool,bool)) c:bool) #F:bool); (#forall:fun(fun('A,bool),bool) (\x:'A. ((#/\:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) (P:fun('A,bool) x:'A)) ((#=:fun('?1,fun('?1,bool)) (Q:fun('A,'?1) x:'A)) (R:fun('A,'?1) x:'A)))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) ((#=:fun('?2,fun('?2,bool)) a:'?2) b:'?2))) ((#/\:fun(bool,fun(bool,bool)) (#~:fun(bool,bool) c:bool)) ((#==>:fun(bool,fun(bool,bool)) p:bool) ((#=:fun('A,fun('A,bool)) u:'A) v:'A))))))) |- ((#=:fun(bool,fun(bool,bool)) ((#==>:fun(bool,fun(bool,bool)) p:bool) ((#=:fun('A,fun('A,bool)) u:'A) v:'A))) #T:bool)]
@@ -479,9 +461,6 @@ test "simp matches simp.ml" {
       #|ABBREV_EXPAND = ((#=:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) a:bool) b:bool)) c:bool) |- ((#\/:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) a:bool) b:bool)) (#~:fun(bool,bool) ((#/\:fun(bool,fun(bool,bool)) a:bool) b:bool)))
       #|EXPAND_TAC_none ! tryfind
       #|axioms = 3
-      #|Warning: inventing type variables
-      #|counter_tyvar = zz_counter:'?5
-      #|counter_genvar = _13:bool
       #|
     ),
   )

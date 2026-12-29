@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/preterm"
 
 import {
@@ -58,8 +58,6 @@ pub let type_invention_error : @ref.Ref[Bool]
 pub let type_invention_warning : @ref.Ref[Bool]
 
 pub fn type_of_pretype(Pretype) -> @hol_light_kernel.HolType raise
-
-pub fn type_var_counter() -> Int64
 
 pub fn[T] with_interface_restored(() -> T raise) -> T raise
 

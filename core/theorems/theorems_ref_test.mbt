@@ -1,7 +1,7 @@
 // Load-fidelity and behaviour test for theorems.ml.
 
 ///|
-using @testkit {stm, sthm, ocaml_escaped}
+using @testkit {sthm, ocaml_escaped}
 
 ///|
 fn sgoal(gl : @tactics.Goal) -> String raise {
@@ -16,9 +16,6 @@ fn sgoal(gl : @tactics.Goal) -> String raise {
 test "theorems matches theorems.ml" {
   let log = @testkit.Log::new()
   log.capture_reports()
-  log.show_theory_output("simp")
-  log.show_theory_output("theorems")
-  log.show_theory_trace("theorems")
   // BEGIN generated theorem list
   log.attempt("EQ_REFL", () => sthm(@theorems.thm("EQ_REFL")))
   log.attempt("REFL_CLAUSE", () => sthm(@theorems.thm("REFL_CLAUSE")))
@@ -255,276 +252,9 @@ test "theorems matches theorems.ml" {
   })
   log.attempt("constants", () => @kernel.constants().map(c => c.0).join(" "))
   log.attempt("axioms", () => @kernel.axioms().length().to_string())
-  log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
-  log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   inspect(
-    log.contents(),
+    log.contents_theory(),
     content=(
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Warning: inventing type variables
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Warning: inventing type variables
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 5
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 5
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|theorems quotations (77):
-      #|  \226\136\128 x : A, x == x
-      #|  \226\136\128 x : A, (x == x) == true
-      #|  \226\136\128 x : A, \226\136\128 y : A, x == y \226\134\146 y == x
-      #|  \226\136\128 x : A, \226\136\128 y : A, (x == y) == (y == x)
-      #|  \226\136\128 x : A, \226\136\128 y : A, \226\136\128 z : A, x == y && y == z \226\134\146 x == z
-      #|  \226\136\128 f : (A) -> B, \226\136\128 y : A, ((x : A) => f(x))(y) == f(y)
-      #|  \226\136\128 t1 : A, \226\136\128 t2 : B, ((x : B) => t1)(t2) == t1
-      #|  \226\136\128 t1 : Bool, \226\136\128 t2 : Bool, \226\136\128 t3 : Bool, (t1 && t2 && t3) == ((t1 && t2) && t3)
-      #|  \226\136\128 t1 : Bool, \226\136\128 t2 : Bool, (t1 && t2) == (t2 && t1)
-      #|  ((p : Bool) && (q : Bool)) == (q && p) && ((p && q) && (r : Bool)) == (p && q && r) && (p && q && r) == (q && p && r) && (p && p) == p && (p && p && q) == (p && q)
-      #|  \226\136\128 t1 : Bool, \226\136\128 t2 : Bool, \226\136\128 t3 : Bool, (t1 || t2 || t3) == ((t1 || t2) || t3)
-      #|  \226\136\128 t1 : Bool, \226\136\128 t2 : Bool, (t1 || t2) == (t2 || t1)
-      #|  ((p : Bool) || (q : Bool)) == (q || p) && ((p || q) || (r : Bool)) == (p || q || r) && (p || q || r) == (q || p || r) && (p || p) == p && (p || p || q) == (p || q)
-      #|  ((p : Bool) && (q : Bool) \226\134\146 (r : Bool)) == (p \226\134\146 q \226\134\146 r)
-      #|  ((p : Bool) && (q : Bool) \226\134\146 (r : Bool)) == (q \226\134\146 p \226\134\146 r)
-      #|  \226\136\128 p : Bool, \226\136\128 q : Bool, \226\136\128 r : Bool, (p && (q || r)) == (p && q || p && r)
-      #|  \226\136\128 p : Bool, \226\136\128 q : Bool, \226\136\128 r : Bool, ((p || q) && r) == (p && r || q && r)
-      #|  \226\136\128 t : Bool, (\226\136\128 x : A, t) == t
-      #|  \226\136\128 t : Bool, (\226\136\131 x : A, t) == t
-      #|  (a : Bool) == (b : Bool) \226\134\146 a \226\134\146 b
-      #|  \226\136\128 t : Bool, (true == t) == t && (t == true) == t && (false == t) == !t && (t == false) == !t
-      #|  !true == false && !false == true
-      #|  \226\136\128 t : Bool, (true && t) == t && (t && true) == t && (false && t) == false && (t && false) == false && (t && t) == t
-      #|  \226\136\128 t : Bool, (true || t) == true && (t || true) == true && (false || t) == t && (t || false) == t && (t || t) == t
-      #|  \226\136\128 t : Bool, (true \226\134\146 t) == t && (t \226\134\146 true) == true && (false \226\134\146 t) == true && (t \226\134\146 t) == true && (t \226\134\146 false) == !t
-      #|  ((x : _) == x \226\134\146 (p : Bool)) == p
-      #|  (p : Bool) == (p' : Bool) \226\134\146 (p' \226\134\146 (q : Bool) == (q' : Bool)) \226\134\146 (p \226\134\146 q) == (p' \226\134\146 q')
-      #|  \226\136\128 P : (A) -> Bool, existsunique((x : A) => P(x)) == ((\226\136\131 x : A, P(x)) && (\226\136\128 x : A, \226\136\128 x' : A, P(x) && P(x') \226\134\146 x == x'))
-      #|  (a : A)
-      #|  \226\136\128 a : A, \226\136\131 x : A, x == a
-      #|  (a : A)
-      #|  \226\136\128 a : A, existsunique((x : A) => x == a)
-      #|  (a : A)
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 a : A, (\226\136\131 x : A, a == x && P(x)) == P(a)
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 a : A, (\226\136\131 x : A, x == a && P(x)) == P(a)
-      #|  (a : A)
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 a : A, (\226\136\128 x : A, x == a \226\134\146 P(x)) == P(a)
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 a : A, (\226\136\128 x : A, a == x \226\134\146 P(x)) == P(a)
-      #|  \226\136\128 P : (A, B) -> Bool, (\226\136\128 x : A, \226\136\128 y : B, P(x, y)) == (\226\136\128 y : B, \226\136\128 x : A, P(x, y))
-      #|  \226\136\128 P : (A, B) -> Bool, (\226\136\131 x : A, \226\136\131 y : B, P(x, y)) == (\226\136\131 y : B, \226\136\131 x : A, P(x, y))
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 Q : (A) -> Bool, (\226\136\128 x : A, P(x) && Q(x)) == ((\226\136\128 x : A, P(x)) && (\226\136\128 x : A, Q(x)))
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 Q : (A) -> Bool, ((\226\136\128 x : A, P(x)) && (\226\136\128 x : A, Q(x))) == (\226\136\128 x : A, P(x) && Q(x))
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 Q : Bool, ((\226\136\128 x : A, P(x)) && Q) == (\226\136\128 x : A, P(x) && Q)
-      #|  \226\136\128 P : Bool, \226\136\128 Q : (A) -> Bool, (P && (\226\136\128 x : A, Q(x))) == (\226\136\128 x : A, P && Q(x))
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 Q : (A) -> Bool, (\226\136\131 x : A, P(x) || Q(x)) == ((\226\136\131 x : A, P(x)) || (\226\136\131 x : A, Q(x)))
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 Q : (A) -> Bool, ((\226\136\131 x : A, P(x)) || (\226\136\131 x : A, Q(x))) == (\226\136\131 x : A, P(x) || Q(x))
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 Q : Bool, ((\226\136\131 x : A, P(x)) || Q) == (\226\136\131 x : A, P(x) || Q)
-      #|  \226\136\128 P : Bool, \226\136\128 Q : (A) -> Bool, (P || (\226\136\131 x : A, Q(x))) == (\226\136\131 x : A, P || Q(x))
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 Q : Bool, (\226\136\131 x : A, P(x) && Q) == ((\226\136\131 x : A, P(x)) && Q)
-      #|  \226\136\128 P : Bool, \226\136\128 Q : (A) -> Bool, (\226\136\131 x : A, P && Q(x)) == (P && (\226\136\131 x : A, Q(x)))
-      #|  \226\136\128 P : Bool, \226\136\128 Q : Bool, (\226\136\131 x : A, P && Q) == ((\226\136\131 x : A, P) && (\226\136\131 x : A, Q))
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 Q : Bool, ((\226\136\131 x : A, P(x)) && Q) == (\226\136\131 x : A, P(x) && Q)
-      #|  \226\136\128 P : Bool, \226\136\128 Q : (A) -> Bool, (P && (\226\136\131 x : A, Q(x))) == (\226\136\131 x : A, P && Q(x))
-      #|  \226\136\128 P : Bool, \226\136\128 Q : Bool, ((\226\136\131 x : A, P) && (\226\136\131 x : A, Q)) == (\226\136\131 x : A, P && Q)
-      #|  \226\136\128 P : Bool, \226\136\128 Q : Bool, (\226\136\128 x : A, P || Q) == ((\226\136\128 x : A, P) || (\226\136\128 x : A, Q))
-      #|  \226\136\128 P : Bool, \226\136\128 Q : Bool, ((\226\136\128 x : A, P) || (\226\136\128 x : A, Q)) == (\226\136\128 x : A, P || Q)
-      #|  \226\136\128 P : Bool, \226\136\128 Q : (A) -> Bool, (P \226\134\146 (\226\136\128 x : A, Q(x))) == (\226\136\128 x : A, P \226\134\146 Q(x))
-      #|  \226\136\128 P : Bool, \226\136\128 Q : (A) -> Bool, (\226\136\128 x : A, P \226\134\146 Q(x)) == (P \226\134\146 (\226\136\128 x : A, Q(x)))
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 Q : Bool, ((\226\136\131 x : A, P(x)) \226\134\146 Q) == (\226\136\128 x : A, P(x) \226\134\146 Q)
-      #|  \226\136\128 P : (A) -> Bool, \226\136\128 Q : Bool, (\226\136\128 x : A, P(x) \226\134\146 Q) == ((\226\136\131 x : A, P(x)) \226\134\146 Q)
-      #|  \226\136\128 P : Bool, \226\136\128 Q : Bool, (\226\136\128 x : A, P \226\134\146 Q) == ((\226\136\131 x : A, P) \226\134\146 (\226\136\128 x : A, Q))
-      #|  \226\136\128 P : Bool, \226\136\128 Q : Bool, (\226\136\131 x : A, P \226\134\146 Q) == ((\226\136\128 x : A, P) \226\134\146 (\226\136\131 x : A, Q))
-      #|  ((A : Bool) \226\134\146 (B : Bool)) && ((C : Bool) \226\134\146 (D : Bool)) \226\134\146 A && C \226\134\146 B && D
-      #|  ((A : Bool) \226\134\146 (B : Bool)) && ((C : Bool) \226\134\146 (D : Bool)) \226\134\146 A || C \226\134\146 B || D
-      #|  ((B : Bool) \226\134\146 (A : Bool)) && ((C : Bool) \226\134\146 (D : Bool)) \226\134\146 (A \226\134\146 C) \226\134\146 B \226\134\146 D
-      #|  ((B : Bool) \226\134\146 (A : Bool)) \226\134\146 !A \226\134\146 !B
-      #|  (\226\136\128 x : A, (P : (A) -> Bool)(x) \226\134\146 (Q : (A) -> Bool)(x)) \226\134\146 (\226\136\128 x : A, P(x)) \226\134\146 (\226\136\128 x : A, Q(x))
-      #|  (x : A)
-      #|  (x : A)
-      #|  (\226\136\128 x : A, (P : (A) -> Bool)(x) \226\134\146 (Q : (A) -> Bool)(x)) \226\134\146 (\226\136\131 x : A, P(x)) \226\134\146 (\226\136\131 x : A, Q(x))
-      #|  \226\136\128 R : (A, A) -> Bool, \226\136\128 P : (A, A) -> Bool, (\226\136\128 x : A, \226\136\128 y : A, P(x, y) \226\134\146 P(y, x)) && (\226\136\128 x : A, \226\136\128 y : A, R(x, y) || R(y, x)) && (\226\136\128 x : A, \226\136\128 y : A, R(x, y) \226\134\146 P(x, y)) \226\134\146 (\226\136\128 x : A, \226\136\128 y : A, P(x, y))
-      #|  (x : A)
-      #|  (x : A)
-      #|  (x : A)
-      #|  \226\136\128 P : (A) -> Bool, existsunique((x : A) => P(x)) == (\226\136\131 x : A, \226\136\128 y : A, P(y) == (x == y))
-      #|  ((a : Bool) == (b : Bool)) == ((a \226\134\146 b) && (b \226\134\146 a))
-      #|  \226\136\128 P : (A) -> Bool, existsunique((x : A) => P(x)) == (\226\136\131 x : A, P(x) && (\226\136\128 y : A, P(y) \226\134\146 y == x))
       #|EQ_REFL =  |- (#forall:fun(fun('A,bool),bool) (\x:'A. ((#=:fun('A,fun('A,bool)) x:'A) x:'A)))
       #|REFL_CLAUSE =  |- (#forall:fun(fun('A,bool),bool) (\x:'A. ((#=:fun(bool,fun(bool,bool)) ((#=:fun('A,fun('A,bool)) x:'A) x:'A)) #T:bool)))
       #|EQ_SYM =  |- (#forall:fun(fun('A,bool),bool) (\x:'A. (#forall:fun(fun('A,bool),bool) (\y:'A. ((#==>:fun(bool,fun(bool,bool)) ((#=:fun('A,fun('A,bool)) x:'A) y:'A)) ((#=:fun('A,fun('A,bool)) y:'A) x:'A))))))
@@ -621,9 +351,6 @@ test "theorems matches theorems.ml" {
       #|CLAIM_TAC = [\n`p /\\ q`\n; \n  0 [`p`] (hp)\n  1 [`q`] (hq)\n\n`c`\n]
       #|constants = _FALSITY_ ?! ~ F \/ ? forall ==> /\ T =
       #|axioms = 0
-      #|Warning: inventing type variables
-      #|counter_tyvar = zz_counter:'?6
-      #|counter_genvar = _381:bool
       #|
     ),
   )

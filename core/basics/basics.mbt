@@ -908,9 +908,3 @@ pub fn atoms(tm : Term) -> List[Term] raise {
     go(@lib.undefined(), tm),
   )
 }
-
-///|
-/// The `genvar` counter (for differential tests of load order).
-pub fn genvar_counter() -> Int32 {
-  gcounter.val
-}

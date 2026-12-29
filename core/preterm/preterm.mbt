@@ -757,9 +757,3 @@ pub fn retypecheck(
   }
   solve_preterm(env1, ptm1)
 }
-
-///|
-/// The type-variable counter (for differential tests of load order).
-pub fn type_var_counter() -> Int64 {
-  tyv_num.val
-}

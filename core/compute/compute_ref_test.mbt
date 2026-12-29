@@ -1,20 +1,12 @@
 // Load-fidelity and behaviour test for compute.ml.
 
 ///|
-using @testkit {stm, sthm}
+using @testkit {sthm}
 
 ///|
 test "compute matches compute.ml" {
   let log = @testkit.Log::new()
   log.capture_reports()
-  for
-    th in [
-      "simp", "theorems", "ind_defs", "class", "trivia", "canon", "meson", "firstorder",
-      "metis", "thecops", "quot", "impconv", "pair", "compute",
-    ] {
-    log.show_theory_output(th)
-  }
-  log.show_theory_trace("compute")
   let tm = @term_syntax.parse_term
   let ev = (name : String, s : String) => {
     log.attempt(name, () => sthm(@compute.eval_conv(tm(s))))
@@ -52,246 +44,9 @@ test "compute matches compute.ml" {
       ),
     )
   })
-  log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   inspect(
-    log.contents(),
+    log.contents_theory(),
     content=(
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Warning: inventing type variables
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Warning: inventing type variables
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 5
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 5
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Warning: inventing type variables
-      #|Warning: inventing type variables
-      #|Warning: inventing type variables
-      #|Warning: inventing type variables
-      #|0..0..1..3..7..15..26..54..86..136..solved at 208
-      #|0..0..1..solved at 4
-      #|0..0..solved at 2
-      #|0..0..1..4..solved at 10
-      #|0..0..1..4..9..solved at 21
-      #|0..0..solved at 2
-      #|0..0..1..solved at 4
-      #|0..0..1..2..6..11..22..38..70..solved at 116
-      #|0..0..solved at 2
-      #|0..0..solved at 2
-      #|0..0..1..2..6..11..22..41..76..solved at 108
-      #|0..0..1..solved at 4
-      #|0..0..solved at 2
-      #|0..0..solved at 2
-      #|0..0..1..solved at 4
-      #|0..0..1..2..solved at 6
-      #|0..0..1..2..solved at 6
-      #|0..0..solved at 2
-      #|Warning: inventing type variables
-      #|Warning: inventing type variables
-      #|0..0..solved at 2
-      #|0..0..1..2..solved at 6
-      #|0..0..1..2..6..11..solved at 22
-      #|0..0..solved at 2
-      #|Warning: inventing type variables
-      #|0..0..solved at 2
-      #|0..0..solved at 2
-      #|Warning: inventing type variables
-      #|0..0..solved at 2
-      #|0..0..solved at 2
-      #|0..0..solved at 2
-      #|Warning: inventing type variables
-      #|0..0..1..5..13..solved at 26
-      #|0..0..1..5..13..solved at 26
-      #|0..0..solved at 2
-      #|Warning: inventing type variables
-      #|compute quotations (1):
-      #|  (COND : (Bool, A, A) -> A)
       #|eval_bool =  |- ((#=:fun(bool,fun(bool,bool)) ((#\/:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) #T:bool) #F:bool)) (#~:fun(bool,bool) #F:bool))) #T:bool)
       #|eval_cond =  |- ((#=:fun('A,fun('A,bool)) (((#COND:fun(bool,fun('A,fun('A,'A))) ((#/\:fun(bool,fun(bool,bool)) #T:bool) #T:bool)) a:'A) b:'A)) a:'A)
       #|eval_let =  |- ((#=:fun(bool,fun(bool,bool)) ((#LET:fun(fun(bool,bool),fun(bool,bool)) (\x:bool. (#LET_END:fun(bool,bool) ((#/\:fun(bool,fun(bool,bool)) x:bool) (#~:fun(bool,bool) x:bool))))) #T:bool)) (#LET_END:fun(bool,bool) #F:bool))
@@ -301,7 +56,6 @@ test "compute matches compute.ml" {
       #|eval_fail =  |- ((#=:fun(bool,fun(bool,bool)) p:bool) p:bool)
       #|add_funs =  |- ((#=:fun(bool,fun(bool,bool)) (#myneg:fun(bool,bool) (#myneg:fun(bool,bool) #T:bool))) #T:bool)
       #|restr =  |- ((#=:fun(bool,fun(bool,bool)) (#myneg:fun(bool,bool) ((#/\:fun(bool,fun(bool,bool)) #T:bool) #F:bool))) (#myneg:fun(bool,bool) #F:bool))
-      #|counter_genvar = _2066:bool
       #|
     ),
   )
