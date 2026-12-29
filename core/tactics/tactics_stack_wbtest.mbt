@@ -27,7 +27,7 @@ fn countdown_tac(steps : Int32) -> Tactic {
 test "every handles 5000 tactics without stack overflow" {
   let truth = @bool.thm("TRUTH")
   let t = @kernel.mk_const("T", @list.List([]))
-  let tacs = @lib.replicate(all_tac, 5000).concat(
+  let tacs = @list.repeat(5000, all_tac).concat(
     @list.singleton(accept_tac(truth)),
   )
   let th = prove(t, every(tacs))
@@ -46,7 +46,7 @@ test "replicate_tac handles 5000 steps without stack overflow" {
 test "first handles 10000 alternatives without stack overflow" {
   let truth = @bool.thm("TRUTH")
   let t = @kernel.mk_const("T", @list.List([]))
-  let tacs = @lib.replicate(no_tac, 10000).concat(
+  let tacs = @list.repeat(10000, no_tac).concat(
     @list.singleton(accept_tac(truth)),
   )
   let th = prove(t, first(tacs))
@@ -124,11 +124,11 @@ test "first_tcl and every_tcl handle deep chains without stack overflow" {
   let truth = @bool.thm("TRUTH")
   let t = @kernel.mk_const("T", @list.List([]))
   let ftcl = first_tcl(
-    @lib.replicate(no_then, 10000).concat(@list.singleton(all_then)),
+    @list.repeat(10000, no_then).concat(@list.singleton(all_then)),
   )
   let th1 = prove(t, ftcl(th => accept_tac(th))(truth))
   assert_eq(@kernel.concl(th1), t)
-  let etcl = every_tcl(@lib.replicate(all_then, 5000))
+  let etcl = every_tcl(@list.repeat(5000, all_then))
   let th2 = prove(t, etcl(th => accept_tac(th))(truth))
   assert_eq(@kernel.concl(th2), t)
 }
