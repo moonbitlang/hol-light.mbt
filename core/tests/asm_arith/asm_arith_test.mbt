@@ -216,3 +216,29 @@ test "asm_arith_tac avoids exponential blowup under many irrelevant COND and dis
   )
   assert_true(@kernel.hyp(th_try).is_empty())
 }
+
+///|
+test "asm_arith_tac splits multi-conjunct goals with independent COND branches" {
+  // 8 independent COND-bearing conjuncts in the goal: without goal splitting,
+  // linear arithmetic expands 2^8 = 256 branches at once; with splitting, each
+  // conjunct is solved independently with 2 branches.
+  let th = prove_with(
+    "∀ a0 : Num, ∀ a1 : Num, ∀ a2 : Num, ∀ a3 : Num, " +
+    "∀ a4 : Num, ∀ a5 : Num, ∀ a6 : Num, ∀ a7 : Num, " +
+    "a0 <= 10 && a1 <= 10 && a2 <= 10 && a3 <= 10 && " +
+    "a4 <= 10 && a5 <= 10 && a6 <= 10 && a7 <= 10 → " +
+    "(if a0 == 0 { a0 + 1 } else { a0 }) <= 10 && " +
+    "(if a1 == 0 { a1 + 1 } else { a1 }) <= 10 && " +
+    "(if a2 == 0 { a2 + 1 } else { a2 }) <= 10 && " +
+    "(if a3 == 0 { a3 + 1 } else { a3 }) <= 10 && " +
+    "(if a4 == 0 { a4 + 1 } else { a4 }) <= 10 && " +
+    "(if a5 == 0 { a5 + 1 } else { a5 }) <= 10 && " +
+    "(if a6 == 0 { a6 + 1 } else { a6 }) <= 10 && " +
+    "(if a7 == 0 { a7 + 1 } else { a7 }) <= 10",
+    @tactics.then_tac(
+      @tactics.repeat_tac(@tactics.strip_tac),
+      @int.asm_arith_tac,
+    ),
+  )
+  assert_true(@kernel.hyp(th).is_empty())
+}
