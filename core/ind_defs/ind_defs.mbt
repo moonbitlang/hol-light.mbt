@@ -41,20 +41,17 @@ pub fn strip_ncomb(
 }
 
 ///|
->>>>>>> 20158409 (refactor(lib): remove 17 list APIs duplicating moonbitlang/core/list)
 /// `RIGHT_BETAS`
 pub fn right_betas(
   tms : @list.List[@kernel.Term],
 ) -> (@kernel.Thm) -> @kernel.Thm raise {
   th =>
-    @lib.rev_itlist(
-      (a, acc) => @equal.conv_rule(
+    tms.fold(init=th, (acc, a) => {
+      @equal.conv_rule(
         @equal.rand_conv(@equal.beta_conv),
         @equal.ap_thm(acc, a),
-      ),
-      tms,
-      th,
-    )
+      )
+    })
 }
 
 ///|
