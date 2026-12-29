@@ -108,27 +108,34 @@ pub fn ordered_imp_rewr_conv(
 let term_order_top : Cell[Term] = Cell::new("term_order")
 
 ///|
-fn lexify(ord : (Term, Term) -> Bool, l1 : List[Term], l2 : List[Term]) -> Bool {
-  match (l1, l2) {
-    (Empty, _) => false
-    (_, Empty) => true
-    (More(h1, tail=t1), More(h2, tail=t2)) =>
-      ord(h1, h2) || (h1 == h2 && lexify(ord, t1, t2))
-  }
-}
-
-///|
 fn dyn_order(top : Term, tm1 : Term, tm2 : Term) -> Bool {
-  let (f1, args1) = @basics.strip_comb(tm1)
-  let (f2, args2) = @basics.strip_comb(tm2)
-  if f1 == f2 {
-    lexify((a, b) => dyn_order(f1, a, b), args1, args2)
-  } else if f2 == top {
-    false
-  } else if f1 == top {
-    true
-  } else {
-    Compare::compare(f1, f2) > 0
+  for top = top, tm1 = tm1, tm2 = tm2 {
+    let (f1, args1) = @basics.strip_comb(tm1)
+    let (f2, args2) = @basics.strip_comb(tm2)
+    if f1 == f2 {
+      let diff = for a1 = args1, a2 = args2 {
+        match (a1, a2) {
+          (Empty, _) => break None
+          (_, Empty) => return true
+          (More(h1, tail=t1), More(h2, tail=t2)) =>
+            if h1 == h2 {
+              continue t1, t2
+            } else {
+              break Some((h1, h2))
+            }
+        }
+      }
+      match diff {
+        None => return false
+        Some((h1, h2)) => continue f1, h1, h2
+      }
+    } else if f2 == top {
+      return false
+    } else if f1 == top {
+      return true
+    } else {
+      return Compare::compare(f1, f2) > 0
+    }
   }
 }
 
@@ -284,30 +291,48 @@ fn collect_condition(oldhyps : List[Term], th : Thm) -> Thm raise {
 fn split_rewrites(
   oldhyps : List[Term],
   cf : Bool,
-  th : Thm,
-  sofar : List[Thm],
+  th0 : Thm,
+  sofar0 : List[Thm],
 ) -> List[Thm] raise {
-  let tm = @kernel.concl(th)
-  if @basics.is_forall(tm) {
-    split_rewrites(oldhyps, cf, @bool.spec_all(th), sofar)
-  } else if @basics.is_conj(tm) {
-    // The arguments are evaluated right to left: the second conjunct is
-    // split first.
-    let rest = split_rewrites(oldhyps, cf, @bool.conjunct2(th), sofar)
-    split_rewrites(oldhyps, cf, @bool.conjunct1(th), rest)
-  } else if @basics.is_imp(tm) && cf {
-    split_rewrites(oldhyps, cf, @bool.undisch(th), sofar)
-  } else if @basics.is_eq(tm) {
-    sofar.prepend(if cf { collect_condition(oldhyps, th) } else { th })
-  } else if @basics.is_neg(tm) {
-    let ths = split_rewrites(oldhyps, cf, @bool.eqf_intro(th), sofar)
-    if @basics.is_eq(@kernel.rand(tm)) {
-      split_rewrites(oldhyps, cf, @bool.eqf_intro(@equal.gsym(th)), ths)
+  let pending : Array[Thm] = []
+  let mut th = th0
+  let mut sofar = sofar0
+  for ;; {
+    let tm = @kernel.concl(th)
+    if @basics.is_forall(tm) {
+      th = @bool.spec_all(th)
+      continue
+    } else if @basics.is_conj(tm) {
+      // The arguments are evaluated right to left: the second conjunct is
+      // split first, and the first conjunct prepends in front of it.
+      pending.push(@bool.conjunct1(th))
+      th = @bool.conjunct2(th)
+      continue
+    } else if @basics.is_imp(tm) && cf {
+      th = @bool.undisch(th)
+      continue
+    } else if @basics.is_eq(tm) {
+      sofar = sofar.prepend(
+        if cf {
+          collect_condition(oldhyps, th)
+        } else {
+          th
+        },
+      )
+    } else if @basics.is_neg(tm) {
+      if @basics.is_eq(@kernel.rand(tm)) {
+        pending.push(@bool.eqf_intro(@equal.gsym(th)))
+      }
+      th = @bool.eqf_intro(th)
+      continue
     } else {
-      ths
+      th = @bool.eqt_intro(th)
+      continue
     }
-  } else {
-    split_rewrites(oldhyps, cf, @bool.eqt_intro(th), sofar)
+    match pending.pop() {
+      Some(next) => th = next
+      None => break sofar
+    }
   }
 }
 
@@ -501,12 +526,427 @@ fn imp_rewrites_conv(
 }
 
 ///|
-fn run_sub_conv(
+fn parse_cong_premise(
+  ss : Simpset,
+  tm : Term,
+) -> (List[Term], Term, Term, Simpset, (Thm) -> Thm raise) raise {
+  let subtm = @equal.lhand(tm)
+  let (avs, bod) = @basics.strip_forall(subtm)
+  let ((t, t1), ss1, mk_fun) : ((Term, Term), Simpset, (Thm) -> Thm raise) = try {
+    let i : (Thm) -> Thm raise = th => th
+    (@kernel.dest_eq(bod), ss, i)
+  } catch {
+    Failure(_) => {
+      let (cxt, deq) = @basics.dest_imp(bod)
+      // The tuple is evaluated right to left.
+      let mk_fun : (Thm) -> Thm raise = th => @bool.disch(cxt, th)
+      let ss1 = augment_simpset(@kernel.assume_rule(cxt), ss)
+      (@kernel.dest_eq(deq), ss1, mk_fun)
+    }
+    e => raise e
+  }
+  (avs, t, t1, ss1, mk_fun)
+}
+
+///|
+const SIMP_DEPTH_CUTOFF : Int32 = 64
+
+///|
+priv enum SqMode {
+  SqOnceDepth
+  SqDepth
+  SqRedepth
+  SqTopDepth
+  SqTopSweep
+}
+
+///|
+priv enum SqFrame {
+  SqCombLeft(Term, Simpset, List[Gconv], Term, Term, Thm?) // (orig, ss, pconvs, l, r, p_acc)
+  SqCombRight(Term, Simpset, List[Gconv], Term, Term, Thm?, Thm?) // (orig, ss, pconvs, l, r, th1_opt, p_acc)
+  SqAbsBody(Term, Simpset, List[Gconv], Term, Term, Thm?) // (orig, ss, pconvs, v, bod, p_acc)
+  SqCong(
+    Term, // orig
+    Simpset, // ss
+    List[Gconv], // orig_pconvs
+    Thm?, // p_acc
+    List[Gconv], // rem_pconvs
+    Bool, // triv
+    Thm, // cong_th
+    List[Term], // avs
+    Term, // t
+    Term, // t1
+    (Thm) -> Thm raise, // mk_fun
+  )
+}
+
+///|
+priv enum SqSubStart {
+  SqSubPush(SqFrame, Simpset, Term)
+  SqSubDone(Thm?)
+}
+
+///|
+fn sq_trans_opt(a : Thm?, b : Thm) -> Thm raise {
+  match a {
+    None => b
+    Some(prev) => @kernel.trans(prev, b)
+  }
+}
+
+///|
+fn start_cong_or_struct(
+  orig : Term,
+  ss : Simpset,
+  orig_pconvs : List[Gconv],
+  p_acc : Thm?,
+  cand_pconvs : List[Gconv],
+) -> SqSubStart raise {
+  for cur = cand_pconvs; cur is More(g, tail=rest); {
+    if g.priority < 4 {
+      continue rest
+    }
+    try {
+      let th = (g.conv)(orig)
+      let tm = @kernel.concl(th)
+      if !@basics.is_imp(tm) {
+        continue rest
+      }
+      let (avs, t, t1, ss1, mk_fun) = parse_cong_premise(ss, tm)
+      return SqSubPush(
+        SqCong(orig, ss, orig_pconvs, p_acc, rest, true, th, avs, t, t1, mk_fun),
+        ss1,
+        t,
+      )
+    } catch {
+      Failure(_) => continue rest
+      e => raise e
+    }
+  }
+  match orig {
+    Comb(l, r) =>
+      SqSubPush(SqCombLeft(orig, ss, orig_pconvs, l, r, p_acc), ss, l)
+    Abs(v, bod) =>
+      SqSubPush(SqAbsBody(orig, ss, orig_pconvs, v, bod, p_acc), ss, bod)
+    _ => SqSubDone(None)
+  }
+}
+
+///|
+fn sq_post_sub(
+  mode : SqMode,
+  strat : Strategy,
+  ss : Simpset,
+  lev : Int32,
+  orig : Term,
+  pconvs : List[Gconv],
+  p_acc : Thm?,
+  sub_res : Thm?,
+) -> (Thm?, (Thm, Term)?) raise {
+  match mode {
+    SqOnceDepth => (sub_res, None)
+    SqTopSweep =>
+      match sub_res {
+        Some(th2) => (Some(sq_trans_opt(p_acc, th2)), None)
+        None => (p_acc, None)
+      }
+    SqTopDepth =>
+      match sub_res {
+        Some(th2) =>
+          (
+            None,
+            Some((sq_trans_opt(p_acc, th2), @kernel.rand(@kernel.concl(th2)))),
+          )
+        None => (p_acc, None)
+      }
+    SqDepth =>
+      match sub_res {
+        Some(th1) => {
+          let tm1 = @kernel.rand(@kernel.concl(th1))
+          let pconvs1 = @nets.lookup(tm1, ss.net)
+          try {
+            let th2 = imp_rewrites_conv(strat, ss, lev, pconvs1, tm1)
+            (Some(@kernel.trans(th1, th2)), None)
+          } catch {
+            Failure(_) => (Some(th1), None)
+            e => raise e
+          }
+        }
+        None =>
+          (Some(imp_rewrites_conv(strat, ss, lev, pconvs, orig)), None) catch {
+            Failure(_) => (None, None)
+            e => raise e
+          }
+      }
+    SqRedepth =>
+      match sub_res {
+        Some(th1) => {
+          let tm1 = @kernel.rand(@kernel.concl(th1))
+          let pconvs1 = @nets.lookup(tm1, ss.net)
+          let th = try {
+            let th2 = imp_rewrites_conv(strat, ss, lev, pconvs1, tm1)
+            @kernel.trans(th1, th2)
+          } catch {
+            Failure(_) => th1
+            e => raise e
+          }
+          (
+            None,
+            Some((sq_trans_opt(p_acc, th), @kernel.rand(@kernel.concl(th)))),
+          )
+        }
+        None =>
+          try {
+            let th = imp_rewrites_conv(strat, ss, lev, pconvs, orig)
+            (
+              None,
+              Some((sq_trans_opt(p_acc, th), @kernel.rand(@kernel.concl(th)))),
+            )
+          } catch {
+            Failure(_) => (p_acc, None)
+            e => raise e
+          }
+      }
+  }
+}
+
+///|
+fn walk_depth_sqconv(
+  mode : SqMode,
+  strat : Strategy,
+  root_ss : Simpset,
+  lev : Int32,
+  root_tm : Term,
+) -> Thm raise {
+  let stack : Array[SqFrame] = []
+  let mut cur_ss = root_ss
+  let mut cur = root_tm
+  let mut pre_acc : Thm? = None
+  for ;; {
+    // 1. Top-down step (before descending into subterms / congruences).
+    let mut done_res : Thm? = None
+    let mut has_done = false
+    let mut pconvs : List[Gconv] = Default::default()
+    match mode {
+      SqOnceDepth => {
+        pconvs = @nets.lookup(cur, cur_ss.net)
+        try {
+          let th = imp_rewrites_conv(strat, cur_ss, lev, pconvs, cur)
+          done_res = Some(th)
+          has_done = true
+        } catch {
+          Failure(_) => ()
+          e => raise e
+        }
+      }
+      SqTopDepth | SqTopSweep =>
+        for ;; {
+          pconvs = @nets.lookup(cur, cur_ss.net)
+          try {
+            let th1 = imp_rewrites_conv(strat, cur_ss, lev, pconvs, cur)
+            pre_acc = Some(sq_trans_opt(pre_acc, th1))
+            cur = @kernel.rand(@kernel.concl(th1))
+          } catch {
+            Failure(_) => break
+            e => raise e
+          }
+        }
+      SqDepth | SqRedepth => pconvs = @nets.lookup(cur, cur_ss.net)
+    }
+    // 2. Descend into congruences or structural subterms.
+    if !has_done {
+      match start_cong_or_struct(cur, cur_ss, pconvs, pre_acc, pconvs) {
+        SqSubPush(frame, next_ss, next_tm) => {
+          stack.push(frame)
+          cur_ss = next_ss
+          cur = next_tm
+          pre_acc = None
+          continue
+        }
+        SqSubDone(sub_res) => {
+          let (next_child, next_reenter) = sq_post_sub(
+            mode, strat, cur_ss, lev, cur, pconvs, pre_acc, sub_res,
+          )
+          match next_reenter {
+            Some((nacc, ncur)) => {
+              pre_acc = Some(nacc)
+              cur = ncur
+              continue
+            }
+            None => done_res = next_child
+          }
+        }
+      }
+    }
+    // 3. Unwind `done_res` up `stack`.
+    let mut child_res = done_res
+    for ;; {
+      match stack.pop() {
+        None =>
+          match child_res {
+            Some(th) => return th
+            None => raise Failure("GEN_SUB_CONV")
+          }
+        Some(SqCombLeft(orig, ss, orig_pconvs, l, r, p_acc)) => {
+          stack.push(SqCombRight(orig, ss, orig_pconvs, l, r, child_res, p_acc))
+          cur_ss = ss
+          cur = r
+          pre_acc = None
+          break
+        }
+        Some(SqCombRight(orig, ss, orig_pconvs, l, r, th1_opt, p_acc)) => {
+          let sub_res : Thm? = match (th1_opt, child_res) {
+            (Some(th1), Some(th2)) => Some(@kernel.mk_comb_rule(th1, th2))
+            (Some(th1), None) => Some(@equal.ap_thm(th1, r))
+            (None, Some(th2)) => Some(@equal.ap_term(l, th2))
+            (None, None) => None
+          }
+          let (next_child, next_reenter) = sq_post_sub(
+            mode, strat, ss, lev, orig, orig_pconvs, p_acc, sub_res,
+          )
+          match next_reenter {
+            Some((nacc, ncur)) => {
+              pre_acc = Some(nacc)
+              cur_ss = ss
+              cur = ncur
+              break
+            }
+            None => child_res = next_child
+          }
+        }
+        Some(SqAbsBody(orig, ss, orig_pconvs, v, bod, p_acc)) => {
+          let sub_res : Thm? = match child_res {
+            None => None
+            Some(th) =>
+              Some(
+                @kernel.abs_rule(v, th) catch {
+                  Failure(_) => {
+                    let gv = @basics.genvar(@kernel.type_of(v))
+                    let gbod = @kernel.vsubst(@list.singleton((gv, v)), bod)
+                    let gth = @kernel.abs_rule(
+                      gv,
+                      walk_depth_sqconv(mode, strat, ss, lev, gbod),
+                    )
+                    let gtm = @kernel.concl(gth)
+                    let (l, r) = @kernel.dest_eq(gtm)
+                    let v1 = @kernel.variant(@kernel.frees(gtm), v)
+                    let l1 = @basics.alpha(v1, l)
+                    let r1 = @basics.alpha(v1, r)
+                    @kernel.eq_mp(
+                      @equal.alpha_rule(gtm, @basics.mk_eq(l1, r1)),
+                      gth,
+                    )
+                  }
+                  e => raise e
+                },
+              )
+          }
+          let (next_child, next_reenter) = sq_post_sub(
+            mode, strat, ss, lev, orig, orig_pconvs, p_acc, sub_res,
+          )
+          match next_reenter {
+            Some((nacc, ncur)) => {
+              pre_acc = Some(nacc)
+              cur_ss = ss
+              cur = ncur
+              break
+            }
+            None => child_res = next_child
+          }
+        }
+        Some(
+          SqCong(
+            orig,
+            ss,
+            orig_pconvs,
+            p_acc,
+            rem_pconvs,
+            triv,
+            th,
+            avs,
+            t,
+            t1,
+            mk_fun,
+          ),
+        ) => {
+          let step : SqSubStart = try {
+            let (eth, triv1) = match child_res {
+              Some(e) => (e, false)
+              None => (@kernel.refl(t), triv)
+            }
+            let eth1 = @bool.genl(avs, mk_fun(eth))
+            let th1 = if @kernel.is_var(t1) {
+              @kernel.inst_rule(
+                @list.singleton((@kernel.rand(@kernel.concl(eth)), t1)),
+                th,
+              )
+            } else {
+              let c = @kernel.concl(eth1)
+              @drule.gen_part_match(@equal.lhand, th)(c)
+            }
+            let th2 = @bool.mp(th1, eth1)
+            let next_tm = @kernel.concl(th2)
+            if !@basics.is_imp(next_tm) {
+              if triv1 {
+                fail_()
+              }
+              SqSubDone(Some(th2))
+            } else {
+              let (avs2, t2, t1_2, ss2, mk_fun2) = parse_cong_premise(
+                ss, next_tm,
+              )
+              SqSubPush(
+                SqCong(
+                  orig, ss, orig_pconvs, p_acc, rem_pconvs, triv1, th2, avs2, t2,
+                  t1_2, mk_fun2,
+                ),
+                ss2,
+                t2,
+              )
+            }
+          } catch {
+            Failure(_) =>
+              start_cong_or_struct(orig, ss, orig_pconvs, p_acc, rem_pconvs)
+            e => raise e
+          }
+          match step {
+            SqSubPush(frame, next_ss, next_tm) => {
+              stack.push(frame)
+              cur_ss = next_ss
+              cur = next_tm
+              pre_acc = None
+              break
+            }
+            SqSubDone(sub_res) => {
+              let (next_child, next_reenter) = sq_post_sub(
+                mode, strat, ss, lev, orig, orig_pconvs, p_acc, sub_res,
+              )
+              match next_reenter {
+                Some((nacc, ncur)) => {
+                  pre_acc = Some(nacc)
+                  cur_ss = ss
+                  cur = ncur
+                  break
+                }
+                None => child_res = next_child
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+///|
+fn run_sub_conv_d(
+  mode : SqMode,
   strat : Strategy,
   ss : Simpset,
   lev : Int32,
   triv : Bool,
   th : Thm,
+  depth : Int32,
 ) -> Thm raise {
   for triv = triv, th = th {
     let tm = @kernel.concl(th)
@@ -516,22 +956,11 @@ fn run_sub_conv(
       }
       break th
     }
-    let subtm = @equal.lhand(tm)
-    let (avs, bod) = @basics.strip_forall(subtm)
-    let ((t, t1), ss1, mk_fun) : ((Term, Term), Simpset, (Thm) -> Thm raise) = try {
-      let i : (Thm) -> Thm raise = th => th
-      (@kernel.dest_eq(bod), ss, i)
-    } catch {
-      Failure(_) => {
-        let (cxt, deq) = @basics.dest_imp(bod)
-        // The tuple is evaluated right to left.
-        let mk_fun : (Thm) -> Thm raise = th => @bool.disch(cxt, th)
-        let ss1 = augment_simpset(@kernel.assume_rule(cxt), ss)
-        (@kernel.dest_eq(deq), ss1, mk_fun)
-      }
-      e => raise e
-    }
-    let (eth, triv1) = (strat(ss1, lev, t), false) catch {
+    let (avs, t, t1, ss1, mk_fun) = parse_cong_premise(ss, tm)
+    let (eth, triv1) = (
+      dispatch_sqconv_d(mode, strat, ss1, lev, t, depth),
+      false,
+    ) catch {
       Failure(_) => (@kernel.refl(t), triv)
       e => raise e
     }
@@ -551,20 +980,23 @@ fn run_sub_conv(
 }
 
 ///|
-fn gen_sub_conv(
+fn gen_sub_conv_d(
+  mode : SqMode,
   strat : Strategy,
   ss : Simpset,
   lev : Int32,
   pconvs : List[Gconv],
   tm : Term,
+  depth : Int32,
 ) -> Thm raise {
+  let next_depth = depth + 1
   @lib.tryfind(
     (g : Gconv) => {
       if g.priority < 4 {
         fail_()
       }
       let th = (g.conv)(tm)
-      run_sub_conv(strat, ss, lev, true, th)
+      run_sub_conv_d(mode, strat, ss, lev, true, th, next_depth)
     },
     pconvs,
   ) catch {
@@ -572,25 +1004,32 @@ fn gen_sub_conv(
       match tm {
         Comb(l, r) =>
           try {
-            let th1 = strat(ss, lev, l)
+            let th1 = dispatch_sqconv_d(mode, strat, ss, lev, l, next_depth)
             try {
-              let th2 = strat(ss, lev, r)
+              let th2 = dispatch_sqconv_d(mode, strat, ss, lev, r, next_depth)
               @kernel.mk_comb_rule(th1, th2)
             } catch {
               Failure(_) => @equal.ap_thm(th1, r)
               e => raise e
             }
           } catch {
-            Failure(_) => @equal.ap_term(l, strat(ss, lev, r))
+            Failure(_) =>
+              @equal.ap_term(
+                l,
+                dispatch_sqconv_d(mode, strat, ss, lev, r, next_depth),
+              )
             e => raise e
           }
         Abs(v, bod) => {
-          let th = strat(ss, lev, bod)
+          let th = dispatch_sqconv_d(mode, strat, ss, lev, bod, next_depth)
           @kernel.abs_rule(v, th) catch {
             Failure(_) => {
               let gv = @basics.genvar(@kernel.type_of(v))
               let gbod = @kernel.vsubst(@list.singleton((gv, v)), bod)
-              let gth = @kernel.abs_rule(gv, strat(ss, lev, gbod))
+              let gth = @kernel.abs_rule(
+                gv,
+                dispatch_sqconv_d(mode, strat, ss, lev, gbod, next_depth),
+              )
               let gtm = @kernel.concl(gth)
               let (l, r) = @kernel.dest_eq(gtm)
               let v1 = @kernel.variant(@kernel.frees(gtm), v)
@@ -608,131 +1047,150 @@ fn gen_sub_conv(
 }
 
 ///|
+fn dispatch_sqconv_d(
+  mode : SqMode,
+  strat : Strategy,
+  ss : Simpset,
+  lev : Int32,
+  tm : Term,
+  depth : Int32,
+) -> Thm raise {
+  if depth >= SIMP_DEPTH_CUTOFF {
+    return walk_depth_sqconv(mode, strat, ss, lev, tm)
+  }
+  match mode {
+    SqOnceDepth => {
+      let pconvs = @nets.lookup(tm, ss.net)
+      imp_rewrites_conv(strat, ss, lev, pconvs, tm) catch {
+        Failure(_) => gen_sub_conv_d(mode, strat, ss, lev, pconvs, tm, depth)
+        e => raise e
+      }
+    }
+    SqDepth => {
+      let pconvs = @nets.lookup(tm, ss.net)
+      try {
+        let th1 = gen_sub_conv_d(mode, strat, ss, lev, pconvs, tm, depth)
+        let tm1 = @kernel.rand(@kernel.concl(th1))
+        let pconvs1 = @nets.lookup(tm1, ss.net)
+        try {
+          let th2 = imp_rewrites_conv(strat, ss, lev, pconvs1, tm1)
+          @kernel.trans(th1, th2)
+        } catch {
+          Failure(_) => th1
+          e => raise e
+        }
+      } catch {
+        Failure(_) => imp_rewrites_conv(strat, ss, lev, pconvs, tm)
+        e => raise e
+      }
+    }
+    SqRedepth => {
+      let mut cur = tm
+      let mut acc : Thm? = None
+      for ;; {
+        let pconvs = @nets.lookup(cur, ss.net)
+        let th = try {
+          let th1 = gen_sub_conv_d(mode, strat, ss, lev, pconvs, cur, depth)
+          let tm1 = @kernel.rand(@kernel.concl(th1))
+          let pconvs1 = @nets.lookup(tm1, ss.net)
+          try {
+            let th2 = imp_rewrites_conv(strat, ss, lev, pconvs1, tm1)
+            @kernel.trans(th1, th2)
+          } catch {
+            Failure(_) => th1
+            e => raise e
+          }
+        } catch {
+          Failure(_) =>
+            imp_rewrites_conv(strat, ss, lev, pconvs, cur) catch {
+              Failure(_) as err =>
+                match acc {
+                  Some(prev) => break prev
+                  None => raise err
+                }
+              e => raise e
+            }
+          e => raise e
+        }
+        acc = Some(sq_trans_opt(acc, th))
+        cur = @kernel.rand(@kernel.concl(th))
+      }
+    }
+    SqTopDepth => {
+      let mut cur = tm
+      let mut acc : Thm? = None
+      for ;; {
+        let pconvs = @nets.lookup(cur, ss.net)
+        let th1 = imp_rewrites_conv(strat, ss, lev, pconvs, cur) catch {
+          Failure(_) =>
+            gen_sub_conv_d(mode, strat, ss, lev, pconvs, cur, depth) catch {
+              Failure(_) as err =>
+                match acc {
+                  Some(prev) => break prev
+                  None => raise err
+                }
+              e => raise e
+            }
+          e => raise e
+        }
+        acc = Some(sq_trans_opt(acc, th1))
+        cur = @kernel.rand(@kernel.concl(th1))
+      }
+    }
+    SqTopSweep => {
+      let mut cur = tm
+      let mut acc : Thm? = None
+      for ;; {
+        let pconvs = @nets.lookup(cur, ss.net)
+        let th1 = imp_rewrites_conv(strat, ss, lev, pconvs, cur) catch {
+          Failure(_) => {
+            let th2 = gen_sub_conv_d(mode, strat, ss, lev, pconvs, cur, depth) catch {
+              Failure(_) as err =>
+                match acc {
+                  Some(prev) => break prev
+                  None => raise err
+                }
+              e => raise e
+            }
+            break sq_trans_opt(acc, th2)
+          }
+          e => raise e
+        }
+        acc = Some(sq_trans_opt(acc, th1))
+        cur = @kernel.rand(@kernel.concl(th1))
+      }
+    }
+  }
+}
+
+///|
 /// `ONCE_DEPTH_SQCONV`
 fn once_depth_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
-  let pconvs = @nets.lookup(tm, ss.net)
-  imp_rewrites_conv(once_depth_sqconv, ss, lev, pconvs, tm) catch {
-    Failure(_) => gen_sub_conv(once_depth_sqconv, ss, lev, pconvs, tm)
-    e => raise e
-  }
+  dispatch_sqconv_d(SqOnceDepth, once_depth_sqconv, ss, lev, tm, 0)
 }
 
 ///|
 /// `DEPTH_SQCONV`
 pub fn depth_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
-  let pconvs = @nets.lookup(tm, ss.net)
-  try {
-    let th1 = gen_sub_conv(depth_sqconv, ss, lev, pconvs, tm)
-    let tm1 = @kernel.rand(@kernel.concl(th1))
-    let pconvs1 = @nets.lookup(tm1, ss.net)
-    try {
-      let th2 = imp_rewrites_conv(depth_sqconv, ss, lev, pconvs1, tm1)
-      @kernel.trans(th1, th2)
-    } catch {
-      Failure(_) => th1
-      e => raise e
-    }
-  } catch {
-    Failure(_) => imp_rewrites_conv(depth_sqconv, ss, lev, pconvs, tm)
-    e => raise e
-  }
+  dispatch_sqconv_d(SqDepth, depth_sqconv, ss, lev, tm, 0)
 }
 
 ///|
 /// `REDEPTH_SQCONV`
 pub fn redepth_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
-  let mut cur = tm
-  let mut acc : Thm? = None
-  for ;; {
-    let pconvs = @nets.lookup(cur, ss.net)
-    let th = try {
-      let th1 = gen_sub_conv(redepth_sqconv, ss, lev, pconvs, cur)
-      let tm1 = @kernel.rand(@kernel.concl(th1))
-      let pconvs1 = @nets.lookup(tm1, ss.net)
-      try {
-        let th2 = imp_rewrites_conv(redepth_sqconv, ss, lev, pconvs1, tm1)
-        @kernel.trans(th1, th2)
-      } catch {
-        Failure(_) => th1
-        e => raise e
-      }
-    } catch {
-      Failure(_) =>
-        imp_rewrites_conv(redepth_sqconv, ss, lev, pconvs, cur) catch {
-          Failure(_) as err =>
-            match acc {
-              Some(prev) => break prev
-              None => raise err
-            }
-          e => raise e
-        }
-      e => raise e
-    }
-    acc = match acc {
-      None => Some(th)
-      Some(prev) => Some(@kernel.trans(prev, th))
-    }
-    cur = @kernel.rand(@kernel.concl(th))
-  }
+  dispatch_sqconv_d(SqRedepth, redepth_sqconv, ss, lev, tm, 0)
 }
 
 ///|
 /// `TOP_DEPTH_SQCONV`
 pub fn top_depth_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
-  let mut cur = tm
-  let mut acc : Thm? = None
-  for ;; {
-    let pconvs = @nets.lookup(cur, ss.net)
-    let th1 = imp_rewrites_conv(top_depth_sqconv, ss, lev, pconvs, cur) catch {
-      Failure(_) =>
-        gen_sub_conv(top_depth_sqconv, ss, lev, pconvs, cur) catch {
-          Failure(_) as err =>
-            match acc {
-              Some(prev) => break prev
-              None => raise err
-            }
-          e => raise e
-        }
-      e => raise e
-    }
-    acc = match acc {
-      None => Some(th1)
-      Some(prev) => Some(@kernel.trans(prev, th1))
-    }
-    cur = @kernel.rand(@kernel.concl(th1))
-  }
+  dispatch_sqconv_d(SqTopDepth, top_depth_sqconv, ss, lev, tm, 0)
 }
 
 ///|
 /// `TOP_SWEEP_SQCONV`
 pub fn top_sweep_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
-  let mut cur = tm
-  let mut acc : Thm? = None
-  for ;; {
-    let pconvs = @nets.lookup(cur, ss.net)
-    let th1 = imp_rewrites_conv(top_sweep_sqconv, ss, lev, pconvs, cur) catch {
-      Failure(_) => {
-        let th2 = gen_sub_conv(top_sweep_sqconv, ss, lev, pconvs, cur) catch {
-          Failure(_) as err =>
-            match acc {
-              Some(prev) => break prev
-              None => raise err
-            }
-          e => raise e
-        }
-        break match acc {
-          None => th2
-          Some(prev) => @kernel.trans(prev, th2)
-        }
-      }
-      e => raise e
-    }
-    acc = match acc {
-      None => Some(th1)
-      Some(prev) => Some(@kernel.trans(prev, th1))
-    }
-    cur = @kernel.rand(@kernel.concl(th1))
-  }
+  dispatch_sqconv_d(SqTopSweep, top_sweep_sqconv, ss, lev, tm, 0)
 }
 
 // ---------------------------------------------------------------------------
