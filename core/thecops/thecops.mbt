@@ -9235,34 +9235,6 @@ pub fn nanocop(
 }
 
 ///|
-/// `LEANCOP_TAC`
-pub fn leancop_tac_v1(thms : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
-  leancop_tac(thms)
-}
-
-///|
-/// `LEANCOP`
-pub fn leancop_v1(
-  thms : @list.List[@kernel.Thm],
-) -> (@kernel.Term) -> @kernel.Thm raise {
-  tm => leancop(thms, tm)
-}
-
-///|
-/// `NANOCOP_TAC`
-pub fn nanocop_tac_v1(thms : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
-  nanocop_tac(thms)
-}
-
-///|
-/// `NANOCOP`
-pub fn nanocop_v1(
-  thms : @list.List[@kernel.Thm],
-) -> (@kernel.Term) -> @kernel.Thm raise {
-  tm => nanocop(thms, tm)
-}
-
-///|
 fn load_steps() -> Unit raise {
   step_1()
   step_2()

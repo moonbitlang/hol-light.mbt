@@ -3,7 +3,7 @@
 ///|
 /// `history`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum History {
+priv enum History {
   Start(Int64)
   Mmul((@num.Num, @list.List[Int64]), History)
   Add(History, History)

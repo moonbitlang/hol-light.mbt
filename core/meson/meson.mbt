@@ -435,49 +435,6 @@ fn fol_of_literal(
 }
 
 ///|
-/// `fol_of_form`
-pub fn fol_of_form(
-  x27 : @list.List[@kernel.Term],
-  x28 : @list.List[@kernel.Term],
-  x29 : @kernel.Term,
-) -> FolForm raise {
-  let env = x27
-  let consts = x28
-  let tm = x29
-  try {
-    let (v, bod) = @basics.dest_forall(tm)
-    let fv = fol_of_var(v)
-    let fbod = fol_of_form(
-      env.prepend(v),
-      @lib.subtract(consts, @list.singleton(v)),
-      bod,
-    )
-    FolForm::Forallq(fv, fbod)
-  } catch {
-    Failure(_) =>
-      try {
-        let (l, r) = @basics.dest_conj(tm)
-        let fl = fol_of_form(env, consts, l)
-        let fr = fol_of_form(env, consts, r)
-        FolForm::Conj(fl, fr)
-      } catch {
-        Failure(_) =>
-          try {
-            let (l_1, r_1) = @basics.dest_disj(tm)
-            let fl_1 = fol_of_form(env, consts, l_1)
-            let fr_1 = fol_of_form(env, consts, r_1)
-            FolForm::Disj(fl_1, fr_1)
-          } catch {
-            Failure(_) => FolForm::Atom(fol_of_literal(env, consts, tm))
-            e => raise e
-          }
-        e => raise e
-      }
-    e => raise e
-  }
-}
-
-///|
 /// `hol_of_term`
 fn hol_of_term(x30 : FolTerm) -> @kernel.Term raise {
   let tm = x30
@@ -512,18 +469,6 @@ fn hol_of_literal(
     @bool.mk_neg(hol_of_atom((-(p)), args))
   } else {
     hol_of_atom(p, args)
-  }
-}
-
-///|
-/// `fol_free_in`
-pub fn fol_free_in(x37 : Int64, x38 : FolTerm) -> Bool raise {
-  let v = x37
-  let tm = x38
-  match tm {
-    FolTerm::Fvar(x) => x == v
-    FolTerm::Fnapp(_, lis) =>
-      lis.any((x39 : FolTerm) => fol_free_in(v, x39))
   }
 }
 
@@ -785,7 +730,7 @@ fn[TA : Compare] fol_atom_eq(
 
 ///|
 /// `cacheconts`
-pub fn[
+fn[
   TA,
   TB,
   TC : Compare,

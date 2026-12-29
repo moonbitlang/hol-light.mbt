@@ -3619,19 +3619,19 @@ let int_arith_v1_c : @lib.Cell[(@kernel.Term) -> @kernel.Thm raise] = @lib.Cell:
 
 ///|
 /// `INT_ARITH`
-pub fn int_arith_v1(x : @kernel.Term) -> @kernel.Thm raise {
+fn int_arith_v1(x : @kernel.Term) -> @kernel.Thm raise {
   int_arith_v1_c.get()(x)
 }
 
 ///|
 /// `INT_ARITH_TAC`
-pub fn int_arith_tac_v1(g : @tactics.Goal) -> @tactics.Goalstate raise {
+fn int_arith_tac_v1(g : @tactics.Goal) -> @tactics.Goalstate raise {
   @tactics.conv_tac(tm => @bool.eqt_intro(int_arith_v1(tm)))(g)
 }
 
 ///|
 /// `ASM_INT_ARITH_TAC`
-pub fn asm_int_arith_tac_v1(g : @tactics.Goal) -> @tactics.Goalstate raise {
+fn asm_int_arith_tac_v1(g : @tactics.Goal) -> @tactics.Goalstate raise {
   tiered_asm_arith_tac(IntDom, int_arith_v1, g)
 }
 
@@ -7136,13 +7136,13 @@ let integer_tac_v1_c : @lib.Cell[@tactics.Tactic] = @lib.Cell::new(
 
 ///|
 /// `INTEGER_TAC`
-pub fn integer_tac_v1(x : @tactics.Goal) -> @tactics.Goalstate raise {
+fn integer_tac_v1(x : @tactics.Goal) -> @tactics.Goalstate raise {
   integer_tac_v1_c.get()(x)
 }
 
 ///|
 /// `INTEGER_RULE`
-pub fn integer_rule_v1(x585 : @kernel.Term) -> @kernel.Thm raise {
+fn integer_rule_v1(x585 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x585
   @tactics.prove(tm, integer_tac_v1)
 }

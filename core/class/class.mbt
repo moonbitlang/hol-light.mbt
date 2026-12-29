@@ -1219,7 +1219,7 @@ let taut_v1_c : @lib.Cell[(@kernel.Term) -> @kernel.Thm raise] = @lib.Cell::new(
 
 ///|
 /// `TAUT`
-pub fn taut_v1(x : @kernel.Term) -> @kernel.Thm raise {
+fn taut_v1(x : @kernel.Term) -> @kernel.Thm raise {
   taut_v1_c.get()(x)
 }
 

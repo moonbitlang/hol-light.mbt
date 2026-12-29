@@ -12754,7 +12754,7 @@ let hreal_tybij_c : @lib.Cell[(@kernel.Thm, @kernel.Thm)] = @lib.Cell::new(
 
 ///|
 /// `hreal_tybij`
-pub fn hreal_tybij() -> (@kernel.Thm, @kernel.Thm) {
+fn hreal_tybij() -> (@kernel.Thm, @kernel.Thm) {
   hreal_tybij_c.get()
 }
 
@@ -16610,7 +16610,7 @@ let real_tybij_c : @lib.Cell[(@kernel.Thm, @kernel.Thm)] = @lib.Cell::new(
 
 ///|
 /// `real_tybij`
-pub fn real_tybij() -> (@kernel.Thm, @kernel.Thm) {
+fn real_tybij() -> (@kernel.Thm, @kernel.Thm) {
   real_tybij_c.get()
 }
 

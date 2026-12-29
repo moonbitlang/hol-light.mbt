@@ -1,0 +1,25 @@
+// A test of the preterm builders metis.ml adds for proof reconstruction,
+// including list_mk_disjp of no disjuncts, which reconstruction reaches only
+// with metisverb on (printing the empty clause), here or upstream.
+
+///|
+test "mk_disjp, mk_negp, and list_mk_disjp build the connectives" {
+  let p = @term_syntax.parse_term("(p : Bool)")
+  let q = @term_syntax.parse_term("(q : Bool)")
+  let check = (pt : @preterm.Preterm, s : String) => {
+    assert_eq(typecheck(@list.List([]))(pt), @term_syntax.parse_term(s))
+  }
+  check(
+    mk_disjp(@preterm.preterm_of_term(p), @preterm.preterm_of_term(q)),
+    "(p : Bool) || (q : Bool)",
+  )
+  check(mk_negp(@preterm.preterm_of_term(p)), "!(p : Bool)")
+  check(list_mk_disjp(@list.List([])), "false")
+  // the tail is folded onto the head: [p; q] gives q \/ p, as upstream
+  check(
+    list_mk_disjp(
+      @list.List([@preterm.preterm_of_term(p), @preterm.preterm_of_term(q)]),
+    ),
+    "(q : Bool) || (p : Bool)",
+  )
+}

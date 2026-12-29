@@ -1606,7 +1606,7 @@ let recspace_tydef_c : @lib.Cell[(@kernel.Thm, @kernel.Thm)] = @lib.Cell::new(
 
 ///|
 /// `recspace_tydef`
-pub fn recspace_tydef() -> (@kernel.Thm, @kernel.Thm) {
+fn recspace_tydef() -> (@kernel.Thm, @kernel.Thm) {
   recspace_tydef_c.get()
 }
 
@@ -5326,7 +5326,7 @@ let define_type_raw_v1_c : @lib.Cell[
 
 ///|
 /// `define_type_raw`
-pub fn define_type_raw_v1(
+fn define_type_raw_v1(
   x : @list.List[
     (@kernel.HolType, @list.List[(String, @list.List[@kernel.HolType])]),
   ],
@@ -6023,7 +6023,7 @@ let define_type_raw_v2_c : @lib.Cell[
 
 ///|
 /// `define_type_raw`
-pub fn define_type_raw_v2(
+fn define_type_raw_v2(
   x : @list.List[
     (@kernel.HolType, @list.List[(String, @list.List[@kernel.HolType])]),
   ],
@@ -6660,7 +6660,7 @@ fn step_48() -> Unit raise {
 
 ///|
 /// `distinctness_store`
-pub fn distinctness_store() -> Ref[@list.List[(String, @kernel.Thm)]] {
+fn distinctness_store() -> Ref[@list.List[(String, @kernel.Thm)]] {
   @theory.distinctness_store
 }
 
@@ -6672,13 +6672,13 @@ fn step_49() -> Unit {
 
 ///|
 /// `injectivity_store`
-pub fn injectivity_store() -> Ref[@list.List[(String, @kernel.Thm)]] {
+fn injectivity_store() -> Ref[@list.List[(String, @kernel.Thm)]] {
   @theory.injectivity_store
 }
 
 ///|
 /// `extend_rectype_net`
-pub fn[TA, TB] extend_rectype_net(
+fn[TA, TB] extend_rectype_net(
   x918 : String,
   x919 : (TA, TB, @kernel.Thm),
 ) -> Unit raise {

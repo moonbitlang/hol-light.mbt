@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/realax"
 
 import {
@@ -6,13 +6,9 @@ import {
 }
 
 // Values
-pub fn hreal_tybij() -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm)
-
 pub fn prioritize_num(Unit) -> Unit raise
 
 pub fn prioritize_real(Unit) -> Unit raise
-
-pub fn real_tybij() -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm)
 
 pub fn thm(String) -> @hol_light_kernel.Thm
 
