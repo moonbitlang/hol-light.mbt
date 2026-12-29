@@ -549,7 +549,7 @@ fn parse_cong_premise(
 }
 
 ///|
-const SIMP_DEPTH_CUTOFF : Int32 = 64
+const SIMP_DEPTH_CUTOFF : Int32 = 256
 
 ///|
 priv enum SqMode {
