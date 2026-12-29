@@ -375,7 +375,6 @@ fn unalias_binders(t : @kernel.Term) -> @kernel.Term raise {
 ///|
 /// The HOL term `s` denotes.
 pub fn parse_term(s : String) -> @kernel.Term raise {
-  @theory.record_quotation(s)
   elaborate(s)
 }
 
@@ -399,9 +398,8 @@ fn elaborate(s : String) -> @kernel.Term raise {
 }
 
 ///|
-/// The HOL type `s` denotes, recorded as a type quotation (`:s`).
+/// The HOL type `s` denotes.
 pub fn parse_type(s : String) -> @kernel.HolType raise {
-  @theory.record_quotation(":" + s)
   let toks = tokens(s)
   ignore(@grammar.take_error())
   let pty = @grammar.pretype(toks) catch {

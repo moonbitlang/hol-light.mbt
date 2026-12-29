@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/basics"
 
 import {
@@ -73,8 +73,6 @@ pub fn follow_path(String, @hol_light_kernel.Term) -> @hol_light_kernel.Term rai
 pub fn free_in(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool
 
 pub fn genvar(@hol_light_kernel.HolType) -> @hol_light_kernel.Term
-
-pub fn genvar_counter() -> Int32
 
 pub fn is_binary(String, @hol_light_kernel.Term) -> Bool
 

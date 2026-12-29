@@ -1,16 +1,12 @@
 // Load-fidelity test for trivia.ml.
 
 ///|
-using @testkit {stm, sthm}
+using @testkit {sthm}
 
 ///|
 test "trivia matches trivia.ml" {
   let log = @testkit.Log::new()
   log.capture_reports()
-  for th in ["simp", "theorems", "ind_defs", "class", "trivia"] {
-    log.show_theory_output(th)
-  }
-  log.show_theory_trace("trivia")
   // BEGIN generated theorem list
   log.attempt("o_DEF", () => sthm(@trivia.thm("o_DEF")))
   log.attempt("I_DEF", () => sthm(@trivia.thm("I_DEF")))
@@ -30,7 +26,6 @@ test "trivia matches trivia.ml" {
   log.attempt("EXISTS_ONE_THM", () => sthm(@trivia.thm("EXISTS_ONE_THM")))
   log.attempt("ETA_ONE", () => sthm(@trivia.thm("ETA_ONE")))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).join(" ")
   })
@@ -39,228 +34,9 @@ test "trivia matches trivia.ml" {
   log.attempt("inductive_type_store", () => {
     @class.inductive_type_store().val.map(p => p.0).to_array().join(" ")
   })
-  log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
-  log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   inspect(
-    log.contents(),
+    log.contents_theory(),
     content=(
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Warning: inventing type variables
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Warning: inventing type variables
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 5
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 5
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 4
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 3
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 0
-      #|Searching with limit 1
-      #|Searching with limit 2
-      #|Warning: inventing type variables
-      #|Warning: inventing type variables
-      #|trivia quotations (20):
-      #|  (o : ((B) -> C, (A) -> B, A) -> C)((f : (B) -> C), (g : (A) -> B)) == ((x : A) => f(g(x)))
-      #|  (I : (A) -> A) == ((x : A) => x)
-      #|  \226\136\128 f : (B) -> C, \226\136\128 g : (A) -> B, \226\136\128 x : A, o(f, g, x) == f(g(x))
-      #|  \226\136\128 f : (C) -> D, \226\136\128 g : (B) -> C, \226\136\128 h : (A) -> B, o(f, o(g, h)) == o(o(f, g), h)
-      #|  \226\136\128 x : A, I(x) == x
-      #|  \226\136\128 f : (A) -> B, o(I, f) == f && o(f, I) == f
-      #|  true
-      #|  \226\136\131 b : Bool, b
-      #|  (one : Unit) == select((x : Unit) => true)
-      #|  one_REP((a : Unit))
-      #|  \226\136\128 v : Unit, v == one
-      #|  \226\136\128 f : (A) -> Unit, \226\136\128 g : (A) -> Unit, f == g
-      #|  \226\136\128 P : (Unit) -> Bool, P(one) \226\134\146 (\226\136\128 x : Unit, P(x))
-      #|  (x : Unit) => (e : A)
-      #|  \226\136\128 e : A, \226\136\131 fn_ : (Unit) -> A, fn_(one) == e
-      #|  \226\136\128 e : A, existsunique((fn_ : (Unit) -> A) => fn_(one) == e)
-      #|  (\226\136\128 x : Unit, (P : (Unit) -> Bool)(x)) == P(one)
-      #|  ((p : Bool) == (q : Bool)) == (!p == !q)
-      #|  (\226\136\131 x : Unit, (P : (Unit) -> Bool)(x)) == P(one)
-      #|  \226\136\128 f : (Unit) -> A, ((x : Unit) => f(one)) == f
       #|o_DEF =  |- (#forall:fun(fun(fun('B,'C),bool),bool) (\f:fun('B,'C). (#forall:fun(fun(fun('A,'B),bool),bool) (\g:fun('A,'B). ((#=:fun(fun('A,'C),fun(fun('A,'C),bool)) ((#o:fun(fun('B,'C),fun(fun('A,'B),fun('A,'C))) f:fun('B,'C)) g:fun('A,'B))) (\x:'A. (f:fun('B,'C) (g:fun('A,'B) x:'A))))))))
       #|I_DEF =  |- ((#=:fun(fun('A,'A),fun(fun('A,'A),bool)) #I:fun('A,'A)) (\x:'A. x:'A))
       #|o_THM =  |- (#forall:fun(fun(fun('B,'C),bool),bool) (\f:fun('B,'C). (#forall:fun(fun(fun('A,'B),bool),bool) (\g:fun('A,'B). (#forall:fun(fun('A,bool),bool) (\x:'A. ((#=:fun('C,fun('C,bool)) (((#o:fun(fun('B,'C),fun(fun('A,'B),fun('A,'C))) f:fun('B,'C)) g:fun('A,'B)) x:'A)) (f:fun('B,'C) (g:fun('A,'B) x:'A)))))))))
@@ -282,9 +58,6 @@ test "trivia matches trivia.ml" {
       #|constants = one one_REP one_ABS I o COND @ _FALSITY_ ?! ~ F \/ ? forall ==> /\ T =
       #|definitions = 14
       #|inductive_type_store = 1 bool
-      #|Warning: inventing type variables
-      #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _507:bool
       #|
     ),
   )

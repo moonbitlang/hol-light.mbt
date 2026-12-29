@@ -18,10 +18,6 @@ pub fn print_string(String) -> Unit
 
 pub let std_formatter : Formatter
 
-pub fn stdout_backlog_length() -> Int32
-
-pub fn stdout_backlog_since(Int32) -> Array[String]
-
 pub let stdout_sink : @ref.Ref[(String) -> Unit]
 
 // Errors

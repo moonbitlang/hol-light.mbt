@@ -665,18 +665,6 @@ pub let defer_stdout : Ref[Bool] = Ref::{ val: false, }
 let stdout_backlog : Array[String] = []
 
 ///|
-/// The number of lines held back so far.
-pub fn stdout_backlog_length() -> Int32 {
-  stdout_backlog.length()
-}
-
-///|
-/// The held-back lines from index `start` on.
-pub fn stdout_backlog_since(start : Int32) -> Array[String] {
-  stdout_backlog[start:].to_owned()
-}
-
-///|
 /// Send the held-back load-time output to `stdout_sink` now.
 pub fn flush_stdout_backlog() -> Unit {
   if !defer_stdout.val && !stdout_backlog.is_empty() {

@@ -1,7 +1,7 @@
 // Behaviour test for itab.ml.
 
 ///|
-using @testkit {stm, sthm, ocaml_escaped}
+using @testkit {sthm, ocaml_escaped}
 
 ///|
 fn sgs(gs : @tactics.Goalstack) -> String raise {
@@ -74,10 +74,8 @@ test "itab matches itab.ml" {
     let th = @kernel.assume_rule(tm("(c : Bool)"))
     sgs(@tactics.e(@itab.unify_accept_tac(@list.singleton(x), th)))
   })
-  log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
-  log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   inspect(
-    log.contents(),
+    log.contents_theory(),
     content=(
       #|Searching with limit 0
       #|Searching with limit 1
@@ -148,9 +146,6 @@ test "itab matches itab.ml" {
       #|g6 = 1 subgoal (1 total)\n\n`a /\\ b`\n
       #|refl6_noteq ! dest_eq
       #|accept_bad ! dest_comb: not a combination
-      #|Warning: inventing type variables
-      #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _8:bool
       #|
     ),
   )

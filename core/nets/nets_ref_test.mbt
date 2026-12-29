@@ -41,14 +41,6 @@ fn show(l : @list.List[Elem]) -> String {
 }
 
 ///|
-fn stm(tm : Term) -> String {
-  match tm {
-    Var(s, Tyvar(t)) => s + ":'" + t
-    _ => "?"
-  }
-}
-
-///|
 test "nets match nets.ml" {
   let log = { buf: StringBuilder(), }
   let out = (s : String) => log.buf.write_string(s + "\n")
@@ -124,7 +116,6 @@ test "nets match nets.ml" {
     elem(9, "lamlc"),
     @nets.empty_net(),
   )
-  out("genvar_counter = " + stm(@basics.genvar(a)))
   inspect(
     log.buf.to_string(),
     content=(
@@ -155,7 +146,6 @@ test "nets match nets.ml" {
       #|merged x = [1gx;3fxy;5x]
       #|merged lam = [2lam;1gx;3fxy;5x]
       #|merged redex = [4redex;1gx;3fxy;5x]
-      #|genvar_counter = _1:'A
       #|
     ),
   )

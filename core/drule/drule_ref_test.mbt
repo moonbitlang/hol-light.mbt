@@ -22,7 +22,6 @@ fn sinst(i : @drule.Instantiation) -> String {
 test "drule matches drule.ml" {
   let log = @testkit.Log::new()
   log.capture_reports()
-  log.show_theory_trace("drule")
   let th = (name : String, f : () -> Thm raise) => {
     log.attempt(name, () => sthm(f()))
   }
@@ -318,8 +317,6 @@ test "drule matches drule.ml" {
   })
   log.attempt("axioms", () => @kernel.axioms().map(sthm).join(" ;; "))
   log.attempt("constants", () => @kernel.constants().map(e => e.0).join(" "))
-  log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
-  log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   log.attempt("term_unify_abs_bad", () => {
     let t1 = tm("(x : Bool) => x")
     let t2 = tm("op_tilde")
@@ -337,11 +334,8 @@ test "drule matches drule.ml" {
     )
   })
   inspect(
-    log.contents(),
+    log.contents_theory(),
     content=(
-      #|drule quotations (2):
-      #|  op_slash_bslash
-      #|  op_bslash_slash
       #|MK_CONJ = ((#=:fun(bool,fun(bool,bool)) a:bool) b:bool), ((#=:fun(bool,fun(bool,bool)) c:bool) d:bool) |- ((#=:fun(bool,fun(bool,bool)) ((#/\:fun(bool,fun(bool,bool)) a:bool) c:bool)) ((#/\:fun(bool,fun(bool,bool)) b:bool) d:bool))
       #|MK_DISJ = ((#=:fun(bool,fun(bool,bool)) a:bool) b:bool), ((#=:fun(bool,fun(bool,bool)) c:bool) d:bool) |- ((#=:fun(bool,fun(bool,bool)) ((#\/:fun(bool,fun(bool,bool)) a:bool) c:bool)) ((#\/:fun(bool,fun(bool,bool)) b:bool) d:bool))
       #|MK_FORALL =  |- ((#=:fun(bool,fun(bool,bool)) (#forall:fun(fun('A,bool),bool) (\x:'A. (P:fun('A,bool) x:'A)))) (#forall:fun(fun('A,bool),bool) (\x:'A. (P:fun('A,bool) x:'A))))
@@ -393,9 +387,6 @@ test "drule matches drule.ml" {
       #|mk_thm = a:bool, b:bool |- c:bool
       #|axioms =  |- ((#==>:fun(bool,fun(bool,bool)) b:bool) ((#==>:fun(bool,fun(bool,bool)) a:bool) c:bool))
       #|constants = TWICE ?! ~ F \/ ? forall ==> /\ T =
-      #|Warning: inventing type variables
-      #|counter_tyvar = zz_counter:'?3
-      #|counter_genvar = _7:bool
       #|term_unify_abs_bad ! body: Not an abstraction
       #|term_type_unify_abs_bad ! body: Not an abstraction
       #|

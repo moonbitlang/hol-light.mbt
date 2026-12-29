@@ -63,7 +63,6 @@ fn slist(f : (Term) -> String, l : @list.List[Term]) -> String {
 test "tactics matches tactics.ml" {
   let log = @testkit.Log::new()
   log.capture_reports()
-  log.show_theory_trace("tactics")
   let tm = @term_syntax.parse_term
   let pv = (name : String, f : () -> (Term, Tactic) raise) => {
     log.attempt(name, () => {
@@ -795,19 +794,9 @@ test "tactics matches tactics.ml" {
   })
   log.attempt("axioms", () => @kernel.axioms().map(sthm).join(" ;; "))
   log.attempt("constants", () => @kernel.constants().map(c => c.0).join(" "))
-  log.attempt("counter_tyvar", () => stm(tm("(zz_counter : _)")))
-  log.attempt("counter_genvar", () => stm(@basics.genvar(@kernel.bool_ty)))
   inspect(
-    log.contents(),
+    log.contents_theory(),
     content=(
-      #|tactics quotations (7):
-      #|  (_FALSITY_ : Bool) == false
-      #|  _FALSITY_
-      #|  _FALSITY_
-      #|  true
-      #|  false
-      #|  (p : Bool) && ((q : Bool) \226\134\146 (r : Bool))
-      #|  (p : Bool) \226\134\146 (q : Bool)
       #|CONJ_TAC =  |- ((#/\:fun(bool,fun(bool,bool)) #T:bool) #T:bool)
       #|DISJ1_TAC =  |- ((#\/:fun(bool,fun(bool,bool)) #T:bool) #F:bool)
       #|DISJ2_TAC =  |- ((#\/:fun(bool,fun(bool,bool)) #F:bool) #T:bool)
@@ -935,9 +924,6 @@ test "tactics matches tactics.ml" {
       #|by_nogoal ! No goal set
       #|axioms =  |- #F:bool
       #|constants = _FALSITY_ ?! ~ F \/ ? forall ==> /\ T =
-      #|Warning: inventing type variables
-      #|counter_tyvar = zz_counter:'?1
-      #|counter_genvar = _22:bool
       #|
     ),
   )
