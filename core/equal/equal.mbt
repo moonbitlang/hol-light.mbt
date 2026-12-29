@@ -440,7 +440,7 @@ fn sub_qconv(conv : Conv, tm : Term) -> Thm raise {
 }
 
 ///|
-const DEPTH_STACK_CUTOFF : Int32 = 64
+const DEPTH_STACK_CUTOFF : Int32 = 256
 
 ///|
 priv enum DepthMode {
