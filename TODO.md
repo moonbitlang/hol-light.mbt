@@ -87,7 +87,7 @@ Proofrecording kernel, loaders and test scripts.
   purpose to show a countermodel, so the file cannot be loaded upstream
   either), tactician_light.ml (needs a tactic-expression interpreter
   to replace `loadt` of OCaml strings), help.ml/database.ml and the
-  Multivariate `*_database.ml` search tables (interactive), 
+  Multivariate `*_database.ml` search tables (interactive),
   100/e_is_transcendental.ml (fails upstream).
 - **Known limitations**: see PLAN.md (Num representation history,
   non-ASCII byte strings, float-array hashing, let rec groups with
