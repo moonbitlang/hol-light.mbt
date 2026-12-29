@@ -203,6 +203,9 @@ pub fn[A, B] itlist(
     Empty => b
     More(x, tail=Empty) => f(x, b)
     More(x1, tail=More(x2, tail=Empty)) => f(x1, f(x2, b))
+    More(x1, tail=More(x2, tail=More(x3, tail=Empty))) => f(x1, f(x2, f(x3, b)))
+    More(x1, tail=More(x2, tail=More(x3, tail=More(x4, tail=Empty)))) =>
+      f(x1, f(x2, f(x3, f(x4, b))))
     _ => {
       let arr = l.to_array()
       let mut acc = b
@@ -221,6 +224,9 @@ pub fn[A] end_itlist(f : (A, A) -> A raise?, l : @list.List[A]) -> A raise {
     Empty => failwith("end_itlist")
     More(x, tail=Empty) => x
     More(x1, tail=More(x2, tail=Empty)) => f(x1, x2)
+    More(x1, tail=More(x2, tail=More(x3, tail=Empty))) => f(x1, f(x2, x3))
+    More(x1, tail=More(x2, tail=More(x3, tail=More(x4, tail=Empty)))) =>
+      f(x1, f(x2, f(x3, x4)))
     _ => {
       let arr = l.to_array()
       let mut acc = arr[arr.length() - 1]
@@ -435,24 +441,64 @@ pub fn[A] filter(
         Default::default()
       }
     }
+    More(x1, tail=More(x2, tail=More(x3, tail=Empty) as t2) as t1) => {
+      let mut acc : @list.List[A] = Default::default()
+      let mut same = true
+      if p(x3) {
+        acc = t2
+      } else {
+        same = false
+      }
+      if p(x2) {
+        acc = if same { t1 } else { @list.cons(x2, acc) }
+      } else {
+        same = false
+      }
+      if p(x1) {
+        acc = if same { l } else { @list.cons(x1, acc) }
+      }
+      acc
+    }
+    More(
+      x1,
+      tail=More(x2, tail=More(x3, tail=More(x4, tail=Empty) as t3) as t2) as t1,
+    ) => {
+      let mut acc : @list.List[A] = Default::default()
+      let mut same = true
+      if p(x4) {
+        acc = t3
+      } else {
+        same = false
+      }
+      if p(x3) {
+        acc = if same { t2 } else { @list.cons(x3, acc) }
+      } else {
+        same = false
+      }
+      if p(x2) {
+        acc = if same { t1 } else { @list.cons(x2, acc) }
+      } else {
+        same = false
+      }
+      if p(x1) {
+        acc = if same { l } else { @list.cons(x1, acc) }
+      }
+      acc
+    }
     _ => {
       let suf = suffixes(l)
       let n = suf.length() - 1
-      let elems = l.to_array()
-      let keep = Array::make(n, false)
+      let mut acc = suf[n]
+      let mut same = true
       for i = n - 1; i >= 0; i = i - 1 {
-        keep[i] = p(elems[i])
-      }
-      let mut last_removed = -1
-      for i in 0..<n {
-        if !keep[i] {
-          last_removed = i
-        }
-      }
-      let mut acc = suf[last_removed + 1]
-      for i = last_removed - 1; i >= 0; i = i - 1 {
-        if keep[i] {
-          acc = @list.cons(elems[i], acc)
+        match suf[i] {
+          More(h, tail=_) =>
+            if p(h) {
+              acc = if same { suf[i] } else { @list.cons(h, acc) }
+            } else {
+              same = false
+            }
+          Empty => ()
         }
       }
       acc
@@ -475,26 +521,81 @@ pub fn[A] partition(
       } else {
         (Default::default(), l)
       }
+    More(x1, tail=More(x2, tail=Empty) as t1) => {
+      let k2 = p(x2)
+      let k1 = p(x1)
+      if k2 {
+        if k1 {
+          (l, Default::default())
+        } else {
+          (t1, @list.singleton(x1))
+        }
+      } else if k1 {
+        (@list.singleton(x1), t1)
+      } else {
+        (Default::default(), l)
+      }
+    }
+    More(x1, tail=More(x2, tail=More(x3, tail=Empty) as t2) as t1) => {
+      let mut yes : @list.List[A] = Default::default()
+      let mut no : @list.List[A] = Default::default()
+      if p(x3) {
+        yes = t2
+      } else {
+        no = t2
+      }
+      if p(x2) {
+        if physical_equal(yes, t2) {
+          yes = t1
+          no = Default::default()
+        } else {
+          yes = @list.cons(x2, yes)
+        }
+      } else if physical_equal(no, t2) {
+        yes = Default::default()
+        no = t1
+      } else {
+        no = @list.cons(x2, no)
+      }
+      if p(x1) {
+        if physical_equal(yes, t1) {
+          yes = l
+          no = Default::default()
+        } else {
+          yes = @list.cons(x1, yes)
+        }
+      } else if physical_equal(no, t1) {
+        yes = Default::default()
+        no = l
+      } else {
+        no = @list.cons(x1, no)
+      }
+      (yes, no)
+    }
     _ => {
       let suf = suffixes(l)
-      let elems = l.to_array()
+      let n = suf.length() - 1
       let mut yes = Default::default()
       let mut no = Default::default()
-      for i = elems.length() - 1; i >= 0; i = i - 1 {
-        let h = elems[i]
-        let t = suf[i + 1]
-        if p(h) {
-          if physical_equal(yes, t) {
-            yes = suf[i]
-            no = Default::default()
-          } else {
-            yes = @list.cons(h, yes)
+      for i = n - 1; i >= 0; i = i - 1 {
+        match suf[i] {
+          More(h, tail=_) => {
+            let t = suf[i + 1]
+            if p(h) {
+              if physical_equal(yes, t) {
+                yes = suf[i]
+                no = Default::default()
+              } else {
+                yes = @list.cons(h, yes)
+              }
+            } else if physical_equal(no, t) {
+              yes = Default::default()
+              no = suf[i]
+            } else {
+              no = @list.cons(h, no)
+            }
           }
-        } else if physical_equal(no, t) {
-          yes = Default::default()
-          no = suf[i]
-        } else {
-          no = @list.cons(h, no)
+          Empty => ()
         }
       }
       (yes, no)
@@ -792,22 +893,41 @@ pub fn[A] sort(
 pub fn[A : Eq] uniq(l : @list.List[A]) -> @list.List[A] {
   match l {
     Empty | More(_, tail=Empty) => return l
+    More(x1, tail=More(x2, tail=Empty) as t1) =>
+      return if x1 == x2 { t1 } else { l }
+    More(x1, tail=More(x2, tail=More(x3, tail=Empty) as t2) as t1) => {
+      let acc = if x2 == x3 { t2 } else { t1 }
+      return if x1 == x2 {
+        acc
+      } else if physical_equal(acc, t1) {
+        l
+      } else {
+        acc.prepend(x1)
+      }
+    }
     _ => ()
   }
   let suf = suffixes(l)
-  let elems = l.to_array()
-  let n = elems.length()
-  // acc = uniq of the suffix starting at i, processed from the end.
+  let n = suf.length() - 1
   let mut acc = suf[n - 1]
+  let mut next_h = match suf[n - 1] {
+    More(x, tail=_) => x
+    Empty => abort("uniq: empty suffix")
+  }
   for i = n - 2; i >= 0; i = i - 1 {
-    let t = suf[i + 1]
-    if elems[i] == elems[i + 1] {
-      // uniq l = t'
-      ()
-    } else if physical_equal(acc, t) {
-      acc = suf[i]
-    } else {
-      acc = acc.prepend(elems[i])
+    match suf[i] {
+      More(h, tail=_) => {
+        let t = suf[i + 1]
+        if h == next_h {
+          ()
+        } else if physical_equal(acc, t) {
+          acc = suf[i]
+        } else {
+          acc = acc.prepend(h)
+        }
+        next_h = h
+      }
+      Empty => ()
     }
   }
   acc
