@@ -112,27 +112,27 @@ pub(all) struct Policy {
 }
 
 ///|
-/// Strict policy for closed mathematical statements (no free term variables,
-/// no type variables, no invented types).
-pub fn Policy::closed() -> Policy {
+fn strict_policy(allowed_type_vars : Array[String]) -> Policy {
   {
     allow_free_vars: false,
     allow_type_vars: false,
     allow_type_invention: false,
-    allowed_type_vars: [],
+    allowed_type_vars,
   }
+}
+
+///|
+/// Strict policy for closed mathematical statements (no free term variables,
+/// no type variables, no invented types).
+pub fn Policy::closed() -> Policy {
+  strict_policy([])
 }
 
 ///|
 /// Strict policy for polymorphic closed statements declaring explicit type
 /// parameter names (e.g. `Policy::polymorphic(["A", "B"])`).
 pub fn Policy::polymorphic(type_vars : Array[String]) -> Policy {
-  {
-    allow_free_vars: false,
-    allow_type_vars: false,
-    allow_type_invention: false,
-    allowed_type_vars: type_vars,
-  }
+  strict_policy(type_vars)
 }
 
 ///|
@@ -140,12 +140,7 @@ pub fn Policy::polymorphic(type_vars : Array[String]) -> Policy {
 /// free term variable must exist in the goal context, and no unexpected or
 /// invented type variables are permitted.
 pub fn Policy::in_context() -> Policy {
-  {
-    allow_free_vars: false,
-    allow_type_vars: false,
-    allow_type_invention: false,
-    allowed_type_vars: [],
-  }
+  strict_policy([])
 }
 
 ///|
@@ -235,6 +230,17 @@ fn split_context(
     }
   }
   (@list.List(unambiguous), ambiguous, ctx_tvs)
+}
+
+///|
+fn ambiguous_names_list(
+  ambiguous : Map[String, Array[@kernel.HolType]],
+) -> @list.List[String] {
+  let names : Array[String] = []
+  for name, _ in ambiguous {
+    names.push(name)
+  }
+  @list.List(names)
 }
 
 ///|
@@ -343,18 +349,40 @@ pub fn goal_vars(g : @tactics.Goal) -> Array[@kernel.Term] {
 }
 
 ///|
+/// Collect all type variable names occurring anywhere in a goal's conclusion or
+/// assumptions (including bound variables and polymorphic constants).
+pub fn goal_type_vars(g : @tactics.Goal) -> Array[String] {
+  let (asms, concl) = g
+  let out : Array[String] = []
+  fn collect(t : @kernel.Term) {
+    for tv in @kernel.type_vars_in_term(t) {
+      if tv is Tyvar(name) && !out.contains(name) {
+        out.push(name)
+      }
+    }
+  }
+  collect(concl)
+  for a in asms {
+    collect(@kernel.concl(a.1))
+  }
+  out
+}
+
+///|
 /// Elaborate a tagged HOL type quotation under `policy` (default: closed).
 pub fn elab_type(
   qt : TypeQuote,
   policy~ : Policy = Policy::closed(),
 ) -> @kernel.HolType raise {
-  let ty = match qt.version {
-    V1 =>
-      @term_syntax.parse_type(qt.source) catch {
-        Failure(msg) => raise Failure(quote_error(qt.loc, qt.source, msg))
-        e => raise e
-      }
-  }
+  let ty = with_type_invention_policy(policy.allow_type_invention, () => {
+    match qt.version {
+      V1 =>
+        @term_syntax.parse_type(qt.source) catch {
+          Failure(msg) => raise Failure(quote_error(qt.loc, qt.source, msg))
+          e => raise e
+        }
+    }
+  })
   if !policy.allow_type_vars {
     let unexpected : Array[String] = []
     for tv in @kernel.tyvars(ty) {
@@ -389,15 +417,138 @@ pub fn elab_term(
 }
 
 ///|
+/// Elaborate a tagged HOL definition equation (or conjunction of defining
+/// equations) strictly: each conjunct's LHS must be an application of the same
+/// fresh typed variable named `head_name`, and RHS free variables may only be
+/// that head variable or variables introduced in that conjunct's LHS arguments.
+/// Unexpected type variables and invented type variables are rejected.
+pub fn elab_def_eq(
+  head_name : String,
+  eq : Quote,
+  type_vars~ : Array[String] = [],
+) -> @kernel.Term raise {
+  let tm = elab_term(
+    eq,
+    policy={
+      allow_free_vars: true,
+      allow_type_vars: false,
+      allow_type_invention: false,
+      allowed_type_vars: type_vars,
+    },
+    expected_ty=@kernel.bool_ty,
+  )
+  let eqns = @basics.conjuncts(tm)
+  let mut expected_head : @kernel.Term? = None
+  for eqn in eqns {
+    let (qvs, body) = @basics.strip_forall(eqn)
+    let (lhs, rhs) = @kernel.dest_eq(body) catch {
+      _ =>
+        raise Failure(
+          quote_error(
+            eq.loc,
+            eq.source,
+            "expected defining equation `lhs == rhs` for `\{head_name}`",
+          ),
+        )
+    }
+    let (head, lhs_args) = @basics.strip_comb(lhs)
+    guard head is Var(n, _) && n == head_name else {
+      let actual = @term_syntax.print_term(head) catch { _ => "?" }
+      raise Failure(
+        quote_error(
+          eq.loc,
+          eq.source,
+          "expected LHS head variable `\{head_name}`, got `\{actual}`",
+        ),
+      )
+    }
+    match expected_head {
+      Some(prev) =>
+        if prev != head {
+          raise Failure(
+            quote_error(
+              eq.loc,
+              eq.source,
+              "inconsistent type for definition head `\{head_name}` across equations",
+            ),
+          )
+        }
+      None => expected_head = Some(head)
+    }
+    let lhs_arg_vars : Array[@kernel.Term] = []
+    for arg in lhs_args {
+      for fv in @kernel.frees(arg) {
+        if fv == head {
+          raise Failure(
+            quote_error(
+              eq.loc,
+              eq.source,
+              "definition head `\{head_name}` cannot appear inside its own LHS arguments",
+            ),
+          )
+        }
+        if !lhs_arg_vars.contains(fv) {
+          lhs_arg_vars.push(fv)
+        }
+      }
+    }
+    for qv in qvs {
+      if qv == head || (qv is Var(qn, _) && qn == head_name) {
+        raise Failure(
+          quote_error(
+            eq.loc,
+            eq.source,
+            "definition head `\{head_name}` must not be universally quantified",
+          ),
+        )
+      }
+      if !lhs_arg_vars.contains(qv) {
+        raise Failure(
+          quote_error(
+            eq.loc,
+            eq.source,
+            "quantified variable `\{format_var(qv)}` does not appear in LHS arguments of `\{head_name}`",
+          ),
+        )
+      }
+    }
+    let stray : Array[String] = []
+    for fv in @kernel.frees(rhs) {
+      if fv != head && !lhs_arg_vars.contains(fv) {
+        stray.push(format_var(fv))
+      }
+    }
+    if !stray.is_empty() {
+      raise Failure(
+        quote_error(
+          eq.loc,
+          eq.source,
+          "unexpected free variable(s) on RHS of `\{head_name}` definition: [" +
+          stray.join(", ") +
+          "]",
+        ),
+      )
+    }
+  }
+  tm
+}
+
+///|
 /// Elaborate a tagged HOL term quotation in the context of `ctx` variables
-/// (such as `goal_vars(g)`), with optional `expected_ty`.
+/// (such as `goal_vars(g)`), with optional `expected_ty` and `extra_type_vars`.
 pub fn elab_term_in_context(
   ctx : Array[@kernel.Term],
   quote : Quote,
   policy~ : Policy = Policy::in_context(),
   expected_ty? : @kernel.HolType,
+  extra_type_vars~ : Array[String] = [],
 ) -> @kernel.Term raise {
   let (unambiguous_env, ambiguous, allowed_tvs) = split_context(ctx)
+  for tv in extra_type_vars {
+    if !allowed_tvs.contains(tv) {
+      allowed_tvs.push(tv)
+    }
+  }
   for tv in policy.allowed_type_vars {
     if !allowed_tvs.contains(tv) {
       allowed_tvs.push(tv)
@@ -414,6 +565,7 @@ pub fn elab_term_in_context(
     }
     None => None
   }
+  let ambig_list = ambiguous_names_list(ambiguous)
   let tm = with_type_invention_policy(policy.allow_type_invention, () => {
     match quote.version {
       V1 =>
@@ -421,6 +573,8 @@ pub fn elab_term_in_context(
           unambiguous_env,
           quote.source,
           ty?=ty_opt,
+          ambiguous=ambig_list,
+          fixed=true,
         ) catch {
           Failure(msg) =>
             raise Failure(
@@ -440,16 +594,23 @@ pub fn elab_term_in_context(
 
 ///|
 /// Elaborate several tagged HOL term quotations jointly in `ctx`, sharing
-/// unification variables across their optional expected pretypes.
+/// unification variables across their optional expected pretypes while keeping
+/// ambiguous and incidental free names isolated per item.
 pub fn elab_terms_in_context(
   ctx : Array[@kernel.Term],
   items : Array[(Quote, @preterm.Pretype?)],
   policy~ : Policy = Policy::in_context(),
+  extra_type_vars~ : Array[String] = [],
 ) -> Array[@kernel.Term] raise {
   if items.is_empty() {
     return []
   }
   let (unambiguous_env, ambiguous, allowed_tvs) = split_context(ctx)
+  for tv in extra_type_vars {
+    if !allowed_tvs.contains(tv) {
+      allowed_tvs.push(tv)
+    }
+  }
   for tv in policy.allowed_type_vars {
     if !allowed_tvs.contains(tv) {
       allowed_tvs.push(tv)
@@ -466,17 +627,30 @@ pub fn elab_terms_in_context(
     }
     raw_items.push((quote.source, pty_opt))
   }
-  let first = items[0].0
+  let ambig_list = ambiguous_names_list(ambiguous)
   let terms = with_type_invention_policy(policy.allow_type_invention, () => {
-    @term_syntax.parse_terms_in_context(unambiguous_env, raw_items) catch {
-      Failure(msg) =>
+    @term_syntax.parse_terms_in_context(
+      unambiguous_env,
+      raw_items,
+      ambiguous=ambig_list,
+      fixed=true,
+    ) catch {
+      Failure(msg) => {
+        let mut culprit = items[0].0
+        for idx, it in items {
+          if msg.has_prefix("item #\{idx + 1}: ") {
+            culprit = it.0
+            break
+          }
+        }
         raise Failure(
           quote_error(
-            first.loc,
-            items.map(i => i.0.source).join(", "),
+            culprit.loc,
+            culprit.source,
             enrich_ambiguity_hint(msg, ambiguous),
           ),
         )
+      }
       e => raise e
     }
   })

@@ -18,9 +18,9 @@ pub fn parse_record_definition(String) -> (String, @list.List[(String, @hol_ligh
 
 pub fn parse_term(String) -> @hol_light_kernel.Term raise
 
-pub fn parse_term_in_context(@list.List[(String, @preterm.Pretype)], String, ty? : @preterm.Pretype) -> @hol_light_kernel.Term raise
+pub fn parse_term_in_context(@list.List[(String, @preterm.Pretype)], String, ty? : @preterm.Pretype, ambiguous? : @list.List[String], fixed? : Bool) -> @hol_light_kernel.Term raise
 
-pub fn parse_terms_in_context(@list.List[(String, @preterm.Pretype)], Array[(String, @preterm.Pretype?)]) -> Array[@hol_light_kernel.Term] raise
+pub fn parse_terms_in_context(@list.List[(String, @preterm.Pretype)], Array[(String, @preterm.Pretype?)], ambiguous? : @list.List[String], fixed? : Bool) -> Array[@hol_light_kernel.Term] raise
 
 pub fn parse_type(String) -> @hol_light_kernel.HolType raise
 

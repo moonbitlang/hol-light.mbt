@@ -204,3 +204,158 @@ test "inst_thm rejects excess arguments with clear location diagnostic" {
     msg.contains("leading universal quantifier"),
   )
 }
+
+///|
+test "ambiguous variable named like constant T never silently resolves to global constant" {
+  ensure_theories()
+  let num_ty = @term_syntax.parse_type("Num")
+  let ctx = [@kernel.mk_var("T", @kernel.bool_ty), @kernel.mk_var("T", num_ty)]
+  // `(T : Bool)` must elaborate to the variable `T : Bool`, NOT constant `T`!
+  let v = @quote.elab_term_in_context(ctx, @quote.q("(T : Bool)"))
+  assert_eq(v, @kernel.mk_var("T", @kernel.bool_ty))
+  // Literal `true` still elaborates to global constant `T`
+  let c = @quote.elab_term_in_context(ctx, @quote.q("true"))
+  assert_eq(c, @kernel.mk_const("T", @list.List([])))
+  // Independent items in `elab_terms_in_context` can use distinct types for ambiguous `x`
+  let ctx2 = [@kernel.mk_var("x", num_ty), @kernel.mk_var("x", @kernel.bool_ty)]
+  let pair = @quote.elab_terms_in_context(ctx2, [
+    (@quote.q("(x : Num)"), None),
+    (@quote.q("(x : Bool)"), None),
+  ])
+  assert_eq(pair[0], @kernel.mk_var("x", num_ty))
+  assert_eq(pair[1], @kernel.mk_var("x", @kernel.bool_ty))
+}
+
+///|
+test "V1 fixed resolution stays pinned even when fixed_resolution ref is toggled" {
+  ensure_theories()
+  let saved = @term_syntax.fixed_resolution.val
+  @term_syntax.fixed_resolution.val = false
+  defer {
+    @term_syntax.fixed_resolution.val = saved
+  }
+  let t = @quote.elab_term(@quote.q("∀ n : Num, n + 0 == n"))
+  assert_true(
+    @basics.aconv(t, @term_syntax.parse_term("∀ n : Num, n + 0 == n")),
+  )
+}
+
+///|
+test "spec_tac rejects capturing an unrelated free variable in goal conclusion" {
+  ensure_theories()
+  let num_ty = @term_syntax.parse_type("Num")
+  let x = @kernel.mk_var("x", num_ty)
+  let y = @kernel.mk_var("y", num_ty)
+  let g : @tactics.Goal = (@list.List([]), @basics.mk_eq(x, y))
+  let err = try {
+    ignore(@quote.spec_tac(@quote.q("x"), @quote.q("y"))(g))
+    None
+  } catch {
+    Failure(msg) => Some(msg)
+    e => raise e
+  }
+  assert_true(err is Some(msg) && msg.contains("already occurs free"))
+}
+
+///|
+test "elab_def_eq accepts fresh head and rejects stray RHS variables, misspelled heads, and unused quantifiers" {
+  ensure_theories()
+  let ok = @quote.elab_def_eq(
+    "my_double",
+    @quote.q("my_double((n : Num)) == n + n"),
+  )
+  assert_true(@basics.is_eq(ok))
+  // Reject stray free variable on RHS
+  let bad_rhs = try {
+    ignore(
+      @quote.elab_def_eq("my_double", @quote.q("my_double((n : Num)) == n + m")),
+    )
+    None
+  } catch {
+    Failure(msg) => Some(msg)
+    e => raise e
+  }
+  assert_true(bad_rhs is Some(msg) && msg.contains("unexpected free variable"))
+  // Reject misspelled LHS head
+  let bad_head = try {
+    ignore(
+      @quote.elab_def_eq("my_double", @quote.q("my_dobule((n : Num)) == n + n")),
+    )
+    None
+  } catch {
+    Failure(msg) => Some(msg)
+    e => raise e
+  }
+  assert_true(bad_head is Some(msg) && msg.contains("expected LHS head"))
+  // Reject outer quantified variable not bound on LHS
+  let bad_q = try {
+    ignore(
+      @quote.elab_def_eq(
+        "my_double",
+        @quote.q("∀ n : Num, ∀ z : Num, my_double(n) == n + z"),
+      ),
+    )
+    None
+  } catch {
+    Failure(msg) => Some(msg)
+    e => raise e
+  }
+  assert_true(bad_q is Some(msg) && msg.contains("does not appear in LHS"))
+  // Reject universally quantifying the definition head itself!
+  let bad_qhead = try {
+    ignore(
+      @quote.elab_def_eq("fresh_n", @quote.q("∀ fresh_n : Num, fresh_n == 0")),
+    )
+    None
+  } catch {
+    Failure(msg) => Some(msg)
+    e => raise e
+  }
+  assert_true(
+    bad_qhead is Some(msg) && msg.contains("must not be universally quantified"),
+  )
+}
+
+///|
+test "joint elaboration preserves generalized tuple pattern binders" {
+  ensure_theories()
+  let res = @quote.elab_terms_in_context([], [
+    (@quote.q("∀ (a, b) : (Num, Num), a == b"), None),
+    (@quote.q("∀ (a, b) : (Bool, Bool), a == b"), None),
+  ])
+  assert_true(
+    @basics.aconv(
+      res[0],
+      @term_syntax.parse_term("∀ (a, b) : (Num, Num), a == b"),
+    ),
+  )
+  assert_true(
+    @basics.aconv(
+      res[1],
+      @term_syntax.parse_term("∀ (a, b) : (Bool, Bool), a == b"),
+    ),
+  )
+}
+
+///|
+test "elab_type enforces allow_type_invention even when allow_type_vars is true" {
+  ensure_theories()
+  let poly_no_invent : @quote.Policy = {
+    allow_free_vars: false,
+    allow_type_vars: true,
+    allow_type_invention: false,
+    allowed_type_vars: [],
+  }
+  // Explicit type variable A is allowed
+  let ok = @quote.elab_type(@quote.qty("List[A]"), policy=poly_no_invent)
+  assert_eq(ok, @term_syntax.parse_type("List[A]"))
+  // Wildcard `_` inventing `?n` MUST be rejected
+  let err = try {
+    ignore(@quote.elab_type(@quote.qty("List[_]"), policy=poly_no_invent))
+    None
+  } catch {
+    Failure(msg) => Some(msg)
+    e => raise e
+  }
+  assert_true(err is Some(msg) && msg.contains("invented type variable"))
+}

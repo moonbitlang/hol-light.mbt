@@ -36,6 +36,7 @@ pub fn inst_thm_in_context(
   th : @kernel.Thm,
   args : Array[Quote],
   policy~ : Policy = Policy::in_context(),
+  extra_type_vars~ : Array[String] = [],
 ) -> @kernel.Thm raise {
   if args.is_empty() {
     return th
@@ -51,13 +52,12 @@ pub fn inst_thm_in_context(
       ),
     )
   }
-  // Collect all type variables appearing in the quantified parameter types
-  // and map each to a shared fresh unification variable so polymorphic
-  // instantiation resolves jointly across all arguments.
   let tv_map : Map[String, @preterm.Pretype] = Map([])
   let items : Array[(Quote, @preterm.Pretype?)] = []
+  let expected_tys : Array[@kernel.HolType] = []
   for i in 0..<args.length() {
     let (_, vty) = @kernel.dest_var(bv_arr[i])
+    expected_tys.push(vty)
     for tv in @kernel.tyvars(vty) {
       if tv is Tyvar(name) && !tv_map.contains(name) {
         tv_map[name] = @preterm.new_type_var()
@@ -65,8 +65,24 @@ pub fn inst_thm_in_context(
     }
     items.push((args[i], Some(pretype_with_inst_vars(vty, tv_map))))
   }
-  let tms = elab_terms_in_context(ctx, items, policy~)
-  @bool.ispecl(@list.List(tms), th)
+  let tms = elab_terms_in_context(ctx, items, policy~, extra_type_vars~)
+  @bool.ispecl(@list.List(tms), th) catch {
+    Failure(msg) => {
+      let summary = tms
+        .mapi((i, t) => {
+          "arg #\{i + 1} (`\{args[i].source}`): expected \{format_type(expected_tys[i])}, got \{format_type(@kernel.type_of(t))}"
+        })
+        .join("; ")
+      raise Failure(
+        quote_error(
+          args[0].loc,
+          args.map(a => a.source).join(", "),
+          "ispecl failed (\{msg}): \{summary}",
+        ),
+      )
+    }
+    e => raise e
+  }
 }
 
 ///|
@@ -90,7 +106,13 @@ pub fn with_inst(
   policy~ : Policy = Policy::in_context(),
 ) -> @tactics.Tactic {
   g => {
-    let inst = inst_thm_in_context(goal_vars(g), th, args, policy~)
+    let inst = inst_thm_in_context(
+      goal_vars(g),
+      th,
+      args,
+      policy~,
+      extra_type_vars=goal_type_vars(g),
+    )
     ttac(inst)(g)
   }
 }
@@ -139,6 +161,7 @@ pub fn exists_tac(
       witness,
       policy~,
       expected_ty=@kernel.type_of(bv),
+      extra_type_vars=goal_type_vars(g),
     )
     @tactics.exists_tac(tm)(g)
   }
@@ -169,6 +192,7 @@ pub fn subgoal_then(
       stmt,
       policy~,
       expected_ty=@kernel.bool_ty,
+      extra_type_vars=goal_type_vars(g),
     )
     @tactics.subgoal_then(tm, th => ttac(th))(g)
   }
@@ -188,6 +212,7 @@ pub fn have_tac(
       stmt,
       policy~,
       expected_ty=@kernel.bool_ty,
+      extra_type_vars=goal_type_vars(g),
     )
     @tactics.thenl(
       @tactics.subgoal_then(tm, th => @tactics.assume_tac(th)),
@@ -198,28 +223,44 @@ pub fn have_tac(
 
 ///|
 /// Delayed goal-contextual `SPEC_TAC`: generalizes term `u` (elaborated in the
-/// current goal context) into variable `x` (elaborated with the type of `u`).
+/// current goal context) into variable `x` (elaborated with the type of `u`),
+/// rejecting generalization targets that would capture an unrelated free
+/// occurrence in the goal conclusion.
 pub fn spec_tac(
   u : Quote,
   x : Quote,
   policy~ : Policy = Policy::in_context(),
 ) -> @tactics.Tactic {
   g => {
+    let (_, concl) = g
     let ctx = goal_vars(g)
-    let u_tm = elab_term_in_context(ctx, u, policy~)
+    let gtvs = goal_type_vars(g)
+    let u_tm = elab_term_in_context(ctx, u, policy~, extra_type_vars=gtvs)
     let x_policy = { ..policy, allow_free_vars: true, }
     let x_tm = elab_term_in_context(
       [],
       x,
       policy=x_policy,
       expected_ty=@kernel.type_of(u_tm),
+      extra_type_vars=gtvs,
     )
-    guard x_tm is Var(_, _) else {
+    guard x_tm is Var(xname, _) else {
       raise Failure(
         quote_error(
           x.loc,
           x.source,
           "spec_tac: generalization target must be a variable",
+        ),
+      )
+    }
+    let fresh = @basics.genvar(@kernel.type_of(u_tm))
+    let masked = @basics.subst(@list.List([(fresh, u_tm)]), concl)
+    if @basics.free_in(x_tm, masked) {
+      raise Failure(
+        quote_error(
+          x.loc,
+          x.source,
+          "spec_tac: generalization variable '\{xname}' already occurs free outside the generalized term",
         ),
       )
     }

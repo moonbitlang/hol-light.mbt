@@ -11,11 +11,13 @@ import {
 // Values
 pub fn assume_at(@hol_light_kernel.Thm, Array[Quote], policy? : Policy) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
+pub fn elab_def_eq(String, Quote, type_vars? : Array[String]) -> @hol_light_kernel.Term raise
+
 pub fn elab_term(Quote, policy? : Policy, expected_ty? : @hol_light_kernel.HolType) -> @hol_light_kernel.Term raise
 
-pub fn elab_term_in_context(Array[@hol_light_kernel.Term], Quote, policy? : Policy, expected_ty? : @hol_light_kernel.HolType) -> @hol_light_kernel.Term raise
+pub fn elab_term_in_context(Array[@hol_light_kernel.Term], Quote, policy? : Policy, expected_ty? : @hol_light_kernel.HolType, extra_type_vars? : Array[String]) -> @hol_light_kernel.Term raise
 
-pub fn elab_terms_in_context(Array[@hol_light_kernel.Term], Array[(Quote, @preterm.Pretype?)], policy? : Policy) -> Array[@hol_light_kernel.Term] raise
+pub fn elab_terms_in_context(Array[@hol_light_kernel.Term], Array[(Quote, @preterm.Pretype?)], policy? : Policy, extra_type_vars? : Array[String]) -> Array[@hol_light_kernel.Term] raise
 
 pub fn elab_type(TypeQuote, policy? : Policy) -> @hol_light_kernel.HolType raise
 
@@ -23,13 +25,15 @@ pub fn exists_l_tac(Array[Quote], policy? : Policy) -> ((@list.List[(String, @ho
 
 pub fn exists_tac(Quote, policy? : Policy) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
+pub fn goal_type_vars((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> Array[String]
+
 pub fn goal_vars((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> Array[@hol_light_kernel.Term]
 
 pub fn have_tac(Quote, ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise, policy? : Policy) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
 pub fn inst_thm(@hol_light_kernel.Thm, Array[Quote], policy? : Policy) -> @hol_light_kernel.Thm raise
 
-pub fn inst_thm_in_context(Array[@hol_light_kernel.Term], @hol_light_kernel.Thm, Array[Quote], policy? : Policy) -> @hol_light_kernel.Thm raise
+pub fn inst_thm_in_context(Array[@hol_light_kernel.Term], @hol_light_kernel.Thm, Array[Quote], policy? : Policy, extra_type_vars? : Array[String]) -> @hol_light_kernel.Thm raise
 
 pub fn mp_at(@hol_light_kernel.Thm, Array[Quote], policy? : Policy) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 

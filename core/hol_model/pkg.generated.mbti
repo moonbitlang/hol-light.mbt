@@ -1,0 +1,48 @@
+// Generated file, DON'T EDIT IT
+package "moonbitlang/hol_light/hol_model"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+}
+
+// Values
+pub fn byte_val(Byte) -> Nat
+
+pub fn[T] list_append(@list.List[T], @list.List[T]) -> @list.List[T]
+
+pub fn[T] list_length(@list.List[T]) -> Nat
+
+pub fn[T] list_reverse(@list.List[T]) -> @list.List[T]
+
+pub fn nat(Int32) -> Nat
+
+pub fn nat_pow(Nat, Nat) -> Nat
+
+pub fn nat_succ(Nat) -> Nat
+
+pub fn u32_val(UInt32) -> Nat
+
+pub fn u64_val(UInt64) -> Nat
+
+pub fn word32(Nat) -> UInt32
+
+pub fn word8(Nat) -> Byte
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, @debug.Debug)
+pub struct Nat(@bigint.BigInt)
+pub fn Nat::from_int(Int32) -> Self
+pub fn Nat::to_bigint(Self) -> @bigint.BigInt
+pub impl Add for Nat
+pub impl Div for Nat
+pub impl Mod for Nat
+pub impl Mul for Nat
+pub impl Sub for Nat
+
+// Type aliases
+
+// Traits
