@@ -520,3 +520,70 @@ pub fn parse_term_in_context(
     go()
   }
 }
+
+///|
+/// Synthetic head name used only inside `parse_terms_in_context` to typecheck
+/// several terms jointly in one elaboration pass.
+let spine_head_name = "\u{2}quote_spine"
+
+///|
+/// Elaborate `items` (`(source, expected_pretype?)`) jointly in `env`, sharing
+/// unification variables across expected pretypes (for polymorphic theorem
+/// instantiation). Each item's free names are resolved in `env` exactly as
+/// `parse_term_in_context` resolves them.
+pub fn parse_terms_in_context(
+  env : @list.List[(String, @preterm.Pretype)],
+  items : Array[(String, @preterm.Pretype?)],
+) -> Array[@kernel.Term] raise {
+  if items.is_empty() {
+    return []
+  }
+  let bound = env.map(p => (p.0, binder_rename(p.0)))
+  let aliased_env = env.map(p => (binder_rename(p.0), p.1))
+  fn go() -> Array[@kernel.Term] raise {
+    let arg_ptys : Array[@preterm.Pretype] = []
+    let arg_ptms : Array[@preterm.Preterm] = []
+    for item in items {
+      let (s, ty_opt) = item
+      let ptm = parse_preterm_under(s, bound)
+      let pty = match ty_opt {
+        Some(ty) => ty
+        None => @preterm.new_type_var()
+      }
+      arg_ptys.push(pty)
+      arg_ptms.push(@preterm.Preterm::Typing(ptm, pty))
+    }
+    let bool_pty = @preterm.Pretype::Ptycon("bool", @list.List([]))
+    let head_pty = arg_ptys.rev_fold(init=bool_pty, (acc, pty) => {
+      @preterm.Pretype::Ptycon("fun", @list.List([pty, acc]))
+    })
+    let spine_env = aliased_env.prepend((spine_head_name, head_pty))
+    let mut spine : @preterm.Preterm = @preterm.Preterm::Varp(
+      spine_head_name, head_pty,
+    )
+    for arg in arg_ptms {
+      spine = @preterm.Preterm::Combp(spine, arg)
+    }
+    let elaborated = @preterm.term_of_preterm(
+      @preterm.retypecheck(spine_env, spine),
+    )
+    let reversed : Array[@kernel.Term] = []
+    let mut cur = elaborated
+    for _ in 0..<items.length() {
+      match cur {
+        Comb(f, x) => {
+          reversed.push(unalias_binders(x))
+          cur = f
+        }
+        _ => raise Failure("term syntax: malformed joint elaboration spine")
+      }
+    }
+    reversed.rev_in_place()
+    reversed
+  }
+  if fixed_resolution.val {
+    with_fixed_interface(go)
+  } else {
+    go()
+  }
+}
