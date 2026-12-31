@@ -91,7 +91,17 @@ fn collect_catalog(
     let (file, src, is_primary) = entry
     let (impls, reports) = @parser.parse_string(src, name=file)
     if !reports.is_empty() {
-      fail_lift(file, "MoonBit parse error in `\{file}`")
+      let limit = 5
+      let lines = []
+      for report in reports[:reports.length().min(limit)] {
+        let start = report.loc.start
+        let loc = fmt_loc(file, start.lnum, start.column())
+        lines.push("\{loc}: MoonBit parse error: \{report.msg}")
+      }
+      if reports.length() > limit {
+        lines.push("... and \{reports.length() - limit} more")
+      }
+      raise LiftError(lines.join("\n"))
     }
     for item in impls {
       match item {

@@ -192,6 +192,43 @@ test "mp_at instantiates monomorphic and polymorphic theorems jointly in goal co
 }
 
 ///|
+test "inst_thm distinguishes a bad argument from an unresolved shared type" {
+  ensure_theories()
+  try
+    @quote.inst_thm(@arith.thm("ADD_SYM"), [@quote.q("17"), @quote.q("true")])
+  catch {
+    Failure(msg) => {
+      assert_true(msg.contains("quote_test.mbt"))
+      assert_true(msg.contains("item #2: typechecking error"))
+      assert_true(msg.has_suffix("(in `true`)"))
+      assert_false(msg.contains("`17`"))
+    }
+    e => raise e
+  } noraise {
+    _ => fail("expected a Num argument")
+  }
+  try
+    @quote.inst_thm(@lists.thm("LENGTH_APPEND"), [
+      @quote.q("NIL"),
+      @quote.q("APPEND(NIL, NIL)"),
+    ])
+  catch {
+    Failure(msg) => {
+      assert_true(msg.contains("across 2 quotes"))
+      assert_true(msg.contains("cannot infer type"))
+      assert_true(msg.contains("item #1 at ") && msg.contains("`NIL`"))
+      assert_true(
+        msg.contains("item #2 at ") && msg.contains("`APPEND(NIL, NIL)`"),
+      )
+      assert_false(msg.contains("quote_spine"))
+    }
+    e => raise e
+  } noraise {
+    _ => fail("expected an unsolved list element type")
+  }
+}
+
+///|
 test "inst_thm rejects excess arguments with clear location diagnostic" {
   ensure_theories()
   let err = try {
@@ -210,6 +247,8 @@ test "inst_thm rejects excess arguments with clear location diagnostic" {
   assert_true(
     err is Some(msg) &&
     msg.contains("quote_test.mbt") &&
+    msg.contains("item #3: ") &&
+    msg.has_suffix("(in `2`)") &&
     msg.contains("leading universal quantifier"),
   )
 }

@@ -28,19 +28,19 @@ fn load_lifted() -> LiftedTheory raise {
   let defs : Map[String, @kernel.Thm] = Map([])
   // Lifted from library/tests/lift/source_models_wbtest.mbt:9:6: EncodeMode
   {
-    let (ith, rth) = @ind_types.define_type_raw(@list.List([(@kernel.mk_vartype("lifted_encode_mode"), @list.List([("lifted_encode_mode_Store", @list.List([])), ("lifted_encode_mode_Fast", @list.List([])), ("lifted_encode_mode_Standard", @list.List([]))]))]))
+    let (ith, rth) = @ind_types.define_type_spec(@list.List([(@kernel.mk_vartype("lifted_encode_mode"), @list.List([("lifted_encode_mode_Store", @list.List([])), ("lifted_encode_mode_Fast", @list.List([])), ("lifted_encode_mode_Standard", @list.List([]))]))]))
     induct["lifted_encode_mode"] = ith
     recursion["lifted_encode_mode"] = rth
   }
   // Lifted from library/tests/lift/source_models_wbtest.mbt:83:6: Tree
   {
-    let (ith, rth) = @ind_types.define_type_raw(@list.List([(@kernel.mk_vartype("lifted_tree"), @list.List([("lifted_tree_Leaf", @list.List([lift_word_ty(32)])), ("lifted_tree_Node", @list.List([@kernel.mk_vartype("lifted_tree"), @kernel.mk_vartype("lifted_tree")]))]))]))
+    let (ith, rth) = @ind_types.define_type_spec(@list.List([(@kernel.mk_vartype("lifted_tree"), @list.List([("lifted_tree_Leaf", @list.List([lift_word_ty(32)])), ("lifted_tree_Node", @list.List([@kernel.mk_vartype("lifted_tree"), @kernel.mk_vartype("lifted_tree")]))]))]))
     induct["lifted_tree"] = ith
     recursion["lifted_tree"] = rth
   }
   // Lifted from library/tests/lift/source_models_wbtest.mbt:99:8: Pair
   {
-    let (ith, rth) = @ind_types.define_type_raw(@list.List([(@kernel.mk_vartype("lifted_pair"), @list.List([("lifted_pair_Mk", @list.List([lift_word_ty(32), lift_word_ty(32)]))]))]))
+    let (ith, rth) = @ind_types.define_type_spec(@list.List([(@kernel.mk_vartype("lifted_pair"), @list.List([("lifted_pair_Mk", @list.List([lift_word_ty(32), lift_word_ty(32)]))]))]))
     induct["lifted_pair"] = ith
     recursion["lifted_pair"] = rth
     {

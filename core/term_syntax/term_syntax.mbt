@@ -678,17 +678,16 @@ pub fn parse_terms_in_context(
       for n in ambiguous {
         item_bound = item_bound.prepend((n, make_item_alias(idx, n)))
       }
-      let raw_ptm = parse_preterm_under(s, item_bound) catch {
+      let ptm = isolate_item_free_vars(
+        parse_preterm_under(s, item_bound),
+        idx,
+        shared_env_names,
+        @list.List([]),
+      ) catch {
         Failure(msg) =>
           raise Failure("item #\{idx + 1}: " + clean_internal_names(msg))
         e => raise e
       }
-      let ptm = isolate_item_free_vars(
-        raw_ptm,
-        idx,
-        shared_env_names,
-        @list.List([]),
-      )
       let pty = match ty_opt {
         Some(ty) => ty
         None => @preterm.new_type_var()
@@ -707,21 +706,44 @@ pub fn parse_terms_in_context(
     for arg in arg_ptms {
       spine = @preterm.Preterm::Combp(spine, arg)
     }
-    let elaborated = @preterm.term_of_preterm(
-      @preterm.retypecheck(spine_env, spine),
-    ) catch {
-      Failure(msg) => raise Failure(clean_internal_names(msg))
+    let solved = @preterm.retypecheck(spine_env, spine) catch {
+      Failure(msg) => {
+        // Only blame a particular argument if its own constraints fail.
+        // Don't translate it here: another argument may supply a missing type.
+        for idx, arg in arg_ptms {
+          ignore(@preterm.retypecheck(aliased_env, arg)) catch {
+            Failure(detail) =>
+              raise Failure("item #\{idx + 1}: " + clean_internal_names(detail))
+            e => raise e
+          }
+        }
+        raise Failure(clean_internal_names(msg))
+      }
       e => raise e
     }
+    // Translate the jointly solved arguments separately. This keeps the
+    // synthetic head out of type-invention errors and identifies every
+    // argument still missing a type, even when several share that type.
     let reversed : Array[@kernel.Term] = []
-    let mut cur = elaborated
-    for _ in 0..<items.length() {
-      match cur {
-        Comb(f, x) => {
-          reversed.push(unalias_binders(x))
-          cur = f
-        }
-        _ => raise Failure("term syntax: malformed joint elaboration spine")
+    let errors : Array[String] = []
+    let mut cur = solved
+    for i in (items.length() - 1)>=..0 {
+      guard cur is Combp(f, x) else {
+        raise Failure("term syntax: malformed joint elaboration spine")
+      }
+      reversed.push(unalias_binders(@preterm.term_of_preterm(x))) catch {
+        Failure(msg) =>
+          errors.push("item #\{i + 1}: " + clean_internal_names(msg))
+        e => raise e
+      }
+      cur = f
+    }
+    match errors {
+      [] => ()
+      [error] => raise Failure(error)
+      _ => {
+        errors.rev_in_place()
+        raise Failure("multiple items failed: " + errors.join("; "))
       }
     }
     reversed.rev_in_place()
