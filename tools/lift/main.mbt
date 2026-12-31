@@ -70,6 +70,150 @@ async fn write_file_atomic(out_p : String, content : String) -> Unit {
 }
 
 ///|
+fn compare_lex(a : String, b : String) -> Int32 {
+  let ac = a.to_array()
+  let bc = b.to_array()
+  let n = ac.length().min(bc.length())
+  for i in 0..<n {
+    let diff = ac[i].to_int() - bc[i].to_int()
+    if diff != 0 {
+      return diff
+    }
+  }
+  ac.length() - bc.length()
+}
+
+///|
+fn strip_trailing_slashes(p : String) -> String {
+  let cs = p.to_array()
+  let mut end = cs.length()
+  while end > 1 && cs[end - 1] == '/' {
+    end -= 1
+  }
+  String::from_array(cs[:end])
+}
+
+///|
+fn join_path(dir : String, name : String) -> String {
+  let clean = strip_trailing_slashes(dir)
+  if clean == "/" {
+    "/" + name
+  } else if clean == "." {
+    name
+  } else {
+    clean + "/" + name
+  }
+}
+
+///|
+async fn expand_input_paths(
+  raw_inputs : Array[String],
+  out_path : String?,
+  source_root_real : String?,
+) -> Array[(String, String, String)] raise LiftError {
+  let out_info : (String, String, Bool)? = match out_path {
+    Some(out_p) => {
+      let out_real = canonical_target_path(out_p) catch {
+        err => raise LiftError("cannot resolve output path `\{out_p}`: \{err}")
+      }
+      let out_exists = @fs.exists(out_p) catch {
+        err => raise LiftError("cannot check output path `\{out_p}`: \{err}")
+      }
+      Some((out_p, out_real, out_exists))
+    }
+    None => None
+  }
+  async fn collides_with_out(
+    p : String,
+    real_p : String,
+  ) -> Bool raise LiftError {
+    match out_info {
+      Some((out_p, out_real, out_exists)) =>
+        if out_real == real_p {
+          true
+        } else if out_exists {
+          is_same_inode(out_p, p) catch {
+            err =>
+              raise LiftError(
+                "cannot compare output path `\{out_p}` with `\{p}`: \{err}",
+              )
+          }
+        } else {
+          false
+        }
+      None => false
+    }
+  }
+  let expanded : Array[(String, String, String)] = []
+  let seen_reals : Map[String, Bool] = Map([])
+  for in_p in raw_inputs {
+    let kind = @fs.kind(in_p) catch {
+      err => raise LiftError("cannot access input path `\{in_p}`: \{err}")
+    }
+    match kind {
+      Directory => {
+        let entries = @fs.readdir(in_p) catch {
+          err =>
+            raise LiftError("cannot read input directory `\{in_p}`: \{err}")
+        }
+        entries.sort_by(compare_lex)
+        let mut added = 0
+        for name in entries {
+          if !name.has_suffix(".mbt") ||
+            name.has_suffix("_test.mbt") ||
+            name.has_suffix("_wbtest.mbt") {
+            continue
+          }
+          if is_target_specific_mbt(name) {
+            raise LiftError(
+              "target-specific file `\{join_path(in_p, name)}` in directory `\{in_p}` is not supported in v1 HOL lifting",
+            )
+          }
+          let child_p = join_path(in_p, name)
+          let child_real = @fs.realpath(child_p) catch {
+            err =>
+              raise LiftError("cannot resolve input file `\{child_p}`: \{err}")
+          }
+          if collides_with_out(child_p, child_real) {
+            continue
+          }
+          added += 1
+          if !seen_reals.contains(child_real) {
+            seen_reals[child_real] = true
+            let label = normalize_source_label(
+              child_p, child_real, source_root_real,
+            )
+            expanded.push((child_p, child_real, label))
+          }
+        }
+        if added == 0 {
+          raise LiftError(
+            "no non-test `.mbt` files found in directory `\{in_p}`",
+          )
+        }
+      }
+      _ => {
+        let real_p = @fs.realpath(in_p) catch {
+          err => raise LiftError("cannot resolve input file `\{in_p}`: \{err}")
+        }
+        if collides_with_out(in_p, real_p) {
+          let out_p = out_path.unwrap()
+          raise LiftError(
+            "output path `\{out_p}` collides with input file `\{in_p}`",
+          )
+        }
+        if !seen_reals.contains(real_p) {
+          seen_reals[real_p] = true
+          let label = normalize_source_label(in_p, real_p, source_root_real)
+          expanded.push((in_p, real_p, label))
+        }
+      }
+    }
+  }
+  expanded
+}
+
+///|
 fn normalize_source_label(
   passed : String,
   real_path : String,
@@ -118,7 +262,7 @@ fn parse_cli(argv : Array[String]) -> CliArgs {
   for arg in iter {
     if arg == "-h" || arg == "--help" {
       println(
-        "usage: moon run tools/lift -- [--prefix <p>] [--rename mbt=hol]... [--select <name>... | --all] [--mode standalone|certimoon] [--private] [--source-root <dir>] [--check] [-o <out.mbt>] <file.mbt>...",
+        "usage: moon run tools/lift -- [--prefix <p>] [--rename mbt=hol]... [--select <name>... | --all] [--mode standalone|certimoon] [--private] [--source-root <dir>] [--check] [-o <out.mbt>] <file.mbt|dir>...",
       )
       @env.exit(0)
     } else if arg == "--prefix" && iter.next() is Some(p) {
@@ -164,7 +308,7 @@ fn parse_cli(argv : Array[String]) -> CliArgs {
     }
   }
   if files.is_empty() {
-    println("error: at least one input .mbt file is required")
+    println("error: at least one input .mbt file or directory is required")
     @env.exit(2)
   }
   if select_all && !selected.is_empty() {
@@ -196,23 +340,11 @@ async fn main {
     Some(r) => Some(@fs.realpath(r))
     None => None
   }
-  let in_reals : Array[(String, String, String)] = []
-  for in_p in args.files {
-    let real_p = @fs.realpath(in_p)
-    let label = normalize_source_label(in_p, real_p, source_root_real)
-    in_reals.push((in_p, real_p, label))
-  }
-  if args.out_path is Some(out_p) {
-    let out_real = canonical_target_path(out_p)
-    let out_exists = @fs.exists(out_p)
-    for triple in in_reals {
-      let (in_p, in_real, _) = triple
-      if out_real == in_real || (out_exists && is_same_inode(out_p, in_p)) {
-        println(
-          "lift error: output path `\{out_p}` collides with input file `\{in_p}`",
-        )
-        @env.exit(1)
-      }
+  let in_reals = expand_input_paths(args.files, args.out_path, source_root_real) catch {
+    LiftError(msg) => {
+      println("lift error: \{msg}")
+      @env.exit(1)
+      []
     }
   }
   let inputs : Array[(String, String)] = []
@@ -310,7 +442,8 @@ async fn main {
     }
     // Scan sibling `.mbt` files ONLY inside a real MoonBit package directory!
     if has_moon_pkg || has_moon_pkg_json {
-      let entries = @fs.readdir(dir, sort=true)
+      let entries = @fs.readdir(dir)
+      entries.sort_by(compare_lex)
       for name in entries {
         if !name.has_suffix(".mbt") || name.has_suffix("_test.mbt") {
           continue
