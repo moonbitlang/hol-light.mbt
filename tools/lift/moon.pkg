@@ -9,6 +9,10 @@ import {
   "moonbitlang/parser/syntax",
 }
 
+import {
+  "moonbitlang/core/async",
+} for "wbtest"
+
 pkgtype(kind: "executable")
 
 // `moonbitlang/core/async/fs` is implemented for native and wasm backends only.
