@@ -1102,7 +1102,7 @@ fn collect_expr_refs(
       collect_pat_binders(pattern, inner)
       collect_expr_refs(body, inner, out)
     }
-    Tuple(exprs~, ..) =>
+    Tuple(exprs~, ..) | Array(exprs~, ..) =>
       for x in exprs {
         collect_expr_refs(x, bound, out)
       }
@@ -2432,6 +2432,38 @@ fn lift_expr(
         loc.start.lnum,
         loc.start.cnum - loc.start.bol + 1,
       )
+      // The public constructor takes an array view. Accept only a literal,
+      // so the lifted list cannot depend on mutable storage or iterator state.
+      if func
+        is Constr(
+          constr={ extra_info: Package("list"), name: { name: "List", .. }, .. },
+          ..
+        ) {
+        require_pkg_binding(
+          env.file_imports,
+          file,
+          "list",
+          "moonbitlang/core/list",
+          sloc,
+        )
+        guard args.to_array()
+          is [{ kind: Positional, value: Array(exprs~, is_iter=false, ..), }] else {
+          fail_lift(sloc, "`@list.List` requires one array literal")
+          return BoolLit(false)
+        }
+        guard expected is Some(List(et)) else {
+          fail_lift(sloc, "`@list.List` requires an expected list type")
+          return BoolLit(false)
+        }
+        let items = exprs.map(x => {
+          check_expr(x, file, env, alloc, locals, et, rec_spec, sloc)
+        })
+        let mut result = CtorApp("NIL", [], List(et))
+        for x in items.rev() {
+          result = CtorApp("CONS", [x, result], List(et))
+        }
+        return result
+      }
       // Constructor application (explicit qualifier -> expected type -> package ownership -> built-in)
       if func is Constr(constr~, ..) {
         let cname = constr.name.name
@@ -2544,6 +2576,27 @@ fn lift_expr(
               sloc, "labelled/optional arguments are not supported in v1 HOL lifting",
             )
         }
+      }
+      if func is Ident(id={ name: Dot(pkg="list", id="cons"), .. }, ..) {
+        require_pkg_binding(
+          env.file_imports,
+          file,
+          "list",
+          "moonbitlang/core/list",
+          sloc,
+        )
+        guard raw_args is [head, tail] else {
+          fail_lift(sloc, "`@list.cons` expects a head and a tail")
+          return BoolLit(false)
+        }
+        let hint = match expected {
+          Some(List(et)) => Some(et)
+          _ => None
+        }
+        let h = lift_expr(head, file, env, alloc, locals, hint, rec_spec)
+        let ty = List(expr_type(h))
+        let t = check_expr(tail, file, env, alloc, locals, ty, rec_spec, sloc)
+        return CtorApp("CONS", [h, t], ty)
       }
       // Explicit qualified HOL model primitives (`@hol_model.<prim>`) — verified against `moon.pkg`!
       if func is Ident(id={ name: Dot(pkg="hol_model", id=fname), .. }, ..) {
@@ -3615,6 +3668,9 @@ fn lift_inputs(
                 }
               }
             }
+            // Match arms become separately quantified equations. Share the
+            // reserved head/parameter names, but not sibling arm binders.
+            let arm_alloc = { ..alloc, used_names: alloc.used_names.copy() }
             let binders : Array[(Int32, String, LType)] = []
             let subterm_ids : Array[Int32] = []
             let arm_locals = locals.copy()
@@ -3631,7 +3687,7 @@ fn lift_inputs(
                     )
                   }
                   arm_pat_names[b.name] = true
-                  let (vid, hname) = alloc.fresh(b.name)
+                  let (vid, hname) = arm_alloc.fresh(b.name)
                   binders.push((vid, hname, bty))
                   arm_locals[b.name] = BoundVar(vid, hname, bty)
                   reconstructed_args.push(Var(vid, hname, bty))
@@ -3640,7 +3696,7 @@ fn lift_inputs(
                   }
                 }
                 Any(_) => {
-                  let (vid, hname) = alloc.fresh("wild")
+                  let (vid, hname) = arm_alloc.fresh("wild")
                   binders.push((vid, hname, bty))
                   reconstructed_args.push(Var(vid, hname, bty))
                 }
@@ -3660,12 +3716,13 @@ fn lift_inputs(
               c.body,
               file,
               base_env,
-              alloc,
+              arm_alloc,
               arm_locals,
               rty,
               Some({ fn_mbt: fname, param_idx: match_pidx, subterm_ids, }),
               msloc,
             )
+            alloc.next_id = arm_alloc.next_id
             // P1-1 & Fix #9: Verify RHS free-variable and strict RecHead invariants!
             let allowed_ids : Array[Int32] = []
             for pi, p in params {
@@ -4841,6 +4898,81 @@ test "Round-2 & Round-3 fixes: byte shifts, user list_reverse, head reservation,
 }
 
 ///|
+test "separate clauses reuse pattern names without capturing parameters" {
+  let src =
+    #|pub(all) enum Choice { Left(Bool, Bool); Right(Bool, Bool) }
+    #|pub fn choose(x : Choice, flag : Bool) -> Bool {
+    #|  match x {
+    #|    Left(id, flag) => id && flag
+    #|    Right(id, flag) => id || flag
+    #|  }
+    #|}
+  let m = lift_inputs([("scope.mbt", src)], "", [], Map([])) catch {
+    LiftError(msg) => fail(msg)
+  }
+  guard m.values[0] is FnDecl({ body: MatchOnParam(_, _, arms), .. }) else {
+    fail("expected constructor clauses")
+  }
+  for arm in arms {
+    assert_eq(arm.binders[0].1, "id")
+    assert_eq(arm.binders[1].1, "flag_1")
+  }
+  assert_true(arms[0].binders[0].0 != arms[1].binders[0].0)
+}
+
+///|
+test "public core/list construction preserves literal order and selected dependencies" {
+  let src =
+    #|pub fn head() -> Bool { true }
+    #|pub fn bits(x : Bool) -> @list.List[Bool] {
+    #|  @list.cons(x, @list.List([head(),false]))
+    #|}
+    #|pub fn empty() -> @list.List[Bool] { @list.List([]) }
+  let m = lift_inputs(
+    [("bits.mbt", src)],
+    "",
+    ["bits", "empty"],
+    Map([]),
+    file_imports=Map([("bits.mbt", Map([("list", "moonbitlang/core/list")]))]),
+  ) catch {
+    LiftError(msg) => fail(msg)
+  }
+  assert_eq(m.values.length(), 3)
+  guard m.values[1]
+    is FnDecl(
+      {
+        body: Direct(
+          CtorApp(
+            "CONS",
+            [
+              Var(_, "x", Bool),
+              CtorApp(
+                "CONS",
+                [
+                  Apply(ConstRef("head", _), [], _),
+                  CtorApp(
+                    "CONS",
+                    [BoolLit(false), CtorApp("NIL", [], List(Bool))],
+                    _,
+                  ),
+                ],
+                _,
+              ),
+            ],
+            _,
+          ),
+        ),
+        ..
+      },
+    ) else {
+    fail("unexpected list expression")
+  }
+  assert_true(
+    m.values[2] is FnDecl({ body: Direct(CtorApp("NIL", [], List(Bool))), .. }),
+  )
+}
+
+///|
 test "adversarial rejections: all P0/P1 hazards fail loudly" {
   let std_imp : Map[String, Map[String, String]] = Map([
     (
@@ -4873,6 +5005,21 @@ test "adversarial rejections: all P0/P1 hazards fail loudly" {
   fn expect_err(src : String, needle : String) -> Unit raise {
     expect_err_with_imps(src, needle, std_imp)
   }
+  expect_err("fn f() -> @list.List[Bool] { @list.List([1]) }", "type mismatch")
+  expect_err(
+    "fn f() -> @list.List[Bool] { @list.cons(true, false) }", "type mismatch",
+  )
+  expect_err(
+    "fn f() -> @list.List[Bool] { @list.List([true, ..[]]) }", "array literal",
+  )
+  expect_err(
+    "fn f() -> @list.List[Bool] { @list.cons(true) }", "head and a tail",
+  )
+  expect_err_with_imps(
+    "fn f() -> Bool { @list.cons(true, false) }",
+    "moonbitlang/core/list",
+    Map([("bad.mbt", Map([("list", "other/list")]))]),
+  )
   // R6 P0-1: `#alias(List)` and `#alias(BigInt)` on user enums are rejected instead of falling back to built-ins!
   expect_err(
     "#alias(List)\npub(all) enum E { More(Int32, E); Empty }\npub impl Eq for E with fn equal(_x, _y) { true }\npub fn f() -> Bool { List::More(1, List::Empty) == List::More(2, List::Empty) }",
