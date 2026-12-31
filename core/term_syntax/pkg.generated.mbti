@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/term_syntax"
 
 import {
@@ -19,6 +19,8 @@ pub fn parse_record_definition(String) -> (String, @list.List[(String, @hol_ligh
 pub fn parse_term(String) -> @hol_light_kernel.Term raise
 
 pub fn parse_term_in_context(@list.List[(String, @preterm.Pretype)], String, ty? : @preterm.Pretype) -> @hol_light_kernel.Term raise
+
+pub fn parse_terms_in_context(@list.List[(String, @preterm.Pretype)], Array[(String, @preterm.Pretype?)], ambiguous? : @list.List[String]) -> Array[@hol_light_kernel.Term] raise
 
 pub fn parse_type(String) -> @hol_light_kernel.HolType raise
 

@@ -38,6 +38,7 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "${{ matrix.moonbit }}"
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+          "$HOME/.moon/bin/moon" update
 
       - name: Toolchain
         run: moon version --all
@@ -48,11 +49,11 @@ jobs:
       - name: Check every package
         run: moon check --deny-warn -j 4
 
-      - name: Check formatting (kernel/, core/, and tools/*.mbtx)
+      - name: Check formatting (kernel/, core/, and tools/)
         if: matrix.moonbit == 'latest'
         run: |
           find kernel core \( -name moon.pkg -o -name moon.pkg.json \) -exec dirname {} \; | sort | xargs moon fmt --check
-          moon fmt --check tools/test.mbtx tools/gen_interface.mbtx
+          moon fmt --check tools/test.mbtx tools/gen_interface.mbtx tools/lift
 
       - name: Kernel encapsulation probes
         run: sh tools/check_kernel_encapsulation.sh
@@ -63,10 +64,13 @@ jobs:
           moon check --deny-warn tools/gen_interface.mbtx
           moon test --target native tools/test.mbtx
           moon test --target native tools/gen_interface.mbtx
+          moon test --target native tools/lift
+          moon run tools/lift -- --prefix lifted_ --private --check -o library/tests/lift/lifted_generated_wbtest.mbt library/tests/lift/source_models_wbtest.mbt
 
       - name: Core tier
         run: |
           moon run tools/test.mbtx -- core --build-jobs 4 -j 4
+          moon test --target wasm-gc library/tests/lift
 
   theory-interfaces:
     name: theory interfaces (checked-in interface.mbt, wasm & native)
@@ -80,6 +84,7 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- latest
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+          "$HOME/.moon/bin/moon" update
 
       - name: Verify fast_load from checked-in interface.mbt on native
         run: |

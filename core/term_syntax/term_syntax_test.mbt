@@ -437,3 +437,20 @@ test "a name that is a MoonBit keyword is written between backticks" {
     @list.List([(move_ty, @list.List([("Mk", @list.List([move_ty]))]))]),
   )
 }
+
+///|
+test "parse_terms_in_context shares unification variables across items" {
+  let num_pty = @preterm.pretype_of_type(@term_syntax.parse_type("Num"))
+  let shared = @preterm.new_type_var()
+  let list_shared = @preterm.Pretype::Ptycon("list", @list.List([shared]))
+  let env = @list.List([("n", num_pty)])
+  let tms = @term_syntax.parse_terms_in_context(env, [
+    ("NIL", Some(list_shared)),
+    ("[n]", Some(list_shared)),
+  ])
+  assert_eq(tms.length(), 2)
+  assert_true(
+    @basics.aconv(tms[0], @term_syntax.parse_term("(NIL : List[Num])")),
+  )
+  assert_true(@basics.aconv(tms[1], @term_syntax.parse_term("[(n : Num)]")))
+}

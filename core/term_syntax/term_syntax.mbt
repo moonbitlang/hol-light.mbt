@@ -349,6 +349,31 @@ fn unalias_preterm(t : @preterm.Preterm) -> @preterm.Preterm {
 let binder_alias = "\u{1}"
 
 ///|
+let item_alias_sep = "\u{3}"
+
+///|
+fn make_item_alias(idx : Int32, name : String) -> String {
+  binder_alias + item_alias_sep + idx.to_string() + item_alias_sep + name
+}
+
+///|
+fn unalias_name(n : String) -> String? {
+  if !n.has_prefix(binder_alias) {
+    return None
+  }
+  let rest = n[binder_alias.length():].to_owned()
+  if rest.has_prefix(item_alias_sep) {
+    let after_first = rest[item_alias_sep.length():].to_owned()
+    match after_first.find(item_alias_sep) {
+      Some(idx) => Some(after_first[idx + item_alias_sep.length():].to_owned())
+      None => Some(rest)
+    }
+  } else {
+    Some(rest)
+  }
+}
+
+///|
 /// `t` with the variables elaborated under `binder_alias` named back. A
 /// binder's occurrences are named back by substitution (vsubst), which
 /// renames a binder in its scope that would capture them: one elaboration
@@ -357,17 +382,24 @@ let binder_alias = "\u{1}"
 /// (the syntax reads such a free name as the constant).
 fn unalias_binders(t : @kernel.Term) -> @kernel.Term raise {
   match t {
-    Var(n, ty) if n.has_prefix(binder_alias) =>
-      @kernel.mk_var(n[binder_alias.length():].to_owned(), ty)
-    Var(_, _) | Const(_, _) => t
+    Var(n, ty) =>
+      match unalias_name(n) {
+        Some(real) => @kernel.mk_var(real, ty)
+        None => t
+      }
+    Const(_, _) => t
     Comb(f, x) => @kernel.mk_comb(unalias_binders(f), unalias_binders(x))
-    Abs(Var(n, ty) as v, b) if n.has_prefix(binder_alias) => {
-      let real = @kernel.mk_var(n[binder_alias.length():].to_owned(), ty)
-      @kernel.mk_abs(
-        real,
-        unalias_binders(@kernel.vsubst(@list.List([(real, v)]), b)),
-      )
-    }
+    Abs(Var(n, ty) as v, b) =>
+      match unalias_name(n) {
+        Some(real_name) => {
+          let real = @kernel.mk_var(real_name, ty)
+          @kernel.mk_abs(
+            real,
+            unalias_binders(@kernel.vsubst(@list.List([(real, v)]), b)),
+          )
+        }
+        None => @kernel.mk_abs(unalias_binders(v), unalias_binders(b))
+      }
     Abs(v, b) => @kernel.mk_abs(unalias_binders(v), unalias_binders(b))
   }
 }
@@ -494,29 +526,205 @@ pub fn parse_record_definition(
 }
 
 ///|
+/// Rewrite free non-constant variables in `ptm` that are not bound locally and
+/// not in `shared_env_names` to an item-scoped alias so independent items in
+/// `parse_terms_in_context` do not accidentally unify unrelated free names.
+fn isolate_item_free_vars(
+  ptm : @preterm.Preterm,
+  idx : Int32,
+  shared_env_names : Array[String],
+  local_bound : @list.List[String],
+) -> @preterm.Preterm raise {
+  match ptm {
+    Varp(n, ty) =>
+      if n.has_prefix(binder_alias) ||
+        local_bound.contains(n) ||
+        shared_env_names.contains(n) ||
+        names_constant(n) ||
+        @printer.isnum(n) {
+        ptm
+      } else {
+        Varp(make_item_alias(idx, n), ty)
+      }
+    Constp(_, _) => ptm
+    Combp(f, x) =>
+      Combp(
+        isolate_item_free_vars(f, idx, shared_env_names, local_bound),
+        isolate_item_free_vars(x, idx, shared_env_names, local_bound),
+      )
+    Absp(v, b) => {
+      let mut inner = local_bound
+      if is_variable_binder(v) {
+        let bname = binder_name(v)
+        if !bname.is_empty() {
+          inner = inner.prepend(bname)
+        }
+      } else {
+        for pv in @preterm.pfrees(v) {
+          if pv is Varp(n, _) && !n.is_empty() {
+            inner = inner.prepend(n)
+          }
+        }
+      }
+      Absp(v, isolate_item_free_vars(b, idx, shared_env_names, inner))
+    }
+    Typing(x, ty) =>
+      Typing(isolate_item_free_vars(x, idx, shared_env_names, local_bound), ty)
+  }
+}
+
+///|
+/// Strip internal item/binder alias markers from elaborator error messages.
+fn clean_internal_names(msg : String) -> String {
+  let parts = msg.split(binder_alias).collect()
+  if parts.length() <= 1 {
+    return msg
+  }
+  let buf = StringBuilder()
+  buf.write_string(parts[0].to_owned())
+  for i in 1..<parts.length() {
+    let seg = parts[i].to_owned()
+    if seg.has_prefix(item_alias_sep) {
+      let after = seg[item_alias_sep.length():].to_owned()
+      match after.find(item_alias_sep) {
+        Some(pos) =>
+          buf.write_string(after[pos + item_alias_sep.length():].to_owned())
+        None => buf.write_string(seg)
+      }
+    } else {
+      buf.write_string(seg)
+    }
+  }
+  buf.to_string()
+}
+
+///|
 /// The term `s` denotes where the variables `env` names have the types it
 /// gives them, and of type `ty` when given: Library/q.ml reads its
 /// quotations so, in a goal's context. The context's variables are named
 /// as binders around `s` would be, so one named like a constant (`select`)
-/// means the variable. Not recorded as a quotation.
+/// means the variable.
 pub fn parse_term_in_context(
   env : @list.List[(String, @preterm.Pretype)],
   s : String,
   ty? : @preterm.Pretype,
 ) -> @kernel.Term raise {
-  let bound = env.map(p => (p.0, binder_rename(p.0)))
-  let env = env.map(p => (binder_rename(p.0), p.1))
   fn go() -> @kernel.Term raise {
+    let bound = env.map(p => (p.0, binder_rename(p.0)))
+    let aliased_env = env.map(p => (binder_rename(p.0), p.1))
     let ptm = parse_preterm_under(s, bound)
     let ptm = match ty {
       Some(ty) => @preterm.Preterm::Typing(ptm, ty)
       None => ptm
     }
-    unalias_binders(@preterm.term_of_preterm(@preterm.retypecheck(env, ptm)))
+    unalias_binders(
+      @preterm.term_of_preterm(@preterm.retypecheck(aliased_env, ptm)),
+    )
   }
   if fixed_resolution.val {
     with_fixed_interface(go)
   } else {
     go()
   }
+}
+
+///|
+/// Synthetic head name used only inside `parse_terms_in_context` to typecheck
+/// several terms jointly in one elaboration pass.
+let spine_head_name = "\u{2}quote_spine"
+
+///|
+/// Elaborate `items` (`(source, expected_pretype?)`) jointly in `env` under
+/// frozen fixed-resolution semantics, sharing unification variables across
+/// expected pretypes (for polymorphic theorem instantiation) while reserving
+/// `ambiguous` names as variables and isolating per-item free names.
+pub fn parse_terms_in_context(
+  env : @list.List[(String, @preterm.Pretype)],
+  items : Array[(String, @preterm.Pretype?)],
+  ambiguous~ : @list.List[String] = @list.List([]),
+) -> Array[@kernel.Term] raise {
+  if items.is_empty() {
+    return []
+  }
+  with_fixed_interface(() => {
+    if items.length() == 1 {
+      let (s, ty_opt) = items[0]
+      let mut bound = env.map(p => (p.0, binder_rename(p.0)))
+      for n in ambiguous {
+        bound = bound.prepend((n, binder_alias + n))
+      }
+      let aliased_env = env.map(p => (binder_rename(p.0), p.1))
+      let ptm = parse_preterm_under(s, bound)
+      let ptm = match ty_opt {
+        Some(ty) => @preterm.Preterm::Typing(ptm, ty)
+        None => ptm
+      }
+      let elaborated = @preterm.term_of_preterm(
+        @preterm.retypecheck(aliased_env, ptm),
+      ) catch {
+        Failure(msg) => raise Failure(clean_internal_names(msg))
+        e => raise e
+      }
+      return [unalias_binders(elaborated)]
+    }
+    let base_bound = env.map(p => (p.0, binder_rename(p.0)))
+    let aliased_env = env.map(p => (binder_rename(p.0), p.1))
+    let shared_env_names = aliased_env.map(p => p.0).to_array()
+    let arg_ptys : Array[@preterm.Pretype] = []
+    let arg_ptms : Array[@preterm.Preterm] = []
+    for idx, item in items {
+      let (s, ty_opt) = item
+      let mut item_bound = base_bound
+      for n in ambiguous {
+        item_bound = item_bound.prepend((n, make_item_alias(idx, n)))
+      }
+      let raw_ptm = parse_preterm_under(s, item_bound) catch {
+        Failure(msg) =>
+          raise Failure("item #\{idx + 1}: " + clean_internal_names(msg))
+        e => raise e
+      }
+      let ptm = isolate_item_free_vars(
+        raw_ptm,
+        idx,
+        shared_env_names,
+        @list.List([]),
+      )
+      let pty = match ty_opt {
+        Some(ty) => ty
+        None => @preterm.new_type_var()
+      }
+      arg_ptys.push(pty)
+      arg_ptms.push(@preterm.Preterm::Typing(ptm, pty))
+    }
+    let bool_pty = @preterm.Pretype::Ptycon("bool", @list.List([]))
+    let head_pty = arg_ptys.rev_fold(init=bool_pty, (acc, pty) => {
+      @preterm.Pretype::Ptycon("fun", @list.List([pty, acc]))
+    })
+    let spine_env = aliased_env.prepend((spine_head_name, head_pty))
+    let mut spine : @preterm.Preterm = @preterm.Preterm::Varp(
+      spine_head_name, head_pty,
+    )
+    for arg in arg_ptms {
+      spine = @preterm.Preterm::Combp(spine, arg)
+    }
+    let elaborated = @preterm.term_of_preterm(
+      @preterm.retypecheck(spine_env, spine),
+    ) catch {
+      Failure(msg) => raise Failure(clean_internal_names(msg))
+      e => raise e
+    }
+    let reversed : Array[@kernel.Term] = []
+    let mut cur = elaborated
+    for _ in 0..<items.length() {
+      match cur {
+        Comb(f, x) => {
+          reversed.push(unalias_binders(x))
+          cur = f
+        }
+        _ => raise Failure("term syntax: malformed joint elaboration spine")
+      }
+    }
+    reversed.rev_in_place()
+    reversed
+  })
 }

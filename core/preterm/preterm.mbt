@@ -678,7 +678,13 @@ fn type_of_pretype_base(ty : Pretype) -> (HolType, Bool) raise {
 
 ///|
 pub fn type_of_pretype(ty : Pretype) -> HolType raise {
-  type_of_pretype_base(ty).0
+  let (hty, translated) = type_of_pretype_base(ty)
+  if translated && type_invention_error.val {
+    raise Failure(
+      "typechecking error (cannot infer type): invented type variable",
+    )
+  }
+  hty
 }
 
 ///|
