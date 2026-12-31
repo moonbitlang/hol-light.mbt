@@ -1,12 +1,12 @@
 ///|
-let cached_theory : Ref[@lift.LiftedTheory?] = Ref::{ val: None, }
+let cached_theory : Ref[LiftedTheory?] = Ref::{ val: None, }
 
 ///|
-fn get_lifted() -> @lift.LiftedTheory raise {
+fn get_lifted() -> LiftedTheory raise {
   match cached_theory.val {
     Some(th) => th
     None => {
-      let th = @lift.load_lifted()
+      let th = load_lifted()
       cached_theory.val = Some(th)
       th
     }
@@ -50,9 +50,9 @@ test "lifted EncodeMode and stream_encode_state_bytes prove exact values with ze
   )
   assert_true(@basics.aconv(@kernel.concl(proved), goal))
   assert_true(@kernel.hyp(proved).is_empty())
-  assert_eq(@lift.stream_encode_state_bytes(Store), 98656)
-  assert_eq(@lift.stream_encode_state_bytes(Fast), 295264)
-  assert_eq(@lift.stream_encode_state_bytes(Standard), 459104)
+  assert_eq(stream_encode_state_bytes(Store), 98656)
+  assert_eq(stream_encode_state_bytes(Fast), 295264)
+  assert_eq(stream_encode_state_bytes(Standard), 459104)
   @testkit.check_axioms()
 }
 
@@ -102,7 +102,7 @@ test "lifted cl_order, signed negative shift, and unsigned literal comparison" {
   )
   let unfold_rules = @list.List([th.defs["lifted_cl_order"]])
   for x in samples {
-    let expected_mbt = @lift.cl_order(x)
+    let expected_mbt = cl_order(x)
     let lhs = @kernel.mk_comb(cl_const, i32_to_hol_word(x))
     let rhs = i32_to_hol_word(expected_mbt)
     let step1 = @simp.rewrite_conv(unfold_rules)(lhs)
@@ -131,7 +131,7 @@ test "lifted cl_order, signed negative shift, and unsigned literal comparison" {
     ),
   )
   for x in ([-1, -2, -100, -2147483648, 0, 17, 2147483647] : Array[Int32]) {
-    let expected_mbt = @lift.ashr1(x)
+    let expected_mbt = ashr1(x)
     let lhs = @kernel.mk_comb(ashr_const, i32_to_hol_word(x))
     let step1 = @simp.rewrite_conv(@list.List([th.defs["lifted_ashr1"]]))(lhs)
     let step2 = @equal.conv_rule(
@@ -147,7 +147,7 @@ test "lifted cl_order, signed negative shift, and unsigned literal comparison" {
   }
 
   // Unsigned comparison `0xFFFF_FFFFU < 1U` MUST evaluate to `false` (F), matching MoonBit!
-  assert_eq(@lift.ucmp_max_lt_one(), false)
+  assert_eq(ucmp_max_lt_one(), false)
   let ucmp_goal = @quote.elab_term(@quote.q("lifted_ucmp_max_lt_one == false"))
   let ucmp_thm = @tactics.prove(
     ucmp_goal,
@@ -162,7 +162,7 @@ test "lifted cl_order, signed negative shift, and unsigned literal comparison" {
   assert_true(@basics.aconv(@kernel.concl(ucmp_thm), ucmp_goal))
 
   // Byte shift semantics (Fix #1): `b'\xFF' >> 8 == b'\x00'` (32-bit promoted shift, NOT mod-8!)
-  assert_eq(@lift.byte_shr8(), b'\x00')
+  assert_eq(byte_shr8(), b'\x00')
   let bshr_goal = @quote.elab_term(@quote.q("lifted_byte_shr8 == word(0)"))
   let bshr_thm = @tactics.prove(
     bshr_goal,
@@ -189,7 +189,7 @@ test "lifted cl_order, signed negative shift, and unsigned literal comparison" {
   assert_true(@basics.aconv(@kernel.concl(bshr_thm), bshr_goal))
 
   // Byte left shift: `b'\x0F' << 4 == b'\xF0'`
-  assert_eq(@lift.byte_shl4(b'\x0F'), b'\xF0')
+  assert_eq(byte_shl4(b'\x0F'), b'\xF0')
   let bshl_goal = @quote.elab_term(
     @quote.q("lifted_byte_shl4(word(15)) == word(240)"),
   )
@@ -218,7 +218,7 @@ test "lifted cl_order, signed negative shift, and unsigned literal comparison" {
   assert_true(@basics.aconv(@kernel.concl(bshl_thm), bshl_goal))
 
   // Unified topological ordering across function + dependent constant (`inc_int` -> `answer_inc == 42`)
-  assert_eq(@lift.answer_inc, 42)
+  assert_eq(answer_inc, 42)
   let ans_goal = @quote.elab_term(@quote.q("lifted_answer_inc == word(42)"))
   let ans_thm = @tactics.prove(
     ans_goal,
@@ -252,6 +252,7 @@ test "lifted recursive Tree::mirror proves involutive and swaps asymmetric branc
       ]),
     ),
   )
+  assert_true(th.recursion.contains("lifted_tree"))
   assert_true(@basics.aconv(@kernel.concl(proved), goal))
   // Asymmetric single-step swap check (rules out identity function!)
   let asym_goal = @quote.elab_term(
@@ -264,10 +265,7 @@ test "lifted recursive Tree::mirror proves involutive and swaps asymmetric branc
     @simp.rewrite_tac(@list.List([th.defs["lifted_mirror"]])),
   )
   assert_true(@basics.aconv(@kernel.concl(asym_thm), asym_goal))
-  assert_eq(
-    @lift.mirror(Node(Leaf(1), Leaf(2))),
-    @lift.Tree::Node(Leaf(2), Leaf(1)),
-  )
+  assert_eq(mirror(Node(Leaf(1), Leaf(2))), Tree::Node(Leaf(2), Leaf(1)))
   @testkit.check_axioms()
 }
 
@@ -295,7 +293,7 @@ test "lifted immutable struct Pair and non-commutative diff_pair preserve field 
     ),
   )
   assert_true(@basics.aconv(@kernel.concl(proved), goal))
-  assert_eq(@lift.diff_pair({ a: 42, b: 10, }), 32)
+  assert_eq(diff_pair({ a: 42, b: 10, }), 32)
   @testkit.check_axioms()
 }
 
@@ -304,7 +302,7 @@ test "lifted Adler adler_chunk on List[Byte] + Nat matches live MoonBit executio
   let th = get_lifted()
   // Live MoonBit execution on b"ABC" = [65, 66, 67] starting from (1, 0):
   // step 65: a=66, b=66; step 66: a=132, b=198; step 67: a=199, b=397
-  let mbt_res = @lift.adler_chunk(
+  let mbt_res = adler_chunk(
     @list.List([b'A', b'B', b'C']),
     @hol_model.nat(1),
     @hol_model.nat(0),

@@ -6,25 +6,13 @@ fn ensure_theories() -> Unit {
 }
 
 ///|
-test "q and qty capture source, version, and callsite location" {
-  let tq = @quote.q("∀ n : Num, n + 0 == n")
-  assert_eq(tq.source(), "∀ n : Num, n + 0 == n")
-  assert_eq(tq.version(), @quote.SyntaxVersion::V1)
-  assert_true(tq.loc().to_string().contains("quote_test.mbt"))
-  let tyq = @quote.qty("List[Num]")
-  assert_eq(tyq.source(), "List[Num]")
-  assert_eq(tyq.version(), @quote.SyntaxVersion::V1)
-  assert_true(tyq.loc().to_string().contains("quote_test.mbt"))
-}
-
-///|
-test "elab_term closed and polymorphic policies" {
+test "elab_term closed and explicit polymorphic type_vars" {
   ensure_theories()
   let closed = @quote.elab_term(@quote.q("∀ n : Num, n + 0 == n"))
   assert_true(
     @basics.aconv(closed, @term_syntax.parse_term("∀ n : Num, n + 0 == n")),
   )
-  // Unexpected free variable (e.g. typo in constant name) is rejected under closed policy
+  // Unexpected free variable (e.g. typo in constant name) is rejected with callsite location
   let bad_fv = try {
     ignore(@quote.elab_term(@quote.q("∀ n : Num, unknown_fn(n) == n")))
     None
@@ -32,8 +20,12 @@ test "elab_term closed and polymorphic policies" {
     Failure(msg) => Some(msg)
     e => raise e
   }
-  assert_true(bad_fv is Some(msg) && msg.contains("unexpected free variable"))
-  // Unexpected type variable (e.g. typo `Nmu` for `Num`) is rejected under closed policy
+  assert_true(
+    bad_fv is Some(msg) &&
+    msg.contains("quote_test.mbt") &&
+    msg.contains("unexpected free variable"),
+  )
+  // Unexpected type variable (e.g. typo `Nmu` for `Num`) is rejected
   let bad_tv = try {
     ignore(@quote.elab_term(@quote.q("∀ x : Nmu, x == x")))
     None
@@ -45,7 +37,7 @@ test "elab_term closed and polymorphic policies" {
   // Explicitly declared polymorphic type variables succeed
   let poly = @quote.elab_term(
     @quote.q("∀ xs : List[A], APPEND(NIL, xs) == xs"),
-    policy=@quote.Policy::polymorphic(["A"]),
+    type_vars=["A"],
   )
   assert_true(
     @basics.aconv(
@@ -53,7 +45,7 @@ test "elab_term closed and polymorphic policies" {
       @term_syntax.parse_term("∀ xs : List[A], APPEND(NIL, xs) == xs"),
     ),
   )
-  // Invented type variable (`NIL` with no expected type) is rejected under closed policy
+  // Invented type variable (`NIL` with no expected type) is rejected
   let bad_inv = try {
     ignore(@quote.elab_term(@quote.q("NIL == NIL")))
     None
@@ -65,7 +57,7 @@ test "elab_term closed and polymorphic policies" {
 }
 
 ///|
-test "elab_type rejects unexpected type variables unless allowed" {
+test "elab_type rejects unexpected and invented type variables unless explicitly listed" {
   ensure_theories()
   let ty = @quote.elab_type(@quote.qty("List[Num]"))
   assert_eq(ty, @term_syntax.parse_type("List[Num]"))
@@ -76,12 +68,21 @@ test "elab_type rejects unexpected type variables unless allowed" {
     Failure(msg) => Some(msg)
     e => raise e
   }
-  assert_true(bad is Some(msg) && msg.contains("unexpected type variable"))
-  let ok_poly = @quote.elab_type(
-    @quote.qty("List[A]"),
-    policy=@quote.Policy::polymorphic(["A"]),
+  assert_true(
+    bad is Some(msg) &&
+    msg.contains("quote_test.mbt") &&
+    msg.contains("unexpected type variable"),
   )
+  let ok_poly = @quote.elab_type(@quote.qty("List[A]"), type_vars=["A"])
   assert_eq(ok_poly, @term_syntax.parse_type("List[A]"))
+  let bad_wild = try {
+    ignore(@quote.elab_type(@quote.qty("List[_]"), type_vars=["A"]))
+    None
+  } catch {
+    Failure(msg) => Some(msg)
+    e => raise e
+  }
+  assert_true(bad_wild is Some(msg) && msg.contains("invented type variable"))
 }
 
 ///|
@@ -92,7 +93,7 @@ test "ambiguous context variable rejects bare reference and accepts explicit ann
   let ctx = [@kernel.mk_var("x", num_ty), @kernel.mk_var("x", bool_ty)]
   // Bare `x` is ambiguous when both `x : Num` and `x : Bool` are in scope
   let bad = try {
-    ignore(@quote.elab_term_in_context(ctx, @quote.q("x")))
+    ignore(@quote.elab_term(@quote.q("x"), ctx~))
     None
   } catch {
     Failure(msg) => Some(msg)
@@ -100,15 +101,26 @@ test "ambiguous context variable rejects bare reference and accepts explicit ann
   }
   assert_true(bad is Some(msg) && msg.contains("ambiguous"))
   // Explicit annotation disambiguates cleanly
-  let ok = @quote.elab_term_in_context(ctx, @quote.q("(x : Num) + 1"))
+  let ok = @quote.elab_term(@quote.q("(x : Num) + 1"), ctx~)
   assert_true(@basics.aconv(ok, @term_syntax.parse_term("(x : Num) + 1")))
   // Expected type also disambiguates cleanly
-  let ok_expected = @quote.elab_term_in_context(
-    ctx,
-    @quote.q("x"),
-    expected_ty=bool_ty,
-  )
+  let ok_expected = @quote.elab_term(@quote.q("x"), ctx~, expected_ty=bool_ty)
   assert_eq(ok_expected, @kernel.mk_var("x", bool_ty))
+}
+
+///|
+test "elab_term_in_goal binds goal variables and ambient type variables" {
+  ensure_theories()
+  let list_a = @term_syntax.parse_type("List[A]")
+  let xs = @kernel.mk_var("xs", list_a)
+  let g : @tactics.Goal = (@list.List([]), @basics.mk_eq(xs, xs))
+  let t = @quote.elab_term_in_goal(g, @quote.q("APPEND(NIL, xs) == xs"))
+  assert_true(
+    @basics.aconv(
+      t,
+      @term_syntax.parse_term("APPEND(NIL, (xs : List[A])) == xs"),
+    ),
+  )
 }
 
 ///|
@@ -140,8 +152,6 @@ test "exists_l_tac and have_tac elaborate in goal context without redundant type
 ///|
 test "mp_at instantiates monomorphic and polymorphic theorems jointly in goal context" {
   ensure_theories()
-  // Polymorphic theorem: LENGTH_APPEND : ∀ l : List[A], ∀ m : List[A], LENGTH(APPEND(l, m)) == LENGTH(l) + LENGTH(m)
-  // Instantiating with `[q("NIL"), q("xs")]` where `xs : List[Num]` infers `NIL : List[Num]` jointly!
   let goal = @quote.elab_term(
     @quote.q(
       "∀ xs : List[Num], LENGTH(APPEND(NIL, xs)) == LENGTH((NIL : List[Num])) + LENGTH(xs)",
@@ -163,7 +173,6 @@ test "mp_at instantiates monomorphic and polymorphic theorems jointly in goal co
   assert_true(@basics.aconv(@kernel.concl(th), goal))
   assert_true(@kernel.hyp(th).is_empty())
 
-  // Monomorphic theorem: ADD_SYM : ∀ m : Num, ∀ n : Num, m + n == n + m
   let goal2 = @quote.elab_term(
     @quote.q("∀ a : Num, ∀ b : Num, a + b == b + a"),
   )
@@ -211,19 +220,11 @@ test "ambiguous variable named like constant T never silently resolves to global
   let num_ty = @term_syntax.parse_type("Num")
   let ctx = [@kernel.mk_var("T", @kernel.bool_ty), @kernel.mk_var("T", num_ty)]
   // `(T : Bool)` must elaborate to the variable `T : Bool`, NOT constant `T`!
-  let v = @quote.elab_term_in_context(ctx, @quote.q("(T : Bool)"))
+  let v = @quote.elab_term(@quote.q("(T : Bool)"), ctx~)
   assert_eq(v, @kernel.mk_var("T", @kernel.bool_ty))
   // Literal `true` still elaborates to global constant `T`
-  let c = @quote.elab_term_in_context(ctx, @quote.q("true"))
+  let c = @quote.elab_term(@quote.q("true"), ctx~)
   assert_eq(c, @kernel.mk_const("T", @list.List([])))
-  // Independent items in `elab_terms_in_context` can use distinct types for ambiguous `x`
-  let ctx2 = [@kernel.mk_var("x", num_ty), @kernel.mk_var("x", @kernel.bool_ty)]
-  let pair = @quote.elab_terms_in_context(ctx2, [
-    (@quote.q("(x : Num)"), None),
-    (@quote.q("(x : Bool)"), None),
-  ])
-  assert_eq(pair[0], @kernel.mk_var("x", num_ty))
-  assert_eq(pair[1], @kernel.mk_var("x", @kernel.bool_ty))
 }
 
 ///|
@@ -265,7 +266,6 @@ test "elab_def_eq accepts fresh head and rejects stray RHS variables, misspelled
     @quote.q("my_double((n : Num)) == n + n"),
   )
   assert_true(@basics.is_eq(ok))
-  // Reject stray free variable on RHS
   let bad_rhs = try {
     ignore(
       @quote.elab_def_eq("my_double", @quote.q("my_double((n : Num)) == n + m")),
@@ -276,7 +276,6 @@ test "elab_def_eq accepts fresh head and rejects stray RHS variables, misspelled
     e => raise e
   }
   assert_true(bad_rhs is Some(msg) && msg.contains("unexpected free variable"))
-  // Reject misspelled LHS head
   let bad_head = try {
     ignore(
       @quote.elab_def_eq("my_double", @quote.q("my_dobule((n : Num)) == n + n")),
@@ -287,7 +286,6 @@ test "elab_def_eq accepts fresh head and rejects stray RHS variables, misspelled
     e => raise e
   }
   assert_true(bad_head is Some(msg) && msg.contains("expected LHS head"))
-  // Reject outer quantified variable not bound on LHS
   let bad_q = try {
     ignore(
       @quote.elab_def_eq(
@@ -301,7 +299,6 @@ test "elab_def_eq accepts fresh head and rejects stray RHS variables, misspelled
     e => raise e
   }
   assert_true(bad_q is Some(msg) && msg.contains("does not appear in LHS"))
-  // Reject universally quantifying the definition head itself!
   let bad_qhead = try {
     ignore(
       @quote.elab_def_eq("fresh_n", @quote.q("∀ fresh_n : Num, fresh_n == 0")),
@@ -314,48 +311,4 @@ test "elab_def_eq accepts fresh head and rejects stray RHS variables, misspelled
   assert_true(
     bad_qhead is Some(msg) && msg.contains("must not be universally quantified"),
   )
-}
-
-///|
-test "joint elaboration preserves generalized tuple pattern binders" {
-  ensure_theories()
-  let res = @quote.elab_terms_in_context([], [
-    (@quote.q("∀ (a, b) : (Num, Num), a == b"), None),
-    (@quote.q("∀ (a, b) : (Bool, Bool), a == b"), None),
-  ])
-  assert_true(
-    @basics.aconv(
-      res[0],
-      @term_syntax.parse_term("∀ (a, b) : (Num, Num), a == b"),
-    ),
-  )
-  assert_true(
-    @basics.aconv(
-      res[1],
-      @term_syntax.parse_term("∀ (a, b) : (Bool, Bool), a == b"),
-    ),
-  )
-}
-
-///|
-test "elab_type enforces allow_type_invention even when allow_type_vars is true" {
-  ensure_theories()
-  let poly_no_invent : @quote.Policy = {
-    allow_free_vars: false,
-    allow_type_vars: true,
-    allow_type_invention: false,
-    allowed_type_vars: [],
-  }
-  // Explicit type variable A is allowed
-  let ok = @quote.elab_type(@quote.qty("List[A]"), policy=poly_no_invent)
-  assert_eq(ok, @term_syntax.parse_type("List[A]"))
-  // Wildcard `_` inventing `?n` MUST be rejected
-  let err = try {
-    ignore(@quote.elab_type(@quote.qty("List[_]"), policy=poly_no_invent))
-    None
-  } catch {
-    Failure(msg) => Some(msg)
-    e => raise e
-  }
-  assert_true(err is Some(msg) && msg.contains("invented type variable"))
 }

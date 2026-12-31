@@ -1,71 +1,11 @@
 // Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light_library/tests/lift"
 
-import {
-  "moonbitlang/core/debug",
-  "moonbitlang/core/list",
-  "moonbitlang/hol_light/hol_model",
-  "moonbitlang/hol_light_kernel",
-}
-
 // Values
-pub const STREAM_ENCODE_FAST_STATE_BYTES : Int32 = 295264
-
-pub const STREAM_ENCODE_STANDARD_STATE_BYTES : Int32 = 459104
-
-pub const STREAM_ENCODE_STORE_STATE_BYTES : Int32 = 98656
-
-pub fn adler_chunk(@list.List[Byte], @hol_model.Nat, @hol_model.Nat) -> (@hol_model.Nat, @hol_model.Nat)
-
-pub let answer_inc : Int32
-
-pub fn ashr1(Int32) -> Int32
-
-pub fn byte_shl4(Byte) -> Byte
-
-pub fn byte_shr8() -> Byte
-
-pub fn cl_order(Int32) -> Int32
-
-pub fn diff_pair(Pair) -> Int32
-
-pub fn inc_int(Int32) -> Int32
-
-pub fn load_lifted() -> LiftedTheory raise
-
-pub fn mirror(Tree) -> Tree
-
-pub fn stream_encode_state_bytes(EncodeMode) -> Int32
-
-pub fn ucmp_max_lt_one() -> Bool
 
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
-pub(all) enum EncodeMode {
-  Store
-  Fast
-  Standard
-}
-
-pub struct LiftedTheory {
-  induct : Map[String, @hol_light_kernel.Thm]
-  recursion : Map[String, @hol_light_kernel.Thm]
-  defs : Map[String, @hol_light_kernel.Thm]
-}
-
-#derive(Eq, @debug.Debug)
-pub(all) struct Pair {
-  a : Int32
-  b : Int32
-}
-
-#derive(Eq, @debug.Debug)
-pub(all) enum Tree {
-  Leaf(Int32)
-  Node(Tree, Tree)
-}
 
 // Type aliases
 

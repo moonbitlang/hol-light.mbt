@@ -1,28 +1,29 @@
 // Ordinary, executable MoonBit definitions lifted directly into HOL Light
-// definitions by `tools/lift.mbtx` (with zero HOL string parsing).
+// definitions by `tools/lift` (with zero HOL string parsing).
 //
 // `EncodeMode`, `stream_encode_state_bytes`, and `cl_order` are taken verbatim
 // from `certimoon/zlib.wasm`.
 
 ///|
 #derive(Eq, Debug)
-pub(all) enum EncodeMode {
+enum EncodeMode {
   Store
   Fast
   Standard
 }
 
 ///|
-pub const STREAM_ENCODE_STORE_STATE_BYTES : Int32 = 98656
+const STREAM_ENCODE_STORE_STATE_BYTES : Int32 = 98656
 
 ///|
-pub const STREAM_ENCODE_FAST_STATE_BYTES : Int32 = 295264
+const STREAM_ENCODE_FAST_STATE_BYTES : Int32 = 295264
 
 ///|
-pub const STREAM_ENCODE_STANDARD_STATE_BYTES : Int32 = 459104
+const STREAM_ENCODE_STANDARD_STATE_BYTES : Int32 = 459104
 
 ///|
-pub fn stream_encode_state_bytes(mode : EncodeMode) -> Int32 {
+#hol.spec
+fn stream_encode_state_bytes(mode : EncodeMode) -> Int32 {
   match mode {
     Store => STREAM_ENCODE_STORE_STATE_BYTES
     Fast => STREAM_ENCODE_FAST_STATE_BYTES
@@ -31,7 +32,8 @@ pub fn stream_encode_state_bytes(mode : EncodeMode) -> Int32 {
 }
 
 ///|
-pub fn cl_order(i : Int32) -> Int32 {
+#hol.spec
+fn cl_order(i : Int32) -> Int32 {
   if i < 3 {
     16 + i
   } else if i == 3 {
@@ -44,42 +46,48 @@ pub fn cl_order(i : Int32) -> Int32 {
 }
 
 ///|
-pub fn ashr1(x : Int32) -> Int32 {
+#hol.spec
+fn ashr1(x : Int32) -> Int32 {
   x >> 1
 }
 
 ///|
-pub fn ucmp_max_lt_one() -> Bool {
+#hol.spec
+fn ucmp_max_lt_one() -> Bool {
   0xFFFF_FFFFU < 1U
 }
 
 ///|
-pub fn byte_shr8() -> Byte {
+#hol.spec
+fn byte_shr8() -> Byte {
   b'\xFF' >> 8
 }
 
 ///|
-pub fn byte_shl4(b : Byte) -> Byte {
+#hol.spec
+fn byte_shl4(b : Byte) -> Byte {
   b << 4
 }
 
 ///|
-pub fn inc_int(x : Int32) -> Int32 {
+fn inc_int(x : Int32) -> Int32 {
   x + 1
 }
 
 ///|
-pub let answer_inc : Int32 = inc_int(41)
+#hol.spec
+let answer_inc : Int32 = inc_int(41)
 
 ///|
 #derive(Eq, Debug)
-pub(all) enum Tree {
+enum Tree {
   Leaf(Int32)
   Node(Tree, Tree)
 }
 
 ///|
-pub fn mirror(t : Tree) -> Tree {
+#hol.spec
+fn mirror(t : Tree) -> Tree {
   match t {
     Leaf(n) => Leaf(n)
     Node(l, r) => Node(mirror(r), mirror(l))
@@ -88,18 +96,20 @@ pub fn mirror(t : Tree) -> Tree {
 
 ///|
 #derive(Eq, Debug)
-pub(all) struct Pair {
+struct Pair {
   a : Int32
   b : Int32
 }
 
 ///|
-pub fn diff_pair(p : Pair) -> Int32 {
+#hol.spec
+fn diff_pair(p : Pair) -> Int32 {
   p.a - p.b
 }
 
 ///|
-pub fn adler_chunk(
+#hol.spec
+fn adler_chunk(
   xs : @list.List[Byte],
   a : @hol_model.Nat,
   b : @hol_model.Nat,

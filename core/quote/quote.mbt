@@ -9,10 +9,9 @@
 // ===========================================================================
 
 ///|
-/// Syntax version of HOL term and type quotations.
+/// Internal syntax version of HOL term and type quotations.
 /// `V1` is the frozen `term_syntax` grammar and fixed-resolution semantics.
-#derive(Eq, Debug)
-pub(all) enum SyntaxVersion {
+priv enum SyntaxVersion {
   V1
 }
 
@@ -20,7 +19,6 @@ pub(all) enum SyntaxVersion {
 /// An explicitly tagged HOL term quotation.
 ///
 /// Construct via `q("...")` on a plain, non-interpolated string literal.
-#derive(Debug)
 struct Quote {
   source : String
   version : SyntaxVersion
@@ -31,7 +29,6 @@ struct Quote {
 /// An explicitly tagged HOL type quotation.
 ///
 /// Construct via `qty("...")` on a plain, non-interpolated string literal.
-#derive(Debug)
 struct TypeQuote {
   source : String
   version : SyntaxVersion
@@ -41,73 +38,23 @@ struct TypeQuote {
 ///|
 /// Construct a tagged HOL term quotation, capturing the callsite location.
 #callsite(autofill(loc))
-pub fn q(
-  source : String,
-  version~ : SyntaxVersion = V1,
-  loc~ : SourceLoc,
-) -> Quote {
-  { source, version, loc, }
+pub fn q(source : String, loc~ : SourceLoc) -> Quote {
+  { source, version: V1, loc, }
 }
 
 ///|
 /// Construct a tagged HOL type quotation, capturing the callsite location.
 #callsite(autofill(loc))
-pub fn qty(
-  source : String,
-  version~ : SyntaxVersion = V1,
-  loc~ : SourceLoc,
-) -> TypeQuote {
-  { source, version, loc, }
+pub fn qty(source : String, loc~ : SourceLoc) -> TypeQuote {
+  { source, version: V1, loc, }
 }
 
 ///|
-/// The raw quotation text.
-pub fn Quote::source(self : Quote) -> String {
-  self.source
-}
-
-///|
-/// The syntax version this quotation targets.
-pub fn Quote::version(self : Quote) -> SyntaxVersion {
-  self.version
-}
-
-///|
-/// The MoonBit source location where this quotation was written.
-pub fn Quote::loc(self : Quote) -> SourceLoc {
-  self.loc
-}
-
-///|
-/// The raw type quotation text.
-pub fn TypeQuote::source(self : TypeQuote) -> String {
-  self.source
-}
-
-///|
-/// The syntax version this type quotation targets.
-pub fn TypeQuote::version(self : TypeQuote) -> SyntaxVersion {
-  self.version
-}
-
-///|
-/// The MoonBit source location where this type quotation was written.
-pub fn TypeQuote::loc(self : TypeQuote) -> SourceLoc {
-  self.loc
-}
-
-///|
-/// Strictness controls for elaborating HOL quotations.
-#derive(Eq, Debug)
-pub(all) struct Policy {
-  /// Whether free term variables absent from the elaboration context are allowed.
+/// Internal strictness controls for elaborating HOL quotations.
+priv struct Policy {
   allow_free_vars : Bool
-  /// Whether type variables outside the context, expected type, and
-  /// `allowed_type_vars` are allowed.
   allow_type_vars : Bool
-  /// Whether unresolved/invented type variables (`?0`, `?1`, ...) are allowed.
   allow_type_invention : Bool
-  /// Type variable names explicitly permitted even when `allow_type_vars` is false.
   allowed_type_vars : Array[String]
 }
 
@@ -118,40 +65,6 @@ fn strict_policy(allowed_type_vars : Array[String]) -> Policy {
     allow_type_vars: false,
     allow_type_invention: false,
     allowed_type_vars,
-  }
-}
-
-///|
-/// Strict policy for closed mathematical statements (no free term variables,
-/// no type variables, no invented types).
-pub fn Policy::closed() -> Policy {
-  strict_policy([])
-}
-
-///|
-/// Strict policy for polymorphic closed statements declaring explicit type
-/// parameter names (e.g. `Policy::polymorphic(["A", "B"])`).
-pub fn Policy::polymorphic(type_vars : Array[String]) -> Policy {
-  strict_policy(type_vars)
-}
-
-///|
-/// Strict policy for tactic arguments elaborated in a goal context: every
-/// free term variable must exist in the goal context, and no unexpected or
-/// invented type variables are permitted.
-pub fn Policy::in_context() -> Policy {
-  strict_policy([])
-}
-
-///|
-/// Permissive policy matching legacy `@term_syntax.parse_term` behavior
-/// (useful for definitions introducing a fresh head constant or open terms).
-pub fn Policy::permissive() -> Policy {
-  {
-    allow_free_vars: true,
-    allow_type_vars: true,
-    allow_type_invention: true,
-    allowed_type_vars: [],
   }
 }
 
@@ -342,7 +255,7 @@ fn enrich_ambiguity_hint(
 ///|
 /// Collect all free variables of a goal's conclusion and assumptions in a
 /// deterministic order, deduplicated by kernel variable identity (`(name, ty)`).
-pub fn goal_vars(g : @tactics.Goal) -> Array[@kernel.Term] {
+fn goal_vars(g : @tactics.Goal) -> Array[@kernel.Term] {
   let (asms, concl) = g
   let terms = asms.map(a => @kernel.concl(a.1)).prepend(concl)
   @kernel.freesl(terms).to_array()
@@ -351,7 +264,7 @@ pub fn goal_vars(g : @tactics.Goal) -> Array[@kernel.Term] {
 ///|
 /// Collect all type variable names occurring anywhere in a goal's conclusion or
 /// assumptions (including bound variables and polymorphic constants).
-pub fn goal_type_vars(g : @tactics.Goal) -> Array[String] {
+fn goal_type_vars(g : @tactics.Goal) -> Array[String] {
   let (asms, concl) = g
   let out : Array[String] = []
   fn collect(t : @kernel.Term) {
@@ -369,10 +282,9 @@ pub fn goal_type_vars(g : @tactics.Goal) -> Array[String] {
 }
 
 ///|
-/// Elaborate a tagged HOL type quotation under `policy` (default: closed).
-pub fn elab_type(
+fn elab_type_with_policy(
   qt : TypeQuote,
-  policy~ : Policy = Policy::closed(),
+  policy : Policy,
 ) -> @kernel.HolType raise {
   let ty = with_type_invention_policy(policy.allow_type_invention, () => {
     match qt.version {
@@ -406,14 +318,42 @@ pub fn elab_type(
 }
 
 ///|
-/// Elaborate a tagged HOL term quotation without ambient variables under
-/// `policy` (default: closed).
+/// Elaborate a tagged HOL type quotation strictly (no unexpected or invented
+/// type variables; pass `type_vars` to permit explicit polymorphism).
+pub fn elab_type(
+  qt : TypeQuote,
+  type_vars~ : Array[String] = [],
+) -> @kernel.HolType raise {
+  elab_type_with_policy(qt, strict_policy(type_vars))
+}
+
+///|
+/// Elaborate a tagged HOL term quotation strictly in `ctx` (default empty),
+/// with optional `expected_ty` and explicit `type_vars`.
 pub fn elab_term(
   quote : Quote,
-  policy~ : Policy = Policy::closed(),
+  ctx~ : Array[@kernel.Term] = [],
+  expected_ty? : @kernel.HolType,
+  type_vars~ : Array[String] = [],
+) -> @kernel.Term raise {
+  elab_term_with_policy(ctx, quote, strict_policy(type_vars), expected_ty?, extra_type_vars=[])
+}
+
+///|
+/// Elaborate a tagged HOL term quotation strictly in the context of goal `g`
+/// (binding its free variables and permitting its ambient type variables).
+pub fn elab_term_in_goal(
+  g : @tactics.Goal,
+  quote : Quote,
   expected_ty? : @kernel.HolType,
 ) -> @kernel.Term raise {
-  elab_term_in_context([], quote, policy~, expected_ty?)
+  elab_term_with_policy(
+    goal_vars(g),
+    quote,
+    strict_policy([]),
+    expected_ty?,
+    extra_type_vars=goal_type_vars(g),
+  )
 }
 
 ///|
@@ -427,15 +367,17 @@ pub fn elab_def_eq(
   eq : Quote,
   type_vars~ : Array[String] = [],
 ) -> @kernel.Term raise {
-  let tm = elab_term(
+  let tm = elab_term_with_policy(
+    [],
     eq,
-    policy={
+    {
       allow_free_vars: true,
       allow_type_vars: false,
       allow_type_invention: false,
       allowed_type_vars: type_vars,
     },
     expected_ty=@kernel.bool_ty,
+    extra_type_vars=[],
   )
   let eqns = @basics.conjuncts(tm)
   let mut expected_head : @kernel.Term? = None
@@ -534,12 +476,10 @@ pub fn elab_def_eq(
 }
 
 ///|
-/// Elaborate a tagged HOL term quotation in the context of `ctx` variables
-/// (such as `goal_vars(g)`), with optional `expected_ty` and `extra_type_vars`.
-pub fn elab_term_in_context(
+fn elab_term_with_policy(
   ctx : Array[@kernel.Term],
   quote : Quote,
-  policy~ : Policy = Policy::in_context(),
+  policy : Policy,
   expected_ty? : @kernel.HolType,
   extra_type_vars~ : Array[String] = [],
 ) -> @kernel.Term raise {
@@ -569,13 +509,11 @@ pub fn elab_term_in_context(
   let tm = with_type_invention_policy(policy.allow_type_invention, () => {
     match quote.version {
       V1 =>
-        @term_syntax.parse_term_in_context(
+        @term_syntax.parse_terms_in_context(
           unambiguous_env,
-          quote.source,
-          ty?=ty_opt,
+          [(quote.source, ty_opt)],
           ambiguous=ambig_list,
-          fixed=true,
-        ) catch {
+        )[0] catch {
           Failure(msg) =>
             raise Failure(
               quote_error(
@@ -593,13 +531,10 @@ pub fn elab_term_in_context(
 }
 
 ///|
-/// Elaborate several tagged HOL term quotations jointly in `ctx`, sharing
-/// unification variables across their optional expected pretypes while keeping
-/// ambiguous and incidental free names isolated per item.
-pub fn elab_terms_in_context(
+fn elab_terms_in_context(
   ctx : Array[@kernel.Term],
   items : Array[(Quote, @preterm.Pretype?)],
-  policy~ : Policy = Policy::in_context(),
+  policy : Policy,
   extra_type_vars~ : Array[String] = [],
 ) -> Array[@kernel.Term] raise {
   if items.is_empty() {
@@ -633,7 +568,6 @@ pub fn elab_terms_in_context(
       unambiguous_env,
       raw_items,
       ambiguous=ambig_list,
-      fixed=true,
     ) catch {
       Failure(msg) => {
         let mut culprit = items[0].0

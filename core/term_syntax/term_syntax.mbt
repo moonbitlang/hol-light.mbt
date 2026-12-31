@@ -603,41 +603,25 @@ fn clean_internal_names(msg : String) -> String {
 /// gives them, and of type `ty` when given: Library/q.ml reads its
 /// quotations so, in a goal's context. The context's variables are named
 /// as binders around `s` would be, so one named like a constant (`select`)
-/// means the variable. Any name in `ambiguous` is also reserved as a variable
-/// (never falling back to a global constant) without pinning a single type.
-/// Pass `fixed=true` to enforce frozen fixed-resolution semantics regardless
-/// of mutable `fixed_resolution.val`.
+/// means the variable.
 pub fn parse_term_in_context(
   env : @list.List[(String, @preterm.Pretype)],
   s : String,
   ty? : @preterm.Pretype,
-  ambiguous~ : @list.List[String] = @list.List([]),
-  fixed? : Bool,
 ) -> @kernel.Term raise {
-  let use_fixed = match fixed {
-    Some(b) => b
-    None => fixed_resolution.val
-  }
   fn go() -> @kernel.Term raise {
-    let mut bound = env.map(p => (p.0, binder_rename(p.0)))
-    for n in ambiguous {
-      bound = bound.prepend((n, binder_alias + n))
-    }
+    let bound = env.map(p => (p.0, binder_rename(p.0)))
     let aliased_env = env.map(p => (binder_rename(p.0), p.1))
     let ptm = parse_preterm_under(s, bound)
     let ptm = match ty {
       Some(ty) => @preterm.Preterm::Typing(ptm, ty)
       None => ptm
     }
-    let elaborated = @preterm.term_of_preterm(
-      @preterm.retypecheck(aliased_env, ptm),
-    ) catch {
-      Failure(msg) => raise Failure(clean_internal_names(msg))
-      e => raise e
-    }
-    unalias_binders(elaborated)
+    unalias_binders(
+      @preterm.term_of_preterm(@preterm.retypecheck(aliased_env, ptm)),
+    )
   }
-  if use_fixed {
+  if fixed_resolution.val {
     with_fixed_interface(go)
   } else {
     go()
@@ -650,24 +634,39 @@ pub fn parse_term_in_context(
 let spine_head_name = "\u{2}quote_spine"
 
 ///|
-/// Elaborate `items` (`(source, expected_pretype?)`) jointly in `env`, sharing
-/// unification variables across expected pretypes (for polymorphic theorem
-/// instantiation), while keeping ambiguous and incidental free names isolated
-/// per item so independent quotations cannot accidentally unify them.
+/// Elaborate `items` (`(source, expected_pretype?)`) jointly in `env` under
+/// frozen fixed-resolution semantics, sharing unification variables across
+/// expected pretypes (for polymorphic theorem instantiation) while reserving
+/// `ambiguous` names as variables and isolating per-item free names.
 pub fn parse_terms_in_context(
   env : @list.List[(String, @preterm.Pretype)],
   items : Array[(String, @preterm.Pretype?)],
   ambiguous~ : @list.List[String] = @list.List([]),
-  fixed? : Bool,
 ) -> Array[@kernel.Term] raise {
   if items.is_empty() {
     return []
   }
-  let use_fixed = match fixed {
-    Some(b) => b
-    None => fixed_resolution.val
-  }
-  fn go() -> Array[@kernel.Term] raise {
+  with_fixed_interface(() => {
+    if items.length() == 1 {
+      let (s, ty_opt) = items[0]
+      let mut bound = env.map(p => (p.0, binder_rename(p.0)))
+      for n in ambiguous {
+        bound = bound.prepend((n, binder_alias + n))
+      }
+      let aliased_env = env.map(p => (binder_rename(p.0), p.1))
+      let ptm = parse_preterm_under(s, bound)
+      let ptm = match ty_opt {
+        Some(ty) => @preterm.Preterm::Typing(ptm, ty)
+        None => ptm
+      }
+      let elaborated = @preterm.term_of_preterm(
+        @preterm.retypecheck(aliased_env, ptm),
+      ) catch {
+        Failure(msg) => raise Failure(clean_internal_names(msg))
+        e => raise e
+      }
+      return [unalias_binders(elaborated)]
+    }
     let base_bound = env.map(p => (p.0, binder_rename(p.0)))
     let aliased_env = env.map(p => (binder_rename(p.0), p.1))
     let shared_env_names = aliased_env.map(p => p.0).to_array()
@@ -727,10 +726,5 @@ pub fn parse_terms_in_context(
     }
     reversed.rev_in_place()
     reversed
-  }
-  if use_fixed {
-    with_fixed_interface(go)
-  } else {
-    go()
-  }
+  })
 }

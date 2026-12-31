@@ -1,0 +1,17 @@
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/list",
+  "moonbitlang/parser",
+  "moonbitlang/parser/attribute",
+  "moonbitlang/parser/syntax",
+}
+
+pkgtype(kind: "executable")
+
+// `moonbitlang/core/async/fs` is implemented for native and wasm backends only.
+// Declaring `supported_targets` keeps workspace checks on other targets clean.
+
+supported_targets = "+native+wasm"

@@ -8,7 +8,7 @@
 /// (with saturating subtraction and total division/modulo by 0 matching HOL's
 /// `DIV`/`MOD` conventions on non-zero divisors).
 #derive(Eq, Compare, Debug)
-pub struct Nat(BigInt)
+struct Nat(BigInt)
 
 ///|
 pub fn Nat::to_bigint(self : Nat) -> BigInt {
@@ -16,13 +16,8 @@ pub fn Nat::to_bigint(self : Nat) -> BigInt {
 }
 
 ///|
-pub fn Nat::from_int(n : Int32) -> Nat {
-  Nat(if n < 0 { 0N } else { BigInt::from_int(n) })
-}
-
-///|
 pub fn nat(n : Int32) -> Nat {
-  Nat::from_int(n)
+  Nat(if n < 0 { 0N } else { BigInt::from_int(n) })
 }
 
 ///|

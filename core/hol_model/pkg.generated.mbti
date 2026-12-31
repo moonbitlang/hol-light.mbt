@@ -34,8 +34,7 @@ pub fn word8(Nat) -> Byte
 
 // Types and methods
 #derive(Compare, Eq, @debug.Debug)
-pub struct Nat(@bigint.BigInt)
-pub fn Nat::from_int(Int32) -> Self
+type Nat
 pub fn Nat::to_bigint(Self) -> @bigint.BigInt
 pub impl Add for Nat
 pub impl Div for Nat
