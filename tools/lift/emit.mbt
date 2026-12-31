@@ -553,7 +553,7 @@ fn emit_moonbit(
       }
       let joined_ctors = ctor_specs.join(", ")
       decl_lines.push(
-        "    let (ith, rth) = @ind_types.define_type_raw(@list.List([(@kernel.mk_vartype(\{mbt_str(adt.hol_name)}), @list.List([\{joined_ctors}]))]))",
+        "    let (ith, rth) = @ind_types.define_type_spec(@list.List([(@kernel.mk_vartype(\{mbt_str(adt.hol_name)}), @list.List([\{joined_ctors}]))]))",
       )
       decl_lines.push("    induct[\{mbt_str(adt.hol_name)}] = ith")
       decl_lines.push("    recursion[\{mbt_str(adt.hol_name)}] = rth")

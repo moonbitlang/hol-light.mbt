@@ -107,6 +107,20 @@ fn quote_error(loc : SourceLoc, source : String, detail : String) -> String {
 }
 
 ///|
+fn quotes_error(quotes : Array[Quote], detail : String) -> String {
+  for i, quote in quotes {
+    if quotes.length() == 1 || detail.has_prefix("item #\{i + 1}: ") {
+      return quote_error(quote.loc, quote.source, detail)
+    }
+  }
+  let sites = quotes.mapi((i, quote) => {
+    "  item #\{i + 1} at \{quote.loc}: `\{quote.source}`"
+  })
+  "quote elaboration error across \{quotes.length()} quotes: \{detail}\n" +
+  sites.join("\n")
+}
+
+///|
 fn split_context(
   ctx : Array[@kernel.Term],
 ) -> (
@@ -176,7 +190,15 @@ fn validate_term_against_policy(
   ambiguous : Map[String, Array[@kernel.HolType]],
   allowed_tvs : Array[String],
   policy : Policy,
+  item~ : Int32? = None,
 ) -> Unit raise {
+  fn diagnostic(msg : String) -> String {
+    let detail = match item {
+      Some(i) => "item #\{i}: \{msg}"
+      None => msg
+    }
+    quote_error(q.loc, q.source, detail)
+  }
   if !policy.allow_free_vars {
     let unexpected : Array[String] = []
     let ambig_hits : Array[String] = []
@@ -195,18 +217,12 @@ fn validate_term_against_policy(
     }
     if !ambig_hits.is_empty() {
       raise Failure(
-        quote_error(
-          q.loc,
-          q.source,
-          "ambiguous context variable(s): " + ambig_hits.join("; "),
-        ),
+        diagnostic("ambiguous context variable(s): " + ambig_hits.join("; ")),
       )
     }
     if !unexpected.is_empty() {
       raise Failure(
-        quote_error(
-          q.loc,
-          q.source,
+        diagnostic(
           "unexpected free variable(s): [" + unexpected.join(", ") + "]",
         ),
       )
@@ -223,9 +239,7 @@ fn validate_term_against_policy(
     }
     if !unexpected_tvs.is_empty() {
       raise Failure(
-        quote_error(
-          q.loc,
-          q.source,
+        diagnostic(
           "unexpected type variable(s): [" + unexpected_tvs.join(", ") + "]",
         ),
       )
@@ -569,22 +583,13 @@ fn elab_terms_in_context(
       raw_items,
       ambiguous=ambig_list,
     ) catch {
-      Failure(msg) => {
-        let mut culprit = items[0].0
-        for idx, it in items {
-          if msg.has_prefix("item #\{idx + 1}: ") {
-            culprit = it.0
-            break
-          }
-        }
+      Failure(msg) =>
         raise Failure(
-          quote_error(
-            culprit.loc,
-            culprit.source,
+          quotes_error(
+            items.map(it => it.0),
             enrich_ambiguity_hint(msg, ambiguous),
           ),
         )
-      }
       e => raise e
     }
   })
@@ -596,6 +601,7 @@ fn elab_terms_in_context(
       ambiguous,
       allowed_tvs,
       policy,
+      item=if items.length() > 1 { Some(i + 1) } else { None },
     )
   }
   terms

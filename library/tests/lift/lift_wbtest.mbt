@@ -30,6 +30,19 @@ fn i32_to_hol_word(x : Int32) -> @kernel.Term raise {
 }
 
 ///|
+test "standalone lifting registers each datatype with its induction and recursion theorems" {
+  let th = get_lifted()
+  for name in ["lifted_encode_mode", "lifted_tree", "lifted_pair"] {
+    let result = (th.induct[name], th.recursion[name])
+    assert_true(
+      @ind_types.the_inductive_types().val.any(entry => entry.1 == result),
+    )
+    assert_eq(@ind_types.cases(name), @ind_types.prove_cases_thm(result.0))
+  }
+  @testkit.check_axioms()
+}
+
+///|
 test "lifted EncodeMode and stream_encode_state_bytes prove exact values with zero axioms" {
   let th = get_lifted()
   let goal = @quote.elab_term(

@@ -3,6 +3,37 @@
 // ===========================================================================
 
 ///|
+test "catalog reports MoonBit parse errors with one-based locations and a bounded count" {
+  let src =
+    #|fn valid() -> Bool { true }
+    #|enum bad { A }
+    #|enum worse { B }
+    #|enum third { C }
+    #|enum fourth { D }
+    #|enum fifth { E }
+    #|enum last { F }
+  try collect_catalog([("broken.mbt", src)], []) catch {
+    LiftError(msg) => {
+      assert_true(
+        msg.contains(
+          "broken.mbt:2:6: MoonBit parse error: Unexpected lowercase identifier bad",
+        ),
+      )
+      assert_true(
+        msg.contains(
+          "broken.mbt:3:6: MoonBit parse error: Unexpected lowercase identifier worse",
+        ),
+      )
+      assert_true(msg.contains("expected uppercase identifier"))
+      assert_false(msg.contains("broken.mbt:7:"))
+      assert_true(msg.has_suffix("... and 1 more"))
+    }
+  } noraise {
+    _ => fail("expected a parse error")
+  }
+}
+
+///|
 test "P0-1 & P0-2: unsigned literals, negative folded literals, octal/hex/byte decoding, and shifts" {
   let src =
     #|pub const DIGIT_ZERO : Byte = b'0'
@@ -92,6 +123,8 @@ test "P0-3 & P1-1: lexical scope shadowing, higher-order apply, scrutinee recons
     LiftError(msg) => fail(msg)
   }
   let code = emit_moonbit(m, false) catch { LiftError(msg) => fail(msg) }
+  assert_true(code.contains("@ind_types.define_type_spec("))
+  assert_false(code.contains("@ind_types.define_type_raw("))
   // `apply_local` must apply local var `f`, NOT global `l_f`
   assert_true(
     code.contains(

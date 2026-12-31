@@ -37,12 +37,15 @@ fn inst_thm_internal(
   let (bvs, _) = @basics.strip_forall(@kernel.concl(th))
   let bv_arr = bvs.to_array()
   if args.length() > bv_arr.length() {
+    let detail = "theorem has only \{bv_arr.length()} leading universal quantifier(s), cannot instantiate \{args.length()} argument(s)"
+    let first_extra = args[bv_arr.length()]
+    let prefix = if args.length() == 1 {
+      ""
+    } else {
+      "item #\{bv_arr.length() + 1}: "
+    }
     raise Failure(
-      quote_error(
-        args[0].loc,
-        args.map(a => a.source).join(", "),
-        "theorem has only \{bv_arr.length()} leading universal quantifier(s), cannot instantiate \{args.length()} argument(s)",
-      ),
+      quote_error(first_extra.loc, first_extra.source, prefix + detail),
     )
   }
   let tv_map : Map[String, @preterm.Pretype] = Map([])
@@ -66,13 +69,7 @@ fn inst_thm_internal(
           "arg #\{i + 1} (`\{args[i].source}`): expected \{format_type(expected_tys[i])}, got \{format_type(@kernel.type_of(t))}"
         })
         .join("; ")
-      raise Failure(
-        quote_error(
-          args[0].loc,
-          args.map(a => a.source).join(", "),
-          "ispecl failed (\{msg}): \{summary}",
-        ),
-      )
+      raise Failure(quotes_error(args, "ispecl failed (\{msg}): \{summary}"))
     }
     e => raise e
   }
