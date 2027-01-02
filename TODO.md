@@ -1,6 +1,6 @@
 # TODO
 
-State on 2026-12-28. PLAN.md has the design and history. This file lists
+State on 2027-01-02. PLAN.md has the design and history. This file lists
 what to do next.
 
 ## Done
@@ -21,7 +21,8 @@ what to do next.
 - `@testkit.check_axioms` allows only upstream's three axioms:
   `moon run tools/test.mbtx -- all` for the suite or select a tier
   (`core`, `library`, `multivariate`, `100`).
-- OCaml `int` is exact 63-bit `Int64`; native (debug) passes too.
+- Ported OCaml `int` values use native 64-bit `Int64` (the 63-bit
+  compatibility layer was removed); native (debug) passes too.
 
 ## Porting is closed
 
@@ -84,6 +85,6 @@ Proofrecording kernel, loaders and test scripts.
   to replace `loadt` of OCaml strings), help.ml/database.ml and the
   Multivariate `*_database.ml` search tables (interactive),
   100/e_is_transcendental.ml (fails upstream).
-- **Known limitations**: see PLAN.md (Num representation history,
-  non-ASCII byte strings, float-array hashing, let rec groups with
-  ambiguous initialization order are rejected).
+- **Known limitations**: see PLAN.md (`Num` values are always normalized
+  and keep no OCaml representation history; byte-level string operations
+  abort on non-ASCII bytes).

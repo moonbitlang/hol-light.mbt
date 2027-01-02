@@ -2,9 +2,11 @@
 // Polymorphic finite partial functions via Patricia trees (lib.ml's
 // `func`, `|->`, `apply`, ...).
 //
-// The representation is canonical (equal functions have the same tree) only
-// because keys are placed by OCaml's `Hashtbl.hash`; `Hash` reproduces it,
-// so trees, folds and `choose` agree with OCaml HOL Light.
+// The representation is canonical (equal functions have the same tree)
+// because keys are placed by `hash` in `core/lib/ovalue.mbt` — a
+// deterministic fixed-seed (`seed=0`) 30-bit MoonBit `Hash` — so trees,
+// folds, and `choose` are deterministic across runs and backends (without
+// mirroring OCaml's `Hashtbl.hash` ordering).
 //
 // Renamings: `x |-> y` → `update(x, y, f)`, `x |=> y` → `single(x, y)`.
 // ===========================================================================
