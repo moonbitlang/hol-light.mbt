@@ -26,7 +26,6 @@ priv enum Token {
   Begin(Int32, BoxType)
   End
   Newline
-  IfNewline
 }
 
 ///|
@@ -63,7 +62,6 @@ struct Formatter {
   mut right_total : Int32
   mut curr_depth : Int32
   mut max_boxes : Int32
-  mut ellipsis : String
   out_string : (String) -> Unit
   out_flush : () -> Unit
   queue : Array[QueueElem]
@@ -72,6 +70,9 @@ struct Formatter {
 
 ///|
 let pp_infinity = 1000000010
+
+///|
+let pp_ellipsis = "."
 
 ///|
 let max_int = 2147483647
@@ -233,17 +234,6 @@ fn Formatter::force_break_line(self : Formatter) -> Unit {
 }
 
 ///|
-fn Formatter::skip_token(self : Formatter) -> Unit {
-  match self.queue_take() {
-    None => ()
-    Some({ size, length, .. }) => {
-      self.left_total -= length
-      self.space_left += size
-    }
-  }
-}
-
-///|
 fn Formatter::format_pp_token(
   self : Formatter,
   size : Int32,
@@ -268,10 +258,6 @@ fn Formatter::format_pp_token(
       match self.format_stack.last() {
         None => self.output_newline()
         Some({ width, .. }) => self.break_line(width)
-      }
-    IfNewline =>
-      if self.current_indent != self.margin - self.space_left {
-        self.skip_token()
       }
     Break(fb, fw, fa, bb, boff, ba) =>
       match self.format_stack.last() {
@@ -387,7 +373,7 @@ fn Formatter::open_box_gen(
     let elem = { size: -self.right_total, token: Begin(indent, ty), length: 0, }
     self.scan_push(false, elem)
   } else if self.curr_depth == self.max_boxes {
-    self.enqueue_string_as(byte_length(self.ellipsis), self.ellipsis)
+    self.enqueue_string_as(byte_length(pp_ellipsis), pp_ellipsis)
   }
 }
 
@@ -446,11 +432,6 @@ pub fn Formatter::print_string(self : Formatter, s : String) -> Unit {
 }
 
 ///|
-pub fn Formatter::print_int(self : Formatter, i : Int32) -> Unit {
-  self.print_string(i.to_string())
-}
-
-///|
 pub fn Formatter::open_hbox(self : Formatter) -> Unit {
   self.open_box_gen(0, HBox)
 }
@@ -497,13 +478,6 @@ pub fn Formatter::force_newline(self : Formatter) -> Unit {
 }
 
 ///|
-pub fn Formatter::print_if_newline(self : Formatter) -> Unit {
-  if self.curr_depth < self.max_boxes {
-    self.enqueue_advance({ size: 0, token: IfNewline, length: 0, })
-  }
-}
-
-///|
 /// A break hint: `width` spaces if the line is not broken, otherwise a
 /// newline with `offset` added to the box indentation.
 pub fn Formatter::print_break(
@@ -544,11 +518,6 @@ pub fn Formatter::get_max_boxes(self : Formatter) -> Int32 {
 }
 
 ///|
-pub fn Formatter::set_ellipsis_text(self : Formatter, s : String) -> Unit {
-  self.ellipsis = s
-}
-
-///|
 fn pp_limit(n : Int32) -> Int32 {
   if n < pp_infinity {
     n
@@ -558,7 +527,7 @@ fn pp_limit(n : Int32) -> Int32 {
 }
 
 ///|
-pub fn Formatter::set_min_space_left(self : Formatter, n : Int32) -> Unit {
+fn Formatter::set_min_space_left(self : Formatter, n : Int32) -> Unit {
   if n >= 1 {
     let n = pp_limit(n)
     self.min_space_left = n
@@ -568,15 +537,10 @@ pub fn Formatter::set_min_space_left(self : Formatter, n : Int32) -> Unit {
 }
 
 ///|
-pub fn Formatter::set_max_indent(self : Formatter, n : Int32) -> Unit {
+fn Formatter::set_max_indent(self : Formatter, n : Int32) -> Unit {
   if n > 1 {
     self.set_min_space_left(self.margin - n)
   }
-}
-
-///|
-pub fn Formatter::get_max_indent(self : Formatter) -> Int32 {
-  self.max_indent
 }
 
 ///|
@@ -630,7 +594,6 @@ pub fn Formatter::new(
     right_total: 1,
     curr_depth: 1,
     max_boxes: max_int,
-    ellipsis: ".",
     out_string,
     out_flush,
     queue: [sys_tok],
@@ -735,10 +698,3 @@ pub let std_formatter : Formatter = Formatter::new(
   stdout_write,
   out_flush=stdout_flush,
 )
-
-///|
-/// Number of entries held by the token queue (consumed or pending); for
-/// tests.
-pub fn Formatter::queue_length(self : Formatter) -> Int32 {
-  self.queue.length()
-}
