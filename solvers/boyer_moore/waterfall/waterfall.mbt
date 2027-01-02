@@ -345,6 +345,27 @@ pub fn waterfall(x33 : @list.List[((@kernel.Term, Bool)) -> (@list.List[(@kernel
 }
 
 ///|
+/// Remove the first binding for `key`, sharing the remaining tail (or the
+/// original list when `key` is absent).
+fn[A : Eq, B] remove_assoc(
+  key : A,
+  l : @list.List[(A, B)],
+) -> @list.List[(A, B)] {
+  let prefix = []
+  for cur = l; cur is More(p, tail=t); cur = t {
+    if p.0 == key {
+      let mut acc = t
+      for i = prefix.length() - 1; i >= 0; i = i - 1 {
+        acc = acc.prepend(prefix[i])
+      }
+      return acc
+    }
+    prefix.push(p)
+  }
+  l
+}
+
+///|
 /// `filtered_waterfall`
 pub fn filtered_waterfall(x42 : @list.List[((@kernel.Term, Bool)) -> (@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise) raise], x43 : @list.List[(@kernel.Term, Int64)], x44 : (@kernel.Term, Bool)) -> ClauseTree raise {
   let heuristics = x42
@@ -369,7 +390,7 @@ pub fn filtered_waterfall(x42 : @list.List[((@kernel.Term, Bool)) -> (@list.List
     let warehouse_1 = if (heurn > 0L) {
       proof_print_string(("Warehouse kicking in! Skipping " + (Int64::to_string(heurn) + " heuristic(s)")), ())
       proof_print_newline(())
-      @lib.list_remove_assoc(tmi.0, warehouse)
+      remove_assoc(tmi.0, warehouse)
     } else {
       warehouse
     }
@@ -830,7 +851,7 @@ pub fn filtered_waterfall_v1(x116 : @list.List[((@kernel.Term, Bool)) -> (@list.
         e => raise e
       }
       let warehouse_1 = if (heurn > 0L) {
-        @lib.list_remove_assoc(tm_1, warehouse)
+        remove_assoc(tm_1, warehouse)
       } else {
         warehouse
       }
