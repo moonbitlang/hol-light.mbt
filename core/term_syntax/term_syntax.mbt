@@ -89,39 +89,6 @@ fn binder_rename(n : String) -> String {
 }
 
 ///|
-/// How many GEN%PVAR names HOL's parser takes reading the quotation `t`
-/// stands for (a preterm with set marks). Reading `{e | p}`, it first tries
-/// `{a, b, ...}`, which reads `e` and fails at `|`, so it reads `e` twice;
-/// reading `{e | vs | p}`, it also tries `{e | p}` first, reading `e` three
-/// times (and `vs`, binders here, twice). Its readings are not undone, so
-/// each takes the names of the comprehensions in it; the last is kept.
-/// The term syntax skips the names of the readings before the last, so
-/// that the two syntaxes number GEN%PVAR alike.
-fn pgen_cost(t : @preterm.Preterm) -> Int32 {
-  match t {
-    // a pattern-match arm takes two (pmk_pattern), after its parts
-    Combp(Combp(Combp(Varp(m, _), pat), when_), body) if m ==
-      @grammar.clause_mark =>
-      2 + pgen_cost(pat) + pgen_cost(when_) + pgen_cost(body)
-    Combp(Combp(Varp(m, _), e), p) if m == @grammar.set_abs_mark =>
-      2 * pgen_cost(e) + pgen_cost(p) + 1
-    Combp(Varp(m, _), binders) if m == @grammar.set_compr_mark =>
-      for b = binders; b is Absp(_, body); {
-        continue body
-      } nobreak {
-        match b {
-          Combp(Combp(Varp(_, _), e), p) => 3 * pgen_cost(e) + pgen_cost(p) + 1
-          _ => 0
-        }
-      }
-    Combp(f, x) => pgen_cost(f) + pgen_cost(x)
-    Absp(v, b) => pgen_cost(v) + pgen_cost(b)
-    Typing(x, _) => pgen_cost(x)
-    Varp(_, _) | Constp(_, _) => 0
-  }
-}
-
-///|
 /// A pattern resolved, the variables it binds (as HOL's pfrees lists them)
 /// and `bound` with them. Those are
 /// the ones HOL's parser gives it: the free variables (pfrees) of the
@@ -196,10 +163,8 @@ fn resolve_names(
   match t {
     // a set comprehension is elaborated as HOL's parser does (GEN%PVAR
     // binder, the variables it binds), which needs the names resolved
-    Combp(Combp(Varp(m, _), e), p) if m == @grammar.set_abs_mark => {
-      @preterm.skip_pgenvars(pgen_cost(e))
+    Combp(Combp(Varp(m, _), e), p) if m == @grammar.set_abs_mark =>
       setabs(resolve_names(e, bound), resolve_names(p, bound))
-    }
     Combp(Varp(m, _), binders) if m == @grammar.set_compr_mark => {
       let vs = []
       for b = binders, bound = bound; b is Absp(v, body); {
@@ -211,7 +176,6 @@ fn resolve_names(
         guard b is Combp(Combp(Varp(_, _), e), p) else {
           raise Failure("term syntax: malformed set comprehension")
         }
-        @preterm.skip_pgenvars(2 * pgen_cost(e))
         @preterm.pmk_setcompr(
           resolve_names(e, bound),
           @list.List(vs),
