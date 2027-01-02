@@ -136,25 +136,6 @@ pub fn[I : Eq] a(tok : I) -> (ArrayView[I]) -> (I, ArrayView[I]) raise {
 }
 
 ///|
-/// An item satisfying `pred` in a linked-list input (used by character parsers).
-pub fn[I] some_list(
-  pred : (I) -> Bool raise?,
-) -> (List[I]) -> (I, List[I]) raise {
-  input => {
-    match input {
-      Empty => raise Noparse
-      More(h, tail=t) => if pred(h) { (h, t) } else { raise Noparse }
-    }
-  }
-}
-
-///|
-/// The item `tok` in a linked-list input.
-pub fn[I : Eq] a_list(tok : I) -> (List[I]) -> (I, List[I]) raise {
-  some_list(item => item == tok)
-}
-
-///|
 /// At least `n` occurrences of `p`.
 pub fn[X, A] atleast(
   n : Int32,

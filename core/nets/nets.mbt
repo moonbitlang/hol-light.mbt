@@ -515,9 +515,3 @@ fn[A] merge_nets_by(cmp : (A, A) -> Int32?, n1 : Net[A], n2 : Net[A]) -> Net[A] 
 pub fn[A : NetCompare] merge_nets(n1 : Net[A], n2 : Net[A]) -> Net[A] {
   merge_nets_by((a : A, b : A) => a.net_compare(b), n1, n2)
 }
-
-///|
-/// `merge_nets` for nets of functions.
-pub fn[A] merge_nets_fn(n1 : Net[A], n2 : Net[A]) -> Net[A] {
-  merge_nets_by(closure_compare, n1, n2)
-}

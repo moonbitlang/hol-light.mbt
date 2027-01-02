@@ -72,20 +72,6 @@ pub fn pmk_setcompr(
 }
 
 ///|
-/// `{fabs | babs}`, binding the variables free in both (all those of `fabs`
-/// when it has at most one, or `babs` has none).
-pub fn pmk_setabs(fabs : Preterm, babs : Preterm) -> Preterm raise {
-  let fvs = pfrees(fabs)
-  let bvs = pfrees(babs)
-  let evs = if fvs.length() <= 1 || bvs.is_empty() {
-    fvs
-  } else {
-    @lib.intersect(fvs, bvs)
-  }
-  pmk_setcompr(fabs, evs, babs)
-}
-
-///|
 fn pmk_geq(s : Preterm, t : Preterm) -> Preterm {
   Combp(Combp(pv("GEQ"), s), t)
 }

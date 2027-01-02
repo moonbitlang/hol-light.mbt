@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/parserutil"
 
 import {
@@ -8,8 +8,6 @@ import {
 
 // Values
 pub fn[I : Eq] a(I) -> (ArrayView[I]) -> (I, ArrayView[I]) raise
-
-pub fn[I : Eq] a_list(I) -> (@list.List[I]) -> (I, @list.List[I]) raise
 
 pub fn[X, R] alt((X) -> R raise, (X) -> R raise) -> (X) -> R raise
 
@@ -30,8 +28,6 @@ pub fn[X, A, B, Y] map((X) -> (A, Y) raise, (A) -> B raise?) -> (X) -> (B, Y) ra
 pub fn[X, A] possibly((X) -> (A, X) raise) -> (X) -> (@list.List[A], X) raise
 
 pub fn[X, A, Y, B, Z] seq((X) -> (A, Y) raise, (Y) -> (B, Z) raise) -> (X) -> ((A, B), Z) raise
-
-pub fn[I] some_list((I) -> Bool raise?) -> (@list.List[I]) -> (I, @list.List[I]) raise
 
 // Errors
 #derive(@debug.Debug)

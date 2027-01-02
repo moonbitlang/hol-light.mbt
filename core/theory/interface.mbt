@@ -38,12 +38,6 @@ pub fn force_prove(theory : String) -> Unit {
 }
 
 ///|
-/// Clear all `force_prove` overrides.
-pub fn clear_force_prove() -> Unit {
-  force_prove_set.clear()
-}
-
-///|
 /// Register a checked-in `.holi` interface string for `theory`.
 pub fn register_interface(theory : String, text : String) -> Unit {
   interface_registry[theory] = text
@@ -57,7 +51,7 @@ pub fn has_interface(theory : String) -> Bool {
 
 ///|
 /// Look up the registered `.holi` interface string for `theory`.
-pub fn lookup_interface(theory : String) -> String? {
+fn lookup_interface(theory : String) -> String? {
   interface_registry.get(theory)
 }
 

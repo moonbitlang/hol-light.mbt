@@ -17,8 +17,6 @@ pub fn[A] lookup(@hol_light_kernel.Term, Net[A]) -> @list.List[A]
 
 pub fn[A : NetCompare] merge_nets(Net[A], Net[A]) -> Net[A]
 
-pub fn[A] merge_nets_fn(Net[A], Net[A]) -> Net[A]
-
 // Errors
 
 // Types and methods

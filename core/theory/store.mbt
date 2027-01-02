@@ -39,14 +39,8 @@ pub fn store(theory : String) -> Store {
 
 ///|
 /// Look up a registered theorem store by theory name.
-pub fn get_store(theory : String) -> Store? {
+fn get_store(theory : String) -> Store? {
   stores_registry.get(theory)
-}
-
-///|
-/// All registered theory stores in registration order.
-pub fn all_stores() -> Iter[(String, Store)] {
-  stores_registry.iter()
 }
 
 ///|

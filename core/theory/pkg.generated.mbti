@@ -8,11 +8,7 @@ import {
 }
 
 // Values
-pub fn all_stores() -> Iter[(String, Store)]
-
 pub fn begin_theory(String) -> Unit
-
-pub fn clear_force_prove() -> Unit
 
 pub let distinctness_store : @ref.Ref[@list.List[(String, @hol_light_kernel.Thm)]]
 
@@ -28,17 +24,11 @@ pub fn force_prove(String) -> Unit
 
 pub fn fresh_internal_name() -> String?
 
-pub fn get_store(String) -> Store?
-
 pub fn has_interface(String) -> Bool
-
-pub fn import_interface_text(String, String, Store) -> Unit raise
 
 pub let inductive_type_store : @ref.Ref[@list.List[(String, (Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm))]]
 
 pub let injectivity_store : @ref.Ref[@list.List[(String, @hol_light_kernel.Thm)]]
-
-pub fn lookup_interface(String) -> String?
 
 pub let monotonicity_theorems : @ref.Ref[@list.List[@hol_light_kernel.Thm]]
 
