@@ -2,6 +2,7 @@
 package "moonbitlang/hol_light/lib"
 
 import {
+  "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
@@ -37,17 +38,11 @@ pub fn[A, B] can((A) -> B raise, A) -> Bool raise
 
 pub fn char_chr(Int32) -> Char raise
 
-pub fn char_escaped(Char) -> String
-
 pub fn[A] check((A) -> Bool raise?, A) -> A raise
 
 pub fn[K, V] choose(Func[K, V]) -> (K, V) raise
 
 pub fn[A] chop_list(Int32, @list.List[A]) -> (@list.List[A], @list.List[A]) raise
-
-pub fn close_in(InChannel) -> Unit
-
-pub fn close_out(OutChannel) -> Unit
 
 pub fn[K : Compare, V] combine((V, V) -> V raise?, (V) -> Bool raise?, Func[K, V], Func[K, V]) -> Func[K, V] raise?
 
@@ -67,31 +62,21 @@ pub fn[A] end_itlist((A, A) -> A raise?, @list.List[A]) -> A raise
 
 pub fn explode(String) -> @list.List[String]
 
+pub fn factorint(@bigint.BigInt) -> Array[(@bigint.BigInt, Int32)] raise
+
 pub fn[T] failure() -> T raise
 
 pub fn[T] failwith(String) -> T raise
 
-pub fn file_of_string(String, String) -> Unit
-
-pub fn filename_basename(String) -> String
-
-pub fn filename_concat(String, String) -> String
-
-pub fn filename_quote(String) -> String
-
 pub fn[A] filter((A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
 pub fn[A] find((A) -> Bool raise?, @list.List[A]) -> A raise
-
-pub fn float_fixed0(Double) -> String
 
 pub fn float_frexp(Double) -> (Double, Int64)
 
 pub fn float_ldexp(Double, Int64) -> Double
 
 pub fn float_neg(Double) -> Double
-
-pub fn flush_out(OutChannel) -> Unit
 
 pub fn[K, V, A] foldl((A, K, V) -> A raise?, A, Func[K, V]) -> A raise?
 
@@ -114,12 +99,6 @@ pub fn implode(@list.List[String]) -> String
 pub fn[A, B : Compare] increasing((A) -> B raise?, A, A) -> Bool raise?
 
 pub fn[A : Eq] index(A, @list.List[A]) -> Int32 raise
-
-pub fn input_byte(InChannel) -> Int64 raise
-
-pub fn input_char(InChannel) -> Char raise
-
-pub fn input_line(InChannel) -> String raise
 
 pub fn[A : Eq] insert(A, @list.List[A]) -> @list.List[A]
 
@@ -183,12 +162,6 @@ pub fn[A, B, C] nsplit((A) -> (B, A) raise?, @list.List[C], A) -> (@list.List[B]
 
 pub fn ocaml_string_get(String, Int32) -> Char raise
 
-pub fn open_in(String) -> InChannel raise
-
-pub fn open_out(String) -> OutChannel
-
-pub fn output_string(OutChannel, String) -> Unit
-
 pub fn[A] partition((A) -> Bool raise?, @list.List[A]) -> (@list.List[A], @list.List[A]) raise?
 
 pub fn[A] qmap((A) -> A raise?, @list.List[A]) -> @list.List[A] raise?
@@ -245,13 +218,7 @@ pub fn string_length(String) -> Int32
 
 pub fn string_make(Int64, Char) -> String raise
 
-pub fn string_of_file(String) -> String raise
-
-pub fn string_of_float(Double) -> String
-
 pub fn string_sub(String, Int32, Int32) -> String raise
-
-pub fn strings_of_file(String) -> @list.List[String] raise
 
 pub fn[A] striplist((A) -> (A, A) raise, A) -> @list.List[A] raise
 
@@ -260,16 +227,6 @@ pub fn[A : Eq] subset(@list.List[A], @list.List[A]) -> Bool
 pub fn[A : Eq] subtract(@list.List[A], @list.List[A]) -> @list.List[A]
 
 pub fn[A] subtract_eq((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
-
-pub fn sys_command(String) -> Int32
-
-pub fn sys_file_exists(String) -> Bool
-
-pub fn sys_remove(String) -> Unit raise
-
-pub fn temp_file(String, String) -> String
-
-pub let temp_path : @ref.Ref[String]
 
 pub fn[A, B] time((A) -> B raise, A) -> B raise
 
@@ -310,23 +267,12 @@ pub(all) suberror AssertFailure {
 }
 
 #derive(@debug.Debug)
-pub(all) suberror Break
-
-#derive(@debug.Debug)
-pub(all) suberror EndOfFile
-
-#derive(@debug.Debug)
 pub(all) suberror MatchFailure {
   MatchFailure(String)
 }
 
 #derive(@debug.Debug)
 pub(all) suberror NotFound
-
-#derive(@debug.Debug)
-pub(all) suberror SysError {
-  SysError(String)
-}
 
 #derive(@debug.Debug)
 pub(all) suberror Unchanged
@@ -343,16 +289,6 @@ pub enum Func[K, V] {
   Empty
   Leaf(Int32, @list.List[(K, V)])
   Branch(Int32, Int32, Func[K, V], Func[K, V])
-}
-
-pub struct InChannel {
-  text : String
-  mut pos : Int32
-}
-
-pub struct OutChannel {
-  name : String
-  buf : StringBuilder
 }
 
 // Type aliases

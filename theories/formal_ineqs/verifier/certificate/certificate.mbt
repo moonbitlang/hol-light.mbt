@@ -232,10 +232,10 @@ pub fn domain_str(x25 : @list.List[Double], x26 : @list.List[Double]) -> String 
   let x = x25
   let z = x26
   let s1 = x.map(fn(x27 : Double) -> String {
-    @lib.string_of_float(x27)
+    x27.to_string()
   })
   let s2 = z.map(fn(x28 : Double) -> String {
-    @lib.string_of_float(x28)
+    x28.to_string()
   })
   let t29 = (s2).to_array().join("; ")
   (((("[" + (s1).to_array().join("; ")) + "], [") + t29) + "]")

@@ -23641,50 +23641,17 @@ pub fn powermod(
 ///|
 /// factor
 fn step_204() -> Unit {
-  let suck_file : (String) -> String raise = fn(
-    x2697 : String,
-  ) -> String raise {
-    let s = x2697
-    let data = @lib.string_of_file(s)
-    @lib.sys_remove(s)
-    data
-  }
-  let extract_output : (String) -> @list.List[(@num.Num, @num.Num)] raise = fn(
-    x2698 : String,
-  ) -> @list.List[(@num.Num, @num.Num)] raise {
-    let s_1 = x2698
-    let l0 = @lib.explode(s_1)
-    let l0_p = l0.rev()
-    let l1 = @lib.chop_list(@lib.index("]", l0_p), l0_p).1
-    let l2 = @lib.chop_list(@lib.index("[", l1), l1).0.rev().prepend("[")
-    // GP prints the factorisation as a matrix `[p1, e1; p2, e2; ...]`: read
-    // the numbers off in order and pair them up.
-    let nums : Array[@num.Num] = []
-    let mut digits = ""
-    for c in @lib.implode(l2) {
-      if c >= '0' && c <= '9' {
-        digits = digits + c.to_string()
-      } else if digits != "" {
-        nums.push(@num.num_of_string(digits))
-        digits = ""
-      }
-    }
-    @list.List(Array::makei(nums.length() / 2, i => (nums[2 * i], nums[2 * i + 1])))
-  }
   factor_c.set(fn(x2702 : @num.Num) -> @list.List[(@num.Num, @num.Num)] raise {
     let n = x2702
     if @num.eq_num(n, num_1()) {
       @list.List([])
     } else {
-      let filename = @lib.temp_file("pocklington", ".out")
-      let t2703 = "))  \n quit' | gp >" + (filename + " 2>/dev/null")
-      let s_2 = "echo 'print(factorint(" + (@num.string_of_num(n) + t2703)
-      if Int::to_int64(@lib.sys_command(s_2)) == 0L {
-        let output = suck_file(filename)
-        extract_output(output)
-      } else {
-        raise Failure("factor: Call to GP/PARI failed")
-      }
+      let factors = @lib.factorint(@num.big_int_of_num(n))
+      @list.List(
+        factors.map(pair => {
+          (@num.num_of_big_int(pair.0), @num.num_of_int(pair.1))
+        }),
+      )
     }
   })
 }

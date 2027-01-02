@@ -3,9 +3,7 @@
 ///|
 /// `get_dir`
 pub fn get_dir(x1 : String) -> String {
-  let dir_name = x1
-  let _ = @lib.sys_file_exists(dir_name)
-  dir_name
+  x1
 }
 
 ///|
@@ -54,10 +52,20 @@ pub fn log_fmt(x : String) -> @pp.Formatter? raise {
 }
 
 ///|
+let log_contents_c : @lib.Cell[(String) -> String?] = @lib.Cell::new("log_contents")
+
+///|
+/// Return the buffered contents of an open or previously closed log.
+pub fn log_contents(x : String) -> String? {
+  (log_contents_c.get())(x)
+}
+
+///|
 /// open_log, close_log, close_all_logs, append_to_log, log_fmt
 fn step_1() -> Unit {
   let logs = Ref::{ val: @list.List([]) }
-  let log_for_name : (String) -> (@lib.OutChannel, @pp.Formatter)? raise = fn(x2 : String) -> (@lib.OutChannel, @pp.Formatter)? raise {
+  let closed_logs : Map[String, String] = Map([])
+  let log_for_name : (String) -> (StringBuilder, @pp.Formatter)? raise = fn(x2 : String) -> (StringBuilder, @pp.Formatter)? raise {
     let name = x2
     try {
       Some(@lib.assoc(name, logs.val))
@@ -66,12 +74,12 @@ fn step_1() -> Unit {
       e => raise e
     }
   }
-  let add_log : (String) -> (((@lib.OutChannel, @pp.Formatter)) -> Unit raise) raise = fn(x3 : String) -> (((@lib.OutChannel, @pp.Formatter)) -> Unit raise) {
+  let add_log : (String) -> (((StringBuilder, @pp.Formatter)) -> Unit raise) raise = fn(x3 : String) -> (((StringBuilder, @pp.Formatter)) -> Unit raise) {
     let name_1 = x3
-    fn(x4 : (@lib.OutChannel, @pp.Formatter)) -> Unit {
-      let (c, fmt) = x4
+    fn(x4 : (StringBuilder, @pp.Formatter)) -> Unit {
+      let (buf, fmt) = x4
       {
-        logs.val = (logs.val).prepend((name_1, (c, fmt)))
+        logs.val = (logs.val).prepend((name_1, (buf, fmt)))
         ()
       }
     }
@@ -79,7 +87,7 @@ fn step_1() -> Unit {
   let delete_log : (String) -> Unit raise = fn(x5 : String) -> Unit {
     let name_2 = x5
     {
-      logs.val = @lib.filter(fn(x6 : (String, (@lib.OutChannel, @pp.Formatter))) -> Bool {
+      logs.val = @lib.filter(fn(x6 : (String, (StringBuilder, @pp.Formatter))) -> Bool {
         let (n, _) = x6
         (n != name_2)
       }, logs.val)
@@ -90,15 +98,16 @@ fn step_1() -> Unit {
     let name_3 = x7
     match log_for_name(name_3) {
       None => ()
-      Some((c_1, _)) => {
-        @lib.close_out(c_1)
+      Some((buf, fmt)) => {
+        @pp.Formatter::print_flush(fmt)
+        closed_logs[name_3] = buf.to_string()
         delete_log(name_3)
       }
     }
   }
   let close_all_logs : (Unit) -> Unit raise = fn(x8 : Unit) -> Unit raise {
     let _ = x8
-    let names = logs.val.map(fn(x9 : (String, (@lib.OutChannel, @pp.Formatter))) -> String {
+    let names = logs.val.map(fn(x9 : (String, (StringBuilder, @pp.Formatter))) -> String {
       x9.0
     })
     let _ = names.map(close_log)
@@ -109,11 +118,10 @@ fn step_1() -> Unit {
     match log_for_name(name_4) {
       Some(_) => ()
       None => {
-        let _ = get_dir("log")
-        let log_name = @lib.filename_concat("log", (@lib.filename_basename(name_4) + ".log"))
-        let c_2 = @lib.open_out(log_name)
-        let fmt_1 = @printer.formatter_of_out_channel(c_2)
-        add_log(name_4)((c_2, fmt_1))
+        closed_logs.remove(name_4)
+        let buf = StringBuilder()
+        let fmt_1 = @pp.formatter_of_buffer(buf)
+        add_log(name_4)((buf, fmt_1))
       }
     }
   }
@@ -139,12 +147,21 @@ fn step_1() -> Unit {
       Some((_, fmt_3)) => Some(fmt_3)
     }
   }
+  let log_contents : (String) -> String? = fn(name_7 : String) -> String? {
+    for entry in logs.val {
+      if entry.0 == name_7 {
+        return Some(entry.1.0.to_string())
+      }
+    }
+    closed_logs.get(name_7)
+  }
   let (open_log_1, close_log_1, close_all_logs_1, append_to_log_1, log_fmt_1) = (open_log, close_log, close_all_logs, append_to_log, log_fmt)
   open_log_c.set(open_log_1)
   close_log_c.set(close_log_1)
   close_all_logs_c.set(close_all_logs_1)
   append_to_log_c.set(append_to_log_1)
   log_fmt_c.set(log_fmt_1)
+  log_contents_c.set(log_contents)
 }
 
 ///|

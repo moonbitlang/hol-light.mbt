@@ -7,10 +7,32 @@ pub(all) suberror Fatal {
 }
 
 ///|
+/// Nearest integer (`%.0f`, ties to even) for `time_string`.
+fn format_seconds(x : Double) -> String {
+  if x.is_nan() {
+    return "nan"
+  }
+  if x.is_inf() {
+    return if x > 0.0 { "inf" } else { "-inf" }
+  }
+  let neg = x < 0.0
+  let a = x.abs()
+  let f = a.floor()
+  let d = a - f
+  let r = if d > 0.5 || (d == 0.5 && f % 2.0 == 1.0) { f + 1.0 } else { f }
+  let digits = if r < 9.0e18 { r.to_int64().to_string() } else { r.to_string() }
+  if neg {
+    "-" + digits
+  } else {
+    digits
+  }
+}
+
+///|
 /// `time_string`
 pub fn time_string(x1 : Unit) -> String {
   let _ = x1
-  (("time(" + @lib.float_fixed0({
+  (("time(" + format_seconds({
     (@lib.cpu_time.val)()
   })) + ")")
 }

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light_theories/formal_ineqs/tests/log"
 
 import {
@@ -17,6 +17,8 @@ pub fn get_dir(String) -> String
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
+
+pub fn log_contents(String) -> String?
 
 pub fn log_fmt(String) -> @pp.Formatter? raise
 

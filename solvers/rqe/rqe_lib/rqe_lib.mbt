@@ -31,7 +31,7 @@ pub fn[TA, TB] ptime(x5 : (TB) -> TA raise, x6 : TB) -> ((TA, Double)) raise {
   errdefer {
     let total_time = (@lib.cpu_time.val)() - start_time
     @pp.std_formatter.print_string(
-      "Failed after (user) CPU time of " + @lib.string_of_float(total_time) + ": ",
+      "Failed after (user) CPU time of " + total_time.to_string() + ": ",
     )
   }
   let result = f(x)

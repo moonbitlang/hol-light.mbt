@@ -1,5 +1,4 @@
 import {
-  "moonbitlang/core/string",
   "moonbitlang/hol_light/num",
   "moonbitlang/core/list",
   "moonbitlang/core/encoding/utf8",
@@ -14,4 +13,5 @@ import {
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/string",
 } for "wbtest"
