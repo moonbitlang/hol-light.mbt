@@ -1099,9 +1099,9 @@ fn step_1() -> Unit raise {
                       1L
                     } else if variable_order(x2)(x1_1) {
                       -1L
-                    } else if @num.lt_num(n1, n2) {
+                    } else if n1 < n2 {
                       -1L
-                    } else if @num.lt_num(n2, n1) {
+                    } else if n2 < n1 {
                       1L
                     } else {
                       lexorder(vs1, vs2)
@@ -1125,7 +1125,7 @@ fn step_1() -> Unit raise {
                         x72 : @num.Num,
                       ) -> ((@num.Num) -> @num.Num raise) {
                         fn(x73 : @num.Num) -> @num.Num {
-                          @num.add_num(x72, x73)
+                          x72 + x73
                         }
                       })(
                         (fn(x74 : (@kernel.Term, @num.Num)) -> @num.Num {
@@ -1145,7 +1145,7 @@ fn step_1() -> Unit raise {
                         x77 : @num.Num,
                       ) -> ((@num.Num) -> @num.Num raise) {
                         fn(x78 : @num.Num) -> @num.Num {
-                          @num.add_num(x77, x78)
+                          x77 + x78
                         }
                       })(
                         (fn(x79 : (@kernel.Term, @num.Num)) -> @num.Num {
@@ -1156,9 +1156,9 @@ fn step_1() -> Unit raise {
                     vdegs2,
                     @num.num_0,
                   )
-                  if @num.lt_num(deg1, deg2) {
+                  if deg1 < deg2 {
                     -1L
-                  } else if @num.gt_num(deg1, deg2) {
+                  } else if deg1 > deg2 {
                     1L
                   } else {
                     lexorder(vdegs1, vdegs2)

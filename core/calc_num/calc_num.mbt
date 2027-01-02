@@ -991,9 +991,9 @@ fn step_22() -> Unit raise {
         let tm_1 = x97
         match tm_1 {
           @kernel.Term::Comb(@kernel.Term::Const("BIT1", _), t_1) =>
-            @num.add_num(@num.mult_num(num_2, dest_raw_numeral(t_1)), num_1)
+            num_2 * dest_raw_numeral(t_1) + num_1
           @kernel.Term::Comb(@kernel.Term::Const("BIT0", _), t_2) =>
-            @num.mult_num(num_2, dest_raw_numeral(t_2))
+            num_2 * dest_raw_numeral(t_2)
           @kernel.Term::Const("_0", _) => num_0
           _ => raise @lib.MatchFailure("tscript.ml:259")
         }
@@ -5174,15 +5174,12 @@ fn step_22() -> Unit raise {
               } else {
                 let t568 = @num.num_of_int64(l)
                 let t567 = @num.num_of_int64(k_6)
-                if @num.le_num(
-                    @num.mult_num(@num.num_of_int64(k_6), t567),
-                    t568,
-                  ) {
+                if @num.num_of_int64(k_6) * t567 <= t568 {
                   true
                 } else {
                   let t570 = @num.num_of_int64(k_6)
                   let t569 = @num.num_of_int64(l)
-                  @num.le_num(@num.mult_num(@num.num_of_int64(l), t569), t570)
+                  @num.num_of_int64(l) * t569 <= t570
                 }
               }) {
               match (mtm_13, ntm_15) {
@@ -5296,9 +5293,9 @@ fn step_22() -> Unit raise {
             } else {
               let mval = dest_raw_numeral(mtm_13)
               let nval = dest_raw_numeral(ntm_15)
-              if @num.le_num(nval, mval) {
+              if nval <= mval {
                 let ptm_21 = @kernel.rand(
-                  @nums.mk_numeral(@num.sub_num(mval, nval)),
+                  @nums.mk_numeral(mval - nval),
                 )
                 let th2_15 = num_add_rule_1(ntm_15)(ptm_21)
                 let th3_13 = num_adc_rule_1(mtm_13)(ntm_15)
@@ -5329,7 +5326,7 @@ fn step_22() -> Unit raise {
                 )(th1_26)
               } else {
                 let ptm_22 = @kernel.rand(
-                  @nums.mk_numeral(@num.sub_num(nval, mval)),
+                  @nums.mk_numeral(nval - mval),
                 )
                 let th2_16 = num_add_rule_1(mtm_13)(ptm_22)
                 let th3_14 = num_adc_rule_1(ntm_15)(mtm_13)
@@ -7283,14 +7280,14 @@ fn gen_num_square_rule_l(
             let mnum = dest_raw_numeral(mtm_11)
             let hnum = dest_raw_numeral(htm_1)
             let btm_8 = @kernel.rand(
-              @nums.mk_numeral(@num.mult_num(@num.mult_num(num_2, lnum), mnum)),
+              @nums.mk_numeral(num_2 * lnum * mnum),
             )
-            let t483 = @num.mult_num(@num.mult_num(num_2, lnum), hnum)
+            let t483 = num_2 * lnum * hnum
             let ctm_3 = @kernel.rand(
-              @nums.mk_numeral(@num.add_num(@num.mult_num(mnum, mnum), t483)),
+              @nums.mk_numeral(mnum * mnum + t483),
             )
             let dtm_2 = @kernel.rand(
-              @nums.mk_numeral(@num.mult_num(@num.mult_num(num_2, hnum), mnum)),
+              @nums.mk_numeral(num_2 * hnum * mnum),
             )
             let th_10 = @kernel.inst_rule(
               @list.List([
@@ -7541,10 +7538,10 @@ fn step_25() -> Unit raise {
         @lib.failure()
       } else {
         let x = @basics.dest_numeral(r)
-        if @num.eq_num(x, @num.num_of_int64(0L)) {
+        if x == @num.num_of_int64(0L) {
           tth
         } else {
-          let tm_p = @nums.mk_numeral(@num.sub_num(x, @num.num_of_int64(1L)))
+          let tm_p = @nums.mk_numeral(x - @num.num_of_int64(1L))
           let th1 = num_suc_conv(@kernel.mk_comb(suc, tm_p))
           @bool.mp(@kernel.inst_rule(@list.List([(tm_p, m), (r, n)]), pth), th1)
         }
@@ -7660,12 +7657,12 @@ fn step_26() -> Unit raise {
       let (l, r) = @basics.dest_binop(minus, tm)
       let ln = @basics.dest_numeral(l)
       let rn = @basics.dest_numeral(r)
-      if @num.le_num(ln, rn) {
+      if ln <= rn {
         let pth = @kernel.inst_rule(@list.List([(l, p), (r, n)]), pth0)
         let th0 = @bool.eqt_elim(num_le_conv(@basics.mk_binop(le, l, r)))
         @bool.mp(pth, th0)
       } else {
-        let kn = @num.sub_num(ln, rn)
+        let kn = ln - rn
         let k = @nums.mk_numeral(kn)
         let pth_1 = @kernel.inst_rule(
           @list.List([(k, m), (l, p), (r, n)]),
@@ -7741,7 +7738,7 @@ fn step_27() -> Unit raise {
     let x = x722
     fn(x723 : @num.Num) -> @kernel.Thm raise {
       let y = x723
-      if @num.eq_num(y, @num.num_0) {
+      if y == @num.num_0 {
         @bool.spec(@nums.mk_numeral(x), pth0)
       } else {
         let k = @num.quo_num(x, y)
@@ -7884,18 +7881,18 @@ fn step_28() -> Unit raise {
     x738 : @num.Num,
   ) -> @kernel.Thm raise {
     let n = x738
-    let n_p = @num.sub_num(n, @num.num_of_int64(1L))
+    let n_p = n - @num.num_of_int64(1L)
     num_suc_conv(@kernel.mk_comb(suc, @nums.mk_numeral(n_p)))
   }
   fn num_fact_conv_1(x739 : @num.Num) -> @kernel.Thm raise {
     let n_1 = x739
-    if @num.eq_num(n_1, @num.num_of_int64(0L)) {
+    if n_1 == @num.num_of_int64(0L) {
       pth_0
     } else {
       let th0 = mksuc(n_1)
       let tmx = @kernel.rand(@equal.lhand(@kernel.concl(th0)))
       let tm0 = @kernel.rand(@kernel.concl(th0))
-      let th1 = num_fact_conv_1(@num.sub_num(n_1, @num.num_of_int64(1L)))
+      let th1 = num_fact_conv_1(n_1 - @num.num_of_int64(1L))
       let tm1 = @kernel.rand(@kernel.concl(th1))
       let th2 = num_mult_conv(@basics.mk_binop(mul, tm0, tm1))
       let tm2 = @kernel.rand(@kernel.concl(th2))
@@ -8221,8 +8218,8 @@ fn step_38() -> Unit raise {
   num_conv_c.set(fn(x788 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x788
     let t789 = @num.num_of_int64(1L)
-    let n = @num.sub_num(@basics.dest_numeral(tm), t789)
-    if @num.lt_num(n, @num.num_of_int64(0L)) {
+    let n = @basics.dest_numeral(tm) - t789
+    if n < @num.num_of_int64(0L) {
       raise Failure("num_CONV")
     } else {
       let tm_p = @nums.mk_numeral(n)

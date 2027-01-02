@@ -17612,9 +17612,9 @@ fn step_497() -> Unit raise {
   fn blog(x2000 : Int64, x2001 : @num.Num) -> Int64 raise {
     let k = x2000
     let n = x2001
-    if @num.eq_num(n, @num.num_1) {
+    if n == @num.num_1 {
       k
-    } else if @num.lt_num(n, @num.num_1) {
+    } else if n < @num.num_1 {
       raise Failure("Not a power of 2")
     } else {
       let t2002 = @num.div_num(n, @num.num_2)
@@ -40440,7 +40440,7 @@ fn step_893() -> Unit raise {
       ) => {
         let m = dest_word_ty(mty)
         let n = dest_word_ty(nty)
-        let k = @num.quo_num(@num.sub_num(@num.add_num(n, m), @num.num_1), m)
+        let k = @num.quo_num(n + m - @num.num_1, m)
         let t4659 = (@basics.mk_finty(n), n_ty)
         let t4660 = @kernel.inst_type(
           @list.List([(@basics.mk_finty(m), m_ty), t4659]),
@@ -41757,7 +41757,7 @@ fn step_898() -> Unit raise {
   fn ctza(x4878 : Int64, x4879 : @num.Num) -> Int64 raise {
     let a = x4878
     let n = x4879
-    if @num.eq_num(@num.mod_num(n, @num.num_2), @num.num_0) {
+    if @num.mod_num(n, @num.num_2) == @num.num_0 {
       let t4880 = @num.quo_num(n, @num.num_2)
       ctza((a + 1L), t4880)
     } else {
@@ -41948,7 +41948,7 @@ fn step_898() -> Unit raise {
         )
         let mtm = @kernel.rand(@kernel.concl(th2))
         let m = @basics.dest_numeral(mtm)
-        if @num.eq_num(m, @num.num_0) {
+        if m == @num.num_0 {
           let t4899 = @drule.match_mp(pth_0)(th2)
           @equal.conv_rule(@equal.rand_conv(word_size_conv().val), t4899)
         } else {
@@ -41994,8 +41994,8 @@ fn step_899() -> Unit raise {
     fn clza(x4903 : Int64, x4904 : @num.Num) -> Int64 raise {
       let a = x4903
       let n = x4904
-      if @num.lt_num(n, m) {
-        let t4905 = @num.mult_num(@num.num_2, n)
+      if n < m {
+        let t4905 = @num.num_2 * n
         clza((a + 1L), t4905)
       } else {
         a
@@ -42003,7 +42003,7 @@ fn step_899() -> Unit raise {
     }
     fn(x4906 : @num.Num) -> Int64 raise {
       let n_1 = x4906
-      if @num.eq_num(n_1, @num.num_0) {
+      if n_1 == @num.num_0 {
         k
       } else {
         let t4907 = clza(-1L, n_1)
@@ -42128,7 +42128,7 @@ fn step_899() -> Unit raise {
         )
         let mtm = @kernel.rand(@kernel.concl(th2))
         let m_1 = @basics.dest_numeral(mtm)
-        if @num.eq_num(m_1, @num.num_0) {
+        if m_1 == @num.num_0 {
           let t4919 = @drule.match_mp(pth_0)(th2)
           @equal.conv_rule(@equal.rand_conv(word_size_conv().val), t4919)
         } else {
@@ -43694,11 +43694,11 @@ fn step_924() -> Unit raise {
     let n = x5128
     let m = x5129
     let i = x5130
-    if @num.lt_num(n, m) {
+    if n < m {
       i
     } else {
       let t5131 = (i + 1L)
-      log2(n, @num.mult_num(@num.num_2, m), t5131)
+      log2(n, @num.num_2 * m, t5131)
     }
   }
   let log2_1 : (@num.Num) -> @num.Num raise = fn(
@@ -43751,7 +43751,7 @@ fn step_924() -> Unit raise {
         let ntm = @kernel.rand(@kernel.rand(@kernel.rand(@kernel.concl(eth))))
         let mty = dest_word_ty(@kernel.type_of(mtm))
         let nty = dest_word_ty(@kernel.type_of(ntm))
-        let pty = @num.add_num(@num.max_num(mty, nty), @num.num_1)
+        let pty = @num.max_num(mty, nty) + @num.num_1
         let t5136 = (@basics.mk_finty(pty), p_ty)
         let t5137 = (@basics.mk_finty(nty), n_ty)
         let th = @kernel.inst_type(
@@ -43783,7 +43783,7 @@ fn step_924() -> Unit raise {
         )
         let mty_1 = dest_word_ty(@kernel.type_of(mtm_1))
         let nty_1 = dest_word_ty(@kernel.type_of(ntm_1))
-        let pty_1 = @num.add_num(mty_1, nty_1)
+        let pty_1 = mty_1 + nty_1
         let t5139 = (@basics.mk_finty(pty_1), p_ty)
         let t5140 = (@basics.mk_finty(nty_1), n_ty)
         let th_1 = @kernel.inst_type(
@@ -43864,9 +43864,9 @@ fn step_925() -> Unit raise {
       match tm {
         @kernel.Term::Comb(@kernel.Term::Const("val", _), _) => {
           let m = dest_word_ty(@kernel.type_of(@kernel.rand(tm)))
-          if @num.eq_num(m, n) {
+          if m == n {
             @kernel.refl(tm)
-          } else if @num.gt_num(m, n) {
+          } else if m > n {
             raise Failure("VAL_WORD_ADJUST_CONV: too small")
           } else {
             let t5149 = (@basics.mk_finty(n), n_ty)
@@ -44816,11 +44816,11 @@ fn step_927() -> Unit raise {
     let n = x5278
     let m = x5279
     let i = x5280
-    if @num.lt_num(n, m) {
+    if n < m {
       i
     } else {
       let t5281 = (i + 1L)
-      log2(n, @num.mult_num(@num.num_2, m), t5281)
+      log2(n, @num.num_2 * m, t5281)
     }
   }
   let _ : (@num.Num) -> @num.Num raise = fn(
@@ -44833,11 +44833,11 @@ fn step_927() -> Unit raise {
     let n_2 = x5283
     let m_1 = x5284
     let i_1 = x5285
-    if @num.le_num(@num.minus_num(m_1), n_2) && @num.lt_num(n_2, m_1) {
+    if -m_1 <= n_2 && n_2 < m_1 {
       i_1
     } else {
       let t5286 = (i_1 + 1L)
-      ilog2(n_2, @num.mult_num(@num.num_2, m_1), t5286)
+      ilog2(n_2, @num.num_2 * m_1, t5286)
     }
   }
   let ilog2_1 : (@num.Num) -> @num.Num raise = fn(
@@ -44879,7 +44879,7 @@ fn step_927() -> Unit raise {
           @kernel.Term::Comb(@kernel.Term::Const("val", _), ntm)
         ) => {
           let nty = dest_word_ty(@kernel.type_of(ntm))
-          let pty = @num.add_num(nty, @num.num_1)
+          let pty = nty + @num.num_1
           let t5292 = (@basics.mk_finty(pty), p_ty)
           let th = @kernel.inst_type(
             @list.List([(@basics.mk_finty(nty), n_ty), t5292]),
@@ -44898,7 +44898,7 @@ fn step_927() -> Unit raise {
             @kernel.rand(@kernel.rand(@kernel.concl(eth))),
           )
           let nty_1 = dest_word_ty(@kernel.type_of(ntm_1))
-          let pty_1 = @num.add_num(nty_1, @num.num_1)
+          let pty_1 = nty_1 + @num.num_1
           let t5294 = (@basics.mk_finty(pty_1), p_ty)
           let th_1 = @kernel.inst_type(
             @list.List([(@basics.mk_finty(nty_1), n_ty), t5294]),
@@ -44927,7 +44927,7 @@ fn step_927() -> Unit raise {
           )
           let mty = dest_word_ty(@kernel.type_of(mtm))
           let nty_2 = dest_word_ty(@kernel.type_of(ntm_2))
-          let pty_2 = @num.add_num(@num.max_num(mty, nty_2), @num.num_1)
+          let pty_2 = @num.max_num(mty, nty_2) + @num.num_1
           let t5296 = (@basics.mk_finty(pty_2), p_ty)
           let t5297 = (@basics.mk_finty(nty_2), n_ty)
           let th_2 = @kernel.inst_type(
@@ -44962,7 +44962,7 @@ fn step_927() -> Unit raise {
           )
           let mty_1 = dest_word_ty(@kernel.type_of(mtm_1))
           let nty_3 = dest_word_ty(@kernel.type_of(ntm_3))
-          let pty_3 = @num.add_num(@num.max_num(mty_1, nty_3), @num.num_1)
+          let pty_3 = @num.max_num(mty_1, nty_3) + @num.num_1
           let t5299 = (@basics.mk_finty(pty_3), p_ty)
           let t5300 = (@basics.mk_finty(nty_3), n_ty)
           let th_3 = @kernel.inst_type(
@@ -44997,7 +44997,7 @@ fn step_927() -> Unit raise {
           )
           let mty_2 = dest_word_ty(@kernel.type_of(mtm_2))
           let nty_4 = dest_word_ty(@kernel.type_of(ntm_4))
-          let pty_4 = @num.add_num(mty_2, nty_4)
+          let pty_4 = mty_2 + nty_4
           let t5302 = (@basics.mk_finty(pty_4), p_ty)
           let t5303 = (@basics.mk_finty(nty_4), n_ty)
           let th_4 = @kernel.inst_type(
@@ -45079,9 +45079,9 @@ fn step_928() -> Unit raise {
       match tm {
         @kernel.Term::Comb(@kernel.Term::Const("ival", _), _) => {
           let m = dest_word_ty(@kernel.type_of(@kernel.rand(tm)))
-          if @num.eq_num(m, n) {
+          if m == n {
             @kernel.refl(tm)
-          } else if @num.gt_num(m, n) {
+          } else if m > n {
             raise Failure("IVAL_WORD_ADJUST_CONV: too small")
           } else {
             let t5312 = (@basics.mk_finty(n), n_ty)

@@ -1273,7 +1273,7 @@ fn step_95() -> Unit raise {
             let (mtm, ntm) = @basics.dest_binop(ns_tm, mn)
             let m = @basics.dest_numeral(mtm)
             let n = @basics.dest_numeral(ntm)
-            if @num.lt_num(n, m) {
+            if n < m {
               let th1 = @kernel.inst_rule(
                 @list.List([(ftm, f_tm), (mtm, m_tm), (ntm, n_tm)]),
                 pth_0,
@@ -1284,7 +1284,7 @@ fn step_95() -> Unit raise {
                   @calc_num.num_lt_conv(@equal.lhand(@kernel.concl(th1))),
                 ),
               )
-            } else if @num.eq_num(n, m) {
+            } else if n == m {
               let t85 = @kernel.inst_rule(
                 @list.List([(ftm, f_tm), (mtm, m_tm)]),
                 pth_1,

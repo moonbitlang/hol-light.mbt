@@ -1337,7 +1337,7 @@ pub fn is_intconst(x140 : @kernel.Term) -> Bool raise {
       @kernel.Term::Comb(@kernel.Term::Const("int_of_num", _), n_1)
     ) =>
       @nums.is_numeral(n_1) &&
-      !@num.eq_num(@basics.dest_numeral(n_1), @num.num_0)
+      @basics.dest_numeral(n_1) != @num.num_0
     _ => false
   }
 }
@@ -1354,8 +1354,8 @@ pub fn dest_intconst(x141 : @kernel.Term) -> @num.Num raise {
       @kernel.Term::Comb(@kernel.Term::Const("int_of_num", _), n_1)
     ) => {
       let nn = @basics.dest_numeral(n_1)
-      if @num.neq_num(nn, @num.num_0) {
-        @num.minus_num(@basics.dest_numeral(n_1))
+      if nn != @num.num_0 {
+        -@basics.dest_numeral(n_1)
       } else {
         raise Failure("dest_intconst")
       }
@@ -1377,8 +1377,8 @@ fn step_39() -> Unit raise {
   }
   mk_intconst_c.set(fn(x143 : @num.Num) -> @kernel.Term raise {
     let x = x143
-    if @num.lt_num(x, @num.num_0) {
-      @kernel.mk_comb(neg_tm, mk_numconst(@num.minus_num(x)))
+    if x < @num.num_0 {
+      @kernel.mk_comb(neg_tm, mk_numconst(-x))
     } else {
       mk_numconst(x)
     }
@@ -5580,8 +5580,8 @@ fn step_359() -> Unit raise {
                   let n = @kernel.rand(r)
                   let m_p = @basics.dest_numeral(m)
                   let n_p = @basics.dest_numeral(n)
-                  if @num.le_num(m_p, n_p) {
-                    let p = @nums.mk_numeral(@num.sub_num(n_p, m_p))
+                  if m_p <= n_p {
+                    let p = @nums.mk_numeral(n_p - m_p)
                     let th1_1 = @kernel.inst_rule(
                       @list.List([(m, m_tm), (p, n_tm)]),
                       pth2,
@@ -5595,7 +5595,7 @@ fn step_359() -> Unit raise {
                     let th3 = @equal.ap_term(@kernel.rator(tm), t423)
                     @kernel.trans(th3, th1_1)
                   } else {
-                    let p_1 = @nums.mk_numeral(@num.sub_num(m_p, n_p))
+                    let p_1 = @nums.mk_numeral(m_p - n_p)
                     let th1_2 = @kernel.inst_rule(
                       @list.List([(n, m_tm), (p_1, n_tm)]),
                       pth3,
@@ -5621,8 +5621,8 @@ fn step_359() -> Unit raise {
                 let n_1 = @kernel.rand(@kernel.rand(r))
                 let m_p_1 = @basics.dest_numeral(m_1)
                 let n_p_1 = @basics.dest_numeral(n_1)
-                if @num.le_num(n_p_1, m_p_1) {
-                  let p_2 = @nums.mk_numeral(@num.sub_num(m_p_1, n_p_1))
+                if n_p_1 <= m_p_1 {
+                  let p_2 = @nums.mk_numeral(m_p_1 - n_p_1)
                   let th1_3 = @kernel.inst_rule(
                     @list.List([(n_1, m_tm), (p_2, n_tm)]),
                     pth4,
@@ -5639,7 +5639,7 @@ fn step_359() -> Unit raise {
                   let th4_1 = @equal.ap_thm(th3_2, @kernel.rand(tm))
                   @kernel.trans(th4_1, th1_3)
                 } else {
-                  let p_3 = @nums.mk_numeral(@num.sub_num(n_p_1, m_p_1))
+                  let p_3 = @nums.mk_numeral(n_p_1 - m_p_1)
                   let th1_4 = @kernel.inst_rule(
                     @list.List([(m_1, m_tm), (p_3, n_tm)]),
                     pth5,
@@ -9893,8 +9893,8 @@ fn step_445() -> Unit raise {
     fn(x953 : @num.Num) -> @num.Num raise {
       let y = x953
       let r_1 = @num.mod_num(x, y)
-      if @num.lt_num(r_1, @num.num_of_int64(0L)) {
-        @num.add_num(r_1, @num.abs_num(y))
+      if r_1 < @num.num_of_int64(0L) {
+        r_1 + @num.abs_num(y)
       } else {
         r_1
       }
@@ -9906,7 +9906,7 @@ fn step_445() -> Unit raise {
     let x_1 = x954
     fn(x955 : @num.Num) -> @num.Num raise {
       let y_1 = x955
-      @num.quo_num(@num.sub_num(x_1, emod_num(x_1)(y_1)), y_1)
+      @num.quo_num(x_1 - emod_num(x_1)(y_1), y_1)
     }
   }
   let int_divmod_conv : (@num.Num) -> ((@num.Num) -> @kernel.Thm raise) raise = fn(

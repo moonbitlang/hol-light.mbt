@@ -108,7 +108,7 @@ pub fn reachable_state_tac(
   let k = Int::to_int64(
     @lib.striplist(@pair.dest_pair, @basics.dest_gabs(@kernel.rator(itm)).0).length(),
   )
-  let t11 = " = " + @num.string_of_num(@num.pow2(@lib.int64_to_int(k)))
+  let t11 = " = " + @num.pow2(@lib.int64_to_int(k)).to_string()
   let _ = @lib.remark("State space size 2^" + (Int64::to_string(k) + t11))
   match @basics.strip_gabs(ptrans) {
     (More(tup, tail=More(tup_p, tail=Empty)), trans) => {

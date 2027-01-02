@@ -790,7 +790,7 @@ pub fn mk_let(assigs : List[(Term, Term)], bod : Term) -> Term raise {
 ///|
 /// The type `1`, `tybit0`/`tybit1` encoding of a positive integer.
 pub fn mk_finty(n : @num.Num) -> HolType raise {
-  if !@num.is_integer_num(n) || n < @num.num_1 {
+  if !n.is_integer() || n < @num.num_1 {
     raise Failure("mk_finty")
   }
   fn finty(n : @num.Num) -> HolType raise {

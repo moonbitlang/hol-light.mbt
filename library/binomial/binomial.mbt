@@ -3071,16 +3071,16 @@ fn step_29() -> Unit raise {
   let binom_tm = @term_syntax.parse_term("binom")
   fn binom_rule(x366 : @num.Num, x367 : @num.Num) -> @kernel.Thm raise {
     let (n, k) = (x366, x367)
-    if @num.lt_num(n, k) {
+    if n < k {
       let t368 = (@nums.mk_numeral(k), k_tm)
       let th = @kernel.inst_rule(
         @list.List([(@nums.mk_numeral(n), n_tm), t368]),
         pth_0,
       )
       @drule.mp_conv(@calc_num.num_lt_conv, th)
-    } else if @num.eq_num(n, k) {
+    } else if n == k {
       @kernel.inst_rule(@list.List([(@nums.mk_numeral(n), n_tm)]), pth_1)
-    } else if @num.lt_num(@num.mult_num(@num.num_of_int64(2L), k), n) {
+    } else if @num.num_of_int64(2L) * k < n {
       let t369 = (@nums.mk_numeral(k), k_tm)
       let th1 = @kernel.inst_rule(
         @list.List([(@nums.mk_numeral(n), n_tm), t369]),
@@ -3103,17 +3103,17 @@ fn step_29() -> Unit raise {
         ),
         th2,
       )
-      @kernel.trans(th3, binom_rule(n, @num.sub_num(n, k)))
+      @kernel.trans(th3, binom_rule(n, n - k))
     } else {
-      let th1_1 = binom_rule(@num.sub_num(n, @num.num_of_int64(1L)), k)
+      let th1_1 = binom_rule(n - @num.num_of_int64(1L), k)
       let y = @basics.dest_numeral(@kernel.rand(@kernel.concl(th1_1)))
-      let x = @num.mult_num(@num.div_num(n, @num.sub_num(n, k)), y)
+      let x = @num.div_num(n, n - k) * y
       let t373 = (@nums.mk_numeral(y), y_tm)
       let t374 = (@nums.mk_numeral(x), x_tm)
       let t375 = (@nums.mk_numeral(k), k_tm)
       let th2_1 = @kernel.inst_rule(
         @list.List([
-          (@nums.mk_numeral(@num.sub_num(n, @num.num_of_int64(1L))), n_tm),
+          (@nums.mk_numeral(n - @num.num_of_int64(1L)), n_tm),
           t375,
           t374,
           t373,

@@ -946,7 +946,7 @@ fn step_14() -> Unit raise {
           let (l, r) = @kernel.dest_comb(tm)
           if l == ptm &&
             @calc_int.is_realintconst(r) &&
-            @num.gt_num(@calc_int.dest_realintconst(r), @num.num_0) {
+            @calc_int.dest_realintconst(r) > @num.num_0 {
             @kernel.refl(tm)
           } else {
             @lib.failure()
@@ -1273,17 +1273,17 @@ fn step_17() -> Unit raise {
     let y1n = @calc_int.dest_realintconst(y1_p)
     let x2n = @calc_int.dest_realintconst(x2_p)
     let y2n = @calc_int.dest_realintconst(y2_p)
-    let t151 = @num.mult_num(x2n, y1n)
-    let x3n = @num.add_num(@num.mult_num(x1n, y2n), t151)
-    let y3n = @num.mult_num(y1n, y2n)
+    let t151 = x2n * y1n
+    let x3n = x1n * y2n + t151
+    let y3n = y1n * y2n
     let d = @num.gcd_num(x3n, y3n)
     let x3n_p = @num.quo_num(x3n, d)
     let y3n_p = @num.quo_num(y3n, d)
-    let (x3n_p_p, y3n_p_p) = if @num.gt_num(y3n_p, @num.num_of_int64(0L)) {
+    let (x3n_p_p, y3n_p_p) = if y3n_p > @num.num_of_int64(0L) {
       (x3n_p, y3n_p)
     } else {
-      let t152 = @num.minus_num(y3n_p)
-      (@num.minus_num(x3n_p), t152)
+      let t152 = -y3n_p
+      (-x3n_p, t152)
     }
     let x3_p = @calc_int.mk_realintconst(x3n_p_p)
     let y3_p = @calc_int.mk_realintconst(y3n_p_p)
@@ -1719,7 +1719,7 @@ fn step_19() -> Unit raise {
     let y2n = @calc_int.dest_realintconst(y2_p)
     let d1n = @num.gcd_num(x1n, y2n)
     let d2n = @num.gcd_num(x2n, y1n)
-    if @num.eq_num(d1n, @num.num_1) && @num.eq_num(d2n, @num.num_1) {
+    if d1n == @num.num_1 && d2n == @num.num_1 {
       let th0 = @kernel.inst_rule(
         @list.List([(x1_p, x1), (y1_p, y1), (x2_p, x2), (y2_p, y2)]),
         pth_nocancel,
