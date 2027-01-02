@@ -1331,12 +1331,9 @@ fn istriv(
   match x203 {
     @meson.FolTerm::Fvar(y) =>
       y == x ||
-      (try {
-        let t = @lib.list_assoc(y, sub)
-        istriv(sub, x, t)
-      } catch {
-        @lib.NotFound => false
-        e => raise e
+      (match sub.lookup(y) {
+        Some(t) => istriv(sub, x, t)
+        None => false
       })
     @meson.FolTerm::Fnapp(_, a) =>
       a.any((x204 : @meson.FolTerm) => istriv(sub, x, x204)) &&
@@ -1379,12 +1376,9 @@ fn unify_tm(
         unify_tms(sub, fargs, gargs)
       }
     (tm, @meson.FolTerm::Fvar(x)) | (@meson.FolTerm::Fvar(x), tm) =>
-      try {
-        let t = @lib.list_assoc(x, sub)
-        unify_tm(sub, tm, t)
-      } catch {
-        @lib.NotFound => add_subst(sub, x, tm)
-        e => raise e
+      match sub.lookup(x) {
+        Some(t) => unify_tm(sub, tm, t)
+        None => add_subst(sub, x, tm)
       }
   }
 }
@@ -1422,22 +1416,16 @@ fn unify_tm_off(
         unify_tms_off(off)(sub)(fargs)(gargs)
       }
     (_, @meson.FolTerm::Fvar(x)) => {
-      let x_1 = (x + off)
-      try {
-        let t = @lib.list_assoc(x_1, sub)
-        unify_tm_off(0L, sub, t1, t)
-      } catch {
-        @lib.NotFound => add_subst(sub, x_1, t1)
-        e => raise e
+      let x_1 = x + off
+      match sub.lookup(x_1) {
+        Some(t) => unify_tm_off(0L, sub, t1, t)
+        None => add_subst(sub, x_1, t1)
       }
     }
     (@meson.FolTerm::Fvar(x_2), _) =>
-      try {
-        let t_1 = @lib.list_assoc(x_2, sub)
-        unify_tm_off(off, sub, t_1, t2)
-      } catch {
-        @lib.NotFound => add_subst(sub, x_2, offset_term(off, t2))
-        e => raise e
+      match sub.lookup(x_2) {
+        Some(t_1) => unify_tm_off(off, sub, t_1, t2)
+        None => add_subst(sub, x_2, offset_term(off, t2))
       }
   }
 }
@@ -1490,12 +1478,9 @@ fn eq_var_tm(
   match x234 {
     @meson.FolTerm::Fvar(y) =>
       y == x ||
-      (try {
-        let t = @lib.list_assoc(y, sub)
-        eq_var_tm(sub, x, t)
-      } catch {
-        @lib.NotFound => false
-        e => raise e
+      (match sub.lookup(y) {
+        Some(t) => eq_var_tm(sub, x, t)
+        None => false
       })
     @meson.FolTerm::Fnapp(_, _) => false
   }
@@ -1515,20 +1500,14 @@ fn eq_term(
     (@meson.FolTerm::Fnapp(f, fa), @meson.FolTerm::Fnapp(g, ga)) =>
       f == g && eq_terms(sub)(fa)(ga)
     (_, @meson.FolTerm::Fvar(x)) =>
-      try {
-        let t = @lib.list_assoc(x, sub)
-        eq_term(sub, tm1, t)
-      } catch {
-        @lib.NotFound => eq_var_tm(sub, x, tm1)
-        e => raise e
+      match sub.lookup(x) {
+        Some(t) => eq_term(sub, tm1, t)
+        None => eq_var_tm(sub, x, tm1)
       }
     (@meson.FolTerm::Fvar(x_1), _) =>
-      try {
-        let t_1 = @lib.list_assoc(x_1, sub)
-        eq_term(sub, t_1, tm2)
-      } catch {
-        @lib.NotFound => eq_var_tm(sub, x_1, tm2)
-        e => raise e
+      match sub.lookup(x_1) {
+        Some(t_1) => eq_term(sub, t_1, tm2)
+        None => eq_var_tm(sub, x_1, tm2)
       }
   }
 }
@@ -7737,6 +7716,14 @@ priv struct ReconData {
   mapping : @list.List[(Int64, Int64)]
   sub : T1
 }
+
+///|
+fn lookup_mapping(data : ReconData, key : Int64) -> Int64 raise {
+  match data.mapping.lookup(key) {
+    Some(v) => v
+    None => raise @lib.NotFound
+  }
+}
 ///|
 /// `clause_index_mapping`
 fn[TA] clause_index_mapping(
@@ -7805,7 +7792,7 @@ fn prefix_problem(
   let data = x1019
   let rel : (Int64) -> Int64 raise = fn(x1021 : Int64) -> Int64 raise {
     let i = x1021
-    @lib.list_assoc(i, data.mapping)
+    lookup_mapping(data, i)
   }
   let t1031 = data.problem
   x1032 => {
@@ -8190,7 +8177,7 @@ fn[
   let ((i, v), (matl, matr), lmext) = x1042
   let acc = x1043
   let th_1 = x1044
-  let i_p = @lib.list_assoc(i, data_1.mapping)
+  let i_p = lookup_mapping(data_1, i)
   if i_p == Int::to_int64(matl.length()) {
     ()
   } else {
@@ -8299,7 +8286,7 @@ fn[
       (acc2, disj_cases_list(thi, botsl.concat(botsr.prepend(botj))))
     }
     LitmatExt::Matext(j_1, (clal_1, _), clext) => {
-      let j_p = @lib.list_assoc(j_1, data_2.mapping)
+      let j_p = lookup_mapping(data_2, j_1)
       if j_p == Int::to_int64(clal_1.length()) {
         ()
       } else {
@@ -8351,7 +8338,7 @@ fn[
       Litmat::Mat((_, mat_1)),
       Proof1::Decomposition(cla, ((i_1, _), v_1), prfs_2),
     ) => {
-      let i_p_1 = @lib.list_assoc(i_1, data_3.mapping)
+      let i_p_1 = lookup_mapping(data_3, i_1)
       if i_p_1 < Int::to_int64(mat_1.length()) {
         ()
       } else {
@@ -8447,14 +8434,11 @@ fn[
           ((
             x1066 : @kernel.Thm,
           ) => contradiction(th_2, x1066))(@kernel.assume_rule(flip_neg(liti)))
-        Proof1::Lemma => {
-          if @lib.list_mem_assoc(liti, lem_1) {
-            ()
-          } else {
-            raise @lib.AssertFailure("tscript.ml:1381:17")
+        Proof1::Lemma =>
+          match lem_1.lookup(liti) {
+            Some(th) => th
+            None => raise @lib.AssertFailure("tscript.ml:1381:17")
           }
-          @lib.list_assoc(liti, lem_1)
-        }
         Proof1::Extension(_, (prefix, postfix), prfs_3) => {
           let prefix_th = prefix_problem(data_3)(prefix)
           if @firstorder.copverb().val {
