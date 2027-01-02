@@ -31,5 +31,3 @@ import {
 import {
   "moonbitlang/hol_light/testkit",
 } for "test"
-
-formatter(ignore: [ "define.mbt" ])
