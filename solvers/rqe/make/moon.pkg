@@ -4,8 +4,8 @@ import {
 
 import {
   "moonbitlang/hol_light/theory",
-  "moonbitlang/hol_light/term_syntax",
-  "moonbitlang/hol_light/kernel",
+  "moonbitlang/hol_light_library/analysis",
+  "moonbitlang/hol_light_library/poly",
   "moonbitlang/hol_light_solvers/rqe/rqe_lib",
   "moonbitlang/hol_light_solvers/rqe/rqe_tactics_ext",
   "moonbitlang/hol_light_solvers/rqe/util",

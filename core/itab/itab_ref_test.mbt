@@ -1,7 +1,7 @@
 // Behaviour test for itab.ml.
 
 ///|
-using @testkit {sthm, ocaml_escaped}
+using @testkit {sthm}
 
 ///|
 fn sgs(gs : @tactics.Goalstack) -> String raise {
@@ -9,7 +9,7 @@ fn sgs(gs : @tactics.Goalstack) -> String raise {
   let f = @pp.formatter_of_buffer(b)
   @tactics.pp_print_goalstack(f, gs)
   f.print_flush()
-  ocaml_escaped(b.to_string())
+  @lib.string_escaped(b.to_string())
 }
 
 ///|

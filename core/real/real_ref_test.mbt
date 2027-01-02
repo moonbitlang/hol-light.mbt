@@ -430,7 +430,7 @@ test "real matches real.ml" {
   // END EXTRA
   @testkit.check_axioms()
   inspect(
-    @testkit.normalize_times(log.contents_theory()),
+    log.contents_theory(),
     content=(
       #|REAL_OF_NUM_LT =  |- (#forall:fun(fun(num,bool),bool) (\m:num. (#forall:fun(fun(num,bool),bool) (\n:num. ((#=:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) m:num)) (#real_of_num:fun(num,real) n:num))) ((#<:fun(num,fun(num,bool)) m:num) n:num))))))
       #|REAL_OF_NUM_GE =  |- (#forall:fun(fun(num,bool),bool) (\m:num. (#forall:fun(fun(num,bool),bool) (\n:num. ((#=:fun(bool,fun(bool,bool)) ((#real_ge:fun(real,fun(real,bool)) (#real_of_num:fun(num,real) m:num)) (#real_of_num:fun(num,real) n:num))) ((#>=:fun(num,fun(num,bool)) m:num) n:num))))))

@@ -5,5 +5,4 @@ import {
   "moonbitlang/hol_light/theory",
   "moonbitlang/hol_light/parserutil",
   "moonbitlang/hol_light/pp",
-  "moonbitlang/core/encoding/utf8",
 }

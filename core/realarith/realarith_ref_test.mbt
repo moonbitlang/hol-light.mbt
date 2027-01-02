@@ -52,7 +52,7 @@ test "realarith matches realarith.ml" {
   // END EXTRA
   @testkit.check_axioms()
   inspect(
-    @testkit.normalize_times(log.contents_theory()),
+    log.contents_theory(),
     content=(
       #|REAL_LTE_TOTAL =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(real,bool),bool) (\y:real. ((#\/:fun(bool,fun(bool,bool)) ((#real_lt:fun(real,fun(real,bool)) x:real) y:real)) ((#real_le:fun(real,fun(real,bool)) y:real) x:real))))))
       #|REAL_LET_TOTAL =  |- (#forall:fun(fun(real,bool),bool) (\x:real. (#forall:fun(fun(real,bool),bool) (\y:real. ((#\/:fun(bool,fun(bool,bool)) ((#real_le:fun(real,fun(real,bool)) x:real) y:real)) ((#real_lt:fun(real,fun(real,bool)) y:real) x:real))))))

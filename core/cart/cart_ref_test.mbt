@@ -162,7 +162,7 @@ test "cart matches cart.ml" {
   // END EXTRA
   @testkit.check_axioms()
   inspect(
-    @testkit.normalize_times(log.contents_theory()),
+    log.contents_theory(),
     content=(
       #|dimindex =  |- (#forall:fun(fun(fun('A,bool),bool),bool) (\s:fun('A,bool). ((#=:fun(num,fun(num,bool)) (#dimindex:fun(fun('A,bool),num) s:fun('A,bool))) (((#COND:fun(bool,fun(num,fun(num,num))) (#FINITE:fun(fun('A,bool),bool) #UNIV:fun('A,bool))) (#CARD:fun(fun('A,bool),num) #UNIV:fun('A,bool))) (#NUMERAL:fun(num,num) (#BIT1:fun(num,num) #_0:num))))))
       #|DIMINDEX_NONZERO =  |- (#forall:fun(fun(fun('A,bool),bool),bool) (\s:fun('A,bool). (#~:fun(bool,bool) ((#=:fun(num,fun(num,bool)) (#dimindex:fun(fun('A,bool),num) s:fun('A,bool))) (#NUMERAL:fun(num,num) #_0:num)))))

@@ -583,7 +583,7 @@ test "int matches int.ml" {
   // END EXTRA
   @testkit.check_axioms()
   inspect(
-    @testkit.normalize_times(log.contents_theory()),
+    log.contents_theory(),
     content=(
       #|integer =  |- (#forall:fun(fun(real,bool),bool) (\x:real. ((#=:fun(bool,fun(bool,bool)) (#integer:fun(real,bool) x:real)) (#?:fun(fun(num,bool),bool) (\n:num. ((#=:fun(real,fun(real,bool)) (#real_abs:fun(real,real) x:real)) (#real_of_num:fun(num,real) n:num)))))))
       #|is_int =  |- ((#=:fun(bool,fun(bool,bool)) (#integer:fun(real,bool) x:real)) (#?:fun(fun(num,bool),bool) (\n:num. ((#\/:fun(bool,fun(bool,bool)) ((#=:fun(real,fun(real,bool)) x:real) (#real_of_num:fun(num,real) n:num))) ((#=:fun(real,fun(real,bool)) x:real) (#real_neg:fun(real,real) (#real_of_num:fun(num,real) n:num)))))))

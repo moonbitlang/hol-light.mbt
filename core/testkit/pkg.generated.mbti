@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn assert_load_no_decls(String, () -> Unit raise, deps? : () -> Unit raise) -> Unit raise
+
 pub fn check_axioms() -> Unit raise
 
 pub fn force_prove(String) -> Unit
@@ -13,10 +15,6 @@ pub fn force_prove(String) -> Unit
 pub fn normalize_counters(String) -> String
 
 pub fn normalize_genvars(String) -> String
-
-pub fn normalize_times(String) -> String
-
-pub fn ocaml_escaped(String) -> String
 
 pub fn release_output() -> Unit
 

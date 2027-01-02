@@ -191,46 +191,75 @@ pub fn Log::capture_stdout(self : Log) -> Unit {
 }
 
 ///|
-/// OCaml's `String.escaped` on the UTF-8 bytes of `s`.
-pub fn ocaml_escaped(s : String) -> String {
-  let buf = StringBuilder()
-  for b in @utf8.encode(s) {
-    let c = b.to_int()
-    match c {
-      0x22 => buf.write_string("\\\"")
-      0x5C => buf.write_string("\\\\")
-      0x0A => buf.write_string("\\n")
-      0x09 => buf.write_string("\\t")
-      0x0D => buf.write_string("\\r")
-      0x08 => buf.write_string("\\b")
-      _ =>
-        if c >= 32 && c <= 126 {
-          buf.write_char(c.unsafe_to_char())
-        } else {
-          buf.write_string("\\")
-          buf.write_string((c / 100).to_string())
-          buf.write_string((c / 10 % 10).to_string())
-          buf.write_string((c % 10).to_string())
-        }
+/// Load a support package (after optionally pre-loading its dependencies via
+/// `deps` and forcing proof mode for `theory`), audit axioms with
+/// `check_axioms()`, and verify that loading the package itself adds no new
+/// kernel types, constants, or definitions.
+pub fn assert_load_no_decls(
+  theory : String,
+  load : () -> Unit raise,
+  deps~ : () -> Unit raise = () => (),
+) -> Unit raise {
+  release_output()
+  deps()
+  let types_before = @kernel.types().length()
+  let consts_before = @kernel.constants().length()
+  let defs_before = @kernel.definitions().length()
+  force_prove(theory)
+  load()
+  check_axioms()
+  let types_after = @kernel.types()
+  if types_after.length() != types_before {
+    let added : Array[String] = []
+    if types_after.length() > types_before {
+      for i in 0..<(types_after.length() - types_before) {
+        let (name, arity) = types_after[i]
+        added.push(name + "/" + arity.to_string())
+      }
     }
+    raise Failure(
+      "assert_load_no_decls(" +
+      theory +
+      "): expected " +
+      types_before.to_string() +
+      " types, got " +
+      types_after.length().to_string() +
+      " (added [" +
+      added.join(", ") +
+      "])",
+    )
   }
-  buf.to_string()
-}
-
-///|
-/// Timings vary between runs: `CPU time (user): 0.19` becomes
-/// `CPU time (user): <t>` (the reference outputs are normalized alike).
-pub fn normalize_times(s : String) -> String {
-  let lines = s.split("\n").map(l => l.to_owned()).to_array()
-  lines
-  .map(l => {
-    if l.has_prefix("CPU time (user): ") {
-      "CPU time (user): <t>"
-    } else {
-      l
+  let consts_after = @kernel.constants()
+  if consts_after.length() != consts_before {
+    let added : Array[String] = []
+    if consts_after.length() > consts_before {
+      for i in 0..<(consts_after.length() - consts_before) {
+        added.push(consts_after[i].0)
+      }
     }
-  })
-  .join("\n")
+    raise Failure(
+      "assert_load_no_decls(" +
+      theory +
+      "): expected " +
+      consts_before.to_string() +
+      " constants, got " +
+      consts_after.length().to_string() +
+      " (added [" +
+      added.join(", ") +
+      "])",
+    )
+  }
+  let defs_after = @kernel.definitions().length()
+  if defs_after != defs_before {
+    raise Failure(
+      "assert_load_no_decls(" +
+      theory +
+      "): expected " +
+      defs_before.to_string() +
+      " definitions, got " +
+      defs_after.to_string(),
+    )
+  }
 }
 
 ///|

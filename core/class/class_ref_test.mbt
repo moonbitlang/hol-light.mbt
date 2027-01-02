@@ -1,7 +1,7 @@
 // Load-fidelity and behaviour test for class.ml.
 
 ///|
-using @testkit {stm, sthm, ocaml_escaped}
+using @testkit {stm, sthm}
 
 ///|
 fn sgoal(gl : @tactics.Goal) -> String raise {
@@ -9,7 +9,7 @@ fn sgoal(gl : @tactics.Goal) -> String raise {
   let f = @pp.formatter_of_buffer(b)
   @tactics.pp_print_goal(f, gl)
   f.print_flush()
-  ocaml_escaped(b.to_string())
+  @lib.string_escaped(b.to_string())
 }
 
 ///|

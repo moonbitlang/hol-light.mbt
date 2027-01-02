@@ -2,7 +2,7 @@
 // explicit lets, in the script's order, before the tactics that use them.
 
 ///|
-using @testkit {stm, sthm, sty, ocaml_escaped}
+using @testkit {stm, sthm, sty}
 
 ///|
 using @kernel {type Term}
@@ -36,7 +36,7 @@ fn[T] buf_of(pr : (@pp.Formatter, T) -> Unit raise, x : T) -> String raise {
   let f = @pp.formatter_of_buffer(b)
   pr(f, x)
   f.print_flush()
-  ocaml_escaped(b.to_string())
+  @lib.string_escaped(b.to_string())
 }
 
 ///|
