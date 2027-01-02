@@ -128,12 +128,7 @@ fn[TA] null(x28 : @list.List[TA]) -> Bool {
 ///|
 /// `find`
 fn[TA] find(x33 : (TA) -> Bool raise, x34 : @list.List[TA]) -> TA? raise {
-  let p = x33
-  let l = x34
-  Some(@lib.list_find(p, l)) catch {
-    @lib.NotFound => None
-    e => raise e
-  }
+  x34.find(x33)
 }
 
 ///|
@@ -3253,7 +3248,7 @@ fn reconstructequality(
       }
     }
   }
-  let candidates = match @lib.list_partition(isneq_v1, sset_tolist(cl)) {
+  let candidates = match @lib.partition(isneq_v1, sset_tolist(cl)) {
     (More(l1, tail=Empty), More(l2, tail=More(l3, tail=Empty))) =>
       @list.List([(l1, l2, l3), (l1, l3, l2)])
     (More(l1_1, tail=More(l2_1, tail=Empty)), More(l3_1, tail=Empty)) =>
@@ -14636,21 +14631,16 @@ fn unify_fo_ho_term(
   let tm = x5032
   let m = x5033
   match fat {
-    Term::Var(v) if @lib.list_mem_assoc(v, m) => {
-      let tm_p = @lib.list_assoc(v, m)
-      if tm == tm_p {
-        m
-      } else {
-        raise Unify::Unify
+    Term::Var(v) =>
+      match m.lookup(v) {
+        Some(tm_p) => if tm == tm_p { m } else { raise Unify::Unify }
+        None =>
+          if @kernel.is_var(tm) && !vars.contains(tm) {
+            m.prepend((v, tm))
+          } else {
+            raise Unify::Unify
+          }
       }
-    }
-    Term::Var(v_1) => {
-      if @kernel.is_var(tm) && !vars.contains(tm) {
-        m.prepend((v_1, tm))
-      } else {
-        raise Unify::Unify
-      }
-    }
     Term::Fn((f, args)) => {
       let (hf, hargs) = @basics.strip_comb(tm)
       if @kernel.is_const(hf) || @kernel.is_var(hf) {

@@ -9,8 +9,8 @@
 // - List functions are loops rather than deep recursion (the wasm stack is
 //   much smaller than OCaml's), but they keep the sharing behaviour of the
 //   originals where it is observable through physical equality.
-// - Equality/ordering on elements is OCaml's polymorphic `compare`
-//   (`Eq`), never MoonBit's `Compare`.
+// - Equality and ordering on elements use MoonBit's `Eq` and `Compare`
+//   traits.
 // - Some OCaml functions are renamed:
 //   `--` → `range`, `mem'` → `mem_eq` (and likewise for
 //   the other primed set operations), `fail` → `failure`.
@@ -934,7 +934,7 @@ pub fn[A : Eq] uniq(l : @list.List[A]) -> @list.List[A] {
 }
 
 ///|
-/// Convert a list into a sorted set (by OCaml `compare`).
+/// Convert a list into a sorted set (ordered by `Compare`).
 pub fn[A : Compare] setify(l : @list.List[A]) -> @list.List[A] {
   uniq(sort((x, y) => x.compare(y) <= 0, l))
 }
@@ -983,19 +983,6 @@ pub fn[A] mergesort(
         continue merged.prepend(merge(ord, s1, s2)), ss
     }
   }
-}
-
-///|
-/// `increasing f x y = compare (f x) (f y) < 0`. OCaml evaluates `f y`
-/// first.
-pub fn[A, B : Compare] increasing(
-  f : (A) -> B raise?,
-  x : A,
-  y : A,
-) -> Bool raise? {
-  let fy = f(y)
-  let fx = f(x)
-  fx.compare(fy) < 0
 }
 
 ///|
@@ -1584,37 +1571,6 @@ pub fn[A] list_nth(l : @list.List[A], n : Int32) -> A raise {
 }
 
 ///|
-/// `List.find p l`: raises `Not_found`.
-pub fn[A] list_find(p : (A) -> Bool raise?, l : @list.List[A]) -> A raise {
-  match l.find(p) {
-    Some(x) => x
-    None => raise NotFound
-  }
-}
-
-///|
-/// `List.mem_assoc a l`
-pub fn[A : Eq, B] list_mem_assoc(a : A, l : @list.List[(A, B)]) -> Bool {
-  l.lookup(a) is Some(_)
-}
-
-///|
-/// `List.remove_assoc a l`: removes the first binding of `a`.
-pub fn[A : Eq, B] list_remove_assoc(
-  a : A,
-  l : @list.List[(A, B)],
-) -> @list.List[(A, B)] {
-  let prefix = []
-  for cur = l; cur is More(p, tail=t); cur = t {
-    if p.0 == a {
-      return prepend_array(prefix, t)
-    }
-    prefix.push(p)
-  }
-  l
-}
-
-///|
 /// `List.for_all2 p l1 l2`
 pub fn[A, B] list_for_all2(
   p : (A, B) -> Bool raise?,
@@ -1633,24 +1589,6 @@ pub fn[A, B] list_for_all2(
       _ => raise @num.InvalidArgument("List.for_all2")
     }
   }
-}
-
-///|
-/// `List.partition p l` (Stdlib order: the predicate runs head to tail).
-pub fn[A] list_partition(
-  p : (A) -> Bool raise?,
-  l : @list.List[A],
-) -> (@list.List[A], @list.List[A]) raise? {
-  let yes = []
-  let no = []
-  for cur = l; cur is More(x, tail=rest); cur = rest {
-    if p(x) {
-      yes.push(x)
-    } else {
-      no.push(x)
-    }
-  }
-  (@list.List(yes), @list.List(no))
 }
 
 ///|
@@ -1684,10 +1622,4 @@ pub fn[A, B] list_combine(
   list_map2((x, y) => (x, y), l1, l2) catch {
     _ => raise @num.InvalidArgument("List.combine")
   }
-}
-
-///|
-/// OCaml's `~-.`: negation keeps the sign of zero (`0.0 - x` would not).
-pub fn float_neg(x : Double) -> Double {
-  -x
 }

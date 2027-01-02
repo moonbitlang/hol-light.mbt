@@ -236,11 +236,11 @@ fn step_9() -> Unit {
       (false, f, 0L)
     } else {
       let (s, x) = if (Compare::compare(f, 0.0) < 0) {
-        (true, @lib.float_neg(f))
+        (true, (-f))
       } else {
         (false, f)
       }
-      let e = @lib.float_neg(Double::floor((@math.ln(x) / log_b)))
+      let e = (-Double::floor((@math.ln(x) / log_b)))
       let k_1 = (-((Double::to_int64(e))))
       let (t_1, n) = fix((x * @math.pow(b, e)), k_1)
       (s, t_1, n)

@@ -16,8 +16,6 @@ pub fn[K : Compare + Hash, V] apply(Func[K, V], K) -> V raise
 
 pub fn[K : Compare + Hash, V] apply_opt(Func[K, V], K) -> V?
 
-pub fn[K : Compare + Hash, V] applyd(Func[K, V], (K) -> V raise?, K) -> V raise?
-
 pub fn[A] array_fill(FixedArray[A], Int32, Int32, A) -> Unit raise
 
 pub fn[A] array_get(FixedArray[A], Int32) -> A raise
@@ -76,8 +74,6 @@ pub fn float_frexp(Double) -> (Double, Int64)
 
 pub fn float_ldexp(Double, Int64) -> Double
 
-pub fn float_neg(Double) -> Double
-
 pub fn[K, V, A] foldl((A, K, V) -> A raise?, A, Func[K, V]) -> A raise?
 
 pub fn[K, V, A] foldr((K, V, A) -> A raise?, Func[K, V], A) -> A raise?
@@ -95,8 +91,6 @@ pub fn[T : Hash] hash(T) -> Int32
 pub fn[A] hd(@list.List[A]) -> A raise
 
 pub fn implode(@list.List[String]) -> String
-
-pub fn[A, B : Compare] increasing((A) -> B raise?, A, A) -> Bool raise?
 
 pub fn[A : Eq] index(A, @list.List[A]) -> Int32 raise
 
@@ -124,21 +118,13 @@ pub fn[A : Eq, B] list_assoc(A, @list.List[(A, B)]) -> B raise
 
 pub fn[A, B] list_combine(@list.List[A], @list.List[B]) -> @list.List[(A, B)] raise
 
-pub fn[A] list_find((A) -> Bool raise?, @list.List[A]) -> A raise
-
 pub fn[A, B, C] list_fold_left2((A, B, C) -> A raise?, A, @list.List[B], @list.List[C]) -> A raise
 
 pub fn[A, B] list_for_all2((A, B) -> Bool raise?, @list.List[A], @list.List[B]) -> Bool raise
 
 pub fn[A, B, C] list_map2((A, B) -> C raise?, @list.List[A], @list.List[B]) -> @list.List[C] raise
 
-pub fn[A : Eq, B] list_mem_assoc(A, @list.List[(A, B)]) -> Bool
-
 pub fn[A] list_nth(@list.List[A], Int32) -> A raise
-
-pub fn[A] list_partition((A) -> Bool raise?, @list.List[A]) -> (@list.List[A], @list.List[A]) raise?
-
-pub fn[A : Eq, B] list_remove_assoc(A, @list.List[(A, B)]) -> @list.List[(A, B)]
 
 pub fn[A] list_sort((A, A) -> Int32 raise?, @list.List[A]) -> @list.List[A] raise?
 

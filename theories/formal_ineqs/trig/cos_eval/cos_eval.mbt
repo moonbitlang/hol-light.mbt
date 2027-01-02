@@ -1293,7 +1293,7 @@ pub fn get_i(x503 : @kernel.Term) -> Int64 raise {
   let x = @more_float.float_of_float_tm(f_tm)
   let k0 = (-((Double::to_int64((x / f_2_pi())))))
   let y = (x + (Int64::to_double(k0) * f_2_pi()))
-  if (Compare::compare(y, @lib.float_neg(f_pi())) < 0) {
+  if (Compare::compare(y, (-f_pi())) < 0) {
     (k0 + 1L)
   } else {
     if (Compare::compare(y, f_pi()) > 0) {

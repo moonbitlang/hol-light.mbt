@@ -157,19 +157,6 @@ fn[K : Compare + Hash, V] lookup(f : Func[K, V], x : K) -> V? {
 }
 
 ///|
-/// Apply `f` to `x`, or `d x` if `x` is not in the domain.
-pub fn[K : Compare + Hash, V] applyd(
-  f : Func[K, V],
-  d : (K) -> V raise?,
-  x : K,
-) -> V raise? {
-  match lookup(f, x) {
-    Some(v) => v
-    None => d(x)
-  }
-}
-
-///|
 pub fn[K : Compare + Hash, V] apply(f : Func[K, V], x : K) -> V raise {
   match lookup(f, x) {
     Some(v) => v

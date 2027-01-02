@@ -319,16 +319,6 @@ test "lib matches lib.ml" {
     si(@lib.repeat(x => if x > 10 { @lib.failwith("s") } else { x * 2 }, 1))
   })
   r.tr("funpow", () => si(@lib.funpow(3, x => x * 3, 1)))
-  r.tr("increasing", () => {
-    @lib.increasing(
-      x => {
-        r.note(si(x))
-        -x
-      },
-      1,
-      2,
-    ).to_string()
-  })
   // Patricia trees.
   let f1 = build([
     ("apple", 1),
@@ -529,8 +519,6 @@ test "lib matches lib.ml" {
       #|repeat calls: 
       #|funpow = 27
       #|funpow calls: 
-      #|increasing = false
-      #|increasing calls: 2 1
       #|func_foldl = [e=5;dd=4;b=2;zz=7;c=3;apple=1]
       #|func_foldl calls: 
       #|func_foldr = e5;dd4;b2;zz7;c3;apple1
