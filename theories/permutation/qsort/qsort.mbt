@@ -24,16 +24,11 @@ fn step_2() -> Unit raise {
   let t11 = @meson.meson_tac(@list.List([]))
   let t10 = @simp.rewrite_tac(@list.List([@lists.thm("NOT_CONS_NIL"), @lists.thm("CONS_11")]))
   let t7 = @simp.once_rewrite_rule(@list.List([thm_store.get("ORDERED_CASES")]))
-  let t9 = @tactics.disch_then(fn(x8 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x4 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s5 = @tactics.mp_tac(x4)
-      fn(x6 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s5(x6)
-      }
-    })(t7(x8))
+  let t9 = @tactics.disch_then(fn(x8 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x4 : @kernel.Thm) => @tactics.mp_tac(x4))(t7(x8))
   })
   let t3 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.subgoal_then(@term_syntax.parse_term("∀ le : (A, A) -> Bool, ∀ h : A, ∀ t : List[A], ORDERED(le, CONS(h, t)) → ORDERED(le, t) && ALL(le(h), t)"), fn(x1 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.subgoal_then(@term_syntax.parse_term("∀ le : (A, A) -> Bool, ∀ h : A, ∀ t : List[A], ORDERED(le, CONS(h, t)) → ORDERED(le, t) && ALL(le(h), t)"), fn(x1 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x1
     @meson.meson_tac(@list.List([th, thm_store.get("ORDERED_RULES")]))
   }), t3), t9), t10), t11)
@@ -46,7 +41,7 @@ fn step_3() -> Unit raise {
   let t17 = @meson.asm_meson_tac(@list.List([@lists.thm("ALL_APPEND")]))
   let t16 = @simp.asm_simp_tac(@list.List([thm_store.get("ORDERED_CONS"), @lists.thm("ALL_APPEND")]))
   let t15 = @simp.rewrite_tac(@list.List([@lists.thm("APPEND"), @lists.thm("ALL"), thm_store.get("ORDERED_RULES"), thm_store.get("ORDERED_CONS")]))
-  let t18 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.subgoal_then(@term_syntax.parse_term("(∀ l1 : List[A], ∀ l2 : List[A], ORDERED((le : (A, A) -> Bool), APPEND(l1, l2)) → ORDERED(le, l1) && ORDERED(le, l2) && ALL((x : A) => ALL(le(x), l2), l1)) && (∀ l1 : List[A], ∀ l2 : List[A], ORDERED(le, l1) && ORDERED(le, l2) && ALL((x : A) => ALL(le(x), l2), l1) → ORDERED(le, APPEND(l1, l2)))"), fn(x13 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t18 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.subgoal_then(@term_syntax.parse_term("(∀ l1 : List[A], ∀ l2 : List[A], ORDERED((le : (A, A) -> Bool), APPEND(l1, l2)) → ORDERED(le, l1) && ORDERED(le, l2) && ALL((x : A) => ALL(le(x), l2), l1)) && (∀ l1 : List[A], ∀ l2 : List[A], ORDERED(le, l1) && ORDERED(le, l2) && ALL((x : A) => ALL(le(x), l2), l1) → ORDERED(le, APPEND(l1, l2)))"), fn(x13 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x13
     @meson.meson_tac(@list.List([th]))
   }), @tactics.conj_tac), @lists.list_induct_tac), t15), t16), t17)
@@ -67,7 +62,7 @@ fn step_4() -> Unit raise {
 ///|
 /// QSORT
 fn step_5() -> Unit raise {
-  let prove_recursive_function_exists_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = fn(x24 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let prove_recursive_function_exists_tac : @tactics.Tactic = fn(x24 : @tactics.Goal) -> @tactics.Goalstate raise {
     let g = x24
     let th = @define.pure_prove_recursive_function_exists(g.1)
     @tactics.match_mp_tac(@bool.disch_all(th))(g)

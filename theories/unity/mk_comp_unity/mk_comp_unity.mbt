@@ -293,21 +293,21 @@ fn step_21() -> Unit raise {
 fn step_22() -> Unit raise {
   let t154 = @kernel.assume_rule(@term_syntax.parse_term("ENSURES((p' : (A) -> Bool), (q' : (A) -> Bool), APPEND((Pr1 : List[(A) -> A]), (Pr2 : List[(A) -> A])))"))
   let t155 = @tactics.assume_tac(@simp.once_rewrite_rule(@list.List([thm_store.get("COMP_UNITY_cor11")]))(t154))
-  let t157 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t155), (x156 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(@mk_leadsto.thm("LEADSTO_thm0"), x156))
+  let t157 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t155), (x156 : @tactics.Goal) => @hol88.imp_res_tac(@mk_leadsto.thm("LEADSTO_thm0"), x156))
   thm_store.set("COMP_UNITY_cor12_lemma01", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ Pr1 : List[(A) -> A], ∀ Pr2 : List[(A) -> A], ENSURES(p', q', APPEND(Pr1, Pr2)) → LEADSTO(p', q', APPEND(Pr2, Pr1))")), t157))
 }
 
 ///|
 /// COMP_UNITY_cor12_lemma02
 fn step_23() -> Unit raise {
-  let t159 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x158 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(@mk_leadsto.thm("LEADSTO_thm1"), x158))
+  let t159 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x158 : @tactics.Goal) => @hol88.imp_res_tac(@mk_leadsto.thm("LEADSTO_thm1"), x158))
   thm_store.set("COMP_UNITY_cor12_lemma02", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ Pr1 : List[(A) -> A], ∀ Pr2 : List[(A) -> A], ∀ r : (A) -> Bool, LEADSTO(p', r, APPEND(Pr1, Pr2)) && LEADSTO(p', r, APPEND(Pr2, Pr1)) && LEADSTO(r, q', APPEND(Pr1, Pr2)) && LEADSTO(r, q', APPEND(Pr2, Pr1)) → LEADSTO(p', q', APPEND(Pr2, Pr1))")), t159))
 }
 
 ///|
 /// COMP_UNITY_cor12_lemma03
 fn step_24() -> Unit raise {
-  let t161 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x160 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(@mk_leadsto.thm("LEADSTO_thm3a"), x160))
+  let t161 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x160 : @tactics.Goal) => @hol88.imp_res_tac(@mk_leadsto.thm("LEADSTO_thm3a"), x160))
   thm_store.set("COMP_UNITY_cor12_lemma03", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ Pr1 : List[(A) -> A], ∀ Pr2 : List[(A) -> A], ∀ P : ((A) -> Bool) -> Bool, (∀ p'' : (A) -> Bool, In(p'', P) → LEADSTO(p'', q', APPEND(Pr1, Pr2))) && (∀ p'' : (A) -> Bool, In(p'', P) → LEADSTO(p'', q', APPEND(Pr2, Pr1))) → LEADSTO(LUB(P), q', APPEND(Pr2, Pr1))")), t161))
 }
 

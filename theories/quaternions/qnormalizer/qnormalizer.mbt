@@ -95,7 +95,7 @@ fn step_2() -> Unit raise {
   let t42 = (@term_syntax.parse_term("(∀ a : Real, ∀ b : Real, ∀ x : Cart[Real, 4], ∀ y : Cart[Real, 4], quat_mul(quat_mul(Hx(a), x), quat_mul(Hx(b), y)) == quat_mul(Hx(a * b), quat_mul(x, y))) && (∀ a : Real, ∀ b : Real, ∀ x : Cart[Real, 4], quat_mul(quat_mul(Hx(a), x), Hx(b)) == quat_mul(Hx(a * b), x)) && (∀ a : Real, ∀ b : Real, ∀ x : Cart[Real, 4], quat_mul(Hx(a), quat_mul(Hx(b), x)) == quat_mul(Hx(a * b), x)) && (∀ a : Real, ∀ x : Cart[Real, 4], ∀ y : Cart[Real, 4], quat_mul(quat_mul(Hx(a), x), y) == quat_mul(Hx(a), quat_mul(x, y))) && (∀ a : Real, ∀ x : Cart[Real, 4], ∀ y : Cart[Real, 4], quat_mul(x, quat_mul(Hx(a), y)) == quat_mul(Hx(a), quat_mul(x, y)))"), t41)
   let term_mul_conv : (@kernel.Term) -> @kernel.Thm raise = match (fn(x37 : @kernel.Thm) -> @list.List[(@kernel.Term) -> @kernel.Thm raise] raise {
     ((x36 : @list.List[@kernel.Thm]) => x36.map(@simp.rewr_conv))(@bool.conjuncts_rule(x37))
-  })((fn(x38 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x38 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x38.0, x38.1)
   })(t42)) {
     More(conv1, tail=More(conv2, tail=More(conv3, tail=More(conv4, tail=More(conv5, tail=Empty))))) => {

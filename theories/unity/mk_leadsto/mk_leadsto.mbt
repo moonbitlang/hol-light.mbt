@@ -249,7 +249,7 @@ fn step_25() -> Unit raise {
   let t91 = @simp.rewrite_tac(@list.List([thm_store.get("LUB"), thm_store.get("IN")]))
   let t90 = @tactics.exists_tac(@term_syntax.parse_term("(p' : (A) -> Bool) => if (p : (A) -> Bool) == p' { true } else { false }"))
   let t96 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.disj2_tac), @tactics.disj2_tac), t90), t91), @tactics.beta_tac), @tactics.conj_tac), t95)
-  let t89 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO_thm0")))), (x87 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x87), (x88 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x88)])
+  let t89 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO_thm0")))), (x87 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x87), (x88 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x88)])
   let t97 = @list.List([@tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t89), t96])
   let t98 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t97)
   thm_store.set("LEADSTO_thm5", @aux_definitions.prove_thm("LEADSTO_thm5", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], (ENSURES(p, q, Pr) || (∃ r : (A) -> Bool, LEADSTO(p, r, Pr) && LEADSTO(r, q, Pr)) || (∃ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)))) == LEADSTO(p, q, Pr)"), t98))
@@ -265,7 +265,7 @@ fn step_26() -> Unit raise {
   let t103 = @simp.rewrite_tac(@list.List([thm_store.get("LUB"), thm_store.get("IN")]))
   let t102 = @tactics.exists_tac(@term_syntax.parse_term("(p' : (A) -> Bool) => if (p : (A) -> Bool) == p' { true } else { false }"))
   let t108 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.disj2_tac), @tactics.disj2_tac), t102), t103), @tactics.beta_tac), @tactics.conj_tac), t107)
-  let t101 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO_thm0")))), (x99 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x99), (x100 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x100)])
+  let t101 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO_thm0")))), (x99 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x99), (x100 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x100)])
   let t109 = @list.List([@tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t101), t108])
   let t110 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t109)
   thm_store.set("LEADSTO_thm6", @aux_definitions.prove_thm("LEADSTO_thm6", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], (ENSURES(p, q, Pr) || (∃ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO(r, q, Pr)) || (∃ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)))) == LEADSTO(p, q, Pr)"), t110))
@@ -281,7 +281,7 @@ fn step_27() -> Unit raise {
   let t115 = @simp.rewrite_tac(@list.List([thm_store.get("LUB"), thm_store.get("IN")]))
   let t114 = @tactics.exists_tac(@term_syntax.parse_term("(p' : (A) -> Bool) => if (p : (A) -> Bool) == p' { true } else { false }"))
   let t120 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.disj2_tac), @tactics.disj2_tac), t114), t115), @tactics.beta_tac), @tactics.conj_tac), t119)
-  let t113 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO_thm0")))), (x111 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2a"), x111), (x112 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x112)])
+  let t113 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO_thm0")))), (x111 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2a"), x111), (x112 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x112)])
   let t121 = @list.List([@tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t113), t120])
   let t122 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t121)
   thm_store.set("LEADSTO_thm7", @aux_definitions.prove_thm("LEADSTO_thm7", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], (ENSURES(p, q, Pr) || (∃ r : (A) -> Bool, ENSURES(p, r, Pr) && ENSURES(r, q, Pr)) || (∃ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)))) == LEADSTO(p, q, Pr)"), t122))
@@ -297,7 +297,7 @@ fn step_28() -> Unit raise {
   let t127 = @simp.rewrite_tac(@list.List([thm_store.get("LUB"), thm_store.get("IN")]))
   let t126 = @tactics.exists_tac(@term_syntax.parse_term("(p' : (A) -> Bool) => if (p : (A) -> Bool) == p' { true } else { false }"))
   let t132 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.disj2_tac), t126), t127), @tactics.beta_tac), @tactics.conj_tac), t131)
-  let t124 = @tactics.then_tac((x123 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x123), @simp.asm_rewrite_tac(@list.List([])))
+  let t124 = @tactics.then_tac((x123 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x123), @simp.asm_rewrite_tac(@list.List([])))
   let t125 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO_thm0")))), t124])
   let t133 = @list.List([@tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t125), t132])
   let t134 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t133)
@@ -315,7 +315,7 @@ fn step_29() -> Unit raise {
   let t137 = @tactics.exists_tac(@term_syntax.parse_term("(p' : (A) -> Bool) => if (p : (A) -> Bool) == p' { true } else { false }"))
   let t143 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t137), t138), @tactics.beta_tac), @tactics.conj_tac), t142)
   let t136 = @simp.asm_rewrite_tac(@list.List([]))
-  let t144 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x135 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x135)), t136), t143])
+  let t144 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x135 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x135)), t136), t143])
   let t145 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t144)
   thm_store.set("LEADSTO_thm9", @aux_definitions.prove_thm("LEADSTO_thm9", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], (∃ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr))) == LEADSTO(p, q, Pr)"), t145))
 }
@@ -324,7 +324,7 @@ fn step_29() -> Unit raise {
 /// LEADSTO_thm11
 fn step_30() -> Unit raise {
   let t148 = @simp.asm_rewrite_tac(@list.List([@mk_ensures.thm("ENSURES_thm1")]))
-  let t149 = @list.List([(x147 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x147), @tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(p : (A) -> Bool)")), t148)])
+  let t149 = @list.List([(x147 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x147), @tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(p : (A) -> Bool)")), t148)])
   let t146 = @tactics.repeat_tac(@tactics.strip_tac)
   let t150 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t146), t149)
   thm_store.set("LEADSTO_thm11", @aux_definitions.prove_thm("LEADSTO_thm11", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], (∃ r : (A) -> Bool, ENSURES(p, r, CONS(st, Pr)) && LEADSTO(r, q, CONS(st, Pr))) == LEADSTO(p, q, CONS(st, Pr))"), t150))
@@ -343,7 +343,7 @@ fn step_31() -> Unit raise {
 /// LEADSTO_thm13
 fn step_32() -> Unit raise {
   let t156 = @simp.asm_rewrite_tac(@list.List([thm_store.get("LEADSTO_thm12")]))
-  let t157 = @list.List([(x155 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x155), @tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(p : (A) -> Bool)")), t156)])
+  let t157 = @list.List([(x155 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x155), @tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(p : (A) -> Bool)")), t156)])
   let t154 = @tactics.repeat_tac(@tactics.strip_tac)
   let t158 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t154), t157)
   thm_store.set("LEADSTO_thm13", @aux_definitions.prove_thm("LEADSTO_thm13", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], (∃ r : (A) -> Bool, LEADSTO(p, r, CONS(st, Pr)) && LEADSTO(r, q, CONS(st, Pr))) == LEADSTO(p, q, CONS(st, Pr))"), t158))
@@ -368,7 +368,7 @@ fn step_34() -> Unit raise {
   let t165 = @tactics.exists_tac(@term_syntax.parse_term("(p' : (A) -> Bool) => if (p : (A) -> Bool) == p' { true } else { false }"))
   let t171 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disj2_tac, @tactics.disj2_tac), t165), t166), @tactics.beta_tac), @tactics.conj_tac), t170)
   let t163 = @bool.spec_all(@kernel.assume_rule(@term_syntax.parse_term("∀ r : (A) -> Bool, ENSURES((p : (A) -> Bool), r, (Pr : List[(A) -> A])) && LEADSTO(r, (q : (A) -> Bool), Pr)")))
-  let t172 = @list.List([(x162 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x162), @tactics.accept_tac(@bool.mp(@bool.spec_all(thm_store.get("LEADSTO_thm2")), t163)), (x164 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x164), t171])
+  let t172 = @list.List([(x162 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x162), @tactics.accept_tac(@bool.mp(@bool.spec_all(thm_store.get("LEADSTO_thm2")), t163)), (x164 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x164), t171])
   let t161 = @tactics.repeat_tac(@tactics.strip_tac)
   let t173 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t161), t172)
   thm_store.set("LEADSTO_thm15", @aux_definitions.prove_thm("LEADSTO_thm15", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], (ENSURES(p, q, Pr) || (∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO(r, q, Pr)) || (∃ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)))) == LEADSTO(p, q, Pr)"), t173))
@@ -384,7 +384,7 @@ fn step_35() -> Unit raise {
   let t177 = @simp.rewrite_tac(@list.List([thm_store.get("LUB"), thm_store.get("IN")]))
   let t182 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disj2_tac, @tactics.exists_tac(@term_syntax.parse_term("(p' : (A) -> Bool) => if (p : (A) -> Bool) == p' { true } else { false }"))), t177), @tactics.beta_tac), @tactics.conj_tac), t181)
   let t175 = @bool.spec_all(@kernel.assume_rule(@term_syntax.parse_term("∀ r : (A) -> Bool, ENSURES((p : (A) -> Bool), r, (Pr : List[(A) -> A])) && LEADSTO(r, (q : (A) -> Bool), Pr)")))
-  let t183 = @list.List([@tactics.accept_tac(@bool.mp(@bool.spec_all(thm_store.get("LEADSTO_thm2")), t175)), (x176 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x176), t182])
+  let t183 = @list.List([@tactics.accept_tac(@bool.mp(@bool.spec_all(thm_store.get("LEADSTO_thm2")), t175)), (x176 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x176), t182])
   let t174 = @tactics.repeat_tac(@tactics.strip_tac)
   let t184 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t174), t183)
   thm_store.set("LEADSTO_thm16", @aux_definitions.prove_thm("LEADSTO_thm16", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], ((∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO(r, q, Pr)) || (∃ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)))) == LEADSTO(p, q, Pr)"), t184))
@@ -408,9 +408,9 @@ fn step_37() -> Unit raise {
   let t196 = @bool.conj(@kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → LEADSTO(p, (q : (A) -> Bool), (Pr : List[(A) -> A]))")), t195)
   let t201 = @tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([@equal.sym(@bool.spec_all(thm_store.get("STRUCT_lemma0")))]))(t196)), t200)
   let t194 = @simp.asm_rewrite_tac(@list.List([]))
-  let t202 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x192 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("STRUCT_lemma0"), x192), (x193 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x193)), @hol88.res_tac), t194)
+  let t202 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x192 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("STRUCT_lemma0"), x192), (x193 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x193)), @hol88.res_tac), t194)
   let t191 = @simp.asm_rewrite_tac(@list.List([]))
-  let t203 = @list.List([(x187 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x187), @hol88.res_tac, (x188 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x188), @hol88.res_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x189 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("STRUCT_lemma0"), x189), (x190 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x190)), @hol88.res_tac), t191), t202, @hol88.res_tac, @hol88.res_tac, t201])
+  let t203 = @list.List([(x187 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x187), @hol88.res_tac, (x188 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x188), @hol88.res_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x189 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("STRUCT_lemma0"), x189), (x190 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x190)), @hol88.res_tac), t191), t202, @hol88.res_tac, @hol88.res_tac, t201])
   let t186 = @tactics.repeat_tac(@tactics.strip_tac)
   let t204 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t186), t203)
   thm_store.set("STRUCT_lemma00", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool, ∀ Pr : List[(A) -> A], (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → X(p, q, Pr)) && (∀ r : (A) -> Bool, LEADSTO(p, r, Pr) && (LEADSTO(p, r, Pr) → X(p, r, Pr)) && LEADSTO(r, q, Pr) && (LEADSTO(r, q, Pr) → X(r, q, Pr)) → LEADSTO(p, q, Pr) → X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr) → X(p, q, Pr)) → LEADSTO(LUB(P), q, Pr) → X(LUB(P), q, Pr))) == (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → LEADSTO(p, q, Pr) && (LEADSTO(p, q, Pr) → X(p, q, Pr))) && (∀ r : (A) -> Bool, (LEADSTO(p, r, Pr) && (LEADSTO(p, r, Pr) → X(p, r, Pr))) && LEADSTO(r, q, Pr) && (LEADSTO(r, q, Pr) → X(r, q, Pr)) → LEADSTO(p, q, Pr) && (LEADSTO(p, q, Pr) → X(p, q, Pr))) && (∀ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p' : (A) -> Bool, In(p', P) → LEADSTO(p', q, Pr) && (LEADSTO(p', q, Pr) → X(p', q, Pr))) → LEADSTO(p, q, Pr) && (LEADSTO(p, q, Pr) → X(p, q, Pr))))")), t204))
@@ -455,15 +455,15 @@ fn step_40() -> Unit raise {
 /// STRUCT_lemma01
 fn step_41() -> Unit raise {
   let t235 = @simp.asm_rewrite_tac(@list.List([]))
-  let t236 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x233 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("STRUCT_lemma1"), x233), (x234 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x234)), @hol88.res_tac), t235)
-  let t237 = @tactics.then_tac((x231 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("STRUCT_lemma1"), x231), (x232 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x232))
-  let t238 = @tactics.then_tac((x230 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x230), @hol88.res_tac)
+  let t236 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x233 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("STRUCT_lemma1"), x233), (x234 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x234)), @hol88.res_tac), t235)
+  let t237 = @tactics.then_tac((x231 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("STRUCT_lemma1"), x231), (x232 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x232))
+  let t238 = @tactics.then_tac((x230 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x230), @hol88.res_tac)
   let t225 = @kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, p == LUB((P : ((A) -> Bool) -> Bool)) → (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p, (q : (A) -> Bool), (Pr : List[(A) -> A]))"))
   let t226 = @bool.spec(@term_syntax.parse_term("LUB((P : ((A) -> Bool) -> Bool))"), t225)
   let t227 = @tactics.accept_tac(@simp.rewrite_rule(@list.List([]))(t226))
   let t223 = @kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p, (q : (A) -> Bool), (Pr : List[(A) -> A]))"))
   let t224 = @bool.conj(@kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → LEADSTO(p, (q : (A) -> Bool), (Pr : List[(A) -> A]))")), t223)
-  let t239 = @list.List([@hol88.res_tac, @hol88.res_tac, @tactics.then_tac(@tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([@equal.sym(@bool.spec_all(thm_store.get("STRUCT_lemma1")))]))(t224)), @hol88.res_tac), t227), (x228 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x228), @hol88.res_tac, (x229 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x229), t238, t237, t236])
+  let t239 = @list.List([@hol88.res_tac, @hol88.res_tac, @tactics.then_tac(@tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([@equal.sym(@bool.spec_all(thm_store.get("STRUCT_lemma1")))]))(t224)), @hol88.res_tac), t227), (x228 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x228), @hol88.res_tac, (x229 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x229), t238, t237, t236])
   let t222 = @tactics.repeat_tac(@tactics.strip_tac)
   let t240 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t222), t239)
   thm_store.set("STRUCT_lemma01", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool, ∀ Pr : List[(A) -> A], (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → LEADSTO(p, q, Pr) && X(p, q, Pr)) && (∀ r : (A) -> Bool, (LEADSTO(p, r, Pr) && X(p, r, Pr)) && LEADSTO(r, q, Pr) && X(r, q, Pr) → LEADSTO(p, q, Pr) && X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p' : (A) -> Bool, In(p', P) → LEADSTO(p', q, Pr) && X(p', q, Pr)) → LEADSTO(p, q, Pr) && X(p, q, Pr))) == (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → X(p, q, Pr)) && (∀ r : (A) -> Bool, LEADSTO(p, r, Pr) && X(p, r, Pr) && LEADSTO(r, q, Pr) && X(r, q, Pr) → LEADSTO(p, q, Pr) → X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → X(p, q, Pr)) → LEADSTO(LUB(P), q, Pr) → X(LUB(P), q, Pr)))")), t240))
@@ -535,10 +535,10 @@ fn step_47() -> Unit raise {
   let t279 = @tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([@equal.sym(@bool.spec_all(thm_store.get("LEADSTO_thm23_lemma00")))]))(t278)), @hol88.res_tac)
   let t277 = @simp.asm_rewrite_tac(@list.List([]))
   let t275 = @kernel.assume_rule(@term_syntax.parse_term("∀ p' : (A) -> Bool, In(p', (P : ((A) -> Bool) -> Bool)) → LEADSTO(p', (q : (A) -> Bool), (Pr : List[(A) -> A])) && (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p', q, Pr)"))
-  let t280 = @tactics.then_tac(@tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([@equal.sym(@bool.spec_all(thm_store.get("LEADSTO_thm23_lemma00")))]))(t275)), (x276 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x276)), t277)
+  let t280 = @tactics.then_tac(@tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([@equal.sym(@bool.spec_all(thm_store.get("LEADSTO_thm23_lemma00")))]))(t275)), (x276 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x276)), t277)
   let t271 = @kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p, (q : (A) -> Bool), (Pr : List[(A) -> A]))"))
   let t272 = @bool.conj(@kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → LEADSTO(p, (q : (A) -> Bool), (Pr : List[(A) -> A]))")), t271)
-  let t281 = @list.List([@hol88.res_tac, @hol88.res_tac, @tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO_thm23_lemma00")]))(t272)), @hol88.res_tac), (x273 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x273), @hol88.res_tac, (x274 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x274), @hol88.res_tac, t280, t279])
+  let t281 = @list.List([@hol88.res_tac, @hol88.res_tac, @tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO_thm23_lemma00")]))(t272)), @hol88.res_tac), (x273 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x273), @hol88.res_tac, (x274 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x274), @hol88.res_tac, t280, t279])
   let t270 = @tactics.repeat_tac(@tactics.strip_tac)
   let t282 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t270), t281)
   thm_store.set("LEADSTO_thm23_lemma01", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool, ∀ Pr : List[(A) -> A], (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → LEADSTO(p, q, Pr) && X(p, q, Pr)) && (∀ r : (A) -> Bool, (LEADSTO(p, r, Pr) && X(p, r, Pr)) && LEADSTO(r, q, Pr) && X(r, q, Pr) → LEADSTO(p, q, Pr) && X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p' : (A) -> Bool, In(p', P) → LEADSTO(p', q, Pr) && X(p', q, Pr)) → LEADSTO(p, q, Pr) && X(p, q, Pr))) == (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → X(p, q, Pr)) && (∀ r : (A) -> Bool, LEADSTO(p, r, Pr) && LEADSTO(r, q, Pr) && X(p, r, Pr) && X(r, q, Pr) → X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → X(p, q, Pr)) → X(p, q, Pr)))")), t282))
@@ -604,7 +604,7 @@ fn step_52() -> Unit raise {
   let t311 = @tactics.assume_tac(@bool.undisch_all(@bool.specl(@list.List([@term_syntax.parse_term("(q : (A) -> Bool)"), t310, t309, t308]), thm_store.get("LEADSTO_thm25"))))
   let t306 = @term_syntax.parse_term("(q' : (A) -> Bool)")
   let t307 = @tactics.assume_tac(@bool.specl(@list.List([@term_syntax.parse_term("(q : (A) -> Bool)"), t306]), @mk_state_logic.thm("IMPLY_WEAK_lemma_b")))
-  let t317 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t307), t311), (x316 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(t315, x316))
+  let t317 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t307), t311), (x316 : @tactics.Goal) => @hol88.imp_res_tac(t315, x316))
   thm_store.set("LEADSTO_thm26", @aux_definitions.prove_thm("LEADSTO_thm26", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, q, CONS(st, Pr)) → LEADSTO(p, op_bslash_slash_star(q, q'), CONS(st, Pr))"), t317))
 }
 
@@ -623,7 +623,7 @@ fn step_53() -> Unit raise {
   let t322 = @term_syntax.parse_term("(q' : (A) -> Bool)")
   let t323 = @tactics.assume_tac(@bool.undisch_all(@bool.specl(@list.List([@term_syntax.parse_term("(p' : (A) -> Bool)"), t322, t321, t320, t319]), thm_store.get("LEADSTO_thm26"))))
   let t318 = @tactics.assume_tac(@bool.undisch_all(@bool.spec_all(thm_store.get("LEADSTO_thm26"))))
-  let t331 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t318), t323), t325), (x330 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(t329, x330))
+  let t331 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t318), t323), t325), (x330 : @tactics.Goal) => @hol88.imp_res_tac(t329, x330))
   thm_store.set("LEADSTO_thm27", @aux_definitions.prove_thm("LEADSTO_thm27", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, q, CONS(st, Pr)) && LEADSTO(p', q', CONS(st, Pr)) → LEADSTO(op_bslash_slash_star(p, p'), op_bslash_slash_star(q, q'), CONS(st, Pr))"), t331))
 }
 
@@ -672,7 +672,7 @@ fn step_57() -> Unit raise {
   let t356 = @tactics.assume_tac(@bool.undisch(@bool.spec_all(@bool.specl(@list.List([@term_syntax.parse_term("op_slash_bslash_star(LUB((P : ((A) -> Bool) -> Bool)), (r : (A) -> Bool))"), t355]), @mk_ensures.thm("ENSURES_cor1")))))
   let t353 = @term_syntax.parse_term("(r : (A) -> Bool)")
   let t354 = @tactics.assume_tac(@bool.specl(@list.List([@term_syntax.parse_term("LUB((P : ((A) -> Bool) -> Bool))"), t353]), @mk_state_logic.thm("SYM_AND_IMPLY_WEAK_lemma")))
-  let t359 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x352 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x352)), t354), t356), (x357 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x357)), (x358 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x358))
+  let t359 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x352 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x352)), t354), t356), (x357 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x357)), (x358 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x358))
   thm_store.set("LEADSTO_thm29_lemma05_2", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ P : ((A) -> Bool) -> Bool, ∀ r : (A) -> Bool, ∀ q : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], (∀ p : (A) -> Bool, In(p, P) → LEADSTO(op_slash_bslash_star(p, r), q, CONS(st, Pr))) → (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, CONS(st, Pr))) → LEADSTO(op_slash_bslash_star(LUB(P), r), q, CONS(st, Pr))")), t359))
 }
 
@@ -732,7 +732,7 @@ fn step_61() -> Unit raise {
 fn step_62() -> Unit raise {
   let t423 = @bool.undisch_all(thm_store.get("LEADSTO_thm29_lemma05_1"))
   let t424 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([@kernel.assume_rule(@term_syntax.parse_term("UNLESS((r : (A) -> Bool), (b : (A) -> Bool), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))]))(t423))
-  let t426 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t424), (x425 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm29_lemma05_6"), x425))
+  let t426 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t424), (x425 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm29_lemma05_6"), x425))
   let t418 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO(op_slash_bslash_star((r' : (A) -> Bool), (r : (A) -> Bool)), op_bslash_slash_star(op_slash_bslash_star((q' : (A) -> Bool), r), (b : (A) -> Bool)), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t417 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO(op_slash_bslash_star((p' : (A) -> Bool), (r : (A) -> Bool)), op_bslash_slash_star(op_slash_bslash_star((r' : (A) -> Bool), r), (b : (A) -> Bool)), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t419 = @bool.conj(@simp.once_rewrite_rule(@list.List([@mk_state_logic.thm("OR_COMM_lemma")]))(t417), t418)
@@ -767,7 +767,7 @@ fn step_62() -> Unit raise {
   let t390 = @term_syntax.parse_term("(b : (A) -> Bool)")
   let t391 = @term_syntax.parse_term("(q' : (A) -> Bool)")
   let t392 = @tactics.assume_tac(@bool.specl(@list.List([@term_syntax.parse_term("(p' : (A) -> Bool)"), t391, t390, t389]), @mk_state_logic.thm("IMPLY_WEAK_lemma6")))
-  let t428 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x388 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(@mk_ensures.thm("ENSURES_thm4"), x388)), t392), t399), t400), t401), (x405 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(t404, x405)), t427, t426])
+  let t428 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x388 : @tactics.Goal) => @hol88.imp_res_tac(@mk_ensures.thm("ENSURES_thm4"), x388)), t392), t399), t400), t401), (x405 : @tactics.Goal) => @hol88.imp_res_tac(t404, x405)), t427, t426])
   let t387 = @tactics.repeat_tac(@tactics.conj_tac)
   let t429 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t387), t428)
   thm_store.set("LEADSTO_thm29_lemma05", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ r : (A) -> Bool, ∀ b : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], (ENSURES(p', q', CONS(st, Pr)) → UNLESS(r, b, CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(p', r), op_bslash_slash_star(op_slash_bslash_star(q', r), b), CONS(st, Pr))) && (∀ r' : (A) -> Bool, LEADSTO(p', r', CONS(st, Pr)) && (LEADSTO(p', r', CONS(st, Pr)) → UNLESS(r, b, CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(p', r), op_bslash_slash_star(op_slash_bslash_star(r', r), b), CONS(st, Pr))) && LEADSTO(r', q', CONS(st, Pr)) && (LEADSTO(r', q', CONS(st, Pr)) → UNLESS(r, b, CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(r', r), op_bslash_slash_star(op_slash_bslash_star(q', r), b), CONS(st, Pr))) → LEADSTO(p', q', CONS(st, Pr)) → UNLESS(r, b, CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(p', r), op_bslash_slash_star(op_slash_bslash_star(q', r), b), CONS(st, Pr))) && (∀ P : ((A) -> Bool) -> Bool, (∀ p'' : (A) -> Bool, In(p'', P) → LEADSTO(p'', q', CONS(st, Pr))) && (∀ p'' : (A) -> Bool, In(p'', P) → LEADSTO(p'', q', CONS(st, Pr)) → UNLESS(r, b, CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(p'', r), op_bslash_slash_star(op_slash_bslash_star(q', r), b), CONS(st, Pr))) → LEADSTO(LUB(P), q', CONS(st, Pr)) → UNLESS(r, b, CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(LUB(P), r), op_bslash_slash_star(op_slash_bslash_star(q', r), b), CONS(st, Pr)))")), t429))
@@ -831,13 +831,13 @@ fn step_69() -> Unit raise {
   let t452 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([@kernel.assume_rule(@term_syntax.parse_term("(q' : (A) -> Bool) == ((s : A) => false)"))]))(t451))
   let t450 = @tactics.repeat_tac(@tactics.strip_tac)
   let t449 = @simp.rewrite_tac(@list.List([thm_store.get("LUB"), thm_store.get("IN"), @mk_state_logic.thm("NOT_def1"), @mk_state_logic.thm("FALSE_def")]))
-  let t457 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t449), @tactics.beta_tac), t450), t452), (x453 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm30_lemma03"), x453)), t454), t455), @tactics.beta_tac), t456), @hol88.res_tac)
+  let t457 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t449), @tactics.beta_tac), t450), t452), (x453 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm30_lemma03"), x453)), t454), t455), @tactics.beta_tac), t456), @hol88.res_tac)
   let t448 = @simp.asm_rewrite_tac(@list.List([]))
-  let t458 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @hol88.res_tac), (x447 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm30_lemma02"), x447)), @hol88.res_tac), t448)
+  let t458 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @hol88.res_tac), (x447 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm30_lemma02"), x447)), @hol88.res_tac), t448)
   let t446 = @simp.asm_rewrite_tac(@list.List([]))
   let t443 = @kernel.assume_rule(@term_syntax.parse_term("ENSURES((p' : (A) -> Bool), (q' : (A) -> Bool), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t444 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([@kernel.assume_rule(@term_syntax.parse_term("(q' : (A) -> Bool) == False"))]))(t443))
-  let t459 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t444), (x445 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(@mk_ensures.thm("ENSURES_thm3"), x445)), t446), t458, t457])
+  let t459 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t444), (x445 : @tactics.Goal) => @hol88.imp_res_tac(@mk_ensures.thm("ENSURES_thm3"), x445)), t446), t458, t457])
   let t442 = @tactics.repeat_tac(@tactics.conj_tac)
   let t460 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t442), t459)
   thm_store.set("LEADSTO_thm30_lemma04", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, (ENSURES(p', q', CONS((st : (A) -> A), (Pr : List[(A) -> A]))) → q' == False → (∀ s : A, Not(p', s))) && (∀ r : (A) -> Bool, (r == False → (∀ s : A, Not(p', s))) && (q' == False → (∀ s : A, Not(r, s))) → q' == False → (∀ s : A, Not(p', s))) && (∀ P : ((A) -> Bool) -> Bool, p' == LUB(P) && (∀ p'' : (A) -> Bool, In(p'', P) → q' == False → (∀ s : A, Not(p'', s))) → q' == False → (∀ s : A, Not(p', s)))")), t460))
@@ -862,7 +862,7 @@ fn step_71() -> Unit raise {
 /// LEADSTO_thm30
 fn step_72() -> Unit raise {
   let t465 = @simp.rewrite_tac(@list.List([@bool.undisch_all(@bool.spec_all(thm_store.get("LEADSTO_thm30_lemma05")))]))
-  let t466 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x464 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm30_lemma06"), x464)), t465)
+  let t466 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x464 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm30_lemma06"), x464)), t465)
   thm_store.set("LEADSTO_thm30", @aux_definitions.prove_thm("LEADSTO_thm30", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, False, CONS(st, Pr)) → (∀ s : A, Not(p, s))"), t466))
 }
 
@@ -875,7 +875,7 @@ fn step_73() -> Unit raise {
   let t468 = @term_syntax.parse_term("(q : (A) -> Bool)")
   let t469 = @term_syntax.parse_term("op_slash_bslash_star((p : (A) -> Bool), Not((b : (A) -> Bool)))")
   let t470 = @bool.specl(@list.List([@term_syntax.parse_term("op_slash_bslash_star((p : (A) -> Bool), (b : (A) -> Bool))"), t469, t468, t467]), thm_store.get("LEADSTO_thm4"))
-  let t474 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x471 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(t470, x471)), t473)
+  let t474 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x471 : @tactics.Goal) => @hol88.imp_res_tac(t470, x471)), t473)
   thm_store.set("LEADSTO_cor1", @aux_definitions.prove_thm("LEADSTO_cor1", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ b : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], LEADSTO(op_slash_bslash_star(p, b), q, Pr) && LEADSTO(op_slash_bslash_star(p, Not(b)), q, Pr) → LEADSTO(p, q, Pr)"), t474))
 }
 
@@ -886,7 +886,7 @@ fn step_74() -> Unit raise {
   let t479 = @tactics.accept_tac(@simp.rewrite_rule(@list.List([@mk_state_logic.thm("OR_False_lemma")]))(t478))
   let t476 = @tactics.repeat_tac(@tactics.strip_tac)
   let t475 = @simp.rewrite_tac(@list.List([@mk_unless.thm("STABLE")]))
-  let t480 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t475), t476), (x477 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm29"), x477)), t479)
+  let t480 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t475), t476), (x477 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm29"), x477)), t479)
   thm_store.set("LEADSTO_cor2", @aux_definitions.prove_thm("LEADSTO_cor2", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ r : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, q, CONS(st, Pr)) && STABLE(r, CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(p, r), op_slash_bslash_star(q, r), CONS(st, Pr))"), t480))
 }
 
@@ -898,7 +898,7 @@ fn step_75() -> Unit raise {
   let t490 = @term_syntax.parse_term("(Pr : List[(A) -> A])")
   let t491 = @term_syntax.parse_term("(st : (A) -> A)")
   let t492 = @term_syntax.parse_term("(q : (A) -> Bool)")
-  let t496 = @tactics.then_tac(@tactics.assume_tac(@bool.mp(@bool.specl(@list.List([@term_syntax.parse_term("op_slash_bslash_star((p : (A) -> Bool), (q : (A) -> Bool))"), t492, t491, t490]), thm_store.get("LEADSTO_thm25")), t494)), (x495 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_cor1"), x495))
+  let t496 = @tactics.then_tac(@tactics.assume_tac(@bool.mp(@bool.specl(@list.List([@term_syntax.parse_term("op_slash_bslash_star((p : (A) -> Bool), (q : (A) -> Bool))"), t492, t491, t490]), thm_store.get("LEADSTO_thm25")), t494)), (x495 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_cor1"), x495))
   let t487 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO(op_slash_bslash_star((p : (A) -> Bool), Not((q : (A) -> Bool))), op_bslash_slash_star(False, q), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t488 = @simp.once_rewrite_rule(@list.List([@mk_state_logic.thm("OR_COMM_lemma")]))(t487)
   let t489 = @tactics.accept_tac(@simp.rewrite_rule(@list.List([@mk_state_logic.thm("OR_False_lemma")]))(t488))
@@ -906,7 +906,7 @@ fn step_75() -> Unit raise {
   let t486 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([@mk_state_logic.thm("P_AND_NOT_P_lemma")]))(t485))
   let t482 = @term_syntax.parse_term("CONS((st : (A) -> A), (Pr : List[(A) -> A]))")
   let t483 = @bool.specl(@list.List([@term_syntax.parse_term("Not((q : (A) -> Bool))"), t482]), @mk_unless.thm("UNLESS_thm2"))
-  let t497 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([@mk_state_logic.thm("NOT_NOT_lemma")]))(t483)), (x484 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm29"), x484)), t486), t489), t496])
+  let t497 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([@mk_state_logic.thm("NOT_NOT_lemma")]))(t483)), (x484 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm29"), x484)), t486), t489), t496])
   let t481 = @tactics.repeat_tac(@tactics.strip_tac)
   let t498 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t481), t497)
   thm_store.set("LEADSTO_cor3", @aux_definitions.prove_thm("LEADSTO_cor3", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, q, CONS(st, Pr)) == LEADSTO(op_slash_bslash_star(p, Not(q)), q, CONS(st, Pr))"), t498))
@@ -918,7 +918,7 @@ fn step_76() -> Unit raise {
   let t501 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO(op_slash_bslash_star((p : (A) -> Bool), Not((b : (A) -> Bool))), op_bslash_slash_star((q : (A) -> Bool), q), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t502 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([@mk_state_logic.thm("OR_OR_lemma")]))(t501))
   let t499 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t504 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@mk_state_logic.thm("OR_COMM_lemma")])), t499), (x500 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm28"), x500)), t502), (x503 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_cor1"), x503))
+  let t504 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@mk_state_logic.thm("OR_COMM_lemma")])), t499), (x500 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm28"), x500)), t502), (x503 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_cor1"), x503))
   thm_store.set("LEADSTO_cor4", @aux_definitions.prove_thm("LEADSTO_cor4", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ b : (A) -> Bool, ∀ q : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(op_slash_bslash_star(p, b), q, CONS(st, Pr)) && LEADSTO(op_slash_bslash_star(p, Not(b)), op_bslash_slash_star(op_slash_bslash_star(p, b), q), CONS(st, Pr)) → LEADSTO(p, q, CONS(st, Pr))"), t504))
 }
 
@@ -939,7 +939,7 @@ fn step_77() -> Unit raise {
   let t509 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([@mk_state_logic.thm("NOT_NOT_lemma")]))(t508))
   let t506 = @simp.rewrite_tac(@list.List([@mk_state_logic.thm("NOT_OR_AND_NOT_lemma"), @mk_state_logic.thm("NOT_NOT_lemma")]))
   let t505 = @simp.once_rewrite_tac(@list.List([thm_store.get("LEADSTO_cor3")]))
-  let t521 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t505), t506), t509), (x510 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm29"), x510)), t512), t515), t519), (x520 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x520))
+  let t521 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t505), t506), t509), (x510 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm29"), x510)), t512), t515), t519), (x520 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x520))
   thm_store.set("LEADSTO_cor5", @aux_definitions.prove_thm("LEADSTO_cor5", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ r : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(op_slash_bslash_star(p, q), r, CONS(st, Pr)) → LEADSTO(p, op_bslash_slash_star(Not(q), r), CONS(st, Pr))"), t521))
 }
 
@@ -948,7 +948,7 @@ fn step_77() -> Unit raise {
 fn step_78() -> Unit raise {
   let t523 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO(op_slash_bslash_star((p : (A) -> Bool), (r : (A) -> Bool)), op_bslash_slash_star(op_slash_bslash_star((q : (A) -> Bool), r), op_slash_bslash_star(q, r)), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t524 = @tactics.accept_tac(@simp.rewrite_rule(@list.List([@mk_state_logic.thm("OR_OR_lemma")]))(t523))
-  let t525 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x522 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm29"), x522)), t524)
+  let t525 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x522 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm29"), x522)), t524)
   thm_store.set("LEADSTO_cor6", @aux_definitions.prove_thm("LEADSTO_cor6", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ r : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, q, CONS(st, Pr)) && UNLESS(r, op_slash_bslash_star(q, r), CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(p, r), op_slash_bslash_star(q, r), CONS(st, Pr))"), t525))
 }
 
@@ -966,7 +966,7 @@ fn step_79() -> Unit raise {
   let t527 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO(op_slash_bslash_star((p : (A) -> Bool), op_slash_bslash_star((r : (A) -> Bool), Not((q : (A) -> Bool)))), op_slash_bslash_star(q, op_slash_bslash_star(r, Not(q))), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t528 = @simp.once_rewrite_rule(@list.List([@mk_state_logic.thm("AND_AND_COMM_lemma")]))(t527)
   let t529 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([@equal.sym(@bool.spec_all(@mk_state_logic.thm("AND_ASSOC_lemma"))), @mk_state_logic.thm("P_AND_NOT_P_lemma")]))(t528))
-  let t539 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), (x526 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_cor2"), x526)), t529), t532), (x533 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm30"), x533)), @tactics.gen_tac), t534), t535), @tactics.beta_tac), t536), t537), @hol88.res_tac), t538)
+  let t539 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), (x526 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_cor2"), x526)), t529), t532), (x533 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm30"), x533)), @tactics.gen_tac), t534), t535), @tactics.beta_tac), t536), t537), @hol88.res_tac), t538)
   thm_store.set("LEADSTO_cor7", @aux_definitions.prove_thm("LEADSTO_cor7", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ r : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, q, CONS(st, Pr)) && STABLE(op_slash_bslash_star(r, Not(q)), CONS(st, Pr)) → (∀ s : A, op_slash_bslash_star(p, r, s) → q(s))"), t539))
 }
 
@@ -979,7 +979,7 @@ fn step_80() -> Unit raise {
   let t545 = @tactics.assume_tac(@bool.undisch_all(@bool.specl(@list.List([@term_syntax.parse_term("op_slash_bslash_star((p : (A) -> Bool), (q : (A) -> Bool))"), t544, t543, t542]), thm_store.get("LEADSTO_thm25"))))
   let t540 = @term_syntax.parse_term("(q : (A) -> Bool)")
   let t541 = @tactics.assume_tac(@bool.specl(@list.List([@term_syntax.parse_term("(p : (A) -> Bool)"), t540]), @mk_state_logic.thm("SYM_AND_IMPLY_WEAK_lemma")))
-  let t547 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t541), t545), (x546 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x546))
+  let t547 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t541), t545), (x546 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x546))
   thm_store.set("LEADSTO_cor8", @aux_definitions.prove_thm("LEADSTO_cor8", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ r : (A) -> Bool, ∀ q : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, r, CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(p, q), r, CONS(st, Pr))"), t547))
 }
 
@@ -987,7 +987,7 @@ fn step_80() -> Unit raise {
 /// LEADSTO_cor9
 fn step_81() -> Unit raise {
   let t549 = @tactics.assume_tac(@bool.spec_all(@kernel.assume_rule(@term_syntax.parse_term("∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO((q : (A) -> Bool), (r : (A) -> Bool), CONS(st, Pr))"))))
-  let t551 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x548 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm25"), x548)), t549), (x550 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x550))
+  let t551 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x548 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm25"), x548)), t549), (x550 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x550))
   thm_store.set("LEADSTO_cor9", @aux_definitions.prove_thm("LEADSTO_cor9", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ r : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, q, CONS(st, Pr)) && (∀ s : A, q(s) → r(s)) → LEADSTO(p, r, CONS(st, Pr))"), t551))
 }
 
@@ -1223,7 +1223,7 @@ fn step_102() -> Unit raise {
 /// LEADSTO2_thm3a
 fn step_103() -> Unit raise {
   let t655 = @simp.asm_rewrite_tac(@list.List([]))
-  let t656 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x654 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x654)), t655)
+  let t656 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x654 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x654)), t655)
   thm_store.set("LEADSTO2_thm3a", @aux_definitions.prove_thm("LEADSTO2_thm3a", @term_syntax.parse_term("∀ P : ((A) -> Bool) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], (p : (A) -> Bool) == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO2(p, q, Pr)) → LEADSTO2(p, q, Pr)"), t656))
 }
 
@@ -1315,14 +1315,14 @@ fn step_111() -> Unit raise {
 ///|
 /// LEADSTO2_thm2b
 fn step_112() -> Unit raise {
-  let t695 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x694 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x694))
+  let t695 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x694 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x694))
   thm_store.set("LEADSTO2_thm2b", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ENSURES(p', q', (Pr : List[(A) -> A])) → (∀ r : (A) -> Bool, LEADSTO2(q', r, Pr) → LEADSTO2(p', r, Pr))")), t695))
 }
 
 ///|
 /// LEADSTO2_thm2c
 fn step_113() -> Unit raise {
-  let t697 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @hol88.res_tac), (x696 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x696))
+  let t697 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @hol88.res_tac), (x696 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x696))
   thm_store.set("LEADSTO2_thm2c", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ r : (A) -> Bool, ENSURES(p', r, (Pr : List[(A) -> A])) && (∀ r' : (A) -> Bool, LEADSTO2(q', r', Pr) → LEADSTO2(r, r', Pr)) → (∀ r : (A) -> Bool, LEADSTO2(q', r, Pr) → LEADSTO2(p', r, Pr))")), t697))
 }
 
@@ -1336,7 +1336,7 @@ fn step_114() -> Unit raise {
 ///|
 /// LEADSTO2_thm2d
 fn step_115() -> Unit raise {
-  let t701 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x699 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm2d_lemma1"), x699)), (x700 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x700))
+  let t701 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x699 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm2d_lemma1"), x699)), (x700 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x700))
   thm_store.set("LEADSTO2_thm2d", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ P : ((A) -> Bool) -> Bool, (∀ p'' : (A) -> Bool, In(p'', P) → (∀ r : (A) -> Bool, LEADSTO2(q', r, (Pr : List[(A) -> A])) → LEADSTO2(p'', r, Pr))) → (∀ r : (A) -> Bool, LEADSTO2(q', r, Pr) → LEADSTO2(LUB(P), r, Pr))")), t701))
 }
 
@@ -1349,7 +1349,7 @@ fn step_116() -> Unit raise {
 ///|
 /// LEADSTO2_thm2
 fn step_117() -> Unit raise {
-  let t703 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x702 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm2e"), x702))
+  let t703 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x702 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm2e"), x702))
   thm_store.set("LEADSTO2_thm2", @aux_definitions.prove_thm("LEADSTO2_thm2", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ r : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], LEADSTO2(p, r, Pr) && LEADSTO2(r, q, Pr) → LEADSTO2(p, q, Pr)"), t703))
 }
 
@@ -1364,8 +1364,8 @@ fn step_118() -> Unit raise {
   let t709 = @simp.rewrite_tac(@list.List([thm_store.get("LUB"), thm_store.get("IN")]))
   let t708 = @tactics.exists_tac(@term_syntax.parse_term("(p' : (A) -> Bool) => if (p : (A) -> Bool) == p' { true } else { false }"))
   let t715 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.disj2_tac), @tactics.disj2_tac), t708), t709), @tactics.beta_tac), @tactics.conj_tac), t714)
-  let t706 = @tactics.then_tac((x705 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x705), @simp.asm_rewrite_tac(@list.List([])))
-  let t707 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO2_thm0")))), (x704 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm2"), x704), t706])
+  let t706 = @tactics.then_tac((x705 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x705), @simp.asm_rewrite_tac(@list.List([])))
+  let t707 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO2_thm0")))), (x704 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm2"), x704), t706])
   let t716 = @list.List([@tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t707), t715])
   let t717 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t716)
   thm_store.set("LEADSTO2_thm5", @aux_definitions.prove_thm("LEADSTO2_thm5", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], (ENSURES(p, q, Pr) || (∃ r : (A) -> Bool, LEADSTO2(p, r, Pr) && LEADSTO2(r, q, Pr)) || (∃ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO2(p, q, Pr)))) == LEADSTO2(p, q, Pr)"), t717))
@@ -1382,8 +1382,8 @@ fn step_119() -> Unit raise {
   let t723 = @simp.rewrite_tac(@list.List([thm_store.get("LUB"), thm_store.get("IN")]))
   let t722 = @tactics.exists_tac(@term_syntax.parse_term("(p' : (A) -> Bool) => if (p : (A) -> Bool) == p' { true } else { false }"))
   let t729 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.disj2_tac), @tactics.disj2_tac), t722), t723), @tactics.beta_tac), @tactics.conj_tac), t728)
-  let t720 = @tactics.then_tac((x719 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x719), @simp.asm_rewrite_tac(@list.List([])))
-  let t721 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO2_thm0")))), (x718 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x718), t720])
+  let t720 = @tactics.then_tac((x719 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x719), @simp.asm_rewrite_tac(@list.List([])))
+  let t721 = @list.List([@tactics.accept_tac(@bool.undisch(@bool.spec_all(thm_store.get("LEADSTO2_thm0")))), (x718 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x718), t720])
   let t730 = @list.List([@tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t721), t729])
   let t731 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t730)
   thm_store.set("LEADSTO2_thm6", @aux_definitions.prove_thm("LEADSTO2_thm6", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], (ENSURES(p, q, Pr) || (∃ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO2(r, q, Pr)) || (∃ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO2(p, q, Pr)))) == LEADSTO2(p, q, Pr)"), t731))
@@ -1405,7 +1405,7 @@ fn step_121() -> Unit raise {
   let t738 = @kernel.assume_rule(@term_syntax.parse_term("∀ p' : (A) -> Bool, In(p', (P : ((A) -> Bool) -> Bool)) → LEADSTO2(p', (q : (A) -> Bool), (Pr : List[(A) -> A])) && (LEADSTO2(p', q, Pr) → (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p', q, Pr))"))
   let t742 = @tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO2_thm7_lemma01")]))(t738)), @hol88.res_tac)
   let t736 = @kernel.assume_rule(@term_syntax.parse_term("∀ p' : (A) -> Bool, In(p', (P : ((A) -> Bool) -> Bool)) → LEADSTO2(p', (q : (A) -> Bool), (Pr : List[(A) -> A])) && (LEADSTO2(p', q, Pr) → (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p', q, Pr))"))
-  let t743 = @list.List([(x734 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm0"), x734), @hol88.res_tac, (x735 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x735), @hol88.res_tac, @tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO2_thm7_lemma01")]))(t736)), (x737 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x737)), t742, @hol88.res_tac, @hol88.res_tac, t741])
+  let t743 = @list.List([(x734 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm0"), x734), @hol88.res_tac, (x735 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x735), @hol88.res_tac, @tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO2_thm7_lemma01")]))(t736)), (x737 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x737)), t742, @hol88.res_tac, @hol88.res_tac, t741])
   let t733 = @tactics.repeat_tac(@tactics.strip_tac)
   let t744 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t733), t743)
   thm_store.set("LEADSTO2_thm7_lemma", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool, ∀ Pr : List[(A) -> A], (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → X(p, q, Pr)) && (∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO2(r, q, Pr) && (LEADSTO2(r, q, Pr) → X(r, q, Pr)) → LEADSTO2(p, q, Pr) → X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, (∀ p : (A) -> Bool, In(p, P) → LEADSTO2(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO2(p, q, Pr) → X(p, q, Pr)) → LEADSTO2(LUB(P), q, Pr) → X(LUB(P), q, Pr))) == (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → LEADSTO2(p, q, Pr) && (LEADSTO2(p, q, Pr) → X(p, q, Pr))) && (∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO2(r, q, Pr) && (LEADSTO2(r, q, Pr) → X(r, q, Pr)) → LEADSTO2(p, q, Pr) && (LEADSTO2(p, q, Pr) → X(p, q, Pr))) && (∀ P : ((A) -> Bool) -> Bool, (∀ p' : (A) -> Bool, In(p', P) → LEADSTO2(p', q, Pr) && (LEADSTO2(p', q, Pr) → X(p', q, Pr))) → LEADSTO2(LUB(P), q, Pr) && (LEADSTO2(LUB(P), q, Pr) → X(LUB(P), q, Pr))))")), t744))
@@ -1531,12 +1531,12 @@ fn step_135() -> Unit raise {
   let t786 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO(LUB((P : ((A) -> Bool) -> Bool)), (q : (A) -> Bool), (Pr : List[(A) -> A]))"))
   let t787 = @kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → LEADSTO(p, (q : (A) -> Bool), (Pr : List[(A) -> A])) → (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p, q, Pr)"))
   let t789 = @tactics.accept_tac(@simp.rewrite_rule(@list.List([@kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → LEADSTO(p, (q : (A) -> Bool), (Pr : List[(A) -> A]))")), t787, t786]))(t788))
-  let t790 = @tactics.then_tac(@tactics.then_tac((x785 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x785), @tactics.assume_tac(@bool.undisch_all(@bool.spec_all(thm_store.get("LEADSTO_thm34a_lemma2"))))), t789)
+  let t790 = @tactics.then_tac(@tactics.then_tac((x785 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x785), @tactics.assume_tac(@bool.undisch_all(@bool.spec_all(thm_store.get("LEADSTO_thm34a_lemma2"))))), t789)
   let t784 = @bool.spec_all(@bool.conjunct1(@bool.conjunct2(@bool.spec_all(@kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, (Pr : List[(A) -> A])) → (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p, q, Pr)) && (∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO(r, q, Pr) && (LEADSTO(r, q, Pr) → X(r, q, Pr)) → LEADSTO(p, q, Pr) → X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr) → X(p, q, Pr)) → LEADSTO(LUB(P), q, Pr) → X(LUB(P), q, Pr))"))))))
   let t781 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO((p : (A) -> Bool), (q : (A) -> Bool), (Pr : List[(A) -> A]))"))
   let t782 = @kernel.assume_rule(@term_syntax.parse_term("(X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)((r : (A) -> Bool), (q : (A) -> Bool), (Pr : List[(A) -> A]))"))
   let t783 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO((r : (A) -> Bool), (q : (A) -> Bool), (Pr : List[(A) -> A]))"))
-  let t791 = @tactics.then_tac((x780 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x780), @tactics.accept_tac(@simp.rewrite_rule(@list.List([@kernel.assume_rule(@term_syntax.parse_term("ENSURES((p : (A) -> Bool), (r : (A) -> Bool), (Pr : List[(A) -> A]))")), t783, t782, t781]))(t784)))
+  let t791 = @tactics.then_tac((x780 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x780), @tactics.accept_tac(@simp.rewrite_rule(@list.List([@kernel.assume_rule(@term_syntax.parse_term("ENSURES((p : (A) -> Bool), (r : (A) -> Bool), (Pr : List[(A) -> A]))")), t783, t782, t781]))(t784)))
   let t792 = @list.List([@hol88.res_tac, @hol88.res_tac, @tactics.then_tac(@tactics.assume_tac(@bool.undisch_all(@bool.spec_all(thm_store.get("LEADSTO_thm34a_lemma1")))), @hol88.res_tac), @hol88.res_tac, t791, t790])
   let t793 = @tactics.thenl(@tactics.then_tac(@tactics.eq_tac, @tactics.repeat_tac(@tactics.strip_tac)), t792)
   thm_store.set("LEADSTO_thm34a_lemma3", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("((∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ENSURES(p, q, (Pr : List[(A) -> A])) → (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p, q, Pr)) && (∀ p : (A) -> Bool, ∀ r : (A) -> Bool, ∀ q : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO(r, q, Pr) && X(r, q, Pr) → X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, ∀ q : (A) -> Bool, (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → X(p, q, Pr)) → X(LUB(P), q, Pr))) == (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → X(p, q, Pr)) && (∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO(r, q, Pr) && (LEADSTO(r, q, Pr) → X(r, q, Pr)) → LEADSTO(p, q, Pr) → X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr) → X(p, q, Pr)) → LEADSTO(LUB(P), q, Pr) → X(LUB(P), q, Pr)))")), t793))
@@ -1572,7 +1572,7 @@ fn step_137() -> Unit raise {
 /// LEADSTO_thm34a_lemma00
 fn step_138() -> Unit raise {
   let t808 = @bool.spec_all(thm_store.get("LEADSTO_thm34a"))
-  let t810 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x809 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(t808, x809))
+  let t810 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x809 : @tactics.Goal) => @hol88.imp_res_tac(t808, x809))
   thm_store.set("LEADSTO_thm34a_lemma00", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], ∀ X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool, (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ENSURES(p, q, Pr) → X(p, q, Pr)) && (∀ p : (A) -> Bool, ∀ r : (A) -> Bool, ∀ q : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO(r, q, Pr) && X(r, q, Pr) → X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, ∀ q : (A) -> Bool, (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → X(p, q, Pr)) → X(LUB(P), q, Pr)) → LEADSTO(p, q, Pr) → X(p, q, Pr)")), t810))
 }
 
@@ -1704,7 +1704,7 @@ fn step_144() -> Unit raise {
   let t906 = @tactics.assume_tac(@bool.undisch(@bool.spec_all(@bool.specl(@list.List([@term_syntax.parse_term("op_slash_bslash_star(LUB((P : ((A) -> Bool) -> Bool)), (r : (A) -> Bool))"), t905]), @mk_ensures.thm("ENSURES_cor1")))))
   let t903 = @term_syntax.parse_term("(r : (A) -> Bool)")
   let t904 = @tactics.assume_tac(@bool.specl(@list.List([@term_syntax.parse_term("LUB((P : ((A) -> Bool) -> Bool))"), t903]), @mk_state_logic.thm("SYM_AND_IMPLY_WEAK_lemma")))
-  let t909 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x902 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x902)), t904), t906), (x907 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x907)), (x908 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x908))
+  let t909 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x902 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3a"), x902)), t904), t906), (x907 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x907)), (x908 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x908))
   thm_store.set("LEADSTO_thm35_lemma01_4", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ P : ((A) -> Bool) -> Bool, ∀ r : (A) -> Bool, ∀ q : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], (∀ p : (A) -> Bool, In(p, P) → LEADSTO(op_slash_bslash_star(p, r), q, CONS(st, Pr))) → (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, CONS(st, Pr))) → LEADSTO(op_slash_bslash_star(LUB(P), r), q, CONS(st, Pr))")), t909))
 }
 
@@ -1812,8 +1812,8 @@ fn step_153() -> Unit raise {
   let t1031 = @simp.asm_rewrite_tac(@list.List([]))
   let t1029 = @term_syntax.parse_term("(p' : (A) -> Bool)")
   let t1030 = @simp.once_rewrite_tac(@list.List([@bool.specl(@list.List([@term_syntax.parse_term("LUB((P : ((A) -> Bool) -> Bool))"), t1029]), @mk_state_logic.thm("AND_COMM_lemma"))]))
-  let t1032 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x1026 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01_9"), x1026)), (x1027 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01_10"), x1027)), (x1028 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01_8"), x1028)), t1030), t1031)
-  let t1023 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x1019 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x1019)), (x1020 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x1020)), (x1021 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01_3"), x1021)), (x1022 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01_8"), x1022))
+  let t1032 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x1026 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01_9"), x1026)), (x1027 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01_10"), x1027)), (x1028 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01_8"), x1028)), t1030), t1031)
+  let t1023 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x1019 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x1019)), (x1020 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x1020)), (x1021 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01_3"), x1021)), (x1022 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01_8"), x1022))
   let t1011 = @term_syntax.parse_term("(Pr : List[(A) -> A])")
   let t1012 = @term_syntax.parse_term("(st : (A) -> A)")
   let t1013 = @term_syntax.parse_term("op_bslash_slash_star(op_slash_bslash_star((q : (A) -> Bool), (q' : (A) -> Bool)), (r'' : (A) -> Bool))")
@@ -1857,10 +1857,10 @@ fn step_153() -> Unit raise {
   let t975 = @term_syntax.parse_term("CONS((st : (A) -> A), (Pr : List[(A) -> A]))")
   let t976 = @term_syntax.parse_term("(r' : (A) -> Bool)")
   let t977 = @tactics.assume_tac(@bool.undisch(@bool.specl(@list.List([@term_syntax.parse_term("(p : (A) -> Bool)"), t976, t975]), @mk_ensures.thm("ENSURES_cor2"))))
-  let t1024 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x973 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x973)), (x974 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x974)), t977), t980), t987), (x988 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x988)), @hol88.res_tac), t998), t1009), t1018)
+  let t1024 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x973 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x973)), (x974 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x974)), t977), t980), t987), (x988 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x988)), @hol88.res_tac), t998), t1009), t1018)
   let t972 = @tactics.accept_tac(@kernel.assume_rule(@term_syntax.parse_term("LEADSTO(op_slash_bslash_star((p' : (A) -> Bool), (p : (A) -> Bool)), op_bslash_slash_star(op_slash_bslash_star((q' : (A) -> Bool), (q : (A) -> Bool)), (r' : (A) -> Bool)), CONS((st : (A) -> A), (Pr : List[(A) -> A])))")))
   let t971 = @simp.once_rewrite_tac(@list.List([@mk_state_logic.thm("AND_COMM_lemma")]))
-  let t1025 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x969 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x969)), (x970 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma00"), x970)), t971), t972), t1024, t1023])
+  let t1025 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x969 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm2"), x969)), (x970 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma00"), x970)), t971), t972), t1024, t1023])
   let t967 = @term_syntax.parse_term("(p' : (A) -> Bool)")
   let t968 = @tactics.spec_tac(@term_syntax.parse_term("(p' : (A) -> Bool)"), t967)
   let t965 = @term_syntax.parse_term("(q' : (A) -> Bool)")
@@ -1884,14 +1884,14 @@ fn step_153() -> Unit raise {
   let t948 = @tactics.undisch_tac(@term_syntax.parse_term("UNLESS((q : (A) -> Bool), (r' : (A) -> Bool), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t947 = @tactics.undisch_tac(@term_syntax.parse_term("∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ r' : (A) -> Bool, LEADSTO(p', q', CONS((st : (A) -> A), (Pr : List[(A) -> A]))) → UNLESS((q : (A) -> Bool), r', CONS(st, Pr)) → UNLESS(q', r', CONS(st, Pr)) → LEADSTO(op_slash_bslash_star((r : (A) -> Bool), p'), op_bslash_slash_star(op_slash_bslash_star(q, q'), r'), CONS(st, Pr))"))
   let t1033 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t947), t948), t949), t950), t951), t953), t955), t957), t959), t960), t962), t964), t966), t968), leadsto_induct0_tac), t1025)
-  let t1034 = @tactics.thenl(leadsto_induct0_tac, @list.List([@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x946 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma00"), x946)), t1033, t1032]))
+  let t1034 = @tactics.thenl(leadsto_induct0_tac, @list.List([@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x946 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma00"), x946)), t1033, t1032]))
   thm_store.set("LEADSTO_thm35_lemma01", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, q, CONS(st, Pr)) → (∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ r : (A) -> Bool, LEADSTO(p', q', CONS(st, Pr)) → UNLESS(q, r, CONS(st, Pr)) → UNLESS(q', r, CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(p, p'), op_bslash_slash_star(op_slash_bslash_star(q, q'), r), CONS(st, Pr)))")), t1034))
 }
 
 ///|
 /// LEADSTO_thm35
 fn step_154() -> Unit raise {
-  let t1036 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x1035 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01"), x1035))
+  let t1036 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x1035 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm35_lemma01"), x1035))
   thm_store.set("LEADSTO_thm35", @aux_definitions.prove_thm("LEADSTO_thm35", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ r : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], LEADSTO(p, q, CONS(st, Pr)) && LEADSTO(p', q', CONS(st, Pr)) && UNLESS(q, r, CONS(st, Pr)) && UNLESS(q', r, CONS(st, Pr)) → LEADSTO(op_slash_bslash_star(p, p'), op_bslash_slash_star(op_slash_bslash_star(q, q'), r), CONS(st, Pr))"), t1036))
 }
 
@@ -2079,7 +2079,7 @@ fn step_171() -> Unit raise {
   let t1117 = @kernel.assume_rule(@term_syntax.parse_term("∀ m : Num, LEADSTO(op_slash_bslash_star((p : (A) -> Bool), EQmetric((M : (A) -> Num), m)), op_bslash_slash_star(op_slash_bslash_star(p, LESSmetric(M, m)), (q : (A) -> Bool)), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t1118 = @bool.mp(@bool.spec_all(thm_store.get("LEADSTO_thm36_lemma09")), t1117)
   let t1119 = @tactics.assume_tac(@simp.once_rewrite_rule(@list.List([thm_store.get("LEADSTO_thm36_lemma01")]))(t1118))
-  let t1123 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1119), (x1121 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(t1120, x1121)), t1122)
+  let t1123 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1119), (x1121 : @tactics.Goal) => @hol88.imp_res_tac(t1120, x1121)), t1122)
   thm_store.set("LEADSTO_thm36_lemma12", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], ∀ M : (A) -> Num, (∀ m : Num, LEADSTO(op_slash_bslash_star(p, EQmetric(M, m)), op_bslash_slash_star(op_slash_bslash_star(p, LESSmetric(M, m)), q), CONS(st, Pr))) → LEADSTO(op_slash_bslash_star(p, op_q_star((n : Num) => EQmetric(M, n))), q, CONS(st, Pr))")), t1123))
 }
 
@@ -2088,7 +2088,7 @@ fn step_171() -> Unit raise {
 fn step_172() -> Unit raise {
   let t1125 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO(op_slash_bslash_star((p : (A) -> Bool), op_q_star((n : Num) => EQmetric((M : (A) -> Num), n))), (q : (A) -> Bool), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t1126 = @tactics.accept_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO_thm36_lemma11"), @mk_state_logic.thm("AND_True_lemma")]))(t1125))
-  let t1127 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x1124 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm36_lemma12"), x1124)), t1126)
+  let t1127 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), (x1124 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm36_lemma12"), x1124)), t1126)
   thm_store.set("LEADSTO_thm36", @aux_definitions.prove_thm("LEADSTO_thm36", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], ∀ M : (A) -> Num, (∀ m : Num, LEADSTO(op_slash_bslash_star(p, EQmetric(M, m)), op_bslash_slash_star(op_slash_bslash_star(p, LESSmetric(M, m)), q), CONS(st, Pr))) → LEADSTO(p, q, CONS(st, Pr))"), t1127))
 }
 
@@ -2110,16 +2110,16 @@ fn step_174() -> Unit raise {
 /// LEADSTO_thm37_lemma02
 fn step_175() -> Unit raise {
   let t1142 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1143 = @tactics.then_tac(@tactics.then_tac((x1141 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm37_lemma01"), x1141), @hol88.res_tac), t1142)
-  let t1144 = @tactics.then_tac((x1139 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm37_lemma01"), x1139), (x1140 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x1140))
-  let t1145 = @tactics.then_tac((x1138 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x1138), @hol88.res_tac)
-  let t1146 = @tactics.then_tac((x1137 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x1137), @hol88.res_tac)
+  let t1143 = @tactics.then_tac(@tactics.then_tac((x1141 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm37_lemma01"), x1141), @hol88.res_tac), t1142)
+  let t1144 = @tactics.then_tac((x1139 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm37_lemma01"), x1139), (x1140 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm3"), x1140))
+  let t1145 = @tactics.then_tac((x1138 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x1138), @hol88.res_tac)
+  let t1146 = @tactics.then_tac((x1137 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm1"), x1137), @hol88.res_tac)
   let t1133 = @kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, p == LUB((P : ((A) -> Bool) -> Bool)) → (X : ((A) -> Bool, (A) -> Bool) -> Bool)(p, (q : (A) -> Bool))"))
   let t1134 = @bool.spec(@term_syntax.parse_term("LUB((P : ((A) -> Bool) -> Bool))"), t1133)
   let t1135 = @tactics.accept_tac(@simp.rewrite_rule(@list.List([]))(t1134))
   let t1131 = @kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → (X : ((A) -> Bool, (A) -> Bool) -> Bool)(p, (q : (A) -> Bool))"))
   let t1132 = @bool.conj(@kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → LEADSTO(p, (q : (A) -> Bool), (Pr : List[(A) -> A]))")), t1131)
-  let t1147 = @list.List([@hol88.res_tac, @hol88.res_tac, @tactics.then_tac(@tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO_thm37_lemma00")]))(t1132)), @hol88.res_tac), t1135), (x1136 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x1136), @hol88.res_tac, t1146, t1145, t1144, t1143])
+  let t1147 = @list.List([@hol88.res_tac, @hol88.res_tac, @tactics.then_tac(@tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO_thm37_lemma00")]))(t1132)), @hol88.res_tac), t1135), (x1136 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO_thm0"), x1136), @hol88.res_tac, t1146, t1145, t1144, t1143])
   let t1130 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1148 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t1130), t1147)
   thm_store.set("LEADSTO_thm37_lemma02", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ X : ((A) -> Bool, (A) -> Bool) -> Bool, ∀ Pr : List[(A) -> A], (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → LEADSTO(p, q, Pr) && X(p, q)) && (∀ r : (A) -> Bool, LEADSTO(p, r, Pr) && X(p, r) && LEADSTO(r, q, Pr) && X(r, q) → LEADSTO(p, q, Pr) && X(p, q)) && (∀ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p' : (A) -> Bool, In(p', P) → LEADSTO(p', q, Pr) && X(p', q)) → LEADSTO(p, q, Pr) && X(p, q))) == (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → X(p, q)) && (∀ r : (A) -> Bool, LEADSTO(p, r, Pr) && X(p, r) && LEADSTO(r, q, Pr) && X(r, q) → X(p, q)) && (∀ P : ((A) -> Bool) -> Bool, (∀ p : (A) -> Bool, In(p, P) → LEADSTO(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → X(p, q)) → X(LUB(P), q)))")), t1148))
@@ -2166,18 +2166,18 @@ fn step_179() -> Unit raise {
   let t1180 = @bool.spec(@term_syntax.parse_term("LUB((P : ((A) -> Bool) -> Bool))"), t1179)
   let t1181 = @tactics.accept_tac(@simp.rewrite_rule(@list.List([]))(t1180))
   let t1177 = @kernel.assume_rule(@term_syntax.parse_term("∀ p' : (A) -> Bool, In(p', (P : ((A) -> Bool) -> Bool)) → LEADSTO2(p', (q : (A) -> Bool), (Pr : List[(A) -> A])) && (LEADSTO2(p', q, Pr) → (X : ((A) -> Bool, (A) -> Bool) -> Bool)(p', q))"))
-  let t1184 = @tactics.then_tac(@tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([@equal.sym(@bool.spec_all(thm_store.get("LEADSTO_thm39_lemma00")))]))(t1177)), (x1178 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3a"), x1178)), t1181)
+  let t1184 = @tactics.then_tac(@tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([@equal.sym(@bool.spec_all(thm_store.get("LEADSTO_thm39_lemma00")))]))(t1177)), (x1178 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3a"), x1178)), t1181)
   let t1172 = @kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, p == LUB((P : ((A) -> Bool) -> Bool)) → LEADSTO2(p, (q : (A) -> Bool), (Pr : List[(A) -> A]))"))
   let t1173 = @bool.spec(@term_syntax.parse_term("LUB((P : ((A) -> Bool) -> Bool))"), t1172)
   let t1174 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([]))(t1173))
   let t1169 = @kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → (X : ((A) -> Bool, (A) -> Bool) -> Bool)(p, (q : (A) -> Bool))"))
   let t1170 = @bool.conj(@kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → LEADSTO2(p, (q : (A) -> Bool), (Pr : List[(A) -> A]))")), t1169)
-  let t1185 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO_thm39_lemma00")]))(t1170)), (x1171 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3a"), x1171)), t1174), @hol88.res_tac)
+  let t1185 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO_thm39_lemma00")]))(t1170)), (x1171 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3a"), x1171)), t1174), @hol88.res_tac)
   let t1168 = @bool.spec_all(@bool.conjunct1(@bool.conjunct2(@bool.spec_all(@kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, (Pr : List[(A) -> A])) → LEADSTO2(p, q, Pr) && (LEADSTO2(p, q, Pr) → (X : ((A) -> Bool, (A) -> Bool) -> Bool)(p, q))) && (∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO2(r, q, Pr) && (LEADSTO2(r, q, Pr) → X(r, q)) → LEADSTO2(p, q, Pr) && (LEADSTO2(p, q, Pr) → X(p, q))) && (∀ P : ((A) -> Bool) -> Bool, (∀ p' : (A) -> Bool, In(p', P) → LEADSTO2(p', q, Pr) && (LEADSTO2(p', q, Pr) → X(p', q))) → LEADSTO2(LUB(P), q, Pr) && (LEADSTO2(LUB(P), q, Pr) → X(LUB(P), q)))"))))))
   let t1165 = @kernel.assume_rule(@term_syntax.parse_term("(X : ((A) -> Bool, (A) -> Bool) -> Bool)((r : (A) -> Bool), (q : (A) -> Bool))"))
   let t1166 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO2((p : (A) -> Bool), (q : (A) -> Bool), (Pr : List[(A) -> A]))"))
   let t1167 = @kernel.assume_rule(@term_syntax.parse_term("LEADSTO2((r : (A) -> Bool), (q : (A) -> Bool), (Pr : List[(A) -> A]))"))
-  let t1186 = @list.List([@hol88.res_tac, @tactics.then_tac((x1164 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x1164), @tactics.accept_tac(@simp.rewrite_rule(@list.List([@kernel.assume_rule(@term_syntax.parse_term("ENSURES((p : (A) -> Bool), (r : (A) -> Bool), (Pr : List[(A) -> A]))")), t1167, t1166, t1165]))(t1168))), t1185, (x1175 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm0"), x1175), @hol88.res_tac, (x1176 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x1176), @hol88.res_tac, t1184, t1183])
+  let t1186 = @list.List([@hol88.res_tac, @tactics.then_tac((x1164 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x1164), @tactics.accept_tac(@simp.rewrite_rule(@list.List([@kernel.assume_rule(@term_syntax.parse_term("ENSURES((p : (A) -> Bool), (r : (A) -> Bool), (Pr : List[(A) -> A]))")), t1167, t1166, t1165]))(t1168))), t1185, (x1175 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm0"), x1175), @hol88.res_tac, (x1176 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x1176), @hol88.res_tac, t1184, t1183])
   let t1163 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1187 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t1163), t1186)
   thm_store.set("LEADSTO_thm39_lemma01", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ X : ((A) -> Bool, (A) -> Bool) -> Bool, ∀ Pr : List[(A) -> A], (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → LEADSTO2(p, q, Pr) && (LEADSTO2(p, q, Pr) → X(p, q))) && (∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO2(r, q, Pr) && (LEADSTO2(r, q, Pr) → X(r, q)) → LEADSTO2(p, q, Pr) && (LEADSTO2(p, q, Pr) → X(p, q))) && (∀ P : ((A) -> Bool) -> Bool, (∀ p' : (A) -> Bool, In(p', P) → LEADSTO2(p', q, Pr) && (LEADSTO2(p', q, Pr) → X(p', q))) → LEADSTO2(LUB(P), q, Pr) && (LEADSTO2(LUB(P), q, Pr) → X(LUB(P), q)))) == (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → X(p, q)) && (∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO2(r, q, Pr) && X(r, q) → X(p, q)) && (∀ P : ((A) -> Bool) -> Bool, (∀ p : (A) -> Bool, In(p, P) → LEADSTO2(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → X(p, q)) → X(LUB(P), q)))")), t1187))
@@ -2248,7 +2248,7 @@ fn step_185() -> Unit raise {
   let t1215 = @kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → LEADSTO2(p, (q : (A) -> Bool), (Pr : List[(A) -> A])) && (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p, q, Pr)"))
   let t1223 = @tactics.then_tac(@tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO_thm42_lemma00")]))(t1215)), @hol88.res_tac), t1218)
   let t1213 = @kernel.assume_rule(@term_syntax.parse_term("∀ p : (A) -> Bool, In(p, (P : ((A) -> Bool) -> Bool)) → LEADSTO2(p, (q : (A) -> Bool), (Pr : List[(A) -> A])) && (X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool)(p, q, Pr)"))
-  let t1224 = @list.List([(x1211 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm0"), x1211), (x1212 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x1212), @tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO_thm42_lemma00")]))(t1213)), (x1214 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x1214)), t1223, t1222])
+  let t1224 = @list.List([(x1211 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm0"), x1211), (x1212 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm1"), x1212), @tactics.then_tac(@tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("LEADSTO_thm42_lemma00")]))(t1213)), (x1214 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("LEADSTO2_thm3"), x1214)), t1223, t1222])
   let t1210 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1225 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t1210), @hol88.res_tac), t1224)
   thm_store.set("LEADSTO_thm42_lemma02", @tactics.tac_proof((@list.List([]), @term_syntax.parse_term("∀ X : ((A) -> Bool, (A) -> Bool, List[(A) -> A]) -> Bool, ∀ Pr : List[(A) -> A], (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → X(p, q, Pr)) && (∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO2(r, q, Pr) && X(r, q, Pr) → X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, p == LUB(P) && (∀ p : (A) -> Bool, In(p, P) → LEADSTO2(p, q, Pr)) && (∀ p : (A) -> Bool, In(p, P) → X(p, q, Pr)) → X(p, q, Pr))) == (∀ p : (A) -> Bool, ∀ q : (A) -> Bool, (ENSURES(p, q, Pr) → LEADSTO2(p, q, Pr) && X(p, q, Pr)) && (∀ r : (A) -> Bool, ENSURES(p, r, Pr) && LEADSTO2(r, q, Pr) && X(r, q, Pr) → LEADSTO2(p, q, Pr) && X(p, q, Pr)) && (∀ P : ((A) -> Bool) -> Bool, (∀ p : (A) -> Bool, In(p, P) → LEADSTO2(p, q, Pr) && X(p, q, Pr)) → LEADSTO2(LUB(P), q, Pr) && X(LUB(P), q, Pr)))")), t1225))
@@ -2322,7 +2322,7 @@ fn step_189() -> Unit raise {
   let t1248 = @tactics.assume_tac(@bool.spec(@term_syntax.parse_term("SUC((i : Num))"), t1247))
   let t1245 = @kernel.assume_rule(@term_syntax.parse_term("∀ i : Num, LEADSTO((P : (Num, A) -> Bool)(i), op_bslash_slash_star((Q : (Num, A) -> Bool)(i), (r : (A) -> Bool)), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))
   let t1246 = @tactics.assume_tac(@bool.spec(@term_syntax.parse_term("SUC((i : Num))"), t1245))
-  let t1274 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1244 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(@mk_unless.thm("UNLESS_cor17"), x1244), @tactics.assume_tac(@bool.spec_all(@kernel.assume_rule(@term_syntax.parse_term("∀ i : Num, UNLESS(op_slash_lt_eq_bslash_star((Q : (Num, A) -> Bool), i), (r : (A) -> Bool), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))))), t1246), t1248), t1253), t1258), t1273)
+  let t1274 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1244 : @tactics.Goal) => @hol88.imp_res_tac(@mk_unless.thm("UNLESS_cor17"), x1244), @tactics.assume_tac(@bool.spec_all(@kernel.assume_rule(@term_syntax.parse_term("∀ i : Num, UNLESS(op_slash_lt_eq_bslash_star((Q : (Num, A) -> Bool), i), (r : (A) -> Bool), CONS((st : (A) -> A), (Pr : List[(A) -> A])))"))))), t1246), t1248), t1253), t1258), t1273)
   let t1275 = @list.List([@simp.asm_rewrite_tac(@list.List([@mk_state_logic.thm("AND_LE_N_def")])), t1274])
   let t1276 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @nums.induct_tac), t1275)
   thm_store.set("LEADSTO_cor13", @aux_definitions.prove_thm("LEADSTO_cor13", @term_syntax.parse_term("∀ P : (Num, A) -> Bool, ∀ Q : (Num, A) -> Bool, ∀ r : (A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], (∀ i : Num, LEADSTO(P(i), op_bslash_slash_star(Q(i), r), CONS(st, Pr))) && (∀ i : Num, UNLESS(Q(i), r, CONS(st, Pr))) → (∀ i : Num, LEADSTO(op_slash_lt_eq_bslash_star(P, i), op_bslash_slash_star(op_slash_lt_eq_bslash_star(Q, i), r), CONS(st, Pr)))"), t1276))
@@ -2511,7 +2511,7 @@ fn step_193() -> Unit raise {
   let t1405 = @term_syntax.parse_term("(B : (Num, A) -> Bool)(0)")
   let t1406 = @bool.specl(@list.List([@term_syntax.parse_term("op_bslash_slash_star((Q : (Num, A) -> Bool)(0), (R : (Num, A) -> Bool)(0))"), t1405]), @mk_state_logic.thm("OR_IMPLY_WEAK_lemma"))
   let t1407 = @tactics.assume_tac(@simp.once_rewrite_rule(@list.List([@mk_state_logic.thm("OR_ASSOC_lemma")]))(t1406))
-  let t1440 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@mk_state_logic.thm("AND_LE_N_def"), @mk_state_logic.thm("OR_LE_N_def")])), t1407), t1409), (x1413 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(t1412, x1413)), t1439])
+  let t1440 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@mk_state_logic.thm("AND_LE_N_def"), @mk_state_logic.thm("OR_LE_N_def")])), t1407), t1409), (x1413 : @tactics.Goal) => @hol88.imp_res_tac(t1412, x1413)), t1439])
   let t1441 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @nums.induct_tac), t1440)
   thm_store.set("LEADSTO_cor16", @aux_definitions.prove_thm("LEADSTO_cor16", @term_syntax.parse_term("∀ P : (Num, A) -> Bool, ∀ Q : (Num, A) -> Bool, ∀ R : (Num, A) -> Bool, ∀ B : (Num, A) -> Bool, ∀ st : (A) -> A, ∀ Pr : List[(A) -> A], (∀ i : Num, LEADSTO(P(i), op_bslash_slash_star(Q(i), R(i)), CONS(st, Pr))) && (∀ i : Num, UNLESS(Q(i), B(i), CONS(st, Pr))) → (∀ i : Num, LEADSTO(op_slash_lt_eq_bslash_star(P, i), op_bslash_slash_star(op_slash_lt_eq_bslash_star(Q, i), op_bslash_slash_star(op_bslash_lt_eq_slash_star(R, i), op_bslash_lt_eq_slash_star(B, i))), CONS(st, Pr)))"), t1441))
 }

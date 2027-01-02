@@ -45,7 +45,7 @@ fn step_3() -> Unit raise {
 fn step_4() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([thm_store.get("cos_pi2_eq_sin")]))
   let t6 = (@term_syntax.parse_term("interval_arith(cos((x : Real) - pi / real_of_num(2)), ((low : Real), (high : Real))) → interval_arith(sin(x), (low, high))"), t5)
-  thm_store.set("sin_reduce_th", th_rule((fn(x4 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("sin_reduce_th", th_rule((fn(x4 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x4.0, x4.1)
   })(t6)))
 }
@@ -55,7 +55,7 @@ fn step_4() -> Unit raise {
 fn step_5() -> Unit raise {
   let t8 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("interval_arith")])), @calc_rat.real_arith_tac)
   let t9 = (@term_syntax.parse_term("interval_arith((x : Real), ((a : Real), (b : Real))) && interval_arith((c : Real), ((lo : Real), (hi : Real))) && (a1 : Real) <= a - hi && b - lo <= (b1 : Real) → interval_arith(x - c, (a1, b1))"), t8)
-  thm_store.set("translate_interval_const", th_rule((fn(x7 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("translate_interval_const", th_rule((fn(x7 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x7.0, x7.1)
   })(t9)))
 }

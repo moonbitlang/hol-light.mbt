@@ -131,7 +131,7 @@ pub fn list_sum_conv(x8 : (@kernel.Term) -> @kernel.Thm raise, x9 : @kernel.Term
 fn step_9() -> Unit raise {
   let t19 = @simp.rewrite_tac(@list.List([thm_store.get("list_sum2"), @lists.thm("ITLIST2"), @realax.thm("REAL_LE_REFL")]))
   let t20 = (@term_syntax.parse_term("list_sum2((f : (A, B) -> Real), NIL, NIL) <= real_of_num(0)"), t19)
-  thm_store.set("LIST_SUM2_0_LE'", my_rule_float((fn(x18 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("LIST_SUM2_0_LE'", my_rule_float((fn(x18 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x18.0, x18.1)
   })(t20)))
 }
@@ -141,7 +141,7 @@ fn step_9() -> Unit raise {
 fn step_10() -> Unit raise {
   let t22 = @simp.rewrite_tac(@list.List([thm_store.get("list_sum2"), @lists.thm("ITLIST2"), @calc_int.thm("REAL_ADD_RID")]))
   let t23 = (@term_syntax.parse_term("(f : (A, B) -> Real)((h1 : A), (h2 : B)) <= (x : Real) → list_sum2(f, [h1], [h2]) <= x"), t22)
-  thm_store.set("LIST_SUM2_1_LE'", my_rule_float((fn(x21 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("LIST_SUM2_1_LE'", my_rule_float((fn(x21 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x21.0, x21.1)
   })(t23)))
 }
@@ -154,7 +154,7 @@ fn step_11() -> Unit raise {
   let t25 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
   let t28 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("list_sum2"), @lists.thm("ITLIST2")])), @tactics.strip_tac), t25), t26), t27)
   let t29 = (@term_syntax.parse_term("(f : (A, B) -> Real)((h1 : A), (h2 : B)) <= (x : Real) && list_sum2(f, (t1 : List[A]), (t2 : List[B])) <= (y : Real) && x + y <= (z : Real) → list_sum2(f, CONS(h1, t1), CONS(h2, t2)) <= z"), t28)
-  thm_store.set("LIST_SUM2_LE'", my_rule_float((fn(x24 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("LIST_SUM2_LE'", my_rule_float((fn(x24 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x24.0, x24.1)
   })(t29)))
 }
@@ -280,7 +280,7 @@ fn step_13() -> Unit raise {
   let t67 = @simp.asm_rewrite_tac(@list.List([]))
   let t68 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("error_mul_f2")])), @tactics.strip_tac), t67)
   let t69 = (@term_syntax.parse_term("iabs((int : (Real, Real))) == (x : Real) && (a : Real) * x <= (y : Real) → error_mul_f2(a, int) <= y"), t68)
-  thm_store.set("ERROR_MUL_F2_LEMMA'", my_rule_float((fn(x66 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ERROR_MUL_F2_LEMMA'", my_rule_float((fn(x66 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x66.0, x66.1)
   })(t69)))
 }
@@ -309,7 +309,7 @@ pub fn error_mul_f2_le_conv2(x70 : Int64, x71 : @kernel.Term, x72 : @kernel.Term
 fn step_14() -> Unit raise {
   let t80 = @simp.rewrite_tac(@list.List([thm_store.get("error_mul_f1")]))
   let t81 = (@term_syntax.parse_term("(x : Real) * list_sum2(error_mul_f2, (w : List[Real]), (list : List[(Real, Real)])) <= (z : Real) → error_mul_f1(w, x, list) <= z"), t80)
-  thm_store.set("ERROR_MUL_F1_LEMMA'", my_rule_float((fn(x79 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ERROR_MUL_F1_LEMMA'", my_rule_float((fn(x79 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x79.0, x79.1)
   })(t81)))
 }

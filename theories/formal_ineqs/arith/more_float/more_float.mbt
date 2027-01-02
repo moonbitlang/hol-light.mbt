@@ -359,7 +359,7 @@ pub fn float_interval_scale(x49 : Int64, x50 : @kernel.Term, x51 : @kernel.Thm) 
 fn step_18() -> Unit raise {
   let t53 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("interval_arith")])), @calc_rat.real_arith_tac)
   let t54 = (@term_syntax.parse_term("interval_arith((x : Real), ((lo : Real), (hi : Real))) → (hi < real_of_num(0)) == true → x < real_of_num(0)"), t53)
-  thm_store.set("FLOAT_INTERVAL_LT0'", @bool.undisch_all((fn(x52 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FLOAT_INTERVAL_LT0'", @bool.undisch_all((fn(x52 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x52.0, x52.1)
   })(t54)))
 }
@@ -467,7 +467,7 @@ fn step_24() -> Unit raise {
 fn step_25() -> Unit raise {
   let t76 = @simp.simp_tac(@list.List([@interval_arith.thm("interval_not_zero")]))
   let t77 = (@term_syntax.parse_term("(real_of_num(0) < (lo : Real)) == true → interval_not_zero((lo, (hi : Real)))"), t76)
-  thm_store.set("INTERVAL_NOT_ZERO1'", @bool.undisch_all((fn(x75 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("INTERVAL_NOT_ZERO1'", @bool.undisch_all((fn(x75 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x75.0, x75.1)
   })(t77)))
 }
@@ -477,7 +477,7 @@ fn step_25() -> Unit raise {
 fn step_26() -> Unit raise {
   let t79 = @simp.simp_tac(@list.List([@interval_arith.thm("interval_not_zero")]))
   let t80 = (@term_syntax.parse_term("((hi : Real) < real_of_num(0)) == true → interval_not_zero(((lo : Real), hi))"), t79)
-  thm_store.set("INTERVAL_NOT_ZERO2'", @bool.undisch_all((fn(x78 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("INTERVAL_NOT_ZERO2'", @bool.undisch_all((fn(x78 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x78.0, x78.1)
   })(t80)))
 }
@@ -527,7 +527,7 @@ pub fn check_interval_not_zero(x81 : @kernel.Term) -> @kernel.Thm raise {
 fn step_27() -> Unit raise {
   let t94 = @simp.simp_tac(@list.List([@interval_arith.thm("interval_pos")]))
   let t95 = (@term_syntax.parse_term("(real_of_num(0) < (lo : Real)) == true → interval_pos((lo, (hi : Real)))"), t94)
-  thm_store.set("INTERVAL_POS'", @bool.undisch_all((fn(x93 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("INTERVAL_POS'", @bool.undisch_all((fn(x93 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x93.0, x93.1)
   })(t95)))
 }
@@ -558,7 +558,7 @@ pub fn check_interval_pos(x96 : @kernel.Term) -> @kernel.Thm raise {
 fn step_28() -> Unit raise {
   let t104 = @simp.simp_tac(@list.List([@interval_arith.thm("interval_neg")]))
   let t105 = (@term_syntax.parse_term("((hi : Real) < real_of_num(0)) == true → interval_neg(((lo : Real), hi))"), t104)
-  thm_store.set("INTERVAL_NEG'", @bool.undisch_all((fn(x103 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("INTERVAL_NEG'", @bool.undisch_all((fn(x103 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x103.0, x103.1)
   })(t105)))
 }
@@ -589,7 +589,7 @@ pub fn check_interval_neg(x106 : @kernel.Term) -> @kernel.Thm raise {
 fn step_29() -> Unit raise {
   let t114 = @simp.rewrite_tac(@list.List([@interval_arith.thm("interval_gt")]))
   let t115 = (@term_syntax.parse_term("((y : Real) < (lo : Real)) == true → interval_gt(y, (lo, (hi : Real)))"), t114)
-  let gt_th0 = @bool.undisch_all((fn(x113 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  let gt_th0 = @bool.undisch_all((fn(x113 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x113.0, x113.1)
   })(t115))
   check_interval_gt_c.set(fn(x116 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -652,7 +652,7 @@ pub fn check_interval_iabs(x124 : @kernel.Term, x125 : @kernel.Term) -> @kernel.
 fn step_30() -> Unit raise {
   let t131 = @simp.rewrite_tac(@list.List([@realax.thm("real_div"), @realax.thm("REAL_MUL_LID")]))
   let t132 = (@term_syntax.parse_term("real_of_num(1) / (x : Real) <= (hi : Real) → inv(x) <= hi"), t131)
-  let div_lemma = rule((fn(x130 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  let div_lemma = rule((fn(x130 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x130.0, x130.1)
   })(t132))
   float_inv_hi_c.set(fn(x133 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -681,7 +681,7 @@ pub fn float_inv_hi(x : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
 fn step_31() -> Unit raise {
   let t136 = @simp.rewrite_tac(@list.List([@realax.thm("real_div"), @realax.thm("REAL_MUL_LID")]))
   let t137 = (@term_syntax.parse_term("(lo : Real) <= real_of_num(1) / (x : Real) → lo <= inv(x)"), t136)
-  let div_lemma = rule((fn(x135 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  let div_lemma = rule((fn(x135 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x135.0, x135.1)
   })(t137))
   float_inv_lo_c.set(fn(x138 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -846,7 +846,7 @@ pub fn norm_lin_approx(x164 : @kernel.Thm, x165 : @kernel.Thm) -> @kernel.Thm ra
 fn step_36() -> Unit raise {
   let t167 = @simp.rewrite_tac(@list.List([@interval_arith.thm("bounded_on_int"), @interval_arith.thm("interval_arith")]))
   let t168 = (@term_syntax.parse_term("(∀ x : Real, interval_arith(x, (int : (Real, Real))) → interval_arith((f : (Real) -> Real)(x), (f_bounds : (Real, Real)))) → bounded_on_int(f, int, f_bounds)"), t167)
-  thm_store.set("BOUNDED_ON_INT", @bool.undisch_all((fn(x166 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("BOUNDED_ON_INT", @bool.undisch_all((fn(x166 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x166.0, x166.1)
   })(t168)))
 }
@@ -856,7 +856,7 @@ fn step_36() -> Unit raise {
 fn step_37() -> Unit raise {
   let t170 = @simp.rewrite_tac(@list.List([@interval_arith.thm("bounded_on_int"), @interval_arith.thm("interval_arith")]))
   let t171 = (@term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → (∀ x : Real, interval_arith(x, int) → interval_arith(f(x), f_bounds))"), t170)
-  thm_store.set("BOUNDED_ON_INT_DEST", @bool.undisch_all((fn(x169 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("BOUNDED_ON_INT_DEST", @bool.undisch_all((fn(x169 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x169.0, x169.1)
   })(t171)))
 }
@@ -1047,7 +1047,7 @@ fn step_42() -> Unit raise {
   let t211 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))]))
   thm_store.set("MUL_INEQ_HI", (fn(x212 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t211(x212))
-  })((fn(x213 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x213 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x213.0, x213.1)
   })(t219)))
 }
@@ -1062,7 +1062,7 @@ fn step_43() -> Unit raise {
   let t221 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
   let t226 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t221), t222), t223), t224), t225)
   let t227 = (@term_syntax.parse_term("(real_of_num(0) <= (x : Real)) == true → (y1 : Real) <= (y2 : Real) → x * y2 <= (z : Real) → x * y1 <= z"), t226)
-  thm_store.set("MUL_INEQ_POS_CONST_HI", @bool.undisch_all((fn(x220 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("MUL_INEQ_POS_CONST_HI", @bool.undisch_all((fn(x220 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x220.0, x220.1)
   })(t227)))
 }

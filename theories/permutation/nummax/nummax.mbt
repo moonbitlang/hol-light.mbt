@@ -50,25 +50,15 @@ fn step_5() -> Unit raise {
 ///|
 /// MAX_ASSOC
 fn step_6() -> Unit raise {
-  let t27 = @tactics.first_x_assum(fn(x24 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s25 = @tactics.mp_tac(x24)
-    fn(x26 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s25(x26)
-    }
-  })
-  let t23 = @tactics.first_x_assum(fn(x20 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s21 = @tactics.mp_tac(x20)
-    fn(x22 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s21(x22)
-    }
-  })
-  let t28 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.subgoal_then(@term_syntax.parse_term("!((m : Num) <= (p : Num))"), fn(x18 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t27 = @tactics.first_x_assum((x24 : @kernel.Thm) => @tactics.mp_tac(x24))
+  let t23 = @tactics.first_x_assum((x20 : @kernel.Thm) => @tactics.mp_tac(x20))
+  let t28 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.subgoal_then(@term_syntax.parse_term("!((m : Num) <= (p : Num))"), fn(x18 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th_1 = x18
     @simp.rewrite_tac(@list.List([th_1]))
   }), t23), t27), @int.arith_tac)
   let t17 = @meson.asm_meson_tac(@list.List([]))
   let t16 = @tactics.match_mp_tac(@arith.thm("LE_TRANS"))
-  let t29 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.subgoal_then(@term_syntax.parse_term("(m : Num) <= (p : Num)"), fn(x14 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t29 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.subgoal_then(@term_syntax.parse_term("(m : Num) <= (p : Num)"), fn(x14 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x14
     @simp.rewrite_tac(@list.List([th]))
   }), t16), t17), t28])
@@ -86,12 +76,7 @@ fn step_6() -> Unit raise {
 fn step_7() -> Unit raise {
   let t34 = @meson.asm_meson_tac(@list.List([thm_store.get("MAX_SYM"), thm_store.get("MAX_ASSOC")]))
   let t35 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.thm("MAX")])), @int.arith_tac), t34])
-  let t36 = @tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("∀ n : Num, MAX(n, n) == n"), fn(x31 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s32 = @tactics.assume_tac(x31)
-    fn(x33 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s32(x33)
-    }
-  }), t35)
+  let t36 = @tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("∀ n : Num, MAX(n, n) == n"), (x31 : @kernel.Thm) => @tactics.assume_tac(x31)), t35)
   thm_store.set("MAX_ACI", @tactics.prove(@term_syntax.parse_term("(∀ m : Num, ∀ n : Num, MAX(n, m) == MAX(m, n)) && (∀ m : Num, ∀ n : Num, ∀ p : Num, MAX(MAX(m, n), p) == MAX(m, MAX(n, p))) && (∀ m : Num, ∀ n : Num, ∀ p : Num, MAX(m, MAX(n, p)) == MAX(n, MAX(m, p))) && (∀ m : Num, MAX(m, m) == m) && (∀ m : Num, ∀ n : Num, MAX(m, MAX(m, n)) == MAX(m, n))"), t36))
 }
 

@@ -167,13 +167,8 @@ fn step_8() -> Unit raise {
   let bit0 = @term_syntax.parse_term("BIT0")
   let mul = @term_syntax.parse_term("quat_mul")
   let t29 = @simp.rewrite_tac(@list.List([@arith.thm("BIT0"), @arith.thm("BIT1"), @quaternion.thm("quat_pow"), @quaternion.thm("QUAT_POW_ADD")]))
-  let t28 = @tactics.repeat_tac(@tactics.disch_then(fn(x27 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x24 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s25 = @tactics.subst1_tac(x24)
-      fn(x26 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s25(x26)
-      }
-    })(@equal.gsym(x27))
+  let t28 = @tactics.repeat_tac(@tactics.disch_then(fn(x27 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x24 : @kernel.Thm) => @tactics.subst1_tac(x24))(@equal.gsym(x27))
   }))
   let t23 = @equal.gsym(@quaternion.thm("HX_DEF"))
   let t30 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), @calc_num.denumeral(@quaternion.thm("quat_pow")), t23])), @tactics.conj_tac), t28), t29)

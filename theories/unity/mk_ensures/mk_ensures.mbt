@@ -361,7 +361,7 @@ fn step_32() -> Unit raise {
 fn step_33() -> Unit raise {
   let t150 = @tactics.conv_tac(@equal.depth_conv(@equal.beta_conv))
   let t149 = @simp.rewrite_tac(@list.List([@mk_state_logic.thm("FALSE_def"), @mk_state_logic.thm("NOT_def1")]))
-  let t152 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("∀ s : A, (p : (A) -> Bool)(s) && !False(s) → False((h : (A) -> A)(s))")), t149), t150), (x151 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("EXIST_TRANSITION_thm2"), x151)])
+  let t152 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("∀ s : A, (p : (A) -> Bool)(s) && !False(s) → False((h : (A) -> A)(s))")), t149), t150), (x151 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("EXIST_TRANSITION_thm2"), x151)])
   let t148 = @simp.asm_rewrite_tac(@list.List([]))
   let t147 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ENSURES"), @mk_unless.thm("UNLESS"), thm_store.get("EXIST_TRANSITION")]))
   let t153 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t147), @tactics.strip_tac), t148), t152)
@@ -412,16 +412,16 @@ fn step_34() -> Unit raise {
 ///|
 /// ENSURES_thm5
 fn step_35() -> Unit raise {
-  let t201 = @tactics.then_tac((x200 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("EXIST_TRANSITION_thm4"), x200), @simp.asm_rewrite_tac(@list.List([])))
-  let t202 = @tactics.then_tac((x199 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(@mk_unless.thm("UNLESS_cor23"), x199), @simp.asm_rewrite_tac(@list.List([])))
-  let t203 = @tactics.then_tac((x198 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(@mk_unless.thm("UNLESS_STMT_thm6"), x198), @simp.asm_rewrite_tac(@list.List([])))
+  let t201 = @tactics.then_tac((x200 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("EXIST_TRANSITION_thm4"), x200), @simp.asm_rewrite_tac(@list.List([])))
+  let t202 = @tactics.then_tac((x199 : @tactics.Goal) => @hol88.imp_res_tac(@mk_unless.thm("UNLESS_cor23"), x199), @simp.asm_rewrite_tac(@list.List([])))
+  let t203 = @tactics.then_tac((x198 : @tactics.Goal) => @hol88.imp_res_tac(@mk_unless.thm("UNLESS_STMT_thm6"), x198), @simp.asm_rewrite_tac(@list.List([])))
   let t194 = @term_syntax.parse_term("(h : (A) -> A)")
   let t195 = @term_syntax.parse_term("(r : (A) -> Bool)")
   let t196 = @term_syntax.parse_term("(q : (A) -> Bool)")
   let t197 = @bool.specl(@list.List([@term_syntax.parse_term("(p : (A) -> Bool)"), t196, t195, t194]), thm_store.get("ENSURES_lemma4"))
   let t204 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@kernel.assume_rule(@term_syntax.parse_term("∀ s : A, (p : (A) -> Bool)(s) && !(q : (A) -> Bool)(s) → q((h : (A) -> A)(s))"))]))(t197)]))
-  let t205 = @tactics.then_tac((x193 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(@mk_unless.thm("UNLESS_cor23"), x193), @simp.asm_rewrite_tac(@list.List([])))
-  let t206 = @list.List([@tactics.then_tac((x192 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(@mk_unless.thm("UNLESS_STMT_thm6"), x192), @simp.asm_rewrite_tac(@list.List([]))), t205, t204, t203, t202, t201])
+  let t205 = @tactics.then_tac((x193 : @tactics.Goal) => @hol88.imp_res_tac(@mk_unless.thm("UNLESS_cor23"), x193), @simp.asm_rewrite_tac(@list.List([])))
+  let t206 = @list.List([@tactics.then_tac((x192 : @tactics.Goal) => @hol88.imp_res_tac(@mk_unless.thm("UNLESS_STMT_thm6"), x192), @simp.asm_rewrite_tac(@list.List([]))), t205, t204, t203, t202, t201])
   let t191 = @simp.asm_rewrite_tac(@list.List([]))
   let t190 = @tactics.repeat_tac(@tactics.strip_tac)
   let t189 = @simp.rewrite_tac(@list.List([thm_store.get("ENSURES"), @mk_unless.thm("UNLESS"), thm_store.get("EXIST_TRANSITION")]))
@@ -536,7 +536,7 @@ fn step_42() -> Unit raise {
   let t275 = @simp.once_rewrite_rule(@list.List([@mk_state_logic.thm("AND_COMM_lemma")]))(t274)
   let t266 = @tactics.repeat_tac(@tactics.strip_tac)
   let t265 = @simp.rewrite_tac(@list.List([@mk_unless.thm("STABLE")]))
-  let t277 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t265), t266), (x276 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(t275, x276))
+  let t277 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t265), t266), (x276 : @tactics.Goal) => @hol88.imp_res_tac(t275, x276))
   thm_store.set("ENSURES_cor7", @aux_definitions.prove_thm("ENSURES_cor7", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ r : (A) -> Bool, ∀ Pr : List[(A) -> A], ENSURES(p, q, Pr) && STABLE(r, Pr) → ENSURES(op_slash_bslash_star(p, r), op_slash_bslash_star(q, r), Pr)"), t277))
 }
 

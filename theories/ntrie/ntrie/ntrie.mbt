@@ -1071,7 +1071,7 @@ fn step_51() -> Unit raise {
   let t125 = (@term_syntax.parse_term("!(BIT1((n : Num)) == _0) && !(n == _0) == !(BIT0(n) == _0)"), t124)
   let (pth1, pth2) = (fn(x122 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
     @bool.conj_pair(standardize(x122))
-  })((fn(x123 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x123 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x123.0, x123.1)
   })(t125))
   fn num_nz_rule(x126 : @kernel.Term) -> @kernel.Thm raise {
@@ -1089,7 +1089,7 @@ fn step_51() -> Unit raise {
   let t130 = (@term_syntax.parse_term("!IN(_0, NEMPTY) && IN(_0, NZERO) && !IN((n : Num), NEMPTY) && IN(_0, (s : (Num) -> Bool)) == IN(_0, NNODE(s, (t : (Num) -> Bool))) && IN(n, s) == IN(BIT0(n), NNODE(s, t)) && IN(n, t) == IN(BIT1(n), NNODE(s, t)) && !IN(BIT1(n), NZERO) && !(n == _0) == !IN(BIT0(n), NZERO)"), t129)
   let (num_nz_rule_1, ntrie_zero_in_rule_1, ntrie_choose_rule_1, ntrie_in_conv_2) = match (fn(x127 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x127))
-  })((fn(x128 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x128 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x128.0, x128.1)
   })(t130)) {
     More(zine_nth, tail=More(zinx_pth, tail=More(ine_nth, tail=More(zinn_pth, tail=More(pth4, tail=More(pth5, tail=More(pth6, tail=More(pth7, tail=Empty)))))))) => {
@@ -1170,7 +1170,7 @@ fn step_51() -> Unit raise {
           let t138 = (@term_syntax.parse_term("IN((n : Num), (s : (Num) -> Bool)) == (IN(NUMERAL(n), NTRIE(s)) == true) && !IN(n, s) == (IN(NUMERAL(n), NTRIE(s)) == false)"), t137)
           let (pth1_1, pth2_1) = (fn(x135 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
             @bool.conj_pair(standardize(x135))
-          })((fn(x136 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+          })((fn(x136 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
             @tactics.prove(x136.0, x136.1)
           })(t138))
           let ntrie_in_conv : (@kernel.Term) -> @kernel.Thm raise = fn(x139 : @kernel.Term) -> @kernel.Thm raise {
@@ -1210,7 +1210,7 @@ fn step_52() -> Unit raise {
   let t145 = (@term_syntax.parse_term("SUBSET((s : (Num) -> Bool), s) && SUBSET(NEMPTY, NEMPTY) && SUBSET(NZERO, NZERO) && SUBSET(NEMPTY, NZERO) && SUBSET(NEMPTY, (t : (Num) -> Bool)) && !SUBSET(NZERO, NEMPTY) && (IN((n : Num), s) → !SUBSET(s, NEMPTY)) && SUBSET(NZERO, s) == SUBSET(NZERO, NNODE(s, t)) && !SUBSET(NZERO, s) == !SUBSET(NZERO, NNODE(s, t)) && SUBSET(s, NZERO) == SUBSET(NNODE(s, NEMPTY), NZERO) && !SUBSET(s, NZERO) == !SUBSET(NNODE(s, NEMPTY), NZERO) && (IN(n, t) → !SUBSET(NNODE(s, t), NZERO)) && (SUBSET((s1 : (Num) -> Bool), (s2 : (Num) -> Bool)) && SUBSET((t1 : (Num) -> Bool), (t2 : (Num) -> Bool))) == SUBSET(NNODE(s1, t1), NNODE(s2, t2)) && (!SUBSET(s1, s2) → !SUBSET(NNODE(s1, t1), NNODE(s2, t2))) && (!SUBSET(t1, t2) → !SUBSET(NNODE(s1, t1), NNODE(s2, t2)))"), t144)
   ntrie_subset_conv_c.set(match (fn(x140 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x140))
-  })((fn(x141 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x141 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x141.0, x141.1)
   })(t145)) {
     More(sub_refl_pth, tail=More(esube_pth, tail=More(xsubx_pth, tail=More(esubx_pth, tail=More(esub_pth, tail=More(xsube_nth, tail=More(sube_nth, tail=More(xsubn_pth, tail=More(xsubn_nth, tail=More(nsubx_pth, tail=More(nsubx_nth1, tail=More(nsubx_nth2, tail=More(nsubn_pth, tail=More(nsubn_nth1, tail=More(nsubn_nth2, tail=Empty))))))))))))))) => {
@@ -1288,7 +1288,7 @@ fn step_52() -> Unit raise {
       let t154 = (@term_syntax.parse_term("SUBSET((s : (Num) -> Bool), (t : (Num) -> Bool)) == (SUBSET(NTRIE(s), NTRIE(t)) == true) && !SUBSET(s, t) == (SUBSET(NTRIE(s), NTRIE(t)) == false)"), t153)
       let (pth_sub_eqt, pth_sub_eqf) = (fn(x151 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
         @bool.conj_pair(standardize(x151))
-      })((fn(x152 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+      })((fn(x152 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
         @tactics.prove(x152.0, x152.1)
       })(t154))
       let ntrie_subset_conv_1 : (@kernel.Term) -> @kernel.Thm raise = fn(x155 : @kernel.Term) -> @kernel.Thm raise {
@@ -1328,7 +1328,7 @@ fn step_53() -> Unit raise {
   let t160 = (@term_syntax.parse_term("(s : (Num) -> Bool) == s && NEMPTY == NEMPTY && NZERO == NZERO && !(NEMPTY == NZERO) && !(NZERO == NEMPTY) && (IN((n : Num), s) → !(s == NEMPTY)) && (IN(n, (t : (Num) -> Bool)) → !(NEMPTY == t)) && (!(n == _0) → IN(n, s) → !(s == NZERO)) && (!(n == _0) → IN(n, t) → !(NZERO == t)) && ((s1 : (Num) -> Bool) == (s2 : (Num) -> Bool) && (t1 : (Num) -> Bool) == (t2 : (Num) -> Bool)) == (NNODE(s1, t1) == NNODE(s2, t2)) && (!(s1 == s2) → !(NNODE(s1, t1) == NNODE(s2, t2))) && (!(t1 == t2) → !(NNODE(s1, t1) == NNODE(s2, t2)))"), t159)
   ntrie_eq_conv_c.set(match (fn(x156 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x156))
-  })((fn(x157 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x157 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x157.0, x157.1)
   })(t160)) {
     More(eq_refl_pth, tail=More(eeqe_pth, tail=More(xeqx_pth, tail=More(eeqx_nth, tail=More(xeqe_nth, tail=More(eqe_nth, tail=More(eeq_nth, tail=More(eqx_nth1, tail=More(eqx_nth2, tail=More(_, tail=More(neqn_nth1, tail=More(neqn_nth2, tail=Empty)))))))))))) => {
@@ -1386,7 +1386,7 @@ fn step_53() -> Unit raise {
       let t166 = (@term_syntax.parse_term("((s : (Num) -> Bool) == (t : (Num) -> Bool)) == ((NTRIE(s) == NTRIE(t)) == true) && !(s == t) == ((NTRIE(s) == NTRIE(t)) == false)"), t165)
       let (pth1, pth2) = (fn(x163 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
         @bool.conj_pair(standardize(x163))
-      })((fn(x164 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+      })((fn(x164 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
         @tactics.prove(x164.0, x164.1)
       })(t166))
       fn(x167 : @kernel.Term) -> @kernel.Thm raise {
@@ -1444,7 +1444,7 @@ fn step_54() -> Unit raise {
   let t173 = (@term_syntax.parse_term("({(n : Num)} == (s : (Num) -> Bool)) == ({NUMERAL(n)} == NTRIE(s)) && {_0} == NZERO && ({n} == s → {BIT0(n)} == NNODE(s, NEMPTY)) && ({n} == s) == ({BIT1(n)} == NNODE(NEMPTY, s))"), t172)
   let (ntrie_sing_rule_1, ntrie_sing_conv_1) = match (fn(x168 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x168))
-  })((fn(x169 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x169 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x169.0, x169.1)
   })(t173)) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=More(pth3, tail=Empty)))) => {
@@ -1513,7 +1513,7 @@ fn step_55() -> Unit raise {
   let t182 = (@term_syntax.parse_term("(INSERT((n : Num), (s : (Num) -> Bool)) == (t : (Num) -> Bool)) == (INSERT(NUMERAL(n), NTRIE(s)) == NTRIE(t)) && ({n} == s) == (INSERT(n, NEMPTY) == s) && INSERT(_0, NEMPTY) == NZERO && INSERT(_0, NZERO) == NZERO && (INSERT(_0, s) == (s1 : (Num) -> Bool)) == (INSERT(_0, NNODE(s, t)) == NNODE(s1, t)) && (INSERT(n, NZERO) == t) == (INSERT(BIT0(n), NZERO) == NNODE(t, NEMPTY)) && ({n} == t) == (INSERT(BIT1(n), NZERO) == NNODE(NZERO, t)) && (INSERT(n, s) == s1) == (INSERT(BIT0(n), NNODE(s, t)) == NNODE(s1, t)) && (INSERT(n, t) == (t1 : (Num) -> Bool)) == (INSERT(BIT1(n), NNODE(s, t)) == NNODE(s, t1))"), t181)
   let (ntrie_insert_rule_1, ntrie_insert_conv_1) = match (fn(x176 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x176))
-  })((fn(x177 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x177 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x177.0, x177.1)
   })(t182)) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=More(pth3, tail=More(pth4, tail=More(pth5, tail=More(pth6, tail=More(pth7, tail=More(pth8, tail=Empty))))))))) => {
@@ -1589,7 +1589,7 @@ fn step_56() -> Unit raise {
   let t191 = (@term_syntax.parse_term("(UNION((s1 : (Num) -> Bool), (s2 : (Num) -> Bool)) == (s : (Num) -> Bool)) == (UNION(NTRIE(s1), NTRIE(s2)) == NTRIE(s)) && UNION(NEMPTY, NEMPTY) == NEMPTY && UNION(NEMPTY, NZERO) == NZERO && UNION(NZERO, NEMPTY) == NZERO && UNION(NZERO, NZERO) == NZERO && UNION(s, NEMPTY) == s && UNION(NEMPTY, (t : (Num) -> Bool)) == t && (UNION(s, NZERO) == s1) == (UNION(NNODE(s, t), NZERO) == NNODE(s1, t)) && (UNION(s, NZERO) == s1) == (UNION(NZERO, NNODE(s, t)) == NNODE(s1, t)) && (UNION(s1, s2) == s && UNION((t1 : (Num) -> Bool), (t2 : (Num) -> Bool)) == t) == (UNION(NNODE(s1, t1), NNODE(s2, t2)) == NNODE(s, t))"), t190)
   ntrie_union_conv_c.set(match (fn(x185 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x185))
-  })((fn(x186 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x186 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x186.0, x186.1)
   })(t191)) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=More(pth3, tail=More(pth4, tail=More(pth5, tail=More(pth6, tail=More(pth7, tail=More(pth8, tail=More(pth9, tail=Empty)))))))))) => {
@@ -1680,7 +1680,7 @@ fn step_57() -> Unit raise {
   let t202 = (@term_syntax.parse_term("NNODE(NEMPTY, NEMPTY) == NEMPTY && NNODE(NZERO, NEMPTY) == NZERO"), t201)
   let (pth0, pth1) = (fn(x199 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
     @bool.conj_pair(standardize(x199))
-  })((fn(x200 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x200 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x200.0, x200.1)
   })(t202))
   mk_nnode_rule_c.set(fn(x203 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
@@ -1709,7 +1709,7 @@ fn step_58() -> Unit raise {
   let t208 = (@term_syntax.parse_term("(INTER((s1 : (Num) -> Bool), (s2 : (Num) -> Bool)) == (s : (Num) -> Bool)) == (INTER(NTRIE(s1), NTRIE(s2)) == NTRIE(s)) && INTER(NEMPTY, NEMPTY) == NEMPTY && INTER(NEMPTY, NZERO) == NEMPTY && INTER(NZERO, NEMPTY) == NEMPTY && INTER(s, NEMPTY) == NEMPTY && INTER(NEMPTY, (t : (Num) -> Bool)) == NEMPTY && INTER(NZERO, NZERO) == NZERO && (INTER(s, NZERO) == s1) == (INTER(NNODE(s, t), NZERO) == s1) && (INTER(s, NZERO) == s1) == (INTER(NZERO, NNODE(s, t)) == s1) && IN(_0, t) == (INTER(NZERO, t) == NZERO) && !IN(_0, t) == (INTER(NZERO, t) == NEMPTY) && (INTER(s1, s2) == s && INTER((t1 : (Num) -> Bool), (t2 : (Num) -> Bool)) == t) == (INTER(NNODE(s1, t1), NNODE(s2, t2)) == NNODE(s, t))"), t207)
   ntrie_inter_conv_c.set(match (fn(x204 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x204))
-  })((fn(x205 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x205 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x205.0, x205.1)
   })(t208)) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=More(pth3, tail=More(pth4, tail=More(pth5, tail=More(pth6, tail=More(pth7, tail=More(pth8, tail=More(pth9, tail=More(npth9, tail=More(pth10, tail=Empty)))))))))))) => {
@@ -1843,7 +1843,7 @@ fn step_59() -> Unit raise {
   let t220 = (@term_syntax.parse_term("(DELETE((s : (Num) -> Bool), (n : Num)) == (t : (Num) -> Bool)) == (DELETE(NTRIE(s), NUMERAL(n)) == NTRIE(t)) && DELETE(NEMPTY, _0) == NEMPTY && DELETE(NEMPTY, n) == NEMPTY && DELETE(NZERO, _0) == NEMPTY && !(n == _0) == (DELETE(NZERO, BIT0(n)) == NZERO) && DELETE(NZERO, BIT1(n)) == NZERO && (DELETE(s, _0) == (s1 : (Num) -> Bool)) == (DELETE(NNODE(s, t), _0) == NNODE(s1, t)) && (DELETE(s, n) == s1) == (DELETE(NNODE(s, t), BIT0(n)) == NNODE(s1, t)) && (DELETE(t, n) == (t1 : (Num) -> Bool)) == (DELETE(NNODE(s, t), BIT1(n)) == NNODE(s, t1))"), t219)
   let (ntrie_delete_zero_1, ntrie_nnode_delete_zero_1, ntrie_delete_conv_1) = match (fn(x216 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x216))
-  })((fn(x217 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x217 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x217.0, x217.1)
   })(t220)) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=More(pth3, tail=More(pth4, tail=More(pth5, tail=More(pth6, tail=More(pth7, tail=More(pth8, tail=Empty))))))))) => {
@@ -1938,7 +1938,7 @@ fn step_60() -> Unit raise {
   let t232 = (@term_syntax.parse_term("DISJOINT(NEMPTY, NEMPTY) && DISJOINT(NEMPTY, NZERO) && DISJOINT(NZERO, NEMPTY) && !DISJOINT(NZERO, NZERO) && DISJOINT((s : (Num) -> Bool), NEMPTY) && DISJOINT(NEMPTY, (t : (Num) -> Bool)) && IN(_0, s) == !DISJOINT(s, NZERO) && !IN(_0, s) == DISJOINT(s, NZERO) && IN(_0, t) == !DISJOINT(NZERO, t) && !IN(_0, t) == DISJOINT(NZERO, t) && (DISJOINT((s1 : (Num) -> Bool), (s2 : (Num) -> Bool)) && DISJOINT((t1 : (Num) -> Bool), (t2 : (Num) -> Bool))) == DISJOINT(NNODE(s1, t1), NNODE(s2, t2)) && (!DISJOINT(s1, s2) → !DISJOINT(NNODE(s1, t1), NNODE(s2, t2))) && (!DISJOINT(t1, t2) → !DISJOINT(NNODE(s1, t1), NNODE(s2, t2)))"), t231)
   ntrie_disjoint_conv_c.set(match (fn(x227 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x227))
-  })((fn(x228 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x228 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x228.0, x228.1)
   })(t232)) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=More(pth3, tail=More(pth4, tail=More(pth5, tail=More(pth6, tail=More(pth7, tail=More(pth8, tail=More(pth9, tail=More(pth10, tail=More(pth11, tail=More(pth12, tail=Empty))))))))))))) => {
@@ -1992,7 +1992,7 @@ fn step_60() -> Unit raise {
       let t241 = (@term_syntax.parse_term("DISJOINT((s : (Num) -> Bool), (t : (Num) -> Bool)) == (DISJOINT(NTRIE(s), NTRIE(t)) == true) && !DISJOINT(s, t) == (DISJOINT(NTRIE(s), NTRIE(t)) == false)"), t240)
       let (pth1_1, pth2_1) = (fn(x238 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
         @bool.conj_pair(standardize(x238))
-      })((fn(x239 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+      })((fn(x239 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
         @tactics.prove(x239.0, x239.1)
       })(t241))
       fn(x242 : @kernel.Term) -> @kernel.Thm raise {
@@ -2032,7 +2032,7 @@ fn step_61() -> Unit raise {
   let t248 = (@term_syntax.parse_term("DIFF(NEMPTY, NEMPTY) == NEMPTY && DIFF(NEMPTY, NZERO) == NEMPTY && DIFF(NZERO, NEMPTY) == NZERO && DIFF(NZERO, NZERO) == NEMPTY && DIFF(NEMPTY, (t : (Num) -> Bool)) == NEMPTY && DIFF((s : (Num) -> Bool), NEMPTY) == s && DIFF(s, NZERO) == DELETE(s, _0) && IN(_0, t) == (DIFF(NZERO, t) == NEMPTY) && !IN(_0, t) == (DIFF(NZERO, t) == NZERO) && (DIFF((s1 : (Num) -> Bool), (s2 : (Num) -> Bool)) == s && DIFF((t1 : (Num) -> Bool), (t2 : (Num) -> Bool)) == t) == (DIFF(NNODE(s1, t1), NNODE(s2, t2)) == NNODE(s, t))"), t247)
   ntrie_diff_conv_c.set(match (fn(x243 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x243))
-  })((fn(x244 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x244 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x244.0, x244.1)
   })(t248)) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=More(pth3, tail=More(pth4, tail=More(pth5, tail=More(pth6, tail=More(pth7, tail=More(pth8, tail=More(pth9, tail=Empty)))))))))) => {
@@ -2078,7 +2078,7 @@ fn step_61() -> Unit raise {
       }
       let t252 = @simp.rewrite_tac(@list.List([thm_store.get("NTRIE")]))
       let t253 = (@term_syntax.parse_term("(DIFF((s : (Num) -> Bool), (t : (Num) -> Bool)) == (s1 : (Num) -> Bool)) == (DIFF(NTRIE(s), NTRIE(t)) == NTRIE(s1))"), t252)
-      let pth_3 = standardize((fn(x251 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+      let pth_3 = standardize((fn(x251 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
         @tactics.prove(x251.0, x251.1)
       })(t253))
       fn(x254 : @kernel.Term) -> @kernel.Thm raise {
@@ -2112,7 +2112,7 @@ fn step_62() -> Unit raise {
   let t258 = (@term_syntax.parse_term("{} == NEMPTY && (s : (Num) -> Bool) == NTRIE(s) && INSERT(NUMERAL((n : Num))) == INSERT(n)"), t257)
   ntrie_encode_conv_c.set(match (fn(x255 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x255))
-  })((fn(x256 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  })((fn(x256 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x256.0, x256.1)
   })(t258)) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=Empty))) => {

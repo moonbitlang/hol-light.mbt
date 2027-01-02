@@ -99,12 +99,12 @@ fn step_8() -> Unit raise {
   let t24 = @simp.rewrite_tac(@list.List([@arith.thm("LEFT_ADD_DISTRIB"), @arith.thm("RIGHT_ADD_DISTRIB"), @arith.thm("MULT_CLAUSES")]))
   let t23 = @tactics.try_tac(@int.arith_tac)
   let t22 = @simp.rewrite_tac(@list.List([thm_store.get("sizeof")]))
-  let t21 = @tactics.pop_assum_list(fn(_ : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
+  let t21 = @tactics.pop_assum_list(fn(_ : @list.List[@kernel.Thm]) -> (@tactics.Tactic) {
     @tactics.all_tac
   })
   let t19 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t18 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t17 = @tactics.pop_assum_list(fn(x14 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t17 = @tactics.pop_assum_list(fn(x14 : @list.List[@kernel.Thm]) -> (@tactics.Tactic) raise {
     let ths = x14
     let t16 = @tactics.first(@lib.mapfilter(@tactics.match_mp_tac, ths))
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t16)
@@ -290,7 +290,7 @@ fn step_23() -> Unit raise {
   let t79 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("TAUTOLOGY")), thm_store.get("tautology")]))
   let t77 = @term_syntax.parse_term("(v : (Num) -> Bool)")
   let t78 = @tactics.spec_tac(@term_syntax.parse_term("(v : (Num) -> Bool)"), t77)
-  let t76 = @tactics.disch_then(fn(x74 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t76 = @tactics.disch_then(fn(x74 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x74
     @simp.rewrite_tac(@list.List([th]))
   })

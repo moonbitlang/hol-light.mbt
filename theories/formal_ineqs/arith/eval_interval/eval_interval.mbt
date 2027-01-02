@@ -456,7 +456,7 @@ pub fn eval_interval_fun_list(x79 : Int64, x80 : (@list.List[IntervalFun], @list
 fn step_5() -> Unit raise {
   let t86 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("interval_arith")])), @calc_rat.real_arith_tac)
   let t87 = (@term_syntax.parse_term("interval_arith((x : Real), ((lo : Real), (hi : Real))) → interval_arith(lo, ((a : Real), (y : Real))) → interval_arith(hi, ((z : Real), (b : Real))) → interval_arith(x, (a, b))"), t86)
-  let th = @bool.undisch_all((fn(x85 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  let th = @bool.undisch_all((fn(x85 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x85.0, x85.1)
   })(t87))
   interval_to_float_interval_c.set((x88) => {

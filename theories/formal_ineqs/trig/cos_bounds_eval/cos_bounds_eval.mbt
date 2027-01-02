@@ -58,7 +58,7 @@ pub fn case_rule(x : @kernel.Thm) -> @kernel.Thm raise {
 fn step_4() -> Unit raise {
   let t7 = @simp.rewrite_tac(@list.List([@transcendentals.thm("COS_BOUNDS")]))
   let t8 = (@term_syntax.parse_term("cos((x : Real)) <= real_of_num(1)"), t7)
-  thm_store.set("cos_high_trivial", case_rule((fn(x6 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("cos_high_trivial", case_rule((fn(x6 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x6.0, x6.1)
   })(t8)))
 }
@@ -68,7 +68,7 @@ fn step_4() -> Unit raise {
 fn step_5() -> Unit raise {
   let t10 = @simp.rewrite_tac(@list.List([@transcendentals.thm("COS_BOUNDS")]))
   let t11 = (@term_syntax.parse_term("-real_of_num(1) <= cos((x : Real))"), t10)
-  thm_store.set("cos_low_trivial", case_rule((fn(x9 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("cos_low_trivial", case_rule((fn(x9 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x9.0, x9.1)
   })(t11)))
 }

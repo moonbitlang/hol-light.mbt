@@ -93,7 +93,7 @@ pub fn hd_conv(x13 : @kernel.Term) -> @kernel.Thm raise {
 fn step_4() -> Unit raise {
   let t17 = @simp.rewrite_tac(@list.List([@lists.thm("EL"), @lists.thm("HD")]))
   let t18 = (@term_syntax.parse_term("EL(0, CONS((h : A), (t : List[A]))) == h"), t17)
-  thm_store.set("EL_0'", my_rule_num((fn(x16 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("EL_0'", my_rule_num((fn(x16 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x16.0, x16.1)
   })(t18)))
 }
@@ -102,20 +102,10 @@ fn step_4() -> Unit raise {
 /// EL_n'
 fn step_5() -> Unit raise {
   let t27 = @simp.asm_rewrite_tac(@list.List([@lists.thm("EL"), @lists.thm("TL")]))
-  let t26 = @list.List([@tactics.then_tac(@tactics.repeat_tac(@tactics.pop_assum(fn(x23 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s24 = @tactics.mp_tac(x23)
-    fn(x25 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s24(x25)
-    }
-  })), @int.arith_tac), @tactics.all_tac])
-  let t28 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.strip_tac, @tactics.subgoal_then(@term_syntax.parse_term("(n : Num) == SUC((m : Num))"), fn(x20 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s21 = @tactics.assume_tac(x20)
-    fn(x22 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s21(x22)
-    }
-  })), t26), t27)
+  let t26 = @list.List([@tactics.then_tac(@tactics.repeat_tac(@tactics.pop_assum((x23 : @kernel.Thm) => @tactics.mp_tac(x23))), @int.arith_tac), @tactics.all_tac])
+  let t28 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.strip_tac, @tactics.subgoal_then(@term_syntax.parse_term("(n : Num) == SUC((m : Num))"), (x20 : @kernel.Thm) => @tactics.assume_tac(x20))), t26), t27)
   let t29 = (@term_syntax.parse_term("0 < (n : Num) && PRE(n) == (m : Num) → EL(n, CONS((h : A), (t : List[A]))) == EL(m, t)"), t28)
-  thm_store.set("EL_n'", my_rule_num((fn(x19 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("EL_n'", my_rule_num((fn(x19 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x19.0, x19.1)
   })(t29)))
 }
@@ -225,7 +215,7 @@ pub fn snd_conv(x57 : @kernel.Term) -> @kernel.Thm raise {
 fn step_8() -> Unit raise {
   let t64 = @simp.rewrite_tac(@list.List([@lists.thm("LENGTH")]))
   let t65 = (@term_syntax.parse_term("(LENGTH : (List[A]) -> Num)((NIL : List[A])) == 0"), t64)
-  thm_store.set("LENGTH_0'", my_rule_num((fn(x63 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("LENGTH_0'", my_rule_num((fn(x63 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x63.0, x63.1)
   })(t65)))
 }
@@ -362,7 +352,7 @@ fn step_12() -> Unit raise {
 fn step_13() -> Unit raise {
   let t98 = @simp.rewrite_tac(@list.List([@lists.thm("ALL")]))
   let t99 = (@term_syntax.parse_term("(P : (A) -> Bool)((h : A)) == true && ALL(P, (t : List[A])) == true → ALL(P, CONS(h, t)) == true"), t98)
-  thm_store.set("ALL_CONS_T'", my_rule((fn(x97 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ALL_CONS_T'", my_rule((fn(x97 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x97.0, x97.1)
   })(t99)))
 }
@@ -372,7 +362,7 @@ fn step_13() -> Unit raise {
 fn step_14() -> Unit raise {
   let t101 = @simp.simp_tac(@list.List([@lists.thm("ALL")]))
   let t102 = (@term_syntax.parse_term("ALL((P : (A) -> Bool), (t : List[A])) == false → ALL(P, CONS((h : A), t)) == false"), t101)
-  thm_store.set("ALL_CONS_F2'", my_rule((fn(x100 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ALL_CONS_F2'", my_rule((fn(x100 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x100.0, x100.1)
   })(t102)))
 }
@@ -382,7 +372,7 @@ fn step_14() -> Unit raise {
 fn step_15() -> Unit raise {
   let t104 = @simp.simp_tac(@list.List([@lists.thm("ALL")]))
   let t105 = (@term_syntax.parse_term("(P : (A) -> Bool)((h : A)) == false → ALL(P, CONS(h, (t : List[A]))) == false"), t104)
-  thm_store.set("ALL_CONS_F1'", my_rule((fn(x103 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ALL_CONS_F1'", my_rule((fn(x103 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x103.0, x103.1)
   })(t105)))
 }
@@ -453,7 +443,7 @@ fn step_16() -> Unit raise {
 fn step_17() -> Unit raise {
   let t127 = @simp.rewrite_tac(@list.List([@lists.thm("ALL2")]))
   let t128 = (@term_syntax.parse_term("(P : (A, B) -> Bool)((h1 : A), (h2 : B)) == true && ALL2(P, (t1 : List[A]), (t2 : List[B])) == true → ALL2(P, CONS(h1, t1), CONS(h2, t2)) == true"), t127)
-  thm_store.set("ALL2_CONS_T'", my_rule((fn(x126 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ALL2_CONS_T'", my_rule((fn(x126 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x126.0, x126.1)
   })(t128)))
 }
@@ -463,7 +453,7 @@ fn step_17() -> Unit raise {
 fn step_18() -> Unit raise {
   let t130 = @simp.simp_tac(@list.List([@lists.thm("ALL2")]))
   let t131 = (@term_syntax.parse_term("ALL2((P : (A, B) -> Bool), (t1 : List[A]), (t2 : List[B])) == false → ALL2(P, CONS((h1 : A), t1), CONS((h2 : B), t2)) == false"), t130)
-  thm_store.set("ALL2_CONS_F2'", my_rule((fn(x129 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ALL2_CONS_F2'", my_rule((fn(x129 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x129.0, x129.1)
   })(t131)))
 }
@@ -473,7 +463,7 @@ fn step_18() -> Unit raise {
 fn step_19() -> Unit raise {
   let t133 = @simp.simp_tac(@list.List([@lists.thm("ALL2")]))
   let t134 = (@term_syntax.parse_term("(P : (A, B) -> Bool)((h1 : A), (h2 : B)) == false → ALL2(P, CONS(h1, (t1 : List[A])), CONS(h2, (t2 : List[B]))) == false"), t133)
-  thm_store.set("ALL2_CONS_F1'", my_rule((fn(x132 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ALL2_CONS_F1'", my_rule((fn(x132 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x132.0, x132.1)
   })(t134)))
 }
@@ -635,7 +625,7 @@ fn step_23() -> Unit raise {
 fn step_24() -> Unit raise {
   let t176 = @simp.simp_tac(@list.List([@lists.thm("FILTER")]))
   let t177 = (@term_syntax.parse_term("(P : (A) -> Bool)((h : A)) == true → FILTER(P, CONS(h, (t : List[A]))) == CONS(h, FILTER(P, t))"), t176)
-  thm_store.set("FILTER_A_HD", my_rule((fn(x175 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FILTER_A_HD", my_rule((fn(x175 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x175.0, x175.1)
   })(t177)))
 }
@@ -645,7 +635,7 @@ fn step_24() -> Unit raise {
 fn step_25() -> Unit raise {
   let t179 = @simp.simp_tac(@list.List([@lists.thm("FILTER")]))
   let t180 = (@term_syntax.parse_term("(P : (A) -> Bool)((h : A)) == false → FILTER(P, CONS(h, (t : List[A]))) == FILTER(P, t)"), t179)
-  thm_store.set("FILTER_A_TL", my_rule((fn(x178 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("FILTER_A_TL", my_rule((fn(x178 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x178.0, x178.1)
   })(t180)))
 }

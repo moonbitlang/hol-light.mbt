@@ -46,12 +46,7 @@ fn step_4() -> Unit raise {
 fn step_5() -> Unit raise {
   let t12 = @simp.rewrite_tac(@list.List([]))
   let t13 = @list.List([@simp.simp_tac(@list.List([@derivatives.thm("HAS_DERIVATIVE_BILINEAR_AT"), @derivatives.thm("HAS_DERIVATIVE_ID"), @quaternion.thm("BILINEAR_QUAT_MUL")])), t12])
-  let t14 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.subgoal_then(@term_syntax.parse_term("has_derivative((x : Cart[Real, 4]) => ((q : Cart[Real, 4]) => q)(x) * ((q : Cart[Real, 4]) => q)(x), (d : Cart[Real, 4]) => ((q : Cart[Real, 4]) => q)((q0 : Cart[Real, 4])) * ((q : Cart[Real, 4]) => q)(d) + ((q : Cart[Real, 4]) => q)(d) * ((q : Cart[Real, 4]) => q)(q0), at(q0))"), fn(x9 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s10 = @tactics.mp_tac(x9)
-    fn(x11 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s10(x11)
-    }
-  })), t13)
+  let t14 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.subgoal_then(@term_syntax.parse_term("has_derivative((x : Cart[Real, 4]) => ((q : Cart[Real, 4]) => q)(x) * ((q : Cart[Real, 4]) => q)(x), (d : Cart[Real, 4]) => ((q : Cart[Real, 4]) => q)((q0 : Cart[Real, 4])) * ((q : Cart[Real, 4]) => q)(d) + ((q : Cart[Real, 4]) => q)(d) * ((q : Cart[Real, 4]) => q)(q0), at(q0))"), (x9 : @kernel.Thm) => @tactics.mp_tac(x9))), t13)
   thm_store.set("QUAT_HAS_DERIVATIVE_SQUARE", @tactics.prove(@term_syntax.parse_term("∀ q0 : Cart[Real, 4], has_derivative((q : Cart[Real, 4]) => q * q, (q : Cart[Real, 4]) => q0 * q + q * q0, at(q0))"), t14))
 }
 
@@ -60,13 +55,8 @@ fn step_5() -> Unit raise {
 fn step_6() -> Unit raise {
   let t34 = @simp.rewrite_tac(@list.List([]))
   let t31 = @drule.match_mp(@derivatives.thm("HAS_DERIVATIVE_BILINEAR_AT"))
-  let t33 = @tactics.disch_then(fn(x32 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x28 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s29 = @tactics.mp_tac(x28)
-      fn(x30 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s29(x30)
-      }
-    })(t31(x32))
+  let t33 = @tactics.disch_then(fn(x32 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x28 : @kernel.Thm) => @tactics.mp_tac(x28))(t31(x32))
   })
   let t27 = @tactics.hyp_tac(@quaternions_misc.mp_list_tac, "id ind_n")(@list.List([@quaternion.thm("BILINEAR_QUAT_MUL")]))
   let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.label_tac("id", @bool.ispec(@term_syntax.parse_term("at((q0 : Cart[Real, 4]))"), @derivatives.thm("HAS_DERIVATIVE_ID"))), t27), t33), t34)
@@ -76,7 +66,7 @@ fn step_6() -> Unit raise {
   let t23 = @simp.rewrite_tac(@list.List([@iterate.thm("IN_NUMSEG"), @class.thm("FUN_EQ_THM")]))
   let t22 = @tactics.match_mp_tac(@vectors.thm("VSUM_EQ"))
   let t36 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.simp_tac(@list.List([@iterate.thm("FINITE_NUMSEG"), @equal.gsym(@quaternion.thm("VSUM_QUAT_LMUL"))]))), t22), t23), t24), t26), t35])
-  let t21 = @tactics.subgoal_then(@term_syntax.parse_term("∀ q : Cart[Real, 4], vsum(op_dot_dot(1, (n : Num)), (i : Num) => pow((q0 : Cart[Real, 4]), SUC(n) - i) * (q * pow(q0, i - 1))) == q0 * vsum(op_dot_dot(1, n), (i : Num) => pow(q0, n - i) * (q * pow(q0, i - 1)))"), fn(x19 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t21 = @tactics.subgoal_then(@term_syntax.parse_term("∀ q : Cart[Real, 4], vsum(op_dot_dot(1, (n : Num)), (i : Num) => pow((q0 : Cart[Real, 4]), SUC(n) - i) * (q * pow(q0, i - 1))) == q0 * vsum(op_dot_dot(1, n), (i : Num) => pow(q0, n - i) * (q * pow(q0, i - 1)))"), fn(x19 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x19
     @simp.rewrite_tac(@list.List([th]))
   })

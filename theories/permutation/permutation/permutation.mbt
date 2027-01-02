@@ -111,12 +111,7 @@ fn step_13() -> Unit raise {
 fn step_14() -> Unit raise {
   let t27 = @simp.asm_simp_tac(@list.List([thm_store.get("SET_OF_LIST_REVPERM"), thm_store.get("LIST_UNIQ_REVPERM"), thm_store.get("LIST_UNIQ_PERMUTED_SET_OF_LIST")]))
   let t26 = @simp.rewrite_tac(@list.List([@sets.thm("CARD_NUMSEG_LT")]))
-  let t25 = @tactics.first_x_assum(fn(x22 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s23 = @tactics.subst1_tac(x22)
-    fn(x24 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s23(x24)
-    }
-  })
+  let t25 = @tactics.first_x_assum((x22 : @kernel.Thm) => @tactics.subst1_tac(x22))
   let t28 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@morelist.thm("LIST_UNIQ_CARD_LENGTH")])), t25), t26), t27])
   let t21 = @morelist.assert_tac(@term_syntax.parse_term("LIST_UNIQ((l : List[Num]))"))
   let t29 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("PERMUTATION")])), t21), t28)

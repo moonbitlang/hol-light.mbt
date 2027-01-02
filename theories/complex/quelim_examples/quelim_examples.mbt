@@ -13,7 +13,7 @@ pub fn thm(name : String) -> @kernel.Thm {
 /// th
 fn step_1() -> Unit raise {
   let t2 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v1", @lib.time(fn(x1 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v1", @lib.time(fn(x1 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x1.0, x1.1)
   }, (@term_syntax.parse_term("∀ x : Complex, ∀ y : Complex, pow(x, 2) == Cx(real_of_num(2)) && pow(y, 2) == Cx(real_of_num(3)) → pow(x * y, 2) == Cx(real_of_num(6))"), t2)))
 }
@@ -22,7 +22,7 @@ fn step_1() -> Unit raise {
 /// th
 fn step_2() -> Unit raise {
   let t4 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v2", @lib.time(fn(x3 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v2", @lib.time(fn(x3 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x3.0, x3.1)
   }, (@term_syntax.parse_term("∀ x : Complex, ∀ a : Complex, pow(a, 2) == Cx(real_of_num(2)) && pow(x, 2) + (a * x + Cx(real_of_num(1))) == Cx(real_of_num(0)) → pow(x, 4) + Cx(real_of_num(1)) == Cx(real_of_num(0))"), t4)))
 }
@@ -31,7 +31,7 @@ fn step_2() -> Unit raise {
 /// th
 fn step_3() -> Unit raise {
   let t6 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v3", @lib.time(fn(x5 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v3", @lib.time(fn(x5 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x5.0, x5.1)
   }, (@term_syntax.parse_term("∀ a : Complex, ∀ x : Complex, pow(a, 2) == Cx(real_of_num(2)) && pow(x, 2) + (a * x + Cx(real_of_num(1))) == Cx(real_of_num(0)) → pow(x, 4) + Cx(real_of_num(1)) == Cx(real_of_num(0))"), t6)))
 }
@@ -40,7 +40,7 @@ fn step_3() -> Unit raise {
 /// th
 fn step_4() -> Unit raise {
   let t8 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v4", @lib.time(fn(x7 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v4", @lib.time(fn(x7 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x7.0, x7.1)
   }, (@term_syntax.parse_term("!(∃ a : Complex, ∃ x : Complex, ∃ y : Complex, pow(a, 2) == Cx(real_of_num(2)) && pow(x, 2) + (a * x + Cx(real_of_num(1))) == Cx(real_of_num(0)) && y * (pow(x, 4) + Cx(real_of_num(1))) + Cx(real_of_num(1)) == Cx(real_of_num(0)))"), t8)))
 }
@@ -49,7 +49,7 @@ fn step_4() -> Unit raise {
 /// th
 fn step_5() -> Unit raise {
   let t10 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v5", @lib.time(fn(x9 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v5", @lib.time(fn(x9 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x9.0, x9.1)
   }, (@term_syntax.parse_term("∀ x : Complex, ∃ y : Complex, pow(x, 2) == pow(y, 3)"), t10)))
 }
@@ -58,7 +58,7 @@ fn step_5() -> Unit raise {
 /// th
 fn step_6() -> Unit raise {
   let t12 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v6", @lib.time(fn(x11 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v6", @lib.time(fn(x11 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x11.0, x11.1)
   }, (@term_syntax.parse_term("∀ x : Complex, ∀ y : Complex, ∀ z : Complex, ∀ a : Complex, ∀ b : Complex, (a + b) * (x - y + z) - (a - b) * (x + (y + z)) == Cx(real_of_num(2)) * (b * x + (b * z - a * y))"), t12)))
 }
@@ -67,7 +67,7 @@ fn step_6() -> Unit raise {
 /// th
 fn step_7() -> Unit raise {
   let t14 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v7", @lib.time(fn(x13 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v7", @lib.time(fn(x13 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x13.0, x13.1)
   }, (@term_syntax.parse_term("∀ a : Complex, ∀ b : Complex, !(a == b) → (∃ x : Complex, ∃ y : Complex, y * pow(x, 2) == a && y * pow(x, 2) + x == b)"), t14)))
 }
@@ -76,7 +76,7 @@ fn step_7() -> Unit raise {
 /// th
 fn step_8() -> Unit raise {
   let t16 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v8", @lib.time(fn(x15 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v8", @lib.time(fn(x15 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x15.0, x15.1)
   }, (@term_syntax.parse_term("∀ a : Complex, ∀ b : Complex, ∀ c : Complex, ∀ x : Complex, ∀ y : Complex, a * pow(x, 2) + (b * x + c) == Cx(real_of_num(0)) && a * pow(y, 2) + (b * y + c) == Cx(real_of_num(0)) && !(x == y) → a * (x * y) == c && a * (x + y) + b == Cx(real_of_num(0))"), t16)))
 }
@@ -85,7 +85,7 @@ fn step_8() -> Unit raise {
 /// th
 fn step_9() -> Unit raise {
   let t18 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v9", @lib.time(fn(x17 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v9", @lib.time(fn(x17 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x17.0, x17.1)
   }, (@term_syntax.parse_term("!(∀ a : Complex, ∀ b : Complex, ∀ c : Complex, ∀ x : Complex, ∀ y : Complex, a * pow(x, 2) + (b * x + c) == Cx(real_of_num(0)) && a * pow(y, 2) + (b * y + c) == Cx(real_of_num(0)) → a * (x * y) == c && a * (x + y) + b == Cx(real_of_num(0)))"), t18)))
 }
@@ -94,7 +94,7 @@ fn step_9() -> Unit raise {
 /// th
 fn step_10() -> Unit raise {
   let t20 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v10", @lib.time(fn(x19 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v10", @lib.time(fn(x19 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x19.0, x19.1)
   }, (@term_syntax.parse_term("∀ y_1 : Complex, ∀ y_2 : Complex, ∀ y_3 : Complex, ∀ y_4 : Complex, y_1 == Cx(real_of_num(2)) * y_3 && y_2 == Cx(real_of_num(2)) * y_4 && y_1 * y_3 == y_2 * y_4 → pow(y_1, 2) == pow(y_2, 2)"), t20)))
 }
@@ -103,7 +103,7 @@ fn step_10() -> Unit raise {
 /// th
 fn step_11() -> Unit raise {
   let t22 = @tactics.conv_tac(@quelim.full_complex_quelim_conv)
-  thm_store.set("th#v11", @lib.time(fn(x21 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th#v11", @lib.time(fn(x21 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x21.0, x21.1)
   }, (@term_syntax.parse_term("∀ a1 : Complex, ∀ b1 : Complex, ∀ c1 : Complex, ∀ a2 : Complex, ∀ b2 : Complex, ∀ c2 : Complex, !(a1 * b2 == a2 * b1) → (∃ x : Complex, ∃ y : Complex, a1 * x + b1 * y == c1 && a2 * x + b2 * y == c2)"), t22)))
 }
@@ -129,7 +129,7 @@ fn step_12() -> Unit raise {
   let t25 = @simp.rewrite_tac(@list.List([@complexnumbers.thm("COMPLEX_ENTIRE"), @complexnumbers.thm("CX_INJ"), @realax.thm("REAL_OF_NUM_EQ"), @calc_num.thm("ARITH")]))
   let t24 = @simp.rewrite_tac(@list.List([@cpoly.thm("poly"), @complexnumbers.thm("COMPLEX_MUL_RZERO"), @complexnumbers.thm("COMPLEX_ADD_LID"), @complexnumbers.thm("COMPLEX_ADD_RID")]))
   let t41 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.conv_tac(@equal.land_conv(@quelim.full_complex_quelim_conv)), t24), t25), t26), t27), t40)
-  thm_store.set("th", @lib.time(fn(x23 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("th", @lib.time(fn(x23 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x23.0, x23.1)
   }, (@term_syntax.parse_term("(∃ x : Complex, ∃ y : Complex, (a : Complex) * pow(x, 2) + ((b : Complex) * x + (c : Complex)) == Cx(real_of_num(0)) && a * pow(y, 2) + (b * y + c) == Cx(real_of_num(0)) && !(x == y)) == (a == Cx(real_of_num(0)) && b == Cx(real_of_num(0)) && c == Cx(real_of_num(0)) || !(a == Cx(real_of_num(0))) && !(pow(b, 2) == Cx(real_of_num(4)) * (a * c)))"), t41)))
 }

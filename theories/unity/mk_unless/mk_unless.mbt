@@ -325,7 +325,7 @@ fn step_28() -> Unit raise {
   let t88 = @simp.asm_rewrite_tac(@list.List([]))
   let t87 = @simp.asm_rewrite_tac(@list.List([]))
   let t86 = @simp.rewrite_tac(@list.List([thm_store.get("UNLESS")]))
-  let t90 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @lists.list_induct_tac), t86), @tactics.strip_tac), t87), @hol88.res_tac), t88), (x89 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_thm1"), x89))
+  let t90 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @lists.list_induct_tac), t86), @tactics.strip_tac), t87), @hol88.res_tac), t88), (x89 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_thm1"), x89))
   thm_store.set("UNLESS_thm3", @aux_definitions.prove_thm("UNLESS_thm3", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ r : (A) -> Bool, ∀ Pr : List[(A) -> A], UNLESS(p, q, Pr) && (∀ s : A, q(s) → r(s)) → UNLESS(p, r, Pr)"), t90))
 }
 
@@ -335,7 +335,7 @@ fn step_29() -> Unit raise {
   let t93 = @simp.asm_rewrite_tac(@list.List([]))
   let t92 = @simp.asm_rewrite_tac(@list.List([]))
   let t91 = @simp.rewrite_tac(@list.List([thm_store.get("UNLESS")]))
-  let t95 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @tactics.gen_tac), @lists.list_induct_tac), t91), @tactics.strip_tac), t92), @hol88.res_tac), t93), (x94 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_thm3"), x94))
+  let t95 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @tactics.gen_tac), @lists.list_induct_tac), t91), @tactics.strip_tac), t92), @hol88.res_tac), t93), (x94 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_thm3"), x94))
   thm_store.set("UNLESS_thm4", @aux_definitions.prove_thm("UNLESS_thm4", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ Pr : List[(A) -> A], UNLESS(p, q, Pr) && UNLESS(p', q', Pr) → UNLESS(op_slash_bslash_star(p, p'), op_bslash_slash_star(op_bslash_slash_star(op_slash_bslash_star(p, q'), op_slash_bslash_star(p', q)), op_slash_bslash_star(q, q')), Pr)"), t95))
 }
 
@@ -345,7 +345,7 @@ fn step_30() -> Unit raise {
   let t98 = @simp.asm_rewrite_tac(@list.List([]))
   let t97 = @simp.asm_rewrite_tac(@list.List([]))
   let t96 = @simp.rewrite_tac(@list.List([thm_store.get("UNLESS")]))
-  let t100 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @tactics.gen_tac), @lists.list_induct_tac), t96), @tactics.strip_tac), t97), @hol88.res_tac), t98), (x99 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_thm4"), x99))
+  let t100 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @tactics.gen_tac), @lists.list_induct_tac), t96), @tactics.strip_tac), t97), @hol88.res_tac), t98), (x99 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_thm4"), x99))
   thm_store.set("UNLESS_thm5", @aux_definitions.prove_thm("UNLESS_thm5", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ p' : (A) -> Bool, ∀ q' : (A) -> Bool, ∀ Pr : List[(A) -> A], UNLESS(p, q, Pr) && UNLESS(p', q', Pr) → UNLESS(op_bslash_slash_star(p, p'), op_bslash_slash_star(op_bslash_slash_star(op_slash_bslash_star(Not(p), q'), op_slash_bslash_star(Not(p'), q)), op_slash_bslash_star(q, q')), Pr)"), t100))
 }
 
@@ -808,7 +808,7 @@ fn step_58() -> Unit raise {
   let t393 = @tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("UNLESS_cor15_lem3")]))(t392))
   let t391 = @simp.asm_rewrite_tac(@list.List([]))
   let t390 = @simp.rewrite_tac(@list.List([thm_store.get("UNLESS")]))
-  let t396 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t390), @tactics.strip_tac), @hol88.res_tac), t391), t393), @hol88.res_tac), t394), (x395 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_cor15"), x395))
+  let t396 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t390), @tactics.strip_tac), @hol88.res_tac), t391), t393), @hol88.res_tac), t394), (x395 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_cor15"), x395))
   thm_store.set("UNLESS_cor15", @aux_definitions.prove_thm("UNLESS_cor15", @term_syntax.parse_term("∀ P : (Num, A) -> Bool, ∀ Q : (Num, A) -> Bool, ∀ Pr : List[(A) -> A], (∀ i : Num, UNLESS(P(i), op_slash_bslash_star(P(i), Q(i)), Pr)) → UNLESS(op_bang_star(P), op_slash_bslash_star(op_bang_star(P), op_q_star(Q)), Pr)"), t396))
 }
 
@@ -863,7 +863,7 @@ fn step_62() -> Unit raise {
   let t425 = @tactics.strip_assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("UNLESS_cor15_lem3")]))(t424))
   let t423 = @simp.asm_rewrite_tac(@list.List([]))
   let t422 = @simp.rewrite_tac(@list.List([thm_store.get("UNLESS")]))
-  let t428 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t422), @tactics.strip_tac), t423), t425), @hol88.res_tac), t426), (x427 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_cor18"), x427))
+  let t428 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t422), @tactics.strip_tac), t423), t425), @hol88.res_tac), t426), (x427 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_cor18"), x427))
   thm_store.set("UNLESS_cor18", @aux_definitions.prove_thm("UNLESS_cor18", @term_syntax.parse_term("∀ P : (Num, A) -> Bool, ∀ q : (A) -> Bool, ∀ Pr : List[(A) -> A], (∀ m : Num, UNLESS(P(m), q, Pr)) → UNLESS(op_q_star(P), q, Pr)"), t428))
 }
 
@@ -926,7 +926,7 @@ fn step_67() -> Unit raise {
   let t461 = @simp.asm_rewrite_tac(@list.List([]))
   let t459 = @simp.asm_rewrite_tac(@list.List([]))
   let t458 = @simp.rewrite_tac(@list.List([thm_store.get("UNLESS")]))
-  let t462 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @lists.list_induct_tac), t458), @tactics.strip_tac), @hol88.res_tac), t459), (x460 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_thm6"), x460)), t461)
+  let t462 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @lists.list_induct_tac), t458), @tactics.strip_tac), @hol88.res_tac), t459), (x460 : @tactics.Goal) => @hol88.imp_res_tac(thm_store.get("UNLESS_STMT_thm6"), x460)), t461)
   thm_store.set("UNLESS_cor23", @aux_definitions.prove_thm("UNLESS_cor23", @term_syntax.parse_term("∀ p : (A) -> Bool, ∀ q : (A) -> Bool, ∀ r : (A) -> Bool, ∀ Pr : List[(A) -> A], UNLESS(p, q, Pr) → UNLESS(op_bslash_slash_star(p, r), op_bslash_slash_star(q, r), Pr)"), t462))
 }
 

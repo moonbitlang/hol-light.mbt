@@ -99,12 +99,7 @@ fn step_11() -> Unit raise {
   let t461 = @simp.asm_simp_tac(@list.List([thm_store.get("CLAUSE_FINITE"), @sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM")]))
   let t460 = @tactics.exists_tac(@term_syntax.parse_term("(k : (Form) -> Bool)"))
   let t462 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@sets.thm("FINITE_SUBSET")), t460), t461), @tactics.all_tac])
-  let t459 = @tactics.subgoal_then(@term_syntax.parse_term("FINITE({(p : Form) | IN(p, (k : (Form) -> Bool)) && negative(p)})"), fn(x456 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s457 = @tactics.mp_tac(x456)
-    fn(x458 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s457(x458)
-    }
-  })
+  let t459 = @tactics.subgoal_then(@term_syntax.parse_term("FINITE({(p : Form) | IN(p, (k : (Form) -> Bool)) && negative(p)})"), (x456 : @kernel.Thm) => @tactics.mp_tac(x456))
   let t454 = @meson.asm_meson_tac(@list.List([thm_store.get("allpositive")]))
   let t453 = @simp.rewrite_tac(@list.List([@equal.gsym(@resolution.thm("positive"))]))
   let t452 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((a : Bool) → !(e : Bool)) → ((a && (b : Bool) || (c : Bool) && (d : Bool)) && e) == ((c && e) && d)")))
@@ -113,92 +108,47 @@ fn step_11() -> Unit raise {
   let t448 = @tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")])))
   let t447 = @simp.asm_rewrite_tac(@list.List([]))
   let t450 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@resolution.thm("negate")])), @class.cond_cases_tac), t447), t448), t449), @tactics.all_tac])
-  let t446 = @tactics.subgoal_then(@term_syntax.parse_term("op_tilde_tilde((l : Form)) == Not(l)"), fn(x443 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s444 = @tactics.subst1_tac(x443)
-    fn(x445 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s444(x445)
-    }
-  })
+  let t446 = @tactics.subgoal_then(@term_syntax.parse_term("op_tilde_tilde((l : Form)) == Not(l)"), (x443 : @kernel.Thm) => @tactics.subst1_tac(x443))
   let t455 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_DELETE"), @sets.thm("IN_ELIM_THM"), @resolution.thm("resolve"), @sets.thm("IN_UNION")])), t446), t450), t451), @tactics.gen_tac), t452), t453), t454), @tactics.all_tac])
-  let t442 = @tactics.subgoal_then(@term_syntax.parse_term("{(p : Form) | IN(p, resolve((l : Form), (j : (Form) -> Bool), (k : (Form) -> Bool))) && negative(p)} == DELETE({(p : Form) | IN(p, k) && negative(p)}, Not(l))"), fn(x439 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s440 = @tactics.subst1_tac(x439)
-    fn(x441 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s440(x441)
-    }
-  })
+  let t442 = @tactics.subgoal_then(@term_syntax.parse_term("{(p : Form) | IN(p, resolve((l : Form), (j : (Form) -> Bool), (k : (Form) -> Bool))) && negative(p)} == DELETE({(p : Form) | IN(p, k) && negative(p)}, Not(l))"), (x439 : @kernel.Thm) => @tactics.subst1_tac(x439))
   let t437 = @tactics.conv_tac(@class.taut)
   let t436 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t435 = @tactics.map_every(@fol.expand_tac, @list.List(["P", "N"]))
   let t434 = @tactics.undisch_tac(@term_syntax.parse_term("IN(resolve((l : Form), (j : (Form) -> Bool), (k : (Form) -> Bool)), (s : ((Form) -> Bool) -> Bool))"))
   let t433 = @list.List([@meson.asm_meson_tac(@list.List([@fol_prop.thm("psatisfies"), @sets.thm("IN_IMAGE")])), @tactics.all_tac])
-  let t438 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("!IN(resolve((l : Form), (j : (Form) -> Bool), (k : (Form) -> Bool)), (P : ((Form) -> Bool) -> Bool))"), fn(x430 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s431 = @tactics.mp_tac(x430)
-    fn(x432 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s431(x432)
-    }
-  }), t433), t434), t435), t436), t437), @tactics.all_tac])
+  let t438 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("!IN(resolve((l : Form), (j : (Form) -> Bool), (k : (Form) -> Bool)), (P : ((Form) -> Bool) -> Bool))"), (x430 : @kernel.Thm) => @tactics.mp_tac(x430)), t433), t434), t435), t436), t437), @tactics.all_tac])
   let t429 = @simp.asm_rewrite_tac(@list.List([]))
   let t427 = @meson.meson_tac(@list.List([]))
   let t426 = @simp.rewrite_tac(@list.List([@resolution.thm("resolve"), @sets.thm("IN_UNION"), @sets.thm("IN_DELETE")]))
   let t425 = @simp.asm_simp_tac(@list.List([@resolution.thm("PHOLDS_INTERP"), thm_store.get("CLAUSE_FINITE"), @support.thm("RESOLVE_CLAUSE"), @sets.thm("FINITE_DELETE")]))
   let t423 = @meson.asm_meson_tac(@list.List([@resolution.thm("clause")]))
   let t424 = @list.List([@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))), t423), @tactics.all_tac])
-  let t422 = @tactics.subgoal_then(@term_syntax.parse_term("clause((j : (Form) -> Bool))"), fn(x419 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s420 = @tactics.assume_tac(x419)
-    fn(x421 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s420(x421)
-    }
-  })
+  let t422 = @tactics.subgoal_then(@term_syntax.parse_term("clause((j : (Form) -> Bool))"), (x419 : @kernel.Thm) => @tactics.assume_tac(x419))
   let t418 = @tactics.undisch_tac(@term_syntax.parse_term("!pholds((v : (Form) -> Bool), interp(DELETE((j : (Form) -> Bool), (l : Form))))"))
   let t428 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("!pholds((v : (Form) -> Bool), interp((k : (Form) -> Bool)))")), t418), t422), t424), t425), t426), t427), @tactics.all_tac])
-  let t417 = @tactics.subgoal_then(@term_syntax.parse_term("!pholds((v : (Form) -> Bool), interp(resolve((l : Form), (j : (Form) -> Bool), (k : (Form) -> Bool))))"), fn(x414 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s415 = @tactics.assume_tac(x414)
-    fn(x416 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s415(x416)
-    }
-  })
+  let t417 = @tactics.subgoal_then(@term_syntax.parse_term("!pholds((v : (Form) -> Bool), interp(resolve((l : Form), (j : (Form) -> Bool), (k : (Form) -> Bool))))"), (x414 : @kernel.Thm) => @tactics.assume_tac(x414))
   let t413 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("(!(a : Bool) → !(b : Bool)) == (b → a)"))]))
   let t409 = @term_syntax.parse_term("resolve((l : Form), (j : (Form) -> Bool), (k : (Form) -> Bool))")
-  let t412 = @tactics.disch_then(fn(x411 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x406 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s407 = @tactics.mp_tac(x406)
-      fn(x408 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s407(x408)
-      }
-    })(((x410 : @kernel.Thm) => @bool.spec(t409, x410))(x411))
+  let t412 = @tactics.disch_then(fn(x411 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x406 : @kernel.Thm) => @tactics.mp_tac(x406))(((x410 : @kernel.Thm) => @bool.spec(t409, x410))(x411))
   })
   let t405 = @simp.rewrite_tac(@list.List([@class.thm("NOT_EXISTS_THM")]))
   let t403 = @meson.meson_tac(@list.List([]))
   let t402 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM"), @resolution.thm("negative")]))
   let t398 = @term_syntax.parse_term("Not((l : Form))")
-  let t401 = @tactics.disch_then(fn(x400 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x395 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s396 = @tactics.mp_tac(x395)
-      fn(x397 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s396(x397)
-      }
-    })(((x399 : @kernel.Thm) => @bool.spec(t398, x399))(x400))
+  let t401 = @tactics.disch_then(fn(x400 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x395 : @kernel.Thm) => @tactics.mp_tac(x395))(((x399 : @kernel.Thm) => @bool.spec(t398, x399))(x400))
   })
   let t394 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("NOT_IN_EMPTY")]))
   let t391 = @simp.gen_rewrite_rule(fn(x390 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x390
   }, @list.List([@sets.thm("HAS_SIZE_0")]))
-  let t393 = @tactics.first_x_assum(fn(x392 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x387 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s388 = @tactics.mp_tac(x387)
-      fn(x389 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s388(x389)
-      }
-    })(t391(x392))
+  let t393 = @tactics.first_x_assum(fn(x392 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x387 : @kernel.Thm) => @tactics.mp_tac(x387))(t391(x392))
   })
-  let t386 = @tactics.disch_then(fn(x383 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s384 = @tactics.subst_all_tac(x383)
-    fn(x385 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s384(x385)
-    }
-  })
+  let t386 = @tactics.disch_then((x383 : @kernel.Thm) => @tactics.subst_all_tac(x383))
   let t404 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("!((n : Num) == 0) → n - 1 < n"))), t386), t393), t394), t401), t402), t403), @tactics.all_tac])
-  let t382 = @tactics.first_assum(fn(x380 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t382 = @tactics.first_assum(fn(x380 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x380
     @tactics.then_tac(@tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(m : Num) - 1"), th)), @tactics.ants_tac)
   })
@@ -216,46 +166,26 @@ fn step_11() -> Unit raise {
   let t369 = @simp.rewrite_tac(@list.List([@equal.gsym(@resolution.thm("negative")), t368]))
   let t365 = @term_syntax.parse_term("(l : Form)")
   let t366 = @term_syntax.parse_term("(k : (Form) -> Bool)")
-  let t367 = @tactics.map_every(fn(x362 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s363 = @tactics.exists_tac(x362)
-    fn(x364 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s363(x364)
-    }
-  }, @list.List([@term_syntax.parse_term("(j : (Form) -> Bool)"), t366, t365]))
+  let t367 = @tactics.map_every((x362 : @kernel.Term) => @tactics.exists_tac(x362), @list.List([@term_syntax.parse_term("(j : (Form) -> Bool)"), t366, t365]))
   let t361 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(j : (Form) -> Bool)"))(@tactics.strip_assume_tac))
   let t357 = @meson.asm_meson_tac(@list.List([thm_store.get("PHOLDS_ATOM")]))
   let t356 = @simp.asm_rewrite_tac(@list.List([]))
   let t355 = @simp.asm_simp_tac(@list.List([thm_store.get("PHOLDS_ATOM")]))
   let t353 = @meson.asm_meson_tac(@list.List([thm_store.get("POSITIVE_LITERAL_ATOM"), thm_store.get("allpositive"), @resolution.thm("clause")]))
   let t354 = @list.List([@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))), t353), @tactics.all_tac])
-  let t352 = @tactics.subgoal_then(@term_syntax.parse_term("atom((q : Form))"), fn(x349 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s350 = @tactics.mp_tac(x349)
-    fn(x351 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s350(x351)
-    }
-  })
+  let t352 = @tactics.subgoal_then(@term_syntax.parse_term("atom((q : Form))"), (x349 : @kernel.Thm) => @tactics.mp_tac(x349))
   let t348 = @tactics.x_gen_tac(@term_syntax.parse_term("(q : Form)"))
   let t347 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t346 = @simp.asm_simp_tac(@list.List([@resolution.thm("PHOLDS_INTERP"), thm_store.get("CLAUSE_FINITE")]))
   let t345 = @simp.asm_rewrite_tac(@list.List([]))
   let t341 = @term_syntax.parse_term("(c : (Form) -> Bool)")
-  let t344 = @tactics.disch_then(fn(x343 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x338 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s339 = @tactics.mp_tac(x338)
-      fn(x340 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s339(x340)
-      }
-    })(((x342 : @kernel.Thm) => @bool.spec(t341, x342))(x343))
+  let t344 = @tactics.disch_then(fn(x343 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x338 : @kernel.Thm) => @tactics.mp_tac(x338))(((x342 : @kernel.Thm) => @bool.spec(t341, x342))(x343))
   })
   let t337 = @simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE"), @theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t333 = @term_syntax.parse_term("interp((c : (Form) -> Bool))")
-  let t336 = @tactics.disch_then(fn(x335 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x330 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s331 = @tactics.mp_tac(x330)
-      fn(x332 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s331(x332)
-      }
-    })(((x334 : @kernel.Thm) => @bool.spec(t333, x334))(x335))
+  let t336 = @tactics.disch_then(fn(x335 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x330 : @kernel.Thm) => @tactics.mp_tac(x330))(((x334 : @kernel.Thm) => @bool.spec(t333, x334))(x335))
   })
   let t329 = @simp.rewrite_tac(@list.List([@fol_prop.thm("psatisfies")]))
   let t358 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("psatisfies((v : (Form) -> Bool), IMAGE(interp, (P : ((Form) -> Bool) -> Bool)))")), t329), t336), t337), t344), t345), t346), t347), t348), @tactics.strip_tac), t352), t354), t355), @class.cond_cases_tac), t356), t357)
@@ -263,18 +193,8 @@ fn step_11() -> Unit raise {
   let t327 = @simp.simp_tac(@list.List([thm_store.get("PHOLDS_ATOM")]))
   let t325 = @meson.asm_meson_tac(@list.List([thm_store.get("POSITIVE_LITERAL_ATOM"), thm_store.get("allpositive"), @resolution.thm("clause")]))
   let t326 = @list.List([@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))), t325), @tactics.all_tac])
-  let t324 = @tactics.subgoal_then(@term_syntax.parse_term("atom((q : Form))"), fn(x321 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s322 = @tactics.mp_tac(x321)
-    fn(x323 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s322(x323)
-    }
-  })
-  let t320 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.strip_assume_tac, fn(x317 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s318 = @tactics.mp_tac(x317)
-    fn(x319 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s318(x319)
-    }
-  }))
+  let t324 = @tactics.subgoal_then(@term_syntax.parse_term("atom((q : Form))"), (x321 : @kernel.Thm) => @tactics.mp_tac(x321))
+  let t320 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.strip_assume_tac, (x317 : @kernel.Thm) => @tactics.mp_tac(x317)))
   let t316 = @simp.simp_tac(@list.List([@sets.thm("IN_DELETE")]))
   let t315 = @tactics.x_gen_tac(@term_syntax.parse_term("(q : Form)"))
   let t359 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")), t315), t316), t320), t324), t326), t327), t328), t358])
@@ -286,29 +206,14 @@ fn step_11() -> Unit raise {
   let t307 = @meson.asm_meson_tac(@list.List([]))
   let t308 = @list.List([@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))), t307), @tactics.all_tac])
   let t310 = @list.List([@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(a : Bool) && (a → (b : Bool)) → a && b"))), @tactics.conj_tac), t308), t309), @tactics.all_tac])
-  let t306 = @tactics.subgoal_then(@term_syntax.parse_term("clause((c : (Form) -> Bool)) && clause(DELETE(c, (l : Form)))"), fn(x303 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s304 = @tactics.mp_tac(x303)
-    fn(x305 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s304(x305)
-    }
-  })
+  let t306 = @tactics.subgoal_then(@term_syntax.parse_term("clause((c : (Form) -> Bool)) && clause(DELETE(c, (l : Form)))"), (x303 : @kernel.Thm) => @tactics.mp_tac(x303))
   let t302 = @simp.asm_rewrite_tac(@list.List([]))
   let t298 = @term_syntax.parse_term("(c : (Form) -> Bool)")
-  let t301 = @tactics.first_x_assum(fn(x300 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x295 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s296 = @tactics.mp_tac(x295)
-      fn(x297 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s296(x297)
-      }
-    })(((x299 : @kernel.Thm) => @bool.spec(t298, x299))(x300))
+  let t301 = @tactics.first_x_assum(fn(x300 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x295 : @kernel.Thm) => @tactics.mp_tac(x295))(((x299 : @kernel.Thm) => @bool.spec(t298, x299))(x300))
   })
-  let t294 = @tactics.disch_then(fn(x293 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x290 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s291 = @tactics.assume_tac(x290)
-      fn(x292 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s291(x292)
-      }
-    })(@bool.conjunct2(x293))
+  let t294 = @tactics.disch_then(fn(x293 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x290 : @kernel.Thm) => @tactics.assume_tac(x290))(@bool.conjunct2(x293))
   })
   let t289 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (Form) -> Bool)"))
   let t288 = @simp.simp_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
@@ -322,155 +227,65 @@ fn step_11() -> Unit raise {
   let t278 = @simp.asm_rewrite_tac(@list.List([]))
   let t277 = @simp.rewrite_tac(@list.List([@sets.thm("IN")]))
   let t279 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_DELETE")])), @tactics.gen_tac), t277), @class.cond_cases_tac), t278), @tactics.all_tac])
-  let t276 = @tactics.subgoal_then(@term_syntax.parse_term("((p : Form) => if p == (l : Form) { false } else { (v : (Form) -> Bool)(p) }) == DELETE(v, l)"), fn(x273 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s274 = @tactics.subst1_tac(x273)
-    fn(x275 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s274(x275)
-    }
-  })
+  let t276 = @tactics.subgoal_then(@term_syntax.parse_term("((p : Form) => if p == (l : Form) { false } else { (v : (Form) -> Bool)(p) }) == DELETE(v, l)"), (x273 : @kernel.Thm) => @tactics.subst1_tac(x273))
   let t272 = @simp.asm_rewrite_tac(@list.List([@sets.thm("HAS_SIZE")]))
   let t271 = @tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("HAS_SIZE")])))
   let t270 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN")]))
   let t269 = @simp.rewrite_tac(@list.List([@sets.thm("NOT_IN_EMPTY")]))
   let t265 = @term_syntax.parse_term("(l : Form)")
-  let t268 = @tactics.disch_then(fn(x267 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x262 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s263 = @tactics.mp_tac(x262)
-      fn(x264 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s263(x264)
-      }
-    })(((x266 : @kernel.Thm) => @bool.spec(t265, x266))(x267))
+  let t268 = @tactics.disch_then(fn(x267 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x262 : @kernel.Thm) => @tactics.mp_tac(x262))(((x266 : @kernel.Thm) => @bool.spec(t265, x266))(x267))
   })
   let t261 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION")]))
   let t258 = @simp.gen_rewrite_rule(fn(x257 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x257
   }, @list.List([@sets.thm("HAS_SIZE_0")]))
-  let t260 = @tactics.first_x_assum(fn(x259 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x254 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s255 = @tactics.mp_tac(x254)
-      fn(x256 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s255(x256)
-      }
-    })(t258(x259))
+  let t260 = @tactics.first_x_assum(fn(x259 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x254 : @kernel.Thm) => @tactics.mp_tac(x254))(t258(x259))
   })
-  let t253 = @tactics.disch_then(fn(x250 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s251 = @tactics.subst_all_tac(x250)
-    fn(x252 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s251(x252)
-    }
-  })
+  let t253 = @tactics.disch_then((x250 : @kernel.Thm) => @tactics.subst_all_tac(x250))
   let t282 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.conj_tac, @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("!((n : Num) == 0) → n - 1 < n"))), t253), t260), t261), t268), t269), t270), @tactics.all_tac])), t271), t272), t276), t279), t280), t281), @tactics.all_tac])
   let t246 = @term_syntax.parse_term("(p : Form) => if p == (l : Form) { false } else { (v : (Form) -> Bool)(p) }")
   let t247 = @list.List([@term_syntax.parse_term("(n : Num) - 1"), t246])
-  let t360 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.first_assum(fn(x249 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x243 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s244 = @tactics.mp_tac(x243)
-      fn(x245 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s244(x245)
-      }
-    })(((x248 : @kernel.Thm) => @bool.specl(t247, x248))(x249))
+  let t360 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.first_assum(fn(x249 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x243 : @kernel.Thm) => @tactics.mp_tac(x243))(((x248 : @kernel.Thm) => @bool.specl(t247, x248))(x249))
   }), @tactics.ants_tac), t282), t283), t284), t285), @tactics.disch_tac), t286), @tactics.gen_tac), t287), t288), t289), t294), t301), t302), t306), t310), t311), t312), @tactics.strip_tac), t313), t314), t359), @tactics.all_tac])
-  let t242 = @tactics.subgoal_then(@term_syntax.parse_term("∃ j : (Form) -> Bool, IN(j, (P : ((Form) -> Bool) -> Bool)) && IN((l : Form), j) && !pholds((v : (Form) -> Bool), interp(DELETE(j, l)))"), fn(x239 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s240 = @tactics.mp_tac(x239)
-    fn(x241 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s240(x241)
-    }
-  })
+  let t242 = @tactics.subgoal_then(@term_syntax.parse_term("∃ j : (Form) -> Bool, IN(j, (P : ((Form) -> Bool) -> Bool)) && IN((l : Form), j) && !pholds((v : (Form) -> Bool), interp(DELETE(j, l)))"), (x239 : @kernel.Thm) => @tactics.mp_tac(x239))
   let t237 = @simp.asm_rewrite_tac(@list.List([@fol_prop.thm("PHOLDS")]))
   let t234 = @simp.gen_rewrite_rule(fn(x233 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x233
   }, @list.List([@resolution.thm("ATOM")]))
-  let t236 = @tactics.first_assum(fn(x235 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t236 = @tactics.first_assum(fn(x235 : @kernel.Thm) -> (@tactics.Tactic) raise {
     @tactics.strip_assume_tac(t234(x235))
   })
   let t232 = @simp.asm_rewrite_tac(@list.List([@fol_prop.thm("PHOLDS")]))
   let t228 = @term_syntax.parse_term("Not((l : Form))")
-  let t231 = @tactics.disch_then(fn(x230 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x225 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s226 = @tactics.mp_tac(x225)
-      fn(x227 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s226(x227)
-      }
-    })(((x229 : @kernel.Thm) => @bool.spec(t228, x229))(x230))
+  let t231 = @tactics.disch_then(fn(x230 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x225 : @kernel.Thm) => @tactics.mp_tac(x225))(((x229 : @kernel.Thm) => @bool.spec(t228, x229))(x230))
   })
   let t224 = @simp.asm_simp_tac(@list.List([@resolution.thm("PHOLDS_INTERP"), thm_store.get("CLAUSE_FINITE"), @class.thm("NOT_EXISTS_THM")]))
   let t238 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("!pholds((v : (Form) -> Bool), interp((k : (Form) -> Bool)))")), t224), t231), t232), t236), t237), @tactics.all_tac])
-  let t223 = @tactics.subgoal_then(@term_syntax.parse_term("(v : (Form) -> Bool)((l : Form)) == true"), fn(x220 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s221 = @tactics.assume_tac(x220)
-    fn(x222 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s221(x222)
-    }
-  })
+  let t223 = @tactics.subgoal_then(@term_syntax.parse_term("(v : (Form) -> Bool)((l : Form)) == true"), (x220 : @kernel.Thm) => @tactics.assume_tac(x220))
   let t218 = @simp.simp_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM"), @resolution.thm("literal"), @fol.thm("Not_DEF"), @fol.thm("form_INJ"), @resolution.thm("atom")]))
   let t217 = @list.List([@meson.asm_meson_tac(@list.List([@resolution.thm("clause")])), @tactics.all_tac])
-  let t219 = @list.List([@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("literal(Not((l : Form)))"), fn(x214 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s215 = @tactics.mp_tac(x214)
-    fn(x216 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s215(x216)
-    }
-  }), t217), t218), @tactics.all_tac])
-  let t213 = @tactics.subgoal_then(@term_syntax.parse_term("atom((l : Form))"), fn(x210 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s211 = @tactics.assume_tac(x210)
-    fn(x212 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s211(x212)
-    }
-  })
+  let t219 = @list.List([@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("literal(Not((l : Form)))"), (x214 : @kernel.Thm) => @tactics.mp_tac(x214)), t217), t218), @tactics.all_tac])
+  let t213 = @tactics.subgoal_then(@term_syntax.parse_term("atom((l : Form))"), (x210 : @kernel.Thm) => @tactics.assume_tac(x210))
   let t208 = @meson.asm_meson_tac(@list.List([@resolution.thm("clause")]))
   let t209 = @list.List([@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))), t208), @tactics.all_tac])
-  let t207 = @tactics.subgoal_then(@term_syntax.parse_term("clause((k : (Form) -> Bool))"), fn(x204 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s205 = @tactics.assume_tac(x204)
-    fn(x206 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s205(x206)
-    }
-  })
-  let t203 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(l : Form)"))(fn(x200 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s201 = @tactics.subst_all_tac(x200)
-    fn(x202 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s201(x202)
-    }
-  }))
-  let t199 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x193 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s194 = @tactics.assume_tac(x193)
-    fn(x195 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s194(x195)
-    }
-  }, fn(x196 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s197 = @tactics.mp_tac(x196)
-    fn(x198 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s197(x198)
-    }
-  }))
+  let t207 = @tactics.subgoal_then(@term_syntax.parse_term("clause((k : (Form) -> Bool))"), (x204 : @kernel.Thm) => @tactics.assume_tac(x204))
+  let t203 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(l : Form)"))((x200 : @kernel.Thm) => @tactics.subst_all_tac(x200)))
+  let t199 = @tactics.disch_then(@tactics.conjuncts_then2((x193 : @kernel.Thm) => @tactics.assume_tac(x193), (x196 : @kernel.Thm) => @tactics.mp_tac(x196)))
   let t192 = @simp.rewrite_tac(@list.List([@resolution.thm("negative")]))
-  let t191 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(r : Form)"))(fn(x188 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s189 = @tactics.mp_tac(x188)
-    fn(x190 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s189(x190)
-    }
-  }))
+  let t191 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(r : Form)"))((x188 : @kernel.Thm) => @tactics.mp_tac(x188)))
   let t187 = @simp.rewrite_tac(@list.List([thm_store.get("allpositive"), @class.thm("NOT_FORALL_THM"), @class.thm("NOT_IMP"), @resolution.thm("positive")]))
-  let t186 = @tactics.disch_then(fn(x185 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x182 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s183 = @tactics.mp_tac(x182)
-      fn(x184 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s183(x184)
-      }
-    })(@bool.conjunct2(x185))
+  let t186 = @tactics.disch_then(fn(x185 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x182 : @kernel.Thm) => @tactics.mp_tac(x182))(@bool.conjunct2(x185))
   })
   let t181 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t180 = @fol.expand_tac("N")
   let t179 = @tactics.mp_tac(@kernel.assume_rule(@term_syntax.parse_term("IN((k : (Form) -> Bool), (N : ((Form) -> Bool) -> Bool))")))
   let t178 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k : (Form) -> Bool)"))(@tactics.strip_assume_tac))
-  let t176 = @tactics.conjuncts_then2(fn(x170 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s171 = @tactics.mp_tac(x170)
-    fn(x172 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s171(x172)
-    }
-  }, fn(x173 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s174 = @tactics.assume_tac(x173)
-    fn(x175 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s174(x175)
-    }
-  })
+  let t176 = @tactics.conjuncts_then2((x170 : @kernel.Thm) => @tactics.mp_tac(x170), (x173 : @kernel.Thm) => @tactics.assume_tac(x173))
   let t177 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(m : Num)"))(t176))
   let t169 = @simp.gen_rewrite_tac(fn(x166 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s167 = @equal.land_conv(x166)
@@ -485,12 +300,7 @@ fn step_11() -> Unit raise {
   let t159 = @meson.asm_meson_tac(@list.List([@sets.thm("IN_IMAGE"), @fol_prop.thm("psatisfies")]))
   let t157 = @meson.asm_meson_tac(@list.List([]))
   let t158 = @list.List([@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))), t157), @tactics.all_tac])
-  let t156 = @tactics.subgoal_then(@term_syntax.parse_term("IN((k : (Form) -> Bool), (P : ((Form) -> Bool) -> Bool))"), fn(x153 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s154 = @tactics.assume_tac(x153)
-    fn(x155 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s154(x155)
-    }
-  })
+  let t156 = @tactics.subgoal_then(@term_syntax.parse_term("IN((k : (Form) -> Bool), (P : ((Form) -> Bool) -> Bool))"), (x153 : @kernel.Thm) => @tactics.assume_tac(x153))
   let t152 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t160 = @list.List([@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@fol.expand_tac("N"), t152), @tactics.disch_tac), t156), t158), t159), @tactics.all_tac])
   let t151 = @simp.asm_rewrite_tac(@list.List([@sets.thm("HAS_SIZE")]))
@@ -501,43 +311,18 @@ fn step_11() -> Unit raise {
   let t146 = @simp.rewrite_tac(@list.List([@class.thm("NOT_IMP")]))
   let t145 = @simp.simp_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM"), @sets.thm("IN_IMAGE"), @class.thm("NOT_FORALL_THM")]))
   let t141 = @term_syntax.parse_term("(v : (Form) -> Bool)")
-  let t144 = @tactics.disch_then(fn(x143 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x138 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s139 = @tactics.mp_tac(x138)
-      fn(x140 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s139(x140)
-      }
-    })(((x142 : @kernel.Thm) => @bool.spec(t141, x142))(x143))
+  let t144 = @tactics.disch_then(fn(x143 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x138 : @kernel.Thm) => @tactics.mp_tac(x138))(((x142 : @kernel.Thm) => @bool.spec(t141, x142))(x143))
   })
   let t137 = @simp.rewrite_tac(@list.List([@fol_prop.thm("psatisfiable"), @class.thm("NOT_EXISTS_THM"), @class.thm("NOT_FORALL_THM")]))
   let t136 = @tactics.undisch_tac(@term_syntax.parse_term("!psatisfiable(IMAGE(interp, (s : ((Form) -> Bool) -> Bool)))"))
   let t165 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.gen_rewrite_tac(fn(x135 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x135
   }, @list.List([@theorems.thm("SWAP_EXISTS_THM")])), t136), t137), t144), t145), t146), @tactics.gen_tac), t147), t148), t149), @tactics.strip_tac), t150), t151), @tactics.conj_tac), t160), t161), t162), t163), t164), @tactics.all_tac])
-  let t134 = @tactics.subgoal_then(@term_syntax.parse_term("∃ m : Num, ∃ c : (Form) -> Bool, IN(c, (N : ((Form) -> Bool) -> Bool)) && !pholds((v : (Form) -> Bool), interp(c)) && HAS_SIZE({(p : Form) | IN(p, c) && negative(p)}, m)"), fn(x131 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s132 = @tactics.mp_tac(x131)
-    fn(x133 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s132(x133)
-    }
-  })
+  let t134 = @tactics.subgoal_then(@term_syntax.parse_term("∃ m : Num, ∃ c : (Form) -> Bool, IN(c, (N : ((Form) -> Bool) -> Bool)) && !pholds((v : (Form) -> Bool), interp(c)) && HAS_SIZE({(p : Form) | IN(p, c) && negative(p)}, m)"), (x131 : @kernel.Thm) => @tactics.mp_tac(x131))
   let t130 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(v : (Form) -> Bool)"))(@tactics.strip_assume_tac))
-  let t129 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x123 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s124 = @tactics.mp_tac(x123)
-    fn(x125 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s124(x125)
-    }
-  }, fn(x126 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s127 = @tactics.assume_tac(x126)
-    fn(x128 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s127(x128)
-    }
-  }))
-  let t122 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(n : Num)"))(fn(x119 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s120 = @tactics.mp_tac(x119)
-    fn(x121 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s120(x121)
-    }
-  }))
+  let t129 = @tactics.disch_then(@tactics.conjuncts_then2((x123 : @kernel.Thm) => @tactics.mp_tac(x123), (x126 : @kernel.Thm) => @tactics.assume_tac(x126)))
+  let t122 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(n : Num)"))((x119 : @kernel.Thm) => @tactics.mp_tac(x119)))
   let t118 = @simp.rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) → !((b : Bool) && (c : Bool))) == (a && c → !b)"))]))
   let t117 = @simp.rewrite_tac(@list.List([@class.thm("NOT_EXISTS_THM"), @theorems.thm("RIGHT_IMP_FORALL_THM")]))
   let t116 = @simp.gen_rewrite_tac(fn(x113 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -553,86 +338,41 @@ fn step_11() -> Unit raise {
   let t106 = @tactics.exists_tac(@term_syntax.parse_term("(s : ((Form) -> Bool) -> Bool)"))
   let t105 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
   let t108 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@fol.expand_tac("P"), t105), t106), t107), @tactics.all_tac])
-  let t104 = @tactics.subgoal_then(@term_syntax.parse_term("FINITE((P : ((Form) -> Bool) -> Bool))"), fn(x101 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s102 = @tactics.mp_tac(x101)
-    fn(x103 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s102(x103)
-    }
-  })
+  let t104 = @tactics.subgoal_then(@term_syntax.parse_term("FINITE((P : ((Form) -> Bool) -> Bool))"), (x101 : @kernel.Thm) => @tactics.mp_tac(x101))
   let t99 = @meson.asm_meson_tac(@list.List([]))
   let t98 = @simp.rewrite_tac(@list.List([@sets.thm("IN_UNIONS")]))
   let t97 = @simp.gen_rewrite_tac(fn(x96 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x96
   }, @list.List([@equal.gsym(@sets.thm("IN"))]))
-  let t95 = @tactics.disch_then(fn(x94 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x91 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s92 = @tactics.subst1_tac(x91)
-      fn(x93 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s92(x93)
-      }
-    })(@equal.sym(x94))
+  let t95 = @tactics.disch_then(fn(x94 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x91 : @kernel.Thm) => @tactics.subst1_tac(x91))(@equal.sym(x94))
   })
   let t90 = @tactics.repeat_tac(@tactics.gen_tac)
   let t89 = @simp.simp_tac(@list.List([@resolution.thm("ATOM"), @theorems.thm("LEFT_IMP_EXISTS_THM"), @fol_prop.thm("PHOLDS")]))
   let t87 = @meson.asm_meson_tac(@list.List([@resolution.thm("clause"), @resolution.thm("literal"), @resolution.thm("positive"), @resolution.thm("negative")]))
   let t88 = @list.List([@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))), t87), @tactics.all_tac])
-  let t86 = @tactics.subgoal_then(@term_syntax.parse_term("atom((q : Form))"), fn(x83 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s84 = @tactics.mp_tac(x83)
-    fn(x85 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s84(x85)
-    }
-  })
+  let t86 = @tactics.subgoal_then(@term_syntax.parse_term("atom((q : Form))"), (x83 : @kernel.Thm) => @tactics.mp_tac(x83))
   let t81 = @meson.asm_meson_tac(@list.List([thm_store.get("allpositive")]))
   let t82 = @list.List([@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))), t81), @tactics.all_tac])
-  let t80 = @tactics.subgoal_then(@term_syntax.parse_term("positive((q : Form))"), fn(x77 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s78 = @tactics.assume_tac(x77)
-    fn(x79 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s78(x79)
-    }
-  })
+  let t80 = @tactics.subgoal_then(@term_syntax.parse_term("positive((q : Form))"), (x77 : @kernel.Thm) => @tactics.assume_tac(x77))
   let t76 = @simp.asm_rewrite_tac(@list.List([]))
   let t75 = @tactics.x_gen_tac(@term_syntax.parse_term("(q : Form)"))
   let t74 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t73 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("NOT_IN_EMPTY"), @class.thm("NOT_FORALL_THM")]))
   let t71 = @meson.asm_meson_tac(@list.List([]))
   let t72 = @list.List([@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))), t71), @tactics.all_tac])
-  let t70 = @tactics.subgoal_then(@term_syntax.parse_term("!((c : (Form) -> Bool) == {})"), fn(x67 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s68 = @tactics.mp_tac(x67)
-    fn(x69 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s68(x69)
-    }
-  })
+  let t70 = @tactics.subgoal_then(@term_syntax.parse_term("!((c : (Form) -> Bool) == {})"), (x67 : @kernel.Thm) => @tactics.mp_tac(x67))
   let t66 = @simp.asm_simp_tac(@list.List([@resolution.thm("PHOLDS_INTERP")]))
   let t64 = @meson.asm_meson_tac(@list.List([@resolution.thm("clause")]))
   let t65 = @list.List([@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))), t64), @tactics.all_tac])
-  let t63 = @tactics.subgoal_then(@term_syntax.parse_term("FINITE((c : (Form) -> Bool))"), fn(x60 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s61 = @tactics.assume_tac(x60)
-    fn(x62 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s61(x62)
-    }
-  })
-  let t59 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x53 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s54 = @tactics.subst1_tac(x53)
-    fn(x55 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s54(x55)
-    }
-  }, fn(x56 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s57 = @tactics.assume_tac(x56)
-    fn(x58 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s57(x58)
-    }
-  }))
+  let t63 = @tactics.subgoal_then(@term_syntax.parse_term("FINITE((c : (Form) -> Bool))"), (x60 : @kernel.Thm) => @tactics.assume_tac(x60))
+  let t59 = @tactics.disch_then(@tactics.conjuncts_then2((x53 : @kernel.Thm) => @tactics.subst1_tac(x53), (x56 : @kernel.Thm) => @tactics.assume_tac(x56)))
   let t52 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (Form) -> Bool)"))
   let t100 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol_prop.thm("psatisfies"), @sets.thm("IN_IMAGE"), @sets.thm("IN_UNIONS"), @theorems.thm("LEFT_IMP_EXISTS_THM")])), @tactics.gen_tac), t52), t59), t63), t65), t66), t70), t72), t73), t74), t75), @tactics.disch_tac), t76), t80), t82), t86), t88), t89), t90), t95), t97), t98), t99), @tactics.all_tac])
   let t51 = @simp.rewrite_tac(@list.List([@sets.thm("HAS_SIZE")]))
   let t50 = @tactics.exists_tac(@term_syntax.parse_term("UNIONS((P : ((Form) -> Bool) -> Bool))"))
   let t112 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("CARD(UNIONS((P : ((Form) -> Bool) -> Bool)))")), t50), t51), @tactics.conj_tac), t100), t104), t108), t109), t110), t111), @tactics.all_tac])
-  let t49 = @tactics.subgoal_then(@term_syntax.parse_term("∃ n : Num, ∃ v : (Form) -> Bool, psatisfies(v, IMAGE(interp, (P : ((Form) -> Bool) -> Bool))) && HAS_SIZE(v, n)"), fn(x46 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s47 = @tactics.mp_tac(x46)
-    fn(x48 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s47(x48)
-    }
-  })
+  let t49 = @tactics.subgoal_then(@term_syntax.parse_term("∃ n : Num, ∃ v : (Form) -> Bool, psatisfies(v, IMAGE(interp, (P : ((Form) -> Bool) -> Bool))) && HAS_SIZE(v, n)"), (x46 : @kernel.Thm) => @tactics.mp_tac(x46))
   let t44 = @meson.asm_meson_tac(@list.List([]))
   let t43 = @tactics.match_mp_tac(thm_store.get("PHOLDS_ALLTRUE_POSCLAUSE"))
   let t42 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -643,12 +383,7 @@ fn step_11() -> Unit raise {
   let t37 = @simp.rewrite_tac(@list.List([@sets.thm("NOT_IN_EMPTY"), @class.taut(@term_syntax.parse_term("!((a : Bool) && (b : Bool)) == (a → !b)"))]))
   let t36 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))
   let t45 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@fol.expand_tac("N"), t36), t37), @tactics.disch_tac), t38), t39), t40), t41), t42), t43), t44), @tactics.all_tac])
-  let t35 = @tactics.subgoal_then(@term_syntax.parse_term("!((N : ((Form) -> Bool) -> Bool) == {})"), fn(x32 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s33 = @tactics.assume_tac(x32)
-    fn(x34 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s33(x34)
-    }
-  })
+  let t35 = @tactics.subgoal_then(@term_syntax.parse_term("!((N : ((Form) -> Bool) -> Bool) == {})"), (x32 : @kernel.Thm) => @tactics.assume_tac(x32))
   let t30 = @simp.asm_simp_tac(@list.List([@sets.thm("IN_IMAGE"), @theorems.thm("LEFT_IMP_EXISTS_THM"), thm_store.get("PHOLDS_ALLFALSE_NONPOSCLAUSE")]))
   let t29 = @tactics.exists_tac(@term_syntax.parse_term("(p : Form) => false"))
   let t28 = @simp.rewrite_tac(@list.List([@fol_prop.thm("psatisfiable")]))
@@ -656,12 +391,7 @@ fn step_11() -> Unit raise {
   let t26 = @simp.rewrite_tac(@list.List([@sets.thm("NOT_IN_EMPTY"), @class.taut(@term_syntax.parse_term("!((a : Bool) && (b : Bool)) == (a → !b)"))]))
   let t25 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]))
   let t31 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@fol.expand_tac("P"), t25), t26), @tactics.disch_tac), t27), t28), t29), t30), @tactics.all_tac])
-  let t24 = @tactics.subgoal_then(@term_syntax.parse_term("!((P : ((Form) -> Bool) -> Bool) == {})"), fn(x21 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s22 = @tactics.assume_tac(x21)
-    fn(x23 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s22(x23)
-    }
-  })
+  let t24 = @tactics.subgoal_then(@term_syntax.parse_term("!((P : ((Form) -> Bool) -> Bool) == {})"), (x21 : @kernel.Thm) => @tactics.assume_tac(x21))
   let t20 = @simp.abbrev_tac(@term_syntax.parse_term("(N : ((Form) -> Bool) -> Bool) == {(c : (Form) -> Bool) | IN(c, (s : ((Form) -> Bool) -> Bool)) && !allpositive(c)}"))
   let t19 = @simp.abbrev_tac(@term_syntax.parse_term("(P : ((Form) -> Bool) -> Bool) == {(c : (Form) -> Bool) | IN(c, (s : ((Form) -> Bool) -> Bool)) && allpositive(c)}"))
   let t469 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t19), t20), t24), t31), t35), t45), t49), t112), t116), t117), t118), t122), t129), t130), t134), t165), t169), t177), t178), t179), t180), t181), t186), t187), t191), t192), t199), t203), t207), t209), t213), t219), t223), t238), t242), t360), t361), t367), t369), @tactics.conj_tac), t371), @tactics.conj_tac), t373), @tactics.conj_tac), t375), t376), @tactics.conj_tac), t379), t382), t404), t405), t412), t413), @tactics.disch_tac), t417), t428), t429), @tactics.conj_tac), t438), t442), t455), t459), t462), t463), @tactics.disch_tac), t464), t465), @tactics.disch_tac), t466), @class.cond_cases_tac), t467), t468)
@@ -708,12 +438,7 @@ fn step_14() -> Unit raise {
   let t490 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(@fol_prop.thm("PSATISFIABLE_MONO")))
   let t489 = @simp.rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("(!(a : Bool) → !(b : Bool)) == (b → a)"))]))
   let t493 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("!psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, (hyps : ((Form) -> Bool) -> Bool))})")), t489), t490), t491), t492), @tactics.all_tac])
-  let t488 = @tactics.subgoal_then(@term_syntax.parse_term("!psatisfiable(IMAGE(interp, {(cl : (Form) -> Bool) | pposresproof((hyps : ((Form) -> Bool) -> Bool), cl)}))"), fn(x485 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s486 = @tactics.assume_tac(x485)
-    fn(x487 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s486(x487)
-    }
-  })
+  let t488 = @tactics.subgoal_then(@term_syntax.parse_term("!psatisfiable(IMAGE(interp, {(cl : (Form) -> Bool) | pposresproof((hyps : ((Form) -> Bool) -> Bool), cl)}))"), (x485 : @kernel.Thm) => @tactics.assume_tac(x485))
   let t484 = @simp.asm_rewrite_tac(@list.List([]))
   let t483 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("{(cl : (Form) -> Bool) | pposresproof((hyps : ((Form) -> Bool) -> Bool), cl)}"), thm_store.get("PRESOLUTION_LEMMA")))
   let t482 = @simp.asm_rewrite_tac(@list.List([]))
@@ -739,12 +464,7 @@ fn step_15() -> Unit raise {
 fn step_16() -> Unit raise {
   let t532 = @simp.rewrite_tac(@list.List([@fol_prop.thm("PSATISFIABLE_MONO"), @class.taut(@term_syntax.parse_term("((b : Bool) → !(c : Bool) → !(a : Bool)) == (a && b → c)"))]))
   let t530 = @term_syntax.parse_term("SUBSET((t : (Form) -> Bool), {interp((cl : (Form) -> Bool)) | IN(cl, (h : ((Form) -> Bool) -> Bool))})")
-  let t531 = @tactics.map_every(fn(x527 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s528 = @tactics.undisch_tac(x527)
-    fn(x529 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s528(x529)
-    }
-  }, @list.List([@term_syntax.parse_term("!psatisfiable((t : (Form) -> Bool))"), t530]))
+  let t531 = @tactics.map_every((x527 : @kernel.Term) => @tactics.undisch_tac(x527), @list.List([@term_syntax.parse_term("!psatisfiable((t : (Form) -> Bool))"), t530]))
   let t526 = @list.List([@meson.asm_meson_tac(@list.List([@sets.thm("SUBSET")])), @tactics.all_tac])
   let t525 = @simp.asm_rewrite_tac(@list.List([]))
   let t524 = @tactics.match_mp_tac(thm_store.get("PPOSRESPROOF_REFUTATION_COMPLETE_FINITE"))
@@ -754,21 +474,11 @@ fn step_16() -> Unit raise {
   let t519 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@resolution.thm("IMAGE_CLAUSE"))]))
   let t518 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET_IMAGE_IMP"))
   let t520 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@resolution.thm("IMAGE_CLAUSE")])), t518), t519), @tactics.all_tac])
-  let t517 = @tactics.subgoal_then(@term_syntax.parse_term("∃ h : ((Form) -> Bool) -> Bool, FINITE(h) && SUBSET(h, (hyps : ((Form) -> Bool) -> Bool)) && SUBSET((t : (Form) -> Bool), {interp((cl : (Form) -> Bool)) | IN(cl, h)})"), fn(x514 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s515 = @tactics.mp_tac(x514)
-    fn(x516 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s515(x516)
-    }
-  })
+  let t517 = @tactics.subgoal_then(@term_syntax.parse_term("∃ h : ((Form) -> Bool) -> Bool, FINITE(h) && SUBSET(h, (hyps : ((Form) -> Bool) -> Bool)) && SUBSET((t : (Form) -> Bool), {interp((cl : (Form) -> Bool)) | IN(cl, h)})"), (x514 : @kernel.Thm) => @tactics.mp_tac(x514))
   let t513 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(t : (Form) -> Bool)"))(@tactics.strip_assume_tac))
   let t510 = @drule.match_mp(@resolution.thm("UNPSATISFIABLE_FINITE_SUBSET"))
-  let t512 = @tactics.first_assum(fn(x511 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x507 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s508 = @tactics.mp_tac(x507)
-      fn(x509 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s508(x509)
-      }
-    })(t510(x511))
+  let t512 = @tactics.first_assum(fn(x511 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x507 : @kernel.Thm) => @tactics.mp_tac(x507))(t510(x511))
   })
   let t506 = @tactics.match_mp_tac(thm_store.get("PPOSRESPROOF_MONO"))
   let t533 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t506), t512), t513), t517), t520), t521), t522), t523), t524), t525), @tactics.conj_tac), t526), t531), t532)
@@ -927,18 +637,13 @@ fn step_30() -> Unit raise {
   let t613 = @meson.asm_meson_tac(@list.List([thm_store.get("PROPFLIP_NEGATE"), @resolution.thm("clause"), @support.thm("NEGATE_LITERAL"), @sets.thm("IN_IMAGE")]))
   let t612 = @simp.asm_simp_tac(@list.List([thm_store.get("PHOLDS_IMAGE_PROPFLIP_SAME")]))
   let t611 = @tactics.match_mp_tac(@bool.conjunct2(@bool.spec_all(thm_store.get("psemresproof_RULES"))))
-  let t610 = @tactics.disch_then(@tactics.repeat_tcl(@tactics.conjuncts_then)(fn(x607 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s608 = @tactics.assume_tac(x607)
-    fn(x609 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s608(x609)
-    }
-  }))
+  let t610 = @tactics.disch_then(@tactics.repeat_tcl(@tactics.conjuncts_then)((x607 : @kernel.Thm) => @tactics.assume_tac(x607)))
   let t606 = @tactics.repeat_tac(@tactics.gen_tac)
   let t605 = @simp.asm_simp_tac(@list.List([thm_store.get("PROPFLIP_RESOLVE")]))
   let t604 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("psemresproof_RULES"), @sets.thm("IN_IMAGE")])), @tactics.all_tac])
   let t603 = @simp.asm_simp_tac(@list.List([@support.thm("RESOLVE_CLAUSE")]))
   let t602 = @tactics.match_mp_tac(thm_store.get("pposresproof_INDUCT"))
-  let t601 = @tactics.subgoal_then(@term_syntax.parse_term("∀ cl : (Form) -> Bool, pposresproof((hyps : ((Form) -> Bool) -> Bool), cl) → clause(cl) && psemresproof((w : (Form) -> Bool), IMAGE(IMAGE(propflip(w)), hyps), IMAGE(propflip(w), cl))"), fn(x599 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t601 = @tactics.subgoal_then(@term_syntax.parse_term("∀ cl : (Form) -> Bool, pposresproof((hyps : ((Form) -> Bool) -> Bool), cl) → clause(cl) && psemresproof((w : (Form) -> Bool), IMAGE(IMAGE(propflip(w)), hyps), IMAGE(propflip(w), cl))"), fn(x599 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x599
     @simp.simp_tac(@list.List([th]))
   })
@@ -1039,55 +744,25 @@ fn step_37() -> Unit raise {
   let t697 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(thm_store.get("PSEMRESPROOF_MONO")))
   let t696 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_CLAUSES")]))
   let t692 = @term_syntax.parse_term("(w : (Form) -> Bool)")
-  let t695 = @tactics.disch_then(fn(x694 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x689 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s690 = @tactics.mp_tac(x689)
-      fn(x691 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s690(x691)
-      }
-    })(((x693 : @kernel.Thm) => @bool.spec(t692, x693))(x694))
+  let t695 = @tactics.disch_then(fn(x694 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x689 : @kernel.Thm) => @tactics.mp_tac(x689))(((x693 : @kernel.Thm) => @bool.spec(t692, x693))(x694))
   })
   let t686 = @drule.match_mp(@simp.rewrite_rule(@list.List([@theorems.thm("RIGHT_IMP_FORALL_THM"), @theorems.thm("IMP_IMP")]))(thm_store.get("PPOSRESPROOF_PSEMRESPROOF")))
-  let t688 = @tactics.disch_then(fn(x687 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x683 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s684 = @tactics.mp_tac(x683)
-      fn(x685 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s684(x685)
-      }
-    })(t686(x687))
+  let t688 = @tactics.disch_then(fn(x687 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x683 : @kernel.Thm) => @tactics.mp_tac(x683))(t686(x687))
   })
   let t682 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((b : Bool) → (a : Bool) → (c : Bool)) == (a && b → c)"))]))
   let t679 = @drule.match_mp(thm_store.get("PPOSRESPROOF_REFUTATION_COMPLETE"))
-  let t681 = @tactics.disch_then(fn(x680 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x676 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s677 = @tactics.mp_tac(x676)
-      fn(x678 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s677(x678)
-      }
-    })(t679(x680))
+  let t681 = @tactics.disch_then(fn(x680 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x676 : @kernel.Thm) => @tactics.mp_tac(x676))(t679(x680))
   })
   let t675 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) → (b : Bool) → (c : Bool)) == (a && b → a → c)"))]))
   let t674 = @list.List([@simp.asm_simp_tac(@list.List([thm_store.get("CLAUSE_IMAGE_PROPFLIP"), @sets.thm("IN_IMAGE"), @theorems.thm("LEFT_IMP_EXISTS_THM")])), @tactics.all_tac])
-  let t673 = @tactics.subgoal_then(@term_syntax.parse_term("∀ cl : (Form) -> Bool, IN(cl, IMAGE(IMAGE(propflip((w : (Form) -> Bool))), (hyps : ((Form) -> Bool) -> Bool))) → clause(cl)"), fn(x670 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s671 = @tactics.mp_tac(x670)
-    fn(x672 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s671(x672)
-    }
-  })
+  let t673 = @tactics.subgoal_then(@term_syntax.parse_term("∀ cl : (Form) -> Bool, IN(cl, IMAGE(IMAGE(propflip((w : (Form) -> Bool))), (hyps : ((Form) -> Bool) -> Bool))) → clause(cl)"), (x670 : @kernel.Thm) => @tactics.mp_tac(x670))
   let t669 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_o"), @equal.gsym(lemma)]))
   let t668 = @simp.asm_simp_tac(@list.List([@equal.gsym(thm_store.get("PSATISFIABLE_CLAUSES_PROPFLIP"))]))
   let t667 = @simp.rewrite_tac(@list.List([lemma]))
-  let t666 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x660 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s661 = @tactics.assume_tac(x660)
-    fn(x662 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s661(x662)
-    }
-  }, fn(x663 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s664 = @tactics.mp_tac(x663)
-    fn(x665 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s664(x665)
-    }
-  }))
+  let t666 = @tactics.disch_then(@tactics.conjuncts_then2((x660 : @kernel.Thm) => @tactics.assume_tac(x660), (x663 : @kernel.Thm) => @tactics.mp_tac(x663)))
   let t700 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t666), t667), t668), t669), t673), t674), t675), t681), t682), t688), t695), t696), t697), t698), t699)
   thm_store.set("PSEMRESPROOF_REFUTATION_COMPLETE", @tactics.prove(@term_syntax.parse_term("∀ hyps : ((Form) -> Bool) -> Bool, ∀ w : (Form) -> Bool, (∀ cl : (Form) -> Bool, IN(cl, hyps) → clause(cl)) && !psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, hyps)}) → psemresproof(w, hyps, {})"), t700))
 }
@@ -1111,12 +786,7 @@ fn step_39() -> Unit raise {
   let t711 = @simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE"), @sets.thm("IN_UNION"), @sets.thm("IN_DIFF")]))
   let t710 = @fol.expand_tac("cl2'")
   let t709 = @list.List([@meson.asm_meson_tac(@list.List([@resolution.thm("clause"), @sets.thm("FINITE_IMAGE"), lemma, @sets.thm("FINITE_SUBSET")])), @tactics.all_tac])
-  let t708 = @tactics.disch_then(@tactics.repeat_tcl(@tactics.conjuncts_then)(fn(x705 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s706 = @tactics.assume_tac(x705)
-    fn(x707 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s706(x707)
-    }
-  }))
+  let t708 = @tactics.disch_then(@tactics.repeat_tcl(@tactics.conjuncts_then)((x705 : @kernel.Thm) => @tactics.assume_tac(x705)))
   let t704 = @tactics.repeat_tac(@tactics.gen_tac)
   let t703 = @simp.rewrite_tac(@list.List([@resolution.thm("clause"), @sets.thm("IMAGE_UNION"), @sets.thm("FINITE_UNION")]))
   let t702 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1129,12 +799,7 @@ fn step_39() -> Unit raise {
 fn step_40() -> Unit raise {
   let t721 = @meson.meson_tac(@list.List([@resolution.thm("positive"), @resolution.thm("NEGATIVE_FORMSUBST"), @sets.thm("IN_IMAGE")]))
   let t720 = @simp.asm_rewrite_tac(@list.List([]))
-  let t719 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.strip_assume_tac, fn(x716 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s717 = @tactics.mp_tac(x716)
-    fn(x718 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s717(x718)
-    }
-  }))
+  let t719 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.strip_assume_tac, (x716 : @kernel.Thm) => @tactics.mp_tac(x716)))
   let t715 = @tactics.repeat_tac(@tactics.gen_tac)
   let t722 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("allpositive"), @resolution.thm("instance_of")])), t715), t719), t720), t721)
   thm_store.set("ALLPOSITIVE_INSTANCE_OF", @tactics.prove(@term_syntax.parse_term("∀ cl1 : (Form) -> Bool, ∀ cl2 : (Form) -> Bool, instance_of(cl1, cl2) && allpositive(cl1) → allpositive(cl2)"), t722))
@@ -1148,7 +813,7 @@ fn step_41() -> Unit raise {
   let t876 = @tactics.exists_tac(@term_syntax.parse_term("(B : (Form) -> Bool)"))
   let t875 = @tactics.match_mp_tac(@bool.conjunct2(@bool.spec_all(thm_store.get("posresproof_RULES"))))
   let t874 = @simp.asm_rewrite_tac(@list.List([]))
-  let t873 = @tactics.disch_then(fn(x870 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t873 = @tactics.disch_then(fn(x870 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th_1 = x870
     let t872 = @tactics.exists_tac(@kernel.rand(@kernel.concl(th_1)))
     @tactics.then_tac(@tactics.assume_tac(th_1), t872)
@@ -1158,43 +823,18 @@ fn step_41() -> Unit raise {
   let t864 = @meson.asm_meson_tac(@list.List([thm_store.get("POSRESPROOF_CLAUSE"), @resolution.thm("clause"), @sets.thm("FINITE_SUBSET"), @sets.thm("FINITE_IMAGE")]))
   let t862 = @meson.meson_tac(@list.List([]))
   let t863 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_IMAGE"), @sets.thm("IN_ELIM_THM")])), t862), @tactics.all_tac])
-  let t867 = @tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("{op_tilde_tilde((l : Form)) | IN(l, (B1 : (Form) -> Bool))} == IMAGE(op_tilde_tilde, B1)"), fn(x859 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s860 = @tactics.subst1_tac(x859)
-    fn(x861 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s860(x861)
-    }
-  }), t863), t864)
+  let t867 = @tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("{op_tilde_tilde((l : Form)) | IN(l, (B1 : (Form) -> Bool))} == IMAGE(op_tilde_tilde, B1)"), (x859 : @kernel.Thm) => @tactics.subst1_tac(x859)), t863), t864)
   let t868 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("POSRESPROOF_CLAUSE"), @resolution.thm("clause"), @sets.thm("FINITE_SUBSET")])), t867, t866])
   let t858 = @tactics.repeat_tac(@tactics.conj_tac)
   let t857 = @simp.asm_rewrite_tac(@list.List([@sets.thm("FINITE_UNION")]))
   let t869 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@unif.thm("ISMGU_MGU")), t857), t858), t868), @tactics.all_tac])
   let t856 = @simp.asm_rewrite_tac(@list.List([]))
   let t852 = @term_syntax.parse_term("mgu(UNION((A1 : (Form) -> Bool), {op_tilde_tilde((l : Form)) | IN(l, (B1 : (Form) -> Bool))}))")
-  let t855 = @tactics.disch_then(fn(x854 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x849 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s850 = @tactics.mp_tac(x849)
-      fn(x851 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s850(x851)
-      }
-    })(((x853 : @kernel.Thm) => @bool.spec(t852, x853))(x854))
+  let t855 = @tactics.disch_then(fn(x854 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x849 : @kernel.Thm) => @tactics.mp_tac(x849))(((x853 : @kernel.Thm) => @bool.spec(t852, x853))(x854))
   })
-  let t848 = @tactics.repeat_tac(@tactics.disch_then(@tactics.conjuncts_then2(fn(x842 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s843 = @tactics.assume_tac(x842)
-    fn(x844 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s843(x844)
-    }
-  }, fn(x845 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s846 = @tactics.mp_tac(x845)
-    fn(x847 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s846(x847)
-    }
-  })))
-  let t840 = @tactics.x_choose_then(@term_syntax.parse_term("(B1 : (Form) -> Bool)"))(fn(x837 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s838 = @tactics.mp_tac(x837)
-    fn(x839 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s838(x839)
-    }
-  })
+  let t848 = @tactics.repeat_tac(@tactics.disch_then(@tactics.conjuncts_then2((x842 : @kernel.Thm) => @tactics.assume_tac(x842), (x845 : @kernel.Thm) => @tactics.mp_tac(x845))))
+  let t840 = @tactics.x_choose_then(@term_syntax.parse_term("(B1 : (Form) -> Bool)"))((x837 : @kernel.Thm) => @tactics.mp_tac(x837))
   let t841 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(A1 : (Form) -> Bool)"))(t840))
   let t832 = @meson.asm_meson_tac(@list.List([thm_store.get("POSRESPROOF_CLAUSE"), @resolution.thm("clause"), @resolution.thm("QFREE_LITERAL")]))
   let t831 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_IMAGE"), @trivia.thm("o_THM")]))
@@ -1206,21 +846,11 @@ fn step_41() -> Unit raise {
   let t828 = @list.List([@simp.asm_rewrite_tac(@list.List([@fol.thm("termsubst"), @equal.gsym(@fol.thm("TERMSUBST_TERMSUBST")), @trivia.thm("o_THM")])), t827])
   let t823 = @tactics.match_mp_tac(@fol.thm("term_INDUCT"))
   let t829 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")])), t823), @tactics.conj_tac), t828), @tactics.all_tac])
-  let t822 = @tactics.subgoal_then(@term_syntax.parse_term("termsubst((k : (Num) -> Term)) == o(termsubst(o(termsubst(k), (j : (Num) -> Term))), termsubst(rename((B : (Form) -> Bool), FVS((A : (Form) -> Bool)))))"), fn(x819 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s820 = @tactics.mp_tac(x819)
-    fn(x821 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s820(x821)
-    }
-  })
+  let t822 = @tactics.subgoal_then(@term_syntax.parse_term("termsubst((k : (Num) -> Term)) == o(termsubst(o(termsubst(k), (j : (Num) -> Term))), termsubst(rename((B : (Form) -> Bool), FVS((A : (Form) -> Bool)))))"), (x819 : @kernel.Thm) => @tactics.mp_tac(x819))
   let t818 = @tactics.exists_tac(@term_syntax.parse_term("o(termsubst((k : (Num) -> Term)), (j : (Num) -> Term))"))
   let t817 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("IMAGE_o"))]))
   let t816 = @fol.expand_tac("C")
-  let t815 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k : (Num) -> Term)"))(fn(x812 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s813 = @tactics.subst1_tac(x812)
-    fn(x814 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s813(x814)
-    }
-  }))
+  let t815 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k : (Num) -> Term)"))((x812 : @kernel.Thm) => @tactics.subst1_tac(x812)))
   let t811 = @simp.rewrite_tac(@list.List([@resolution.thm("instance_of")]))
   let t833 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("instance_of((B' : (Form) -> Bool), (B : (Form) -> Bool))")), t811), t815), t816), t817), t818), t822), t829), t830), t831), t832)
   let t810 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1228,13 +858,8 @@ fn step_41() -> Unit raise {
   let t835 = @meson.asm_meson_tac(@list.List([@resolution.thm("IMAGE_FORMSUBST_CLAUSE"), thm_store.get("POSRESPROOF_CLAUSE")]))
   let t836 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("POSRESPROOF_CLAUSE")])), t835, t834, t833, @tactics.all_tac])
   let t809 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t808 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(j : (Num) -> Term)"))(fn(x807 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x804 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s805 = @tactics.assume_tac(x804)
-      fn(x806 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s805(x806)
-      }
-    })(@bool.conjunct1(x807))
+  let t808 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(j : (Num) -> Term)"))(fn(x807 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x804 : @kernel.Thm) => @tactics.assume_tac(x804))(@bool.conjunct1(x807))
   }))
   let t803 = @simp.gen_rewrite_tac(fn(x802 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x796 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -1249,17 +874,7 @@ fn step_41() -> Unit raise {
       }
     })(x802))
   }, @list.List([@class.thm("FUN_EQ_THM"), @trivia.thm("o_THM"), @trivia.thm("I_DEF"), @theorems.thm("BETA_THM")]))
-  let t795 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x789 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s790 = @tactics.mp_tac(x789)
-    fn(x791 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s790(x791)
-    }
-  }, fn(x792 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s793 = @tactics.assume_tac(x792)
-    fn(x794 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s793(x794)
-    }
-  }))
+  let t795 = @tactics.disch_then(@tactics.conjuncts_then2((x789 : @kernel.Thm) => @tactics.mp_tac(x789), (x792 : @kernel.Thm) => @tactics.assume_tac(x792)))
   let t788 = @simp.asm_rewrite_tac(@list.List([@unif.thm("renaming")]))
   let t787 = @list.List([@meson.asm_meson_tac(@list.List([@resolution.thm("FVS_CLAUSE_FINITE"), thm_store.get("POSRESPROOF_CLAUSE")])), @tactics.all_tac])
   let t785 = @term_syntax.parse_term("FVS((A : (Form) -> Bool))")
@@ -1271,19 +886,9 @@ fn step_41() -> Unit raise {
   let t781 = @term_syntax.parse_term("(A' : (Form) -> Bool)")
   let t782 = @term_syntax.parse_term("IMAGE(formsubst(rename((B : (Form) -> Bool), FVS((A : (Form) -> Bool)))), B)")
   let t783 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(A : (Form) -> Bool)"), t782, t781, t780, t779, t778]), @resolution.thm("LIFTING_LEMMA")))
-  let t776 = @tactics.repeat_tcl(@tactics.conjuncts_then)(fn(x773 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s774 = @tactics.assume_tac(x773)
-    fn(x775 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s774(x775)
-    }
-  })
+  let t776 = @tactics.repeat_tcl(@tactics.conjuncts_then)((x773 : @kernel.Thm) => @tactics.assume_tac(x773))
   let t777 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.x_choose_then(@term_syntax.parse_term("(B : (Form) -> Bool)"))(@tactics.strip_assume_tac), t776))
-  let t772 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.x_choose_then(@term_syntax.parse_term("(A : (Form) -> Bool)"))(@tactics.strip_assume_tac), fn(x769 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s770 = @tactics.mp_tac(x769)
-    fn(x771 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s770(x771)
-    }
-  }))
+  let t772 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.x_choose_then(@term_syntax.parse_term("(A : (Form) -> Bool)"))(@tactics.strip_assume_tac), (x769 : @kernel.Thm) => @tactics.mp_tac(x769)))
   let t766 = @term_syntax.parse_term("(B' : (Form) -> Bool)")
   let t767 = @term_syntax.parse_term("(A' : (Form) -> Bool)")
   let t768 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(p : Form)"), t767, t766]))
@@ -1293,30 +898,15 @@ fn step_41() -> Unit raise {
   let t761 = @meson.meson_tac(@list.List([@resolution.thm("INSTANCE_OF_EMPTY")]))
   let t760 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((b : Bool) → (c : Bool)) → ((a : Bool) → b) → a → c")))
   let t757 = @term_syntax.parse_term("({} : (Form) -> Bool)")
-  let t762 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x759 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x754 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s755 = @tactics.mp_tac(x754)
-      fn(x756 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s755(x756)
-      }
-    })(((x758 : @kernel.Thm) => @bool.spec(t757, x758))(x759))
+  let t762 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x759 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x754 : @kernel.Thm) => @tactics.mp_tac(x754))(((x758 : @kernel.Thm) => @bool.spec(t757, x758))(x759))
   }), t760), t761)])
-  let t753 = @tactics.subgoal_then(@term_syntax.parse_term("∀ cl0 : (Form) -> Bool, pposresproof({IMAGE(formsubst(v), cl) | v : (Num) -> Term, cl : (Form) -> Bool | IN(cl, (hyps : ((Form) -> Bool) -> Bool))}, cl0) → (∃ cl : (Form) -> Bool, posresproof(hyps, cl) && instance_of(cl0, cl))"), fn(x750 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s751 = @tactics.mp_tac(x750)
-    fn(x752 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s751(x752)
-    }
-  })
+  let t753 = @tactics.subgoal_then(@term_syntax.parse_term("∀ cl0 : (Form) -> Bool, pposresproof({IMAGE(formsubst(v), cl) | v : (Num) -> Term, cl : (Form) -> Bool | IN(cl, (hyps : ((Form) -> Bool) -> Bool))}, cl0) → (∃ cl : (Form) -> Bool, posresproof(hyps, cl) && instance_of(cl0, cl))"), (x750 : @kernel.Thm) => @tactics.mp_tac(x750))
   let t748 = @simp.asm_simp_tac(@list.List([@resolution.thm("IMAGE_FORMSUBST_CLAUSE")]))
   let t749 = @list.List([@tactics.then_tac(@simp.simp_tac(@list.List([@sets.thm("IN_ELIM_THM"), @theorems.thm("LEFT_IMP_EXISTS_THM")])), t748), @tactics.all_tac])
   let t745 = @drule.match_mp(@simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(thm_store.get("PPOSRESPROOF_REFUTATION_COMPLETE")))
-  let t747 = @tactics.disch_then(fn(x746 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x742 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s743 = @tactics.mp_tac(x742)
-      fn(x744 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s743(x744)
-      }
-    })(t745(x746))
+  let t747 = @tactics.disch_then(fn(x746 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x742 : @kernel.Thm) => @tactics.mp_tac(x742))(t745(x746))
   })
   let t740 = @meson.meson_tac(@list.List([]))
   let t739 = @simp.asm_simp_tac(@list.List([@resolution.thm("PHOLDS_INTERP_IMAGE")]))
@@ -1324,18 +914,13 @@ fn step_41() -> Unit raise {
   let t737 = @simp.rewrite_tac(@list.List([@fol_prop.thm("psatisfies")]))
   let t736 = @tactics.x_gen_tac(@term_syntax.parse_term("(d : (Form) -> Bool)"))
   let t735 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
-  let t734 = @tactics.first_x_assum(fn(x731 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t734 = @tactics.first_x_assum(fn(x731 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x731
     let t733 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((b : Bool) → (a : Bool)) → !a → !b")))
     @tactics.then_tac(@tactics.mp_tac(th), t733)
   })
   let t741 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol_prop.thm("psatisfiable")])), t734), t735), t736), t737), t738), t739), t740), @tactics.all_tac])
-  let t730 = @tactics.subgoal_then(@term_syntax.parse_term("!psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, {IMAGE(formsubst(v), cl) | v : (Num) -> Term, cl : (Form) -> Bool | IN(cl, (hyps : ((Form) -> Bool) -> Bool))})})"), fn(x727 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s728 = @tactics.mp_tac(x727)
-    fn(x729 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s728(x729)
-    }
-  })
+  let t730 = @tactics.subgoal_then(@term_syntax.parse_term("!psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, {IMAGE(formsubst(v), cl) | v : (Num) -> Term, cl : (Form) -> Bool | IN(cl, (hyps : ((Form) -> Bool) -> Bool))})})"), (x727 : @kernel.Thm) => @tactics.mp_tac(x727))
   let t725 = @meson.asm_meson_tac(@list.List([@resolution.thm("QFREE_INTERP")]))
   let t726 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE")])), t725), @tactics.all_tac])
   let t724 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1363,12 +948,7 @@ fn step_43() -> Unit raise {
   let t890 = @simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE"), @sets.thm("IN_UNION"), @sets.thm("IN_DIFF")]))
   let t889 = @fol.expand_tac("cl2'")
   let t888 = @list.List([@meson.asm_meson_tac(@list.List([@resolution.thm("clause"), @sets.thm("FINITE_IMAGE"), lemma, @sets.thm("FINITE_SUBSET")])), @tactics.all_tac])
-  let t887 = @tactics.disch_then(@tactics.repeat_tcl(@tactics.conjuncts_then)(fn(x884 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s885 = @tactics.assume_tac(x884)
-    fn(x886 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s885(x886)
-    }
-  }))
+  let t887 = @tactics.disch_then(@tactics.repeat_tcl(@tactics.conjuncts_then)((x884 : @kernel.Thm) => @tactics.assume_tac(x884)))
   let t883 = @tactics.repeat_tac(@tactics.gen_tac)
   let t882 = @simp.rewrite_tac(@list.List([@resolution.thm("clause"), @sets.thm("IMAGE_UNION"), @sets.thm("FINITE_UNION")]))
   let t881 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1397,28 +977,13 @@ fn step_46() -> Unit raise {
   let t914 = @meson.asm_meson_tac(@list.List([@sets.thm("IN_IMAGE"), @resolution.thm("clause"), @resolution.thm("QFREE_LITERAL"), @resolution.thm("PHOLDS_FORMSUBST")]))
   let t913 = @simp.asm_simp_tac(@list.List([@resolution.thm("PHOLDS_INTERP"), @resolution.thm("IMAGE_FORMSUBST_CLAUSE"), @sets.thm("FINITE_IMAGE"), thm_store.get("CLAUSE_FINITE"), @resolution.thm("PHOLDS_FORMSUBST"), @resolution.thm("QFREE_INTERP")]))
   let t912 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("LIFTING_FALSIFY#v1"), @resolution.thm("QFREE_INTERP")])), @tactics.all_tac])
-  let t911 = @tactics.subgoal_then(@term_syntax.parse_term("pholds(holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A)), formsubst((i : (Num) -> Term), interp((A : (Form) -> Bool))))"), fn(x908 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s909 = @tactics.mp_tac(x908)
-    fn(x910 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s909(x910)
-    }
-  })
-  let t907 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(i : (Num) -> Term)"))(fn(x904 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s905 = @tactics.subst1_tac(x904)
-    fn(x906 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s905(x906)
-    }
-  }))
+  let t911 = @tactics.subgoal_then(@term_syntax.parse_term("pholds(holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A)), formsubst((i : (Num) -> Term), interp((A : (Form) -> Bool))))"), (x908 : @kernel.Thm) => @tactics.mp_tac(x908))
+  let t907 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(i : (Num) -> Term)"))((x904 : @kernel.Thm) => @tactics.subst1_tac(x904)))
   let t901 = @simp.gen_rewrite_rule(fn(x900 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x900
   }, @list.List([@resolution.thm("instance_of")]))
-  let t903 = @tactics.first_x_assum(fn(x902 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x897 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s898 = @tactics.mp_tac(x897)
-      fn(x899 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s898(x899)
-      }
-    })(t901(x902))
+  let t903 = @tactics.first_x_assum(fn(x902 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x897 : @kernel.Thm) => @tactics.mp_tac(x897))(t901(x902))
   })
   let t915 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t903), t907), t911), t912), t913), t914)
   thm_store.set("LIFTING_FALSITY_CLAUSE#v1", @tactics.prove(@term_syntax.parse_term("clause((A : (Form) -> Bool)) && (∀ v : (Num) -> A, holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), v, interp(A))) && instance_of((A' : (Form) -> Bool), A) → pholds(holds(M, (w : (Num) -> A)), interp(A'))"), t915))
@@ -1432,7 +997,7 @@ fn step_47() -> Unit raise {
   let t1080 = @tactics.exists_tac(@term_syntax.parse_term("(B : (Form) -> Bool)"))
   let t1079 = @tactics.match_mp_tac(@bool.conjunct2(@bool.spec_all(thm_store.get("semresproof_RULES"))))
   let t1078 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1077 = @tactics.disch_then(fn(x1074 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1077 = @tactics.disch_then(fn(x1074 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th_1 = x1074
     let t1076 = @tactics.exists_tac(@kernel.rand(@kernel.concl(th_1)))
     @tactics.then_tac(@tactics.assume_tac(th_1), t1076)
@@ -1442,43 +1007,18 @@ fn step_47() -> Unit raise {
   let t1068 = @meson.asm_meson_tac(@list.List([thm_store.get("SEMRESPROOF_CLAUSE"), @resolution.thm("clause"), @sets.thm("FINITE_SUBSET"), @sets.thm("FINITE_IMAGE")]))
   let t1066 = @meson.meson_tac(@list.List([]))
   let t1067 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_IMAGE"), @sets.thm("IN_ELIM_THM")])), t1066), @tactics.all_tac])
-  let t1071 = @tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("{op_tilde_tilde((l : Form)) | IN(l, (B1 : (Form) -> Bool))} == IMAGE(op_tilde_tilde, B1)"), fn(x1063 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1064 = @tactics.subst1_tac(x1063)
-    fn(x1065 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1064(x1065)
-    }
-  }), t1067), t1068)
+  let t1071 = @tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("{op_tilde_tilde((l : Form)) | IN(l, (B1 : (Form) -> Bool))} == IMAGE(op_tilde_tilde, B1)"), (x1063 : @kernel.Thm) => @tactics.subst1_tac(x1063)), t1067), t1068)
   let t1072 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("SEMRESPROOF_CLAUSE"), @resolution.thm("clause"), @sets.thm("FINITE_SUBSET")])), t1071, t1070])
   let t1062 = @tactics.repeat_tac(@tactics.conj_tac)
   let t1061 = @simp.asm_rewrite_tac(@list.List([@sets.thm("FINITE_UNION")]))
   let t1073 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@unif.thm("ISMGU_MGU")), t1061), t1062), t1072), @tactics.all_tac])
   let t1060 = @simp.asm_rewrite_tac(@list.List([]))
   let t1056 = @term_syntax.parse_term("mgu(UNION((A1 : (Form) -> Bool), {op_tilde_tilde((l : Form)) | IN(l, (B1 : (Form) -> Bool))}))")
-  let t1059 = @tactics.disch_then(fn(x1058 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x1053 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s1054 = @tactics.mp_tac(x1053)
-      fn(x1055 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s1054(x1055)
-      }
-    })(((x1057 : @kernel.Thm) => @bool.spec(t1056, x1057))(x1058))
+  let t1059 = @tactics.disch_then(fn(x1058 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x1053 : @kernel.Thm) => @tactics.mp_tac(x1053))(((x1057 : @kernel.Thm) => @bool.spec(t1056, x1057))(x1058))
   })
-  let t1052 = @tactics.repeat_tac(@tactics.disch_then(@tactics.conjuncts_then2(fn(x1046 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1047 = @tactics.assume_tac(x1046)
-    fn(x1048 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1047(x1048)
-    }
-  }, fn(x1049 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1050 = @tactics.mp_tac(x1049)
-    fn(x1051 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1050(x1051)
-    }
-  })))
-  let t1044 = @tactics.x_choose_then(@term_syntax.parse_term("(B1 : (Form) -> Bool)"))(fn(x1041 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1042 = @tactics.mp_tac(x1041)
-    fn(x1043 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1042(x1043)
-    }
-  })
+  let t1052 = @tactics.repeat_tac(@tactics.disch_then(@tactics.conjuncts_then2((x1046 : @kernel.Thm) => @tactics.assume_tac(x1046), (x1049 : @kernel.Thm) => @tactics.mp_tac(x1049))))
+  let t1044 = @tactics.x_choose_then(@term_syntax.parse_term("(B1 : (Form) -> Bool)"))((x1041 : @kernel.Thm) => @tactics.mp_tac(x1041))
   let t1045 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(A1 : (Form) -> Bool)"))(t1044))
   let t1036 = @meson.asm_meson_tac(@list.List([thm_store.get("SEMRESPROOF_CLAUSE"), @resolution.thm("clause"), @resolution.thm("QFREE_LITERAL")]))
   let t1035 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_IMAGE"), @trivia.thm("o_THM")]))
@@ -1490,21 +1030,11 @@ fn step_47() -> Unit raise {
   let t1032 = @list.List([@simp.asm_rewrite_tac(@list.List([@fol.thm("termsubst"), @equal.gsym(@fol.thm("TERMSUBST_TERMSUBST")), @trivia.thm("o_THM")])), t1031])
   let t1027 = @tactics.match_mp_tac(@fol.thm("term_INDUCT"))
   let t1033 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")])), t1027), @tactics.conj_tac), t1032), @tactics.all_tac])
-  let t1026 = @tactics.subgoal_then(@term_syntax.parse_term("termsubst((k : (Num) -> Term)) == o(termsubst(o(termsubst(k), (j : (Num) -> Term))), termsubst(rename((B : (Form) -> Bool), FVS((A : (Form) -> Bool)))))"), fn(x1023 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1024 = @tactics.mp_tac(x1023)
-    fn(x1025 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1024(x1025)
-    }
-  })
+  let t1026 = @tactics.subgoal_then(@term_syntax.parse_term("termsubst((k : (Num) -> Term)) == o(termsubst(o(termsubst(k), (j : (Num) -> Term))), termsubst(rename((B : (Form) -> Bool), FVS((A : (Form) -> Bool)))))"), (x1023 : @kernel.Thm) => @tactics.mp_tac(x1023))
   let t1022 = @tactics.exists_tac(@term_syntax.parse_term("o(termsubst((k : (Num) -> Term)), (j : (Num) -> Term))"))
   let t1021 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("IMAGE_o"))]))
   let t1020 = @fol.expand_tac("C")
-  let t1019 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k : (Num) -> Term)"))(fn(x1016 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1017 = @tactics.subst1_tac(x1016)
-    fn(x1018 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1017(x1018)
-    }
-  }))
+  let t1019 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k : (Num) -> Term)"))((x1016 : @kernel.Thm) => @tactics.subst1_tac(x1016)))
   let t1015 = @simp.rewrite_tac(@list.List([@resolution.thm("instance_of")]))
   let t1037 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("instance_of((B' : (Form) -> Bool), (B : (Form) -> Bool))")), t1015), t1019), t1020), t1021), t1022), t1026), t1033), t1034), t1035), t1036)
   let t1014 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1512,13 +1042,8 @@ fn step_47() -> Unit raise {
   let t1039 = @meson.asm_meson_tac(@list.List([@resolution.thm("IMAGE_FORMSUBST_CLAUSE"), thm_store.get("SEMRESPROOF_CLAUSE")]))
   let t1040 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("SEMRESPROOF_CLAUSE")])), t1039, t1038, t1037, @tactics.all_tac])
   let t1013 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t1012 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(j : (Num) -> Term)"))(fn(x1011 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x1008 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s1009 = @tactics.assume_tac(x1008)
-      fn(x1010 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s1009(x1010)
-      }
-    })(@bool.conjunct1(x1011))
+  let t1012 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(j : (Num) -> Term)"))(fn(x1011 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x1008 : @kernel.Thm) => @tactics.assume_tac(x1008))(@bool.conjunct1(x1011))
   }))
   let t1007 = @simp.gen_rewrite_tac(fn(x1006 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x1000 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -1533,17 +1058,7 @@ fn step_47() -> Unit raise {
       }
     })(x1006))
   }, @list.List([@class.thm("FUN_EQ_THM"), @trivia.thm("o_THM"), @trivia.thm("I_DEF"), @theorems.thm("BETA_THM")]))
-  let t999 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x993 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s994 = @tactics.mp_tac(x993)
-    fn(x995 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s994(x995)
-    }
-  }, fn(x996 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s997 = @tactics.assume_tac(x996)
-    fn(x998 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s997(x998)
-    }
-  }))
+  let t999 = @tactics.disch_then(@tactics.conjuncts_then2((x993 : @kernel.Thm) => @tactics.mp_tac(x993), (x996 : @kernel.Thm) => @tactics.assume_tac(x996)))
   let t992 = @simp.asm_rewrite_tac(@list.List([@unif.thm("renaming")]))
   let t991 = @list.List([@meson.asm_meson_tac(@list.List([@resolution.thm("FVS_CLAUSE_FINITE"), thm_store.get("SEMRESPROOF_CLAUSE")])), @tactics.all_tac])
   let t989 = @term_syntax.parse_term("FVS((A : (Form) -> Bool))")
@@ -1555,19 +1070,9 @@ fn step_47() -> Unit raise {
   let t985 = @term_syntax.parse_term("(A' : (Form) -> Bool)")
   let t986 = @term_syntax.parse_term("IMAGE(formsubst(rename((B : (Form) -> Bool), FVS((A : (Form) -> Bool)))), B)")
   let t987 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(A : (Form) -> Bool)"), t986, t985, t984, t983, t982]), @resolution.thm("LIFTING_LEMMA")))
-  let t980 = @tactics.repeat_tcl(@tactics.conjuncts_then)(fn(x977 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s978 = @tactics.assume_tac(x977)
-    fn(x979 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s978(x979)
-    }
-  })
+  let t980 = @tactics.repeat_tcl(@tactics.conjuncts_then)((x977 : @kernel.Thm) => @tactics.assume_tac(x977))
   let t981 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.x_choose_then(@term_syntax.parse_term("(B : (Form) -> Bool)"))(@tactics.strip_assume_tac), t980))
-  let t976 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.x_choose_then(@term_syntax.parse_term("(A : (Form) -> Bool)"))(@tactics.strip_assume_tac), fn(x973 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s974 = @tactics.mp_tac(x973)
-    fn(x975 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s974(x975)
-    }
-  }))
+  let t976 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.x_choose_then(@term_syntax.parse_term("(A : (Form) -> Bool)"))(@tactics.strip_assume_tac), (x973 : @kernel.Thm) => @tactics.mp_tac(x973)))
   let t970 = @term_syntax.parse_term("(B' : (Form) -> Bool)")
   let t971 = @term_syntax.parse_term("(A' : (Form) -> Bool)")
   let t972 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(p : Form)"), t971, t970]))
@@ -1578,42 +1083,22 @@ fn step_47() -> Unit raise {
   let t964 = @meson.meson_tac(@list.List([@resolution.thm("INSTANCE_OF_EMPTY")]))
   let t963 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((b : Bool) → (c : Bool)) → ((a : Bool) → b) → a → c")))
   let t960 = @term_syntax.parse_term("({} : (Form) -> Bool)")
-  let t965 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x962 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x957 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s958 = @tactics.mp_tac(x957)
-      fn(x959 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s958(x959)
-      }
-    })(((x961 : @kernel.Thm) => @bool.spec(t960, x961))(x962))
+  let t965 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x962 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x957 : @kernel.Thm) => @tactics.mp_tac(x957))(((x961 : @kernel.Thm) => @bool.spec(t960, x961))(x962))
   }), t963), t964)])
-  let t956 = @tactics.subgoal_then(@term_syntax.parse_term("∀ cl0 : (Form) -> Bool, psemresproof(holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A)), (ghyps : ((Form) -> Bool) -> Bool), cl0) → (∃ cl : (Form) -> Bool, semresproof(M, (hyps : ((Form) -> Bool) -> Bool), cl) && instance_of(cl0, cl))"), fn(x953 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s954 = @tactics.mp_tac(x953)
-    fn(x955 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s954(x955)
-    }
-  })
+  let t956 = @tactics.subgoal_then(@term_syntax.parse_term("∀ cl0 : (Form) -> Bool, psemresproof(holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A)), (ghyps : ((Form) -> Bool) -> Bool), cl0) → (∃ cl : (Form) -> Bool, semresproof(M, (hyps : ((Form) -> Bool) -> Bool), cl) && instance_of(cl0, cl))"), (x953 : @kernel.Thm) => @tactics.mp_tac(x953))
   let t952 = @simp.abbrev_tac(@term_syntax.parse_term("(ghyps : ((Form) -> Bool) -> Bool) == {IMAGE(formsubst((v : (Num) -> Term)), (cl : (Form) -> Bool)) | IN(cl, (hyps : ((Form) -> Bool) -> Bool)) && (∀ x : Num, IN(v(x), herbase(functions(IMAGE(interp, hyps)))))}"))
   let t951 = @simp.abbrev_tac(@term_syntax.parse_term("(w : (Num) -> A) == select((x : (Num) -> A) => true)"))
   let t947 = @term_syntax.parse_term("holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), select((x : (Num) -> A) => true))")
-  let t950 = @tactics.disch_then(fn(x949 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x944 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s945 = @tactics.mp_tac(x944)
-      fn(x946 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s945(x946)
-      }
-    })(((x948 : @kernel.Thm) => @bool.spec(t947, x948))(x949))
+  let t950 = @tactics.disch_then(fn(x949 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x944 : @kernel.Thm) => @tactics.mp_tac(x944))(((x948 : @kernel.Thm) => @bool.spec(t947, x948))(x949))
   })
   let t942 = @simp.asm_simp_tac(@list.List([@resolution.thm("IMAGE_FORMSUBST_CLAUSE")]))
   let t943 = @list.List([@tactics.then_tac(@simp.simp_tac(@list.List([@sets.thm("IN_ELIM_THM"), @theorems.thm("LEFT_IMP_EXISTS_THM")])), t942), @tactics.all_tac])
   let t941 = @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_FORALL_IMP_THM")]))
   let t938 = @drule.match_mp(@simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(thm_store.get("PSEMRESPROOF_REFUTATION_COMPLETE")))
-  let t940 = @tactics.disch_then(fn(x939 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x935 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s936 = @tactics.mp_tac(x935)
-      fn(x937 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s936(x937)
-      }
-    })(t938(x939))
+  let t940 = @tactics.disch_then(fn(x939 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x935 : @kernel.Thm) => @tactics.mp_tac(x935))(t938(x939))
   })
   let t933 = @meson.meson_tac(@list.List([]))
   let t932 = @simp.asm_simp_tac(@list.List([@resolution.thm("PHOLDS_INTERP_IMAGE")]))
@@ -1621,18 +1106,13 @@ fn step_47() -> Unit raise {
   let t930 = @simp.rewrite_tac(@list.List([@fol_prop.thm("psatisfies")]))
   let t929 = @tactics.x_gen_tac(@term_syntax.parse_term("(d : (Form) -> Bool)"))
   let t928 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
-  let t927 = @tactics.first_x_assum(fn(x924 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t927 = @tactics.first_x_assum(fn(x924 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x924
     let t926 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((b : Bool) → (a : Bool)) → !a → !b")))
     @tactics.then_tac(@tactics.mp_tac(th), t926)
   })
   let t934 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol_prop.thm("psatisfiable")])), t927), t928), t929), t930), t931), t932), t933), @tactics.all_tac])
-  let t923 = @tactics.subgoal_then(@term_syntax.parse_term("!psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, {IMAGE(formsubst((v : (Num) -> Term)), (cl : (Form) -> Bool)) | IN(cl, (hyps : ((Form) -> Bool) -> Bool)) && (∀ x : Num, IN(v(x), herbase(functions(IMAGE(interp, hyps)))))})})"), fn(x920 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s921 = @tactics.mp_tac(x920)
-    fn(x922 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s921(x922)
-    }
-  })
+  let t923 = @tactics.subgoal_then(@term_syntax.parse_term("!psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, {IMAGE(formsubst((v : (Num) -> Term)), (cl : (Form) -> Bool)) | IN(cl, (hyps : ((Form) -> Bool) -> Bool)) && (∀ x : Num, IN(v(x), herbase(functions(IMAGE(interp, hyps)))))})})"), (x920 : @kernel.Thm) => @tactics.mp_tac(x920))
   let t918 = @meson.asm_meson_tac(@list.List([@resolution.thm("QFREE_INTERP")]))
   let t919 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE")])), t918), @tactics.all_tac])
   let t917 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1660,12 +1140,7 @@ fn step_49() -> Unit raise {
   let t1094 = @simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE"), @sets.thm("IN_UNION"), @sets.thm("IN_DIFF")]))
   let t1093 = @fol.expand_tac("cl2'")
   let t1092 = @list.List([@meson.asm_meson_tac(@list.List([@resolution.thm("clause"), @sets.thm("FINITE_IMAGE"), lemma, @sets.thm("FINITE_SUBSET")])), @tactics.all_tac])
-  let t1091 = @tactics.disch_then(@tactics.repeat_tcl(@tactics.conjuncts_then)(fn(x1088 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1089 = @tactics.assume_tac(x1088)
-    fn(x1090 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1089(x1090)
-    }
-  }))
+  let t1091 = @tactics.disch_then(@tactics.repeat_tcl(@tactics.conjuncts_then)((x1088 : @kernel.Thm) => @tactics.assume_tac(x1088)))
   let t1087 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1086 = @simp.rewrite_tac(@list.List([@resolution.thm("clause"), @sets.thm("IMAGE_UNION"), @sets.thm("FINITE_UNION")]))
   let t1085 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1706,12 +1181,7 @@ fn step_52() -> Unit raise {
   let t1112 = @term_syntax.parse_term("(w : (Num) -> A)")
   let t1113 = @tactics.spec_tac(@term_syntax.parse_term("(w : (Num) -> A)"), t1112)
   let t1117 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("valuation((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A))")), t1113), t1114), t1115), t1116), @tactics.all_tac])
-  let t1111 = @tactics.subgoal_then(@term_syntax.parse_term("pholds(holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A)), formsubst((i : (Num) -> Term), interp((A : (Form) -> Bool))))"), fn(x1108 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1109 = @tactics.mp_tac(x1108)
-    fn(x1110 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1109(x1110)
-    }
-  })
+  let t1111 = @tactics.subgoal_then(@term_syntax.parse_term("pholds(holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A)), formsubst((i : (Num) -> Term), interp((A : (Form) -> Bool))))"), (x1108 : @kernel.Thm) => @tactics.mp_tac(x1108))
   let t1120 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1111), t1117), t1118), t1119)
   thm_store.set("LIFTING_FALSITY_CLAUSE", @tactics.prove(@term_syntax.parse_term("clause((A : (Form) -> Bool)) && (A' : (Form) -> Bool) == IMAGE(formsubst((i : (Num) -> Term)), A) && (∀ v : (Num) -> A, valuation((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), v) → holds(M, v, interp(A))) && (∀ x : Num, ∀ f : Num, ∀ l : List[A], IN((f, LENGTH(l)), functions_term(i(x))) && ALL((a : A) => IN(a, Dom(M)), l) → IN(Fun(M, f, l), Dom(M))) → (∀ w : (Num) -> A, valuation(M, w) → pholds(holds(M, w), interp(A')))"), t1120))
 }
@@ -1724,7 +1194,7 @@ fn step_53() -> Unit raise {
   let t1126 = @simp.asm_rewrite_tac(@list.List([]))
   let t1125 = @list.List([@simp.rewrite_tac(@list.List([@fol.thm("functions"), @sets.thm("NOT_IN_EMPTY"), @sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM"), @sets.thm("IN_UNIONS")])), @tactics.all_tac])
   let t1124 = @simp.rewrite_tac(@list.List([@lists.thm("ITLIST"), @fol.thm("And_DEF"), @fol.thm("Or_DEF"), @fol.thm("Not_DEF"), @fol.thm("functions_form"), @sets.thm("set_of_list")]))
-  let t1123 = @tactics.subgoal_then(@term_syntax.parse_term("∀ l : List[Form], functions_form(ITLIST(op_bar_bar, l, False)) == functions(set_of_list(l))"), fn(x1121 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1123 = @tactics.subgoal_then(@term_syntax.parse_term("∀ l : List[Form], functions_form(ITLIST(op_bar_bar, l, False)) == functions(set_of_list(l))"), fn(x1121 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x1121
     @meson.meson_tac(@list.List([@sets.thm("SET_OF_LIST_OF_SET"), th]))
   })
@@ -1800,12 +1270,7 @@ fn step_58() -> Unit raise {
   let t1267 = @simp.rewrite_tac(@list.List([@fol.thm("IN_LIST_UNION"), @lists.thm("MEM_MAP"), @sets.thm("NOT_IN_EMPTY"), @equal.gsym(@lists.thm("EX_MEM"))]))
   let t1266 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("NOT_IN_EMPTY"), @sets.thm("IN_SING")]))
   let t1265 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("FUNCTIONS_TERM_NOCONSTANTS")])), @tactics.all_tac])
-  let t1264 = @tactics.subgoal_then(@term_syntax.parse_term("!(FVT((t : Term)) == {})"), fn(x1261 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1262 = @tactics.mp_tac(x1261)
-    fn(x1263 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1262(x1263)
-    }
-  })
+  let t1264 = @tactics.subgoal_then(@term_syntax.parse_term("!(FVT((t : Term)) == {})"), (x1261 : @kernel.Thm) => @tactics.mp_tac(x1261))
   let t1259 = @meson.asm_meson_tac(@list.List([]))
   let t1260 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @fol.thm("IN_LIST_UNION"), @lists.thm("MEM_MAP"), @sets.thm("NOT_IN_EMPTY"), @equal.gsym(@lists.thm("EX_MEM"))])), t1259), @tactics.all_tac])
   let t1258 = @simp.rewrite_tac(@list.List([@fol.thm("FVT")]))
@@ -1813,7 +1278,7 @@ fn step_58() -> Unit raise {
   let t1256 = @list.List([@meson.asm_meson_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("IN")])), @tactics.all_tac])
   let t1255 = @simp.asm_rewrite_tac(@list.List([]))
   let t1252 = @simp.rewrite_rule(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) → (b : Bool) → (c : Bool)) == (a && b → c)"))]))
-  let t1254 = @tactics.first_assum(fn(x1253 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1254 = @tactics.first_assum(fn(x1253 : @kernel.Thm) -> (@tactics.Tactic) raise {
     @tactics.match_mp_tac(t1252(x1253))
   })
   let t1251 = @simp.gen_rewrite_tac(fn(x1250 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -1822,13 +1287,8 @@ fn step_58() -> Unit raise {
   let t1249 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1248 = @simp.rewrite_tac(@list.List([]))
   let t1244 = @term_syntax.parse_term("functions_term((t : Term))")
-  let t1247 = @tactics.disch_then(fn(x1246 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x1241 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s1242 = @tactics.mp_tac(x1241)
-      fn(x1243 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s1242(x1243)
-      }
-    })(((x1245 : @kernel.Thm) => @bool.spec(t1244, x1245))(x1246))
+  let t1247 = @tactics.disch_then(fn(x1246 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x1241 : @kernel.Thm) => @tactics.mp_tac(x1241))(((x1245 : @kernel.Thm) => @bool.spec(t1244, x1245))(x1246))
   })
   let t1240 = @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_FORALL_IMP_THM")]))
   let t1239 = @simp.once_rewrite_tac(@list.List([@theorems.thm("SWAP_FORALL_THM")]))
@@ -1874,7 +1334,7 @@ fn step_58() -> Unit raise {
   let t1208 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.thm("functions_term"), @sets.thm("EMPTY_SUBSET"), @fol.thm("FVT")])), @class.cond_cases_tac), t1206), t1207), @tactics.all_tac])
   let t1205 = @tactics.match_mp_tac(@fol.thm("term_INDUCT"))
   let t1203 = @meson.asm_meson_tac(@list.List([@lists.thm("LENGTH")]))
-  let t1202 = @tactics.subgoal_then(@term_syntax.parse_term("!((tms : List[Term]) == NIL)"), fn(x1200 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1202 = @tactics.subgoal_then(@term_syntax.parse_term("!((tms : List[Term]) == NIL)"), fn(x1200 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x1200
     @meson.asm_meson_tac(@list.List([th, @lists.thm("list_CASES"), @lists.thm("MEM"), @lists.thm("LENGTH_EQ_NIL")]))
   })
@@ -1941,19 +1401,14 @@ fn step_59() -> Unit raise {
   let t1316 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.thm("FORMSUBST_FUNCTIONS_FORM")])), t1314), t1315), @tactics.all_tac])
   let t1313 = @tactics.exists_tac(@term_syntax.parse_term("functions_form(formsubst((j : (Num) -> Term), (p : Form)))"))
   let t1312 = @tactics.match_mp_tac(@sets.thm("SUBSET_TRANS"))
-  let t1311 = @tactics.subgoal_then(@term_syntax.parse_term("SUBSET(functions_term((j : (Num) -> Term)((x : Num))), (fns : ((Num, Num)) -> Bool))"), fn(x1309 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1311 = @tactics.subgoal_then(@term_syntax.parse_term("SUBSET(functions_term((j : (Num) -> Term)((x : Num))), (fns : ((Num, Num)) -> Bool))"), fn(x1309 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th_2 = x1309
     @meson.asm_meson_tac(@list.List([th_2, @sets.thm("SUBSET")]))
   })
   let t1308 = @tactics.match_mp_tac(thm_store.get("FUNCTIONS_TERM_NOCONSTANTS"))
   let t1306 = @meson.meson_tac(@list.List([]))
   let t1307 = @list.List([@tactics.all_tac, @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("NOT_IN_EMPTY"), @sets.thm("IN_SING")])), t1306)])
-  let t1305 = @tactics.subgoal_then(@term_syntax.parse_term("!(FVT((j : (Num) -> Term)((x : Num))) == {})"), fn(x1302 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1303 = @tactics.mp_tac(x1302)
-    fn(x1304 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1303(x1304)
-    }
-  })
+  let t1305 = @tactics.subgoal_then(@term_syntax.parse_term("!(FVT((j : (Num) -> Term)((x : Num))) == {})"), (x1302 : @kernel.Thm) => @tactics.mp_tac(x1302))
   let t1301 = @simp.asm_rewrite_tac(@list.List([]))
   let t1300 = @tactics.undisch_tac(@term_syntax.parse_term("!(FVT((j : (Num) -> Term)((x : Num))) == (if (∃ c : Num, IN((c, 0), (fns : ((Num, Num)) -> Bool))) { {} } else { {0} }))"))
   let t1298 = @meson.meson_tac(@list.List([]))
@@ -1963,17 +1418,12 @@ fn step_59() -> Unit raise {
   let t1295 = @simp.asm_rewrite_tac(@list.List([]))
   let t1293 = @meson.asm_meson_tac(@list.List([]))
   let t1292 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @class.thm("NOT_FORALL_THM"), @sets.thm("IN_ELIM_THM"), @fol.thm("FORMSUBST_FV")]))
-  let t1291 = @tactics.subgoal_then(@term_syntax.parse_term("!(FV(formsubst((j : (Num) -> Term), (p : Form))) == FV(formsubst((i : (Num) -> Term), (q : Form))))"), fn(x1289 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1291 = @tactics.subgoal_then(@term_syntax.parse_term("!(FV(formsubst((j : (Num) -> Term), (p : Form))) == FV(formsubst((i : (Num) -> Term), (q : Form))))"), fn(x1289 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th_1 = x1289
     @meson.asm_meson_tac(@list.List([th_1]))
   })
   let t1294 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(y : Num)"))(@tactics.strip_assume_tac)), t1291), t1292), t1293)])
-  let t1288 = @tactics.subgoal_then(@term_syntax.parse_term("∃ y : Num, IN(y, FVT((j : (Num) -> Term)((x : Num)))) && (∀ z : Num, !IN(y, FVT((i : (Num) -> Term)(z))))"), fn(x1285 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1286 = @tactics.mp_tac(x1285)
-    fn(x1287 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1286(x1287)
-    }
-  })
+  let t1288 = @tactics.subgoal_then(@term_syntax.parse_term("∃ y : Num, IN(y, FVT((j : (Num) -> Term)((x : Num)))) && (∀ z : Num, !IN(y, FVT((i : (Num) -> Term)(z))))"), (x1285 : @kernel.Thm) => @tactics.mp_tac(x1285))
   let t1283 = @meson.asm_meson_tac(@list.List([]))
   let t1282 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_UNION"), @sets.thm("IN_ELIM_THM")]))
   let t1281 = @tactics.x_gen_tac(@term_syntax.parse_term("(fn_ : (Num, Num))"))
@@ -1984,7 +1434,7 @@ fn step_59() -> Unit raise {
   let t1275 = @meson.asm_meson_tac(@list.List([@sets.thm("SUBSET")]))
   let t1276 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("IN_UNION"), @sets.thm("IN_ELIM_THM")])), t1275), @tactics.all_tac])
   let t1274 = @simp.rewrite_tac(@list.List([@fol.thm("FORMSUBST_FUNCTIONS_FORM")]))
-  let t1284 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.subgoal_then(@term_syntax.parse_term("SUBSET(functions_form(formsubst((i : (Num) -> Term), (q : Form))), (fns : ((Num, Num)) -> Bool)) && !SUBSET(functions_form(formsubst((j : (Num) -> Term), (p : Form))), fns)"), fn(x1272 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1284 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.subgoal_then(@term_syntax.parse_term("SUBSET(functions_form(formsubst((i : (Num) -> Term), (q : Form))), (fns : ((Num, Num)) -> Bool)) && !SUBSET(functions_form(formsubst((j : (Num) -> Term), (p : Form))), fns)"), fn(x1272 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x1272
     @meson.asm_meson_tac(@list.List([th]))
   }), t1274), @tactics.conj_tac), t1276), t1277), t1278), t1279), t1280), t1281), @tactics.strip_tac), t1282), t1283), @tactics.all_tac])
@@ -2005,54 +1455,14 @@ fn step_60() -> Unit raise {
   let t1749 = @tactics.exists_tac(@term_syntax.parse_term("UNIONS({functions_form((f : Form)) | IN(f, (c : (Form) -> Bool))})"))
   let t1748 = @simp.rewrite_tac(@list.List([@sets.thm("IN_UNIONS"), @fol.thm("functions"), @sets.thm("IN_ELIM_THM")]))
   let t1754 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_simp_tac(@list.List([thm_store.get("FUNCTIONS_IMAGE_INTERP"), thm_store.get("CLAUSE_FINITE")])), t1748), t1749), @tactics.conj_tac), t1751), t1752), t1753), @tactics.all_tac])
-  let t1747 = @tactics.disch_then(@tactics.disj_cases_then2(fn(x1741 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1742 = @tactics.assume_tac(x1741)
-    fn(x1743 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1742(x1743)
-    }
-  }, fn(x1744 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1745 = @tactics.mp_tac(x1744)
-    fn(x1746 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1745(x1746)
-    }
-  }))
+  let t1747 = @tactics.disch_then(@tactics.disj_cases_then2((x1741 : @kernel.Thm) => @tactics.assume_tac(x1741), (x1744 : @kernel.Thm) => @tactics.mp_tac(x1744)))
   let t1740 = @simp.rewrite_tac(@list.List([@sets.thm("IN_UNION"), @sets.thm("IN_ELIM_THM")]))
   let t1739 = @simp.rewrite_tac(@list.List([@fol.thm("FORMSUBST_FUNCTIONS_FORM")]))
   let t1738 = @tactics.undisch_tac(@term_syntax.parse_term("IN((fn_ : (Num, Num)), functions_form(formsubst((vv : (Num) -> Term), (s : Form))))"))
-  let t1736 = @tactics.conjuncts_then2(fn(x1730 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1731 = @tactics.subst_all_tac(x1730)
-    fn(x1732 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1731(x1732)
-    }
-  }, fn(x1733 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1734 = @tactics.assume_tac(x1733)
-    fn(x1735 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1734(x1735)
-    }
-  })
+  let t1736 = @tactics.conjuncts_then2((x1730 : @kernel.Thm) => @tactics.subst_all_tac(x1730), (x1733 : @kernel.Thm) => @tactics.assume_tac(x1733))
   let t1737 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(s : Form)"))(t1736))
-  let t1729 = @tactics.disch_then(@tactics.choose_then(@tactics.conjuncts_then2(fn(x1723 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1724 = @tactics.mp_tac(x1723)
-    fn(x1725 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1724(x1725)
-    }
-  }, fn(x1726 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1727 = @tactics.subst_all_tac(x1726)
-    fn(x1728 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1727(x1728)
-    }
-  })))
-  let t1722 = @tactics.disch_then(@tactics.choose_then(@tactics.conjuncts_then2(fn(x1716 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1717 = @tactics.mp_tac(x1716)
-    fn(x1718 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1717(x1718)
-    }
-  }, fn(x1719 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1720 = @tactics.assume_tac(x1719)
-    fn(x1721 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1720(x1721)
-    }
-  })))
+  let t1729 = @tactics.disch_then(@tactics.choose_then(@tactics.conjuncts_then2((x1723 : @kernel.Thm) => @tactics.mp_tac(x1723), (x1726 : @kernel.Thm) => @tactics.subst_all_tac(x1726))))
+  let t1722 = @tactics.disch_then(@tactics.choose_then(@tactics.conjuncts_then2((x1716 : @kernel.Thm) => @tactics.mp_tac(x1716), (x1719 : @kernel.Thm) => @tactics.assume_tac(x1719))))
   let t1715 = @simp.rewrite_tac(@list.List([@sets.thm("IN_UNIONS"), @sets.thm("IN_ELIM_THM"), @sets.thm("IN_IMAGE")]))
   let t1714 = @simp.gen_rewrite_tac(fn(x1713 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x1707 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -2068,49 +1478,14 @@ fn step_60() -> Unit raise {
     })(x1713))
   }, @list.List([@fol.thm("functions")]))
   let t1706 = @tactics.undisch_tac(@term_syntax.parse_term("IN((fn_ : (Num, Num)), functions(IMAGE(formsubst((vv : (Num) -> Term)), (c : (Form) -> Bool))))"))
-  let t1705 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.strip_assume_tac, fn(x1702 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1703 = @tactics.subst_all_tac(x1702)
-    fn(x1704 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1703(x1704)
-    }
-  }))
-  let t1701 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(c : (Form) -> Bool)"))(fn(x1698 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1699 = @tactics.mp_tac(x1698)
-    fn(x1700 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1699(x1700)
-    }
-  }))
-  let t1697 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(vv : (Num) -> Term)"))(fn(x1694 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1695 = @tactics.mp_tac(x1694)
-    fn(x1696 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1695(x1696)
-    }
-  }))
+  let t1705 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.strip_assume_tac, (x1702 : @kernel.Thm) => @tactics.subst_all_tac(x1702)))
+  let t1701 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(c : (Form) -> Bool)"))((x1698 : @kernel.Thm) => @tactics.mp_tac(x1698)))
+  let t1697 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(vv : (Num) -> Term)"))((x1694 : @kernel.Thm) => @tactics.mp_tac(x1694)))
   let t1693 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM"), @sets.thm("IN_IMAGE")]))
   let t1692 = @fol.expand_tac("ghyps")
-  let t1690 = @tactics.conjuncts_then2(fn(x1684 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1685 = @tactics.mp_tac(x1684)
-    fn(x1686 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1685(x1686)
-    }
-  }, fn(x1687 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1688 = @tactics.subst_all_tac(x1687)
-    fn(x1689 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1688(x1689)
-    }
-  })
+  let t1690 = @tactics.conjuncts_then2((x1684 : @kernel.Thm) => @tactics.mp_tac(x1684), (x1687 : @kernel.Thm) => @tactics.subst_all_tac(x1687))
   let t1691 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(cl : (Form) -> Bool)"))(t1690))
-  let t1683 = @tactics.disch_then(@tactics.choose_then(@tactics.conjuncts_then2(fn(x1677 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1678 = @tactics.mp_tac(x1677)
-    fn(x1679 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1678(x1679)
-    }
-  }, fn(x1680 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1681 = @tactics.assume_tac(x1680)
-    fn(x1682 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1681(x1682)
-    }
-  })))
+  let t1683 = @tactics.disch_then(@tactics.choose_then(@tactics.conjuncts_then2((x1677 : @kernel.Thm) => @tactics.mp_tac(x1677), (x1680 : @kernel.Thm) => @tactics.assume_tac(x1680))))
   let t1676 = @tactics.x_gen_tac(@term_syntax.parse_term("(fn_ : (Num, Num))"))
   let t1675 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("IN_UNIONS"), @sets.thm("IN_ELIM_THM")]))
   let t1673 = @simp.asm_simp_tac(@list.List([@sets.thm("FINITE_IMAGE"), thm_store.get("CLAUSE_FINITE")]))
@@ -2119,12 +1494,7 @@ fn step_60() -> Unit raise {
   let t1670 = @fol.expand_tac("ghyps")
   let t1669 = @simp.asm_simp_tac(@list.List([thm_store.get("CLAUSE_FINITE")]))
   let t1674 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(thm_store.get("FUNCTIONS_IMAGE_INTERP")), t1669), t1670), t1671), t1672), t1673), @tactics.all_tac])
-  let t1668 = @tactics.subgoal_then(@term_syntax.parse_term("functions(IMAGE(interp, (ghyps : ((Form) -> Bool) -> Bool))) == UNIONS({functions((p : (Form) -> Bool)) | IN(p, ghyps)})"), fn(x1665 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1666 = @tactics.subst1_tac(x1665)
-    fn(x1667 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1666(x1667)
-    }
-  })
+  let t1668 = @tactics.subgoal_then(@term_syntax.parse_term("functions(IMAGE(interp, (ghyps : ((Form) -> Bool) -> Bool))) == UNIONS({functions((p : (Form) -> Bool)) | IN(p, ghyps)})"), (x1665 : @kernel.Thm) => @tactics.subst1_tac(x1665))
   let t1664 = @simp.asm_rewrite_tac(@list.List([]))
   let t1663 = @tactics.exists_tac(@term_syntax.parse_term("functions(IMAGE(interp, (ghyps : ((Form) -> Bool) -> Bool)))"))
   let t1662 = @tactics.match_mp_tac(@sets.thm("SUBSET_TRANS"))
@@ -2135,26 +1505,11 @@ fn step_60() -> Unit raise {
   let t1657 = @tactics.match_mp_tac(@sets.thm("SUBSET_TRANS"))
   let t1656 = @simp.asm_rewrite_tac(@list.List([]))
   let t1654 = @term_syntax.parse_term("(r : Form)")
-  let t1655 = @tactics.map_every(fn(x1651 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1652 = @tactics.exists_tac(x1651)
-    fn(x1653 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1652(x1653)
-    }
-  }, @list.List([@term_syntax.parse_term("(ii : (Num) -> Term)"), t1654]))
+  let t1655 = @tactics.map_every((x1651 : @kernel.Term) => @tactics.exists_tac(x1651), @list.List([@term_syntax.parse_term("(ii : (Num) -> Term)"), t1654]))
   let t1650 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(r : Form)"))(@tactics.strip_assume_tac))
-  let t1649 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x1643 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1644 = @tactics.mp_tac(x1643)
-    fn(x1645 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1644(x1645)
-    }
-  }, @tactics.x_choose_then(@term_syntax.parse_term("(ii : (Num) -> Term)"))(fn(x1646 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1647 = @tactics.mp_tac(x1646)
-    fn(x1648 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1647(x1648)
-    }
-  })))
+  let t1649 = @tactics.disch_then(@tactics.conjuncts_then2((x1643 : @kernel.Thm) => @tactics.mp_tac(x1643), @tactics.x_choose_then(@term_syntax.parse_term("(ii : (Num) -> Term)"))((x1646 : @kernel.Thm) => @tactics.mp_tac(x1646))))
   let t1642 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1641 = @tactics.disch_then(fn(x1639 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
+  let t1641 = @tactics.disch_then(fn(x1639 : @kernel.Thm) -> (@tactics.Tactic) {
     let th_3 = x1639
     @tactics.then_tac(@tactics.disch_tac, @tactics.mp_tac(th_3))
   })
@@ -2168,12 +1523,7 @@ fn step_60() -> Unit raise {
   let t1631 = @tactics.spec_tac(@term_syntax.parse_term("resolve((p : Form), (A' : (Form) -> Bool), (B' : (Form) -> Bool))"), t1630)
   let t1628 = @simp.asm_rewrite_tac(@list.List([]))
   let t1629 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@bool.conjunct2(@bool.spec_all(thm_store.get("psemresproof_RULES")))), t1628), @tactics.all_tac])
-  let t1627 = @tactics.subgoal_then(@term_syntax.parse_term("psemresproof(holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A)), (ghyps : ((Form) -> Bool) -> Bool), resolve((p : Form), (A' : (Form) -> Bool), (B' : (Form) -> Bool)))"), fn(x1624 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1625 = @tactics.mp_tac(x1624)
-    fn(x1626 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1625(x1626)
-    }
-  })
+  let t1627 = @tactics.subgoal_then(@term_syntax.parse_term("psemresproof(holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A)), (ghyps : ((Form) -> Bool) -> Bool), resolve((p : Form), (A' : (Form) -> Bool), (B' : (Form) -> Bool)))"), (x1624 : @kernel.Thm) => @tactics.mp_tac(x1624))
   let t1622 = @meson.asm_meson_tac(@list.List([]))
   let t1623 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.thm("functions"), @sets.thm("SUBSET"), @sets.thm("IN_UNIONS"), @sets.thm("IN_ELIM_THM")])), t1622), @tactics.all_tac])
   let t1621 = @tactics.exists_tac(@term_syntax.parse_term("functions(resolve((p : Form), (A' : (Form) -> Bool), (B' : (Form) -> Bool)))"))
@@ -2183,20 +1533,10 @@ fn step_60() -> Unit raise {
   let t1616 = @simp.rewrite_tac(@list.List([@resolution.thm("resolve"), @sets.thm("IN_UNION"), @sets.thm("IN_DELETE")]))
   let t1619 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("IN(formsubst((i : (Num) -> Term), (q : Form)), resolve((p : Form), (A' : (Form) -> Bool), (B' : (Form) -> Bool)))")), t1616), t1617), t1618)])
   let t1615 = @list.List([@meson.asm_meson_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_IMAGE")])), @tactics.all_tac])
-  let t1614 = @tactics.subgoal_then(@term_syntax.parse_term("IN(formsubst((i : (Num) -> Term), (q : Form)), resolve((p : Form), (A' : (Form) -> Bool), (B' : (Form) -> Bool)))"), fn(x1611 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1612 = @tactics.assume_tac(x1611)
-    fn(x1613 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1612(x1613)
-    }
-  })
+  let t1614 = @tactics.subgoal_then(@term_syntax.parse_term("IN(formsubst((i : (Num) -> Term), (q : Form)), resolve((p : Form), (A' : (Form) -> Bool), (B' : (Form) -> Bool)))"), (x1611 : @kernel.Thm) => @tactics.assume_tac(x1611))
   let t1636 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(q : Form)")), @tactics.disch_tac), t1614), t1615), @tactics.conj_tac), t1619), t1620), t1621), @tactics.conj_tac), t1623), t1627), t1629), t1631), t1632), t1633), t1634), t1635), @tactics.all_tac])
-  let t1610 = @tactics.subgoal_then(@term_syntax.parse_term("∀ p : Form, IN(p, (D : (Form) -> Bool)) → SUBSET(functions_form(formsubst((i : (Num) -> Term), p)), functions(IMAGE(interp, (ghyps : ((Form) -> Bool) -> Bool)))) && (∃ v : (Num) -> Term, ∃ q : Form, (∀ x : Num, IN(v(x), herbase(functions(IMAGE(interp, (hyps : ((Form) -> Bool) -> Bool)))))) && formsubst(i, p) == formsubst(v, q))"), fn(x1607 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1608 = @tactics.mp_tac(x1607)
-    fn(x1609 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1608(x1609)
-    }
-  })
-  let t1606 = @tactics.subgoal_then(@term_syntax.parse_term("∀ p : Form, IN(p, (D : (Form) -> Bool)) → (∃ v : (Num) -> Term, ∃ q : Form, (∀ x : Num, IN(v(x), herbase(functions(IMAGE(interp, (hyps : ((Form) -> Bool) -> Bool)))))) && SUBSET(functions_form(q), functions(IMAGE(interp, hyps))) && formsubst((i : (Num) -> Term), p) == formsubst(v, q))"), fn(x1604 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1610 = @tactics.subgoal_then(@term_syntax.parse_term("∀ p : Form, IN(p, (D : (Form) -> Bool)) → SUBSET(functions_form(formsubst((i : (Num) -> Term), p)), functions(IMAGE(interp, (ghyps : ((Form) -> Bool) -> Bool)))) && (∃ v : (Num) -> Term, ∃ q : Form, (∀ x : Num, IN(v(x), herbase(functions(IMAGE(interp, (hyps : ((Form) -> Bool) -> Bool)))))) && formsubst(i, p) == formsubst(v, q))"), (x1607 : @kernel.Thm) => @tactics.mp_tac(x1607))
+  let t1606 = @tactics.subgoal_then(@term_syntax.parse_term("∀ p : Form, IN(p, (D : (Form) -> Bool)) → (∃ v : (Num) -> Term, ∃ q : Form, (∀ x : Num, IN(v(x), herbase(functions(IMAGE(interp, (hyps : ((Form) -> Bool) -> Bool)))))) && SUBSET(functions_form(q), functions(IMAGE(interp, hyps))) && formsubst((i : (Num) -> Term), p) == formsubst(v, q))"), fn(x1604 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th_2 = x1604
     @meson.asm_meson_tac(@list.List([th_2, thm_store.get("HERBASE_LEMMA")]))
   })
@@ -2205,21 +1545,11 @@ fn step_60() -> Unit raise {
   let t1600 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1599 = @simp.simp_tac(@list.List([]))
   let t1603 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@fol.expand_tac("i'"), t1599), t1600), @class.cond_cases_tac), t1601), t1602)])
-  let t1598 = @tactics.subgoal_then(@term_syntax.parse_term("∀ p : Form, ∀ x : Num, IN(p, (D : (Form) -> Bool)) && IN(x, FV(p)) → IN((i : (Num) -> Term)(x), herbase(functions(IMAGE(interp, (hyps : ((Form) -> Bool) -> Bool)))))"), fn(x1595 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1596 = @tactics.mp_tac(x1595)
-    fn(x1597 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1596(x1597)
-    }
-  })
+  let t1598 = @tactics.subgoal_then(@term_syntax.parse_term("∀ p : Form, ∀ x : Num, IN(p, (D : (Form) -> Bool)) && IN(x, FV(p)) → IN((i : (Num) -> Term)(x), herbase(functions(IMAGE(interp, (hyps : ((Form) -> Bool) -> Bool)))))"), (x1595 : @kernel.Thm) => @tactics.mp_tac(x1595))
   let t1593 = @meson.meson_tac(@list.List([@fol.thm("FORMSUBST_VALUATION")]))
   let t1592 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_IMAGE")]))
   let t1594 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t1592), t1593)])
-  let t1591 = @tactics.subgoal_then(@term_syntax.parse_term("∀ p : Form, ∀ x : Num, IN(p, (D : (Form) -> Bool)) && IN(x, FV(p)) → (i' : (Num) -> Term)(x) == (i : (Num) -> Term)(x)"), fn(x1588 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1589 = @tactics.mp_tac(x1588)
-    fn(x1590 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1589(x1590)
-    }
-  })
+  let t1591 = @tactics.subgoal_then(@term_syntax.parse_term("∀ p : Form, ∀ x : Num, IN(p, (D : (Form) -> Bool)) && IN(x, FV(p)) → (i' : (Num) -> Term)(x) == (i : (Num) -> Term)(x)"), (x1588 : @kernel.Thm) => @tactics.mp_tac(x1588))
   let t1586 = @simp.rewrite_tac(@list.List([@herbrand.thm("HERBASE_NONEMPTY")]))
   let t1585 = @tactics.conv_tac(@class.select_conv)
   let t1584 = @simp.asm_rewrite_tac(@list.List([]))
@@ -2244,8 +1574,8 @@ fn step_60() -> Unit raise {
   let t1560 = @simp.gen_rewrite_rule(fn(x1559 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x1559
   }, @list.List([@fol.thm("interpretation")]))
-  let t1564 = @tactics.first_assum(fn(x1563 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x1561 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1564 = @tactics.first_assum(fn(x1563 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    (fn(x1561 : @kernel.Thm) -> (@tactics.Tactic) raise {
       @tactics.match_mp_tac(t1560(x1561))
     })(t1562(x1563))
   })
@@ -2253,33 +1583,18 @@ fn step_60() -> Unit raise {
   let t1557 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("SEMRESPROOF2_CLAUSE")])), @tactics.all_tac])
   let t1566 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), @tactics.conj_tac), t1557), t1558), t1564), t1565)
   let t1554 = @term_syntax.parse_term("(k1 : (Num) -> Term)")
-  let t1555 = @tactics.map_every(fn(x1551 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1552 = @tactics.exists_tac(x1551)
-    fn(x1553 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1552(x1553)
-    }
-  }, @list.List([@term_syntax.parse_term("(B : (Form) -> Bool)"), t1554]))
+  let t1555 = @tactics.map_every((x1551 : @kernel.Term) => @tactics.exists_tac(x1551), @list.List([@term_syntax.parse_term("(B : (Form) -> Bool)"), t1554]))
   let t1550 = @term_syntax.parse_term("(k2 : (Num) -> Term)")
-  let t1556 = @list.List([@tactics.map_every(fn(x1547 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1548 = @tactics.exists_tac(x1547)
-    fn(x1549 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1548(x1549)
-    }
-  }, @list.List([@term_syntax.parse_term("(A : (Form) -> Bool)"), t1550])), t1555])
+  let t1556 = @list.List([@tactics.map_every((x1547 : @kernel.Term) => @tactics.exists_tac(x1547), @list.List([@term_syntax.parse_term("(A : (Form) -> Bool)"), t1550])), t1555])
   let t1546 = @tactics.match_mp_tac(@bool.gen_all(thm_store.get("LIFTING_FALSITY_CLAUSE")))
   let t1544 = @term_syntax.parse_term("(w : (Num) -> A)")
   let t1545 = @tactics.spec_tac(@term_syntax.parse_term("(w : (Num) -> A)"), t1544)
   let t1543 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((d : Bool) → (a : Bool) → (b : Bool)) && ((e : Bool) → a → (c : Bool)) → a → !b || !c → !d || !e")))
   let t1542 = @tactics.undisch_tac(@term_syntax.parse_term("valuation((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A))"))
   let t1541 = @tactics.map_every(@fol.expand_tac, @list.List(["A'", "B'"]))
-  let t1540 = @tactics.first_assum(fn(x1539 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x1537 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-      (fn(x1532 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-        let s1533 = @tactics.undisch_tac(x1532)
-        fn(x1534 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-          s1533(x1534)
-        }
-      })(((x1536 : @kernel.Term) => @lib.check(fn(x1535 : @kernel.Term) -> Bool {
+  let t1540 = @tactics.first_assum(fn(x1539 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    (fn(x1537 : @kernel.Term) -> (@tactics.Tactic) raise {
+      ((x1532 : @kernel.Term) => @tactics.undisch_tac(x1532))(((x1536 : @kernel.Term) => @lib.check(fn(x1535 : @kernel.Term) -> Bool {
         @basics.is_disj(x1535)
       }, x1536))(x1537))
     })((fn(x1538 : @kernel.Thm) -> @kernel.Term {
@@ -2290,7 +1605,7 @@ fn step_60() -> Unit raise {
   let t1530 = @tactics.exists_tac(@term_syntax.parse_term("(B : (Form) -> Bool)"))
   let t1574 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@bool.conjunct2(@bool.spec_all(thm_store.get("semresproof2_RULES")))), t1530), t1531), t1540), t1541), t1542), t1543), @tactics.conj_tac), @tactics.disch_tac), t1545), t1546), t1556), t1566), t1568), t1570), t1571), t1572), t1573), @tactics.all_tac])
   let t1529 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1528 = @tactics.disch_then(fn(x1525 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1528 = @tactics.disch_then(fn(x1525 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th_1 = x1525
     let t1527 = @tactics.exists_tac(@kernel.rand(@kernel.concl(th_1)))
     @tactics.then_tac(@tactics.assume_tac(th_1), t1527)
@@ -2300,43 +1615,18 @@ fn step_60() -> Unit raise {
   let t1519 = @meson.asm_meson_tac(@list.List([thm_store.get("SEMRESPROOF2_CLAUSE"), @resolution.thm("clause"), @sets.thm("FINITE_SUBSET"), @sets.thm("FINITE_IMAGE")]))
   let t1517 = @meson.meson_tac(@list.List([]))
   let t1518 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_IMAGE"), @sets.thm("IN_ELIM_THM")])), t1517), @tactics.all_tac])
-  let t1522 = @tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("{op_tilde_tilde((l : Form)) | IN(l, (B1 : (Form) -> Bool))} == IMAGE(op_tilde_tilde, B1)"), fn(x1514 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1515 = @tactics.subst1_tac(x1514)
-    fn(x1516 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1515(x1516)
-    }
-  }), t1518), t1519)
+  let t1522 = @tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("{op_tilde_tilde((l : Form)) | IN(l, (B1 : (Form) -> Bool))} == IMAGE(op_tilde_tilde, B1)"), (x1514 : @kernel.Thm) => @tactics.subst1_tac(x1514)), t1518), t1519)
   let t1523 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("SEMRESPROOF2_CLAUSE"), @resolution.thm("clause"), @sets.thm("FINITE_SUBSET")])), t1522, t1521])
   let t1513 = @tactics.repeat_tac(@tactics.conj_tac)
   let t1512 = @simp.asm_rewrite_tac(@list.List([@sets.thm("FINITE_UNION")]))
   let t1524 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@unif.thm("ISMGU_MGU")), t1512), t1513), t1523), @tactics.all_tac])
   let t1511 = @simp.asm_rewrite_tac(@list.List([]))
   let t1507 = @term_syntax.parse_term("mgu(UNION((A1 : (Form) -> Bool), {op_tilde_tilde((l : Form)) | IN(l, (B1 : (Form) -> Bool))}))")
-  let t1510 = @tactics.disch_then(fn(x1509 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x1504 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s1505 = @tactics.mp_tac(x1504)
-      fn(x1506 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s1505(x1506)
-      }
-    })(((x1508 : @kernel.Thm) => @bool.spec(t1507, x1508))(x1509))
+  let t1510 = @tactics.disch_then(fn(x1509 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x1504 : @kernel.Thm) => @tactics.mp_tac(x1504))(((x1508 : @kernel.Thm) => @bool.spec(t1507, x1508))(x1509))
   })
-  let t1503 = @tactics.repeat_tac(@tactics.disch_then(@tactics.conjuncts_then2(fn(x1497 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1498 = @tactics.assume_tac(x1497)
-    fn(x1499 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1498(x1499)
-    }
-  }, fn(x1500 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1501 = @tactics.mp_tac(x1500)
-    fn(x1502 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1501(x1502)
-    }
-  })))
-  let t1495 = @tactics.x_choose_then(@term_syntax.parse_term("(B1 : (Form) -> Bool)"))(fn(x1492 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1493 = @tactics.mp_tac(x1492)
-    fn(x1494 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1493(x1494)
-    }
-  })
+  let t1503 = @tactics.repeat_tac(@tactics.disch_then(@tactics.conjuncts_then2((x1497 : @kernel.Thm) => @tactics.assume_tac(x1497), (x1500 : @kernel.Thm) => @tactics.mp_tac(x1500))))
+  let t1495 = @tactics.x_choose_then(@term_syntax.parse_term("(B1 : (Form) -> Bool)"))((x1492 : @kernel.Thm) => @tactics.mp_tac(x1492))
   let t1496 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(A1 : (Form) -> Bool)"))(t1495))
   let t1486 = @meson.asm_meson_tac(@list.List([thm_store.get("SEMRESPROOF2_CLAUSE"), @resolution.thm("clause"), @resolution.thm("QFREE_LITERAL")]))
   let t1485 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_IMAGE"), @trivia.thm("o_THM")]))
@@ -2348,42 +1638,22 @@ fn step_60() -> Unit raise {
   let t1482 = @list.List([@simp.asm_rewrite_tac(@list.List([@fol.thm("termsubst"), @equal.gsym(@fol.thm("TERMSUBST_TERMSUBST")), @trivia.thm("o_THM")])), t1481])
   let t1477 = @tactics.match_mp_tac(@fol.thm("term_INDUCT"))
   let t1483 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")])), t1477), @tactics.conj_tac), t1482), @tactics.all_tac])
-  let t1476 = @tactics.subgoal_then(@term_syntax.parse_term("termsubst((k : (Num) -> Term)) == o(termsubst(o(termsubst(k), (j : (Num) -> Term))), termsubst(rename((B : (Form) -> Bool), FVS((A : (Form) -> Bool)))))"), fn(x1473 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1474 = @tactics.mp_tac(x1473)
-    fn(x1475 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1474(x1475)
-    }
-  })
+  let t1476 = @tactics.subgoal_then(@term_syntax.parse_term("termsubst((k : (Num) -> Term)) == o(termsubst(o(termsubst(k), (j : (Num) -> Term))), termsubst(rename((B : (Form) -> Bool), FVS((A : (Form) -> Bool)))))"), (x1473 : @kernel.Thm) => @tactics.mp_tac(x1473))
   let t1472 = @tactics.exists_tac(@term_syntax.parse_term("o(termsubst((k : (Num) -> Term)), (j : (Num) -> Term))"))
   let t1471 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("IMAGE_o"))]))
   let t1470 = @fol.expand_tac("C")
-  let t1469 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k : (Num) -> Term)"))(fn(x1466 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1467 = @tactics.subst1_tac(x1466)
-    fn(x1468 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1467(x1468)
-    }
-  }))
+  let t1469 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k : (Num) -> Term)"))((x1466 : @kernel.Thm) => @tactics.subst1_tac(x1466)))
   let t1465 = @simp.rewrite_tac(@list.List([@resolution.thm("instance_of")]))
   let t1464 = @list.List([@meson.asm_meson_tac(@list.List([@resolution.thm("instance_of")])), @tactics.all_tac])
-  let t1487 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("instance_of((B' : (Form) -> Bool), (B : (Form) -> Bool))"), fn(x1461 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1462 = @tactics.mp_tac(x1461)
-    fn(x1463 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1462(x1463)
-    }
-  }), t1464), t1465), t1469), t1470), t1471), t1472), t1476), t1483), t1484), t1485), t1486)
+  let t1487 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("instance_of((B' : (Form) -> Bool), (B : (Form) -> Bool))"), (x1461 : @kernel.Thm) => @tactics.mp_tac(x1461)), t1464), t1465), t1469), t1470), t1471), t1472), t1476), t1483), t1484), t1485), t1486)
   let t1488 = @meson.asm_meson_tac(@list.List([@resolution.thm("instance_of")]))
   let t1460 = @simp.asm_rewrite_tac(@list.List([]))
   let t1489 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@sets.thm("INTER_COMM")])), t1460)
   let t1490 = @meson.asm_meson_tac(@list.List([@resolution.thm("IMAGE_FORMSUBST_CLAUSE"), thm_store.get("SEMRESPROOF2_CLAUSE")]))
   let t1491 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("SEMRESPROOF2_CLAUSE")])), t1490, t1489, t1488, t1487, @tactics.all_tac])
   let t1459 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t1458 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(j : (Num) -> Term)"))(fn(x1457 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x1454 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s1455 = @tactics.assume_tac(x1454)
-      fn(x1456 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s1455(x1456)
-      }
-    })(@bool.conjunct1(x1457))
+  let t1458 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(j : (Num) -> Term)"))(fn(x1457 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x1454 : @kernel.Thm) => @tactics.assume_tac(x1454))(@bool.conjunct1(x1457))
   }))
   let t1453 = @simp.gen_rewrite_tac(fn(x1452 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x1446 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -2398,17 +1668,7 @@ fn step_60() -> Unit raise {
       }
     })(x1452))
   }, @list.List([@class.thm("FUN_EQ_THM"), @trivia.thm("o_THM"), @trivia.thm("I_DEF"), @theorems.thm("BETA_THM")]))
-  let t1445 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x1439 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1440 = @tactics.mp_tac(x1439)
-    fn(x1441 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1440(x1441)
-    }
-  }, fn(x1442 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1443 = @tactics.assume_tac(x1442)
-    fn(x1444 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1443(x1444)
-    }
-  }))
+  let t1445 = @tactics.disch_then(@tactics.conjuncts_then2((x1439 : @kernel.Thm) => @tactics.mp_tac(x1439), (x1442 : @kernel.Thm) => @tactics.assume_tac(x1442)))
   let t1438 = @simp.asm_rewrite_tac(@list.List([@unif.thm("renaming")]))
   let t1437 = @list.List([@meson.asm_meson_tac(@list.List([@resolution.thm("FVS_CLAUSE_FINITE"), thm_store.get("SEMRESPROOF2_CLAUSE")])), @tactics.all_tac])
   let t1435 = @term_syntax.parse_term("FVS((A : (Form) -> Bool))")
@@ -2421,72 +1681,17 @@ fn step_60() -> Unit raise {
   let t1432 = @term_syntax.parse_term("IMAGE(formsubst(rename((B : (Form) -> Bool), FVS((A : (Form) -> Bool)))), B)")
   let t1433 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(A : (Form) -> Bool)"), t1432, t1431, t1430, t1429, t1428]), @resolution.thm("LIFTING_LEMMA")))
   let t1427 = @list.List([@simp.asm_simp_tac(@list.List([thm_store.get("psemresproof_RULES")])), @tactics.all_tac])
-  let t1426 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k2 : (Num) -> Term)"))(fn(x1425 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1426 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k2 : (Num) -> Term)"))(fn(x1425 : @kernel.Thm) -> (@tactics.Tactic) raise {
     @tactics.strip_assume_tac(@equal.gsym(x1425))
   }))
-  let t1424 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x1418 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1419 = @tactics.assume_tac(x1418)
-    fn(x1420 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1419(x1420)
-    }
-  }, fn(x1421 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1422 = @tactics.mp_tac(x1421)
-    fn(x1423 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1422(x1423)
-    }
-  }))
-  let t1417 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k1 : (Num) -> Term)"))(fn(x1416 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1424 = @tactics.disch_then(@tactics.conjuncts_then2((x1418 : @kernel.Thm) => @tactics.assume_tac(x1418), (x1421 : @kernel.Thm) => @tactics.mp_tac(x1421)))
+  let t1417 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(k1 : (Num) -> Term)"))(fn(x1416 : @kernel.Thm) -> (@tactics.Tactic) raise {
     @tactics.strip_assume_tac(@equal.gsym(x1416))
   }))
-  let t1415 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x1409 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1410 = @tactics.assume_tac(x1409)
-    fn(x1411 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1410(x1411)
-    }
-  }, fn(x1412 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1413 = @tactics.mp_tac(x1412)
-    fn(x1414 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1413(x1414)
-    }
-  }))
-  let t1408 = @tactics.disch_then(@tactics.repeat_tcl(@tactics.conjuncts_then)(fn(x1405 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1406 = @tactics.assume_tac(x1405)
-    fn(x1407 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1406(x1407)
-    }
-  }))
-  let t1404 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.conjuncts_then2(fn(x1395 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1396 = @tactics.assume_tac(x1395)
-    fn(x1397 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1396(x1397)
-    }
-  }, @tactics.x_choose_then(@term_syntax.parse_term("(B : (Form) -> Bool)"))(fn(x1398 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1399 = @tactics.mp_tac(x1398)
-    fn(x1400 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1399(x1400)
-    }
-  })), fn(x1401 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1402 = @tactics.mp_tac(x1401)
-    fn(x1403 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1402(x1403)
-    }
-  }))
-  let t1394 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.conjuncts_then2(fn(x1385 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1386 = @tactics.assume_tac(x1385)
-    fn(x1387 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1386(x1387)
-    }
-  }, @tactics.x_choose_then(@term_syntax.parse_term("(A : (Form) -> Bool)"))(fn(x1388 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1389 = @tactics.mp_tac(x1388)
-    fn(x1390 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1389(x1390)
-    }
-  })), fn(x1391 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1392 = @tactics.mp_tac(x1391)
-    fn(x1393 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1392(x1393)
-    }
-  }))
+  let t1415 = @tactics.disch_then(@tactics.conjuncts_then2((x1409 : @kernel.Thm) => @tactics.assume_tac(x1409), (x1412 : @kernel.Thm) => @tactics.mp_tac(x1412)))
+  let t1408 = @tactics.disch_then(@tactics.repeat_tcl(@tactics.conjuncts_then)((x1405 : @kernel.Thm) => @tactics.assume_tac(x1405)))
+  let t1404 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.conjuncts_then2((x1395 : @kernel.Thm) => @tactics.assume_tac(x1395), @tactics.x_choose_then(@term_syntax.parse_term("(B : (Form) -> Bool)"))((x1398 : @kernel.Thm) => @tactics.mp_tac(x1398))), (x1401 : @kernel.Thm) => @tactics.mp_tac(x1401)))
+  let t1394 = @tactics.disch_then(@tactics.conjuncts_then2(@tactics.conjuncts_then2((x1385 : @kernel.Thm) => @tactics.assume_tac(x1385), @tactics.x_choose_then(@term_syntax.parse_term("(A : (Form) -> Bool)"))((x1388 : @kernel.Thm) => @tactics.mp_tac(x1388))), (x1391 : @kernel.Thm) => @tactics.mp_tac(x1391)))
   let t1382 = @term_syntax.parse_term("(B' : (Form) -> Bool)")
   let t1383 = @term_syntax.parse_term("(A' : (Form) -> Bool)")
   let t1384 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(p : Form)"), t1383, t1382]))
@@ -2499,46 +1704,26 @@ fn step_60() -> Unit raise {
   let t1374 = @meson.meson_tac(@list.List([@resolution.thm("INSTANCE_OF_EMPTY"), @resolution.thm("instance_of")]))
   let t1373 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((b : Bool) → (c : Bool)) → ((a : Bool) → b) → a → c")))
   let t1370 = @term_syntax.parse_term("({} : (Form) -> Bool)")
-  let t1375 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x1372 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x1367 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s1368 = @tactics.mp_tac(x1367)
-      fn(x1369 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s1368(x1369)
-      }
-    })(((x1371 : @kernel.Thm) => @bool.spec(t1370, x1371))(x1372))
+  let t1375 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x1372 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x1367 : @kernel.Thm) => @tactics.mp_tac(x1367))(((x1371 : @kernel.Thm) => @bool.spec(t1370, x1371))(x1372))
   }), t1373), t1374)])
-  let t1366 = @tactics.subgoal_then(@term_syntax.parse_term("∀ cl0 : (Form) -> Bool, psemresproof(holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A)), (ghyps : ((Form) -> Bool) -> Bool), cl0) → (∃ cl : (Form) -> Bool, semresproof2(M, (hyps : ((Form) -> Bool) -> Bool), cl) && (∃ i : (Num) -> Term, (∀ x : Num, IN(i(x), herbase(functions(IMAGE(interp, hyps))))) && cl0 == IMAGE(formsubst(i), cl)))"), fn(x1363 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1364 = @tactics.mp_tac(x1363)
-    fn(x1365 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1364(x1365)
-    }
-  })
+  let t1366 = @tactics.subgoal_then(@term_syntax.parse_term("∀ cl0 : (Form) -> Bool, psemresproof(holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A)), (ghyps : ((Form) -> Bool) -> Bool), cl0) → (∃ cl : (Form) -> Bool, semresproof2(M, (hyps : ((Form) -> Bool) -> Bool), cl) && (∃ i : (Num) -> Term, (∀ x : Num, IN(i(x), herbase(functions(IMAGE(interp, hyps))))) && cl0 == IMAGE(formsubst(i), cl)))"), (x1363 : @kernel.Thm) => @tactics.mp_tac(x1363))
   let t1362 = @simp.abbrev_tac(@term_syntax.parse_term("(ghyps : ((Form) -> Bool) -> Bool) == {IMAGE(formsubst((v : (Num) -> Term)), (cl : (Form) -> Bool)) | IN(cl, (hyps : ((Form) -> Bool) -> Bool)) && (∀ x : Num, IN(v(x), herbase(functions(IMAGE(interp, hyps)))))}"))
   let t1358 = @term_syntax.parse_term("holds((M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool)), (w : (Num) -> A))")
-  let t1361 = @tactics.disch_then(fn(x1360 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x1355 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s1356 = @tactics.mp_tac(x1355)
-      fn(x1357 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s1356(x1357)
-      }
-    })(((x1359 : @kernel.Thm) => @bool.spec(t1358, x1359))(x1360))
+  let t1361 = @tactics.disch_then(fn(x1360 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x1355 : @kernel.Thm) => @tactics.mp_tac(x1355))(((x1359 : @kernel.Thm) => @bool.spec(t1358, x1359))(x1360))
   })
   let t1352 = @drule.match_mp(@logic_canon.thm("VALUATION_EXISTS"))
   let t1350 = @term_syntax.parse_term("(w : (Num) -> A)")
-  let t1354 = @tactics.first_assum(fn(x1353 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1354 = @tactics.first_assum(fn(x1353 : @kernel.Thm) -> (@tactics.Tactic) raise {
     ((x1351 : @kernel.Thm) => @tactics.x_choose_tac(t1350, x1351))(t1352(x1353))
   })
   let t1348 = @simp.asm_simp_tac(@list.List([@resolution.thm("IMAGE_FORMSUBST_CLAUSE")]))
   let t1349 = @list.List([@tactics.then_tac(@simp.simp_tac(@list.List([@sets.thm("IN_ELIM_THM"), @theorems.thm("LEFT_IMP_EXISTS_THM")])), t1348), @tactics.all_tac])
   let t1347 = @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_FORALL_IMP_THM")]))
   let t1344 = @drule.match_mp(@simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(thm_store.get("PSEMRESPROOF_REFUTATION_COMPLETE")))
-  let t1346 = @tactics.disch_then(fn(x1345 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x1341 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s1342 = @tactics.mp_tac(x1341)
-      fn(x1343 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s1342(x1343)
-      }
-    })(t1344(x1345))
+  let t1346 = @tactics.disch_then(fn(x1345 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x1341 : @kernel.Thm) => @tactics.mp_tac(x1341))(t1344(x1345))
   })
   let t1339 = @meson.meson_tac(@list.List([]))
   let t1338 = @simp.asm_simp_tac(@list.List([@resolution.thm("PHOLDS_INTERP_IMAGE")]))
@@ -2546,18 +1731,13 @@ fn step_60() -> Unit raise {
   let t1336 = @simp.rewrite_tac(@list.List([@fol_prop.thm("psatisfies")]))
   let t1335 = @tactics.x_gen_tac(@term_syntax.parse_term("(d : (Form) -> Bool)"))
   let t1334 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
-  let t1333 = @tactics.first_x_assum(fn(x1330 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t1333 = @tactics.first_x_assum(fn(x1330 : @kernel.Thm) -> (@tactics.Tactic) raise {
     let th = x1330
     let t1332 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((b : Bool) → (a : Bool)) → !a → !b")))
     @tactics.then_tac(@tactics.mp_tac(th), t1332)
   })
   let t1340 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol_prop.thm("psatisfiable")])), t1333), t1334), t1335), t1336), t1337), t1338), t1339), @tactics.all_tac])
-  let t1329 = @tactics.subgoal_then(@term_syntax.parse_term("!psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, {IMAGE(formsubst((v : (Num) -> Term)), (cl : (Form) -> Bool)) | IN(cl, (hyps : ((Form) -> Bool) -> Bool)) && (∀ x : Num, IN(v(x), herbase(functions(IMAGE(interp, hyps)))))})})"), fn(x1326 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s1327 = @tactics.mp_tac(x1326)
-    fn(x1328 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s1327(x1328)
-    }
-  })
+  let t1329 = @tactics.subgoal_then(@term_syntax.parse_term("!psatisfiable({interp((cl : (Form) -> Bool)) | IN(cl, {IMAGE(formsubst((v : (Num) -> Term)), (cl : (Form) -> Bool)) | IN(cl, (hyps : ((Form) -> Bool) -> Bool)) && (∀ x : Num, IN(v(x), herbase(functions(IMAGE(interp, hyps)))))})})"), (x1326 : @kernel.Thm) => @tactics.mp_tac(x1326))
   let t1324 = @meson.asm_meson_tac(@list.List([@resolution.thm("QFREE_INTERP")]))
   let t1325 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE")])), t1324), @tactics.all_tac])
   let t1323 = @simp.asm_rewrite_tac(@list.List([]))

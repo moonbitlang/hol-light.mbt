@@ -154,13 +154,8 @@ fn step_13() -> Unit raise {
 fn step_14() -> Unit raise {
   let t69 = @meson.meson_tac(@list.List([@grouptheory.thm("GROUP_ISOMORPHISMS_IMP_ISOMORPHISM"), @grouptheory.thm("isomorphic_group")]))
   let t66 = @drule.match_mp(thm_store.get("GROUP_ISOMORPHISMS_MONTGOMERY_WEIERSTRASS_GROUP"))
-  let t68 = @tactics.disch_then(fn(x67 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x63 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s64 = @tactics.mp_tac(x63)
-      fn(x65 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s64(x65)
-      }
-    })(t66(x67))
+  let t68 = @tactics.disch_then(fn(x67 : @kernel.Thm) -> (@tactics.Tactic) raise {
+    ((x63 : @kernel.Thm) => @tactics.mp_tac(x63))(t66(x67))
   })
   let t70 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t68), t69)
   thm_store.set("ISOMORPHIC_MONTGOMERY_WEIERSTRASS_GROUP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) → isomorphic_group(montgomery_group((f, a, b)), weierstrass_group(wcurve_of_mcurve((f, a, b))))"), t70))

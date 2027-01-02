@@ -261,7 +261,7 @@ fn step_39() -> Unit raise {
 /// EXPAND_COORDS_TAC
 fn step_40() -> Unit raise {
   let complex2_ty = @term_syntax.parse_type("(Real, Real)")
-  expand_coords_tac_c.set(fn(x22 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  expand_coords_tac_c.set(fn(x22 : @tactics.Goal) -> @tactics.Goalstate raise {
     let (asl, w) = x22
     let fvs = @lib.filter(fn(x23 : @kernel.Term) -> Bool {
       let v = x23
@@ -274,7 +274,7 @@ fn step_40() -> Unit raise {
         s27(x28)
       }
     }, @list.List([@pair.thm("FORALL_PAIR_THM"), @pair.thm("EXISTS_PAIR_THM")]))
-    @tactics.then_tac(@tactics.then_tac(@tactics.map_every(fn(x24 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
+    @tactics.then_tac(@tactics.then_tac(@tactics.map_every(fn(x24 : @kernel.Term) -> (@tactics.Tactic) {
       let v_1 = x24
       @tactics.spec_tac(v_1, v_1)
     }, fvs), t29), t30)((asl, w))
@@ -321,7 +321,7 @@ pub fn geom_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// CENTROID
 fn step_43() -> Unit raise {
   let t36 = @tactics.then_tac(geom_tac, @tactics.conv_tac(@complex_real.grobner_real_arith))
-  thm_store.set("CENTROID", @lib.time(fn(x35 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("CENTROID", @lib.time(fn(x35 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x35.0, x35.1)
   }, (@term_syntax.parse_term("is_midpoint((d : (Real, Real)), ((b : (Real, Real)), (c : (Real, Real)))) && is_midpoint((e : (Real, Real)), ((a : (Real, Real)), c)) && is_midpoint((f : (Real, Real)), (a, b)) && is_intersection((m : (Real, Real)), (b, e), (a, d)) → collinear(c, f, m)"), t36)))
 }
@@ -330,7 +330,7 @@ fn step_43() -> Unit raise {
 /// GAUSS
 fn step_44() -> Unit raise {
   let t38 = @tactics.then_tac(geom_tac, @tactics.conv_tac(@complex_real.grobner_real_arith))
-  thm_store.set("GAUSS", @lib.time(fn(x37 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("GAUSS", @lib.time(fn(x37 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x37.0, x37.1)
   }, (@term_syntax.parse_term("collinear((x : (Real, Real)), (a0 : (Real, Real)), (a3 : (Real, Real))) && collinear(x, (a1 : (Real, Real)), (a2 : (Real, Real))) && collinear((y : (Real, Real)), a2, a3) && collinear(y, a1, a0) && is_midpoint((m1 : (Real, Real)), (a1, a3)) && is_midpoint((m2 : (Real, Real)), (a0, a2)) && is_midpoint((m3 : (Real, Real)), (x, y)) → collinear(m1, m2, m3)"), t38)))
 }

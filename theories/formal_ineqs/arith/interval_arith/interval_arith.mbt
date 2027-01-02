@@ -75,7 +75,7 @@ fn step_10() -> Unit raise {
 fn step_11() -> Unit raise {
   let t3 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("interval_arith")])), @calc_rat.real_arith_tac)
   let t4 = (@term_syntax.parse_term("((a : Real) <= (lo : Real) && (hi : Real) <= (b : Real)) && interval_arith((x : Real), (lo, hi)) → interval_arith(x, (a, b))"), t3)
-  thm_store.set("APPROX_INTERVAL", @bool.gen_all((fn(x2 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("APPROX_INTERVAL", @bool.gen_all((fn(x2 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x2.0, x2.1)
   })(t4)))
 }
@@ -85,7 +85,7 @@ fn step_11() -> Unit raise {
 fn step_12() -> Unit raise {
   let t6 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("interval_arith")])), @calc_rat.real_arith_tac)
   let t7 = (@term_syntax.parse_term("interval_arith((x : Real), ((a : Real), (b : Real))) → interval_arith(-x, (-b, -a))"), t6)
-  thm_store.set("INTERVAL_NEG", @bool.gen_all((fn(x5 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("INTERVAL_NEG", @bool.gen_all((fn(x5 : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
     @tactics.prove(x5.0, x5.1)
   })(t7)))
 }
