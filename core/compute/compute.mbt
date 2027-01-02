@@ -18,13 +18,11 @@ pub fn thm_list(name : String) -> @list.List[@kernel.Thm] {
 ///|
 /// `with_flag`
 fn[TA, TB, TC] with_flag(
-  x1 : (Ref[TB], TB),
-  x2 : (TC) -> TA raise,
-  x3 : TC,
+  flag_val : (Ref[TB], TB),
+  f : (TC) -> TA raise,
+  x : TC,
 ) -> TA raise {
-  let (flag, b) = x1
-  let f = x2
-  let x = x3
+  let (flag, b) = flag_val
   let fval = flag.val
   flag.val = b
   defer {
@@ -35,8 +33,7 @@ fn[TA, TB, TC] with_flag(
 
 ///|
 /// `RIGHT_BETA`
-fn right_beta(x4 : @kernel.Thm) -> @kernel.Thm raise {
-  let th = x4
+fn right_beta(th : @kernel.Thm) -> @kernel.Thm raise {
   @kernel.trans(th, @equal.beta_conv(@equal.rhs(@kernel.concl(th)))) catch {
     _ => raise Failure("RIGHT_BETA")
   }
@@ -44,8 +41,7 @@ fn right_beta(x4 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `RIGHT_ETA`
-fn right_eta(x5 : @kernel.Thm) -> @kernel.Thm raise {
-  let thm = x5
+fn right_eta(thm : @kernel.Thm) -> @kernel.Thm raise {
   @kernel.trans(thm, @class.eta_conv(@equal.rhs(@kernel.concl(thm)))) catch {
     _ => raise Failure("RIGHT_ETA")
   }
@@ -54,39 +50,34 @@ fn right_eta(x5 : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// `MK_comb`
 fn mk_comb(
-  x6 : @kernel.Thm,
+  th : @kernel.Thm,
 ) -> (
   @kernel.Thm,
   @kernel.Thm,
   (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
 ) raise {
-  let th = x6
   let (rator, rand) = @kernel.dest_comb(@equal.rhs(@kernel.concl(th)))
   let mka : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
-    x7 : @kernel.Thm,
-  ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
-    let th1 = x7
-    fn(x8 : @kernel.Thm) -> @kernel.Thm raise {
-      let th2 = x8
+    th1 : @kernel.Thm,
+  ) -> (@kernel.Thm) -> @kernel.Thm raise {
+    fn(th2 : @kernel.Thm) -> @kernel.Thm raise {
       @kernel.trans(th, @kernel.mk_comb_rule(th1, th2))
     }
   }
-  let t9 = @kernel.refl(rand)
-  (@kernel.refl(rator), t9, mka)
+  let rand_th = @kernel.refl(rand)
+  (@kernel.refl(rator), rand_th, mka)
 }
 
 ///|
 /// `MK_abs`
 fn mk_abs(
-  x10 : @kernel.Thm,
+  th : @kernel.Thm,
 ) -> (@kernel.Term, @kernel.Thm, (@kernel.Thm) -> @kernel.Thm raise) raise {
-  let th = x10
   let (bvar, body) = @kernel.dest_abs(@equal.rhs(@kernel.concl(th)))
   (
     bvar,
     @kernel.refl(body),
-    fn(x11 : @kernel.Thm) -> @kernel.Thm raise {
-      let th1 = x11
+    fn(th1 : @kernel.Thm) -> @kernel.Thm raise {
       @kernel.trans(th, @kernel.abs_rule(bvar, th1))
     },
   )
@@ -94,15 +85,14 @@ fn mk_abs(
 
 ///|
 /// `BODY_CONJUNCTS`
-fn body_conjuncts(x12 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
-  let th = x12
+fn body_conjuncts(th : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   if @basics.is_forall(@kernel.concl(th)) {
     body_conjuncts(@bool.spec_all(th))
   } else if @basics.is_conj(@kernel.concl(th)) {
-    let t13 = body_conjuncts(@bool.conjunct2(th))
-    body_conjuncts(@bool.conjunct1(th)).concat(t13)
+    let rhs = body_conjuncts(@bool.conjunct2(th))
+    body_conjuncts(@bool.conjunct1(th)).concat(rhs)
   } else {
-    @list.List([th])
+    @list.singleton(th)
   }
 }
 
@@ -170,15 +160,13 @@ fn beta_thm(th : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `evaluate`
-fn[TA] evaluate(x19 : TA) -> TA {
-  let th = x19
+fn[TA] evaluate(th : TA) -> TA {
   th
 }
 
 ///|
 /// `try_eta`
-fn try_eta(x20 : @kernel.Thm) -> @kernel.Thm {
-  let thm = x20
+fn try_eta(thm : @kernel.Thm) -> @kernel.Thm {
   right_eta(thm) catch {
     _ => thm
   }
@@ -193,7 +181,7 @@ fn[T] push_in_stk(
 ) -> (@kernel.Thm, CbvStack) raise {
   let (th, stk) = state
   let (tha, thb, mka) = mk_comb(th)
-  (tha, Stack::Zrator((mka, { th: thb, ft: f(arg) }), stk))
+  (tha, Stack::Zrator((mka, { th: thb, ft: f(arg), }), stk))
 }
 
 ///|
@@ -209,11 +197,11 @@ fn[T] push_skip_stk(
     tha,
     Stack::Zrand(
       (
-        fn(x27 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
-          fn(x28 : @kernel.Thm) -> @kernel.Thm raise { mka(x28)(x27) }
+        fn(th1 : @kernel.Thm) -> (@kernel.Thm) -> @kernel.Thm raise {
+          fn(th2 : @kernel.Thm) -> @kernel.Thm raise { mka(th2)(th1) }
         },
         true,
-        { th: thb, ft: f(arg) },
+        { th: thb, ft: f(arg), },
       ),
       stk,
     ),
@@ -230,7 +218,7 @@ fn push_lam_in_stk(
   (
     thb,
     Stack::Zabs(
-      fn(x31 : @kernel.Thm) -> @kernel.Thm raise { try_eta(mkl(x31)) },
+      fn(th1 : @kernel.Thm) -> @kernel.Thm raise { try_eta(mkl(th1)) },
       stk,
     ),
   )
@@ -238,20 +226,19 @@ fn push_lam_in_stk(
 
 ///|
 /// `FUNIFY`
-fn funify(x32 : @kernel.Thm) -> @kernel.Thm raise {
-  let thm = x32
+fn funify(thm : @kernel.Thm) -> @kernel.Thm raise {
   try {
     let x = @kernel.rand(@equal.lhs(@kernel.concl(thm)))
-    let t33 = @kernel.abs_rule(x, thm)
+    let abs_th = @kernel.abs_rule(x, thm)
     @equal.conv_rule(
       @equal.rator_conv(
         @equal.rand_conv(
           @equal.changed_conv(
-            @simp.pure_rewrite_conv(@list.List([@class.thm("ETA_AX")])),
+            @simp.pure_rewrite_conv(@list.singleton(@class.thm("ETA_AX"))),
           ),
         ),
       ),
-      t33,
+      abs_th,
     )
   } catch {
     _ => raise Failure("FUNIFY")
@@ -260,14 +247,13 @@ fn funify(x32 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `UNFUNIFY`
-fn unfunify(x34 : @kernel.Thm) -> @kernel.Thm raise {
-  let thm = x34
+fn unfunify(thm : @kernel.Thm) -> @kernel.Thm raise {
   try {
     let (lhs, rhs) = @kernel.dest_eq(@kernel.concl(thm))
-    let t35 = @kernel.dest_abs(rhs).0
-    let x = @kernel.variant(@kernel.frees(lhs), t35)
-    let t36 = @equal.ap_thm(thm, x)
-    @equal.conv_rule(@equal.rand_conv(@equal.beta_conv), t36)
+    let bvar = @kernel.dest_abs(rhs).0
+    let x = @kernel.variant(@kernel.frees(lhs), bvar)
+    let app_th = @equal.ap_thm(thm, x)
+    @equal.conv_rule(@equal.rand_conv(@equal.beta_conv), app_th)
   } catch {
     _ => raise Failure("UNFUNIFY")
   }
@@ -276,13 +262,10 @@ fn unfunify(x34 : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// `repeat_on_conj`
 fn repeat_on_conj(
-  x37 : (@kernel.Thm) -> @kernel.Thm raise,
-  x38 : @kernel.Thm,
+  f : (@kernel.Thm) -> @kernel.Thm raise,
+  thm : @kernel.Thm,
 ) -> @kernel.Thm raise {
-  let f = x37
-  let thm = x38
-  fn iter(x39 : @kernel.Thm) -> @kernel.Thm {
-    let th = x39
+  fn iter(th : @kernel.Thm) -> @kernel.Thm {
     iter(f(th)) catch {
       _ => th
     }
@@ -304,8 +287,7 @@ fn strictify_thm(th : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `eq_intro`
-fn eq_intro(x42 : @kernel.Thm) -> @kernel.Thm raise {
-  let thm = x42
+fn eq_intro(thm : @kernel.Thm) -> @kernel.Thm raise {
   if @basics.is_eq(@kernel.concl(thm)) {
     thm
   } else if @basics.is_neg(@kernel.concl(thm)) {
@@ -326,30 +308,21 @@ pub(all) enum Pattern {
 ///|
 /// `check_arg_form`
 fn check_arg_form(
-  x43 : @kernel.Term,
+  trm : @kernel.Term,
 ) -> (@list.List[@kernel.Term], @kernel.Term, @list.List[Pattern]) raise {
-  let trm = x43
   fn chk(
-    x44 : @kernel.Term,
-    x45 : @list.List[Pattern],
-    x46 : @list.List[@kernel.Term],
+    t : @kernel.Term,
+    stk : @list.List[Pattern],
+    free : @list.List[@kernel.Term],
   ) -> (@list.List[@kernel.Term], Pattern) raise {
-    let t = x44
-    let stk = x45
-    let free = x46
     if @kernel.is_comb(t) {
       let (rator, rand) = @kernel.dest_comb(t)
       let (free_p, pat1) = chk(rand, @list.List([]), free)
       chk(rator, stk.prepend(pat1), free_p)
     } else if @kernel.is_var(t) {
-      if stk == @list.List([]) {
-        let newi = Int::to_int64(free.length())
-        (
-          free,
-          Pattern::Pvar(
-            ((newi - Int::to_int64(@lib.index(t, free))) - 1L),
-          ),
-        ) catch {
+      if stk.is_empty() {
+        let newi = Int32::to_int64(free.length())
+        (free, Pattern::Pvar(newi - Int32::to_int64(@lib.index(t, free)) - 1L)) catch {
           _ => (free.prepend(t), Pattern::Pvar(newi))
         }
       } else {
@@ -381,6 +354,7 @@ pub(all) struct CstRec[TA] {
   rws : TA
   skip : Int64?
 }
+
 ///|
 /// `clos_rec`
 pub(all) struct ClosRec[TA] {
@@ -395,6 +369,7 @@ pub(all) enum Fterm[TA] {
   Neutr
   Clos(ClosRec[TA])
 }
+
 ///|
 /// `dterm`
 pub(all) enum Dterm[TA] {
@@ -407,38 +382,37 @@ pub(all) enum Dterm[TA] {
 
 ///|
 /// `appl`
-fn[TA] appl(x47 : (Dterm[TA], Dterm[TA])) -> Dterm[TA] {
-  match x47 {
+fn[TA] appl(pair : (Dterm[TA], Dterm[TA])) -> Dterm[TA] {
+  match pair {
     (Dterm::App(a, l1), arg) => Dterm::App(a, l1.prepend(arg))
-    (t, arg_1) => Dterm::App(t, @list.List([arg_1]))
+    (t, arg) => Dterm::App(t, @list.singleton(arg))
   }
 }
 
 ///|
 /// `inst_type_dterm`
 fn[TA] inst_type_dterm(
-  x48 : (@list.List[(@kernel.HolType, @kernel.HolType)], Dterm[TA]),
+  tysub_dt : (@list.List[(@kernel.HolType, @kernel.HolType)], Dterm[TA]),
 ) -> Dterm[TA] raise {
-  match x48 {
+  match tysub_dt {
     (Empty, v) => v
-    (tysub, v_1) => (x49 => tyi_dt_l(tysub, x49))(v_1)
+    (tysub, v) => tyi_dt_l(tysub, v)
   }
 }
 
 ///|
 fn[TB] tyi_dt_l(
   tysub : @list.List[(@kernel.HolType, @kernel.HolType)],
-  x49 : Dterm[TB],
+  dt : Dterm[TB],
 ) -> Dterm[TB] raise {
-  let tyi_dt = (x49 : Dterm[TB]) => tyi_dt_l(tysub, x49)
-  match x49 {
+  match dt {
     Dterm::Cst(c, dbsk) => Dterm::Cst(@kernel.inst(tysub, c), dbsk)
     Dterm::App(h, l) => {
-      let t50 = l.map(tyi_dt)
-      Dterm::App(tyi_dt(h), t50)
+      let args = l.map(t => tyi_dt_l(tysub, t))
+      Dterm::App(tyi_dt_l(tysub, h), args)
     }
-    Dterm::Abs(v_2) => Dterm::Abs(tyi_dt(v_2))
-    v_3 => v_3
+    Dterm::Abs(v) => Dterm::Abs(tyi_dt_l(tysub, v))
+    v => v
   }
 }
 
@@ -483,54 +457,42 @@ pub(all) enum Rewrite {
 
 ///|
 /// `add_in_db`
-fn add_in_db(x51 : (Int64, @kernel.Term, Action, Db)) -> Db raise {
-  match x51 {
+fn add_in_db(entry : (Int64, @kernel.Term, Action, Db)) -> Db raise {
+  match entry {
     (n, cst, act, Db::End_db) => {
-      let t53 = Db::Try(TryRec::{ hcst: cst, rws: act, tail: Db::End_db, })
-      @lib.funpow(
-        @lib.int64_to_int(n),
-        fn(x52 : Db) -> Db {
-          let a = x52
-          Db::Need_arg(a)
-        },
-        t53,
-      )
+      let base = Db::Try(TryRec::{ hcst: cst, rws: act, tail: Db::End_db, })
+      @lib.funpow(@lib.int64_to_int(n), a => Db::Need_arg(a), base)
     }
     (
       0L,
-      cst_1,
-      Action::Rewrite(nrws) as act_1,
-      Db::Try({ hcst, rws: Action::Rewrite(rws) as rw, tail }),
+      cst,
+      Action::Rewrite(nrws) as act,
+      Db::Try({ hcst, rws: Action::Rewrite(rws) as rw, tail, }),
     ) =>
-      if cst_1 == hcst {
+      if cst == hcst {
         Db::Try(TryRec::{ hcst, rws: Action::Rewrite(nrws.concat(rws)), tail, })
       } else {
         Db::Try(TryRec::{
           hcst,
           rws: rw,
-          tail: add_in_db((0L, cst_1, act_1, tail)),
+          tail: add_in_db((0L, cst, act, tail)),
         })
       }
-    (n_1, cst_2, act_2, Db::Try({ hcst: hcst_1, rws: rws_1, tail: tail_1 })) =>
-      Db::Try(TryRec::{
-        hcst: hcst_1,
-        rws: rws_1,
-        tail: add_in_db((n_1, cst_2, act_2, tail_1)),
-      })
-    (0L, cst_3, act_3, db) =>
-      Db::Try(TryRec::{ hcst: cst_3, rws: act_3, tail: db, })
-    (n_2, cst_4, act_4, Db::Need_arg(tail_2)) =>
-      Db::Need_arg(add_in_db(((n_2 - 1L), cst_4, act_4, tail_2)))
+    (n, cst, act, Db::Try({ hcst, rws, tail, })) =>
+      Db::Try(TryRec::{ hcst, rws, tail: add_in_db((n, cst, act, tail)), })
+    (0L, cst, act, db) => Db::Try(TryRec::{ hcst: cst, rws: act, tail: db, })
+    (n, cst, act, Db::Need_arg(tail)) =>
+      Db::Need_arg(add_in_db((n - 1L, cst, act, tail)))
   }
 }
 
 ///|
 /// `key_of`
-fn key_of(x54 : Rewrite) -> (String, Int64, @kernel.Term) raise {
-  match x54 {
+fn key_of(rw : Rewrite) -> (String, Int64, @kernel.Term) raise {
+  match rw {
     Rewrite::Rw({ cst, lhs, .. }) => {
       let (name, _) = @kernel.dest_const(cst)
-      (name, Int::to_int64(lhs.length()), cst)
+      (name, Int32::to_int64(lhs.length()), cst)
     }
   }
 }
@@ -540,7 +502,7 @@ fn key_of(x54 : Rewrite) -> (String, Int64, @kernel.Term) raise {
 fn is_skip(ft : Fterm[Db]) -> Bool {
   match ft {
     Fterm::Const({ args, skip: Some(n), .. }) =>
-      n <= Int::to_int64(args.length())
+      n <= Int32::to_int64(args.length())
     _ => false
   }
 }
@@ -548,16 +510,14 @@ fn is_skip(ft : Fterm[Db]) -> Bool {
 ///|
 /// `partition_skip`
 fn[TA] partition_skip(
-  x56 : Int64?,
-  x57 : @list.List[TA],
+  skip : Int64?,
+  args : @list.List[TA],
 ) -> (@list.List[TA], @list.List[TA]) raise {
-  let skip = x56
-  let args = x57
   match skip {
     Some(n) => {
-      let len = Int::to_int64(args.length())
+      let len = Int32::to_int64(args.length())
       if n <= len {
-        @lib.chop_list(@lib.int64_to_int((len - n)), args)
+        @lib.chop_list(@lib.int64_to_int(len - n), args)
       } else {
         (@list.List([]), args)
       }
@@ -574,8 +534,7 @@ pub(all) enum Compset {
 
 ///|
 /// `empty_rws`
-fn empty_rws(x58 : Unit) -> Compset {
-  let _ = x58
+fn empty_rws(_ : Unit) -> Compset {
   Compset::Rws(Map([], capacity=100))
 }
 
@@ -583,16 +542,13 @@ fn empty_rws(x58 : Unit) -> Compset {
 /// `assoc_clause`
 /// NOTE: Kept `pub` temporarily for downstream one-step reduction workarounds
 /// around `cbv_conv` Wasm stack overflow (see TODO.md).
-pub fn assoc_clause(
-  x59 : Compset,
-) -> ((String) -> Ref[(Db, Int64?)] raise) {
-  match x59 {
+pub fn assoc_clause(compset : Compset) -> (String) -> Ref[(Db, Int64?)] raise {
+  match compset {
     Compset::Rws(rws) =>
-      fn(x60 : String) -> Ref[(Db, Int64?)] {
-        let cst = x60
-        (match rws.get(cst) { Some(v) => v
- None => raise @lib.NotFound }) catch {
-          @lib.NotFound => {
+      fn(cst : String) -> Ref[(Db, Int64?)] {
+        match rws.get(cst) {
+          Some(v) => v
+          None => {
             let mt = Ref::{ val: (Db::End_db, None), }
             rws.set(cst, mt)
             mt
@@ -605,37 +561,27 @@ pub fn assoc_clause(
 ///|
 /// `add_in_db_upd`
 fn add_in_db_upd(
-  x61 : Compset,
-  x62 : (String, Int64, @kernel.Term),
-  x63 : Action,
+  rws : Compset,
+  key : (String, Int64, @kernel.Term),
+  act : Action,
 ) -> Unit raise {
-  let rws = x61
-  let (name, arity, hcst) = x62
-  let act = x63
+  let (name, arity, hcst) = key
   match assoc_clause(rws)(name) {
-    { val: (db, sk) } as rl => {
-      rl.val = (add_in_db((arity, hcst, act, db)), sk)
-      ()
-    }
+    { val: (db, sk), } as rl => rl.val = (add_in_db((arity, hcst, act, db)), sk)
   }
 }
 
 ///|
 /// `set_skip_name`
 fn set_skip_name(
-  x64 : Compset,
-) -> ((String) -> ((Int64?) -> Unit raise) raise) {
-  match x64 {
+  compset : Compset,
+) -> (String) -> ((Int64?) -> Unit raise) raise {
+  match compset {
     Compset::Rws(_) as rws =>
-      fn(x65 : String) -> ((Int64?) -> Unit raise) {
-        let p = x65
-        fn(x66 : Int64?) -> Unit raise {
-          let sk = x66
+      fn(p : String) -> (Int64?) -> Unit raise {
+        fn(sk : Int64?) -> Unit raise {
           match assoc_clause(rws)(p) {
-            { val: (db, _) } as rl => {
-              rl.val = (db, sk)
-              ()
-            }
+            { val: (db, _), } as rl => rl.val = (db, sk)
           }
         }
       }
@@ -644,11 +590,10 @@ fn set_skip_name(
 
 ///|
 /// `scrub_const`
-fn scrub_const(x67 : Compset) -> ((@kernel.Term) -> Unit raise) {
-  match x67 {
+fn scrub_const(compset : Compset) -> (@kernel.Term) -> Unit raise {
+  match compset {
     Compset::Rws(htbl) =>
-      fn(x68 : @kernel.Term) -> Unit raise {
-        let c = x68
+      fn(c : @kernel.Term) -> Unit raise {
         let (name, _) = @kernel.dest_const(c)
         htbl.remove(name)
       }
@@ -668,7 +613,7 @@ fn from_term(
   for ;; {
     let dt = match cur_t {
       @kernel.Term::Var(_, _) =>
-        Dterm::Bv(Int::to_int64(@lib.index(cur_t, cur_env))) catch {
+        Dterm::Bv(Int32::to_int64(@lib.index(cur_t, cur_env))) catch {
           _ => Dterm::Fv
         }
       @kernel.Term::Const(name, _) => Dterm::Cst(cur_t, assoc_clause(rws)(name))
@@ -702,9 +647,7 @@ fn from_term(
 
 ///|
 /// `mk_rewrite`
-fn mk_rewrite(x76 : Compset, x77 : @kernel.Thm) -> Rewrite raise {
-  let rws = x76
-  let eq_thm = x77
+fn mk_rewrite(rws : Compset, eq_thm : @kernel.Thm) -> Rewrite raise {
   let (lhs, rhs) = @kernel.dest_eq(@kernel.concl(eq_thm))
   let (fv, cst, pats) = check_arg_form(lhs)
   let gen_thm = @lib.itlist(@bool.gen, fv, eq_thm)
@@ -712,7 +655,7 @@ fn mk_rewrite(x76 : Compset, x77 : @kernel.Thm) -> Rewrite raise {
   Rewrite::Rw(RewriteRec::{
     cst,
     lhs: pats,
-    npv: Int::to_int64(fv.length()),
+    npv: Int32::to_int64(fv.length()),
     rhs: rhsc,
     thm: gen_thm,
   })
@@ -720,65 +663,54 @@ fn mk_rewrite(x76 : Compset, x77 : @kernel.Thm) -> Rewrite raise {
 
 ///|
 /// `unsuitable`
-fn unsuitable(x78 : @kernel.Thm) -> Bool raise {
-  let th = x78
+fn unsuitable(th : @kernel.Thm) -> Bool raise {
   let (l, r) = @kernel.dest_eq(@kernel.concl(th))
-  @lib.can((x79 : @kernel.Term) => @drule.term_match(@list.List([]), l, x79), r)
+  @lib.can(t => @drule.term_match(@list.List([]), l, t), r)
 }
 
 ///|
 /// `enter_thm`
-fn enter_thm(x80 : Compset, x81 : @kernel.Thm) -> Unit raise {
-  let rws = x80
-  let thm0 = x81
+fn enter_thm(rws : Compset, thm0 : @kernel.Thm) -> Unit raise {
   let thm = eq_intro(thm0)
-  if unsuitable(thm) {
-    ()
-  } else {
+  if !unsuitable(thm) {
     let rw = mk_rewrite(rws, thm)
-    let t82 = Action::Rewrite(@list.List([rw]))
-    add_in_db_upd(rws, key_of(rw), t82)
+    let act = Action::Rewrite(@list.singleton(rw))
+    add_in_db_upd(rws, key_of(rw), act)
   }
 }
 
 ///|
 /// `add_thms`
-pub fn add_thms(x83 : @list.List[@kernel.Thm], x84 : Compset) -> Unit raise {
-  let lthm = x83
-  let rws = x84
-  lthm.each(fn(x87 : @kernel.Thm) -> Unit raise {
-      ((x86 : @list.List[@kernel.Thm]) =>
-        x86.each((x85 : @kernel.Thm) => enter_thm(rws, x85)))(
-        body_conjuncts(x87),
-      )
-    })
+pub fn add_thms(lthm : @list.List[@kernel.Thm], rws : Compset) -> Unit raise {
+  lthm.each(th => body_conjuncts(th).each(c => enter_thm(rws, c)))
 }
 
 ///|
 /// `add_extern`
 fn add_extern(
-  x88 : (@kernel.Term, Int64, (@kernel.Term) -> (@kernel.Thm, Fterm[Db]) raise),
-  x89 : Compset,
+  entry : (
+    @kernel.Term,
+    Int64,
+    (@kernel.Term) -> (@kernel.Thm, Fterm[Db]) raise,
+  ),
+  rws : Compset,
 ) -> Unit raise {
-  let (cst, arity, fconv) = x88
-  let rws = x89
+  let (cst, arity, fconv) = entry
   let (name, _) = @kernel.dest_const(cst)
   add_in_db_upd(rws, (name, arity, cst), Action::Conv(fconv))
 }
 
 ///|
 /// `new_rws`
-fn new_rws(x90 : Unit) -> Compset raise {
-  let _ = x90
+fn new_rws(_ : Unit) -> Compset raise {
   let rws = empty_rws(())
-  add_thms(@list.List([@theorems.thm("REFL_CLAUSE")]), rws)
+  add_thms(@list.singleton(@theorems.thm("REFL_CLAUSE")), rws)
   rws
 }
 
 ///|
 /// `from_list`
-fn from_list(x91 : @list.List[@kernel.Thm]) -> Compset raise {
-  let lthm = x91
+fn from_list(lthm : @list.List[@kernel.Thm]) -> Compset raise {
   let rws = new_rws(())
   add_thms(lthm, rws)
   rws
@@ -786,102 +718,44 @@ fn from_list(x91 : @list.List[@kernel.Thm]) -> Compset raise {
 
 ///|
 /// `scrub_thms`
-fn scrub_thms(x92 : @list.List[@kernel.Thm], x93 : Compset) -> Unit raise {
-  let lthm = x92
-  let rws = x93
-  let tmlist = lthm.map(fn(x96 : @kernel.Thm) -> @kernel.Term raise {
-      (fn(x95 : @list.List[@kernel.Thm]) -> @kernel.Term raise {
-        (fn(x94 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x94) })(
-          @lib.hd(x95),
-        )
-      })(body_conjuncts(x96))
-    })
-  let clist = tmlist.map(fn(x104 : @kernel.Term) -> @kernel.Term raise {
-      (fn(
-        x102 : (@list.List[@kernel.Term], @kernel.Term),
-      ) -> @kernel.Term raise {
-        (fn(x100 : @kernel.Term) -> @kernel.Term raise {
-          (fn(x99 : @kernel.Term) -> @kernel.Term {
-            (fn(
-              x97 : (@kernel.Term, @list.List[@kernel.Term]),
-            ) -> @kernel.Term {
-              x97.0
-            })(
-              (fn(
-                x98 : @kernel.Term,
-              ) -> (@kernel.Term, @list.List[@kernel.Term]) {
-                @basics.strip_comb(x98)
-              })(x99),
-            )
-          })(@equal.lhs(x100))
-        })(
-          (fn(
-            x101 : (@list.List[@kernel.Term], @kernel.Term),
-          ) -> @kernel.Term {
-            x101.1
-          })(x102),
-        )
-      })(
-        (fn(
-          x103 : @kernel.Term,
-        ) -> (@list.List[@kernel.Term], @kernel.Term) {
-          @basics.strip_forall(x103)
-        })(x104),
-      )
-    })
+fn scrub_thms(lthm : @list.List[@kernel.Thm], rws : Compset) -> Unit raise {
+  let tmlist = lthm.map(th => @kernel.concl(@lib.hd(body_conjuncts(th))))
+  let clist = tmlist.map(tm => {
+    @basics.strip_comb(@equal.lhs(@basics.strip_forall(tm).1)).0
+  })
   clist.each(scrub_const(rws))
 }
 
 ///|
 /// `rws_of`
 pub fn rws_of(
-  x105 : Compset,
+  compset : Compset,
 ) -> @list.List[(@kernel.Term, @list.List[@kernel.Thm])] raise {
-  match x105 {
+  match compset {
     Compset::Rws(htbl) => {
-      let dblist = { let mut acc = @list.List([]); htbl.each((k, v) => acc = (fn(
-          _ : String,
-          x107 : Ref[(Db, Int64?)],
-          x108 : @list.List[Db],
-        ) -> @list.List[Db] {
-          match x107 {
-            { val: (db, _) } => {
-              let r = x108
-              r.prepend(db)
-            }
-          }
-        })(k, v, acc)); acc }
-      fn get_actions(x109 : Db) -> @list.List[(@kernel.Term, Action)] raise {
-        let db_1 = x109
-        match db_1 {
+      let mut dblist : @list.List[Db] = @list.List([])
+      htbl.each((_, v) => dblist = dblist.prepend(v.val.0))
+      fn get_actions(db : Db) -> @list.List[(@kernel.Term, Action)] raise {
+        match db {
           Db::End_db => @list.List([])
           Db::Need_arg(db_p) => get_actions(db_p)
-          Db::Try({ hcst, rws, tail }) =>
+          Db::Try({ hcst, rws, tail, }) =>
             get_actions(tail).prepend((hcst, rws))
         }
       }
       let actionlist = dblist.map(get_actions).flatten()
-      let dest : (Rewrite) -> @kernel.Thm raise = fn(
-        x110 : Rewrite,
-      ) -> @kernel.Thm {
-        match x110 {
+      let dest = fn(rw : Rewrite) -> @kernel.Thm {
+        match rw {
           Rewrite::Rw({ thm, .. }) => thm
         }
       }
-      let rwlist = actionlist.map(x111 => dest_action_l(dest, x111))
-      rwlist
+      actionlist.map(entry => {
+        match entry {
+          (hcst, Action::Rewrite(rws)) => (hcst, rws.map(dest))
+          (hcst, Action::Conv(_)) => (hcst, @list.List([]))
+        }
+      })
     }
-  }
-}
-
-///|
-fn[TA] dest_action_l(
-  dest : (Rewrite) -> @kernel.Thm raise,
-  x111 : (TA, Action),
-) -> (TA, @list.List[@kernel.Thm]) raise {
-  match x111 {
-    (hcst_1, Action::Rewrite(rws_1)) => (hcst_1, rws_1.map(dest))
-    (hcst_2, Action::Conv(_)) => (hcst_2, @list.List([]))
   }
 }
 
@@ -895,57 +769,38 @@ pub(all) enum Transform {
 ///|
 /// `deplist`
 fn deplist(
-  x112 : Compset,
+  compset : Compset,
 ) -> @list.List[(String, @list.List[Transform])] raise {
-  match x112 {
+  match compset {
     Compset::Rws(htbl) => {
-      let dblist = { let mut acc = @list.List([]); htbl.each((k, v) => acc = (fn(
-          x113 : String,
-          x114 : Ref[(Db, Int64?)],
-          x115 : @list.List[(String, Db)],
-        ) -> @list.List[(String, Db)] {
-          let s = x113
-          match x114 {
-            { val: (db, _) } => {
-              let r = x115
-              r.prepend((s, db))
-            }
-          }
-        })(k, v, acc)); acc }
-      fn get_actions(x116 : Db) -> @list.List[Action] raise {
-        let db_1 = x116
-        match db_1 {
+      let mut dblist : @list.List[(String, Db)] = @list.List([])
+      htbl.each((s, v) => dblist = dblist.prepend((s, v.val.0)))
+      fn get_actions(db : Db) -> @list.List[Action] raise {
+        match db {
           Db::End_db => @list.List([])
           Db::Need_arg(db_p) => get_actions(db_p)
-          Db::Try({ hcst: _, rws, tail }) => get_actions(tail).prepend(rws)
+          Db::Try({ hcst: _, rws, tail, }) => get_actions(tail).prepend(rws)
         }
       }
-      let actionlist = dblist.map(fn(x117 : (String, Db)) -> (String, @list.List[Action]) raise {
-          let (s_1, db_2) = x117
-          (s_1, get_actions(db_2))
-        })
-      let dest : (Rewrite) -> @kernel.Thm raise = fn(
-        x118 : Rewrite,
-      ) -> @kernel.Thm {
-        match x118 {
+      let actionlist = dblist.map(entry => {
+        let (s, db) = entry
+        (s, get_actions(db))
+      })
+      let dest = fn(rw : Rewrite) -> @kernel.Thm {
+        match rw {
           Rewrite::Rw({ thm, .. }) => thm
         }
       }
-      let dest_action : (Action) -> Transform raise = fn(
-        x119 : Action,
-      ) -> Transform raise {
-        match x119 {
-          Action::Rewrite(rws_1) => Transform::Rrules(rws_1.map(dest))
+      let dest_action = fn(act : Action) -> Transform {
+        match act {
+          Action::Rewrite(rws) => Transform::Rrules(rws.map(dest))
           Action::Conv(ecnv) => Transform::Conversion(ecnv)
         }
       }
-      let rwlist = actionlist.map(fn(
-          x120 : (String, @list.List[Action]),
-        ) -> (String, @list.List[Transform]) raise {
-          let (s_2, act) = x120
-          (s_2, act.map(dest_action))
-        })
-      rwlist
+      actionlist.map(entry => {
+        let (s, act) = entry
+        (s, act.map(dest_action))
+      })
     }
   }
 }
@@ -959,13 +814,11 @@ priv suberror No_match {
 ///|
 /// `match_const`
 fn[TA] match_const(
-  x121 : (TA, @list.List[(@kernel.HolType, @kernel.HolType)]),
-  x122 : @kernel.Term,
-  x123 : @kernel.Term,
+  state : (TA, @list.List[(@kernel.HolType, @kernel.HolType)]),
+  pc : @kernel.Term,
+  c : @kernel.Term,
 ) -> (TA, @list.List[(@kernel.HolType, @kernel.HolType)]) raise {
-  let (bds, tbds) = x121
-  let pc = x122
-  let c = x123
+  let (bds, tbds) = state
   let (name, ty) = @kernel.dest_const(pc)
   let (name_p, ty_p) = @kernel.dest_const(c)
   if name == name_p {
@@ -980,20 +833,13 @@ fn[TA] match_const(
 ///|
 /// `match_var`
 fn[TA, TB] match_var(
-  x124 : (FixedArray[(@kernel.Term, TA)?], TB),
-  x125 : Int64,
-  x126 : (@kernel.Term, TA),
+  state : (FixedArray[(@kernel.Term, TA)?], TB),
+  var_ : Int64,
+  arg : (@kernel.Term, TA),
 ) -> (FixedArray[(@kernel.Term, TA)?], TB) raise {
-  let (bds, tbds) = x124
-  let var_ = x125
-  let arg = x126
-  let _ = match @lib.array_get(bds, @lib.int64_to_int(var_)) {
-    Some((tm, _)) =>
-      if @basics.aconv(tm, arg.0) {
-        ()
-      } else {
-        raise No_match::No_match
-      }
+  let (bds, tbds) = state
+  match @lib.array_get(bds, @lib.int64_to_int(var_)) {
+    Some((tm, _)) => if !@basics.aconv(tm, arg.0) { raise No_match::No_match }
     None => @lib.array_set(bds, @lib.int64_to_int(var_), Some(arg))
   }
   (bds, tbds)
@@ -1002,20 +848,20 @@ fn[TA, TB] match_var(
 ///|
 /// `match_list`
 fn[TA] match_list(
-  x127 : (
+  bds0 : (
     FixedArray[(@kernel.Term, Fterm[TA])?],
     @list.List[(@kernel.HolType, @kernel.HolType)],
   ),
-  x128 : @list.List[Pattern],
-  x129 : @list.List[(@kernel.Term, Fterm[TA])],
+  pats0 : @list.List[Pattern],
+  args0 : @list.List[(@kernel.Term, Fterm[TA])],
 ) -> (
   FixedArray[(@kernel.Term, Fterm[TA])?],
   @list.List[(@kernel.HolType, @kernel.HolType)],
 ) raise {
-  for bds = x127, pats = x128, args = x129 {
+  for bds = bds0, pats = pats0, args = args0 {
     match (pats, args) {
-      (More(pat, tail=pats_1), More(arg, tail=args_1)) =>
-        continue match_solve(bds, pat, arg), pats_1, args_1
+      (More(pat, tail=pats), More(arg, tail=args)) =>
+        continue match_solve(bds, pat, arg), pats, args
       (Empty, Empty) => break bds
       _ => raise Dead_code::Dead_code("match_list")
     }
@@ -1025,29 +871,24 @@ fn[TA] match_list(
 ///|
 /// `match_solve`
 fn[TA] match_solve(
-  x130 : (
+  bds : (
     FixedArray[(@kernel.Term, Fterm[TA])?],
     @list.List[(@kernel.HolType, @kernel.HolType)],
   ),
-  x131 : Pattern,
-  x132 : (@kernel.Term, Fterm[TA]),
+  pat : Pattern,
+  arg : (@kernel.Term, Fterm[TA]),
 ) -> (
   FixedArray[(@kernel.Term, Fterm[TA])?],
   @list.List[(@kernel.HolType, @kernel.HolType)],
 ) raise {
-  let bds_1 = x130
-  let pat_1 = x131
-  let arg_1 = x132
-  match (pat_1, arg_1) {
-    (Pattern::Pvar(var_), arg_2) => match_var(bds_1, var_, arg_2)
-    (Pattern::Papp(phead, pargs), (_, Fterm::Const({ head, args: args_2, .. }))) => {
-      let t133 = Int::to_int64(args_2.length())
-      if Int::to_int64(pargs.length()) == t133 {
-        match_list(match_const(bds_1, phead, head), pargs, args_2)
+  match (pat, arg) {
+    (Pattern::Pvar(var_), arg) => match_var(bds, var_, arg)
+    (Pattern::Papp(phead, pargs), (_, Fterm::Const({ head, args, .. }))) =>
+      if Int32::to_int64(pargs.length()) == Int32::to_int64(args.length()) {
+        match_list(match_const(bds, phead, head), pargs, args)
       } else {
         raise No_match::No_match
       }
-    }
     _ => raise No_match::No_match
   }
 }
@@ -1065,15 +906,15 @@ priv struct RuleInst[TA] {
 ///|
 /// `try_rwn`
 fn[TA] try_rwn(
-  x134 : @list.List[(@kernel.HolType, @kernel.HolType)],
-  x135 : @list.List[(@kernel.Term, Fterm[TA])],
-) -> ((@list.List[Rewrite]) -> RuleInst[TA] raise) {
-  let ibds = x134
-  let lt = x135
-  fn(x137 : @list.List[Rewrite]) -> RuleInst[TA] raise {
-    for cur = x137; cur is More(Rewrite::Rw({ lhs, npv, .. }) as rw, tail=rwn); {
+  ibds : @list.List[(@kernel.HolType, @kernel.HolType)],
+  lt : @list.List[(@kernel.Term, Fterm[TA])],
+) -> (@list.List[Rewrite]) -> RuleInst[TA] raise {
+  fn(rws : @list.List[Rewrite]) -> RuleInst[TA] raise {
+    for cur = rws; cur is More(Rewrite::Rw({ lhs, npv, .. }) as rw, tail=rwn); {
       let env = @lib.array_make(npv, None)
-      try RuleInst::{ rule: rw, inst: match_list((env, ibds), lhs, lt), } catch {
+      try
+        RuleInst::{ rule: rw, inst: match_list((env, ibds), lhs, lt), }
+      catch {
         No_match::No_match => continue rwn
         e => raise e
       } noraise {
@@ -1088,20 +929,18 @@ fn[TA] try_rwn(
 ///|
 /// `comb_ct`
 fn comb_ct(
-  x138 : CstRec[Db],
-  x139 : (@kernel.Term, Fterm[Db]),
+  cst : CstRec[Db],
+  arg : (@kernel.Term, Fterm[Db]),
 ) -> Fterm[Db] raise {
-  let cst = x138
-  let arg = x139
   match cst {
-    { head, args, rws: Db::Need_arg(tail), skip } =>
+    { head, args, rws: Db::Need_arg(tail), skip, } =>
       Fterm::Const(CstRec::{ head, args: args.prepend(arg), rws: tail, skip, })
-    { head: head_1, args: args_1, rws: Db::End_db, skip: skip_1 } =>
+    { head, args, rws: Db::End_db, skip, } =>
       Fterm::Const(CstRec::{
-        head: head_1,
-        args: args_1.prepend(arg),
+        head,
+        args: args.prepend(arg),
         rws: Db::End_db,
-        skip: skip_1,
+        skip,
       })
     { rws: Db::Try(_), .. } =>
       raise Dead_code::Dead_code("comb_ct: yet rules to try")
@@ -1110,13 +949,9 @@ fn comb_ct(
 
 ///|
 /// `mk_clos`
-fn[TA] mk_clos(
-  x140 : @list.List[Fterm[TA]],
-  x141 : Dterm[TA],
-) -> Fterm[TA] raise {
-  let (env, t) = (x140, x141)
+fn[TA] mk_clos(env : @list.List[Fterm[TA]], t : Dterm[TA]) -> Fterm[TA] raise {
   match t {
-    Dterm::Cst(hc, { val: (db, b) }) =>
+    Dterm::Cst(hc, { val: (db, b), }) =>
       Fterm::Const(CstRec::{ head: hc, args: @list.List([]), rws: db, skip: b, })
     Dterm::Bv(i) => @lib.list_nth(env, @lib.int64_to_int(i))
     Dterm::Fv => Fterm::Neutr
@@ -1127,11 +962,11 @@ fn[TA] mk_clos(
 ///|
 /// `inst_one_var`
 fn[TA] inst_one_var(
-  x142 : (@kernel.Thm, @list.List[TA]),
-  x143 : (@kernel.Term, TA)?,
+  state : (@kernel.Thm, @list.List[TA]),
+  opt : (@kernel.Term, TA)?,
 ) -> (@kernel.Thm, @list.List[TA]) raise {
-  let (thm, lv) = x142
-  match x143 {
+  let (thm, lv) = state
+  match opt {
     Some((tm, v)) => (@bool.spec(tm, thm), lv.prepend(v))
     None => raise Dead_code::Dead_code("inst_rw")
   }
@@ -1140,40 +975,24 @@ fn[TA] inst_one_var(
 ///|
 /// `inst_rw`
 fn inst_rw(
-  x144 : @kernel.Thm,
-  x145 : Bool,
-  x146 : RuleInst[Db],
+  th : @kernel.Thm,
+  monitoring : Bool,
+  rule_inst : RuleInst[Db],
 ) -> (@kernel.Thm, Fterm[Db]) raise {
-  match (x144, x145, x146) {
-    (
-      th,
-      monitoring,
-      { rule: Rewrite::Rw({ rhs, thm, .. }), inst: (bds, tysub) },
-    ) => {
-      let tirhs = inst_type_dterm((tysub, rhs))
-      let tithm = @kernel.inst_type(tysub, thm)
-      let (spec_thm, venv) = bds.fold(
-        init=(tithm, @list.List([])),
-        inst_one_var,
-      )
-      match
-        (if monitoring {
-          @printer.print_term(@kernel.concl(spec_thm))
-        } else {
-          ()
-        }) {
-        _ => {
-          let t147 = mk_clos(venv, tirhs)
-          (trans_thm(th)(spec_thm), t147)
-        }
-      }
-    }
+  let { rule: Rewrite::Rw({ rhs, thm, .. }), inst: (bds, tysub), } = rule_inst
+  let tirhs = inst_type_dterm((tysub, rhs))
+  let tithm = @kernel.inst_type(tysub, thm)
+  let (spec_thm, venv) = bds.fold(init=(tithm, @list.List([])), inst_one_var)
+  if monitoring {
+    @printer.print_term(@kernel.concl(spec_thm))
   }
+  let clos = mk_clos(venv, tirhs)
+  (trans_thm(th)(spec_thm), clos)
 }
 
 ///|
 /// `monitoring`
-let monitoring_ref : Ref[((@kernel.Term) -> Bool raise)?] = { val: None }
+let monitoring_ref : Ref[((@kernel.Term) -> Bool raise)?] = { val: None, }
 
 ///|
 fn monitoring() -> Ref[((@kernel.Term) -> Bool raise)?] {
@@ -1182,7 +1001,7 @@ fn monitoring() -> Ref[((@kernel.Term) -> Bool raise)?] {
 
 ///|
 /// `stoppers`
-let stoppers_ref : Ref[((@kernel.Term) -> Bool raise)?] = { val: None }
+let stoppers_ref : Ref[((@kernel.Term) -> Bool raise)?] = { val: None, }
 
 ///|
 fn stoppers() -> Ref[((@kernel.Term) -> Bool raise)?] {
@@ -1199,7 +1018,7 @@ fn reduce_cst_step(
       {
         head,
         args,
-        rws: Db::Try({ hcst, rws: Action::Rewrite(rls), tail }),
+        rws: Db::Try({ hcst, rws: Action::Rewrite(rls), tail, }),
         skip,
       } =>
         try {
@@ -1224,7 +1043,7 @@ fn reduce_cst_step(
       {
         head,
         args,
-        rws: Db::Try({ hcst: _, rws: Action::Conv(fconv), tail }),
+        rws: Db::Try({ hcst: _, rws: Action::Conv(fconv), tail, }),
         skip,
       } =>
         try {
@@ -1243,14 +1062,14 @@ fn reduce_cst_step(
 /// NOTE: Kept `pub` temporarily for downstream one-step reduction workarounds
 /// around `cbv_conv` Wasm stack overflow (see TODO.md).
 pub fn reduce_cst(
-  x148 : (@kernel.Thm, CstRec[Db]),
+  state : (@kernel.Thm, CstRec[Db]),
 ) -> (Bool, (@kernel.Thm, Fterm[Db])) raise {
-  let (reduced, th, ft) = reduce_cst_step(x148.0, x148.1)
+  let (reduced, th, ft) = reduce_cst_step(state.0, state.1)
   (reduced, (th, ft))
 }
 
 ///|
-let auto_import_definitions_ref : Ref[Bool] = { val: true }
+let auto_import_definitions_ref : Ref[Bool] = { val: true, }
 
 ///|
 /// `auto_import_definitions`
@@ -1279,9 +1098,8 @@ fn stack_out(th : @kernel.Thm, stk : CbvStack) -> @kernel.Thm raise {
     match stk {
       Stack::Ztop => break th
       Stack::Zrator((mka, { th: thb, .. }), ctx) => continue mka(th)(thb), ctx
-      Stack::Zrand((mka_1, _, { th: tha, .. }), ctx_1) =>
-        continue mka_1(tha)(th), ctx_1
-      Stack::Zabs(mkl, ctx_2) => continue mkl(th), ctx_2
+      Stack::Zrand((mka, _, { th: tha, .. }), ctx) => continue mka(tha)(th), ctx
+      Stack::Zabs(mkl, ctx) => continue mkl(th), ctx
     }
   }
 }
@@ -1290,7 +1108,7 @@ fn stack_out(th : @kernel.Thm, stk : CbvStack) -> @kernel.Thm raise {
 /// `initial_state`
 fn initial_state(rws : Compset, t : @kernel.Term) -> CbvState raise {
   let ft = mk_clos(@list.List([]), from_term(rws, @list.List([]), t))
-  { clos: { th: refl_thm(t), ft }, stk: Stack::Ztop }
+  { clos: { th: refl_thm(t), ft, }, stk: Stack::Ztop, }
 }
 
 ///|
@@ -1299,44 +1117,46 @@ fn CbvState::cbv_wk(self : CbvState) -> CbvState raise {
   for th = self.clos.th, ft = self.clos.ft, stk = self.stk, up = false {
     if !up {
       match (ft, stk) {
-        (Fterm::Clos({ env, term: Dterm::App(a, args) }), stk) => {
-          let (tha, stka) = args.fold(init=(th, stk), (state, arg) => push_in_stk(t => mk_clos(env, t), arg, state))
+        (Fterm::Clos({ env, term: Dterm::App(a, args), }), stk) => {
+          let (tha, stka) = args.fold(init=(th, stk), (state, arg) => {
+            push_in_stk(t => mk_clos(env, t), arg, state)
+          })
           continue tha, mk_clos(env, a), stka, false
         }
         (
-          Fterm::Clos({ env: env_1, term: Dterm::Abs(body) }),
-          Stack::Zrator((mka, { th: thb, ft: cl }), s_p),
+          Fterm::Clos({ env, term: Dterm::Abs(body), }),
+          Stack::Zrator((mka, { th: thb, ft: cl, }), s_p),
         ) => {
-          let t158 = mk_clos(env_1.prepend(cl), body)
-          continue beta_thm(mka(th)(thb)), t158, s_p, false
+          let next_ft = mk_clos(env.prepend(cl), body)
+          continue beta_thm(mka(th)(thb)), next_ft, s_p, false
         }
-        (Fterm::Const(cargs), stk_1) => {
+        (Fterm::Const(cargs), stk) => {
           let (reduced, th1, ft1) = reduce_cst_step(th, cargs)
-          continue th1, ft1, stk_1, !reduced
+          continue th1, ft1, stk, !reduced
         }
-        (_, stk_2) => continue th, ft, stk_2, true
+        (_, stk) => continue th, ft, stk, true
       }
     } else {
       match (ft, stk) {
-        (_, Stack::Zrator((mka_1, clos_2), ctx)) => {
-          let next_stk = Stack::Zrand((mka_1, false, { th, ft }), ctx)
-          continue clos_2.th, clos_2.ft, next_stk, is_skip(ft)
+        (_, Stack::Zrator((mka, clos), ctx)) => {
+          let next_stk = Stack::Zrand((mka, false, { th, ft, }), ctx)
+          continue clos.th, clos.ft, next_stk, is_skip(ft)
         }
         (
           v,
           Stack::Zrand(
-            (mka_2, false, { th: th_3, ft: Fterm::Const(cargs_1) }),
-            stk_3,
+            (mka, false, { th: th_r, ft: Fterm::Const(cargs), }),
+            stk,
           ),
         ) => {
-          let t160 = comb_ct(cargs_1, (rhs_concl(th), v))
-          continue mka_2(th_3)(th), t160, stk_3, false
+          let next_ft = comb_ct(cargs, (rhs_concl(th), v))
+          continue mka(th_r)(th), next_ft, stk, false
         }
         (
           Fterm::Neutr,
-          Stack::Zrand((mka_3, false, { th: th_4, ft: Fterm::Neutr }), stk_4),
-        ) => continue mka_3(th_4)(th), Fterm::Neutr, stk_4, true
-        (_, stk_5) => break { clos: { th, ft }, stk: stk_5 }
+          Stack::Zrand((mka, false, { th: th_r, ft: Fterm::Neutr, }), stk),
+        ) => continue mka(th_r)(th), Fterm::Neutr, stk, true
+        (_, stk) => break { clos: { th, ft, }, stk, }
       }
     }
   }
@@ -1347,54 +1167,51 @@ fn CbvState::cbv_wk(self : CbvState) -> CbvState raise {
 fn CbvState::strong(self : CbvState) -> @kernel.Thm raise {
   for state = self {
     let (th_up, stk_up) = match (state.clos, state.stk) {
-      ({ th, ft: Fterm::Clos({ env, term: Dterm::Abs(t) }) }, stk) => {
+      ({ th, ft: Fterm::Clos({ env, term: Dterm::Abs(t), }), }, stk) => {
         let (thb, stk_p) = push_lam_in_stk(th, stk)
         continue CbvState::{
-          clos: { th: thb, ft: mk_clos(env.prepend(Fterm::Neutr), t) },
-          stk: stk_p,
-        }.cbv_wk()
+            clos: { th: thb, ft: mk_clos(env.prepend(Fterm::Neutr), t), },
+            stk: stk_p,
+          }.cbv_wk()
       }
       ({ ft: Fterm::Clos(_), .. }, _) => raise Dead_code::Dead_code("strong")
-      ({ th: th_1, ft: Fterm::Const({ args, skip, .. }) }, stk_2) => {
+      ({ th, ft: Fterm::Const({ args, skip, .. }), }, stk) => {
         let (argssk, argsrd) = partition_skip(skip, args)
-        let (th_p, stk_p_1) = argssk.fold(init=(th_1, stk_2), (st, arg) => {
-            push_skip_stk((p : (@kernel.Term, Fterm[Db])) => p.1, arg, st)
-          })
-        argsrd.fold(init=(th_p, stk_p_1), (st, arg) => {
-            push_in_stk((p : (@kernel.Term, Fterm[Db])) => p.1, arg, st)
-          })
+        let (th_p, stk_p) = argssk.fold(init=(th, stk), (st, arg) => {
+          push_skip_stk((p : (@kernel.Term, Fterm[Db])) => p.1, arg, st)
+        })
+        argsrd.fold(init=(th_p, stk_p), (st, arg) => {
+          push_in_stk((p : (@kernel.Term, Fterm[Db])) => p.1, arg, st)
+        })
       }
-      ({ th: th_2, ft: Fterm::Neutr }, stk_3) => (th_2, stk_3)
+      ({ th, ft: Fterm::Neutr, }, stk) => (th, stk)
     }
     continue for th = th_up, stk = stk_up {
-      match stk {
-        Stack::Ztop => return th
-        Stack::Zrand((mka, false, { th: tha, ft: Fterm::Neutr }), ctx) =>
-          break CbvState::{
-            clos: { th: mka(tha)(th), ft: Fterm::Neutr },
-            stk: ctx,
-          }.cbv_wk()
-        Stack::Zrand((_, false, _), _) =>
-          raise Dead_code::Dead_code("strong_up")
-        Stack::Zrator((mka_2, clos_1), ctx_2) =>
-          break CbvState::{
-            clos: clos_1,
-            stk: Stack::Zrand(
-              (mka_2, true, { th, ft: Fterm::Neutr }),
-              ctx_2,
-            ),
-          }.cbv_wk()
-        Stack::Zrand((mka_3, true, { th: tha_1, .. }), ctx_3) =>
-          continue mka_3(tha_1)(th), ctx_3
-        Stack::Zabs(mkl, ctx_4) => continue mkl(th), ctx_4
+        match stk {
+          Stack::Ztop => return th
+          Stack::Zrand((mka, false, { th: tha, ft: Fterm::Neutr, }), ctx) =>
+            break CbvState::{
+              clos: { th: mka(tha)(th), ft: Fterm::Neutr, },
+              stk: ctx,
+            }.cbv_wk()
+          Stack::Zrand((_, false, _), _) =>
+            raise Dead_code::Dead_code("strong_up")
+          Stack::Zrator((mka, clos), ctx) =>
+            break CbvState::{
+              clos,
+              stk: Stack::Zrand((mka, true, { th, ft: Fterm::Neutr, }), ctx),
+            }.cbv_wk()
+          Stack::Zrand((mka, true, { th: tha, .. }), ctx) =>
+            continue mka(tha)(th), ctx
+          Stack::Zabs(mkl, ctx) => continue mkl(th), ctx
+        }
       }
-    }
   }
 }
 
 ///|
 /// `CBV_CONV`
-pub fn cbv_conv(rws : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) {
+pub fn cbv_conv(rws : Compset) -> (@kernel.Term) -> @kernel.Thm raise {
   fn(t : @kernel.Term) -> @kernel.Thm raise {
     evaluate(initial_state(rws, t).cbv_wk().strong())
   }
@@ -1402,7 +1219,7 @@ pub fn cbv_conv(rws : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) {
 
 ///|
 /// `WEAK_CBV_CONV`
-pub fn weak_cbv_conv(rws : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) {
+pub fn weak_cbv_conv(rws : Compset) -> (@kernel.Term) -> @kernel.Thm raise {
   fn(t : @kernel.Term) -> @kernel.Thm raise {
     let state = initial_state(rws, t).cbv_wk()
     evaluate(stack_out(state.clos.th, state.stk))
@@ -1412,13 +1229,10 @@ pub fn weak_cbv_conv(rws : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) {
 ///|
 /// `extern_of_conv`
 fn[TA] extern_of_conv(
-  x182 : Compset,
-  x183 : (TA) -> @kernel.Thm raise,
-  x184 : TA,
+  rws : Compset,
+  conv : (TA) -> @kernel.Thm raise,
+  tm : TA,
 ) -> (@kernel.Thm, Fterm[Db]) raise {
-  let rws = x182
-  let conv = x183
-  let tm = x184
   let thm = conv(tm)
   (
     thm,
@@ -1432,27 +1246,20 @@ fn[TA] extern_of_conv(
 ///|
 /// `add_conv`
 pub fn add_conv(
-  x185 : (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise),
-  x186 : Compset,
+  entry : (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise),
+  rws : Compset,
 ) -> Unit raise {
-  let (cst, arity, conv) = x185
-  let rws = x186
-  add_extern(
-    (cst, arity, (x187 : @kernel.Term) => extern_of_conv(rws, conv, x187)),
-    rws,
-  )
+  let (cst, arity, conv) = entry
+  add_extern((cst, arity, tm => extern_of_conv(rws, conv, tm)), rws)
 }
 
 ///|
 /// `set_skip`
 pub fn set_skip(
-  x188 : Compset,
-  x189 : @kernel.Term,
-  x190 : Int64?,
+  compset : Compset,
+  c : @kernel.Term,
+  opt : Int64?,
 ) -> Unit raise {
-  let compset = x188
-  let c = x189
-  let opt = x190
   try {
     let (name, _) = @kernel.dest_const(c)
     set_skip_name(compset)(name)(opt)
@@ -1464,51 +1271,49 @@ pub fn set_skip(
 ///|
 /// bool_redns
 fn step_12() -> Unit raise {
-  let t191 = @list.List([
-      @class.thm("COND_CLAUSES"),
-      @class.thm("COND_ID"),
-      @class.thm("NOT_CLAUSES"),
-      @theorems.thm("AND_CLAUSES"),
-      @theorems.thm("OR_CLAUSES"),
-      @theorems.thm("IMP_CLAUSES"),
-      @theorems.thm("EQ_CLAUSES"),
-    ]).map(lazyfy_thm)
-  thm_store.set_list("bool_redns", t191.prepend(strictify_thm(@pair.thm("LET_DEF"))))
+  let redns = @list.List([
+    @class.thm("COND_CLAUSES"),
+    @class.thm("COND_ID"),
+    @class.thm("NOT_CLAUSES"),
+    @theorems.thm("AND_CLAUSES"),
+    @theorems.thm("OR_CLAUSES"),
+    @theorems.thm("IMP_CLAUSES"),
+    @theorems.thm("EQ_CLAUSES"),
+  ]).map(lazyfy_thm)
+  thm_store.set_list(
+    "bool_redns",
+    redns.prepend(strictify_thm(@pair.thm("LET_DEF"))),
+  )
 }
 
 ///|
 /// `bool_compset`
-pub fn bool_compset(x192 : Unit) -> Compset raise {
-  let _ = x192
+pub fn bool_compset(_ : Unit) -> Compset raise {
   let base = from_list(thm_store.get_list("bool_redns"))
-  match set_skip(base, @term_syntax.parse_term("(COND : (Bool, A, A) -> A)"), None) {
-    _ => base
-  }
+  set_skip(base, @term_syntax.parse_term("(COND : (Bool, A, A) -> A)"), None)
+  base
 }
 
 ///|
 /// `basic_compset`
-pub fn basic_compset(x193 : Unit) -> Compset raise {
-  let _ = x193
+pub fn basic_compset(_ : Unit) -> Compset raise {
   let basic_rws0 = @simp.basic_rewrites()
   let lhs_lambda_rules = @list.List([
-      @class.thm("SELECT_REFL"),
-      @theorems.thm("FORALL_SIMP"),
-      @theorems.thm("EXISTS_SIMP"),
-    ]).map(@bool.spec_all)
-  let basic_rws = basic_rws0.filter(fn(x194 : @kernel.Thm) -> Bool {
-      let th = x194
-      !lhs_lambda_rules.contains(th)
-    })
+    @class.thm("SELECT_REFL"),
+    @theorems.thm("FORALL_SIMP"),
+    @theorems.thm("EXISTS_SIMP"),
+  ]).map(@bool.spec_all)
+  let basic_rws = basic_rws0.filter(th => !lhs_lambda_rules.contains(th))
   let cs = new_compset(basic_rws.map(lazyfy_thm))
-  @simp.basic_convs().each(fn(
-      x195 : (String, (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)),
-    ) -> Unit raise {
-      let (_, (pat, the_conv)) = x195
-      let (cst, args) = @basics.strip_comb(pat)
-      add_conv((cst, Int::to_int64(args.length()), the_conv), cs)
-    })
-  add_conv((@term_syntax.parse_term("(LET : ((A) -> B, A) -> B)"), 2L, @pair.let_conv), cs)
+  @simp.basic_convs().each(entry => {
+    let (_, (pat, the_conv)) = entry
+    let (cst, args) = @basics.strip_comb(pat)
+    add_conv((cst, Int32::to_int64(args.length()), the_conv), cs)
+  })
+  add_conv(
+    (@term_syntax.parse_term("(LET : ((A) -> B, A) -> B)"), 2L, @pair.let_conv),
+    cs,
+  )
   set_skip(cs, @term_syntax.parse_term("(COND : (Bool, A, A) -> A)"), None)
   cs
 }
@@ -1574,37 +1379,28 @@ pub fn eval_tac(g : @tactics.Goal) -> @tactics.Goalstate raise {
 
 ///|
 /// `same_const`
-fn same_const(x209 : @kernel.Term, x210 : @kernel.Term) -> Bool raise {
-  let c1 = x209
-  let c2 = x210
-  let t211 = @kernel.dest_const(c2).0
-  @kernel.dest_const(c1).0 == t211
+fn same_const(c1 : @kernel.Term, c2 : @kernel.Term) -> Bool raise {
+  let name2 = @kernel.dest_const(c2).0
+  @kernel.dest_const(c1).0 == name2
 }
 
 ///|
 /// `OR`
-fn or(
-  x212 : @list.List[@kernel.Term],
-) -> ((@kernel.Term) -> Bool raise) {
-  match x212 {
-    Empty => fn(_ : @kernel.Term) -> Bool { false }
-    More(x, tail=Empty) => (x216 : @kernel.Term) => same_const(x, x216)
-    More(h, tail=t) =>
-      fn(x217 : @kernel.Term) -> Bool raise {
-        let x_1 = x217
-        same_const(h, x_1) || or(t)(x_1)
-      }
+fn or(clist : @list.List[@kernel.Term]) -> (@kernel.Term) -> Bool raise {
+  match clist {
+    Empty => _ => false
+    More(x, tail=Empty) => tm => same_const(x, tm)
+    More(h, tail=t) => tm => same_const(h, tm) || or(t)(tm)
   }
 }
 
 ///|
 /// `RESTR_EVAL_CONV`
 pub fn restr_eval_conv(
-  x218 : @list.List[@kernel.Term],
-) -> ((@kernel.Term) -> @kernel.Thm raise) {
-  let clist = x218
-  let t220 = (stoppers(), Some(or(clist)))
-  (x221 : @kernel.Term) => with_flag(t220, eval_conv, x221)
+  clist : @list.List[@kernel.Term],
+) -> (@kernel.Term) -> @kernel.Thm raise {
+  let flag_val = (stoppers(), Some(or(clist)))
+  tm => with_flag(flag_val, eval_conv, tm)
 }
 
 ///|
