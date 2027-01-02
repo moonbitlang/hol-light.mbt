@@ -1087,26 +1087,106 @@ pub fn asm_tac(
 }
 
 ///|
+fn is_using_reserved_word(n : String) -> Bool {
+  n
+  is ("let"
+  | "in"
+  | "and"
+  | "if"
+  | "then"
+  | "else"
+  | "match"
+  | "with"
+  | "function"
+  | "when")
+}
+
+///|
+fn is_ascii_char(s : String, i : Int32, c : Char) -> Bool {
+  i < s.length() && s.code_unit_at(i).to_int() == c.to_int()
+}
+
+///|
+fn is_ascii_class(s : String, i : Int32, pred : (String) -> Bool) -> Bool {
+  if i >= s.length() {
+    return false
+  }
+  let cu = s.code_unit_at(i).to_int()
+  cu < 128 && pred(cu.unsafe_to_char().to_string())
+}
+
+///|
+fn scan_run(s : String, i : Int32, pred : (String) -> Bool) -> Int32 {
+  for j = i; is_ascii_class(s, j, pred); {
+    continue j + 1
+  } nobreak {
+    j
+  }
+}
+
+///|
+fn scan_using_ident(s : String, i : Int32) -> Int32 {
+  if is_ascii_char(s, i, '_') {
+    let mut j = i
+    while is_ascii_char(s, j, '_') {
+      while is_ascii_char(s, j, '_') {
+        j += 1
+      }
+      let k = scan_run(s, j, @printer.isalnum)
+      j = if k > j { k } else { scan_run(s, j, @printer.issymb) }
+    }
+    j
+  } else {
+    scan_run(s, i, @printer.isalnum)
+  }
+}
+
+///|
+fn parse_using_pattern(s : String) -> Array[String] raise {
+  let n = s.length()
+  let names = []
+  for i = 0 {
+    let j = scan_run(s, i, @printer.isspace)
+    if j == n {
+      break names
+    }
+    if is_ascii_char(s, j, '/') &&
+      is_ascii_char(s, j + 1, '/') &&
+      !is_ascii_class(s, j + 2, @printer.issymb) &&
+      !is_ascii_char(s, j + 2, '_') {
+      let end = for m in (j + 2)..<n {
+        if is_ascii_char(s, m, '\n') {
+          break m
+        }
+      } nobreak {
+        n
+      }
+      continue end
+    }
+    if !is_ascii_class(s, j, @printer.isalnum) {
+      raise Failure("Invalid using pattern")
+    }
+    let k = scan_using_ident(s, j)
+    let name = s[j:k].to_owned()
+    if is_using_reserved_word(name) {
+      raise Failure("Invalid using pattern")
+    }
+    names.push(name)
+    continue k
+  }
+}
+
+///|
 /// `HYP tac s`: add the assumptions labelled in `s` (space-separated) to
 /// the theorem list.
 pub fn hyp_tac(
   tac : (List[Thm]) -> Tactic raise,
   s : String,
 ) -> ((List[Thm]) -> Tactic raise) raise {
-  let ident : (ArrayView[@lexer.Lexcode]) -> (String, ArrayView[@lexer.Lexcode]) raise = inp => {
-    match inp {
-      [Ident(s), .. rest] if @printer.isalnum(s) => (s, rest)
-      _ => raise @parserutil.Noparse
-    }
-  }
-  let parse_using = @parserutil.many(ident)
-  let (l, rest) = @parserutil.fix("Using pattern", parse_using)(@lexer.lex(s))
-  if !rest.is_empty() {
-    raise Failure("Invalid using pattern")
-  }
-  l.fold(init=tac, (k : (List[Thm]) -> Tactic raise, s : String) => {
-    (l1 : List[Thm]) => use_then(s, th => k(l1.prepend(th)))
-  })
+  parse_using_pattern(s).fold(init=tac, (
+    k : (List[Thm]) -> Tactic raise,
+    name : String,
+  ) => (l1 : List[Thm]) => use_then(name, th => k(l1.prepend(th))))
 }
 
 // ---------------------------------------------------------------------------
