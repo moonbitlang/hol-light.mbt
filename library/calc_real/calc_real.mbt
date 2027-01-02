@@ -1482,17 +1482,17 @@ fn step_14() -> Unit {
   fn log2_1(x154 : @num.Num, x155 : @num.Num) -> @num.Num raise {
     let x = x154
     let y = x155
-    if @num.lt_num(x, @num.num_of_int64(1L)) {
+    if x < @num.num_of_int64(1L) {
       y
     } else {
-      let t156 = @num.add_num(y, @num.num_of_int64(1L))
+      let t156 = y + @num.num_of_int64(1L)
       log2_1(@num.quo_num(x, @num.num_of_int64(2L)), t156)
     }
   }
   log2_c.set(fn(x157 : @num.Num) -> @num.Num raise {
     let x_1 = x157
     let t158 = @num.num_of_int64(0L)
-    log2_1(@num.sub_num(x_1, @num.num_of_int64(1L)), t158)
+    log2_1(x_1 - @num.num_of_int64(1L), t158)
   })
 }
 
@@ -14682,32 +14682,23 @@ fn step_58() -> Unit raise {
     fn(x2086 : @num.Num) -> @num.Num raise {
       let y = x2086
       let q = @num.quo_num(x, y)
-      let r = @num.sub_num(x, @num.mult_num(q, y))
+      let r = x - q * y
       let t2087 = @num.abs_num(y)
-      if @num.le_num(
-          @num.abs_num(@num.mult_num(@num.num_of_int64(2L), r)),
-          t2087,
-        ) {
+      if @num.abs_num(@num.num_of_int64(2L) * r) <= t2087 {
         q
       } else {
         let t2089 = @num.abs_num(y)
-        let t2088 = @num.sub_num(r, y)
-        if @num.le_num(
-            @num.abs_num(@num.mult_num(@num.num_of_int64(2L), t2088)),
-            t2089,
-          ) {
-          @num.add_num(q, @num.num_of_int64(1L))
+        let t2088 = r - y
+        if @num.abs_num(@num.num_of_int64(2L) * t2088) <= t2089 {
+          q + @num.num_of_int64(1L)
         } else {
           let t2091 = @num.abs_num(y)
-          let t2090 = @num.add_num(r, y)
-          if @num.le_num(
-              @num.abs_num(@num.mult_num(@num.num_of_int64(2L), t2090)),
-              t2091,
-            ) {
-            @num.sub_num(q, @num.num_of_int64(1L))
+          let t2090 = r + y
+          if @num.abs_num(@num.num_of_int64(2L) * t2090) <= t2091 {
+            q - @num.num_of_int64(1L)
           } else {
-            let t2092 = " and " + @num.string_of_num(y)
-            let s = @num.string_of_num(x) + t2092
+            let t2092 = " and " + y.to_string()
+            let s = x.to_string() + t2092
             raise Failure("ndiv: " + s)
           }
         }
@@ -14733,8 +14724,8 @@ fn step_58() -> Unit raise {
     fn(x2096 : @num.Num) -> @num.Num raise {
       let n = x2096
       let (n0, y0) = r_1.val
-      if @num.le_num(n, n0) {
-        let t2097 = @num.sub_num(n0, n)
+      if n <= n0 {
+        let t2097 = n0 - n
         let t2098 = @num.power_num(@num.num_of_int64(2L), t2097)
         ndiv(y0)(t2098)
       } else {
@@ -14767,20 +14758,20 @@ fn step_58() -> Unit raise {
     fn(x2105 : @num.Num) -> @kernel.Thm raise {
       let n_1 = x2105
       let (n0_1, y0th) = r_2.val
-      if @num.le_num(n_1, n0_1) {
-        if @num.eq_num(n_1, n0_1) {
+      if n_1 <= n0_1 {
+        if n_1 == n0_1 {
           y0th
         } else {
           let th1 = @calc_num.num_suc_conv(
             @kernel.mk_comb(
               suc_tm,
               @nums.mk_numeral(
-                @num.sub_num(n0_1, @num.add_num(n_1, @num.num_of_int64(1L))),
+                n0_1 - (n_1 + @num.num_of_int64(1L)),
               ),
             ),
           )
           let th2 = @drule.match_mp(thm_store.get("REALCALC_DOWNGRADE"))(th1)
-          let t2106 = @nums.mk_numeral(@num.sub_num(n0_1, n_1))
+          let t2106 = @nums.mk_numeral(n0_1 - n_1)
           let th3 = @calc_num.num_add_conv(mk_add(@nums.mk_numeral(n_1))(t2106))
           let th4 = @drule.match_mp(th2)(th3)
           let th5 = @drule.match_mp(th4)(y0th)
@@ -14892,10 +14883,10 @@ fn step_58() -> Unit raise {
     let n_2 = x2121
     let f_4 = x2122
     let t2123 = @num.abs_num(raw_eval(f_4)(n_2))
-    if @num.lt_num(@num.num_of_int64(1L), t2123) {
+    if @num.num_of_int64(1L) < t2123 {
       n_2
     } else {
-      find_msd(@num.add_num(n_2, @num.num_of_int64(1L)), f_4)
+      find_msd(n_2 + @num.num_of_int64(1L), f_4)
     }
   }
   let t2124 = @num.num_of_int64(0L)
@@ -14909,10 +14900,10 @@ fn step_58() -> Unit raise {
     let n_3 = x2126
     let f_5 = x2127
     let t2128 = @num.abs_num(raw_eval(f_5)(n_3))
-    if @num.lt_num(@num.num_of_int64(32L), t2128) {
+    if @num.num_of_int64(32L) < t2128 {
       n_3
     } else {
-      find_msd_2(@num.add_num(n_3, @num.num_of_int64(1L)), f_5)
+      find_msd_2(n_3 + @num.num_of_int64(1L), f_5)
     }
   }
   let t2129 = @num.num_of_int64(0L)
@@ -14925,7 +14916,7 @@ fn step_58() -> Unit raise {
     let f_6 = x2131
     let k = find_acc(f_6)
     let a = @num.abs_num(raw_eval(f_6)(k))
-    @num.sub_num(k, log2(@num.add_num(a, @num.num_of_int64(1L))))
+    k - log2(a + @num.num_of_int64(1L))
   }
   let t_tm = @term_syntax.parse_term("(t : (Num) -> Real)")
   let n_tm_1 = @term_syntax.parse_term("(n : Num)")
@@ -14943,11 +14934,11 @@ fn step_58() -> Unit raise {
     let acc = x2132
     let i = x2133
     let r_3 = x2134
-    if @num.ge_num(acc, r_3) {
+    if acc >= r_3 {
       i
     } else {
-      let i_p = @num.add_num(i, @num.num_of_int64(1L))
-      calculate_m(@num.mult_num(i_p, acc), i_p, r_3)
+      let i_p = i + @num.num_of_int64(1L)
+      calculate_m(i_p * acc, i_p, r_3)
     }
   }
   fn calculate_exp_sequence(
@@ -14958,19 +14949,19 @@ fn step_58() -> Unit raise {
     let p2 = x2135
     let s_1 = x2136
     let i_1 = x2137
-    if @num.lt_num(i_1, @num.num_of_int64(0L)) {
+    if i_1 < @num.num_of_int64(0L) {
       @list.List([])
-    } else if @num.eq_num(i_1, @num.num_of_int64(0L)) {
+    } else if i_1 == @num.num_of_int64(0L) {
       @list.List([p2])
     } else {
       let acc_1 = calculate_exp_sequence(
         p2,
         s_1,
-        @num.sub_num(i_1, @num.num_of_int64(1L)),
+        i_1 - @num.num_of_int64(1L),
       )
       let t = @lib.hd(acc_1)
-      let t2138 = @num.mult_num(p2, i_1)
-      let t_p = ndiv(@num.mult_num(s_1, t))(t2138)
+      let t2138 = p2 * i_1
+      let t_p = ndiv(s_1 * t)(t2138)
       acc_1.prepend(t_p)
     }
   }
@@ -14988,7 +14979,7 @@ fn step_58() -> Unit raise {
         calculate_exp_sequence(
             p2_1,
             s_2,
-            @num.sub_num(m, @num.num_of_int64(1L)),
+            m - @num.num_of_int64(1L),
           ).rev()
       }
     }
@@ -15029,24 +15020,24 @@ fn step_58() -> Unit raise {
       x2147 : @num.Num,
     ) -> @num.Num raise {
       let n_4 = x2147
-      let t2148 = @num.add_num(n_4, @num.num_of_int64(2L))
+      let t2148 = n_4 + @num.num_of_int64(2L)
       let t2149 = @num.power_num(@num.num_of_int64(2L), t2148)
-      let t2150 = @num.mult_num(@num.num_of_int64(3L), t2149)
+      let t2150 = @num.num_of_int64(3L) * t2149
       let t2151 = @num.num_of_int64(0L)
       let m_1 = calculate_m(@num.num_of_int64(1L), t2151, t2150)
-      let e = log2(@num.mult_num(@num.num_of_int64(2L), m_1))
+      let e = log2(@num.num_of_int64(2L) * m_1)
       let t2152 = @num.num_of_int64(2L)
-      let p_1 = @num.add_num(@num.add_num(n_4, e), t2152)
+      let p_1 = n_4 + e + t2152
       let s_3 = raw_eval(fn1)(p_1)
       let seq = calculate_exp_sequence_1(p_1)(s_3)(m_1)
       let u0 = @lib.itlist(
         fn(x2153 : @num.Num, x2154 : @num.Num) -> @num.Num {
-          @num.add_num(x2153, x2154)
+          x2153 + x2154
         },
         seq,
         @num.num_of_int64(0L),
       )
-      let t2155 = @num.add_num(e, @num.num_of_int64(2L))
+      let t2155 = e + @num.num_of_int64(2L)
       let t2156 = @num.power_num(@num.num_of_int64(2L), t2155)
       ndiv(u0)(t2156)
     }
@@ -15054,14 +15045,14 @@ fn step_58() -> Unit raise {
       x2157 : @num.Num,
     ) -> @kernel.Thm raise {
       let n_5 = x2157
-      let t2158 = @num.add_num(n_5, @num.num_of_int64(2L))
+      let t2158 = n_5 + @num.num_of_int64(2L)
       let t2159 = @num.power_num(@num.num_of_int64(2L), t2158)
-      let t2160 = @num.mult_num(@num.num_of_int64(3L), t2159)
+      let t2160 = @num.num_of_int64(3L) * t2159
       let t2161 = @num.num_of_int64(0L)
       let m_2 = calculate_m(@num.num_of_int64(1L), t2161, t2160)
-      let e_1 = log2(@num.mult_num(@num.num_of_int64(2L), m_2))
+      let e_1 = log2(@num.num_of_int64(2L) * m_2)
       let t2162 = @num.num_of_int64(2L)
-      let p_2 = @num.add_num(@num.add_num(n_5, e_1), t2162)
+      let p_2 = n_5 + e_1 + t2162
       let sth = thm_eval(fn2)(p_2)
       let tm1 = @kernel.rand(@equal.lhand(@kernel.concl(sth)))
       let s_num = @equal.lhand(tm1)
@@ -15070,12 +15061,12 @@ fn step_58() -> Unit raise {
       let seq_1 = calculate_exp_sequence_1(p_2)(s_4)(m_2)
       let u0_1 = @lib.itlist(
         fn(x2163 : @num.Num, x2164 : @num.Num) -> @num.Num {
-          @num.add_num(x2163, x2164)
+          x2163 + x2164
         },
         seq_1,
         @num.num_of_int64(0L),
       )
-      let t2165 = @num.add_num(e_1, @num.num_of_int64(2L))
+      let t2165 = e_1 + @num.num_of_int64(2L)
       let t2166 = @num.power_num(@num.num_of_int64(2L), t2165)
       let u = ndiv(u0_1)(t2166)
       let m_num = @nums.mk_numeral(m_2)
@@ -15164,14 +15155,11 @@ fn step_58() -> Unit raise {
     let k2 = x2173
     let m_3 = x2174
     let r_4 = x2175
-    if @num.ge_num(
-        @num.mult_num(acc_2, @num.add_num(m_3, @num.num_of_int64(1L))),
-        r_4,
-      ) {
+    if acc_2 * (m_3 + @num.num_of_int64(1L)) >= r_4 {
       m_3
     } else {
-      let t2176 = @num.add_num(m_3, @num.num_of_int64(1L))
-      calculate_m_1(@num.mult_num(k2, acc_2), k2, t2176, r_4)
+      let t2176 = m_3 + @num.num_of_int64(1L)
+      calculate_m_1(k2 * acc_2, k2, t2176, r_4)
     }
   }
   fn calculate_ln_sequence(
@@ -15182,23 +15170,20 @@ fn step_58() -> Unit raise {
     let p2_2 = x2177
     let s_5 = x2178
     let i_2 = x2179
-    if @num.lt_num(i_2, @num.num_of_int64(0L)) {
+    if i_2 < @num.num_of_int64(0L) {
       @list.List([])
-    } else if @num.eq_num(i_2, @num.num_of_int64(0L)) {
+    } else if i_2 == @num.num_of_int64(0L) {
       @list.List([s_5])
     } else {
       let acc_3 = calculate_ln_sequence(
         p2_2,
         s_5,
-        @num.sub_num(i_2, @num.num_of_int64(1L)),
+        i_2 - @num.num_of_int64(1L),
       )
       let t_1 = @lib.hd(acc_3)
-      let t2180 = @num.mult_num(p2_2, @num.add_num(i_2, @num.num_of_int64(1L)))
+      let t2180 = p2_2 * (i_2 + @num.num_of_int64(1L))
       let t_p_1 = ndiv(
-        @num.mult_num(
-          @num.mult_num(@num.mult_num(@num.num_of_int64(-1L), s_5), t_1),
-          i_2,
-        ),
+        @num.num_of_int64(-1L) * s_5 * t_1 * i_2,
       )(t2180)
       acc_3.prepend(t_p_1)
     }
@@ -15217,7 +15202,7 @@ fn step_58() -> Unit raise {
         calculate_ln_sequence(
             p2_3,
             s_6,
-            @num.sub_num(m_4, @num.num_of_int64(1L)),
+            m_4 - @num.num_of_int64(1L),
           ).rev()
       }
     }
@@ -15283,26 +15268,26 @@ fn step_58() -> Unit raise {
     ) -> @num.Num raise {
       let n_6 = x2193
       let k_1 = find_ubound(fn1_1)
-      if @num.lt_num(k_1, @num.num_of_int64(1L)) {
+      if k_1 < @num.num_of_int64(1L) {
         raise Failure("ln of number not provably <= 1/2")
       } else {
         let k2_1 = @num.power_num(@num.num_of_int64(2L), k_1)
-        let t2194 = @num.add_num(n_6, @num.num_of_int64(2L))
+        let t2194 = n_6 + @num.num_of_int64(2L)
         let t2195 = @num.power_num(@num.num_of_int64(2L), t2194)
         let m_5 = calculate_m_1(k2_1, k2_1, @num.num_of_int64(0L), t2195)
-        let e_2 = log2(@num.mult_num(@num.num_of_int64(3L), m_5))
+        let e_2 = log2(@num.num_of_int64(3L) * m_5)
         let t2196 = @num.num_of_int64(2L)
-        let p_4 = @num.add_num(@num.add_num(n_6, e_2), t2196)
+        let p_4 = n_6 + e_2 + t2196
         let s_7 = raw_eval(fn1_1)(p_4)
         let seq_2 = calculate_ln_sequence_1(p_4)(s_7)(m_5)
         let u0_2 = @lib.itlist(
           fn(x2197 : @num.Num, x2198 : @num.Num) -> @num.Num {
-            @num.add_num(x2197, x2198)
+            x2197 + x2198
           },
           seq_2,
           @num.num_of_int64(0L),
         )
-        let t2199 = @num.add_num(e_2, @num.num_of_int64(2L))
+        let t2199 = e_2 + @num.num_of_int64(2L)
         let t2200 = @num.power_num(@num.num_of_int64(2L), t2199)
         ndiv(u0_2)(t2200)
       }
@@ -15312,16 +15297,16 @@ fn step_58() -> Unit raise {
     ) -> @kernel.Thm raise {
       let n_7 = x2201
       let k_2 = find_ubound(fn1_1)
-      if @num.lt_num(k_2, @num.num_of_int64(1L)) {
+      if k_2 < @num.num_of_int64(1L) {
         raise Failure("ln of number not provably <= 1/2")
       } else {
         let k2_2 = @num.power_num(@num.num_of_int64(2L), k_2)
-        let t2202 = @num.add_num(n_7, @num.num_of_int64(2L))
+        let t2202 = n_7 + @num.num_of_int64(2L)
         let t2203 = @num.power_num(@num.num_of_int64(2L), t2202)
         let m_6 = calculate_m_1(k2_2, k2_2, @num.num_of_int64(0L), t2203)
-        let e_3 = log2(@num.mult_num(@num.num_of_int64(3L), m_6))
+        let e_3 = log2(@num.num_of_int64(3L) * m_6)
         let t2204 = @num.num_of_int64(2L)
-        let p_5 = @num.add_num(@num.add_num(n_7, e_3), t2204)
+        let p_5 = n_7 + e_3 + t2204
         let sth_1 = thm_eval(fn2_1)(p_5)
         let tm1_1 = @kernel.rand(@equal.lhand(@kernel.concl(sth_1)))
         let s_num_1 = @equal.lhand(tm1_1)
@@ -15330,12 +15315,12 @@ fn step_58() -> Unit raise {
         let seq_3 = calculate_ln_sequence_1(p_5)(s_8)(m_6)
         let u0_3 = @lib.itlist(
           fn(x2205 : @num.Num, x2206 : @num.Num) -> @num.Num {
-            @num.add_num(x2205, x2206)
+            x2205 + x2206
           },
           seq_3,
           @num.num_of_int64(0L),
         )
-        let t2207 = @num.add_num(e_3, @num.num_of_int64(2L))
+        let t2207 = e_3 + @num.num_of_int64(2L)
         let t2208 = @num.power_num(@num.num_of_int64(2L), t2207)
         let u_1 = ndiv(u0_3)(t2208)
         let m_num_1 = @nums.mk_numeral(m_6)
@@ -15423,19 +15408,16 @@ fn step_58() -> Unit raise {
     let (a_3, b_2) = x2213
     let y_2 = x2214
     let t2215 = @num.num_of_int64(1L)
-    if @num.le_num(@num.abs_num(@num.sub_num(a_3, b_2)), t2215) {
-      if @num.le_num(
-          @num.abs_num(@num.sub_num(@num.mult_num(a_3, a_3), y_2)),
-          a_3,
-        ) {
+    if @num.abs_num(a_3 - b_2) <= t2215 {
+      if @num.abs_num(a_3 * a_3 - y_2) <= a_3 {
         a_3
       } else {
         b_2
       }
     } else {
       let t2216 = @num.num_of_int64(2L)
-      let c = @num.quo_num(@num.add_num(a_3, b_2), t2216)
-      if @num.le_num(@num.mult_num(c, c), y_2) {
+      let c = @num.quo_num(a_3 + b_2, t2216)
+      if c * c <= y_2 {
         isolate_sqrt((c, b_2), y_2)
       } else {
         isolate_sqrt((a_3, c), y_2)
@@ -15634,7 +15616,7 @@ fn step_58() -> Unit raise {
     ) -> @num.Num raise {
       let n_9 = x2240
       let t2241 = raw_eval(fn1_2)(n_9)
-      num_sqrt(@num.mult_num(@num.power_num(@num.num_of_int64(2L), n_9), t2241))
+      num_sqrt(@num.power_num(@num.num_of_int64(2L), n_9) * t2241)
     }
     let thm_fn_2 : (@num.Num) -> @kernel.Thm raise = fn(
       x2242 : @num.Num,
@@ -15702,7 +15684,7 @@ fn step_58() -> Unit raise {
           ) -> @num.Num raise {
             let acc_4 = x2251
             @num.floor_num(
-              @num.mult_num(@num.power_num(@num.num_of_int64(2L), acc_4), x_1),
+              @num.power_num(@num.num_of_int64(2L), acc_4) * x_1,
             )
           }
           let thm_fn_3 : (@num.Num) -> @kernel.Thm raise = fn(
@@ -15710,7 +15692,7 @@ fn step_58() -> Unit raise {
           ) -> @kernel.Thm raise {
             let acc_5 = x2252
             let a_4 = @num.floor_num(
-              @num.mult_num(@num.power_num(@num.num_of_int64(2L), acc_5), x_1),
+              @num.power_num(@num.num_of_int64(2L), acc_5) * x_1,
             )
             let atm = @calc_int.mk_realintconst(a_4)
             let rtm = @kernel.mk_comb(
@@ -15737,7 +15719,7 @@ fn step_58() -> Unit raise {
               x2254 : @num.Num,
             ) -> @num.Num raise {
               let acc_6 = x2254
-              @num.minus_num(raw_eval(rfn)(acc_6))
+              -raw_eval(rfn)(acc_6)
             }
             let thm_fn_4 : (@num.Num) -> @kernel.Thm raise = fn(
               x2255 : @num.Num,
@@ -15795,7 +15777,7 @@ fn step_58() -> Unit raise {
             let x0 = raw_eval(rfn_2)(t2261)
             let ax0 = @num.abs_num(x0)
             let t2262 = @num.num_of_int64(1L)
-            let r_6 = @num.sub_num(log2(ax0), t2262)
+            let r_6 = log2(ax0) - t2262
             let get_ek : (@num.Num) -> (@num.Num, @num.Num) raise = fn(
               x2263 : @num.Num,
             ) -> (@num.Num, @num.Num) raise {
@@ -15803,21 +15785,18 @@ fn step_58() -> Unit raise {
               if Compare::compare(r_6, @num.num_of_int64(0L)) < 0 {
                 let p_6 = find_msd_1(rfn_2)
                 let t2264 = @num.num_of_int64(1L)
-                let e_4 = @num.add_num(@num.add_num(acc_10, p_6), t2264)
-                let k_4 = @num.add_num(e_4, p_6)
+                let e_4 = acc_10 + p_6 + t2264
+                let k_4 = e_4 + p_6
                 (e_4, k_4)
               } else {
-                let t2265 = @num.mult_num(@num.num_of_int64(2L), r_6)
-                let k0 = @num.sub_num(
-                  @num.add_num(acc_10, @num.num_of_int64(1L)),
-                  t2265,
-                )
-                let k_5 = if @num.lt_num(k0, @num.num_of_int64(0L)) {
+                let t2265 = @num.num_of_int64(2L) * r_6
+                let k0 = acc_10 + @num.num_of_int64(1L) - t2265
+                let k_5 = if k0 < @num.num_of_int64(0L) {
                   @num.num_of_int64(0L)
                 } else {
                   k0
                 }
-                let e_5 = @num.add_num(r_6, k_5)
+                let e_5 = r_6 + k_5
                 (e_5, k_5)
               }
             }
@@ -15826,7 +15805,7 @@ fn step_58() -> Unit raise {
             ) -> @num.Num raise {
               let acc_11 = x2266
               let (_, k_6) = get_ek(acc_11)
-              let t2267 = @num.add_num(acc_11, k_6)
+              let t2267 = acc_11 + k_6
               let nk2 = @num.power_num(@num.num_of_int64(2L), t2267)
               let t2268 = raw_eval(rfn_2)(k_6)
               ndiv(nk2)(t2268)
@@ -15836,7 +15815,7 @@ fn step_58() -> Unit raise {
             ) -> @kernel.Thm raise {
               let acc_12 = x2269
               let (e_6, k_7) = get_ek(acc_12)
-              let t2270 = @num.add_num(acc_12, k_7)
+              let t2270 = acc_12 + k_7
               let nk2_1 = @num.power_num(@num.num_of_int64(2L), t2270)
               let th1_6 = thm_eval(tfn_2)(k_7)
               let atm_1 = @equal.lhand(
@@ -15922,16 +15901,16 @@ fn step_58() -> Unit raise {
                 x2276 : @num.Num,
               ) -> @num.Num raise {
                 let acc_13 = x2276
-                let acc_p = @num.add_num(acc_13, @num.num_of_int64(2L))
+                let acc_p = acc_13 + @num.num_of_int64(2L)
                 let t2278 = @num.num_of_int64(4L)
                 let t2277 = raw_eval(rfn2)(acc_p)
-                ndiv(@num.add_num(raw_eval(rfn1)(acc_p), t2277))(t2278)
+                ndiv(raw_eval(rfn1)(acc_p) + t2277)(t2278)
               }
               let thm_fn_7 : (@num.Num) -> @kernel.Thm raise = fn(
                 x2279 : @num.Num,
               ) -> @kernel.Thm raise {
                 let acc_14 = x2279
-                let acc_p_1 = @num.add_num(acc_14, @num.num_of_int64(2L))
+                let acc_p_1 = acc_14 + @num.num_of_int64(2L)
                 let th1_7 = @kernel.inst_rule(
                   @list.List([(@nums.mk_numeral(acc_14), n_tm)]),
                   thm_store.get("REALCALC_ADD"),
@@ -15952,7 +15931,7 @@ fn step_58() -> Unit raise {
                 )
                 let t2281 = @num.num_of_int64(4L)
                 let ci = @calc_int.mk_realintconst(
-                  ndiv(@num.add_num(n1, n2))(t2281),
+                  ndiv(n1 + n2)(t2281),
                 )
                 let th7_2 = @kernel.inst_rule(@list.List([(ci, c_tm)]), th6_2)
                 let th8_1 = @bool.eqt_elim(
@@ -15971,21 +15950,21 @@ fn step_58() -> Unit raise {
                 x2283 : @num.Num,
               ) -> (@num.Num, @num.Num) raise {
                 let acc_15 = x2283
-                let n_p = @num.add_num(acc_15, @num.num_of_int64(2L))
+                let n_p = acc_15 + @num.num_of_int64(2L)
                 let r_7 = @num.quo_num(n_p, @num.num_of_int64(2L))
-                let s_9 = @num.sub_num(n_p, r_7)
+                let s_9 = n_p - r_7
                 let p_7 = log2(@num.abs_num(raw_eval(rfn1_1)(r_7)))
                 let q_1 = log2(@num.abs_num(raw_eval(rfn2_1)(s_9)))
                 let t2284 = @num.num_of_int64(1L)
-                let k_8 = @num.add_num(@num.add_num(q_1, r_7), t2284)
+                let k_8 = q_1 + r_7 + t2284
                 let t2285 = @num.num_of_int64(1L)
-                let l_1 = @num.add_num(@num.add_num(p_7, s_9), t2285)
-                if @num.eq_num(p_7, @num.num_of_int64(0L)) &&
-                  @num.eq_num(q_1, @num.num_of_int64(0L)) {
-                  if @num.lt_num(k_8, l_1) {
-                    (@num.add_num(k_8, @num.num_of_int64(1L)), l_1)
+                let l_1 = p_7 + s_9 + t2285
+                if p_7 == @num.num_of_int64(0L) &&
+                  q_1 == @num.num_of_int64(0L) {
+                  if k_8 < l_1 {
+                    (k_8 + @num.num_of_int64(1L), l_1)
                   } else {
-                    (k_8, @num.add_num(l_1, @num.num_of_int64(1L)))
+                    (k_8, l_1 + @num.num_of_int64(1L))
                   }
                 } else {
                   (k_8, l_1)
@@ -15996,17 +15975,17 @@ fn step_58() -> Unit raise {
               ) -> @num.Num raise {
                 let acc_16 = x2286
                 let (k_9, l_2) = get_kl(acc_16)
-                let m_7 = @num.sub_num(@num.add_num(k_9, l_2), acc_16)
+                let m_7 = k_9 + l_2 - acc_16
                 let t2288 = @num.power_num(@num.num_of_int64(2L), m_7)
                 let t2287 = raw_eval(rfn2_1)(l_2)
-                ndiv(@num.mult_num(raw_eval(rfn1_1)(k_9), t2287))(t2288)
+                ndiv(raw_eval(rfn1_1)(k_9) * t2287)(t2288)
               }
               let thm_fn_8 : (@num.Num) -> @kernel.Thm raise = fn(
                 x2289 : @num.Num,
               ) -> @kernel.Thm raise {
                 let acc_17 = x2289
                 let (k_10, l_3) = get_kl(acc_17)
-                let m_8 = @num.sub_num(@num.add_num(k_10, l_3), acc_17)
+                let m_8 = k_10 + l_3 - acc_17
                 let th1a = thm_eval(tfn1_1)(k_10)
                 let th1b = thm_eval(tfn2_1)(l_3)
                 let a_6 = @calc_int.dest_realintconst(
@@ -16016,7 +15995,7 @@ fn step_58() -> Unit raise {
                   @equal.lhand(@kernel.rand(@equal.lhand(@kernel.concl(th1b)))),
                 )
                 let t2290 = @num.power_num(@num.num_of_int64(2L), m_8)
-                let c_1 = ndiv(@num.mult_num(a_6, b_4))(t2290)
+                let c_1 = ndiv(a_6 * b_4)(t2290)
                 let ntm_1 = @nums.mk_numeral(acc_17)
                 let mtm = @nums.mk_numeral(m_8)
                 let ctm = @calc_int.mk_realintconst(c_1)
@@ -16401,32 +16380,32 @@ fn step_64() -> Unit raise {
   let t2339 = (
     @term_syntax.parse_term("(op_eq : (Real, Real) -> Bool)"),
     fn(x2337 : @num.Num) -> ((@num.Num) -> Bool raise) {
-      fn(x2338 : @num.Num) -> Bool { @num.eq_num(x2337, x2338) }
+      fn(x2338 : @num.Num) -> Bool { x2337 == x2338 }
     },
   )
   let t2340 = (
     @term_syntax.parse_term("real_ge"),
     fn(x2335 : @num.Num) -> ((@num.Num) -> Bool raise) {
-      fn(x2336 : @num.Num) -> Bool { @num.ge_num(x2335, x2336) }
+      fn(x2336 : @num.Num) -> Bool { x2335 >= x2336 }
     },
   )
   let t2341 = (
     @term_syntax.parse_term("real_gt"),
     fn(x2333 : @num.Num) -> ((@num.Num) -> Bool raise) {
-      fn(x2334 : @num.Num) -> Bool { @num.gt_num(x2333, x2334) }
+      fn(x2334 : @num.Num) -> Bool { x2333 > x2334 }
     },
   )
   let t2342 = (
     @term_syntax.parse_term("real_le"),
     fn(x2331 : @num.Num) -> ((@num.Num) -> Bool raise) {
-      fn(x2332 : @num.Num) -> Bool { @num.le_num(x2331, x2332) }
+      fn(x2332 : @num.Num) -> Bool { x2331 <= x2332 }
     },
   )
   let pops = @list.List([
     (
       @term_syntax.parse_term("real_lt"),
       fn(x2329 : @num.Num) -> ((@num.Num) -> Bool raise) {
-        fn(x2330 : @num.Num) -> Bool { @num.lt_num(x2329, x2330) }
+        fn(x2330 : @num.Num) -> Bool { x2329 < x2330 }
       },
     ),
     t2342,
@@ -16442,18 +16421,15 @@ fn step_64() -> Unit raise {
     let rfn1 = x2343
     let rfn2 = x2344
     let n = x2345
-    if @num.gt_num(n, @num.num_of_int64(1000L)) {
+    if n > @num.num_of_int64(1000L) {
       raise Failure("realcalc_rel_conv: too close to discriminate")
     } else {
       let t2347 = @num.num_of_int64(4L)
       let t2346 = raw_eval(rfn2)(n)
-      if @num.ge_num(
-          @num.abs_num(@num.sub_num(raw_eval(rfn1)(n), t2346)),
-          t2347,
-        ) {
+      if @num.abs_num(raw_eval(rfn1)(n) - t2346) >= t2347 {
         n
       } else {
-        find_n(rfn1, rfn2, @num.add_num(n, @num.num_of_int64(1L)))
+        find_n(rfn1, rfn2, n + @num.num_of_int64(1L))
       }
     }
   }
@@ -16508,18 +16484,15 @@ fn step_65() -> Unit raise {
     let rfn1 = x2354
     let rfn2 = x2355
     let n = x2356
-    if @num.gt_num(n, @num.num_of_int64(1000L)) {
+    if n > @num.num_of_int64(1000L) {
       raise Failure("realcalc_rel_conv: too close to discriminate")
     } else {
       let t2358 = @num.num_of_int64(4L)
       let t2357 = raw_eval(rfn2)(n)
-      if @num.ge_num(
-          @num.abs_num(@num.sub_num(raw_eval(rfn1)(n), t2357)),
-          t2358,
-        ) {
+      if @num.abs_num(raw_eval(rfn1)(n) - t2357) >= t2358 {
         n
       } else {
-        find_n(rfn1, rfn2, @num.add_num(n, @num.num_of_int64(1L)))
+        find_n(rfn1, rfn2, n + @num.num_of_int64(1L))
       }
     }
   }

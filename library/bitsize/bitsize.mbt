@@ -828,7 +828,7 @@ fn step_25() -> Unit {
   fn bitfun(x112 : Int64, x113 : @num.Num) -> Int64 raise {
     let k = x112
     let n = x113
-    if @num.eq_num(n, @num.num_0) {
+    if n == @num.num_0 {
       k
     } else {
       let t114 = @num.quo_num(n, @num.num_2)

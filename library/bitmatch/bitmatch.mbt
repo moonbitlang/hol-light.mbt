@@ -833,7 +833,7 @@ fn step_22() -> Unit raise {
               ) => {
               let t112 = @basics.dest_finty(i)
               let t113 = @num.power_num(@num.num_of_int64(2L), t112)
-              if @num.lt_num(@basics.dest_numeral(a_1), t113) {
+              if @basics.dest_numeral(a_1) < t113 {
                 a_1
               } else {
                 raise Failure("numeral out of range")
@@ -1922,7 +1922,7 @@ fn step_38() -> Unit raise {
         match aty {
           @kernel.HolType::Tyapp(_, More(n_p, tail=Empty)) => {
             let n_p_p = @basics.dest_finty(n_p)
-            if @num.lt_num(i_p_p, n_p_p) {
+            if i_p_p < n_p_p {
               match a_p {
                 @kernel.Term::Comb(@kernel.Term::Const("word1", _), b_p) =>
                   @kernel.inst_rule(@list.List([(p_p, p), (b_p, b)]), word1_eq)
@@ -1968,7 +1968,7 @@ fn step_38() -> Unit raise {
                 @kernel.inst(@list.List([(n_p, n)]), di),
               )
               let n_p_2 = @equal.rhs(@kernel.concl(th1_1))
-              let m_p_1 = @nums.mk_numeral(@num.sub_num(i_p_p, n_p_p))
+              let m_p_1 = @nums.mk_numeral(i_p_p - n_p_p)
               let th2_1 = @calc_num.num_add_conv(
                 @kernel.mk_comb(@kernel.mk_comb(pl, m_p_1), n_p_2),
               )
@@ -3828,7 +3828,7 @@ pub fn bitpat_matches(x442 : @kernel.Term, x443 : @num.Num) -> Int64? raise {
           @kernel.Term::Const("word1", _),
           @kernel.Term::Const("T", _)
         ) =>
-          if @num.eq_num(a_p, @num.num_of_int64(1L)) {
+          if a_p == @num.num_of_int64(1L) {
             None
           } else {
             Some(0L)
@@ -3837,7 +3837,7 @@ pub fn bitpat_matches(x442 : @kernel.Term, x443 : @num.Num) -> Int64? raise {
           @kernel.Term::Const("word1", _),
           @kernel.Term::Const("F", _)
         ) =>
-          if @num.eq_num(a_p, @num.num_of_int64(0L)) {
+          if a_p == @num.num_of_int64(0L) {
             None
           } else {
             Some(0L)
@@ -3848,7 +3848,7 @@ pub fn bitpat_matches(x442 : @kernel.Term, x443 : @num.Num) -> Int64? raise {
         ) => None
         @kernel.Term::Comb(@kernel.Term::Const("word", _), n_2) => {
           let n_p = @basics.dest_numeral(n_2)
-          if @num.eq_num(a_p, n_p) {
+          if a_p == n_p {
             None
           } else {
             fn f(x445 : Int64, x446 : Int64) -> Int64 raise {
@@ -3878,7 +3878,7 @@ pub fn bitpat_matches(x442 : @kernel.Term, x443 : @num.Num) -> Int64? raise {
       }
     }
     @kernel.Term::Const("NILPAT", _) =>
-      if @num.eq_num(i, @num.num_of_int64(0L)) {
+      if i == @num.num_of_int64(0L) {
         None
       } else {
         raise Failure("bitpat_matches: out of range")
@@ -4395,7 +4395,7 @@ fn step_52() -> Unit raise {
               @kernel.Term::Const("T", _) => (ls, true)
               @kernel.Term::Const("F", _) => (ls, false)
               @kernel.Term::Var(_, _) => {
-                let b = @num.eq_num(a_p, @num.num_of_int64(1L))
+                let b = a_p == @num.num_of_int64(1L)
                 (ls.prepend((if b { t } else { f }, a_1)), b)
               }
               _ => raise Failure("inst_bitpat_numeral")
@@ -4406,7 +4406,7 @@ fn step_52() -> Unit raise {
                 th_p,
                 if b_1 {
                   @kernel.inst_rule(@list.List([(x, ex), (p_p_1, ep)]), w1t)
-                } else if @num.eq_num(i, @num.num_of_int64(0L)) {
+                } else if i == @num.num_of_int64(0L) {
                   @kernel.inst_rule(@list.List([(p_p_1, ep)]), w1f0)
                 } else {
                   @kernel.inst_rule(@list.List([(x, ex), (p_p_1, ep)]), w1f)

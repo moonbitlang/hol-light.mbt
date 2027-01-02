@@ -754,12 +754,12 @@ fn step_31() -> Unit raise {
     } else {
       let m = @basics.dest_numeral(mt)
       let n = @basics.dest_numeral(nt)
-      if @num.lt_num(n, m) {
+      if n < m {
         @drule.mp_conv(
           @calc_num.num_lt_conv,
           @kernel.inst_rule(@list.List([(mt, m_tm), (nt, n_tm)]), pth_0),
         )
-      } else if @num.eq_num(n, m) {
+      } else if n == m {
         @kernel.inst_rule(@list.List([(mt, m_tm)]), pth_1)
       } else {
         let th = @drule.mp_conv(
@@ -11742,7 +11742,7 @@ fn step_205() -> Unit raise {
             let (mtm, ntm) = @basics.dest_binop(ns_tm, mn)
             let m = @basics.dest_numeral(mtm)
             let n = @basics.dest_numeral(ntm)
-            if @num.lt_num(n, m) {
+            if n < m {
               let th1 = @kernel.inst_rule(
                 @list.List([(ftm, f_tm), (mtm, m_tm), (ntm, n_tm)]),
                 pth_0,
@@ -11753,7 +11753,7 @@ fn step_205() -> Unit raise {
                   @calc_num.num_lt_conv(@equal.lhand(@kernel.concl(th1))),
                 ),
               )
-            } else if @num.eq_num(n, m) {
+            } else if n == m {
               let t1438 = @kernel.inst_rule(
                 @list.List([(ftm, f_tm), (mtm, m_tm)]),
                 pth_1,
@@ -15676,7 +15676,7 @@ fn step_315() -> Unit raise {
             let (mtm, ntm) = @basics.dest_binop(ns_tm, mn)
             let m = @basics.dest_numeral(mtm)
             let n = @basics.dest_numeral(ntm)
-            if @num.lt_num(n, m) {
+            if n < m {
               let th1 = @kernel.inst_rule(
                 @list.List([(ftm, f_tm), (mtm, m_tm), (ntm, n_tm)]),
                 pth_0,
@@ -15687,7 +15687,7 @@ fn step_315() -> Unit raise {
                   @calc_num.num_lt_conv(@equal.lhand(@kernel.concl(th1))),
                 ),
               )
-            } else if @num.eq_num(n, m) {
+            } else if n == m {
               let t1912 = @kernel.inst_rule(
                 @list.List([(ftm, f_tm), (mtm, m_tm)]),
                 pth_1,

@@ -21,7 +21,7 @@ pub fn is_realintconst(x1 : @kernel.Term) -> Bool raise {
       @kernel.Term::Comb(@kernel.Term::Const("real_of_num", _), n_1)
     ) =>
       @nums.is_numeral(n_1) &&
-      !@num.eq_num(@basics.dest_numeral(n_1), @num.num_0)
+      @basics.dest_numeral(n_1) != @num.num_0
     _ => false
   }
 }
@@ -38,8 +38,8 @@ pub fn dest_realintconst(x2 : @kernel.Term) -> @num.Num raise {
       @kernel.Term::Comb(@kernel.Term::Const("real_of_num", _), n_1)
     ) => {
       let nn = @basics.dest_numeral(n_1)
-      if @num.neq_num(nn, @num.num_0) {
-        @num.minus_num(@basics.dest_numeral(n_1))
+      if nn != @num.num_0 {
+        -@basics.dest_numeral(n_1)
       } else {
         raise Failure("dest_realintconst")
       }
@@ -61,8 +61,8 @@ fn step_1() -> Unit raise {
   }
   mk_realintconst_c.set(fn(x4 : @num.Num) -> @kernel.Term raise {
     let x = x4
-    if @num.lt_num(x, @num.num_0) {
-      @kernel.mk_comb(neg_tm, mk_numconst(@num.minus_num(x)))
+    if x < @num.num_0 {
+      @kernel.mk_comb(neg_tm, mk_numconst(-x))
     } else {
       mk_numconst(x)
     }
@@ -93,8 +93,8 @@ pub fn is_ratconst(x5 : @kernel.Term) -> Bool raise {
       (if is_realintconst(q) {
         let m = dest_realintconst(p)
         let n = dest_realintconst(q)
-        @num.gt_num(n, @num.num_1) &&
-        @num.eq_num(@num.gcd_num(m, n), @num.num_1)
+        n > @num.num_1 &&
+        @num.gcd_num(m, n) == @num.num_1
       } else {
         false
       })
@@ -113,8 +113,8 @@ pub fn rat_of_term(x6 : @kernel.Term) -> @num.Num raise {
     ) => {
       let m = dest_realintconst(p)
       let n = dest_realintconst(q)
-      if @num.gt_num(n, @num.num_1) &&
-        @num.eq_num(@num.gcd_num(m, n), @num.num_1) {
+      if n > @num.num_1 &&
+        @num.gcd_num(m, n) == @num.num_1 {
         @num.div_num(m, n)
       } else {
         raise Failure("rat_of_term")
@@ -132,7 +132,7 @@ fn step_2() -> Unit raise {
     let x = x7
     let (p, q) = @num.numdom(x)
     let ptm = mk_realintconst(p)
-    if @num.eq_num(q, @num.num_1) {
+    if q == @num.num_1 {
       ptm
     } else {
       let t8 = mk_realintconst(q)
@@ -1691,8 +1691,8 @@ fn step_25() -> Unit raise {
                   let n = @kernel.rand(r)
                   let m_p = @basics.dest_numeral(m)
                   let n_p = @basics.dest_numeral(n)
-                  if @num.le_num(m_p, n_p) {
-                    let p = @nums.mk_numeral(@num.sub_num(n_p, m_p))
+                  if m_p <= n_p {
+                    let p = @nums.mk_numeral(n_p - m_p)
                     let th1_1 = @kernel.inst_rule(
                       @list.List([(m, m_tm), (p, n_tm)]),
                       pth2,
@@ -1706,7 +1706,7 @@ fn step_25() -> Unit raise {
                     let th3 = @equal.ap_term(@kernel.rator(tm), t175)
                     @kernel.trans(th3, th1_1)
                   } else {
-                    let p_1 = @nums.mk_numeral(@num.sub_num(m_p, n_p))
+                    let p_1 = @nums.mk_numeral(m_p - n_p)
                     let th1_2 = @kernel.inst_rule(
                       @list.List([(n, m_tm), (p_1, n_tm)]),
                       pth3,
@@ -1732,8 +1732,8 @@ fn step_25() -> Unit raise {
                 let n_1 = @kernel.rand(@kernel.rand(r))
                 let m_p_1 = @basics.dest_numeral(m_1)
                 let n_p_1 = @basics.dest_numeral(n_1)
-                if @num.le_num(n_p_1, m_p_1) {
-                  let p_2 = @nums.mk_numeral(@num.sub_num(m_p_1, n_p_1))
+                if n_p_1 <= m_p_1 {
+                  let p_2 = @nums.mk_numeral(m_p_1 - n_p_1)
                   let th1_3 = @kernel.inst_rule(
                     @list.List([(n_1, m_tm), (p_2, n_tm)]),
                     pth4,
@@ -1750,7 +1750,7 @@ fn step_25() -> Unit raise {
                   let th4_1 = @equal.ap_thm(th3_2, @kernel.rand(tm))
                   @kernel.trans(th4_1, th1_3)
                 } else {
-                  let p_3 = @nums.mk_numeral(@num.sub_num(n_p_1, m_p_1))
+                  let p_3 = @nums.mk_numeral(n_p_1 - m_p_1)
                   let th1_4 = @kernel.inst_rule(
                     @list.List([(m_1, m_tm), (p_3, n_tm)]),
                     pth5,

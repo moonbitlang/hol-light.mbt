@@ -48,7 +48,7 @@ fn step_1() -> Unit raise {
         x15 : (@num.Num, @list.List[Int64]),
       ) -> (@num.Num, @list.List[Int64]) {
         let (c, m) = x15
-        (@num.minus_num(c), m)
+        (-c, m)
       })
   }
   fn grob_add(
@@ -62,9 +62,9 @@ fn step_1() -> Unit raise {
       (l1_2, Empty) => l1_2
       (More((c1, m1_1), tail=o1_1), More((c2, m2_1), tail=o2_1)) =>
         if m1_1 == m2_1 {
-          let c_1 = @num.add_num(c1, c2)
+          let c_1 = c1 + c2
           let rest = grob_add(o1_1, o2_1)
-          if @num.eq_num(c_1, @num.num_0) {
+          if c_1 == @num.num_0 {
             rest
           } else {
             rest.prepend((c_1, m1_1))
@@ -111,7 +111,7 @@ fn step_1() -> Unit raise {
         m1_2,
         m2_2,
       )
-      (@num.mult_num(c1_1, c2_1), t28)
+      (c1_1 * c2_1, t28)
     }
   }
   fn grob_cmul(
@@ -147,7 +147,7 @@ fn step_1() -> Unit raise {
             let x = x35
             x == 0L
           }) =>
-        if @num.eq_num(c_2, @num.num_0) {
+        if c_2 == @num.num_0 {
           raise Failure("grob_inv: division by zero")
         } else {
           @list.List([(@num.div_num(@num.num_1, c_2), vs)])
@@ -172,7 +172,7 @@ fn step_1() -> Unit raise {
               let x_1 = x38
               x_1 == 0L
             }) =>
-          if @num.eq_num(c_3, @num.num_0) {
+          if c_3 == @num.num_0 {
             raise Failure("grob_div: division by zero")
           } else {
             grob_cmul((@num.div_num(@num.num_1, c_3), l_1), l1_5)
@@ -226,8 +226,8 @@ fn step_1() -> Unit raise {
         More(cm1, tail=cms) =>
           try {
             let (c_4, m_1) = mdiv(cm_1)(cm1)
-            let t57 = History::Mmul((@num.minus_num(c_4), m_1), hpol)
-            (grob_cmul((@num.minus_num(c_4), m_1), cms), t57)
+            let t57 = History::Mmul((-c_4, m_1), hpol)
+            (grob_cmul((-c_4, m_1), cms), t57)
           } catch {
             Failure(_) => raise Failure("reduce1")
             e => raise e
@@ -308,7 +308,7 @@ fn step_1() -> Unit raise {
           (_, (Empty, h_1)) => (@list.List([]), h_1)
           ((More(cm1_1, tail=ptl1), his1), (More(cm2, tail=ptl2), his2)) => {
             let t72 = History::Mmul(
-              mdiv((@num.minus_num(cm_4.0), cm_4.1))(cm2),
+              mdiv((-cm_4.0, cm_4.1))(cm2),
               his2,
             )
             let t73 = History::Add(History::Mmul(mdiv(cm_4)(cm1_1), his1), t72)
@@ -1075,7 +1075,7 @@ fn step_1() -> Unit raise {
         Failure(_) =>
           try {
             let x_6 = ring_dest_const(tm_2)
-            if @num.eq_num(x_6, @num.num_0) {
+            if x_6 == @num.num_0 {
               @list.List([])
             } else {
               @list.List([
@@ -1479,9 +1479,9 @@ fn step_1() -> Unit raise {
                     History::Mmul((c_10, xs), p2_8) => {
                       let e = @num.denominator(c_10)
                       let (d_3, th_1) = run_scaled_proof(vars_14, p2_8)
-                      let t315 = (@num.mult_num(c_10, e), xs)
+                      let t315 = (c_10 * e, xs)
                       let t316 = mul_rule(vars_14)(t315)(th_1)
-                      let t317 = (@num.mult_num(d_3, e), t316)
+                      let t317 = (d_3 * e, t316)
                       memoize_1(prf_6)(t317)
                     }
                   }
@@ -1639,7 +1639,7 @@ fn step_1() -> Unit raise {
                 @lib.filter(
                   fn(x344 : (@num.Num, @list.List[Int64])) -> Bool {
                     let (c_11, _) = x344
-                    @num.gt_num(c_11, @num.num_0)
+                    c_11 > @num.num_0
                   },
                   p_18,
                 ),
@@ -1654,14 +1654,14 @@ fn step_1() -> Unit raise {
                 @lib.filter(
                     fn(x347 : (@num.Num, @list.List[Int64])) -> Bool {
                       let (c_13, _) = x347
-                      @num.lt_num(c_13, @num.num_0)
+                      c_13 < @num.num_0
                     },
                     p_19,
                   ).map(fn(
                     x346 : (@num.Num, @list.List[Int64]),
                   ) -> (@num.Num, @list.List[Int64]) {
                     let (c_12, m_13) = x346
-                    (@num.minus_num(c_12), m_13)
+                    (-c_12, m_13)
                   }),
               )
             })
@@ -1995,9 +1995,9 @@ fn[TL : Compare] poly_lt_l(
     (_, Empty) => false
     (Empty, _) => true
     (More((c1_5, m1_6), tail=o1_2), More((c2_5, m2_6), tail=o2_2)) =>
-      @num.lt_num(c1_5, c2_5) ||
+      c1_5 < c2_5 ||
       (
-        @num.eq_num(c1_5, c2_5) &&
+        c1_5 == c2_5 &&
         (
           Compare::compare(m1_6, m2_6) < 0 ||
           (m1_6 == m2_6 && poly_lt_l(o1_2, o2_2))
@@ -2030,7 +2030,7 @@ fn[TO : Compare] poly_eq_l(
     fn(x88 : (@num.Num, TO), x89 : (@num.Num, TO)) -> Bool {
       let (c1_6, m1_7) = x88
       let (c2_6, m2_7) = x89
-      @num.eq_num(c1_6, c2_6) && m1_7 == m2_7
+      c1_6 == c2_6 && m1_7 == m2_7
     },
     p1_1,
     p2_1,
@@ -2298,7 +2298,7 @@ fn[TBB] grobner_weak_l(
               x154 : (@num.Num, @list.List[Int64]),
             ) -> (@num.Num, @list.List[Int64]) {
               let (d, m_4) = x154
-              (@num.mult_num(l_7, d), m_4)
+              (l_7 * d, m_4)
             }),
         )
       }),

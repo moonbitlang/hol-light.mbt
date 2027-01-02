@@ -1483,11 +1483,11 @@ fn step_31() -> Unit raise {
       ) => {
         @lib.combine(
           fn(x172 : @num.Num, x173 : @num.Num) -> @num.Num {
-            @num.add_num(x172, x173)
+            x172 + x173
           },
           fn(x174 : @num.Num) -> Bool {
             let z = x174
-            @num.eq_num(z, @num.num_0)
+            z == @num.num_0
           },
           x175,
           x176,
@@ -1510,7 +1510,7 @@ fn step_31() -> Unit raise {
         ((x183, x184) => contradictory_l(one_tm, x183, x184))(
           fn(x187 : @num.Num) -> Bool {
             let x_1 = x187
-            @num.gt_num(x_1, @num.num_0)
+            x_1 > @num.num_0
           },
           x188,
         )
@@ -1523,7 +1523,7 @@ fn step_31() -> Unit raise {
             ((x183, x184) => contradictory_l(one_tm, x183, x184))(
               fn(x189 : @num.Num) -> Bool {
                 let x_2 = x189
-                @num.ge_num(x_2, @num.num_0)
+                x_2 >= @num.num_0
               },
               x190,
             )
@@ -1548,10 +1548,7 @@ fn step_31() -> Unit raise {
                         ),
                       ) -> Bool {
                         let (e_2, _) = x193
-                        @num.lt_num(
-                          @lib.tryapplyd(e_2, v, @num.num_0),
-                          @num.num_0,
-                        )
+                        @lib.tryapplyd(e_2, v, @num.num_0) < @num.num_0
                       },
                       ineqs,
                     ).length(),
@@ -1565,10 +1562,7 @@ fn step_31() -> Unit raise {
                           ),
                         ) -> Bool {
                           let (e_1, _) = x192
-                          @num.gt_num(
-                            @lib.tryapplyd(e_1, v, @num.num_0),
-                            @num.num_0,
-                          )
+                          @lib.tryapplyd(e_1, v, @num.num_0) > @num.num_0
                         },
                         ineqs,
                       ).length(),
@@ -1628,7 +1622,7 @@ fn step_31() -> Unit raise {
                     let acc = x200
                     let c1 = @lib.tryapplyd(e1, v_2, @num.num_0)
                     let c2 = @lib.tryapplyd(e2, v_2, @num.num_0)
-                    if @num.ge_num(@num.mult_num(c1, c2), @num.num_0) {
+                    if c1 * c2 >= @num.num_0 {
                       acc
                     } else {
                       let e1_p = linear_cmul_l(@num.abs_num(c2))(e1)
@@ -1652,7 +1646,7 @@ fn step_31() -> Unit raise {
                   x202 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                 ) -> Bool {
                   let (e_3, _) = x202
-                  @num.eq_num(@lib.tryapplyd(e_3, v_2, @num.num_0), @num.num_0)
+                  @lib.tryapplyd(e_3, v_2, @num.num_0) == @num.num_0
                 },
                 les,
               )
@@ -1661,7 +1655,7 @@ fn step_31() -> Unit raise {
                   x203 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                 ) -> Bool {
                   let (e_4, _) = x203
-                  @num.eq_num(@lib.tryapplyd(e_4, v_2, @num.num_0), @num.num_0)
+                  @lib.tryapplyd(e_4, v_2, @num.num_0) == @num.num_0
                 },
                 lts,
               )
@@ -1670,7 +1664,7 @@ fn step_31() -> Unit raise {
                   x204 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                 ) -> Bool {
                   let (e_5, _) = x204
-                  @num.gt_num(@lib.tryapplyd(e_5, v_2, @num.num_0), @num.num_0)
+                  @lib.tryapplyd(e_5, v_2, @num.num_0) > @num.num_0
                 },
                 les1,
               )
@@ -1679,7 +1673,7 @@ fn step_31() -> Unit raise {
                   x205 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                 ) -> Bool {
                   let (e_6, _) = x205
-                  @num.gt_num(@lib.tryapplyd(e_6, v_2, @num.num_0), @num.num_0)
+                  @lib.tryapplyd(e_6, v_2, @num.num_0) > @num.num_0
                 },
                 lts1,
               )
@@ -1835,7 +1829,7 @@ fn step_31() -> Unit raise {
         ((x183, x184) => contradictory_l(one_tm, x183, x184))(
           fn(x230 : @num.Num) -> Bool {
             let x_3 = x230
-            @num.eq_num(x_3, @num.num_0)
+            x_3 == @num.num_0
           },
           x231,
         )
@@ -1899,12 +1893,12 @@ fn step_31() -> Unit raise {
               ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) raise {
                 let (t, q) as inp = x239
                 let d = @lib.tryapplyd(t, x_4, @num.num_0)
-                if @num.eq_num(d, @num.num_0) {
+                if d == @num.num_0 {
                   inp
                 } else {
                   let t240 = @num.abs_num(c_1)
                   let k = @num.div_num(
-                    @num.mult_num(@num.minus_num(d), t240),
+                    -d * t240,
                     c_1,
                   )
                   let e_p = linear_cmul_l(k)(e_7)
@@ -2191,7 +2185,7 @@ fn[TB] linear_cmul_l(
     @lib.mapf(
       fn(x181 : @num.Num) -> @num.Num {
         let x = x181
-        @num.mult_num(c, x)
+        c * x
       },
       x182,
     )

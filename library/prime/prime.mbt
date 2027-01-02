@@ -19501,17 +19501,17 @@ fn step_282() -> Unit raise {
     x2265 : @num.Num,
   ) -> (@num.Num, @num.Num) raise {
     let (m, n) = (x2264, x2265)
-    if @num.eq_num(m, @num.num_of_int64(0L)) {
+    if m == @num.num_of_int64(0L) {
       let t2266 = @num.num_of_int64(1L)
       (@num.num_of_int64(0L), t2266)
-    } else if @num.eq_num(n, @num.num_of_int64(0L)) {
+    } else if n == @num.num_of_int64(0L) {
       let t2267 = @num.num_of_int64(0L)
       (@num.num_of_int64(1L), t2267)
-    } else if @num.le_num(m, n) {
+    } else if m <= n {
       let q = @num.quo_num(n, m)
       let r = @num.mod_num(n, m)
       let (x, y) = bezout_1(m, r)
-      (@num.sub_num(x, @num.mult_num(q, y)), y)
+      (x - q * y, y)
     } else {
       let (x_1, y_1) = bezout_1(n, m)
       (y_1, x_1)
@@ -19526,16 +19526,16 @@ fn step_282() -> Unit raise {
       let (l, r_1) = @pair.dest_pair(ptm)
       let m_1 = @basics.dest_numeral(l)
       let n_1 = @basics.dest_numeral(r_1)
-      if @num.eq_num(m_1, @num.num_of_int64(0L)) &&
-        @num.eq_num(n_1, @num.num_of_int64(0L)) {
+      if m_1 == @num.num_of_int64(0L) &&
+        n_1 == @num.num_of_int64(0L) {
         pth_oo
       } else {
         let (x_2, y_2) = bezout_1(m_1, n_1)
-        let t2269 = @num.mult_num(y_2, n_1)
-        let d = @num.add_num(@num.mult_num(x_2, m_1), t2269)
-        let th = if @num.eq_num(d, @num.num_of_int64(1L)) {
-          if @num.gt_num(x_2, @num.num_of_int64(0L)) {
-            let t2270 = (@nums.mk_numeral(@num.minus_num(y_2)), y_tm)
+        let t2269 = y_2 * n_1
+        let d = x_2 * m_1 + t2269
+        let th = if d == @num.num_of_int64(1L) {
+          if x_2 > @num.num_of_int64(0L) {
+            let t2270 = (@nums.mk_numeral(-y_2), y_tm)
             @kernel.inst_rule(
               @list.List([
                 (l, m_tm),
@@ -19551,7 +19551,7 @@ fn step_282() -> Unit raise {
               @list.List([
                 (r_1, m_tm),
                 (l, n_tm),
-                (@nums.mk_numeral(@num.minus_num(x_2)), y_tm),
+                (@nums.mk_numeral(-x_2), y_tm),
                 t2271,
               ]),
               pth_yes_r,
@@ -19684,17 +19684,17 @@ fn step_283() -> Unit raise {
     x2285 : @num.Num,
   ) -> (@num.Num, @num.Num) raise {
     let (m, n) = (x2284, x2285)
-    if @num.eq_num(m, @num.num_of_int64(0L)) {
+    if m == @num.num_of_int64(0L) {
       let t2286 = @num.num_of_int64(1L)
       (@num.num_of_int64(0L), t2286)
-    } else if @num.eq_num(n, @num.num_of_int64(0L)) {
+    } else if n == @num.num_of_int64(0L) {
       let t2287 = @num.num_of_int64(0L)
       (@num.num_of_int64(1L), t2287)
-    } else if @num.le_num(m, n) {
+    } else if m <= n {
       let q = @num.quo_num(n, m)
       let r = @num.mod_num(n, m)
       let (x, y) = bezout_1(m, r)
-      (@num.sub_num(x, @num.mult_num(q, y)), y)
+      (x - q * y, y)
     } else {
       let (x_1, y_1) = bezout_1(n, m)
       (y_1, x_1)
@@ -19709,8 +19709,8 @@ fn step_283() -> Unit raise {
       let (mtm, ntm) = @pair.dest_pair(lr)
       let m_1 = @basics.dest_numeral(mtm)
       let n_1 = @basics.dest_numeral(ntm)
-      if @num.eq_num(m_1, @num.num_of_int64(0L)) &&
-        @num.eq_num(n_1, @num.num_of_int64(0L)) {
+      if m_1 == @num.num_of_int64(0L) &&
+        n_1 == @num.num_of_int64(0L) {
         pth0
       } else {
         let (x0, y0) = bezout_1(m_1, n_1)
@@ -19718,17 +19718,17 @@ fn step_283() -> Unit raise {
         let y_2 = @num.abs_num(y0)
         let xtm = @nums.mk_numeral(x_2)
         let ytm = @nums.mk_numeral(y_2)
-        let t2289 = @num.mult_num(y_2, n_1)
-        let d = @num.abs_num(@num.sub_num(@num.mult_num(x_2, m_1), t2289))
+        let t2289 = y_2 * n_1
+        let d = @num.abs_num(x_2 * m_1 - t2289)
         let dtm = @nums.mk_numeral(d)
         let m_p = @num.div_num(m_1, d)
         let n_p = @num.div_num(n_1, d)
         let mtm_p = @nums.mk_numeral(m_p)
         let ntm_p = @nums.mk_numeral(n_p)
-        let t2290 = @num.add_num(@num.mult_num(n_1, y_2), d)
+        let t2290 = n_1 * y_2 + d
         let th = @bool.specl(
           @list.List([mtm, ntm, xtm, ytm, dtm, mtm_p, ntm_p]),
-          if @num.eq_num(@num.mult_num(m_1, x_2), t2290) {
+          if m_1 * x_2 == t2290 {
             pth1
           } else {
             pth2

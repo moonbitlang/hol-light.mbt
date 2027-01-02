@@ -1808,7 +1808,7 @@ fn step_24() -> Unit raise {
   ) -> @list.List[Bool] raise {
     let l_1 = x165
     let n = x166
-    if @num.eq_num(n, num_0) {
+    if n == num_0 {
       stripzeros(l_1)
     } else {
       let h = @num.int64_of_num(@num.mod_num(n, pow24))
@@ -1862,7 +1862,7 @@ fn step_24() -> Unit raise {
   }
   mk_numeral_c.set(fn(x194 : @num.Num) -> @kernel.Term raise {
     let n_2 = x194
-    if @num.lt_num(n_2, num_0) {
+    if n_2 < num_0 {
       raise Failure("mk_numeral: negative argument")
     } else {
       @kernel.mk_comb(numeral_tm, mk_raw_numeral(n_2))

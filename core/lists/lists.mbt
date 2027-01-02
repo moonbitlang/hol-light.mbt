@@ -2939,7 +2939,7 @@ fn step_135() -> Unit raise {
                   let (htm, ttm) = @basics.dest_cons(ltm_1)
                   let (_, ntm_1) = @kernel.dest_comb(entm)
                   let n = @basics.dest_numeral(ntm_1)
-                  if @num.eq_num(n, @num.num_0) {
+                  if n == @num.num_0 {
                     @kernel.trans(
                       th,
                       @kernel.inst_rule(
@@ -3134,7 +3134,7 @@ fn step_137() -> Unit raise {
                   let (lftm, ntm_1) = @kernel.dest_comb(@kernel.rand(nftm))
                   let ftm_1 = @kernel.rand(lftm)
                   let n = @basics.dest_numeral(ntm_1)
-                  if @num.eq_num(n, @num.num_0) {
+                  if n == @num.num_0 {
                     @kernel.trans(
                       th,
                       @kernel.inst_rule(
