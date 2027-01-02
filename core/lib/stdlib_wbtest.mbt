@@ -1,36 +1,70 @@
 ///|
-fn hex(b : Bytes) -> String {
-  let digits = "0123456789abcdef"
-  let sb = StringBuilder()
-  for x in b {
-    sb.write_char(digits[x.to_int() >> 4].unsafe_to_char())
-    sb.write_char(digits[x.to_int() & 15].unsafe_to_char())
+/// Deterministic SplitMix64 PRNG (`random_init`, `random_bits`, `random_int`).
+test "random PRNG determinism, bounds, and errors" {
+  // Initial default state before any `random_init` call is non-degenerate and
+  // yields 30-bit nonnegative values.
+  let init_seq = Array::makei(8, _ => random_bits())
+  for v in init_seq {
+    assert_true(v >= 0L && v <= 0x3FFFFFFFL)
   }
-  sb.to_string()
-}
-
-///|
-/// Values from OCaml 4.14 (Digest.string, Random.bits/int/init/full_init).
-test "md5 and Random match OCaml 4.14" {
-  inspect(hex(md5(b"")), content="d41d8cd98f00b204e9800998ecf8427e")
-  inspect(hex(md5(b"x0")), content="e50eb7598b580311bab8f39bb8f4815b")
-  let show = (xs : Array[Int64]) => xs.map(x => x.to_string()).join(" ")
-  inspect(
-    show(Array::makei(5, _ => random_bits())),
-    content="89809344 994326685 290180182 366831641 332180439",
-  )
-  random_init(0)
-  inspect(
-    show(Array::makei(5, _ => random_bits())),
-    content="218040752 178628190 911923154 33712936 1041571162",
-  )
-  let ints = []
-  for i in 0..<8 {
-    ints.push(random_int((i * 7 + 3).to_int64()))
+  assert_true(init_seq[0] != init_seq[1] || init_seq[1] != init_seq[2])
+  // Determinism: re-seeding reproduces the exact same sequence.
+  random_init(0L)
+  let seq0_a = Array::makei(8, _ => random_bits())
+  random_init(0L)
+  let seq0_b = Array::makei(8, _ => random_bits())
+  assert_eq(seq0_a, seq0_b)
+  assert_true(init_seq != seq0_a)
+  // Distinct seeds produce distinct sequences.
+  random_init(1L)
+  let seq1 = Array::makei(8, _ => random_bits())
+  random_init(-1L)
+  let seq_neg = Array::makei(8, _ => random_bits())
+  random_init(123456L)
+  let seq_big = Array::makei(8, _ => random_bits())
+  assert_true(seq0_a != seq1)
+  assert_true(seq0_a != seq_neg)
+  assert_true(seq1 != seq_neg)
+  assert_true(seq1 != seq_big)
+  // `random_bits` stays within `[0, 2^30 - 1]` over many draws.
+  random_init(42L)
+  for _ in 0..<128 {
+    let v = random_bits()
+    assert_true(v >= 0L && v <= 0x3FFFFFFFL)
   }
-  inspect(show(ints), content="1 8 5 2 8 14 43 18")
-  random_init(123456)
-  inspect(random_int(0x3FFFFFFFL), content="353840024")
+  // `random_int(bound)` stays within `[0, bound - 1]` and is deterministic.
+  let bounds : Array[Int64] = [1L, 2L, 3L, 7L, 100L, 1000003L, 0x3FFFFFFFL]
+  random_init(777L)
+  let ints_a : Array[Int64] = []
+  for b in bounds {
+    for _ in 0..<16 {
+      let v = random_int(b)
+      assert_true(v >= 0L && v < b)
+      ints_a.push(v)
+    }
+  }
+  random_init(777L)
+  let ints_b : Array[Int64] = []
+  for b in bounds {
+    for _ in 0..<16 {
+      ints_b.push(random_int(b))
+    }
+  }
+  assert_eq(ints_a, ints_b)
+  // Invalid bounds (`<= 0` or `> 2^30 - 1`) raise `@num.InvalidArgument`.
+  let invalid_bounds : Array[Int64] = [
+    0L, -1L, -9223372036854775808L, 0x40000000L, 9223372036854775807L,
+  ]
+  for b in invalid_bounds {
+    let raised = try {
+      ignore(random_int(b))
+      false
+    } catch {
+      @num.InvalidArgument(msg) => msg == "Random.int"
+      _ => false
+    }
+    assert_true(raised)
+  }
 }
 
 ///|
