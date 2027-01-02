@@ -17,7 +17,7 @@ pub(all) enum Lexcode {
 ///|
 /// Whether `n` lexes as a reserved word. The set is fixed: loading a theory
 /// cannot reserve words. `//` starts a comment running to the end of the line.
-pub fn is_reserved_word(n : String) -> Bool {
+fn is_reserved_word(n : String) -> Bool {
   n
   is ("("
   | ")"

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/lexer"
 
 import {
@@ -6,8 +6,6 @@ import {
 }
 
 // Values
-pub fn is_reserved_word(String) -> Bool
-
 pub fn lex(String) -> Array[Lexcode] raise
 
 // Errors
