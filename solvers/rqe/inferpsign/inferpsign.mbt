@@ -408,77 +408,12 @@ pub fn inferpts(x45 : @list.List[@kernel.Term], x46 : @list.List[@kernel.Thm], x
 }
 
 ///|
-let itvars_c : @lib.Cell[Ref[@list.List[@kernel.Term]]] = @lib.Cell::new("itvars")
-
-///|
-/// `itvars`
-pub fn itvars() -> Ref[@list.List[@kernel.Term]] {
-  itvars_c.get()
-}
-
-///|
-let itsgns_c : @lib.Cell[Ref[@list.List[@kernel.Thm]]] = @lib.Cell::new("itsgns")
-
-///|
-/// `itsgns`
-pub fn itsgns() -> Ref[@list.List[@kernel.Thm]] {
-  itsgns_c.get()
-}
-
-///|
-let itmat_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("itmat")
-
-///|
-/// `itmat`
-pub fn itmat() -> Ref[@kernel.Thm] {
-  itmat_c.get()
-}
-
-///|
-let itdivs_c : @lib.Cell[Ref[@list.List[@kernel.Thm]]] = @lib.Cell::new("itdivs")
-
-///|
-/// `itdivs`
-pub fn itdivs() -> Ref[@list.List[@kernel.Thm]] {
-  itdivs_c.get()
-}
-
-///|
-/// itvars, itsgns, itmat, itdivs
-fn step_3() -> Unit {
-  let t51 = Ref::{ val: @list.List([]) }
-  let t52 = Ref::{ val: @bool.thm("TRUTH") }
-  let t53 = Ref::{ val: @list.List([]) }
-  let (itvars, itsgns, itmat, itdivs) = (Ref::{ val: @list.List([]) }, t53, t52, t51)
-  itvars_c.set(itvars)
-  itsgns_c.set(itsgns)
-  itmat_c.set(itmat)
-  itdivs_c.set(itdivs)
-}
-
-///|
 /// `INFERPSIGN2`
 pub fn inferpsign2(x54 : @list.List[@kernel.Term], x55 : @list.List[@kernel.Thm], x56 : @kernel.Thm, x57 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let vars = x54
   let sgns = x55
   let mat_thm = x56
   let div_thms = x57
-  {
-    itvars().val = vars
-    ()
-  }
-  {
-    itsgns().val = sgns
-    ()
-  }
-  {
-    itmat().val = mat_thm
-    ()
-  }
-  {
-    itdivs().val = div_thms
-    ()
-  }
   let (_, bod) = @basics.dest_binop(@rqe_real.rm(), @equal.lhs(@kernel.concl(@lib.hd(div_thms))))
   let p = @kernel.mk_abs(@lib.hd(vars), bod)
   let mat_thm_p = insert_unknown_col(mat_thm, p)
@@ -507,5 +442,4 @@ pub fn inferpsign(x58 : @list.List[@kernel.Term], x59 : @list.List[@kernel.Thm],
 fn load_steps() -> Unit raise {
   step_1()
   step_2()
-  step_3()
 }

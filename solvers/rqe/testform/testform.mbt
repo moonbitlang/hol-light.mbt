@@ -236,44 +236,6 @@ pub fn testform(x9 : @kernel.Term, x10 : @kernel.Thm, x11 : @kernel.Thm, x12 : @
 }
 
 ///|
-let tvar_c : @lib.Cell[Ref[@kernel.Term]] = @lib.Cell::new("tvar")
-
-///|
-/// `tvar`
-pub fn tvar() -> Ref[@kernel.Term] {
-  tvar_c.get()
-}
-
-///|
-let tmat_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("tmat")
-
-///|
-/// `tmat`
-pub fn tmat() -> Ref[@kernel.Thm] {
-  tmat_c.get()
-}
-
-///|
-let tfm_c : @lib.Cell[Ref[@kernel.Term]] = @lib.Cell::new("tfm")
-
-///|
-/// `tfm`
-pub fn tfm() -> Ref[@kernel.Term] {
-  tfm_c.get()
-}
-
-///|
-/// tvar, tmat, tfm
-fn step_1() -> Unit raise {
-  let t13 = Ref::{ val: @term_syntax.parse_term("true") }
-  let t14 = Ref::{ val: @bool.thm("TRUTH") }
-  let (tvar, tmat, tfm) = (Ref::{ val: @term_syntax.parse_term("true") }, t14, t13)
-  tvar_c.set(tvar)
-  tmat_c.set(tmat)
-  tfm_c.set(tfm)
-}
-
-///|
 /// COMBINE_TESTFORMS
 fn step_2() -> Unit raise {
   let lem1 = @class.taut(@term_syntax.parse_term("(true → (a : Bool)) == a"))
@@ -285,18 +247,6 @@ fn step_2() -> Unit raise {
       let mat_thm = x16
       fn(x17 : @kernel.Term) -> @kernel.Thm raise {
         let fm = x17
-        {
-          tvar().val = var_
-          ()
-        }
-        {
-          tmat().val = mat_thm
-          ()
-        }
-        {
-          tfm().val = fm
-          ()
-        }
         let t18 = @equal.alpha_conv(var_)
         let mat_thm_p = @equal.conv_rule(@equal.rator_conv(@equal.rand_conv((x19 : @kernel.Term) => @lists.list_conv(t18, x19))), mat_thm)
         let (rol_thm, all2_thm) = @defs.interpmat_thms(mat_thm_p)
@@ -396,6 +346,5 @@ pub fn combine_testforms(x28 : @kernel.Term, x29 : @kernel.Thm, x30 : @kernel.Te
 
 ///|
 fn load_steps() -> Unit raise {
-  step_1()
   step_2()
 }

@@ -19,21 +19,6 @@ pub fn[TA : Compare] triple_index(x1 : @list.List[TA]) -> Int64 raise {
 }
 
 ///|
-/// tmp
-fn step_1() -> Unit {
-  tmp_c.set(Ref::{ val: @bool.thm("TRUTH") })
-}
-
-///|
-let tmp_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("tmp")
-
-///|
-/// `tmp`
-pub fn tmp() -> Ref[@kernel.Thm] {
-  tmp_c.get()
-}
-
-///|
 let condense_v1_c : @lib.Cell[(@kernel.Thm) -> @kernel.Thm raise] = @lib.Cell::new("CONDENSE")
 
 ///|
@@ -56,10 +41,6 @@ fn step_2() -> Unit raise {
   fn condense_rec(x2 : @kernel.Thm) -> @kernel.Thm raise {
     let mat_thm = x2
     try {
-      {
-        tmp().val = mat_thm
-        ()
-      }
       let (pts, _, sgns) = @defs.dest_interpmat(@kernel.concl(mat_thm))
       let sgnl = @basics.dest_list(sgns)
       let ptl = @basics.dest_list(pts)
@@ -120,6 +101,5 @@ pub fn condense(x10 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 fn load_steps() -> Unit raise {
-  step_1()
   step_2()
 }

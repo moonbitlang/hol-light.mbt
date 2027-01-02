@@ -70,21 +70,6 @@ pub fn rz() -> @kernel.Term {
 }
 
 ///|
-/// rzero
-fn step_5() -> Unit raise {
-  rzero_v1_c.set(@term_syntax.parse_term("real_of_num(0)"))
-}
-
-///|
-let rzero_v1_c : @lib.Cell[@kernel.Term] = @lib.Cell::new("rzero")
-
-///|
-/// `rzero`
-pub fn rzero_v1() -> @kernel.Term {
-  rzero_v1_c.get()
-}
-
-///|
 /// req
 fn step_6() -> Unit raise {
   req_c.set(@term_syntax.parse_term("(op_eq : (Real, Real) -> Bool)"))
@@ -996,7 +981,6 @@ fn load_steps() -> Unit raise {
   step_2()
   step_3()
   step_4()
-  step_5()
   step_6()
   step_7()
   step_8()

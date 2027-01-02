@@ -12,7 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @matinsert_thms.load()
   if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
+    let hit = thm_store.try_fast_load(() => ()) catch {
       e =>
         abort(
           "HOL Light: fast-loading Rqe/signs_thms failed: " + e.to_string(),
@@ -40,7 +40,7 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
+    let hit = thm_store.try_fast_load(() => ()) catch {
       e =>
         abort(
           "HOL Light: fast-loading Rqe/signs_thms failed: " + e.to_string(),
@@ -57,10 +57,4 @@ pub fn load_alone() -> Unit {
   }
   @theory.end_theory()
   thm_store.mark_proof_end()
-}
-
-///|
-fn load_hooks() -> Unit {
-  step_14()
-  step_15()
 }

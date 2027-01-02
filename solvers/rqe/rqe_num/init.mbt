@@ -69,8 +69,6 @@ fn load_hooks() -> Unit raise {
   step_6()
   step_7()
   step_8()
-  step_9()
-  step_10()
   step_13()
   step_14()
 }

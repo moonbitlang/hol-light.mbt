@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light_solvers/rqe/rqe_real"
 
 import {
@@ -68,8 +68,6 @@ pub fn ry() -> @hol_light_kernel.Term
 pub fn rz() -> @hol_light_kernel.Term
 
 pub fn rzero() -> @hol_light_kernel.Term
-
-pub fn rzero_v1() -> @hol_light_kernel.Term
 
 pub let theory_interface : String
 
