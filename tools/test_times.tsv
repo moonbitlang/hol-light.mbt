@@ -1,8 +1,6 @@
 # package	seconds: each package's tests on wasm-gc (debug build), as the hosted
 # machines of the Full suite workflow took them (three tests at once; run
 # 38866567399, 2026-10-16). tools/test.mbtx balances shards with these.
-# Legacy standalone Multivariate entries retain their earlier measurements;
-# the full suite now measures their combined make package.
 theories/100/arithmetic	25
 theories/100/arithmetic_geometric_mean	48
 theories/100/ballot	40
@@ -227,37 +225,17 @@ theories/logic/make	81
 core/meson	1
 core/metis	1
 theories/model/make	82
-theories/multivariate/canal	584
-theories/multivariate/cauchy	653
-theories/multivariate/clifford	494
-theories/multivariate/complexes	584
-theories/multivariate/convex	361
 theories/multivariate/cross	381
 theories/multivariate/cvectors	619
-theories/multivariate/degree	475
-theories/multivariate/derivatives	490
-theories/multivariate/determinants	280
 theories/multivariate/flyspeck	706
 theories/multivariate/gamma	969
 theories/multivariate/geom	647
-theories/multivariate/homology	240
-theories/multivariate/integration	534
 theories/multivariate/lpspaces	843
 theories/multivariate/make	1018
-theories/multivariate/measure	571
-theories/multivariate/metric	177
-theories/multivariate/misc	58
-theories/multivariate/moretop	591
 theories/multivariate/msum	374
 theories/multivariate/paracompact	412
-theories/multivariate/paths	409
-theories/multivariate/polytope	426
-theories/multivariate/realanalysis	548
 theories/multivariate/specialtopologies	303
 theories/multivariate/tarski	458
-theories/multivariate/topology	295
-theories/multivariate/transcendentals	458
-theories/multivariate/vectors	235
 theories/multivariate/wlog	542
 theories/multivariate/wlog_examples	432
 core/nets	1

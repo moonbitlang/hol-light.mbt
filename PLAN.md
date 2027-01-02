@@ -2,9 +2,15 @@
 
 Upstream: `.repos/hol-light` (jrh13/hol-light @ `cba9198`), not tracked in this repo.
 
-This is the design and history of the port. The translator and the batch
-tools it describes were retired in October 2026 (TODO.md, "Porting is
-closed"); the `.mbt` files are now edited directly.
+This is the design and history of the port. Since the initial port
+completed, several migration tools and OCaml compatibility layers
+described below have been retired or replaced—including `tools/translator/`,
+`tools/ocaml_ref/`, `tools/test.py` (replaced by `tools/test.mbtx`), the
+63-bit OCaml `int` emulation layer (`int63`, replaced by native `Int64`),
+`OCompare`/`OHash` (`caml_hash`, replaced by MoonBit `Compare`/`Hash`), and
+`OHashtbl` (replaced by MoonBit `Map`). The `.mbt` files are now edited
+directly; see `TODO.md` for current status. Sections marked *(Historical)*
+are preserved for architectural context.
 
 ## Goals and decisions
 
@@ -12,10 +18,11 @@ closed"); the `.mbt` files are now edited directly.
   (~56K lines in the root dir), then `Library/`, `Multivariate/`, and the rest
   (~1.2M lines in total).
 - **Targets:** `wasm` (linear memory) is the primary target, and every
-  package must pass `moon test --target wasm`. `native` comes later. Keep
-  packages target-agnostic: no FFI and no async in core packages. Day to
-  day the theory tests run on `wasm-gc`, where they take a fifth of the
-  time (see Verification); results must not depend on the target.
+  package must pass `moon test --target wasm`. Keep packages
+  target-agnostic: no FFI and no async in core packages. Day to day the
+  theory tests run on `wasm-gc`, where they take a fifth of the time (see
+  Verification), and `native` (debug) also passes; results must not depend
+  on the target.
 - **Small trusted kernel:** only `kernel/` (a port of `fusion.ml`) is trusted.
   It depends only on `moonbitlang/core` and uses the builtin `Failure` error.
   The `lib.ml` helpers it needs (`union`, `subtract`, `qmap`, `rev_assocd`, …)
@@ -50,8 +57,9 @@ closed"); the `.mbt` files are now edited directly.
 - **Axioms:** as upstream, `new_axiom` is unrestricted (`mk_thm` relies on
   it). `axioms()` is the audit trail, and `@testkit.check_axioms` (only
   `INFINITY_AX`, `SELECT_AX` and `ETA_AX` allowed, each once) runs at the end
-  of every generated theory-load test (the template in
-  tools/ocaml_ref/theory.py).
+  of every theory test (originally generated from the now-retired
+  `tools/ocaml_ref/theory.py` template, and now also checked by `.holi`
+  interface verification tests).
 - **Traps:** a wasm trap (for example a stack overflow) during an extension
   leaves the store as it was at the trap. A trapped instance must be
   discarded, not resumed. Inference rules have no side effects, so a trap
@@ -71,9 +79,9 @@ closed"); the `.mbt` files are now edited directly.
 | `Failure`, `try … with Failure _`, `can`, `Unchanged`, `Match_failure` | Use the builtin `Failure(String)`. Every fallible HOL function is declared plain `raise`, kernel included, because a `raise Failure` function value is not accepted where a `raise` callback is expected, and HOL passes rules around as values everywhere. Catch sites match `Failure(_)` and re-raise everything else (`e => raise e`), like OCaml's `with Failure _`. `Unchanged`, `MatchFailure`, `InvalidArgument` and `DivisionByZero` are separate `pub(all)` error types. |
 | Deep recursion. Both wasm and wasm-gc overflow somewhere between 10K and 30K frames. | List utilities use loops or `@list` builtins. Recursion over terms is **not** assumed safe: there are stress tests for deep combinations, binders and long lists, and explicit work stacks are added where needed. |
 | Evaluation order. OCaml 4.14 evaluates tuples, function arguments, constructor arguments, list literals and binary operators right to left. But `let … and …` and `match (e1, e2) with` (where the tuple is never built) go left to right. MoonBit is always left to right. | Whenever the parts have effects (fresh names, registration, exceptions), write the order out explicitly. Library callback order follows `lib.ml` exactly: `map` runs head-first, `filter`/`mapfilter` tail-first. |
-| OCaml 63-bit `int` vs MoonBit 32-bit `Int` | OCaml `int` is plain `Int64` in translated code and in OCaml-visible data; `Int` only for indexes and bounded internals, converted with `int64_to_int` at the boundary. |
-| `Hashtbl.hash` decides the tree shape of the `lib.ml` Patricia maps (`func`, `\|->`), and so their fold and `choose` order | Implement an OCaml-compatible `caml_hash` (MurmurHash3, limits 10/256) for the key types used (strings, ints, terms, types, tuples) and test it against OCaml values. Keep `Hashtbl` duplicate-binding semantics. |
-| Callback effect types | Combinators that only propagate errors take `raise?` callbacks, which accept any function value. Combinators that catch `Failure` (`can`, `repeat`, `tryfind`, `splitlist`, `find_term`, …) take `raise` callbacks, and a named non-raising function must be passed as a lambda (`t => is_var(t)`). The translator always eta-expands function arguments. |
+| OCaml 63-bit `int` vs MoonBit 32-bit `Int` | Ported OCaml `int` uses native 64-bit `Int64` (an earlier 63-bit emulation layer, `int63`, was removed in `6e3ffa87`); `Int` is used only for indexes and bounded internals, converted with `int64_to_int` at the boundary. |
+| `Hashtbl.hash` decides the tree shape of the `lib.ml` Patricia maps (`func`, `\|->`), and so their fold and `choose` order | **Originally:** implemented an OCaml-compatible `caml_hash` (`OHash`, MurmurHash3, limits 10/256) and `OHashtbl` with duplicate-binding semantics to match OCaml's tree shapes. **Current:** `OCompare`/`OHash` were replaced by MoonBit's `Compare`/`Hash` (`b7d788d1`), `OHashtbl` was replaced by MoonBit's builtin `Map` (`dca50272`), and `Func` keys are placed by a deterministic fixed-seed 30-bit `Hash` (`core/lib/ovalue.mbt`). |
+| Callback effect types | Combinators that only propagate errors take `raise?` callbacks, which accept any function value. Combinators that catch `Failure` (`can`, `repeat`, `tryfind`, `splitlist`, `find_term`, …) take `raise` callbacks, and a named non-raising function must be passed as a lambda (`t => is_var(t)`). (The retired translator always eta-expands function arguments.) |
 | Physical equality `==` | Use `physical_equal` only as a sharing optimization. Results must be structurally identical whether it returns true or false. |
 | Alpha order vs structural order | They are kept separate: `alphaorder` puts `Const < Var < Comb < Abs`, while structural `compare` uses the constructor order `Var < Const < Comb < Abs`. |
 | `Lazy` (thecops), exceptions other than `Failure` (`Unchanged`, `Noparse`, `Not_found`) | Port to `Lazy`-like explicit cells and separate `suberror`s. `can`/`try … with Failure _` catch only `Failure`. `abort` is used only for states the kernel makes impossible. |
@@ -96,18 +104,23 @@ comments name the original HOL identifier.
 
 ## Package layout (each package follows one HOL file or a few adjacent ones)
 
+The repository is organized as a multi-module MoonBit workspace (`moon.work`:
+`kernel/`, `core/`, `library/`, `solvers/`, `theories/`, plus `tools/lift/`).
+Conceptually, the layers follow `hol.ml` load order:
+
 ```
-kernel/    fusion.ml               ← TRUSTED, kept minimal
-lib/       lib.ml                  general utilities (untrusted)
-num/       Num replacement on @bigint
-pp/        OCaml Format subset
-basics/    basics.ml, nets.ml
-printer/   printer.ml
-preterm/   preterm.ml (typechecking)
-term_syntax/  the fixed quotation syntax (replaced parser.ml, #434)
-theory/    theory traces and outputs for the reference tests
-equal/ … drule/ tactics/ simp/ …   one package per layer, in hol.ml load order
-theories/… generated or hand-ported theory scripts
+kernel/         fusion.ml               ← TRUSTED, kept minimal
+core/lib/       lib.ml                  general utilities (untrusted)
+core/num/       Num replacement on @bigint
+core/pp/        OCaml Format subset
+core/basics/    basics.ml
+core/nets/      nets.ml
+core/printer/   printer.ml
+core/preterm/   preterm.ml (typechecking)
+core/term_syntax/  the fixed quotation syntax (replaced parser.ml, #434)
+core/theory/    theory registry, `.holi` interfaces, and load-state helpers
+core/equal/ … core/drule/ core/tactics/ core/simp/ …   one package per layer, in hol.ml load order
+library/ solvers/ theories/…   ported library, solver, and theory packages
 ```
 
 ### Theory loading (decided with Codex guidance)
@@ -169,53 +182,69 @@ loading runs all proofs and leaves `@kernel.trusted_theories()` empty.
 1. **Engine (hand-ported, idiomatic):** every file that mostly defines ML
    functions (rules, conversions, tactics, decision procedures, `define`,
    `ind_types`, …).
-2. **Theory scripts (translated by a tool):** most of the remaining lines are
-   `let NAME = prove(`…`, TAC)` and `new_definition` calls. Write a
-   translator in OCaml using `compiler-libs`. It works on the camlp5-expanded,
-   type-checked AST, so it has full type information (MoonBit needs types on
-   top-level functions). It emits MoonBit; the output is spot-checked and
-   fixed by hand where needed. **Built for theorems.ml** (tools/translator,
-   driven by tools/ocaml_ref/translate.sh):
-   - Upstream files load phrase by phrase in a live toplevel (camlp5 +
-     pa_j + compiler-libs). Each phrase is typechecked, translated, then
-     executed; the installed stamps record which file defined each value
-     (provenance), which resolves to a MoonBit package and declaration read
+2. **Theory scripts (Historical — translator retired October 2026):** most
+   of the remaining lines were `let NAME = prove(`…`, TAC)` and
+   `new_definition` calls. They were originally translated by an OCaml tool
+   using `compiler-libs` (`tools/translator`, driven by
+   `tools/ocaml_ref/translate.sh`, both now retired). It worked on the
+   camlp5-expanded, type-checked AST, so it had full type information
+   (MoonBit needs types on top-level functions), and emitted MoonBit that
+   was spot-checked and fixed by hand where needed. Design kept here for
+   context when reading translated packages:
+   - Upstream files loaded phrase by phrase in a live toplevel (camlp5 +
+     pa_j + compiler-libs). Each phrase was typechecked, translated, then
+     executed; the installed stamps recorded which file defined each value
+     (provenance), which resolved to a MoonBit package and declaration read
      from its `pkg.generated.mbti` (names: lowercase plus `_rule`/`_thm`/
      `_conv`/`_tac`/`_tcl` on clashes).
-   - Lowering keeps OCaml 4.14's evaluation order: all ordered siblings
-     but the last (in OCaml order) are bound to temporaries; arguments are
-     evaluated before any stage call; tuple-scrutinee matches go left to
+   - Lowering kept OCaml 4.14's evaluation order: all ordered siblings
+     but the last (in OCaml order) were bound to temporaries; arguments were
+     evaluated before any stage call; tuple-scrutinee matches went left to
      right.
-   - Calls are aligned with MoonBit parameter groups from the declared
-     OCaml type: a group of k > 1 takes k curried arguments or one k-tuple.
-     Function values are adapted to the expected MoonBit type by
-     eta-expansion that applies each stage as soon as its arguments arrive,
-     so staging is preserved. `o`/`I`/`K`/`C`/`W`/`F_F` are expanded inline.
-   - Theorems and other values become write-once cells with accessors; set
-     in `load_steps()` in source order. Syntactic functions become `pub fn`.
-   - Engine phrases are ported by hand and named in the manifest
-     (tools/translator/main.ml), which calls their setup at the upstream
+   - Calls aligned with MoonBit parameter groups from the declared
+     OCaml type: a group of k > 1 took k curried arguments or one k-tuple.
+     Function values were adapted to the expected MoonBit type by
+     eta-expansion that applied each stage as soon as its arguments arrived,
+     so staging was preserved. `o`/`I`/`K`/`C`/`W`/`F_F` were expanded inline.
+   - Theorems and other values became write-once cells with accessors, set
+     in `load_steps()` in source order. Syntactic functions became `pub fn`.
+   - Engine phrases were ported by hand and named in the manifest
+     (`tools/translator/main.ml`), which called their setup at the upstream
      position.
 3. Optionally later: a small ML-subset interpreter or REPL for interactive use.
 
 ## Verification
 
-- **Reference outputs:** run real HOL Light (OCaml 4.14 and camlp5 are
-  installed locally) and dump `name: string_of_thm` for every theorem a file
-  defines, plus selected printer and parser cases. The MoonBit port must
-  match these exactly.
-- Unit tests ported from `UnitTests/`. Kernel tests cover every rule's
-  success and failure cases.
-- Every commit must pass `moon check --target wasm`, `tools/test.py`
-  (the hand-ported core on wasm and wasm-gc, seconds), `moon fmt` and
-  `moon info`; a change to a theory, the translator or the engine also the
-  tiers it touches (`tools/test.py core|library|multivariate|100|all`, on
-  wasm-gc). A file's test loads everything before it in a fresh process;
-  the files of a load order (a make.ml) are test blocks of one package,
-  run in order in one process with their goldens unchanged (the blocks
-  read the counters without advancing them: tools/ocaml_ref/chain_test.py).
-  `tools/test.py all --target wasm` (the primary target) is for releases. `--shard I/N` splits a selection across machines,
-  balanced by tools/test_times.tsv.
+### Current verification
+
+- **Typecheck, formatting, and kernel boundary:** `moon check --deny-warn`,
+  `moon fmt --check` (on `kernel/`, `core/`, and `tools/`), and
+  `sh tools/check_kernel_encapsulation.sh`.
+- **Test runner:** `tools/test.mbtx` replaced `tools/test.py` (`04f8ea11`).
+  Run `moon run tools/test.mbtx -- <tier|package|all> [--target T] [--shard I/N]`
+  (default runs quick packages on `wasm` and selected packages on `wasm-gc`;
+  `--shard I/N` balances shards using `tools/test_times.tsv`).
+- **Incremental `.holi` verification:** each theory test proves its target
+  theory from scratch (fast-loading registered dependencies), checks axioms
+  with `@testkit.check_axioms`, and compares the exported `.holi` interface
+  byte for byte with `<pkg>/interface.mbt`. Core and zero-theorem support
+  packages keep their inline reference and unit tests (ported from
+  `UnitTests/` and kernel rule coverage).
+
+### Historical (retired OCaml reference harness and Python runner)
+
+> *`tools/ocaml_ref/` (including `chain_test.py`) was removed in `f42f5194`
+> and `tools/test.py` was replaced by `tools/test.mbtx` in `04f8ea11`. Kept
+> below as historical record of the original differential workflow.*
+
+- **Reference outputs:** originally ran real HOL Light (OCaml 4.14 and
+  camlp5) to dump `name: string_of_thm` for every theorem a file defined,
+  plus selected printer and parser cases, embedded into MoonBit tests.
+- **Original runner commands:** commits checked `moon check --target wasm`,
+  `tools/test.py` (hand-ported core on `wasm` and `wasm-gc`), `moon fmt`,
+  `moon info`, and tiers via `tools/test.py core|library|multivariate|100|all`
+  (using `tools/ocaml_ref/chain_test.py` for `make.ml` load-order chains,
+  and `--shard I/N` balanced by `tools/test_times.tsv`).
 
 ## Phases
 
@@ -235,7 +264,14 @@ loading runs all proofs and leaves `@kernel.trusted_theories()` empty.
 6. `Library/`, `Multivariate/`, and the other subdirectories, incrementally.
 7. Add the `native` target and performance work.
 
-## Progress log
+## Progress log (historical)
+
+> *Historical porting journal (2026), preserved as a record of how each
+> phase was built and verified. Several tools and compatibility layers
+> described in the entries below—including `tools/ocaml_ref/`,
+> `tools/translator/`, `OCompare`/`OHash` (`caml_hash`), `OHashtbl`, and
+> 63-bit OCaml `int` emulation—were later retired or replaced (see
+> `TODO.md` and the current sections above).*
 
 - [x] Phase 0: scaffold, plan, OCaml reference harness (`tools/ocaml_ref`:
   builds `pa_j` for camlp5 8.00, loads upstream sources, emits reference
