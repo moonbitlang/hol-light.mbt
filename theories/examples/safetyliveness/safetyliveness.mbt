@@ -50,12 +50,7 @@ fn step_5() -> Unit raise {
   let t14 = @list.List([@tactics.then_tac(@simp.expand_tac("Q"), t12), t13])
   let t11 = @simp.rewrite_tac(@list.List([@theorems.thm("CONJ_ASSOC")]))
   let t9 = @term_syntax.parse_term("(s : (Num) -> S) => (P : ((Num) -> S) -> Bool)(s) || !(Q : ((Num) -> S) -> Bool)(s)")
-  let t10 = @tactics.map_every(fn(x6 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s7 = @tactics.exists_tac(x6)
-    fn(x8 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s7(x8)
-    }
-  }, @list.List([@term_syntax.parse_term("(s : (Num) -> S) => (P : ((Num) -> S) -> Bool)(s) || (Q : ((Num) -> S) -> Bool)(s)"), t9]))
+  let t10 = @tactics.map_every(@tactics.exists_tac, @list.List([@term_syntax.parse_term("(s : (Num) -> S) => (P : ((Num) -> S) -> Bool)(s) || (Q : ((Num) -> S) -> Bool)(s)"), t9]))
   let t5 = @simp.abbrev_tac(@term_syntax.parse_term("(Q : ((Num) -> S) -> Bool) == ((s : (Num) -> S) => ∀ i : Num, ∃ b : (Num) -> S, (∀ j : Num, j <= i → b(j) == s(j)) && (P : ((Num) -> S) -> Bool)(b))"))
   let t20 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5), t10), t11), @tactics.conj_tac), t14), t15), @tactics.conj_tac), t19)
   thm_store.set("SAFETY_LIVENESS_DECOMPOSITION", @tactics.prove(@term_syntax.parse_term("∀ P : ((Num) -> S) -> Bool, ∃ S : ((Num) -> S) -> Bool, ∃ L : ((Num) -> S) -> Bool, safety(S) && liveness(L) && (∀ x : (Num) -> S, (S(x) && L(x)) == P(x))"), t20))

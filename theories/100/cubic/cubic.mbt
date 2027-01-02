@@ -58,12 +58,7 @@ fn step_6() -> Unit raise {
   let t26 = @simp.asm_rewrite_tac(@list.List([]))
   let t23 = @term_syntax.parse_term("csqrt(pow((q : Complex), 2) + pow((p : Complex), 3))")
   let t24 = @term_syntax.parse_term("csqrt(Cx(real_of_num(3)))")
-  let t25 = @tactics.map_every(fn(x20 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s21 = @tactics.exists_tac(x20)
-    fn(x22 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s21(x22)
-    }
-  }, @list.List([@term_syntax.parse_term("ii"), t24, t23]))
+  let t25 = @tactics.map_every(@tactics.exists_tac, @list.List([@term_syntax.parse_term("ii"), t24, t23]))
   let t19 = @tactics.match_mp_tac(thm_store.get("CUBIC_BASIC"))
   let t18 = @simp.asm_rewrite_tac(@list.List([]))
   let t17 = @simp.once_rewrite_tac(@list.List([@complexnumbers.complex_ring(@term_syntax.parse_term("((x : Complex) == (a : Complex) - (b : Complex)) == (x + b == a)"))]))
@@ -71,12 +66,7 @@ fn step_6() -> Unit raise {
   let t14 = @analysis.expand_tac("y")
   let t13 = @simp.asm_rewrite_tac(@list.List([]))
   let t16 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(thm_store.get("CUBIC_REDUCTION")), t13), t14), t15), @tactics.all_tac])
-  let t12 = @tactics.subgoal_then(@term_syntax.parse_term("((a : Complex) * pow((x : Complex), 3) + ((b : Complex) * pow(x, 2) + ((c : Complex) * x + (d : Complex))) == Cx(real_of_num(0))) == (pow((y : Complex), 3) + (Cx(real_of_num(3)) * ((p : Complex) * y) - Cx(real_of_num(2)) * (q : Complex)) == Cx(real_of_num(0)))"), fn(x9 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s10 = @tactics.subst1_tac(x9)
-    fn(x11 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s10(x11)
-    }
-  })
+  let t12 = @tactics.subgoal_then(@term_syntax.parse_term("((a : Complex) * pow((x : Complex), 3) + ((b : Complex) * pow(x, 2) + ((c : Complex) * x + (d : Complex))) == Cx(real_of_num(0))) == (pow((y : Complex), 3) + (Cx(real_of_num(3)) * ((p : Complex) * y) - Cx(real_of_num(2)) * (q : Complex)) == Cx(real_of_num(0)))"), (x9 : @kernel.Thm) => @tactics.subst1_tac(x9))
   let t8 = @simp.abbrev_tac(@term_syntax.parse_term("(y : Complex) == (x : Complex) + (b : Complex) / (Cx(real_of_num(3)) * (a : Complex))"))
   let t33 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.repeat_tac(@pair.let_tac)), t8), t12), t16), t17), t18), t19), t25), t26), t27), t32)
   thm_store.set("CUBIC", @tactics.prove(@term_syntax.parse_term("!((a : Complex) == Cx(real_of_num(0))) → LET((p : Complex) => (q : Complex) => LET_END(LET((s : Complex) => LET_END(LET((s1 : Complex) => LET_END(LET((s2 : Complex) => (s3 : Complex) => LET_END(if p == Cx(real_of_num(0)) { (a * pow((x : Complex), 3) + ((b : Complex) * pow(x, 2) + ((c : Complex) * x + (d : Complex))) == Cx(real_of_num(0))) == (x == s1 - b / (Cx(real_of_num(3)) * a) || x == s2 - b / (Cx(real_of_num(3)) * a) || x == s3 - b / (Cx(real_of_num(3)) * a)) } else { !(s1 == Cx(real_of_num(0))) && (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d)) == Cx(real_of_num(0))) == (x == s1 - p / s1 - b / (Cx(real_of_num(3)) * a) || x == s2 - p / s2 - b / (Cx(real_of_num(3)) * a) || x == s3 - p / s3 - b / (Cx(real_of_num(3)) * a)) }), -s1 * ((Cx(real_of_num(1)) + ii * csqrt(Cx(real_of_num(3)))) / Cx(real_of_num(2))), -s1 * ((Cx(real_of_num(1)) - ii * csqrt(Cx(real_of_num(3)))) / Cx(real_of_num(2))))), if p == Cx(real_of_num(0)) { ccbrt(Cx(real_of_num(2)) * q) } else { ccbrt(q + s) })), csqrt(pow(q, 2) + pow(p, 3)))), (Cx(real_of_num(3)) * (a * c) - pow(b, 2)) / (Cx(real_of_num(9)) * pow(a, 2)), (Cx(real_of_num(9)) * (a * (b * c)) - Cx(real_of_num(2)) * pow(b, 3) - Cx(real_of_num(27)) * (pow(a, 2) * d)) / (Cx(real_of_num(54)) * pow(a, 3)))"), t33))

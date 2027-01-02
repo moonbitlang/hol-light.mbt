@@ -49,12 +49,7 @@ fn step_4() -> Unit raise {
   let t41 = @simp.rewrite_tac(@list.List([@real.thm("REAL_POW_ADD")]))
   let t40 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
   let t39 = @simp.asm_simp_tac(@list.List([@real.thm("REAL_LE_RDIV_EQ"), @real.thm("REAL_POW_LT")]))
-  let t38 = @tactics.subgoal_then(@term_syntax.parse_term("real_of_num(0) < (b : Real)"), fn(x35 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s36 = @tactics.assume_tac(x35)
-    fn(x37 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s36(x37)
-    }
-  })
+  let t38 = @tactics.subgoal_then(@term_syntax.parse_term("real_of_num(0) < (b : Real)"), (x35 : @kernel.Thm) => @tactics.assume_tac(x35))
   let t34 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(0) <= (x : Real) - (a : Real) + (b : Real)) == (a - b <= x)")), @real.thm("REAL_POW_DIV")]))
   let t33 = @simp.asm_simp_tac(@list.List([@real.thm("REAL_LE_DIV")]))
   let t31 = @term_syntax.parse_term("(a : Real) / (b : Real)")
@@ -69,12 +64,7 @@ fn step_4() -> Unit raise {
   let t22 = @simp.simp_tac(@list.List([@iterate.thm("SUM_ADD_SPLIT"), @int.arith_rule(@term_syntax.parse_term("1 <= (n : Num) + 1")), @iterate.thm("SUM_SING_NUMSEG")]))
   let t21 = @simp.asm_simp_tac(@list.List([@real.thm("REAL_DIV_LMUL"), @realax.thm("REAL_OF_NUM_EQ"), @arith.thm("LE_1"), @calc_rat.real_arith(@term_syntax.parse_term("!(real_of_num((n : Num)) + real_of_num(1) == real_of_num(0))"))]))
   let t23 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@analysis.expand_tac, @list.List(["a", "b"])), t21), t22), @calc_rat.real_arith_tac), @tactics.all_tac])
-  let t20 = @tactics.subgoal_then(@term_syntax.parse_term("(x : (Num) -> Real)((n : Num) + 1) == (real_of_num(n) + real_of_num(1)) * (a : Real) - real_of_num(n) * (b : Real)"), fn(x17 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s18 = @tactics.subst1_tac(x17)
-    fn(x19 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s18(x19)
-    }
-  })
+  let t20 = @tactics.subgoal_then(@term_syntax.parse_term("(x : (Num) -> Real)((n : Num) + 1) == (real_of_num(n) + real_of_num(1)) * (a : Real) - real_of_num(n) * (b : Real)"), (x17 : @kernel.Thm) => @tactics.subst1_tac(x17))
   let t16 = @simp.abbrev_tac(@term_syntax.parse_term("(b : Real) == sum(op_dot_dot(1, (n : Num)), (x : (Num) -> Real)) / real_of_num(n)"))
   let t15 = @simp.abbrev_tac(@term_syntax.parse_term("(a : Real) == sum(op_dot_dot(1, (n : Num) + 1), (x : (Num) -> Real)) / (real_of_num(n) + real_of_num(1))"))
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t15), t16), t20), t23), t24), t28), t29), t30), t32), t33), t34), t38), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t39), t40), @tactics.ap_thm_tac), @tactics.ap_term_tac), t41), t42), t43)

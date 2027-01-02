@@ -48,13 +48,13 @@ fn step_3() -> Unit raise {
   let t44 = @term_syntax.parse_term("(d : Real) / real_of_num(2)")
   let t45 = @term_syntax.parse_term("(c : Real) / real_of_num(2)")
   let t46 = @term_syntax.parse_term("(b : Real) / real_of_num(2)")
-  let t47 = @tactics.map_every(fn(x42 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t47 = @tactics.map_every(fn(x42 : @kernel.Term) -> @tactics.Tactic raise {
     let t_2 = x42
     @tactics.mp_tac(@bool.spec(t_2, @transcendentals.thm("SIN_CIRCLE")))
   }, @list.List([@term_syntax.parse_term("(a : Real) / real_of_num(2)"), t46, t45, t44]))
   let t41 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((x : Real) - (y : Real)) / real_of_num(2) == x / real_of_num(2) - y / real_of_num(2)"))]))
-  let t40 = @tactics.repeat_tac(fn(x39 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-    (fn(x30 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t40 = @tactics.repeat_tac(fn(x39 : @tactics.Goal) -> @tactics.Goalstate raise {
+    (fn(x30 : @tactics.Goal) -> @tactics.Tactic raise {
       let (_, w) = x30
       let t_1 = @basics.find_term(fn(x32 : @kernel.Term) -> Bool raise {
         let t = x32
@@ -62,24 +62,14 @@ fn step_3() -> Unit raise {
           @equal.lhs(@kernel.rand(x33))
         }, thm_store.get("DIST_SEGMENT_LEMMA")), t)
       }, w)
-      let t38 = @list.List([@calc_rat.asm_real_arith_tac, @tactics.disch_then(fn(x35 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-        let s36 = @tactics.subst1_tac(x35)
-        fn(x37 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-          s36(x37)
-        }
-      })])
+      let t38 = @list.List([@calc_rat.asm_real_arith_tac, @tactics.disch_then((x35 : @kernel.Thm) => @tactics.subst1_tac(x35))])
       @tactics.thenl(@tactics.then_tac(@tactics.mp_tac(@drule.part_match(fn(x34 : @kernel.Term) -> @kernel.Term raise {
         @equal.lhs(@kernel.rand(x34))
       }, thm_store.get("DIST_SEGMENT_LEMMA"))(t_1)), @tactics.ants_tac), t38)
     })(x39)(x39)
   })
-  let t29 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x28 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x20 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-      let s21 = @tactics.subst1_tac(x20)
-      fn(x22 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        s21(x22)
-      }
-    })(((x27 : @kernel.Thm) => @lib.check(fn(x26 : @kernel.Thm) -> Bool raise {
+  let t29 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x28 : @kernel.Thm) -> @tactics.Tactic raise {
+    (@tactics.subst1_tac)(((x27 : @kernel.Thm) => @lib.check(fn(x26 : @kernel.Thm) -> Bool raise {
       (fn(x24 : @kernel.Term) -> Bool raise {
         (fn(x23 : @kernel.Term) -> Bool {
           @kernel.is_var(x23)

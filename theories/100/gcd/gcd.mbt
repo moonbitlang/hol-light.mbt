@@ -19,10 +19,10 @@ fn step_1() -> Unit raise {
 /// EGCD_INVARIANT
 fn step_2() -> Unit raise {
   let t18 = @meson.asm_meson_tac(@list.List([@prime.thm("DIVIDES_SUB"), @prime.thm("DIVIDES_ADD"), @arith.thm("SUB_ADD"), @arith.thm("LE_CASES")]))
-  let t17 = @tactics.thenl(@tactics.then_tac(fn(x16 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-    (fn(x7 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
+  let t17 = @tactics.thenl(@tactics.then_tac(fn(x16 : @tactics.Goal) -> @tactics.Goalstate raise {
+    (fn(x7 : @tactics.Goal) -> @tactics.Tactic {
       let (_, w) = x7
-      @tactics.first_x_assum(fn(x9 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+      @tactics.first_x_assum(fn(x9 : @kernel.Thm) -> @tactics.Tactic raise {
         let th = x9
         let t15 = @equal.lhand(w)
         @tactics.mp_tac(@drule.part_match(fn(x14 : @kernel.Term) -> @kernel.Term raise {

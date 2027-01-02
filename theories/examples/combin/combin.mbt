@@ -219,22 +219,12 @@ fn step_27() -> Unit raise {
   let t50 = @meson.meson_tac(@list.List([thm_store.get("predn_rules")]))
   let t53 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("Kxy_PREDN")])), t50)
   let t49 = @meson.asm_meson_tac(@list.List([thm_store.get("Kx_PREDN"), thm_store.get("Sxy_PREDN"), thm_store.get("predn_rules")]))
-  let t45 = @tactics.subgoal_then(@term_syntax.parse_term("∃ p : Cl, ∃ q : Cl, (y : Cl) == op_pct(op_pct(S, p), q) && op_minus_bar_bar_minus_gt((f : Cl), p) && op_minus_bar_bar_minus_gt((g : Cl), q)"), fn(x42 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s43 = @tactics.mp_tac(x42)
-    fn(x44 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s43(x44)
-    }
-  })
-  let t46 = @tactics.subgoal_then(@term_syntax.parse_term("∃ w : Cl, (y : Cl) == op_pct(K, w) && op_minus_bar_bar_minus_gt((z : Cl), w)"), fn(x39 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
-    let s40 = @tactics.mp_tac(x39)
-    fn(x41 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-      s40(x41)
-    }
-  })
+  let t45 = @tactics.subgoal_then(@term_syntax.parse_term("∃ p : Cl, ∃ q : Cl, (y : Cl) == op_pct(op_pct(S, p), q) && op_minus_bar_bar_minus_gt((f : Cl), p) && op_minus_bar_bar_minus_gt((g : Cl), q)"), (x42 : @kernel.Thm) => @tactics.mp_tac(x42))
+  let t46 = @tactics.subgoal_then(@term_syntax.parse_term("∃ w : Cl, (y : Cl) == op_pct(K, w) && op_minus_bar_bar_minus_gt((z : Cl), w)"), (x39 : @kernel.Thm) => @tactics.mp_tac(x39))
   let t47 = @meson.asm_meson_tac(@list.List([thm_store.get("predn_rules")]))
   let t48 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("predn_rules")])), t47, t46, t45])
   let t36 = @simp.simp_rule(@list.List([characterise(@term_syntax.parse_term("op_pct((x : Cl), (y : Cl))"))]))
-  let t38 = @tactics.undisch_then(@term_syntax.parse_term("op_minus_bar_bar_minus_gt(op_pct((x : Cl), (u : Cl)), (z : Cl))"), fn(x37 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t38 = @tactics.undisch_then(@term_syntax.parse_term("op_minus_bar_bar_minus_gt(op_pct((x : Cl), (u : Cl)), (z : Cl))"), fn(x37 : @kernel.Thm) -> @tactics.Tactic raise {
     @tactics.strip_assume_tac(t36(x37))
   })
   let t54 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t38), t48), t49)
