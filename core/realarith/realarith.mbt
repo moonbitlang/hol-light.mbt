@@ -14,11 +14,15 @@ pub fn thm(name : String) -> @kernel.Thm {
 fn step_1() -> Unit raise {
   let t1 = @tactics.conv_tac(@class.taut)
   let t2 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@realax.thm("real_lt")])),
+    @simp.rewrite_tac(@list.singleton(@realax.thm("real_lt"))),
     t1,
   )
-  thm_store.set("REAL_LTE_TOTAL",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x < y || y <= x"), t2),
+  thm_store.set(
+    "REAL_LTE_TOTAL",
+    @tactics.prove(
+      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, x < y || y <= x"),
+      t2,
+    ),
   )
 }
 
@@ -27,11 +31,15 @@ fn step_1() -> Unit raise {
 fn step_2() -> Unit raise {
   let t3 = @tactics.conv_tac(@class.taut)
   let t4 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@realax.thm("real_lt")])),
+    @simp.rewrite_tac(@list.singleton(@realax.thm("real_lt"))),
     t3,
   )
-  thm_store.set("REAL_LET_TOTAL",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x <= y || y < x"), t4),
+  thm_store.set(
+    "REAL_LET_TOTAL",
+    @tactics.prove(
+      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, x <= y || y < x"),
+      t4,
+    ),
   )
 }
 
@@ -41,8 +49,12 @@ fn step_3() -> Unit raise {
   let t5 = @meson.meson_tac(
     @list.List([@realax.thm("real_lt"), @realax.thm("REAL_LE_TOTAL")]),
   )
-  thm_store.set("REAL_LT_IMP_LE",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x < y → x <= y"), t5),
+  thm_store.set(
+    "REAL_LT_IMP_LE",
+    @tactics.prove(
+      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, x < y → x <= y"),
+      t5,
+    ),
   )
 }
 
@@ -52,8 +64,14 @@ fn step_4() -> Unit raise {
   let t6 = @meson.meson_tac(
     @list.List([@realax.thm("real_lt"), @realax.thm("REAL_LE_TRANS")]),
   )
-  thm_store.set("REAL_LTE_TRANS",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, x < y && y <= z → x < z"), t6),
+  thm_store.set(
+    "REAL_LTE_TRANS",
+    @tactics.prove(
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, ∀ z : Real, x < y && y <= z → x < z",
+      ),
+      t6,
+    ),
   )
 }
 
@@ -63,17 +81,34 @@ fn step_5() -> Unit raise {
   let t7 = @meson.meson_tac(
     @list.List([@realax.thm("real_lt"), @realax.thm("REAL_LE_TRANS")]),
   )
-  thm_store.set("REAL_LET_TRANS",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, x <= y && y < z → x < z"), t7),
+  thm_store.set(
+    "REAL_LET_TRANS",
+    @tactics.prove(
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, ∀ z : Real, x <= y && y < z → x < z",
+      ),
+      t7,
+    ),
   )
 }
 
 ///|
 /// REAL_LT_TRANS
 fn step_6() -> Unit raise {
-  let t8 = @meson.meson_tac(@list.List([thm_store.get("REAL_LTE_TRANS"), thm_store.get("REAL_LT_IMP_LE")]))
-  thm_store.set("REAL_LT_TRANS",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, x < y && y < z → x < z"), t8),
+  let t8 = @meson.meson_tac(
+    @list.List([
+      thm_store.get("REAL_LTE_TRANS"),
+      thm_store.get("REAL_LT_IMP_LE"),
+    ]),
+  )
+  thm_store.set(
+    "REAL_LT_TRANS",
+    @tactics.prove(
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, ∀ z : Real, x < y && y < z → x < z",
+      ),
+      t8,
+    ),
   )
 }
 
@@ -87,9 +122,12 @@ fn step_7() -> Unit raise {
       @realax.thm("REAL_LE_TRANS"),
     ]),
   )
-  thm_store.set("REAL_LE_ADD",
+  thm_store.set(
+    "REAL_LE_ADD",
     @tactics.prove(
-      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, real_of_num(0) <= x && real_of_num(0) <= y → real_of_num(0) <= x + y"),
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, real_of_num(0) <= x && real_of_num(0) <= y → real_of_num(0) <= x + y",
+      ),
       t9,
     ),
   )
@@ -98,9 +136,13 @@ fn step_7() -> Unit raise {
 ///|
 /// REAL_LTE_ANTISYM
 fn step_8() -> Unit raise {
-  let t10 = @meson.meson_tac(@list.List([@realax.thm("real_lt")]))
-  thm_store.set("REAL_LTE_ANTISYM",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, !(x < y && y <= x)"), t10),
+  let t10 = @meson.meson_tac(@list.singleton(@realax.thm("real_lt")))
+  thm_store.set(
+    "REAL_LTE_ANTISYM",
+    @tactics.prove(
+      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, !(x < y && y <= x)"),
+      t10,
+    ),
   )
 }
 
@@ -114,15 +156,21 @@ fn step_9() -> Unit raise {
       @calc_int.thm("REAL_LE_NEG2"),
     ]),
   )
-  thm_store.set("REAL_SUB_LE",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, (real_of_num(0) <= x - y) == (y <= x)"), t11),
+  thm_store.set(
+    "REAL_SUB_LE",
+    @tactics.prove(
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, (real_of_num(0) <= x - y) == (y <= x)",
+      ),
+      t11,
+    ),
   )
 }
 
 ///|
 /// REAL_NEG_SUB
 fn step_10() -> Unit raise {
-  let t12 = @simp.rewrite_tac(@list.List([@calc_int.thm("REAL_ADD_AC")]))
+  let t12 = @simp.rewrite_tac(@list.singleton(@calc_int.thm("REAL_ADD_AC")))
   let t13 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
@@ -133,8 +181,12 @@ fn step_10() -> Unit raise {
     ),
     t12,
   )
-  thm_store.set("REAL_NEG_SUB",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, -(x - y) == y - x"), t13),
+  thm_store.set(
+    "REAL_NEG_SUB",
+    @tactics.prove(
+      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, -(x - y) == y - x"),
+      t13,
+    ),
   )
 }
 
@@ -145,12 +197,15 @@ fn step_11() -> Unit raise {
     @list.List([@realax.thm("REAL_LE_ANTISYM"), @realax.thm("REAL_LE_TOTAL")]),
   )
   let t15 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@realax.thm("real_lt")])),
+    @simp.rewrite_tac(@list.singleton(@realax.thm("real_lt"))),
     t14,
   )
-  thm_store.set("REAL_LE_LT",
+  thm_store.set(
+    "REAL_LE_LT",
     @tactics.prove(
-      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x <= y) == (x < y || x == y)"),
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, (x <= y) == (x < y || x == y)",
+      ),
       t15,
     ),
   )
@@ -166,52 +221,71 @@ fn step_12() -> Unit raise {
       thm_store.get("REAL_SUB_LE"),
     ]),
   )
-  let t16 = @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("REAL_NEG_SUB"))]))
+  let t16 = @simp.once_rewrite_tac(
+    @list.singleton(@equal.gsym(thm_store.get("REAL_NEG_SUB"))),
+  )
   let t18 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.thm("real_lt")])), t16),
+    @tactics.then_tac(
+      @simp.rewrite_tac(@list.singleton(@realax.thm("real_lt"))),
+      t16,
+    ),
     t17,
   )
-  thm_store.set("REAL_SUB_LT",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, (real_of_num(0) < x - y) == (y < x)"), t18),
+  thm_store.set(
+    "REAL_SUB_LT",
+    @tactics.prove(
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, (real_of_num(0) < x - y) == (y < x)",
+      ),
+      t18,
+    ),
   )
 }
 
 ///|
 /// REAL_NOT_LT
 fn step_13() -> Unit raise {
-  let t19 = @simp.rewrite_tac(@list.List([@realax.thm("real_lt")]))
-  thm_store.set("REAL_NOT_LT",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, !(x < y) == (y <= x)"), t19),
+  let t19 = @simp.rewrite_tac(@list.singleton(@realax.thm("real_lt")))
+  thm_store.set(
+    "REAL_NOT_LT",
+    @tactics.prove(
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, !(x < y) == (y <= x)",
+      ),
+      t19,
+    ),
   )
 }
 
 ///|
 /// REAL_SUB_0
 fn step_14() -> Unit raise {
-  let t30 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_NOT_LT")]))
-  let t29 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_SUB_LE"), thm_store.get("REAL_SUB_LT")]))
+  let t30 = @simp.rewrite_tac(@list.singleton(thm_store.get("REAL_NOT_LT")))
+  let t29 = @simp.rewrite_tac(
+    @list.List([thm_store.get("REAL_SUB_LE"), thm_store.get("REAL_SUB_LT")]),
+  )
   let t28 = @simp.gen_rewrite_tac(
     fn(
       x27 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
+    ) -> (@kernel.Term) -> @kernel.Thm raise {
       (fn(
         x21 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
+      ) -> (@kernel.Term) -> @kernel.Thm raise {
         let s22 = @equal.land_conv(x21)
         fn(x23 : @kernel.Term) -> @kernel.Thm raise { s22(x23) }
       })(
         (fn(
           x24 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
+        ) -> (@kernel.Term) -> @kernel.Thm raise {
           let s25 = @equal.land_conv(x24)
           fn(x26 : @kernel.Term) -> @kernel.Thm raise { s25(x26) }
         })(x27),
       )
     },
-    @list.List([@equal.gsym(thm_store.get("REAL_NOT_LT"))]),
+    @list.singleton(@equal.gsym(thm_store.get("REAL_NOT_LT"))),
   )
   let t20 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@realax.thm("REAL_LE_ANTISYM"))]),
+    @list.singleton(@equal.gsym(@realax.thm("REAL_LE_ANTISYM"))),
   )
   let t31 = @tactics.then_tac(
     @tactics.then_tac(
@@ -223,8 +297,14 @@ fn step_14() -> Unit raise {
     ),
     t30,
   )
-  thm_store.set("REAL_SUB_0",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x - y == real_of_num(0)) == (x == y)"), t31),
+  thm_store.set(
+    "REAL_SUB_0",
+    @tactics.prove(
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, (x - y == real_of_num(0)) == (x == y)",
+      ),
+      t31,
+    ),
   )
 }
 
@@ -238,9 +318,12 @@ fn step_15() -> Unit raise {
       @realax.thm("REAL_LE_ANTISYM"),
     ]),
   )
-  thm_store.set("REAL_LT_LE",
+  thm_store.set(
+    "REAL_LT_LE",
     @tactics.prove(
-      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x < y) == (x <= y && !(x == y))"),
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, (x < y) == (x <= y && !(x == y))",
+      ),
       t32,
     ),
   )
@@ -252,7 +335,10 @@ fn step_16() -> Unit raise {
   let t33 = @simp.rewrite_tac(
     @list.List([@realax.thm("real_lt"), @realax.thm("REAL_LE_REFL")]),
   )
-  thm_store.set("REAL_LT_REFL", @tactics.prove(@term_syntax.parse_term("∀ x : Real, !(x < x)"), t33))
+  thm_store.set(
+    "REAL_LT_REFL",
+    @tactics.prove(@term_syntax.parse_term("∀ x : Real, !(x < x)"), t33),
+  )
 }
 
 ///|
@@ -265,9 +351,12 @@ fn step_17() -> Unit raise {
       thm_store.get("REAL_LTE_TRANS"),
     ]),
   )
-  thm_store.set("REAL_LTE_ADD",
+  thm_store.set(
+    "REAL_LTE_ADD",
     @tactics.prove(
-      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, real_of_num(0) < x && real_of_num(0) <= y → real_of_num(0) < x + y"),
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, real_of_num(0) < x && real_of_num(0) <= y → real_of_num(0) < x + y",
+      ),
       t34,
     ),
   )
@@ -279,9 +368,12 @@ fn step_18() -> Unit raise {
   let t35 = @meson.meson_tac(
     @list.List([thm_store.get("REAL_LTE_ADD"), @realax.thm("REAL_ADD_SYM")]),
   )
-  thm_store.set("REAL_LET_ADD",
+  thm_store.set(
+    "REAL_LET_ADD",
     @tactics.prove(
-      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, real_of_num(0) <= x && real_of_num(0) < y → real_of_num(0) < x + y"),
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, real_of_num(0) <= x && real_of_num(0) < y → real_of_num(0) < x + y",
+      ),
       t35,
     ),
   )
@@ -290,10 +382,15 @@ fn step_18() -> Unit raise {
 ///|
 /// REAL_LT_ADD
 fn step_19() -> Unit raise {
-  let t36 = @meson.meson_tac(@list.List([thm_store.get("REAL_LT_IMP_LE"), thm_store.get("REAL_LTE_ADD")]))
-  thm_store.set("REAL_LT_ADD",
+  let t36 = @meson.meson_tac(
+    @list.List([thm_store.get("REAL_LT_IMP_LE"), thm_store.get("REAL_LTE_ADD")]),
+  )
+  thm_store.set(
+    "REAL_LT_ADD",
     @tactics.prove(
-      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, real_of_num(0) < x && real_of_num(0) < y → real_of_num(0) < x + y"),
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, real_of_num(0) < x && real_of_num(0) < y → real_of_num(0) < x + y",
+      ),
       t36,
     ),
   )
@@ -305,106 +402,25 @@ fn step_20() -> Unit raise {
   let t51 = @simp.rewrite_tac(
     @list.List([@realax.thm("REAL_MUL_LID"), @calc_int.thm("REAL_MUL_RZERO")]),
   )
-  let t50 = @tactics.first_assum(fn(
-    x48 : @kernel.Thm,
-  ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
-    (
-      @list.List[@kernel.Term],
-      (
-        @list.List[(Int64, @kernel.Term)],
-        @list.List[(@kernel.Term, @kernel.Term)],
-        @list.List[(@kernel.HolType, @kernel.HolType)],
-      ),
-    ),
-    @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-    (
-      (
-        @list.List[(Int64, @kernel.Term)],
-        @list.List[(@kernel.Term, @kernel.Term)],
-        @list.List[(@kernel.HolType, @kernel.HolType)],
-      ),
-      @list.List[@kernel.Thm],
-    ) -> @kernel.Thm raise,
-  ) raise) raise {
-    let th = x48
+  let t50 = @tactics.first_assum(fn(th : @kernel.Thm) -> @tactics.Tactic raise {
     @simp.rewrite_tac(
-      @list.List([@drule.match_mp(@realax.thm("REAL_MUL_LINV"))(th)]),
+      @list.singleton(@drule.match_mp(@realax.thm("REAL_MUL_LINV"))(th)),
     )
   })
-  let t47 = @simp.rewrite_tac(@list.List([@realax.thm("REAL_MUL_ASSOC")]))
+  let t47 = @simp.rewrite_tac(@list.singleton(@realax.thm("REAL_MUL_ASSOC")))
   let t43 = @term_syntax.parse_term("op_star(inv((x : Real)))")
-  let t46 = @tactics.first_assum(fn(
-    x45 : @kernel.Thm,
-  ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
-    (
-      @list.List[@kernel.Term],
-      (
-        @list.List[(Int64, @kernel.Term)],
-        @list.List[(@kernel.Term, @kernel.Term)],
-        @list.List[(@kernel.HolType, @kernel.HolType)],
-      ),
-    ),
-    @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-    (
-      (
-        @list.List[(Int64, @kernel.Term)],
-        @list.List[(@kernel.Term, @kernel.Term)],
-        @list.List[(@kernel.HolType, @kernel.HolType)],
-      ),
-      @list.List[@kernel.Thm],
-    ) -> @kernel.Thm raise,
-  ) raise) raise {
-    (fn(
-      x40 : @kernel.Thm,
-    ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
-      (
-        @list.List[@kernel.Term],
-        (
-          @list.List[(Int64, @kernel.Term)],
-          @list.List[(@kernel.Term, @kernel.Term)],
-          @list.List[(@kernel.HolType, @kernel.HolType)],
-        ),
-      ),
-      @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-      (
-        (
-          @list.List[(Int64, @kernel.Term)],
-          @list.List[(@kernel.Term, @kernel.Term)],
-          @list.List[(@kernel.HolType, @kernel.HolType)],
-        ),
-        @list.List[@kernel.Thm],
-      ) -> @kernel.Thm raise,
-    ) raise) {
-      let s41 = @tactics.mp_tac(x40)
-      fn(
-        x42 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
-      ) -> (
-        (
-          @list.List[@kernel.Term],
-          (
-            @list.List[(Int64, @kernel.Term)],
-            @list.List[(@kernel.Term, @kernel.Term)],
-            @list.List[(@kernel.HolType, @kernel.HolType)],
-          ),
-        ),
-        @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-        (
-          (
-            @list.List[(Int64, @kernel.Term)],
-            @list.List[(@kernel.Term, @kernel.Term)],
-            @list.List[(@kernel.HolType, @kernel.HolType)],
-          ),
-          @list.List[@kernel.Thm],
-        ) -> @kernel.Thm raise,
-      ) raise {
-        s41(x42)
-      }
-    })(((x44 : @kernel.Thm) => @equal.ap_term(t43, x44))(x45))
+  let t46 = @tactics.first_assum(fn(th : @kernel.Thm) -> @tactics.Tactic raise {
+    @tactics.mp_tac(@equal.ap_term(t43, th))
   })
-  let t39 = @simp.asm_rewrite_tac(@list.List([]))
-  let t38 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Real) == real_of_num(0)"))
+  let t39 = @simp.asm_rewrite_tac(Default::default())
+  let t38 = @class.asm_cases_tac(
+    @term_syntax.parse_term("(x : Real) == real_of_num(0)"),
+  )
   let t37 = @simp.asm_rewrite_tac(
-    @list.List([@calc_int.thm("REAL_MUL_LZERO"), @calc_int.thm("REAL_MUL_RZERO")]),
+    @list.List([
+      @calc_int.thm("REAL_MUL_LZERO"),
+      @calc_int.thm("REAL_MUL_RZERO"),
+    ]),
   )
   let t52 = @tactics.then_tac(
     @tactics.then_tac(
@@ -434,9 +450,12 @@ fn step_20() -> Unit raise {
     ),
     t51,
   )
-  thm_store.set("REAL_ENTIRE",
+  thm_store.set(
+    "REAL_ENTIRE",
     @tactics.prove(
-      @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x * y == real_of_num(0)) == (x == real_of_num(0) || y == real_of_num(0))"),
+      @term_syntax.parse_term(
+        "∀ x : Real, ∀ y : Real, (x * y == real_of_num(0)) == (x == real_of_num(0) || y == real_of_num(0))",
+      ),
       t52,
     ),
   )
@@ -452,8 +471,14 @@ fn step_21() -> Unit raise {
       @realax.thm("REAL_LE_TOTAL"),
     ]),
   )
-  thm_store.set("REAL_LE_NEGTOTAL",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x || real_of_num(0) <= -x"), t53),
+  thm_store.set(
+    "REAL_LE_NEGTOTAL",
+    @tactics.prove(
+      @term_syntax.parse_term(
+        "∀ x : Real, real_of_num(0) <= x || real_of_num(0) <= -x",
+      ),
+      t53,
+    ),
   )
 }
 
@@ -467,28 +492,7 @@ fn step_22() -> Unit raise {
       @calc_int.thm("REAL_NEG_NEG"),
     ]),
   )
-  let t57 = @tactics.pop_assum(fn(
-    x54 : @kernel.Thm,
-  ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
-    (
-      @list.List[@kernel.Term],
-      (
-        @list.List[(Int64, @kernel.Term)],
-        @list.List[(@kernel.Term, @kernel.Term)],
-        @list.List[(@kernel.HolType, @kernel.HolType)],
-      ),
-    ),
-    @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)],
-    (
-      (
-        @list.List[(Int64, @kernel.Term)],
-        @list.List[(@kernel.Term, @kernel.Term)],
-        @list.List[(@kernel.HolType, @kernel.HolType)],
-      ),
-      @list.List[@kernel.Thm],
-    ) -> @kernel.Thm raise,
-  ) raise) raise {
-    let th = x54
+  let t57 = @tactics.pop_assum(fn(th : @kernel.Thm) -> @tactics.Tactic raise {
     let t56 = @bool.conj(th, th)
     @tactics.mp_tac(@drule.match_mp(@realax.thm("REAL_LE_MUL"))(t56))
   })
@@ -497,15 +501,22 @@ fn step_22() -> Unit raise {
       @tactics.then_tac(
         @tactics.gen_tac,
         @tactics.disj_cases_tac(
-          @bool.spec(@term_syntax.parse_term("(x : Real)"), thm_store.get("REAL_LE_NEGTOTAL")),
+          @bool.spec(
+            @term_syntax.parse_term("(x : Real)"),
+            thm_store.get("REAL_LE_NEGTOTAL"),
+          ),
         ),
       ),
       t57,
     ),
     t58,
   )
-  thm_store.set("REAL_LE_SQUARE",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x * x"), t59),
+  thm_store.set(
+    "REAL_LE_SQUARE",
+    @tactics.prove(
+      @term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x * x"),
+      t59,
+    ),
   )
 }
 
@@ -515,13 +526,21 @@ fn step_23() -> Unit raise {
   let t60 = @meson.meson_tac(
     @list.List([@realax.thm("REAL_MUL_LID"), @realax.thm("REAL_MUL_SYM")]),
   )
-  thm_store.set("REAL_MUL_RID", @tactics.prove(@term_syntax.parse_term("∀ x : Real, x * real_of_num(1) == x"), t60))
+  thm_store.set(
+    "REAL_MUL_RID",
+    @tactics.prove(
+      @term_syntax.parse_term("∀ x : Real, x * real_of_num(1) == x"),
+      t60,
+    ),
+  )
 }
 
 ///|
 /// REAL_POW_2
 fn step_24() -> Unit raise {
-  let t62 = @simp.rewrite_tac(@list.List([@realax.thm("real_pow"), thm_store.get("REAL_MUL_RID")]))
+  let t62 = @simp.rewrite_tac(
+    @list.List([@realax.thm("real_pow"), thm_store.get("REAL_MUL_RID")]),
+  )
   let t61 = @calc_num.num_conv(@term_syntax.parse_term("1"))
   let t63 = @tactics.then_tac(
     @simp.rewrite_tac(
@@ -529,16 +548,20 @@ fn step_24() -> Unit raise {
     ),
     t62,
   )
-  thm_store.set("REAL_POW_2",
-    @tactics.prove(@term_syntax.parse_term("∀ x : Real, pow(x, 2) == x * x"), t63),
+  thm_store.set(
+    "REAL_POW_2",
+    @tactics.prove(
+      @term_syntax.parse_term("∀ x : Real, pow(x, 2) == x * x"),
+      t63,
+    ),
   )
 }
 
 ///|
 /// REAL_POLY_CLAUSES
 fn step_25() -> Unit raise {
-  let t66 = @simp.rewrite_tac(@list.List([@realax.thm("REAL_MUL_SYM")]))
-  let t65 = @simp.rewrite_tac(@list.List([@calc_int.thm("REAL_ADD_AC")]))
+  let t66 = @simp.rewrite_tac(@list.singleton(@realax.thm("REAL_MUL_SYM")))
+  let t65 = @simp.rewrite_tac(@list.singleton(@calc_int.thm("REAL_ADD_AC")))
   let t64 = @simp.rewrite_tac(
     @list.List([
       @realax.thm("REAL_MUL_ASSOC"),
@@ -562,9 +585,12 @@ fn step_25() -> Unit raise {
     ),
     t66,
   )
-  thm_store.set("REAL_POLY_CLAUSES",
+  thm_store.set(
+    "REAL_POLY_CLAUSES",
     @tactics.prove(
-      @term_syntax.parse_term("(∀ x : Real, ∀ y : Real, ∀ z : Real, x + (y + z) == x + y + z) && (∀ x : Real, ∀ y : Real, x + y == y + x) && (∀ x : Real, real_of_num(0) + x == x) && (∀ x : Real, ∀ y : Real, ∀ z : Real, x * (y * z) == x * y * z) && (∀ x : Real, ∀ y : Real, x * y == y * x) && (∀ x : Real, real_of_num(1) * x == x) && (∀ x : Real, real_of_num(0) * x == real_of_num(0)) && (∀ x : Real, ∀ y : Real, ∀ z : Real, x * (y + z) == x * y + x * z) && (∀ x : Real, pow(x, 0) == real_of_num(1)) && (∀ x : Real, ∀ n : Num, pow(x, SUC(n)) == x * pow(x, n))"),
+      @term_syntax.parse_term(
+        "(∀ x : Real, ∀ y : Real, ∀ z : Real, x + (y + z) == x + y + z) && (∀ x : Real, ∀ y : Real, x + y == y + x) && (∀ x : Real, real_of_num(0) + x == x) && (∀ x : Real, ∀ y : Real, ∀ z : Real, x * (y * z) == x * y * z) && (∀ x : Real, ∀ y : Real, x * y == y * x) && (∀ x : Real, real_of_num(1) * x == x) && (∀ x : Real, real_of_num(0) * x == real_of_num(0)) && (∀ x : Real, ∀ y : Real, ∀ z : Real, x * (y + z) == x * y + x * z) && (∀ x : Real, pow(x, 0) == real_of_num(1)) && (∀ x : Real, ∀ n : Num, pow(x, SUC(n)) == x * pow(x, n))",
+      ),
       t67,
     ),
   )
@@ -580,9 +606,12 @@ fn step_26() -> Unit raise {
       @realax.thm("REAL_MUL_LID"),
     ]),
   )
-  thm_store.set("REAL_POLY_NEG_CLAUSES",
+  thm_store.set(
+    "REAL_POLY_NEG_CLAUSES",
     @tactics.prove(
-      @term_syntax.parse_term("(∀ x : Real, -x == -real_of_num(1) * x) && (∀ x : Real, ∀ y : Real, x - y == x + -real_of_num(1) * y)"),
+      @term_syntax.parse_term(
+        "(∀ x : Real, -x == -real_of_num(1) * x) && (∀ x : Real, ∀ y : Real, x - y == x + -real_of_num(1) * y)",
+      ),
       t68,
     ),
   )
@@ -594,7 +623,13 @@ fn step_27() -> Unit raise {
   let t69 = @simp.rewrite_tac(
     @list.List([@realax.thm("REAL_OF_NUM_LE"), @arith.thm("LE_0")]),
   )
-  thm_store.set("REAL_POS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, real_of_num(0) <= real_of_num(n)"), t69))
+  thm_store.set(
+    "REAL_POS",
+    @tactics.prove(
+      @term_syntax.parse_term("∀ n : Num, real_of_num(0) <= real_of_num(n)"),
+      t69,
+    ),
+  )
 }
 
 ///|
@@ -603,7 +638,9 @@ fn step_28() -> Unit raise {
   let t72 = @simp.asm_rewrite_tac(
     @list.List([@realax.thm("REAL_LE_REFL"), thm_store.get("REAL_POS")]),
   )
-  let t71 = @class.asm_cases_tac(@term_syntax.parse_term("real_of_num((n : Num)) == real_of_num(0)"))
+  let t71 = @class.asm_cases_tac(
+    @term_syntax.parse_term("real_of_num((n : Num)) == real_of_num(0)"),
+  )
   let t70 = @tactics.conv_tac(
     @equal.rand_conv(@equal.once_depth_conv(@equal.sym_conv)),
   )
@@ -612,7 +649,7 @@ fn step_28() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.gen_tac,
-          @simp.rewrite_tac(@list.List([thm_store.get("REAL_LT_LE")])),
+          @simp.rewrite_tac(@list.singleton(thm_store.get("REAL_LT_LE"))),
         ),
         t70,
       ),
@@ -620,8 +657,14 @@ fn step_28() -> Unit raise {
     ),
     t72,
   )
-  thm_store.set("REAL_LT_NZ",
-    @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(real_of_num(n) == real_of_num(0)) == (real_of_num(0) < real_of_num(n))"), t73),
+  thm_store.set(
+    "REAL_LT_NZ",
+    @tactics.prove(
+      @term_syntax.parse_term(
+        "∀ n : Num, !(real_of_num(n) == real_of_num(0)) == (real_of_num(0) < real_of_num(n))",
+      ),
+      t73,
+    ),
   )
 }
 
@@ -644,8 +687,14 @@ fn step_29() -> Unit raise {
     ),
     t75,
   )
-  thm_store.set("REAL_POS_LT",
-    @tactics.prove(@term_syntax.parse_term("∀ n : Num, real_of_num(0) < real_of_num(SUC(n))"), t76),
+  thm_store.set(
+    "REAL_POS_LT",
+    @tactics.prove(
+      @term_syntax.parse_term(
+        "∀ n : Num, real_of_num(0) < real_of_num(SUC(n))",
+      ),
+      t76,
+    ),
   )
 }
 
@@ -668,8 +717,10 @@ pub(all) enum Positivstellensatz {
 ///|
 /// GEN_REAL_ARITH
 fn step_30() -> Unit raise {
-  let t78 = @meson.meson_tac(@list.List([@realax.thm("REAL_LE_ANTISYM")]))
-  let t77 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_SUB_0"), @realax.thm("real_lt")]))
+  let t78 = @meson.meson_tac(@list.singleton(@realax.thm("REAL_LE_ANTISYM")))
+  let t77 = @simp.rewrite_tac(
+    @list.List([thm_store.get("REAL_SUB_0"), @realax.thm("real_lt")]),
+  )
   let t79 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
@@ -686,14 +737,22 @@ fn step_30() -> Unit raise {
     t78,
   )
   let pth = @tactics.prove(
-    @term_syntax.parse_term("((x : Real) < (y : Real)) == (y - x > real_of_num(0)) && (x <= y) == (y - x >= real_of_num(0)) && (x > y) == (x - y > real_of_num(0)) && (x >= y) == (x - y >= real_of_num(0)) && (x == y) == (x - y == real_of_num(0)) && !(x < y) == (x - y >= real_of_num(0)) && !(x <= y) == (x - y > real_of_num(0)) && !(x > y) == (y - x >= real_of_num(0)) && !(x >= y) == (y - x > real_of_num(0)) && !(x == y) == (x - y > real_of_num(0) || -(x - y) > real_of_num(0))"),
+    @term_syntax.parse_term(
+      "((x : Real) < (y : Real)) == (y - x > real_of_num(0)) && (x <= y) == (y - x >= real_of_num(0)) && (x > y) == (x - y > real_of_num(0)) && (x >= y) == (x - y >= real_of_num(0)) && (x == y) == (x - y == real_of_num(0)) && !(x < y) == (x - y >= real_of_num(0)) && !(x <= y) == (x - y > real_of_num(0)) && !(x > y) == (y - x >= real_of_num(0)) && !(x >= y) == (y - x > real_of_num(0)) && !(x == y) == (x - y > real_of_num(0) || -(x - y) > real_of_num(0))",
+    ),
     t79,
   )
-  let pth_final = @class.taut(@term_syntax.parse_term("(!(p : Bool) → false) → p"))
-  let t81 = @meson.meson_tac(
-    @list.List([@realax.thm("REAL_ADD_LID"), @calc_int.thm("REAL_ADD_RID"), thm_store.get("REAL_LT_ADD")]),
+  let pth_final = @class.taut(
+    @term_syntax.parse_term("(!(p : Bool) → false) → p"),
   )
-  let t80 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_LE_LT")]))
+  let t81 = @meson.meson_tac(
+    @list.List([
+      @realax.thm("REAL_ADD_LID"),
+      @calc_int.thm("REAL_ADD_RID"),
+      thm_store.get("REAL_LT_ADD"),
+    ]),
+  )
+  let t80 = @simp.rewrite_tac(@list.singleton(thm_store.get("REAL_LE_LT")))
   let t82 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.simp_tac(
@@ -709,11 +768,15 @@ fn step_30() -> Unit raise {
     t81,
   )
   let pth_add = @tactics.prove(
-    @term_syntax.parse_term("((x : Real) == real_of_num(0) && (y : Real) == real_of_num(0) → x + y == real_of_num(0)) && (x == real_of_num(0) && y >= real_of_num(0) → x + y >= real_of_num(0)) && (x == real_of_num(0) && y > real_of_num(0) → x + y > real_of_num(0)) && (x >= real_of_num(0) && y == real_of_num(0) → x + y >= real_of_num(0)) && (x >= real_of_num(0) && y >= real_of_num(0) → x + y >= real_of_num(0)) && (x >= real_of_num(0) && y > real_of_num(0) → x + y > real_of_num(0)) && (x > real_of_num(0) && y == real_of_num(0) → x + y > real_of_num(0)) && (x > real_of_num(0) && y >= real_of_num(0) → x + y > real_of_num(0)) && (x > real_of_num(0) && y > real_of_num(0) → x + y > real_of_num(0))"),
+    @term_syntax.parse_term(
+      "((x : Real) == real_of_num(0) && (y : Real) == real_of_num(0) → x + y == real_of_num(0)) && (x == real_of_num(0) && y >= real_of_num(0) → x + y >= real_of_num(0)) && (x == real_of_num(0) && y > real_of_num(0) → x + y > real_of_num(0)) && (x >= real_of_num(0) && y == real_of_num(0) → x + y >= real_of_num(0)) && (x >= real_of_num(0) && y >= real_of_num(0) → x + y >= real_of_num(0)) && (x >= real_of_num(0) && y > real_of_num(0) → x + y > real_of_num(0)) && (x > real_of_num(0) && y == real_of_num(0) → x + y > real_of_num(0)) && (x > real_of_num(0) && y >= real_of_num(0) → x + y > real_of_num(0)) && (x > real_of_num(0) && y > real_of_num(0) → x + y > real_of_num(0))",
+    ),
     t82,
   )
-  let t84 = @meson.meson_tac(@list.List([thm_store.get("REAL_ENTIRE")]))
-  let t83 = @simp.simp_tac(@list.List([thm_store.get("REAL_LT_LE"), @realax.thm("REAL_LE_MUL")]))
+  let t84 = @meson.meson_tac(@list.singleton(thm_store.get("REAL_ENTIRE")))
+  let t83 = @simp.simp_tac(
+    @list.List([thm_store.get("REAL_LT_LE"), @realax.thm("REAL_LE_MUL")]),
+  )
   let t85 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.simp_tac(
@@ -729,28 +792,37 @@ fn step_30() -> Unit raise {
     t84,
   )
   let pth_mul = @tactics.prove(
-    @term_syntax.parse_term("((x : Real) == real_of_num(0) && (y : Real) == real_of_num(0) → x * y == real_of_num(0)) && (x == real_of_num(0) && y >= real_of_num(0) → x * y == real_of_num(0)) && (x == real_of_num(0) && y > real_of_num(0) → x * y == real_of_num(0)) && (x >= real_of_num(0) && y == real_of_num(0) → x * y == real_of_num(0)) && (x >= real_of_num(0) && y >= real_of_num(0) → x * y >= real_of_num(0)) && (x >= real_of_num(0) && y > real_of_num(0) → x * y >= real_of_num(0)) && (x > real_of_num(0) && y == real_of_num(0) → x * y == real_of_num(0)) && (x > real_of_num(0) && y >= real_of_num(0) → x * y >= real_of_num(0)) && (x > real_of_num(0) && y > real_of_num(0) → x * y > real_of_num(0))"),
+    @term_syntax.parse_term(
+      "((x : Real) == real_of_num(0) && (y : Real) == real_of_num(0) → x * y == real_of_num(0)) && (x == real_of_num(0) && y >= real_of_num(0) → x * y == real_of_num(0)) && (x == real_of_num(0) && y > real_of_num(0) → x * y == real_of_num(0)) && (x >= real_of_num(0) && y == real_of_num(0) → x * y == real_of_num(0)) && (x >= real_of_num(0) && y >= real_of_num(0) → x * y >= real_of_num(0)) && (x >= real_of_num(0) && y > real_of_num(0) → x * y >= real_of_num(0)) && (x > real_of_num(0) && y == real_of_num(0) → x * y == real_of_num(0)) && (x > real_of_num(0) && y >= real_of_num(0) → x * y >= real_of_num(0)) && (x > real_of_num(0) && y > real_of_num(0) → x * y > real_of_num(0))",
+    ),
     t85,
   )
-  let t86 = @simp.simp_tac(@list.List([@calc_int.thm("REAL_MUL_RZERO")]))
+  let t86 = @simp.simp_tac(@list.singleton(@calc_int.thm("REAL_MUL_RZERO")))
   let pth_emul = @tactics.prove(
-    @term_syntax.parse_term("(y : Real) == real_of_num(0) → (∀ x : Real, x * y == real_of_num(0))"),
+    @term_syntax.parse_term(
+      "(y : Real) == real_of_num(0) → (∀ x : Real, x * y == real_of_num(0))",
+    ),
     t86,
   )
   let t87 = @simp.rewrite_tac(
-    @list.List([@realax.thm("real_ge"), thm_store.get("REAL_POW_2"), thm_store.get("REAL_LE_SQUARE")]),
+    @list.List([
+      @realax.thm("real_ge"),
+      thm_store.get("REAL_POW_2"),
+      thm_store.get("REAL_LE_SQUARE"),
+    ]),
   )
-  let pth_square = @tactics.prove(@term_syntax.parse_term("∀ x : Real, x * x >= real_of_num(0)"), t87)
+  let pth_square = @tactics.prove(
+    @term_syntax.parse_term("∀ x : Real, x * x >= real_of_num(0)"),
+    t87,
+  )
   let match_mp_rule : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
-    x88 : @kernel.Thm,
+    th : @kernel.Thm,
   ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
-    let th = x88
     let net = @lib.itlist(
       fn(
-        x90 : @kernel.Thm,
+        th_1 : @kernel.Thm,
         x91 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]],
       ) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
-        let th_1 = x90
         let t92 = @drule.part_match(@equal.lhand, th_1)
         let t93 = @equal.lhand(@kernel.concl(th_1))
         (fn(
@@ -764,8 +836,7 @@ fn step_30() -> Unit raise {
       @bool.conjuncts_rule(th),
       @nets.empty_net(),
     )
-    fn(x96 : @kernel.Thm) -> @kernel.Thm raise {
-      let th_2 = x96
+    fn(th_2 : @kernel.Thm) -> @kernel.Thm raise {
       let t97 = @kernel.concl(th_2)
       @bool.mp(@simp.rewrites_conv(net)(t97), th_2)
     }
@@ -790,19 +861,13 @@ fn step_30() -> Unit raise {
   let xy_nge = @term_syntax.parse_term("!((x : Real) >= (y : Real))")
   let xy_eq = @term_syntax.parse_term("(x : Real) == (y : Real)")
   let xy_ne = @term_syntax.parse_term("!((x : Real) == (y : Real))")
-  let is_ge : (@kernel.Term) -> Bool raise = fn(
-    x99 : @kernel.Term,
-  ) -> Bool {
+  let is_ge : (@kernel.Term) -> Bool raise = fn(x99 : @kernel.Term) -> Bool {
     ((x98 : @kernel.Term) => @basics.is_binop(ge_tm, x98))(x99)
   }
-  let is_gt : (@kernel.Term) -> Bool raise = fn(
-    x101 : @kernel.Term,
-  ) -> Bool {
+  let is_gt : (@kernel.Term) -> Bool raise = fn(x101 : @kernel.Term) -> Bool {
     ((x100 : @kernel.Term) => @basics.is_binop(gt_tm, x100))(x101)
   }
-  let is_req : (@kernel.Term) -> Bool raise = fn(
-    x103 : @kernel.Term,
-  ) -> Bool {
+  let is_req : (@kernel.Term) -> Bool raise = fn(x103 : @kernel.Term) -> Bool {
     ((x102 : @kernel.Term) => @basics.is_binop(eq_tm, x102))(x103)
   }
   gen_real_arith_v1_c.set(fn(
@@ -848,11 +913,9 @@ fn step_30() -> Unit raise {
       prover,
     ) = x104
     let real_ineq_conv : (@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
-      x106 : @kernel.Thm,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
-      let pth_1 = x106
-      fn(x107 : @kernel.Term) -> @kernel.Thm raise {
-        let tm = x107
+      pth_1 : @kernel.Thm,
+    ) -> (@kernel.Term) -> @kernel.Thm raise {
+      fn(tm : @kernel.Term) -> @kernel.Thm raise {
         let (lop, r) = @kernel.dest_comb(tm)
         let th_3 = @kernel.inst_rule(
           @list.List([(@kernel.rand(lop), x_tm), (r, y_tm)]),
@@ -879,20 +942,19 @@ fn step_30() -> Unit raise {
                     real_not_le_conv,
                     tail=More(
                       real_not_gt_conv,
-                      tail=More(real_not_ge_conv, tail=More(_, tail=Empty))
-                    )
-                  )
-                )
-              )
-            )
-          )
-        )
+                      tail=More(real_not_ge_conv, tail=More(_, tail=Empty)),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       ) => {
         let pth_2 = @lib.last(@bool.conjuncts_rule(pth))
         let real_not_eq_conv : (@kernel.Term) -> @kernel.Thm raise = fn(
-          x109 : @kernel.Term,
+          tm_1 : @kernel.Term,
         ) -> @kernel.Thm raise {
-          let tm_1 = x109
           let (l, r_1) = @kernel.dest_eq(tm_1)
           let th_4 = @kernel.inst_rule(
             @list.List([(l, x_tm), (r_1, y_tm)]),
@@ -922,11 +984,11 @@ fn step_30() -> Unit raise {
                 fn(
                   x111 : @kernel.Term,
                   x112 : (@kernel.Term) -> @kernel.Thm raise,
-                ) -> ((
+                ) -> (
                   @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]],
                 ) -> @nets.Net[
                   @simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise],
-                ] raise) {
+                ] raise {
                   fn(
                     x113 : @nets.Net[
                       @simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise],
@@ -946,40 +1008,35 @@ fn step_30() -> Unit raise {
             (xy_lt, real_lt_conv),
             (
               xy_nlt,
-              fn(x118 : @kernel.Term) -> @kernel.Thm raise {
-                let t = x118
+              fn(t : @kernel.Term) -> @kernel.Thm raise {
                 real_not_lt_conv(@kernel.rand(t))
               },
             ),
             (xy_le, real_le_conv),
             (
               xy_nle,
-              fn(x119 : @kernel.Term) -> @kernel.Thm raise {
-                let t_1 = x119
+              fn(t_1 : @kernel.Term) -> @kernel.Thm raise {
                 real_not_le_conv(@kernel.rand(t_1))
               },
             ),
             (xy_gt, real_gt_conv),
             (
               xy_ngt,
-              fn(x120 : @kernel.Term) -> @kernel.Thm raise {
-                let t_2 = x120
+              fn(t_2 : @kernel.Term) -> @kernel.Thm raise {
                 real_not_gt_conv(@kernel.rand(t_2))
               },
             ),
             (xy_ge, real_ge_conv),
             (
               xy_nge,
-              fn(x121 : @kernel.Term) -> @kernel.Thm raise {
-                let t_3 = x121
+              fn(t_3 : @kernel.Term) -> @kernel.Thm raise {
                 real_not_ge_conv(@kernel.rand(t_3))
               },
             ),
             (xy_eq, real_eq_conv),
             (
               xy_ne,
-              fn(x122 : @kernel.Term) -> @kernel.Thm raise {
-                let t_4 = x122
+              fn(t_4 : @kernel.Term) -> @kernel.Thm raise {
                 real_not_eq_conv(@kernel.rand(t_4))
               },
             ),
@@ -1008,7 +1065,7 @@ fn step_30() -> Unit raise {
                 fn(
                   x123 : @kernel.Term,
                   x124 : (@kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise,
-                ) -> ((
+                ) -> (
                   @nets.Net[
                     @simp.GconvOf[
                       (@kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise,
@@ -1018,7 +1075,7 @@ fn step_30() -> Unit raise {
                   @simp.GconvOf[
                     (@kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise,
                   ],
-                ] raise) {
+                ] raise {
                   fn(
                     x125 : @nets.Net[
                       @simp.GconvOf[
@@ -1041,40 +1098,35 @@ fn step_30() -> Unit raise {
           @list.List([
             (
               xy_lt,
-              fn(x130 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
-                let t_5 = x130
+              fn(t_5 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
                 let t131 = real_not_lt_conv(t_5)
                 (real_lt_conv(t_5), t131)
               },
             ),
             (
               xy_le,
-              fn(x132 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
-                let t_6 = x132
+              fn(t_6 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
                 let t133 = real_not_le_conv(t_6)
                 (real_le_conv(t_6), t133)
               },
             ),
             (
               xy_gt,
-              fn(x134 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
-                let t_7 = x134
+              fn(t_7 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
                 let t135 = real_not_gt_conv(t_7)
                 (real_gt_conv(t_7), t135)
               },
             ),
             (
               xy_ge,
-              fn(x136 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
-                let t_8 = x136
+              fn(t_8 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
                 let t137 = real_not_ge_conv(t_8)
                 (real_ge_conv(t_8), t137)
               },
             ),
             (
               xy_eq,
-              fn(x138 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
-                let t_9 = x138
+              fn(t_9 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
                 let t139 = real_not_eq_conv(t_9)
                 (real_eq_conv(t_9), t139)
               },
@@ -1093,9 +1145,8 @@ fn step_30() -> Unit raise {
         )((real_ineq_norm_conv, real_ineq_norm_dconv))
         let rules : (@kernel.Thm) -> @kernel.Thm raise = match_mp_rule(pth_mul)
         let mul_rule : (@kernel.Thm) -> @kernel.Thm raise = fn(
-          x140 : @kernel.Thm,
+          th_5 : @kernel.Thm,
         ) -> @kernel.Thm raise {
-          let th_5 = x140
           let t141 = rules(th_5)
           @equal.conv_rule(@equal.land_conv(poly_mul_conv), t141)
         }
@@ -1103,9 +1154,8 @@ fn step_30() -> Unit raise {
           pth_add,
         )
         let add_rule : (@kernel.Thm) -> @kernel.Thm raise = fn(
-          x142 : @kernel.Thm,
+          th_6 : @kernel.Thm,
         ) -> @kernel.Thm raise {
-          let th_6 = x142
           let t143 = rules_1(th_6)
           @equal.conv_rule(@equal.land_conv(poly_add_conv), t143)
         }
@@ -1113,19 +1163,16 @@ fn step_30() -> Unit raise {
           pth_emul,
         )
         let emul_rule : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
-          x144 : @kernel.Term,
-        ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
-          let tm_2 = x144
-          fn(x145 : @kernel.Thm) -> @kernel.Thm raise {
-            let th_7 = x145
+          tm_2 : @kernel.Term,
+        ) -> (@kernel.Thm) -> @kernel.Thm raise {
+          fn(th_7 : @kernel.Thm) -> @kernel.Thm raise {
             let t146 = @bool.spec(tm_2, rule(th_7))
             @equal.conv_rule(@equal.land_conv(poly_mul_conv), t146)
           }
         }
         let square_rule : (@kernel.Term) -> @kernel.Thm raise = fn(
-          x147 : @kernel.Term,
+          t_10 : @kernel.Term,
         ) -> @kernel.Thm raise {
-          let t_10 = x147
           let t148 = @bool.spec(t_10, pth_square)
           @equal.conv_rule(@equal.land_conv(poly_mul_conv), t148)
         }
@@ -1141,10 +1188,9 @@ fn step_30() -> Unit raise {
             @list.List[@kernel.Thm],
             @list.List[@kernel.Thm],
           ),
-        ) -> ((Positivstellensatz) -> @kernel.Thm raise) {
+        ) -> (Positivstellensatz) -> @kernel.Thm raise {
           let (eqs, les, lts) = x149
-          fn translate(x151 : Positivstellensatz) -> @kernel.Thm raise {
-            let prf = x151
+          fn translate(prf : Positivstellensatz) -> @kernel.Thm raise {
             match prf {
               Positivstellensatz::Axiom_eq(n) =>
                 @lib.el(@lib.int64_to_int(n), eqs)
@@ -1191,8 +1237,7 @@ fn step_30() -> Unit raise {
               }
             }
           }
-          fn(x155 : Positivstellensatz) -> @kernel.Thm raise {
-            let prf_1 = x155
+          fn(prf_1 : Positivstellensatz) -> @kernel.Thm raise {
             let t156 = translate(prf_1)
             @equal.conv_rule(
               @equal.first_conv(
@@ -1214,7 +1259,7 @@ fn step_30() -> Unit raise {
           match tm {
             @kernel.Term::Comb(
               @kernel.Term::Const("forall" | "?" | "?!", _),
-              @kernel.Term::Abs(_, _)
+              @kernel.Term::Abs(_, _),
             ) => true
             @kernel.Term::Comb(s, t) => has_quantifier(s) || has_quantifier(t)
             @kernel.Term::Abs(_, t) => has_quantifier(t)
@@ -1264,11 +1309,9 @@ fn step_30() -> Unit raise {
           @canon.weak_dnf_conv,
         )
         fn overall(
-          x158 : @list.List[@kernel.Thm],
-          x159 : @list.List[@kernel.Thm],
+          dun : @list.List[@kernel.Thm],
+          ths : @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise {
-          let dun = x158
-          let ths = x159
           match ths {
             Empty => {
               let (eq, ne) = @lib.partition(
@@ -1324,20 +1367,17 @@ fn step_30() -> Unit raise {
             }
           }
         }
-        fn(x166 : @kernel.Term) -> @kernel.Thm raise {
-          let tm_4 = x166
+        fn(tm_4 : @kernel.Term) -> @kernel.Thm raise {
           let t168 = (
             @equal.cache_conv(real_ineq_norm_conv),
-            fn(x167 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
-              let _ = x167
+            fn(_ : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
               raise Failure("")
             },
           )
           let nnf_norm_conv_p : (@kernel.Term) -> @kernel.Thm raise = @canon.gen_nnf_conv(
             false,
           )(t168)
-          fn absremover(x169 : @kernel.Term) -> @kernel.Thm raise {
-            let t_14 = x169
+          fn absremover(t_14 : @kernel.Term) -> @kernel.Thm raise {
             let t170 = @equal.binop_conv(absremover)
             let t171 = @equal.try_conv(
               @equal.thenc(@equal.thenc(absconv2, nnf_norm_conv_p), t170),
@@ -1365,13 +1405,13 @@ fn step_30() -> Unit raise {
               @equal.depth_binop_conv(or_tm, absremover)(ibod),
             )
             let th2_2 = overall(
-              @list.List([]),
-              @list.List([
+              Default::default(),
+              @list.singleton(
                 @bool.specl(
                   avs,
                   @kernel.assume_rule(@kernel.rand(@kernel.concl(th1_2))),
                 ),
-              ]),
+              ),
             )
             let th3 = @lib.itlist(
               @bool.simple_choose,
@@ -1389,7 +1429,7 @@ fn step_30() -> Unit raise {
             )
           }
           @bool.mp(
-            @kernel.inst_rule(@list.List([(tm_4, p_tm)]), pth_final),
+            @kernel.inst_rule(@list.singleton((tm_4, p_tm)), pth_final),
             th_9,
           )
         }
@@ -1473,7 +1513,7 @@ fn step_31() -> Unit raise {
     @lib.Func[@kernel.Term, @num.Num],
   ) -> @lib.Func[@kernel.Term, @num.Num] raise) raise = fn(
     x177 : @lib.Func[@kernel.Term, @num.Num],
-  ) -> ((@lib.Func[@kernel.Term, @num.Num]) -> @lib.Func[@kernel.Term, @num.Num] raise) {
+  ) -> (@lib.Func[@kernel.Term, @num.Num]) -> @lib.Func[@kernel.Term, @num.Num] raise {
     fn(
       x178 : @lib.Func[@kernel.Term, @num.Num],
     ) -> @lib.Func[@kernel.Term, @num.Num] {
@@ -1482,13 +1522,8 @@ fn step_31() -> Unit raise {
         x176 : @lib.Func[@kernel.Term, @num.Num],
       ) => {
         @lib.combine(
-          fn(x172 : @num.Num, x173 : @num.Num) -> @num.Num {
-            x172 + x173
-          },
-          fn(x174 : @num.Num) -> Bool {
-            let z = x174
-            z == @num.num_0
-          },
+          fn(x172 : @num.Num, x173 : @num.Num) -> @num.Num { x172 + x173 },
+          fn(z : @num.Num) -> Bool { z == @num.num_0 },
           x175,
           x176,
         )
@@ -1497,21 +1532,17 @@ fn step_31() -> Unit raise {
   }
   let one_tm = @term_syntax.parse_term("real_of_num(1)")
   fn linear_ineqs(
-    x185 : @list.List[@kernel.Term],
+    vars : @list.List[@kernel.Term],
     x186 : (
       @list.List[(@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)],
       @list.List[(@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)],
     ),
   ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) raise {
-    let vars = x185
     let (les, lts) = x186
     @lib.find(
       (x188 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)) => {
         ((x183, x184) => contradictory_l(one_tm, x183, x184))(
-          fn(x187 : @num.Num) -> Bool {
-            let x_1 = x187
-            x_1 > @num.num_0
-          },
+          fn(x_1 : @num.Num) -> Bool { x_1 > @num.num_0 },
           x188,
         )
       },
@@ -1521,52 +1552,49 @@ fn step_31() -> Unit raise {
         @lib.find(
           (x190 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)) => {
             ((x183, x184) => contradictory_l(one_tm, x183, x184))(
-              fn(x189 : @num.Num) -> Bool {
-                let x_2 = x189
-                x_2 >= @num.num_0
-              },
+              fn(x_2 : @num.Num) -> Bool { x_2 >= @num.num_0 },
               x190,
             )
           },
           les,
         ) catch {
           Failure(_) =>
-            if vars == @list.List([]) {
+            if vars == Default::default() {
               raise Failure("linear_ineqs: no contradiction")
             } else {
               let ineqs = les.concat(lts)
               let blowup : (@kernel.Term) -> Int64 raise = fn(
-                x191 : @kernel.Term,
+                v : @kernel.Term,
               ) -> Int64 {
-                let v = x191
-                let t194 = Int::to_int64(
+                let t194 = Int32::to_int64(
                   @lib.filter(
-                      fn(
-                        x193 : (
-                          @lib.Func[@kernel.Term, @num.Num],
-                          Positivstellensatz,
-                        ),
-                      ) -> Bool {
-                        let (e_2, _) = x193
-                        @lib.tryapplyd(e_2, v, @num.num_0) < @num.num_0
-                      },
-                      ineqs,
-                    ).length(),
+                    fn(
+                      x193 : (
+                        @lib.Func[@kernel.Term, @num.Num],
+                        Positivstellensatz,
+                      ),
+                    ) -> Bool {
+                      let (e_2, _) = x193
+                      @lib.tryapplyd(e_2, v, @num.num_0) < @num.num_0
+                    },
+                    ineqs,
+                  ).length(),
                 )
-                (Int::to_int64(
-                    @lib.filter(
-                        fn(
-                          x192 : (
-                            @lib.Func[@kernel.Term, @num.Num],
-                            Positivstellensatz,
-                          ),
-                        ) -> Bool {
-                          let (e_1, _) = x192
-                          @lib.tryapplyd(e_1, v, @num.num_0) > @num.num_0
-                        },
-                        ineqs,
-                      ).length(),
-                  ) * t194)
+                Int32::to_int64(
+                  @lib.filter(
+                    fn(
+                      x192 : (
+                        @lib.Func[@kernel.Term, @num.Num],
+                        Positivstellensatz,
+                      ),
+                    ) -> Bool {
+                      let (e_1, _) = x192
+                      @lib.tryapplyd(e_1, v, @num.num_0) > @num.num_0
+                    },
+                    ineqs,
+                  ).length(),
+                ) *
+                t194
               }
               let v_2 = @lib.hd(
                   @lib.sort(
@@ -1578,10 +1606,11 @@ fn step_31() -> Unit raise {
                       let (_, j) = x196
                       i < j
                     },
-                    vars.map(fn(x197 : @kernel.Term) -> (@kernel.Term, Int64) raise {
-                        let v_1 = x197
-                        (v_1, blowup(v_1))
-                      }),
+                    vars.map(fn(
+                      v_1 : @kernel.Term,
+                    ) -> (@kernel.Term, Int64) raise {
+                      (v_1, blowup(v_1))
+                    }),
                   ),
                 ).0
               let addup : (
@@ -1594,32 +1623,31 @@ fn step_31() -> Unit raise {
                 (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
               ] raise) raise) raise = fn(
                 x198 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
-              ) -> (((@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)) -> ((
+              ) -> ((@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)) -> ((
                 @list.List[
                   (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                 ],
               ) -> @list.List[
                 (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
-              ] raise) raise) {
+              ] raise) raise {
                 let (e1, p1) = x198
                 fn(
                   x199 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
-                ) -> ((
+                ) -> (
                   @list.List[
                     (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                   ],
                 ) -> @list.List[
                   (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
-                ] raise) {
+                ] raise {
                   let (e2, p2) = x199
                   fn(
-                    x200 : @list.List[
+                    acc : @list.List[
                       (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                     ],
                   ) -> @list.List[
                     (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                   ] raise {
-                    let acc = x200
                     let c1 = @lib.tryapplyd(e1, v_2, @num.num_0)
                     let c2 = @lib.tryapplyd(e2, v_2, @num.num_0)
                     if c1 * c2 >= @num.num_0 {
@@ -1679,14 +1707,13 @@ fn step_31() -> Unit raise {
               )
               let les_p = @lib.itlist(
                 fn(
-                  x206 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
+                  ep1 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                   x207 : @list.List[
                     (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                   ],
                 ) -> @list.List[
                   (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                 ] raise {
-                  let ep1 = x206
                   let t208 = addup(ep1)
                   ((
                     x212 : @list.List[
@@ -1721,14 +1748,16 @@ fn step_31() -> Unit raise {
               )
               let lts_p = @lib.itlist(
                 fn(
-                  x213 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
+                  ep1_1 : (
+                    @lib.Func[@kernel.Term, @num.Num],
+                    Positivstellensatz,
+                  ),
                   x214 : @list.List[
                     (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                   ],
                 ) -> @list.List[
                   (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                 ] raise {
-                  let ep1_1 = x213
                   let t215 = addup(ep1_1)
                   ((
                     x219 : @list.List[
@@ -1761,7 +1790,7 @@ fn step_31() -> Unit raise {
                 ltsn,
                 @lib.itlist(
                   fn(
-                    x220 : (
+                    ep1_2 : (
                       @lib.Func[@kernel.Term, @num.Num],
                       Positivstellensatz,
                     ),
@@ -1771,7 +1800,6 @@ fn step_31() -> Unit raise {
                   ) -> @list.List[
                     (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
                   ] raise {
-                    let ep1_2 = x220
                     let t222 = addup(ep1_2)
                     ((
                       x226 : @list.List[
@@ -1809,7 +1837,7 @@ fn step_31() -> Unit raise {
                 ),
               )
               linear_ineqs(
-                @lib.subtract(vars, @list.List([v_2])),
+                @lib.subtract(vars, @list.singleton(v_2)),
                 (les_p, lts_p),
               )
             }
@@ -1819,18 +1847,14 @@ fn step_31() -> Unit raise {
     }
   }
   fn linear_eqs(
-    x227 : @list.List[(@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)],
-    x228 : @list.List[(@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)],
-    x229 : @list.List[(@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)],
+    eqs : @list.List[(@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)],
+    les_1 : @list.List[(@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)],
+    lts_1 : @list.List[(@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)],
   ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) raise {
-    let (eqs, les_1, lts_1) = (x227, x228, x229)
     @lib.find(
       (x231 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)) => {
         ((x183, x184) => contradictory_l(one_tm, x183, x184))(
-          fn(x230 : @num.Num) -> Bool {
-            let x_3 = x230
-            x_3 == @num.num_0
-          },
+          fn(x_3 : @num.Num) -> Bool { x_3 == @num.num_0 },
           x231,
         )
       },
@@ -1847,10 +1871,10 @@ fn step_31() -> Unit raise {
                 ) -> @list.List[@kernel.Term] raise {
                   (fn(
                     x235 : @lib.Func[@kernel.Term, @num.Num],
-                  ) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) {
+                  ) -> (@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
                     (fn(
                       x232 : @list.List[@kernel.Term],
-                    ) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) {
+                    ) -> (@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
                       fn(
                         x233 : @list.List[@kernel.Term],
                       ) -> @list.List[@kernel.Term] {
@@ -1875,9 +1899,9 @@ fn step_31() -> Unit raise {
                   )(x238)
                 },
                 les_1.concat(lts_1),
-                @list.List([]),
+                Default::default(),
               ),
-              @list.List([one_tm]),
+              @list.singleton(one_tm),
             )
             linear_ineqs(vars_1, (les_1, lts_1))
           }
@@ -1897,10 +1921,7 @@ fn step_31() -> Unit raise {
                   inp
                 } else {
                   let t240 = @num.abs_num(c_1)
-                  let k = @num.div_num(
-                    -d * t240,
-                    c_1,
-                  )
+                  let k = @num.div_num(-d * t240, c_1)
                   let e_p = linear_cmul_l(k)(e_7)
                   let t_p = linear_cmul_l(@num.abs_num(c_1))(t)
                   let p_p = Positivstellensatz::Eqmul(
@@ -1939,39 +1960,33 @@ fn step_31() -> Unit raise {
     let (eq, le, lt) = x244
     let eqs_1 = @lib.map2(
       fn(
-        x245 : @lib.Func[@kernel.Term, @num.Num],
-        x246 : Int64,
+        p_2 : @lib.Func[@kernel.Term, @num.Num],
+        n : Int64,
       ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) {
-        let p_2 = x245
-        let n = x246
         (p_2, Positivstellensatz::Axiom_eq(n))
       },
       eq,
-      @lib.range(0L, (Int::to_int64(eq.length()) - 1L)),
+      @lib.range(0L, Int32::to_int64(eq.length()) - 1L),
     )
     let les_2 = @lib.map2(
       fn(
-        x247 : @lib.Func[@kernel.Term, @num.Num],
-        x248 : Int64,
+        p_3 : @lib.Func[@kernel.Term, @num.Num],
+        n_1 : Int64,
       ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) {
-        let p_3 = x247
-        let n_1 = x248
         (p_3, Positivstellensatz::Axiom_le(n_1))
       },
       le,
-      @lib.range(0L, (Int::to_int64(le.length()) - 1L)),
+      @lib.range(0L, Int32::to_int64(le.length()) - 1L),
     )
     let lts_2 = @lib.map2(
       fn(
-        x249 : @lib.Func[@kernel.Term, @num.Num],
-        x250 : Int64,
+        p_4 : @lib.Func[@kernel.Term, @num.Num],
+        n_2 : Int64,
       ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) {
-        let p_4 = x249
-        let n_2 = x250
         (p_4, Positivstellensatz::Axiom_lt(n_2))
       },
       lt,
-      @lib.range(0L, (Int::to_int64(lt.length()) - 1L)),
+      @lib.range(0L, Int32::to_int64(lt.length()) - 1L),
     )
     linear_eqs(eqs_1, les_2, lts_2)
   }
@@ -1979,10 +1994,7 @@ fn step_31() -> Unit raise {
   let zero_tm = @term_syntax.parse_term("real_of_num(0)")
   let add_tm = @term_syntax.parse_term("real_add")
   let mul_tm = @term_syntax.parse_term("real_mul")
-  fn lin_of_hol(
-    x251 : @kernel.Term,
-  ) -> @lib.Func[@kernel.Term, @num.Num] raise {
-    let tm = x251
+  fn lin_of_hol(tm : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
     if tm == zero_tm {
       @lib.undefined()
     } else if !@kernel.is_comb(tm) {
@@ -2008,9 +2020,8 @@ fn step_31() -> Unit raise {
   }
   let lin_of_hol_1 : (@kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise = lin_of_hol
   let is_alien : (@kernel.Term) -> Bool raise = fn(
-    x253 : @kernel.Term,
+    tm_1 : @kernel.Term,
   ) -> Bool raise {
-    let tm_1 = x253
     match tm_1 {
       @kernel.Term::Comb(@kernel.Term::Const("real_of_num", _), n_3) if !@nums.is_numeral(
           n_3,
@@ -2019,40 +2030,37 @@ fn step_31() -> Unit raise {
     }
   }
   let is_suc_alien : (@kernel.Term) -> Bool raise = fn(
-    x254 : @kernel.Term,
+    tm_2 : @kernel.Term,
   ) -> Bool {
-    let tm_2 = x254
     match tm_2 {
       @kernel.Term::Comb(
         @kernel.Term::Const("real_of_num", _),
-        @kernel.Term::Comb(@kernel.Term::Const("SUC", _), _)
+        @kernel.Term::Comb(@kernel.Term::Const("SUC", _), _),
       ) => true
       _ => false
     }
   }
   let dest_suc_alien : (@kernel.Term) -> @kernel.Term raise = fn(
-    x255 : @kernel.Term,
+    tm_3 : @kernel.Term,
   ) -> @kernel.Term raise {
-    let tm_3 = x255
     match tm_3 {
       @kernel.Term::Comb(
         @kernel.Term::Const("real_of_num", _),
-        @kernel.Term::Comb(@kernel.Term::Const("SUC", _), n_4)
+        @kernel.Term::Comb(@kernel.Term::Const("SUC", _), n_4),
       ) => n_4
       _ => raise Failure("")
     }
   }
   let n_tm = @term_syntax.parse_term("(n : Num)")
   let t256 = @bool.spec(n_tm, thm_store.get("REAL_POS"))
-  let pth = @simp.rewrite_rule(@list.List([@equal.gsym(@realax.thm("real_ge"))]))(
-    t256,
-  )
+  let pth = @simp.rewrite_rule(
+    @list.singleton(@equal.gsym(@realax.thm("real_ge"))),
+  )(t256)
   let t257 = @bool.spec(n_tm, thm_store.get("REAL_POS_LT"))
-  let pth_suc = @simp.rewrite_rule(@list.List([@equal.gsym(@realax.thm("real_gt"))]))(
-    t257,
-  )
-  real_linear_prover_c.set(x258 => {
-    let translator = x258
+  let pth_suc = @simp.rewrite_rule(
+    @list.singleton(@equal.gsym(@realax.thm("real_gt"))),
+  )(t257)
+  real_linear_prover_c.set(translator => {
     (
       x259 : (
         @list.List[@kernel.Thm],
@@ -2061,33 +2069,33 @@ fn step_31() -> Unit raise {
       ),
     ) => {
       let (eq_1, le_1, lt_1) = x259
-      let eq_pols = eq_1.map(fn(x262 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
-          (fn(x260 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
-            lin_of_hol_1(@equal.lhand(x260))
-          })(
-            (fn(x261 : @kernel.Thm) -> @kernel.Term {
-              @kernel.concl(x261)
-            })(x262),
-          )
-        })
-      let le_pols = le_1.map(fn(x265 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
-          (fn(x263 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
-            lin_of_hol_1(@equal.lhand(x263))
-          })(
-            (fn(x264 : @kernel.Thm) -> @kernel.Term {
-              @kernel.concl(x264)
-            })(x265),
-          )
-        })
-      let lt_pols = lt_1.map(fn(x268 : @kernel.Thm) -> @lib.Func[@kernel.Term, @num.Num] raise {
-          (fn(x266 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
-            lin_of_hol_1(@equal.lhand(x266))
-          })(
-            (fn(x267 : @kernel.Thm) -> @kernel.Term {
-              @kernel.concl(x267)
-            })(x268),
-          )
-        })
+      let eq_pols = eq_1.map(fn(
+        x262 : @kernel.Thm,
+      ) -> @lib.Func[@kernel.Term, @num.Num] raise {
+        (fn(x260 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
+          lin_of_hol_1(@equal.lhand(x260))
+        })(
+          (fn(x261 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x261) })(x262),
+        )
+      })
+      let le_pols = le_1.map(fn(
+        x265 : @kernel.Thm,
+      ) -> @lib.Func[@kernel.Term, @num.Num] raise {
+        (fn(x263 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
+          lin_of_hol_1(@equal.lhand(x263))
+        })(
+          (fn(x264 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x264) })(x265),
+        )
+      })
+      let lt_pols = lt_1.map(fn(
+        x268 : @kernel.Thm,
+      ) -> @lib.Func[@kernel.Term, @num.Num] raise {
+        (fn(x266 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
+          lin_of_hol_1(@equal.lhand(x266))
+        })(
+          (fn(x267 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x267) })(x268),
+        )
+      })
       let all_aliens = @lib.filter(
         is_alien,
         @lib.itlist(
@@ -2097,10 +2105,8 @@ fn step_31() -> Unit raise {
           ) -> @list.List[@kernel.Term] raise {
             (fn(
               x269 : @list.List[@kernel.Term],
-            ) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) {
-              fn(
-                x270 : @list.List[@kernel.Term],
-              ) -> @list.List[@kernel.Term] {
+            ) -> (@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+              fn(x270 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
                 @lib.union(x269, x270)
               }
             })(
@@ -2112,37 +2118,35 @@ fn step_31() -> Unit raise {
             )(x273)
           },
           eq_pols.concat(le_pols.concat(lt_pols)),
-          @list.List([]),
+          Default::default(),
         ),
       )
       let (suc_aliens, aliens) = @lib.partition(is_suc_alien, all_aliens)
       let le_pols_p = le_pols.concat(
-        aliens.map(fn(x274 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
-            let v_3 = x274
-            @lib.single(v_3, @num.num_of_int64(1L))
-          }),
+        aliens.map(fn(v_3 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
+          @lib.single(v_3, @num.num_of_int64(1L))
+        }),
       )
       let lt_pols_p = lt_pols.concat(
-        suc_aliens.map(fn(x275 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
-            let v_4 = x275
-            @lib.single(v_4, @num.num_of_int64(1L))
-          }),
+        suc_aliens.map(fn(
+          v_4 : @kernel.Term,
+        ) -> @lib.Func[@kernel.Term, @num.Num] {
+          @lib.single(v_4, @num.num_of_int64(1L))
+        }),
       )
       let (_, proof) = linear_prover((eq_pols, le_pols_p, lt_pols_p))
       let le_p = le_1.concat(
-        aliens.map(fn(x276 : @kernel.Term) -> @kernel.Thm raise {
-            let a = x276
-            @kernel.inst_rule(@list.List([(@kernel.rand(a), n_tm)]), pth)
-          }),
+        aliens.map(fn(a : @kernel.Term) -> @kernel.Thm raise {
+          @kernel.inst_rule(@list.singleton((@kernel.rand(a), n_tm)), pth)
+        }),
       )
       let lt_p = lt_1.concat(
-        suc_aliens.map(fn(x277 : @kernel.Term) -> @kernel.Thm raise {
-            let a_1 = x277
-            @kernel.inst_rule(
-              @list.List([(dest_suc_alien(a_1), n_tm)]),
-              pth_suc,
-            )
-          }),
+        suc_aliens.map(fn(a_1 : @kernel.Term) -> @kernel.Thm raise {
+          @kernel.inst_rule(
+            @list.singleton((dest_suc_alien(a_1), n_tm)),
+            pth_suc,
+          )
+        }),
       )
       translator((eq_1, le_p, lt_p))(proof)
     }
@@ -2178,30 +2182,22 @@ pub fn real_linear_prover(
 
 ///|
 fn[TB] linear_cmul_l(
-  x179 : @num.Num,
-) -> ((@lib.Func[TB, @num.Num]) -> @lib.Func[TB, @num.Num] raise) {
-  let c = x179
+  c : @num.Num,
+) -> (@lib.Func[TB, @num.Num]) -> @lib.Func[TB, @num.Num] raise {
   (x182 : @lib.Func[TB, @num.Num]) => {
-    @lib.mapf(
-      fn(x181 : @num.Num) -> @num.Num {
-        let x = x181
-        c * x
-      },
-      x182,
-    )
+    @lib.mapf(fn(x : @num.Num) -> @num.Num { c * x }, x182)
   }
 }
 
 ///|
 fn[TC] contradictory_l(
   one_tm : @kernel.Term,
-  x183 : (@num.Num) -> Bool raise,
+  p : (@num.Num) -> Bool raise,
   x184 : (@lib.Func[@kernel.Term, @num.Num], TC),
 ) -> Bool raise {
-  let p = x183
   let (e, _) = x184
   (@lib.is_undefined(e) && !p(@num.num_0)) ||
-  (@lib.dom(e) == @list.List([one_tm]) && !p(@lib.apply(e, one_tm)))
+  (@lib.dom(e) == @list.singleton(one_tm) && !p(@lib.apply(e, one_tm)))
 }
 
 ///|
@@ -2221,7 +2217,7 @@ fn step_32() -> Unit raise {
       @calc_int.is_realintconst, @calc_int.real_int_add_conv, @calc_int.real_int_mul_conv,
       @calc_int.real_int_pow_conv,
     ),
-  )(fn(x278 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
+  )(fn(x278 : @kernel.Term) -> (@kernel.Term) -> Bool raise {
     fn(x279 : @kernel.Term) -> Bool { Compare::compare(x278, x279) < 0 }
   })
   let rule : (@kernel.Term) -> @kernel.Thm raise = gen_real_arith_v1(
@@ -2232,10 +2228,13 @@ fn step_32() -> Unit raise {
     ),
   )
   let deabs_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.rewrite_conv(
-    @list.List([@realax.thm("real_abs"), @realax.thm("real_max"), @realax.thm("real_min")]),
+    @list.List([
+      @realax.thm("real_abs"),
+      @realax.thm("real_max"),
+      @realax.thm("real_min"),
+    ]),
   )
-  real_arith_v1_c.set(fn(x280 : @kernel.Term) -> @kernel.Thm raise {
-    let tm = x280
+  real_arith_v1_c.set(fn(tm : @kernel.Term) -> @kernel.Thm raise {
     let th1 = deabs_conv(tm)
     let t281 = rule(@kernel.rand(@kernel.concl(th1)))
     @kernel.eq_mp(@equal.sym(th1), t281)
@@ -2259,56 +2258,76 @@ fn step_33() -> Unit raise {
   let absmaxmin_elim_conv1 : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(
     fn(
       x282 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
+    ) -> (@kernel.Term) -> @kernel.Thm raise {
       x282
     },
-    @list.List([
+    @list.singleton(
       @lib.time(
         real_arith_v1,
-        @term_syntax.parse_term("(-real_of_num(1) * abs((x : Real)) >= (r : Real)) == (-real_of_num(1) * x >= r && real_of_num(1) * x >= r) && (-real_of_num(1) * abs(x) + (a : Real) >= r) == (a + -real_of_num(1) * x >= r && a + real_of_num(1) * x >= r) && (a + -real_of_num(1) * abs(x) >= r) == (a + -real_of_num(1) * x >= r && a + real_of_num(1) * x >= r) && (a + (-real_of_num(1) * abs(x) + (b : Real)) >= r) == (a + (-real_of_num(1) * x + b) >= r && a + (real_of_num(1) * x + b) >= r) && (a + (b + -real_of_num(1) * abs(x)) >= r) == (a + (b + -real_of_num(1) * x) >= r && a + (b + real_of_num(1) * x) >= r) && (a + (b + (-real_of_num(1) * abs(x) + (c : Real))) >= r) == (a + (b + (-real_of_num(1) * x + c)) >= r && a + (b + (real_of_num(1) * x + c)) >= r) && (-real_of_num(1) * max(x, (y : Real)) >= r) == (-real_of_num(1) * x >= r && -real_of_num(1) * y >= r) && (-real_of_num(1) * max(x, y) + a >= r) == (a + -real_of_num(1) * x >= r && a + -real_of_num(1) * y >= r) && (a + -real_of_num(1) * max(x, y) >= r) == (a + -real_of_num(1) * x >= r && a + -real_of_num(1) * y >= r) && (a + (-real_of_num(1) * max(x, y) + b) >= r) == (a + (-real_of_num(1) * x + b) >= r && a + (-real_of_num(1) * y + b) >= r) && (a + (b + -real_of_num(1) * max(x, y)) >= r) == (a + (b + -real_of_num(1) * x) >= r && a + (b + -real_of_num(1) * y) >= r) && (a + (b + (-real_of_num(1) * max(x, y) + c)) >= r) == (a + (b + (-real_of_num(1) * x + c)) >= r && a + (b + (-real_of_num(1) * y + c)) >= r) && (real_of_num(1) * min(x, y) >= r) == (real_of_num(1) * x >= r && real_of_num(1) * y >= r) && (real_of_num(1) * min(x, y) + a >= r) == (a + real_of_num(1) * x >= r && a + real_of_num(1) * y >= r) && (a + real_of_num(1) * min(x, y) >= r) == (a + real_of_num(1) * x >= r && a + real_of_num(1) * y >= r) && (a + (real_of_num(1) * min(x, y) + b) >= r) == (a + (real_of_num(1) * x + b) >= r && a + (real_of_num(1) * y + b) >= r) && (a + (b + real_of_num(1) * min(x, y)) >= r) == (a + (b + real_of_num(1) * x) >= r && a + (b + real_of_num(1) * y) >= r) && (a + (b + (real_of_num(1) * min(x, y) + c)) >= r) == (a + (b + (real_of_num(1) * x + c)) >= r && a + (b + (real_of_num(1) * y + c)) >= r) && (min(x, y) >= r) == (x >= r && y >= r) && (min(x, y) + a >= r) == (a + x >= r && a + y >= r) && (a + min(x, y) >= r) == (a + x >= r && a + y >= r) && (a + (min(x, y) + b) >= r) == (a + (x + b) >= r && a + (y + b) >= r) && (a + (b + min(x, y)) >= r) == (a + (b + x) >= r && a + (b + y) >= r) && (a + (b + (min(x, y) + c)) >= r) == (a + (b + (x + c)) >= r && a + (b + (y + c)) >= r) && (-real_of_num(1) * abs(x) > r) == (-real_of_num(1) * x > r && real_of_num(1) * x > r) && (-real_of_num(1) * abs(x) + a > r) == (a + -real_of_num(1) * x > r && a + real_of_num(1) * x > r) && (a + -real_of_num(1) * abs(x) > r) == (a + -real_of_num(1) * x > r && a + real_of_num(1) * x > r) && (a + (-real_of_num(1) * abs(x) + b) > r) == (a + (-real_of_num(1) * x + b) > r && a + (real_of_num(1) * x + b) > r) && (a + (b + -real_of_num(1) * abs(x)) > r) == (a + (b + -real_of_num(1) * x) > r && a + (b + real_of_num(1) * x) > r) && (a + (b + (-real_of_num(1) * abs(x) + c)) > r) == (a + (b + (-real_of_num(1) * x + c)) > r && a + (b + (real_of_num(1) * x + c)) > r) && (-real_of_num(1) * max(x, y) > r) == (-real_of_num(1) * x > r && -real_of_num(1) * y > r) && (-real_of_num(1) * max(x, y) + a > r) == (a + -real_of_num(1) * x > r && a + -real_of_num(1) * y > r) && (a + -real_of_num(1) * max(x, y) > r) == (a + -real_of_num(1) * x > r && a + -real_of_num(1) * y > r) && (a + (-real_of_num(1) * max(x, y) + b) > r) == (a + (-real_of_num(1) * x + b) > r && a + (-real_of_num(1) * y + b) > r) && (a + (b + -real_of_num(1) * max(x, y)) > r) == (a + (b + -real_of_num(1) * x) > r && a + (b + -real_of_num(1) * y) > r) && (a + (b + (-real_of_num(1) * max(x, y) + c)) > r) == (a + (b + (-real_of_num(1) * x + c)) > r && a + (b + (-real_of_num(1) * y + c)) > r) && (min(x, y) > r) == (x > r && y > r) && (min(x, y) + a > r) == (a + x > r && a + y > r) && (a + min(x, y) > r) == (a + x > r && a + y > r) && (a + (min(x, y) + b) > r) == (a + (x + b) > r && a + (y + b) > r) && (a + (b + min(x, y)) > r) == (a + (b + x) > r && a + (b + y) > r) && (a + (b + (min(x, y) + c)) > r) == (a + (b + (x + c)) > r && a + (b + (y + c)) > r)"),
+        @term_syntax.parse_term(
+          "(-real_of_num(1) * abs((x : Real)) >= (r : Real)) == (-real_of_num(1) * x >= r && real_of_num(1) * x >= r) && (-real_of_num(1) * abs(x) + (a : Real) >= r) == (a + -real_of_num(1) * x >= r && a + real_of_num(1) * x >= r) && (a + -real_of_num(1) * abs(x) >= r) == (a + -real_of_num(1) * x >= r && a + real_of_num(1) * x >= r) && (a + (-real_of_num(1) * abs(x) + (b : Real)) >= r) == (a + (-real_of_num(1) * x + b) >= r && a + (real_of_num(1) * x + b) >= r) && (a + (b + -real_of_num(1) * abs(x)) >= r) == (a + (b + -real_of_num(1) * x) >= r && a + (b + real_of_num(1) * x) >= r) && (a + (b + (-real_of_num(1) * abs(x) + (c : Real))) >= r) == (a + (b + (-real_of_num(1) * x + c)) >= r && a + (b + (real_of_num(1) * x + c)) >= r) && (-real_of_num(1) * max(x, (y : Real)) >= r) == (-real_of_num(1) * x >= r && -real_of_num(1) * y >= r) && (-real_of_num(1) * max(x, y) + a >= r) == (a + -real_of_num(1) * x >= r && a + -real_of_num(1) * y >= r) && (a + -real_of_num(1) * max(x, y) >= r) == (a + -real_of_num(1) * x >= r && a + -real_of_num(1) * y >= r) && (a + (-real_of_num(1) * max(x, y) + b) >= r) == (a + (-real_of_num(1) * x + b) >= r && a + (-real_of_num(1) * y + b) >= r) && (a + (b + -real_of_num(1) * max(x, y)) >= r) == (a + (b + -real_of_num(1) * x) >= r && a + (b + -real_of_num(1) * y) >= r) && (a + (b + (-real_of_num(1) * max(x, y) + c)) >= r) == (a + (b + (-real_of_num(1) * x + c)) >= r && a + (b + (-real_of_num(1) * y + c)) >= r) && (real_of_num(1) * min(x, y) >= r) == (real_of_num(1) * x >= r && real_of_num(1) * y >= r) && (real_of_num(1) * min(x, y) + a >= r) == (a + real_of_num(1) * x >= r && a + real_of_num(1) * y >= r) && (a + real_of_num(1) * min(x, y) >= r) == (a + real_of_num(1) * x >= r && a + real_of_num(1) * y >= r) && (a + (real_of_num(1) * min(x, y) + b) >= r) == (a + (real_of_num(1) * x + b) >= r && a + (real_of_num(1) * y + b) >= r) && (a + (b + real_of_num(1) * min(x, y)) >= r) == (a + (b + real_of_num(1) * x) >= r && a + (b + real_of_num(1) * y) >= r) && (a + (b + (real_of_num(1) * min(x, y) + c)) >= r) == (a + (b + (real_of_num(1) * x + c)) >= r && a + (b + (real_of_num(1) * y + c)) >= r) && (min(x, y) >= r) == (x >= r && y >= r) && (min(x, y) + a >= r) == (a + x >= r && a + y >= r) && (a + min(x, y) >= r) == (a + x >= r && a + y >= r) && (a + (min(x, y) + b) >= r) == (a + (x + b) >= r && a + (y + b) >= r) && (a + (b + min(x, y)) >= r) == (a + (b + x) >= r && a + (b + y) >= r) && (a + (b + (min(x, y) + c)) >= r) == (a + (b + (x + c)) >= r && a + (b + (y + c)) >= r) && (-real_of_num(1) * abs(x) > r) == (-real_of_num(1) * x > r && real_of_num(1) * x > r) && (-real_of_num(1) * abs(x) + a > r) == (a + -real_of_num(1) * x > r && a + real_of_num(1) * x > r) && (a + -real_of_num(1) * abs(x) > r) == (a + -real_of_num(1) * x > r && a + real_of_num(1) * x > r) && (a + (-real_of_num(1) * abs(x) + b) > r) == (a + (-real_of_num(1) * x + b) > r && a + (real_of_num(1) * x + b) > r) && (a + (b + -real_of_num(1) * abs(x)) > r) == (a + (b + -real_of_num(1) * x) > r && a + (b + real_of_num(1) * x) > r) && (a + (b + (-real_of_num(1) * abs(x) + c)) > r) == (a + (b + (-real_of_num(1) * x + c)) > r && a + (b + (real_of_num(1) * x + c)) > r) && (-real_of_num(1) * max(x, y) > r) == (-real_of_num(1) * x > r && -real_of_num(1) * y > r) && (-real_of_num(1) * max(x, y) + a > r) == (a + -real_of_num(1) * x > r && a + -real_of_num(1) * y > r) && (a + -real_of_num(1) * max(x, y) > r) == (a + -real_of_num(1) * x > r && a + -real_of_num(1) * y > r) && (a + (-real_of_num(1) * max(x, y) + b) > r) == (a + (-real_of_num(1) * x + b) > r && a + (-real_of_num(1) * y + b) > r) && (a + (b + -real_of_num(1) * max(x, y)) > r) == (a + (b + -real_of_num(1) * x) > r && a + (b + -real_of_num(1) * y) > r) && (a + (b + (-real_of_num(1) * max(x, y) + c)) > r) == (a + (b + (-real_of_num(1) * x + c)) > r && a + (b + (-real_of_num(1) * y + c)) > r) && (min(x, y) > r) == (x > r && y > r) && (min(x, y) + a > r) == (a + x > r && a + y > r) && (a + min(x, y) > r) == (a + x > r && a + y > r) && (a + (min(x, y) + b) > r) == (a + (x + b) > r && a + (y + b) > r) && (a + (b + min(x, y)) > r) == (a + (b + x) > r && a + (b + y) > r) && (a + (b + (min(x, y) + c)) > r) == (a + (b + (x + c)) > r && a + (b + (y + c)) > r)",
+        ),
       ),
-    ]),
+    ),
   )
-  let t283 = @simp.asm_rewrite_tac(@list.List([@realax.thm("real_lt")]))
+  let t283 = @simp.asm_rewrite_tac(@list.singleton(@realax.thm("real_lt")))
   let t284 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
-        @list.List([@realax.thm("real_abs"), @realax.thm("real_gt"), @realax.thm("real_ge")]),
+        @list.List([
+          @realax.thm("real_abs"),
+          @realax.thm("real_gt"),
+          @realax.thm("real_ge"),
+        ]),
       ),
       @class.cond_cases_tac,
     ),
     t283,
   )
   let pth_abs = @tactics.prove(
-    @term_syntax.parse_term("(P : (Real) -> Bool)(abs((x : Real))) == (x >= real_of_num(0) && P(x) || real_of_num(0) > x && P(-x))"),
+    @term_syntax.parse_term(
+      "(P : (Real) -> Bool)(abs((x : Real))) == (x >= real_of_num(0) && P(x) || real_of_num(0) > x && P(-x))",
+    ),
     t284,
   )
-  let t285 = @simp.asm_rewrite_tac(@list.List([@realax.thm("real_lt")]))
+  let t285 = @simp.asm_rewrite_tac(@list.singleton(@realax.thm("real_lt")))
   let t286 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
-        @list.List([@realax.thm("real_max"), @realax.thm("real_gt"), @realax.thm("real_ge")]),
+        @list.List([
+          @realax.thm("real_max"),
+          @realax.thm("real_gt"),
+          @realax.thm("real_ge"),
+        ]),
       ),
       @class.cond_cases_tac,
     ),
     t285,
   )
   let pth_max = @tactics.prove(
-    @term_syntax.parse_term("(P : (Real) -> Bool)(max((x : Real), (y : Real))) == (y >= x && P(y) || x > y && P(x))"),
+    @term_syntax.parse_term(
+      "(P : (Real) -> Bool)(max((x : Real), (y : Real))) == (y >= x && P(y) || x > y && P(x))",
+    ),
     t286,
   )
-  let t287 = @simp.asm_rewrite_tac(@list.List([@realax.thm("real_lt")]))
+  let t287 = @simp.asm_rewrite_tac(@list.singleton(@realax.thm("real_lt")))
   let t288 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
-        @list.List([@realax.thm("real_min"), @realax.thm("real_gt"), @realax.thm("real_ge")]),
+        @list.List([
+          @realax.thm("real_min"),
+          @realax.thm("real_gt"),
+          @realax.thm("real_ge"),
+        ]),
       ),
       @class.cond_cases_tac,
     ),
     t287,
   )
   let pth_min = @tactics.prove(
-    @term_syntax.parse_term("(P : (Real) -> Bool)(min((x : Real), (y : Real))) == (y >= x && P(x) || x > y && P(y))"),
+    @term_syntax.parse_term(
+      "(P : (Real) -> Bool)(min((x : Real), (y : Real))) == (y >= x && P(x) || x > y && P(y))",
+    ),
     t288,
   )
   let abs_tm = @term_syntax.parse_term("abs")
@@ -2316,40 +2335,31 @@ fn step_33() -> Unit raise {
   let x_tm = @term_syntax.parse_term("(x : Real)")
   let y_tm = @term_syntax.parse_term("(y : Real)")
   let t289 = @term_syntax.parse_term("max")
-  let is_max : (@kernel.Term) -> Bool raise = fn(
-    x291 : @kernel.Term,
-  ) -> Bool {
+  let is_max : (@kernel.Term) -> Bool raise = fn(x291 : @kernel.Term) -> Bool {
     ((x290 : @kernel.Term) => @basics.is_binop(t289, x290))(x291)
   }
   let t292 = @term_syntax.parse_term("min")
-  let is_min : (@kernel.Term) -> Bool raise = fn(
-    x294 : @kernel.Term,
-  ) -> Bool {
+  let is_min : (@kernel.Term) -> Bool raise = fn(x294 : @kernel.Term) -> Bool {
     ((x293 : @kernel.Term) => @basics.is_binop(t292, x293))(x294)
   }
   let is_abs : (@kernel.Term) -> Bool raise = fn(
-    x295 : @kernel.Term,
+    t : @kernel.Term,
   ) -> Bool raise {
-    let t = x295
     @kernel.is_comb(t) && @kernel.rator(t) == abs_tm
   }
   let eliminate_construct : ((@kernel.Term) -> Bool raise) -> ((
     (@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
   ) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = fn(
-    x296 : (@kernel.Term) -> Bool raise,
-  ) -> (((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> ((
+    p : (@kernel.Term) -> Bool raise,
+  ) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> ((
     @kernel.Term,
-  ) -> @kernel.Thm raise) raise) {
-    let p = x296
+  ) -> @kernel.Thm raise) raise {
     fn(
-      x297 : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
-      let c = x297
-      fn(x298 : @kernel.Term) -> @kernel.Thm raise {
-        let tm = x298
+      c : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
+    ) -> (@kernel.Term) -> @kernel.Thm raise {
+      fn(tm : @kernel.Term) -> @kernel.Thm raise {
         let t_2 = @basics.find_term(
-          fn(x299 : @kernel.Term) -> Bool raise {
-            let t_1 = x299
+          fn(t_1 : @kernel.Term) -> Bool raise {
             p(t_1) && @basics.free_in(t_1, tm)
           },
           tm,
@@ -2358,7 +2368,7 @@ fn step_33() -> Unit raise {
         let th0 = @equal.sym(
           @equal.beta_conv(
             @kernel.mk_comb(
-              @kernel.mk_abs(v, @basics.subst(@list.List([(v, t_2)]), tm)),
+              @kernel.mk_abs(v, @basics.subst(@list.singleton((v, t_2)), tm)),
               t_2,
             ),
           ),
@@ -2376,10 +2386,8 @@ fn step_33() -> Unit raise {
   }
   let elim_abs : (@kernel.Term) -> @kernel.Thm raise = eliminate_construct(
     is_abs,
-  )(fn(x301 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
-    let p_2 = x301
-    fn(x302 : @kernel.Term) -> @kernel.Thm raise {
-      let ax_1 = x302
+  )(fn(p_2 : @kernel.Term) -> (@kernel.Term) -> @kernel.Thm raise {
+    fn(ax_1 : @kernel.Term) -> @kernel.Thm raise {
       @kernel.inst_rule(
         @list.List([(p_2, p_tm), (@kernel.rand(ax_1), x_tm)]),
         pth_abs,
@@ -2388,10 +2396,8 @@ fn step_33() -> Unit raise {
   })
   let elim_max : (@kernel.Term) -> @kernel.Thm raise = eliminate_construct(
     is_max,
-  )(fn(x303 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
-    let p_3 = x303
-    fn(x304 : @kernel.Term) -> @kernel.Thm raise {
-      let ax_2 = x304
+  )(fn(p_3 : @kernel.Term) -> (@kernel.Term) -> @kernel.Thm raise {
+    fn(ax_2 : @kernel.Term) -> @kernel.Thm raise {
       let (ax_3, y) = @kernel.dest_comb(ax_2)
       @kernel.inst_rule(
         @list.List([(p_3, p_tm), (@kernel.rand(ax_3), x_tm), (y, y_tm)]),
@@ -2401,10 +2407,8 @@ fn step_33() -> Unit raise {
   })
   let elim_min : (@kernel.Term) -> @kernel.Thm raise = eliminate_construct(
     is_min,
-  )(fn(x305 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
-    let p_4 = x305
-    fn(x306 : @kernel.Term) -> @kernel.Thm raise {
-      let ax_4 = x306
+  )(fn(p_4 : @kernel.Term) -> (@kernel.Term) -> @kernel.Thm raise {
+    fn(ax_4 : @kernel.Term) -> @kernel.Thm raise {
       let (ax_5, y_1) = @kernel.dest_comb(ax_4)
       @kernel.inst_rule(
         @list.List([(p_4, p_tm), (@kernel.rand(ax_5), x_tm), (y_1, y_tm)]),
@@ -2551,7 +2555,7 @@ fn step_34() -> Unit raise {
       @calc_int.is_realintconst, @calc_int.real_int_add_conv, @calc_int.real_int_mul_conv,
       @calc_int.real_int_pow_conv,
     ),
-  )(fn(x309 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
+  )(fn(x309 : @kernel.Term) -> (@kernel.Term) -> Bool raise {
     fn(x310 : @kernel.Term) -> Bool { Compare::compare(x309, x310) < 0 }
   })
   real_arith_c.set(

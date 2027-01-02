@@ -12,7 +12,7 @@ test "meson matches meson.ml" {
   let ms = (name : String, s : String) => {
     log.attempt(name, () => {
       let t = tm(s)
-      sthm(@tactics.prove(t, @meson.meson_tac(@list.List([]))))
+      sthm(@tactics.prove(t, @meson.meson_tac(Default::default())))
     })
   }
   ms(
@@ -43,13 +43,13 @@ test "meson matches meson.ml" {
     )
     let tac = @tactics.then_tac(
       @tactics.repeat_tac(@tactics.disch_tac),
-      @meson.asm_meson_tac(@list.List([])),
+      @meson.asm_meson_tac(Default::default()),
     )
     sthm(@tactics.prove(t, tac))
   })
   log.attempt("depth_limit", () => {
     let t = tm("(p : Bool) → (q : Bool)")
-    sthm(@tactics.prove(t, @meson.gen_meson_tac(0, 2, 1, @list.List([]))))
+    sthm(@tactics.prove(t, @meson.gen_meson_tac(0, 2, 1, Default::default())))
   })
   log.attempt("inferences", () => @meson.inferences().val.to_string())
   inspect(
