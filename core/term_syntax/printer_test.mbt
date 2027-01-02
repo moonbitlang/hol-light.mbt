@@ -423,11 +423,6 @@ test "op_ names decode only in their own spelling" {
 test "names are read the same under any overload priority" {
   let real = @kernel.mk_type("real", @list.List([]))
   let num = @kernel.mk_type("num", @list.List([]))
-  let saved = @term_syntax.fixed_resolution.val
-  @term_syntax.fixed_resolution.val = true
-  defer {
-    @term_syntax.fixed_resolution.val = saved
-  }
   @preterm.with_interface_restored(() => {
     @preterm.prioritize_overload(real)
     // the term syntax does not follow the priority: types decide, else the
@@ -443,11 +438,6 @@ test "names are read the same under any overload priority" {
 
 ///|
 test "replacing an overload does not change a context-free reading" {
-  let saved = @term_syntax.fixed_resolution.val
-  @term_syntax.fixed_resolution.val = true
-  defer {
-    @term_syntax.fixed_resolution.val = saved
-  }
   let before = @kernel.type_of(@term_syntax.parse_term("op_amp(0)"))
   @preterm.with_interface_restored(() => {
     // as Jordan's prioritize_real does: & now means only real_of_num

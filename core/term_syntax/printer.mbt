@@ -1246,9 +1246,9 @@ pub fn same_term(a : @kernel.Term, b : @kernel.Term) -> Bool {
 }
 
 ///|
-/// `s` read now, without advancing the GEN%PVAR counter.
-fn reread(s : String) -> @kernel.Term raise {
-  @preterm.with_pgen_counter_restored(() => elaborate(s))
+/// `s` read now under `mode`, without advancing the GEN%PVAR counter.
+fn reread(s : String, mode : ResolutionMode) -> @kernel.Term raise {
+  @preterm.with_pgen_counter_restored(() => elaborate(s, mode))
 }
 
 ///|
@@ -1257,20 +1257,17 @@ fn reads_as(
   t : @kernel.Term,
   context : @list.List[(String, @preterm.Pretype)],
 ) -> Bool {
-  fn read() -> @kernel.Term raise {
+  fn read(mode : ResolutionMode) -> @kernel.Term raise {
     if context.is_empty() {
-      reread(s)
+      reread(s, mode)
     } else {
       @preterm.with_pgen_counter_restored(() => {
-        parse_term_in_context(context, s)
+        elaborate_in_context(context, s, None, mode)
       })
     }
   }
   // under the live interface and the fixed view alike (resolution.mbt)
-  try
-    same_term(with_resolution(false, read), t) &&
-    same_term(with_resolution(true, read), t)
-  catch {
+  try same_term(read(Live), t) && same_term(read(Fixed), t) catch {
     _ => false
   }
 }

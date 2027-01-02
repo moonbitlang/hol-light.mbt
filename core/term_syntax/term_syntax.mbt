@@ -371,26 +371,20 @@ fn unalias_binders(t : @kernel.Term) -> @kernel.Term raise {
 ///|
 /// The HOL term `s` denotes.
 pub fn parse_term(s : String) -> @kernel.Term raise {
-  elaborate(s)
+  elaborate(s, Fixed)
 }
 
 ///|
-/// The term `s` denotes, without recording it as a quotation.
-fn elaborate(s : String) -> @kernel.Term raise {
-  // names are read through the fixed view of the interface when it is on
-  // (resolution.mbt)
-  fn go() -> @kernel.Term raise {
+/// The term `s` denotes under `mode`, without recording it as a quotation.
+fn elaborate(s : String, mode : ResolutionMode) -> @kernel.Term raise {
+  // names are read through the requested view of the interface (resolution.mbt)
+  with_resolution_mode(mode, () => {
     unalias_binders(
       @preterm.term_of_preterm(
         @preterm.retypecheck(@list.List([]), parse_preterm(s)),
       ),
     )
-  }
-  if fixed_resolution.val {
-    with_fixed_interface(go)
-  } else {
-    go()
-  }
+  })
 }
 
 ///|
@@ -573,7 +567,17 @@ pub fn parse_term_in_context(
   s : String,
   ty? : @preterm.Pretype,
 ) -> @kernel.Term raise {
-  fn go() -> @kernel.Term raise {
+  elaborate_in_context(env, s, ty, Fixed)
+}
+
+///|
+fn elaborate_in_context(
+  env : @list.List[(String, @preterm.Pretype)],
+  s : String,
+  ty : @preterm.Pretype?,
+  mode : ResolutionMode,
+) -> @kernel.Term raise {
+  with_resolution_mode(mode, () => {
     let bound = env.map(p => (p.0, binder_rename(p.0)))
     let aliased_env = env.map(p => (binder_rename(p.0), p.1))
     let ptm = parse_preterm_under(s, bound)
@@ -584,12 +588,7 @@ pub fn parse_term_in_context(
     unalias_binders(
       @preterm.term_of_preterm(@preterm.retypecheck(aliased_env, ptm)),
     )
-  }
-  if fixed_resolution.val {
-    with_fixed_interface(go)
-  } else {
-    go()
-  }
+  })
 }
 
 ///|

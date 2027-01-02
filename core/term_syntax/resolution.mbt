@@ -13,20 +13,22 @@
 // name the types do not pin down then means the same whenever it is read.
 
 ///|
-/// Whether the term syntax reads names through the fixed view. Off while
-/// the quotations already migrated are checked against it (spellings must
-/// read the same both ways); on once they all do.
-pub let fixed_resolution : Ref[Bool] = Ref::{ val: true, }
+/// How names are resolved against HOL's interface while elaborating a term.
+priv enum ResolutionMode {
+  /// Resolve through the term syntax's fixed, priority-independent view of the
+  /// interface (`fixed_interface`).
+  Fixed
+  /// Resolve through the live `@printer.the_interface`.
+  Live
+}
 
 ///|
 /// Run `f` with names read through the fixed view or the live interface.
-fn[T] with_resolution(fixed : Bool, f : () -> T raise) -> T raise {
-  let saved = fixed_resolution.val
-  fixed_resolution.val = fixed
-  defer {
-    fixed_resolution.val = saved
+fn[T] with_resolution_mode(mode : ResolutionMode, f : () -> T raise) -> T raise {
+  match mode {
+    Fixed => with_fixed_interface(f)
+    Live => f()
   }
-  f()
 }
 
 ///|

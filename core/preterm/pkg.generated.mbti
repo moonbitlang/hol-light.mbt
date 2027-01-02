@@ -45,8 +45,6 @@ pub fn remove_type_abbrev(String) -> Unit
 
 pub fn retypecheck(@list.List[(String, Pretype)], Preterm) -> Preterm raise
 
-pub fn skip_pgenvars(Int32) -> Unit
-
 pub fn term_of_preterm(Preterm) -> @hol_light_kernel.Term raise
 
 pub fn type_abbrevs() -> @list.List[(String, @hol_light_kernel.HolType)]

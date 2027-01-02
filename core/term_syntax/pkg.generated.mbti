@@ -4,14 +4,11 @@ package "moonbitlang/hol_light/term_syntax"
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
-  "moonbitlang/core/ref",
   "moonbitlang/hol_light/preterm",
   "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub let fixed_resolution : @ref.Ref[Bool]
-
 pub fn parse_preterm(String) -> @preterm.Preterm raise
 
 pub fn parse_record_definition(String) -> (String, @list.List[(String, @hol_light_kernel.HolType)]) raise

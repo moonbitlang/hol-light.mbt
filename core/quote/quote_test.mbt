@@ -267,17 +267,17 @@ test "ambiguous variable named like constant T never silently resolves to global
 }
 
 ///|
-test "V1 fixed resolution stays pinned even when fixed_resolution ref is toggled" {
+test "V1 fixed resolution stays pinned when live interface has an alias" {
   ensure_theories()
-  let saved = @term_syntax.fixed_resolution.val
-  @term_syntax.fixed_resolution.val = false
-  defer {
-    @term_syntax.fixed_resolution.val = saved
-  }
-  let t = @quote.elab_term(@quote.q("∀ n : Num, n + 0 == n"))
-  assert_true(
-    @basics.aconv(t, @term_syntax.parse_term("∀ n : Num, n + 0 == n")),
-  )
+  let expected = @term_syntax.parse_term("∀ n : Num, n + 0 == n")
+  let num_binop = @term_syntax.parse_type("(Num, Num) -> Num")
+  @preterm.with_interface_restored(() => {
+    @printer.the_interface.val = @printer.the_interface.val.prepend(
+      ("+", ("*", num_binop)),
+    )
+    let t = @quote.elab_term(@quote.q("∀ n : Num, n + 0 == n"))
+    assert_true(@basics.aconv(t, expected))
+  })
 }
 
 ///|
