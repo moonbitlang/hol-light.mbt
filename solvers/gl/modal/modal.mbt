@@ -201,8 +201,8 @@ fn step_21() -> Unit raise {
 
 ///|
 /// GL/modal.ml:136
-fn step_22() -> Unit raise {
-  @printer.parse_as_infix("SUBFORMULA", @printer.get_infix_status("SUBSET"))
+fn step_22() -> Unit {
+  @printer.parse_as_infix("SUBFORMULA", (12L, "right"))
 }
 
 ///|

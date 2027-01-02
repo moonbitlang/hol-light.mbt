@@ -424,8 +424,8 @@ fn step_27() -> Unit raise {
 
 ///|
 /// GL/completeness.ml:283
-fn step_28() -> Unit raise {
-  @printer.parse_as_infix("SUBSENTENCE", @printer.get_infix_status("SUBFORMULA"))
+fn step_28() -> Unit {
+  @printer.parse_as_infix("SUBSENTENCE", (12L, "right"))
 }
 
 ///|

@@ -96,8 +96,8 @@ fn step_4() -> Unit raise {
 
 ///|
 /// GL/misc.ml:53
-fn step_5() -> Unit raise {
-  @printer.parse_as_infix("SUBLIST", @printer.get_infix_status("SUBSET"))
+fn step_5() -> Unit {
+  @printer.parse_as_infix("SUBLIST", (12L, "right"))
 }
 
 ///|

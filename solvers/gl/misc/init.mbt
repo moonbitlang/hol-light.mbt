@@ -61,6 +61,6 @@ pub fn load_alone() -> Unit {
 }
 
 ///|
-fn load_hooks() -> Unit raise {
+fn load_hooks() -> Unit {
   step_5()
 }
