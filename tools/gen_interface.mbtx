@@ -9,23 +9,32 @@ import {
 }
 ----
 
-// Generate checked-in human-readable `<pkg>/interface.mbt` theory interfaces
-// and migrate non-core `*_ref_test.mbt` files off S-expression snapshots.
+// Generate checked-in human-readable `<pkg>/interface.mbt` theory interfaces.
 //
 // Usage:
 //   moon run tools/gen_interface.mbtx -- library/iter
 //   moon run tools/gen_interface.mbtx -- --chain library/ringtheory
-//   moon run tools/gen_interface.mbtx -- --migrate-ref library/iter library/ringtheory
 
 ///|
+#derive(Eq, Debug)
 struct CliArgs {
   pkgs : Array[String]
   target : String
   chain : Bool
   no_fast_deps : Bool
   force : Bool
-  migrate_ref : Bool
 }
+
+///|
+#derive(Eq, Debug)
+enum CliOutcome {
+  Help
+  Run(CliArgs)
+  Error(String)
+}
+
+///|
+let cli_usage : String = "usage: moon run tools/gen_interface.mbtx -- [--target native|wasm|wasm-gc] [--chain] [--no-fast-deps] [--force] <pkg>..."
 
 ///|
 fn join_path(a : String, b : String) -> String {
@@ -55,14 +64,6 @@ fn dirname(path : String) -> String {
     None => "."
     Some(0) => "/"
     Some(idx) => path[:idx].to_owned()
-  }
-}
-
-///|
-fn basename(path : String) -> String {
-  match path.rev_find("/") {
-    None => path
-    Some(idx) => path[idx + 1:].to_owned()
   }
 }
 
@@ -464,72 +465,25 @@ async fn run_export(
 }
 
 ///|
-fn has_nonempty_extra(old_txt : String) -> Bool {
-  let b = "// BEGIN EXTRA\n"
-  let e = "// END EXTRA"
-  match old_txt.find(b) {
-    None => false
-    Some(b_idx) => {
-      let after = old_txt[b_idx + b.length():]
-      match after.find(e) {
-        None => false
-        Some(e_idx) => !after[:e_idx].trim().is_empty()
-      }
-    }
-  }
-}
-
-///|
-async fn migrate_ref_test(pkg_dir : String) -> (String, Bool) {
-  let pkg_name = basename(pkg_dir)
-  let theory_name = theory_name_of(pkg_dir)
-  let ref_file = join_path(pkg_dir, "\{pkg_name}_ref_test.mbt")
-  if !@fs.exists(ref_file) {
-    return (ref_file, false)
-  }
-  let old_txt = @fs.read_text(ref_file)
-  if has_nonempty_extra(old_txt) {
-    return (ref_file, false)
-  }
-  let lines : Array[String] = [
-    "// Kernel-safety and interface-verification test for \{theory_name}.",
-    "",
-    "///|",
-    "test \"\{theory_name} verifies checked-in interface\" {",
-    "  @testkit.force_prove(\"\{theory_name}\")",
-    "  @\{pkg_name}.load()",
-    "  @testkit.check_axioms()",
-    "  assert_eq(",
-    "    @theory.export_theory_interface(\"\{theory_name}\"),",
-    "    @\{pkg_name}.theory_interface,",
-    "  )",
-    "}",
-    "",
-  ]
-  @fs.write_text(ref_file, lines.join("\n"), create_mode=CreateOrTruncate)
-  (ref_file, true)
-}
-
-///|
-fn parse_cli(argv : Array[String]) -> CliArgs {
+fn parse_cli(argv : Array[String]) -> CliOutcome {
   let pkgs : Array[String] = []
   let mut target = "native"
   let mut chain = false
   let mut no_fast_deps = false
   let mut force = false
-  let mut migrate_ref = false
   let args = argv.iter().drop(1)
   for arg in args {
     if arg == "--help" || arg == "-h" {
-      println(
-        "usage: moon run tools/gen_interface.mbtx -- [--target native|wasm|wasm-gc] [--chain] [--no-fast-deps] [--force] [--migrate-ref] <pkg>...",
-      )
-      @env.exit(0)
-    } else if arg == "--target" && args.next() is Some(value) {
-      target = value
-      if target != "native" && target != "wasm" && target != "wasm-gc" {
-        println("invalid --target: \{target}")
-        @env.exit(2)
+      return Help
+    } else if arg == "--target" {
+      match args.next() {
+        Some(value) => {
+          target = value
+          if target != "native" && target != "wasm" && target != "wasm-gc" {
+            return Error("invalid --target: \{target}")
+          }
+        }
+        None => return Error("missing value for --target")
       }
     } else if arg == "--chain" {
       chain = true
@@ -537,26 +491,32 @@ fn parse_cli(argv : Array[String]) -> CliArgs {
       no_fast_deps = true
     } else if arg == "--force" {
       force = true
-    } else if arg == "--migrate-ref" {
-      migrate_ref = true
     } else if arg.has_prefix("-") {
-      println("unknown option: \{arg}")
-      @env.exit(2)
+      return Error("unknown option: \{arg}")
     } else {
       pkgs.push(strip_trailing_slash(arg))
     }
   }
   if pkgs.is_empty() {
-    println("error: at least one package directory is required")
-    @env.exit(2)
+    return Error("error: at least one package directory is required")
   }
-  { pkgs, target, chain, no_fast_deps, force, migrate_ref, }
+  Run({ pkgs, target, chain, no_fast_deps, force, })
 }
 
 ///|
 async fn main {
   let root = find_root()
-  let args = parse_cli(@env.args())
+  let args = match parse_cli(@env.args()) {
+    Help => {
+      println(cli_usage)
+      @env.exit(0)
+    }
+    Error(msg) => {
+      println(msg)
+      @env.exit(2)
+    }
+    Run(args) => args
+  }
   let t2p = theory_to_pkg_map(root)
   for pkg in args.pkgs {
     let pkg_dir = join_path(root, pkg)
@@ -571,7 +531,6 @@ async fn main {
       args.chain,
       !args.no_fast_deps,
     )
-    let written_dirs : Array[String] = []
     for th_name, text in exported {
       match t2p.get(th_name) {
         None =>
@@ -589,7 +548,6 @@ async fn main {
             format_interface_mbt(rel_dir, th_name, text),
             create_mode=CreateOrTruncate,
           )
-          written_dirs.push(rel_dir)
           let line_count = text.split("\n").count()
           println(
             "  Wrote \{rel_dir}/interface.mbt (\{text.length()} chars, \{line_count} lines)",
@@ -600,20 +558,6 @@ async fn main {
     println(
       "  Done in \{format_fixed2(dt)}s (\{exported.length()} theory/theories exported)",
     )
-    if args.migrate_ref {
-      for rel_dir in written_dirs {
-        let (_, migrated) = migrate_ref_test(join_path(root, rel_dir))
-        let pkg_name = basename(rel_dir)
-        let ref_rel = "\{rel_dir}/\{pkg_name}_ref_test.mbt"
-        if migrated {
-          println("  Migrated \{ref_rel}")
-        } else {
-          println(
-            "  Skipped migrating \{ref_rel} (has custom // BEGIN EXTRA checks — convert manually)",
-          )
-        }
-      }
-    }
   }
 }
 
@@ -628,12 +572,28 @@ test "workspace members preserve root and escaped characters" {
 
 ///|
 test "target consumes one argument between packages" {
-  let args = parse_cli([
-    "gen_interface", "library/iter/", "--target", "wasm-gc", "--chain", "library/prime",
-  ])
-  assert_eq(args.pkgs, ["library/iter", "library/prime"])
-  assert_eq(args.target, "wasm-gc")
-  assert_true(args.chain)
+  assert_eq(
+    parse_cli([
+      "gen_interface", "library/iter/", "--target", "wasm-gc", "--chain", "library/prime",
+    ]),
+    Run({
+      pkgs: ["library/iter", "library/prime"],
+      target: "wasm-gc",
+      chain: true,
+      no_fast_deps: false,
+      force: false,
+    }),
+  )
+  assert_eq(
+    parse_cli(["gen_interface", "--force", "--no-fast-deps", "library/iter"]),
+    Run({
+      pkgs: ["library/iter"],
+      target: "native",
+      chain: false,
+      no_fast_deps: true,
+      force: true,
+    }),
+  )
 }
 
 ///|
@@ -655,9 +615,23 @@ test "extract_begin_theory and parse_exported_interfaces" {
 }
 
 ///|
-test "has_nonempty_extra detects custom ref test blocks" {
-  assert_false(has_nonempty_extra("// BEGIN EXTRA\n\n// END EXTRA"))
-  assert_true(
-    has_nonempty_extra("// BEGIN EXTRA\nassert_eq(1, 1)\n// END EXTRA"),
+test "retired --migrate-ref flag is rejected and absent from usage" {
+  assert_eq(
+    parse_cli(["gen_interface", "--migrate-ref", "library/iter"]),
+    Error("unknown option: --migrate-ref"),
+  )
+  assert_eq(parse_cli(["gen_interface", "--help"]), Help)
+  assert_false(cli_usage.contains("--migrate-ref"))
+  assert_eq(
+    parse_cli(["gen_interface", "--target"]),
+    Error("missing value for --target"),
+  )
+  assert_eq(
+    parse_cli(["gen_interface", "--target", "js", "library/iter"]),
+    Error("invalid --target: js"),
+  )
+  assert_eq(
+    parse_cli(["gen_interface"]),
+    Error("error: at least one package directory is required"),
   )
 }
