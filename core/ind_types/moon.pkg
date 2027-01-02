@@ -33,5 +33,3 @@ import {
 import {
   "moonbitlang/hol_light/testkit",
 } for "wbtest"
-
-formatter(ignore: [ "ind_types.mbt" ])
