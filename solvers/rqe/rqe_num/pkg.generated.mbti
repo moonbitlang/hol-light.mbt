@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light_solvers/rqe/rqe_num"
 
 import {
@@ -7,8 +7,6 @@ import {
 
 // Values
 pub fn even_tm() -> @hol_light_kernel.Term
-
-pub fn even_tm_v1() -> @hol_light_kernel.Term
 
 pub fn load() -> Unit
 
@@ -31,8 +29,6 @@ pub fn np() -> @hol_light_kernel.Term
 pub fn nzero() -> @hol_light_kernel.Term
 
 pub fn odd_tm() -> @hol_light_kernel.Term
-
-pub fn odd_tm_v1() -> @hol_light_kernel.Term
 
 pub fn parity_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 

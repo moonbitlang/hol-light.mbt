@@ -145,55 +145,6 @@ pub fn get_sing_dirs(x : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) 
 }
 
 ///|
-let aitvars_c : @lib.Cell[Ref[@list.List[@kernel.Term]]] = @lib.Cell::new("aitvars")
-
-///|
-/// `aitvars`
-pub fn aitvars() -> Ref[@list.List[@kernel.Term]] {
-  aitvars_c.get()
-}
-
-///|
-let aitdiff_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("aitdiff")
-
-///|
-/// `aitdiff`
-pub fn aitdiff() -> Ref[@kernel.Thm] {
-  aitdiff_c.get()
-}
-
-///|
-let aitnorm_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("aitnorm")
-
-///|
-/// `aitnorm`
-pub fn aitnorm() -> Ref[@kernel.Thm] {
-  aitnorm_c.get()
-}
-
-///|
-let aitmat_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("aitmat")
-
-///|
-/// `aitmat`
-pub fn aitmat() -> Ref[@kernel.Thm] {
-  aitmat_c.get()
-}
-
-///|
-/// aitvars, aitdiff, aitnorm, aitmat
-fn step_4() -> Unit {
-  let t14 = Ref::{ val: @bool.thm("TRUTH") }
-  let t15 = Ref::{ val: @bool.thm("TRUTH") }
-  let t16 = Ref::{ val: @bool.thm("TRUTH") }
-  let (aitvars, aitdiff, aitnorm, aitmat) = (Ref::{ val: @list.List([]) }, t16, t15, t14)
-  aitvars_c.set(aitvars)
-  aitdiff_c.set(aitdiff)
-  aitnorm_c.set(aitnorm)
-  aitmat_c.set(aitmat)
-}
-
-///|
 /// ADD_INFINITIES
 fn step_5() -> Unit raise {
   let _ = @term_syntax.parse_term("(APPEND : (List[Real], List[Real]) -> List[Real])")
@@ -211,22 +162,6 @@ fn step_5() -> Unit raise {
         let normal_thm = x19
         fn(x20 : @kernel.Thm) -> (@kernel.Thm, (@kernel.Term, @kernel.Thm), (@kernel.Term, @kernel.Thm)) raise {
           let mat_thm = x20
-          {
-            aitvars().val = vars
-            ()
-          }
-          {
-            aitdiff().val = diff_thm
-            ()
-          }
-          {
-            aitnorm().val = normal_thm
-            ()
-          }
-          {
-            aitmat().val = mat_thm
-            ()
-          }
           let nc_thm = prove_nonconstant(diff_thm)(normal_thm)
           let (pts, pols, sgns) = @defs.dest_interpmat(@kernel.concl(mat_thm))
           let polsl = @basics.dest_list(pols)
@@ -310,99 +245,6 @@ pub fn add_infinities_v1(x : @list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@k
 }
 
 ///|
-let tvars_c : @lib.Cell[Ref[@list.List[@kernel.Term]]] = @lib.Cell::new("tvars")
-
-///|
-/// `tvars`
-pub fn tvars() -> Ref[@list.List[@kernel.Term]] {
-  tvars_c.get()
-}
-
-///|
-let tsgns_c : @lib.Cell[Ref[@list.List[@kernel.Thm]]] = @lib.Cell::new("tsgns")
-
-///|
-/// `tsgns`
-pub fn tsgns() -> Ref[@list.List[@kernel.Thm]] {
-  tsgns_c.get()
-}
-
-///|
-let tdivs_c : @lib.Cell[Ref[@list.List[@kernel.Thm]]] = @lib.Cell::new("tdivs")
-
-///|
-/// `tdivs`
-pub fn tdivs() -> Ref[@list.List[@kernel.Thm]] {
-  tdivs_c.get()
-}
-
-///|
-let tdiff_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("tdiff")
-
-///|
-/// `tdiff`
-pub fn tdiff() -> Ref[@kernel.Thm] {
-  tdiff_c.get()
-}
-
-///|
-let tnorm_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("tnorm")
-
-///|
-/// `tnorm`
-pub fn tnorm() -> Ref[@kernel.Thm] {
-  tnorm_c.get()
-}
-
-///|
-let tcont_c : @lib.Cell[Ref[(@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise]] = @lib.Cell::new("tcont")
-
-///|
-/// `tcont`
-pub fn tcont() -> Ref[(@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise] {
-  tcont_c.get()
-}
-
-///|
-let tmat_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("tmat")
-
-///|
-/// `tmat`
-pub fn tmat() -> Ref[@kernel.Thm] {
-  tmat_c.get()
-}
-
-///|
-let tex_c : @lib.Cell[Ref[@list.List[(@kernel.Term, @kernel.Thm)]]] = @lib.Cell::new("tex")
-
-///|
-/// `tex`
-pub fn tex() -> Ref[@list.List[(@kernel.Term, @kernel.Thm)]] {
-  tex_c.get()
-}
-
-///|
-/// tvars, tsgns, tdivs, tdiff, tnorm, tcont, tmat, tex
-fn step_6() -> Unit {
-  let t32 = Ref::{ val: @list.List([]) }
-  let t33 = Ref::{ val: @bool.thm("TRUTH") }
-  let t34 : Ref[(@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise] = Ref::{ val: (x30) => (_) => x30 }
-  let t35 = Ref::{ val: @bool.thm("TRUTH") }
-  let t36 = Ref::{ val: @bool.thm("TRUTH") }
-  let t37 = Ref::{ val: @list.List([]) }
-  let t38 = Ref::{ val: @list.List([]) }
-  let (tvars, tsgns, tdivs, tdiff, tnorm, tcont, tmat, tex) = (Ref::{ val: @list.List([]) }, t38, t37, t36, t35, t34, t33, t32)
-  tvars_c.set(tvars)
-  tsgns_c.set(tsgns)
-  tdivs_c.set(tdivs)
-  tdiff_c.set(tdiff)
-  tnorm_c.set(tnorm)
-  tcont_c.set(tcont)
-  tmat_c.set(tmat)
-  tex_c.set(tex)
-}
-
-///|
 /// `DEDMATRIX`
 pub fn dedmatrix(x39 : @list.List[@kernel.Term], x40 : @list.List[@kernel.Thm], x41 : @list.List[@kernel.Thm], x42 : @kernel.Thm, x43 : @kernel.Thm, x44 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise, x45 : @kernel.Thm, x46 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
   let vars = x39
@@ -414,38 +256,6 @@ pub fn dedmatrix(x39 : @list.List[@kernel.Term], x40 : @list.List[@kernel.Thm], 
   let mat_thm = x45
   let ex_thms = x46
   try {
-    {
-      tvars().val = vars
-      ()
-    }
-    {
-      tsgns().val = sgns
-      ()
-    }
-    {
-      tdivs().val = div_thms
-      ()
-    }
-    {
-      tdiff().val = pdiff_thm
-      ()
-    }
-    {
-      tnorm().val = normal_thm
-      ()
-    }
-    {
-      tmat().val = mat_thm
-      ()
-    }
-    {
-      tex().val = ex_thms
-      ()
-    }
-    {
-      tcont().val = cont
-      ()
-    }
     let _ = {
       (@lib.cpu_time.val)()
     }
@@ -525,7 +335,5 @@ fn load_steps() -> Unit raise {
   step_1()
   step_2()
   step_3()
-  step_4()
   step_5()
-  step_6()
 }

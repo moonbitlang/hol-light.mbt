@@ -130,36 +130,6 @@ pub fn nzero() -> @kernel.Term {
 }
 
 ///|
-/// even_tm
-fn step_9() -> Unit raise {
-  even_tm_v1_c.set(@term_syntax.parse_term("EVEN"))
-}
-
-///|
-let even_tm_v1_c : @lib.Cell[@kernel.Term] = @lib.Cell::new("even_tm")
-
-///|
-/// `even_tm`
-pub fn even_tm_v1() -> @kernel.Term {
-  even_tm_v1_c.get()
-}
-
-///|
-/// odd_tm
-fn step_10() -> Unit raise {
-  odd_tm_v1_c.set(@term_syntax.parse_term("ODD"))
-}
-
-///|
-let odd_tm_v1_c : @lib.Cell[@kernel.Term] = @lib.Cell::new("odd_tm")
-
-///|
-/// `odd_tm`
-pub fn odd_tm_v1() -> @kernel.Term {
-  odd_tm_v1_c.get()
-}
-
-///|
 /// nmax
 fn step_11() -> Unit raise {
   thm_store.set("nmax", @pair.new_definition(@term_syntax.parse_term("(nmax : (Num, Num) -> Num)((n : Num), (m : Num)) == (if n <= m { m } else { n })")))
@@ -223,8 +193,6 @@ fn load_steps() -> Unit raise {
   step_6()
   step_7()
   step_8()
-  step_9()
-  step_10()
   step_11()
   step_12()
   step_13()

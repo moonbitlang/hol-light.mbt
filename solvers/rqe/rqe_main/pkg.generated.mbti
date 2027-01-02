@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light_solvers/rqe/rqe_main"
 
 import {
@@ -61,10 +61,6 @@ pub fn replace_pol(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_k
 pub fn replace_pol_v1(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
 
 pub fn reset_counts(Unit) -> Unit
-
-pub fn rpmat() -> @ref.Ref[@hol_light_kernel.Thm]
-
-pub fn rppeq() -> @ref.Ref[@hol_light_kernel.Thm]
 
 pub fn setify_conv(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 

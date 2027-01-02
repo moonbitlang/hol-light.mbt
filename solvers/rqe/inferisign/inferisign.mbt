@@ -107,55 +107,6 @@ pub fn get_mp(x : @kernel.Term) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel
 }
 
 ///|
-let tvars_c : @lib.Cell[Ref[@list.List[@kernel.Term]]] = @lib.Cell::new("tvars")
-
-///|
-/// `tvars`
-pub fn tvars() -> Ref[@list.List[@kernel.Term]] {
-  tvars_c.get()
-}
-
-///|
-let tdiff_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("tdiff")
-
-///|
-/// `tdiff`
-pub fn tdiff() -> Ref[@kernel.Thm] {
-  tdiff_c.get()
-}
-
-///|
-let tmat_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("tmat")
-
-///|
-/// `tmat`
-pub fn tmat() -> Ref[@kernel.Thm] {
-  tmat_c.get()
-}
-
-///|
-let tex_c : @lib.Cell[Ref[@list.List[(@kernel.Term, @kernel.Thm)]]] = @lib.Cell::new("tex")
-
-///|
-/// `tex`
-pub fn tex() -> Ref[@list.List[(@kernel.Term, @kernel.Thm)]] {
-  tex_c.get()
-}
-
-///|
-/// tvars, tdiff, tmat, tex
-fn step_2() -> Unit {
-  let t4 = Ref::{ val: @list.List([]) }
-  let t5 = Ref::{ val: @bool.thm("TRUTH") }
-  let t6 = Ref::{ val: @bool.thm("TRUTH") }
-  let (tvars, tdiff, tmat, tex) = (Ref::{ val: @list.List([]) }, t6, t5, t4)
-  tvars_c.set(tvars)
-  tdiff_c.set(tdiff)
-  tmat_c.set(tmat)
-  tex_c.set(tex)
-}
-
-///|
 let inferisign_v1_c : @lib.Cell[(@list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) raise)] = @lib.Cell::new("INFERISIGN")
 
 ///|
@@ -189,22 +140,6 @@ fn step_3() -> Unit raise {
     let mat_thm = x9
     let ex_thms = x10
     try {
-      {
-        tvars().val = vars
-        ()
-      }
-      {
-        tdiff().val = diff_thm
-        ()
-      }
-      {
-        tmat().val = mat_thm
-        ()
-      }
-      {
-        tex().val = ex_thms
-        ()
-      }
       let (pts, ps, sgns) = @defs.dest_interpmat(@kernel.concl(mat_thm))
       let pts_p = @basics.dest_list(pts)
       if @list.List::is_empty(pts_p) {
@@ -310,6 +245,5 @@ pub fn inferisign(x27 : @list.List[@kernel.Term], x28 : @kernel.Thm, x29 : @kern
 ///|
 fn load_steps() -> Unit raise {
   step_1()
-  step_2()
   step_3()
 }

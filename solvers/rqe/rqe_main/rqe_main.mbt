@@ -462,33 +462,6 @@ pub fn gen_poly_diff_conv(x73 : @list.List[@kernel.Term], x74 : @kernel.Term) ->
 }
 
 ///|
-let rppeq_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("rppeq")
-
-///|
-/// `rppeq`
-pub fn rppeq() -> Ref[@kernel.Thm] {
-  rppeq_c.get()
-}
-
-///|
-let rpmat_c : @lib.Cell[Ref[@kernel.Thm]] = @lib.Cell::new("rpmat")
-
-///|
-/// `rpmat`
-pub fn rpmat() -> Ref[@kernel.Thm] {
-  rpmat_c.get()
-}
-
-///|
-/// rppeq, rpmat
-fn step_4() -> Unit {
-  let t77 = Ref::{ val: @bool.thm("TRUTH") }
-  let (rppeq, rpmat) = (Ref::{ val: @bool.thm("TRUTH") }, t77)
-  rppeq_c.set(rppeq)
-  rpmat_c.set(rpmat)
-}
-
-///|
 /// REPLACE_POL
 fn step_5() -> Unit raise {
   let imat_tm = @term_syntax.parse_term("interpmat")
@@ -496,14 +469,6 @@ fn step_5() -> Unit raise {
     let peq = x78
     fn(x79 : @kernel.Thm) -> @kernel.Thm raise {
       let mat_thm = x79
-      {
-        rppeq().val = peq
-        ()
-      }
-      {
-        rpmat().val = mat_thm
-        ()
-      }
       let (pts, pols, sgnll) = @defs.dest_interpmat(@kernel.concl(mat_thm))
       let rep_p = @equal.lhs(@kernel.concl(peq))
       let i = try {
@@ -1118,7 +1083,6 @@ fn load_steps() -> Unit raise {
   step_1()
   step_2()
   step_3()
-  step_4()
   step_5()
   step_6()
 }

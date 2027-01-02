@@ -1,9 +1,8 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light_solvers/rqe/inferpsign"
 
 import {
   "moonbitlang/core/list",
-  "moonbitlang/core/ref",
   "moonbitlang/hol_light_kernel",
 }
 
@@ -27,14 +26,6 @@ pub fn isign_eq_zero(@hol_light_kernel.Thm) -> Bool raise
 pub fn isign_gt_zero(@hol_light_kernel.Thm) -> Bool raise
 
 pub fn isign_lt_zero(@hol_light_kernel.Thm) -> Bool raise
-
-pub fn itdivs() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
-
-pub fn itmat() -> @ref.Ref[@hol_light_kernel.Thm]
-
-pub fn itsgns() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
-
-pub fn itvars() -> @ref.Ref[@list.List[@hol_light_kernel.Term]]
 
 pub fn load() -> Unit
 
