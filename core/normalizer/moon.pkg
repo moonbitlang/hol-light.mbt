@@ -20,5 +20,3 @@ import {
 import {
   "moonbitlang/hol_light/testkit",
 } for "test"
-
-formatter(ignore: [ "normalizer.mbt" ])

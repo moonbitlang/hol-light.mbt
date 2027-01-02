@@ -1,8 +1,7 @@
-// firstorder.ml: the load steps are generated (firstorder.mbt).
+// firstorder.ml: theory initialization.
 
 ///|
 fn init {
   @theory.begin_theory("firstorder")
-  load_steps()
   @theory.end_theory()
 }
