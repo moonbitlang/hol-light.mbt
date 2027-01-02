@@ -11,16 +11,7 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @informal_atn.load()
-  @informal_atn.load()
-  @theory.begin_theory("Formal_ineqs/informal/informal_asn_acs")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/informal/informal_asn_acs.ml failed: " +
-        e.to_string(),
-      )
-  }
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -32,6 +23,11 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @informal_atn.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Formal_ineqs/informal/informal_asn_acs")
   load_steps() catch {
     e =>

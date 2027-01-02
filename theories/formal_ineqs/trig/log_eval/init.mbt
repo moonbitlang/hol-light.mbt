@@ -13,29 +13,7 @@ pub fn load() -> Unit {
   @exp_eval.load()
   @exp_log.load()
   @poly_eval.load()
-  @exp_eval.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Formal_ineqs/trig/log_eval failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
-  }
-  thm_store.mark_proof_start()
-  @theory.begin_theory("Formal_ineqs/trig/log_eval")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/trig/log_eval.ml failed: " +
-        e.to_string(),
-      )
-  }
-  @theory.end_theory()
-  thm_store.mark_proof_end()
+  load_self()
 }
 
 ///|
@@ -49,16 +27,20 @@ pub fn load_alone() -> Unit {
   @exp_log.load()
   @poly_eval.load()
   @exp_eval.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Formal_ineqs/trig/log_eval failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
+  let hit = thm_store.try_fast_load(load_hooks) catch {
+    e =>
+      abort(
+        "HOL Light: fast-loading Formal_ineqs/trig/log_eval failed: " +
+        e.to_string(),
+      )
+  }
+  if hit {
+    return
   }
   thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/trig/log_eval")

@@ -11,25 +11,7 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @characteristic_functions.load()
-  @characteristic_functions.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Probability/clt failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
-  }
-  thm_store.mark_proof_start()
-  @theory.begin_theory("Probability/clt")
-  load_steps() catch {
-    e => abort("HOL Light: loading Probability/clt.ml failed: " + e.to_string())
-  }
-  @theory.end_theory()
-  thm_store.mark_proof_end()
+  load_self()
 }
 
 ///|
@@ -41,16 +23,17 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @characteristic_functions.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Probability/clt failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
+  let hit = thm_store.try_fast_load(load_hooks) catch {
+    e =>
+      abort("HOL Light: fast-loading Probability/clt failed: " + e.to_string())
+  }
+  if hit {
+    return
   }
   thm_store.mark_proof_start()
   @theory.begin_theory("Probability/clt")

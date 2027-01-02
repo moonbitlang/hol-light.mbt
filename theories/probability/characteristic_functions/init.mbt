@@ -12,29 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @martingale_convergence.load()
   @fourier.load()
-  @martingale_convergence.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(() => ()) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Probability/characteristic_functions failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
-  }
-  thm_store.mark_proof_start()
-  @theory.begin_theory("Probability/characteristic_functions")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Probability/characteristic_functions.ml failed: " +
-        e.to_string(),
-      )
-  }
-  @theory.end_theory()
-  thm_store.mark_proof_end()
+  load_self()
 }
 
 ///|
@@ -47,16 +25,20 @@ pub fn load_alone() -> Unit {
   loaded.val = true
   @fourier.load()
   @martingale_convergence.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(() => ()) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Probability/characteristic_functions failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
+  let hit = thm_store.try_fast_load(() => ()) catch {
+    e =>
+      abort(
+        "HOL Light: fast-loading Probability/characteristic_functions failed: " +
+        e.to_string(),
+      )
+  }
+  if hit {
+    return
   }
   thm_store.mark_proof_start()
   @theory.begin_theory("Probability/characteristic_functions")

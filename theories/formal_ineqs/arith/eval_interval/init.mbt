@@ -19,18 +19,9 @@ pub fn load() -> Unit {
   @asn_acs_eval.load()
   @cos_eval.load()
   @sin_eval.load()
-  @matan_eval.load()
   @misc_functions.load()
   @misc_vars.load()
-  @theory.begin_theory("Formal_ineqs/arith/eval_interval")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/arith/eval_interval.ml failed: " +
-        e.to_string(),
-      )
-  }
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -52,6 +43,11 @@ pub fn load_alone() -> Unit {
   @matan_eval.load()
   @misc_functions.load()
   @misc_vars.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Formal_ineqs/arith/eval_interval")
   load_steps() catch {
     e =>

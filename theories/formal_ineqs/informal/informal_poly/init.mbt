@@ -11,10 +11,7 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @informal_interval.load()
-  @informal_interval.load()
-  @theory.begin_theory("Formal_ineqs/informal/informal_poly")
-  load_steps()
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -26,6 +23,11 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @informal_interval.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Formal_ineqs/informal/informal_poly")
   load_steps()
   @theory.end_theory()

@@ -11,19 +11,10 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @poly.load()
-  @poly.load()
   @misc_functions.load()
   @misc_vars.load()
   @more_float.load()
-  @theory.begin_theory("Formal_ineqs/trig/poly_eval")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/trig/poly_eval.ml failed: " +
-        e.to_string(),
-      )
-  }
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -38,6 +29,11 @@ pub fn load_alone() -> Unit {
   @misc_functions.load()
   @misc_vars.load()
   @more_float.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Formal_ineqs/trig/poly_eval")
   load_steps() catch {
     e =>

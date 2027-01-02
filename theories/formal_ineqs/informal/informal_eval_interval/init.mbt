@@ -16,16 +16,7 @@ pub fn load() -> Unit {
   @informal_atn.load()
   @informal_asn_acs.load()
   @informal_sin_cos.load()
-  @informal_matan.load()
-  @theory.begin_theory("Formal_ineqs/informal/informal_eval_interval")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/informal/informal_eval_interval.ml failed: " +
-        e.to_string(),
-      )
-  }
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -42,6 +33,11 @@ pub fn load_alone() -> Unit {
   @informal_asn_acs.load()
   @informal_sin_cos.load()
   @informal_matan.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Formal_ineqs/informal/informal_eval_interval")
   load_steps() catch {
     e =>

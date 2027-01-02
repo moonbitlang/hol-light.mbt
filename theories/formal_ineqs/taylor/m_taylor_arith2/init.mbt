@@ -11,16 +11,7 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @m_taylor_arith.load()
-  @m_taylor_arith.load()
-  @theory.begin_theory("Formal_ineqs/taylor/m_taylor_arith2")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/taylor/m_taylor_arith2.ml failed: " +
-        e.to_string(),
-      )
-  }
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -32,6 +23,11 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @m_taylor_arith.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Formal_ineqs/taylor/m_taylor_arith2")
   load_steps() catch {
     e =>

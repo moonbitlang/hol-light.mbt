@@ -14,12 +14,9 @@ pub fn load() -> Unit {
   @eval_interval.load()
   @more_float.load()
   @m_taylor.load()
-  @informal_verifier.load()
   @verifier_options.load()
   @misc_vars.load()
-  @theory.begin_theory("Formal_ineqs/verifier/m_verifier_build")
-  load_steps()
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -36,6 +33,11 @@ pub fn load_alone() -> Unit {
   @informal_verifier.load()
   @verifier_options.load()
   @misc_vars.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Formal_ineqs/verifier/m_verifier_build")
   load_steps()
   @theory.end_theory()

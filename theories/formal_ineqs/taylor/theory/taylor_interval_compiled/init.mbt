@@ -12,32 +12,10 @@ pub fn load() -> Unit {
   loaded.val = true
   @ssrnat.load()
   @ssrbool.load()
-  @ssrnat.load()
   @interval_arith.load()
   @matan.load()
   @realanalysis.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Formal_ineqs/taylor/theory/taylor_interval-compiled failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
-  }
-  thm_store.mark_proof_start()
-  @theory.begin_theory("Formal_ineqs/taylor/theory/taylor_interval-compiled")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/taylor/theory/taylor_interval-compiled.ml failed: " +
-        e.to_string(),
-      )
-  }
-  @theory.end_theory()
-  thm_store.mark_proof_end()
+  load_self()
 }
 
 ///|
@@ -53,16 +31,20 @@ pub fn load_alone() -> Unit {
   @interval_arith.load()
   @matan.load()
   @realanalysis.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Formal_ineqs/taylor/theory/taylor_interval-compiled failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
+  let hit = thm_store.try_fast_load(load_hooks) catch {
+    e =>
+      abort(
+        "HOL Light: fast-loading Formal_ineqs/taylor/theory/taylor_interval-compiled failed: " +
+        e.to_string(),
+      )
+  }
+  if hit {
+    return
   }
   thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/taylor/theory/taylor_interval-compiled")

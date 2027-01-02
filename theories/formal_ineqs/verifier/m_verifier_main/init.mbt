@@ -16,17 +16,8 @@ pub fn load() -> Unit {
   @m_taylor_arith2.load()
   @misc_vars.load()
   @certificate.load()
-  @informal_search.load()
   @informal_verifier.load()
-  @theory.begin_theory("Formal_ineqs/verifier/m_verifier_main")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/verifier/m_verifier_main.ml failed: " +
-        e.to_string(),
-      )
-  }
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -44,6 +35,11 @@ pub fn load_alone() -> Unit {
   @certificate.load()
   @informal_search.load()
   @informal_verifier.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Formal_ineqs/verifier/m_verifier_main")
   load_steps() catch {
     e =>

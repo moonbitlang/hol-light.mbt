@@ -13,28 +13,7 @@ pub fn load() -> Unit {
   @complexnumbers.load()
   @transc.load()
   @floor.load()
-  @complexnumbers.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Complex/complex_transc failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
-  }
-  thm_store.mark_proof_start()
-  @theory.begin_theory("Complex/complex_transc")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Complex/complex_transc.ml failed: " + e.to_string(),
-      )
-  }
-  @theory.end_theory()
-  thm_store.mark_proof_end()
+  load_self()
 }
 
 ///|
@@ -48,16 +27,20 @@ pub fn load_alone() -> Unit {
   @transc.load()
   @floor.load()
   @complexnumbers.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Complex/complex_transc failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
+  let hit = thm_store.try_fast_load(load_hooks) catch {
+    e =>
+      abort(
+        "HOL Light: fast-loading Complex/complex_transc failed: " +
+        e.to_string(),
+      )
+  }
+  if hit {
+    return
   }
   thm_store.mark_proof_start()
   @theory.begin_theory("Complex/complex_transc")

@@ -12,31 +12,8 @@ pub fn load() -> Unit {
   loaded.val = true
   @misc_vars.load()
   @misc_functions.load()
-  @misc_vars.load()
   @arith_options.load()
-  guard_default_base()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Formal_ineqs/arith/arith_num failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
-  }
-  thm_store.mark_proof_start()
-  @theory.begin_theory("Formal_ineqs/arith/arith_num")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/arith/arith_num.ml failed: " +
-        e.to_string(),
-      )
-  }
-  @theory.end_theory()
-  thm_store.mark_proof_end()
+  load_self()
 }
 
 ///|
@@ -50,17 +27,21 @@ pub fn load_alone() -> Unit {
   @misc_functions.load()
   @misc_vars.load()
   @arith_options.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   guard_default_base()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Formal_ineqs/arith/arith_num failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
+  let hit = thm_store.try_fast_load(load_hooks) catch {
+    e =>
+      abort(
+        "HOL Light: fast-loading Formal_ineqs/arith/arith_num failed: " +
+        e.to_string(),
+      )
+  }
+  if hit {
+    return
   }
   thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/arith/arith_num")
@@ -83,24 +64,12 @@ pub fn load_alone() -> Unit {
 fn guard_default_base() -> Unit {
   if @arith_options.base().val != 200L {
     let dependent = [
-      "Formal_ineqs/arith/arith_num",
-      "Formal_ineqs/arith/num_exp_theory",
-      "Formal_ineqs/arith/float_theory",
-      "Formal_ineqs/arith/arith_float",
-      "Formal_ineqs/arith/more_float",
-      "Formal_ineqs/arith/float_pow",
-      "Formal_ineqs/list/list_float",
-      "Formal_ineqs/trig/exp_eval",
-      "Formal_ineqs/trig/log_eval",
-      "Formal_ineqs/trig/atn_eval",
-      "Formal_ineqs/trig/asn_acs_eval",
-      "Formal_ineqs/trig/cos_bounds_eval",
-      "Formal_ineqs/trig/cos_eval",
-      "Formal_ineqs/trig/sin_eval",
-      "Formal_ineqs/trig/matan_eval",
-      "Formal_ineqs/taylor/m_taylor",
-      "Formal_ineqs/taylor/m_taylor_arith",
-      "Formal_ineqs/verifier/m_verifier",
+      "Formal_ineqs/arith/arith_num", "Formal_ineqs/arith/num_exp_theory", "Formal_ineqs/arith/float_theory",
+      "Formal_ineqs/arith/arith_float", "Formal_ineqs/arith/more_float", "Formal_ineqs/arith/float_pow",
+      "Formal_ineqs/list/list_float", "Formal_ineqs/trig/exp_eval", "Formal_ineqs/trig/log_eval",
+      "Formal_ineqs/trig/atn_eval", "Formal_ineqs/trig/asn_acs_eval", "Formal_ineqs/trig/cos_bounds_eval",
+      "Formal_ineqs/trig/cos_eval", "Formal_ineqs/trig/sin_eval", "Formal_ineqs/trig/matan_eval",
+      "Formal_ineqs/taylor/m_taylor", "Formal_ineqs/taylor/m_taylor_arith", "Formal_ineqs/verifier/m_verifier",
     ]
     for th in dependent {
       @theory.force_prove(th)
@@ -112,9 +81,9 @@ fn guard_default_base() -> Unit {
 fn load_def_basic_array() -> Unit raise {
   let by_name : Map[String, @kernel.Thm] = Map([])
   for d in @kernel.definitions() {
-    match (try Some(@kernel.dest_eq(@kernel.concl(d))) catch { _ => None }) {
+    match (Some(@kernel.dest_eq(@kernel.concl(d))) catch { _ => None }) {
       Some((lhs, _)) =>
-        match (try Some(@kernel.dest_const(lhs)) catch { _ => None }) {
+        match (Some(@kernel.dest_const(lhs)) catch { _ => None }) {
           Some((cn, _)) => by_name[cn] = d
           None => ()
         }

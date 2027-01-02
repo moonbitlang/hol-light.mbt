@@ -12,19 +12,16 @@ pub fn load() -> Unit {
   loaded.val = true
   @realanalysis.load()
   @polytope.load()
-  @realanalysis.load()
   @geom.load()
   @cross.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(load_hooks) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Multivariate/flyspeck failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
+  let hit = thm_store.try_fast_load(load_hooks) catch {
+    e =>
+      abort(
+        "HOL Light: fast-loading Multivariate/flyspeck failed: " + e.to_string(),
+      )
+  }
+  if hit {
+    return
   }
   thm_store.mark_proof_start()
   @theory.begin_theory("Multivariate/flyspeck")

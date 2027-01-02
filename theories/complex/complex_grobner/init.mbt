@@ -12,15 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @quelim.load()
   @complexnumbers.load()
-  @quelim.load()
-  @theory.begin_theory("Complex/complex_grobner")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Complex/complex_grobner.ml failed: " + e.to_string(),
-      )
-  }
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -33,6 +25,11 @@ pub fn load_alone() -> Unit {
   loaded.val = true
   @complexnumbers.load()
   @quelim.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Complex/complex_grobner")
   load_steps() catch {
     e =>

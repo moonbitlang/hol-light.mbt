@@ -11,12 +11,9 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @informal_taylor.load()
-  @informal_taylor.load()
   @certificate.load()
   @verifier_options.load()
-  @theory.begin_theory("Formal_ineqs/informal/informal_verifier")
-  load_steps()
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -30,6 +27,11 @@ pub fn load_alone() -> Unit {
   @informal_taylor.load()
   @certificate.load()
   @verifier_options.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Formal_ineqs/informal/informal_verifier")
   load_steps()
   @theory.end_theory()

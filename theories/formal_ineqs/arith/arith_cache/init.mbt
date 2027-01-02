@@ -12,10 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @arith_num.load()
   @arith_options.load()
-  @arith_num.load()
-  @theory.begin_theory("Formal_ineqs/arith/arith_cache")
-  load_steps()
-  @theory.end_theory()
+  load_self()
 }
 
 ///|
@@ -28,6 +25,11 @@ pub fn load_alone() -> Unit {
   loaded.val = true
   @arith_options.load()
   @arith_num.load()
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
   @theory.begin_theory("Formal_ineqs/arith/arith_cache")
   load_steps()
   @theory.end_theory()

@@ -14,28 +14,7 @@ pub fn load() -> Unit {
   @floor.load()
   @divstep.load()
   @idivstep.load()
-  @hull_light.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(() => ()) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Divstep/divstep_bounds failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
-  }
-  thm_store.mark_proof_start()
-  @theory.begin_theory("Divstep/divstep_bounds")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Divstep/divstep_bounds.ml failed: " + e.to_string(),
-      )
-  }
-  @theory.end_theory()
-  thm_store.mark_proof_end()
+  load_self()
 }
 
 ///|
@@ -50,16 +29,20 @@ pub fn load_alone() -> Unit {
   @divstep.load()
   @idivstep.load()
   @hull_light.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(() => ()) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Divstep/divstep_bounds failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
+  let hit = thm_store.try_fast_load(() => ()) catch {
+    e =>
+      abort(
+        "HOL Light: fast-loading Divstep/divstep_bounds failed: " +
+        e.to_string(),
+      )
+  }
+  if hit {
+    return
   }
   thm_store.mark_proof_start()
   @theory.begin_theory("Divstep/divstep_bounds")

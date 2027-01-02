@@ -11,28 +11,7 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @expectation.load()
-  @expectation.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(() => ()) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Probability/martingales failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
-  }
-  thm_store.mark_proof_start()
-  @theory.begin_theory("Probability/martingales")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Probability/martingales.ml failed: " + e.to_string(),
-      )
-  }
-  @theory.end_theory()
-  thm_store.mark_proof_end()
+  load_self()
 }
 
 ///|
@@ -44,16 +23,20 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @expectation.load()
-  if @theory.fast_load.val {
-    let hit = thm_store.try_fast_load(() => ()) catch {
-      e =>
-        abort(
-          "HOL Light: fast-loading Probability/martingales failed: " + e.to_string(),
-        )
-    }
-    if hit {
-      return
-    }
+  load_self()
+}
+
+///|
+fn load_self() -> Unit {
+  let hit = thm_store.try_fast_load(() => ()) catch {
+    e =>
+      abort(
+        "HOL Light: fast-loading Probability/martingales failed: " +
+        e.to_string(),
+      )
+  }
+  if hit {
+    return
   }
   thm_store.mark_proof_start()
   @theory.begin_theory("Probability/martingales")
