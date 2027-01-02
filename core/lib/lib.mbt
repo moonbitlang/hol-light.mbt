@@ -1105,7 +1105,7 @@ fn report_failure(start_time : Double, e : Error) -> Error {
   let finish_time = (cpu_time.val)()
   report(
     "Failed after (user) CPU time of " +
-    string_of_float(finish_time - start_time) +
+    (finish_time - start_time).to_string() +
     ": " +
     e.to_string(),
   )
@@ -1121,7 +1121,7 @@ pub fn[A, B] time(f : (A) -> B raise, x : A) -> B raise {
   let start_time = (cpu_time.val)()
   let result = f(x) catch { e => raise report_failure(start_time, e) }
   let finish_time = (cpu_time.val)()
-  report("CPU time (user): " + string_of_float(finish_time - start_time))
+  report("CPU time (user): " + (finish_time - start_time).to_string())
   result
 }
 

@@ -1,10 +1,9 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/hol_light/printer"
 
 import {
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
-  "moonbitlang/hol_light/lib",
   "moonbitlang/hol_light/pp",
   "moonbitlang/hol_light_kernel",
 }
@@ -13,8 +12,6 @@ import {
 pub fn binders() -> @list.List[String]
 
 pub fn delete_user_printer(String) -> Unit raise
-
-pub fn formatter_of_out_channel(@lib.OutChannel) -> @pp.Formatter
 
 pub fn get_infix_status(String) -> (Int64, String) raise
 

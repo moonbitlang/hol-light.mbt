@@ -205,31 +205,6 @@ pub fn string_escaped(s : String) -> String {
 }
 
 ///|
-/// OCaml's `Sys_error`.
-#derive(Debug)
-pub(all) suberror SysError {
-  SysError(String)
-}
-
-///|
-let temp_file_count : Ref[Int32] = Ref::{ val: 0, }
-
-///|
-/// `Filename.temp_file prefix suffix`: a fresh name, of an empty file (in
-/// memory), as OCaml's creates it.
-pub fn temp_file(prefix : String, suffix : String) -> String {
-  let n = temp_file_count.val.to_string()
-  temp_file_count.val += 1
-  let name = "/tmp/" +
-    prefix +
-    "0".repeat(@cmp.maximum(0, 6 - n.length())) +
-    n +
-    suffix
-  file_of_string(name, "")
-  name
-}
-
-///|
 /// `Array.init n f` (applies `f` to 0, 1, ... in order)
 pub fn[A] array_init(n : Int64, f : (Int64) -> A raise?) -> FixedArray[A] raise {
   if n < 0L || n > 0x3FFFFFFFFFFFFFL {
@@ -262,51 +237,5 @@ pub fn[A] array_fill(
   }
   for i in ofs..<(ofs + len) {
     a[i] = x
-  }
-}
-
-///|
-/// `Printf`'s `%.0f`: the nearest integer, a tie to the even one.
-pub fn float_fixed0(x : Double) -> String {
-  if x.is_nan() {
-    return "nan"
-  }
-  if x.is_inf() {
-    return if x > 0.0 { "inf" } else { "-inf" }
-  }
-  let neg = x < 0.0
-  let a = x.abs()
-  let f = a.floor()
-  let d = a - f
-  let r = if d > 0.5 || (d == 0.5 && f % 2.0 == 1.0) { f + 1.0 } else { f }
-  // (a double of 2^63 or more has no fraction: its own digits)
-  let digits = if r < 9.0e18 { r.to_int64().to_string() } else { r.to_string() }
-  // C prints the sign of a negative number that rounds to zero too
-  if neg {
-    "-" + digits
-  } else {
-    digits
-  }
-}
-
-///|
-/// `Char.escaped`: the character as OCaml writes it in a literal.
-pub fn char_escaped(c : Char) -> String {
-  match c {
-    '\'' => "\\'"
-    '\\' => "\\\\"
-    '\n' => "\\n"
-    '\t' => "\\t"
-    '\r' => "\\r"
-    '\b' => "\\b"
-    _ => {
-      let n = c.to_int()
-      if n >= 32 && n < 127 {
-        c.to_string()
-      } else {
-        let d = (n % 256).to_string()
-        "\\" + "0".repeat(3 - d.length()) + d
-      }
-    }
   }
 }

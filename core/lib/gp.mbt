@@ -1,110 +1,7 @@
-// The outside world translated code may reach: wasm has no shell and no
-// file system. One command is emulated: Library/pocklington.ml and
-// Library/pratt.ml ask PARI/GP to factor a number,
-//   echo 'print(factorint(N))  \n quit' | gp >FILE 2>/dev/null
-// and read FILE back. The factorization is computed here (Baillie-PSW and
-// Pollard rho) and printed as gp prints it ("[p1, e1; p2, e2]", or
-// "Mat([p, e])" for one factor) into an in-memory file. It only guides the
-// construction of primality certificates, which the kernel checks.
-
-///|
-/// The in-memory files written by emulated commands.
-let virtual_files : Map[String, String] = Map([])
-
-///|
-/// `Sys.command`: the gp factorization above; else "command not found"
-/// (exit status 127, as on a host without the command).
-pub fn sys_command(cmd : String) -> Int32 {
-  match gp_factorint_command(cmd) {
-    Some((n, file)) => {
-      virtual_files[file] = gp_factorint(n) + "\n"
-      0
-    }
-    None => 127
-  }
-}
-
-///|
-/// lib.ml's `strings_of_file`: the file's lines (a final newline ends the
-/// last line; it does not start an empty one).
-pub fn strings_of_file(name : String) -> @list.List[String] raise {
-  match virtual_files.get(name) {
-    Some(s) => {
-      let lines : Array[String] = []
-      let mut start = 0
-      for i in 0..<s.length() {
-        if s[i].to_int() == 10 {
-          lines.push(s[start:i].to_owned())
-          start = i + 1
-        }
-      }
-      if start < s.length() {
-        lines.push(s[start:].to_owned())
-      }
-      @list.List(lines)
-    }
-    None => raise Failure("strings_of_file: can't open " + name)
-  }
-}
-
-///|
-/// lib.ml's `file_of_string`: an in-memory file.
-pub fn file_of_string(name : String, s : String) -> Unit {
-  virtual_files[name] = s
-}
-
-///|
-/// `Sys.remove`
-pub fn sys_remove(name : String) -> Unit raise {
-  if virtual_files.contains(name) {
-    virtual_files.remove(name)
-  } else {
-    raise SysError(name + ": No such file or directory")
-  }
-}
-
-///|
-/// `Sys.file_exists`
-pub fn sys_file_exists(name : String) -> Bool {
-  virtual_files.contains(name)
-}
-
-///|
-/// lib.ml's `string_of_file`: the file's lines joined by newlines (a final
-/// newline is not part of it, as upstream reads lines and joins them).
-pub fn string_of_file(name : String) -> String raise {
-  match virtual_files.get(name) {
-    Some(s) =>
-      if s.has_suffix("\n") {
-        s[:s.length() - 1].to_owned()
-      } else {
-        s
-      }
-    None => raise SysError(name + ": No such file or directory")
-  }
-}
-
-///|
-/// `echo 'print(factorint(N))...' | gp >FILE ...` -> (N, FILE)
-fn gp_factorint_command(cmd : String) -> (@bigint.BigInt, String)? {
-  let prefix = "echo 'print(factorint("
-  guard cmd.has_prefix(prefix) else { return None }
-  let rest = cmd[prefix.length():].to_owned()
-  let i = for i = 0; i < rest.length() && rest[i] is ('0'..<='9'); {
-    continue i + 1
-  } nobreak {
-    i
-  }
-  guard i > 0 && rest[i:].has_prefix("))") else { return None }
-  guard rest.contains("| gp >") else { return None }
-  let after = rest.split("| gp >").to_array()
-  let file = after[after.length() - 1].to_owned()
-  let file = match file.find(" ") {
-    Some(j) => file[:j].to_owned()
-    None => file
-  }
-  Some((try! @string.parse_bigint(rest[:i]), file))
-}
+// Pure integer factorization (Baillie-PSW probable-prime test + Pollard rho,
+// Brent's variant with batched gcds), used by `library/pocklington` and
+// `library/pratt` to guide construction of primality certificates that the
+// kernel checks.
 
 ///|
 let big0 : @bigint.BigInt = @bigint.BigInt::from_int(0)
@@ -391,13 +288,17 @@ fn prime_factors(n : @bigint.BigInt, acc : Array[@bigint.BigInt]) -> Unit {
 }
 
 ///|
-/// gp's `print(factorint(n))` for n >= 0.
-fn gp_factorint(n : @bigint.BigInt) -> String {
+/// Prime factorization of a non-negative integer `n` as sorted `(prime, exponent)`
+/// pairs (`0` -> `[(0, 1)]`, `1` -> `[]`). Raises `Failure` if `n < 0`.
+pub fn factorint(n : @bigint.BigInt) -> Array[(@bigint.BigInt, Int32)] raise {
+  if n < big0 {
+    raise Failure("factorint: negative integer")
+  }
   if n.is_zero() {
-    return "Mat([0, 1])"
+    return [(big0, 1)]
   }
   if n == big1 {
-    return "matrix(0,2)"
+    return []
   }
   let fs = []
   prime_factors(n, fs)
@@ -410,10 +311,5 @@ fn gp_factorint(n : @bigint.BigInt) -> String {
       rows.push((p, 1))
     }
   }
-  let body = rows.map(r => r.0.to_string() + ", " + r.1.to_string()).join("; ")
-  if rows.length() == 1 {
-    "Mat([" + body + "])"
-  } else {
-    "[" + body + "]"
-  }
+  rows
 }

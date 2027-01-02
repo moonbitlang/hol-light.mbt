@@ -86,61 +86,77 @@ test "num hash and compare" {
 }
 
 ///|
-/// gp's factorint output (values from PARI/GP 2.x).
-test "gp factorint emulation" {
-  let f = (s : String) => gp_factorint(try! @string.parse_bigint(s))
-  inspect(f("12000000084"), content="[2, 2; 3, 1; 1000000007, 1]")
-  inspect(f("65535"), content="[3, 1; 5, 1; 17, 1; 257, 1]")
-  inspect(f("2"), content="Mat([2, 1])")
+/// Prime factorization (checked against PARI/GP 2.x `factorint`).
+test "factorint" {
+  let f = (s : String) => {
+    let rows = factorint(try! @string.parse_bigint(s))
+    rows.map(r => r.0.to_string() + "^" + r.1.to_string()).join("*")
+  }
+  inspect(f("12000000084"), content="2^2*3^1*1000000007^1")
+  inspect(f("65535"), content="3^1*5^1*17^1*257^1")
+  inspect(f("2"), content="2^1")
   // 0, 1, strong pseudoprimes to many bases, squares, large primes
-  inspect(f("0"), content="Mat([0, 1])")
-  inspect(f("1"), content="matrix(0,2)")
+  inspect(f("0"), content="0^1")
+  inspect(f("1"), content="")
+  inspect(f("65537"), content="65537^1")
   inspect(
     f("3317044064679887385961981"),
-    content="[1287836182261, 1; 2575672364521, 1]",
+    content="1287836182261^1*2575672364521^1",
   )
-  inspect(f("3215031751"), content="[151, 1; 751, 1; 28351, 1]")
-  inspect(
-    f("3825123056546413051"),
-    content="[149491, 1; 747451, 1; 34233211, 1]",
-  )
+  inspect(f("3215031751"), content="151^1*751^1*28351^1")
+  inspect(f("3825123056546413051"), content="149491^1*747451^1*34233211^1")
   inspect(
     f("318665857834031151167461"),
-    content="[399165290221, 1; 798330580441, 1]",
+    content="399165290221^1*798330580441^1",
   )
   inspect(
     f("5316911983139663487003542222693990401"),
-    content="Mat([2305843009213693951, 2])",
+    content="2305843009213693951^2",
   )
   inspect(
     f("618970019642690137449562111"),
-    content="Mat([618970019642690137449562111, 1])",
+    content="618970019642690137449562111^1",
   )
   inspect(
     f("4951760154835678088235319297"),
-    content="[2147483647, 1; 2305843009213693951, 1]",
+    content="2147483647^1*2305843009213693951^1",
   )
   inspect(
     f("1000000000000000000000000000057"),
-    content="Mat([1000000000000000000000000000057, 1])",
+    content="1000000000000000000000000000057^1",
   )
   inspect(
     f("1180591620717411303423"),
-    content="[3, 1; 11, 1; 31, 1; 43, 1; 71, 1; 127, 1; 281, 1; 86171, 1; 122921, 1]",
+    content="3^1*11^1*31^1*43^1*71^1*127^1*281^1*86171^1*122921^1",
   )
-  inspect(
-    sys_command(
-      "echo 'print(factorint(65537))  \n quit' | gp >/tmp/x.out 2>/dev/null",
-    ),
-    content="0",
-  )
-  // the lines joined: no final newline, as lib.ml's
-  inspect(string_of_file("/tmp/x.out"), content="Mat([65537, 1])")
-  sys_remove("/tmp/x.out") catch {
-    _ => ()
+  let neg_res = try {
+    ignore(factorint(@bigint.BigInt::from_int(-5)))
+    "ok"
+  } catch {
+    Failure(msg) => msg
+    _ => "other"
   }
-  inspect(sys_file_exists("/tmp/x.out"), content="false")
-  inspect(sys_command("ls"), content="127")
+  inspect(neg_res, content="factorint: negative integer")
+}
+
+///|
+/// Expected values for `int_of_string` (64-bit parse narrowed to 32-bit Int;
+/// failures as "!").
+test "int_of_string" {
+  let cases = [
+    "0", "12", "-12", "+7", "1_000", "_1", "0x1f", "0X1F", "0o17", "0b101", "0u42",
+    "-0xffffffffffffffff", "-0u18446744073709551615", "2147483647", "2147483648",
+    "-2147483648", "0x", "12a", "", "-", "0xffffffff", "9223372036854775808",
+  ]
+  inspect(
+    cases
+    .map(c => {
+      let r = int_of_string(c).to_string() catch { _ => "!" }
+      c + "=" + r
+    })
+    .join(" "),
+    content="0=0 12=12 -12=-12 +7=7 1_000=1000 _1=! 0x1f=31 0X1F=31 0o17=15 0b101=5 0u42=42 -0xffffffffffffffff=1 -0u18446744073709551615=1 2147483647=2147483647 2147483648=! -2147483648=-2147483648 0x=! 12a=! =! -=! 0xffffffff=! 9223372036854775808=!",
+  )
 }
 
 ///|
@@ -159,4 +175,31 @@ test "float_frexp matches OCaml" {
   check(1.7976931348623157e308, 4607182418800017407UL, 1024L)
   check(0.1, 4605380978949069210UL, -3L)
   check(1024.0, 4602678819172646912UL, 11L)
+}
+
+///|
+test "float_ldexp gives the bits of OCaml 4.14's ldexp" {
+  let cases : Array[(Double, Int64)] = [
+    (0.5, 1L),
+    (0.75, 25L),
+    (0.6180339887, 53L),
+    (-0.5, -3L),
+    (1.0, 1023L),
+    (1.0, 1024L),
+    (1.0, -1022L),
+    (1.0, -1074L),
+    (1.0, -1075L),
+    (0.0, 5000L),
+    (3.0, 2000L),
+    (3.0, -3000L),
+    (0.3, -1070L),
+    (1.7976931348623157e308, -2098L),
+  ]
+  inspect(
+    cases
+    .map(c => float_ldexp(c.0, c.1).reinterpret_as_int64().to_string())
+    .join(" "),
+    // Int64.bits_of_float (ldexp x n) in OCaml 4.14.1, in the same order
+    content="4607182418800017408 4717520609670594560 4842432755078335947 -4634204016564240384 9214364837600034816 9218868437227405312 4503599627370496 1 0 0 9218868437227405312 0 5 1",
+  )
 }
