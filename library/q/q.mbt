@@ -1,23 +1,6 @@
 // Translated from upstream Library/q.ml; edit this file directly.
 
 ///|
-/// parse_preterm
-fn step_1() -> Unit {
-  parse_preterm_c.set(@term_syntax.parse_preterm)
-}
-
-///|
-let parse_preterm_c : @lib.Cell[(String) -> @preterm.Preterm raise] = @lib.Cell::new(
-  "parse_preterm",
-)
-
-///|
-/// `parse_preterm`
-pub fn parse_preterm(x : String) -> @preterm.Preterm raise {
-  parse_preterm_c.get()(x)
-}
-
-///|
 /// `CONTEXT_common`
 pub fn[TA, TB] context_common(
   x6 : (@list.List[(String, @preterm.Pretype)]) -> ((TB) -> TA raise) raise,
@@ -882,7 +865,6 @@ pub fn int_arith(x : String) -> @kernel.Thm raise {
 
 ///|
 fn load_steps() -> Unit raise {
-  step_1()
   step_2()
   step_3()
   step_4()

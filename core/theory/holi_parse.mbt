@@ -1255,7 +1255,7 @@ fn terms_are_variants(tm1 : @kernel.Term, tm2 : @kernel.Term) -> Bool {
 /// Parse and atomically import a `.holi` theory interface string, populating
 /// `store` (named theorems + theorem lists) and restoring derived HOL Light
 /// state stores.
-pub fn import_interface_text(
+fn import_interface_text(
   expected_theory : String,
   src : String,
   store : Store,

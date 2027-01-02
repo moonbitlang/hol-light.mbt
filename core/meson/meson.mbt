@@ -1,22 +1,12 @@
 // Translated from upstream meson.ml; edit this file directly.
 
 ///|
-let meson_depth_ref : Ref[Bool] = { val: false }
-
-///|
 /// `meson_depth`
-fn meson_depth() -> Ref[Bool] {
-  meson_depth_ref
-}
-
-///|
-let meson_prefine_ref : Ref[Bool] = { val: true }
+let meson_depth : Bool = false
 
 ///|
 /// `meson_prefine`
-fn meson_prefine() -> Ref[Bool] {
-  meson_prefine_ref
-}
+let meson_prefine : Bool = true
 
 ///|
 let meson_dcutin_ref : Ref[Int64] = { val: 1L }
@@ -28,40 +18,16 @@ fn meson_dcutin() -> Ref[Int64] {
 }
 
 ///|
-let meson_skew_ref : Ref[Int64] = { val: 3L }
-
-///|
 /// `meson_skew`
-fn meson_skew() -> Ref[Int64] {
-  meson_skew_ref
-}
-
-///|
-let meson_brand_ref : Ref[Bool] = { val: false }
+let meson_skew : Int64 = 3L
 
 ///|
 /// `meson_brand`
-fn meson_brand() -> Ref[Bool] {
-  meson_brand_ref
-}
-
-///|
-let meson_split_limit_ref : Ref[Int64] = { val: 8L }
+let meson_brand : Bool = false
 
 ///|
 /// `meson_split_limit`
-fn meson_split_limit() -> Ref[Int64] {
-  meson_split_limit_ref
-}
-
-///|
-let meson_chatty_ref : Ref[Bool] = { val: false }
-
-///|
-/// `meson_chatty`
-fn meson_chatty() -> Ref[Bool] {
-  meson_chatty_ref
-}
+let meson_split_limit : Int64 = 8L
 
 ///|
 /// `exception Cut`
@@ -748,7 +714,7 @@ fn[
     if memory.val.any(fn(x78 : (TB, (TC, TD, TE))) -> Bool {
           let (_, (insts_p, _, size_p)) = x78
           insts == insts_p &&
-          (Compare::compare(size, size_p) <= 0 || meson_depth().val)
+          (Compare::compare(size, size_p) <= 0 || meson_depth)
         }) {
       raise Failure("cachecont")
     } else {
@@ -1102,7 +1068,7 @@ fn[TA, TB] meson_expand(
   let newancestors = insertan(insts, g, ancestors)
   let newstate = ((g, newancestors), tup)
   try {
-    if meson_prefine().val && pr > 0L {
+    if meson_prefine && pr > 0L {
       raise Failure("meson_expand")
     } else {
       let arules = @lib.assoc(pr, ancestors)
@@ -1469,7 +1435,7 @@ fn[TB, TC] expand_goals_l(
       })
     gl_1 =>
       if size_1 >= meson_dcutin().val {
-        let lsize = @lib.div_int64(size_1, meson_skew().val)
+        let lsize = @lib.div_int64(size_1, meson_skew)
         let rsize = (size_1 - lsize)
         let (lgoals, rgoals) = @lib.chop_list(
           @lib.int64_to_int(@lib.div_int64(Int::to_int64(gl_1.length()), 2L)),
@@ -1614,11 +1580,6 @@ fn[TA] solve_goal(
     let g = x150
     if n > max {
       raise Failure("solve_goal: Too deep")
-    } else if meson_chatty().val && @lib.verbose.val {
-      let t151 = " inferences so far. " +
-        ("Searching with maximum size " + (Int64::to_string(n) + "."))
-      @pp.std_formatter.print_string(Int64::to_string(inferences().val) + t151)
-      @pp.std_formatter.print_newline()
     } else if @lib.verbose.val {
       @pp.std_formatter.print_string(Int64::to_string(inferences().val) + "..")
       @pp.std_formatter.print_flush()
@@ -1641,13 +1602,7 @@ fn[TA] solve_goal(
           x_1
         })
       }
-      if meson_chatty().val && @lib.verbose.val {
-        @pp.std_formatter.print_string(
-          "Goal solved with " +
-          (Int64::to_string(inferences().val) + " inferences."),
-        )
-        @pp.std_formatter.print_newline()
-      } else if @lib.verbose.val {
+      if @lib.verbose.val {
         @pp.std_formatter.print_string(
           "solved at " + Int64::to_string(inferences().val),
         )
@@ -3369,13 +3324,13 @@ fn simple_meson_refute(
     ()
   }
   let old_dcutin = meson_dcutin().val
-  if meson_depth().val {
+  if meson_depth {
     meson_dcutin().val = 100001L
     ()
   } else {
     ()
   }
-  let ths_p = if meson_brand().val {
+  let ths_p = if meson_brand {
     perform_brand_modification(ths)
   } else {
     ths.concat(
@@ -3387,7 +3342,7 @@ fn simple_meson_refute(
   let rules = optimize_rules(fol_of_hol_clauses(ths_p))
   let (proof, (insts, _, _)) = solve_goal(
     rules,
-    meson_depth().val,
+    meson_depth,
     min,
     max,
     inc,
@@ -3841,7 +3796,7 @@ pub fn gen_meson_tac(
   let t472 = @tactics.rule_assum_tac((x471 : @kernel.Thm) => {
     @equal.conv_rule(t470, x471)
   })
-  let t468 = meson_split_limit().val
+  let t468 = meson_split_limit
   let t467 = @tactics.repeat_tac(@tactics.first_x_assum(@tactics.choose_tac))
   let t464 = @equal.thenc(@canon.nnf_conv, @canon.skolem_conv)
   let t466 = @tactics.rule_assum_tac((x465 : @kernel.Thm) => {

@@ -29,8 +29,6 @@ pub fn pgen_count() -> Int32
 
 pub fn pmk_pattern_binding(((Preterm, @list.List[Preterm]), Preterm), () -> @list.List[Preterm] raise) -> Preterm raise
 
-pub fn pmk_setabs(Preterm, Preterm) -> Preterm raise
-
 pub fn pmk_setcompr(Preterm, @list.List[Preterm], Preterm) -> Preterm
 
 pub fn preterm_of_term(@hol_light_kernel.Term) -> Preterm

@@ -16,14 +16,6 @@
 //   private and those unreachable definitions have been pruned.
 
 ///|
-let metisverb_val : Ref[Bool] = Ref::{ val: false, }
-
-///|
-fn metisverb() -> Ref[Bool] {
-  metisverb_val
-}
-
-///|
 /// `shiftLeft`
 fn shiftleft(x3 : Int64, x4 : Int64) -> Int64 {
   let (x, y) = (x3, x4)
@@ -1146,17 +1138,6 @@ fn stripapp(x1525 : Term) -> (Term, @list.List[Term]) raise {
     }
   }
   strip(@list.List([]), tm)
-}
-
-///|
-/// `toString`
-fn tostring_v4(x1528 : Term) -> Name raise {
-  match x1528 {
-    Term::Var(v) => v
-    Term::Fn((n, Empty)) => n
-    Term::Fn((n_1, l)) =>
-      n_1 + ("(" + ((l.map(tostring_v4)).to_array().join(", ") + ")"))
-  }
 }
 
 ///|
@@ -2449,98 +2430,6 @@ fn substquant(
 }
 
 ///|
-let conjunctionname_val : Name = fromstring("/\\")
-
-///|
-fn conjunctionname() -> Name {
-  conjunctionname_val
-}
-
-///|
-let disjunctionname_val : Name = fromstring("\\/")
-
-///|
-fn disjunctionname() -> Name {
-  disjunctionname_val
-}
-
-///|
-let implicationname_val : Name = fromstring("==>")
-
-///|
-fn implicationname() -> Name {
-  implicationname_val
-}
-
-///|
-let equivalencename_val : Name = fromstring("<=>")
-
-///|
-fn equivalencename() -> Name {
-  equivalencename_val
-}
-
-///|
-let universalname_val : Name = fromstring("forall")
-
-///|
-fn universalname() -> Name {
-  universalname_val
-}
-
-///|
-let existentialname_val : Name = fromstring("?")
-
-///|
-fn existentialname() -> Name {
-  existentialname_val
-}
-
-///|
-/// `demote`
-fn demote(x2171 : Formula) -> Term raise {
-  match x2171 {
-    Formula::Atom((p, tms)) => Term::Fn((p, tms))
-    Formula::Not(p_1) => {
-      let s = "~"
-      let t2172 = @list.List([demote(p_1)])
-      Term::Fn((fromstring(s), t2172))
-    }
-    Formula::And(p_2, q) => {
-      let t2173 = demote(q)
-      Term::Fn((conjunctionname(), @list.List([demote(p_2), t2173])))
-    }
-    Formula::Or(p_3, q_1) => {
-      let t2174 = demote(q_1)
-      Term::Fn((disjunctionname(), @list.List([demote(p_3), t2174])))
-    }
-    Formula::Imp(p_4, q_2) => {
-      let t2175 = demote(q_2)
-      Term::Fn((implicationname(), @list.List([demote(p_4), t2175])))
-    }
-    Formula::Iff(p_5, q_3) => {
-      let t2176 = demote(q_3)
-      Term::Fn((equivalencename(), @list.List([demote(p_5), t2176])))
-    }
-    Formula::Forall(v, b) => {
-      let t2177 = demote(b)
-      Term::Fn((universalname(), @list.List([Term::Var(v), t2177])))
-    }
-    Formula::Exists(v_1, b_1) => {
-      let t2178 = demote(b_1)
-      Term::Fn((existentialname(), @list.List([Term::Var(v_1), t2178])))
-    }
-  }
-}
-
-///|
-/// `toString`
-fn tostring_v5(x2179 : Formula) -> Name raise {
-  let fm = x2179
-  tostring_v4(demote(fm))
-}
-
-///|
 /// `polarity`
 type Polarity = Bool
 
@@ -2605,15 +2494,6 @@ fn functions_v4(
 ) -> @sorted_set.SortedSet[(Name, Int64)] raise {
   let lit = x2437
   functions_v2(atom(lit.0, lit.1))
-}
-
-///|
-/// `toFormula`
-fn toformula(x2447 : (Bool, (String, @list.List[Term]))) -> Formula {
-  match x2447 {
-    (true, atm) => Formula::Atom(atm)
-    (false, atm_1) => Formula::Not(Formula::Atom(atm_1))
-  }
 }
 
 ///|
@@ -2806,13 +2686,6 @@ fn nonvartypedsubterms_v2(
 ) -> @list.List[(@list.List[Int64], Term)] raise {
   let (_, atm) = (x2498, x2499)
   nonvartypedsubterms_v1(atm.0, atm.1)
-}
-
-///|
-/// `toString`
-fn tostring_v6(x2500 : (Bool, (String, @list.List[Term]))) -> Name raise {
-  let literal = x2500
-  tostring_v5(toformula(literal))
 }
 
 ///|
@@ -3017,15 +2890,6 @@ fn subst_v4(
 }
 
 ///|
-/// `toString`
-fn tostring_v7(
-  x2747 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> String raise {
-  let cl = x2747
-  "{" + ((sset_tolist(cl).map(tostring_v6)).to_array().join(", ") + "}")
-}
-
-///|
 /// `clause`
 type Clause = @sorted_set.SortedSet[Literal]
 
@@ -3164,56 +3028,6 @@ fn equal_v32(x2991 : Thm, x2992 : Thm) -> Bool {
 fn freevars_v6(x2996 : Thm) -> @sorted_set.SortedSet[Name] raise {
   match x2996 {
     Thm::Thm(cl, _) => freevars_v5(cl)
-  }
-}
-
-///|
-/// `inferenceTypeToString`
-fn inferencetypetostring(x2997 : InferenceType) -> String {
-  match x2997 {
-    InferenceType::Axiom => "axiom"
-    InferenceType::Assume => "assume"
-    InferenceType::Subst => "subst"
-    InferenceType::Resolve => "resolve"
-    InferenceType::Refl => "refl"
-    InferenceType::Equality => "equality"
-  }
-}
-
-///|
-/// `toString`
-fn tostring_v8(x2998 : Thm) -> String raise {
-  match x2998 {
-    Thm::Thm(cl, (inftype, _)) => {
-      let t2999 = ": " + tostring_v7(cl)
-      inferencetypetostring(inftype) + t2999
-    }
-  }
-}
-
-///|
-/// `print_proof`
-fn print_proof(x3000 : Thm) -> Unit raise {
-  match x3000 {
-    Thm::Thm(cl, (inftype, ths)) => {
-      @pp.std_formatter.print_string(
-        "Inference: " + inferencetypetostring(inftype),
-      )
-      @pp.std_formatter.print_break(0, 0)
-      @pp.std_formatter.print_string("Clauses: " + tostring_v7(cl))
-      @pp.std_formatter.print_break(0, 0)
-      @pp.std_formatter.print_string("Theorems: ")
-      if ths == @list.List([]) {
-        @pp.std_formatter.print_string("<none>")
-      } else {
-        @pp.std_formatter.print_break(0, 0)
-        @pp.std_formatter.open_vbox(2)
-        @pp.std_formatter.print_break(0, 0)
-        ths.each(print_proof)
-        @pp.std_formatter.close_box()
-      }
-      @pp.std_formatter.print_break(0, 0)
-    }
   }
 }
 
@@ -14723,30 +14537,6 @@ fn hol_of_literal(
 }
 
 ///|
-/// `hol_of_clause`
-fn hol_of_clause(
-  x5005 : @list.List[(String, @preterm.Pretype)],
-) -> ((@list.List[(Bool, (String, @list.List[Term]))]) -> @kernel.Term raise) {
-  let env = x5005
-  let t5007 = typecheck(env)
-  fn(
-    x5011 : @list.List[(Bool, (String, @list.List[Term]))],
-  ) -> @kernel.Term raise {
-    (fn(x5008 : @list.List[@preterm.Preterm]) -> @kernel.Term raise {
-      t5007(list_mk_disjp(x5008))
-    })(
-      ((x5010 : @list.List[(Bool, (String, @list.List[Term]))]) => {
-        x5010.map(fn(
-            x5009 : (Bool, (String, @list.List[Term])),
-          ) -> @preterm.Preterm raise {
-            preterm_of_literal(x5009.0, x5009.1)
-          })
-      })(x5011),
-    )
-  }
-}
-
-///|
 /// `hol_of_substitution`
 fn hol_of_substitution(
   x5012 : @list.List[(String, @preterm.Pretype)],
@@ -14828,14 +14618,6 @@ fn hol_of_literal_path(
 }
 
 ///|
-let verb_val : Ref[Bool] = Ref::{ val: false, }
-
-///|
-fn verb() -> Ref[Bool] {
-  verb_val
-}
-
-///|
 /// `exception Unify`
 priv suberror Unify {
   Unify
@@ -14853,26 +14635,8 @@ fn unify_fo_ho_term(
   let fat = x5031
   let tm = x5032
   let m = x5033
-  if verb().val {
-    let t5034 = @printer.string_of_term(tm)
-    let t5035 = tostring_v4(fat)
-    @pp.std_formatter.print_string(
-      "unify_fo_ho_term: fat = " + t5035 + ", tm = " + t5034 + "\n",
-    )
-    @pp.std_formatter.print_flush()
-    ()
-  } else {
-    ()
-  }
   match fat {
     Term::Var(v) if @lib.list_mem_assoc(v, m) => {
-      if verb().val {
-        @pp.std_formatter.print_string("var_assoc\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       let tm_p = @lib.list_assoc(v, m)
       if tm == tm_p {
         m
@@ -14881,49 +14645,14 @@ fn unify_fo_ho_term(
       }
     }
     Term::Var(v_1) => {
-      if verb().val {
-        @pp.std_formatter.print_string("var\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       if @kernel.is_var(tm) && !vars.contains(tm) {
         m.prepend((v_1, tm))
       } else {
-        if verb().val {
-          @pp.std_formatter.print_string("Unify!\n")
-          @pp.std_formatter.print_flush()
-          ()
-        } else {
-          ()
-        }
         raise Unify::Unify
       }
     }
     Term::Fn((f, args)) => {
-      if verb().val {
-        @pp.std_formatter.print_string("fn\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       let (hf, hargs) = @basics.strip_comb(tm)
-      if verb().val {
-        let t5036 = @printer.string_of_term(hf)
-        {
-          @pp.std_formatter.print_string("hf = " + t5036 + "\n")
-          @pp.std_formatter.print_flush()
-          ()
-        }
-        let t5037 = if @kernel.is_var(hf) { "true" } else { "false" }
-        @pp.std_formatter.print_string("is_var: " + t5037 + "\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       if @kernel.is_const(hf) || @kernel.is_var(hf) {
         ()
       } else {
@@ -15172,26 +14901,6 @@ fn term_eq_mod_type(
       t2,
       (@list.List([]), @list.List([]), tyinsts),
     )
-    if metisverb().val {
-      let t5071 = Int::to_int64(tminsts.length())
-      {
-        @pp.std_formatter.print_string(
-          "unified with |tminsts| = " + Int64::to_string(t5071) + "!\n",
-        )
-        @pp.std_formatter.print_flush()
-        ()
-      }
-      tminsts.each(fn(x5072 : (@kernel.Term, @kernel.Term)) -> Unit raise {
-          let (t1_1, t2_1) = x5072
-          let t5073 = @printer.string_of_term(t2_1)
-          let t5074 = @printer.string_of_term(t1_1)
-          @pp.std_formatter.print_string(t5074 + " <- " + t5073 + "\n")
-          @pp.std_formatter.print_flush()
-          ()
-        })
-    } else {
-      ()
-    }
     if tminsts == @list.List([]) {
       Some(tyinsts_1)
     } else {
@@ -15281,60 +14990,6 @@ fn match_fo_ho_clause(
 }
 
 ///|
-fn string_of_tminst(
-  x : @list.List[(@kernel.Term, @kernel.Term)],
-) -> String raise {
-  (fn(
-    x5091 : @list.List[(@kernel.Term, @kernel.Term)],
-  ) -> String raise {
-    (fn(x5087 : @list.List[String]) -> String {
-      (x5087).to_array().join(", ")
-    })(
-      ((x5090 : @list.List[(@kernel.Term, @kernel.Term)]) => {
-        x5090.map(fn(x5088 : (@kernel.Term, @kernel.Term)) -> String raise {
-            let (tm, v) = x5088
-            let t5089 = " <- " + @printer.string_of_term(v)
-            @printer.string_of_term(tm) + t5089
-          })
-      })(x5091),
-    )
-  })(x)
-}
-
-///|
-fn string_of_tyinst(
-  x : @list.List[(@kernel.HolType, @kernel.HolType)],
-) -> String raise {
-  (fn(
-    x5096 : @list.List[(@kernel.HolType, @kernel.HolType)],
-  ) -> String raise {
-    (fn(x5092 : @list.List[String]) -> String {
-      (x5092).to_array().join(", ")
-    })(
-      ((x5095 : @list.List[(@kernel.HolType, @kernel.HolType)]) => {
-        x5095.map(fn(x5093 : (@kernel.HolType, @kernel.HolType)) -> String raise {
-            let (ty, v) = x5093
-            let t5094 = " <- " + @printer.string_of_type(v)
-            @printer.string_of_type(ty) + t5094
-          })
-      })(x5096),
-    )
-  })(x)
-}
-
-///|
-/// `string_of_instantiation`
-fn[TA] string_of_instantiation(
-  x5097 : TA,
-  x5098 : @list.List[(@kernel.Term, @kernel.Term)],
-  x5099 : @list.List[(@kernel.HolType, @kernel.HolType)],
-) -> String raise {
-  let (_, tminst, tyinst) = (x5097, x5098, x5099)
-  let t5100 = "], [" + (string_of_tyinst(tyinst) + "])")
-  "([" + (string_of_tminst(tminst) + t5100)
-}
-
-///|
 /// `reorient_tysubst`
 fn reorient_tysubst(
   x5101 : @list.List[@kernel.HolType],
@@ -15368,14 +15023,6 @@ fn hol_of_thm(
 ) -> @kernel.Thm raise {
   let axioms = x5105
   let fth = x5106
-  if metisverb().val {
-    let t5107 = tostring_v8(fth)
-    @pp.std_formatter.print_string("hol_of_thm: " + t5107 + "\n")
-    @pp.std_formatter.print_flush()
-    ()
-  } else {
-    ()
-  }
   let env = env_of_ths(axioms)
   let hth = match thmtoinference(fth) {
     Inference1::Axiom(clause_1) => {
@@ -15415,66 +15062,17 @@ fn hol_of_thm(
             (@kernel.mk_var(prefix_v1(v), t5112), tm)
           })
       }
-      if metisverb().val {
-        let t5114 = Int::to_int64(maxs.length())
-        @pp.std_formatter.print_string(
-          "length maxs = " + Int64::to_string(t5114) + "\n",
-        )
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
-      if metisverb().val {
-        maxs.each(fn(
-            x5115 : (@list.List[(String, @kernel.Term)], @kernel.Thm),
-          ) -> Unit raise {
-            let (m_1, ax_1) = x5115
-            let t5116 = string_of_tminst(tminst(m_1))
-            let t5117 = @printer.string_of_thm(ax_1)
-            @pp.std_formatter.print_string(
-              "max: " + t5117 + " with m = " + t5116 + "\n",
-            )
-            @pp.std_formatter.print_flush()
-            ()
-          })
-      } else {
-        ()
-      }
       let (m_2, ax_2) = @lib.hd(maxs)
       @kernel.inst_rule(tminst(m_2), ax_2)
     }
     Inference1::Subst(fsub, fth1) => {
       let th1 = hol_of_thm(axioms, fth1)
-      if metisverb().val {
-        let t5118 = @printer.string_of_thm(th1)
-        @pp.std_formatter.print_string("subst with th1 = " + t5118 + "\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       let fsubl = tolist_v10(fsub)
-      if metisverb().val {
-        @pp.std_formatter.print_string("before substitution lifting\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       let t5120 = hol_of_substitution(env)
       let hsub = t5120(fsubl.map(fn(x5119 : (String, Term)) -> (Term, Term) {
             let (v_1, t) = x5119
             (t, Term::Var(v_1))
           }))
-      if metisverb().val {
-        let t5121 = string_of_tminst(hsub)
-        @pp.std_formatter.print_string("subst: " + t5121 + "\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       let tyinst = @lib.itlist(
         fn(
           x5122 : (@kernel.Term, @kernel.Term),
@@ -15503,61 +15101,12 @@ fn hol_of_thm(
           let t5128 = @kernel.inst(tyinst, v_3)
           (@kernel.inst(tyinst, t_2), t5128)
         })
-      if metisverb().val {
-        let t5129 = string_of_instantiation(
-          (@list.List([]) : @list.List[Unit]),
-          tminst_1,
-          tyinst,
-        )
-        let t5130 = @printer.string_of_thm(th1)
-        @pp.std_formatter.print_string(
-          "before instantiate of th1 = " + t5130 + " with " + t5129 + "\n",
-        )
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       @drule.instantiate_rule((@list.List([]), tminst_1, tyinst), th1)
     }
     Inference1::Resolve(atom_1, fth1_1, fth2) => {
       let th1_1 = hol_of_thm(axioms, fth1_1)
       let th2 = hol_of_thm(axioms, fth2)
       let env_1 = env_of_ths(@list.List([th1_1, th2])).concat(env)
-      if metisverb().val {
-        env_1.each(fn(x5131 : (String, @preterm.Pretype)) -> Unit raise {
-            let (s, pty) = x5131
-            let t5132 = @printer.string_of_type(@preterm.type_of_pretype(pty))
-            @pp.std_formatter.print_string(s + " <- " + t5132 + "\n")
-            @pp.std_formatter.print_flush()
-            ()
-          })
-      } else {
-        ()
-      }
-      if metisverb().val {
-        @pp.std_formatter.print_string("before resolving\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
-      if metisverb().val {
-        let t5133 = @printer.string_of_thm(th1_1)
-        @pp.std_formatter.print_string("th1 = " + t5133 + "\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
-      if metisverb().val {
-        let t5134 = @printer.string_of_thm(th2)
-        @pp.std_formatter.print_string("th2 = " + t5134 + "\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       let tm1 = ((x5138 : @list.List[@kernel.Term]) => {
           x5138.filter(fn(x5137 : @kernel.Term) -> Bool {
               (fn(x5135 : Bool) -> Bool { !x5135 })(
@@ -15571,37 +15120,7 @@ fn hol_of_thm(
         x5141.map(@basics.dest_neg))(((x5140 : @list.List[@kernel.Term]) => {
           x5140.filter(fn(x5139 : @kernel.Term) -> Bool { @basics.is_neg(x5139) })
         })(@lib.striplist(@basics.dest_disj, @kernel.concl(th2))))
-      if metisverb().val {
-        tm1.each(fn(x5143 : @kernel.Term) -> Unit raise {
-            ((x5142 : String) => {
-              @pp.std_formatter.print_string("tm1: " + x5142 + "\n")
-              @pp.std_formatter.print_flush()
-              ()
-            })(@printer.string_of_term(x5143))
-          })
-      } else {
-        ()
-      }
-      if metisverb().val {
-        tm2.each(fn(x5145 : @kernel.Term) -> Unit raise {
-            ((x5144 : String) => {
-              @pp.std_formatter.print_string("tm2: " + x5144 + "\n")
-              @pp.std_formatter.print_flush()
-              ()
-            })(@printer.string_of_term(x5145))
-          })
-      } else {
-        ()
-      }
       let hatom = hol_of_atom(env_1)(atom_1)
-      if metisverb().val {
-        let t5146 = @printer.string_of_term(hatom)
-        @pp.std_formatter.print_string("hatom: " + t5146 + "\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       let cands = @firstorder.concat_map(
         fn(
           x5147 : @kernel.Term,
@@ -15623,16 +15142,6 @@ fn hol_of_thm(
         },
         tm1,
       )
-      if metisverb().val {
-        let t5149 = Int::to_int64(cands.length())
-        @pp.std_formatter.print_string(
-          Int64::to_string(t5149) + " candidates available\n",
-        )
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       if Int::to_int64(cands.length()) > 0L {
         ()
       } else {
@@ -15664,21 +15173,7 @@ fn hol_of_thm(
             })(axioms.map(fn(x5151 : @kernel.Thm) -> @list.List[@kernel.Term] {
                 @kernel.hyp(x5151)
               }))))
-      if metisverb().val {
-        @pp.std_formatter.print_string("Reorienting type substitution ...\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       let tyinsts_1 = reorient_tysubst(tyvars, tyinsts)
-      if metisverb().val {
-        @pp.std_formatter.print_string("Resolving ...\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       let t5156 = @kernel.inst_type(tyinsts_1, th2)
       let t5157 = @kernel.inst_type(tyinsts_1, th1_1)
       resolve_v2(@kernel.inst(tyinsts_1, hatom), t5157, t5156)
@@ -15696,50 +15191,12 @@ fn hol_of_thm(
       let t5159 = @kernel.inst(m_5, ht)
       let t5160 = @kernel.inst(m_5, hs)
       let (hlit_1, hs_1, ht_1) = (@kernel.inst(m_5, hlit), t5160, t5159)
-      if metisverb().val {
-        let t5161 = @printer.string_of_type(@kernel.type_of(ht_1))
-        let t5162 = @printer.string_of_term(ht_1)
-        let t5163 = @printer.string_of_type(@kernel.type_of(hs_1))
-        let t5164 = @printer.string_of_term(hs_1)
-        {
-          @pp.std_formatter.print_string(
-            "Trying to replace " +
-            t5164 +
-            " : " +
-            t5163 +
-            " with " +
-            t5162 +
-            " : " +
-            t5161 +
-            "\n",
-          )
-          @pp.std_formatter.print_flush()
-          ()
-        }
-        let t5165 = @printer.string_of_term(hlit_1)
-        @pp.std_formatter.print_string("In " + t5165 + "\n")
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       let heq = @basics.mk_eq(hs_1, ht_1)
       let conv : (@kernel.Term) -> @kernel.Thm raise = @equal.path_conv(
         hpath,
         @simp.pure_once_rewrite_conv(@list.List([@kernel.assume_rule(heq)])),
       )
       let hlit_p = @equal.conv_rule(conv, @kernel.assume_rule(hlit_1))
-      if metisverb().val {
-        let t5166 = @printer.string_of_thm(hlit_p)
-        let t5167 = @printer.string_of_term(hlit_1)
-        @pp.std_formatter.print_string(
-          "hlit = " + t5167 + ", hlit' = " + t5166 + "\n",
-        )
-        @pp.std_formatter.print_flush()
-        ()
-      } else {
-        ()
-      }
       if hs_1 != ht_1 {
         if @kernel.concl(hlit_p) != hlit_1 {
           ()
@@ -15756,24 +15213,6 @@ fn hol_of_thm(
     }
   }
   let hth_1 = @equal.conv_rule(@canon.disj_canon_conv, hth)
-  if metisverb().val {
-    {
-      @pp.std_formatter.print_string("hol_of_thm finished\n")
-      @pp.std_formatter.print_flush()
-      ()
-    }
-    let t5168 = hol_of_clause(env)
-    let hth_p = t5168(sset_tolist(clause(fth)))
-    let t5169 = @printer.string_of_term(hth_p)
-    let t5170 = @printer.string_of_term(@kernel.concl(hth_1))
-    @pp.std_formatter.print_string(
-      "hol_of_thm returned:\n" + t5170 + "\n for\n" + t5169 + "\n",
-    )
-    @pp.std_formatter.print_flush()
-    ()
-  } else {
-    ()
-  }
   hth_1
 }
 
@@ -15873,12 +15312,7 @@ fn metis_of_clauses(x : @list.List[@kernel.Thm]) -> @list.List[Thm] raise {
 }
 
 ///|
-let split_limit_val : Ref[Int64] = Ref::{ val: 0L, }
-
-///|
-fn split_limit() -> Ref[Int64] {
-  split_limit_val
-}
+let split_limit : Int64 = 0L
 
 ///|
 /// `FOL_PREPARE_TAC`
@@ -15961,7 +15395,7 @@ fn fol_prepare_tac(
   let t5227 = @tactics.rule_assum_tac((x5226 : @kernel.Thm) => {
     @equal.conv_rule(t5225, x5226)
   })
-  let t5223 = split_limit().val
+  let t5223 = split_limit
   let t5222 = @tactics.repeat_tac(@tactics.first_x_assum(@tactics.choose_tac))
   let t5219 = @equal.thenc(@canon.nnf_conv, @canon.skolem_conv)
   let t5221 = @tactics.rule_assum_tac((x5220 : @kernel.Thm) => {
@@ -16566,58 +16000,12 @@ fn simple_metis_refute(
   @meson.clear_contrapos_cache(())
   @lib.random_init(0L)
   let rules = metis_of_clauses(ths)
-  if metisverb().val {
-    {
-      @pp.std_formatter.print_string("Original ths:\n")
-      @pp.std_formatter.print_flush()
-      ()
-    }
-    ths.each(fn(x5243 : @kernel.Thm) -> Unit raise {
-        ((x5242 : String) => {
-          @pp.std_formatter.print_string(x5242 + "\n")
-          @pp.std_formatter.print_flush()
-          ()
-        })(@printer.string_of_thm(x5243))
-      })
-  } else {
-    ()
-  }
   let res = run(rules)
-  if metisverb().val {
-    print_proof(res)
-  } else {
-    ()
-  }
   let ths_1 = ths.map((x5244 : @kernel.Thm) => @equal.conv_rule(@canon.disj_canon_conv, x5244))
   let proof_1 = without_warnings(fn(x5245 : Unit) -> @kernel.Thm raise {
     let _ = x5245
     hol_of_thm(ths_1, res)
   })
-  if metisverb().val {
-    {
-      @pp.std_formatter.print_string("ths:\n")
-      @pp.std_formatter.print_flush()
-      ()
-    }
-    ths_1.each(fn(x5246 : @kernel.Thm) -> Unit raise {
-        let t = x5246
-        @printer.print_thm(t)
-        @pp.std_formatter.print_string("\n")
-        @pp.std_formatter.print_flush()
-        ()
-      })
-    {
-      @pp.std_formatter.print_string("Metis theorem:\n")
-      @pp.std_formatter.print_flush()
-      ()
-    }
-    @printer.print_thm(proof_1)
-    @pp.std_formatter.print_string("Metis end.\n")
-    @pp.std_formatter.print_flush()
-    ()
-  } else {
-    ()
-  }
   let allhyps = ths_1.map(fn(x5247 : @kernel.Thm) -> @list.List[@kernel.Term] {
         @kernel.hyp(x5247)
       }).flatten()

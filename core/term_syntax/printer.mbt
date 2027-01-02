@@ -1246,14 +1246,9 @@ pub fn same_term(a : @kernel.Term, b : @kernel.Term) -> Bool {
 }
 
 ///|
-/// `s` read now, without advancing the GEN%PVAR counter, and how many
-/// GEN%PVAR names it took.
-fn reread(s : String) -> (@kernel.Term, Int32) raise {
-  @preterm.with_pgen_counter_restored(() => {
-    let start = @preterm.pgen_count()
-    let t = elaborate(s)
-    (t, @preterm.pgen_count() - start)
-  })
+/// `s` read now, without advancing the GEN%PVAR counter.
+fn reread(s : String) -> @kernel.Term raise {
+  @preterm.with_pgen_counter_restored(() => elaborate(s))
 }
 
 ///|
@@ -1264,7 +1259,7 @@ fn reads_as(
 ) -> Bool {
   fn read() -> @kernel.Term raise {
     if context.is_empty() {
-      reread(s).0
+      reread(s)
     } else {
       @preterm.with_pgen_counter_restored(() => {
         parse_term_in_context(context, s)

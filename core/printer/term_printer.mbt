@@ -31,9 +31,6 @@ fn[T] failure() -> T raise {
 
 ///|
 fn reverse_interface(s0 : String, ty0 : HolType) -> String raise {
-  if !reverse_interface_mapping.val {
-    return s0
-  }
   let found = @lib.find(
     (e : (String, (String, HolType))) => {
       let (_, (s1, ty)) = e
@@ -201,45 +198,33 @@ fn Ctx::color_switch(
 
 ///|
 fn colored_resword(fmt : Formatter, s : String) -> Unit {
-  pp_print_colored_string(printer_color_resword.val, fmt, s)
+  pp_print_colored_string(printer_color_resword, fmt, s)
 }
 
 ///|
 fn colored_const(fmt : Formatter, s : String) -> Unit {
-  pp_print_colored_string(printer_color_const.val, fmt, s)
+  pp_print_colored_string(printer_color_const, fmt, s)
 }
 
 ///|
 fn colored_binder(fmt : Formatter, s : String) -> Unit {
-  pp_print_colored_string(printer_color_binder.val, fmt, s)
+  pp_print_colored_string(printer_color_binder, fmt, s)
 }
 
 ///|
 fn colored_infix(fmt : Formatter, s : String) -> Unit {
-  pp_print_colored_string(printer_color_infix.val, fmt, s)
+  pp_print_colored_string(printer_color_infix, fmt, s)
 }
 
 ///|
 fn colored_prefix(fmt : Formatter, s : String) -> Unit {
-  pp_print_colored_string(printer_color_prefix.val, fmt, s)
-}
-
-///|
-fn Ctx::try_user_printers(self : Ctx, tm : Term) -> Unit raise {
-  if self.use_color {
-    // Upstream catches every exception here (`with _ ->`).
-    try_user_color_printer(self.fmt, tm) catch {
-      _ => try_user_printer(self.fmt, tm)
-    }
-  } else {
-    try_user_printer(self.fmt, tm)
-  }
+  pp_print_colored_string(printer_color_prefix, fmt, s)
 }
 
 ///|
 fn Ctx::print_term(self : Ctx, prec : Int32, tm : Term) -> Unit raise {
   let fmt = self.fmt
-  if attempt(() => self.try_user_printers(tm)) {
+  if attempt(() => try_user_printer(fmt, tm)) {
     return
   }
   if attempt(() => {
@@ -325,10 +310,7 @@ fn Ctx::print_universal_set(
   tm : Term,
   args : List[Term],
 ) -> Unit raise {
-  if s == "UNIV" &&
-    typify_universal_set.val &&
-    @kernel.is_const(tm) &&
-    args.is_empty() {
+  if s == "UNIV" && @kernel.is_const(tm) && args.is_empty() {
     let ty = @basics.dest_fun_ty(@kernel.type_of(tm)).0
     self.fmt.print_string("(:")
     pp_print_type(self.fmt, ty)
@@ -385,7 +367,7 @@ fn Ctx::print_set_comprehension(
   } else {
     @lib.intersect(fvs, bvs)
   }
-  if print_unambiguous_comprehensions.val || !@lib.set_eq(evs, shown) {
+  if !@lib.set_eq(evs, shown) {
     self.print_term_sequence(false, ",", 14, evs)
     fmt.print_string(" | ")
   }
@@ -635,17 +617,17 @@ fn Ctx::print_infix_app(
   }
   self.print_term(newprec, @lib.hd(bargs))
   for x in @lib.tl(bargs) {
-    if unspaced_binops.val.contains(s) {
+    if unspaced_binops.contains(s) {
       ()
-    } else if prebroken_binops.val.contains(s) {
+    } else if prebroken_binops.contains(s) {
       fmt.print_break(1, 0)
     } else {
       fmt.print_string(" ")
     }
     self.color_switch(colored_infix, s)
-    if unspaced_binops.val.contains(s) {
+    if unspaced_binops.contains(s) {
       fmt.print_break(0, 0)
-    } else if prebroken_binops.val.contains(s) {
+    } else if prebroken_binops.contains(s) {
       fmt.print_string(" ")
     } else {
       fmt.print_break(1, 0)
@@ -880,15 +862,11 @@ fn print_thm_gen(
     }
   }
   if !asl.is_empty() {
-    if print_all_thm.val {
-      pt(@lib.hd(asl))
-      for x in @lib.tl(asl) {
-        fmt.print_string(",")
-        fmt.print_space()
-        pt(x)
-      }
-    } else {
-      fmt.print_string("...")
+    pt(@lib.hd(asl))
+    for x in @lib.tl(asl) {
+      fmt.print_string(",")
+      fmt.print_space()
+      pt(x)
     }
     fmt.print_space()
   }
